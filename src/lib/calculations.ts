@@ -2,6 +2,8 @@ import type { Size } from "@/types/enums";
 import { SIZE_HEALTH_MODIFIERS } from "@/types/enums";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
 
+const round1 = (value: number): number => Math.round(value * 10) / 10;
+
 /**
  * Calculate total value of a characteristic
  */
@@ -26,7 +28,7 @@ export const calculateMaxHealth = (
   const levelSta = (level * sta) / 20;
   const sizeModifier = SIZE_HEALTH_MODIFIERS[size];
 
-  return baseSta + levelSta + sizeModifier;
+  return round1(baseSta + levelSta + sizeModifier);
 };
 
 /**
@@ -37,7 +39,7 @@ export const calculateMaxEnergy = (spt: number, level: number): number => {
   const baseSpt = spt / 5;
   const levelSpt = (level * spt) / 50;
 
-  return baseSpt + levelSpt + 4;
+  return round1(baseSpt + levelSpt + 4);
 };
 
 /**
@@ -45,7 +47,7 @@ export const calculateMaxEnergy = (spt: number, level: number): number => {
  * Formula: 2 + 1/5 STA
  */
 export const calculateMaxStamina = (sta: number): number => {
-  return 2 + sta / 5;
+  return round1(2 + sta / 5);
 };
 
 /**
@@ -53,7 +55,7 @@ export const calculateMaxStamina = (sta: number): number => {
  * Formula: 1/5 AGY
  */
 export const calculateSpeed = (agy: number): number => {
-  return Math.floor(agy / 5);
+  return round1(agy / 5);
 };
 
 /**
@@ -61,7 +63,7 @@ export const calculateSpeed = (agy: number): number => {
  * Formula: 1 + 1/10 AGY
  */
 export const calculateMovement = (agy: number): number => {
-  return 1 + Math.floor(agy / 10);
+  return round1(1 + agy / 10);
 };
 
 /**
@@ -69,7 +71,7 @@ export const calculateMovement = (agy: number): number => {
  * Formula: 3 + 1/10 AGY
  */
 export const calculateCharge = (agy: number): number => {
-  return 3 + Math.floor(agy / 10);
+  return round1(3 + agy / 10);
 };
 
 /**
@@ -77,7 +79,7 @@ export const calculateCharge = (agy: number): number => {
  * Formula: 4 + 1/5 AGY
  */
 export const calculateRun = (agy: number): number => {
-  return 4 + Math.floor(agy / 5);
+  return round1(4 + agy / 5);
 };
 
 /**
@@ -92,9 +94,9 @@ export const calculateSkillChance = (
   skillModifier: number
 ): number => {
   if (isBattleSkill) {
-    return Math.floor((3 * characteristicValue) / 5) + 10 + skillModifier;
+    return round1((3 * characteristicValue) / 5 + 10 + skillModifier);
   }
-  return Math.floor(characteristicValue / 2) + 15 + skillModifier;
+  return round1(characteristicValue / 2 + 15 + skillModifier);
 };
 
 /**
@@ -115,8 +117,8 @@ export const calculateTotalArmor = (
  * Formula: Based on AGY and other bonuses
  */
 export const calculateInitiative = (agy: number, bonus: number = 0): number => {
-  const agyModifier = Math.floor((agy - 10) / 2);
-  return agyModifier + bonus;
+  const agyModifier = (agy - 10) / 2;
+  return round1(agyModifier + bonus);
 };
 
 /**
@@ -124,7 +126,7 @@ export const calculateInitiative = (agy: number, bonus: number = 0): number => {
  * Formula: 10 + 1/5 PER
  */
 export const calculateCriticalHitChance = (per: number): number => {
-  return 10 + Math.floor(per / 5);
+  return round1(10 + per / 5);
 };
 
 /**
@@ -140,7 +142,7 @@ export const getCriticalDamageMultiplier = (): number => {
  * Formula: 6 + 1/10 PER
  */
 export const calculateShotRange = (per: number): number => {
-  return 6 + Math.floor(per / 10);
+  return round1(6 + per / 10);
 };
 
 /**
@@ -148,7 +150,7 @@ export const calculateShotRange = (per: number): number => {
  * Formula: 5 + 1/20 STR
  */
 export const calculateThrowRange = (str: number): number => {
-  return 5 + Math.floor(str / 20);
+  return round1(5 + str / 20);
 };
 
 /**
@@ -161,7 +163,7 @@ export const calculateEncumbrance = (
   size: Size
 ): number => {
   const sizeBonus = size === "Mały" ? 1 : size === "Średni" ? 3 : 5;
-  return Math.floor(str / 5) + Math.floor(sta / 10) + sizeBonus;
+  return round1(str / 5 + sta / 10 + sizeBonus);
 };
 
 /**
@@ -169,7 +171,7 @@ export const calculateEncumbrance = (
  * Used for various checks
  */
 export const calculateAttributeModifier = (value: number): number => {
-  return Math.floor((value - 10) / 2);
+  return round1((value - 10) / 2);
 };
 
 /**
@@ -178,7 +180,7 @@ export const calculateAttributeModifier = (value: number): number => {
  * Returns a percentage multiplier (e.g. 104 means 104%)
  */
 export const calculateExperienceCoefficient = (int: number): number => {
-  return 100 + Math.floor(int / 5);
+  return round1(100 + int / 5);
 };
 
 /**
@@ -186,7 +188,7 @@ export const calculateExperienceCoefficient = (int: number): number => {
  * Formula: 20 + Poziom + 1/2 SPT
  */
 export const calculateCourage = (level: number, spt: number): number => {
-  return 20 + level + Math.floor(spt / 2);
+  return round1(20 + level + spt / 2);
 };
 
 /**
@@ -194,7 +196,7 @@ export const calculateCourage = (level: number, spt: number): number => {
  * Formula: 1 + 1/20 CHA
  */
 export const calculatePreparationPoints = (cha: number): number => {
-  return 1 + Math.floor(cha / 20);
+  return round1(1 + cha / 20);
 };
 
 /**
@@ -205,7 +207,7 @@ export const applyExperienceCoefficient = (
   int: number
 ): number => {
   const coefficient = calculateExperienceCoefficient(int);
-  return Math.floor((rawXP * coefficient) / 100);
+  return round1((rawXP * coefficient) / 100);
 };
 
 /**
