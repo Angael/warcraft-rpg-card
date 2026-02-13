@@ -1,5 +1,5 @@
 import "@/components/ui/LegendInputGrid.css";
-import { Text, Typography } from "@mantine/core";
+import { Text } from "@mantine/core";
 
 type GridCellValue = number | string;
 

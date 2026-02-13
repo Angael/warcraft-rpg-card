@@ -8,7 +8,6 @@ import { StatsTab } from "@/components/tabs/StatsTab";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Button,
-  Card,
   Container,
   FileButton,
   Group,
@@ -78,7 +77,7 @@ function App() {
 
   return (
     <MantineProvider>
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-gray-50 p-0 sm:p-6">
         <Container size="xl">
           <Group justify="flex-end" className="mb-4">
             <Button onClick={handleExport}>Eksportuj JSON</Button>
@@ -133,51 +132,49 @@ function App() {
             </Group>
           </div>
 
-          <Card shadow="sm" padding="lg" radius="md" withBorder>
-            <Tabs
-              value={activeTab}
-              onChange={(value) => setActiveTab(value || "info")}
-            >
-              <Tabs.List grow>
-                <Tabs.Tab value="info">Informacje</Tabs.Tab>
-                <Tabs.Tab value="stats">Statystyki</Tabs.Tab>
-                <Tabs.Tab value="combat">Walka</Tabs.Tab>
-                <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
-                <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
-                <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
-              </Tabs.List>
-            </Tabs>
+          <Tabs
+            value={activeTab}
+            onChange={(value) => setActiveTab(value || "info")}
+          >
+            <Tabs.List grow>
+              <Tabs.Tab value="info">Informacje</Tabs.Tab>
+              <Tabs.Tab value="stats">Statystyki</Tabs.Tab>
+              <Tabs.Tab value="combat">Walka</Tabs.Tab>
+              <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
+              <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
+              <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
+            </Tabs.List>
+          </Tabs>
 
-            {activeTab === "info" && <InfoTab />}
-            {activeTab === "stats" && <StatsTab />}
-            {activeTab === "combat" && <CombatTab />}
-            {activeTab === "skills" && <SkillsTab />}
-            {activeTab === "equipment" && <EquipmentTab />}
-            {activeTab === "abilities" && <AbilitiesTab />}
+          {activeTab === "info" && <InfoTab />}
+          {activeTab === "stats" && <StatsTab />}
+          {activeTab === "combat" && <CombatTab />}
+          {activeTab === "skills" && <SkillsTab />}
+          {activeTab === "equipment" && <EquipmentTab />}
+          {activeTab === "abilities" && <AbilitiesTab />}
 
-            <Modal
-              opened={resetModalOpen}
-              onClose={() => setResetModalOpen(false)}
-              title="Resetuj postać"
-              centered
-            >
-              <Text className="mb-4">
-                Czy na pewno chcesz zresetować postać? Wszystkie dane zostaną
-                utracone.
-              </Text>
-              <Group justify="flex-end">
-                <Button
-                  variant="default"
-                  onClick={() => setResetModalOpen(false)}
-                >
-                  Anuluj
-                </Button>
-                <Button color="red" onClick={handleReset}>
-                  Resetuj
-                </Button>
-              </Group>
-            </Modal>
-          </Card>
+          <Modal
+            opened={resetModalOpen}
+            onClose={() => setResetModalOpen(false)}
+            title="Resetuj postać"
+            centered
+          >
+            <Text className="mb-4">
+              Czy na pewno chcesz zresetować postać? Wszystkie dane zostaną
+              utracone.
+            </Text>
+            <Group justify="flex-end">
+              <Button
+                variant="default"
+                onClick={() => setResetModalOpen(false)}
+              >
+                Anuluj
+              </Button>
+              <Button color="red" onClick={handleReset}>
+                Resetuj
+              </Button>
+            </Group>
+          </Modal>
         </Container>
       </div>
     </MantineProvider>

@@ -8,7 +8,7 @@ import {
   Group,
   NumberInput,
   Stack,
-  Text,
+  Text
 } from "@mantine/core";
 import { memo } from "react";
 
@@ -27,7 +27,7 @@ function PointBlock({
   total,
   spent,
   spentLabel,
-  onSpentChange,
+  onSpentChange
 }: PointBlockProps) {
   const remaining = total - spent;
   const overspent = remaining < 0;
@@ -48,35 +48,18 @@ function PointBlock({
             color={overspent ? "red" : remaining > 0 ? "green" : "gray"}
             style={{ fontFamily: "JetBrains Mono, monospace" }}
           >
-            Pozostało: {remaining}
+            Użyto: {spent}/{total}
           </Badge>
         </Group>
 
-        <Grid align="flex-end">
-          <Grid.Col span={{ base: 12, sm: 8 }}>
-            <NumberInput
-              label={spentLabel}
-              min={0}
-              value={spent}
-              onChange={(value) => onSpentChange(Number(value) || 0)}
-              w={150}
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 4 }}>
-            <Text size="xs" c="dimmed">
-              Łącznie
-            </Text>
-            <Text fw={700} style={{ fontFamily: "JetBrains Mono, monospace" }}>
-              {total}
-            </Text>
-          </Grid.Col>
-        </Grid>
-
-        {overspent && (
-          <Text size="xs" c="red" fw={600}>
-            Przekroczono pulę o {Math.abs(remaining)} pkt.
-          </Text>
-        )}
+        <NumberInput
+          label={spentLabel}
+          min={0}
+          value={spent}
+          onChange={(value) => onSpentChange(Number(value) || 0)}
+          description={`Łącznie ${total} punktów`}
+          w={150}
+        />
       </Stack>
     </Card>
   );
@@ -85,10 +68,10 @@ function PointBlock({
 export const SkillPointsPanel = memo(function SkillPointsPanel() {
   const level = useCharacterStore((state) => state.character.experience.level);
   const spentPU = useCharacterStore(
-    (state) => state.character.experience.spentPU,
+    (state) => state.character.experience.spentPU
   );
   const spentBasicPU = useCharacterStore(
-    (state) => state.character.experience.spentBasicPU,
+    (state) => state.character.experience.spentBasicPU
   );
   const updateExperience = useCharacterStore((state) => state.updateExperience);
 
@@ -119,23 +102,29 @@ export const SkillPointsPanel = memo(function SkillPointsPanel() {
 
       <Divider />
 
-      <PointBlock
-        title="PU"
-        description="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
-        total={totalPU}
-        spent={spentPU}
-        spentLabel="Zużyte PU"
-        onSpentChange={(value) => updateExperience({ spentPU: value })}
-      />
+      <Grid align="flex-end">
+        <Grid.Col span={{ base: 12, sm: 6 }}>
+          <PointBlock
+            title="PU"
+            description="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
+            total={totalPU}
+            spent={spentPU}
+            spentLabel="Zużyte PU"
+            onSpentChange={(value) => updateExperience({ spentPU: value })}
+          />
+        </Grid.Col>
 
-      <PointBlock
-        title="PU Podstawowe"
-        description="Pula podstawowa (1 na awans, tylko umiejętności podstawowe)"
-        total={totalBasicPU}
-        spent={spentBasicPU}
-        spentLabel="Zużyte PU podstawowe"
-        onSpentChange={(value) => updateExperience({ spentBasicPU: value })}
-      />
+        <Grid.Col span={{ base: 12, sm: 6 }}>
+          <PointBlock
+            title="PU Podstawowe"
+            description="Pula podstawowa (1 na awans, tylko umiejętności podstawowe)"
+            total={totalBasicPU}
+            spent={spentBasicPU}
+            spentLabel="Zużyte PU podstawowe"
+            onSpentChange={(value) => updateExperience({ spentBasicPU: value })}
+          />
+        </Grid.Col>
+      </Grid>
     </Stack>
   );
 });
