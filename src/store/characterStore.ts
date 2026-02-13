@@ -17,6 +17,7 @@ import type {
 } from "@/types/character";
 import { createDefaultCharacter, validateCharacter } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
+import { SIZES, type Size } from "@/types/enums";
 import type {
   Ability,
   ArmorPiece,
@@ -32,6 +33,62 @@ import type {
 import { create } from "zustand";
 
 const STORAGE_KEY = "wow-rpg-character";
+
+const normalizeSize = (size: string): Size => {
+  if (SIZES.includes(size as Size)) {
+    return size as Size;
+  }
+  return "Średni";
+};
+
+const applyDerivedFields = (character: Character): Character => {
+  const sta = getCharacteristicTotal(character.characteristics, "STA");
+  const spt = getCharacteristicTotal(character.characteristics, "SPT");
+  const agy = getCharacteristicTotal(character.characteristics, "AGY");
+  const level = character.experience.level;
+  const size = normalizeSize(character.physicalAttributes.size);
+
+  return {
+    ...character,
+    resources: {
+      ...character.resources,
+      health: {
+        ...character.resources.health,
+        max: calculateMaxHealth(sta, level, size),
+      },
+      energy: {
+        ...character.resources.energy,
+        max: calculateMaxEnergy(spt, level),
+      },
+      stamina: {
+        ...character.resources.stamina,
+        max: calculateMaxStamina(sta),
+      },
+      other: character.resources.other ?? { name: "", current: 10, max: 10 },
+    },
+    combatStats: {
+      ...character.combatStats,
+      movement: calculateMovement(agy),
+      charge: calculateCharge(agy),
+      run: calculateRun(agy),
+    },
+  };
+};
+
+const toPersistedCharacter = (character: Character) => {
+  const { movement, charge, run, ...combatStats } = character.combatStats;
+
+  return {
+    ...character,
+    resources: {
+      ...character.resources,
+      health: { current: character.resources.health.current },
+      energy: { current: character.resources.energy.current },
+      stamina: { current: character.resources.stamina.current },
+    },
+    combatStats,
+  };
+};
 
 // Load from localStorage
 const loadFromStorage = (): Character => {
@@ -62,6 +119,9 @@ const loadFromStorage = (): Character => {
         if (parsed.manias === undefined) {
           parsed.manias = "";
         }
+        if (parsed.resources && parsed.resources.other === undefined) {
+          parsed.resources.other = { name: "", current: 10, max: 10 };
+        }
       }
       // Check if characteristics have the new keys (migration from old format)
       if (parsed?.characteristics && !parsed.characteristics.WS) {
@@ -79,7 +139,7 @@ const loadFromStorage = (): Character => {
         if (parsed.experience && parsed.experience.spentBasicPU === undefined) {
           parsed.experience.spentBasicPU = 0;
         }
-        return parsed as Character;
+        return applyDerivedFields(parsed as Character);
       } else {
         console.warn("Invalid stored character, using default");
         return createDefaultCharacter();
@@ -94,7 +154,7 @@ const loadFromStorage = (): Character => {
 // Save to localStorage (synchronous, for export/reset)
 const saveToStorage = (character: Character) => {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(character));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toPersistedCharacter(character)));
   } catch (error) {
     console.error("Error saving character to storage:", error);
   }
@@ -166,6 +226,9 @@ interface CharacterState {
   ) => void;
   updatePreparationPoints: (points: number) => void;
   updateDestinyPoints: (points: number) => void;
+  updateOtherResource: (
+    updates: Partial<{ name: string; current: number; max: number }>,
+  ) => void;
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
@@ -341,10 +404,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             newCharacter.characteristics,
             "AGY",
           );
-          const movement = calculateMovement(agy);
-          newCharacter.combatStats.movement = movement;
-          newCharacter.combatStats.charge = calculateCharge(movement);
-          newCharacter.combatStats.run = calculateRun(movement);
+          newCharacter.combatStats.movement = calculateMovement(agy);
+          newCharacter.combatStats.charge = calculateCharge(agy);
+          newCharacter.combatStats.run = calculateRun(agy);
         }
 
         debouncedSaveToStorage(newCharacter);
@@ -388,6 +450,19 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         const newCharacter = {
           ...state.character,
           resources: { ...state.character.resources, destinyPoints: points },
+        };
+        debouncedSaveToStorage(newCharacter);
+        return { character: newCharacter };
+      }),
+
+    updateOtherResource: (updates) =>
+      set((state) => {
+        const newCharacter = {
+          ...state.character,
+          resources: {
+            ...state.character.resources,
+            other: { ...state.character.resources.other, ...updates },
+          },
         };
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
@@ -441,10 +516,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             newCharacter.characteristics,
             "AGY",
           );
-          const movement = calculateMovement(agy);
-          newCharacter.combatStats.movement = movement;
-          newCharacter.combatStats.charge = calculateCharge(movement);
-          newCharacter.combatStats.run = calculateRun(movement);
+          newCharacter.combatStats.movement = calculateMovement(agy);
+          newCharacter.combatStats.charge = calculateCharge(agy);
+          newCharacter.combatStats.run = calculateRun(agy);
         }
 
         debouncedSaveToStorage(newCharacter);
@@ -538,7 +612,11 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         character.characteristics,
         skill.characteristic as Characteristic,
       );
-      return calculateSkillChance(charValue, skill.rank, skill.bonus);
+      return calculateSkillChance(
+        charValue,
+        Boolean(skill.isAdvanced),
+        skill.rank + skill.bonus,
+      );
     },
 
     // Talents
@@ -757,7 +835,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     // Data management
     exportJSON: () => {
       const { character } = get();
-      return JSON.stringify(character, null, 2);
+      return JSON.stringify(toPersistedCharacter(character), null, 2);
     },
 
     importJSON: (json) => {
@@ -768,8 +846,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           return { success: false, error: "Invalid character data" };
         }
 
-        set({ character: parsed as Character });
-        saveToStorage(parsed as Character);
+        const importedCharacter = applyDerivedFields(parsed as Character);
+        set({ character: importedCharacter });
+        saveToStorage(importedCharacter);
         return { success: true };
       } catch (error) {
         return { success: false, error: String(error) };

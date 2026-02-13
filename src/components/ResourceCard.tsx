@@ -1,12 +1,19 @@
 import type { Resource } from "@/types/schemas";
-import { Group, NumberInput, Progress, Text } from "@mantine/core";
+import {
+  Group,
+  NumberInput,
+  Progress,
+  Text
+} from "@mantine/core";
 import { memo } from "react";
+import type { ReactNode } from "react";
 
 interface ResourceCardProps {
   title: string;
   resource: Resource;
   color: string;
   onUpdate: (updates: Partial<Resource>) => void;
+  titleSuffix?: ReactNode;
 }
 
 export const ResourceCard = memo(function ResourceCard({
@@ -14,6 +21,7 @@ export const ResourceCard = memo(function ResourceCard({
   resource,
   color,
   onUpdate,
+  titleSuffix
 }: ResourceCardProps) {
   const percentage =
     resource.max > 0
@@ -24,9 +32,12 @@ export const ResourceCard = memo(function ResourceCard({
   return (
     <div>
       <Group justify="space-between" className="mb-1">
-        <Text size="sm" fw={600}>
-          {title}
-        </Text>
+        <Group gap={4} wrap="nowrap">
+          <Text size="sm" fw={600}>
+            {title}
+          </Text>
+          {titleSuffix}
+        </Group>
         <Text size="xs" c="dimmed">
           maks. {resource.max}
         </Text>

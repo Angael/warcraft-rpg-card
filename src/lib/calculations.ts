@@ -6,7 +6,7 @@ import type { CharacteristicValue, Characteristics } from "@/types/schemas";
  * Calculate total value of a characteristic
  */
 export const calculateCharacteristicTotal = (
-  char: CharacteristicValue,
+  char: CharacteristicValue
 ): number => {
   return (
     char.base + char.bonus + char.development + char.equipment + char.temporary
@@ -20,10 +20,10 @@ export const calculateCharacteristicTotal = (
 export const calculateMaxHealth = (
   sta: number,
   level: number,
-  size: Size,
+  size: Size
 ): number => {
-  const baseSta = Math.floor(sta / 5);
-  const levelSta = Math.floor((level * sta) / 20);
+  const baseSta = sta / 5;
+  const levelSta = (level * sta) / 20;
   const sizeModifier = SIZE_HEALTH_MODIFIERS[size];
 
   return baseSta + levelSta + sizeModifier;
@@ -34,56 +34,67 @@ export const calculateMaxHealth = (
  * Formula: 1/5 SPT + (Level * SPT) / 50 + 4
  */
 export const calculateMaxEnergy = (spt: number, level: number): number => {
-  const baseSpt = Math.floor(spt / 5);
-  const levelSpt = Math.floor((level * spt) / 50);
+  const baseSpt = spt / 5;
+  const levelSpt = (level * spt) / 50;
 
   return baseSpt + levelSpt + 4;
 };
 
 /**
  * Calculate maximum stamina (Wytrzymałość)
- * Formula: Based on STA (simplified for now)
+ * Formula: 2 + 1/5 STA
  */
 export const calculateMaxStamina = (sta: number): number => {
-  return Math.floor(sta / 2);
+  return 2 + sta / 5;
 };
 
 /**
- * Calculate base movement range
- * Formula: Based on AGY
+ * Calculate speed (Szybkość)
+ * Formula: 1/5 AGY
+ */
+export const calculateSpeed = (agy: number): number => {
+  return Math.floor(agy / 5);
+};
+
+/**
+ * Calculate movement range (Ruch)
+ * Formula: 1 + 1/10 AGY
  */
 export const calculateMovement = (agy: number): number => {
-  // Base movement: 6 squares + AGY modifier
-  const agyModifier = Math.floor((agy - 10) / 2);
-  return Math.max(1, 6 + agyModifier);
+  return 1 + Math.floor(agy / 10);
 };
 
 /**
  * Calculate charge distance (Szarża)
- * Formula: Movement * 2
+ * Formula: 3 + 1/10 AGY
  */
-export const calculateCharge = (movement: number): number => {
-  return movement * 2;
+export const calculateCharge = (agy: number): number => {
+  return 3 + Math.floor(agy / 10);
 };
 
 /**
  * Calculate running distance (Bieg)
- * Formula: Movement * 3
+ * Formula: 4 + 1/5 AGY
  */
-export const calculateRun = (movement: number): number => {
-  return movement * 3;
+export const calculateRun = (agy: number): number => {
+  return 4 + Math.floor(agy / 5);
 };
 
 /**
  * Calculate skill chance (Szansa na sukces)
- * Formula: Characteristic + Skill Rank + Bonus
+ * Formula:
+ * - Umiejętności bitewne: 3/5 Cechy + 10 + modyfikator
+ * - Umiejętności podstawowe: 1/2 Cechy + 15 + modyfikator
  */
 export const calculateSkillChance = (
   characteristicValue: number,
-  skillRank: number,
-  bonus: number,
+  isBattleSkill: boolean,
+  skillModifier: number
 ): number => {
-  return characteristicValue + skillRank + bonus;
+  if (isBattleSkill) {
+    return Math.floor((3 * characteristicValue) / 5) + 10 + skillModifier;
+  }
+  return Math.floor(characteristicValue / 2) + 15 + skillModifier;
 };
 
 /**
@@ -94,7 +105,7 @@ export const calculateTotalArmor = (
   baseArmor: number,
   armorBonus: number,
   shieldBonus: number,
-  otherModifiers: number = 0,
+  otherModifiers: number = 0
 ): number => {
   return baseArmor + armorBonus + shieldBonus + otherModifiers;
 };
@@ -109,11 +120,48 @@ export const calculateInitiative = (agy: number, bonus: number = 0): number => {
 };
 
 /**
- * Calculate encumbrance (Obciążenie)
- * Formula: Sum of all equipment weight
+ * Calculate critical hit chance (Trafienie Krytyczne)
+ * Formula: 10 + 1/5 PER
  */
-export const calculateEncumbrance = (weights: number[]): number => {
-  return weights.reduce((sum, weight) => sum + weight, 0);
+export const calculateCriticalHitChance = (per: number): number => {
+  return 10 + Math.floor(per / 5);
+};
+
+/**
+ * Critical damage multiplier (Obrażenia krytyczne)
+ * Formula: *1.5
+ */
+export const getCriticalDamageMultiplier = (): number => {
+  return 1.5;
+};
+
+/**
+ * Calculate shot range (Zasięg strzału)
+ * Formula: 6 + 1/10 PER
+ */
+export const calculateShotRange = (per: number): number => {
+  return 6 + Math.floor(per / 10);
+};
+
+/**
+ * Calculate throw range (Zasięg rzutu)
+ * Formula: 5 + 1/20 STR
+ */
+export const calculateThrowRange = (str: number): number => {
+  return 5 + Math.floor(str / 20);
+};
+
+/**
+ * Calculate encumbrance capacity (Obciążenie)
+ * Formula: 1/5 STR + 1/10 STA + size bonus
+ */
+export const calculateEncumbrance = (
+  str: number,
+  sta: number,
+  size: Size
+): number => {
+  const sizeBonus = size === "Mały" ? 1 : size === "Średni" ? 3 : 5;
+  return Math.floor(str / 5) + Math.floor(sta / 10) + sizeBonus;
 };
 
 /**
@@ -134,11 +182,27 @@ export const calculateExperienceCoefficient = (int: number): number => {
 };
 
 /**
+ * Calculate courage (Odwaga)
+ * Formula: 20 + Poziom + 1/2 SPT
+ */
+export const calculateCourage = (level: number, spt: number): number => {
+  return 20 + level + Math.floor(spt / 2);
+};
+
+/**
+ * Calculate preparation points (Punkty Przygotowania)
+ * Formula: 1 + 1/20 CHA
+ */
+export const calculatePreparationPoints = (cha: number): number => {
+  return 1 + Math.floor(cha / 20);
+};
+
+/**
  * Apply experience coefficient to raw session XP
  */
 export const applyExperienceCoefficient = (
   rawXP: number,
-  int: number,
+  int: number
 ): number => {
   const coefficient = calculateExperienceCoefficient(int);
   return Math.floor((rawXP * coefficient) / 100);
@@ -151,7 +215,7 @@ export const applyExperienceCoefficient = (
 export const calculateLevelUps = (
   currentLevel: number,
   currentXP: number,
-  addedXP: number,
+  addedXP: number
 ): { newLevel: number; remainingXP: number } => {
   let level = currentLevel;
   let xp = currentXP + addedXP;
@@ -209,7 +273,7 @@ export const calculateTotalBasicPU = (level: number): number => {
  */
 export const getCharacteristicTotal = (
   characteristics: Characteristics,
-  charKey: keyof Characteristics,
+  charKey: keyof Characteristics
 ): number => {
   return calculateCharacteristicTotal(characteristics[charKey]);
 };

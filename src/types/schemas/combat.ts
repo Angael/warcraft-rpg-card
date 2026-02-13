@@ -36,7 +36,7 @@ export const createDefaultCombatStats = (): CombatStats => ({
   resistance: 0,
   reactions: 1,
   initiative: 0,
-  movement: 6,
-  charge: 12,
-  run: 18,
+  movement: 2,
+  charge: 4,
+  run: 6,
 });

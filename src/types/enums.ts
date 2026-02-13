@@ -46,9 +46,9 @@ export type Size = (typeof SIZES)[number];
 
 // Size modifiers for health calculation
 export const SIZE_HEALTH_MODIFIERS: Record<Size, number> = {
-  Mały: -1,
-  Średni: 0,
-  Duży: 1,
+  Mały: 8,
+  Średni: 10,
+  Duży: 12,
 };
 
 // Characteristics (9 core stats)
