@@ -1,0 +1,131 @@
+.legend-grid-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--mantine-color-gray-4);
+  border-radius: 8px;
+  background: var(--mantine-color-gray-0);
+}
+
+.legend-grid {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.legend-grid th,
+.legend-grid td {
+  border: 1px solid var(--mantine-color-gray-3);
+}
+
+.legend-grid thead th {
+  background: var(--mantine-color-gray-1);
+  color: var(--mantine-color-gray-8);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.55rem 0.35rem;
+  text-align: center;
+}
+
+.legend-grid thead th:last-child {
+  background: var(--mantine-color-blue-1);
+  color: var(--mantine-color-blue-9);
+}
+
+.legend-grid__corner {
+  width: 145px;
+  background: var(--mantine-color-gray-0) !important;
+}
+
+.legend-grid__row-legend {
+  width: 145px;
+  background: var(--mantine-color-gray-0);
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  line-height: 1.1;
+}
+
+.legend-grid__cell {
+  background: var(--mantine-color-gray-0);
+  text-align: center;
+  padding: 0.2rem;
+}
+
+.legend-grid tbody td:last-child {
+  background: var(--mantine-color-blue-0);
+  border-left: 2px solid var(--mantine-color-blue-2);
+}
+
+.legend-grid__input {
+  width: 100%;
+  height: 56px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  color: var(--mantine-color-gray-8);
+  font-size: 1.7rem;
+  line-height: 1;
+  font-weight: 650;
+}
+
+.legend-grid__input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.legend-grid__input[type="number"]::-webkit-outer-spin-button,
+.legend-grid__input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.legend-grid__input::placeholder {
+  color: transparent;
+}
+
+.legend-grid__input:focus {
+  outline: 2px solid var(--mantine-color-blue-4);
+  outline-offset: -2px;
+  background: var(--mantine-color-gray-1);
+}
+
+.legend-grid__readonly {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mantine-color-gray-9);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.legend-grid tbody td:last-child .legend-grid__readonly {
+  color: var(--mantine-color-blue-9);
+  font-weight: 800;
+}
+
+@media (max-width: 48em) {
+  .legend-grid {
+    min-width: 560px;
+  }
+
+  .legend-grid__row-legend,
+  .legend-grid__corner {
+    width: 124px;
+  }
+
+  .legend-grid__row-legend-code {
+    font-size: 1.35rem;
+  }
+
+  .legend-grid__row-legend-name {
+    font-size: 0.86rem;
+  }
+
+  .legend-grid__input,
+  .legend-grid__readonly {
+    height: 50px;
+    font-size: 1.45rem;
+  }
+}

@@ -1,12 +1,21 @@
+import { LegendInputGrid, type LegendGridColumn, type LegendGridRow } from "@/components/ui/LegendInputGrid";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Characteristic } from "@/types/enums";
-import { Badge, Card, Grid, Group, NumberInput, Text } from "@mantine/core";
 import { memo } from "react";
 
 interface CharacteristicCardProps {
   charKey: Characteristic;
   name: string;
 }
+
+const COLUMNS: LegendGridColumn[] = [
+  { key: "base", label: "Baza" },
+  { key: "bonus", label: "Bonus" },
+  { key: "development", label: "Rozwój" },
+  { key: "equipment", label: "EQ" },
+  { key: "temporary", label: "Tymcz." },
+  { key: "total", label: "Łączna" },
+];
 
 export const CharacteristicCard = memo(function CharacteristicCard({
   charKey,
@@ -22,90 +31,55 @@ export const CharacteristicCard = memo(function CharacteristicCard({
     (state) => state.updateCharacteristic,
   );
 
-  return (
-    <Card withBorder padding="md" className="bg-gray-50">
-      <Group justify="space-between" align="flex-start" wrap="nowrap">
-        <div className="min-w-[140px]">
-          <Text fw={600}>{name}</Text>
-          <Text size="sm" c="dimmed">
-            {charKey}
-          </Text>
-        </div>
-        <Grid gutter="xs" className="flex-1">
-          <Grid.Col span={2}>
-            <NumberInput
-              label="Baza"
-              size="xs"
-              value={value.base}
-              onChange={(val) =>
-                updateCharacteristic(charKey, { base: Number(val) || 0 })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={2}>
-            <NumberInput
-              label="Bonus"
-              size="xs"
-              value={value.bonus}
-              onChange={(val) =>
-                updateCharacteristic(charKey, { bonus: Number(val) || 0 })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={2}>
-            <NumberInput
-              label="Rozwój"
-              size="xs"
-              value={value.development}
-              onChange={(val) =>
-                updateCharacteristic(charKey, { development: Number(val) || 0 })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={2}>
-            <NumberInput
-              label="Ekwip."
-              size="xs"
-              value={value.equipment}
-              onChange={(val) =>
-                updateCharacteristic(charKey, { equipment: Number(val) || 0 })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={2}>
-            <NumberInput
-              label="Tymcz."
-              size="xs"
-              value={value.temporary}
-              onChange={(val) =>
-                updateCharacteristic(charKey, { temporary: Number(val) || 0 })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={2}>
-            <div>
-              <Text size="xs" c="dimmed" className="mb-1">
-                Suma
-              </Text>
-              <Badge
-                size="xl"
-                variant="filled"
-                color="blue"
-                style={{
-                  fontFamily: "JetBrains Mono, monospace",
-                  fontSize: "1.125rem",
-                  padding: "0.5rem 0.75rem",
-                  width: "100%",
-                  display: "flex",
-                  justifyContent: "center",
-                }}
-              >
-                {total}
-              </Badge>
-            </div>
-          </Grid.Col>
-        </Grid>
-      </Group>
-    </Card>
-  );
+  const rows: LegendGridRow[] = [
+    {
+      key: charKey,
+      legendCode: charKey,
+      legendName: name,
+      cells: {
+        base: {
+          value: value.base,
+          type: "number",
+          ariaLabel: `${charKey} baza`,
+          onChange: (next) =>
+            updateCharacteristic(charKey, { base: Number(next) || 0 }),
+        },
+        bonus: {
+          value: value.bonus,
+          type: "number",
+          ariaLabel: `${charKey} bonus`,
+          onChange: (next) =>
+            updateCharacteristic(charKey, { bonus: Number(next) || 0 }),
+        },
+        development: {
+          value: value.development,
+          type: "number",
+          ariaLabel: `${charKey} rozwój`,
+          onChange: (next) =>
+            updateCharacteristic(charKey, { development: Number(next) || 0 }),
+        },
+        equipment: {
+          value: value.equipment,
+          type: "number",
+          ariaLabel: `${charKey} ekwipunek`,
+          onChange: (next) =>
+            updateCharacteristic(charKey, { equipment: Number(next) || 0 }),
+        },
+        temporary: {
+          value: value.temporary,
+          type: "number",
+          ariaLabel: `${charKey} tymczasowe`,
+          onChange: (next) =>
+            updateCharacteristic(charKey, { temporary: Number(next) || 0 }),
+        },
+        total: {
+          value: total,
+          type: "number",
+          readOnly: true,
+        },
+      },
+    },
+  ];
+
+  return <LegendInputGrid columns={COLUMNS} rows={rows} />;
 });
