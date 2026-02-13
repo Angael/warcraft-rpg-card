@@ -11,7 +11,8 @@ export function SkillsTab() {
           Umiejętności
         </Title>
         <Text size="sm" c="dimmed" className="mb-4">
-          Szansa na sukces obliczana z modyfikatora cechy + ranga + bonus.
+          Lista umiejętności jest stała. Edytujesz tylko rangę, a bonus i
+          szansa wyliczają się automatycznie.
         </Text>
         <SkillsTable />
       </Card>

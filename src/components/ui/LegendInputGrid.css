@@ -35,6 +35,8 @@
 .legend-grid__corner {
   width: 145px;
   background: var(--mantine-color-gray-0) !important;
+  text-align: left;
+  padding-left: 0.75rem !important;
 }
 
 .legend-grid__row-legend {
@@ -51,7 +53,7 @@
   padding: 0.2rem;
 }
 
-.legend-grid tbody td:last-child {
+.legend-grid__cell--last {
   background: var(--mantine-color-blue-0);
   border-left: 2px solid var(--mantine-color-blue-2);
 }
@@ -100,9 +102,44 @@
   line-height: 1;
 }
 
-.legend-grid tbody td:last-child .legend-grid__readonly {
+.legend-grid__cell--last .legend-grid__readonly {
   color: var(--mantine-color-blue-9);
   font-weight: 800;
+}
+
+.legend-grid-wrap--compact .legend-grid {
+  min-width: 720px;
+}
+
+.legend-grid--compact .legend-grid__corner,
+.legend-grid--compact .legend-grid__row-legend {
+  width: 230px;
+}
+
+.legend-grid--compact thead th {
+  font-size: 0.76rem;
+  padding: 0.4rem 0.3rem;
+}
+
+.legend-grid--compact .legend-grid__row-legend {
+  padding: 0.35rem 0.5rem;
+}
+
+.legend-grid--compact .legend-grid__row-legend p:first-child {
+  font-size: 0.98rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.legend-grid--compact .legend-grid__row-legend p:last-child {
+  font-size: 0.72rem;
+}
+
+.legend-grid--compact .legend-grid__input,
+.legend-grid--compact .legend-grid__readonly {
+  height: 36px;
+  font-size: 0.94rem;
+  font-weight: 600;
 }
 
 @media (max-width: 48em) {
@@ -127,5 +164,16 @@
   .legend-grid__readonly {
     height: 50px;
     font-size: 1.45rem;
+  }
+
+  .legend-grid--compact .legend-grid__corner,
+  .legend-grid--compact .legend-grid__row-legend {
+    width: 180px;
+  }
+
+  .legend-grid--compact .legend-grid__input,
+  .legend-grid--compact .legend-grid__readonly {
+    height: 34px;
+    font-size: 0.9rem;
   }
 }

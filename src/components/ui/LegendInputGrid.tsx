@@ -19,13 +19,16 @@ export interface LegendGridCell {
 export interface LegendGridRow {
   key: string;
   legendCode: string;
-  legendName: string;
+  legendName?: string;
   cells: Record<string, LegendGridCell>;
 }
 
 interface LegendInputGridProps {
   columns: LegendGridColumn[];
   rows: LegendGridRow[];
+  cornerLabel?: string;
+  compact?: boolean;
+  highlightLastColumn?: boolean;
 }
 
 function GridInput({ cell }: { cell: LegendGridCell }) {
@@ -62,13 +65,25 @@ function GridInput({ cell }: { cell: LegendGridCell }) {
   );
 }
 
-export function LegendInputGrid({ columns, rows }: LegendInputGridProps) {
+export function LegendInputGrid({
+  columns,
+  rows,
+  cornerLabel,
+  compact = false,
+  highlightLastColumn = true,
+}: LegendInputGridProps) {
+  const wrapClass = compact
+    ? "legend-grid-wrap legend-grid-wrap--compact"
+    : "legend-grid-wrap";
+
+  const tableClass = compact ? "legend-grid legend-grid--compact" : "legend-grid";
+
   return (
-    <div className="legend-grid-wrap">
-      <table className="legend-grid">
+    <div className={wrapClass}>
+      <table className={tableClass}>
         <thead>
           <tr>
-            <th className="legend-grid__corner" />
+            <th className="legend-grid__corner">{cornerLabel}</th>
             {columns.map((column) => (
               <th key={column.key}>{column.label}</th>
             ))}
@@ -81,16 +96,23 @@ export function LegendInputGrid({ columns, rows }: LegendInputGridProps) {
                 <Text size="md" fw="800">
                   {row.legendCode}
                 </Text>
-                <Text size="sm" c="gray">
-                  {row.legendName}
-                </Text>
+                {row.legendName ? (
+                  <Text size="sm" c="gray">
+                    {row.legendName}
+                  </Text>
+                ) : null}
               </th>
-              {columns.map((column) => {
+              {columns.map((column, columnIndex) => {
                 const cell = row.cells[column.key];
+                const isLastColumn = columnIndex === columns.length - 1;
                 return (
                   <td
                     key={`${row.key}-${column.key}`}
-                    className="legend-grid__cell"
+                    className={
+                      highlightLastColumn && isLastColumn
+                        ? "legend-grid__cell legend-grid__cell--last"
+                        : "legend-grid__cell"
+                    }
                   >
                     {cell ? <GridInput cell={cell} /> : null}
                   </td>
