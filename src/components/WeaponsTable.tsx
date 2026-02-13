@@ -112,7 +112,12 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 </Text>{" "}
                 {weapon.damage.trim() || "—"}
               </Text>
-              <Text size="sm" lineClamp={3}>
+              <Text
+                size="sm"
+                display="block"
+                style={{ whiteSpace: "pre-wrap" }}
+                c="dimmed"
+              >
                 {weapon.notes.trim() || "Brak opisu."}
               </Text>
             </Stack>
