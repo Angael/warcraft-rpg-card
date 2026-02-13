@@ -279,7 +279,7 @@ function App() {
                     <Title order={3} className="mb-4">Doświadczenie</Title>
                     <Stack gap="md">
                       <Grid align="flex-end">
-                        <Grid.Col span={3}>
+                        <Grid.Col span={4}>
                           <NumberInput
                             label="Poziom"
                             min={1}
@@ -288,19 +288,13 @@ function App() {
                             onChange={(value) => updateExperience({ level: Number(value) || 1 })}
                           />
                         </Grid.Col>
-                        <Grid.Col span={3}>
+                        <Grid.Col span={4}>
                           <NumberInput
                             label="Punkty doświadczenia"
                             min={0}
                             value={character.experience.currentXP}
                             onChange={(value) => updateExperience({ currentXP: Number(value) || 0 })}
                           />
-                        </Grid.Col>
-                        <Grid.Col span={3}>
-                          <Text size="sm" fw={500} className="mb-1">Współczynnik dośw.</Text>
-                          <Badge size="lg" variant="light" color="blue">
-                            {expCoefficient}% (100 + {Math.floor(intTotal / 5)})
-                          </Badge>
                         </Grid.Col>
                       </Grid>
 
