@@ -17,13 +17,15 @@ import {
   Modal,
   Tabs,
   Text,
-  Title,
+  Title
 } from "@mantine/core";
 import { useRef, useState } from "react";
 
 function App() {
   const saveStatus = useCharacterStore((state) => state.saveStatus);
   const characterName = useCharacterStore((state) => state.character.name);
+  const characterRace = useCharacterStore((state) => state.character.race);
+  const characterClass = useCharacterStore((state) => state.character.class);
   const exportJSON = useCharacterStore((state) => state.exportJSON);
   const importJSON = useCharacterStore((state) => state.importJSON);
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
@@ -65,19 +67,53 @@ function App() {
     setResetModalOpen(false);
   };
 
+  const hasCustomName =
+    characterName.trim() !== "" && characterName !== "Nowy Bohater";
+  const hasRaceClass =
+    characterRace.trim() !== "" && characterClass.trim() !== "";
+  const headerTitle = hasCustomName ? characterName : "Karta postaci WoW RPG";
+  const headerSubtitle = hasRaceClass
+    ? `${characterRace} - ${characterClass}`
+    : "Zarządzaj statystykami, ekwipunkiem i rozwojem swojej postaci";
+
   return (
     <MantineProvider>
       <div className="min-h-screen bg-gray-50 p-6">
         <Container size="xl">
+          <Group justify="flex-end" className="mb-4">
+            <Button onClick={handleExport}>Eksportuj JSON</Button>
+            <FileButton
+              onChange={handleImport}
+              accept="application/json"
+              resetRef={resetFileRef}
+            >
+              {(props) => (
+                <Button variant="outline" {...props}>
+                  Importuj JSON
+                </Button>
+              )}
+            </FileButton>
+            <Button
+              color="red"
+              variant="outline"
+              onClick={() => setResetModalOpen(true)}
+            >
+              Resetuj postać
+            </Button>
+          </Group>
+          {importError && (
+            <Text c="red" size="sm" className="mb-4">
+              {importError}
+            </Text>
+          )}
+
           <div className="mb-8">
             <Group justify="space-between" align="flex-end">
               <div>
                 <Title order={1} className="mb-2">
-                  Karta postaci WoW RPG
+                  {headerTitle}
                 </Title>
-                <Text c="dimmed">
-                  Zarządzaj statystykami, ekwipunkiem i rozwojem swojej postaci
-                </Text>
+                <Text c="dimmed">{headerSubtitle}</Text>
               </div>
               <Group gap="xs">
                 {saveStatus === "saving" && (
@@ -118,35 +154,6 @@ function App() {
             {activeTab === "skills" && <SkillsTab />}
             {activeTab === "equipment" && <EquipmentTab />}
             {activeTab === "abilities" && <AbilitiesTab />}
-
-            <div className="mt-6 pt-6 border-t border-gray-200">
-              <Group>
-                <Button onClick={handleExport}>Eksportuj JSON</Button>
-                <FileButton
-                  onChange={handleImport}
-                  accept="application/json"
-                  resetRef={resetFileRef}
-                >
-                  {(props) => (
-                    <Button variant="outline" {...props}>
-                      Importuj JSON
-                    </Button>
-                  )}
-                </FileButton>
-                <Button
-                  color="red"
-                  variant="outline"
-                  onClick={() => setResetModalOpen(true)}
-                >
-                  Resetuj postać
-                </Button>
-              </Group>
-              {importError && (
-                <Text c="red" size="sm" className="mt-2">
-                  {importError}
-                </Text>
-              )}
-            </div>
 
             <Modal
               opened={resetModalOpen}
