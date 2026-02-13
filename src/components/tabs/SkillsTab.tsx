@@ -1,0 +1,31 @@
+import { Card, Title, Stack, Text } from '@mantine/core';
+import { SkillsTable } from '@/components/SkillsTable';
+import { TalentsTable } from '@/components/TalentsTable';
+import { SkillPointsPanel } from '@/components/SkillPointsPanel';
+
+export function SkillsTab() {
+  return (
+    <Stack gap="lg" pt="md">
+      <Card withBorder padding="md">
+        <Title order={3} className="mb-4">Umiejętności</Title>
+        <Text size="sm" c="dimmed" className="mb-4">
+          Szansa na sukces obliczana z modyfikatora cechy + ranga + bonus.
+        </Text>
+        <SkillsTable />
+      </Card>
+
+      <Card withBorder padding="md">
+        <Title order={3} className="mb-4">Talenty</Title>
+        <Text size="sm" c="dimmed" className="mb-4">
+          Wybierz talenty na poziomach 5, 10, 15, 20 i 25. Talenty dają unikalne bonusy i zdolności.
+        </Text>
+        <TalentsTable />
+      </Card>
+
+      <Card withBorder padding="md">
+        <Title order={3} className="mb-4">Punkty Umiejętności</Title>
+        <SkillPointsPanel />
+      </Card>
+    </Stack>
+  );
+}

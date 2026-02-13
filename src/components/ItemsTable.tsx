@@ -1,20 +1,14 @@
 import { Card, TextInput, NumberInput, Button, Stack, Grid, Group } from '@mantine/core';
 import { useState, memo } from 'react';
+import { useCharacterStore } from '@/store/characterStore';
 import type { Item } from '@/types/schemas';
 
-interface ItemsTableProps {
-  items: Item[];
-  onAdd: (item: Item) => void;
-  onUpdate: (index: number, item: Item) => void;
-  onRemove: (index: number) => void;
-}
+export const ItemsTable = memo(function ItemsTable() {
+  const items = useCharacterStore((state) => state.character.equipment.items);
+  const addItem = useCharacterStore((state) => state.addItem);
+  const updateItem = useCharacterStore((state) => state.updateItem);
+  const removeItem = useCharacterStore((state) => state.removeItem);
 
-export const ItemsTable = memo(function ItemsTable({
-  items,
-  onAdd,
-  onUpdate,
-  onRemove
-}: ItemsTableProps) {
   const [newItem, setNewItem] = useState<Item>({
     name: '',
     quantity: 1,
@@ -26,7 +20,7 @@ export const ItemsTable = memo(function ItemsTable({
 
   const handleAdd = () => {
     if (newItem.name.trim()) {
-      onAdd(newItem);
+      addItem(newItem);
       setNewItem({
         name: '',
         quantity: 1,
@@ -46,7 +40,7 @@ export const ItemsTable = memo(function ItemsTable({
               <TextInput
                 label="Nazwa przedmiotu"
                 value={item.name}
-                onChange={(e) => onUpdate(index, { ...item, name: e.currentTarget.value })}
+                onChange={(e) => updateItem(index, { ...item, name: e.currentTarget.value })}
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -54,7 +48,7 @@ export const ItemsTable = memo(function ItemsTable({
                 label="Ilość"
                 min={0}
                 value={item.quantity}
-                onChange={(value) => onUpdate(index, { ...item, quantity: Number(value) || 0 })}
+                onChange={(value) => updateItem(index, { ...item, quantity: Number(value) || 0 })}
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -63,19 +57,19 @@ export const ItemsTable = memo(function ItemsTable({
                 min={0}
                 step={0.1}
                 value={item.weight}
-                onChange={(value) => onUpdate(index, { ...item, weight: Number(value) || 0 })}
+                onChange={(value) => updateItem(index, { ...item, weight: Number(value) || 0 })}
               />
             </Grid.Col>
             <Grid.Col span={3}>
               <TextInput
                 label="Opis"
                 value={item.description}
-                onChange={(e) => onUpdate(index, { ...item, description: e.currentTarget.value })}
+                onChange={(e) => updateItem(index, { ...item, description: e.currentTarget.value })}
               />
             </Grid.Col>
             <Grid.Col span={1}>
               <div className="flex items-end h-full pb-2">
-                <Button color="red" size="sm" fullWidth onClick={() => onRemove(index)}>
+                <Button color="red" size="sm" fullWidth onClick={() => removeItem(index)}>
                   ×
                 </Button>
               </div>

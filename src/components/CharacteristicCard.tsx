@@ -1,23 +1,21 @@
 import { Card, NumberInput, Grid, Group, Text, Badge } from '@mantine/core';
 import { memo } from 'react';
-import type { CharacteristicValue } from '@/types/schemas';
+import { useCharacterStore } from '@/store/characterStore';
 import type { Characteristic } from '@/types/enums';
 
 interface CharacteristicCardProps {
   charKey: Characteristic;
   name: string;
-  value: CharacteristicValue;
-  total: number;
-  onUpdate: (char: Characteristic, updates: Partial<CharacteristicValue>) => void;
 }
 
 export const CharacteristicCard = memo(function CharacteristicCard({
   charKey,
   name,
-  value,
-  total,
-  onUpdate,
 }: CharacteristicCardProps) {
+  const value = useCharacterStore((state) => state.character.characteristics[charKey]);
+  const total = useCharacterStore((state) => state.getCharacteristicTotal(charKey));
+  const updateCharacteristic = useCharacterStore((state) => state.updateCharacteristic);
+
   return (
     <Card withBorder padding="md" className="bg-gray-50">
       <Group justify="space-between" align="flex-start" wrap="nowrap">
@@ -31,7 +29,7 @@ export const CharacteristicCard = memo(function CharacteristicCard({
               label="Baza"
               size="xs"
               value={value.base}
-              onChange={(val) => onUpdate(charKey, { base: Number(val) || 0 })}
+              onChange={(val) => updateCharacteristic(charKey, { base: Number(val) || 0 })}
             />
           </Grid.Col>
           <Grid.Col span={2}>
@@ -39,7 +37,7 @@ export const CharacteristicCard = memo(function CharacteristicCard({
               label="Bonus"
               size="xs"
               value={value.bonus}
-              onChange={(val) => onUpdate(charKey, { bonus: Number(val) || 0 })}
+              onChange={(val) => updateCharacteristic(charKey, { bonus: Number(val) || 0 })}
             />
           </Grid.Col>
           <Grid.Col span={2}>
@@ -47,7 +45,7 @@ export const CharacteristicCard = memo(function CharacteristicCard({
               label="Rozwój"
               size="xs"
               value={value.development}
-              onChange={(val) => onUpdate(charKey, { development: Number(val) || 0 })}
+              onChange={(val) => updateCharacteristic(charKey, { development: Number(val) || 0 })}
             />
           </Grid.Col>
           <Grid.Col span={2}>
@@ -55,7 +53,7 @@ export const CharacteristicCard = memo(function CharacteristicCard({
               label="Ekwip."
               size="xs"
               value={value.equipment}
-              onChange={(val) => onUpdate(charKey, { equipment: Number(val) || 0 })}
+              onChange={(val) => updateCharacteristic(charKey, { equipment: Number(val) || 0 })}
             />
           </Grid.Col>
           <Grid.Col span={2}>
@@ -63,7 +61,7 @@ export const CharacteristicCard = memo(function CharacteristicCard({
               label="Tymcz."
               size="xs"
               value={value.temporary}
-              onChange={(val) => onUpdate(charKey, { temporary: Number(val) || 0 })}
+              onChange={(val) => updateCharacteristic(charKey, { temporary: Number(val) || 0 })}
             />
           </Grid.Col>
           <Grid.Col span={2}>

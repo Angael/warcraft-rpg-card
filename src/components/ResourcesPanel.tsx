@@ -1,33 +1,14 @@
 import { Grid } from '@mantine/core';
-import { memo, useCallback } from 'react';
+import { memo } from 'react';
 import { ResourceCard } from '@/components/ResourceCard';
+import { useCharacterStore } from '@/store/characterStore';
 import type { Resource } from '@/types/schemas';
 
-interface ResourcesPanelProps {
-  health: Resource;
-  energy: Resource;
-  stamina: Resource;
-  onUpdateResource: (resource: 'health' | 'energy' | 'stamina', updates: Partial<Resource>) => void;
-}
-
-export const ResourcesPanel = memo(function ResourcesPanel({
-  health,
-  energy,
-  stamina,
-  onUpdateResource,
-}: ResourcesPanelProps) {
-  const handleHealthUpdate = useCallback(
-    (updates: Partial<Resource>) => onUpdateResource('health', updates),
-    [onUpdateResource]
-  );
-  const handleEnergyUpdate = useCallback(
-    (updates: Partial<Resource>) => onUpdateResource('energy', updates),
-    [onUpdateResource]
-  );
-  const handleStaminaUpdate = useCallback(
-    (updates: Partial<Resource>) => onUpdateResource('stamina', updates),
-    [onUpdateResource]
-  );
+export const ResourcesPanel = memo(function ResourcesPanel() {
+  const health = useCharacterStore((state) => state.character.resources.health);
+  const energy = useCharacterStore((state) => state.character.resources.energy);
+  const stamina = useCharacterStore((state) => state.character.resources.stamina);
+  const updateResource = useCharacterStore((state) => state.updateResource);
 
   return (
     <Grid>
@@ -36,7 +17,7 @@ export const ResourcesPanel = memo(function ResourcesPanel({
           title="Zdrowie"
           resource={health}
           color="red"
-          onUpdate={handleHealthUpdate}
+          onUpdate={(updates: Partial<Resource>) => updateResource('health', updates)}
         />
       </Grid.Col>
       <Grid.Col span={4}>
@@ -44,7 +25,7 @@ export const ResourcesPanel = memo(function ResourcesPanel({
           title="Energia"
           resource={energy}
           color="blue"
-          onUpdate={handleEnergyUpdate}
+          onUpdate={(updates: Partial<Resource>) => updateResource('energy', updates)}
         />
       </Grid.Col>
       <Grid.Col span={4}>
@@ -52,7 +33,7 @@ export const ResourcesPanel = memo(function ResourcesPanel({
           title="Wytrzymałość"
           resource={stamina}
           color="yellow"
-          onUpdate={handleStaminaUpdate}
+          onUpdate={(updates: Partial<Resource>) => updateResource('stamina', updates)}
         />
       </Grid.Col>
     </Grid>

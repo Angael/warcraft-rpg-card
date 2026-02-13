@@ -1,84 +1,129 @@
-import { Grid, NumberInput, Text, Badge, Stack, Group } from '@mantine/core';
+import {
+  Badge,
+  Card,
+  Divider,
+  Grid,
+  Group,
+  NumberInput,
+  Stack,
+  Text
+} from '@mantine/core';
 import { memo } from 'react';
+import { useCharacterStore } from '@/store/characterStore';
 import { calculateTotalPU, calculateTotalBasicPU } from '@/lib/calculations';
 
-interface SkillPointsPanelProps {
-  level: number;
-  spentPU: number;
-  spentBasicPU: number;
-  onUpdateSpentPU: (value: number) => void;
-  onUpdateSpentBasicPU: (value: number) => void;
+type PointBlockProps = {
+  title: string;
+  description: string;
+  total: number;
+  spent: number;
+  spentLabel: string;
+  onSpentChange: (value: number) => void;
+};
+
+function PointBlock({
+  title,
+  description,
+  total,
+  spent,
+  spentLabel,
+  onSpentChange,
+}: PointBlockProps) {
+  const remaining = total - spent;
+  const overspent = remaining < 0;
+
+  return (
+    <Card withBorder radius="md" padding="md" className="bg-gray-50">
+      <Stack gap="sm">
+        <Group justify="space-between" align="flex-start">
+          <div>
+            <Text fw={700}>{title}</Text>
+            <Text size="xs" c="dimmed">{description}</Text>
+          </div>
+          <Badge
+            size="lg"
+            variant={overspent ? 'filled' : 'light'}
+            color={overspent ? 'red' : remaining > 0 ? 'green' : 'gray'}
+            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+          >
+            Pozostało: {remaining}
+          </Badge>
+        </Group>
+
+        <Grid align="flex-end">
+          <Grid.Col span={{ base: 12, sm: 8 }}>
+            <NumberInput
+              label={spentLabel}
+              min={0}
+              value={spent}
+              onChange={(value) => onSpentChange(Number(value) || 0)}
+              w={150}
+            />
+          </Grid.Col>
+          <Grid.Col span={{ base: 12, sm: 4 }}>
+            <Text size="xs" c="dimmed">Łącznie</Text>
+            <Text fw={700} style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+              {total}
+            </Text>
+          </Grid.Col>
+        </Grid>
+
+        {overspent && (
+          <Text size="xs" c="red" fw={600}>
+            Przekroczono pulę o {Math.abs(remaining)} pkt.
+          </Text>
+        )}
+      </Stack>
+    </Card>
+  );
 }
 
-export const SkillPointsPanel = memo(function SkillPointsPanel({
-  level,
-  spentPU,
-  spentBasicPU,
-  onUpdateSpentPU,
-  onUpdateSpentBasicPU,
-}: SkillPointsPanelProps) {
+export const SkillPointsPanel = memo(function SkillPointsPanel() {
+  const level = useCharacterStore((state) => state.character.experience.level);
+  const spentPU = useCharacterStore((state) => state.character.experience.spentPU);
+  const spentBasicPU = useCharacterStore((state) => state.character.experience.spentBasicPU);
+  const updateExperience = useCharacterStore((state) => state.updateExperience);
+
   const totalPU = calculateTotalPU(level);
   const totalBasicPU = calculateTotalBasicPU(level);
-  const availablePU = totalPU - spentPU;
-  const availableBasicPU = totalBasicPU - spentBasicPU;
+  const totalRemaining = (totalPU - spentPU) + (totalBasicPU - spentBasicPU);
 
   return (
     <Stack gap="md">
-      <Group justify="space-between" className="mb-1">
-        <Text size="sm" fw={600}>PU</Text>
-        <Text size="xs" c="dimmed">Łącznie {totalPU} (5 + 2 na awans)</Text>
+      <Group justify="space-between" align="center">
+        <div>
+          <Text fw={700}>Zarządzanie punktami</Text>
+          <Text size="xs" c="dimmed">Poziom postaci: {level}</Text>
+        </div>
+        <Badge
+          size="lg"
+          variant={totalRemaining < 0 ? 'filled' : 'light'}
+          color={totalRemaining < 0 ? 'red' : totalRemaining > 0 ? 'green' : 'gray'}
+          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+        >
+          Suma pozostałych: {totalRemaining}
+        </Badge>
       </Group>
-      <Grid align="flex-end">
-        <Grid.Col span={4}>
-          <NumberInput
-            label="Zużyte PU"
-            min={0}
-            value={spentPU}
-            onChange={(value) => onUpdateSpentPU(Number(value) || 0)}
-          />
-        </Grid.Col>
-        <Grid.Col span={4}>
-          <div>
-            <Text size="sm" fw={500} className="mb-1">Dostępne</Text>
-            <Badge
-              size="xl"
-              variant="filled"
-              color={availablePU > 0 ? 'green' : 'gray'}
-              style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '1.125rem', padding: '0.5rem 0.75rem', width: '100%', display: 'flex', justifyContent: 'center' }}
-            >
-              {availablePU} / {totalPU}
-            </Badge>
-          </div>
-        </Grid.Col>
-      </Grid>
 
-      <Group justify="space-between" className="mb-1">
-        <Text size="sm" fw={600}>PU Podstawowe</Text>
-        <Text size="xs" c="dimmed">Łącznie {totalBasicPU} (1 na awans, tylko podst.)</Text>
-      </Group>
-      <Grid align="flex-end">
-        <Grid.Col span={4}>
-          <NumberInput
-            label="Zużyte PU podstawowe"
-            min={0}
-            value={spentBasicPU}
-            onChange={(value) => onUpdateSpentBasicPU(Number(value) || 0)}
-          />
-        </Grid.Col>
-        <Grid.Col span={4}>
-          <div>
-            <Text size="sm" fw={500} className="mb-1">Dostępne</Text>
-            <Badge
-              size="xl"
-              variant="filled"
-              color={availableBasicPU > 0 ? 'green' : 'gray'}
-              style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '1.125rem', padding: '0.5rem 0.75rem', width: '100%', display: 'flex', justifyContent: 'center' }}
-            >
-              {availableBasicPU} / {totalBasicPU}
-            </Badge>
-          </div>
-        </Grid.Col>
-      </Grid>
+      <Divider />
+
+      <PointBlock
+        title="PU"
+        description="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
+        total={totalPU}
+        spent={spentPU}
+        spentLabel="Zużyte PU"
+        onSpentChange={(value) => updateExperience({ spentPU: value })}
+      />
+
+      <PointBlock
+        title="PU Podstawowe"
+        description="Pula podstawowa (1 na awans, tylko umiejętności podstawowe)"
+        total={totalBasicPU}
+        spent={spentBasicPU}
+        spentLabel="Zużyte PU podstawowe"
+        onSpentChange={(value) => updateExperience({ spentBasicPU: value })}
+      />
     </Stack>
   );
 });

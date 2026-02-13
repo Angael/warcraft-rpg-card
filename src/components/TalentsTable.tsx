@@ -1,20 +1,14 @@
 import { Card, TextInput, Button, Stack, Grid, Group, Textarea, Switch, Badge, Accordion } from '@mantine/core';
-import { useState, memo, useMemo } from 'react';
+import { useState, memo } from 'react';
+import { useCharacterStore } from '@/store/characterStore';
 import type { Talent } from '@/types/schemas';
 
-interface TalentsTableProps {
-  talents: Talent[];
-  onAdd: (talent: Talent) => void;
-  onUpdate: (index: number, talent: Talent) => void;
-  onRemove: (index: number) => void;
-}
+export const TalentsTable = memo(function TalentsTable() {
+  const talents = useCharacterStore((state) => state.character.talents);
+  const addTalent = useCharacterStore((state) => state.addTalent);
+  const updateTalent = useCharacterStore((state) => state.updateTalent);
+  const removeTalent = useCharacterStore((state) => state.removeTalent);
 
-export const TalentsTable = memo(function TalentsTable({
-  talents,
-  onAdd,
-  onUpdate,
-  onRemove
-}: TalentsTableProps) {
   const [newTalent, setNewTalent] = useState<Talent>({
     name: '',
     tier: 5,
@@ -27,7 +21,7 @@ export const TalentsTable = memo(function TalentsTable({
 
   const handleAdd = () => {
     if (newTalent.name.trim()) {
-      onAdd({ ...newTalent, tier: currentTier });
+      addTalent({ ...newTalent, tier: currentTier });
       setNewTalent({
         name: '',
         tier: 5,
@@ -38,22 +32,17 @@ export const TalentsTable = memo(function TalentsTable({
     }
   };
 
-  // Group talents by tier
-  const talentsByTier = useMemo(() => {
-    const grouped: Record<number, Array<{ talent: Talent; index: number }>> = {
-      5: [],
-      10: [],
-      15: [],
-      20: [],
-      25: [],
-    };
+  const talentsByTier: Record<number, Array<{ talent: Talent; index: number }>> = {
+    5: [],
+    10: [],
+    15: [],
+    20: [],
+    25: [],
+  };
 
-    talents.forEach((talent, index) => {
-      grouped[talent.tier].push({ talent, index });
-    });
-
-    return grouped;
-  }, [talents]);
+  talents.forEach((talent, index) => {
+    talentsByTier[talent.tier].push({ talent, index });
+  });
 
   const tierLabels = {
     5: 'Poziom 5',
@@ -88,20 +77,20 @@ export const TalentsTable = memo(function TalentsTable({
                           <TextInput
                             label="Nazwa talentu"
                             value={talent.name}
-                            onChange={(e) => onUpdate(index, { ...talent, name: e.currentTarget.value })}
+                            onChange={(e) => updateTalent(index, { ...talent, name: e.currentTarget.value })}
                           />
                         </Grid.Col>
                         <Grid.Col span={7}>
                           <Textarea
                             label="Opis"
                             value={talent.description}
-                            onChange={(e) => onUpdate(index, { ...talent, description: e.currentTarget.value })}
+                            onChange={(e) => updateTalent(index, { ...talent, description: e.currentTarget.value })}
                             rows={2}
                           />
                         </Grid.Col>
                         <Grid.Col span={1}>
                           <div className="flex items-end h-full pb-2">
-                            <Button color="red" size="sm" fullWidth onClick={() => onRemove(index)}>
+                            <Button color="red" size="sm" fullWidth onClick={() => removeTalent(index)}>
                               ×
                             </Button>
                           </div>
@@ -110,7 +99,7 @@ export const TalentsTable = memo(function TalentsTable({
                           <Switch
                             label="Zdobyty"
                             checked={talent.acquired}
-                            onChange={(e) => onUpdate(index, { ...talent, acquired: e.currentTarget.checked })}
+                            onChange={(e) => updateTalent(index, { ...talent, acquired: e.currentTarget.checked })}
                           />
                         </Grid.Col>
                       </Grid>

@@ -1,15 +1,14 @@
 import { Card, TextInput, NumberInput, Button, Stack, Grid, Group } from '@mantine/core';
 import { useState, memo } from 'react';
+import { useCharacterStore } from '@/store/characterStore';
 import type { Weapon } from '@/types/schemas';
 
-interface WeaponsTableProps {
-  weapons: Weapon[];
-  onAdd: (weapon: Weapon) => void;
-  onUpdate: (index: number, weapon: Weapon) => void;
-  onRemove: (index: number) => void;
-}
+export const WeaponsTable = memo(function WeaponsTable() {
+  const weapons = useCharacterStore((state) => state.character.weapons);
+  const addWeapon = useCharacterStore((state) => state.addWeapon);
+  const updateWeapon = useCharacterStore((state) => state.updateWeapon);
+  const removeWeapon = useCharacterStore((state) => state.removeWeapon);
 
-export const WeaponsTable = memo(function WeaponsTable({ weapons, onAdd, onUpdate, onRemove }: WeaponsTableProps) {
   const [newWeapon, setNewWeapon] = useState<Weapon>({
     name: '',
     damage: '',
@@ -23,7 +22,7 @@ export const WeaponsTable = memo(function WeaponsTable({ weapons, onAdd, onUpdat
 
   const handleAdd = () => {
     if (newWeapon.name.trim()) {
-      onAdd(newWeapon);
+      addWeapon(newWeapon);
       setNewWeapon({
         name: '',
         damage: '',
@@ -45,7 +44,7 @@ export const WeaponsTable = memo(function WeaponsTable({ weapons, onAdd, onUpdat
               <TextInput
                 label="Nazwa broni"
                 value={weapon.name}
-                onChange={(e) => onUpdate(index, { ...weapon, name: e.currentTarget.value })}
+                onChange={(e) => updateWeapon(index, { ...weapon, name: e.currentTarget.value })}
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -53,14 +52,14 @@ export const WeaponsTable = memo(function WeaponsTable({ weapons, onAdd, onUpdat
                 label="Obrażenia"
                 placeholder="1d8+2"
                 value={weapon.damage}
-                onChange={(e) => onUpdate(index, { ...weapon, damage: e.currentTarget.value })}
+                onChange={(e) => updateWeapon(index, { ...weapon, damage: e.currentTarget.value })}
               />
             </Grid.Col>
             <Grid.Col span={2}>
               <NumberInput
                 label="Bonus do trafienia"
                 value={weapon.hitBonus}
-                onChange={(value) => onUpdate(index, { ...weapon, hitBonus: Number(value) || 0 })}
+                onChange={(value) => updateWeapon(index, { ...weapon, hitBonus: Number(value) || 0 })}
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -68,7 +67,7 @@ export const WeaponsTable = memo(function WeaponsTable({ weapons, onAdd, onUpdat
                 label="Krytyczne"
                 placeholder="19-20/x2"
                 value={weapon.critical}
-                onChange={(e) => onUpdate(index, { ...weapon, critical: e.currentTarget.value })}
+                onChange={(e) => updateWeapon(index, { ...weapon, critical: e.currentTarget.value })}
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -76,12 +75,12 @@ export const WeaponsTable = memo(function WeaponsTable({ weapons, onAdd, onUpdat
                 label="Zasięg"
                 placeholder="—"
                 value={weapon.range}
-                onChange={(e) => onUpdate(index, { ...weapon, range: e.currentTarget.value })}
+                onChange={(e) => updateWeapon(index, { ...weapon, range: e.currentTarget.value })}
               />
             </Grid.Col>
             <Grid.Col span={1}>
               <div className="flex items-end h-full pb-2">
-                <Button color="red" size="sm" fullWidth onClick={() => onRemove(index)}>
+                <Button color="red" size="sm" fullWidth onClick={() => removeWeapon(index)}>
                   ×
                 </Button>
               </div>
@@ -91,7 +90,7 @@ export const WeaponsTable = memo(function WeaponsTable({ weapons, onAdd, onUpdat
                 label="Notatki"
                 placeholder="Dodatkowe notatki o broni..."
                 value={weapon.notes}
-                onChange={(e) => onUpdate(index, { ...weapon, notes: e.currentTarget.value })}
+                onChange={(e) => updateWeapon(index, { ...weapon, notes: e.currentTarget.value })}
               />
             </Grid.Col>
           </Grid>
