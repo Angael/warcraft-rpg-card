@@ -15,7 +15,7 @@ import {
   ThemeIcon,
 } from "@mantine/core";
 import { Gift, Plus, Sparkles, Trash2 } from "lucide-react";
-import { memo } from "react";
+import { memo, useState } from "react";
 
 const TIERS = [5, 10, 15, 20, 25] as const;
 
@@ -49,6 +49,7 @@ export const TalentsTable = memo(function TalentsTable() {
   const addTalent = useCharacterStore((state) => state.addTalent);
   const updateTalent = useCharacterStore((state) => state.updateTalent);
   const removeTalent = useCharacterStore((state) => state.removeTalent);
+  const [isEditing, setIsEditing] = useState(false);
 
   const talentsByTier: Record<TalentTier, Array<{ talent: Talent; index: number }>> = {
     5: [],
@@ -68,12 +69,22 @@ export const TalentsTable = memo(function TalentsTable() {
     <Stack gap="sm">
       <Group justify="space-between">
         <Text size="sm" c="dimmed">
-          Dodawaj talenty wewnątrz konkretnego kręgu. Każdy talent zużywa 1-2 PU,
-          chyba że jest oznaczony jako darmowy.
+          {isEditing
+            ? "Tryb edycji: możesz dodawać i modyfikować talenty."
+            : "Tryb podglądu: widzisz tylko nazwę, opis i status talentu."}
         </Text>
-        <Badge color="blue" variant="light" size="lg">
-          Łącznie zużyte PU: {totalUsedPU}
-        </Badge>
+        <Group gap="sm">
+          {isEditing ? (
+            <Badge color="blue" variant="light" size="lg">
+              Łącznie zużyte PU: {totalUsedPU}
+            </Badge>
+          ) : null}
+          <Switch
+            label="Edytuj"
+            checked={isEditing}
+            onChange={(event) => setIsEditing(event.currentTarget.checked)}
+          />
+        </Group>
       </Group>
 
       <Accordion variant="separated" multiple defaultValue={["tier-5"]}>
@@ -93,9 +104,11 @@ export const TalentsTable = memo(function TalentsTable() {
                     <Badge variant="light" color="gray">
                       {tierTalents.length} talentów
                     </Badge>
-                    <Badge variant="light" color="cyan">
-                      PU kręgu: {tierUsedPU}
-                    </Badge>
+                    {isEditing ? (
+                      <Badge variant="light" color="cyan">
+                        PU kręgu: {tierUsedPU}
+                      </Badge>
+                    ) : null}
                   </Group>
                 </Group>
               </Accordion.Control>
@@ -120,112 +133,140 @@ export const TalentsTable = memo(function TalentsTable() {
                       >
                         <Stack gap="sm">
                           <Group align="flex-end" wrap="nowrap">
-                            <TextInput
-                              placeholder="Np. Mistrz kontrataku"
-                              value={talent.name}
-                              rightSection={
-                                talent.isPassive ? (
+                            {isEditing ? (
+                              <>
+                                <TextInput
+                                  placeholder="Np. Mistrz kontrataku"
+                                  value={talent.name}
+                                  rightSection={
+                                    talent.isPassive ? (
+                                      <ThemeIcon
+                                        size={20}
+                                        variant="light"
+                                        color="blue"
+                                        radius="xl"
+                                      >
+                                        <Sparkles size={12} />
+                                      </ThemeIcon>
+                                    ) : null
+                                  }
+                                  onChange={(e) =>
+                                    updateTalent(index, {
+                                      ...talent,
+                                      name: e.currentTarget.value,
+                                    })
+                                  }
+                                  style={{ flex: 1 }}
+                                />
+                                <ActionIcon
+                                  color="red"
+                                  variant="subtle"
+                                  aria-label="Usuń talent"
+                                  onClick={() => removeTalent(index)}
+                                  mb={2}
+                                >
+                                  <Trash2 size={16} />
+                                </ActionIcon>
+                              </>
+                            ) : (
+                              <Group gap="xs" align="center">
+                                <Text fw={600}>{talent.name || "Nowy talent"}</Text>
+                                {talent.isPassive ? (
                                   <ThemeIcon
-                                    size={20}
+                                    size={18}
                                     variant="light"
                                     color="blue"
                                     radius="xl"
                                   >
-                                    <Sparkles size={12} />
+                                    <Sparkles size={11} />
                                   </ThemeIcon>
-                                ) : null
-                              }
+                                ) : null}
+                              </Group>
+                            )}
+                          </Group>
+
+                          {isEditing ? (
+                            <Textarea
+                              placeholder="Co daje ten talent?"
+                              autosize
+                              minRows={2}
+                              maxRows={8}
+                              value={talent.description}
                               onChange={(e) =>
                                 updateTalent(index, {
                                   ...talent,
-                                  name: e.currentTarget.value,
+                                  description: e.currentTarget.value,
                                 })
                               }
-                              style={{ flex: 1 }}
                             />
-                            <ActionIcon
-                              color="red"
-                              variant="subtle"
-                              aria-label="Usuń talent"
-                              onClick={() => removeTalent(index)}
-                              mb={2}
-                            >
-                              <Trash2 size={16} />
-                            </ActionIcon>
-                          </Group>
+                          ) : (
+                            <Text size="sm" c={talent.description ? undefined : "dimmed"}>
+                              {talent.description || "Brak opisu."}
+                            </Text>
+                          )}
 
-                          <Textarea
-                            placeholder="Co daje ten talent?"
-                            autosize
-                            minRows={2}
-                            maxRows={8}
-                            value={talent.description}
-                            onChange={(e) =>
-                              updateTalent(index, {
-                                ...talent,
-                                description: e.currentTarget.value,
-                              })
-                            }
-                          />
+                          {isEditing ? (
+                            <Group justify="space-between" align="center" wrap="wrap">
+                              <Group gap="md" align="center">
+                                <Switch
+                                  label="Pasywny"
+                                  checked={talent.isPassive}
+                                  onChange={(e) =>
+                                    updateTalent(index, {
+                                      ...talent,
+                                      isPassive: e.currentTarget.checked,
+                                      acquired: !e.currentTarget.checked,
+                                    })
+                                  }
+                                />
+                                <Switch
+                                  label="Darmowy talent"
+                                  thumbIcon={
+                                    talent.isFree ? (
+                                      <Gift size={12} />
+                                    ) : undefined
+                                  }
+                                  checked={talent.isFree}
+                                  onChange={(e) =>
+                                    updateTalent(index, {
+                                      ...talent,
+                                      isFree: e.currentTarget.checked,
+                                    })
+                                  }
+                                />
+                              </Group>
 
-                          <Group justify="space-between" align="center" wrap="wrap">
-                            <Group gap="md" align="center">
-                              <Switch
-                                label="Pasywny"
-                                checked={talent.isPassive}
-                                onChange={(e) =>
-                                  updateTalent(index, {
-                                    ...talent,
-                                    isPassive: e.currentTarget.checked,
-                                    acquired: !e.currentTarget.checked,
-                                  })
-                                }
-                              />
-                              <Switch
-                                label="Darmowy talent"
-                                thumbIcon={
-                                  talent.isFree ? (
-                                    <Gift size={12} />
-                                  ) : undefined
-                                }
-                                checked={talent.isFree}
-                                onChange={(e) =>
-                                  updateTalent(index, {
-                                    ...talent,
-                                    isFree: e.currentTarget.checked,
-                                  })
-                                }
-                              />
+                              <Group gap="xs">
+                                <Badge variant="light" color="gray">
+                                  Koszt: {getTierCost(tier)} PU
+                                </Badge>
+                                <Badge
+                                  variant="light"
+                                  color={talent.isFree ? "teal" : "orange"}
+                                  size="lg"
+                                >
+                                  PU talentu: {getUsedPU(talent)}
+                                </Badge>
+                              </Group>
                             </Group>
-
-                            <Group gap="xs">
-                              <Badge variant="light" color="gray">
-                                Koszt: {getTierCost(tier)} PU
-                              </Badge>
-                              <Badge
-                                variant="light"
-                                color={talent.isFree ? "teal" : "orange"}
-                                size="lg"
-                              >
-                                PU talentu: {getUsedPU(talent)}
-                              </Badge>
-                            </Group>
-                          </Group>
+                          ) : null}
                         </Stack>
                       </Card>
                     ))
                   )}
 
-                  <Group justify="center" pt={4}>
-                    <Button
-                      size="xs"
-                      variant="light"
-                      leftSection={<Plus size={14} />}
-                      onClick={() => addTalent(createEmptyTalent(tier))}
-                    >
-                      Dodaj talent
-                    </Button>
-                  </Group>
+                  {isEditing ? (
+                    <Group justify="center" pt={4}>
+                      <Button
+                        size="xs"
+                        variant="light"
+                        leftSection={<Plus size={14} />}
+                        onClick={() => addTalent(createEmptyTalent(tier))}
+                      >
+                        Dodaj talent
+                      </Button>
+                    </Group>
+                  ) : null}
                 </Stack>
               </Accordion.Panel>
             </Accordion.Item>
