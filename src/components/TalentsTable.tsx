@@ -2,17 +2,47 @@ import { useCharacterStore } from "@/store/characterStore";
 import type { Talent } from "@/types/schemas";
 import {
   Accordion,
+  ActionIcon,
   Badge,
   Button,
   Card,
-  Grid,
   Group,
   Stack,
   Switch,
+  Text,
   TextInput,
   Textarea,
+  ThemeIcon,
 } from "@mantine/core";
-import { memo, useState } from "react";
+import { Gift, Plus, Sparkles, Trash2 } from "lucide-react";
+import { memo } from "react";
+
+const TIERS = [5, 10, 15, 20, 25] as const;
+
+type TalentTier = (typeof TIERS)[number];
+
+const TIER_LABELS: Record<TalentTier, string> = {
+  5: "Krąg I • Poziom 5",
+  10: "Krąg II • Poziom 10",
+  15: "Krąg III • Poziom 15",
+  20: "Krąg IV • Poziom 20",
+  25: "Krąg V • Poziom 25",
+};
+
+const createEmptyTalent = (tier: TalentTier): Talent => ({
+  name: "",
+  tier,
+  description: "",
+  acquired: true,
+  puCost: getTierCost(tier),
+  isFree: false,
+  isPassive: false,
+});
+
+const getTierCost = (tier: TalentTier): number => Math.floor(tier / 5);
+
+const getUsedPU = (talent: Talent): number =>
+  talent.isFree ? 0 : getTierCost(talent.tier as TalentTier);
 
 export const TalentsTable = memo(function TalentsTable() {
   const talents = useCharacterStore((state) => state.character.talents);
@@ -20,33 +50,7 @@ export const TalentsTable = memo(function TalentsTable() {
   const updateTalent = useCharacterStore((state) => state.updateTalent);
   const removeTalent = useCharacterStore((state) => state.removeTalent);
 
-  const [newTalent, setNewTalent] = useState<Talent>({
-    name: "",
-    tier: 5,
-    description: "",
-    acquired: false,
-  });
-
-  const [isAdding, setIsAdding] = useState(false);
-  const [currentTier, setCurrentTier] = useState<5 | 10 | 15 | 20 | 25>(5);
-
-  const handleAdd = () => {
-    if (newTalent.name.trim()) {
-      addTalent({ ...newTalent, tier: currentTier });
-      setNewTalent({
-        name: "",
-        tier: 5,
-        description: "",
-        acquired: false,
-      });
-      setIsAdding(false);
-    }
-  };
-
-  const talentsByTier: Record<
-    number,
-    Array<{ talent: Talent; index: number }>
-  > = {
+  const talentsByTier: Record<TalentTier, Array<{ talent: Talent; index: number }>> = {
     5: [],
     10: [],
     15: [],
@@ -58,57 +62,103 @@ export const TalentsTable = memo(function TalentsTable() {
     talentsByTier[talent.tier].push({ talent, index });
   });
 
-  const tierLabels = {
-    5: "Poziom 5",
-    10: "Poziom 10",
-    15: "Poziom 15",
-    20: "Poziom 20",
-    25: "Poziom 25",
-  };
+  const totalUsedPU = talents.reduce((sum, talent) => sum + getUsedPU(talent), 0);
 
   return (
-    <Stack gap="md">
-      <Accordion variant="contained" multiple>
-        {[5, 10, 15, 20, 25].map((tier) => (
-          <Accordion.Item key={tier} value={`tier-${tier}`}>
-            <Accordion.Control>
-              <div className="flex items-center justify-between">
-                <span>{tierLabels[tier as keyof typeof tierLabels]}</span>
-                <Badge color="blue" variant="light">
-                  {talentsByTier[tier].length} talentów
-                </Badge>
-              </div>
-            </Accordion.Control>
-            <Accordion.Panel>
-              <Stack gap="sm">
-                {talentsByTier[tier].length === 0 ? (
-                  <div className="text-center py-4 text-gray-500">
-                    Brak talentów na tym poziomie
-                  </div>
-                ) : (
-                  talentsByTier[tier].map(({ talent, index }) => (
-                    <Card
-                      key={index}
-                      withBorder
-                      padding="md"
-                      className={talent.acquired ? "bg-green-50" : "bg-gray-50"}
-                    >
-                      <Grid gutter="sm">
-                        <Grid.Col span={4}>
-                          <TextInput
-                            label="Nazwa talentu"
-                            value={talent.name}
-                            onChange={(e) =>
-                              updateTalent(index, {
-                                ...talent,
-                                name: e.currentTarget.value,
-                              })
-                            }
-                          />
-                        </Grid.Col>
-                        <Grid.Col span={7}>
+    <Stack gap="sm">
+      <Group justify="space-between">
+        <Text size="sm" c="dimmed">
+          Dodawaj talenty wewnątrz konkretnego kręgu. Każdy talent zużywa 1-2 PU,
+          chyba że jest oznaczony jako darmowy.
+        </Text>
+        <Badge color="blue" variant="light" size="lg">
+          Łącznie zużyte PU: {totalUsedPU}
+        </Badge>
+      </Group>
+
+      <Accordion variant="separated" multiple defaultValue={["tier-5"]}>
+        {TIERS.map((tier) => {
+          const tierTalents = talentsByTier[tier];
+          const tierUsedPU = tierTalents.reduce(
+            (sum, entry) => sum + getUsedPU(entry.talent),
+            0,
+          );
+
+          return (
+            <Accordion.Item key={tier} value={`tier-${tier}`}>
+              <Accordion.Control>
+                <Group justify="space-between" wrap="nowrap">
+                  <Text fw={700}>{TIER_LABELS[tier]}</Text>
+                  <Group gap="xs" wrap="nowrap">
+                    <Badge variant="light" color="gray">
+                      {tierTalents.length} talentów
+                    </Badge>
+                    <Badge variant="light" color="cyan">
+                      PU kręgu: {tierUsedPU}
+                    </Badge>
+                  </Group>
+                </Group>
+              </Accordion.Control>
+              <Accordion.Panel>
+                <Stack gap="sm">
+                  {tierTalents.length === 0 ? (
+                    <Text size="sm" c="dimmed" ta="center" py="md">
+                      Brak talentów w tym kręgu.
+                    </Text>
+                  ) : (
+                    tierTalents.map(({ talent, index }) => (
+                      <Card
+                        key={index}
+                        withBorder
+                        padding="sm"
+                        radius="md"
+                        style={{
+                          background: !talent.isPassive
+                            ? "linear-gradient(160deg, var(--mantine-color-teal-0), var(--mantine-color-gray-0))"
+                            : "var(--mantine-color-gray-0)",
+                        }}
+                      >
+                        <Stack gap="sm">
+                          <Group align="flex-end" wrap="nowrap">
+                            <TextInput
+                              placeholder="Np. Mistrz kontrataku"
+                              value={talent.name}
+                              rightSection={
+                                talent.isPassive ? (
+                                  <ThemeIcon
+                                    size={20}
+                                    variant="light"
+                                    color="blue"
+                                    radius="xl"
+                                  >
+                                    <Sparkles size={12} />
+                                  </ThemeIcon>
+                                ) : null
+                              }
+                              onChange={(e) =>
+                                updateTalent(index, {
+                                  ...talent,
+                                  name: e.currentTarget.value,
+                                })
+                              }
+                              style={{ flex: 1 }}
+                            />
+                            <ActionIcon
+                              color="red"
+                              variant="subtle"
+                              aria-label="Usuń talent"
+                              onClick={() => removeTalent(index)}
+                              mb={2}
+                            >
+                              <Trash2 size={16} />
+                            </ActionIcon>
+                          </Group>
+
                           <Textarea
-                            label="Opis"
+                            placeholder="Co daje ten talent?"
+                            autosize
+                            minRows={2}
+                            maxRows={8}
                             value={talent.description}
                             onChange={(e) =>
                               updateTalent(index, {
@@ -116,116 +166,72 @@ export const TalentsTable = memo(function TalentsTable() {
                                 description: e.currentTarget.value,
                               })
                             }
-                            rows={2}
                           />
-                        </Grid.Col>
-                        <Grid.Col span={1}>
-                          <div className="flex items-end h-full pb-2">
-                            <Button
-                              color="red"
-                              size="sm"
-                              fullWidth
-                              onClick={() => removeTalent(index)}
-                            >
-                              ×
-                            </Button>
-                          </div>
-                        </Grid.Col>
-                        <Grid.Col span={12}>
-                          <Switch
-                            label="Zdobyty"
-                            checked={talent.acquired}
-                            onChange={(e) =>
-                              updateTalent(index, {
-                                ...talent,
-                                acquired: e.currentTarget.checked,
-                              })
-                            }
-                          />
-                        </Grid.Col>
-                      </Grid>
-                    </Card>
-                  ))
-                )}
-              </Stack>
-            </Accordion.Panel>
-          </Accordion.Item>
-        ))}
-      </Accordion>
 
-      {isAdding ? (
-        <Card withBorder padding="md" className="bg-blue-50">
-          <Grid gutter="sm">
-            <Grid.Col span={12}>
-              <label className="text-sm font-medium mb-2 block">
-                Wybierz poziom
-              </label>
-              <Group>
-                {[5, 10, 15, 20, 25].map((tier) => (
-                  <Button
-                    key={tier}
-                    variant={currentTier === tier ? "filled" : "outline"}
-                    onClick={() =>
-                      setCurrentTier(tier as 5 | 10 | 15 | 20 | 25)
-                    }
-                    size="sm"
-                  >
-                    Poziom {tier}
-                  </Button>
-                ))}
-              </Group>
-            </Grid.Col>
-            <Grid.Col span={12}>
-              <TextInput
-                label="Nazwa talentu"
-                placeholder="Ulepszone trafienie krytyczne"
-                value={newTalent.name}
-                onChange={(e) =>
-                  setNewTalent({ ...newTalent, name: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={12}>
-              <Textarea
-                label="Opis"
-                placeholder="Opisz efekt talentu..."
-                value={newTalent.description}
-                onChange={(e) =>
-                  setNewTalent({
-                    ...newTalent,
-                    description: e.currentTarget.value,
-                  })
-                }
-                rows={3}
-              />
-            </Grid.Col>
-            <Grid.Col span={12}>
-              <Switch
-                label="Zdobyty"
-                checked={newTalent.acquired}
-                onChange={(e) =>
-                  setNewTalent({
-                    ...newTalent,
-                    acquired: e.currentTarget.checked,
-                  })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={12}>
-              <Group>
-                <Button onClick={handleAdd}>Dodaj talent</Button>
-                <Button variant="default" onClick={() => setIsAdding(false)}>
-                  Anuluj
-                </Button>
-              </Group>
-            </Grid.Col>
-          </Grid>
-        </Card>
-      ) : (
-        <Button variant="outline" onClick={() => setIsAdding(true)} fullWidth>
-          + Dodaj talent
-        </Button>
-      )}
+                          <Group justify="space-between" align="center" wrap="wrap">
+                            <Group gap="md" align="center">
+                              <Switch
+                                label="Pasywny"
+                                checked={talent.isPassive}
+                                onChange={(e) =>
+                                  updateTalent(index, {
+                                    ...talent,
+                                    isPassive: e.currentTarget.checked,
+                                    acquired: !e.currentTarget.checked,
+                                  })
+                                }
+                              />
+                              <Switch
+                                label="Darmowy talent"
+                                thumbIcon={
+                                  talent.isFree ? (
+                                    <Gift size={12} />
+                                  ) : undefined
+                                }
+                                checked={talent.isFree}
+                                onChange={(e) =>
+                                  updateTalent(index, {
+                                    ...talent,
+                                    isFree: e.currentTarget.checked,
+                                  })
+                                }
+                              />
+                            </Group>
+
+                            <Group gap="xs">
+                              <Badge variant="light" color="gray">
+                                Koszt: {getTierCost(tier)} PU
+                              </Badge>
+                              <Badge
+                                variant="light"
+                                color={talent.isFree ? "teal" : "orange"}
+                                size="lg"
+                              >
+                                PU talentu: {getUsedPU(talent)}
+                              </Badge>
+                            </Group>
+                          </Group>
+                        </Stack>
+                      </Card>
+                    ))
+                  )}
+
+                  <Group justify="center" pt={4}>
+                    <Button
+                      size="xs"
+                      variant="light"
+                      leftSection={<Plus size={14} />}
+                      onClick={() => addTalent(createEmptyTalent(tier))}
+                    >
+                      Dodaj talent
+                    </Button>
+                  </Group>
+                </Stack>
+              </Accordion.Panel>
+            </Accordion.Item>
+          );
+        })}
+      </Accordion>
     </Stack>
   );
 });

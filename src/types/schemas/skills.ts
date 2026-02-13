@@ -17,6 +17,9 @@ export const talentSchema = type({
   tier: "5|10|15|20|25", // Talent tier (Roman numerals V, X, XV, XX, XXV)
   description: "string",
   acquired: "boolean",
+  puCost: "number>=1", // PU cost for this talent
+  isFree: "boolean", // Free from race/class/spec; does not consume PU
+  isPassive: "boolean", // Passive talent marker
 });
 
 export type Talent = typeof talentSchema.infer;

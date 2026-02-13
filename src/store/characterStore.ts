@@ -122,6 +122,22 @@ const loadFromStorage = (): Character => {
         if (parsed.resources && parsed.resources.other === undefined) {
           parsed.resources.other = { name: "", current: 10, max: 10 };
         }
+        if (Array.isArray(parsed.talents)) {
+          parsed.talents = parsed.talents.map((talent: Record<string, unknown>) => ({
+            ...talent,
+            puCost:
+              typeof talent.puCost === "number" && Number.isFinite(talent.puCost)
+                ? Math.max(1, Math.floor(talent.puCost))
+                : Math.max(
+                    1,
+                    Math.floor(
+                      typeof talent.tier === "number" ? talent.tier / 5 : 1,
+                    ),
+                  ),
+            isFree: Boolean(talent.isFree),
+            isPassive: Boolean(talent.isPassive),
+          }));
+        }
       }
       // Check if characteristics have the new keys (migration from old format)
       if (parsed?.characteristics && !parsed.characteristics.WS) {
@@ -841,6 +857,22 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     importJSON: (json) => {
       try {
         const parsed = JSON.parse(json);
+        if (parsed && typeof parsed === "object" && Array.isArray(parsed.talents)) {
+          parsed.talents = parsed.talents.map((talent: Record<string, unknown>) => ({
+            ...talent,
+            puCost:
+              typeof talent.puCost === "number" && Number.isFinite(talent.puCost)
+                ? Math.max(1, Math.floor(talent.puCost))
+                : Math.max(
+                    1,
+                    Math.floor(
+                      typeof talent.tier === "number" ? talent.tier / 5 : 1,
+                    ),
+                  ),
+            isFree: Boolean(talent.isFree),
+            isPassive: Boolean(talent.isPassive),
+          }));
+        }
 
         if (!validateCharacter(parsed)) {
           return { success: false, error: "Invalid character data" };
