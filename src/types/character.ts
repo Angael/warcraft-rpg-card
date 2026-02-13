@@ -1,15 +1,21 @@
-import { type } from "arktype"
 import {
   characteristicsSchema,
-  resourcesSchema,
   combatStatsSchema,
+  createDefaultAbilities,
   createDefaultCharacteristic,
-  createDefaultResources,
   createDefaultCombatStats,
   createDefaultEquipment,
-  createDefaultAbilities,
-} from "@/types/schemas"
-import type { SkillsArray, TalentsArray, Equipment, Abilities, Weapon } from "@/types/schemas"
+  createDefaultResources,
+  resourcesSchema,
+} from "@/types/schemas";
+import type {
+  Abilities,
+  Equipment,
+  SkillsArray,
+  TalentsArray,
+  Weapon,
+} from "@/types/schemas";
+import { type } from "arktype";
 
 // Experience tracking
 export const experienceSchema = type({
@@ -18,9 +24,9 @@ export const experienceSchema = type({
   spentPU: "number>=0", // Spent skill points (PU)
   spentBasicPU: "number>=0", // Spent basic skill points (PU Podstawowe)
   sessionRawXP: "number>=0", // Raw XP from current session (before coefficient)
-})
+});
 
-export type Experience = typeof experienceSchema.infer
+export type Experience = typeof experienceSchema.infer;
 
 // Physical attributes
 export const physicalAttributesSchema = type({
@@ -30,73 +36,73 @@ export const physicalAttributesSchema = type({
   size: "string", // Size category
   gender: "string",
   appearance: "string",
-})
+});
 
-export type PhysicalAttributes = typeof physicalAttributesSchema.infer
+export type PhysicalAttributes = typeof physicalAttributesSchema.infer;
 
 // Main character type
 export interface Character {
   // Basic info
-  name: string
-  race: string
-  class: string
-  background: string
+  name: string;
+  race: string;
+  class: string;
+  background: string;
 
   // Physical attributes
-  physicalAttributes: PhysicalAttributes
+  physicalAttributes: PhysicalAttributes;
 
   // Experience & progression
-  experience: Experience
+  experience: Experience;
 
   // Core stats
-  characteristics: typeof characteristicsSchema.infer
+  characteristics: typeof characteristicsSchema.infer;
 
   // Resources (health, energy, etc.)
-  resources: typeof resourcesSchema.infer
+  resources: typeof resourcesSchema.infer;
 
   // Combat
-  combatStats: typeof combatStatsSchema.infer
-  weapons: Weapon[]
+  combatStats: typeof combatStatsSchema.infer;
+  weapons: Weapon[];
 
   // Skills & talents
-  skills: SkillsArray
-  talents: TalentsArray
+  skills: SkillsArray;
+  talents: TalentsArray;
 
   // Equipment
-  equipment: Equipment
+  equipment: Equipment;
 
   // Abilities
-  abilities: Abilities
+  abilities: Abilities;
 
   // Notes
-  notes: string
+  notes: string;
 }
 
 // Validation function for character
 export const validateCharacter = (data: unknown): data is Character => {
   try {
-    if (typeof data !== 'object' || data === null) return false
-    const char = data as Record<string, unknown>
+    if (typeof data !== "object" || data === null) return false;
+    const char = data as Record<string, unknown>;
 
     return (
-      typeof char.name === 'string' &&
-      typeof char.race === 'string' &&
-      typeof char.class === 'string' &&
-      typeof char.background === 'string' &&
-      typeof char.notes === 'string'
-    )
+      typeof char.name === "string" &&
+      typeof char.race === "string" &&
+      typeof char.class === "string" &&
+      typeof char.background === "string" &&
+      typeof char.notes === "string"
+    );
   } catch {
-    return false
+    return false;
   }
-}
+};
 
 // For backward compatibility - just returns data or throws
 export const characterSchema = (data: unknown): Character => {
   if (validateCharacter(data)) {
-    return data as Character
+    return data as Character;
   }
-  throw new Error("Invalid character data")
-}
+  throw new Error("Invalid character data");
+};
 
 // Helper to create a default character
 export const createDefaultCharacter = (): Character => ({
@@ -123,15 +129,15 @@ export const createDefaultCharacter = (): Character => ({
   },
 
   characteristics: {
-    "WS": createDefaultCharacteristic(),
-    "BS": createDefaultCharacteristic(),
-    "STR": createDefaultCharacteristic(),
-    "AGY": createDefaultCharacteristic(),
-    "STA": createDefaultCharacteristic(),
-    "INT": createDefaultCharacteristic(),
-    "SPT": createDefaultCharacteristic(),
-    "PER": createDefaultCharacteristic(),
-    "CHA": createDefaultCharacteristic(),
+    WS: createDefaultCharacteristic(),
+    BS: createDefaultCharacteristic(),
+    STR: createDefaultCharacteristic(),
+    AGY: createDefaultCharacteristic(),
+    STA: createDefaultCharacteristic(),
+    INT: createDefaultCharacteristic(),
+    SPT: createDefaultCharacteristic(),
+    PER: createDefaultCharacteristic(),
+    CHA: createDefaultCharacteristic(),
   },
 
   resources: createDefaultResources(),
@@ -149,4 +155,4 @@ export const createDefaultCharacter = (): Character => ({
   abilities: createDefaultAbilities(),
 
   notes: "",
-})
+});

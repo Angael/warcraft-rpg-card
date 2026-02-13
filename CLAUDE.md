@@ -22,7 +22,9 @@
 pnpm dev       # Start dev server
 pnpm build     # Build for production (tsc + vite build)
 pnpm preview   # Preview production build
-pnpm lint      # Run ESLint
+pnpm lint      # Run Biome linter
+pnpm format    # Format files with Biome
+pnpm lint:fix  # Biome check with --write --unsafe (auto-fix + format)
 ```
 
 ## Project Structure

@@ -1,8 +1,19 @@
-import { Card, TextInput, NumberInput, Button, Stack, Grid, Group, Select, Switch, Badge } from '@mantine/core';
-import { useState, memo } from 'react';
-import { useCharacterStore } from '@/store/characterStore';
-import type { Skill } from '@/types/schemas';
-import { CHARACTERISTICS } from '@/types/enums';
+import { useCharacterStore } from "@/store/characterStore";
+import { CHARACTERISTICS } from "@/types/enums";
+import type { Skill } from "@/types/schemas";
+import {
+  Badge,
+  Button,
+  Card,
+  Grid,
+  Group,
+  NumberInput,
+  Select,
+  Stack,
+  Switch,
+  TextInput,
+} from "@mantine/core";
+import { memo, useState } from "react";
 
 export const SkillsTable = memo(function SkillsTable() {
   const skills = useCharacterStore((state) => state.character.skills);
@@ -12,8 +23,8 @@ export const SkillsTable = memo(function SkillsTable() {
   const getSkillChance = useCharacterStore((state) => state.getSkillChance);
 
   const [newSkill, setNewSkill] = useState<Skill>({
-    name: '',
-    characteristic: 'SIŁ',
+    name: "",
+    characteristic: "SIŁ",
     rank: 0,
     bonus: 0,
     isAdvanced: false,
@@ -25,8 +36,8 @@ export const SkillsTable = memo(function SkillsTable() {
     if (newSkill.name.trim()) {
       addSkill(newSkill);
       setNewSkill({
-        name: '',
-        characteristic: 'SIŁ',
+        name: "",
+        characteristic: "SIŁ",
         rank: 0,
         bonus: 0,
         isAdvanced: false,
@@ -49,7 +60,9 @@ export const SkillsTable = memo(function SkillsTable() {
               <TextInput
                 label="Nazwa umiejętności"
                 value={skill.name}
-                onChange={(e) => updateSkill(index, { ...skill, name: e.currentTarget.value })}
+                onChange={(e) =>
+                  updateSkill(index, { ...skill, name: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -57,7 +70,12 @@ export const SkillsTable = memo(function SkillsTable() {
                 label="Cecha"
                 data={characteristicOptions}
                 value={skill.characteristic}
-                onChange={(value) => updateSkill(index, { ...skill, characteristic: value || 'SIŁ' })}
+                onChange={(value) =>
+                  updateSkill(index, {
+                    ...skill,
+                    characteristic: value || "SIŁ",
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -65,14 +83,18 @@ export const SkillsTable = memo(function SkillsTable() {
                 label="Ranga"
                 min={0}
                 value={skill.rank}
-                onChange={(value) => updateSkill(index, { ...skill, rank: Number(value) || 0 })}
+                onChange={(value) =>
+                  updateSkill(index, { ...skill, rank: Number(value) || 0 })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
               <NumberInput
                 label="Bonus"
                 value={skill.bonus}
-                onChange={(value) => updateSkill(index, { ...skill, bonus: Number(value) || 0 })}
+                onChange={(value) =>
+                  updateSkill(index, { ...skill, bonus: Number(value) || 0 })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -83,12 +105,12 @@ export const SkillsTable = memo(function SkillsTable() {
                   variant="filled"
                   color="cyan"
                   style={{
-                    fontFamily: 'JetBrains Mono, monospace',
-                    fontSize: '1rem',
-                    padding: '0.5rem 0.75rem',
-                    width: '100%',
-                    display: 'flex',
-                    justifyContent: 'center'
+                    fontFamily: "JetBrains Mono, monospace",
+                    fontSize: "1rem",
+                    padding: "0.5rem 0.75rem",
+                    width: "100%",
+                    display: "flex",
+                    justifyContent: "center",
                   }}
                 >
                   {getSkillChance(index)}%
@@ -97,7 +119,12 @@ export const SkillsTable = memo(function SkillsTable() {
             </Grid.Col>
             <Grid.Col span={1}>
               <div className="flex items-end h-full pb-2">
-                <Button color="red" size="sm" fullWidth onClick={() => removeSkill(index)}>
+                <Button
+                  color="red"
+                  size="sm"
+                  fullWidth
+                  onClick={() => removeSkill(index)}
+                >
                   ×
                 </Button>
               </div>
@@ -106,7 +133,12 @@ export const SkillsTable = memo(function SkillsTable() {
               <Switch
                 label="Umiejętność zaawansowana"
                 checked={skill.isAdvanced}
-                onChange={(e) => updateSkill(index, { ...skill, isAdvanced: e.currentTarget.checked })}
+                onChange={(e) =>
+                  updateSkill(index, {
+                    ...skill,
+                    isAdvanced: e.currentTarget.checked,
+                  })
+                }
               />
             </Grid.Col>
           </Grid>
@@ -121,7 +153,9 @@ export const SkillsTable = memo(function SkillsTable() {
                 label="Nazwa umiejętności"
                 placeholder="Akrobatyka"
                 value={newSkill.name}
-                onChange={(e) => setNewSkill({ ...newSkill, name: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewSkill({ ...newSkill, name: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -129,7 +163,9 @@ export const SkillsTable = memo(function SkillsTable() {
                 label="Cecha"
                 data={characteristicOptions}
                 value={newSkill.characteristic}
-                onChange={(value) => setNewSkill({ ...newSkill, characteristic: value || 'SIŁ' })}
+                onChange={(value) =>
+                  setNewSkill({ ...newSkill, characteristic: value || "SIŁ" })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -137,27 +173,38 @@ export const SkillsTable = memo(function SkillsTable() {
                 label="Ranga"
                 min={0}
                 value={newSkill.rank}
-                onChange={(value) => setNewSkill({ ...newSkill, rank: Number(value) || 0 })}
+                onChange={(value) =>
+                  setNewSkill({ ...newSkill, rank: Number(value) || 0 })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
               <NumberInput
                 label="Bonus"
                 value={newSkill.bonus}
-                onChange={(value) => setNewSkill({ ...newSkill, bonus: Number(value) || 0 })}
+                onChange={(value) =>
+                  setNewSkill({ ...newSkill, bonus: Number(value) || 0 })
+                }
               />
             </Grid.Col>
             <Grid.Col span={12}>
               <Switch
                 label="Umiejętność zaawansowana"
                 checked={newSkill.isAdvanced}
-                onChange={(e) => setNewSkill({ ...newSkill, isAdvanced: e.currentTarget.checked })}
+                onChange={(e) =>
+                  setNewSkill({
+                    ...newSkill,
+                    isAdvanced: e.currentTarget.checked,
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={12}>
               <Group>
                 <Button onClick={handleAdd}>Dodaj umiejętność</Button>
-                <Button variant="default" onClick={() => setIsAdding(false)}>Anuluj</Button>
+                <Button variant="default" onClick={() => setIsAdding(false)}>
+                  Anuluj
+                </Button>
               </Group>
             </Grid.Col>
           </Grid>

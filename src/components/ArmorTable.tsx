@@ -1,16 +1,25 @@
-import { Card, TextInput, NumberInput, Button, Stack, Grid, Group, Select } from '@mantine/core';
-import { useState, memo } from 'react';
-import { useCharacterStore } from '@/store/characterStore';
-import type { ArmorPiece } from '@/types/schemas';
+import { useCharacterStore } from "@/store/characterStore";
+import type { ArmorPiece } from "@/types/schemas";
+import {
+  Button,
+  Card,
+  Grid,
+  Group,
+  NumberInput,
+  Select,
+  Stack,
+  TextInput,
+} from "@mantine/core";
+import { memo, useState } from "react";
 
 const ARMOR_SLOTS = [
-  'Głowa',
-  'Tors',
-  'Ramiona',
-  'Ręce',
-  'Nogi',
-  'Stopy',
-  'Dodatek',
+  "Głowa",
+  "Tors",
+  "Ramiona",
+  "Ręce",
+  "Nogi",
+  "Stopy",
+  "Dodatek",
 ];
 
 export const ArmorTable = memo(function ArmorTable() {
@@ -20,11 +29,11 @@ export const ArmorTable = memo(function ArmorTable() {
   const removeArmor = useCharacterStore((state) => state.removeArmor);
 
   const [newArmor, setNewArmor] = useState<ArmorPiece>({
-    slot: 'Tors',
-    name: '',
+    slot: "Tors",
+    name: "",
     armorValue: 0,
     weight: 0,
-    notes: '',
+    notes: "",
   });
 
   const [isAdding, setIsAdding] = useState(false);
@@ -33,11 +42,11 @@ export const ArmorTable = memo(function ArmorTable() {
     if (newArmor.name.trim()) {
       addArmor(newArmor);
       setNewArmor({
-        slot: 'Tors',
-        name: '',
+        slot: "Tors",
+        name: "",
         armorValue: 0,
         weight: 0,
-        notes: '',
+        notes: "",
       });
       setIsAdding(false);
     }
@@ -53,14 +62,18 @@ export const ArmorTable = memo(function ArmorTable() {
                 label="Miejsce"
                 data={ARMOR_SLOTS}
                 value={piece.slot}
-                onChange={(value) => updateArmor(index, { ...piece, slot: value || 'Tors' })}
+                onChange={(value) =>
+                  updateArmor(index, { ...piece, slot: value || "Tors" })
+                }
               />
             </Grid.Col>
             <Grid.Col span={3}>
               <TextInput
                 label="Nazwa zbroi"
                 value={piece.name}
-                onChange={(e) => updateArmor(index, { ...piece, name: e.currentTarget.value })}
+                onChange={(e) =>
+                  updateArmor(index, { ...piece, name: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -68,7 +81,12 @@ export const ArmorTable = memo(function ArmorTable() {
                 label="Wartość zbroi"
                 min={0}
                 value={piece.armorValue}
-                onChange={(value) => updateArmor(index, { ...piece, armorValue: Number(value) || 0 })}
+                onChange={(value) =>
+                  updateArmor(index, {
+                    ...piece,
+                    armorValue: Number(value) || 0,
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -77,12 +95,19 @@ export const ArmorTable = memo(function ArmorTable() {
                 min={0}
                 step={0.1}
                 value={piece.weight}
-                onChange={(value) => updateArmor(index, { ...piece, weight: Number(value) || 0 })}
+                onChange={(value) =>
+                  updateArmor(index, { ...piece, weight: Number(value) || 0 })
+                }
               />
             </Grid.Col>
             <Grid.Col span={1}>
               <div className="flex items-end h-full pb-2">
-                <Button color="red" size="sm" fullWidth onClick={() => removeArmor(index)}>
+                <Button
+                  color="red"
+                  size="sm"
+                  fullWidth
+                  onClick={() => removeArmor(index)}
+                >
                   ×
                 </Button>
               </div>
@@ -92,7 +117,9 @@ export const ArmorTable = memo(function ArmorTable() {
                 label="Notatki"
                 placeholder="Specjalne właściwości, zaklęcia..."
                 value={piece.notes}
-                onChange={(e) => updateArmor(index, { ...piece, notes: e.currentTarget.value })}
+                onChange={(e) =>
+                  updateArmor(index, { ...piece, notes: e.currentTarget.value })
+                }
               />
             </Grid.Col>
           </Grid>
@@ -107,7 +134,9 @@ export const ArmorTable = memo(function ArmorTable() {
                 label="Miejsce"
                 data={ARMOR_SLOTS}
                 value={newArmor.slot}
-                onChange={(value) => setNewArmor({ ...newArmor, slot: value || 'Tors' })}
+                onChange={(value) =>
+                  setNewArmor({ ...newArmor, slot: value || "Tors" })
+                }
               />
             </Grid.Col>
             <Grid.Col span={3}>
@@ -115,7 +144,9 @@ export const ArmorTable = memo(function ArmorTable() {
                 label="Nazwa zbroi"
                 placeholder="Kolczuga"
                 value={newArmor.name}
-                onChange={(e) => setNewArmor({ ...newArmor, name: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewArmor({ ...newArmor, name: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -123,7 +154,9 @@ export const ArmorTable = memo(function ArmorTable() {
                 label="Wartość zbroi"
                 min={0}
                 value={newArmor.armorValue}
-                onChange={(value) => setNewArmor({ ...newArmor, armorValue: Number(value) || 0 })}
+                onChange={(value) =>
+                  setNewArmor({ ...newArmor, armorValue: Number(value) || 0 })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -132,7 +165,9 @@ export const ArmorTable = memo(function ArmorTable() {
                 min={0}
                 step={0.1}
                 value={newArmor.weight}
-                onChange={(value) => setNewArmor({ ...newArmor, weight: Number(value) || 0 })}
+                onChange={(value) =>
+                  setNewArmor({ ...newArmor, weight: Number(value) || 0 })
+                }
               />
             </Grid.Col>
             <Grid.Col span={12}>
@@ -140,13 +175,17 @@ export const ArmorTable = memo(function ArmorTable() {
                 label="Notatki"
                 placeholder="Specjalne właściwości, zaklęcia..."
                 value={newArmor.notes}
-                onChange={(e) => setNewArmor({ ...newArmor, notes: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewArmor({ ...newArmor, notes: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={12}>
               <Group>
                 <Button onClick={handleAdd}>Dodaj zbroję</Button>
-                <Button variant="default" onClick={() => setIsAdding(false)}>Anuluj</Button>
+                <Button variant="default" onClick={() => setIsAdding(false)}>
+                  Anuluj
+                </Button>
               </Group>
             </Grid.Col>
           </Grid>

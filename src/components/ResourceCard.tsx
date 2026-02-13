@@ -1,6 +1,6 @@
-import { Text, NumberInput, Progress, Group } from '@mantine/core';
-import { memo } from 'react';
-import type { Resource } from '@/types/schemas';
+import type { Resource } from "@/types/schemas";
+import { Group, NumberInput, Progress, Text } from "@mantine/core";
+import { memo } from "react";
 
 interface ResourceCardProps {
   title: string;
@@ -13,24 +13,29 @@ export const ResourceCard = memo(function ResourceCard({
   title,
   resource,
   color,
-  onUpdate
+  onUpdate,
 }: ResourceCardProps) {
-  const percentage = resource.max > 0
-    ? Math.min(100, (resource.current / resource.max) * 100)
-    : 0;
+  const percentage =
+    resource.max > 0
+      ? Math.min(100, (resource.current / resource.max) * 100)
+      : 0;
   const overMax = resource.current > resource.max;
 
   return (
     <div>
       <Group justify="space-between" className="mb-1">
-        <Text size="sm" fw={600}>{title}</Text>
-        <Text size="xs" c="dimmed">maks. {resource.max}</Text>
+        <Text size="sm" fw={600}>
+          {title}
+        </Text>
+        <Text size="xs" c="dimmed">
+          maks. {resource.max}
+        </Text>
       </Group>
       <Progress
         value={percentage}
         size="xl"
         radius="md"
-        color={overMax ? 'orange' : color}
+        color={overMax ? "orange" : color}
         className="mb-2"
       />
       <NumberInput
@@ -38,8 +43,8 @@ export const ResourceCard = memo(function ResourceCard({
         min={0}
         value={resource.current}
         onChange={(value) => onUpdate({ current: Number(value) || 0 })}
-        styles={{ input: { textAlign: 'center' } }}
-        error={overMax ? 'Ponad maks.' : undefined}
+        styles={{ input: { textAlign: "center" } }}
+        error={overMax ? "Ponad maks." : undefined}
       />
     </div>
   );

@@ -1,4 +1,4 @@
-import { type } from "arktype"
+import { type } from "arktype";
 
 // Single skill entry
 export const skillSchema = type({
@@ -7,9 +7,9 @@ export const skillSchema = type({
   rank: "number>=0", // Skill rank/level
   bonus: "number", // Additional bonuses
   isAdvanced: "boolean", // Advanced skill or basic
-})
+});
 
-export type Skill = typeof skillSchema.infer
+export type Skill = typeof skillSchema.infer;
 
 // Talent entry
 export const talentSchema = type({
@@ -17,27 +17,27 @@ export const talentSchema = type({
   tier: "5|10|15|20|25", // Talent tier (Roman numerals V, X, XV, XX, XXV)
   description: "string",
   acquired: "boolean",
-})
+});
 
-export type Talent = typeof talentSchema.infer
+export type Talent = typeof talentSchema.infer;
 
 // Arrays
-export type SkillsArray = Skill[]
-export type TalentsArray = Talent[]
+export type SkillsArray = Skill[];
+export type TalentsArray = Talent[];
 
 // Validators for arrays
 export const validateSkillsArray = (data: unknown): data is SkillsArray => {
-  if (!Array.isArray(data)) return false
-  return data.every(item => {
-    const result = skillSchema(item)
-    return !(result instanceof type.errors)
-  })
-}
+  if (!Array.isArray(data)) return false;
+  return data.every((item) => {
+    const result = skillSchema(item);
+    return !(result instanceof type.errors);
+  });
+};
 
 export const validateTalentsArray = (data: unknown): data is TalentsArray => {
-  if (!Array.isArray(data)) return false
-  return data.every(item => {
-    const result = talentSchema(item)
-    return !(result instanceof type.errors)
-  })
-}
+  if (!Array.isArray(data)) return false;
+  return data.every((item) => {
+    const result = talentSchema(item);
+    return !(result instanceof type.errors);
+  });
+};

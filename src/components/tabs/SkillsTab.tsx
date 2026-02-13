@@ -1,13 +1,15 @@
-import { Card, Title, Stack, Text } from '@mantine/core';
-import { SkillsTable } from '@/components/SkillsTable';
-import { TalentsTable } from '@/components/TalentsTable';
-import { SkillPointsPanel } from '@/components/SkillPointsPanel';
+import { SkillPointsPanel } from "@/components/SkillPointsPanel";
+import { SkillsTable } from "@/components/SkillsTable";
+import { TalentsTable } from "@/components/TalentsTable";
+import { Card, Stack, Text, Title } from "@mantine/core";
 
 export function SkillsTab() {
   return (
     <Stack gap="lg" pt="md">
       <Card withBorder padding="md">
-        <Title order={3} className="mb-4">Umiejętności</Title>
+        <Title order={3} className="mb-4">
+          Umiejętności
+        </Title>
         <Text size="sm" c="dimmed" className="mb-4">
           Szansa na sukces obliczana z modyfikatora cechy + ranga + bonus.
         </Text>
@@ -15,15 +17,20 @@ export function SkillsTab() {
       </Card>
 
       <Card withBorder padding="md">
-        <Title order={3} className="mb-4">Talenty</Title>
+        <Title order={3} className="mb-4">
+          Talenty
+        </Title>
         <Text size="sm" c="dimmed" className="mb-4">
-          Wybierz talenty na poziomach 5, 10, 15, 20 i 25. Talenty dają unikalne bonusy i zdolności.
+          Wybierz talenty na poziomach 5, 10, 15, 20 i 25. Talenty dają unikalne
+          bonusy i zdolności.
         </Text>
         <TalentsTable />
       </Card>
 
       <Card withBorder padding="md">
-        <Title order={3} className="mb-4">Punkty Umiejętności</Title>
+        <Title order={3} className="mb-4">
+          Punkty Umiejętności
+        </Title>
         <SkillPointsPanel />
       </Card>
     </Stack>

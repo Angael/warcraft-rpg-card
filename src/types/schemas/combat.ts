@@ -1,4 +1,4 @@
-import { type } from "arktype"
+import { type } from "arktype";
 
 // Weapon entry
 export const weaponSchema = type({
@@ -8,9 +8,9 @@ export const weaponSchema = type({
   critical: "string", // Critical range, e.g., "19-20/x2"
   range: "string", // Range (for ranged weapons)
   notes: "string",
-})
+});
 
-export type Weapon = typeof weaponSchema.infer
+export type Weapon = typeof weaponSchema.infer;
 
 // Combat statistics
 export const combatStatsSchema = type({
@@ -24,9 +24,9 @@ export const combatStatsSchema = type({
   movement: "number>=0", // Base movement
   charge: "number>=0", // Charge distance
   run: "number>=0", // Running distance
-})
+});
 
-export type CombatStats = typeof combatStatsSchema.infer
+export type CombatStats = typeof combatStatsSchema.infer;
 
 // Helper to create default combat stats
 export const createDefaultCombatStats = (): CombatStats => ({
@@ -39,4 +39,4 @@ export const createDefaultCombatStats = (): CombatStats => ({
   movement: 6,
   charge: 12,
   run: 18,
-})
+});

@@ -1,12 +1,12 @@
-import { type } from "arktype"
+import { type } from "arktype";
 
 // Resource with current/max values
 export const resourceSchema = type({
   current: "number>=0",
   max: "number>=0",
-})
+});
 
-export type Resource = typeof resourceSchema.infer
+export type Resource = typeof resourceSchema.infer;
 
 // All character resources
 export const resourcesSchema = type({
@@ -15,9 +15,9 @@ export const resourcesSchema = type({
   stamina: resourceSchema, // Wytrzymałość (Stamina Points)
   preparationPoints: "number>=0", // Punkty Przygotowania
   destinyPoints: "number>=0", // Punkty Przeznaczenia
-})
+});
 
-export type Resources = typeof resourcesSchema.infer
+export type Resources = typeof resourcesSchema.infer;
 
 // Helper to create default resources
 export const createDefaultResources = (): Resources => ({
@@ -26,4 +26,4 @@ export const createDefaultResources = (): Resources => ({
   stamina: { current: 10, max: 10 },
   preparationPoints: 0,
   destinyPoints: 0,
-})
+});

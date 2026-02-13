@@ -13,9 +13,9 @@ export const RACES = [
   "Nieumarły", // Undead
   "Elf Krwi", // Blood Elf
   "Pandaren",
-] as const
+] as const;
 
-export type Race = typeof RACES[number]
+export type Race = (typeof RACES)[number];
 
 // Classes
 export const CLASSES = [
@@ -31,25 +31,25 @@ export const CLASSES = [
   "Druid",
   "Łowca Demonów", // Demon Hunter
   "Rycerz Śmierci", // Death Knight
-] as const
+] as const;
 
-export type Class = typeof CLASSES[number]
+export type Class = (typeof CLASSES)[number];
 
 // Size categories
 export const SIZES = [
   "Mały", // Small
   "Średni", // Medium
   "Duży", // Large
-] as const
+] as const;
 
-export type Size = typeof SIZES[number]
+export type Size = (typeof SIZES)[number];
 
 // Size modifiers for health calculation
 export const SIZE_HEALTH_MODIFIERS: Record<Size, number> = {
-  "Mały": -1,
-  "Średni": 0,
-  "Duży": 1,
-}
+  Mały: -1,
+  Średni: 0,
+  Duży: 1,
+};
 
 // Characteristics (9 core stats)
 export const CHARACTERISTICS = [
@@ -62,19 +62,19 @@ export const CHARACTERISTICS = [
   "SPT",
   "PER",
   "CHA",
-] as const
+] as const;
 
-export type Characteristic = typeof CHARACTERISTICS[number]
+export type Characteristic = (typeof CHARACTERISTICS)[number];
 
 // Characteristic full names
 export const CHARACTERISTIC_NAMES: Record<Characteristic, string> = {
-  "WS": "Walka Wręcz",
-  "BS": "Strzelnictwo",
-  "STR": "Siła",
-  "AGY": "Zręczność",
-  "STA": "Żywotność",
-  "INT": "Inteligencja",
-  "SPT": "Duch",
-  "PER": "Percepcja",
-  "CHA": "Charyzma",
-}
+  WS: "Walka Wręcz",
+  BS: "Strzelnictwo",
+  STR: "Siła",
+  AGY: "Zręczność",
+  STA: "Żywotność",
+  INT: "Inteligencja",
+  SPT: "Duch",
+  PER: "Percepcja",
+  CHA: "Charyzma",
+};

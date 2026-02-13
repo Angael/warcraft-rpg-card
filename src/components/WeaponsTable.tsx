@@ -1,7 +1,15 @@
-import { Card, TextInput, NumberInput, Button, Stack, Grid, Group } from '@mantine/core';
-import { useState, memo } from 'react';
-import { useCharacterStore } from '@/store/characterStore';
-import type { Weapon } from '@/types/schemas';
+import { useCharacterStore } from "@/store/characterStore";
+import type { Weapon } from "@/types/schemas";
+import {
+  Button,
+  Card,
+  Grid,
+  Group,
+  NumberInput,
+  Stack,
+  TextInput,
+} from "@mantine/core";
+import { memo, useState } from "react";
 
 export const WeaponsTable = memo(function WeaponsTable() {
   const weapons = useCharacterStore((state) => state.character.weapons);
@@ -10,12 +18,12 @@ export const WeaponsTable = memo(function WeaponsTable() {
   const removeWeapon = useCharacterStore((state) => state.removeWeapon);
 
   const [newWeapon, setNewWeapon] = useState<Weapon>({
-    name: '',
-    damage: '',
+    name: "",
+    damage: "",
     hitBonus: 0,
-    critical: '',
-    range: '',
-    notes: '',
+    critical: "",
+    range: "",
+    notes: "",
   });
 
   const [isAdding, setIsAdding] = useState(false);
@@ -24,12 +32,12 @@ export const WeaponsTable = memo(function WeaponsTable() {
     if (newWeapon.name.trim()) {
       addWeapon(newWeapon);
       setNewWeapon({
-        name: '',
-        damage: '',
+        name: "",
+        damage: "",
         hitBonus: 0,
-        critical: '',
-        range: '',
-        notes: '',
+        critical: "",
+        range: "",
+        notes: "",
       });
       setIsAdding(false);
     }
@@ -44,7 +52,12 @@ export const WeaponsTable = memo(function WeaponsTable() {
               <TextInput
                 label="Nazwa broni"
                 value={weapon.name}
-                onChange={(e) => updateWeapon(index, { ...weapon, name: e.currentTarget.value })}
+                onChange={(e) =>
+                  updateWeapon(index, {
+                    ...weapon,
+                    name: e.currentTarget.value,
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -52,14 +65,24 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 label="Obrażenia"
                 placeholder="1d8+2"
                 value={weapon.damage}
-                onChange={(e) => updateWeapon(index, { ...weapon, damage: e.currentTarget.value })}
+                onChange={(e) =>
+                  updateWeapon(index, {
+                    ...weapon,
+                    damage: e.currentTarget.value,
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
               <NumberInput
                 label="Bonus do trafienia"
                 value={weapon.hitBonus}
-                onChange={(value) => updateWeapon(index, { ...weapon, hitBonus: Number(value) || 0 })}
+                onChange={(value) =>
+                  updateWeapon(index, {
+                    ...weapon,
+                    hitBonus: Number(value) || 0,
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -67,7 +90,12 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 label="Krytyczne"
                 placeholder="19-20/x2"
                 value={weapon.critical}
-                onChange={(e) => updateWeapon(index, { ...weapon, critical: e.currentTarget.value })}
+                onChange={(e) =>
+                  updateWeapon(index, {
+                    ...weapon,
+                    critical: e.currentTarget.value,
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -75,12 +103,22 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 label="Zasięg"
                 placeholder="—"
                 value={weapon.range}
-                onChange={(e) => updateWeapon(index, { ...weapon, range: e.currentTarget.value })}
+                onChange={(e) =>
+                  updateWeapon(index, {
+                    ...weapon,
+                    range: e.currentTarget.value,
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={1}>
               <div className="flex items-end h-full pb-2">
-                <Button color="red" size="sm" fullWidth onClick={() => removeWeapon(index)}>
+                <Button
+                  color="red"
+                  size="sm"
+                  fullWidth
+                  onClick={() => removeWeapon(index)}
+                >
                   ×
                 </Button>
               </div>
@@ -90,7 +128,12 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 label="Notatki"
                 placeholder="Dodatkowe notatki o broni..."
                 value={weapon.notes}
-                onChange={(e) => updateWeapon(index, { ...weapon, notes: e.currentTarget.value })}
+                onChange={(e) =>
+                  updateWeapon(index, {
+                    ...weapon,
+                    notes: e.currentTarget.value,
+                  })
+                }
               />
             </Grid.Col>
           </Grid>
@@ -105,7 +148,9 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 label="Nazwa broni"
                 placeholder="Miecz długi"
                 value={newWeapon.name}
-                onChange={(e) => setNewWeapon({ ...newWeapon, name: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewWeapon({ ...newWeapon, name: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -113,14 +158,18 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 label="Obrażenia"
                 placeholder="1d8+2"
                 value={newWeapon.damage}
-                onChange={(e) => setNewWeapon({ ...newWeapon, damage: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewWeapon({ ...newWeapon, damage: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
               <NumberInput
                 label="Bonus do trafienia"
                 value={newWeapon.hitBonus}
-                onChange={(value) => setNewWeapon({ ...newWeapon, hitBonus: Number(value) || 0 })}
+                onChange={(value) =>
+                  setNewWeapon({ ...newWeapon, hitBonus: Number(value) || 0 })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -128,7 +177,12 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 label="Krytyczne"
                 placeholder="19-20/x2"
                 value={newWeapon.critical}
-                onChange={(e) => setNewWeapon({ ...newWeapon, critical: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewWeapon({
+                    ...newWeapon,
+                    critical: e.currentTarget.value,
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={2}>
@@ -136,7 +190,9 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 label="Zasięg"
                 placeholder="—"
                 value={newWeapon.range}
-                onChange={(e) => setNewWeapon({ ...newWeapon, range: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewWeapon({ ...newWeapon, range: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={12}>
@@ -144,13 +200,17 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 label="Notatki"
                 placeholder="Dodatkowe notatki o broni..."
                 value={newWeapon.notes}
-                onChange={(e) => setNewWeapon({ ...newWeapon, notes: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewWeapon({ ...newWeapon, notes: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={12}>
               <Group>
                 <Button onClick={handleAdd}>Dodaj broń</Button>
-                <Button variant="default" onClick={() => setIsAdding(false)}>Anuluj</Button>
+                <Button variant="default" onClick={() => setIsAdding(false)}>
+                  Anuluj
+                </Button>
               </Group>
             </Grid.Col>
           </Grid>

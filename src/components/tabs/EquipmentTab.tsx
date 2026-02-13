@@ -1,16 +1,20 @@
-import { Card, Title, Stack, Grid, NumberInput, Text } from '@mantine/core';
-import { ArmorTable } from '@/components/ArmorTable';
-import { ItemsTable } from '@/components/ItemsTable';
-import { useCharacterStore } from '@/store/characterStore';
+import { ArmorTable } from "@/components/ArmorTable";
+import { ItemsTable } from "@/components/ItemsTable";
+import { useCharacterStore } from "@/store/characterStore";
+import { Card, Grid, NumberInput, Stack, Text, Title } from "@mantine/core";
 
 export function EquipmentTab() {
-  const currency = useCharacterStore((state) => state.character.equipment.currency);
+  const currency = useCharacterStore(
+    (state) => state.character.equipment.currency,
+  );
   const updateCurrency = useCharacterStore((state) => state.updateCurrency);
 
   return (
     <Stack gap="lg" pt="md">
       <Card withBorder padding="md">
-        <Title order={3} className="mb-4">Waluta</Title>
+        <Title order={3} className="mb-4">
+          Waluta
+        </Title>
         <Grid>
           <Grid.Col span={4}>
             <NumberInput
@@ -25,7 +29,9 @@ export function EquipmentTab() {
               label="Srebro"
               min={0}
               value={currency.silver}
-              onChange={(value) => updateCurrency({ silver: Number(value) || 0 })}
+              onChange={(value) =>
+                updateCurrency({ silver: Number(value) || 0 })
+              }
             />
           </Grid.Col>
           <Grid.Col span={4}>
@@ -33,14 +39,18 @@ export function EquipmentTab() {
               label="Miedź"
               min={0}
               value={currency.copper}
-              onChange={(value) => updateCurrency({ copper: Number(value) || 0 })}
+              onChange={(value) =>
+                updateCurrency({ copper: Number(value) || 0 })
+              }
             />
           </Grid.Col>
         </Grid>
       </Card>
 
       <Card withBorder padding="md">
-        <Title order={3} className="mb-4">Zbroja</Title>
+        <Title order={3} className="mb-4">
+          Zbroja
+        </Title>
         <Text size="sm" c="dimmed" className="mb-4">
           Załóż elementy zbroi, aby zwiększyć klasę pancerza i ochronę.
         </Text>
@@ -48,7 +58,9 @@ export function EquipmentTab() {
       </Card>
 
       <Card withBorder padding="md">
-        <Title order={3} className="mb-4">Przedmioty i ekwipunek</Title>
+        <Title order={3} className="mb-4">
+          Przedmioty i ekwipunek
+        </Title>
         <Text size="sm" c="dimmed" className="mb-4">
           Śledź noszone przedmioty, konsumpcyjne i wyposażenie postaci.
         </Text>

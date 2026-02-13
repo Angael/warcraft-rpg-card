@@ -18,7 +18,9 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`).
 - `pnpm dev`: start local dev server with HMR.
 - `pnpm build`: run TypeScript project build and production Vite build.
 - `pnpm preview`: serve the built app locally.
-- `pnpm lint`: run ESLint across the repository.
+- `pnpm lint`: run Biome linter.
+- `pnpm format`: format files with Biome formatter.
+- `pnpm lint:fix`: run Biome check with `--write --unsafe` (auto-fix + format in one step).
 
 ## Coding Style & Naming Conventions
 - Language: TypeScript (`.ts`/`.tsx`) with strict compiler settings.
@@ -26,7 +28,7 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`).
 - Components and types: `PascalCase` (`CharacteristicCard`, `Character`).
 - Variables/functions/hooks: `camelCase` (`calculateLevelUps`, `useCharacterStore`).
 - Path alias: prefer `@/*` imports for `src/*` (configured in `tsconfig.app.json`).
-- Linting: ESLint (`eslint.config.js`) with TypeScript + React Hooks rules; run `pnpm lint` before PRs.
+- Linting/formatting: Biome (`biome.json`); run `pnpm lint` before PRs and `pnpm lint:fix` for automatic fixes.
 
 ## Testing Guidelines
 Automated tests are not configured yet (`package.json` has no `test` script).

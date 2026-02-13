@@ -1,25 +1,25 @@
 import {
-  Card,
-  Title,
-  Stack,
-  Grid,
-  TextInput,
-  Select,
-  Textarea,
-  NumberInput,
-  Group,
-  Text,
-  Progress,
-  Badge,
-  Button
-} from "@mantine/core";
+  applyExperienceCoefficient,
+  calculateExperienceCoefficient,
+  calculateLevelUps,
+  calculateXPForNextLevel,
+} from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
 import {
-  calculateXPForNextLevel,
-  calculateExperienceCoefficient,
-  applyExperienceCoefficient,
-  calculateLevelUps
-} from "@/lib/calculations";
+  Badge,
+  Button,
+  Card,
+  Grid,
+  Group,
+  NumberInput,
+  Progress,
+  Select,
+  Stack,
+  Text,
+  TextInput,
+  Textarea,
+  Title,
+} from "@mantine/core";
 
 export function InfoTab() {
   const name = useCharacterStore((state) => state.character.name);
@@ -28,28 +28,28 @@ export function InfoTab() {
   const background = useCharacterStore((state) => state.character.background);
   const notes = useCharacterStore((state) => state.character.notes);
   const physicalAttributes = useCharacterStore(
-    (state) => state.character.physicalAttributes
+    (state) => state.character.physicalAttributes,
   );
   const experience = useCharacterStore((state) => state.character.experience);
   const updateBasicInfo = useCharacterStore((state) => state.updateBasicInfo);
   const updatePhysicalAttributes = useCharacterStore(
-    (state) => state.updatePhysicalAttributes
+    (state) => state.updatePhysicalAttributes,
   );
   const updateExperience = useCharacterStore((state) => state.updateExperience);
   const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal
+    (state) => state.getCharacteristicTotal,
   );
 
   const intTotal = getCharacteristicTotal("INT");
   const expCoefficient = calculateExperienceCoefficient(intTotal);
   const sessionEffectiveXP = applyExperienceCoefficient(
     experience.sessionRawXP,
-    intTotal
+    intTotal,
   );
   const sessionLevelUp = calculateLevelUps(
     experience.level,
     experience.currentXP,
-    sessionEffectiveXP
+    sessionEffectiveXP,
   );
   const levelsGained = sessionLevelUp.newLevel - experience.level;
   const nextLevelXP = calculateXPForNextLevel(experience.level);
@@ -59,7 +59,7 @@ export function InfoTab() {
     updateExperience({
       level: sessionLevelUp.newLevel,
       currentXP: sessionLevelUp.remainingXP,
-      sessionRawXP: 0
+      sessionRawXP: 0,
     });
   };
 
@@ -99,7 +99,9 @@ export function InfoTab() {
                 label="Rasa"
                 placeholder="Wpisz rasę"
                 value={race}
-                onChange={(e) => updateBasicInfo({ race: e.currentTarget.value })}
+                onChange={(e) =>
+                  updateBasicInfo({ race: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={4}>
@@ -262,7 +264,7 @@ export function InfoTab() {
                   style={{
                     fontFamily: "JetBrains Mono, monospace",
                     fontSize: "1rem",
-                    padding: "0.5rem 0.75rem"
+                    padding: "0.5rem 0.75rem",
                   }}
                 >
                   {sessionEffectiveXP} PD
@@ -281,7 +283,7 @@ export function InfoTab() {
                     color="green"
                     style={{
                       fontFamily: "JetBrains Mono, monospace",
-                      fontSize: "1rem"
+                      fontSize: "1rem",
                     }}
                   >
                     +{levelsGained}{" "}

@@ -1,7 +1,18 @@
-import { Card, TextInput, Button, Stack, Grid, Group, Textarea, Switch, Badge, Accordion } from '@mantine/core';
-import { useState, memo } from 'react';
-import { useCharacterStore } from '@/store/characterStore';
-import type { Talent } from '@/types/schemas';
+import { useCharacterStore } from "@/store/characterStore";
+import type { Talent } from "@/types/schemas";
+import {
+  Accordion,
+  Badge,
+  Button,
+  Card,
+  Grid,
+  Group,
+  Stack,
+  Switch,
+  TextInput,
+  Textarea,
+} from "@mantine/core";
+import { memo, useState } from "react";
 
 export const TalentsTable = memo(function TalentsTable() {
   const talents = useCharacterStore((state) => state.character.talents);
@@ -10,9 +21,9 @@ export const TalentsTable = memo(function TalentsTable() {
   const removeTalent = useCharacterStore((state) => state.removeTalent);
 
   const [newTalent, setNewTalent] = useState<Talent>({
-    name: '',
+    name: "",
     tier: 5,
-    description: '',
+    description: "",
     acquired: false,
   });
 
@@ -23,16 +34,19 @@ export const TalentsTable = memo(function TalentsTable() {
     if (newTalent.name.trim()) {
       addTalent({ ...newTalent, tier: currentTier });
       setNewTalent({
-        name: '',
+        name: "",
         tier: 5,
-        description: '',
+        description: "",
         acquired: false,
       });
       setIsAdding(false);
     }
   };
 
-  const talentsByTier: Record<number, Array<{ talent: Talent; index: number }>> = {
+  const talentsByTier: Record<
+    number,
+    Array<{ talent: Talent; index: number }>
+  > = {
     5: [],
     10: [],
     15: [],
@@ -45,11 +59,11 @@ export const TalentsTable = memo(function TalentsTable() {
   });
 
   const tierLabels = {
-    5: 'Poziom 5',
-    10: 'Poziom 10',
-    15: 'Poziom 15',
-    20: 'Poziom 20',
-    25: 'Poziom 25',
+    5: "Poziom 5",
+    10: "Poziom 10",
+    15: "Poziom 15",
+    20: "Poziom 20",
+    25: "Poziom 25",
   };
 
   return (
@@ -68,29 +82,51 @@ export const TalentsTable = memo(function TalentsTable() {
             <Accordion.Panel>
               <Stack gap="sm">
                 {talentsByTier[tier].length === 0 ? (
-                  <div className="text-center py-4 text-gray-500">Brak talentów na tym poziomie</div>
+                  <div className="text-center py-4 text-gray-500">
+                    Brak talentów na tym poziomie
+                  </div>
                 ) : (
                   talentsByTier[tier].map(({ talent, index }) => (
-                    <Card key={index} withBorder padding="md" className={talent.acquired ? 'bg-green-50' : 'bg-gray-50'}>
+                    <Card
+                      key={index}
+                      withBorder
+                      padding="md"
+                      className={talent.acquired ? "bg-green-50" : "bg-gray-50"}
+                    >
                       <Grid gutter="sm">
                         <Grid.Col span={4}>
                           <TextInput
                             label="Nazwa talentu"
                             value={talent.name}
-                            onChange={(e) => updateTalent(index, { ...talent, name: e.currentTarget.value })}
+                            onChange={(e) =>
+                              updateTalent(index, {
+                                ...talent,
+                                name: e.currentTarget.value,
+                              })
+                            }
                           />
                         </Grid.Col>
                         <Grid.Col span={7}>
                           <Textarea
                             label="Opis"
                             value={talent.description}
-                            onChange={(e) => updateTalent(index, { ...talent, description: e.currentTarget.value })}
+                            onChange={(e) =>
+                              updateTalent(index, {
+                                ...talent,
+                                description: e.currentTarget.value,
+                              })
+                            }
                             rows={2}
                           />
                         </Grid.Col>
                         <Grid.Col span={1}>
                           <div className="flex items-end h-full pb-2">
-                            <Button color="red" size="sm" fullWidth onClick={() => removeTalent(index)}>
+                            <Button
+                              color="red"
+                              size="sm"
+                              fullWidth
+                              onClick={() => removeTalent(index)}
+                            >
                               ×
                             </Button>
                           </div>
@@ -99,7 +135,12 @@ export const TalentsTable = memo(function TalentsTable() {
                           <Switch
                             label="Zdobyty"
                             checked={talent.acquired}
-                            onChange={(e) => updateTalent(index, { ...talent, acquired: e.currentTarget.checked })}
+                            onChange={(e) =>
+                              updateTalent(index, {
+                                ...talent,
+                                acquired: e.currentTarget.checked,
+                              })
+                            }
                           />
                         </Grid.Col>
                       </Grid>
@@ -116,13 +157,17 @@ export const TalentsTable = memo(function TalentsTable() {
         <Card withBorder padding="md" className="bg-blue-50">
           <Grid gutter="sm">
             <Grid.Col span={12}>
-              <label className="text-sm font-medium mb-2 block">Wybierz poziom</label>
+              <label className="text-sm font-medium mb-2 block">
+                Wybierz poziom
+              </label>
               <Group>
                 {[5, 10, 15, 20, 25].map((tier) => (
                   <Button
                     key={tier}
-                    variant={currentTier === tier ? 'filled' : 'outline'}
-                    onClick={() => setCurrentTier(tier as 5 | 10 | 15 | 20 | 25)}
+                    variant={currentTier === tier ? "filled" : "outline"}
+                    onClick={() =>
+                      setCurrentTier(tier as 5 | 10 | 15 | 20 | 25)
+                    }
                     size="sm"
                   >
                     Poziom {tier}
@@ -135,7 +180,9 @@ export const TalentsTable = memo(function TalentsTable() {
                 label="Nazwa talentu"
                 placeholder="Ulepszone trafienie krytyczne"
                 value={newTalent.name}
-                onChange={(e) => setNewTalent({ ...newTalent, name: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewTalent({ ...newTalent, name: e.currentTarget.value })
+                }
               />
             </Grid.Col>
             <Grid.Col span={12}>
@@ -143,7 +190,12 @@ export const TalentsTable = memo(function TalentsTable() {
                 label="Opis"
                 placeholder="Opisz efekt talentu..."
                 value={newTalent.description}
-                onChange={(e) => setNewTalent({ ...newTalent, description: e.currentTarget.value })}
+                onChange={(e) =>
+                  setNewTalent({
+                    ...newTalent,
+                    description: e.currentTarget.value,
+                  })
+                }
                 rows={3}
               />
             </Grid.Col>
@@ -151,13 +203,20 @@ export const TalentsTable = memo(function TalentsTable() {
               <Switch
                 label="Zdobyty"
                 checked={newTalent.acquired}
-                onChange={(e) => setNewTalent({ ...newTalent, acquired: e.currentTarget.checked })}
+                onChange={(e) =>
+                  setNewTalent({
+                    ...newTalent,
+                    acquired: e.currentTarget.checked,
+                  })
+                }
               />
             </Grid.Col>
             <Grid.Col span={12}>
               <Group>
                 <Button onClick={handleAdd}>Dodaj talent</Button>
-                <Button variant="default" onClick={() => setIsAdding(false)}>Anuluj</Button>
+                <Button variant="default" onClick={() => setIsAdding(false)}>
+                  Anuluj
+                </Button>
               </Group>
             </Grid.Col>
           </Grid>

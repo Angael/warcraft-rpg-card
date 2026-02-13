@@ -1,3 +1,5 @@
+import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
+import { useCharacterStore } from "@/store/characterStore";
 import {
   Badge,
   Card,
@@ -6,11 +8,9 @@ import {
   Group,
   NumberInput,
   Stack,
-  Text
-} from '@mantine/core';
-import { memo } from 'react';
-import { useCharacterStore } from '@/store/characterStore';
-import { calculateTotalPU, calculateTotalBasicPU } from '@/lib/calculations';
+  Text,
+} from "@mantine/core";
+import { memo } from "react";
 
 type PointBlockProps = {
   title: string;
@@ -38,13 +38,15 @@ function PointBlock({
         <Group justify="space-between" align="flex-start">
           <div>
             <Text fw={700}>{title}</Text>
-            <Text size="xs" c="dimmed">{description}</Text>
+            <Text size="xs" c="dimmed">
+              {description}
+            </Text>
           </div>
           <Badge
             size="lg"
-            variant={overspent ? 'filled' : 'light'}
-            color={overspent ? 'red' : remaining > 0 ? 'green' : 'gray'}
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            variant={overspent ? "filled" : "light"}
+            color={overspent ? "red" : remaining > 0 ? "green" : "gray"}
+            style={{ fontFamily: "JetBrains Mono, monospace" }}
           >
             Pozostało: {remaining}
           </Badge>
@@ -61,8 +63,10 @@ function PointBlock({
             />
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 4 }}>
-            <Text size="xs" c="dimmed">Łącznie</Text>
-            <Text fw={700} style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+            <Text size="xs" c="dimmed">
+              Łącznie
+            </Text>
+            <Text fw={700} style={{ fontFamily: "JetBrains Mono, monospace" }}>
               {total}
             </Text>
           </Grid.Col>
@@ -80,26 +84,34 @@ function PointBlock({
 
 export const SkillPointsPanel = memo(function SkillPointsPanel() {
   const level = useCharacterStore((state) => state.character.experience.level);
-  const spentPU = useCharacterStore((state) => state.character.experience.spentPU);
-  const spentBasicPU = useCharacterStore((state) => state.character.experience.spentBasicPU);
+  const spentPU = useCharacterStore(
+    (state) => state.character.experience.spentPU,
+  );
+  const spentBasicPU = useCharacterStore(
+    (state) => state.character.experience.spentBasicPU,
+  );
   const updateExperience = useCharacterStore((state) => state.updateExperience);
 
   const totalPU = calculateTotalPU(level);
   const totalBasicPU = calculateTotalBasicPU(level);
-  const totalRemaining = (totalPU - spentPU) + (totalBasicPU - spentBasicPU);
+  const totalRemaining = totalPU - spentPU + (totalBasicPU - spentBasicPU);
 
   return (
     <Stack gap="md">
       <Group justify="space-between" align="center">
         <div>
           <Text fw={700}>Zarządzanie punktami</Text>
-          <Text size="xs" c="dimmed">Poziom postaci: {level}</Text>
+          <Text size="xs" c="dimmed">
+            Poziom postaci: {level}
+          </Text>
         </div>
         <Badge
           size="lg"
-          variant={totalRemaining < 0 ? 'filled' : 'light'}
-          color={totalRemaining < 0 ? 'red' : totalRemaining > 0 ? 'green' : 'gray'}
-          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+          variant={totalRemaining < 0 ? "filled" : "light"}
+          color={
+            totalRemaining < 0 ? "red" : totalRemaining > 0 ? "green" : "gray"
+          }
+          style={{ fontFamily: "JetBrains Mono, monospace" }}
         >
           Suma pozostałych: {totalRemaining}
         </Badge>

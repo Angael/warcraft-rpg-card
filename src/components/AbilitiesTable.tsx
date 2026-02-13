@@ -1,30 +1,48 @@
-import { Card, TextInput, Button, Stack, Grid, Group, Textarea } from '@mantine/core';
-import { useState, memo } from 'react';
-import { useCharacterStore } from '@/store/characterStore';
-import type { Ability, PermanentBonus } from '@/types/schemas';
+import { useCharacterStore } from "@/store/characterStore";
+import type { Ability, PermanentBonus } from "@/types/schemas";
+import {
+  Button,
+  Card,
+  Grid,
+  Group,
+  Stack,
+  TextInput,
+  Textarea,
+} from "@mantine/core";
+import { memo, useState } from "react";
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
-  const abilities = useCharacterStore((state) => state.character.abilities.abilities);
-  const permanentBonuses = useCharacterStore((state) => state.character.abilities.permanentBonuses);
+  const abilities = useCharacterStore(
+    (state) => state.character.abilities.abilities,
+  );
+  const permanentBonuses = useCharacterStore(
+    (state) => state.character.abilities.permanentBonuses,
+  );
   const addAbility = useCharacterStore((state) => state.addAbility);
   const updateAbility = useCharacterStore((state) => state.updateAbility);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
-  const addPermanentBonus = useCharacterStore((state) => state.addPermanentBonus);
-  const updatePermanentBonus = useCharacterStore((state) => state.updatePermanentBonus);
-  const removePermanentBonus = useCharacterStore((state) => state.removePermanentBonus);
+  const addPermanentBonus = useCharacterStore(
+    (state) => state.addPermanentBonus,
+  );
+  const updatePermanentBonus = useCharacterStore(
+    (state) => state.updatePermanentBonus,
+  );
+  const removePermanentBonus = useCharacterStore(
+    (state) => state.removePermanentBonus,
+  );
 
   const [newAbility, setNewAbility] = useState<Ability>({
-    name: '',
-    type: '',
-    description: '',
-    cost: '',
-    cooldown: '',
+    name: "",
+    type: "",
+    description: "",
+    cost: "",
+    cooldown: "",
   });
 
   const [newBonus, setNewBonus] = useState<PermanentBonus>({
-    name: '',
-    description: '',
-    effect: '',
+    name: "",
+    description: "",
+    effect: "",
   });
 
   const [isAddingAbility, setIsAddingAbility] = useState(false);
@@ -34,11 +52,11 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     if (newAbility.name.trim()) {
       addAbility(newAbility);
       setNewAbility({
-        name: '',
-        type: '',
-        description: '',
-        cost: '',
-        cooldown: '',
+        name: "",
+        type: "",
+        description: "",
+        cost: "",
+        cooldown: "",
       });
       setIsAddingAbility(false);
     }
@@ -48,9 +66,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     if (newBonus.name.trim()) {
       addPermanentBonus(newBonus);
       setNewBonus({
-        name: '',
-        description: '',
-        effect: '',
+        name: "",
+        description: "",
+        effect: "",
       });
       setIsAddingBonus(false);
     }
@@ -68,7 +86,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                   <TextInput
                     label="Nazwa zdolności"
                     value={ability.name}
-                    onChange={(e) => updateAbility(index, { ...ability, name: e.currentTarget.value })}
+                    onChange={(e) =>
+                      updateAbility(index, {
+                        ...ability,
+                        name: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={2}>
@@ -76,7 +99,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Typ"
                     placeholder="Zaklęcie, Zdolność"
                     value={ability.type}
-                    onChange={(e) => updateAbility(index, { ...ability, type: e.currentTarget.value })}
+                    onChange={(e) =>
+                      updateAbility(index, {
+                        ...ability,
+                        type: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={2}>
@@ -84,7 +112,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Koszt"
                     placeholder="5 Energii"
                     value={ability.cost}
-                    onChange={(e) => updateAbility(index, { ...ability, cost: e.currentTarget.value })}
+                    onChange={(e) =>
+                      updateAbility(index, {
+                        ...ability,
+                        cost: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={2}>
@@ -92,12 +125,22 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Czas odnowienia"
                     placeholder="1 tura"
                     value={ability.cooldown}
-                    onChange={(e) => updateAbility(index, { ...ability, cooldown: e.currentTarget.value })}
+                    onChange={(e) =>
+                      updateAbility(index, {
+                        ...ability,
+                        cooldown: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={2}>
                   <div className="flex items-end h-full pb-2">
-                    <Button color="red" size="sm" fullWidth onClick={() => removeAbility(index)}>
+                    <Button
+                      color="red"
+                      size="sm"
+                      fullWidth
+                      onClick={() => removeAbility(index)}
+                    >
                       ×
                     </Button>
                   </div>
@@ -107,7 +150,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Opis"
                     placeholder="Opisz efekt zdolności..."
                     value={ability.description}
-                    onChange={(e) => updateAbility(index, { ...ability, description: e.currentTarget.value })}
+                    onChange={(e) =>
+                      updateAbility(index, {
+                        ...ability,
+                        description: e.currentTarget.value,
+                      })
+                    }
                     rows={2}
                   />
                 </Grid.Col>
@@ -123,7 +171,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Nazwa zdolności"
                     placeholder="Kula ognia"
                     value={newAbility.name}
-                    onChange={(e) => setNewAbility({ ...newAbility, name: e.currentTarget.value })}
+                    onChange={(e) =>
+                      setNewAbility({
+                        ...newAbility,
+                        name: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={2}>
@@ -131,7 +184,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Typ"
                     placeholder="Zaklęcie"
                     value={newAbility.type}
-                    onChange={(e) => setNewAbility({ ...newAbility, type: e.currentTarget.value })}
+                    onChange={(e) =>
+                      setNewAbility({
+                        ...newAbility,
+                        type: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={2}>
@@ -139,7 +197,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Koszt"
                     placeholder="10 Energii"
                     value={newAbility.cost}
-                    onChange={(e) => setNewAbility({ ...newAbility, cost: e.currentTarget.value })}
+                    onChange={(e) =>
+                      setNewAbility({
+                        ...newAbility,
+                        cost: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={2}>
@@ -147,7 +210,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Czas odnowienia"
                     placeholder="3 tury"
                     value={newAbility.cooldown}
-                    onChange={(e) => setNewAbility({ ...newAbility, cooldown: e.currentTarget.value })}
+                    onChange={(e) =>
+                      setNewAbility({
+                        ...newAbility,
+                        cooldown: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={12}>
@@ -155,20 +223,34 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Opis"
                     placeholder="Opisz efekt zdolności..."
                     value={newAbility.description}
-                    onChange={(e) => setNewAbility({ ...newAbility, description: e.currentTarget.value })}
+                    onChange={(e) =>
+                      setNewAbility({
+                        ...newAbility,
+                        description: e.currentTarget.value,
+                      })
+                    }
                     rows={2}
                   />
                 </Grid.Col>
                 <Grid.Col span={12}>
                   <Group>
                     <Button onClick={handleAddAbility}>Dodaj zdolność</Button>
-                    <Button variant="default" onClick={() => setIsAddingAbility(false)}>Anuluj</Button>
+                    <Button
+                      variant="default"
+                      onClick={() => setIsAddingAbility(false)}
+                    >
+                      Anuluj
+                    </Button>
                   </Group>
                 </Grid.Col>
               </Grid>
             </Card>
           ) : (
-            <Button variant="outline" onClick={() => setIsAddingAbility(true)} fullWidth>
+            <Button
+              variant="outline"
+              onClick={() => setIsAddingAbility(true)}
+              fullWidth
+            >
               + Dodaj zdolność
             </Button>
           )}
@@ -185,7 +267,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                   <TextInput
                     label="Nazwa bonusu"
                     value={bonus.name}
-                    onChange={(e) => updatePermanentBonus(index, { ...bonus, name: e.currentTarget.value })}
+                    onChange={(e) =>
+                      updatePermanentBonus(index, {
+                        ...bonus,
+                        name: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={3}>
@@ -193,19 +280,34 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Efekt"
                     placeholder="+2 SIŁ"
                     value={bonus.effect}
-                    onChange={(e) => updatePermanentBonus(index, { ...bonus, effect: e.currentTarget.value })}
+                    onChange={(e) =>
+                      updatePermanentBonus(index, {
+                        ...bonus,
+                        effect: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={4}>
                   <TextInput
                     label="Opis"
                     value={bonus.description}
-                    onChange={(e) => updatePermanentBonus(index, { ...bonus, description: e.currentTarget.value })}
+                    onChange={(e) =>
+                      updatePermanentBonus(index, {
+                        ...bonus,
+                        description: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={1}>
                   <div className="flex items-end h-full pb-2">
-                    <Button color="red" size="sm" fullWidth onClick={() => removePermanentBonus(index)}>
+                    <Button
+                      color="red"
+                      size="sm"
+                      fullWidth
+                      onClick={() => removePermanentBonus(index)}
+                    >
                       ×
                     </Button>
                   </div>
@@ -222,7 +324,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Nazwa bonusu"
                     placeholder="Błogosławieństwo siły"
                     value={newBonus.name}
-                    onChange={(e) => setNewBonus({ ...newBonus, name: e.currentTarget.value })}
+                    onChange={(e) =>
+                      setNewBonus({ ...newBonus, name: e.currentTarget.value })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={3}>
@@ -230,7 +334,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Efekt"
                     placeholder="+2 SIŁ"
                     value={newBonus.effect}
-                    onChange={(e) => setNewBonus({ ...newBonus, effect: e.currentTarget.value })}
+                    onChange={(e) =>
+                      setNewBonus({
+                        ...newBonus,
+                        effect: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={12}>
@@ -238,19 +347,33 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     label="Opis"
                     placeholder="Źródło bonusu..."
                     value={newBonus.description}
-                    onChange={(e) => setNewBonus({ ...newBonus, description: e.currentTarget.value })}
+                    onChange={(e) =>
+                      setNewBonus({
+                        ...newBonus,
+                        description: e.currentTarget.value,
+                      })
+                    }
                   />
                 </Grid.Col>
                 <Grid.Col span={12}>
                   <Group>
                     <Button onClick={handleAddBonus}>Dodaj bonus</Button>
-                    <Button variant="default" onClick={() => setIsAddingBonus(false)}>Anuluj</Button>
+                    <Button
+                      variant="default"
+                      onClick={() => setIsAddingBonus(false)}
+                    >
+                      Anuluj
+                    </Button>
                   </Group>
                 </Grid.Col>
               </Grid>
             </Card>
           ) : (
-            <Button variant="outline" onClick={() => setIsAddingBonus(true)} fullWidth>
+            <Button
+              variant="outline"
+              onClick={() => setIsAddingBonus(true)}
+              fullWidth
+            >
               + Dodaj stały bonus
             </Button>
           )}
