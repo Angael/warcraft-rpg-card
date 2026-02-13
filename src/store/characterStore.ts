@@ -1,0 +1,658 @@
+import { create } from "zustand"
+import type { Character, Experience, PhysicalAttributes } from "@/types/character"
+import type {
+  CharacteristicValue,
+  Resource,
+  Skill,
+  Talent,
+  Weapon,
+  Item,
+  ArmorPiece,
+  Ability,
+  PermanentBonus,
+  CombatStats,
+} from "@/types/schemas"
+import type { Characteristic } from "@/types/enums"
+import { createDefaultCharacter, validateCharacter } from "@/types/character"
+import {
+  calculateMaxHealth,
+  calculateMaxEnergy,
+  calculateMaxStamina,
+  calculateMovement,
+  calculateCharge,
+  calculateRun,
+  calculateSkillChance,
+  calculateTotalArmor,
+  calculateInitiative,
+  getCharacteristicTotal,
+} from "@/lib/calculations"
+
+const STORAGE_KEY = "wow-rpg-character"
+
+// Load from localStorage
+const loadFromStorage = (): Character => {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (stored) {
+      const parsed = JSON.parse(stored)
+      // Check if characteristics have the new keys (migration from old format)
+      if (parsed?.characteristics && !parsed.characteristics.WS) {
+        console.warn("Old characteristic format detected, resetting character")
+        return createDefaultCharacter()
+      }
+      if (validateCharacter(parsed)) {
+        // Migrate: add missing experience fields
+        if (parsed.experience && parsed.experience.sessionRawXP === undefined) {
+          parsed.experience.sessionRawXP = 0
+        }
+        if (parsed.experience && parsed.experience.spentPU === undefined) {
+          parsed.experience.spentPU = 0
+        }
+        if (parsed.experience && parsed.experience.spentBasicPU === undefined) {
+          parsed.experience.spentBasicPU = 0
+        }
+        return parsed as Character
+      } else {
+        console.warn("Invalid stored character, using default")
+        return createDefaultCharacter()
+      }
+    }
+  } catch (error) {
+    console.error("Error loading character from storage:", error)
+  }
+  return createDefaultCharacter()
+}
+
+// Save to localStorage (synchronous, for export/reset)
+const saveToStorage = (character: Character) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(character))
+  } catch (error) {
+    console.error("Error saving character to storage:", error)
+  }
+}
+
+// Debounced save to localStorage (for auto-save during edits)
+let saveTimeout: number | null = null
+let savedTimeout: number | null = null
+
+// Will be set by the store after creation
+let setSaveStatus: ((status: 'idle' | 'saving' | 'saved') => void) | null = null
+
+const debouncedSaveToStorage = (character: Character) => {
+  setSaveStatus?.('saving')
+  if (saveTimeout) {
+    clearTimeout(saveTimeout)
+  }
+  if (savedTimeout) {
+    clearTimeout(savedTimeout)
+  }
+  saveTimeout = setTimeout(() => {
+    saveToStorage(character)
+    setSaveStatus?.('saved')
+    savedTimeout = setTimeout(() => {
+      setSaveStatus?.('idle')
+    }, 1500)
+  }, 500)
+}
+
+interface CharacterState {
+  character: Character
+  saveStatus: 'idle' | 'saving' | 'saved'
+
+  // Basic updates
+  updateBasicInfo: (updates: Partial<Pick<Character, "name" | "race" | "class" | "background" | "notes">>) => void
+  updatePhysicalAttributes: (updates: Partial<PhysicalAttributes>) => void
+  updateExperience: (updates: Partial<Experience>) => void
+
+  // Characteristics
+  updateCharacteristic: (char: Characteristic, updates: Partial<CharacteristicValue>) => void
+  getCharacteristicTotal: (char: Characteristic) => number
+
+  // Resources
+  updateResource: (resource: "health" | "energy" | "stamina", updates: Partial<Resource>) => void
+  updatePreparationPoints: (points: number) => void
+  updateDestinyPoints: (points: number) => void
+  recalculateResources: () => void // Recalculate max health, energy based on stats
+
+  // Combat
+  updateCombatStats: (updates: Partial<CombatStats>) => void
+  addWeapon: (weapon: Weapon) => void
+  updateWeapon: (index: number, weapon: Weapon) => void
+  removeWeapon: (index: number) => void
+  getTotalArmor: () => number
+  getInitiative: () => number
+
+  // Skills
+  addSkill: (skill: Skill) => void
+  updateSkill: (index: number, skill: Skill) => void
+  removeSkill: (index: number) => void
+  getSkillChance: (index: number) => number
+
+  // Talents
+  addTalent: (talent: Talent) => void
+  updateTalent: (index: number, talent: Talent) => void
+  removeTalent: (index: number) => void
+
+  // Equipment
+  addArmor: (armor: ArmorPiece) => void
+  updateArmor: (index: number, armor: ArmorPiece) => void
+  removeArmor: (index: number) => void
+  addItem: (item: Item) => void
+  updateItem: (index: number, item: Item) => void
+  removeItem: (index: number) => void
+  updateCurrency: (currency: Partial<{ gold: number; silver: number; copper: number }>) => void
+
+  // Abilities
+  addAbility: (ability: Ability) => void
+  updateAbility: (index: number, ability: Ability) => void
+  removeAbility: (index: number) => void
+  addPermanentBonus: (bonus: PermanentBonus) => void
+  updatePermanentBonus: (index: number, bonus: PermanentBonus) => void
+  removePermanentBonus: (index: number) => void
+
+  // Data management
+  exportJSON: () => string
+  importJSON: (json: string) => { success: boolean; error?: string }
+  resetCharacter: () => void
+}
+
+export const useCharacterStore = create<CharacterState>((set, get) => {
+  // Wire up the save status setter
+  setSaveStatus = (status) => set({ saveStatus: status })
+
+  return {
+  character: loadFromStorage(),
+  saveStatus: 'idle' as const,
+
+  // Basic info
+  updateBasicInfo: (updates) =>
+    set((state) => {
+      const newCharacter = { ...state.character, ...updates }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updatePhysicalAttributes: (updates) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        physicalAttributes: { ...state.character.physicalAttributes, ...updates },
+      }
+
+      // Recalculate health if size changed
+      if (updates.size !== undefined) {
+        const sta = getCharacteristicTotal(newCharacter.characteristics, "STA")
+        const level = newCharacter.experience.level
+        const size = newCharacter.physicalAttributes.size as "Mały" | "Średni" | "Duży"
+        newCharacter.resources.health.max = calculateMaxHealth(sta, level, size)
+      }
+
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updateExperience: (updates) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        experience: { ...state.character.experience, ...updates },
+      }
+
+      // Recalculate resources if level changed
+      if (updates.level !== undefined) {
+        const sta = getCharacteristicTotal(newCharacter.characteristics, "STA")
+        const spt = getCharacteristicTotal(newCharacter.characteristics, "SPT")
+        const level = newCharacter.experience.level
+        const size = newCharacter.physicalAttributes.size as "Mały" | "Średni" | "Duży"
+
+        newCharacter.resources.health.max = calculateMaxHealth(sta, level, size)
+        newCharacter.resources.energy.max = calculateMaxEnergy(spt, level)
+      }
+
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  // Characteristics
+  updateCharacteristic: (char, updates) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        characteristics: {
+          ...state.character.characteristics,
+          [char]: { ...state.character.characteristics[char], ...updates },
+        },
+      }
+
+      // Recalculate resources if STA or SPT changed
+      if (char === "STA" || char === "SPT") {
+        const sta = getCharacteristicTotal(newCharacter.characteristics, "STA")
+        const spt = getCharacteristicTotal(newCharacter.characteristics, "SPT")
+        const level = newCharacter.experience.level
+        const size = newCharacter.physicalAttributes.size as "Mały" | "Średni" | "Duży"
+
+        if (char === "STA") {
+          newCharacter.resources.health.max = calculateMaxHealth(sta, level, size)
+          newCharacter.resources.stamina.max = calculateMaxStamina(sta)
+        }
+        if (char === "SPT") {
+          newCharacter.resources.energy.max = calculateMaxEnergy(spt, level)
+        }
+      }
+
+      // Recalculate movement if AGY changed
+      if (char === "AGY") {
+        const agy = getCharacteristicTotal(newCharacter.characteristics, "AGY")
+        const movement = calculateMovement(agy)
+        newCharacter.combatStats.movement = movement
+        newCharacter.combatStats.charge = calculateCharge(movement)
+        newCharacter.combatStats.run = calculateRun(movement)
+      }
+
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  getCharacteristicTotal: (char) => {
+    const { character } = get()
+    return getCharacteristicTotal(character.characteristics, char)
+  },
+
+  // Resources
+  updateResource: (resource, updates) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        resources: {
+          ...state.character.resources,
+          [resource]: { ...state.character.resources[resource], ...updates },
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updatePreparationPoints: (points) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        resources: { ...state.character.resources, preparationPoints: points },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updateDestinyPoints: (points) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        resources: { ...state.character.resources, destinyPoints: points },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  recalculateResources: () =>
+    set((state) => {
+      const { character } = state
+      const sta = getCharacteristicTotal(character.characteristics, "STA")
+      const spt = getCharacteristicTotal(character.characteristics, "SPT")
+      const level = character.experience.level
+      const size = character.physicalAttributes.size as "Mały" | "Średni" | "Duży"
+
+      const newCharacter = {
+        ...character,
+        resources: {
+          ...character.resources,
+          health: {
+            ...character.resources.health,
+            max: calculateMaxHealth(sta, level, size),
+          },
+          energy: {
+            ...character.resources.energy,
+            max: calculateMaxEnergy(spt, level),
+          },
+          stamina: {
+            ...character.resources.stamina,
+            max: calculateMaxStamina(sta),
+          },
+        },
+      }
+
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  // Combat
+  updateCombatStats: (updates) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        combatStats: { ...state.character.combatStats, ...updates },
+      }
+
+      // Auto-calculate movement ranges if AGY changed
+      if (updates.movement === undefined) {
+        const agy = getCharacteristicTotal(newCharacter.characteristics, "AGY")
+        const movement = calculateMovement(agy)
+        newCharacter.combatStats.movement = movement
+        newCharacter.combatStats.charge = calculateCharge(movement)
+        newCharacter.combatStats.run = calculateRun(movement)
+      }
+
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  addWeapon: (weapon) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        weapons: [...state.character.weapons, weapon],
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updateWeapon: (index, weapon) =>
+    set((state) => {
+      const newWeapons = [...state.character.weapons]
+      newWeapons[index] = weapon
+      const newCharacter = { ...state.character, weapons: newWeapons }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  removeWeapon: (index) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        weapons: state.character.weapons.filter((_: Weapon, i: number) => i !== index),
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  getTotalArmor: () => {
+    const { character } = get()
+    return calculateTotalArmor(
+      character.combatStats.baseArmor,
+      character.combatStats.armorBonus,
+      character.combatStats.shieldBonus
+    )
+  },
+
+  getInitiative: () => {
+    const { character } = get()
+    const agy = getCharacteristicTotal(character.characteristics, "AGY")
+    return calculateInitiative(agy, character.combatStats.initiative)
+  },
+
+  // Skills
+  addSkill: (skill) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        skills: [...state.character.skills, skill],
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updateSkill: (index, skill) =>
+    set((state) => {
+      const newSkills = [...state.character.skills]
+      newSkills[index] = skill
+      const newCharacter = { ...state.character, skills: newSkills }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  removeSkill: (index) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        skills: state.character.skills.filter((_: Skill, i: number) => i !== index),
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  getSkillChance: (index) => {
+    const { character } = get()
+    const skill = character.skills[index]
+    if (!skill) return 0
+
+    const charValue = getCharacteristicTotal(
+      character.characteristics,
+      skill.characteristic as Characteristic
+    )
+    return calculateSkillChance(charValue, skill.rank, skill.bonus)
+  },
+
+  // Talents
+  addTalent: (talent) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        talents: [...state.character.talents, talent],
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updateTalent: (index, talent) =>
+    set((state) => {
+      const newTalents = [...state.character.talents]
+      newTalents[index] = talent
+      const newCharacter = { ...state.character, talents: newTalents }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  removeTalent: (index) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        talents: state.character.talents.filter((_: Talent, i: number) => i !== index),
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  // Equipment
+  addArmor: (armor) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        equipment: {
+          ...state.character.equipment,
+          armor: [...state.character.equipment.armor, armor],
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updateArmor: (index, armor) =>
+    set((state) => {
+      const newArmor = [...state.character.equipment.armor]
+      newArmor[index] = armor
+      const newCharacter = {
+        ...state.character,
+        equipment: { ...state.character.equipment, armor: newArmor },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  removeArmor: (index) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        equipment: {
+          ...state.character.equipment,
+          armor: state.character.equipment.armor.filter((_: ArmorPiece, i: number) => i !== index),
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  addItem: (item) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        equipment: {
+          ...state.character.equipment,
+          items: [...state.character.equipment.items, item],
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updateItem: (index, item) =>
+    set((state) => {
+      const newItems = [...state.character.equipment.items]
+      newItems[index] = item
+      const newCharacter = {
+        ...state.character,
+        equipment: { ...state.character.equipment, items: newItems },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  removeItem: (index) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        equipment: {
+          ...state.character.equipment,
+          items: state.character.equipment.items.filter((_: Item, i: number) => i !== index),
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updateCurrency: (currency) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        equipment: {
+          ...state.character.equipment,
+          currency: { ...state.character.equipment.currency, ...currency },
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  // Abilities
+  addAbility: (ability) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        abilities: {
+          ...state.character.abilities,
+          abilities: [...state.character.abilities.abilities, ability],
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updateAbility: (index, ability) =>
+    set((state) => {
+      const newAbilities = [...state.character.abilities.abilities]
+      newAbilities[index] = ability
+      const newCharacter = {
+        ...state.character,
+        abilities: { ...state.character.abilities, abilities: newAbilities },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  removeAbility: (index) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        abilities: {
+          ...state.character.abilities,
+          abilities: state.character.abilities.abilities.filter((_: Ability, i: number) => i !== index),
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  addPermanentBonus: (bonus) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        abilities: {
+          ...state.character.abilities,
+          permanentBonuses: [...state.character.abilities.permanentBonuses, bonus],
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  updatePermanentBonus: (index, bonus) =>
+    set((state) => {
+      const newBonuses = [...state.character.abilities.permanentBonuses]
+      newBonuses[index] = bonus
+      const newCharacter = {
+        ...state.character,
+        abilities: { ...state.character.abilities, permanentBonuses: newBonuses },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  removePermanentBonus: (index) =>
+    set((state) => {
+      const newCharacter = {
+        ...state.character,
+        abilities: {
+          ...state.character.abilities,
+          permanentBonuses: state.character.abilities.permanentBonuses.filter((_: PermanentBonus, i: number) => i !== index),
+        },
+      }
+      debouncedSaveToStorage(newCharacter)
+      return { character: newCharacter }
+    }),
+
+  // Data management
+  exportJSON: () => {
+    const { character } = get()
+    return JSON.stringify(character, null, 2)
+  },
+
+  importJSON: (json) => {
+    try {
+      const parsed = JSON.parse(json)
+
+      if (!validateCharacter(parsed)) {
+        return { success: false, error: "Invalid character data" }
+      }
+
+      set({ character: parsed as Character })
+      saveToStorage(parsed as Character)
+      return { success: true }
+    } catch (error) {
+      return { success: false, error: String(error) }
+    }
+  },
+
+  resetCharacter: () => {
+    const defaultChar = createDefaultCharacter()
+    set({ character: defaultChar })
+    saveToStorage(defaultChar)
+  },
+}})

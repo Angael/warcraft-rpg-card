@@ -1,0 +1,152 @@
+import { type } from "arktype"
+import {
+  characteristicsSchema,
+  resourcesSchema,
+  combatStatsSchema,
+  createDefaultCharacteristic,
+  createDefaultResources,
+  createDefaultCombatStats,
+  createDefaultEquipment,
+  createDefaultAbilities,
+} from "@/types/schemas"
+import type { SkillsArray, TalentsArray, Equipment, Abilities, Weapon } from "@/types/schemas"
+
+// Experience tracking
+export const experienceSchema = type({
+  level: "number>=1",
+  currentXP: "number>=0", // XP accumulated toward next level
+  spentPU: "number>=0", // Spent skill points (PU)
+  spentBasicPU: "number>=0", // Spent basic skill points (PU Podstawowe)
+  sessionRawXP: "number>=0", // Raw XP from current session (before coefficient)
+})
+
+export type Experience = typeof experienceSchema.infer
+
+// Physical attributes
+export const physicalAttributesSchema = type({
+  age: "number>=0",
+  height: "string",
+  weight: "string",
+  size: "string", // Size category
+  gender: "string",
+  appearance: "string",
+})
+
+export type PhysicalAttributes = typeof physicalAttributesSchema.infer
+
+// Main character type
+export interface Character {
+  // Basic info
+  name: string
+  race: string
+  class: string
+  background: string
+
+  // Physical attributes
+  physicalAttributes: PhysicalAttributes
+
+  // Experience & progression
+  experience: Experience
+
+  // Core stats
+  characteristics: typeof characteristicsSchema.infer
+
+  // Resources (health, energy, etc.)
+  resources: typeof resourcesSchema.infer
+
+  // Combat
+  combatStats: typeof combatStatsSchema.infer
+  weapons: Weapon[]
+
+  // Skills & talents
+  skills: SkillsArray
+  talents: TalentsArray
+
+  // Equipment
+  equipment: Equipment
+
+  // Abilities
+  abilities: Abilities
+
+  // Notes
+  notes: string
+}
+
+// Validation function for character
+export const validateCharacter = (data: unknown): data is Character => {
+  try {
+    if (typeof data !== 'object' || data === null) return false
+    const char = data as Record<string, unknown>
+
+    return (
+      typeof char.name === 'string' &&
+      typeof char.race === 'string' &&
+      typeof char.class === 'string' &&
+      typeof char.background === 'string' &&
+      typeof char.notes === 'string'
+    )
+  } catch {
+    return false
+  }
+}
+
+// For backward compatibility - just returns data or throws
+export const characterSchema = (data: unknown): Character => {
+  if (validateCharacter(data)) {
+    return data as Character
+  }
+  throw new Error("Invalid character data")
+}
+
+// Helper to create a default character
+export const createDefaultCharacter = (): Character => ({
+  name: "Nowy Bohater",
+  race: "Człowiek",
+  class: "Wojownik",
+  background: "",
+
+  physicalAttributes: {
+    age: 25,
+    height: "180 cm",
+    weight: "80 kg",
+    size: "Średni",
+    gender: "Mężczyzna",
+    appearance: "",
+  },
+
+  experience: {
+    level: 1,
+    currentXP: 0,
+    spentPU: 0,
+    spentBasicPU: 0,
+    sessionRawXP: 0,
+  },
+
+  characteristics: {
+    "WS": createDefaultCharacteristic(),
+    "BS": createDefaultCharacteristic(),
+    "STR": createDefaultCharacteristic(),
+    "AGY": createDefaultCharacteristic(),
+    "STA": createDefaultCharacteristic(),
+    "INT": createDefaultCharacteristic(),
+    "SPT": createDefaultCharacteristic(),
+    "PER": createDefaultCharacteristic(),
+    "CHA": createDefaultCharacteristic(),
+  },
+
+  resources: createDefaultResources(),
+
+  combatStats: createDefaultCombatStats(),
+
+  weapons: [],
+
+  skills: [],
+
+  talents: [],
+
+  equipment: createDefaultEquipment(),
+
+  abilities: createDefaultAbilities(),
+
+  notes: "",
+})
