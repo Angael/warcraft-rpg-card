@@ -20,7 +20,19 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
     (state) => state.character.resources.stamina
   );
   const other = useCharacterStore((state) => state.character.resources.other);
+  const preparationPoints = useCharacterStore(
+    (state) => state.character.resources.preparationPoints
+  );
+  const destinyPoints = useCharacterStore(
+    (state) => state.character.resources.destinyPoints
+  );
   const updateResource = useCharacterStore((state) => state.updateResource);
+  const updatePreparationPoints = useCharacterStore(
+    (state) => state.updatePreparationPoints
+  );
+  const updateDestinyPoints = useCharacterStore(
+    (state) => state.updateDestinyPoints
+  );
   const updateOtherResource = useCharacterStore(
     (state) => state.updateOtherResource
   );
@@ -104,6 +116,33 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
             }
             onUpdate={(updates: Partial<Resource>) =>
               updateOtherResource({ current: updates.current ?? other.current })
+            }
+          />
+        </Grid.Col>
+        <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
+          <ResourceCard
+            title="Punkty Przygotowania"
+            resource={{
+              current: preparationPoints,
+              max: 0
+            }}
+            color="gray"
+            hasMax={false}
+            showProgress={false}
+            onUpdate={(updates: Partial<Resource>) =>
+              updatePreparationPoints(Math.max(0, updates.current ?? preparationPoints))
+            }
+          />
+        </Grid.Col>
+        <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
+          <ResourceCard
+            title="Punkty Przeznaczenia"
+            resource={{ current: destinyPoints, max: 0 }}
+            color="gray"
+            hasMax={false}
+            showProgress={false}
+            onUpdate={(updates: Partial<Resource>) =>
+              updateDestinyPoints(Math.max(0, updates.current ?? destinyPoints))
             }
           />
         </Grid.Col>

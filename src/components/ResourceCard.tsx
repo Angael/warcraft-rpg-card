@@ -14,6 +14,8 @@ interface ResourceCardProps {
   color: string;
   onUpdate: (updates: Partial<Resource>) => void;
   titleSuffix?: ReactNode;
+  hasMax?: boolean;
+  showProgress?: boolean;
 }
 
 export const ResourceCard = memo(function ResourceCard({
@@ -21,13 +23,15 @@ export const ResourceCard = memo(function ResourceCard({
   resource,
   color,
   onUpdate,
-  titleSuffix
+  titleSuffix,
+  hasMax = true,
+  showProgress = true
 }: ResourceCardProps) {
   const percentage =
     resource.max > 0
       ? Math.min(100, (resource.current / resource.max) * 100)
       : 0;
-  const overMax = resource.current > resource.max;
+  const overMax = hasMax && resource.current > resource.max;
 
   return (
     <div>
@@ -38,17 +42,21 @@ export const ResourceCard = memo(function ResourceCard({
           </Text>
           {titleSuffix}
         </Group>
-        <Text size="xs" c="dimmed">
-          maks. {resource.max}
-        </Text>
+        {hasMax ? (
+          <Text size="xs" c="dimmed">
+            maks. {resource.max}
+          </Text>
+        ) : null}
       </Group>
-      <Progress
-        value={percentage}
-        size="xl"
-        radius="md"
-        color={overMax ? "orange" : color}
-        className="mb-2"
-      />
+      {showProgress ? (
+        <Progress
+          value={percentage}
+          size="xl"
+          radius="md"
+          color={overMax ? "orange" : color}
+          className="mb-2"
+        />
+      ) : null}
       <NumberInput
         size="xs"
         min={0}
