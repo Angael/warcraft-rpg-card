@@ -18,7 +18,30 @@ import {
   Text,
   Title
 } from "@mantine/core";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const TAB_TO_PATH = {
+  info: "/info",
+  stats: "/stats",
+  combat: "/combat",
+  skills: "/skills",
+  equipment: "/equipment",
+  abilities: "/abilities"
+} as const;
+
+type TabKey = keyof typeof TAB_TO_PATH;
+
+const PATH_TO_TAB: Record<string, TabKey> = Object.entries(TAB_TO_PATH).reduce(
+  (acc, [tab, path]) => {
+    acc[path] = tab as TabKey;
+    return acc;
+  },
+  {} as Record<string, TabKey>
+);
+
+const getTabFromPath = (pathname: string): TabKey => {
+  return PATH_TO_TAB[pathname] ?? "info";
+};
 
 function App() {
   const saveStatus = useCharacterStore((state) => state.saveStatus);
@@ -29,10 +52,33 @@ function App() {
   const importJSON = useCharacterStore((state) => state.importJSON);
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
 
-  const [activeTab, setActiveTab] = useState("info");
+  const [activeTab, setActiveTab] = useState<TabKey>(() =>
+    getTabFromPath(window.location.pathname)
+  );
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const resetFileRef = useRef<() => void>(null);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveTab(getTabFromPath(window.location.pathname));
+    };
+
+    if (!PATH_TO_TAB[window.location.pathname]) {
+      window.history.replaceState(null, "", TAB_TO_PATH.info);
+      setActiveTab("info");
+    }
+
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    const targetPath = TAB_TO_PATH[activeTab];
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, "", targetPath);
+    }
+  }, [activeTab]);
 
   const handleExport = () => {
     const json = exportJSON();
@@ -134,7 +180,7 @@ function App() {
 
           <Tabs
             value={activeTab}
-            onChange={(value) => setActiveTab(value || "info")}
+            onChange={(value) => setActiveTab((value as TabKey) || "info")}
           >
             <Tabs.List grow>
               <Tabs.Tab value="info">Informacje</Tabs.Tab>
