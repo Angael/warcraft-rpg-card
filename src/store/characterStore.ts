@@ -39,6 +39,30 @@ const loadFromStorage = (): Character => {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
       const parsed = JSON.parse(stored);
+      if (parsed && typeof parsed === "object") {
+        // Migrate: add missing basic info and lore fields
+        if (parsed.path === undefined) {
+          parsed.path = "";
+        }
+        if (parsed.faithOrPatron === undefined) {
+          parsed.faithOrPatron = "";
+        }
+        if (parsed.affiliation === undefined) {
+          parsed.affiliation = "";
+        }
+        if (parsed.profession === undefined) {
+          parsed.profession = "";
+        }
+        if (parsed.madness === undefined) {
+          parsed.madness = "";
+        }
+        if (parsed.phobias === undefined) {
+          parsed.phobias = "";
+        }
+        if (parsed.manias === undefined) {
+          parsed.manias = "";
+        }
+      }
       // Check if characteristics have the new keys (migration from old format)
       if (parsed?.characteristics && !parsed.characteristics.WS) {
         console.warn("Old characteristic format detected, resetting character");
@@ -108,7 +132,21 @@ interface CharacterState {
   // Basic updates
   updateBasicInfo: (
     updates: Partial<
-      Pick<Character, "name" | "race" | "class" | "background" | "notes">
+      Pick<
+        Character,
+        | "name"
+        | "race"
+        | "class"
+        | "path"
+        | "background"
+        | "faithOrPatron"
+        | "affiliation"
+        | "profession"
+        | "madness"
+        | "phobias"
+        | "manias"
+        | "notes"
+      >
     >,
   ) => void;
   updatePhysicalAttributes: (updates: Partial<PhysicalAttributes>) => void;

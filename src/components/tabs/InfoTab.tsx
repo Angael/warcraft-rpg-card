@@ -25,7 +25,16 @@ export function InfoTab() {
   const name = useCharacterStore((state) => state.character.name);
   const race = useCharacterStore((state) => state.character.race);
   const characterClass = useCharacterStore((state) => state.character.class);
+  const path = useCharacterStore((state) => state.character.path);
   const background = useCharacterStore((state) => state.character.background);
+  const faithOrPatron = useCharacterStore(
+    (state) => state.character.faithOrPatron,
+  );
+  const affiliation = useCharacterStore((state) => state.character.affiliation);
+  const profession = useCharacterStore((state) => state.character.profession);
+  const madness = useCharacterStore((state) => state.character.madness);
+  const phobias = useCharacterStore((state) => state.character.phobias);
+  const manias = useCharacterStore((state) => state.character.manias);
   const notes = useCharacterStore((state) => state.character.notes);
   const physicalAttributes = useCharacterStore(
     (state) => state.character.physicalAttributes,
@@ -94,7 +103,7 @@ export function InfoTab() {
           </Grid>
 
           <Grid>
-            <Grid.Col span={4}>
+            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
               <TextInput
                 label="Rasa"
                 placeholder="Wpisz rasę"
@@ -104,7 +113,7 @@ export function InfoTab() {
                 }
               />
             </Grid.Col>
-            <Grid.Col span={4}>
+            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
               <TextInput
                 label="Klasa"
                 placeholder="Wpisz klasę"
@@ -114,13 +123,101 @@ export function InfoTab() {
                 }
               />
             </Grid.Col>
-            <Grid.Col span={4}>
+            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
+              <TextInput
+                label="Ścieżka"
+                placeholder="Wpisz ścieżkę"
+                value={path}
+                onChange={(e) =>
+                  updateBasicInfo({ path: e.currentTarget.value })
+                }
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
               <TextInput
                 label="Płeć"
                 placeholder="Płeć postaci"
                 value={physicalAttributes.gender}
                 onChange={(e) =>
                   updatePhysicalAttributes({ gender: e.currentTarget.value })
+                }
+              />
+            </Grid.Col>
+          </Grid>
+        </Stack>
+      </Card>
+
+      <Card withBorder padding="md">
+        <Title order={3} className="mb-4">
+          Lore
+        </Title>
+        <Grid>
+          <Grid.Col span={{ base: 12, md: 4 }}>
+            <TextInput
+              label="Wiara / Patron"
+              placeholder="Wpisz wiarę lub patrona"
+              value={faithOrPatron}
+              onChange={(e) =>
+                updateBasicInfo({ faithOrPatron: e.currentTarget.value })
+              }
+            />
+          </Grid.Col>
+          <Grid.Col span={{ base: 12, md: 4 }}>
+            <TextInput
+              label="Przynależność"
+              placeholder="Wpisz przynależność"
+              value={affiliation}
+              onChange={(e) =>
+                updateBasicInfo({ affiliation: e.currentTarget.value })
+              }
+            />
+          </Grid.Col>
+          <Grid.Col span={{ base: 12, md: 4 }}>
+            <TextInput
+              label="Zawód"
+              placeholder="Wpisz zawód"
+              value={profession}
+              onChange={(e) =>
+                updateBasicInfo({ profession: e.currentTarget.value })
+              }
+            />
+          </Grid.Col>
+        </Grid>
+      </Card>
+
+      <Card withBorder padding="md">
+        <Title order={3} className="mb-4">
+          Obłęd
+        </Title>
+        <Stack gap="md">
+          <TextInput
+            label="Szaleństwo"
+            placeholder="Krótki opis szaleństwa"
+            value={madness}
+            onChange={(e) => updateBasicInfo({ madness: e.currentTarget.value })}
+          />
+          <Grid>
+            <Grid.Col span={{ base: 12, md: 6 }}>
+              <Textarea
+                label="Fobie"
+                placeholder="Opisz fobie postaci..."
+                minRows={5}
+                autosize
+                value={phobias}
+                onChange={(e) =>
+                  updateBasicInfo({ phobias: e.currentTarget.value })
+                }
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 12, md: 6 }}>
+              <Textarea
+                label="Manie"
+                placeholder="Opisz manie postaci..."
+                minRows={5}
+                autosize
+                value={manias}
+                onChange={(e) =>
+                  updateBasicInfo({ manias: e.currentTarget.value })
                 }
               />
             </Grid.Col>

@@ -46,7 +46,14 @@ export interface Character {
   name: string;
   race: string;
   class: string;
+  path: string;
   background: string;
+  faithOrPatron: string;
+  affiliation: string;
+  profession: string;
+  madness: string;
+  phobias: string;
+  manias: string;
 
   // Physical attributes
   physicalAttributes: PhysicalAttributes;
@@ -88,7 +95,14 @@ export const validateCharacter = (data: unknown): data is Character => {
       typeof char.name === "string" &&
       typeof char.race === "string" &&
       typeof char.class === "string" &&
+      typeof char.path === "string" &&
       typeof char.background === "string" &&
+      typeof char.faithOrPatron === "string" &&
+      typeof char.affiliation === "string" &&
+      typeof char.profession === "string" &&
+      typeof char.madness === "string" &&
+      typeof char.phobias === "string" &&
+      typeof char.manias === "string" &&
       typeof char.notes === "string"
     );
   } catch {
@@ -109,7 +123,14 @@ export const createDefaultCharacter = (): Character => ({
   name: "Nowy Bohater",
   race: "Człowiek",
   class: "Wojownik",
+  path: "",
   background: "",
+  faithOrPatron: "",
+  affiliation: "",
+  profession: "",
+  madness: "",
+  phobias: "",
+  manias: "",
 
   physicalAttributes: {
     age: 25,
