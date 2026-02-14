@@ -73,7 +73,7 @@ export function InfoTab() {
   };
 
   return (
-    <Stack gap="lg" pt="md">
+    <Stack gap="lg">
       <Card withBorder padding="md">
         <Title order={3} className="mb-4">
           Podstawowe informacje
@@ -90,16 +90,7 @@ export function InfoTab() {
                 }
               />
             </Grid.Col>
-            <Grid.Col span={6}>
-              <TextInput
-                label="Pochodzenie"
-                placeholder="Pochodzenie postaci"
-                value={background}
-                onChange={(e) =>
-                  updateBasicInfo({ background: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
+            <Grid.Col span={6} />
           </Grid>
 
           <Grid>
@@ -151,7 +142,7 @@ export function InfoTab() {
         <Title order={3} className="mb-4">
           Lore
         </Title>
-        <Grid>
+        <Grid gutter="md">
           <Grid.Col span={{ base: 12, md: 4 }}>
             <TextInput
               label="Wiara / Patron"
@@ -179,6 +170,18 @@ export function InfoTab() {
               value={profession}
               onChange={(e) =>
                 updateBasicInfo({ profession: e.currentTarget.value })
+              }
+            />
+          </Grid.Col>
+          <Grid.Col span={12}>
+            <Textarea
+              label="Tło postaci"
+              placeholder="Historia postaci, pochodzenie, ważne wydarzenia..."
+              autosize
+              minRows={4}
+              value={background}
+              onChange={(e) =>
+                updateBasicInfo({ background: e.currentTarget.value })
               }
             />
           </Grid.Col>

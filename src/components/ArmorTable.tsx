@@ -1,200 +1,112 @@
 import { useCharacterStore } from "@/store/characterStore";
 import type { ArmorPiece } from "@/types/schemas";
 import {
-  Button,
-  Card,
-  Grid,
+  Badge,
   Group,
   NumberInput,
-  Select,
   Stack,
+  Table,
+  Text,
   TextInput,
 } from "@mantine/core";
-import { memo, useState } from "react";
+import { memo, useEffect } from "react";
 
-const ARMOR_SLOTS = [
-  "Głowa",
-  "Tors",
-  "Ramiona",
-  "Ręce",
-  "Nogi",
-  "Stopy",
-  "Dodatek",
-];
+const ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;
+
+const createArmorPiece = (slot: (typeof ARMOR_SLOTS)[number]): ArmorPiece => ({
+  slot,
+  name: "",
+  armorValue: 0,
+  weight: 0,
+  notes: "",
+});
 
 export const ArmorTable = memo(function ArmorTable() {
   const armor = useCharacterStore((state) => state.character.equipment.armor);
   const addArmor = useCharacterStore((state) => state.addArmor);
   const updateArmor = useCharacterStore((state) => state.updateArmor);
-  const removeArmor = useCharacterStore((state) => state.removeArmor);
 
-  const [newArmor, setNewArmor] = useState<ArmorPiece>({
-    slot: "Tors",
-    name: "",
-    armorValue: 0,
-    weight: 0,
-    notes: "",
-  });
-
-  const [isAdding, setIsAdding] = useState(false);
-
-  const handleAdd = () => {
-    if (newArmor.name.trim()) {
-      addArmor(newArmor);
-      setNewArmor({
-        slot: "Tors",
-        name: "",
-        armorValue: 0,
-        weight: 0,
-        notes: "",
-      });
-      setIsAdding(false);
+  useEffect(() => {
+    for (const slot of ARMOR_SLOTS) {
+      const exists = armor.some((piece) => piece.slot === slot);
+      if (!exists) {
+        addArmor(createArmorPiece(slot));
+      }
     }
-  };
+  }, [armor, addArmor]);
+
+  const totalArmor = ARMOR_SLOTS.reduce((sum, slot) => {
+    const piece = armor.find((entry) => entry.slot === slot);
+    return sum + (piece?.armorValue ?? 0);
+  }, 0);
 
   return (
-    <Stack gap="md">
-      {armor.map((piece, index) => (
-        <Card key={index} withBorder padding="md" className="bg-gray-50">
-          <Grid gutter="sm">
-            <Grid.Col span={3}>
-              <Select
-                label="Miejsce"
-                data={ARMOR_SLOTS}
-                value={piece.slot}
-                onChange={(value) =>
-                  updateArmor(index, { ...piece, slot: value || "Tors" })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <TextInput
-                label="Nazwa zbroi"
-                value={piece.name}
-                onChange={(e) =>
-                  updateArmor(index, { ...piece, name: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={2}>
-              <NumberInput
-                label="Wartość zbroi"
-                min={0}
-                value={piece.armorValue}
-                onChange={(value) =>
-                  updateArmor(index, {
-                    ...piece,
-                    armorValue: Number(value) || 0,
-                  })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={2}>
-              <NumberInput
-                label="Waga (kg)"
-                min={0}
-                step={0.1}
-                value={piece.weight}
-                onChange={(value) =>
-                  updateArmor(index, { ...piece, weight: Number(value) || 0 })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={1}>
-              <div className="flex items-end h-full pb-2">
-                <Button
-                  color="red"
-                  size="sm"
-                  fullWidth
-                  onClick={() => removeArmor(index)}
-                >
-                  ×
-                </Button>
-              </div>
-            </Grid.Col>
-            <Grid.Col span={12}>
-              <TextInput
-                label="Notatki"
-                placeholder="Specjalne właściwości, zaklęcia..."
-                value={piece.notes}
-                onChange={(e) =>
-                  updateArmor(index, { ...piece, notes: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-          </Grid>
-        </Card>
-      ))}
+    <Stack gap="xs">
+      <Group justify="space-between">
+        <Text size="sm" fw={600}>
+          Sloty pancerza
+        </Text>
+        <Badge variant="light" color="blue" size="lg">
+          Suma: {totalArmor}
+        </Badge>
+      </Group>
 
-      {isAdding ? (
-        <Card withBorder padding="md" className="bg-blue-50">
-          <Grid gutter="sm">
-            <Grid.Col span={3}>
-              <Select
-                label="Miejsce"
-                data={ARMOR_SLOTS}
-                value={newArmor.slot}
-                onChange={(value) =>
-                  setNewArmor({ ...newArmor, slot: value || "Tors" })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <TextInput
-                label="Nazwa zbroi"
-                placeholder="Kolczuga"
-                value={newArmor.name}
-                onChange={(e) =>
-                  setNewArmor({ ...newArmor, name: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={2}>
-              <NumberInput
-                label="Wartość zbroi"
-                min={0}
-                value={newArmor.armorValue}
-                onChange={(value) =>
-                  setNewArmor({ ...newArmor, armorValue: Number(value) || 0 })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={2}>
-              <NumberInput
-                label="Waga (kg)"
-                min={0}
-                step={0.1}
-                value={newArmor.weight}
-                onChange={(value) =>
-                  setNewArmor({ ...newArmor, weight: Number(value) || 0 })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={12}>
-              <TextInput
-                label="Notatki"
-                placeholder="Specjalne właściwości, zaklęcia..."
-                value={newArmor.notes}
-                onChange={(e) =>
-                  setNewArmor({ ...newArmor, notes: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={12}>
-              <Group>
-                <Button onClick={handleAdd}>Dodaj zbroję</Button>
-                <Button variant="default" onClick={() => setIsAdding(false)}>
-                  Anuluj
-                </Button>
-              </Group>
-            </Grid.Col>
-          </Grid>
-        </Card>
-      ) : (
-        <Button variant="outline" onClick={() => setIsAdding(true)} fullWidth>
-          + Dodaj część zbroi
-        </Button>
-      )}
+      <div style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders striped={false}>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th w={120}>Slot</Table.Th>
+              <Table.Th>Nazwa</Table.Th>
+              <Table.Th w={120}>Pancerz</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {ARMOR_SLOTS.map((slot) => {
+              const index = armor.findIndex((piece) => piece.slot === slot);
+              const piece =
+                index !== -1 ? armor[index] : createArmorPiece(slot);
+              return (
+                <Table.Tr key={slot}>
+                  <Table.Td>
+                    <Text size="sm" fw={600}>
+                      {slot}
+                    </Text>
+                  </Table.Td>
+                  <Table.Td>
+                    <TextInput
+                      size="xs"
+                      placeholder="Nazwa zbroi"
+                      value={piece.name}
+                      onChange={(event) =>
+                        index !== -1 &&
+                        updateArmor(index, {
+                          ...piece,
+                          name: event.currentTarget.value,
+                        })
+                      }
+                    />
+                  </Table.Td>
+                  <Table.Td>
+                    <NumberInput
+                      size="xs"
+                      min={0}
+                      hideControls
+                      value={piece.armorValue}
+                      onChange={(value) =>
+                        index !== -1 &&
+                        updateArmor(index, {
+                          ...piece,
+                          armorValue: Math.max(0, Number(value) || 0),
+                        })
+                      }
+                    />
+                  </Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </div>
     </Stack>
   );
 });

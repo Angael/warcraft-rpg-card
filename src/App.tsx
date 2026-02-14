@@ -14,6 +14,7 @@ import {
   Loader,
   MantineProvider,
   Modal,
+  Stack,
   Tabs,
   Text,
   Title,
@@ -192,12 +193,14 @@ function App() {
             </Tabs.List>
           </Tabs>
 
-          {activeTab === "info" && <InfoTab />}
-          {activeTab === "stats" && <StatsTab />}
-          {activeTab === "combat" && <CombatTab />}
-          {activeTab === "skills" && <SkillsTab />}
-          {activeTab === "equipment" && <EquipmentTab />}
-          {activeTab === "abilities" && <AbilitiesTab />}
+          <Stack pt="md">
+            {activeTab === "info" && <InfoTab />}
+            {activeTab === "stats" && <StatsTab />}
+            {activeTab === "combat" && <CombatTab />}
+            {activeTab === "skills" && <SkillsTab />}
+            {activeTab === "equipment" && <EquipmentTab />}
+            {activeTab === "abilities" && <AbilitiesTab />}
+          </Stack>
 
           <Modal
             opened={resetModalOpen}

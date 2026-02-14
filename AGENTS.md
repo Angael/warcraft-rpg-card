@@ -54,11 +54,11 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
 - [x] Give each `Zdolność` a custom PU cost (default `1`) and remove `Darmowy talent` switch.
 - [x] Add sticky filters above `Zdolności`: `passive`, `active`, and search by name/description.
 - [x] Remove current `/abilities` content and replace with the new `Zdolności` view.
-- [ ] Re-add `Talenty` as simple name + description entries with one slot per each 5 levels (`0` at lvl 1, `1` at lvl 5, etc.).
-- [ ] In `/info` under Lore, add a character background `Textarea`.
-- [ ] Change all derived calculations in `src/lib/calculations.ts` from rounding to `Math.floor`.
-- [ ] Rework `/combat` -> `Statystyki walki` to focus on: `Pancerz`, `Odporność na magię`, `Osłona`, `Odwaga`.
-- [ ] Make `Pancerz` suggested from equipped armor sum, but still editable by user.
-- [ ] Rework `/equipment` armor into fixed slots: `Głowa`, `Tułów`, `Ręce`, `Nogi`.
-- [ ] Sum armor values from fixed armor slots and use that as the typical `Pancerz` suggestion.
-- [ ] Rework `Przedmioty i ekwipunek` into one large `Textarea` (remove extra logic-heavy UI).
+- [x] Re-add `Talenty` as simple name + description entries with one slot per each 5 levels (`0` at lvl 1, `1` at lvl 5, etc.).
+- [x] In `/info` under Lore, add a character background `Textarea`.
+- [x] Change all derived calculations in `src/lib/calculations.ts` from rounding to `Math.floor`.
+- [x] Rework `/combat` -> `Statystyki walki` to focus on: `Pancerz`, `Odporność na magię`, `Osłona`, `Odwaga`.
+- [x] Make `Pancerz` suggested from equipped armor sum, but still editable by user.
+- [x] Rework `/equipment` armor into fixed slots: `Głowa`, `Tułów`, `Ręce`, `Nogi`.
+- [x] Sum armor values from fixed armor slots and use that as the typical `Pancerz` suggestion.
+- [x] Rework `Przedmioty i ekwipunek` into one large `Textarea` (remove extra logic-heavy UI).

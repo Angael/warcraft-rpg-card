@@ -34,6 +34,7 @@ export type Currency = typeof currencySchema.infer;
 export interface Equipment {
   armor: ArmorPiece[];
   items: Item[];
+  inventoryNotes: string;
   currency: Currency;
   encumbrance: number;
 }
@@ -42,6 +43,7 @@ export interface Equipment {
 export const createDefaultEquipment = (): Equipment => ({
   armor: [],
   items: [],
+  inventoryNotes: "",
   currency: { gold: 0, silver: 0, copper: 0 },
   encumbrance: 0,
 });

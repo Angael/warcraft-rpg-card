@@ -1,5 +1,5 @@
 import { useCharacterStore } from "@/store/characterStore";
-import type { Talent } from "@/types/schemas";
+import type { Ability } from "@/types/schemas";
 import {
   ActionIcon,
   Badge,
@@ -21,27 +21,26 @@ import { memo, useMemo, useState } from "react";
 
 type AbilityFilter = "all" | "active" | "passive";
 
-const createEmptyAbility = (): Talent => ({
+const createEmptyAbility = (): Ability => ({
   name: "",
   description: "",
-  tier: 5,
-  acquired: true,
   isPassive: false,
-  isFree: false,
   puCost: 1,
 });
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
-  const abilities = useCharacterStore((state) => state.character.talents);
-  const addAbility = useCharacterStore((state) => state.addTalent);
-  const updateAbility = useCharacterStore((state) => state.updateTalent);
-  const removeAbility = useCharacterStore((state) => state.removeTalent);
+  const abilities = useCharacterStore(
+    (state) => state.character.abilities.abilities,
+  );
+  const addAbility = useCharacterStore((state) => state.addAbility);
+  const updateAbility = useCharacterStore((state) => state.updateAbility);
+  const removeAbility = useCharacterStore((state) => state.removeAbility);
 
   const [filter, setFilter] = useState<AbilityFilter>("all");
   const [query, setQuery] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  const [draft, setDraft] = useState<Talent>(createEmptyAbility());
+  const [draft, setDraft] = useState<Ability>(createEmptyAbility());
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -206,7 +205,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                 setDraft({
                   ...draft,
                   isPassive: event.currentTarget.checked,
-                  acquired: !event.currentTarget.checked,
                 })
               }
             />

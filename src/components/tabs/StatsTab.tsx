@@ -101,7 +101,7 @@ export function StatsTab() {
   ];
 
   return (
-    <Stack gap="lg" pt="md">
+    <Stack gap="lg">
       <Grid>
         <Grid.Col span={{ base: 12, md: 8 }}>
           <Card withBorder padding="md">

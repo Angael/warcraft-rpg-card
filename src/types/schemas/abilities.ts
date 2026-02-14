@@ -3,10 +3,9 @@ import { type } from "arktype";
 // Magic ability or special power
 export const abilitySchema = type({
   name: "string",
-  type: "string", // e.g., "Zaklęcie", "Zdolność specjalna"
   description: "string",
-  cost: "string", // Energy cost or other resource
-  cooldown: "string", // Cooldown time
+  isPassive: "boolean",
+  puCost: "number>=1",
 });
 
 export type Ability = typeof abilitySchema.infer;

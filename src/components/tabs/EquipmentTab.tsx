@@ -10,7 +10,7 @@ export function EquipmentTab() {
   const updateCurrency = useCharacterStore((state) => state.updateCurrency);
 
   return (
-    <Stack gap="lg" pt="md">
+    <Stack gap="lg">
       <Card withBorder padding="md">
         <Title order={3} className="mb-4">
           Waluta
@@ -52,7 +52,8 @@ export function EquipmentTab() {
           Zbroja
         </Title>
         <Text size="sm" c="dimmed" className="mb-4">
-          Załóż elementy zbroi, aby zwiększyć klasę pancerza i ochronę.
+          Stałe sloty: Głowa, Tułów, Ręce, Nogi. Suma pancerza sugeruje wartość
+          pancerza w walce.
         </Text>
         <ArmorTable />
       </Card>
@@ -62,7 +63,7 @@ export function EquipmentTab() {
           Przedmioty i ekwipunek
         </Title>
         <Text size="sm" c="dimmed" className="mb-4">
-          Śledź noszone przedmioty, konsumpcyjne i wyposażenie postaci.
+          Prosta lista ekwipunku w formie notatki.
         </Text>
         <ItemsTable />
       </Card>

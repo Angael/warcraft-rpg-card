@@ -3,7 +3,7 @@ import { Card, Text, Title } from "@mantine/core";
 
 export function AbilitiesTab() {
   return (
-    <Card withBorder padding="md" pt="md">
+    <Card withBorder padding="md">
       <Title order={3} className="mb-4">
         Zdolności
       </Title>

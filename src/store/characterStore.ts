@@ -33,6 +33,7 @@ import type {
 import { create } from "zustand";
 
 const STORAGE_KEY = "wow-rpg-character";
+const FIXED_ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;
 
 const normalizeSize = (size: string): Size => {
   if (SIZES.includes(size as Size)) {
@@ -121,6 +122,62 @@ const loadFromStorage = (): Character => {
         }
         if (parsed.resources && parsed.resources.other === undefined) {
           parsed.resources.other = { name: "", current: 10, max: 10 };
+        }
+        if (parsed.equipment && parsed.equipment.inventoryNotes === undefined) {
+          parsed.equipment.inventoryNotes = "";
+        }
+        if (parsed.equipment && Array.isArray(parsed.equipment.armor)) {
+          const bySlot = new Map<string, Record<string, unknown>>();
+          for (const piece of parsed.equipment.armor as Array<
+            Record<string, unknown>
+          >) {
+            if (
+              piece &&
+              typeof piece.slot === "string" &&
+              !bySlot.has(piece.slot)
+            ) {
+              bySlot.set(piece.slot, piece);
+            }
+          }
+          parsed.equipment.armor = FIXED_ARMOR_SLOTS.map((slot) => {
+            const piece = bySlot.get(slot);
+            return {
+              slot,
+              name: typeof piece?.name === "string" ? piece.name : "",
+              armorValue:
+                typeof piece?.armorValue === "number" &&
+                Number.isFinite(piece.armorValue)
+                  ? Math.max(0, piece.armorValue)
+                  : 0,
+              weight:
+                typeof piece?.weight === "number" &&
+                Number.isFinite(piece.weight)
+                  ? Math.max(0, piece.weight)
+                  : 0,
+              notes: typeof piece?.notes === "string" ? piece.notes : "",
+            };
+          });
+        }
+        if (
+          parsed.abilities &&
+          typeof parsed.abilities === "object" &&
+          Array.isArray(parsed.abilities.abilities)
+        ) {
+          parsed.abilities.abilities = parsed.abilities.abilities.map(
+            (ability: Record<string, unknown>) => ({
+              name: typeof ability.name === "string" ? ability.name : "",
+              description:
+                typeof ability.description === "string"
+                  ? ability.description
+                  : "",
+              isPassive: Boolean(ability.isPassive),
+              puCost:
+                typeof ability.puCost === "number" &&
+                Number.isFinite(ability.puCost)
+                  ? Math.max(1, Math.floor(ability.puCost))
+                  : 1,
+            }),
+          );
         }
         if (Array.isArray(parsed.talents)) {
           parsed.talents = parsed.talents.map(
@@ -282,6 +339,7 @@ interface CharacterState {
   updateCurrency: (
     currency: Partial<{ gold: number; silver: number; copper: number }>,
   ) => void;
+  updateInventoryNotes: (notes: string) => void;
 
   // Abilities
   addAbility: (ability: Ability) => void;
@@ -767,6 +825,16 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         return { character: newCharacter };
       }),
 
+    updateInventoryNotes: (notes) =>
+      set((state) => {
+        const newCharacter = {
+          ...state.character,
+          equipment: { ...state.character.equipment, inventoryNotes: notes },
+        };
+        debouncedSaveToStorage(newCharacter);
+        return { character: newCharacter };
+      }),
+
     // Abilities
     addAbility: (ability) =>
       set((state) => {
@@ -863,6 +931,72 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     importJSON: (json) => {
       try {
         const parsed = JSON.parse(json);
+        if (parsed && typeof parsed === "object" && parsed.equipment) {
+          if (
+            typeof parsed.equipment === "object" &&
+            parsed.equipment.inventoryNotes === undefined
+          ) {
+            parsed.equipment.inventoryNotes = "";
+          }
+          if (
+            typeof parsed.equipment === "object" &&
+            Array.isArray(parsed.equipment.armor)
+          ) {
+            const bySlot = new Map<string, Record<string, unknown>>();
+            for (const piece of parsed.equipment.armor as Array<
+              Record<string, unknown>
+            >) {
+              if (
+                piece &&
+                typeof piece.slot === "string" &&
+                !bySlot.has(piece.slot)
+              ) {
+                bySlot.set(piece.slot, piece);
+              }
+            }
+            parsed.equipment.armor = FIXED_ARMOR_SLOTS.map((slot) => {
+              const piece = bySlot.get(slot);
+              return {
+                slot,
+                name: typeof piece?.name === "string" ? piece.name : "",
+                armorValue:
+                  typeof piece?.armorValue === "number" &&
+                  Number.isFinite(piece.armorValue)
+                    ? Math.max(0, piece.armorValue)
+                    : 0,
+                weight:
+                  typeof piece?.weight === "number" &&
+                  Number.isFinite(piece.weight)
+                    ? Math.max(0, piece.weight)
+                    : 0,
+                notes: typeof piece?.notes === "string" ? piece.notes : "",
+              };
+            });
+          }
+        }
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          parsed.abilities &&
+          typeof parsed.abilities === "object" &&
+          Array.isArray(parsed.abilities.abilities)
+        ) {
+          parsed.abilities.abilities = parsed.abilities.abilities.map(
+            (ability: Record<string, unknown>) => ({
+              name: typeof ability.name === "string" ? ability.name : "",
+              description:
+                typeof ability.description === "string"
+                  ? ability.description
+                  : "",
+              isPassive: Boolean(ability.isPassive),
+              puCost:
+                typeof ability.puCost === "number" &&
+                Number.isFinite(ability.puCost)
+                  ? Math.max(1, Math.floor(ability.puCost))
+                  : 1,
+            }),
+          );
+        }
         if (
           parsed &&
           typeof parsed === "object" &&

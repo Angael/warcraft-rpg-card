@@ -1,10 +1,11 @@
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { SkillsTable } from "@/components/SkillsTable";
+import { TalentsTable } from "@/components/TalentsTable";
 import { Card, Stack, Text, Title } from "@mantine/core";
 
 export function SkillsTab() {
   return (
-    <Stack gap="lg" pt="md">
+    <Stack gap="lg">
       <Card withBorder padding="md">
         <Title order={3} className="mb-4">
           Umiejętności
@@ -14,6 +15,16 @@ export function SkillsTab() {
           wyliczają się automatycznie.
         </Text>
         <SkillsTable />
+      </Card>
+
+      <Card withBorder padding="md">
+        <Title order={3} className="mb-4">
+          Talenty
+        </Title>
+        <Text size="sm" c="dimmed" className="mb-4">
+          Proste sloty talentów dostępne co 5 poziomów.
+        </Text>
+        <TalentsTable />
       </Card>
 
       <Card withBorder padding="md">
