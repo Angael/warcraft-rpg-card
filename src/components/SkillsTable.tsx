@@ -22,7 +22,7 @@ const SKILL_COLUMNS: LegendGridColumn[] = [
     key: "characteristic",
     label: "Cecha",
     style: {
-      widthToken: "calc(var(--mantine-spacing-xl) * 6)",
+      widthToken: "calc(var(--mantine-spacing-xl) * 4.5)",
       cellColorToken: "var(--mantine-color-gray-7)",
       cellFontWeightToken: "600",
       readOnlyColorToken: "var(--mantine-color-gray-7)",
@@ -33,7 +33,7 @@ const SKILL_COLUMNS: LegendGridColumn[] = [
     key: "rank",
     label: "Ranga",
     style: {
-      widthToken: "calc(var(--mantine-spacing-xl) * 2.5)",
+      widthToken: "calc(var(--mantine-spacing-xl) * 2)",
       cellFontWeightToken: "700",
     },
   },
@@ -118,38 +118,47 @@ const renderEffectPreview = (
   showUnlearnedEffects: boolean,
 ) => {
   const maxRank = Math.max(0, reference.bonusByRank.length - 1);
-  const levels = Array.from(
-    { length: maxRank },
-    (_, index) => index + 1,
-  ).filter((level) => showUnlearnedEffects || level <= currentRank);
+  const levels = Array.from({ length: maxRank }, (_, index) => index + 1)
+    .map((level) => {
+      const levelBonus = getSkillBonusForRank(reference, level);
+      const levelEffect = getSkillEffectAtRank(reference, level);
+      const unlocked = level <= currentRank;
+      return { level, levelBonus, levelEffect, unlocked };
+    })
+    .filter((item) => {
+      if (showUnlearnedEffects) {
+        return true;
+      }
+      return item.unlocked && item.levelEffect.trim() !== "";
+    });
 
   if (levels.length === 0) return null;
 
   return (
-    <Stack gap={2}>
-      {levels.map((level) => {
-        const levelBonus = getSkillBonusForRank(reference, level);
-        const levelEffect = getSkillEffectAtRank(reference, level);
-        const unlocked = level <= currentRank;
-
+    <Stack gap={1}>
+      {levels.map(({ level, levelBonus, levelEffect, unlocked }) => {
         return (
-          <Stack key={`${reference.key}-preview-${level}`} gap={1}>
-            <Text size="xs" lh={1.2}>
-              <Text span fw={700} c={unlocked ? "gray.8" : "gray.6"}>
-                Poziom {level}:
-              </Text>{" "}
-              {showUnlearnedEffects ? (
+          <Text key={`${reference.key}-preview-${level}`} size="xs" lh={1.2}>
+            <Text span fw={700} c={unlocked ? "gray.8" : "gray.6"}>
+              Poziom {level}:
+            </Text>
+            {showUnlearnedEffects ? (
+              <>
+                {" "}
                 <Text span c={unlocked ? "gray.7" : "gray.5"} size="xs">
                   +{levelBonus} szansy
                 </Text>
-              ) : null}
-            </Text>
-            {levelEffect ? (
-              <Text size="xs" c={unlocked ? "gray.6" : "gray.5"} lh={1.2}>
-                {levelEffect}
-              </Text>
+              </>
             ) : null}
-          </Stack>
+            {levelEffect ? (
+              <>
+                {showUnlearnedEffects ? " • " : " "}
+                <Text span c={unlocked ? "gray.6" : "gray.5"} size="xs">
+                  {levelEffect}
+                </Text>
+              </>
+            ) : null}
+          </Text>
         );
       })}
     </Stack>
