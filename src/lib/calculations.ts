@@ -109,7 +109,7 @@ export const calculateTotalArmor = (
   shieldBonus: number,
   otherModifiers: number = 0,
 ): number => {
-  return baseArmor + armorBonus + shieldBonus + otherModifiers;
+  return Math.floor(baseArmor + armorBonus + shieldBonus + otherModifiers);
 };
 
 /**

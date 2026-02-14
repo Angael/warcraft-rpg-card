@@ -30,9 +30,8 @@ export function CombatTab() {
 
   const spt = getCharacteristicTotal("SPT");
   const courage = calculateCourage(level, spt);
-  const suggestedArmor = armorPieces.reduce(
-    (sum, piece) => sum + (piece.armorValue || 0),
-    0,
+  const suggestedArmor = Math.floor(
+    armorPieces.reduce((sum, piece) => sum + (piece.armorValue || 0), 0),
   );
 
   return (
@@ -53,10 +52,12 @@ export function CombatTab() {
             <NumberInput
               label="Pancerz"
               min={0}
+              step={1}
+              allowDecimal={false}
               value={combatStats.baseArmor}
               onChange={(value) =>
                 updateCombatStats({
-                  baseArmor: Math.max(0, Number(value) || 0),
+                  baseArmor: Math.max(0, Math.floor(Number(value) || 0)),
                 })
               }
               description={`Sugerowane z ekwipunku: ${suggestedArmor}`}
