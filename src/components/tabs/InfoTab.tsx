@@ -4,8 +4,17 @@ import {
   calculateLevelUps,
   calculateXPForNextLevel,
 } from "@/lib/calculations";
+import {
+  WOW_CLASSES,
+  WOW_RACES,
+  getWowSpecializationsForClass,
+  isKnownWowClass,
+  isKnownWowRace,
+  isKnownWowSpecialization,
+} from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  Autocomplete,
   Badge,
   Button,
   Card,
@@ -62,6 +71,11 @@ export function InfoTab() {
   );
   const levelsGained = sessionLevelUp.newLevel - experience.level;
   const nextLevelXP = calculateXPForNextLevel(experience.level);
+  const raceIsKnown = isKnownWowRace(race);
+  const classIsKnown = isKnownWowClass(characterClass);
+  const pathIsKnown = isKnownWowSpecialization(path);
+  const specializationSuggestions =
+    getWowSpecializationsForClass(characterClass);
 
   const handleApplySessionXP = () => {
     if (sessionEffectiveXP <= 0) return;
@@ -95,32 +109,50 @@ export function InfoTab() {
 
           <Grid>
             <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <TextInput
+              <Autocomplete
                 label="Rasa"
                 placeholder="Wpisz rasę"
+                data={WOW_RACES}
                 value={race}
-                onChange={(e) =>
-                  updateBasicInfo({ race: e.currentTarget.value })
+                onChange={(e) => updateBasicInfo({ race: e })}
+                rightSection={
+                  raceIsKnown ? (
+                    <Text c="green.7" fw={700}>
+                      ✓
+                    </Text>
+                  ) : undefined
                 }
               />
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <TextInput
+              <Autocomplete
                 label="Klasa"
                 placeholder="Wpisz klasę"
+                data={WOW_CLASSES}
                 value={characterClass}
-                onChange={(e) =>
-                  updateBasicInfo({ class: e.currentTarget.value })
+                onChange={(value) => updateBasicInfo({ class: value })}
+                rightSection={
+                  classIsKnown ? (
+                    <Text c="green.7" fw={700}>
+                      ✓
+                    </Text>
+                  ) : undefined
                 }
               />
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <TextInput
+              <Autocomplete
                 label="Ścieżka"
                 placeholder="Wpisz ścieżkę"
+                data={specializationSuggestions}
                 value={path}
-                onChange={(e) =>
-                  updateBasicInfo({ path: e.currentTarget.value })
+                onChange={(value) => updateBasicInfo({ path: value })}
+                rightSection={
+                  pathIsKnown ? (
+                    <Text c="green.7" fw={700}>
+                      ✓
+                    </Text>
+                  ) : undefined
                 }
               />
             </Grid.Col>
