@@ -1,3 +1,4 @@
+import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
 import {
@@ -14,7 +15,7 @@ import {
   Stack,
   Text,
   TextInput,
-  Textarea
+  Textarea,
 } from "@mantine/core";
 import { MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { memo } from "react";
@@ -24,7 +25,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
   const weapons = useCharacterStore((state) => state.character.weapons);
   const skills = useCharacterStore((state) => state.character.skills);
   const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal
+    (state) => state.getCharacteristicTotal,
   );
   const addWeapon = useCharacterStore((state) => state.addWeapon);
   const updateWeapon = useCharacterStore((state) => state.updateWeapon);
@@ -35,16 +36,18 @@ export const WeaponsTable = memo(function WeaponsTable() {
       ?.rank ?? 0;
   const mbsRank =
     skills.find(
-      (skill) => skill.name === "Mistrzostwo Broni Strzeleckiej (MBS)"
+      (skill) => skill.name === "Mistrzostwo Broni Strzeleckiej (MBS)",
     )?.rank ?? 0;
   const ws = getCharacteristicTotal("WS");
   const bs = getCharacteristicTotal("BS");
+  const str = getCharacteristicTotal("STR");
+  const per = getCharacteristicTotal("PER");
 
   const calculateWeaponHitChance = (weapon: Weapon): number => {
     const base =
       weapon.type === "melee"
         ? ws + mbbRank * 10
-        : weapon.type === "ranged"
+        : weapon.type === "ranged" || weapon.type === "thrown"
           ? bs + mbsRank * 10
           : 0;
     return base + weapon.hitModifier;
@@ -57,7 +60,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
     hitModifier: 0,
     count: 1,
     weight: 1,
-    notes: ""
+    notes: "",
   });
 
   const [editOpen, setEditOpen] = useState(false);
@@ -102,7 +105,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
               radius="md"
               style={{
                 background:
-                  "linear-gradient(160deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))"
+                  "linear-gradient(160deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))",
               }}
             >
               <Group justify="space-between" align="flex-start">
@@ -162,6 +165,34 @@ export const WeaponsTable = memo(function WeaponsTable() {
                         </Text>
                       </Group>
                     ) : null}
+                    {weapon.type === "thrown" ? (
+                      <Group justify="space-between" gap="md">
+                        <Text size="sm" c="gray.7" fw={600}>
+                          Zasięg rzutu
+                        </Text>
+                        <Text
+                          size="sm"
+                          fw={700}
+                          style={{ fontFamily: "JetBrains Mono, monospace" }}
+                        >
+                          {calculateThrowRange(str).toFixed(1)}j
+                        </Text>
+                      </Group>
+                    ) : null}
+                    {weapon.type === "ranged" ? (
+                      <Group justify="space-between" gap="md">
+                        <Text size="sm" c="gray.7" fw={600}>
+                          Zasięg strzału
+                        </Text>
+                        <Text
+                          size="sm"
+                          fw={700}
+                          style={{ fontFamily: "JetBrains Mono, monospace" }}
+                        >
+                          {calculateShotRange(per).toFixed(1)}j
+                        </Text>
+                      </Group>
+                    ) : null}
                     {hasDamageBadge ? (
                       <Group
                         justify="space-between"
@@ -179,7 +210,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                           style={{
                             fontFamily: "JetBrains Mono, monospace",
                             whiteSpace: "normal",
-                            lineHeight: 1.2
+                            lineHeight: 1.2,
                           }}
                         >
                           {weapon.damage.trim()}
@@ -199,7 +230,9 @@ export const WeaponsTable = memo(function WeaponsTable() {
                     ? "Wręcz"
                     : weapon.type === "ranged"
                       ? "Dystansowa"
-                      : "Inna"}
+                      : weapon.type === "thrown"
+                        ? "Rzucane"
+                        : "Inna"}
                 </Text>
                 <Text
                   size="md"
@@ -243,16 +276,20 @@ export const WeaponsTable = memo(function WeaponsTable() {
             data={[
               { value: "melee", label: "Wręcz" },
               { value: "ranged", label: "Dystansowa" },
-              { value: "other", label: "Inna" }
+              { value: "thrown", label: "Rzucane" },
+              { value: "other", label: "Inna" },
             ]}
             value={draft.type}
             onChange={(value) =>
               setDraft({
                 ...draft,
                 type:
-                  value === "melee" || value === "ranged" || value === "other"
+                  value === "melee" ||
+                  value === "ranged" ||
+                  value === "thrown" ||
+                  value === "other"
                     ? value
-                    : "melee"
+                    : "melee",
               })
             }
           />
@@ -286,7 +323,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
               onChange={(value) =>
                 setDraft({
                   ...draft,
-                  weight: Math.round(Math.max(0, Number(value) || 0) * 10) / 10
+                  weight: Math.round(Math.max(0, Number(value) || 0) * 10) / 10,
                 })
               }
             />

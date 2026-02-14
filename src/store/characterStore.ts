@@ -55,6 +55,7 @@ const normalizeWeaponValue = (weapon: Record<string, unknown>): Weapon => {
     type:
       weapon.type === "melee" ||
       weapon.type === "ranged" ||
+      weapon.type === "thrown" ||
       weapon.type === "other"
         ? weapon.type
         : "melee",

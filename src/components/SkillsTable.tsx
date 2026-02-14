@@ -91,18 +91,6 @@ const ADVANCED_COLUMNS: LegendGridColumn[] = [
       readOnlyFontWeightToken: "800",
     },
   },
-  {
-    key: "cost",
-    label: "Koszt",
-    style: {
-      widthToken: "calc(var(--mantine-spacing-xl) * 3.25)",
-      headerBackgroundToken: "var(--mantine-color-orange-1)",
-      headerColorToken: "var(--mantine-color-orange-9)",
-      readOnlyColorToken: "var(--mantine-color-orange-9)",
-      readOnlyBackgroundToken: "var(--mantine-color-orange-0)",
-      readOnlyFontWeightToken: "800",
-    },
-  },
 ];
 
 const getCharacteristicLabel = (
@@ -283,7 +271,6 @@ export const SkillsTable = memo(function SkillsTable() {
       const skill = getSkill(reference.name);
       const rank = clampSkillRank(reference, skill?.rank ?? 0);
       const bonus = getSkillBonusForRank(reference, rank);
-      const cost = rank * 2;
 
       return {
         key: reference.key,
@@ -298,11 +285,6 @@ export const SkillsTable = memo(function SkillsTable() {
           },
           bonus: {
             value: String(bonus),
-            type: "text",
-            readOnly: true,
-          },
-          cost: {
-            value: `${cost} PU`,
             type: "text",
             readOnly: true,
           },
@@ -341,7 +323,7 @@ export const SkillsTable = memo(function SkillsTable() {
       <Stack gap={6}>
         <Title order={4}>Umiejętności zaawansowane</Title>
         <Text size="xs" c="dimmed">
-          Bonus = ranga × 10, koszt = 2 PU za każdą rangę.
+          Bonus = ranga × 10.
         </Text>
         <LegendInputGrid
           cornerLabel="Nazwa"
