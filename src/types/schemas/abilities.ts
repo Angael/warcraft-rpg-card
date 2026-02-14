@@ -5,7 +5,9 @@ export const abilitySchema = type({
   name: "string",
   description: "string",
   isPassive: "boolean",
-  puCost: "number>=1",
+  puCost: "number>=0",
+  hasHelperNote: "boolean",
+  helperNote: "string",
 });
 
 export type Ability = typeof abilitySchema.infer;

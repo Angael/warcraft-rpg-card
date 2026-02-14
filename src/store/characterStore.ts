@@ -241,8 +241,13 @@ const loadFromStorage = (): Character => {
               puCost:
                 typeof ability.puCost === "number" &&
                 Number.isFinite(ability.puCost)
-                  ? Math.max(1, Math.floor(ability.puCost))
-                  : 1,
+                  ? Math.max(0, Math.floor(ability.puCost))
+                  : 0,
+              hasHelperNote: Boolean(ability.hasHelperNote),
+              helperNote:
+                typeof ability.helperNote === "string"
+                  ? ability.helperNote
+                  : "",
             }),
           );
         }
@@ -1164,8 +1169,13 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
               puCost:
                 typeof ability.puCost === "number" &&
                 Number.isFinite(ability.puCost)
-                  ? Math.max(1, Math.floor(ability.puCost))
-                  : 1,
+                  ? Math.max(0, Math.floor(ability.puCost))
+                  : 0,
+              hasHelperNote: Boolean(ability.hasHelperNote),
+              helperNote:
+                typeof ability.helperNote === "string"
+                  ? ability.helperNote
+                  : "",
             }),
           );
         }
