@@ -2,6 +2,7 @@ import {
   getRaceAbilityBook,
   getRaceOrigins,
 } from "@/data/abilities/races/raceAbilityBook";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import {
   WOW_CLASSES,
   WOW_RACES,
@@ -22,6 +23,7 @@ import {
   TextInput,
   Textarea,
   Title,
+  Tooltip,
 } from "@mantine/core";
 import { useMemo } from "react";
 
@@ -225,7 +227,18 @@ export function InfoTab() {
         </Title>
         <Stack gap="md">
           <TextInput
-            label="Szaleństwo"
+            label={
+              <Tooltip
+                label={GAME_TOOLTIPS.szalenstwo}
+                multiline
+                maw={460}
+                withArrow
+              >
+                <Text span style={{ cursor: "help" }}>
+                  Szaleństwo
+                </Text>
+              </Tooltip>
+            }
             placeholder="Krótki opis szaleństwa"
             value={madness}
             onChange={(e) =>

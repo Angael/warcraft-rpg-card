@@ -1,7 +1,17 @@
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { SkillsTable } from "@/components/SkillsTable";
 import { TalentsTable } from "@/components/TalentsTable";
-import { Card, Group, Paper, Stack, Switch, Text, Title } from "@mantine/core";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import {
+  Card,
+  Group,
+  Paper,
+  Stack,
+  Switch,
+  Text,
+  Title,
+  Tooltip,
+} from "@mantine/core";
 import { useState } from "react";
 
 export function SkillsTab() {
@@ -47,9 +57,14 @@ export function SkillsTab() {
       </Paper>
 
       <Paper withBorder p="md" radius="md">
-        <Title order={3} mb="sm">
-          Umiejętności zaawansowane
-        </Title>
+        <Group justify="space-between" mb="sm">
+          <Title order={3}>Umiejętności zaawansowane</Title>
+          <Tooltip label={GAME_TOOLTIPS.um} multiline maw={460} withArrow>
+            <Text size="sm" fw={600} style={{ cursor: "help" }}>
+              UM
+            </Text>
+          </Tooltip>
+        </Group>
         <SkillsTable categories={["advanced"]} showSectionTitles={false} />
       </Paper>
 

@@ -31,7 +31,6 @@ import { memo, useCallback, useMemo, useState } from "react";
 
 type AbilityFilter = "all" | "active" | "passive";
 type AbilitySort = "type" | "alphabetical" | "pu";
-type BookCircleFilter = "all" | "1" | "2" | "3";
 type CreateFlowStep = "book" | "form";
 
 interface AbilityBookCandidate {
@@ -220,8 +219,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const [query, setQuery] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [bookQuery, setBookQuery] = useState("");
-  const [bookCircleFilter, setBookCircleFilter] =
-    useState<BookCircleFilter>("all");
   const [hideAddedBookAbilities, setHideAddedBookAbilities] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [createFlowStep, setCreateFlowStep] = useState<CreateFlowStep>("book");
@@ -280,7 +277,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     setCreateFlowStep("book");
     setDraft(createEmptyAbility());
     setBookQuery("");
-    setBookCircleFilter("all");
     setHideAddedBookAbilities(false);
     setModalOpen(true);
   };
@@ -343,9 +339,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
 
   const filteredBookCandidates = useMemo(() => {
     return allBookCandidates.filter((candidate) => {
-      const circleOk =
-        bookCircleFilter === "all" ||
-        candidate.krag === Number(bookCircleFilter);
       const queryOk =
         !normalizedBookQuery ||
         candidate.name.toLowerCase().includes(normalizedBookQuery) ||
@@ -356,11 +349,10 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         !hideAddedBookAbilities ||
         !addedAbilityNameSet.has(normalizeAbilityName(candidate.name));
 
-      return circleOk && queryOk && hideAddedOk;
+      return queryOk && hideAddedOk;
     });
   }, [
     allBookCandidates,
-    bookCircleFilter,
     normalizedBookQuery,
     hideAddedBookAbilities,
     addedAbilityNameSet,
@@ -614,21 +606,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     ) : null
                   }
                 />
-                <Group grow>
-                  <Select
-                    label="Krąg"
-                    value={bookCircleFilter}
-                    onChange={(value) => {
-                      setBookCircleFilter((value as BookCircleFilter) || "all");
-                    }}
-                    data={[
-                      { value: "all", label: "Krąg 1 / 2 / 3" },
-                      { value: "1", label: "Krąg 1" },
-                      { value: "2", label: "Krąg 2" },
-                      { value: "3", label: "Krąg 3" },
-                    ]}
-                  />
-                </Group>
                 <Switch
                   label="Ukryj dodane"
                   checked={hideAddedBookAbilities}
@@ -746,7 +723,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
             </>
           ) : null}
           <Group justify="flex-end">
-            {editingIndex === null ? (
+            {editingIndex === null && createFlowStep === "book" ? (
               <Button
                 variant="default"
                 onClick={() => {

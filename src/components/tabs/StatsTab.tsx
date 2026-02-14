@@ -7,13 +7,15 @@ import {
   calculateSpeed,
   calculateThrowRange,
 } from "@/lib/calculations";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import { Card, Grid, Stack, Table, Title } from "@mantine/core";
+import { Card, Grid, Stack, Table, Text, Title, Tooltip } from "@mantine/core";
 
 const formatStat = (value: number) => value.toFixed(1);
 
 interface ReadOnlyRow {
   label: string;
+  tooltip?: string;
   current?: number;
   max?: number;
   value?: number;
@@ -39,7 +41,17 @@ function StatTable({ title, rows }: StatTableProps) {
         <Table.Tbody>
           {rows.map((row) => (
             <Table.Tr key={row.label}>
-              <Table.Td fw={600}>{row.label}</Table.Td>
+              <Table.Td fw={600}>
+                {row.tooltip ? (
+                  <Tooltip label={row.tooltip} multiline maw={460} withArrow>
+                    <Text span style={{ cursor: "help" }}>
+                      {row.label}
+                    </Text>
+                  </Tooltip>
+                ) : (
+                  row.label
+                )}
+              </Table.Td>
               {row.value !== undefined ? (
                 <Table.Td ta="right" fw={700}>
                   {formatStat(row.value)}
@@ -77,11 +89,31 @@ export function StatsTab() {
   const per = getCharacteristicTotal("PER");
 
   const rangesRows: ReadOnlyRow[] = [
-    { label: "Ruch", value: character.combatStats.movement },
-    { label: "Szarża", value: character.combatStats.charge },
-    { label: "Bieg", value: character.combatStats.run },
-    { label: "Strzał", value: calculateShotRange(per) },
-    { label: "Rzut", value: calculateThrowRange(str) },
+    {
+      label: "Ruch",
+      value: character.combatStats.movement,
+      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
+    },
+    {
+      label: "Szarża",
+      value: character.combatStats.charge,
+      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
+    },
+    {
+      label: "Bieg",
+      value: character.combatStats.run,
+      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
+    },
+    {
+      label: "Strzał",
+      value: calculateShotRange(per),
+      tooltip: GAME_TOOLTIPS.zasiegStrzalu,
+    },
+    {
+      label: "Rzut",
+      value: calculateThrowRange(str),
+      tooltip: GAME_TOOLTIPS.zasiegRzutu,
+    },
   ];
 
   const reactionsRows: ReadOnlyRow[] = [
@@ -97,7 +129,11 @@ export function StatsTab() {
     { label: "Ukrycie", value: calculateSkillChance(agy, false, 0) },
     { label: "Sztuki Walki", value: calculateSkillChance(ws, true, 0) },
     { label: "Trafienie krytyczne", value: calculateCriticalHitChance(per) },
-    { label: "Szybkość", value: calculateSpeed(agy) },
+    {
+      label: "Szybkość",
+      value: calculateSpeed(agy),
+      tooltip: GAME_TOOLTIPS.szybkosc,
+    },
   ];
 
   return (

@@ -1,4 +1,5 @@
 import { ResourceCard } from "@/components/ResourceCard";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Resource } from "@/types/schemas";
 import {
@@ -8,6 +9,7 @@ import {
   Group,
   Modal,
   NumberInput,
+  Stack,
   TextInput,
 } from "@mantine/core";
 import { Pencil } from "lucide-react";
@@ -47,6 +49,8 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
   const [draftName, setDraftName] = useState("");
   const [draftEnergyName, setDraftEnergyName] = useState("");
   const [draftMax, setDraftMax] = useState(0);
+  const isOtherResourceConfigured =
+    other.name.trim().length > 0 && other.max > 0;
 
   const openEditModal = () => {
     setDraftName(other.name);
@@ -55,9 +59,18 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
   };
 
   const saveOtherResource = () => {
+    const normalizedName = draftName.trim();
+    const normalizedMax = Math.max(0, draftMax);
+    const isValid = normalizedName.length > 0 && normalizedMax > 0;
+    if (!isValid) {
+      return;
+    }
     updateOtherResource({
-      name: draftName.trim(),
-      max: Math.max(0, draftMax),
+      name: normalizedName,
+      max: normalizedMax,
+      current: isOtherResourceConfigured
+        ? Math.min(other.current, normalizedMax)
+        : normalizedMax,
     });
     setModalOpen(false);
   };
@@ -78,6 +91,7 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
         <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
           <ResourceCard
             title="Zdrowie"
+            titleTooltip={GAME_TOOLTIPS.zycie}
             resource={health}
             color="red"
             onUpdate={(updates: Partial<Resource>) =>
@@ -88,6 +102,11 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
         <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
           <ResourceCard
             title={energyName.trim() || "Energia"}
+            titleTooltip={
+              energyName.trim().toLocaleLowerCase("pl-PL") === "gniew"
+                ? `${GAME_TOOLTIPS.energia}\n\n${GAME_TOOLTIPS.gniew}`
+                : GAME_TOOLTIPS.energia
+            }
             resource={energy}
             color="blue"
             titleSuffix={
@@ -108,6 +127,7 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
         <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
           <ResourceCard
             title="Kondycja"
+            titleTooltip={GAME_TOOLTIPS.kondycja}
             resource={stamina}
             color="yellow"
             onUpdate={(updates: Partial<Resource>) =>
@@ -115,29 +135,46 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
             }
           />
         </Grid.Col>
-        <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
-          <ResourceCard
-            title={other.name.trim() || "Inny zasób"}
-            resource={{ current: other.current, max: other.max }}
-            color="grape"
-            titleSuffix={
-              <ActionIcon
-                size="sm"
-                variant="subtle"
-                aria-label="Edytuj inny zasób"
+        {isOtherResourceConfigured ? (
+          <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
+            <ResourceCard
+              title={other.name.trim()}
+              resource={{ current: other.current, max: other.max }}
+              color="grape"
+              titleSuffix={
+                <ActionIcon
+                  size="sm"
+                  variant="subtle"
+                  aria-label="Edytuj inny zasób"
+                  onClick={openEditModal}
+                >
+                  <Pencil size={14} />
+                </ActionIcon>
+              }
+              onUpdate={(updates: Partial<Resource>) =>
+                updateOtherResource({
+                  current: updates.current ?? other.current,
+                })
+              }
+            />
+          </Grid.Col>
+        ) : (
+          <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
+            <Stack h="100%" justify="center" align="center">
+              <Button
+                variant="default"
                 onClick={openEditModal}
+                style={{ margin: "0 auto" }}
               >
-                <Pencil size={14} />
-              </ActionIcon>
-            }
-            onUpdate={(updates: Partial<Resource>) =>
-              updateOtherResource({ current: updates.current ?? other.current })
-            }
-          />
-        </Grid.Col>
+                Dodaj inny zasób
+              </Button>
+            </Stack>
+          </Grid.Col>
+        )}
         <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
           <ResourceCard
             title="Punkty Przygotowania"
+            titleTooltip={GAME_TOOLTIPS.punktyPrzygotowania}
             resource={{
               current: preparationPoints,
               max: 0,
@@ -155,6 +192,7 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
         <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
           <ResourceCard
             title="Punkty Przeznaczenia"
+            titleTooltip={GAME_TOOLTIPS.punktyPrzeznaczenia}
             resource={{ current: destinyPoints, max: 0 }}
             color="gray"
             hasMax={false}
@@ -189,7 +227,9 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
       <Modal
         opened={modalOpen}
         onClose={() => setModalOpen(false)}
-        title="Edytuj inny zasób"
+        title={
+          isOtherResourceConfigured ? "Edytuj inny zasób" : "Dodaj inny zasób"
+        }
         centered
       >
         <Grid>
@@ -213,7 +253,12 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
           <Button variant="default" onClick={() => setModalOpen(false)}>
             Anuluj
           </Button>
-          <Button onClick={saveOtherResource}>Zapisz</Button>
+          <Button
+            onClick={saveOtherResource}
+            disabled={draftName.trim().length === 0 || draftMax <= 0}
+          >
+            Zapisz
+          </Button>
         </Group>
       </Modal>
     </>

@@ -109,7 +109,7 @@ const applyDerivedFields = (character: Character): Character => {
       energyName:
         character.resources.energyName?.trim() ||
         getDefaultEnergyResourceNameForClass(character.class),
-      other: character.resources.other ?? { name: "", current: 10, max: 10 },
+      other: character.resources.other ?? { name: "", current: 0, max: 0 },
     },
     combatStats: {
       ...character.combatStats,
@@ -168,7 +168,7 @@ const loadFromStorage = (): Character => {
           parsed.manias = "";
         }
         if (parsed.resources && parsed.resources.other === undefined) {
-          parsed.resources.other = { name: "", current: 10, max: 10 };
+          parsed.resources.other = { name: "", current: 0, max: 0 };
         }
         if (
           parsed.resources &&
@@ -233,6 +233,12 @@ const loadFromStorage = (): Character => {
           typeof parsed.abilities === "object" &&
           Array.isArray(parsed.abilities.abilities)
         ) {
+          if (
+            typeof parsed.abilities.bumBonusFromEquipment !== "number" ||
+            !Number.isFinite(parsed.abilities.bumBonusFromEquipment)
+          ) {
+            parsed.abilities.bumBonusFromEquipment = 0;
+          }
           parsed.abilities.abilities = parsed.abilities.abilities.map(
             (ability: Record<string, unknown>) => ({
               name: typeof ability.name === "string" ? ability.name : "",
@@ -468,6 +474,7 @@ interface CharacterState {
   addAbility: (ability: Ability) => void;
   updateAbility: (index: number, ability: Ability) => void;
   removeAbility: (index: number) => void;
+  updateBumBonusFromEquipment: (value: number) => void;
   addPermanentBonus: (bonus: PermanentBonus) => void;
   updatePermanentBonus: (index: number, bonus: PermanentBonus) => void;
   removePermanentBonus: (index: number) => void;
@@ -515,8 +522,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           };
         }
 
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
+        const derivedCharacter = applyDerivedFields(newCharacter);
+        debouncedSaveToStorage(derivedCharacter);
+        return { character: derivedCharacter };
       }),
 
     updatePhysicalAttributes: (updates) =>
@@ -529,24 +537,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           },
         };
 
-        // Recalculate health if size changed
-        if (updates.size !== undefined) {
-          const sta = getCharacteristicTotal(
-            newCharacter.characteristics,
-            "STA",
-          );
-          const level = newCharacter.experience.level;
-          const size = newCharacter.physicalAttributes.size as
-            | "Mały"
-            | "Średni"
-            | "Duży";
-          newCharacter.resources.health.max = normalizeResourceValue(
-            calculateMaxHealth(sta, level, size),
-          );
-        }
-
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
+        const derivedCharacter = applyDerivedFields(newCharacter);
+        debouncedSaveToStorage(derivedCharacter);
+        return { character: derivedCharacter };
       }),
 
     updateExperience: (updates) =>
@@ -556,32 +549,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           experience: { ...state.character.experience, ...updates },
         };
 
-        // Recalculate resources if level changed
-        if (updates.level !== undefined) {
-          const sta = getCharacteristicTotal(
-            newCharacter.characteristics,
-            "STA",
-          );
-          const spt = getCharacteristicTotal(
-            newCharacter.characteristics,
-            "SPT",
-          );
-          const level = newCharacter.experience.level;
-          const size = newCharacter.physicalAttributes.size as
-            | "Mały"
-            | "Średni"
-            | "Duży";
-
-          newCharacter.resources.health.max = normalizeResourceValue(
-            calculateMaxHealth(sta, level, size),
-          );
-          newCharacter.resources.energy.max = normalizeResourceValue(
-            calculateMaxEnergy(spt, level),
-          );
-        }
-
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
+        const derivedCharacter = applyDerivedFields(newCharacter);
+        debouncedSaveToStorage(derivedCharacter);
+        return { character: derivedCharacter };
       }),
 
     // Characteristics
@@ -595,50 +565,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           },
         };
 
-        // Recalculate resources if STA or SPT changed
-        if (char === "STA" || char === "SPT") {
-          const sta = getCharacteristicTotal(
-            newCharacter.characteristics,
-            "STA",
-          );
-          const spt = getCharacteristicTotal(
-            newCharacter.characteristics,
-            "SPT",
-          );
-          const level = newCharacter.experience.level;
-          const size = newCharacter.physicalAttributes.size as
-            | "Mały"
-            | "Średni"
-            | "Duży";
-
-          if (char === "STA") {
-            newCharacter.resources.health.max = normalizeResourceValue(
-              calculateMaxHealth(sta, level, size),
-            );
-            newCharacter.resources.stamina.max = normalizeResourceValue(
-              calculateMaxStamina(sta),
-            );
-          }
-          if (char === "SPT") {
-            newCharacter.resources.energy.max = normalizeResourceValue(
-              calculateMaxEnergy(spt, level),
-            );
-          }
-        }
-
-        // Recalculate movement if AGY changed
-        if (char === "AGY") {
-          const agy = getCharacteristicTotal(
-            newCharacter.characteristics,
-            "AGY",
-          );
-          newCharacter.combatStats.movement = calculateMovement(agy);
-          newCharacter.combatStats.charge = calculateCharge(agy);
-          newCharacter.combatStats.run = calculateRun(agy);
-        }
-
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
+        const derivedCharacter = applyDerivedFields(newCharacter);
+        debouncedSaveToStorage(derivedCharacter);
+        return { character: derivedCharacter };
       }),
 
     getCharacteristicTotal: (char) => {
@@ -1057,6 +986,19 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         return { character: newCharacter };
       }),
 
+    updateBumBonusFromEquipment: (value) =>
+      set((state) => {
+        const newCharacter = {
+          ...state.character,
+          abilities: {
+            ...state.character.abilities,
+            bumBonusFromEquipment: normalizeResourceValue(value),
+          },
+        };
+        debouncedSaveToStorage(newCharacter);
+        return { character: newCharacter };
+      }),
+
     addPermanentBonus: (bonus) =>
       set((state) => {
         const newCharacter = {
@@ -1169,6 +1111,12 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           typeof parsed.abilities === "object" &&
           Array.isArray(parsed.abilities.abilities)
         ) {
+          if (
+            typeof parsed.abilities.bumBonusFromEquipment !== "number" ||
+            !Number.isFinite(parsed.abilities.bumBonusFromEquipment)
+          ) {
+            parsed.abilities.bumBonusFromEquipment = 0;
+          }
           parsed.abilities.abilities = parsed.abilities.abilities.map(
             (ability: Record<string, unknown>) => ({
               name: typeof ability.name === "string" ? ability.name : "",
@@ -1228,6 +1176,12 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           parsed.resources &&
           typeof parsed.resources === "object"
         ) {
+          if (
+            parsed.resources.other === undefined ||
+            typeof parsed.resources.other !== "object"
+          ) {
+            parsed.resources.other = { name: "", current: 0, max: 0 };
+          }
           if (
             typeof parsed.resources.preparationPoints !== "number" ||
             !Number.isFinite(parsed.resources.preparationPoints)

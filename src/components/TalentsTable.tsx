@@ -1,3 +1,4 @@
+import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Talent } from "@/types/schemas";
 import {
@@ -99,7 +100,11 @@ export const TalentsTable = memo(function TalentsTable() {
                     </ActionIcon>
                   </Group>
                   <Text size="sm" c="dimmed" style={{ whiteSpace: "pre-wrap" }}>
-                    {talent.description.trim() || "Brak opisu."}
+                    {talent.description.trim() ? (
+                      <ShortcutAwareText text={talent.description.trim()} />
+                    ) : (
+                      "Brak opisu."
+                    )}
                   </Text>
                 </Stack>
               </Card>

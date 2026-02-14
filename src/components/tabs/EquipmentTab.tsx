@@ -4,6 +4,7 @@ import {
   calculateEncumbrance,
   sumInventoryWeightsFromNotes,
 } from "@/lib/calculations";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Badge,
@@ -13,6 +14,7 @@ import {
   Stack,
   Text,
   Title,
+  Tooltip,
 } from "@mantine/core";
 
 export function EquipmentTab() {
@@ -96,8 +98,17 @@ export function EquipmentTab() {
             </Title>
             <Stack gap="xs">
               <Text size="sm" c="dimmed">
-                Obciążenie: 1/5 STR + 1/10 STA + 1 (mały) / 3 (średni) / 5
-                (duży)
+                <Tooltip
+                  label={GAME_TOOLTIPS.obciazenie}
+                  multiline
+                  maw={460}
+                  withArrow
+                >
+                  <Text span style={{ cursor: "help" }}>
+                    Obciążenie
+                  </Text>
+                </Tooltip>
+                : 1/5 STR + 1/10 STA + 1 (mały) / 3 (średni) / 5 (duży)
               </Text>
               <Badge size="lg" variant="light" color="blue">
                 {currentLoad.toFixed(1)} / {maxLoad.toFixed(1)} j

@@ -1,5 +1,5 @@
 import type { Resource } from "@/types/schemas";
-import { Group, NumberInput, Progress, Text } from "@mantine/core";
+import { Group, NumberInput, Progress, Text, Tooltip } from "@mantine/core";
 import { memo } from "react";
 import type { ReactNode } from "react";
 
@@ -9,6 +9,7 @@ interface ResourceCardProps {
   color: string;
   onUpdate: (updates: Partial<Resource>) => void;
   titleSuffix?: ReactNode;
+  titleTooltip?: string;
   hasMax?: boolean;
   showProgress?: boolean;
 }
@@ -19,6 +20,7 @@ export const ResourceCard = memo(function ResourceCard({
   color,
   onUpdate,
   titleSuffix,
+  titleTooltip,
   hasMax = true,
   showProgress = true,
 }: ResourceCardProps) {
@@ -32,9 +34,17 @@ export const ResourceCard = memo(function ResourceCard({
     <div>
       <Group justify="space-between" className="mb-1">
         <Group gap={4} wrap="nowrap">
-          <Text size="sm" fw={600}>
-            {title}
-          </Text>
+          {titleTooltip ? (
+            <Tooltip label={titleTooltip} multiline maw={460} withArrow>
+              <Text size="sm" fw={600} style={{ cursor: "help" }}>
+                {title}
+              </Text>
+            </Tooltip>
+          ) : (
+            <Text size="sm" fw={600}>
+              {title}
+            </Text>
+          )}
           {titleSuffix}
         </Group>
         {hasMax ? (

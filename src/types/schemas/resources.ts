@@ -37,5 +37,5 @@ export const createDefaultResources = (): Resources => ({
   stamina: { current: 10, max: 10 },
   preparationPoints: 1.5,
   destinyPoints: 3,
-  other: { name: "", current: 10, max: 10 },
+  other: { name: "", current: 0, max: 0 },
 });

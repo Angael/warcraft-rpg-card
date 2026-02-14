@@ -313,7 +313,7 @@ export const RACE_ABILITY_BOOK = {
         ],
       },
       {
-        originName: "BONUSY DODATKOWE",
+        originName: "DRAENEI Z EXODARU",
         abilities: [
           {
             name: "Dar Naaru (aktywna)",

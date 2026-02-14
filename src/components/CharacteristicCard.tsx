@@ -3,6 +3,7 @@ import {
   type LegendGridRow,
   LegendInputGrid,
 } from "@/components/ui/LegendInputGrid";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Characteristic } from "@/types/enums";
 import { memo } from "react";
@@ -40,6 +41,18 @@ const COLUMNS: LegendGridColumn[] = [
   },
 ];
 
+const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
+  WS: GAME_TOOLTIPS.ws,
+  BS: GAME_TOOLTIPS.bs,
+  STR: GAME_TOOLTIPS.str,
+  AGY: GAME_TOOLTIPS.agy,
+  STA: GAME_TOOLTIPS.sta,
+  INT: GAME_TOOLTIPS.int,
+  SPT: GAME_TOOLTIPS.spt,
+  PER: GAME_TOOLTIPS.per,
+  CHA: GAME_TOOLTIPS.cha,
+};
+
 export const CharacteristicCard = memo(function CharacteristicCard({
   charKey,
   name,
@@ -59,6 +72,7 @@ export const CharacteristicCard = memo(function CharacteristicCard({
       key: charKey,
       legendCode: charKey,
       legendName: name,
+      legendTooltip: CHARACTERISTIC_TOOLTIPS[charKey],
       cells: {
         base: {
           value: value.base,

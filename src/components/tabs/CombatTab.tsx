@@ -14,6 +14,7 @@ import {
   calculateThrowRange,
   calculateXPForNextLevel,
 } from "@/lib/calculations";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,
@@ -22,6 +23,7 @@ import {
   Card,
   Grid,
   Group,
+  Modal,
   NumberInput,
   Progress,
   Stack,
@@ -38,6 +40,7 @@ const formatStat = (value: number) => value.toFixed(1);
 
 interface ReadOnlyRow {
   label: string;
+  tooltip?: string;
   current?: number;
   max?: number;
   value?: number;
@@ -63,7 +66,17 @@ function StatTable({ title, rows }: StatTableProps) {
         <Table.Tbody>
           {rows.map((row) => (
             <Table.Tr key={row.label}>
-              <Table.Td fw={600}>{row.label}</Table.Td>
+              <Table.Td fw={600}>
+                {row.tooltip ? (
+                  <Tooltip label={row.tooltip} multiline maw={460} withArrow>
+                    <Text span style={{ cursor: "help" }}>
+                      {row.label}
+                    </Text>
+                  </Tooltip>
+                ) : (
+                  row.label
+                )}
+              </Table.Td>
               {row.value !== undefined ? (
                 <Table.Td ta="right" fw={700}>
                   {formatStat(row.value)}
@@ -90,6 +103,13 @@ function StatTable({ title, rows }: StatTableProps) {
 export function CombatTab() {
   const [fightMode, setFightMode] = useState(false);
   const [modeCardHovered, setModeCardHovered] = useState(false);
+  const [isSetExperienceModalOpen, setIsSetExperienceModalOpen] =
+    useState(false);
+  const [isAddExperienceModalOpen, setIsAddExperienceModalOpen] =
+    useState(false);
+  const [setLevelDraft, setSetLevelDraft] = useState(1);
+  const [setCurrentXPDraft, setSetCurrentXPDraft] = useState(0);
+  const [addRawXPDraft, setAddRawXPDraft] = useState(0);
   const combatStats = useCharacterStore((state) => state.character.combatStats);
   const skills = useCharacterStore((state) => state.character.skills);
   const armorPieces = useCharacterStore(
@@ -130,27 +150,37 @@ export function CombatTab() {
     armorPieces.reduce((sum, piece) => sum + (piece.armorValue || 0), 0),
   );
   const expCoefficient = calculateExperienceCoefficient(intTotal);
-  const sessionEffectiveXP = applyExperienceCoefficient(
-    experience.sessionRawXP,
-    intTotal,
-  );
-  const sessionLevelUp = calculateLevelUps(
-    experience.level,
-    experience.currentXP,
-    sessionEffectiveXP,
-  );
-  const levelsGained = sessionLevelUp.newLevel - experience.level;
   const nextLevelXP = calculateXPForNextLevel(experience.level);
 
   const getBattleSkillBonus = (name: string): number =>
     skills.find((skill) => skill.name === name)?.bonus ?? 0;
 
   const rangesRows: ReadOnlyRow[] = [
-    { label: "Ruch", value: character.combatStats.movement },
-    { label: "Szarża", value: character.combatStats.charge },
-    { label: "Bieg", value: character.combatStats.run },
-    { label: "Strzał", value: calculateShotRange(per) },
-    { label: "Rzut", value: calculateThrowRange(str) },
+    {
+      label: "Ruch",
+      value: character.combatStats.movement,
+      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
+    },
+    {
+      label: "Szarża",
+      value: character.combatStats.charge,
+      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
+    },
+    {
+      label: "Bieg",
+      value: character.combatStats.run,
+      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
+    },
+    {
+      label: "Strzał",
+      value: calculateShotRange(per),
+      tooltip: GAME_TOOLTIPS.zasiegStrzalu,
+    },
+    {
+      label: "Rzut",
+      value: calculateThrowRange(str),
+      tooltip: GAME_TOOLTIPS.zasiegRzutu,
+    },
   ];
 
   const reactionsRows: ReadOnlyRow[] = [
@@ -210,7 +240,11 @@ export function CombatTab() {
       ),
     },
     { label: "Trafienie krytyczne", value: calculateCriticalHitChance(per) },
-    { label: "Szybkość", value: calculateSpeed(agy) },
+    {
+      label: "Szybkość",
+      value: calculateSpeed(agy),
+      tooltip: GAME_TOOLTIPS.szybkosc,
+    },
   ];
 
   const resetResourcesToMax = () => {
@@ -221,14 +255,56 @@ export function CombatTab() {
     updateOtherResource({ current: other.max });
   };
 
-  const handleApplySessionXP = () => {
-    if (sessionEffectiveXP <= 0) return;
+  const openSetExperienceModal = () => {
+    setSetLevelDraft(experience.level);
+    setSetCurrentXPDraft(experience.currentXP);
+    setIsSetExperienceModalOpen(true);
+  };
+
+  const openAddExperienceModal = () => {
+    setAddRawXPDraft(experience.sessionRawXP);
+    setIsAddExperienceModalOpen(true);
+  };
+
+  const saveSetExperience = () => {
+    const normalizedLevel = Math.min(
+      25,
+      Math.max(1, Math.floor(setLevelDraft)),
+    );
     updateExperience({
-      level: sessionLevelUp.newLevel,
-      currentXP: sessionLevelUp.remainingXP,
+      level: normalizedLevel,
+      currentXP: Math.max(0, Math.floor(setCurrentXPDraft)),
+    });
+    setIsSetExperienceModalOpen(false);
+  };
+
+  const addExperienceFromModal = () => {
+    const rawXP = Math.max(0, Math.floor(addRawXPDraft));
+    const effectiveXP = applyExperienceCoefficient(rawXP, intTotal);
+    if (effectiveXP <= 0) return;
+    const projected = calculateLevelUps(
+      experience.level,
+      experience.currentXP,
+      effectiveXP,
+    );
+    updateExperience({
+      level: projected.newLevel,
+      currentXP: projected.remainingXP,
       sessionRawXP: 0,
     });
+    setIsAddExperienceModalOpen(false);
   };
+
+  const addModalEffectiveXP = applyExperienceCoefficient(
+    addRawXPDraft,
+    intTotal,
+  );
+  const addModalProjected = calculateLevelUps(
+    experience.level,
+    experience.currentXP,
+    addModalEffectiveXP,
+  );
+  const addModalLevelsGained = addModalProjected.newLevel - experience.level;
 
   return (
     <Stack gap="lg">
@@ -390,7 +466,18 @@ export function CombatTab() {
         <Grid gutter="md" align="flex-end">
           <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <NumberInput
-              label="Pancerz"
+              label={
+                <Tooltip
+                  label={GAME_TOOLTIPS.pancerz}
+                  multiline
+                  maw={460}
+                  withArrow
+                >
+                  <Text span style={{ cursor: "help" }}>
+                    Pancerz
+                  </Text>
+                </Tooltip>
+              }
               min={0}
               step={1}
               allowDecimal={false}
@@ -419,7 +506,18 @@ export function CombatTab() {
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <NumberInput
-              label="Odporność na magię"
+              label={
+                <Tooltip
+                  label={GAME_TOOLTIPS.odpornoscNaMagie}
+                  multiline
+                  maw={460}
+                  withArrow
+                >
+                  <Text span style={{ cursor: "help" }}>
+                    Odporność na magię
+                  </Text>
+                </Tooltip>
+              }
               value={combatStats.resistance}
               onChange={(value) =>
                 updateCombatStats({ resistance: Number(value) || 0 })
@@ -437,7 +535,16 @@ export function CombatTab() {
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <Text size="sm" fw={600} mb={6}>
-              Odwaga
+              <Tooltip
+                label={GAME_TOOLTIPS.odwaga}
+                multiline
+                maw={460}
+                withArrow
+              >
+                <Text span style={{ cursor: "help" }}>
+                  Odwaga
+                </Text>
+              </Tooltip>
             </Text>
             <Tooltip
               label="Wyliczane automatycznie: 20 + poziom + 1/2 SPT"
@@ -474,34 +581,32 @@ export function CombatTab() {
 
       {!fightMode ? (
         <Card withBorder padding="md">
-          <Title order={3} className="mb-4">
-            Doświadczenie
-          </Title>
+          <Group justify="space-between" align="center" className="mb-4">
+            <Title order={3}>Doświadczenie</Title>
+            <Group>
+              <Button variant="default" onClick={openSetExperienceModal}>
+                Ustaw
+              </Button>
+              <Button onClick={openAddExperienceModal}>Dodaj</Button>
+            </Group>
+          </Group>
           <Stack gap="md">
-            <Grid align="flex-end">
-              <Grid.Col span={{ base: 12, sm: 6 }}>
-                <NumberInput
-                  label="Poziom"
-                  min={1}
-                  max={25}
-                  value={experience.level}
-                  onChange={(value) =>
-                    updateExperience({ level: Number(value) || 1 })
-                  }
-                />
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, sm: 6 }}>
-                <NumberInput
-                  label="Punkty doświadczenia"
-                  min={0}
-                  value={experience.currentXP}
-                  onChange={(value) =>
-                    updateExperience({ currentXP: Number(value) || 0 })
-                  }
-                />
-              </Grid.Col>
-            </Grid>
-
+            <Group justify="space-between" align="center">
+              <Text fw={700}>Aktualny poziom: {experience.level}</Text>
+              <Text size="sm" c="dimmed">
+                Współczynnik:{" "}
+                <Tooltip
+                  label={GAME_TOOLTIPS.wspolczynnikDoswiadczenia}
+                  multiline
+                  maw={460}
+                  withArrow
+                >
+                  <Text span style={{ cursor: "help" }}>
+                    {expCoefficient}%
+                  </Text>
+                </Tooltip>
+              </Text>
+            </Group>
             <div>
               <Group justify="space-between" className="mb-1">
                 <Text size="sm">Postęp do poziomu {experience.level + 1}</Text>
@@ -523,88 +628,90 @@ export function CombatTab() {
         </Card>
       ) : null}
 
-      {!fightMode ? (
-        <Card withBorder padding="md">
-          <Title order={3} className="mb-4">
-            Doświadczenie z sesji
-          </Title>
-          <Stack gap="md">
-            <Grid align="flex-end">
-              <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                <NumberInput
-                  label="Surowe PD z sesji"
-                  min={0}
-                  value={experience.sessionRawXP}
-                  onChange={(value) =>
-                    updateExperience({ sessionRawXP: Number(value) || 0 })
-                  }
-                />
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                <div>
-                  <Text size="sm" fw={500} className="mb-1">
-                    Po mnożniku ({expCoefficient}%)
-                  </Text>
-                  <Badge
-                    size="lg"
-                    variant="light"
-                    color="blue"
-                    style={{
-                      fontFamily: "JetBrains Mono, monospace",
-                      fontSize: "0.95rem",
-                      padding: "0.45rem 0.7rem",
-                    }}
-                  >
-                    {sessionEffectiveXP} PD
-                  </Badge>
-                </div>
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                {levelsGained > 0 && (
-                  <div>
-                    <Text size="sm" fw={500} className="mb-1">
-                      Awans!
-                    </Text>
-                    <Badge
-                      size="lg"
-                      variant="filled"
-                      color="green"
-                      style={{
-                        fontFamily: "JetBrains Mono, monospace",
-                        fontSize: "0.95rem",
-                      }}
-                    >
-                      +{levelsGained}{" "}
-                      {levelsGained === 1
-                        ? "poziom"
-                        : levelsGained < 5
-                          ? "poziomy"
-                          : "poziomów"}
-                    </Badge>
-                  </div>
-                )}
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                <Button
-                  fullWidth
-                  disabled={experience.sessionRawXP <= 0}
-                  onClick={handleApplySessionXP}
-                >
-                  Dodaj doświadczenie
-                </Button>
-              </Grid.Col>
-            </Grid>
-            {experience.sessionRawXP > 0 && (
-              <Text size="xs" c="dimmed">
-                Po dodaniu: Poziom {sessionLevelUp.newLevel},{" "}
-                {sessionLevelUp.remainingXP} PD
-                {levelsGained > 0 &&
-                  ` (+${levelsGained * 2} PU, +${levelsGained} PU podst.)`}
-              </Text>
-            )}
-          </Stack>
-        </Card>
-      ) : null}
+      <Modal
+        opened={isSetExperienceModalOpen}
+        onClose={() => setIsSetExperienceModalOpen(false)}
+        title="Ustaw doświadczenie"
+        centered
+      >
+        <Stack gap="md">
+          <NumberInput
+            label="Poziom"
+            min={1}
+            max={25}
+            value={setLevelDraft}
+            onChange={(value) =>
+              setSetLevelDraft(Math.floor(Number(value) || 1))
+            }
+          />
+          <NumberInput
+            label="Punkty doświadczenia"
+            min={0}
+            value={setCurrentXPDraft}
+            onChange={(value) =>
+              setSetCurrentXPDraft(Math.floor(Number(value) || 0))
+            }
+          />
+          <Group justify="flex-end">
+            <Button
+              variant="default"
+              onClick={() => setIsSetExperienceModalOpen(false)}
+            >
+              Anuluj
+            </Button>
+            <Button onClick={saveSetExperience}>Zapisz</Button>
+          </Group>
+        </Stack>
+      </Modal>
+
+      <Modal
+        opened={isAddExperienceModalOpen}
+        onClose={() => setIsAddExperienceModalOpen(false)}
+        title="Dodaj doświadczenie"
+        centered
+      >
+        <Stack gap="md">
+          <NumberInput
+            label="Surowe PD z sesji"
+            min={0}
+            value={addRawXPDraft}
+            onChange={(value) =>
+              setAddRawXPDraft(Math.floor(Number(value) || 0))
+            }
+          />
+          <Group justify="space-between">
+            <Text size="sm" c="dimmed">
+              Po mnożniku: {addModalEffectiveXP} PD
+            </Text>
+            {addModalLevelsGained > 0 ? (
+              <Badge variant="filled" color="green">
+                +{addModalLevelsGained} poziom
+                {addModalLevelsGained === 1 ? "" : "y"}
+              </Badge>
+            ) : null}
+          </Group>
+          {addRawXPDraft > 0 ? (
+            <Text size="xs" c="dimmed">
+              Po dodaniu: poziom {addModalProjected.newLevel},{" "}
+              {addModalProjected.remainingXP} PD
+            </Text>
+          ) : null}
+          <Group justify="flex-end">
+            <Button
+              variant="default"
+              onClick={() => setIsAddExperienceModalOpen(false)}
+            >
+              Anuluj
+            </Button>
+            <Button
+              disabled={addRawXPDraft <= 0}
+              onClick={addExperienceFromModal}
+            >
+              Dodaj doświadczenie
+            </Button>
+          </Group>
+        </Stack>
+      </Modal>
     </Stack>
   );
 }
