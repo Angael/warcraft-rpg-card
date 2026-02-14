@@ -10,7 +10,7 @@ import {
   Stack,
   Text,
   TextInput,
-  Textarea,
+  Textarea
 } from "@mantine/core";
 import { Pencil } from "lucide-react";
 import { memo, useEffect, useState } from "react";
@@ -24,7 +24,7 @@ const createTalentForTier = (tier: (typeof TALENT_LEVELS)[number]): Talent => ({
   acquired: true,
   puCost: 1,
   isPassive: false,
-  isFree: false,
+  isFree: false
 });
 
 export const TalentsTable = memo(function TalentsTable() {
@@ -87,7 +87,9 @@ export const TalentsTable = memo(function TalentsTable() {
               <Card withBorder padding="md">
                 <Stack gap="sm">
                   <Group justify="space-between" align="flex-start">
-                    <Text fw={700}>Talent {tier} lvl</Text>
+                    <Text fw={700}>
+                      Talent {tier} lvl - {talent.name.trim() || "Brak nazwy"}
+                    </Text>
                     <ActionIcon
                       variant="subtle"
                       aria-label={`Edytuj talent ${tier}`}
@@ -96,9 +98,6 @@ export const TalentsTable = memo(function TalentsTable() {
                       <Pencil size={16} />
                     </ActionIcon>
                   </Group>
-                  <Text size="sm" fw={600}>
-                    {talent.name.trim() || "Brak nazwy"}
-                  </Text>
                   <Text size="sm" c="dimmed" style={{ whiteSpace: "pre-wrap" }}>
                     {talent.description.trim() || "Brak opisu."}
                   </Text>
