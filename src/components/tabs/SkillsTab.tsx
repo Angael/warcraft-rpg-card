@@ -11,8 +11,8 @@ export function SkillsTab() {
           Umiejętności
         </Title>
         <Text size="sm" c="dimmed" className="mb-4">
-          Lista umiejętności jest stała. Edytujesz tylko rangę, a bonus i szansa
-          wyliczają się automatycznie.
+          Lista umiejętności jest stała. Edytujesz rangę i efekt, a bonusy oraz
+          szanse są liczone automatycznie według tabel.
         </Text>
         <SkillsTable />
       </Card>

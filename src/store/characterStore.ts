@@ -10,6 +10,8 @@ import {
   calculateTotalArmor,
   getCharacteristicTotal,
 } from "@/lib/calculations";
+import { getSkillReferenceByName } from "@/lib/skillReferenceData";
+import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import type {
   Character,
   Experience,
@@ -42,6 +44,10 @@ const normalizeSize = (size: string): Size => {
   return "Średni";
 };
 
+const normalizeResourceValue = (value: number): number => {
+  return Math.max(0, Math.floor(value));
+};
+
 const applyDerivedFields = (character: Character): Character => {
   const sta = getCharacteristicTotal(character.characteristics, "STA");
   const spt = getCharacteristicTotal(character.characteristics, "SPT");
@@ -55,16 +61,22 @@ const applyDerivedFields = (character: Character): Character => {
       ...character.resources,
       health: {
         ...character.resources.health,
-        max: calculateMaxHealth(sta, level, size),
+        current: normalizeResourceValue(character.resources.health.current),
+        max: normalizeResourceValue(calculateMaxHealth(sta, level, size)),
       },
       energy: {
         ...character.resources.energy,
-        max: calculateMaxEnergy(spt, level),
+        current: normalizeResourceValue(character.resources.energy.current),
+        max: normalizeResourceValue(calculateMaxEnergy(spt, level)),
       },
       stamina: {
         ...character.resources.stamina,
-        max: calculateMaxStamina(sta),
+        current: normalizeResourceValue(character.resources.stamina.current),
+        max: normalizeResourceValue(calculateMaxStamina(sta)),
       },
+      energyName:
+        character.resources.energyName?.trim() ||
+        getDefaultEnergyResourceNameForClass(character.class),
       other: character.resources.other ?? { name: "", current: 10, max: 10 },
     },
     combatStats: {
@@ -122,6 +134,15 @@ const loadFromStorage = (): Character => {
         }
         if (parsed.resources && parsed.resources.other === undefined) {
           parsed.resources.other = { name: "", current: 10, max: 10 };
+        }
+        if (
+          parsed.resources &&
+          (typeof parsed.resources.energyName !== "string" ||
+            parsed.resources.energyName.trim() === "")
+        ) {
+          parsed.resources.energyName = getDefaultEnergyResourceNameForClass(
+            typeof parsed.class === "string" ? parsed.class : "",
+          );
         }
         if (parsed.equipment && parsed.equipment.inventoryNotes === undefined) {
           parsed.equipment.inventoryNotes = "";
@@ -196,6 +217,47 @@ const loadFromStorage = (): Character => {
               isFree: Boolean(talent.isFree),
               isPassive: Boolean(talent.isPassive),
             }),
+          );
+        }
+        if (Array.isArray(parsed.skills)) {
+          parsed.skills = parsed.skills.map(
+            (skill: Record<string, unknown>) => {
+              const name = typeof skill.name === "string" ? skill.name : "";
+              const reference = getSkillReferenceByName(name);
+              const category =
+                typeof skill.category === "string" &&
+                (skill.category === "basic" ||
+                  skill.category === "battle" ||
+                  skill.category === "advanced")
+                  ? skill.category
+                  : (reference?.category ?? "basic");
+              return {
+                name,
+                characteristic:
+                  typeof skill.characteristic === "string"
+                    ? skill.characteristic
+                    : (reference?.characteristics.join("/") ?? ""),
+                rank:
+                  typeof skill.rank === "number" && Number.isFinite(skill.rank)
+                    ? Math.max(0, Math.floor(skill.rank))
+                    : 0,
+                bonus:
+                  typeof skill.bonus === "number" &&
+                  Number.isFinite(skill.bonus)
+                    ? skill.bonus
+                    : 0,
+                isAdvanced:
+                  typeof skill.isAdvanced === "boolean"
+                    ? skill.isAdvanced
+                    : category === "battle",
+                effect: typeof skill.effect === "string" ? skill.effect : "",
+                description:
+                  typeof skill.description === "string"
+                    ? skill.description
+                    : (reference?.description ?? ""),
+                category,
+              };
+            },
           );
         }
       }
@@ -308,6 +370,7 @@ interface CharacterState {
   updateOtherResource: (
     updates: Partial<{ name: string; current: number; max: number }>,
   ) => void;
+  updateEnergyResourceName: (name: string) => void;
   recalculateResources: () => void; // Recalculate max health, energy based on stats
 
   // Combat
@@ -367,6 +430,31 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     updateBasicInfo: (updates) =>
       set((state) => {
         const newCharacter = { ...state.character, ...updates };
+
+        if (updates.class !== undefined) {
+          const nextEnergyName = getDefaultEnergyResourceNameForClass(
+            updates.class,
+          );
+          const wasGniew =
+            state.character.resources.energyName.toLocaleLowerCase("pl-PL") ===
+            "gniew";
+          const willBeGniew =
+            nextEnergyName.toLocaleLowerCase("pl-PL") === "gniew";
+
+          newCharacter.resources = {
+            ...newCharacter.resources,
+            energyName: nextEnergyName,
+            energy: {
+              ...newCharacter.resources.energy,
+              current: willBeGniew
+                ? 0
+                : wasGniew
+                  ? newCharacter.resources.energy.max
+                  : newCharacter.resources.energy.current,
+            },
+          };
+        }
+
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
@@ -392,10 +480,8 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             | "Mały"
             | "Średni"
             | "Duży";
-          newCharacter.resources.health.max = calculateMaxHealth(
-            sta,
-            level,
-            size,
+          newCharacter.resources.health.max = normalizeResourceValue(
+            calculateMaxHealth(sta, level, size),
           );
         }
 
@@ -426,12 +512,12 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             | "Średni"
             | "Duży";
 
-          newCharacter.resources.health.max = calculateMaxHealth(
-            sta,
-            level,
-            size,
+          newCharacter.resources.health.max = normalizeResourceValue(
+            calculateMaxHealth(sta, level, size),
           );
-          newCharacter.resources.energy.max = calculateMaxEnergy(spt, level);
+          newCharacter.resources.energy.max = normalizeResourceValue(
+            calculateMaxEnergy(spt, level),
+          );
         }
 
         debouncedSaveToStorage(newCharacter);
@@ -466,15 +552,17 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             | "Duży";
 
           if (char === "STA") {
-            newCharacter.resources.health.max = calculateMaxHealth(
-              sta,
-              level,
-              size,
+            newCharacter.resources.health.max = normalizeResourceValue(
+              calculateMaxHealth(sta, level, size),
             );
-            newCharacter.resources.stamina.max = calculateMaxStamina(sta);
+            newCharacter.resources.stamina.max = normalizeResourceValue(
+              calculateMaxStamina(sta),
+            );
           }
           if (char === "SPT") {
-            newCharacter.resources.energy.max = calculateMaxEnergy(spt, level);
+            newCharacter.resources.energy.max = normalizeResourceValue(
+              calculateMaxEnergy(spt, level),
+            );
           }
         }
 
@@ -501,11 +589,21 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     // Resources
     updateResource: (resource, updates) =>
       set((state) => {
+        const normalizedUpdates: Partial<Resource> = { ...updates };
+        if (updates.current !== undefined) {
+          normalizedUpdates.current = normalizeResourceValue(updates.current);
+        }
+        if (updates.max !== undefined) {
+          normalizedUpdates.max = normalizeResourceValue(updates.max);
+        }
         const newCharacter = {
           ...state.character,
           resources: {
             ...state.character.resources,
-            [resource]: { ...state.character.resources[resource], ...updates },
+            [resource]: {
+              ...state.character.resources[resource],
+              ...normalizedUpdates,
+            },
           },
         };
         debouncedSaveToStorage(newCharacter);
@@ -548,6 +646,29 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         return { character: newCharacter };
       }),
 
+    updateEnergyResourceName: (name) =>
+      set((state) => {
+        const trimmedName = name.trim();
+        const nextName = trimmedName.length > 0 ? trimmedName : "Energia";
+        const shouldResetCurrentToZero =
+          nextName.toLocaleLowerCase("pl-PL") === "gniew";
+        const newCharacter = {
+          ...state.character,
+          resources: {
+            ...state.character.resources,
+            energyName: nextName,
+            energy: {
+              ...state.character.resources.energy,
+              current: shouldResetCurrentToZero
+                ? 0
+                : state.character.resources.energy.current,
+            },
+          },
+        };
+        debouncedSaveToStorage(newCharacter);
+        return { character: newCharacter };
+      }),
+
     recalculateResources: () =>
       set((state) => {
         const { character } = state;
@@ -565,15 +686,15 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             ...character.resources,
             health: {
               ...character.resources.health,
-              max: calculateMaxHealth(sta, level, size),
+              max: normalizeResourceValue(calculateMaxHealth(sta, level, size)),
             },
             energy: {
               ...character.resources.energy,
-              max: calculateMaxEnergy(spt, level),
+              max: normalizeResourceValue(calculateMaxEnergy(spt, level)),
             },
             stamina: {
               ...character.resources.stamina,
-              max: calculateMaxStamina(sta),
+              max: normalizeResourceValue(calculateMaxStamina(sta)),
             },
           },
         };
@@ -694,7 +815,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       );
       return calculateSkillChance(
         charValue,
-        Boolean(skill.isAdvanced),
+        skill.category === "battle",
         skill.rank + skill.bonus,
       );
     },
@@ -1018,6 +1139,51 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
               isFree: Boolean(talent.isFree),
               isPassive: Boolean(talent.isPassive),
             }),
+          );
+        }
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          Array.isArray(parsed.skills)
+        ) {
+          parsed.skills = parsed.skills.map(
+            (skill: Record<string, unknown>) => {
+              const name = typeof skill.name === "string" ? skill.name : "";
+              const reference = getSkillReferenceByName(name);
+              const category =
+                typeof skill.category === "string" &&
+                (skill.category === "basic" ||
+                  skill.category === "battle" ||
+                  skill.category === "advanced")
+                  ? skill.category
+                  : (reference?.category ?? "basic");
+              return {
+                name,
+                characteristic:
+                  typeof skill.characteristic === "string"
+                    ? skill.characteristic
+                    : (reference?.characteristics.join("/") ?? ""),
+                rank:
+                  typeof skill.rank === "number" && Number.isFinite(skill.rank)
+                    ? Math.max(0, Math.floor(skill.rank))
+                    : 0,
+                bonus:
+                  typeof skill.bonus === "number" &&
+                  Number.isFinite(skill.bonus)
+                    ? skill.bonus
+                    : 0,
+                isAdvanced:
+                  typeof skill.isAdvanced === "boolean"
+                    ? skill.isAdvanced
+                    : category === "battle",
+                effect: typeof skill.effect === "string" ? skill.effect : "",
+                description:
+                  typeof skill.description === "string"
+                    ? skill.description
+                    : (reference?.description ?? ""),
+                category,
+              };
+            },
           );
         }
 

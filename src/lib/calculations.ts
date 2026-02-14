@@ -28,7 +28,7 @@ export const calculateMaxHealth = (
   const levelSta = (level * sta) / 20;
   const sizeModifier = SIZE_HEALTH_MODIFIERS[size];
 
-  return floor1(baseSta + levelSta + sizeModifier);
+  return Math.floor(baseSta + levelSta + sizeModifier);
 };
 
 /**
@@ -39,7 +39,7 @@ export const calculateMaxEnergy = (spt: number, level: number): number => {
   const baseSpt = spt / 5;
   const levelSpt = (level * spt) / 50;
 
-  return floor1(baseSpt + levelSpt + 4);
+  return Math.floor(baseSpt + levelSpt + 4);
 };
 
 /**
@@ -47,7 +47,7 @@ export const calculateMaxEnergy = (spt: number, level: number): number => {
  * Formula: 2 + 1/5 STA
  */
 export const calculateMaxStamina = (sta: number): number => {
-  return floor1(2 + sta / 5);
+  return Math.floor(2 + sta / 5);
 };
 
 /**

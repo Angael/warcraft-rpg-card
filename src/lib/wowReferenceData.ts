@@ -165,6 +165,10 @@ export const WOW_SPECIALIZATIONS = Array.from(
   new Set(Object.values(WOW_SPECIALIZATIONS_BY_CLASS).flat()),
 ).sort((a, b) => a.localeCompare(b, "pl"));
 
+// Based on the class section in Warcraft-RPG-9.2.0 (class abilities),
+// only Wojownik explicitly starts with the "Gniew" resource.
+export const WOW_CLASSES_WITH_GNIEW = ["Wojownik"] as const;
+
 export const isKnownWowClass = (value: string): value is WowClass => {
   const normalized = value.trim().toLocaleLowerCase("pl-PL");
   return WOW_CLASSES.some(
@@ -197,4 +201,12 @@ export const getWowSpecializationsForClass = (value: string): string[] => {
   return [...WOW_SPECIALIZATIONS_BY_CLASS[knownClass]].sort((a, b) =>
     a.localeCompare(b, "pl"),
   );
+};
+
+export const getDefaultEnergyResourceNameForClass = (value: string): string => {
+  const normalizedClass = value.trim().toLocaleLowerCase("pl-PL");
+  const hasGniew = WOW_CLASSES_WITH_GNIEW.some(
+    (className) => className.toLocaleLowerCase("pl-PL") === normalizedClass,
+  );
+  return hasGniew ? "Gniew" : "Energia";
 };

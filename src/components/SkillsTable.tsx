@@ -4,20 +4,16 @@ import {
   LegendInputGrid,
 } from "@/components/ui/LegendInputGrid";
 import { calculateSkillChance } from "@/lib/calculations";
+import {
+  SKILL_REFERENCES,
+  type SkillCategory,
+  clampSkillRank,
+  getSkillBonusForRank,
+} from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import type { Characteristic } from "@/types/enums";
 import type { Skill } from "@/types/schemas";
 import { Stack, Text, Title } from "@mantine/core";
 import { memo, useEffect } from "react";
-
-type SkillCategory = "battle" | "basic" | "advanced";
-
-interface SkillDefinition {
-  key: string;
-  name: string;
-  characteristics: Characteristic[];
-  category: SkillCategory;
-}
 
 const SKILL_COLUMNS: LegendGridColumn[] = [
   { key: "characteristic", label: "Cecha" },
@@ -27,205 +23,28 @@ const SKILL_COLUMNS: LegendGridColumn[] = [
   { key: "effect", label: "Efekt" },
 ];
 
-const BATTLE_SKILLS: SkillDefinition[] = [
-  {
-    key: "spostrzegawczosc",
-    name: "Spostrzegawczość",
-    characteristics: ["PER"],
-    category: "battle",
-  },
-  {
-    key: "wyczucie-aury",
-    name: "Wyczucie Aury",
-    characteristics: ["SPT"],
-    category: "battle",
-  },
-  {
-    key: "parada",
-    name: "Parada",
-    characteristics: ["WS"],
-    category: "battle",
-  },
-  { key: "unik", name: "Unik", characteristics: ["AGY"], category: "battle" },
-  {
-    key: "wytrzymalosc",
-    name: "Wytrzymałość",
-    characteristics: ["STA"],
-    category: "battle",
-  },
-  {
-    key: "koncentracja",
-    name: "Koncentracja",
-    characteristics: ["SPT"],
-    category: "battle",
-  },
-  {
-    key: "ukrycie",
-    name: "Ukrycie",
-    characteristics: ["AGY"],
-    category: "battle",
-  },
-  {
-    key: "sztuki-walki",
-    name: "Sztuki Walki",
-    characteristics: ["WS"],
-    category: "battle",
-  },
+const ADVANCED_COLUMNS: LegendGridColumn[] = [
+  { key: "rank", label: "Ranga" },
+  { key: "bonus", label: "Bonus" },
+  { key: "cost", label: "Koszt" },
 ];
 
-const BASIC_SKILLS: SkillDefinition[] = [
-  {
-    key: "akrobatyka",
-    name: "Akrobatyka",
-    characteristics: ["AGY"],
-    category: "basic",
-  },
-  {
-    key: "atletyka",
-    name: "Atletyka",
-    characteristics: ["STR"],
-    category: "basic",
-  },
-  {
-    key: "blefowanie",
-    name: "Blefowanie",
-    characteristics: ["CHA"],
-    category: "basic",
-  },
-  {
-    key: "jezdziectwo",
-    name: "Jeździectwo",
-    characteristics: ["AGY"],
-    category: "basic",
-  },
-  {
-    key: "kuglarstwo",
-    name: "Kuglarstwo",
-    characteristics: ["AGY"],
-    category: "basic",
-  },
-  {
-    key: "majsterkowanie",
-    name: "Majsterkowanie",
-    characteristics: ["AGY", "INT"],
-    category: "basic",
-  },
-  {
-    key: "mistycyzm",
-    name: "Mistycyzm",
-    characteristics: ["INT"],
-    category: "basic",
-  },
-  {
-    key: "odgrywanie",
-    name: "Odgrywanie & Występy",
-    characteristics: ["CHA"],
-    category: "basic",
-  },
-  {
-    key: "otwieranie-zamkow",
-    name: "Otwieranie zamków",
-    characteristics: ["PER"],
-    category: "basic",
-  },
-  {
-    key: "pierwsza-pomoc",
-    name: "Pierwsza pomoc & Medycyna",
-    characteristics: ["INT"],
-    category: "basic",
-  },
-  {
-    key: "plywanie",
-    name: "Pływanie",
-    characteristics: ["STA"],
-    category: "basic",
-  },
-  {
-    key: "rekodzielnictwo",
-    name: "Rękodzielnictwo",
-    characteristics: ["INT"],
-    category: "basic",
-  },
-  {
-    key: "przekonywanie",
-    name: "Przekonywanie & Dyplomacja",
-    characteristics: ["INT", "CHA"],
-    category: "basic",
-  },
-  {
-    key: "przeszukiwanie",
-    name: "Przeszukiwanie",
-    characteristics: ["PER"],
-    category: "basic",
-  },
-  {
-    key: "sztuka-przetrwania",
-    name: "Sztuka Przetrwania",
-    characteristics: ["STA"],
-    category: "basic",
-  },
-  {
-    key: "targowanie",
-    name: "Targowanie",
-    characteristics: ["CHA"],
-    category: "basic",
-  },
-  {
-    key: "wiedza-o-swiecie",
-    name: "Wiedza o Świecie",
-    characteristics: ["INT"],
-    category: "basic",
-  },
-  {
-    key: "zastraszanie",
-    name: "Zastraszanie & Przesłuchiwanie",
-    characteristics: ["CHA", "STR"],
-    category: "basic",
-  },
-  {
-    key: "zbieranie-informacji",
-    name: "Zbieranie Informacji",
-    characteristics: ["CHA", "INT"],
-    category: "basic",
-  },
-  {
-    key: "zegluga",
-    name: "Żegluga & Nawigacja",
-    characteristics: ["PER"],
-    category: "basic",
-  },
-];
+const getCharacteristicLabel = (
+  skill: (typeof SKILL_REFERENCES)[number],
+): string => skill.characteristics.join("/");
 
-const ADVANCED_SKILLS: SkillDefinition[] = [
-  {
-    key: "mbb",
-    name: "Mistrzostwo Broni Białej (MBB)",
-    characteristics: [],
-    category: "advanced",
-  },
-  {
-    key: "mbs",
-    name: "Mistrzostwo Broni Strzeleckiej (MBS)",
-    characteristics: [],
-    category: "advanced",
-  },
-  {
-    key: "sm",
-    name: "Sztuka Magiczna (SM)",
-    characteristics: [],
-    category: "advanced",
-  },
-];
+const BATTLE_SKILLS = SKILL_REFERENCES.filter(
+  (skill) => skill.category === "battle",
+);
+const BASIC_SKILLS = SKILL_REFERENCES.filter(
+  (skill) => skill.category === "basic",
+);
+const ADVANCED_SKILLS = SKILL_REFERENCES.filter(
+  (skill) => skill.category === "advanced",
+);
 
-const ALL_SKILLS = [...BATTLE_SKILLS, ...BASIC_SKILLS, ...ADVANCED_SKILLS];
-
-const getCharacteristicLabel = (definition: SkillDefinition): string =>
-  definition.characteristics.join("/");
-
-const getBonusFromRank = (rank: number): number => rank * 10;
-
-const isBattleSkill = (definition: SkillDefinition): boolean =>
-  definition.category === "battle";
+const isBattleSkill = (category: SkillCategory): boolean =>
+  category === "battle";
 
 export const SkillsTable = memo(function SkillsTable() {
   const skills = useCharacterStore((state) => state.character.skills);
@@ -236,52 +55,68 @@ export const SkillsTable = memo(function SkillsTable() {
   const updateSkill = useCharacterStore((state) => state.updateSkill);
 
   useEffect(() => {
-    for (const definition of ALL_SKILLS) {
-      const index = skills.findIndex((skill) => skill.name === definition.name);
-      const characteristic = getCharacteristicLabel(definition);
+    for (const reference of SKILL_REFERENCES) {
+      const index = skills.findIndex((skill) => skill.name === reference.name);
+      const characteristic = getCharacteristicLabel(reference);
 
       if (index === -1) {
         addSkill({
-          name: definition.name,
+          name: reference.name,
           characteristic,
           rank: 0,
           bonus: 0,
-          isAdvanced: isBattleSkill(definition),
+          isAdvanced: isBattleSkill(reference.category),
+          effect: "",
+          description: reference.description,
+          category: reference.category,
         });
         continue;
       }
 
       const current = skills[index];
-      const normalizedBonus = getBonusFromRank(current.rank);
+      const normalizedRank = clampSkillRank(reference, current.rank);
+      const normalizedBonus = getSkillBonusForRank(reference, normalizedRank);
       const shouldUpdate =
         current.characteristic !== characteristic ||
+        current.rank !== normalizedRank ||
         current.bonus !== normalizedBonus ||
-        current.isAdvanced !== isBattleSkill(definition);
+        current.isAdvanced !== isBattleSkill(reference.category) ||
+        current.category !== reference.category ||
+        current.description !== reference.description;
 
       if (shouldUpdate) {
         updateSkill(index, {
           ...current,
           characteristic,
+          rank: normalizedRank,
           bonus: normalizedBonus,
-          isAdvanced: isBattleSkill(definition),
+          isAdvanced: isBattleSkill(reference.category),
+          category: reference.category,
+          description: reference.description,
         });
       }
     }
   }, [skills, addSkill, updateSkill]);
 
-  const getSkill = (definition: SkillDefinition): Skill | undefined =>
-    skills.find((skill) => skill.name === definition.name);
+  const getSkill = (name: string): Skill | undefined =>
+    skills.find((skill) => skill.name === name);
 
-  const updateRank = (definition: SkillDefinition, rank: number) => {
-    const index = skills.findIndex((skill) => skill.name === definition.name);
-    const normalizedRank = Math.max(0, rank);
-    const normalizedBonus = getBonusFromRank(normalizedRank);
+  const updateRank = (
+    reference: (typeof SKILL_REFERENCES)[number],
+    rank: number,
+  ) => {
+    const index = skills.findIndex((skill) => skill.name === reference.name);
+    const normalizedRank = clampSkillRank(reference, rank);
+    const normalizedBonus = getSkillBonusForRank(reference, normalizedRank);
     const normalizedSkill: Skill = {
-      name: definition.name,
-      characteristic: getCharacteristicLabel(definition),
+      name: reference.name,
+      characteristic: getCharacteristicLabel(reference),
       rank: normalizedRank,
       bonus: normalizedBonus,
-      isAdvanced: isBattleSkill(definition),
+      isAdvanced: isBattleSkill(reference.category),
+      effect: "",
+      description: reference.description,
+      category: reference.category,
     };
 
     if (index === -1) {
@@ -289,45 +124,61 @@ export const SkillsTable = memo(function SkillsTable() {
       return;
     }
 
-    updateSkill(index, { ...skills[index], ...normalizedSkill });
+    updateSkill(index, {
+      ...skills[index],
+      ...normalizedSkill,
+      effect: skills[index].effect,
+    });
   };
 
-  const formatChance = (definition: SkillDefinition, rank: number): string => {
-    if (definition.characteristics.length === 0) {
+  const updateEffect = (
+    reference: (typeof SKILL_REFERENCES)[number],
+    effect: string,
+  ) => {
+    const index = skills.findIndex((skill) => skill.name === reference.name);
+    if (index === -1) return;
+    updateSkill(index, { ...skills[index], effect });
+  };
+
+  const formatChance = (
+    reference: (typeof SKILL_REFERENCES)[number],
+    bonus: number,
+  ): string => {
+    if (reference.characteristics.length === 0) {
       return "—";
     }
 
-    const bonus = getBonusFromRank(rank);
-    const values = definition.characteristics.map((characteristic) =>
+    const values = reference.characteristics.map((characteristic) =>
       calculateSkillChance(
         getCharacteristicTotal(characteristic),
-        isBattleSkill(definition),
+        isBattleSkill(reference.category),
         bonus,
       ),
     );
     return values.map((value) => value.toFixed(1)).join(" / ");
   };
 
-  const toRows = (definitions: SkillDefinition[]): LegendGridRow[] =>
-    definitions.map((definition) => {
-      const skill = getSkill(definition);
-      const rank = skill?.rank ?? 0;
-      const bonus = getBonusFromRank(rank);
+  const toRows = (references: typeof SKILL_REFERENCES): LegendGridRow[] =>
+    references.map((reference) => {
+      const skill = getSkill(reference.name);
+      const rank = clampSkillRank(reference, skill?.rank ?? 0);
+      const bonus = getSkillBonusForRank(reference, rank);
 
       return {
-        key: definition.key,
-        legendCode: definition.name,
+        key: reference.key,
+        legendCode: reference.name,
+        legendTooltip: skill?.description || reference.description,
         cells: {
           characteristic: {
-            value: getCharacteristicLabel(definition) || "—",
+            value: getCharacteristicLabel(reference) || "—",
             type: "text",
             readOnly: true,
           },
           rank: {
             value: rank,
             type: "number",
-            ariaLabel: `${definition.name} ranga`,
-            onChange: (value) => updateRank(definition, Number(value) || 0),
+            ariaLabel: `${reference.name} ranga`,
+            onChange: (value) => updateRank(reference, Number(value) || 0),
           },
           bonus: {
             value: bonus > 0 ? String(bonus) : "",
@@ -335,15 +186,47 @@ export const SkillsTable = memo(function SkillsTable() {
             readOnly: true,
           },
           chance: {
-            value: formatChance(definition, rank),
+            value: formatChance(reference, bonus),
             type: "text",
             readOnly: true,
           },
           effect: {
-            value:
-              definition.category === "advanced" && bonus > 0
-                ? `+${bonus}%`
-                : "—",
+            value: skill?.effect ?? "",
+            type: "text",
+            ariaLabel: `${reference.name} efekt`,
+            onChange: (value) => updateEffect(reference, String(value)),
+          },
+        },
+      };
+    });
+
+  const toAdvancedRows = (
+    references: typeof SKILL_REFERENCES,
+  ): LegendGridRow[] =>
+    references.map((reference) => {
+      const skill = getSkill(reference.name);
+      const rank = clampSkillRank(reference, skill?.rank ?? 0);
+      const bonus = getSkillBonusForRank(reference, rank);
+      const cost = rank * 2;
+
+      return {
+        key: reference.key,
+        legendCode: reference.name,
+        legendTooltip: skill?.description || reference.description,
+        cells: {
+          rank: {
+            value: rank,
+            type: "number",
+            ariaLabel: `${reference.name} ranga`,
+            onChange: (value) => updateRank(reference, Number(value) || 0),
+          },
+          bonus: {
+            value: String(bonus),
+            type: "text",
+            readOnly: true,
+          },
+          cost: {
+            value: `${cost} PU`,
             type: "text",
             readOnly: true,
           },
@@ -378,12 +261,12 @@ export const SkillsTable = memo(function SkillsTable() {
       <Stack gap={6}>
         <Title order={4}>Umiejętności zaawansowane</Title>
         <Text size="xs" c="dimmed">
-          Bonus obliczany automatycznie jako `Ranga × 10`.
+          Bonus = ranga × 10, koszt = 2 PU za każdą rangę.
         </Text>
         <LegendInputGrid
           cornerLabel="Nazwa"
-          columns={SKILL_COLUMNS}
-          rows={toRows(ADVANCED_SKILLS)}
+          columns={ADVANCED_COLUMNS}
+          rows={toAdvancedRows(ADVANCED_SKILLS)}
           compact
           highlightLastColumn={false}
         />

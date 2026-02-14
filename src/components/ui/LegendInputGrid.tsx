@@ -1,5 +1,5 @@
 import "@/components/ui/LegendInputGrid.css";
-import { Text } from "@mantine/core";
+import { Text, Tooltip } from "@mantine/core";
 
 type GridCellValue = number | string;
 
@@ -20,6 +20,7 @@ export interface LegendGridRow {
   key: string;
   legendCode: string;
   legendName?: string;
+  legendTooltip?: string;
   cells: Record<string, LegendGridCell>;
 }
 
@@ -95,9 +96,22 @@ export function LegendInputGrid({
           {rows.map((row) => (
             <tr key={row.key}>
               <th className="legend-grid__row-legend">
-                <Text size="md" fw="800">
-                  {row.legendCode}
-                </Text>
+                {row.legendTooltip ? (
+                  <Tooltip
+                    label={row.legendTooltip}
+                    multiline
+                    maw={380}
+                    withArrow
+                  >
+                    <Text size="md" fw="800" style={{ cursor: "help" }}>
+                      {row.legendCode}
+                    </Text>
+                  </Tooltip>
+                ) : (
+                  <Text size="md" fw="800">
+                    {row.legendCode}
+                  </Text>
+                )}
                 {row.legendName ? (
                   <Text size="sm" c="gray">
                     {row.legendName}

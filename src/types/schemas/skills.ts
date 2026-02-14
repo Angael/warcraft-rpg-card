@@ -7,6 +7,9 @@ export const skillSchema = type({
   rank: "number>=0", // Skill rank/level
   bonus: "number", // Additional bonuses
   isAdvanced: "boolean", // Advanced skill or basic
+  effect: "string",
+  description: "string",
+  category: '"basic"|"battle"|"advanced"',
 });
 
 export type Skill = typeof skillSchema.infer;

@@ -127,6 +127,14 @@ function App() {
       <div className="min-h-screen bg-gray-50 p-0 sm:p-6">
         <Container size="xl">
           <Group justify="flex-end" className="mb-4">
+            <Button
+              component="a"
+              href="/Warcraft-RPG-9.2.0.pdf"
+              download="Warcraft-RPG-9.2.0.pdf"
+              variant="light"
+            >
+              Pobierz podręcznik RPG
+            </Button>
             <Button onClick={handleExport}>Eksportuj JSON</Button>
             <FileButton
               onChange={handleImport}

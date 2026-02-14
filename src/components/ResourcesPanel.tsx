@@ -16,6 +16,9 @@ import { memo, useState } from "react";
 export const ResourcesPanel = memo(function ResourcesPanel() {
   const health = useCharacterStore((state) => state.character.resources.health);
   const energy = useCharacterStore((state) => state.character.resources.energy);
+  const energyName = useCharacterStore(
+    (state) => state.character.resources.energyName,
+  );
   const stamina = useCharacterStore(
     (state) => state.character.resources.stamina,
   );
@@ -36,8 +39,13 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
   const updateOtherResource = useCharacterStore(
     (state) => state.updateOtherResource,
   );
+  const updateEnergyResourceName = useCharacterStore(
+    (state) => state.updateEnergyResourceName,
+  );
   const [modalOpen, setModalOpen] = useState(false);
+  const [energyModalOpen, setEnergyModalOpen] = useState(false);
   const [draftName, setDraftName] = useState("");
+  const [draftEnergyName, setDraftEnergyName] = useState("");
   const [draftMax, setDraftMax] = useState(0);
 
   const openEditModal = () => {
@@ -54,9 +62,20 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
     setModalOpen(false);
   };
 
+  const openEnergyModal = () => {
+    setDraftEnergyName(energyName);
+    setEnergyModalOpen(true);
+  };
+
+  const saveEnergyResourceName = () => {
+    updateEnergyResourceName(draftEnergyName);
+    setEnergyModalOpen(false);
+  };
+
   const resetResourcesToMax = () => {
     updateResource("health", { current: health.max });
-    updateResource("energy", { current: energy.max });
+    const useGniew = energyName.toLocaleLowerCase("pl-PL") === "gniew";
+    updateResource("energy", { current: useGniew ? 0 : energy.max });
     updateResource("stamina", { current: stamina.max });
     updateOtherResource({ current: other.max });
   };
@@ -81,9 +100,19 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
         </Grid.Col>
         <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
           <ResourceCard
-            title="Energia"
+            title={energyName.trim() || "Energia"}
             resource={energy}
             color="blue"
+            titleSuffix={
+              <ActionIcon
+                size="sm"
+                variant="subtle"
+                aria-label="Edytuj nazwę zasobu energii"
+                onClick={openEnergyModal}
+              >
+                <Pencil size={14} />
+              </ActionIcon>
+            }
             onUpdate={(updates: Partial<Resource>) =>
               updateResource("energy", updates)
             }
@@ -91,7 +120,7 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
         </Grid.Col>
         <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
           <ResourceCard
-            title="Wytrzymałość"
+            title="Kondycja"
             resource={stamina}
             color="yellow"
             onUpdate={(updates: Partial<Resource>) =>
@@ -149,6 +178,26 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
           />
         </Grid.Col>
       </Grid>
+
+      <Modal
+        opened={energyModalOpen}
+        onClose={() => setEnergyModalOpen(false)}
+        title="Edytuj nazwę zasobu energii"
+        centered
+      >
+        <TextInput
+          label="Nazwa zasobu"
+          value={draftEnergyName}
+          onChange={(e) => setDraftEnergyName(e.currentTarget.value)}
+          placeholder="Energia lub Gniew"
+        />
+        <Group justify="flex-end" className="mt-4">
+          <Button variant="default" onClick={() => setEnergyModalOpen(false)}>
+            Anuluj
+          </Button>
+          <Button onClick={saveEnergyResourceName}>Zapisz</Button>
+        </Group>
+      </Modal>
 
       <Modal
         opened={modalOpen}

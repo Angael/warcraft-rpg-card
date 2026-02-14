@@ -3,15 +3,17 @@ import { WeaponsTable } from "@/components/WeaponsTable";
 import { calculateCourage } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  ActionIcon,
   Badge,
-  Button,
   Card,
   Grid,
   NumberInput,
   Stack,
   Text,
   Title,
+  Tooltip,
 } from "@mantine/core";
+import { RotateCcw } from "lucide-react";
 
 export function CombatTab() {
   const combatStats = useCharacterStore((state) => state.character.combatStats);
@@ -46,8 +48,8 @@ export function CombatTab() {
         <Title order={3} className="mb-4">
           Statystyki walki
         </Title>
-        <Grid gutter="md">
-          <Grid.Col span={{ base: 12, sm: 6 }}>
+        <Grid gutter="md" align="flex-end">
+          <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <NumberInput
               label="Pancerz"
               min={0}
@@ -58,17 +60,23 @@ export function CombatTab() {
                 })
               }
               description={`Sugerowane z ekwipunku: ${suggestedArmor}`}
+              rightSection={
+                <Tooltip label="Ustaw wartość sugerowaną" withArrow>
+                  <ActionIcon
+                    variant="transparent"
+                    aria-label="Ustaw pancerz na wartość sugerowaną"
+                    onClick={() =>
+                      updateCombatStats({ baseArmor: suggestedArmor })
+                    }
+                  >
+                    <RotateCcw size={16} />
+                  </ActionIcon>
+                </Tooltip>
+              }
+              rightSectionPointerEvents="all"
             />
-            <Button
-              size="xs"
-              variant="subtle"
-              mt="xs"
-              onClick={() => updateCombatStats({ baseArmor: suggestedArmor })}
-            >
-              Ustaw pancerz na wartość sugerowaną
-            </Button>
           </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6 }}>
+          <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <NumberInput
               label="Odporność na magię"
               value={combatStats.resistance}
@@ -77,7 +85,7 @@ export function CombatTab() {
               }
             />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6 }}>
+          <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <NumberInput
               label="Osłona"
               value={combatStats.shieldBonus}
@@ -86,16 +94,23 @@ export function CombatTab() {
               }
             />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6 }}>
+          <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <Text size="sm" fw={600} mb={6}>
               Odwaga
             </Text>
-            <Badge size="xl" variant="light" color="blue">
-              {courage}
-            </Badge>
-            <Text size="xs" c="dimmed" mt={6}>
-              Wyliczane automatycznie: 20 + poziom + 1/2 SPT
-            </Text>
+            <Tooltip
+              label="Wyliczane automatycznie: 20 + poziom + 1/2 SPT"
+              withArrow
+            >
+              <Badge
+                size="xl"
+                variant="light"
+                color="blue"
+                style={{ cursor: "help" }}
+              >
+                {courage}
+              </Badge>
+            </Tooltip>
           </Grid.Col>
         </Grid>
       </Card>

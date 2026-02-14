@@ -161,7 +161,11 @@ export const createDefaultCharacter = (): Character => ({
     CHA: createDefaultCharacteristic(),
   },
 
-  resources: createDefaultResources(),
+  resources: {
+    ...createDefaultResources(),
+    energyName: "Gniew",
+    energy: { current: 0, max: 10 },
+  },
 
   combatStats: createDefaultCombatStats(),
 

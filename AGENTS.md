@@ -12,6 +12,13 @@ This is a Vite + React + TypeScript app for a Warcraft RPG character card.
 - `public/` and `src/assets/` hold static assets.
 - `dist/` is build output (do not edit manually).
 
+## Source Book Files
+This app is built against the Warcraft RPG source book content.
+
+- `public/Warcraft-RPG-9.2.0.pdf` is the canonical source handbook bundled for in-app download/reference.
+- `public/warcraft-rpg-9.2.0.txt` is the text extract used for fast parsing/lookup workflows (including LLM-assisted tasks).
+- Keep these two files in sync by version when source material changes.
+
 ## Build, Test, and Development Commands
 Use `pnpm` (lockfile is `pnpm-lock.yaml`).
 

@@ -55,8 +55,11 @@ export const ResourceCard = memo(function ResourceCard({
       <NumberInput
         size="xs"
         min={0}
+        step={1}
         value={resource.current}
-        onChange={(value) => onUpdate({ current: Number(value) || 0 })}
+        onChange={(value) =>
+          onUpdate({ current: Math.max(0, Math.floor(Number(value) || 0)) })
+        }
         styles={{ input: { textAlign: "center" } }}
         error={overMax ? "Ponad maks." : undefined}
       />

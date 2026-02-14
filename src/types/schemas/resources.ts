@@ -20,7 +20,8 @@ export type NamedResource = typeof namedResourceSchema.infer;
 export const resourcesSchema = type({
   health: resourceSchema, // Zdrowie (Health Points)
   energy: resourceSchema, // Energia (Energy Points)
-  stamina: resourceSchema, // Wytrzymałość (Stamina Points)
+  energyName: "string", // Energia / Gniew (manual override allowed)
+  stamina: resourceSchema, // Kondycja (Stamina Points)
   preparationPoints: "number>=0", // Punkty Przygotowania
   destinyPoints: "number>=0", // Punkty Przeznaczenia
   other: namedResourceSchema, // Inny zasób użytkownika
@@ -32,6 +33,7 @@ export type Resources = typeof resourcesSchema.infer;
 export const createDefaultResources = (): Resources => ({
   health: { current: 10, max: 10 },
   energy: { current: 10, max: 10 },
+  energyName: "Energia",
   stamina: { current: 10, max: 10 },
   preparationPoints: 0,
   destinyPoints: 0,
