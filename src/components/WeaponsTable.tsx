@@ -1,3 +1,4 @@
+import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
@@ -213,7 +214,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                             lineHeight: 1.2,
                           }}
                         >
-                          {weapon.damage.trim()}
+                          <ShortcutAwareText text={weapon.damage.trim()} />
                         </Text>
                       </Group>
                     ) : null}
@@ -241,7 +242,11 @@ export const WeaponsTable = memo(function WeaponsTable() {
                   c="gray.8"
                   lh={1.35}
                 >
-                  {weapon.notes.trim() || "Brak opisu."}
+                  {weapon.notes.trim() ? (
+                    <ShortcutAwareText text={weapon.notes.trim()} />
+                  ) : (
+                    "Brak opisu."
+                  )}
                 </Text>
                 <Text size="xs" c="gray.6" ta="right">
                   Waga: {weapon.weight.toFixed(1)}j

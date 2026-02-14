@@ -1,9 +1,5 @@
+import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { useCharacterStore } from "@/store/characterStore";
-import {
-  CHARACTERISTICS,
-  CHARACTERISTIC_NAMES,
-  type Characteristic,
-} from "@/types/enums";
 import type { Ability } from "@/types/schemas";
 import {
   ActionIcon,
@@ -21,8 +17,7 @@ import {
   Switch,
   Text,
   TextInput,
-  Textarea,
-  Tooltip,
+  Textarea
 } from "@mantine/core";
 import { Edit3, Plus, Trash2 } from "lucide-react";
 import { memo, useMemo, useState } from "react";
@@ -36,23 +31,12 @@ const createEmptyAbility = (): Ability => ({
   isPassive: false,
   puCost: 0,
   hasHelperNote: false,
-  helperNote: "",
+  helperNote: ""
 });
-
-const TOKEN_PATTERN = /\b(WS|BS|STR|AGY|STA|INT|SPT|PER|CHA|MBB|MBS|SM)\b/g;
-const ADVANCED_SKILL_NAMES = {
-  MBB: "Mistrzostwo Broni Białej (MBB)",
-  MBS: "Mistrzostwo Broni Strzeleckiej (MBS)",
-  SM: "Sztuka Magiczna (SM)",
-} as const;
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
   const abilities = useCharacterStore(
-    (state) => state.character.abilities.abilities,
-  );
-  const skills = useCharacterStore((state) => state.character.skills);
-  const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal,
+    (state) => state.character.abilities.abilities
   );
   const addAbility = useCharacterStore((state) => state.addAbility);
   const updateAbility = useCharacterStore((state) => state.updateAbility);
@@ -81,7 +65,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       .sort((a, b) => {
         if (sortBy === "alphabetical") {
           return a.ability.name.localeCompare(b.ability.name, "pl", {
-            sensitivity: "base",
+            sensitivity: "base"
           });
         }
         if (sortBy === "pu") {
@@ -89,7 +73,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
             return a.ability.puCost - b.ability.puCost;
           }
           return a.ability.name.localeCompare(b.ability.name, "pl", {
-            sensitivity: "base",
+            sensitivity: "base"
           });
         }
 
@@ -100,7 +84,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           return a.ability.puCost - b.ability.puCost;
         }
         return a.ability.name.localeCompare(b.ability.name, "pl", {
-          sensitivity: "base",
+          sensitivity: "base"
         });
       });
   }, [abilities, filter, query, sortBy]);
@@ -108,7 +92,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const totalPuUsed = useMemo(
     () =>
       abilities.reduce((sum, ability) => sum + Math.max(0, ability.puCost), 0),
-    [abilities],
+    [abilities]
   );
 
   const openCreateModal = () => {
@@ -134,55 +118,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     setModalOpen(false);
   };
 
-  const renderCharacteristicTokens = (description: string) => {
-    const parts = description.split(TOKEN_PATTERN);
-    return parts.map((part, index) => {
-      if (CHARACTERISTICS.includes(part as Characteristic)) {
-        const characteristic = part as Characteristic;
-        const total = getCharacteristicTotal(characteristic);
-        return (
-          <Tooltip
-            key={`${characteristic}-${index}`}
-            label={`${CHARACTERISTIC_NAMES[characteristic]}: ${total}`}
-            withArrow
-          >
-            <Text
-              span
-              fw={700}
-              c="blue.7"
-              style={{ textDecoration: "underline", cursor: "help" }}
-            >
-              {characteristic}
-            </Text>
-          </Tooltip>
-        );
-      }
-      if (part === "MBB" || part === "MBS" || part === "SM") {
-        const skillName = ADVANCED_SKILL_NAMES[part];
-        const skill = skills.find((entry) => entry.name === skillName);
-        const rank = skill?.rank ?? 0;
-        const bonus = skill?.bonus ?? 0;
-        return (
-          <Tooltip
-            key={`${part}-${index}`}
-            label={`${skillName}: ranga ${rank}, bonus ${bonus}`}
-            withArrow
-          >
-            <Text
-              span
-              fw={700}
-              c="grape.7"
-              style={{ textDecoration: "underline", cursor: "help" }}
-            >
-              {part}
-            </Text>
-          </Tooltip>
-        );
-      }
-      return <span key={`text-${index}`}>{part}</span>;
-    });
-  };
-
   return (
     <Stack gap="md">
       <Card withBorder padding="sm">
@@ -194,7 +129,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
               data={[
                 { label: "Wszystkie", value: "all" },
                 { label: "Aktywne", value: "active" },
-                { label: "Pasywne", value: "passive" },
+                { label: "Pasywne", value: "passive" }
               ]}
             />
             <TextInput
@@ -217,12 +152,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
               data={[
                 { value: "type", label: "Sortuj: Typ" },
                 { value: "alphabetical", label: "Sortuj: Alfabetycznie" },
-                { value: "pu", label: "Sortuj: PU" },
+                { value: "pu", label: "Sortuj: PU" }
               ]}
             />
           </Group>
           <Group gap="sm">
-            <Badge variant="outline" color="blue">
+            <Badge variant="outline" size="lg">
               Wykorzystane PU: {totalPuUsed}
             </Badge>
             <Button leftSection={<Plus size={14} />} onClick={openCreateModal}>
@@ -272,9 +207,11 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                 </Group>
               </Group>
               <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-                {ability.description
-                  ? renderCharacteristicTokens(ability.description)
-                  : "Brak opisu."}
+                {ability.description ? (
+                  <ShortcutAwareText text={ability.description} />
+                ) : (
+                  "Brak opisu."
+                )}
               </Text>
               {ability.hasHelperNote ? (
                 <Textarea
@@ -286,7 +223,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                   onChange={(event) =>
                     updateAbility(index, {
                       ...ability,
-                      helperNote: event.currentTarget.value,
+                      helperNote: event.currentTarget.value
                     })
                   }
                 />
@@ -339,7 +276,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
             onChange={(event) =>
               setDraft({
                 ...draft,
-                hasHelperNote: event.currentTarget.checked,
+                hasHelperNote: event.currentTarget.checked
               })
             }
           />
@@ -360,7 +297,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
             onChange={(event) =>
               setDraft({
                 ...draft,
-                isPassive: event.currentTarget.checked,
+                isPassive: event.currentTarget.checked
               })
             }
           />
