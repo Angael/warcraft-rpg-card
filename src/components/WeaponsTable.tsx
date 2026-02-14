@@ -14,7 +14,7 @@ import {
   Stack,
   Text,
   TextInput,
-  Textarea,
+  Textarea
 } from "@mantine/core";
 import { MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { memo } from "react";
@@ -24,7 +24,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
   const weapons = useCharacterStore((state) => state.character.weapons);
   const skills = useCharacterStore((state) => state.character.skills);
   const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal,
+    (state) => state.getCharacteristicTotal
   );
   const addWeapon = useCharacterStore((state) => state.addWeapon);
   const updateWeapon = useCharacterStore((state) => state.updateWeapon);
@@ -35,7 +35,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
       ?.rank ?? 0;
   const mbsRank =
     skills.find(
-      (skill) => skill.name === "Mistrzostwo Broni Strzeleckiej (MBS)",
+      (skill) => skill.name === "Mistrzostwo Broni Strzeleckiej (MBS)"
     )?.rank ?? 0;
   const ws = getCharacteristicTotal("WS");
   const bs = getCharacteristicTotal("BS");
@@ -57,7 +57,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
     hitModifier: 0,
     count: 1,
     weight: 1,
-    notes: "",
+    notes: ""
   });
 
   const [editOpen, setEditOpen] = useState(false);
@@ -102,64 +102,21 @@ export const WeaponsTable = memo(function WeaponsTable() {
               radius="md"
               style={{
                 background:
-                  "linear-gradient(160deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))",
+                  "linear-gradient(160deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))"
               }}
             >
-              <Group justify="space-between" align="flex-start" mb="xs">
-                <div>
-                  <Group gap={8} align="center">
-                    <Text fw={700} size="md">
-                      {weapon.name.trim() || "Nowa broń"}
+              <Group justify="space-between" align="flex-start">
+                <Group gap={8} align="center">
+                  <Text fw={700} size="md">
+                    {weapon.name.trim() || "Nowa broń"}
+                  </Text>
+                  {weapon.count !== 1 ? (
+                    <Text size="sm" c="dimmed" fw={700}>
+                      (x{weapon.count})
                     </Text>
-                    {weapon.count !== 1 ? (
-                      <Text size="sm" c="dimmed" fw={700}>
-                        (x{weapon.count})
-                      </Text>
-                    ) : null}
-                  </Group>
-                  {hasHitBadge || hasDamageBadge ? (
-                    <Stack gap={2} mt={6}>
-                      {hasHitBadge ? (
-                        <Group justify="space-between" gap="md">
-                          <Text size="sm" c="gray.7" fw={600}>
-                            Trafienie
-                          </Text>
-                          <Text
-                            size="sm"
-                            fw={700}
-                            style={{ fontFamily: "JetBrains Mono, monospace" }}
-                          >
-                            {hitChance}%
-                          </Text>
-                        </Group>
-                      ) : null}
-                      {hasDamageBadge ? (
-                        <Group
-                          justify="space-between"
-                          gap="md"
-                          align="flex-start"
-                        >
-                          <Text size="sm" c="gray.7" fw={600}>
-                            Obrażenia
-                          </Text>
-                          <Text
-                            size="sm"
-                            fw={700}
-                            ta="right"
-                            maw={220}
-                            style={{
-                              fontFamily: "JetBrains Mono, monospace",
-                              whiteSpace: "normal",
-                              lineHeight: 1.2,
-                            }}
-                          >
-                            {weapon.damage.trim()}
-                          </Text>
-                        </Group>
-                      ) : null}
-                    </Stack>
                   ) : null}
-                </div>
+                </Group>
+
                 <Menu position="bottom-end" shadow="md" width={170}>
                   <Menu.Target>
                     <ActionIcon
@@ -187,6 +144,51 @@ export const WeaponsTable = memo(function WeaponsTable() {
                   </Menu.Dropdown>
                 </Menu>
               </Group>
+
+              <div>
+                {hasHitBadge || hasDamageBadge ? (
+                  <Stack gap={2} mt={6}>
+                    {hasHitBadge ? (
+                      <Group justify="space-between" gap="md">
+                        <Text size="sm" c="gray.7" fw={600}>
+                          Trafienie
+                        </Text>
+                        <Text
+                          size="sm"
+                          fw={700}
+                          style={{ fontFamily: "JetBrains Mono, monospace" }}
+                        >
+                          {hitChance}%
+                        </Text>
+                      </Group>
+                    ) : null}
+                    {hasDamageBadge ? (
+                      <Group
+                        justify="space-between"
+                        gap="md"
+                        align="flex-start"
+                      >
+                        <Text size="sm" c="gray.7" fw={600}>
+                          Obrażenia
+                        </Text>
+                        <Text
+                          size="sm"
+                          fw={700}
+                          ta="right"
+                          maw={220}
+                          style={{
+                            fontFamily: "JetBrains Mono, monospace",
+                            whiteSpace: "normal",
+                            lineHeight: 1.2
+                          }}
+                        >
+                          {weapon.damage.trim()}
+                        </Text>
+                      </Group>
+                    ) : null}
+                  </Stack>
+                ) : null}
+              </div>
 
               <Divider my="xs" />
 
@@ -241,7 +243,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
             data={[
               { value: "melee", label: "Wręcz" },
               { value: "ranged", label: "Dystansowa" },
-              { value: "other", label: "Inna" },
+              { value: "other", label: "Inna" }
             ]}
             value={draft.type}
             onChange={(value) =>
@@ -250,7 +252,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 type:
                   value === "melee" || value === "ranged" || value === "other"
                     ? value
-                    : "melee",
+                    : "melee"
               })
             }
           />
@@ -284,7 +286,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
               onChange={(value) =>
                 setDraft({
                   ...draft,
-                  weight: Math.round(Math.max(0, Number(value) || 0) * 10) / 10,
+                  weight: Math.round(Math.max(0, Number(value) || 0) * 10) / 10
                 })
               }
             />
