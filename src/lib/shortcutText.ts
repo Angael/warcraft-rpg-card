@@ -26,10 +26,36 @@ export const isAdvancedShortcutToken = (
   (ADVANCED_SHORTCUTS as readonly string[]).includes(value);
 
 export const splitShortcutText = (input: string): ShortcutSegment[] => {
-  return input.split(SHORTCUT_PATTERN).map((part) => ({
-    type: isShortcutToken(part) ? "shortcut" : "text",
-    value: part,
-  }));
+  const segments: ShortcutSegment[] = [];
+  let cursor = 0;
+
+  for (const match of input.matchAll(SHORTCUT_PATTERN)) {
+    const index = match.index ?? 0;
+    const token = match[0];
+
+    if (index > cursor) {
+      segments.push({
+        type: "text",
+        value: input.slice(cursor, index),
+      });
+    }
+
+    segments.push({
+      type: "shortcut",
+      value: token,
+    });
+
+    cursor = index + token.length;
+  }
+
+  if (cursor < input.length) {
+    segments.push({
+      type: "text",
+      value: input.slice(cursor),
+    });
+  }
+
+  return segments;
 };
 
 export const ADVANCED_SHORTCUT_NAMES: Record<AdvancedShortcutToken, string> = {

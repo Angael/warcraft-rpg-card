@@ -157,11 +157,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                         <Text size="sm" c="gray.7" fw={600}>
                           Trafienie
                         </Text>
-                        <Text
-                          size="sm"
-                          fw={700}
-                          style={{ fontFamily: "JetBrains Mono, monospace" }}
-                        >
+                        <Text size="sm" fw={700}>
                           {hitChance}%
                         </Text>
                       </Group>
@@ -171,11 +167,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                         <Text size="sm" c="gray.7" fw={600}>
                           Zasięg rzutu
                         </Text>
-                        <Text
-                          size="sm"
-                          fw={700}
-                          style={{ fontFamily: "JetBrains Mono, monospace" }}
-                        >
+                        <Text size="sm" fw={700}>
                           {calculateThrowRange(str).toFixed(1)}j
                         </Text>
                       </Group>
@@ -185,11 +177,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                         <Text size="sm" c="gray.7" fw={600}>
                           Zasięg strzału
                         </Text>
-                        <Text
-                          size="sm"
-                          fw={700}
-                          style={{ fontFamily: "JetBrains Mono, monospace" }}
-                        >
+                        <Text size="sm" fw={700}>
                           {calculateShotRange(per).toFixed(1)}j
                         </Text>
                       </Group>
@@ -209,7 +197,6 @@ export const WeaponsTable = memo(function WeaponsTable() {
                           ta="right"
                           maw={220}
                           style={{
-                            fontFamily: "JetBrains Mono, monospace",
                             whiteSpace: "normal",
                             lineHeight: 1.2,
                           }}
