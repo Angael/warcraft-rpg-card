@@ -6,30 +6,57 @@ import {
   Card,
   Divider,
   Group,
+  Menu,
   Modal,
   NumberInput,
+  Select,
   SimpleGrid,
   Stack,
   Text,
   TextInput,
   Textarea,
 } from "@mantine/core";
-import { Pencil, Trash2 } from "lucide-react";
+import { MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { memo } from "react";
 import { useState } from "react";
 
 export const WeaponsTable = memo(function WeaponsTable() {
   const weapons = useCharacterStore((state) => state.character.weapons);
+  const skills = useCharacterStore((state) => state.character.skills);
+  const getCharacteristicTotal = useCharacterStore(
+    (state) => state.getCharacteristicTotal,
+  );
   const addWeapon = useCharacterStore((state) => state.addWeapon);
   const updateWeapon = useCharacterStore((state) => state.updateWeapon);
   const removeWeapon = useCharacterStore((state) => state.removeWeapon);
 
+  const mbbRank =
+    skills.find((skill) => skill.name === "Mistrzostwo Broni Białej (MBB)")
+      ?.rank ?? 0;
+  const mbsRank =
+    skills.find(
+      (skill) => skill.name === "Mistrzostwo Broni Strzeleckiej (MBS)",
+    )?.rank ?? 0;
+  const ws = getCharacteristicTotal("WS");
+  const bs = getCharacteristicTotal("BS");
+
+  const calculateWeaponHitChance = (weapon: Weapon): number => {
+    const base =
+      weapon.type === "melee"
+        ? ws + mbbRank * 10
+        : weapon.type === "ranged"
+          ? bs + mbsRank * 10
+          : 0;
+    return base + weapon.hitModifier;
+  };
+
   const emptyWeapon = (): Weapon => ({
     name: "",
+    type: "melee",
     damage: "",
-    hitBonus: 0,
-    critical: "",
-    range: "",
+    hitModifier: 0,
+    count: 1,
+    weight: 1,
     notes: "",
   });
 
@@ -63,66 +90,131 @@ export const WeaponsTable = memo(function WeaponsTable() {
   return (
     <Stack gap="md">
       <SimpleGrid cols={{ base: 1, xs: 2, lg: 3 }} spacing="md">
-        {weapons.map((weapon, index) => (
-          <Card
-            key={index}
-            withBorder
-            padding="md"
-            radius="md"
-            style={{
-              background:
-                "linear-gradient(160deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))",
-            }}
-          >
-            <Group justify="space-between" align="flex-start" mb="xs">
-              <div>
-                <Text fw={700} size="md">
-                  {weapon.name.trim() || "Nowa broń"}
-                </Text>
-                <Text size="xs" c="dimmed" mt={2}>
-                  Trafienie: {weapon.hitBonus}%
-                </Text>
-              </div>
-              <Group gap={4}>
-                <ActionIcon
-                  variant="subtle"
-                  color="blue"
-                  aria-label="Edytuj broń"
-                  onClick={() => openEditModal(index)}
-                >
-                  <Pencil size={16} />
-                </ActionIcon>
-                <ActionIcon
-                  variant="subtle"
-                  color="red"
-                  aria-label="Usuń broń"
-                  onClick={() => removeWeapon(index)}
-                >
-                  <Trash2 size={16} />
-                </ActionIcon>
+        {weapons.map((weapon, index) => {
+          const hitChance = calculateWeaponHitChance(weapon);
+          const hasHitBadge = hitChance !== 0;
+          const hasDamageBadge = weapon.damage.trim() !== "";
+          return (
+            <Card
+              key={index}
+              withBorder
+              padding="md"
+              radius="md"
+              style={{
+                background:
+                  "linear-gradient(160deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))",
+              }}
+            >
+              <Group justify="space-between" align="flex-start" mb="xs">
+                <div>
+                  <Group gap={8} align="center">
+                    <Text fw={700} size="md">
+                      {weapon.name.trim() || "Nowa broń"}
+                    </Text>
+                    {weapon.count !== 1 ? (
+                      <Text size="sm" c="dimmed" fw={700}>
+                        (x{weapon.count})
+                      </Text>
+                    ) : null}
+                  </Group>
+                  {hasHitBadge || hasDamageBadge ? (
+                    <Stack gap={2} mt={6}>
+                      {hasHitBadge ? (
+                        <Group justify="space-between" gap="md">
+                          <Text size="sm" c="gray.7" fw={600}>
+                            Trafienie
+                          </Text>
+                          <Text
+                            size="sm"
+                            fw={700}
+                            style={{ fontFamily: "JetBrains Mono, monospace" }}
+                          >
+                            {hitChance}%
+                          </Text>
+                        </Group>
+                      ) : null}
+                      {hasDamageBadge ? (
+                        <Group
+                          justify="space-between"
+                          gap="md"
+                          align="flex-start"
+                        >
+                          <Text size="sm" c="gray.7" fw={600}>
+                            Obrażenia
+                          </Text>
+                          <Text
+                            size="sm"
+                            fw={700}
+                            ta="right"
+                            maw={220}
+                            style={{
+                              fontFamily: "JetBrains Mono, monospace",
+                              whiteSpace: "normal",
+                              lineHeight: 1.2,
+                            }}
+                          >
+                            {weapon.damage.trim()}
+                          </Text>
+                        </Group>
+                      ) : null}
+                    </Stack>
+                  ) : null}
+                </div>
+                <Menu position="bottom-end" shadow="md" width={170}>
+                  <Menu.Target>
+                    <ActionIcon
+                      variant="subtle"
+                      color="gray"
+                      aria-label="Opcje broni"
+                    >
+                      <MoreVertical size={16} />
+                    </ActionIcon>
+                  </Menu.Target>
+                  <Menu.Dropdown>
+                    <Menu.Item
+                      leftSection={<Pencil size={14} />}
+                      onClick={() => openEditModal(index)}
+                    >
+                      Edytuj
+                    </Menu.Item>
+                    <Menu.Item
+                      color="red"
+                      leftSection={<Trash2 size={14} />}
+                      onClick={() => removeWeapon(index)}
+                    >
+                      Usuń
+                    </Menu.Item>
+                  </Menu.Dropdown>
+                </Menu>
               </Group>
-            </Group>
 
-            <Divider my="xs" />
+              <Divider my="xs" />
 
-            <Stack gap={6}>
-              <Text size="sm" c="dimmed">
-                <Text span fw={600}>
-                  Obrażenia:
-                </Text>{" "}
-                {weapon.damage.trim() || "—"}
-              </Text>
-              <Text
-                size="sm"
-                display="block"
-                style={{ whiteSpace: "pre-wrap" }}
-                c="dimmed"
-              >
-                {weapon.notes.trim() || "Brak opisu."}
-              </Text>
-            </Stack>
-          </Card>
-        ))}
+              <Stack gap={6}>
+                <Text size="sm" c="gray.8" fw={500}>
+                  Typ:{" "}
+                  {weapon.type === "melee"
+                    ? "Wręcz"
+                    : weapon.type === "ranged"
+                      ? "Dystansowa"
+                      : "Inna"}
+                </Text>
+                <Text
+                  size="md"
+                  display="block"
+                  style={{ whiteSpace: "pre-wrap" }}
+                  c="gray.8"
+                  lh={1.35}
+                >
+                  {weapon.notes.trim() || "Brak opisu."}
+                </Text>
+                <Text size="xs" c="gray.6" ta="right">
+                  Waga: {weapon.weight.toFixed(1)}j
+                </Text>
+              </Stack>
+            </Card>
+          );
+        })}
       </SimpleGrid>
 
       <Button variant="outline" onClick={addWeaponAndOpenEditor} fullWidth>
@@ -144,17 +236,59 @@ export const WeaponsTable = memo(function WeaponsTable() {
               setDraft({ ...draft, name: e.currentTarget.value })
             }
           />
-          <NumberInput
-            label="Szansa trafienia (%)"
-            min={0}
-            max={100}
-            step={0.1}
-            hideControls
-            value={draft.hitBonus}
+          <Select
+            label="Typ broni"
+            data={[
+              { value: "melee", label: "Wręcz" },
+              { value: "ranged", label: "Dystansowa" },
+              { value: "other", label: "Inna" },
+            ]}
+            value={draft.type}
             onChange={(value) =>
-              setDraft({ ...draft, hitBonus: Number(value) || 0 })
+              setDraft({
+                ...draft,
+                type:
+                  value === "melee" || value === "ranged" || value === "other"
+                    ? value
+                    : "melee",
+              })
             }
           />
+          <NumberInput
+            label="Modyfikator trafienia"
+            step={1}
+            hideControls
+            value={draft.hitModifier}
+            onChange={(value) =>
+              setDraft({ ...draft, hitModifier: Number(value) || 0 })
+            }
+          />
+          <Group grow>
+            <NumberInput
+              label="Ilość"
+              min={0}
+              step={1}
+              allowDecimal={false}
+              value={draft.count}
+              onChange={(value) =>
+                setDraft({ ...draft, count: Math.max(0, Number(value) || 0) })
+              }
+            />
+            <NumberInput
+              label="Waga (j)"
+              min={0}
+              step={0.1}
+              decimalScale={1}
+              fixedDecimalScale
+              value={draft.weight}
+              onChange={(value) =>
+                setDraft({
+                  ...draft,
+                  weight: Math.round(Math.max(0, Number(value) || 0) * 10) / 10,
+                })
+              }
+            />
+          </Group>
           <TextInput
             label="Obrażenia"
             placeholder="d6 + 1/20 STR"

@@ -3,10 +3,11 @@ import { type } from "arktype";
 // Weapon entry
 export const weaponSchema = type({
   name: "string",
+  type: '"melee"|"ranged"|"other"',
   damage: "string", // e.g., "1d6+2"
-  hitBonus: "number", // Bonus to hit
-  critical: "string", // Critical range, e.g., "19-20/x2"
-  range: "string", // Range (for ranged weapons)
+  hitModifier: "number", // Additional modifier to calculated hit chance
+  count: "number>=0",
+  weight: "number>=0",
   notes: "string",
 });
 

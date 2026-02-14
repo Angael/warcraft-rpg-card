@@ -1,13 +1,47 @@
 import { ArmorTable } from "@/components/ArmorTable";
 import { ItemsTable } from "@/components/ItemsTable";
+import {
+  calculateEncumbrance,
+  sumInventoryWeightsFromNotes,
+} from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
-import { Card, Grid, NumberInput, Stack, Text, Title } from "@mantine/core";
+import {
+  Badge,
+  Card,
+  Grid,
+  NumberInput,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
 
 export function EquipmentTab() {
   const currency = useCharacterStore(
     (state) => state.character.equipment.currency,
   );
+  const inventoryNotes = useCharacterStore(
+    (state) => state.character.equipment.inventoryNotes,
+  );
+  const weapons = useCharacterStore((state) => state.character.weapons);
+  const size = useCharacterStore(
+    (state) => state.character.physicalAttributes.size,
+  );
+  const getCharacteristicTotal = useCharacterStore(
+    (state) => state.getCharacteristicTotal,
+  );
   const updateCurrency = useCharacterStore((state) => state.updateCurrency);
+  const str = getCharacteristicTotal("STR");
+  const sta = getCharacteristicTotal("STA");
+  const normalizedSize =
+    size === "Mały" || size === "Średni" || size === "Duży" ? size : "Średni";
+  const maxLoad = calculateEncumbrance(str, sta, normalizedSize);
+  const notesLoad = sumInventoryWeightsFromNotes(inventoryNotes);
+  const weaponsLoad =
+    Math.round(
+      weapons.reduce((sum, weapon) => sum + weapon.weight * weapon.count, 0) *
+        10,
+    ) / 10;
+  const currentLoad = Math.round((notesLoad + weaponsLoad) * 10) / 10;
 
   return (
     <Grid gutter="lg">
@@ -53,6 +87,25 @@ export function EquipmentTab() {
                   updateCurrency({ copper: Number(value) || 0 })
                 }
               />
+            </Stack>
+          </Card>
+
+          <Card withBorder padding="md">
+            <Title order={3} className="mb-4">
+              Udźwig
+            </Title>
+            <Stack gap="xs">
+              <Text size="sm" c="dimmed">
+                Obciążenie: 1/5 STR + 1/10 STA + 1 (mały) / 3 (średni) / 5
+                (duży)
+              </Text>
+              <Badge size="lg" variant="light" color="blue">
+                {currentLoad.toFixed(1)} / {maxLoad.toFixed(1)} j
+              </Badge>
+              <Text size="xs" c="dimmed">
+                Z notatek: {notesLoad.toFixed(1)}j, z broni:{" "}
+                {weaponsLoad.toFixed(1)}j
+              </Text>
             </Stack>
           </Card>
         </Stack>

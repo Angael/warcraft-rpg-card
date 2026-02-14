@@ -5,8 +5,10 @@ import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,
   Badge,
+  Button,
   Card,
   Grid,
+  Group,
   NumberInput,
   Stack,
   Text,
@@ -20,9 +22,22 @@ export function CombatTab() {
   const armorPieces = useCharacterStore(
     (state) => state.character.equipment.armor,
   );
+  const health = useCharacterStore((state) => state.character.resources.health);
+  const energy = useCharacterStore((state) => state.character.resources.energy);
+  const energyName = useCharacterStore(
+    (state) => state.character.resources.energyName,
+  );
+  const stamina = useCharacterStore(
+    (state) => state.character.resources.stamina,
+  );
+  const other = useCharacterStore((state) => state.character.resources.other);
   const level = useCharacterStore((state) => state.character.experience.level);
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
+  );
+  const updateResource = useCharacterStore((state) => state.updateResource);
+  const updateOtherResource = useCharacterStore(
+    (state) => state.updateOtherResource,
   );
   const updateCombatStats = useCharacterStore(
     (state) => state.updateCombatStats,
@@ -33,13 +48,23 @@ export function CombatTab() {
   const suggestedArmor = Math.floor(
     armorPieces.reduce((sum, piece) => sum + (piece.armorValue || 0), 0),
   );
+  const resetResourcesToMax = () => {
+    updateResource("health", { current: health.max });
+    const useGniew = energyName.toLocaleLowerCase("pl-PL") === "gniew";
+    updateResource("energy", { current: useGniew ? 0 : energy.max });
+    updateResource("stamina", { current: stamina.max });
+    updateOtherResource({ current: other.max });
+  };
 
   return (
     <Stack gap="lg">
       <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Zasoby
-        </Title>
+        <Group justify="space-between" align="center" className="mb-4">
+          <Title order={3}>Zasoby</Title>
+          <Button size="xs" variant="light" onClick={resetResourcesToMax}>
+            Reset
+          </Button>
+        </Group>
         <ResourcesPanel />
       </Card>
 

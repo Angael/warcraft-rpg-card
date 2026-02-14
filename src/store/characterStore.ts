@@ -48,6 +48,37 @@ const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
 };
 
+const normalizeWeaponValue = (weapon: Record<string, unknown>): Weapon => {
+  const round1 = (value: number) => Math.round(value * 10) / 10;
+  return {
+    name: typeof weapon.name === "string" ? weapon.name : "",
+    type:
+      weapon.type === "melee" ||
+      weapon.type === "ranged" ||
+      weapon.type === "other"
+        ? weapon.type
+        : "melee",
+    damage: typeof weapon.damage === "string" ? weapon.damage : "",
+    hitModifier:
+      typeof weapon.hitModifier === "number" &&
+      Number.isFinite(weapon.hitModifier)
+        ? weapon.hitModifier
+        : typeof weapon.hitBonus === "number" &&
+            Number.isFinite(weapon.hitBonus)
+          ? weapon.hitBonus
+          : 0,
+    count:
+      typeof weapon.count === "number" && Number.isFinite(weapon.count)
+        ? Math.max(0, Math.floor(weapon.count))
+        : 1,
+    weight:
+      typeof weapon.weight === "number" && Number.isFinite(weapon.weight)
+        ? Math.max(0, round1(weapon.weight))
+        : 1,
+    notes: typeof weapon.notes === "string" ? weapon.notes : "",
+  };
+};
+
 const applyDerivedFields = (character: Character): Character => {
   const sta = getCharacteristicTotal(character.characteristics, "STA");
   const spt = getCharacteristicTotal(character.characteristics, "SPT");
@@ -137,6 +168,20 @@ const loadFromStorage = (): Character => {
         }
         if (
           parsed.resources &&
+          (typeof parsed.resources.preparationPoints !== "number" ||
+            !Number.isFinite(parsed.resources.preparationPoints))
+        ) {
+          parsed.resources.preparationPoints = 1.5;
+        }
+        if (
+          parsed.resources &&
+          (typeof parsed.resources.destinyPoints !== "number" ||
+            !Number.isFinite(parsed.resources.destinyPoints))
+        ) {
+          parsed.resources.destinyPoints = 3;
+        }
+        if (
+          parsed.resources &&
           (typeof parsed.resources.energyName !== "string" ||
             parsed.resources.energyName.trim() === "")
         ) {
@@ -217,6 +262,11 @@ const loadFromStorage = (): Character => {
               isFree: Boolean(talent.isFree),
               isPassive: Boolean(talent.isPassive),
             }),
+          );
+        }
+        if (Array.isArray(parsed.weapons)) {
+          parsed.weapons = parsed.weapons.map(
+            (weapon: Record<string, unknown>) => normalizeWeaponValue(weapon),
           );
         }
         if (Array.isArray(parsed.skills)) {
@@ -1140,6 +1190,34 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
               isPassive: Boolean(talent.isPassive),
             }),
           );
+        }
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          Array.isArray(parsed.weapons)
+        ) {
+          parsed.weapons = parsed.weapons.map(
+            (weapon: Record<string, unknown>) => normalizeWeaponValue(weapon),
+          );
+        }
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          parsed.resources &&
+          typeof parsed.resources === "object"
+        ) {
+          if (
+            typeof parsed.resources.preparationPoints !== "number" ||
+            !Number.isFinite(parsed.resources.preparationPoints)
+          ) {
+            parsed.resources.preparationPoints = 1.5;
+          }
+          if (
+            typeof parsed.resources.destinyPoints !== "number" ||
+            !Number.isFinite(parsed.resources.destinyPoints)
+          ) {
+            parsed.resources.destinyPoints = 3;
+          }
         }
         if (
           parsed &&

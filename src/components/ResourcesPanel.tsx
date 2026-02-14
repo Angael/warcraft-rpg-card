@@ -72,21 +72,8 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
     setEnergyModalOpen(false);
   };
 
-  const resetResourcesToMax = () => {
-    updateResource("health", { current: health.max });
-    const useGniew = energyName.toLocaleLowerCase("pl-PL") === "gniew";
-    updateResource("energy", { current: useGniew ? 0 : energy.max });
-    updateResource("stamina", { current: stamina.max });
-    updateOtherResource({ current: other.max });
-  };
-
   return (
     <>
-      <Group justify="flex-end" className="mb-2">
-        <Button size="xs" variant="light" onClick={resetResourcesToMax}>
-          Reset
-        </Button>
-      </Group>
       <Grid gutter="md">
         <Grid.Col span={{ base: 6, sm: 6, lg: 3 }}>
           <ResourceCard
