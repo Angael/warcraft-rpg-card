@@ -1,5 +1,6 @@
 import {
   ADVANCED_SHORTCUT_NAMES,
+  type ShortcutToken,
   isAdvancedShortcutToken,
   splitShortcutText,
 } from "@/lib/shortcutText";
@@ -17,12 +18,64 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
     (state) => state.getCharacteristicTotal,
   );
 
+  const getTokenDetails = (
+    token: ShortcutToken,
+  ): { label: string; value: number; color: string } => {
+    if (isAdvancedShortcutToken(token)) {
+      const skillName = ADVANCED_SHORTCUT_NAMES[token];
+      const skill = skills.find((entry) => entry.name === skillName);
+      return {
+        label: skillName,
+        value: skill?.bonus ?? 0,
+        color: "grape.7",
+      };
+    }
+
+    const characteristic = token as Characteristic;
+    return {
+      label: CHARACTERISTIC_NAMES[characteristic],
+      value: getCharacteristicTotal(characteristic),
+      color: "blue.7",
+    };
+  };
+
   return splitShortcutText(text).map((segment, index) => {
     if (segment.type === "text") {
       return <span key={`text-${index}`}>{segment.value}</span>;
     }
 
+    if (segment.type === "fraction-shortcut") {
+      const details = getTokenDetails(segment.token);
+      const denominator = segment.denominator;
+      const isInvalidFraction = denominator === 0;
+      const rawValue = isInvalidFraction
+        ? 0
+        : (segment.numerator / denominator) * details.value;
+      const floored = Math.floor(rawValue);
+      return (
+        <Tooltip
+          key={`fraction-${segment.token}-${index}`}
+          label={
+            isInvalidFraction
+              ? "Nieprawidłowy ułamek (dzielenie przez 0)"
+              : `(${segment.numerator}/${segment.denominator}) × ${details.label} (${details.value}) = ${floored}`
+          }
+          withArrow
+        >
+          <Text
+            span
+            fw={700}
+            c={details.color}
+            style={{ textDecoration: "underline", cursor: "help" }}
+          >
+            {segment.value}
+          </Text>
+        </Tooltip>
+      );
+    }
+
     const token = segment.value;
+    const details = getTokenDetails(token);
     if (isAdvancedShortcutToken(token)) {
       const skillName = ADVANCED_SHORTCUT_NAMES[token];
       const skill = skills.find((entry) => entry.name === skillName);
@@ -37,7 +90,7 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
           <Text
             span
             fw={700}
-            c="grape.7"
+            c={details.color}
             style={{ textDecoration: "underline", cursor: "help" }}
           >
             {token}
@@ -47,17 +100,16 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
     }
 
     const characteristic = token as Characteristic;
-    const total = getCharacteristicTotal(characteristic);
     return (
       <Tooltip
         key={`${characteristic}-${index}`}
-        label={`${CHARACTERISTIC_NAMES[characteristic]}: ${total}`}
+        label={`${details.label}: ${details.value}`}
         withArrow
       >
         <Text
           span
           fw={700}
-          c="blue.7"
+          c={details.color}
           style={{ textDecoration: "underline", cursor: "help" }}
         >
           {characteristic}
