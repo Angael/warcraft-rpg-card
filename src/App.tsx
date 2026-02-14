@@ -4,7 +4,6 @@ import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { SkillsTab } from "@/components/tabs/SkillsTab";
-import { StatsTab } from "@/components/tabs/StatsTab";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Button,
@@ -23,8 +22,7 @@ import { useEffect, useRef, useState } from "react";
 
 const TAB_TO_PATH = {
   info: "/info",
-  stats: "/stats",
-  combat: "/combat",
+  combat: "/stats",
   skills: "/skills",
   equipment: "/equipment",
   abilities: "/abilities",
@@ -32,13 +30,15 @@ const TAB_TO_PATH = {
 
 type TabKey = keyof typeof TAB_TO_PATH;
 
-const PATH_TO_TAB: Record<string, TabKey> = Object.entries(TAB_TO_PATH).reduce(
-  (acc, [tab, path]) => {
-    acc[path] = tab as TabKey;
-    return acc;
-  },
-  {} as Record<string, TabKey>,
-);
+const PATH_TO_TAB: Record<string, TabKey> = {
+  ...Object.entries(TAB_TO_PATH).reduce(
+    (acc, [tab, path]) => {
+      acc[path] = tab as TabKey;
+      return acc;
+    },
+    {} as Record<string, TabKey>,
+  ),
+};
 
 const getTabFromPath = (pathname: string): TabKey => {
   return PATH_TO_TAB[pathname] ?? "info";
@@ -193,8 +193,7 @@ function App() {
           >
             <Tabs.List grow>
               <Tabs.Tab value="info">Informacje</Tabs.Tab>
-              <Tabs.Tab value="stats">Statystyki</Tabs.Tab>
-              <Tabs.Tab value="combat">Walka</Tabs.Tab>
+              <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
               <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
               <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
               <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
@@ -203,7 +202,6 @@ function App() {
 
           <Stack pt="md">
             {activeTab === "info" && <InfoTab />}
-            {activeTab === "stats" && <StatsTab />}
             {activeTab === "combat" && <CombatTab />}
             {activeTab === "skills" && <SkillsTab />}
             {activeTab === "equipment" && <EquipmentTab />}
