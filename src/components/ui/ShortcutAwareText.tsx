@@ -2,7 +2,7 @@ import {
   ADVANCED_SHORTCUT_NAMES,
   type ShortcutToken,
   isAdvancedShortcutToken,
-  splitShortcutText
+  splitShortcutText,
 } from "@/lib/shortcutText";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
@@ -16,11 +16,11 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
   const tooltipEvents = { hover: true, focus: true, touch: true } as const;
   const skills = useCharacterStore((state) => state.character.skills);
   const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal
+    (state) => state.getCharacteristicTotal,
   );
 
   const getTokenDetails = (
-    token: ShortcutToken
+    token: ShortcutToken,
   ): { label: string; value: number; color: string } => {
     if (isAdvancedShortcutToken(token)) {
       const skillName = ADVANCED_SHORTCUT_NAMES[token];
@@ -28,7 +28,7 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
       return {
         label: skillName,
         value: skill?.bonus ?? 0,
-        color: "grape.7"
+        color: "grape.7",
       };
     }
 
@@ -36,7 +36,7 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
     return {
       label: CHARACTERISTIC_NAMES[characteristic],
       value: getCharacteristicTotal(characteristic),
-      color: "blue.7"
+      color: "blue.7",
     };
   };
 

@@ -4,6 +4,41 @@ import type { CharacteristicValue, Characteristics } from "@/types/schemas";
 
 const floor1 = (value: number): number => Math.floor(value * 10) / 10;
 
+export const CLASS_BUM_FORMULA_BY_CLASS = {
+  Wojownik: "1/2 x (SPT + CHA)",
+  Paladyn: "1/2 x (SPT + CHA)",
+  Łowca: "1/2 x (SPT + STA)",
+  Łotr: "1/2 x (SPT + INT)",
+  Kapłan: "1/2 x (SPT + CHA)",
+  Mnich: "1/2 x (SPT + STA)",
+  Druid: "1/2 x (SPT + STA)",
+  Szaman: "1/2 x (SPT + INT)",
+  Czarnoksiężnik: "1/2 x (SPT + INT)",
+  Mag: "1/2 x (SPT + INT)",
+} as const;
+
+export const calculateClassBUM = (
+  className: keyof typeof CLASS_BUM_FORMULA_BY_CLASS,
+  spt: number,
+  cha: number,
+  sta: number,
+  int: number,
+): number => {
+  if (
+    className === "Wojownik" ||
+    className === "Paladyn" ||
+    className === "Kapłan"
+  ) {
+    return floor1((spt + cha) / 2);
+  }
+
+  if (className === "Łowca" || className === "Mnich" || className === "Druid") {
+    return floor1((spt + sta) / 2);
+  }
+
+  return floor1((spt + int) / 2);
+};
+
 /**
  * Calculate total value of a characteristic
  */
