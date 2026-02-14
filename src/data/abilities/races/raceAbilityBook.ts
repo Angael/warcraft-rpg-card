@@ -1,3 +1,5 @@
+import { sharedSkills } from "@/data/abilities/shared";
+
 export interface RaceAbilityBookEntry {
   name: string;
   description: string;
@@ -22,15 +24,7 @@ export const RACE_ABILITY_BOOK = {
   Ludzie: {
     raceName: "Ludzie",
     baseAbilities: [
-      {
-        name: "Determinacja",
-        description:
-          "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu.",
-        isPassive: true,
-        puCost: null,
-        krag: null,
-        school: null
-      },
+      sharedSkills.determinacja,
       {
         name: "Wzajemna nienawiść",
         description:
@@ -38,8 +32,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -52,9 +46,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: false,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "KRÓLESTWO KUL’TIRAS",
@@ -66,9 +60,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "UPADŁE KRÓLESTWA",
@@ -80,7 +74,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Zemsta",
@@ -89,11 +83,11 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Krasnoludy: {
     raceName: "Krasnoludy",
@@ -105,7 +99,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Mocarna Głowa",
@@ -114,8 +108,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -128,9 +122,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "KLAN CZARNORYTNYCH",
@@ -142,9 +136,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "KLAN MIEDZIOBRODYCH",
@@ -156,11 +150,11 @@ export const RACE_ABILITY_BOOK = {
             isPassive: false,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Gnomy: {
     raceName: "Gnomy",
@@ -172,7 +166,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Inżynieria Gnomów",
@@ -181,8 +175,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -195,7 +189,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Spełniony Geniusz",
@@ -204,9 +198,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "GNOMY MECHAGONU",
@@ -218,47 +212,38 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   "Królestwo Gilneas": {
     raceName: "Królestwo Gilneas",
-    baseAbilities: [],
+    baseAbilities: [
+      {
+        name: "Widmo Wilka",
+        description:
+          "na początku tury, Bohater ma 25 szansy na oczyszczenie 1 negatywnego (wybranego) efektu magicznego, którym jest objęty.",
+        isPassive: true,
+        puCost: null,
+        krag: null,
+        school: null,
+      },
+      {
+        name: "Niestygnący gniew",
+        description:
+          "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko Nieumarłym.",
+        isPassive: true,
+        puCost: null,
+        krag: null,
+        school: null,
+      },
+    ],
     origins: [
       {
         originName: "LUDZIE Z GILNEAS",
-        abilities: [
-          {
-            name: "Determinacja",
-            description:
-              "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          },
-          {
-            name: "Widmo Wilka",
-            description:
-              "na początku tury, Bohater ma 25 szansy na oczyszczenie 1 negatywnego (wybranego) efektu magicznego, którym jest objęty.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          },
-          {
-            name: "Niestygnący gniew",
-            description:
-              "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko Nieumarłym.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          }
-        ]
+        abilities: [sharedSkills.determinacja],
       },
       {
         originName: "WORGENI",
@@ -270,7 +255,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Klątwa Wilka",
@@ -279,11 +264,11 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Draenei: {
     raceName: "Draenei",
@@ -295,8 +280,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -309,9 +294,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: false,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "ZŁAMANI",
@@ -323,9 +308,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: false,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "BONUSY DODATKOWE",
@@ -337,15 +322,34 @@ export const RACE_ABILITY_BOOK = {
             isPassive: false,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   "Nocne Elfy": {
     raceName: "Nocne Elfy",
-    baseAbilities: [],
+    baseAbilities: [
+      {
+        name: "Dzieci Gwiazd",
+        description:
+          "co piąty poziom otrzymujesz dodatkowo 2 Ducha (SPT)[poziomy: 5, 10, 15, 20, 25].",
+        isPassive: true,
+        puCost: null,
+        krag: null,
+        school: null,
+      },
+      {
+        name: "Pamięć Wojny Starożytnych",
+        description:
+          "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko Demonom.",
+        isPassive: true,
+        puCost: null,
+        krag: null,
+        school: null,
+      },
+    ],
     origins: [
       {
         originName: "KALDOREI",
@@ -357,7 +361,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Nocne Istoty",
@@ -366,27 +370,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
-          {
-            name: "Dzieci Gwiazd",
-            description:
-              "co piąty poziom otrzymujesz dodatkowo 2 Ducha (SPT)[poziomy: 5, 10, 15, 20, 25].",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          },
-          {
-            name: "Pamięć Wojny Starożytnych",
-            description:
-              "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko Demonom.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          }
-        ]
+        ],
       },
       {
         originName: "WYSOKO URODZENI",
@@ -398,24 +384,27 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
-          {
-            name: "Magia w Żyłach",
-            description:
-              "rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz [z roli], zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+          sharedSkills.magiaWZylach,
+        ],
+      },
+    ],
   },
   "Wysokie Elfy": {
     raceName: "Wysokie Elfy",
-    baseAbilities: [],
+    baseAbilities: [
+      {
+        name: "Magiczne Zmysły",
+        description:
+          "co piąty poziom otrzymujesz dodatkowo 2 Percepcji (PER)[poziomy: 5, 10, 15, 20, 25].",
+        isPassive: true,
+        puCost: null,
+        krag: null,
+        school: null,
+      },
+      sharedSkills.magiaWZylach,
+    ],
     origins: [
       {
         originName: "Origin 1",
@@ -427,27 +416,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
-          {
-            name: "Magiczne Zmysły",
-            description:
-              "co piąty poziom otrzymujesz dodatkowo 2 Percepcji (PER)[poziomy: 5, 10, 15, 20, 25].",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          },
-          {
-            name: "Magia w Żyłach",
-            description:
-              "rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz [z roli], zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          }
-        ]
+        ],
       },
       {
         originName: "Origin 2",
@@ -459,9 +430,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "BONUSY DODATKOWE",
@@ -473,11 +444,11 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Orkowie: {
     raceName: "Orkowie",
@@ -493,7 +464,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Szał bitewny",
@@ -502,9 +473,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "ORKOWIE HORDY",
@@ -516,9 +487,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "BONUSY DODATKOWE",
@@ -530,11 +501,11 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Taureni: {
     raceName: "Taureni",
@@ -546,8 +517,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -560,7 +531,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Duch Echo’re",
@@ -569,9 +540,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "KLAN KRWAWEGO KOPYTA",
@@ -583,9 +554,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "BONUSY DODATKOWE",
@@ -597,11 +568,11 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Ogry: {
     raceName: "Ogry",
@@ -613,8 +584,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -627,9 +598,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "MOK’NATHAL",
@@ -641,9 +612,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "OGRY WOJOWNICY",
@@ -655,7 +626,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Potężne Grzmotnięcie",
@@ -664,25 +635,15 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   "Plemiona Trolli": {
     raceName: "Plemiona Trolli",
-    baseAbilities: [
-      {
-        name: "Trollowa regeneracja",
-        description:
-          "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punkty Życia (1d2-1 jeśli troll jest nieprzytomny).",
-        isPassive: true,
-        puCost: null,
-        krag: null,
-        school: null
-      }
-    ],
+    baseAbilities: [sharedSkills.trollowaRegeneracja],
     origins: [
       {
         originName: "TROLLE DRAKKARI",
@@ -694,9 +655,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "TROLLE AMANI",
@@ -708,9 +669,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: false,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "TROLLE GURUBASHI",
@@ -722,9 +683,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "TROLLE FARRAKI",
@@ -736,29 +697,21 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Gobliny: {
     raceName: "Gobliny",
     baseAbilities: [],
-    origins: []
+    origins: [],
   },
   "Plemię Mrocznej Włóczni": {
     raceName: "Plemię Mrocznej Włóczni",
     baseAbilities: [
-      {
-        name: "Trollowa regeneracja",
-        description:
-          "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punkty Życia (1d2-1 jeśli troll jest nieprzytomny).",
-        isPassive: true,
-        puCost: null,
-        krag: null,
-        school: null
-      },
+      sharedSkills.trollowaRegeneracja,
       {
         name: "Patroni Łowców Cieni",
         description:
@@ -766,7 +719,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Czas to pieniądz",
@@ -775,7 +728,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Niewyparzona Gęba",
@@ -784,7 +737,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Inżynieria Goblinów",
@@ -793,23 +746,15 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   Nieumarli: {
     raceName: "Nieumarli",
     baseAbilities: [
-      {
-        name: "Wola Nieumarłego",
-        description:
-          "kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.",
-        isPassive: true,
-        puCost: null,
-        krag: null,
-        school: null
-      },
+      sharedSkills.wolaNieumarlego,
       {
         name: "Przegniły Umysł",
         description:
@@ -817,8 +762,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -831,23 +776,13 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "SAN’LAYN",
-        abilities: [
-          {
-            name: "Determinacja",
-            description:
-              "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          }
-        ]
+        abilities: [sharedSkills.determinacja],
       },
       {
         originName: "BONUSY DODATKOWE",
@@ -859,16 +794,16 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Pandareni: {
     raceName: "Pandareni",
     baseAbilities: [],
-    origins: []
+    origins: [],
   },
   Tuskarrowie: {
     raceName: "Tuskarrowie",
@@ -880,7 +815,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Łowy w Śnieżycy",
@@ -889,7 +824,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Znamienici Wielorybnicy",
@@ -898,7 +833,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Dusza podróżnika",
@@ -907,7 +842,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Wielki apetyt",
@@ -916,10 +851,10 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   Tortollanie: {
     raceName: "Tortollanie",
@@ -931,7 +866,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Mistrzowie zwojów",
@@ -940,7 +875,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Żółw dotarł do wody!",
@@ -949,10 +884,10 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   Sethrakowie: {
     raceName: "Sethrakowie",
@@ -964,7 +899,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Toksyna",
@@ -973,10 +908,10 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   "Trolle Zandalari": {
     raceName: "Trolle Zandalari",
@@ -988,7 +923,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Kraina Bogów",
@@ -997,10 +932,10 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   Arakkoa: {
     raceName: "Arakkoa",
@@ -1012,7 +947,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Poliglota",
@@ -1021,8 +956,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -1035,9 +970,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "PRZEKLĘTY ARAKKOA",
@@ -1049,11 +984,11 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Aqir: {
     raceName: "Aqir",
@@ -1065,7 +1000,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Dzieci Pustki",
@@ -1073,8 +1008,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -1087,9 +1022,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "BONUSY DODATKOWE",
@@ -1101,16 +1036,16 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Mogu: {
     raceName: "Mogu",
     baseAbilities: [],
-    origins: []
+    origins: [],
   },
   "Tol'vir": {
     raceName: "Tol'vir",
@@ -1122,7 +1057,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Potęga Króla Grzmotu",
@@ -1131,7 +1066,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Istota czteronożna",
@@ -1140,7 +1075,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Kraina Stwórców",
@@ -1149,7 +1084,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Tytaniczni strażnicy",
@@ -1158,7 +1093,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Na cztery łapy",
@@ -1167,7 +1102,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Dary Wielkiego Ra",
@@ -1176,10 +1111,10 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   Murloki: {
     raceName: "Murloki",
@@ -1191,7 +1126,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Jak ryba w wodzie",
@@ -1200,7 +1135,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Długim marszem Życie jest",
@@ -1209,10 +1144,10 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   Nagi: {
     raceName: "Nagi",
@@ -1221,24 +1156,8 @@ export const RACE_ABILITY_BOOK = {
       {
         originName: "Origin 1",
         abilities: [
-          {
-            name: "Wężowe ciało",
-            description:
-              "istota nie posiada nóg. Zyskuje efekty z suplementu istoty pełzającej.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          },
-          {
-            name: "Magia w Żyłach",
-            description:
-              "rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz [z roli], zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          },
+          sharedSkills.wezoweCialo,
+          sharedSkills.magiaWZylach,
           {
             name: "Blask Azshary",
             description:
@@ -1246,7 +1165,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Czarodzieła",
@@ -1255,7 +1174,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Postrach Wód",
@@ -1264,22 +1183,14 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "SYRENA",
         abilities: [
-          {
-            name: "Wężowe ciało",
-            description:
-              "istota nie posiada nóg. Zyskuje efekty z suplementu istoty pełzającej.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          },
+          sharedSkills.wezoweCialo,
           {
             name: "Siła Nazjatar",
             description:
@@ -1287,11 +1198,11 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Jinyu: {
     raceName: "Jinyu",
@@ -1307,7 +1218,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Strumień Świadomości",
@@ -1316,7 +1227,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Harmonia Wód",
@@ -1325,7 +1236,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Jak ryba w wodzie",
@@ -1334,9 +1245,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "JINYU Z PEARLFIN",
@@ -1348,7 +1259,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Walczący o przetrwanie",
@@ -1357,7 +1268,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Nemezis z głębin",
@@ -1366,16 +1277,16 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Hozeni: {
     raceName: "Hozeni",
     baseAbilities: [],
-    origins: []
+    origins: [],
   },
   Furbolgi: {
     raceName: "Furbolgi",
@@ -1387,7 +1298,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Małpia Ucieczka",
@@ -1396,7 +1307,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Gibka Małpa",
@@ -1405,7 +1316,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Dar Ursola",
@@ -1414,7 +1325,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Dar Ursoca",
@@ -1423,10 +1334,10 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   "Smoczy Służebnicy": {
     raceName: "Smoczy Służebnicy",
@@ -1438,7 +1349,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Dziedzictwo Porządku",
@@ -1447,8 +1358,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -1461,9 +1372,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "DRACTHYR",
@@ -1475,9 +1386,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "SMOCZE POMIOTY",
@@ -1489,7 +1400,7 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
+            school: null,
           },
           {
             name: "Istota czteronożna",
@@ -1498,11 +1409,11 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Vrykule: {
     raceName: "Vrykule",
@@ -1514,8 +1425,8 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
     origins: [
       {
@@ -1528,9 +1439,9 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "NADMORSKIE KLANY",
@@ -1542,38 +1453,30 @@ export const RACE_ABILITY_BOOK = {
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
+            school: null,
+          },
+        ],
       },
       {
         originName: "BONUSY DODATKOWE",
         abilities: [
-          {
-            name: "Wola Nieumarłego",
-            description:
-              "kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.",
-            isPassive: true,
-            puCost: null,
-            krag: null,
-            school: null
-          },
+          sharedSkills.wolaNieumarlego,
           {
             name: "Przegniły Umysł",
             description: "podnosi wartość Progu Obłędu o 25.",
             isPassive: true,
             puCost: null,
             krag: null,
-            school: null
-          }
-        ]
-      }
-    ]
+            school: null,
+          },
+        ],
+      },
+    ],
   },
   Centaury: {
     raceName: "Centaury",
     baseAbilities: [],
-    origins: []
+    origins: [],
   },
   Kolcobestie: {
     raceName: "Kolcobestie",
@@ -1585,7 +1488,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Istota czteronożna",
@@ -1594,7 +1497,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Końska Prędkość",
@@ -1602,7 +1505,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Walka zaczepna",
@@ -1611,7 +1514,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Stepowy Łupieżca",
@@ -1620,7 +1523,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Przetrwanie na Pustkowiach",
@@ -1629,7 +1532,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Dar Agamaggana",
@@ -1638,7 +1541,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Kolce",
@@ -1647,15 +1550,15 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   Gnolle: {
     raceName: "Gnolle",
     baseAbilities: [],
-    origins: []
+    origins: [],
   },
   Koboldy: {
     raceName: "Koboldy",
@@ -1667,7 +1570,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Taktyka stadna",
@@ -1676,7 +1579,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Łupieżca",
@@ -1685,7 +1588,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Świecunia",
@@ -1694,7 +1597,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Lęk przed Ciemnością",
@@ -1703,10 +1606,10 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   Eteryczni: {
     raceName: "Eteryczni",
@@ -1718,7 +1621,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Technomancja",
@@ -1727,7 +1630,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Międzygwiezdni Handlarze",
@@ -1736,10 +1639,10 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
+    origins: [],
   },
   Vulpera: {
     raceName: "Vulpera",
@@ -1750,7 +1653,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Wszystko się upchnie",
@@ -1759,7 +1662,7 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
+        school: null,
       },
       {
         name: "Mistrzowie Przetrwania",
@@ -1768,11 +1671,11 @@ export const RACE_ABILITY_BOOK = {
         isPassive: true,
         puCost: null,
         krag: null,
-        school: null
-      }
+        school: null,
+      },
     ],
-    origins: []
-  }
+    origins: [],
+  },
 } as const;
 
 const normalizeLabel = (value: string): string =>
@@ -1796,13 +1699,13 @@ export const getRaceOrigins = (raceName: string): string[] => {
       (origin) =>
         origin.abilities.length > 0 &&
         origin.originName !== "BONUSY DODATKOWE" &&
-        !origin.originName.startsWith("Origin ")
+        !origin.originName.startsWith("Origin "),
     )
     .map((origin) => origin.originName);
 };
 
 export const getRaceAbilityBook = (
-  raceName: string
+  raceName: string,
 ): RaceAbilityBook | null => {
   return getRaceBookEntry(raceName);
 };

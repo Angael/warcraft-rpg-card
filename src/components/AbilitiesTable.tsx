@@ -31,7 +31,6 @@ import { memo, useCallback, useMemo, useState } from "react";
 
 type AbilityFilter = "all" | "active" | "passive";
 type AbilitySort = "type" | "alphabetical" | "pu";
-type BookSourceFilter = "all" | "race" | "class";
 type BookCircleFilter = "all" | "1" | "2" | "3";
 type CreateFlowStep = "book" | "form";
 
@@ -221,11 +220,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const [query, setQuery] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [bookQuery, setBookQuery] = useState("");
-  const [bookSourceFilter, setBookSourceFilter] =
-    useState<BookSourceFilter>("all");
   const [bookCircleFilter, setBookCircleFilter] =
     useState<BookCircleFilter>("all");
-  const [bookSchoolFilter, setBookSchoolFilter] = useState("all");
+  const [hideAddedBookAbilities, setHideAddedBookAbilities] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [createFlowStep, setCreateFlowStep] = useState<CreateFlowStep>("book");
   const [hoveredBookKey, setHoveredBookKey] = useState<string | null>(null);
@@ -283,9 +280,8 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     setCreateFlowStep("book");
     setDraft(createEmptyAbility());
     setBookQuery("");
-    setBookSourceFilter("all");
     setBookCircleFilter("all");
-    setBookSchoolFilter("all");
+    setHideAddedBookAbilities(false);
     setModalOpen(true);
   };
 
@@ -308,6 +304,11 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const normalizedBookQuery = bookQuery.trim().toLowerCase();
 
   const allBookCandidates = useMemo<AbilityBookCandidate[]>(() => {
+    const raceOriginCandidates = selectedOrigin
+      ? selectedOrigin.abilities
+      : (raceBook?.origins.flatMap((originEntry) => originEntry.abilities) ??
+        []);
+
     const raceCandidates: AbilityBookCandidate[] = raceBook
       ? [
           ...raceBook.baseAbilities.map((entry) => ({
@@ -315,13 +316,13 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
             sourceLabel: "Rasa",
             ...entry,
           })),
-          ...(selectedOrigin
-            ? selectedOrigin.abilities.map((entry) => ({
-                sourceType: "race" as const,
-                sourceLabel: `Pochodzenie: ${selectedOrigin.originName}`,
-                ...entry,
-              }))
-            : []),
+          ...raceOriginCandidates.map((entry) => ({
+            sourceType: "race" as const,
+            sourceLabel: selectedOrigin
+              ? `Pochodzenie: ${selectedOrigin.originName}`
+              : "Pochodzenie",
+            ...entry,
+          })),
         ]
       : [];
 
@@ -334,59 +335,36 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     return [...raceCandidates, ...classCandidates];
   }, [raceBook, selectedOrigin, classBook, characterClass]);
 
-  const schoolOptions = useMemo(() => {
-    const sourceAndCircleFiltered = allBookCandidates.filter((candidate) => {
-      const sourceOk =
-        bookSourceFilter === "all" || candidate.sourceType === bookSourceFilter;
-      const circleOk =
-        bookCircleFilter === "all" ||
-        candidate.krag === Number(bookCircleFilter);
-      return sourceOk && circleOk && Boolean(candidate.school);
-    });
-    const uniqueSchools = Array.from(
-      new Set(sourceAndCircleFiltered.map((candidate) => candidate.school)),
-    ).filter((value): value is string => Boolean(value));
-
-    return [
-      { value: "all", label: "Wszystkie szkoły" },
-      ...uniqueSchools.map((school) => ({
-        value: school,
-        label: school,
-      })),
-    ];
-  }, [allBookCandidates, bookCircleFilter, bookSourceFilter]);
+  const addedAbilityNameSet = useMemo(() => {
+    return new Set(
+      abilities.map((ability) => normalizeAbilityName(ability.name)),
+    );
+  }, [abilities]);
 
   const filteredBookCandidates = useMemo(() => {
     return allBookCandidates.filter((candidate) => {
-      const sourceOk =
-        bookSourceFilter === "all" || candidate.sourceType === bookSourceFilter;
       const circleOk =
         bookCircleFilter === "all" ||
         candidate.krag === Number(bookCircleFilter);
-      const schoolOk =
-        bookSchoolFilter === "all" || candidate.school === bookSchoolFilter;
       const queryOk =
         !normalizedBookQuery ||
         candidate.name.toLowerCase().includes(normalizedBookQuery) ||
         candidate.description.toLowerCase().includes(normalizedBookQuery) ||
         (candidate.school?.toLowerCase().includes(normalizedBookQuery) ??
           false);
+      const hideAddedOk =
+        !hideAddedBookAbilities ||
+        !addedAbilityNameSet.has(normalizeAbilityName(candidate.name));
 
-      return sourceOk && circleOk && schoolOk && queryOk;
+      return circleOk && queryOk && hideAddedOk;
     });
   }, [
     allBookCandidates,
-    bookSourceFilter,
     bookCircleFilter,
-    bookSchoolFilter,
     normalizedBookQuery,
+    hideAddedBookAbilities,
+    addedAbilityNameSet,
   ]);
-
-  const addedAbilityNameSet = useMemo(() => {
-    return new Set(
-      abilities.map((ability) => normalizeAbilityName(ability.name)),
-    );
-  }, [abilities]);
 
   const groupedBookCandidates = useMemo(() => {
     const schoolMap = new Map<string, Map<string, AbilityBookCandidate[]>>();
@@ -405,21 +383,19 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       circleMap.get(circleKey)?.push(candidate);
     }
 
-    return Array.from(schoolMap.entries())
-      .map(([school, circleMap]) => ({
-        school,
-        circles: Array.from(circleMap.entries())
-          .map(([circle, candidates]) => ({
-            circle,
-            candidates,
-          }))
-          .sort((a, b) => {
-            if (a.circle === "Bez kręgu") return 1;
-            if (b.circle === "Bez kręgu") return -1;
-            return a.circle.localeCompare(b.circle, "pl");
-          }),
-      }))
-      .sort((a, b) => a.school.localeCompare(b.school, "pl"));
+    return Array.from(schoolMap.entries()).map(([school, circleMap]) => ({
+      school,
+      circles: Array.from(circleMap.entries())
+        .map(([circle, candidates]) => ({
+          circle,
+          candidates,
+        }))
+        .sort((a, b) => {
+          if (a.circle === "Bez kręgu") return 1;
+          if (b.circle === "Bez kręgu") return -1;
+          return a.circle.localeCompare(b.circle, "pl");
+        }),
+    }));
   }, [filteredBookCandidates]) as AbilitySchoolGroup[];
 
   const applyAbilityFromBook = useCallback((entry: AbilityBookCandidate) => {
@@ -454,6 +430,26 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       updateAbility(editingIndex, draft);
     }
     setModalOpen(false);
+  };
+
+  const initializeRaceAbilities = () => {
+    const raceCandidates = allBookCandidates.filter(
+      (candidate) => candidate.sourceType === "race",
+    );
+    for (const candidate of raceCandidates) {
+      const normalizedName = normalizeAbilityName(candidate.name);
+      if (addedAbilityNameSet.has(normalizedName)) {
+        continue;
+      }
+      addAbility({
+        name: candidate.name,
+        description: candidate.description,
+        isPassive: candidate.isPassive,
+        puCost: Math.max(0, candidate.puCost ?? 0),
+        hasHelperNote: false,
+        helperNote: "",
+      });
+    }
   };
 
   return (
@@ -575,7 +571,19 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         ))}
       </Grid>
 
-      {filtered.length === 0 ? (
+      {abilities.length === 0 ? (
+        <Paper withBorder p="lg">
+          <Stack align="center" gap="sm">
+            <Text size="sm" c="dimmed" ta="center">
+              Brak zdolności. Możesz je dodać ręcznie albo zainicjalizować
+              zdolności rasowe i pochodzenia.
+            </Text>
+            <Button onClick={initializeRaceAbilities}>
+              Zainicjalizuj zdolności rasowe
+            </Button>
+          </Stack>
+        </Paper>
+      ) : filtered.length === 0 ? (
         <Text size="sm" c="dimmed" ta="center" py="md">
           Brak zdolności pasujących do filtrów.
         </Text>
@@ -608,25 +616,10 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                 />
                 <Group grow>
                   <Select
-                    label="Źródło"
-                    value={bookSourceFilter}
-                    onChange={(value) => {
-                      const next = (value as BookSourceFilter) || "all";
-                      setBookSourceFilter(next);
-                      setBookSchoolFilter("all");
-                    }}
-                    data={[
-                      { value: "all", label: "Rasa / Klasa" },
-                      { value: "race", label: "Rasa" },
-                      { value: "class", label: "Klasa" },
-                    ]}
-                  />
-                  <Select
                     label="Krąg"
                     value={bookCircleFilter}
                     onChange={(value) => {
                       setBookCircleFilter((value as BookCircleFilter) || "all");
-                      setBookSchoolFilter("all");
                     }}
                     data={[
                       { value: "all", label: "Krąg 1 / 2 / 3" },
@@ -635,17 +628,18 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                       { value: "3", label: "Krąg 3" },
                     ]}
                   />
-                  <Select
-                    label="Szkoła"
-                    value={bookSchoolFilter}
-                    onChange={(value) => setBookSchoolFilter(value || "all")}
-                    data={schoolOptions}
-                  />
                 </Group>
+                <Switch
+                  label="Ukryj dodane"
+                  checked={hideAddedBookAbilities}
+                  onChange={(event) =>
+                    setHideAddedBookAbilities(event.currentTarget.checked)
+                  }
+                />
                 {raceBook && raceOrigins.length > 0 && !selectedOrigin ? (
                   <Text size="xs" c="dimmed">
-                    Wybierz pochodzenie w `/info`, aby widzieć zdolności
-                    pochodzenia.
+                    Brak wybranego pochodzenia w `/info`, więc lista zawiera
+                    zdolności wszystkich pochodzeń tej rasy.
                   </Text>
                 ) : null}
                 <ScrollArea h={520} type="always" offsetScrollbars>

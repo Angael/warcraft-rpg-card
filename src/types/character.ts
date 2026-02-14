@@ -123,7 +123,7 @@ export const characterSchema = (data: unknown): Character => {
 // Helper to create a default character
 export const createDefaultCharacter = (): Character => ({
   name: "Nowy Bohater",
-  race: "Człowiek",
+  race: "Ludzie",
   origin: "",
   class: "Wojownik",
   path: "",
