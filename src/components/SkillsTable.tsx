@@ -16,17 +16,93 @@ import { Stack, Text, Title } from "@mantine/core";
 import { memo, useEffect } from "react";
 
 const SKILL_COLUMNS: LegendGridColumn[] = [
-  { key: "characteristic", label: "Cecha" },
-  { key: "rank", label: "Ranga" },
-  { key: "bonus", label: "Bonus" },
-  { key: "chance", label: "Szansa" },
-  { key: "effect", label: "Efekt" },
+  {
+    key: "characteristic",
+    label: "Cecha",
+    style: {
+      widthToken: "calc(var(--mantine-spacing-xl) * 6)",
+      cellColorToken: "var(--mantine-color-gray-7)",
+      cellFontWeightToken: "600",
+      readOnlyColorToken: "var(--mantine-color-gray-7)",
+      readOnlyBackgroundToken: "var(--mantine-color-gray-0)",
+    },
+  },
+  {
+    key: "rank",
+    label: "Ranga",
+    style: {
+      widthToken: "calc(var(--mantine-spacing-xl) * 2.5)",
+      cellFontWeightToken: "700",
+    },
+  },
+  {
+    key: "bonus",
+    label: "Bonus",
+    style: {
+      widthToken: "calc(var(--mantine-spacing-xl) * 2.5)",
+      headerBackgroundToken: "var(--mantine-color-cyan-1)",
+      headerColorToken: "var(--mantine-color-cyan-9)",
+      readOnlyColorToken: "var(--mantine-color-cyan-8)",
+      readOnlyBackgroundToken: "var(--mantine-color-cyan-0)",
+      readOnlyFontWeightToken: "800",
+    },
+  },
+  {
+    key: "chance",
+    label: "Szansa",
+    style: {
+      widthToken: "calc(var(--mantine-spacing-xl) * 3.25)",
+      headerBackgroundToken: "var(--mantine-color-blue-1)",
+      headerColorToken: "var(--mantine-color-blue-9)",
+      readOnlyColorToken: "var(--mantine-color-blue-9)",
+      readOnlyBackgroundToken: "var(--mantine-color-blue-0)",
+      readOnlyFontWeightToken: "800",
+    },
+  },
+  {
+    key: "effect",
+    label: "Efekt",
+    style: {
+      cellColorToken: "var(--mantine-color-gray-8)",
+      cellFontSizeToken: "var(--mantine-font-size-sm)",
+      cellFontWeightToken: "500",
+    },
+  },
 ];
 
 const ADVANCED_COLUMNS: LegendGridColumn[] = [
-  { key: "rank", label: "Ranga" },
-  { key: "bonus", label: "Bonus" },
-  { key: "cost", label: "Koszt" },
+  {
+    key: "rank",
+    label: "Ranga",
+    style: {
+      widthToken: "calc(var(--mantine-spacing-xl) * 2.5)",
+      cellFontWeightToken: "700",
+    },
+  },
+  {
+    key: "bonus",
+    label: "Bonus",
+    style: {
+      widthToken: "calc(var(--mantine-spacing-xl) * 2.5)",
+      headerBackgroundToken: "var(--mantine-color-cyan-1)",
+      headerColorToken: "var(--mantine-color-cyan-9)",
+      readOnlyColorToken: "var(--mantine-color-cyan-8)",
+      readOnlyBackgroundToken: "var(--mantine-color-cyan-0)",
+      readOnlyFontWeightToken: "800",
+    },
+  },
+  {
+    key: "cost",
+    label: "Koszt",
+    style: {
+      widthToken: "calc(var(--mantine-spacing-xl) * 3.25)",
+      headerBackgroundToken: "var(--mantine-color-orange-1)",
+      headerColorToken: "var(--mantine-color-orange-9)",
+      readOnlyColorToken: "var(--mantine-color-orange-9)",
+      readOnlyBackgroundToken: "var(--mantine-color-orange-0)",
+      readOnlyFontWeightToken: "800",
+    },
+  },
 ];
 
 const getCharacteristicLabel = (
@@ -242,8 +318,10 @@ export const SkillsTable = memo(function SkillsTable() {
           cornerLabel="Nazwa"
           columns={SKILL_COLUMNS}
           rows={toRows(BATTLE_SKILLS)}
-          compact
-          highlightLastColumn={false}
+          rowHeightToken="calc(var(--mantine-spacing-xl) * 1.5)"
+          headerFontSizeToken="var(--mantine-font-size-xs)"
+          minTableWidthToken="780px"
+          legendColumnWidthToken="240px"
         />
       </Stack>
 
@@ -253,8 +331,10 @@ export const SkillsTable = memo(function SkillsTable() {
           cornerLabel="Nazwa"
           columns={SKILL_COLUMNS}
           rows={toRows(BASIC_SKILLS)}
-          compact
-          highlightLastColumn={false}
+          rowHeightToken="calc(var(--mantine-spacing-xl) * 1.5)"
+          headerFontSizeToken="var(--mantine-font-size-xs)"
+          minTableWidthToken="780px"
+          legendColumnWidthToken="240px"
         />
       </Stack>
 
@@ -267,8 +347,10 @@ export const SkillsTable = memo(function SkillsTable() {
           cornerLabel="Nazwa"
           columns={ADVANCED_COLUMNS}
           rows={toAdvancedRows(ADVANCED_SKILLS)}
-          compact
-          highlightLastColumn={false}
+          rowHeightToken="calc(var(--mantine-spacing-xl) * 1.5)"
+          headerFontSizeToken="var(--mantine-font-size-xs)"
+          minTableWidthToken="680px"
+          legendColumnWidthToken="240px"
         />
       </Stack>
     </Stack>

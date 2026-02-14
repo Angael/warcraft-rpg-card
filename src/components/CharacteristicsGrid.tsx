@@ -8,11 +8,30 @@ import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
 
 const COLUMNS: LegendGridColumn[] = [
   { key: "base", label: "Baza" },
-  { key: "bonus", label: "Bonus" },
+  {
+    key: "bonus",
+    label: "Bonus",
+    style: {
+      headerBackgroundToken: "var(--mantine-color-cyan-1)",
+      headerColorToken: "var(--mantine-color-cyan-9)",
+      cellColorToken: "var(--mantine-color-cyan-8)",
+      cellFontWeightToken: "700",
+    },
+  },
   { key: "development", label: "Rozwój" },
   { key: "equipment", label: "EQ" },
   { key: "temporary", label: "Tymcz." },
-  { key: "total", label: "Łączna" },
+  {
+    key: "total",
+    label: "Łączna",
+    style: {
+      headerBackgroundToken: "var(--mantine-color-blue-1)",
+      headerColorToken: "var(--mantine-color-blue-9)",
+      readOnlyBackgroundToken: "var(--mantine-color-blue-0)",
+      readOnlyColorToken: "var(--mantine-color-blue-9)",
+      readOnlyFontWeightToken: "800",
+    },
+  },
 ];
 
 export function CharacteristicsGrid() {
