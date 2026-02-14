@@ -233,8 +233,11 @@ export function CombatTab() {
   return (
     <Stack gap="lg">
       <Card
+        component="button"
+        type="button"
         withBorder
         padding="md"
+        onClick={() => setFightMode((current) => !current)}
         onMouseEnter={() => setModeCardHovered(true)}
         onMouseLeave={() => setModeCardHovered(false)}
         style={{
@@ -259,27 +262,25 @@ export function CombatTab() {
             : "linear-gradient(120deg, var(--mantine-color-blue-0), var(--mantine-color-gray-0) 55%, var(--mantine-color-cyan-0))",
           backgroundSize: "140% 140%",
           backgroundPosition: modeCardHovered ? "82% 50%" : "0% 50%",
+          cursor: "pointer",
+          textAlign: "left",
         }}
       >
         <Group justify="space-between" align="center" wrap="nowrap">
-          <button
-            type="button"
-            onClick={() => setFightMode((current) => !current)}
-            style={{
-              flex: 1,
-              textAlign: "left",
-              border: "none",
-              background: "transparent",
-              padding: 0,
-              cursor: "pointer",
-            }}
-            aria-label="Przełącz tryb walki"
-          >
+          <div style={{ flex: 1 }}>
             <Group gap="md" wrap="nowrap">
               {fightMode ? (
-                <Swords size={34} color="var(--mantine-color-red-7)" />
+                <Swords
+                  size={38}
+                  color="var(--mantine-color-red-7)"
+                  style={{ flexShrink: 0 }}
+                />
               ) : (
-                <BarChart3 size={34} color="var(--mantine-color-blue-7)" />
+                <BarChart3
+                  size={38}
+                  color="var(--mantine-color-blue-7)"
+                  style={{ flexShrink: 0 }}
+                />
               )}
               <div>
                 <Title order={3}>
@@ -295,7 +296,7 @@ export function CombatTab() {
                 </Text>
               </div>
             </Group>
-          </button>
+          </div>
           <div
             onClick={(event) => event.stopPropagation()}
             onKeyDown={(event) => event.stopPropagation()}
@@ -304,7 +305,7 @@ export function CombatTab() {
               size="md"
               checked={fightMode}
               onChange={(event) => setFightMode(event.currentTarget.checked)}
-              label="Tryb walki"
+              aria-label="Przełącz tryb walki"
             />
           </div>
         </Group>
@@ -478,7 +479,7 @@ export function CombatTab() {
           </Title>
           <Stack gap="md">
             <Grid align="flex-end">
-              <Grid.Col span={4}>
+              <Grid.Col span={{ base: 12, sm: 6 }}>
                 <NumberInput
                   label="Poziom"
                   min={1}
@@ -489,7 +490,7 @@ export function CombatTab() {
                   }
                 />
               </Grid.Col>
-              <Grid.Col span={4}>
+              <Grid.Col span={{ base: 12, sm: 6 }}>
                 <NumberInput
                   label="Punkty doświadczenia"
                   min={0}
@@ -529,7 +530,7 @@ export function CombatTab() {
           </Title>
           <Stack gap="md">
             <Grid align="flex-end">
-              <Grid.Col span={3}>
+              <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
                 <NumberInput
                   label="Surowe PD z sesji"
                   min={0}
@@ -539,38 +540,38 @@ export function CombatTab() {
                   }
                 />
               </Grid.Col>
-              <Grid.Col span={3}>
+              <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
                 <div>
                   <Text size="sm" fw={500} className="mb-1">
                     Po mnożniku ({expCoefficient}%)
                   </Text>
                   <Badge
-                    size="xl"
+                    size="lg"
                     variant="light"
                     color="blue"
                     style={{
                       fontFamily: "JetBrains Mono, monospace",
-                      fontSize: "1rem",
-                      padding: "0.5rem 0.75rem",
+                      fontSize: "0.95rem",
+                      padding: "0.45rem 0.7rem",
                     }}
                   >
                     {sessionEffectiveXP} PD
                   </Badge>
                 </div>
               </Grid.Col>
-              <Grid.Col span={3}>
+              <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
                 {levelsGained > 0 && (
                   <div>
                     <Text size="sm" fw={500} className="mb-1">
                       Awans!
                     </Text>
                     <Badge
-                      size="xl"
+                      size="lg"
                       variant="filled"
                       color="green"
                       style={{
                         fontFamily: "JetBrains Mono, monospace",
-                        fontSize: "1rem",
+                        fontSize: "0.95rem",
                       }}
                     >
                       +{levelsGained}{" "}
@@ -583,7 +584,7 @@ export function CombatTab() {
                   </div>
                 )}
               </Grid.Col>
-              <Grid.Col span={3}>
+              <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
                 <Button
                   fullWidth
                   disabled={experience.sessionRawXP <= 0}

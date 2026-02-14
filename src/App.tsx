@@ -8,6 +8,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import {
   Button,
   Container,
+  Divider,
   FileButton,
   Group,
   Loader,
@@ -81,6 +82,11 @@ function App() {
     }
   }, [activeTab]);
 
+  const handleTabChange = (value: string | null) => {
+    setActiveTab((value as TabKey) || "info");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleExport = () => {
     const json = exportJSON();
     const blob = new Blob([json], { type: "application/json" });
@@ -124,36 +130,50 @@ function App() {
 
   return (
     <MantineProvider>
-      <div className="min-h-screen bg-gray-50 p-0 sm:p-6">
+      <div className="min-h-screen bg-gray-50 p-0 pt-3 sm:p-6">
         <Container size="xl">
-          <Group justify="flex-end" className="mb-4">
+          <Group
+            justify="space-between"
+            align="center"
+            className="mb-4 rounded-xl border border-gray-200 bg-white/90 p-2 shadow-sm backdrop-blur sm:p-3"
+          >
             <Button
               component="a"
               href="/Warcraft-RPG-9.2.0.pdf"
               download="Warcraft-RPG-9.2.0.pdf"
               variant="light"
+              className="w-full sm:w-auto"
             >
               Pobierz podręcznik RPG
             </Button>
-            <Button onClick={handleExport}>Eksportuj JSON</Button>
-            <FileButton
-              onChange={handleImport}
-              accept="application/json"
-              resetRef={resetFileRef}
-            >
-              {(props) => (
-                <Button variant="outline" {...props}>
-                  Importuj JSON
-                </Button>
-              )}
-            </FileButton>
-            <Button
-              color="red"
-              variant="outline"
-              onClick={() => setResetModalOpen(true)}
-            >
-              Resetuj postać
-            </Button>
+            <Group gap="xs" wrap="wrap" className="w-full sm:w-auto">
+              <Button onClick={handleExport} className="flex-1 sm:flex-none">
+                Eksportuj
+              </Button>
+              <FileButton
+                onChange={handleImport}
+                accept="application/json"
+                resetRef={resetFileRef}
+              >
+                {(props) => (
+                  <Button
+                    variant="outline"
+                    {...props}
+                    className="flex-1 sm:flex-none"
+                  >
+                    Importuj
+                  </Button>
+                )}
+              </FileButton>
+              <Button
+                color="red"
+                variant="outline"
+                onClick={() => setResetModalOpen(true)}
+                className="w-full sm:w-auto"
+              >
+                Resetuj postać
+              </Button>
+            </Group>
           </Group>
           {importError && (
             <Text c="red" size="sm" className="mb-4">
@@ -187,18 +207,19 @@ function App() {
             </Group>
           </div>
 
-          <Tabs
-            value={activeTab}
-            onChange={(value) => setActiveTab((value as TabKey) || "info")}
-          >
-            <Tabs.List grow>
-              <Tabs.Tab value="info">Informacje</Tabs.Tab>
-              <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
-              <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
-              <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
-              <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
-            </Tabs.List>
-          </Tabs>
+          <div className="sticky top-0 z-30 mb-3 rounded-xl border border-gray-200 bg-white/95 px-1 py-1 shadow-sm backdrop-blur">
+            <Tabs variant="pills" value={activeTab} onChange={handleTabChange}>
+              <Tabs.List grow>
+                <Tabs.Tab value="info">Informacje</Tabs.Tab>
+                <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
+                <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
+                <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
+                <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
+              </Tabs.List>
+            </Tabs>
+          </div>
+
+          <Divider />
 
           <Stack pt="md">
             {activeTab === "info" && <InfoTab />}

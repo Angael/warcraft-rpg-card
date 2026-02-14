@@ -19,7 +19,8 @@ import {
   TextInput,
   Textarea,
 } from "@mantine/core";
-import { Edit3, Plus, Trash2 } from "lucide-react";
+import { useMediaQuery } from "@mantine/hooks";
+import { Edit3, Trash2 } from "lucide-react";
 import { memo, useMemo, useState } from "react";
 
 type AbilityFilter = "all" | "active" | "passive";
@@ -35,6 +36,7 @@ const createEmptyAbility = (): Ability => ({
 });
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
+  const isMobile = useMediaQuery("(max-width: 48em)");
   const abilities = useCharacterStore(
     (state) => state.character.abilities.abilities,
   );
@@ -48,6 +50,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [draft, setDraft] = useState<Ability>(createEmptyAbility());
+  const effectiveSortBy: AbilitySort = isMobile ? "type" : sortBy;
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -63,12 +66,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         );
       })
       .sort((a, b) => {
-        if (sortBy === "alphabetical") {
+        if (effectiveSortBy === "alphabetical") {
           return a.ability.name.localeCompare(b.ability.name, "pl", {
             sensitivity: "base",
           });
         }
-        if (sortBy === "pu") {
+        if (effectiveSortBy === "pu") {
           if (a.ability.puCost !== b.ability.puCost) {
             return a.ability.puCost - b.ability.puCost;
           }
@@ -87,7 +90,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           sensitivity: "base",
         });
       });
-  }, [abilities, filter, query, sortBy]);
+  }, [abilities, effectiveSortBy, filter, query]);
 
   const totalPuUsed = useMemo(
     () =>
@@ -145,24 +148,28 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                 ) : null
               }
             />
-            <Select
-              w={220}
-              value={sortBy}
-              onChange={(value) => setSortBy((value as AbilitySort) || "type")}
-              data={[
-                { value: "type", label: "Sortuj: Typ" },
-                { value: "alphabetical", label: "Sortuj: Alfabetycznie" },
-                { value: "pu", label: "Sortuj: PU" },
-              ]}
-            />
+            {!isMobile ? (
+              <Select
+                w={220}
+                value={sortBy}
+                onChange={(value) =>
+                  setSortBy((value as AbilitySort) || "type")
+                }
+                data={[
+                  { value: "type", label: "Sortuj: Typ" },
+                  { value: "alphabetical", label: "Sortuj: Alfabetycznie" },
+                  { value: "pu", label: "Sortuj: PU" },
+                ]}
+              />
+            ) : null}
           </Group>
           <Group gap="sm">
-            <Badge variant="outline" size="lg">
-              Wykorzystane PU: {totalPuUsed}
-            </Badge>
-            <Button leftSection={<Plus size={14} />} onClick={openCreateModal}>
-              Dodaj zdolność
-            </Button>
+            {!isMobile ? (
+              <Badge variant="outline" size="lg">
+                Wykorzystane PU: {totalPuUsed}
+              </Badge>
+            ) : null}
+            <Button onClick={openCreateModal}>Dodaj</Button>
           </Group>
         </Group>
       </Card>
