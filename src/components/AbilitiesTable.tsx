@@ -5,6 +5,7 @@ import {
   Badge,
   Button,
   Card,
+  CloseButton,
   Grid,
   Group,
   Modal,
@@ -14,7 +15,7 @@ import {
   Switch,
   Text,
   TextInput,
-  Textarea,
+  Textarea
 } from "@mantine/core";
 import { Edit3, Plus, Trash2 } from "lucide-react";
 import { memo, useMemo, useState } from "react";
@@ -25,12 +26,12 @@ const createEmptyAbility = (): Ability => ({
   name: "",
   description: "",
   isPassive: false,
-  puCost: 1,
+  puCost: 1
 });
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
   const abilities = useCharacterStore(
-    (state) => state.character.abilities.abilities,
+    (state) => state.character.abilities.abilities
   );
   const addAbility = useCharacterStore((state) => state.addAbility);
   const updateAbility = useCharacterStore((state) => state.updateAbility);
@@ -89,7 +90,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           position: "sticky",
           top: 8,
           zIndex: 5,
-          background: "var(--mantine-color-body)",
+          background: "var(--mantine-color-body)"
         }}
       >
         <Group justify="space-between" wrap="wrap">
@@ -100,13 +101,21 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
               data={[
                 { label: "Wszystkie", value: "all" },
                 { label: "Aktywne", value: "active" },
-                { label: "Pasywne", value: "passive" },
+                { label: "Pasywne", value: "passive" }
               ]}
             />
             <TextInput
               placeholder="Szukaj w nazwie lub opisie..."
               value={query}
               onChange={(event) => setQuery(event.currentTarget.value)}
+              rightSection={
+                query ? (
+                  <CloseButton
+                    aria-label="Wyczyść wyszukiwanie"
+                    onClick={() => setQuery("")}
+                  />
+                ) : null
+              }
             />
           </Group>
           <Button leftSection={<Plus size={14} />} onClick={openCreateModal}>
@@ -129,9 +138,11 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     >
                       {ability.isPassive ? "Pasywna" : "Aktywna"}
                     </Badge>
-                    <Badge variant="light" color="gray">
-                      {ability.puCost} PU
-                    </Badge>
+                    {ability.puCost && (
+                      <Badge variant="outline" color="blue">
+                        {ability.puCost} PU
+                      </Badge>
+                    )}
                   </Group>
                 </Stack>
                 <Group gap={4}>
@@ -189,26 +200,24 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
               setDraft({ ...draft, description: event.currentTarget.value })
             }
           />
-          <Group grow>
-            <NumberInput
-              label="Koszt PU"
-              min={1}
-              value={draft.puCost}
-              onChange={(value) =>
-                setDraft({ ...draft, puCost: Math.max(1, Number(value) || 1) })
-              }
-            />
-            <Switch
-              label="Pasywna"
-              checked={draft.isPassive}
-              onChange={(event) =>
-                setDraft({
-                  ...draft,
-                  isPassive: event.currentTarget.checked,
-                })
-              }
-            />
-          </Group>
+          <NumberInput
+            label="Koszt PU"
+            min={0}
+            value={draft.puCost}
+            onChange={(value) =>
+              setDraft({ ...draft, puCost: Math.max(0, Number(value) || 0) })
+            }
+          />
+          <Switch
+            label="Pasywna"
+            checked={draft.isPassive}
+            onChange={(event) =>
+              setDraft({
+                ...draft,
+                isPassive: event.currentTarget.checked
+              })
+            }
+          />
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setModalOpen(false)}>
               Anuluj

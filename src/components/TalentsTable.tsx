@@ -10,7 +10,7 @@ import {
   Stack,
   Text,
   TextInput,
-  Textarea
+  Textarea,
 } from "@mantine/core";
 import { Pencil } from "lucide-react";
 import { memo, useEffect, useState } from "react";
@@ -24,7 +24,7 @@ const createTalentForTier = (tier: (typeof TALENT_LEVELS)[number]): Talent => ({
   acquired: true,
   puCost: 1,
   isPassive: false,
-  isFree: false
+  isFree: false,
 });
 
 export const TalentsTable = memo(function TalentsTable() {
