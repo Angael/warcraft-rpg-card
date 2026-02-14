@@ -5,7 +5,7 @@ import {
   calculateShotRange,
   calculateSkillChance,
   calculateSpeed,
-  calculateThrowRange
+  calculateThrowRange,
 } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
 import { Card, Grid, Stack, Table, Title } from "@mantine/core";
@@ -66,7 +66,7 @@ function StatTable({ title, rows }: StatTableProps) {
 export function StatsTab() {
   const character = useCharacterStore((state) => state.character);
   const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal
+    (state) => state.getCharacteristicTotal,
   );
 
   const ws = getCharacteristicTotal("WS");
@@ -81,14 +81,14 @@ export function StatsTab() {
     { label: "Szarża", value: character.combatStats.charge },
     { label: "Bieg", value: character.combatStats.run },
     { label: "Strzał", value: calculateShotRange(per) },
-    { label: "Rzut", value: calculateThrowRange(str) }
+    { label: "Rzut", value: calculateThrowRange(str) },
   ];
 
   const reactionsRows: ReadOnlyRow[] = [
     { label: "Parada", value: calculateSkillChance(ws, true, 0) },
     { label: "Unik", value: calculateSkillChance(agy, true, 0) },
     { label: "Koncentracja", value: calculateSkillChance(spt, false, 0) },
-    { label: "Wytrzymałość", value: calculateSkillChance(sta, false, 0) }
+    { label: "Wytrzymałość", value: calculateSkillChance(sta, false, 0) },
   ];
 
   const otherRows: ReadOnlyRow[] = [
@@ -97,7 +97,7 @@ export function StatsTab() {
     { label: "Ukrycie", value: calculateSkillChance(agy, false, 0) },
     { label: "Sztuki Walki", value: calculateSkillChance(ws, true, 0) },
     { label: "Trafienie krytyczne", value: calculateCriticalHitChance(per) },
-    { label: "Szybkość", value: calculateSpeed(agy) }
+    { label: "Szybkość", value: calculateSpeed(agy) },
   ];
 
   return (

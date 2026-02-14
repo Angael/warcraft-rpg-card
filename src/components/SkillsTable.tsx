@@ -1,7 +1,7 @@
 import {
-  LegendInputGrid,
   type LegendGridColumn,
   type LegendGridRow,
+  LegendInputGrid,
 } from "@/components/ui/LegendInputGrid";
 import { calculateSkillChance } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
@@ -28,43 +28,193 @@ const SKILL_COLUMNS: LegendGridColumn[] = [
 ];
 
 const BATTLE_SKILLS: SkillDefinition[] = [
-  { key: "spostrzegawczosc", name: "Spostrzegawczość", characteristics: ["PER"], category: "battle" },
-  { key: "wyczucie-aury", name: "Wyczucie Aury", characteristics: ["SPT"], category: "battle" },
-  { key: "parada", name: "Parada", characteristics: ["WS"], category: "battle" },
+  {
+    key: "spostrzegawczosc",
+    name: "Spostrzegawczość",
+    characteristics: ["PER"],
+    category: "battle",
+  },
+  {
+    key: "wyczucie-aury",
+    name: "Wyczucie Aury",
+    characteristics: ["SPT"],
+    category: "battle",
+  },
+  {
+    key: "parada",
+    name: "Parada",
+    characteristics: ["WS"],
+    category: "battle",
+  },
   { key: "unik", name: "Unik", characteristics: ["AGY"], category: "battle" },
-  { key: "wytrzymalosc", name: "Wytrzymałość", characteristics: ["STA"], category: "battle" },
-  { key: "koncentracja", name: "Koncentracja", characteristics: ["SPT"], category: "battle" },
-  { key: "ukrycie", name: "Ukrycie", characteristics: ["AGY"], category: "battle" },
-  { key: "sztuki-walki", name: "Sztuki Walki", characteristics: ["WS"], category: "battle" },
+  {
+    key: "wytrzymalosc",
+    name: "Wytrzymałość",
+    characteristics: ["STA"],
+    category: "battle",
+  },
+  {
+    key: "koncentracja",
+    name: "Koncentracja",
+    characteristics: ["SPT"],
+    category: "battle",
+  },
+  {
+    key: "ukrycie",
+    name: "Ukrycie",
+    characteristics: ["AGY"],
+    category: "battle",
+  },
+  {
+    key: "sztuki-walki",
+    name: "Sztuki Walki",
+    characteristics: ["WS"],
+    category: "battle",
+  },
 ];
 
 const BASIC_SKILLS: SkillDefinition[] = [
-  { key: "akrobatyka", name: "Akrobatyka", characteristics: ["AGY"], category: "basic" },
-  { key: "atletyka", name: "Atletyka", characteristics: ["STR"], category: "basic" },
-  { key: "blefowanie", name: "Blefowanie", characteristics: ["CHA"], category: "basic" },
-  { key: "jezdziectwo", name: "Jeździectwo", characteristics: ["AGY"], category: "basic" },
-  { key: "kuglarstwo", name: "Kuglarstwo", characteristics: ["AGY"], category: "basic" },
-  { key: "majsterkowanie", name: "Majsterkowanie", characteristics: ["AGY", "INT"], category: "basic" },
-  { key: "mistycyzm", name: "Mistycyzm", characteristics: ["INT"], category: "basic" },
-  { key: "odgrywanie", name: "Odgrywanie & Występy", characteristics: ["CHA"], category: "basic" },
-  { key: "otwieranie-zamkow", name: "Otwieranie zamków", characteristics: ["PER"], category: "basic" },
-  { key: "pierwsza-pomoc", name: "Pierwsza pomoc & Medycyna", characteristics: ["INT"], category: "basic" },
-  { key: "plywanie", name: "Pływanie", characteristics: ["STA"], category: "basic" },
-  { key: "rekodzielnictwo", name: "Rękodzielnictwo", characteristics: ["INT"], category: "basic" },
-  { key: "przekonywanie", name: "Przekonywanie & Dyplomacja", characteristics: ["INT", "CHA"], category: "basic" },
-  { key: "przeszukiwanie", name: "Przeszukiwanie", characteristics: ["PER"], category: "basic" },
-  { key: "sztuka-przetrwania", name: "Sztuka Przetrwania", characteristics: ["STA"], category: "basic" },
-  { key: "targowanie", name: "Targowanie", characteristics: ["CHA"], category: "basic" },
-  { key: "wiedza-o-swiecie", name: "Wiedza o Świecie", characteristics: ["INT"], category: "basic" },
-  { key: "zastraszanie", name: "Zastraszanie & Przesłuchiwanie", characteristics: ["CHA", "STR"], category: "basic" },
-  { key: "zbieranie-informacji", name: "Zbieranie Informacji", characteristics: ["CHA", "INT"], category: "basic" },
-  { key: "zegluga", name: "Żegluga & Nawigacja", characteristics: ["PER"], category: "basic" },
+  {
+    key: "akrobatyka",
+    name: "Akrobatyka",
+    characteristics: ["AGY"],
+    category: "basic",
+  },
+  {
+    key: "atletyka",
+    name: "Atletyka",
+    characteristics: ["STR"],
+    category: "basic",
+  },
+  {
+    key: "blefowanie",
+    name: "Blefowanie",
+    characteristics: ["CHA"],
+    category: "basic",
+  },
+  {
+    key: "jezdziectwo",
+    name: "Jeździectwo",
+    characteristics: ["AGY"],
+    category: "basic",
+  },
+  {
+    key: "kuglarstwo",
+    name: "Kuglarstwo",
+    characteristics: ["AGY"],
+    category: "basic",
+  },
+  {
+    key: "majsterkowanie",
+    name: "Majsterkowanie",
+    characteristics: ["AGY", "INT"],
+    category: "basic",
+  },
+  {
+    key: "mistycyzm",
+    name: "Mistycyzm",
+    characteristics: ["INT"],
+    category: "basic",
+  },
+  {
+    key: "odgrywanie",
+    name: "Odgrywanie & Występy",
+    characteristics: ["CHA"],
+    category: "basic",
+  },
+  {
+    key: "otwieranie-zamkow",
+    name: "Otwieranie zamków",
+    characteristics: ["PER"],
+    category: "basic",
+  },
+  {
+    key: "pierwsza-pomoc",
+    name: "Pierwsza pomoc & Medycyna",
+    characteristics: ["INT"],
+    category: "basic",
+  },
+  {
+    key: "plywanie",
+    name: "Pływanie",
+    characteristics: ["STA"],
+    category: "basic",
+  },
+  {
+    key: "rekodzielnictwo",
+    name: "Rękodzielnictwo",
+    characteristics: ["INT"],
+    category: "basic",
+  },
+  {
+    key: "przekonywanie",
+    name: "Przekonywanie & Dyplomacja",
+    characteristics: ["INT", "CHA"],
+    category: "basic",
+  },
+  {
+    key: "przeszukiwanie",
+    name: "Przeszukiwanie",
+    characteristics: ["PER"],
+    category: "basic",
+  },
+  {
+    key: "sztuka-przetrwania",
+    name: "Sztuka Przetrwania",
+    characteristics: ["STA"],
+    category: "basic",
+  },
+  {
+    key: "targowanie",
+    name: "Targowanie",
+    characteristics: ["CHA"],
+    category: "basic",
+  },
+  {
+    key: "wiedza-o-swiecie",
+    name: "Wiedza o Świecie",
+    characteristics: ["INT"],
+    category: "basic",
+  },
+  {
+    key: "zastraszanie",
+    name: "Zastraszanie & Przesłuchiwanie",
+    characteristics: ["CHA", "STR"],
+    category: "basic",
+  },
+  {
+    key: "zbieranie-informacji",
+    name: "Zbieranie Informacji",
+    characteristics: ["CHA", "INT"],
+    category: "basic",
+  },
+  {
+    key: "zegluga",
+    name: "Żegluga & Nawigacja",
+    characteristics: ["PER"],
+    category: "basic",
+  },
 ];
 
 const ADVANCED_SKILLS: SkillDefinition[] = [
-  { key: "mbb", name: "Mistrzostwo Broni Białej (MBB)", characteristics: [], category: "advanced" },
-  { key: "mbs", name: "Mistrzostwo Broni Strzeleckiej (MBS)", characteristics: [], category: "advanced" },
-  { key: "sm", name: "Sztuka Magiczna (SM)", characteristics: [], category: "advanced" },
+  {
+    key: "mbb",
+    name: "Mistrzostwo Broni Białej (MBB)",
+    characteristics: [],
+    category: "advanced",
+  },
+  {
+    key: "mbs",
+    name: "Mistrzostwo Broni Strzeleckiej (MBS)",
+    characteristics: [],
+    category: "advanced",
+  },
+  {
+    key: "sm",
+    name: "Sztuka Magiczna (SM)",
+    characteristics: [],
+    category: "advanced",
+  },
 ];
 
 const ALL_SKILLS = [...BATTLE_SKILLS, ...BASIC_SKILLS, ...ADVANCED_SKILLS];

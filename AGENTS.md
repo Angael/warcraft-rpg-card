@@ -16,11 +16,11 @@ This is a Vite + React + TypeScript app for a Warcraft RPG character card.
 Use `pnpm` (lockfile is `pnpm-lock.yaml`).
 
 - `pnpm dev`: start local dev server with HMR.
-- `pnpm build`: run TypeScript project build and production Vite build.
+- `pnpm build`: run `tsgo` project build and production Vite build.
 - `pnpm preview`: serve the built app locally.
 - `pnpm lint`: run Biome linter.
 - `pnpm format`: format files with Biome formatter.
-- `pnpm lint:fix`: run Biome check with `--write --unsafe` (auto-fix + format in one step).
+- `pnpm lint:fix`: run Biome unsafe autofix + format and TypeScript checks via `tsgo`.
 
 ## Coding Style & Naming Conventions
 - Language: TypeScript (`.ts`/`.tsx`) with strict compiler settings.
@@ -33,7 +33,8 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`).
 ## Testing Guidelines
 Automated tests are not configured yet (`package.json` has no `test` script).
 
-- Minimum validation before PR: `pnpm lint` and `pnpm build`.
+- Minimum validation before PR: `pnpm lint:fix`.
+- Default agent validation after changes: run `pnpm lint:fix` (skip `pnpm build` unless explicitly requested).
 - For behavior-heavy changes (store logic/calculations), add focused tests when introducing a test runner.
 - Suggested naming when tests are added: `*.test.ts` / `*.test.tsx` near the feature or under `src/__tests__/`.
 
@@ -44,3 +45,20 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
 - PRs should include: summary, key UI/state changes, validation steps run, and linked issue/task.
 - Add screenshots or short recordings for visible UI changes.
 - Call out follow-up work explicitly if a change is intentionally partial.
+
+## TODO Backlog
+- [x] Rename `Talenty` in `/skills` to `Zdolności`.
+- [x] Move `Zdolności` from `/skills` to `/abilities` tab (no circle split needed).
+- [x] Show `Zdolności` in a 2-column layout for denser overview.
+- [x] Render each `Zdolność` description with `white-space: pre-wrap` (preserve newlines).
+- [x] Give each `Zdolność` a custom PU cost (default `1`) and remove `Darmowy talent` switch.
+- [x] Add sticky filters above `Zdolności`: `passive`, `active`, and search by name/description.
+- [x] Remove current `/abilities` content and replace with the new `Zdolności` view.
+- [ ] Re-add `Talenty` as simple name + description entries with one slot per each 5 levels (`0` at lvl 1, `1` at lvl 5, etc.).
+- [ ] In `/info` under Lore, add a character background `Textarea`.
+- [ ] Change all derived calculations in `src/lib/calculations.ts` from rounding to `Math.floor`.
+- [ ] Rework `/combat` -> `Statystyki walki` to focus on: `Pancerz`, `Odporność na magię`, `Osłona`, `Odwaga`.
+- [ ] Make `Pancerz` suggested from equipped armor sum, but still editable by user.
+- [ ] Rework `/equipment` armor into fixed slots: `Głowa`, `Tułów`, `Ręce`, `Nogi`.
+- [ ] Sum armor values from fixed armor slots and use that as the typical `Pancerz` suggestion.
+- [ ] Rework `Przedmioty i ekwipunek` into one large `Textarea` (remove extra logic-heavy UI).

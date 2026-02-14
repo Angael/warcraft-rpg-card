@@ -1,7 +1,7 @@
 import {
-  LegendInputGrid,
   type LegendGridColumn,
   type LegendGridRow,
+  LegendInputGrid,
 } from "@/components/ui/LegendInputGrid";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
@@ -16,7 +16,9 @@ const COLUMNS: LegendGridColumn[] = [
 ];
 
 export function CharacteristicsGrid() {
-  const characteristics = useCharacterStore((state) => state.character.characteristics);
+  const characteristics = useCharacterStore(
+    (state) => state.character.characteristics,
+  );
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
@@ -37,14 +39,18 @@ export function CharacteristicsGrid() {
           type: "number",
           ariaLabel: `${characteristicKey} baza`,
           onChange: (next) =>
-            updateCharacteristic(characteristicKey, { base: Number(next) || 0 }),
+            updateCharacteristic(characteristicKey, {
+              base: Number(next) || 0,
+            }),
         },
         bonus: {
           value: characteristic.bonus,
           type: "number",
           ariaLabel: `${characteristicKey} bonus`,
           onChange: (next) =>
-            updateCharacteristic(characteristicKey, { bonus: Number(next) || 0 }),
+            updateCharacteristic(characteristicKey, {
+              bonus: Number(next) || 0,
+            }),
         },
         development: {
           value: characteristic.development,

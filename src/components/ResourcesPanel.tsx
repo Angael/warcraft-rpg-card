@@ -8,7 +8,7 @@ import {
   Group,
   Modal,
   NumberInput,
-  TextInput
+  TextInput,
 } from "@mantine/core";
 import { Pencil } from "lucide-react";
 import { memo, useState } from "react";
@@ -17,24 +17,24 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
   const health = useCharacterStore((state) => state.character.resources.health);
   const energy = useCharacterStore((state) => state.character.resources.energy);
   const stamina = useCharacterStore(
-    (state) => state.character.resources.stamina
+    (state) => state.character.resources.stamina,
   );
   const other = useCharacterStore((state) => state.character.resources.other);
   const preparationPoints = useCharacterStore(
-    (state) => state.character.resources.preparationPoints
+    (state) => state.character.resources.preparationPoints,
   );
   const destinyPoints = useCharacterStore(
-    (state) => state.character.resources.destinyPoints
+    (state) => state.character.resources.destinyPoints,
   );
   const updateResource = useCharacterStore((state) => state.updateResource);
   const updatePreparationPoints = useCharacterStore(
-    (state) => state.updatePreparationPoints
+    (state) => state.updatePreparationPoints,
   );
   const updateDestinyPoints = useCharacterStore(
-    (state) => state.updateDestinyPoints
+    (state) => state.updateDestinyPoints,
   );
   const updateOtherResource = useCharacterStore(
-    (state) => state.updateOtherResource
+    (state) => state.updateOtherResource,
   );
   const [modalOpen, setModalOpen] = useState(false);
   const [draftName, setDraftName] = useState("");
@@ -49,7 +49,7 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
   const saveOtherResource = () => {
     updateOtherResource({
       name: draftName.trim(),
-      max: Math.max(0, draftMax)
+      max: Math.max(0, draftMax),
     });
     setModalOpen(false);
   };
@@ -124,13 +124,15 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
             title="Punkty Przygotowania"
             resource={{
               current: preparationPoints,
-              max: 0
+              max: 0,
             }}
             color="gray"
             hasMax={false}
             showProgress={false}
             onUpdate={(updates: Partial<Resource>) =>
-              updatePreparationPoints(Math.max(0, updates.current ?? preparationPoints))
+              updatePreparationPoints(
+                Math.max(0, updates.current ?? preparationPoints),
+              )
             }
           />
         </Grid.Col>

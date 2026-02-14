@@ -123,20 +123,23 @@ const loadFromStorage = (): Character => {
           parsed.resources.other = { name: "", current: 10, max: 10 };
         }
         if (Array.isArray(parsed.talents)) {
-          parsed.talents = parsed.talents.map((talent: Record<string, unknown>) => ({
-            ...talent,
-            puCost:
-              typeof talent.puCost === "number" && Number.isFinite(talent.puCost)
-                ? Math.max(1, Math.floor(talent.puCost))
-                : Math.max(
-                    1,
-                    Math.floor(
-                      typeof talent.tier === "number" ? talent.tier / 5 : 1,
+          parsed.talents = parsed.talents.map(
+            (talent: Record<string, unknown>) => ({
+              ...talent,
+              puCost:
+                typeof talent.puCost === "number" &&
+                Number.isFinite(talent.puCost)
+                  ? Math.max(1, Math.floor(talent.puCost))
+                  : Math.max(
+                      1,
+                      Math.floor(
+                        typeof talent.tier === "number" ? talent.tier / 5 : 1,
+                      ),
                     ),
-                  ),
-            isFree: Boolean(talent.isFree),
-            isPassive: Boolean(talent.isPassive),
-          }));
+              isFree: Boolean(talent.isFree),
+              isPassive: Boolean(talent.isPassive),
+            }),
+          );
         }
       }
       // Check if characteristics have the new keys (migration from old format)
@@ -170,7 +173,10 @@ const loadFromStorage = (): Character => {
 // Save to localStorage (synchronous, for export/reset)
 const saveToStorage = (character: Character) => {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(toPersistedCharacter(character)));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(toPersistedCharacter(character)),
+    );
   } catch (error) {
     console.error("Error saving character to storage:", error);
   }
@@ -857,21 +863,28 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     importJSON: (json) => {
       try {
         const parsed = JSON.parse(json);
-        if (parsed && typeof parsed === "object" && Array.isArray(parsed.talents)) {
-          parsed.talents = parsed.talents.map((talent: Record<string, unknown>) => ({
-            ...talent,
-            puCost:
-              typeof talent.puCost === "number" && Number.isFinite(talent.puCost)
-                ? Math.max(1, Math.floor(talent.puCost))
-                : Math.max(
-                    1,
-                    Math.floor(
-                      typeof talent.tier === "number" ? talent.tier / 5 : 1,
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          Array.isArray(parsed.talents)
+        ) {
+          parsed.talents = parsed.talents.map(
+            (talent: Record<string, unknown>) => ({
+              ...talent,
+              puCost:
+                typeof talent.puCost === "number" &&
+                Number.isFinite(talent.puCost)
+                  ? Math.max(1, Math.floor(talent.puCost))
+                  : Math.max(
+                      1,
+                      Math.floor(
+                        typeof talent.tier === "number" ? talent.tier / 5 : 1,
+                      ),
                     ),
-                  ),
-            isFree: Boolean(talent.isFree),
-            isPassive: Boolean(talent.isPassive),
-          }));
+              isFree: Boolean(talent.isFree),
+              isPassive: Boolean(talent.isPassive),
+            }),
+          );
         }
 
         if (!validateCharacter(parsed)) {

@@ -51,7 +51,10 @@ export const TalentsTable = memo(function TalentsTable() {
   const removeTalent = useCharacterStore((state) => state.removeTalent);
   const [isEditing, setIsEditing] = useState(false);
 
-  const talentsByTier: Record<TalentTier, Array<{ talent: Talent; index: number }>> = {
+  const talentsByTier: Record<
+    TalentTier,
+    Array<{ talent: Talent; index: number }>
+  > = {
     5: [],
     10: [],
     15: [],
@@ -63,7 +66,10 @@ export const TalentsTable = memo(function TalentsTable() {
     talentsByTier[talent.tier].push({ talent, index });
   });
 
-  const totalUsedPU = talents.reduce((sum, talent) => sum + getUsedPU(talent), 0);
+  const totalUsedPU = talents.reduce(
+    (sum, talent) => sum + getUsedPU(talent),
+    0,
+  );
 
   return (
     <Stack gap="sm">
@@ -170,7 +176,9 @@ export const TalentsTable = memo(function TalentsTable() {
                               </>
                             ) : (
                               <Group gap="xs" align="center">
-                                <Text fw={600}>{talent.name || "Nowy talent"}</Text>
+                                <Text fw={600}>
+                                  {talent.name || "Nowy talent"}
+                                </Text>
                                 {talent.isPassive ? (
                                   <ThemeIcon
                                     size={18}
@@ -200,13 +208,20 @@ export const TalentsTable = memo(function TalentsTable() {
                               }
                             />
                           ) : (
-                            <Text size="sm" c={talent.description ? undefined : "dimmed"}>
+                            <Text
+                              size="sm"
+                              c={talent.description ? undefined : "dimmed"}
+                            >
                               {talent.description || "Brak opisu."}
                             </Text>
                           )}
 
                           {isEditing ? (
-                            <Group justify="space-between" align="center" wrap="wrap">
+                            <Group
+                              justify="space-between"
+                              align="center"
+                              wrap="wrap"
+                            >
                               <Group gap="md" align="center">
                                 <Switch
                                   label="Pasywny"

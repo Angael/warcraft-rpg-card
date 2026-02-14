@@ -16,7 +16,7 @@ import {
   Modal,
   Tabs,
   Text,
-  Title
+  Title,
 } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
 
@@ -26,7 +26,7 @@ const TAB_TO_PATH = {
   combat: "/combat",
   skills: "/skills",
   equipment: "/equipment",
-  abilities: "/abilities"
+  abilities: "/abilities",
 } as const;
 
 type TabKey = keyof typeof TAB_TO_PATH;
@@ -36,7 +36,7 @@ const PATH_TO_TAB: Record<string, TabKey> = Object.entries(TAB_TO_PATH).reduce(
     acc[path] = tab as TabKey;
     return acc;
   },
-  {} as Record<string, TabKey>
+  {} as Record<string, TabKey>,
 );
 
 const getTabFromPath = (pathname: string): TabKey => {
@@ -53,7 +53,7 @@ function App() {
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
 
   const [activeTab, setActiveTab] = useState<TabKey>(() =>
-    getTabFromPath(window.location.pathname)
+    getTabFromPath(window.location.pathname),
   );
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);

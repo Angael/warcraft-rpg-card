@@ -12,11 +12,11 @@ import {
   Stack,
   Text,
   TextInput,
-  Textarea
+  Textarea,
 } from "@mantine/core";
+import { Pencil, Trash2 } from "lucide-react";
 import { memo } from "react";
 import { useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
 
 export const WeaponsTable = memo(function WeaponsTable() {
   const weapons = useCharacterStore((state) => state.character.weapons);
@@ -30,7 +30,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
     hitBonus: 0,
     critical: "",
     range: "",
-    notes: ""
+    notes: "",
   });
 
   const [editOpen, setEditOpen] = useState(false);
@@ -71,7 +71,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
             radius="md"
             style={{
               background:
-                "linear-gradient(160deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))"
+                "linear-gradient(160deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))",
             }}
           >
             <Group justify="space-between" align="flex-start" mb="xs">

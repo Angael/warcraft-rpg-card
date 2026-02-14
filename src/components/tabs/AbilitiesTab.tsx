@@ -5,11 +5,10 @@ export function AbilitiesTab() {
   return (
     <Card withBorder padding="md" pt="md">
       <Title order={3} className="mb-4">
-        Zdolności i bonusy
+        Zdolności
       </Title>
       <Text size="sm" c="dimmed" className="mb-4">
-        Zarządzaj zdolnościami specjalnymi, zaklęciami i stałymi bonusami
-        postaci.
+        Zarządzaj aktywnymi i pasywnymi zdolnościami postaci.
       </Text>
       <AbilitiesTable />
     </Card>

@@ -76,7 +76,9 @@ export function LegendInputGrid({
     ? "legend-grid-wrap legend-grid-wrap--compact"
     : "legend-grid-wrap";
 
-  const tableClass = compact ? "legend-grid legend-grid--compact" : "legend-grid";
+  const tableClass = compact
+    ? "legend-grid legend-grid--compact"
+    : "legend-grid";
 
   return (
     <div className={wrapClass}>

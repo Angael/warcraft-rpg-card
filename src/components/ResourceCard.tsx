@@ -1,10 +1,5 @@
 import type { Resource } from "@/types/schemas";
-import {
-  Group,
-  NumberInput,
-  Progress,
-  Text
-} from "@mantine/core";
+import { Group, NumberInput, Progress, Text } from "@mantine/core";
 import { memo } from "react";
 import type { ReactNode } from "react";
 
@@ -25,7 +20,7 @@ export const ResourceCard = memo(function ResourceCard({
   onUpdate,
   titleSuffix,
   hasMax = true,
-  showProgress = true
+  showProgress = true,
 }: ResourceCardProps) {
   const percentage =
     resource.max > 0

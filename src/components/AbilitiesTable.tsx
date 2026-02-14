@@ -1,384 +1,224 @@
 import { useCharacterStore } from "@/store/characterStore";
-import type { Ability, PermanentBonus } from "@/types/schemas";
+import type { Talent } from "@/types/schemas";
 import {
+  ActionIcon,
+  Badge,
   Button,
   Card,
   Grid,
   Group,
+  Modal,
+  NumberInput,
+  SegmentedControl,
   Stack,
+  Switch,
+  Text,
   TextInput,
   Textarea,
 } from "@mantine/core";
-import { memo, useState } from "react";
+import { Edit3, Plus, Trash2 } from "lucide-react";
+import { memo, useMemo, useState } from "react";
+
+type AbilityFilter = "all" | "active" | "passive";
+
+const createEmptyAbility = (): Talent => ({
+  name: "",
+  description: "",
+  tier: 5,
+  acquired: true,
+  isPassive: false,
+  isFree: false,
+  puCost: 1,
+});
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
-  const abilities = useCharacterStore(
-    (state) => state.character.abilities.abilities,
-  );
-  const permanentBonuses = useCharacterStore(
-    (state) => state.character.abilities.permanentBonuses,
-  );
-  const addAbility = useCharacterStore((state) => state.addAbility);
-  const updateAbility = useCharacterStore((state) => state.updateAbility);
-  const removeAbility = useCharacterStore((state) => state.removeAbility);
-  const addPermanentBonus = useCharacterStore(
-    (state) => state.addPermanentBonus,
-  );
-  const updatePermanentBonus = useCharacterStore(
-    (state) => state.updatePermanentBonus,
-  );
-  const removePermanentBonus = useCharacterStore(
-    (state) => state.removePermanentBonus,
-  );
+  const abilities = useCharacterStore((state) => state.character.talents);
+  const addAbility = useCharacterStore((state) => state.addTalent);
+  const updateAbility = useCharacterStore((state) => state.updateTalent);
+  const removeAbility = useCharacterStore((state) => state.removeTalent);
 
-  const [newAbility, setNewAbility] = useState<Ability>({
-    name: "",
-    type: "",
-    description: "",
-    cost: "",
-    cooldown: "",
-  });
+  const [filter, setFilter] = useState<AbilityFilter>("all");
+  const [query, setQuery] = useState("");
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const [draft, setDraft] = useState<Talent>(createEmptyAbility());
 
-  const [newBonus, setNewBonus] = useState<PermanentBonus>({
-    name: "",
-    description: "",
-    effect: "",
-  });
-
-  const [isAddingAbility, setIsAddingAbility] = useState(false);
-  const [isAddingBonus, setIsAddingBonus] = useState(false);
-
-  const handleAddAbility = () => {
-    if (newAbility.name.trim()) {
-      addAbility(newAbility);
-      setNewAbility({
-        name: "",
-        type: "",
-        description: "",
-        cost: "",
-        cooldown: "",
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return abilities
+      .map((ability, index) => ({ ability, index }))
+      .filter(({ ability }) => {
+        if (filter === "passive" && !ability.isPassive) return false;
+        if (filter === "active" && ability.isPassive) return false;
+        if (!needle) return true;
+        return (
+          ability.name.toLowerCase().includes(needle) ||
+          ability.description.toLowerCase().includes(needle)
+        );
       });
-      setIsAddingAbility(false);
-    }
+  }, [abilities, filter, query]);
+
+  const openCreateModal = () => {
+    setEditingIndex(null);
+    setDraft(createEmptyAbility());
+    setModalOpen(true);
   };
 
-  const handleAddBonus = () => {
-    if (newBonus.name.trim()) {
-      addPermanentBonus(newBonus);
-      setNewBonus({
-        name: "",
-        description: "",
-        effect: "",
-      });
-      setIsAddingBonus(false);
+  const openEditModal = (index: number) => {
+    const ability = abilities[index];
+    if (!ability) return;
+    setEditingIndex(index);
+    setDraft(ability);
+    setModalOpen(true);
+  };
+
+  const saveModal = () => {
+    if (editingIndex === null) {
+      addAbility(draft);
+    } else {
+      updateAbility(editingIndex, draft);
     }
+    setModalOpen(false);
   };
 
   return (
-    <Stack gap="lg">
-      <div>
-        <h4 className="text-lg font-semibold mb-3">Aktywne zdolności</h4>
-        <Stack gap="md">
-          {abilities.map((ability, index) => (
-            <Card key={index} withBorder padding="md" className="bg-gray-50">
-              <Grid gutter="sm">
-                <Grid.Col span={3}>
-                  <TextInput
-                    label="Nazwa zdolności"
-                    value={ability.name}
-                    onChange={(e) =>
-                      updateAbility(index, {
-                        ...ability,
-                        name: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={2}>
-                  <TextInput
-                    label="Typ"
-                    placeholder="Zaklęcie, Zdolność"
-                    value={ability.type}
-                    onChange={(e) =>
-                      updateAbility(index, {
-                        ...ability,
-                        type: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={2}>
-                  <TextInput
-                    label="Koszt"
-                    placeholder="5 Energii"
-                    value={ability.cost}
-                    onChange={(e) =>
-                      updateAbility(index, {
-                        ...ability,
-                        cost: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={2}>
-                  <TextInput
-                    label="Czas odnowienia"
-                    placeholder="1 tura"
-                    value={ability.cooldown}
-                    onChange={(e) =>
-                      updateAbility(index, {
-                        ...ability,
-                        cooldown: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={2}>
-                  <div className="flex items-end h-full pb-2">
-                    <Button
-                      color="red"
-                      size="sm"
-                      fullWidth
-                      onClick={() => removeAbility(index)}
-                    >
-                      ×
-                    </Button>
-                  </div>
-                </Grid.Col>
-                <Grid.Col span={12}>
-                  <Textarea
-                    label="Opis"
-                    placeholder="Opisz efekt zdolności..."
-                    value={ability.description}
-                    onChange={(e) =>
-                      updateAbility(index, {
-                        ...ability,
-                        description: e.currentTarget.value,
-                      })
-                    }
-                    rows={2}
-                  />
-                </Grid.Col>
-              </Grid>
-            </Card>
-          ))}
+    <Stack gap="md">
+      <Card
+        withBorder
+        padding="sm"
+        style={{
+          position: "sticky",
+          top: 8,
+          zIndex: 5,
+          background: "var(--mantine-color-body)",
+        }}
+      >
+        <Group justify="space-between" wrap="wrap">
+          <Group gap="sm">
+            <SegmentedControl
+              value={filter}
+              onChange={(value) => setFilter(value as AbilityFilter)}
+              data={[
+                { label: "Wszystkie", value: "all" },
+                { label: "Aktywne", value: "active" },
+                { label: "Pasywne", value: "passive" },
+              ]}
+            />
+            <TextInput
+              placeholder="Szukaj w nazwie lub opisie..."
+              value={query}
+              onChange={(event) => setQuery(event.currentTarget.value)}
+            />
+          </Group>
+          <Button leftSection={<Plus size={14} />} onClick={openCreateModal}>
+            Dodaj zdolność
+          </Button>
+        </Group>
+      </Card>
 
-          {isAddingAbility ? (
-            <Card withBorder padding="md" className="bg-blue-50">
-              <Grid gutter="sm">
-                <Grid.Col span={3}>
-                  <TextInput
-                    label="Nazwa zdolności"
-                    placeholder="Kula ognia"
-                    value={newAbility.name}
-                    onChange={(e) =>
-                      setNewAbility({
-                        ...newAbility,
-                        name: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={2}>
-                  <TextInput
-                    label="Typ"
-                    placeholder="Zaklęcie"
-                    value={newAbility.type}
-                    onChange={(e) =>
-                      setNewAbility({
-                        ...newAbility,
-                        type: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={2}>
-                  <TextInput
-                    label="Koszt"
-                    placeholder="10 Energii"
-                    value={newAbility.cost}
-                    onChange={(e) =>
-                      setNewAbility({
-                        ...newAbility,
-                        cost: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={2}>
-                  <TextInput
-                    label="Czas odnowienia"
-                    placeholder="3 tury"
-                    value={newAbility.cooldown}
-                    onChange={(e) =>
-                      setNewAbility({
-                        ...newAbility,
-                        cooldown: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={12}>
-                  <Textarea
-                    label="Opis"
-                    placeholder="Opisz efekt zdolności..."
-                    value={newAbility.description}
-                    onChange={(e) =>
-                      setNewAbility({
-                        ...newAbility,
-                        description: e.currentTarget.value,
-                      })
-                    }
-                    rows={2}
-                  />
-                </Grid.Col>
-                <Grid.Col span={12}>
-                  <Group>
-                    <Button onClick={handleAddAbility}>Dodaj zdolność</Button>
-                    <Button
-                      variant="default"
-                      onClick={() => setIsAddingAbility(false)}
+      <Grid gutter="md">
+        {filtered.map(({ ability, index }) => (
+          <Grid.Col key={index} span={{ base: 12, md: 6 }}>
+            <Card withBorder padding="md">
+              <Group justify="space-between" align="flex-start" mb="xs">
+                <Stack gap={4}>
+                  <Text fw={700}>{ability.name || "Nowa zdolność"}</Text>
+                  <Group gap={6}>
+                    <Badge
+                      variant="light"
+                      color={ability.isPassive ? "blue" : "teal"}
                     >
-                      Anuluj
-                    </Button>
+                      {ability.isPassive ? "Pasywna" : "Aktywna"}
+                    </Badge>
+                    <Badge variant="light" color="gray">
+                      {ability.puCost} PU
+                    </Badge>
                   </Group>
-                </Grid.Col>
-              </Grid>
+                </Stack>
+                <Group gap={4}>
+                  <ActionIcon
+                    variant="subtle"
+                    aria-label="Edytuj zdolność"
+                    onClick={() => openEditModal(index)}
+                  >
+                    <Edit3 size={16} />
+                  </ActionIcon>
+                  <ActionIcon
+                    variant="subtle"
+                    color="red"
+                    aria-label="Usuń zdolność"
+                    onClick={() => removeAbility(index)}
+                  >
+                    <Trash2 size={16} />
+                  </ActionIcon>
+                </Group>
+              </Group>
+              <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
+                {ability.description || "Brak opisu."}
+              </Text>
             </Card>
-          ) : (
-            <Button
-              variant="outline"
-              onClick={() => setIsAddingAbility(true)}
-              fullWidth
-            >
-              + Dodaj zdolność
-            </Button>
-          )}
-        </Stack>
-      </div>
+          </Grid.Col>
+        ))}
+      </Grid>
 
-      <div>
-        <h4 className="text-lg font-semibold mb-3">Stałe bonusy</h4>
+      {filtered.length === 0 ? (
+        <Text size="sm" c="dimmed" ta="center" py="md">
+          Brak zdolności pasujących do filtrów.
+        </Text>
+      ) : null}
+
+      <Modal
+        opened={modalOpen}
+        onClose={() => setModalOpen(false)}
+        title={editingIndex === null ? "Nowa zdolność" : "Edytuj zdolność"}
+        centered
+      >
         <Stack gap="md">
-          {permanentBonuses.map((bonus, index) => (
-            <Card key={index} withBorder padding="md" className="bg-green-50">
-              <Grid gutter="sm">
-                <Grid.Col span={4}>
-                  <TextInput
-                    label="Nazwa bonusu"
-                    value={bonus.name}
-                    onChange={(e) =>
-                      updatePermanentBonus(index, {
-                        ...bonus,
-                        name: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={3}>
-                  <TextInput
-                    label="Efekt"
-                    placeholder="+2 SIŁ"
-                    value={bonus.effect}
-                    onChange={(e) =>
-                      updatePermanentBonus(index, {
-                        ...bonus,
-                        effect: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={4}>
-                  <TextInput
-                    label="Opis"
-                    value={bonus.description}
-                    onChange={(e) =>
-                      updatePermanentBonus(index, {
-                        ...bonus,
-                        description: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={1}>
-                  <div className="flex items-end h-full pb-2">
-                    <Button
-                      color="red"
-                      size="sm"
-                      fullWidth
-                      onClick={() => removePermanentBonus(index)}
-                    >
-                      ×
-                    </Button>
-                  </div>
-                </Grid.Col>
-              </Grid>
-            </Card>
-          ))}
-
-          {isAddingBonus ? (
-            <Card withBorder padding="md" className="bg-blue-50">
-              <Grid gutter="sm">
-                <Grid.Col span={4}>
-                  <TextInput
-                    label="Nazwa bonusu"
-                    placeholder="Błogosławieństwo siły"
-                    value={newBonus.name}
-                    onChange={(e) =>
-                      setNewBonus({ ...newBonus, name: e.currentTarget.value })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={3}>
-                  <TextInput
-                    label="Efekt"
-                    placeholder="+2 SIŁ"
-                    value={newBonus.effect}
-                    onChange={(e) =>
-                      setNewBonus({
-                        ...newBonus,
-                        effect: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={12}>
-                  <TextInput
-                    label="Opis"
-                    placeholder="Źródło bonusu..."
-                    value={newBonus.description}
-                    onChange={(e) =>
-                      setNewBonus({
-                        ...newBonus,
-                        description: e.currentTarget.value,
-                      })
-                    }
-                  />
-                </Grid.Col>
-                <Grid.Col span={12}>
-                  <Group>
-                    <Button onClick={handleAddBonus}>Dodaj bonus</Button>
-                    <Button
-                      variant="default"
-                      onClick={() => setIsAddingBonus(false)}
-                    >
-                      Anuluj
-                    </Button>
-                  </Group>
-                </Grid.Col>
-              </Grid>
-            </Card>
-          ) : (
-            <Button
-              variant="outline"
-              onClick={() => setIsAddingBonus(true)}
-              fullWidth
-            >
-              + Dodaj stały bonus
+          <TextInput
+            label="Nazwa"
+            value={draft.name}
+            onChange={(event) =>
+              setDraft({ ...draft, name: event.currentTarget.value })
+            }
+          />
+          <Textarea
+            label="Opis"
+            minRows={4}
+            autosize
+            value={draft.description}
+            onChange={(event) =>
+              setDraft({ ...draft, description: event.currentTarget.value })
+            }
+          />
+          <Group grow>
+            <NumberInput
+              label="Koszt PU"
+              min={1}
+              value={draft.puCost}
+              onChange={(value) =>
+                setDraft({ ...draft, puCost: Math.max(1, Number(value) || 1) })
+              }
+            />
+            <Switch
+              label="Pasywna"
+              checked={draft.isPassive}
+              onChange={(event) =>
+                setDraft({
+                  ...draft,
+                  isPassive: event.currentTarget.checked,
+                  acquired: !event.currentTarget.checked,
+                })
+              }
+            />
+          </Group>
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setModalOpen(false)}>
+              Anuluj
             </Button>
-          )}
+            <Button onClick={saveModal}>Zapisz</Button>
+          </Group>
         </Stack>
-      </div>
+      </Modal>
     </Stack>
   );
 });

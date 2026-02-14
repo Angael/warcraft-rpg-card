@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsgo -b && vite build",
     "lint": "biome lint .",
-    "lint:fix": "biome check . --write --unsafe",
+    "lint:fix": "biome check . --write --unsafe && tsgo --noEmit -p tsconfig.app.json && tsgo --noEmit -p tsconfig.node.json",
     "format": "biome format --write .",
     "preview": "vite preview"
   },
@@ -31,6 +31,7 @@
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
     "@tailwindcss/postcss": "^4.1.18",
+    "@typescript/native-preview": "^7.0.0-dev.20250906.1",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
@@ -40,7 +41,6 @@
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",
     "tailwindcss": "^4.1.18",
-    "typescript": "~5.9.3",
     "vite": "^8.0.0-beta.13"
   },
   "overrides": {

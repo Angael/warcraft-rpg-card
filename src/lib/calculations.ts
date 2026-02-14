@@ -8,7 +8,7 @@ const round1 = (value: number): number => Math.round(value * 10) / 10;
  * Calculate total value of a characteristic
  */
 export const calculateCharacteristicTotal = (
-  char: CharacteristicValue
+  char: CharacteristicValue,
 ): number => {
   return (
     char.base + char.bonus + char.development + char.equipment + char.temporary
@@ -22,7 +22,7 @@ export const calculateCharacteristicTotal = (
 export const calculateMaxHealth = (
   sta: number,
   level: number,
-  size: Size
+  size: Size,
 ): number => {
   const baseSta = sta / 5;
   const levelSta = (level * sta) / 20;
@@ -91,7 +91,7 @@ export const calculateRun = (agy: number): number => {
 export const calculateSkillChance = (
   characteristicValue: number,
   isBattleSkill: boolean,
-  skillModifier: number
+  skillModifier: number,
 ): number => {
   if (isBattleSkill) {
     return round1((3 * characteristicValue) / 5 + 10 + skillModifier);
@@ -107,7 +107,7 @@ export const calculateTotalArmor = (
   baseArmor: number,
   armorBonus: number,
   shieldBonus: number,
-  otherModifiers: number = 0
+  otherModifiers: number = 0,
 ): number => {
   return baseArmor + armorBonus + shieldBonus + otherModifiers;
 };
@@ -160,7 +160,7 @@ export const calculateThrowRange = (str: number): number => {
 export const calculateEncumbrance = (
   str: number,
   sta: number,
-  size: Size
+  size: Size,
 ): number => {
   const sizeBonus = size === "Mały" ? 1 : size === "Średni" ? 3 : 5;
   return round1(str / 5 + sta / 10 + sizeBonus);
@@ -204,7 +204,7 @@ export const calculatePreparationPoints = (cha: number): number => {
  */
 export const applyExperienceCoefficient = (
   rawXP: number,
-  int: number
+  int: number,
 ): number => {
   const coefficient = calculateExperienceCoefficient(int);
   return round1((rawXP * coefficient) / 100);
@@ -217,7 +217,7 @@ export const applyExperienceCoefficient = (
 export const calculateLevelUps = (
   currentLevel: number,
   currentXP: number,
-  addedXP: number
+  addedXP: number,
 ): { newLevel: number; remainingXP: number } => {
   let level = currentLevel;
   let xp = currentXP + addedXP;
@@ -275,7 +275,7 @@ export const calculateTotalBasicPU = (level: number): number => {
  */
 export const getCharacteristicTotal = (
   characteristics: Characteristics,
-  charKey: keyof Characteristics
+  charKey: keyof Characteristics,
 ): number => {
   return calculateCharacteristicTotal(characteristics[charKey]);
 };

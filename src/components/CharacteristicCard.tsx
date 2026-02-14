@@ -1,4 +1,8 @@
-import { LegendInputGrid, type LegendGridColumn, type LegendGridRow } from "@/components/ui/LegendInputGrid";
+import {
+  type LegendGridColumn,
+  type LegendGridRow,
+  LegendInputGrid,
+} from "@/components/ui/LegendInputGrid";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Characteristic } from "@/types/enums";
 import { memo } from "react";

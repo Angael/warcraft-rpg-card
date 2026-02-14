@@ -194,7 +194,9 @@ export function InfoTab() {
             label="Szaleństwo"
             placeholder="Krótki opis szaleństwa"
             value={madness}
-            onChange={(e) => updateBasicInfo({ madness: e.currentTarget.value })}
+            onChange={(e) =>
+              updateBasicInfo({ madness: e.currentTarget.value })
+            }
           />
           <Grid>
             <Grid.Col span={{ base: 12, md: 6 }}>
