@@ -1,21 +1,57 @@
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { SkillsTable } from "@/components/SkillsTable";
 import { TalentsTable } from "@/components/TalentsTable";
-import { Card, Stack, Text, Title } from "@mantine/core";
+import { Card, Group, Paper, Stack, Switch, Text, Title } from "@mantine/core";
+import { useState } from "react";
 
 export function SkillsTab() {
+  const [showBattleUnlearned, setShowBattleUnlearned] = useState(false);
+  const [showBasicUnlearned, setShowBasicUnlearned] = useState(false);
+
   return (
     <Stack gap="lg">
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Umiejętności
+      <Paper withBorder p="md" radius="md">
+        <Group justify="space-between" mb="sm">
+          <Title order={3}>Umiejętności bitewne</Title>
+          <Switch
+            label="Zobacz wszystkie efekty"
+            checked={showBattleUnlearned}
+            onChange={(event) =>
+              setShowBattleUnlearned(event.currentTarget.checked)
+            }
+          />
+        </Group>
+        <SkillsTable
+          categories={["battle"]}
+          showSectionTitles={false}
+          showUnlearnedEffects={showBattleUnlearned}
+        />
+      </Paper>
+
+      <Paper withBorder p="md" radius="md">
+        <Group justify="space-between" mb="sm">
+          <Title order={3}>Umiejętności podstawowe</Title>
+          <Switch
+            label="Zobacz wszystkie efekty"
+            checked={showBasicUnlearned}
+            onChange={(event) =>
+              setShowBasicUnlearned(event.currentTarget.checked)
+            }
+          />
+        </Group>
+        <SkillsTable
+          categories={["basic"]}
+          showSectionTitles={false}
+          showUnlearnedEffects={showBasicUnlearned}
+        />
+      </Paper>
+
+      <Paper withBorder p="md" radius="md">
+        <Title order={3} mb="sm">
+          Umiejętności zaawansowane
         </Title>
-        <Text size="sm" c="dimmed" className="mb-4">
-          Lista umiejętności jest stała. Edytujesz rangę i efekt, a bonusy oraz
-          szanse są liczone automatycznie według tabel.
-        </Text>
-        <SkillsTable />
-      </Card>
+        <SkillsTable categories={["advanced"]} showSectionTitles={false} />
+      </Paper>
 
       <Card withBorder padding="md">
         <Title order={3} className="mb-4">

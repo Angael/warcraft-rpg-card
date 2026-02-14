@@ -9,6 +9,8 @@ import {
   type SkillCategory,
   clampSkillRank,
   getSkillBonusForRank,
+  getSkillEffectAtRank,
+  getSkillEffectForRank,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Skill } from "@/types/schemas";
@@ -110,7 +112,61 @@ const ADVANCED_SKILLS = SKILL_REFERENCES.filter(
 const isBattleSkill = (category: SkillCategory): boolean =>
   category === "battle";
 
-export const SkillsTable = memo(function SkillsTable() {
+const renderEffectPreview = (
+  reference: (typeof SKILL_REFERENCES)[number],
+  currentRank: number,
+  showUnlearnedEffects: boolean,
+) => {
+  const maxRank = Math.max(0, reference.bonusByRank.length - 1);
+  const levels = Array.from(
+    { length: maxRank },
+    (_, index) => index + 1,
+  ).filter((level) => showUnlearnedEffects || level <= currentRank);
+
+  if (levels.length === 0) return null;
+
+  return (
+    <Stack gap={2}>
+      {levels.map((level) => {
+        const levelBonus = getSkillBonusForRank(reference, level);
+        const levelEffect = getSkillEffectAtRank(reference, level);
+        const unlocked = level <= currentRank;
+
+        return (
+          <Stack key={`${reference.key}-preview-${level}`} gap={1}>
+            <Text size="xs" lh={1.2}>
+              <Text span fw={700} c={unlocked ? "gray.8" : "gray.6"}>
+                Poziom {level}:
+              </Text>{" "}
+              {showUnlearnedEffects ? (
+                <Text span c={unlocked ? "gray.7" : "gray.5"} size="xs">
+                  +{levelBonus} szansy
+                </Text>
+              ) : null}
+            </Text>
+            {levelEffect ? (
+              <Text size="xs" c={unlocked ? "gray.6" : "gray.5"} lh={1.2}>
+                {levelEffect}
+              </Text>
+            ) : null}
+          </Stack>
+        );
+      })}
+    </Stack>
+  );
+};
+
+interface SkillsTableProps {
+  categories?: SkillCategory[];
+  showSectionTitles?: boolean;
+  showUnlearnedEffects?: boolean;
+}
+
+export const SkillsTable = memo(function SkillsTable({
+  categories = ["battle", "basic", "advanced"],
+  showSectionTitles = true,
+  showUnlearnedEffects = false,
+}: SkillsTableProps) {
   const skills = useCharacterStore((state) => state.character.skills);
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
@@ -130,7 +186,7 @@ export const SkillsTable = memo(function SkillsTable() {
           rank: 0,
           bonus: 0,
           isAdvanced: isBattleSkill(reference.category),
-          effect: "",
+          effect: getSkillEffectForRank(reference, 0),
           description: reference.description,
           category: reference.category,
         });
@@ -140,10 +196,12 @@ export const SkillsTable = memo(function SkillsTable() {
       const current = skills[index];
       const normalizedRank = clampSkillRank(reference, current.rank);
       const normalizedBonus = getSkillBonusForRank(reference, normalizedRank);
+      const normalizedEffect = getSkillEffectForRank(reference, normalizedRank);
       const shouldUpdate =
         current.characteristic !== characteristic ||
         current.rank !== normalizedRank ||
         current.bonus !== normalizedBonus ||
+        current.effect !== normalizedEffect ||
         current.isAdvanced !== isBattleSkill(reference.category) ||
         current.category !== reference.category ||
         current.description !== reference.description;
@@ -154,6 +212,7 @@ export const SkillsTable = memo(function SkillsTable() {
           characteristic,
           rank: normalizedRank,
           bonus: normalizedBonus,
+          effect: normalizedEffect,
           isAdvanced: isBattleSkill(reference.category),
           category: reference.category,
           description: reference.description,
@@ -172,13 +231,14 @@ export const SkillsTable = memo(function SkillsTable() {
     const index = skills.findIndex((skill) => skill.name === reference.name);
     const normalizedRank = clampSkillRank(reference, rank);
     const normalizedBonus = getSkillBonusForRank(reference, normalizedRank);
+    const normalizedEffect = getSkillEffectForRank(reference, normalizedRank);
     const normalizedSkill: Skill = {
       name: reference.name,
       characteristic: getCharacteristicLabel(reference),
       rank: normalizedRank,
       bonus: normalizedBonus,
       isAdvanced: isBattleSkill(reference.category),
-      effect: "",
+      effect: normalizedEffect,
       description: reference.description,
       category: reference.category,
     };
@@ -191,17 +251,7 @@ export const SkillsTable = memo(function SkillsTable() {
     updateSkill(index, {
       ...skills[index],
       ...normalizedSkill,
-      effect: skills[index].effect,
     });
-  };
-
-  const updateEffect = (
-    reference: (typeof SKILL_REFERENCES)[number],
-    effect: string,
-  ) => {
-    const index = skills.findIndex((skill) => skill.name === reference.name);
-    if (index === -1) return;
-    updateSkill(index, { ...skills[index], effect });
   };
 
   const formatChance = (
@@ -255,10 +305,12 @@ export const SkillsTable = memo(function SkillsTable() {
             readOnly: true,
           },
           effect: {
-            value: skill?.effect ?? "",
+            value: "",
             type: "text",
             ariaLabel: `${reference.name} efekt`,
-            onChange: (value) => updateEffect(reference, String(value)),
+            readOnly: true,
+            multiline: true,
+            render: renderEffectPreview(reference, rank, showUnlearnedEffects),
           },
         },
       };
@@ -292,49 +344,66 @@ export const SkillsTable = memo(function SkillsTable() {
       };
     });
 
+  const selectedCategories = new Set<SkillCategory>(categories);
+  const showBattle = selectedCategories.has("battle");
+  const showBasic = selectedCategories.has("basic");
+  const showAdvanced = selectedCategories.has("advanced");
+
   return (
     <Stack gap="lg">
-      <Stack gap={6}>
-        <Title order={4}>Umiejętności bitewne</Title>
-        <LegendInputGrid
-          cornerLabel="Nazwa"
-          columns={SKILL_COLUMNS}
-          rows={toRows(BATTLE_SKILLS)}
-          rowHeightToken="calc(var(--mantine-spacing-xl) * 1.5)"
-          headerFontSizeToken="var(--mantine-font-size-xs)"
-          minTableWidthToken="780px"
-          legendColumnWidthToken="240px"
-        />
-      </Stack>
+      {showBattle ? (
+        <Stack gap={6}>
+          {showSectionTitles ? (
+            <Title order={4}>Umiejętności bitewne</Title>
+          ) : null}
+          <LegendInputGrid
+            cornerLabel="Nazwa"
+            columns={SKILL_COLUMNS}
+            rows={toRows(BATTLE_SKILLS)}
+            rowHeightToken="calc(var(--mantine-spacing-xl) * 1.5)"
+            headerFontSizeToken="var(--mantine-font-size-xs)"
+            minTableWidthToken="780px"
+            legendColumnWidthToken="240px"
+          />
+        </Stack>
+      ) : null}
 
-      <Stack gap={6}>
-        <Title order={4}>Umiejętności podstawowe</Title>
-        <LegendInputGrid
-          cornerLabel="Nazwa"
-          columns={SKILL_COLUMNS}
-          rows={toRows(BASIC_SKILLS)}
-          rowHeightToken="calc(var(--mantine-spacing-xl) * 1.5)"
-          headerFontSizeToken="var(--mantine-font-size-xs)"
-          minTableWidthToken="780px"
-          legendColumnWidthToken="240px"
-        />
-      </Stack>
+      {showBasic ? (
+        <Stack gap={6}>
+          {showSectionTitles ? (
+            <Title order={4}>Umiejętności podstawowe</Title>
+          ) : null}
+          <LegendInputGrid
+            cornerLabel="Nazwa"
+            columns={SKILL_COLUMNS}
+            rows={toRows(BASIC_SKILLS)}
+            rowHeightToken="calc(var(--mantine-spacing-xl) * 1.5)"
+            headerFontSizeToken="var(--mantine-font-size-xs)"
+            minTableWidthToken="780px"
+            legendColumnWidthToken="240px"
+          />
+        </Stack>
+      ) : null}
 
-      <Stack gap={6}>
-        <Title order={4}>Umiejętności zaawansowane</Title>
-        <Text size="xs" c="dimmed">
-          Bonus = ranga × 10.
-        </Text>
-        <LegendInputGrid
-          cornerLabel="Nazwa"
-          columns={ADVANCED_COLUMNS}
-          rows={toAdvancedRows(ADVANCED_SKILLS)}
-          rowHeightToken="calc(var(--mantine-spacing-xl) * 1.5)"
-          headerFontSizeToken="var(--mantine-font-size-xs)"
-          minTableWidthToken="680px"
-          legendColumnWidthToken="240px"
-        />
-      </Stack>
+      {showAdvanced ? (
+        <Stack gap={6}>
+          {showSectionTitles ? (
+            <Title order={4}>Umiejętności zaawansowane</Title>
+          ) : null}
+          <Text size="xs" c="dimmed">
+            Bonus = ranga × 10.
+          </Text>
+          <LegendInputGrid
+            cornerLabel="Nazwa"
+            columns={ADVANCED_COLUMNS}
+            rows={toAdvancedRows(ADVANCED_SKILLS)}
+            rowHeightToken="calc(var(--mantine-spacing-xl) * 1.5)"
+            headerFontSizeToken="var(--mantine-font-size-xs)"
+            minTableWidthToken="680px"
+            legendColumnWidthToken="240px"
+          />
+        </Stack>
+      ) : null}
     </Stack>
   );
 });

@@ -1,6 +1,6 @@
 import "@/components/ui/LegendInputGrid.css";
 import { Text, Tooltip } from "@mantine/core";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type GridCellValue = number | string;
 
@@ -29,6 +29,8 @@ export interface LegendGridCell {
   value: GridCellValue;
   type?: "number" | "text";
   readOnly?: boolean;
+  multiline?: boolean;
+  render?: ReactNode;
   ariaLabel?: string;
   onChange?: (value: GridCellValue) => void;
 }
@@ -118,8 +120,13 @@ function GridInput({
 
   if (cell.readOnly || !onValueChange) {
     return (
-      <div className="legend-grid__readonly" style={getColumnStyleVars(column)}>
-        {String(cell.value)}
+      <div
+        className={`legend-grid__readonly${
+          cell.multiline ? " legend-grid__readonly--multiline" : ""
+        }`}
+        style={getColumnStyleVars(column)}
+      >
+        {cell.render ?? String(cell.value)}
       </div>
     );
   }
@@ -215,7 +222,7 @@ export function LegendInputGrid({
                       cell?.readOnly || !cell?.onChange
                         ? " legend-grid__cell--readonly"
                         : ""
-                    }`}
+                    }${cell?.multiline ? " legend-grid__cell--multiline" : ""}`}
                     style={getColumnStyleVars(column)}
                   >
                     {cell ? <GridInput cell={cell} column={column} /> : null}

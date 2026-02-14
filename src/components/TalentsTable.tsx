@@ -1,7 +1,19 @@
 import { useCharacterStore } from "@/store/characterStore";
 import type { Talent } from "@/types/schemas";
-import { Card, Grid, Stack, Text, TextInput, Textarea } from "@mantine/core";
-import { memo, useEffect } from "react";
+import {
+  ActionIcon,
+  Button,
+  Card,
+  Grid,
+  Group,
+  Modal,
+  Stack,
+  Text,
+  TextInput,
+  Textarea,
+} from "@mantine/core";
+import { Pencil } from "lucide-react";
+import { memo, useEffect, useState } from "react";
 
 const TALENT_LEVELS = [5, 10, 15, 20, 25] as const;
 
@@ -21,6 +33,11 @@ export const TalentsTable = memo(function TalentsTable() {
   const addTalent = useCharacterStore((state) => state.addTalent);
   const updateTalent = useCharacterStore((state) => state.updateTalent);
   const unlockedTiers = TALENT_LEVELS.filter((tier) => tier <= level);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingTier, setEditingTier] = useState<
+    (typeof TALENT_LEVELS)[number] | null
+  >(null);
+  const [draft, setDraft] = useState<Talent>(createTalentForTier(5));
 
   useEffect(() => {
     for (const tier of unlockedTiers) {
@@ -30,6 +47,25 @@ export const TalentsTable = memo(function TalentsTable() {
       }
     }
   }, [talents, unlockedTiers, addTalent]);
+
+  const openEditModal = (tier: (typeof TALENT_LEVELS)[number]) => {
+    const existing = talents.find((talent) => talent.tier === tier);
+    setEditingTier(tier);
+    setDraft(existing ?? createTalentForTier(tier));
+    setIsModalOpen(true);
+  };
+
+  const saveTalent = () => {
+    if (editingTier === null) return;
+    const index = talents.findIndex((talent) => talent.tier === editingTier);
+    if (index === -1) {
+      addTalent({ ...draft, tier: editingTier });
+    } else {
+      updateTalent(index, { ...draft, tier: editingTier });
+    }
+    setIsModalOpen(false);
+    setEditingTier(null);
+  };
 
   return (
     <Stack gap="sm">
@@ -49,36 +85,64 @@ export const TalentsTable = memo(function TalentsTable() {
           return (
             <Grid.Col key={tier} span={{ base: 12, md: 6 }}>
               <Card withBorder padding="md">
-                <Stack gap="xs">
-                  <Text fw={700}>Talent {tier} lvl</Text>
-                  <TextInput
-                    placeholder="Nazwa talentu"
-                    value={talent.name}
-                    onChange={(event) =>
-                      updateTalent(index, {
-                        ...talent,
-                        name: event.currentTarget.value,
-                      })
-                    }
-                  />
-                  <Textarea
-                    placeholder="Opis talentu"
-                    autosize
-                    minRows={2}
-                    value={talent.description}
-                    onChange={(event) =>
-                      updateTalent(index, {
-                        ...talent,
-                        description: event.currentTarget.value,
-                      })
-                    }
-                  />
+                <Stack gap="sm">
+                  <Group justify="space-between" align="flex-start">
+                    <Text fw={700}>Talent {tier} lvl</Text>
+                    <ActionIcon
+                      variant="subtle"
+                      aria-label={`Edytuj talent ${tier}`}
+                      onClick={() => openEditModal(tier)}
+                    >
+                      <Pencil size={16} />
+                    </ActionIcon>
+                  </Group>
+                  <Text size="sm" fw={600}>
+                    {talent.name.trim() || "Brak nazwy"}
+                  </Text>
+                  <Text size="sm" c="dimmed" style={{ whiteSpace: "pre-wrap" }}>
+                    {talent.description.trim() || "Brak opisu."}
+                  </Text>
                 </Stack>
               </Card>
             </Grid.Col>
           );
         })}
       </Grid>
+      <Modal
+        opened={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title={
+          editingTier === null
+            ? "Edytuj talent"
+            : `Edytuj talent ${editingTier} lvl`
+        }
+        centered
+      >
+        <Stack gap="md">
+          <TextInput
+            label="Nazwa talentu"
+            value={draft.name}
+            onChange={(event) =>
+              setDraft({ ...draft, name: event.currentTarget.value })
+            }
+          />
+          <Textarea
+            label="Opis talentu"
+            autosize
+            minRows={3}
+            value={draft.description}
+            onChange={(event) =>
+              setDraft({ ...draft, description: event.currentTarget.value })
+            }
+          />
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setIsModalOpen(false)}>
+              Anuluj
+            </Button>
+            <Button onClick={saveTalent}>Zapisz</Button>
+          </Group>
+        </Stack>
+      </Modal>
     </Stack>
   );
 });

@@ -62,6 +62,10 @@
   background: var(--legend-col-readonly-bg, var(--mantine-color-gray-1));
 }
 
+.legend-grid__cell--multiline {
+  vertical-align: top;
+}
+
 .legend-grid__input {
   width: 100%;
   height: var(--legend-row-height);
@@ -106,6 +110,17 @@
   font-weight: var(--legend-col-readonly-font-weight, 700);
   line-height: 1;
   padding: 0 var(--mantine-spacing-xs);
+}
+
+.legend-grid__readonly--multiline {
+  height: auto;
+  min-height: var(--legend-row-height);
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: pre-wrap;
+  line-height: 1.25;
+  padding: var(--mantine-spacing-xs);
 }
 
 @media (max-width: 48em) {
