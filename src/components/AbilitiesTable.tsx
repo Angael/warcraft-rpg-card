@@ -1,4 +1,9 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
+import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
+import {
+  getRaceAbilityBook,
+  getRaceOrigins,
+} from "@/data/abilities/races/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Ability } from "@/types/schemas";
 import {
@@ -15,6 +20,7 @@ import {
   Select,
   Stack,
   Switch,
+  Tabs,
   Text,
   TextInput,
   Textarea,
@@ -43,11 +49,16 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const addAbility = useCharacterStore((state) => state.addAbility);
   const updateAbility = useCharacterStore((state) => state.updateAbility);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
+  const race = useCharacterStore((state) => state.character.race);
+  const origin = useCharacterStore((state) => state.character.origin);
+  const characterClass = useCharacterStore((state) => state.character.class);
 
   const [filter, setFilter] = useState<AbilityFilter>("all");
   const [sortBy, setSortBy] = useState<AbilitySort>("type");
   const [query, setQuery] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
+  const [bookModalOpen, setBookModalOpen] = useState(false);
+  const [bookQuery, setBookQuery] = useState("");
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [draft, setDraft] = useState<Ability>(createEmptyAbility());
   const effectiveSortBy: AbilitySort = isMobile ? "type" : sortBy;
@@ -102,6 +113,76 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     setEditingIndex(null);
     setDraft(createEmptyAbility());
     setModalOpen(true);
+  };
+
+  const raceBook = useMemo(() => getRaceAbilityBook(race), [race]);
+  const raceOrigins = useMemo(() => getRaceOrigins(race), [race]);
+  const classBook = useMemo(
+    () => getClassAbilityBook(characterClass),
+    [characterClass],
+  );
+  const selectedOrigin = useMemo(() => {
+    if (!raceBook || !origin.trim()) return null;
+    const target = origin.trim().toLocaleLowerCase("pl-PL");
+    return (
+      raceBook.origins.find(
+        (entry) => entry.originName.toLocaleLowerCase("pl-PL") === target,
+      ) ?? null
+    );
+  }, [origin, raceBook]);
+
+  const normalizedBookQuery = bookQuery.trim().toLowerCase();
+
+  const raceBookEntries = useMemo(() => {
+    if (!raceBook) return [];
+
+    const rows = [
+      ...raceBook.baseAbilities.map((entry) => ({
+        source: "Rasa",
+        ability: entry,
+      })),
+      ...(selectedOrigin
+        ? selectedOrigin.abilities.map((entry) => ({
+            source: `Pochodzenie: ${selectedOrigin.originName}`,
+            ability: entry,
+          }))
+        : []),
+    ];
+
+    if (!normalizedBookQuery) return rows;
+    return rows.filter(({ ability }) => {
+      return (
+        ability.name.toLowerCase().includes(normalizedBookQuery) ||
+        ability.description.toLowerCase().includes(normalizedBookQuery)
+      );
+    });
+  }, [raceBook, selectedOrigin, normalizedBookQuery]);
+
+  const classBookEntries = useMemo(() => {
+    if (!normalizedBookQuery) return classBook;
+    return classBook.filter((ability) => {
+      return (
+        ability.name.toLowerCase().includes(normalizedBookQuery) ||
+        ability.description.toLowerCase().includes(normalizedBookQuery) ||
+        ability.school.toLowerCase().includes(normalizedBookQuery)
+      );
+    });
+  }, [classBook, normalizedBookQuery]);
+
+  const addAbilityFromBook = (entry: {
+    name: string;
+    description: string;
+    isPassive: boolean;
+    puCost: number | null;
+  }) => {
+    addAbility({
+      name: entry.name,
+      description: entry.description,
+      isPassive: entry.isPassive,
+      puCost: Math.max(0, entry.puCost ?? 0),
+      hasHelperNote: false,
+      helperNote: "",
+    });
   };
 
   const openEditModal = (index: number) => {
@@ -164,6 +245,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
             ) : null}
           </Group>
           <Group gap="sm">
+            <Button variant="default" onClick={() => setBookModalOpen(true)}>
+              Księga zdolności
+            </Button>
             {!isMobile ? (
               <Badge variant="outline" size="lg">
                 Wykorzystane PU: {totalPuUsed}
@@ -245,6 +329,133 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           Brak zdolności pasujących do filtrów.
         </Text>
       ) : null}
+
+      <Modal
+        opened={bookModalOpen}
+        onClose={() => setBookModalOpen(false)}
+        title="Księga zdolności"
+        centered
+        size="xl"
+      >
+        <Stack gap="md">
+          <TextInput
+            placeholder="Szukaj zdolności..."
+            value={bookQuery}
+            onChange={(event) => setBookQuery(event.currentTarget.value)}
+            rightSection={
+              bookQuery ? (
+                <CloseButton
+                  aria-label="Wyczyść wyszukiwanie"
+                  onClick={() => setBookQuery("")}
+                />
+              ) : null
+            }
+          />
+
+          <Tabs defaultValue="race">
+            <Tabs.List>
+              <Tabs.Tab value="race">Race</Tabs.Tab>
+              <Tabs.Tab value="class">Class</Tabs.Tab>
+            </Tabs.List>
+
+            <Tabs.Panel value="race" pt="sm">
+              <Stack gap="sm">
+                {!raceBook ? (
+                  <Text size="sm" c="dimmed">
+                    Brak księgi rasowej dla rasy: {race || "—"}.
+                  </Text>
+                ) : null}
+                {raceBook && raceOrigins.length > 0 && !selectedOrigin ? (
+                  <Text size="sm" c="dimmed">
+                    Wybierz pochodzenie w zakładce `/info`, aby zobaczyć
+                    zdolności zależne od originu.
+                  </Text>
+                ) : null}
+                {raceBookEntries.map(({ source, ability }, index) => (
+                  <Card
+                    key={`${ability.name}-${index}`}
+                    withBorder
+                    padding="sm"
+                  >
+                    <Group justify="space-between" align="flex-start">
+                      <Stack gap={4}>
+                        <Text fw={700}>{ability.name}</Text>
+                        <Group gap={6}>
+                          <Badge variant="light" color="grape">
+                            {source}
+                          </Badge>
+                          <Badge
+                            variant="light"
+                            color={ability.isPassive ? "blue" : "teal"}
+                          >
+                            {ability.isPassive ? "Pasywna" : "Aktywna"}
+                          </Badge>
+                        </Group>
+                      </Stack>
+                      <Button
+                        size="xs"
+                        onClick={() => addAbilityFromBook(ability)}
+                      >
+                        Dodaj
+                      </Button>
+                    </Group>
+                    <Text size="sm" mt="xs" style={{ whiteSpace: "pre-wrap" }}>
+                      {ability.description || "Brak opisu."}
+                    </Text>
+                  </Card>
+                ))}
+              </Stack>
+            </Tabs.Panel>
+
+            <Tabs.Panel value="class" pt="sm">
+              <Stack gap="sm">
+                {classBook.length === 0 ? (
+                  <Text size="sm" c="dimmed">
+                    Brak księgi klasowej dla klasy: {characterClass || "—"}.
+                  </Text>
+                ) : null}
+                {classBookEntries.map((ability, index) => (
+                  <Card
+                    key={`${ability.name}-${index}`}
+                    withBorder
+                    padding="sm"
+                  >
+                    <Group justify="space-between" align="flex-start">
+                      <Stack gap={4}>
+                        <Text fw={700}>{ability.name}</Text>
+                        <Group gap={6}>
+                          <Badge variant="light" color="indigo">
+                            {ability.school || "Bez szkoły"}
+                          </Badge>
+                          {ability.krag ? (
+                            <Badge variant="outline">Krąg {ability.krag}</Badge>
+                          ) : null}
+                          <Badge variant="outline">{ability.puCost} PU</Badge>
+                          <Badge
+                            variant="light"
+                            color={ability.isPassive ? "blue" : "teal"}
+                          >
+                            {ability.isPassive ? "Pasywna" : "Aktywna"}
+                          </Badge>
+                        </Group>
+                      </Stack>
+                      <Button
+                        size="xs"
+                        onClick={() => addAbilityFromBook(ability)}
+                      >
+                        Dodaj
+                      </Button>
+                    </Group>
+                    <Text size="sm" mt="xs" style={{ whiteSpace: "pre-wrap" }}>
+                      {ability.description || "Brak opisu."}
+                    </Text>
+                  </Card>
+                ))}
+              </Stack>
+            </Tabs.Panel>
+          </Tabs>
+        </Stack>
+      </Modal>
 
       <Modal
         opened={modalOpen}

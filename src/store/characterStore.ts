@@ -146,6 +146,9 @@ const loadFromStorage = (): Character => {
         if (parsed.path === undefined) {
           parsed.path = "";
         }
+        if (parsed.origin === undefined) {
+          parsed.origin = "";
+        }
         if (parsed.faithOrPatron === undefined) {
           parsed.faithOrPatron = "";
         }
@@ -393,6 +396,7 @@ interface CharacterState {
         Character,
         | "name"
         | "race"
+        | "origin"
         | "class"
         | "path"
         | "background"
@@ -1108,6 +1112,13 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     importJSON: (json) => {
       try {
         const parsed = JSON.parse(json);
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          parsed.origin === undefined
+        ) {
+          parsed.origin = "";
+        }
         if (parsed && typeof parsed === "object" && parsed.equipment) {
           if (
             typeof parsed.equipment === "object" &&

@@ -1,4 +1,8 @@
 import {
+  getRaceAbilityBook,
+  getRaceOrigins,
+} from "@/data/abilities/races/raceAbilityBook";
+import {
   WOW_CLASSES,
   WOW_RACES,
   getWowSpecializationsForClass,
@@ -19,10 +23,12 @@ import {
   Textarea,
   Title,
 } from "@mantine/core";
+import { useMemo } from "react";
 
 export function InfoTab() {
   const name = useCharacterStore((state) => state.character.name);
   const race = useCharacterStore((state) => state.character.race);
+  const origin = useCharacterStore((state) => state.character.origin);
   const characterClass = useCharacterStore((state) => state.character.class);
   const path = useCharacterStore((state) => state.character.path);
   const background = useCharacterStore((state) => state.character.background);
@@ -47,6 +53,14 @@ export function InfoTab() {
   const pathIsKnown = isKnownWowSpecialization(path);
   const specializationSuggestions =
     getWowSpecializationsForClass(characterClass);
+  const raceOriginSuggestions = useMemo(() => getRaceOrigins(race), [race]);
+  const raceHasOrigins = raceOriginSuggestions.length > 0;
+  const originIsKnown = raceOriginSuggestions.some(
+    (knownOrigin) =>
+      knownOrigin.toLocaleLowerCase("pl-PL") ===
+      origin.trim().toLocaleLowerCase("pl-PL"),
+  );
+  const raceHasAbilityBook = Boolean(getRaceAbilityBook(race));
 
   return (
     <Stack gap="lg">
@@ -76,9 +90,32 @@ export function InfoTab() {
                 placeholder="Wpisz rasę"
                 data={WOW_RACES}
                 value={race}
-                onChange={(e) => updateBasicInfo({ race: e })}
+                onChange={(value) =>
+                  updateBasicInfo({ race: value, origin: "" })
+                }
                 rightSection={
-                  raceIsKnown ? (
+                  raceIsKnown || raceHasAbilityBook ? (
+                    <Text c="green.7" fw={700}>
+                      ✓
+                    </Text>
+                  ) : undefined
+                }
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
+              <Autocomplete
+                label="Pochodzenie"
+                placeholder={
+                  raceHasOrigins
+                    ? "Wpisz pochodzenie"
+                    : "Brak wariantów pochodzenia dla tej rasy"
+                }
+                data={raceOriginSuggestions}
+                value={origin}
+                disabled={!raceHasOrigins}
+                onChange={(value) => updateBasicInfo({ origin: value })}
+                rightSection={
+                  raceHasOrigins && originIsKnown ? (
                     <Text c="green.7" fw={700}>
                       ✓
                     </Text>

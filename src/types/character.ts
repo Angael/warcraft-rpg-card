@@ -45,6 +45,7 @@ export interface Character {
   // Basic info
   name: string;
   race: string;
+  origin: string;
   class: string;
   path: string;
   background: string;
@@ -94,6 +95,7 @@ export const validateCharacter = (data: unknown): data is Character => {
     return (
       typeof char.name === "string" &&
       typeof char.race === "string" &&
+      typeof char.origin === "string" &&
       typeof char.class === "string" &&
       typeof char.path === "string" &&
       typeof char.background === "string" &&
@@ -122,6 +124,7 @@ export const characterSchema = (data: unknown): Character => {
 export const createDefaultCharacter = (): Character => ({
   name: "Nowy Bohater",
   race: "Człowiek",
+  origin: "",
   class: "Wojownik",
   path: "",
   background: "",
