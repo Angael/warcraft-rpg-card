@@ -5,6 +5,25 @@ export interface ClassAbilityBookEntry {
   puCost: number;
   krag: number | null;
   school: string;
+  /** Ability granted for free at character creation. true = always given, "choice" = pick one from a group */
+  isStarter?: true | "choice";
+}
+
+export interface ClassStartingData {
+  /** Characteristic bonuses, e.g. { WS: 2, STR: 2 }. */
+  stats: Partial<Record<string, number>>;
+  /** Optional choice stat: player picks one from this list */
+  choiceStats?: { options: string[]; bonus: number };
+  /** Free basic skills */
+  basicSkills: string[];
+  /** Extra free PU to spend on basic skills */
+  freePUBasic: number;
+  /** Free combat skills */
+  combatSkills: string[];
+  /** Free advanced skills */
+  advancedSkills: string[];
+  /** Optional choice for advanced skills */
+  advancedSkillChoice?: { options: string[][]; pick: number };
 }
 
 export const CLASS_ABILITY_BOOK = {
@@ -17,6 +36,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "FURIA",
+      isStarter: true,
     },
     {
       name: "Walka oburącz",
@@ -161,6 +181,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "ORĘŻ",
+      isStarter: true,
     },
     {
       name: "Triumf",
@@ -170,6 +191,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "ORĘŻ",
+      isStarter: true,
     },
     {
       name: "Okrzyk bitewny",
@@ -482,6 +504,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "ŚWIATŁO",
+      isStarter: "choice",
     },
     {
       name: "Obdarowanie Wiarą",
@@ -838,6 +861,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "POMSTA",
+      isStarter: "choice",
     },
     {
       name: "Egzorcysta",
@@ -1009,6 +1033,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "STRZELECTWO",
+      isStarter: "choice",
     },
     {
       name: "Rykoszet",
@@ -1152,6 +1177,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "PRZETRWANIE",
+      isStarter: "choice",
     },
     {
       name: "Wyczucie Zagrożenia",
@@ -1321,6 +1347,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "WŁADZA NAD ZWIERZĘTAMI",
+      isStarter: true,
     },
     {
       name: "Trik",
@@ -1877,6 +1904,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "ŚWIATŁO",
+      isStarter: "choice",
     },
     {
       name: "Porażenie",
@@ -2057,6 +2085,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "DYSCYPLINA",
+      isStarter: true,
     },
     {
       name: "Pokuta",
@@ -2219,6 +2248,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "CIEŃ",
+      isStarter: "choice",
     },
     {
       name: "Wejrzenie w cienie",
@@ -2428,6 +2458,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "CHODZĄCY PO WIETRZE",
+      isStarter: "choice",
     },
     {
       name: "Cios Ręki Włóczni",
@@ -2579,6 +2610,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "TKANIE MGIEŁ",
+      isStarter: "choice",
     },
     {
       name: "Mgła Wojny",
@@ -2758,6 +2790,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "GORZELNIK",
+      isStarter: "choice",
     },
     {
       name: "Mityczna głowa",
@@ -3219,6 +3252,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "ODNOWIENIE",
+      isStarter: true,
     },
     {
       name: "Dar Natury",
@@ -3381,6 +3415,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "HARMONIA ŻYWIOŁÓW",
+      isStarter: true,
     },
     {
       name: "Rytuał Komunikacji",
@@ -3534,6 +3569,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "POWIETRZE",
+      isStarter: true,
     },
     {
       name: "Rozwidlona Błyskawica",
@@ -4273,6 +4309,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "ZNISZCZENIE",
+      isStarter: "choice",
     },
     {
       name: "Stożek Promieni Spaczenia",
@@ -4578,6 +4615,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "DEMONOLOGIA",
+      isStarter: "choice",
     },
     {
       name: "Przywołanie Impów",
@@ -4867,6 +4905,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "KSIĘGA OGNIA",
+      isStarter: "choice",
     },
     {
       name: "Podpalenie",
@@ -5019,6 +5058,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "KSIĘGA MROZU",
+      isStarter: "choice",
     },
     {
       name: "Zamarznięcie",
@@ -5171,6 +5211,7 @@ export const CLASS_ABILITY_BOOK = {
       puCost: 1,
       krag: 1,
       school: "KSIĘGA MOCY TAJEMNYCH",
+      isStarter: true,
     },
     {
       name: "Tajemne pociski",
@@ -7272,4 +7313,165 @@ export const getClassAbilityBook = (
     }
   }
   return [];
+};
+
+/**
+ * Starting characteristics, skills and free PU for each class.
+ * Source: warcraft-rpg-9.2.0.txt, lines 3215-3463 (class descriptions)
+ */
+export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
+  Wojownik: {
+    // Cechy: +2 WS, +2 STR, +2 STA lub +2 CHA
+    stats: { WS: 2, STR: 2 },
+    choiceStats: { options: ["STA", "CHA"], bonus: 2 },
+    basicSkills: [
+      "Atletyka (1)",
+      "Atletyka (2)",
+      "Zastraszanie (1)",
+      "Przesłuchiwanie (1)",
+    ],
+    freePUBasic: 3,
+    combatSkills: ["Parada (1)", "Wytrzymałość (1)", "Sztuki Walki (1)"],
+    advancedSkills: [
+      "Mistrzostwo Broni Białej (1)",
+      "Mistrzostwo Broni Białej (2)",
+    ],
+  },
+  Paladyn: {
+    // Cechy: +2 WS, +2 SPT, +2 STA lub +2 CHA
+    stats: { WS: 2, SPT: 2 },
+    choiceStats: { options: ["STA", "CHA"], bonus: 2 },
+    basicSkills: [
+      "Przekonywanie & Dyplomacja (1)",
+      "Jeździectwo (1)",
+      "Pierwsza Pomoc & Medycyna (1)",
+    ],
+    freePUBasic: 3,
+    combatSkills: ["Wytrzymałość (1)", "Wyczucie Aury (1)", "Parada (1)"],
+    advancedSkills: ["Mistrzostwo Broni Białej (1)", "Sztuka Magiczna (1)"],
+  },
+  Łowca: {
+    // Cechy: +2 AGY, +2 PER, +2 CHA
+    stats: { AGY: 2, PER: 2, CHA: 2 },
+    basicSkills: [
+      "Sztuka Przetrwania (1)",
+      "Sztuka Przetrwania (2)",
+      "Akrobatyka (1)",
+      "Pierwsza Pomoc (1)",
+      "Pływanie (1)",
+    ],
+    freePUBasic: 2,
+    combatSkills: ["Unik (1)", "Spostrzegawczość (1)"],
+    advancedSkills: [],
+    advancedSkillChoice: {
+      options: [
+        ["Mistrzostwo Broni Białej (1)", "Mistrzostwo Broni Białej (2)"],
+        [
+          "Mistrzostwo Broni Strzeleckiej (1)",
+          "Mistrzostwo Broni Strzeleckiej (2)",
+        ],
+      ],
+      pick: 1,
+    },
+  },
+  Łotr: {
+    // Cechy: +2 AGY, +2 PER, +2 SPT
+    stats: { AGY: 2, PER: 2, SPT: 2 },
+    basicSkills: [
+      "Przeszukiwanie (1)",
+      "Otwieranie Zamków (1)",
+      "Kuglarstwo (1)",
+    ],
+    freePUBasic: 5,
+    combatSkills: [
+      "Ukrycie (1)",
+      "Spostrzegawczość (1)",
+      "Unik (1)",
+      "Parada (1)",
+    ],
+    advancedSkills: [],
+    advancedSkillChoice: {
+      options: [
+        ["Mistrzostwo Broni Białej (1)"],
+        ["Mistrzostwo Broni Strzeleckiej (1)"],
+        ["Sztuka Magiczna (1)"],
+      ],
+      pick: 1,
+    },
+  },
+  Kapłan: {
+    // Cechy: +4 SPT, +2 CHA
+    stats: { SPT: 4, CHA: 2 },
+    basicSkills: [
+      "Przekonywanie & Dyplomacja (1)",
+      "Mistycyzm (1)",
+      "Pierwsza Pomoc & Medycyna (1)",
+    ],
+    freePUBasic: 3,
+    combatSkills: ["Wyczucie Aury (1)", "Koncentracja (1)"],
+    advancedSkills: ["Sztuka Magiczna (1)", "Sztuka Magiczna (2)"],
+  },
+  Mnich: {
+    // Cechy: +3 AGY, +3 SPT
+    stats: { AGY: 3, SPT: 3 },
+    basicSkills: [
+      "Atletyka (1)",
+      "Pierwsza Pomoc & Medycyna (1)",
+      "Akrobatyka (1)",
+    ],
+    freePUBasic: 2,
+    combatSkills: [
+      "Wyczucie Aury (1)",
+      "Koncentracja (1)",
+      "Wytrzymałość (1)",
+      "Sztuki Walki (1)",
+    ],
+    advancedSkills: ["Mistrzostwo Broni Białej (1)", "Sztuka Magiczna (1)"],
+  },
+  Druid: {
+    // Cechy: +2 AGY, +2 SPT, +2 STA
+    stats: { AGY: 2, SPT: 2, STA: 2 },
+    basicSkills: [
+      "Sztuka Przetrwania (1)",
+      "Wiedza o Świecie (1)",
+      "Zastraszanie (1)",
+    ],
+    freePUBasic: 3,
+    combatSkills: ["Ukrycie (1)", "Wytrzymałość (1)", "Unik (1)"],
+    advancedSkills: ["Mistrzostwo Broni Białej (1)", "Sztuka Magiczna (1)"],
+  },
+  Szaman: {
+    // Cechy: +2 WS, +2 INT, +2 SPT
+    stats: { WS: 2, INT: 2, SPT: 2 },
+    basicSkills: [
+      "Wiedza o Świecie (1)",
+      "Sztuka Przetrwania (1)",
+      "Mistycyzm (1)",
+    ],
+    freePUBasic: 3,
+    combatSkills: ["Unik (1)", "Parada (1)", "Wyczucie Aury (1)"],
+    advancedSkills: ["Mistrzostwo Broni Białej (1)", "Sztuka Magiczna (1)"],
+  },
+  Czarnoksiężnik: {
+    // Cechy: +2 INT, +2 SPT, +2 STA lub +2 CHA
+    stats: { INT: 2, SPT: 2 },
+    choiceStats: { options: ["STA", "CHA"], bonus: 2 },
+    basicSkills: ["Mistycyzm (1)", "Wiedza o Świecie (1)", "Blefowanie (1)"],
+    freePUBasic: 3,
+    combatSkills: ["Wyczucie Aury (1)", "Wytrzymałość (1)", "Ukrycie (1)"],
+    advancedSkills: ["Sztuka Magiczna (1)", "Sztuka Magiczna (2)"],
+  },
+  Mag: {
+    // Cechy: +3 INT, +3 SPT
+    stats: { INT: 3, SPT: 3 },
+    basicSkills: [
+      "Mistycyzm (1)",
+      "Przekonywanie & Dyplomacja (1)",
+      "Wiedza o Świecie (1)",
+      "Zbieranie Informacji (1)",
+    ],
+    freePUBasic: 2,
+    combatSkills: ["Wyczucie Aury (1)", "Koncentracja (1)"],
+    advancedSkills: ["Sztuka Magiczna (1)", "Sztuka Magiczna (2)"],
+  },
 };
