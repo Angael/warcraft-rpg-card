@@ -78,10 +78,7 @@ export function SkillsTab() {
         <TalentsTable />
       </Card>
 
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Punkty Umiejętności
-        </Title>
+      <Card withBorder padding="sm">
         <SkillPointsPanel />
       </Card>
     </Stack>

@@ -9,6 +9,10 @@
     light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
   border-radius: var(--mantine-radius-sm);
 
+  .mantine-Accordion-control:hover {
+    background-color: white;
+  }
+
   &[data-active] {
     z-index: 1;
     background-color: var(--mantine-color-body);

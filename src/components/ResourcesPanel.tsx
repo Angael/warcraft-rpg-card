@@ -249,16 +249,32 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
             />
           </Grid.Col>
         </Grid>
-        <Group justify="flex-end" className="mt-4">
-          <Button variant="default" onClick={() => setModalOpen(false)}>
-            Anuluj
-          </Button>
-          <Button
-            onClick={saveOtherResource}
-            disabled={draftName.trim().length === 0 || draftMax <= 0}
-          >
-            Zapisz
-          </Button>
+        <Group justify="space-between" className="mt-4">
+          {isOtherResourceConfigured ? (
+            <Button
+              variant="subtle"
+              color="red"
+              onClick={() => {
+                updateOtherResource({ name: "", current: 0, max: 0 });
+                setModalOpen(false);
+              }}
+            >
+              Usuń zasób
+            </Button>
+          ) : (
+            <div />
+          )}
+          <Group gap="sm">
+            <Button variant="default" onClick={() => setModalOpen(false)}>
+              Anuluj
+            </Button>
+            <Button
+              onClick={saveOtherResource}
+              disabled={draftName.trim().length === 0 || draftMax <= 0}
+            >
+              Zapisz
+            </Button>
+          </Group>
         </Group>
       </Modal>
     </>

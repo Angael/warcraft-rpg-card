@@ -1,6 +1,6 @@
 import {
   getRaceAbilityBook,
-  getRaceOrigins
+  getRaceOrigins,
 } from "@/data/abilities/races/raceAbilityBook";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import {
@@ -9,7 +9,7 @@ import {
   getWowSpecializationsForClass,
   isKnownWowClass,
   isKnownWowRace,
-  isKnownWowSpecialization
+  isKnownWowSpecialization,
 } from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -24,7 +24,7 @@ import {
   TextInput,
   Textarea,
   Title,
-  Tooltip
+  Tooltip,
 } from "@mantine/core";
 import { useMemo } from "react";
 import classes from "./InfoTab.module.css";
@@ -37,7 +37,7 @@ export function InfoTab() {
   const path = useCharacterStore((state) => state.character.path);
   const background = useCharacterStore((state) => state.character.background);
   const faithOrPatron = useCharacterStore(
-    (state) => state.character.faithOrPatron
+    (state) => state.character.faithOrPatron,
   );
   const affiliation = useCharacterStore((state) => state.character.affiliation);
   const profession = useCharacterStore((state) => state.character.profession);
@@ -46,11 +46,11 @@ export function InfoTab() {
   const manias = useCharacterStore((state) => state.character.manias);
   const notes = useCharacterStore((state) => state.character.notes);
   const physicalAttributes = useCharacterStore(
-    (state) => state.character.physicalAttributes
+    (state) => state.character.physicalAttributes,
   );
   const updateBasicInfo = useCharacterStore((state) => state.updateBasicInfo);
   const updatePhysicalAttributes = useCharacterStore(
-    (state) => state.updatePhysicalAttributes
+    (state) => state.updatePhysicalAttributes,
   );
   const raceIsKnown = isKnownWowRace(race);
   const classIsKnown = isKnownWowClass(characterClass);
@@ -62,7 +62,7 @@ export function InfoTab() {
   const originIsKnown = raceOriginSuggestions.some(
     (knownOrigin) =>
       knownOrigin.toLocaleLowerCase("pl-PL") ===
-      origin.trim().toLocaleLowerCase("pl-PL")
+      origin.trim().toLocaleLowerCase("pl-PL"),
   );
   const raceHasAbilityBook = Boolean(getRaceAbilityBook(race));
 
@@ -330,7 +330,7 @@ export function InfoTab() {
                     value={physicalAttributes.height}
                     onChange={(e) =>
                       updatePhysicalAttributes({
-                        height: e.currentTarget.value
+                        height: e.currentTarget.value,
                       })
                     }
                   />
@@ -342,7 +342,7 @@ export function InfoTab() {
                     value={physicalAttributes.weight}
                     onChange={(e) =>
                       updatePhysicalAttributes({
-                        weight: e.currentTarget.value
+                        weight: e.currentTarget.value,
                       })
                     }
                   />
@@ -367,7 +367,7 @@ export function InfoTab() {
                 value={physicalAttributes.appearance}
                 onChange={(e) =>
                   updatePhysicalAttributes({
-                    appearance: e.currentTarget.value
+                    appearance: e.currentTarget.value,
                   })
                 }
               />
