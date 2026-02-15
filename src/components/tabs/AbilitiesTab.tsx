@@ -1,10 +1,19 @@
 import { AbilitiesTable } from "@/components/AbilitiesTable";
+import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import {
   CLASS_BUM_FORMULA_BY_CLASS,
   calculateClassBUM,
 } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
-import { Card, NumberInput, Table, Text, Title, Tooltip } from "@mantine/core";
+import {
+  Card,
+  NumberInput,
+  Stack,
+  Table,
+  Text,
+  Title,
+  Tooltip,
+} from "@mantine/core";
 
 export function AbilitiesTab() {
   const characterClass = useCharacterStore((state) => state.character.class);
@@ -45,49 +54,61 @@ export function AbilitiesTab() {
     : "Brak wzoru dla tej klasy";
 
   return (
-    <Card withBorder padding="md">
-      <Title order={3} className="mb-4">
-        Zdolności
-      </Title>
-      <Text size="sm" c="dimmed" className="mb-4">
-        Zarządzaj aktywnymi i pasywnymi zdolnościami postaci.
-      </Text>
-      <Table withTableBorder withColumnBorders className="mb-4">
-        <Table.Thead>
-          <Table.Tr>
-            <Table.Th>Bazowe UM</Table.Th>
-            <Table.Th>Sztuka Magiczna (ranga * 10)</Table.Th>
-            <Table.Th>Bonus UM z ekwipunku</Table.Th>
-            <Tooltip
-              withArrow
-              label="Jest to biegłość, z jaką bohater posługuje się szeroko rozumianą magią."
-            >
-              <Table.Th>Umiejętności Magiczne (UM)</Table.Th>
-            </Tooltip>
-          </Table.Tr>
-        </Table.Thead>
-        <Table.Tbody>
-          <Table.Tr>
-            <Table.Td>{baseBUM.toFixed(1)}%</Table.Td>
-            <Table.Td>{smFromRank}%</Table.Td>
-            <Table.Td>
-              <NumberInput
-                value={bumBonusFromEquipment}
-                min={0}
-                step={1}
-                onChange={(value) =>
-                  updateBumBonusFromEquipment(Number(value) || 0)
-                }
-              />
-            </Table.Td>
-            <Table.Td fw={700}>{umValue.toFixed(1)}%</Table.Td>
-          </Table.Tr>
-        </Table.Tbody>
-      </Table>
-      <Text size="xs" c="dimmed" className="mb-4">
-        BUM: {bumFormula} | UM = BUM + SM + dodatkowe modyfikatory
-      </Text>
-      <AbilitiesTable />
-    </Card>
+    <Stack gap="lg">
+      <Card withBorder padding="md">
+        <Title order={3} className="mb-4">
+          Umiejętności Magiczne (UM)
+        </Title>
+        <Table withTableBorder withColumnBorders className="mb-4">
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>Bazowe UM</Table.Th>
+              <Table.Th>Sztuka Magiczna (ranga * 10)</Table.Th>
+              <Table.Th>Bonus UM z ekwipunku</Table.Th>
+              <Tooltip
+                withArrow
+                label="Jest to biegłość, z jaką bohater posługuje się szeroko rozumianą magią."
+              >
+                <Table.Th>UM (suma)</Table.Th>
+              </Tooltip>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            <Table.Tr>
+              <Table.Td>{baseBUM.toFixed(1)}%</Table.Td>
+              <Table.Td>{smFromRank}%</Table.Td>
+              <Table.Td>
+                <NumberInput
+                  value={bumBonusFromEquipment}
+                  min={0}
+                  step={1}
+                  onChange={(value) =>
+                    updateBumBonusFromEquipment(Number(value) || 0)
+                  }
+                />
+              </Table.Td>
+              <Table.Td fw={700}>{umValue.toFixed(1)}%</Table.Td>
+            </Table.Tr>
+          </Table.Tbody>
+        </Table>
+        <Text size="xs" c="dimmed">
+          BUM: {bumFormula} | UM = BUM + SM + dodatkowe modyfikatory
+        </Text>
+      </Card>
+
+      <Card withBorder padding="md">
+        <Title order={3} className="mb-4">
+          Zdolności
+        </Title>
+        <Text size="sm" c="dimmed" className="mb-4">
+          Zarządzaj aktywnymi i pasywnymi zdolnościami postaci.
+        </Text>
+        <AbilitiesTable />
+      </Card>
+
+      <Card withBorder padding="sm">
+        <SkillPointsPanel />
+      </Card>
+    </Stack>
   );
 }

@@ -3,16 +3,12 @@ import { ResourcesPanel } from "@/components/ResourcesPanel";
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { WeaponsTable } from "@/components/WeaponsTable";
 import {
-  applyExperienceCoefficient,
   calculateCourage,
   calculateCriticalHitChance,
-  calculateExperienceCoefficient,
-  calculateLevelUps,
   calculateShotRange,
   calculateSkillChance,
   calculateSpeed,
   calculateThrowRange,
-  calculateXPForNextLevel,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
@@ -23,9 +19,7 @@ import {
   Card,
   Grid,
   Group,
-  Modal,
   NumberInput,
-  Progress,
   Stack,
   Switch,
   Table,
@@ -103,13 +97,6 @@ function StatTable({ title, rows }: StatTableProps) {
 export function CombatTab() {
   const [fightMode, setFightMode] = useState(false);
   const [modeCardHovered, setModeCardHovered] = useState(false);
-  const [isSetExperienceModalOpen, setIsSetExperienceModalOpen] =
-    useState(false);
-  const [isAddExperienceModalOpen, setIsAddExperienceModalOpen] =
-    useState(false);
-  const [setLevelDraft, setSetLevelDraft] = useState(1);
-  const [setCurrentXPDraft, setSetCurrentXPDraft] = useState(0);
-  const [addRawXPDraft, setAddRawXPDraft] = useState(0);
   const combatStats = useCharacterStore((state) => state.character.combatStats);
   const skills = useCharacterStore((state) => state.character.skills);
   const armorPieces = useCharacterStore(
@@ -136,7 +123,6 @@ export function CombatTab() {
   const updateCombatStats = useCharacterStore(
     (state) => state.updateCombatStats,
   );
-  const updateExperience = useCharacterStore((state) => state.updateExperience);
 
   const ws = getCharacteristicTotal("WS");
   const str = getCharacteristicTotal("STR");
@@ -144,13 +130,10 @@ export function CombatTab() {
   const sta = getCharacteristicTotal("STA");
   const spt = getCharacteristicTotal("SPT");
   const per = getCharacteristicTotal("PER");
-  const intTotal = getCharacteristicTotal("INT");
   const courage = calculateCourage(experience.level, spt);
   const suggestedArmor = Math.floor(
     armorPieces.reduce((sum, piece) => sum + (piece.armorValue || 0), 0),
   );
-  const expCoefficient = calculateExperienceCoefficient(intTotal);
-  const nextLevelXP = calculateXPForNextLevel(experience.level);
 
   const getBattleSkillBonus = (name: string): number =>
     skills.find((skill) => skill.name === name)?.bonus ?? 0;
@@ -254,57 +237,6 @@ export function CombatTab() {
     updateResource("stamina", { current: stamina.max });
     updateOtherResource({ current: other.max });
   };
-
-  const openSetExperienceModal = () => {
-    setSetLevelDraft(experience.level);
-    setSetCurrentXPDraft(experience.currentXP);
-    setIsSetExperienceModalOpen(true);
-  };
-
-  const openAddExperienceModal = () => {
-    setAddRawXPDraft(experience.sessionRawXP);
-    setIsAddExperienceModalOpen(true);
-  };
-
-  const saveSetExperience = () => {
-    const normalizedLevel = Math.min(
-      25,
-      Math.max(1, Math.floor(setLevelDraft)),
-    );
-    updateExperience({
-      level: normalizedLevel,
-      currentXP: Math.max(0, Math.floor(setCurrentXPDraft)),
-    });
-    setIsSetExperienceModalOpen(false);
-  };
-
-  const addExperienceFromModal = () => {
-    const rawXP = Math.max(0, Math.floor(addRawXPDraft));
-    const effectiveXP = applyExperienceCoefficient(rawXP, intTotal);
-    if (effectiveXP <= 0) return;
-    const projected = calculateLevelUps(
-      experience.level,
-      experience.currentXP,
-      effectiveXP,
-    );
-    updateExperience({
-      level: projected.newLevel,
-      currentXP: projected.remainingXP,
-      sessionRawXP: 0,
-    });
-    setIsAddExperienceModalOpen(false);
-  };
-
-  const addModalEffectiveXP = applyExperienceCoefficient(
-    addRawXPDraft,
-    intTotal,
-  );
-  const addModalProjected = calculateLevelUps(
-    experience.level,
-    experience.currentXP,
-    addModalEffectiveXP,
-  );
-  const addModalLevelsGained = addModalProjected.newLevel - experience.level;
 
   return (
     <Stack gap="lg">
@@ -575,140 +507,6 @@ export function CombatTab() {
           <SkillPointsPanel />
         </Card>
       ) : null}
-
-      {!fightMode ? (
-        <Card withBorder padding="md">
-          <Group justify="space-between" align="center" className="mb-4">
-            <Title order={3}>Doświadczenie</Title>
-            <Group>
-              <Button variant="default" onClick={openSetExperienceModal}>
-                Ustaw
-              </Button>
-              <Button onClick={openAddExperienceModal}>Dodaj</Button>
-            </Group>
-          </Group>
-          <Stack gap="md">
-            <Group justify="space-between" align="center">
-              <Text fw={700}>Aktualny poziom: {experience.level}</Text>
-              <Text size="sm" c="dimmed">
-                Współczynnik:{" "}
-                <Tooltip
-                  label={GAME_TOOLTIPS.wspolczynnikDoswiadczenia}
-                  multiline
-                  maw={460}
-                  withArrow
-                >
-                  <Text span style={{ cursor: "help" }}>
-                    {expCoefficient}%
-                  </Text>
-                </Tooltip>
-              </Text>
-            </Group>
-            <div>
-              <Group justify="space-between" className="mb-1">
-                <Text size="sm">Postęp do poziomu {experience.level + 1}</Text>
-                <Text size="sm" c="dimmed">
-                  {experience.currentXP} / {nextLevelXP} PD
-                </Text>
-              </Group>
-              <Progress
-                value={Math.min(
-                  100,
-                  (experience.currentXP / nextLevelXP) * 100,
-                )}
-                size="lg"
-                radius="md"
-                color="blue"
-              />
-            </div>
-          </Stack>
-        </Card>
-      ) : null}
-
-      <Modal
-        opened={isSetExperienceModalOpen}
-        onClose={() => setIsSetExperienceModalOpen(false)}
-        title="Ustaw doświadczenie"
-        centered
-      >
-        <Stack gap="md">
-          <NumberInput
-            label="Poziom"
-            min={1}
-            max={25}
-            value={setLevelDraft}
-            onChange={(value) =>
-              setSetLevelDraft(Math.floor(Number(value) || 1))
-            }
-          />
-          <NumberInput
-            label="Punkty doświadczenia"
-            min={0}
-            value={setCurrentXPDraft}
-            onChange={(value) =>
-              setSetCurrentXPDraft(Math.floor(Number(value) || 0))
-            }
-          />
-          <Group justify="flex-end">
-            <Button
-              variant="default"
-              onClick={() => setIsSetExperienceModalOpen(false)}
-            >
-              Anuluj
-            </Button>
-            <Button onClick={saveSetExperience}>Zapisz</Button>
-          </Group>
-        </Stack>
-      </Modal>
-
-      <Modal
-        opened={isAddExperienceModalOpen}
-        onClose={() => setIsAddExperienceModalOpen(false)}
-        title="Dodaj doświadczenie"
-        centered
-      >
-        <Stack gap="md">
-          <NumberInput
-            label="Surowe PD z sesji"
-            min={0}
-            value={addRawXPDraft}
-            onChange={(value) =>
-              setAddRawXPDraft(Math.floor(Number(value) || 0))
-            }
-          />
-          <Group justify="space-between">
-            <Text size="sm" c="dimmed">
-              Po mnożniku: {addModalEffectiveXP} PD
-            </Text>
-            {addModalLevelsGained > 0 ? (
-              <Badge variant="filled" color="green">
-                +{addModalLevelsGained} poziom
-                {addModalLevelsGained === 1 ? "" : "y"}
-              </Badge>
-            ) : null}
-          </Group>
-          {addRawXPDraft > 0 ? (
-            <Text size="xs" c="dimmed">
-              Po dodaniu: poziom {addModalProjected.newLevel},{" "}
-              {addModalProjected.remainingXP} PD
-            </Text>
-          ) : null}
-          <Group justify="flex-end">
-            <Button
-              variant="default"
-              onClick={() => setIsAddExperienceModalOpen(false)}
-            >
-              Anuluj
-            </Button>
-            <Button
-              disabled={addRawXPDraft <= 0}
-              onClick={addExperienceFromModal}
-            >
-              Dodaj doświadczenie
-            </Button>
-          </Group>
-        </Stack>
-      </Modal>
     </Stack>
   );
 }

@@ -8,6 +8,7 @@ import {
   SKILL_REFERENCES,
   type SkillCategory,
   clampSkillRank,
+  getMaxRankForLevel,
   getSkillBonusForRank,
   getSkillEffectAtRank,
   getSkillEffectForRank,
@@ -177,6 +178,7 @@ export const SkillsTable = memo(function SkillsTable({
   showUnlearnedEffects = false,
 }: SkillsTableProps) {
   const skills = useCharacterStore((state) => state.character.skills);
+  const level = useCharacterStore((state) => state.character.experience.level);
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
@@ -286,6 +288,7 @@ export const SkillsTable = memo(function SkillsTable({
       const skill = getSkill(reference.name);
       const rank = clampSkillRank(reference, skill?.rank ?? 0);
       const bonus = getSkillBonusForRank(reference, rank);
+      const maxRank = getMaxRankForLevel(reference.category, level);
 
       return {
         key: reference.key,
@@ -300,6 +303,8 @@ export const SkillsTable = memo(function SkillsTable({
           rank: {
             value: rank,
             type: "number",
+            min: 0,
+            max: maxRank,
             ariaLabel: `${reference.name} ranga`,
             onChange: (value) => updateRank(reference, Number(value) || 0),
           },
@@ -332,6 +337,7 @@ export const SkillsTable = memo(function SkillsTable({
       const skill = getSkill(reference.name);
       const rank = clampSkillRank(reference, skill?.rank ?? 0);
       const bonus = getSkillBonusForRank(reference, rank);
+      const maxRank = getMaxRankForLevel(reference.category, level);
 
       return {
         key: reference.key,
@@ -341,6 +347,8 @@ export const SkillsTable = memo(function SkillsTable({
           rank: {
             value: rank,
             type: "number",
+            min: 0,
+            max: maxRank,
             ariaLabel: `${reference.name} ranga`,
             onChange: (value) => updateRank(reference, Number(value) || 0),
           },

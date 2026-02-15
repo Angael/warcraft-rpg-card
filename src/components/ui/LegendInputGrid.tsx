@@ -32,6 +32,8 @@ export interface LegendGridCell {
   multiline?: boolean;
   render?: ReactNode;
   ariaLabel?: string;
+  min?: number;
+  max?: number;
   onChange?: (value: GridCellValue) => void;
 }
 
@@ -138,11 +140,16 @@ function GridInput({
       inputMode={isNumber ? "numeric" : "text"}
       aria-label={cell.ariaLabel}
       value={displayValue}
+      min={isNumber ? cell.min : undefined}
+      max={isNumber ? cell.max : undefined}
       style={getColumnStyleVars(column)}
       onChange={(event) => {
         if (isNumber) {
           const next = event.currentTarget.value;
-          onValueChange(next === "" ? 0 : Number(next));
+          let num = next === "" ? 0 : Number(next);
+          if (cell.min !== undefined) num = Math.max(cell.min, num);
+          if (cell.max !== undefined) num = Math.min(cell.max, num);
+          onValueChange(num);
           return;
         }
         onValueChange(event.currentTarget.value);

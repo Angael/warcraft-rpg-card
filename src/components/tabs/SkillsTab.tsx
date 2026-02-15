@@ -1,8 +1,10 @@
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { SkillsTable } from "@/components/SkillsTable";
 import { TalentsTable } from "@/components/TalentsTable";
-import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { getMaxRankForLevel } from "@/lib/skillReferenceData";
+import { useCharacterStore } from "@/store/characterStore";
 import {
+  Badge,
   Card,
   Group,
   Paper,
@@ -10,19 +12,28 @@ import {
   Switch,
   Text,
   Title,
-  Tooltip,
 } from "@mantine/core";
 import { useState } from "react";
 
 export function SkillsTab() {
   const [showBattleUnlearned, setShowBattleUnlearned] = useState(false);
   const [showBasicUnlearned, setShowBasicUnlearned] = useState(false);
+  const level = useCharacterStore((state) => state.character.experience.level);
+
+  const battleMax = getMaxRankForLevel("battle", level);
+  const basicMax = getMaxRankForLevel("basic", level);
+  const advancedMax = getMaxRankForLevel("advanced", level);
 
   return (
     <Stack gap="lg">
       <Paper withBorder p="md" radius="md">
         <Group justify="space-between" mb="sm">
-          <Title order={3}>Umiejętności bitewne</Title>
+          <Group gap="xs">
+            <Title order={3}>Umiejętności bitewne</Title>
+            <Badge variant="light" color="gray" size="sm">
+              maks. ranga: {battleMax}
+            </Badge>
+          </Group>
           <Switch
             label="Zobacz wszystkie efekty"
             checked={showBattleUnlearned}
@@ -40,7 +51,12 @@ export function SkillsTab() {
 
       <Paper withBorder p="md" radius="md">
         <Group justify="space-between" mb="sm">
-          <Title order={3}>Umiejętności podstawowe</Title>
+          <Group gap="xs">
+            <Title order={3}>Umiejętności podstawowe</Title>
+            <Badge variant="light" color="gray" size="sm">
+              maks. ranga: {basicMax}
+            </Badge>
+          </Group>
           <Switch
             label="Zobacz wszystkie efekty"
             checked={showBasicUnlearned}
@@ -57,13 +73,11 @@ export function SkillsTab() {
       </Paper>
 
       <Paper withBorder p="md" radius="md">
-        <Group justify="space-between" mb="sm">
+        <Group gap="xs" mb="sm">
           <Title order={3}>Umiejętności zaawansowane</Title>
-          <Tooltip label={GAME_TOOLTIPS.um} multiline maw={460} withArrow>
-            <Text size="sm" fw={600} style={{ cursor: "help" }}>
-              UM
-            </Text>
-          </Tooltip>
+          <Badge variant="light" color="gray" size="sm">
+            maks. ranga: {advancedMax}
+          </Badge>
         </Group>
         <SkillsTable categories={["advanced"]} showSectionTitles={false} />
       </Paper>
