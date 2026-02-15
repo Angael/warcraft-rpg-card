@@ -23,60 +23,28 @@ const SKILL_COLUMNS: LegendGridColumn[] = [
   {
     key: "characteristic",
     label: "Cecha",
-    style: {
-      widthToken: "calc(var(--mantine-spacing-md) * 3.6)",
-      cellColorToken: "var(--mantine-color-gray-7)",
-      cellFontSizeToken: "var(--mantine-font-size-xs)",
-      cellFontWeightToken: "600",
-      readOnlyColorToken: "var(--mantine-color-gray-7)",
-      readOnlyFontSizeToken: "var(--mantine-font-size-xs)",
-      readOnlyBackgroundToken: "var(--mantine-color-gray-0)",
-    },
+    width: "90px",
   },
   {
     key: "rank",
     label: "Ranga",
-    style: {
-      widthToken: "calc(var(--mantine-spacing-xl) * 1.5)",
-      cellFontSizeToken: "var(--mantine-font-size-xs)",
-      cellFontWeightToken: "700",
-    },
+    variant: "numeric",
   },
   {
     key: "bonus",
     label: "Bonus",
-    style: {
-      widthToken: "calc(var(--mantine-spacing-xl) * 2)",
-      headerBackgroundToken: "var(--mantine-color-cyan-1)",
-      headerColorToken: "var(--mantine-color-cyan-9)",
-      readOnlyColorToken: "var(--mantine-color-cyan-8)",
-      readOnlyFontSizeToken: "var(--mantine-font-size-xs)",
-      readOnlyBackgroundToken: "var(--mantine-color-cyan-0)",
-      readOnlyFontWeightToken: "800",
-    },
+    variant: "numeric",
   },
   {
     key: "chance",
     label: "Szansa",
-    style: {
-      widthToken: "calc(var(--mantine-spacing-xl) * 2.8)",
-      headerBackgroundToken: "var(--mantine-color-blue-1)",
-      headerColorToken: "var(--mantine-color-blue-9)",
-      readOnlyColorToken: "var(--mantine-color-blue-9)",
-      readOnlyFontSizeToken: "var(--mantine-font-size-xs)",
-      readOnlyBackgroundToken: "var(--mantine-color-blue-0)",
-      readOnlyFontWeightToken: "800",
-    },
+    variant: "priority",
+    width: "96px",
   },
   {
     key: "effect",
     label: "Efekt",
-    style: {
-      cellColorToken: "var(--mantine-color-gray-8)",
-      cellFontSizeToken: "var(--mantine-font-size-xs)",
-      cellFontWeightToken: "500",
-      readOnlyFontSizeToken: "var(--mantine-font-size-xs)",
-    },
+    align: "left",
   },
 ];
 
@@ -84,24 +52,13 @@ const ADVANCED_COLUMNS: LegendGridColumn[] = [
   {
     key: "rank",
     label: "Ranga",
-    style: {
-      widthToken: "calc(var(--mantine-spacing-xl) * 2)",
-      cellFontSizeToken: "var(--mantine-font-size-xs)",
-      cellFontWeightToken: "700",
-    },
+    variant: "numeric",
   },
   {
     key: "bonus",
     label: "Bonus",
-    style: {
-      widthToken: "calc(var(--mantine-spacing-xl) * 2)",
-      headerBackgroundToken: "var(--mantine-color-cyan-1)",
-      headerColorToken: "var(--mantine-color-cyan-9)",
-      readOnlyColorToken: "var(--mantine-color-cyan-8)",
-      readOnlyFontSizeToken: "var(--mantine-font-size-xs)",
-      readOnlyBackgroundToken: "var(--mantine-color-cyan-0)",
-      readOnlyFontWeightToken: "800",
-    },
+    variant: "priority",
+    width: "80px",
   },
 ];
 
@@ -390,12 +347,9 @@ export const SkillsTable = memo(function SkillsTable({
             cornerLabel="Nazwa"
             columns={skillColumns}
             rows={toRows(BATTLE_SKILLS)}
-            rowHeightToken="calc(var(--mantine-spacing-xl) * 1.2)"
-            headerFontSizeToken="0.68rem"
-            minTableWidthToken="640px"
-            legendColumnWidthToken="190px"
-            legendCodeTextSize="sm"
-            legendNameTextSize="xs"
+            density="responsive"
+            minTableWidth="620px"
+            legendColumnWidth="190px"
           />
         </Stack>
       ) : null}
@@ -409,12 +363,9 @@ export const SkillsTable = memo(function SkillsTable({
             cornerLabel="Nazwa"
             columns={skillColumns}
             rows={toRows(BASIC_SKILLS)}
-            rowHeightToken="calc(var(--mantine-spacing-xl) * 1.2)"
-            headerFontSizeToken="0.68rem"
-            minTableWidthToken="640px"
-            legendColumnWidthToken="190px"
-            legendCodeTextSize="sm"
-            legendNameTextSize="xs"
+            density="responsive"
+            minTableWidth="620px"
+            legendColumnWidth="190px"
           />
         </Stack>
       ) : null}
@@ -431,12 +382,9 @@ export const SkillsTable = memo(function SkillsTable({
             cornerLabel="Nazwa"
             columns={ADVANCED_COLUMNS}
             rows={toAdvancedRows(ADVANCED_SKILLS)}
-            rowHeightToken="calc(var(--mantine-spacing-xl) * 1.2)"
-            headerFontSizeToken="0.68rem"
-            minTableWidthToken="540px"
-            legendColumnWidthToken="190px"
-            legendCodeTextSize="sm"
-            legendNameTextSize="xs"
+            density="responsive"
+            minTableWidth="500px"
+            legendColumnWidth="190px"
           />
         </Stack>
       ) : null}

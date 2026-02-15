@@ -9,32 +9,20 @@ import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
 import { useMediaQuery } from "@mantine/hooks";
 
 const COLUMNS: LegendGridColumn[] = [
-  { key: "base", label: "Baza", style: { widthToken: "58px" } },
+  { key: "base", label: "Baza", variant: "numeric" },
   {
     key: "bonus",
     label: "Bonus",
-    style: {
-      widthToken: "58px",
-      headerBackgroundToken: "var(--mantine-color-cyan-1)",
-      headerColorToken: "var(--mantine-color-cyan-9)",
-      cellColorToken: "var(--mantine-color-cyan-8)",
-      cellFontWeightToken: "700",
-    },
+    variant: "numeric",
   },
-  { key: "development", label: "Rozwój", style: { widthToken: "62px" } },
-  { key: "equipment", label: "EQ", style: { widthToken: "54px" } },
-  { key: "temporary", label: "Tymcz.", style: { widthToken: "62px" } },
+  { key: "development", label: "Rozwój", variant: "numeric" },
+  { key: "equipment", label: "EQ", variant: "numeric" },
+  { key: "temporary", label: "Tymcz.", variant: "numeric" },
   {
     key: "total",
     label: "Łączna",
-    style: {
-      widthToken: "62px",
-      headerBackgroundToken: "var(--mantine-color-blue-1)",
-      headerColorToken: "var(--mantine-color-blue-9)",
-      readOnlyBackgroundToken: "var(--mantine-color-blue-0)",
-      readOnlyColorToken: "var(--mantine-color-blue-9)",
-      readOnlyFontWeightToken: "800",
-    },
+    variant: "priority",
+    width: "76px",
   },
 ];
 
@@ -131,12 +119,9 @@ export function CharacteristicsGrid() {
     <LegendInputGrid
       columns={COLUMNS}
       rows={rows}
-      rowHeightToken="44px"
-      headerFontSizeToken="0.68rem"
-      legendColumnWidthToken="96px"
-      minTableWidthToken="480px"
-      legendCodeTextSize="sm"
-      legendNameTextSize="xs"
+      density="responsive"
+      legendColumnWidth="96px"
+      minTableWidth="480px"
     />
   );
 }

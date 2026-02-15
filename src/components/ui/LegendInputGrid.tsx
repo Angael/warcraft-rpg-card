@@ -1,29 +1,21 @@
 import "@/components/ui/LegendInputGrid.css";
-import { Text, Tooltip } from "@mantine/core";
+import { Tooltip } from "@mantine/core";
 import type { CSSProperties, ReactNode } from "react";
 
 type GridCellValue = number | string;
 
-interface LegendGridColumnStyle {
-  widthToken?: string;
-  align?: "left" | "center" | "right";
-  headerColorToken?: string;
-  headerBackgroundToken?: string;
-  cellColorToken?: string;
-  cellFontSizeToken?: string;
-  cellFontWeightToken?: string;
-  cellBackgroundToken?: string;
-  readOnlyColorToken?: string;
-  readOnlyFontSizeToken?: string;
-  readOnlyFontWeightToken?: string;
-  readOnlyBackgroundToken?: string;
-}
+type LegendGridColumnVariant = "default" | "numeric" | "priority";
+type LegendGridDensity = "responsive" | "comfortable" | "compact";
 
-export interface LegendGridColumn {
+interface LegendGridColumn {
   key: string;
   label: string;
-  style?: LegendGridColumnStyle;
+  variant?: LegendGridColumnVariant;
+  width?: string;
+  align?: "left" | "center" | "right";
 }
+
+export type { LegendGridColumn, LegendGridDensity, LegendGridColumnVariant };
 
 export interface LegendGridCell {
   value: GridCellValue;
@@ -49,59 +41,15 @@ interface LegendInputGridProps {
   columns: LegendGridColumn[];
   rows: LegendGridRow[];
   cornerLabel?: string;
-  minTableWidthToken?: string;
-  rowHeightToken?: string;
-  legendColumnWidthToken?: string;
-  headerFontSizeToken?: string;
-  legendCodeTextSize?: string;
-  legendNameTextSize?: string;
+  minTableWidth?: string;
+  legendColumnWidth?: string;
+  density?: LegendGridDensity;
 }
 
-const getColumnStyleVars = (
-  column: LegendGridColumn,
-  extra?: CSSProperties,
-): CSSProperties => {
+const getColumnStyleVars = (column: LegendGridColumn): CSSProperties => {
   return {
-    ...(column.style?.widthToken ? { width: column.style.widthToken } : {}),
-    ...(column.style?.align ? { textAlign: column.style.align } : {}),
-    ...(column.style?.headerColorToken
-      ? { "--legend-col-header-color": column.style.headerColorToken }
-      : {}),
-    ...(column.style?.headerBackgroundToken
-      ? { "--legend-col-header-bg": column.style.headerBackgroundToken }
-      : {}),
-    ...(column.style?.cellColorToken
-      ? { "--legend-col-cell-color": column.style.cellColorToken }
-      : {}),
-    ...(column.style?.cellFontSizeToken
-      ? { "--legend-col-cell-font-size": column.style.cellFontSizeToken }
-      : {}),
-    ...(column.style?.cellFontWeightToken
-      ? { "--legend-col-cell-font-weight": column.style.cellFontWeightToken }
-      : {}),
-    ...(column.style?.cellBackgroundToken
-      ? { "--legend-col-cell-bg": column.style.cellBackgroundToken }
-      : {}),
-    ...(column.style?.readOnlyColorToken
-      ? { "--legend-col-readonly-color": column.style.readOnlyColorToken }
-      : {}),
-    ...(column.style?.readOnlyFontSizeToken
-      ? {
-          "--legend-col-readonly-font-size": column.style.readOnlyFontSizeToken,
-        }
-      : {}),
-    ...(column.style?.readOnlyFontWeightToken
-      ? {
-          "--legend-col-readonly-font-weight":
-            column.style.readOnlyFontWeightToken,
-        }
-      : {}),
-    ...(column.style?.readOnlyBackgroundToken
-      ? {
-          "--legend-col-readonly-bg": column.style.readOnlyBackgroundToken,
-        }
-      : {}),
-    ...extra,
+    ...(column.width ? { width: column.width } : {}),
+    ...(column.align ? { "--legend-col-align": column.align } : {}),
   } as CSSProperties;
 };
 
@@ -112,6 +60,7 @@ function GridInput({
   cell: LegendGridCell;
   column: LegendGridColumn;
 }) {
+  const variant = column.variant ?? "default";
   const onValueChange = cell.onChange;
   const inputType =
     cell.type ?? (typeof cell.value === "number" ? "number" : "text");
@@ -127,8 +76,7 @@ function GridInput({
       <div
         className={`legend-grid__readonly${
           cell.multiline ? " legend-grid__readonly--multiline" : ""
-        }`}
-        style={getColumnStyleVars(column)}
+        } legend-grid__readonly--${variant}`}
       >
         {cell.render ?? String(cell.value)}
       </div>
@@ -137,14 +85,14 @@ function GridInput({
 
   return (
     <input
-      className="legend-grid__input"
+      className={`legend-grid__input legend-grid__input--${variant}`}
       type={isNumber ? "number" : "text"}
       inputMode={isNumber ? "numeric" : "text"}
       aria-label={cell.ariaLabel}
       value={displayValue}
       min={isNumber ? cell.min : undefined}
       max={isNumber ? cell.max : undefined}
-      style={getColumnStyleVars(column)}
+      maxLength={isNumber ? 3 : undefined}
       onChange={(event) => {
         if (isNumber) {
           const next = event.currentTarget.value;
@@ -164,23 +112,18 @@ export function LegendInputGrid({
   columns,
   rows,
   cornerLabel,
-  minTableWidthToken = "640px",
-  rowHeightToken = "56px",
-  legendColumnWidthToken = "145px",
-  headerFontSizeToken = "var(--mantine-font-size-xs)",
-  legendCodeTextSize = "md",
-  legendNameTextSize = "sm",
+  minTableWidth = "640px",
+  legendColumnWidth = "145px",
+  density = "responsive",
 }: LegendInputGridProps) {
   return (
-    <div className="legend-grid-wrap">
+    <div className="legend-grid-wrap" data-density={density}>
       <table
         className="legend-grid"
         style={
           {
-            "--legend-grid-min-width": minTableWidthToken,
-            "--legend-row-height": rowHeightToken,
-            "--legend-grid-legend-width": legendColumnWidthToken,
-            "--legend-grid-header-font-size": headerFontSizeToken,
+            "--legend-grid-min-width": minTableWidth,
+            "--legend-grid-legend-width": legendColumnWidth,
           } as CSSProperties
         }
       >
@@ -190,7 +133,9 @@ export function LegendInputGrid({
             {columns.map((column) => (
               <th
                 key={column.key}
-                className="legend-grid__header-cell"
+                className={`legend-grid__header-cell legend-grid__header-cell--${
+                  column.variant ?? "default"
+                }`}
                 style={getColumnStyleVars(column)}
               >
                 {column.label}
@@ -210,35 +155,34 @@ export function LegendInputGrid({
                     withArrow
                     events={{ focus: true, hover: true, touch: true }}
                   >
-                    <Text
-                      size={legendCodeTextSize}
-                      fw="800"
-                      style={{ cursor: "help" }}
-                    >
+                    <div className="legend-grid__legend-code legend-grid__legend-code--help">
                       {row.legendCode}
-                    </Text>
+                    </div>
                   </Tooltip>
                 ) : (
-                  <Text size={legendCodeTextSize} fw="800">
+                  <div className="legend-grid__legend-code">
                     {row.legendCode}
-                  </Text>
+                  </div>
                 )}
                 {row.legendName ? (
-                  <Text size={legendNameTextSize} c="gray">
+                  <div className="legend-grid__legend-name">
                     {row.legendName}
-                  </Text>
+                  </div>
                 ) : null}
               </th>
               {columns.map((column) => {
                 const cell = row.cells[column.key];
+                const isReadOnly = cell?.readOnly || !cell?.onChange;
+                const variant = column.variant ?? "default";
                 return (
                   <td
                     key={`${row.key}-${column.key}`}
                     className={`legend-grid__cell${
-                      cell?.readOnly || !cell?.onChange
+                      isReadOnly
                         ? " legend-grid__cell--readonly"
-                        : ""
+                        : " legend-grid__cell--editable"
                     }${cell?.multiline ? " legend-grid__cell--multiline" : ""}`}
+                    data-variant={variant}
                     style={getColumnStyleVars(column)}
                   >
                     {cell ? <GridInput cell={cell} column={column} /> : null}
