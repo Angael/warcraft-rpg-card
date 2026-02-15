@@ -1,6 +1,6 @@
 import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
 import { ResourcesPanel } from "@/components/ResourcesPanel";
-import { SkillPointsPanel } from "@/components/SkillPointsPanel";
+
 import { WeaponsTable } from "@/components/WeaponsTable";
 import {
   calculateCourage,
@@ -497,16 +497,10 @@ export function CombatTab() {
 
       <Card withBorder padding="md">
         <Title order={3} className="mb-4">
-          Bronie
+          Uzbrojenie
         </Title>
         <WeaponsTable />
       </Card>
-
-      {!fightMode ? (
-        <Card withBorder padding="sm">
-          <SkillPointsPanel />
-        </Card>
-      ) : null}
     </Stack>
   );
 }

@@ -1,6 +1,6 @@
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Grid, Group, NumberInput, Text, Tooltip } from "@mantine/core";
+import { Badge, Group, NumberInput, Text, Tooltip } from "@mantine/core";
 import { memo } from "react";
 
 type PointBlockProps = {
@@ -60,7 +60,13 @@ function PointBlock({
   );
 }
 
-export const SkillPointsPanel = memo(function SkillPointsPanel() {
+interface SkillPointsPanelProps {
+  show?: "all" | "pu" | "basic";
+}
+
+export const SkillPointsPanel = memo(function SkillPointsPanel({
+  show = "all",
+}: SkillPointsPanelProps) {
   const level = useCharacterStore((state) => state.character.experience.level);
   const spentPU = useCharacterStore(
     (state) => state.character.experience.spentPU,
@@ -73,9 +79,12 @@ export const SkillPointsPanel = memo(function SkillPointsPanel() {
   const totalPU = calculateTotalPU(level);
   const totalBasicPU = calculateTotalBasicPU(level);
 
+  const showPU = show === "all" || show === "pu";
+  const showBasic = show === "all" || show === "basic";
+
   return (
-    <Grid align="center" gutter="md">
-      <Grid.Col span={{ base: 12, sm: 6 }}>
+    <Group gap="lg" wrap="wrap">
+      {showPU ? (
         <PointBlock
           label="PU"
           tooltip="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
@@ -83,8 +92,8 @@ export const SkillPointsPanel = memo(function SkillPointsPanel() {
           spent={spentPU}
           onSpentChange={(value) => updateExperience({ spentPU: value })}
         />
-      </Grid.Col>
-      <Grid.Col span={{ base: 12, sm: 6 }}>
+      ) : null}
+      {showBasic ? (
         <PointBlock
           label="PU Podst."
           tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe)"
@@ -92,7 +101,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel() {
           spent={spentBasicPU}
           onSpentChange={(value) => updateExperience({ spentBasicPU: value })}
         />
-      </Grid.Col>
-    </Grid>
+      ) : null}
+    </Group>
   );
 });

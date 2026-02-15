@@ -93,7 +93,11 @@ export const WeaponsTable = memo(function WeaponsTable() {
 
   return (
     <Stack gap="md">
-      <SimpleGrid cols={{ base: 1, xs: 2, lg: 3 }} spacing="md">
+      <SimpleGrid
+        cols={{ base: 1, xs: 2, lg: 3 }}
+        spacing="md"
+        style={{ alignItems: "flex-start" }}
+      >
         {weapons.map((weapon, index) => {
           const hitChance = calculateWeaponHitChance(weapon);
           const hasHitBadge = hitChance !== 0;

@@ -1,5 +1,5 @@
 import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
-import { SkillPointsPanel } from "@/components/SkillPointsPanel";
+
 import {
   calculateCriticalHitChance,
   calculateShotRange,
@@ -166,10 +166,6 @@ export function StatsTab() {
           </Card>
         </Grid.Col>
       </Grid>
-
-      <Card withBorder padding="sm">
-        <SkillPointsPanel />
-      </Card>
     </Stack>
   );
 }

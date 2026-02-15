@@ -486,6 +486,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
               />
             ) : null}
           </Group>
+
           <Group gap="sm">
             {!isMobile ? (
               <Badge variant="outline" size="lg">

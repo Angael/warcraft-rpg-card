@@ -1,4 +1,3 @@
-import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { SkillsTable } from "@/components/SkillsTable";
 import { TalentsTable } from "@/components/TalentsTable";
 import { getMaxRankForLevel } from "@/lib/skillReferenceData";
@@ -90,10 +89,6 @@ export function SkillsTab() {
           Proste sloty talentów dostępne co 5 poziomów.
         </Text>
         <TalentsTable />
-      </Card>
-
-      <Card withBorder padding="sm">
-        <SkillPointsPanel />
       </Card>
     </Stack>
   );

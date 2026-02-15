@@ -1,5 +1,5 @@
 import { AbilitiesTable } from "@/components/AbilitiesTable";
-import { SkillPointsPanel } from "@/components/SkillPointsPanel";
+
 import {
   CLASS_BUM_FORMULA_BY_CLASS,
   calculateClassBUM,
@@ -103,11 +103,8 @@ export function AbilitiesTab() {
         <Text size="sm" c="dimmed" className="mb-4">
           Zarządzaj aktywnymi i pasywnymi zdolnościami postaci.
         </Text>
-        <AbilitiesTable />
-      </Card>
 
-      <Card withBorder padding="sm">
-        <SkillPointsPanel />
+        <AbilitiesTable />
       </Card>
     </Stack>
   );
