@@ -30,7 +30,7 @@ interface StatTableProps {
 function StatTable({ title, rows }: StatTableProps) {
   return (
     <div>
-      <Title order={4} ta="center" className="mb-2">
+      <Title order={5} ta="left" mb={4} c="gray.8">
         {title}
       </Title>
       <Table
@@ -38,32 +38,37 @@ function StatTable({ title, rows }: StatTableProps) {
         withColumnBorders
         striped={false}
         highlightOnHover={false}
+        verticalSpacing={4}
+        horizontalSpacing="xs"
+        fz="xs"
       >
         <Table.Tbody>
           {rows.map((row) => (
             <Table.Tr key={row.label}>
-              <Table.Td fw={600}>
+              <Table.Td fw={500}>
                 {row.tooltip ? (
                   <Tooltip label={row.tooltip} multiline maw={460} withArrow>
-                    <Text span style={{ cursor: "help" }}>
+                    <Text span fz="xs" style={{ cursor: "help" }}>
                       {row.label}
                     </Text>
                   </Tooltip>
                 ) : (
-                  row.label
+                  <Text span fz="xs">
+                    {row.label}
+                  </Text>
                 )}
               </Table.Td>
               {row.value !== undefined ? (
-                <Table.Td ta="right" fw={700}>
+                <Table.Td ta="right" fw={600}>
                   {formatStat(row.value)}
                 </Table.Td>
               ) : (
                 <>
                   <Table.Td ta="right">{formatStat(row.current ?? 0)}</Table.Td>
-                  <Table.Td ta="center" w={24}>
+                  <Table.Td ta="center" w={18}>
                     /
                   </Table.Td>
-                  <Table.Td ta="right" fw={700}>
+                  <Table.Td ta="right" fw={600}>
                     {formatStat(row.max ?? 0)}
                   </Table.Td>
                 </>
