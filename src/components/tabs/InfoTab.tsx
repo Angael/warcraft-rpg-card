@@ -1,6 +1,6 @@
 import {
   getRaceAbilityBook,
-  getRaceOrigins,
+  getRaceOrigins
 } from "@/data/abilities/races/raceAbilityBook";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import {
@@ -9,10 +9,11 @@ import {
   getWowSpecializationsForClass,
   isKnownWowClass,
   isKnownWowRace,
-  isKnownWowSpecialization,
+  isKnownWowSpecialization
 } from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  Accordion,
   Autocomplete,
   Card,
   Grid,
@@ -23,9 +24,10 @@ import {
   TextInput,
   Textarea,
   Title,
-  Tooltip,
+  Tooltip
 } from "@mantine/core";
 import { useMemo } from "react";
+import classes from "./InfoTab.module.css";
 
 export function InfoTab() {
   const name = useCharacterStore((state) => state.character.name);
@@ -35,7 +37,7 @@ export function InfoTab() {
   const path = useCharacterStore((state) => state.character.path);
   const background = useCharacterStore((state) => state.character.background);
   const faithOrPatron = useCharacterStore(
-    (state) => state.character.faithOrPatron,
+    (state) => state.character.faithOrPatron
   );
   const affiliation = useCharacterStore((state) => state.character.affiliation);
   const profession = useCharacterStore((state) => state.character.profession);
@@ -44,11 +46,11 @@ export function InfoTab() {
   const manias = useCharacterStore((state) => state.character.manias);
   const notes = useCharacterStore((state) => state.character.notes);
   const physicalAttributes = useCharacterStore(
-    (state) => state.character.physicalAttributes,
+    (state) => state.character.physicalAttributes
   );
   const updateBasicInfo = useCharacterStore((state) => state.updateBasicInfo);
   const updatePhysicalAttributes = useCharacterStore(
-    (state) => state.updatePhysicalAttributes,
+    (state) => state.updatePhysicalAttributes
   );
   const raceIsKnown = isKnownWowRace(race);
   const classIsKnown = isKnownWowClass(characterClass);
@@ -60,7 +62,7 @@ export function InfoTab() {
   const originIsKnown = raceOriginSuggestions.some(
     (knownOrigin) =>
       knownOrigin.toLocaleLowerCase("pl-PL") ===
-      origin.trim().toLocaleLowerCase("pl-PL"),
+      origin.trim().toLocaleLowerCase("pl-PL")
   );
   const raceHasAbilityBook = Boolean(getRaceAbilityBook(race));
 
@@ -171,184 +173,228 @@ export function InfoTab() {
         </Stack>
       </Card>
 
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Lore
-        </Title>
-        <Grid gutter="md">
-          <Grid.Col span={{ base: 12, md: 4 }}>
-            <TextInput
-              label="Wiara / Patron"
-              placeholder="Wpisz wiarę lub patrona"
-              value={faithOrPatron}
-              onChange={(e) =>
-                updateBasicInfo({ faithOrPatron: e.currentTarget.value })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, md: 4 }}>
-            <TextInput
-              label="Przynależność"
-              placeholder="Wpisz przynależność"
-              value={affiliation}
-              onChange={(e) =>
-                updateBasicInfo({ affiliation: e.currentTarget.value })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, md: 4 }}>
-            <TextInput
-              label="Zawód"
-              placeholder="Wpisz zawód"
-              value={profession}
-              onChange={(e) =>
-                updateBasicInfo({ profession: e.currentTarget.value })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={12}>
+      <Accordion
+        classNames={classes}
+        defaultValue={
+          faithOrPatron || affiliation || profession || background
+            ? "lore"
+            : null
+        }
+      >
+        <Accordion.Item value="lore">
+          <Accordion.Control>
+            <Title order={3}>Lore</Title>
+          </Accordion.Control>
+          <Accordion.Panel>
+            <Grid gutter="md">
+              <Grid.Col span={{ base: 12, md: 4 }}>
+                <TextInput
+                  label="Wiara / Patron"
+                  placeholder="Wpisz wiarę lub patrona"
+                  value={faithOrPatron}
+                  onChange={(e) =>
+                    updateBasicInfo({ faithOrPatron: e.currentTarget.value })
+                  }
+                />
+              </Grid.Col>
+              <Grid.Col span={{ base: 12, md: 4 }}>
+                <TextInput
+                  label="Przynależność"
+                  placeholder="Wpisz przynależność"
+                  value={affiliation}
+                  onChange={(e) =>
+                    updateBasicInfo({ affiliation: e.currentTarget.value })
+                  }
+                />
+              </Grid.Col>
+              <Grid.Col span={{ base: 12, md: 4 }}>
+                <TextInput
+                  label="Zawód"
+                  placeholder="Wpisz zawód"
+                  value={profession}
+                  onChange={(e) =>
+                    updateBasicInfo({ profession: e.currentTarget.value })
+                  }
+                />
+              </Grid.Col>
+              <Grid.Col span={12}>
+                <Textarea
+                  label="Tło postaci"
+                  placeholder="Historia postaci, pochodzenie, ważne wydarzenia..."
+                  autosize
+                  minRows={4}
+                  value={background}
+                  onChange={(e) =>
+                    updateBasicInfo({ background: e.currentTarget.value })
+                  }
+                />
+              </Grid.Col>
+            </Grid>
+          </Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>
+
+      <Accordion
+        classNames={classes}
+        defaultValue={madness || phobias || manias ? "oblед" : null}
+      >
+        <Accordion.Item value="oblед">
+          <Accordion.Control>
+            <Title order={3}>Obłęd</Title>
+          </Accordion.Control>
+          <Accordion.Panel>
+            <Stack gap="md">
+              <TextInput
+                label={
+                  <Tooltip
+                    label={GAME_TOOLTIPS.szalenstwo}
+                    multiline
+                    maw={460}
+                    withArrow
+                  >
+                    <Text span style={{ cursor: "help" }}>
+                      Szaleństwo
+                    </Text>
+                  </Tooltip>
+                }
+                placeholder="Krótki opis szaleństwa"
+                value={madness}
+                onChange={(e) =>
+                  updateBasicInfo({ madness: e.currentTarget.value })
+                }
+              />
+              <Grid>
+                <Grid.Col span={{ base: 12, md: 6 }}>
+                  <Textarea
+                    label="Fobie"
+                    placeholder="Opisz fobie postaci..."
+                    minRows={5}
+                    autosize
+                    value={phobias}
+                    onChange={(e) =>
+                      updateBasicInfo({ phobias: e.currentTarget.value })
+                    }
+                  />
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, md: 6 }}>
+                  <Textarea
+                    label="Manie"
+                    placeholder="Opisz manie postaci..."
+                    minRows={5}
+                    autosize
+                    value={manias}
+                    onChange={(e) =>
+                      updateBasicInfo({ manias: e.currentTarget.value })
+                    }
+                  />
+                </Grid.Col>
+              </Grid>
+            </Stack>
+          </Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>
+
+      <Accordion
+        classNames={classes}
+        defaultValue={
+          physicalAttributes.age ||
+          physicalAttributes.height ||
+          physicalAttributes.weight ||
+          physicalAttributes.appearance
+            ? "cechy"
+            : null
+        }
+      >
+        <Accordion.Item value="cechy">
+          <Accordion.Control>
+            <Title order={3}>Cechy fizyczne</Title>
+          </Accordion.Control>
+          <Accordion.Panel>
+            <Stack gap="md">
+              <Grid>
+                <Grid.Col span={3}>
+                  <NumberInput
+                    label="Wiek"
+                    placeholder="25"
+                    min={1}
+                    value={physicalAttributes.age}
+                    onChange={(value) =>
+                      updatePhysicalAttributes({ age: Number(value) || 0 })
+                    }
+                  />
+                </Grid.Col>
+                <Grid.Col span={3}>
+                  <TextInput
+                    label="Wzrost"
+                    placeholder="180 cm"
+                    value={physicalAttributes.height}
+                    onChange={(e) =>
+                      updatePhysicalAttributes({
+                        height: e.currentTarget.value
+                      })
+                    }
+                  />
+                </Grid.Col>
+                <Grid.Col span={3}>
+                  <TextInput
+                    label="Waga"
+                    placeholder="80 kg"
+                    value={physicalAttributes.weight}
+                    onChange={(e) =>
+                      updatePhysicalAttributes({
+                        weight: e.currentTarget.value
+                      })
+                    }
+                  />
+                </Grid.Col>
+                <Grid.Col span={3}>
+                  <Select
+                    label="Rozmiar"
+                    placeholder="Średni"
+                    data={["Mały", "Średni", "Duży"]}
+                    value={physicalAttributes.size}
+                    onChange={(value) =>
+                      updatePhysicalAttributes({ size: value || "Średni" })
+                    }
+                  />
+                </Grid.Col>
+              </Grid>
+
+              <Textarea
+                label="Wygląd"
+                placeholder="Opisz wygląd postaci..."
+                rows={3}
+                value={physicalAttributes.appearance}
+                onChange={(e) =>
+                  updatePhysicalAttributes({
+                    appearance: e.currentTarget.value
+                  })
+                }
+              />
+            </Stack>
+          </Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>
+
+      <Accordion classNames={classes} defaultValue={notes ? "notatki" : null}>
+        <Accordion.Item value="notatki">
+          <Accordion.Control>
+            <Title order={3}>Notatki</Title>
+          </Accordion.Control>
+          <Accordion.Panel>
             <Textarea
-              label="Tło postaci"
-              placeholder="Historia postaci, pochodzenie, ważne wydarzenia..."
+              placeholder="Zapiski, historia postaci, cele, ważne wydarzenia..."
+              rows={12}
               autosize
-              minRows={4}
-              value={background}
+              minRows={12}
+              value={notes}
               onChange={(e) =>
-                updateBasicInfo({ background: e.currentTarget.value })
+                updateBasicInfo({ notes: e.currentTarget.value })
               }
             />
-          </Grid.Col>
-        </Grid>
-      </Card>
-
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Obłęd
-        </Title>
-        <Stack gap="md">
-          <TextInput
-            label={
-              <Tooltip
-                label={GAME_TOOLTIPS.szalenstwo}
-                multiline
-                maw={460}
-                withArrow
-              >
-                <Text span style={{ cursor: "help" }}>
-                  Szaleństwo
-                </Text>
-              </Tooltip>
-            }
-            placeholder="Krótki opis szaleństwa"
-            value={madness}
-            onChange={(e) =>
-              updateBasicInfo({ madness: e.currentTarget.value })
-            }
-          />
-          <Grid>
-            <Grid.Col span={{ base: 12, md: 6 }}>
-              <Textarea
-                label="Fobie"
-                placeholder="Opisz fobie postaci..."
-                minRows={5}
-                autosize
-                value={phobias}
-                onChange={(e) =>
-                  updateBasicInfo({ phobias: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, md: 6 }}>
-              <Textarea
-                label="Manie"
-                placeholder="Opisz manie postaci..."
-                minRows={5}
-                autosize
-                value={manias}
-                onChange={(e) =>
-                  updateBasicInfo({ manias: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-          </Grid>
-        </Stack>
-      </Card>
-
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Cechy fizyczne
-        </Title>
-        <Stack gap="md">
-          <Grid>
-            <Grid.Col span={3}>
-              <NumberInput
-                label="Wiek"
-                placeholder="25"
-                min={1}
-                value={physicalAttributes.age}
-                onChange={(value) =>
-                  updatePhysicalAttributes({ age: Number(value) || 0 })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <TextInput
-                label="Wzrost"
-                placeholder="180 cm"
-                value={physicalAttributes.height}
-                onChange={(e) =>
-                  updatePhysicalAttributes({ height: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <TextInput
-                label="Waga"
-                placeholder="80 kg"
-                value={physicalAttributes.weight}
-                onChange={(e) =>
-                  updatePhysicalAttributes({ weight: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <Select
-                label="Rozmiar"
-                placeholder="Średni"
-                data={["Mały", "Średni", "Duży"]}
-                value={physicalAttributes.size}
-                onChange={(value) =>
-                  updatePhysicalAttributes({ size: value || "Średni" })
-                }
-              />
-            </Grid.Col>
-          </Grid>
-
-          <Textarea
-            label="Wygląd"
-            placeholder="Opisz wygląd postaci..."
-            rows={3}
-            value={physicalAttributes.appearance}
-            onChange={(e) =>
-              updatePhysicalAttributes({ appearance: e.currentTarget.value })
-            }
-          />
-        </Stack>
-      </Card>
-
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Notatki
-        </Title>
-        <Textarea
-          placeholder="Zapiski, historia postaci, cele, ważne wydarzenia..."
-          rows={12}
-          autosize
-          minRows={12}
-          value={notes}
-          onChange={(e) => updateBasicInfo({ notes: e.currentTarget.value })}
-        />
-      </Card>
+          </Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>
     </Stack>
   );
 }
