@@ -53,11 +53,13 @@ interface LegendInputGridProps {
   rowHeightToken?: string;
   legendColumnWidthToken?: string;
   headerFontSizeToken?: string;
+  legendCodeTextSize?: string;
+  legendNameTextSize?: string;
 }
 
 const getColumnStyleVars = (
   column: LegendGridColumn,
-  extra?: CSSProperties
+  extra?: CSSProperties,
 ): CSSProperties => {
   return {
     ...(column.style?.widthToken ? { width: column.style.widthToken } : {}),
@@ -85,27 +87,27 @@ const getColumnStyleVars = (
       : {}),
     ...(column.style?.readOnlyFontSizeToken
       ? {
-          "--legend-col-readonly-font-size": column.style.readOnlyFontSizeToken
+          "--legend-col-readonly-font-size": column.style.readOnlyFontSizeToken,
         }
       : {}),
     ...(column.style?.readOnlyFontWeightToken
       ? {
           "--legend-col-readonly-font-weight":
-            column.style.readOnlyFontWeightToken
+            column.style.readOnlyFontWeightToken,
         }
       : {}),
     ...(column.style?.readOnlyBackgroundToken
       ? {
-          "--legend-col-readonly-bg": column.style.readOnlyBackgroundToken
+          "--legend-col-readonly-bg": column.style.readOnlyBackgroundToken,
         }
       : {}),
-    ...extra
+    ...extra,
   } as CSSProperties;
 };
 
 function GridInput({
   cell,
-  column
+  column,
 }: {
   cell: LegendGridCell;
   column: LegendGridColumn;
@@ -165,7 +167,9 @@ export function LegendInputGrid({
   minTableWidthToken = "640px",
   rowHeightToken = "56px",
   legendColumnWidthToken = "145px",
-  headerFontSizeToken = "var(--mantine-font-size-xs)"
+  headerFontSizeToken = "var(--mantine-font-size-xs)",
+  legendCodeTextSize = "md",
+  legendNameTextSize = "sm",
 }: LegendInputGridProps) {
   return (
     <div className="legend-grid-wrap">
@@ -176,7 +180,7 @@ export function LegendInputGrid({
             "--legend-grid-min-width": minTableWidthToken,
             "--legend-row-height": rowHeightToken,
             "--legend-grid-legend-width": legendColumnWidthToken,
-            "--legend-grid-header-font-size": headerFontSizeToken
+            "--legend-grid-header-font-size": headerFontSizeToken,
           } as CSSProperties
         }
       >
@@ -206,17 +210,21 @@ export function LegendInputGrid({
                     withArrow
                     events={{ focus: true, hover: true, touch: true }}
                   >
-                    <Text size="md" fw="800" style={{ cursor: "help" }}>
+                    <Text
+                      size={legendCodeTextSize}
+                      fw="800"
+                      style={{ cursor: "help" }}
+                    >
                       {row.legendCode}
                     </Text>
                   </Tooltip>
                 ) : (
-                  <Text size="md" fw="800">
+                  <Text size={legendCodeTextSize} fw="800">
                     {row.legendCode}
                   </Text>
                 )}
                 {row.legendName ? (
-                  <Text size="sm" c="gray">
+                  <Text size={legendNameTextSize} c="gray">
                     {row.legendName}
                   </Text>
                 ) : null}

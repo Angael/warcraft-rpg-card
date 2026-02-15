@@ -6,26 +6,29 @@ import {
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
+import { useMediaQuery } from "@mantine/hooks";
 
 const COLUMNS: LegendGridColumn[] = [
-  { key: "base", label: "Baza" },
+  { key: "base", label: "Baza", style: { widthToken: "58px" } },
   {
     key: "bonus",
     label: "Bonus",
     style: {
+      widthToken: "58px",
       headerBackgroundToken: "var(--mantine-color-cyan-1)",
       headerColorToken: "var(--mantine-color-cyan-9)",
       cellColorToken: "var(--mantine-color-cyan-8)",
       cellFontWeightToken: "700",
     },
   },
-  { key: "development", label: "Rozwój" },
-  { key: "equipment", label: "EQ" },
-  { key: "temporary", label: "Tymcz." },
+  { key: "development", label: "Rozwój", style: { widthToken: "62px" } },
+  { key: "equipment", label: "EQ", style: { widthToken: "54px" } },
+  { key: "temporary", label: "Tymcz.", style: { widthToken: "62px" } },
   {
     key: "total",
     label: "Łączna",
     style: {
+      widthToken: "62px",
       headerBackgroundToken: "var(--mantine-color-blue-1)",
       headerColorToken: "var(--mantine-color-blue-9)",
       readOnlyBackgroundToken: "var(--mantine-color-blue-0)",
@@ -48,6 +51,7 @@ const CHARACTERISTIC_TOOLTIPS = {
 } as const;
 
 export function CharacteristicsGrid() {
+  const isMobile = useMediaQuery("(max-width: 48em)");
   const characteristics = useCharacterStore(
     (state) => state.character.characteristics,
   );
@@ -64,7 +68,9 @@ export function CharacteristicsGrid() {
     return {
       key: characteristicKey,
       legendCode: characteristicKey,
-      legendName: CHARACTERISTIC_NAMES[characteristicKey],
+      legendName: isMobile
+        ? undefined
+        : CHARACTERISTIC_NAMES[characteristicKey],
       legendTooltip: CHARACTERISTIC_TOOLTIPS[characteristicKey],
       cells: {
         base: {
@@ -121,5 +127,16 @@ export function CharacteristicsGrid() {
     };
   });
 
-  return <LegendInputGrid columns={COLUMNS} rows={rows} />;
+  return (
+    <LegendInputGrid
+      columns={COLUMNS}
+      rows={rows}
+      rowHeightToken="44px"
+      headerFontSizeToken="0.68rem"
+      legendColumnWidthToken="96px"
+      minTableWidthToken="480px"
+      legendCodeTextSize="sm"
+      legendNameTextSize="xs"
+    />
+  );
 }
