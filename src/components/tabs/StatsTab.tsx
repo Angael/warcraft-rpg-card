@@ -1,4 +1,5 @@
 import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
+import { UiTile } from "@/components/UiTile";
 
 import {
   calculateCriticalHitChance,
@@ -9,7 +10,7 @@ import {
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import { Card, Grid, Stack, Table, Text, Title, Tooltip } from "@mantine/core";
+import { Grid, Stack, Table, Text, Title, Tooltip } from "@mantine/core";
 
 const formatStat = (value: number) => value.toFixed(1);
 
@@ -140,18 +141,12 @@ export function StatsTab() {
     <Stack gap="lg">
       <Grid>
         <Grid.Col span={{ base: 12, md: 8 }}>
-          <Card withBorder padding="md">
-            <Title order={3} className="mb-4">
-              Cechy
-            </Title>
+          <UiTile title="Cechy" collapsible={false}>
             <CharacteristicsGrid />
-          </Card>
+          </UiTile>
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 4 }}>
-          <Card withBorder padding="md">
-            <Title order={3} className="mb-4">
-              Statystyki pochodne
-            </Title>
+          <UiTile title="Statystyki pochodne" collapsible={false}>
             <Grid gutter="md">
               <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
                 <StatTable title="Zasięgi" rows={rangesRows} />
@@ -163,7 +158,7 @@ export function StatsTab() {
                 <StatTable title="Pozostałe" rows={otherRows} />
               </Grid.Col>
             </Grid>
-          </Card>
+          </UiTile>
         </Grid.Col>
       </Grid>
     </Stack>

@@ -1,21 +1,13 @@
 import { ArmorTable } from "@/components/ArmorTable";
 import { ItemsTable } from "@/components/ItemsTable";
+import { UiTile } from "@/components/UiTile";
 import {
   calculateEncumbrance,
   sumInventoryWeightsFromNotes,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import {
-  Badge,
-  Card,
-  Grid,
-  NumberInput,
-  Stack,
-  Text,
-  Title,
-  Tooltip,
-} from "@mantine/core";
+import { Badge, Grid, NumberInput, Stack, Text, Tooltip } from "@mantine/core";
 
 export function EquipmentTab() {
   const currency = useCharacterStore(
@@ -49,21 +41,15 @@ export function EquipmentTab() {
     <Grid gutter="lg">
       <Grid.Col span={{ base: 12, lg: 6 }}>
         <Stack gap="lg">
-          <Card withBorder padding="md">
-            <Title order={3} className="mb-4">
-              Zbroja
-            </Title>
-            <Text size="sm" c="dimmed" className="mb-4">
-              Stałe sloty: Głowa, Tułów, Ręce, Nogi. Suma pancerza sugeruje
-              wartość pancerza w walce.
-            </Text>
+          <UiTile
+            title="Zbroja"
+            description="Stałe sloty: Głowa, Tułów, Ręce, Nogi. Suma pancerza sugeruje wartość pancerza w walce."
+            collapsible={false}
+          >
             <ArmorTable />
-          </Card>
+          </UiTile>
 
-          <Card withBorder padding="md">
-            <Title order={3} className="mb-4">
-              Waluta
-            </Title>
+          <UiTile title="Waluta" collapsible={false}>
             <Stack>
               <NumberInput
                 label="Złoto"
@@ -90,12 +76,9 @@ export function EquipmentTab() {
                 }
               />
             </Stack>
-          </Card>
+          </UiTile>
 
-          <Card withBorder padding="md">
-            <Title order={3} className="mb-4">
-              Udźwig
-            </Title>
+          <UiTile title="Udźwig" collapsible={false}>
             <Stack gap="xs">
               <Text size="sm" c="dimmed">
                 <Tooltip
@@ -118,19 +101,18 @@ export function EquipmentTab() {
                 {weaponsLoad.toFixed(1)}j
               </Text>
             </Stack>
-          </Card>
+          </UiTile>
         </Stack>
       </Grid.Col>
       <Grid.Col span={{ base: 12, lg: 6 }}>
-        <Card withBorder padding="md" h="100%">
-          <Title order={3} className="mb-4">
-            Przedmioty i ekwipunek
-          </Title>
-          <Text size="sm" c="dimmed" className="mb-4">
-            Prosta lista ekwipunku w formie notatki.
-          </Text>
+        <UiTile
+          title="Przedmioty i ekwipunek"
+          description="Prosta lista ekwipunku w formie notatki."
+          collapsible={false}
+          h="100%"
+        >
           <ItemsTable />
-        </Card>
+        </UiTile>
       </Grid.Col>
     </Grid>
   );

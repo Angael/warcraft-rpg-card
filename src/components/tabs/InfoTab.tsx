@@ -1,5 +1,5 @@
-import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { ExperiencePanel } from "@/components/ExperiencePanel";
+import { UiTile } from "@/components/UiTile";
 import {
   getRaceAbilityBook,
   getRaceOrigins,
@@ -16,7 +16,6 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Autocomplete,
-  Card,
   Grid,
   NumberInput,
   Select,
@@ -24,7 +23,6 @@ import {
   Text,
   TextInput,
   Textarea,
-  Title,
   Tooltip,
 } from "@mantine/core";
 import { useMemo } from "react";
@@ -80,10 +78,7 @@ export function InfoTab() {
 
   return (
     <Stack gap="lg">
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Podstawowe informacje
-        </Title>
+      <UiTile title="Podstawowe informacje" collapsible={false}>
         <Stack gap="md">
           <Grid>
             <Grid.Col span={6}>
@@ -183,11 +178,11 @@ export function InfoTab() {
             </Grid.Col>
           </Grid>
         </Stack>
-      </Card>
+      </UiTile>
 
       <ExperiencePanel />
 
-      <CollapsibleSection title="Lore" defaultOpen={hasLoreContent}>
+      <UiTile title="Lore" defaultExpanded={hasLoreContent}>
         <Grid gutter="md">
           <Grid.Col span={{ base: 12, md: 4 }}>
             <TextInput
@@ -232,9 +227,9 @@ export function InfoTab() {
             />
           </Grid.Col>
         </Grid>
-      </CollapsibleSection>
+      </UiTile>
 
-      <CollapsibleSection title="Obłęd" defaultOpen={hasMadnessContent}>
+      <UiTile title="Obłęd" defaultExpanded={hasMadnessContent}>
         <Stack gap="md">
           <TextInput
             label={
@@ -282,12 +277,9 @@ export function InfoTab() {
             </Grid.Col>
           </Grid>
         </Stack>
-      </CollapsibleSection>
+      </UiTile>
 
-      <CollapsibleSection
-        title="Cechy fizyczne"
-        defaultOpen={hasPhysicalContent}
-      >
+      <UiTile title="Cechy fizyczne" defaultExpanded={hasPhysicalContent}>
         <Stack gap="md">
           <Grid>
             <Grid.Col span={3}>
@@ -350,9 +342,9 @@ export function InfoTab() {
             }
           />
         </Stack>
-      </CollapsibleSection>
+      </UiTile>
 
-      <CollapsibleSection title="Notatki" defaultOpen={hasNotes}>
+      <UiTile title="Notatki" defaultExpanded={hasNotes}>
         <Textarea
           placeholder="Zapiski, historia postaci, cele, ważne wydarzenia..."
           rows={12}
@@ -361,7 +353,7 @@ export function InfoTab() {
           value={notes}
           onChange={(e) => updateBasicInfo({ notes: e.currentTarget.value })}
         />
-      </CollapsibleSection>
+      </UiTile>
     </Stack>
   );
 }

@@ -1,5 +1,6 @@
 import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
 import { ResourcesPanel } from "@/components/ResourcesPanel";
+import { UiTile } from "@/components/UiTile";
 
 import { WeaponsTable } from "@/components/WeaponsTable";
 import {
@@ -320,32 +321,31 @@ export function CombatTab() {
       </Card>
 
       {fightMode ? (
-        <Card withBorder padding="md">
-          <Group justify="space-between" align="center" className="mb-4">
-            <Title order={3}>Zasoby</Title>
+        <UiTile
+          title="Zasoby"
+          collapsible={false}
+          rightSection={
             <Button size="xs" variant="light" onClick={resetResourcesToMax}>
               Reset
             </Button>
-          </Group>
+          }
+        >
           <ResourcesPanel />
-        </Card>
+        </UiTile>
       ) : null}
 
       {!fightMode ? (
         <Grid>
           <Grid.Col span={{ base: 12, md: 8 }}>
-            <Card withBorder padding="md">
-              <Title order={3} className="mb-4">
-                Cechy
-              </Title>
+            <UiTile title="Cechy" collapsible={false}>
               <CharacteristicsGrid />
-            </Card>
+            </UiTile>
           </Grid.Col>
           <Grid.Col span={{ base: 12, md: 4 }}>
-            <Card withBorder padding="md">
-              <Title order={3} className="mb-4">
-                Statystyki pochodne i umiejętności bitewne
-              </Title>
+            <UiTile
+              title="Statystyki pochodne i umiejętności bitewne"
+              collapsible={false}
+            >
               <Grid gutter="md">
                 <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
                   <StatTable title="Zasięgi" rows={rangesRows} />
@@ -357,14 +357,14 @@ export function CombatTab() {
                   <StatTable title="Pozostałe" rows={otherRows} />
                 </Grid.Col>
               </Grid>
-            </Card>
+            </UiTile>
           </Grid.Col>
         </Grid>
       ) : (
-        <Card withBorder padding="md">
-          <Title order={3} className="mb-4">
-            Statystyki pochodne i umiejętności bitewne
-          </Title>
+        <UiTile
+          title="Statystyki pochodne i umiejętności bitewne"
+          collapsible={false}
+        >
           <Grid gutter="md">
             <Grid.Col span={{ base: 12, md: 4 }}>
               <StatTable title="Zasięgi" rows={rangesRows} />
@@ -376,25 +376,24 @@ export function CombatTab() {
               <StatTable title="Pozostałe" rows={otherRows} />
             </Grid.Col>
           </Grid>
-        </Card>
+        </UiTile>
       )}
 
       {!fightMode ? (
-        <Card withBorder padding="md">
-          <Group justify="space-between" align="center" className="mb-4">
-            <Title order={3}>Zasoby</Title>
+        <UiTile
+          title="Zasoby"
+          collapsible={false}
+          rightSection={
             <Button size="xs" variant="light" onClick={resetResourcesToMax}>
               Reset
             </Button>
-          </Group>
+          }
+        >
           <ResourcesPanel />
-        </Card>
+        </UiTile>
       ) : null}
 
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Statystyki walki
-        </Title>
+      <UiTile title="Statystyki walki" collapsible={false}>
         <Grid gutter="md" align="flex-end">
           <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <NumberInput
@@ -493,14 +492,11 @@ export function CombatTab() {
             </Tooltip>
           </Grid.Col>
         </Grid>
-      </Card>
+      </UiTile>
 
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Uzbrojenie
-        </Title>
+      <UiTile title="Uzbrojenie" collapsible={false}>
         <WeaponsTable />
-      </Card>
+      </UiTile>
     </Stack>
   );
 }

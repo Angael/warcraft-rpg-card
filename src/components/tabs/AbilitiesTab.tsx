@@ -1,24 +1,21 @@
 import { AbilitiesTable } from "@/components/AbilitiesTable";
 import { MagicSkillsPanel } from "@/components/MagicSkillsPanel";
-import { SkillPointsPanel } from "@/components/SkillPointsPanel";
-import { Card, Stack, Text, Title } from "@mantine/core";
+import { UiTile } from "@/components/UiTile";
+import { Stack } from "@mantine/core";
 
 export function AbilitiesTab() {
   return (
     <Stack gap="lg">
-      <Card withBorder padding="md">
+      <UiTile>
         <MagicSkillsPanel />
-      </Card>
+      </UiTile>
 
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Zdolności
-        </Title>
-        <Text size="sm" c="dimmed" className="mb-4">
-          Zarządzaj aktywnymi i pasywnymi zdolnościami postaci.
-        </Text>
+      <UiTile
+        title="Zdolności"
+        description="Zarządzaj aktywnymi i pasywnymi zdolnościami postaci."
+      >
         <AbilitiesTable />
-      </Card>
+      </UiTile>
     </Stack>
   );
 }

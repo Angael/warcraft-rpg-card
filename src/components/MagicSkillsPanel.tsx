@@ -1,6 +1,6 @@
 import {
   CLASS_BUM_FORMULA_BY_CLASS,
-  calculateClassBUM
+  calculateClassBUM,
 } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, NumberInput, Stack, Text, Tooltip } from "@mantine/core";
@@ -10,13 +10,13 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const characterClass = useCharacterStore((state) => state.character.class);
   const skills = useCharacterStore((state) => state.character.skills);
   const bumBonusFromEquipment = useCharacterStore(
-    (state) => state.character.abilities.bumBonusFromEquipment
+    (state) => state.character.abilities.bumBonusFromEquipment,
   );
   const updateBumBonusFromEquipment = useCharacterStore(
-    (state) => state.updateBumBonusFromEquipment
+    (state) => state.updateBumBonusFromEquipment,
   );
   const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal
+    (state) => state.getCharacteristicTotal,
   );
 
   const spt = getCharacteristicTotal("SPT");
@@ -26,7 +26,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const smRank =
     skills.find(
       (skill) =>
-        skill.name.trim().toLocaleLowerCase("pl-PL") === "sztuka magiczna (sm)"
+        skill.name.trim().toLocaleLowerCase("pl-PL") === "sztuka magiczna (sm)",
     )?.rank ?? 0;
   const smFromRank = smRank * 10;
 
@@ -94,8 +94,8 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
           styles={{
             input: {
               textAlign: "center",
-              fontFamily: "JetBrains Mono, monospace"
-            }
+              fontFamily: "JetBrains Mono, monospace",
+            },
           }}
         />
       </Group>
@@ -104,7 +104,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
         style={{
           borderTop: "1px solid var(--mantine-color-default-border)",
           paddingTop: "var(--mantine-spacing-xs)",
-          marginTop: 2
+          marginTop: 2,
         }}
       >
         <Group gap="sm" wrap="nowrap" justify="space-between">
@@ -129,7 +129,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
             style={{
               fontFamily: "JetBrains Mono, monospace",
               minWidth: 80,
-              fontSize: "var(--mantine-font-size-md)"
+              fontSize: "var(--mantine-font-size-md)",
             }}
           >
             {umValue.toFixed(1)}%

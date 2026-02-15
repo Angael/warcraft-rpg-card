@@ -1,17 +1,9 @@
 import { SkillsTable } from "@/components/SkillsTable";
 import { TalentsTable } from "@/components/TalentsTable";
+import { UiTile } from "@/components/UiTile";
 import { getMaxRankForLevel } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import {
-  Badge,
-  Card,
-  Group,
-  Paper,
-  Stack,
-  Switch,
-  Text,
-  Title,
-} from "@mantine/core";
+import { Badge, Stack, Switch } from "@mantine/core";
 import { useState } from "react";
 
 export function SkillsTab() {
@@ -25,14 +17,14 @@ export function SkillsTab() {
 
   return (
     <Stack gap="lg">
-      <Paper withBorder p="md" radius="md">
-        <Group justify="space-between" mb="sm">
-          <Group gap="xs">
-            <Title order={3}>Umiejętności bitewne</Title>
-            <Badge variant="light" color="gray" size="sm">
-              maks. ranga: {battleMax}
-            </Badge>
-          </Group>
+      <UiTile
+        title="Umiejętności bitewne"
+        titleAddon={
+          <Badge variant="light" color="gray" size="sm">
+            maks. ranga: {battleMax}
+          </Badge>
+        }
+        rightSection={
           <Switch
             label="Zobacz wszystkie efekty"
             checked={showBattleUnlearned}
@@ -40,22 +32,23 @@ export function SkillsTab() {
               setShowBattleUnlearned(event.currentTarget.checked)
             }
           />
-        </Group>
+        }
+      >
         <SkillsTable
           categories={["battle"]}
           showSectionTitles={false}
           showUnlearnedEffects={showBattleUnlearned}
         />
-      </Paper>
+      </UiTile>
 
-      <Paper withBorder p="md" radius="md">
-        <Group justify="space-between" mb="sm">
-          <Group gap="xs">
-            <Title order={3}>Umiejętności podstawowe</Title>
-            <Badge variant="light" color="gray" size="sm">
-              maks. ranga: {basicMax}
-            </Badge>
-          </Group>
+      <UiTile
+        title="Umiejętności podstawowe"
+        titleAddon={
+          <Badge variant="light" color="gray" size="sm">
+            maks. ranga: {basicMax}
+          </Badge>
+        }
+        rightSection={
           <Switch
             label="Zobacz wszystkie efekty"
             checked={showBasicUnlearned}
@@ -63,33 +56,33 @@ export function SkillsTab() {
               setShowBasicUnlearned(event.currentTarget.checked)
             }
           />
-        </Group>
+        }
+      >
         <SkillsTable
           categories={["basic"]}
           showSectionTitles={false}
           showUnlearnedEffects={showBasicUnlearned}
         />
-      </Paper>
+      </UiTile>
 
-      <Paper withBorder p="md" radius="md">
-        <Group gap="xs" mb="sm">
-          <Title order={3}>Umiejętności zaawansowane</Title>
+      <UiTile
+        title="Umiejętności zaawansowane"
+        titleAddon={
           <Badge variant="light" color="gray" size="sm">
             maks. ranga: {advancedMax}
           </Badge>
-        </Group>
+        }
+      >
         <SkillsTable categories={["advanced"]} showSectionTitles={false} />
-      </Paper>
+      </UiTile>
 
-      <Card withBorder padding="md">
-        <Title order={3} className="mb-4">
-          Talenty
-        </Title>
-        <Text size="sm" c="dimmed" className="mb-4">
-          Proste sloty talentów dostępne co 5 poziomów.
-        </Text>
+      <UiTile
+        title="Talenty"
+        description="Proste sloty talentów dostępne co 5 poziomów."
+        collapsible={false}
+      >
         <TalentsTable />
-      </Card>
+      </UiTile>
     </Stack>
   );
 }
