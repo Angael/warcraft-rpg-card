@@ -2,7 +2,7 @@ import { AbilitiesTable } from "@/components/AbilitiesTable";
 
 import {
   CLASS_BUM_FORMULA_BY_CLASS,
-  calculateClassBUM,
+  calculateClassBUM
 } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -12,20 +12,20 @@ import {
   Table,
   Text,
   Title,
-  Tooltip,
+  Tooltip
 } from "@mantine/core";
 
 export function AbilitiesTab() {
   const characterClass = useCharacterStore((state) => state.character.class);
   const skills = useCharacterStore((state) => state.character.skills);
   const bumBonusFromEquipment = useCharacterStore(
-    (state) => state.character.abilities.bumBonusFromEquipment,
+    (state) => state.character.abilities.bumBonusFromEquipment
   );
   const updateBumBonusFromEquipment = useCharacterStore(
-    (state) => state.updateBumBonusFromEquipment,
+    (state) => state.updateBumBonusFromEquipment
   );
   const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal,
+    (state) => state.getCharacteristicTotal
   );
 
   const spt = getCharacteristicTotal("SPT");
@@ -35,7 +35,7 @@ export function AbilitiesTab() {
   const smRank =
     skills.find(
       (skill) =>
-        skill.name.trim().toLocaleLowerCase("pl-PL") === "sztuka magiczna (sm)",
+        skill.name.trim().toLocaleLowerCase("pl-PL") === "sztuka magiczna (sm)"
     )?.rank ?? 0;
   const smFromRank = smRank * 10;
 
@@ -57,13 +57,13 @@ export function AbilitiesTab() {
     <Stack gap="lg">
       <Card withBorder padding="md">
         <Title order={3} className="mb-4">
-          Umiejętności Magiczne (UM)
+          Umiejętności Magiczne
         </Title>
         <Table withTableBorder withColumnBorders className="mb-4">
           <Table.Thead>
             <Table.Tr>
               <Table.Th>Bazowe UM</Table.Th>
-              <Table.Th>Sztuka Magiczna (ranga * 10)</Table.Th>
+              <Table.Th>Sztuka Magiczna</Table.Th>
               <Table.Th>Bonus UM z ekwipunku</Table.Th>
               <Tooltip
                 withArrow
