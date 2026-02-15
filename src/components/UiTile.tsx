@@ -6,7 +6,7 @@ import {
   Text,
   Title,
   type TitleProps,
-  UnstyledButton,
+  UnstyledButton
 } from "@mantine/core";
 import { ChevronDown } from "lucide-react";
 import { type ReactNode, useState } from "react";
@@ -37,7 +37,7 @@ export function UiTile({
 
   const titleContent = title ? (
     <div>
-      <Group gap="xs" wrap="nowrap">
+      <Group gap="xs" wrap="wrap">
         <Title order={3} {...titleProps}>
           {title}
         </Title>
@@ -65,7 +65,7 @@ export function UiTile({
                 transition: "transform 200ms ease",
                 transform: expanded ? "rotate(0deg)" : "rotate(-90deg)",
                 color: "var(--mantine-color-dimmed)",
-                flexShrink: 0,
+                flexShrink: 0
               }}
             />
             {titleContent}

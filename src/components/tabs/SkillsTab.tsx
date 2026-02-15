@@ -4,6 +4,7 @@ import { UiTile } from "@/components/UiTile";
 import { getMaxRankForLevel } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Stack, Switch } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import { useState } from "react";
 
 export function SkillsTab() {
@@ -15,6 +16,8 @@ export function SkillsTab() {
   const basicMax = getMaxRankForLevel("basic", level);
   const advancedMax = getMaxRankForLevel("advanced", level);
 
+  const isMobile = useMediaQuery("(max-width: 48em)");
+
   return (
     <Stack gap="lg">
       <UiTile
@@ -25,13 +28,15 @@ export function SkillsTab() {
           </Badge>
         }
         rightSection={
-          <Switch
-            label="Zobacz wszystkie efekty"
-            checked={showBattleUnlearned}
-            onChange={(event) =>
-              setShowBattleUnlearned(event.currentTarget.checked)
-            }
-          />
+          !isMobile && (
+            <Switch
+              label="Zobacz wszystkie efekty"
+              checked={showBattleUnlearned}
+              onChange={(event) =>
+                setShowBattleUnlearned(event.currentTarget.checked)
+              }
+            />
+          )
         }
       >
         <SkillsTable
@@ -49,13 +54,15 @@ export function SkillsTab() {
           </Badge>
         }
         rightSection={
-          <Switch
-            label="Zobacz wszystkie efekty"
-            checked={showBasicUnlearned}
-            onChange={(event) =>
-              setShowBasicUnlearned(event.currentTarget.checked)
-            }
-          />
+          !isMobile && (
+            <Switch
+              label="Zobacz wszystkie efekty"
+              checked={showBasicUnlearned}
+              onChange={(event) =>
+                setShowBasicUnlearned(event.currentTarget.checked)
+              }
+            />
+          )
         }
       >
         <SkillsTable
