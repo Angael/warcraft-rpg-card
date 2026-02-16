@@ -23,6 +23,7 @@ import type {
 } from "@/types/character";
 import { createDefaultCharacter, validateCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
+import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
 import { SIZES, type Size } from "@/types/enums";
 import type {
@@ -89,6 +90,71 @@ const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
 };
 
+const normalizePathDecisionRecord = (
+  record: PathDecisionRecord,
+): PathDecisionRecord => {
+  const selectedOptions = Array.isArray(record.selectedOptions)
+    ? record.selectedOptions.map((option) => ({
+        optionId: option.optionId ?? "",
+        title: option.title ?? "",
+        description: option.description ?? "",
+        manualOnly: Boolean(option.manualOnly),
+        selectedParameters:
+          option.selectedParameters &&
+          typeof option.selectedParameters === "object"
+            ? option.selectedParameters
+            : {},
+      }))
+    : (record.selectedOptionTitles ?? []).map((title, index) => ({
+        optionId: record.selectedOptionIds?.[index] ?? "",
+        title,
+        description: "",
+        manualOnly: (record.notes ?? []).some((note) =>
+          note.startsWith(`${title}:`),
+        ),
+        selectedParameters: {},
+      }));
+
+  const appliedEffects =
+    record.appliedEffects && typeof record.appliedEffects === "object"
+      ? {
+          statBonuses: record.appliedEffects.statBonuses ?? {},
+          skillChanges: Array.isArray(record.appliedEffects.skillChanges)
+            ? record.appliedEffects.skillChanges.map((change) => ({
+                skillKey: change.skillKey ?? "",
+                previousRank: Number(change.previousRank) || 0,
+                nextRank: Number(change.nextRank) || 0,
+              }))
+            : [],
+          resourceMaxBonuses: record.appliedEffects.resourceMaxBonuses ?? {},
+          grantedAbilities: Array.isArray(
+            record.appliedEffects.grantedAbilities,
+          )
+            ? record.appliedEffects.grantedAbilities.map((entry) => ({
+                name: entry.name ?? "",
+                pathBadge: entry.pathBadge ?? "",
+              }))
+            : [],
+        }
+      : {
+          statBonuses: {},
+          skillChanges: [],
+          resourceMaxBonuses: {},
+          grantedAbilities: [],
+        };
+
+  return {
+    ...record,
+    selectedOptions,
+    selectedOptionIds:
+      record.selectedOptionIds ?? selectedOptions.map((o) => o.optionId),
+    selectedOptionTitles:
+      record.selectedOptionTitles ?? selectedOptions.map((o) => o.title),
+    appliedEffects,
+    notes: record.notes ?? [],
+  };
+};
+
 const applyDerivedFields = (character: Character): Character => {
   const sta = getCharacteristicTotal(character.characteristics, "STA");
   const spt = getCharacteristicTotal(character.characteristics, "SPT");
@@ -102,24 +168,9 @@ const applyDerivedFields = (character: Character): Character => {
     freePUBasic: 0,
   };
   const pathDecisionHistory = Array.isArray(character.pathDecisionHistory)
-    ? character.pathDecisionHistory.map((record) => ({
-        ...record,
-        selectedOptions: Array.isArray(record.selectedOptions)
-          ? record.selectedOptions.map((option) => ({
-              optionId: option.optionId ?? "",
-              title: option.title ?? "",
-              description: option.description ?? "",
-              manualOnly: Boolean(option.manualOnly),
-            }))
-          : (record.selectedOptionTitles ?? []).map((title, index) => ({
-              optionId: record.selectedOptionIds?.[index] ?? "",
-              title,
-              description: "",
-              manualOnly: (record.notes ?? []).some((note) =>
-                note.startsWith(`${title}:`),
-              ),
-            })),
-      }))
+    ? character.pathDecisionHistory.map((record) =>
+        normalizePathDecisionRecord(record as PathDecisionRecord),
+      )
     : [];
   const pendingPathDecisions = Array.isArray(character.pendingPathDecisions)
     ? character.pendingPathDecisions

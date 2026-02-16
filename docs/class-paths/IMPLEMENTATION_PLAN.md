@@ -95,6 +95,14 @@ Status: Active (direction changed)
   - rollback and recompute,
   - selector-based decisions.
 
+## Milestone status (live)
+- M1: In progress (coverage test exists, dataset still partial).
+- M2: In progress (parameterized choices implemented for current Gladiator entries; mixed effect model works for stat + resource).
+- M3: Completed for current data model (`Klasa` has unresolved slots + create/edit/delete).
+- M4: Completed (XP flow now notification-only).
+- M5: In progress (edit/delete/level-down rollback works; still not full replay-from-base architecture).
+- M6: In progress (tests/migration still pending).
+
 ## Known constraints
 - Manual-only effects remain text guidance and are not auto-simulated.
 - Permanent max HP/Energy/Kondycja effects must be represented in actual max values (not note-only).
@@ -104,3 +112,31 @@ Status: Active (direction changed)
 - Update `docs/class-paths/TODO.md` during each batch.
 - Append major direction/risk changes to `docs/class-paths/DECISIONS_AND_RISKS.md`.
 - Keep `APP_CHANGELOG` entries in Polish for visible product changes.
+
+## Execution log
+- 2026-02-16 / Batch A:
+- Replaced forced level-up path-decision modal in `ExperiencePanel` with warning/notification + link to `/class`.
+- Added level-down handling with `prunePathDecisionsAboveLevel`.
+- Re-sync unresolved decisions after XP updates using `getMissingPathDecisionsUpToLevel`.
+- 2026-02-16 / Batch B:
+- Rebuilt `ClassTab` decisions area as actionable slots.
+- Added centered CTA for unresolved slots.
+- Added edit/delete on resolved slots with rollback + reapply.
+- Added selector inputs in modal for decision parameters.
+- Added decision badges: `Zaaplikowane`, `Wymaga manualnej zmiany`, and `Zdolność`.
+- 2026-02-16 / Batch C:
+- Updated creator path step: level 1 decision is previewed and queued as pending, no immediate auto-selection in wizard.
+- 2026-02-16 / Validation:
+- `pnpm lint:fix` passed.
+- `pnpm test` expectedly fails on coverage gate until all class paths are added to `CLASS_PATH_DEFINITIONS`.
+- 2026-02-16 / Batch D:
+- Added `src/lib/classPathDecisions.test.ts` covering:
+  - selector-based application (`+2 do wybranej Cechy`),
+  - decision replacement (rollback + reapply),
+  - explicit rollback and level-prune rollback.
+- Confirmed new decision tests pass; full `pnpm test` remains red only because of path coverage gate.
+- Updated XP notification CTA to navigate to `/class` within SPA tab state (no hard reload).
+- Bugfix batch:
+- Specialization decisions can now create/remove ability entries (path-badged) instead of staying manual-only.
+- Decision rollback now restores previous skill ranks via recorded skill deltas.
+- Added regression tests for both cases.

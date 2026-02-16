@@ -65,28 +65,64 @@ export const CLASS_PATH_DEFINITIONS: ClassPathDefinition[] = [
             title: "Specjalizacja: Miecze",
             description:
               "Kiedy korzystasz z samych mieczy, twoje szanse na Paradę i Unik rosną o 4+1/20 WS.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Specjalizacja: Miecze",
+                  description:
+                    "Kiedy korzystasz z samych mieczy, twoje szanse na Paradę i Unik rosną o 4+1/20 WS.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
           {
             optionId: "spec-mloty",
             title: "Specjalizacja: Młoty",
             description:
               "Kiedy wykonujesz atak podstawowy młotem, jego obrażenia penetrują dodatkowo 1 punkt Pancerza.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Specjalizacja: Młoty",
+                  description:
+                    "Kiedy wykonujesz atak podstawowy młotem, jego obrażenia penetrują dodatkowo 1 punkt Pancerza.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
           {
             optionId: "spec-topory",
             title: "Specjalizacja: Topory",
             description:
               "Atak podstawowy przy użyciu topora, który trafił w zakresie 01-08, będzie zadawał 200% obrażeń.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Specjalizacja: Topory",
+                  description:
+                    "Atak podstawowy przy użyciu topora, który trafił w zakresie 01-08, będzie zadawał 200% obrażeń.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
           {
             optionId: "spec-drzewcowa",
             title: "Specjalizacja: Broń Drzewcowa",
             description:
               "Ataki podstawowe wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele w zasięgu 2,5 jednostki.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Specjalizacja: Broń Drzewcowa",
+                  description:
+                    "Ataki podstawowe wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele w zasięgu 2,5 jednostki.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
         ],
       },
@@ -100,28 +136,64 @@ export const CLASS_PATH_DEFINITIONS: ClassPathDefinition[] = [
             title: "Specjalizacja: Tarcze",
             description:
               "Jeśli korzystasz z tarczy, jej szansa na blok rośnie o 5, a twój Pancerz o 1.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Specjalizacja: Tarcze",
+                  description:
+                    "Jeśli korzystasz z tarczy, jej szansa na blok rośnie o 5, a twój Pancerz o 1.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
           {
             optionId: "blizniacze-ostrza",
             title: "Specjalizacja: Bliźniacze Ostrza",
             description:
               "Jeśli oba twoje ataki podstawowe trafiły, możesz wyprowadzić kolejny atak podstawowy ze zmniejszoną szansą trafienia.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Specjalizacja: Bliźniacze Ostrza",
+                  description:
+                    "Jeśli oba twoje ataki podstawowe trafiły, możesz wyprowadzić kolejny atak podstawowy ze zmniejszoną szansą trafienia.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
           {
             optionId: "wielkie-ostrze",
             title: "Specjalizacja: Wielkie Ostrze",
             description:
               "Jeśli korzystasz z jednej broni dwuręcznej, obrażenia „Heroicznego Ciosu” rosną.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Specjalizacja: Wielkie Ostrze",
+                  description:
+                    "Jeśli korzystasz z jednej broni dwuręcznej, obrażenia „Heroicznego Ciosu” rosną.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
           {
             optionId: "ulubieniec-tlumu",
             title: "Ulubieniec Tłumu",
             description:
               "Użycie okrzyku bojowego zwiększa obrażenia kolejnego trafionego ataku podstawowego lub szarży.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Ulubieniec Tłumu",
+                  description:
+                    "Użycie okrzyku bojowego zwiększa obrażenia kolejnego trafionego ataku podstawowego lub szarży.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
         ],
       },
@@ -134,19 +206,51 @@ export const CLASS_PATH_DEFINITIONS: ClassPathDefinition[] = [
             optionId: "plus2-cecha",
             title: "+2 do wybranej Cechy",
             description: "Wybierz cechę, która rośnie o +2.",
-            manualOnly: true,
+            parameters: [
+              {
+                parameterId: "selectedCharacteristic",
+                label: "Wybierz cechę",
+                kind: "characteristic",
+              },
+            ],
+            grants: {
+              selectedCharacteristicBonuses: [
+                { parameterId: "selectedCharacteristic", amount: 2 },
+              ],
+            },
           },
           {
             optionId: "bonus-gniew-start",
             title: "Dodatkowy punkt Gniewu na start walki",
             description: "Zaczynasz każdą walkę z 1 dodatkowym punktem Gniewu.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Dodatkowy punkt Gniewu na start walki",
+                  description:
+                    "Zaczynasz każdą walkę z 1 dodatkowym punktem Gniewu.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
           {
             optionId: "minus1zycia-plus5cecha",
             title: "-1 Życia, +5 wybranej Cechy",
             description: "Kosztem 1 Życia zwiększasz wybraną cechę o 5.",
-            manualOnly: true,
+            parameters: [
+              {
+                parameterId: "selectedCharacteristic",
+                label: "Wybierz cechę",
+                kind: "characteristic",
+              },
+            ],
+            grants: {
+              resourceMaxBonuses: { health: -1 },
+              selectedCharacteristicBonuses: [
+                { parameterId: "selectedCharacteristic", amount: 5 },
+              ],
+            },
           },
           {
             optionId: "plus4-cha",
@@ -168,7 +272,16 @@ export const CLASS_PATH_DEFINITIONS: ClassPathDefinition[] = [
             title: "Mistrz Areny",
             description:
               "Premie w walce 1v1 oraz dodatkowa generacja Gniewu na koniec tury.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Mistrz Areny",
+                  description:
+                    "Premie w walce 1v1 oraz dodatkowa generacja Gniewu na koniec tury.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
           {
             optionId: "plus2str-plus2cha",
@@ -190,14 +303,32 @@ export const CLASS_PATH_DEFINITIONS: ClassPathDefinition[] = [
             title: "Ostrze Gniewu",
             description:
               "Ataki podstawowe generują dodatkowo 1 punkt Gniewu i utrudniają Paradę przeciwnika.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Ostrze Gniewu",
+                  description:
+                    "Ataki podstawowe generują dodatkowo 1 punkt Gniewu i utrudniają Paradę przeciwnika.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
           {
             optionId: "rozdzierajace-uderzenia",
             title: "Rozdzierające Uderzenia",
             description:
               "Kolejne ataki podstawowe mogą ignorować pancerz celu, z limitem kumulacji.",
-            manualOnly: true,
+            grants: {
+              abilities: [
+                {
+                  name: "Rozdzierające Uderzenia",
+                  description:
+                    "Kolejne ataki podstawowe mogą ignorować pancerz celu, z limitem kumulacji.",
+                  isPassive: true,
+                },
+              ],
+            },
           },
         ],
       },

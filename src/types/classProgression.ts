@@ -3,6 +3,10 @@ import type { SkillGrant } from "@/types/grants";
 
 export interface PathDecisionOptionGrant {
   statBonuses?: Partial<Record<Characteristic, number>>;
+  selectedCharacteristicBonuses?: Array<{
+    parameterId: string;
+    amount: number;
+  }>;
   skills?: SkillGrant[];
   abilities?: Array<{
     name: string;
@@ -18,11 +22,18 @@ export interface PathDecisionOptionGrant {
   }>;
 }
 
+export interface PathDecisionParameter {
+  parameterId: string;
+  label: string;
+  kind: "characteristic";
+}
+
 export interface PathDecisionOption {
   optionId: string;
   title: string;
   description: string;
   grants?: PathDecisionOptionGrant;
+  parameters?: PathDecisionParameter[];
   manualOnly?: boolean;
 }
 
@@ -47,9 +58,29 @@ export interface PathDecisionRecord {
     title: string;
     description: string;
     manualOnly: boolean;
+    selectedParameters: Record<string, string>;
   }>;
   selectedOptionIds: string[];
   selectedOptionTitles: string[];
+  appliedEffects: {
+    statBonuses: Partial<Record<Characteristic, number>>;
+    skillChanges: Array<{
+      skillKey: string;
+      previousRank: number;
+      nextRank: number;
+    }>;
+    resourceMaxBonuses: Partial<{
+      health: number;
+      energy: number;
+      stamina: number;
+      preparationPoints: number;
+      destinyPoints: number;
+    }>;
+    grantedAbilities: Array<{
+      name: string;
+      pathBadge: string;
+    }>;
+  };
   notes: string[];
 }
 

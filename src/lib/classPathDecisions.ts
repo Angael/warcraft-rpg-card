@@ -6,13 +6,17 @@ import {
 import type { Character } from "@/types/character";
 import type {
   PathDecisionOption,
+  PathDecisionOptionGrant,
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
-import type { Characteristic } from "@/types/enums";
+import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 
 const normalize = (value: string): string =>
   value.trim().toLocaleLowerCase("pl-PL");
+
+const isCharacteristic = (value: string): value is Characteristic =>
+  CHARACTERISTICS.includes(value as Characteristic);
 
 export const getClassPathDefinition = (className: string, pathName: string) => {
   const classNeedle = normalize(className);
@@ -48,6 +52,204 @@ const hasPendingDecision = (
   pending: PendingPathDecision[],
   decisionId: string,
 ) => pending.some((entry) => entry.decisionId === decisionId);
+
+const createEmptyAppliedEffects = (): PathDecisionRecord["appliedEffects"] => ({
+  statBonuses: {},
+  skillChanges: [],
+  resourceMaxBonuses: {},
+  grantedAbilities: [],
+});
+
+const addStatBonus = (
+  target: Partial<Record<Characteristic, number>>,
+  characteristic: Characteristic,
+  amount: number,
+) => {
+  target[characteristic] = (target[characteristic] ?? 0) + amount;
+};
+
+const addResourceBonus = (
+  target: PathDecisionRecord["appliedEffects"]["resourceMaxBonuses"],
+  key: keyof PathDecisionRecord["appliedEffects"]["resourceMaxBonuses"],
+  amount: number,
+) => {
+  target[key] = (target[key] ?? 0) + amount;
+};
+
+const resolveStatBonuses = (
+  grants: PathDecisionOptionGrant,
+  selectedParameters: Record<string, string>,
+): Partial<Record<Characteristic, number>> => {
+  const result: Partial<Record<Characteristic, number>> = {
+    ...(grants.statBonuses ?? {}),
+  };
+  for (const selectable of grants.selectedCharacteristicBonuses ?? []) {
+    const chosen = selectedParameters[selectable.parameterId];
+    if (!chosen || !isCharacteristic(chosen)) continue;
+    addStatBonus(result, chosen, selectable.amount);
+  }
+  return result;
+};
+
+const applyResolvedGrants = (
+  character: Character,
+  pathName: string,
+  option: PathDecisionOption,
+  selectedParameters: Record<string, string>,
+): {
+  character: Character;
+  appliedEffects: PathDecisionRecord["appliedEffects"];
+} => {
+  const grants = option.grants;
+  if (!grants) {
+    return {
+      character,
+      appliedEffects: createEmptyAppliedEffects(),
+    };
+  }
+
+  let next = { ...character };
+  const appliedEffects = createEmptyAppliedEffects();
+
+  const resolvedStatBonuses = resolveStatBonuses(grants, selectedParameters);
+  if (Object.keys(resolvedStatBonuses).length > 0) {
+    const characteristics = { ...next.characteristics };
+    for (const [key, value] of Object.entries(resolvedStatBonuses)) {
+      const characteristic = key as Characteristic;
+      const bonus = value ?? 0;
+      if (!characteristics[characteristic]) continue;
+      characteristics[characteristic] = {
+        ...characteristics[characteristic],
+        bonus: characteristics[characteristic].bonus + bonus,
+      };
+      addStatBonus(appliedEffects.statBonuses, characteristic, bonus);
+    }
+    next = { ...next, characteristics };
+  }
+
+  if (grants.skills && grants.skills.length > 0) {
+    const skills = { ...next.skills };
+    for (const grant of grants.skills) {
+      const ref = getSkillReferenceByName(grant.name);
+      if (!ref) continue;
+      const normalizedRank = clampSkillRank(ref, grant.rank);
+      const existingRank = skills[ref.key]?.rank ?? 0;
+      if (normalizedRank > existingRank) {
+        skills[ref.key] = { rank: normalizedRank };
+        appliedEffects.skillChanges.push({
+          skillKey: ref.key,
+          previousRank: existingRank,
+          nextRank: normalizedRank,
+        });
+      }
+    }
+    next = { ...next, skills };
+  }
+
+  if (grants.abilities && grants.abilities.length > 0) {
+    const abilities = [...next.abilities.abilities];
+    for (const grant of grants.abilities) {
+      const needle = normalize(grant.name);
+      const existingIndex = abilities.findIndex(
+        (entry) => normalize(entry.name) === needle,
+      );
+      if (existingIndex >= 0) {
+        const existing = abilities[existingIndex];
+        abilities[existingIndex] = {
+          ...existing,
+          pathBadge: existing.pathBadge || pathName,
+        };
+      } else {
+        abilities.push({
+          name: grant.name,
+          description: grant.description,
+          isPassive: grant.isPassive,
+          puCost: 0,
+          hasHelperNote: false,
+          helperNote: "",
+          pathBadge: pathName,
+        });
+      }
+      appliedEffects.grantedAbilities.push({
+        name: grant.name,
+        pathBadge: pathName,
+      });
+    }
+    next = {
+      ...next,
+      abilities: {
+        ...next.abilities,
+        abilities,
+      },
+    };
+  }
+
+  if (grants.resourceMaxBonuses) {
+    const bonuses = grants.resourceMaxBonuses;
+    const resources = { ...next.resources };
+    if (bonuses.health) {
+      resources.maxHealthBonus += bonuses.health;
+      resources.health = {
+        ...resources.health,
+        current: Math.max(0, resources.health.current + bonuses.health),
+      };
+      addResourceBonus(
+        appliedEffects.resourceMaxBonuses,
+        "health",
+        bonuses.health,
+      );
+    }
+    if (bonuses.energy) {
+      resources.maxEnergyBonus += bonuses.energy;
+      resources.energy = {
+        ...resources.energy,
+        current: Math.max(0, resources.energy.current + bonuses.energy),
+      };
+      addResourceBonus(
+        appliedEffects.resourceMaxBonuses,
+        "energy",
+        bonuses.energy,
+      );
+    }
+    if (bonuses.stamina) {
+      resources.maxStaminaBonus += bonuses.stamina;
+      resources.stamina = {
+        ...resources.stamina,
+        current: Math.max(0, resources.stamina.current + bonuses.stamina),
+      };
+      addResourceBonus(
+        appliedEffects.resourceMaxBonuses,
+        "stamina",
+        bonuses.stamina,
+      );
+    }
+    if (bonuses.preparationPoints) {
+      resources.preparationPoints = Math.max(
+        0,
+        resources.preparationPoints + bonuses.preparationPoints,
+      );
+      addResourceBonus(
+        appliedEffects.resourceMaxBonuses,
+        "preparationPoints",
+        bonuses.preparationPoints,
+      );
+    }
+    if (bonuses.destinyPoints) {
+      resources.destinyPoints = Math.max(
+        0,
+        resources.destinyPoints + bonuses.destinyPoints,
+      );
+      addResourceBonus(
+        appliedEffects.resourceMaxBonuses,
+        "destinyPoints",
+        bonuses.destinyPoints,
+      );
+    }
+    next = { ...next, resources };
+  }
+
+  return { character: next, appliedEffects };
+};
 
 export const buildPendingPathDecisions = (
   character: Character,
@@ -89,129 +291,63 @@ export const buildPendingPathDecisions = (
   return pending;
 };
 
-const applyOptionGrants = (
+export const getMissingPathDecisionsUpToLevel = (
   character: Character,
-  pathName: string,
-  option: PathDecisionOption,
-): Character => {
-  const grants = option.grants;
-  if (!grants) return character;
-  let next = { ...character };
-
-  if (grants.statBonuses && Object.keys(grants.statBonuses).length > 0) {
-    const characteristics = { ...next.characteristics };
-    for (const [key, value] of Object.entries(grants.statBonuses)) {
-      const characteristic = key as Characteristic;
-      if (!characteristics[characteristic]) continue;
-      characteristics[characteristic] = {
-        ...characteristics[characteristic],
-        bonus: characteristics[characteristic].bonus + (value ?? 0),
-      };
-    }
-    next = { ...next, characteristics };
-  }
-
-  if (grants.skills && grants.skills.length > 0) {
-    const skills = { ...next.skills };
-    for (const grant of grants.skills) {
-      const ref = getSkillReferenceByName(grant.name);
-      if (!ref) continue;
-      const normalizedRank = clampSkillRank(ref, grant.rank);
-      const existingRank = skills[ref.key]?.rank ?? 0;
-      if (normalizedRank > existingRank) {
-        skills[ref.key] = { rank: normalizedRank };
-      }
-    }
-    next = { ...next, skills };
-  }
-
-  if (grants.abilities && grants.abilities.length > 0) {
-    const abilities = [...next.abilities.abilities];
-    for (const grant of grants.abilities) {
-      const needle = normalize(grant.name);
-      const existingIndex = abilities.findIndex(
-        (entry) => normalize(entry.name) === needle,
-      );
-      if (existingIndex >= 0) {
-        const existing = abilities[existingIndex];
-        abilities[existingIndex] = {
-          ...existing,
-          pathBadge: existing.pathBadge || pathName,
-        };
-      } else {
-        abilities.push({
-          name: grant.name,
-          description: grant.description,
-          isPassive: grant.isPassive,
-          puCost: 0,
-          hasHelperNote: false,
-          helperNote: "",
-          pathBadge: pathName,
-        });
-      }
-    }
-    next = {
-      ...next,
-      abilities: {
-        ...next.abilities,
-        abilities,
-      },
-    };
-  }
-
-  if (grants.resourceMaxBonuses) {
-    const bonuses = grants.resourceMaxBonuses;
-    const resources = { ...next.resources };
-    if (bonuses.health) {
-      resources.maxHealthBonus += bonuses.health;
-      resources.health = {
-        ...resources.health,
-        current: Math.max(0, resources.health.current + bonuses.health),
-      };
-    }
-    if (bonuses.energy) {
-      resources.maxEnergyBonus += bonuses.energy;
-      resources.energy = {
-        ...resources.energy,
-        current: Math.max(0, resources.energy.current + bonuses.energy),
-      };
-    }
-    if (bonuses.stamina) {
-      resources.maxStaminaBonus += bonuses.stamina;
-      resources.stamina = {
-        ...resources.stamina,
-        current: Math.max(0, resources.stamina.current + bonuses.stamina),
-      };
-    }
-    if (bonuses.preparationPoints) {
-      resources.preparationPoints = Math.max(
-        0,
-        resources.preparationPoints + bonuses.preparationPoints,
-      );
-    }
-    if (bonuses.destinyPoints) {
-      resources.destinyPoints = Math.max(
-        0,
-        resources.destinyPoints + bonuses.destinyPoints,
-      );
-    }
-    next = { ...next, resources };
-  }
-
-  return next;
+): PendingPathDecision[] => {
+  if (!character.path.trim()) return [];
+  return buildPendingPathDecisions(
+    {
+      ...character,
+      pendingPathDecisions: [],
+    },
+    0,
+    character.experience.level,
+  );
 };
 
 export const applyPathDecisionSelection = (
   character: Character,
   decision: PendingPathDecision,
   selectedOptionIds: string[],
+  selectedParametersByOption: Record<string, Record<string, string>> = {},
 ): Character => {
   const selected = decision.options.filter((option) =>
     selectedOptionIds.includes(option.optionId),
   );
   let next = { ...character };
+  const aggregateAppliedEffects = createEmptyAppliedEffects();
+
   for (const option of selected) {
-    next = applyOptionGrants(next, decision.pathName, option);
+    const selectedParameters =
+      selectedParametersByOption[option.optionId] ?? {};
+    const { character: after, appliedEffects } = applyResolvedGrants(
+      next,
+      decision.pathName,
+      option,
+      selectedParameters,
+    );
+    next = after;
+
+    for (const [key, value] of Object.entries(appliedEffects.statBonuses)) {
+      addStatBonus(
+        aggregateAppliedEffects.statBonuses,
+        key as Characteristic,
+        value ?? 0,
+      );
+    }
+    for (const [key, value] of Object.entries(
+      appliedEffects.resourceMaxBonuses,
+    )) {
+      addResourceBonus(
+        aggregateAppliedEffects.resourceMaxBonuses,
+        key as keyof PathDecisionRecord["appliedEffects"]["resourceMaxBonuses"],
+        value ?? 0,
+      );
+    }
+    aggregateAppliedEffects.grantedAbilities.push(
+      ...appliedEffects.grantedAbilities,
+    );
+    aggregateAppliedEffects.skillChanges.push(...appliedEffects.skillChanges);
   }
 
   const notes = selected
@@ -229,9 +365,11 @@ export const applyPathDecisionSelection = (
       title: option.title,
       description: option.description,
       manualOnly: Boolean(option.manualOnly),
+      selectedParameters: selectedParametersByOption[option.optionId] ?? {},
     })),
     selectedOptionIds: selected.map((option) => option.optionId),
     selectedOptionTitles: selected.map((option) => option.title),
+    appliedEffects: aggregateAppliedEffects,
     notes,
   };
 
@@ -242,4 +380,117 @@ export const applyPathDecisionSelection = (
       (entry) => entry.decisionId !== decision.decisionId,
     ),
   };
+};
+
+export const rollbackPathDecisionRecord = (
+  character: Character,
+  record: PathDecisionRecord,
+): Character => {
+  let next = { ...character };
+  const characteristics = { ...next.characteristics };
+  const skills = { ...next.skills };
+  const resources = { ...next.resources };
+
+  for (const [key, value] of Object.entries(
+    record.appliedEffects.statBonuses ?? {},
+  )) {
+    const characteristic = key as Characteristic;
+    const bonus = value ?? 0;
+    if (!characteristics[characteristic]) continue;
+    characteristics[characteristic] = {
+      ...characteristics[characteristic],
+      bonus: characteristics[characteristic].bonus - bonus,
+    };
+  }
+
+  const resourceBonuses = record.appliedEffects.resourceMaxBonuses ?? {};
+  if (resourceBonuses.health)
+    resources.maxHealthBonus -= resourceBonuses.health;
+  if (resourceBonuses.energy)
+    resources.maxEnergyBonus -= resourceBonuses.energy;
+  if (resourceBonuses.stamina)
+    resources.maxStaminaBonus -= resourceBonuses.stamina;
+  if (resourceBonuses.preparationPoints) {
+    resources.preparationPoints = Math.max(
+      0,
+      resources.preparationPoints - resourceBonuses.preparationPoints,
+    );
+  }
+  if (resourceBonuses.destinyPoints) {
+    resources.destinyPoints = Math.max(
+      0,
+      resources.destinyPoints - resourceBonuses.destinyPoints,
+    );
+  }
+
+  const grantedAbilitySet = new Set(
+    (record.appliedEffects.grantedAbilities ?? []).map(
+      (entry) => `${normalize(entry.name)}::${normalize(entry.pathBadge)}`,
+    ),
+  );
+  const abilities = {
+    ...next.abilities,
+    abilities: next.abilities.abilities.filter((ability) => {
+      const key = `${normalize(ability.name)}::${normalize(ability.pathBadge ?? "")}`;
+      return !grantedAbilitySet.has(key);
+    }),
+  };
+
+  for (const change of record.appliedEffects.skillChanges ?? []) {
+    if (change.previousRank <= 0) {
+      delete skills[change.skillKey];
+      continue;
+    }
+    skills[change.skillKey] = { rank: change.previousRank };
+  }
+
+  next = {
+    ...next,
+    characteristics,
+    skills,
+    resources,
+    abilities,
+    pathDecisionHistory: next.pathDecisionHistory.filter(
+      (entry) => entry.decisionId !== record.decisionId,
+    ),
+  };
+
+  return next;
+};
+
+export const prunePathDecisionsAboveLevel = (
+  character: Character,
+  maxLevel: number,
+): Character => {
+  const toRollback = character.pathDecisionHistory
+    .filter((entry) => entry.level > maxLevel)
+    .sort((a, b) => b.level - a.level);
+
+  let next = { ...character };
+  for (const record of toRollback) {
+    next = rollbackPathDecisionRecord(next, record);
+  }
+
+  return {
+    ...next,
+    pendingPathDecisions: next.pendingPathDecisions.filter(
+      (entry) => entry.level <= maxLevel,
+    ),
+  };
+};
+
+export const replacePathDecisionRecord = (
+  character: Character,
+  decision: PendingPathDecision,
+  existingRecord: PathDecisionRecord,
+  selectedOptionIds: string[],
+  selectedParametersByOption: Record<string, Record<string, string>> = {},
+): Character => {
+  const rolledBack = rollbackPathDecisionRecord(character, existingRecord);
+  return applyPathDecisionSelection(
+    rolledBack,
+    decision,
+    selectedOptionIds,
+    selectedParametersByOption,
+  );
 };

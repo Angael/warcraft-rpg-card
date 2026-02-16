@@ -6,21 +6,20 @@ import {
   calculateXPForNextLevel,
 } from "@/lib/calculations";
 import {
-  applyPathDecisionSelection,
-  buildPendingPathDecisions,
+  getMissingPathDecisionsUpToLevel,
+  prunePathDecisionsAboveLevel,
 } from "@/lib/classPathDecisions";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  Alert,
   Badge,
   Button,
   Card,
-  Checkbox,
   Group,
   Modal,
   NumberInput,
   Progress,
-  Radio,
   Stack,
   Text,
   Tooltip,
@@ -30,11 +29,7 @@ import { memo, useState } from "react";
 export const ExperiencePanel = memo(function ExperiencePanel() {
   const experience = useCharacterStore((state) => state.character.experience);
   const character = useCharacterStore((state) => state.character);
-  const updateExperience = useCharacterStore((state) => state.updateExperience);
   const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
-  const setPendingPathDecisions = useCharacterStore(
-    (state) => state.setPendingPathDecisions,
-  );
   const intTotal = useCharacterStore((state) =>
     state.getCharacteristicTotal("INT"),
   );
@@ -44,14 +39,6 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
   const [setLevelDraft, setSetLevelDraft] = useState(1);
   const [setCurrentXPDraft, setSetCurrentXPDraft] = useState(0);
   const [addRawXPDraft, setAddRawXPDraft] = useState(0);
-  const [isPathDecisionModalOpen, setIsPathDecisionModalOpen] = useState(false);
-  const [selectedPathOptionIds, setSelectedPathOptionIds] = useState<string[]>(
-    [],
-  );
-  const [stagedLevelCommit, setStagedLevelCommit] = useState<{
-    level: number;
-    currentXP: number;
-  } | null>(null);
 
   const expCoefficient = calculateExperienceCoefficient(intTotal);
   const nextLevelXP = calculateXPForNextLevel(experience.level);
@@ -73,20 +60,38 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
       Math.max(1, Math.floor(setLevelDraft)),
     );
     const nextXP = Math.max(0, Math.floor(setCurrentXPDraft));
-    const pendingDecisions = buildPendingPathDecisions(
-      character,
-      experience.level,
-      normalizedLevel,
-    );
-    if (pendingDecisions.length > 0) {
-      setPendingPathDecisions(pendingDecisions);
-      setSelectedPathOptionIds([]);
-      setStagedLevelCommit({ level: normalizedLevel, currentXP: nextXP });
-      setIsPathDecisionModalOpen(true);
+
+    if (normalizedLevel < experience.level) {
+      const pruned = prunePathDecisionsAboveLevel(character, normalizedLevel);
+      const updated = {
+        ...pruned,
+        experience: {
+          ...pruned.experience,
+          level: normalizedLevel,
+          currentXP: nextXP,
+        },
+      };
+      replaceCharacter({
+        ...updated,
+        pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
+      });
       setIsSetModalOpen(false);
       return;
     }
-    updateExperience({ level: normalizedLevel, currentXP: nextXP });
+
+    const updated = {
+      ...character,
+      experience: {
+        ...character.experience,
+        level: normalizedLevel,
+        currentXP: nextXP,
+      },
+    };
+
+    replaceCharacter({
+      ...updated,
+      pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
+    });
     setIsSetModalOpen(false);
   };
 
@@ -94,88 +99,28 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
     const rawXP = Math.max(0, Math.floor(addRawXPDraft));
     const effectiveXP = applyExperienceCoefficient(rawXP, intTotal);
     if (effectiveXP <= 0) return;
+
     const projected = calculateLevelUps(
       experience.level,
       experience.currentXP,
       effectiveXP,
     );
-    const pendingDecisions = buildPendingPathDecisions(
-      character,
-      experience.level,
-      projected.newLevel,
-    );
-    if (pendingDecisions.length > 0) {
-      setPendingPathDecisions(pendingDecisions);
-      setSelectedPathOptionIds([]);
-      setStagedLevelCommit({
+
+    const updated = {
+      ...character,
+      experience: {
+        ...character.experience,
         level: projected.newLevel,
         currentXP: projected.remainingXP,
-      });
-      setIsPathDecisionModalOpen(true);
-      setIsAddModalOpen(false);
-      return;
-    }
-    updateExperience({
-      level: projected.newLevel,
-      currentXP: projected.remainingXP,
-      sessionRawXP: 0,
+        sessionRawXP: 0,
+      },
+    };
+
+    replaceCharacter({
+      ...updated,
+      pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
     });
     setIsAddModalOpen(false);
-  };
-
-  const activePathDecision = character.pendingPathDecisions[0] ?? null;
-  const renderDecisionOptionLabel = (option: {
-    title: string;
-    description: string;
-    manualOnly?: boolean;
-  }) => (
-    <Stack gap={4}>
-      <Group gap={6}>
-        <Text size="sm" fw={600}>
-          {option.title}
-        </Text>
-        <Badge
-          size="xs"
-          variant={option.manualOnly ? "light" : "filled"}
-          color={option.manualOnly ? "orange" : "teal"}
-        >
-          {option.manualOnly ? "Wymaga manualnej zmiany" : "Zaaplikowane"}
-        </Badge>
-      </Group>
-      <Text size="xs" c="dimmed" style={{ whiteSpace: "pre-wrap" }}>
-        {option.description}
-      </Text>
-    </Stack>
-  );
-
-  const commitPathDecision = () => {
-    if (!activePathDecision) return;
-    if (selectedPathOptionIds.length !== activePathDecision.chooseCount) return;
-
-    const nextCharacter = applyPathDecisionSelection(
-      character,
-      activePathDecision,
-      selectedPathOptionIds,
-    );
-
-    if (nextCharacter.pendingPathDecisions.length === 0 && stagedLevelCommit) {
-      replaceCharacter({
-        ...nextCharacter,
-        experience: {
-          ...nextCharacter.experience,
-          level: stagedLevelCommit.level,
-          currentXP: stagedLevelCommit.currentXP,
-          sessionRawXP: 0,
-        },
-      });
-      setStagedLevelCommit(null);
-      setIsPathDecisionModalOpen(false);
-      setSelectedPathOptionIds([]);
-      return;
-    }
-
-    replaceCharacter(nextCharacter);
-    setSelectedPathOptionIds([]);
   };
 
   const addModalEffectiveXP = applyExperienceCoefficient(
@@ -193,6 +138,35 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
     <>
       <Card withBorder padding="md">
         <Stack gap="sm">
+          {character.pendingPathDecisions.length > 0 ? (
+            <Alert
+              color="yellow"
+              variant="light"
+              title="Bonusy ze ścieżki klasowej"
+            >
+              <Stack gap={6}>
+                <Text size="sm">
+                  Masz {character.pendingPathDecisions.length} bonus(y) ze
+                  ścieżki klasowej do wyboru. Decyzje podejmiesz w zakładce
+                  Klasa.
+                </Text>
+                <Group>
+                  <Button
+                    size="compact-sm"
+                    variant="light"
+                    onClick={() => {
+                      window.history.pushState(null, "", "/class");
+                      window.dispatchEvent(new PopStateEvent("popstate"));
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    Otwórz zakładkę Klasa
+                  </Button>
+                </Group>
+              </Stack>
+            </Alert>
+          ) : null}
+
           <Group justify="space-between" align="center">
             <Group gap="xs">
               <Text fw={700}>Poziom {experience.level}</Text>
@@ -319,118 +293,6 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
             </Button>
           </Group>
         </Stack>
-      </Modal>
-
-      <Modal
-        opened={isPathDecisionModalOpen}
-        onClose={() => {}}
-        withCloseButton={false}
-        title="Decyzja ścieżki klasy"
-        centered
-      >
-        {activePathDecision ? (
-          <Stack gap="md">
-            <Text size="sm" fw={600}>
-              {activePathDecision.pathName} — poziom {activePathDecision.level}
-            </Text>
-            <Text size="sm">{activePathDecision.prompt}</Text>
-            <Group gap="xs">
-              <Badge size="xs" color="teal">
-                Zaaplikowane
-              </Badge>
-              <Text size="xs" c="dimmed">
-                Zmiany zostaną zapisane przez aplikację.
-              </Text>
-            </Group>
-            <Group gap="xs">
-              <Badge size="xs" variant="light" color="orange">
-                Wymaga manualnej zmiany
-              </Badge>
-              <Text size="xs" c="dimmed">
-                Zmiany musisz śledzić samodzielnie (tekst informacyjny).
-              </Text>
-            </Group>
-            {activePathDecision.chooseCount === 1 ? (
-              <Radio.Group
-                value={selectedPathOptionIds[0] ?? ""}
-                onChange={(value) =>
-                  setSelectedPathOptionIds(value ? [value] : [])
-                }
-              >
-                <Stack gap={8}>
-                  {activePathDecision.options.map((option) => (
-                    <Radio
-                      key={option.optionId}
-                      value={option.optionId}
-                      label={renderDecisionOptionLabel(option)}
-                    />
-                  ))}
-                </Stack>
-              </Radio.Group>
-            ) : (
-              <Checkbox.Group
-                value={selectedPathOptionIds}
-                onChange={(values) =>
-                  setSelectedPathOptionIds(
-                    values.slice(0, activePathDecision.chooseCount),
-                  )
-                }
-              >
-                <Stack gap={8}>
-                  {activePathDecision.options.map((option) => (
-                    <Checkbox
-                      key={option.optionId}
-                      value={option.optionId}
-                      label={renderDecisionOptionLabel(option)}
-                    />
-                  ))}
-                </Stack>
-              </Checkbox.Group>
-            )}
-            <Text size="xs" c="dimmed">
-              Wymagany wybór: {activePathDecision.chooseCount}
-            </Text>
-            <Group justify="space-between">
-              <Button
-                variant="default"
-                color="red"
-                onClick={() => {
-                  setPendingPathDecisions([]);
-                  setStagedLevelCommit(null);
-                  setIsPathDecisionModalOpen(false);
-                  setSelectedPathOptionIds([]);
-                }}
-              >
-                Anuluj awans
-              </Button>
-              <Button
-                disabled={
-                  selectedPathOptionIds.length !==
-                  activePathDecision.chooseCount
-                }
-                onClick={commitPathDecision}
-              >
-                Potwierdź wybór
-              </Button>
-            </Group>
-          </Stack>
-        ) : (
-          <Stack gap="md">
-            <Text size="sm" c="dimmed">
-              Brak oczekujących decyzji.
-            </Text>
-            <Group justify="flex-end">
-              <Button
-                onClick={() => {
-                  setIsPathDecisionModalOpen(false);
-                  setStagedLevelCommit(null);
-                }}
-              >
-                Zamknij
-              </Button>
-            </Group>
-          </Stack>
-        )}
       </Modal>
     </>
   );

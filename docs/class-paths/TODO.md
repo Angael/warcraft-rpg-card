@@ -12,48 +12,70 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 
 ## 2. Decision model capabilities
 - [x] Persist decision history in character state.
-- [ ] Add parameterized decision payloads (e.g. `+5 wybranej Cechy` -> selected stat).
+- [x] Add parameterized decision payloads (e.g. `+5 wybranej Cechy` -> selected stat).
 - [ ] Support mixed effects in one option:
 - [ ] `Zdolność` + stat bonus.
 - [ ] `Zdolność` + resource max changes.
-- [ ] stat bonus + resource max changes.
-- [ ] Ensure ability-type effects are tagged (`Zdolność`) in decision rendering.
+- [x] stat bonus + resource max changes.
+- [x] Ensure ability-type effects are tagged (`Zdolność`) in decision rendering.
 
 ## 3. `Klasa` tab decision workflow
 - [x] Add `Klasa` tab and route.
 - [x] Move `Talenty` from `Umiejętności` to `Klasa`.
-- [ ] Render unresolved decision slots with centered CTA button.
-- [ ] Allow creating decision in-slot.
-- [ ] Allow editing existing decision.
-- [ ] Allow deleting existing decision.
-- [ ] Change tile title from static to `${class} - ${path}`.
+- [x] Render unresolved decision slots with centered CTA button.
+- [x] Allow creating decision in-slot.
+- [x] Allow editing existing decision.
+- [x] Allow deleting existing decision.
+- [x] Change tile title from static to `${class} - ${path}`.
 
 ## 4. Leveling UX (new direction)
-- [ ] Remove forced decision modal from XP flow.
-- [ ] Add lightweight notification/banner when new decisions are available.
-- [ ] Add quick navigation from notification to `Klasa` tab.
+- [x] Remove forced decision modal from XP flow.
+- [x] Add lightweight notification/banner when new decisions are available.
+- [x] Add quick navigation from notification to `Klasa` tab.
 
 ## 5. Automatic apply/rollback engine
 - [x] Apply basic automatic grants from selected options.
 - [ ] Rework to replay/recompute model for deterministic rollback.
-- [ ] On decision delete: rollback auto-applied effects.
-- [ ] On decision edit: rollback previous and apply new values.
-- [ ] On level decrease: remove out-of-range decisions and rollback their effects.
-- [ ] Keep max HP/Energy/Kondycja synchronized with applied decision effects.
+- [x] On decision delete: rollback auto-applied effects.
+- [x] On decision edit: rollback previous and apply new values.
+- [x] On level decrease: remove out-of-range decisions and rollback their effects.
+- [x] Keep max HP/Energy/Kondycja synchronized with applied decision effects.
 
 ## 6. Abilities integration
 - [x] Ability model supports path badge metadata.
 - [x] `Zdolności` UI shows class-path badge.
-- [ ] Ensure path decision ability grants are inserted/removed through unified engine.
+- [x] Ensure path decision ability grants are inserted/removed through unified engine.
 - [ ] Verify import/export compatibility for ability badge + decision payloads.
 
 ## 7. Migration and quality
 - [ ] Add explicit save migration/version bump for new decision payload shape.
-- [ ] Add targeted tests:
-- [ ] decision apply + edit + delete rollback.
-- [ ] level decrease rollback.
-- [ ] selector-based decisions (`wybrana Cecha`).
+- [x] Add targeted tests:
+- [x] decision apply + edit + delete rollback.
+- [x] level decrease rollback.
+- [x] selector-based decisions (`wybrana Cecha`).
 - [x] Run `pnpm lint:fix` after each implementation batch.
+
+## 9. Live progress log
+- [x] 2026-02-16: `ExperiencePanel` changed to notification-only flow (no blocking decision modal).
+- [x] 2026-02-16: XP set/add now refreshes pending decisions from unresolved slots.
+- [x] 2026-02-16: Level decrease now prunes out-of-range decisions and rolls back auto-applied effects.
+- [x] 2026-02-16: `ClassTab` now renders unresolved decision slots with centered `Podejmij decyzję`.
+- [x] 2026-02-16: `ClassTab` supports decision create/edit/delete with rollback/apply engine.
+- [x] 2026-02-16: Parameter inputs added to decision modal for selector-based effects (`wybrana Cecha`).
+- [x] 2026-02-16: Decision cards simplified to remove duplicated name/description text blocks.
+- [x] 2026-02-16: Decision badges unified (`Zaaplikowane` / `Wymaga manualnej zmiany`) plus `Zdolność`.
+- [x] 2026-02-16: Creator step for path no longer auto-commits level 1 decision; it queues pending decision for `Klasa`.
+- [x] 2026-02-16: Validation run: `pnpm lint:fix` passed after refactor.
+- [~] 2026-02-16: Validation run: `pnpm test` still fails on intentional coverage gate (missing path definitions outside current Gladiator subset).
+- [x] 2026-02-16: Added `src/lib/classPathDecisions.test.ts` for apply/edit/delete/prune and selector-based decisions.
+- [x] 2026-02-16: New decision-engine tests pass (`3/3` in `classPathDecisions.test.ts`).
+- [x] 2026-02-16: XP notification now opens `Klasa` tab in-app (without full page reload).
+- [x] 2026-02-16: Gladiator `Specjalizacja:*` options now grant path abilities (including `Specjalizacja: Topory`) that are removed on edit/delete.
+- [x] 2026-02-16: Rollback now restores previous skill ranks from decision-applied deltas (fix for `Parada` revert on `Zawodowiec` change).
+- [x] 2026-02-16: Added regression tests for specialization ability replacement/removal and skill-rank rollback.
+- [x] 2026-02-16: Validation update: `classPathDecisions.test.ts` now has `5` passing tests; global `pnpm test` remains red only on class-path coverage gate.
+- [x] 2026-02-16: Badge policy updated in `Klasa`: only `Aplikowane automatycznie` and `Zdolność` are shown.
+- [x] 2026-02-16: Remaining Gladiator manual-only options were migrated to ability grants to match new badge policy.
 
 ## 8. UI interludes (done)
 - [x] Resource cards: editable max bonus modifier for HP/Energy/Kondycja.
