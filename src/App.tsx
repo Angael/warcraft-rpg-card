@@ -1,11 +1,11 @@
 import "@mantine/core/styles.css";
+import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { SkillsTab } from "@/components/tabs/SkillsTab";
-import { APP_CHANGELOG, APP_VERSION, SAVE_VERSION } from "@/lib/appMetadata";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Button,
@@ -19,7 +19,7 @@ import {
   Stack,
   Tabs,
   Text,
-  Title
+  Title,
 } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
 
@@ -28,7 +28,7 @@ const TAB_TO_PATH = {
   combat: "/stats",
   skills: "/skills",
   equipment: "/equipment",
-  abilities: "/abilities"
+  abilities: "/abilities",
 } as const;
 
 type TabKey = keyof typeof TAB_TO_PATH;
@@ -39,8 +39,8 @@ const PATH_TO_TAB: Record<string, TabKey> = {
       acc[path] = tab as TabKey;
       return acc;
     },
-    {} as Record<string, TabKey>
-  )
+    {} as Record<string, TabKey>,
+  ),
 };
 
 const getTabFromPath = (pathname: string): TabKey => {
@@ -57,14 +57,13 @@ function App() {
   const importJSON = useCharacterStore((state) => state.importJSON);
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
   const saveVersionStatus = useCharacterStore(
-    (state) => state.saveVersionStatus
+    (state) => state.saveVersionStatus,
   );
 
   const [activeTab, setActiveTab] = useState<TabKey>(() =>
-    getTabFromPath(window.location.pathname)
+    getTabFromPath(window.location.pathname),
   );
   const [resetModalOpen, setResetModalOpen] = useState(false);
-  const [versionModalOpen, setVersionModalOpen] = useState(true);
   const [importError, setImportError] = useState<string | null>(null);
   const resetFileRef = useRef<() => void>(null);
 
@@ -252,37 +251,7 @@ function App() {
             </>
           )}
 
-          <Modal
-            opened={versionModalOpen}
-            onClose={() => setVersionModalOpen(false)}
-            title={`Warcraft RPG Sheet v${APP_VERSION}`}
-            centered
-          >
-            <Stack gap="xs">
-              {saveVersionStatus.isMismatch ? (
-                <Text size="sm" c="red" fw={600}>
-                  Wykryto roznice wersji zapisu wzgledem aktualnej aplikacji.
-                </Text>
-              ) : null}
-              {!saveVersionStatus.isCompatibleMajor ? (
-                <Text size="sm" c="red" fw={600}>
-                  Wersja glowna zapisu jest niekompatybilna z ta aplikacja.
-                </Text>
-              ) : null}
-
-              <Text size="lg" fw={700}>
-                Changelog:
-              </Text>
-              {APP_CHANGELOG.map((entry) => (
-                <Text key={entry} size="sm">
-                  - {entry}
-                </Text>
-              ))}
-              <Group justify="flex-end" mt="sm">
-                <Button onClick={() => setVersionModalOpen(false)}>OK</Button>
-              </Group>
-            </Stack>
-          </Modal>
+          <AppVersionChangelogModal saveVersionStatus={saveVersionStatus} />
 
           <Modal
             opened={resetModalOpen}
