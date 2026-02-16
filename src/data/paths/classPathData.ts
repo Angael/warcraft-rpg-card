@@ -265,30 +265,23 @@ export const CLASS_PATH_DEFINITIONS: ClassPathDefinition[] = [
       {
         level: 16,
         chooseCount: 1,
-        prompt: "Poziom 16: Wybierz 1 z poniższych",
+        prompt: "Poziom 16: Otrzymujesz:",
         options: [
           {
-            optionId: "mistrz-areny",
-            title: "Mistrz Areny",
+            optionId: "mistrz-areny-plus2str-plus2cha",
+            title: "Mistrz Areny, +2 STR, +2 CHA",
             description:
-              "Premie w walce 1v1 oraz dodatkowa generacja Gniewu na koniec tury.",
+              "Jeśli w promieniu 8-1/10 CHA [min. 2,5 j.] jest tylko jeden wróg, twoja szansa na wszystkie akcje wymierzone przeciw niemu rośnie o 6, a także generujesz dodatkowo 1 punkt Gniewu na koniec tury. Zwiększa STR o 2 i CHA o 2.",
             grants: {
+              statBonuses: { STR: 2, CHA: 2 },
               abilities: [
                 {
                   name: "Mistrz Areny",
                   description:
-                    "Premie w walce 1v1 oraz dodatkowa generacja Gniewu na koniec tury.",
+                    "Jeśli w promieniu 8-1/10 CHA [min. 2,5 j.] jest tylko jeden wróg, twoja szansa na wszystkie akcje wymierzone przeciw niemu rośnie o 6, a także generujesz dodatkowo 1 punkt Gniewu na koniec tury.",
                   isPassive: true,
                 },
               ],
-            },
-          },
-          {
-            optionId: "plus2str-plus2cha",
-            title: "+2 STR, +2 CHA",
-            description: "Zwiększa STR o 2 i CHA o 2.",
-            grants: {
-              statBonuses: { STR: 2, CHA: 2 },
             },
           },
         ],

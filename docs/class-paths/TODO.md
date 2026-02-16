@@ -76,6 +76,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] 2026-02-16: Validation update: `classPathDecisions.test.ts` now has `5` passing tests; global `pnpm test` remains red only on class-path coverage gate.
 - [x] 2026-02-16: Badge policy updated in `Klasa`: only `Aplikowane automatycznie` and `Zdolność` are shown.
 - [x] 2026-02-16: Remaining Gladiator manual-only options were migrated to ability grants to match new badge policy.
+- [x] 2026-02-16: Gladiator poziom 16 changed to grant both effects together (`Mistrz Areny` + `+2 STR` + `+2 CHA`) with full equation description.
 
 ## 8. UI interludes (done)
 - [x] Resource cards: editable max bonus modifier for HP/Energy/Kondycja.
