@@ -59,6 +59,11 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] Add coverage gate test: all paths from `WOW_SPECIALIZATIONS_BY_CLASS` must exist in `CLASS_PATH_DEFINITIONS`.
 - [~] Keep `pnpm test` green by expanding `CLASS_PATH_DEFINITIONS` coverage (currently failing intentionally until full data is added).
 
+## 10. Resource UI interludes
+- [x] Add editable max bonus modifier for `Zdrowie`, `Energia`, `Kondycja` from resource cards.
+- [x] Show current max bonus modifier next to each edited resource.
+- [x] Remove manual editing of energy resource name from UI.
+
 ## 8. Open product decisions (needs confirmation)
 - [ ] Decide if non-automatable path effects are stored as read-only textual effects only.
 - [ ] Decide if non-automatable path effects use partial calculators plus textual remainder.

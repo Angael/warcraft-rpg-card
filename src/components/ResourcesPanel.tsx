@@ -4,6 +4,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import type { Resource } from "@/types/schemas";
 import {
   ActionIcon,
+  Badge,
   Button,
   Grid,
   Group,
@@ -15,7 +16,16 @@ import {
 import { Pencil } from "lucide-react";
 import { memo, useState } from "react";
 
+type BonusResourceKey = "health" | "energy" | "stamina";
+
+const formatBonus = (value: number): string => {
+  const normalized = Math.floor(value);
+  const sign = normalized >= 0 ? "+" : "";
+  return `${sign}${normalized}`;
+};
+
 export const ResourcesPanel = memo(function ResourcesPanel() {
+  const character = useCharacterStore((state) => state.character);
   const health = useCharacterStore((state) => state.character.resources.health);
   const energy = useCharacterStore((state) => state.character.resources.energy);
   const energyName = useCharacterStore(
@@ -41,13 +51,13 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
   const updateOtherResource = useCharacterStore(
     (state) => state.updateOtherResource,
   );
-  const updateEnergyResourceName = useCharacterStore(
-    (state) => state.updateEnergyResourceName,
-  );
+  const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
+
   const [modalOpen, setModalOpen] = useState(false);
-  const [energyModalOpen, setEnergyModalOpen] = useState(false);
+  const [bonusModalOpen, setBonusModalOpen] = useState(false);
+  const [bonusTarget, setBonusTarget] = useState<BonusResourceKey>("health");
+  const [bonusDraft, setBonusDraft] = useState(0);
   const [draftName, setDraftName] = useState("");
-  const [draftEnergyName, setDraftEnergyName] = useState("");
   const [draftMax, setDraftMax] = useState(0);
   const isOtherResourceConfigured =
     other.name.trim().length > 0 && other.max > 0;
@@ -75,14 +85,32 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
     setModalOpen(false);
   };
 
-  const openEnergyModal = () => {
-    setDraftEnergyName(energyName);
-    setEnergyModalOpen(true);
+  const openBonusModal = (target: BonusResourceKey) => {
+    setBonusTarget(target);
+    const current =
+      target === "health"
+        ? character.resources.maxHealthBonus
+        : target === "energy"
+          ? character.resources.maxEnergyBonus
+          : character.resources.maxStaminaBonus;
+    setBonusDraft(current);
+    setBonusModalOpen(true);
   };
 
-  const saveEnergyResourceName = () => {
-    updateEnergyResourceName(draftEnergyName);
-    setEnergyModalOpen(false);
+  const saveResourceBonus = () => {
+    const normalized = Math.floor(Number(bonusDraft) || 0);
+    const updatedResources =
+      bonusTarget === "health"
+        ? { ...character.resources, maxHealthBonus: normalized }
+        : bonusTarget === "energy"
+          ? { ...character.resources, maxEnergyBonus: normalized }
+          : { ...character.resources, maxStaminaBonus: normalized };
+
+    replaceCharacter({
+      ...character,
+      resources: updatedResources,
+    });
+    setBonusModalOpen(false);
   };
 
   return (
@@ -94,6 +122,21 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
             titleTooltip={GAME_TOOLTIPS.zycie}
             resource={health}
             color="red"
+            titleSuffix={
+              <Group gap={4} wrap="nowrap">
+                <Badge size="xs" variant="outline">
+                  max {formatBonus(character.resources.maxHealthBonus)}
+                </Badge>
+                <ActionIcon
+                  size="sm"
+                  variant="subtle"
+                  aria-label="Edytuj bonus maksymalnego zdrowia"
+                  onClick={() => openBonusModal("health")}
+                >
+                  <Pencil size={14} />
+                </ActionIcon>
+              </Group>
+            }
             onUpdate={(updates: Partial<Resource>) =>
               updateResource("health", updates)
             }
@@ -110,14 +153,19 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
             resource={energy}
             color="blue"
             titleSuffix={
-              <ActionIcon
-                size="sm"
-                variant="subtle"
-                aria-label="Edytuj nazwę zasobu energii"
-                onClick={openEnergyModal}
-              >
-                <Pencil size={14} />
-              </ActionIcon>
+              <Group gap={4} wrap="nowrap">
+                <Badge size="xs" variant="outline">
+                  max {formatBonus(character.resources.maxEnergyBonus)}
+                </Badge>
+                <ActionIcon
+                  size="sm"
+                  variant="subtle"
+                  aria-label="Edytuj bonus maksymalnej energii"
+                  onClick={() => openBonusModal("energy")}
+                >
+                  <Pencil size={14} />
+                </ActionIcon>
+              </Group>
             }
             onUpdate={(updates: Partial<Resource>) =>
               updateResource("energy", updates)
@@ -130,6 +178,21 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
             titleTooltip={GAME_TOOLTIPS.kondycja}
             resource={stamina}
             color="yellow"
+            titleSuffix={
+              <Group gap={4} wrap="nowrap">
+                <Badge size="xs" variant="outline">
+                  max {formatBonus(character.resources.maxStaminaBonus)}
+                </Badge>
+                <ActionIcon
+                  size="sm"
+                  variant="subtle"
+                  aria-label="Edytuj bonus maksymalnej kondycji"
+                  onClick={() => openBonusModal("stamina")}
+                >
+                  <Pencil size={14} />
+                </ActionIcon>
+              </Group>
+            }
             onUpdate={(updates: Partial<Resource>) =>
               updateResource("stamina", updates)
             }
@@ -205,22 +268,28 @@ export const ResourcesPanel = memo(function ResourcesPanel() {
       </Grid>
 
       <Modal
-        opened={energyModalOpen}
-        onClose={() => setEnergyModalOpen(false)}
-        title="Edytuj nazwę zasobu energii"
+        opened={bonusModalOpen}
+        onClose={() => setBonusModalOpen(false)}
+        title={
+          bonusTarget === "health"
+            ? "Edytuj bonus maksymalnego Zdrowia"
+            : bonusTarget === "energy"
+              ? "Edytuj bonus maksymalnej Energii"
+              : "Edytuj bonus maksymalnej Kondycji"
+        }
         centered
       >
-        <TextInput
-          label="Nazwa zasobu"
-          value={draftEnergyName}
-          onChange={(e) => setDraftEnergyName(e.currentTarget.value)}
-          placeholder="Energia lub Gniew"
+        <NumberInput
+          label="Bonus do maksimum"
+          value={bonusDraft}
+          step={1}
+          onChange={(value) => setBonusDraft(Number(value) || 0)}
         />
         <Group justify="flex-end" className="mt-4">
-          <Button variant="default" onClick={() => setEnergyModalOpen(false)}>
+          <Button variant="default" onClick={() => setBonusModalOpen(false)}>
             Anuluj
           </Button>
-          <Button onClick={saveEnergyResourceName}>Zapisz</Button>
+          <Button onClick={saveResourceBonus}>Zapisz</Button>
         </Group>
       </Modal>
 

@@ -13,6 +13,7 @@ Last updated: 2026-02-16
 - 2026-02-16: `R2` narrowed by product decision: permanent max-resource boosts are already requested product functionality, so they are not treated as a blocker risk category.
 - 2026-02-16: Implemented first runtime slice with structured path decisions and resolution flow; current structured data coverage is intentionally limited to `Wojownik -> Gladiator` until parser batch is delivered.
 - 2026-02-16: Added strict unit test gate ensuring every class path from `WOW_SPECIALIZATIONS_BY_CLASS` has a definition in `CLASS_PATH_DEFINITIONS`; current red test state is expected until full dataset is added.
+- 2026-02-16: Resource UX aligned with product direction: manual energy-name editing removed; max bonus modifiers for Health/Energy/Stamina are now editable from resource cards and visible in-place.
 
 ## Active risks
 - R3: XP adds can produce multiple level-ups in one operation; unresolved choices may deadlock UX if queueing is weak.
