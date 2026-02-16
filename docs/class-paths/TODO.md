@@ -80,6 +80,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] 2026-02-16: Added full path definition for `Łotr - Truciciel` (levels 1/4/9/13/16/21, with equations and formulas kept in descriptions).
 - [x] 2026-02-16: Added full path definition for `Druid - Druid Kła` (levels 1/4/9/12/17/22, with full effect text).
 - [x] 2026-02-16: Validation after adding `Truciciel` and `Druid Kła`: `lint:fix` passed, coverage-gate test still expectedly red (missing paths reduced to 82).
+- [x] 2026-02-16: `ClassTab` section renamed to `Statystyki startowe` and now mirrors wizard summary sources (race/origin/class stats, skills, abilities).
 
 ## 8. UI interludes (done)
 - [x] Resource cards: editable max bonus modifier for HP/Energy/Kondycja.

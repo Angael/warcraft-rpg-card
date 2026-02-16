@@ -1,5 +1,15 @@
 import { TalentsTable } from "@/components/TalentsTable";
 import { UiTile } from "@/components/UiTile";
+import { getRaceAbilityBook } from "@/data/abilities/races/raceAbilityBook";
+import {
+  type SkillGrant,
+  getClassStarterAbilities,
+  getClassStartingData,
+} from "@/data/starting/classStartingData";
+import {
+  getOriginStartingData,
+  getRaceStartingData,
+} from "@/data/starting/raceStartingData";
 import {
   applyPathDecisionSelection,
   getClassPathDefinition,
@@ -13,7 +23,11 @@ import type {
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
-import { CHARACTERISTICS } from "@/types/enums";
+import {
+  CHARACTERISTICS,
+  CHARACTERISTIC_NAMES,
+  type Characteristic,
+} from "@/types/enums";
 import {
   Badge,
   Button,
@@ -41,6 +55,88 @@ interface ModalState {
   decision: PendingPathDecision;
   existingRecord: PathDecisionRecord | null;
 }
+
+interface AbilityPreview {
+  name: string;
+  isPassive: boolean;
+}
+
+const statLabel = (stat: string, bonus: number): string => {
+  const sign = bonus >= 0 ? "+" : "";
+  const displayName = CHARACTERISTIC_NAMES[stat as Characteristic] ?? stat;
+  return `${stat} (${displayName}) ${sign}${bonus}`;
+};
+
+const buildSkillGroupKey = (skills: SkillGrant[]): string =>
+  skills.map((entry) => `${entry.name} (${entry.rank})`).join(", ");
+
+const BonusSection = ({
+  label,
+  stats,
+  skills,
+  abilities,
+}: {
+  label: string;
+  stats: Partial<Record<string, number>>;
+  skills: SkillGrant[];
+  abilities: AbilityPreview[];
+}) => {
+  const hasContent =
+    Object.keys(stats).length > 0 || skills.length > 0 || abilities.length > 0;
+  if (!hasContent) return null;
+
+  return (
+    <Card withBorder p="sm">
+      <Stack gap={6}>
+        <Text size="sm" fw={600}>
+          {label}
+        </Text>
+        {Object.keys(stats).length > 0 ? (
+          <Group gap={6}>
+            {Object.entries(stats).map(([stat, amount]) => (
+              <Badge
+                key={`${label}-stat-${stat}`}
+                color={(amount ?? 0) >= 0 ? "blue" : "red"}
+                variant="light"
+                size="sm"
+              >
+                {statLabel(stat, amount ?? 0)}
+              </Badge>
+            ))}
+          </Group>
+        ) : null}
+        {skills.length > 0 ? (
+          <Group gap={6}>
+            {skills.map((skill) => (
+              <Badge
+                key={`${label}-skill-${skill.name}-${skill.rank}`}
+                color="teal"
+                variant="light"
+                size="sm"
+              >
+                {skill.name} ({skill.rank})
+              </Badge>
+            ))}
+          </Group>
+        ) : null}
+        {abilities.length > 0 ? (
+          <Group gap={6}>
+            {abilities.map((ability) => (
+              <Badge
+                key={`${label}-ability-${ability.name}`}
+                color="grape"
+                variant="light"
+                size="sm"
+              >
+                {ability.name} ({ability.isPassive ? "pasywna" : "aktywna"})
+              </Badge>
+            ))}
+          </Group>
+        ) : null}
+      </Stack>
+    </Card>
+  );
+};
 
 export function ClassTab() {
   const character = useCharacterStore((state) => state.character);
@@ -72,6 +168,92 @@ export function ClassTab() {
     }
     return map;
   }, [pathDecisionHistory]);
+
+  const raceData = useMemo(
+    () => getRaceStartingData(character.race),
+    [character.race],
+  );
+  const originData = useMemo(
+    () =>
+      character.race && character.origin
+        ? getOriginStartingData(character.race, character.origin)
+        : null,
+    [character.race, character.origin],
+  );
+  const raceAbilityBook = useMemo(
+    () => getRaceAbilityBook(character.race),
+    [character.race],
+  );
+  const originAbilities = useMemo(() => {
+    if (!raceAbilityBook || !character.origin) return [] as AbilityPreview[];
+    const match = raceAbilityBook.origins.find(
+      (origin) => normalize(origin.originName) === normalize(character.origin),
+    );
+    return (match?.abilities ?? []).map((entry) => ({
+      name: entry.name,
+      isPassive: entry.isPassive,
+    }));
+  }, [raceAbilityBook, character.origin]);
+  const classStartingData = useMemo(
+    () => getClassStartingData(character.class),
+    [character.class],
+  );
+  const classStarterAbilities = useMemo(
+    () => getClassStarterAbilities(character.class),
+    [character.class],
+  );
+
+  const classSummaryStats = useMemo(() => {
+    if (!classStartingData) return {} as Partial<Record<string, number>>;
+    const stats = { ...classStartingData.stats };
+    if (
+      classChoices.chosenStat &&
+      classStartingData.choiceStats?.options.includes(classChoices.chosenStat)
+    ) {
+      stats[classChoices.chosenStat] =
+        (stats[classChoices.chosenStat] ?? 0) +
+        classStartingData.choiceStats.bonus;
+    }
+    return stats;
+  }, [classStartingData, classChoices.chosenStat]);
+
+  const classSummarySkills = useMemo(() => {
+    if (!classStartingData) return [] as SkillGrant[];
+    const skills = [
+      ...classStartingData.basicSkills,
+      ...classStartingData.combatSkills,
+      ...classStartingData.advancedSkills,
+    ];
+    if (
+      classStartingData.advancedSkillChoice &&
+      classChoices.advancedSkillPackage
+    ) {
+      const selectedGroup = classStartingData.advancedSkillChoice.options.find(
+        (group) =>
+          buildSkillGroupKey(group) === classChoices.advancedSkillPackage,
+      );
+      if (selectedGroup) {
+        skills.push(...selectedGroup);
+      }
+    }
+    return skills;
+  }, [classStartingData, classChoices.advancedSkillPackage]);
+
+  const classSummaryAbilities = useMemo(() => {
+    if (!classStarterAbilities) return [] as AbilityPreview[];
+    const selectedAbility = classStarterAbilities.choiceGroup.find(
+      (ability) => ability.name === classChoices.chosenAbility,
+    );
+    return [
+      ...classStarterAbilities.alwaysGranted.map((ability) => ({
+        name: ability.name,
+        isPassive: ability.isPassive,
+      })),
+      ...(selectedAbility
+        ? [{ name: selectedAbility.name, isPassive: selectedAbility.isPassive }]
+        : []),
+    ];
+  }, [classStarterAbilities, classChoices.chosenAbility]);
 
   const [modalState, setModalState] = useState<ModalState | null>(null);
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
@@ -235,24 +417,37 @@ export function ClassTab() {
       <UiTile title={classPathTitle || "Klasa - Ścieżka"} collapsible={false}>
         <Stack gap="md">
           <Card withBorder p="md">
-            <Stack gap="xs">
-              <Text fw={700}>Wybory z tworzenia postaci</Text>
-              {classChoices.chosenStat && (
-                <Text size="sm">
-                  Wybrana cecha klasowa: {classChoices.chosenStat}
-                </Text>
-              )}
-              {classChoices.chosenAbility && (
-                <Text size="sm">
-                  Wybrana zdolność klasowa: {classChoices.chosenAbility}
-                </Text>
-              )}
-              {classChoices.advancedSkillPackage && (
-                <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-                  Wybrany pakiet umiejętności zaawansowanych:{" "}
-                  {classChoices.advancedSkillPackage}
-                </Text>
-              )}
+            <Stack gap="sm">
+              <Text fw={700}>Statystyki startowe</Text>
+              {raceData ? (
+                <BonusSection
+                  label={`Bonusy rasowe (${character.race})`}
+                  stats={raceData.base.stats}
+                  skills={raceData.base.skills}
+                  abilities={(raceAbilityBook?.baseAbilities ?? []).map(
+                    (entry) => ({
+                      name: entry.name,
+                      isPassive: entry.isPassive,
+                    }),
+                  )}
+                />
+              ) : null}
+              {originData ? (
+                <BonusSection
+                  label={`Bonusy z pochodzenia (${character.origin})`}
+                  stats={originData.stats}
+                  skills={originData.skills}
+                  abilities={originAbilities}
+                />
+              ) : null}
+              {classStartingData ? (
+                <BonusSection
+                  label={`Bonusy klasowe (${character.class})`}
+                  stats={classSummaryStats}
+                  skills={classSummarySkills}
+                  abilities={classSummaryAbilities}
+                />
+              ) : null}
               <Text size="sm">
                 Darmowe PU podstawowe: {classChoices.freePUBasic}
               </Text>
