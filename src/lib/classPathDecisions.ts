@@ -224,6 +224,12 @@ export const applyPathDecisionSelection = (
     pathName: decision.pathName,
     level: decision.level,
     prompt: decision.prompt,
+    selectedOptions: selected.map((option) => ({
+      optionId: option.optionId,
+      title: option.title,
+      description: option.description,
+      manualOnly: Boolean(option.manualOnly),
+    })),
     selectedOptionIds: selected.map((option) => option.optionId),
     selectedOptionTitles: selected.map((option) => option.title),
     notes,

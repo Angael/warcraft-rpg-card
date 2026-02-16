@@ -64,6 +64,11 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] Show current max bonus modifier next to each edited resource.
 - [x] Remove manual editing of energy resource name from UI.
 
+## 11. Class tab readability interludes
+- [x] Remove duplicated selected-option text in `Decyzje ścieżki (read-only)`.
+- [x] Remove redundant `Manualne efekty:` line when badges already mark manual handling.
+- [x] Rename badges to `Zaaplikowane` and `Wymaga manualnej zmiany`.
+
 ## 8. Open product decisions (needs confirmation)
 - [ ] Decide if non-automatable path effects are stored as read-only textual effects only.
 - [ ] Decide if non-automatable path effects use partial calculators plus textual remainder.

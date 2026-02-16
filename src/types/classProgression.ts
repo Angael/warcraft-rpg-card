@@ -42,6 +42,12 @@ export interface PathDecisionRecord {
   pathName: string;
   level: number;
   prompt: string;
+  selectedOptions: Array<{
+    optionId: string;
+    title: string;
+    description: string;
+    manualOnly: boolean;
+  }>;
   selectedOptionIds: string[];
   selectedOptionTitles: string[];
   notes: string[];

@@ -102,7 +102,24 @@ const applyDerivedFields = (character: Character): Character => {
     freePUBasic: 0,
   };
   const pathDecisionHistory = Array.isArray(character.pathDecisionHistory)
-    ? character.pathDecisionHistory
+    ? character.pathDecisionHistory.map((record) => ({
+        ...record,
+        selectedOptions: Array.isArray(record.selectedOptions)
+          ? record.selectedOptions.map((option) => ({
+              optionId: option.optionId ?? "",
+              title: option.title ?? "",
+              description: option.description ?? "",
+              manualOnly: Boolean(option.manualOnly),
+            }))
+          : (record.selectedOptionTitles ?? []).map((title, index) => ({
+              optionId: record.selectedOptionIds?.[index] ?? "",
+              title,
+              description: "",
+              manualOnly: (record.notes ?? []).some((note) =>
+                note.startsWith(`${title}:`),
+              ),
+            })),
+      }))
     : [];
   const pendingPathDecisions = Array.isArray(character.pendingPathDecisions)
     ? character.pendingPathDecisions

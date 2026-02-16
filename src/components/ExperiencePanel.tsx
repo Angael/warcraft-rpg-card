@@ -124,6 +124,29 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
   };
 
   const activePathDecision = character.pendingPathDecisions[0] ?? null;
+  const renderDecisionOptionLabel = (option: {
+    title: string;
+    description: string;
+    manualOnly?: boolean;
+  }) => (
+    <Stack gap={4}>
+      <Group gap={6}>
+        <Text size="sm" fw={600}>
+          {option.title}
+        </Text>
+        <Badge
+          size="xs"
+          variant={option.manualOnly ? "light" : "filled"}
+          color={option.manualOnly ? "orange" : "teal"}
+        >
+          {option.manualOnly ? "Wymaga manualnej zmiany" : "Zaaplikowane"}
+        </Badge>
+      </Group>
+      <Text size="xs" c="dimmed" style={{ whiteSpace: "pre-wrap" }}>
+        {option.description}
+      </Text>
+    </Stack>
+  );
 
   const commitPathDecision = () => {
     if (!activePathDecision) return;
@@ -311,6 +334,22 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
               {activePathDecision.pathName} — poziom {activePathDecision.level}
             </Text>
             <Text size="sm">{activePathDecision.prompt}</Text>
+            <Group gap="xs">
+              <Badge size="xs" color="teal">
+                Zaaplikowane
+              </Badge>
+              <Text size="xs" c="dimmed">
+                Zmiany zostaną zapisane przez aplikację.
+              </Text>
+            </Group>
+            <Group gap="xs">
+              <Badge size="xs" variant="light" color="orange">
+                Wymaga manualnej zmiany
+              </Badge>
+              <Text size="xs" c="dimmed">
+                Zmiany musisz śledzić samodzielnie (tekst informacyjny).
+              </Text>
+            </Group>
             {activePathDecision.chooseCount === 1 ? (
               <Radio.Group
                 value={selectedPathOptionIds[0] ?? ""}
@@ -323,7 +362,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
                     <Radio
                       key={option.optionId}
                       value={option.optionId}
-                      label={`${option.title} — ${option.description}`}
+                      label={renderDecisionOptionLabel(option)}
                     />
                   ))}
                 </Stack>
@@ -342,7 +381,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
                     <Checkbox
                       key={option.optionId}
                       value={option.optionId}
-                      label={`${option.title} — ${option.description}`}
+                      label={renderDecisionOptionLabel(option)}
                     />
                   ))}
                 </Stack>

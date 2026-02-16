@@ -5,10 +5,10 @@ import { Badge, Card, Grid, Group, Stack, Text } from "@mantine/core";
 
 export function ClassTab() {
   const classChoices = useCharacterStore(
-    (state) => state.character.classCreationChoices,
+    (state) => state.character.classCreationChoices
   );
   const pathDecisionHistory = useCharacterStore(
-    (state) => state.character.pathDecisionHistory,
+    (state) => state.character.pathDecisionHistory
   );
   const characterClass = useCharacterStore((state) => state.character.class);
   const characterPath = useCharacterStore((state) => state.character.path);
@@ -44,7 +44,7 @@ export function ClassTab() {
           <Grid.Col span={{ base: 12, md: 6 }}>
             <Card withBorder p="md">
               <Stack gap="xs">
-                <Text fw={700}>Decyzje ścieżki (read-only)</Text>
+                <Text fw={700}>Decyzje ścieżki</Text>
                 {pathDecisionHistory.length === 0 ? (
                   <Text size="sm" c="dimmed">
                     Brak zapisanych decyzji ścieżki.
@@ -61,17 +61,49 @@ export function ClassTab() {
                             <Badge variant="outline">{record.pathName}</Badge>
                           </Group>
                           <Text size="sm">{record.prompt}</Text>
-                          <Text size="sm">
-                            Wybrane:{" "}
-                            {record.selectedOptionTitles.join(", ") || "—"}
-                          </Text>
-                          {record.notes.length > 0 ? (
-                            <Text
-                              size="xs"
-                              c="dimmed"
-                              style={{ whiteSpace: "pre-wrap" }}
-                            >
-                              Manualne efekty: {record.notes.join(" | ")}
+                          {record.selectedOptions.length > 0 ? (
+                            <Stack gap={4}>
+                              {record.selectedOptions.map((option) => (
+                                <Card
+                                  key={`${record.decisionId}-${option.optionId}-${option.title}`}
+                                  withBorder
+                                  p="xs"
+                                >
+                                  <Stack gap={2}>
+                                    <Group gap={6}>
+                                      <Text size="sm" fw={600}>
+                                        {option.title}
+                                      </Text>
+                                      <Badge
+                                        size="xs"
+                                        variant={
+                                          option.manualOnly ? "light" : "filled"
+                                        }
+                                        color={
+                                          option.manualOnly ? "orange" : "teal"
+                                        }
+                                      >
+                                        {option.manualOnly
+                                          ? "Wymaga manualnej zmiany"
+                                          : "Zaaplikowane"}
+                                      </Badge>
+                                    </Group>
+                                    {option.description.trim() ? (
+                                      <Text
+                                        size="xs"
+                                        c="dimmed"
+                                        style={{ whiteSpace: "pre-wrap" }}
+                                      >
+                                        {option.description}
+                                      </Text>
+                                    ) : null}
+                                  </Stack>
+                                </Card>
+                              ))}
+                            </Stack>
+                          ) : record.selectedOptionTitles.length > 0 ? (
+                            <Text size="sm">
+                              {record.selectedOptionTitles.join(", ")}
                             </Text>
                           ) : null}
                         </Stack>
