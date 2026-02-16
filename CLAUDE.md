@@ -32,6 +32,7 @@ pnpm lint:fix  # Biome check with --write --unsafe (auto-fix + format)
 ```
 src/
   components/           # Feature components (all memo-wrapped)
+    CharacterCreationWizard.tsx # Step-by-step character creation (Race→Origin→Class→Path)
     AbilitiesTable.tsx   # Active abilities + permanent bonuses
     ArmorTable.tsx       # Armor pieces by body slot
     CharacteristicCard.tsx # Single characteristic row (base/bonus/dev/equip/temp)
@@ -42,14 +43,23 @@ src/
     SkillsTable.tsx      # Skills with chance calculation
     TalentsTable.tsx     # Talents grouped by tier (Accordion)
     WeaponsTable.tsx     # Weapons table
+  data/
+    starting/            # Character creation starting data
+      classStartingData.ts  # Per-class stats, skills, abilities, free PU
+      raceStartingData.ts   # Per-race and per-origin stats and skills
+    abilities/
+      classes/classAbilityBook.ts  # Class ability book (isStarter markers)
+      races/raceAbilityBook.ts     # Race ability book with origins
   store/
     characterStore.ts    # Zustand store — single character, debounced localStorage
   lib/
     calculations.ts      # All game formulas (XP, health, energy, movement, etc.)
+    grants.ts            # applyGrants() — applies race/origin/class bonuses to character
     utils.ts             # cn() helper
   types/
     enums.ts             # Characteristics, races, classes, sizes
-    character.ts         # Character interface, defaults, validation
+    character.ts         # Character interface (includes isCreated flag), defaults, validation
+    grants.ts            # GrantManifest, AbilityGrant, SkillGrant types
     schemas/             # Modular arktype schemas
       characteristics.ts
       combat.ts
@@ -58,15 +68,23 @@ src/
       abilities.ts
       resources.ts
       index.ts           # Re-exports all schemas
-  App.tsx                # Main app — tabbed layout (6 tabs)
+  App.tsx                # Main app — gates tabs behind isCreated, shows wizard or tabs
   main.tsx               # Entry point
   index.css              # Global styles with Tailwind directives
 ```
 
 ## Architecture
 
-### Tabs Layout
-1. **Informacje** — Name, race, class, physical attributes, experience, session XP calculator, notes
+### Character Creation
+- New characters (`isCreated: false`) see a step-by-step wizard instead of tabs
+- Wizard steps: Rasa → Pochodzenie → Klasa → Ścieżka → Podsumowanie
+- On creation, race/origin/class bonuses are auto-applied via `applyGrants()`
+- Race, origin, class, and path become **read-only** after creation (shown as Badges in InfoTab)
+- To change these fields, user must reset and create a new character
+- Existing characters from localStorage are migrated with `isCreated: true`
+
+### Tabs Layout (shown after character creation)
+1. **Informacje** — Name (editable), race/origin/class/path (read-only), physical attributes, experience, notes
 2. **Statystyki** — 9 characteristics grid, PU tracking, preparation/destiny points
 3. **Walka** — Resources (HP/Energy/Stamina), combat stats, movement ranges, weapons
 4. **Umiejętności** — Skills table, talents accordion, PU tracking
@@ -108,6 +126,8 @@ Each has 5 sub-values: base, bonus, development, equipment, temporary
 - Resource values can exceed max (temporary buffs) — shows warning
 - Zustand store actions recalculate dependent values inline (e.g. changing STA recalculates health)
 - Components shared between tabs: `ResourcesPanel`, `SkillPointsPanel`
+- Character creation data lives in `src/data/starting/` — `classStartingData.ts` and `raceStartingData.ts`
+- Grant system: `GrantManifest` in `src/types/grants.ts`, applied by `applyGrants()` in `src/lib/grants.ts`
 
 ## Design Direction
 

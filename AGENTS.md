@@ -4,11 +4,19 @@
 This is a Vite + React + TypeScript app for a Warcraft RPG character card.
 
 - `src/main.tsx` bootstraps the app.
-- `src/App.tsx` contains the main page layout and feature wiring.
+- `src/App.tsx` contains the main page layout, tab routing, and character creation gating (`isCreated` flag).
 - `src/components/` holds UI feature components (`WeaponsTable.tsx`, `SkillsTable.tsx`, etc.).
+- `src/components/CharacterCreationWizard.tsx` is the step-by-step character creation wizard (Race → Origin → Class → Path → Summary).
 - `src/store/characterStore.ts` contains Zustand state and update actions.
 - `src/types/` defines domain types and enums; `src/types/schemas/` contains validation/schema definitions.
+- `src/types/grants.ts` defines `GrantManifest` for applying race/origin/class bonuses.
 - `src/lib/` stores shared calculations and utilities.
+- `src/lib/grants.ts` contains `applyGrants()` — a pure function that applies stat/skill/ability grants to a character.
+- `src/data/starting/` contains starting data for character creation:
+  - `classStartingData.ts` — per-class stat bonuses, skills, abilities, and free PU.
+  - `raceStartingData.ts` — per-race and per-origin stat bonuses and skills.
+- `src/data/abilities/classes/classAbilityBook.ts` — class ability book with `isStarter` markers.
+- `src/data/abilities/races/raceAbilityBook.ts` — race ability book with origins.
 - `public/` and `src/assets/` hold static assets.
 - `dist/` is build output (do not edit manually).
 
@@ -53,6 +61,14 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
 - Add screenshots or short recordings for visible UI changes.
 - Call out follow-up work explicitly if a change is intentionally partial.
 
+## Character Creation System
+- `Character.isCreated` flag gates the app: `false` → show creation wizard, `true` → show normal tabs.
+- Race, origin, class, and path are **read-only** after creation. To change them, user must reset and create a new character.
+- The wizard auto-applies stat bonuses, skills, and abilities from race/origin/class via `applyGrants()`.
+- Class choices (stat pick, ability pick, advanced skill pick) are shown inline in the wizard when applicable.
+- Existing characters loaded from localStorage are migrated with `isCreated: true`.
+- Path bonuses are not yet auto-applied (deferred to future update).
+
 ## TODO Backlog
 - [x] Rename `Talenty` in `/skills` to `Zdolności`.
 - [x] Move `Zdolności` from `/skills` to `/abilities` tab (no circle split needed).
@@ -69,3 +85,8 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
 - [x] Rework `/equipment` armor into fixed slots: `Głowa`, `Tułów`, `Ręce`, `Nogi`.
 - [x] Sum armor values from fixed armor slots and use that as the typical `Pancerz` suggestion.
 - [x] Rework `Przedmioty i ekwipunek` into one large `Textarea` (remove extra logic-heavy UI).
+- [x] Character creation wizard: step-by-step Race → Origin → Class → Path → Summary.
+- [x] Extract race/origin starting data from source book (all 36 races).
+- [x] Extract class starting data (stats, skills, abilities) for all 10 classes.
+- [x] Make race/origin/class/path read-only after creation.
+- [ ] Add class path per-level bonuses (auto-apply on level-up).

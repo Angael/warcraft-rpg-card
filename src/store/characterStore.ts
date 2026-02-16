@@ -333,6 +333,10 @@ const loadFromStorage = (): Character => {
       }
       if (validateCharacter(parsed)) {
         // Migrate: add missing experience fields
+        // Migrate: existing characters are already created
+        if (parsed.isCreated === undefined) {
+          parsed.isCreated = true;
+        }
         if (parsed.experience && parsed.experience.sessionRawXP === undefined) {
           parsed.experience.sessionRawXP = 0;
         }

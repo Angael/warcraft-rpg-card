@@ -1,4 +1,5 @@
 import "@mantine/core/styles.css";
+import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
@@ -47,6 +48,7 @@ const getTabFromPath = (pathname: string): TabKey => {
 
 function App() {
   const saveStatus = useCharacterStore((state) => state.saveStatus);
+  const isCreated = useCharacterStore((state) => state.character.isCreated);
   const characterName = useCharacterStore((state) => state.character.name);
   const characterRace = useCharacterStore((state) => state.character.race);
   const characterClass = useCharacterStore((state) => state.character.class);
@@ -181,53 +183,69 @@ function App() {
             </Text>
           )}
 
-          <div className="mb-8">
-            <Group justify="space-between" align="flex-end">
-              <div>
-                <Title order={1} className="mb-2">
-                  {headerTitle}
-                </Title>
-                <Text c="dimmed">{headerSubtitle}</Text>
-              </div>
-              <Group gap="xs">
-                {saveStatus === "saving" && (
-                  <Group gap={6}>
-                    <Loader size="xs" />
-                    <Text size="sm" c="dimmed">
-                      Zapisywanie...
-                    </Text>
+          {!isCreated ? (
+            <Stack pt="md">
+              <CharacterCreationWizard
+                onComplete={() => {
+                  setActiveTab("info");
+                }}
+              />
+            </Stack>
+          ) : (
+            <>
+              <div className="mb-8">
+                <Group justify="space-between" align="flex-end">
+                  <div>
+                    <Title order={1} className="mb-2">
+                      {headerTitle}
+                    </Title>
+                    <Text c="dimmed">{headerSubtitle}</Text>
+                  </div>
+                  <Group gap="xs">
+                    {saveStatus === "saving" && (
+                      <Group gap={6}>
+                        <Loader size="xs" />
+                        <Text size="sm" c="dimmed">
+                          Zapisywanie...
+                        </Text>
+                      </Group>
+                    )}
+                    {saveStatus === "saved" && (
+                      <Text size="sm" c="green">
+                        Zapisano
+                      </Text>
+                    )}
                   </Group>
-                )}
-                {saveStatus === "saved" && (
-                  <Text size="sm" c="green">
-                    Zapisano
-                  </Text>
-                )}
-              </Group>
-            </Group>
-          </div>
+                </Group>
+              </div>
 
-          <div className="sticky top-0 z-30 mb-3 rounded-xl border border-gray-200 bg-white/95 px-1 py-1 shadow-sm backdrop-blur">
-            <Tabs variant="pills" value={activeTab} onChange={handleTabChange}>
-              <Tabs.List grow>
-                <Tabs.Tab value="info">Informacje</Tabs.Tab>
-                <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
-                <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
-                <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
-                <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
-              </Tabs.List>
-            </Tabs>
-          </div>
+              <div className="sticky top-0 z-30 mb-3 rounded-xl border border-gray-200 bg-white/95 px-1 py-1 shadow-sm backdrop-blur">
+                <Tabs
+                  variant="pills"
+                  value={activeTab}
+                  onChange={handleTabChange}
+                >
+                  <Tabs.List grow>
+                    <Tabs.Tab value="info">Informacje</Tabs.Tab>
+                    <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
+                    <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
+                    <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
+                    <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
+                  </Tabs.List>
+                </Tabs>
+              </div>
 
-          <Divider />
+              <Divider />
 
-          <Stack pt="md">
-            {activeTab === "info" && <InfoTab />}
-            {activeTab === "combat" && <CombatTab />}
-            {activeTab === "skills" && <SkillsTab />}
-            {activeTab === "equipment" && <EquipmentTab />}
-            {activeTab === "abilities" && <AbilitiesTab />}
-          </Stack>
+              <Stack pt="md">
+                {activeTab === "info" && <InfoTab />}
+                {activeTab === "combat" && <CombatTab />}
+                {activeTab === "skills" && <SkillsTab />}
+                {activeTab === "equipment" && <EquipmentTab />}
+                {activeTab === "abilities" && <AbilitiesTab />}
+              </Stack>
+            </>
+          )}
 
           <Modal
             opened={resetModalOpen}

@@ -84,6 +84,9 @@ export interface Character {
 
   // Notes
   notes: string;
+
+  // Creation state — false until character creation wizard is completed
+  isCreated: boolean;
 }
 
 // Validation function for character
@@ -183,4 +186,6 @@ export const createDefaultCharacter = (): Character => ({
   abilities: createDefaultAbilities(),
 
   notes: "",
+
+  isCreated: false,
 });

@@ -1,21 +1,9 @@
 import { ExperiencePanel } from "@/components/ExperiencePanel";
 import { UiTile } from "@/components/UiTile";
-import {
-  getRaceAbilityBook,
-  getRaceOrigins,
-} from "@/data/abilities/races/raceAbilityBook";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import {
-  WOW_CLASSES,
-  WOW_RACES,
-  getWowSpecializationsForClass,
-  isKnownWowClass,
-  isKnownWowRace,
-  isKnownWowSpecialization,
-} from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import {
-  Autocomplete,
+  Badge,
   Grid,
   NumberInput,
   Select,
@@ -25,7 +13,6 @@ import {
   Textarea,
   Tooltip,
 } from "@mantine/core";
-import { useMemo } from "react";
 
 export function InfoTab() {
   const name = useCharacterStore((state) => state.character.name);
@@ -50,19 +37,6 @@ export function InfoTab() {
   const updatePhysicalAttributes = useCharacterStore(
     (state) => state.updatePhysicalAttributes,
   );
-  const raceIsKnown = isKnownWowRace(race);
-  const classIsKnown = isKnownWowClass(characterClass);
-  const pathIsKnown = isKnownWowSpecialization(path);
-  const specializationSuggestions =
-    getWowSpecializationsForClass(characterClass);
-  const raceOriginSuggestions = useMemo(() => getRaceOrigins(race), [race]);
-  const raceHasOrigins = raceOriginSuggestions.length > 0;
-  const originIsKnown = raceOriginSuggestions.some(
-    (knownOrigin) =>
-      knownOrigin.toLocaleLowerCase("pl-PL") ===
-      origin.trim().toLocaleLowerCase("pl-PL"),
-  );
-  const raceHasAbilityBook = Boolean(getRaceAbilityBook(race));
 
   const hasLoreContent = Boolean(
     faithOrPatron || affiliation || profession || background,
@@ -96,75 +70,36 @@ export function InfoTab() {
 
           <Grid>
             <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <Autocomplete
-                label="Rasa"
-                placeholder="Wpisz rasę"
-                data={WOW_RACES}
-                value={race}
-                onChange={(value) =>
-                  updateBasicInfo({ race: value, origin: "" })
-                }
-                rightSection={
-                  raceIsKnown || raceHasAbilityBook ? (
-                    <Text c="green.7" fw={700}>
-                      ✓
-                    </Text>
-                  ) : undefined
-                }
-              />
+              <Text size="sm" fw={500} mb={4}>
+                Rasa
+              </Text>
+              <Badge variant="light" size="lg">
+                {race || "—"}
+              </Badge>
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <Autocomplete
-                label="Pochodzenie"
-                placeholder={
-                  raceHasOrigins
-                    ? "Wpisz pochodzenie"
-                    : "Brak wariantów pochodzenia dla tej rasy"
-                }
-                data={raceOriginSuggestions}
-                value={origin}
-                disabled={!raceHasOrigins}
-                onChange={(value) => updateBasicInfo({ origin: value })}
-                rightSection={
-                  raceHasOrigins && originIsKnown ? (
-                    <Text c="green.7" fw={700}>
-                      ✓
-                    </Text>
-                  ) : undefined
-                }
-              />
+              <Text size="sm" fw={500} mb={4}>
+                Pochodzenie
+              </Text>
+              <Badge variant="light" size="lg">
+                {origin || "—"}
+              </Badge>
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <Autocomplete
-                label="Klasa"
-                placeholder="Wpisz klasę"
-                data={WOW_CLASSES}
-                value={characterClass}
-                onChange={(value) => updateBasicInfo({ class: value })}
-                rightSection={
-                  classIsKnown ? (
-                    <Text c="green.7" fw={700}>
-                      ✓
-                    </Text>
-                  ) : undefined
-                }
-              />
+              <Text size="sm" fw={500} mb={4}>
+                Klasa
+              </Text>
+              <Badge variant="light" size="lg">
+                {characterClass || "—"}
+              </Badge>
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <Autocomplete
-                label="Ścieżka"
-                placeholder="Wpisz ścieżkę"
-                data={specializationSuggestions}
-                value={path}
-                onChange={(value) => updateBasicInfo({ path: value })}
-                rightSection={
-                  pathIsKnown ? (
-                    <Text c="green.7" fw={700}>
-                      ✓
-                    </Text>
-                  ) : undefined
-                }
-              />
+              <Text size="sm" fw={500} mb={4}>
+                Ścieżka
+              </Text>
+              <Badge variant="light" size="lg">
+                {path || "—"}
+              </Badge>
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
               <TextInput
