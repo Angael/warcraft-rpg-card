@@ -1,3 +1,4 @@
+import { getClassStartingData } from "@/data/starting/classStartingData";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, NumberInput, Text, Tooltip } from "@mantine/core";
@@ -68,6 +69,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
   show = "all",
 }: SkillPointsPanelProps) {
   const level = useCharacterStore((state) => state.character.experience.level);
+  const characterClass = useCharacterStore((state) => state.character.class);
   const spentPU = useCharacterStore(
     (state) => state.character.experience.spentPU,
   );
@@ -77,7 +79,9 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
   const updateExperience = useCharacterStore((state) => state.updateExperience);
 
   const totalPU = calculateTotalPU(level);
-  const totalBasicPU = calculateTotalBasicPU(level);
+  const classFreeBasicPU =
+    getClassStartingData(characterClass)?.freePUBasic ?? 0;
+  const totalBasicPU = calculateTotalBasicPU(level, classFreeBasicPU);
 
   const showPU = show === "all" || show === "pu";
   const showBasic = show === "all" || show === "basic";
@@ -96,7 +100,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
       {showBasic ? (
         <PointBlock
           label="PU Podst."
-          tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe)"
+          tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe) + bonus klasowy na start"
           total={totalBasicPU}
           spent={spentBasicPU}
           onSpentChange={(value) => updateExperience({ spentBasicPU: value })}

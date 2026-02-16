@@ -317,9 +317,12 @@ export const calculateTotalPU = (level: number): number => {
  * Calculate total basic PU (PU Podstawowe) earned at a given level
  * Each level gives 1 basic PU usable only on basic skills
  */
-export const calculateTotalBasicPU = (level: number): number => {
-  if (level <= 1) return 0;
-  return level - 1;
+export const calculateTotalBasicPU = (
+  level: number,
+  bonusFromClass: number = 0,
+): number => {
+  const base = level <= 1 ? 0 : level - 1;
+  return base + Math.max(0, Math.floor(bonusFromClass));
 };
 
 /**

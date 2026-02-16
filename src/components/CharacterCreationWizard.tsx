@@ -14,6 +14,7 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { applyGrants } from "@/lib/grants";
 import {
   WOW_CLASSES,
@@ -24,27 +25,41 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
-import { CHARACTERISTIC_NAMES } from "@/types/enums";
+import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
 import type { GrantManifest } from "@/types/grants";
 import {
-  Autocomplete,
   Badge,
   Box,
   Button,
   Group,
   Paper,
   Radio,
+  Select,
   Stack,
   Stepper,
   Text,
   TextInput,
   Title,
+  Tooltip,
 } from "@mantine/core";
 import { memo, useCallback, useMemo, useState } from "react";
 
 interface CharacterCreationWizardProps {
   onComplete: () => void;
 }
+
+const BASE_CHARACTERISTIC_POOL = [14, 16, 18, 18, 20, 20, 22, 22, 24] as const;
+const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
+  WS: GAME_TOOLTIPS.ws,
+  BS: GAME_TOOLTIPS.bs,
+  STR: GAME_TOOLTIPS.str,
+  AGY: GAME_TOOLTIPS.agy,
+  STA: GAME_TOOLTIPS.sta,
+  INT: GAME_TOOLTIPS.int,
+  SPT: GAME_TOOLTIPS.spt,
+  PER: GAME_TOOLTIPS.per,
+  CHA: GAME_TOOLTIPS.cha,
+};
 
 function statLabel(stat: string, bonus: number): string {
   const name = CHARACTERISTIC_NAMES[stat as Characteristic] ?? stat;
@@ -216,6 +231,17 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 }: CharacterCreationWizardProps) {
   const [active, setActive] = useState(0);
 
+  // Step 5: Base characteristics (before summary)
+  const [baseCharacteristics, setBaseCharacteristics] = useState<
+    Record<Characteristic, number | null>
+  >(
+    () =>
+      Object.fromEntries(CHARACTERISTICS.map((c) => [c, null])) as Record<
+        Characteristic,
+        number | null
+      >,
+  );
+
   // Step 1: Race
   const [selectedRace, setSelectedRace] = useState("");
   // Step 2: Origin
@@ -228,6 +254,28 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const [advancedChoiceIdx, setAdvancedChoiceIdx] = useState(0);
   // Step 4: Path
   const [selectedPath, setSelectedPath] = useState("");
+
+  const basePoolCounts = useMemo(() => {
+    const counts = new Map<number, number>();
+    for (const value of BASE_CHARACTERISTIC_POOL) {
+      counts.set(value, (counts.get(value) ?? 0) + 1);
+    }
+    return counts;
+  }, []);
+
+  const baseAssignedCounts = useMemo(() => {
+    const counts = new Map<number, number>();
+    for (const value of Object.values(baseCharacteristics)) {
+      if (value === null) continue;
+      counts.set(value, (counts.get(value) ?? 0) + 1);
+    }
+    return counts;
+  }, [baseCharacteristics]);
+
+  const allBaseCharacteristicsAssigned = useMemo(
+    () => CHARACTERISTICS.every((c) => baseCharacteristics[c] !== null),
+    [baseCharacteristics],
+  );
 
   // Derived data
   const raceData = useMemo(
@@ -289,6 +337,39 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     setSelectedOrigin("");
   }, []);
 
+  const setBaseCharacteristicValue = useCallback(
+    (characteristic: Characteristic, value: string | null) => {
+      setBaseCharacteristics((current) => ({
+        ...current,
+        [characteristic]: value === null ? null : Number(value),
+      }));
+    },
+    [],
+  );
+
+  const getBaseValueOptions = useCallback(
+    (characteristic: Characteristic) => {
+      const currentValue = baseCharacteristics[characteristic];
+      return [...basePoolCounts.entries()]
+        .map(([value, totalCount]) => {
+          const assignedCount = baseAssignedCounts.get(value) ?? 0;
+          const reservedByCurrent = currentValue === value ? 1 : 0;
+          const available = totalCount - (assignedCount - reservedByCurrent);
+          return { value, available };
+        })
+        .filter((entry) => entry.available > 0)
+        .sort((a, b) => a.value - b.value)
+        .map((entry) => ({
+          value: String(entry.value),
+          label:
+            entry.available > 1
+              ? `${entry.value} (${entry.available}x)`
+              : String(entry.value),
+        }));
+    },
+    [baseAssignedCounts, baseCharacteristics, basePoolCounts],
+  );
+
   const canGoNext = (step: number): boolean => {
     switch (step) {
       case 0:
@@ -299,13 +380,15 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         return selectedClass.trim() !== "";
       case 3:
         return true; // Path is optional
+      case 4:
+        return allBaseCharacteristicsAssigned;
       default:
         return false;
     }
   };
 
   const nextStep = () => {
-    if (active < 4 && canGoNext(active)) {
+    if (active < 5 && canGoNext(active)) {
       setActive(active + 1);
     }
   };
@@ -416,6 +499,15 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const handleCreate = () => {
     const manifests = buildManifests();
     let character = createDefaultCharacter();
+    const updatedCharacteristics = { ...character.characteristics };
+    for (const characteristic of CHARACTERISTICS) {
+      const assignedValue = baseCharacteristics[characteristic];
+      if (assignedValue === null) continue;
+      updatedCharacteristics[characteristic] = {
+        ...updatedCharacteristics[characteristic],
+        base: assignedValue,
+      };
+    }
 
     // Set basic info
     character = {
@@ -429,6 +521,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         ...character.resources,
         energyName: getDefaultEnergyResourceNameForClass(selectedClass),
       },
+      characteristics: updatedCharacteristics,
     };
 
     // Apply all grants
@@ -459,12 +552,15 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         {/* Step 1: Race */}
         <Stepper.Step label="Rasa" description="Wybierz rasę">
           <Stack gap="md" mt="md">
-            <Autocomplete
+            <Select
+              key="creator-race-select"
               label="Rasa"
-              placeholder="Wpisz rasę"
+              placeholder="Wybierz rasę"
               data={[...WOW_RACES]}
               value={selectedRace}
-              onChange={handleRaceChange}
+              onChange={(value) => handleRaceChange(value ?? "")}
+              searchable
+              clearable={false}
             />
             {raceData && raceAbilityBook && (
               <BonusPreview
@@ -485,12 +581,15 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           <Stack gap="md" mt="md">
             {originOptions.length > 0 ? (
               <>
-                <Autocomplete
+                <Select
+                  key={`creator-origin-select-${selectedRace}`}
                   label="Pochodzenie"
-                  placeholder="Wpisz pochodzenie"
+                  placeholder="Wybierz pochodzenie"
                   data={originOptions}
                   value={selectedOrigin}
-                  onChange={setSelectedOrigin}
+                  onChange={(value) => setSelectedOrigin(value ?? "")}
+                  searchable
+                  clearable
                 />
                 {originData && (
                   <BonusPreview
@@ -517,18 +616,15 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         {/* Step 3: Class */}
         <Stepper.Step label="Klasa" description="Wybierz klasę">
           <Stack gap="md" mt="md">
-            <TextInput
-              label="Imię postaci"
-              placeholder="Wprowadź imię postaci"
-              value={characterName}
-              onChange={(e) => setCharacterName(e.currentTarget.value)}
-            />
-            <Autocomplete
+            <Select
+              key="creator-class-select"
               label="Klasa"
-              placeholder="Wpisz klasę"
+              placeholder="Wybierz klasę"
               data={[...WOW_CLASSES]}
               value={selectedClass}
-              onChange={handleClassChange}
+              onChange={(value) => handleClassChange(value ?? "")}
+              searchable
+              clearable={false}
             />
             {classStartingData && (
               <>
@@ -599,12 +695,15 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         <Stepper.Step label="Ścieżka" description="Wybierz ścieżkę">
           <Stack gap="md" mt="md">
             {pathOptions.length > 0 ? (
-              <Autocomplete
+              <Select
+                key={`creator-path-select-${selectedClass}`}
                 label="Ścieżka klasy"
-                placeholder="Wpisz ścieżkę"
+                placeholder="Wybierz ścieżkę"
                 data={pathOptions}
                 value={selectedPath}
-                onChange={setSelectedPath}
+                onChange={(value) => setSelectedPath(value ?? "")}
+                searchable
+                clearable
               />
             ) : (
               <Text c="dimmed" ta="center" py="xl">
@@ -620,12 +719,65 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           </Stack>
         </Stepper.Step>
 
-        {/* Step 5: Summary */}
+        {/* Step 5: Base characteristics */}
+        <Stepper.Step label="Cechy" description="Rozdziel wartości bazowe">
+          <Stack gap="md" mt="md">
+            <Text size="sm">
+              Na początku tworzenia postaci musisz określić wartości swoich
+              Cech. Wybieraj spośród podanych poniżej wartości i rozdysponowuj
+              je dla poszczególnych Cech.
+            </Text>
+            <Text fw={600}>14, 16, 18, 18, 20, 20, 22, 22, 24</Text>
+
+            <Paper p="sm" withBorder>
+              <Stack gap="xs">
+                {CHARACTERISTICS.map((characteristic) => (
+                  <Group key={characteristic} justify="space-between" grow>
+                    <Tooltip
+                      label={CHARACTERISTIC_TOOLTIPS[characteristic]}
+                      multiline
+                      maw={460}
+                      withArrow
+                    >
+                      <Text size="sm" fw={500} style={{ cursor: "help" }}>
+                        {characteristic} ({CHARACTERISTIC_NAMES[characteristic]}
+                        )
+                      </Text>
+                    </Tooltip>
+                    <Select
+                      placeholder="Wybierz"
+                      data={getBaseValueOptions(characteristic)}
+                      value={
+                        baseCharacteristics[characteristic] === null
+                          ? null
+                          : String(baseCharacteristics[characteristic])
+                      }
+                      onChange={(value) =>
+                        setBaseCharacteristicValue(characteristic, value)
+                      }
+                      clearable
+                      searchable={false}
+                      w={170}
+                    />
+                  </Group>
+                ))}
+              </Stack>
+            </Paper>
+          </Stack>
+        </Stepper.Step>
+
+        {/* Step 6: Summary */}
         <Stepper.Completed>
           <Stack gap="md" mt="md">
             <Title order={4} ta="center">
               Podsumowanie
             </Title>
+            <TextInput
+              label="Imię postaci"
+              placeholder="Wprowadź imię postaci"
+              value={characterName}
+              onChange={(e) => setCharacterName(e.currentTarget.value)}
+            />
             <Paper p="md" withBorder>
               <Stack gap="xs">
                 <Group>
@@ -664,6 +816,19 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                     <Text size="sm">{selectedPath}</Text>
                   </Group>
                 )}
+                <Text size="sm" fw={600} mt={6}>
+                  Bazowe Cechy:
+                </Text>
+                {CHARACTERISTICS.map((characteristic) => (
+                  <Group key={`summary-${characteristic}`}>
+                    <Text size="sm" fw={600} w={100}>
+                      {characteristic}:
+                    </Text>
+                    <Text size="sm">
+                      {baseCharacteristics[characteristic] ?? "—"}
+                    </Text>
+                  </Group>
+                ))}
               </Stack>
             </Paper>
 
@@ -741,7 +906,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             Wstecz
           </Button>
         )}
-        {active < 4 ? (
+        {active < 5 ? (
           <Button onClick={nextStep} disabled={!canGoNext(active)}>
             Dalej
           </Button>
