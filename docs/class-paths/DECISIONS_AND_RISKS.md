@@ -12,6 +12,7 @@ Last updated: 2026-02-16
 - 2026-02-16: `R1` mitigation accepted by product owner: parser output will be reviewed manually across all specializations later; implementation priority is readable and easily modifiable extraction/mapping code.
 - 2026-02-16: `R2` narrowed by product decision: permanent max-resource boosts are already requested product functionality, so they are not treated as a blocker risk category.
 - 2026-02-16: Implemented first runtime slice with structured path decisions and resolution flow; current structured data coverage is intentionally limited to `Wojownik -> Gladiator` until parser batch is delivered.
+- 2026-02-16: Added strict unit test gate ensuring every class path from `WOW_SPECIALIZATIONS_BY_CLASS` has a definition in `CLASS_PATH_DEFINITIONS`; current red test state is expected until full dataset is added.
 
 ## Active risks
 - R3: XP adds can produce multiple level-ups in one operation; unresolved choices may deadlock UX if queueing is weak.
@@ -43,3 +44,4 @@ Last updated: 2026-02-16
 - UI impact: Added `Klasa` tab, moved Talenty there, added level-up decision modal, expanded wizard path step with level 1 choices where data exists, and added path badge rendering in abilities.
 - Unresolved issues: Full path dataset extraction, save-version bump/migration, naming normalization mapping, targeted tests.
 - Next actions: Implement parser pipeline and expand structured path definitions for all classes/paths.
+- Test note for LLM workflows: always run `pnpm test` after editing `src/data/paths/classPathData.ts` or `src/lib/wowReferenceData.ts`.
