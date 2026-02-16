@@ -12,6 +12,11 @@ import {
   calculateThrowRange,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import {
+  getSkillBonusForRank,
+  getSkillRankByName,
+  getSkillReferenceByName,
+} from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,
@@ -141,8 +146,11 @@ export function CombatTab() {
     armorPieces.reduce((sum, piece) => sum + (piece.armorValue || 0), 0),
   );
 
-  const getBattleSkillBonus = (name: string): number =>
-    skills.find((skill) => skill.name === name)?.bonus ?? 0;
+  const getBattleSkillBonus = (name: string): number => {
+    const rank = getSkillRankByName(skills, name);
+    const reference = getSkillReferenceByName(name);
+    return reference ? getSkillBonusForRank(reference, rank) : 0;
+  };
 
   const rangesRows: ReadOnlyRow[] = [
     {

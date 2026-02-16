@@ -5,6 +5,7 @@ import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { SkillsTab } from "@/components/tabs/SkillsTab";
+import { APP_CHANGELOG, APP_VERSION, SAVE_VERSION } from "@/lib/appMetadata";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Button,
@@ -55,11 +56,15 @@ function App() {
   const exportJSON = useCharacterStore((state) => state.exportJSON);
   const importJSON = useCharacterStore((state) => state.importJSON);
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
+  const saveVersionStatus = useCharacterStore(
+    (state) => state.saveVersionStatus,
+  );
 
   const [activeTab, setActiveTab] = useState<TabKey>(() =>
     getTabFromPath(window.location.pathname),
   );
   const [resetModalOpen, setResetModalOpen] = useState(false);
+  const [versionModalOpen, setVersionModalOpen] = useState(true);
   const [importError, setImportError] = useState<string | null>(null);
   const resetFileRef = useRef<() => void>(null);
 
@@ -246,6 +251,55 @@ function App() {
               </Stack>
             </>
           )}
+
+          <Modal
+            opened={versionModalOpen}
+            onClose={() => setVersionModalOpen(false)}
+            title="Wersja aplikacji"
+            centered
+          >
+            <Stack gap="xs">
+              <Text size="sm">
+                App: <strong>{APP_VERSION}</strong>
+              </Text>
+              <Text size="sm">
+                Wersja zapisu: <strong>{SAVE_VERSION}</strong>
+              </Text>
+              <Text size="sm">
+                Załadowany zapis:{" "}
+                <strong>
+                  {saveVersionStatus.loadedSaveVersion === null
+                    ? "brak"
+                    : saveVersionStatus.loadedSaveVersion}
+                </strong>
+                {saveVersionStatus.loadedAppVersion
+                  ? ` (app: ${saveVersionStatus.loadedAppVersion})`
+                  : ""}
+              </Text>
+              {saveVersionStatus.isMismatch ? (
+                <Text size="sm" c="red" fw={600}>
+                  Wykryto roznice wersji zapisu wzgledem aktualnej aplikacji.
+                </Text>
+              ) : null}
+              {!saveVersionStatus.isCompatibleMajor ? (
+                <Text size="sm" c="red" fw={600}>
+                  Wersja glowna zapisu jest niekompatybilna z ta aplikacja.
+                </Text>
+              ) : null}
+              <Divider />
+              <Text size="sm" fw={700}>
+                Szybki changelog
+              </Text>
+              {APP_CHANGELOG.map((entry) => (
+                <Text key={entry} size="sm">
+                  - {entry}
+                </Text>
+              ))}
+              <Group justify="flex-end" mt="sm">
+                <Button onClick={() => setVersionModalOpen(false)}>OK</Button>
+              </Group>
+            </Stack>
+          </Modal>
 
           <Modal
             opened={resetModalOpen}

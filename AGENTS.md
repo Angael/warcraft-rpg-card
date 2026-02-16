@@ -60,6 +60,8 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
 - PRs should include: summary, key UI/state changes, validation steps run, and linked issue/task.
 - Add screenshots or short recordings for visible UI changes.
 - Call out follow-up work explicitly if a change is intentionally partial.
+- After important product-facing changes, update `src/lib/appMetadata.ts` (`APP_CHANGELOG`) so the in-app version modal stays current.
+- `APP_CHANGELOG` entries must be written in Polish.
 
 ## Character Creation System
 - `Character.isCreated` flag gates the app: `false` → show creation wizard, `true` → show normal tabs.

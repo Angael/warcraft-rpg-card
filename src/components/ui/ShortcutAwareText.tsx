@@ -4,6 +4,11 @@ import {
   isAdvancedShortcutToken,
   splitShortcutText,
 } from "@/lib/shortcutText";
+import {
+  getSkillBonusForRank,
+  getSkillRankByName,
+  getSkillReferenceByName,
+} from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
 import { Text, Tooltip } from "@mantine/core";
@@ -24,10 +29,11 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
   ): { label: string; value: number; color: string } => {
     if (isAdvancedShortcutToken(token)) {
       const skillName = ADVANCED_SHORTCUT_NAMES[token];
-      const skill = skills.find((entry) => entry.name === skillName);
+      const rank = getSkillRankByName(skills, skillName);
+      const reference = getSkillReferenceByName(skillName);
       return {
         label: skillName,
-        value: skill?.bonus ?? 0,
+        value: reference ? getSkillBonusForRank(reference, rank) : 0,
         color: "grape.7",
       };
     }
@@ -80,9 +86,9 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
     const details = getTokenDetails(token);
     if (isAdvancedShortcutToken(token)) {
       const skillName = ADVANCED_SHORTCUT_NAMES[token];
-      const skill = skills.find((entry) => entry.name === skillName);
-      const rank = skill?.rank ?? 0;
-      const bonus = skill?.bonus ?? 0;
+      const reference = getSkillReferenceByName(skillName);
+      const rank = getSkillRankByName(skills, skillName);
+      const bonus = reference ? getSkillBonusForRank(reference, rank) : 0;
       return (
         <Tooltip
           key={`${token}-${index}`}

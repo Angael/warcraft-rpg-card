@@ -2,6 +2,7 @@ import {
   CLASS_BUM_FORMULA_BY_CLASS,
   calculateClassBUM,
 } from "@/lib/calculations";
+import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, NumberInput, Stack, Text, Tooltip } from "@mantine/core";
 import { memo } from "react";
@@ -23,11 +24,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const cha = getCharacteristicTotal("CHA");
   const sta = getCharacteristicTotal("STA");
   const intValue = getCharacteristicTotal("INT");
-  const smRank =
-    skills.find(
-      (skill) =>
-        skill.name.trim().toLocaleLowerCase("pl-PL") === "sztuka magiczna (sm)",
-    )?.rank ?? 0;
+  const smRank = getSkillRankByName(skills, "Sztuka Magiczna (SM)");
   const smFromRank = smRank * 10;
 
   const knownClassName = (

@@ -1,3 +1,4 @@
+import { createDefaultSkillsByKey } from "@/lib/skillReferenceData";
 import {
   characteristicsSchema,
   combatStatsSchema,
@@ -11,7 +12,7 @@ import {
 import type {
   Abilities,
   Equipment,
-  SkillsArray,
+  SkillsByKey,
   TalentsArray,
   Weapon,
 } from "@/types/schemas";
@@ -73,7 +74,7 @@ export interface Character {
   weapons: Weapon[];
 
   // Skills & talents
-  skills: SkillsArray;
+  skills: SkillsByKey;
   talents: TalentsArray;
 
   // Equipment
@@ -177,7 +178,7 @@ export const createDefaultCharacter = (): Character => ({
 
   weapons: [],
 
-  skills: [],
+  skills: createDefaultSkillsByKey(),
 
   talents: [],
 

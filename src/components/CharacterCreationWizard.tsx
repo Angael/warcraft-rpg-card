@@ -440,7 +440,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
     // Commit to store
     const store = useCharacterStore.getState();
-    store.importJSON(JSON.stringify(character));
+    store.setCharacterFromCreation(character);
     onComplete();
   };
 

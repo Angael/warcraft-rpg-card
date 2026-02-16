@@ -1,23 +1,10 @@
-import { getSkillReferenceByName } from "@/lib/skillReferenceData";
+import {
+  clampSkillRank,
+  getSkillReferenceByName,
+} from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
-import type { GrantManifest, SkillGrant } from "@/types/grants";
-import type { Skill } from "@/types/schemas/skills";
-
-function buildSkillFromGrant(sg: SkillGrant): Skill | null {
-  const ref = getSkillReferenceByName(sg.name);
-  if (!ref) return null;
-  return {
-    name: ref.name,
-    characteristic: ref.characteristics.join("/"),
-    rank: sg.rank,
-    bonus: 0,
-    isAdvanced: ref.category === "advanced",
-    effect: ref.effectByRank?.[sg.rank - 1] ?? "",
-    description: ref.description,
-    category: ref.category,
-  };
-}
+import type { GrantManifest } from "@/types/grants";
 
 /**
  * Applies a GrantManifest to a character, returning a new character with
@@ -46,27 +33,14 @@ export function applyGrants(
 
   // 2. Apply skills — add new or upgrade rank
   if (manifest.skills.length > 0) {
-    const skills = [...result.skills];
+    const skills = { ...result.skills };
     for (const sg of manifest.skills) {
-      const lower = sg.name.toLocaleLowerCase("pl-PL");
-      const existingIdx = skills.findIndex(
-        (s) => s.name.toLocaleLowerCase("pl-PL") === lower,
-      );
-
-      if (existingIdx !== -1) {
-        // Upgrade rank if grant is higher
-        if (skills[existingIdx].rank < sg.rank) {
-          const ref = getSkillReferenceByName(sg.name);
-          skills[existingIdx] = {
-            ...skills[existingIdx],
-            rank: sg.rank,
-            effect:
-              ref?.effectByRank?.[sg.rank - 1] ?? skills[existingIdx].effect,
-          };
-        }
-      } else {
-        const newSkill = buildSkillFromGrant(sg);
-        if (newSkill) skills.push(newSkill);
+      const ref = getSkillReferenceByName(sg.name);
+      if (!ref) continue;
+      const normalizedRank = clampSkillRank(ref, sg.rank);
+      const existingRank = skills[ref.key]?.rank ?? 0;
+      if (normalizedRank > existingRank) {
+        skills[ref.key] = { rank: normalizedRank };
       }
     }
     result = { ...result, skills };
