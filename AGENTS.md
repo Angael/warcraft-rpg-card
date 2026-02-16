@@ -94,3 +94,4 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
 - [x] Fix class free basic PU handling: bonuses like `+X PU na wybrane umiejętności podstawowe` must increase available `PU Podstawowe`.
 - [x] Character creator step 1: assign base Cechy from fixed pool `14, 16, 18, 18, 20, 20, 22, 22, 24`.
 - [ ] Rework class path bonuses model and application (deferred for now; do not start yet, high complexity).
+- [x] Prepare class path implementation planning docs and trackers in `docs/class-paths/`.
