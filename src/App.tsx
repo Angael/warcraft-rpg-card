@@ -19,7 +19,7 @@ import {
   Stack,
   Tabs,
   Text,
-  Title,
+  Title
 } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
 
@@ -28,7 +28,7 @@ const TAB_TO_PATH = {
   combat: "/stats",
   skills: "/skills",
   equipment: "/equipment",
-  abilities: "/abilities",
+  abilities: "/abilities"
 } as const;
 
 type TabKey = keyof typeof TAB_TO_PATH;
@@ -39,8 +39,8 @@ const PATH_TO_TAB: Record<string, TabKey> = {
       acc[path] = tab as TabKey;
       return acc;
     },
-    {} as Record<string, TabKey>,
-  ),
+    {} as Record<string, TabKey>
+  )
 };
 
 const getTabFromPath = (pathname: string): TabKey => {
@@ -57,11 +57,11 @@ function App() {
   const importJSON = useCharacterStore((state) => state.importJSON);
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
   const saveVersionStatus = useCharacterStore(
-    (state) => state.saveVersionStatus,
+    (state) => state.saveVersionStatus
   );
 
   const [activeTab, setActiveTab] = useState<TabKey>(() =>
-    getTabFromPath(window.location.pathname),
+    getTabFromPath(window.location.pathname)
   );
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [versionModalOpen, setVersionModalOpen] = useState(true);
@@ -255,27 +255,10 @@ function App() {
           <Modal
             opened={versionModalOpen}
             onClose={() => setVersionModalOpen(false)}
-            title="Wersja aplikacji"
+            title={`Warcraft RPG Sheet v${APP_VERSION}`}
             centered
           >
             <Stack gap="xs">
-              <Text size="sm">
-                App: <strong>{APP_VERSION}</strong>
-              </Text>
-              <Text size="sm">
-                Wersja zapisu: <strong>{SAVE_VERSION}</strong>
-              </Text>
-              <Text size="sm">
-                Załadowany zapis:{" "}
-                <strong>
-                  {saveVersionStatus.loadedSaveVersion === null
-                    ? "brak"
-                    : saveVersionStatus.loadedSaveVersion}
-                </strong>
-                {saveVersionStatus.loadedAppVersion
-                  ? ` (app: ${saveVersionStatus.loadedAppVersion})`
-                  : ""}
-              </Text>
               {saveVersionStatus.isMismatch ? (
                 <Text size="sm" c="red" fw={600}>
                   Wykryto roznice wersji zapisu wzgledem aktualnej aplikacji.
@@ -286,9 +269,9 @@ function App() {
                   Wersja glowna zapisu jest niekompatybilna z ta aplikacja.
                 </Text>
               ) : null}
-              <Divider />
-              <Text size="sm" fw={700}>
-                Szybki changelog
+
+              <Text size="lg" fw={700}>
+                Changelog:
               </Text>
               {APP_CHANGELOG.map((entry) => (
                 <Text key={entry} size="sm">
