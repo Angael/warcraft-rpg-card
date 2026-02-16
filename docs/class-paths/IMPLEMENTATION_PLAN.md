@@ -2,122 +2,105 @@
 
 Last updated: 2026-02-16
 Owner: Codex + user
-Status: Planning
+Status: Active (direction changed)
 
 ## Scope
-- Parse and model class path bonuses by level from `public/warcraft-rpg-9.2.0.txt` (section `ŚCIEŻKI KLASOWE`).
-- Add a dedicated `Klasa` tab with read-only history of class/path choices.
-- Extend character creation so selected path immediately applies level 1 path decisions.
-- Add a decision modal flow triggered by XP level-up when unresolved class path choices exist.
-- Mark class-path-granted abilities with a badge naming the class path.
-- Document logic gaps and future risks discovered during extraction/modeling.
+- Parse and model class path bonuses by level from `public/warcraft-rpg-9.2.0.txt` (`ŚCIEŻKI KLASOWE`).
+- Keep level-up UX lightweight: show notification only when new class-path decisions are available.
+- Move decision execution to `Klasa` tab (`Decyzje ścieżki`) with actionable slots.
+- Support creating, editing, and deleting decisions.
+- Apply reversible effects:
+  - auto-apply modifiers when decision is set,
+  - auto-rollback when decision is deleted or character level is lowered below decision level.
+- Distinguish manual vs automatic effects clearly.
+- Treat path-provided passive/active abilities as abilities in `Zdolności` with path badge.
 
-## Current Baseline (important)
-- Path in wizard is only a plain optional select; no path bonus application.
-- XP add/set directly mutates level and XP with no pending-choice gate.
-- Talents live in `Umiejętności` tab (`src/components/tabs/SkillsTab.tsx`).
-- Abilities have no source metadata for class-path badge.
-- Resource/combat schemas do not model many path-specific modifiers/effects.
+## Product Direction (supersedes previous modal-first flow)
+1. Leveling:
+- XP update does not open forced modal.
+- If new unresolved decisions exist, show notification/banner and point user to `Klasa`.
 
-## Architecture Direction
-1. Data source pipeline:
-- Build deterministic extraction layer from `warcraft-rpg-9.2.0.txt` -> normalized path JSON.
-- Keep parsing source text and normalized output versioned in repo.
+2. `Klasa` tab:
+- `Decyzje ścieżki` is the source of truth for making decisions.
+- Each level decision appears as:
+  - unresolved slot (empty state + centered button),
+  - resolved slot (chosen options + effects),
+  - editable/deletable state.
 
-2. Domain model:
-- Add typed model for:
-  - class path definitions (levels, choices, grants, free-text effects),
-  - per-character chosen path decisions (read-only history),
-  - pending level-up decisions queue.
-- Use stable IDs (`classId:pathId:level:choiceId`) to avoid name collisions.
+3. Decision forms:
+- Support mixed effect bundles in one option:
+  - ability grant (`Zdolność` badge),
+  - stat changes,
+  - max resource changes (HP/Energy/Kondycja),
+  - selectable stat bonuses (e.g. `+5 wybranej Cechy`),
+  - multiple effects together in one selection.
 
-3. Application flow:
-- Wizard:
-  - path selection required for classes that have paths,
-  - resolve level 1 path choices immediately before creation finish.
-- XP level-up:
-  - detect newly unlocked path levels,
-  - block final XP commit until required decisions are made in modal,
-  - persist decision entries as immutable history.
+4. Reversibility:
+- Decisions must be deterministic and replayable from source data.
+- Lowering level must remove out-of-range decisions and roll back all auto-applied effects.
 
-4. UI:
-- New `Klasa` tab:
-  - section A: class choices from creation (stat/ability/advanced-skill picks),
-  - section B: path decision history by level (read-only).
-- Abilities list:
-  - show badge with path name for abilities granted by path decisions.
+## Source boundaries
+- Start anchor: line containing `ŚCIEŻKI KLASOWE`.
+- End anchor: first `UMIEJĘTNOŚCI PODSTAWOWE` heading after paths.
 
-## Source boundaries (current working assumption)
-- Start anchor: `public/warcraft-rpg-9.2.0.txt` line containing `ŚCIEŻKI KLASOWE` (currently near line 3467).
-- End anchor: first `UMIEJĘTNOŚCI PODSTAWOWE` heading after class paths (currently near line 11000+).
-- Note: exact line numbers may shift when source text version changes.
+## Architecture
+1. Path definition model:
+- Structured `class -> path -> decision(level) -> options`.
+- Option supports:
+  - direct numeric grants,
+  - ability grants,
+  - select-input requirements (e.g. choose characteristic),
+  - manual-only informational effects.
 
-## Proposed milestones
-### M1 - Parser and data contract
-- Define parser contract and normalized JSON schema.
-- Implement robust text normalization for PDF-extracted artifacts (column break handling).
-- Extract all class paths and levels into structured JSON.
-- Manual validation pass on at least 1 path per class (Gladiator included).
+2. Character progression model:
+- `pathDecisionHistory` stores chosen options + parameters selected by user.
+- Replace incremental side-effect mutation with replay-friendly approach:
+  - base character + applied decisions in level order = final state.
 
-### M2 - Store and schema expansion
-- Extend `Character` with class/path decision history + pending decisions queue.
-- Add save migration for older characters.
-- Add source metadata on granted abilities (`sourceType`, `sourceClass`, `sourcePath`, `sourceLevel`).
+3. Application engine:
+- Unified applier computes deltas for:
+  - characteristics,
+  - resources max bonuses,
+  - ability insert/update with path badges.
+- Unified rollback by recomputation when decisions are edited/deleted/invalidated by level.
 
-### M3 - Wizard path level 1 decisions
-- Replace optional-only path step with decision-aware step.
-- Apply level 1 path grants at creation.
-- Persist selected choices as immutable history records.
+## Milestones
+### M1 - Data completeness
+- Expand `CLASS_PATH_DEFINITIONS` to all paths.
+- Keep coverage test strict (`WOW_SPECIALIZATIONS_BY_CLASS` parity).
 
-### M4 - Level-up decision modal
-- Intercept XP updates when levels gained.
-- Build decision resolver modal for "choose X of Y" and conditional branches.
-- Commit XP update only after choices are resolved.
+### M2 - Decision model upgrade
+- Add parameterized choices for “wybrana Cecha” and similar selectors.
+- Encode multi-effect decisions in one option definition.
 
-### M5 - `Klasa` tab and talents move
-- Add `Klasa` tab route and UI.
-- Move `Talenty` out of `Umiejętności` and into `Klasa`.
-- Show creation class picks + path choices as read-only timeline.
+### M3 - `Klasa` decision workspace
+- Render unresolved slots with centered CTA.
+- Add decision create/edit/delete flows.
+- Show “Zdolność” badge for ability-type decision effects.
 
-### M6 - Ability badge and consistency
-- Render class-path badge in abilities list.
-- Ensure badged entries survive import/export and migrations.
+### M4 - Leveling notification only
+- Remove forced decision modal from XP flow.
+- Add “new decisions available” notification with navigation to `Klasa`.
 
-### M7 - Hardening
-- Regression checks for import/export and localStorage migration.
-- Targeted tests for parser, level-up queue logic, and grants application.
-- Update app changelog in Polish after product-visible milestones.
+### M5 - Reversible progression
+- Implement rollback on:
+  - decision delete/edit,
+  - level decrease.
+- Ensure auto-applied effects are always synced with current decisions.
 
-## Newly identified mutable variables not fully supported yet
-- Separate/extra resource pools beyond `energy` and `other`:
-  - `Gniew` coexistence with `Energia`,
-  - path-specific pools (e.g. `Triumf`, `Ekscytacja`, `PE`, `WD`, `GP`, `Szaleństwo`).
-- Dynamic caps and formulas:
-  - max health/energy overrides from path bonuses,
-  - conditional regeneration rules.
-- Non-resource combat modifiers with stateful conditions:
-  - parry/dodge/block conditional bonuses,
-  - temporary armor/resistance stacks,
-  - initiative/speed/movement formula modifiers.
-- Action economy changes:
-  - extra reaction types/charges,
-  - free actions with constraints/cooldowns.
-- Conditional book access and alternative PU pools:
-  - "bonus PU only for specific books",
-  - path branches and subpaths (e.g. split path at higher level).
+### M6 - Validation and migration
+- Save migration for new decision payload shape.
+- Tests for:
+  - decision application,
+  - rollback and recompute,
+  - selector-based decisions.
 
-## Known logical risks and future problems
-- PDF text extraction is column-interleaved; "Poziom" blocks are frequently out of order.
-- Some entries use conditional wording ("w zależności od...") requiring state context.
-- Some path names repeat across classes (e.g. identical labels in different classes); IDs must include class.
-- App class naming is inconsistent across files (`Łotr` vs `Łotrzyk`; enums include classes not in book paths). Normalization mapping is required.
-- Current grants system (`applyGrants`) handles only stat/skill/ability additions; many path effects are not expressible as simple grants.
-- Current talents behavior auto-creates editable slots by level; moving talents to `Klasa` may conflict with read-only design unless split into separate editable/read-only sections.
-- XP can grant multiple levels at once; modal flow must resolve all unlocked path levels in deterministic order.
-- Import/export compatibility risk is high once decision history and ability source metadata are introduced.
+## Known constraints
+- Manual-only effects remain text guidance and are not auto-simulated.
+- Permanent max HP/Energy/Kondycja effects must be represented in actual max values (not note-only).
+- Naming normalization (`Łotr` vs `Łotrzyk`) must be centralized before full data import.
 
-## Working agreement for tracking
-- After each implementation session:
-  - update `docs/class-paths/TODO.md` checkboxes,
-  - append decision notes to `docs/class-paths/DECISIONS_AND_RISKS.md`,
-  - if behavior changed for users, update `src/lib/appMetadata.ts` changelog (Polish).
+## Working agreement
+- Update `docs/class-paths/TODO.md` during each batch.
+- Append major direction/risk changes to `docs/class-paths/DECISIONS_AND_RISKS.md`.
+- Keep `APP_CHANGELOG` entries in Polish for visible product changes.

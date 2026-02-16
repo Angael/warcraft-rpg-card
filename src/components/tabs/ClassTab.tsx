@@ -5,17 +5,20 @@ import { Badge, Card, Grid, Group, Stack, Text } from "@mantine/core";
 
 export function ClassTab() {
   const classChoices = useCharacterStore(
-    (state) => state.character.classCreationChoices
+    (state) => state.character.classCreationChoices,
   );
   const pathDecisionHistory = useCharacterStore(
-    (state) => state.character.pathDecisionHistory
+    (state) => state.character.pathDecisionHistory,
   );
   const characterClass = useCharacterStore((state) => state.character.class);
   const characterPath = useCharacterStore((state) => state.character.path);
+  const classPathTitle = [characterClass.trim(), characterPath.trim()]
+    .filter(Boolean)
+    .join(" - ");
 
   return (
     <Stack gap="lg">
-      <UiTile title="Klasa i ścieżka" collapsible={false}>
+      <UiTile title={classPathTitle || "Klasa - Ścieżka"} collapsible={false}>
         <Grid gutter="md">
           <Grid.Col span={{ base: 12, md: 6 }}>
             <Card withBorder p="md">
