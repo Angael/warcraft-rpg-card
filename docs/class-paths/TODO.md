@@ -77,6 +77,9 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] 2026-02-16: Badge policy updated in `Klasa`: only `Aplikowane automatycznie` and `Zdolność` are shown.
 - [x] 2026-02-16: Remaining Gladiator manual-only options were migrated to ability grants to match new badge policy.
 - [x] 2026-02-16: Gladiator poziom 16 changed to grant both effects together (`Mistrz Areny` + `+2 STR` + `+2 CHA`) with full equation description.
+- [x] 2026-02-16: Added full path definition for `Łotr - Truciciel` (levels 1/4/9/13/16/21, with equations and formulas kept in descriptions).
+- [x] 2026-02-16: Added full path definition for `Druid - Druid Kła` (levels 1/4/9/12/17/22, with full effect text).
+- [x] 2026-02-16: Validation after adding `Truciciel` and `Druid Kła`: `lint:fix` passed, coverage-gate test still expectedly red (missing paths reduced to 82).
 
 ## 8. UI interludes (done)
 - [x] Resource cards: editable max bonus modifier for HP/Energy/Kondycja.

@@ -140,3 +140,6 @@ Status: Active (direction changed)
 - Specialization decisions can now create/remove ability entries (path-badged) instead of staying manual-only.
 - Decision rollback now restores previous skill ranks via recorded skill deltas.
 - Added regression tests for both cases.
+- Data expansion batch:
+- Added `Łotr - Truciciel` class path decisions (full levels and long-form descriptions).
+- Added `Druid - Druid Kła` class path decisions (full levels and long-form descriptions).
