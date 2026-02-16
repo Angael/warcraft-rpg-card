@@ -61,6 +61,7 @@ const createEmptyAbility = (): Ability => ({
   puCost: 0,
   hasHelperNote: false,
   helperNote: "",
+  pathBadge: "",
 });
 
 const normalizeAbilityName = (name: string): string =>
@@ -398,6 +399,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       puCost: Math.max(0, entry.puCost ?? 0),
       hasHelperNote: false,
       helperNote: "",
+      pathBadge: "",
     });
     setCreateFlowStep("form");
   }, []);
@@ -440,6 +442,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         puCost: Math.max(0, candidate.puCost ?? 0),
         hasHelperNote: false,
         helperNote: "",
+        pathBadge: "",
       });
     }
   };
@@ -512,6 +515,11 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                     >
                       {ability.isPassive ? "Pasywna" : "Aktywna"}
                     </Badge>
+                    {ability.pathBadge.trim() ? (
+                      <Badge variant="light" color="orange">
+                        Ścieżka: {ability.pathBadge}
+                      </Badge>
+                    ) : null}
                     {ability.puCost && (
                       <Badge variant="outline" color="blue">
                         {ability.puCost} PU

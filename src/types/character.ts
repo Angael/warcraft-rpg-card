@@ -1,4 +1,9 @@
 import { createDefaultSkillsByKey } from "@/lib/skillReferenceData";
+import type {
+  ClassCreationChoices,
+  PathDecisionRecord,
+  PendingPathDecision,
+} from "@/types/classProgression";
 import {
   characteristicsSchema,
   combatStatsSchema,
@@ -88,6 +93,15 @@ export interface Character {
 
   // Creation state — false until character creation wizard is completed
   isCreated: boolean;
+
+  // Read-only summary of class picks made during creation
+  classCreationChoices: ClassCreationChoices;
+
+  // Read-only history of resolved class-path decisions
+  pathDecisionHistory: PathDecisionRecord[];
+
+  // Pending unresolved path decisions (used by level-up flow)
+  pendingPathDecisions: PendingPathDecision[];
 }
 
 // Validation function for character
@@ -189,4 +203,15 @@ export const createDefaultCharacter = (): Character => ({
   notes: "",
 
   isCreated: false,
+
+  classCreationChoices: {
+    chosenStat: "",
+    chosenAbility: "",
+    advancedSkillPackage: "",
+    freePUBasic: 0,
+  },
+
+  pathDecisionHistory: [],
+
+  pendingPathDecisions: [],
 });

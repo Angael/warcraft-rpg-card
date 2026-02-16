@@ -2,6 +2,7 @@ import "@mantine/core/styles.css";
 import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
+import { ClassTab } from "@/components/tabs/ClassTab";
 import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
@@ -26,6 +27,7 @@ import { useEffect, useRef, useState } from "react";
 const TAB_TO_PATH = {
   info: "/info",
   combat: "/stats",
+  class: "/class",
   skills: "/skills",
   equipment: "/equipment",
   abilities: "/abilities",
@@ -232,6 +234,7 @@ function App() {
                   <Tabs.List grow>
                     <Tabs.Tab value="info">Informacje</Tabs.Tab>
                     <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
+                    <Tabs.Tab value="class">Klasa</Tabs.Tab>
                     <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
                     <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
                     <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
@@ -244,6 +247,7 @@ function App() {
               <Stack pt="md">
                 {activeTab === "info" && <InfoTab />}
                 {activeTab === "combat" && <CombatTab />}
+                {activeTab === "class" && <ClassTab />}
                 {activeTab === "skills" && <SkillsTab />}
                 {activeTab === "equipment" && <EquipmentTab />}
                 {activeTab === "abilities" && <AbilitiesTab />}

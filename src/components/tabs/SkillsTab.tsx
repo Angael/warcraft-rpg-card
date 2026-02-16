@@ -1,5 +1,4 @@
 import { SkillsTable } from "@/components/SkillsTable";
-import { TalentsTable } from "@/components/TalentsTable";
 import { UiTile } from "@/components/UiTile";
 import { getMaxRankForLevel } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
@@ -81,14 +80,6 @@ export function SkillsTab() {
         }
       >
         <SkillsTable categories={["advanced"]} showSectionTitles={false} />
-      </UiTile>
-
-      <UiTile
-        title="Talenty"
-        description="Proste sloty talentów dostępne co 5 poziomów."
-        collapsible={false}
-      >
-        <TalentsTable />
       </UiTile>
     </Stack>
   );

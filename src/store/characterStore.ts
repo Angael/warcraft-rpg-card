@@ -22,6 +22,7 @@ import type {
   PhysicalAttributes,
 } from "@/types/character";
 import { createDefaultCharacter, validateCharacter } from "@/types/character";
+import type { PendingPathDecision } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
 import { SIZES, type Size } from "@/types/enums";
 import type {
@@ -94,6 +95,25 @@ const applyDerivedFields = (character: Character): Character => {
   const agy = getCharacteristicTotal(character.characteristics, "AGY");
   const level = character.experience.level;
   const size = normalizeSize(character.physicalAttributes.size);
+  const classCreationChoices = character.classCreationChoices ?? {
+    chosenStat: "",
+    chosenAbility: "",
+    advancedSkillPackage: "",
+    freePUBasic: 0,
+  };
+  const pathDecisionHistory = Array.isArray(character.pathDecisionHistory)
+    ? character.pathDecisionHistory
+    : [];
+  const pendingPathDecisions = Array.isArray(character.pendingPathDecisions)
+    ? character.pendingPathDecisions
+    : [];
+  const normalizedAbilities = {
+    ...character.abilities,
+    abilities: (character.abilities?.abilities ?? []).map((ability) => ({
+      ...ability,
+      pathBadge: ability.pathBadge ?? "",
+    })),
+  };
 
   return {
     ...character,
@@ -102,21 +122,32 @@ const applyDerivedFields = (character: Character): Character => {
       health: {
         ...character.resources.health,
         current: normalizeResourceValue(character.resources.health.current),
-        max: normalizeResourceValue(calculateMaxHealth(sta, level, size)),
+        max: normalizeResourceValue(
+          calculateMaxHealth(sta, level, size) +
+            (character.resources.maxHealthBonus ?? 0),
+        ),
       },
       energy: {
         ...character.resources.energy,
         current: normalizeResourceValue(character.resources.energy.current),
-        max: normalizeResourceValue(calculateMaxEnergy(spt, level)),
+        max: normalizeResourceValue(
+          calculateMaxEnergy(spt, level) +
+            (character.resources.maxEnergyBonus ?? 0),
+        ),
       },
       stamina: {
         ...character.resources.stamina,
         current: normalizeResourceValue(character.resources.stamina.current),
-        max: normalizeResourceValue(calculateMaxStamina(sta)),
+        max: normalizeResourceValue(
+          calculateMaxStamina(sta) + (character.resources.maxStaminaBonus ?? 0),
+        ),
       },
       energyName:
         character.resources.energyName?.trim() ||
         getDefaultEnergyResourceNameForClass(character.class),
+      maxHealthBonus: character.resources.maxHealthBonus ?? 0,
+      maxEnergyBonus: character.resources.maxEnergyBonus ?? 0,
+      maxStaminaBonus: character.resources.maxStaminaBonus ?? 0,
       other: character.resources.other ?? { name: "", current: 0, max: 0 },
     },
     combatStats: {
@@ -125,6 +156,10 @@ const applyDerivedFields = (character: Character): Character => {
       charge: calculateCharge(agy),
       run: calculateRun(agy),
     },
+    abilities: normalizedAbilities,
+    classCreationChoices,
+    pathDecisionHistory,
+    pendingPathDecisions,
   };
 };
 
@@ -340,6 +375,8 @@ interface CharacterState {
 
   // Data management
   setCharacterFromCreation: (character: Character) => void;
+  replaceCharacter: (character: Character) => void;
+  setPendingPathDecisions: (pending: PendingPathDecision[]) => void;
   exportJSON: () => string;
   importJSON: (json: string) => { success: boolean; error?: string };
   resetCharacter: () => void;
@@ -537,15 +574,24 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             ...character.resources,
             health: {
               ...character.resources.health,
-              max: normalizeResourceValue(calculateMaxHealth(sta, level, size)),
+              max: normalizeResourceValue(
+                calculateMaxHealth(sta, level, size) +
+                  (character.resources.maxHealthBonus ?? 0),
+              ),
             },
             energy: {
               ...character.resources.energy,
-              max: normalizeResourceValue(calculateMaxEnergy(spt, level)),
+              max: normalizeResourceValue(
+                calculateMaxEnergy(spt, level) +
+                  (character.resources.maxEnergyBonus ?? 0),
+              ),
             },
             stamina: {
               ...character.resources.stamina,
-              max: normalizeResourceValue(calculateMaxStamina(sta)),
+              max: normalizeResourceValue(
+                calculateMaxStamina(sta) +
+                  (character.resources.maxStaminaBonus ?? 0),
+              ),
             },
           },
         };
@@ -903,6 +949,22 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       });
       saveToStorage(createdCharacter);
     },
+
+    replaceCharacter: (character) => {
+      const nextCharacter = applyDerivedFields(character);
+      set({ character: nextCharacter });
+      debouncedSaveToStorage(nextCharacter);
+    },
+
+    setPendingPathDecisions: (pending) =>
+      set((state) => {
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          pendingPathDecisions: pending,
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      }),
 
     exportJSON: () => {
       const { character } = get();

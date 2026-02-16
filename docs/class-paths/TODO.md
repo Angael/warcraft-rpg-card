@@ -13,45 +13,51 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [ ] Validate `Gladiator` path end-to-end against source sample.
 
 ## 2. Domain and persistence
-- [ ] Add `Character` field(s) for creation-time class choices history (read-only).
-- [ ] Add `Character` field(s) for class path decision history (read-only).
-- [ ] Add `Character` field(s) for pending unresolved path decisions (for level-up flow).
-- [ ] Add source metadata for abilities granted by path bonuses.
+- [x] Add `Character` field(s) for creation-time class choices history (read-only).
+- [x] Add `Character` field(s) for class path decision history (read-only).
+- [x] Add `Character` field(s) for pending unresolved path decisions (for level-up flow).
+- [x] Add source metadata for abilities granted by path bonuses.
 - [ ] Add save migration for old JSON and localStorage entries.
 - [ ] Bump save/app version once schema changes are finalized.
 
 ## 3. Creation wizard
-- [ ] Upgrade path step from "optional select only" to "select + level 1 decision resolver".
-- [ ] Enforce class-path selection policy (required if class has paths).
-- [ ] Persist level 1 path decisions to immutable history.
-- [ ] Apply supported level 1 grants via grant engine.
-- [ ] Mark unsupported effects as unresolved/manual notes in history.
+- [x] Upgrade path step from "optional select only" to "select + level 1 decision resolver".
+- [x] Enforce class-path selection policy (required if class has paths).
+- [x] Persist level 1 path decisions to immutable history.
+- [x] Apply supported level 1 grants via grant engine.
+- [x] Mark unsupported effects as unresolved/manual notes in history.
 
 ## 4. XP and level-up choice modal
-- [ ] Add pre-commit level-up projection service that returns unlocked decision points.
-- [ ] Add modal for "choose one/two/etc" decisions.
-- [ ] Support chained decisions when multiple levels are gained at once.
-- [ ] Prevent XP commit until required decisions are completed.
-- [ ] Persist resolved choices in path decision history.
+- [x] Add pre-commit level-up projection service that returns unlocked decision points.
+- [x] Add modal for "choose one/two/etc" decisions.
+- [x] Support chained decisions when multiple levels are gained at once.
+- [x] Prevent XP commit until required decisions are completed.
+- [x] Persist resolved choices in path decision history.
 
 ## 5. UI tab changes (`Klasa`)
-- [ ] Add new app tab and route: `Klasa`.
-- [ ] Move `Talenty` UI from `Umiejętności` to `Klasa`.
-- [ ] Add read-only section: class choices made in creation.
-- [ ] Add read-only section: class path choices made at each level.
-- [ ] Keep editing restrictions explicit in UI text.
+- [x] Add new app tab and route: `Klasa`.
+- [x] Move `Talenty` UI from `Umiejętności` to `Klasa`.
+- [x] Add read-only section: class choices made in creation.
+- [x] Add read-only section: class path choices made at each level.
+- [x] Keep editing restrictions explicit in UI text.
 
 ## 6. Abilities integration
-- [ ] Extend ability model with source badge metadata.
-- [ ] Render class-path badge in `Zdolności` list cards/rows.
-- [ ] Ensure filtering/search still works with badge rendering.
-- [ ] Verify import/export persistence for badge metadata.
+- [x] Extend ability model with source badge metadata.
+- [x] Render class-path badge in `Zdolności` list cards/rows.
+- [x] Ensure filtering/search still works with badge rendering.
+- [~] Verify import/export persistence for badge metadata.
 
 ## 7. Compatibility and quality
 - [ ] Resolve class/path naming normalization (`Łotr` vs `Łotrzyk`, duplicates).
-- [ ] Add targeted tests for parser and level-up decision resolver.
-- [ ] Run `pnpm lint:fix` after implementation batches.
+- [~] Add targeted tests for parser and level-up decision resolver.
+- [x] Run `pnpm lint:fix` after implementation batches.
 - [ ] Update `APP_CHANGELOG` in Polish for user-visible changes.
+
+## 9. Current implementation coverage
+- [x] Seed structured class-path decision data for `Wojownik -> Gladiator`.
+- [ ] Expand structured data coverage to all classes and paths from source text.
+- [x] Add coverage gate test: all paths from `WOW_SPECIALIZATIONS_BY_CLASS` must exist in `CLASS_PATH_DEFINITIONS`.
+- [~] Keep `pnpm test` green by expanding `CLASS_PATH_DEFINITIONS` coverage (currently failing intentionally until full data is added).
 
 ## 8. Open product decisions (needs confirmation)
 - [ ] Decide if non-automatable path effects are stored as read-only textual effects only.

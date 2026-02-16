@@ -14,6 +14,10 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import {
+  applyPathDecisionSelection,
+  getPathDecisionForLevel,
+} from "@/lib/classPathDecisions";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { applyGrants } from "@/lib/grants";
 import {
@@ -31,6 +35,7 @@ import {
   Badge,
   Box,
   Button,
+  Checkbox,
   Group,
   Paper,
   Radio,
@@ -254,6 +259,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const [advancedChoiceIdx, setAdvancedChoiceIdx] = useState(0);
   // Step 4: Path
   const [selectedPath, setSelectedPath] = useState("");
+  const [pathChoiceIds, setPathChoiceIds] = useState<string[]>([]);
 
   const basePoolCounts = useMemo(() => {
     const counts = new Map<number, number>();
@@ -319,6 +325,10 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     () => getWowSpecializationsForClass(selectedClass),
     [selectedClass],
   );
+  const level1PathDecision = useMemo(
+    () => getPathDecisionForLevel(selectedClass, selectedPath, 1),
+    [selectedClass, selectedPath],
+  );
 
   // Initialize class choices when class changes
   const handleClassChange = useCallback((value: string) => {
@@ -329,6 +339,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     setChosenAbility(abilities.choiceGroup[0]?.name ?? "");
     setAdvancedChoiceIdx(0);
     setSelectedPath("");
+    setPathChoiceIds([]);
   }, []);
 
   // Reset origin when race changes
@@ -379,7 +390,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       case 2:
         return selectedClass.trim() !== "";
       case 3:
-        return true; // Path is optional
+        if (pathOptions.length > 0 && !selectedPath.trim()) return false;
+        if (!level1PathDecision) return true;
+        return pathChoiceIds.length === level1PathDecision.chooseCount;
       case 4:
         return allBaseCharacteristicsAssigned;
       default:
@@ -522,11 +535,47 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         energyName: getDefaultEnergyResourceNameForClass(selectedClass),
       },
       characteristics: updatedCharacteristics,
+      classCreationChoices: {
+        chosenStat,
+        chosenAbility,
+        advancedSkillPackage: classStartingData?.advancedSkillChoice
+          ? (
+              classStartingData.advancedSkillChoice.options[
+                advancedChoiceIdx
+              ] ?? []
+            )
+              .map((entry) => `${entry.name} (${entry.rank})`)
+              .join(", ")
+          : "",
+        freePUBasic: classStartingData?.freePUBasic ?? 0,
+      },
     };
 
     // Apply all grants
     for (const manifest of manifests) {
       character = applyGrants(character, manifest);
+    }
+
+    if (level1PathDecision && pathChoiceIds.length > 0) {
+      character = {
+        ...character,
+        pendingPathDecisions: [
+          {
+            decisionId: `${selectedClass.toLocaleLowerCase("pl-PL")}::${selectedPath.toLocaleLowerCase("pl-PL")}::1`,
+            className: selectedClass,
+            pathName: selectedPath,
+            level: 1,
+            prompt: level1PathDecision.prompt,
+            chooseCount: level1PathDecision.chooseCount,
+            options: level1PathDecision.options,
+          },
+        ],
+      };
+      character = applyPathDecisionSelection(
+        character,
+        character.pendingPathDecisions[0],
+        pathChoiceIds,
+      );
     }
 
     character.isCreated = true;
@@ -695,16 +744,75 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         <Stepper.Step label="Ścieżka" description="Wybierz ścieżkę">
           <Stack gap="md" mt="md">
             {pathOptions.length > 0 ? (
-              <Select
-                key={`creator-path-select-${selectedClass}`}
-                label="Ścieżka klasy"
-                placeholder="Wybierz ścieżkę"
-                data={pathOptions}
-                value={selectedPath}
-                onChange={(value) => setSelectedPath(value ?? "")}
-                searchable
-                clearable
-              />
+              <>
+                <Select
+                  key={`creator-path-select-${selectedClass}`}
+                  label="Ścieżka klasy"
+                  placeholder="Wybierz ścieżkę"
+                  data={pathOptions}
+                  value={selectedPath}
+                  onChange={(value) => {
+                    setSelectedPath(value ?? "");
+                    setPathChoiceIds([]);
+                  }}
+                  searchable
+                  clearable={false}
+                />
+                {level1PathDecision ? (
+                  <Paper p="sm" withBorder>
+                    <Stack gap="xs">
+                      <Text size="sm" fw={600}>
+                        {level1PathDecision.prompt}
+                      </Text>
+                      {level1PathDecision.chooseCount === 1 ? (
+                        <Radio.Group
+                          value={pathChoiceIds[0] ?? ""}
+                          onChange={(value) =>
+                            setPathChoiceIds(value ? [value] : [])
+                          }
+                        >
+                          <Stack gap={6}>
+                            {level1PathDecision.options.map((option) => (
+                              <Radio
+                                key={option.optionId}
+                                value={option.optionId}
+                                label={`${option.title} — ${option.description}`}
+                              />
+                            ))}
+                          </Stack>
+                        </Radio.Group>
+                      ) : (
+                        <Checkbox.Group
+                          value={pathChoiceIds}
+                          onChange={(values) =>
+                            setPathChoiceIds(
+                              values.slice(0, level1PathDecision.chooseCount),
+                            )
+                          }
+                        >
+                          <Stack gap={6}>
+                            {level1PathDecision.options.map((option) => (
+                              <Checkbox
+                                key={option.optionId}
+                                value={option.optionId}
+                                label={`${option.title} — ${option.description}`}
+                              />
+                            ))}
+                          </Stack>
+                        </Checkbox.Group>
+                      )}
+                      <Text size="xs" c="dimmed">
+                        Wymagany wybór: {level1PathDecision.chooseCount}
+                      </Text>
+                    </Stack>
+                  </Paper>
+                ) : (
+                  <Text size="xs" c="dimmed">
+                    Brak zdefiniowanego automatycznego wyboru dla poziomu 1 tej
+                    ścieżki. Zostanie zapisana sama ścieżka.
+                  </Text>
+                )}
+              </>
             ) : (
               <Text c="dimmed" ta="center" py="xl">
                 {selectedClass
@@ -713,8 +821,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               </Text>
             )}
             <Text size="xs" c="dimmed">
-              Ścieżka jest opcjonalna. Bonusy ze ścieżek będą dostępne w
-              przyszłej aktualizacji.
+              Wybór ścieżki jest wymagany dla klas, które mają dostępne
+              specjalizacje.
             </Text>
           </Stack>
         </Stepper.Step>

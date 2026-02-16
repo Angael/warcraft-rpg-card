@@ -11,11 +11,13 @@ Last updated: 2026-02-16
 - 2026-02-16: Manual tracking via added ability is acceptable as fallback for unsupported effects, except non-temporary effects that change health amount/max health in a way not represented by the health bar.
 - 2026-02-16: `R1` mitigation accepted by product owner: parser output will be reviewed manually across all specializations later; implementation priority is readable and easily modifiable extraction/mapping code.
 - 2026-02-16: `R2` narrowed by product decision: permanent max-resource boosts are already requested product functionality, so they are not treated as a blocker risk category.
+- 2026-02-16: Implemented first runtime slice with structured path decisions and resolution flow; current structured data coverage is intentionally limited to `Wojownik -> Gladiator` until parser batch is delivered.
 
 ## Active risks
 - R3: XP adds can produce multiple level-ups in one operation; unresolved choices may deadlock UX if queueing is weak.
 - R4: Existing saves have no path decision history, requiring migration and fallback policies.
 - R5: Naming divergence (`Łotr`/`Łotrzyk`, duplicate path names across classes) can break lookup keys if not normalized.
+- R6: Structured path data is currently partial (seed coverage), so most paths still rely on future parser/data expansion.
 
 ## Accepted / downgraded risks
 - R1 (accepted with manual QA fallback): source extraction may reorder lines in some sections; will be verified manually specialization-by-specialization after extraction.
@@ -28,16 +30,16 @@ Last updated: 2026-02-16
 - Missing explicit support for scripted cooldown/trigger effects and action-economy mutations.
 
 ## Manual-tracking suitability review (2026-02-16)
-- Active risks fully manageable by "add ability + user tracks it": 0 of 3.
-- Active risks partially manageable by "add ability + user tracks it": 0 of 3.
-- Active risks not manageable by that fallback: 3 of 3 (`R3`, `R4`, `R5`).
+- Active risks fully manageable by "add ability + user tracks it": 0 of 4.
+- Active risks partially manageable by "add ability + user tracks it": 0 of 4.
+- Active risks not manageable by that fallback: 4 of 4 (`R3`, `R4`, `R5`, `R6`).
 - Constraint applied: permanent/non-temporary max health or fixed health amount changes should not rely only on manual ability notes, because UI bars would be inconsistent.
 
 ## Verification checklist template (fill per implemented batch)
-- Change batch:
-- Files touched:
-- Parser/data impact:
-- Migration impact:
-- UI impact:
-- Unresolved issues:
-- Next actions:
+- Change batch: 2026-02-16 / Batch A / Runtime scaffolding
+- Files touched: `src/types/character.ts`, `src/types/classProgression.ts`, `src/types/schemas/resources.ts`, `src/types/schemas/abilities.ts`, `src/store/characterStore.ts`, `src/lib/classPathDecisions.ts`, `src/data/paths/classPathData.ts`, `src/components/CharacterCreationWizard.tsx`, `src/components/ExperiencePanel.tsx`, `src/components/tabs/ClassTab.tsx`, `src/components/tabs/SkillsTab.tsx`, `src/App.tsx`, `src/components/AbilitiesTable.tsx`, `src/lib/grants.ts`
+- Parser/data impact: Added structured path data model and initial seed dataset for Gladiator (manual seed, not parser-generated yet).
+- Migration impact: Backward compatibility normalization added for missing progression fields and missing `ability.pathBadge`; explicit save-version migration still pending.
+- UI impact: Added `Klasa` tab, moved Talenty there, added level-up decision modal, expanded wizard path step with level 1 choices where data exists, and added path badge rendering in abilities.
+- Unresolved issues: Full path dataset extraction, save-version bump/migration, naming normalization mapping, targeted tests.
+- Next actions: Implement parser pipeline and expand structured path definitions for all classes/paths.

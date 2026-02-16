@@ -48,8 +48,11 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`).
 ## Testing Guidelines
 Automated tests are not configured yet (`package.json` has no `test` script).
 
+> Update (2026-02-16): test runner is now configured. Use `pnpm test`.
+
 - Minimum validation before PR: `pnpm lint:fix`.
 - Default agent validation after changes: run `pnpm lint:fix` (skip `pnpm build` unless explicitly requested).
+- LLM/agent note: after changing class path definitions, run `pnpm test` to validate coverage against `WOW_SPECIALIZATIONS_BY_CLASS`.
 - For behavior-heavy changes (store logic/calculations), add focused tests when introducing a test runner.
 - Suggested naming when tests are added: `*.test.ts` / `*.test.tsx` near the feature or under `src/__tests__/`.
 
