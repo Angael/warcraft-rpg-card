@@ -5,13 +5,13 @@ import {
   getClassPathDefinition,
   getMissingPathDecisionsUpToLevel,
   replacePathDecisionRecord,
-  rollbackPathDecisionRecord,
+  rollbackPathDecisionRecord
 } from "@/lib/classPathDecisions";
 import { useCharacterStore } from "@/store/characterStore";
 import type {
   PathDecisionOption,
   PathDecisionRecord,
-  PendingPathDecision,
+  PendingPathDecision
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
 import {
@@ -24,7 +24,7 @@ import {
   Radio,
   Select,
   Stack,
-  Text,
+  Text
 } from "@mantine/core";
 import { useMemo, useState } from "react";
 
@@ -34,7 +34,7 @@ const normalize = (value: string): string =>
 const buildDecisionId = (
   className: string,
   pathName: string,
-  level: number,
+  level: number
 ): string => `${normalize(className)}::${normalize(pathName)}::${level}`;
 
 interface ModalState {
@@ -55,7 +55,7 @@ export function ClassTab() {
 
   const pathDefinition = useMemo(
     () => getClassPathDefinition(characterClass, characterPath),
-    [characterClass, characterPath],
+    [characterClass, characterPath]
   );
 
   const availableDecisionDefs = useMemo(() => {
@@ -81,7 +81,7 @@ export function ClassTab() {
 
   const openDecisionModal = (
     decision: PendingPathDecision,
-    existingRecord: PathDecisionRecord | null,
+    existingRecord: PathDecisionRecord | null
   ) => {
     setModalState({ decision, existingRecord });
 
@@ -108,14 +108,14 @@ export function ClassTab() {
   const updateSelectedParameter = (
     optionId: string,
     parameterId: string,
-    value: string | null,
+    value: string | null
   ) => {
     setSelectedParametersByOption((prev) => ({
       ...prev,
       [optionId]: {
         ...(prev[optionId] ?? {}),
-        [parameterId]: value ?? "",
-      },
+        [parameterId]: value ?? ""
+      }
     }));
   };
 
@@ -124,7 +124,7 @@ export function ClassTab() {
   const selectedOptions = useMemo(() => {
     if (!activeDecision) return [] as PathDecisionOption[];
     return activeDecision.options.filter((option) =>
-      selectedOptionIds.includes(option.optionId),
+      selectedOptionIds.includes(option.optionId)
     );
   }, [activeDecision, selectedOptionIds]);
 
@@ -135,7 +135,7 @@ export function ClassTab() {
       const value = selected[parameter.parameterId];
       if (parameter.kind === "characteristic") {
         return CHARACTERISTICS.includes(
-          value as (typeof CHARACTERISTICS)[number],
+          value as (typeof CHARACTERISTICS)[number]
         );
       }
       return Boolean(value);
@@ -157,18 +157,18 @@ export function ClassTab() {
           decision,
           existingRecord,
           selectedOptionIds,
-          selectedParametersByOption,
+          selectedParametersByOption
         )
       : applyPathDecisionSelection(
           character,
           decision,
           selectedOptionIds,
-          selectedParametersByOption,
+          selectedParametersByOption
         );
 
     replaceCharacter({
       ...nextCharacter,
-      pendingPathDecisions: getMissingPathDecisionsUpToLevel(nextCharacter),
+      pendingPathDecisions: getMissingPathDecisionsUpToLevel(nextCharacter)
     });
     closeModal();
   };
@@ -177,20 +177,20 @@ export function ClassTab() {
     const rolledBack = rollbackPathDecisionRecord(character, record);
     replaceCharacter({
       ...rolledBack,
-      pendingPathDecisions: getMissingPathDecisionsUpToLevel(rolledBack),
+      pendingPathDecisions: getMissingPathDecisionsUpToLevel(rolledBack)
     });
   };
 
   const renderOptionBadges = (option: PathDecisionOption) => {
     const hasAbilityGrant = Boolean(
-      option.grants?.abilities && option.grants.abilities.length > 0,
+      option.grants?.abilities && option.grants.abilities.length > 0
     );
     const isAppliedAutomatically = Boolean(
       option.grants?.statBonuses ||
-        option.grants?.selectedCharacteristicBonuses?.length ||
-        option.grants?.resourceMaxBonuses ||
-        option.grants?.skills?.length ||
-        option.grants?.abilities?.length,
+      option.grants?.selectedCharacteristicBonuses?.length ||
+      option.grants?.resourceMaxBonuses ||
+      option.grants?.skills?.length ||
+      option.grants?.abilities?.length
     );
 
     return (
@@ -211,7 +211,7 @@ export function ClassTab() {
 
   const toPendingDecision = (level: number): PendingPathDecision | null => {
     const decisionDef = availableDecisionDefs.find(
-      (decision) => decision.level === level,
+      (decision) => decision.level === level
     );
     if (!decisionDef) return null;
 
@@ -219,14 +219,14 @@ export function ClassTab() {
       decisionId: buildDecisionId(
         characterClass,
         characterPath,
-        decisionDef.level,
+        decisionDef.level
       ),
       className: characterClass,
       pathName: characterPath,
       level: decisionDef.level,
       prompt: decisionDef.prompt,
       chooseCount: decisionDef.chooseCount,
-      options: decisionDef.options,
+      options: decisionDef.options
     };
   };
 
@@ -237,16 +237,22 @@ export function ClassTab() {
           <Card withBorder p="md">
             <Stack gap="xs">
               <Text fw={700}>Wybory z tworzenia postaci</Text>
-              <Text size="sm">
-                Wybrana cecha klasowa: {classChoices.chosenStat || "—"}
-              </Text>
-              <Text size="sm">
-                Wybrana zdolność klasowa: {classChoices.chosenAbility || "—"}
-              </Text>
-              <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-                Wybrany pakiet umiejętności zaawansowanych:{" "}
-                {classChoices.advancedSkillPackage || "—"}
-              </Text>
+              {classChoices.chosenStat && (
+                <Text size="sm">
+                  Wybrana cecha klasowa: {classChoices.chosenStat}
+                </Text>
+              )}
+              {classChoices.chosenAbility && (
+                <Text size="sm">
+                  Wybrana zdolność klasowa: {classChoices.chosenAbility}
+                </Text>
+              )}
+              {classChoices.advancedSkillPackage && (
+                <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
+                  Wybrany pakiet umiejętności zaawansowanych:{" "}
+                  {classChoices.advancedSkillPackage}
+                </Text>
+              )}
               <Text size="sm">
                 Darmowe PU podstawowe: {classChoices.freePUBasic}
               </Text>
@@ -281,7 +287,7 @@ export function ClassTab() {
                   const decisionId = buildDecisionId(
                     characterClass,
                     characterPath,
-                    decision.level,
+                    decision.level
                   );
                   const record = historyByDecisionId.get(decisionId) ?? null;
                   const pending = toPendingDecision(decision.level);
@@ -338,19 +344,19 @@ export function ClassTab() {
                             {record.selectedOptions.map((option) => {
                               const sourceOption = decision.options.find(
                                 (candidate) =>
-                                  candidate.optionId === option.optionId,
+                                  candidate.optionId === option.optionId
                               );
                               const hasAbilityGrant = Boolean(
                                 sourceOption?.grants?.abilities &&
-                                  sourceOption.grants.abilities.length > 0,
+                                sourceOption.grants.abilities.length > 0
                               );
                               const isAppliedAutomatically = Boolean(
                                 sourceOption?.grants?.statBonuses ||
-                                  sourceOption?.grants
-                                    ?.selectedCharacteristicBonuses?.length ||
-                                  sourceOption?.grants?.resourceMaxBonuses ||
-                                  sourceOption?.grants?.skills?.length ||
-                                  sourceOption?.grants?.abilities?.length,
+                                sourceOption?.grants
+                                  ?.selectedCharacteristicBonuses?.length ||
+                                sourceOption?.grants?.resourceMaxBonuses ||
+                                sourceOption?.grants?.skills?.length ||
+                                sourceOption?.grants?.abilities?.length
                               );
 
                               return (
@@ -401,7 +407,7 @@ export function ClassTab() {
                                       .length > 0 ? (
                                       <Group gap={6}>
                                         {Object.entries(
-                                          option.selectedParameters,
+                                          option.selectedParameters
                                         ).map(([parameterId, selected]) => (
                                           <Badge
                                             key={`${record.decisionId}-${option.optionId}-${parameterId}`}
@@ -411,7 +417,7 @@ export function ClassTab() {
                                             {sourceOption?.parameters?.find(
                                               (parameter) =>
                                                 parameter.parameterId ===
-                                                parameterId,
+                                                parameterId
                                             )?.label ?? parameterId}
                                             : {selected}
                                           </Badge>
@@ -491,7 +497,7 @@ export function ClassTab() {
                 value={selectedOptionIds}
                 onChange={(values) =>
                   setSelectedOptionIds(
-                    values.slice(0, activeDecision.chooseCount),
+                    values.slice(0, activeDecision.chooseCount)
                   )
                 }
               >
@@ -547,7 +553,7 @@ export function ClassTab() {
                           updateSelectedParameter(
                             option.optionId,
                             parameter.parameterId,
-                            value,
+                            value
                           )
                         }
                         searchable={false}
