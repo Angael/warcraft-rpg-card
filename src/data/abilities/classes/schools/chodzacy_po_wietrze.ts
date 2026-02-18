@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_CHODZACY_PO_WIETRZE: AbilitySchoolDefinition = {
-  id: "chodzacy_po_wietrze",
+  id: ABILITY_SCHOOL_ID.chodzacy_po_wietrze,
   name: "Chodzący Po Wietrze",
   abilities: {
     ognista_piesc: {

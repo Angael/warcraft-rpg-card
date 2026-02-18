@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_ZNISZCZENIE: AbilitySchoolDefinition = {
-  id: "zniszczenie",
+  id: ABILITY_SCHOOL_ID.zniszczenie,
   name: "Zniszczenie",
   abilities: {
     adept_magii_upadku: {

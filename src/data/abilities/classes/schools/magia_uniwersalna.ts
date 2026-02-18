@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_MAGIA_UNIWERSALNA: AbilitySchoolDefinition = {
-  id: "magia_uniwersalna",
+  id: ABILITY_SCHOOL_ID.magia_uniwersalna,
   name: "Magia Uniwersalna",
   abilities: {
     kontrola_plomieni: {

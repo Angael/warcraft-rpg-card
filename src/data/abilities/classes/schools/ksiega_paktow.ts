@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_KSIEGA_PAKTOW: AbilitySchoolDefinition = {
-  id: "ksiega_paktow",
+  id: ABILITY_SCHOOL_ID.ksiega_paktow,
   name: "Księga Paktów",
   abilities: {
     duchowe_transakcje: {

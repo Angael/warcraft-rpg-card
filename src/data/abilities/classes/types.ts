@@ -1,3 +1,5 @@
+import type { AbilitySchoolId } from "@/types/enums";
+
 export interface ClassAbilityDefinition {
   id: string;
   name: string;
@@ -10,7 +12,7 @@ export interface ClassAbilityDefinition {
 }
 
 export interface AbilitySchoolDefinition {
-  id: string;
+  id: AbilitySchoolId;
   name: string;
   abilities: Record<string, ClassAbilityDefinition>;
 }

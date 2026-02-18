@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_CZARNA_KSIEGA_SMIERCI: AbilitySchoolDefinition = {
-  id: "czarna_ksiega_smierci",
+  id: ABILITY_SCHOOL_ID.czarna_ksiega_smierci,
   name: "Czarna Księga Śmierci",
   abilities: {
     moc_runiczna: {

@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_KSIEGA_ZMIERZCHU: AbilitySchoolDefinition = {
-  id: "ksiega_zmierzchu",
+  id: ABILITY_SCHOOL_ID.ksiega_zmierzchu,
   name: "Księga Zmierzchu",
   abilities: {
     dziedzictwo_czarnego_imperium: {

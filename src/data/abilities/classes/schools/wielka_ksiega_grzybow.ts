@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_WIELKA_KSIEGA_GRZYBOW: AbilitySchoolDefinition = {
-  id: "wielka_ksiega_grzybow",
+  id: ABILITY_SCHOOL_ID.wielka_ksiega_grzybow,
   name: "Wielka Księga Grzybów",
   abilities: {
     grzybobranie: {

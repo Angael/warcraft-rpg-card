@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_KSIEGA_KRWI: AbilitySchoolDefinition = {
-  id: "ksiega_krwi",
+  id: ABILITY_SCHOOL_ID.ksiega_krwi,
   name: "Księga Krwi",
   abilities: {
     pocisk_krwi: {

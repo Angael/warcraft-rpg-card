@@ -1,9 +1,10 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_WZMOCNIENIA_PRZEDMIOTOW_KLERYKA_KUZNI: AbilitySchoolDefinition =
   {
-    id: "wzmocnienia_przedmiotow_kleryka_kuzni",
-    name: "Wzmocnienia Przedmiotów Kleryka Kuźni",
+    id: ABILITY_SCHOOL_ID.wzmocnienia_przedmiotow_kleryka_kuzni,
+  name: "Wzmocnienia Przedmiotów Kleryka Kuźni",
     abilities: {
       nazwa_kowal: {
         id: "nazwa_kowal",

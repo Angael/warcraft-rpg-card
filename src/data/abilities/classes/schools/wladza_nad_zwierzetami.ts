@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_WLADZA_NAD_ZWIERZETAMI: AbilitySchoolDefinition = {
-  id: "wladza_nad_zwierzetami",
+  id: ABILITY_SCHOOL_ID.wladza_nad_zwierzetami,
   name: "Władza Nad Zwierzętami",
   abilities: {
     zwierzecy_towarzysz: {

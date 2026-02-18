@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_KSIEGA_MANEWROW_JEZDZIECKICH: AbilitySchoolDefinition = {
-  id: "ksiega_manewrow_jezdzieckich",
+  id: ABILITY_SCHOOL_ID.ksiega_manewrow_jezdzieckich,
   name: "Księga Manewrów Jeździeckich",
   abilities: {
     klus: {

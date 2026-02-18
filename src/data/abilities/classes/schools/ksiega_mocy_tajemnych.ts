@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_KSIEGA_MOCY_TAJEMNYCH: AbilitySchoolDefinition = {
-  id: "ksiega_mocy_tajemnych",
+  id: ABILITY_SCHOOL_ID.ksiega_mocy_tajemnych,
   name: "Księga Mocy Tajemnych",
   abilities: {
     tajemny_wybuch: {

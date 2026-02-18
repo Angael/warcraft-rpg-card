@@ -1,7 +1,8 @@
 import type { AbilitySchoolDefinition } from "../types";
+import { ABILITY_SCHOOL_ID } from "@/types/enums";
 
 export const SCHOOL_ROWNOWAGA: AbilitySchoolDefinition = {
-  id: "rownowaga",
+  id: ABILITY_SCHOOL_ID.rownowaga,
   name: "Równowaga",
   abilities: {
     ksiezycowy_ogien: {
