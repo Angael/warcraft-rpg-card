@@ -4,6 +4,7 @@ Last updated: 2026-02-16
 Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 
 ## 1. Data extraction and coverage
+
 - [x] Add strict test gate: each path from `WOW_SPECIALIZATIONS_BY_CLASS` must exist in `CLASS_PATH_DEFINITIONS`.
 - [ ] Expand `CLASS_PATH_DEFINITIONS` to all classes and paths.
 - [ ] Add parser utility for `ŚCIEŻKI KLASOWE` extraction from `public/warcraft-rpg-9.2.0.txt`.
@@ -11,6 +12,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [ ] Keep `pnpm test` green after each added path batch.
 
 ## 2. Decision model capabilities
+
 - [x] Persist decision history in character state.
 - [x] Add parameterized decision payloads (e.g. `+5 wybranej Cechy` -> selected stat).
 - [ ] Support mixed effects in one option:
@@ -20,6 +22,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] Ensure ability-type effects are tagged (`Zdolność`) in decision rendering.
 
 ## 3. `Klasa` tab decision workflow
+
 - [x] Add `Klasa` tab and route.
 - [x] Move `Talenty` from `Umiejętności` to `Klasa`.
 - [x] Render unresolved decision slots with centered CTA button.
@@ -29,11 +32,13 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] Change tile title from static to `${class} - ${path}`.
 
 ## 4. Leveling UX (new direction)
+
 - [x] Remove forced decision modal from XP flow.
 - [x] Add lightweight notification/banner when new decisions are available.
 - [x] Add quick navigation from notification to `Klasa` tab.
 
 ## 5. Automatic apply/rollback engine
+
 - [x] Apply basic automatic grants from selected options.
 - [ ] Rework to replay/recompute model for deterministic rollback.
 - [x] On decision delete: rollback auto-applied effects.
@@ -42,6 +47,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] Keep max HP/Energy/Kondycja synchronized with applied decision effects.
 
 ## 6. Abilities integration
+
 - [x] Ability model supports path badge metadata.
 - [x] `Zdolności` UI shows class-path badge.
 - [x] Ensure path decision ability grants are inserted/removed through unified engine.
@@ -53,6 +59,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] Add dev-only autofill of base `Cechy` pool in character creation wizard.
 
 ## 7. Migration and quality
+
 - [ ] Add explicit save migration/version bump for new decision payload shape.
 - [x] Add targeted tests:
 - [x] decision apply + edit + delete rollback.
@@ -61,6 +68,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] Run `pnpm lint:fix` after each implementation batch.
 
 ## 9. Live progress log
+
 - [x] 2026-02-16: `ExperiencePanel` changed to notification-only flow (no blocking decision modal).
 - [x] 2026-02-16: XP set/add now refreshes pending decisions from unresolved slots.
 - [x] 2026-02-16: Level decrease now prunes out-of-range decisions and rolls back auto-applied effects.
@@ -86,7 +94,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] 2026-02-16: Added full path definition for `Druid - Druid Kła` (levels 1/4/9/12/17/22, with full effect text).
 - [x] 2026-02-16: Validation after adding `Truciciel` and `Druid Kła`: `lint:fix` passed, coverage-gate test still expectedly red (missing paths reduced to 82).
 - [x] 2026-02-16: `ClassTab` section renamed to `Statystyki startowe` and now mirrors wizard summary sources (race/origin/class stats, skills, abilities).
-- [x] 2026-02-18: `Truciciel` lvl 1 now grants `Trucizny na Bronie` via canonical ability-book lookup (no duplicated custom text), and alchemy entries are mapped as abilities (`„Herbalizm”`, `„Specyficzne Wywary”`).
+- [x] 2026-02-18: `Truciciel` lvl 1 now grants `Trucizny na Bronie` via canonical ability-book lookup (no duplicated custom text), and alchemy entries are mapped as abilities (`Herbalizm`, `„Specyficzne Wywary”`).
 - [x] 2026-02-18: Added regression test for class-book-resolved path abilities (`classPathDecisions.test.ts`).
 - [x] 2026-02-18: Reworked class ability architecture: `CLASS_ABILITY_BOOK` now maps class -> schools, and school definitions were moved to per-school files in `src/data/abilities/classes/schools/`.
 - [x] 2026-02-18: Added persisted `unlockedClassAbilitySchools` in character abilities; path decisions can now unlock ability schools and rollback them.
@@ -97,6 +105,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] 2026-02-18: Added dev-only base Cechy autofill in character creation (`14,16,18,18,20,20,22,22,24`).
 
 ## 8. UI interludes (done)
+
 - [x] Resource cards: editable max bonus modifier for HP/Energy/Kondycja.
 - [x] Remove manual energy-name editing.
 - [x] Decision badges renamed to `Zaaplikowane` / `Wymaga manualnej zmiany`.

@@ -14,8 +14,8 @@ export const SCHOOL_CIERPIENIE: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    podstawy_korzystania_z_rozdzek_i_kosturow: {
-      id: "podstawy_korzystania_z_rozdzek_i_kosturow",
+    cierpienie_podstawy_korzystania_z_rozdzek_i_kosturow: {
+      id: "cierpienie_podstawy_korzystania_z_rozdzek_i_kosturow",
       name: "Podstawy korzystania z różdżek i kosturów",
       description:
         "Umożliwia postaci prawidłowe korzystanie z różdżek. Używanie Kostura zwiększa szansę na sukces „Uniku” i „Parady” o 5.",
@@ -95,8 +95,8 @@ export const SCHOOL_CIERPIENIE: AbilitySchoolDefinition = {
       puCost: 2,
       krag: 2,
     },
-    studnia_dusz: {
-      id: "studnia_dusz",
+    cierpienie_studnia_dusz: {
+      id: "cierpienie_studnia_dusz",
       name: "Studnia Dusz",
       description:
         "Czarnoksiężnik uczy się kontrolować Energię zmarłych dusz. Może przywołać je i próbować zmusić do udzielenia informacji (rzut na UM +/- modyfikator w zależności od mocy ducha). W przypadku pojedynczej duszy można próbować nie częściej niż raz na dzień.",

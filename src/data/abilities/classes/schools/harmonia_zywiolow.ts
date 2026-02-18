@@ -33,8 +33,8 @@ export const SCHOOL_HARMONIA_ZYWIOLOW: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    zaklinanie: {
-      id: "zaklinanie",
+    harmonia_zywiolow_zaklinanie: {
+      id: "harmonia_zywiolow_zaklinanie",
       name: "Zaklinanie",
       description:
         "Otrzymujesz dostęp do Księgi Zaklinania. Otrzymujesz zdolność pasywną „Odczarowanie” z tejże księgi.",
@@ -51,8 +51,8 @@ export const SCHOOL_HARMONIA_ZYWIOLOW: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    zasoby_rytualne: {
-      id: "zasoby_rytualne",
+    harmonia_zywiolow_zasoby_rytualne: {
+      id: "harmonia_zywiolow_zasoby_rytualne",
       name: "Zasoby Rytualne",
       description:
         "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut [spędzonych na medytacji]. Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień. Pula Rytualna: specjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
@@ -96,8 +96,8 @@ export const SCHOOL_HARMONIA_ZYWIOLOW: AbilitySchoolDefinition = {
       puCost: 2,
       krag: 2,
     },
-    przywolanie_zywiolaka: {
-      id: "przywolanie_zywiolaka",
+    harmonia_zywiolow_przywolanie_zywiolaka: {
+      id: "harmonia_zywiolow_przywolanie_zywiolaka",
       name: "Przywołanie Żywiołaka",
       description:
         "Prosisz Duchy Żywiołów o przybycie. Wybierasz, którego z nich chcesz wezwać. Utrzymuje się przez 10 tur (licząc od kolejnej tury Szamana, do końca ostatniej tury). Żywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi. Żywiołak wspiera Cię według twoich poleceń. Można kontrolować jednego z Żywiołaków tej zdolności na raz. Możesz odwołać przywołanego Żywiołaka [0,5 tury]. Dostępne Duchy Żywiołów to: 1. Żywiołak Powietrza 2. Żywiołak Wody 3. Żywiołak Ognia 4. Żywiołak Ziemi",

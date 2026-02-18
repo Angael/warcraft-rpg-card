@@ -23,8 +23,8 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    studnia_dusz: {
-      id: "studnia_dusz",
+    czarna_ksiega_smierci_studnia_dusz: {
+      id: "czarna_ksiega_smierci_studnia_dusz",
       name: "Studnia Dusz",
       description:
         "Rycerz Śmierci uczy się kontrolować Energię dusz zmarłych. Może przywołać je i próbować zmusić do udzielenia informacji (rzut na UM +/- modyfikator w zależności od mocy ducha). W przypadku pojedynczej duszy można próbować nie częściej niż raz na dzień.",
@@ -41,8 +41,8 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    oczy_ciemnosci: {
-      id: "oczy_ciemnosci",
+    czarna_ksiega_smierci_oczy_ciemnosci: {
+      id: "czarna_ksiega_smierci_oczy_ciemnosci",
       name: "Oczy Ciemności",
       description:
         "[Brak kosztu PU; Wymagania: poziom 7] Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
@@ -50,8 +50,8 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    ozywienie_zwlok: {
-      id: "ozywienie_zwlok",
+    czarna_ksiega_smierci_ozywienie_zwlok: {
+      id: "czarna_ksiega_smierci_ozywienie_zwlok",
       name: "Ożywienie zwłok",
       description:
         "Przelewasz w pobliskie zwłoki zebraną Moc Runiczną, powołując je do służby jako Ożywione Zwłoki. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].",
@@ -68,8 +68,8 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    mroczna_sztuka_kontroli_zmarlych: {
-      id: "mroczna_sztuka_kontroli_zmarlych",
+    czarna_ksiega_smierci_mroczna_sztuka_kontroli_zmarlych: {
+      id: "czarna_ksiega_smierci_mroczna_sztuka_kontroli_zmarlych",
       name: "Mroczna Sztuka Kontroli Zmarłych",
       description:
         "[Brak kosztu PU; Wymagania: poziom 5, zdolność „Ożywienie zwłok (aktywna)”] Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Rycerz Śmierci jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Rycerza Śmierci jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
@@ -77,8 +77,8 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    walka_oburacz: {
-      id: "walka_oburacz",
+    czarna_ksiega_smierci_walka_oburacz: {
+      id: "czarna_ksiega_smierci_walka_oburacz",
       name: "Walka oburącz",
       description:
         "Postać może korzystać podczas walki z broni trzymanych w obu rękach. Po zaatakowaniu celu w walce wręcz korzystając z broni jednoręcznej, może wykonać dodatkowy atak bronią trzymaną w drugiej ręce. Dodatkowy atak może wystąpić raz na turę.",

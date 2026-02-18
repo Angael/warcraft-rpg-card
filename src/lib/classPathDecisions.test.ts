@@ -11,7 +11,7 @@ import {
   getPathDecisionForLevel,
   prunePathDecisionsAboveLevel,
   replacePathDecisionRecord,
-  rollbackPathDecisionRecord,
+  rollbackPathDecisionRecord
 } from "./classPathDecisions";
 import { getSkillReferenceByName } from "./skillReferenceData";
 
@@ -20,13 +20,13 @@ const createDecision = (
   className: string,
   pathId: string,
   pathName: string,
-  level: number,
+  level: number
 ): PendingPathDecision => {
   const pathDefinition = getClassPathDefinition(classId, pathId);
   const levelDecision = getPathDecisionForLevel(classId, pathId, level);
   if (!pathDefinition || !levelDecision) {
     throw new Error(
-      `Missing decision for ${classId}/${pathId} at level ${level}`,
+      `Missing decision for ${classId}/${pathId} at level ${level}`
     );
   }
 
@@ -39,7 +39,7 @@ const createDecision = (
     level,
     prompt: levelDecision.prompt,
     chooseCount: levelDecision.chooseCount,
-    options: levelDecision.options,
+    options: levelDecision.options
   };
 };
 
@@ -51,8 +51,8 @@ describe("classPathDecisions", () => {
       pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
-        level: 11,
-      },
+        level: 11
+      }
     };
 
     const decision = createDecision(
@@ -60,22 +60,22 @@ describe("classPathDecisions", () => {
       "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
       "Gladiator",
-      11,
+      11
     );
     const updated = applyPathDecisionSelection(
       base,
       decision,
       ["plus2-cecha", "plus4-cha"],
       {
-        "plus2-cecha": { selectedCharacteristic: "STR" },
-      },
+        "plus2-cecha": { selectedCharacteristic: "STR" }
+      }
     );
 
     expect(updated.characteristics.STR.bonus).toBe(2);
     expect(updated.characteristics.CHA.bonus).toBe(4);
     expect(updated.pathDecisionHistory).toHaveLength(1);
     expect(
-      updated.pathDecisionHistory[0]?.selectedOptions[0]?.selectedParameters,
+      updated.pathDecisionHistory[0]?.selectedOptions[0]?.selectedParameters
     ).toEqual({ selectedCharacteristic: "STR" });
   });
 
@@ -86,8 +86,8 @@ describe("classPathDecisions", () => {
       pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
-        level: 11,
-      },
+        level: 11
+      }
     };
 
     const decision = createDecision(
@@ -95,15 +95,15 @@ describe("classPathDecisions", () => {
       "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
       "Gladiator",
-      11,
+      11
     );
     const applied = applyPathDecisionSelection(
       base,
       decision,
       ["plus2-cecha", "plus4-cha"],
       {
-        "plus2-cecha": { selectedCharacteristic: "STR" },
-      },
+        "plus2-cecha": { selectedCharacteristic: "STR" }
+      }
     );
     const firstRecord = applied.pathDecisionHistory[0];
     if (!firstRecord) {
@@ -116,8 +116,8 @@ describe("classPathDecisions", () => {
       firstRecord,
       ["minus1zycia-plus5cecha", "plus4-cha"],
       {
-        "minus1zycia-plus5cecha": { selectedCharacteristic: "INT" },
-      },
+        "minus1zycia-plus5cecha": { selectedCharacteristic: "INT" }
+      }
     );
 
     expect(replaced.characteristics.STR.bonus).toBe(0);
@@ -134,8 +134,8 @@ describe("classPathDecisions", () => {
       pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
-        level: 11,
-      },
+        level: 11
+      }
     };
 
     const level11 = createDecision(
@@ -143,15 +143,15 @@ describe("classPathDecisions", () => {
       "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
       "Gladiator",
-      11,
+      11
     );
     const applied = applyPathDecisionSelection(
       base,
       level11,
       ["plus2-cecha", "plus4-cha"],
       {
-        "plus2-cecha": { selectedCharacteristic: "STR" },
-      },
+        "plus2-cecha": { selectedCharacteristic: "STR" }
+      }
     );
     const firstRecord = applied.pathDecisionHistory[0];
     if (!firstRecord) {
@@ -182,12 +182,12 @@ describe("classPathDecisions", () => {
       pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
-        level: 1,
+        level: 1
       },
       skills: {
         ...createDefaultCharacter().skills,
-        [paradeRef.key]: { rank: 1 },
-      },
+        [paradeRef.key]: { rank: 1 }
+      }
     };
 
     const decision = createDecision(
@@ -195,7 +195,7 @@ describe("classPathDecisions", () => {
       "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
       "Gladiator",
-      1,
+      1
     );
     const applied = applyPathDecisionSelection(base, decision, ["zawodowiec"]);
     const appliedRecord = applied.pathDecisionHistory[0];
@@ -209,7 +209,7 @@ describe("classPathDecisions", () => {
       applied,
       decision,
       appliedRecord,
-      ["awanturnik"],
+      ["awanturnik"]
     );
 
     expect(replaced.skills[paradeRef.key]?.rank).toBe(1);
@@ -223,8 +223,8 @@ describe("classPathDecisions", () => {
       pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
-        level: 4,
-      },
+        level: 4
+      }
     };
 
     const decision = createDecision(
@@ -232,7 +232,7 @@ describe("classPathDecisions", () => {
       "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
       "Gladiator",
-      4,
+      4
     );
     const applied = applyPathDecisionSelection(base, decision, ["spec-topory"]);
     const appliedRecord = applied.pathDecisionHistory[0];
@@ -244,26 +244,26 @@ describe("classPathDecisions", () => {
       applied.abilities.abilities.some(
         (ability) =>
           ability.name === "Specjalizacja: Topory" &&
-          ability.pathBadge === "Gladiator",
-      ),
+          ability.pathBadge === "Gladiator"
+      )
     ).toBe(true);
 
     const replaced = replacePathDecisionRecord(
       applied,
       decision,
       appliedRecord,
-      ["spec-miecze"],
+      ["spec-miecze"]
     );
 
     expect(
       replaced.abilities.abilities.some(
-        (ability) => ability.name === "Specjalizacja: Topory",
-      ),
+        (ability) => ability.name === "Specjalizacja: Topory"
+      )
     ).toBe(false);
     expect(
       replaced.abilities.abilities.some(
-        (ability) => ability.name === "Specjalizacja: Miecze",
-      ),
+        (ability) => ability.name === "Specjalizacja: Miecze"
+      )
     ).toBe(true);
   });
 
@@ -274,8 +274,8 @@ describe("classPathDecisions", () => {
       pathId: CLASS_PATH_ID.lotr_truciciel,
       experience: {
         ...createDefaultCharacter().experience,
-        level: 1,
-      },
+        level: 1
+      }
     };
 
     const decision = createDecision(
@@ -283,17 +283,17 @@ describe("classPathDecisions", () => {
       "Łotr",
       CLASS_PATH_ID.lotr_truciciel,
       "Truciciel",
-      1,
+      1
     );
     const updated = applyPathDecisionSelection(base, decision, [
-      "truciciel-podstawy",
+      "truciciel-podstawy"
     ]);
 
     const poisonFromPath = updated.abilities.abilities.find(
-      (ability) => ability.name === "Trucizny na Bronie",
+      (ability) => ability.name === "Trucizny na Bronie"
     );
     const poisonFromBook = getClassAbilityBook("lotr").find(
-      (ability) => ability.name === "Trucizny na Bronie",
+      (ability) => ability.name === "Trucizny na Bronie"
     );
 
     expect(poisonFromPath).toBeDefined();
@@ -301,16 +301,16 @@ describe("classPathDecisions", () => {
     expect(poisonFromPath?.description).toBe(poisonFromBook?.description);
     expect(
       updated.abilities.abilities.some(
-        (ability) => ability.name === "„Herbalizm”",
-      ),
+        (ability) => ability.name === "Herbalizm"
+      )
     ).toBe(true);
     expect(
       updated.abilities.abilities.some(
-        (ability) => ability.name === "„Specyficzne Wywary”",
-      ),
+        (ability) => ability.name === "„Specyficzne Wywary”"
+      )
     ).toBe(true);
     expect(updated.abilities.unlockedClassAbilitySchools).toContain(
-      "prawa_mikstur",
+      "prawa_mikstur"
     );
   });
 
@@ -321,8 +321,8 @@ describe("classPathDecisions", () => {
       pathId: CLASS_PATH_ID.lotr_truciciel,
       experience: {
         ...createDefaultCharacter().experience,
-        level: 4,
-      },
+        level: 4
+      }
     };
 
     const level1 = createDecision(
@@ -330,10 +330,10 @@ describe("classPathDecisions", () => {
       "Łotr",
       CLASS_PATH_ID.lotr_truciciel,
       "Truciciel",
-      1,
+      1
     );
     const afterLevel1 = applyPathDecisionSelection(base, level1, [
-      "truciciel-podstawy",
+      "truciciel-podstawy"
     ]);
 
     const syntheticSchoolDecision: PendingPathDecision = {
@@ -350,28 +350,28 @@ describe("classPathDecisions", () => {
           optionId: "unlock-again",
           title: "unlock-again",
           description: "unlock-again",
-          grants: { abilitySchoolUnlocks: ["prawa_mikstur"] },
-        },
-      ],
+          grants: { abilitySchoolUnlocks: ["prawa_mikstur"] }
+        }
+      ]
     };
 
     const afterLevel4 = applyPathDecisionSelection(
       afterLevel1,
       syntheticSchoolDecision,
-      ["unlock-again"],
+      ["unlock-again"]
     );
 
     const firstRecord = afterLevel4.pathDecisionHistory.find(
-      (entry) => entry.level === 1,
+      (entry) => entry.level === 1
     );
     if (!firstRecord) throw new Error("Expected first decision record");
 
     const rolledBackFirst = rollbackPathDecisionRecord(
       afterLevel4,
-      firstRecord,
+      firstRecord
     );
     expect(rolledBackFirst.abilities.unlockedClassAbilitySchools).toContain(
-      "prawa_mikstur",
+      "prawa_mikstur"
     );
   });
 });

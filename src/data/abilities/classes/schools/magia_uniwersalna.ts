@@ -5,8 +5,8 @@ export const SCHOOL_MAGIA_UNIWERSALNA: AbilitySchoolDefinition = {
   id: ABILITY_SCHOOL_ID.magia_uniwersalna,
   name: "Magia Uniwersalna",
   abilities: {
-    kontrola_plomieni: {
-      id: "kontrola_plomieni",
+    magia_uniwersalna_kontrola_plomieni: {
+      id: "magia_uniwersalna_kontrola_plomieni",
       name: "Kontrola Płomieni",
       description:
         "[Brak kosztu PU; Wymagania: INT >= 30 + zdolność „Kula Ognia” lub INT >= 40] Zyskujesz możliwość wpływania poprzez Moc Tajemną na otaczające Cię niemagiczny ogień. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.  Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.  Możesz sprawić, by ogień rozjaśniał silniej, w niewielkim rozbłysku.  Możesz zapalić pochodnię, koksownik lub inny przedmiot z gotowym łatwopalnym paliwem.",
@@ -14,8 +14,8 @@ export const SCHOOL_MAGIA_UNIWERSALNA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    kontrola_wody: {
-      id: "kontrola_wody",
+    magia_uniwersalna_kontrola_wody: {
+      id: "magia_uniwersalna_kontrola_wody",
       name: "Kontrola Wody",
       description:
         "[Brak kosztu PU; Wymagania: INT >= 30 + zdolność „Lodowy Pocisk” lub INT >=40] Zyskujesz możliwość wpływania poprzez magię tajemną na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.  Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra kwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Mag sobie tego zażyczy.  Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].",
@@ -23,8 +23,8 @@ export const SCHOOL_MAGIA_UNIWERSALNA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    kontrola_wiatru: {
-      id: "kontrola_wiatru",
+    magia_uniwersalna_kontrola_wiatru: {
+      id: "magia_uniwersalna_kontrola_wiatru",
       name: "Kontrola Wiatru",
       description:
         "[Brak kosztu PU; Wymagania: umiejętność zaawansowana Sztuka Magiczna (3)] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:  Możesz stworzyć podmuch wiatru zdolny do poniesienia ze sobą obiektu o masie do 1 kilograma, lub przewrócenia obiektu o masie o 10 kilogramów. Podmuch może zatrzasnąć lub otworzyć drzwi, zgasić pochodnie lub zerwać część liści z drzewa.  Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę [metr]. Jest to efekt typu pocisk, a więc można go unikać.  Możesz osłabiać istniejący wiatr niemagiczny lub zmienić delikatnie jego trasę.",
@@ -77,8 +77,8 @@ export const SCHOOL_MAGIA_UNIWERSALNA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    zaklinanie: {
-      id: "zaklinanie",
+    magia_uniwersalna_zaklinanie: {
+      id: "magia_uniwersalna_zaklinanie",
       name: "Zaklinanie",
       description:
         "Otrzymujesz dostęp do Księgi Zaklinania. Otrzymujesz zdolność pasywną „Odczarowanie” z tejże księgi.",
@@ -113,8 +113,8 @@ export const SCHOOL_MAGIA_UNIWERSALNA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    swietlik: {
-      id: "swietlik",
+    magia_uniwersalna_swietlik: {
+      id: "magia_uniwersalna_swietlik",
       name: "Świetlik",
       description:
         "Tworzysz kulę Światła, która oświetla obszar w zasięgu 3 j. od źródła. Świetlik zajmuje 1 j. , jest rozmiaru małego i może być przemieszczany przez maga (jednokrotnie w turze jako darmowa akcja).",

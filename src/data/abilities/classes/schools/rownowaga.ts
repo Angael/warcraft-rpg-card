@@ -59,8 +59,8 @@ export const SCHOOL_ROWNOWAGA: AbilitySchoolDefinition = {
       puCost: 2,
       krag: 2,
     },
-    gniew: {
-      id: "gniew",
+    rownowaga_gniew: {
+      id: "rownowaga_gniew",
       name: "Gniew",
       description:
         "Pocisk, który zadaje obrażenia celowi i daje najbliższemu sojusznikowi [w zasięgu do 3 j.] osłonę o wartości otrzymanych przez wroga obrażeń [przed redukcją przez pancerz]. Utrzymuje się ona przez 2 tury (licząc od kolejnej tury osłoniętego, do końca ostatniej tury). Cel, który posiada osłonę otrzymaną w wyniku sukcesu „Gniewu”, nie może być objęty kolejną osłoną.",

@@ -61,8 +61,8 @@ export const SCHOOL_OREZ: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    lamacz_mieczy: {
-      id: "lamacz_mieczy",
+    orez_lamacz_mieczy: {
+      id: "orez_lamacz_mieczy",
       name: "Łamacz Mieczy",
       description:
         "Zwiększa szansę na sukces akcji „Rozbrojenie” o 10. Od teraz zajmuje 0,5 tury zamiast całej tury.",
@@ -79,8 +79,8 @@ export const SCHOOL_OREZ: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    kontratak: {
-      id: "kontratak",
+    orez_kontratak: {
+      id: "orez_kontratak",
       name: "Kontratak",
       description:
         "Po sukcesie umiejętności „Parada” możesz natychmiast wyprowadzić darmowy atak podstawowy w istotę, której akcję parujesz (za koszt 1 Kondycji). Szansa na trafienie tego ataku jest zmniejszona o 15. Atak nie może być zniweczony przy użyciu bloku ani innych reakcji, oraz nie może zadać on obrażeń krytycznych.",

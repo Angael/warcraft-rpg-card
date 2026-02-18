@@ -32,8 +32,8 @@ export const SCHOOL_KSIEGA_ZMIERZCHU: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    zaklinanie: {
-      id: "zaklinanie",
+    ksiega_zmierzchu_zaklinanie: {
+      id: "ksiega_zmierzchu_zaklinanie",
       name: "Zaklinanie",
       description:
         "Otrzymujesz dostęp do Księgi Zaklinania. Otrzymujesz zdolność pasywną „Odczarowanie” z tejże księgi.",
@@ -41,8 +41,8 @@ export const SCHOOL_KSIEGA_ZMIERZCHU: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    zasoby_rytualne: {
-      id: "zasoby_rytualne",
+    ksiega_zmierzchu_zasoby_rytualne: {
+      id: "ksiega_zmierzchu_zasoby_rytualne",
       name: "Zasoby Rytualne",
       description:
         "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut [spędzonych na medytacji]. Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień. Pula Rytualna: specjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
@@ -68,8 +68,8 @@ export const SCHOOL_KSIEGA_ZMIERZCHU: AbilitySchoolDefinition = {
       puCost: 2,
       krag: 2,
     },
-    przywolanie_zywiolaka: {
-      id: "przywolanie_zywiolaka",
+    ksiega_zmierzchu_przywolanie_zywiolaka: {
+      id: "ksiega_zmierzchu_przywolanie_zywiolaka",
       name: "Przywołanie Żywiołaka",
       description:
         "Przywołujesz Duchy Żywiołów. Wybierasz, którego z nich chcesz wezwać. Utrzymuje się przez 10 tur. (licząc od kolejnej tury Szamana, do końca ostatniej tury). Żywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi. Żywiołak wspiera Cię według twoich poleceń. Możesz odwołać przywołanego Żywiołaka [0,5 tury]. Dostępne Duchy Żywiołów to: 1. Żywiołak Powietrza 2. Żywiołak Wody 3. Żywiołak Ognia 4. Żywiołak Ziemi",

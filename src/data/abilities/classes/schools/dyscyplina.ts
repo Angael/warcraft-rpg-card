@@ -33,8 +33,8 @@ export const SCHOOL_DYSCYPLINA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    samodyscyplina: {
-      id: "samodyscyplina",
+    dyscyplina_samodyscyplina: {
+      id: "dyscyplina_samodyscyplina",
       name: "Samodyscyplina",
       description:
         "Zwiększa odwagę o 10. Zdanie testu na odwagę przywraca 1d4 punkty Energii.",
@@ -42,8 +42,8 @@ export const SCHOOL_DYSCYPLINA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    podstawy_korzystania_z_rozdzek_i_kosturow: {
-      id: "podstawy_korzystania_z_rozdzek_i_kosturow",
+    dyscyplina_podstawy_korzystania_z_rozdzek_i_kosturow: {
+      id: "dyscyplina_podstawy_korzystania_z_rozdzek_i_kosturow",
       name: "Podstawy korzystania z różdżek i kosturów",
       description:
         "Umożliwia postaci prawidłowe korzystanie z różdżek. Używanie Kostura zwiększa szansę na sukces „Uniku” i „Parady” o 5.",

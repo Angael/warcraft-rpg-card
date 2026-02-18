@@ -5,8 +5,8 @@ export const SCHOOL_FURIA: AbilitySchoolDefinition = {
   id: ABILITY_SCHOOL_ID.furia,
   name: "Furia",
   abilities: {
-    gniew: {
-      id: "gniew",
+    furia_gniew: {
+      id: "furia_gniew",
       name: "Gniew",
       description:
         "Energia wojownika zamienia się w Gniew. Poza walką Gniew zawsze wynosi 0. Maksymalna ilość Energii to maksymalna ilość Gniewu. Wojownik generuje 1 punkt Gniewu za każdym razem, gdy zadaje obrażenia w walce wręcz przy użyciu ataków podstawowych, a także na początku każdej tury walki.",
@@ -15,8 +15,8 @@ export const SCHOOL_FURIA: AbilitySchoolDefinition = {
       krag: 1,
       isStarter: true,
     },
-    walka_oburacz: {
-      id: "walka_oburacz",
+    furia_walka_oburacz: {
+      id: "furia_walka_oburacz",
       name: "Walka oburącz",
       description:
         "Postać może korzystać podczas walki z broni trzymanych w obu rękach. Po zaatakowaniu celu w walce wręcz korzystając z broni jednoręcznej, może wykonać dodatkowy atak bronią trzymaną w drugiej ręce. Dodatkowy atak może wystąpić raz na turę.",

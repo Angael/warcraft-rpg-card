@@ -23,8 +23,8 @@ export const SCHOOL_KSIEGA_OGNIA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    ognisty_cios: {
-      id: "ognisty_cios",
+    ksiega_ognia_ognisty_cios: {
+      id: "ksiega_ognia_ognisty_cios",
       name: "Ognisty Cios",
       description:
         "Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego i sprawi, że odrzuci on trafiony cel o 1d3 jednostki. Jeśli wzmocnioną bronią jest „Lodowa Lanca”, trafiony cios spowoduje dodatkowo spowolnienie celu [2,2].",
@@ -50,16 +50,16 @@ export const SCHOOL_KSIEGA_OGNIA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    spopielenie: {
-      id: "spopielenie",
+    ksiega_ognia_spopielenie: {
+      id: "ksiega_ognia_spopielenie",
       name: "Spopielenie",
       description: "Cel wybucha od środka. Otrzymuje obrażenia przebijające.",
       isPassive: false,
       puCost: 2,
       krag: 2,
     },
-    ognista_tarcza: {
-      id: "ognista_tarcza",
+    ksiega_ognia_ognista_tarcza: {
+      id: "ksiega_ognia_ognista_tarcza",
       name: "Ognista Tarcza",
       description:
         "Pierwsze obrażenia od wroga, jaki otrzymasz w danej turze, spowodują wystrzelenie w atakującego Ognistego Pocisku (o ile jest w zasięgu).",
@@ -76,8 +76,8 @@ export const SCHOOL_KSIEGA_OGNIA: AbilitySchoolDefinition = {
       puCost: 2,
       krag: 2,
     },
-    runa_ognia: {
-      id: "runa_ognia",
+    ksiega_ognia_runa_ognia: {
+      id: "ksiega_ognia_runa_ognia",
       name: "Runa Ognia",
       description:
         "Tworzysz na ziemi (1 pole) ognistą pułapkę. Kiedy jakikolwiek cel (poza samym Magiem) wejdzie w to pole, Runa wybuchnie i zada dotkliwe obrażenia celowi i wszystkim jego sąsiadom. Runa utrzymuje się przez 10 tur. (licząc od kolejnej tury maga, do końca ostatniej tury).",

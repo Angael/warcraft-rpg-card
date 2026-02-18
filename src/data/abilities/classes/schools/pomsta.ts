@@ -166,8 +166,8 @@ export const SCHOOL_POMSTA: AbilitySchoolDefinition = {
       puCost: 3,
       krag: 3,
     },
-    kontratak: {
-      id: "kontratak",
+    pomsta_kontratak: {
+      id: "pomsta_kontratak",
       name: "Kontratak",
       description:
         "Po sukcesie umiejętności „Parada” możesz natychmiast wyprowadzić darmowy atak podstawowy w istotę, której akcję parujesz (za koszt 1 Kondycji). Szansa na trafienie tego ataku jest zmniejszona o 15. Atak nie może być zniweczony przy użyciu bloku ani innych reakcji, oraz nie może zadać on obrażeń krytycznych.",

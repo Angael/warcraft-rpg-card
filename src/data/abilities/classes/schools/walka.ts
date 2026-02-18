@@ -50,8 +50,8 @@ export const SCHOOL_WALKA: AbilitySchoolDefinition = {
       puCost: 2,
       krag: 2,
     },
-    lamacz_mieczy: {
-      id: "lamacz_mieczy",
+    walka_lamacz_mieczy: {
+      id: "walka_lamacz_mieczy",
       name: "Łamacz Mieczy",
       description:
         "Zwiększa szansę na sukces akcji „Rozbrojenie” o 10. Od teraz zajmuje 0,5 tury zamiast całej tury.",
@@ -77,8 +77,8 @@ export const SCHOOL_WALKA: AbilitySchoolDefinition = {
       puCost: 2,
       krag: 2,
     },
-    kontratak: {
-      id: "kontratak",
+    walka_kontratak: {
+      id: "walka_kontratak",
       name: "Kontratak",
       description:
         "Po sukcesie umiejętności „Parada” możesz natychmiast wyprowadzić darmowy atak podstawowy w istotę, której akcję parujesz (za koszt 1 Kondycji). Szansa na trafienie tego ataku jest zmniejszona o 15. Atak nie może być zniweczony przy użyciu bloku ani innych reakcji, oraz nie może zadać on obrażeń krytycznych.",

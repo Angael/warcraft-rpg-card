@@ -5,8 +5,8 @@ export const SCHOOL_OGIEN: AbilitySchoolDefinition = {
   id: ABILITY_SCHOOL_ID.ogien,
   name: "Ogień",
   abilities: {
-    kontrola_plomieni: {
-      id: "kontrola_plomieni",
+    ogien_kontrola_plomieni: {
+      id: "ogien_kontrola_plomieni",
       name: "Kontrola Płomieni",
       description:
         "[Brak kosztu PU; Wymagania: INT >= 35] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczający Cię niemagiczny ogień. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.  Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.  Możesz sprawić, by ogień rozjaśniał silniej, w niewielkim rozbłysku.  Możesz zapalić pochodnię, koksownik lub inny przedmiot z gotowym łatwopalnym paliwem.",
@@ -23,8 +23,8 @@ export const SCHOOL_OGIEN: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    ognisty_cios: {
-      id: "ognisty_cios",
+    ogien_ognisty_cios: {
+      id: "ogien_ognisty_cios",
       name: "Ognisty Cios",
       description:
         "Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego i sprawi, że jego trafiony cel musi wykonać rzut na Wytrzymałość – jeśli nie zda, zostanie odrzucony o 1d4 jednostki [odrzucenie działa na istoty rozmiaru: duży lub mniejsze].",
@@ -68,8 +68,8 @@ export const SCHOOL_OGIEN: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    spopielenie: {
-      id: "spopielenie",
+    ogien_spopielenie: {
+      id: "ogien_spopielenie",
       name: "Spopielenie",
       description:
         "Cel wybucha od środa. Otrzymuje obrażenia przebijające. Jeśli na kostce obrażeń [d8] wyrzucone zostanie 8, dorzuć kolejną kostkę d8. Dodatkowe obrażenia mogą wystąpić maksymalnie 2 razy na użycie zdolności. Przebywanie w strefie wulkanicznej lub rozległym pożarze, zmniejsza koszt zdolności o 2 Energii.",
@@ -86,8 +86,8 @@ export const SCHOOL_OGIEN: AbilitySchoolDefinition = {
       puCost: 2,
       krag: 2,
     },
-    runa_ognia: {
-      id: "runa_ognia",
+    ogien_runa_ognia: {
+      id: "ogien_runa_ognia",
       name: "Runa Ognia",
       description:
         "Tworzysz na ziemi (1 pole) ognistą pułapkę. Kiedy jakikolwiek cel (poza samym Szamanem) wejdzie w to pole, Runa wybuchnie i zada dotkliwe obrażenia celowi i wszystkim jego sąsiadom. Runa utrzymuje się przez 10 tur (licząc od kolejnej tury Szamana, do końca ostatniej tury).",
@@ -151,7 +151,7 @@ export const SCHOOL_OGIEN: AbilitySchoolDefinition = {
     },
     nie_stoj_w_ogniu: {
       id: "nie_stoj_w_ogniu",
-      name: "„Nie stój w ogniu!”",
+      name: "Nie stój w ogniu!",
       description:
         "[Wymagania: zdolność „Ogniokół”] Jeśli zadałeś obrażenia zdolnością „Ogniokół” 3 celom, podnosi to kolejne obrażenia obecnie używanego „Ogniokołu” (wszelkie obrażenia zadawane przez zdolność aż do końca jej podtrzymywania) o 1. Może kumulować się do 3 razy.",
       isPassive: true,

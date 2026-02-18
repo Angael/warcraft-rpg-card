@@ -15,8 +15,8 @@ export const SCHOOL_CIEN: AbilitySchoolDefinition = {
       krag: 1,
       isStarter: "choice",
     },
-    wejrzenie_w_cienie: {
-      id: "wejrzenie_w_cienie",
+    cien_wejrzenie_w_cienie: {
+      id: "cien_wejrzenie_w_cienie",
       name: "Wejrzenie w cienie",
       description:
         "[Brak kosztu PU; Wymagania: 5 PU wydane na zdolności z księgi Cienia] Kapłan pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",

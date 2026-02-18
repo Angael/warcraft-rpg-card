@@ -5,8 +5,8 @@ export const SCHOOL_PROTEKCJA: AbilitySchoolDefinition = {
   id: ABILITY_SCHOOL_ID.protekcja,
   name: "Protekcja",
   abilities: {
-    podstawy_obrony: {
-      id: "podstawy_obrony",
+    protekcja_podstawy_obrony: {
+      id: "protekcja_podstawy_obrony",
       name: "Podstawy obrony",
       description: "Umożliwia postaci prawidłowe korzystanie z tarczy.",
       isPassive: true,

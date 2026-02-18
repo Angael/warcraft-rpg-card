@@ -210,8 +210,8 @@ export const SCHOOL_SWIATLO: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    swietlik: {
-      id: "swietlik",
+    swiatlo_swietlik: {
+      id: "swiatlo_swietlik",
       name: "Świetlik",
       description:
         "Tworzysz kulę Światła, która oświetla obszar w zasięgu 3 j. a w zasięgu 6 j. stwarzając półmrok (w zupełnej ciemności). Świetlik zajmuje 1 j. nie blokując ruchu i może być przemieszczany (raz na turę, darmowa akcja).",

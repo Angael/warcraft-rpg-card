@@ -31,8 +31,8 @@ export const SCHOOL_ZABOJSTWO: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    walka_oburacz: {
-      id: "walka_oburacz",
+    zabojstwo_walka_oburacz: {
+      id: "zabojstwo_walka_oburacz",
       name: "Walka oburącz",
       description:
         "Postać może korzystać podczas walki z broni trzymanych w obu rękach. Po zaatakowaniu celu w walce wręcz korzystając z broni jednoręcznej, może wykonać dodatkowy atak bronią trzymaną w drugiej ręce. Dodatkowy atak może wystąpić raz na turę.",

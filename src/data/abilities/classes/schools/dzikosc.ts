@@ -104,8 +104,8 @@ export const SCHOOL_DZIKOSC: AbilitySchoolDefinition = {
       puCost: 2,
       krag: 2,
     },
-    zamaszysty_cios: {
-      id: "zamaszysty_cios",
+    dzikosc_zamaszysty_cios: {
+      id: "dzikosc_zamaszysty_cios",
       name: "Zamaszysty cios",
       description:
         "Twój kolejny atak podstawowy zada obrażenia dodatkowym celom będącym w zwarciu (jednemu za każde dwa stopnie sukcesu). Użycie wymaga przebywania w Formie Kota lub Formie Niedźwiedzia.",

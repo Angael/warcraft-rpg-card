@@ -50,8 +50,8 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    ognista_tarcza: {
-      id: "ognista_tarcza",
+    ksiega_tarczownika_ognista_tarcza: {
+      id: "ksiega_tarczownika_ognista_tarcza",
       name: "Ognista tarcza",
       description:
         "Paladyn napełnia swoją tarczę energią sprawiając, że staje ona w płomieniach. Na koniec każdej tury postać może zadać 1 prawdziwych obrażeń celowi znajdującemu się w zwarciu.",

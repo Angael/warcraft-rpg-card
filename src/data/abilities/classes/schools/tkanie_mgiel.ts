@@ -98,7 +98,7 @@ export const SCHOOL_TKANIE_MGIEL: AbilitySchoolDefinition = {
     },
     lekarz_z_powolania: {
       id: "lekarz_z_powolania",
-      name: "„Lekarz z powołania”",
+      name: "Lekarz z powołania",
       description:
         "Możesz wykonać akcje typu zdolność 2 razy na turę w przypadku korzystania ze zdolności leczących.",
       isPassive: true,

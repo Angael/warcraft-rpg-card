@@ -41,8 +41,8 @@ export const SCHOOL_KSIEGA_POJEDYNKOW: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    walka_oburacz: {
-      id: "walka_oburacz",
+    ksiega_pojedynkow_walka_oburacz: {
+      id: "ksiega_pojedynkow_walka_oburacz",
       name: "Walka oburącz",
       description:
         "Postać może korzystać podczas walki z broni trzymanych w obu rękach. Po zaatakowaniu celu w walce wręcz korzystając z broni jednoręcznej, może wykonać atak podstawowy bronią trzymaną w drugiej ręce. Dodatkowy atak może wystąpić raz na turę.",
@@ -50,8 +50,8 @@ export const SCHOOL_KSIEGA_POJEDYNKOW: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    samodyscyplina: {
-      id: "samodyscyplina",
+    ksiega_pojedynkow_samodyscyplina: {
+      id: "ksiega_pojedynkow_samodyscyplina",
       name: "Samodyscyplina",
       description:
         "Zwadźca koncentruje się na swojej sile przeżycia, aby odzyskać część sił witalnych.",
@@ -129,8 +129,8 @@ export const SCHOOL_KSIEGA_POJEDYNKOW: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 3,
     },
-    zamaszysty_cios: {
-      id: "zamaszysty_cios",
+    ksiega_pojedynkow_zamaszysty_cios: {
+      id: "ksiega_pojedynkow_zamaszysty_cios",
       name: "Zamaszysty Cios",
       description:
         "Zwadźca wyprowadza serię ciosów w przeciwnika i 2 wybranych wrogów, którzy sąsiadują zarówno z celem, jak i samym Łotrem. Wykonuje osoby rzut na trafienie dla każdego z celów. Cel, który otrzyma obrażenia od tej zdolności, będzie doświadczał kary o wartości -15 do szansy na sukces ataków podstawowych i zdolności typu „uderzenie” wyprowadzanych w Zwadźcę.",

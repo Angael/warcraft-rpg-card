@@ -5,8 +5,8 @@ export const SCHOOL_WODA: AbilitySchoolDefinition = {
   id: ABILITY_SCHOOL_ID.woda,
   name: "Woda",
   abilities: {
-    kontrola_wody: {
-      id: "kontrola_wody",
+    woda_kontrola_wody: {
+      id: "woda_kontrola_wody",
       name: "Kontrola Wody",
       description:
         "[Brak kosztu PU; Wymagania: SPT >= 35] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.  Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra kwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Szaman tego zażyczy.  Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].",

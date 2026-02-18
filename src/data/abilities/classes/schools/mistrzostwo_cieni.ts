@@ -86,8 +86,8 @@ export const SCHOOL_MISTRZOSTWO_CIENI: AbilitySchoolDefinition = {
       puCost: 3,
       krag: 3,
     },
-    oczy_ciemnosci: {
-      id: "oczy_ciemnosci",
+    mistrzostwo_cieni_oczy_ciemnosci: {
+      id: "mistrzostwo_cieni_oczy_ciemnosci",
       name: "Oczy Ciemności",
       description:
         "[Brak kosztu PU] Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",

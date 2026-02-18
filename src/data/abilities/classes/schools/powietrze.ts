@@ -5,8 +5,8 @@ export const SCHOOL_POWIETRZE: AbilitySchoolDefinition = {
   id: ABILITY_SCHOOL_ID.powietrze,
   name: "Powietrze",
   abilities: {
-    kontrola_wiatru: {
-      id: "kontrola_wiatru",
+    powietrze_kontrola_wiatru: {
+      id: "powietrze_kontrola_wiatru",
       name: "Kontrola Wiatru",
       description:
         "[Brak kosztu PU; Wymagania: umiejętność zaawansowana Sztuka Magiczna (2)] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:  Możesz stworzyć podmuch wiatru zdolny do poniesienia ze sobą obiektu o masie do 1 kilograma, lub przewrócenia obiektu o masie o 10 kilogramów. Podmuch może zatrzasnąć lub otworzyć drzwi, zgasić pochodnie lub zerwać część liści z drzewa.  Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę [metr]. Jest to efekt typu pocisk, a więc można go unikać.  Możesz osłabiać istniejący wiatr niemagiczny lub zmienić delikatnie jego trasę. Czas rzucania: 1 tura",

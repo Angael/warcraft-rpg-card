@@ -14,8 +14,8 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    wejrzenie_w_cienie: {
-      id: "wejrzenie_w_cienie",
+    zakazana_ksiega_nekromancji_wejrzenie_w_cienie: {
+      id: "zakazana_ksiega_nekromancji_wejrzenie_w_cienie",
       name: "Wejrzenie w cienie",
       description:
         "[Brak kosztu PU; Wymagania: >45 SPT] Zdolność pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
@@ -23,8 +23,8 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    ozywienie_zwlok: {
-      id: "ozywienie_zwlok",
+    zakazana_ksiega_nekromancji_ozywienie_zwlok: {
+      id: "zakazana_ksiega_nekromancji_ozywienie_zwlok",
       name: "Ożywienie zwłok",
       description:
         "Przelewasz w pobliskie zwłoki czarną magię, powołując je do służby jako Ożywione Zwłoki. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].",
@@ -49,8 +49,8 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    mroczna_sztuka_kontroli_zmarlych: {
-      id: "mroczna_sztuka_kontroli_zmarlych",
+    zakazana_ksiega_nekromancji_mroczna_sztuka_kontroli_zmarlych: {
+      id: "zakazana_ksiega_nekromancji_mroczna_sztuka_kontroli_zmarlych",
       name: "Mroczna Sztuka Kontroli Zmarłych",
       description:
         "[Brak kosztu PU; Wymagania: poziom 5, „Ożywienie zwłok (aktywna)”] Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Nekromanta jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Nekromanty jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
@@ -58,8 +58,8 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    studnia_dusz: {
-      id: "studnia_dusz",
+    zakazana_ksiega_nekromancji_studnia_dusz: {
+      id: "zakazana_ksiega_nekromancji_studnia_dusz",
       name: "Studnia Dusz",
       description:
         "Nekromanta uczy się kontrolować Energię dusz zmarłych. Może przywołać je i próbować zmusić do udzielenia informacji (rzut na UM +/- modyfikator w zależności od mocy ducha). W przypadku pojedynczej duszy można próbować nie częściej niż raz na dzień.",

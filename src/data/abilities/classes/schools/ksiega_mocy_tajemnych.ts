@@ -41,8 +41,8 @@ export const SCHOOL_KSIEGA_MOCY_TAJEMNYCH: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    podstawy_korzystania_z_rozdzek_i_kosturow: {
-      id: "podstawy_korzystania_z_rozdzek_i_kosturow",
+    ksiega_mocy_tajemnych_podstawy_korzystania_z_rozdzek_i_kosturow: {
+      id: "ksiega_mocy_tajemnych_podstawy_korzystania_z_rozdzek_i_kosturow",
       name: "Podstawy korzystania z różdżek i kosturów",
       description:
         "Umożliwia postaci prawidłowe korzystanie z różdżek. Używanie Kostura zwiększa szansę na sukces „Uniku” i „Parady” o 5.",

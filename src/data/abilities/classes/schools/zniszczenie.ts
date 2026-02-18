@@ -60,8 +60,8 @@ export const SCHOOL_ZNISZCZENIE: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    zaklinanie: {
-      id: "zaklinanie",
+    zniszczenie_zaklinanie: {
+      id: "zniszczenie_zaklinanie",
       name: "Zaklinanie",
       description:
         "Otrzymujesz dostęp do Księgi Zaklinania. Otrzymujesz zdolność pasywną „Odczarowanie” z tejże księgi.",

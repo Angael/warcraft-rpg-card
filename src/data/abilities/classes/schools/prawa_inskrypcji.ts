@@ -5,8 +5,8 @@ export const SCHOOL_PRAWA_INSKRYPCJI: AbilitySchoolDefinition = {
   id: ABILITY_SCHOOL_ID.prawa_inskrypcji,
   name: "Prawa Inskrypcji",
   abilities: {
-    odczarowanie: {
-      id: "odczarowanie",
+    prawa_inskrypcji_odczarowanie: {
+      id: "prawa_inskrypcji_odczarowanie",
       name: "Odczarowanie",
       description:
         "Umożliwia niszczenie przedmiotów przenikniętych Energią magiczną. W wyniku odczarowania powstaje: z Przedmiotu magicznego – 1d3 Magicznego Pyłu; z Artefaktu – 1d3 Magicznych Kryształów; z Relikwii – 1 Serce Magii, 1d3 Magicznych Kryształów. Odczarowanie 1 przedmiotu zajmuje pół godziny.",

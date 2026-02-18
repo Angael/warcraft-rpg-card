@@ -41,8 +41,8 @@ export const SCHOOL_ZIEMIA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    podstawy_obrony: {
-      id: "podstawy_obrony",
+    ziemia_podstawy_obrony: {
+      id: "ziemia_podstawy_obrony",
       name: "Podstawy obrony",
       description: "Umożliwia postaci prawidłowe korzystanie z tarczy.",
       isPassive: true,

@@ -14,8 +14,8 @@ export const SCHOOL_OCHRONA: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    podstawy_obrony: {
-      id: "podstawy_obrony",
+    ochrona_podstawy_obrony: {
+      id: "ochrona_podstawy_obrony",
       name: "Podstawy obrony",
       description: "Umożliwia postaci prawidłowe korzystanie z tarczy.",
       isPassive: true,
@@ -42,7 +42,7 @@ export const SCHOOL_OCHRONA: AbilitySchoolDefinition = {
     },
     swiatlo_mnie_broni: {
       id: "swiatlo_mnie_broni",
-      name: "„Światło Mnie Broni!”",
+      name: "Światło Mnie Broni!",
       description: "Zapewnia +1 odporności na magię.",
       isPassive: true,
       puCost: 1,

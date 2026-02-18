@@ -23,8 +23,8 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU: AbilitySchoolDefinition = {
       puCost: 1,
       krag: 1,
     },
-    walka_oburacz: {
-      id: "walka_oburacz",
+    ksiega_magii_chaosu_walka_oburacz: {
+      id: "ksiega_magii_chaosu_walka_oburacz",
       name: "Walka oburącz",
       description:
         "Postać może korzystać podczas walki z broni trzymanych w obu rękach. Po zaatakowaniu celu w walce wręcz korzystając z broni jednoręcznej, może wykonać dodatkowy atak bronią trzymaną w drugiej ręce (jako akcja darmowa, do końca tury). Dodatkowy atak może wystąpić maksymalnie raz na turę.",
