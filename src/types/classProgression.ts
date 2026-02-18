@@ -42,6 +42,7 @@ export interface PathDecisionOption {
 
 export interface PendingPathDecision {
   decisionId: string;
+  pathId: string;
   className: string;
   pathName: string;
   level: number;
@@ -52,6 +53,7 @@ export interface PendingPathDecision {
 
 export interface PathDecisionRecord {
   decisionId: string;
+  pathId: string;
   className: string;
   pathName: string;
   level: number;

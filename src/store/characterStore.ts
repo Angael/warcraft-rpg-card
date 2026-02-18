@@ -1,3 +1,4 @@
+import { getClassPathId } from "@/data/paths/classPathData";
 import { APP_VERSION, SAVE_VERSION } from "@/lib/appMetadata";
 import {
   calculateCharge,
@@ -153,6 +154,10 @@ const normalizePathDecisionRecord = (
 
   return {
     ...record,
+    pathId:
+      record.pathId ??
+      getClassPathId(record.className ?? "", record.pathName ?? "") ??
+      "",
     selectedOptions,
     selectedOptionIds:
       record.selectedOptionIds ?? selectedOptions.map((o) => o.optionId),
@@ -181,7 +186,13 @@ const applyDerivedFields = (character: Character): Character => {
       )
     : [];
   const pendingPathDecisions = Array.isArray(character.pendingPathDecisions)
-    ? character.pendingPathDecisions
+    ? character.pendingPathDecisions.map((decision) => ({
+        ...decision,
+        pathId:
+          decision.pathId ??
+          getClassPathId(decision.className ?? "", decision.pathName ?? "") ??
+          "",
+      }))
     : [];
   const normalizedAbilities = {
     ...character.abilities,

@@ -19,8 +19,10 @@ import {
   ScrollArea,
   SegmentedControl,
   Select,
+  Spoiler,
   Stack,
   Switch,
+  Tabs,
   Text,
   TextInput,
   Textarea,
@@ -30,7 +32,6 @@ import { Edit3, Trash2 } from "lucide-react";
 import { memo, useCallback, useMemo, useState } from "react";
 
 type AbilityFilter = "all" | "active" | "passive";
-type AbilitySort = "type" | "alphabetical" | "pu";
 type CreateFlowStep = "book" | "form";
 
 interface AbilityBookCandidate {
@@ -47,11 +48,6 @@ interface AbilityBookCandidate {
 interface AbilityCircleGroup {
   circle: string;
   candidates: AbilityBookCandidate[];
-}
-
-interface AbilitySchoolGroup {
-  school: string;
-  circles: AbilityCircleGroup[];
 }
 
 const createEmptyAbility = (): Ability => ({
@@ -173,38 +169,29 @@ const AbilityCircleBlock = memo(function AbilityCircleBlock({
   );
 });
 
-const AbilitySchoolBlock = memo(function AbilitySchoolBlock({
-  schoolGroup,
-  addedAbilityNameSet,
-  hoveredBookKey,
-  setHoveredBookKey,
-  onSelectCandidate,
-}: {
-  schoolGroup: AbilitySchoolGroup;
-  addedAbilityNameSet: Set<string>;
-  hoveredBookKey: string | null;
-  setHoveredBookKey: (key: string | null) => void;
-  onSelectCandidate: (candidate: AbilityBookCandidate) => void;
-}) {
-  return (
-    <Paper withBorder p="sm">
-      <Stack gap="sm">
-        <Text fw={700}>{schoolGroup.school}</Text>
-        {schoolGroup.circles.map((circleGroup) => (
-          <AbilityCircleBlock
-            key={`${schoolGroup.school}-${circleGroup.circle}`}
-            school={schoolGroup.school}
-            circleGroup={circleGroup}
-            addedAbilityNameSet={addedAbilityNameSet}
-            hoveredBookKey={hoveredBookKey}
-            setHoveredBookKey={setHoveredBookKey}
-            onSelectCandidate={onSelectCandidate}
-          />
-        ))}
-      </Stack>
-    </Paper>
-  );
-});
+const groupCandidatesByCircle = (
+  candidates: AbilityBookCandidate[],
+): AbilityCircleGroup[] => {
+  const circleMap = new Map<string, AbilityBookCandidate[]>();
+  for (const candidate of candidates) {
+    const circleKey = candidate.krag ? `Krąg ${candidate.krag}` : "Bez kręgu";
+    if (!circleMap.has(circleKey)) {
+      circleMap.set(circleKey, []);
+    }
+    circleMap.get(circleKey)?.push(candidate);
+  }
+
+  return Array.from(circleMap.entries())
+    .map(([circle, entries]) => ({
+      circle,
+      candidates: entries,
+    }))
+    .sort((a, b) => {
+      if (a.circle === "Bez kręgu") return 1;
+      if (b.circle === "Bez kręgu") return -1;
+      return a.circle.localeCompare(b.circle, "pl");
+    });
+};
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
   const isMobile = useMediaQuery("(max-width: 48em)");
@@ -222,16 +209,16 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   );
 
   const [filter, setFilter] = useState<AbilityFilter>("all");
-  const [sortBy, setSortBy] = useState<AbilitySort>("type");
   const [query, setQuery] = useState("");
+  const [pathFilter, setPathFilter] = useState<string>("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [bookQuery, setBookQuery] = useState("");
+  const [bookTab, setBookTab] = useState<string>("race");
   const [hideAddedBookAbilities, setHideAddedBookAbilities] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [createFlowStep, setCreateFlowStep] = useState<CreateFlowStep>("book");
   const [hoveredBookKey, setHoveredBookKey] = useState<string | null>(null);
   const [draft, setDraft] = useState<Ability>(createEmptyAbility());
-  const effectiveSortBy: AbilitySort = isMobile ? "type" : sortBy;
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -240,6 +227,10 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       .filter(({ ability }) => {
         if (filter === "passive" && !ability.isPassive) return false;
         if (filter === "active" && ability.isPassive) return false;
+        if (pathFilter === "none" && ability.pathBadge.trim()) return false;
+        if (pathFilter !== "all" && pathFilter !== "none") {
+          if (ability.pathBadge.trim() !== pathFilter) return false;
+        }
         if (!needle) return true;
         return (
           ability.name.toLowerCase().includes(needle) ||
@@ -247,20 +238,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         );
       })
       .sort((a, b) => {
-        if (effectiveSortBy === "alphabetical") {
-          return a.ability.name.localeCompare(b.ability.name, "pl", {
-            sensitivity: "base",
-          });
-        }
-        if (effectiveSortBy === "pu") {
-          if (a.ability.puCost !== b.ability.puCost) {
-            return a.ability.puCost - b.ability.puCost;
-          }
-          return a.ability.name.localeCompare(b.ability.name, "pl", {
-            sensitivity: "base",
-          });
-        }
-
         if (a.ability.isPassive !== b.ability.isPassive) {
           return a.ability.isPassive ? -1 : 1;
         }
@@ -271,19 +248,38 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           sensitivity: "base",
         });
       });
-  }, [abilities, effectiveSortBy, filter, query]);
+  }, [abilities, filter, pathFilter, query]);
 
   const totalPuUsed = useMemo(
     () =>
       abilities.reduce((sum, ability) => sum + Math.max(0, ability.puCost), 0),
     [abilities],
   );
+  const pathFilterOptions = useMemo(() => {
+    const pathBadges = Array.from(
+      new Set(
+        abilities
+          .map((ability) => ability.pathBadge.trim())
+          .filter((badge) => badge.length > 0),
+      ),
+    ).sort((a, b) => a.localeCompare(b, "pl"));
+
+    return [
+      { value: "all", label: "Ścieżka: Wszystkie" },
+      { value: "none", label: "Ścieżka: Brak" },
+      ...pathBadges.map((badge) => ({
+        value: badge,
+        label: `Ścieżka: ${badge}`,
+      })),
+    ];
+  }, [abilities]);
 
   const openCreateModal = () => {
     setEditingIndex(null);
     setCreateFlowStep("book");
     setDraft(createEmptyAbility());
     setBookQuery("");
+    setBookTab("race");
     setHideAddedBookAbilities(false);
     setModalOpen(true);
   };
@@ -374,37 +370,46 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     addedAbilityNameSet,
   ]);
 
-  const groupedBookCandidates = useMemo(() => {
-    const schoolMap = new Map<string, Map<string, AbilityBookCandidate[]>>();
-    for (const candidate of filteredBookCandidates) {
-      const schoolKey = candidate.school || "Rasowe / bez szkoły";
-      const circleKey = candidate.krag ? `Krąg ${candidate.krag}` : "Bez kręgu";
-
-      if (!schoolMap.has(schoolKey)) {
-        schoolMap.set(schoolKey, new Map<string, AbilityBookCandidate[]>());
-      }
-      const circleMap = schoolMap.get(schoolKey);
-      if (!circleMap) continue;
-      if (!circleMap.has(circleKey)) {
-        circleMap.set(circleKey, []);
-      }
-      circleMap.get(circleKey)?.push(candidate);
+  const filteredRaceBookCandidates = useMemo(
+    () =>
+      filteredBookCandidates.filter(
+        (candidate) => candidate.sourceType === "race",
+      ),
+    [filteredBookCandidates],
+  );
+  const filteredClassBookCandidates = useMemo(
+    () =>
+      filteredBookCandidates.filter(
+        (candidate) => candidate.sourceType === "class",
+      ),
+    [filteredBookCandidates],
+  );
+  const schoolTabNames = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          filteredClassBookCandidates
+            .map((candidate) => candidate.school)
+            .filter((school): school is string => Boolean(school?.trim())),
+        ),
+      ).sort((a, b) => a.localeCompare(b, "pl")),
+    [filteredClassBookCandidates],
+  );
+  const raceBookCircles = useMemo(
+    () => groupCandidatesByCircle(filteredRaceBookCandidates),
+    [filteredRaceBookCandidates],
+  );
+  const classBookCirclesBySchool = useMemo(() => {
+    const result: Record<string, AbilityCircleGroup[]> = {};
+    for (const schoolName of schoolTabNames) {
+      result[schoolName] = groupCandidatesByCircle(
+        filteredClassBookCandidates.filter(
+          (candidate) => candidate.school === schoolName,
+        ),
+      );
     }
-
-    return Array.from(schoolMap.entries()).map(([school, circleMap]) => ({
-      school,
-      circles: Array.from(circleMap.entries())
-        .map(([circle, candidates]) => ({
-          circle,
-          candidates,
-        }))
-        .sort((a, b) => {
-          if (a.circle === "Bez kręgu") return 1;
-          if (b.circle === "Bez kręgu") return -1;
-          return a.circle.localeCompare(b.circle, "pl");
-        }),
-    }));
-  }, [filteredBookCandidates]) as AbilitySchoolGroup[];
+    return result;
+  }, [filteredClassBookCandidates, schoolTabNames]);
 
   const applyAbilityFromBook = useCallback((entry: AbilityBookCandidate) => {
     setDraft({
@@ -489,20 +494,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                 ) : null
               }
             />
-            {!isMobile ? (
-              <Select
-                w={220}
-                value={sortBy}
-                onChange={(value) =>
-                  setSortBy((value as AbilitySort) || "type")
-                }
-                data={[
-                  { value: "type", label: "Sortuj: Typ" },
-                  { value: "alphabetical", label: "Sortuj: Alfabetycznie" },
-                  { value: "pu", label: "Sortuj: PU" },
-                ]}
-              />
-            ) : null}
+            <Select
+              w={220}
+              value={pathFilter}
+              onChange={(value) => setPathFilter(value || "all")}
+              data={pathFilterOptions}
+            />
           </Group>
 
           <Group gap="sm">
@@ -560,13 +557,19 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                   </ActionIcon>
                 </Group>
               </Group>
-              <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-                {ability.description ? (
-                  <ShortcutAwareText text={ability.description} />
-                ) : (
-                  "Brak opisu."
-                )}
-              </Text>
+              <Spoiler
+                maxHeight={120}
+                showLabel="Pokaż więcej"
+                hideLabel="Pokaż mniej"
+              >
+                <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
+                  {ability.description ? (
+                    <ShortcutAwareText text={ability.description} />
+                  ) : (
+                    "Brak opisu."
+                  )}
+                </Text>
+              </Spoiler>
               {ability.hasHelperNote ? (
                 <Textarea
                   mt="sm"
@@ -610,7 +613,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         onClose={() => setModalOpen(false)}
         title={editingIndex === null ? "Nowa zdolność" : "Edytuj zdolność"}
         centered
-        size="xl"
+        size={1100}
       >
         <Stack gap="md">
           {editingIndex === null && createFlowStep === "book" ? (
@@ -644,24 +647,69 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                   </Text>
                 ) : null}
                 <ScrollArea h={520} type="always" offsetScrollbars>
-                  <Stack gap="md">
-                    {groupedBookCandidates.length === 0 ? (
-                      <Text size="sm" c="dimmed">
-                        Nie znaleziono zdolności dla wybranych filtrów.
-                      </Text>
-                    ) : (
-                      groupedBookCandidates.map((schoolGroup) => (
-                        <AbilitySchoolBlock
-                          key={schoolGroup.school}
-                          schoolGroup={schoolGroup}
-                          addedAbilityNameSet={addedAbilityNameSet}
-                          hoveredBookKey={hoveredBookKey}
-                          setHoveredBookKey={handleSetHoveredBookKey}
-                          onSelectCandidate={applyAbilityFromBook}
-                        />
-                      ))
-                    )}
-                  </Stack>
+                  <Tabs
+                    value={bookTab}
+                    onChange={(value) => setBookTab(value || "race")}
+                  >
+                    <Tabs.List>
+                      <Tabs.Tab value="race">Rasowe</Tabs.Tab>
+                      {schoolTabNames.map((schoolName) => (
+                        <Tabs.Tab key={schoolName} value={schoolName}>
+                          {schoolName}
+                        </Tabs.Tab>
+                      ))}
+                    </Tabs.List>
+
+                    <Tabs.Panel value="race" pt="sm">
+                      <Stack gap="md">
+                        {raceBookCircles.length === 0 ? (
+                          <Text size="sm" c="dimmed">
+                            Nie znaleziono zdolności rasowych dla wybranych
+                            filtrów.
+                          </Text>
+                        ) : (
+                          raceBookCircles.map((circleGroup) => (
+                            <AbilityCircleBlock
+                              key={`race-${circleGroup.circle}`}
+                              school="race"
+                              circleGroup={circleGroup}
+                              addedAbilityNameSet={addedAbilityNameSet}
+                              hoveredBookKey={hoveredBookKey}
+                              setHoveredBookKey={handleSetHoveredBookKey}
+                              onSelectCandidate={applyAbilityFromBook}
+                            />
+                          ))
+                        )}
+                      </Stack>
+                    </Tabs.Panel>
+
+                    {schoolTabNames.map((schoolName) => (
+                      <Tabs.Panel key={schoolName} value={schoolName} pt="sm">
+                        <Stack gap="md">
+                          {(classBookCirclesBySchool[schoolName] ?? [])
+                            .length === 0 ? (
+                            <Text size="sm" c="dimmed">
+                              Brak zdolności w tej szkole dla wybranych filtrów.
+                            </Text>
+                          ) : (
+                            (classBookCirclesBySchool[schoolName] ?? []).map(
+                              (circleGroup) => (
+                                <AbilityCircleBlock
+                                  key={`${schoolName}-${circleGroup.circle}`}
+                                  school={schoolName}
+                                  circleGroup={circleGroup}
+                                  addedAbilityNameSet={addedAbilityNameSet}
+                                  hoveredBookKey={hoveredBookKey}
+                                  setHoveredBookKey={handleSetHoveredBookKey}
+                                  onSelectCandidate={applyAbilityFromBook}
+                                />
+                              ),
+                            )
+                          )}
+                        </Stack>
+                      </Tabs.Panel>
+                    ))}
+                  </Tabs>
                 </ScrollArea>
               </Stack>
             </Paper>

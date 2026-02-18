@@ -12,6 +12,7 @@ import {
 } from "@/data/starting/raceStartingData";
 import {
   applyPathDecisionSelection,
+  buildPathDecisionId,
   getClassPathDefinition,
   getMissingPathDecisionsUpToLevel,
   replacePathDecisionRecord,
@@ -44,12 +45,6 @@ import { useMemo, useState } from "react";
 
 const normalize = (value: string): string =>
   value.trim().toLocaleLowerCase("pl-PL");
-
-const buildDecisionId = (
-  className: string,
-  pathName: string,
-  level: number,
-): string => `${normalize(className)}::${normalize(pathName)}::${level}`;
 
 interface ModalState {
   decision: PendingPathDecision;
@@ -392,17 +387,15 @@ export function ClassTab() {
   };
 
   const toPendingDecision = (level: number): PendingPathDecision | null => {
+    if (!pathDefinition) return null;
     const decisionDef = availableDecisionDefs.find(
       (decision) => decision.level === level,
     );
     if (!decisionDef) return null;
 
     return {
-      decisionId: buildDecisionId(
-        characterClass,
-        characterPath,
-        decisionDef.level,
-      ),
+      decisionId: buildPathDecisionId(pathDefinition.id, decisionDef.level),
+      pathId: pathDefinition.id,
       className: characterClass,
       pathName: characterPath,
       level: decisionDef.level,
@@ -479,9 +472,8 @@ export function ClassTab() {
                 </Text>
               ) : (
                 availableDecisionDefs.map((decision) => {
-                  const decisionId = buildDecisionId(
-                    characterClass,
-                    characterPath,
+                  const decisionId = buildPathDecisionId(
+                    pathDefinition.id,
                     decision.level,
                   );
                   const record = historyByDecisionId.get(decisionId) ?? null;

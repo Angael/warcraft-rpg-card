@@ -4,6 +4,8 @@ import type { PendingPathDecision } from "@/types/classProgression";
 import { describe, expect, it } from "vitest";
 import {
   applyPathDecisionSelection,
+  buildPathDecisionId,
+  getClassPathDefinition,
   getPathDecisionForLevel,
   prunePathDecisionsAboveLevel,
   replacePathDecisionRecord,
@@ -11,29 +13,22 @@ import {
 } from "./classPathDecisions";
 import { getSkillReferenceByName } from "./skillReferenceData";
 
-const normalize = (value: string): string =>
-  value.trim().toLocaleLowerCase("pl-PL");
-
-const decisionId = (
-  className: string,
-  pathName: string,
-  level: number,
-): string => `${normalize(className)}::${normalize(pathName)}::${level}`;
-
 const createDecision = (
   className: string,
   pathName: string,
   level: number,
 ): PendingPathDecision => {
+  const pathDefinition = getClassPathDefinition(className, pathName);
   const levelDecision = getPathDecisionForLevel(className, pathName, level);
-  if (!levelDecision) {
+  if (!pathDefinition || !levelDecision) {
     throw new Error(
       `Missing decision for ${className}/${pathName} at level ${level}`,
     );
   }
 
   return {
-    decisionId: decisionId(className, pathName, level),
+    decisionId: buildPathDecisionId(pathDefinition.id, level),
+    pathId: pathDefinition.id,
     className,
     pathName,
     level,
@@ -296,6 +291,7 @@ describe("classPathDecisions", () => {
 
     const syntheticSchoolDecision: PendingPathDecision = {
       decisionId: "synthetic-school-unlock",
+      pathId: "synthetic-school-unlock",
       className: "Łotr",
       pathName: "Truciciel",
       level: 4,

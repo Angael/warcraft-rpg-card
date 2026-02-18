@@ -8,7 +8,7 @@ const normalize = (value: string): string =>
 describe("CLASS_PATH_DEFINITIONS coverage", () => {
   it("contains an entry for every class path from WOW_SPECIALIZATIONS_BY_CLASS", () => {
     const definedPairs = new Set(
-      CLASS_PATH_DEFINITIONS.map((entry) => {
+      Object.values(CLASS_PATH_DEFINITIONS).map((entry) => {
         return `${normalize(entry.className)}::${normalize(entry.pathName)}`;
       }),
     );
