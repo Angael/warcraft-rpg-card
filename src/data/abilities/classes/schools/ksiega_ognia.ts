@@ -6,7 +6,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
   name: "Księga Ognia",
   abilities: {
     kula_ognia: {
-      id: "kula_ognia",
+      id: "school:ksiega_ognia:kula_ognia",
       name: "Kula Ognia",
       description: "Wystrzeliwujesz we wroga pocisk ognia.",
       isPassive: false,
@@ -15,7 +15,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       isStarter: "choice",
     },
     podpalenie: {
-      id: "podpalenie",
+      id: "school:ksiega_ognia:podpalenie",
       name: "Podpalenie",
       description:
         "Podpalasz ogniem wroga. Otrzymuje obrażenia w momencie rzucenia zdolności, jak również na początku 2 swoich kolejnych tur.",
@@ -24,7 +24,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 1,
     },
     ksiega_ognia_ognisty_cios: {
-      id: "ksiega_ognia_ognisty_cios",
+      id: "school:ksiega_ognia:ksiega_ognia_ognisty_cios",
       name: "Ognisty Cios",
       description:
         "Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego i sprawi, że odrzuci on trafiony cel o 1d3 jednostki. Jeśli wzmocnioną bronią jest „Lodowa Lanca”, trafiony cios spowoduje dodatkowo spowolnienie celu [2,2].",
@@ -33,7 +33,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 1,
     },
     plomienne_ostrze: {
-      id: "plomienne_ostrze",
+      id: "school:ksiega_ognia:plomienne_ostrze",
       name: "Płomienne Ostrze",
       description:
         "Po przemieszczeniu się o przynajmniej 5 j., twój kolejny atak podstawowy zada dodatkowo 1+1/20 INT obrażeń [nie kumuluje się]. Bonus utrzymuje się do 3 tur.",
@@ -42,7 +42,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 1,
     },
     wypalenie_rany: {
-      id: "wypalenie_rany",
+      id: "school:ksiega_ognia:wypalenie_rany",
       name: "Wypalenie rany",
       description:
         "Zamykasz rany celu mocą ognia i przywracasz mu część Życia.",
@@ -51,7 +51,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 1,
     },
     ksiega_ognia_spopielenie: {
-      id: "ksiega_ognia_spopielenie",
+      id: "school:ksiega_ognia:ksiega_ognia_spopielenie",
       name: "Spopielenie",
       description: "Cel wybucha od środka. Otrzymuje obrażenia przebijające.",
       isPassive: false,
@@ -59,7 +59,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 2,
     },
     ksiega_ognia_ognista_tarcza: {
-      id: "ksiega_ognia_ognista_tarcza",
+      id: "school:ksiega_ognia:ksiega_ognia_ognista_tarcza",
       name: "Ognista Tarcza",
       description:
         "Pierwsze obrażenia od wroga, jaki otrzymasz w danej turze, spowodują wystrzelenie w atakującego Ognistego Pocisku (o ile jest w zasięgu).",
@@ -68,7 +68,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 2,
     },
     uderzenie_plomieni: {
-      id: "uderzenie_plomieni",
+      id: "school:ksiega_ognia:uderzenie_plomieni",
       name: "Uderzenie Płomieni",
       description:
         "Cały obszar staje w morzu płomieni. Możesz zmniejszyć obszar o 1, jednak razem z tym zmniejszasz szansę na sukces zdolności o 5. Możesz zmniejszyć maksymalnie 3 razy (do obszaru 4).",
@@ -77,7 +77,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 2,
     },
     ksiega_ognia_runa_ognia: {
-      id: "ksiega_ognia_runa_ognia",
+      id: "school:ksiega_ognia:ksiega_ognia_runa_ognia",
       name: "Runa Ognia",
       description:
         "Tworzysz na ziemi (1 pole) ognistą pułapkę. Kiedy jakikolwiek cel (poza samym Magiem) wejdzie w to pole, Runa wybuchnie i zada dotkliwe obrażenia celowi i wszystkim jego sąsiadom. Runa utrzymuje się przez 10 tur. (licząc od kolejnej tury maga, do końca ostatniej tury).",
@@ -86,7 +86,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 2,
     },
     pirowybuch: {
-      id: "pirowybuch",
+      id: "school:ksiega_ognia:pirowybuch",
       name: "Pirowybuch",
       description:
         "Pirowybuch to najpotężniejszy pocisk magiczny, jaki większość Magów jest w stanie wytworzyć. Tajniki tego zaklęcia są przekazywane tylko doświadczonym adeptom sztuki magicznej, gdyż moc, jaką daje Magowi to zaklęcie jest niewyobrażalna.",
@@ -95,7 +95,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 3,
     },
     nagrzewanie: {
-      id: "nagrzewanie",
+      id: "school:ksiega_ognia:nagrzewanie",
       name: "Nagrzewanie",
       description:
         "Rzuty w zakresie trafienia krytycznego przy rzucaniu zdolności zwiększają Inicjatywę Maga do końca obecnej walki o 1, oraz dają Magowi ładunek „Nagrzania”. Kiedy masz 3 ładunki możesz je zużyć, zwiększyć swoją szansę na trafienie krytyczne o 10% na 3 kolejne tury. Efekt ten nie kumuluje się.",
@@ -104,7 +104,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 3,
     },
     deszcz_meteorow: {
-      id: "deszcz_meteorow",
+      id: "school:ksiega_ognia:deszcz_meteorow",
       name: "Deszcz Meteorów",
       description:
         "Na początku kolejnej tury maga, na obszarze wycentrowanym na nim, spadną z niebios ogniste głazy. Każda istota w obszarze otrzyma dotkliwe obrażenia, oraz może zostać ogłuszona. Mag może wpływać na trajektorię meteorytów, aby uchronić do 1/10 INT istot przed trafieniem (w tym siebie), wykonując za każdą z nich test na UM-15. Deszcz można podtrzymać kolejną turę kosztem połowy energii oraz nie zużywając punktu przygotowania, jednak próba uchronienia każdego z pól staje się wtedy trudniejsza o 15.",
@@ -113,7 +113,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 3,
     },
     ostrze_zywego_ognia: {
-      id: "ostrze_zywego_ognia",
+      id: "school:ksiega_ognia:ostrze_zywego_ognia",
       name: "Ostrze Żywego Ognia",
       description:
         "[Wymagania: zdolność „Płomienne Ostrze”] Dodatkowe obrażenia zapewniane przez „Płomienne Ostrze” wzrastają do 1d4+1/20 INT (zamiast 1+1/20 INT).",
@@ -122,7 +122,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 3,
     },
     piromania: {
-      id: "piromania",
+      id: "school:ksiega_ognia:piromania",
       name: "Piromania",
       description:
         "Trafienia krytyczne wpływają teraz na zdolności Księgi Ognia, a twoja szansa na trafienie krytyczne rośnie o 4%. Zamiast zwiększać obrażenia, powodują jednak możliwość objęcia celów, które otrzymały od zdolności obrażenia zdolnością „Podpalenie” (akcja pewna, darmowa i bez kosztu Energii). Pierwotne obrażenia „Podpalenia” rzuconego dzięki „Piromanii” kumulują się z obrażeniami zdolności, która wywołała „Piromanię”, dzięki czemu nie przechodzą powtórnie przez Pancerz czy Odporność na Magię. Awanse (4): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/20 INT (zamiast 1d4+1+1/20 INT). Awanse (8): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/15 INT (zamiast 2d4+1+1/20 INT).",
@@ -131,7 +131,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 3,
     },
     ogniste_pociski: {
-      id: "ogniste_pociski",
+      id: "school:ksiega_ognia:ogniste_pociski",
       name: "Ogniste pociski",
       description:
         "[jeśli wykupiono „Tajemne pociski (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU] Mag wystrzeliwuje w cel pięć magicznych pocisków Jeśli przynajmniej 3 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 3 punkty Energii.",
@@ -140,7 +140,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 3,
     },
     przyzwanie_feniksa: {
-      id: "przyzwanie_feniksa",
+      id: "school:ksiega_ognia:przyzwanie_feniksa",
       name: "Przyzwanie Feniksa",
       description:
         "Posyłasz w niebo Ognistego Feniksa. W momencie przywołania wykona on lot od Ciebie na wskazaną pozycję w zasięgu, obejmując wszystkie cele w linii [szerokość 2 j.] zdolnością „Podpalenie” [typ: pocisk]. Obrażenia zadawane przez „Ognisty Pocisk” Feniksa liczą się jako zdolności Maga, więc czerpią wszystkie benefity z jego zdolności pasywnych.",
@@ -149,7 +149,7 @@ export const SCHOOL_KSIEGA_OGNIA = {
       krag: 3,
     },
     plomien_feniksa: {
-      id: "plomien_feniksa",
+      id: "school:ksiega_ognia:plomien_feniksa",
       name: "Płomień Feniksa",
       description:
         "Mag otacza się płaszczem płomieni. Otrzymuje bonus +2 do Odporności na Magię. Na początku dwóch kolejnych tur tracisz po 1 punkt Odporności na Magię i możesz wystrzelić w cel w zasięgu pocisk ognia (jako akcja darmowa), który zada obrażenia przy trafieniu celu. Jeśli pocisk ten trafi cel (wykonano rzut na obrażenia), wybucha i może trafić swoimi odłamkami w 2 inne cele w zasięgu do 3 j. od pierwotnego celu zdolności (odłamki zadają obrażenia prawdziwe). Zdolności tej można użyć jedynie raz na 3 tury. Jeśli w tej lub poprzedniej turze wyprowadziłeś trafienie krytyczne lub rzuciłeś na sukces zdolności w zakresie trafienia krytycznego [niezależnie czy wykonano rzut na obrażenia], możesz użyć tej zdolności obok innej zdolności w turze [niezależnie od ograniczeń akcji na turę].",

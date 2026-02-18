@@ -6,7 +6,7 @@ export const SCHOOL_TKANIE_MGIEL = {
   name: "Tkanie Mgieł",
   abilities: {
     pocisk_fali: {
-      id: "pocisk_fali",
+      id: "school:tkanie_mgiel:pocisk_fali",
       name: "Pocisk Fali",
       description:
         "Wysyłasz we wroga w zasięgu pocisk energii z otaczającego Cię świata, która przenika obronę celu.",
@@ -15,7 +15,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 1,
     },
     detoks: {
-      id: "detoks",
+      id: "school:tkanie_mgiel:detoks",
       name: "Detoks",
       description:
         "Usuwa z sojusznika w zwarciu 1 wybrany negatywny efekt magiczny i przywraca mu część Życia.",
@@ -25,7 +25,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       isStarter: "choice",
     },
     mgla_wojny: {
-      id: "mgla_wojny",
+      id: "school:tkanie_mgiel:mgla_wojny",
       name: "Mgła Wojny",
       description:
         "Tworzy mur gęstej mgły, umożliwia na wykonywanie testów na „Ukrycie” w swoim obrębie. Mgła utrzymuje się 3 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). Można użyć raz na 4 tury.",
@@ -34,7 +34,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 1,
     },
     chmurka: {
-      id: "chmurka",
+      id: "school:tkanie_mgiel:chmurka",
       name: "Chmurka",
       description:
         "Przywołujesz Chmurkę, na której możesz przemieszczać się równolegle do podłoża lub powoli opadać. Niweluje ona obrażenia od upadku, jeśli jest użyta na czas. Można próbować użyć raz na turę. Można użyć będąc powalonym.",
@@ -43,7 +43,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 1,
     },
     odnawiajaca_mgla: {
-      id: "odnawiajaca_mgla",
+      id: "school:tkanie_mgiel:odnawiajaca_mgla",
       name: "Odnawiająca Mgła",
       description:
         "Przywraca wszystkim sojusznikom na obszarze brakujące punkty Życia. Daje im 1 Punkt Pancerza na okres 1 tury [do początku kolejnej tury Mnicha].",
@@ -52,7 +52,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 1,
     },
     jednosc_z_wiatrem: {
-      id: "jednosc_z_wiatrem",
+      id: "school:tkanie_mgiel:jednosc_z_wiatrem",
       name: "Jedność z wiatrem",
       description:
         "Możesz kontrolować ruchy wiatru. Masz możliwość wytwarzania podmuchów, które mogą przewrócić przedmiot lub istotę o masie do SPT kilogramów lub porwać i ponieść w miejsce wybrane przez Mnicha przedmiot/istotę o masie do 1/4 SPT kilogramów. Istoty mogą wykonywać rzut na Wytrzymałość+15-SPT Mnicha, by oprzeć się Podmuchowi. Dodatkowo zdolności można użyć by osłabić podmuch naturalnego wiatru.",
@@ -61,7 +61,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 1,
     },
     medytacja: {
-      id: "medytacja",
+      id: "school:tkanie_mgiel:medytacja",
       name: "Medytacja",
       description:
         "[Brak kosztu PU; Wymagania: umiejętność bitewna „Koncentracja (1)”, SPT ≥ 30] Wyciszasz swoje myśli, oczyszczasz swój umysł. W zamian za godzinę czasu i przygotowanie, zmniejszasz swój poziom Szaleństwa. Można użyć alternatywnie w ciągu 15 minut, jednak wówczas szansa na sukces równa jest „Koncentracji” + 30.",
@@ -70,7 +70,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 1,
     },
     ki_otoczenia: {
-      id: "ki_otoczenia",
+      id: "school:tkanie_mgiel:ki_otoczenia",
       name: "Ki otoczenia",
       description:
         "Skupiasz się na otaczającym Cię świecie, wykrywając Energii Ki wszystkich pobliskich istot. Twoja szansa na trafienie krytyczne wzrasta do końca kolejnej tury o 1/10 SPT. Dodatkowo może mieć dodatkowe właściwości:  Jeśli posiadasz „Wyczucie Aury (3)”: automatycznie wykrywa wszystkie istoty [włącznie z Ukrytymi] w promieniu 10+1/20 SPT jednostek [nie działa na Konstrukty, ale działa na Nieumarłych].  Jeśli posiadasz zdolność „Precyzja Cięcia”: automatycznie wykonujesz akcję „Celowanie” jako darmową.",
@@ -79,7 +79,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 2,
     },
     statuetka_jadeitowego_smoka: {
-      id: "statuetka_jadeitowego_smoka",
+      id: "school:tkanie_mgiel:statuetka_jadeitowego_smoka",
       name: "Statuetka Jadeitowego Smoka",
       description:
         "Przywołujesz statuetkę przepełnioną Energią Ki. Za każdym razem, gdy uleczysz statuetkę, uleczy ona wszystkich pobliskich sojuszników za taką samą wartość. Statuetka jest średnia i ma 8 Życia. Można kontrolować jednocześnie maksymalnie 1 statuetkę (dowolnego rodzaju).",
@@ -88,7 +88,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 2,
     },
     piesn_chi_ji: {
-      id: "piesn_chi_ji",
+      id: "school:tkanie_mgiel:piesn_chi_ji",
       name: "Pieśń Chi-Ji",
       description:
         "Przywołujesz świetlistą mgłę, która zdaje się być przesiąknięta słowami odległej pieśni. W trakcie każdej z kolejnych swoich tur, Mnich może przesunąć chmurę mgły o maksymalnie 3 j. (jako akcja darmowa, jednak o koszcie 1 punktu Energii). Chmura wpływa na istoty na swoim obszarze – na koniec każdej tury Mnicha, Jego sojusznicy na obszarze zyskują efekt „Pieśń Nadziei” na okres 3 kolejnych tur (celu), natomiast wrogowie wykonują darmowy test na Koncentrację – jeśli go nie zdadzą, zyskują efekt „Uspokajająca Pieśń” na 1 turę. Świetlista mgła utrzymuje się przez 3 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). „Pieśń Nadziei” – jeśli szansa na reakcję celu wynosi mniej niż 30+1/5 SPT (Mnicha) %, jest ona zrównywana z powyższą wartością. Na początku swojej tury cel zostaje uzdrowiony o 1d4 punktów Życia. „Uspokajająca Pieśń” – szansa na sukces akcji ofensywnych istoty spada o 10+1/5 SPT (Mnicha), a jej szansa na trafienie krytyczne o 4%.",
@@ -97,7 +97,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 2,
     },
     lekarz_z_powolania: {
-      id: "lekarz_z_powolania",
+      id: "school:tkanie_mgiel:lekarz_z_powolania",
       name: "Lekarz z powołania",
       description:
         "Możesz wykonać akcje typu zdolność 2 razy na turę w przypadku korzystania ze zdolności leczących.",
@@ -106,7 +106,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 2,
     },
     nauki_klasztorne: {
-      id: "nauki_klasztorne",
+      id: "school:tkanie_mgiel:nauki_klasztorne",
       name: "Nauki klasztorne",
       description:
         "Wyrzucenie wartości w zakresie trafienia krytycznego na sukces zdolności „Detoks” i „Odnawiająca Mgła” powoduje, że twój kolejny „Kopniak Wschodzącego Słońca” staje się akcją darmową oraz bez kosztu Energii.",
@@ -115,7 +115,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 2,
     },
     kokon_zycia: {
-      id: "kokon_zycia",
+      id: "school:tkanie_mgiel:kokon_zycia",
       name: "Kokon życia",
       description:
         "Otaczasz sojusznika (nie siebie) warstwą Życiodajnej mgły, która chroni przed wszelką szkodą. Sojusznik nie może być celem akcji ofensywnych i jest całkowicie odporny na obrażenia. Postać ta nie może wykonywać żadnych akcji, jak również nie może zostać celem efektów akcji sojuszników. Efekt trwa do początku kolejnej tury Mnicha. Po wyjściu z „Kokonu Życia” cel zostaje uleczony o połowę brakującego mu Życia. Wartość uzdrowienia nie może przekroczyć SPT rzucającego. Można użyć raz na 4 tury.",
@@ -124,7 +124,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 2,
     },
     odpedzenie_szkody: {
-      id: "odpedzenie_szkody",
+      id: "school:tkanie_mgiel:odpedzenie_szkody",
       name: "Odpędzenie Szkody",
       description:
         "Otaczasz siebie i sojuszników na obszarze Mgłami, które zapewniają im Ochronę, która zmniejsza szansę wrogów na trafienie ich swoimi atakami, strzałami i pociskami. Efekt utrzymuje się przez 2 tury.",
@@ -133,7 +133,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 3,
     },
     stala_fala_niebianskiego_przyplywu: {
-      id: "stala_fala_niebianskiego_przyplywu",
+      id: "school:tkanie_mgiel:stala_fala_niebianskiego_przyplywu",
       name: "Stała Fala Niebiańskiego Przypływu",
       description:
         "„Pocisk Fali” zajmuje teraz 0,5 tury, nie zabiera Energii, a jego typ akcji może liczyć się jako „Strzał”.",
@@ -142,7 +142,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 3,
     },
     dlon_nieba_stopa_ziemi: {
-      id: "dlon_nieba_stopa_ziemi",
+      id: "school:tkanie_mgiel:dlon_nieba_stopa_ziemi",
       name: "Dłoń Nieba, Stopa Ziemi",
       description:
         "Otaczasz sojusznika mistyczną Energią. Jeżeli jego Życie spadnie do 0 w czasie działania zdolności (nawet jeśli obrażenia były ogromne i cel zginie), jego Życie zostanie ustawione na 1. Czas utrzymywania się efektu to 2 tury celu. Wrogowie wyczuwają ten efekt, jeśli mają „Wyczucie Aury (3)”.",
@@ -151,7 +151,7 @@ export const SCHOOL_TKANIE_MGIEL = {
       krag: 3,
     },
     odrodzenie_smoka_przyczajone_szczescie: {
-      id: "odrodzenie_smoka_przyczajone_szczescie",
+      id: "school:tkanie_mgiel:odrodzenie_smoka_przyczajone_szczescie",
       name: "Odrodzenie Smoka, Przyczajone Szczęście",
       description:
         "Bliskość z Chi Świata zbliża Cię do świata duchów. Zdolność ma 2 zastosowania:  Wskrzeszenie – istota, która zmarła do 3 dni temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Regularne modlitwy w miejscu kultu lub chłodzenie zwłok może przedłużyć okres 3 dni do maksymalnie 7 dni. Aby wykonać Wskrzeszenie, należy użyć 1 Kryształu Magicznego jako katalizatora.  Wezwanie Czcigodnego Przodka – prosisz ducha zmarłej istoty o przybycie. Musisz wywołać ducha poprzez jeden z warunków: znasz jego imię, znajdujesz się blisko miejsca jego śmierci / pochówku, posiadasz przedmiot ważny dla zmarłego. Im więcej z tych warunków spełniasz, tym większa szansa, że Duch przybędzie (jednak decyzja zawsze jest w rękach Mistrza Gry, gdyż nie każdy Duch chce być wezwanym). Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.",

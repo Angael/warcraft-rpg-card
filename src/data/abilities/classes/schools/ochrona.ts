@@ -6,7 +6,7 @@ export const SCHOOL_OCHRONA = {
   name: "Ochrona",
   abilities: {
     charyzmatyczna_osobowosc: {
-      id: "charyzmatyczna_osobowosc",
+      id: "school:ochrona:charyzmatyczna_osobowosc",
       name: "Charyzmatyczna Osobowość",
       description:
         "[Brak kosztu PU; Wymagania: CHA >= 30] Jeśli nie zdasz testu na „Blefowanie”, możesz przerzucić rzut bez używania Punktu Przeznaczenia. Efekt może wystąpić nie częściej niż raz na godzinę.",
@@ -15,7 +15,7 @@ export const SCHOOL_OCHRONA = {
       krag: 1,
     },
     ochrona_podstawy_obrony: {
-      id: "ochrona_podstawy_obrony",
+      id: "school:ochrona:ochrona_podstawy_obrony",
       name: "Podstawy obrony",
       description: "Umożliwia postaci prawidłowe korzystanie z tarczy.",
       isPassive: true,
@@ -23,7 +23,7 @@ export const SCHOOL_OCHRONA = {
       krag: 1,
     },
     tarcza_swiatlosci: {
-      id: "tarcza_swiatlosci",
+      id: "school:ochrona:tarcza_swiatlosci",
       name: "Tarcza Światłości",
       description:
         "Rzucasz swoją tarczą w wybranego wroga. Tarcza wiedziona mocą Światłości powraca po chwili do twojej ręki.",
@@ -32,7 +32,7 @@ export const SCHOOL_OCHRONA = {
       krag: 1,
     },
     przelamanie_ochrony: {
-      id: "przelamanie_ochrony",
+      id: "school:ochrona:przelamanie_ochrony",
       name: "Przełamanie Ochrony",
       description:
         "Wzmacniasz swój kolejny atak podstawowy. Będzie on o 10+1/5 SPT trudniejszy do zablokowania (blok, unik, parada i inne akcje reakcji). Porażka w rzucie na sukces zabiera cały koszt Energii.",
@@ -41,7 +41,7 @@ export const SCHOOL_OCHRONA = {
       krag: 1,
     },
     swiatlo_mnie_broni: {
-      id: "swiatlo_mnie_broni",
+      id: "school:ochrona:swiatlo_mnie_broni",
       name: "Światło Mnie Broni!",
       description: "Zapewnia +1 odporności na magię.",
       isPassive: true,
@@ -49,7 +49,7 @@ export const SCHOOL_OCHRONA = {
       krag: 1,
     },
     ustapienie_przed_prawda: {
-      id: "ustapienie_przed_prawda",
+      id: "school:ochrona:ustapienie_przed_prawda",
       name: "Ustąpienie przed Prawdą",
       description:
         "Akcja „Szarży” zakończona sukcesem, powoduje odepchnięcie wroga do tyłu o 1d3 j. (cel musi być duży albo mniejszy).",
@@ -58,7 +58,7 @@ export const SCHOOL_OCHRONA = {
       krag: 1,
     },
     doskok: {
-      id: "doskok",
+      id: "school:ochrona:doskok",
       name: "Doskok",
       description:
         "Możesz wykonać akcję „Szarża” do sprzymierzeńca. Zamiast atakować go, dajesz mu dodatkową akcję reakcji do początku jego kolejnej tury. Akcja ma 91% szansy na sukces. Istnieje 50% szansy na refundację 0,5 tury.",
@@ -67,7 +67,7 @@ export const SCHOOL_OCHRONA = {
       krag: 1,
     },
     modlitwa_obroncy: {
-      id: "modlitwa_obroncy",
+      id: "school:ochrona:modlitwa_obroncy",
       name: "Modlitwa Obrońcy",
       description:
         "Nakłada na ciebie efekt „Wiernego Obrońcy”. Kiedy następnym razem otrzymasz obrażenia, efekt ten zniknie i uleczy Cię. Zdolność można użyć tylko na sobie. Efekt nie kumuluje się. Można użyć raz na turę.",
@@ -76,7 +76,7 @@ export const SCHOOL_OCHRONA = {
       krag: 2,
     },
     obronca_ucisnionych: {
-      id: "obronca_ucisnionych",
+      id: "school:ochrona:obronca_ucisnionych",
       name: "Obrońca Uciśnionych",
       description:
         "Paladyn otacza się blaskiem sprawiedliwości i męczeństwa. Wszyscy wrogowie zostają sprowokowani na 3 tury (z karą do testu o wartości -10) lub do momentu opuszczenia przez którąś ze stron zwarcia. Można podjąć próbę użycia zdolności maksymalnie 1 raz na turę.",
@@ -85,7 +85,7 @@ export const SCHOOL_OCHRONA = {
       krag: 2,
     },
     dar_krolow: {
-      id: "dar_krolow",
+      id: "school:ochrona:dar_krolow",
       name: "Dar Królów",
       description:
         "Na początku walki wybierasz jednego ze swoich sprzymierzeńców (nie siebie). Zapewniasz mu bonus +5 do wszystkich cech. Utrata przytomności przez Paladyna przerywa efekt. Po odzyskaniu przytomności, Paladyn może (jako akcję darmową) ponownie wybrać cel tej zdolności.",
@@ -94,7 +94,7 @@ export const SCHOOL_OCHRONA = {
       krag: 2,
     },
     niezachwiana_wiara: {
-      id: "niezachwiana_wiara",
+      id: "school:ochrona:niezachwiana_wiara",
       name: "Niezachwiana Wiara",
       description:
         "Umacniasz swój pancerz przy pomocy Świętego Światła. Twój pancerz rośnie na okres 2+1/15 SPT tur.",
@@ -103,7 +103,7 @@ export const SCHOOL_OCHRONA = {
       krag: 2,
     },
     konsekracja: {
-      id: "konsekracja",
+      id: "school:ochrona:konsekracja",
       name: "Konsekracja",
       description: "Zadajesz prawdziwe obrażenia wszystkim wrogom na obszarze.",
       isPassive: false,
@@ -111,7 +111,7 @@ export const SCHOOL_OCHRONA = {
       krag: 2,
     },
     mlot_prawosci: {
-      id: "mlot_prawosci",
+      id: "school:ochrona:mlot_prawosci",
       name: "Młot Prawości",
       description:
         "Wyprowadzasz we wroga uderzenie swoją bronią wzmocnioną Światłem. Zadaje celowi obrażenia. Jeśli cel otrzymał w przeciągu 2 ostatnich tur Paladyna obrażenia od Konsekracji, uderzenie to wyzwala dodatkową falę, która zadaje obrażenia prawdziwe [natychmiastowe] wszystkim celom w stożku (obejmującym cel uderzenia) i sprawia, że muszą zdać test na „Koncentrację” albo zostaną wyciszeni. Dla określenia typu wykonywanej akcji jest to „uderzenie”. Można użyć nie częściej niż raz na 3 tury.",
@@ -120,7 +120,7 @@ export const SCHOOL_OCHRONA = {
       krag: 3,
     },
     blogoslawienstwo_wolnosci: {
-      id: "blogoslawienstwo_wolnosci",
+      id: "school:ochrona:blogoslawienstwo_wolnosci",
       name: "Błogosławieństwo Wolności",
       description:
         "Znosisz z wybranego celu [nie siebie] większość efektów kontroli tłumu [ogłuszenie, spowolnienie, strach, wyciszenie, spętanie]. Dodatkowo cel ten otrzymuje odporność na te efekty do końca kolejnej tury Paladyna. Jeśli zdjęto z powodzeniem choć jeden negatywny efekt, cel otrzymuje również +10 bonusu szansy na reakcje na ów okres, jak również zostaje uzdrowiony o 1d4+1/20 CHA punktów Życia.",
@@ -129,7 +129,7 @@ export const SCHOOL_OCHRONA = {
       krag: 3,
     },
     niezachwiany_obronca: {
-      id: "niezachwiany_obronca",
+      id: "school:ochrona:niezachwiany_obronca",
       name: "Niezachwiany obrońca",
       description:
         "Jeżeli nie wykonałeś w turze żadnej akcji typu „ruch”, „szarża”, „bieg” lub zdolności typu „translokacja”, otrzymujesz ładunek „Niezachwianego obrońcy”. Kiedy zbierzesz 3 ładunki możesz je zużyć, by sprawić, że do początku kolejnej tury ty i sojusznicy przebywający w promieniu do 1,5 j. wokół Ciebie otrzymali +2 Pancerza. Jeśli sojusznik przestanie być z tobą w zwarciu, traci ten efekt.",
@@ -138,7 +138,7 @@ export const SCHOOL_OCHRONA = {
       krag: 3,
     },
     wiekszy_dar_krolow: {
-      id: "wiekszy_dar_krolow",
+      id: "school:ochrona:wiekszy_dar_krolow",
       name: "Większy Dar Królów",
       description:
         "[Wymagania: zdolność „Dar Królów”] Kiedy wybierasz cel „Daru Królów”, możesz wybrać jeden z efektów poniżej:  Dar Ocalenia: jeśli wartość punktów Życia celu ma spaść poniżej 0, aktywuje się osłona o wartości 4d4+4 Życia, która przyjmie obrażenia w pierwszej kolejności. Osłona utrzymuje się do początku tury celu. Efekt może aktywować się nie częściej niż raz na 10 tur.  Dar Mądrości: kiedy Paladyn otrzymuje z rąk wroga obrażenia, cel „Daru Królów” regeneruje 1 punkt Energii [maksymalnie 1 punkt Energii na turę].  Dar Mocy: cel zadaje obrażenia zwiększone o +1 względem Nieumarłych, Demonom i Istotom Pustki.",
@@ -147,7 +147,7 @@ export const SCHOOL_OCHRONA = {
       krag: 3,
     },
     niezlamany_duch: {
-      id: "niezlamany_duch",
+      id: "school:ochrona:niezlamany_duch",
       name: "Niezłamany Duch",
       description:
         "Święty wojownik całkowicie powierza swój los Światłości. Nie boi się już niczego. Automatycznie zdaje wszystkie testy na Strach. Dodatkowo kiedy twoje Życie ma spaść do 0 lub poniżej, przytomność tracisz dopiero na koniec twojej następnej tury (o ile nie zostałeś uzdrowiony). Efekt może się aktywować raz na godzinę.",
@@ -156,7 +156,7 @@ export const SCHOOL_OCHRONA = {
       krag: 3,
     },
     ochrona_przed_falszywymi_bogami: {
-      id: "ochrona_przed_falszywymi_bogami",
+      id: "school:ochrona:ochrona_przed_falszywymi_bogami",
       name: "Ochrona przed fałszywymi bogami",
       description:
         "[Wymagania: zdolności „Światło Mnie Broni!”; „Dar Królów”; STA + CHA >= 75] Pasywna: Podnosi Odporność na Magię celu „Daru Królów” o 1. Aktywna: Daje Paladynowi oraz wszystkim wybranym celom na obszarze, znaczącą odporność na wrogie zaklęcia. Wartość Odporności na Magię zostaje zwiększona o 10+1/2 CHA do końca następnej tury Paladyna. Można użyć raz na godzinę.",
@@ -165,7 +165,7 @@ export const SCHOOL_OCHRONA = {
       krag: 3,
     },
     ulepszona_tarcza_swiatlosci: {
-      id: "ulepszona_tarcza_swiatlosci",
+      id: "school:ochrona:ulepszona_tarcza_swiatlosci",
       name: "Ulepszona Tarcza Światłości",
       description:
         "Zwiększa obrażenia „Tarczy Światłości” o +1/20 CHA. „Tarcza Światłości” może odbić się w dodatkowy cel za każde 2 nadliczbowe stopnie sukcesu. Może się odbić się maksymalnie do dwóch dodatkowych celów. Tarcza nie może wielokrotnie uderzyć w ten sam cel. Awanse (4): raz na 8 tur możesz użyć „Tarczy Światłości” jako akcji darmowej. Każda wykonana z sukcesem w obszarze „Uświęconego Gruntu” reakcja „Parada”, „Wytrzymałość” lub „Blok” skraca ten czas o 1 turę.",
@@ -174,7 +174,7 @@ export const SCHOOL_OCHRONA = {
       krag: 3,
     },
     wieksza_modlitwa_obroncy: {
-      id: "wieksza_modlitwa_obroncy",
+      id: "school:ochrona:wieksza_modlitwa_obroncy",
       name: "Większa Modlitwa Obrońcy",
       description:
         "[Wymagania: „Modlitwa Obrońcy”; „Koncentracja (2)] Niezachwiana wola Paladyna czyni z niego doskonałego obrońcę i wzór wytrwałości, nawet w obliczu ran. Zmniejsza koszt „Modlitwy Obrońcy” do 4 punktów Energii. Awanse (4): Zwiększa wartość uzdrowienia z „Modlitwy Obrońcy” do 1d8+1/15 STA. Awanse (8): Zwiększa wartość uzdrowienia z „Modlitwy Obrońcy” do 1d10+1/15 STA.",
@@ -183,7 +183,7 @@ export const SCHOOL_OCHRONA = {
       krag: 3,
     },
     swiety_cel_tyra: {
-      id: "swiety_cel_tyra",
+      id: "school:ochrona:swiety_cel_tyra",
       name: "Święty Cel Tyra",
       description:
         "[Wymagania: „Nauki Miłosierdzia”, umiejętność podstawowa „Mistycyzm (3)”] Wybierasz sprzymierzony cel, w którego dobro wierzysz. Ilekroć otrzyma on obrażenia, zyskujesz 1 ładunek „Obrońcy Niewinnych”. Ilekroć cel zdolności zada obrażenia, tracisz wszystkie ładunki „Obrońcy Niewinnych”.",
@@ -192,7 +192,7 @@ export const SCHOOL_OCHRONA = {
       krag: 3,
     },
     uswiecony_grunt: {
-      id: "uswiecony_grunt",
+      id: "school:ochrona:uswiecony_grunt",
       name: "Uświęcony Grunt",
       description:
         "[Wymagania: „Konsekracja”, „Światło Mnie Broni!”] Zdolność „Konsekracja” tworzy na swoim obszarze strefę uświęconego gruntu, która utrzymuje się przez 2 kolejne tury Paladyna. Kiedy Paladyn znajduje się w tej strefie, otrzymuje +1 Odporności na Magię i +3% szansy na „blok” (jeśli korzysta z tarczy). Awanse (3): kiedy postać znajduje się na obszarze „Uświęconego Gruntu”, wykonany z sukcesem „blok” skraca czas następnego użycia (w tej lub następnej turze) „Niezachwianej Wiary”, „Ciosu Krzyżowca” lub „Świętego Światła” o 0,5 tury (efekt ten może aktywować się nie częściej niż raz na turę). Awanse (5): zwiększa obszar zdolności Konsekracja do obszarowe (5). Awanse (7): pozostawiona na obszarze „Uświęconego Gruntu” święta energia wywołuje świetliste wyładowania. Na początku każdej tury, którą Paladyn rozpoczyna na obszarze „Uświęconego Gruntu”, może on wytworzyć 2 impulsy energii, które zadadzą 2 wybranym celom w obszarze 1d4+1 obrażeń prawdziwych [Moc Święta] – jeśli celem jest sojusznik (nie Nieumarły, nie Demon, nie Istota Pustki) może zostać zamiast tego uzdrowiona o tożsamą wartość.",

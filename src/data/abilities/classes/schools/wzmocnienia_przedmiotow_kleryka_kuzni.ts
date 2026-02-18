@@ -6,7 +6,7 @@ export const SCHOOL_WZMOCNIENIA_PRZEDMIOTOW_KLERYKA_KUZNI = {
   name: "Wzmocnienia Przedmiotów Kleryka Kuźni",
   abilities: {
     nazwa_kowal: {
-      id: "nazwa_kowal",
+      id: "school:wzmocnienia_przedmiotow_kleryka_kuzni:nazwa_kowal",
       name: "Nazwa: Kowal",
       description: "",
       isPassive: true,
@@ -14,7 +14,7 @@ export const SCHOOL_WZMOCNIENIA_PRZEDMIOTOW_KLERYKA_KUZNI = {
       krag: 3,
     },
     nazwa_zaklinanie: {
-      id: "nazwa_zaklinanie",
+      id: "school:wzmocnienia_przedmiotow_kleryka_kuzni:nazwa_zaklinanie",
       name: "Nazwa: Zaklinanie",
       description: "",
       isPassive: true,

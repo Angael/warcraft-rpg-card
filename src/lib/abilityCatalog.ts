@@ -1,4 +1,5 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
+import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook";
 import type { Ability } from "@/types/schemas";
 
 export interface AbilityCatalogEntry {
@@ -20,17 +21,52 @@ export interface ResolvedAbility {
   pathBadge: string;
 }
 
-const CLASS_ABILITY_BY_ID: Record<string, AbilityCatalogEntry> = {};
+export const ABILITY_REGISTRY_BY_ID: Record<string, AbilityCatalogEntry> = {};
 
+const registerAbility = (
+  id: string,
+  entry: Omit<AbilityCatalogEntry, "id">,
+): void => {
+  if (ABILITY_REGISTRY_BY_ID[id]) {
+    throw new Error(`Duplicate ability id in registry: ${id}`);
+  }
+  ABILITY_REGISTRY_BY_ID[id] = { id, ...entry };
+};
+
+// School abilities
 for (const school of Object.values(ABILITY_SCHOOLS_BY_ID)) {
   for (const ability of Object.values(school.abilities)) {
-    CLASS_ABILITY_BY_ID[ability.id] = {
-      id: ability.id,
+    registerAbility(ability.id, {
       name: ability.name,
       description: ability.description,
       isPassive: ability.isPassive,
       puCost: ability.puCost,
-    };
+    });
+  }
+}
+
+// Race and origin abilities
+for (const raceBook of Object.values(RACE_ABILITY_BOOK_BY_ID)) {
+  for (const ability of raceBook.baseAbilities) {
+    if (!ability.id) continue;
+    registerAbility(ability.id, {
+      name: ability.name,
+      description: ability.description,
+      isPassive: ability.isPassive,
+      puCost: 0,
+    });
+  }
+
+  for (const origin of raceBook.origins) {
+    for (const ability of origin.abilities) {
+      if (!ability.id) continue;
+      registerAbility(ability.id, {
+        name: ability.name,
+        description: ability.description,
+        isPassive: ability.isPassive,
+        puCost: 0,
+      });
+    }
   }
 }
 
@@ -38,7 +74,7 @@ export const getAbilityCatalogEntryById = (
   abilityId: string | undefined,
 ): AbilityCatalogEntry | null => {
   if (!abilityId) return null;
-  return CLASS_ABILITY_BY_ID[abilityId] ?? null;
+  return ABILITY_REGISTRY_BY_ID[abilityId] ?? null;
 };
 
 const normalizeNonNegative = (value: number | undefined): number => {

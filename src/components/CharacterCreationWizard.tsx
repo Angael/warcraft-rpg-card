@@ -468,6 +468,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       if (raceAbilityBook) {
         for (const a of raceAbilityBook.baseAbilities) {
           raceAbilities.push({
+            abilityId: a.id,
             name: a.name,
             description: a.description,
             isPassive: a.isPassive,
@@ -490,6 +491,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       const originAbilityGrants: GrantManifest["abilities"] = [];
       for (const a of originAbilities) {
         originAbilityGrants.push({
+          abilityId: a.id,
           name: a.name,
           description: a.description,
           isPassive: a.isPassive,

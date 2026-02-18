@@ -6,7 +6,7 @@ export const SCHOOL_STRZELECTWO = {
   name: "Strzelectwo",
   abilities: {
     duchowy_strzal: {
-      id: "duchowy_strzal",
+      id: "school:strzelectwo:duchowy_strzal",
       name: "Duchowy strzał",
       description:
         "Pocisk stworzony z siły duchowej Łowcy, które zadaje obrażenia pojedynczemu wrogowi.",
@@ -16,7 +16,7 @@ export const SCHOOL_STRZELECTWO = {
       isStarter: "choice",
     },
     rykoszet: {
-      id: "rykoszet",
+      id: "school:strzelectwo:rykoszet",
       name: "Rykoszet",
       description:
         "Twój kolejny strzał podstawowy ma szansę odbić się od pierwotnego celu i uderzyć w dodatkowy cel w zasięgu – wymaga to jednak osiągnięcia 3 stopni sukcesu na rzucie na sukces strzału. Obrażenia odbitego strzału są tożsame z pierwotnym [rzut na obrażenia], jednak jego szansa na trafienie krytyczne jest zmniejszona o połowę.",
@@ -25,7 +25,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 1,
     },
     wielostrzal: {
-      id: "wielostrzal",
+      id: "school:strzelectwo:wielostrzal",
       name: "Wielostrzał",
       description:
         "Wystrzeliwujesz obok siebie 2 strzały – każdą w inny cel w zasięgu. Akcja „Celowanie” może wpływać na tę zdolność.",
@@ -34,7 +34,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 1,
     },
     ostrozne_celowanie: {
-      id: "ostrozne_celowanie",
+      id: "school:strzelectwo:ostrozne_celowanie",
       name: "Ostrożne celowanie",
       description: "Podnosi bonus za celowanie z 10 do 15.",
       isPassive: true,
@@ -42,7 +42,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 1,
     },
     aspekt_sokola: {
-      id: "aspekt_sokola",
+      id: "school:strzelectwo:aspekt_sokola",
       name: "Aspekt Sokoła",
       description:
         "Podnosi szansę na sukces umiejętności „Spostrzegawczość” o 10. Zwiększa szansę na trafienie Strzałem podstawowym o 5.",
@@ -51,7 +51,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 1,
     },
     duchowe_mistrzostwo: {
-      id: "duchowe_mistrzostwo",
+      id: "school:strzelectwo:duchowe_mistrzostwo",
       name: "Duchowe Mistrzostwo",
       description:
         "Trafienie celu strzałem podstawowym, zwiększa szansę na sukces kolejnego „Duchowego Strzału” o 5, a jego obrażenia o +1 (może się kumulować maksymalnie 3 razy).",
@@ -60,7 +60,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 1,
     },
     mierzony_strzal: {
-      id: "mierzony_strzal",
+      id: "school:strzelectwo:mierzony_strzal",
       name: "Mierzony strzał",
       description:
         "Kiedy zadajesz obrażenia strzałem podstawowym poprzedzonym celowaniem, odzyskujesz 1 punkt Energii.",
@@ -69,7 +69,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 2,
     },
     staly_grunt: {
-      id: "staly_grunt",
+      id: "school:strzelectwo:staly_grunt",
       name: "Stały Grunt",
       description:
         "Jeśli nie wykonałeś w ciągu tury akcji „Ruch”, „Szarża”, Bieg” lub zdolności typu „Translokacja”, zyskujesz ładunek „Stałego Gruntu”. Kiedy zbierzesz 5 ładunków, możesz je zużyć, by wykonać 1 darmowy strzał podstawowy. Możesz mieć maksymalnie 7 ładunków. Walkę zaczynasz z 2 ładunkami.",
@@ -78,7 +78,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 2,
     },
     szybki_ostrzal: {
-      id: "szybki_ostrzal",
+      id: "school:strzelectwo:szybki_ostrzal",
       name: "Szybki ostrzał",
       description:
         "Wystrzeliwujesz we wroga 4 pociski. Zużywa 4 strzały. Zasięg równy strzałowi podstawowemu.",
@@ -87,7 +87,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 2,
     },
     wybuchowy_pocisk: {
-      id: "wybuchowy_pocisk",
+      id: "school:strzelectwo:wybuchowy_pocisk",
       name: "Wybuchowy Pocisk",
       description:
         "Przygotowujesz do wystrzału specjalny wybuchowy pocisk, który natychmiastowo zada celowi oraz wszystkim istotom na obszarze rozbłysku wokół niego 1d6+3 obrażeń. Wytworzenie wybuchowego pocisku wymaga 1x Żółtego prochu i 1x strzały, bełtu lub pocisku do broni palnej.",
@@ -96,7 +96,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 2,
     },
     zabojczy_strzal: {
-      id: "zabojczy_strzal",
+      id: "school:strzelectwo:zabojczy_strzal",
       name: "Zabójczy Strzał",
       description:
         "Potężny strzał, który zadaje dotkliwe obrażenia wszystkim celom w linii. Zadanie obrażeń za pomocą „Duchowego strzału” zmniejsza koszt następnego użycia tej umiejętności o 1.",
@@ -105,7 +105,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 3,
     },
     znak_lowcy: {
-      id: "znak_lowcy",
+      id: "school:strzelectwo:znak_lowcy",
       name: "Znak Łowcy",
       description:
         "Wybierasz sobie swoją zwierzynę. Obrażenia Twoje i twojego Zwierzęcego Towarzysza będą niwelować 1/15 PER pancerza. Znak łowcy nie może obejmować więcej niż 1 cel na raz. Twój „Duchowy Strzał” – jeśli jest wymierzony w cel „Znaku Łowcy” – zadaje obrażenia równe 1d8+1/10 SPT (zamiast 1d6). Utrzymuje się 10 tur. (licząc od kolejnej tury Łowcy, do końca ostatniej tury).",
@@ -114,7 +114,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 3,
     },
     ciagly_ogien: {
-      id: "ciagly_ogien",
+      id: "school:strzelectwo:ciagly_ogien",
       name: "Ciągły Ogień",
       description:
         "Jeśli wykonałeś lub próbowałeś wykonać strzał podstawowy 3 tury pod rząd, w czwartej turze i każdej kolejnej (o ile wymagania pozostają spełnione) [po kolejnym strzale / próbie; maksymalnie raz na turę] możesz wystrzelić dodatkowe 2 strzały podstawowe jako darmową akcję. Szansa na trafienie tych strzałów, jak również ich szansa na trafienie krytyczne, są równe jedynie połowie tych wartości dla zwykłego strzału podstawowego, jak również z obrażeniami zmniejszonymi o -1. Strzały te nie mogą być wzmocnione zdolnościami i efektami typu „Wzmocnienie strzału”.",
@@ -123,7 +123,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 3,
     },
     celne_oko: {
-      id: "celne_oko",
+      id: "school:strzelectwo:celne_oko",
       name: "Celne oko",
       description:
         "Celowanie zwiększa obrażenia kolejnego strzału podstawowego o dodatkowe 1/20 PER. Trafienie krytyczne strzału podstawowego w cel „Znaku Łowcy” przywraca również 1 punkt Energii.",
@@ -132,7 +132,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 3,
     },
     strzaly_mocy: {
-      id: "strzaly_mocy",
+      id: "school:strzelectwo:strzaly_mocy",
       name: "Strzały Mocy",
       description:
         "Strzały podstawowe mogą przeszyć pierwszy trafiony cel. Jeśli strzał osiągnął co najmniej 3 stopnie sukcesu, może trafić kolejny cel linii. Taki strzał liczy się jako posiadający efekt Przeszycie (1). Dodatkowo trafiony cel może wykonywać reakcje, jakby był trafiony zwyczajnym strzałem podstawowym. Wykonywany jest jeden rzut na obrażenia na oba potencjalne cele.",
@@ -141,7 +141,7 @@ export const SCHOOL_STRZELECTWO = {
       krag: 3,
     },
     potrojny_wielostrzal: {
-      id: "potrojny_wielostrzal",
+      id: "school:strzelectwo:potrojny_wielostrzal",
       name: "Potrójny Wielostrzał",
       description:
         "Możesz zwiększyć ilość celów „Wielostrzału” do trzech, dopłacając do jego kosztu 1 punkt Energii. Awanse (4): Trafienie krytyczne może oddziaływać na obrażenia „Wielostrzału”.",

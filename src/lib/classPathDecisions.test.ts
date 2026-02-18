@@ -291,7 +291,7 @@ describe("classPathDecisions", () => {
     ]);
 
     const poisonFromPath = updated.abilities.abilities.find(
-      (ability) => ability.abilityId === "trucizny_na_bronie",
+      (ability) => ability.abilityId === "school:zabojstwo:trucizny_na_bronie",
     );
     const poisonFromBook = getClassAbilityBook("lotr").find(
       (ability) => ability.name === "Trucizny na Bronie",
@@ -307,12 +307,13 @@ describe("classPathDecisions", () => {
     );
     expect(
       updated.abilities.abilities.some(
-        (ability) => ability.abilityId === "herbalizm",
+        (ability) => ability.abilityId === "school:prawa_mikstur:herbalizm",
       ),
     ).toBe(true);
     expect(
       updated.abilities.abilities.some(
-        (ability) => ability.abilityId === "specyficzne_wywary",
+        (ability) =>
+          ability.abilityId === "school:prawa_mikstur:specyficzne_wywary",
       ),
     ).toBe(true);
     expect(updated.abilities.unlockedClassAbilitySchools).toContain(

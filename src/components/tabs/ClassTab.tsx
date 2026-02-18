@@ -1,5 +1,6 @@
 import { TalentsTable } from "@/components/TalentsTable";
 import { UiTile } from "@/components/UiTile";
+import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import {
   getRaceAbilityBook,
   getRaceOriginsById,
@@ -71,6 +72,49 @@ const statLabel = (stat: string, bonus: number): string => {
 
 const buildSkillGroupKey = (skills: SkillGrant[]): string =>
   skills.map((entry) => `${entry.name} (${entry.rank})`).join(", ");
+
+const formatOptionEffects = (option: PathDecisionOption): string[] => {
+  const effects: string[] = [];
+  const grants = option.grants;
+  if (!grants) return effects;
+
+  if (grants.statBonuses) {
+    for (const [stat, value] of Object.entries(grants.statBonuses)) {
+      effects.push(statLabel(stat, value ?? 0));
+    }
+  }
+
+  for (const selectable of grants.selectedCharacteristicBonuses ?? []) {
+    effects.push(
+      `+${selectable.amount} do wybranej cechy (${selectable.parameterId})`,
+    );
+  }
+
+  for (const skill of grants.skills ?? []) {
+    effects.push(`${skill.name} (${skill.rank})`);
+  }
+
+  for (const abilityGrant of grants.abilities ?? []) {
+    const abilityName = abilityGrant.ability?.name ?? abilityGrant.name;
+    if (!abilityName) continue;
+    effects.push(`Zdolność: ${abilityName}`);
+  }
+
+  for (const schoolId of grants.abilitySchoolUnlocks ?? []) {
+    const schoolName = ABILITY_SCHOOLS_BY_ID[schoolId]?.name ?? schoolId;
+    effects.push(`Odblokowanie szkoły zdolności: ${schoolName}`);
+  }
+
+  if (grants.resourceMaxBonuses) {
+    for (const [resource, value] of Object.entries(grants.resourceMaxBonuses)) {
+      effects.push(
+        `Maks. ${resource}: ${(value ?? 0) >= 0 ? "+" : ""}${value}`,
+      );
+    }
+  }
+
+  return effects;
+};
 
 const BonusSection = ({
   label,
@@ -560,6 +604,9 @@ export function ClassTab() {
                                 (candidate) =>
                                   candidate.optionId === option.optionId,
                               );
+                              const optionEffects = sourceOption
+                                ? formatOptionEffects(sourceOption)
+                                : [];
                               const hasAbilityGrant = Boolean(
                                 sourceOption?.grants?.abilities &&
                                   sourceOption.grants.abilities.length > 0,
@@ -616,6 +663,22 @@ export function ClassTab() {
                                       >
                                         {option.description}
                                       </Text>
+                                    ) : null}
+                                    {optionEffects.length > 0 ? (
+                                      <Stack gap={2}>
+                                        <Text size="xs" fw={600}>
+                                          Efekty:
+                                        </Text>
+                                        {optionEffects.map((effect) => (
+                                          <Text
+                                            key={`${record.decisionId}-${option.optionId}-${effect}`}
+                                            size="xs"
+                                            c="dimmed"
+                                          >
+                                            • {effect}
+                                          </Text>
+                                        ))}
+                                      </Stack>
                                     ) : null}
                                     {Object.entries(option.selectedParameters)
                                       .length > 0 ? (
@@ -681,29 +744,50 @@ export function ClassTab() {
                 onChange={(value) => setSelectedOptionIds(value ? [value] : [])}
               >
                 <Stack gap={8}>
-                  {activeDecision.options.map((option) => (
-                    <Radio
-                      key={option.optionId}
-                      value={option.optionId}
-                      label={
-                        <Stack gap={4}>
-                          <Group justify="space-between" align="center">
-                            <Text size="sm" fw={600}>
-                              {option.title}
-                            </Text>
-                            {renderOptionBadges(option)}
-                          </Group>
-                          <Text
-                            size="xs"
-                            c="dimmed"
-                            style={{ whiteSpace: "pre-wrap" }}
-                          >
-                            {option.description}
-                          </Text>
-                        </Stack>
-                      }
-                    />
-                  ))}
+                  {activeDecision.options.map((option) =>
+                    (() => {
+                      const optionEffects = formatOptionEffects(option);
+                      return (
+                        <Radio
+                          key={option.optionId}
+                          value={option.optionId}
+                          label={
+                            <Stack gap={4}>
+                              <Group justify="space-between" align="center">
+                                <Text size="sm" fw={600}>
+                                  {option.title}
+                                </Text>
+                                {renderOptionBadges(option)}
+                              </Group>
+                              <Text
+                                size="xs"
+                                c="dimmed"
+                                style={{ whiteSpace: "pre-wrap" }}
+                              >
+                                {option.description}
+                              </Text>
+                              {optionEffects.length > 0 ? (
+                                <Stack gap={2}>
+                                  <Text size="xs" fw={600}>
+                                    Efekty:
+                                  </Text>
+                                  {optionEffects.map((effect) => (
+                                    <Text
+                                      key={`${option.optionId}-${effect}`}
+                                      size="xs"
+                                      c="dimmed"
+                                    >
+                                      • {effect}
+                                    </Text>
+                                  ))}
+                                </Stack>
+                              ) : null}
+                            </Stack>
+                          }
+                        />
+                      );
+                    })(),
+                  )}
                 </Stack>
               </Radio.Group>
             ) : (
@@ -716,29 +800,50 @@ export function ClassTab() {
                 }
               >
                 <Stack gap={8}>
-                  {activeDecision.options.map((option) => (
-                    <Checkbox
-                      key={option.optionId}
-                      value={option.optionId}
-                      label={
-                        <Stack gap={4}>
-                          <Group justify="space-between" align="center">
-                            <Text size="sm" fw={600}>
-                              {option.title}
-                            </Text>
-                            {renderOptionBadges(option)}
-                          </Group>
-                          <Text
-                            size="xs"
-                            c="dimmed"
-                            style={{ whiteSpace: "pre-wrap" }}
-                          >
-                            {option.description}
-                          </Text>
-                        </Stack>
-                      }
-                    />
-                  ))}
+                  {activeDecision.options.map((option) =>
+                    (() => {
+                      const optionEffects = formatOptionEffects(option);
+                      return (
+                        <Checkbox
+                          key={option.optionId}
+                          value={option.optionId}
+                          label={
+                            <Stack gap={4}>
+                              <Group justify="space-between" align="center">
+                                <Text size="sm" fw={600}>
+                                  {option.title}
+                                </Text>
+                                {renderOptionBadges(option)}
+                              </Group>
+                              <Text
+                                size="xs"
+                                c="dimmed"
+                                style={{ whiteSpace: "pre-wrap" }}
+                              >
+                                {option.description}
+                              </Text>
+                              {optionEffects.length > 0 ? (
+                                <Stack gap={2}>
+                                  <Text size="xs" fw={600}>
+                                    Efekty:
+                                  </Text>
+                                  {optionEffects.map((effect) => (
+                                    <Text
+                                      key={`${option.optionId}-${effect}`}
+                                      size="xs"
+                                      c="dimmed"
+                                    >
+                                      • {effect}
+                                    </Text>
+                                  ))}
+                                </Stack>
+                              ) : null}
+                            </Stack>
+                          }
+                        />
+                      );
+                    })(),
+                  )}
                 </Stack>
               </Checkbox.Group>
             )}

@@ -55,15 +55,17 @@ export function applyGrants(
     };
     for (const ag of manifest.abilities) {
       const lower = ag.name.toLocaleLowerCase("pl-PL");
-      const alreadyOwned = abilities.abilities.some(
-        (a) => resolveAbility(a).name.toLocaleLowerCase("pl-PL") === lower,
-      );
+      const alreadyOwned = ag.abilityId
+        ? abilities.abilities.some((a) => a.abilityId === ag.abilityId)
+        : abilities.abilities.some(
+            (a) => resolveAbility(a).name.toLocaleLowerCase("pl-PL") === lower,
+          );
       if (!alreadyOwned) {
         abilities.abilities.push({
-          abilityId: undefined,
-          name: ag.name,
-          description: ag.description,
-          isPassive: ag.isPassive,
+          abilityId: ag.abilityId,
+          name: ag.abilityId ? undefined : ag.name,
+          description: ag.abilityId ? undefined : ag.description,
+          isPassive: ag.abilityId ? undefined : ag.isPassive,
           puCost: 0,
           hasHelperNote: undefined,
           helperNote: undefined,

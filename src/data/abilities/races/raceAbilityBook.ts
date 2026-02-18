@@ -2,6 +2,7 @@ import { RACE_ABILITY_BOOK_BY_ID as RAW_RACE_ABILITY_BOOK_BY_ID } from "@/data/a
 import type {
   RaceAbilityBook,
   RaceAbilityBookById,
+  RaceAbilityBookEntry,
   RaceOriginAbilityBook,
 } from "@/data/abilities/races/types";
 import { RACE_NAME } from "@/data/races";
@@ -10,12 +11,34 @@ import { normalizeLabel, toEntityId } from "@/lib/idUtils";
 const buildOriginId = (raceId: string, originName: string): string =>
   `${raceId}__${toEntityId(originName)}`;
 
+const withEntryIds = (
+  entries: readonly RaceAbilityBookEntry[],
+  scopePrefix: string,
+): RaceAbilityBookEntry[] => {
+  const slugCounts = new Map<string, number>();
+  return entries.map((entry) => {
+    const slug = toEntityId(entry.name);
+    const nextCount = (slugCounts.get(slug) ?? 0) + 1;
+    slugCounts.set(slug, nextCount);
+    const suffix = nextCount > 1 ? `_${nextCount}` : "";
+    return {
+      ...entry,
+      id: `${scopePrefix}:${slug}${suffix}`,
+    };
+  });
+};
+
 const withIds = (raceId: string, book: RaceAbilityBook): RaceAbilityBook => ({
   ...book,
   raceId,
+  baseAbilities: withEntryIds(book.baseAbilities, `race:${raceId}`),
   origins: book.origins.map<RaceOriginAbilityBook>((origin) => ({
     ...origin,
     originId: buildOriginId(raceId, origin.originName),
+    abilities: withEntryIds(
+      origin.abilities,
+      `origin:${raceId}:${toEntityId(origin.originName)}`,
+    ),
   })),
 });
 

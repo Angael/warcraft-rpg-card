@@ -120,3 +120,4 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
 ## TODO
 - Unify ability IDs across all system-granted abilities (race/origin/class/path/grants), not only class-school abilities.
 - Today, some system abilities still lack stable IDs (for example race/origin/grant-only entries), so they must be persisted with explicit `name`/`description` instead of ID-only references.
+- Revisit key-derived ID auto-generation for ability maps (e.g. deriving `id` from object key) only after introducing a type-safe pattern that does not widen keys via `Record<string, ...>`.

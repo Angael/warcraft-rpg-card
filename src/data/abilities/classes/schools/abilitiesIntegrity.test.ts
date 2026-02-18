@@ -49,14 +49,15 @@ describe("class abilities integrity", () => {
     ).toEqual([]);
   });
 
-  it("uses ability ids matching their keys in school definitions", () => {
+  it("uses ability ids matching school:id_key pattern", () => {
     const mismatches: string[] = [];
 
     for (const [schoolId, school] of Object.entries(ABILITY_SCHOOLS_BY_ID)) {
       for (const [abilityKey, ability] of Object.entries(school.abilities)) {
-        if (ability.id === abilityKey) continue;
+        const expected = `school:${schoolId}:${abilityKey}`;
+        if (ability.id === expected) continue;
         mismatches.push(
-          `${schoolId}.${abilityKey}: id is "${ability.id}" instead of "${abilityKey}"`,
+          `${schoolId}.${abilityKey}: id is "${ability.id}" instead of "${expected}"`,
         );
       }
     }

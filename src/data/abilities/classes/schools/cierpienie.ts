@@ -6,7 +6,7 @@ export const SCHOOL_CIERPIENIE = {
   name: "Cierpienie",
   abilities: {
     wyssanie_zycia: {
-      id: "wyssanie_zycia",
+      id: "school:cierpienie:wyssanie_zycia",
       name: "Wyssanie Życia",
       description:
         "Wystrzeliwuje magiczny pocisk, który zadaje obrażenia przebijające i przekazuje połowę wartości skradzionego Życia rzucającemu. Wróg musi wykonać darmowy test na „Wytrzymałość” – jeśli nie zda, obrażenia zdolności rosną o +1d4.",
@@ -15,7 +15,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 1,
     },
     cierpienie_podstawy_korzystania_z_rozdzek_i_kosturow: {
-      id: "cierpienie_podstawy_korzystania_z_rozdzek_i_kosturow",
+      id: "school:cierpienie:cierpienie_podstawy_korzystania_z_rozdzek_i_kosturow",
       name: "Podstawy korzystania z różdżek i kosturów",
       description:
         "Umożliwia postaci prawidłowe korzystanie z różdżek. Używanie Kostura zwiększa szansę na sukces „Uniku” i „Parady” o 5.",
@@ -24,7 +24,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 1,
     },
     agonia: {
-      id: "agonia",
+      id: "school:cierpienie:agonia",
       name: "Agonia",
       description:
         "Rzucasz klątwę na wroga, która sprawia, że otrzymuje prawdziwe obrażenia na koniec każdej tury.",
@@ -33,7 +33,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 1,
     },
     pryzmat_spaczenia: {
-      id: "pryzmat_spaczenia",
+      id: "school:cierpienie:pryzmat_spaczenia",
       name: "Pryzmat Spaczenia",
       description:
         "Rzucasz na wroga klątwę. Kiedy otrzyma on obrażenia od zdolności Czarnoksiężnika, połowa ich wartości (przed redukcją przez pancerz) zostanie zadana celom w rozbłysku. Efekt nie szkodzi Demonom.",
@@ -42,7 +42,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 1,
     },
     nawiedzenie: {
-      id: "nawiedzenie",
+      id: "school:cierpienie:nawiedzenie",
       name: "Nawiedzenie",
       description:
         "Wysyłasz pocisk mrocznych wizji, które wywołują u wroga test na Odwagę-10.",
@@ -51,7 +51,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 1,
     },
     kamien_zycia: {
-      id: "kamien_zycia",
+      id: "school:cierpienie:kamien_zycia",
       name: "Kamień Życia",
       description:
         "Zamykasz energię życiową istoty w postaci kryształu, kosztem jej życia. Można go użyć w celu przywrócenia sobie punktów Życia. Wymaga przeprowadzenia rytuału na istocie rozumnej posiadającej duszę. Nie można mieć przy sobie więcej niż 1+1/10 Poziomu kamieni Życia naraz. Wytworzenie:",
@@ -60,7 +60,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 1,
     },
     niestabilne_cierpienie: {
-      id: "niestabilne_cierpienie",
+      id: "school:cierpienie:niestabilne_cierpienie",
       name: "Niestabilne cierpienie",
       description:
         "[Wymagania: zdolność „Agonia”] Trafienie krytyczne wpływa na zdolność „Wyssanie Życia”: Zadaje 150% obrażeń i nakłada na cel zdolność „Agonia”.",
@@ -69,7 +69,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 1,
     },
     zepsuta_dusza: {
-      id: "zepsuta_dusza",
+      id: "school:cierpienie:zepsuta_dusza",
       name: "Zepsuta Dusza",
       description:
         "Powodzenie w rzuceniu zdolności zwiększa szansę na sukces pierwszej zdolności (której rzucania podejmiesz się) w następnej turze o 5.",
@@ -78,7 +78,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 1,
     },
     pietno_zepsucia: {
-      id: "pietno_zepsucia",
+      id: "school:cierpienie:pietno_zepsucia",
       name: "Piętno zepsucia",
       description:
         "Nakłada na wroga piętno. Kiedy otrzymuje on obrażenia, szansa na sukces jego akcji zmniejsza się do końca walki o 1 [Kumuluje się do maksymalnie 10].",
@@ -87,7 +87,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 2,
     },
     chmura_cierpienia: {
-      id: "chmura_cierpienia",
+      id: "school:cierpienie:chmura_cierpienia",
       name: "Chmura Cierpienia",
       description:
         "[Wymagania: zdolność „Agonia”] Wywołujesz na obszarze eksplozję mieszanki magii Fel i Pustki. Wszystkie istoty na obszarze otrzymują obrażenia przebijające i muszą wykonać darmowy test na „Koncentrację” (Koncentracja - 25). Jeśli go nie zdadzą, zostają objęci zdolnością „Agonia”.",
@@ -96,7 +96,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 2,
     },
     cierpienie_studnia_dusz: {
-      id: "cierpienie_studnia_dusz",
+      id: "school:cierpienie:cierpienie_studnia_dusz",
       name: "Studnia Dusz",
       description:
         "Czarnoksiężnik uczy się kontrolować Energię zmarłych dusz. Może przywołać je i próbować zmusić do udzielenia informacji (rzut na UM +/- modyfikator w zależności od mocy ducha). W przypadku pojedynczej duszy można próbować nie częściej niż raz na dzień.",
@@ -105,7 +105,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 2,
     },
     gra_chaosu: {
-      id: "gra_chaosu",
+      id: "school:cierpienie:gra_chaosu",
       name: "Gra Chaosu",
       description:
         "Skracasz czas rzucania następnej zdolności o czasie rzucania 1 tury lub większym której się podejmujesz w tej turze o 0,5 tury. Zmniejsza jednak szansę na sukces tej zdolności o 15. Można użyć nie częściej niż raz na 3 tury.",
@@ -114,7 +114,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 2,
     },
     zepsuta_sciezka: {
-      id: "zepsuta_sciezka",
+      id: "school:cierpienie:zepsuta_sciezka",
       name: "Zepsuta Ścieżka",
       description:
         "Wybierasz 3 punkty w zasięgu zdolności, które nie są zajmowane przez żadną istotę lub obiekt. Wytwarzasz na nich piętno widoczne tylko dla Ciebie. Kiedy jakaś istota wejdzie w jeden z punktów, wszystkie 3 punkty wybuchną energią zepsucia, stając się centrum obszaru (3). Wszystkie istoty na tych obszarach otrzymają obrażenia natychmiastowe przebijające, jak również zostaną objęte efektem obrażeń w czasie, który zadawać im będzie obrażenia przebijające przez 2 tury. Obrażenia różnych piętn nie kumulują się.",
@@ -123,7 +123,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 3,
     },
     oczy_inkwizytora: {
-      id: "oczy_inkwizytora",
+      id: "school:cierpienie:oczy_inkwizytora",
       name: "Oczy Inkwizytora",
       description:
         "Pasywna: Twoim narządem wzroku stają się dwie kule mocy Fel – Oczy Inkwizytora [by wykupić zdolność wymagany brak fizycznego narządu wzroku]. Kule nie są fizycznie połączone z twoim ciałem, łączą się jednak z twoim umysłem. Kule te mają średnie około 15 cm i liczą się jako obiekty bardzo małe. Kąt widzenia Oczu Inkwizytora jest niemal identyczny z oryginalnymi oczami. Oczy mogą dzielić z Tobą zajmowane pole, lub oddalić się od Ciebie na odległość maksymalnie 5 j. – mogą swobodnie latać w tym promieniu: przemieszczenie oka jest akcją darmową, jednak nie możesz przemieścić ponownie oka do początku swojej kolejnej tury. Oczy liczą się jako elementy ciała postaci. Akcja ofensywa przeciw oku jest równoznaczna z akcją ofensywną przeciw Czarnoksiężnikowi, jednak z racji na bardzo mały rozmiar obiektu, szansa na sukces akcji typu „atak” i „strzał” mają karę do szansy na trafienie o wartości -10. Jeśli Czarnoksiężnik i jego Oko zostają objęci zdolnością obszarową, efekt nie mnoży się, gdyż liczą się oni jako jedna istota (wyjątek stanowią zdolności, których efekt zależy od ilości pól objętych obszarem, a Oczy nie dzielą aktualnie pola z Czarnoksiężnikiem. Nie można objąć zarówno Oka jak i Czarnoksiężnika efektem zwiększającym liczbę celów objętych efektem (np. „Rozpłatanie” czy „Wielostrzał”, gdyż Czarnoksiężnik i Oko Inkwizytora liczą się jako jedna istota. Aktywna – „Spojrzenie Inkwizytora”: wystrzeliwujesz promień Energii z jednego z Oczu Inkwizytora. Zasięg zdolności jest liczony od obecnej pozycji Oka. Po użyciu tej zdolności (niezależnie od sukcesu rzutu na sukces) z jednego Oka, możesz jako akcję darmową powtórzyć użycie tej zdolności jako akcję darmową i wystrzelić z drugiego Oka Inkwizytora, jednak z szansą na sukces zmniejszoną o -15. Użycie „Spojrzenia Inkwizytora” liczy się jako akcja typu „Inne”. Z pojedynczego Oka można próbować oddać wystrzał nie więcej niż raz na turę.",
@@ -132,7 +132,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 3,
     },
     dusza_spaczona_magia_otchlani: {
-      id: "dusza_spaczona_magia_otchlani",
+      id: "school:cierpienie:dusza_spaczona_magia_otchlani",
       name: "Dusza Spaczona Magią Otchłani",
       description:
         "[Wymagania: zdolność „Zepsuta Dusza”] Powodzenie w rzucaniu zdolności zwiększa szansę na sukces pierwszej zdolności (której rzucania podejmiesz się) w kolejnej turze o dodatkowe +5, jak również zwiększa obrażenia tej zdolności o +1.",
@@ -141,7 +141,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 3,
     },
     wyssanie_duszy: {
-      id: "wyssanie_duszy",
+      id: "school:cierpienie:wyssanie_duszy",
       name: "Wyssanie Duszy",
       description:
         "Pozbawienie wroga przytomności lub zabicie go zdolnością „Wyssanie Życia” przywraca dodatkowo 1d4 Energii. Jeśli używasz „Wyssania Życia” na istotę objętą „Agonią”, „Wyssanie Życia” zada obrażenia zwiększone o 1d4.",
@@ -150,7 +150,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 3,
     },
     ziarno_zepsucia: {
-      id: "ziarno_zepsucia",
+      id: "school:cierpienie:ziarno_zepsucia",
       name: "Ziarno Zepsucia",
       description:
         "Kiedy trafiasz przeciwnika akcją ofensywną, możesz przekląć go (do użycia raz na turę). Obejmujesz go efektem obrażeń w czasie (1), który zada 1 punkt obrażeń prawdziwych na początku jego tury. Pierwsza kolejna akcja celu (nie reakcja) będzie miała szansę na sukces zmniejszoną o 5.",
@@ -159,7 +159,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 3,
     },
     aura_zepsucia: {
-      id: "aura_zepsucia",
+      id: "school:cierpienie:aura_zepsucia",
       name: "Aura Zepsucia",
       description:
         "Każdy przeciwnik, który rozpoczyna turę na polach wokół Czarnoksiężnika, otrzymuje klątwę „Zepsucie” na okres 2 tur. „Zepsucie” zadaje obrażenia w czasie na początku tury objętego celu [1/20 INT, prawdziwe]. Kolejne nałożenie „Zepsucia” nie powoduje kumulacji efektu klątwy, a jedynie odświeżenie czasu jego trwania. Zdolność „Wyssanie Życia” nakłada na wroga ładunek „Zepsucia”.",
@@ -168,7 +168,7 @@ export const SCHOOL_CIERPIENIE = {
       krag: 3,
     },
     upiorna_osobliwosc: {
-      id: "upiorna_osobliwosc",
+      id: "school:cierpienie:upiorna_osobliwosc",
       name: "Upiorna Osobliwość",
       description:
         "Nakłada na wroga piętno. Jeśli w ciągu tury zadałeś mu przynajmniej 10 obrażeń, na jej koniec regenerujesz 1+1/20 STA Życia. Działa przez 5 tur. Kiedy cel zginie, przywracasz sobie 4 punkty Energii. Efektem może być objęty na raz maksymalnie 1 cel.",

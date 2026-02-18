@@ -1,4 +1,5 @@
 export interface RaceAbilityBookEntry {
+  id?: string;
   name: string;
   description: string;
   isPassive: boolean;

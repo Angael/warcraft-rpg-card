@@ -6,7 +6,7 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
   name: "Księga Kosmosu",
   abilities: {
     wywyzszenie_konstelara: {
-      id: "wywyzszenie_konstelara",
+      id: "school:ksiega_kosmosu:wywyzszenie_konstelara",
       name: "Wywyższenie Konstelara",
       description:
         "Twoje ciało staje się złożone jedynie z Mocy Tajemnej. Od tej pory nie masz wartości Punktów Życia; za każdym razem, kiedy otrzymujesz obrażenia, zmniejszają one twoją wartość Punktów Energii. Zyskujesz nowy wzór na Energię, który równy jest: 𝐩𝐨𝐳𝐢𝐨𝐦 𝐱 (𝐒𝐏𝐓+𝐒𝐓𝐀) 1/5 STA + 1/5 SPT + + 10 (mały) lub 12 (średni) lub 14 (duży). 𝟐𝟎 Wszystkie zdolności i efekty, które przywracają punkty Życia, zamiast tego przywracają Ci Energię, jednak jedynie 50% wartości (jeśli efekt przywróciłby Ci 12 Życia, przywróci zamiast tego 6 Energii, minimum 1). Nie musisz (i nie możesz) jeść, pić, spać ani oddychać. Ilekroć umrzesz na Planie Rzeczywistym, twoja esencja wraca do Wymiaru Porządku, skąd może zostać przywołana (1 Punkt Przygotowania, 30 minut czasu) przez Przyjazną Ci postać z Sztuką Magiczną na poziomie 3 (możesz odmówić przywołania).",
@@ -15,7 +15,7 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
       krag: 1,
     },
     podroze_przez_wielka_ciemnosc_miedzy_swiatami: {
-      id: "podroze_przez_wielka_ciemnosc_miedzy_swiatami",
+      id: "school:ksiega_kosmosu:podroze_przez_wielka_ciemnosc_miedzy_swiatami",
       name: "Podróże przez Wielką Ciemność między Światami",
       description:
         "[Brak kosztu PU; Wymagania: INT >/= 60] Twoja „Teleportacja” i „Portal” mogą prowadzić do dowolnego znanego Ci miejsca w Stworzeniu. Niezależnie od dystansu, koszt użycia „Portalu” i wymagany przez niego test na „Koncentrację” lub „Wytrzymałość” odpowiadają Stopniowi 1. tej zdolności. Jeśli chcesz objąć tymi zdolnościami inną planetę lub inny wymiar, czas rzucania tych zdolności wydłuża się o minutę.",
@@ -24,7 +24,7 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
       krag: 1,
     },
     ucielesnienie_magii_tajemnej: {
-      id: "ucielesnienie_magii_tajemnej",
+      id: "school:ksiega_kosmosu:ucielesnienie_magii_tajemnej",
       name: "Ucieleśnienie Magii Tajemnej",
       description:
         "Zmniejsza koszt Energii wszystkich zdolności (z twojej pierwotnej klasy) o 1. Zwiększa o +1 wartość obrażeń ze zdolności zadających obrażenia od Mocy Tajemnej. Zyskujesz nowy zasób – Kosmiczną Moc (KM), który to zasób jest wykorzystywany do używania niektórych potężnych zdolności z Księgi Kosmosu. Ilość Kosmicznej Mocy równa jest 1/5 INT. Na początku każdego dnia, regenerujesz 1d4+1 punktów KM. KRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 20-tego]",
@@ -33,7 +33,7 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
       krag: 2,
     },
     plaszcz_mglawicy: {
-      id: "plaszcz_mglawicy",
+      id: "school:ksiega_kosmosu:plaszcz_mglawicy",
       name: "Płaszcz Mgławicy",
       description:
         "Otaczasz się niebiańską opoką, która zapewnia Ci 15% szansy na blok lub zwiększa twoją obecną szansę na blok o +7%.",
@@ -42,7 +42,7 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
       krag: 2,
     },
     kolapsar: {
-      id: "kolapsar",
+      id: "school:ksiega_kosmosu:kolapsar",
       name: "Kolapsar",
       description:
         "[Wymagania: (mag): zdolność „Tajemny Wybuch] Wzmacniasz swój następny „Tajemny Wybuch” mocą zapadającej się gwiazdy. Zada ona obrażenia przebijające, które dodatkowo będą wzmocnione o +2d4 obrażeń.",
@@ -51,7 +51,7 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
       krag: 2,
     },
     manipulacja_energia_prozni: {
-      id: "manipulacja_energia_prozni",
+      id: "school:ksiega_kosmosu:manipulacja_energia_prozni",
       name: "Manipulacja Energią Próżni",
       description:
         "Wytwarzasz obszar zmienionej energii próżni, w którego centrum znajdujesz się (w momencie wytworzenia, obszar nie przesuwa się jednak wraz z ruchami Konstelara). Granice obszaru stanowią niestabilne fluktuacje Magii Tajemnej – każda istota, która pragnie wejść lub opuścić strefę, musi zdać test na Wytrzymałość – jeśli nie zda otrzymuje 3d6+1/20 INT natychmiastowych obrażeń przebijających, jeśli zaś zda otrzymuje połowę tych obrażeń. Sam obszar wewnątrz, może być przez Ciebie zmodyfikowany – przy rzuceniu, wybierz 2 z poniższych efektów, by objąć nimi wnętrze obszaru: - wszystkie istoty zaczynające swoją turę na obszarze strefy, regenerują dodatkowo 1 punkt Energii - wszystkie istoty zaczynające swoją turę na obszarze strefy, tracą 1 punkt Energii (nie dotyczy Konstelara) - wszystkie istoty zaczynające swoją turę na obszarze strefy, zyskują spowolnienie (1,1) (nie dotyczy Konstelara) - na początku każdej kolejki inicjatywy na obszarze strefy dochodzi do wybuchu energii tajemnej. Każda obecna istota musi wykonać test na „Koncentrację” - jeśli nie zda, otrzymuje 2d4 natychmiastowych obrażeń prawdziwych, jeśli zda otrzymuje połowę tej wartości (nie dotyczy Konstelara) - zmniejsza szansę na sukces wszystkich akcji i reakcji (z wyjątkiem reakcji darmowych, jak np. „blok”) istot przebywających na obszarze o -15 (nie dotyczy Konstelara) Jeśli Konstelar opuści obszar zdolności przed jej zakończeniem, zdolność przestaje działać.",
@@ -60,7 +60,7 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
       krag: 2,
     },
     supernowa: {
-      id: "supernowa",
+      id: "school:ksiega_kosmosu:supernowa",
       name: "Supernowa",
       description:
         "[jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU] Zbierasz energię kosmosu, by imitować wybuch gwiazdy. Zdolność po użyciu posiada 3 etapy: po użyciu, zadajesz natychmiastowe obrażenia prawdziwe na obszarze rozbłysku. Następnie, do swojej kolejnej tury pokrywasz się oślepiającym światłem dającym Ochronę (10). Na początku kolejnej tury, znikasz, niczym upadła gwiazda – możesz wykonać darmowy test na „Ukrycie”, nawet na otwartym terenie (Ukrycie magiczne).",

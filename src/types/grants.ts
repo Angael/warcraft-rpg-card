@@ -3,6 +3,7 @@ import type { Characteristic } from "@/types/enums";
 export type GrantSource = "race" | "origin" | "class" | "path";
 
 export interface AbilityGrant {
+  abilityId?: string;
   name: string;
   description: string;
   isPassive: boolean;

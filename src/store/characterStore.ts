@@ -397,7 +397,10 @@ const saveToStorage = (character: Character) => {
   try {
     const payload = toPersistedCharacter(character);
     if (IS_DEV_MODE) {
-      console.debug("[characterStore] Persist payload", payload);
+      console.log(
+        "[characterStore] Persist payload",
+        structuredClone(payload.character),
+      );
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch (error) {

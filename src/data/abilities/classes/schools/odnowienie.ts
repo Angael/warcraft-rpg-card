@@ -6,7 +6,7 @@ export const SCHOOL_ODNOWIENIE = {
   name: "Odnowienie",
   abilities: {
     gwaltowny_wzrost: {
-      id: "gwaltowny_wzrost",
+      id: "school:odnowienie:gwaltowny_wzrost",
       name: "Gwałtowny wzrost",
       description:
         "Pobudzasz tkanki celu do szybszej regeneracji. Przywracasz sojusznikowi punkty Życia. Użyte na roślinach powoduje jej szybsze dojrzewanie. Im większa roślina, tym więcej użyć potrzeba do osiągnięcia widocznych efektów. Użyte na starszych roślinach przywraca im część sił witalnych.",
@@ -15,7 +15,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 1,
     },
     orzezwienie: {
-      id: "orzezwienie",
+      id: "school:odnowienie:orzezwienie",
       name: "Orzeźwienie",
       description:
         "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury.",
@@ -25,7 +25,7 @@ export const SCHOOL_ODNOWIENIE = {
       isStarter: true,
     },
     dar_natury: {
-      id: "dar_natury",
+      id: "school:odnowienie:dar_natury",
       name: "Dar Natury",
       description:
         "Natura udziela celowi swoją oczyszczającą moc. Zdejmujesz z celu jeden (wybrany) negatywny efekt magiczny, klątwę, obrażenia w czasie lub chorobę.",
@@ -34,7 +34,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 1,
     },
     uzdrawiajacy_dotyk: {
-      id: "uzdrawiajacy_dotyk",
+      id: "school:odnowienie:uzdrawiajacy_dotyk",
       name: "Uzdrawiający Dotyk",
       description:
         "Używasz mocy życia, by przywrócić sojusznikowi punkty Życia przy kontakcie. Użyte na Nieumarłym, zamiast tego zada obrażenia.",
@@ -43,7 +43,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 1,
     },
     sadzonki: {
-      id: "sadzonki",
+      id: "school:odnowienie:sadzonki",
       name: "Sadzonki",
       description:
         "Przywołujesz 3 Sadzonki na wybranych polach w zasięgu. Rozpoczynają one jako nieaktywne i na początku każdej tury Druida mają szansę obudzić się. Kiedy Sadzonki obudzą się na początku tury Druida, mogą wykonywać swoje akcje od razu po tym, jak Druid wykona swoje. [Po użyciu tej zdolności, możesz za kolejne 0,5 tury ponowić rzucanie „Sadzonek” mimo, że są to akcje tego samego typu.]",
@@ -52,7 +52,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 1,
     },
     zywe_korzenie: {
-      id: "zywe_korzenie",
+      id: "school:odnowienie:zywe_korzenie",
       name: "Żywe korzenie",
       description:
         "Przywołujesz korzenie, które zadają obrażenia prawdziwe i spowalniają wroga.",
@@ -61,7 +61,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 1,
     },
     oplatujace_korzenie: {
-      id: "oplatujace_korzenie",
+      id: "school:odnowienie:oplatujace_korzenie",
       name: "Oplątujące korzenie",
       description: "Z ziemi powstają korzenie, które chwytają cel.",
       isPassive: false,
@@ -69,7 +69,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 1,
     },
     strefa_korzeni: {
-      id: "strefa_korzeni",
+      id: "school:odnowienie:strefa_korzeni",
       name: "Strefa Korzeni",
       description:
         "[Wymagania: zdolność „Oplątujące korzenie”] Wszystkie cele na obszarze zostają spętane przez korzenie.",
@@ -78,7 +78,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 1,
     },
     dar_dzikich_ostepow: {
-      id: "dar_dzikich_ostepow",
+      id: "school:odnowienie:dar_dzikich_ostepow",
       name: "Dar Dzikich Ostępów",
       description:
         "Wzmacniasz wybranego sojusznika, zapewniając mu osłonę oraz zwiększając zadawane przez niego obrażenia od ataków podstawowych na okres 2 tur.",
@@ -87,7 +87,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 2,
     },
     nasycenie: {
-      id: "nasycenie",
+      id: "school:odnowienie:nasycenie",
       name: "Nasycenie",
       description:
         "Na koniec tury odzyskujesz 1 punkt Energii za każde 4 punkty Energii zużyte w tej turze.",
@@ -96,7 +96,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 2,
     },
     opieka_lasu: {
-      id: "opieka_lasu",
+      id: "school:odnowienie:opieka_lasu",
       name: "Opieka Lasu",
       description:
         "Akcja reakcji przeciwko potężnym zaklęciom wroga. Daje wszystkim sprzymierzeńcom w zasięgu dodatkowe punkty pancerza, które zredukują obrażenia od zaklęcia, przeciwko któremu użyta jest ta reakcja.",
@@ -105,7 +105,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 2,
     },
     omen_przejrzystosci: {
-      id: "omen_przejrzystosci",
+      id: "school:odnowienie:omen_przejrzystosci",
       name: "Omen Przejrzystości",
       description:
         "Zdejmujesz z wszystkich sojuszników wokół ciebie w zasięgu 3j. jeden (wybrany) negatywny efekt magiczny, klątwę, obrażenia w czasie lub chorobę.",
@@ -114,7 +114,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 2,
     },
     strefa_orzezwienia: {
-      id: "strefa_orzezwienia",
+      id: "school:odnowienie:strefa_orzezwienia",
       name: "Strefa Orzeźwienia",
       description:
         "Orzeźwienie działa na wszystkich sprzymierzeńców sąsiadujących z wybranym celem.",
@@ -123,7 +123,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 3,
     },
     cierniste_pociski: {
-      id: "cierniste_pociski",
+      id: "school:odnowienie:cierniste_pociski",
       name: "Cierniste Pociski",
       description:
         "[Wymagania: zdolność „Nasionka”] Wypuszczasz we wroga pociski stworzone z żywych roślin. Pozostawia na wrogu 2 „Nasionka”.",
@@ -132,7 +132,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 3,
     },
     znak_natury: {
-      id: "znak_natury",
+      id: "school:odnowienie:znak_natury",
       name: "Znak natury",
       description:
         "Na początku walki wybierasz cel (nie siebie). Na koniec swojej tury, regeneruje on 1/20 SPT Życia.",
@@ -141,7 +141,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 3,
     },
     ukojenie: {
-      id: "ukojenie",
+      id: "school:odnowienie:ukojenie",
       name: "Ukojenie",
       description: "Wszyscy sojusznicy wokół Druida zostają uzdrowieni.",
       isPassive: false,
@@ -149,7 +149,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 3,
     },
     nasionka: {
-      id: "nasionka",
+      id: "school:odnowienie:nasionka",
       name: "Nasionka",
       description:
         "Druid rozkłada ręce i wypuszcza dookoła nasiona przepełnione mocą natury. Może rozdzielić je na cele w zasięgu – zarówno sojuszników, jak i wrogów [można użyć na sobie]. Na raz, nie możesz nałożyć na 1 cel więcej niż 5 Nasionek. Nasionka mogą zostać „oczyszczone” ze swojego celu. Jeśli na 1 celu znajdują się przynajmniej 3 Nasionka, 3 Nasionka zostają automatycznie zużyte, by wywołać 1 z poniższych efektów [wybiera Druid]:  Zrośnięcie Ran – przywraca istocie 1d4+1 Życia.  Wrośnięcie w Ciało – zadaje istocie 1d4+1 obrażeń prawdziwych.  Lotki – zwiększa zasięg ruchów celu do końca jej najbliższej tury o +1/+1/+2.  Zakorzenianie – wywołuje „Spętanie” celu na okres 1 tury.  Wyssanie Zła – wywołuje Oczyszczenie istoty z negatywnych efektów.",
@@ -158,7 +158,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 3,
     },
     krag_zycia: {
-      id: "krag_zycia",
+      id: "school:odnowienie:krag_zycia",
       name: "Krąg Życia",
       description:
         "Tworzysz krąg z połyskującej, życiodajnej energii, uzdrawiając zarówno sojuszników jak i wrogów, o ile są istotami żywymi. Pierścień pozostaje w miejscu na kolejnej dwie tury Druida. Jeśli jednostka objęta jest zdolnością w momencie rzucania lub po przekroczeniu pola pierścienia w późniejszych turach, dane pole znika, przywracając punkty życia istocie (nie Nieumarły, nie Konstrukt). Dana jednostka może zniszczyć wiele pól w jednej turze, jednak odzyskanie życia może wystąpić maksymalnie (1+1/10 Poziomu celu) razy na turę. Nieumarli nie odzyskują życia, lecz zużywają pole. Konstrukty nie oddziałują z Kręgiem Życia.",
@@ -167,7 +167,7 @@ export const SCHOOL_ODNOWIENIE = {
       krag: 3,
     },
     orzezwiajaca_moc_natury: {
-      id: "orzezwiajaca_moc_natury",
+      id: "school:odnowienie:orzezwiajaca_moc_natury",
       name: "Orzeźwiająca Moc Natury",
       description:
         "Wzmacnia kolejną użytą zdolność „Orzeźwienie”. Obejmie ona swój cel jednym z poniższych efektów (w przypadku objęcia zdolnością więcej niż jednej postaci, dla wszystkich wybierany jest ten sam efekt). Efekty utrzymują się na celu do 2 tur.  Życiodajne Orzeźwienie – następna zdolność lecząca (rzucona przez Druida) przywróci celowi 150% punktów Życia.  Chłonięcie Orzeźwienia – pierwsza zdolność lecząca, jaką Druid będzie chciał wyprowadzić w cel, będzie miała czas rzucania skrócony o 0,5 tury (jeśli zdolność ma uzdrowić więcej niż jeden cel, ten efekt na nią nie wpłynie).  Orzeźwiający Pęd – cel będzie mógł wykonać w swojej najbliższej turze 1 darmową akcję „Ruch”.",
