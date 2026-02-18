@@ -2,7 +2,7 @@ import {
   type ClassAbilityBookEntry,
   getClassAbilityBook,
 } from "@/data/abilities/classes/classAbilityBook";
-import { CLASS_ID, isClassId, type ClassId } from "@/types/enums";
+import { CLASS_ID, type ClassId, isClassId } from "@/types/enums";
 
 export interface SkillGrant {
   name: string;
@@ -229,9 +229,10 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
 };
 
 const CLASS_STARTING_DATA_BY_ID: Record<ClassId, ClassStartingData> =
-  Object.fromEntries(
-    Object.entries(CLASS_STARTING_DATA),
-  ) as Record<ClassId, ClassStartingData>;
+  Object.fromEntries(Object.entries(CLASS_STARTING_DATA)) as Record<
+    ClassId,
+    ClassStartingData
+  >;
 
 export const getClassStartingData = (
   classId: string,

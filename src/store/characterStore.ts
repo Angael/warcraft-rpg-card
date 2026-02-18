@@ -26,11 +26,11 @@ import type { PendingPathDecision } from "@/types/classProgression";
 import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
 import {
+  type AbilitySchoolId,
   SIZES,
+  type Size,
   isAbilitySchoolId,
   isClassId,
-  type AbilitySchoolId,
-  type Size,
 } from "@/types/enums";
 import type {
   Ability,

@@ -21,15 +21,9 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
             statBonuses: { AGY: 3, INT: 4 },
             abilitySchoolUnlocks: [ABILITY_SCHOOL_ID.prawa_mikstur],
             abilities: [
-              {
-                ability: SCHOOL_PRAWA_MIKSTUR.abilities.herbalizm,
-              },
-              {
-                ability: SCHOOL_ZABOJSTWO.abilities.trucizny_na_bronie,
-              },
-              {
-                ability: SCHOOL_PRAWA_MIKSTUR.abilities.specyficzne_wywary,
-              },
+              { ability: SCHOOL_PRAWA_MIKSTUR.abilities.herbalizm },
+              { ability: SCHOOL_ZABOJSTWO.abilities.trucizny_na_bronie },
+              { ability: SCHOOL_PRAWA_MIKSTUR.abilities.specyficzne_wywary },
               {
                 name: "Trwałe Trucizny",
                 description:

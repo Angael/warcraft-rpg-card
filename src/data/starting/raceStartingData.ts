@@ -1,3 +1,11 @@
+import {
+  ORIGIN_ID,
+  type OriginId,
+  RACE_ID,
+  type RaceId,
+  isOriginId,
+  isRaceId,
+} from "@/types/enums";
 /**
  * Starting stat bonuses and skills for each race and origin.
  * Source: warcraft-rpg-9.2.0.txt (race descriptions)
@@ -6,14 +14,6 @@
  * This file only tracks stats and skill grants.
  */
 import type { SkillGrant } from "./classStartingData";
-import {
-  ORIGIN_ID,
-  RACE_ID,
-  isOriginId,
-  isRaceId,
-  type OriginId,
-  type RaceId,
-} from "@/types/enums";
 
 export interface RaceStartingData {
   stats: Partial<Record<string, number>>;

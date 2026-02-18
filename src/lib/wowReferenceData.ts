@@ -3,10 +3,10 @@ import { RACE_NAME } from "@/data/races";
 import { normalizeLabel } from "@/lib/idUtils";
 import {
   CLASS_ID,
-  isClassId,
-  isRaceId,
   type ClassId,
   type RaceId,
+  isClassId,
+  isRaceId,
 } from "@/types/enums";
 
 export const WOW_CLASSES = Object.values(CLASS_NAME);
@@ -55,7 +55,9 @@ export const getWowRaceNameById = (raceId: string): string | null =>
 
 export const isKnownWowClass = (value: string): value is WowClass => {
   const normalized = normalizeLabel(value);
-  return WOW_CLASSES.some((className) => normalizeLabel(className) === normalized);
+  return WOW_CLASSES.some(
+    (className) => normalizeLabel(className) === normalized,
+  );
 };
 
 export const isKnownWowRace = (value: string): boolean => {
@@ -63,7 +65,9 @@ export const isKnownWowRace = (value: string): boolean => {
   return WOW_RACES.some((raceName) => normalizeLabel(raceName) === normalized);
 };
 
-export const getDefaultEnergyResourceNameForClass = (classId: string): string =>
+export const getDefaultEnergyResourceNameForClass = (
+  classId: string,
+): string =>
   isClassId(classId) && WOW_CLASSES_WITH_GNIEW.includes(classId)
     ? "Gniew"
     : "Energia";

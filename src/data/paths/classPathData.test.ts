@@ -15,7 +15,9 @@ describe("CLASS_PATH_DEFINITIONS coverage", () => {
     );
 
     const missing: string[] = [];
-    for (const [classId, classPathIds] of Object.entries(CLASS_PATH_IDS_BY_CLASS)) {
+    for (const [classId, classPathIds] of Object.entries(
+      CLASS_PATH_IDS_BY_CLASS,
+    )) {
       for (const classPathId of classPathIds) {
         const pathName = CLASS_PATH_NAME[classPathId];
         const key = `${classId}::${normalize(pathName)}`;

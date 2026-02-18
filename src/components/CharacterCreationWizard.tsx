@@ -4,6 +4,11 @@ import {
   getRaceAbilityBook,
   getRaceOriginsById,
 } from "@/data/abilities/races/raceAbilityBook";
+import {
+  CLASS_PATH_NAME,
+  getClassPathIdsForClass,
+  getClassPathNameById,
+} from "@/data/classPaths";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import {
@@ -22,11 +27,6 @@ import {
   getClassPathDefinition,
   getPathDecisionForLevel,
 } from "@/lib/classPathDecisions";
-import {
-  CLASS_PATH_NAME,
-  getClassPathIdsForClass,
-  getClassPathNameById,
-} from "@/data/classPaths";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { applyGrants } from "@/lib/grants";
 import { toEntityId } from "@/lib/idUtils";
@@ -337,7 +337,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   }, [raceAbilityBook, selectedOrigin]);
 
   const selectedClassName = useMemo(
-    () => (isClassId(selectedClass) ? WOW_CLASS_NAMES_BY_ID[selectedClass] : ""),
+    () =>
+      isClassId(selectedClass) ? WOW_CLASS_NAMES_BY_ID[selectedClass] : "",
     [selectedClass],
   );
   const classStartingData = useMemo(

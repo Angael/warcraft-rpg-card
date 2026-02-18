@@ -1,8 +1,8 @@
+import { CLASS_NAME } from "@/data/classes";
 import {
   CLASS_BUM_FORMULA_BY_CLASS,
   calculateClassBUM,
 } from "@/lib/calculations";
-import { CLASS_NAME } from "@/data/classes";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, NumberInput, Stack, Text, Tooltip } from "@mantine/core";

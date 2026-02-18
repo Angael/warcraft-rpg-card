@@ -1,8 +1,8 @@
 import { ExperiencePanel } from "@/components/ExperiencePanel";
 import { UiTile } from "@/components/UiTile";
 import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
-import { CLASS_NAME } from "@/data/classes";
 import { getClassPathNameById } from "@/data/classPaths";
+import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";

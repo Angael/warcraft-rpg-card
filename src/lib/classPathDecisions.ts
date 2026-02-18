@@ -1,5 +1,5 @@
-import { CLASS_NAME } from "@/data/classes";
 import { getClassPathNameById } from "@/data/classPaths";
+import { CLASS_NAME } from "@/data/classes";
 import {
   CLASS_PATH_DEFINITIONS,
   type ClassPathDecisionDefinition,
@@ -18,9 +18,9 @@ import type {
 } from "@/types/classProgression";
 import {
   CHARACTERISTICS,
+  type Characteristic,
   isAbilitySchoolId,
   isClassId,
-  type Characteristic,
 } from "@/types/enums";
 
 const isCharacteristic = (value: string): value is Characteristic =>
@@ -73,7 +73,8 @@ const hasDecisionForLevel = (
   records: PathDecisionRecord[],
   pathId: string,
   level: number,
-): boolean => records.some((entry) => entry.pathId === pathId && entry.level === level);
+): boolean =>
+  records.some((entry) => entry.pathId === pathId && entry.level === level);
 
 const hasPendingDecisionForLevel = (
   pending: PendingPathDecision[],
@@ -358,7 +359,11 @@ export const buildPendingPathDecisions = (
     level <= toLevelInclusive;
     level += 1
   ) {
-    const decisionDef = getPathDecisionForLevel(character.classId, pathId, level);
+    const decisionDef = getPathDecisionForLevel(
+      character.classId,
+      pathId,
+      level,
+    );
     if (!decisionDef) continue;
     const decisionId = buildDecisionId(pathId, level);
     if (

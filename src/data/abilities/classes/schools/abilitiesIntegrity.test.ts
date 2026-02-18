@@ -1,5 +1,5 @@
-import { ABILITY_SCHOOLS_BY_ID } from "./index";
 import { describe, expect, it } from "vitest";
+import { ABILITY_SCHOOLS_BY_ID } from "./index";
 
 const isWrappedInQuotes = (value: string): boolean => {
   const trimmed = value.trim();

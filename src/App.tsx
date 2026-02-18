@@ -1,14 +1,14 @@
 import "@mantine/core/styles.css";
 import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
-import { CLASS_NAME } from "@/data/classes";
-import { RACE_NAME } from "@/data/races";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { ClassTab } from "@/components/tabs/ClassTab";
 import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { SkillsTab } from "@/components/tabs/SkillsTab";
+import { CLASS_NAME } from "@/data/classes";
+import { RACE_NAME } from "@/data/races";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Button,
@@ -56,7 +56,9 @@ function App() {
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const characterName = useCharacterStore((state) => state.character.name);
   const characterRaceId = useCharacterStore((state) => state.character.raceId);
-  const characterClassId = useCharacterStore((state) => state.character.classId);
+  const characterClassId = useCharacterStore(
+    (state) => state.character.classId,
+  );
   const characterRace =
     RACE_NAME[characterRaceId as keyof typeof RACE_NAME] ?? "";
   const characterClass =

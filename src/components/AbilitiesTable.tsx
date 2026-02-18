@@ -1,11 +1,11 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
 import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
-import { CLASS_NAME } from "@/data/classes";
 import {
   getRaceAbilityBook,
   getRaceOrigins,
 } from "@/data/abilities/races/raceAbilityBook";
+import { CLASS_NAME } from "@/data/classes";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Ability } from "@/types/schemas";
 import {
@@ -294,14 +294,8 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     setModalOpen(true);
   };
 
-  const raceBook = useMemo(
-    () => getRaceAbilityBook(raceId),
-    [raceId],
-  );
-  const raceOrigins = useMemo(
-    () => getRaceOrigins(raceId),
-    [raceId],
-  );
+  const raceBook = useMemo(() => getRaceAbilityBook(raceId), [raceId]);
+  const raceOrigins = useMemo(() => getRaceOrigins(raceId), [raceId]);
   const classBook = useMemo(
     () => getClassAbilityBook(classId, unlockedClassAbilitySchools),
     [classId, unlockedClassAbilitySchools],

@@ -4,8 +4,8 @@ import type {
   RaceAbilityBookById,
   RaceOriginAbilityBook,
 } from "@/data/abilities/races/types";
-import { normalizeLabel, toEntityId } from "@/lib/idUtils";
 import { RACE_NAME } from "@/data/races";
+import { normalizeLabel, toEntityId } from "@/lib/idUtils";
 
 const buildOriginId = (raceId: string, originName: string): string =>
   `${raceId}__${toEntityId(originName)}`;

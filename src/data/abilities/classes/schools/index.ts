@@ -1,5 +1,5 @@
-import type { AbilitySchoolDefinition } from "../types";
 import { ABILITY_SCHOOL_ID, type AbilitySchoolId } from "@/types/enums";
+import type { AbilitySchoolDefinition } from "../types";
 import { SCHOOL_CHODZACY_PO_WIETRZE } from "./chodzacy_po_wietrze";
 import { SCHOOL_CIEN } from "./cien";
 import { SCHOOL_CIERPIENIE } from "./cierpienie";
@@ -106,7 +106,10 @@ export { SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI } from "./zakazana_ksiega_nekromancj
 export { SCHOOL_ZIEMIA } from "./ziemia";
 export { SCHOOL_ZNISZCZENIE } from "./zniszczenie";
 
-export const ABILITY_SCHOOLS_BY_ID: Record<AbilitySchoolId, AbilitySchoolDefinition> = {
+export const ABILITY_SCHOOLS_BY_ID: Record<
+  AbilitySchoolId,
+  AbilitySchoolDefinition
+> = {
   [ABILITY_SCHOOL_ID.chodzacy_po_wietrze]: SCHOOL_CHODZACY_PO_WIETRZE,
   [ABILITY_SCHOOL_ID.cien]: SCHOOL_CIEN,
   [ABILITY_SCHOOL_ID.cierpienie]: SCHOOL_CIERPIENIE,
@@ -122,7 +125,8 @@ export const ABILITY_SCHOOLS_BY_ID: Record<AbilitySchoolId, AbilitySchoolDefinit
   [ABILITY_SCHOOL_ID.ksiega_kosmosu]: SCHOOL_KSIEGA_KOSMOSU,
   [ABILITY_SCHOOL_ID.ksiega_krwi]: SCHOOL_KSIEGA_KRWI,
   [ABILITY_SCHOOL_ID.ksiega_magii_chaosu]: SCHOOL_KSIEGA_MAGII_CHAOSU,
-  [ABILITY_SCHOOL_ID.ksiega_manewrow_jezdzieckich]: SCHOOL_KSIEGA_MANEWROW_JEZDZIECKICH,
+  [ABILITY_SCHOOL_ID.ksiega_manewrow_jezdzieckich]:
+    SCHOOL_KSIEGA_MANEWROW_JEZDZIECKICH,
   [ABILITY_SCHOOL_ID.ksiega_mocy_tajemnych]: SCHOOL_KSIEGA_MOCY_TAJEMNYCH,
   [ABILITY_SCHOOL_ID.ksiega_moczarow]: SCHOOL_KSIEGA_MOCZAROW,
   [ABILITY_SCHOOL_ID.ksiega_mrozu]: SCHOOL_KSIEGA_MROZU,
@@ -157,7 +161,8 @@ export const ABILITY_SCHOOLS_BY_ID: Record<AbilitySchoolId, AbilitySchoolDefinit
   [ABILITY_SCHOOL_ID.wzmocnienia_przedmiotow_kleryka_kuzni]:
     SCHOOL_WZMOCNIENIA_PRZEDMIOTOW_KLERYKA_KUZNI,
   [ABILITY_SCHOOL_ID.zabojstwo]: SCHOOL_ZABOJSTWO,
-  [ABILITY_SCHOOL_ID.zakazana_ksiega_nekromancji]: SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI,
+  [ABILITY_SCHOOL_ID.zakazana_ksiega_nekromancji]:
+    SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI,
   [ABILITY_SCHOOL_ID.ziemia]: SCHOOL_ZIEMIA,
   [ABILITY_SCHOOL_ID.zniszczenie]: SCHOOL_ZNISZCZENIE,
 };

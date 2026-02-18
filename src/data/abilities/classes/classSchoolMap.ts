@@ -1,4 +1,9 @@
-import { ABILITY_SCHOOL_ID, CLASS_ID, type AbilitySchoolId, type ClassId } from "@/types/enums";
+import {
+  ABILITY_SCHOOL_ID,
+  type AbilitySchoolId,
+  CLASS_ID,
+  type ClassId,
+} from "@/types/enums";
 
 export const CLASS_ABILITY_SCHOOL_IDS_BY_CLASS: Record<
   ClassId,

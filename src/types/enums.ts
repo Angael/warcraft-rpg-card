@@ -163,8 +163,7 @@ export const CLASS_PATH_ID = {
   czarnoksieznik_czarnoksieznik_czarnego_zniwa:
     "czarnoksieznik_czarnoksieznik_czarnego_zniwa",
   czarnoksieznik_lowca_demonow: "czarnoksieznik_lowca_demonow",
-  czarnoksieznik_imp_onujacy_czarownik:
-    "czarnoksieznik_imp_onujacy_czarownik",
+  czarnoksieznik_imp_onujacy_czarownik: "czarnoksieznik_imp_onujacy_czarownik",
   czarnoksieznik_sluzebnik_legionu: "czarnoksieznik_sluzebnik_legionu",
   czarnoksieznik_nekrolita: "czarnoksieznik_nekrolita",
   czarnoksieznik_prawnik_z_piekla_rodem:
@@ -218,7 +217,8 @@ export const ORIGIN_ID = {
   plemiona_trolli__trolle_gurubashi: "plemiona_trolli__trolle_gurubashi",
   plemiona_trolli__trolle_farraki: "plemiona_trolli__trolle_farraki",
   nieumarli__porzuceni_umarle_elfy: "nieumarli__porzuceni_umarle_elfy",
-  nieumarli__porzuceni_nieumarle_umysly: "nieumarli__porzuceni_nieumarle_umysly",
+  nieumarli__porzuceni_nieumarle_umysly:
+    "nieumarli__porzuceni_nieumarle_umysly",
   nieumarli__san_layn: "nieumarli__san_layn",
   arakkoa__wysocy_arakkoa: "arakkoa__wysocy_arakkoa",
   arakkoa__przeklety_arakkoa: "arakkoa__przeklety_arakkoa",

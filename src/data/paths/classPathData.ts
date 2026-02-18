@@ -4,9 +4,9 @@ import type { ClassPathDefinition } from "@/data/paths/types";
 import { PATH_WOJOWNIK_GLADIATOR } from "@/data/paths/wojownik/gladiator";
 import {
   CLASS_PATH_ID,
+  type ClassPathId,
   isClassId,
   isClassPathId,
-  type ClassPathId,
 } from "@/types/enums";
 
 export const CLASS_PATH_DEFINITIONS: Partial<

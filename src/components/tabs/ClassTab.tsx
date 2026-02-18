@@ -4,8 +4,8 @@ import {
   getRaceAbilityBook,
   getRaceOriginsById,
 } from "@/data/abilities/races/raceAbilityBook";
-import { CLASS_NAME } from "@/data/classes";
 import { getClassPathNameById } from "@/data/classPaths";
+import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import {
   type SkillGrant,
@@ -145,12 +145,15 @@ export function ClassTab() {
   const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
   const classChoices = character.classCreationChoices;
   const pathDecisionHistory = character.pathDecisionHistory;
-  const characterClass = CLASS_NAME[character.classId as keyof typeof CLASS_NAME] ?? "";
+  const characterClass =
+    CLASS_NAME[character.classId as keyof typeof CLASS_NAME] ?? "";
   const characterPath = getClassPathNameById(character.pathId) ?? "";
-  const characterRace = RACE_NAME[character.raceId as keyof typeof RACE_NAME] ?? "";
+  const characterRace =
+    RACE_NAME[character.raceId as keyof typeof RACE_NAME] ?? "";
   const characterOrigin =
-    getRaceOriginsById(character.raceId).find((origin) => origin.id === character.originId)
-      ?.name ?? "";
+    getRaceOriginsById(character.raceId).find(
+      (origin) => origin.id === character.originId,
+    )?.name ?? "";
   const classPathTitle = [characterClass.trim(), characterPath.trim()]
     .filter(Boolean)
     .join(" - ");
@@ -182,10 +185,7 @@ export function ClassTab() {
   const originData = useMemo(
     () =>
       character.raceId && character.originId
-        ? getOriginStartingData(
-            character.raceId,
-            character.originId,
-          )
+        ? getOriginStartingData(character.raceId, character.originId)
         : null,
     [character.raceId, character.originId],
   );
@@ -436,7 +436,6 @@ export function ClassTab() {
                   {raceData ? (
                     <BonusSection
                       label={`Bonusy rasowe (${characterRace})`}
-                      
                       stats={raceData.base.stats}
                       skills={raceData.base.skills}
                       abilities={(raceAbilityBook?.baseAbilities ?? []).map(

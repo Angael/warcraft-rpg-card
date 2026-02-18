@@ -1,5 +1,5 @@
-import { type } from "arktype";
 import type { AbilitySchoolId } from "@/types/enums";
+import { type } from "arktype";
 
 // Magic ability or special power
 export const abilitySchema = type({
