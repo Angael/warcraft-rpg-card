@@ -109,9 +109,15 @@ const addResourceBonus = (
 
 const resolveAbilityGrant = (
   grant: NonNullable<PathDecisionOptionGrant["abilities"]>[number],
-): { name: string; description: string; isPassive: boolean } | null => {
+): {
+  abilityId: string | undefined;
+  name: string;
+  description: string;
+  isPassive: boolean;
+} | null => {
   if (grant.ability) {
     return {
+      abilityId: grant.ability.id,
       name: grant.ability.name,
       description: grant.ability.description,
       isPassive: grant.ability.isPassive,
@@ -124,6 +130,7 @@ const resolveAbilityGrant = (
     typeof grant.isPassive === "boolean"
   ) {
     return {
+      abilityId: undefined,
       name: grant.name,
       description: grant.description,
       isPassive: grant.isPassive,
@@ -209,10 +216,18 @@ const applyResolvedGrants = (
       const resolvedAbility = resolveAbilityGrant(grant);
       if (!resolvedAbility) continue;
 
-      const needle = normalize(resolvedAbility.name);
-      const existingIndex = abilities.findIndex(
-        (entry) => normalize(entry.name) === needle,
+      const existingIndexById =
+        resolvedAbility.abilityId !== undefined
+          ? abilities.findIndex(
+              (entry) => entry.abilityId === resolvedAbility.abilityId,
+            )
+          : -1;
+      const existingIndexByName = abilities.findIndex(
+        (entry) =>
+          normalize(entry.name ?? "") === normalize(resolvedAbility.name),
       );
+      const existingIndex =
+        existingIndexById >= 0 ? existingIndexById : existingIndexByName;
       if (existingIndex >= 0) {
         const existing = abilities[existingIndex];
         abilities[existingIndex] = {
@@ -221,16 +236,22 @@ const applyResolvedGrants = (
         };
       } else {
         abilities.push({
-          name: resolvedAbility.name,
-          description: resolvedAbility.description,
-          isPassive: resolvedAbility.isPassive,
+          abilityId: resolvedAbility.abilityId,
+          name: resolvedAbility.abilityId ? undefined : resolvedAbility.name,
+          description: resolvedAbility.abilityId
+            ? undefined
+            : resolvedAbility.description,
+          isPassive: resolvedAbility.abilityId
+            ? undefined
+            : resolvedAbility.isPassive,
           puCost: 0,
-          hasHelperNote: false,
-          helperNote: "",
+          hasHelperNote: undefined,
+          helperNote: undefined,
           pathBadge: pathName,
         });
       }
       appliedEffects.grantedAbilities.push({
+        abilityId: resolvedAbility.abilityId,
         name: resolvedAbility.name,
         pathBadge: pathName,
       });
@@ -531,8 +552,10 @@ export const rollbackPathDecisionRecord = (
   }
 
   const grantedAbilitySet = new Set(
-    (record.appliedEffects.grantedAbilities ?? []).map(
-      (entry) => `${normalize(entry.name)}::${normalize(entry.pathBadge)}`,
+    (record.appliedEffects.grantedAbilities ?? []).map((entry) =>
+      entry.abilityId
+        ? `id:${entry.abilityId}::${normalize(entry.pathBadge)}`
+        : `name:${normalize(entry.name)}::${normalize(entry.pathBadge)}`,
     ),
   );
   const abilities = {
@@ -553,7 +576,9 @@ export const rollbackPathDecisionRecord = (
         ),
     ),
     abilities: next.abilities.abilities.filter((ability) => {
-      const key = `${normalize(ability.name)}::${normalize(ability.pathBadge ?? "")}`;
+      const key = ability.abilityId
+        ? `id:${ability.abilityId}::${normalize(ability.pathBadge ?? "")}`
+        : `name:${normalize(ability.name ?? "")}::${normalize(ability.pathBadge ?? "")}`;
       return !grantedAbilitySet.has(key);
     }),
   };

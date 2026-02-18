@@ -1,3 +1,4 @@
+import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { APP_VERSION, SAVE_VERSION } from "@/lib/appMetadata";
 import {
   calculateCharge,
@@ -46,6 +47,7 @@ import type {
 import { create } from "zustand";
 
 const STORAGE_KEY = "wow-rpg-character";
+const IS_DEV_MODE = import.meta.env.DEV;
 
 export interface SaveVersionStatus {
   appVersion: string;
@@ -137,6 +139,10 @@ const normalizePathDecisionRecord = (
             record.appliedEffects.grantedAbilities,
           )
             ? record.appliedEffects.grantedAbilities.map((entry) => ({
+                abilityId:
+                  typeof entry.abilityId === "string" && entry.abilityId.trim()
+                    ? entry.abilityId
+                    : undefined,
                 name: entry.name ?? "",
                 pathBadge: entry.pathBadge ?? "",
               }))
@@ -171,6 +177,40 @@ const normalizePathDecisionRecord = (
   };
 };
 
+const normalizeOptionalString = (value: unknown): string | undefined =>
+  typeof value === "string" ? value : undefined;
+
+const normalizeOptionalBoolean = (value: unknown): boolean | undefined =>
+  typeof value === "boolean" ? value : undefined;
+
+const normalizeOptionalNonNegativeNumber = (
+  value: unknown,
+): number | undefined => {
+  if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
+  return Math.max(0, Math.floor(value));
+};
+
+const normalizeAbilityEntry = (ability: Ability): Ability => {
+  const abilityId =
+    typeof ability.abilityId === "string" && ability.abilityId.trim()
+      ? ability.abilityId
+      : undefined;
+  const catalogEntry = getAbilityCatalogEntryById(abilityId);
+
+  return {
+    abilityId,
+    name: normalizeOptionalString(ability.name),
+    description: normalizeOptionalString(ability.description),
+    isPassive: normalizeOptionalBoolean(ability.isPassive),
+    puCost:
+      normalizeOptionalNonNegativeNumber(ability.puCost) ??
+      (catalogEntry ? undefined : 0),
+    hasHelperNote: normalizeOptionalBoolean(ability.hasHelperNote),
+    helperNote: normalizeOptionalString(ability.helperNote),
+    pathBadge: normalizeOptionalString(ability.pathBadge),
+  };
+};
+
 const applyDerivedFields = (character: Character): Character => {
   const sta = getCharacteristicTotal(character.characteristics, "STA");
   const spt = getCharacteristicTotal(character.characteristics, "SPT");
@@ -197,10 +237,9 @@ const applyDerivedFields = (character: Character): Character => {
     : [];
   const normalizedAbilities = {
     ...character.abilities,
-    abilities: (character.abilities?.abilities ?? []).map((ability) => ({
-      ...ability,
-      pathBadge: ability.pathBadge ?? "",
-    })),
+    abilities: (character.abilities?.abilities ?? []).map(
+      normalizeAbilityEntry,
+    ),
     unlockedClassAbilitySchools: Array.isArray(
       character.abilities?.unlockedClassAbilitySchools,
     )
@@ -356,10 +395,11 @@ const loadFromStorage = (): {
 // Save to localStorage (synchronous, for export/reset)
 const saveToStorage = (character: Character) => {
   try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(toPersistedCharacter(character)),
-    );
+    const payload = toPersistedCharacter(character);
+    if (IS_DEV_MODE) {
+      console.debug("[characterStore] Persist payload", payload);
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch (error) {
     console.error("Error saving character to storage:", error);
   }
@@ -1067,7 +1107,11 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     exportJSON: () => {
       const { character } = get();
-      return JSON.stringify(toPersistedCharacter(character), null, 2);
+      const payload = toPersistedCharacter(character);
+      if (IS_DEV_MODE) {
+        console.debug("[characterStore] Export payload", payload);
+      }
+      return JSON.stringify(payload, null, 2);
     },
 
     importJSON: (json) => {

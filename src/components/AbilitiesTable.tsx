@@ -6,6 +6,11 @@ import {
   getRaceOrigins,
 } from "@/data/abilities/races/raceAbilityBook";
 import { CLASS_NAME } from "@/data/classes";
+import {
+  type ResolvedAbility,
+  getAbilityCatalogEntryById,
+  resolveAbility,
+} from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Ability } from "@/types/schemas";
 import {
@@ -28,15 +33,17 @@ import {
   Text,
   TextInput,
   Textarea,
+  Tooltip,
 } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { Edit3, Trash2 } from "lucide-react";
+import { Edit3, Pencil, Trash2 } from "lucide-react";
 import { memo, useCallback, useMemo, useState } from "react";
 
 type AbilityFilter = "all" | "active" | "passive";
 type CreateFlowStep = "book" | "form";
 
 interface AbilityBookCandidate {
+  id?: string;
   sourceType: "race" | "class";
   sourceLabel: string;
   name: string;
@@ -52,7 +59,19 @@ interface AbilityCircleGroup {
   candidates: AbilityBookCandidate[];
 }
 
-const createEmptyAbility = (): Ability => ({
+interface AbilityDraft {
+  abilityId: string | undefined;
+  name: string;
+  description: string;
+  isPassive: boolean;
+  puCost: number;
+  hasHelperNote: boolean;
+  helperNote: string;
+  pathBadge: string;
+}
+
+const createEmptyAbilityDraft = (): AbilityDraft => ({
+  abilityId: undefined,
   name: "",
   description: "",
   isPassive: false,
@@ -67,6 +86,69 @@ const normalizeAbilityName = (name: string): string =>
 
 const normalizeAbilityLookup = (name: string): string =>
   normalizeAbilityName(name).replace(/[„”"'`]/g, "");
+
+const getAbilityIdentityKey = (
+  abilityId: string | undefined,
+  name: string,
+): string => {
+  if (abilityId?.trim()) return `id:${abilityId}`;
+  return `name:${normalizeAbilityLookup(name)}`;
+};
+
+const toAbilityDraft = (ability: Ability): AbilityDraft => {
+  const resolved = resolveAbility(ability);
+  return {
+    abilityId: ability.abilityId,
+    name: resolved.name,
+    description: resolved.description,
+    isPassive: resolved.isPassive,
+    puCost: resolved.puCost,
+    hasHelperNote: resolved.hasHelperNote,
+    helperNote: resolved.helperNote,
+    pathBadge: resolved.pathBadge,
+  };
+};
+
+const toStoredAbility = (draft: AbilityDraft): Ability => {
+  const abilityId = draft.abilityId?.trim() ? draft.abilityId : undefined;
+  const catalogEntry = getAbilityCatalogEntryById(abilityId);
+  const pathBadge = draft.pathBadge.trim();
+  const helperNote = draft.helperNote.trim();
+
+  return {
+    abilityId,
+    name:
+      catalogEntry && draft.name === catalogEntry.name
+        ? undefined
+        : draft.name.trim() || undefined,
+    description:
+      catalogEntry && draft.description === catalogEntry.description
+        ? undefined
+        : draft.description.trim() || undefined,
+    isPassive:
+      catalogEntry && draft.isPassive === catalogEntry.isPassive
+        ? undefined
+        : draft.isPassive,
+    puCost:
+      catalogEntry && draft.puCost === catalogEntry.puCost
+        ? undefined
+        : draft.puCost,
+    hasHelperNote: draft.hasHelperNote ? true : undefined,
+    helperNote:
+      draft.hasHelperNote && helperNote.length > 0 ? helperNote : undefined,
+    pathBadge: pathBadge.length > 0 ? pathBadge : undefined,
+  };
+};
+
+const isModifiedOrCustomAbility = (ability: Ability): boolean =>
+  ability.abilityId === undefined ||
+  ability.name !== undefined ||
+  ability.description !== undefined ||
+  ability.isPassive !== undefined ||
+  ability.puCost !== undefined ||
+  ability.hasHelperNote !== undefined ||
+  ability.helperNote !== undefined ||
+  ability.pathBadge !== undefined;
 
 const AbilityBookItem = memo(function AbilityBookItem({
   candidate,
@@ -137,14 +219,14 @@ const AbilityBookItem = memo(function AbilityBookItem({
 const AbilityCircleBlock = memo(function AbilityCircleBlock({
   school,
   circleGroup,
-  addedAbilityNameSet,
+  addedAbilityIdentitySet,
   hoveredBookKey,
   setHoveredBookKey,
   onSelectCandidate,
 }: {
   school: string;
   circleGroup: AbilityCircleGroup;
-  addedAbilityNameSet: Set<string>;
+  addedAbilityIdentitySet: Set<string>;
   hoveredBookKey: string | null;
   setHoveredBookKey: (key: string | null) => void;
   onSelectCandidate: (candidate: AbilityBookCandidate) => void;
@@ -156,8 +238,8 @@ const AbilityCircleBlock = memo(function AbilityCircleBlock({
       </Text>
       {circleGroup.candidates.map((candidate, index) => {
         const key = `${school}-${circleGroup.circle}-${candidate.sourceType}-${candidate.name}-${index}`;
-        const isAlreadyAdded = addedAbilityNameSet.has(
-          normalizeAbilityName(candidate.name),
+        const isAlreadyAdded = addedAbilityIdentitySet.has(
+          getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
         );
         return (
           <AbilityBookItem
@@ -228,11 +310,16 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [createFlowStep, setCreateFlowStep] = useState<CreateFlowStep>("book");
   const [hoveredBookKey, setHoveredBookKey] = useState<string | null>(null);
-  const [draft, setDraft] = useState<Ability>(createEmptyAbility());
+  const [draft, setDraft] = useState<AbilityDraft>(createEmptyAbilityDraft());
+
+  const resolvedAbilities = useMemo<ResolvedAbility[]>(
+    () => abilities.map((ability) => resolveAbility(ability)),
+    [abilities],
+  );
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return abilities
+    return resolvedAbilities
       .map((ability, index) => ({ ability, index }))
       .filter(({ ability }) => {
         if (filter === "passive" && !ability.isPassive) return false;
@@ -258,17 +345,20 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           sensitivity: "base",
         });
       });
-  }, [abilities, filter, pathFilter, query]);
+  }, [resolvedAbilities, filter, pathFilter, query]);
 
   const totalPuUsed = useMemo(
     () =>
-      abilities.reduce((sum, ability) => sum + Math.max(0, ability.puCost), 0),
-    [abilities],
+      resolvedAbilities.reduce(
+        (sum, ability) => sum + Math.max(0, ability.puCost),
+        0,
+      ),
+    [resolvedAbilities],
   );
   const pathFilterOptions = useMemo(() => {
     const pathBadges = Array.from(
       new Set(
-        abilities
+        resolvedAbilities
           .map((ability) => ability.pathBadge.trim())
           .filter((badge) => badge.length > 0),
       ),
@@ -282,12 +372,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         label: `Ścieżka: ${badge}`,
       })),
     ];
-  }, [abilities]);
+  }, [resolvedAbilities]);
 
   const openCreateModal = () => {
     setEditingIndex(null);
     setCreateFlowStep("book");
-    setDraft(createEmptyAbility());
+    setDraft(createEmptyAbilityDraft());
     setBookQuery("");
     setBookTab("race");
     setHideAddedBookAbilities(false);
@@ -347,17 +437,19 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       (candidate, index, list) =>
         list.findIndex(
           (entry) =>
-            normalizeAbilityLookup(entry.name) ===
-            normalizeAbilityLookup(candidate.name),
+            getAbilityIdentityKey(entry.id ?? undefined, entry.name) ===
+            getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
         ) === index,
     );
 
     return [...raceCandidates, ...dedupedClassCandidates];
   }, [raceBook, selectedOrigin, classBook, characterClass]);
 
-  const addedAbilityNameSet = useMemo(() => {
+  const addedAbilityIdentitySet = useMemo(() => {
     return new Set(
-      abilities.map((ability) => normalizeAbilityName(ability.name)),
+      abilities.map((ability) =>
+        getAbilityIdentityKey(ability.abilityId, resolveAbility(ability).name),
+      ),
     );
   }, [abilities]);
 
@@ -371,7 +463,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           false);
       const hideAddedOk =
         !hideAddedBookAbilities ||
-        !addedAbilityNameSet.has(normalizeAbilityName(candidate.name));
+        !addedAbilityIdentitySet.has(
+          getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
+        );
 
       return queryOk && hideAddedOk;
     });
@@ -379,7 +473,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     allBookCandidates,
     normalizedBookQuery,
     hideAddedBookAbilities,
-    addedAbilityNameSet,
+    addedAbilityIdentitySet,
   ]);
 
   const filteredRaceBookCandidates = useMemo(
@@ -424,15 +518,29 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   }, [filteredClassBookCandidates, schoolTabNames]);
 
   const applyAbilityFromBook = useCallback((entry: AbilityBookCandidate) => {
-    setDraft({
-      name: entry.name,
-      description: entry.description,
-      isPassive: entry.isPassive,
-      puCost: Math.max(0, entry.puCost ?? 0),
-      hasHelperNote: false,
-      helperNote: "",
-      pathBadge: "",
-    });
+    if (entry.id) {
+      setDraft({
+        abilityId: entry.id,
+        name: entry.name,
+        description: entry.description,
+        isPassive: entry.isPassive,
+        puCost: Math.max(0, entry.puCost ?? 0),
+        hasHelperNote: false,
+        helperNote: "",
+        pathBadge: "",
+      });
+    } else {
+      setDraft({
+        abilityId: undefined,
+        name: entry.name,
+        description: entry.description,
+        isPassive: entry.isPassive,
+        puCost: Math.max(0, entry.puCost ?? 0),
+        hasHelperNote: false,
+        helperNote: "",
+        pathBadge: "",
+      });
+    }
     setCreateFlowStep("form");
   }, []);
 
@@ -445,15 +553,16 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     if (!ability) return;
     setEditingIndex(index);
     setCreateFlowStep("form");
-    setDraft(ability);
+    setDraft(toAbilityDraft(ability));
     setModalOpen(true);
   };
 
   const saveModal = () => {
+    const storedAbility = toStoredAbility(draft);
     if (editingIndex === null) {
-      addAbility(draft);
+      addAbility(storedAbility);
     } else {
-      updateAbility(editingIndex, draft);
+      updateAbility(editingIndex, storedAbility);
     }
     setModalOpen(false);
   };
@@ -463,19 +572,25 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       (candidate) => candidate.sourceType === "race",
     );
     for (const candidate of raceCandidates) {
-      const normalizedName = normalizeAbilityName(candidate.name);
-      if (addedAbilityNameSet.has(normalizedName)) {
+      const identityKey = getAbilityIdentityKey(
+        candidate.id ?? undefined,
+        candidate.name,
+      );
+      if (addedAbilityIdentitySet.has(identityKey)) {
         continue;
       }
-      addAbility({
-        name: candidate.name,
-        description: candidate.description,
-        isPassive: candidate.isPassive,
-        puCost: Math.max(0, candidate.puCost ?? 0),
-        hasHelperNote: false,
-        helperNote: "",
-        pathBadge: "",
-      });
+      addAbility(
+        toStoredAbility({
+          abilityId: undefined,
+          name: candidate.name,
+          description: candidate.description,
+          isPassive: candidate.isPassive,
+          puCost: Math.max(0, candidate.puCost ?? 0),
+          hasHelperNote: false,
+          helperNote: "",
+          pathBadge: "",
+        }),
+      );
     }
   };
 
@@ -526,80 +641,103 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       </Paper>
 
       <Grid gutter="md">
-        {filtered.map(({ ability, index }) => (
-          <Grid.Col key={index} span={{ base: 12, md: 6 }}>
-            <Paper withBorder p="md">
-              <Group justify="space-between" align="flex-start" mb="xs">
-                <Stack gap={4}>
-                  <Text fw={700}>{ability.name || "Nowa zdolność"}</Text>
-                  <Group gap={6}>
-                    <Badge
-                      variant="light"
-                      color={ability.isPassive ? "blue" : "teal"}
+        {filtered.map(({ ability: resolvedAbility, index }) => {
+          const storedAbility = abilities[index];
+          const isModifiedOrCustom = storedAbility
+            ? isModifiedOrCustomAbility(storedAbility)
+            : false;
+
+          return (
+            <Grid.Col
+              key={`${resolvedAbility.abilityId ?? "custom"}-${index}`}
+              span={{ base: 12, md: 6 }}
+            >
+              <Paper withBorder p="md">
+                <Group justify="space-between" align="flex-start" mb="xs">
+                  <Stack gap={4}>
+                    <Group gap={6}>
+                      <Text fw={700}>
+                        {resolvedAbility.name || "Nowa zdolność"}
+                      </Text>
+                      {isModifiedOrCustom ? (
+                        <Tooltip
+                          label="Zdolność niestandardowa lub zmodyfikowana przez użytkownika."
+                          withArrow
+                        >
+                          <Pencil size={14} />
+                        </Tooltip>
+                      ) : null}
+                    </Group>
+                    <Group gap={6}>
+                      <Badge
+                        variant="light"
+                        color={resolvedAbility.isPassive ? "blue" : "teal"}
+                      >
+                        {resolvedAbility.isPassive ? "Pasywna" : "Aktywna"}
+                      </Badge>
+                      {resolvedAbility.pathBadge.trim() ? (
+                        <Badge variant="light" color="orange">
+                          Ścieżka: {resolvedAbility.pathBadge}
+                        </Badge>
+                      ) : null}
+                      {resolvedAbility.puCost && (
+                        <Badge variant="outline" color="blue">
+                          {resolvedAbility.puCost} PU
+                        </Badge>
+                      )}
+                    </Group>
+                  </Stack>
+                  <Group gap={4}>
+                    <ActionIcon
+                      variant="subtle"
+                      aria-label="Edytuj zdolność"
+                      onClick={() => openEditModal(index)}
                     >
-                      {ability.isPassive ? "Pasywna" : "Aktywna"}
-                    </Badge>
-                    {ability.pathBadge.trim() ? (
-                      <Badge variant="light" color="orange">
-                        Ścieżka: {ability.pathBadge}
-                      </Badge>
-                    ) : null}
-                    {ability.puCost && (
-                      <Badge variant="outline" color="blue">
-                        {ability.puCost} PU
-                      </Badge>
-                    )}
+                      <Edit3 size={16} />
+                    </ActionIcon>
+                    <ActionIcon
+                      variant="subtle"
+                      color="red"
+                      aria-label="Usuń zdolność"
+                      onClick={() => removeAbility(index)}
+                    >
+                      <Trash2 size={16} />
+                    </ActionIcon>
                   </Group>
-                </Stack>
-                <Group gap={4}>
-                  <ActionIcon
-                    variant="subtle"
-                    aria-label="Edytuj zdolność"
-                    onClick={() => openEditModal(index)}
-                  >
-                    <Edit3 size={16} />
-                  </ActionIcon>
-                  <ActionIcon
-                    variant="subtle"
-                    color="red"
-                    aria-label="Usuń zdolność"
-                    onClick={() => removeAbility(index)}
-                  >
-                    <Trash2 size={16} />
-                  </ActionIcon>
                 </Group>
-              </Group>
-              <Spoiler
-                maxHeight={120}
-                showLabel="Pokaż więcej"
-                hideLabel="Pokaż mniej"
-              >
-                <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-                  {ability.description ? (
-                    <ShortcutAwareText text={ability.description} />
-                  ) : (
-                    "Brak opisu."
-                  )}
-                </Text>
-              </Spoiler>
-              {ability.hasHelperNote ? (
-                <Textarea
-                  mt="sm"
-                  label="Notatka pomocnicza"
-                  minRows={2}
-                  autosize
-                  value={ability.helperNote}
-                  onChange={(event) =>
-                    updateAbility(index, {
-                      ...ability,
-                      helperNote: event.currentTarget.value,
-                    })
-                  }
-                />
-              ) : null}
-            </Paper>
-          </Grid.Col>
-        ))}
+                <Spoiler
+                  maxHeight={120}
+                  showLabel="Pokaż więcej"
+                  hideLabel="Pokaż mniej"
+                >
+                  <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
+                    {resolvedAbility.description ? (
+                      <ShortcutAwareText text={resolvedAbility.description} />
+                    ) : (
+                      "Brak opisu."
+                    )}
+                  </Text>
+                </Spoiler>
+                {resolvedAbility.hasHelperNote ? (
+                  <Textarea
+                    mt="sm"
+                    label="Notatka pomocnicza"
+                    minRows={2}
+                    autosize
+                    value={resolvedAbility.helperNote}
+                    onChange={(event) =>
+                      updateAbility(index, {
+                        ...abilities[index],
+                        helperNote: event.currentTarget.value,
+                        hasHelperNote: true,
+                      })
+                    }
+                  />
+                ) : null}
+              </Paper>
+            </Grid.Col>
+          );
+        })}
       </Grid>
 
       {abilities.length === 0 ? (
@@ -685,7 +823,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                               key={`race-${circleGroup.circle}`}
                               school="race"
                               circleGroup={circleGroup}
-                              addedAbilityNameSet={addedAbilityNameSet}
+                              addedAbilityIdentitySet={addedAbilityIdentitySet}
                               hoveredBookKey={hoveredBookKey}
                               setHoveredBookKey={handleSetHoveredBookKey}
                               onSelectCandidate={applyAbilityFromBook}
@@ -710,7 +848,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                                   key={`${schoolName}-${circleGroup.circle}`}
                                   school={schoolName}
                                   circleGroup={circleGroup}
-                                  addedAbilityNameSet={addedAbilityNameSet}
+                                  addedAbilityIdentitySet={
+                                    addedAbilityIdentitySet
+                                  }
                                   hoveredBookKey={hoveredBookKey}
                                   setHoveredBookKey={handleSetHoveredBookKey}
                                   onSelectCandidate={applyAbilityFromBook}
@@ -811,7 +951,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
               <Button
                 variant="default"
                 onClick={() => {
-                  setDraft(createEmptyAbility());
+                  setDraft(createEmptyAbilityDraft());
                   setCreateFlowStep("form");
                 }}
               >

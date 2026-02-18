@@ -372,6 +372,14 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     () => getClassPathDefinition(selectedClass, selectedPath),
     [selectedClass, selectedPath],
   );
+  const hasChoiceAtLevel1 = useMemo(
+    () =>
+      Boolean(
+        level1PathDecision &&
+          level1PathDecision.options.length > level1PathDecision.chooseCount,
+      ),
+    [level1PathDecision],
+  );
 
   // Initialize class choices when class changes
   const handleClassChange = useCallback((value: string) => {
@@ -810,13 +818,24 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                   searchable
                   clearable={false}
                 />
-                {level1PathDecision ? (
+                {!selectedPath.trim() ? (
+                  <Text size="xs" c="dimmed">
+                    Wybierz ścieżkę, aby zobaczyć informacje o bonusach na
+                    poziomie 1.
+                  </Text>
+                ) : level1PathDecision ? (
                   <Paper p="sm" withBorder>
                     <Stack gap="xs">
                       <Text size="sm" fw={600}>
-                        Startowa decyzja ścieżki
+                        {hasChoiceAtLevel1
+                          ? "Startowa decyzja ścieżki"
+                          : "Startowe bonusy ścieżki"}
                       </Text>
-                      <Text size="sm">{level1PathDecision.prompt}</Text>
+                      <Text size="sm">
+                        {hasChoiceAtLevel1
+                          ? level1PathDecision.prompt
+                          : "Ta ścieżka przyznaje automatycznie na poziomie 1:"}
+                      </Text>
                       <Stack gap={6}>
                         {level1PathDecision.options.map((option) => (
                           <Text key={option.optionId} size="xs" c="dimmed">
@@ -828,8 +847,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                   </Paper>
                 ) : (
                   <Text size="xs" c="dimmed">
-                    Brak zdefiniowanego automatycznego wyboru dla poziomu 1 tej
-                    ścieżki. Zostanie zapisana sama ścieżka.
+                    Ta ścieżka nie ma osobnych bonusów lub wyborów na poziomie
+                    1. Zapiszemy sam wybór ścieżki.
                   </Text>
                 )}
               </>
@@ -841,8 +860,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               </Text>
             )}
             <Text size="xs" c="dimmed">
-              Wybór ścieżki jest wymagany dla klas, które mają dostępne
-              specjalizacje.
+              Wybór ścieżki jest wymagany podczas tworzenia postaci.
             </Text>
           </Stack>
         </Stepper.Step>

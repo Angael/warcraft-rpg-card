@@ -11,8 +11,10 @@ export interface ClassAbilityBookEntry extends ClassAbilityDefinition {
   school: string;
 }
 
-const normalizeLabel = (value: string): string =>
-  value.trim().toLocaleLowerCase("pl-PL");
+const normalizeLabel = (value: unknown): string => {
+  if (typeof value !== "string") return "";
+  return value.trim().toLocaleLowerCase("pl-PL");
+};
 
 const getClassSchoolIds = (classId: string): readonly AbilitySchoolId[] => {
   if (!isClassId(classId)) return [];

@@ -3,13 +3,14 @@ import { type } from "arktype";
 
 // Magic ability or special power
 export const abilitySchema = type({
-  name: "string",
-  description: "string",
-  isPassive: "boolean",
-  puCost: "number>=0",
-  hasHelperNote: "boolean",
-  helperNote: "string",
-  pathBadge: "string",
+  abilityId: "string?",
+  name: "string?",
+  description: "string?",
+  isPassive: "boolean?",
+  puCost: "number>=0?",
+  hasHelperNote: "boolean?",
+  helperNote: "string?",
+  pathBadge: "string?",
 });
 
 export type Ability = typeof abilitySchema.infer;

@@ -102,6 +102,7 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
 - New code should accept and persist IDs, not labels, for race/origin/class/path/school fields.
 - If UI provides a free-text value, treat it as input only; convert/validate to typed ID via helpers from `src/types/enums.ts`.
 - Do not add backward-compat fallback layers keyed by old names unless explicitly requested.
+- For character abilities persistence: if an ability comes from a canonical catalog entry and user did not edit it, persist only `abilityId` (leave other fields undefined). If user customizes a catalog ability or creates a custom one, persist overridden fields explicitly.
 
 ### Granting Rules
 - For path/race/class grants, prefer explicit ability object references from school files, e.g.:
@@ -115,3 +116,7 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
   - reference it from grants by object reference,
   - add/update tests if decision behavior changes.
 - If class-path definitions change, run `pnpm test`.
+
+## TODO
+- Unify ability IDs across all system-granted abilities (race/origin/class/path/grants), not only class-school abilities.
+- Today, some system abilities still lack stable IDs (for example race/origin/grant-only entries), so they must be persisted with explicit `name`/`description` instead of ID-only references.

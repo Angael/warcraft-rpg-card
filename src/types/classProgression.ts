@@ -84,6 +84,7 @@ export interface PathDecisionRecord {
       destinyPoints: number;
     }>;
     grantedAbilities: Array<{
+      abilityId?: string;
       name: string;
       pathBadge: string;
     }>;

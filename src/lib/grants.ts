@@ -1,3 +1,4 @@
+import { resolveAbility } from "@/lib/abilityCatalog";
 import {
   clampSkillRank,
   getSkillReferenceByName,
@@ -55,17 +56,18 @@ export function applyGrants(
     for (const ag of manifest.abilities) {
       const lower = ag.name.toLocaleLowerCase("pl-PL");
       const alreadyOwned = abilities.abilities.some(
-        (a) => a.name.toLocaleLowerCase("pl-PL") === lower,
+        (a) => resolveAbility(a).name.toLocaleLowerCase("pl-PL") === lower,
       );
       if (!alreadyOwned) {
         abilities.abilities.push({
+          abilityId: undefined,
           name: ag.name,
           description: ag.description,
           isPassive: ag.isPassive,
           puCost: 0,
-          hasHelperNote: false,
-          helperNote: "",
-          pathBadge: "",
+          hasHelperNote: undefined,
+          helperNote: undefined,
+          pathBadge: undefined,
         });
       }
     }
