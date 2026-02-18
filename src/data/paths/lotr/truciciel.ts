@@ -24,16 +24,17 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
               { ability: SCHOOL_PRAWA_MIKSTUR.abilities.herbalizm },
               { ability: SCHOOL_ZABOJSTWO.abilities.trucizny_na_bronie },
               { ability: SCHOOL_PRAWA_MIKSTUR.abilities.specyficzne_wywary },
+              { ability: SCHOOL_PRAWA_MIKSTUR.abilities.doswiadczenie_polowe },
               {
                 name: "Trwałe Trucizny",
                 description:
                   "Trucizny wyprodukowane przez „Trucizny na Bronie” nie przestają działać już po okresie 1 minuty, a zamiast tego utrzymują się przez godzinę – limit ataków/strzałów nie zmienia się.",
-                isPassive: true,
-              },
-            ],
-          },
-        },
-      ],
+                isPassive: true
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       level: 4,
@@ -51,18 +52,18 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
                 name: "Zestaw Małego Alchemika",
                 description:
                   "Otrzymujesz dodatkową pulę Punktów Przygotowania o wartości 1+1/20 INT. Pula ta może być wykorzystana jedynie na wytwarzanie trucizn i w ramach „Herbalizmu”.",
-                isPassive: true,
+                isPassive: true
               },
               {
                 name: "Dodatkowe mikstury (1. poziom)",
                 description:
                   "Otrzymujesz +2 wybrane mikstury pierwszego poziomu.",
-                isPassive: true,
-              },
-            ],
-          },
-        },
-      ],
+                isPassive: true
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       level: 9,
@@ -80,10 +81,10 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
                 name: "Długotrwałe Trucizny",
                 description:
                   "Od teraz efekt „Trucizny na Bronie” obejmuje 10 ataków podstawowych bronią do walki wręcz lub 10 sztuk amunicji.",
-                isPassive: true,
-              },
-            ],
-          },
+                isPassive: true
+              }
+            ]
+          }
         },
         {
           optionId: "truciciel-wytrwaly-zielarz",
@@ -97,12 +98,12 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
                 name: "Wytrwały Zielarz",
                 description:
                   "Dodatkowo możesz poznać 1 wybraną miksturę 1-wszego poziomu i 1 miksturę 2-giego poziomu.",
-                isPassive: true,
-              },
-            ],
-          },
-        },
-      ],
+                isPassive: true
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       level: 13,
@@ -120,10 +121,10 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
                 name: "Lepsze Trucizny",
                 description:
                   "Trucizny jakie wykonujesz są potężniejsze. Ich siła rośnie: Przeciwkrzepliwa obniża dodatkowo Odporność na Magię celu o 1/20 INT; Dezorientacji obniża szansę na sukces akcji i reakcji celu o 5+1/10 INT (zamiast 5); Martwicza obrażenia rosną do 1+1/15 INT; Niestabilnej Magii: jeśli cel otrzymał w czasie 1 tury 2 ataki/strzały podstawowe z broni wzmocnionej tą trucizną, cel otrzyma dodatkowo 1d4 obrażeń prawdziwych [Magia Tajemna].",
-                isPassive: true,
-              },
-            ],
-          },
+                isPassive: true
+              }
+            ]
+          }
         },
         {
           optionId: "truciciel-prawdziwy-alchemik",
@@ -136,12 +137,12 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
                 name: "Prawdziwy Alchemik",
                 description:
                   "Otrzymujesz dostęp do 3-ciego Kręgu Księgi Tajemnic Alchemicznych. Otrzymujesz 3 PU do wydania na zawartość tejże Księgi.",
-                isPassive: true,
-              },
-            ],
-          },
-        },
-      ],
+                isPassive: true
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       level: 16,
@@ -157,42 +158,42 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
             {
               parameterId: "selectedCharacteristicA",
               label: "Wybierz cechę (+2, wybór 1/3)",
-              kind: "characteristic",
+              kind: "characteristic"
             },
             {
               parameterId: "selectedCharacteristicB",
               label: "Wybierz cechę (+2, wybór 2/3)",
-              kind: "characteristic",
+              kind: "characteristic"
             },
             {
               parameterId: "selectedCharacteristicC",
               label: "Wybierz cechę (+2, wybór 3/3)",
-              kind: "characteristic",
-            },
+              kind: "characteristic"
+            }
           ],
           grants: {
             selectedCharacteristicBonuses: [
               { parameterId: "selectedCharacteristicA", amount: 2 },
               { parameterId: "selectedCharacteristicB", amount: 2 },
-              { parameterId: "selectedCharacteristicC", amount: 2 },
+              { parameterId: "selectedCharacteristicC", amount: 2 }
             ],
             abilities: [
               {
                 name: "Zatruta Precyzja",
                 description:
                   "Ataki i strzały podstawowe, które objęte są efektem jednej z trucizn, zyskują +2% szansy na trafienie krytyczne.",
-                isPassive: true,
+                isPassive: true
               },
               {
                 name: "Dodatkowe mikstury (2. i 3. poziom)",
                 description:
                   "Otrzymujesz +2 wybrane mikstury drugiego poziomu oraz +1 wybraną miksturę trzeciego poziomu (nawet jeśli nie wybrano „Prawdziwy Alchemik”).",
-                isPassive: true,
-              },
-            ],
-          },
-        },
-      ],
+                isPassive: true
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       level: 21,
@@ -210,10 +211,10 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
                 name: "Przygotowany Truciciel",
                 description:
                   "Podwaja pulę Punktów Przygotowania zapewnianą przez „Zestaw Małego Alchemika”. Na początku walki możesz zużyć 1 Punkt Przygotowania, by zatruć do 4 broni (swoich lub sojuszników w zasięgu do 10 j.) dowolnymi truciznami. Zdolność ta nie pobiera trucizn z twojego ekwipunku. Zdolności można użyć raz na dzień.",
-                isPassive: true,
-              },
-            ],
-          },
+                isPassive: true
+              }
+            ]
+          }
         },
         {
           optionId: "truciciel-niesamowity-konsument",
@@ -226,12 +227,12 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
                 name: "Niesamowity Konsument",
                 description:
                   "Otrzymujesz talent „Częsty Konsument” (jeśli już go posiadasz, otrzymujesz zamiast tego +2 PU). Bonus 50% do skuteczności przywracania Życia i Energii obejmuje też każdą istotę, która pije stworzone przez Ciebie Mikstury.",
-                isPassive: true,
-              },
-            ],
-          },
-        },
-      ],
-    },
-  ],
+                isPassive: true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
 };
