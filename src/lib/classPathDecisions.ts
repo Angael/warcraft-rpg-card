@@ -232,7 +232,7 @@ const applyResolvedGrants = (
         const existing = abilities[existingIndex];
         abilities[existingIndex] = {
           ...existing,
-          pathBadge: existing.pathBadge || pathName,
+          source: existing.source || pathName,
         };
       } else {
         abilities.push({
@@ -247,13 +247,13 @@ const applyResolvedGrants = (
           puCost: 0,
           hasHelperNote: undefined,
           helperNote: undefined,
-          pathBadge: pathName,
+          source: pathName,
         });
       }
       appliedEffects.grantedAbilities.push({
         abilityId: resolvedAbility.abilityId,
         name: resolvedAbility.name,
-        pathBadge: pathName,
+        source: pathName,
       });
     }
     next = {
@@ -554,8 +554,8 @@ export const rollbackPathDecisionRecord = (
   const grantedAbilitySet = new Set(
     (record.appliedEffects.grantedAbilities ?? []).map((entry) =>
       entry.abilityId
-        ? `id:${entry.abilityId}::${normalize(entry.pathBadge)}`
-        : `name:${normalize(entry.name)}::${normalize(entry.pathBadge)}`,
+        ? `id:${entry.abilityId}::${normalize(entry.source)}`
+        : `name:${normalize(entry.name)}::${normalize(entry.source)}`,
     ),
   );
   const abilities = {
@@ -577,8 +577,8 @@ export const rollbackPathDecisionRecord = (
     ),
     abilities: next.abilities.abilities.filter((ability) => {
       const key = ability.abilityId
-        ? `id:${ability.abilityId}::${normalize(ability.pathBadge ?? "")}`
-        : `name:${normalize(ability.name ?? "")}::${normalize(ability.pathBadge ?? "")}`;
+        ? `id:${ability.abilityId}::${normalize(ability.source ?? "")}`
+        : `name:${normalize(ability.name ?? "")}::${normalize(ability.source ?? "")}`;
       return !grantedAbilitySet.has(key);
     }),
   };

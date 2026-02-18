@@ -8,6 +8,7 @@ export interface AbilityCatalogEntry {
   description: string;
   isPassive: boolean;
   puCost: number;
+  sourceLabel: string;
 }
 
 export interface ResolvedAbility {
@@ -18,7 +19,7 @@ export interface ResolvedAbility {
   puCost: number;
   hasHelperNote: boolean;
   helperNote: string;
-  pathBadge: string;
+  source: string;
 }
 
 export const ABILITY_REGISTRY_BY_ID: Record<string, AbilityCatalogEntry> = {};
@@ -41,6 +42,7 @@ for (const school of Object.values(ABILITY_SCHOOLS_BY_ID)) {
       description: ability.description,
       isPassive: ability.isPassive,
       puCost: ability.puCost,
+      sourceLabel: school.name,
     });
   }
 }
@@ -54,6 +56,7 @@ for (const raceBook of Object.values(RACE_ABILITY_BOOK_BY_ID)) {
       description: ability.description,
       isPassive: ability.isPassive,
       puCost: 0,
+      sourceLabel: "Rasa",
     });
   }
 
@@ -65,6 +68,7 @@ for (const raceBook of Object.values(RACE_ABILITY_BOOK_BY_ID)) {
         description: ability.description,
         isPassive: ability.isPassive,
         puCost: 0,
+        sourceLabel: "Pochodzenie",
       });
     }
   }
@@ -93,6 +97,6 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
     puCost: normalizeNonNegative(ability.puCost ?? catalogEntry?.puCost ?? 0),
     hasHelperNote: ability.hasHelperNote ?? false,
     helperNote: ability.helperNote ?? "",
-    pathBadge: ability.pathBadge ?? "",
+    source: ability.source ?? catalogEntry?.sourceLabel ?? "",
   };
 };

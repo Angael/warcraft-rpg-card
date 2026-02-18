@@ -3,13 +3,13 @@ import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
 import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
 import {
   getRaceAbilityBook,
-  getRaceOrigins,
+  getRaceOrigins
 } from "@/data/abilities/races/raceAbilityBook";
 import { CLASS_NAME } from "@/data/classes";
 import {
   type ResolvedAbility,
   getAbilityCatalogEntryById,
-  resolveAbility,
+  resolveAbility
 } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Ability } from "@/types/schemas";
@@ -33,7 +33,7 @@ import {
   Text,
   TextInput,
   Textarea,
-  Tooltip,
+  Tooltip
 } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { Edit3, Pencil, Trash2 } from "lucide-react";
@@ -67,7 +67,7 @@ interface AbilityDraft {
   puCost: number;
   hasHelperNote: boolean;
   helperNote: string;
-  pathBadge: string;
+  source: string;
 }
 
 const createEmptyAbilityDraft = (): AbilityDraft => ({
@@ -78,7 +78,7 @@ const createEmptyAbilityDraft = (): AbilityDraft => ({
   puCost: 0,
   hasHelperNote: false,
   helperNote: "",
-  pathBadge: "",
+  source: ""
 });
 
 const normalizeAbilityName = (name: string): string =>
@@ -89,7 +89,7 @@ const normalizeAbilityLookup = (name: string): string =>
 
 const getAbilityIdentityKey = (
   abilityId: string | undefined,
-  name: string,
+  name: string
 ): string => {
   if (abilityId?.trim()) return `id:${abilityId}`;
   return `name:${normalizeAbilityLookup(name)}`;
@@ -105,14 +105,14 @@ const toAbilityDraft = (ability: Ability): AbilityDraft => {
     puCost: resolved.puCost,
     hasHelperNote: resolved.hasHelperNote,
     helperNote: resolved.helperNote,
-    pathBadge: resolved.pathBadge,
+    source: resolved.source
   };
 };
 
 const toStoredAbility = (draft: AbilityDraft): Ability => {
   const abilityId = draft.abilityId?.trim() ? draft.abilityId : undefined;
   const catalogEntry = getAbilityCatalogEntryById(abilityId);
-  const pathBadge = draft.pathBadge.trim();
+  const source = draft.source.trim();
   const helperNote = draft.helperNote.trim();
 
   return {
@@ -136,7 +136,12 @@ const toStoredAbility = (draft: AbilityDraft): Ability => {
     hasHelperNote: draft.hasHelperNote ? true : undefined,
     helperNote:
       draft.hasHelperNote && helperNote.length > 0 ? helperNote : undefined,
-    pathBadge: pathBadge.length > 0 ? pathBadge : undefined,
+    source:
+      catalogEntry && source === catalogEntry.sourceLabel
+        ? undefined
+        : source.length > 0
+          ? source
+          : undefined
   };
 };
 
@@ -148,7 +153,7 @@ const isModifiedOrCustomAbility = (ability: Ability): boolean =>
   ability.puCost !== undefined ||
   ability.hasHelperNote !== undefined ||
   ability.helperNote !== undefined ||
-  ability.pathBadge !== undefined;
+  ability.source !== undefined;
 
 const AbilityBookItem = memo(function AbilityBookItem({
   candidate,
@@ -156,7 +161,7 @@ const AbilityBookItem = memo(function AbilityBookItem({
   isHovered,
   onHoverStart,
   onHoverEnd,
-  onSelect,
+  onSelect
 }: {
   candidate: AbilityBookCandidate;
   isAlreadyAdded: boolean;
@@ -181,7 +186,7 @@ const AbilityBookItem = memo(function AbilityBookItem({
             ? "0 0 0 1px var(--mantine-color-blue-5)"
             : undefined,
         transition:
-          "border-color 140ms ease, box-shadow 140ms ease, opacity 140ms ease",
+          "border-color 140ms ease, box-shadow 140ms ease, opacity 140ms ease"
       }}
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
@@ -222,7 +227,7 @@ const AbilityCircleBlock = memo(function AbilityCircleBlock({
   addedAbilityIdentitySet,
   hoveredBookKey,
   setHoveredBookKey,
-  onSelectCandidate,
+  onSelectCandidate
 }: {
   school: string;
   circleGroup: AbilityCircleGroup;
@@ -239,7 +244,7 @@ const AbilityCircleBlock = memo(function AbilityCircleBlock({
       {circleGroup.candidates.map((candidate, index) => {
         const key = `${school}-${circleGroup.circle}-${candidate.sourceType}-${candidate.name}-${index}`;
         const isAlreadyAdded = addedAbilityIdentitySet.has(
-          getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
+          getAbilityIdentityKey(candidate.id ?? undefined, candidate.name)
         );
         return (
           <AbilityBookItem
@@ -258,7 +263,7 @@ const AbilityCircleBlock = memo(function AbilityCircleBlock({
 });
 
 const groupCandidatesByCircle = (
-  candidates: AbilityBookCandidate[],
+  candidates: AbilityBookCandidate[]
 ): AbilityCircleGroup[] => {
   const circleMap = new Map<string, AbilityBookCandidate[]>();
   for (const candidate of candidates) {
@@ -272,7 +277,7 @@ const groupCandidatesByCircle = (
   return Array.from(circleMap.entries())
     .map(([circle, entries]) => ({
       circle,
-      candidates: entries,
+      candidates: entries
     }))
     .sort((a, b) => {
       if (a.circle === "Bez kręgu") return 1;
@@ -284,7 +289,7 @@ const groupCandidatesByCircle = (
 export const AbilitiesTable = memo(function AbilitiesTable() {
   const isMobile = useMediaQuery("(max-width: 48em)");
   const abilities = useCharacterStore(
-    (state) => state.character.abilities.abilities,
+    (state) => state.character.abilities.abilities
   );
   const addAbility = useCharacterStore((state) => state.addAbility);
   const updateAbility = useCharacterStore((state) => state.updateAbility);
@@ -297,12 +302,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
     "";
   const unlockedClassAbilitySchools = useCharacterStore(
-    (state) => state.character.abilities.unlockedClassAbilitySchools,
+    (state) => state.character.abilities.unlockedClassAbilitySchools
   );
 
   const [filter, setFilter] = useState<AbilityFilter>("all");
   const [query, setQuery] = useState("");
-  const [pathFilter, setPathFilter] = useState<string>("all");
+  const [sourceFilter, setSourceFilter] = useState<string>("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [bookQuery, setBookQuery] = useState("");
   const [bookTab, setBookTab] = useState<string>("race");
@@ -314,7 +319,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
 
   const resolvedAbilities = useMemo<ResolvedAbility[]>(
     () => abilities.map((ability) => resolveAbility(ability)),
-    [abilities],
+    [abilities]
   );
 
   const filtered = useMemo(() => {
@@ -324,9 +329,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       .filter(({ ability }) => {
         if (filter === "passive" && !ability.isPassive) return false;
         if (filter === "active" && ability.isPassive) return false;
-        if (pathFilter === "none" && ability.pathBadge.trim()) return false;
-        if (pathFilter !== "all" && pathFilter !== "none") {
-          if (ability.pathBadge.trim() !== pathFilter) return false;
+        if (sourceFilter === "none" && ability.source.trim()) return false;
+        if (sourceFilter !== "all" && sourceFilter !== "none") {
+          if (ability.source.trim() !== sourceFilter) return false;
         }
         if (!needle) return true;
         return (
@@ -342,35 +347,35 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           return a.ability.puCost - b.ability.puCost;
         }
         return a.ability.name.localeCompare(b.ability.name, "pl", {
-          sensitivity: "base",
+          sensitivity: "base"
         });
       });
-  }, [resolvedAbilities, filter, pathFilter, query]);
+  }, [resolvedAbilities, filter, sourceFilter, query]);
 
   const totalPuUsed = useMemo(
     () =>
       resolvedAbilities.reduce(
         (sum, ability) => sum + Math.max(0, ability.puCost),
-        0,
+        0
       ),
-    [resolvedAbilities],
+    [resolvedAbilities]
   );
-  const pathFilterOptions = useMemo(() => {
-    const pathBadges = Array.from(
+  const sourceFilterOptions = useMemo(() => {
+    const sourceLabels = Array.from(
       new Set(
         resolvedAbilities
-          .map((ability) => ability.pathBadge.trim())
-          .filter((badge) => badge.length > 0),
-      ),
+          .map((ability) => ability.source.trim())
+          .filter((source) => source.length > 0)
+      )
     ).sort((a, b) => a.localeCompare(b, "pl"));
 
     return [
-      { value: "all", label: "Ścieżka: Wszystkie" },
-      { value: "none", label: "Ścieżka: Brak" },
-      ...pathBadges.map((badge) => ({
-        value: badge,
-        label: `Ścieżka: ${badge}`,
-      })),
+      { value: "all", label: "Źródło: Wszystkie" },
+      { value: "none", label: "Źródło: Brak" },
+      ...sourceLabels.map((source) => ({
+        value: source,
+        label: `Źródło: ${source}`
+      }))
     ];
   }, [resolvedAbilities]);
 
@@ -388,7 +393,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const raceOrigins = useMemo(() => getRaceOrigins(raceId), [raceId]);
   const classBook = useMemo(
     () => getClassAbilityBook(classId, unlockedClassAbilitySchools),
-    [classId, unlockedClassAbilitySchools],
+    [classId, unlockedClassAbilitySchools]
   );
   const selectedOrigin = useMemo(() => {
     if (!raceBook || !originId) return null;
@@ -397,7 +402,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         (entry) =>
           entry.originId === originId ||
           entry.originName.toLocaleLowerCase("pl-PL") ===
-            originName.trim().toLocaleLowerCase("pl-PL"),
+            originName.trim().toLocaleLowerCase("pl-PL")
       ) ?? null
     );
   }, [originId, originName, raceBook]);
@@ -415,22 +420,22 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           ...raceBook.baseAbilities.map((entry) => ({
             sourceType: "race" as const,
             sourceLabel: "Rasa",
-            ...entry,
+            ...entry
           })),
           ...raceOriginCandidates.map((entry) => ({
             sourceType: "race" as const,
             sourceLabel: selectedOrigin
               ? `Pochodzenie: ${selectedOrigin.originName}`
               : "Pochodzenie",
-            ...entry,
-          })),
+            ...entry
+          }))
         ]
       : [];
 
     const classCandidates: AbilityBookCandidate[] = classBook.map((entry) => ({
       sourceType: "class",
       sourceLabel: `Klasa: ${characterClass || "Nieznana"}`,
-      ...entry,
+      ...entry
     }));
 
     const dedupedClassCandidates = [...classCandidates].filter(
@@ -438,8 +443,8 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         list.findIndex(
           (entry) =>
             getAbilityIdentityKey(entry.id ?? undefined, entry.name) ===
-            getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
-        ) === index,
+            getAbilityIdentityKey(candidate.id ?? undefined, candidate.name)
+        ) === index
     );
 
     return [...raceCandidates, ...dedupedClassCandidates];
@@ -448,8 +453,8 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const addedAbilityIdentitySet = useMemo(() => {
     return new Set(
       abilities.map((ability) =>
-        getAbilityIdentityKey(ability.abilityId, resolveAbility(ability).name),
-      ),
+        getAbilityIdentityKey(ability.abilityId, resolveAbility(ability).name)
+      )
     );
   }, [abilities]);
 
@@ -464,7 +469,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       const hideAddedOk =
         !hideAddedBookAbilities ||
         !addedAbilityIdentitySet.has(
-          getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
+          getAbilityIdentityKey(candidate.id ?? undefined, candidate.name)
         );
 
       return queryOk && hideAddedOk;
@@ -473,22 +478,22 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     allBookCandidates,
     normalizedBookQuery,
     hideAddedBookAbilities,
-    addedAbilityIdentitySet,
+    addedAbilityIdentitySet
   ]);
 
   const filteredRaceBookCandidates = useMemo(
     () =>
       filteredBookCandidates.filter(
-        (candidate) => candidate.sourceType === "race",
+        (candidate) => candidate.sourceType === "race"
       ),
-    [filteredBookCandidates],
+    [filteredBookCandidates]
   );
   const filteredClassBookCandidates = useMemo(
     () =>
       filteredBookCandidates.filter(
-        (candidate) => candidate.sourceType === "class",
+        (candidate) => candidate.sourceType === "class"
       ),
-    [filteredBookCandidates],
+    [filteredBookCandidates]
   );
   const schoolTabNames = useMemo(
     () =>
@@ -496,22 +501,22 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         new Set(
           filteredClassBookCandidates
             .map((candidate) => candidate.school)
-            .filter((school): school is string => Boolean(school?.trim())),
-        ),
+            .filter((school): school is string => Boolean(school?.trim()))
+        )
       ).sort((a, b) => a.localeCompare(b, "pl")),
-    [filteredClassBookCandidates],
+    [filteredClassBookCandidates]
   );
   const raceBookCircles = useMemo(
     () => groupCandidatesByCircle(filteredRaceBookCandidates),
-    [filteredRaceBookCandidates],
+    [filteredRaceBookCandidates]
   );
   const classBookCirclesBySchool = useMemo(() => {
     const result: Record<string, AbilityCircleGroup[]> = {};
     for (const schoolName of schoolTabNames) {
       result[schoolName] = groupCandidatesByCircle(
         filteredClassBookCandidates.filter(
-          (candidate) => candidate.school === schoolName,
-        ),
+          (candidate) => candidate.school === schoolName
+        )
       );
     }
     return result;
@@ -527,7 +532,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         puCost: Math.max(0, entry.puCost ?? 0),
         hasHelperNote: false,
         helperNote: "",
-        pathBadge: "",
+        source: ""
       });
     } else {
       setDraft({
@@ -538,7 +543,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         puCost: Math.max(0, entry.puCost ?? 0),
         hasHelperNote: false,
         helperNote: "",
-        pathBadge: "",
+        source: ""
       });
     }
     setCreateFlowStep("form");
@@ -569,12 +574,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
 
   const initializeRaceAbilities = () => {
     const raceCandidates = allBookCandidates.filter(
-      (candidate) => candidate.sourceType === "race",
+      (candidate) => candidate.sourceType === "race"
     );
     for (const candidate of raceCandidates) {
       const identityKey = getAbilityIdentityKey(
         candidate.id ?? undefined,
-        candidate.name,
+        candidate.name
       );
       if (addedAbilityIdentitySet.has(identityKey)) {
         continue;
@@ -588,8 +593,8 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           puCost: Math.max(0, candidate.puCost ?? 0),
           hasHelperNote: false,
           helperNote: "",
-          pathBadge: "",
-        }),
+          source: ""
+        })
       );
     }
   };
@@ -605,7 +610,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
               data={[
                 { label: "Wszystkie", value: "all" },
                 { label: "Aktywne", value: "active" },
-                { label: "Pasywne", value: "passive" },
+                { label: "Pasywne", value: "passive" }
               ]}
             />
             <TextInput
@@ -623,9 +628,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
             />
             <Select
               w={220}
-              value={pathFilter}
-              onChange={(value) => setPathFilter(value || "all")}
-              data={pathFilterOptions}
+              value={sourceFilter}
+              onChange={(value) => setSourceFilter(value || "all")}
+              data={sourceFilterOptions}
             />
           </Group>
 
@@ -675,9 +680,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                       >
                         {resolvedAbility.isPassive ? "Pasywna" : "Aktywna"}
                       </Badge>
-                      {resolvedAbility.pathBadge.trim() ? (
+                      {resolvedAbility.source.trim() ? (
                         <Badge variant="light" color="orange">
-                          Ścieżka: {resolvedAbility.pathBadge}
+                          {resolvedAbility.source}
                         </Badge>
                       ) : null}
                       {resolvedAbility.puCost && (
@@ -729,7 +734,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                       updateAbility(index, {
                         ...abilities[index],
                         helperNote: event.currentTarget.value,
-                        hasHelperNote: true,
+                        hasHelperNote: true
                       })
                     }
                   />
@@ -855,7 +860,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                                   setHoveredBookKey={handleSetHoveredBookKey}
                                   onSelectCandidate={applyAbilityFromBook}
                                 />
-                              ),
+                              )
                             )
                           )}
                         </Stack>
@@ -906,7 +911,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                 onChange={(value) =>
                   setDraft({
                     ...draft,
-                    puCost: Math.max(0, Number(value) || 0),
+                    puCost: Math.max(0, Number(value) || 0)
                   })
                 }
               />
@@ -916,7 +921,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                 onChange={(event) =>
                   setDraft({
                     ...draft,
-                    hasHelperNote: event.currentTarget.checked,
+                    hasHelperNote: event.currentTarget.checked
                   })
                 }
               />
@@ -929,7 +934,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                   onChange={(event) =>
                     setDraft({
                       ...draft,
-                      helperNote: event.currentTarget.value,
+                      helperNote: event.currentTarget.value
                     })
                   }
                 />
@@ -940,7 +945,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                 onChange={(event) =>
                   setDraft({
                     ...draft,
-                    isPassive: event.currentTarget.checked,
+                    isPassive: event.currentTarget.checked
                   })
                 }
               />

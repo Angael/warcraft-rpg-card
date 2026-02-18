@@ -86,7 +86,7 @@ export interface PathDecisionRecord {
     grantedAbilities: Array<{
       abilityId?: string;
       name: string;
-      pathBadge: string;
+      source: string;
     }>;
     unlockedAbilitySchools: AbilitySchoolId[];
   };

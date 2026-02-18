@@ -10,7 +10,7 @@ export const abilitySchema = type({
   puCost: "number>=0?",
   hasHelperNote: "boolean?",
   helperNote: "string?",
-  pathBadge: "string?",
+  source: "string?",
 });
 
 export type Ability = typeof abilitySchema.infer;

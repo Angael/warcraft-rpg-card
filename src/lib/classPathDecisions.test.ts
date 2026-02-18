@@ -245,7 +245,7 @@ describe("classPathDecisions", () => {
       applied.abilities.abilities.some(
         (ability) =>
           ability.name === "Specjalizacja: Topory" &&
-          ability.pathBadge === "Gladiator",
+          ability.source === "Gladiator",
       ),
     ).toBe(true);
 

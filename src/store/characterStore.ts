@@ -144,7 +144,10 @@ const normalizePathDecisionRecord = (
                     ? entry.abilityId
                     : undefined,
                 name: entry.name ?? "",
-                pathBadge: entry.pathBadge ?? "",
+                source:
+                  entry.source ??
+                  (entry as { pathBadge?: string }).pathBadge ??
+                  "",
               }))
             : [],
           unlockedAbilitySchools: Array.isArray(
@@ -207,7 +210,9 @@ const normalizeAbilityEntry = (ability: Ability): Ability => {
       (catalogEntry ? undefined : 0),
     hasHelperNote: normalizeOptionalBoolean(ability.hasHelperNote),
     helperNote: normalizeOptionalString(ability.helperNote),
-    pathBadge: normalizeOptionalString(ability.pathBadge),
+    source: normalizeOptionalString(
+      ability.source ?? (ability as { pathBadge?: unknown }).pathBadge,
+    ),
   };
 };
 

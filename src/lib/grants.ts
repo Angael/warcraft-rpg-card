@@ -69,7 +69,7 @@ export function applyGrants(
           puCost: 0,
           hasHelperNote: undefined,
           helperNote: undefined,
-          pathBadge: undefined,
+          source: undefined,
         });
       }
     }
