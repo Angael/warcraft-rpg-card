@@ -55,25 +55,12 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`).
 - Avoid name-based lookups as primary API. Names are UI labels; IDs are canonical.
 
 ## Testing Guidelines
-Automated tests are not configured yet (`package.json` has no `test` script).
+Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mode).
 
-> Update (2026-02-16): test runner is now configured. Use `pnpm test`.
-
-- Minimum validation before PR: `pnpm lint:fix`.
-- Default agent validation after changes: run `pnpm lint:fix` (skip `pnpm build` unless explicitly requested).
-- LLM/agent note: after changing class path definitions, run `pnpm test` to validate coverage against `WOW_SPECIALIZATIONS_BY_CLASS`.
-- For behavior-heavy changes (store logic/calculations), add focused tests when introducing a test runner.
-- Suggested naming when tests are added: `*.test.ts` / `*.test.tsx` near the feature or under `src/__tests__/`.
-
-## Commit & Pull Request Guidelines
-Current history favors concise, imperative commit subjects (e.g., `Enhance SkillPointsPanel layout...`).
-
-- Commit format: imperative, specific subject line; keep it scoped to one logical change.
-- PRs should include: summary, key UI/state changes, validation steps run, and linked issue/task.
-- Add screenshots or short recordings for visible UI changes.
-- Call out follow-up work explicitly if a change is intentionally partial.
-- After important product-facing changes, update `src/lib/appMetadata.ts` (`APP_CHANGELOG`) so the in-app version modal stays current.
-- `APP_CHANGELOG` entries must be written in Polish.
+- Default agent validation after changes: `pnpm lint:fix` (includes TypeScript checks; skip `pnpm build` unless explicitly requested).
+- After changing class path definitions, run `pnpm test`.
+- For behavior-heavy changes (store logic/calculations), add focused tests.
+- Test file naming: `*.test.ts` / `*.test.tsx` near the feature or under `src/__tests__/`.
 
 ## Character Creation System
 - `Character.isCreated` flag gates the app: `false` → show creation wizard, `true` → show normal tabs.
@@ -117,7 +104,6 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
 - Do not add backward-compat fallback layers keyed by old names unless explicitly requested.
 
 ### Granting Rules
-- Do not use name-based legacy grant flags (e.g. `fromClassAbilityBook`).
 - For path/race/class grants, prefer explicit ability object references from school files, e.g.:
   - `SCHOOL_FURIA.abilities.gniew`
 - This avoids typo-prone string lookups and keeps grants refactor-safe.
@@ -128,30 +114,4 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
   - add it to the owning school file,
   - reference it from grants by object reference,
   - add/update tests if decision behavior changes.
-- If class-path definitions change, run:
-  - `pnpm test` (coverage gate includes `WOW_SPECIALIZATIONS_BY_CLASS` checks).
-
-## TODO Backlog
-- [x] Rename `Talenty` in `/skills` to `Zdolności`.
-- [x] Move `Zdolności` from `/skills` to `/abilities` tab (no circle split needed).
-- [x] Show `Zdolności` in a 2-column layout for denser overview.
-- [x] Render each `Zdolność` description with `white-space: pre-wrap` (preserve newlines).
-- [x] Give each `Zdolność` a custom PU cost (default `1`) and remove `Darmowy talent` switch.
-- [x] Add sticky filters above `Zdolności`: `passive`, `active`, and search by name/description.
-- [x] Remove current `/abilities` content and replace with the new `Zdolności` view.
-- [x] Re-add `Talenty` as simple name + description entries with one slot per each 5 levels (`0` at lvl 1, `1` at lvl 5, etc.).
-- [x] In `/info` under Lore, add a character background `Textarea`.
-- [x] Change all derived calculations in `src/lib/calculations.ts` from rounding to `Math.floor`.
-- [x] Rework `/combat` -> `Statystyki walki` to focus on: `Pancerz`, `Odporność na magię`, `Osłona`, `Odwaga`.
-- [x] Make `Pancerz` suggested from equipped armor sum, but still editable by user.
-- [x] Rework `/equipment` armor into fixed slots: `Głowa`, `Tułów`, `Ręce`, `Nogi`.
-- [x] Sum armor values from fixed armor slots and use that as the typical `Pancerz` suggestion.
-- [x] Rework `Przedmioty i ekwipunek` into one large `Textarea` (remove extra logic-heavy UI).
-- [x] Character creation wizard: step-by-step Race → Origin → Class → Path → Summary.
-- [x] Extract race/origin starting data from source book (all 36 races).
-- [x] Extract class starting data (stats, skills, abilities) for all 10 classes.
-- [x] Make race/origin/class/path read-only after creation.
-- [x] Fix class free basic PU handling: bonuses like `+X PU na wybrane umiejętności podstawowe` must increase available `PU Podstawowe`.
-- [x] Character creator step 1: assign base Cechy from fixed pool `14, 16, 18, 18, 20, 20, 22, 22, 24`.
-- [ ] Rework class path bonuses model and application (deferred for now; do not start yet, high complexity).
-- [x] Prepare class path implementation planning docs and trackers in `docs/class-paths/`.
+- If class-path definitions change, run `pnpm test`.
