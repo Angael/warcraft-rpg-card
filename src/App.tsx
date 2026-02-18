@@ -1,6 +1,8 @@
 import "@mantine/core/styles.css";
 import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
+import { CLASS_NAME } from "@/data/classes";
+import { RACE_NAME } from "@/data/races";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { ClassTab } from "@/components/tabs/ClassTab";
 import { CombatTab } from "@/components/tabs/CombatTab";
@@ -53,8 +55,12 @@ function App() {
   const saveStatus = useCharacterStore((state) => state.saveStatus);
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const characterName = useCharacterStore((state) => state.character.name);
-  const characterRace = useCharacterStore((state) => state.character.race);
-  const characterClass = useCharacterStore((state) => state.character.class);
+  const characterRaceId = useCharacterStore((state) => state.character.raceId);
+  const characterClassId = useCharacterStore((state) => state.character.classId);
+  const characterRace =
+    RACE_NAME[characterRaceId as keyof typeof RACE_NAME] ?? "";
+  const characterClass =
+    CLASS_NAME[characterClassId as keyof typeof CLASS_NAME] ?? "";
   const exportJSON = useCharacterStore((state) => state.exportJSON);
   const importJSON = useCharacterStore((state) => state.importJSON);
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);

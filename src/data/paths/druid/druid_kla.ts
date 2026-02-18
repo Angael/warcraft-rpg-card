@@ -1,9 +1,9 @@
 import type { ClassPathDefinition } from "@/data/paths/types";
+import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 
 export const PATH_DRUID_DRUID_KLA: ClassPathDefinition = {
-  id: "druid_druid_kla",
-  className: "Druid",
-  pathName: "Druid Kła",
+  classId: CLASS_ID.druid,
+  pathId: CLASS_PATH_ID.druid_druid_kla,
   decisions: [
     {
       level: 1,

@@ -1,6 +1,12 @@
 import { TalentsTable } from "@/components/TalentsTable";
 import { UiTile } from "@/components/UiTile";
-import { getRaceAbilityBook } from "@/data/abilities/races/raceAbilityBook";
+import {
+  getRaceAbilityBook,
+  getRaceOriginsById,
+} from "@/data/abilities/races/raceAbilityBook";
+import { CLASS_NAME } from "@/data/classes";
+import { getClassPathNameById } from "@/data/classPaths";
+import { RACE_NAME } from "@/data/races";
 import {
   type SkillGrant,
   getClassStarterAbilities,
@@ -139,15 +145,19 @@ export function ClassTab() {
   const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
   const classChoices = character.classCreationChoices;
   const pathDecisionHistory = character.pathDecisionHistory;
-  const characterClass = character.class;
-  const characterPath = character.path;
+  const characterClass = CLASS_NAME[character.classId as keyof typeof CLASS_NAME] ?? "";
+  const characterPath = getClassPathNameById(character.pathId) ?? "";
+  const characterRace = RACE_NAME[character.raceId as keyof typeof RACE_NAME] ?? "";
+  const characterOrigin =
+    getRaceOriginsById(character.raceId).find((origin) => origin.id === character.originId)
+      ?.name ?? "";
   const classPathTitle = [characterClass.trim(), characterPath.trim()]
     .filter(Boolean)
     .join(" - ");
 
   const pathDefinition = useMemo(
-    () => getClassPathDefinition(characterClass, characterPath),
-    [characterClass, characterPath],
+    () => getClassPathDefinition(character.classId, character.pathId),
+    [character.classId, character.pathId],
   );
 
   const availableDecisionDefs = useMemo(() => {
@@ -184,19 +194,19 @@ export function ClassTab() {
     [character.raceId],
   );
   const originAbilities = useMemo(() => {
-    if (!raceAbilityBook || (!character.originId && !character.origin)) {
+    if (!raceAbilityBook || !character.originId) {
       return [] as AbilityPreview[];
     }
     const match = raceAbilityBook.origins.find(
       (origin) =>
-        (character.originId && origin.originId === character.originId) ||
-        normalize(origin.originName) === normalize(character.origin),
+        origin.originId === character.originId ||
+        normalize(origin.originName) === normalize(characterOrigin),
     );
     return (match?.abilities ?? []).map((entry) => ({
       name: entry.name,
       isPassive: entry.isPassive,
     }));
-  }, [raceAbilityBook, character.originId, character.origin]);
+  }, [raceAbilityBook, character.originId, characterOrigin]);
   const classStartingData = useMemo(
     () => getClassStartingData(character.classId),
     [character.classId],
@@ -402,8 +412,9 @@ export function ClassTab() {
     if (!decisionDef) return null;
 
     return {
-      decisionId: buildPathDecisionId(pathDefinition.id, decisionDef.level),
-      pathId: pathDefinition.id,
+      decisionId: buildPathDecisionId(pathDefinition.pathId, decisionDef.level),
+      pathId: pathDefinition.pathId,
+      classId: character.classId,
       className: characterClass,
       pathName: characterPath,
       level: decisionDef.level,
@@ -424,7 +435,8 @@ export function ClassTab() {
                 <Grid.Col span={{ base: 12, md: 4 }}>
                   {raceData ? (
                     <BonusSection
-                      label={`Bonusy rasowe (${character.race})`}
+                      label={`Bonusy rasowe (${characterRace})`}
+                      
                       stats={raceData.base.stats}
                       skills={raceData.base.skills}
                       abilities={(raceAbilityBook?.baseAbilities ?? []).map(
@@ -439,7 +451,7 @@ export function ClassTab() {
                 <Grid.Col span={{ base: 12, md: 4 }}>
                   {originData ? (
                     <BonusSection
-                      label={`Bonusy z pochodzenia (${character.origin})`}
+                      label={`Bonusy z pochodzenia (${characterOrigin})`}
                       stats={originData.stats}
                       skills={originData.skills}
                       abilities={originAbilities}
@@ -449,7 +461,7 @@ export function ClassTab() {
                 <Grid.Col span={{ base: 12, md: 4 }}>
                   {classStartingData ? (
                     <BonusSection
-                      label={`Bonusy klasowe (${character.class})`}
+                      label={`Bonusy klasowe (${characterClass})`}
                       stats={classSummaryStats}
                       skills={classSummarySkills}
                       abilities={classSummaryAbilities}
@@ -489,7 +501,7 @@ export function ClassTab() {
               ) : (
                 availableDecisionDefs.map((decision) => {
                   const decisionId = buildPathDecisionId(
-                    pathDefinition.id,
+                    pathDefinition.pathId,
                     decision.level,
                   );
                   const record = historyByDecisionId.get(decisionId) ?? null;

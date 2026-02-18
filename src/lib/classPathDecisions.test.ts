@@ -1,4 +1,6 @@
 import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
+import { CLASS_PATH_ID } from "@/types/enums";
+import { CLASS_ID } from "@/types/enums";
 import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import { describe, expect, it } from "vitest";
@@ -14,21 +16,24 @@ import {
 import { getSkillReferenceByName } from "./skillReferenceData";
 
 const createDecision = (
+  classId: string,
   className: string,
+  pathId: string,
   pathName: string,
   level: number,
 ): PendingPathDecision => {
-  const pathDefinition = getClassPathDefinition(className, pathName);
-  const levelDecision = getPathDecisionForLevel(className, pathName, level);
+  const pathDefinition = getClassPathDefinition(classId, pathId);
+  const levelDecision = getPathDecisionForLevel(classId, pathId, level);
   if (!pathDefinition || !levelDecision) {
     throw new Error(
-      `Missing decision for ${className}/${pathName} at level ${level}`,
+      `Missing decision for ${classId}/${pathId} at level ${level}`,
     );
   }
 
   return {
-    decisionId: buildPathDecisionId(pathDefinition.id, level),
-    pathId: pathDefinition.id,
+    decisionId: buildPathDecisionId(pathDefinition.pathId, level),
+    pathId: pathDefinition.pathId,
+    classId: classId as PendingPathDecision["classId"],
     className,
     pathName,
     level,
@@ -42,15 +47,21 @@ describe("classPathDecisions", () => {
   it("applies selector-based and direct bonuses for Gladiator level 11", () => {
     const base = {
       ...createDefaultCharacter(),
-      class: "Wojownik",
-      path: "Gladiator",
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
         level: 11,
       },
     };
 
-    const decision = createDecision("Wojownik", "Gladiator", 11);
+    const decision = createDecision(
+      CLASS_ID.wojownik,
+      "Wojownik",
+      CLASS_PATH_ID.wojownik_gladiator,
+      "Gladiator",
+      11,
+    );
     const updated = applyPathDecisionSelection(
       base,
       decision,
@@ -71,15 +82,21 @@ describe("classPathDecisions", () => {
   it("replaces decision and correctly rolls back previous effects", () => {
     const base = {
       ...createDefaultCharacter(),
-      class: "Wojownik",
-      path: "Gladiator",
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
         level: 11,
       },
     };
 
-    const decision = createDecision("Wojownik", "Gladiator", 11);
+    const decision = createDecision(
+      CLASS_ID.wojownik,
+      "Wojownik",
+      CLASS_PATH_ID.wojownik_gladiator,
+      "Gladiator",
+      11,
+    );
     const applied = applyPathDecisionSelection(
       base,
       decision,
@@ -113,15 +130,21 @@ describe("classPathDecisions", () => {
   it("rolls back and prunes decisions above level", () => {
     const base = {
       ...createDefaultCharacter(),
-      class: "Wojownik",
-      path: "Gladiator",
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
         level: 11,
       },
     };
 
-    const level11 = createDecision("Wojownik", "Gladiator", 11);
+    const level11 = createDecision(
+      CLASS_ID.wojownik,
+      "Wojownik",
+      CLASS_PATH_ID.wojownik_gladiator,
+      "Gladiator",
+      11,
+    );
     const applied = applyPathDecisionSelection(
       base,
       level11,
@@ -155,8 +178,8 @@ describe("classPathDecisions", () => {
 
     const base = {
       ...createDefaultCharacter(),
-      class: "Wojownik",
-      path: "Gladiator",
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
         level: 1,
@@ -167,7 +190,13 @@ describe("classPathDecisions", () => {
       },
     };
 
-    const decision = createDecision("Wojownik", "Gladiator", 1);
+    const decision = createDecision(
+      CLASS_ID.wojownik,
+      "Wojownik",
+      CLASS_PATH_ID.wojownik_gladiator,
+      "Gladiator",
+      1,
+    );
     const applied = applyPathDecisionSelection(base, decision, ["zawodowiec"]);
     const appliedRecord = applied.pathDecisionHistory[0];
     if (!appliedRecord) {
@@ -190,15 +219,21 @@ describe("classPathDecisions", () => {
   it("adds and removes specialization abilities when decision changes", () => {
     const base = {
       ...createDefaultCharacter(),
-      class: "Wojownik",
-      path: "Gladiator",
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
       experience: {
         ...createDefaultCharacter().experience,
         level: 4,
       },
     };
 
-    const decision = createDecision("Wojownik", "Gladiator", 4);
+    const decision = createDecision(
+      CLASS_ID.wojownik,
+      "Wojownik",
+      CLASS_PATH_ID.wojownik_gladiator,
+      "Gladiator",
+      4,
+    );
     const applied = applyPathDecisionSelection(base, decision, ["spec-topory"]);
     const appliedRecord = applied.pathDecisionHistory[0];
     if (!appliedRecord) {
@@ -235,15 +270,21 @@ describe("classPathDecisions", () => {
   it("resolves class-book abilities for Truciciel level 1 grants", () => {
     const base = {
       ...createDefaultCharacter(),
-      class: "Łotr",
-      path: "Truciciel",
+      classId: CLASS_ID.lotr,
+      pathId: CLASS_PATH_ID.lotr_truciciel,
       experience: {
         ...createDefaultCharacter().experience,
         level: 1,
       },
     };
 
-    const decision = createDecision("Łotr", "Truciciel", 1);
+    const decision = createDecision(
+      CLASS_ID.lotr,
+      "Łotr",
+      CLASS_PATH_ID.lotr_truciciel,
+      "Truciciel",
+      1,
+    );
     const updated = applyPathDecisionSelection(base, decision, [
       "truciciel-podstawy",
     ]);
@@ -276,15 +317,21 @@ describe("classPathDecisions", () => {
   it("keeps school unlock when another decision still grants the same school", () => {
     const base = {
       ...createDefaultCharacter(),
-      class: "Łotr",
-      path: "Truciciel",
+      classId: CLASS_ID.lotr,
+      pathId: CLASS_PATH_ID.lotr_truciciel,
       experience: {
         ...createDefaultCharacter().experience,
         level: 4,
       },
     };
 
-    const level1 = createDecision("Łotr", "Truciciel", 1);
+    const level1 = createDecision(
+      CLASS_ID.lotr,
+      "Łotr",
+      CLASS_PATH_ID.lotr_truciciel,
+      "Truciciel",
+      1,
+    );
     const afterLevel1 = applyPathDecisionSelection(base, level1, [
       "truciciel-podstawy",
     ]);
@@ -292,6 +339,7 @@ describe("classPathDecisions", () => {
     const syntheticSchoolDecision: PendingPathDecision = {
       decisionId: "synthetic-school-unlock",
       pathId: "synthetic-school-unlock",
+      classId: CLASS_ID.lotr,
       className: "Łotr",
       pathName: "Truciciel",
       level: 4,

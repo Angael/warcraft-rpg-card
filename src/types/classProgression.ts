@@ -1,5 +1,5 @@
 import type { ClassAbilityDefinition } from "@/data/abilities/classes/classAbilityBook";
-import type { Characteristic } from "@/types/enums";
+import type { AbilitySchoolId, Characteristic } from "@/types/enums";
 import type { SkillGrant } from "@/types/grants";
 
 export interface PathDecisionOptionGrant {
@@ -15,7 +15,7 @@ export interface PathDecisionOptionGrant {
     isPassive?: boolean;
     ability?: ClassAbilityDefinition;
   }>;
-  abilitySchoolUnlocks?: string[];
+  abilitySchoolUnlocks?: AbilitySchoolId[];
   resourceMaxBonuses?: Partial<{
     health: number;
     energy: number;
@@ -43,6 +43,7 @@ export interface PathDecisionOption {
 export interface PendingPathDecision {
   decisionId: string;
   pathId: string;
+  classId: string;
   className: string;
   pathName: string;
   level: number;
@@ -54,6 +55,7 @@ export interface PendingPathDecision {
 export interface PathDecisionRecord {
   decisionId: string;
   pathId: string;
+  classId: string;
   className: string;
   pathName: string;
   level: number;
@@ -85,7 +87,7 @@ export interface PathDecisionRecord {
       name: string;
       pathBadge: string;
     }>;
-    unlockedAbilitySchools: string[];
+    unlockedAbilitySchools: AbilitySchoolId[];
   };
   notes: string[];
 }

@@ -1,9 +1,9 @@
 import type { ClassPathDefinition } from "@/data/paths/types";
+import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 
 export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
-  id: "wojownik_gladiator",
-  className: "Wojownik",
-  pathName: "Gladiator",
+  classId: CLASS_ID.wojownik,
+  pathId: CLASS_PATH_ID.wojownik_gladiator,
   decisions: [
     {
       level: 1,

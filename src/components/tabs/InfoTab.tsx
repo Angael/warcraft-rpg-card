@@ -1,5 +1,9 @@
 import { ExperiencePanel } from "@/components/ExperiencePanel";
 import { UiTile } from "@/components/UiTile";
+import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
+import { CLASS_NAME } from "@/data/classes";
+import { getClassPathNameById } from "@/data/classPaths";
+import { RACE_NAME } from "@/data/races";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -16,10 +20,10 @@ import {
 
 export function InfoTab() {
   const name = useCharacterStore((state) => state.character.name);
-  const race = useCharacterStore((state) => state.character.race);
-  const origin = useCharacterStore((state) => state.character.origin);
-  const characterClass = useCharacterStore((state) => state.character.class);
-  const path = useCharacterStore((state) => state.character.path);
+  const raceId = useCharacterStore((state) => state.character.raceId);
+  const originId = useCharacterStore((state) => state.character.originId);
+  const classId = useCharacterStore((state) => state.character.classId);
+  const pathId = useCharacterStore((state) => state.character.pathId);
   const background = useCharacterStore((state) => state.character.background);
   const faithOrPatron = useCharacterStore(
     (state) => state.character.faithOrPatron,
@@ -37,6 +41,12 @@ export function InfoTab() {
   const updatePhysicalAttributes = useCharacterStore(
     (state) => state.updatePhysicalAttributes,
   );
+  const race = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? "";
+  const origin =
+    getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
+    "";
+  const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
+  const path = getClassPathNameById(pathId) ?? "";
 
   const hasLoreContent = Boolean(
     faithOrPatron || affiliation || profession || background,

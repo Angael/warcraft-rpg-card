@@ -1,8 +1,9 @@
+import { CLASS_NAME } from "@/data/classes";
+import { getClassPathNameById } from "@/data/classPaths";
 import {
   CLASS_PATH_DEFINITIONS,
   type ClassPathDecisionDefinition,
-  getClassPathDefinitionById,
-  getClassPathId,
+  getClassPathDefinition as getClassPathDefinitionByIds,
 } from "@/data/paths/classPathData";
 import {
   clampSkillRank,
@@ -18,38 +19,40 @@ import type {
 import {
   CHARACTERISTICS,
   isAbilitySchoolId,
+  isClassId,
   type Characteristic,
 } from "@/types/enums";
-
-const normalize = (value: string): string =>
-  value.trim().toLocaleLowerCase("pl-PL");
 
 const isCharacteristic = (value: string): value is Characteristic =>
   CHARACTERISTICS.includes(value as Characteristic);
 
-export const getClassPathDefinition = (className: string, pathName: string) => {
-  const pathId = getClassPathId(className, pathName);
-  if (!pathId) return null;
-  return getClassPathDefinitionById(pathId);
-};
+const normalize = (value: string): string =>
+  value.trim().toLocaleLowerCase("pl-PL");
 
 const PATH_DECISION_BY_PATH_AND_LEVEL = Object.values(
   CLASS_PATH_DEFINITIONS,
 ).reduce<Record<string, ClassPathDecisionDefinition>>((acc, definition) => {
+  if (!definition) return acc;
   for (const decision of definition.decisions) {
-    acc[`${definition.id}::${decision.level}`] = decision;
+    acc[`${definition.pathId}::${decision.level}`] = decision;
   }
   return acc;
 }, {});
 
+export const getClassPathDefinition = (classId: string, pathId: string) =>
+  getClassPathDefinitionByIds(classId, pathId);
+
 export const getPathDecisionForLevel = (
-  className: string,
-  pathName: string,
+  classId: string,
+  pathId: string,
   level: number,
 ) => {
-  const pathId = getClassPathId(className, pathName);
-  if (!pathId) return null;
-  return PATH_DECISION_BY_PATH_AND_LEVEL[`${pathId}::${level}`] ?? null;
+  const pathDefinition = getClassPathDefinitionByIds(classId, pathId);
+  if (!pathDefinition) return null;
+  return (
+    PATH_DECISION_BY_PATH_AND_LEVEL[`${pathDefinition.pathId}::${level}`] ??
+    null
+  );
 };
 
 const buildDecisionId = (pathId: string, level: number) =>
@@ -68,29 +71,16 @@ const hasPendingDecision = (
 
 const hasDecisionForLevel = (
   records: PathDecisionRecord[],
-  className: string,
-  pathName: string,
+  pathId: string,
   level: number,
-): boolean =>
-  records.some(
-    (entry) =>
-      normalize(entry.className) === normalize(className) &&
-      normalize(entry.pathName) === normalize(pathName) &&
-      entry.level === level,
-  );
+): boolean => records.some((entry) => entry.pathId === pathId && entry.level === level);
 
 const hasPendingDecisionForLevel = (
   pending: PendingPathDecision[],
-  className: string,
-  pathName: string,
+  pathId: string,
   level: number,
 ): boolean =>
-  pending.some(
-    (entry) =>
-      normalize(entry.className) === normalize(className) &&
-      normalize(entry.pathName) === normalize(pathName) &&
-      entry.level === level,
-  );
+  pending.some((entry) => entry.pathId === pathId && entry.level === level);
 
 const createEmptyAppliedEffects = (): PathDecisionRecord["appliedEffects"] => ({
   statBonuses: {},
@@ -350,49 +340,44 @@ export const buildPendingPathDecisions = (
   toLevelInclusive: number,
 ): PendingPathDecision[] => {
   if (fromLevelExclusive >= toLevelInclusive) return [];
-  if (!character.path.trim()) return [];
+  if (!character.pathId.trim()) return [];
 
   const pending: PendingPathDecision[] = [];
-  const pathId = getClassPathId(character.class, character.path);
-  if (!pathId) return [];
+  const pathDefinition = getClassPathDefinitionByIds(
+    character.classId,
+    character.pathId,
+  );
+  if (!pathDefinition) return [];
+  const pathId = pathDefinition.pathId;
+  const className = isClassId(character.classId)
+    ? CLASS_NAME[character.classId]
+    : character.classId;
+  const pathName = getClassPathNameById(pathId) ?? pathId;
   for (
     let level = fromLevelExclusive + 1;
     level <= toLevelInclusive;
     level += 1
   ) {
-    const decisionDef = getPathDecisionForLevel(
-      character.class,
-      character.path,
-      level,
-    );
+    const decisionDef = getPathDecisionForLevel(character.classId, pathId, level);
     if (!decisionDef) continue;
     const decisionId = buildDecisionId(pathId, level);
     if (
       hasDecisionInHistory(character.pathDecisionHistory, decisionId) ||
-      hasDecisionForLevel(
-        character.pathDecisionHistory,
-        character.class,
-        character.path,
-        level,
-      )
+      hasDecisionForLevel(character.pathDecisionHistory, pathId, level)
     )
       continue;
     if (
       hasPendingDecision(character.pendingPathDecisions, decisionId) ||
-      hasPendingDecisionForLevel(
-        character.pendingPathDecisions,
-        character.class,
-        character.path,
-        level,
-      )
+      hasPendingDecisionForLevel(character.pendingPathDecisions, pathId, level)
     )
       continue;
 
     pending.push({
       decisionId,
       pathId,
-      className: character.class,
-      pathName: character.path,
+      classId: character.classId,
+      className,
+      pathName,
       level,
       prompt: decisionDef.prompt,
       chooseCount: decisionDef.chooseCount,
@@ -406,7 +391,7 @@ export const buildPendingPathDecisions = (
 export const getMissingPathDecisionsUpToLevel = (
   character: Character,
 ): PendingPathDecision[] => {
-  if (!character.path.trim()) return [];
+  if (!character.pathId.trim()) return [];
   return buildPendingPathDecisions(
     {
       ...character,
@@ -472,6 +457,7 @@ export const applyPathDecisionSelection = (
   const record: PathDecisionRecord = {
     decisionId: decision.decisionId,
     pathId: decision.pathId,
+    classId: decision.classId,
     className: decision.className,
     pathName: decision.pathName,
     level: decision.level,

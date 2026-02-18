@@ -1,4 +1,5 @@
 import type { PathDecisionOption } from "@/types/classProgression";
+import type { ClassId, ClassPathId } from "@/types/enums";
 
 export interface ClassPathDecisionDefinition {
   level: number;
@@ -8,8 +9,7 @@ export interface ClassPathDecisionDefinition {
 }
 
 export interface ClassPathDefinition {
-  id: string;
-  className: string;
-  pathName: string;
+  classId: ClassId;
+  pathId: ClassPathId;
   decisions: ClassPathDecisionDefinition[];
 }

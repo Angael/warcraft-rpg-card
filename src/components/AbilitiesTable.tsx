@@ -1,5 +1,7 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
+import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
+import { CLASS_NAME } from "@/data/classes";
 import {
   getRaceAbilityBook,
   getRaceOrigins,
@@ -206,10 +208,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const updateAbility = useCharacterStore((state) => state.updateAbility);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
   const raceId = useCharacterStore((state) => state.character.raceId);
-  const origin = useCharacterStore((state) => state.character.origin);
   const originId = useCharacterStore((state) => state.character.originId);
-  const characterClass = useCharacterStore((state) => state.character.class);
   const classId = useCharacterStore((state) => state.character.classId);
+  const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
+  const originName =
+    getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
+    "";
   const unlockedClassAbilitySchools = useCharacterStore(
     (state) => state.character.abilities.unlockedClassAbilitySchools,
   );
@@ -303,16 +307,16 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     [classId, unlockedClassAbilitySchools],
   );
   const selectedOrigin = useMemo(() => {
-    if (!raceBook || (!originId && !origin.trim())) return null;
-    const target = origin.trim().toLocaleLowerCase("pl-PL");
+    if (!raceBook || !originId) return null;
     return (
       raceBook.origins.find(
         (entry) =>
-          (originId && entry.originId === originId) ||
-          entry.originName.toLocaleLowerCase("pl-PL") === target,
+          entry.originId === originId ||
+          entry.originName.toLocaleLowerCase("pl-PL") ===
+            originName.trim().toLocaleLowerCase("pl-PL"),
       ) ?? null
     );
-  }, [origin, originId, raceBook]);
+  }, [originId, originName, raceBook]);
 
   const normalizedBookQuery = bookQuery.trim().toLowerCase();
 

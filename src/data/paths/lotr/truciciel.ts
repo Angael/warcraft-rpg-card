@@ -1,11 +1,11 @@
 import { SCHOOL_PRAWA_MIKSTUR } from "@/data/abilities/classes/schools/prawa_mikstur";
 import { SCHOOL_ZABOJSTWO } from "@/data/abilities/classes/schools/zabojstwo";
 import type { ClassPathDefinition } from "@/data/paths/types";
+import { ABILITY_SCHOOL_ID, CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 
 export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
-  id: "lotr_truciciel",
-  className: "Łotr",
-  pathName: "Truciciel",
+  classId: CLASS_ID.lotr,
+  pathId: CLASS_PATH_ID.lotr_truciciel,
   decisions: [
     {
       level: 1,
@@ -19,7 +19,7 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
             "Podstawy Alchemii (dostęp do Księgi Tajemnic Alchemicznych, „Herbalizm”, „Specyficzne Wywary” i 2 wybrane mikstury 1. Kręgu), „Trucizny na Bronie”, Trwałe Trucizny (trucizny utrzymują się przez godzinę, limit ataków/strzałów bez zmian), +3 AGY i +4 INT.",
           grants: {
             statBonuses: { AGY: 3, INT: 4 },
-            abilitySchoolUnlocks: [SCHOOL_PRAWA_MIKSTUR.id],
+            abilitySchoolUnlocks: [ABILITY_SCHOOL_ID.prawa_mikstur],
             abilities: [
               {
                 ability: SCHOOL_PRAWA_MIKSTUR.abilities.herbalizm,

@@ -25,7 +25,13 @@ import { createDefaultCharacter, validateCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
-import { SIZES, type Size } from "@/types/enums";
+import {
+  SIZES,
+  isAbilitySchoolId,
+  isClassId,
+  type AbilitySchoolId,
+  type Size,
+} from "@/types/enums";
 import type {
   Ability,
   ArmorPiece,
@@ -139,7 +145,7 @@ const normalizePathDecisionRecord = (
             record.appliedEffects.unlockedAbilitySchools,
           )
             ? record.appliedEffects.unlockedAbilitySchools.filter(
-                (entry): entry is string => typeof entry === "string",
+                (entry): entry is AbilitySchoolId => isAbilitySchoolId(entry),
               )
             : [],
         }
@@ -154,6 +160,7 @@ const normalizePathDecisionRecord = (
   return {
     ...record,
     pathId: record.pathId ?? "",
+    classId: isClassId(record.classId) ? record.classId : "",
     selectedOptions,
     selectedOptionIds:
       record.selectedOptionIds ?? selectedOptions.map((o) => o.optionId),
@@ -185,6 +192,7 @@ const applyDerivedFields = (character: Character): Character => {
     ? character.pendingPathDecisions.map((decision) => ({
         ...decision,
         pathId: decision.pathId ?? "",
+        classId: isClassId(decision.classId) ? decision.classId : "",
       }))
     : [];
   const normalizedAbilities = {
@@ -393,10 +401,6 @@ interface CharacterState {
       Pick<
         Character,
         | "name"
-        | "race"
-        | "origin"
-        | "class"
-        | "path"
         | "background"
         | "faithOrPatron"
         | "affiliation"
@@ -491,49 +495,10 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     // Basic info
     updateBasicInfo: (updates) =>
       set((state) => {
-        const newCharacter = { ...state.character, ...updates };
-        if (updates.race !== undefined) {
-          newCharacter.raceId = "";
-          if (updates.origin === undefined) {
-            newCharacter.originId = "";
-          }
-        }
-        if (updates.origin !== undefined) {
-          newCharacter.originId = "";
-        }
-        if (updates.class !== undefined) {
-          newCharacter.classId = "";
-        }
-        if (updates.path !== undefined) {
-          newCharacter.pathId = "";
-          newCharacter.classPathId = "";
-        }
-
-        if (updates.class !== undefined) {
-          const nextEnergyName = getDefaultEnergyResourceNameForClass(
-            newCharacter.classId,
-          );
-          const wasGniew =
-            state.character.resources.energyName.toLocaleLowerCase("pl-PL") ===
-            "gniew";
-          const willBeGniew =
-            nextEnergyName.toLocaleLowerCase("pl-PL") === "gniew";
-
-          newCharacter.resources = {
-            ...newCharacter.resources,
-            energyName: nextEnergyName,
-            energy: {
-              ...newCharacter.resources.energy,
-              current: willBeGniew
-                ? 0
-                : wasGniew
-                  ? newCharacter.resources.energy.max
-                  : newCharacter.resources.energy.current,
-            },
-          };
-        }
-
-        const derivedCharacter = applyDerivedFields(newCharacter);
+        const derivedCharacter = applyDerivedFields({
+          ...state.character,
+          ...updates,
+        });
         debouncedSaveToStorage(derivedCharacter);
         return { character: derivedCharacter };
       }),

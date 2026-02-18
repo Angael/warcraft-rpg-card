@@ -2,13 +2,15 @@ import {
   CLASS_BUM_FORMULA_BY_CLASS,
   calculateClassBUM,
 } from "@/lib/calculations";
+import { CLASS_NAME } from "@/data/classes";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, NumberInput, Stack, Text, Tooltip } from "@mantine/core";
 import { memo } from "react";
 
 export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
-  const characterClass = useCharacterStore((state) => state.character.class);
+  const classId = useCharacterStore((state) => state.character.classId);
+  const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
   const skills = useCharacterStore((state) => state.character.skills);
   const bumBonusFromEquipment = useCharacterStore(
     (state) => state.character.abilities.bumBonusFromEquipment,

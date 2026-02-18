@@ -1,26 +1,26 @@
+import { CLASS_PATH_IDS_BY_CLASS, CLASS_PATH_NAME } from "@/data/classPaths";
 import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
-import { WOW_SPECIALIZATIONS_BY_CLASS } from "@/lib/wowReferenceData";
 import { describe, expect, it } from "vitest";
 
 const normalize = (value: string): string =>
   value.trim().toLocaleLowerCase("pl-PL");
 
 describe("CLASS_PATH_DEFINITIONS coverage", () => {
-  it("contains an entry for every class path from WOW_SPECIALIZATIONS_BY_CLASS", () => {
+  it("contains an entry for every class path from CLASS_PATH_IDS_BY_CLASS", () => {
     const definedPairs = new Set(
       Object.values(CLASS_PATH_DEFINITIONS).map((entry) => {
-        return `${normalize(entry.className)}::${normalize(entry.pathName)}`;
+        if (!entry) return "";
+        return `${entry.classId}::${normalize(CLASS_PATH_NAME[entry.pathId])}`;
       }),
     );
 
     const missing: string[] = [];
-    for (const [className, paths] of Object.entries(
-      WOW_SPECIALIZATIONS_BY_CLASS,
-    )) {
-      for (const pathName of paths) {
-        const key = `${normalize(className)}::${normalize(pathName)}`;
+    for (const [classId, classPathIds] of Object.entries(CLASS_PATH_IDS_BY_CLASS)) {
+      for (const classPathId of classPathIds) {
+        const pathName = CLASS_PATH_NAME[classPathId];
+        const key = `${classId}::${normalize(pathName)}`;
         if (!definedPairs.has(key)) {
-          missing.push(`${className} -> ${pathName}`);
+          missing.push(`${classId} -> ${pathName}`);
         }
       }
     }

@@ -22,6 +22,11 @@ import {
   getClassPathDefinition,
   getPathDecisionForLevel,
 } from "@/lib/classPathDecisions";
+import {
+  CLASS_PATH_NAME,
+  getClassPathIdsForClass,
+  getClassPathNameById,
+} from "@/data/classPaths";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { applyGrants } from "@/lib/grants";
 import { toEntityId } from "@/lib/idUtils";
@@ -29,8 +34,6 @@ import {
   WOW_CLASS_NAMES_BY_ID,
   WOW_RACE_NAMES_BY_ID,
   getDefaultEnergyResourceNameForClass,
-  getWowSpecializationId,
-  getWowSpecializationsForClass,
 } from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
@@ -347,23 +350,26 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   );
   const pathOptions = useMemo(
     () =>
-      getWowSpecializationsForClass(selectedClass).map((name) => ({
-        value: getWowSpecializationId(name),
-        label: name,
+      getClassPathIdsForClass(selectedClass).map((classPathId) => ({
+        value: classPathId,
+        label: CLASS_PATH_NAME[classPathId],
       })),
     [selectedClass],
   );
   const selectedPathName = useMemo(
-    () => pathOptions.find((option) => option.value === selectedPath)?.label ?? "",
+    () =>
+      (selectedPath && getClassPathNameById(selectedPath)) ||
+      pathOptions.find((option) => option.value === selectedPath)?.label ||
+      "",
     [pathOptions, selectedPath],
   );
   const level1PathDecision = useMemo(
-    () => getPathDecisionForLevel(selectedClassName, selectedPathName, 1),
-    [selectedClassName, selectedPathName],
+    () => getPathDecisionForLevel(selectedClass, selectedPath, 1),
+    [selectedClass, selectedPath],
   );
   const selectedPathDefinition = useMemo(
-    () => getClassPathDefinition(selectedClassName, selectedPathName),
-    [selectedClassName, selectedPathName],
+    () => getClassPathDefinition(selectedClass, selectedPath),
+    [selectedClass, selectedPath],
   );
 
   // Initialize class choices when class changes
@@ -560,20 +566,15 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     character = {
       ...character,
       name: characterName.trim() || "Nowy Bohater",
-      race: selectedRaceName,
       raceId: selectedRace,
-      origin: selectedOriginName,
       originId:
         getOriginId(selectedRace, selectedOriginName) ??
         (selectedOriginName
           ? `${selectedRace}__${toEntityId(selectedOriginName)}`
           : ""),
-      class: selectedClassName,
       classId: selectedClass,
-      path: selectedPathName,
-      classPathId:
-        selectedPathDefinition?.id ?? selectedPath,
-      pathId: selectedPathDefinition?.id ?? selectedPath,
+      classPathId: selectedPathDefinition?.pathId ?? "",
+      pathId: selectedPath,
       resources: {
         ...character.resources,
         energyName: getDefaultEnergyResourceNameForClass(selectedClass),
@@ -606,10 +607,11 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         pendingPathDecisions: [
           {
             decisionId: buildPathDecisionId(
-              selectedPathDefinition?.id ?? "",
+              selectedPathDefinition?.pathId ?? "",
               1,
             ),
-            pathId: selectedPathDefinition?.id ?? "",
+            pathId: selectedPathDefinition?.pathId ?? "",
+            classId: selectedClass,
             className: selectedClassName,
             pathName: selectedPathName,
             level: 1,

@@ -2,35 +2,37 @@ import { PATH_DRUID_DRUID_KLA } from "@/data/paths/druid/druid_kla";
 import { PATH_LOTR_TRUCICIEL } from "@/data/paths/lotr/truciciel";
 import type { ClassPathDefinition } from "@/data/paths/types";
 import { PATH_WOJOWNIK_GLADIATOR } from "@/data/paths/wojownik/gladiator";
+import {
+  CLASS_PATH_ID,
+  isClassId,
+  isClassPathId,
+  type ClassPathId,
+} from "@/types/enums";
 
-const normalize = (value: string): string =>
-  value.trim().toLocaleLowerCase("pl-PL");
-
-export const CLASS_PATH_DEFINITIONS: Record<string, ClassPathDefinition> = {
-  [PATH_WOJOWNIK_GLADIATOR.id]: PATH_WOJOWNIK_GLADIATOR,
-  [PATH_LOTR_TRUCICIEL.id]: PATH_LOTR_TRUCICIEL,
-  [PATH_DRUID_DRUID_KLA.id]: PATH_DRUID_DRUID_KLA,
+export const CLASS_PATH_DEFINITIONS: Partial<
+  Record<ClassPathId, ClassPathDefinition>
+> = {
+  [CLASS_PATH_ID.wojownik_gladiator]: PATH_WOJOWNIK_GLADIATOR,
+  [CLASS_PATH_ID.lotr_truciciel]: PATH_LOTR_TRUCICIEL,
+  [CLASS_PATH_ID.druid_druid_kla]: PATH_DRUID_DRUID_KLA,
 };
 
-const CLASS_PATH_ID_BY_CLASS_AND_NAME = Object.values(
-  CLASS_PATH_DEFINITIONS,
-).reduce<Record<string, string>>((acc, definition) => {
-  acc[`${normalize(definition.className)}::${normalize(definition.pathName)}`] =
-    definition.id;
-  return acc;
-}, {});
-
-export const getClassPathId = (
-  className: string,
-  pathName: string,
-): string | null =>
-  CLASS_PATH_ID_BY_CLASS_AND_NAME[
-    `${normalize(className)}::${normalize(pathName)}`
-  ] ?? null;
-
 export const getClassPathDefinitionById = (
+  classPathId: string,
+): ClassPathDefinition | null =>
+  isClassPathId(classPathId)
+    ? (CLASS_PATH_DEFINITIONS[classPathId] ?? null)
+    : null;
+
+export const getClassPathDefinition = (
+  classId: string,
   pathId: string,
-): ClassPathDefinition | null => CLASS_PATH_DEFINITIONS[pathId] ?? null;
+): ClassPathDefinition | null => {
+  if (!isClassId(classId)) return null;
+  const definition = getClassPathDefinitionById(pathId);
+  if (!definition) return null;
+  return definition.classId === classId ? definition : null;
+};
 
 export type {
   ClassPathDefinition,
