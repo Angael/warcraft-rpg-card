@@ -1,7 +1,7 @@
 import { ABILITY_SCHOOL_ID } from "@/types/enums";
 import type { AbilitySchoolDefinition } from "../types";
 
-export const SCHOOL_KSIEGA_KOSMOSU: AbilitySchoolDefinition = {
+export const SCHOOL_KSIEGA_KOSMOSU = {
   id: ABILITY_SCHOOL_ID.ksiega_kosmosu,
   name: "Księga Kosmosu",
   abilities: {
@@ -69,4 +69,4 @@ export const SCHOOL_KSIEGA_KOSMOSU: AbilitySchoolDefinition = {
       krag: 2,
     },
   },
-};
+} satisfies AbilitySchoolDefinition;
