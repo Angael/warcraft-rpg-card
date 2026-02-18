@@ -1,0 +1,189 @@
+import type { AbilitySchoolDefinition } from "../types";
+
+export const SCHOOL_POWIETRZE: AbilitySchoolDefinition = {
+  id: "powietrze",
+  name: "Powietrze",
+  abilities: {
+    kontrola_wiatru: {
+      id: "kontrola_wiatru",
+      name: "Kontrola Wiatru",
+      description:
+        "[Brak kosztu PU; Wymagania: umiejętność zaawansowana Sztuka Magiczna (2)] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:  Możesz stworzyć podmuch wiatru zdolny do poniesienia ze sobą obiektu o masie do 1 kilograma, lub przewrócenia obiektu o masie o 10 kilogramów. Podmuch może zatrzasnąć lub otworzyć drzwi, zgasić pochodnie lub zerwać część liści z drzewa.  Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę [metr]. Jest to efekt typu pocisk, a więc można go unikać.  Możesz osłabiać istniejący wiatr niemagiczny lub zmienić delikatnie jego trasę. Czas rzucania: 1 tura",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    pocisk_blyskawic: {
+      id: "pocisk_blyskawic",
+      name: "Pocisk Błyskawic",
+      description:
+        "Wytwarzasz z otaczającego Cię powietrza pocisk wysokiego napięcia, który zadaje obrażenia pojedynczemu celowi. Nie można użyć pod wodą. Koszt użycia zdolności podczas przebywania w miejscu zadaszonym wzrasta o 1 Energii.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+      isStarter: true,
+    },
+    rozwidlona_blyskawica: {
+      id: "rozwidlona_blyskawica",
+      name: "Rozwidlona Błyskawica",
+      description:
+        "[Wymagania: „Pocisk Błyskawic”] Z dłoni Szamana uwalnia się oszczep błyskawic, który rozwidla się i uderza 2 różne cele w zasięgu. Cele nie może dzielić odległość większa niż zasięg zdolności. Koszt użycia zdolności podczas przebywania w miejscu zadaszonym wzrasta o 1 Energii.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    pomniejszy_duch_powietrza: {
+      id: "pomniejszy_duch_powietrza",
+      name: "Pomniejszy Duch Powietrza",
+      description:
+        "Wykonujesz rytuał, który przywołuje Pomniejszego Żywiołaka Powietrza. Do rytuału potrzebna jest 1 jednostka Pyłu Magicznego. Istota jest z tobą Duchowo związana. Wykonuje twoje polecenia, o ile nie stoją w sprzeczności z interesem jego Władcy Żywiołów. Możesz odwołać przywołanego Ducha do jego Domeny Żywiołu, o ile znajduje się on w promieniu 20 j. od Ciebie [zajmuje to 0,5 tury i jest akcją pewną [„inne”]. Jeśli sam odwołałeś Duszka, jego kolejny czas przywołania spada do 1 tury i nie musisz wydawać Pyłu Magicznego. Jeśli duszek zginie w fizycznym świecie, również powraca do Krainy Ognia, ale musisz go ponownie przyzwać z pełnym czasem przywoływania i ofiarą z Magii dla Ragnarosa. Duszek może:  Komunikować się z Tobą werbalnie i telepatycznie [i wzajemnie], o ile znajdujecie się od siebie w zasięgu do 20 jednostek [metrów].  Podpalać! Może nie z zawrotną prędkością, ale może zająć coś ogniem.  Po odwołaniu i zniszczeniu fizycznej powłoki zachowywać swoje wspomnienia. Czas rzucania: 10 minut",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    tarcza_wichrow: {
+      id: "tarcza_wichrow",
+      name: "Tarcza Wichrów",
+      description:
+        "Stawiasz barierę, która zmniejsza szansę na trafienie wszystkich strzałów i pocisków, na których trajektorii się znajduje o 20+1/10 SPT. Koszt użycia zdolności podczas przebywania w miejscu zadaszonym wzrasta o 1 Energii. Nie można użyć pod wodą. Na raz można mieć aktywną tylko 1 Tarczę Wichrów.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    ped_wiatru: {
+      id: "ped_wiatru",
+      name: "Pęd Wiatru",
+      description:
+        "Ciebie lub jeden inny cel w zasięgu otaczają pomyślnie wiatry, nadając mu prędkości. Zwiększa zasięgi ruchów istoty o +1/+1/+2 na 3 jej najbliższe tury (jeśli rzucane na Szamana, tura rzucenia liczy się już jako jedna z tur czasu działania.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    tarcza_blyskawic: {
+      id: "tarcza_blyskawic",
+      name: "Tarcza Błyskawic",
+      description:
+        "Otacza sojusznika tarczą błyskawic. Zadaje ona na początku kolejnej tury Szamana 1d6+1/10 INT obrażeń wszystkim wrogom wokół celu tarczy [rozbłysk], po czym zniknie. Jeśli zada obrażenia co najmniej 3 wrogom, regeneruje rzucającemu 1d4 punktów Energii. Można użyć na sobie.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    blyskawica: {
+      id: "blyskawica",
+      name: "Błyskawica",
+      description:
+        "Potężny pocisk, który stanowi Gniew samej natury. Z Nieba spada potężna błyskawica. Pocisk leci od nieboskłonu, więc użycie go w zadaszonym miejscu spowoduje uderzenie w przeszkody znajdujące się między Szamanem a chmurami. Trafiony cel wykonuje test na Koncentrację. Jeśli nie zda, szansa na sukces jego kolejnej akcji spada o 25. Jeżeli panuje obecnie naturalna Burza, koszt Energii zdolności zmniejszony jest o 2, a zdolność zadaje zawsze 150% obrażeń.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    burza_z_piorunami: {
+      id: "burza_z_piorunami",
+      name: "Burza z piorunami",
+      description:
+        "Przywołujesz nad obszarem ciemne chmury burzowe. Na koniec tury rzucania zadajesz do 4+1/15 SPT dowolnym wrogom obrażenia w formie pocisku błyskawic kierującego się od strony chmur na obszarze. Na koniec kolejnych tur podtrzymywania, znowu możesz uderzyć w nowo wybrane cele pociskami błyskawic. Jeśli panuje naturalna Burza lub ulewa, koszt rzucania jest zmniejszony o 3, a koszt podtrzymania o 2 Energii.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    furia_wichru: {
+      id: "furia_wichru",
+      name: "Furia Wichru",
+      description:
+        "Zdolność, która sprawia, że do końca tury, możesz użyć dwóch darmowych ataków podstawowych. Dodatkowe ataki nie mogą zadawać obrażeń krytycznych, a ich szansa jest mniejsza o -10. Można użyć raz na 4 tury.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    rytual_znalezienia_wiatrem: {
+      id: "rytual_znalezienia_wiatrem",
+      name: "Rytuał Znalezienia Wiatrem",
+      description:
+        "Wzywasz Duchy 4 Wiatrów, by wyruszyły w poszukiwania wskazanej przez Ciebie istoty. Musisz podać imię poszukiwanej istoty lub określoną charakterystyczną dla niej nazwę [taką jak przydomek]. Przez cały czas rzucania, Szaman musi skupiać się na zaklęciu – może jedynie porozumiewać się ustnie prostymi zwrotami, nie może wykonywać innych ruchów, niż te wymagane do wykonania z sukcesem rytuału. Po zakończeniu rytuału, Szaman otrzymuje informacje zwrotną o znalezieniu istoty za okres czasu równy 5 minut x 1 km dzielący od istoty, jeśli istota znajduje się w promieniu do 10 km. Jeśli cel przemieszcza się, Szaman otrzymuje również informacje o sposobie przemieszczania się [konno, pieszo] i kierunku ruchu w danym momencie.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    chodzenie_po_wietrze: {
+      id: "chodzenie_po_wietrze",
+      name: "Chodzenie po wietrze",
+      description:
+        "Zyskujesz możliwość chodzenia w powietrzu, tak jakby było ono twardą powierzchnią. Prędkość ruchu pozostaje niezmieniona. Akt wystartowania do góry zajmuje 0,5 tury i normalnie generuje ataki okazji. Unosisz się wtedy na wysokość o maksymalnej wartości długości ruchu. Będąc w powietrzu nie możesz rzucać innych zdolności, wykonywać ataków czy strzałów. Awanse (3): Jeśli przemieszczasz się na Wierzchowcu, możesz sprawić, by był objęty efektem zdolności [działa tylko, jeśli postać wykupiła zdolność za stałe PU]",
+      isPassive: false,
+      puCost: 1,
+      krag: 3,
+    },
+    furia_burzy: {
+      id: "furia_burzy",
+      name: "Furia Burzy",
+      description:
+        "Wstrzymujesz bazową regenerację Energii na 3 kolejne tury. W ich czasie „Pocisk Błyskawic”, „Rozwidlona Błyskawica”, „Łańcuch Błyskawic”, „Błyskawica” i „Burza z piorunami” zadają 150% obrażeń. Można użyć raz na godzinę. Koszt Energii tej zdolności obniżony jest do 0 Energii, jeśli panuje naturalna Burza.",
+      isPassive: false,
+      puCost: 3,
+      krag: 3,
+    },
+    gniew_czterech_wiatrow: {
+      id: "gniew_czterech_wiatrow",
+      name: "Gniew Czterech Wiatrów",
+      description:
+        "Przyzywasz wokół siebie silny wiatr. Wszyscy wrogowie na obszarze rozbłysku otrzymują na koniec twojej tury obrażenia i muszą wykonać test na Wytrzymałość – jeśli nie zdadzą, zostają odrzuceni o 1d4 jednostek. Można użyć raz na godzinę.",
+      isPassive: false,
+      puCost: 1,
+      krag: 3,
+    },
+    grom: {
+      id: "grom",
+      name: "Grom",
+      description:
+        "Trafienia krytyczne oddziałują na zdolności typu Powietrze. Nie podnoszą jednak obrażeń, a mają szansę na ogłuszenie celu – Ogłuszenie (0). Awanse (5): ataki podstawowe Żywiołaka Powietrza mogą wywoływać trafienie krytyczne. Szansa istoty na trafienie krytyczne wynosi 20%. Awanse (10): obrażenia zdolności z księgi „Powietrza” w zakresie trafienia krytycznego zadają +1d4+1 obrażeń.",
+      isPassive: true,
+      puCost: 3,
+      krag: 3,
+    },
+    lancuch_blyskawic: {
+      id: "lancuch_blyskawic",
+      name: "Łańcuch Błyskawic",
+      description:
+        "[Wymagania: „Rozwidlona Błyskawica”] Pocisk spleciony z błyskawic, który po trafieniu w cel może odbić się do kolejnych wrogów (1 za 1 nadliczbowy stopień sukcesu). Może uderzyć maksymalnie 4 wrogów. Koszt użycia zdolności podczas przebywania w miejscu zadaszonym wzrasta o 1 Energii.",
+      isPassive: false,
+      puCost: 1,
+      krag: 3,
+    },
+    totem_furii_wichru: {
+      id: "totem_furii_wichru",
+      name: "Totem Furii Wichru",
+      description:
+        "Przywołujesz totem, który zwiększa szybkość ataków pobliskich sojuszników. Efekt nie kumuluje się ze zdolnością „Furia Wichru” Szamana. Na raz może być aktywny 1 totem danego typu. Totem ma 5 punktów Życia i 1 punkt pancerza.",
+      isPassive: false,
+      puCost: 3,
+      krag: 3,
+    },
+    dar_czterech_wiatrow: {
+      id: "dar_czterech_wiatrow",
+      name: "Dar Czterech Wiatrów",
+      description:
+        "Otrzymujesz Błogosławieństwa Tronu Czterech Wiatrów. Zwiększa zasięg ruchów o +1/+1/+2. Jeśli trzymasz dwie bronie jednoręczne do walki wręcz, po trafieniu jedną z nich, możesz wykonać atak drugą z nich jako darmową akcję [efekt może aktywować się raz a turę, lecz „Furia Wichrów” resetuje limit]. Możesz otrzymać dodatkową akcję reakcji [maksymalnie 1x na turę, maksymalnie 1+1/10 SPT razy na dzień].",
+      isPassive: false,
+      puCost: 3,
+      krag: 3,
+    },
+    natarcie_burzy: {
+      id: "natarcie_burzy",
+      name: "Natarcie Burzy",
+      description:
+        "Jeśli korzystasz z dwóch broni jednoręcznych, możesz kierować moc żywiołu z subtelnością niemożliwą do osiągnięcia użytkownikom broni dwuręcznej . Zadanie obrażeń wrogowi przy pomocy ataku podstawowego bronią jednoręczną [wykonany był rzut na obrażenia] generuje ładunek „Natarcia Burzy”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy bronią jednoręczną który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą przebijające [Błyskawica] zwiększone o 1d4-1 punktów. Atak, który zużywa zebrane ładunki „Natarcia Burzy”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego bronią jednoręczną. Awanse (5): Zadanie obrażeń przy użyciu ataku podstawowego bronią jednoręczną [wykonano rzut na obrażenia] skraca o 0,5 tury czas rzucania najbliższej zdolności (rzuconej w tej lub następnej turze) z Księgi Powietrza Szamana o czasie rzucania 1 tury",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+    prowadzace_wiatry: {
+      id: "prowadzace_wiatry",
+      name: "Prowadzące Wiatry",
+      description:
+        "Zwiększa bonus do zasięgu ruchów „Pędu Wiatru” do +2/+2/+4. Awanse (5): raz na turę możesz użyć „Pędu Wiatru” jako akcji darmowej.",
+      isPassive: true,
+      puCost: 1,
+      krag: 3,
+    },
+  },
+};

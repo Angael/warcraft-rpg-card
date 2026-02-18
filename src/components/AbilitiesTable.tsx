@@ -67,6 +67,9 @@ const createEmptyAbility = (): Ability => ({
 const normalizeAbilityName = (name: string): string =>
   name.trim().toLocaleLowerCase("pl-PL");
 
+const normalizeAbilityLookup = (name: string): string =>
+  normalizeAbilityName(name).replace(/[„”"'`]/g, "");
+
 const AbilityBookItem = memo(function AbilityBookItem({
   candidate,
   isAlreadyAdded,
@@ -214,6 +217,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const race = useCharacterStore((state) => state.character.race);
   const origin = useCharacterStore((state) => state.character.origin);
   const characterClass = useCharacterStore((state) => state.character.class);
+  const unlockedClassAbilitySchools = useCharacterStore(
+    (state) => state.character.abilities.unlockedClassAbilitySchools,
+  );
 
   const [filter, setFilter] = useState<AbilityFilter>("all");
   const [sortBy, setSortBy] = useState<AbilitySort>("type");
@@ -285,8 +291,8 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const raceBook = useMemo(() => getRaceAbilityBook(race), [race]);
   const raceOrigins = useMemo(() => getRaceOrigins(race), [race]);
   const classBook = useMemo(
-    () => getClassAbilityBook(characterClass),
-    [characterClass],
+    () => getClassAbilityBook(characterClass, unlockedClassAbilitySchools),
+    [characterClass, unlockedClassAbilitySchools],
   );
   const selectedOrigin = useMemo(() => {
     if (!raceBook || !origin.trim()) return null;
@@ -329,7 +335,16 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       ...entry,
     }));
 
-    return [...raceCandidates, ...classCandidates];
+    const dedupedClassCandidates = [...classCandidates].filter(
+      (candidate, index, list) =>
+        list.findIndex(
+          (entry) =>
+            normalizeAbilityLookup(entry.name) ===
+            normalizeAbilityLookup(candidate.name),
+        ) === index,
+    );
+
+    return [...raceCandidates, ...dedupedClassCandidates];
   }, [raceBook, selectedOrigin, classBook, characterClass]);
 
   const addedAbilityNameSet = useMemo(() => {

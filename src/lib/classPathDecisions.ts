@@ -58,6 +58,7 @@ const createEmptyAppliedEffects = (): PathDecisionRecord["appliedEffects"] => ({
   skillChanges: [],
   resourceMaxBonuses: {},
   grantedAbilities: [],
+  unlockedAbilitySchools: [],
 });
 
 const addStatBonus = (
@@ -74,6 +75,32 @@ const addResourceBonus = (
   amount: number,
 ) => {
   target[key] = (target[key] ?? 0) + amount;
+};
+
+const resolveAbilityGrant = (
+  grant: NonNullable<PathDecisionOptionGrant["abilities"]>[number],
+): { name: string; description: string; isPassive: boolean } | null => {
+  if (grant.ability) {
+    return {
+      name: grant.ability.name,
+      description: grant.ability.description,
+      isPassive: grant.ability.isPassive,
+    };
+  }
+
+  if (
+    typeof grant.name === "string" &&
+    typeof grant.description === "string" &&
+    typeof grant.isPassive === "boolean"
+  ) {
+    return {
+      name: grant.name,
+      description: grant.description,
+      isPassive: grant.isPassive,
+    };
+  }
+
+  return null;
 };
 
 const resolveStatBonuses = (
@@ -149,7 +176,10 @@ const applyResolvedGrants = (
   if (grants.abilities && grants.abilities.length > 0) {
     const abilities = [...next.abilities.abilities];
     for (const grant of grants.abilities) {
-      const needle = normalize(grant.name);
+      const resolvedAbility = resolveAbilityGrant(grant);
+      if (!resolvedAbility) continue;
+
+      const needle = normalize(resolvedAbility.name);
       const existingIndex = abilities.findIndex(
         (entry) => normalize(entry.name) === needle,
       );
@@ -161,9 +191,9 @@ const applyResolvedGrants = (
         };
       } else {
         abilities.push({
-          name: grant.name,
-          description: grant.description,
-          isPassive: grant.isPassive,
+          name: resolvedAbility.name,
+          description: resolvedAbility.description,
+          isPassive: resolvedAbility.isPassive,
           puCost: 0,
           hasHelperNote: false,
           helperNote: "",
@@ -171,7 +201,7 @@ const applyResolvedGrants = (
         });
       }
       appliedEffects.grantedAbilities.push({
-        name: grant.name,
+        name: resolvedAbility.name,
         pathBadge: pathName,
       });
     }
@@ -182,6 +212,28 @@ const applyResolvedGrants = (
         abilities,
       },
     };
+  }
+
+  if (grants.abilitySchoolUnlocks && grants.abilitySchoolUnlocks.length > 0) {
+    const decisionSchoolIds = Array.from(new Set(grants.abilitySchoolUnlocks));
+    appliedEffects.unlockedAbilitySchools.push(...decisionSchoolIds);
+
+    const existing = new Set(next.abilities.unlockedClassAbilitySchools ?? []);
+    let hasNewUnlock = false;
+    for (const schoolId of decisionSchoolIds) {
+      if (existing.has(schoolId)) continue;
+      existing.add(schoolId);
+      hasNewUnlock = true;
+    }
+    if (hasNewUnlock) {
+      next = {
+        ...next,
+        abilities: {
+          ...next.abilities,
+          unlockedClassAbilitySchools: Array.from(existing),
+        },
+      };
+    }
   }
 
   if (grants.resourceMaxBonuses) {
@@ -348,6 +400,9 @@ export const applyPathDecisionSelection = (
       ...appliedEffects.grantedAbilities,
     );
     aggregateAppliedEffects.skillChanges.push(...appliedEffects.skillChanges);
+    aggregateAppliedEffects.unlockedAbilitySchools.push(
+      ...appliedEffects.unlockedAbilitySchools,
+    );
   }
 
   const notes = selected
@@ -430,6 +485,21 @@ export const rollbackPathDecisionRecord = (
   );
   const abilities = {
     ...next.abilities,
+    unlockedClassAbilitySchools: (
+      next.abilities.unlockedClassAbilitySchools ?? []
+    ).filter(
+      (schoolId) =>
+        !(record.appliedEffects.unlockedAbilitySchools ?? []).includes(
+          schoolId,
+        ) ||
+        next.pathDecisionHistory.some(
+          (entry) =>
+            entry.decisionId !== record.decisionId &&
+            (entry.appliedEffects.unlockedAbilitySchools ?? []).includes(
+              schoolId,
+            ),
+        ),
+    ),
     abilities: next.abilities.abilities.filter((ability) => {
       const key = `${normalize(ability.name)}::${normalize(ability.pathBadge ?? "")}`;
       return !grantedAbilitySet.has(key);

@@ -1,0 +1,166 @@
+import type { AbilitySchoolDefinition } from "../types";
+
+export const SCHOOL_PROTEKCJA: AbilitySchoolDefinition = {
+  id: "protekcja",
+  name: "Protekcja",
+  abilities: {
+    podstawy_obrony: {
+      id: "podstawy_obrony",
+      name: "Podstawy obrony",
+      description: "Umożliwia postaci prawidłowe korzystanie z tarczy.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    plomienna_obrona: {
+      id: "plomienna_obrona",
+      name: "Płomienna obrona",
+      description:
+        "Zniweczenie ataku wroga przy użyciu „Bloku” lub umiejętności „Parada” generuje 1 Punkt Gniewu.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    grzmotniecie_tarcza: {
+      id: "grzmotniecie_tarcza",
+      name: "Grzmotnięcie tarczą",
+      description:
+        "Uderzasz przeciwnika swoją tarczą, zadając mu druzgocące obrażenia. Można wyprowadzić w jednej turze wraz z atakiem podstawowym. Można użyć tylko gdy trzymasz tarczę. Można użyć raz na dwie tury.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    okrzyk_obronny: {
+      id: "okrzyk_obronny",
+      name: "Okrzyk obronny",
+      description:
+        "Zwiększasz szansę na sukces kolejnej reakcji twojej i twoich sojuszników o 15. Bonus utrzymuje się 2 tury (licząc od kolejnej tury Wojownika, do końca ostatniej tury).",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    prowokujacy_okrzyk: {
+      id: "prowokujacy_okrzyk",
+      name: "Prowokujący Okrzyk",
+      description: "Wszyscy wrogowie w zostają sprowokowani.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    walniecie: {
+      id: "walniecie",
+      name: "Walnięcie",
+      description:
+        "Twój kolejny atak podstawowy przy uderzeniu w cel spowoduje przerwanie jego efektów podtrzymywanych oraz rzucanie potężnych zdolności. Cel zostaje wyciszony na 1 turę. Można użyć nie częściej niż raz na 3 tury.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    wiara_w_miesnie: {
+      id: "wiara_w_miesnie",
+      name: "Wiara w mięśnie",
+      description:
+        "Wojownik może zastąpić swoją Żywotnością (STA) wartość Ducha (SPT) we wzorze na Odwagę. Zwiększa szansę na zdanie testów na Odwagę o +5.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    uderzenie_grzmotu: {
+      id: "uderzenie_grzmotu",
+      name: "Uderzenie Grzmotu",
+      description:
+        "Wojownik uderza w ziemię, wyzwalając czystą siłę, co zadaje obrażenia wszystkim istotom dookoła siebie. Generujesz 1 Gniew za każdy trafiony cel.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    ostatni_bastion: {
+      id: "ostatni_bastion",
+      name: "Ostatni Bastion",
+      description:
+        "Gniew przepełniający Wojownika przezwycięża obrażenia i ból. Do końca następnej tury Wojownika, nie traci on przytomności, kiedy wartość jego życia spada do zera lub wartości ujemnych. Efekt ten nie wpływa na wartość obrażeń, jaka wywołuje śmierć postaci.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    stan_obronny: {
+      id: "stan_obronny",
+      name: "Stan Obronny",
+      description: "Otrzymujesz dodatkową akcję reakcji na turę.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    blok_tarcza: {
+      id: "blok_tarcza",
+      name: "Blok tarczą",
+      description:
+        "Zwiększa szansę na „blok” o 10 do początku następnej tury. Wymaga korzystania z tarczy. Można użyć maksymalnie raz na turę.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    potega_pancerza: {
+      id: "potega_pancerza",
+      name: "Potęga Pancerza",
+      description:
+        "Obrażenia zadawane przez zdolność „Grzmotnięcie tarczą” są zwiększone o wartość pancerza.",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+    ciezki_metal: {
+      id: "ciezki_metal",
+      name: "Ciężki Metal",
+      description:
+        "Wydłuża czas działania zdolności „Blok tarczą” o 1 turę. Użycie zdolności „Grzmotnięcie Tarczą” wydłuża czas działania aktywnego „Bloku tarczą” o 1 turę.",
+      isPassive: true,
+      puCost: 3,
+      krag: 3,
+    },
+    pancerna_szarza: {
+      id: "pancerna_szarza",
+      name: "Pancerna Szarża",
+      description: "Akcja „Szarża” zadaje dodatkowo 1/20 STA obrażeń.",
+      isPassive: true,
+      puCost: 1,
+      krag: 3,
+    },
+    ignorowanie_bolu: {
+      id: "ignorowanie_bolu",
+      name: "Ignorowanie Bólu",
+      description:
+        "Używasz wszystkich sił, by oprzeć się otrzymywanym obrażeniom. Ignorujesz 50% otrzymywanych obrażeń po redukcji przez pancerz lub odporność na magię] do początku następnej tury. Można użyć raz na turę.",
+      isPassive: false,
+      puCost: 2,
+      krag: 3,
+    },
+    dewastacja: {
+      id: "dewastacja",
+      name: "Dewastacja",
+      description:
+        "Nadajesz atakowi dodatkowy impet. Zada on zwiększone obrażenia i zmniejszy szansę na sukces kolejnej akcji trafionego celu o 10. Niepowodzenie w rzuceniu zdolności pobiera cały koszt Kondycji. Można użyć raz na turę.",
+      isPassive: false,
+      puCost: 1,
+      krag: 3,
+    },
+    ulepszony_stan_defensywny: {
+      id: "ulepszony_stan_defensywny",
+      name: "Ulepszony Stan Defensywny",
+      description:
+        "Zwiększa Maksymalne Życie o 10. Kiedy jesteś w stanie defensywnym, obrażenia twoich ataków podstawowych rosną o 1, jak również zyskujesz +1 Pancerza.",
+      isPassive: true,
+      puCost: 3,
+      krag: 3,
+    },
+    nawalnica_grzmotu: {
+      id: "nawalnica_grzmotu",
+      name: "Nawałnica Grzmotu",
+      description:
+        "Zwiększa obrażenia „Uderzenia Grzmotu” o +1/5 poziomu. W momencie sukcesu rzutu na sukces zdolności (jednak przed rzutem na obrażenia) możesz dopłacić 1 punkt Gniewu i 1 Kondycji, by zdolność zadała obrażenia przebijające.",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+  },
+};

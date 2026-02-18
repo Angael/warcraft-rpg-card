@@ -1,0 +1,178 @@
+import type { AbilitySchoolDefinition } from "../types";
+
+export const SCHOOL_PRZETRWANIE: AbilitySchoolDefinition = {
+  id: "przetrwanie",
+  name: "Przetrwanie",
+  abilities: {
+    cios_mangusty: {
+      id: "cios_mangusty",
+      name: "Cios Mangusty",
+      description:
+        "Wzmacniasz swój kolejny atak podstawowy. Zada on dodatkowe obrażenia, a jego trafienie krytyczne przywraca 1d4+1 punktów Energii.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+      isStarter: "choice",
+    },
+    wyczucie_zagrozenia: {
+      id: "wyczucie_zagrozenia",
+      name: "Wyczucie Zagrożenia",
+      description: "Zwiększa szansę na test na Spostrzegawczość o 10.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    aspekt_malpy: {
+      id: "aspekt_malpy",
+      name: "Aspekt Małpy",
+      description: "Zapewnia jedną (1) dodatkową akcję reakcji na turę.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    ognista_pulapka: {
+      id: "ognista_pulapka",
+      name: "Ognista pułapka",
+      description:
+        "Umieszczasz na polu pułapkę, która wybucha i zadaje obrażenia gdy znajduje się nad nią cel. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 2 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    plastyczne_podejscie: {
+      id: "plastyczne_podejscie",
+      name: "Plastyczne podejście",
+      description:
+        "Po zmianie broni, zyskujesz do końca obecnej tury bonus +3% na trafienie krytyczne.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    odzyskanie_sil: {
+      id: "odzyskanie_sil",
+      name: "Odzyskanie Sił",
+      description:
+        "Postać poświęca czas i skupienie na wyleczenie swoich ran. Można użyć raz na 4 tury.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    aspekt_zolwia: {
+      id: "aspekt_zolwia",
+      name: "Aspekt Żółwia",
+      description:
+        "Zapewnia trzy (3) dodatkowe akcje reakcji na turę. Podnosi szansę na sukces akcji reakcji o 10. W czasie działania aspektu postać nie może atakować ani używać większości zdolności czy umiejętności.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    pulapki_miotane: {
+      id: "pulapki_miotane",
+      name: "Pułapki Miotane",
+      description:
+        "Możesz wykonywać rzuty stworzonymi przez siebie pułapkami. Zasięg rzutu to 5+1/20 STR. Rzut pułapką liczy się jako typu „Pocisk”. Szansa na rzut równa jest BS + MBB. W przypadku chybienia celu pułapka spada na losowe pole przyległe do niego (rzut 1d8 – od „godziny 12”, zgodnie z ruchem wskazówek zegara, co 45°) – tak umieszona pułapka jest automatycznie uznana za wykrytą przez każdego kto był świadkiem rzutu, natomiast wobec istot, które nie były jego świadkiem, szansa na sukces „Spostrzegawczości” w celu jej wykrycia jest zwiększona o +15.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    zaprzestanie_walki: {
+      id: "zaprzestanie_walki",
+      name: "Zaprzestanie walki",
+      description:
+        "Odskakujesz do tyłu od wroga, nie generując Ataków Okazji. Porażka w tym teście przemieszcza postać, jednak wrogowie mogą wykonywać Ataki Okazji.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    pokrojenie: {
+      id: "pokrojenie",
+      name: "Pokrojenie",
+      description:
+        "Pasywna: Trafiony atak podstawowy (niezależnie od zniweczenia reakcją) daje ładunek „Pokrojenia”. Możesz posiadać maksymalnie 8 ładunków „Pokrojenia”. Aktywna: Możesz zużyć 4 ładunki „Pokrojenia”, by twój kolejny atak podstawowy zadał również obrażenia wrogom, którzy graniczą zarówno z tobą, jak i celem ataku. Dodatkowi przeciwnicy nie mogą próbować go zniweczyć.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    zamrazajaca_pulapka: {
+      id: "zamrazajaca_pulapka",
+      name: "Zamrażająca pułapka",
+      description:
+        "Umieszczasz na polu pułapkę, która aktywuje się, zadaje obrażenia i wywołuje spętanie celu na 1 turę, gdy ten znajduje się nad nią. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 2 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    pulapki_bezpieczenstwa: {
+      id: "pulapki_bezpieczenstwa",
+      name: "Pułapki bezpieczeństwa",
+      description:
+        "[Brak kosztu PU; Wymagania: umiejętność podstawowa „Sztuka Przetrwania (4)”, PER >= 30] Możesz wykonać sieć zabezpieczeń wokół obecnej pozycji. Wymaga to użycia co najmniej 6 pułapek. Istota która będzie chciała wkroczyć na tą pozycję będzie musiała zdać przeciwstawny test: swoja „Spostrzegawczość” przeciwko „Sztuce Przetrwania” Łowcy. Jeśli nie zda, wpada w jedną z pułapek i informuje Łowcę o swoim położeniu. Każda dodatkowa rozstawiona pułapka zwiększa szansę Łowcy przy przeciwstawnym teście o 10. Niewykorzystane pułapki Łowca może zebrać przed opuszczeniem lokacji. Lokacja powinna być naturalnie predysponowana do zabezpieczenia: jaskinia, kanion, wąwóz, strome wzgórze, budynek itp.",
+      isPassive: true,
+      puCost: 3,
+      krag: 3,
+    },
+    cios_drapieznika: {
+      id: "cios_drapieznika",
+      name: "Cios Drapieżnika",
+      description:
+        "Zwiększa obrażenia kolejnego ataku podstawowego do 150%. Można użyć raz na 4 tury jako darmowej akcji. Bonus może się mnożyć z bonusem zapewnianym przez trafienie krytyczne i inne modyfikatory. Efekt nie działa na atak wykonany w ramach akcji „Szarża”.",
+      isPassive: false,
+      puCost: 2,
+      krag: 3,
+    },
+    uderzenie_raptora: {
+      id: "uderzenie_raptora",
+      name: "Uderzenie Raptora",
+      description:
+        "Silne uderzenie, które jest niemożliwe do zablokowania lub zniweczenia reakcją. Można użyć raz na turę. Trafienie [rzut na obrażenia] celu atakiem wzmocnionym „Ciosem Mangusty” zmniejsza koszt użycia tej zdolności o 1 Energii.",
+      isPassive: false,
+      puCost: 3,
+      krag: 3,
+    },
+    jadowita_pulapka: {
+      id: "jadowita_pulapka",
+      name: "Jadowita Pułapka",
+      description:
+        "[Wymagania: zdolność „Ognista Pułapka”] Umieszczasz na polu pułapkę, która wybucha i zatruwa cel, gdy ten znajduje się nad nią. Cel otrzymuje obrażenia prawdziwe w momencie aktywacji, jak również na początku swoich kolejnych 3 tur. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 4 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”.",
+      isPassive: false,
+      puCost: 2,
+      krag: 3,
+    },
+    furia_mangusty: {
+      id: "furia_mangusty",
+      name: "Furia Mangusty",
+      description:
+        "Zadanie obrażeń wrogowi przy pomocy ataku wzmocnionego „Ciosu Mangusty” zwiększa bonus do obrażeń zapewnianych przez kolejne „Ciosy Mangusty” o 3. Kumuluje się maksymalnie 3 razy, a następnie po zadaniu obrażeń Ciosem, bonus się resetuje. Ładunki znikają w ciągu 1 minuty bez walki.",
+      isPassive: true,
+      puCost: 3,
+      krag: 3,
+    },
+    kontratak: {
+      id: "kontratak",
+      name: "Kontratak",
+      description:
+        "Po sukcesie umiejętności „Parada” możesz natychmiast wyprowadzić darmowy atak podstawowy w istotę, której akcję parujesz (za koszt 1 Kondycji). Szansa na trafienie tego ataku jest zmniejszona o 15. Atak nie może być zniweczony przy użyciu bloku ani innych reakcji, oraz nie może zadać on obrażeń krytycznych.",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+    mistrz_pulapek_miotanych: {
+      id: "mistrz_pulapek_miotanych",
+      name: "Mistrz Pułapek Miotanych",
+      description:
+        "[Wymagania: „zdolność „Pułapki Miotane”] Zwiększa szansę na sukces rzutu pułapką o +10. Jeśli rzut wykonano przynajmniej z 3 stopniami sukcesu, obrażenia pułapki przy trafieniu celu rosną o +1d4 (wzrost obrażeń nie dotyczy obrażeń w czasie). Awanse (3): zwiększa zasięg rzutu pułapką o +2 j. Awanse (6): zwiększa szansę na sukces rzutu pułapką o dodatkowe +5. Rzuty wykonane z przynajmniej 5 stopniami sukcesu zadają dodatkowo +1d4 obrażeń (wzrost obrażeń nie dotyczy obrażeń w czasie).",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+    sztuka_praktycznych_pulapek: {
+      id: "sztuka_praktycznych_pulapek",
+      name: "Sztuka Praktycznych Pułapek",
+      description:
+        "Zapewnia postaci dodatkowe bonusy do pułapek za posiadane poziomy „Sztuki Przetrwania”. Jeśli postać posiada „Sztukę Przetrwania (3)”, obrażenia jej pułapek rosną o +2 (+1 jeśli obrażenia w czasie). Jeśli postać posiada „Sztukę Przetrwania (4)”, jej pułapki mają 50% szansy na aktywację i dosięgnięcie swoim efektem wroga, którzy znajdzie się w zasięgu 1,5 j. od pułapki. Nie dotyczy pułapek rzucanych. Jeśli postać posiada „Sztukę Przetrwania (5)”, powyższy efekt staje się pewny.",
+      isPassive: true,
+      puCost: 1,
+      krag: 3,
+    },
+  },
+};

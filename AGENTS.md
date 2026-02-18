@@ -15,7 +15,9 @@ This is a Vite + React + TypeScript app for a Warcraft RPG character card.
 - `src/data/starting/` contains starting data for character creation:
   - `classStartingData.ts` — per-class stat bonuses, skills, abilities, and free PU.
   - `raceStartingData.ts` — per-race and per-origin stat bonuses and skills.
-- `src/data/abilities/classes/classAbilityBook.ts` — class ability book with `isStarter` markers.
+- `src/data/abilities/classes/classAbilityBook.ts` — class -> school mapping and flattened class ability listing API.
+- `src/data/abilities/classes/classSchoolMap.ts` — canonical mapping from class name to school ids.
+- `src/data/abilities/classes/schools/` — one file per school; each file contains full school definition and all abilities in that school.
 - `src/data/abilities/races/raceAbilityBook.ts` — race ability book with origins.
 - `public/` and `src/assets/` hold static assets.
 - `dist/` is build output (do not edit manually).
@@ -72,7 +74,50 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
 - The wizard auto-applies stat bonuses, skills, and abilities from race/origin/class via `applyGrants()`.
 - Class choices (stat pick, ability pick, advanced skill pick) are shown inline in the wizard when applicable.
 - Existing characters loaded from localStorage are migrated with `isCreated: true`.
-- Path bonuses are not yet auto-applied (deferred to future update).
+- Path bonuses are handled by class-path decisions (`pendingPathDecisions` + `pathDecisionHistory`) and can auto-apply grants.
+
+## Class Paths And Schools Architecture
+- Class path source of truth is `src/data/paths/classPathData.ts`.
+- Each path decision option can grant:
+  - stat bonuses / selected-stat bonuses,
+  - skills,
+  - abilities,
+  - resource max bonuses,
+  - unlocked class ability schools (`abilitySchoolUnlocks`).
+- Class path decision state and rollback:
+  - types: `src/types/classProgression.ts`
+  - apply/replace/rollback engine: `src/lib/classPathDecisions.ts`
+  - persisted character fields: `pathDecisionHistory`, `pendingPathDecisions`, `abilities.unlockedClassAbilitySchools`
+
+### School Definitions
+- Each school file in `src/data/abilities/classes/schools/` must export one object in this shape:
+  - `id`: stable snake_case key (used for lookups and persistence),
+  - `name`: user-facing school name,
+  - `abilities`: object map `abilityId -> ability`.
+- Ability object shape (inside school `abilities`):
+  - `id`, `name`, `description`, `isPassive`, `puCost`, `krag`, optional `isStarter`.
+- `ABILITY_SCHOOLS_BY_ID` in `src/data/abilities/classes/schools/index.ts` must use snake_case keys that match each school `id`.
+
+### Class Ability Book API
+- `CLASS_ABILITY_BOOK` should remain a simple class -> school ids map (no fallback mapping helpers).
+- `getClassAbilityBook(className, extraSchoolIds?)` should return flattened ability entries from:
+  - class-default schools,
+  - extra unlocked schools from character state.
+
+### Granting Rules
+- Do not use name-based legacy grant flags (e.g. `fromClassAbilityBook`).
+- For path/race/class grants, prefer explicit ability object references from school files, e.g.:
+  - `SCHOOL_FURIA.abilities.gniew`
+- This avoids typo-prone string lookups and keeps grants refactor-safe.
+
+### Maintenance Rules
+- When editing an existing ability in a school, edit it in the school file only.
+- When adding a new ability:
+  - add it to the owning school file,
+  - reference it from grants by object reference,
+  - add/update tests if decision behavior changes.
+- If class-path definitions change, run:
+  - `pnpm test` (coverage gate includes `WOW_SPECIALIZATIONS_BY_CLASS` checks).
 
 ## TODO Backlog
 - [x] Rename `Talenty` in `/skills` to `Zdolności`.

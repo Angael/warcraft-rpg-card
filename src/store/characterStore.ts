@@ -135,12 +135,20 @@ const normalizePathDecisionRecord = (
                 pathBadge: entry.pathBadge ?? "",
               }))
             : [],
+          unlockedAbilitySchools: Array.isArray(
+            record.appliedEffects.unlockedAbilitySchools,
+          )
+            ? record.appliedEffects.unlockedAbilitySchools.filter(
+                (entry): entry is string => typeof entry === "string",
+              )
+            : [],
         }
       : {
           statBonuses: {},
           skillChanges: [],
           resourceMaxBonuses: {},
           grantedAbilities: [],
+          unlockedAbilitySchools: [],
         };
 
   return {
@@ -181,6 +189,11 @@ const applyDerivedFields = (character: Character): Character => {
       ...ability,
       pathBadge: ability.pathBadge ?? "",
     })),
+    unlockedClassAbilitySchools: Array.isArray(
+      character.abilities?.unlockedClassAbilitySchools,
+    )
+      ? character.abilities.unlockedClassAbilitySchools
+      : [],
   };
 
   return {

@@ -1,0 +1,151 @@
+import type { AbilitySchoolDefinition } from "../types";
+
+export const SCHOOL_CHODZACY_PO_WIETRZE: AbilitySchoolDefinition = {
+  id: "chodzacy_po_wietrze",
+  name: "Chodzący Po Wietrze",
+  abilities: {
+    ognista_piesc: {
+      id: "ognista_piesc",
+      name: "Ognista Pięść",
+      description:
+        "Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury. Trafienie wroga atakiem podstawowym [jeśli wykonano rzut na obrażenia] skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji reakcji celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+      isStarter: "choice",
+    },
+    cios_reki_wloczni: {
+      id: "cios_reki_wloczni",
+      name: "Cios Ręki Włóczni",
+      description:
+        "Twój kolejny atak podstawowy wyciszy przeciwnika i zmniejsza szansę na sukces jego kolejnej akcji o 10. Wymaga posiadania przynajmniej jednej wolnej ręki. Można użyć raz na 3 tury.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    kopniecie_wschodzacego_slonca: {
+      id: "kopniecie_wschodzacego_slonca",
+      name: "Kopnięcie Wschodzącego Słońca",
+      description:
+        "Zadajesz dotkliwe obrażenia celowi silnym kopnięciem. Po wykonaniu ciosu z sukcesem (nawet jeśli nie zadał obrażeń, został zniweczony reakcją czy zablokowany), możesz odskoczyć o 3 jednostki w stronę przeciwną od zaatakowanego wroga nie generując przy tym ataków okazji.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    turlanie_sie: {
+      id: "turlanie_sie",
+      name: "Turlanie się",
+      description:
+        "Wykonujesz przekręcenie się i przemieszczasz się na niewielki dystans. Normalnie generuje ataki okazji. Można wykonać maksymalnie 3 razy na turę. Można wykonać będąc Powalonym, jednak za połowę zasięgu.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    ruch_to_zdrowie: {
+      id: "ruch_to_zdrowie",
+      name: "Ruch to zdrowie",
+      description:
+        "Jeśli w przeciągu tury przemieściłeś się, na jej koniec otrzymujesz 1 punkt Energii.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    precyzja_ciecia: {
+      id: "precyzja_ciecia",
+      name: "Precyzja Cięcia",
+      description:
+        "Możesz używać akcji „Celowanie”, by zwiększyć szansę na sukces najbliższego ataku podstawowego w tej lub kolejnej turze [zamiast strzału podstawowego]. Celowanie zwiększa szansę na trafienie krytyczne „celowanego” ataku podstawowego o 3%.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    chodzenie_po_powietrzu: {
+      id: "chodzenie_po_powietrzu",
+      name: "Chodzenie po powietrzu",
+      description:
+        "[Brak kosztu PU; Wymagania: SPT + AGY >= 70] Akcja bieg pozwala Mnichowi przebiec po pionowej powierzchni. Zabiera jednak wtedy dodatkowy punkt Kondycji. Może zakończyć turę na pionowej powierzchni, jednak jeśli na początku kolejnej tury nie będzie kontynuował tej akcji, zacznie spadać z owej powierzchni.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    blyskajace_ostrze: {
+      id: "blyskajace_ostrze",
+      name: "Błyskające Ostrze",
+      description:
+        "Wzmacniasz swój kolejny atak podstawowy przy użyciu miecza, topora lub broni drzewcowej. Zada on dodatkowo 1/20 WS obrażeń. Jeśli trafi on krytycznie [nawet jeśli zostanie zniweczony reakcją lub blokiem], będziesz mógł wyprowadzić w cel 2 szybkie ataki podstawowe, jednak szansa na sukces każdego z nich będzie zmniejszona o 30. Można użyć raz na turę.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    wiatry_krytyczne: {
+      id: "wiatry_krytyczne",
+      name: "Wiatry Krytyczne",
+      description: "Zwiększa szansę na Trafienie Krytyczne ataków Mnicha o 4.",
+      isPassive: true,
+      puCost: 2,
+      krag: 2,
+    },
+    kopniecia_obracajacego_sie_zurawia: {
+      id: "kopniecia_obracajacego_sie_zurawia",
+      name: "Kopnięcia Obracającego się Żurawia",
+      description: "Zadajesz obrażenia wszystkim wrogom wokół siebie.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    grad_piesci: {
+      id: "grad_piesci",
+      name: "Grad Pięści",
+      description:
+        "Wyprowadzasz we wroga serię ciosów. Wymaga posiadania przynajmniej jednej wolnej ręki. Każdy trafiony atak regeneruje 1 Energii. Można użyć maksymalnie raz na turę.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    statuetka_bialego_tygrysa: {
+      id: "statuetka_bialego_tygrysa",
+      name: "Statuetka Białego Tygrysa",
+      description:
+        "Przywołujesz statuetkę przepełnioną energią Ki. Na koniec tury, statuetka zadaje obrażenia natychmiastowe jednemu wybranemu celowi w zasięgu. Statuetka jest średnia i ma 8 życia. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju).",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    kopniecie_jak_latajacy_smok: {
+      id: "kopniecie_jak_latajacy_smok",
+      name: "Kopnięcie jak Latający Smok",
+      description:
+        "Skaczesz z nogą wysuniętą do przodu, przemieszczając się na ogromny dystans i zadając obrażenia wszystkim po drodze. Jeśli zdolność ta trafi krytycznie, regeneruje 1 punkt Energii za każdy trafiony cel. Nie generuje Ataków Okazji. Zdolności można zarówno unikać jak i parować.",
+      isPassive: false,
+      puCost: 2,
+      krag: 3,
+    },
+    pancerz_wiatru: {
+      id: "pancerz_wiatru",
+      name: "Pancerz Wiatru",
+      description:
+        "Po wyprowadzeniu trafienia krytycznego [nawet jeśli zostało zniweczone], twój Pancerz wzrasta o 1 do początku twojej następnej tury. Bonus z tej zdolności kumuluje się maksymalnie 2 razy.",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+    przeminelo_z_trafieniem_krytycznym: {
+      id: "przeminelo_z_trafieniem_krytycznym",
+      name: "Przeminęło z trafieniem krytycznym",
+      description:
+        "Wszystkie zdolności, które zadają obrażenia, mogą wywołać trafienie krytyczne [nie działa w przypadku zdolności zapewnianych przez przedmioty]. Zdolności typu „grad” nie zadają 150% obrażeń w przypadku trafienia krytycznego, a zamiast tego powodują wyprowadzenie jednego dodatkowego ciosu z serii – może być nadliczbowy [np. zdolność „grad (4)” może wyprowadzić 5 instancji obrażeń].",
+      isPassive: true,
+      puCost: 3,
+      krag: 3,
+    },
+    polaczenie_duszy: {
+      id: "polaczenie_duszy",
+      name: "Połączenie Duszy",
+      description:
+        "Twoja broń zyskuje połączenie z twoją duszą. W momencie wykupienia tej zdolności wybierz jedną z poniższych esencji, która przeniknie z twojego wnętrza i zasili broń. Dodatkowo możesz dematerializować i materializować swoją broń jako darmową akcję [raz na turę]. Możesz złączyć z duszą maksymalnie 3 bronie na raz. Połączenie broni z duszą wymaga medytacji i zajmuje co najmniej 30 minut. Jeśli nie korzystasz z żadnej broni, twoje nieuzbrojone ataki czerpią korzyści z wybranego efektu.  Cień: zwiększa szansę na sukces ataku podstawowego o 5. ataki podstawowe zmniejszają skuteczność leczenia otrzymywanego przez cel do końca kolejnej tury Mnicha o 2.  Ogień: pierwsze trafienie atakiem podstawowym w turze zada celowi obrażenia zwiększone o d4.  Woda: cel trafiony atakiem [wykonano rzut na obrażenia] zostaje spowolniony [2,1]. Dodatkowo, trafienia krytyczne twoich ataków podstawowych przywracają Ci 2 Energii.  Wiatr: akcja „Celowanie” staje się akcją darmową, którą można wykonać raz na turę. Trafienie krytyczne atakiem podstawowym sprawia, że możesz przemieścić się o 1+1/20 SPT j. w wybranym kierunku [generuje ataki okazji].  Błyskawica: trafienia krytyczne twoich ataków wywołują wiązkę błyskawic, która zada celowi d4+1 obrażeń przebijających i przeskoczy na maksymalnie 2 inne cele w zasięgu 3+1/20 SPT j. od celu ataku.  Światło: ataki podstawowe nakładają na swoje cele ładunek „Światła”. Póki znajduje się on na celu, szansa na sukces akcji ofensywnych twoich sojuszników [nie Mnicha] w ten cel wzrasta o 10. Kiedy istota otrzyma obrażenia od istoty innej niż Mnich, ładunek ulegnie detonacji i znika. Detonacja ładunku zadaje d4 prawdziwych obrażeń. Złamanie Limitu: Prędkość (aktywna) [3 PU] [!nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”!] Na 2 tury [wliczając obecną] zyskujesz możliwość powtarzania akcji tego samego typu. W tym czasie, możesz użyć jednej akcji „Ruch” na turę jako akcji darmowej. Można użyć raz na 4 tury.",
+      isPassive: true,
+      puCost: 3,
+      krag: 3,
+    },
+  },
+};

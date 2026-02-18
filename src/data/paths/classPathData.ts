@@ -1,3 +1,5 @@
+import { SCHOOL_PRAWA_MIKSTUR } from "@/data/abilities/classes/schools/prawa_mikstur";
+import { SCHOOL_ZABOJSTWO } from "@/data/abilities/classes/schools/zabojstwo";
 import type { PathDecisionOption } from "@/types/classProgression";
 
 export interface ClassPathDecisionDefinition {
@@ -340,21 +342,19 @@ export const CLASS_PATH_DEFINITIONS: ClassPathDefinition[] = [
             optionId: "truciciel-podstawy",
             title: "Podstawy Truciciela",
             description:
-              "Podstawy Alchemii (dostęp do Księgi Tajemnic Alchemicznych, pasywna zdolność „Herbalizm” i 2 wybrane mikstury 1. Kręgu), zdolność „Trucizny na Bronie” z Księgi Zabójstwa Łotra, Trwałe Trucizny (trucizny utrzymują się przez godzinę, limit ataków/strzałów bez zmian), +3 AGY i +4 INT.",
+              "Podstawy Alchemii (dostęp do Księgi Tajemnic Alchemicznych, „Herbalizm”, „Specyficzne Wywary” i 2 wybrane mikstury 1. Kręgu), „Trucizny na Bronie”, Trwałe Trucizny (trucizny utrzymują się przez godzinę, limit ataków/strzałów bez zmian), +3 AGY i +4 INT.",
             grants: {
               statBonuses: { AGY: 3, INT: 4 },
+              abilitySchoolUnlocks: [SCHOOL_PRAWA_MIKSTUR.id],
               abilities: [
                 {
-                  name: "Podstawy Alchemii",
-                  description:
-                    "Otrzymujesz dostęp do Księgi Tajemnic Alchemicznych, zdolność pasywną „Herbalizm” z tejże Księgi oraz 2 wybrane mikstury 1-wszego Kręgu z tej Księgi.",
-                  isPassive: true,
+                  ability: SCHOOL_PRAWA_MIKSTUR.abilities.herbalizm,
                 },
                 {
-                  name: "Trucizny na Bronie",
-                  description:
-                    "Otrzymujesz zdolność „Trucizny na Bronie” z Księgi Zabójstwa Łotra.",
-                  isPassive: false,
+                  ability: SCHOOL_ZABOJSTWO.abilities.trucizny_na_bronie,
+                },
+                {
+                  ability: SCHOOL_PRAWA_MIKSTUR.abilities.specyficzne_wywary,
                 },
                 {
                   name: "Trwałe Trucizny",

@@ -1,0 +1,141 @@
+import type { AbilitySchoolDefinition } from "../types";
+
+export const SCHOOL_ZABOJSTWO: AbilitySchoolDefinition = {
+  id: "zabojstwo",
+  name: "Zabójstwo",
+  abilities: {
+    profesjonalny_zlodziej: {
+      id: "profesjonalny_zlodziej",
+      name: "Profesjonalny złodziej",
+      description:
+        "[Brak kosztu PU; Wymagania: AGY >= 30] Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    trucizny_na_bronie: {
+      id: "trucizny_na_bronie",
+      name: "Trucizny na Bronie",
+      description:
+        "Łotr zyskuje możliwość wytworzenia i użycia na swoje bronie trucizn, które będą wpływać na ataki podstawowe zadane tą bronią. Na raz możesz mieć 1 truciznę na broni. Wytworzenie Trucizny: Wytwarzasz szkodliwą substancję i napełniasz fiolkę lub inne niewielkie naczynie. Przy wytwarzaniu wybierz jedną z trucizn z tabeli poniżej. Każda taka dawka trucizny waży 0,1 jednostki.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    szczescie_zabojcy: {
+      id: "szczescie_zabojcy",
+      name: "Szczęście Zabójcy",
+      description: "Daje dodatkowy Punkt Przeznaczenia.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    walka_oburacz: {
+      id: "walka_oburacz",
+      name: "Walka oburącz",
+      description:
+        "Postać może korzystać podczas walki z broni trzymanych w obu rękach. Po zaatakowaniu celu w walce wręcz korzystając z broni jednoręcznej, może wykonać dodatkowy atak bronią trzymaną w drugiej ręce. Dodatkowy atak może wystąpić raz na turę.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    skrytobojca: {
+      id: "skrytobojca",
+      name: "Skrytobójca",
+      description:
+        "Jeśli korzystasz z dwóch sztyletów, możesz wykonywać kombinacje ataków niedostępne mniej subtelnym łotrom. Zadanie obrażeń wrogowi przy pomocy ataku podstawowego sztyletem [wykonany był rzut na obrażenia] generuje ładunek „Skrytobójstwa”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy sztyletem który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą prawdziwe. Atak, który zużywa zebrane ładunki „Skrytobójstwa”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego sztyletem.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    plan_zapasowy: {
+      id: "plan_zapasowy",
+      name: "Plan Zapasowy",
+      description: "Przywracasz sobie 2 punkty Kondycji.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    krytyczne_podejscie: {
+      id: "krytyczne_podejscie",
+      name: "Krytyczne podejście",
+      description:
+        "Kiedy wyprowadzasz rzut na atak lub strzał podstawowy w zakresie równym lub mniejszym połowie wartości trafienia krytycznego (zaokrąglonej w dół), akcja ta zada 200% obrażeń (zamiast 150%).",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    garota: {
+      id: "garota",
+      name: "Garota",
+      description:
+        "Doskakuje do wroga, zdaje przeciwnikowi dotkliwe obrażenia i wycisza go na 1 turę. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz. Wymaga garoty.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    cios_ponizej_pasa: {
+      id: "cios_ponizej_pasa",
+      name: "Cios poniżej pasa",
+      description:
+        "Doskakuje do wroga i zdaje przeciwnikowi dotkliwe obrażenia. Ma szansę na ogłuszenie celu. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    wypatroszenie: {
+      id: "wypatroszenie",
+      name: "Wypatroszenie",
+      description:
+        "Zdaje przeciwnikowi dotkliwe obrażenia. Może generować trafienia krytyczne. Można użyć maksymalnie 2 razy w przeciągu tury. Aby użyć, cel musiał w tej turze otrzymać od Ciebie obrażenia.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    vendetta: {
+      id: "vendetta",
+      name: "Vendetta",
+      description:
+        "Oznaczasz cel. Za każdym razem, gdy twój atak podstawowy lub strzał podstawowy trafia w cel, koszt następnego użycia zdolności „Wypatroszenie” [lub „Patroszący Strzał”] jest zmniejszony o 1. Jednocześnie może być oznaczony tylko 1 cel. Utrzymuje się do śmierci celu lub przez 10 minut.",
+      isPassive: false,
+      puCost: 2,
+      krag: 3,
+    },
+    przygotowanie: {
+      id: "przygotowanie",
+      name: "Przygotowanie",
+      description:
+        "Pierwsza zdolność użyta przez łotra w turze, ma dodatkowo 10% szansy na sukces i zadaje +2 obrażeń.",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+    matactwo: {
+      id: "matactwo",
+      name: "Matactwo",
+      description:
+        "Możesz jednorazowo użyć zdolności wymagającej ukrycia, mimo znajdowania się poza Ukryciem. Można użyć raz na 4 tury.",
+      isPassive: false,
+      puCost: 2,
+      krag: 3,
+    },
+    wykrwawienie: {
+      id: "wykrwawienie",
+      name: "Wykrwawienie",
+      description:
+        "Zadanie obrażeń atakiem lub strzałem podstawowym zwiększa obrażenia zadawane przez Ciebie w ten cel o 1/20 PER. Efekt utrzymuje się do końca tury Łotra. Efekt nie kumuluje się.",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+    znalezienie_slabosci: {
+      id: "znalezienie_slabosci",
+      name: "Znalezienie Słabości",
+      description:
+        "Używając „Garoty” lub „Ciosu poniżej pasa” odsłaniasz słabe punkty w obronie przeciwnika. Do końca twojej tury twoje kolejne obrażenia penetrują połowę pancerza celu.",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+  },
+};

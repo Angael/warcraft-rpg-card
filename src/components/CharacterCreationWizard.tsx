@@ -1,18 +1,18 @@
 import {
   type RaceAbilityBookEntry,
   getRaceAbilityBook,
-  getRaceOrigins,
+  getRaceOrigins
 } from "@/data/abilities/races/raceAbilityBook";
 import {
   type ClassStarterAbilities,
   type ClassStartingData,
   type SkillGrant,
   getClassStarterAbilities,
-  getClassStartingData,
+  getClassStartingData
 } from "@/data/starting/classStartingData";
 import {
   getOriginStartingData,
-  getRaceStartingData,
+  getRaceStartingData
 } from "@/data/starting/raceStartingData";
 import { getPathDecisionForLevel } from "@/lib/classPathDecisions";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -21,7 +21,7 @@ import {
   WOW_CLASSES,
   WOW_RACES,
   getDefaultEnergyResourceNameForClass,
-  getWowSpecializationsForClass,
+  getWowSpecializationsForClass
 } from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
@@ -41,7 +41,7 @@ import {
   Text,
   TextInput,
   Title,
-  Tooltip,
+  Tooltip
 } from "@mantine/core";
 import { memo, useCallback, useMemo, useState } from "react";
 
@@ -59,7 +59,7 @@ const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
   INT: GAME_TOOLTIPS.int,
   SPT: GAME_TOOLTIPS.spt,
   PER: GAME_TOOLTIPS.per,
-  CHA: GAME_TOOLTIPS.cha,
+  CHA: GAME_TOOLTIPS.cha
 };
 
 function statLabel(stat: string, bonus: number): string {
@@ -73,7 +73,7 @@ function BonusPreview({
   stats,
   skills,
   abilities,
-  label,
+  label
 }: {
   stats: Partial<Record<string, number>>;
   skills: SkillGrant[];
@@ -137,7 +137,7 @@ function BonusPreview({
 function ClassStatChoice({
   choiceStats,
   chosenStat,
-  setChosenStat,
+  setChosenStat
 }: {
   choiceStats: NonNullable<ClassStartingData["choiceStats"]>;
   chosenStat: string;
@@ -167,7 +167,7 @@ function ClassStatChoice({
 function ClassAbilityChoice({
   choiceGroup,
   chosenAbility,
-  setChosenAbility,
+  setChosenAbility
 }: {
   choiceGroup: ClassStarterAbilities["choiceGroup"];
   chosenAbility: string;
@@ -198,7 +198,7 @@ function ClassAbilityChoice({
 function ClassAdvancedSkillChoice({
   advancedSkillChoice,
   advancedChoiceIdx,
-  setAdvancedChoiceIdx,
+  setAdvancedChoiceIdx
 }: {
   advancedSkillChoice: NonNullable<ClassStartingData["advancedSkillChoice"]>;
   advancedChoiceIdx: number;
@@ -228,19 +228,22 @@ function ClassAdvancedSkillChoice({
 }
 
 export const CharacterCreationWizard = memo(function CharacterCreationWizard({
-  onComplete,
+  onComplete
 }: CharacterCreationWizardProps) {
   const [active, setActive] = useState(0);
+  const isDevMode = import.meta.env.DEV;
 
   // Step 5: Base characteristics (before summary)
   const [baseCharacteristics, setBaseCharacteristics] = useState<
     Record<Characteristic, number | null>
   >(
     () =>
-      Object.fromEntries(CHARACTERISTICS.map((c) => [c, null])) as Record<
-        Characteristic,
-        number | null
-      >,
+      Object.fromEntries(
+        CHARACTERISTICS.map((c, index) => [
+          c,
+          isDevMode ? BASE_CHARACTERISTIC_POOL[index] : null
+        ])
+      ) as Record<Characteristic, number | null>
   );
 
   // Step 1: Race
@@ -275,54 +278,54 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   const allBaseCharacteristicsAssigned = useMemo(
     () => CHARACTERISTICS.every((c) => baseCharacteristics[c] !== null),
-    [baseCharacteristics],
+    [baseCharacteristics]
   );
 
   // Derived data
   const raceData = useMemo(
     () => getRaceStartingData(selectedRace),
-    [selectedRace],
+    [selectedRace]
   );
   const raceAbilityBook = useMemo(
     () => getRaceAbilityBook(selectedRace),
-    [selectedRace],
+    [selectedRace]
   );
   const originOptions = useMemo(
     () => getRaceOrigins(selectedRace),
-    [selectedRace],
+    [selectedRace]
   );
   const originData = useMemo(
     () =>
       selectedRace && selectedOrigin
         ? getOriginStartingData(selectedRace, selectedOrigin)
         : null,
-    [selectedRace, selectedOrigin],
+    [selectedRace, selectedOrigin]
   );
   const originAbilities = useMemo(() => {
     if (!raceAbilityBook || !selectedOrigin) return [];
     const originEntry = raceAbilityBook.origins.find(
       (o) =>
         o.originName.toLocaleLowerCase("pl-PL") ===
-        selectedOrigin.toLocaleLowerCase("pl-PL"),
+        selectedOrigin.toLocaleLowerCase("pl-PL")
     );
     return originEntry?.abilities ?? [];
   }, [raceAbilityBook, selectedOrigin]);
 
   const classStartingData = useMemo(
     () => getClassStartingData(selectedClass),
-    [selectedClass],
+    [selectedClass]
   );
   const classStarterAbilities = useMemo(
     () => getClassStarterAbilities(selectedClass),
-    [selectedClass],
+    [selectedClass]
   );
   const pathOptions = useMemo(
     () => getWowSpecializationsForClass(selectedClass),
-    [selectedClass],
+    [selectedClass]
   );
   const level1PathDecision = useMemo(
     () => getPathDecisionForLevel(selectedClass, selectedPath, 1),
-    [selectedClass, selectedPath],
+    [selectedClass, selectedPath]
   );
 
   // Initialize class choices when class changes
@@ -346,10 +349,10 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     (characteristic: Characteristic, value: string | null) => {
       setBaseCharacteristics((current) => ({
         ...current,
-        [characteristic]: value === null ? null : Number(value),
+        [characteristic]: value === null ? null : Number(value)
       }));
     },
-    [],
+    []
   );
 
   const getBaseValueOptions = useCallback(
@@ -369,10 +372,10 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           label:
             entry.available > 1
               ? `${entry.value} (${entry.available}x)`
-              : String(entry.value),
+              : String(entry.value)
         }));
     },
-    [baseAssignedCounts, baseCharacteristics, basePoolCounts],
+    [baseAssignedCounts, baseCharacteristics, basePoolCounts]
   );
 
   const canGoNext = (step: number): boolean => {
@@ -414,7 +417,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           raceAbilities.push({
             name: a.name,
             description: a.description,
-            isPassive: a.isPassive,
+            isPassive: a.isPassive
           });
         }
       }
@@ -425,7 +428,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           Record<Characteristic, number>
         >,
         skills: raceData.base.skills,
-        abilities: raceAbilities,
+        abilities: raceAbilities
       });
     }
 
@@ -436,7 +439,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         originAbilityGrants.push({
           name: a.name,
           description: a.description,
-          isPassive: a.isPassive,
+          isPassive: a.isPassive
         });
       }
       manifests.push({
@@ -446,7 +449,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           Record<Characteristic, number>
         >,
         skills: originData.skills,
-        abilities: originAbilityGrants,
+        abilities: originAbilityGrants
       });
     }
 
@@ -457,18 +460,18 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         classAbilities.push({
           name: a.name,
           description: a.description,
-          isPassive: a.isPassive,
+          isPassive: a.isPassive
         });
       }
       if (chosenAbility) {
         const chosen = classStarterAbilities.choiceGroup.find(
-          (a) => a.name === chosenAbility,
+          (a) => a.name === chosenAbility
         );
         if (chosen) {
           classAbilities.push({
             name: chosen.name,
             description: chosen.description,
-            isPassive: chosen.isPassive,
+            isPassive: chosen.isPassive
           });
         }
       }
@@ -482,7 +485,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       const allSkills = [
         ...classStartingData.basicSkills,
         ...classStartingData.combatSkills,
-        ...classStartingData.advancedSkills,
+        ...classStartingData.advancedSkills
       ];
       if (classStartingData.advancedSkillChoice) {
         const group =
@@ -495,7 +498,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         sourceValue: selectedClass,
         statBonuses: classStats as Partial<Record<Characteristic, number>>,
         skills: allSkills,
-        abilities: classAbilities,
+        abilities: classAbilities
       });
     }
 
@@ -511,7 +514,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       if (assignedValue === null) continue;
       updatedCharacteristics[characteristic] = {
         ...updatedCharacteristics[characteristic],
-        base: assignedValue,
+        base: assignedValue
       };
     }
 
@@ -525,7 +528,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       path: selectedPath,
       resources: {
         ...character.resources,
-        energyName: getDefaultEnergyResourceNameForClass(selectedClass),
+        energyName: getDefaultEnergyResourceNameForClass(selectedClass)
       },
       characteristics: updatedCharacteristics,
       classCreationChoices: {
@@ -540,8 +543,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               .map((entry) => `${entry.name} (${entry.rank})`)
               .join(", ")
           : "",
-        freePUBasic: classStartingData?.freePUBasic ?? 0,
-      },
+        freePUBasic: classStartingData?.freePUBasic ?? 0
+      }
     };
 
     // Apply all grants
@@ -560,9 +563,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             level: 1,
             prompt: level1PathDecision.prompt,
             chooseCount: level1PathDecision.chooseCount,
-            options: level1PathDecision.options,
-          },
-        ],
+            options: level1PathDecision.options
+          }
+        ]
       };
     }
 
@@ -606,7 +609,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                 skills={raceData.base.skills}
                 abilities={raceAbilityBook.baseAbilities.map((a) => ({
                   name: a.name,
-                  isPassive: a.isPassive,
+                  isPassive: a.isPassive
                 }))}
               />
             )}
@@ -636,8 +639,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                     abilities={originAbilities.map(
                       (a: RaceAbilityBookEntry) => ({
                         name: a.name,
-                        isPassive: a.isPassive,
-                      }),
+                        isPassive: a.isPassive
+                      })
                     )}
                   />
                 )}
@@ -671,11 +674,11 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                   skills={[
                     ...classStartingData.basicSkills,
                     ...classStartingData.combatSkills,
-                    ...classStartingData.advancedSkills,
+                    ...classStartingData.advancedSkills
                   ]}
                   abilities={classStarterAbilities.alwaysGranted.map((a) => ({
                     name: a.name,
-                    isPassive: a.isPassive,
+                    isPassive: a.isPassive
                   }))}
                 />
                 {classStartingData.choiceStats && (
@@ -757,11 +760,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                           </Text>
                         ))}
                       </Stack>
-                      <Text size="xs" c="dimmed">
-                        Decyzję podejmiesz po utworzeniu postaci w zakładce
-                        Klasa ({level1PathDecision.chooseCount} wybor
-                        {level1PathDecision.chooseCount === 1 ? "u" : "y"}).
-                      </Text>
                     </Stack>
                   </Paper>
                 ) : (
@@ -907,7 +905,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                 abilities={
                   raceAbilityBook?.baseAbilities.map((a) => ({
                     name: a.name,
-                    isPassive: a.isPassive,
+                    isPassive: a.isPassive
                   })) ?? []
                 }
               />
@@ -919,7 +917,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                 skills={originData.skills}
                 abilities={originAbilities.map((a: RaceAbilityBookEntry) => ({
                   name: a.name,
-                  isPassive: a.isPassive,
+                  isPassive: a.isPassive
                 }))}
               />
             )}
@@ -932,9 +930,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                     ? {
                         [chosenStat]:
                           (classStartingData.stats[chosenStat] ?? 0) +
-                          classStartingData.choiceStats.bonus,
+                          classStartingData.choiceStats.bonus
                       }
-                    : {}),
+                    : {})
                 }}
                 skills={[
                   ...classStartingData.basicSkills,
@@ -944,21 +942,21 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                     ? (classStartingData.advancedSkillChoice.options[
                         advancedChoiceIdx
                       ] ?? [])
-                    : []),
+                    : [])
                 ]}
                 abilities={[
                   ...classStarterAbilities.alwaysGranted.map((a) => ({
                     name: a.name,
-                    isPassive: a.isPassive,
+                    isPassive: a.isPassive
                   })),
                   ...(chosenAbility
                     ? classStarterAbilities.choiceGroup
                         .filter((a) => a.name === chosenAbility)
                         .map((a) => ({
                           name: a.name,
-                          isPassive: a.isPassive,
+                          isPassive: a.isPassive
                         }))
-                    : []),
+                    : [])
                 ]}
               />
             )}

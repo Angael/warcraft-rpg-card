@@ -1,3 +1,4 @@
+import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
 import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import { describe, expect, it } from "vitest";
@@ -234,5 +235,99 @@ describe("classPathDecisions", () => {
         (ability) => ability.name === "Specjalizacja: Miecze",
       ),
     ).toBe(true);
+  });
+
+  it("resolves class-book abilities for Truciciel level 1 grants", () => {
+    const base = {
+      ...createDefaultCharacter(),
+      class: "Łotr",
+      path: "Truciciel",
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 1,
+      },
+    };
+
+    const decision = createDecision("Łotr", "Truciciel", 1);
+    const updated = applyPathDecisionSelection(base, decision, [
+      "truciciel-podstawy",
+    ]);
+
+    const poisonFromPath = updated.abilities.abilities.find(
+      (ability) => ability.name === "Trucizny na Bronie",
+    );
+    const poisonFromBook = getClassAbilityBook("Łotr").find(
+      (ability) => ability.name === "Trucizny na Bronie",
+    );
+
+    expect(poisonFromPath).toBeDefined();
+    expect(poisonFromBook).toBeDefined();
+    expect(poisonFromPath?.description).toBe(poisonFromBook?.description);
+    expect(
+      updated.abilities.abilities.some(
+        (ability) => ability.name === "„Herbalizm”",
+      ),
+    ).toBe(true);
+    expect(
+      updated.abilities.abilities.some(
+        (ability) => ability.name === "„Specyficzne Wywary”",
+      ),
+    ).toBe(true);
+    expect(updated.abilities.unlockedClassAbilitySchools).toContain(
+      "prawa_mikstur",
+    );
+  });
+
+  it("keeps school unlock when another decision still grants the same school", () => {
+    const base = {
+      ...createDefaultCharacter(),
+      class: "Łotr",
+      path: "Truciciel",
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 4,
+      },
+    };
+
+    const level1 = createDecision("Łotr", "Truciciel", 1);
+    const afterLevel1 = applyPathDecisionSelection(base, level1, [
+      "truciciel-podstawy",
+    ]);
+
+    const syntheticSchoolDecision: PendingPathDecision = {
+      decisionId: "synthetic-school-unlock",
+      className: "Łotr",
+      pathName: "Truciciel",
+      level: 4,
+      prompt: "synthetic",
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "unlock-again",
+          title: "unlock-again",
+          description: "unlock-again",
+          grants: { abilitySchoolUnlocks: ["prawa_mikstur"] },
+        },
+      ],
+    };
+
+    const afterLevel4 = applyPathDecisionSelection(
+      afterLevel1,
+      syntheticSchoolDecision,
+      ["unlock-again"],
+    );
+
+    const firstRecord = afterLevel4.pathDecisionHistory.find(
+      (entry) => entry.level === 1,
+    );
+    if (!firstRecord) throw new Error("Expected first decision record");
+
+    const rolledBackFirst = rollbackPathDecisionRecord(
+      afterLevel4,
+      firstRecord,
+    );
+    expect(rolledBackFirst.abilities.unlockedClassAbilitySchools).toContain(
+      "prawa_mikstur",
+    );
   });
 });

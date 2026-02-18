@@ -1,0 +1,143 @@
+import type { AbilitySchoolDefinition } from "../types";
+
+export const SCHOOL_WALKA: AbilitySchoolDefinition = {
+  id: "walka",
+  name: "Walka",
+  abilities: {
+    nieczyste_zagrywki: {
+      id: "nieczyste_zagrywki",
+      name: "Nieczyste zagrywki",
+      description:
+        "Umożliwia wykonanie w jednej turze więcej niż jednej akcji danego typu. Każda kolejna akcja tego samego typu ma swoją szansę na sukces zmniejszoną o 10 (kumulujące się). Nie dotyczy akcji darmowych.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    sprint: {
+      id: "sprint",
+      name: "Sprint",
+      description:
+        "Kolejna akcja „Bieg” (w tej turze) wymaga jedynie 0,5 tury. Można użyć raz na turę.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    mistrz_zwarcia: {
+      id: "mistrz_zwarcia",
+      name: "Mistrz zwarcia",
+      description:
+        "[Brak kosztu PU; Wymagania: umiejętność „Mistrzostwo Broni Strzeleckiej (3)”] Znosi karę za strzał w zwarciu.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    postawa_defensywna: {
+      id: "postawa_defensywna",
+      name: "Postawa defensywna",
+      description:
+        "Zwiększa szansę na sukces umiejętności reakcji o 5 na jedną turę. Daje na ten okres dodatkową akcję reakcji. Można użyć raz na turę.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    miedzy_oczy: {
+      id: "miedzy_oczy",
+      name: "Między oczy",
+      description:
+        "Wykonujesz dokładny strzał ze swojej broni zasięgowej, zadając dotkliwe obrażenia. Może zadawać obrażenia krytyczne, a i szansa na zadanie obrażeń krytycznych rośnie o 7. Zasięg równy zasięgowy broni zasięgowej Łotra. Można użyć raz na turę. Dla innych zdolności i efektów liczy się jako strzał podstawowy.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    lamacz_mieczy: {
+      id: "lamacz_mieczy",
+      name: "Łamacz Mieczy",
+      description:
+        "Zwiększa szansę na sukces akcji „Rozbrojenie” o 10. Od teraz zajmuje 0,5 tury zamiast całej tury.",
+      isPassive: true,
+      puCost: 2,
+      krag: 2,
+    },
+    wieksza_parada: {
+      id: "wieksza_parada",
+      name: "Większa Parada",
+      description:
+        "Sukces akcji Parada zwiększa obrażenia od kolejnego ataku podstawowego o +2.",
+      isPassive: true,
+      puCost: 2,
+      krag: 2,
+    },
+    pchniecie: {
+      id: "pchniecie",
+      name: "Pchnięcie",
+      description:
+        "Twój kolejny atak podstawowy przebije cel, mogąc zadać obrażenia przeciwnikowi znajdującemu się za nim. Atak zada dodatkowe obrażenia. Można użyć raz na turę.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    kontratak: {
+      id: "kontratak",
+      name: "Kontratak",
+      description:
+        "Po sukcesie umiejętności „Parada” możesz natychmiast wyprowadzić darmowy atak podstawowy w istotę, której akcję parujesz (za koszt 1 Kondycji). Szansa na trafienie tego ataku jest zmniejszona o 15. Atak nie może być zniweczony przy użyciu bloku ani innych reakcji, oraz nie może zadać on obrażeń krytycznych.",
+      isPassive: true,
+      puCost: 2,
+      krag: 2,
+    },
+    smialy_atak: {
+      id: "smialy_atak",
+      name: "Śmiały atak",
+      description:
+        "Pasywna: Twoje trafienie krytyczne we wroga (wykonany był rzut na obrażenia) powoduje, że możesz wykonać w niego w tej turze darmowy atak podstawowy. Nie może aktywować się więcej niż 1 raz w przeciągu tury. Aktywna: postać może podnieść skuteczność swoich ataków do początku kolejnej tury. Po aktywacji tej zdolności, szansa na sukces ataków i strzałów podstawowych rośnie o +5, a ich obrażenia o +1, Odwaga postaci rośnie o +10, ale szansa na sukces „Uniku” i „Parady spadają o -10.",
+      isPassive: false,
+      puCost: 3,
+      krag: 3,
+    },
+    smiala_inicjacja: {
+      id: "smiala_inicjacja",
+      name: "Śmiała Inicjacja",
+      description:
+        "Kiedy wykonujesz we wroga akcję „Szarża”, możesz oddać w niego 1 darmowy strzał podstawowy przy użyciu swojej zasięgowej broni jednoręcznej.",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+    rzut_kosci: {
+      id: "rzut_kosci",
+      name: "Rzut kości",
+      description:
+        "Na początku tury losujesz 1 losowy efekt, który utrzymuje się do początku następnej tury (rzut 1d4). 1. Generuje 2 punkty Energii 2. Podnosi szansę na trafienie krytyczne o 5% 3. Otrzymujesz dodatkową akcję reakcji 4. Na koniec tury możesz wykonać dodatkową akcję Ruch (pojedyncza)",
+      isPassive: true,
+      puCost: 2,
+      krag: 3,
+    },
+    taniec_miecza: {
+      id: "taniec_miecza",
+      name: "Taniec Miecza",
+      description:
+        "Przemieszczasz się 2 jednostki do przodu i wyprowadzasz atak we wszystkich pobliskich wrogów. Możesz w ten sposób ominąć 1 wroga (nie generując ataku okazji) i przeniknąć sprytnymi ruchami na pole za nim. Każdy zraniony cel liczy się jako 1 atak na poczet zdolności pasywnej „Szybki Atak”.",
+      isPassive: false,
+      puCost: 3,
+      krag: 3,
+    },
+    naplyw_adrenaliny: {
+      id: "naplyw_adrenaliny",
+      name: "Napływ Adrenaliny",
+      description:
+        "Na początku 3 kolejnych tur, zregenerujesz dodatkowo 2 punkt Energii. Można użyć tylko, jeśli znajdujesz się poniżej 50% maksymalnych punktów Życia. Można użyć raz na godzinę.",
+      isPassive: false,
+      puCost: 1,
+      krag: 3,
+    },
+    ekspercki_kontratak: {
+      id: "ekspercki_kontratak",
+      name: "Ekspercki Kontratak",
+      description:
+        "[Wymagania: umiejętność „Spostrzegawczość (2)”, zdolności „Krytyczne Podejście”, „Kontratak”] Usuwa koszt Kondycji Kontrataku. Jeśli Kontratak wykonano przy pomocy broni jednoręcznej w zakresie trafienia krytycznego, zadaje on 150% obrażeń [zdolność „Krytyczne Podejście” nie wpływa na kontrataki].",
+      isPassive: true,
+      puCost: 1,
+      krag: 3,
+    },
+  },
+};

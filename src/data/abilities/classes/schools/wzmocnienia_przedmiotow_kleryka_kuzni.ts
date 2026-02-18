@@ -1,0 +1,25 @@
+import type { AbilitySchoolDefinition } from "../types";
+
+export const SCHOOL_WZMOCNIENIA_PRZEDMIOTOW_KLERYKA_KUZNI: AbilitySchoolDefinition =
+  {
+    id: "wzmocnienia_przedmiotow_kleryka_kuzni",
+    name: "Wzmocnienia Przedmiotów Kleryka Kuźni",
+    abilities: {
+      nazwa_kowal: {
+        id: "nazwa_kowal",
+        name: "Nazwa: Kowal",
+        description: "",
+        isPassive: true,
+        puCost: 3,
+        krag: 3,
+      },
+      nazwa_zaklinanie: {
+        id: "nazwa_zaklinanie",
+        name: "Nazwa: Zaklinanie",
+        description: "",
+        isPassive: true,
+        puCost: 3,
+        krag: 3,
+      },
+    },
+  };

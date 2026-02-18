@@ -27,6 +27,7 @@ export interface Abilities {
   abilities: Ability[];
   permanentBonuses: PermanentBonus[];
   bumBonusFromEquipment: number;
+  unlockedClassAbilitySchools: string[];
 }
 
 // Helper to create default abilities
@@ -34,4 +35,5 @@ export const createDefaultAbilities = (): Abilities => ({
   abilities: [],
   permanentBonuses: [],
   bumBonusFromEquipment: 0,
+  unlockedClassAbilitySchools: [],
 });

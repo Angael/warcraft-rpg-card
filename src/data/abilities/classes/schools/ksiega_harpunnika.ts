@@ -1,0 +1,62 @@
+import type { AbilitySchoolDefinition } from "../types";
+
+export const SCHOOL_KSIEGA_HARPUNNIKA: AbilitySchoolDefinition = {
+  id: "ksiega_harpunnika",
+  name: "Księga Harpunnika",
+  abilities: {
+    rzut_harpunem: {
+      id: "rzut_harpunem",
+      name: "Rzut Harpunem",
+      description:
+        "Rzucasz swoim harpunem w cel. Zadajesz mu dotkliwe obrażenia przy trafieniu. Po trafieniu możesz zdecydować czy wyrywasz harpun z celu (zadaje dodatkowe obrażenia i wraca do twojej ręki), czy naprężasz łańcuch i ciągniesz przykuty cel w swoją stronę. Jeśli złapany cel chce wyrwać się z Harpuna, cel i postać wykonują test przeciwstawny na Siłę (d100+STR) – jeśli cel ma więcej stopni sukcesu, uwalnia się on z uścisku. Harpun pozostaje w celu do momentu wyrwania przez rzucającego lub do uwolnienia się przez cel. Cel nie może poruszać się w stronę przeciwną do rzucającego. Można wykonać akcje „przyciągania” 2 razy w ciągu tury. Akcja rzutu:",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    poskromienie_wroga: {
+      id: "poskromienie_wroga",
+      name: "Poskromienie Wroga",
+      description:
+        "Harpunnik wykorzystuje swoją determinację, by zwiększyć obrażenia kolejnego ataku podstawowego jaki wyprowadzi z sukcesem we wroga. Koszt zdolności jest zależny od twojej klasy.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    zasoby_morz: {
+      id: "zasoby_morz",
+      name: "Zasoby Mórz",
+      description:
+        "Zyskujesz dodatkowy zasób – Energię lub Gniew (w zależności od obecnie posiadanego zasobu). Jego maksymalna wartość jest równa 6+1/5 SPT. Bazowo twoja Energia jest pełna i na początku każdej tury generujesz 1 punkt Energii. Poza walką Gniew zawsze wynosi 0. Harpunnik generuje 1 punkt Gniewu za każdym razem, gdy zadaje obrażenia w walce wręcz przy użyciu ataków podstawowych, a także na początku każdej tury walki. Utrzymanie Stopy na Pokładzie (aktywna/pasywna) Aktywna: Możesz wykonać darmowy test na „Wytrzymałość”, który sprawia, że trudniej przesunąć Cię z miejsca. Przeciwko kolejnej akcji lub efektowi, który ma Cię odrzucić (w tej lub kolejnej turze), wykonujesz 2 rzuty przeciwstawne i wybierasz korzystniejszą wartość, a jeśli akcja odrzucająca nie zakłada, że można oprzeć się jej efektowi, zyskujesz możliwość wykonania rzutu na „Wytrzymałość”-10 (bez dodatkowej kostki), by oprzeć się jej efektowi.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    mistrzowski_rzut: {
+      id: "mistrzowski_rzut",
+      name: "Mistrzowski Rzut",
+      description:
+        "[Wymagania: zdolność „Heroiczny Rzut; STR + AGY >/= 60]” Możesz zwiększyć obrażenia kolejnego „Heroicznego Rzutu” (wykonanego w tej lub kolejnej turze).",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    furia_pogromcy: {
+      id: "furia_pogromcy",
+      name: "Furia Pogromcy",
+      description:
+        "[Wymagania: zdolność „Heroiczny Rzut (aktywna)”; STR + AGY >/= 60] Możesz wejść w stan furii zrównoważonej z ekstremalną koncentracją. W czasie trwania efektu wyprowadzenie ataku podstawowego w cel duży lub większy z sukcesem (wykonano rzut na obrażenia) zwiększa obrażenia kolejnej zdolności o +1/20 STR + 1/20 PER (efekt nie kumuluje się). Efekt trwa 3 tury (wliczając turę rzucenia).",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    harpun_i_tarcza: {
+      id: "harpun_i_tarcza",
+      name: "Harpun i Tarcza",
+      description:
+        "[Wymagania: bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”] Wykonanie z sukcesem ataku podstawowego (niezależnie od reakcji celu) zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” o +1/20 STR. Szansa na trafienie krytyczne wpływa na „Grzmotnięcie Tarczą” sprawiając jednak, że zamiast zadawać 150% obrażeń, przywraca Wojownikowi +1 Energii, jak również zwiększa wartość Pancerza Wojownika o +1 do początku kolejnej tury.",
+      isPassive: true,
+      puCost: 2,
+      krag: 2,
+    },
+  },
+};

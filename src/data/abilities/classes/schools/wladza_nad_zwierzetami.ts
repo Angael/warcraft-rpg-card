@@ -1,0 +1,151 @@
+import type { AbilitySchoolDefinition } from "../types";
+
+export const SCHOOL_WLADZA_NAD_ZWIERZETAMI: AbilitySchoolDefinition = {
+  id: "wladza_nad_zwierzetami",
+  name: "Władza Nad Zwierzętami",
+  abilities: {
+    zwierzecy_towarzysz: {
+      id: "zwierzecy_towarzysz",
+      name: "Zwierzęcy Towarzysz",
+      description:
+        "Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy. Można wybrać jednego z trzech podstawowych towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające. Gdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza – dzięki zdolności „Oswojenie”.",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+      isStarter: true,
+    },
+    trik: {
+      id: "trik",
+      name: "Trik",
+      description: "Polecasz Towarzyszowi wykonać jakąś wyznaczoną akcję.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    za_przykladem: {
+      id: "za_przykladem",
+      name: "Za Przykładem",
+      description:
+        "Zadanie wrogowi obrażeń krytycznych atakiem podstawowym lub strzałem podstawowym powoduje, że twój Zwierzęcy Towarzysz zaatakuje cel, wykonując w niego darmowy atak podstawowy (jeśli ma taką możliwość).",
+      isPassive: true,
+      puCost: 1,
+      krag: 1,
+    },
+    oswojenie: {
+      id: "oswojenie",
+      name: "Oswojenie",
+      description:
+        "Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego].",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    aspekt_geparda: {
+      id: "aspekt_geparda",
+      name: "Aspekt Geparda",
+      description: "Zwiększa zasięg wszystkich ruchów twoich i Towarzysza o 1.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    wylizanie_ran: {
+      id: "wylizanie_ran",
+      name: "Wylizanie Ran",
+      description:
+        "Przywracasz punkty Życia swojego Zwierzęcego towarzysza do pełna. Można użyć jedynie poza walką.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    strzala_z_przyneta: {
+      id: "strzala_z_przyneta",
+      name: "Strzała z Przynętą",
+      description:
+        "Przygotowujesz strzałę z porcją pokarmu dla twojego zwierzaka. Jeśli strzał podstawowy wzmocniony tą zdolnością trafi w cel, kolejny atak/strzał podstawowy Towarzysza wymierzony w ten cel będzie miał szansę na sukces zwiększoną o 10 oraz obrażenia zwiększone o 1/20 CHA.",
+      isPassive: false,
+      puCost: 1,
+      krag: 1,
+    },
+    rozkaz_zabicia: {
+      id: "rozkaz_zabicia",
+      name: "Rozkaz zabicia",
+      description:
+        "Zwiększa szansę na trafienie twojego zwierzaka o 20% na kilka tur.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    gniew_bestii: {
+      id: "gniew_bestii",
+      name: "Gniew Bestii",
+      description:
+        "Zwiększa obrażenia zadawane przez Zwierzęcego Towarzysza o 1 i jego szansę na trafienie o 10.",
+      isPassive: true,
+      puCost: 2,
+      krag: 2,
+    },
+    skoordynowany_atak: {
+      id: "skoordynowany_atak",
+      name: "Skoordynowany atak",
+      description:
+        "Ty i twój towarzysz razem atakujecie cel, zadając mu obrażenia. Cel musi być w zasięgu ataku/strzału podstawowego zarówno Łowcy jak i Towarzysza. Zdolność może zadawać obrażenia krytyczne, jednak zamiast zadawać 150% obrażeń, jej obrażenia rosną o 1d4+1. Zdolności można użyć nie częściej niż raz na 4 tury. Każde trafienie ataku/strzału podst. twojego Towarzysza (osiągnięto sukces na trafienie, niezależnie od reakcji celu) zmniejsza koszt Energii zdolności o 1.",
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
+    zwierzak_gruboskorny: {
+      id: "zwierzak_gruboskorny",
+      name: "Zwierzak Gruboskórny",
+      description:
+        "Zwiększa Pancerz zwierzaka o 1 i wartość jego Życia o 5+1/5 Poziomu.",
+      isPassive: true,
+      puCost: 2,
+      krag: 2,
+    },
+    drapieznik_doskonaly: {
+      id: "drapieznik_doskonaly",
+      name: "Drapieżnik doskonały",
+      description:
+        "Zwiększa zasięg ruchu towarzysza o +1/+1/+1, jak również zapewnia dodatkowy bonus w zależności od typu:  Ofensywny – +3% szansy na trafienie krytyczne (Towarzysza i Łowcy);  Defensywny – +1 punkt pancerza;  Przebiegły – +1 dodatkową reakcję na turę. Awanse (4): Zwiększa Maksymalne Życie Towarzysza o +8. Awanse (8): Zapewnia Towarzyszowi +5 do szansy na sukces ataku/strzału podstawowego. Zwiększa obrażenia ataku/strzału podstawowego Towarzysza o +1. Awanse (12): Zapewnia Towarzyszowi dodatkowy bonus zależny od jego typu:  Ofensywny – zwiększa obrażenia ataku podstawowego o 1d4-1;  Defensywny – zapewnia dodatkowo +1 Pancerza, +5 do szansy na „Paradę”, jak również +4 Życia;  Przebiegły – zwiększa obrażenia „Trujących Ataków” do 4 punktów obrażeń na turę, jak również sprawia, że akcja „Bieg” wzmocniona „Zmianą Pozycji” nie generuje ataków okazji.",
+      isPassive: true,
+      puCost: 4,
+      krag: 3,
+    },
+    zwierzeta_pod_ochrona: {
+      id: "zwierzeta_pod_ochrona",
+      name: "Zwierzęta pod Ochroną",
+      description:
+        "Zwierzęcy Towarzysz regeneruje 2 punkt Życia za każdym razem, gdy zadaje wrogowi obrażenia atakiem lub strzałem podstawowym. Zwiększa maksymalne Życie Towarzysza o 6.",
+      isPassive: true,
+      puCost: 3,
+      krag: 3,
+    },
+    rozkaz_szarzy: {
+      id: "rozkaz_szarzy",
+      name: "Rozkaz Szarży",
+      description:
+        "Zwierzak szarżuje na dużym dystansie, zadając obrażenia wszystkim celom w linii i mając szansę na ich ogłuszenie. Przemieszczenie nie generuje ataków okazji. Można użyć raz na 4 tury.",
+      isPassive: false,
+      puCost: 2,
+      krag: 3,
+    },
+    aspekty_bestii: {
+      id: "aspekty_bestii",
+      name: "Aspekty Bestii",
+      description:
+        "Zwierzęcy Towarzysz czerpie również korzyści z aspektu wybranego przez Łowcę. W przypadku Aspektów, które i tak obejmują normalnie Towarzysza, bonus przez nie zapewniany jest podwajany.",
+      isPassive: true,
+      puCost: 1,
+      krag: 3,
+    },
+    zabkowany_strzal: {
+      id: "zabkowany_strzal",
+      name: "Ząbkowany strzał",
+      description:
+        "Wzmacniasz swój strzał podstawowy, by pobudzić dzikość Towarzysza. Jeśli strzał trafi w cel [nie zostanie zablokowany lub zniweczy reakcją], Towarzysz wyprowadzi w niego darmowy atak lub strzał podstawowy [o ile jest w zasięgu]. Można użyć maksymalnie raz na turę.",
+      isPassive: false,
+      puCost: 3,
+      krag: 3,
+    },
+  },
+};
