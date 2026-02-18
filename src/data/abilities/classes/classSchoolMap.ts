@@ -1,17 +1,24 @@
+import { CLASS } from "@/data/classes";
+
 export const CLASS_ABILITY_SCHOOL_IDS_BY_CLASS: Record<
   string,
   readonly string[]
 > = {
-  Wojownik: ["furia", "orez", "protekcja"],
-  Paladyn: ["swiatlo", "ochrona", "pomsta"],
-  Łowca: ["strzelectwo", "przetrwanie", "wladza_nad_zwierzetami", "poziom_20"],
-  Łotr: ["zabojstwo", "mistrzostwo_cieni", "walka"],
-  Kapłan: ["swiatlo", "dyscyplina", "cien"],
-  Mnich: ["chodzacy_po_wietrze", "tkanie_mgiel", "gorzelnik"],
-  Druid: ["rownowaga", "dzikosc", "odnowienie"],
-  Szaman: ["harmonia_zywiolow", "powietrze", "ogien", "ziemia", "woda"],
-  Czarnoksiężnik: ["zniszczenie", "cierpienie", "demonologia"],
-  Mag: [
+  [CLASS.wojownik.id]: ["furia", "orez", "protekcja"],
+  [CLASS.paladyn.id]: ["swiatlo", "ochrona", "pomsta"],
+  [CLASS.lowca.id]: [
+    "strzelectwo",
+    "przetrwanie",
+    "wladza_nad_zwierzetami",
+    "poziom_20",
+  ],
+  [CLASS.lotr.id]: ["zabojstwo", "mistrzostwo_cieni", "walka"],
+  [CLASS.kaplan.id]: ["swiatlo", "dyscyplina", "cien"],
+  [CLASS.mnich.id]: ["chodzacy_po_wietrze", "tkanie_mgiel", "gorzelnik"],
+  [CLASS.druid.id]: ["rownowaga", "dzikosc", "odnowienie"],
+  [CLASS.szaman.id]: ["harmonia_zywiolow", "powietrze", "ogien", "ziemia", "woda"],
+  [CLASS.czarnoksieznik.id]: ["zniszczenie", "cierpienie", "demonologia"],
+  [CLASS.mag.id]: [
     "magia_uniwersalna",
     "ksiega_ognia",
     "ksiega_mrozu",

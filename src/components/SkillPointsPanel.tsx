@@ -69,7 +69,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
   show = "all",
 }: SkillPointsPanelProps) {
   const level = useCharacterStore((state) => state.character.experience.level);
-  const characterClass = useCharacterStore((state) => state.character.class);
+  const classId = useCharacterStore((state) => state.character.classId);
   const spentPU = useCharacterStore(
     (state) => state.character.experience.spentPU,
   );
@@ -79,8 +79,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
   const updateExperience = useCharacterStore((state) => state.updateExperience);
 
   const totalPU = calculateTotalPU(level);
-  const classFreeBasicPU =
-    getClassStartingData(characterClass)?.freePUBasic ?? 0;
+  const classFreeBasicPU = getClassStartingData(classId)?.freePUBasic ?? 0;
   const totalBasicPU = calculateTotalBasicPU(level, classFreeBasicPU);
 
   const showPU = show === "all" || show === "pu";

@@ -1,4 +1,3 @@
-import { getClassPathId } from "@/data/paths/classPathData";
 import { APP_VERSION, SAVE_VERSION } from "@/lib/appMetadata";
 import {
   calculateCharge,
@@ -154,10 +153,7 @@ const normalizePathDecisionRecord = (
 
   return {
     ...record,
-    pathId:
-      record.pathId ??
-      getClassPathId(record.className ?? "", record.pathName ?? "") ??
-      "",
+    pathId: record.pathId ?? "",
     selectedOptions,
     selectedOptionIds:
       record.selectedOptionIds ?? selectedOptions.map((o) => o.optionId),
@@ -188,10 +184,7 @@ const applyDerivedFields = (character: Character): Character => {
   const pendingPathDecisions = Array.isArray(character.pendingPathDecisions)
     ? character.pendingPathDecisions.map((decision) => ({
         ...decision,
-        pathId:
-          decision.pathId ??
-          getClassPathId(decision.className ?? "", decision.pathName ?? "") ??
-          "",
+        pathId: decision.pathId ?? "",
       }))
     : [];
   const normalizedAbilities = {
@@ -207,8 +200,19 @@ const applyDerivedFields = (character: Character): Character => {
       : [],
   };
 
+  const resolvedClassId = character.classId?.trim() ?? "";
+  const resolvedRaceId = character.raceId?.trim() ?? "";
+  const resolvedOriginId = character.originId?.trim() ?? "";
+  const resolvedPathId =
+    character.pathId?.trim() || character.classPathId?.trim() || "";
+
   return {
     ...character,
+    raceId: resolvedRaceId,
+    originId: resolvedOriginId,
+    classId: resolvedClassId,
+    classPathId: resolvedPathId,
+    pathId: resolvedPathId,
     resources: {
       ...character.resources,
       health: {
@@ -236,7 +240,7 @@ const applyDerivedFields = (character: Character): Character => {
       },
       energyName:
         character.resources.energyName?.trim() ||
-        getDefaultEnergyResourceNameForClass(character.class),
+        getDefaultEnergyResourceNameForClass(character.classId),
       maxHealthBonus: character.resources.maxHealthBonus ?? 0,
       maxEnergyBonus: character.resources.maxEnergyBonus ?? 0,
       maxStaminaBonus: character.resources.maxStaminaBonus ?? 0,
@@ -488,10 +492,26 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     updateBasicInfo: (updates) =>
       set((state) => {
         const newCharacter = { ...state.character, ...updates };
+        if (updates.race !== undefined) {
+          newCharacter.raceId = "";
+          if (updates.origin === undefined) {
+            newCharacter.originId = "";
+          }
+        }
+        if (updates.origin !== undefined) {
+          newCharacter.originId = "";
+        }
+        if (updates.class !== undefined) {
+          newCharacter.classId = "";
+        }
+        if (updates.path !== undefined) {
+          newCharacter.pathId = "";
+          newCharacter.classPathId = "";
+        }
 
         if (updates.class !== undefined) {
           const nextEnergyName = getDefaultEnergyResourceNameForClass(
-            updates.class,
+            newCharacter.classId,
           );
           const wasGniew =
             state.character.resources.energyName.toLocaleLowerCase("pl-PL") ===
@@ -1034,7 +1054,29 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     // Data management
     setCharacterFromCreation: (character) => {
-      const createdCharacter = applyDerivedFields(character);
+      const derivedCharacter = applyDerivedFields(character);
+      const createdCharacter = {
+        ...derivedCharacter,
+        resources: {
+          ...derivedCharacter.resources,
+          health: {
+            ...derivedCharacter.resources.health,
+            current: derivedCharacter.resources.health.max,
+          },
+          energy: {
+            ...derivedCharacter.resources.energy,
+            current: derivedCharacter.resources.energy.max,
+          },
+          stamina: {
+            ...derivedCharacter.resources.stamina,
+            current: derivedCharacter.resources.stamina.max,
+          },
+          other: {
+            ...derivedCharacter.resources.other,
+            current: derivedCharacter.resources.other.max,
+          },
+        },
+      };
       set({
         character: createdCharacter,
         saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),

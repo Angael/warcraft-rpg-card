@@ -201,9 +201,11 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const addAbility = useCharacterStore((state) => state.addAbility);
   const updateAbility = useCharacterStore((state) => state.updateAbility);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
-  const race = useCharacterStore((state) => state.character.race);
+  const raceId = useCharacterStore((state) => state.character.raceId);
   const origin = useCharacterStore((state) => state.character.origin);
+  const originId = useCharacterStore((state) => state.character.originId);
   const characterClass = useCharacterStore((state) => state.character.class);
+  const classId = useCharacterStore((state) => state.character.classId);
   const unlockedClassAbilitySchools = useCharacterStore(
     (state) => state.character.abilities.unlockedClassAbilitySchools,
   );
@@ -284,21 +286,29 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     setModalOpen(true);
   };
 
-  const raceBook = useMemo(() => getRaceAbilityBook(race), [race]);
-  const raceOrigins = useMemo(() => getRaceOrigins(race), [race]);
+  const raceBook = useMemo(
+    () => getRaceAbilityBook(raceId),
+    [raceId],
+  );
+  const raceOrigins = useMemo(
+    () => getRaceOrigins(raceId),
+    [raceId],
+  );
   const classBook = useMemo(
-    () => getClassAbilityBook(characterClass, unlockedClassAbilitySchools),
-    [characterClass, unlockedClassAbilitySchools],
+    () => getClassAbilityBook(classId, unlockedClassAbilitySchools),
+    [classId, unlockedClassAbilitySchools],
   );
   const selectedOrigin = useMemo(() => {
-    if (!raceBook || !origin.trim()) return null;
+    if (!raceBook || (!originId && !origin.trim())) return null;
     const target = origin.trim().toLocaleLowerCase("pl-PL");
     return (
       raceBook.origins.find(
-        (entry) => entry.originName.toLocaleLowerCase("pl-PL") === target,
+        (entry) =>
+          (originId && entry.originId === originId) ||
+          entry.originName.toLocaleLowerCase("pl-PL") === target,
       ) ?? null
     );
-  }, [origin, raceBook]);
+  }, [origin, originId, raceBook]);
 
   const normalizedBookQuery = bookQuery.trim().toLowerCase();
 

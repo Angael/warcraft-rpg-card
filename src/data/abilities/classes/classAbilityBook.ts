@@ -9,13 +9,8 @@ export interface ClassAbilityBookEntry extends ClassAbilityDefinition {
 const normalizeLabel = (value: string): string =>
   value.trim().toLocaleLowerCase("pl-PL");
 
-const getClassSchoolIds = (className: string): readonly string[] => {
-  const target = normalizeLabel(className);
-  const match = Object.entries(CLASS_ABILITY_SCHOOL_IDS_BY_CLASS).find(
-    ([knownClass]) => normalizeLabel(knownClass) === target,
-  );
-  return match?.[1] ?? [];
-};
+const getClassSchoolIds = (classId: string): readonly string[] =>
+  CLASS_ABILITY_SCHOOL_IDS_BY_CLASS[classId] ?? [];
 
 const flattenSchoolAbilities = (
   school: AbilitySchoolDefinition,
@@ -46,11 +41,11 @@ const dedupeAbilities = (
 export const CLASS_ABILITY_BOOK = CLASS_ABILITY_SCHOOL_IDS_BY_CLASS;
 
 export const getClassAbilityBook = (
-  className: string,
+  classId: string,
   extraSchoolIds: readonly string[] = [],
 ): readonly ClassAbilityBookEntry[] => {
   const schoolIds = new Set<string>([
-    ...getClassSchoolIds(className),
+    ...getClassSchoolIds(classId),
     ...extraSchoolIds,
   ]);
 

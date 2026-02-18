@@ -6,6 +6,8 @@
  * This file only tracks stats and skill grants.
  */
 import type { SkillGrant } from "./classStartingData";
+import { getOriginId } from "@/data/abilities/races/raceAbilityBook";
+import { RACE_ID } from "@/types/enums";
 
 export interface RaceStartingData {
   stats: Partial<Record<string, number>>;
@@ -18,7 +20,7 @@ export interface RaceEntry {
 }
 
 const RACE_STARTING_DATA: Record<string, RaceEntry> = {
-  Ludzie: {
+  [RACE_ID.ludzie]: {
     base: {
       stats: { STA: 2 },
       skills: [],
@@ -38,7 +40,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Krasnoludy: {
+  [RACE_ID.krasnoludy]: {
     base: {
       stats: { STA: 4, AGY: -2 },
       skills: [],
@@ -58,7 +60,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Gnomy: {
+  [RACE_ID.gnomy]: {
     base: {
       stats: { INT: 2, PER: 2, STR: -2 },
       skills: [],
@@ -74,7 +76,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  "Królestwo Gilneas": {
+  [RACE_ID.krolestwo_gilneas]: {
     base: {
       stats: { STA: 2 },
       skills: [],
@@ -90,7 +92,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Draenei: {
+  [RACE_ID.draenei]: {
     base: {
       stats: { SPT: 2 },
       skills: [],
@@ -110,7 +112,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  "Nocne Elfy": {
+  [RACE_ID.nocne_elfy]: {
     base: {
       stats: { AGY: 2 },
       skills: [],
@@ -126,7 +128,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  "Wysokie Elfy": {
+  [RACE_ID.wysokie_elfy]: {
     base: {
       stats: { AGY: 2, PER: 2, STA: -2 },
       skills: [],
@@ -146,7 +148,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Orkowie: {
+  [RACE_ID.orkowie]: {
     base: {
       stats: { STR: 2 },
       skills: [],
@@ -166,7 +168,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Taureni: {
+  [RACE_ID.taureni]: {
     base: {
       stats: { STR: 2, STA: 4, AGY: -2, PER: -2 },
       skills: [],
@@ -186,7 +188,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Ogry: {
+  [RACE_ID.ogry]: {
     base: {
       stats: { STR: 2, STA: 2, AGY: -2 },
       skills: [],
@@ -206,7 +208,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  "Plemiona Trolli": {
+  [RACE_ID.plemiona_trolli]: {
     base: {
       stats: { AGY: 2 },
       skills: [],
@@ -230,21 +232,21 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  "Plemię Mrocznej Włóczni": {
+  [RACE_ID.plemie_mrocznej_wloczni]: {
     base: {
       stats: { AGY: 2, SPT: 3 },
       skills: [],
     },
     origins: {},
   },
-  Gobliny: {
+  [RACE_ID.gobliny]: {
     base: {
       stats: { AGY: 2, INT: 3 },
       skills: [{ name: "Targowanie", rank: 1 }],
     },
     origins: {},
   },
-  Nieumarli: {
+  [RACE_ID.nieumarli]: {
     base: {
       stats: { SPT: 2, PER: 2, CHA: -2 },
       skills: [],
@@ -264,14 +266,14 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Pandareni: {
+  [RACE_ID.pandareni]: {
     base: {
       stats: { AGY: 2, STA: 3 },
       skills: [{ name: "Koncentracja", rank: 1 }],
     },
     origins: {},
   },
-  Tuskarrowie: {
+  [RACE_ID.tuskarrowie]: {
     base: {
       stats: { SPT: 3, STA: 5, AGY: -3 },
       skills: [
@@ -281,28 +283,28 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
     },
     origins: {},
   },
-  Tortollanie: {
+  [RACE_ID.tortollanie]: {
     base: {
       stats: { STA: 5, SPT: 3, AGY: -3 },
       skills: [],
     },
     origins: {},
   },
-  Sethrakowie: {
+  [RACE_ID.sethrakowie]: {
     base: {
       stats: { PER: 2, SPT: 3 },
       skills: [{ name: "Unik", rank: 1 }],
     },
     origins: {},
   },
-  "Trolle Zandalari": {
+  [RACE_ID.trolle_zandalari]: {
     base: {
       stats: { AGY: 2, SPT: 3 },
       skills: [{ name: "Mistycyzm", rank: 1 }],
     },
     origins: {},
   },
-  Arakkoa: {
+  [RACE_ID.arakkoa]: {
     base: {
       stats: { INT: 3, SPT: 2, STA: -3 },
       skills: [],
@@ -318,7 +320,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Aqir: {
+  [RACE_ID.aqir]: {
     base: {
       stats: { PER: 4, STR: -2 },
       skills: [],
@@ -334,7 +336,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Mogu: {
+  [RACE_ID.mogu]: {
     base: {
       stats: { STR: 2, INT: 2, STA: 3, AGY: -2 },
       skills: [
@@ -344,14 +346,14 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
     },
     origins: {},
   },
-  "Tol'vir": {
+  [RACE_ID.tol_vir]: {
     base: {
       stats: { STR: 3, INT: 2 },
       skills: [],
     },
     origins: {},
   },
-  Murloki: {
+  [RACE_ID.murloki]: {
     base: {
       stats: {
         WS: -2,
@@ -368,7 +370,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
     },
     origins: {},
   },
-  Nagi: {
+  [RACE_ID.nagi]: {
     base: {
       stats: { AGY: 3 },
       skills: [],
@@ -380,7 +382,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Jinyu: {
+  [RACE_ID.jinyu]: {
     base: {
       stats: { SPT: 3 },
       skills: [],
@@ -392,21 +394,21 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Hozeni: {
+  [RACE_ID.hozeni]: {
     base: {
       stats: { AGY: 3, CHA: 2, PER: 2, INT: -2 },
       skills: [],
     },
     origins: {},
   },
-  Furbolgi: {
+  [RACE_ID.furbolgi]: {
     base: {
       stats: { STA: 4, SPT: 3, STR: 2, CHA: -2, INT: -2 },
       skills: [],
     },
     origins: {},
   },
-  "Smoczy Służebnicy": {
+  [RACE_ID.smoczy_sluzebnicy]: {
     base: {
       stats: { STA: 2 },
       skills: [{ name: "Atletyka", rank: 1 }],
@@ -426,7 +428,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Vrykule: {
+  [RACE_ID.vrykule]: {
     base: {
       stats: { STR: 2, STA: 2, SPT: -2 },
       skills: [],
@@ -446,35 +448,35 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       },
     },
   },
-  Centaury: {
+  [RACE_ID.centaury]: {
     base: {
       stats: { STR: 3, AGY: 4, INT: -2 },
       skills: [],
     },
     origins: {},
   },
-  Kolcobestie: {
+  [RACE_ID.kolcobestie]: {
     base: {
       stats: { STA: 4, SPT: 3, INT: -2 },
       skills: [{ name: "Sztuka Przetrwania", rank: 1 }],
     },
     origins: {},
   },
-  Gnolle: {
+  [RACE_ID.gnolle]: {
     base: {
       stats: { STR: 2, AGY: 3 },
       skills: [],
     },
     origins: {},
   },
-  Koboldy: {
+  [RACE_ID.koboldy]: {
     base: {
       stats: { STA: 3, PER: 2, STR: 2, INT: -2 },
       skills: [{ name: "Spostrzegawczość", rank: 1 }],
     },
     origins: {},
   },
-  Eteryczni: {
+  [RACE_ID.eteryczni]: {
     base: {
       stats: { CHA: 3, INT: 2, SPT: 2, STA: -2 },
       skills: [
@@ -484,7 +486,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
     },
     origins: {},
   },
-  Vulpera: {
+  [RACE_ID.vulpera]: {
     base: {
       stats: { AGY: 3, PER: 2 },
       skills: [{ name: "Targowanie", rank: 1 }],
@@ -493,30 +495,34 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
   },
 };
 
-const normalizeLabel = (value: string): string =>
-  value.trim().toLocaleLowerCase("pl-PL");
+const RACE_STARTING_DATA_BY_ID: Record<string, RaceEntry> = Object.fromEntries(
+  Object.entries(RACE_STARTING_DATA),
+);
 
-export const getRaceStartingData = (raceName: string): RaceEntry | null => {
-  const target = normalizeLabel(raceName);
-  for (const [key, data] of Object.entries(RACE_STARTING_DATA)) {
-    if (normalizeLabel(key) === target) {
+const findOriginData = (
+  entry: RaceEntry,
+  raceId: string,
+  originId: string,
+): RaceStartingData | null => {
+  for (const [key, data] of Object.entries(entry.origins)) {
+    const candidateId = getOriginId(raceId, key);
+    if (candidateId === originId) {
       return data;
     }
   }
+
   return null;
 };
 
+export const getRaceStartingData = (raceId: string): RaceEntry | null =>
+  RACE_STARTING_DATA_BY_ID[raceId] ?? null;
+
 export const getOriginStartingData = (
-  raceName: string,
-  originName: string,
+  raceId: string,
+  originId: string,
 ): RaceStartingData | null => {
-  const entry = getRaceStartingData(raceName);
+  const entry = getRaceStartingData(raceId);
   if (!entry) return null;
-  const target = normalizeLabel(originName);
-  for (const [key, data] of Object.entries(entry.origins)) {
-    if (normalizeLabel(key) === target) {
-      return data;
-    }
-  }
-  return null;
+
+  return findOriginData(entry, raceId, originId);
 };

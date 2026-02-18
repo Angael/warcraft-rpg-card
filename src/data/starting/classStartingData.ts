@@ -2,6 +2,7 @@ import {
   type ClassAbilityBookEntry,
   getClassAbilityBook,
 } from "@/data/abilities/classes/classAbilityBook";
+import { CLASS } from "@/data/classes";
 
 export interface SkillGrant {
   name: string;
@@ -30,15 +31,12 @@ export interface ClassStarterAbilities {
   choiceGroup: ClassAbilityBookEntry[];
 }
 
-const normalizeLabel = (value: string): string =>
-  value.trim().toLocaleLowerCase("pl-PL");
-
 /**
  * Starting characteristics, skills and free PU for each class.
  * Source: warcraft-rpg-9.2.0.txt, lines 3215-3463 (class descriptions)
  */
 export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
-  Wojownik: {
+  [CLASS.wojownik.id]: {
     // Cechy: +2 WS, +2 STR, +2 STA lub +2 CHA
     stats: { WS: 2, STR: 2 },
     choiceStats: { options: ["STA", "CHA"], bonus: 2 },
@@ -54,7 +52,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
     ],
     advancedSkills: [{ name: "Mistrzostwo Broni Białej (MBB)", rank: 2 }],
   },
-  Paladyn: {
+  [CLASS.paladyn.id]: {
     // Cechy: +2 WS, +2 SPT, +2 STA lub +2 CHA
     stats: { WS: 2, SPT: 2 },
     choiceStats: { options: ["STA", "CHA"], bonus: 2 },
@@ -74,7 +72,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
   },
-  Łowca: {
+  [CLASS.lowca.id]: {
     // Cechy: +2 AGY, +2 PER, +2 CHA
     stats: { AGY: 2, PER: 2, CHA: 2 },
     basicSkills: [
@@ -97,7 +95,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       pick: 1,
     },
   },
-  Łotr: {
+  [CLASS.lotr.id]: {
     // Cechy: +2 AGY, +2 PER, +2 SPT
     stats: { AGY: 2, PER: 2, SPT: 2 },
     basicSkills: [
@@ -122,7 +120,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       pick: 1,
     },
   },
-  Kapłan: {
+  [CLASS.kaplan.id]: {
     // Cechy: +4 SPT, +2 CHA
     stats: { SPT: 4, CHA: 2 },
     basicSkills: [
@@ -137,7 +135,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
     ],
     advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
   },
-  Mnich: {
+  [CLASS.mnich.id]: {
     // Cechy: +3 AGY, +3 SPT
     stats: { AGY: 3, SPT: 3 },
     basicSkills: [
@@ -157,7 +155,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
   },
-  Druid: {
+  [CLASS.druid.id]: {
     // Cechy: +2 AGY, +2 SPT, +2 STA
     stats: { AGY: 2, SPT: 2, STA: 2 },
     basicSkills: [
@@ -176,7 +174,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
   },
-  Szaman: {
+  [CLASS.szaman.id]: {
     // Cechy: +2 WS, +2 INT, +2 SPT
     stats: { WS: 2, INT: 2, SPT: 2 },
     basicSkills: [
@@ -195,7 +193,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
   },
-  Czarnoksiężnik: {
+  [CLASS.czarnoksieznik.id]: {
     // Cechy: +2 INT, +2 SPT, +2 STA lub +2 CHA
     stats: { INT: 2, SPT: 2 },
     choiceStats: { options: ["STA", "CHA"], bonus: 2 },
@@ -212,7 +210,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
     ],
     advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
   },
-  Mag: {
+  [CLASS.mag.id]: {
     // Cechy: +3 INT, +3 SPT
     stats: { INT: 3, SPT: 3 },
     basicSkills: [
@@ -230,22 +228,21 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
   },
 };
 
+const CLASS_STARTING_DATA_BY_ID: Record<string, ClassStartingData> =
+  Object.fromEntries(
+    Object.entries(CLASS_STARTING_DATA),
+  );
+
 export const getClassStartingData = (
-  className: string,
+  classId: string,
 ): ClassStartingData | null => {
-  const target = normalizeLabel(className);
-  for (const [knownClassName, data] of Object.entries(CLASS_STARTING_DATA)) {
-    if (normalizeLabel(knownClassName) === target) {
-      return data;
-    }
-  }
-  return null;
+  return CLASS_STARTING_DATA_BY_ID[classId] ?? null;
 };
 
 export const getClassStarterAbilities = (
-  className: string,
+  classId: string,
 ): ClassStarterAbilities => {
-  const book = getClassAbilityBook(className);
+  const book = getClassAbilityBook(classId);
   const alwaysGranted = book.filter((a) => a.isStarter === true);
   const choiceGroup = book.filter((a) => a.isStarter === "choice");
   return { alwaysGranted: [...alwaysGranted], choiceGroup: [...choiceGroup] };

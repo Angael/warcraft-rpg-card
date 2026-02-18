@@ -251,7 +251,7 @@ describe("classPathDecisions", () => {
     const poisonFromPath = updated.abilities.abilities.find(
       (ability) => ability.name === "Trucizny na Bronie",
     );
-    const poisonFromBook = getClassAbilityBook("Łotr").find(
+    const poisonFromBook = getClassAbilityBook("lotr").find(
       (ability) => ability.name === "Trucizny na Bronie",
     );
 

@@ -1,8 +1,11 @@
 import {
   type RaceAbilityBookEntry,
+  getOriginId,
   getRaceAbilityBook,
-  getRaceOrigins,
+  getRaceOriginsById,
 } from "@/data/abilities/races/raceAbilityBook";
+import { CLASS } from "@/data/classes";
+import { RACE_NAME } from "@/data/races";
 import {
   type ClassStarterAbilities,
   type ClassStartingData,
@@ -21,10 +24,12 @@ import {
 } from "@/lib/classPathDecisions";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { applyGrants } from "@/lib/grants";
+import { toEntityId } from "@/lib/idUtils";
 import {
-  WOW_CLASSES,
-  WOW_RACES,
+  WOW_CLASS_NAMES_BY_ID,
+  WOW_RACE_NAMES_BY_ID,
   getDefaultEnergyResourceNameForClass,
+  getWowSpecializationId,
   getWowSpecializationsForClass,
 } from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
@@ -290,13 +295,23 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     () => getRaceStartingData(selectedRace),
     [selectedRace],
   );
+  const selectedRaceName = useMemo(
+    () => WOW_RACE_NAMES_BY_ID[selectedRace] ?? selectedRace,
+    [selectedRace],
+  );
   const raceAbilityBook = useMemo(
     () => getRaceAbilityBook(selectedRace),
     [selectedRace],
   );
   const originOptions = useMemo(
-    () => getRaceOrigins(selectedRace),
+    () => getRaceOriginsById(selectedRace),
     [selectedRace],
+  );
+  const selectedOriginName = useMemo(
+    () =>
+      originOptions.find((origin) => origin.id === selectedOrigin)?.name ??
+      selectedOrigin,
+    [originOptions, selectedOrigin],
   );
   const originData = useMemo(
     () =>
@@ -308,13 +323,15 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const originAbilities = useMemo(() => {
     if (!raceAbilityBook || !selectedOrigin) return [];
     const originEntry = raceAbilityBook.origins.find(
-      (o) =>
-        o.originName.toLocaleLowerCase("pl-PL") ===
-        selectedOrigin.toLocaleLowerCase("pl-PL"),
+      (o) => o.originId === selectedOrigin,
     );
     return originEntry?.abilities ?? [];
   }, [raceAbilityBook, selectedOrigin]);
 
+  const selectedClassName = useMemo(
+    () => WOW_CLASS_NAMES_BY_ID[selectedClass] ?? selectedClass,
+    [selectedClass],
+  );
   const classStartingData = useMemo(
     () => getClassStartingData(selectedClass),
     [selectedClass],
@@ -324,16 +341,24 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     [selectedClass],
   );
   const pathOptions = useMemo(
-    () => getWowSpecializationsForClass(selectedClass),
+    () =>
+      getWowSpecializationsForClass(selectedClass).map((name) => ({
+        value: getWowSpecializationId(name),
+        label: name,
+      })),
     [selectedClass],
   );
+  const selectedPathName = useMemo(
+    () => pathOptions.find((option) => option.value === selectedPath)?.label ?? "",
+    [pathOptions, selectedPath],
+  );
   const level1PathDecision = useMemo(
-    () => getPathDecisionForLevel(selectedClass, selectedPath, 1),
-    [selectedClass, selectedPath],
+    () => getPathDecisionForLevel(selectedClassName, selectedPathName, 1),
+    [selectedClassName, selectedPathName],
   );
   const selectedPathDefinition = useMemo(
-    () => getClassPathDefinition(selectedClass, selectedPath),
-    [selectedClass, selectedPath],
+    () => getClassPathDefinition(selectedClassName, selectedPathName),
+    [selectedClassName, selectedPathName],
   );
 
   // Initialize class choices when class changes
@@ -431,7 +456,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       }
       manifests.push({
         source: "race",
-        sourceValue: selectedRace,
+        sourceValue: selectedRaceName,
         statBonuses: raceData.base.stats as Partial<
           Record<Characteristic, number>
         >,
@@ -452,7 +477,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       }
       manifests.push({
         source: "origin",
-        sourceValue: selectedOrigin,
+        sourceValue: selectedOriginName,
         statBonuses: originData.stats as Partial<
           Record<Characteristic, number>
         >,
@@ -503,7 +528,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
       manifests.push({
         source: "class",
-        sourceValue: selectedClass,
+        sourceValue: selectedClassName,
         statBonuses: classStats as Partial<Record<Characteristic, number>>,
         skills: allSkills,
         abilities: classAbilities,
@@ -530,10 +555,20 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     character = {
       ...character,
       name: characterName.trim() || "Nowy Bohater",
-      race: selectedRace,
-      origin: selectedOrigin,
-      class: selectedClass,
-      path: selectedPath,
+      race: selectedRaceName,
+      raceId: selectedRace,
+      origin: selectedOriginName,
+      originId:
+        getOriginId(selectedRace, selectedOriginName) ??
+        (selectedOriginName
+          ? `${selectedRace}__${toEntityId(selectedOriginName)}`
+          : ""),
+      class: selectedClassName,
+      classId: selectedClass,
+      path: selectedPathName,
+      classPathId:
+        selectedPathDefinition?.id ?? selectedPath,
+      pathId: selectedPathDefinition?.id ?? selectedPath,
       resources: {
         ...character.resources,
         energyName: getDefaultEnergyResourceNameForClass(selectedClass),
@@ -570,8 +605,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               1,
             ),
             pathId: selectedPathDefinition?.id ?? "",
-            className: selectedClass,
-            pathName: selectedPath,
+            className: selectedClassName,
+            pathName: selectedPathName,
             level: 1,
             prompt: level1PathDecision.prompt,
             chooseCount: level1PathDecision.chooseCount,
@@ -608,7 +643,10 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               key="creator-race-select"
               label="Rasa"
               placeholder="Wybierz rasę"
-              data={[...WOW_RACES]}
+              data={Object.entries(RACE_NAME).map(([id, name]) => ({
+                value: id,
+                label: name,
+              }))}
               value={selectedRace}
               onChange={(value) => handleRaceChange(value ?? "")}
               searchable
@@ -637,7 +675,10 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                   key={`creator-origin-select-${selectedRace}`}
                   label="Pochodzenie"
                   placeholder="Wybierz pochodzenie"
-                  data={originOptions}
+                  data={originOptions.map((origin) => ({
+                    value: origin.id,
+                    label: origin.name,
+                  }))}
                   value={selectedOrigin}
                   onChange={(value) => setSelectedOrigin(value ?? "")}
                   searchable
@@ -672,7 +713,10 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               key="creator-class-select"
               label="Klasa"
               placeholder="Wybierz klasę"
-              data={[...WOW_CLASSES]}
+              data={Object.values(CLASS).map((entry) => ({
+                value: entry.id,
+                label: entry.name,
+              }))}
               value={selectedClass}
               onChange={(value) => handleClassChange(value ?? "")}
               searchable
@@ -868,28 +912,28 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                   <Text size="sm" fw={600} w={100}>
                     Rasa:
                   </Text>
-                  <Text size="sm">{selectedRace || "—"}</Text>
+                  <Text size="sm">{selectedRaceName || "—"}</Text>
                 </Group>
                 {selectedOrigin && (
                   <Group>
                     <Text size="sm" fw={600} w={100}>
                       Pochodzenie:
                     </Text>
-                    <Text size="sm">{selectedOrigin}</Text>
+                    <Text size="sm">{selectedOriginName}</Text>
                   </Group>
                 )}
                 <Group>
                   <Text size="sm" fw={600} w={100}>
                     Klasa:
                   </Text>
-                  <Text size="sm">{selectedClass || "—"}</Text>
+                  <Text size="sm">{selectedClassName || "—"}</Text>
                 </Group>
                 {selectedPath && (
                   <Group>
                     <Text size="sm" fw={600} w={100}>
                       Ścieżka:
                     </Text>
-                    <Text size="sm">{selectedPath}</Text>
+                    <Text size="sm">{selectedPathName}</Text>
                   </Group>
                 )}
                 <Text size="sm" fw={600} mt={6}>
@@ -911,7 +955,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             {/* Combined bonus preview */}
             {raceData && (
               <BonusPreview
-                label={`Bonusy rasowe (${selectedRace})`}
+                label={`Bonusy rasowe (${selectedRaceName})`}
                 stats={raceData.base.stats}
                 skills={raceData.base.skills}
                 abilities={
@@ -924,7 +968,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             )}
             {originData && (
               <BonusPreview
-                label={`Bonusy z pochodzenia (${selectedOrigin})`}
+                label={`Bonusy z pochodzenia (${selectedOriginName})`}
                 stats={originData.stats}
                 skills={originData.skills}
                 abilities={originAbilities.map((a: RaceAbilityBookEntry) => ({
@@ -935,7 +979,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             )}
             {classStartingData && (
               <BonusPreview
-                label={`Bonusy klasowe (${selectedClass})`}
+                label={`Bonusy klasowe (${selectedClassName})`}
                 stats={{
                   ...classStartingData.stats,
                   ...(chosenStat && classStartingData.choiceStats

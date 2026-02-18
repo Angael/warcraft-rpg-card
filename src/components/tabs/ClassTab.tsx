@@ -34,6 +34,7 @@ import {
   Button,
   Card,
   Checkbox,
+  Grid,
   Group,
   Modal,
   Radio,
@@ -165,37 +166,44 @@ export function ClassTab() {
   }, [pathDecisionHistory]);
 
   const raceData = useMemo(
-    () => getRaceStartingData(character.race),
-    [character.race],
+    () => getRaceStartingData(character.raceId),
+    [character.raceId],
   );
   const originData = useMemo(
     () =>
-      character.race && character.origin
-        ? getOriginStartingData(character.race, character.origin)
+      character.raceId && character.originId
+        ? getOriginStartingData(
+            character.raceId,
+            character.originId,
+          )
         : null,
-    [character.race, character.origin],
+    [character.raceId, character.originId],
   );
   const raceAbilityBook = useMemo(
-    () => getRaceAbilityBook(character.race),
-    [character.race],
+    () => getRaceAbilityBook(character.raceId),
+    [character.raceId],
   );
   const originAbilities = useMemo(() => {
-    if (!raceAbilityBook || !character.origin) return [] as AbilityPreview[];
+    if (!raceAbilityBook || (!character.originId && !character.origin)) {
+      return [] as AbilityPreview[];
+    }
     const match = raceAbilityBook.origins.find(
-      (origin) => normalize(origin.originName) === normalize(character.origin),
+      (origin) =>
+        (character.originId && origin.originId === character.originId) ||
+        normalize(origin.originName) === normalize(character.origin),
     );
     return (match?.abilities ?? []).map((entry) => ({
       name: entry.name,
       isPassive: entry.isPassive,
     }));
-  }, [raceAbilityBook, character.origin]);
+  }, [raceAbilityBook, character.originId, character.origin]);
   const classStartingData = useMemo(
-    () => getClassStartingData(character.class),
-    [character.class],
+    () => getClassStartingData(character.classId),
+    [character.classId],
   );
   const classStarterAbilities = useMemo(
-    () => getClassStarterAbilities(character.class),
-    [character.class],
+    () => getClassStarterAbilities(character.classId),
+    [character.classId],
   );
 
   const classSummaryStats = useMemo(() => {
@@ -412,35 +420,43 @@ export function ClassTab() {
           <Card withBorder p="md">
             <Stack gap="sm">
               <Text fw={700}>Statystyki startowe</Text>
-              {raceData ? (
-                <BonusSection
-                  label={`Bonusy rasowe (${character.race})`}
-                  stats={raceData.base.stats}
-                  skills={raceData.base.skills}
-                  abilities={(raceAbilityBook?.baseAbilities ?? []).map(
-                    (entry) => ({
-                      name: entry.name,
-                      isPassive: entry.isPassive,
-                    }),
-                  )}
-                />
-              ) : null}
-              {originData ? (
-                <BonusSection
-                  label={`Bonusy z pochodzenia (${character.origin})`}
-                  stats={originData.stats}
-                  skills={originData.skills}
-                  abilities={originAbilities}
-                />
-              ) : null}
-              {classStartingData ? (
-                <BonusSection
-                  label={`Bonusy klasowe (${character.class})`}
-                  stats={classSummaryStats}
-                  skills={classSummarySkills}
-                  abilities={classSummaryAbilities}
-                />
-              ) : null}
+              <Grid gutter="sm">
+                <Grid.Col span={{ base: 12, md: 4 }}>
+                  {raceData ? (
+                    <BonusSection
+                      label={`Bonusy rasowe (${character.race})`}
+                      stats={raceData.base.stats}
+                      skills={raceData.base.skills}
+                      abilities={(raceAbilityBook?.baseAbilities ?? []).map(
+                        (entry) => ({
+                          name: entry.name,
+                          isPassive: entry.isPassive,
+                        }),
+                      )}
+                    />
+                  ) : null}
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, md: 4 }}>
+                  {originData ? (
+                    <BonusSection
+                      label={`Bonusy z pochodzenia (${character.origin})`}
+                      stats={originData.stats}
+                      skills={originData.skills}
+                      abilities={originAbilities}
+                    />
+                  ) : null}
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, md: 4 }}>
+                  {classStartingData ? (
+                    <BonusSection
+                      label={`Bonusy klasowe (${character.class})`}
+                      stats={classSummaryStats}
+                      skills={classSummarySkills}
+                      abilities={classSummaryAbilities}
+                    />
+                  ) : null}
+                </Grid.Col>
+              </Grid>
               <Text size="sm">
                 Darmowe PU podstawowe: {classChoices.freePUBasic}
               </Text>
