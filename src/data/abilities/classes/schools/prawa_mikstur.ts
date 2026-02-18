@@ -13,7 +13,7 @@ export const SCHOOL_PRAWA_MIKSTUR = {
         Ilość znalezionych roślin determinowana jest przez ilość stopni sukcesu otrzymanych poprzez policzenie stopni sukcesu rzutu na pomyślność poszukiwań, używając pospolitości poszukiwanej rośliny jako progu. Za każdy stopień sukcesu znajdujesz 1 roślinę tego gatunku. Przykład: Alchemik Grog wyruszył uzupełnić swoje zapasy lisiego kwiatu. Grog spędził godzinę w lesie poszukując tej rośliny, po czym wykonał rzut na pomyślność poszukiwań którego wynikiem było 37. Z wynikiem 37, Grog nie był w stanie znaleźć żadnego lisiego kwiatu ponieważ rzut był wyższy od pospolitości rośliny – 25. Grog zdecydował się, na zerwanie rośliny o większej pospolitości – zioła pokoju. Grog policzył, że wynik 37 zapewnia mu 3 stopnie sukcesu względem progu pospolitości zioła pokoju (60) i wrócił do domu z 3 kwiatami tego gatunku. Powinniśmy wyobrażać sobie Groga szczęśliwym – lepsze ziele w garści, niż kwiat na polu.`,
       isPassive: true,
       puCost: 1,
-      krag: 1
+      krag: 1,
     },
     specyficzne_wywary: {
       id: "specyficzne_wywary",
@@ -22,7 +22,7 @@ export const SCHOOL_PRAWA_MIKSTUR = {
 Umożliwia tworzenie mikstur z tabeli mikstur specyficznych. Są to mikstury które nie wymagają większej wprawy alchemicznej, za to niemal zawsze tworzone są z rzadkich lub trudno dostępnych roślin`,
       isPassive: true,
       puCost: 1,
-      krag: 1
+      krag: 1,
     },
     doswiadczenie_polowe: {
       id: "doswiadczenie_polowe",
@@ -31,7 +31,7 @@ Umożliwia tworzenie mikstur z tabeli mikstur specyficznych. Są to mikstury kt�
 Liczne wyprawy po składniki alchemiczne pozwalają na łatwiejszą identyfikację potrzebnych roślin. Alchemik zagłębia się w tajniki zielarstwa poprzez serię zadań pozwalających na bardziej skuteczne poszukiwania, w zależności od ilości Punktów Przygotowania poświęconych na szukanie roślin.`,
       isPassive: true,
       puCost: 1,
-      krag: 1
-    }
-  }
+      krag: 1,
+    },
+  },
 } satisfies AbilitySchoolDefinition;
