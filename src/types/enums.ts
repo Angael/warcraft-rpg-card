@@ -76,6 +76,148 @@ export const CLASSES = [
 
 export type Class = (typeof CLASSES)[number];
 
+export const CLASS_ID = {
+  wojownik: "wojownik",
+  paladyn: "paladyn",
+  lowca: "lowca",
+  lotr: "lotr",
+  kaplan: "kaplan",
+  mnich: "mnich",
+  druid: "druid",
+  szaman: "szaman",
+  czarnoksieznik: "czarnoksieznik",
+  mag: "mag",
+} as const;
+
+export type ClassId = (typeof CLASS_ID)[keyof typeof CLASS_ID];
+
+export const ORIGIN_ID = {
+  ludzie__krolestwo_stormwind: "ludzie__krolestwo_stormwind",
+  ludzie__krolestwo_kul_tiras: "ludzie__krolestwo_kul_tiras",
+  ludzie__upadle_krolestwa: "ludzie__upadle_krolestwa",
+  krasnoludy__klan_dzikiego_mlota: "krasnoludy__klan_dzikiego_mlota",
+  krasnoludy__klan_czarnorytnych: "krasnoludy__klan_czarnorytnych",
+  krasnoludy__klan_miedziobrodych: "krasnoludy__klan_miedziobrodych",
+  gnomy__gnomy_gnomereganu: "gnomy__gnomy_gnomereganu",
+  gnomy__gnomy_mechagonu: "gnomy__gnomy_mechagonu",
+  krolestwo_gilneas__ludzie_z_gilneas: "krolestwo_gilneas__ludzie_z_gilneas",
+  krolestwo_gilneas__worgeni: "krolestwo_gilneas__worgeni",
+  draenei__armia_swiatlosci: "draenei__armia_swiatlosci",
+  draenei__zlamani: "draenei__zlamani",
+  draenei__draenei_z_exodaru: "draenei__draenei_z_exodaru",
+  nocne_elfy__kaldorei: "nocne_elfy__kaldorei",
+  nocne_elfy__wysoko_urodzeni: "nocne_elfy__wysoko_urodzeni",
+  wysokie_elfy__pakt_upadku: "wysokie_elfy__pakt_upadku",
+  wysokie_elfy__swiatlo_studni: "wysokie_elfy__swiatlo_studni",
+  wysokie_elfy__tajemna_czystosc: "wysokie_elfy__tajemna_czystosc",
+  orkowie__orkowie_mag_har: "orkowie__orkowie_mag_har",
+  orkowie__orkowie_hordy: "orkowie__orkowie_hordy",
+  orkowie__spaczeni_orkowie: "orkowie__spaczeni_orkowie",
+  taureni__taureni_wysokogorscy: "taureni__taureni_wysokogorscy",
+  taureni__klan_krwawego_kopyta: "taureni__klan_krwawego_kopyta",
+  taureni__taunka: "taureni__taunka",
+  ogry__ogrzy_magowie: "ogry__ogrzy_magowie",
+  ogry__mok_nathal: "ogry__mok_nathal",
+  ogry__ogry_wojownicy: "ogry__ogry_wojownicy",
+  plemiona_trolli__trolle_drakkari: "plemiona_trolli__trolle_drakkari",
+  plemiona_trolli__trolle_amani: "plemiona_trolli__trolle_amani",
+  plemiona_trolli__trolle_gurubashi: "plemiona_trolli__trolle_gurubashi",
+  plemiona_trolli__trolle_farraki: "plemiona_trolli__trolle_farraki",
+  nieumarli__porzuceni_umarle_elfy: "nieumarli__porzuceni_umarle_elfy",
+  nieumarli__porzuceni_nieumarle_umysly: "nieumarli__porzuceni_nieumarle_umysly",
+  nieumarli__san_layn: "nieumarli__san_layn",
+  arakkoa__wysocy_arakkoa: "arakkoa__wysocy_arakkoa",
+  arakkoa__przeklety_arakkoa: "arakkoa__przeklety_arakkoa",
+  aqir__mantydzi: "aqir__mantydzi",
+  aqir__nerubianie: "aqir__nerubianie",
+  nagi__syrena: "nagi__syrena",
+  jinyu__jinyu_z_pearlfin: "jinyu__jinyu_z_pearlfin",
+  smoczy_sluzebnicy__drakonidzi: "smoczy_sluzebnicy__drakonidzi",
+  smoczy_sluzebnicy__dracthyr: "smoczy_sluzebnicy__dracthyr",
+  smoczy_sluzebnicy__smocze_pomioty: "smoczy_sluzebnicy__smocze_pomioty",
+  vrykule__klany_burzowych_szczytow: "vrykule__klany_burzowych_szczytow",
+  vrykule__nadmorskie_klany: "vrykule__nadmorskie_klany",
+  vrykule__vrykule_ymirjar: "vrykule__vrykule_ymirjar",
+} as const;
+
+export type OriginId = (typeof ORIGIN_ID)[keyof typeof ORIGIN_ID];
+
+export const ABILITY_SCHOOL_ID = {
+  chodzacy_po_wietrze: "chodzacy_po_wietrze",
+  cien: "cien",
+  cierpienie: "cierpienie",
+  czarna_ksiega_smierci: "czarna_ksiega_smierci",
+  demonologia: "demonologia",
+  dyscyplina: "dyscyplina",
+  dzikosc: "dzikosc",
+  furia: "furia",
+  gorzelnik: "gorzelnik",
+  harmonia_zywiolow: "harmonia_zywiolow",
+  ksiega_dominacji: "ksiega_dominacji",
+  ksiega_harpunnika: "ksiega_harpunnika",
+  ksiega_kosmosu: "ksiega_kosmosu",
+  ksiega_krwi: "ksiega_krwi",
+  ksiega_magii_chaosu: "ksiega_magii_chaosu",
+  ksiega_manewrow_jezdzieckich: "ksiega_manewrow_jezdzieckich",
+  ksiega_mocy_tajemnych: "ksiega_mocy_tajemnych",
+  ksiega_moczarow: "ksiega_moczarow",
+  ksiega_mrozu: "ksiega_mrozu",
+  ksiega_ognia: "ksiega_ognia",
+  ksiega_paktow: "ksiega_paktow",
+  ksiega_pojedynkow: "ksiega_pojedynkow",
+  ksiega_tarczownika: "ksiega_tarczownika",
+  ksiega_technologii: "ksiega_technologii",
+  ksiega_zaklinania: "ksiega_zaklinania",
+  ksiega_zmierzchu: "ksiega_zmierzchu",
+  magia_uniwersalna: "magia_uniwersalna",
+  mistrzostwo_cieni: "mistrzostwo_cieni",
+  ochrona: "ochrona",
+  odnowienie: "odnowienie",
+  ogien: "ogien",
+  orez: "orez",
+  pomsta: "pomsta",
+  powietrze: "powietrze",
+  poziom_20: "poziom_20",
+  prawa_inskrypcji: "prawa_inskrypcji",
+  prawa_mikstur: "prawa_mikstur",
+  protekcja: "protekcja",
+  przetrwanie: "przetrwanie",
+  rownowaga: "rownowaga",
+  strzelectwo: "strzelectwo",
+  swiatlo: "swiatlo",
+  tkanie_mgiel: "tkanie_mgiel",
+  walka: "walka",
+  wielka_ksiega_grzybow: "wielka_ksiega_grzybow",
+  wladza_nad_zwierzetami: "wladza_nad_zwierzetami",
+  woda: "woda",
+  wzmocnienia_przedmiotow_kleryka_kuzni:
+    "wzmocnienia_przedmiotow_kleryka_kuzni",
+  zabojstwo: "zabojstwo",
+  zakazana_ksiega_nekromancji: "zakazana_ksiega_nekromancji",
+  ziemia: "ziemia",
+  zniszczenie: "zniszczenie",
+} as const;
+
+export type AbilitySchoolId =
+  (typeof ABILITY_SCHOOL_ID)[keyof typeof ABILITY_SCHOOL_ID];
+
+const RACE_ID_SET = new Set<string>(Object.values(RACE_ID));
+const CLASS_ID_SET = new Set<string>(Object.values(CLASS_ID));
+const ORIGIN_ID_SET = new Set<string>(Object.values(ORIGIN_ID));
+const ABILITY_SCHOOL_ID_SET = new Set<string>(Object.values(ABILITY_SCHOOL_ID));
+
+export const isRaceId = (value: string): value is RaceId =>
+  RACE_ID_SET.has(value);
+
+export const isClassId = (value: string): value is ClassId =>
+  CLASS_ID_SET.has(value);
+
+export const isOriginId = (value: string): value is OriginId =>
+  ORIGIN_ID_SET.has(value);
+
+export const isAbilitySchoolId = (value: string): value is AbilitySchoolId =>
+  ABILITY_SCHOOL_ID_SET.has(value);
+
 // Size categories
 export const SIZES = [
   "Mały", // Small

@@ -1,6 +1,11 @@
 import { CLASS_ABILITY_SCHOOL_IDS_BY_CLASS } from "./classSchoolMap";
 import { ABILITY_SCHOOLS_BY_ID } from "./schools";
 import type { AbilitySchoolDefinition, ClassAbilityDefinition } from "./types";
+import {
+  isAbilitySchoolId,
+  isClassId,
+  type AbilitySchoolId,
+} from "@/types/enums";
 
 export interface ClassAbilityBookEntry extends ClassAbilityDefinition {
   school: string;
@@ -9,8 +14,10 @@ export interface ClassAbilityBookEntry extends ClassAbilityDefinition {
 const normalizeLabel = (value: string): string =>
   value.trim().toLocaleLowerCase("pl-PL");
 
-const getClassSchoolIds = (classId: string): readonly string[] =>
-  CLASS_ABILITY_SCHOOL_IDS_BY_CLASS[classId] ?? [];
+const getClassSchoolIds = (classId: string): readonly AbilitySchoolId[] => {
+  if (!isClassId(classId)) return [];
+  return CLASS_ABILITY_SCHOOL_IDS_BY_CLASS[classId];
+};
 
 const flattenSchoolAbilities = (
   school: AbilitySchoolDefinition,
@@ -42,11 +49,14 @@ export const CLASS_ABILITY_BOOK = CLASS_ABILITY_SCHOOL_IDS_BY_CLASS;
 
 export const getClassAbilityBook = (
   classId: string,
-  extraSchoolIds: readonly string[] = [],
+  extraSchoolIds: readonly AbilitySchoolId[] = [],
 ): readonly ClassAbilityBookEntry[] => {
-  const schoolIds = new Set<string>([
+  const validExtraSchoolIds = extraSchoolIds.filter((schoolId) =>
+    isAbilitySchoolId(schoolId),
+  );
+  const schoolIds = new Set<AbilitySchoolId>([
     ...getClassSchoolIds(classId),
-    ...extraSchoolIds,
+    ...validExtraSchoolIds,
   ]);
 
   const entries: ClassAbilityBookEntry[] = [];

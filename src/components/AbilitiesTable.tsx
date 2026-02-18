@@ -121,7 +121,11 @@ const AbilityBookItem = memo(function AbilityBookItem({
           ) : null}
         </Group>
         <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-          {candidate.description || "Brak opisu."}
+          {candidate.description ? (
+            <ShortcutAwareText text={candidate.description} />
+          ) : (
+            "Brak opisu."
+          )}
         </Text>
       </Stack>
     </Paper>

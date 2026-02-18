@@ -16,7 +16,7 @@ This is a Vite + React + TypeScript app for a Warcraft RPG character card.
   - `classStartingData.ts` — per-class stat bonuses, skills, abilities, and free PU.
   - `raceStartingData.ts` — per-race and per-origin stat bonuses and skills.
 - `src/data/abilities/classes/classAbilityBook.ts` — class -> school mapping and flattened class ability listing API.
-- `src/data/abilities/classes/classSchoolMap.ts` — canonical mapping from class name to school ids.
+- `src/data/abilities/classes/classSchoolMap.ts` — canonical mapping from `ClassId` to `AbilitySchoolId[]`.
 - `src/data/abilities/classes/schools/` — one file per school; each file contains full school definition and all abilities in that school.
 - `src/data/abilities/races/raceAbilityBook.ts` — race ability book with origins.
 - `public/` and `src/assets/` hold static assets.
@@ -46,6 +46,13 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`).
 - Variables/functions/hooks: `camelCase` (`calculateLevelUps`, `useCharacterStore`).
 - Path alias: prefer `@/*` imports for `src/*` (configured in `tsconfig.app.json`).
 - Linting/formatting: Biome (`biome.json`); run `pnpm lint` before PRs and `pnpm lint:fix` for automatic fixes.
+- For domain identifiers, always use const-ID types from `src/types/enums.ts`:
+  - `RaceId` (`RACE_ID`)
+  - `OriginId` (`ORIGIN_ID`)
+  - `ClassId` (`CLASS_ID`)
+  - `AbilitySchoolId` (`ABILITY_SCHOOL_ID`)
+- Avoid new `Record<string, ...>` for race/origin/class/school keyed maps. Use typed records, e.g. `Record<ClassId, ...>`.
+- Avoid name-based lookups as primary API. Names are UI labels; IDs are canonical.
 
 ## Testing Guidelines
 Automated tests are not configured yet (`package.json` has no `test` script).
@@ -99,10 +106,15 @@ Current history favors concise, imperative commit subjects (e.g., `Enhance Skill
 - `ABILITY_SCHOOLS_BY_ID` in `src/data/abilities/classes/schools/index.ts` must use snake_case keys that match each school `id`.
 
 ### Class Ability Book API
-- `CLASS_ABILITY_BOOK` should remain a simple class -> school ids map (no fallback mapping helpers).
-- `getClassAbilityBook(className, extraSchoolIds?)` should return flattened ability entries from:
+- `CLASS_ABILITY_BOOK` should remain a simple `ClassId -> AbilitySchoolId[]` map (no fallback mapping helpers).
+- `getClassAbilityBook(classId, extraSchoolIds?)` should return flattened ability entries from:
   - class-default schools,
   - extra unlocked schools from character state.
+
+### ID Usage Rules
+- New code should accept and persist IDs, not labels, for race/origin/class/path/school fields.
+- If UI provides a free-text value, treat it as input only; convert/validate to typed ID via helpers from `src/types/enums.ts`.
+- Do not add backward-compat fallback layers keyed by old names unless explicitly requested.
 
 ### Granting Rules
 - Do not use name-based legacy grant flags (e.g. `fromClassAbilityBook`).

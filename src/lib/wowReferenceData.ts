@@ -1,8 +1,15 @@
-import { CLASS } from "@/data/classes";
+import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { normalizeLabel, toEntityId } from "@/lib/idUtils";
+import {
+  CLASS_ID,
+  isClassId,
+  isRaceId,
+  type ClassId,
+  type RaceId,
+} from "@/types/enums";
 
-export const WOW_CLASSES = Object.values(CLASS).map((entry) => entry.name);
+export const WOW_CLASSES = Object.values(CLASS_NAME);
 export const WOW_RACES = Object.values(RACE_NAME);
 
 export const WOW_SPECIALIZATIONS_BY_CLASS = {
@@ -116,31 +123,36 @@ export const WOW_SPECIALIZATIONS_BY_CLASS = {
 
 export type WowClass = keyof typeof WOW_SPECIALIZATIONS_BY_CLASS;
 
-export const WOW_CLASS_NAMES_BY_ID: Record<string, string> = Object.fromEntries(
-  Object.values(CLASS).map((entry) => [entry.id, entry.name]),
-);
+export const WOW_CLASS_NAMES_BY_ID: Record<ClassId, string> =
+  CLASS_NAME as Record<ClassId, string>;
 
-export const WOW_RACE_NAMES_BY_ID: Record<string, string> = Object.fromEntries(
+export const WOW_RACE_NAMES_BY_ID: Record<RaceId, string> = Object.fromEntries(
   Object.entries(RACE_NAME),
-);
+) as Record<RaceId, string>;
 
-const WOW_CLASS_ID_BY_NAME: Record<string, string> = Object.fromEntries(
-  Object.values(CLASS).map((entry) => [entry.name, entry.id]),
-);
+const WOW_CLASS_ID_BY_NAME: Record<string, ClassId> = Object.fromEntries(
+  Object.entries(CLASS_NAME).map(([id, name]) => [name, id]),
+) as Record<string, ClassId>;
 
-const WOW_RACE_ID_BY_NAME: Record<string, string> = Object.fromEntries(
+const WOW_RACE_ID_BY_NAME: Record<string, RaceId> = Object.fromEntries(
   Object.entries(RACE_NAME).map(([id, name]) => [name, id]),
-);
+) as Record<string, RaceId>;
 
-export const WOW_SPECIALIZATIONS_BY_CLASS_ID: Record<string, readonly string[]> =
-  Object.fromEntries(
-    Object.entries(WOW_SPECIALIZATIONS_BY_CLASS).map(([className, specs]) => [
-      WOW_CLASS_ID_BY_NAME[className],
-      specs,
-    ]),
-  );
+export const WOW_SPECIALIZATIONS_BY_CLASS_ID: Record<ClassId, readonly string[]> =
+  {
+    [CLASS_ID.wojownik]: WOW_SPECIALIZATIONS_BY_CLASS.Wojownik,
+    [CLASS_ID.paladyn]: WOW_SPECIALIZATIONS_BY_CLASS.Paladyn,
+    [CLASS_ID.lowca]: WOW_SPECIALIZATIONS_BY_CLASS.Łowca,
+    [CLASS_ID.lotr]: WOW_SPECIALIZATIONS_BY_CLASS.Łotr,
+    [CLASS_ID.kaplan]: WOW_SPECIALIZATIONS_BY_CLASS.Kapłan,
+    [CLASS_ID.mnich]: WOW_SPECIALIZATIONS_BY_CLASS.Mnich,
+    [CLASS_ID.druid]: WOW_SPECIALIZATIONS_BY_CLASS.Druid,
+    [CLASS_ID.szaman]: WOW_SPECIALIZATIONS_BY_CLASS.Szaman,
+    [CLASS_ID.czarnoksieznik]: WOW_SPECIALIZATIONS_BY_CLASS.Czarnoksiężnik,
+    [CLASS_ID.mag]: WOW_SPECIALIZATIONS_BY_CLASS.Mag,
+  };
 
-export const WOW_CLASSES_WITH_GNIEW = [CLASS.wojownik.id] as const;
+export const WOW_CLASSES_WITH_GNIEW: readonly ClassId[] = [CLASS_ID.wojownik];
 
 export const getWowClassId = (className: string): string | null => {
   const target = normalizeLabel(className);
@@ -151,7 +163,7 @@ export const getWowClassId = (className: string): string | null => {
 };
 
 export const getWowClassNameById = (classId: string): string | null =>
-  WOW_CLASS_NAMES_BY_ID[classId] ?? null;
+  isClassId(classId) ? WOW_CLASS_NAMES_BY_ID[classId] : null;
 
 export const getWowRaceId = (raceName: string): string | null => {
   const target = normalizeLabel(raceName);
@@ -162,7 +174,7 @@ export const getWowRaceId = (raceName: string): string | null => {
 };
 
 export const getWowRaceNameById = (raceId: string): string | null =>
-  WOW_RACE_NAMES_BY_ID[raceId] ?? null;
+  isRaceId(raceId) ? WOW_RACE_NAMES_BY_ID[raceId] : null;
 
 export const getWowSpecializationId = (pathName: string): string =>
   toEntityId(pathName);
@@ -189,10 +201,13 @@ export const isKnownWowSpecialization = (value: string): boolean => {
 };
 
 export const getWowSpecializationsForClass = (classId: string): string[] => {
-  const specializations = WOW_SPECIALIZATIONS_BY_CLASS_ID[classId];
-  if (!specializations) return WOW_SPECIALIZATIONS;
-  return [...specializations].sort((a, b) => a.localeCompare(b, "pl"));
+  if (!isClassId(classId)) return WOW_SPECIALIZATIONS;
+  return [...WOW_SPECIALIZATIONS_BY_CLASS_ID[classId]].sort((a, b) =>
+    a.localeCompare(b, "pl"),
+  );
 };
 
 export const getDefaultEnergyResourceNameForClass = (classId: string): string =>
-  WOW_CLASSES_WITH_GNIEW.includes(classId) ? "Gniew" : "Energia";
+  isClassId(classId) && WOW_CLASSES_WITH_GNIEW.includes(classId)
+    ? "Gniew"
+    : "Energia";

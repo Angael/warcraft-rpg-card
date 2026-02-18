@@ -1,4 +1,5 @@
 import { type } from "arktype";
+import type { AbilitySchoolId } from "@/types/enums";
 
 // Magic ability or special power
 export const abilitySchema = type({
@@ -27,7 +28,7 @@ export interface Abilities {
   abilities: Ability[];
   permanentBonuses: PermanentBonus[];
   bumBonusFromEquipment: number;
-  unlockedClassAbilitySchools: string[];
+  unlockedClassAbilitySchools: AbilitySchoolId[];
 }
 
 // Helper to create default abilities

@@ -15,7 +15,11 @@ import type {
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
-import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
+import {
+  CHARACTERISTICS,
+  isAbilitySchoolId,
+  type Characteristic,
+} from "@/types/enums";
 
 const normalize = (value: string): string =>
   value.trim().toLocaleLowerCase("pl-PL");
@@ -250,7 +254,9 @@ const applyResolvedGrants = (
   }
 
   if (grants.abilitySchoolUnlocks && grants.abilitySchoolUnlocks.length > 0) {
-    const decisionSchoolIds = Array.from(new Set(grants.abilitySchoolUnlocks));
+    const decisionSchoolIds = Array.from(
+      new Set(grants.abilitySchoolUnlocks.filter(isAbilitySchoolId)),
+    );
     appliedEffects.unlockedAbilitySchools.push(...decisionSchoolIds);
 
     const existing = new Set(next.abilities.unlockedClassAbilitySchools ?? []);

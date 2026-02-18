@@ -2,7 +2,7 @@ import {
   type ClassAbilityBookEntry,
   getClassAbilityBook,
 } from "@/data/abilities/classes/classAbilityBook";
-import { CLASS } from "@/data/classes";
+import { CLASS_ID, isClassId, type ClassId } from "@/types/enums";
 
 export interface SkillGrant {
   name: string;
@@ -35,8 +35,8 @@ export interface ClassStarterAbilities {
  * Starting characteristics, skills and free PU for each class.
  * Source: warcraft-rpg-9.2.0.txt, lines 3215-3463 (class descriptions)
  */
-export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
-  [CLASS.wojownik.id]: {
+export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
+  [CLASS_ID.wojownik]: {
     // Cechy: +2 WS, +2 STR, +2 STA lub +2 CHA
     stats: { WS: 2, STR: 2 },
     choiceStats: { options: ["STA", "CHA"], bonus: 2 },
@@ -52,7 +52,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
     ],
     advancedSkills: [{ name: "Mistrzostwo Broni Białej (MBB)", rank: 2 }],
   },
-  [CLASS.paladyn.id]: {
+  [CLASS_ID.paladyn]: {
     // Cechy: +2 WS, +2 SPT, +2 STA lub +2 CHA
     stats: { WS: 2, SPT: 2 },
     choiceStats: { options: ["STA", "CHA"], bonus: 2 },
@@ -72,7 +72,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
   },
-  [CLASS.lowca.id]: {
+  [CLASS_ID.lowca]: {
     // Cechy: +2 AGY, +2 PER, +2 CHA
     stats: { AGY: 2, PER: 2, CHA: 2 },
     basicSkills: [
@@ -95,7 +95,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       pick: 1,
     },
   },
-  [CLASS.lotr.id]: {
+  [CLASS_ID.lotr]: {
     // Cechy: +2 AGY, +2 PER, +2 SPT
     stats: { AGY: 2, PER: 2, SPT: 2 },
     basicSkills: [
@@ -120,7 +120,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       pick: 1,
     },
   },
-  [CLASS.kaplan.id]: {
+  [CLASS_ID.kaplan]: {
     // Cechy: +4 SPT, +2 CHA
     stats: { SPT: 4, CHA: 2 },
     basicSkills: [
@@ -135,7 +135,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
     ],
     advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
   },
-  [CLASS.mnich.id]: {
+  [CLASS_ID.mnich]: {
     // Cechy: +3 AGY, +3 SPT
     stats: { AGY: 3, SPT: 3 },
     basicSkills: [
@@ -155,7 +155,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
   },
-  [CLASS.druid.id]: {
+  [CLASS_ID.druid]: {
     // Cechy: +2 AGY, +2 SPT, +2 STA
     stats: { AGY: 2, SPT: 2, STA: 2 },
     basicSkills: [
@@ -174,7 +174,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
   },
-  [CLASS.szaman.id]: {
+  [CLASS_ID.szaman]: {
     // Cechy: +2 WS, +2 INT, +2 SPT
     stats: { WS: 2, INT: 2, SPT: 2 },
     basicSkills: [
@@ -193,7 +193,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
   },
-  [CLASS.czarnoksieznik.id]: {
+  [CLASS_ID.czarnoksieznik]: {
     // Cechy: +2 INT, +2 SPT, +2 STA lub +2 CHA
     stats: { INT: 2, SPT: 2 },
     choiceStats: { options: ["STA", "CHA"], bonus: 2 },
@@ -210,7 +210,7 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
     ],
     advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
   },
-  [CLASS.mag.id]: {
+  [CLASS_ID.mag]: {
     // Cechy: +3 INT, +3 SPT
     stats: { INT: 3, SPT: 3 },
     basicSkills: [
@@ -228,15 +228,16 @@ export const CLASS_STARTING_DATA: Record<string, ClassStartingData> = {
   },
 };
 
-const CLASS_STARTING_DATA_BY_ID: Record<string, ClassStartingData> =
+const CLASS_STARTING_DATA_BY_ID: Record<ClassId, ClassStartingData> =
   Object.fromEntries(
     Object.entries(CLASS_STARTING_DATA),
-  );
+  ) as Record<ClassId, ClassStartingData>;
 
 export const getClassStartingData = (
   classId: string,
 ): ClassStartingData | null => {
-  return CLASS_STARTING_DATA_BY_ID[classId] ?? null;
+  if (!isClassId(classId)) return null;
+  return CLASS_STARTING_DATA_BY_ID[classId];
 };
 
 export const getClassStarterAbilities = (

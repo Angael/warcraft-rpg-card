@@ -1,17 +1,14 @@
-export interface ClassDefinition {
-  id: string;
-  name: string;
-}
+import { CLASS_ID, type ClassId } from "@/types/enums";
 
-export const CLASS: Record<string, ClassDefinition> = {
-  wojownik: { id: "wojownik", name: "Wojownik" },
-  paladyn: { id: "paladyn", name: "Paladyn" },
-  lowca: { id: "lowca", name: "Łowca" },
-  lotr: { id: "lotr", name: "Łotr" },
-  kaplan: { id: "kaplan", name: "Kapłan" },
-  mnich: { id: "mnich", name: "Mnich" },
-  druid: { id: "druid", name: "Druid" },
-  szaman: { id: "szaman", name: "Szaman" },
-  czarnoksieznik: { id: "czarnoksieznik", name: "Czarnoksiężnik" },
-  mag: { id: "mag", name: "Mag" },
+export const CLASS_NAME: Record<ClassId, string> = {
+  [CLASS_ID.wojownik]: "Wojownik",
+  [CLASS_ID.paladyn]: "Paladyn",
+  [CLASS_ID.lowca]: "Łowca",
+  [CLASS_ID.lotr]: "Łotr",
+  [CLASS_ID.kaplan]: "Kapłan",
+  [CLASS_ID.mnich]: "Mnich",
+  [CLASS_ID.druid]: "Druid",
+  [CLASS_ID.szaman]: "Szaman",
+  [CLASS_ID.czarnoksieznik]: "Czarnoksiężnik",
+  [CLASS_ID.mag]: "Mag",
 };

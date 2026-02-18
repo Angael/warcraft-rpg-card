@@ -4,7 +4,7 @@ import {
   getRaceAbilityBook,
   getRaceOriginsById,
 } from "@/data/abilities/races/raceAbilityBook";
-import { CLASS } from "@/data/classes";
+import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import {
   type ClassStarterAbilities,
@@ -34,8 +34,13 @@ import {
 } from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
-import type { Characteristic } from "@/types/enums";
-import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
+import type { Characteristic, ClassId, RaceId } from "@/types/enums";
+import {
+  CHARACTERISTICS,
+  CHARACTERISTIC_NAMES,
+  isClassId,
+  isRaceId,
+} from "@/types/enums";
 import type { GrantManifest } from "@/types/grants";
 import {
   Badge,
@@ -256,11 +261,11 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   );
 
   // Step 1: Race
-  const [selectedRace, setSelectedRace] = useState("");
+  const [selectedRace, setSelectedRace] = useState<RaceId | "">("");
   // Step 2: Origin
   const [selectedOrigin, setSelectedOrigin] = useState("");
   // Step 3: Class
-  const [selectedClass, setSelectedClass] = useState("");
+  const [selectedClass, setSelectedClass] = useState<ClassId | "">("");
   const [characterName, setCharacterName] = useState("");
   const [chosenStat, setChosenStat] = useState("");
   const [chosenAbility, setChosenAbility] = useState("");
@@ -296,7 +301,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     [selectedRace],
   );
   const selectedRaceName = useMemo(
-    () => WOW_RACE_NAMES_BY_ID[selectedRace] ?? selectedRace,
+    () => (isRaceId(selectedRace) ? WOW_RACE_NAMES_BY_ID[selectedRace] : ""),
     [selectedRace],
   );
   const raceAbilityBook = useMemo(
@@ -329,7 +334,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   }, [raceAbilityBook, selectedOrigin]);
 
   const selectedClassName = useMemo(
-    () => WOW_CLASS_NAMES_BY_ID[selectedClass] ?? selectedClass,
+    () => (isClassId(selectedClass) ? WOW_CLASS_NAMES_BY_ID[selectedClass] : ""),
     [selectedClass],
   );
   const classStartingData = useMemo(
@@ -363,7 +368,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   // Initialize class choices when class changes
   const handleClassChange = useCallback((value: string) => {
-    setSelectedClass(value);
+    setSelectedClass(isClassId(value) ? value : "");
     const data = getClassStartingData(value);
     setChosenStat(data?.choiceStats?.options[0] ?? "");
     const abilities = getClassStarterAbilities(value);
@@ -374,7 +379,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   // Reset origin when race changes
   const handleRaceChange = useCallback((value: string) => {
-    setSelectedRace(value);
+    setSelectedRace(isRaceId(value) ? value : "");
     setSelectedOrigin("");
   }, []);
 
@@ -713,9 +718,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               key="creator-class-select"
               label="Klasa"
               placeholder="Wybierz klasę"
-              data={Object.values(CLASS).map((entry) => ({
-                value: entry.id,
-                label: entry.name,
+              data={Object.entries(CLASS_NAME).map(([id, name]) => ({
+                value: id,
+                label: name,
               }))}
               value={selectedClass}
               onChange={(value) => handleClassChange(value ?? "")}

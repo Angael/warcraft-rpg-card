@@ -6,8 +6,14 @@
  * This file only tracks stats and skill grants.
  */
 import type { SkillGrant } from "./classStartingData";
-import { getOriginId } from "@/data/abilities/races/raceAbilityBook";
-import { RACE_ID } from "@/types/enums";
+import {
+  ORIGIN_ID,
+  RACE_ID,
+  isOriginId,
+  isRaceId,
+  type OriginId,
+  type RaceId,
+} from "@/types/enums";
 
 export interface RaceStartingData {
   stats: Partial<Record<string, number>>;
@@ -16,25 +22,25 @@ export interface RaceStartingData {
 
 export interface RaceEntry {
   base: RaceStartingData;
-  origins: Record<string, RaceStartingData>;
+  origins: Partial<Record<OriginId, RaceStartingData>>;
 }
 
-const RACE_STARTING_DATA: Record<string, RaceEntry> = {
+const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
   [RACE_ID.ludzie]: {
     base: {
       stats: { STA: 2 },
       skills: [],
     },
     origins: {
-      "KRÓLESTWO STORMWIND": {
+      [ORIGIN_ID.ludzie__krolestwo_stormwind]: {
         stats: { CHA: 3 },
         skills: [{ name: "Zbieranie Informacji", rank: 1 }],
       },
-      "KRÓLESTWO KUL'TIRAS": {
+      [ORIGIN_ID.ludzie__krolestwo_kul_tiras]: {
         stats: { PER: 3 },
         skills: [{ name: "Żegluga & Nawigacja", rank: 1 }],
       },
-      "UPADŁE KRÓLESTWA": {
+      [ORIGIN_ID.ludzie__upadle_krolestwa]: {
         stats: { SPT: 3 },
         skills: [{ name: "Sztuka Przetrwania", rank: 1 }],
       },
@@ -46,15 +52,15 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "KLAN DZIKIEGO MŁOTA": {
+      [ORIGIN_ID.krasnoludy__klan_dzikiego_mlota]: {
         stats: { AGY: 3 },
         skills: [{ name: "Jeździectwo", rank: 1 }],
       },
-      "KLAN CZARNORYTNYCH": {
+      [ORIGIN_ID.krasnoludy__klan_czarnorytnych]: {
         stats: { PER: 3 },
         skills: [{ name: "Majsterkowanie", rank: 1 }],
       },
-      "KLAN MIEDZIOBRODYCH": {
+      [ORIGIN_ID.krasnoludy__klan_miedziobrodych]: {
         stats: { STR: 3 },
         skills: [{ name: "Majsterkowanie", rank: 1 }],
       },
@@ -66,11 +72,11 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "GNOMY GNOMEREGANU": {
+      [ORIGIN_ID.gnomy__gnomy_gnomereganu]: {
         stats: { INT: 3 },
         skills: [{ name: "Wiedza o Świecie", rank: 1 }],
       },
-      "GNOMY MECHAGONU": {
+      [ORIGIN_ID.gnomy__gnomy_mechagonu]: {
         stats: { STA: 3 },
         skills: [{ name: "Majsterkowanie", rank: 1 }],
       },
@@ -82,11 +88,11 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "LUDZIE Z GILNEAS": {
+      [ORIGIN_ID.krolestwo_gilneas__ludzie_z_gilneas]: {
         stats: { PER: 3 },
         skills: [{ name: "Wyczucie Aury", rank: 1 }],
       },
-      WORGENI: {
+      [ORIGIN_ID.krolestwo_gilneas__worgeni]: {
         stats: { STR: 3, AGY: 3, INT: -3 },
         skills: [{ name: "Zastraszanie & Przesłuchiwanie", rank: 1 }],
       },
@@ -98,15 +104,15 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "ARMIA ŚWIATŁOŚCI": {
+      [ORIGIN_ID.draenei__armia_swiatlosci]: {
         stats: { STA: 3, SPT: 2, INT: -2 },
         skills: [{ name: "Przekonywanie & Dyplomacja", rank: 1 }],
       },
-      ZŁAMANI: {
+      [ORIGIN_ID.draenei__zlamani]: {
         stats: { AGY: 3, PER: 3, CHA: -3 },
         skills: [{ name: "Ukrycie", rank: 1 }],
       },
-      "DRAENEI Z EXODARU": {
+      [ORIGIN_ID.draenei__draenei_z_exodaru]: {
         stats: { STA: 3 },
         skills: [{ name: "Mistycyzm", rank: 1 }],
       },
@@ -118,11 +124,11 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      KALDOREI: {
+      [ORIGIN_ID.nocne_elfy__kaldorei]: {
         stats: { SPT: 3, STA: 2, INT: -2 },
         skills: [{ name: "Sztuka Przetrwania", rank: 1 }],
       },
-      "WYSOKO URODZENI": {
+      [ORIGIN_ID.nocne_elfy__wysoko_urodzeni]: {
         stats: { INT: 3, CHA: 3, SPT: -3 },
         skills: [{ name: "Mistycyzm", rank: 1 }],
       },
@@ -134,15 +140,15 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "PAKT UPADKU": {
+      [ORIGIN_ID.wysokie_elfy__pakt_upadku]: {
         stats: { PER: 3, INT: 3, SPT: -3 },
         skills: [],
       },
-      "ŚWIATŁO STUDNI": {
+      [ORIGIN_ID.wysokie_elfy__swiatlo_studni]: {
         stats: { SPT: 3, CHA: 3, INT: -3 },
         skills: [],
       },
-      "TAJEMNA CZYSTOŚĆ": {
+      [ORIGIN_ID.wysokie_elfy__tajemna_czystosc]: {
         stats: { INT: 3 },
         skills: [],
       },
@@ -154,15 +160,15 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "ORKOWIE MAG'HAR": {
+      [ORIGIN_ID.orkowie__orkowie_mag_har]: {
         stats: { SPT: 3 },
         skills: [{ name: "Sztuka Przetrwania", rank: 1 }],
       },
-      "ORKOWIE HORDY": {
+      [ORIGIN_ID.orkowie__orkowie_hordy]: {
         stats: { STA: 3 },
         skills: [{ name: "Atletyka", rank: 1 }],
       },
-      "SPACZENI ORKOWIE": {
+      [ORIGIN_ID.orkowie__spaczeni_orkowie]: {
         stats: { STR: 2, INT: 2, AGY: 2, SPT: -2 },
         skills: [{ name: "Zastraszanie & Przesłuchiwanie", rank: 1 }],
       },
@@ -174,15 +180,15 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "TAURENI WYSOKOGÓRSCY": {
+      [ORIGIN_ID.taureni__taureni_wysokogorscy]: {
         stats: { AGY: 2 },
         skills: [],
       },
-      "KLAN KRWAWEGO KOPYTA": {
+      [ORIGIN_ID.taureni__klan_krwawego_kopyta]: {
         stats: { SPT: 2 },
         skills: [],
       },
-      TAUNKA: {
+      [ORIGIN_ID.taureni__taunka]: {
         stats: { STA: 2 },
         skills: [],
       },
@@ -194,15 +200,15 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "OGRZY MAGOWIE": {
+      [ORIGIN_ID.ogry__ogrzy_magowie]: {
         stats: { INT: 3, STA: 3, AGY: -3 },
         skills: [{ name: "Koncentracja", rank: 1 }],
       },
-      "MOK'NATHAL": {
+      [ORIGIN_ID.ogry__mok_nathal]: {
         stats: { AGY: 3 },
         skills: [{ name: "Ukrycie", rank: 1 }],
       },
-      "OGRY WOJOWNICY": {
+      [ORIGIN_ID.ogry__ogry_wojownicy]: {
         stats: { STR: 3, STA: 3, INT: -3 },
         skills: [{ name: "Wytrzymałość", rank: 1 }],
       },
@@ -214,19 +220,19 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "TROLLE DRAKKARI": {
+      [ORIGIN_ID.plemiona_trolli__trolle_drakkari]: {
         stats: { STA: 3, CHA: 3, SPT: -3 },
         skills: [{ name: "Sztuka Przetrwania", rank: 1 }],
       },
-      "TROLLE AMANI": {
+      [ORIGIN_ID.plemiona_trolli__trolle_amani]: {
         stats: { PER: 3 },
         skills: [{ name: "Akrobatyka", rank: 1 }],
       },
-      "TROLLE GURUBASHI": {
+      [ORIGIN_ID.plemiona_trolli__trolle_gurubashi]: {
         stats: { STR: 3, STA: 3, INT: -3 },
         skills: [{ name: "Atletyka", rank: 1 }],
       },
-      "TROLLE FARRAKI": {
+      [ORIGIN_ID.plemiona_trolli__trolle_farraki]: {
         stats: { SPT: 3, STA: 2, PER: -2 },
         skills: [{ name: "Przeszukiwanie", rank: 1 }],
       },
@@ -252,15 +258,15 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "PORZUCENI: UMARŁE ELFY": {
+      [ORIGIN_ID.nieumarli__porzuceni_umarle_elfy]: {
         stats: { PER: 3 },
         skills: [{ name: "Wyczucie Aury", rank: 1 }],
       },
-      "PORZUCENI: NIEUMARŁE UMYSŁY": {
+      [ORIGIN_ID.nieumarli__porzuceni_nieumarle_umysly]: {
         stats: { STA: 3 },
         skills: [{ name: "Zbieranie Informacji", rank: 1 }],
       },
-      "SAN'LAYN": {
+      [ORIGIN_ID.nieumarli__san_layn]: {
         stats: { AGY: 3 },
         skills: [],
       },
@@ -310,11 +316,11 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "WYSOCY ARAKKOA": {
+      [ORIGIN_ID.arakkoa__wysocy_arakkoa]: {
         stats: { CHA: 3 },
         skills: [{ name: "Spostrzegawczość", rank: 1 }],
       },
-      "PRZEKLĘTY ARAKKOA": {
+      [ORIGIN_ID.arakkoa__przeklety_arakkoa]: {
         stats: { SPT: 3 },
         skills: [{ name: "Wyczucie Aury", rank: 1 }],
       },
@@ -326,11 +332,11 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      MANTYDZI: {
+      [ORIGIN_ID.aqir__mantydzi]: {
         stats: { AGY: 3 },
         skills: [{ name: "Wyczucie Aury", rank: 1 }],
       },
-      NERUBIANIE: {
+      [ORIGIN_ID.aqir__nerubianie]: {
         stats: { INT: 5, STA: -2 },
         skills: [{ name: "Spostrzegawczość", rank: 1 }],
       },
@@ -376,7 +382,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      SYRENA: {
+      [ORIGIN_ID.nagi__syrena]: {
         stats: { STR: 4, INT: -2 },
         skills: [{ name: "Parada", rank: 1 }],
       },
@@ -388,7 +394,7 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "JINYU Z PEARLFIN": {
+      [ORIGIN_ID.jinyu__jinyu_z_pearlfin]: {
         stats: { AGY: 2, STR: 2, SPT: -2 },
         skills: [{ name: "Sztuka Przetrwania", rank: 2 }],
       },
@@ -414,15 +420,15 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [{ name: "Atletyka", rank: 1 }],
     },
     origins: {
-      DRAKONIDZI: {
+      [ORIGIN_ID.smoczy_sluzebnicy__drakonidzi]: {
         stats: { STR: 3, STA: 2, AGY: -2 },
         skills: [],
       },
-      DRACTHYR: {
+      [ORIGIN_ID.smoczy_sluzebnicy__dracthyr]: {
         stats: { AGY: 3 },
         skills: [],
       },
-      "SMOCZE POMIOTY": {
+      [ORIGIN_ID.smoczy_sluzebnicy__smocze_pomioty]: {
         stats: { SPT: 3 },
         skills: [],
       },
@@ -434,15 +440,15 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
       skills: [],
     },
     origins: {
-      "KLANY BURZOWYCH SZCZYTÓW": {
+      [ORIGIN_ID.vrykule__klany_burzowych_szczytow]: {
         stats: { SPT: 5, AGY: -2 },
         skills: [{ name: "Mistycyzm", rank: 1 }],
       },
-      "NADMORSKIE KLANY": {
+      [ORIGIN_ID.vrykule__nadmorskie_klany]: {
         stats: { PER: 3 },
         skills: [{ name: "Żegluga & Nawigacja", rank: 1 }],
       },
-      "VRYKULE YMIRJAR": {
+      [ORIGIN_ID.vrykule__vrykule_ymirjar]: {
         stats: { STA: 5, CHA: -2 },
         skills: [],
       },
@@ -495,34 +501,18 @@ const RACE_STARTING_DATA: Record<string, RaceEntry> = {
   },
 };
 
-const RACE_STARTING_DATA_BY_ID: Record<string, RaceEntry> = Object.fromEntries(
+const RACE_STARTING_DATA_BY_ID: Record<RaceId, RaceEntry> = Object.fromEntries(
   Object.entries(RACE_STARTING_DATA),
-);
-
-const findOriginData = (
-  entry: RaceEntry,
-  raceId: string,
-  originId: string,
-): RaceStartingData | null => {
-  for (const [key, data] of Object.entries(entry.origins)) {
-    const candidateId = getOriginId(raceId, key);
-    if (candidateId === originId) {
-      return data;
-    }
-  }
-
-  return null;
-};
+) as Record<RaceId, RaceEntry>;
 
 export const getRaceStartingData = (raceId: string): RaceEntry | null =>
-  RACE_STARTING_DATA_BY_ID[raceId] ?? null;
+  isRaceId(raceId) ? RACE_STARTING_DATA_BY_ID[raceId] : null;
 
 export const getOriginStartingData = (
   raceId: string,
   originId: string,
 ): RaceStartingData | null => {
   const entry = getRaceStartingData(raceId);
-  if (!entry) return null;
-
-  return findOriginData(entry, raceId, originId);
+  if (!entry || !isOriginId(originId)) return null;
+  return entry.origins[originId] ?? null;
 };
