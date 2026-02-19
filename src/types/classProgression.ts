@@ -30,7 +30,7 @@ export interface PathDecisionParameter {
 export interface PathDecisionOption {
   optionId: string;
   title: string;
-  description: string;
+  description?: string;
   grants?: PathDecisionOptionGrant;
   parameters?: PathDecisionParameter[];
   manualOnly?: boolean;

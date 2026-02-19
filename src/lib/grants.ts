@@ -66,7 +66,7 @@ export function applyGrants(
           name: ag.abilityId ? undefined : ag.name,
           description: ag.abilityId ? undefined : ag.description,
           isPassive: ag.abilityId ? undefined : ag.isPassive,
-          puCost: 0,
+          puCost: ag.abilityId ? undefined : 0,
           hasHelperNote: undefined,
           helperNote: undefined,
           source: undefined,

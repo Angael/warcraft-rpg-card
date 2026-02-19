@@ -4,6 +4,8 @@ import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook"
 import { RACE_NAME } from "@/data/races";
 import type { Ability } from "@/types/schemas";
 
+export type SourceCategory = "race" | "origin" | "path" | "school" | "custom";
+
 export interface AbilityCatalogEntry {
   id: string;
   name: string;
@@ -11,6 +13,7 @@ export interface AbilityCatalogEntry {
   isPassive: boolean;
   puCost: number;
   sourceLabel: string;
+  sourceCategory: SourceCategory;
 }
 
 export interface ResolvedAbility {
@@ -22,6 +25,7 @@ export interface ResolvedAbility {
   hasHelperNote: boolean;
   helperNote: string;
   source: string;
+  sourceCategory: SourceCategory;
 }
 
 export const ABILITY_REGISTRY_BY_ID: Record<string, AbilityCatalogEntry> = {};
@@ -45,6 +49,7 @@ for (const school of Object.values(ABILITY_SCHOOLS_BY_ID)) {
       isPassive: ability.isPassive,
       puCost: ability.puCost,
       sourceLabel: school.name,
+      sourceCategory: "school",
     });
   }
 }
@@ -60,6 +65,7 @@ for (const [raceId, raceBook] of Object.entries(RACE_ABILITY_BOOK_BY_ID)) {
       isPassive: ability.isPassive,
       puCost: 0,
       sourceLabel: raceName,
+      sourceCategory: "race",
     });
   }
 
@@ -72,6 +78,7 @@ for (const [raceId, raceBook] of Object.entries(RACE_ABILITY_BOOK_BY_ID)) {
         isPassive: ability.isPassive,
         puCost: 0,
         sourceLabel: origin.originName,
+        sourceCategory: "origin",
       });
     }
   }
@@ -86,6 +93,7 @@ for (const collection of ALL_PATH_ABILITIES) {
       isPassive: ability.isPassive,
       puCost: ability.puCost,
       sourceLabel: "Ścieżka",
+      sourceCategory: "path",
     });
   }
 }
@@ -114,5 +122,6 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
     hasHelperNote: ability.hasHelperNote ?? false,
     helperNote: ability.helperNote ?? "",
     source: ability.source ?? catalogEntry?.sourceLabel ?? "",
+    sourceCategory: catalogEntry?.sourceCategory ?? "custom",
   };
 };

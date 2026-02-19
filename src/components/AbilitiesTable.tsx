@@ -8,6 +8,7 @@ import {
 import { CLASS_NAME } from "@/data/classes";
 import {
   type ResolvedAbility,
+  type SourceCategory,
   getAbilityCatalogEntryById,
   resolveAbility,
 } from "@/lib/abilityCatalog";
@@ -41,6 +42,22 @@ import { memo, useCallback, useMemo, useState } from "react";
 
 type AbilityFilter = "all" | "active" | "passive";
 type CreateFlowStep = "book" | "form";
+
+const SOURCE_CATEGORY_ORDER: SourceCategory[] = [
+  "race",
+  "origin",
+  "path",
+  "school",
+  "custom",
+];
+
+const SOURCE_CATEGORY_LABELS: Record<SourceCategory, string> = {
+  race: "Rasa",
+  origin: "Pochodzenie",
+  path: "Ścieżka",
+  school: "Szkoła",
+  custom: "Własne",
+};
 
 interface AbilityBookCandidate {
   id?: string;
@@ -673,109 +690,138 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         </Group>
       </Paper>
 
-      <Grid gutter="md">
-        {filtered.map(({ ability: resolvedAbility, index }) => {
-          const storedAbility = abilities[index];
-          const isModifiedOrCustom = storedAbility
-            ? isModifiedOrCustomAbility(storedAbility)
-            : false;
-          const nonStandardParts = storedAbility
-            ? getNonStandardAbilityParts(storedAbility)
-            : [];
-          const customTooltipLabel =
-            nonStandardParts.length > 0
-              ? `Zdolność niestandardowa (${nonStandardParts.join(", ")})`
-              : "Zdolność niestandardowa";
+      {SOURCE_CATEGORY_ORDER.map((category) => {
+        const groupItems = filtered.filter(
+          ({ ability }) => ability.sourceCategory === category,
+        );
+        if (groupItems.length === 0) return null;
 
-          return (
-            <Grid.Col
-              key={`${resolvedAbility.abilityId ?? "custom"}-${index}`}
-              span={{ base: 12, md: 6 }}
-            >
-              <Paper withBorder p="md">
-                <Group justify="space-between" align="flex-start" mb="xs">
-                  <Stack gap={4}>
-                    <Group gap={6}>
-                      <Text fw={700}>
-                        {resolvedAbility.name || "Nowa zdolność"}
-                      </Text>
-                      {isModifiedOrCustom ? (
-                        <Tooltip label={customTooltipLabel} withArrow>
-                          <Pencil size={14} />
-                        </Tooltip>
-                      ) : null}
-                    </Group>
-                    <Group gap={6}>
-                      <Badge
-                        variant="light"
-                        color={resolvedAbility.isPassive ? "blue" : "teal"}
+        return (
+          <Stack key={category} gap="xs">
+            <Text fw={600} c="dimmed" mt="sm">
+              {SOURCE_CATEGORY_LABELS[category]}
+            </Text>
+            <Grid gutter="md">
+              {groupItems.map(({ ability: resolvedAbility, index }) => {
+                const storedAbility = abilities[index];
+                const isModifiedOrCustom = storedAbility
+                  ? isModifiedOrCustomAbility(storedAbility)
+                  : false;
+                const nonStandardParts = storedAbility
+                  ? getNonStandardAbilityParts(storedAbility)
+                  : [];
+                const customTooltipLabel =
+                  nonStandardParts.length > 0
+                    ? `Zdolność niestandardowa (${nonStandardParts.join(", ")})`
+                    : "Zdolność niestandardowa";
+
+                return (
+                  <Grid.Col
+                    key={`${resolvedAbility.abilityId ?? "custom"}-${index}`}
+                    span={{ base: 12, md: 6 }}
+                  >
+                    <Paper withBorder p="md">
+                      <Group justify="space-between" align="flex-start" mb="xs">
+                        <Stack gap={4}>
+                          <Group gap={6}>
+                            <Text fw={700}>
+                              {resolvedAbility.name || "Nowa zdolność"}
+                            </Text>
+                            {isModifiedOrCustom ? (
+                              <Tooltip label={customTooltipLabel} withArrow>
+                                <Pencil size={14} />
+                              </Tooltip>
+                            ) : null}
+                          </Group>
+                          <Group gap={6}>
+                            <Badge
+                              variant="light"
+                              color={
+                                resolvedAbility.isPassive ? "blue" : "teal"
+                              }
+                            >
+                              {resolvedAbility.isPassive
+                                ? "Pasywna"
+                                : "Aktywna"}
+                            </Badge>
+                            {resolvedAbility.source.trim() ? (
+                              <Badge variant="light" color="orange">
+                                {resolvedAbility.source}
+                              </Badge>
+                            ) : null}
+                            {resolvedAbility.puCost && (
+                              <Badge variant="outline" color="blue">
+                                {resolvedAbility.puCost} PU
+                              </Badge>
+                            )}
+                          </Group>
+                        </Stack>
+                        <Group gap={4}>
+                          <ActionIcon
+                            variant="subtle"
+                            aria-label="Edytuj zdolność"
+                            onClick={() => openEditModal(index)}
+                          >
+                            <Edit3 size={16} />
+                          </ActionIcon>
+                          <ActionIcon
+                            variant="subtle"
+                            color="red"
+                            aria-label="Usuń zdolność"
+                            onClick={() => {
+                              const name =
+                                resolvedAbility.name || "tę zdolność";
+                              if (
+                                window.confirm(
+                                  `Czy na pewno chcesz usunąć "${name}"?`,
+                                )
+                              )
+                                removeAbility(index);
+                            }}
+                          >
+                            <Trash2 size={16} />
+                          </ActionIcon>
+                        </Group>
+                      </Group>
+                      <Spoiler
+                        maxHeight={120}
+                        showLabel="Pokaż więcej"
+                        hideLabel="Pokaż mniej"
                       >
-                        {resolvedAbility.isPassive ? "Pasywna" : "Aktywna"}
-                      </Badge>
-                      {resolvedAbility.source.trim() ? (
-                        <Badge variant="light" color="orange">
-                          {resolvedAbility.source}
-                        </Badge>
+                        <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
+                          {resolvedAbility.description ? (
+                            <ShortcutAwareText
+                              text={resolvedAbility.description}
+                            />
+                          ) : (
+                            "Brak opisu."
+                          )}
+                        </Text>
+                      </Spoiler>
+                      {resolvedAbility.hasHelperNote ? (
+                        <Textarea
+                          mt="sm"
+                          label="Notatka pomocnicza"
+                          minRows={2}
+                          autosize
+                          value={resolvedAbility.helperNote}
+                          onChange={(event) =>
+                            updateAbility(index, {
+                              ...abilities[index],
+                              helperNote: event.currentTarget.value,
+                              hasHelperNote: true,
+                            })
+                          }
+                        />
                       ) : null}
-                      {resolvedAbility.puCost && (
-                        <Badge variant="outline" color="blue">
-                          {resolvedAbility.puCost} PU
-                        </Badge>
-                      )}
-                    </Group>
-                  </Stack>
-                  <Group gap={4}>
-                    <ActionIcon
-                      variant="subtle"
-                      aria-label="Edytuj zdolność"
-                      onClick={() => openEditModal(index)}
-                    >
-                      <Edit3 size={16} />
-                    </ActionIcon>
-                    <ActionIcon
-                      variant="subtle"
-                      color="red"
-                      aria-label="Usuń zdolność"
-                      onClick={() => removeAbility(index)}
-                    >
-                      <Trash2 size={16} />
-                    </ActionIcon>
-                  </Group>
-                </Group>
-                <Spoiler
-                  maxHeight={120}
-                  showLabel="Pokaż więcej"
-                  hideLabel="Pokaż mniej"
-                >
-                  <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-                    {resolvedAbility.description ? (
-                      <ShortcutAwareText text={resolvedAbility.description} />
-                    ) : (
-                      "Brak opisu."
-                    )}
-                  </Text>
-                </Spoiler>
-                {resolvedAbility.hasHelperNote ? (
-                  <Textarea
-                    mt="sm"
-                    label="Notatka pomocnicza"
-                    minRows={2}
-                    autosize
-                    value={resolvedAbility.helperNote}
-                    onChange={(event) =>
-                      updateAbility(index, {
-                        ...abilities[index],
-                        helperNote: event.currentTarget.value,
-                        hasHelperNote: true,
-                      })
-                    }
-                  />
-                ) : null}
-              </Paper>
-            </Grid.Col>
-          );
-        })}
-      </Grid>
+                    </Paper>
+                  </Grid.Col>
+                );
+              })}
+            </Grid>
+          </Stack>
+        );
+      })}
 
       {abilities.length === 0 ? (
         <Paper withBorder p="lg">

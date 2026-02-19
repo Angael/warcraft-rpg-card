@@ -153,3 +153,5 @@ description here is redundant, because granted ability has it's own description.
 ```
 
 Try to reuse as much as posible when displaying abilities.
+
+- I can see some issue in Efekty in a decision card: "+5 do wybranej cechy (selectedCharacteristic)"

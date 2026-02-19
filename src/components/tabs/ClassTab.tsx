@@ -3,7 +3,7 @@ import { UiTile } from "@/components/UiTile";
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import {
   getRaceAbilityBook,
-  getRaceOriginsById,
+  getRaceOriginsById
 } from "@/data/abilities/races/raceAbilityBook";
 import { getClassPathNameById } from "@/data/classPaths";
 import { CLASS_NAME } from "@/data/classes";
@@ -11,30 +11,31 @@ import { RACE_NAME } from "@/data/races";
 import {
   type SkillGrant,
   getClassStarterAbilities,
-  getClassStartingData,
+  getClassStartingData
 } from "@/data/starting/classStartingData";
 import {
   getOriginStartingData,
-  getRaceStartingData,
+  getRaceStartingData
 } from "@/data/starting/raceStartingData";
+import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import {
   applyPathDecisionSelection,
   buildPathDecisionId,
   getClassPathDefinition,
   getMissingPathDecisionsUpToLevel,
   replacePathDecisionRecord,
-  rollbackPathDecisionRecord,
+  rollbackPathDecisionRecord
 } from "@/lib/classPathDecisions";
 import { useCharacterStore } from "@/store/characterStore";
 import type {
   PathDecisionOption,
   PathDecisionRecord,
-  PendingPathDecision,
+  PendingPathDecision
 } from "@/types/classProgression";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
-  type Characteristic,
+  type Characteristic
 } from "@/types/enums";
 import {
   Badge,
@@ -43,11 +44,12 @@ import {
   Checkbox,
   Grid,
   Group,
+  HoverCard,
   Modal,
   Radio,
   Select,
   Stack,
-  Text,
+  Text
 } from "@mantine/core";
 import { useMemo, useState } from "react";
 
@@ -86,16 +88,12 @@ const formatOptionEffects = (option: PathDecisionOption): string[] => {
 
   for (const selectable of grants.selectedCharacteristicBonuses ?? []) {
     effects.push(
-      `+${selectable.amount} do wybranej cechy (${selectable.parameterId})`,
+      `+${selectable.amount} do wybranej cechy (${selectable.parameterId})`
     );
   }
 
   for (const skill of grants.skills ?? []) {
     effects.push(`${skill.name} (${skill.rank})`);
-  }
-
-  for (const abilityGrant of grants.abilities ?? []) {
-    effects.push(`Zdolność: ${abilityGrant.name}`);
   }
 
   for (const schoolId of grants.abilitySchoolUnlocks ?? []) {
@@ -106,7 +104,7 @@ const formatOptionEffects = (option: PathDecisionOption): string[] => {
   if (grants.resourceMaxBonuses) {
     for (const [resource, value] of Object.entries(grants.resourceMaxBonuses)) {
       effects.push(
-        `Maks. ${resource}: ${(value ?? 0) >= 0 ? "+" : ""}${value}`,
+        `Maks. ${resource}: ${(value ?? 0) >= 0 ? "+" : ""}${value}`
       );
     }
   }
@@ -118,7 +116,7 @@ const BonusSection = ({
   label,
   stats,
   skills,
-  abilities,
+  abilities
 }: {
   label: string;
   stats: Partial<Record<string, number>>;
@@ -182,6 +180,50 @@ const BonusSection = ({
   );
 };
 
+const AbilityHoverCard = ({
+  ability
+}: {
+  ability: { id: string; name: string; isPassive: boolean };
+}) => {
+  const catalogEntry = getAbilityCatalogEntryById(ability.id);
+  const description = catalogEntry?.description ?? "";
+
+  return (
+    <HoverCard width={360} shadow="md">
+      <HoverCard.Target>
+        <Text
+          size="xs"
+          c="dimmed"
+          td="underline"
+          style={{ cursor: "help", textDecorationStyle: "dotted" }}
+          mr="auto"
+        >
+          • Zdolność: {ability.name}
+        </Text>
+      </HoverCard.Target>
+      <HoverCard.Dropdown>
+        <Stack gap={4}>
+          <Group gap={6}>
+            <Text size="sm" fw={700}>
+              {ability.name}
+            </Text>
+            <Badge
+              size="xs"
+              variant="light"
+              color={ability.isPassive ? "blue" : "teal"}
+            >
+              {ability.isPassive ? "Pasywna" : "Aktywna"}
+            </Badge>
+          </Group>
+          <Text size="xs" style={{ whiteSpace: "pre-wrap" }}>
+            {description || "Brak opisu."}
+          </Text>
+        </Stack>
+      </HoverCard.Dropdown>
+    </HoverCard>
+  );
+};
+
 export function ClassTab() {
   const character = useCharacterStore((state) => state.character);
   const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
@@ -194,7 +236,7 @@ export function ClassTab() {
     RACE_NAME[character.raceId as keyof typeof RACE_NAME] ?? "";
   const characterOrigin =
     getRaceOriginsById(character.raceId).find(
-      (origin) => origin.id === character.originId,
+      (origin) => origin.id === character.originId
     )?.name ?? "";
   const classPathTitle = [characterClass.trim(), characterPath.trim()]
     .filter(Boolean)
@@ -202,7 +244,7 @@ export function ClassTab() {
 
   const pathDefinition = useMemo(
     () => getClassPathDefinition(character.classId, character.pathId),
-    [character.classId, character.pathId],
+    [character.classId, character.pathId]
   );
 
   const availableDecisionDefs = useMemo(() => {
@@ -222,18 +264,18 @@ export function ClassTab() {
 
   const raceData = useMemo(
     () => getRaceStartingData(character.raceId),
-    [character.raceId],
+    [character.raceId]
   );
   const originData = useMemo(
     () =>
       character.raceId && character.originId
         ? getOriginStartingData(character.raceId, character.originId)
         : null,
-    [character.raceId, character.originId],
+    [character.raceId, character.originId]
   );
   const raceAbilityBook = useMemo(
     () => getRaceAbilityBook(character.raceId),
-    [character.raceId],
+    [character.raceId]
   );
   const originAbilities = useMemo(() => {
     if (!raceAbilityBook || !character.originId) {
@@ -242,20 +284,20 @@ export function ClassTab() {
     const match = raceAbilityBook.origins.find(
       (origin) =>
         origin.originId === character.originId ||
-        normalize(origin.originName) === normalize(characterOrigin),
+        normalize(origin.originName) === normalize(characterOrigin)
     );
     return (match?.abilities ?? []).map((entry) => ({
       name: entry.name,
-      isPassive: entry.isPassive,
+      isPassive: entry.isPassive
     }));
   }, [raceAbilityBook, character.originId, characterOrigin]);
   const classStartingData = useMemo(
     () => getClassStartingData(character.classId),
-    [character.classId],
+    [character.classId]
   );
   const classStarterAbilities = useMemo(
     () => getClassStarterAbilities(character.classId),
-    [character.classId],
+    [character.classId]
   );
 
   const classSummaryStats = useMemo(() => {
@@ -277,7 +319,7 @@ export function ClassTab() {
     const skills = [
       ...classStartingData.basicSkills,
       ...classStartingData.combatSkills,
-      ...classStartingData.advancedSkills,
+      ...classStartingData.advancedSkills
     ];
     if (
       classStartingData.advancedSkillChoice &&
@@ -285,7 +327,7 @@ export function ClassTab() {
     ) {
       const selectedGroup = classStartingData.advancedSkillChoice.options.find(
         (group) =>
-          buildSkillGroupKey(group) === classChoices.advancedSkillPackage,
+          buildSkillGroupKey(group) === classChoices.advancedSkillPackage
       );
       if (selectedGroup) {
         skills.push(...selectedGroup);
@@ -297,16 +339,16 @@ export function ClassTab() {
   const classSummaryAbilities = useMemo(() => {
     if (!classStarterAbilities) return [] as AbilityPreview[];
     const selectedAbility = classStarterAbilities.choiceGroup.find(
-      (ability) => ability.name === classChoices.chosenAbility,
+      (ability) => ability.name === classChoices.chosenAbility
     );
     return [
       ...classStarterAbilities.alwaysGranted.map((ability) => ({
         name: ability.name,
-        isPassive: ability.isPassive,
+        isPassive: ability.isPassive
       })),
       ...(selectedAbility
         ? [{ name: selectedAbility.name, isPassive: selectedAbility.isPassive }]
-        : []),
+        : [])
     ];
   }, [classStarterAbilities, classChoices.chosenAbility]);
 
@@ -318,7 +360,7 @@ export function ClassTab() {
 
   const openDecisionModal = (
     decision: PendingPathDecision,
-    existingRecord: PathDecisionRecord | null,
+    existingRecord: PathDecisionRecord | null
   ) => {
     setModalState({ decision, existingRecord });
 
@@ -345,14 +387,14 @@ export function ClassTab() {
   const updateSelectedParameter = (
     optionId: string,
     parameterId: string,
-    value: string | null,
+    value: string | null
   ) => {
     setSelectedParametersByOption((prev) => ({
       ...prev,
       [optionId]: {
         ...(prev[optionId] ?? {}),
-        [parameterId]: value ?? "",
-      },
+        [parameterId]: value ?? ""
+      }
     }));
   };
 
@@ -361,7 +403,7 @@ export function ClassTab() {
   const selectedOptions = useMemo(() => {
     if (!activeDecision) return [] as PathDecisionOption[];
     return activeDecision.options.filter((option) =>
-      selectedOptionIds.includes(option.optionId),
+      selectedOptionIds.includes(option.optionId)
     );
   }, [activeDecision, selectedOptionIds]);
 
@@ -372,7 +414,7 @@ export function ClassTab() {
       const value = selected[parameter.parameterId];
       if (parameter.kind === "characteristic") {
         return CHARACTERISTICS.includes(
-          value as (typeof CHARACTERISTICS)[number],
+          value as (typeof CHARACTERISTICS)[number]
         );
       }
       return Boolean(value);
@@ -394,18 +436,18 @@ export function ClassTab() {
           decision,
           existingRecord,
           selectedOptionIds,
-          selectedParametersByOption,
+          selectedParametersByOption
         )
       : applyPathDecisionSelection(
           character,
           decision,
           selectedOptionIds,
-          selectedParametersByOption,
+          selectedParametersByOption
         );
 
     replaceCharacter({
       ...nextCharacter,
-      pendingPathDecisions: getMissingPathDecisionsUpToLevel(nextCharacter),
+      pendingPathDecisions: getMissingPathDecisionsUpToLevel(nextCharacter)
     });
     closeModal();
   };
@@ -414,20 +456,20 @@ export function ClassTab() {
     const rolledBack = rollbackPathDecisionRecord(character, record);
     replaceCharacter({
       ...rolledBack,
-      pendingPathDecisions: getMissingPathDecisionsUpToLevel(rolledBack),
+      pendingPathDecisions: getMissingPathDecisionsUpToLevel(rolledBack)
     });
   };
 
   const renderOptionBadges = (option: PathDecisionOption) => {
     const hasAbilityGrant = Boolean(
-      option.grants?.abilities && option.grants.abilities.length > 0,
+      option.grants?.abilities && option.grants.abilities.length > 0
     );
     const isAppliedAutomatically = Boolean(
       option.grants?.statBonuses ||
-        option.grants?.selectedCharacteristicBonuses?.length ||
-        option.grants?.resourceMaxBonuses ||
-        option.grants?.skills?.length ||
-        option.grants?.abilities?.length,
+      option.grants?.selectedCharacteristicBonuses?.length ||
+      option.grants?.resourceMaxBonuses ||
+      option.grants?.skills?.length ||
+      option.grants?.abilities?.length
     );
 
     return (
@@ -449,7 +491,7 @@ export function ClassTab() {
   const toPendingDecision = (level: number): PendingPathDecision | null => {
     if (!pathDefinition) return null;
     const decisionDef = availableDecisionDefs.find(
-      (decision) => decision.level === level,
+      (decision) => decision.level === level
     );
     if (!decisionDef) return null;
 
@@ -462,7 +504,7 @@ export function ClassTab() {
       level: decisionDef.level,
       prompt: decisionDef.prompt,
       chooseCount: decisionDef.chooseCount,
-      options: decisionDef.options,
+      options: decisionDef.options
     };
   };
 
@@ -483,8 +525,8 @@ export function ClassTab() {
                       abilities={(raceAbilityBook?.baseAbilities ?? []).map(
                         (entry) => ({
                           name: entry.name,
-                          isPassive: entry.isPassive,
-                        }),
+                          isPassive: entry.isPassive
+                        })
                       )}
                     />
                   ) : null}
@@ -543,7 +585,7 @@ export function ClassTab() {
                 availableDecisionDefs.map((decision) => {
                   const decisionId = buildPathDecisionId(
                     pathDefinition.pathId,
-                    decision.level,
+                    decision.level
                   );
                   const record = historyByDecisionId.get(decisionId) ?? null;
                   const pending = toPendingDecision(decision.level);
@@ -600,22 +642,22 @@ export function ClassTab() {
                             {record.selectedOptions.map((option) => {
                               const sourceOption = decision.options.find(
                                 (candidate) =>
-                                  candidate.optionId === option.optionId,
+                                  candidate.optionId === option.optionId
                               );
                               const optionEffects = sourceOption
                                 ? formatOptionEffects(sourceOption)
                                 : [];
                               const hasAbilityGrant = Boolean(
                                 sourceOption?.grants?.abilities &&
-                                  sourceOption.grants.abilities.length > 0,
+                                sourceOption.grants.abilities.length > 0
                               );
                               const isAppliedAutomatically = Boolean(
                                 sourceOption?.grants?.statBonuses ||
-                                  sourceOption?.grants
-                                    ?.selectedCharacteristicBonuses?.length ||
-                                  sourceOption?.grants?.resourceMaxBonuses ||
-                                  sourceOption?.grants?.skills?.length ||
-                                  sourceOption?.grants?.abilities?.length,
+                                sourceOption?.grants
+                                  ?.selectedCharacteristicBonuses?.length ||
+                                sourceOption?.grants?.resourceMaxBonuses ||
+                                sourceOption?.grants?.skills?.length ||
+                                sourceOption?.grants?.abilities?.length
                               );
 
                               return (
@@ -653,16 +695,9 @@ export function ClassTab() {
                                         ) : null}
                                       </Group>
                                     </Group>
-                                    {option.description.trim() ? (
-                                      <Text
-                                        size="xs"
-                                        c="dimmed"
-                                        style={{ whiteSpace: "pre-wrap" }}
-                                      >
-                                        {option.description}
-                                      </Text>
-                                    ) : null}
-                                    {optionEffects.length > 0 ? (
+                                    {optionEffects.length > 0 ||
+                                    (sourceOption?.grants?.abilities?.length ??
+                                      0) > 0 ? (
                                       <Stack gap={2}>
                                         <Text size="xs" fw={600}>
                                           Efekty:
@@ -676,13 +711,21 @@ export function ClassTab() {
                                             • {effect}
                                           </Text>
                                         ))}
+                                        {(
+                                          sourceOption?.grants?.abilities ?? []
+                                        ).map((abilityGrant) => (
+                                          <AbilityHoverCard
+                                            key={`${record.decisionId}-${option.optionId}-ability-${abilityGrant.id}`}
+                                            ability={abilityGrant}
+                                          />
+                                        ))}
                                       </Stack>
                                     ) : null}
                                     {Object.entries(option.selectedParameters)
                                       .length > 0 ? (
                                       <Group gap={6}>
                                         {Object.entries(
-                                          option.selectedParameters,
+                                          option.selectedParameters
                                         ).map(([parameterId, selected]) => (
                                           <Badge
                                             key={`${record.decisionId}-${option.optionId}-${parameterId}`}
@@ -692,7 +735,7 @@ export function ClassTab() {
                                             {sourceOption?.parameters?.find(
                                               (parameter) =>
                                                 parameter.parameterId ===
-                                                parameterId,
+                                                parameterId
                                             )?.label ?? parameterId}
                                             : {selected}
                                           </Badge>
@@ -757,14 +800,8 @@ export function ClassTab() {
                                 </Text>
                                 {renderOptionBadges(option)}
                               </Group>
-                              <Text
-                                size="xs"
-                                c="dimmed"
-                                style={{ whiteSpace: "pre-wrap" }}
-                              >
-                                {option.description}
-                              </Text>
-                              {optionEffects.length > 0 ? (
+                              {optionEffects.length > 0 ||
+                              (option.grants?.abilities?.length ?? 0) > 0 ? (
                                 <Stack gap={2}>
                                   <Text size="xs" fw={600}>
                                     Efekty:
@@ -778,13 +815,21 @@ export function ClassTab() {
                                       • {effect}
                                     </Text>
                                   ))}
+                                  {(option.grants?.abilities ?? []).map(
+                                    (abilityGrant) => (
+                                      <AbilityHoverCard
+                                        key={`${option.optionId}-ability-${abilityGrant.id}`}
+                                        ability={abilityGrant}
+                                      />
+                                    )
+                                  )}
                                 </Stack>
                               ) : null}
                             </Stack>
                           }
                         />
                       );
-                    })(),
+                    })()
                   )}
                 </Stack>
               </Radio.Group>
@@ -793,7 +838,7 @@ export function ClassTab() {
                 value={selectedOptionIds}
                 onChange={(values) =>
                   setSelectedOptionIds(
-                    values.slice(0, activeDecision.chooseCount),
+                    values.slice(0, activeDecision.chooseCount)
                   )
                 }
               >
@@ -813,14 +858,8 @@ export function ClassTab() {
                                 </Text>
                                 {renderOptionBadges(option)}
                               </Group>
-                              <Text
-                                size="xs"
-                                c="dimmed"
-                                style={{ whiteSpace: "pre-wrap" }}
-                              >
-                                {option.description}
-                              </Text>
-                              {optionEffects.length > 0 ? (
+                              {optionEffects.length > 0 ||
+                              (option.grants?.abilities?.length ?? 0) > 0 ? (
                                 <Stack gap={2}>
                                   <Text size="xs" fw={600}>
                                     Efekty:
@@ -834,13 +873,21 @@ export function ClassTab() {
                                       • {effect}
                                     </Text>
                                   ))}
+                                  {(option.grants?.abilities ?? []).map(
+                                    (abilityGrant) => (
+                                      <AbilityHoverCard
+                                        key={`${option.optionId}-ability-${abilityGrant.id}`}
+                                        ability={abilityGrant}
+                                      />
+                                    )
+                                  )}
                                 </Stack>
                               ) : null}
                             </Stack>
                           }
                         />
                       );
-                    })(),
+                    })()
                   )}
                 </Stack>
               </Checkbox.Group>
@@ -870,7 +917,7 @@ export function ClassTab() {
                           updateSelectedParameter(
                             option.optionId,
                             parameter.parameterId,
-                            value,
+                            value
                           )
                         }
                         searchable={false}

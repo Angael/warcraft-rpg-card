@@ -440,7 +440,7 @@ export const applyPathDecisionSelection = (
 
   const notes = selected
     .filter((option) => option.manualOnly)
-    .map((option) => `${option.title}: ${option.description}`);
+    .map((option) => option.title);
 
   const record: PathDecisionRecord = {
     decisionId: decision.decisionId,
@@ -453,7 +453,7 @@ export const applyPathDecisionSelection = (
     selectedOptions: selected.map((option) => ({
       optionId: option.optionId,
       title: option.title,
-      description: option.description,
+      description: option.description ?? "",
       manualOnly: Boolean(option.manualOnly),
       selectedParameters: selectedParametersByOption[option.optionId] ?? {},
     })),
