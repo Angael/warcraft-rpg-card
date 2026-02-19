@@ -80,10 +80,9 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
     startingAbilities: {
-      alwaysGranted: ["school:dyscyplina:slowo_mocy_tarcza"],
+      alwaysGranted: [],
       choiceGroup: [
         "school:swiatlo:swiete_swiatlo",
-        "school:swiatlo:uzdrowienie",
         "school:pomsta:cios_krzyzowca",
       ],
     },
