@@ -171,6 +171,20 @@ const getNonStandardAbilityParts = (ability: Ability): string[] => {
   return parts;
 };
 
+const isDraftModifiedFromCatalog = (draft: AbilityDraft): boolean => {
+  const catalogEntry = getAbilityCatalogEntryById(draft.abilityId);
+  if (!catalogEntry) return false;
+  return (
+    draft.name !== catalogEntry.name ||
+    draft.description !== catalogEntry.description ||
+    draft.isPassive !== catalogEntry.isPassive ||
+    draft.puCost !== catalogEntry.puCost ||
+    draft.hasHelperNote !== false ||
+    (draft.helperNote ?? "") !== "" ||
+    (draft.source !== "" && draft.source !== catalogEntry.sourceLabel)
+  );
+};
+
 const AbilityBookItem = memo(function AbilityBookItem({
   candidate,
   isAlreadyAdded,
@@ -969,24 +983,45 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
               />
             </>
           ) : null}
-          <Group justify="flex-end">
-            {editingIndex === null && createFlowStep === "book" ? (
-              <Button
-                variant="default"
-                onClick={() => {
-                  setDraft(createEmptyAbilityDraft());
-                  setCreateFlowStep("form");
-                }}
-              >
-                Dodaj z palca
+          <Group justify="space-between">
+            <div>
+              {editingIndex !== null &&
+              draft.abilityId &&
+              isDraftModifiedFromCatalog(draft) ? (
+                <Button
+                  variant="subtle"
+                  color="orange"
+                  onClick={() =>
+                    setDraft(
+                      toAbilityDraft({
+                        abilityId: draft.abilityId,
+                      }),
+                    )
+                  }
+                >
+                  Resetuj
+                </Button>
+              ) : null}
+            </div>
+            <Group gap="sm">
+              {editingIndex === null && createFlowStep === "book" ? (
+                <Button
+                  variant="default"
+                  onClick={() => {
+                    setDraft(createEmptyAbilityDraft());
+                    setCreateFlowStep("form");
+                  }}
+                >
+                  Dodaj z palca
+                </Button>
+              ) : null}
+              <Button variant="default" onClick={() => setModalOpen(false)}>
+                Anuluj
               </Button>
-            ) : null}
-            <Button variant="default" onClick={() => setModalOpen(false)}>
-              Anuluj
-            </Button>
-            {editingIndex !== null || createFlowStep === "form" ? (
-              <Button onClick={saveModal}>Zapisz</Button>
-            ) : null}
+              {editingIndex !== null || createFlowStep === "form" ? (
+                <Button onClick={saveModal}>Zapisz</Button>
+              ) : null}
+            </Group>
           </Group>
         </Stack>
       </Modal>

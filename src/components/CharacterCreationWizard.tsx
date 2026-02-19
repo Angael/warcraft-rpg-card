@@ -513,6 +513,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       const classAbilities: GrantManifest["abilities"] = [];
       for (const a of classStarterAbilities.alwaysGranted) {
         classAbilities.push({
+          abilityId: a.id,
           name: a.name,
           description: a.description,
           isPassive: a.isPassive,
@@ -524,6 +525,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         );
         if (chosen) {
           classAbilities.push({
+            abilityId: chosen.id,
             name: chosen.name,
             description: chosen.description,
             isPassive: chosen.isPassive,

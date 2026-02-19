@@ -1,6 +1,7 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook";
+import { RACE_NAME } from "@/data/races";
 import type { Ability } from "@/types/schemas";
 
 export interface AbilityCatalogEntry {
@@ -49,7 +50,8 @@ for (const school of Object.values(ABILITY_SCHOOLS_BY_ID)) {
 }
 
 // Race and origin abilities
-for (const raceBook of Object.values(RACE_ABILITY_BOOK_BY_ID)) {
+for (const [raceId, raceBook] of Object.entries(RACE_ABILITY_BOOK_BY_ID)) {
+  const raceName = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? raceId;
   for (const ability of raceBook.baseAbilities) {
     if (!ability.id) continue;
     registerAbility(ability.id, {
@@ -57,7 +59,7 @@ for (const raceBook of Object.values(RACE_ABILITY_BOOK_BY_ID)) {
       description: ability.description,
       isPassive: ability.isPassive,
       puCost: 0,
-      sourceLabel: "Rasa",
+      sourceLabel: raceName,
     });
   }
 
@@ -69,7 +71,7 @@ for (const raceBook of Object.values(RACE_ABILITY_BOOK_BY_ID)) {
         description: ability.description,
         isPassive: ability.isPassive,
         puCost: 0,
-        sourceLabel: "Pochodzenie",
+        sourceLabel: origin.originName,
       });
     }
   }

@@ -110,3 +110,46 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` done
 - [x] Remove manual energy-name editing.
 - [x] Decision badges renamed to `Zaaplikowane` / `Wymaga manualnej zmiany`.
 - [x] Removed duplicated text in read-only decision cards.
+
+## 9. Zdolności:
+
+- Zdolności in /abilities should be grouped by race, origin, class path, and school, in this sorting order.
+- Expand ability schema to include information about how they were granted. This will allow us to make puCost: undefined, and know that it wasn't customized but added for free by some source
+- Make ability deletion require confirm, basic browser confirm will do fine.
+
+## 10. /class:
+
+- Remove description from decisions. So like:
+
+```
+{
+  optionId: "truciciel-prawdziwy-alchemik",
+  title: "Prawdziwy Alchemik",
+  description:
+    "Otrzymujesz dostęp do 3-ciego Kręgu Księgi Tajemnic Alchemicznych i 3 PU do wydania na zawartość tej Księgi.",
+  grants: {
+    abilities: [PATH_TRUCICIEL_ABILITIES.prawdziwy_alchemik],
+  },
+}
+```
+
+description here is redundant, because granted ability has it's own description.
+
+- Add hover feature on abilities listed in "Efekty" section of decision cards, using HoverCard from Mantine.
+  Usage example:
+
+```
+<HoverCard width={280} shadow="md">
+  <HoverCard.Target>
+    <Button>Hover to reveal the card</Button>
+  </HoverCard.Target>
+  <HoverCard.Dropdown>
+    <Text size="sm">
+      Hover card is revealed when user hovers over target element, it will be hidden once
+      mouse is not over both target and dropdown elements
+    </Text>
+  </HoverCard.Dropdown>
+</HoverCard>
+```
+
+Try to reuse as much as posible when displaying abilities.
