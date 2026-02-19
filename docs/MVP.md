@@ -85,6 +85,20 @@ Only 3 classes need talent data for MVP:
 
 ---
 
+## Prawa Mikstur — Truciciel-critical school
+
+The Prawa Mikstur ability school is unlocked by Truciciel path and is critical for the Draenei/Łotr/Truciciel MVP combo. It needs:
+
+1. **More purchaseable potions**: The school needs the full potion list from source doc, including potions that cost 0.5 PU. This requires half-PU cost support in the ability/PU system.
+2. **Ability helper modals**: A new system where non-custom (catalog) abilities can have a custom helper dialog defined by the developer. Use cases:
+   - "Zadania" — quest/task tracking helpers attached to specific abilities.
+   - Ingredient lists for potion crafting.
+   - Potion recipe lists and effects reference.
+   - Any ability that benefits from a supplementary reference panel.
+3. **Data extraction**: Full potion/ingredient data from `public/warcraft-rpg-9.2.0.txt` Prawa Mikstur section.
+
+---
+
 ## Remaining work checklist
 
 - [ ] Extract Wojownik talents from source doc
@@ -93,6 +107,9 @@ Only 3 classes need talent data for MVP:
 - [ ] Human verification of extracted talent data against PDF
 - [ ] Create `src/data/talents/` data model and files
 - [ ] Update `TalentsTable.tsx` to use class talent data
+- [ ] Expand Prawa Mikstur school with full potion list (including 0.5 PU costs)
+- [ ] Add ability helper modal system for catalog abilities
+- [ ] Add helper content for Prawa Mikstur abilities (ingredients, recipes, tasks)
 - [ ] End-to-end test: create Ludzie/Wojownik/Gladiator character, verify all systems work
 - [ ] End-to-end test: create Draenei/Łotr/Truciciel character, verify all systems work
 - [ ] End-to-end test: create Sethrak/Druid/Druid Kła character, verify all systems work

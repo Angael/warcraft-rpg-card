@@ -142,10 +142,6 @@ const normalizePathDecisionRecord = (
                     ? entry.abilityId
                     : undefined,
                 name: entry.name ?? "",
-                source:
-                  entry.source ??
-                  (entry as { pathBadge?: string }).pathBadge ??
-                  "",
               }))
             : [],
           unlockedAbilitySchools: Array.isArray(
@@ -191,6 +187,33 @@ const normalizeOptionalNonNegativeNumber = (
   return Math.max(0, Math.floor(value));
 };
 
+const migrateGrantedBy = (
+  ability: Record<string, unknown>,
+): Ability["grantedBy"] => {
+  // Already migrated
+  if (
+    ability.grantedBy &&
+    typeof ability.grantedBy === "object" &&
+    "kind" in ability.grantedBy
+  ) {
+    const gb = ability.grantedBy as { kind: string; id: string };
+    if (
+      ["race", "origin", "class", "pathDecision"].includes(gb.kind) &&
+      typeof gb.id === "string"
+    )
+      return gb as Ability["grantedBy"];
+  }
+  // Migrate from old granted + source fields
+  if (ability.granted === true) {
+    const source = typeof ability.source === "string" ? ability.source : "";
+    if (source === "race" || source === "origin" || source === "class")
+      return { kind: source, id: "migrated" };
+    if (source) return { kind: "pathDecision", id: "migrated" };
+    return { kind: "class", id: "migrated" };
+  }
+  return undefined;
+};
+
 const normalizeAbilityEntry = (ability: Ability): Ability => {
   const abilityId =
     typeof ability.abilityId === "string" && ability.abilityId.trim()
@@ -206,12 +229,9 @@ const normalizeAbilityEntry = (ability: Ability): Ability => {
     puCost:
       normalizeOptionalNonNegativeNumber(ability.puCost) ??
       (catalogEntry ? undefined : 0),
-    granted: normalizeOptionalBoolean(ability.granted),
+    grantedBy: migrateGrantedBy(ability),
     hasHelperNote: normalizeOptionalBoolean(ability.hasHelperNote),
     helperNote: normalizeOptionalString(ability.helperNote),
-    source: normalizeOptionalString(
-      ability.source ?? (ability as { pathBadge?: unknown }).pathBadge,
-    ),
   };
 };
 

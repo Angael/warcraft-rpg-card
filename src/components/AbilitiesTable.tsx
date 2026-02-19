@@ -9,7 +9,6 @@ import { CLASS_NAME } from "@/data/classes";
 import {
   type ResolvedAbility,
   type SourceCategory,
-  deriveAbilitySource,
   getAbilityCatalogEntryById,
   resolveAbility,
 } from "@/lib/abilityCatalog";
@@ -85,7 +84,6 @@ interface AbilityDraft {
   puCost: number;
   hasHelperNote: boolean;
   helperNote: string;
-  source: string;
 }
 
 const createEmptyAbilityDraft = (): AbilityDraft => ({
@@ -96,7 +94,6 @@ const createEmptyAbilityDraft = (): AbilityDraft => ({
   puCost: 0,
   hasHelperNote: false,
   helperNote: "",
-  source: "",
 });
 
 const normalizeAbilityName = (name: string): string =>
@@ -123,14 +120,15 @@ const toAbilityDraft = (ability: Ability): AbilityDraft => {
     puCost: resolved.puCost,
     hasHelperNote: resolved.hasHelperNote,
     helperNote: resolved.helperNote,
-    source: resolved.source,
   };
 };
 
-const toStoredAbility = (draft: AbilityDraft): Ability => {
+const toStoredAbility = (
+  draft: AbilityDraft,
+  existingAbility?: Ability,
+): Ability => {
   const abilityId = draft.abilityId?.trim() ? draft.abilityId : undefined;
   const catalogEntry = getAbilityCatalogEntryById(abilityId);
-  const source = draft.source.trim();
   const helperNote = draft.helperNote.trim();
 
   return {
@@ -151,17 +149,10 @@ const toStoredAbility = (draft: AbilityDraft): Ability => {
       catalogEntry && draft.puCost === catalogEntry.puCost
         ? undefined
         : draft.puCost,
+    grantedBy: existingAbility?.grantedBy,
     hasHelperNote: draft.hasHelperNote ? true : undefined,
     helperNote:
       draft.hasHelperNote && helperNote.length > 0 ? helperNote : undefined,
-    source: (() => {
-      if (!source.length) return undefined;
-      if (abilityId) {
-        const derived = deriveAbilitySource(abilityId);
-        if (source === derived.label) return undefined;
-      }
-      return source;
-    })(),
   };
 };
 
@@ -172,8 +163,7 @@ const isModifiedOrCustomAbility = (ability: Ability): boolean =>
   ability.isPassive !== undefined ||
   ability.puCost !== undefined ||
   ability.hasHelperNote !== undefined ||
-  ability.helperNote !== undefined ||
-  ability.source !== undefined;
+  ability.helperNote !== undefined;
 
 const getNonStandardAbilityParts = (ability: Ability): string[] => {
   const parts: string[] = [];
@@ -184,7 +174,6 @@ const getNonStandardAbilityParts = (ability: Ability): string[] => {
   if (ability.description !== undefined) parts.push("opis");
   if (ability.isPassive !== undefined) parts.push("typ");
   if (ability.puCost !== undefined) parts.push("koszt PU");
-  if (ability.source !== undefined) parts.push("źródło");
   if (ability.hasHelperNote !== undefined || ability.helperNote !== undefined) {
     parts.push("notatka");
   }
@@ -194,17 +183,13 @@ const getNonStandardAbilityParts = (ability: Ability): string[] => {
 const isDraftModifiedFromCatalog = (draft: AbilityDraft): boolean => {
   const catalogEntry = getAbilityCatalogEntryById(draft.abilityId);
   if (!catalogEntry) return false;
-  const derivedLabel = draft.abilityId
-    ? deriveAbilitySource(draft.abilityId).label
-    : "";
   return (
     draft.name !== catalogEntry.name ||
     draft.description !== catalogEntry.description ||
     draft.isPassive !== catalogEntry.isPassive ||
     draft.puCost !== catalogEntry.puCost ||
     draft.hasHelperNote !== false ||
-    (draft.helperNote ?? "") !== "" ||
-    (draft.source !== "" && draft.source !== derivedLabel)
+    (draft.helperNote ?? "") !== ""
   );
 };
 
@@ -603,7 +588,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         puCost: Math.max(0, entry.puCost ?? 0),
         hasHelperNote: false,
         helperNote: "",
-        source: "",
       });
     } else {
       setDraft({
@@ -614,7 +598,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         puCost: Math.max(0, entry.puCost ?? 0),
         hasHelperNote: false,
         helperNote: "",
-        source: "",
       });
     }
     setCreateFlowStep("form");
@@ -634,7 +617,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   };
 
   const saveModal = () => {
-    const storedAbility = toStoredAbility(draft);
+    const existingAbility =
+      editingIndex !== null ? abilities[editingIndex] : undefined;
+    const storedAbility = toStoredAbility(draft, existingAbility);
     if (editingIndex === null) {
       addAbility(storedAbility);
     } else {
@@ -664,7 +649,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           puCost: Math.max(0, candidate.puCost ?? 0),
           hasHelperNote: false,
           helperNote: "",
-          source: "",
         }),
       );
     }

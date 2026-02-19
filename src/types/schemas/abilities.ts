@@ -1,6 +1,13 @@
 import type { AbilitySchoolId } from "@/types/enums";
 import { type } from "arktype";
 
+export const grantedBySchema = type({
+  kind: "'race' | 'origin' | 'class' | 'pathDecision'",
+  id: "string",
+});
+
+export type GrantedBy = typeof grantedBySchema.infer;
+
 // Magic ability or special power
 export const abilitySchema = type({
   abilityId: "string?",
@@ -8,10 +15,9 @@ export const abilitySchema = type({
   description: "string?",
   isPassive: "boolean?",
   puCost: "number>=0?",
-  granted: "boolean?",
+  grantedBy: grantedBySchema.optional(),
   hasHelperNote: "boolean?",
   helperNote: "string?",
-  source: "string?",
 });
 
 export type Ability = typeof abilitySchema.infer;

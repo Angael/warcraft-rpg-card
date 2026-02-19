@@ -138,7 +138,7 @@ const resolveStatBonuses = (
 
 const applyResolvedGrants = (
   character: Character,
-  pathName: string,
+  grantedById: string,
   option: PathDecisionOption,
   selectedParameters: Record<string, string>,
 ): {
@@ -203,19 +203,20 @@ const applyResolvedGrants = (
         const existing = abilities[existingIndex];
         abilities[existingIndex] = {
           ...existing,
-          source: existing.source || pathName,
+          grantedBy: existing.grantedBy ?? {
+            kind: "pathDecision" as const,
+            id: grantedById,
+          },
         };
       } else {
         abilities.push({
           abilityId: resolvedAbility.abilityId,
-          granted: true,
-          source: pathName,
+          grantedBy: { kind: "pathDecision" as const, id: grantedById },
         });
       }
       appliedEffects.grantedAbilities.push({
         abilityId: resolvedAbility.abilityId,
         name: resolvedAbility.name,
-        source: pathName,
       });
     }
     next = {
@@ -405,9 +406,10 @@ export const applyPathDecisionSelection = (
   for (const option of selected) {
     const selectedParameters =
       selectedParametersByOption[option.optionId] ?? {};
+    const grantedById = `${decision.classId}_${decision.pathId}_${decision.level}`;
     const { character: after, appliedEffects } = applyResolvedGrants(
       next,
-      decision.pathName,
+      grantedById,
       option,
       selectedParameters,
     );
@@ -515,8 +517,8 @@ export const rollbackPathDecisionRecord = (
   const grantedAbilitySet = new Set(
     (record.appliedEffects.grantedAbilities ?? []).map((entry) =>
       entry.abilityId
-        ? `id:${entry.abilityId}::${normalize(entry.source)}`
-        : `name:${normalize(entry.name)}::${normalize(entry.source)}`,
+        ? `id:${entry.abilityId}`
+        : `name:${normalize(entry.name)}`,
     ),
   );
   const abilities = {
@@ -538,8 +540,8 @@ export const rollbackPathDecisionRecord = (
     ),
     abilities: next.abilities.abilities.filter((ability) => {
       const key = ability.abilityId
-        ? `id:${ability.abilityId}::${normalize(ability.source ?? "")}`
-        : `name:${normalize(ability.name ?? "")}::${normalize(ability.source ?? "")}`;
+        ? `id:${ability.abilityId}`
+        : `name:${normalize(ability.name ?? "")}`;
       return !grantedAbilitySet.has(key);
     }),
   };

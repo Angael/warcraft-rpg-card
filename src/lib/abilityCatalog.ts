@@ -166,7 +166,7 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
     description: ability.description ?? catalogEntry?.description ?? "",
     isPassive: ability.isPassive ?? catalogEntry?.isPassive ?? false,
     puCost:
-      ability.granted === true
+      ability.grantedBy !== undefined
         ? 0
         : normalizeNonNegative(ability.puCost ?? catalogEntry?.puCost ?? 0),
     hasHelperNote: ability.hasHelperNote ?? false,

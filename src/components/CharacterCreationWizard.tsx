@@ -610,8 +610,16 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     };
 
     // Apply all grants
+    const grantSourceIds: Record<string, string> = {
+      race: selectedRace,
+      origin: character.originId,
+      class: selectedClass,
+    };
     for (const manifest of manifests) {
-      character = applyGrants(character, manifest);
+      character = applyGrants(character, manifest, {
+        kind: manifest.source as "race" | "origin" | "class",
+        id: grantSourceIds[manifest.source] ?? manifest.source,
+      });
     }
 
     if (level1PathDecision) {

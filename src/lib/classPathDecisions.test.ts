@@ -245,7 +245,7 @@ describe("classPathDecisions", () => {
       applied.abilities.abilities.some(
         (ability) =>
           resolveAbility(ability).name === "Specjalizacja: Topory" &&
-          ability.source === "Gladiator",
+          ability.grantedBy?.kind === "pathDecision",
       ),
     ).toBe(true);
 
