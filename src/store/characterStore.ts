@@ -26,13 +26,7 @@ import { createDefaultCharacter, validateCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
-import {
-  type AbilitySchoolId,
-  SIZES,
-  type Size,
-  isAbilitySchoolId,
-  isClassId,
-} from "@/types/enums";
+import { SIZES, type Size, isClassId } from "@/types/enums";
 import type {
   Ability,
   ArmorPiece,
@@ -100,79 +94,21 @@ const normalizeResourceValue = (value: number): number => {
 
 const normalizePathDecisionRecord = (
   record: PathDecisionRecord,
-): PathDecisionRecord => {
-  const selectedOptions = Array.isArray(record.selectedOptions)
-    ? record.selectedOptions.map((option) => ({
-        optionId: option.optionId ?? "",
-        title: option.title ?? "",
-        manualOnly: Boolean(option.manualOnly),
-        selectedParameters:
-          option.selectedParameters &&
-          typeof option.selectedParameters === "object"
-            ? option.selectedParameters
-            : {},
-      }))
-    : (record.selectedOptionTitles ?? []).map((title, index) => ({
-        optionId: record.selectedOptionIds?.[index] ?? "",
-        title,
-        manualOnly: (record.notes ?? []).some((note) =>
-          note.startsWith(`${title}:`),
-        ),
-        selectedParameters: {},
-      }));
-
-  const appliedEffects =
-    record.appliedEffects && typeof record.appliedEffects === "object"
-      ? {
-          statBonuses: record.appliedEffects.statBonuses ?? {},
-          skillChanges: Array.isArray(record.appliedEffects.skillChanges)
-            ? record.appliedEffects.skillChanges.map((change) => ({
-                skillKey: change.skillKey ?? "",
-                previousRank: Number(change.previousRank) || 0,
-                nextRank: Number(change.nextRank) || 0,
-              }))
-            : [],
-          resourceMaxBonuses: record.appliedEffects.resourceMaxBonuses ?? {},
-          grantedAbilities: Array.isArray(
-            record.appliedEffects.grantedAbilities,
-          )
-            ? record.appliedEffects.grantedAbilities.map((entry) => ({
-                abilityId:
-                  typeof entry.abilityId === "string" && entry.abilityId.trim()
-                    ? entry.abilityId
-                    : undefined,
-                name: entry.name ?? "",
-              }))
-            : [],
-          unlockedAbilitySchools: Array.isArray(
-            record.appliedEffects.unlockedAbilitySchools,
-          )
-            ? record.appliedEffects.unlockedAbilitySchools.filter(
-                (entry): entry is AbilitySchoolId => isAbilitySchoolId(entry),
-              )
-            : [],
-        }
-      : {
-          statBonuses: {},
-          skillChanges: [],
-          resourceMaxBonuses: {},
-          grantedAbilities: [],
-          unlockedAbilitySchools: [],
-        };
-
-  return {
-    ...record,
-    pathId: record.pathId ?? "",
-    classId: isClassId(record.classId) ? record.classId : "",
-    selectedOptions,
-    selectedOptionIds:
-      record.selectedOptionIds ?? selectedOptions.map((o) => o.optionId),
-    selectedOptionTitles:
-      record.selectedOptionTitles ?? selectedOptions.map((o) => o.title),
-    appliedEffects,
-    notes: record.notes ?? [],
-  };
-};
+): PathDecisionRecord => ({
+  ...record,
+  pathId: record.pathId ?? "",
+  classId: isClassId(record.classId) ? record.classId : "",
+  selectedOptions: record.selectedOptions.map((option) => ({
+    optionId: option.optionId ?? "",
+    title: option.title ?? "",
+    manualOnly: Boolean(option.manualOnly),
+    selectedParameters:
+      option.selectedParameters && typeof option.selectedParameters === "object"
+        ? option.selectedParameters
+        : {},
+  })),
+  notes: record.notes ?? [],
+});
 
 const normalizeOptionalString = (value: unknown): string | undefined =>
   typeof value === "string" ? value : undefined;
@@ -185,33 +121,6 @@ const normalizeOptionalNonNegativeNumber = (
 ): number | undefined => {
   if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
   return Math.max(0, Math.floor(value));
-};
-
-const migrateGrantedBy = (
-  ability: Record<string, unknown>,
-): Ability["grantedBy"] => {
-  // Already migrated
-  if (
-    ability.grantedBy &&
-    typeof ability.grantedBy === "object" &&
-    "kind" in ability.grantedBy
-  ) {
-    const gb = ability.grantedBy as { kind: string; id: string };
-    if (
-      ["race", "origin", "class", "pathDecision"].includes(gb.kind) &&
-      typeof gb.id === "string"
-    )
-      return gb as Ability["grantedBy"];
-  }
-  // Migrate from old granted + source fields
-  if (ability.granted === true) {
-    const source = typeof ability.source === "string" ? ability.source : "";
-    if (source === "race" || source === "origin" || source === "class")
-      return { kind: source, id: "migrated" };
-    if (source) return { kind: "pathDecision", id: "migrated" };
-    return { kind: "class", id: "migrated" };
-  }
-  return undefined;
 };
 
 const normalizeAbilityEntry = (ability: Ability): Ability => {
@@ -229,7 +138,7 @@ const normalizeAbilityEntry = (ability: Ability): Ability => {
     puCost:
       normalizeOptionalNonNegativeNumber(ability.puCost) ??
       (catalogEntry ? undefined : 0),
-    grantedBy: migrateGrantedBy(ability),
+    grantedBy: ability.grantedBy,
     hasHelperNote: normalizeOptionalBoolean(ability.hasHelperNote),
     helperNote: normalizeOptionalString(ability.helperNote),
   };
