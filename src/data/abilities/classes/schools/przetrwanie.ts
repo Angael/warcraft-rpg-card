@@ -13,7 +13,6 @@ export const SCHOOL_PRZETRWANIE = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     wyczucie_zagrozenia: {
       id: "school:przetrwanie:wyczucie_zagrozenia",

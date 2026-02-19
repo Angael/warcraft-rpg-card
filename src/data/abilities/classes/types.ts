@@ -7,8 +7,6 @@ export interface ClassAbilityDefinition {
   isPassive: boolean;
   puCost: number;
   krag: number | null;
-  /** Ability granted for free at character creation. true = always given, "choice" = pick one from a group */
-  isStarter?: true | "choice";
 }
 
 export interface AbilitySchoolDefinition {

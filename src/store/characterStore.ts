@@ -105,7 +105,6 @@ const normalizePathDecisionRecord = (
     ? record.selectedOptions.map((option) => ({
         optionId: option.optionId ?? "",
         title: option.title ?? "",
-        description: option.description ?? "",
         manualOnly: Boolean(option.manualOnly),
         selectedParameters:
           option.selectedParameters &&
@@ -116,7 +115,6 @@ const normalizePathDecisionRecord = (
     : (record.selectedOptionTitles ?? []).map((title, index) => ({
         optionId: record.selectedOptionIds?.[index] ?? "",
         title,
-        description: "",
         manualOnly: (record.notes ?? []).some((note) =>
           note.startsWith(`${title}:`),
         ),
@@ -208,6 +206,7 @@ const normalizeAbilityEntry = (ability: Ability): Ability => {
     puCost:
       normalizeOptionalNonNegativeNumber(ability.puCost) ??
       (catalogEntry ? undefined : 0),
+    granted: normalizeOptionalBoolean(ability.granted),
     hasHelperNote: normalizeOptionalBoolean(ability.hasHelperNote),
     helperNote: normalizeOptionalString(ability.helperNote),
     source: normalizeOptionalString(

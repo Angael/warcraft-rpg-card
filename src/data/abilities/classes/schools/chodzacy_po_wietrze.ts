@@ -13,7 +13,6 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     cios_reki_wloczni: {
       id: "school:chodzacy_po_wietrze:cios_reki_wloczni",

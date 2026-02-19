@@ -1,7 +1,9 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook";
+import { CLASS_PATH_NAME } from "@/data/classPaths";
 import { RACE_NAME } from "@/data/races";
+import type { ClassPathId } from "@/types/enums";
 import type { Ability } from "@/types/schemas";
 
 export type SourceCategory = "race" | "origin" | "path" | "school" | "custom";
@@ -12,8 +14,6 @@ export interface AbilityCatalogEntry {
   description: string;
   isPassive: boolean;
   puCost: number;
-  sourceLabel: string;
-  sourceCategory: SourceCategory;
 }
 
 export interface ResolvedAbility {
@@ -48,15 +48,12 @@ for (const school of Object.values(ABILITY_SCHOOLS_BY_ID)) {
       description: ability.description,
       isPassive: ability.isPassive,
       puCost: ability.puCost,
-      sourceLabel: school.name,
-      sourceCategory: "school",
     });
   }
 }
 
 // Race and origin abilities
-for (const [raceId, raceBook] of Object.entries(RACE_ABILITY_BOOK_BY_ID)) {
-  const raceName = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? raceId;
+for (const raceBook of Object.values(RACE_ABILITY_BOOK_BY_ID)) {
   for (const ability of raceBook.baseAbilities) {
     if (!ability.id) continue;
     registerAbility(ability.id, {
@@ -64,8 +61,6 @@ for (const [raceId, raceBook] of Object.entries(RACE_ABILITY_BOOK_BY_ID)) {
       description: ability.description,
       isPassive: ability.isPassive,
       puCost: 0,
-      sourceLabel: raceName,
-      sourceCategory: "race",
     });
   }
 
@@ -77,8 +72,6 @@ for (const [raceId, raceBook] of Object.entries(RACE_ABILITY_BOOK_BY_ID)) {
         description: ability.description,
         isPassive: ability.isPassive,
         puCost: 0,
-        sourceLabel: origin.originName,
-        sourceCategory: "origin",
       });
     }
   }
@@ -92,8 +85,6 @@ for (const collection of ALL_PATH_ABILITIES) {
       description: ability.description,
       isPassive: ability.isPassive,
       puCost: ability.puCost,
-      sourceLabel: "Ścieżka",
-      sourceCategory: "path",
     });
   }
 }
@@ -105,6 +96,59 @@ export const getAbilityCatalogEntryById = (
   return ABILITY_REGISTRY_BY_ID[abilityId] ?? null;
 };
 
+/**
+ * Derive source category and label from ability ID prefix.
+ * ID patterns:
+ *   race:RACE_ID:*          → category "race", label from RACE_NAME
+ *   origin:RACE_ID:ORIGIN:* → category "origin", label from race ability book
+ *   path:CLASS_ID:PATH:*    → category "path", label from CLASS_PATH_NAME
+ *   school:SCHOOL_ID:*      → category "school", label from ABILITY_SCHOOLS_BY_ID
+ */
+export const deriveAbilitySource = (
+  abilityId: string,
+): { category: SourceCategory; label: string } => {
+  const parts = abilityId.split(":");
+
+  if (parts[0] === "race" && parts.length >= 3) {
+    const raceId = parts[1];
+    const label = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? raceId;
+    return { category: "race", label };
+  }
+
+  if (parts[0] === "origin" && parts.length >= 4) {
+    const raceId = parts[1];
+    const originSlug = parts[2];
+    const raceBook = RACE_ABILITY_BOOK_BY_ID[raceId];
+    if (raceBook) {
+      const origin = raceBook.origins.find(
+        (o) => o.originId === `${raceId}__${originSlug}`,
+      );
+      if (origin) {
+        return { category: "origin", label: origin.originName };
+      }
+    }
+    return { category: "origin", label: originSlug };
+  }
+
+  if (parts[0] === "path" && parts.length >= 4) {
+    const classId = parts[1];
+    const pathSlug = parts[2];
+    const classPathId = `${classId}_${pathSlug}` as ClassPathId;
+    const label = CLASS_PATH_NAME[classPathId] ?? pathSlug;
+    return { category: "path", label };
+  }
+
+  if (parts[0] === "school" && parts.length >= 3) {
+    const schoolId = parts[1];
+    const school =
+      ABILITY_SCHOOLS_BY_ID[schoolId as keyof typeof ABILITY_SCHOOLS_BY_ID];
+    const label = school?.name ?? schoolId;
+    return { category: "school", label };
+  }
+
+  return { category: "custom", label: "" };
+};
+
 const normalizeNonNegative = (value: number | undefined): number => {
   if (typeof value !== "number" || !Number.isFinite(value)) return 0;
   return Math.max(0, Math.floor(value));
@@ -112,16 +156,22 @@ const normalizeNonNegative = (value: number | undefined): number => {
 
 export const resolveAbility = (ability: Ability): ResolvedAbility => {
   const catalogEntry = getAbilityCatalogEntryById(ability.abilityId);
+  const derived = ability.abilityId
+    ? deriveAbilitySource(ability.abilityId)
+    : null;
 
   return {
     abilityId: ability.abilityId,
     name: ability.name ?? catalogEntry?.name ?? "",
     description: ability.description ?? catalogEntry?.description ?? "",
     isPassive: ability.isPassive ?? catalogEntry?.isPassive ?? false,
-    puCost: normalizeNonNegative(ability.puCost ?? catalogEntry?.puCost ?? 0),
+    puCost:
+      ability.granted === true
+        ? 0
+        : normalizeNonNegative(ability.puCost ?? catalogEntry?.puCost ?? 0),
     hasHelperNote: ability.hasHelperNote ?? false,
     helperNote: ability.helperNote ?? "",
-    source: ability.source ?? catalogEntry?.sourceLabel ?? "",
-    sourceCategory: catalogEntry?.sourceCategory ?? "custom",
+    source: ability.source ?? derived?.label ?? "",
+    sourceCategory: derived?.category ?? "custom",
   };
 };

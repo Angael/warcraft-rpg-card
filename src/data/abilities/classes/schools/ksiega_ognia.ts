@@ -12,7 +12,6 @@ export const SCHOOL_KSIEGA_OGNIA = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     podpalenie: {
       id: "school:ksiega_ognia:podpalenie",

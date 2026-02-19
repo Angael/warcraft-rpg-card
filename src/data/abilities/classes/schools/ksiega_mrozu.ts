@@ -13,7 +13,6 @@ export const SCHOOL_KSIEGA_MROZU = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     zamarzniecie: {
       id: "school:ksiega_mrozu:zamarzniecie",

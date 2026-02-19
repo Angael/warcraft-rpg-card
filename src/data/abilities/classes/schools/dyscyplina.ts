@@ -13,7 +13,6 @@ export const SCHOOL_DYSCYPLINA = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: true,
     },
     pokuta: {
       id: "school:dyscyplina:pokuta",

@@ -12,7 +12,6 @@ export const SCHOOL_SWIATLO = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     obdarowanie_wiara: {
       id: "school:swiatlo:obdarowanie_wiara",
@@ -181,7 +180,6 @@ export const SCHOOL_SWIATLO = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     porazenie: {
       id: "school:swiatlo:porazenie",

@@ -22,7 +22,6 @@ export const SCHOOL_POWIETRZE = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: true,
     },
     rozwidlona_blyskawica: {
       id: "school:powietrze:rozwidlona_blyskawica",

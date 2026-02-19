@@ -13,7 +13,6 @@ export const SCHOOL_HARMONIA_ZYWIOLOW = {
       isPassive: true,
       puCost: 1,
       krag: 1,
-      isStarter: true,
     },
     rytual_komunikacji: {
       id: "school:harmonia_zywiolow:rytual_komunikacji",

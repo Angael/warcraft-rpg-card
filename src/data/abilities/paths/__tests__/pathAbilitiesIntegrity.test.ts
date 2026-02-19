@@ -67,10 +67,8 @@ describe("path abilities integrity", () => {
     for (const collection of ALL_PATH_ABILITIES) {
       for (const ability of Object.values(collection)) {
         const registered = ABILITY_REGISTRY_BY_ID[ability.id];
-        if (registered && registered.sourceLabel !== "Ścieżka") {
-          collisions.push(
-            `${ability.id} collides with ${registered.sourceLabel} ability`,
-          );
+        if (registered && !ability.id.startsWith("path:")) {
+          collisions.push(`${ability.id} collides with non-path ability`);
         }
       }
     }

@@ -13,7 +13,6 @@ export const SCHOOL_FURIA = {
       isPassive: true,
       puCost: 1,
       krag: 1,
-      isStarter: true,
     },
     furia_walka_oburacz: {
       id: "school:furia:furia_walka_oburacz",

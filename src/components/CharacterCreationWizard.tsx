@@ -843,7 +843,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                       <Stack gap={6}>
                         {level1PathDecision.options.map((option) => (
                           <Text key={option.optionId} size="xs" c="dimmed">
-                            • {option.title}: {option.description}
+                            • {option.title}
                           </Text>
                         ))}
                       </Stack>

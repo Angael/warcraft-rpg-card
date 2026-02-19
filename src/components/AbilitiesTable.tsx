@@ -9,6 +9,7 @@ import { CLASS_NAME } from "@/data/classes";
 import {
   type ResolvedAbility,
   type SourceCategory,
+  deriveAbilitySource,
   getAbilityCatalogEntryById,
   resolveAbility,
 } from "@/lib/abilityCatalog";
@@ -153,12 +154,14 @@ const toStoredAbility = (draft: AbilityDraft): Ability => {
     hasHelperNote: draft.hasHelperNote ? true : undefined,
     helperNote:
       draft.hasHelperNote && helperNote.length > 0 ? helperNote : undefined,
-    source:
-      catalogEntry && source === catalogEntry.sourceLabel
-        ? undefined
-        : source.length > 0
-          ? source
-          : undefined,
+    source: (() => {
+      if (!source.length) return undefined;
+      if (abilityId) {
+        const derived = deriveAbilitySource(abilityId);
+        if (source === derived.label) return undefined;
+      }
+      return source;
+    })(),
   };
 };
 
@@ -191,6 +194,9 @@ const getNonStandardAbilityParts = (ability: Ability): string[] => {
 const isDraftModifiedFromCatalog = (draft: AbilityDraft): boolean => {
   const catalogEntry = getAbilityCatalogEntryById(draft.abilityId);
   if (!catalogEntry) return false;
+  const derivedLabel = draft.abilityId
+    ? deriveAbilitySource(draft.abilityId).label
+    : "";
   return (
     draft.name !== catalogEntry.name ||
     draft.description !== catalogEntry.description ||
@@ -198,7 +204,7 @@ const isDraftModifiedFromCatalog = (draft: AbilityDraft): boolean => {
     draft.puCost !== catalogEntry.puCost ||
     draft.hasHelperNote !== false ||
     (draft.helperNote ?? "") !== "" ||
-    (draft.source !== "" && draft.source !== catalogEntry.sourceLabel)
+    (draft.source !== "" && draft.source !== derivedLabel)
   );
 };
 
@@ -423,6 +429,26 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       })),
     ];
   }, [resolvedAbilities]);
+
+  const groupedAbilities = useMemo(() => {
+    const groups = new Map<
+      string,
+      { category: SourceCategory; label: string; items: typeof filtered }
+    >();
+    for (const item of filtered) {
+      const { sourceCategory, source } = item.ability;
+      const label = source || SOURCE_CATEGORY_LABELS[sourceCategory];
+      const key = `${sourceCategory}::${label}`;
+      if (!groups.has(key))
+        groups.set(key, { category: sourceCategory, label, items: [] });
+      groups.get(key)!.items.push(item);
+    }
+    return SOURCE_CATEGORY_ORDER.flatMap((cat) =>
+      [...groups.values()]
+        .filter((g) => g.category === cat)
+        .sort((a, b) => a.label.localeCompare(b.label, "pl")),
+    );
+  }, [filtered]);
 
   const openCreateModal = () => {
     setEditingIndex(null);
@@ -690,19 +716,14 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         </Group>
       </Paper>
 
-      {SOURCE_CATEGORY_ORDER.map((category) => {
-        const groupItems = filtered.filter(
-          ({ ability }) => ability.sourceCategory === category,
-        );
-        if (groupItems.length === 0) return null;
-
+      {groupedAbilities.map((group) => {
         return (
-          <Stack key={category} gap="xs">
+          <Stack key={`${group.category}::${group.label}`} gap="xs">
             <Text fw={600} c="dimmed" mt="sm">
-              {SOURCE_CATEGORY_LABELS[category]}
+              {group.label}
             </Text>
             <Grid gutter="md">
-              {groupItems.map(({ ability: resolvedAbility, index }) => {
+              {group.items.map(({ ability: resolvedAbility, index }) => {
                 const storedAbility = abilities[index];
                 const isModifiedOrCustom = storedAbility
                   ? isModifiedOrCustomAbility(storedAbility)

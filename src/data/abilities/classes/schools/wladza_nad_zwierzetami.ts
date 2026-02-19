@@ -13,7 +13,6 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
       isPassive: true,
       puCost: 1,
       krag: 1,
-      isStarter: true,
     },
     trik: {
       id: "school:wladza_nad_zwierzetami:trik",

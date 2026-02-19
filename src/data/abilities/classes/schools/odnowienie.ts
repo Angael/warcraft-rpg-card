@@ -22,7 +22,6 @@ export const SCHOOL_ODNOWIENIE = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: true,
     },
     dar_natury: {
       id: "school:odnowienie:dar_natury",

@@ -187,7 +187,7 @@ function App() {
                 onClick={() => setResetModalOpen(true)}
                 className="w-full sm:w-auto"
               >
-                Resetuj postać
+                Stwórz nową postać
               </Button>
             </Group>
           </Group>
@@ -268,7 +268,7 @@ function App() {
           <Modal
             opened={resetModalOpen}
             onClose={() => setResetModalOpen(false)}
-            title="Resetuj postać"
+            title="Stwórz nową postać"
             centered
           >
             <Text className="mb-4">

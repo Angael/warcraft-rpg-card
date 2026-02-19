@@ -31,7 +31,6 @@ export const SCHOOL_ZNISZCZENIE = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     stozek_promieni_spaczenia: {
       id: "school:zniszczenie:stozek_promieni_spaczenia",

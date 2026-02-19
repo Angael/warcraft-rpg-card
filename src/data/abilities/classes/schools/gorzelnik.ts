@@ -48,7 +48,6 @@ export const SCHOOL_GORZELNIK = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     mityczna_glowa: {
       id: "school:gorzelnik:mityczna_glowa",

@@ -30,7 +30,6 @@ export interface PathDecisionParameter {
 export interface PathDecisionOption {
   optionId: string;
   title: string;
-  description?: string;
   grants?: PathDecisionOptionGrant;
   parameters?: PathDecisionParameter[];
   manualOnly?: boolean;
@@ -59,7 +58,6 @@ export interface PathDecisionRecord {
   selectedOptions: Array<{
     optionId: string;
     title: string;
-    description: string;
     manualOnly: boolean;
     selectedParameters: Record<string, string>;
   }>;

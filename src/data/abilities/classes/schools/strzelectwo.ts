@@ -13,7 +13,6 @@ export const SCHOOL_STRZELECTWO = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     rykoszet: {
       id: "school:strzelectwo:rykoszet",

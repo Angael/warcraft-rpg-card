@@ -13,7 +13,6 @@ export const SCHOOL_POMSTA = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     egzorcysta: {
       id: "school:pomsta:egzorcysta",

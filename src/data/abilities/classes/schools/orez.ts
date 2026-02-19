@@ -13,7 +13,6 @@ export const SCHOOL_OREZ = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: true,
     },
     triumf: {
       id: "school:orez:triumf",
@@ -23,7 +22,6 @@ export const SCHOOL_OREZ = {
       isPassive: true,
       puCost: 1,
       krag: 1,
-      isStarter: true,
     },
     okrzyk_bitewny: {
       id: "school:orez:okrzyk_bitewny",

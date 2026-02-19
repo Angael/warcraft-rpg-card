@@ -8,6 +8,7 @@ export const abilitySchema = type({
   description: "string?",
   isPassive: "boolean?",
   puCost: "number>=0?",
+  granted: "boolean?",
   hasHelperNote: "boolean?",
   helperNote: "string?",
   source: "string?",

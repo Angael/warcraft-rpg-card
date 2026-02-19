@@ -1,7 +1,5 @@
-import {
-  type ClassAbilityBookEntry,
-  getClassAbilityBook,
-} from "@/data/abilities/classes/classAbilityBook";
+import type { ClassAbilityBookEntry } from "@/data/abilities/classes/classAbilityBook";
+import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { CLASS_ID, type ClassId, isClassId } from "@/types/enums";
 
 export interface SkillGrant {
@@ -24,6 +22,8 @@ export interface ClassStartingData {
   advancedSkills: SkillGrant[];
   /** Optional choice for advanced skills */
   advancedSkillChoice?: { options: SkillGrant[][]; pick: number };
+  /** Starter abilities by ID — always granted + pick-one choice group */
+  startingAbilities?: { alwaysGranted: string[]; choiceGroup: string[] };
 }
 
 export interface ClassStarterAbilities {
@@ -51,6 +51,14 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       { name: "Sztuki Walki", rank: 1 },
     ],
     advancedSkills: [{ name: "Mistrzostwo Broni Białej (MBB)", rank: 2 }],
+    startingAbilities: {
+      alwaysGranted: [
+        "school:furia:furia_gniew",
+        "school:orez:heroiczny_cios",
+        "school:orez:triumf",
+      ],
+      choiceGroup: [],
+    },
   },
   [CLASS_ID.paladyn]: {
     // Cechy: +2 WS, +2 SPT, +2 STA lub +2 CHA
@@ -71,6 +79,14 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       { name: "Mistrzostwo Broni Białej (MBB)", rank: 1 },
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
+    startingAbilities: {
+      alwaysGranted: ["school:dyscyplina:slowo_mocy_tarcza"],
+      choiceGroup: [
+        "school:swiatlo:swiete_swiatlo",
+        "school:swiatlo:uzdrowienie",
+        "school:pomsta:cios_krzyzowca",
+      ],
+    },
   },
   [CLASS_ID.lowca]: {
     // Cechy: +2 AGY, +2 PER, +2 CHA
@@ -93,6 +109,13 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
         [{ name: "Mistrzostwo Broni Strzeleckiej (MBS)", rank: 2 }],
       ],
       pick: 1,
+    },
+    startingAbilities: {
+      alwaysGranted: ["school:wladza_nad_zwierzetami:zwierzecy_towarzysz"],
+      choiceGroup: [
+        "school:strzelectwo:duchowy_strzal",
+        "school:przetrwanie:cios_mangusty",
+      ],
     },
   },
   [CLASS_ID.lotr]: {
@@ -119,6 +142,7 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       ],
       pick: 1,
     },
+    // lotr has no starter abilities
   },
   [CLASS_ID.kaplan]: {
     // Cechy: +4 SPT, +2 CHA
@@ -134,6 +158,14 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       { name: "Koncentracja", rank: 1 },
     ],
     advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
+    startingAbilities: {
+      alwaysGranted: ["school:dyscyplina:slowo_mocy_tarcza"],
+      choiceGroup: [
+        "school:swiatlo:swiete_swiatlo",
+        "school:swiatlo:uzdrowienie",
+        "school:cien:uderzenie_umyslu",
+      ],
+    },
   },
   [CLASS_ID.mnich]: {
     // Cechy: +3 AGY, +3 SPT
@@ -154,6 +186,14 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       { name: "Mistrzostwo Broni Białej (MBB)", rank: 1 },
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
+    startingAbilities: {
+      alwaysGranted: [],
+      choiceGroup: [
+        "school:chodzacy_po_wietrze:ognista_piesc",
+        "school:tkanie_mgiel:detoks",
+        "school:gorzelnik:cios_gasimy_swiatlo",
+      ],
+    },
   },
   [CLASS_ID.druid]: {
     // Cechy: +2 AGY, +2 SPT, +2 STA
@@ -173,6 +213,10 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       { name: "Mistrzostwo Broni Białej (MBB)", rank: 1 },
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
+    startingAbilities: {
+      alwaysGranted: ["school:odnowienie:orzezwienie"],
+      choiceGroup: [],
+    },
   },
   [CLASS_ID.szaman]: {
     // Cechy: +2 WS, +2 INT, +2 SPT
@@ -192,6 +236,13 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       { name: "Mistrzostwo Broni Białej (MBB)", rank: 1 },
       { name: "Sztuka Magiczna (SM)", rank: 1 },
     ],
+    startingAbilities: {
+      alwaysGranted: [
+        "school:harmonia_zywiolow:moc_duchow",
+        "school:powietrze:pocisk_blyskawic",
+      ],
+      choiceGroup: [],
+    },
   },
   [CLASS_ID.czarnoksieznik]: {
     // Cechy: +2 INT, +2 SPT, +2 STA lub +2 CHA
@@ -209,6 +260,13 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       { name: "Ukrycie", rank: 1 },
     ],
     advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
+    startingAbilities: {
+      alwaysGranted: [],
+      choiceGroup: [
+        "school:zniszczenie:pocisk_chaosu",
+        "school:demonologia:demoniczny_pocisk",
+      ],
+    },
   },
   [CLASS_ID.mag]: {
     // Cechy: +3 INT, +3 SPT
@@ -225,6 +283,13 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       { name: "Koncentracja", rank: 1 },
     ],
     advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
+    startingAbilities: {
+      alwaysGranted: ["school:ksiega_mocy_tajemnych:blysk"],
+      choiceGroup: [
+        "school:ksiega_ognia:kula_ognia",
+        "school:ksiega_mrozu:lodowy_pocisk",
+      ],
+    },
   },
 };
 
@@ -241,11 +306,37 @@ export const getClassStartingData = (
   return CLASS_STARTING_DATA_BY_ID[classId];
 };
 
+const lookupAbilityById = (abilityId: string): ClassAbilityBookEntry | null => {
+  const entry = ABILITY_REGISTRY_BY_ID[abilityId];
+  if (!entry) return null;
+  // Extract school name from the ID prefix (school:SCHOOL_ID:*)
+  const parts = abilityId.split(":");
+  const schoolName = parts.length >= 2 ? parts[1] : "";
+  return {
+    id: entry.id,
+    name: entry.name,
+    description: entry.description,
+    isPassive: entry.isPassive,
+    puCost: entry.puCost,
+    krag: null,
+    school: schoolName,
+  };
+};
+
 export const getClassStarterAbilities = (
   classId: string,
 ): ClassStarterAbilities => {
-  const book = getClassAbilityBook(classId);
-  const alwaysGranted = book.filter((a) => a.isStarter === true);
-  const choiceGroup = book.filter((a) => a.isStarter === "choice");
-  return { alwaysGranted: [...alwaysGranted], choiceGroup: [...choiceGroup] };
+  if (!isClassId(classId)) return { alwaysGranted: [], choiceGroup: [] };
+  const data = CLASS_STARTING_DATA[classId];
+  const ids = data.startingAbilities;
+  if (!ids) return { alwaysGranted: [], choiceGroup: [] };
+
+  const alwaysGranted = ids.alwaysGranted
+    .map(lookupAbilityById)
+    .filter((entry): entry is ClassAbilityBookEntry => entry !== null);
+  const choiceGroup = ids.choiceGroup
+    .map(lookupAbilityById)
+    .filter((entry): entry is ClassAbilityBookEntry => entry !== null);
+
+  return { alwaysGranted, choiceGroup };
 };

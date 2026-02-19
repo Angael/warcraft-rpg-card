@@ -21,7 +21,6 @@ export const SCHOOL_KSIEGA_MOCY_TAJEMNYCH = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: true,
     },
     tajemne_pociski: {
       id: "school:ksiega_mocy_tajemnych:tajemne_pociski",

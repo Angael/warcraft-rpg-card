@@ -13,7 +13,6 @@ export const SCHOOL_DEMONOLOGIA = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     przywolanie_impow: {
       id: "school:demonologia:przywolanie_impow",

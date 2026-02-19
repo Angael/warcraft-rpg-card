@@ -356,7 +356,6 @@ describe("classPathDecisions", () => {
         {
           optionId: "unlock-again",
           title: "unlock-again",
-          description: "unlock-again",
           grants: { abilitySchoolUnlocks: ["prawa_mikstur"] },
         },
       ],

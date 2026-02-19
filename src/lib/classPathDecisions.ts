@@ -208,7 +208,7 @@ const applyResolvedGrants = (
       } else {
         abilities.push({
           abilityId: resolvedAbility.abilityId,
-          puCost: 0,
+          granted: true,
           source: pathName,
         });
       }
@@ -453,7 +453,6 @@ export const applyPathDecisionSelection = (
     selectedOptions: selected.map((option) => ({
       optionId: option.optionId,
       title: option.title,
-      description: option.description ?? "",
       manualOnly: Boolean(option.manualOnly),
       selectedParameters: selectedParametersByOption[option.optionId] ?? {},
     })),

@@ -13,7 +13,6 @@ export const SCHOOL_CIEN = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     cien_wejrzenie_w_cienie: {
       id: "school:cien:cien_wejrzenie_w_cienie",

@@ -22,7 +22,6 @@ export const SCHOOL_TKANIE_MGIEL = {
       isPassive: false,
       puCost: 1,
       krag: 1,
-      isStarter: "choice",
     },
     mgla_wojny: {
       id: "school:tkanie_mgiel:mgla_wojny",
