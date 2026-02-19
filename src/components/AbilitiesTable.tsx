@@ -703,7 +703,15 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       {groupedAbilities.map((group) => {
         return (
           <Stack key={`${group.category}::${group.label}`} gap="xs">
-            <Text fw={600} c="dimmed" mt="sm">
+            <Text
+              fw={700}
+              size="lg"
+              c="dimmed"
+              ta="center"
+              mt="md"
+              tt="uppercase"
+              style={{ letterSpacing: "0.05em" }}
+            >
               {group.label}
             </Text>
             <Grid gutter="md">
@@ -749,11 +757,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                                 ? "Pasywna"
                                 : "Aktywna"}
                             </Badge>
-                            {resolvedAbility.source.trim() ? (
-                              <Badge variant="light" color="orange">
-                                {resolvedAbility.source}
-                              </Badge>
-                            ) : null}
                             {resolvedAbility.puCost && (
                               <Badge variant="outline" color="blue">
                                 {resolvedAbility.puCost} PU
