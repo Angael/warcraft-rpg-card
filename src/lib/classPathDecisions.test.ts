@@ -244,7 +244,7 @@ describe("classPathDecisions", () => {
     expect(
       applied.abilities.abilities.some(
         (ability) =>
-          ability.name === "Specjalizacja: Topory" &&
+          resolveAbility(ability).name === "Specjalizacja: Topory" &&
           ability.source === "Gladiator",
       ),
     ).toBe(true);
@@ -258,12 +258,12 @@ describe("classPathDecisions", () => {
 
     expect(
       replaced.abilities.abilities.some(
-        (ability) => ability.name === "Specjalizacja: Topory",
+        (ability) => resolveAbility(ability).name === "Specjalizacja: Topory",
       ),
     ).toBe(false);
     expect(
       replaced.abilities.abilities.some(
-        (ability) => ability.name === "Specjalizacja: Miecze",
+        (ability) => resolveAbility(ability).name === "Specjalizacja: Miecze",
       ),
     ).toBe(true);
   });

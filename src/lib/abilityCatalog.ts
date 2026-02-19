@@ -1,4 +1,5 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
+import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook";
 import type { Ability } from "@/types/schemas";
 
@@ -71,6 +72,19 @@ for (const raceBook of Object.values(RACE_ABILITY_BOOK_BY_ID)) {
         sourceLabel: "Pochodzenie",
       });
     }
+  }
+}
+
+// Path abilities
+for (const collection of ALL_PATH_ABILITIES) {
+  for (const ability of Object.values(collection)) {
+    registerAbility(ability.id, {
+      name: ability.name,
+      description: ability.description,
+      isPassive: ability.isPassive,
+      puCost: ability.puCost,
+      sourceLabel: "Ścieżka",
+    });
   }
 }
 

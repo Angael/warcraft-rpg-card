@@ -1,3 +1,4 @@
+import { PATH_GLADIATOR_ABILITIES } from "@/data/abilities/paths/wojownik/gladiator";
 import type { ClassPathDefinition } from "@/data/paths/types";
 import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 
@@ -53,14 +54,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           description:
             "Kiedy korzystasz z samych mieczy, twoje szanse na Paradę i Unik rosną o 4+1/20 WS.",
           grants: {
-            abilities: [
-              {
-                name: "Specjalizacja: Miecze",
-                description:
-                  "Kiedy korzystasz z samych mieczy, twoje szanse na Paradę i Unik rosną o 4+1/20 WS.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.specjalizacja_miecze],
           },
         },
         {
@@ -69,14 +63,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           description:
             "Kiedy wykonujesz atak podstawowy młotem, jego obrażenia penetrują dodatkowo 1 punkt Pancerza.",
           grants: {
-            abilities: [
-              {
-                name: "Specjalizacja: Młoty",
-                description:
-                  "Kiedy wykonujesz atak podstawowy młotem, jego obrażenia penetrują dodatkowo 1 punkt Pancerza.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.specjalizacja_mloty],
           },
         },
         {
@@ -85,14 +72,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           description:
             "Atak podstawowy przy użyciu topora, który trafił w zakresie 01-08, będzie zadawał 200% obrażeń.",
           grants: {
-            abilities: [
-              {
-                name: "Specjalizacja: Topory",
-                description:
-                  "Atak podstawowy przy użyciu topora, który trafił w zakresie 01-08, będzie zadawał 200% obrażeń.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.specjalizacja_topory],
           },
         },
         {
@@ -101,14 +81,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           description:
             "Ataki podstawowe wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele w zasięgu 2,5 jednostki.",
           grants: {
-            abilities: [
-              {
-                name: "Specjalizacja: Broń Drzewcowa",
-                description:
-                  "Ataki podstawowe wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele w zasięgu 2,5 jednostki.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.specjalizacja_bron_drzewcowa],
           },
         },
       ],
@@ -124,14 +97,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           description:
             "Jeśli korzystasz z tarczy, jej szansa na blok rośnie o 5, a twój Pancerz o 1.",
           grants: {
-            abilities: [
-              {
-                name: "Specjalizacja: Tarcze",
-                description:
-                  "Jeśli korzystasz z tarczy, jej szansa na blok rośnie o 5, a twój Pancerz o 1.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.specjalizacja_tarcze],
           },
         },
         {
@@ -141,12 +107,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
             "Jeśli oba twoje ataki podstawowe trafiły, możesz wyprowadzić kolejny atak podstawowy ze zmniejszoną szansą trafienia.",
           grants: {
             abilities: [
-              {
-                name: "Specjalizacja: Bliźniacze Ostrza",
-                description:
-                  "Jeśli oba twoje ataki podstawowe trafiły, możesz wyprowadzić kolejny atak podstawowy ze zmniejszoną szansą trafienia.",
-                isPassive: true,
-              },
+              PATH_GLADIATOR_ABILITIES.specjalizacja_blizniacze_ostrza,
             ],
           },
         },
@@ -156,14 +117,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           description:
             "Jeśli korzystasz z jednej broni dwuręcznej, obrażenia „Heroicznego Ciosu” rosną.",
           grants: {
-            abilities: [
-              {
-                name: "Specjalizacja: Wielkie Ostrze",
-                description:
-                  "Jeśli korzystasz z jednej broni dwuręcznej, obrażenia „Heroicznego Ciosu” rosną.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.specjalizacja_wielkie_ostrze],
           },
         },
         {
@@ -172,14 +126,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           description:
             "Użycie okrzyku bojowego zwiększa obrażenia kolejnego trafionego ataku podstawowego lub szarży.",
           grants: {
-            abilities: [
-              {
-                name: "Ulubieniec Tłumu",
-                description:
-                  "Użycie okrzyku bojowego zwiększa obrażenia kolejnego trafionego ataku podstawowego lub szarży.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.ulubieniec_tlumu],
           },
         },
       ],
@@ -211,14 +158,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           title: "Dodatkowy punkt Gniewu na start walki",
           description: "Zaczynasz każdą walkę z 1 dodatkowym punktem Gniewu.",
           grants: {
-            abilities: [
-              {
-                name: "Dodatkowy punkt Gniewu na start walki",
-                description:
-                  "Zaczynasz każdą walkę z 1 dodatkowym punktem Gniewu.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.dodatkowy_gniew_na_start],
           },
         },
         {
@@ -261,14 +201,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
             "Jeśli w promieniu 8-1/10 CHA [min. 2,5 j.] jest tylko jeden wróg, twoja szansa na wszystkie akcje wymierzone przeciw niemu rośnie o 6, a także generujesz dodatkowo 1 punkt Gniewu na koniec tury. Zwiększa STR o 2 i CHA o 2.",
           grants: {
             statBonuses: { STR: 2, CHA: 2 },
-            abilities: [
-              {
-                name: "Mistrz Areny",
-                description:
-                  "Jeśli w promieniu 8-1/10 CHA [min. 2,5 j.] jest tylko jeden wróg, twoja szansa na wszystkie akcje wymierzone przeciw niemu rośnie o 6, a także generujesz dodatkowo 1 punkt Gniewu na koniec tury.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.mistrz_areny],
           },
         },
       ],
@@ -284,14 +217,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           description:
             "Ataki podstawowe generują dodatkowo 1 punkt Gniewu i utrudniają Paradę przeciwnika.",
           grants: {
-            abilities: [
-              {
-                name: "Ostrze Gniewu",
-                description:
-                  "Ataki podstawowe generują dodatkowo 1 punkt Gniewu i utrudniają Paradę przeciwnika.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.ostrze_gniewu],
           },
         },
         {
@@ -300,14 +226,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           description:
             "Kolejne ataki podstawowe mogą ignorować pancerz celu, z limitem kumulacji.",
           grants: {
-            abilities: [
-              {
-                name: "Rozdzierające Uderzenia",
-                description:
-                  "Kolejne ataki podstawowe mogą ignorować pancerz celu, z limitem kumulacji.",
-                isPassive: true,
-              },
-            ],
+            abilities: [PATH_GLADIATOR_ABILITIES.rozdzierajace_uderzenia],
           },
         },
       ],

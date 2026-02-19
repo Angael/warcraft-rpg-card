@@ -1,0 +1,17 @@
+import type { PathAbilityDefinition } from "./types";
+
+export type { PathAbilityDefinition } from "./types";
+
+export { PATH_DRUID_KLA_ABILITIES } from "./druid/druid_kla";
+export { PATH_GLADIATOR_ABILITIES } from "./wojownik/gladiator";
+export { PATH_TRUCICIEL_ABILITIES } from "./lotr/truciciel";
+
+import { PATH_DRUID_KLA_ABILITIES } from "./druid/druid_kla";
+import { PATH_TRUCICIEL_ABILITIES } from "./lotr/truciciel";
+import { PATH_GLADIATOR_ABILITIES } from "./wojownik/gladiator";
+
+export const ALL_PATH_ABILITIES: Record<string, PathAbilityDefinition>[] = [
+  PATH_GLADIATOR_ABILITIES,
+  PATH_TRUCICIEL_ABILITIES,
+  PATH_DRUID_KLA_ABILITIES,
+];

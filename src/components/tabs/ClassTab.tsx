@@ -95,9 +95,7 @@ const formatOptionEffects = (option: PathDecisionOption): string[] => {
   }
 
   for (const abilityGrant of grants.abilities ?? []) {
-    const abilityName = abilityGrant.ability?.name ?? abilityGrant.name;
-    if (!abilityName) continue;
-    effects.push(`Zdolność: ${abilityName}`);
+    effects.push(`Zdolność: ${abilityGrant.name}`);
   }
 
   for (const schoolId of grants.abilitySchoolUnlocks ?? []) {

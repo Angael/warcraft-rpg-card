@@ -1,4 +1,5 @@
 import type { ClassAbilityDefinition } from "@/data/abilities/classes/classAbilityBook";
+import type { PathAbilityDefinition } from "@/data/abilities/paths";
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
 import type { SkillGrant } from "@/types/grants";
 
@@ -9,12 +10,7 @@ export interface PathDecisionOptionGrant {
     amount: number;
   }>;
   skills?: SkillGrant[];
-  abilities?: Array<{
-    name?: string;
-    description?: string;
-    isPassive?: boolean;
-    ability?: ClassAbilityDefinition;
-  }>;
+  abilities?: Array<ClassAbilityDefinition | PathAbilityDefinition>;
   abilitySchoolUnlocks?: AbilitySchoolId[];
   resourceMaxBonuses?: Partial<{
     health: number;
