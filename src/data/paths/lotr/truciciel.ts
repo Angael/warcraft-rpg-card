@@ -24,11 +24,11 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
               SCHOOL_ZABOJSTWO.abilities.trucizny_na_bronie,
               SCHOOL_PRAWA_MIKSTUR.abilities.specyficzne_wywary,
               SCHOOL_PRAWA_MIKSTUR.abilities.doswiadczenie_polowe,
-              PATH_TRUCICIEL_ABILITIES.trwale_trucizny,
-            ],
-          },
-        },
-      ],
+              PATH_TRUCICIEL_ABILITIES.trwale_trucizny
+            ]
+          }
+        }
+      ]
     },
     {
       level: 4,
@@ -41,11 +41,11 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           grants: {
             abilities: [
               PATH_TRUCICIEL_ABILITIES.zestaw_malego_alchemika,
-              PATH_TRUCICIEL_ABILITIES.dodatkowe_mikstury_1,
-            ],
-          },
-        },
-      ],
+              PATH_TRUCICIEL_ABILITIES.dodatkowe_mikstury_1
+            ]
+          }
+        }
+      ]
     },
     {
       level: 9,
@@ -56,18 +56,18 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           optionId: "truciciel-dlugotrwale-trucizny",
           title: "Długotrwałe Trucizny",
           grants: {
-            abilities: [PATH_TRUCICIEL_ABILITIES.dlugotrwale_trucizny],
-          },
+            abilities: [PATH_TRUCICIEL_ABILITIES.dlugotrwale_trucizny]
+          }
         },
         {
           optionId: "truciciel-wytrwaly-zielarz",
           title: "Wytrwały Zielarz",
           grants: {
             statBonuses: { INT: 3 },
-            abilities: [PATH_TRUCICIEL_ABILITIES.wytrwaly_zielarz],
-          },
-        },
-      ],
+            abilities: [PATH_TRUCICIEL_ABILITIES.wytrwaly_zielarz]
+          }
+        }
+      ]
     },
     {
       level: 13,
@@ -78,17 +78,17 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           optionId: "truciciel-lepsze-trucizny",
           title: "Lepsze Trucizny",
           grants: {
-            abilities: [PATH_TRUCICIEL_ABILITIES.lepsze_trucizny],
-          },
+            abilities: [PATH_TRUCICIEL_ABILITIES.lepsze_trucizny]
+          }
         },
         {
           optionId: "truciciel-prawdziwy-alchemik",
           title: "Prawdziwy Alchemik",
           grants: {
-            abilities: [PATH_TRUCICIEL_ABILITIES.prawdziwy_alchemik],
-          },
-        },
-      ],
+            abilities: [PATH_TRUCICIEL_ABILITIES.prawdziwy_alchemik]
+          }
+        }
+      ]
     },
     {
       level: 16,
@@ -102,32 +102,32 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
             {
               parameterId: "selectedCharacteristicA",
               label: "Wybierz cechę (+2, wybór 1/3)",
-              kind: "characteristic",
+              kind: "characteristic"
             },
             {
               parameterId: "selectedCharacteristicB",
               label: "Wybierz cechę (+2, wybór 2/3)",
-              kind: "characteristic",
+              kind: "characteristic"
             },
             {
               parameterId: "selectedCharacteristicC",
               label: "Wybierz cechę (+2, wybór 3/3)",
-              kind: "characteristic",
-            },
+              kind: "characteristic"
+            }
           ],
           grants: {
             selectedCharacteristicBonuses: [
               { parameterId: "selectedCharacteristicA", amount: 2 },
               { parameterId: "selectedCharacteristicB", amount: 2 },
-              { parameterId: "selectedCharacteristicC", amount: 2 },
+              { parameterId: "selectedCharacteristicC", amount: 2 }
             ],
             abilities: [
               PATH_TRUCICIEL_ABILITIES.zatruta_precyzja,
-              PATH_TRUCICIEL_ABILITIES.dodatkowe_mikstury_2_3,
-            ],
-          },
-        },
-      ],
+              PATH_TRUCICIEL_ABILITIES.dodatkowe_mikstury_2_3
+            ]
+          }
+        }
+      ]
     },
     {
       level: 21,
@@ -138,17 +138,17 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           optionId: "truciciel-przygotowany-truciciel",
           title: "Przygotowany Truciciel",
           grants: {
-            abilities: [PATH_TRUCICIEL_ABILITIES.przygotowany_truciciel],
-          },
+            abilities: [PATH_TRUCICIEL_ABILITIES.przygotowany_truciciel]
+          }
         },
         {
           optionId: "truciciel-niesamowity-konsument",
           title: "Niesamowity Konsument",
           grants: {
-            abilities: [PATH_TRUCICIEL_ABILITIES.niesamowity_konsument],
-          },
-        },
-      ],
-    },
-  ],
+            abilities: [PATH_TRUCICIEL_ABILITIES.niesamowity_konsument]
+          }
+        }
+      ]
+    }
+  ]
 };

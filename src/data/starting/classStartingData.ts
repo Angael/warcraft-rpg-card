@@ -160,7 +160,6 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     startingAbilities: {
       alwaysGranted: ["school:dyscyplina:slowo_mocy_tarcza"],
       choiceGroup: [
-        "school:swiatlo:swiete_swiatlo",
         "school:swiatlo:uzdrowienie",
         "school:cien:uderzenie_umyslu",
       ],
