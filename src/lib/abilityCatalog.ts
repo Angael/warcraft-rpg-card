@@ -171,7 +171,7 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
         : normalizeNonNegative(ability.puCost ?? catalogEntry?.puCost ?? 0),
     hasHelperNote: ability.hasHelperNote ?? false,
     helperNote: ability.helperNote ?? "",
-    source: ability.source ?? derived?.label ?? "",
+    source: derived?.label ?? "",
     sourceCategory: derived?.category ?? "custom",
   };
 };

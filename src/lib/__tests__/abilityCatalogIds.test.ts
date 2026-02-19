@@ -66,9 +66,7 @@ describe("ability ID format by category", () => {
         for (const ability of book.baseAbilities) {
           if (!ability.id) continue;
           if (!ability.id.startsWith("race:")) {
-            violations.push(
-              `${raceId}: ${ability.id} — missing race: prefix`,
-            );
+            violations.push(`${raceId}: ${ability.id} — missing race: prefix`);
           }
         }
       }
