@@ -13,7 +13,7 @@ This is a Vite + React + TypeScript app for a Warcraft RPG character card.
 - `src/lib/` stores shared calculations and utilities.
 - `src/lib/grants.ts` contains `applyGrants()` — a pure function that applies stat/skill/ability grants to a character.
 - `src/data/starting/` contains starting data for character creation:
-  - `classStartingData.ts` — per-class stat bonuses, skills, abilities, and free PU.
+  - `classStartingData.ts` — per-class stat bonuses, skills, free PU, and `startingAbilities` (ability IDs for `alwaysGranted` + `choiceGroup`). `getClassStarterAbilities()` resolves IDs to full ability entries.
   - `raceStartingData.ts` — per-race and per-origin stat bonuses and skills.
 - `src/data/abilities/classes/classAbilityBook.ts` — class -> school mapping and flattened class ability listing API.
 - `src/data/abilities/classes/classSchoolMap.ts` — canonical mapping from `ClassId` to `AbilitySchoolId[]`.
@@ -89,7 +89,7 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
   - `name`: user-facing school name,
   - `abilities`: object map `abilityId -> ability`.
 - Ability object shape (inside school `abilities`):
-  - `id`, `name`, `description`, `isPassive`, `puCost`, `krag`, optional `isStarter`.
+  - `id`, `name`, `description`, `isPassive`, `puCost`, `krag`.
 - `ABILITY_SCHOOLS_BY_ID` in `src/data/abilities/classes/schools/index.ts` must use snake_case keys that match each school `id`.
 
 ### Path Ability Definitions
@@ -98,9 +98,18 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
 - **ID pattern**: `path:<classSlug>:<pathSlug>:<abilitySlug>` (e.g. `path:wojownik:gladiator:specjalizacja_miecze`).
 - `PathAbilityDefinition` type is in `src/data/abilities/paths/types.ts` — simpler than `ClassAbilityDefinition` (no `krag`, no `isStarter`).
 - `ALL_PATH_ABILITIES` in `src/data/abilities/paths/index.ts` aggregates all collections for catalog registration.
-- Path abilities are registered in `src/lib/abilityCatalog.ts` with `sourceLabel: "Ścieżka"`.
+- Path abilities are registered in `src/lib/abilityCatalog.ts`. Source labels are derived at runtime from ability IDs via `deriveAbilitySource()` — no explicit `sourceLabel` needed.
 - In path decision files (`src/data/paths/`), reference path abilities by object: `{ ability: PATH_X_ABILITIES.y }` (same pattern as school ability references).
 - Integrity tests in `src/data/abilities/paths/__tests__/pathAbilitiesIntegrity.test.ts` verify unique IDs, `path:*` pattern, and catalog registration.
+
+### Ability Catalog
+- `src/lib/abilityCatalog.ts` manages the global ability registry (`ABILITY_REGISTRY_BY_ID`).
+- `deriveAbilitySource(abilityId)` parses ability ID prefixes to determine source category and label at runtime:
+  - `race:RACE_ID:*` → race source
+  - `origin:RACE_ID:ORIGIN:*` → origin source
+  - `path:CLASS_ID:PATH:*` → path source
+  - `school:SCHOOL_ID:*` → school source
+- Abilities with `granted: true` flag are resolved with `puCost: 0` (free abilities from race/origin/class/path grants).
 
 ### Class Ability Book API
 - `CLASS_ABILITY_BOOK` should remain a simple `ClassId -> AbilitySchoolId[]` map (no fallback mapping helpers).
@@ -132,8 +141,6 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
 - When adding a new file to any ability directory (schools, paths, race books), **add it to the aggregator index** — filesystem coverage tests will fail if a file exports abilities but isn't registered.
 
 ## TODO
-- ~~Unify ability IDs across all system-granted abilities (race/origin/class/path/grants), not only class-school abilities.~~ Done for school and path abilities. Race/origin abilities use auto-generated IDs (name-slug based).
 - Race/origin abilities still use runtime-generated IDs from name slugs (`withEntryIds()` in `raceAbilityBook.ts`). Consider migrating these to explicit IDs in the book files for full stability.
-- Revisit key-derived ID auto-generation for ability maps (e.g. deriving `id` from object key) only after introducing a type-safe pattern that does not widen keys via `Record<string, ...>`.
-- ~~Abilities currently authored inline in path/grant definitions (e.g. `Trwałe Trucizny`) are still treated as custom.~~ Done — all path abilities extracted to dedicated files with stable IDs.
 - Rule: every ability defined in this app's source code must exist in the registry and be referenceable by ID.
+- See `docs/MVP.md` for critical MVP requirements and remaining work.
