@@ -13,6 +13,7 @@ import {
   resolveAbility,
 } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
+import { CLASS_ID, isAbilitySchoolId } from "@/types/enums";
 import type { Ability } from "@/types/schemas";
 import {
   ActionIcon,
@@ -344,6 +345,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const unlockedClassAbilitySchools = useCharacterStore(
     (state) => state.character.abilities.unlockedClassAbilitySchools,
   );
+  const unlockedClassAbilityCircles = useCharacterStore(
+    (state) => state.character.abilities.unlockedClassAbilityCircles,
+  );
 
   const [filter, setFilter] = useState<AbilityFilter>("all");
   const [query, setQuery] = useState("");
@@ -453,6 +457,24 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     () => getClassAbilityBook(classId, unlockedClassAbilitySchools),
     [classId, unlockedClassAbilitySchools],
   );
+
+  const classBookFilteredByCircle = useMemo(() => {
+    const isTalentGatedClass =
+      classId === CLASS_ID.wojownik ||
+      classId === CLASS_ID.lotr ||
+      classId === CLASS_ID.druid;
+
+    if (!isTalentGatedClass) return classBook;
+
+    return classBook.filter((entry) => {
+      if (!entry.krag || entry.krag <= 2) return true;
+      const parts = entry.id.split(":");
+      const schoolId = parts[1];
+      if (!schoolId || !isAbilitySchoolId(schoolId)) return true;
+      const unlockedCircle = unlockedClassAbilityCircles[schoolId] ?? 0;
+      return unlockedCircle >= entry.krag;
+    });
+  }, [classBook, classId, unlockedClassAbilityCircles]);
   const selectedOrigin = useMemo(() => {
     if (!raceBook || !originId) return null;
     return (
@@ -490,11 +512,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         ]
       : [];
 
-    const classCandidates: AbilityBookCandidate[] = classBook.map((entry) => ({
-      sourceType: "class",
-      sourceLabel: `Klasa: ${characterClass || "Nieznana"}`,
-      ...entry,
-    }));
+    const classCandidates: AbilityBookCandidate[] =
+      classBookFilteredByCircle.map((entry) => ({
+        sourceType: "class",
+        sourceLabel: `Klasa: ${characterClass || "Nieznana"}`,
+        ...entry,
+      }));
 
     const dedupedClassCandidates = [...classCandidates].filter(
       (candidate, index, list) =>
@@ -506,7 +529,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     );
 
     return [...raceCandidates, ...dedupedClassCandidates];
-  }, [raceBook, selectedOrigin, classBook, characterClass]);
+  }, [raceBook, selectedOrigin, classBookFilteredByCircle, characterClass]);
 
   const addedAbilityIdentitySet = useMemo(() => {
     return new Set(

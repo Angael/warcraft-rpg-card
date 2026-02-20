@@ -33,11 +33,13 @@ Implement class talent decisions (Wojownik, Łotr, Druid) as auto-applied grants
   - [x] Add support for changing talent choice (rollback + reapply)
   - [x] Show pending talent alerts in `ExperiencePanel`
   - [x] Recalculate pending talents on creation/level changes/path updates
-- [ ] M6: Wire talent effects into skill chance calculation and abilities filtering by school circle
+- [x] M6: Wire talent effects into skill chance calculation and abilities filtering by school circle
   - [x] Skill chance now includes hidden talent bonus (`skillChanceBonusesByKey`)
-  - [ ] Filter class abilities by unlocked school circle in `AbilitiesTable`
+  - [x] Filter class abilities by unlocked school circle in `AbilitiesTable`
   - [x] Show armor bonus from talents near armor field in `CombatTab`
-- [ ] M7: Tests, migrations, cleanup
+- [x] M7: Tests, migrations, cleanup
+  - [x] Add talent decision engine tests
+  - [x] Keep backward-compatible migration defaults in store normalization
 
 ## Functional checklist
 
