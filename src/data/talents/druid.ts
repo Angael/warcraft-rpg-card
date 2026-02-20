@@ -12,7 +12,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "wieksze_orzezwienie",
         title: "Wieksze Orzezwienie",
         description:
-          "Runtime: Orzezwienie ma krotszy cooldown i przywraca dodatkowa Energie celowi.",
+          "Orzeźwienia można teraz użyć raz na 3 tury. Przywraca dodatkowo 2 punkt Energii celowi.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.wieksze_orzezwienie] },
       },
@@ -20,7 +20,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "symbioza",
         title: "Symbioza",
         description:
-          "Runtime: Orzezwienie przywraca Energie sojusznikowi i Druidowi oraz usuwa koszt Energii.",
+          "Orzeźwienia można teraz użyć raz na 5 tur, ale przywraca Energię zarówno sojusznikowi, jak i rzucającemu Druidowi. Usuwa koszt Energii tej zdolności.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.symbioza] },
       },
@@ -28,7 +28,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "naturalna_korelacja",
         title: "Naturalna Korelacja",
         description:
-          "Runtime: Orzezwienie moze dzialac w formie zwierzecej i wzmacnia kolejny atak podstawowy.",
+          "Orzeźwienia można użyć w formie zwierzęcej. Po rzuceniu Orzeźwienia szansa na sukces kolejnego ataku podstawowego jest zwiększona o +10, a jego obrażenia o +1/20 SPT.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.naturalna_korelacja] },
       },
@@ -36,7 +36,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "oczyszczajace_wody",
         title: "Oczyszczajace Wody",
         description:
-          "Runtime: Orzezwienie dodatkowo oczyszcza i przywraca Zycie celowi.",
+          "Orzeźwienie powoduje na celu efekt oczyszczenie i przywrócenie mu 1d4 punktów Życia.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.oczyszczajace_wody] },
       },
@@ -50,7 +50,8 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
       {
         optionId: "straznik_rownowagi",
         title: "Straznik Rownowagi",
-        description: "Odblokowuje Krag III Rownowagi (+5 szansy runtime).",
+        description:
+          "Pozwala na wykupienie zdolności Kręgu III typu Równowagi. Zwiększa szansę na sukces wszystkich zdolności typu Równowagi o 5.",
         isPassive: true,
         grants: {
           abilities: [DRUID_TALENT_ABILITIES.straznik_rownowagi],
@@ -63,7 +64,8 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
       {
         optionId: "druid_pazura",
         title: "Druid Pazura",
-        description: "Odblokowuje Krag III Dzikosci (+5 szansy runtime).",
+        description:
+          "Pozwala na wykupienie zdolności Kręgu III typu Dzikość. Zwiększa szansę na sukces wszystkich zdolności typu Dzikość o 5.",
         isPassive: true,
         grants: {
           abilities: [DRUID_TALENT_ABILITIES.druid_pazura],
@@ -76,7 +78,8 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
       {
         optionId: "wielki_uzdrowiciel",
         title: "Wielki Uzdrowiciel",
-        description: "Odblokowuje Krag III Odnowienia (+5 szansy runtime).",
+        description:
+          "Pozwala na wykupienie zdolności Kręgu III typu Odnowienie. Zwiększa szansę na sukces wszystkich zdolności typu Odnowienie o 5.",
         isPassive: true,
         grants: {
           abilities: [DRUID_TALENT_ABILITIES.wielki_uzdrowiciel],
@@ -97,7 +100,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "kompost",
         title: "Kompost",
         description:
-          "Runtime: zadanie obrazen wzmacnia kolejna zdolnosc leczaca.",
+          "Zadanie obrażeń wrogowi zwiększa skuteczność kolejnej zdolności leczącej o +3 lub +1 w przypadku efektów: obszarowe, pierścień, stożek, rozbłysk (efekt nie kumuluje się).",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.kompost] },
       },
@@ -105,7 +108,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "oczy_ziemi",
         title: "Oczy Ziemi",
         description:
-          "Runtime warunkowy: przy Ksiezycu bonus do krytyka, przy Sloncu bonus do maksymalnego Zycia.",
+          "Kiedy na niebie świeci Księżyc, twoja szansa na obrażenia krytyczne rośnie o 4%, a kiedy świeci Słońce, twoje maksymalne Życie rośnie o 4.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.oczy_ziemi] },
       },
@@ -126,7 +129,8 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
       {
         optionId: "niebieskie_dziecko",
         title: "Niebieskie Dziecko",
-        description: "Runtime: Ksiezycowy Ogien leczy rzucajacego.",
+        description:
+          "Księżycowy Ogień przywraca rzucającemu 1d4+1/20 SPT punkty Życia.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.niebieskie_dziecko] },
       },
@@ -134,7 +138,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "zwierzeca_dusza",
         title: "Zwierzeca Dusza",
         description:
-          "Runtime: transformacje moga byc aktywowane jako akcja darmowa (z limitem).",
+          "Kiedy używasz zdolności typu transformacja, możesz użyć jej jako akcji darmowej – efekt ten może aktywować się nie częściej niż raz na 2 tury.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.zwierzeca_dusza] },
       },
@@ -142,7 +146,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "oslona_dziczy",
         title: "Oslona Dziczy",
         description:
-          "Runtime: przy niskim zyciu daje Oslone i warunkowa regeneracje.",
+          "Kiedy życie Druida spada poniżej 1/3 maksymalnej wartości, otrzymuje 4d4+4 punktów Osłony. Na początku twojej kolejnej tury, jeśli nie zostanie ona zniszczona, Druid regeneruje punkty Życia o jej pozostałej wartości. Może aktywować się raz na godzinę.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.oslona_dziczy] },
       },
@@ -162,8 +166,8 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
     options: [
       {
         optionId: "potega_znakow",
-        title: "Potega Znakow",
-        description: "Runtime: Znak moze objac 2 sojusznikow.",
+        title: "Potęga Znaków",
+        description: "Działaniem Znaku można teraz objąć 2 sojuszników.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.potega_znakow] },
       },
@@ -171,7 +175,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "bardzo_gwaltowny_wzrost",
         title: "Bardzo Gwaltowny Wzrost",
         description:
-          "Runtime: wariant Gwaltownego Wzrostu z dodatkowym leczeniem, kosztem i cooldownem.",
+          "Możesz sprawić, by twój następny „Gwałtowny Wzrost” przywrócił dodatkowo 2d8+4 punktów Życia, ale posiadał koszt zwiększony o 3 Energii. Po użyciu „Gwałtownego Wzrostu” w taki sposób, nie możesz użyć go ponownie przez 3 tury.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.bardzo_gwaltowny_wzrost] },
       },
@@ -179,7 +183,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "konstelacja",
         title: "Konstelacja",
         description:
-          "Runtime: przy wysokiej Energii zdolnosci ofensywne zadaja dodatkowe obrazenia.",
+          "Kiedy masz więcej niż 2/3 maksymalnych zasobów Energii, twoje zdolności zadające obrażenia zadają dodatkowo 2+1/20 SPT obrażeń.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.konstelacja] },
       },
@@ -187,7 +191,7 @@ export const DRUID_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "dzikie_odnowienie",
         title: "Dzikie Odnowienie",
         description:
-          "Runtime: Dzika Regeneracja staje sie stanem i traci koszt Energii.",
+          "„Dzika Regeneracja” staje się typem „stan”, trwającym do momentu utraty przytomności lub wyjścia z formy zwierzęcej. Usuwa koszt Energii zdolności.",
         isPassive: true,
         grants: { abilities: [DRUID_TALENT_ABILITIES.dzikie_odnowienie] },
       },

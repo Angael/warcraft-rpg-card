@@ -27,7 +27,7 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "czesty_konsument",
         title: "Czesty Konsument",
         description:
-          "Talent zadaniowy. Runtime: po spelnieniu warunku mikstury przywracaja o 50% wiecej Zycia i Energii.",
+          "Talent zadaniowy: wypij 10 mikstur wytworzonych na drodze Alchemii. Nagroda: wypicie mikstury przywraca o 50% więcej Życia i Energii.",
         isPassive: true,
         grants: { abilities: [LOTR_TALENT_ABILITIES.czesty_konsument] },
       },
@@ -60,7 +60,8 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
       {
         optionId: "cichy_ale_zabojczy",
         title: "Cichy, ale Zabojczy",
-        description: "Odblokowuje Krag III Zabojstwa (+5 szansy runtime).",
+        description:
+          "Umożliwia wykupienie zdolności Kręgu 3 typu „Zabójstwo”. Daje +5 bonusu szansy na sukces umiejętności typu „Zabójstwo”.",
         isPassive: true,
         grants: {
           abilities: [LOTR_TALENT_ABILITIES.cichy_ale_zabojczy],
@@ -74,7 +75,7 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "zabojca_cieni",
         title: "Zabojca Cieni",
         description:
-          "Odblokowuje Krag III Mistrzostwa Cieni (+5 szansy runtime).",
+          "Umożliwia wykupienie zdolności Kręgu 3 typu „Mistrzostwo Cieni”. Daje +5 bonusu szansy na sukces umiejętności typu „Mistrzostwo Cieni”.",
         isPassive: true,
         grants: {
           abilities: [LOTR_TALENT_ABILITIES.zabojca_cieni],
@@ -87,7 +88,8 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
       {
         optionId: "najwiekszy_szermierz",
         title: "Najwiekszy Szermierz na calym Azeroth",
-        description: "Odblokowuje Krag III Walki (+5 szansy runtime).",
+        description:
+          "Umożliwia wykupienie zdolności Kręgu 3 typu „Walka”. Daje +5 bonusu szansy na sukces umiejętności typu „Walka”.",
         isPassive: true,
         grants: {
           abilities: [LOTR_TALENT_ABILITIES.najwiekszy_szermierz],
@@ -119,7 +121,7 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "szybka_trutka",
         title: "Szybka Trutka",
         description:
-          "Runtime: zatrucie broni jako darmowa akcja (z limitem) i +1 Punkt Przygotowania.",
+          "Możesz użyć zatrucia broni zapewnianego przez „Trucizny na Bronie” jako akcji darmowej. Efektu tego możesz użyć nie częściej niż 3 razy na minutę. Zyskujesz dodatkowo 1 Punkt Przygotowania.",
         isPassive: true,
         grants: {
           pointsBonuses: { preparationPoints: 1 },
@@ -130,14 +132,15 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "popychadlo",
         title: "Popychadlo",
         description:
-          "Aktywna zdolnosc odrzucenia celu z dodatkowymi efektami runtime.",
+          "Jeśli atak podstawowy wzmocniony pchnięciem trafi wroga [dużego lub mniejszego], odrzuca go o 1d3 jednostki w tył. Może wywołać to u Ciebie i twoich sojuszników atak okazji. Jeśli wróg trafi w inną istotę lub przeszkodę, otrzyma dodatkowo d4 prawdziwych obrażeń.",
         isPassive: false,
         grants: { abilities: [LOTR_TALENT_ABILITIES.popychadlo] },
       },
       {
         optionId: "grupowe_ukrycie",
         title: "Grupowe Ukrycie",
-        description: "Runtime: Ukrycie obejmuje sojusznikow w poblizu.",
+        description:
+          "Ukrycie Łotra może zadziałać też na wszystkich jego sojuszników w zasięgu 3 jednostek. Grupę łatwiej jest wykryć za każdego dodatkowego członka [o 5].",
         isPassive: true,
         grants: { abilities: [LOTR_TALENT_ABILITIES.grupowe_ukrycie] },
       },
@@ -159,14 +162,15 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "przewaga",
         title: "Przewaga",
         description:
-          "Runtime: zwiekszony zasieg Szarzy i interakcja z Gwiazdami Cieni.",
+          "Zwiększa zasięg akcji „Szarża” o 1. W czasie wykonywania Szarży można rzucić we wroga zdolność „Gwiazdy Cieni”, jednak z modyfikatorem szansy na sukces -10.",
         isPassive: true,
         grants: { abilities: [LOTR_TALENT_ABILITIES.przewaga] },
       },
       {
         optionId: "pewny_krok_i_reka_na_spluwie",
         title: "Pewny krok i reka na spluwie",
-        description: "Runtime: dodatkowy strzal po ruchu.",
+        description:
+          "Jeśli w przeciągu tury wykonałeś przynajmniej 1 akcję „Ruch”, na jej koniec możesz wyprowadzić pojedynczy strzał podstawowy we wroga w zasięgu.",
         isPassive: true,
         grants: {
           abilities: [LOTR_TALENT_ABILITIES.pewny_krok_i_reka_na_spluwie],
@@ -183,14 +187,15 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "skupienie_cieni",
         title: "Skupienie Cieni",
         description:
-          "Runtime: modyfikuje koszty zdolnosci po wejsciu w Ukrycie.",
+          "Wejście w „Ukrycie” zmniejsza koszt następnego użycia dowolnej Zdolności o połowę. Zniknięcie staje się akcją darmową, ale jego koszt rośnie do 4 Energii.",
         isPassive: true,
         grants: { abilities: [LOTR_TALENT_ABILITIES.skupienie_cieni] },
       },
       {
         optionId: "brudne_sztuczki",
         title: "Brudne Sztuczki",
-        description: "Runtime: modyfikuje Garote i Cios ponizej pasa.",
+        description:
+          "Usuwa koszt Energii „Garoty” i „Ciosu poniżej pasa”. Od teraz te zdolności zadają obrażenia prawdziwe.",
         isPassive: true,
         grants: { abilities: [LOTR_TALENT_ABILITIES.brudne_sztuczki] },
       },
@@ -198,7 +203,7 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "mistrz_uderzenia",
         title: "Mistrz Uderzenia",
         description:
-          "Runtime: zwieksza szanse trafien krytycznych przeciw nieaktywnym jeszcze celom.",
+          "Kiedy wyprowadzasz akcje ofensywne przeciwko celowi, który nie wykonał jeszcze żadnych akcji w tej turze, szansa na trafienie krytyczne tych akcji jest większa o 7%.",
         isPassive: true,
         grants: { abilities: [LOTR_TALENT_ABILITIES.mistrz_uderzenia] },
       },
@@ -206,7 +211,7 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         optionId: "komfort_przede_wszystkim",
         title: "Komfort przede wszystkim",
         description:
-          "Runtime: zarzadzanie ladunkami Kombinacji poza bezposrednia walka.",
+          "Jeśli w promieniu 8 jednostek nie znajduje się żaden przeciwnik, na koniec tury otrzymujesz dodatkowy ładunek „Kombinacji”. Ładunki nie generują się, jeżeli w ciągu ostatnich 6 tur nie zadałeś żadnych obrażeń. Ładunki zanikają w tempie 1 na minutę poza walką.",
         isPassive: true,
         grants: { abilities: [LOTR_TALENT_ABILITIES.komfort_przede_wszystkim] },
       },
