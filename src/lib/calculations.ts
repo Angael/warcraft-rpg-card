@@ -219,6 +219,20 @@ export const sumInventoryWeightsFromNotes = (notes: string): number => {
 };
 
 /**
+ * Calculate total Umiejętności Magiczne (UM)
+ * Formula: BUM + SM_rank * 10 + equipment_bonus
+ */
+export const calculateUM = (
+  baseBUM: number,
+  smRank: number,
+  bumBonusFromEquipment: number,
+): number => {
+  return floor1(
+    baseBUM + smRank * 10 + Math.max(0, bumBonusFromEquipment || 0),
+  );
+};
+
+/**
  * Calculate attribute modifier (standard d20 style)
  * Used for various checks
  */

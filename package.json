@@ -8,7 +8,7 @@
     "build": "tsgo -b && vite build",
     "lint": "biome lint .",
     "lint:fix": "biome check . --write --unsafe && tsgo --noEmit -p tsconfig.app.json && tsgo --noEmit -p tsconfig.node.json",
-    "test": "vitest run",
+    "test": "vitest",
     "test:watch": "vitest",
     "format": "biome format --write .",
     "preview": "vite preview"

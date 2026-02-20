@@ -2,6 +2,7 @@ import { CLASS_NAME } from "@/data/classes";
 import {
   CLASS_BUM_FORMULA_BY_CLASS,
   calculateClassBUM,
+  calculateUM,
 } from "@/lib/calculations";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
@@ -37,8 +38,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const baseBUM = knownClassName
     ? calculateClassBUM(knownClassName, spt, cha, sta, intValue)
     : 0;
-  const umValue =
-    baseBUM + smFromRank + Math.max(0, bumBonusFromEquipment || 0);
+  const umValue = calculateUM(baseBUM, smRank, bumBonusFromEquipment || 0);
   const bumFormula = knownClassName
     ? CLASS_BUM_FORMULA_BY_CLASS[knownClassName]
     : "Brak wzoru dla tej klasy";
