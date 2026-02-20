@@ -26,8 +26,12 @@ export const SCHOOL_FURIA = {
     kulturystyka: {
       id: "school:furia:kulturystyka",
       name: "Kulturystyka",
-      description:
-        "[Brak kosztu PU; Wymagania: umiejętność podstawowa Atletyka (3)] Wojownik jest niezrównanym siłaczem. Otrzymuje dodatkowe bonusy zależne od wartości swojej Siły (STR). 30 STR: Kiedy wykonujesz rzut na atletykę, możesz wybrać by rzucić 2 razy i skorzystać z lepszego rzutu. Efekt może wystąpić maksymalnie raz na godzinę. 35 STR: Możesz zużyć dodatkowo 2 punkty Kondycji, by twoja akcja „Szarża” zadała podwójne obrażenia przeszkodom, takim jak drzwi czy ściany. 40 STR: Zwiększa Maksymalne Obciążenie Wojownika o 4 j. 45 STR: Możesz używać 2 rzutów i wybierać korzystniejszy, przy każdym rzucie na sukces „Atletyki”, a nie tylko raz na godzinę.",
+      description: `[Brak kosztu PU; Wymagania: umiejętność podstawowa Atletyka (3)]
+Wojownik jest niezrównanym siłaczem. Otrzymuje dodatkowe bonusy zależne od wartości swojej Siły (STR).
+30 STR: Kiedy wykonujesz rzut na atletykę, możesz wybrać by rzucić 2 razy i skorzystać z lepszego rzutu. Efekt może wystąpić maksymalnie raz na godzinę.
+35 STR: Możesz zużyć dodatkowo 2 punkty Kondycji, by twoja akcja „Szarża” zadała podwójne obrażenia przeszkodom, takim jak drzwi czy ściany.
+40 STR: Zwiększa Maksymalne Obciążenie Wojownika o 4 j.
+45 STR: Możesz używać 2 rzutów i wybierać korzystniejszy, przy każdym rzucie na sukces „Atletyki”, a nie tylko raz na godzinę.`,
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -35,8 +39,12 @@ export const SCHOOL_FURIA = {
     rozplatanie: {
       id: "school:furia:rozplatanie",
       name: "Rozpłatanie",
-      description:
-        "Po trafieniu wroga kolejnym atakiem podstawowym, możesz zaatakować również innego wroga znajdującego się obok pierwotnego celu. Można nałożyć na 2 bronie naraz (za podwójny koszt Gniewu).",
+      description: `Po trafieniu wroga kolejnym atakiem podstawowym, możesz zaatakować również innego wroga znajdującego się obok pierwotnego celu. Można nałożyć na 2 bronie naraz (za podwójny koszt Gniewu).
+
+Typ: wzmocnienie ataku
+Czas rzucania: 0,5 tury
+Koszt: 3 Gniewu (broń dwuręczna)/ 2 Gniewu (broń jednoręczna)
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -44,8 +52,13 @@ export const SCHOOL_FURIA = {
     demoralizujacy_okrzyk: {
       id: "school:furia:demoralizujacy_okrzyk",
       name: "Demoralizujący Okrzyk",
-      description:
-        "Zmniejsza szansę na sukces kolejnej akcji wrogów w zasięgu o 10.",
+      description: `Zmniejsza szansę na sukces kolejnej akcji wrogów w zasięgu o 10.
+
+Typ: natychmiastowe, okrzyk, klątwa
+Czas rzucania: darmowe
+Koszt: 1 Triumfu
+Zasięg: 3+1/20 CHA
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -62,8 +75,12 @@ export const SCHOOL_FURIA = {
     stan_berserkera: {
       id: "school:furia:stan_berserkera",
       name: "Stan Berserkera",
-      description:
-        "Za każdym razem, gdy otrzymujesz obrażenia, generujesz 1 punkt Gniewu. Na raz może być aktywny 1 stan.",
+      description: `Za każdym razem, gdy otrzymujesz obrażenia, generujesz 1 punkt Gniewu. Na raz może być aktywny 1 stan.
+
+Typ: stan
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -71,8 +88,12 @@ export const SCHOOL_FURIA = {
     wielocios: {
       id: "school:furia:wielocios",
       name: "Wielocios",
-      description:
-        "Twój kolejny atak podstawowy przy użyciu broni trafia dodatkowe cele będące w zwarciu (1 + 1 dodatkowy cel za każdy poziom sukcesu w rzucie na atak). Maksymalnie można trafić 4 cele. Można nałożyć na 2 bronie naraz (za podwójny koszt Gniewu).",
+      description: `Twój kolejny atak podstawowy przy użyciu broni trafia dodatkowe cele będące w zwarciu (1 + 1 dodatkowy cel za każdy poziom sukcesu w rzucie na atak). Maksymalnie można trafić 4 cele. Można nałożyć na 2 bronie naraz (za podwójny koszt Gniewu).
+
+Typ: wzmocnienie ataku
+Czas rzucania: 0,5 tury
+Koszt: 5 Gniewu (broń dwuręczna)/ 3 Gniewu (broń jednoręczna)
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -80,8 +101,12 @@ export const SCHOOL_FURIA = {
     krwawy_szal: {
       id: "school:furia:krwawy_szal",
       name: "Krwawy Szał",
-      description:
-        "Zadajesz sobie prawdziwe obrażenia. Generujesz 1d4 + 1/20 STR punktów Gniewu. Można użyć raz na turę.",
+      description: `Zadajesz sobie prawdziwe obrażenia. Generujesz 1d4 + 1/20 STR punktów Gniewu. Można użyć raz na turę.
+
+Typ: natychmiastowe, prawdziwe
+Czas rzucania: darmowe
+Koszt: 4 punkty Życia
+Szansa: 75% (porażka zabiera cały koszt Życia)`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -98,8 +123,8 @@ export const SCHOOL_FURIA = {
     pragnienie_zmiazdzenia: {
       id: "school:furia:pragnienie_zmiazdzenia",
       name: "Pragnienie Zmiażdżenia",
-      description:
-        "[Wymagania: poziom 15; „Pragnienie Juchy”] Kiedy skupiasz swoją furię na celu, nie liczy się czy jest to lekko opancerzony mag czy też olbrzymi smok. Kiedy zużywasz ładunki „Juchy” możesz wybrać, by zamiast otrzymać punkty Gniewu móc z większą łatwością przebijać się przez ciężko uzbrojone cele – dla 4 twoich kolejnych akcji ofensywnych, które zadadzą celowi obrażenia (wykonano rzut na obrażenia), wartość Pancerza celu będzie liczyła się jako 4 (chyba, że wartość Pancerza celu jest mniejsza).",
+      description: `[Wymagania: poziom 15; „Pragnienie Juchy”]
+Kiedy skupiasz swoją furię na celu, nie liczy się czy jest to lekko opancerzony mag czy też olbrzymi smok. Kiedy zużywasz ładunki „Juchy” możesz wybrać, by zamiast otrzymać punkty Gniewu móc z większą łatwością przebijać się przez ciężko uzbrojone cele – dla 4 twoich kolejnych akcji ofensywnych, które zadadzą celowi obrażenia (wykonano rzut na obrażenia), wartość Pancerza celu będzie liczyła się jako 4 (chyba, że wartość Pancerza celu jest mniejsza).`,
       isPassive: true,
       puCost: 1,
       krag: 3,
@@ -116,8 +141,12 @@ export const SCHOOL_FURIA = {
     grad_ciosow: {
       id: "school:furia:grad_ciosow",
       name: "Grad Ciosów",
-      description:
-        "W tej turze możesz wykonać 3 darmowe ataki podstawowe przy użyciu broni [trzymanej w jednej ręce, do walki w zwarciu]. Szansa na trafienie każdego z tych ataków jest mniejsza o 30. Można użyć raz na 4 tury.",
+      description: `W tej turze możesz wykonać 3 darmowe ataki podstawowe przy użyciu broni [trzymanej w jednej ręce, do walki w zwarciu]. Szansa na trafienie każdego z tych ataków jest mniejsza o 30. Można użyć raz na 4 tury.
+
+Typ: wzmocnienie
+Czas rzucania: 0,5 tury
+Koszt: 1 punkt Przygotowania, 2 Gniewu
+Szansa: pewne`,
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -134,8 +163,14 @@ export const SCHOOL_FURIA = {
     gniewne_uderzenia: {
       id: "school:furia:gniewne_uderzenia",
       name: "Gniewne Uderzenia",
-      description:
-        "[Wymagania: poziom 15] Uderzasz wroga w zwarciu. Jeśli zostanie on trafiony przez tę zdolność [niezależnie czy zniweczy atak czy nie], Wojownik generuje 4 punkty Gniewu. Można użyć raz na 4 tury. Można użyć w turze obok ataku podstawowego.",
+      description: `[Wymagania: poziom 15]
+Uderzasz wroga w zwarciu. Jeśli zostanie on trafiony przez tę zdolność [niezależnie czy zniweczy atak czy nie], Wojownik generuje 4 punkty Gniewu. Można użyć raz na 4 tury. Można użyć w turze obok ataku podstawowego.
+
+Typ: uderzenie
+Obrażenia: 1d8+1/20 STR
+Czas rzucania: 0,5 tury
+Koszt: brak
+Szansa: WS+MBB`,
       isPassive: false,
       puCost: 1,
       krag: 3,

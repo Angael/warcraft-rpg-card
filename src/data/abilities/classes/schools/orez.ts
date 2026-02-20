@@ -8,8 +8,13 @@ export const SCHOOL_OREZ = {
     heroiczny_cios: {
       id: "school:orez:heroiczny_cios",
       name: "Heroiczny cios",
-      description:
-        "Wyprowadza potężny cios. Akcję możesz powtarzać dowolną ilość razy w turze, dopóki masz wymagany zapas Gniewu, ale niepowodzenie tej akcji pochłania taką samą ilość Gniewu co sukces.",
+      description: `Wyprowadza potężny cios. Akcję możesz powtarzać dowolną ilość razy w turze, dopóki masz wymagany zapas Gniewu, ale niepowodzenie tej akcji pochłania taką samą ilość Gniewu co sukces.
+
+Typ: uderzenie
+Obrażenia: 1d8+1/20 STR
+Czas rzucania: darmowe
+Koszt: 3 Gniewu
+Szansa: WS + MBB + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -26,8 +31,13 @@ export const SCHOOL_OREZ = {
     okrzyk_bitewny: {
       id: "school:orez:okrzyk_bitewny",
       name: "Okrzyk bitewny",
-      description:
-        "Zwiększasz szansę na sukces pierwszej akcji twojej [w obecnej turze] i twoich sojuszników [w ich kolejnej turze] o 10.",
+      description: `Zwiększasz szansę na sukces pierwszej akcji twojej [w obecnej turze] i twoich sojuszników [w ich kolejnej turze] o 10.
+
+Typ: natychmiastowe, okrzyk
+Czas rzucania: darmowe
+Koszt: 1 Triumfu
+Zasięg: 3+1/20 CHA
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -35,8 +45,14 @@ export const SCHOOL_OREZ = {
     heroiczny_skok: {
       id: "school:orez:heroiczny_skok",
       name: "Heroiczny Skok",
-      description:
-        "Postać skacze wysoko, po czym spada na ziemię w innym miejscu, zadając wszystkim celom na sąsiednich polach obrażenia (można uniknąć).",
+      description: `Postać skacze wysoko, po czym spada na ziemię w innym miejscu, zadając wszystkim celom na sąsiednich polach obrażenia (można uniknąć).
+
+Typ: translokacja
+Obrażenia: 1d6+1/20 STR
+Zasięg: 5+1/10 STR
+Czas rzucania: 1 tura
+Koszt: 2 Gniewu
+Szansa: umiejętność „Atletyka" + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -53,8 +69,14 @@ export const SCHOOL_OREZ = {
     heroiczny_rzut: {
       id: "school:orez:heroiczny_rzut",
       name: "Heroiczny rzut",
-      description:
-        "Wykonujesz rzut przy użyciu jednej z broni z ekwipunku. Musisz być w stanie używać tej broni w jednej ręce. Podniesienie rzuconej broni zajmuje 0,5 tury. Możesz wykonać maksymalnie 1 rzut na turę.",
+      description: `Wykonujesz rzut przy użyciu jednej z broni z ekwipunku. Musisz być w stanie używać tej broni w jednej ręce. Podniesienie rzuconej broni zajmuje 0,5 tury. Możesz wykonać maksymalnie 1 rzut na turę.
+
+Typ: strzał
+Obrażenia: obrażenia broni [bazowe] + 1/20 STR +1/20 PER
+Czas rzucania: darmowe
+Koszt: 1 Punkt Przygotowania
+Zasięg: 6+1/10 STR
+Szansa: 60+poziom %`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -89,8 +111,12 @@ export const SCHOOL_OREZ = {
     stan_bitewny: {
       id: "school:orez:stan_bitewny",
       name: "Stan bitewny",
-      description:
-        "Zwiększa szansę na sukces akcji reakcji o 5. Zwiększa szanse na sukces ataku podstawowego oraz zdolności typu „uderzenie” o 5.",
+      description: `Zwiększa szansę na sukces akcji reakcji o 5. Zwiększa szanse na sukces ataku podstawowego oraz zdolności typu „uderzenie” o 5.
+
+Typ: stan
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -98,8 +124,12 @@ export const SCHOOL_OREZ = {
     pokonanie: {
       id: "school:orez:pokonanie",
       name: "Pokonanie",
-      description:
-        "Wojownik skupia się na wyszukiwaniu słabiej chronionych punktów w obronie przeciwników, które mógłby obrać za cel w razie niweczenia jego ataków na witalne pozycje. W razie zniweczenia przez wroga twoich ataków podstawowych i uderzeń, zadają one i tak 50% standardowych obrażeń. Efekt utrzymuje się 2 tury (licząc od kolejnej tury Wojownika, do końca ostatniej tury).",
+      description: `Wojownik skupia się na wyszukiwaniu słabiej chronionych punktów w obronie przeciwników, które mógłby obrać za cel w razie niweczenia jego ataków na witalne pozycje. W razie zniweczenia przez wroga twoich ataków podstawowych i uderzeń, zadają one i tak 50% standardowych obrażeń. Efekt utrzymuje się 2 tury (licząc od kolejnej tury Wojownika, do końca ostatniej tury).
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 4 Gniewu
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -116,8 +146,13 @@ export const SCHOOL_OREZ = {
     egzekucja: {
       id: "school:orez:egzekucja",
       name: "Egzekucja",
-      description:
-        "Podstępny cios, który wykorzystuje słabość wroga. Zadaje 200% obrażeń wobec wrogów poniżej 1/3 maksymalnej wartości swojego Życia. Można użyć raz na turę. Można użyć tylko przy pomocy broni dwuręcznej do walki w zwarciu.",
+      description: `Podstępny cios, który wykorzystuje słabość wroga. Zadaje 200% obrażeń wobec wrogów poniżej 1/3 maksymalnej wartości swojego Życia. Można użyć raz na turę. Można użyć tylko przy pomocy broni dwuręcznej do walki w zwarciu.
+
+Typ: uderzenie
+Obrażenia: 1d6+1/20 STR
+Czas rzucania: darmowe
+Koszt: 4 Gniewu
+Szansa: WS + MBB + 15`,
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -143,8 +178,12 @@ export const SCHOOL_OREZ = {
     zabojczy_cios: {
       id: "school:orez:zabojczy_cios",
       name: "Zabójczy Cios",
-      description:
-        "Ostateczny cios, który jest w stanie się przebić przez nawet najtwardszy pancerz. Twój kolejny atak podstawowy całkowicie pominie pancerz przeciwnika oraz zada podwójne obrażenia osłonom. Zadanie przeciwnikowi obrażeń za pomocą zdolności „Heroiczny Cios” zmniejsza koszt użycia następnego „Zabójczego Ciosu” o 1 punkt Gniewu.",
+      description: `Ostateczny cios, który jest w stanie się przebić przez nawet najtwardszy pancerz. Twój kolejny atak podstawowy całkowicie pominie pancerz przeciwnika oraz zada podwójne obrażenia osłonom. Zadanie przeciwnikowi obrażeń za pomocą zdolności „Heroiczny Cios” zmniejsza koszt użycia następnego „Zabójczego Ciosu” o 1 punkt Gniewu.
+
+Typ: wzmocnienie ataku
+Czas rzucania: 0,5 tury
+Koszt: 8 Gniewu
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -161,8 +200,13 @@ export const SCHOOL_OREZ = {
     wir_ostrzy: {
       id: "school:orez:wir_ostrzy",
       name: "Wir Ostrzy",
-      description:
-        "Postać obraca się wraz ze swoją bronią, stając się śmiercionośnym wirem. Wir Ostrzy generuje 1 punkt Gniewu za każdego trafionego wroga (maksymalnie 3 na turę). Na początku każdej tury wykonujesz rzut na podtrzymanie (maksymalnie 2x), lecz jeśli go nie zdajesz, tracisz jedynie 0,5 tury. Zdolność można użyć raz na 5 tur.",
+      description: `Postać obraca się wraz ze swoją bronią, stając się śmiercionośnym wirem. Wir Ostrzy generuje 1 punkt Gniewu za każdego trafionego wroga (maksymalnie 3 na turę). Na początku każdej tury wykonujesz rzut na podtrzymanie (maksymalnie 2x), lecz jeśli go nie zdajesz, tracisz jedynie 0,5 tury. Zdolność można użyć raz na 5 tur.
+
+Typ: uderzenie, rozbłysk, podtrzymywane (2)
+Obrażenia: obrażenia broni+1/5 STR
+Czas rzucania: 1 tura
+Koszt: 4 Gniewu (za każdą turę)
+Szansa: WS + MBB (wstęp i za każdą turę podtrzymania)`,
       isPassive: false,
       puCost: 3,
       krag: 3,

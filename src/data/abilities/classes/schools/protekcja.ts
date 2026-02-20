@@ -25,8 +25,13 @@ export const SCHOOL_PROTEKCJA = {
     grzmotniecie_tarcza: {
       id: "school:protekcja:grzmotniecie_tarcza",
       name: "Grzmotnięcie tarczą",
-      description:
-        "Uderzasz przeciwnika swoją tarczą, zadając mu druzgocące obrażenia. Można wyprowadzić w jednej turze wraz z atakiem podstawowym. Można użyć tylko gdy trzymasz tarczę. Można użyć raz na dwie tury.",
+      description: `Uderzasz przeciwnika swoją tarczą, zadając mu druzgocące obrażenia. Można wyprowadzić w jednej turze wraz z atakiem podstawowym. Można użyć tylko gdy trzymasz tarczę. Można użyć raz na dwie tury.
+
+Typ: uderzenie
+Obrażenia: 1d8+1/20 STA
+Koszt: 2 Gniewu
+Czas rzucania: 0,5 tury
+Szansa: WS + MBB + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -34,8 +39,13 @@ export const SCHOOL_PROTEKCJA = {
     okrzyk_obronny: {
       id: "school:protekcja:okrzyk_obronny",
       name: "Okrzyk obronny",
-      description:
-        "Zwiększasz szansę na sukces kolejnej reakcji twojej i twoich sojuszników o 15. Bonus utrzymuje się 2 tury (licząc od kolejnej tury Wojownika, do końca ostatniej tury).",
+      description: `Zwiększasz szansę na sukces kolejnej reakcji twojej i twoich sojuszników o 15. Bonus utrzymuje się 2 tury (licząc od kolejnej tury Wojownika, do końca ostatniej tury).
+
+Typ: natychmiastowe, okrzyk
+Czas rzucania: darmowe
+Koszt: 1 Triumfu
+Zasięg: 3+1/20 CHA
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -43,7 +53,13 @@ export const SCHOOL_PROTEKCJA = {
     prowokujacy_okrzyk: {
       id: "school:protekcja:prowokujacy_okrzyk",
       name: "Prowokujący Okrzyk",
-      description: "Wszyscy wrogowie w zostają sprowokowani.",
+      description: `Wszyscy wrogowie w zasięgu zostają sprowokowani.
+
+Typ: natychmiastowe, okrzyk, prowokacja (2)
+Czas rzucania: darmowe
+Koszt: 1 Triumfu
+Zasięg: 3+1/20 CHA
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -51,8 +67,12 @@ export const SCHOOL_PROTEKCJA = {
     walniecie: {
       id: "school:protekcja:walniecie",
       name: "Walnięcie",
-      description:
-        "Twój kolejny atak podstawowy przy uderzeniu w cel spowoduje przerwanie jego efektów podtrzymywanych oraz rzucanie potężnych zdolności. Cel zostaje wyciszony na 1 turę. Można użyć nie częściej niż raz na 3 tury.",
+      description: `Twój kolejny atak podstawowy przy uderzeniu w cel spowoduje przerwanie jego efektów podtrzymywanych oraz rzucanie potężnych zdolności. Cel zostaje wyciszony na 1 turę. Można użyć nie częściej niż raz na 3 tury.
+
+Typ: wzmocnienie ataku, wyciszenie (1)
+Koszt: 3 Gniewu
+Czas rzucania: darmowe
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -69,8 +89,13 @@ export const SCHOOL_PROTEKCJA = {
     uderzenie_grzmotu: {
       id: "school:protekcja:uderzenie_grzmotu",
       name: "Uderzenie Grzmotu",
-      description:
-        "Wojownik uderza w ziemię, wyzwalając czystą siłę, co zadaje obrażenia wszystkim istotom dookoła siebie. Generujesz 1 Gniew za każdy trafiony cel.",
+      description: `Wojownik uderza w ziemię, wyzwalając czystą siłę, co zadaje obrażenia wszystkim istotom dookoła siebie. Generujesz 1 Gniew za każdy trafiony cel.
+
+Typ: natychmiastowe, rozbłysk
+Obrażenia: 1d6+1+1/10 STA [Błyskawica]
+Czas rzucania: 0,5 tury
+Koszt: 4 Gniewu
+Szansa: WS + MBB`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -78,8 +103,12 @@ export const SCHOOL_PROTEKCJA = {
     ostatni_bastion: {
       id: "school:protekcja:ostatni_bastion",
       name: "Ostatni Bastion",
-      description:
-        "Gniew przepełniający Wojownika przezwycięża obrażenia i ból. Do końca następnej tury Wojownika, nie traci on przytomności, kiedy wartość jego życia spada do zera lub wartości ujemnych. Efekt ten nie wpływa na wartość obrażeń, jaka wywołuje śmierć postaci.",
+      description: `Gniew przepełniający Wojownika przezwycięża obrażenia i ból. Do końca następnej tury Wojownika, nie traci on przytomności, kiedy wartość jego życia spada do zera lub wartości ujemnych. Efekt ten nie wpływa na wartość obrażeń, jaka wywołuje śmierć postaci.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 4 Gniewu
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -87,7 +116,12 @@ export const SCHOOL_PROTEKCJA = {
     stan_obronny: {
       id: "school:protekcja:stan_obronny",
       name: "Stan Obronny",
-      description: "Otrzymujesz dodatkową akcję reakcji na turę.",
+      description: `Otrzymujesz dodatkową akcję reakcji na turę.
+
+Typ: stan
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -95,8 +129,12 @@ export const SCHOOL_PROTEKCJA = {
     blok_tarcza: {
       id: "school:protekcja:blok_tarcza",
       name: "Blok tarczą",
-      description:
-        "Zwiększa szansę na „blok” o 10 do początku następnej tury. Wymaga korzystania z tarczy. Można użyć maksymalnie raz na turę.",
+      description: `Zwiększa szansę na „blok” o 10 do początku następnej tury. Wymaga korzystania z tarczy. Można użyć maksymalnie raz na turę.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 2 Gniewu
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -130,8 +168,12 @@ export const SCHOOL_PROTEKCJA = {
     ignorowanie_bolu: {
       id: "school:protekcja:ignorowanie_bolu",
       name: "Ignorowanie Bólu",
-      description:
-        "Używasz wszystkich sił, by oprzeć się otrzymywanym obrażeniom. Ignorujesz 50% otrzymywanych obrażeń po redukcji przez pancerz lub odporność na magię] do początku następnej tury. Można użyć raz na turę.",
+      description: `Używasz wszystkich sił, by oprzeć się otrzymywanym obrażeniom. Ignorujesz 50% otrzymywanych obrażeń po redukcji przez pancerz lub odporność na magię do początku następnej tury. Można użyć raz na turę.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 4 Gniewu
+Szansa: 30+1/2 STA`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -139,8 +181,13 @@ export const SCHOOL_PROTEKCJA = {
     dewastacja: {
       id: "school:protekcja:dewastacja",
       name: "Dewastacja",
-      description:
-        "Nadajesz atakowi dodatkowy impet. Zada on zwiększone obrażenia i zmniejszy szansę na sukces kolejnej akcji trafionego celu o 10. Niepowodzenie w rzuceniu zdolności pobiera cały koszt Kondycji. Można użyć raz na turę.",
+      description: `Nadajesz atakowi dodatkowy impet. Zada on zwiększone obrażenia i zmniejszy szansę na sukces kolejnej akcji trafionego celu o 10. Niepowodzenie w rzuceniu zdolności pobiera cały koszt Kondycji. Można użyć raz na turę.
+
+Typ: wzmocnienie ataku, klątwa
+Obrażenia: +1d4
+Czas rzucania: darmowe
+Koszt: 1 Kondycji
+Szansa: WS + MBB + 10`,
       isPassive: false,
       puCost: 1,
       krag: 3,

@@ -37,15 +37,25 @@ import {
 } from "@/lib/wowReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
-import type { Characteristic, ClassId, RaceId } from "@/types/enums";
+import type {
+  Characteristic,
+  ClassId,
+  ClassPathId,
+  RaceId,
+} from "@/types/enums";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
+  CLASS_ID,
+  CLASS_PATH_ID,
+  RACE_ID,
   isClassId,
+  isClassPathId,
   isRaceId,
 } from "@/types/enums";
 import type { GrantManifest } from "@/types/grants";
 import {
+  Alert,
   Badge,
   Box,
   Button,
@@ -67,6 +77,21 @@ interface CharacterCreationWizardProps {
 }
 
 const BASE_CHARACTERISTIC_POOL = [14, 16, 18, 18, 20, 20, 22, 22, 24] as const;
+const TESTED_RACE_IDS = new Set<RaceId>([
+  RACE_ID.sethrakowie,
+  RACE_ID.ludzie,
+  RACE_ID.draenei,
+]);
+const TESTED_CLASS_IDS = new Set<ClassId>([
+  CLASS_ID.druid,
+  CLASS_ID.wojownik,
+  CLASS_ID.lotr,
+]);
+const TESTED_CLASS_PATH_IDS = new Set<ClassPathId>([
+  CLASS_PATH_ID.druid_druid_kla,
+  CLASS_PATH_ID.wojownik_gladiator,
+  CLASS_PATH_ID.lotr_truciciel,
+]);
 const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
   WS: GAME_TOOLTIPS.ws,
   BS: GAME_TOOLTIPS.bs,
@@ -364,6 +389,13 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       "",
     [pathOptions, selectedPath],
   );
+  const showUntestedRaceAlert =
+    isRaceId(selectedRace) && !TESTED_RACE_IDS.has(selectedRace);
+  const showUntestedClassAlert =
+    isClassId(selectedClass) && !TESTED_CLASS_IDS.has(selectedClass);
+  const showUntestedPathAlert =
+    selectedPath.trim() !== "" &&
+    (!isClassPathId(selectedPath) || !TESTED_CLASS_PATH_IDS.has(selectedPath));
   const level1PathDecision = useMemo(
     () => getPathDecisionForLevel(selectedClass, selectedPath, 1),
     [selectedClass, selectedPath],
@@ -680,6 +712,16 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               searchable
               clearable={false}
             />
+            {showUntestedRaceAlert && (
+              <Alert
+                variant="light"
+                color="red"
+                title="Uwaga: rasa w trakcie testów"
+              >
+                Ta rasa nie jest jeszcze w pełni przetestowana. Przetestowane
+                rasy: Sethrakowie, Ludzie, Draenei.
+              </Alert>
+            )}
             {raceData && raceAbilityBook && (
               <BonusPreview
                 label="Bonusy rasowe"
@@ -750,6 +792,16 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               searchable
               clearable={false}
             />
+            {showUntestedClassAlert && (
+              <Alert
+                variant="light"
+                color="red"
+                title="Uwaga: klasa w trakcie testów"
+              >
+                Ta klasa nie jest jeszcze w pełni przetestowana. Przetestowane
+                klasy: Druid, Wojownik, Łotr.
+              </Alert>
+            )}
             {classStartingData && (
               <>
                 <BonusPreview
@@ -830,6 +882,16 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                   searchable
                   clearable={false}
                 />
+                {showUntestedPathAlert && (
+                  <Alert
+                    variant="light"
+                    color="red"
+                    title="Uwaga: ścieżka w trakcie testów"
+                  >
+                    Ta ścieżka nie jest jeszcze w pełni przetestowana.
+                    Przetestowane ścieżki: Druid Kła, Gladiator, Truciciel.
+                  </Alert>
+                )}
                 {!selectedPath.trim() ? (
                   <Text size="xs" c="dimmed">
                     Wybierz ścieżkę, aby zobaczyć informacje o bonusach na
