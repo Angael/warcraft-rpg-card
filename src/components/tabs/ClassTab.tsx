@@ -30,6 +30,7 @@ import {
   replacePathDecisionRecord,
   rollbackPathDecisionRecord,
 } from "@/lib/classPathDecisions";
+import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
 import type {
   PathDecisionOption,
@@ -275,6 +276,7 @@ export function ClassTab() {
     replaceCharacter({
       ...nextCharacter,
       pendingPathDecisions: getMissingPathDecisionsUpToLevel(nextCharacter),
+      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(nextCharacter),
     });
     closeModal();
   };
@@ -284,6 +286,7 @@ export function ClassTab() {
     replaceCharacter({
       ...rolledBack,
       pendingPathDecisions: getMissingPathDecisionsUpToLevel(rolledBack),
+      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(rolledBack),
     });
   };
 

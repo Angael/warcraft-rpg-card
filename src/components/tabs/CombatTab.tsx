@@ -431,7 +431,7 @@ export function CombatTab() {
                   baseArmor: Math.max(0, Math.floor(Number(value) || 0)),
                 })
               }
-              description={`Sugerowane z ekwipunku: ${suggestedArmor}`}
+              description={`Sugerowane z ekwipunku: ${suggestedArmor} | Bonus z talentów: ${combatStats.armorBonusFromTalents}`}
               rightSection={
                 <Tooltip label="Ustaw wartość sugerowaną" withArrow>
                   <ActionIcon

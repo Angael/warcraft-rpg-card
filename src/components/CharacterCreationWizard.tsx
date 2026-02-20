@@ -30,6 +30,7 @@ import {
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { applyGrants } from "@/lib/grants";
 import { toEntityId } from "@/lib/idUtils";
+import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import {
   WOW_CLASS_NAMES_BY_ID,
   WOW_RACE_NAMES_BY_ID,
@@ -675,6 +676,11 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         ],
       };
     }
+
+    character = {
+      ...character,
+      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(character),
+    };
 
     character.isCreated = true;
 

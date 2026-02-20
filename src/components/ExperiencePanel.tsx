@@ -10,6 +10,10 @@ import {
   prunePathDecisionsAboveLevel,
 } from "@/lib/classPathDecisions";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import {
+  getMissingTalentDecisionsUpToLevel,
+  pruneTalentDecisionsAboveLevel,
+} from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Alert,
@@ -62,7 +66,14 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
     const nextXP = Math.max(0, Math.floor(setCurrentXPDraft));
 
     if (normalizedLevel < experience.level) {
-      const pruned = prunePathDecisionsAboveLevel(character, normalizedLevel);
+      const afterPathPrune = prunePathDecisionsAboveLevel(
+        character,
+        normalizedLevel,
+      );
+      const pruned = pruneTalentDecisionsAboveLevel(
+        afterPathPrune,
+        normalizedLevel,
+      );
       const updated = {
         ...pruned,
         experience: {
@@ -74,6 +85,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
       replaceCharacter({
         ...updated,
         pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
+        pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(updated),
       });
       setIsSetModalOpen(false);
       return;
@@ -91,6 +103,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
     replaceCharacter({
       ...updated,
       pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
+      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(updated),
     });
     setIsSetModalOpen(false);
   };
@@ -119,6 +132,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
     replaceCharacter({
       ...updated,
       pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
+      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(updated),
     });
     setIsAddModalOpen(false);
   };
@@ -149,6 +163,29 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
                   Masz {character.pendingPathDecisions.length} bonus(y) ze
                   ścieżki klasowej do wyboru. Decyzje podejmiesz w zakładce
                   Klasa.
+                </Text>
+                <Group>
+                  <Button
+                    size="compact-sm"
+                    variant="light"
+                    onClick={() => {
+                      window.history.pushState(null, "", "/class");
+                      window.dispatchEvent(new PopStateEvent("popstate"));
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    Otwórz zakładkę Klasa
+                  </Button>
+                </Group>
+              </Stack>
+            </Alert>
+          ) : null}
+          {character.pendingTalentDecisions.length > 0 ? (
+            <Alert color="yellow" variant="light" title="Talenty do wyboru">
+              <Stack gap={6}>
+                <Text size="sm">
+                  Masz {character.pendingTalentDecisions.length} talent(y) do
+                  wyboru. Decyzje podejmiesz w zakładce Klasa.
                 </Text>
                 <Group>
                   <Button

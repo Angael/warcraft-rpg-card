@@ -28,8 +28,15 @@ Implement class talent decisions (Wojownik, Łotr, Druid) as auto-applied grants
   - [x] Add `class:talent:*` ability entries for all listed talent options
   - [x] Connect deterministic grants (where explicit) and runtime effect carrier abilities
   - [x] Wire class talent datasets into `CLASS_TALENT_DEFINITIONS`
-- [ ] M5: UI flow in Class tab for selecting/changing talents
+- [x] M5: UI flow in Class tab for selecting/changing talents
+  - [x] Replace manual `TalentsTable` editor with class decision picker modal
+  - [x] Add support for changing talent choice (rollback + reapply)
+  - [x] Show pending talent alerts in `ExperiencePanel`
+  - [x] Recalculate pending talents on creation/level changes/path updates
 - [ ] M6: Wire talent effects into skill chance calculation and abilities filtering by school circle
+  - [x] Skill chance now includes hidden talent bonus (`skillChanceBonusesByKey`)
+  - [ ] Filter class abilities by unlocked school circle in `AbilitiesTable`
+  - [x] Show armor bonus from talents near armor field in `CombatTab`
 - [ ] M7: Tests, migrations, cleanup
 
 ## Functional checklist
