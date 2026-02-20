@@ -25,10 +25,6 @@ import type {
 import { createDefaultCharacter, validateCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import type { PathDecisionRecord } from "@/types/classProgression";
-import type {
-  PendingTalentDecision,
-  TalentDecisionRecord,
-} from "@/types/talentProgression";
 import type { Characteristic } from "@/types/enums";
 import { SIZES, type Size, isClassId } from "@/types/enums";
 import type {
@@ -42,6 +38,7 @@ import type {
   Talent,
   Weapon,
 } from "@/types/schemas";
+import type { TalentDecisionRecord } from "@/types/talentProgression";
 import { create } from "zustand";
 
 const STORAGE_KEY = "wow-rpg-character";

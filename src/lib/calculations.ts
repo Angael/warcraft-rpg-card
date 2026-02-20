@@ -146,7 +146,11 @@ export const calculateTotalArmor = (
   otherModifiers: number = 0,
 ): number => {
   return Math.floor(
-    baseArmor + armorBonus + armorBonusFromTalents + shieldBonus + otherModifiers,
+    baseArmor +
+      armorBonus +
+      armorBonusFromTalents +
+      shieldBonus +
+      otherModifiers,
   );
 };
 

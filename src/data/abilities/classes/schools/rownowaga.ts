@@ -6,7 +6,7 @@ export const SCHOOL_ROWNOWAGA = {
   name: "Równowaga",
   abilities: {
     ksiezycowy_ogien: {
-      id: "chool:rownowaga:ksiezycowy_ogien",
+      id: "school:rownowaga:ksiezycowy_ogien",
       name: "Księżycowy Ogień",
       description: `Promień Energii, który zadaje obrażenia przeciwnikom natury. Promień porusza się od góry, nie od rzucającego, a pochodzi z nieboskłonu, przez co utrudnione jest używanie zdolności w zamkniętych przestrzeniach – szansa na sukces zmniejszona o 10, a obrażenia o 1. Jeśli „Księżycowy Ogień” używany jest natomiast w nocy pod otwartym niebem, obrażenia rosną o 1, a szansa na sukces o 10. 
 

@@ -23,7 +23,11 @@ Implement class talent decisions (Wojownik, Łotr, Druid) as auto-applied grants
   - [x] Add storage fields used by engine (`combatStats.armorBonusFromTalents`, `talentPointBonuses`)
   - [x] Include hidden skill chance in `getSkillChance()`
   - [x] Include free basic PU talent bonus in `SkillPointsPanel` totals
-- [ ] M4: Talent datasets for Wojownik, Łotr, Druid (all tiers/options)
+- [x] M4: Talent datasets for Wojownik, Łotr, Druid (all tiers/options)
+  - [x] Define all tier decisions for 5/10/15/20/25 in `src/data/talents/*.ts`
+  - [x] Add `class:talent:*` ability entries for all listed talent options
+  - [x] Connect deterministic grants (where explicit) and runtime effect carrier abilities
+  - [x] Wire class talent datasets into `CLASS_TALENT_DEFINITIONS`
 - [ ] M5: UI flow in Class tab for selecting/changing talents
 - [ ] M6: Wire talent effects into skill chance calculation and abilities filtering by school circle
 - [ ] M7: Tests, migrations, cleanup

@@ -4,10 +4,6 @@ import type {
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
-import type {
-  PendingTalentDecision,
-  TalentDecisionRecord,
-} from "@/types/talentProgression";
 import {
   characteristicsSchema,
   combatStatsSchema,
@@ -25,6 +21,10 @@ import type {
   TalentsArray,
   Weapon,
 } from "@/types/schemas";
+import type {
+  PendingTalentDecision,
+  TalentDecisionRecord,
+} from "@/types/talentProgression";
 import { type } from "arktype";
 
 // Experience tracking

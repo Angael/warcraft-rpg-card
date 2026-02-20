@@ -3,8 +3,17 @@ import {
   getClassTalentDecisionForTier,
   getClassTalentDefinitions,
 } from "@/data/talents";
-import { clampSkillRank, getSkillReferenceByName } from "@/lib/skillReferenceData";
+import {
+  clampSkillRank,
+  getSkillReferenceByName,
+} from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
+import {
+  CHARACTERISTICS,
+  type Characteristic,
+  isAbilitySchoolId,
+  isClassId,
+} from "@/types/enums";
 import type {
   PendingTalentDecision,
   TalentDecisionOption,
@@ -12,7 +21,6 @@ import type {
   TalentDecisionRecord,
   TalentTier,
 } from "@/types/talentProgression";
-import { CHARACTERISTICS, type Characteristic, isAbilitySchoolId, isClassId } from "@/types/enums";
 
 const TALENT_TIERS: readonly TalentTier[] = [5, 10, 15, 20, 25];
 
@@ -33,17 +41,18 @@ const hasPendingDecision = (
   decisionId: string,
 ): boolean => pending.some((entry) => entry.decisionId === decisionId);
 
-const createEmptyAppliedEffects = (): TalentDecisionRecord["appliedEffects"] => ({
-  statBonuses: {},
-  resourceMaxBonuses: {},
-  armorBonus: 0,
-  skillChanges: [],
-  skillChanceBonuses: [],
-  grantedAbilities: [],
-  unlockedAbilitySchools: [],
-  unlockedAbilitySchoolCircles: [],
-  pointsBonuses: {},
-});
+const createEmptyAppliedEffects =
+  (): TalentDecisionRecord["appliedEffects"] => ({
+    statBonuses: {},
+    resourceMaxBonuses: {},
+    armorBonus: 0,
+    skillChanges: [],
+    skillChanceBonuses: [],
+    grantedAbilities: [],
+    unlockedAbilitySchools: [],
+    unlockedAbilitySchoolCircles: [],
+    pointsBonuses: {},
+  });
 
 const resolveAbilityGrant = (
   grant: NonNullable<TalentDecisionOptionGrant["abilities"]>[number],
@@ -108,7 +117,11 @@ const applyResolvedGrants = (
         ...resources.health,
         current: Math.max(0, resources.health.current + bonuses.health),
       };
-      addResourceBonus(appliedEffects.resourceMaxBonuses, "health", bonuses.health);
+      addResourceBonus(
+        appliedEffects.resourceMaxBonuses,
+        "health",
+        bonuses.health,
+      );
     }
     if (bonuses.energy) {
       resources.maxEnergyBonus += bonuses.energy;
@@ -116,7 +129,11 @@ const applyResolvedGrants = (
         ...resources.energy,
         current: Math.max(0, resources.energy.current + bonuses.energy),
       };
-      addResourceBonus(appliedEffects.resourceMaxBonuses, "energy", bonuses.energy);
+      addResourceBonus(
+        appliedEffects.resourceMaxBonuses,
+        "energy",
+        bonuses.energy,
+      );
     }
     if (bonuses.stamina) {
       resources.maxStaminaBonus += bonuses.stamina;
@@ -139,7 +156,8 @@ const applyResolvedGrants = (
       ...next,
       combatStats: {
         ...next.combatStats,
-        armorBonusFromTalents: next.combatStats.armorBonusFromTalents + armorBonus,
+        armorBonusFromTalents:
+          next.combatStats.armorBonusFromTalents + armorBonus,
       },
     };
     appliedEffects.armorBonus += armorBonus;
@@ -281,10 +299,8 @@ const applyResolvedGrants = (
   return { character: next, appliedEffects };
 };
 
-export const getTalentDecisionForTier = (
-  classId: string,
-  tier: TalentTier,
-) => getClassTalentDecisionForTier(classId, tier);
+export const getTalentDecisionForTier = (classId: string, tier: TalentTier) =>
+  getClassTalentDecisionForTier(classId, tier);
 
 export const buildPendingTalentDecisions = (
   character: Character,
@@ -305,8 +321,10 @@ export const buildPendingTalentDecisions = (
     const decisionDef = getTalentDecisionForTier(character.classId, tier);
     if (!decisionDef) continue;
     const decisionId = buildDecisionId(character.classId, tier);
-    if (hasDecisionInHistory(character.talentDecisionHistory, decisionId)) continue;
-    if (hasPendingDecision(character.pendingTalentDecisions, decisionId)) continue;
+    if (hasDecisionInHistory(character.talentDecisionHistory, decisionId))
+      continue;
+    if (hasPendingDecision(character.pendingTalentDecisions, decisionId))
+      continue;
     pending.push({
       decisionId,
       classId: character.classId,
@@ -381,7 +399,9 @@ export const rollbackTalentDecisionRecord = (
   const skillChanceBonusesByKey = { ...next.skillChanceBonusesByKey };
   const talentPointBonuses = { ...next.talentPointBonuses };
 
-  for (const [key, value] of Object.entries(record.appliedEffects.statBonuses)) {
+  for (const [key, value] of Object.entries(
+    record.appliedEffects.statBonuses,
+  )) {
     const characteristic = key as Characteristic;
     if (!isCharacteristic(characteristic)) continue;
     characteristics[characteristic] = {
@@ -391,8 +411,10 @@ export const rollbackTalentDecisionRecord = (
   }
 
   const resourceBonuses = record.appliedEffects.resourceMaxBonuses;
-  if (resourceBonuses.health) resources.maxHealthBonus -= resourceBonuses.health;
-  if (resourceBonuses.energy) resources.maxEnergyBonus -= resourceBonuses.energy;
+  if (resourceBonuses.health)
+    resources.maxHealthBonus -= resourceBonuses.health;
+  if (resourceBonuses.energy)
+    resources.maxEnergyBonus -= resourceBonuses.energy;
   if (resourceBonuses.stamina)
     resources.maxStaminaBonus -= resourceBonuses.stamina;
 
@@ -443,26 +465,33 @@ export const rollbackTalentDecisionRecord = (
       }
       return true;
     }),
-    unlockedClassAbilitySchools: (next.abilities.unlockedClassAbilitySchools ?? []).filter(
-      (schoolId) => {
-        if (!(record.appliedEffects.unlockedAbilitySchools ?? []).includes(schoolId))
-          return true;
-        return next.talentDecisionHistory.some(
-          (entry) =>
-            entry.decisionId !== record.decisionId &&
-            (entry.appliedEffects.unlockedAbilitySchools ?? []).includes(schoolId),
-        );
-      },
-    ),
+    unlockedClassAbilitySchools: (
+      next.abilities.unlockedClassAbilitySchools ?? []
+    ).filter((schoolId) => {
+      if (
+        !(record.appliedEffects.unlockedAbilitySchools ?? []).includes(schoolId)
+      )
+        return true;
+      return next.talentDecisionHistory.some(
+        (entry) =>
+          entry.decisionId !== record.decisionId &&
+          (entry.appliedEffects.unlockedAbilitySchools ?? []).includes(
+            schoolId,
+          ),
+      );
+    }),
     unlockedClassAbilityCircles: {
       ...next.abilities.unlockedClassAbilityCircles,
     },
   };
 
-  for (const entry of record.appliedEffects.unlockedAbilitySchoolCircles ?? []) {
+  for (const entry of record.appliedEffects.unlockedAbilitySchoolCircles ??
+    []) {
     const remainingMax = next.talentDecisionHistory
       .filter((decision) => decision.decisionId !== record.decisionId)
-      .flatMap((decision) => decision.appliedEffects.unlockedAbilitySchoolCircles)
+      .flatMap(
+        (decision) => decision.appliedEffects.unlockedAbilitySchoolCircles,
+      )
       .filter((circleEntry) => circleEntry.schoolId === entry.schoolId)
       .reduce((max, circleEntry) => Math.max(max, circleEntry.circle), 0);
 
