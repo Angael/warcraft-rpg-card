@@ -5,11 +5,27 @@ export const SCHOOL_ODNOWIENIE = {
   id: ABILITY_SCHOOL_ID.odnowienie,
   name: "Odnowienie",
   abilities: {
+    zielone_usta: {
+      id: "school:odnowienie:zielone_usta",
+      name: "Zielone Usta",
+      description: `[!nie można wykupić, jeśli wykupiono „Mówca zwierząt” i „Zielone usta”!] [Wymagania: 4 inne zdolności z księgi Odnowienia]
+Bliski kontakt z roślinami pozwala Ci na ich zrozumienie. Możesz wykonać przez minutę rytuał, który po ukończeniu pozwoli Ci na wyczucie emocji pobliskich roślin. Napełni je też energią magiczną, dzięki czemu będą w stanie się z tobą  komunikować. Rośliny będą w stanie udzielić Ci informacji dotyczących wydarzeń w okolicy swojego wzrostu, lecz będą odpowiadać tylko na zadane konkretne pytania. 
+Efektu rytuały traci moc po 10 minutach. Rytuał można przeprowadzić raz na godzinę`,
+      isPassive: false,
+      puCost: 0,
+      krag: 1,
+    },
     gwaltowny_wzrost: {
       id: "school:odnowienie:gwaltowny_wzrost",
       name: "Gwałtowny wzrost",
-      description:
-        "Pobudzasz tkanki celu do szybszej regeneracji. Przywracasz sojusznikowi punkty Życia. Użyte na roślinach powoduje jej szybsze dojrzewanie. Im większa roślina, tym więcej użyć potrzeba do osiągnięcia widocznych efektów. Użyte na starszych roślinach przywraca im część sił witalnych.",
+      description: `Pobudzasz tkanki celu do szybszej regeneracji. Przywracasz sojusznikowi punkty Życia. Użyte na roślinach powoduje jej szybsze dojrzewanie. Im większa roślina, tym więcej użyć potrzeba do osiągnięcia widocznych efektów. Użyte na starszych roślinach przywraca im część sił witalnych.
+
+Typ: natychmiastowe
+Leczenie: 1d8-1+1/10 SPT
+Czas rzucania: 1 tura
+Koszt: 4 Energii
+Zasięg: 10
+Szansa: UM + 15`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -17,8 +33,14 @@ export const SCHOOL_ODNOWIENIE = {
     orzezwienie: {
       id: "school:odnowienie:orzezwienie",
       name: "Orzeźwienie",
-      description:
-        "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury.",
+      description: `Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury.
+
+Typ: natychmiastowe
+Czas rzucania: darmowe
+Wartość: 1d4 Energii
+Koszt: 1 Energii
+Zasięg: 10
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
