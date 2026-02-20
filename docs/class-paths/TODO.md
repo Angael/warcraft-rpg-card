@@ -36,3 +36,10 @@ Last updated: 2026-02-20
 - Apply/replace/rollback engine: `src/lib/classPathDecisions.ts`.
 - Path abilities: `src/data/abilities/paths/<class>/<path>.ts`.
 - Tests: `src/lib/classPathDecisions.test.ts`.
+
+
+## Monsters and follower cards
+There is this section: 'ISTOTY PRZYWOŁANE' in the pdf.
+Some abilities reference some monster card. Example is ability "Sadzonki" which summons 3 "SADZONKA".
+This Sadzonka has complete stats card in the pdf, but not in this app.
+There are many more such cards, awaiting implementation. This is not a blocker for path decisions, but it is a missing piece of data that would be nice to have for completeness.
