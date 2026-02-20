@@ -149,7 +149,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
       return (
         <Tooltip
           key={`${token}-${index}`}
-          label={`${skillName}: ranga ${rank}, bonus ${bonus}`}
+          label={`${skillName}: ${bonus}`}
           withArrow
           events={tooltipEvents}
         >
