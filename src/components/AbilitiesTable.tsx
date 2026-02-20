@@ -48,6 +48,7 @@ const SOURCE_CATEGORY_ORDER: SourceCategory[] = [
   "origin",
   "path",
   "school",
+  "talent",
   "custom",
 ];
 
@@ -56,6 +57,7 @@ const SOURCE_CATEGORY_LABELS: Record<SourceCategory, string> = {
   origin: "Pochodzenie",
   path: "Ścieżka",
   school: "Szkoła",
+  talent: "Talent klasowy",
   custom: "Własne",
 };
 

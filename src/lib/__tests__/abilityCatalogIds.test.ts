@@ -1,4 +1,5 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
+import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
 import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
@@ -237,9 +238,67 @@ describe("ability ID format by category", () => {
     });
   });
 
+  describe("class talent abilities", () => {
+    it("every ID starts with class:talent: prefix", () => {
+      const violations: string[] = [];
+      for (const collection of ALL_CLASS_TALENT_ABILITIES) {
+        for (const ability of Object.values(collection)) {
+          if (!ability.id.startsWith("class:talent:")) {
+            violations.push(`${ability.id} — missing class:talent: prefix`);
+          }
+        }
+      }
+      expect(violations, violations.join("\n")).toEqual([]);
+    });
+
+    it("every ID references a valid class ID", () => {
+      const violations: string[] = [];
+      for (const collection of ALL_CLASS_TALENT_ABILITIES) {
+        for (const ability of Object.values(collection)) {
+          const parts = ability.id.split(":");
+          if (parts.length < 4) {
+            violations.push(`${ability.id} — too few segments`);
+            continue;
+          }
+          if (parts[1] !== "talent") {
+            violations.push(`${ability.id} — segment[1] must equal "talent"`);
+            continue;
+          }
+          if (!isClassId(parts[2])) {
+            violations.push(
+              `${ability.id} — "${parts[2]}" is not a valid ClassId`,
+            );
+          }
+        }
+      }
+      expect(violations, violations.join("\n")).toEqual([]);
+    });
+
+    it("every ID has exactly 4 colon-separated segments", () => {
+      const violations: string[] = [];
+      for (const collection of ALL_CLASS_TALENT_ABILITIES) {
+        for (const ability of Object.values(collection)) {
+          const segments = ability.id.split(":");
+          if (segments.length !== 4) {
+            violations.push(
+              `${ability.id} — has ${segments.length} segments, expected 4`,
+            );
+          }
+        }
+      }
+      expect(violations, violations.join("\n")).toEqual([]);
+    });
+  });
+
   describe("full registry", () => {
     it("every registered ability has a recognized category prefix", () => {
-      const validPrefixes = ["school:", "race:", "origin:", "path:"];
+      const validPrefixes = [
+        "school:",
+        "race:",
+        "origin:",
+        "path:",
+        "class:talent:",
+      ];
       const violations: string[] = [];
       for (const id of Object.keys(ABILITY_REGISTRY_BY_ID)) {
         if (!validPrefixes.some((prefix) => id.startsWith(prefix))) {

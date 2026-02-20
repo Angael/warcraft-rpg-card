@@ -1,4 +1,5 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
+import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
 import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook";
 import { CLASS_PATH_NAME } from "@/data/classPaths";
@@ -6,7 +7,13 @@ import { RACE_NAME } from "@/data/races";
 import type { ClassPathId } from "@/types/enums";
 import type { Ability } from "@/types/schemas";
 
-export type SourceCategory = "race" | "origin" | "path" | "school" | "custom";
+export type SourceCategory =
+  | "race"
+  | "origin"
+  | "path"
+  | "school"
+  | "talent"
+  | "custom";
 
 export interface AbilityCatalogEntry {
   id: string;
@@ -89,6 +96,18 @@ for (const collection of ALL_PATH_ABILITIES) {
   }
 }
 
+// Class talent abilities
+for (const collection of ALL_CLASS_TALENT_ABILITIES) {
+  for (const ability of Object.values(collection)) {
+    registerAbility(ability.id, {
+      name: ability.name,
+      description: ability.description,
+      isPassive: ability.isPassive,
+      puCost: ability.puCost,
+    });
+  }
+}
+
 export const getAbilityCatalogEntryById = (
   abilityId: string | undefined,
 ): AbilityCatalogEntry | null => {
@@ -103,6 +122,7 @@ export const getAbilityCatalogEntryById = (
  *   origin:RACE_ID:ORIGIN:* → category "origin", label from race ability book
  *   path:CLASS_ID:PATH:*    → category "path", label from CLASS_PATH_NAME
  *   school:SCHOOL_ID:*      → category "school", label from ABILITY_SCHOOLS_BY_ID
+ *   class:talent:CLASS_ID:* → category "talent", label from class id
  */
 export const deriveAbilitySource = (
   abilityId: string,
@@ -144,6 +164,15 @@ export const deriveAbilitySource = (
       ABILITY_SCHOOLS_BY_ID[schoolId as keyof typeof ABILITY_SCHOOLS_BY_ID];
     const label = school?.name ?? schoolId;
     return { category: "school", label };
+  }
+
+  if (
+    parts[0] === "class" &&
+    parts.length >= 4 &&
+    parts[1] === "talent" &&
+    parts[2].trim().length > 0
+  ) {
+    return { category: "talent", label: parts[2] };
   }
 
   return { category: "custom", label: "" };

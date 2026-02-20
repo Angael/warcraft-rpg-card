@@ -96,6 +96,8 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
 - Path abilities live in `src/data/abilities/paths/<class>/<path>.ts`, mirroring the school ability pattern.
 - Each file exports a `PATH_<NAME>_ABILITIES` constant with abilities keyed by slug, using `satisfies Record<string, PathAbilityDefinition>`.
 - **ID pattern**: `path:<classSlug>:<pathSlug>:<abilitySlug>` (e.g. `path:wojownik:gladiator:specjalizacja_miecze`).
+- Class talent abilities (unique abilities and runtime effect carriers for talents) use **ID pattern**: `class:talent:<classSlug>:<abilitySlug>`.
+- Class talent abilities live in `src/data/abilities/classes/talents/<class>.ts` and are aggregated in `src/data/abilities/classes/talents/index.ts`.
 - `PathAbilityDefinition` type is in `src/data/abilities/paths/types.ts` — simpler than `ClassAbilityDefinition` (no `krag`, no `isStarter`).
 - `ALL_PATH_ABILITIES` in `src/data/abilities/paths/index.ts` aggregates all collections for catalog registration.
 - Path abilities are registered in `src/lib/abilityCatalog.ts`. Source labels are derived at runtime from ability IDs via `deriveAbilitySource()` — no explicit `sourceLabel` needed.

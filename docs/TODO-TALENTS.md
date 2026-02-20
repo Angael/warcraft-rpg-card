@@ -1,0 +1,40 @@
+# TODO Talents
+
+Last updated: 2026-02-20
+
+## Scope
+
+Implement class talent decisions (Wojownik, Łotr, Druid) as auto-applied grants with rollback, similar to class path decisions.
+
+## Milestones
+
+- [x] M1: Prepare tracking + conventions
+  - [x] Add this TODO file
+  - [x] Update AGENTS.md with `class:talent:*` ability ID rules
+  - [x] Add class talent ability catalog scaffolding
+- [ ] M2: Data model for talent decisions and persisted history/pending state
+- [ ] M3: Talent grant/rollback engine (stats/resources/skills/abilities/schools/circles/points)
+- [ ] M4: Talent datasets for Wojownik, Łotr, Druid (all tiers/options)
+- [ ] M5: UI flow in Class tab for selecting/changing talents
+- [ ] M6: Wire talent effects into skill chance calculation and abilities filtering by school circle
+- [ ] M7: Tests, migrations, cleanup
+
+## Functional checklist
+
+- [ ] Direct stat bonuses
+- [ ] Resource max bonuses (HP/Energy/Stamina)
+- [ ] Armor bonus field (visible next to armor value)
+- [ ] Skill rank upgrades
+- [ ] Hidden skill chance bonuses (separate from rank)
+- [ ] Ability grants:
+  - [ ] talent-unique abilities under `class:talent:*`
+  - [ ] grants from existing school abilities
+- [ ] School unlocks
+- [ ] School circle unlocks per school (configurable level)
+- [ ] Other points/resources: Triumf baseline, Preparation points, free basic PU
+- [ ] Runtime rule modifiers represented as passive `class:talent:*` abilities
+
+## Notes
+
+- Work is split into checkpoints so changes can be committed separately.
+- All TODO checkboxes should be updated after each milestone.
