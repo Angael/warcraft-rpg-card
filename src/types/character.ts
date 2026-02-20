@@ -86,6 +86,10 @@ export interface Character {
   // Skills & talents
   skills: SkillsByKey;
   skillChanceBonusesByKey: Record<string, number>;
+  talentPointBonuses: {
+    triumfBaseline: number;
+    freeBasicPu: number;
+  };
   talents: TalentsArray;
 
   // Equipment
@@ -208,6 +212,10 @@ export const createDefaultCharacter = (): Character => ({
 
   skills: createDefaultSkillsByKey(),
   skillChanceBonusesByKey: {},
+  talentPointBonuses: {
+    triumfBaseline: 0,
+    freeBasicPu: 0,
+  },
 
   talents: [],
 

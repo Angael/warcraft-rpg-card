@@ -141,10 +141,13 @@ export const calculateSkillChance = (
 export const calculateTotalArmor = (
   baseArmor: number,
   armorBonus: number,
+  armorBonusFromTalents: number,
   shieldBonus: number,
   otherModifiers: number = 0,
 ): number => {
-  return Math.floor(baseArmor + armorBonus + shieldBonus + otherModifiers);
+  return Math.floor(
+    baseArmor + armorBonus + armorBonusFromTalents + shieldBonus + otherModifiers,
+  );
 };
 
 /**

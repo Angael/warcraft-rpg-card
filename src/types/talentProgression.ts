@@ -93,6 +93,7 @@ export interface TalentDecisionRecord {
     unlockedAbilitySchoolCircles: Array<{
       schoolId: AbilitySchoolId;
       circle: number;
+      previousCircle?: number;
     }>;
     pointsBonuses: Partial<{
       triumfBaseline: number;

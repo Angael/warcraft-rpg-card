@@ -220,6 +220,20 @@ const applyDerivedFields = (character: Character): Character => {
         ? character.abilities.unlockedClassAbilityCircles
         : {},
   };
+  const talentPointBonuses =
+    character.talentPointBonuses &&
+    typeof character.talentPointBonuses === "object"
+      ? {
+          triumfBaseline:
+            typeof character.talentPointBonuses.triumfBaseline === "number"
+              ? character.talentPointBonuses.triumfBaseline
+              : 0,
+          freeBasicPu:
+            typeof character.talentPointBonuses.freeBasicPu === "number"
+              ? character.talentPointBonuses.freeBasicPu
+              : 0,
+        }
+      : { triumfBaseline: 0, freeBasicPu: 0 };
 
   const resolvedClassId = character.classId?.trim() ?? "";
   const resolvedRaceId = character.raceId?.trim() ?? "";
@@ -269,6 +283,7 @@ const applyDerivedFields = (character: Character): Character => {
     },
     combatStats: {
       ...character.combatStats,
+      armorBonusFromTalents: character.combatStats.armorBonusFromTalents ?? 0,
       movement: calculateMovement(agy),
       charge: calculateCharge(agy),
       run: calculateRun(agy),
@@ -280,6 +295,7 @@ const applyDerivedFields = (character: Character): Character => {
         ? character.skillChanceBonusesByKey
         : {},
     classCreationChoices,
+    talentPointBonuses,
     pathDecisionHistory,
     pendingPathDecisions,
     talentDecisionHistory,
@@ -760,6 +776,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       return calculateTotalArmor(
         character.combatStats.baseArmor,
         character.combatStats.armorBonus,
+        character.combatStats.armorBonusFromTalents,
         character.combatStats.shieldBonus,
       );
     },
@@ -798,10 +815,11 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       );
       const rank = getSkillRankByKey(character.skills, key);
       const bonus = reference.bonusByRank[rank] ?? 0;
+      const hiddenBonus = character.skillChanceBonusesByKey[key] ?? 0;
       return calculateSkillChance(
         charValue,
         reference.category === "battle",
-        bonus,
+        bonus + hiddenBonus,
       );
     },
 
