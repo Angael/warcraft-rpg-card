@@ -8,8 +8,17 @@ export const SCHOOL_DZIKOSC = {
     forma_kota: {
       id: "school:dzikosc:forma_kota",
       name: "Forma Kota",
-      description:
-        "Przemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury.",
+      description: `Przemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury.
+
+Typ: transformacja
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne
+Życie: forma bazowa
+Obrażenia: 1d10+1/15 AGY [fizyczne]
+Zasięg ruchów: +0/+0/+1
+Można wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać
+umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -17,8 +26,18 @@ export const SCHOOL_DZIKOSC = {
     forma_niedzwiedzia: {
       id: "school:dzikosc:forma_niedzwiedzia",
       name: "Forma Niedźwiedzia",
-      description:
-        "Przemienia Druida w postać potężnego Niedźwiedzia, który jest niezwykle wytrzymały. Powrót do postaci bazowej zabiera 0,5 tury.",
+      description: `Przemienia Druida w postać potężnego Niedźwiedzia, który jest niezwykle wytrzymały. Powrót do postaci bazowej zabiera 0,5 tury.
+
+Typ: transformacja
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne
+Życie: forma bazowa + 2
+Dodatkowy pancerz: +2
+Obrażenia: 1d6+1/15 STR [fizyczne]
+Zasięg ruchów: -1/+1/+1
+Można wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać
+umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. `,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -26,8 +45,22 @@ export const SCHOOL_DZIKOSC = {
     forma_wrony: {
       id: "school:dzikosc:forma_wrony",
       name: "Forma Wrony",
-      description:
-        "Przemienia Druida w postać skrzydlatej wrony, który jest w stanie latać. Zasięg lotu na turę jest równy zasięgowi Biegu+1. Za każdą turę zakończoną w locie Druid zużywa 1 punkt Kondycji. Powrót do postaci bazowej zabiera 0,5 tury.",
+      description: `Przemienia Druida w postać skrzydlatej wrony, który jest w stanie latać. Zasięg lotu na turę jest równy zasięgowi Biegu+1. Za każdą turę zakończoną w locie Druid zużywa 1 punkt Kondycji. Powrót do postaci bazowej zabiera 0,5 tury.
+
+Typ: transformacja
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne
+Życie: forma bazowa
+Obrażenia: 1d4+1/20 AGY
+Zasięg ruchów: -/-/+1 (w powietrzu) -1/-/- (na lądzie)
+Nie można wykonywać zdolności i rozmawiać. Można używać umiejętności nie wymagających mowy. Nie
+można używać broni ani innych przedmiotów z ekwipunku. Rozmiar Wrony to 1/2 rozmiaru pierwotnego
+Druida. Można przenosić przedmioty o masie do 1+1/20 STR jednostek.
+
+Awanse (3): Postać przywykła do lotów na większe odległości. W sytuacjach poza walką, koszt Kondycji
+utrzymania się w locie spada do 1 na minutę.
+Awanse (6): W sytuacjach poza walką koszt Kondycji utrzymania się w locie spada do 1 na godzinę`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -36,7 +69,7 @@ export const SCHOOL_DZIKOSC = {
       id: "school:dzikosc:wejscie_w_cienie",
       name: "Wejście w cienie",
       description:
-        "Będąc w formie Kota zwiększa szansę na sukces akcji „Ukrycie” o 10. Pierwszy atak podstawowy po wyjściu z ukrycia zadaje dodatkowo 2 obrażenia. Mówca zwierząt (aktywna) [!nie można wykupić, jeśli wykupiono „Astrologia” i „Zielone usta”!] [Brak kosztu PU; Wymagania: wykupione przynajmniej 2 różne zwierzęce formy] Bliskie obcowanie ze zwierzętami pozwala Ci nie tylko przybrać ich formę, ale też zrozumieć ich języki. Możesz użyć na sobie mocy natury, by przez wybrany przez Ciebie okres czasu rozumieć mowę napotkanych zwierząt kręgowych. W tym okresie nie posiadasz jednak bazowej regeneracji Energii. Zwierzęta będą udzielać Ci informacji według swojej własnej inteligencji, wiedzy, jak również okoliczności, lecz ich wstępne nastawienie będzie w większości przypadków pozytywne.",
+        "Będąc w formie Kota zwiększa szansę na sukces akcji „Ukrycie” o 10. Pierwszy atak podstawowy po wyjściu z ukrycia zadaje dodatkowo 2 obrażenia.",
       isPassive: true,
       puCost: 1,
       krag: 1,
