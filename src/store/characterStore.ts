@@ -25,6 +25,10 @@ import type {
 import { createDefaultCharacter, validateCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import type { PathDecisionRecord } from "@/types/classProgression";
+import type {
+  PendingTalentDecision,
+  TalentDecisionRecord,
+} from "@/types/talentProgression";
 import type { Characteristic } from "@/types/enums";
 import { SIZES, type Size, isClassId } from "@/types/enums";
 import type {
@@ -110,6 +114,27 @@ const normalizePathDecisionRecord = (
   notes: record.notes ?? [],
 });
 
+const normalizeTalentDecisionRecord = (
+  record: TalentDecisionRecord,
+): TalentDecisionRecord => ({
+  ...record,
+  classId: isClassId(record.classId) ? record.classId : "",
+  notes: record.notes ?? [],
+  appliedEffects: {
+    ...record.appliedEffects,
+    statBonuses: record.appliedEffects?.statBonuses ?? {},
+    resourceMaxBonuses: record.appliedEffects?.resourceMaxBonuses ?? {},
+    armorBonus: record.appliedEffects?.armorBonus ?? 0,
+    skillChanges: record.appliedEffects?.skillChanges ?? [],
+    skillChanceBonuses: record.appliedEffects?.skillChanceBonuses ?? [],
+    grantedAbilities: record.appliedEffects?.grantedAbilities ?? [],
+    unlockedAbilitySchools: record.appliedEffects?.unlockedAbilitySchools ?? [],
+    unlockedAbilitySchoolCircles:
+      record.appliedEffects?.unlockedAbilitySchoolCircles ?? [],
+    pointsBonuses: record.appliedEffects?.pointsBonuses ?? {},
+  },
+});
+
 const normalizeOptionalString = (value: unknown): string | undefined =>
   typeof value === "string" ? value : undefined;
 
@@ -168,6 +193,17 @@ const applyDerivedFields = (character: Character): Character => {
         classId: isClassId(decision.classId) ? decision.classId : "",
       }))
     : [];
+  const talentDecisionHistory = Array.isArray(character.talentDecisionHistory)
+    ? character.talentDecisionHistory.map((record) =>
+        normalizeTalentDecisionRecord(record as TalentDecisionRecord),
+      )
+    : [];
+  const pendingTalentDecisions = Array.isArray(character.pendingTalentDecisions)
+    ? character.pendingTalentDecisions.map((decision) => ({
+        ...decision,
+        classId: isClassId(decision.classId) ? decision.classId : "",
+      }))
+    : [];
   const normalizedAbilities = {
     ...character.abilities,
     abilities: (character.abilities?.abilities ?? []).map(
@@ -178,6 +214,11 @@ const applyDerivedFields = (character: Character): Character => {
     )
       ? character.abilities.unlockedClassAbilitySchools
       : [],
+    unlockedClassAbilityCircles:
+      character.abilities?.unlockedClassAbilityCircles &&
+      typeof character.abilities.unlockedClassAbilityCircles === "object"
+        ? character.abilities.unlockedClassAbilityCircles
+        : {},
   };
 
   const resolvedClassId = character.classId?.trim() ?? "";
@@ -233,9 +274,16 @@ const applyDerivedFields = (character: Character): Character => {
       run: calculateRun(agy),
     },
     abilities: normalizedAbilities,
+    skillChanceBonusesByKey:
+      character.skillChanceBonusesByKey &&
+      typeof character.skillChanceBonusesByKey === "object"
+        ? character.skillChanceBonusesByKey
+        : {},
     classCreationChoices,
     pathDecisionHistory,
     pendingPathDecisions,
+    talentDecisionHistory,
+    pendingTalentDecisions,
   };
 };
 

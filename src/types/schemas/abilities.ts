@@ -2,7 +2,7 @@ import type { AbilitySchoolId } from "@/types/enums";
 import { type } from "arktype";
 
 export const grantedBySchema = type({
-  kind: "'race' | 'origin' | 'class' | 'pathDecision'",
+  kind: "'race' | 'origin' | 'class' | 'pathDecision' | 'talentDecision'",
   id: "string",
 });
 
@@ -37,6 +37,7 @@ export interface Abilities {
   permanentBonuses: PermanentBonus[];
   bumBonusFromEquipment: number;
   unlockedClassAbilitySchools: AbilitySchoolId[];
+  unlockedClassAbilityCircles: Partial<Record<AbilitySchoolId, number>>;
 }
 
 // Helper to create default abilities
@@ -45,4 +46,5 @@ export const createDefaultAbilities = (): Abilities => ({
   permanentBonuses: [],
   bumBonusFromEquipment: 0,
   unlockedClassAbilitySchools: [],
+  unlockedClassAbilityCircles: {},
 });

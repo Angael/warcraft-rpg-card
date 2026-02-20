@@ -4,6 +4,10 @@ import type {
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
+import type {
+  PendingTalentDecision,
+  TalentDecisionRecord,
+} from "@/types/talentProgression";
 import {
   characteristicsSchema,
   combatStatsSchema,
@@ -81,6 +85,7 @@ export interface Character {
 
   // Skills & talents
   skills: SkillsByKey;
+  skillChanceBonusesByKey: Record<string, number>;
   talents: TalentsArray;
 
   // Equipment
@@ -103,6 +108,12 @@ export interface Character {
 
   // Pending unresolved path decisions (used by level-up flow)
   pendingPathDecisions: PendingPathDecision[];
+
+  // Read-only history of resolved class talent decisions
+  talentDecisionHistory: TalentDecisionRecord[];
+
+  // Pending unresolved talent decisions (tier 5/10/15/20/25)
+  pendingTalentDecisions: PendingTalentDecision[];
 }
 
 // Validation function for character
@@ -196,6 +207,7 @@ export const createDefaultCharacter = (): Character => ({
   weapons: [],
 
   skills: createDefaultSkillsByKey(),
+  skillChanceBonusesByKey: {},
 
   talents: [],
 
@@ -217,4 +229,8 @@ export const createDefaultCharacter = (): Character => ({
   pathDecisionHistory: [],
 
   pendingPathDecisions: [],
+
+  talentDecisionHistory: [],
+
+  pendingTalentDecisions: [],
 });

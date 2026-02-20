@@ -12,7 +12,11 @@ Implement class talent decisions (Wojownik, Łotr, Druid) as auto-applied grants
   - [x] Add this TODO file
   - [x] Update AGENTS.md with `class:talent:*` ability ID rules
   - [x] Add class talent ability catalog scaffolding
-- [ ] M2: Data model for talent decisions and persisted history/pending state
+- [x] M2: Data model for talent decisions and persisted history/pending state
+  - [x] Add `src/types/talentProgression.ts`
+  - [x] Add `talentDecisionHistory` and `pendingTalentDecisions` in character state
+  - [x] Add model for school circle unlocks (`abilities.unlockedClassAbilityCircles`)
+  - [x] Add model for hidden skill chance bonuses (`skillChanceBonusesByKey`)
 - [ ] M3: Talent grant/rollback engine (stats/resources/skills/abilities/schools/circles/points)
 - [ ] M4: Talent datasets for Wojownik, Łotr, Druid (all tiers/options)
 - [ ] M5: UI flow in Class tab for selecting/changing talents
