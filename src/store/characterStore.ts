@@ -119,19 +119,6 @@ const normalizeTalentDecisionRecord = (
   ...record,
   classId: isClassId(record.classId) ? record.classId : "",
   notes: record.notes ?? [],
-  appliedEffects: {
-    ...record.appliedEffects,
-    statBonuses: record.appliedEffects?.statBonuses ?? {},
-    resourceMaxBonuses: record.appliedEffects?.resourceMaxBonuses ?? {},
-    armorBonus: record.appliedEffects?.armorBonus ?? 0,
-    skillChanges: record.appliedEffects?.skillChanges ?? [],
-    skillChanceBonuses: record.appliedEffects?.skillChanceBonuses ?? [],
-    grantedAbilities: record.appliedEffects?.grantedAbilities ?? [],
-    unlockedAbilitySchools: record.appliedEffects?.unlockedAbilitySchools ?? [],
-    unlockedAbilitySchoolCircles:
-      record.appliedEffects?.unlockedAbilitySchoolCircles ?? [],
-    pointsBonuses: record.appliedEffects?.pointsBonuses ?? {},
-  },
 });
 
 const normalizeOptionalString = (value: unknown): string | undefined =>
@@ -373,12 +360,8 @@ const toPersistedCharacter = (
   character: Character,
 ): PersistedCharacterEnvelope => {
   const { movement, charge, run, ...combatStats } = character.combatStats;
-  const pathDecisionHistory = character.pathDecisionHistory.map(
-    ({ appliedEffects: _appliedEffects, ...record }) => record,
-  );
-  const talentDecisionHistory = character.talentDecisionHistory.map(
-    ({ appliedEffects: _appliedEffects, ...record }) => record,
-  );
+  const pathDecisionHistory = character.pathDecisionHistory;
+  const talentDecisionHistory = character.talentDecisionHistory;
 
   return {
     meta: {

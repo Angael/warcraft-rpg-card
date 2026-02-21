@@ -9,6 +9,7 @@ import {
 } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import {
+  type AbilitySchoolId,
   CHARACTERISTICS,
   type Characteristic,
   isAbilitySchoolId,
@@ -50,18 +51,51 @@ const hasPendingDecision = (
   decisionId: string,
 ): boolean => pending.some((entry) => entry.decisionId === decisionId);
 
-const createEmptyAppliedEffects =
-  (): TalentDecisionRecord["appliedEffects"] => ({
-    statBonuses: {},
-    resourceMaxBonuses: {},
-    armorBonus: 0,
-    skillChanges: [],
-    skillChanceBonuses: [],
-    grantedAbilities: [],
-    unlockedAbilitySchools: [],
-    unlockedAbilitySchoolCircles: [],
-    pointsBonuses: {},
-  });
+interface TalentDecisionAppliedEffects {
+  statBonuses: Partial<Record<Characteristic, number>>;
+  resourceMaxBonuses: Partial<{
+    health: number;
+    energy: number;
+    stamina: number;
+  }>;
+  armorBonus: number;
+  skillChanges: Array<{
+    skillKey: string;
+    previousRank: number;
+    nextRank: number;
+  }>;
+  skillChanceBonuses: Array<{
+    skillKey: string;
+    amount: number;
+  }>;
+  grantedAbilities: Array<{
+    abilityId?: string;
+    name: string;
+  }>;
+  unlockedAbilitySchools: AbilitySchoolId[];
+  unlockedAbilitySchoolCircles: Array<{
+    schoolId: AbilitySchoolId;
+    circle: number;
+    previousCircle?: number;
+  }>;
+  pointsBonuses: Partial<{
+    triumfBaseline: number;
+    preparationPoints: number;
+    freeBasicPu: number;
+  }>;
+}
+
+const createEmptyAppliedEffects = (): TalentDecisionAppliedEffects => ({
+  statBonuses: {},
+  resourceMaxBonuses: {},
+  armorBonus: 0,
+  skillChanges: [],
+  skillChanceBonuses: [],
+  grantedAbilities: [],
+  unlockedAbilitySchools: [],
+  unlockedAbilitySchoolCircles: [],
+  pointsBonuses: {},
+});
 
 const resolveAbilityGrant = (
   grant: NonNullable<TalentDecisionOptionGrant["abilities"]>[number],
@@ -79,8 +113,8 @@ const addStatBonus = (
 };
 
 const addResourceBonus = (
-  target: TalentDecisionRecord["appliedEffects"]["resourceMaxBonuses"],
-  key: keyof TalentDecisionRecord["appliedEffects"]["resourceMaxBonuses"],
+  target: TalentDecisionAppliedEffects["resourceMaxBonuses"],
+  key: keyof TalentDecisionAppliedEffects["resourceMaxBonuses"],
   amount: number,
 ) => {
   target[key] = (target[key] ?? 0) + amount;
@@ -92,7 +126,7 @@ const applyResolvedGrants = (
   option: TalentDecisionOption,
 ): {
   character: Character;
-  appliedEffects: TalentDecisionRecord["appliedEffects"];
+  appliedEffects: TalentDecisionAppliedEffects;
 } => {
   const grants = option.grants;
   if (!grants) {
@@ -328,7 +362,7 @@ const maxSourceValue = (
   );
 
 const toUnifiedEffects = (
-  appliedEffects: TalentDecisionRecord["appliedEffects"],
+  appliedEffects: TalentDecisionAppliedEffects,
 ): UnifiedGrantEffects => ({
   // Why: keep ledger and legacy state mutations aligned during transition,
   // so we can later switch rollback/apply to ledger-only without regressions.
@@ -421,7 +455,6 @@ export const applyTalentDecisionSelection = (
     selectedOption: {
       optionId: selectedOption.optionId,
     },
-    appliedEffects,
     notes: selectedOption.manualOnly ? [selectedOption.title] : [],
   };
   const grantLedger = applyGrantBundle(after.grantLedger, {

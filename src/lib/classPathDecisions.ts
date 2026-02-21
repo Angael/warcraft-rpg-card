@@ -20,6 +20,8 @@ import {
   type Characteristic,
   isAbilitySchoolId,
 } from "@/types/enums";
+import type { AbilitySchoolId } from "@/types/enums";
+import type { UnifiedResourceMaxBonuses } from "@/types/grants/unified";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
 
 const isCharacteristic = (value: string): value is Characteristic =>
@@ -88,7 +90,22 @@ const hasPendingDecisionForLevel = (
 ): boolean =>
   pending.some((entry) => entry.pathId === pathId && entry.level === level);
 
-const createEmptyAppliedEffects = (): PathDecisionRecord["appliedEffects"] => ({
+interface PathDecisionAppliedEffects {
+  statBonuses: Partial<Record<Characteristic, number>>;
+  skillChanges: Array<{
+    skillKey: string;
+    previousRank: number;
+    nextRank: number;
+  }>;
+  resourceMaxBonuses: UnifiedResourceMaxBonuses;
+  grantedAbilities: Array<{
+    abilityId?: string;
+    name: string;
+  }>;
+  unlockedAbilitySchools: AbilitySchoolId[];
+}
+
+const createEmptyAppliedEffects = (): PathDecisionAppliedEffects => ({
   statBonuses: {},
   skillChanges: [],
   resourceMaxBonuses: {},
@@ -105,8 +122,8 @@ const addStatBonus = (
 };
 
 const addResourceBonus = (
-  target: PathDecisionRecord["appliedEffects"]["resourceMaxBonuses"],
-  key: keyof PathDecisionRecord["appliedEffects"]["resourceMaxBonuses"],
+  target: PathDecisionAppliedEffects["resourceMaxBonuses"],
+  key: keyof PathDecisionAppliedEffects["resourceMaxBonuses"],
   amount: number,
 ) => {
   target[key] = (target[key] ?? 0) + amount;
@@ -148,7 +165,7 @@ const applyResolvedGrants = (
   selectedParameters: Record<string, string>,
 ): {
   character: Character;
-  appliedEffects: PathDecisionRecord["appliedEffects"];
+  appliedEffects: PathDecisionAppliedEffects;
 } => {
   const grants = option.grants;
   if (!grants) {
@@ -334,7 +351,7 @@ const maxSourceValue = (
   );
 
 const toUnifiedEffects = (
-  appliedEffects: PathDecisionRecord["appliedEffects"],
+  appliedEffects: PathDecisionAppliedEffects,
 ): UnifiedGrantEffects => ({
   // Why: this adapter lets legacy apply/rollback logic and new ledger tracking
   // coexist while we progressively delete duplicated mutation code.
@@ -453,7 +470,7 @@ export const applyPathDecisionSelection = (
     )) {
       addResourceBonus(
         aggregateAppliedEffects.resourceMaxBonuses,
-        key as keyof PathDecisionRecord["appliedEffects"]["resourceMaxBonuses"],
+        key as keyof PathDecisionAppliedEffects["resourceMaxBonuses"],
         value ?? 0,
       );
     }
@@ -480,7 +497,6 @@ export const applyPathDecisionSelection = (
       manualOnly: Boolean(option.manualOnly),
       selectedParameters: selectedParametersByOption[option.optionId] ?? {},
     })),
-    appliedEffects: aggregateAppliedEffects,
     notes,
   };
   const sourceId = `${decision.classId}_${decision.pathId}_${decision.level}`;

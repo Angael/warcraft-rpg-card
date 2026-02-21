@@ -52,26 +52,6 @@ export interface PathDecisionRecord {
     manualOnly: boolean;
     selectedParameters: Record<string, string>;
   }>;
-  appliedEffects: {
-    statBonuses: Partial<Record<Characteristic, number>>;
-    skillChanges: Array<{
-      skillKey: string;
-      previousRank: number;
-      nextRank: number;
-    }>;
-    resourceMaxBonuses: Partial<{
-      health: number;
-      energy: number;
-      stamina: number;
-      preparationPoints: number;
-      destinyPoints: number;
-    }>;
-    grantedAbilities: Array<{
-      abilityId?: string;
-      name: string;
-    }>;
-    unlockedAbilitySchools: AbilitySchoolId[];
-  };
   notes: string[];
 }
 

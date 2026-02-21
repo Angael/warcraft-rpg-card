@@ -57,38 +57,5 @@ export interface TalentDecisionRecord {
   selectedOption: {
     optionId: string;
   };
-  appliedEffects: {
-    statBonuses: Partial<Record<Characteristic, number>>;
-    resourceMaxBonuses: Partial<{
-      health: number;
-      energy: number;
-      stamina: number;
-    }>;
-    armorBonus: number;
-    skillChanges: Array<{
-      skillKey: string;
-      previousRank: number;
-      nextRank: number;
-    }>;
-    skillChanceBonuses: Array<{
-      skillKey: string;
-      amount: number;
-    }>;
-    grantedAbilities: Array<{
-      abilityId?: string;
-      name: string;
-    }>;
-    unlockedAbilitySchools: AbilitySchoolId[];
-    unlockedAbilitySchoolCircles: Array<{
-      schoolId: AbilitySchoolId;
-      circle: number;
-      previousCircle?: number;
-    }>;
-    pointsBonuses: Partial<{
-      triumfBaseline: number;
-      preparationPoints: number;
-      freeBasicPu: number;
-    }>;
-  };
   notes: string[];
 }
