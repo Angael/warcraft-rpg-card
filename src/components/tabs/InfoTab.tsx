@@ -53,6 +53,7 @@ export function InfoTab() {
   const [characterImageModalOpened, setCharacterImageModalOpened] =
     useState(false);
   const [characterImageDraft, setCharacterImageDraft] = useState("");
+  const [isCharacterImageHovered, setIsCharacterImageHovered] = useState(false);
   const race = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? "";
   const origin =
     getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
@@ -110,32 +111,71 @@ export function InfoTab() {
         </Stack>
       </Modal>
 
-      <UiTile title="Podstawowe informacje" collapsible={false}>
-        <Grid gutter="md" align="flex-start">
-          <Grid.Col span={{ base: 12, sm: 4, md: 3, lg: 2 }}>
-            <UnstyledButton
-              type="button"
-              onClick={openCharacterImageModal}
-              style={{ width: "100%", cursor: "pointer" }}
-            >
-              <Stack align="center" gap="xs">
-                <Avatar
-                  src={characterImageUrl || undefined}
-                  alt={name || "Obraz postaci"}
-                  size={140}
-                  radius="md"
-                  color="gray.6"
-                >
-                  {characterImageInitial}
-                </Avatar>
-                <Text size="xs" c="dimmed" ta="center">
-                  Kliknij, aby ustawić obraz postaci
-                </Text>
-              </Stack>
-            </UnstyledButton>
-          </Grid.Col>
+      <Grid gutter="md" align="stretch">
+        <Grid.Col
+          span={{ base: 12, sm: 4, md: 3, lg: 2 }}
+          style={{ display: "flex" }}
+        >
+          <UnstyledButton
+            type="button"
+            onClick={openCharacterImageModal}
+            onMouseEnter={() => setIsCharacterImageHovered(true)}
+            onMouseLeave={() => setIsCharacterImageHovered(false)}
+            style={{
+              width: "100%",
+              height: "100%",
+              minHeight: 220,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              overflow: "hidden",
+              borderRadius: 4,
+            }}
+          >
+            {characterImageUrl ? (
+              <img
+                src={characterImageUrl}
+                alt={name || "Obraz postaci"}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  borderRadius: 4,
+                  transform: isCharacterImageHovered
+                    ? "scale(1.04)"
+                    : "scale(1)",
+                  transition: "transform 220ms cubic-bezier(0.2, 0.65, 0.3, 1)",
+                }}
+              />
+            ) : (
+              <Avatar
+                alt={name || "Obraz postaci"}
+                size={120}
+                radius="xl"
+                color="gray.6"
+                style={{
+                  transform: isCharacterImageHovered
+                    ? "scale(1.06)"
+                    : "scale(1)",
+                  transition: "transform 220ms cubic-bezier(0.2, 0.65, 0.3, 1)",
+                }}
+              >
+                {characterImageInitial}
+              </Avatar>
+            )}
+          </UnstyledButton>
+        </Grid.Col>
 
-          <Grid.Col span={{ base: 12, sm: 8, md: 9, lg: 10 }}>
+        <Grid.Col
+          span={{ base: 12, sm: 8, md: 9, lg: 10 }}
+          style={{ display: "flex" }}
+        >
+          <UiTile
+            title="Podstawowe informacje"
+            collapsible={false}
+            style={{ width: "100%", height: "100%" }}
+          >
             <Stack gap="md">
               <Grid>
                 <Grid.Col span={{ base: 12, md: 6 }}>
@@ -197,9 +237,9 @@ export function InfoTab() {
                 </Grid.Col>
               </Grid>
             </Stack>
-          </Grid.Col>
-        </Grid>
-      </UiTile>
+          </UiTile>
+        </Grid.Col>
+      </Grid>
 
       <ExperiencePanel />
 

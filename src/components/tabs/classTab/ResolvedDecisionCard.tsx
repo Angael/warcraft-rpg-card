@@ -38,7 +38,7 @@ export const ResolvedDecisionCard = ({
         {record ? (
           <Group gap="xs">
             <Button
-              size="compact-xs"
+              size="xs"
               variant="default"
               onClick={() => {
                 if (!pending) return;
@@ -48,7 +48,7 @@ export const ResolvedDecisionCard = ({
               Zmień
             </Button>
             <Button
-              size="compact-xs"
+              size="xs"
               color="red"
               variant="light"
               onClick={() => onDelete(record)}

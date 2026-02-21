@@ -222,14 +222,10 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
               </Text>
             </Group>
             <Group gap="xs">
-              <Button
-                size="compact-xs"
-                variant="default"
-                onClick={openSetModal}
-              >
+              <Button size="xs" variant="default" onClick={openSetModal}>
                 Ustaw
               </Button>
-              <Button size="compact-xs" onClick={openAddModal}>
+              <Button size="xs" onClick={openAddModal}>
                 Dodaj PD
               </Button>
             </Group>
