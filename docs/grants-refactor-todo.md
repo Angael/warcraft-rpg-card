@@ -86,6 +86,7 @@ Use this as the execution checklist during implementation.
 - [x] Remove label duplication in decision records (`className`, `pathName`, `prompt`, option titles).
 - [x] Remove legacy/unused talent arrays and dead fields.
 - [ ] Ensure load path assumes new schema only (no migration path, per requirement).
+- [x] Ensure load path assumes new schema only (no migration path, per requirement).
 
 ## Phase 9: UI + Derived Data
 
@@ -95,13 +96,13 @@ Use this as the execution checklist during implementation.
 
 ## Phase 10: Invariant Tests (Must Pass)
 
-- [ ] Overlapping stat grants survive single-source rollback.
-- [ ] Overlapping ability grants survive single-source rollback.
-- [ ] Skill chance overlaps subtract correctly on rollback.
+- [x] Overlapping stat grants survive single-source rollback.
+- [x] Overlapping ability grants survive single-source rollback.
+- [x] Skill chance overlaps subtract correctly on rollback.
 - [ ] School unlock + circle overlaps keep max/union correctly.
 - [ ] Apply order does not affect final effective state.
 - [ ] Replace decision recalculates only impacted source ownership.
-- [ ] PU computation reflects free/refund semantics.
+- [x] PU computation reflects free/refund semantics.
 
 ## Phase 11: Final Cleanup
 

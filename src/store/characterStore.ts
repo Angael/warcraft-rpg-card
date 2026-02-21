@@ -361,7 +361,7 @@ const loadFromStorage = (): {
     );
 
     if (
-      !saveVersionStatus.isCompatibleMajor ||
+      saveVersionStatus.isMismatch ||
       !envelope ||
       typeof envelope !== "object" ||
       !envelope.character ||
@@ -1103,7 +1103,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           loadedSaveVersion,
         );
         if (
-          !saveVersionStatus.isCompatibleMajor ||
+          saveVersionStatus.isMismatch ||
           !envelope ||
           typeof envelope !== "object" ||
           !envelope.character ||

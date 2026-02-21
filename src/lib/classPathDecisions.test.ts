@@ -358,4 +358,141 @@ describe("classPathDecisions", () => {
       "prawa_mikstur",
     );
   });
+
+  it("keeps overlapping stat grant after rolling back one source", () => {
+    const base = createDefaultCharacter();
+
+    const firstDecision: PendingPathDecision = {
+      decisionId: "synthetic-stat-1",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 2,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "str-plus-2",
+          title: "str-plus-2",
+          grants: { statBonuses: { STR: 2 } },
+        },
+      ],
+    };
+    const secondDecision: PendingPathDecision = {
+      decisionId: "synthetic-stat-2",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 3,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "str-plus-2",
+          title: "str-plus-2",
+          grants: { statBonuses: { STR: 2 } },
+        },
+      ],
+    };
+
+    const afterFirst = applyPathDecisionSelection(base, firstDecision, [
+      "str-plus-2",
+    ]);
+    const afterSecond = applyPathDecisionSelection(afterFirst, secondDecision, [
+      "str-plus-2",
+    ]);
+
+    expect(afterSecond.characteristics.STR.bonus).toBe(4);
+
+    const firstRecord = afterSecond.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-stat-1",
+    );
+    if (!firstRecord) throw new Error("Expected synthetic-stat-1 record");
+
+    const rolledBack = rollbackPathDecisionRecord(afterSecond, firstRecord);
+    expect(rolledBack.characteristics.STR.bonus).toBe(2);
+  });
+
+  it("keeps overlapping ability grant after rolling back one source", () => {
+    const base = createDefaultCharacter();
+    const abilityId = "school:orez:heroiczny_cios";
+
+    const firstDecision: PendingPathDecision = {
+      decisionId: "synthetic-ability-1",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 2,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "grant-ability",
+          title: "grant-ability",
+          grants: {
+            abilities: [
+              {
+                id: abilityId,
+                name: "Heroiczny Cios",
+                description: "",
+                isPassive: false,
+                puCost: 1,
+                krag: 1,
+              },
+            ],
+          },
+        },
+      ],
+    };
+    const secondDecision: PendingPathDecision = {
+      decisionId: "synthetic-ability-2",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 3,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "grant-ability",
+          title: "grant-ability",
+          grants: {
+            abilities: [
+              {
+                id: abilityId,
+                name: "Heroiczny Cios",
+                description: "",
+                isPassive: false,
+                puCost: 1,
+                krag: 1,
+              },
+            ],
+          },
+        },
+      ],
+    };
+
+    const afterFirst = applyPathDecisionSelection(base, firstDecision, [
+      "grant-ability",
+    ]);
+    const afterSecond = applyPathDecisionSelection(afterFirst, secondDecision, [
+      "grant-ability",
+    ]);
+
+    const abilityAfterBoth = afterSecond.abilities.abilities.find(
+      (entry) => entry.abilityId === abilityId,
+    );
+    expect(abilityAfterBoth).toBeDefined();
+    expect(abilityAfterBoth?.grantedBySourceIds).toHaveLength(2);
+
+    const firstRecord = afterSecond.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-ability-1",
+    );
+    if (!firstRecord) throw new Error("Expected synthetic-ability-1 record");
+    const secondRecord = afterSecond.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-ability-2",
+    );
+    if (!secondRecord) throw new Error("Expected synthetic-ability-2 record");
+
+    const rolledBack = rollbackPathDecisionRecord(afterSecond, firstRecord);
+    const abilityAfterRollback = rolledBack.abilities.abilities.find(
+      (entry) => entry.abilityId === abilityId,
+    );
+    expect(abilityAfterRollback).toBeDefined();
+    expect(abilityAfterRollback?.grantedBySourceIds).toEqual([
+      `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
+    ]);
+  });
 });

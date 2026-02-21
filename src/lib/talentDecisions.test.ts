@@ -116,4 +116,64 @@ describe("talentDecisions", () => {
       rolledBack.abilities.unlockedClassAbilitySchools.includes("zabojstwo"),
     ).toBe(false);
   });
+
+  it("subtracts only rolled-back part of overlapping skill chance bonuses", () => {
+    const base = createDefaultCharacter();
+
+    const firstDecision: PendingTalentDecision = {
+      decisionId: "synthetic-talent-1",
+      classId: CLASS_ID.lotr,
+      tier: 5,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "spostrzegawczosc-plus-5",
+          title: "spostrzegawczosc-plus-5",
+          description: "",
+          isPassive: true,
+          grants: {
+            skillChanceBonuses: [{ skillKey: "spostrzegawczosc", amount: 5 }],
+          },
+        },
+      ],
+    };
+
+    const secondDecision: PendingTalentDecision = {
+      decisionId: "synthetic-talent-2",
+      classId: CLASS_ID.lotr,
+      tier: 10,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "spostrzegawczosc-plus-5",
+          title: "spostrzegawczosc-plus-5",
+          description: "",
+          isPassive: true,
+          grants: {
+            skillChanceBonuses: [{ skillKey: "spostrzegawczosc", amount: 5 }],
+          },
+        },
+      ],
+    };
+
+    const afterFirst = applyTalentDecisionSelection(
+      base,
+      firstDecision,
+      "spostrzegawczosc-plus-5",
+    );
+    const afterSecond = applyTalentDecisionSelection(
+      afterFirst,
+      secondDecision,
+      "spostrzegawczosc-plus-5",
+    );
+    expect(afterSecond.skillChanceBonusesByKey.spostrzegawczosc).toBe(10);
+
+    const firstRecord = afterSecond.talentDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-talent-1",
+    );
+    if (!firstRecord) throw new Error("Expected synthetic-talent-1 record");
+
+    const rolledBack = rollbackTalentDecisionRecord(afterSecond, firstRecord);
+    expect(rolledBack.skillChanceBonusesByKey.spostrzegawczosc).toBe(5);
+  });
 });
