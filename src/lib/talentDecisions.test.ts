@@ -186,4 +186,78 @@ describe("talentDecisions", () => {
       ).reduce((total, amount) => total + amount, 0),
     ).toBe(5);
   });
+
+  it("keeps school unlock and max circle from remaining source after rollback", () => {
+    const base = createDefaultCharacter();
+
+    const firstDecision: PendingTalentDecision = {
+      decisionId: "synthetic-circle-1",
+      classId: CLASS_ID.lotr,
+      tier: 5,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "unlock-zabojstwo-2",
+          title: "unlock-zabojstwo-2",
+          description: "",
+          isPassive: true,
+          grants: {
+            abilitySchoolUnlocks: ["zabojstwo"],
+            abilitySchoolCircleUnlocks: [{ schoolId: "zabojstwo", circle: 2 }],
+          },
+        },
+      ],
+    };
+
+    const secondDecision: PendingTalentDecision = {
+      decisionId: "synthetic-circle-2",
+      classId: CLASS_ID.lotr,
+      tier: 10,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "unlock-zabojstwo-3",
+          title: "unlock-zabojstwo-3",
+          description: "",
+          isPassive: true,
+          grants: {
+            abilitySchoolUnlocks: ["zabojstwo"],
+            abilitySchoolCircleUnlocks: [{ schoolId: "zabojstwo", circle: 3 }],
+          },
+        },
+      ],
+    };
+
+    const afterFirst = applyTalentDecisionSelection(
+      base,
+      firstDecision,
+      "unlock-zabojstwo-2",
+    );
+    const afterSecond = applyTalentDecisionSelection(
+      afterFirst,
+      secondDecision,
+      "unlock-zabojstwo-3",
+    );
+
+    expect(afterSecond.abilities.unlockedClassAbilitySchools).toContain(
+      "zabojstwo",
+    );
+    expect(afterSecond.abilities.unlockedClassAbilityCircles.zabojstwo).toBe(3);
+
+    const secondRecord = afterSecond.talentDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-circle-2",
+    );
+    if (!secondRecord) throw new Error("Expected synthetic-circle-2 record");
+
+    const rolledBackSecond = rollbackTalentDecisionRecord(
+      afterSecond,
+      secondRecord,
+    );
+    expect(rolledBackSecond.abilities.unlockedClassAbilitySchools).toContain(
+      "zabojstwo",
+    );
+    expect(
+      rolledBackSecond.abilities.unlockedClassAbilityCircles.zabojstwo,
+    ).toBe(2);
+  });
 });

@@ -505,4 +505,99 @@ describe("classPathDecisions", () => {
       `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
     ]);
   });
+
+  it("replace decision updates only that decision source ownership", () => {
+    const base = createDefaultCharacter();
+    const abilityId = "school:orez:heroiczny_cios";
+
+    const firstDecision: PendingPathDecision = {
+      decisionId: "synthetic-replace-1",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 2,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "grant-ability",
+          title: "grant-ability",
+          grants: {
+            abilities: [
+              {
+                id: abilityId,
+                name: "Heroiczny Cios",
+                description: "",
+                isPassive: false,
+                puCost: 1,
+                krag: 1,
+              },
+            ],
+          },
+        },
+        {
+          optionId: "no-grant",
+          title: "no-grant",
+          grants: {},
+        },
+      ],
+    };
+    const secondDecision: PendingPathDecision = {
+      decisionId: "synthetic-replace-2",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 3,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "grant-ability",
+          title: "grant-ability",
+          grants: {
+            abilities: [
+              {
+                id: abilityId,
+                name: "Heroiczny Cios",
+                description: "",
+                isPassive: false,
+                puCost: 1,
+                krag: 1,
+              },
+            ],
+          },
+        },
+      ],
+    };
+
+    const afterFirst = applyPathDecisionSelection(base, firstDecision, [
+      "grant-ability",
+    ]);
+    const afterSecond = applyPathDecisionSelection(afterFirst, secondDecision, [
+      "grant-ability",
+    ]);
+    const firstRecord = afterSecond.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-replace-1",
+    );
+    if (!firstRecord) throw new Error("Expected synthetic-replace-1 record");
+
+    const replaced = replacePathDecisionRecord(
+      afterSecond,
+      firstDecision,
+      firstRecord,
+      ["no-grant"],
+    );
+    const secondRecord = replaced.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-replace-2",
+    );
+    if (!secondRecord) throw new Error("Expected synthetic-replace-2 record");
+
+    const ownedSources =
+      replaced.grantLedger.abilityOwnershipById[abilityId]
+        ?.grantedBySourceIds ?? [];
+    expect(ownedSources).toEqual([
+      `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
+    ]);
+    expect(
+      replaced.abilities.abilities.some(
+        (entry) => entry.abilityId === abilityId,
+      ),
+    ).toBe(true);
+  });
 });
