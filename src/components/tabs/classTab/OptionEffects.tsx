@@ -96,24 +96,12 @@ export const OptionBadges = ({ option }: { option: PathDecisionOption }) => {
   const hasAbilityGrant = Boolean(
     option.grants?.abilities && option.grants.abilities.length > 0,
   );
-  const isAppliedAutomatically = Boolean(
-    option.grants?.statBonuses ||
-      option.grants?.selectedCharacteristicBonuses?.length ||
-      option.grants?.resourceMaxBonuses ||
-      option.grants?.skills?.length ||
-      option.grants?.abilities?.length,
-  );
 
   return (
     <Group gap={6}>
       {hasAbilityGrant ? (
         <Badge size="xs" color="blue" variant="light">
           Zdolność
-        </Badge>
-      ) : null}
-      {isAppliedAutomatically ? (
-        <Badge size="xs" variant="filled" color="teal">
-          Aplikowane automatycznie
         </Badge>
       ) : null}
     </Group>
