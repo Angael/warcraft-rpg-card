@@ -7,8 +7,9 @@ import { RACE_NAME } from "@/data/races";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  ActionIcon,
   Avatar,
-  Badge,
+  Box,
   Button,
   Grid,
   Group,
@@ -22,6 +23,7 @@ import {
   Tooltip,
   UnstyledButton,
 } from "@mantine/core";
+import { Edit3 } from "lucide-react";
 import { useState } from "react";
 
 export function InfoTab() {
@@ -52,8 +54,11 @@ export function InfoTab() {
   );
   const [characterImageModalOpened, setCharacterImageModalOpened] =
     useState(false);
+  const [identityModalOpened, setIdentityModalOpened] = useState(false);
   const [characterImageDraft, setCharacterImageDraft] = useState("");
   const [isCharacterImageHovered, setIsCharacterImageHovered] = useState(false);
+  const [nameDraft, setNameDraft] = useState(name);
+  const [genderDraft, setGenderDraft] = useState(physicalAttributes.gender);
   const race = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? "";
   const origin =
     getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
@@ -84,6 +89,24 @@ export function InfoTab() {
     setCharacterImageModalOpened(false);
   };
 
+  const openIdentityModal = () => {
+    setNameDraft(name);
+    setGenderDraft(physicalAttributes.gender);
+    setIdentityModalOpened(true);
+  };
+
+  const cancelIdentityEdit = () => {
+    setNameDraft(name);
+    setGenderDraft(physicalAttributes.gender);
+    setIdentityModalOpened(false);
+  };
+
+  const saveIdentityEdit = () => {
+    updateBasicInfo({ name: nameDraft.trim() || "Nowy Bohater" });
+    updatePhysicalAttributes({ gender: genderDraft.trim() });
+    setIdentityModalOpened(false);
+  };
+
   return (
     <Stack gap="lg">
       <Modal
@@ -107,6 +130,33 @@ export function InfoTab() {
               Wyczyść
             </Button>
             <Button onClick={saveCharacterImageUrl}>Zapisz</Button>
+          </Group>
+        </Stack>
+      </Modal>
+      <Modal
+        opened={identityModalOpened}
+        onClose={cancelIdentityEdit}
+        title="Edytuj podstawowe informacje"
+        centered
+      >
+        <Stack gap="sm">
+          <TextInput
+            label="Imię postaci"
+            placeholder="Wprowadź imię postaci"
+            value={nameDraft}
+            onChange={(e) => setNameDraft(e.currentTarget.value)}
+          />
+          <TextInput
+            label="Płeć"
+            placeholder="Płeć postaci"
+            value={genderDraft}
+            onChange={(e) => setGenderDraft(e.currentTarget.value)}
+          />
+          <Group justify="flex-end">
+            <Button variant="default" onClick={cancelIdentityEdit}>
+              Anuluj
+            </Button>
+            <Button onClick={saveIdentityEdit}>Zapisz</Button>
           </Group>
         </Stack>
       </Modal>
@@ -174,66 +224,106 @@ export function InfoTab() {
           <UiTile
             title="Podstawowe informacje"
             collapsible={false}
+            rightSection={
+              <ActionIcon
+                variant="subtle"
+                color="gray"
+                aria-label="Edytuj podstawowe informacje"
+                onClick={openIdentityModal}
+              >
+                <Edit3 size={16} />
+              </ActionIcon>
+            }
             style={{ width: "100%", height: "100%" }}
           >
             <Stack gap="md">
-              <Grid>
-                <Grid.Col span={{ base: 12, md: 6 }}>
-                  <TextInput
-                    label="Imię postaci"
-                    placeholder="Wprowadź imię postaci"
-                    value={name}
-                    onChange={(e) =>
-                      updateBasicInfo({ name: e.currentTarget.value })
-                    }
-                  />
+              <Grid gutter="xs">
+                <Grid.Col span={{ base: 12, md: 8 }}>
+                  <Text c="dimmed" size="xs" tt="uppercase" fw={600}>
+                    Imię postaci
+                  </Text>
+                  <Text size="xl" fw={700} lh={1.15}>
+                    {name || "—"}
+                  </Text>
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, md: 4 }}>
+                  <Text c="dimmed" size="xs" tt="uppercase" fw={600}>
+                    Płeć
+                  </Text>
+                  <Text size="lg" fw={600}>
+                    {physicalAttributes.gender || "—"}
+                  </Text>
                 </Grid.Col>
               </Grid>
 
               <Grid>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text size="sm" fw={500} mb={4}>
+                  <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Rasa
                   </Text>
-                  <Badge variant="light" size="lg">
-                    {race || "—"}
-                  </Badge>
+                  <Box
+                    style={{
+                      borderRadius: 8,
+                      padding: "10px 12px",
+                      background:
+                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
+                    }}
+                  >
+                    <Text fw={600} fz="sm">
+                      {race || "—"}
+                    </Text>
+                  </Box>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text size="sm" fw={500} mb={4}>
+                  <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Pochodzenie
                   </Text>
-                  <Badge variant="light" size="lg">
-                    {origin || "—"}
-                  </Badge>
+                  <Box
+                    style={{
+                      borderRadius: 8,
+                      padding: "10px 12px",
+                      background:
+                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
+                    }}
+                  >
+                    <Text fw={600} fz="sm">
+                      {origin || "—"}
+                    </Text>
+                  </Box>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text size="sm" fw={500} mb={4}>
+                  <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Klasa
                   </Text>
-                  <Badge variant="light" size="lg">
-                    {characterClass || "—"}
-                  </Badge>
+                  <Box
+                    style={{
+                      borderRadius: 8,
+                      padding: "10px 12px",
+                      background:
+                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
+                    }}
+                  >
+                    <Text fw={600} fz="sm">
+                      {characterClass || "—"}
+                    </Text>
+                  </Box>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text size="sm" fw={500} mb={4}>
+                  <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Ścieżka
                   </Text>
-                  <Badge variant="light" size="lg">
-                    {path || "—"}
-                  </Badge>
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <TextInput
-                    label="Płeć"
-                    placeholder="Płeć postaci"
-                    value={physicalAttributes.gender}
-                    onChange={(e) =>
-                      updatePhysicalAttributes({
-                        gender: e.currentTarget.value,
-                      })
-                    }
-                  />
+                  <Box
+                    style={{
+                      borderRadius: 8,
+                      padding: "10px 12px",
+                      background:
+                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
+                    }}
+                  >
+                    <Text fw={600} fz="sm">
+                      {path || "—"}
+                    </Text>
+                  </Box>
                 </Grid.Col>
               </Grid>
             </Stack>
