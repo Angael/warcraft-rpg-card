@@ -9,7 +9,6 @@ import {
 } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import {
-  type AbilitySchoolId,
   CHARACTERISTICS,
   type Characteristic,
   isAbilitySchoolId,
@@ -51,49 +50,15 @@ const hasPendingDecision = (
   decisionId: string,
 ): boolean => pending.some((entry) => entry.decisionId === decisionId);
 
-interface TalentDecisionAppliedEffects {
-  statBonuses: Partial<Record<Characteristic, number>>;
-  resourceMaxBonuses: Partial<{
-    health: number;
-    energy: number;
-    stamina: number;
-  }>;
-  armorBonus: number;
-  skillChanges: Array<{
-    skillKey: string;
-    previousRank: number;
-    nextRank: number;
-  }>;
-  skillChanceBonuses: Array<{
-    skillKey: string;
-    amount: number;
-  }>;
-  grantedAbilities: Array<{
-    abilityId?: string;
-    name: string;
-  }>;
-  unlockedAbilitySchools: AbilitySchoolId[];
-  unlockedAbilitySchoolCircles: Array<{
-    schoolId: AbilitySchoolId;
-    circle: number;
-    previousCircle?: number;
-  }>;
-  pointsBonuses: Partial<{
-    triumfBaseline: number;
-    preparationPoints: number;
-    freeBasicPu: number;
-  }>;
-}
-
-const createEmptyAppliedEffects = (): TalentDecisionAppliedEffects => ({
+const createEmptyUnifiedEffects = (): UnifiedGrantEffects => ({
   statBonuses: {},
+  skillRanks: [],
+  skillChanceBonuses: [],
+  abilities: [],
+  abilitySchoolUnlocks: [],
+  abilitySchoolCircleUnlocks: [],
   resourceMaxBonuses: {},
   armorBonus: 0,
-  skillChanges: [],
-  skillChanceBonuses: [],
-  grantedAbilities: [],
-  unlockedAbilitySchools: [],
-  unlockedAbilitySchoolCircles: [],
   pointsBonuses: {},
 });
 
@@ -113,10 +78,11 @@ const addStatBonus = (
 };
 
 const addResourceBonus = (
-  target: TalentDecisionAppliedEffects["resourceMaxBonuses"],
-  key: keyof TalentDecisionAppliedEffects["resourceMaxBonuses"],
+  target: UnifiedGrantEffects["resourceMaxBonuses"],
+  key: "health" | "energy" | "stamina",
   amount: number,
 ) => {
+  if (!target) return;
   target[key] = (target[key] ?? 0) + amount;
 };
 
@@ -126,15 +92,15 @@ const applyResolvedGrants = (
   option: TalentDecisionOption,
 ): {
   character: Character;
-  appliedEffects: TalentDecisionAppliedEffects;
+  effects: UnifiedGrantEffects;
 } => {
   const grants = option.grants;
   if (!grants) {
-    return { character, appliedEffects: createEmptyAppliedEffects() };
+    return { character, effects: createEmptyUnifiedEffects() };
   }
 
   let next = { ...character };
-  const appliedEffects = createEmptyAppliedEffects();
+  const effects = createEmptyUnifiedEffects();
 
   if (grants.statBonuses && Object.keys(grants.statBonuses).length > 0) {
     const characteristics = { ...next.characteristics };
@@ -146,7 +112,7 @@ const applyResolvedGrants = (
         ...characteristics[characteristic],
         bonus: characteristics[characteristic].bonus + amount,
       };
-      addStatBonus(appliedEffects.statBonuses, characteristic, amount);
+      addStatBonus(effects.statBonuses ?? {}, characteristic, amount);
     }
     next = { ...next, characteristics };
   }
@@ -160,11 +126,7 @@ const applyResolvedGrants = (
         ...resources.health,
         current: Math.max(0, resources.health.current + bonuses.health),
       };
-      addResourceBonus(
-        appliedEffects.resourceMaxBonuses,
-        "health",
-        bonuses.health,
-      );
+      addResourceBonus(effects.resourceMaxBonuses, "health", bonuses.health);
     }
     if (bonuses.energy) {
       resources.maxEnergyBonus += bonuses.energy;
@@ -172,11 +134,7 @@ const applyResolvedGrants = (
         ...resources.energy,
         current: Math.max(0, resources.energy.current + bonuses.energy),
       };
-      addResourceBonus(
-        appliedEffects.resourceMaxBonuses,
-        "energy",
-        bonuses.energy,
-      );
+      addResourceBonus(effects.resourceMaxBonuses, "energy", bonuses.energy);
     }
     if (bonuses.stamina) {
       resources.maxStaminaBonus += bonuses.stamina;
@@ -184,11 +142,7 @@ const applyResolvedGrants = (
         ...resources.stamina,
         current: Math.max(0, resources.stamina.current + bonuses.stamina),
       };
-      addResourceBonus(
-        appliedEffects.resourceMaxBonuses,
-        "stamina",
-        bonuses.stamina,
-      );
+      addResourceBonus(effects.resourceMaxBonuses, "stamina", bonuses.stamina);
     }
     next = { ...next, resources };
   }
@@ -203,7 +157,7 @@ const applyResolvedGrants = (
           next.combatStats.armorBonusFromTalents + armorBonus,
       },
     };
-    appliedEffects.armorBonus += armorBonus;
+    effects.armorBonus = (effects.armorBonus ?? 0) + armorBonus;
   }
 
   if (grants.skillRanks && grants.skillRanks.length > 0) {
@@ -215,10 +169,10 @@ const applyResolvedGrants = (
       const previousRank = skills[ref.key]?.rank ?? 0;
       if (normalizedRank > previousRank) {
         skills[ref.key] = { rank: normalizedRank };
-        appliedEffects.skillChanges.push({
+        effects.skillRanks?.push({
           skillKey: ref.key,
           previousRank,
-          nextRank: normalizedRank,
+          rank: normalizedRank,
         });
       }
     }
@@ -232,7 +186,7 @@ const applyResolvedGrants = (
       if (!entry.amount) continue;
       skillChanceBonusesByKey[entry.skillKey] =
         (skillChanceBonusesByKey[entry.skillKey] ?? 0) + entry.amount;
-      appliedEffects.skillChanceBonuses.push({
+      effects.skillChanceBonuses?.push({
         skillKey: entry.skillKey,
         amount: entry.amount,
       });
@@ -263,10 +217,7 @@ const applyResolvedGrants = (
           grantedBySourceIds: [decisionId],
         });
       }
-      appliedEffects.grantedAbilities.push({
-        abilityId: resolved.abilityId,
-        name: resolved.name,
-      });
+      effects.abilities?.push({ abilityId: resolved.abilityId });
     }
     next = {
       ...next,
@@ -283,7 +234,7 @@ const applyResolvedGrants = (
       if (!isAbilitySchoolId(schoolId)) continue;
       if (schoolSet.has(schoolId)) continue;
       schoolSet.add(schoolId);
-      appliedEffects.unlockedAbilitySchools.push(schoolId);
+      effects.abilitySchoolUnlocks?.push(schoolId);
     }
     next = {
       ...next,
@@ -306,10 +257,9 @@ const applyResolvedGrants = (
       const previousCircle = circles[entry.schoolId] ?? 0;
       if (circle <= previousCircle) continue;
       circles[entry.schoolId] = circle;
-      appliedEffects.unlockedAbilitySchoolCircles.push({
+      effects.abilitySchoolCircleUnlocks?.push({
         schoolId: entry.schoolId,
         circle,
-        previousCircle,
       });
     }
     next = {
@@ -328,29 +278,37 @@ const applyResolvedGrants = (
 
     if (points.triumfBaseline) {
       talentPointBonuses.triumfBaseline += points.triumfBaseline;
-      appliedEffects.pointsBonuses.triumfBaseline =
-        (appliedEffects.pointsBonuses.triumfBaseline ?? 0) +
-        points.triumfBaseline;
+      effects.pointsBonuses = {
+        ...(effects.pointsBonuses ?? {}),
+        triumfBaseline:
+          (effects.pointsBonuses?.triumfBaseline ?? 0) + points.triumfBaseline,
+      };
     }
     if (points.freeBasicPu) {
       talentPointBonuses.freeBasicPu += points.freeBasicPu;
-      appliedEffects.pointsBonuses.freeBasicPu =
-        (appliedEffects.pointsBonuses.freeBasicPu ?? 0) + points.freeBasicPu;
+      effects.pointsBonuses = {
+        ...(effects.pointsBonuses ?? {}),
+        freeBasicPu:
+          (effects.pointsBonuses?.freeBasicPu ?? 0) + points.freeBasicPu,
+      };
     }
     if (points.preparationPoints) {
       resources.preparationPoints = Math.max(
         0,
         resources.preparationPoints + points.preparationPoints,
       );
-      appliedEffects.pointsBonuses.preparationPoints =
-        (appliedEffects.pointsBonuses.preparationPoints ?? 0) +
-        points.preparationPoints;
+      effects.pointsBonuses = {
+        ...(effects.pointsBonuses ?? {}),
+        preparationPoints:
+          (effects.pointsBonuses?.preparationPoints ?? 0) +
+          points.preparationPoints,
+      };
     }
 
     next = { ...next, talentPointBonuses, resources };
   }
 
-  return { character: next, appliedEffects };
+  return { character: next, effects };
 };
 
 const maxSourceValue = (
@@ -360,34 +318,6 @@ const maxSourceValue = (
     (max, value) => (value > max ? value : max),
     0,
   );
-
-const toUnifiedEffects = (
-  appliedEffects: TalentDecisionAppliedEffects,
-): UnifiedGrantEffects => ({
-  // Why: keep ledger and legacy state mutations aligned during transition,
-  // so we can later switch rollback/apply to ledger-only without regressions.
-  statBonuses: appliedEffects.statBonuses,
-  skillRanks: appliedEffects.skillChanges.map((entry) => ({
-    skillKey: entry.skillKey,
-    rank: entry.nextRank,
-    previousRank: entry.previousRank,
-  })),
-  skillChanceBonuses: appliedEffects.skillChanceBonuses,
-  abilities: appliedEffects.grantedAbilities
-    .map((entry) => entry.abilityId)
-    .filter((abilityId): abilityId is string => Boolean(abilityId))
-    .map((abilityId) => ({ abilityId })),
-  abilitySchoolUnlocks: appliedEffects.unlockedAbilitySchools,
-  abilitySchoolCircleUnlocks: appliedEffects.unlockedAbilitySchoolCircles.map(
-    (entry) => ({
-      schoolId: entry.schoolId,
-      circle: entry.circle,
-    }),
-  ),
-  resourceMaxBonuses: appliedEffects.resourceMaxBonuses,
-  armorBonus: appliedEffects.armorBonus,
-  pointsBonuses: appliedEffects.pointsBonuses,
-});
 
 export const getTalentDecisionForTier = (classId: string, tier: TalentTier) =>
   getClassTalentDecisionForTier(classId, tier);
@@ -442,7 +372,7 @@ export const applyTalentDecisionSelection = (
   );
   if (!selectedOption) return character;
 
-  const { character: after, appliedEffects } = applyResolvedGrants(
+  const { character: after, effects } = applyResolvedGrants(
     character,
     decision.decisionId,
     selectedOption,
@@ -459,7 +389,7 @@ export const applyTalentDecisionSelection = (
   };
   const grantLedger = applyGrantBundle(after.grantLedger, {
     sourceId: decision.decisionId,
-    effects: toUnifiedEffects(appliedEffects),
+    effects,
   });
 
   return {
