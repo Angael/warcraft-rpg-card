@@ -162,6 +162,11 @@ const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
       typeof candidate.skillRankGrantsByKey === "object"
         ? candidate.skillRankGrantsByKey
         : {},
+    skillPreviousRanksBySource:
+      candidate.skillPreviousRanksBySource &&
+      typeof candidate.skillPreviousRanksBySource === "object"
+        ? candidate.skillPreviousRanksBySource
+        : {},
     skillChanceBonusesByKey:
       candidate.skillChanceBonusesByKey &&
       typeof candidate.skillChanceBonusesByKey === "object"
@@ -368,6 +373,12 @@ const toPersistedCharacter = (
   character: Character,
 ): PersistedCharacterEnvelope => {
   const { movement, charge, run, ...combatStats } = character.combatStats;
+  const pathDecisionHistory = character.pathDecisionHistory.map(
+    ({ appliedEffects: _appliedEffects, ...record }) => record,
+  );
+  const talentDecisionHistory = character.talentDecisionHistory.map(
+    ({ appliedEffects: _appliedEffects, ...record }) => record,
+  );
 
   return {
     meta: {
@@ -377,6 +388,8 @@ const toPersistedCharacter = (
     },
     character: {
       ...character,
+      pathDecisionHistory,
+      talentDecisionHistory,
       resources: {
         ...character.resources,
         health: { current: character.resources.health.current },

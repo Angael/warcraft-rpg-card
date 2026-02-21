@@ -342,6 +342,7 @@ const toUnifiedEffects = (
   skillRanks: appliedEffects.skillChanges.map((entry) => ({
     skillKey: entry.skillKey,
     rank: entry.nextRank,
+    previousRank: entry.previousRank,
   })),
   abilities: appliedEffects.grantedAbilities
     .map((entry) => entry.abilityId)
@@ -597,35 +598,33 @@ export const rollbackPathDecisionRecord = (
     ),
   };
 
-  const skillChanges = record.appliedEffects.skillChanges ?? [];
-  if (skillChanges.length > 0) {
-    // Why: rank grants can override existing non-grant ranks. Until rank
-    // provenance is fully modeled in ledger, these snapshots preserve exact
-    // rollback behavior for upgraded skills.
-    for (const change of skillChanges) {
-      if (change.previousRank <= 0) {
-        delete skills[change.skillKey];
-        continue;
-      }
-      skills[change.skillKey] = { rank: change.previousRank };
-    }
-  } else {
-    for (const [skillKey, sourceMap] of Object.entries(
-      previousLedger.skillRankGrantsByKey,
-    )) {
-      if (!(sourceId in (sourceMap ?? {}))) continue;
-      const oldMaxRank = maxSourceValue(sourceMap);
-      const nextMaxRank = maxSourceValue(
-        rolledBackLedger.skillRankGrantsByKey[skillKey],
-      );
-      const currentRank = skills[skillKey]?.rank ?? 0;
-      if (currentRank !== oldMaxRank) continue;
-      if (nextMaxRank <= 0) {
+  for (const [skillKey, sourceMap] of Object.entries(
+    previousLedger.skillRankGrantsByKey,
+  )) {
+    if (!(sourceId in (sourceMap ?? {}))) continue;
+    const oldMaxRank = maxSourceValue(sourceMap);
+    const nextMaxRank = maxSourceValue(
+      rolledBackLedger.skillRankGrantsByKey[skillKey],
+    );
+    const currentRank = skills[skillKey]?.rank ?? 0;
+    if (currentRank !== oldMaxRank) continue;
+
+    const previousRank =
+      previousLedger.skillPreviousRanksBySource[sourceId]?.[skillKey];
+    if (typeof previousRank === "number") {
+      if (previousRank <= 0) {
         delete skills[skillKey];
         continue;
       }
-      skills[skillKey] = { rank: nextMaxRank };
+      skills[skillKey] = { rank: previousRank };
+      continue;
     }
+
+    if (nextMaxRank <= 0) {
+      delete skills[skillKey];
+      continue;
+    }
+    skills[skillKey] = { rank: nextMaxRank };
   }
 
   next = {

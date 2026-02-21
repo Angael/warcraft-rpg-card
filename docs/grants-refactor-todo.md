@@ -39,7 +39,7 @@ Use this as the execution checklist during implementation.
 - [x] Add minimal decision state model (IDs + selected option IDs/params only).
 - [x] Remove `character.talents` from model and store APIs.
 - [x] Remove denormalized history labels from persisted model.
-- [ ] Remove `appliedEffects` snapshots from persisted decision history.
+- [x] Remove `appliedEffects` snapshots from persisted decision history.
 
 ## Phase 4: Data Source Conversion
 

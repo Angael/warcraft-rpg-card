@@ -105,6 +105,19 @@ const applyEffects = (
           [sourceId]: Math.floor(entry.rank),
         },
       },
+      skillPreviousRanksBySource:
+        typeof entry.previousRank === "number" &&
+        Number.isFinite(entry.previousRank)
+          ? {
+              ...next.skillPreviousRanksBySource,
+              [sourceId]: {
+                ...(next.skillPreviousRanksBySource[sourceId] ?? {}),
+                [entry.skillKey]:
+                  next.skillPreviousRanksBySource[sourceId]?.[entry.skillKey] ??
+                  Math.floor(entry.previousRank),
+              },
+            }
+          : next.skillPreviousRanksBySource,
     };
   }
 
@@ -218,6 +231,7 @@ export const rollbackSource = (
     ...ledger,
     statBonuses: {},
     skillRankGrantsByKey: {},
+    skillPreviousRanksBySource: {},
     skillChanceBonusesByKey: {},
     resourceMaxBonuses: {},
     pointsBonuses: {},
@@ -236,6 +250,12 @@ export const rollbackSource = (
   for (const [skillKey, map] of Object.entries(ledger.skillRankGrantsByKey)) {
     const stripped = removeSourceValue(map, sourceId);
     if (stripped) next.skillRankGrantsByKey[skillKey] = stripped;
+  }
+  for (const [ownerSourceId, skillMap] of Object.entries(
+    ledger.skillPreviousRanksBySource,
+  )) {
+    if (ownerSourceId === sourceId) continue;
+    next.skillPreviousRanksBySource[ownerSourceId] = skillMap;
   }
   for (const [skillKey, map] of Object.entries(
     ledger.skillChanceBonusesByKey,

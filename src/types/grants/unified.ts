@@ -19,6 +19,7 @@ export interface UnifiedAbilityGrant {
 export interface UnifiedSkillRankGrant {
   skillKey: string;
   rank: number;
+  previousRank?: number;
 }
 
 export interface UnifiedSkillChanceGrant {
@@ -84,6 +85,9 @@ export interface GrantLedger {
   // Why: skill rank grants are "max wins", so each source must keep its offered
   // rank to recompute correctly after rollback.
   skillRankGrantsByKey: Record<string, Record<string, number>>;
+  // Why: skill rank grants can upgrade existing non-grant rank; rollback needs
+  // to restore exact previous rank for that source when it is removed.
+  skillPreviousRanksBySource: Record<string, Record<string, number>>;
   // Why: skill chance is additive and must support overlap-safe rollback.
   skillChanceBonusesByKey: Record<string, Record<string, number>>;
   // Why: resource caps and point pools can be affected by many grants at once.
@@ -108,6 +112,7 @@ export interface GrantLedger {
 export const createEmptyGrantLedger = (): GrantLedger => ({
   statBonuses: {},
   skillRankGrantsByKey: {},
+  skillPreviousRanksBySource: {},
   skillChanceBonusesByKey: {},
   resourceMaxBonuses: {},
   armorBonuses: {},

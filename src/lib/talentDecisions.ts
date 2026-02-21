@@ -336,6 +336,7 @@ const toUnifiedEffects = (
   skillRanks: appliedEffects.skillChanges.map((entry) => ({
     skillKey: entry.skillKey,
     rank: entry.nextRank,
+    previousRank: entry.previousRank,
   })),
   skillChanceBonuses: appliedEffects.skillChanceBonuses,
   abilities: appliedEffects.grantedAbilities
@@ -508,6 +509,18 @@ export const rollbackTalentDecisionRecord = (
     );
     const currentRank = skills[skillKey]?.rank ?? 0;
     if (currentRank !== oldMaxRank) continue;
+
+    const previousRank =
+      previousLedger.skillPreviousRanksBySource[record.decisionId]?.[skillKey];
+    if (typeof previousRank === "number") {
+      if (previousRank <= 0) {
+        delete skills[skillKey];
+        continue;
+      }
+      skills[skillKey] = { rank: previousRank };
+      continue;
+    }
+
     if (nextMaxRank <= 0) {
       delete skills[skillKey];
       continue;
