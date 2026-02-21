@@ -99,7 +99,7 @@ Use this as the execution checklist during implementation.
 - [x] Overlapping ability grants survive single-source rollback.
 - [x] Skill chance overlaps subtract correctly on rollback.
 - [x] School unlock + circle overlaps keep max/union correctly.
-- [ ] Apply order does not affect final effective state.
+- [x] Apply order does not affect final effective state.
 - [x] Replace decision recalculates only impacted source ownership.
 - [x] PU computation reflects free/refund semantics.
 

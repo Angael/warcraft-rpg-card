@@ -600,4 +600,62 @@ describe("classPathDecisions", () => {
       ),
     ).toBe(true);
   });
+
+  it("produces same effective result regardless of apply order for independent grants", () => {
+    const base = createDefaultCharacter();
+
+    const statDecision: PendingPathDecision = {
+      decisionId: "synthetic-order-stat",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 2,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "plus-str",
+          title: "plus-str",
+          grants: { statBonuses: { STR: 2 } },
+        },
+      ],
+    };
+
+    const resourceDecision: PendingPathDecision = {
+      decisionId: "synthetic-order-resource",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 3,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "plus-health",
+          title: "plus-health",
+          grants: { resourceMaxBonuses: { health: 2 } },
+        },
+      ],
+    };
+
+    const statThenResource = applyPathDecisionSelection(
+      applyPathDecisionSelection(base, statDecision, ["plus-str"]),
+      resourceDecision,
+      ["plus-health"],
+    );
+    const resourceThenStat = applyPathDecisionSelection(
+      applyPathDecisionSelection(base, resourceDecision, ["plus-health"]),
+      statDecision,
+      ["plus-str"],
+    );
+
+    expect(statThenResource.characteristics.STR.bonus).toBe(
+      resourceThenStat.characteristics.STR.bonus,
+    );
+    expect(statThenResource.resources.maxHealthBonus).toBe(
+      resourceThenStat.resources.maxHealthBonus,
+    );
+    expect(statThenResource.grantLedger.statBonuses.STR).toEqual(
+      resourceThenStat.grantLedger.statBonuses.STR,
+    );
+    expect(statThenResource.grantLedger.resourceMaxBonuses.health).toEqual(
+      resourceThenStat.grantLedger.resourceMaxBonuses.health,
+    );
+  });
 });
