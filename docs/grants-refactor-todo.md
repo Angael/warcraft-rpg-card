@@ -78,7 +78,7 @@ Use this as the execution checklist during implementation.
   - [x] ability costs (catalog/custom)
   - [x] ability ownership rule (`grantedBySourceIds.length > 0` => effective ability cost `0`)
 - [ ] Add PU mismatch indicator in UI (manual vs computed).
-- [ ] Add tests for purchased-then-free-granted ability refund.
+- [x] Add tests for purchased-then-free-granted ability refund.
 
 ## Phase 8: Persistence Cleanup
 
