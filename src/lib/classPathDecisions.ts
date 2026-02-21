@@ -20,7 +20,6 @@ import {
   type Characteristic,
   isAbilitySchoolId,
 } from "@/types/enums";
-import type { AbilitySchoolId } from "@/types/enums";
 import type { UnifiedResourceMaxBonuses } from "@/types/grants/unified";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
 
@@ -90,27 +89,12 @@ const hasPendingDecisionForLevel = (
 ): boolean =>
   pending.some((entry) => entry.pathId === pathId && entry.level === level);
 
-interface PathDecisionAppliedEffects {
-  statBonuses: Partial<Record<Characteristic, number>>;
-  skillChanges: Array<{
-    skillKey: string;
-    previousRank: number;
-    nextRank: number;
-  }>;
-  resourceMaxBonuses: UnifiedResourceMaxBonuses;
-  grantedAbilities: Array<{
-    abilityId?: string;
-    name: string;
-  }>;
-  unlockedAbilitySchools: AbilitySchoolId[];
-}
-
-const createEmptyAppliedEffects = (): PathDecisionAppliedEffects => ({
+const createEmptyUnifiedEffects = (): UnifiedGrantEffects => ({
   statBonuses: {},
-  skillChanges: [],
+  skillRanks: [],
+  abilities: [],
+  abilitySchoolUnlocks: [],
   resourceMaxBonuses: {},
-  grantedAbilities: [],
-  unlockedAbilitySchools: [],
 });
 
 const addStatBonus = (
@@ -122,8 +106,8 @@ const addStatBonus = (
 };
 
 const addResourceBonus = (
-  target: PathDecisionAppliedEffects["resourceMaxBonuses"],
-  key: keyof PathDecisionAppliedEffects["resourceMaxBonuses"],
+  target: UnifiedResourceMaxBonuses,
+  key: keyof UnifiedResourceMaxBonuses,
   amount: number,
 ) => {
   target[key] = (target[key] ?? 0) + amount;
@@ -165,18 +149,18 @@ const applyResolvedGrants = (
   selectedParameters: Record<string, string>,
 ): {
   character: Character;
-  appliedEffects: PathDecisionAppliedEffects;
+  effects: UnifiedGrantEffects;
 } => {
   const grants = option.grants;
   if (!grants) {
     return {
       character,
-      appliedEffects: createEmptyAppliedEffects(),
+      effects: createEmptyUnifiedEffects(),
     };
   }
 
   let next = { ...character };
-  const appliedEffects = createEmptyAppliedEffects();
+  const effects = createEmptyUnifiedEffects();
 
   const resolvedStatBonuses = resolveStatBonuses(grants, selectedParameters);
   if (Object.keys(resolvedStatBonuses).length > 0) {
@@ -189,7 +173,7 @@ const applyResolvedGrants = (
         ...characteristics[characteristic],
         bonus: characteristics[characteristic].bonus + bonus,
       };
-      addStatBonus(appliedEffects.statBonuses, characteristic, bonus);
+      addStatBonus(effects.statBonuses ?? {}, characteristic, bonus);
     }
     next = { ...next, characteristics };
   }
@@ -203,10 +187,10 @@ const applyResolvedGrants = (
       const existingRank = skills[ref.key]?.rank ?? 0;
       if (normalizedRank > existingRank) {
         skills[ref.key] = { rank: normalizedRank };
-        appliedEffects.skillChanges.push({
+        effects.skillRanks?.push({
           skillKey: ref.key,
           previousRank: existingRank,
-          nextRank: normalizedRank,
+          rank: normalizedRank,
         });
       }
     }
@@ -237,10 +221,7 @@ const applyResolvedGrants = (
           grantedBySourceIds: [grantedById],
         });
       }
-      appliedEffects.grantedAbilities.push({
-        abilityId: resolvedAbility.abilityId,
-        name: resolvedAbility.name,
-      });
+      effects.abilities?.push({ abilityId: resolvedAbility.abilityId });
     }
     next = {
       ...next,
@@ -255,7 +236,7 @@ const applyResolvedGrants = (
     const decisionSchoolIds = Array.from(
       new Set(grants.abilitySchoolUnlocks.filter(isAbilitySchoolId)),
     );
-    appliedEffects.unlockedAbilitySchools.push(...decisionSchoolIds);
+    effects.abilitySchoolUnlocks?.push(...decisionSchoolIds);
 
     const existing = new Set(next.abilities.unlockedClassAbilitySchools ?? []);
     let hasNewUnlock = false;
@@ -285,7 +266,7 @@ const applyResolvedGrants = (
         current: Math.max(0, resources.health.current + bonuses.health),
       };
       addResourceBonus(
-        appliedEffects.resourceMaxBonuses,
+        effects.resourceMaxBonuses ?? {},
         "health",
         bonuses.health,
       );
@@ -297,7 +278,7 @@ const applyResolvedGrants = (
         current: Math.max(0, resources.energy.current + bonuses.energy),
       };
       addResourceBonus(
-        appliedEffects.resourceMaxBonuses,
+        effects.resourceMaxBonuses ?? {},
         "energy",
         bonuses.energy,
       );
@@ -309,7 +290,7 @@ const applyResolvedGrants = (
         current: Math.max(0, resources.stamina.current + bonuses.stamina),
       };
       addResourceBonus(
-        appliedEffects.resourceMaxBonuses,
+        effects.resourceMaxBonuses ?? {},
         "stamina",
         bonuses.stamina,
       );
@@ -320,7 +301,7 @@ const applyResolvedGrants = (
         resources.preparationPoints + bonuses.preparationPoints,
       );
       addResourceBonus(
-        appliedEffects.resourceMaxBonuses,
+        effects.resourceMaxBonuses ?? {},
         "preparationPoints",
         bonuses.preparationPoints,
       );
@@ -331,7 +312,7 @@ const applyResolvedGrants = (
         resources.destinyPoints + bonuses.destinyPoints,
       );
       addResourceBonus(
-        appliedEffects.resourceMaxBonuses,
+        effects.resourceMaxBonuses ?? {},
         "destinyPoints",
         bonuses.destinyPoints,
       );
@@ -339,7 +320,7 @@ const applyResolvedGrants = (
     next = { ...next, resources };
   }
 
-  return { character: next, appliedEffects };
+  return { character: next, effects };
 };
 
 const maxSourceValue = (
@@ -350,24 +331,25 @@ const maxSourceValue = (
     0,
   );
 
-const toUnifiedEffects = (
-  appliedEffects: PathDecisionAppliedEffects,
-): UnifiedGrantEffects => ({
-  // Why: this adapter lets legacy apply/rollback logic and new ledger tracking
-  // coexist while we progressively delete duplicated mutation code.
-  statBonuses: appliedEffects.statBonuses,
-  skillRanks: appliedEffects.skillChanges.map((entry) => ({
-    skillKey: entry.skillKey,
-    rank: entry.nextRank,
-    previousRank: entry.previousRank,
-  })),
-  abilities: appliedEffects.grantedAbilities
-    .map((entry) => entry.abilityId)
-    .filter((abilityId): abilityId is string => Boolean(abilityId))
-    .map((abilityId) => ({ abilityId })),
-  abilitySchoolUnlocks: appliedEffects.unlockedAbilitySchools,
-  resourceMaxBonuses: appliedEffects.resourceMaxBonuses,
-});
+const mergeUnifiedEffects = (
+  target: UnifiedGrantEffects,
+  source: UnifiedGrantEffects,
+): UnifiedGrantEffects => {
+  for (const [key, value] of Object.entries(source.statBonuses ?? {})) {
+    addStatBonus(target.statBonuses ?? {}, key as Characteristic, value ?? 0);
+  }
+  for (const [key, value] of Object.entries(source.resourceMaxBonuses ?? {})) {
+    addResourceBonus(
+      target.resourceMaxBonuses ?? {},
+      key as keyof UnifiedResourceMaxBonuses,
+      value ?? 0,
+    );
+  }
+  target.skillRanks?.push(...(source.skillRanks ?? []));
+  target.abilities?.push(...(source.abilities ?? []));
+  target.abilitySchoolUnlocks?.push(...(source.abilitySchoolUnlocks ?? []));
+  return target;
+};
 
 export const buildPendingPathDecisions = (
   character: Character,
@@ -444,43 +426,20 @@ export const applyPathDecisionSelection = (
     selectedOptionIds.includes(option.optionId),
   );
   let next = { ...character };
-  const aggregateAppliedEffects = createEmptyAppliedEffects();
+  let aggregateEffects = createEmptyUnifiedEffects();
 
   for (const option of selected) {
     const selectedParameters =
       selectedParametersByOption[option.optionId] ?? {};
     const grantedById = `${decision.classId}_${decision.pathId}_${decision.level}`;
-    const { character: after, appliedEffects } = applyResolvedGrants(
+    const { character: after, effects } = applyResolvedGrants(
       next,
       grantedById,
       option,
       selectedParameters,
     );
     next = after;
-
-    for (const [key, value] of Object.entries(appliedEffects.statBonuses)) {
-      addStatBonus(
-        aggregateAppliedEffects.statBonuses,
-        key as Characteristic,
-        value ?? 0,
-      );
-    }
-    for (const [key, value] of Object.entries(
-      appliedEffects.resourceMaxBonuses,
-    )) {
-      addResourceBonus(
-        aggregateAppliedEffects.resourceMaxBonuses,
-        key as keyof PathDecisionAppliedEffects["resourceMaxBonuses"],
-        value ?? 0,
-      );
-    }
-    aggregateAppliedEffects.grantedAbilities.push(
-      ...appliedEffects.grantedAbilities,
-    );
-    aggregateAppliedEffects.skillChanges.push(...appliedEffects.skillChanges);
-    aggregateAppliedEffects.unlockedAbilitySchools.push(
-      ...appliedEffects.unlockedAbilitySchools,
-    );
+    aggregateEffects = mergeUnifiedEffects(aggregateEffects, effects);
   }
 
   const notes = selected
@@ -502,7 +461,7 @@ export const applyPathDecisionSelection = (
   const sourceId = `${decision.classId}_${decision.pathId}_${decision.level}`;
   const grantLedger = applyGrantBundle(next.grantLedger, {
     sourceId,
-    effects: toUnifiedEffects(aggregateAppliedEffects),
+    effects: aggregateEffects,
   });
 
   return {
