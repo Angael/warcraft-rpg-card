@@ -489,64 +489,55 @@ export const rollbackTalentDecisionRecord = (
     else skillChanceBonusesByKey[entry.skillKey] = nextValue;
   }
 
-  const grantedAbilityIdSet = new Set(
-    (record.appliedEffects.grantedAbilities ?? [])
-      .map((entry) => entry.abilityId)
-      .filter((id): id is string => Boolean(id)),
-  );
+  const rolledBackLedger = rollbackSource(next.grantLedger, record.decisionId);
+  const rolledBackAbilityOwnership = rolledBackLedger.abilityOwnershipById;
+  const persistedAbilities = [...next.abilities.abilities];
+  const keptAbilities = persistedAbilities.filter((ability) => {
+    if (!ability.abilityId) return true;
+    if (ability.bought) return true;
+    return Boolean(rolledBackAbilityOwnership[ability.abilityId]);
+  });
+  for (const [abilityId, ownership] of Object.entries(
+    rolledBackAbilityOwnership,
+  )) {
+    const existingIndex = keptAbilities.findIndex(
+      (entry) => entry.abilityId === abilityId,
+    );
+    if (existingIndex >= 0) {
+      keptAbilities[existingIndex] = {
+        ...keptAbilities[existingIndex],
+        bought: keptAbilities[existingIndex].bought ?? ownership.bought,
+        grantedBySourceIds: ownership.grantedBySourceIds,
+      };
+      continue;
+    }
+    keptAbilities.push({
+      abilityId,
+      bought: ownership.bought,
+      grantedBySourceIds: ownership.grantedBySourceIds,
+    });
+  }
   const abilities = {
     ...next.abilities,
-    abilities: next.abilities.abilities.flatMap((ability) => {
-      if (!ability.abilityId) return [ability];
-      if (!grantedAbilityIdSet.has(ability.abilityId)) return [ability];
-
-      const nextSources = (ability.grantedBySourceIds ?? []).filter(
-        (sourceId) => sourceId !== record.decisionId,
-      );
-
-      if (nextSources.length === 0 && !ability.bought) {
-        return [];
-      }
-
-      return [{ ...ability, grantedBySourceIds: nextSources }];
-    }),
-    unlockedClassAbilitySchools: (
-      next.abilities.unlockedClassAbilitySchools ?? []
-    ).filter((schoolId) => {
-      if (
-        !(record.appliedEffects.unlockedAbilitySchools ?? []).includes(schoolId)
-      )
-        return true;
-      return next.talentDecisionHistory.some(
-        (entry) =>
-          entry.decisionId !== record.decisionId &&
-          (entry.appliedEffects.unlockedAbilitySchools ?? []).includes(
-            schoolId,
-          ),
-      );
-    }),
-    unlockedClassAbilityCircles: {
-      ...next.abilities.unlockedClassAbilityCircles,
-    },
+    abilities: keptAbilities,
+    unlockedClassAbilitySchools: Object.entries(
+      rolledBackLedger.abilitySchoolUnlocksBySchool,
+    )
+      .filter(([, sourceIds]) => (sourceIds ?? []).length > 0)
+      .map(([schoolId]) => schoolId)
+      .filter(isAbilitySchoolId),
+    unlockedClassAbilityCircles: Object.fromEntries(
+      Object.entries(
+        rolledBackLedger.abilitySchoolCircleUnlocksBySchool,
+      ).flatMap(([schoolId, sourceMap]) => {
+        const circle = Object.values(sourceMap ?? {}).reduce(
+          (max, value) => Math.max(max, value),
+          0,
+        );
+        return circle > 0 ? [[schoolId, circle]] : [];
+      }),
+    ),
   };
-
-  for (const entry of record.appliedEffects.unlockedAbilitySchoolCircles ??
-    []) {
-    const remainingMax = next.talentDecisionHistory
-      .filter((decision) => decision.decisionId !== record.decisionId)
-      .flatMap(
-        (decision) => decision.appliedEffects.unlockedAbilitySchoolCircles,
-      )
-      .filter((circleEntry) => circleEntry.schoolId === entry.schoolId)
-      .reduce((max, circleEntry) => Math.max(max, circleEntry.circle), 0);
-
-    const target = Math.max(entry.previousCircle ?? 0, remainingMax);
-    if (target <= 0) {
-      delete abilities.unlockedClassAbilityCircles[entry.schoolId];
-    } else {
-      abilities.unlockedClassAbilityCircles[entry.schoolId] = target;
-    }
-  }
 
   next = {
     ...next,
@@ -562,7 +553,7 @@ export const rollbackTalentDecisionRecord = (
         (record.appliedEffects.armorBonus ?? 0),
     },
     abilities,
-    grantLedger: rollbackSource(next.grantLedger, record.decisionId),
+    grantLedger: rolledBackLedger,
     talentDecisionHistory: next.talentDecisionHistory.filter(
       (entry) => entry.decisionId !== record.decisionId,
     ),

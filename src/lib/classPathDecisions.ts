@@ -25,9 +25,6 @@ import type { UnifiedGrantEffects } from "@/types/grants/unified";
 const isCharacteristic = (value: string): value is Characteristic =>
   CHARACTERISTICS.includes(value as Characteristic);
 
-const normalize = (value: string): string =>
-  value.trim().toLocaleLowerCase("pl-PL");
-
 const withAddedGrantSource = (
   current: string[] | undefined,
   sourceId: string,
@@ -535,46 +532,54 @@ export const rollbackPathDecisionRecord = (
     );
   }
 
-  const grantedAbilitySet = new Set(
-    (record.appliedEffects.grantedAbilities ?? []).map((entry) =>
-      entry.abilityId
-        ? `id:${entry.abilityId}`
-        : `name:${normalize(entry.name)}`,
-    ),
-  );
+  const rolledBackLedger = rollbackSource(next.grantLedger, sourceId);
+  const rolledBackAbilityOwnership = rolledBackLedger.abilityOwnershipById;
+  const persistedAbilities = [...next.abilities.abilities];
+  const keptAbilities = persistedAbilities.filter((ability) => {
+    if (!ability.abilityId) return true;
+    if (ability.bought) return true;
+    return Boolean(rolledBackAbilityOwnership[ability.abilityId]);
+  });
+  for (const [abilityId, ownership] of Object.entries(
+    rolledBackAbilityOwnership,
+  )) {
+    const existingIndex = keptAbilities.findIndex(
+      (entry) => entry.abilityId === abilityId,
+    );
+    if (existingIndex >= 0) {
+      keptAbilities[existingIndex] = {
+        ...keptAbilities[existingIndex],
+        bought: keptAbilities[existingIndex].bought ?? ownership.bought,
+        grantedBySourceIds: ownership.grantedBySourceIds,
+      };
+      continue;
+    }
+    keptAbilities.push({
+      abilityId,
+      bought: ownership.bought,
+      grantedBySourceIds: ownership.grantedBySourceIds,
+    });
+  }
   const abilities = {
     ...next.abilities,
-    unlockedClassAbilitySchools: (
-      next.abilities.unlockedClassAbilitySchools ?? []
-    ).filter(
-      (schoolId) =>
-        !(record.appliedEffects.unlockedAbilitySchools ?? []).includes(
-          schoolId,
-        ) ||
-        next.pathDecisionHistory.some(
-          (entry) =>
-            entry.decisionId !== record.decisionId &&
-            (entry.appliedEffects.unlockedAbilitySchools ?? []).includes(
-              schoolId,
-            ),
-        ),
+    abilities: keptAbilities,
+    unlockedClassAbilitySchools: Object.entries(
+      rolledBackLedger.abilitySchoolUnlocksBySchool,
+    )
+      .filter(([, sourceIds]) => (sourceIds ?? []).length > 0)
+      .map(([schoolId]) => schoolId)
+      .filter(isAbilitySchoolId),
+    unlockedClassAbilityCircles: Object.fromEntries(
+      Object.entries(
+        rolledBackLedger.abilitySchoolCircleUnlocksBySchool,
+      ).flatMap(([schoolId, sourceMap]) => {
+        const circle = Object.values(sourceMap ?? {}).reduce(
+          (max, value) => Math.max(max, value),
+          0,
+        );
+        return circle > 0 ? [[schoolId, circle]] : [];
+      }),
     ),
-    abilities: next.abilities.abilities.flatMap((ability) => {
-      const key = ability.abilityId
-        ? `id:${ability.abilityId}`
-        : `name:${normalize(ability.name ?? "")}`;
-      if (!grantedAbilitySet.has(key)) return [ability];
-
-      const nextSources = (ability.grantedBySourceIds ?? []).filter(
-        (ownedBySourceId) => ownedBySourceId !== sourceId,
-      );
-
-      if (nextSources.length === 0 && !ability.bought) {
-        return [];
-      }
-
-      return [{ ...ability, grantedBySourceIds: nextSources }];
-    }),
   };
 
   for (const change of record.appliedEffects.skillChanges ?? []) {
@@ -591,7 +596,7 @@ export const rollbackPathDecisionRecord = (
     skills,
     resources,
     abilities,
-    grantLedger: rollbackSource(next.grantLedger, sourceId),
+    grantLedger: rolledBackLedger,
     pathDecisionHistory: next.pathDecisionHistory.filter(
       (entry) => entry.decisionId !== record.decisionId,
     ),
