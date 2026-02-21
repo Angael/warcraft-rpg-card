@@ -21,9 +21,7 @@ const buildPendingDecision = (
   return {
     decisionId: `${classId}::talent::${tier}`,
     classId,
-    className: classId,
     tier,
-    prompt: definition.prompt,
     chooseCount: 1,
     options: definition.options,
   };

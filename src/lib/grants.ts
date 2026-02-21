@@ -6,7 +6,6 @@ import {
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { GrantManifest } from "@/types/grants";
-import type { GrantedBy } from "@/types/schemas/abilities";
 
 /**
  * Applies a GrantManifest to a character, returning a new character with
@@ -15,7 +14,7 @@ import type { GrantedBy } from "@/types/schemas/abilities";
 export function applyGrants(
   character: Character,
   manifest: GrantManifest,
-  grantSource?: GrantedBy,
+  grantSourceId?: string,
 ): Character {
   let result = { ...character };
 
@@ -69,7 +68,8 @@ export function applyGrants(
           description: ag.abilityId ? undefined : ag.description,
           isPassive: ag.abilityId ? undefined : ag.isPassive,
           puCost: undefined,
-          grantedBy: grantSource,
+          bought: false,
+          grantedBySourceIds: grantSourceId ? [grantSourceId] : [],
           hasHelperNote: undefined,
           helperNote: undefined,
         });

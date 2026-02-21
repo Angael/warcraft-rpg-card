@@ -1,4 +1,3 @@
-import { CLASS_NAME } from "@/data/classes";
 import {
   getClassTalentDecisionForTier,
   getClassTalentDefinitions,
@@ -12,7 +11,6 @@ import {
   CHARACTERISTICS,
   type Characteristic,
   isAbilitySchoolId,
-  isClassId,
 } from "@/types/enums";
 import type {
   PendingTalentDecision,
@@ -30,6 +28,15 @@ const isCharacteristic = (value: string): value is Characteristic =>
 const buildDecisionId = (classId: string, tier: TalentTier) =>
   `${classId}::talent::${tier}`;
 export const buildTalentDecisionId = buildDecisionId;
+
+const withAddedGrantSource = (
+  current: string[] | undefined,
+  sourceId: string,
+): string[] => {
+  const existing = Array.isArray(current) ? current : [];
+  if (existing.includes(sourceId)) return existing;
+  return [...existing, sourceId];
+};
 
 const hasDecisionInHistory = (
   history: TalentDecisionRecord[],
@@ -201,14 +208,25 @@ const applyResolvedGrants = (
     const abilities = [...next.abilities.abilities];
     for (const grant of grants.abilities) {
       const resolved = resolveAbilityGrant(grant);
-      const existing = abilities.some(
-        (entry) => entry.abilityId && entry.abilityId === resolved.abilityId,
+      const existingIndex = abilities.findIndex(
+        (entry) => entry.abilityId === resolved.abilityId,
       );
-      if (existing) continue;
-      abilities.push({
-        abilityId: resolved.abilityId,
-        grantedBy: { kind: "talentDecision", id: decisionId },
-      });
+      if (existingIndex >= 0) {
+        const existing = abilities[existingIndex];
+        abilities[existingIndex] = {
+          ...existing,
+          grantedBySourceIds: withAddedGrantSource(
+            existing.grantedBySourceIds,
+            decisionId,
+          ),
+        };
+      } else {
+        abilities.push({
+          abilityId: resolved.abilityId,
+          bought: false,
+          grantedBySourceIds: [decisionId],
+        });
+      }
       appliedEffects.grantedAbilities.push({
         abilityId: resolved.abilityId,
         name: resolved.name,
@@ -312,10 +330,6 @@ export const buildPendingTalentDecisions = (
   if (definitions.length === 0) return [];
 
   const pending: PendingTalentDecision[] = [];
-  const className = isClassId(character.classId)
-    ? CLASS_NAME[character.classId]
-    : character.classId;
-
   for (const tier of TALENT_TIERS) {
     if (tier <= fromLevelExclusive || tier > toLevelInclusive) continue;
     const decisionDef = getTalentDecisionForTier(character.classId, tier);
@@ -328,9 +342,7 @@ export const buildPendingTalentDecisions = (
     pending.push({
       decisionId,
       classId: character.classId,
-      className,
       tier,
-      prompt: decisionDef.prompt,
       chooseCount: 1,
       options: decisionDef.options,
     });
@@ -367,13 +379,9 @@ export const applyTalentDecisionSelection = (
   const record: TalentDecisionRecord = {
     decisionId: decision.decisionId,
     classId: decision.classId,
-    className: decision.className,
     tier: decision.tier,
-    prompt: decision.prompt,
     selectedOption: {
       optionId: selectedOption.optionId,
-      title: selectedOption.title,
-      manualOnly: Boolean(selectedOption.manualOnly),
     },
     appliedEffects,
     notes: selectedOption.manualOnly ? [selectedOption.title] : [],
@@ -454,16 +462,19 @@ export const rollbackTalentDecisionRecord = (
   );
   const abilities = {
     ...next.abilities,
-    abilities: next.abilities.abilities.filter((ability) => {
-      if (!ability.abilityId) return true;
-      if (!grantedAbilityIdSet.has(ability.abilityId)) return true;
-      if (
-        ability.grantedBy?.kind === "talentDecision" &&
-        ability.grantedBy.id === record.decisionId
-      ) {
-        return false;
+    abilities: next.abilities.abilities.flatMap((ability) => {
+      if (!ability.abilityId) return [ability];
+      if (!grantedAbilityIdSet.has(ability.abilityId)) return [ability];
+
+      const nextSources = (ability.grantedBySourceIds ?? []).filter(
+        (sourceId) => sourceId !== record.decisionId,
+      );
+
+      if (nextSources.length === 0 && !ability.bought) {
+        return [];
       }
-      return true;
+
+      return [{ ...ability, grantedBySourceIds: nextSources }];
     }),
     unlockedClassAbilitySchools: (
       next.abilities.unlockedClassAbilitySchools ?? []

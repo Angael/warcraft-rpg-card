@@ -1,5 +1,3 @@
-import { getClassPathNameById } from "@/data/classPaths";
-import { CLASS_NAME } from "@/data/classes";
 import {
   CLASS_PATH_DEFINITIONS,
   type ClassPathDecisionDefinition,
@@ -20,7 +18,6 @@ import {
   CHARACTERISTICS,
   type Characteristic,
   isAbilitySchoolId,
-  isClassId,
 } from "@/types/enums";
 
 const isCharacteristic = (value: string): value is Characteristic =>
@@ -28,6 +25,15 @@ const isCharacteristic = (value: string): value is Characteristic =>
 
 const normalize = (value: string): string =>
   value.trim().toLocaleLowerCase("pl-PL");
+
+const withAddedGrantSource = (
+  current: string[] | undefined,
+  sourceId: string,
+): string[] => {
+  const existing = Array.isArray(current) ? current : [];
+  if (existing.includes(sourceId)) return existing;
+  return [...existing, sourceId];
+};
 
 const PATH_DECISION_BY_PATH_AND_LEVEL = Object.values(
   CLASS_PATH_DEFINITIONS,
@@ -203,15 +209,16 @@ const applyResolvedGrants = (
         const existing = abilities[existingIndex];
         abilities[existingIndex] = {
           ...existing,
-          grantedBy: existing.grantedBy ?? {
-            kind: "pathDecision" as const,
-            id: grantedById,
-          },
+          grantedBySourceIds: withAddedGrantSource(
+            existing.grantedBySourceIds,
+            grantedById,
+          ),
         };
       } else {
         abilities.push({
           abilityId: resolvedAbility.abilityId,
-          grantedBy: { kind: "pathDecision" as const, id: grantedById },
+          bought: false,
+          grantedBySourceIds: [grantedById],
         });
       }
       appliedEffects.grantedAbilities.push({
@@ -334,10 +341,6 @@ export const buildPendingPathDecisions = (
   );
   if (!pathDefinition) return [];
   const pathId = pathDefinition.pathId;
-  const className = isClassId(character.classId)
-    ? CLASS_NAME[character.classId]
-    : character.classId;
-  const pathName = getClassPathNameById(pathId) ?? pathId;
   for (
     let level = fromLevelExclusive + 1;
     level <= toLevelInclusive;
@@ -365,10 +368,7 @@ export const buildPendingPathDecisions = (
       decisionId,
       pathId,
       classId: character.classId,
-      className,
-      pathName,
       level,
-      prompt: decisionDef.prompt,
       chooseCount: decisionDef.chooseCount,
       options: decisionDef.options,
     });
@@ -448,18 +448,12 @@ export const applyPathDecisionSelection = (
     decisionId: decision.decisionId,
     pathId: decision.pathId,
     classId: decision.classId,
-    className: decision.className,
-    pathName: decision.pathName,
     level: decision.level,
-    prompt: decision.prompt,
     selectedOptions: selected.map((option) => ({
       optionId: option.optionId,
-      title: option.title,
       manualOnly: Boolean(option.manualOnly),
       selectedParameters: selectedParametersByOption[option.optionId] ?? {},
     })),
-    selectedOptionIds: selected.map((option) => option.optionId),
-    selectedOptionTitles: selected.map((option) => option.title),
     appliedEffects: aggregateAppliedEffects,
     notes,
   };
@@ -478,6 +472,7 @@ export const rollbackPathDecisionRecord = (
   record: PathDecisionRecord,
 ): Character => {
   let next = { ...character };
+  const sourceId = `${record.classId}_${record.pathId}_${record.level}`;
   const characteristics = { ...next.characteristics };
   const skills = { ...next.skills };
   const resources = { ...next.resources };
@@ -538,11 +533,21 @@ export const rollbackPathDecisionRecord = (
             ),
         ),
     ),
-    abilities: next.abilities.abilities.filter((ability) => {
+    abilities: next.abilities.abilities.flatMap((ability) => {
       const key = ability.abilityId
         ? `id:${ability.abilityId}`
         : `name:${normalize(ability.name ?? "")}`;
-      return !grantedAbilitySet.has(key);
+      if (!grantedAbilitySet.has(key)) return [ability];
+
+      const nextSources = (ability.grantedBySourceIds ?? []).filter(
+        (ownedBySourceId) => ownedBySourceId !== sourceId,
+      );
+
+      if (nextSources.length === 0 && !ability.bought) {
+        return [];
+      }
+
+      return [{ ...ability, grantedBySourceIds: nextSources }];
     }),
   };
 

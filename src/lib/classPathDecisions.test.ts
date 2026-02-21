@@ -18,9 +18,7 @@ import { getSkillReferenceByName } from "./skillReferenceData";
 
 const createDecision = (
   classId: string,
-  className: string,
   pathId: string,
-  pathName: string,
   level: number,
 ): PendingPathDecision => {
   const pathDefinition = getClassPathDefinition(classId, pathId);
@@ -35,10 +33,7 @@ const createDecision = (
     decisionId: buildPathDecisionId(pathDefinition.pathId, level),
     pathId: pathDefinition.pathId,
     classId: classId as PendingPathDecision["classId"],
-    className,
-    pathName,
     level,
-    prompt: levelDecision.prompt,
     chooseCount: levelDecision.chooseCount,
     options: levelDecision.options,
   };
@@ -58,9 +53,7 @@ describe("classPathDecisions", () => {
 
     const decision = createDecision(
       CLASS_ID.wojownik,
-      "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
-      "Gladiator",
       11,
     );
     const updated = applyPathDecisionSelection(
@@ -93,9 +86,7 @@ describe("classPathDecisions", () => {
 
     const decision = createDecision(
       CLASS_ID.wojownik,
-      "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
-      "Gladiator",
       11,
     );
     const applied = applyPathDecisionSelection(
@@ -141,9 +132,7 @@ describe("classPathDecisions", () => {
 
     const level11 = createDecision(
       CLASS_ID.wojownik,
-      "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
-      "Gladiator",
       11,
     );
     const applied = applyPathDecisionSelection(
@@ -193,9 +182,7 @@ describe("classPathDecisions", () => {
 
     const decision = createDecision(
       CLASS_ID.wojownik,
-      "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
-      "Gladiator",
       1,
     );
     const applied = applyPathDecisionSelection(base, decision, ["zawodowiec"]);
@@ -230,9 +217,7 @@ describe("classPathDecisions", () => {
 
     const decision = createDecision(
       CLASS_ID.wojownik,
-      "Wojownik",
       CLASS_PATH_ID.wojownik_gladiator,
-      "Gladiator",
       4,
     );
     const applied = applyPathDecisionSelection(base, decision, ["spec-topory"]);
@@ -245,7 +230,7 @@ describe("classPathDecisions", () => {
       applied.abilities.abilities.some(
         (ability) =>
           resolveAbility(ability).name === "Specjalizacja: Topory" &&
-          ability.grantedBy?.kind === "pathDecision",
+          (ability.grantedBySourceIds ?? []).length > 0,
       ),
     ).toBe(true);
 
@@ -281,9 +266,7 @@ describe("classPathDecisions", () => {
 
     const decision = createDecision(
       CLASS_ID.lotr,
-      "Łotr",
       CLASS_PATH_ID.lotr_truciciel,
-      "Truciciel",
       1,
     );
     const updated = applyPathDecisionSelection(base, decision, [
@@ -334,9 +317,7 @@ describe("classPathDecisions", () => {
 
     const level1 = createDecision(
       CLASS_ID.lotr,
-      "Łotr",
       CLASS_PATH_ID.lotr_truciciel,
-      "Truciciel",
       1,
     );
     const afterLevel1 = applyPathDecisionSelection(base, level1, [
@@ -347,10 +328,7 @@ describe("classPathDecisions", () => {
       decisionId: "synthetic-school-unlock",
       pathId: "synthetic-school-unlock",
       classId: CLASS_ID.lotr,
-      className: "Łotr",
-      pathName: "Truciciel",
       level: 4,
-      prompt: "synthetic",
       chooseCount: 1,
       options: [
         {

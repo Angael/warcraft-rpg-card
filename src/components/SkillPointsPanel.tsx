@@ -1,26 +1,20 @@
 import { getClassStartingData } from "@/data/starting/classStartingData";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
+import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Group, NumberInput, Text, Tooltip } from "@mantine/core";
+import { Badge, Group, Text, Tooltip } from "@mantine/core";
 import { memo } from "react";
 
 type PointBlockProps = {
   label: string;
   tooltip: string;
   total: number;
-  spent: number;
-  onSpentChange: (value: number) => void;
+  computedSpent: number;
 };
 
-function PointBlock({
-  label,
-  tooltip,
-  total,
-  spent,
-  onSpentChange,
-}: PointBlockProps) {
-  const remaining = total - spent;
-  const overspent = remaining < 0;
+function PointBlock({ label, tooltip, total, computedSpent }: PointBlockProps) {
+  const computedRemaining = total - computedSpent;
+  const overspent = computedRemaining < 0;
 
   return (
     <Group gap="xs" wrap="nowrap">
@@ -33,26 +27,24 @@ function PointBlock({
           {label}
         </Text>
       </Tooltip>
-      <NumberInput
-        size="xs"
-        min={0}
-        value={spent}
-        onChange={(value) => onSpentChange(Number(value) || 0)}
-        w={72}
-        styles={{
-          input: {
-            textAlign: "center",
-            fontFamily: "JetBrains Mono, monospace",
-          },
-        }}
-      />
+      <Text size="xs" c="dimmed">
+        wykorzystane
+      </Text>
+      <Badge
+        size="md"
+        variant={overspent ? "filled" : "light"}
+        color={overspent ? "red" : computedRemaining > 0 ? "green" : "gray"}
+        style={{ fontFamily: "JetBrains Mono, monospace" }}
+      >
+        {computedSpent}
+      </Badge>
       <Text size="xs" c="dimmed">
         /
       </Text>
       <Badge
         size="md"
-        variant={overspent ? "filled" : "light"}
-        color={overspent ? "red" : remaining > 0 ? "green" : "gray"}
+        variant="light"
+        color={overspent ? "red" : "gray"}
         style={{ fontFamily: "JetBrains Mono, monospace" }}
       >
         {total}
@@ -70,13 +62,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
 }: SkillPointsPanelProps) {
   const level = useCharacterStore((state) => state.character.experience.level);
   const classId = useCharacterStore((state) => state.character.classId);
-  const spentPU = useCharacterStore(
-    (state) => state.character.experience.spentPU,
-  );
-  const spentBasicPU = useCharacterStore(
-    (state) => state.character.experience.spentBasicPU,
-  );
-  const updateExperience = useCharacterStore((state) => state.updateExperience);
+  const character = useCharacterStore((state) => state.character);
   const talentFreeBasicPuBonus = useCharacterStore(
     (state) => state.character.talentPointBonuses.freeBasicPu,
   );
@@ -87,6 +73,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
     level,
     classFreeBasicPU + talentFreeBasicPuBonus,
   );
+  const computedSpending = calculateComputedPUSpending(character);
 
   const showPU = show === "all" || show === "pu";
   const showBasic = show === "all" || show === "basic";
@@ -98,8 +85,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
           label="PU"
           tooltip="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
           total={totalPU}
-          spent={spentPU}
-          onSpentChange={(value) => updateExperience({ spentPU: value })}
+          computedSpent={computedSpending.totalSpentPU}
         />
       ) : null}
       {showBasic ? (
@@ -107,8 +93,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
           label="PU Podst."
           tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe) + bonus klasowy na start"
           total={totalBasicPU}
-          spent={spentBasicPU}
-          onSpentChange={(value) => updateExperience({ spentBasicPU: value })}
+          computedSpent={computedSpending.spentBasicPU}
         />
       ) : null}
     </Group>

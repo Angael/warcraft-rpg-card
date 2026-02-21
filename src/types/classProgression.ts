@@ -2,23 +2,18 @@ import type { ClassAbilityDefinition } from "@/data/abilities/classes/classAbili
 import type { PathAbilityDefinition } from "@/data/abilities/paths";
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
 import type { SkillGrant } from "@/types/grants";
+import type {
+  UnifiedResourceMaxBonuses,
+  UnifiedSelectableStatGrant,
+} from "@/types/grants/unified";
 
 export interface PathDecisionOptionGrant {
   statBonuses?: Partial<Record<Characteristic, number>>;
-  selectedCharacteristicBonuses?: Array<{
-    parameterId: string;
-    amount: number;
-  }>;
+  selectedCharacteristicBonuses?: UnifiedSelectableStatGrant[];
   skills?: SkillGrant[];
   abilities?: Array<ClassAbilityDefinition | PathAbilityDefinition>;
   abilitySchoolUnlocks?: AbilitySchoolId[];
-  resourceMaxBonuses?: Partial<{
-    health: number;
-    energy: number;
-    stamina: number;
-    preparationPoints: number;
-    destinyPoints: number;
-  }>;
+  resourceMaxBonuses?: UnifiedResourceMaxBonuses;
 }
 
 export interface PathDecisionParameter {
@@ -39,10 +34,7 @@ export interface PendingPathDecision {
   decisionId: string;
   pathId: string;
   classId: string;
-  className: string;
-  pathName: string;
   level: number;
-  prompt: string;
   chooseCount: number;
   options: PathDecisionOption[];
 }
@@ -51,18 +43,12 @@ export interface PathDecisionRecord {
   decisionId: string;
   pathId: string;
   classId: string;
-  className: string;
-  pathName: string;
   level: number;
-  prompt: string;
   selectedOptions: Array<{
     optionId: string;
-    title: string;
     manualOnly: boolean;
     selectedParameters: Record<string, string>;
   }>;
-  selectedOptionIds: string[];
-  selectedOptionTitles: string[];
   appliedEffects: {
     statBonuses: Partial<Record<Characteristic, number>>;
     skillChanges: Array<{

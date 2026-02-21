@@ -152,9 +152,7 @@ export const TalentsTable = memo(function TalentsTable() {
           const decisionForModal: PendingTalentDecision = pendingDecision ?? {
             decisionId,
             classId: character.classId,
-            className: "",
             tier,
-            prompt: definition.prompt,
             chooseCount: 1,
             options: definition.options,
           };
@@ -230,7 +228,11 @@ export const TalentsTable = memo(function TalentsTable() {
         {modalState ? (
           <Stack gap="md">
             <Text size="sm" c="dimmed">
-              {modalState.decision.prompt}
+              {
+                getClassTalentDefinitions(modalState.decision.classId).find(
+                  (entry) => entry.tier === modalState.decision.tier,
+                )?.prompt
+              }
             </Text>
             <Radio.Group
               value={selectedOptionId}

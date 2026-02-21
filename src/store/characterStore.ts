@@ -35,7 +35,6 @@ import type {
   Item,
   PermanentBonus,
   Resource,
-  Talent,
   Weapon,
 } from "@/types/schemas";
 import type { TalentDecisionRecord } from "@/types/talentProgression";
@@ -101,7 +100,6 @@ const normalizePathDecisionRecord = (
   classId: isClassId(record.classId) ? record.classId : "",
   selectedOptions: record.selectedOptions.map((option) => ({
     optionId: option.optionId ?? "",
-    title: option.title ?? "",
     manualOnly: Boolean(option.manualOnly),
     selectedParameters:
       option.selectedParameters && typeof option.selectedParameters === "object"
@@ -160,7 +158,13 @@ const normalizeAbilityEntry = (ability: Ability): Ability => {
     puCost:
       normalizeOptionalNonNegativeNumber(ability.puCost) ??
       (catalogEntry ? undefined : 0),
-    grantedBy: ability.grantedBy,
+    bought: normalizeOptionalBoolean(ability.bought),
+    grantedBySourceIds: Array.isArray(ability.grantedBySourceIds)
+      ? ability.grantedBySourceIds.filter(
+          (sourceId) =>
+            typeof sourceId === "string" && sourceId.trim().length > 0,
+        )
+      : [],
     hasHelperNote: normalizeOptionalBoolean(ability.hasHelperNote),
     helperNote: normalizeOptionalString(ability.helperNote),
   };
@@ -488,11 +492,6 @@ interface CharacterState {
   // Skills
   setSkillRank: (key: string, rank: number) => void;
   getSkillChance: (key: string) => number;
-
-  // Talents
-  addTalent: (talent: Talent) => void;
-  updateTalent: (index: number, talent: Talent) => void;
-  removeTalent: (index: number) => void;
 
   // Equipment
   addArmor: (armor: ArmorPiece) => void;
@@ -824,38 +823,6 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         bonus + hiddenBonus,
       );
     },
-
-    // Talents
-    addTalent: (talent) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          talents: [...state.character.talents, talent],
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
-
-    updateTalent: (index, talent) =>
-      set((state) => {
-        const newTalents = [...state.character.talents];
-        newTalents[index] = talent;
-        const newCharacter = { ...state.character, talents: newTalents };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
-
-    removeTalent: (index) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          talents: state.character.talents.filter(
-            (_: Talent, i: number) => i !== index,
-          ),
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
 
     // Equipment
     addArmor: (armor) =>

@@ -2,33 +2,25 @@ import type { ClassAbilityDefinition } from "@/data/abilities/classes/classAbili
 import type { ClassTalentAbilityDefinition } from "@/data/abilities/classes/talents";
 import type { SkillGrant } from "@/data/starting/classStartingData";
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
+import type {
+  UnifiedAbilitySchoolCircleUnlockGrant,
+  UnifiedPointsBonuses,
+  UnifiedResourceMaxBonuses,
+  UnifiedSkillChanceGrant,
+} from "@/types/grants/unified";
 
 export type TalentTier = 5 | 10 | 15 | 20 | 25;
 
 export interface TalentDecisionOptionGrant {
   statBonuses?: Partial<Record<Characteristic, number>>;
-  resourceMaxBonuses?: Partial<{
-    health: number;
-    energy: number;
-    stamina: number;
-  }>;
+  resourceMaxBonuses?: UnifiedResourceMaxBonuses;
   armorBonus?: number;
   skillRanks?: SkillGrant[];
-  skillChanceBonuses?: Array<{
-    skillKey: string;
-    amount: number;
-  }>;
+  skillChanceBonuses?: UnifiedSkillChanceGrant[];
   abilities?: Array<ClassAbilityDefinition | ClassTalentAbilityDefinition>;
   abilitySchoolUnlocks?: AbilitySchoolId[];
-  abilitySchoolCircleUnlocks?: Array<{
-    schoolId: AbilitySchoolId;
-    circle: number;
-  }>;
-  pointsBonuses?: Partial<{
-    triumfBaseline: number;
-    preparationPoints: number;
-    freeBasicPu: number;
-  }>;
+  abilitySchoolCircleUnlocks?: UnifiedAbilitySchoolCircleUnlockGrant[];
+  pointsBonuses?: UnifiedPointsBonuses;
 }
 
 export interface TalentDecisionOption {
@@ -50,9 +42,7 @@ export interface TalentDecisionDefinition {
 export interface PendingTalentDecision {
   decisionId: string;
   classId: string;
-  className: string;
   tier: TalentTier;
-  prompt: string;
   chooseCount: 1;
   options: TalentDecisionOption[];
 }
@@ -60,13 +50,9 @@ export interface PendingTalentDecision {
 export interface TalentDecisionRecord {
   decisionId: string;
   classId: string;
-  className: string;
   tier: TalentTier;
-  prompt: string;
   selectedOption: {
     optionId: string;
-    title: string;
-    manualOnly: boolean;
   };
   appliedEffects: {
     statBonuses: Partial<Record<Characteristic, number>>;

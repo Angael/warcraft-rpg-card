@@ -1,0 +1,112 @@
+# Grants Refactor Action TODO
+
+Source plan: `docs/grants-refactor-plan.md`
+
+Use this as the execution checklist during implementation.
+
+## Phase 0: Safety Net
+
+- [ ] Add snapshot fixture(s) for representative characters (race/origin/class/path/talent overlaps).
+- [ ] Add a temporary debug helper to compare old vs new effective stats during migration branch work.
+- [ ] Add baseline tests for current known behavior (before heavy rewrites).
+
+## Phase 1: Shared Types
+
+- [x] Create `src/types/grants/unified.ts`.
+- [x] Define `GrantSourceKind` and `GrantSourceRef`.
+- [ ] Define unified grant entries:
+  - [x] `StatGrant` (as `statBonuses`)
+  - [x] `SkillRankGrant`
+  - [x] `SkillChanceGrant`
+  - [x] `ResourceMaxGrant`
+  - [x] `ArmorGrant`
+  - [x] `AbilityGrant`
+- [ ] Define `UnifiedGrantBundle`.
+- [ ] Define `GrantLedger` types (`OwnedValue`, `AbilityOwnership`, full ledger shape).
+
+## Phase 2: Engine
+
+- [ ] Create `src/lib/grants/engine.ts`.
+- [ ] Implement `applyGrantBundle(ledger, bundle)`.
+- [ ] Implement `rollbackSource(ledger, sourceId)`.
+- [ ] Implement `recomputeFromBaseAndLedger(baseCharacter, ledger)`.
+- [ ] Ensure deterministic results independent of apply order.
+- [ ] Add unit tests for engine primitives.
+
+## Phase 3: Character Model Changes (Breaking)
+
+- [ ] Add `grantLedger` to `Character`.
+- [x] Add minimal decision state model (IDs + selected option IDs/params only).
+- [x] Remove `character.talents` from model and store APIs.
+- [x] Remove denormalized history labels from persisted model.
+- [ ] Remove `appliedEffects` snapshots from persisted decision history.
+
+## Phase 4: Data Source Conversion
+
+- [ ] Convert race start grants to `UnifiedGrantBundle`.
+- [ ] Convert origin start grants to `UnifiedGrantBundle`.
+- [ ] Convert class start grants to `UnifiedGrantBundle`.
+- [ ] Convert class path option grants to `UnifiedGrantBundle`.
+- [ ] Convert class talent option grants to `UnifiedGrantBundle`.
+- [ ] Replace name-based skill grants with key-based skill grants.
+
+## Phase 5: Flow Integration
+
+- [ ] Character creation uses unified grant engine only.
+- [ ] Path decision apply/replace/rollback uses source IDs + ledger only.
+- [ ] Talent decision apply/replace/rollback uses source IDs + ledger only.
+- [ ] Remove old grant engines:
+  - [ ] `src/lib/grants.ts`
+  - [ ] duplicated logic in `classPathDecisions.ts`
+  - [ ] duplicated logic in `talentDecisions.ts`
+
+## Phase 6: Abilities Ownership
+
+- [x] Replace single-source `grantedBy` behavior with multi-source ownership (via source arrays).
+- [x] Ensure overlapping grants for same ability are preserved on rollback.
+- [x] Add `bought: boolean` to ability state and enforce rollback rule:
+  - [x] remove ability only when no `grantedBySourceIds` remain and `bought === false`
+  - [x] keep ability when `bought === true`, even if all grants are rolled back
+
+## Phase 7: PU Canonical Computation
+
+- [x] Make computed PU the canonical value.
+- [ ] Keep manual PU as temporary comparison input/display.
+- [ ] Compute PU from:
+  - [x] characteristic development
+  - [x] battle/basic/advanced skill ranks
+  - [x] ability costs (catalog/custom)
+  - [x] ability ownership rule (`grantedBySourceIds.length > 0` => effective ability cost `0`)
+- [ ] Add PU mismatch indicator in UI (manual vs computed).
+- [ ] Add tests for purchased-then-free-granted ability refund.
+
+## Phase 8: Persistence Cleanup
+
+- [x] Update export/save to write only canonical fields.
+- [x] Remove label duplication in decision records (`className`, `pathName`, `prompt`, option titles).
+- [x] Remove legacy/unused talent arrays and dead fields.
+- [ ] Ensure load path assumes new schema only (no migration path, per requirement).
+
+## Phase 9: UI + Derived Data
+
+- [x] Update UI rendering to derive labels from IDs/catalogs at runtime.
+- [x] Update path/talent resolved cards to use derived labels.
+- [x] Ensure no UI depends on removed denormalized persisted labels.
+
+## Phase 10: Invariant Tests (Must Pass)
+
+- [ ] Overlapping stat grants survive single-source rollback.
+- [ ] Overlapping ability grants survive single-source rollback.
+- [ ] Skill chance overlaps subtract correctly on rollback.
+- [ ] School unlock + circle overlaps keep max/union correctly.
+- [ ] Apply order does not affect final effective state.
+- [ ] Replace decision recalculates only impacted source ownership.
+- [ ] PU computation reflects free/refund semantics.
+
+## Phase 11: Final Cleanup
+
+- [x] Remove dead store actions and unused types.
+- [ ] Remove now-obsolete tests tied to old grant model.
+- [x] Run `pnpm lint:fix`.
+- [ ] Run `pnpm test`.
+- [ ] Final manual verification on at least 2 complex characters.

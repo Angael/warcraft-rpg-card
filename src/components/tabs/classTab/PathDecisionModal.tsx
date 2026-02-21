@@ -24,6 +24,8 @@ interface PathDecisionModalProps {
   opened: boolean;
   onClose: () => void;
   activeDecision: PendingPathDecision | null;
+  pathName: string;
+  prompt: string;
   selectedOptionIds: string[];
   setSelectedOptionIds: (ids: string[]) => void;
   selectedParametersByOption: Record<string, Record<string, string>>;
@@ -41,6 +43,8 @@ export const PathDecisionModal = ({
   opened,
   onClose,
   activeDecision,
+  pathName,
+  prompt,
   selectedOptionIds,
   setSelectedOptionIds,
   selectedParametersByOption,
@@ -60,10 +64,10 @@ export const PathDecisionModal = ({
       <Stack gap="md">
         <Group gap={8}>
           <Badge variant="light">Poziom {activeDecision.level}</Badge>
-          <Badge variant="outline">{activeDecision.pathName}</Badge>
+          <Badge variant="outline">{pathName}</Badge>
         </Group>
         <Text size="sm" fw={600}>
-          {activeDecision.prompt}
+          {prompt}
         </Text>
 
         {activeDecision.chooseCount === 1 ? (

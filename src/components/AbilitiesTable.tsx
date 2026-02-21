@@ -152,7 +152,8 @@ const toStoredAbility = (
       catalogEntry && draft.puCost === catalogEntry.puCost
         ? undefined
         : draft.puCost,
-    grantedBy: existingAbility?.grantedBy,
+    bought: existingAbility?.bought ?? true,
+    grantedBySourceIds: existingAbility?.grantedBySourceIds ?? [],
     hasHelperNote: draft.hasHelperNote ? true : undefined,
     helperNote:
       draft.hasHelperNote && helperNote.length > 0 ? helperNote : undefined,

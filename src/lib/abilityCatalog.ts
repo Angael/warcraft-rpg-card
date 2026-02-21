@@ -188,16 +188,22 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
   const derived = ability.abilityId
     ? deriveAbilitySource(ability.abilityId)
     : null;
+  const grantedBySources = Array.isArray(ability.grantedBySourceIds)
+    ? ability.grantedBySourceIds.filter(
+        (sourceId) =>
+          typeof sourceId === "string" && sourceId.trim().length > 0,
+      )
+    : [];
+  const isGranted = grantedBySources.length > 0;
 
   return {
     abilityId: ability.abilityId,
     name: ability.name ?? catalogEntry?.name ?? "",
     description: ability.description ?? catalogEntry?.description ?? "",
     isPassive: ability.isPassive ?? catalogEntry?.isPassive ?? false,
-    puCost:
-      ability.grantedBy !== undefined
-        ? 0
-        : normalizeNonNegative(ability.puCost ?? catalogEntry?.puCost ?? 0),
+    puCost: isGranted
+      ? 0
+      : normalizeNonNegative(ability.puCost ?? catalogEntry?.puCost ?? 0),
     hasHelperNote: ability.hasHelperNote ?? false,
     helperNote: ability.helperNote ?? "",
     source: derived?.label ?? "",

@@ -644,15 +644,16 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
     // Apply all grants
     const grantSourceIds: Record<string, string> = {
-      race: selectedRace,
-      origin: character.originId,
-      class: selectedClass,
+      race: `race:${selectedRace}`,
+      origin: `origin:${character.originId}`,
+      class: `class:${selectedClass}`,
     };
     for (const manifest of manifests) {
-      character = applyGrants(character, manifest, {
-        kind: manifest.source as "race" | "origin" | "class",
-        id: grantSourceIds[manifest.source] ?? manifest.source,
-      });
+      character = applyGrants(
+        character,
+        manifest,
+        grantSourceIds[manifest.source] ?? manifest.source,
+      );
     }
 
     if (level1PathDecision) {
@@ -666,10 +667,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             ),
             pathId: selectedPathDefinition?.pathId ?? "",
             classId: selectedClass,
-            className: selectedClassName,
-            pathName: selectedPathName,
             level: 1,
-            prompt: level1PathDecision.prompt,
             chooseCount: level1PathDecision.chooseCount,
             options: level1PathDecision.options,
           },

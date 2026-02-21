@@ -18,7 +18,6 @@ import type {
   Abilities,
   Equipment,
   SkillsByKey,
-  TalentsArray,
   Weapon,
 } from "@/types/schemas";
 import type {
@@ -31,8 +30,6 @@ import { type } from "arktype";
 export const experienceSchema = type({
   level: "number>=1",
   currentXP: "number>=0", // XP accumulated toward next level
-  spentPU: "number>=0", // Spent skill points (PU)
-  spentBasicPU: "number>=0", // Spent basic skill points (PU Podstawowe)
   sessionRawXP: "number>=0", // Raw XP from current session (before coefficient)
 });
 
@@ -91,7 +88,6 @@ export interface Character {
     triumfBaseline: number;
     freeBasicPu: number;
   };
-  talents: TalentsArray;
 
   // Equipment
   equipment: Equipment;
@@ -185,8 +181,6 @@ export const createDefaultCharacter = (): Character => ({
   experience: {
     level: 1,
     currentXP: 0,
-    spentPU: 0,
-    spentBasicPU: 0,
     sessionRawXP: 0,
   },
 
@@ -218,8 +212,6 @@ export const createDefaultCharacter = (): Character => ({
     triumfBaseline: 0,
     freeBasicPu: 0,
   },
-
-  talents: [],
 
   equipment: createDefaultEquipment(),
 

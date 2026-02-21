@@ -193,7 +193,9 @@ export function ClassTab() {
     setModalState({ decision, existingRecord });
 
     if (existingRecord) {
-      setSelectedOptionIds(existingRecord.selectedOptionIds);
+      setSelectedOptionIds(
+        existingRecord.selectedOptions.map((option) => option.optionId),
+      );
       const params: Record<string, Record<string, string>> = {};
       for (const option of existingRecord.selectedOptions) {
         params[option.optionId] = option.selectedParameters ?? {};
@@ -227,6 +229,14 @@ export function ClassTab() {
   };
 
   const activeDecision = modalState?.decision ?? null;
+  const activeDecisionPrompt = useMemo(() => {
+    if (!activeDecision) return "";
+    return (
+      availableDecisionDefs.find(
+        (decision) => decision.level === activeDecision.level,
+      )?.prompt ?? ""
+    );
+  }, [activeDecision, availableDecisionDefs]);
 
   const selectedOptions = useMemo(() => {
     if (!activeDecision) return [] as PathDecisionOption[];
@@ -301,10 +311,7 @@ export function ClassTab() {
       decisionId: buildPathDecisionId(pathDefinition.pathId, decisionDef.level),
       pathId: pathDefinition.pathId,
       classId: character.classId,
-      className: characterClass,
-      pathName: characterPath,
       level: decisionDef.level,
-      prompt: decisionDef.prompt,
       chooseCount: decisionDef.chooseCount,
       options: decisionDef.options,
     };
@@ -419,6 +426,8 @@ export function ClassTab() {
         opened={Boolean(modalState)}
         onClose={closeModal}
         activeDecision={activeDecision}
+        pathName={characterPath}
+        prompt={activeDecisionPrompt}
         selectedOptionIds={selectedOptionIds}
         setSelectedOptionIds={setSelectedOptionIds}
         selectedParametersByOption={selectedParametersByOption}
