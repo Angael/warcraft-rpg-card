@@ -325,6 +325,14 @@ const applyResolvedGrants = (
   return { character: next, appliedEffects };
 };
 
+const maxSourceValue = (
+  sourceMap: Record<string, number> | undefined,
+): number =>
+  Object.values(sourceMap ?? {}).reduce(
+    (max, value) => (value > max ? value : max),
+    0,
+  );
+
 const toUnifiedEffects = (
   appliedEffects: PathDecisionRecord["appliedEffects"],
 ): UnifiedGrantEffects => ({
@@ -496,43 +504,50 @@ export const rollbackPathDecisionRecord = (
 ): Character => {
   let next = { ...character };
   const sourceId = `${record.classId}_${record.pathId}_${record.level}`;
+  const previousLedger = next.grantLedger;
+  const rolledBackLedger = rollbackSource(previousLedger, sourceId);
   const characteristics = { ...next.characteristics };
   const skills = { ...next.skills };
   const resources = { ...next.resources };
 
-  for (const [key, value] of Object.entries(
-    record.appliedEffects.statBonuses ?? {},
-  )) {
+  for (const [key, sourceMap] of Object.entries(previousLedger.statBonuses)) {
     const characteristic = key as Characteristic;
-    const bonus = value ?? 0;
-    if (!characteristics[characteristic]) continue;
+    if (!isCharacteristic(characteristic)) continue;
+    const sourceAmount = sourceMap?.[sourceId] ?? 0;
+    if (!sourceAmount) continue;
     characteristics[characteristic] = {
       ...characteristics[characteristic],
-      bonus: characteristics[characteristic].bonus - bonus,
+      bonus: characteristics[characteristic].bonus - sourceAmount,
     };
   }
 
-  const resourceBonuses = record.appliedEffects.resourceMaxBonuses ?? {};
-  if (resourceBonuses.health)
-    resources.maxHealthBonus -= resourceBonuses.health;
-  if (resourceBonuses.energy)
-    resources.maxEnergyBonus -= resourceBonuses.energy;
-  if (resourceBonuses.stamina)
-    resources.maxStaminaBonus -= resourceBonuses.stamina;
-  if (resourceBonuses.preparationPoints) {
+  const healthSourceBonus =
+    previousLedger.resourceMaxBonuses.health?.[sourceId] ?? 0;
+  const energySourceBonus =
+    previousLedger.resourceMaxBonuses.energy?.[sourceId] ?? 0;
+  const staminaSourceBonus =
+    previousLedger.resourceMaxBonuses.stamina?.[sourceId] ?? 0;
+  const prepSourceBonus =
+    previousLedger.resourceMaxBonuses.preparationPoints?.[sourceId] ?? 0;
+  const destinySourceBonus =
+    previousLedger.resourceMaxBonuses.destinyPoints?.[sourceId] ?? 0;
+
+  if (healthSourceBonus) resources.maxHealthBonus -= healthSourceBonus;
+  if (energySourceBonus) resources.maxEnergyBonus -= energySourceBonus;
+  if (staminaSourceBonus) resources.maxStaminaBonus -= staminaSourceBonus;
+  if (prepSourceBonus) {
     resources.preparationPoints = Math.max(
       0,
-      resources.preparationPoints - resourceBonuses.preparationPoints,
+      resources.preparationPoints - prepSourceBonus,
     );
   }
-  if (resourceBonuses.destinyPoints) {
+  if (destinySourceBonus) {
     resources.destinyPoints = Math.max(
       0,
-      resources.destinyPoints - resourceBonuses.destinyPoints,
+      resources.destinyPoints - destinySourceBonus,
     );
   }
 
-  const rolledBackLedger = rollbackSource(next.grantLedger, sourceId);
   const rolledBackAbilityOwnership = rolledBackLedger.abilityOwnershipById;
   const persistedAbilities = [...next.abilities.abilities];
   const keptAbilities = persistedAbilities.filter((ability) => {
@@ -582,12 +597,35 @@ export const rollbackPathDecisionRecord = (
     ),
   };
 
-  for (const change of record.appliedEffects.skillChanges ?? []) {
-    if (change.previousRank <= 0) {
-      delete skills[change.skillKey];
-      continue;
+  const skillChanges = record.appliedEffects.skillChanges ?? [];
+  if (skillChanges.length > 0) {
+    // Why: rank grants can override existing non-grant ranks. Until rank
+    // provenance is fully modeled in ledger, these snapshots preserve exact
+    // rollback behavior for upgraded skills.
+    for (const change of skillChanges) {
+      if (change.previousRank <= 0) {
+        delete skills[change.skillKey];
+        continue;
+      }
+      skills[change.skillKey] = { rank: change.previousRank };
     }
-    skills[change.skillKey] = { rank: change.previousRank };
+  } else {
+    for (const [skillKey, sourceMap] of Object.entries(
+      previousLedger.skillRankGrantsByKey,
+    )) {
+      if (!(sourceId in (sourceMap ?? {}))) continue;
+      const oldMaxRank = maxSourceValue(sourceMap);
+      const nextMaxRank = maxSourceValue(
+        rolledBackLedger.skillRankGrantsByKey[skillKey],
+      );
+      const currentRank = skills[skillKey]?.rank ?? 0;
+      if (currentRank !== oldMaxRank) continue;
+      if (nextMaxRank <= 0) {
+        delete skills[skillKey];
+        continue;
+      }
+      skills[skillKey] = { rank: nextMaxRank };
+    }
   }
 
   next = {
