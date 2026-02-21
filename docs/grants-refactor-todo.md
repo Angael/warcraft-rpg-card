@@ -71,7 +71,7 @@ Use this as the execution checklist during implementation.
 ## Phase 7: PU Canonical Computation
 
 - [x] Make computed PU the canonical value.
-- [ ] Keep manual PU as temporary comparison input/display.
+- [x] Keep manual PU as temporary comparison input/display. *(Dropped intentionally: replaced by computed-only PU per latest requirement.)*
 - [ ] Compute PU from:
   - [x] characteristic development
   - [x] battle/basic/advanced skill ranks
