@@ -3,6 +3,7 @@ import {
   type ClassPathDecisionDefinition,
   getClassPathDefinition as getClassPathDefinitionByIds,
 } from "@/data/paths/classPathData";
+import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
 import {
   clampSkillRank,
   getSkillReferenceByName,
@@ -19,6 +20,7 @@ import {
   type Characteristic,
   isAbilitySchoolId,
 } from "@/types/enums";
+import type { UnifiedGrantEffects } from "@/types/grants/unified";
 
 const isCharacteristic = (value: string): value is Characteristic =>
   CHARACTERISTICS.includes(value as Characteristic);
@@ -326,6 +328,24 @@ const applyResolvedGrants = (
   return { character: next, appliedEffects };
 };
 
+const toUnifiedEffects = (
+  appliedEffects: PathDecisionRecord["appliedEffects"],
+): UnifiedGrantEffects => ({
+  // Why: this adapter lets legacy apply/rollback logic and new ledger tracking
+  // coexist while we progressively delete duplicated mutation code.
+  statBonuses: appliedEffects.statBonuses,
+  skillRanks: appliedEffects.skillChanges.map((entry) => ({
+    skillKey: entry.skillKey,
+    rank: entry.nextRank,
+  })),
+  abilities: appliedEffects.grantedAbilities
+    .map((entry) => entry.abilityId)
+    .filter((abilityId): abilityId is string => Boolean(abilityId))
+    .map((abilityId) => ({ abilityId })),
+  abilitySchoolUnlocks: appliedEffects.unlockedAbilitySchools,
+  resourceMaxBonuses: appliedEffects.resourceMaxBonuses,
+});
+
 export const buildPendingPathDecisions = (
   character: Character,
   fromLevelExclusive: number,
@@ -457,9 +477,15 @@ export const applyPathDecisionSelection = (
     appliedEffects: aggregateAppliedEffects,
     notes,
   };
+  const sourceId = `${decision.classId}_${decision.pathId}_${decision.level}`;
+  const grantLedger = applyGrantBundle(next.grantLedger, {
+    sourceId,
+    effects: toUnifiedEffects(aggregateAppliedEffects),
+  });
 
   return {
     ...next,
+    grantLedger,
     pathDecisionHistory: [...next.pathDecisionHistory, record],
     pendingPathDecisions: next.pendingPathDecisions.filter(
       (entry) => entry.decisionId !== decision.decisionId,
@@ -565,6 +591,7 @@ export const rollbackPathDecisionRecord = (
     skills,
     resources,
     abilities,
+    grantLedger: rollbackSource(next.grantLedger, sourceId),
     pathDecisionHistory: next.pathDecisionHistory.filter(
       (entry) => entry.decisionId !== record.decisionId,
     ),

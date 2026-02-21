@@ -9,6 +9,9 @@ import type {
   UnifiedSkillChanceGrant,
 } from "@/types/grants/unified";
 
+// Why: keep persisted talent progression minimal and source-driven; UI strings
+// are derived live so save files remain stable as content evolves.
+
 export type TalentTier = 5 | 10 | 15 | 20 | 25;
 
 export interface TalentDecisionOptionGrant {

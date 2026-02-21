@@ -78,8 +78,15 @@ export interface AbilityOwnershipLedgerEntry {
 }
 
 export interface GrantLedger {
+  // Why: keep all stat changes keyed by source so rollback can remove only one
+  // contributor without touching overlapping grants from other sources.
   statBonuses: SourceNumericLedger<Characteristic>;
+  // Why: skill rank grants are "max wins", so each source must keep its offered
+  // rank to recompute correctly after rollback.
+  skillRankGrantsByKey: Record<string, Record<string, number>>;
+  // Why: skill chance is additive and must support overlap-safe rollback.
   skillChanceBonusesByKey: Record<string, Record<string, number>>;
+  // Why: resource caps and point pools can be affected by many grants at once.
   resourceMaxBonuses: SourceNumericLedger<
     "health" | "energy" | "stamina" | "preparationPoints" | "destinyPoints"
   >;
@@ -87,9 +94,25 @@ export interface GrantLedger {
   pointsBonuses: SourceNumericLedger<
     "triumfBaseline" | "preparationPoints" | "freeBasicPu"
   >;
+  // Why: abilities can be both bought and granted by multiple sources; this
+  // tracks ownership to preserve/refund correctly on source changes.
   abilityOwnershipById: Record<string, AbilityOwnershipLedgerEntry>;
+  // Why: school unlocks/circles overlap between sources; keeping source sets
+  // makes rollback deterministic.
   abilitySchoolUnlocksBySchool: Partial<Record<AbilitySchoolId, string[]>>;
   abilitySchoolCircleUnlocksBySchool: Partial<
     Record<AbilitySchoolId, Record<string, number>>
   >;
 }
+
+export const createEmptyGrantLedger = (): GrantLedger => ({
+  statBonuses: {},
+  skillRankGrantsByKey: {},
+  skillChanceBonusesByKey: {},
+  resourceMaxBonuses: {},
+  armorBonuses: {},
+  pointsBonuses: {},
+  abilityOwnershipById: {},
+  abilitySchoolUnlocksBySchool: {},
+  abilitySchoolCircleUnlocksBySchool: {},
+});

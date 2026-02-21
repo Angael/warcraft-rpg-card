@@ -35,7 +35,7 @@ Use this as the execution checklist during implementation.
 
 ## Phase 3: Character Model Changes (Breaking)
 
-- [ ] Add `grantLedger` to `Character`.
+- [x] Add `grantLedger` to `Character`.
 - [x] Add minimal decision state model (IDs + selected option IDs/params only).
 - [x] Remove `character.talents` from model and store APIs.
 - [x] Remove denormalized history labels from persisted model.
@@ -85,7 +85,6 @@ Use this as the execution checklist during implementation.
 - [x] Update export/save to write only canonical fields.
 - [x] Remove label duplication in decision records (`className`, `pathName`, `prompt`, option titles).
 - [x] Remove legacy/unused talent arrays and dead fields.
-- [ ] Ensure load path assumes new schema only (no migration path, per requirement).
 - [x] Ensure load path assumes new schema only (no migration path, per requirement).
 
 ## Phase 9: UI + Derived Data

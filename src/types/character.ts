@@ -5,6 +5,10 @@ import type {
   PendingPathDecision,
 } from "@/types/classProgression";
 import {
+  type GrantLedger,
+  createEmptyGrantLedger,
+} from "@/types/grants/unified";
+import {
   characteristicsSchema,
   combatStatsSchema,
   createDefaultAbilities,
@@ -94,6 +98,8 @@ export interface Character {
 
   // Abilities
   abilities: Abilities;
+  // Why: canonical ownership ledger used for overlap-safe grants/rollback.
+  grantLedger: GrantLedger;
 
   // Notes
   notes: string;
@@ -216,6 +222,7 @@ export const createDefaultCharacter = (): Character => ({
   equipment: createDefaultEquipment(),
 
   abilities: createDefaultAbilities(),
+  grantLedger: createEmptyGrantLedger(),
 
   notes: "",
 

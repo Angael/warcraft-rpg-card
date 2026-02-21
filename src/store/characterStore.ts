@@ -27,6 +27,10 @@ import type { PendingPathDecision } from "@/types/classProgression";
 import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
 import { SIZES, type Size, isClassId } from "@/types/enums";
+import {
+  type GrantLedger,
+  createEmptyGrantLedger,
+} from "@/types/grants/unified";
 import type {
   Ability,
   ArmorPiece,
@@ -141,6 +145,57 @@ const normalizeOptionalNonNegativeNumber = (
 ): number | undefined => {
   if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
   return Math.max(0, Math.floor(value));
+};
+
+const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
+  if (!ledger || typeof ledger !== "object") return createEmptyGrantLedger();
+  const candidate = ledger as Partial<GrantLedger>;
+  return {
+    ...createEmptyGrantLedger(),
+    ...candidate,
+    statBonuses:
+      candidate.statBonuses && typeof candidate.statBonuses === "object"
+        ? candidate.statBonuses
+        : {},
+    skillRankGrantsByKey:
+      candidate.skillRankGrantsByKey &&
+      typeof candidate.skillRankGrantsByKey === "object"
+        ? candidate.skillRankGrantsByKey
+        : {},
+    skillChanceBonusesByKey:
+      candidate.skillChanceBonusesByKey &&
+      typeof candidate.skillChanceBonusesByKey === "object"
+        ? candidate.skillChanceBonusesByKey
+        : {},
+    resourceMaxBonuses:
+      candidate.resourceMaxBonuses &&
+      typeof candidate.resourceMaxBonuses === "object"
+        ? candidate.resourceMaxBonuses
+        : {},
+    armorBonuses:
+      candidate.armorBonuses && typeof candidate.armorBonuses === "object"
+        ? candidate.armorBonuses
+        : {},
+    pointsBonuses:
+      candidate.pointsBonuses && typeof candidate.pointsBonuses === "object"
+        ? candidate.pointsBonuses
+        : {},
+    abilityOwnershipById:
+      candidate.abilityOwnershipById &&
+      typeof candidate.abilityOwnershipById === "object"
+        ? candidate.abilityOwnershipById
+        : {},
+    abilitySchoolUnlocksBySchool:
+      candidate.abilitySchoolUnlocksBySchool &&
+      typeof candidate.abilitySchoolUnlocksBySchool === "object"
+        ? candidate.abilitySchoolUnlocksBySchool
+        : {},
+    abilitySchoolCircleUnlocksBySchool:
+      candidate.abilitySchoolCircleUnlocksBySchool &&
+      typeof candidate.abilitySchoolCircleUnlocksBySchool === "object"
+        ? candidate.abilitySchoolCircleUnlocksBySchool
+        : {},
+  };
 };
 
 const normalizeAbilityEntry = (ability: Ability): Ability => {
@@ -294,6 +349,7 @@ const applyDerivedFields = (character: Character): Character => {
       run: calculateRun(agy),
     },
     abilities: normalizedAbilities,
+    grantLedger: normalizeGrantLedger(character.grantLedger),
     skillChanceBonusesByKey:
       character.skillChanceBonusesByKey &&
       typeof character.skillChanceBonusesByKey === "object"

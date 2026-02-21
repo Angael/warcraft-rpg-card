@@ -1,14 +1,15 @@
 import type { UnifiedGrantBundle } from "@/types/grants/unified";
+import { createEmptyGrantLedger } from "@/types/grants/unified";
 import { describe, expect, it } from "vitest";
 import {
   applyGrantBundle,
-  createEmptyGrantLedger,
   recomputeFromBaseAndLedger,
   rollbackSource,
 } from "./engine";
 
 const baseState = {
   statBonuses: {},
+  skillRanksByKey: {},
   skillChanceBonusesByKey: {},
   resourceMaxBonuses: {},
   armorBonus: 0,

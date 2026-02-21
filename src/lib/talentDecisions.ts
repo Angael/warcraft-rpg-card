@@ -2,6 +2,7 @@ import {
   getClassTalentDecisionForTier,
   getClassTalentDefinitions,
 } from "@/data/talents";
+import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
 import {
   clampSkillRank,
   getSkillReferenceByName,
@@ -12,6 +13,7 @@ import {
   type Characteristic,
   isAbilitySchoolId,
 } from "@/types/enums";
+import type { UnifiedGrantEffects } from "@/types/grants/unified";
 import type {
   PendingTalentDecision,
   TalentDecisionOption,
@@ -317,6 +319,33 @@ const applyResolvedGrants = (
   return { character: next, appliedEffects };
 };
 
+const toUnifiedEffects = (
+  appliedEffects: TalentDecisionRecord["appliedEffects"],
+): UnifiedGrantEffects => ({
+  // Why: keep ledger and legacy state mutations aligned during transition,
+  // so we can later switch rollback/apply to ledger-only without regressions.
+  statBonuses: appliedEffects.statBonuses,
+  skillRanks: appliedEffects.skillChanges.map((entry) => ({
+    skillKey: entry.skillKey,
+    rank: entry.nextRank,
+  })),
+  skillChanceBonuses: appliedEffects.skillChanceBonuses,
+  abilities: appliedEffects.grantedAbilities
+    .map((entry) => entry.abilityId)
+    .filter((abilityId): abilityId is string => Boolean(abilityId))
+    .map((abilityId) => ({ abilityId })),
+  abilitySchoolUnlocks: appliedEffects.unlockedAbilitySchools,
+  abilitySchoolCircleUnlocks: appliedEffects.unlockedAbilitySchoolCircles.map(
+    (entry) => ({
+      schoolId: entry.schoolId,
+      circle: entry.circle,
+    }),
+  ),
+  resourceMaxBonuses: appliedEffects.resourceMaxBonuses,
+  armorBonus: appliedEffects.armorBonus,
+  pointsBonuses: appliedEffects.pointsBonuses,
+});
+
 export const getTalentDecisionForTier = (classId: string, tier: TalentTier) =>
   getClassTalentDecisionForTier(classId, tier);
 
@@ -386,9 +415,14 @@ export const applyTalentDecisionSelection = (
     appliedEffects,
     notes: selectedOption.manualOnly ? [selectedOption.title] : [],
   };
+  const grantLedger = applyGrantBundle(after.grantLedger, {
+    sourceId: decision.decisionId,
+    effects: toUnifiedEffects(appliedEffects),
+  });
 
   return {
     ...after,
+    grantLedger,
     talentDecisionHistory: [...after.talentDecisionHistory, record],
     pendingTalentDecisions: after.pendingTalentDecisions.filter(
       (entry) => entry.decisionId !== decision.decisionId,
@@ -528,6 +562,7 @@ export const rollbackTalentDecisionRecord = (
         (record.appliedEffects.armorBonus ?? 0),
     },
     abilities,
+    grantLedger: rollbackSource(next.grantLedger, record.decisionId),
     talentDecisionHistory: next.talentDecisionHistory.filter(
       (entry) => entry.decisionId !== record.decisionId,
     ),

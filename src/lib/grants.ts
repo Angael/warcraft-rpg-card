@@ -1,4 +1,5 @@
 import { resolveAbility } from "@/lib/abilityCatalog";
+import { applyGrantBundle } from "@/lib/grants/engine";
 import {
   clampSkillRank,
   getSkillReferenceByName,
@@ -6,10 +7,14 @@ import {
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { GrantManifest } from "@/types/grants";
+import type { UnifiedGrantEffects } from "@/types/grants/unified";
 
 /**
  * Applies a GrantManifest to a character, returning a new character with
  * stat bonuses, skills, and abilities applied. Pure function — no side effects.
+ * Why it still exists: character-creation currently uses GrantManifest data,
+ * and this adapter keeps that flow compatible while also feeding the new
+ * source-keyed ledger used by path/talent systems.
  */
 export function applyGrants(
   character: Character,
@@ -76,6 +81,34 @@ export function applyGrants(
       }
     }
     result = { ...result, abilities };
+  }
+
+  if (grantSourceId) {
+    const effects: UnifiedGrantEffects = {
+      // Why: creation-time grants must enter the same source ledger as later
+      // decisions, otherwise ownership/refund math is incomplete.
+      statBonuses: manifest.statBonuses,
+      skillRanks: manifest.skills
+        .map((entry) => {
+          const reference = getSkillReferenceByName(entry.name);
+          if (!reference) return null;
+          return { skillKey: reference.key, rank: entry.rank };
+        })
+        .filter((entry): entry is { skillKey: string; rank: number } =>
+          Boolean(entry?.skillKey),
+        ),
+      abilities: manifest.abilities
+        .map((entry) => resolveAbility(entry).abilityId)
+        .filter((abilityId): abilityId is string => Boolean(abilityId))
+        .map((abilityId) => ({ abilityId })),
+    };
+    result = {
+      ...result,
+      grantLedger: applyGrantBundle(result.grantLedger, {
+        sourceId: grantSourceId,
+        effects,
+      }),
+    };
   }
 
   return result;

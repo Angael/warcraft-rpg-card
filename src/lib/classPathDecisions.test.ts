@@ -476,6 +476,10 @@ describe("classPathDecisions", () => {
     );
     expect(abilityAfterBoth).toBeDefined();
     expect(abilityAfterBoth?.grantedBySourceIds).toHaveLength(2);
+    expect(
+      afterSecond.grantLedger.abilityOwnershipById[abilityId]
+        ?.grantedBySourceIds.length,
+    ).toBe(2);
 
     const firstRecord = afterSecond.pathDecisionHistory.find(
       (entry) => entry.decisionId === "synthetic-ability-1",
@@ -492,6 +496,12 @@ describe("classPathDecisions", () => {
     );
     expect(abilityAfterRollback).toBeDefined();
     expect(abilityAfterRollback?.grantedBySourceIds).toEqual([
+      `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
+    ]);
+    expect(
+      rolledBack.grantLedger.abilityOwnershipById[abilityId]
+        ?.grantedBySourceIds,
+    ).toEqual([
       `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
     ]);
   });

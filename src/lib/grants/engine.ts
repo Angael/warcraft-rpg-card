@@ -9,6 +9,11 @@ import type {
   UnifiedGrantEffects,
 } from "@/types/grants/unified";
 
+// Why this file exists:
+// Grants come from many systems (race, origin, class, path, talents) and can
+// overlap. A source-keyed ledger is the only way to guarantee correct rollback
+// and deterministic recomputation without deleting unrelated overlapping grants.
+
 const addSourceValue = (
   sourceMap: Record<string, number> | undefined,
   sourceId: string,
@@ -43,22 +48,13 @@ const POINTS_BONUS_KEYS = [
   "freeBasicPu",
 ] as const;
 
-export const createEmptyGrantLedger = (): GrantLedger => ({
-  statBonuses: {},
-  skillChanceBonusesByKey: {},
-  resourceMaxBonuses: {},
-  armorBonuses: {},
-  pointsBonuses: {},
-  abilityOwnershipById: {},
-  abilitySchoolUnlocksBySchool: {},
-  abilitySchoolCircleUnlocksBySchool: {},
-});
-
 const applyEffects = (
   ledger: GrantLedger,
   sourceId: string,
   effects: UnifiedGrantEffects,
 ): GrantLedger => {
+  // Why: this keeps per-source contribution slices, which is the only reliable
+  // way to rollback one source without recomputing from historical snapshots.
   let next = { ...ledger };
 
   for (const [stat, amount] of Object.entries(effects.statBonuses ?? {})) {
@@ -92,6 +88,22 @@ const applyEffects = (
           sourceId,
           entry.amount,
         ),
+      },
+    };
+  }
+
+  for (const entry of effects.skillRanks ?? []) {
+    if (!entry.skillKey || !Number.isFinite(entry.rank) || entry.rank <= 0) {
+      continue;
+    }
+    next = {
+      ...next,
+      skillRankGrantsByKey: {
+        ...next.skillRankGrantsByKey,
+        [entry.skillKey]: {
+          ...(next.skillRankGrantsByKey[entry.skillKey] ?? {}),
+          [sourceId]: Math.floor(entry.rank),
+        },
       },
     };
   }
@@ -191,6 +203,8 @@ export const applyGrantBundle = (
   ledger: GrantLedger,
   bundle: UnifiedGrantBundle,
 ): GrantLedger => {
+  // Why: a single entrypoint keeps source application semantics identical
+  // across creation, path decisions, talents, and future grant systems.
   return applyEffects(ledger, bundle.sourceId, bundle.effects);
 };
 
@@ -198,9 +212,12 @@ export const rollbackSource = (
   ledger: GrantLedger,
   sourceId: string,
 ): GrantLedger => {
+  // Why: rollback is source-centric, not feature-centric. This guarantees we
+  // never delete effects that are still granted by different sources.
   const next: GrantLedger = {
     ...ledger,
     statBonuses: {},
+    skillRankGrantsByKey: {},
     skillChanceBonusesByKey: {},
     resourceMaxBonuses: {},
     pointsBonuses: {},
@@ -215,6 +232,10 @@ export const rollbackSource = (
     if (stripped && CHARACTERISTICS.includes(stat as Characteristic)) {
       next.statBonuses[stat as Characteristic] = stripped;
     }
+  }
+  for (const [skillKey, map] of Object.entries(ledger.skillRankGrantsByKey)) {
+    const stripped = removeSourceValue(map, sourceId);
+    if (stripped) next.skillRankGrantsByKey[skillKey] = stripped;
   }
   for (const [skillKey, map] of Object.entries(
     ledger.skillChanceBonusesByKey,
@@ -292,6 +313,7 @@ const maxValues = (sourceMap: Record<string, number> | undefined): number =>
 
 export interface EffectiveGrantState {
   statBonuses: Record<string, number>;
+  skillRanksByKey: Record<string, number>;
   skillChanceBonusesByKey: Record<string, number>;
   resourceMaxBonuses: Record<string, number>;
   armorBonus: number;
@@ -305,10 +327,23 @@ export const recomputeFromBaseAndLedger = (
   base: EffectiveGrantState,
   ledger: GrantLedger,
 ): EffectiveGrantState => {
+  // Why: we recompute effective values from base + source ledger so final state
+  // is deterministic and independent from historical apply order.
   const statBonuses = { ...base.statBonuses };
   for (const stat of CHARACTERISTICS) {
     statBonuses[stat] =
       (base.statBonuses[stat] ?? 0) + sumValues(ledger.statBonuses[stat]);
+  }
+
+  const skillRanksByKey = { ...base.skillRanksByKey };
+  for (const [skillKey, sourceMap] of Object.entries(
+    ledger.skillRankGrantsByKey,
+  )) {
+    const grantedRank = maxValues(sourceMap);
+    skillRanksByKey[skillKey] = Math.max(
+      base.skillRanksByKey[skillKey] ?? 0,
+      grantedRank,
+    );
   }
 
   const skillChanceBonusesByKey = { ...base.skillChanceBonusesByKey };
@@ -352,6 +387,7 @@ export const recomputeFromBaseAndLedger = (
 
   return {
     statBonuses,
+    skillRanksByKey,
     skillChanceBonusesByKey,
     resourceMaxBonuses,
     armorBonus: (base.armorBonus ?? 0) + sumValues(ledger.armorBonuses),

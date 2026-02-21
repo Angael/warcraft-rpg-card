@@ -7,6 +7,9 @@ import type {
   UnifiedSelectableStatGrant,
 } from "@/types/grants/unified";
 
+// Why: these types intentionally store IDs and selections only; labels/prompts
+// are derived at runtime to avoid stale duplicated persisted data.
+
 export interface PathDecisionOptionGrant {
   statBonuses?: Partial<Record<Characteristic, number>>;
   selectedCharacteristicBonuses?: UnifiedSelectableStatGrant[];

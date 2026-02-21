@@ -167,6 +167,11 @@ describe("talentDecisions", () => {
       "spostrzegawczosc-plus-5",
     );
     expect(afterSecond.skillChanceBonusesByKey.spostrzegawczosc).toBe(10);
+    expect(
+      Object.values(
+        afterSecond.grantLedger.skillChanceBonusesByKey.spostrzegawczosc ?? {},
+      ).reduce((total, amount) => total + amount, 0),
+    ).toBe(10);
 
     const firstRecord = afterSecond.talentDecisionHistory.find(
       (entry) => entry.decisionId === "synthetic-talent-1",
@@ -175,5 +180,10 @@ describe("talentDecisions", () => {
 
     const rolledBack = rollbackTalentDecisionRecord(afterSecond, firstRecord);
     expect(rolledBack.skillChanceBonusesByKey.spostrzegawczosc).toBe(5);
+    expect(
+      Object.values(
+        rolledBack.grantLedger.skillChanceBonusesByKey.spostrzegawczosc ?? {},
+      ).reduce((total, amount) => total + amount, 0),
+    ).toBe(5);
   });
 });
