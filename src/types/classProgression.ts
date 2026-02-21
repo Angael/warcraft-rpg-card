@@ -1,10 +1,10 @@
 import type { ClassAbilityDefinition } from "@/data/abilities/classes/classAbilityBook";
 import type { PathAbilityDefinition } from "@/data/abilities/paths";
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
-import type { SkillGrant } from "@/types/grants";
 import type {
   UnifiedResourceMaxBonuses,
   UnifiedSelectableStatGrant,
+  UnifiedSkillRankInput,
 } from "@/types/grants/unified";
 
 // Why: these types intentionally store IDs and selections only; labels/prompts
@@ -13,7 +13,7 @@ import type {
 export interface PathDecisionOptionGrant {
   statBonuses?: Partial<Record<Characteristic, number>>;
   selectedCharacteristicBonuses?: UnifiedSelectableStatGrant[];
-  skills?: SkillGrant[];
+  skillRanks?: UnifiedSkillRankInput[];
   abilities?: Array<ClassAbilityDefinition | PathAbilityDefinition>;
   abilitySchoolUnlocks?: AbilitySchoolId[];
   resourceMaxBonuses?: UnifiedResourceMaxBonuses;

@@ -1,12 +1,12 @@
 import type { ClassAbilityDefinition } from "@/data/abilities/classes/classAbilityBook";
 import type { ClassTalentAbilityDefinition } from "@/data/abilities/classes/talents";
-import type { SkillGrant } from "@/data/starting/classStartingData";
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
 import type {
   UnifiedAbilitySchoolCircleUnlockGrant,
   UnifiedPointsBonuses,
   UnifiedResourceMaxBonuses,
   UnifiedSkillChanceGrant,
+  UnifiedSkillRankInput,
 } from "@/types/grants/unified";
 
 // Why: keep persisted talent progression minimal and source-driven; UI strings
@@ -18,7 +18,7 @@ export interface TalentDecisionOptionGrant {
   statBonuses?: Partial<Record<Characteristic, number>>;
   resourceMaxBonuses?: UnifiedResourceMaxBonuses;
   armorBonus?: number;
-  skillRanks?: SkillGrant[];
+  skillRanks?: UnifiedSkillRankInput[];
   skillChanceBonuses?: UnifiedSkillChanceGrant[];
   abilities?: Array<ClassAbilityDefinition | ClassTalentAbilityDefinition>;
   abilitySchoolUnlocks?: AbilitySchoolId[];

@@ -16,7 +16,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           title: "Zawodowiec",
           grants: {
             statBonuses: { STR: 4 },
-            skills: [{ name: "Parada", rank: 2 }],
+            skillRanks: [{ skillKey: "parada", rank: 2 }],
           },
         },
         {
@@ -24,7 +24,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           title: "Niewolnik",
           grants: {
             statBonuses: { STA: 4 },
-            skills: [{ name: "Wytrzymałość", rank: 2 }],
+            skillRanks: [{ skillKey: "wytrzymalosc", rank: 2 }],
           },
         },
         {
@@ -32,7 +32,7 @@ export const PATH_WOJOWNIK_GLADIATOR: ClassPathDefinition = {
           title: "Awanturnik",
           grants: {
             statBonuses: { CHA: 6 },
-            skills: [{ name: "Sztuki Walki", rank: 2 }],
+            skillRanks: [{ skillKey: "sztuki-walki", rank: 2 }],
           },
         },
       ],

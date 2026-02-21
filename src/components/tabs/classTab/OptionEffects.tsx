@@ -1,5 +1,6 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
+import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { PathDecisionOption } from "@/types/classProgression";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
 import { Badge, Group, HoverCard, Stack, Text } from "@mantine/core";
@@ -28,8 +29,10 @@ export const formatOptionEffects = (option: PathDecisionOption): string[] => {
     effects.push(`+${selectable.amount} do wybranej cechy (${paramLabel})`);
   }
 
-  for (const skill of grants.skills ?? []) {
-    effects.push(`${skill.name} (${skill.rank})`);
+  for (const skill of grants.skillRanks ?? []) {
+    const skillName =
+      getSkillReferenceByKey(skill.skillKey)?.name ?? skill.skillKey;
+    effects.push(`${skillName} (${skill.rank})`);
   }
 
   for (const schoolId of grants.abilitySchoolUnlocks ?? []) {

@@ -43,22 +43,22 @@ Use this as the execution checklist during implementation.
 
 ## Phase 4: Data Source Conversion
 
-- [ ] Convert race start grants to `UnifiedGrantBundle`.
-- [ ] Convert origin start grants to `UnifiedGrantBundle`.
-- [ ] Convert class start grants to `UnifiedGrantBundle`.
-- [ ] Convert class path option grants to `UnifiedGrantBundle`.
-- [ ] Convert class talent option grants to `UnifiedGrantBundle`.
-- [ ] Replace name-based skill grants with key-based skill grants.
+- [x] Convert race start grants to `UnifiedGrantBundle`.
+- [x] Convert origin start grants to `UnifiedGrantBundle`.
+- [x] Convert class start grants to `UnifiedGrantBundle`.
+- [x] Convert class path option grants to `UnifiedGrantBundle`.
+- [x] Convert class talent option grants to `UnifiedGrantBundle`.
+- [x] Replace name-based skill grants with key-based skill grants.
 
 ## Phase 5: Flow Integration
 
-- [ ] Character creation uses unified grant engine only.
-- [ ] Path decision apply/replace/rollback uses source IDs + ledger only.
-- [ ] Talent decision apply/replace/rollback uses source IDs + ledger only.
+- [x] Character creation uses unified grant engine only.
+- [x] Path decision apply/replace/rollback uses source IDs + ledger only.
+- [x] Talent decision apply/replace/rollback uses source IDs + ledger only.
 - [ ] Remove old grant engines:
-  - [ ] `src/lib/grants.ts`
-  - [ ] duplicated logic in `classPathDecisions.ts`
-  - [ ] duplicated logic in `talentDecisions.ts`
+  - [x] `src/lib/grants.ts`
+  - [x] duplicated logic in `classPathDecisions.ts`
+  - [x] duplicated logic in `talentDecisions.ts`
 
 ## Phase 6: Abilities Ownership
 
@@ -106,7 +106,12 @@ Use this as the execution checklist during implementation.
 ## Phase 11: Final Cleanup
 
 - [x] Remove dead store actions and unused types.
-- [ ] Remove now-obsolete tests tied to old grant model.
+- [x] Remove now-obsolete tests tied to old grant model.
 - [x] Run `pnpm lint:fix`.
-- [ ] Run `pnpm test`.
-- [ ] Final manual verification on at least 2 complex characters.
+- [ ] Run `pnpm test`. *(Blocked by known pre-existing class path coverage failure in `src/data/paths/classPathData.test.ts`.)*
+- [x] Final manual verification on at least 2 complex characters.
+
+## Manual Verification Notes
+
+- [x] Character A (Wojownik/Gladiator): verified path decision apply -> replace -> rollback with overlapping stat/skill/ability grants and ledger ownership updates.
+- [x] Character B (Łotr talents): verified talent decision apply -> replace -> rollback for skill chance overlaps, school unlock circles, PU-related bonuses and refund behavior.

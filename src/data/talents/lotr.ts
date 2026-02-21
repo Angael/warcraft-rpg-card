@@ -17,8 +17,8 @@ export const LOTR_TALENT_DECISIONS: readonly TalentDecisionDefinition[] = [
         grants: {
           resourceMaxBonuses: { health: 2, stamina: 1 },
           skillRanks: [
-            { name: "Atletyka", rank: 1 },
-            { name: "Akrobatyka", rank: 1 },
+            { skillKey: "atletyka", rank: 1 },
+            { skillKey: "akrobatyka", rank: 1 },
           ],
           abilities: [LOTR_TALENT_ABILITIES.treningi_sprawnosciowe],
         },

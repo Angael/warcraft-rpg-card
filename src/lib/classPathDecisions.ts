@@ -4,24 +4,24 @@ import {
   getClassPathDefinition as getClassPathDefinitionByIds,
 } from "@/data/paths/classPathData";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
+import {
+  buildUnifiedEffectsFromOptionGrants,
+  mergeUnifiedGrantEffects,
+} from "@/lib/grants/effectsBuilder";
 import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
 import {
-  clampSkillRank,
-  getSkillReferenceByName,
-} from "@/lib/skillReferenceData";
+  maxSourceValue,
+  rebuildAbilitiesFromOwnership,
+  unlockedSchoolCirclesFromLedger,
+  unlockedSchoolsFromLedger,
+} from "@/lib/grants/rollbackUtils";
 import type { Character } from "@/types/character";
 import type {
   PathDecisionOption,
-  PathDecisionOptionGrant,
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
-import {
-  CHARACTERISTICS,
-  type Characteristic,
-  isAbilitySchoolId,
-} from "@/types/enums";
-import type { UnifiedResourceMaxBonuses } from "@/types/grants/unified";
+import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
 
 const isCharacteristic = (value: string): value is Characteristic =>
@@ -81,53 +81,6 @@ const hasPendingDecisionForLevel = (
 ): boolean =>
   pending.some((entry) => entry.pathId === pathId && entry.level === level);
 
-const createEmptyUnifiedEffects = (): UnifiedGrantEffects => ({
-  statBonuses: {},
-  skillRanks: [],
-  abilities: [],
-  abilitySchoolUnlocks: [],
-  resourceMaxBonuses: {},
-});
-
-const addStatBonus = (
-  target: Partial<Record<Characteristic, number>>,
-  characteristic: Characteristic,
-  amount: number,
-) => {
-  target[characteristic] = (target[characteristic] ?? 0) + amount;
-};
-
-const addResourceBonus = (
-  target: UnifiedResourceMaxBonuses,
-  key: keyof UnifiedResourceMaxBonuses,
-  amount: number,
-) => {
-  target[key] = (target[key] ?? 0) + amount;
-};
-
-const resolveAbilityGrant = (
-  grant: NonNullable<PathDecisionOptionGrant["abilities"]>[number],
-): {
-  abilityId: string;
-} => ({
-  abilityId: grant.id,
-});
-
-const resolveStatBonuses = (
-  grants: PathDecisionOptionGrant,
-  selectedParameters: Record<string, string>,
-): Partial<Record<Characteristic, number>> => {
-  const result: Partial<Record<Characteristic, number>> = {
-    ...(grants.statBonuses ?? {}),
-  };
-  for (const selectable of grants.selectedCharacteristicBonuses ?? []) {
-    const chosen = selectedParameters[selectable.parameterId];
-    if (!chosen || !isCharacteristic(chosen)) continue;
-    addStatBonus(result, chosen, selectable.amount);
-  }
-  return result;
-};
-
 const applyResolvedGrants = (
   character: Character,
   grantedById: string,
@@ -141,84 +94,15 @@ const applyResolvedGrants = (
   if (!grants) {
     return {
       character,
-      effects: createEmptyUnifiedEffects(),
+      effects: {},
     };
   }
 
-  const effects = createEmptyUnifiedEffects();
-
-  const resolvedStatBonuses = resolveStatBonuses(grants, selectedParameters);
-  if (Object.keys(resolvedStatBonuses).length > 0) {
-    effects.statBonuses = resolvedStatBonuses;
-  }
-
-  if (grants.skills && grants.skills.length > 0) {
-    for (const grant of grants.skills) {
-      const ref = getSkillReferenceByName(grant.name);
-      if (!ref) continue;
-      const normalizedRank = clampSkillRank(ref, grant.rank);
-      const existingRank = character.skills[ref.key]?.rank ?? 0;
-      if (normalizedRank > existingRank) {
-        effects.skillRanks?.push({
-          skillKey: ref.key,
-          previousRank: existingRank,
-          rank: normalizedRank,
-        });
-      }
-    }
-  }
-
-  if (grants.abilities && grants.abilities.length > 0) {
-    for (const grant of grants.abilities) {
-      const resolvedAbility = resolveAbilityGrant(grant);
-      effects.abilities?.push({ abilityId: resolvedAbility.abilityId });
-    }
-  }
-
-  if (grants.abilitySchoolUnlocks && grants.abilitySchoolUnlocks.length > 0) {
-    effects.abilitySchoolUnlocks?.push(
-      ...grants.abilitySchoolUnlocks.filter(isAbilitySchoolId),
-    );
-  }
-
-  if (grants.resourceMaxBonuses) {
-    const bonuses = grants.resourceMaxBonuses;
-    if (bonuses.health) {
-      addResourceBonus(
-        effects.resourceMaxBonuses ?? {},
-        "health",
-        bonuses.health,
-      );
-    }
-    if (bonuses.energy) {
-      addResourceBonus(
-        effects.resourceMaxBonuses ?? {},
-        "energy",
-        bonuses.energy,
-      );
-    }
-    if (bonuses.stamina) {
-      addResourceBonus(
-        effects.resourceMaxBonuses ?? {},
-        "stamina",
-        bonuses.stamina,
-      );
-    }
-    if (bonuses.preparationPoints) {
-      addResourceBonus(
-        effects.resourceMaxBonuses ?? {},
-        "preparationPoints",
-        bonuses.preparationPoints,
-      );
-    }
-    if (bonuses.destinyPoints) {
-      addResourceBonus(
-        effects.resourceMaxBonuses ?? {},
-        "destinyPoints",
-        bonuses.destinyPoints,
-      );
-    }
-  }
+  const effects = buildUnifiedEffectsFromOptionGrants(
+    character,
+    grants,
+    selectedParameters,
+  );
 
   return {
     character: applyUnifiedGrantEffectsToCharacter(
@@ -228,34 +112,6 @@ const applyResolvedGrants = (
     ),
     effects,
   };
-};
-
-const maxSourceValue = (
-  sourceMap: Record<string, number> | undefined,
-): number =>
-  Object.values(sourceMap ?? {}).reduce(
-    (max, value) => (value > max ? value : max),
-    0,
-  );
-
-const mergeUnifiedEffects = (
-  target: UnifiedGrantEffects,
-  source: UnifiedGrantEffects,
-): UnifiedGrantEffects => {
-  for (const [key, value] of Object.entries(source.statBonuses ?? {})) {
-    addStatBonus(target.statBonuses ?? {}, key as Characteristic, value ?? 0);
-  }
-  for (const [key, value] of Object.entries(source.resourceMaxBonuses ?? {})) {
-    addResourceBonus(
-      target.resourceMaxBonuses ?? {},
-      key as keyof UnifiedResourceMaxBonuses,
-      value ?? 0,
-    );
-  }
-  target.skillRanks?.push(...(source.skillRanks ?? []));
-  target.abilities?.push(...(source.abilities ?? []));
-  target.abilitySchoolUnlocks?.push(...(source.abilitySchoolUnlocks ?? []));
-  return target;
 };
 
 export const buildPendingPathDecisions = (
@@ -333,7 +189,7 @@ export const applyPathDecisionSelection = (
     selectedOptionIds.includes(option.optionId),
   );
   let next = { ...character };
-  let aggregateEffects = createEmptyUnifiedEffects();
+  let aggregateEffects: UnifiedGrantEffects = {};
 
   for (const option of selected) {
     const selectedParameters =
@@ -346,7 +202,7 @@ export const applyPathDecisionSelection = (
       selectedParameters,
     );
     next = after;
-    aggregateEffects = mergeUnifiedEffects(aggregateEffects, effects);
+    aggregateEffects = mergeUnifiedGrantEffects(aggregateEffects, effects);
   }
 
   const notes = selected
@@ -431,53 +287,15 @@ export const rollbackPathDecisionRecord = (
     );
   }
 
-  const rolledBackAbilityOwnership = rolledBackLedger.abilityOwnershipById;
-  const persistedAbilities = [...next.abilities.abilities];
-  const keptAbilities = persistedAbilities.filter((ability) => {
-    if (!ability.abilityId) return true;
-    if (ability.bought) return true;
-    return Boolean(rolledBackAbilityOwnership[ability.abilityId]);
-  });
-  for (const [abilityId, ownership] of Object.entries(
-    rolledBackAbilityOwnership,
-  )) {
-    const existingIndex = keptAbilities.findIndex(
-      (entry) => entry.abilityId === abilityId,
-    );
-    if (existingIndex >= 0) {
-      keptAbilities[existingIndex] = {
-        ...keptAbilities[existingIndex],
-        bought: keptAbilities[existingIndex].bought ?? ownership.bought,
-        grantedBySourceIds: ownership.grantedBySourceIds,
-      };
-      continue;
-    }
-    keptAbilities.push({
-      abilityId,
-      bought: ownership.bought,
-      grantedBySourceIds: ownership.grantedBySourceIds,
-    });
-  }
   const abilities = {
     ...next.abilities,
-    abilities: keptAbilities,
-    unlockedClassAbilitySchools: Object.entries(
-      rolledBackLedger.abilitySchoolUnlocksBySchool,
-    )
-      .filter(([, sourceIds]) => (sourceIds ?? []).length > 0)
-      .map(([schoolId]) => schoolId)
-      .filter(isAbilitySchoolId),
-    unlockedClassAbilityCircles: Object.fromEntries(
-      Object.entries(
-        rolledBackLedger.abilitySchoolCircleUnlocksBySchool,
-      ).flatMap(([schoolId, sourceMap]) => {
-        const circle = Object.values(sourceMap ?? {}).reduce(
-          (max, value) => Math.max(max, value),
-          0,
-        );
-        return circle > 0 ? [[schoolId, circle]] : [];
-      }),
+    abilities: rebuildAbilitiesFromOwnership(
+      [...next.abilities.abilities],
+      rolledBackLedger.abilityOwnershipById,
     ),
+    unlockedClassAbilitySchools: unlockedSchoolsFromLedger(rolledBackLedger),
+    unlockedClassAbilityCircles:
+      unlockedSchoolCirclesFromLedger(rolledBackLedger),
   };
 
   for (const [skillKey, sourceMap] of Object.entries(

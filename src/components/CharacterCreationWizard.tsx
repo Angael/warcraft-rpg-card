@@ -28,8 +28,13 @@ import {
   getPathDecisionForLevel,
 } from "@/lib/classPathDecisions";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { applyGrants } from "@/lib/grants";
+import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
+import { applyGrantBundle } from "@/lib/grants/engine";
 import { toEntityId } from "@/lib/idUtils";
+import {
+  clampSkillRank,
+  getSkillReferenceByName,
+} from "@/lib/skillReferenceData";
 import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import {
   WOW_CLASS_NAMES_BY_ID,
@@ -54,7 +59,7 @@ import {
   isClassPathId,
   isRaceId,
 } from "@/types/enums";
-import type { GrantManifest } from "@/types/grants";
+import type { UnifiedGrantEffects } from "@/types/grants/unified";
 import {
   Alert,
   Badge,
@@ -491,112 +496,27 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     if (active > 0) setActive(active - 1);
   };
 
-  // Build grant manifests from selections
-  const buildManifests = (): GrantManifest[] => {
-    const manifests: GrantManifest[] = [];
-
-    // Race grants
-    if (raceData) {
-      const raceAbilities: GrantManifest["abilities"] = [];
-      if (raceAbilityBook) {
-        for (const a of raceAbilityBook.baseAbilities) {
-          raceAbilities.push({
-            abilityId: a.id,
-            name: a.name,
-            description: a.description,
-            isPassive: a.isPassive,
-          });
-        }
-      }
-      manifests.push({
-        source: "race",
-        sourceValue: selectedRaceName,
-        statBonuses: raceData.base.stats as Partial<
-          Record<Characteristic, number>
-        >,
-        skills: raceData.base.skills,
-        abilities: raceAbilities,
-      });
-    }
-
-    // Origin grants
-    if (originData && selectedOrigin) {
-      const originAbilityGrants: GrantManifest["abilities"] = [];
-      for (const a of originAbilities) {
-        originAbilityGrants.push({
-          abilityId: a.id,
-          name: a.name,
-          description: a.description,
-          isPassive: a.isPassive,
-        });
-      }
-      manifests.push({
-        source: "origin",
-        sourceValue: selectedOriginName,
-        statBonuses: originData.stats as Partial<
-          Record<Characteristic, number>
-        >,
-        skills: originData.skills,
-        abilities: originAbilityGrants,
-      });
-    }
-
-    // Class grants
-    if (classStartingData) {
-      const classAbilities: GrantManifest["abilities"] = [];
-      for (const a of classStarterAbilities.alwaysGranted) {
-        classAbilities.push({
-          abilityId: a.id,
-          name: a.name,
-          description: a.description,
-          isPassive: a.isPassive,
-        });
-      }
-      if (chosenAbility) {
-        const chosen = classStarterAbilities.choiceGroup.find(
-          (a) => a.name === chosenAbility,
-        );
-        if (chosen) {
-          classAbilities.push({
-            abilityId: chosen.id,
-            name: chosen.name,
-            description: chosen.description,
-            isPassive: chosen.isPassive,
-          });
-        }
-      }
-
-      const classStats = { ...classStartingData.stats };
-      if (chosenStat && classStartingData.choiceStats) {
-        classStats[chosenStat] =
-          (classStats[chosenStat] ?? 0) + classStartingData.choiceStats.bonus;
-      }
-
-      const allSkills = [
-        ...classStartingData.basicSkills,
-        ...classStartingData.combatSkills,
-        ...classStartingData.advancedSkills,
-      ];
-      if (classStartingData.advancedSkillChoice) {
-        const group =
-          classStartingData.advancedSkillChoice.options[advancedChoiceIdx];
-        if (group) allSkills.push(...group);
-      }
-
-      manifests.push({
-        source: "class",
-        sourceValue: selectedClassName,
-        statBonuses: classStats as Partial<Record<Characteristic, number>>,
-        skills: allSkills,
-        abilities: classAbilities,
-      });
-    }
-
-    return manifests;
-  };
+  const mapSkillRanks = (
+    characterSkills: Record<string, { rank: number }>,
+    skills: SkillGrant[],
+  ): NonNullable<UnifiedGrantEffects["skillRanks"]> =>
+    skills
+      .map((entry) => {
+        const reference = getSkillReferenceByName(entry.name);
+        if (!reference) return null;
+        const rank = clampSkillRank(reference, entry.rank);
+        const previousRank = characterSkills[reference.key]?.rank ?? 0;
+        if (rank <= previousRank) return null;
+        return { skillKey: reference.key, rank, previousRank };
+      })
+      .filter(
+        (
+          entry,
+        ): entry is { skillKey: string; rank: number; previousRank: number } =>
+          Boolean(entry?.skillKey),
+      );
 
   const handleCreate = () => {
-    const manifests = buildManifests();
     let character = createDefaultCharacter();
     const updatedCharacteristics = { ...character.characteristics };
     for (const characteristic of CHARACTERISTICS) {
@@ -643,17 +563,104 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     };
 
     // Apply all grants
-    const grantSourceIds: Record<string, string> = {
-      race: `race:${selectedRace}`,
-      origin: `origin:${character.originId}`,
-      class: `class:${selectedClass}`,
-    };
-    for (const manifest of manifests) {
-      character = applyGrants(
+    if (raceData) {
+      const effects: UnifiedGrantEffects = {
+        statBonuses: raceData.base.stats as Partial<
+          Record<Characteristic, number>
+        >,
+        skillRanks: mapSkillRanks(character.skills, raceData.base.skills),
+        abilities: (raceAbilityBook?.baseAbilities ?? [])
+          .map((ability) => ability.id)
+          .filter((abilityId): abilityId is string => Boolean(abilityId))
+          .map((abilityId) => ({ abilityId })),
+      };
+      const sourceId = `race:${selectedRace}`;
+      character = applyUnifiedGrantEffectsToCharacter(
         character,
-        manifest,
-        grantSourceIds[manifest.source] ?? manifest.source,
+        effects,
+        sourceId,
       );
+      character = {
+        ...character,
+        grantLedger: applyGrantBundle(character.grantLedger, {
+          sourceId,
+          effects,
+        }),
+      };
+    }
+
+    if (originData && selectedOrigin) {
+      const effects: UnifiedGrantEffects = {
+        statBonuses: originData.stats as Partial<
+          Record<Characteristic, number>
+        >,
+        skillRanks: mapSkillRanks(character.skills, originData.skills),
+        abilities: originAbilities
+          .map((ability) => ability.id)
+          .filter((abilityId): abilityId is string => Boolean(abilityId))
+          .map((abilityId) => ({ abilityId })),
+      };
+      const sourceId = `origin:${character.originId}`;
+      character = applyUnifiedGrantEffectsToCharacter(
+        character,
+        effects,
+        sourceId,
+      );
+      character = {
+        ...character,
+        grantLedger: applyGrantBundle(character.grantLedger, {
+          sourceId,
+          effects,
+        }),
+      };
+    }
+
+    if (classStartingData) {
+      const classStats = { ...classStartingData.stats };
+      if (chosenStat && classStartingData.choiceStats) {
+        classStats[chosenStat] =
+          (classStats[chosenStat] ?? 0) + classStartingData.choiceStats.bonus;
+      }
+
+      const allSkills = [
+        ...classStartingData.basicSkills,
+        ...classStartingData.combatSkills,
+        ...classStartingData.advancedSkills,
+      ];
+      if (classStartingData.advancedSkillChoice) {
+        const group =
+          classStartingData.advancedSkillChoice.options[advancedChoiceIdx];
+        if (group) allSkills.push(...group);
+      }
+
+      const classAbilityIds = classStarterAbilities.alwaysGranted.map(
+        (ability) => ability.id,
+      );
+      if (chosenAbility) {
+        const chosen = classStarterAbilities.choiceGroup.find(
+          (ability) => ability.name === chosenAbility,
+        );
+        if (chosen) classAbilityIds.push(chosen.id);
+      }
+
+      const effects: UnifiedGrantEffects = {
+        statBonuses: classStats as Partial<Record<Characteristic, number>>,
+        skillRanks: mapSkillRanks(character.skills, allSkills),
+        abilities: classAbilityIds.map((abilityId) => ({ abilityId })),
+      };
+      const sourceId = `class:${selectedClass}`;
+      character = applyUnifiedGrantEffectsToCharacter(
+        character,
+        effects,
+        sourceId,
+      );
+      character = {
+        ...character,
+        grantLedger: applyGrantBundle(character.grantLedger, {
+          sourceId,
+          effects,
+        }),
+      };
     }
 
     if (level1PathDecision) {

@@ -22,6 +22,11 @@ export interface UnifiedSkillRankGrant {
   previousRank?: number;
 }
 
+export interface UnifiedSkillRankInput {
+  skillKey: string;
+  rank: number;
+}
+
 export interface UnifiedSkillChanceGrant {
   skillKey: string;
   amount: number;
