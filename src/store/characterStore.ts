@@ -245,6 +245,10 @@ const applyDerivedFields = (character: Character): Character => {
     classId: resolvedClassId,
     classPathId: resolvedPathId,
     pathId: resolvedPathId,
+    characterImageUrl:
+      typeof character.characterImageUrl === "string"
+        ? character.characterImageUrl.trim()
+        : "",
     resources: {
       ...character.resources,
       health: {
@@ -438,6 +442,7 @@ interface CharacterState {
       Pick<
         Character,
         | "name"
+        | "characterImageUrl"
         | "background"
         | "faithOrPatron"
         | "affiliation"

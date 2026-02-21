@@ -7,8 +7,12 @@ import { RACE_NAME } from "@/data/races";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  Avatar,
   Badge,
+  Button,
   Grid,
+  Group,
+  Modal,
   NumberInput,
   Select,
   Stack,
@@ -16,7 +20,9 @@ import {
   TextInput,
   Textarea,
   Tooltip,
+  UnstyledButton,
 } from "@mantine/core";
+import { useState } from "react";
 
 export function InfoTab() {
   const name = useCharacterStore((state) => state.character.name);
@@ -24,6 +30,9 @@ export function InfoTab() {
   const originId = useCharacterStore((state) => state.character.originId);
   const classId = useCharacterStore((state) => state.character.classId);
   const pathId = useCharacterStore((state) => state.character.pathId);
+  const characterImageUrl = useCharacterStore(
+    (state) => state.character.characterImageUrl,
+  );
   const background = useCharacterStore((state) => state.character.background);
   const faithOrPatron = useCharacterStore(
     (state) => state.character.faithOrPatron,
@@ -41,6 +50,9 @@ export function InfoTab() {
   const updatePhysicalAttributes = useCharacterStore(
     (state) => state.updatePhysicalAttributes,
   );
+  const [characterImageModalOpened, setCharacterImageModalOpened] =
+    useState(false);
+  const [characterImageDraft, setCharacterImageDraft] = useState("");
   const race = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? "";
   const origin =
     getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
@@ -59,70 +71,134 @@ export function InfoTab() {
       physicalAttributes.appearance,
   );
   const hasNotes = Boolean(notes);
+  const characterImageInitial = name.trim().charAt(0).toUpperCase() || "?";
+
+  const openCharacterImageModal = () => {
+    setCharacterImageDraft(characterImageUrl);
+    setCharacterImageModalOpened(true);
+  };
+
+  const saveCharacterImageUrl = () => {
+    updateBasicInfo({ characterImageUrl: characterImageDraft.trim() });
+    setCharacterImageModalOpened(false);
+  };
 
   return (
     <Stack gap="lg">
-      <UiTile title="Podstawowe informacje" collapsible={false}>
-        <Stack gap="md">
-          <Grid>
-            <Grid.Col span={6}>
-              <TextInput
-                label="Imię postaci"
-                placeholder="Wprowadź imię postaci"
-                value={name}
-                onChange={(e) =>
-                  updateBasicInfo({ name: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={6} />
-          </Grid>
-
-          <Grid>
-            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <Text size="sm" fw={500} mb={4}>
-                Rasa
-              </Text>
-              <Badge variant="light" size="lg">
-                {race || "—"}
-              </Badge>
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <Text size="sm" fw={500} mb={4}>
-                Pochodzenie
-              </Text>
-              <Badge variant="light" size="lg">
-                {origin || "—"}
-              </Badge>
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <Text size="sm" fw={500} mb={4}>
-                Klasa
-              </Text>
-              <Badge variant="light" size="lg">
-                {characterClass || "—"}
-              </Badge>
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <Text size="sm" fw={500} mb={4}>
-                Ścieżka
-              </Text>
-              <Badge variant="light" size="lg">
-                {path || "—"}
-              </Badge>
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-              <TextInput
-                label="Płeć"
-                placeholder="Płeć postaci"
-                value={physicalAttributes.gender}
-                onChange={(e) =>
-                  updatePhysicalAttributes({ gender: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-          </Grid>
+      <Modal
+        opened={characterImageModalOpened}
+        onClose={() => setCharacterImageModalOpened(false)}
+        title="Obraz postaci"
+        centered
+      >
+        <Stack>
+          <TextInput
+            label="Link do obrazu postaci"
+            placeholder="https://..."
+            value={characterImageDraft}
+            onChange={(e) => setCharacterImageDraft(e.currentTarget.value)}
+          />
+          <Group justify="flex-end">
+            <Button
+              variant="default"
+              onClick={() => setCharacterImageDraft("")}
+            >
+              Wyczyść
+            </Button>
+            <Button onClick={saveCharacterImageUrl}>Zapisz</Button>
+          </Group>
         </Stack>
+      </Modal>
+
+      <UiTile title="Podstawowe informacje" collapsible={false}>
+        <Grid gutter="md" align="flex-start">
+          <Grid.Col span={{ base: 12, sm: 4, md: 3, lg: 2 }}>
+            <UnstyledButton
+              type="button"
+              onClick={openCharacterImageModal}
+              style={{ width: "100%", cursor: "pointer" }}
+            >
+              <Stack align="center" gap="xs">
+                <Avatar
+                  src={characterImageUrl || undefined}
+                  alt={name || "Obraz postaci"}
+                  size={140}
+                  radius="md"
+                  color="gray.6"
+                >
+                  {characterImageInitial}
+                </Avatar>
+                <Text size="xs" c="dimmed" ta="center">
+                  Kliknij, aby ustawić obraz postaci
+                </Text>
+              </Stack>
+            </UnstyledButton>
+          </Grid.Col>
+
+          <Grid.Col span={{ base: 12, sm: 8, md: 9, lg: 10 }}>
+            <Stack gap="md">
+              <Grid>
+                <Grid.Col span={{ base: 12, md: 6 }}>
+                  <TextInput
+                    label="Imię postaci"
+                    placeholder="Wprowadź imię postaci"
+                    value={name}
+                    onChange={(e) =>
+                      updateBasicInfo({ name: e.currentTarget.value })
+                    }
+                  />
+                </Grid.Col>
+              </Grid>
+
+              <Grid>
+                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
+                  <Text size="sm" fw={500} mb={4}>
+                    Rasa
+                  </Text>
+                  <Badge variant="light" size="lg">
+                    {race || "—"}
+                  </Badge>
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
+                  <Text size="sm" fw={500} mb={4}>
+                    Pochodzenie
+                  </Text>
+                  <Badge variant="light" size="lg">
+                    {origin || "—"}
+                  </Badge>
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
+                  <Text size="sm" fw={500} mb={4}>
+                    Klasa
+                  </Text>
+                  <Badge variant="light" size="lg">
+                    {characterClass || "—"}
+                  </Badge>
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
+                  <Text size="sm" fw={500} mb={4}>
+                    Ścieżka
+                  </Text>
+                  <Badge variant="light" size="lg">
+                    {path || "—"}
+                  </Badge>
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
+                  <TextInput
+                    label="Płeć"
+                    placeholder="Płeć postaci"
+                    value={physicalAttributes.gender}
+                    onChange={(e) =>
+                      updatePhysicalAttributes({
+                        gender: e.currentTarget.value,
+                      })
+                    }
+                  />
+                </Grid.Col>
+              </Grid>
+            </Stack>
+          </Grid.Col>
+        </Grid>
       </UiTile>
 
       <ExperiencePanel />

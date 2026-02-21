@@ -59,6 +59,7 @@ export interface Character {
   classId: string;
   classPathId: string;
   pathId: string;
+  characterImageUrl: string;
   background: string;
   faithOrPatron: string;
   affiliation: string;
@@ -163,6 +164,7 @@ export const createDefaultCharacter = (): Character => ({
   classId: "wojownik",
   classPathId: "",
   pathId: "",
+  characterImageUrl: "",
   background: "",
   faithOrPatron: "",
   affiliation: "",
