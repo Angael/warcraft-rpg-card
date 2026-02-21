@@ -62,3 +62,34 @@ export interface UnifiedGrantEffects {
   armorBonus?: number;
   pointsBonuses?: UnifiedPointsBonuses;
 }
+
+export interface UnifiedGrantBundle {
+  sourceId: string;
+  effects: UnifiedGrantEffects;
+}
+
+export type SourceNumericLedger<T extends string> = Partial<
+  Record<T, Record<string, number>>
+>;
+
+export interface AbilityOwnershipLedgerEntry {
+  bought: boolean;
+  grantedBySourceIds: string[];
+}
+
+export interface GrantLedger {
+  statBonuses: SourceNumericLedger<Characteristic>;
+  skillChanceBonusesByKey: Record<string, Record<string, number>>;
+  resourceMaxBonuses: SourceNumericLedger<
+    "health" | "energy" | "stamina" | "preparationPoints" | "destinyPoints"
+  >;
+  armorBonuses: Record<string, number>;
+  pointsBonuses: SourceNumericLedger<
+    "triumfBaseline" | "preparationPoints" | "freeBasicPu"
+  >;
+  abilityOwnershipById: Record<string, AbilityOwnershipLedgerEntry>;
+  abilitySchoolUnlocksBySchool: Partial<Record<AbilitySchoolId, string[]>>;
+  abilitySchoolCircleUnlocksBySchool: Partial<
+    Record<AbilitySchoolId, Record<string, number>>
+  >;
+}

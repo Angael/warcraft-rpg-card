@@ -21,17 +21,17 @@ Use this as the execution checklist during implementation.
   - [x] `ResourceMaxGrant`
   - [x] `ArmorGrant`
   - [x] `AbilityGrant`
-- [ ] Define `UnifiedGrantBundle`.
-- [ ] Define `GrantLedger` types (`OwnedValue`, `AbilityOwnership`, full ledger shape).
+- [x] Define `UnifiedGrantBundle`.
+- [x] Define `GrantLedger` types (`OwnedValue`, `AbilityOwnership`, full ledger shape).
 
 ## Phase 2: Engine
 
-- [ ] Create `src/lib/grants/engine.ts`.
-- [ ] Implement `applyGrantBundle(ledger, bundle)`.
-- [ ] Implement `rollbackSource(ledger, sourceId)`.
-- [ ] Implement `recomputeFromBaseAndLedger(baseCharacter, ledger)`.
-- [ ] Ensure deterministic results independent of apply order.
-- [ ] Add unit tests for engine primitives.
+- [x] Create `src/lib/grants/engine.ts`.
+- [x] Implement `applyGrantBundle(ledger, bundle)`.
+- [x] Implement `rollbackSource(ledger, sourceId)`.
+- [x] Implement `recomputeFromBaseAndLedger(baseCharacter, ledger)`.
+- [x] Ensure deterministic results independent of apply order.
+- [x] Add unit tests for engine primitives.
 
 ## Phase 3: Character Model Changes (Breaking)
 
