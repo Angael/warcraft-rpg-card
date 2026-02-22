@@ -1,65 +1,125 @@
 import { getClassStartingData } from "@/data/starting/classStartingData";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
+import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Group, Text, Tooltip } from "@mantine/core";
-import { memo } from "react";
+import {
+  Badge,
+  Button,
+  Card,
+  Collapse,
+  Group,
+  Paper,
+  Progress,
+  SimpleGrid,
+  Stack,
+  Text,
+  Tooltip,
+} from "@mantine/core";
+import { Sparkles } from "lucide-react";
+import { memo, useMemo, useState } from "react";
 
-type PointBlockProps = {
+type PoolCardProps = {
   label: string;
   tooltip: string;
   total: number;
-  computedSpent: number;
+  spent: number;
+  accent: string;
 };
 
-function PointBlock({ label, tooltip, total, computedSpent }: PointBlockProps) {
-  const computedRemaining = total - computedSpent;
-  const overspent = computedRemaining < 0;
+function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
+  const remaining = total - spent;
+  const usagePercent = total > 0 ? Math.min(100, (spent / total) * 100) : 0;
+  const overspent = remaining < 0;
 
   return (
-    <Group gap="xs" wrap="nowrap">
-      <Tooltip label={tooltip} multiline maw={300} withArrow>
-        <Text
+    <Paper
+      p="md"
+      radius="md"
+      withBorder
+      style={{
+        background:
+          "linear-gradient(130deg, rgba(255,255,255,0.95), rgba(248,250,252,0.95) 45%, rgba(241,245,249,0.85))",
+        borderColor: overspent ? "var(--mantine-color-red-3)" : accent,
+      }}
+    >
+      <Stack gap={8}>
+        <Group justify="space-between" align="center">
+          <Tooltip label={tooltip} multiline maw={420} withArrow>
+            <Text
+              fw={700}
+              size="sm"
+              style={{
+                cursor: "help",
+                letterSpacing: "0.03em",
+                fontFamily: '"Space Grotesk", "Segoe UI", sans-serif',
+              }}
+            >
+              {label}
+            </Text>
+          </Tooltip>
+          <Badge color={overspent ? "red" : "gray"} variant="light" size="sm">
+            wykorzystane
+          </Badge>
+        </Group>
+
+        <Group align="flex-end" gap={12}>
+          <Text
+            size="2rem"
+            fw={800}
+            lh={1}
+            c={overspent ? "red.7" : "dark.8"}
+            style={{
+              fontFamily: '"Space Grotesk", "JetBrains Mono", monospace',
+            }}
+          >
+            {remaining}
+          </Text>
+          <Text size="sm" c="dimmed" pb={5}>
+            pozostało
+          </Text>
+        </Group>
+
+        <Progress
+          value={usagePercent}
           size="sm"
-          fw={600}
-          style={{ cursor: "help", whiteSpace: "nowrap" }}
-        >
-          {label}
-        </Text>
-      </Tooltip>
-      <Text size="xs" c="dimmed">
-        wykorzystane
-      </Text>
-      <Badge
-        size="md"
-        variant={overspent ? "filled" : "light"}
-        color={overspent ? "red" : computedRemaining > 0 ? "green" : "gray"}
-        style={{ fontFamily: "JetBrains Mono, monospace" }}
-      >
-        {computedSpent}
-      </Badge>
-      <Text size="xs" c="dimmed">
-        /
-      </Text>
-      <Badge
-        size="md"
-        variant="light"
-        color={overspent ? "red" : "gray"}
-        style={{ fontFamily: "JetBrains Mono, monospace" }}
-      >
-        {total}
-      </Badge>
-    </Group>
+          radius="xl"
+          color={overspent ? "red" : "blue"}
+        />
+
+        <Group justify="space-between">
+          <Text
+            size="xs"
+            c="dimmed"
+            style={{ fontFamily: '"JetBrains Mono", monospace' }}
+          >
+            użyto: {spent}
+          </Text>
+          <Text
+            size="xs"
+            c="dimmed"
+            style={{ fontFamily: '"JetBrains Mono", monospace' }}
+          >
+            pula: {total}
+          </Text>
+        </Group>
+      </Stack>
+    </Paper>
   );
 }
 
 interface SkillPointsPanelProps {
   show?: "all" | "pu" | "basic";
+  inspectable?: boolean;
+  title?: string;
 }
 
 export const SkillPointsPanel = memo(function SkillPointsPanel({
   show = "all",
+  inspectable = true,
+  title,
 }: SkillPointsPanelProps) {
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const level = useCharacterStore((state) => state.character.experience.level);
   const classId = useCharacterStore((state) => state.character.classId);
   const character = useCharacterStore((state) => state.character);
@@ -77,25 +137,181 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
 
   const showPU = show === "all" || show === "pu";
   const showBasic = show === "all" || show === "basic";
+  const positiveSkillCosts = computedSpending.details.skills.filter(
+    (entry) => entry.paidCost > 0,
+  );
+  const freeSkills = computedSpending.details.skills.filter(
+    (entry) =>
+      entry.rank > 0 && entry.paidCost === 0 && entry.grantedRank >= entry.rank,
+  );
+  const paidAbilities = computedSpending.details.abilities.filter(
+    (entry) => entry.paidCost > 0,
+  );
+  const freeAbilities = computedSpending.details.abilities.filter(
+    (entry) => entry.paidCost === 0 && entry.granted,
+  );
+
+  const basicPoolAllocation = useMemo(() => {
+    let remainingBasic = totalBasicPU;
+    const map: Record<string, { basic: number; general: number }> = {};
+    for (const skill of positiveSkillCosts
+      .filter((entry) => entry.category === "basic")
+      .sort((a, b) => a.skillKey.localeCompare(b.skillKey))) {
+      const fromBasic = Math.min(remainingBasic, skill.paidCost);
+      const fromGeneral = skill.paidCost - fromBasic;
+      map[skill.skillKey] = { basic: fromBasic, general: fromGeneral };
+      remainingBasic -= fromBasic;
+    }
+    return map;
+  }, [positiveSkillCosts, totalBasicPU]);
 
   return (
-    <Group gap="lg" wrap="wrap">
-      {showPU ? (
-        <PointBlock
-          label="PU"
-          tooltip="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
-          total={totalPU}
-          computedSpent={computedSpending.totalSpentPU}
-        />
-      ) : null}
-      {showBasic ? (
-        <PointBlock
-          label="PU Podst."
-          tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe) + bonus klasowy na start"
-          total={totalBasicPU}
-          computedSpent={computedSpending.spentBasicPU}
-        />
-      ) : null}
-    </Group>
+    <Card
+      withBorder
+      radius="lg"
+      p="md"
+      style={{
+        background:
+          "radial-gradient(circle at 6% -12%, rgba(14,165,233,0.08), transparent 45%), linear-gradient(180deg, #ffffff, #f8fafc)",
+      }}
+    >
+      <Stack gap="md">
+        <Group justify="space-between" align="center">
+          <Group gap="xs" align="center">
+            <Sparkles size={16} color="var(--mantine-color-cyan-6)" />
+            <Text
+              fw={800}
+              size="sm"
+              style={{ letterSpacing: "0.05em", textTransform: "uppercase" }}
+            >
+              {title ?? "Rozliczenie punktów"}
+            </Text>
+          </Group>
+          {inspectable ? (
+            <Button
+              variant="light"
+              size="xs"
+              onClick={() => setDetailsOpen((open) => !open)}
+            >
+              {detailsOpen ? "Ukryj szczegóły" : "Pokaż szczegóły"}
+            </Button>
+          ) : null}
+        </Group>
+
+        <SimpleGrid cols={{ base: 1, sm: show === "all" ? 2 : 1 }} spacing="md">
+          {showPU ? (
+            <PoolCard
+              label="PU ogólne"
+              tooltip="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
+              total={totalPU}
+              spent={computedSpending.totalSpentPU}
+              accent="var(--mantine-color-blue-3)"
+            />
+          ) : null}
+          {showBasic ? (
+            <PoolCard
+              label="PU podstawowe"
+              tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe) + bonus klasowy na start"
+              total={totalBasicPU}
+              spent={computedSpending.spentBasicPU}
+              accent="var(--mantine-color-teal-3)"
+            />
+          ) : null}
+        </SimpleGrid>
+
+        {inspectable ? (
+          <Collapse in={detailsOpen}>
+            <Stack gap="sm">
+              <Text fw={700} size="sm">
+                Co zużywa PU
+              </Text>
+
+              {positiveSkillCosts.length === 0 && paidAbilities.length === 0 ? (
+                <Text size="sm" c="dimmed">
+                  Brak wydanych punktów.
+                </Text>
+              ) : null}
+
+              {positiveSkillCosts.map((entry) => {
+                const name =
+                  getSkillReferenceByKey(entry.skillKey)?.name ??
+                  entry.skillKey;
+                const allocation = basicPoolAllocation[entry.skillKey];
+                const poolText =
+                  entry.category === "basic" && allocation
+                    ? `PU Podst.: ${allocation.basic}, PU: ${allocation.general}`
+                    : `PU: ${entry.paidCost}`;
+                return (
+                  <Group
+                    key={`paid-skill-${entry.skillKey}`}
+                    justify="space-between"
+                  >
+                    <Text size="sm">
+                      Umiejętność: {name} ({entry.rank})
+                    </Text>
+                    <Badge variant="light" color="blue">
+                      {poolText}
+                    </Badge>
+                  </Group>
+                );
+              })}
+
+              {paidAbilities.map((entry) => (
+                <Group
+                  key={`paid-ability-${entry.abilityId}`}
+                  justify="space-between"
+                >
+                  <Text size="sm">Zdolność: {entry.name}</Text>
+                  <Badge variant="light" color="indigo">
+                    PU: {entry.paidCost}
+                  </Badge>
+                </Group>
+              ))}
+
+              <Text fw={700} size="sm" mt={8}>
+                Co jest darmowe
+              </Text>
+
+              {freeSkills.length === 0 && freeAbilities.length === 0 ? (
+                <Text size="sm" c="dimmed">
+                  Brak darmowych elementów.
+                </Text>
+              ) : null}
+
+              {freeSkills.map((entry) => {
+                const name =
+                  getSkillReferenceByKey(entry.skillKey)?.name ??
+                  entry.skillKey;
+                return (
+                  <Group
+                    key={`free-skill-${entry.skillKey}`}
+                    justify="space-between"
+                  >
+                    <Text size="sm">
+                      Umiejętność: {name} ({entry.rank})
+                    </Text>
+                    <Badge variant="light" color="teal">
+                      grant
+                    </Badge>
+                  </Group>
+                );
+              })}
+
+              {freeAbilities.map((entry) => (
+                <Group
+                  key={`free-ability-${entry.abilityId}`}
+                  justify="space-between"
+                >
+                  <Text size="sm">Zdolność: {entry.name}</Text>
+                  <Badge variant="light" color="teal">
+                    grant
+                  </Badge>
+                </Group>
+              ))}
+            </Stack>
+          </Collapse>
+        ) : null}
+      </Stack>
+    </Card>
   );
 });

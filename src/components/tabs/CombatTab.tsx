@@ -18,6 +18,7 @@ import {
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { useUiStore } from "@/store/uiStore";
 import {
   ActionIcon,
   Badge,
@@ -109,12 +110,8 @@ export function CombatTab() {
   const [modeCardHovered, setModeCardHovered] = useState(false);
   // Why: mode lives in store so switching tabs doesn't reset the preferred
   // combat/statistics view during the same page session.
-  const fightMode = useCharacterStore(
-    (state) => state.combatViewMode === "fight",
-  );
-  const setCombatViewMode = useCharacterStore(
-    (state) => state.setCombatViewMode,
-  );
+  const fightMode = useUiStore((state) => state.combatViewMode === "fight");
+  const setCombatViewMode = useUiStore((state) => state.setCombatViewMode);
   const combatStats = useCharacterStore((state) => state.character.combatStats);
   const skills = useCharacterStore((state) => state.character.skills);
   const armorPieces = useCharacterStore(
@@ -158,32 +155,40 @@ export function CombatTab() {
     const reference = getSkillReferenceByName(name);
     return reference ? getSkillBonusForRank(reference, rank) : 0;
   };
+  const withEquation = (description: string, equation: string): string =>
+    `${description}\n\nRównanie: ${equation}`;
+  const withSkillEquation = (skillName: string, equation: string): string => {
+    const description =
+      getSkillReferenceByName(skillName)?.description ??
+      "Umiejętność bitewna postaci.";
+    return withEquation(description, equation);
+  };
 
   const rangesRows: ReadOnlyRow[] = [
     {
       label: "Ruch",
       value: character.combatStats.movement,
-      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
+      tooltip: withEquation(GAME_TOOLTIPS.ruchSzarzaBieg, "1 + 1/10 AGY"),
     },
     {
       label: "Szarża",
       value: character.combatStats.charge,
-      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
+      tooltip: withEquation(GAME_TOOLTIPS.ruchSzarzaBieg, "3 + 1/10 AGY"),
     },
     {
       label: "Bieg",
       value: character.combatStats.run,
-      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
+      tooltip: withEquation(GAME_TOOLTIPS.ruchSzarzaBieg, "4 + 1/5 AGY"),
     },
     {
       label: "Strzał",
       value: calculateShotRange(per),
-      tooltip: GAME_TOOLTIPS.zasiegStrzalu,
+      tooltip: withEquation(GAME_TOOLTIPS.zasiegStrzalu, "6 + 1/10 PER"),
     },
     {
       label: "Rzut",
       value: calculateThrowRange(str),
-      tooltip: GAME_TOOLTIPS.zasiegRzutu,
+      tooltip: withEquation(GAME_TOOLTIPS.zasiegRzutu, "5 + 1/20 STR"),
     },
   ];
 
@@ -191,10 +196,12 @@ export function CombatTab() {
     {
       label: "Parada",
       value: calculateSkillChance(ws, true, getBattleSkillBonus("Parada")),
+      tooltip: withSkillEquation("Parada", "3/5 WS + 10 + modyfikator Parady"),
     },
     {
       label: "Unik",
       value: calculateSkillChance(agy, true, getBattleSkillBonus("Unik")),
+      tooltip: withSkillEquation("Unik", "3/5 AGY + 10 + modyfikator Uniku"),
     },
     {
       label: "Koncentracja",
@@ -203,6 +210,10 @@ export function CombatTab() {
         true,
         getBattleSkillBonus("Koncentracja"),
       ),
+      tooltip: withSkillEquation(
+        "Koncentracja",
+        "3/5 SPT + 10 + modyfikator Koncentracji",
+      ),
     },
     {
       label: "Wytrzymałość",
@@ -210,6 +221,10 @@ export function CombatTab() {
         sta,
         true,
         getBattleSkillBonus("Wytrzymałość"),
+      ),
+      tooltip: withSkillEquation(
+        "Wytrzymałość",
+        "3/5 STA + 10 + modyfikator Wytrzymałości",
       ),
     },
   ];
@@ -222,6 +237,10 @@ export function CombatTab() {
         true,
         getBattleSkillBonus("Spostrzegawczość"),
       ),
+      tooltip: withSkillEquation(
+        "Spostrzegawczość",
+        "3/5 PER + 10 + modyfikator Spostrzegawczości",
+      ),
     },
     {
       label: "Wyczucie Aury",
@@ -230,10 +249,18 @@ export function CombatTab() {
         true,
         getBattleSkillBonus("Wyczucie Aury"),
       ),
+      tooltip: withSkillEquation(
+        "Wyczucie Aury",
+        "3/5 SPT + 10 + modyfikator Wyczucia Aury",
+      ),
     },
     {
       label: "Ukrycie",
       value: calculateSkillChance(agy, true, getBattleSkillBonus("Ukrycie")),
+      tooltip: withSkillEquation(
+        "Ukrycie",
+        "3/5 AGY + 10 + modyfikator Ukrycia",
+      ),
     },
     {
       label: "Sztuki Walki",
@@ -242,12 +269,20 @@ export function CombatTab() {
         true,
         getBattleSkillBonus("Sztuki Walki"),
       ),
+      tooltip: withSkillEquation(
+        "Sztuki Walki",
+        "3/5 WS + 10 + modyfikator Sztuk Walki",
+      ),
     },
-    { label: "Trafienie krytyczne", value: calculateCriticalHitChance(per) },
+    {
+      label: "Trafienie krytyczne",
+      value: calculateCriticalHitChance(per),
+      tooltip: "Szansa na trafienie krytyczne.\n\nRównanie: 10 + 1/5 PER",
+    },
     {
       label: "Szybkość",
       value: calculateSpeed(agy),
-      tooltip: GAME_TOOLTIPS.szybkosc,
+      tooltip: withEquation(GAME_TOOLTIPS.szybkosc, "1/5 AGY"),
     },
   ];
 

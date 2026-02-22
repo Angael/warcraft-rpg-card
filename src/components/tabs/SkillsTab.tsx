@@ -1,3 +1,4 @@
+import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { SkillsTable } from "@/components/SkillsTable";
 import { UiTile } from "@/components/UiTile";
 import { getMaxRankForLevel } from "@/lib/skillReferenceData";
@@ -19,6 +20,10 @@ export function SkillsTab() {
 
   return (
     <Stack gap="lg">
+      <UiTile title="Punkty umiejętności" collapsible={false}>
+        <SkillPointsPanel title="Rozliczenie PU w rozwoju umiejętności" />
+      </UiTile>
+
       <UiTile
         title="Umiejętności bitewne"
         titleAddon={

@@ -17,6 +17,7 @@ import {
   getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
+import { setUiSaveStatus } from "@/store/uiStore";
 import type {
   Character,
   Experience,
@@ -466,12 +467,8 @@ const saveToStorage = (character: Character) => {
 let saveTimeout: number | null = null;
 let savedTimeout: number | null = null;
 
-// Will be set by the store after creation
-let setSaveStatus: ((status: "idle" | "saving" | "saved") => void) | null =
-  null;
-
 const debouncedSaveToStorage = (character: Character) => {
-  setSaveStatus?.("saving");
+  setUiSaveStatus("saving");
   if (saveTimeout) {
     clearTimeout(saveTimeout);
   }
@@ -480,19 +477,15 @@ const debouncedSaveToStorage = (character: Character) => {
   }
   saveTimeout = setTimeout(() => {
     saveToStorage(character);
-    setSaveStatus?.("saved");
+    setUiSaveStatus("saved");
     savedTimeout = setTimeout(() => {
-      setSaveStatus?.("idle");
+      setUiSaveStatus("idle");
     }, 1500);
   }, 500);
 };
 
 interface CharacterState {
   character: Character;
-  // Why: UI-only mode state avoids tab-remount reset without polluting
-  // character persistence payload.
-  combatViewMode: "stats" | "fight";
-  saveStatus: "idle" | "saving" | "saved";
   saveVersionStatus: SaveVersionStatus;
 
   // Basic updates
@@ -543,7 +536,6 @@ interface CharacterState {
   removeWeapon: (index: number) => void;
   getTotalArmor: () => number;
   getInitiative: () => number;
-  setCombatViewMode: (mode: "stats" | "fight") => void;
 
   // Skills
   setSkillRank: (key: string, rank: number) => void;
@@ -580,14 +572,10 @@ interface CharacterState {
 }
 
 export const useCharacterStore = create<CharacterState>((set, get) => {
-  // Wire up the save status setter
-  setSaveStatus = (status) => set({ saveStatus: status });
   const loadedState = loadFromStorage();
 
   return {
     character: loadedState.character,
-    combatViewMode: "stats",
-    saveStatus: "idle" as const,
     saveVersionStatus: loadedState.saveVersionStatus,
 
     // Basic info
@@ -844,7 +832,6 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       const agy = getCharacteristicTotal(character.characteristics, "AGY");
       return calculateInitiative(agy, character.combatStats.initiative);
     },
-    setCombatViewMode: (mode) => set({ combatViewMode: mode }),
 
     // Skills
     setSkillRank: (key, rank) =>

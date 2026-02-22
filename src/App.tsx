@@ -10,6 +10,7 @@ import { SkillsTab } from "@/components/tabs/SkillsTab";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { useCharacterStore } from "@/store/characterStore";
+import { useUiStore } from "@/store/uiStore";
 import {
   Button,
   Container,
@@ -52,7 +53,7 @@ const getTabFromPath = (pathname: string): TabKey => {
 };
 
 function App() {
-  const saveStatus = useCharacterStore((state) => state.saveStatus);
+  const saveStatus = useUiStore((state) => state.saveStatus);
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const characterName = useCharacterStore((state) => state.character.name);
   const characterRaceId = useCharacterStore((state) => state.character.raceId);
