@@ -4,8 +4,10 @@ import {
   LegendInputGrid,
 } from "@/components/ui/LegendInputGrid";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
+import { Stack, Text } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 
 const COLUMNS: LegendGridColumn[] = [
@@ -52,6 +54,10 @@ export function CharacteristicsGrid() {
 
   const rows: LegendGridRow[] = CHARACTERISTICS.map((characteristicKey) => {
     const characteristic = characteristics[characteristicKey];
+    const normalizeDevelopment = (value: number): number => {
+      const clamped = Math.max(0, Math.min(20, Math.floor(value)));
+      return Math.round(clamped / 5) * 5;
+    };
 
     return {
       key: characteristicKey,
@@ -81,10 +87,19 @@ export function CharacteristicsGrid() {
         development: {
           value: characteristic.development,
           type: "number",
+          min: 0,
+          max: 20,
+          step: 5,
+          description:
+            "Rozwój Cech działa skokami po 5 i maksymalnie do 20 (4 ulepszenia).",
           ariaLabel: `${characteristicKey} rozwój`,
           onChange: (next) =>
             updateCharacteristic(characteristicKey, {
-              development: Number(next) || 0,
+              development: Math.max(0, Math.floor(Number(next) || 0)),
+            }),
+          onBlur: (next) =>
+            updateCharacteristic(characteristicKey, {
+              development: normalizeDevelopment(Number(next) || 0),
             }),
         },
         equipment: {
@@ -114,13 +129,22 @@ export function CharacteristicsGrid() {
     };
   });
 
+  const characteristicCostCaption = CHARACTERISTIC_UPGRADE_COSTS.map(
+    (cost, index) => `${(index + 1) * 5}: ${cost} PU`,
+  ).join(" • ");
+
   return (
-    <LegendInputGrid
-      columns={COLUMNS}
-      rows={rows}
-      density="responsive"
-      legendColumnWidth="96px"
-      minTableWidth="480px"
-    />
+    <Stack gap={8}>
+      <LegendInputGrid
+        columns={COLUMNS}
+        rows={rows}
+        density="responsive"
+        legendColumnWidth="96px"
+        minTableWidth="480px"
+      />
+      <Text size="xs" c="dimmed">
+        Rozwój cech (progi): {characteristicCostCaption}. Maksymalnie 20.
+      </Text>
+    </Stack>
   );
 }

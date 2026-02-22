@@ -41,6 +41,11 @@ export interface ComputedPUSpending {
     abilities: number;
   };
   details: {
+    characteristics: Array<{
+      characteristicKey: string;
+      development: number;
+      paidCost: number;
+    }>;
     skills: Array<{
       skillKey: string;
       category: "battle" | "basic" | "advanced";
@@ -72,8 +77,20 @@ const getMaxGrantedSkillRank = (
 export const calculateComputedPUSpending = (
   character: Character,
 ): ComputedPUSpending => {
-  const characteristics = Object.values(character.characteristics).reduce(
-    (total, stat) => total + getCharacteristicDevelopmentCost(stat.development),
+  const characteristicDetails: ComputedPUSpending["details"]["characteristics"] =
+    Object.entries(character.characteristics).map(
+      ([characteristicKey, stat]) => {
+        const development = Math.max(0, Math.floor(stat.development));
+        return {
+          characteristicKey,
+          development,
+          paidCost: getCharacteristicDevelopmentCost(development),
+        };
+      },
+    );
+
+  const characteristics = characteristicDetails.reduce(
+    (total, entry) => total + entry.paidCost,
     0,
   );
 
@@ -187,6 +204,11 @@ export const calculateComputedPUSpending = (
       abilities,
     },
     details: {
+      characteristics: characteristicDetails
+        .filter((entry) => entry.development > 0 || entry.paidCost > 0)
+        .sort((a, b) =>
+          a.characteristicKey.localeCompare(b.characteristicKey, "pl-PL"),
+        ),
       skills: skillDetails
         .filter((entry) => entry.rank > 0 || entry.paidCost > 0)
         .sort((a, b) => a.skillKey.localeCompare(b.skillKey)),

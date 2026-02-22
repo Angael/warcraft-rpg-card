@@ -28,7 +28,9 @@ export interface LegendGridCell {
   ariaLabel?: string;
   min?: number;
   max?: number;
+  step?: number;
   onChange?: (value: GridCellValue) => void;
+  onBlur?: (value: GridCellValue) => void;
 }
 
 export interface LegendGridRow {
@@ -64,6 +66,7 @@ function GridInput({
 }) {
   const variant = column.variant ?? "default";
   const onValueChange = cell.onChange;
+  const onValueBlur = cell.onBlur;
   const inputType =
     cell.type ?? (typeof cell.value === "number" ? "number" : "text");
   const isNumber = inputType === "number";
@@ -73,8 +76,17 @@ function GridInput({
       ? ""
       : String(cell.value);
 
+  const selectAll = (target: HTMLInputElement) => {
+    // Why: browser caret/click behavior can override selection on different
+    // mouse phases; run after event processing to keep full-value selection.
+    requestAnimationFrame(() => {
+      target.focus();
+      target.select();
+    });
+  };
+
   if (cell.readOnly || !onValueChange) {
-    return (
+    const content = (
       <div
         className={`legend-grid__readonly${
           cell.multiline ? " legend-grid__readonly--multiline" : ""
@@ -82,6 +94,22 @@ function GridInput({
       >
         {cell.render ?? String(cell.value)}
       </div>
+    );
+
+    if (!cell.description) {
+      return content;
+    }
+
+    return (
+      <Tooltip
+        label={cell.description}
+        multiline
+        maw={380}
+        withArrow
+        events={{ focus: true, hover: true, touch: true }}
+      >
+        {content}
+      </Tooltip>
     );
   }
 
@@ -94,11 +122,19 @@ function GridInput({
       value={displayValue}
       min={isNumber ? cell.min : undefined}
       max={isNumber ? cell.max : undefined}
+      step={isNumber ? cell.step : undefined}
       maxLength={isNumber ? 3 : undefined}
       onMouseDown={(event) => {
-        // Why: mousedown selects before focus/caret placement so edits are
-        // instant in dense number grids.
-        event.currentTarget.select();
+        selectAll(event.currentTarget);
+      }}
+      onMouseUp={(event) => {
+        selectAll(event.currentTarget);
+      }}
+      onClick={(event) => {
+        selectAll(event.currentTarget);
+      }}
+      onFocus={(event) => {
+        selectAll(event.currentTarget);
       }}
       onWheel={(event) => {
         if (!isNumber) return;
@@ -111,12 +147,28 @@ function GridInput({
         if (isNumber) {
           const next = event.currentTarget.value;
           let num = next === "" ? 0 : Number(next);
-          if (cell.min !== undefined) num = Math.max(cell.min, num);
-          if (cell.max !== undefined) num = Math.min(cell.max, num);
+          // Why: do not clamp during typing, otherwise users cannot enter
+          // multi-digit numbers like 10 when the first digit is out of range.
+          if (!Number.isFinite(num)) num = 0;
           onValueChange(num);
           return;
         }
         onValueChange(event.currentTarget.value);
+      }}
+      onBlur={(event) => {
+        if (!onValueBlur) return;
+        if (isNumber) {
+          let num =
+            event.currentTarget.value === ""
+              ? 0
+              : Number(event.currentTarget.value);
+          if (!Number.isFinite(num)) num = 0;
+          if (cell.min !== undefined) num = Math.max(cell.min, num);
+          if (cell.max !== undefined) num = Math.min(cell.max, num);
+          onValueBlur(num);
+          return;
+        }
+        onValueBlur(event.currentTarget.value);
       }}
     />
   );

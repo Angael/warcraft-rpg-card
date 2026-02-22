@@ -3,6 +3,7 @@ import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { CHARACTERISTIC_NAMES } from "@/types/enums";
 import {
   Badge,
   Button,
@@ -140,6 +141,10 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
   const positiveSkillCosts = computedSpending.details.skills.filter(
     (entry) => entry.paidCost > 0,
   );
+  const positiveCharacteristicCosts =
+    computedSpending.details.characteristics.filter(
+      (entry) => entry.paidCost > 0,
+    );
   const freeSkills = computedSpending.details.skills.filter(
     (entry) =>
       entry.rank > 0 && entry.paidCost === 0 && entry.grantedRank >= entry.rank,
@@ -226,11 +231,31 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                 Co zużywa PU
               </Text>
 
-              {positiveSkillCosts.length === 0 && paidAbilities.length === 0 ? (
+              {positiveCharacteristicCosts.length === 0 &&
+              positiveSkillCosts.length === 0 &&
+              paidAbilities.length === 0 ? (
                 <Text size="sm" c="dimmed">
                   Brak wydanych punktów.
                 </Text>
               ) : null}
+
+              {positiveCharacteristicCosts.map((entry) => (
+                <Group
+                  key={`paid-characteristic-${entry.characteristicKey}`}
+                  justify="space-between"
+                >
+                  <Text size="sm">
+                    Cecha:{" "}
+                    {CHARACTERISTIC_NAMES[
+                      entry.characteristicKey as keyof typeof CHARACTERISTIC_NAMES
+                    ] ?? entry.characteristicKey}{" "}
+                    (Rozwój: {entry.development})
+                  </Text>
+                  <Badge variant="light" color="blue">
+                    PU: {entry.paidCost}
+                  </Badge>
+                </Group>
+              ))}
 
               {positiveSkillCosts.map((entry) => {
                 const name =
