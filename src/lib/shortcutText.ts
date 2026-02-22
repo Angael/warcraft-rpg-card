@@ -1,6 +1,6 @@
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 
-export type AdvancedShortcutToken = "MBB" | "MBS" | "SM";
+export type AdvancedShortcutToken = "MBB" | "MBS" | "SM" | "UM";
 export type ShortcutToken = Characteristic | AdvancedShortcutToken;
 
 export type ShortcutSegment =
@@ -24,6 +24,7 @@ const ADVANCED_SHORTCUTS: readonly AdvancedShortcutToken[] = [
   "MBB",
   "MBS",
   "SM",
+  "UM",
 ];
 const ALL_SHORTCUTS = [...CHARACTERISTICS, ...ADVANCED_SHORTCUTS] as const;
 
@@ -93,4 +94,5 @@ export const ADVANCED_SHORTCUT_NAMES: Record<AdvancedShortcutToken, string> = {
   MBB: "Mistrzostwo Broni Białej (MBB)",
   MBS: "Mistrzostwo Broni Strzeleckiej (MBS)",
   SM: "Sztuka Magiczna (SM)",
+  UM: "Umiejętności Magiczne (UM)",
 };

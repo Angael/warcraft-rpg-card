@@ -1,3 +1,5 @@
+import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
+import { APP_VERSION, SAVE_VERSION } from "@/lib/appMetadata";
 import {
   calculateCharge,
   calculateInitiative,
@@ -10,7 +12,10 @@ import {
   calculateTotalArmor,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import { getSkillReferenceByName } from "@/lib/skillReferenceData";
+import {
+  getSkillRankByKey,
+  getSkillReferenceByKey,
+} from "@/lib/skillReferenceData";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import type {
   Character,
@@ -18,8 +23,14 @@ import type {
   PhysicalAttributes,
 } from "@/types/character";
 import { createDefaultCharacter, validateCharacter } from "@/types/character";
+import type { PendingPathDecision } from "@/types/classProgression";
+import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
-import { SIZES, type Size } from "@/types/enums";
+import { SIZES, type Size, isClassId } from "@/types/enums";
+import {
+  type GrantLedger,
+  createEmptyGrantLedger,
+} from "@/types/grants/unified";
 import type {
   Ability,
   ArmorPiece,
@@ -28,14 +39,51 @@ import type {
   Item,
   PermanentBonus,
   Resource,
-  Skill,
-  Talent,
   Weapon,
 } from "@/types/schemas";
+import type { TalentDecisionRecord } from "@/types/talentProgression";
 import { create } from "zustand";
 
 const STORAGE_KEY = "wow-rpg-character";
-const FIXED_ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;
+const IS_DEV_MODE = import.meta.env.DEV;
+
+export interface SaveVersionStatus {
+  appVersion: string;
+  expectedSaveVersion: string;
+  loadedAppVersion: string | null;
+  loadedSaveVersion: string | null;
+  isMismatch: boolean;
+  isCompatibleMajor: boolean;
+}
+
+interface PersistedCharacterEnvelope {
+  meta: {
+    appVersion: string;
+    saveVersion: string;
+    savedAt: string;
+  };
+  character: Record<string, unknown>;
+}
+
+const getMajorVersion = (version: string | null): number | null => {
+  if (!version) return null;
+  const [major] = version.split(".");
+  const parsed = Number(major);
+  return Number.isInteger(parsed) && parsed >= 0 ? parsed : null;
+};
+
+const createVersionStatus = (
+  loadedAppVersion: string | null,
+  loadedSaveVersion: string | null,
+): SaveVersionStatus => ({
+  appVersion: APP_VERSION,
+  expectedSaveVersion: SAVE_VERSION,
+  loadedAppVersion,
+  loadedSaveVersion,
+  isMismatch: loadedSaveVersion !== SAVE_VERSION,
+  isCompatibleMajor:
+    getMajorVersion(loadedSaveVersion) === getMajorVersion(SAVE_VERSION),
+});
 
 const normalizeSize = (size: string): Size => {
   if (SIZES.includes(size as Size)) {
@@ -48,35 +96,124 @@ const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
 };
 
-const normalizeWeaponValue = (weapon: Record<string, unknown>): Weapon => {
-  const round1 = (value: number) => Math.round(value * 10) / 10;
+const normalizePathDecisionRecord = (
+  record: PathDecisionRecord,
+): PathDecisionRecord => ({
+  ...record,
+  pathId: record.pathId ?? "",
+  classId: isClassId(record.classId) ? record.classId : "",
+  selectedOptions: record.selectedOptions.map((option) => ({
+    optionId: option.optionId ?? "",
+    manualOnly: Boolean(option.manualOnly),
+    selectedParameters:
+      option.selectedParameters && typeof option.selectedParameters === "object"
+        ? option.selectedParameters
+        : {},
+  })),
+  notes: record.notes ?? [],
+});
+
+const normalizeTalentDecisionRecord = (
+  record: TalentDecisionRecord,
+): TalentDecisionRecord => ({
+  ...record,
+  classId: isClassId(record.classId) ? record.classId : "",
+  notes: record.notes ?? [],
+});
+
+const normalizeOptionalString = (value: unknown): string | undefined =>
+  typeof value === "string" ? value : undefined;
+
+const normalizeOptionalBoolean = (value: unknown): boolean | undefined =>
+  typeof value === "boolean" ? value : undefined;
+
+const normalizeOptionalNonNegativeNumber = (
+  value: unknown,
+): number | undefined => {
+  if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
+  return Math.max(0, Math.floor(value));
+};
+
+const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
+  if (!ledger || typeof ledger !== "object") return createEmptyGrantLedger();
+  const candidate = ledger as Partial<GrantLedger>;
   return {
-    name: typeof weapon.name === "string" ? weapon.name : "",
-    type:
-      weapon.type === "melee" ||
-      weapon.type === "ranged" ||
-      weapon.type === "thrown" ||
-      weapon.type === "other"
-        ? weapon.type
-        : "melee",
-    damage: typeof weapon.damage === "string" ? weapon.damage : "",
-    hitModifier:
-      typeof weapon.hitModifier === "number" &&
-      Number.isFinite(weapon.hitModifier)
-        ? weapon.hitModifier
-        : typeof weapon.hitBonus === "number" &&
-            Number.isFinite(weapon.hitBonus)
-          ? weapon.hitBonus
-          : 0,
-    count:
-      typeof weapon.count === "number" && Number.isFinite(weapon.count)
-        ? Math.max(0, Math.floor(weapon.count))
-        : 1,
-    weight:
-      typeof weapon.weight === "number" && Number.isFinite(weapon.weight)
-        ? Math.max(0, round1(weapon.weight))
-        : 1,
-    notes: typeof weapon.notes === "string" ? weapon.notes : "",
+    ...createEmptyGrantLedger(),
+    ...candidate,
+    statBonuses:
+      candidate.statBonuses && typeof candidate.statBonuses === "object"
+        ? candidate.statBonuses
+        : {},
+    skillRankGrantsByKey:
+      candidate.skillRankGrantsByKey &&
+      typeof candidate.skillRankGrantsByKey === "object"
+        ? candidate.skillRankGrantsByKey
+        : {},
+    skillPreviousRanksBySource:
+      candidate.skillPreviousRanksBySource &&
+      typeof candidate.skillPreviousRanksBySource === "object"
+        ? candidate.skillPreviousRanksBySource
+        : {},
+    skillChanceBonusesByKey:
+      candidate.skillChanceBonusesByKey &&
+      typeof candidate.skillChanceBonusesByKey === "object"
+        ? candidate.skillChanceBonusesByKey
+        : {},
+    resourceMaxBonuses:
+      candidate.resourceMaxBonuses &&
+      typeof candidate.resourceMaxBonuses === "object"
+        ? candidate.resourceMaxBonuses
+        : {},
+    armorBonuses:
+      candidate.armorBonuses && typeof candidate.armorBonuses === "object"
+        ? candidate.armorBonuses
+        : {},
+    pointsBonuses:
+      candidate.pointsBonuses && typeof candidate.pointsBonuses === "object"
+        ? candidate.pointsBonuses
+        : {},
+    abilityOwnershipById:
+      candidate.abilityOwnershipById &&
+      typeof candidate.abilityOwnershipById === "object"
+        ? candidate.abilityOwnershipById
+        : {},
+    abilitySchoolUnlocksBySchool:
+      candidate.abilitySchoolUnlocksBySchool &&
+      typeof candidate.abilitySchoolUnlocksBySchool === "object"
+        ? candidate.abilitySchoolUnlocksBySchool
+        : {},
+    abilitySchoolCircleUnlocksBySchool:
+      candidate.abilitySchoolCircleUnlocksBySchool &&
+      typeof candidate.abilitySchoolCircleUnlocksBySchool === "object"
+        ? candidate.abilitySchoolCircleUnlocksBySchool
+        : {},
+  };
+};
+
+const normalizeAbilityEntry = (ability: Ability): Ability => {
+  const abilityId =
+    typeof ability.abilityId === "string" && ability.abilityId.trim()
+      ? ability.abilityId
+      : undefined;
+  const catalogEntry = getAbilityCatalogEntryById(abilityId);
+
+  return {
+    abilityId,
+    name: normalizeOptionalString(ability.name),
+    description: normalizeOptionalString(ability.description),
+    isPassive: normalizeOptionalBoolean(ability.isPassive),
+    puCost:
+      normalizeOptionalNonNegativeNumber(ability.puCost) ??
+      (catalogEntry ? undefined : 0),
+    bought: normalizeOptionalBoolean(ability.bought),
+    grantedBySourceIds: Array.isArray(ability.grantedBySourceIds)
+      ? ability.grantedBySourceIds.filter(
+          (sourceId) =>
+            typeof sourceId === "string" && sourceId.trim().length > 0,
+        )
+      : [],
+    hasHelperNote: normalizeOptionalBoolean(ability.hasHelperNote),
+    helperNote: normalizeOptionalString(ability.helperNote),
   };
 };
 
@@ -86,281 +223,240 @@ const applyDerivedFields = (character: Character): Character => {
   const agy = getCharacteristicTotal(character.characteristics, "AGY");
   const level = character.experience.level;
   const size = normalizeSize(character.physicalAttributes.size);
+  const classCreationChoices = character.classCreationChoices ?? {
+    chosenStat: "",
+    chosenAbility: "",
+    advancedSkillPackage: "",
+    freePUBasic: 0,
+  };
+  const pathDecisionHistory = Array.isArray(character.pathDecisionHistory)
+    ? character.pathDecisionHistory.map((record) =>
+        normalizePathDecisionRecord(record as PathDecisionRecord),
+      )
+    : [];
+  const pendingPathDecisions = Array.isArray(character.pendingPathDecisions)
+    ? character.pendingPathDecisions.map((decision) => ({
+        ...decision,
+        pathId: decision.pathId ?? "",
+        classId: isClassId(decision.classId) ? decision.classId : "",
+      }))
+    : [];
+  const talentDecisionHistory = Array.isArray(character.talentDecisionHistory)
+    ? character.talentDecisionHistory.map((record) =>
+        normalizeTalentDecisionRecord(record as TalentDecisionRecord),
+      )
+    : [];
+  const pendingTalentDecisions = Array.isArray(character.pendingTalentDecisions)
+    ? character.pendingTalentDecisions.map((decision) => ({
+        ...decision,
+        classId: isClassId(decision.classId) ? decision.classId : "",
+      }))
+    : [];
+  const normalizedAbilities = {
+    ...character.abilities,
+    abilities: (character.abilities?.abilities ?? []).map(
+      normalizeAbilityEntry,
+    ),
+    unlockedClassAbilitySchools: Array.isArray(
+      character.abilities?.unlockedClassAbilitySchools,
+    )
+      ? character.abilities.unlockedClassAbilitySchools
+      : [],
+    unlockedClassAbilityCircles:
+      character.abilities?.unlockedClassAbilityCircles &&
+      typeof character.abilities.unlockedClassAbilityCircles === "object"
+        ? character.abilities.unlockedClassAbilityCircles
+        : {},
+  };
+  const talentPointBonuses =
+    character.talentPointBonuses &&
+    typeof character.talentPointBonuses === "object"
+      ? {
+          triumfBaseline:
+            typeof character.talentPointBonuses.triumfBaseline === "number"
+              ? character.talentPointBonuses.triumfBaseline
+              : 0,
+          freeBasicPu:
+            typeof character.talentPointBonuses.freeBasicPu === "number"
+              ? character.talentPointBonuses.freeBasicPu
+              : 0,
+        }
+      : { triumfBaseline: 0, freeBasicPu: 0 };
+
+  const resolvedClassId = character.classId?.trim() ?? "";
+  const resolvedRaceId = character.raceId?.trim() ?? "";
+  const resolvedOriginId = character.originId?.trim() ?? "";
+  const resolvedPathId =
+    character.pathId?.trim() || character.classPathId?.trim() || "";
 
   return {
     ...character,
+    raceId: resolvedRaceId,
+    originId: resolvedOriginId,
+    classId: resolvedClassId,
+    classPathId: resolvedPathId,
+    pathId: resolvedPathId,
+    characterImageUrl:
+      typeof character.characterImageUrl === "string"
+        ? character.characterImageUrl.trim()
+        : "",
     resources: {
       ...character.resources,
       health: {
         ...character.resources.health,
         current: normalizeResourceValue(character.resources.health.current),
-        max: normalizeResourceValue(calculateMaxHealth(sta, level, size)),
+        max: normalizeResourceValue(
+          calculateMaxHealth(sta, level, size) +
+            (character.resources.maxHealthBonus ?? 0),
+        ),
       },
       energy: {
         ...character.resources.energy,
         current: normalizeResourceValue(character.resources.energy.current),
-        max: normalizeResourceValue(calculateMaxEnergy(spt, level)),
+        max: normalizeResourceValue(
+          calculateMaxEnergy(spt, level) +
+            (character.resources.maxEnergyBonus ?? 0),
+        ),
       },
       stamina: {
         ...character.resources.stamina,
         current: normalizeResourceValue(character.resources.stamina.current),
-        max: normalizeResourceValue(calculateMaxStamina(sta)),
+        max: normalizeResourceValue(
+          calculateMaxStamina(sta) + (character.resources.maxStaminaBonus ?? 0),
+        ),
       },
       energyName:
         character.resources.energyName?.trim() ||
-        getDefaultEnergyResourceNameForClass(character.class),
+        getDefaultEnergyResourceNameForClass(character.classId),
+      maxHealthBonus: character.resources.maxHealthBonus ?? 0,
+      maxEnergyBonus: character.resources.maxEnergyBonus ?? 0,
+      maxStaminaBonus: character.resources.maxStaminaBonus ?? 0,
       other: character.resources.other ?? { name: "", current: 0, max: 0 },
     },
     combatStats: {
       ...character.combatStats,
+      armorBonusFromTalents: character.combatStats.armorBonusFromTalents ?? 0,
       movement: calculateMovement(agy),
       charge: calculateCharge(agy),
       run: calculateRun(agy),
     },
+    abilities: normalizedAbilities,
+    grantLedger: normalizeGrantLedger(character.grantLedger),
+    skillChanceBonusesByKey:
+      character.skillChanceBonusesByKey &&
+      typeof character.skillChanceBonusesByKey === "object"
+        ? character.skillChanceBonusesByKey
+        : {},
+    classCreationChoices,
+    talentPointBonuses,
+    pathDecisionHistory,
+    pendingPathDecisions,
+    talentDecisionHistory,
+    pendingTalentDecisions,
   };
 };
 
-const toPersistedCharacter = (character: Character) => {
+const toPersistedCharacter = (
+  character: Character,
+): PersistedCharacterEnvelope => {
   const { movement, charge, run, ...combatStats } = character.combatStats;
+  const pathDecisionHistory = character.pathDecisionHistory;
+  const talentDecisionHistory = character.talentDecisionHistory;
 
   return {
-    ...character,
-    resources: {
-      ...character.resources,
-      health: { current: character.resources.health.current },
-      energy: { current: character.resources.energy.current },
-      stamina: { current: character.resources.stamina.current },
+    meta: {
+      appVersion: APP_VERSION,
+      saveVersion: SAVE_VERSION,
+      savedAt: new Date().toISOString(),
     },
-    combatStats,
+    character: {
+      ...character,
+      pathDecisionHistory,
+      talentDecisionHistory,
+      resources: {
+        ...character.resources,
+        health: { current: character.resources.health.current },
+        energy: { current: character.resources.energy.current },
+        stamina: { current: character.resources.stamina.current },
+      },
+      combatStats,
+    },
   };
 };
 
 // Load from localStorage
-const loadFromStorage = (): Character => {
+const loadFromStorage = (): {
+  character: Character;
+  saveVersionStatus: SaveVersionStatus;
+} => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      if (parsed && typeof parsed === "object") {
-        // Migrate: add missing basic info and lore fields
-        if (parsed.path === undefined) {
-          parsed.path = "";
-        }
-        if (parsed.origin === undefined) {
-          parsed.origin = "";
-        }
-        if (parsed.faithOrPatron === undefined) {
-          parsed.faithOrPatron = "";
-        }
-        if (parsed.affiliation === undefined) {
-          parsed.affiliation = "";
-        }
-        if (parsed.profession === undefined) {
-          parsed.profession = "";
-        }
-        if (parsed.madness === undefined) {
-          parsed.madness = "";
-        }
-        if (parsed.phobias === undefined) {
-          parsed.phobias = "";
-        }
-        if (parsed.manias === undefined) {
-          parsed.manias = "";
-        }
-        if (parsed.resources && parsed.resources.other === undefined) {
-          parsed.resources.other = { name: "", current: 0, max: 0 };
-        }
-        if (
-          parsed.resources &&
-          (typeof parsed.resources.preparationPoints !== "number" ||
-            !Number.isFinite(parsed.resources.preparationPoints))
-        ) {
-          parsed.resources.preparationPoints = 1.5;
-        }
-        if (
-          parsed.resources &&
-          (typeof parsed.resources.destinyPoints !== "number" ||
-            !Number.isFinite(parsed.resources.destinyPoints))
-        ) {
-          parsed.resources.destinyPoints = 3;
-        }
-        if (
-          parsed.resources &&
-          (typeof parsed.resources.energyName !== "string" ||
-            parsed.resources.energyName.trim() === "")
-        ) {
-          parsed.resources.energyName = getDefaultEnergyResourceNameForClass(
-            typeof parsed.class === "string" ? parsed.class : "",
-          );
-        }
-        if (parsed.equipment && parsed.equipment.inventoryNotes === undefined) {
-          parsed.equipment.inventoryNotes = "";
-        }
-        if (parsed.equipment && Array.isArray(parsed.equipment.armor)) {
-          const bySlot = new Map<string, Record<string, unknown>>();
-          for (const piece of parsed.equipment.armor as Array<
-            Record<string, unknown>
-          >) {
-            if (
-              piece &&
-              typeof piece.slot === "string" &&
-              !bySlot.has(piece.slot)
-            ) {
-              bySlot.set(piece.slot, piece);
-            }
-          }
-          parsed.equipment.armor = FIXED_ARMOR_SLOTS.map((slot) => {
-            const piece = bySlot.get(slot);
-            return {
-              slot,
-              name: typeof piece?.name === "string" ? piece.name : "",
-              armorValue:
-                typeof piece?.armorValue === "number" &&
-                Number.isFinite(piece.armorValue)
-                  ? Math.max(0, piece.armorValue)
-                  : 0,
-              weight:
-                typeof piece?.weight === "number" &&
-                Number.isFinite(piece.weight)
-                  ? Math.max(0, piece.weight)
-                  : 0,
-              notes: typeof piece?.notes === "string" ? piece.notes : "",
-            };
-          });
-        }
-        if (
-          parsed.abilities &&
-          typeof parsed.abilities === "object" &&
-          Array.isArray(parsed.abilities.abilities)
-        ) {
-          if (
-            typeof parsed.abilities.bumBonusFromEquipment !== "number" ||
-            !Number.isFinite(parsed.abilities.bumBonusFromEquipment)
-          ) {
-            parsed.abilities.bumBonusFromEquipment = 0;
-          }
-          parsed.abilities.abilities = parsed.abilities.abilities.map(
-            (ability: Record<string, unknown>) => ({
-              name: typeof ability.name === "string" ? ability.name : "",
-              description:
-                typeof ability.description === "string"
-                  ? ability.description
-                  : "",
-              isPassive: Boolean(ability.isPassive),
-              puCost:
-                typeof ability.puCost === "number" &&
-                Number.isFinite(ability.puCost)
-                  ? Math.max(0, Math.floor(ability.puCost))
-                  : 0,
-              hasHelperNote: Boolean(ability.hasHelperNote),
-              helperNote:
-                typeof ability.helperNote === "string"
-                  ? ability.helperNote
-                  : "",
-            }),
-          );
-        }
-        if (Array.isArray(parsed.talents)) {
-          parsed.talents = parsed.talents.map(
-            (talent: Record<string, unknown>) => ({
-              ...talent,
-              puCost:
-                typeof talent.puCost === "number" &&
-                Number.isFinite(talent.puCost)
-                  ? Math.max(1, Math.floor(talent.puCost))
-                  : Math.max(
-                      1,
-                      Math.floor(
-                        typeof talent.tier === "number" ? talent.tier / 5 : 1,
-                      ),
-                    ),
-              isFree: Boolean(talent.isFree),
-              isPassive: Boolean(talent.isPassive),
-            }),
-          );
-        }
-        if (Array.isArray(parsed.weapons)) {
-          parsed.weapons = parsed.weapons.map(
-            (weapon: Record<string, unknown>) => normalizeWeaponValue(weapon),
-          );
-        }
-        if (Array.isArray(parsed.skills)) {
-          parsed.skills = parsed.skills.map(
-            (skill: Record<string, unknown>) => {
-              const name = typeof skill.name === "string" ? skill.name : "";
-              const reference = getSkillReferenceByName(name);
-              const category =
-                typeof skill.category === "string" &&
-                (skill.category === "basic" ||
-                  skill.category === "battle" ||
-                  skill.category === "advanced")
-                  ? skill.category
-                  : (reference?.category ?? "basic");
-              return {
-                name,
-                characteristic:
-                  typeof skill.characteristic === "string"
-                    ? skill.characteristic
-                    : (reference?.characteristics.join("/") ?? ""),
-                rank:
-                  typeof skill.rank === "number" && Number.isFinite(skill.rank)
-                    ? Math.max(0, Math.floor(skill.rank))
-                    : 0,
-                bonus:
-                  typeof skill.bonus === "number" &&
-                  Number.isFinite(skill.bonus)
-                    ? skill.bonus
-                    : 0,
-                isAdvanced:
-                  typeof skill.isAdvanced === "boolean"
-                    ? skill.isAdvanced
-                    : category === "battle",
-                effect: typeof skill.effect === "string" ? skill.effect : "",
-                description:
-                  typeof skill.description === "string"
-                    ? skill.description
-                    : (reference?.description ?? ""),
-                category,
-              };
-            },
-          );
-        }
-      }
-      // Check if characteristics have the new keys (migration from old format)
-      if (parsed?.characteristics && !parsed.characteristics.WS) {
-        console.warn("Old characteristic format detected, resetting character");
-        return createDefaultCharacter();
-      }
-      if (validateCharacter(parsed)) {
-        // Migrate: add missing experience fields
-        if (parsed.experience && parsed.experience.sessionRawXP === undefined) {
-          parsed.experience.sessionRawXP = 0;
-        }
-        if (parsed.experience && parsed.experience.spentPU === undefined) {
-          parsed.experience.spentPU = 0;
-        }
-        if (parsed.experience && parsed.experience.spentBasicPU === undefined) {
-          parsed.experience.spentBasicPU = 0;
-        }
-        return applyDerivedFields(parsed as Character);
-      } else {
-        console.warn("Invalid stored character, using default");
-        return createDefaultCharacter();
-      }
+    if (!stored) {
+      return {
+        character: createDefaultCharacter(),
+        saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),
+      };
     }
+
+    const envelope = JSON.parse(stored) as Partial<PersistedCharacterEnvelope>;
+    const loadedAppVersion =
+      typeof envelope?.meta?.appVersion === "string"
+        ? envelope.meta.appVersion
+        : null;
+    const loadedSaveVersion =
+      typeof envelope?.meta?.saveVersion === "string"
+        ? envelope.meta.saveVersion
+        : null;
+    const saveVersionStatus = createVersionStatus(
+      loadedAppVersion,
+      loadedSaveVersion,
+    );
+
+    if (
+      saveVersionStatus.isMismatch ||
+      !envelope ||
+      typeof envelope !== "object" ||
+      !envelope.character ||
+      typeof envelope.character !== "object"
+    ) {
+      return {
+        character: createDefaultCharacter(),
+        saveVersionStatus,
+      };
+    }
+
+    const parsed = envelope.character;
+    if (validateCharacter(parsed)) {
+      return {
+        character: applyDerivedFields(parsed as Character),
+        saveVersionStatus,
+      };
+    }
+    console.warn("Invalid stored character, using default");
+    return {
+      character: createDefaultCharacter(),
+      saveVersionStatus,
+    };
   } catch (error) {
     console.error("Error loading character from storage:", error);
+    return {
+      character: createDefaultCharacter(),
+      saveVersionStatus: createVersionStatus(null, null),
+    };
   }
-  return createDefaultCharacter();
 };
 
 // Save to localStorage (synchronous, for export/reset)
 const saveToStorage = (character: Character) => {
   try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(toPersistedCharacter(character)),
-    );
+    const payload = toPersistedCharacter(character);
+    if (IS_DEV_MODE) {
+      console.log(
+        "[characterStore] Persist payload",
+        structuredClone(payload.character),
+      );
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch (error) {
     console.error("Error saving character to storage:", error);
   }
@@ -393,7 +489,9 @@ const debouncedSaveToStorage = (character: Character) => {
 
 interface CharacterState {
   character: Character;
+  combatViewMode: "stats" | "fight";
   saveStatus: "idle" | "saving" | "saved";
+  saveVersionStatus: SaveVersionStatus;
 
   // Basic updates
   updateBasicInfo: (
@@ -401,10 +499,7 @@ interface CharacterState {
       Pick<
         Character,
         | "name"
-        | "race"
-        | "origin"
-        | "class"
-        | "path"
+        | "characterImageUrl"
         | "background"
         | "faithOrPatron"
         | "affiliation"
@@ -446,17 +541,11 @@ interface CharacterState {
   removeWeapon: (index: number) => void;
   getTotalArmor: () => number;
   getInitiative: () => number;
+  setCombatViewMode: (mode: "stats" | "fight") => void;
 
   // Skills
-  addSkill: (skill: Skill) => void;
-  updateSkill: (index: number, skill: Skill) => void;
-  removeSkill: (index: number) => void;
-  getSkillChance: (index: number) => number;
-
-  // Talents
-  addTalent: (talent: Talent) => void;
-  updateTalent: (index: number, talent: Talent) => void;
-  removeTalent: (index: number) => void;
+  setSkillRank: (key: string, rank: number) => void;
+  getSkillChance: (key: string) => number;
 
   // Equipment
   addArmor: (armor: ArmorPiece) => void;
@@ -480,6 +569,9 @@ interface CharacterState {
   removePermanentBonus: (index: number) => void;
 
   // Data management
+  setCharacterFromCreation: (character: Character) => void;
+  replaceCharacter: (character: Character) => void;
+  setPendingPathDecisions: (pending: PendingPathDecision[]) => void;
   exportJSON: () => string;
   importJSON: (json: string) => { success: boolean; error?: string };
   resetCharacter: () => void;
@@ -488,41 +580,21 @@ interface CharacterState {
 export const useCharacterStore = create<CharacterState>((set, get) => {
   // Wire up the save status setter
   setSaveStatus = (status) => set({ saveStatus: status });
+  const loadedState = loadFromStorage();
 
   return {
-    character: loadFromStorage(),
+    character: loadedState.character,
+    combatViewMode: "stats",
     saveStatus: "idle" as const,
+    saveVersionStatus: loadedState.saveVersionStatus,
 
     // Basic info
     updateBasicInfo: (updates) =>
       set((state) => {
-        const newCharacter = { ...state.character, ...updates };
-
-        if (updates.class !== undefined) {
-          const nextEnergyName = getDefaultEnergyResourceNameForClass(
-            updates.class,
-          );
-          const wasGniew =
-            state.character.resources.energyName.toLocaleLowerCase("pl-PL") ===
-            "gniew";
-          const willBeGniew =
-            nextEnergyName.toLocaleLowerCase("pl-PL") === "gniew";
-
-          newCharacter.resources = {
-            ...newCharacter.resources,
-            energyName: nextEnergyName,
-            energy: {
-              ...newCharacter.resources.energy,
-              current: willBeGniew
-                ? 0
-                : wasGniew
-                  ? newCharacter.resources.energy.max
-                  : newCharacter.resources.energy.current,
-            },
-          };
-        }
-
-        const derivedCharacter = applyDerivedFields(newCharacter);
+        const derivedCharacter = applyDerivedFields({
+          ...state.character,
+          ...updates,
+        });
         debouncedSaveToStorage(derivedCharacter);
         return { character: derivedCharacter };
       }),
@@ -675,15 +747,24 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             ...character.resources,
             health: {
               ...character.resources.health,
-              max: normalizeResourceValue(calculateMaxHealth(sta, level, size)),
+              max: normalizeResourceValue(
+                calculateMaxHealth(sta, level, size) +
+                  (character.resources.maxHealthBonus ?? 0),
+              ),
             },
             energy: {
               ...character.resources.energy,
-              max: normalizeResourceValue(calculateMaxEnergy(spt, level)),
+              max: normalizeResourceValue(
+                calculateMaxEnergy(spt, level) +
+                  (character.resources.maxEnergyBonus ?? 0),
+              ),
             },
             stamina: {
               ...character.resources.stamina,
-              max: normalizeResourceValue(calculateMaxStamina(sta)),
+              max: normalizeResourceValue(
+                calculateMaxStamina(sta) +
+                  (character.resources.maxStaminaBonus ?? 0),
+              ),
             },
           },
         };
@@ -751,6 +832,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       return calculateTotalArmor(
         character.combatStats.baseArmor,
         character.combatStats.armorBonus,
+        character.combatStats.armorBonusFromTalents,
         character.combatStats.shieldBonus,
       );
     },
@@ -760,86 +842,43 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       const agy = getCharacteristicTotal(character.characteristics, "AGY");
       return calculateInitiative(agy, character.combatStats.initiative);
     },
+    setCombatViewMode: (mode) => set({ combatViewMode: mode }),
 
     // Skills
-    addSkill: (skill) =>
+    setSkillRank: (key, rank) =>
       set((state) => {
+        const reference = getSkillReferenceByKey(key);
+        if (!reference) return state;
+        const normalizedRank = Math.max(0, Math.floor(rank));
         const newCharacter = {
           ...state.character,
-          skills: [...state.character.skills, skill],
+          skills: {
+            ...state.character.skills,
+            [key]: { rank: normalizedRank },
+          },
         };
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
 
-    updateSkill: (index, skill) =>
-      set((state) => {
-        const newSkills = [...state.character.skills];
-        newSkills[index] = skill;
-        const newCharacter = { ...state.character, skills: newSkills };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
-
-    removeSkill: (index) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          skills: state.character.skills.filter(
-            (_: Skill, i: number) => i !== index,
-          ),
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
-
-    getSkillChance: (index) => {
+    getSkillChance: (key) => {
       const { character } = get();
-      const skill = character.skills[index];
-      if (!skill) return 0;
+      const reference = getSkillReferenceByKey(key);
+      if (!reference || reference.characteristics.length === 0) return 0;
 
       const charValue = getCharacteristicTotal(
         character.characteristics,
-        skill.characteristic as Characteristic,
+        reference.characteristics[0],
       );
+      const rank = getSkillRankByKey(character.skills, key);
+      const bonus = reference.bonusByRank[rank] ?? 0;
+      const hiddenBonus = character.skillChanceBonusesByKey[key] ?? 0;
       return calculateSkillChance(
         charValue,
-        skill.category === "battle",
-        skill.rank + skill.bonus,
+        reference.category === "battle",
+        bonus + hiddenBonus,
       );
     },
-
-    // Talents
-    addTalent: (talent) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          talents: [...state.character.talents, talent],
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
-
-    updateTalent: (index, talent) =>
-      set((state) => {
-        const newTalents = [...state.character.talents];
-        newTalents[index] = talent;
-        const newCharacter = { ...state.character, talents: newTalents };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
-
-    removeTalent: (index) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          talents: state.character.talents.filter(
-            (_: Talent, i: number) => i !== index,
-          ),
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
 
     // Equipment
     addArmor: (armor) =>
@@ -1046,207 +1085,101 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       }),
 
     // Data management
+    setCharacterFromCreation: (character) => {
+      const derivedCharacter = applyDerivedFields(character);
+      const createdCharacter = {
+        ...derivedCharacter,
+        resources: {
+          ...derivedCharacter.resources,
+          health: {
+            ...derivedCharacter.resources.health,
+            current: derivedCharacter.resources.health.max,
+          },
+          energy: {
+            ...derivedCharacter.resources.energy,
+            current: derivedCharacter.resources.energy.max,
+          },
+          stamina: {
+            ...derivedCharacter.resources.stamina,
+            current: derivedCharacter.resources.stamina.max,
+          },
+          other: {
+            ...derivedCharacter.resources.other,
+            current: derivedCharacter.resources.other.max,
+          },
+        },
+      };
+      set({
+        character: createdCharacter,
+        saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),
+      });
+      saveToStorage(createdCharacter);
+    },
+
+    replaceCharacter: (character) => {
+      const nextCharacter = applyDerivedFields(character);
+      set({ character: nextCharacter });
+      debouncedSaveToStorage(nextCharacter);
+    },
+
+    setPendingPathDecisions: (pending) =>
+      set((state) => {
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          pendingPathDecisions: pending,
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      }),
+
     exportJSON: () => {
       const { character } = get();
-      return JSON.stringify(toPersistedCharacter(character), null, 2);
+      const payload = toPersistedCharacter(character);
+      if (IS_DEV_MODE) {
+        console.debug("[characterStore] Export payload", payload);
+      }
+      return JSON.stringify(payload, null, 2);
     },
 
     importJSON: (json) => {
       try {
-        const parsed = JSON.parse(json);
+        const envelope = JSON.parse(
+          json,
+        ) as Partial<PersistedCharacterEnvelope>;
+        const loadedAppVersion =
+          typeof envelope?.meta?.appVersion === "string"
+            ? envelope.meta.appVersion
+            : null;
+        const loadedSaveVersion =
+          typeof envelope?.meta?.saveVersion === "string"
+            ? envelope.meta.saveVersion
+            : null;
+        const saveVersionStatus = createVersionStatus(
+          loadedAppVersion,
+          loadedSaveVersion,
+        );
         if (
-          parsed &&
-          typeof parsed === "object" &&
-          parsed.origin === undefined
+          saveVersionStatus.isMismatch ||
+          !envelope ||
+          typeof envelope !== "object" ||
+          !envelope.character ||
+          typeof envelope.character !== "object"
         ) {
-          parsed.origin = "";
+          const foundVersion =
+            loadedSaveVersion === null ? "brak" : String(loadedSaveVersion);
+          return {
+            success: false,
+            error: `Niezgodna wersja zapisu (plik: ${foundVersion}, aplikacja: ${SAVE_VERSION}).`,
+          };
         }
-        if (parsed && typeof parsed === "object" && parsed.equipment) {
-          if (
-            typeof parsed.equipment === "object" &&
-            parsed.equipment.inventoryNotes === undefined
-          ) {
-            parsed.equipment.inventoryNotes = "";
-          }
-          if (
-            typeof parsed.equipment === "object" &&
-            Array.isArray(parsed.equipment.armor)
-          ) {
-            const bySlot = new Map<string, Record<string, unknown>>();
-            for (const piece of parsed.equipment.armor as Array<
-              Record<string, unknown>
-            >) {
-              if (
-                piece &&
-                typeof piece.slot === "string" &&
-                !bySlot.has(piece.slot)
-              ) {
-                bySlot.set(piece.slot, piece);
-              }
-            }
-            parsed.equipment.armor = FIXED_ARMOR_SLOTS.map((slot) => {
-              const piece = bySlot.get(slot);
-              return {
-                slot,
-                name: typeof piece?.name === "string" ? piece.name : "",
-                armorValue:
-                  typeof piece?.armorValue === "number" &&
-                  Number.isFinite(piece.armorValue)
-                    ? Math.max(0, piece.armorValue)
-                    : 0,
-                weight:
-                  typeof piece?.weight === "number" &&
-                  Number.isFinite(piece.weight)
-                    ? Math.max(0, piece.weight)
-                    : 0,
-                notes: typeof piece?.notes === "string" ? piece.notes : "",
-              };
-            });
-          }
-        }
-        if (
-          parsed &&
-          typeof parsed === "object" &&
-          parsed.abilities &&
-          typeof parsed.abilities === "object" &&
-          Array.isArray(parsed.abilities.abilities)
-        ) {
-          if (
-            typeof parsed.abilities.bumBonusFromEquipment !== "number" ||
-            !Number.isFinite(parsed.abilities.bumBonusFromEquipment)
-          ) {
-            parsed.abilities.bumBonusFromEquipment = 0;
-          }
-          parsed.abilities.abilities = parsed.abilities.abilities.map(
-            (ability: Record<string, unknown>) => ({
-              name: typeof ability.name === "string" ? ability.name : "",
-              description:
-                typeof ability.description === "string"
-                  ? ability.description
-                  : "",
-              isPassive: Boolean(ability.isPassive),
-              puCost:
-                typeof ability.puCost === "number" &&
-                Number.isFinite(ability.puCost)
-                  ? Math.max(0, Math.floor(ability.puCost))
-                  : 0,
-              hasHelperNote: Boolean(ability.hasHelperNote),
-              helperNote:
-                typeof ability.helperNote === "string"
-                  ? ability.helperNote
-                  : "",
-            }),
-          );
-        }
-        if (
-          parsed &&
-          typeof parsed === "object" &&
-          Array.isArray(parsed.talents)
-        ) {
-          parsed.talents = parsed.talents.map(
-            (talent: Record<string, unknown>) => ({
-              ...talent,
-              puCost:
-                typeof talent.puCost === "number" &&
-                Number.isFinite(talent.puCost)
-                  ? Math.max(1, Math.floor(talent.puCost))
-                  : Math.max(
-                      1,
-                      Math.floor(
-                        typeof talent.tier === "number" ? talent.tier / 5 : 1,
-                      ),
-                    ),
-              isFree: Boolean(talent.isFree),
-              isPassive: Boolean(talent.isPassive),
-            }),
-          );
-        }
-        if (
-          parsed &&
-          typeof parsed === "object" &&
-          Array.isArray(parsed.weapons)
-        ) {
-          parsed.weapons = parsed.weapons.map(
-            (weapon: Record<string, unknown>) => normalizeWeaponValue(weapon),
-          );
-        }
-        if (
-          parsed &&
-          typeof parsed === "object" &&
-          parsed.resources &&
-          typeof parsed.resources === "object"
-        ) {
-          if (
-            parsed.resources.other === undefined ||
-            typeof parsed.resources.other !== "object"
-          ) {
-            parsed.resources.other = { name: "", current: 0, max: 0 };
-          }
-          if (
-            typeof parsed.resources.preparationPoints !== "number" ||
-            !Number.isFinite(parsed.resources.preparationPoints)
-          ) {
-            parsed.resources.preparationPoints = 1.5;
-          }
-          if (
-            typeof parsed.resources.destinyPoints !== "number" ||
-            !Number.isFinite(parsed.resources.destinyPoints)
-          ) {
-            parsed.resources.destinyPoints = 3;
-          }
-        }
-        if (
-          parsed &&
-          typeof parsed === "object" &&
-          Array.isArray(parsed.skills)
-        ) {
-          parsed.skills = parsed.skills.map(
-            (skill: Record<string, unknown>) => {
-              const name = typeof skill.name === "string" ? skill.name : "";
-              const reference = getSkillReferenceByName(name);
-              const category =
-                typeof skill.category === "string" &&
-                (skill.category === "basic" ||
-                  skill.category === "battle" ||
-                  skill.category === "advanced")
-                  ? skill.category
-                  : (reference?.category ?? "basic");
-              return {
-                name,
-                characteristic:
-                  typeof skill.characteristic === "string"
-                    ? skill.characteristic
-                    : (reference?.characteristics.join("/") ?? ""),
-                rank:
-                  typeof skill.rank === "number" && Number.isFinite(skill.rank)
-                    ? Math.max(0, Math.floor(skill.rank))
-                    : 0,
-                bonus:
-                  typeof skill.bonus === "number" &&
-                  Number.isFinite(skill.bonus)
-                    ? skill.bonus
-                    : 0,
-                isAdvanced:
-                  typeof skill.isAdvanced === "boolean"
-                    ? skill.isAdvanced
-                    : category === "battle",
-                effect: typeof skill.effect === "string" ? skill.effect : "",
-                description:
-                  typeof skill.description === "string"
-                    ? skill.description
-                    : (reference?.description ?? ""),
-                category,
-              };
-            },
-          );
-        }
+        const parsed = envelope.character;
 
         if (!validateCharacter(parsed)) {
           return { success: false, error: "Invalid character data" };
         }
 
         const importedCharacter = applyDerivedFields(parsed as Character);
-        set({ character: importedCharacter });
+        set({ character: importedCharacter, saveVersionStatus });
         saveToStorage(importedCharacter);
         return { success: true };
       } catch (error) {
@@ -1256,7 +1189,10 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     resetCharacter: () => {
       const defaultChar = createDefaultCharacter();
-      set({ character: defaultChar });
+      set({
+        character: defaultChar,
+        saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),
+      });
       saveToStorage(defaultChar);
     },
   };

@@ -1,0 +1,661 @@
+import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
+import { resolveAbility } from "@/lib/abilityCatalog";
+import { createDefaultCharacter } from "@/types/character";
+import type { PendingPathDecision } from "@/types/classProgression";
+import { CLASS_PATH_ID } from "@/types/enums";
+import { CLASS_ID } from "@/types/enums";
+import { describe, expect, it } from "vitest";
+import {
+  applyPathDecisionSelection,
+  buildPathDecisionId,
+  getClassPathDefinition,
+  getPathDecisionForLevel,
+  prunePathDecisionsAboveLevel,
+  replacePathDecisionRecord,
+  rollbackPathDecisionRecord,
+} from "./classPathDecisions";
+import { getSkillReferenceByName } from "./skillReferenceData";
+
+const createDecision = (
+  classId: string,
+  pathId: string,
+  level: number,
+): PendingPathDecision => {
+  const pathDefinition = getClassPathDefinition(classId, pathId);
+  const levelDecision = getPathDecisionForLevel(classId, pathId, level);
+  if (!pathDefinition || !levelDecision) {
+    throw new Error(
+      `Missing decision for ${classId}/${pathId} at level ${level}`,
+    );
+  }
+
+  return {
+    decisionId: buildPathDecisionId(pathDefinition.pathId, level),
+    pathId: pathDefinition.pathId,
+    classId: classId as PendingPathDecision["classId"],
+    level,
+    chooseCount: levelDecision.chooseCount,
+    options: levelDecision.options,
+  };
+};
+
+describe("classPathDecisions", () => {
+  it("applies selector-based and direct bonuses for Gladiator level 11", () => {
+    const base = {
+      ...createDefaultCharacter(),
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 11,
+      },
+    };
+
+    const decision = createDecision(
+      CLASS_ID.wojownik,
+      CLASS_PATH_ID.wojownik_gladiator,
+      11,
+    );
+    const updated = applyPathDecisionSelection(
+      base,
+      decision,
+      ["plus2-cecha", "plus4-cha"],
+      {
+        "plus2-cecha": { selectedCharacteristic: "STR" },
+      },
+    );
+
+    expect(updated.characteristics.STR.bonus).toBe(2);
+    expect(updated.characteristics.CHA.bonus).toBe(4);
+    expect(updated.pathDecisionHistory).toHaveLength(1);
+    expect(
+      updated.pathDecisionHistory[0]?.selectedOptions[0]?.selectedParameters,
+    ).toEqual({ selectedCharacteristic: "STR" });
+  });
+
+  it("replaces decision and correctly rolls back previous effects", () => {
+    const base = {
+      ...createDefaultCharacter(),
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 11,
+      },
+    };
+
+    const decision = createDecision(
+      CLASS_ID.wojownik,
+      CLASS_PATH_ID.wojownik_gladiator,
+      11,
+    );
+    const applied = applyPathDecisionSelection(
+      base,
+      decision,
+      ["plus2-cecha", "plus4-cha"],
+      {
+        "plus2-cecha": { selectedCharacteristic: "STR" },
+      },
+    );
+    const firstRecord = applied.pathDecisionHistory[0];
+    if (!firstRecord) {
+      throw new Error("Expected level 11 decision record");
+    }
+
+    const replaced = replacePathDecisionRecord(
+      applied,
+      decision,
+      firstRecord,
+      ["minus1zycia-plus5cecha", "plus4-cha"],
+      {
+        "minus1zycia-plus5cecha": { selectedCharacteristic: "INT" },
+      },
+    );
+
+    expect(replaced.characteristics.STR.bonus).toBe(0);
+    expect(replaced.characteristics.INT.bonus).toBe(5);
+    expect(replaced.characteristics.CHA.bonus).toBe(4);
+    expect(replaced.resources.maxHealthBonus).toBe(-1);
+    expect(replaced.pathDecisionHistory).toHaveLength(1);
+  });
+
+  it("rolls back and prunes decisions above level", () => {
+    const base = {
+      ...createDefaultCharacter(),
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 11,
+      },
+    };
+
+    const level11 = createDecision(
+      CLASS_ID.wojownik,
+      CLASS_PATH_ID.wojownik_gladiator,
+      11,
+    );
+    const applied = applyPathDecisionSelection(
+      base,
+      level11,
+      ["plus2-cecha", "plus4-cha"],
+      {
+        "plus2-cecha": { selectedCharacteristic: "STR" },
+      },
+    );
+    const firstRecord = applied.pathDecisionHistory[0];
+    if (!firstRecord) {
+      throw new Error("Expected level 11 decision record");
+    }
+
+    const rolledBack = rollbackPathDecisionRecord(applied, firstRecord);
+    expect(rolledBack.pathDecisionHistory).toHaveLength(0);
+    expect(rolledBack.characteristics.STR.bonus).toBe(0);
+    expect(rolledBack.characteristics.CHA.bonus).toBe(0);
+
+    const pruned = prunePathDecisionsAboveLevel(applied, 10);
+    expect(pruned.pathDecisionHistory).toHaveLength(0);
+    expect(pruned.characteristics.STR.bonus).toBe(0);
+    expect(pruned.characteristics.CHA.bonus).toBe(0);
+  });
+
+  it("restores previous skill rank when replacing level 1 skill-granting decision", () => {
+    const paradeRef = getSkillReferenceByName("Parada");
+    const martialArtsRef = getSkillReferenceByName("Sztuki Walki");
+    if (!paradeRef || !martialArtsRef) {
+      throw new Error("Expected Parada and Sztuki Walki skill references");
+    }
+
+    const base = {
+      ...createDefaultCharacter(),
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 1,
+      },
+      skills: {
+        ...createDefaultCharacter().skills,
+        [paradeRef.key]: { rank: 1 },
+      },
+    };
+
+    const decision = createDecision(
+      CLASS_ID.wojownik,
+      CLASS_PATH_ID.wojownik_gladiator,
+      1,
+    );
+    const applied = applyPathDecisionSelection(base, decision, ["zawodowiec"]);
+    const appliedRecord = applied.pathDecisionHistory[0];
+    if (!appliedRecord) {
+      throw new Error("Expected level 1 decision record");
+    }
+
+    expect(applied.skills[paradeRef.key]?.rank).toBe(2);
+
+    const replaced = replacePathDecisionRecord(
+      applied,
+      decision,
+      appliedRecord,
+      ["awanturnik"],
+    );
+
+    expect(replaced.skills[paradeRef.key]?.rank).toBe(1);
+    expect(replaced.skills[martialArtsRef.key]?.rank).toBe(2);
+  });
+
+  it("adds and removes specialization abilities when decision changes", () => {
+    const base = {
+      ...createDefaultCharacter(),
+      classId: CLASS_ID.wojownik,
+      pathId: CLASS_PATH_ID.wojownik_gladiator,
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 4,
+      },
+    };
+
+    const decision = createDecision(
+      CLASS_ID.wojownik,
+      CLASS_PATH_ID.wojownik_gladiator,
+      4,
+    );
+    const applied = applyPathDecisionSelection(base, decision, ["spec-topory"]);
+    const appliedRecord = applied.pathDecisionHistory[0];
+    if (!appliedRecord) {
+      throw new Error("Expected level 4 decision record");
+    }
+
+    expect(
+      applied.abilities.abilities.some(
+        (ability) =>
+          resolveAbility(ability).name === "Specjalizacja: Topory" &&
+          (ability.grantedBySourceIds ?? []).length > 0,
+      ),
+    ).toBe(true);
+
+    const replaced = replacePathDecisionRecord(
+      applied,
+      decision,
+      appliedRecord,
+      ["spec-miecze"],
+    );
+
+    expect(
+      replaced.abilities.abilities.some(
+        (ability) => resolveAbility(ability).name === "Specjalizacja: Topory",
+      ),
+    ).toBe(false);
+    expect(
+      replaced.abilities.abilities.some(
+        (ability) => resolveAbility(ability).name === "Specjalizacja: Miecze",
+      ),
+    ).toBe(true);
+  });
+
+  it("resolves class-book abilities for Truciciel level 1 grants", () => {
+    const base = {
+      ...createDefaultCharacter(),
+      classId: CLASS_ID.lotr,
+      pathId: CLASS_PATH_ID.lotr_truciciel,
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 1,
+      },
+    };
+
+    const decision = createDecision(
+      CLASS_ID.lotr,
+      CLASS_PATH_ID.lotr_truciciel,
+      1,
+    );
+    const updated = applyPathDecisionSelection(base, decision, [
+      "truciciel-podstawy",
+    ]);
+
+    const poisonFromPath = updated.abilities.abilities.find(
+      (ability) => ability.abilityId === "school:zabojstwo:trucizny_na_bronie",
+    );
+    const poisonFromBook = getClassAbilityBook("lotr").find(
+      (ability) => ability.name === "Trucizny na Bronie",
+    );
+
+    expect(poisonFromPath).toBeDefined();
+    expect(poisonFromBook).toBeDefined();
+    const resolvedPoisonFromPath = poisonFromPath
+      ? resolveAbility(poisonFromPath)
+      : null;
+    expect(resolvedPoisonFromPath?.description).toBe(
+      poisonFromBook?.description,
+    );
+    expect(
+      updated.abilities.abilities.some(
+        (ability) => ability.abilityId === "school:prawa_mikstur:herbalizm",
+      ),
+    ).toBe(true);
+    expect(
+      updated.abilities.abilities.some(
+        (ability) =>
+          ability.abilityId === "school:prawa_mikstur:specyficzne_wywary",
+      ),
+    ).toBe(true);
+    expect(updated.abilities.unlockedClassAbilitySchools).toContain(
+      "prawa_mikstur",
+    );
+  });
+
+  it("keeps school unlock when another decision still grants the same school", () => {
+    const base = {
+      ...createDefaultCharacter(),
+      classId: CLASS_ID.lotr,
+      pathId: CLASS_PATH_ID.lotr_truciciel,
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 4,
+      },
+    };
+
+    const level1 = createDecision(
+      CLASS_ID.lotr,
+      CLASS_PATH_ID.lotr_truciciel,
+      1,
+    );
+    const afterLevel1 = applyPathDecisionSelection(base, level1, [
+      "truciciel-podstawy",
+    ]);
+
+    const syntheticSchoolDecision: PendingPathDecision = {
+      decisionId: "synthetic-school-unlock",
+      pathId: "synthetic-school-unlock",
+      classId: CLASS_ID.lotr,
+      level: 4,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "unlock-again",
+          title: "unlock-again",
+          grants: { abilitySchoolUnlocks: ["prawa_mikstur"] },
+        },
+      ],
+    };
+
+    const afterLevel4 = applyPathDecisionSelection(
+      afterLevel1,
+      syntheticSchoolDecision,
+      ["unlock-again"],
+    );
+
+    const firstRecord = afterLevel4.pathDecisionHistory.find(
+      (entry) => entry.level === 1,
+    );
+    if (!firstRecord) throw new Error("Expected first decision record");
+
+    const rolledBackFirst = rollbackPathDecisionRecord(
+      afterLevel4,
+      firstRecord,
+    );
+    expect(rolledBackFirst.abilities.unlockedClassAbilitySchools).toContain(
+      "prawa_mikstur",
+    );
+  });
+
+  it("keeps overlapping stat grant after rolling back one source", () => {
+    const base = createDefaultCharacter();
+
+    const firstDecision: PendingPathDecision = {
+      decisionId: "synthetic-stat-1",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 2,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "str-plus-2",
+          title: "str-plus-2",
+          grants: { statBonuses: { STR: 2 } },
+        },
+      ],
+    };
+    const secondDecision: PendingPathDecision = {
+      decisionId: "synthetic-stat-2",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 3,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "str-plus-2",
+          title: "str-plus-2",
+          grants: { statBonuses: { STR: 2 } },
+        },
+      ],
+    };
+
+    const afterFirst = applyPathDecisionSelection(base, firstDecision, [
+      "str-plus-2",
+    ]);
+    const afterSecond = applyPathDecisionSelection(afterFirst, secondDecision, [
+      "str-plus-2",
+    ]);
+
+    expect(afterSecond.characteristics.STR.bonus).toBe(4);
+
+    const firstRecord = afterSecond.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-stat-1",
+    );
+    if (!firstRecord) throw new Error("Expected synthetic-stat-1 record");
+
+    const rolledBack = rollbackPathDecisionRecord(afterSecond, firstRecord);
+    expect(rolledBack.characteristics.STR.bonus).toBe(2);
+  });
+
+  it("keeps overlapping ability grant after rolling back one source", () => {
+    const base = createDefaultCharacter();
+    const abilityId = "school:orez:heroiczny_cios";
+
+    const firstDecision: PendingPathDecision = {
+      decisionId: "synthetic-ability-1",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 2,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "grant-ability",
+          title: "grant-ability",
+          grants: {
+            abilities: [
+              {
+                id: abilityId,
+                name: "Heroiczny Cios",
+                description: "",
+                isPassive: false,
+                puCost: 1,
+                krag: 1,
+              },
+            ],
+          },
+        },
+      ],
+    };
+    const secondDecision: PendingPathDecision = {
+      decisionId: "synthetic-ability-2",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 3,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "grant-ability",
+          title: "grant-ability",
+          grants: {
+            abilities: [
+              {
+                id: abilityId,
+                name: "Heroiczny Cios",
+                description: "",
+                isPassive: false,
+                puCost: 1,
+                krag: 1,
+              },
+            ],
+          },
+        },
+      ],
+    };
+
+    const afterFirst = applyPathDecisionSelection(base, firstDecision, [
+      "grant-ability",
+    ]);
+    const afterSecond = applyPathDecisionSelection(afterFirst, secondDecision, [
+      "grant-ability",
+    ]);
+
+    const abilityAfterBoth = afterSecond.abilities.abilities.find(
+      (entry) => entry.abilityId === abilityId,
+    );
+    expect(abilityAfterBoth).toBeDefined();
+    expect(abilityAfterBoth?.grantedBySourceIds).toHaveLength(2);
+    expect(
+      afterSecond.grantLedger.abilityOwnershipById[abilityId]
+        ?.grantedBySourceIds.length,
+    ).toBe(2);
+
+    const firstRecord = afterSecond.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-ability-1",
+    );
+    if (!firstRecord) throw new Error("Expected synthetic-ability-1 record");
+    const secondRecord = afterSecond.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-ability-2",
+    );
+    if (!secondRecord) throw new Error("Expected synthetic-ability-2 record");
+
+    const rolledBack = rollbackPathDecisionRecord(afterSecond, firstRecord);
+    const abilityAfterRollback = rolledBack.abilities.abilities.find(
+      (entry) => entry.abilityId === abilityId,
+    );
+    expect(abilityAfterRollback).toBeDefined();
+    expect(abilityAfterRollback?.grantedBySourceIds).toEqual([
+      `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
+    ]);
+    expect(
+      rolledBack.grantLedger.abilityOwnershipById[abilityId]
+        ?.grantedBySourceIds,
+    ).toEqual([
+      `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
+    ]);
+  });
+
+  it("replace decision updates only that decision source ownership", () => {
+    const base = createDefaultCharacter();
+    const abilityId = "school:orez:heroiczny_cios";
+
+    const firstDecision: PendingPathDecision = {
+      decisionId: "synthetic-replace-1",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 2,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "grant-ability",
+          title: "grant-ability",
+          grants: {
+            abilities: [
+              {
+                id: abilityId,
+                name: "Heroiczny Cios",
+                description: "",
+                isPassive: false,
+                puCost: 1,
+                krag: 1,
+              },
+            ],
+          },
+        },
+        {
+          optionId: "no-grant",
+          title: "no-grant",
+          grants: {},
+        },
+      ],
+    };
+    const secondDecision: PendingPathDecision = {
+      decisionId: "synthetic-replace-2",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 3,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "grant-ability",
+          title: "grant-ability",
+          grants: {
+            abilities: [
+              {
+                id: abilityId,
+                name: "Heroiczny Cios",
+                description: "",
+                isPassive: false,
+                puCost: 1,
+                krag: 1,
+              },
+            ],
+          },
+        },
+      ],
+    };
+
+    const afterFirst = applyPathDecisionSelection(base, firstDecision, [
+      "grant-ability",
+    ]);
+    const afterSecond = applyPathDecisionSelection(afterFirst, secondDecision, [
+      "grant-ability",
+    ]);
+    const firstRecord = afterSecond.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-replace-1",
+    );
+    if (!firstRecord) throw new Error("Expected synthetic-replace-1 record");
+
+    const replaced = replacePathDecisionRecord(
+      afterSecond,
+      firstDecision,
+      firstRecord,
+      ["no-grant"],
+    );
+    const secondRecord = replaced.pathDecisionHistory.find(
+      (entry) => entry.decisionId === "synthetic-replace-2",
+    );
+    if (!secondRecord) throw new Error("Expected synthetic-replace-2 record");
+
+    const ownedSources =
+      replaced.grantLedger.abilityOwnershipById[abilityId]
+        ?.grantedBySourceIds ?? [];
+    expect(ownedSources).toEqual([
+      `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
+    ]);
+    expect(
+      replaced.abilities.abilities.some(
+        (entry) => entry.abilityId === abilityId,
+      ),
+    ).toBe(true);
+  });
+
+  it("produces same effective result regardless of apply order for independent grants", () => {
+    const base = createDefaultCharacter();
+
+    const statDecision: PendingPathDecision = {
+      decisionId: "synthetic-order-stat",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 2,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "plus-str",
+          title: "plus-str",
+          grants: { statBonuses: { STR: 2 } },
+        },
+      ],
+    };
+
+    const resourceDecision: PendingPathDecision = {
+      decisionId: "synthetic-order-resource",
+      pathId: "synthetic",
+      classId: CLASS_ID.wojownik,
+      level: 3,
+      chooseCount: 1,
+      options: [
+        {
+          optionId: "plus-health",
+          title: "plus-health",
+          grants: { resourceMaxBonuses: { health: 2 } },
+        },
+      ],
+    };
+
+    const statThenResource = applyPathDecisionSelection(
+      applyPathDecisionSelection(base, statDecision, ["plus-str"]),
+      resourceDecision,
+      ["plus-health"],
+    );
+    const resourceThenStat = applyPathDecisionSelection(
+      applyPathDecisionSelection(base, resourceDecision, ["plus-health"]),
+      statDecision,
+      ["plus-str"],
+    );
+
+    expect(statThenResource.characteristics.STR.bonus).toBe(
+      resourceThenStat.characteristics.STR.bonus,
+    );
+    expect(statThenResource.resources.maxHealthBonus).toBe(
+      resourceThenStat.resources.maxHealthBonus,
+    );
+    expect(statThenResource.grantLedger.statBonuses.STR).toEqual(
+      resourceThenStat.grantLedger.statBonuses.STR,
+    );
+    expect(statThenResource.grantLedger.resourceMaxBonuses.health).toEqual(
+      resourceThenStat.grantLedger.resourceMaxBonuses.health,
+    );
+  });
+});

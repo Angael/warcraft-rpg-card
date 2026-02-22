@@ -1,18 +1,12 @@
 import { type } from "arktype";
 
-// Single skill entry
-export const skillSchema = type({
-  name: "string",
-  characteristic: "string", // Which characteristic it's based on (e.g., "SIŁ", "ZRE")
-  rank: "number>=0", // Skill rank/level
-  bonus: "number", // Additional bonuses
-  isAdvanced: "boolean", // Advanced skill or basic
-  effect: "string",
-  description: "string",
-  category: '"basic"|"battle"|"advanced"',
+// Persisted skill entry (metadata comes from skillReferenceData, not save file)
+export const skillProgressSchema = type({
+  rank: "number>=0",
 });
 
-export type Skill = typeof skillSchema.infer;
+export type SkillProgress = typeof skillProgressSchema.infer;
+export type SkillsByKey = Record<string, SkillProgress>;
 
 // Talent entry
 export const talentSchema = type({
@@ -27,15 +21,15 @@ export const talentSchema = type({
 
 export type Talent = typeof talentSchema.infer;
 
-// Arrays
-export type SkillsArray = Skill[];
 export type TalentsArray = Talent[];
 
-// Validators for arrays
-export const validateSkillsArray = (data: unknown): data is SkillsArray => {
-  if (!Array.isArray(data)) return false;
-  return data.every((item) => {
-    const result = skillSchema(item);
+// Validators
+export const validateSkillsByKey = (data: unknown): data is SkillsByKey => {
+  if (typeof data !== "object" || data === null || Array.isArray(data)) {
+    return false;
+  }
+  return Object.values(data).every((item) => {
+    const result = skillProgressSchema(item);
     return !(result instanceof type.errors);
   });
 };

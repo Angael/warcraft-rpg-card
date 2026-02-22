@@ -1,3 +1,13 @@
+import { createDefaultSkillsByKey } from "@/lib/skillReferenceData";
+import type {
+  ClassCreationChoices,
+  PathDecisionRecord,
+  PendingPathDecision,
+} from "@/types/classProgression";
+import {
+  type GrantLedger,
+  createEmptyGrantLedger,
+} from "@/types/grants/unified";
 import {
   characteristicsSchema,
   combatStatsSchema,
@@ -11,18 +21,19 @@ import {
 import type {
   Abilities,
   Equipment,
-  SkillsArray,
-  TalentsArray,
+  SkillsByKey,
   Weapon,
 } from "@/types/schemas";
+import type {
+  PendingTalentDecision,
+  TalentDecisionRecord,
+} from "@/types/talentProgression";
 import { type } from "arktype";
 
 // Experience tracking
 export const experienceSchema = type({
   level: "number>=1",
   currentXP: "number>=0", // XP accumulated toward next level
-  spentPU: "number>=0", // Spent skill points (PU)
-  spentBasicPU: "number>=0", // Spent basic skill points (PU Podstawowe)
   sessionRawXP: "number>=0", // Raw XP from current session (before coefficient)
 });
 
@@ -44,10 +55,12 @@ export type PhysicalAttributes = typeof physicalAttributesSchema.infer;
 export interface Character {
   // Basic info
   name: string;
-  race: string;
-  origin: string;
-  class: string;
-  path: string;
+  raceId: string;
+  originId: string;
+  classId: string;
+  classPathId: string;
+  pathId: string;
+  characterImageUrl: string;
   background: string;
   faithOrPatron: string;
   affiliation: string;
@@ -73,17 +86,41 @@ export interface Character {
   weapons: Weapon[];
 
   // Skills & talents
-  skills: SkillsArray;
-  talents: TalentsArray;
+  skills: SkillsByKey;
+  skillChanceBonusesByKey: Record<string, number>;
+  talentPointBonuses: {
+    triumfBaseline: number;
+    freeBasicPu: number;
+  };
 
   // Equipment
   equipment: Equipment;
 
   // Abilities
   abilities: Abilities;
+  // Why: canonical ownership ledger used for overlap-safe grants/rollback.
+  grantLedger: GrantLedger;
 
   // Notes
   notes: string;
+
+  // Creation state — false until character creation wizard is completed
+  isCreated: boolean;
+
+  // Read-only summary of class picks made during creation
+  classCreationChoices: ClassCreationChoices;
+
+  // Read-only history of resolved class-path decisions
+  pathDecisionHistory: PathDecisionRecord[];
+
+  // Pending unresolved path decisions (used by level-up flow)
+  pendingPathDecisions: PendingPathDecision[];
+
+  // Read-only history of resolved class talent decisions
+  talentDecisionHistory: TalentDecisionRecord[];
+
+  // Pending unresolved talent decisions (tier 5/10/15/20/25)
+  pendingTalentDecisions: PendingTalentDecision[];
 }
 
 // Validation function for character
@@ -94,10 +131,11 @@ export const validateCharacter = (data: unknown): data is Character => {
 
     return (
       typeof char.name === "string" &&
-      typeof char.race === "string" &&
-      typeof char.origin === "string" &&
-      typeof char.class === "string" &&
-      typeof char.path === "string" &&
+      typeof char.raceId === "string" &&
+      typeof char.originId === "string" &&
+      typeof char.classId === "string" &&
+      typeof char.classPathId === "string" &&
+      typeof char.pathId === "string" &&
       typeof char.background === "string" &&
       typeof char.faithOrPatron === "string" &&
       typeof char.affiliation === "string" &&
@@ -123,10 +161,12 @@ export const characterSchema = (data: unknown): Character => {
 // Helper to create a default character
 export const createDefaultCharacter = (): Character => ({
   name: "Nowy Bohater",
-  race: "Ludzie",
-  origin: "",
-  class: "Wojownik",
-  path: "",
+  raceId: "ludzie",
+  originId: "",
+  classId: "wojownik",
+  classPathId: "",
+  pathId: "",
+  characterImageUrl: "",
   background: "",
   faithOrPatron: "",
   affiliation: "",
@@ -147,8 +187,6 @@ export const createDefaultCharacter = (): Character => ({
   experience: {
     level: 1,
     currentXP: 0,
-    spentPU: 0,
-    spentBasicPU: 0,
     sessionRawXP: 0,
   },
 
@@ -174,13 +212,34 @@ export const createDefaultCharacter = (): Character => ({
 
   weapons: [],
 
-  skills: [],
-
-  talents: [],
+  skills: createDefaultSkillsByKey(),
+  skillChanceBonusesByKey: {},
+  talentPointBonuses: {
+    triumfBaseline: 0,
+    freeBasicPu: 0,
+  },
 
   equipment: createDefaultEquipment(),
 
   abilities: createDefaultAbilities(),
+  grantLedger: createEmptyGrantLedger(),
 
   notes: "",
+
+  isCreated: false,
+
+  classCreationChoices: {
+    chosenStat: "",
+    chosenAbility: "",
+    advancedSkillPackage: "",
+    freePUBasic: 0,
+  },
+
+  pathDecisionHistory: [],
+
+  pendingPathDecisions: [],
+
+  talentDecisionHistory: [],
+
+  pendingTalentDecisions: [],
 });

@@ -22,6 +22,9 @@ export const resourcesSchema = type({
   energy: resourceSchema, // Energia (Energy Points)
   energyName: "string", // Energia / Gniew (manual override allowed)
   stamina: resourceSchema, // Kondycja (Stamina Points)
+  maxHealthBonus: "number", // Stały bonus do maksymalnego Życia
+  maxEnergyBonus: "number", // Stały bonus do maksymalnej Energii
+  maxStaminaBonus: "number", // Stały bonus do maksymalnej Kondycji
   preparationPoints: "number>=0", // Punkty Przygotowania
   destinyPoints: "number>=0", // Punkty Przeznaczenia
   other: namedResourceSchema, // Inny zasób użytkownika
@@ -35,6 +38,9 @@ export const createDefaultResources = (): Resources => ({
   energy: { current: 10, max: 10 },
   energyName: "Energia",
   stamina: { current: 10, max: 10 },
+  maxHealthBonus: 0,
+  maxEnergyBonus: 0,
+  maxStaminaBonus: 0,
   preparationPoints: 1.5,
   destinyPoints: 3,
   other: { name: "", current: 0, max: 0 },

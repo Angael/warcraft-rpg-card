@@ -141,10 +141,17 @@ export const calculateSkillChance = (
 export const calculateTotalArmor = (
   baseArmor: number,
   armorBonus: number,
+  armorBonusFromTalents: number,
   shieldBonus: number,
   otherModifiers: number = 0,
 ): number => {
-  return Math.floor(baseArmor + armorBonus + shieldBonus + otherModifiers);
+  return Math.floor(
+    baseArmor +
+      armorBonus +
+      armorBonusFromTalents +
+      shieldBonus +
+      otherModifiers,
+  );
 };
 
 /**
@@ -216,6 +223,20 @@ export const sumInventoryWeightsFromNotes = (notes: string): number => {
     }
   }
   return floor1(total);
+};
+
+/**
+ * Calculate total Umiejętności Magiczne (UM)
+ * Formula: BUM + SM_rank * 10 + equipment_bonus
+ */
+export const calculateUM = (
+  baseBUM: number,
+  smRank: number,
+  bumBonusFromEquipment: number,
+): number => {
+  return floor1(
+    baseBUM + smRank * 10 + Math.max(0, bumBonusFromEquipment || 0),
+  );
 };
 
 /**
@@ -317,9 +338,12 @@ export const calculateTotalPU = (level: number): number => {
  * Calculate total basic PU (PU Podstawowe) earned at a given level
  * Each level gives 1 basic PU usable only on basic skills
  */
-export const calculateTotalBasicPU = (level: number): number => {
-  if (level <= 1) return 0;
-  return level - 1;
+export const calculateTotalBasicPU = (
+  level: number,
+  bonusFromClass: number = 0,
+): number => {
+  const base = level <= 1 ? 0 : level - 1;
+  return base + Math.max(0, Math.floor(bonusFromClass));
 };
 
 /**

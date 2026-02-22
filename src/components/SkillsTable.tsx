@@ -11,13 +11,12 @@ import {
   getMaxRankForLevel,
   getSkillBonusForRank,
   getSkillEffectAtRank,
-  getSkillEffectForRank,
+  getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import type { Skill } from "@/types/schemas";
 import { Stack, Text, Title } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { memo, useEffect } from "react";
+import { memo } from "react";
 
 const SKILL_COLUMNS: LegendGridColumn[] = [
   {
@@ -75,9 +74,6 @@ const BASIC_SKILLS = SKILL_REFERENCES.filter(
 const ADVANCED_SKILLS = SKILL_REFERENCES.filter(
   (skill) => skill.category === "advanced",
 );
-
-const isBattleSkill = (category: SkillCategory): boolean =>
-  category === "battle";
 
 const renderEffectPreview = (
   reference: (typeof SKILL_REFERENCES)[number],
@@ -149,87 +145,14 @@ export const SkillsTable = memo(function SkillsTable({
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
-  const addSkill = useCharacterStore((state) => state.addSkill);
-  const updateSkill = useCharacterStore((state) => state.updateSkill);
-
-  useEffect(() => {
-    for (const reference of SKILL_REFERENCES) {
-      const index = skills.findIndex((skill) => skill.name === reference.name);
-      const characteristic = getCharacteristicLabel(reference);
-
-      if (index === -1) {
-        addSkill({
-          name: reference.name,
-          characteristic,
-          rank: 0,
-          bonus: 0,
-          isAdvanced: isBattleSkill(reference.category),
-          effect: getSkillEffectForRank(reference, 0),
-          description: reference.description,
-          category: reference.category,
-        });
-        continue;
-      }
-
-      const current = skills[index];
-      const normalizedRank = clampSkillRank(reference, current.rank);
-      const normalizedBonus = getSkillBonusForRank(reference, normalizedRank);
-      const normalizedEffect = getSkillEffectForRank(reference, normalizedRank);
-      const shouldUpdate =
-        current.characteristic !== characteristic ||
-        current.rank !== normalizedRank ||
-        current.bonus !== normalizedBonus ||
-        current.effect !== normalizedEffect ||
-        current.isAdvanced !== isBattleSkill(reference.category) ||
-        current.category !== reference.category ||
-        current.description !== reference.description;
-
-      if (shouldUpdate) {
-        updateSkill(index, {
-          ...current,
-          characteristic,
-          rank: normalizedRank,
-          bonus: normalizedBonus,
-          effect: normalizedEffect,
-          isAdvanced: isBattleSkill(reference.category),
-          category: reference.category,
-          description: reference.description,
-        });
-      }
-    }
-  }, [skills, addSkill, updateSkill]);
-
-  const getSkill = (name: string): Skill | undefined =>
-    skills.find((skill) => skill.name === name);
+  const setSkillRank = useCharacterStore((state) => state.setSkillRank);
 
   const updateRank = (
     reference: (typeof SKILL_REFERENCES)[number],
     rank: number,
   ) => {
-    const index = skills.findIndex((skill) => skill.name === reference.name);
     const normalizedRank = clampSkillRank(reference, rank);
-    const normalizedBonus = getSkillBonusForRank(reference, normalizedRank);
-    const normalizedEffect = getSkillEffectForRank(reference, normalizedRank);
-    const normalizedSkill: Skill = {
-      name: reference.name,
-      characteristic: getCharacteristicLabel(reference),
-      rank: normalizedRank,
-      bonus: normalizedBonus,
-      isAdvanced: isBattleSkill(reference.category),
-      effect: normalizedEffect,
-      description: reference.description,
-      category: reference.category,
-    };
-
-    if (index === -1) {
-      addSkill(normalizedSkill);
-      return;
-    }
-
-    updateSkill(index, {
-      ...skills[index],
-      ...normalizedSkill,
-    });
+    setSkillRank(reference.key, normalizedRank);
   };
 
   const formatChance = (
@@ -243,7 +166,7 @@ export const SkillsTable = memo(function SkillsTable({
     const values = reference.characteristics.map((characteristic) =>
       calculateSkillChance(
         getCharacteristicTotal(characteristic),
-        isBattleSkill(reference.category),
+        reference.category === "battle",
         bonus,
       ),
     );
@@ -252,15 +175,17 @@ export const SkillsTable = memo(function SkillsTable({
 
   const toRows = (references: typeof SKILL_REFERENCES): LegendGridRow[] =>
     references.map((reference) => {
-      const skill = getSkill(reference.name);
-      const rank = clampSkillRank(reference, skill?.rank ?? 0);
+      const rank = clampSkillRank(
+        reference,
+        getSkillRankByKey(skills, reference.key),
+      );
       const bonus = getSkillBonusForRank(reference, rank);
       const maxRank = getMaxRankForLevel(reference.category, level);
 
       return {
         key: reference.key,
         legendCode: reference.name,
-        legendTooltip: skill?.description || reference.description,
+        legendTooltip: reference.description,
         cells: {
           characteristic: {
             value: getCharacteristicLabel(reference) || "—",
@@ -301,15 +226,17 @@ export const SkillsTable = memo(function SkillsTable({
     references: typeof SKILL_REFERENCES,
   ): LegendGridRow[] =>
     references.map((reference) => {
-      const skill = getSkill(reference.name);
-      const rank = clampSkillRank(reference, skill?.rank ?? 0);
+      const rank = clampSkillRank(
+        reference,
+        getSkillRankByKey(skills, reference.key),
+      );
       const bonus = getSkillBonusForRank(reference, rank);
       const maxRank = getMaxRankForLevel(reference.category, level);
 
       return {
         key: reference.key,
         legendCode: reference.name,
-        legendTooltip: skill?.description || reference.description,
+        legendTooltip: reference.description,
         cells: {
           rank: {
             value: rank,

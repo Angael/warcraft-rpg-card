@@ -1,0 +1,196 @@
+import { getClassStartingData } from "@/data/starting/classStartingData";
+import { resolveAbility } from "@/lib/abilityCatalog";
+import { calculateTotalBasicPU } from "@/lib/calculations";
+import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
+import type { Character } from "@/types/character";
+
+// Why: keep PU spending derived from canonical character state so refunds from
+// grant ownership changes are automatic and cannot drift from manual input.
+const CHARACTERISTIC_UPGRADE_COSTS = [1, 2, 3, 4] as const;
+const BATTLE_SKILL_RANK_COSTS = [1, 2, 3] as const;
+const BASIC_SKILL_RANK_COSTS = [1, 1, 1, 1, 1] as const;
+const ADVANCED_SKILL_RANK_COSTS = [2, 2, 2] as const;
+
+const sumCostsUpToRank = (
+  rank: number,
+  rankCosts: readonly number[],
+): number => {
+  const normalizedRank = Math.max(0, Math.floor(rank));
+  return rankCosts
+    .slice(0, normalizedRank)
+    .reduce((total, cost) => total + cost, 0);
+};
+
+const getCharacteristicDevelopmentCost = (development: number): number => {
+  const normalizedDevelopment = Math.max(0, Math.floor(development));
+  const upgradeCount = Math.min(4, Math.floor(normalizedDevelopment / 5));
+  return CHARACTERISTIC_UPGRADE_COSTS.slice(0, upgradeCount).reduce(
+    (total, cost) => total + cost,
+    0,
+  );
+};
+
+export interface ComputedPUSpending {
+  totalSpentPU: number;
+  spentBasicPU: number;
+  breakdown: {
+    characteristics: number;
+    battleSkills: number;
+    basicSkills: number;
+    advancedSkills: number;
+    abilities: number;
+  };
+  details: {
+    skills: Array<{
+      skillKey: string;
+      category: "battle" | "basic" | "advanced";
+      rank: number;
+      grantedRank: number;
+      paidCost: number;
+    }>;
+    abilities: Array<{
+      abilityId: string;
+      name: string;
+      paidCost: number;
+      granted: boolean;
+      bought: boolean;
+    }>;
+  };
+}
+
+const getMaxGrantedSkillRank = (
+  character: Character,
+  skillKey: string,
+): number => {
+  const grantsBySource = character.grantLedger.skillRankGrantsByKey[skillKey];
+  return Object.values(grantsBySource ?? {}).reduce(
+    (max, value) => Math.max(max, Math.max(0, Math.floor(value))),
+    0,
+  );
+};
+
+export const calculateComputedPUSpending = (
+  character: Character,
+): ComputedPUSpending => {
+  const characteristics = Object.values(character.characteristics).reduce(
+    (total, stat) => total + getCharacteristicDevelopmentCost(stat.development),
+    0,
+  );
+
+  let battleSkills = 0;
+  let basicSkills = 0;
+  let advancedSkills = 0;
+  const skillDetails: ComputedPUSpending["details"]["skills"] = [];
+
+  for (const [skillKey, progress] of Object.entries(character.skills)) {
+    const reference = getSkillReferenceByKey(skillKey);
+    if (!reference) continue;
+
+    const rank = Math.max(0, Math.floor(progress?.rank ?? 0));
+    const grantedRank = Math.min(
+      rank,
+      getMaxGrantedSkillRank(character, skillKey),
+    );
+    const category = reference.category;
+
+    if (category === "battle") {
+      const paidCost = Math.max(
+        0,
+        sumCostsUpToRank(rank, BATTLE_SKILL_RANK_COSTS) -
+          sumCostsUpToRank(grantedRank, BATTLE_SKILL_RANK_COSTS),
+      );
+      battleSkills += paidCost;
+      skillDetails.push({
+        skillKey,
+        category,
+        rank,
+        grantedRank,
+        paidCost,
+      });
+      continue;
+    }
+
+    if (category === "basic") {
+      const paidCost = Math.max(
+        0,
+        sumCostsUpToRank(rank, BASIC_SKILL_RANK_COSTS) -
+          sumCostsUpToRank(grantedRank, BASIC_SKILL_RANK_COSTS),
+      );
+      basicSkills += paidCost;
+      skillDetails.push({
+        skillKey,
+        category,
+        rank,
+        grantedRank,
+        paidCost,
+      });
+      continue;
+    }
+
+    const paidCost = Math.max(
+      0,
+      sumCostsUpToRank(rank, ADVANCED_SKILL_RANK_COSTS) -
+        sumCostsUpToRank(grantedRank, ADVANCED_SKILL_RANK_COSTS),
+    );
+    advancedSkills += paidCost;
+    skillDetails.push({
+      skillKey,
+      category,
+      rank,
+      grantedRank,
+      paidCost,
+    });
+  }
+
+  const abilityDetails: ComputedPUSpending["details"]["abilities"] = [];
+  const abilities = (character.abilities?.abilities ?? []).reduce(
+    (total, ability) => {
+      const resolved = resolveAbility(ability);
+      const paidCost = resolved.puCost;
+      abilityDetails.push({
+        abilityId: ability.abilityId ?? ability.name ?? "custom",
+        name: resolved.name,
+        paidCost,
+        granted: (ability.grantedBySourceIds ?? []).length > 0,
+        bought: Boolean(ability.bought),
+      });
+      return total + paidCost;
+    },
+    0,
+  );
+
+  const classFreeBasicPU =
+    getClassStartingData(character.classId)?.freePUBasic ?? 0;
+  const totalBasicPU = calculateTotalBasicPU(
+    character.experience.level,
+    classFreeBasicPU + (character.talentPointBonuses.freeBasicPu ?? 0),
+  );
+  const spentBasicPU = Math.min(basicSkills, totalBasicPU);
+  const overflowBasicToPU = Math.max(0, basicSkills - totalBasicPU);
+  const totalSpentPU =
+    characteristics +
+    battleSkills +
+    advancedSkills +
+    abilities +
+    overflowBasicToPU;
+
+  return {
+    totalSpentPU,
+    spentBasicPU,
+    breakdown: {
+      characteristics,
+      battleSkills,
+      basicSkills,
+      advancedSkills,
+      abilities,
+    },
+    details: {
+      skills: skillDetails
+        .filter((entry) => entry.rank > 0 || entry.paidCost > 0)
+        .sort((a, b) => a.skillKey.localeCompare(b.skillKey)),
+      abilities: abilityDetails
+        .filter((entry) => entry.paidCost > 0 || entry.bought || entry.granted)
+        .sort((a, b) => a.name.localeCompare(b.name, "pl-PL")),
+    },
+  };
+};

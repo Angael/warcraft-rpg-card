@@ -1,9 +1,14 @@
 import "@mantine/core/styles.css";
+import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal";
+import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
+import { ClassTab } from "@/components/tabs/ClassTab";
 import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { SkillsTab } from "@/components/tabs/SkillsTab";
+import { CLASS_NAME } from "@/data/classes";
+import { RACE_NAME } from "@/data/races";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Button,
@@ -24,6 +29,7 @@ import { useEffect, useRef, useState } from "react";
 const TAB_TO_PATH = {
   info: "/info",
   combat: "/stats",
+  class: "/class",
   skills: "/skills",
   equipment: "/equipment",
   abilities: "/abilities",
@@ -47,12 +53,22 @@ const getTabFromPath = (pathname: string): TabKey => {
 
 function App() {
   const saveStatus = useCharacterStore((state) => state.saveStatus);
+  const isCreated = useCharacterStore((state) => state.character.isCreated);
   const characterName = useCharacterStore((state) => state.character.name);
-  const characterRace = useCharacterStore((state) => state.character.race);
-  const characterClass = useCharacterStore((state) => state.character.class);
+  const characterRaceId = useCharacterStore((state) => state.character.raceId);
+  const characterClassId = useCharacterStore(
+    (state) => state.character.classId,
+  );
+  const characterRace =
+    RACE_NAME[characterRaceId as keyof typeof RACE_NAME] ?? "";
+  const characterClass =
+    CLASS_NAME[characterClassId as keyof typeof CLASS_NAME] ?? "";
   const exportJSON = useCharacterStore((state) => state.exportJSON);
   const importJSON = useCharacterStore((state) => state.importJSON);
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
+  const saveVersionStatus = useCharacterStore(
+    (state) => state.saveVersionStatus,
+  );
 
   const [activeTab, setActiveTab] = useState<TabKey>(() =>
     getTabFromPath(window.location.pathname),
@@ -171,7 +187,7 @@ function App() {
                 onClick={() => setResetModalOpen(true)}
                 className="w-full sm:w-auto"
               >
-                Resetuj postać
+                Stwórz nową postać
               </Button>
             </Group>
           </Group>
@@ -181,58 +197,78 @@ function App() {
             </Text>
           )}
 
-          <div className="mb-8">
-            <Group justify="space-between" align="flex-end">
-              <div>
-                <Title order={1} className="mb-2">
-                  {headerTitle}
-                </Title>
-                <Text c="dimmed">{headerSubtitle}</Text>
-              </div>
-              <Group gap="xs">
-                {saveStatus === "saving" && (
-                  <Group gap={6}>
-                    <Loader size="xs" />
-                    <Text size="sm" c="dimmed">
-                      Zapisywanie...
-                    </Text>
+          {!isCreated ? (
+            <Stack pt="md">
+              <CharacterCreationWizard
+                onComplete={() => {
+                  setActiveTab("info");
+                }}
+              />
+            </Stack>
+          ) : (
+            <>
+              <div className="mb-8">
+                <Group justify="space-between" align="flex-end">
+                  <div>
+                    <Title order={1} className="mb-2">
+                      {headerTitle}
+                    </Title>
+                    <Text c="dimmed">{headerSubtitle}</Text>
+                  </div>
+                  <Group gap="xs">
+                    {saveStatus === "saving" && (
+                      <Group gap={6}>
+                        <Loader size="xs" />
+                        <Text size="sm" c="dimmed">
+                          Zapisywanie...
+                        </Text>
+                      </Group>
+                    )}
+                    {saveStatus === "saved" && (
+                      <Text size="sm" c="green">
+                        Zapisano
+                      </Text>
+                    )}
                   </Group>
-                )}
-                {saveStatus === "saved" && (
-                  <Text size="sm" c="green">
-                    Zapisano
-                  </Text>
-                )}
-              </Group>
-            </Group>
-          </div>
+                </Group>
+              </div>
 
-          <div className="sticky top-0 z-30 mb-3 rounded-xl border border-gray-200 bg-white/95 px-1 py-1 shadow-sm backdrop-blur">
-            <Tabs variant="pills" value={activeTab} onChange={handleTabChange}>
-              <Tabs.List grow>
-                <Tabs.Tab value="info">Informacje</Tabs.Tab>
-                <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
-                <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
-                <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
-                <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
-              </Tabs.List>
-            </Tabs>
-          </div>
+              <div className="sticky top-0 z-30 mb-3 rounded-xl border border-gray-200 bg-white/95 px-1 py-1 shadow-sm backdrop-blur">
+                <Tabs
+                  variant="pills"
+                  value={activeTab}
+                  onChange={handleTabChange}
+                >
+                  <Tabs.List grow>
+                    <Tabs.Tab value="info">Informacje</Tabs.Tab>
+                    <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
+                    <Tabs.Tab value="class">Klasa</Tabs.Tab>
+                    <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
+                    <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
+                    <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
+                  </Tabs.List>
+                </Tabs>
+              </div>
 
-          <Divider />
+              <Divider />
 
-          <Stack pt="md">
-            {activeTab === "info" && <InfoTab />}
-            {activeTab === "combat" && <CombatTab />}
-            {activeTab === "skills" && <SkillsTab />}
-            {activeTab === "equipment" && <EquipmentTab />}
-            {activeTab === "abilities" && <AbilitiesTab />}
-          </Stack>
+              <Stack pt="md">
+                {activeTab === "info" && <InfoTab />}
+                {activeTab === "combat" && <CombatTab />}
+                {activeTab === "class" && <ClassTab />}
+                {activeTab === "skills" && <SkillsTab />}
+                {activeTab === "equipment" && <EquipmentTab />}
+                {activeTab === "abilities" && <AbilitiesTab />}
+              </Stack>
+            </>
+          )}
+
+          <AppVersionChangelogModal saveVersionStatus={saveVersionStatus} />
 
           <Modal
             opened={resetModalOpen}
             onClose={() => setResetModalOpen(false)}
-            title="Resetuj postać"
+            title="Stwórz nową postać"
             centered
           >
             <Text className="mb-4">

@@ -5,9 +5,18 @@ import {
   calculateLevelUps,
   calculateXPForNextLevel,
 } from "@/lib/calculations";
+import {
+  getMissingPathDecisionsUpToLevel,
+  prunePathDecisionsAboveLevel,
+} from "@/lib/classPathDecisions";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import {
+  getMissingTalentDecisionsUpToLevel,
+  pruneTalentDecisionsAboveLevel,
+} from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  Alert,
   Badge,
   Button,
   Card,
@@ -23,7 +32,8 @@ import { memo, useState } from "react";
 
 export const ExperiencePanel = memo(function ExperiencePanel() {
   const experience = useCharacterStore((state) => state.character.experience);
-  const updateExperience = useCharacterStore((state) => state.updateExperience);
+  const character = useCharacterStore((state) => state.character);
+  const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
   const intTotal = useCharacterStore((state) =>
     state.getCharacteristicTotal("INT"),
   );
@@ -53,9 +63,47 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
       25,
       Math.max(1, Math.floor(setLevelDraft)),
     );
-    updateExperience({
-      level: normalizedLevel,
-      currentXP: Math.max(0, Math.floor(setCurrentXPDraft)),
+    const nextXP = Math.max(0, Math.floor(setCurrentXPDraft));
+
+    if (normalizedLevel < experience.level) {
+      const afterPathPrune = prunePathDecisionsAboveLevel(
+        character,
+        normalizedLevel,
+      );
+      const pruned = pruneTalentDecisionsAboveLevel(
+        afterPathPrune,
+        normalizedLevel,
+      );
+      const updated = {
+        ...pruned,
+        experience: {
+          ...pruned.experience,
+          level: normalizedLevel,
+          currentXP: nextXP,
+        },
+      };
+      replaceCharacter({
+        ...updated,
+        pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
+        pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(updated),
+      });
+      setIsSetModalOpen(false);
+      return;
+    }
+
+    const updated = {
+      ...character,
+      experience: {
+        ...character.experience,
+        level: normalizedLevel,
+        currentXP: nextXP,
+      },
+    };
+
+    replaceCharacter({
+      ...updated,
+      pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
+      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(updated),
     });
     setIsSetModalOpen(false);
   };
@@ -64,15 +112,27 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
     const rawXP = Math.max(0, Math.floor(addRawXPDraft));
     const effectiveXP = applyExperienceCoefficient(rawXP, intTotal);
     if (effectiveXP <= 0) return;
+
     const projected = calculateLevelUps(
       experience.level,
       experience.currentXP,
       effectiveXP,
     );
-    updateExperience({
-      level: projected.newLevel,
-      currentXP: projected.remainingXP,
-      sessionRawXP: 0,
+
+    const updated = {
+      ...character,
+      experience: {
+        ...character.experience,
+        level: projected.newLevel,
+        currentXP: projected.remainingXP,
+        sessionRawXP: 0,
+      },
+    };
+
+    replaceCharacter({
+      ...updated,
+      pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
+      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(updated),
     });
     setIsAddModalOpen(false);
   };
@@ -92,6 +152,58 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
     <>
       <Card withBorder padding="md">
         <Stack gap="sm">
+          {character.pendingPathDecisions.length > 0 ? (
+            <Alert
+              color="yellow"
+              variant="light"
+              title="Bonusy ze ścieżki klasowej"
+            >
+              <Stack gap={6}>
+                <Text size="sm">
+                  Masz {character.pendingPathDecisions.length} bonus(y) ze
+                  ścieżki klasowej do wyboru. Decyzje podejmiesz w zakładce
+                  Klasa.
+                </Text>
+                <Group>
+                  <Button
+                    size="compact-sm"
+                    variant="light"
+                    onClick={() => {
+                      window.history.pushState(null, "", "/class");
+                      window.dispatchEvent(new PopStateEvent("popstate"));
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    Otwórz zakładkę Klasa
+                  </Button>
+                </Group>
+              </Stack>
+            </Alert>
+          ) : null}
+          {character.pendingTalentDecisions.length > 0 ? (
+            <Alert color="yellow" variant="light" title="Talenty do wyboru">
+              <Stack gap={6}>
+                <Text size="sm">
+                  Masz {character.pendingTalentDecisions.length} talent(y) do
+                  wyboru. Decyzje podejmiesz w zakładce Klasa.
+                </Text>
+                <Group>
+                  <Button
+                    size="compact-sm"
+                    variant="light"
+                    onClick={() => {
+                      window.history.pushState(null, "", "/class");
+                      window.dispatchEvent(new PopStateEvent("popstate"));
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    Otwórz zakładkę Klasa
+                  </Button>
+                </Group>
+              </Stack>
+            </Alert>
+          ) : null}
+
           <Group justify="space-between" align="center">
             <Group gap="xs">
               <Text fw={700}>Poziom {experience.level}</Text>
@@ -110,14 +222,10 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
               </Text>
             </Group>
             <Group gap="xs">
-              <Button
-                size="compact-xs"
-                variant="default"
-                onClick={openSetModal}
-              >
+              <Button size="xs" variant="default" onClick={openSetModal}>
                 Ustaw
               </Button>
-              <Button size="compact-xs" onClick={openAddModal}>
+              <Button size="xs" onClick={openAddModal}>
                 Dodaj PD
               </Button>
             </Group>

@@ -1,5 +1,6 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
+import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
 import {
@@ -32,13 +33,11 @@ export const WeaponsTable = memo(function WeaponsTable() {
   const updateWeapon = useCharacterStore((state) => state.updateWeapon);
   const removeWeapon = useCharacterStore((state) => state.removeWeapon);
 
-  const mbbRank =
-    skills.find((skill) => skill.name === "Mistrzostwo Broni Białej (MBB)")
-      ?.rank ?? 0;
-  const mbsRank =
-    skills.find(
-      (skill) => skill.name === "Mistrzostwo Broni Strzeleckiej (MBS)",
-    )?.rank ?? 0;
+  const mbbRank = getSkillRankByName(skills, "Mistrzostwo Broni Białej (MBB)");
+  const mbsRank = getSkillRankByName(
+    skills,
+    "Mistrzostwo Broni Strzeleckiej (MBS)",
+  );
   const ws = getCharacteristicTotal("WS");
   const bs = getCharacteristicTotal("BS");
   const str = getCharacteristicTotal("STR");

@@ -1,33 +1,77 @@
+import { CLASS_NAME } from "@/data/classes";
+import {
+  CLASS_BUM_FORMULA_BY_CLASS,
+  calculateClassBUM,
+  calculateUM,
+} from "@/lib/calculations";
 import {
   ADVANCED_SHORTCUT_NAMES,
   type ShortcutToken,
   isAdvancedShortcutToken,
   splitShortcutText,
 } from "@/lib/shortcutText";
+import {
+  getSkillBonusForRank,
+  getSkillRankByName,
+  getSkillReferenceByName,
+} from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
 import { Text, Tooltip } from "@mantine/core";
+import { memo } from "react";
 
 interface ShortcutAwareTextProps {
   text: string;
 }
 
-export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
+export const ShortcutAwareText = memo(function ShortcutAwareText({
+  text,
+}: ShortcutAwareTextProps) {
   const tooltipEvents = { hover: true, focus: true, touch: true } as const;
   const skills = useCharacterStore((state) => state.character.skills);
+  const classId = useCharacterStore((state) => state.character.classId);
+  const bumBonusFromEquipment = useCharacterStore(
+    (state) => state.character.abilities.bumBonusFromEquipment,
+  );
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
 
+  const getUMValue = (): number => {
+    const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
+    const knownClassName = (
+      Object.keys(CLASS_BUM_FORMULA_BY_CLASS) as Array<
+        keyof typeof CLASS_BUM_FORMULA_BY_CLASS
+      >
+    ).find((cn) => cn === characterClass);
+    if (!knownClassName) return 0;
+    const spt = getCharacteristicTotal("SPT");
+    const cha = getCharacteristicTotal("CHA");
+    const sta = getCharacteristicTotal("STA");
+    const intValue = getCharacteristicTotal("INT");
+    const baseBUM = calculateClassBUM(knownClassName, spt, cha, sta, intValue);
+    const smRank = getSkillRankByName(skills, "Sztuka Magiczna (SM)");
+    return calculateUM(baseBUM, smRank, bumBonusFromEquipment || 0);
+  };
+
   const getTokenDetails = (
     token: ShortcutToken,
   ): { label: string; value: number; color: string } => {
+    if (token === "UM") {
+      return {
+        label: ADVANCED_SHORTCUT_NAMES.UM,
+        value: getUMValue(),
+        color: "blue.7",
+      };
+    }
+
     if (isAdvancedShortcutToken(token)) {
       const skillName = ADVANCED_SHORTCUT_NAMES[token];
-      const skill = skills.find((entry) => entry.name === skillName);
+      const rank = getSkillRankByName(skills, skillName);
+      const reference = getSkillReferenceByName(skillName);
       return {
         label: skillName,
-        value: skill?.bonus ?? 0,
+        value: reference ? getSkillBonusForRank(reference, rank) : 0,
         color: "grape.7",
       };
     }
@@ -78,15 +122,34 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
 
     const token = segment.value;
     const details = getTokenDetails(token);
-    if (isAdvancedShortcutToken(token)) {
-      const skillName = ADVANCED_SHORTCUT_NAMES[token];
-      const skill = skills.find((entry) => entry.name === skillName);
-      const rank = skill?.rank ?? 0;
-      const bonus = skill?.bonus ?? 0;
+    if (token === "UM") {
       return (
         <Tooltip
           key={`${token}-${index}`}
-          label={`${skillName}: ranga ${rank}, bonus ${bonus}`}
+          label={`${details.label}: ${details.value.toFixed(1)}%`}
+          withArrow
+          events={tooltipEvents}
+        >
+          <Text
+            span
+            fw={700}
+            c={details.color}
+            style={{ textDecoration: "underline", cursor: "help" }}
+          >
+            {token}
+          </Text>
+        </Tooltip>
+      );
+    }
+    if (isAdvancedShortcutToken(token)) {
+      const skillName = ADVANCED_SHORTCUT_NAMES[token];
+      const reference = getSkillReferenceByName(skillName);
+      const rank = getSkillRankByName(skills, skillName);
+      const bonus = reference ? getSkillBonusForRank(reference, rank) : 0;
+      return (
+        <Tooltip
+          key={`${token}-${index}`}
+          label={`${skillName}: ${bonus}`}
           withArrow
           events={tooltipEvents}
         >
@@ -121,4 +184,4 @@ export function ShortcutAwareText({ text }: ShortcutAwareTextProps) {
       </Tooltip>
     );
   });
-}
+});

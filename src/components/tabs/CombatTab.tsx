@@ -12,6 +12,11 @@ import {
   calculateThrowRange,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import {
+  getSkillBonusForRank,
+  getSkillRankByName,
+  getSkillReferenceByName,
+} from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,
@@ -101,8 +106,13 @@ function StatTable({ title, rows }: StatTableProps) {
 }
 
 export function CombatTab() {
-  const [fightMode, setFightMode] = useState(false);
   const [modeCardHovered, setModeCardHovered] = useState(false);
+  const fightMode = useCharacterStore(
+    (state) => state.combatViewMode === "fight",
+  );
+  const setCombatViewMode = useCharacterStore(
+    (state) => state.setCombatViewMode,
+  );
   const combatStats = useCharacterStore((state) => state.character.combatStats);
   const skills = useCharacterStore((state) => state.character.skills);
   const armorPieces = useCharacterStore(
@@ -141,8 +151,11 @@ export function CombatTab() {
     armorPieces.reduce((sum, piece) => sum + (piece.armorValue || 0), 0),
   );
 
-  const getBattleSkillBonus = (name: string): number =>
-    skills.find((skill) => skill.name === name)?.bonus ?? 0;
+  const getBattleSkillBonus = (name: string): number => {
+    const rank = getSkillRankByName(skills, name);
+    const reference = getSkillReferenceByName(name);
+    return reference ? getSkillBonusForRank(reference, rank) : 0;
+  };
 
   const rangesRows: ReadOnlyRow[] = [
     {
@@ -251,7 +264,7 @@ export function CombatTab() {
         type="button"
         withBorder
         padding="md"
-        onClick={() => setFightMode((current) => !current)}
+        onClick={() => setCombatViewMode(fightMode ? "stats" : "fight")}
         onMouseEnter={() => setModeCardHovered(true)}
         onMouseLeave={() => setModeCardHovered(false)}
         style={{
@@ -318,7 +331,11 @@ export function CombatTab() {
             <Switch
               size="md"
               checked={fightMode}
-              onChange={(event) => setFightMode(event.currentTarget.checked)}
+              onChange={(event) =>
+                setCombatViewMode(
+                  event.currentTarget.checked ? "fight" : "stats",
+                )
+              }
               aria-label="Przełącz tryb walki"
             />
           </div>
@@ -423,7 +440,7 @@ export function CombatTab() {
                   baseArmor: Math.max(0, Math.floor(Number(value) || 0)),
                 })
               }
-              description={`Sugerowane z ekwipunku: ${suggestedArmor}`}
+              description={`Sugerowane z ekwipunku: ${suggestedArmor} | Bonus z talentów: ${combatStats.armorBonusFromTalents}`}
               rightSection={
                 <Tooltip label="Ustaw wartość sugerowaną" withArrow>
                   <ActionIcon

@@ -17,6 +17,7 @@ export type Weapon = typeof weaponSchema.infer;
 export const combatStatsSchema = type({
   baseArmor: "number>=0", // Base armor class
   armorBonus: "number", // Armor bonus from equipment
+  armorBonusFromTalents: "number", // Additional armor bonus from talent decisions
   shieldBonus: "number", // Shield bonus
   resistance: "number", // Magic resistance
   reactions: "number", // Number of reactions per round
@@ -33,6 +34,7 @@ export type CombatStats = typeof combatStatsSchema.infer;
 export const createDefaultCombatStats = (): CombatStats => ({
   baseArmor: 10,
   armorBonus: 0,
+  armorBonusFromTalents: 0,
   shieldBonus: 0,
   resistance: 0,
   reactions: 1,

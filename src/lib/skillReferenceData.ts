@@ -1,4 +1,5 @@
 import type { Characteristic } from "@/types/enums";
+import type { SkillsByKey } from "@/types/schemas/skills";
 
 export type SkillCategory = "battle" | "basic" | "advanced";
 
@@ -429,9 +430,29 @@ export const SKILL_REFERENCES: SkillReference[] = [
 export const SKILL_REFERENCE_BY_NAME = new Map(
   SKILL_REFERENCES.map((skill) => [skill.name, skill]),
 );
+export const SKILL_REFERENCE_BY_KEY = new Map(
+  SKILL_REFERENCES.map((skill) => [skill.key, skill]),
+);
 
 export const getSkillReferenceByName = (name: string): SkillReference | null =>
   SKILL_REFERENCE_BY_NAME.get(name) ?? null;
+export const getSkillReferenceByKey = (key: string): SkillReference | null =>
+  SKILL_REFERENCE_BY_KEY.get(key) ?? null;
+
+export const createDefaultSkillsByKey = (): SkillsByKey =>
+  Object.fromEntries(SKILL_REFERENCES.map((skill) => [skill.key, { rank: 0 }]));
+
+export const getSkillRankByKey = (skills: SkillsByKey, key: string): number =>
+  Math.max(0, Math.floor(skills[key]?.rank ?? 0));
+
+export const getSkillRankByName = (
+  skills: SkillsByKey,
+  name: string,
+): number => {
+  const reference = getSkillReferenceByName(name);
+  if (!reference) return 0;
+  return getSkillRankByKey(skills, reference.key);
+};
 
 export const clampSkillRank = (
   reference: SkillReference,

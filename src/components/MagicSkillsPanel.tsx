@@ -1,13 +1,17 @@
+import { CLASS_NAME } from "@/data/classes";
 import {
   CLASS_BUM_FORMULA_BY_CLASS,
   calculateClassBUM,
+  calculateUM,
 } from "@/lib/calculations";
+import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, NumberInput, Stack, Text, Tooltip } from "@mantine/core";
 import { memo } from "react";
 
 export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
-  const characterClass = useCharacterStore((state) => state.character.class);
+  const classId = useCharacterStore((state) => state.character.classId);
+  const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
   const skills = useCharacterStore((state) => state.character.skills);
   const bumBonusFromEquipment = useCharacterStore(
     (state) => state.character.abilities.bumBonusFromEquipment,
@@ -23,11 +27,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const cha = getCharacteristicTotal("CHA");
   const sta = getCharacteristicTotal("STA");
   const intValue = getCharacteristicTotal("INT");
-  const smRank =
-    skills.find(
-      (skill) =>
-        skill.name.trim().toLocaleLowerCase("pl-PL") === "sztuka magiczna (sm)",
-    )?.rank ?? 0;
+  const smRank = getSkillRankByName(skills, "Sztuka Magiczna (SM)");
   const smFromRank = smRank * 10;
 
   const knownClassName = (
@@ -38,8 +38,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const baseBUM = knownClassName
     ? calculateClassBUM(knownClassName, spt, cha, sta, intValue)
     : 0;
-  const umValue =
-    baseBUM + smFromRank + Math.max(0, bumBonusFromEquipment || 0);
+  const umValue = calculateUM(baseBUM, smRank, bumBonusFromEquipment || 0);
   const bumFormula = knownClassName
     ? CLASS_BUM_FORMULA_BY_CLASS[knownClassName]
     : "Brak wzoru dla tej klasy";
