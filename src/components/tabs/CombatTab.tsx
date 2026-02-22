@@ -1,5 +1,6 @@
 import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
 import { ResourcesPanel } from "@/components/ResourcesPanel";
+import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { UiTile } from "@/components/UiTile";
 
 import { WeaponsTable } from "@/components/WeaponsTable";
@@ -397,7 +398,13 @@ export function CombatTab() {
         <Grid>
           <Grid.Col span={{ base: 12, md: 8 }}>
             <UiTile title="Cechy" collapsible={false}>
-              <CharacteristicsGrid />
+              <Stack gap="md">
+                <CharacteristicsGrid />
+                <SkillPointsPanel
+                  title="PU i PU Podst. pod rozwój cech"
+                  inspectable={false}
+                />
+              </Stack>
             </UiTile>
           </Grid.Col>
           <Grid.Col span={{ base: 12, md: 4 }}>

@@ -141,11 +141,22 @@ export const SkillsTable = memo(function SkillsTable({
 }: SkillsTableProps) {
   const isMobile = useMediaQuery("(max-width: 48em)");
   const skills = useCharacterStore((state) => state.character.skills);
+  const skillRankGrantsByKey = useCharacterStore(
+    (state) => state.character.grantLedger.skillRankGrantsByKey,
+  );
   const level = useCharacterStore((state) => state.character.experience.level);
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
   const setSkillRank = useCharacterStore((state) => state.setSkillRank);
+
+  const getGrantedRank = (skillKey: string): number => {
+    const grantsBySource = skillRankGrantsByKey[skillKey] ?? {};
+    return Object.values(grantsBySource).reduce(
+      (max, value) => Math.max(max, Math.max(0, Math.floor(value))),
+      0,
+    );
+  };
 
   const updateRank = (
     reference: (typeof SKILL_REFERENCES)[number],
@@ -179,9 +190,10 @@ export const SkillsTable = memo(function SkillsTable({
         reference,
         getSkillRankByKey(skills, reference.key),
       );
-      const bonus = getSkillBonusForRank(reference, rank);
+      const grantedRank = getGrantedRank(reference.key);
+      const effectiveRank = Math.max(rank, grantedRank);
+      const bonus = getSkillBonusForRank(reference, effectiveRank);
       const maxRank = getMaxRankForLevel(reference.category, level);
-
       return {
         key: reference.key,
         legendCode: reference.name,
@@ -193,12 +205,18 @@ export const SkillsTable = memo(function SkillsTable({
             readOnly: true,
           },
           rank: {
-            value: rank,
+            value: effectiveRank,
             type: "number",
-            min: 0,
+            min: grantedRank,
             max: maxRank,
             ariaLabel: `${reference.name} ranga`,
-            onChange: (value) => updateRank(reference, Number(value) || 0),
+            description:
+              grantedRank > 0
+                ? `Ta umiejętność ma grant do rangi ${grantedRank}.`
+                : undefined,
+            state: grantedRank > 0 ? "granted" : undefined,
+            onChange: (value) =>
+              updateRank(reference, Math.max(grantedRank, Number(value) || 0)),
           },
           bonus: {
             value: bonus > 0 ? String(bonus) : "",
@@ -216,7 +234,11 @@ export const SkillsTable = memo(function SkillsTable({
             ariaLabel: `${reference.name} efekt`,
             readOnly: true,
             multiline: true,
-            render: renderEffectPreview(reference, rank, showUnlearnedEffects),
+            render: renderEffectPreview(
+              reference,
+              effectiveRank,
+              showUnlearnedEffects,
+            ),
           },
         },
       };
@@ -230,7 +252,9 @@ export const SkillsTable = memo(function SkillsTable({
         reference,
         getSkillRankByKey(skills, reference.key),
       );
-      const bonus = getSkillBonusForRank(reference, rank);
+      const grantedRank = getGrantedRank(reference.key);
+      const effectiveRank = Math.max(rank, grantedRank);
+      const bonus = getSkillBonusForRank(reference, effectiveRank);
       const maxRank = getMaxRankForLevel(reference.category, level);
 
       return {
@@ -239,12 +263,18 @@ export const SkillsTable = memo(function SkillsTable({
         legendTooltip: reference.description,
         cells: {
           rank: {
-            value: rank,
+            value: effectiveRank,
             type: "number",
-            min: 0,
+            min: grantedRank,
             max: maxRank,
             ariaLabel: `${reference.name} ranga`,
-            onChange: (value) => updateRank(reference, Number(value) || 0),
+            description:
+              grantedRank > 0
+                ? `Ta umiejętność ma grant do rangi ${grantedRank}.`
+                : undefined,
+            state: grantedRank > 0 ? "granted" : undefined,
+            onChange: (value) =>
+              updateRank(reference, Math.max(grantedRank, Number(value) || 0)),
           },
           bonus: {
             value: String(bonus),

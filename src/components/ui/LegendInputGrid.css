@@ -116,6 +116,24 @@
   background: var(--legend-color-cell-editable-hover);
 }
 
+.legend-grid__cell--granted {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--mantine-color-teal-0) 78%, white),
+    color-mix(in srgb, var(--mantine-color-cyan-0) 65%, white)
+  );
+  box-shadow: inset 3px 0 0
+    color-mix(in srgb, var(--mantine-color-teal-6) 58%, transparent);
+}
+
+.legend-grid__cell--granted.legend-grid__cell--editable:hover {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--mantine-color-teal-1) 70%, white),
+    color-mix(in srgb, var(--mantine-color-cyan-1) 60%, white)
+  );
+}
+
 .legend-grid__cell[data-variant="numeric"] {
   width: 72px;
 }

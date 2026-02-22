@@ -22,6 +22,8 @@ export interface LegendGridCell {
   type?: "number" | "text";
   readOnly?: boolean;
   multiline?: boolean;
+  description?: string;
+  state?: "granted";
   render?: ReactNode;
   ariaLabel?: string;
   min?: number;
@@ -89,10 +91,23 @@ function GridInput({
       type={isNumber ? "number" : "text"}
       inputMode={isNumber ? "numeric" : "text"}
       aria-label={cell.ariaLabel}
+      title={cell.description}
       value={displayValue}
       min={isNumber ? cell.min : undefined}
       max={isNumber ? cell.max : undefined}
       maxLength={isNumber ? 3 : undefined}
+      onClick={(event) => {
+        // Why: numeric cells are edited very frequently; click-to-select-all
+        // avoids repetitive manual clearing in dense character tables.
+        event.currentTarget.select();
+      }}
+      onWheel={(event) => {
+        if (!isNumber) return;
+        // Why: prevent accidental value changes when the pointer scrolls over
+        // focused number cells while navigating the page.
+        event.preventDefault();
+        event.currentTarget.blur();
+      }}
       onChange={(event) => {
         if (isNumber) {
           const next = event.currentTarget.value;
@@ -181,7 +196,11 @@ export function LegendInputGrid({
                       isReadOnly
                         ? " legend-grid__cell--readonly"
                         : " legend-grid__cell--editable"
-                    }${cell?.multiline ? " legend-grid__cell--multiline" : ""}`}
+                    }${cell?.multiline ? " legend-grid__cell--multiline" : ""}${
+                      cell?.state === "granted"
+                        ? " legend-grid__cell--granted"
+                        : ""
+                    }`}
                     data-variant={variant}
                     style={getColumnStyleVars(column)}
                   >

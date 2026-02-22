@@ -191,6 +191,17 @@ const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
   };
 };
 
+const getMinGrantedSkillRank = (
+  ledger: GrantLedger,
+  skillKey: string,
+): number => {
+  const grantsBySource = ledger.skillRankGrantsByKey[skillKey] ?? {};
+  return Object.values(grantsBySource).reduce(
+    (max, value) => Math.max(max, Math.max(0, Math.floor(value))),
+    0,
+  );
+};
+
 const normalizeAbilityEntry = (ability: Ability): Ability => {
   const abilityId =
     typeof ability.abilityId === "string" && ability.abilityId.trim()
@@ -289,6 +300,20 @@ const applyDerivedFields = (character: Character): Character => {
   const resolvedOriginId = character.originId?.trim() ?? "";
   const resolvedPathId =
     character.pathId?.trim() || character.classPathId?.trim() || "";
+  const normalizedGrantLedger = normalizeGrantLedger(character.grantLedger);
+  const normalizedSkills = Object.fromEntries(
+    Object.entries(character.skills).map(([skillKey, progress]) => {
+      const minGrantedRank = getMinGrantedSkillRank(
+        normalizedGrantLedger,
+        skillKey,
+      );
+      const normalizedRank = Math.max(
+        minGrantedRank,
+        Math.max(0, Math.floor(progress?.rank ?? 0)),
+      );
+      return [skillKey, { rank: normalizedRank }];
+    }),
+  );
 
   return {
     ...character,
@@ -341,8 +366,9 @@ const applyDerivedFields = (character: Character): Character => {
       charge: calculateCharge(agy),
       run: calculateRun(agy),
     },
+    skills: normalizedSkills,
     abilities: normalizedAbilities,
-    grantLedger: normalizeGrantLedger(character.grantLedger),
+    grantLedger: normalizedGrantLedger,
     skillChanceBonusesByKey:
       character.skillChanceBonusesByKey &&
       typeof character.skillChanceBonusesByKey === "object"
@@ -838,7 +864,16 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       set((state) => {
         const reference = getSkillReferenceByKey(key);
         if (!reference) return state;
-        const normalizedRank = Math.max(0, Math.floor(rank));
+        // Why: granted ranks are owned by source effects and cannot be dropped
+        // manually; this guard keeps store state consistent regardless of UI.
+        const minGrantedRank = getMinGrantedSkillRank(
+          state.character.grantLedger,
+          key,
+        );
+        const normalizedRank = Math.max(
+          minGrantedRank,
+          Math.max(0, Math.floor(Number(rank) || 0)),
+        );
         const newCharacter = {
           ...state.character,
           skills: {
