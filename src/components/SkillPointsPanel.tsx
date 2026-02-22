@@ -1,6 +1,9 @@
 import { getClassStartingData } from "@/data/starting/classStartingData";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
-import { calculateComputedPUSpending } from "@/lib/puSpending";
+import {
+  allocatePUSpendingToPools,
+  calculateComputedPUSpending,
+} from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, Text, Tooltip } from "@mantine/core";
 import { memo } from "react";
@@ -74,6 +77,10 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
     classFreeBasicPU + talentFreeBasicPuBonus,
   );
   const computedSpending = calculateComputedPUSpending(character);
+  const allocatedSpending = allocatePUSpendingToPools(
+    computedSpending,
+    totalBasicPU,
+  );
 
   const showPU = show === "all" || show === "pu";
   const showBasic = show === "all" || show === "basic";
@@ -85,7 +92,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
           label="PU"
           tooltip="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
           total={totalPU}
-          computedSpent={computedSpending.totalSpentPU}
+          computedSpent={allocatedSpending.spentPU}
         />
       ) : null}
       {showBasic ? (
@@ -93,7 +100,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
           label="PU Podst."
           tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe) + bonus klasowy na start"
           total={totalBasicPU}
-          computedSpent={computedSpending.spentBasicPU}
+          computedSpent={allocatedSpending.spentBasicPU}
         />
       ) : null}
     </Group>

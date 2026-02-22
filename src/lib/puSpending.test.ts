@@ -1,6 +1,9 @@
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
-import { calculateComputedPUSpending } from "./puSpending";
+import {
+  allocatePUSpendingToPools,
+  calculateComputedPUSpending,
+} from "./puSpending";
 
 describe("calculateComputedPUSpending", () => {
   it("calculates characteristic, skill and ability spending breakdown", () => {
@@ -159,5 +162,33 @@ describe("calculateComputedPUSpending", () => {
     expect(spentWhenGranted.totalSpentPU).toBe(
       spentWhenBought.totalSpentPU - 2,
     );
+  });
+
+  it("uses basic pool first for basic skill spending", () => {
+    const character = createDefaultCharacter();
+    character.skills.akrobatyka = { rank: 2 }; // basic cost 2
+
+    const spending = calculateComputedPUSpending(character);
+    const allocated = allocatePUSpendingToPools(spending, 3);
+
+    expect(spending.breakdown.basicSkills).toBe(2);
+    expect(allocated.spentBasicPU).toBe(2);
+    expect(allocated.overflowBasicToPU).toBe(0);
+    expect(allocated.spentPU).toBe(0);
+  });
+
+  it("spills basic skill spending into general PU only after basic pool is exhausted", () => {
+    const character = createDefaultCharacter();
+    character.skills.akrobatyka = { rank: 4 }; // basic cost 4
+    character.skills.parada = { rank: 1 }; // battle cost 1
+
+    const spending = calculateComputedPUSpending(character);
+    const allocated = allocatePUSpendingToPools(spending, 2);
+
+    expect(spending.breakdown.basicSkills).toBe(4);
+    expect(spending.breakdown.battleSkills).toBe(1);
+    expect(allocated.spentBasicPU).toBe(2);
+    expect(allocated.overflowBasicToPU).toBe(2);
+    expect(allocated.spentPU).toBe(3); // battle 1 + overflow 2
   });
 });

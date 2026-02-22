@@ -56,6 +56,12 @@ export interface ComputedPUSpending {
   };
 }
 
+export interface AllocatedPUSpending {
+  spentPU: number;
+  spentBasicPU: number;
+  overflowBasicToPU: number;
+}
+
 const getMaxGrantedSkillRank = (
   character: Character,
   skillKey: string,
@@ -176,5 +182,29 @@ export const calculateComputedPUSpending = (
         .filter((entry) => entry.paidCost > 0 || entry.bought || entry.granted)
         .sort((a, b) => a.name.localeCompare(b.name, "pl-PL")),
     },
+  };
+};
+
+// Why: basic-skill spending should consume basic-only PU first; only overflow
+// should consume general PU.
+export const allocatePUSpendingToPools = (
+  spending: ComputedPUSpending,
+  totalBasicPU: number,
+): AllocatedPUSpending => {
+  const basicPool = Math.max(0, Math.floor(totalBasicPU));
+  const basicSkillCost = spending.breakdown.basicSkills;
+  const spentBasicPU = Math.min(basicSkillCost, basicPool);
+  const overflowBasicToPU = Math.max(0, basicSkillCost - basicPool);
+  const spentPU =
+    spending.breakdown.characteristics +
+    spending.breakdown.battleSkills +
+    spending.breakdown.advancedSkills +
+    spending.breakdown.abilities +
+    overflowBasicToPU;
+
+  return {
+    spentPU,
+    spentBasicPU,
+    overflowBasicToPU,
   };
 };
