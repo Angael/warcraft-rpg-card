@@ -4,8 +4,19 @@ export const PATH_DRUID_KLA_ABILITIES = {
   wezowe_formy: {
     id: "path:druid:druid_kla:wezowe_formy",
     name: "Wężowe Formy",
-    description:
-      "„Forma Kota” zmienia się w Formę Kobry. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu). „Forma Niedźwiedzia” zmienia się w „Formę Żmiji”, zwiększając szansę na Unik o 5 i zapewniając Ochronę (10). Każda z form zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).",
+    description: `„Forma Kota” zmienia się w Formę Kobry. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu). 
+
+„Forma Niedźwiedzia” zmienia się w „Formę Żmiji”, zwiększając szansę na Unik o 5 i zapewniając Ochronę (10). 
+
+Każda z form zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).
+
+„Strzał Kobry” (aktywna) – wystrzeliwujesz we wroga zatruty pocisk. Zadaje on 1d6 prawdziwych obrażeń przy kontakcie. Jeśli obrażenia wyniosły 4, 5 lub 6, nakłada dodatkowo na wroga truciznę (klątwę), która zada mu na początku jego tury 2 punkty prawdziwych obrażeń(utrzymuje się przez okres 2 kolejnych tur celu). 
+Można użyć raz na 3 tury. 
+
+Typ: strzał
+Czas rzucania: darmowe
+Koszt: 3 Energii
+Szansa: BS + MBS + 5`,
     isPassive: true,
     puCost: 0,
   },

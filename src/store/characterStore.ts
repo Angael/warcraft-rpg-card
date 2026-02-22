@@ -13,9 +13,17 @@ import {
   getCharacteristicTotal,
 } from "@/lib/calculations";
 import {
+  getPathDecisionForLevel,
+  replacePathDecisionRecord,
+} from "@/lib/classPathDecisions";
+import {
   getSkillRankByKey,
   getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
+import {
+  getTalentDecisionForTier,
+  replaceTalentDecisionRecord,
+} from "@/lib/talentDecisions";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import { setUiSaveStatus } from "@/store/uiStore";
 import type {
@@ -383,6 +391,89 @@ const applyDerivedFields = (character: Character): Character => {
   };
 };
 
+const reconcileHistoricalDecisionGrants = (character: Character): Character => {
+  let next = { ...character };
+
+  const orderedPathRecords = [...next.pathDecisionHistory].sort(
+    (a, b) => a.level - b.level,
+  );
+  for (const record of orderedPathRecords) {
+    const decisionDef = getPathDecisionForLevel(
+      record.classId,
+      record.pathId,
+      record.level,
+    );
+    if (!decisionDef) continue;
+
+    const selectedOptionIds = record.selectedOptions.map(
+      (option) => option.optionId,
+    );
+    const hasAllSelectedOptions = selectedOptionIds.every((selectedOptionId) =>
+      decisionDef.options.some(
+        (option) => option.optionId === selectedOptionId,
+      ),
+    );
+    if (!hasAllSelectedOptions) continue;
+
+    const selectedParametersByOption = Object.fromEntries(
+      record.selectedOptions.map((option) => [
+        option.optionId,
+        option.selectedParameters ?? {},
+      ]),
+    );
+
+    next = replacePathDecisionRecord(
+      next,
+      {
+        decisionId: record.decisionId,
+        pathId: record.pathId,
+        classId: record.classId,
+        level: record.level,
+        chooseCount: decisionDef.chooseCount,
+        options: decisionDef.options,
+      },
+      record,
+      selectedOptionIds,
+      selectedParametersByOption,
+    );
+  }
+
+  const orderedTalentRecords = [...next.talentDecisionHistory].sort(
+    (a, b) => a.tier - b.tier,
+  );
+  for (const record of orderedTalentRecords) {
+    const decisionDef = getTalentDecisionForTier(record.classId, record.tier);
+    if (!decisionDef) continue;
+    if (
+      !decisionDef.options.some(
+        (option) => option.optionId === record.selectedOption.optionId,
+      )
+    )
+      continue;
+
+    next = replaceTalentDecisionRecord(
+      next,
+      {
+        decisionId: record.decisionId,
+        classId: record.classId,
+        tier: record.tier,
+        chooseCount: 1,
+        options: decisionDef.options,
+      },
+      record,
+      record.selectedOption.optionId,
+    );
+  }
+
+  return next;
+};
+
+const normalizeAndReconcileCharacter = (character: Character): Character => {
+  const normalized = applyDerivedFields(character);
+  const reconciled = reconcileHistoricalDecisionGrants(normalized);
+  return applyDerivedFields(reconciled);
+};
+
 const toPersistedCharacter = (
   character: Character,
 ): PersistedCharacterEnvelope => {
@@ -455,7 +546,7 @@ const loadFromStorage = (): {
     const parsed = envelope.character;
     if (validateCharacter(parsed)) {
       return {
-        character: applyDerivedFields(parsed as Character),
+        character: normalizeAndReconcileCharacter(parsed as Character),
         saveVersionStatus,
       };
     }
@@ -1141,7 +1232,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     },
 
     replaceCharacter: (character) => {
-      const nextCharacter = applyDerivedFields(character);
+      const nextCharacter = normalizeAndReconcileCharacter(character);
       set({ character: nextCharacter });
       debouncedSaveToStorage(nextCharacter);
     },
@@ -1202,7 +1293,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           return { success: false, error: "Invalid character data" };
         }
 
-        const importedCharacter = applyDerivedFields(parsed as Character);
+        const importedCharacter = normalizeAndReconcileCharacter(
+          parsed as Character,
+        );
         set({ character: importedCharacter, saveVersionStatus });
         saveToStorage(importedCharacter);
         return { success: true };

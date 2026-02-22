@@ -1,6 +1,7 @@
+import { SCHOOL_POWIETRZE } from "@/data/abilities/classes/schools/powietrze";
 import { PATH_DRUID_KLA_ABILITIES } from "@/data/abilities/paths/druid/druid_kla";
 import type { ClassPathDefinition } from "@/data/paths/types";
-import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
+import { ABILITY_SCHOOL_ID, CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 
 export const PATH_DRUID_DRUID_KLA: ClassPathDefinition = {
   classId: CLASS_ID.druid,
@@ -16,9 +17,11 @@ export const PATH_DRUID_DRUID_KLA: ClassPathDefinition = {
           title: "Wężowe Formy i Moc Natury",
           grants: {
             statBonuses: { INT: 5, AGY: 2, SPT: -2 },
+            abilitySchoolUnlocks: [ABILITY_SCHOOL_ID.powietrze],
             abilities: [
               PATH_DRUID_KLA_ABILITIES.wezowe_formy,
               PATH_DRUID_KLA_ABILITIES.moc_natury,
+              SCHOOL_POWIETRZE.abilities.pocisk_blyskawic,
             ],
           },
         },
