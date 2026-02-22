@@ -9,6 +9,7 @@ import {
   Button,
   Card,
   Collapse,
+  Grid,
   Group,
   Paper,
   Progress,
@@ -226,114 +227,122 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
 
         {inspectable ? (
           <Collapse in={detailsOpen}>
-            <Stack gap="sm">
-              <Text fw={700} size="sm">
-                Co zużywa PU
-              </Text>
-
-              {positiveCharacteristicCosts.length === 0 &&
-              positiveSkillCosts.length === 0 &&
-              paidAbilities.length === 0 ? (
-                <Text size="sm" c="dimmed">
-                  Brak wydanych punktów.
-                </Text>
-              ) : null}
-
-              {positiveCharacteristicCosts.map((entry) => (
-                <Group
-                  key={`paid-characteristic-${entry.characteristicKey}`}
-                  justify="space-between"
-                >
-                  <Text size="sm">
-                    Cecha:{" "}
-                    {CHARACTERISTIC_NAMES[
-                      entry.characteristicKey as keyof typeof CHARACTERISTIC_NAMES
-                    ] ?? entry.characteristicKey}{" "}
-                    (Rozwój: {entry.development})
+            <Grid gutter="md">
+              <Grid.Col span={{ base: 12, md: 6 }}>
+                <Stack gap="sm">
+                  <Text fw={700} size="sm">
+                    Co zużywa PU
                   </Text>
-                  <Badge variant="light" color="blue">
-                    PU: {entry.paidCost}
-                  </Badge>
-                </Group>
-              ))}
 
-              {positiveSkillCosts.map((entry) => {
-                const name =
-                  getSkillReferenceByKey(entry.skillKey)?.name ??
-                  entry.skillKey;
-                const allocation = basicPoolAllocation[entry.skillKey];
-                const poolText =
-                  entry.category === "basic" && allocation
-                    ? `PU Podst.: ${allocation.basic}, PU: ${allocation.general}`
-                    : `PU: ${entry.paidCost}`;
-                return (
-                  <Group
-                    key={`paid-skill-${entry.skillKey}`}
-                    justify="space-between"
-                  >
-                    <Text size="sm">
-                      Umiejętność: {name} ({entry.rank})
+                  {positiveCharacteristicCosts.length === 0 &&
+                  positiveSkillCosts.length === 0 &&
+                  paidAbilities.length === 0 ? (
+                    <Text size="sm" c="dimmed">
+                      Brak wydanych punktów.
                     </Text>
-                    <Badge variant="light" color="blue">
-                      {poolText}
-                    </Badge>
-                  </Group>
-                );
-              })}
+                  ) : null}
 
-              {paidAbilities.map((entry) => (
-                <Group
-                  key={`paid-ability-${entry.abilityId}`}
-                  justify="space-between"
-                >
-                  <Text size="sm">Zdolność: {entry.name}</Text>
-                  <Badge variant="light" color="indigo">
-                    PU: {entry.paidCost}
-                  </Badge>
-                </Group>
-              ))}
+                  {positiveCharacteristicCosts.map((entry) => (
+                    <Group
+                      key={`paid-characteristic-${entry.characteristicKey}`}
+                      justify="space-between"
+                    >
+                      <Text size="sm">
+                        Cecha:{" "}
+                        {CHARACTERISTIC_NAMES[
+                          entry.characteristicKey as keyof typeof CHARACTERISTIC_NAMES
+                        ] ?? entry.characteristicKey}{" "}
+                        (Rozwój: {entry.development})
+                      </Text>
+                      <Badge variant="light" color="blue">
+                        PU: {entry.paidCost}
+                      </Badge>
+                    </Group>
+                  ))}
 
-              <Text fw={700} size="sm" mt={8}>
-                Co jest darmowe
-              </Text>
+                  {positiveSkillCosts.map((entry) => {
+                    const name =
+                      getSkillReferenceByKey(entry.skillKey)?.name ??
+                      entry.skillKey;
+                    const allocation = basicPoolAllocation[entry.skillKey];
+                    const poolText =
+                      entry.category === "basic" && allocation
+                        ? `PU Podst.: ${allocation.basic}, PU: ${allocation.general}`
+                        : `PU: ${entry.paidCost}`;
+                    return (
+                      <Group
+                        key={`paid-skill-${entry.skillKey}`}
+                        justify="space-between"
+                      >
+                        <Text size="sm">
+                          Umiejętność: {name} ({entry.rank})
+                        </Text>
+                        <Badge variant="light" color="blue">
+                          {poolText}
+                        </Badge>
+                      </Group>
+                    );
+                  })}
 
-              {freeSkills.length === 0 && freeAbilities.length === 0 ? (
-                <Text size="sm" c="dimmed">
-                  Brak darmowych elementów.
-                </Text>
-              ) : null}
+                  {paidAbilities.map((entry) => (
+                    <Group
+                      key={`paid-ability-${entry.abilityId}`}
+                      justify="space-between"
+                    >
+                      <Text size="sm">Zdolność: {entry.name}</Text>
+                      <Badge variant="light" color="indigo">
+                        PU: {entry.paidCost}
+                      </Badge>
+                    </Group>
+                  ))}
+                </Stack>
+              </Grid.Col>
 
-              {freeSkills.map((entry) => {
-                const name =
-                  getSkillReferenceByKey(entry.skillKey)?.name ??
-                  entry.skillKey;
-                return (
-                  <Group
-                    key={`free-skill-${entry.skillKey}`}
-                    justify="space-between"
-                  >
-                    <Text size="sm">
-                      Umiejętność: {name} ({entry.rank})
+              <Grid.Col span={{ base: 12, md: 6 }}>
+                <Stack gap="sm">
+                  <Text fw={700} size="sm">
+                    Co jest darmowe
+                  </Text>
+
+                  {freeSkills.length === 0 && freeAbilities.length === 0 ? (
+                    <Text size="sm" c="dimmed">
+                      Brak darmowych elementów.
                     </Text>
-                    <Badge variant="light" color="teal">
-                      grant
-                    </Badge>
-                  </Group>
-                );
-              })}
+                  ) : null}
 
-              {freeAbilities.map((entry) => (
-                <Group
-                  key={`free-ability-${entry.abilityId}`}
-                  justify="space-between"
-                >
-                  <Text size="sm">Zdolność: {entry.name}</Text>
-                  <Badge variant="light" color="teal">
-                    grant
-                  </Badge>
-                </Group>
-              ))}
-            </Stack>
+                  {freeSkills.map((entry) => {
+                    const name =
+                      getSkillReferenceByKey(entry.skillKey)?.name ??
+                      entry.skillKey;
+                    return (
+                      <Group
+                        key={`free-skill-${entry.skillKey}`}
+                        justify="space-between"
+                      >
+                        <Text size="sm">
+                          Umiejętność: {name} ({entry.rank})
+                        </Text>
+                        <Badge variant="light" color="teal">
+                          grant
+                        </Badge>
+                      </Group>
+                    );
+                  })}
+
+                  {freeAbilities.map((entry) => (
+                    <Group
+                      key={`free-ability-${entry.abilityId}`}
+                      justify="space-between"
+                    >
+                      <Text size="sm">Zdolność: {entry.name}</Text>
+                      <Badge variant="light" color="teal">
+                        grant
+                      </Badge>
+                    </Group>
+                  ))}
+                </Stack>
+              </Grid.Col>
+            </Grid>
           </Collapse>
         ) : null}
       </Stack>
