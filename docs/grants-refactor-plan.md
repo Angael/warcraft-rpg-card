@@ -1,5 +1,7 @@
 # Grants Refactor Plan (Bullet-Proof Overlap + Automatic PU)
 
+> Status (2026-02-22): Implemented in core flow. This document is kept as historical design context; some "Current State Audit" notes describe pre-refactor state.
+
 ## Goal
 
 Make all grant application and rollback deterministic and overlap-safe across:

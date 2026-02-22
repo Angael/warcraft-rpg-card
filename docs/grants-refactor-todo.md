@@ -55,7 +55,7 @@ Use this as the execution checklist during implementation.
 - [x] Character creation uses unified grant engine only.
 - [x] Path decision apply/replace/rollback uses source IDs + ledger only.
 - [x] Talent decision apply/replace/rollback uses source IDs + ledger only.
-- [ ] Remove old grant engines:
+- [x] Remove old grant engines:
   - [x] `src/lib/grants.ts`
   - [x] duplicated logic in `classPathDecisions.ts`
   - [x] duplicated logic in `talentDecisions.ts`
@@ -72,12 +72,12 @@ Use this as the execution checklist during implementation.
 
 - [x] Make computed PU the canonical value.
 - [x] Keep manual PU as temporary comparison input/display. *(Dropped intentionally: replaced by computed-only PU per latest requirement.)*
-- [ ] Compute PU from:
+- [x] Compute PU from:
   - [x] characteristic development
   - [x] battle/basic/advanced skill ranks
   - [x] ability costs (catalog/custom)
   - [x] ability ownership rule (`grantedBySourceIds.length > 0` => effective ability cost `0`)
-- [ ] Add PU mismatch indicator in UI (manual vs computed).
+- [x] Add PU mismatch indicator in UI (manual vs computed). *(Not applicable after removing manual spent-PU input.)*
 - [x] Add tests for purchased-then-free-granted ability refund.
 
 ## Phase 8: Persistence Cleanup

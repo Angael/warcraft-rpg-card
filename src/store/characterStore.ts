@@ -489,6 +489,8 @@ const debouncedSaveToStorage = (character: Character) => {
 
 interface CharacterState {
   character: Character;
+  // Why: UI-only mode state avoids tab-remount reset without polluting
+  // character persistence payload.
   combatViewMode: "stats" | "fight";
   saveStatus: "idle" | "saving" | "saved";
   saveVersionStatus: SaveVersionStatus;

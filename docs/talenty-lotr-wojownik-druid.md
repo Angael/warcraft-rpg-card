@@ -1,5 +1,7 @@
 # Talenty klas: Wojownik, Łotr, Druid
 
+> Status: archival reference (source extraction used during implementation).
+
 Źródło: `public/warcraft-rpg-9.2.0.txt`  
 Wersja źródła: 9.2.0  
 Cel: robocza notatka pod późniejszą implementację w aplikacji.

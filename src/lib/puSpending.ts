@@ -165,6 +165,8 @@ export const calculateComputedPUSpending = (
     character.experience.level,
     classFreeBasicPU + (character.talentPointBonuses.freeBasicPu ?? 0),
   );
+  // Why: basic-skill upgrades have a dedicated pool; general PU should only
+  // pay for the part that exceeds currently available basic PU.
   const spentBasicPU = Math.min(basicSkills, totalBasicPU);
   const overflowBasicToPU = Math.max(0, basicSkills - totalBasicPU);
   const totalSpentPU =

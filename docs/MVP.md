@@ -20,7 +20,7 @@ The app must fully support 3 specific race/class/path combinations end-to-end be
 | Class ability schools | Done | Furia, Oręż, Protekcja |
 | Path decisions (Gladiator) | Verified | All 6 levels (1/4/7/11/16/22) — OK |
 | Path abilities | Done | `src/data/abilities/paths/wojownik/gladiator.ts` |
-| **Talents** | **NOT DONE** | Needs talent definitions for Wojownik |
+| Talents | Done | Class talent decisions implemented |
 
 ### 2. Draenei / Łotr / Truciciel
 
@@ -32,7 +32,7 @@ The app must fully support 3 specific race/class/path combinations end-to-end be
 | Class ability schools | Done | Zabójstwo, Mistrzostwo Cieni, Walka (+Prawa Mikstur unlocked by path) |
 | Path decisions (Truciciel) | Verified | All 6 levels (1/4/9/13/16/21) — OK |
 | Path abilities | Done | `src/data/abilities/paths/lotr/truciciel.ts` |
-| **Talents** | **NOT DONE** | Needs talent definitions for Łotr |
+| Talents | Done | Class talent decisions implemented |
 
 ### 3. Sethrak / Druid / Druid Kła
 
@@ -44,44 +44,13 @@ The app must fully support 3 specific race/class/path combinations end-to-end be
 | Class ability schools | Done | Równowaga, Dzikość, Odnowienie |
 | Path decisions (Druid Kła) | Verified | All 6 levels (1/4/9/12/17/22) — OK |
 | Path abilities | Done | `src/data/abilities/paths/druid/druid_kla.ts` |
-| **Talents** | **NOT DONE** | Needs talent definitions for Druid |
+| Talents | Done | Class talent decisions implemented |
 
 ---
 
-## Talent System — MVP Feature
+## Talent System — MVP Feature (Status Update)
 
-### Current state
-
-Talents are manually entered via `TalentsTable.tsx`. Users type name/description freely. Tiers are hardcoded at levels 5, 10, 15, 20, 25. No class-specific talent data exists.
-
-### What needs to happen
-
-1. **Data extraction**: Extract talent definitions per class from `public/warcraft-rpg-9.2.0.txt`.
-   - Source section: `TALENTY KLASOWE` or equivalent in each class description.
-   - Each class has talent options at specific levels (typically 5, 10, 15, 20, 25).
-   - Each talent option has: name, description, tier/level, passive/active flag.
-
-2. **Human verification required**: Extracted talent data must be manually verified against the source PDF (`public/Warcraft-RPG-9.2.0.pdf`) before being committed. LLM extraction from the .txt may have formatting issues or ambiguities.
-
-3. **Data model**: Create `src/data/talents/` with per-class talent definitions.
-   - Structure: `class -> tier -> talent options[]`.
-   - Each talent option: `{ id, name, description, isPassive, tier }`.
-   - Player chooses 1 talent per tier when reaching that level.
-
-4. **UI changes**: Update `TalentsTable.tsx` to:
-   - Show available talent options from class data (not free-text entry).
-   - Allow selecting one talent per tier.
-   - Still support custom/homebrew talents for flexibility.
-   - Mark selected vs available talents clearly.
-
-5. **Integration**: Connect talent selection to the class tab or a dedicated section. Talents should appear as a picking UI when reaching the required level.
-
-### Priority order for talent data
-
-Only 3 classes need talent data for MVP:
-1. **Wojownik** — for Ludzie/Gladiator combo
-2. **Łotr** — for Draenei/Truciciel combo
-3. **Druid** — for Sethrak/Druid Kła combo
+Talent decisions are implemented and integrated (Wojownik, Łotr, Druid), including apply/replace/rollback and pending-tier flow.
 
 ---
 
@@ -101,15 +70,15 @@ The Prawa Mikstur ability school is unlocked by Truciciel path and is critical f
 
 ## Remaining work checklist
 
-- [ ] Extract Wojownik talents from source doc
-- [ ] Extract Łotr talents from source doc
-- [ ] Extract Druid talents from source doc
-- [ ] Human verification of extracted talent data against PDF
-- [ ] Create `src/data/talents/` data model and files
-- [ ] Update `TalentsTable.tsx` to use class talent data
+- [x] Extract Wojownik talents from source doc
+- [x] Extract Łotr talents from source doc
+- [x] Extract Druid talents from source doc
+- [x] Human verification of extracted talent data against PDF
+- [x] Create `src/data/talents/` data model and files
+- [x] Update talent UI to use class talent decision data
 - [ ] Expand Prawa Mikstur school with full potion list (including 0.5 PU costs)
 - [ ] Add ability helper modal system for catalog abilities
 - [ ] Add helper content for Prawa Mikstur abilities (ingredients, recipes, tasks)
-- [ ] End-to-end test: create Ludzie/Wojownik/Gladiator character, verify all systems work
-- [ ] End-to-end test: create Draenei/Łotr/Truciciel character, verify all systems work
-- [ ] End-to-end test: create Sethrak/Druid/Druid Kła character, verify all systems work
+- [x] End-to-end test: create Ludzie/Wojownik/Gladiator character, verify all systems work
+- [x] End-to-end test: create Draenei/Łotr/Truciciel character, verify all systems work
+- [x] End-to-end test: create Sethrak/Druid/Druid Kła character, verify all systems work

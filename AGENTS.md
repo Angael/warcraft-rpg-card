@@ -9,9 +9,10 @@ This is a Vite + React + TypeScript app for a Warcraft RPG character card.
 - `src/components/CharacterCreationWizard.tsx` is the step-by-step character creation wizard (Race → Origin → Class → Path → Summary).
 - `src/store/characterStore.ts` contains Zustand state and update actions.
 - `src/types/` defines domain types and enums; `src/types/schemas/` contains validation/schema definitions.
-- `src/types/grants.ts` defines `GrantManifest` for applying race/origin/class bonuses.
 - `src/lib/` stores shared calculations and utilities.
-- `src/lib/grants.ts` contains `applyGrants()` — a pure function that applies stat/skill/ability grants to a character.
+- `src/types/grants/unified.ts` defines canonical unified grant/ledger types.
+- `src/lib/grants/engine.ts` is the canonical grant ledger engine (`applyGrantBundle`, `rollbackSource`, recompute helpers).
+- `src/lib/grants/applyUnifiedEffects.ts` applies resolved grant effects to character state.
 - `src/data/starting/` contains starting data for character creation:
   - `classStartingData.ts` — per-class stat bonuses, skills, free PU, and `startingAbilities` (ability IDs for `alwaysGranted` + `choiceGroup`). `getClassStarterAbilities()` resolves IDs to full ability entries.
   - `raceStartingData.ts` — per-race and per-origin stat bonuses and skills.
@@ -65,7 +66,7 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
 ## Character Creation System
 - `Character.isCreated` flag gates the app: `false` → show creation wizard, `true` → show normal tabs.
 - Race, origin, class, and path are **read-only** after creation. To change them, user must reset and create a new character.
-- The wizard auto-applies stat bonuses, skills, and abilities from race/origin/class via `applyGrants()`.
+- The wizard auto-applies stat bonuses, skills, and abilities from race/origin/class via unified grant effects + grant ledger.
 - Class choices (stat pick, ability pick, advanced skill pick) are shown inline in the wizard when applicable.
 - Existing characters loaded from localStorage are migrated with `isCreated: true`.
 - Path bonuses are handled by class-path decisions (`pendingPathDecisions` + `pathDecisionHistory`) and can auto-apply grants.
@@ -74,7 +75,7 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
 - Class path source of truth is `src/data/paths/classPathData.ts`.
 - Each path decision option can grant:
   - stat bonuses / selected-stat bonuses,
-  - skills,
+  - skill ranks (by `skillKey`),
   - abilities,
   - resource max bonuses,
   - unlocked class ability schools (`abilitySchoolUnlocks`).
@@ -131,6 +132,7 @@ Test runner: Vitest. Use `pnpm test` (single run) or `pnpm test:watch` (watch mo
   - `PATH_GLADIATOR_ABILITIES.specjalizacja_miecze`
 - This avoids typo-prone string lookups and keeps grants refactor-safe.
 - **Never define abilities inline** in path decision files — the type system enforces `ability` as required (no `name/description/isPassive` fallback).
+- For skill rank grants in path/talent data, use `skillKey` (ID) instead of localized skill names.
 
 ### Maintenance Rules
 - When editing an existing ability in a school, edit it in the school file only.

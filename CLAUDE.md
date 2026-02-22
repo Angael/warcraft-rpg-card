@@ -54,12 +54,13 @@ src/
     characterStore.ts    # Zustand store — single character, debounced localStorage
   lib/
     calculations.ts      # All game formulas (XP, health, energy, movement, etc.)
-    grants.ts            # applyGrants() — applies race/origin/class bonuses to character
+    grants/engine.ts     # Canonical grant ledger engine
+    grants/applyUnifiedEffects.ts # Applies resolved grant effects to character state
     utils.ts             # cn() helper
   types/
     enums.ts             # Characteristics, races, classes, sizes
     character.ts         # Character interface (includes isCreated flag), defaults, validation
-    grants.ts            # GrantManifest, AbilityGrant, SkillGrant types
+    grants/unified.ts    # Canonical unified grant + ledger types
     schemas/             # Modular arktype schemas
       characteristics.ts
       combat.ts
@@ -78,7 +79,7 @@ src/
 ### Character Creation
 - New characters (`isCreated: false`) see a step-by-step wizard instead of tabs
 - Wizard steps: Rasa → Pochodzenie → Klasa → Ścieżka → Podsumowanie
-- On creation, race/origin/class bonuses are auto-applied via `applyGrants()`
+- On creation, race/origin/class bonuses are auto-applied via unified grant effects + ledger
 - Race, origin, class, and path become **read-only** after creation (shown as Badges in InfoTab)
 - To change these fields, user must reset and create a new character
 - Existing characters from localStorage are migrated with `isCreated: true`
@@ -127,7 +128,7 @@ Each has 5 sub-values: base, bonus, development, equipment, temporary
 - Zustand store actions recalculate dependent values inline (e.g. changing STA recalculates health)
 - Components shared between tabs: `ResourcesPanel`, `SkillPointsPanel`
 - Character creation data lives in `src/data/starting/` — `classStartingData.ts` and `raceStartingData.ts`
-- Grant system: `GrantManifest` in `src/types/grants.ts`, applied by `applyGrants()` in `src/lib/grants.ts`
+- Grant system: unified effects + ledger (`src/types/grants/unified.ts`, `src/lib/grants/engine.ts`)
 
 ## Design Direction
 

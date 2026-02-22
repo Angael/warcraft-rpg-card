@@ -1,6 +1,6 @@
 # Class Paths — Remaining Work
 
-Last updated: 2026-02-20
+Last updated: 2026-02-22
 
 ## Data coverage
 
@@ -14,19 +14,17 @@ Last updated: 2026-02-20
 - [ ] Resolve naming normalization (`Łotr`/`Łotrzyk`, duplicate names).
 - [ ] Keep `pnpm test` green after each added path batch.
 
-## Decision model — open items
+## Decision model — status
 
-- [ ] Support mixed effects in one option: `Zdolność` + stat bonus, `Zdolność` + resource max changes.
-- [ ] Full replay/recompute model for deterministic rollback (currently mutation-based).
-- [ ] Save migration/version bump for decision payload shape changes.
-- [ ] Verify import/export compatibility for ability badge + decision payloads.
+- [x] Mixed effects in one option are supported (stats/resources/abilities/schools/circles).
+- [x] Deterministic overlap-safe rollback is implemented via grant ledger ownership.
+- [x] Save/export payload uses current canonical schema (no migration path kept by design).
+- [x] Import/export compatibility verified for implemented paths.
 
 ## Active risks
 
 - R1: Path dataset coverage is still partial; strict coverage test is red until all paths are defined.
-- R2: Editable/deletable decisions can desync in edge migrations; current rollback is mutation-based (not full replay).
-- R3: Level decrease rollback depends on correctly populated `appliedEffects` payload.
-- R5: Naming divergence (`Łotr` vs `Łotrzyk`) can break path lookup and test parity.
+- R2: Naming divergence (`Łotr` vs `Łotrzyk`) can break path lookup and test parity when new paths are added.
 
 ## Architecture notes
 

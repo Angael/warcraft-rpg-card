@@ -107,6 +107,8 @@ function StatTable({ title, rows }: StatTableProps) {
 
 export function CombatTab() {
   const [modeCardHovered, setModeCardHovered] = useState(false);
+  // Why: mode lives in store so switching tabs doesn't reset the preferred
+  // combat/statistics view during the same page session.
   const fightMode = useCharacterStore(
     (state) => state.combatViewMode === "fight",
   );
