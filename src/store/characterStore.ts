@@ -489,6 +489,7 @@ const debouncedSaveToStorage = (character: Character) => {
 
 interface CharacterState {
   character: Character;
+  combatViewMode: "stats" | "fight";
   saveStatus: "idle" | "saving" | "saved";
   saveVersionStatus: SaveVersionStatus;
 
@@ -540,6 +541,7 @@ interface CharacterState {
   removeWeapon: (index: number) => void;
   getTotalArmor: () => number;
   getInitiative: () => number;
+  setCombatViewMode: (mode: "stats" | "fight") => void;
 
   // Skills
   setSkillRank: (key: string, rank: number) => void;
@@ -582,6 +584,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
   return {
     character: loadedState.character,
+    combatViewMode: "stats",
     saveStatus: "idle" as const,
     saveVersionStatus: loadedState.saveVersionStatus,
 
@@ -839,6 +842,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       const agy = getCharacteristicTotal(character.characteristics, "AGY");
       return calculateInitiative(agy, character.combatStats.initiative);
     },
+    setCombatViewMode: (mode) => set({ combatViewMode: mode }),
 
     // Skills
     setSkillRank: (key, rank) =>

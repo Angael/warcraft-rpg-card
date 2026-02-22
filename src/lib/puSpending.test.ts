@@ -30,6 +30,105 @@ describe("calculateComputedPUSpending", () => {
     expect(result.totalSpentPU).toBe(19);
   });
 
+  it("does not charge PU for skill ranks fully covered by grants", () => {
+    const character = createDefaultCharacter();
+    character.skills.parada = { rank: 2 };
+    character.skills.akrobatyka = { rank: 1 };
+    character.grantLedger.skillRankGrantsByKey = {
+      parada: { "class:wojownik": 2 },
+      akrobatyka: { "path:example": 1 },
+    };
+
+    const result = calculateComputedPUSpending(character);
+
+    expect(result.breakdown.battleSkills).toBe(0);
+    expect(result.breakdown.basicSkills).toBe(0);
+    expect(result.totalSpentPU).toBe(0);
+  });
+
+  it("charges only incremental PU above granted rank", () => {
+    const character = createDefaultCharacter();
+    character.skills.parada = { rank: 3 }; // battle total 6
+    character.grantLedger.skillRankGrantsByKey = {
+      parada: { "class:wojownik": 2 }, // grant covers 1+2=3
+    };
+
+    const result = calculateComputedPUSpending(character);
+
+    expect(result.breakdown.battleSkills).toBe(3);
+    expect(result.totalSpentPU).toBe(3);
+  });
+
+  it("keeps PU at zero for a fresh granted-only Wojownik/Gladiator profile", () => {
+    const character = createDefaultCharacter();
+
+    character.skills.atletyka = { rank: 2 };
+    character.skills.mbb = { rank: 2 };
+    character.skills.parada = { rank: 1 };
+    character.skills["sztuka-przetrwania"] = { rank: 1 };
+    character.skills["sztuki-walki"] = { rank: 1 };
+    character.skills.wytrzymalosc = { rank: 1 };
+    character.skills.zastraszanie = { rank: 1 };
+
+    character.grantLedger.skillRankGrantsByKey = {
+      atletyka: { "class:wojownik": 2 },
+      mbb: { "class:wojownik": 2 },
+      parada: { "class:wojownik": 1 },
+      "sztuka-przetrwania": { "origin:ludzie__upadle_krolestwa": 1 },
+      "sztuki-walki": { "class:wojownik": 1 },
+      wytrzymalosc: { "class:wojownik": 1 },
+      zastraszanie: { "origin:ludzie__upadle_krolestwa": 1 },
+    };
+
+    character.abilities.abilities = [
+      {
+        abilityId: "race:ludzie:determinacja",
+        bought: false,
+        grantedBySourceIds: ["race:ludzie"],
+      },
+      {
+        abilityId: "race:ludzie:wzajemna_nienawisc",
+        bought: false,
+        grantedBySourceIds: ["race:ludzie"],
+      },
+      {
+        abilityId: "origin:ludzie:upadle_krolestwa:silni_duchem",
+        bought: false,
+        grantedBySourceIds: ["origin:ludzie__upadle_krolestwa"],
+      },
+      {
+        abilityId: "origin:ludzie:upadle_krolestwa:zemsta",
+        bought: false,
+        grantedBySourceIds: ["origin:ludzie__upadle_krolestwa"],
+      },
+      {
+        abilityId: "school:furia:furia_gniew",
+        bought: false,
+        grantedBySourceIds: ["class:wojownik"],
+      },
+      {
+        abilityId: "school:orez:heroiczny_cios",
+        bought: false,
+        grantedBySourceIds: ["class:wojownik"],
+      },
+      {
+        abilityId: "school:orez:triumf",
+        bought: false,
+        grantedBySourceIds: ["class:wojownik"],
+      },
+    ];
+
+    const result = calculateComputedPUSpending(character);
+
+    expect(result.breakdown.characteristics).toBe(0);
+    expect(result.breakdown.battleSkills).toBe(0);
+    expect(result.breakdown.basicSkills).toBe(0);
+    expect(result.breakdown.advancedSkills).toBe(0);
+    expect(result.breakdown.abilities).toBe(0);
+    expect(result.spentBasicPU).toBe(0);
+    expect(result.totalSpentPU).toBe(0);
+  });
+
   it("refunds PU for a bought ability when it becomes granted", () => {
     const character = createDefaultCharacter();
     character.abilities.abilities = [

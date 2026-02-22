@@ -106,8 +106,13 @@ function StatTable({ title, rows }: StatTableProps) {
 }
 
 export function CombatTab() {
-  const [fightMode, setFightMode] = useState(false);
   const [modeCardHovered, setModeCardHovered] = useState(false);
+  const fightMode = useCharacterStore(
+    (state) => state.combatViewMode === "fight",
+  );
+  const setCombatViewMode = useCharacterStore(
+    (state) => state.setCombatViewMode,
+  );
   const combatStats = useCharacterStore((state) => state.character.combatStats);
   const skills = useCharacterStore((state) => state.character.skills);
   const armorPieces = useCharacterStore(
@@ -259,7 +264,7 @@ export function CombatTab() {
         type="button"
         withBorder
         padding="md"
-        onClick={() => setFightMode((current) => !current)}
+        onClick={() => setCombatViewMode(fightMode ? "stats" : "fight")}
         onMouseEnter={() => setModeCardHovered(true)}
         onMouseLeave={() => setModeCardHovered(false)}
         style={{
@@ -326,7 +331,11 @@ export function CombatTab() {
             <Switch
               size="md"
               checked={fightMode}
-              onChange={(event) => setFightMode(event.currentTarget.checked)}
+              onChange={(event) =>
+                setCombatViewMode(
+                  event.currentTarget.checked ? "fight" : "stats",
+                )
+              }
               aria-label="Przełącz tryb walki"
             />
           </div>

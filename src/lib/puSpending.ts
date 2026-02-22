@@ -38,7 +38,34 @@ export interface ComputedPUSpending {
     advancedSkills: number;
     abilities: number;
   };
+  details: {
+    skills: Array<{
+      skillKey: string;
+      category: "battle" | "basic" | "advanced";
+      rank: number;
+      grantedRank: number;
+      paidCost: number;
+    }>;
+    abilities: Array<{
+      abilityId: string;
+      name: string;
+      paidCost: number;
+      granted: boolean;
+      bought: boolean;
+    }>;
+  };
 }
+
+const getMaxGrantedSkillRank = (
+  character: Character,
+  skillKey: string,
+): number => {
+  const grantsBySource = character.grantLedger.skillRankGrantsByKey[skillKey];
+  return Object.values(grantsBySource ?? {}).reduce(
+    (max, value) => Math.max(max, Math.max(0, Math.floor(value))),
+    0,
+  );
+};
 
 export const calculateComputedPUSpending = (
   character: Character,
@@ -51,28 +78,82 @@ export const calculateComputedPUSpending = (
   let battleSkills = 0;
   let basicSkills = 0;
   let advancedSkills = 0;
+  const skillDetails: ComputedPUSpending["details"]["skills"] = [];
 
   for (const [skillKey, progress] of Object.entries(character.skills)) {
     const reference = getSkillReferenceByKey(skillKey);
     if (!reference) continue;
 
     const rank = Math.max(0, Math.floor(progress?.rank ?? 0));
+    const grantedRank = Math.min(
+      rank,
+      getMaxGrantedSkillRank(character, skillKey),
+    );
+    const category = reference.category;
 
-    if (reference.category === "battle") {
-      battleSkills += sumCostsUpToRank(rank, BATTLE_SKILL_RANK_COSTS);
+    if (category === "battle") {
+      const paidCost = Math.max(
+        0,
+        sumCostsUpToRank(rank, BATTLE_SKILL_RANK_COSTS) -
+          sumCostsUpToRank(grantedRank, BATTLE_SKILL_RANK_COSTS),
+      );
+      battleSkills += paidCost;
+      skillDetails.push({
+        skillKey,
+        category,
+        rank,
+        grantedRank,
+        paidCost,
+      });
       continue;
     }
 
-    if (reference.category === "basic") {
-      basicSkills += sumCostsUpToRank(rank, BASIC_SKILL_RANK_COSTS);
+    if (category === "basic") {
+      const paidCost = Math.max(
+        0,
+        sumCostsUpToRank(rank, BASIC_SKILL_RANK_COSTS) -
+          sumCostsUpToRank(grantedRank, BASIC_SKILL_RANK_COSTS),
+      );
+      basicSkills += paidCost;
+      skillDetails.push({
+        skillKey,
+        category,
+        rank,
+        grantedRank,
+        paidCost,
+      });
       continue;
     }
 
-    advancedSkills += sumCostsUpToRank(rank, ADVANCED_SKILL_RANK_COSTS);
+    const paidCost = Math.max(
+      0,
+      sumCostsUpToRank(rank, ADVANCED_SKILL_RANK_COSTS) -
+        sumCostsUpToRank(grantedRank, ADVANCED_SKILL_RANK_COSTS),
+    );
+    advancedSkills += paidCost;
+    skillDetails.push({
+      skillKey,
+      category,
+      rank,
+      grantedRank,
+      paidCost,
+    });
   }
 
+  const abilityDetails: ComputedPUSpending["details"]["abilities"] = [];
   const abilities = (character.abilities?.abilities ?? []).reduce(
-    (total, ability) => total + resolveAbility(ability).puCost,
+    (total, ability) => {
+      const resolved = resolveAbility(ability);
+      const paidCost = resolved.puCost;
+      abilityDetails.push({
+        abilityId: ability.abilityId ?? ability.name ?? "custom",
+        name: resolved.name,
+        paidCost,
+        granted: (ability.grantedBySourceIds ?? []).length > 0,
+        bought: Boolean(ability.bought),
+      });
+      return total + paidCost;
+    },
     0,
   );
 
@@ -86,6 +167,14 @@ export const calculateComputedPUSpending = (
       basicSkills,
       advancedSkills,
       abilities,
+    },
+    details: {
+      skills: skillDetails
+        .filter((entry) => entry.rank > 0 || entry.paidCost > 0)
+        .sort((a, b) => a.skillKey.localeCompare(b.skillKey)),
+      abilities: abilityDetails
+        .filter((entry) => entry.paidCost > 0 || entry.bought || entry.granted)
+        .sort((a, b) => a.name.localeCompare(b.name, "pl-PL")),
     },
   };
 };
