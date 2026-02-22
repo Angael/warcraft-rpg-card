@@ -21,7 +21,6 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
 import {
-  ActionIcon,
   Badge,
   Button,
   Card,
@@ -35,7 +34,7 @@ import {
   Title,
   Tooltip,
 } from "@mantine/core";
-import { BarChart3, RotateCcw, Swords } from "lucide-react";
+import { BarChart3, Swords } from "lucide-react";
 import { useState } from "react";
 
 const formatStat = (value: number) => value.toFixed(1);
@@ -149,6 +148,10 @@ export function CombatTab() {
   const courage = calculateCourage(experience.level, spt);
   const suggestedArmor = Math.floor(
     armorPieces.reduce((sum, piece) => sum + (piece.armorValue || 0), 0),
+  );
+  const computedArmor = Math.max(
+    0,
+    suggestedArmor + combatStats.armorBonus + combatStats.armorBonusFromTalents,
   );
 
   const getBattleSkillBonus = (name: string): number => {
@@ -462,44 +465,31 @@ export function CombatTab() {
       <UiTile title="Statystyki walki" collapsible={false}>
         <Grid gutter="md" align="flex-end">
           <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-            <NumberInput
-              label={
-                <Tooltip
-                  label={GAME_TOOLTIPS.pancerz}
-                  multiline
-                  maw={460}
-                  withArrow
-                >
-                  <Text span style={{ cursor: "help" }}>
-                    Pancerz
-                  </Text>
-                </Tooltip>
-              }
-              min={0}
-              step={1}
-              allowDecimal={false}
-              value={combatStats.baseArmor}
-              onChange={(value) =>
-                updateCombatStats({
-                  baseArmor: Math.max(0, Math.floor(Number(value) || 0)),
-                })
-              }
-              description={`Sugerowane z ekwipunku: ${suggestedArmor} | Bonus z talentów: ${combatStats.armorBonusFromTalents}`}
-              rightSection={
-                <Tooltip label="Ustaw wartość sugerowaną" withArrow>
-                  <ActionIcon
-                    variant="transparent"
-                    aria-label="Ustaw pancerz na wartość sugerowaną"
-                    onClick={() =>
-                      updateCombatStats({ baseArmor: suggestedArmor })
-                    }
-                  >
-                    <RotateCcw size={16} />
-                  </ActionIcon>
-                </Tooltip>
-              }
-              rightSectionPointerEvents="all"
-            />
+            <Text size="sm" fw={600} mb={6}>
+              <Tooltip
+                label={GAME_TOOLTIPS.pancerz}
+                multiline
+                maw={460}
+                withArrow
+              >
+                <Text span style={{ cursor: "help" }}>
+                  Pancerz
+                </Text>
+              </Tooltip>
+            </Text>
+            <Tooltip
+              label={`Wyliczane automatycznie: EQ (${suggestedArmor}) + bonusy (${combatStats.armorBonus}) + talenty (${combatStats.armorBonusFromTalents})`}
+              withArrow
+            >
+              <Badge
+                size="xl"
+                variant="light"
+                color="blue"
+                style={{ cursor: "help" }}
+              >
+                {computedArmor}
+              </Badge>
+            </Tooltip>
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <NumberInput

@@ -6,10 +6,10 @@ import type { Character } from "@/types/character";
 
 // Why: keep PU spending derived from canonical character state so refunds from
 // grant ownership changes are automatic and cannot drift from manual input.
-const CHARACTERISTIC_UPGRADE_COSTS = [1, 2, 3, 4] as const;
-const BATTLE_SKILL_RANK_COSTS = [1, 2, 3] as const;
-const BASIC_SKILL_RANK_COSTS = [1, 1, 1, 1, 1] as const;
-const ADVANCED_SKILL_RANK_COSTS = [2, 2, 2] as const;
+export const CHARACTERISTIC_UPGRADE_COSTS = [1, 2, 3, 4] as const;
+export const BATTLE_SKILL_RANK_COSTS = [1, 2, 3] as const;
+export const BASIC_SKILL_RANK_COSTS = [1, 1, 1, 1, 1] as const;
+export const ADVANCED_SKILL_RANK_COSTS = [2, 2, 2] as const;
 
 const sumCostsUpToRank = (
   rank: number,

@@ -5,6 +5,11 @@ import {
 } from "@/components/ui/LegendInputGrid";
 import { calculateSkillChance } from "@/lib/calculations";
 import {
+  ADVANCED_SKILL_RANK_COSTS,
+  BASIC_SKILL_RANK_COSTS,
+  BATTLE_SKILL_RANK_COSTS,
+} from "@/lib/puSpending";
+import {
   SKILL_REFERENCES,
   type SkillCategory,
   clampSkillRank,
@@ -126,6 +131,16 @@ const renderEffectPreview = (
       })}
     </Stack>
   );
+};
+
+const formatRankCostsCaption = (
+  costs: readonly number[],
+  label: string,
+): string => {
+  const steps = costs
+    .map((cost, index) => `[${index + 1} Ranga: ${cost} PU]`)
+    .join(", ");
+  return `${label} kosztuje: ${steps}.`;
 };
 
 interface SkillsTableProps {
@@ -308,6 +323,12 @@ export const SkillsTable = memo(function SkillsTable({
             minTableWidth="620px"
             legendColumnWidth="190px"
           />
+          <Text size="xs" c="dimmed">
+            {formatRankCostsCaption(
+              BATTLE_SKILL_RANK_COSTS,
+              "Każda ranga umiejętności bitewnej",
+            )}
+          </Text>
         </Stack>
       ) : null}
 
@@ -324,6 +345,12 @@ export const SkillsTable = memo(function SkillsTable({
             minTableWidth="620px"
             legendColumnWidth="190px"
           />
+          <Text size="xs" c="dimmed">
+            {formatRankCostsCaption(
+              BASIC_SKILL_RANK_COSTS,
+              "Każda ranga umiejętności podstawowej",
+            )}
+          </Text>
         </Stack>
       ) : null}
 
@@ -343,6 +370,12 @@ export const SkillsTable = memo(function SkillsTable({
             minTableWidth="500px"
             legendColumnWidth="190px"
           />
+          <Text size="xs" c="dimmed">
+            {formatRankCostsCaption(
+              ADVANCED_SKILL_RANK_COSTS,
+              "Każda ranga umiejętności zaawansowanej",
+            )}
+          </Text>
         </Stack>
       ) : null}
     </Stack>

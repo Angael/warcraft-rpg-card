@@ -85,20 +85,19 @@ function GridInput({
     );
   }
 
-  return (
+  const input = (
     <input
       className={`legend-grid__input legend-grid__input--${variant}`}
       type={isNumber ? "number" : "text"}
       inputMode={isNumber ? "numeric" : "text"}
       aria-label={cell.ariaLabel}
-      title={cell.description}
       value={displayValue}
       min={isNumber ? cell.min : undefined}
       max={isNumber ? cell.max : undefined}
       maxLength={isNumber ? 3 : undefined}
-      onClick={(event) => {
-        // Why: numeric cells are edited very frequently; click-to-select-all
-        // avoids repetitive manual clearing in dense character tables.
+      onMouseDown={(event) => {
+        // Why: mousedown selects before focus/caret placement so edits are
+        // instant in dense number grids.
         event.currentTarget.select();
       }}
       onWheel={(event) => {
@@ -120,6 +119,20 @@ function GridInput({
         onValueChange(event.currentTarget.value);
       }}
     />
+  );
+
+  if (!cell.description) return input;
+
+  return (
+    <Tooltip
+      label={cell.description}
+      multiline
+      maw={380}
+      withArrow
+      events={{ focus: true, hover: true, touch: true }}
+    >
+      {input}
+    </Tooltip>
   );
 }
 

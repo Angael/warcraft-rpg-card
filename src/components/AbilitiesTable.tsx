@@ -27,7 +27,6 @@ import {
   Paper,
   ScrollArea,
   SegmentedControl,
-  Select,
   Spoiler,
   Stack,
   Switch,
@@ -37,7 +36,6 @@ import {
   Textarea,
   Tooltip,
 } from "@mantine/core";
-import { useMediaQuery } from "@mantine/hooks";
 import { Edit3, Pencil, Trash2 } from "lucide-react";
 import { memo, useCallback, useMemo, useState } from "react";
 
@@ -329,7 +327,6 @@ const groupCandidatesByCircle = (
 };
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
-  const isMobile = useMediaQuery("(max-width: 48em)");
   const abilities = useCharacterStore(
     (state) => state.character.abilities.abilities,
   );
@@ -352,7 +349,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
 
   const [filter, setFilter] = useState<AbilityFilter>("all");
   const [query, setQuery] = useState("");
-  const [sourceFilter, setSourceFilter] = useState<string>("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [bookQuery, setBookQuery] = useState("");
   const [bookTab, setBookTab] = useState<string>("race");
@@ -374,9 +370,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       .filter(({ ability }) => {
         if (filter === "passive" && !ability.isPassive) return false;
         if (filter === "active" && ability.isPassive) return false;
-        if (sourceFilter !== "all") {
-          if (ability.source.trim() !== sourceFilter) return false;
-        }
         if (!needle) return true;
         return (
           ability.name.toLowerCase().includes(needle) ||
@@ -394,33 +387,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           sensitivity: "base",
         });
       });
-  }, [resolvedAbilities, filter, sourceFilter, query]);
-
-  const totalPuUsed = useMemo(
-    () =>
-      resolvedAbilities.reduce(
-        (sum, ability) => sum + Math.max(0, ability.puCost),
-        0,
-      ),
-    [resolvedAbilities],
-  );
-  const sourceFilterOptions = useMemo(() => {
-    const sourceLabels = Array.from(
-      new Set(
-        resolvedAbilities
-          .map((ability) => ability.source.trim())
-          .filter((source) => source.length > 0),
-      ),
-    ).sort((a, b) => a.localeCompare(b, "pl"));
-
-    return [
-      { value: "all", label: "Źródło: Wszystkie" },
-      ...sourceLabels.map((source) => ({
-        value: source,
-        label: `Źródło: ${source}`,
-      })),
-    ];
-  }, [resolvedAbilities]);
+  }, [resolvedAbilities, filter, query]);
 
   const groupedAbilities = useMemo(() => {
     const groups = new Map<
@@ -707,20 +674,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                 ) : null
               }
             />
-            <Select
-              w={220}
-              value={sourceFilter}
-              onChange={(value) => setSourceFilter(value || "all")}
-              data={sourceFilterOptions}
-            />
           </Group>
 
           <Group gap="sm">
-            {!isMobile ? (
-              <Badge variant="outline" size="lg">
-                Wykorzystane PU: {totalPuUsed}
-              </Badge>
-            ) : null}
             <Button onClick={openCreateModal}>Dodaj</Button>
           </Group>
         </Group>

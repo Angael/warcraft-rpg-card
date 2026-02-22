@@ -73,11 +73,10 @@ export function CharacteristicsGrid() {
         bonus: {
           value: characteristic.bonus,
           type: "number",
+          readOnly: true,
+          description: "Bonus Cech jest wyliczany automatycznie z grantów.",
+          state: "granted",
           ariaLabel: `${characteristicKey} bonus`,
-          onChange: (next) =>
-            updateCharacteristic(characteristicKey, {
-              bonus: Number(next) || 0,
-            }),
         },
         development: {
           value: characteristic.development,
