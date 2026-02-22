@@ -456,6 +456,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   }, [originId, originName, raceBook]);
 
   const normalizedBookQuery = bookQuery.trim().toLowerCase();
+  const isBookSearchActive = normalizedBookQuery.length > 0;
 
   const allBookCandidates = useMemo<AbilityBookCandidate[]>(() => {
     const raceOriginCandidates = selectedOrigin
@@ -529,6 +530,20 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     hideAddedBookAbilities,
     addedAbilityIdentitySet,
   ]);
+
+  const flatBookSearchCandidates = useMemo(
+    () =>
+      [...filteredBookCandidates].sort((a, b) => {
+        if (a.sourceType !== b.sourceType) {
+          return a.sourceType === "race" ? -1 : 1;
+        }
+        if ((a.school ?? "") !== (b.school ?? "")) {
+          return (a.school ?? "").localeCompare(b.school ?? "", "pl");
+        }
+        return a.name.localeCompare(b.name, "pl");
+      }),
+    [filteredBookCandidates],
+  );
 
   const filteredRaceBookCandidates = useMemo(
     () =>
@@ -870,71 +885,105 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
                   </Text>
                 ) : null}
                 <ScrollArea h={520} type="always" offsetScrollbars>
-                  <Tabs
-                    value={bookTab}
-                    onChange={(value) => setBookTab(value || "race")}
-                  >
-                    <Tabs.List>
-                      <Tabs.Tab value="race">Rasowe</Tabs.Tab>
-                      {schoolTabNames.map((schoolName) => (
-                        <Tabs.Tab key={schoolName} value={schoolName}>
-                          {schoolName}
-                        </Tabs.Tab>
-                      ))}
-                    </Tabs.List>
-
-                    <Tabs.Panel value="race" pt="sm">
-                      <Stack gap="md">
-                        {raceBookCircles.length === 0 ? (
-                          <Text size="sm" c="dimmed">
-                            Nie znaleziono zdolności rasowych dla wybranych
-                            filtrów.
-                          </Text>
-                        ) : (
-                          raceBookCircles.map((circleGroup) => (
-                            <AbilityCircleBlock
-                              key={`race-${circleGroup.circle}`}
-                              school="race"
-                              circleGroup={circleGroup}
-                              addedAbilityIdentitySet={addedAbilityIdentitySet}
-                              hoveredBookKey={hoveredBookKey}
-                              setHoveredBookKey={handleSetHoveredBookKey}
-                              onSelectCandidate={applyAbilityFromBook}
+                  {isBookSearchActive ? (
+                    <Stack gap="sm" pt="xs">
+                      {flatBookSearchCandidates.length === 0 ? (
+                        <Text size="sm" c="dimmed">
+                          Brak zdolności pasujących do wyszukania.
+                        </Text>
+                      ) : (
+                        flatBookSearchCandidates.map((candidate, index) => {
+                          const key = `search-${candidate.sourceType}-${candidate.id ?? candidate.name}-${index}`;
+                          const isAlreadyAdded = addedAbilityIdentitySet.has(
+                            getAbilityIdentityKey(
+                              candidate.id ?? undefined,
+                              candidate.name,
+                            ),
+                          );
+                          return (
+                            <AbilityBookItem
+                              key={key}
+                              candidate={candidate}
+                              isAlreadyAdded={isAlreadyAdded}
+                              isHovered={hoveredBookKey === key}
+                              onHoverStart={() => setHoveredBookKey(key)}
+                              onHoverEnd={() => setHoveredBookKey(null)}
+                              onSelect={() => applyAbilityFromBook(candidate)}
                             />
-                          ))
-                        )}
-                      </Stack>
-                    </Tabs.Panel>
+                          );
+                        })
+                      )}
+                    </Stack>
+                  ) : (
+                    <Tabs
+                      value={bookTab}
+                      onChange={(value) => setBookTab(value || "race")}
+                    >
+                      <Tabs.List>
+                        <Tabs.Tab value="race">Rasowe</Tabs.Tab>
+                        {schoolTabNames.map((schoolName) => (
+                          <Tabs.Tab key={schoolName} value={schoolName}>
+                            {schoolName}
+                          </Tabs.Tab>
+                        ))}
+                      </Tabs.List>
 
-                    {schoolTabNames.map((schoolName) => (
-                      <Tabs.Panel key={schoolName} value={schoolName} pt="sm">
+                      <Tabs.Panel value="race" pt="sm">
                         <Stack gap="md">
-                          {(classBookCirclesBySchool[schoolName] ?? [])
-                            .length === 0 ? (
+                          {raceBookCircles.length === 0 ? (
                             <Text size="sm" c="dimmed">
-                              Brak zdolności w tej szkole dla wybranych filtrów.
+                              Nie znaleziono zdolności rasowych dla wybranych
+                              filtrów.
                             </Text>
                           ) : (
-                            (classBookCirclesBySchool[schoolName] ?? []).map(
-                              (circleGroup) => (
-                                <AbilityCircleBlock
-                                  key={`${schoolName}-${circleGroup.circle}`}
-                                  school={schoolName}
-                                  circleGroup={circleGroup}
-                                  addedAbilityIdentitySet={
-                                    addedAbilityIdentitySet
-                                  }
-                                  hoveredBookKey={hoveredBookKey}
-                                  setHoveredBookKey={handleSetHoveredBookKey}
-                                  onSelectCandidate={applyAbilityFromBook}
-                                />
-                              ),
-                            )
+                            raceBookCircles.map((circleGroup) => (
+                              <AbilityCircleBlock
+                                key={`race-${circleGroup.circle}`}
+                                school="race"
+                                circleGroup={circleGroup}
+                                addedAbilityIdentitySet={
+                                  addedAbilityIdentitySet
+                                }
+                                hoveredBookKey={hoveredBookKey}
+                                setHoveredBookKey={handleSetHoveredBookKey}
+                                onSelectCandidate={applyAbilityFromBook}
+                              />
+                            ))
                           )}
                         </Stack>
                       </Tabs.Panel>
-                    ))}
-                  </Tabs>
+
+                      {schoolTabNames.map((schoolName) => (
+                        <Tabs.Panel key={schoolName} value={schoolName} pt="sm">
+                          <Stack gap="md">
+                            {(classBookCirclesBySchool[schoolName] ?? [])
+                              .length === 0 ? (
+                              <Text size="sm" c="dimmed">
+                                Brak zdolności w tej szkole dla wybranych
+                                filtrów.
+                              </Text>
+                            ) : (
+                              (classBookCirclesBySchool[schoolName] ?? []).map(
+                                (circleGroup) => (
+                                  <AbilityCircleBlock
+                                    key={`${schoolName}-${circleGroup.circle}`}
+                                    school={schoolName}
+                                    circleGroup={circleGroup}
+                                    addedAbilityIdentitySet={
+                                      addedAbilityIdentitySet
+                                    }
+                                    hoveredBookKey={hoveredBookKey}
+                                    setHoveredBookKey={handleSetHoveredBookKey}
+                                    onSelectCandidate={applyAbilityFromBook}
+                                  />
+                                ),
+                              )
+                            )}
+                          </Stack>
+                        </Tabs.Panel>
+                      ))}
+                    </Tabs>
+                  )}
                 </ScrollArea>
               </Stack>
             </Paper>
