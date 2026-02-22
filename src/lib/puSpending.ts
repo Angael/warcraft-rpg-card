@@ -1,4 +1,6 @@
+import { getClassStartingData } from "@/data/starting/classStartingData";
 import { resolveAbility } from "@/lib/abilityCatalog";
+import { calculateTotalBasicPU } from "@/lib/calculations";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 
@@ -54,12 +56,6 @@ export interface ComputedPUSpending {
       bought: boolean;
     }>;
   };
-}
-
-export interface AllocatedPUSpending {
-  spentPU: number;
-  spentBasicPU: number;
-  overflowBasicToPU: number;
 }
 
 const getMaxGrantedSkillRank = (
@@ -163,10 +159,24 @@ export const calculateComputedPUSpending = (
     0,
   );
 
+  const classFreeBasicPU =
+    getClassStartingData(character.classId)?.freePUBasic ?? 0;
+  const totalBasicPU = calculateTotalBasicPU(
+    character.experience.level,
+    classFreeBasicPU + (character.talentPointBonuses.freeBasicPu ?? 0),
+  );
+  const spentBasicPU = Math.min(basicSkills, totalBasicPU);
+  const overflowBasicToPU = Math.max(0, basicSkills - totalBasicPU);
+  const totalSpentPU =
+    characteristics +
+    battleSkills +
+    advancedSkills +
+    abilities +
+    overflowBasicToPU;
+
   return {
-    totalSpentPU:
-      characteristics + battleSkills + basicSkills + advancedSkills + abilities,
-    spentBasicPU: basicSkills,
+    totalSpentPU,
+    spentBasicPU,
     breakdown: {
       characteristics,
       battleSkills,
@@ -182,29 +192,5 @@ export const calculateComputedPUSpending = (
         .filter((entry) => entry.paidCost > 0 || entry.bought || entry.granted)
         .sort((a, b) => a.name.localeCompare(b.name, "pl-PL")),
     },
-  };
-};
-
-// Why: basic-skill spending should consume basic-only PU first; only overflow
-// should consume general PU.
-export const allocatePUSpendingToPools = (
-  spending: ComputedPUSpending,
-  totalBasicPU: number,
-): AllocatedPUSpending => {
-  const basicPool = Math.max(0, Math.floor(totalBasicPU));
-  const basicSkillCost = spending.breakdown.basicSkills;
-  const spentBasicPU = Math.min(basicSkillCost, basicPool);
-  const overflowBasicToPU = Math.max(0, basicSkillCost - basicPool);
-  const spentPU =
-    spending.breakdown.characteristics +
-    spending.breakdown.battleSkills +
-    spending.breakdown.advancedSkills +
-    spending.breakdown.abilities +
-    overflowBasicToPU;
-
-  return {
-    spentPU,
-    spentBasicPU,
-    overflowBasicToPU,
   };
 };

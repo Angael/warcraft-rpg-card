@@ -1,9 +1,6 @@
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
-import {
-  allocatePUSpendingToPools,
-  calculateComputedPUSpending,
-} from "./puSpending";
+import { calculateComputedPUSpending } from "./puSpending";
 
 describe("calculateComputedPUSpending", () => {
   it("calculates characteristic, skill and ability spending breakdown", () => {
@@ -29,8 +26,8 @@ describe("calculateComputedPUSpending", () => {
     expect(result.breakdown.basicSkills).toBe(4);
     expect(result.breakdown.advancedSkills).toBe(4);
     expect(result.breakdown.abilities).toBe(2);
-    expect(result.spentBasicPU).toBe(4);
-    expect(result.totalSpentPU).toBe(19);
+    expect(result.spentBasicPU).toBe(3);
+    expect(result.totalSpentPU).toBe(16);
   });
 
   it("does not charge PU for skill ranks fully covered by grants", () => {
@@ -169,12 +166,10 @@ describe("calculateComputedPUSpending", () => {
     character.skills.akrobatyka = { rank: 2 }; // basic cost 2
 
     const spending = calculateComputedPUSpending(character);
-    const allocated = allocatePUSpendingToPools(spending, 3);
 
     expect(spending.breakdown.basicSkills).toBe(2);
-    expect(allocated.spentBasicPU).toBe(2);
-    expect(allocated.overflowBasicToPU).toBe(0);
-    expect(allocated.spentPU).toBe(0);
+    expect(spending.spentBasicPU).toBe(2);
+    expect(spending.totalSpentPU).toBe(0);
   });
 
   it("spills basic skill spending into general PU only after basic pool is exhausted", () => {
@@ -183,12 +178,10 @@ describe("calculateComputedPUSpending", () => {
     character.skills.parada = { rank: 1 }; // battle cost 1
 
     const spending = calculateComputedPUSpending(character);
-    const allocated = allocatePUSpendingToPools(spending, 2);
 
     expect(spending.breakdown.basicSkills).toBe(4);
     expect(spending.breakdown.battleSkills).toBe(1);
-    expect(allocated.spentBasicPU).toBe(2);
-    expect(allocated.overflowBasicToPU).toBe(2);
-    expect(allocated.spentPU).toBe(3); // battle 1 + overflow 2
+    expect(spending.spentBasicPU).toBe(3); // wojownik starts with 3 basic PU
+    expect(spending.totalSpentPU).toBe(2); // battle 1 + overflow 1
   });
 });
