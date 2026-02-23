@@ -10,3 +10,4 @@
     - toggle Tryb Walki skompaktowany z ekranu /stats.
     - paski resources jako Slider z mantine dla prostszej modyfikacji i mniej zużytej przestrzeni.
     - Na dole powinno być guziki do exportu i importu postaci, i guzik do tworzenia nowej postaci.
+- [ ] Sekcja/Tab z istotami które można przywołać albo z nimi walczyć. Powinna być przeszukiwalna. Przykład istoty to Sadzonka ze zdolności "Sadzonki", można znaleźć ją w źródłówym materiale txt. Istoty mają kompletny zestaw statystyk.
