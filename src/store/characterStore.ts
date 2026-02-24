@@ -109,6 +109,11 @@ const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
 };
 
+const normalizeNonNegativeValue = (value: number): number => {
+  if (!Number.isFinite(value)) return 0;
+  return Math.max(0, value);
+};
+
 const normalizePathDecisionRecord = (
   record: PathDecisionRecord,
 ): PathDecisionRecord => ({
@@ -378,6 +383,28 @@ const applyDerivedFields = (character: Character): Character => {
       maxHealthBonus: character.resources.maxHealthBonus ?? 0,
       maxEnergyBonus: character.resources.maxEnergyBonus ?? 0,
       maxStaminaBonus: character.resources.maxStaminaBonus ?? 0,
+      maxPreparationPoints: normalizeNonNegativeValue(
+        character.resources.maxPreparationPoints ??
+          character.resources.preparationPoints,
+      ),
+      maxDestinyPoints: normalizeNonNegativeValue(
+        character.resources.maxDestinyPoints ??
+          character.resources.destinyPoints,
+      ),
+      preparationPoints: Math.min(
+        normalizeNonNegativeValue(character.resources.preparationPoints),
+        normalizeNonNegativeValue(
+          character.resources.maxPreparationPoints ??
+            character.resources.preparationPoints,
+        ),
+      ),
+      destinyPoints: Math.min(
+        normalizeNonNegativeValue(character.resources.destinyPoints),
+        normalizeNonNegativeValue(
+          character.resources.maxDestinyPoints ??
+            character.resources.destinyPoints,
+        ),
+      ),
       other: character.resources.other ?? { name: "", current: 0, max: 0 },
     },
     combatStats: {
@@ -793,11 +820,15 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     updatePreparationPoints: (points) =>
       set((state) => {
+        const normalizedPoints = normalizeNonNegativeValue(points);
+        const maxPoints = normalizeNonNegativeValue(
+          state.character.resources.maxPreparationPoints,
+        );
         const newCharacter = {
           ...state.character,
           resources: {
             ...state.character.resources,
-            preparationPoints: points,
+            preparationPoints: Math.min(normalizedPoints, maxPoints),
           },
         };
         debouncedSaveToStorage(newCharacter);
@@ -806,9 +837,16 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     updateDestinyPoints: (points) =>
       set((state) => {
+        const normalizedPoints = normalizeNonNegativeValue(points);
+        const maxPoints = normalizeNonNegativeValue(
+          state.character.resources.maxDestinyPoints,
+        );
         const newCharacter = {
           ...state.character,
-          resources: { ...state.character.resources, destinyPoints: points },
+          resources: {
+            ...state.character.resources,
+            destinyPoints: Math.min(normalizedPoints, maxPoints),
+          },
         };
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };

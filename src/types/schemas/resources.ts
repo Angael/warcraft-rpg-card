@@ -27,6 +27,8 @@ export const resourcesSchema = type({
   maxStaminaBonus: "number", // Stały bonus do maksymalnej Kondycji
   preparationPoints: "number>=0", // Punkty Przygotowania
   destinyPoints: "number>=0", // Punkty Przeznaczenia
+  maxPreparationPoints: "number>=0", // Maksymalna liczba Punktów Przygotowania
+  maxDestinyPoints: "number>=0", // Maksymalna liczba Punktów Przeznaczenia
   other: namedResourceSchema, // Inny zasób użytkownika
 });
 
@@ -43,5 +45,7 @@ export const createDefaultResources = (): Resources => ({
   maxStaminaBonus: 0,
   preparationPoints: 1.5,
   destinyPoints: 3,
+  maxPreparationPoints: 1.5,
+  maxDestinyPoints: 3,
   other: { name: "", current: 0, max: 0 },
 });

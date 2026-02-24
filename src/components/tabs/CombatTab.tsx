@@ -1,5 +1,4 @@
 import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
-import { ResourcesPanel } from "@/components/ResourcesPanel";
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { UiTile } from "@/components/UiTile";
 import {
@@ -19,7 +18,6 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Badge,
-  Button,
   Grid,
   NumberInput,
   Stack,
@@ -28,7 +26,7 @@ import {
   Title,
   Tooltip,
 } from "@mantine/core";
-import { HeartPulse, Shield, Swords, Target } from "lucide-react";
+import { Shield, Swords, Target } from "lucide-react";
 
 const formatStat = (value: number) => value.toFixed(1);
 
@@ -105,23 +103,10 @@ export function CombatTab() {
   const armorPieces = useCharacterStore(
     (state) => state.character.equipment.armor,
   );
-  const health = useCharacterStore((state) => state.character.resources.health);
-  const energy = useCharacterStore((state) => state.character.resources.energy);
-  const energyName = useCharacterStore(
-    (state) => state.character.resources.energyName,
-  );
-  const stamina = useCharacterStore(
-    (state) => state.character.resources.stamina,
-  );
-  const other = useCharacterStore((state) => state.character.resources.other);
   const experience = useCharacterStore((state) => state.character.experience);
   const character = useCharacterStore((state) => state.character);
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
-  );
-  const updateResource = useCharacterStore((state) => state.updateResource);
-  const updateOtherResource = useCharacterStore(
-    (state) => state.updateOtherResource,
   );
   const updateCombatStats = useCharacterStore(
     (state) => state.updateCombatStats,
@@ -279,14 +264,6 @@ export function CombatTab() {
     },
   ];
 
-  const resetResourcesToMax = () => {
-    updateResource("health", { current: health.max });
-    const useGniew = energyName.toLocaleLowerCase("pl-PL") === "gniew";
-    updateResource("energy", { current: useGniew ? 0 : energy.max });
-    updateResource("stamina", { current: stamina.max });
-    updateOtherResource({ current: other.max });
-  };
-
   return (
     <Stack gap="lg">
       <Grid>
@@ -322,19 +299,6 @@ export function CombatTab() {
           </UiTile>
         </Grid.Col>
       </Grid>
-
-      <UiTile
-        title="Zasoby"
-        titleIcon={<HeartPulse size={18} />}
-        collapsible={false}
-        rightSection={
-          <Button size="xs" variant="light" onClick={resetResourcesToMax}>
-            Reset
-          </Button>
-        }
-      >
-        <ResourcesPanel />
-      </UiTile>
 
       <UiTile
         title="Statystyki walki"
