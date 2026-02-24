@@ -2,7 +2,6 @@ import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
 import { ResourcesPanel } from "@/components/ResourcesPanel";
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { UiTile } from "@/components/UiTile";
-
 import { WeaponsTable } from "@/components/WeaponsTable";
 import {
   calculateCourage,
@@ -19,23 +18,17 @@ import {
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { useUiStore } from "@/store/uiStore";
 import {
   Badge,
   Button,
-  Card,
   Grid,
-  Group,
   NumberInput,
   Stack,
-  Switch,
   Table,
   Text,
   Title,
   Tooltip,
 } from "@mantine/core";
-import { BarChart3, Swords } from "lucide-react";
-import { useState } from "react";
 
 const formatStat = (value: number) => value.toFixed(1);
 
@@ -63,9 +56,9 @@ function StatTable({ title, rows }: StatTableProps) {
         withColumnBorders
         striped={false}
         highlightOnHover={false}
-        verticalSpacing={4}
-        horizontalSpacing="xs"
-        fz="xs"
+        verticalSpacing={6}
+        horizontalSpacing="sm"
+        fz="sm"
       >
         <Table.Tbody>
           {rows.map((row) => (
@@ -73,12 +66,12 @@ function StatTable({ title, rows }: StatTableProps) {
               <Table.Td fw={500}>
                 {row.tooltip ? (
                   <Tooltip label={row.tooltip} multiline maw={460} withArrow>
-                    <Text span fz="xs" style={{ cursor: "help" }}>
+                    <Text span fz="sm" style={{ cursor: "help" }}>
                       {row.label}
                     </Text>
                   </Tooltip>
                 ) : (
-                  <Text span fz="xs">
+                  <Text span fz="sm">
                     {row.label}
                   </Text>
                 )}
@@ -107,11 +100,6 @@ function StatTable({ title, rows }: StatTableProps) {
 }
 
 export function CombatTab() {
-  const [modeCardHovered, setModeCardHovered] = useState(false);
-  // Why: mode lives in store so switching tabs doesn't reset the preferred
-  // combat/statistics view during the same page session.
-  const fightMode = useUiStore((state) => state.combatViewMode === "fight");
-  const setCombatViewMode = useUiStore((state) => state.setCombatViewMode);
   const combatStats = useCharacterStore((state) => state.character.combatStats);
   const skills = useCharacterStore((state) => state.character.skills);
   const armorPieces = useCharacterStore(
@@ -159,6 +147,7 @@ export function CombatTab() {
     const reference = getSkillReferenceByName(name);
     return reference ? getSkillBonusForRank(reference, rank) : 0;
   };
+
   const withEquation = (description: string, equation: string): string =>
     `${description}\n\nRównanie: ${equation}`;
   const withSkillEquation = (skillName: string, equation: string): string => {
@@ -300,167 +289,49 @@ export function CombatTab() {
 
   return (
     <Stack gap="lg">
-      <Card
-        component="button"
-        type="button"
-        withBorder
-        padding="md"
-        onClick={() => setCombatViewMode(fightMode ? "stats" : "fight")}
-        onMouseEnter={() => setModeCardHovered(true)}
-        onMouseLeave={() => setModeCardHovered(false)}
-        style={{
-          transition:
-            "border-color 160ms ease, box-shadow 160ms ease, background-position 220ms ease",
-          borderColor: fightMode
-            ? "var(--mantine-color-orange-4)"
-            : "var(--mantine-color-gray-3)",
-          boxShadow: modeCardHovered
-            ? `0 0 0 2px ${
-                fightMode
-                  ? "var(--mantine-color-orange-4)"
-                  : "var(--mantine-color-blue-4)"
-              }`
-            : `0 0 0 1px ${
-                fightMode
-                  ? "var(--mantine-color-orange-2)"
-                  : "var(--mantine-color-blue-2)"
-              }`,
-          background: fightMode
-            ? "linear-gradient(120deg, var(--mantine-color-red-1), var(--mantine-color-orange-1) 45%, var(--mantine-color-yellow-0))"
-            : "linear-gradient(120deg, var(--mantine-color-blue-0), var(--mantine-color-gray-0) 55%, var(--mantine-color-cyan-0))",
-          backgroundSize: "140% 140%",
-          backgroundPosition: modeCardHovered ? "82% 50%" : "0% 50%",
-          cursor: "pointer",
-          textAlign: "left",
-        }}
-      >
-        <Group justify="space-between" align="center" wrap="nowrap">
-          <div style={{ flex: 1 }}>
-            <Group gap="md" wrap="nowrap">
-              {fightMode ? (
-                <Swords
-                  size={38}
-                  color="var(--mantine-color-red-7)"
-                  style={{ flexShrink: 0 }}
-                />
-              ) : (
-                <BarChart3
-                  size={38}
-                  color="var(--mantine-color-blue-7)"
-                  style={{ flexShrink: 0 }}
-                />
-              )}
-              <div>
-                <Title order={3}>
-                  {fightMode ? "Tryb walki aktywny" : "Tryb statystyk aktywny"}
-                </Title>
-                <Text size="sm" c={fightMode ? "red.7" : "dimmed"}>
-                  {fightMode
-                    ? "Widok bojowy: szybki dostęp do zasobów i statystyk walki."
-                    : "Widok pełny: cechy, pochodne statystyki i planowanie postaci."}
-                </Text>
-                <Text size="xs" c={fightMode ? "red.6" : "gray.6"} mt={4}>
-                  Kliknij kartę, aby przełączyć tryb.
-                </Text>
-              </div>
-            </Group>
-          </div>
-          <div
-            onClick={(event) => event.stopPropagation()}
-            onKeyDown={(event) => event.stopPropagation()}
+      <Grid>
+        <Grid.Col span={{ base: 12, md: 8 }}>
+          <UiTile title="Cechy" collapsible={false}>
+            <Stack gap="md">
+              <CharacteristicsGrid />
+              <SkillPointsPanel
+                title="PU i PU Podst. pod rozwój cech"
+                inspectable={false}
+              />
+            </Stack>
+          </UiTile>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, md: 4 }}>
+          <UiTile
+            title="Statystyki pochodne i umiejętności bitewne"
+            collapsible={false}
           >
-            <Switch
-              size="md"
-              checked={fightMode}
-              onChange={(event) =>
-                setCombatViewMode(
-                  event.currentTarget.checked ? "fight" : "stats",
-                )
-              }
-              aria-label="Przełącz tryb walki"
-            />
-          </div>
-        </Group>
-      </Card>
+            <Grid gutter="md">
+              <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
+                <StatTable title="Zasięgi" rows={rangesRows} />
+              </Grid.Col>
+              <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
+                <StatTable title="Reakcje" rows={reactionsRows} />
+              </Grid.Col>
+              <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
+                <StatTable title="Pozostałe" rows={otherRows} />
+              </Grid.Col>
+            </Grid>
+          </UiTile>
+        </Grid.Col>
+      </Grid>
 
-      {fightMode ? (
-        <UiTile
-          title="Zasoby"
-          collapsible={false}
-          rightSection={
-            <Button size="xs" variant="light" onClick={resetResourcesToMax}>
-              Reset
-            </Button>
-          }
-        >
-          <ResourcesPanel />
-        </UiTile>
-      ) : null}
-
-      {!fightMode ? (
-        <Grid>
-          <Grid.Col span={{ base: 12, md: 8 }}>
-            <UiTile title="Cechy" collapsible={false}>
-              <Stack gap="md">
-                <CharacteristicsGrid />
-                <SkillPointsPanel
-                  title="PU i PU Podst. pod rozwój cech"
-                  inspectable={false}
-                />
-              </Stack>
-            </UiTile>
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, md: 4 }}>
-            <UiTile
-              title="Statystyki pochodne i umiejętności bitewne"
-              collapsible={false}
-            >
-              <Grid gutter="md">
-                <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
-                  <StatTable title="Zasięgi" rows={rangesRows} />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
-                  <StatTable title="Reakcje" rows={reactionsRows} />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
-                  <StatTable title="Pozostałe" rows={otherRows} />
-                </Grid.Col>
-              </Grid>
-            </UiTile>
-          </Grid.Col>
-        </Grid>
-      ) : (
-        <UiTile
-          title="Statystyki pochodne i umiejętności bitewne"
-          collapsible={false}
-        >
-          <Grid gutter="md">
-            <Grid.Col span={{ base: 12, md: 4 }}>
-              <StatTable title="Zasięgi" rows={rangesRows} />
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, md: 5 }}>
-              <StatTable title="Reakcje" rows={reactionsRows} />
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, md: 3 }}>
-              <StatTable title="Pozostałe" rows={otherRows} />
-            </Grid.Col>
-          </Grid>
-        </UiTile>
-      )}
-
-      {!fightMode ? (
-        <UiTile
-          title="Zasoby"
-          collapsible={false}
-          rightSection={
-            <Button size="xs" variant="light" onClick={resetResourcesToMax}>
-              Reset
-            </Button>
-          }
-        >
-          <ResourcesPanel />
-        </UiTile>
-      ) : null}
+      <UiTile
+        title="Zasoby"
+        collapsible={false}
+        rightSection={
+          <Button size="xs" variant="light" onClick={resetResourcesToMax}>
+            Reset
+          </Button>
+        }
+      >
+        <ResourcesPanel />
+      </UiTile>
 
       <UiTile title="Statystyki walki" collapsible={false}>
         <Grid gutter="md" align="flex-end">

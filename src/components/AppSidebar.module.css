@@ -1,0 +1,78 @@
+.sidebarColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 16px;
+  padding-right: 2px;
+}
+
+.sidebarActions {
+  margin-top: auto;
+}
+
+.hiddenFileInput {
+  display: none;
+}
+
+.hideOnCompact {
+  display: block;
+}
+
+.battleButton {
+  width: 100%;
+  border: 1px solid rgba(145, 83, 28, 0.34);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 182, 90, 0.2),
+    rgba(220, 98, 45, 0.16) 45%,
+    rgba(110, 44, 23, 0.2)
+  );
+  color: #61331a;
+  transition: transform 180ms ease, box-shadow 220ms ease, border-color 180ms
+    ease, background-position 220ms ease;
+  background-size: 170% 170%;
+  padding: 0.52rem 0.9rem;
+}
+
+.battleButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(170, 77, 27, 0.2);
+  border-color: rgba(170, 77, 27, 0.5);
+}
+
+.battleButtonActive {
+  border-color: rgba(186, 74, 23, 0.68);
+  box-shadow: 0 0 0 1px rgba(220, 88, 36, 0.65), 0 0 24px
+    rgba(240, 110, 45, 0.4), 0 8px 24px rgba(184, 72, 30, 0.25);
+  background: linear-gradient(
+    140deg,
+    rgba(255, 209, 112, 0.35),
+    rgba(247, 128, 55, 0.28) 40%,
+    rgba(163, 58, 28, 0.33)
+  );
+  color: #4a2212;
+}
+
+.battleButtonActive:hover {
+  transform: none;
+  border-color: rgba(186, 74, 23, 0.68);
+  box-shadow: 0 0 0 1px rgba(220, 88, 36, 0.65), 0 0 24px
+    rgba(240, 110, 45, 0.4), 0 8px 24px rgba(184, 72, 30, 0.25);
+}
+
+@media (max-width: 992px) {
+  .sidebarColumn {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .sidebarActions {
+    margin-top: 0;
+  }
+
+  .hideOnCompact {
+    display: none;
+  }
+}

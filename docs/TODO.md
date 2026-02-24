@@ -4,8 +4,8 @@
 - [ ] Dynamiczna liczba tabów. Jak ktoś ma herbalizm, to powinien dostawać stronę o ziołach, szukaniu ich, zadaniach i notatkach z nimi związanych.
 - [ ] Notatki - Powinny być całe klikalne, przeszukiwalne, mieć daty utworzenia, tytuły i treści. Powinno być ich więcej niż jedne "Notatki". Stare pole powinno być migrowane do nowego systemu, a potem usunięte.
   - [ ] Notatki powinny używać non controlled flow, bo pisanie w nich z jakiegoś powodu laguje lekko.
-- [ ] UI - powinno być na całą szerokość 1080p ekranu.
-  - [ ] Po lewej powinien być pasek z 
+- [x] UI - powinno być na całą szerokość 1080p ekranu.
+  - [x] Po lewej powinien być pasek z 
     - imieniem, portretem
     - toggle Tryb Walki skompaktowany z ekranu /stats.
     - paski resources jako Slider z mantine dla prostszej modyfikacji i mniej zużytej przestrzeni.

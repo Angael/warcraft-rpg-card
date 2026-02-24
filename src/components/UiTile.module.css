@@ -1,0 +1,26 @@
+.headerMain {
+  display: grid;
+  gap: 2px;
+}
+
+.titleLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.titleIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(118, 72, 38, 0.12);
+  color: #6f3b1f;
+  flex-shrink: 0;
+}
+
+.body {
+  margin-top: 12px;
+}

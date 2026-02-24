@@ -1,5 +1,5 @@
+import { PanelCard } from "@/components/ui/PanelCard";
 import {
-  Card,
   type CardProps,
   Collapse,
   Group,
@@ -10,9 +10,11 @@ import {
 } from "@mantine/core";
 import { ChevronDown } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import classes from "./UiTile.module.css";
 
 interface UiTileProps extends CardProps {
   title?: string;
+  titleIcon?: ReactNode;
   titleProps?: Omit<TitleProps, "children">;
   titleAddon?: ReactNode;
   description?: string;
@@ -24,6 +26,7 @@ interface UiTileProps extends CardProps {
 
 export function UiTile({
   title,
+  titleIcon,
   titleProps,
   titleAddon,
   description,
@@ -36,13 +39,16 @@ export function UiTile({
   const [expanded, setExpanded] = useState(defaultExpanded);
 
   const titleContent = title ? (
-    <div>
-      <Group gap="xs" wrap="wrap">
+    <div className={classes.headerMain}>
+      <div className={classes.titleLine}>
+        {titleIcon ? (
+          <span className={classes.titleIcon}>{titleIcon}</span>
+        ) : null}
         <Title order={3} {...titleProps}>
           {title}
         </Title>
         {titleAddon}
-      </Group>
+      </div>
       {description ? (
         <Text size="sm" c="dimmed">
           {description}
@@ -85,12 +91,16 @@ export function UiTile({
     </Group>
   ) : null;
 
-  const body = title ? <div className="mt-3">{children}</div> : children;
+  const body = title ? (
+    <div className={classes.body}>{children}</div>
+  ) : (
+    children
+  );
 
   return (
-    <Card withBorder padding="md" {...cardProps}>
+    <PanelCard padding="md" {...cardProps}>
       {header}
       {collapsible ? <Collapse in={expanded}>{body}</Collapse> : body}
-    </Card>
+    </PanelCard>
   );
 }

@@ -8,7 +8,6 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,
-  Avatar,
   Box,
   Button,
   Grid,
@@ -25,6 +24,7 @@ import {
 } from "@mantine/core";
 import { Edit3 } from "lucide-react";
 import { useState } from "react";
+import classes from "./InfoTab.module.css";
 
 export function InfoTab() {
   const name = useCharacterStore((state) => state.character.name);
@@ -56,7 +56,6 @@ export function InfoTab() {
     useState(false);
   const [identityModalOpened, setIdentityModalOpened] = useState(false);
   const [characterImageDraft, setCharacterImageDraft] = useState("");
-  const [isCharacterImageHovered, setIsCharacterImageHovered] = useState(false);
   const [nameDraft, setNameDraft] = useState(name);
   const [genderDraft, setGenderDraft] = useState(physicalAttributes.gender);
   const race = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? "";
@@ -169,50 +168,23 @@ export function InfoTab() {
           <UnstyledButton
             type="button"
             onClick={openCharacterImageModal}
-            onMouseEnter={() => setIsCharacterImageHovered(true)}
-            onMouseLeave={() => setIsCharacterImageHovered(false)}
-            style={{
-              width: "100%",
-              height: "100%",
-              minHeight: 220,
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              overflow: "hidden",
-              borderRadius: 4,
-            }}
+            className={classes.characterImageButton}
           >
             {characterImageUrl ? (
               <img
                 src={characterImageUrl}
                 alt={name || "Obraz postaci"}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  borderRadius: 4,
-                  transform: isCharacterImageHovered
-                    ? "scale(1.04)"
-                    : "scale(1)",
-                  transition: "transform 220ms cubic-bezier(0.2, 0.65, 0.3, 1)",
-                }}
+                className={classes.characterImage}
               />
             ) : (
-              <Avatar
-                alt={name || "Obraz postaci"}
-                size={120}
-                radius="xl"
-                color="gray.6"
-                style={{
-                  transform: isCharacterImageHovered
-                    ? "scale(1.06)"
-                    : "scale(1)",
-                  transition: "transform 220ms cubic-bezier(0.2, 0.65, 0.3, 1)",
-                }}
-              >
-                {characterImageInitial}
-              </Avatar>
+              <div className={classes.characterPlaceholder}>
+                <span className={classes.placeholderRune} aria-hidden="true">
+                  ⚔
+                </span>
+                <span className={classes.placeholderInitial}>
+                  {characterImageInitial}
+                </span>
+              </div>
             )}
           </UnstyledButton>
         </Grid.Col>

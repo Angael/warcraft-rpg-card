@@ -1,3 +1,4 @@
+import { PanelCard } from "@/components/ui/PanelCard";
 import {
   type RaceAbilityBookEntry,
   getOriginId,
@@ -70,16 +71,17 @@ import {
   Radio,
   Select,
   Stack,
-  Stepper,
   Text,
   TextInput,
-  Title,
   Tooltip,
 } from "@mantine/core";
+import { BookOpen } from "lucide-react";
 import { memo, useCallback, useMemo, useState } from "react";
+import classes from "./CharacterCreationWizard.module.css";
 
 interface CharacterCreationWizardProps {
   onComplete: () => void;
+  importError?: string | null;
 }
 
 const BASE_CHARACTERISTIC_POOL = [14, 16, 18, 18, 20, 20, 22, 22, 24] as const;
@@ -277,6 +279,7 @@ function ClassAdvancedSkillChoice({
 
 export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   onComplete,
+  importError,
 }: CharacterCreationWizardProps) {
   const [active, setActive] = useState(0);
   const isDevMode = import.meta.env.DEV;
@@ -695,458 +698,514 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     onComplete();
   };
 
+  const stepMeta = [
+    { title: "Rasa", description: "Wybierz rasę" },
+    { title: "Pochodzenie", description: "Wybierz pochodzenie" },
+    { title: "Klasa", description: "Wybierz klasę" },
+    { title: "Ścieżka", description: "Wybierz ścieżkę" },
+    { title: "Cechy", description: "Rozdziel wartości bazowe" },
+    { title: "Podsumowanie", description: "Sprawdź wybory i utwórz postać" },
+  ] as const;
+
   return (
-    <Stack gap="lg" maw={720} mx="auto">
-      <Title order={2} ta="center">
-        Tworzenie postaci
-      </Title>
+    <Stack gap="lg" maw={860} mx="auto">
+      <PanelCard padding="md">
+        <Group justify="space-between" align="center" gap="md">
+          <Box>
+            <Text className={classes.overline}>Warcraft RPG 9.2.0</Text>
+            <Text fw={800} size="xl">
+              Kreator postaci
+            </Text>
+          </Box>
+          <Button
+            component="a"
+            href="/Warcraft-RPG-9.2.0.pdf"
+            download="Warcraft-RPG-9.2.0.pdf"
+            variant="light"
+            leftSection={<BookOpen size={16} />}
+          >
+            Pobierz podręcznik RPG
+          </Button>
+        </Group>
+      </PanelCard>
 
-      <Stepper
-        active={active}
-        onStepClick={setActive}
-        size="sm"
-        allowNextStepsSelect={false}
-      >
-        {/* Step 1: Race */}
-        <Stepper.Step label="Rasa" description="Wybierz rasę">
-          <Stack gap="md" mt="md">
-            <Select
-              key="creator-race-select"
-              label="Rasa"
-              placeholder="Wybierz rasę"
-              data={Object.entries(RACE_NAME).map(([id, name]) => ({
-                value: id,
-                label: name,
-              }))}
-              value={selectedRace}
-              onChange={(value) => handleRaceChange(value ?? "")}
-              searchable
-              clearable={false}
-            />
-            {showUntestedRaceAlert && (
-              <Alert
-                variant="light"
-                color="red"
-                title="Uwaga: rasa w trakcie testów"
-              >
-                Ta rasa nie jest jeszcze w pełni przetestowana. Przetestowane
-                rasy: Sethrakowie, Ludzie, Draenei.
-              </Alert>
-            )}
-            {raceData && raceAbilityBook && (
-              <BonusPreview
-                label="Bonusy rasowe"
-                stats={raceData.base.stats}
-                skills={raceData.base.skills}
-                abilities={raceAbilityBook.baseAbilities.map((a) => ({
-                  name: a.name,
-                  isPassive: a.isPassive,
-                }))}
-              />
-            )}
-          </Stack>
-        </Stepper.Step>
+      {importError && (
+        <Text c="red" size="sm">
+          {importError}
+        </Text>
+      )}
 
-        {/* Step 2: Origin */}
-        <Stepper.Step label="Pochodzenie" description="Wybierz pochodzenie">
-          <Stack gap="md" mt="md">
-            {originOptions.length > 0 ? (
-              <>
-                <Select
-                  key={`creator-origin-select-${selectedRace}`}
-                  label="Pochodzenie"
-                  placeholder="Wybierz pochodzenie"
-                  data={originOptions.map((origin) => ({
-                    value: origin.id,
-                    label: origin.name,
-                  }))}
-                  value={selectedOrigin}
-                  onChange={(value) => setSelectedOrigin(value ?? "")}
-                  searchable
-                  clearable
-                />
-                {originData && (
-                  <BonusPreview
-                    label="Bonusy z pochodzenia"
-                    stats={originData.stats}
-                    skills={originData.skills}
-                    abilities={originAbilities.map(
-                      (a: RaceAbilityBookEntry) => ({
-                        name: a.name,
-                        isPassive: a.isPassive,
-                      }),
-                    )}
-                  />
-                )}
-              </>
-            ) : (
-              <Text c="dimmed" ta="center" py="xl">
-                Wybrana rasa nie posiada wariantów pochodzenia. Przejdź dalej.
+      <PanelCard padding="lg">
+        <Stack gap="lg">
+          <Group justify="space-between" align="flex-start" gap="md">
+            <Box>
+              <Text className={classes.stepLabel}>
+                Krok {active + 1} z {stepMeta.length}
               </Text>
-            )}
-          </Stack>
-        </Stepper.Step>
+              <Text fw={700} size="lg">
+                {stepMeta[active].title}
+              </Text>
+              <Text size="sm" c="dimmed">
+                {stepMeta[active].description}
+              </Text>
+            </Box>
+            <Group gap={6} className={classes.stepDots}>
+              {stepMeta.map((step, index) => (
+                <button
+                  type="button"
+                  key={step.title}
+                  className={[
+                    classes.stepDot,
+                    index === active ? classes.stepDotActive : "",
+                    index < active ? classes.stepDotComplete : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                  onClick={() => {
+                    if (index <= active) setActive(index);
+                  }}
+                  aria-label={`Przejdź do kroku: ${step.title}`}
+                />
+              ))}
+            </Group>
+          </Group>
 
-        {/* Step 3: Class */}
-        <Stepper.Step label="Klasa" description="Wybierz klasę">
-          <Stack gap="md" mt="md">
-            <Select
-              key="creator-class-select"
-              label="Klasa"
-              placeholder="Wybierz klasę"
-              data={Object.entries(CLASS_NAME).map(([id, name]) => ({
-                value: id,
-                label: name,
-              }))}
-              value={selectedClass}
-              onChange={(value) => handleClassChange(value ?? "")}
-              searchable
-              clearable={false}
-            />
-            {showUntestedClassAlert && (
-              <Alert
-                variant="light"
-                color="red"
-                title="Uwaga: klasa w trakcie testów"
-              >
-                Ta klasa nie jest jeszcze w pełni przetestowana. Przetestowane
-                klasy: Druid, Wojownik, Łotr.
-              </Alert>
-            )}
-            {classStartingData && (
-              <>
+          {active === 0 && (
+            <Stack gap="md">
+              <Select
+                key="creator-race-select"
+                label="Rasa"
+                placeholder="Wybierz rasę"
+                data={Object.entries(RACE_NAME).map(([id, name]) => ({
+                  value: id,
+                  label: name,
+                }))}
+                value={selectedRace}
+                onChange={(value) => handleRaceChange(value ?? "")}
+                searchable
+                clearable={false}
+              />
+              {showUntestedRaceAlert && (
+                <Alert
+                  variant="light"
+                  color="red"
+                  title="Uwaga: rasa w trakcie testów"
+                >
+                  Ta rasa nie jest jeszcze w pełni przetestowana. Przetestowane
+                  rasy: Sethrakowie, Ludzie, Draenei.
+                </Alert>
+              )}
+              {raceData && raceAbilityBook && (
                 <BonusPreview
-                  label="Bonusy klasowe"
-                  stats={classStartingData.stats}
+                  label="Bonusy rasowe"
+                  stats={raceData.base.stats}
+                  skills={raceData.base.skills}
+                  abilities={raceAbilityBook.baseAbilities.map((a) => ({
+                    name: a.name,
+                    isPassive: a.isPassive,
+                  }))}
+                />
+              )}
+            </Stack>
+          )}
+
+          {active === 1 && (
+            <Stack gap="md">
+              {originOptions.length > 0 ? (
+                <>
+                  <Select
+                    key={`creator-origin-select-${selectedRace}`}
+                    label="Pochodzenie"
+                    placeholder="Wybierz pochodzenie"
+                    data={originOptions.map((origin) => ({
+                      value: origin.id,
+                      label: origin.name,
+                    }))}
+                    value={selectedOrigin}
+                    onChange={(value) => setSelectedOrigin(value ?? "")}
+                    searchable
+                    clearable
+                  />
+                  {originData && (
+                    <BonusPreview
+                      label="Bonusy z pochodzenia"
+                      stats={originData.stats}
+                      skills={originData.skills}
+                      abilities={originAbilities.map(
+                        (a: RaceAbilityBookEntry) => ({
+                          name: a.name,
+                          isPassive: a.isPassive,
+                        }),
+                      )}
+                    />
+                  )}
+                </>
+              ) : (
+                <Text c="dimmed" ta="center" py="xl">
+                  Wybrana rasa nie posiada wariantów pochodzenia. Przejdź dalej.
+                </Text>
+              )}
+            </Stack>
+          )}
+
+          {active === 2 && (
+            <Stack gap="md">
+              <Select
+                key="creator-class-select"
+                label="Klasa"
+                placeholder="Wybierz klasę"
+                data={Object.entries(CLASS_NAME).map(([id, name]) => ({
+                  value: id,
+                  label: name,
+                }))}
+                value={selectedClass}
+                onChange={(value) => handleClassChange(value ?? "")}
+                searchable
+                clearable={false}
+              />
+              {showUntestedClassAlert && (
+                <Alert
+                  variant="light"
+                  color="red"
+                  title="Uwaga: klasa w trakcie testów"
+                >
+                  Ta klasa nie jest jeszcze w pełni przetestowana. Przetestowane
+                  klasy: Druid, Wojownik, Łotr.
+                </Alert>
+              )}
+              {classStartingData && (
+                <>
+                  <BonusPreview
+                    label="Bonusy klasowe"
+                    stats={classStartingData.stats}
+                    skills={[
+                      ...classStartingData.basicSkills,
+                      ...classStartingData.combatSkills,
+                      ...classStartingData.advancedSkills,
+                    ]}
+                    abilities={classStarterAbilities.alwaysGranted.map((a) => ({
+                      name: a.name,
+                      isPassive: a.isPassive,
+                    }))}
+                  />
+                  {classStartingData.choiceStats && (
+                    <Paper p="sm" withBorder>
+                      <ClassStatChoice
+                        choiceStats={classStartingData.choiceStats}
+                        chosenStat={chosenStat}
+                        setChosenStat={setChosenStat}
+                      />
+                    </Paper>
+                  )}
+                  {classStarterAbilities.choiceGroup.length > 0 && (
+                    <Paper p="sm" withBorder>
+                      <ClassAbilityChoice
+                        choiceGroup={classStarterAbilities.choiceGroup}
+                        chosenAbility={chosenAbility}
+                        setChosenAbility={setChosenAbility}
+                      />
+                    </Paper>
+                  )}
+                  {classStartingData.advancedSkillChoice && (
+                    <Paper p="sm" withBorder>
+                      <ClassAdvancedSkillChoice
+                        advancedSkillChoice={
+                          classStartingData.advancedSkillChoice
+                        }
+                        advancedChoiceIdx={advancedChoiceIdx}
+                        setAdvancedChoiceIdx={setAdvancedChoiceIdx}
+                      />
+                    </Paper>
+                  )}
+                  {classStartingData.freePUBasic > 0 && (
+                    <Paper p="sm" withBorder>
+                      <Group gap="xs">
+                        <Text size="sm" fw={500}>
+                          Darmowe PU na umiejętności podstawowe:
+                        </Text>
+                        <Badge color="blue" size="lg">
+                          +{classStartingData.freePUBasic} PU
+                        </Badge>
+                      </Group>
+                      <Text size="xs" c="dimmed" mt={4}>
+                        Wydaj je ręcznie w zakładce Umiejętności po utworzeniu
+                        postaci.
+                      </Text>
+                    </Paper>
+                  )}
+                </>
+              )}
+            </Stack>
+          )}
+
+          {active === 3 && (
+            <Stack gap="md">
+              {pathOptions.length > 0 ? (
+                <>
+                  <Select
+                    key={`creator-path-select-${selectedClass}`}
+                    label="Ścieżka klasy"
+                    placeholder="Wybierz ścieżkę"
+                    data={pathOptions}
+                    value={selectedPath}
+                    onChange={(value) => setSelectedPath(value ?? "")}
+                    searchable
+                    clearable={false}
+                  />
+                  {showUntestedPathAlert && (
+                    <Alert
+                      variant="light"
+                      color="red"
+                      title="Uwaga: ścieżka w trakcie testów"
+                    >
+                      Ta ścieżka nie jest jeszcze w pełni przetestowana.
+                      Przetestowane ścieżki: Druid Kła, Gladiator, Truciciel.
+                    </Alert>
+                  )}
+                  {!selectedPath.trim() ? (
+                    <Text size="xs" c="dimmed">
+                      Wybierz ścieżkę, aby zobaczyć informacje o bonusach na
+                      poziomie 1.
+                    </Text>
+                  ) : level1PathDecision ? (
+                    <Paper p="sm" withBorder>
+                      <Stack gap="xs">
+                        <Text size="sm" fw={600}>
+                          {hasChoiceAtLevel1
+                            ? "Startowa decyzja ścieżki"
+                            : "Startowe bonusy ścieżki"}
+                        </Text>
+                        <Text size="sm">
+                          {hasChoiceAtLevel1
+                            ? level1PathDecision.prompt
+                            : "Ta ścieżka przyznaje automatycznie na poziomie 1:"}
+                        </Text>
+                        <Stack gap={6}>
+                          {level1PathDecision.options.map((option) => (
+                            <Text key={option.optionId} size="xs" c="dimmed">
+                              • {option.title}
+                            </Text>
+                          ))}
+                        </Stack>
+                      </Stack>
+                    </Paper>
+                  ) : (
+                    <Text size="xs" c="dimmed">
+                      Ta ścieżka nie ma osobnych bonusów lub wyborów na poziomie
+                      1. Zapiszemy sam wybór ścieżki.
+                    </Text>
+                  )}
+                </>
+              ) : (
+                <Text c="dimmed" ta="center" py="xl">
+                  {selectedClass
+                    ? "Brak ścieżek dla wybranej klasy."
+                    : "Najpierw wybierz klasę."}
+                </Text>
+              )}
+              <Text size="xs" c="dimmed">
+                Wybór ścieżki jest wymagany podczas tworzenia postaci.
+              </Text>
+            </Stack>
+          )}
+
+          {active === 4 && (
+            <Stack gap="md">
+              <Text size="sm">
+                Na początku tworzenia postaci musisz określić wartości swoich
+                Cech. Wybieraj spośród podanych poniżej wartości i rozdysponowuj
+                je dla poszczególnych Cech.
+              </Text>
+              <Text fw={600}>14, 16, 18, 18, 20, 20, 22, 22, 24</Text>
+
+              <Paper p="sm" withBorder>
+                <Stack gap="xs">
+                  {CHARACTERISTICS.map((characteristic) => (
+                    <Group key={characteristic} justify="space-between" grow>
+                      <Tooltip
+                        label={CHARACTERISTIC_TOOLTIPS[characteristic]}
+                        multiline
+                        maw={460}
+                        withArrow
+                      >
+                        <Text size="sm" fw={500} style={{ cursor: "help" }}>
+                          {characteristic} (
+                          {CHARACTERISTIC_NAMES[characteristic]})
+                        </Text>
+                      </Tooltip>
+                      <Select
+                        placeholder="Wybierz"
+                        data={getBaseValueOptions(characteristic)}
+                        value={
+                          baseCharacteristics[characteristic] === null
+                            ? null
+                            : String(baseCharacteristics[characteristic])
+                        }
+                        onChange={(value) =>
+                          setBaseCharacteristicValue(characteristic, value)
+                        }
+                        clearable
+                        searchable={false}
+                        w={170}
+                      />
+                    </Group>
+                  ))}
+                </Stack>
+              </Paper>
+            </Stack>
+          )}
+
+          {active === 5 && (
+            <Stack gap="md">
+              <Text fw={700} size="lg" ta="center">
+                Podsumowanie
+              </Text>
+              <TextInput
+                label="Imię postaci"
+                placeholder="Wprowadź imię postaci"
+                value={characterName}
+                onChange={(e) => setCharacterName(e.currentTarget.value)}
+              />
+              <Paper p="md" withBorder>
+                <Stack gap="xs">
+                  <Group>
+                    <Text size="sm" fw={600} w={100}>
+                      Imię:
+                    </Text>
+                    <Text size="sm">
+                      {characterName.trim() || "Nowy Bohater"}
+                    </Text>
+                  </Group>
+                  <Group>
+                    <Text size="sm" fw={600} w={100}>
+                      Rasa:
+                    </Text>
+                    <Text size="sm">{selectedRaceName || "—"}</Text>
+                  </Group>
+                  {selectedOrigin && (
+                    <Group>
+                      <Text size="sm" fw={600} w={100}>
+                        Pochodzenie:
+                      </Text>
+                      <Text size="sm">{selectedOriginName}</Text>
+                    </Group>
+                  )}
+                  <Group>
+                    <Text size="sm" fw={600} w={100}>
+                      Klasa:
+                    </Text>
+                    <Text size="sm">{selectedClassName || "—"}</Text>
+                  </Group>
+                  {selectedPath && (
+                    <Group>
+                      <Text size="sm" fw={600} w={100}>
+                        Ścieżka:
+                      </Text>
+                      <Text size="sm">{selectedPathName}</Text>
+                    </Group>
+                  )}
+                  <Text size="sm" fw={600} mt={6}>
+                    Bazowe Cechy:
+                  </Text>
+                  {CHARACTERISTICS.map((characteristic) => (
+                    <Group key={`summary-${characteristic}`}>
+                      <Text size="sm" fw={600} w={100}>
+                        {characteristic}:
+                      </Text>
+                      <Text size="sm">
+                        {baseCharacteristics[characteristic] ?? "—"}
+                      </Text>
+                    </Group>
+                  ))}
+                </Stack>
+              </Paper>
+
+              {raceData && (
+                <BonusPreview
+                  label={`Bonusy rasowe (${selectedRaceName})`}
+                  stats={raceData.base.stats}
+                  skills={raceData.base.skills}
+                  abilities={
+                    raceAbilityBook?.baseAbilities.map((a) => ({
+                      name: a.name,
+                      isPassive: a.isPassive,
+                    })) ?? []
+                  }
+                />
+              )}
+              {originData && (
+                <BonusPreview
+                  label={`Bonusy z pochodzenia (${selectedOriginName})`}
+                  stats={originData.stats}
+                  skills={originData.skills}
+                  abilities={originAbilities.map((a: RaceAbilityBookEntry) => ({
+                    name: a.name,
+                    isPassive: a.isPassive,
+                  }))}
+                />
+              )}
+              {classStartingData && (
+                <BonusPreview
+                  label={`Bonusy klasowe (${selectedClassName})`}
+                  stats={{
+                    ...classStartingData.stats,
+                    ...(chosenStat && classStartingData.choiceStats
+                      ? {
+                          [chosenStat]:
+                            (classStartingData.stats[chosenStat] ?? 0) +
+                            classStartingData.choiceStats.bonus,
+                        }
+                      : {}),
+                  }}
                   skills={[
                     ...classStartingData.basicSkills,
                     ...classStartingData.combatSkills,
                     ...classStartingData.advancedSkills,
+                    ...(classStartingData.advancedSkillChoice
+                      ? (classStartingData.advancedSkillChoice.options[
+                          advancedChoiceIdx
+                        ] ?? [])
+                      : []),
                   ]}
-                  abilities={classStarterAbilities.alwaysGranted.map((a) => ({
-                    name: a.name,
-                    isPassive: a.isPassive,
-                  }))}
+                  abilities={[
+                    ...classStarterAbilities.alwaysGranted.map((a) => ({
+                      name: a.name,
+                      isPassive: a.isPassive,
+                    })),
+                    ...(chosenAbility
+                      ? classStarterAbilities.choiceGroup
+                          .filter((a) => a.name === chosenAbility)
+                          .map((a) => ({
+                            name: a.name,
+                            isPassive: a.isPassive,
+                          }))
+                      : []),
+                  ]}
                 />
-                {classStartingData.choiceStats && (
-                  <Paper p="sm" withBorder>
-                    <ClassStatChoice
-                      choiceStats={classStartingData.choiceStats}
-                      chosenStat={chosenStat}
-                      setChosenStat={setChosenStat}
-                    />
-                  </Paper>
-                )}
-                {classStarterAbilities.choiceGroup.length > 0 && (
-                  <Paper p="sm" withBorder>
-                    <ClassAbilityChoice
-                      choiceGroup={classStarterAbilities.choiceGroup}
-                      chosenAbility={chosenAbility}
-                      setChosenAbility={setChosenAbility}
-                    />
-                  </Paper>
-                )}
-                {classStartingData.advancedSkillChoice && (
-                  <Paper p="sm" withBorder>
-                    <ClassAdvancedSkillChoice
-                      advancedSkillChoice={
-                        classStartingData.advancedSkillChoice
-                      }
-                      advancedChoiceIdx={advancedChoiceIdx}
-                      setAdvancedChoiceIdx={setAdvancedChoiceIdx}
-                    />
-                  </Paper>
-                )}
-                {classStartingData.freePUBasic > 0 && (
-                  <Paper p="sm" withBorder>
-                    <Group gap="xs">
-                      <Text size="sm" fw={500}>
-                        Darmowe PU na umiejętności podstawowe:
-                      </Text>
-                      <Badge color="blue" size="lg">
-                        +{classStartingData.freePUBasic} PU
-                      </Badge>
-                    </Group>
-                    <Text size="xs" c="dimmed" mt={4}>
-                      Wydaj je ręcznie w zakładce Umiejętności po utworzeniu
-                      postaci.
-                    </Text>
-                  </Paper>
-                )}
-              </>
-            )}
-          </Stack>
-        </Stepper.Step>
+              )}
+            </Stack>
+          )}
 
-        {/* Step 4: Path */}
-        <Stepper.Step label="Ścieżka" description="Wybierz ścieżkę">
-          <Stack gap="md" mt="md">
-            {pathOptions.length > 0 ? (
-              <>
-                <Select
-                  key={`creator-path-select-${selectedClass}`}
-                  label="Ścieżka klasy"
-                  placeholder="Wybierz ścieżkę"
-                  data={pathOptions}
-                  value={selectedPath}
-                  onChange={(value) => setSelectedPath(value ?? "")}
-                  searchable
-                  clearable={false}
-                />
-                {showUntestedPathAlert && (
-                  <Alert
-                    variant="light"
-                    color="red"
-                    title="Uwaga: ścieżka w trakcie testów"
-                  >
-                    Ta ścieżka nie jest jeszcze w pełni przetestowana.
-                    Przetestowane ścieżki: Druid Kła, Gladiator, Truciciel.
-                  </Alert>
-                )}
-                {!selectedPath.trim() ? (
-                  <Text size="xs" c="dimmed">
-                    Wybierz ścieżkę, aby zobaczyć informacje o bonusach na
-                    poziomie 1.
-                  </Text>
-                ) : level1PathDecision ? (
-                  <Paper p="sm" withBorder>
-                    <Stack gap="xs">
-                      <Text size="sm" fw={600}>
-                        {hasChoiceAtLevel1
-                          ? "Startowa decyzja ścieżki"
-                          : "Startowe bonusy ścieżki"}
-                      </Text>
-                      <Text size="sm">
-                        {hasChoiceAtLevel1
-                          ? level1PathDecision.prompt
-                          : "Ta ścieżka przyznaje automatycznie na poziomie 1:"}
-                      </Text>
-                      <Stack gap={6}>
-                        {level1PathDecision.options.map((option) => (
-                          <Text key={option.optionId} size="xs" c="dimmed">
-                            • {option.title}
-                          </Text>
-                        ))}
-                      </Stack>
-                    </Stack>
-                  </Paper>
-                ) : (
-                  <Text size="xs" c="dimmed">
-                    Ta ścieżka nie ma osobnych bonusów lub wyborów na poziomie
-                    1. Zapiszemy sam wybór ścieżki.
-                  </Text>
-                )}
-              </>
+          <Group justify="space-between" mt="sm">
+            <Button
+              variant="default"
+              onClick={prevStep}
+              disabled={active === 0}
+            >
+              Wstecz
+            </Button>
+            {active < 5 ? (
+              <Button onClick={nextStep} disabled={!canGoNext(active)}>
+                Dalej
+              </Button>
             ) : (
-              <Text c="dimmed" ta="center" py="xl">
-                {selectedClass
-                  ? "Brak ścieżek dla wybranej klasy."
-                  : "Najpierw wybierz klasę."}
-              </Text>
+              <Button onClick={handleCreate} color="green" size="md">
+                Utwórz postać
+              </Button>
             )}
-            <Text size="xs" c="dimmed">
-              Wybór ścieżki jest wymagany podczas tworzenia postaci.
-            </Text>
-          </Stack>
-        </Stepper.Step>
-
-        {/* Step 5: Base characteristics */}
-        <Stepper.Step label="Cechy" description="Rozdziel wartości bazowe">
-          <Stack gap="md" mt="md">
-            <Text size="sm">
-              Na początku tworzenia postaci musisz określić wartości swoich
-              Cech. Wybieraj spośród podanych poniżej wartości i rozdysponowuj
-              je dla poszczególnych Cech.
-            </Text>
-            <Text fw={600}>14, 16, 18, 18, 20, 20, 22, 22, 24</Text>
-
-            <Paper p="sm" withBorder>
-              <Stack gap="xs">
-                {CHARACTERISTICS.map((characteristic) => (
-                  <Group key={characteristic} justify="space-between" grow>
-                    <Tooltip
-                      label={CHARACTERISTIC_TOOLTIPS[characteristic]}
-                      multiline
-                      maw={460}
-                      withArrow
-                    >
-                      <Text size="sm" fw={500} style={{ cursor: "help" }}>
-                        {characteristic} ({CHARACTERISTIC_NAMES[characteristic]}
-                        )
-                      </Text>
-                    </Tooltip>
-                    <Select
-                      placeholder="Wybierz"
-                      data={getBaseValueOptions(characteristic)}
-                      value={
-                        baseCharacteristics[characteristic] === null
-                          ? null
-                          : String(baseCharacteristics[characteristic])
-                      }
-                      onChange={(value) =>
-                        setBaseCharacteristicValue(characteristic, value)
-                      }
-                      clearable
-                      searchable={false}
-                      w={170}
-                    />
-                  </Group>
-                ))}
-              </Stack>
-            </Paper>
-          </Stack>
-        </Stepper.Step>
-
-        {/* Step 6: Summary */}
-        <Stepper.Completed>
-          <Stack gap="md" mt="md">
-            <Title order={4} ta="center">
-              Podsumowanie
-            </Title>
-            <TextInput
-              label="Imię postaci"
-              placeholder="Wprowadź imię postaci"
-              value={characterName}
-              onChange={(e) => setCharacterName(e.currentTarget.value)}
-            />
-            <Paper p="md" withBorder>
-              <Stack gap="xs">
-                <Group>
-                  <Text size="sm" fw={600} w={100}>
-                    Imię:
-                  </Text>
-                  <Text size="sm">
-                    {characterName.trim() || "Nowy Bohater"}
-                  </Text>
-                </Group>
-                <Group>
-                  <Text size="sm" fw={600} w={100}>
-                    Rasa:
-                  </Text>
-                  <Text size="sm">{selectedRaceName || "—"}</Text>
-                </Group>
-                {selectedOrigin && (
-                  <Group>
-                    <Text size="sm" fw={600} w={100}>
-                      Pochodzenie:
-                    </Text>
-                    <Text size="sm">{selectedOriginName}</Text>
-                  </Group>
-                )}
-                <Group>
-                  <Text size="sm" fw={600} w={100}>
-                    Klasa:
-                  </Text>
-                  <Text size="sm">{selectedClassName || "—"}</Text>
-                </Group>
-                {selectedPath && (
-                  <Group>
-                    <Text size="sm" fw={600} w={100}>
-                      Ścieżka:
-                    </Text>
-                    <Text size="sm">{selectedPathName}</Text>
-                  </Group>
-                )}
-                <Text size="sm" fw={600} mt={6}>
-                  Bazowe Cechy:
-                </Text>
-                {CHARACTERISTICS.map((characteristic) => (
-                  <Group key={`summary-${characteristic}`}>
-                    <Text size="sm" fw={600} w={100}>
-                      {characteristic}:
-                    </Text>
-                    <Text size="sm">
-                      {baseCharacteristics[characteristic] ?? "—"}
-                    </Text>
-                  </Group>
-                ))}
-              </Stack>
-            </Paper>
-
-            {/* Combined bonus preview */}
-            {raceData && (
-              <BonusPreview
-                label={`Bonusy rasowe (${selectedRaceName})`}
-                stats={raceData.base.stats}
-                skills={raceData.base.skills}
-                abilities={
-                  raceAbilityBook?.baseAbilities.map((a) => ({
-                    name: a.name,
-                    isPassive: a.isPassive,
-                  })) ?? []
-                }
-              />
-            )}
-            {originData && (
-              <BonusPreview
-                label={`Bonusy z pochodzenia (${selectedOriginName})`}
-                stats={originData.stats}
-                skills={originData.skills}
-                abilities={originAbilities.map((a: RaceAbilityBookEntry) => ({
-                  name: a.name,
-                  isPassive: a.isPassive,
-                }))}
-              />
-            )}
-            {classStartingData && (
-              <BonusPreview
-                label={`Bonusy klasowe (${selectedClassName})`}
-                stats={{
-                  ...classStartingData.stats,
-                  ...(chosenStat && classStartingData.choiceStats
-                    ? {
-                        [chosenStat]:
-                          (classStartingData.stats[chosenStat] ?? 0) +
-                          classStartingData.choiceStats.bonus,
-                      }
-                    : {}),
-                }}
-                skills={[
-                  ...classStartingData.basicSkills,
-                  ...classStartingData.combatSkills,
-                  ...classStartingData.advancedSkills,
-                  ...(classStartingData.advancedSkillChoice
-                    ? (classStartingData.advancedSkillChoice.options[
-                        advancedChoiceIdx
-                      ] ?? [])
-                    : []),
-                ]}
-                abilities={[
-                  ...classStarterAbilities.alwaysGranted.map((a) => ({
-                    name: a.name,
-                    isPassive: a.isPassive,
-                  })),
-                  ...(chosenAbility
-                    ? classStarterAbilities.choiceGroup
-                        .filter((a) => a.name === chosenAbility)
-                        .map((a) => ({
-                          name: a.name,
-                          isPassive: a.isPassive,
-                        }))
-                    : []),
-                ]}
-              />
-            )}
-          </Stack>
-        </Stepper.Completed>
-      </Stepper>
-
-      <Group justify="center" mt="md">
-        {active > 0 && (
-          <Button variant="default" onClick={prevStep}>
-            Wstecz
-          </Button>
-        )}
-        {active < 5 ? (
-          <Button onClick={nextStep} disabled={!canGoNext(active)}>
-            Dalej
-          </Button>
-        ) : (
-          <Button onClick={handleCreate} color="green" size="md">
-            Utwórz postać
-          </Button>
-        )}
-      </Group>
+          </Group>
+        </Stack>
+      </PanelCard>
     </Stack>
   );
 });

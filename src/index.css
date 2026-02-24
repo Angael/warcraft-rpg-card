@@ -1,12 +1,31 @@
 @import "tailwindcss";
 @import "@mantine/core/styles.css";
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@500;700;800&display=swap");
 
-/* Import Clean Modern Fonts */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
+* {
+  box-sizing: border-box;
+}
 
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  margin: 0;
+  font-family: "Space Grotesk", "Manrope", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-feature-settings: "ss01", "cv10";
+  background: radial-gradient(
+      circle at 12% 4%,
+      rgba(255, 255, 255, 0.68),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 95% 96%,
+      rgba(160, 184, 157, 0.34),
+      transparent 35%
+    ), linear-gradient(140deg, #f0ede6, #ebe4d6 48%, #d8e1d8);
+  min-height: 100vh;
   overflow-y: scroll;
   scrollbar-gutter: stable;
+}
+
+#root {
+  min-height: 100vh;
 }

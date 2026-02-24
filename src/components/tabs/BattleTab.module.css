@@ -1,0 +1,80 @@
+.heroCard {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+      circle at 12% 14%,
+      rgba(255, 255, 255, 0.55),
+      transparent 45%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(78, 45, 22, 0.1),
+      rgba(170, 87, 35, 0.15),
+      rgba(213, 161, 65, 0.12)
+    );
+}
+
+.chipGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.chip {
+  border: 1px solid rgba(111, 79, 52, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.56);
+  padding: 10px 12px;
+}
+
+.laneGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.abilitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.abilityItem {
+  border: 1px solid rgba(111, 79, 52, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.arsenalCard {
+  border-style: dashed;
+}
+
+.weaponFocus {
+  border-radius: 14px;
+  border: 1px solid rgba(99, 74, 47, 0.18);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 250, 242, 0.9),
+    rgba(255, 245, 224, 0.82)
+  );
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .chipGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .laneGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .abilitiesGrid {
+    grid-template-columns: 1fr;
+  }
+}
