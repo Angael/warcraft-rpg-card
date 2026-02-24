@@ -76,12 +76,20 @@ import {
   Tooltip,
 } from "@mantine/core";
 import { BookOpen } from "lucide-react";
-import { memo, useCallback, useMemo, useState } from "react";
+import {
+  type ChangeEvent,
+  memo,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import classes from "./CharacterCreationWizard.module.css";
 
 interface CharacterCreationWizardProps {
   onComplete: () => void;
   importError?: string | null;
+  onImportError?: (message: string | null) => void;
 }
 
 const BASE_CHARACTERISTIC_POOL = [14, 16, 18, 18, 20, 20, 22, 22, 24] as const;
@@ -280,7 +288,10 @@ function ClassAdvancedSkillChoice({
 export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   onComplete,
   importError,
+  onImportError,
 }: CharacterCreationWizardProps) {
+  const importInputRef = useRef<HTMLInputElement>(null);
+  const importJSON = useCharacterStore((state) => state.importJSON);
   const [active, setActive] = useState(0);
   const isDevMode = import.meta.env.DEV;
 
@@ -698,6 +709,39 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     onComplete();
   };
 
+  const handleImportCharacter = (file: File | null) => {
+    if (!file) return;
+    onImportError?.(null);
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const json = event.target?.result as string;
+      const result = importJSON(json);
+      if (!result.success) {
+        onImportError?.(result.error || "Nieprawidłowy plik postaci");
+      } else {
+        onComplete();
+      }
+
+      if (importInputRef.current) {
+        importInputRef.current.value = "";
+      }
+    };
+    reader.onerror = () => {
+      onImportError?.("Nie udało się odczytać pliku postaci");
+      if (importInputRef.current) {
+        importInputRef.current.value = "";
+      }
+    };
+
+    reader.readAsText(file);
+  };
+
+  const handleImportInputChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0] ?? null;
+    handleImportCharacter(file);
+  };
+
   const stepMeta = [
     { title: "Rasa", description: "Wybierz rasę" },
     { title: "Pochodzenie", description: "Wybierz pochodzenie" },
@@ -710,6 +754,14 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   return (
     <Stack gap="lg" maw={860} mx="auto">
       <PanelCard padding="md">
+        <input
+          ref={importInputRef}
+          type="file"
+          accept="application/json,.json"
+          className={classes.hiddenFileInput}
+          onChange={handleImportInputChange}
+        />
+
         <Group justify="space-between" align="center" gap="md">
           <Box>
             <Text className={classes.overline}>Warcraft RPG 9.2.0</Text>
@@ -717,15 +769,23 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
               Kreator postaci
             </Text>
           </Box>
-          <Button
-            component="a"
-            href="/Warcraft-RPG-9.2.0.pdf"
-            download="Warcraft-RPG-9.2.0.pdf"
-            variant="light"
-            leftSection={<BookOpen size={16} />}
-          >
-            Pobierz podręcznik RPG
-          </Button>
+          <Group gap="xs">
+            <Button
+              variant="default"
+              onClick={() => importInputRef.current?.click()}
+            >
+              Importuj postać
+            </Button>
+            <Button
+              component="a"
+              href="/Warcraft-RPG-9.2.0.pdf"
+              download="Warcraft-RPG-9.2.0.pdf"
+              variant="light"
+              leftSection={<BookOpen size={16} />}
+            >
+              Pobierz podręcznik RPG
+            </Button>
+          </Group>
         </Group>
       </PanelCard>
 

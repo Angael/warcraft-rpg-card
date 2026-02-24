@@ -1,4 +1,7 @@
-import { AbilityCard } from "@/components/abilities/AbilityCard";
+import {
+  AbilityList,
+  type AbilityListGroup,
+} from "@/components/abilities/AbilityList";
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
 import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
@@ -20,7 +23,6 @@ import {
   Badge,
   Button,
   CloseButton,
-  Grid,
   Group,
   Modal,
   NumberInput,
@@ -386,7 +388,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       });
   }, [resolvedAbilities, filter, query]);
 
-  const groupedAbilities = useMemo(() => {
+  const groupedAbilities = useMemo<AbilityListGroup[]>(() => {
     const groups = new Map<
       string,
       { category: SourceCategory; label: string; items: typeof filtered }
@@ -403,8 +405,32 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       [...groups.values()]
         .filter((g) => g.category === cat)
         .sort((a, b) => a.label.localeCompare(b.label, "pl")),
-    );
-  }, [filtered]);
+    ).map((group) => ({
+      key: `${group.category}::${group.label}`,
+      label: group.label,
+      items: group.items.map(({ ability: resolvedAbility, index }) => {
+        const storedAbility = abilities[index];
+        const isModifiedOrCustom = storedAbility
+          ? isModifiedOrCustomAbility(storedAbility)
+          : false;
+        const nonStandardParts = storedAbility
+          ? getNonStandardAbilityParts(storedAbility)
+          : [];
+        const customTooltipLabel =
+          nonStandardParts.length > 0
+            ? `Zdolność niestandardowa (${nonStandardParts.join(", ")})`
+            : "Zdolność niestandardowa";
+
+        return {
+          key: `${resolvedAbility.abilityId ?? "custom"}-${index}`,
+          index,
+          ability: resolvedAbility,
+          isModifiedOrCustom,
+          customTooltipLabel,
+        };
+      }),
+    }));
+  }, [filtered, abilities]);
 
   const openCreateModal = () => {
     setEditingIndex(null);
@@ -694,69 +720,25 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         </Group>
       </Paper>
 
-      {groupedAbilities.map((group) => {
-        return (
-          <Stack key={`${group.category}::${group.label}`} gap="xs">
-            <Text
-              fw={700}
-              size="lg"
-              c="dimmed"
-              ta="center"
-              mt="md"
-              tt="uppercase"
-              style={{ letterSpacing: "0.05em" }}
-            >
-              {group.label}
-            </Text>
-            <Grid gutter="md">
-              {group.items.map(({ ability: resolvedAbility, index }) => {
-                const storedAbility = abilities[index];
-                const isModifiedOrCustom = storedAbility
-                  ? isModifiedOrCustomAbility(storedAbility)
-                  : false;
-                const nonStandardParts = storedAbility
-                  ? getNonStandardAbilityParts(storedAbility)
-                  : [];
-                const customTooltipLabel =
-                  nonStandardParts.length > 0
-                    ? `Zdolność niestandardowa (${nonStandardParts.join(", ")})`
-                    : "Zdolność niestandardowa";
-
-                return (
-                  <Grid.Col
-                    key={`${resolvedAbility.abilityId ?? "custom"}-${index}`}
-                    span={{ base: 12, md: 6 }}
-                  >
-                    <AbilityCard
-                      ability={resolvedAbility}
-                      isModifiedOrCustom={isModifiedOrCustom}
-                      customTooltipLabel={customTooltipLabel}
-                      onEdit={() => openEditModal(index)}
-                      onDelete={() => {
-                        const name = resolvedAbility.name || "tę zdolność";
-                        if (
-                          window.confirm(
-                            `Czy na pewno chcesz usunąć "${name}"?`,
-                          )
-                        ) {
-                          removeAbility(index);
-                        }
-                      }}
-                      onHelperNoteChange={(value) =>
-                        updateAbility(index, {
-                          ...abilities[index],
-                          helperNote: value,
-                          hasHelperNote: true,
-                        })
-                      }
-                    />
-                  </Grid.Col>
-                );
-              })}
-            </Grid>
-          </Stack>
-        );
-      })}
+      <AbilityList
+        groups={groupedAbilities}
+        mode="manage"
+        onEdit={openEditModal}
+        onDelete={(index) => {
+          const resolvedAbility = resolvedAbilities[index];
+          const name = resolvedAbility?.name || "tę zdolność";
+          if (window.confirm(`Czy na pewno chcesz usunąć "${name}"?`)) {
+            removeAbility(index);
+          }
+        }}
+        onHelperNoteChange={(index, value) =>
+          updateAbility(index, {
+            ...abilities[index],
+            helperNote: value,
+            hasHelperNote: true,
+          })
+        }
+      />
 
       {abilities.length === 0 ? (
         <Paper withBorder p="lg">

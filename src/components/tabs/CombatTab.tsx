@@ -2,7 +2,6 @@ import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
 import { ResourcesPanel } from "@/components/ResourcesPanel";
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { UiTile } from "@/components/UiTile";
-import { WeaponsTable } from "@/components/WeaponsTable";
 import {
   calculateCourage,
   calculateCriticalHitChance,
@@ -419,10 +418,6 @@ export function CombatTab() {
             </Tooltip>
           </Grid.Col>
         </Grid>
-      </UiTile>
-
-      <UiTile title="Uzbrojenie" collapsible={false}>
-        <WeaponsTable />
       </UiTile>
     </Stack>
   );

@@ -143,6 +143,7 @@ function App() {
           {!isCreated ? (
             <CharacterCreationWizard
               importError={importError}
+              onImportError={setImportError}
               onComplete={() => {
                 setActiveTab("info");
               }}

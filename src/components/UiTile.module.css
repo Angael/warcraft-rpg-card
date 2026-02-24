@@ -11,13 +11,20 @@
 }
 
 .titleIcon {
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
-  background: rgba(118, 72, 38, 0.12);
-  color: #6f3b1f;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 219, 157, 0.72),
+    rgba(239, 147, 67, 0.58) 50%,
+    rgba(171, 84, 36, 0.46)
+  );
+  border: 1px solid rgba(154, 83, 36, 0.35);
+  box-shadow: 0 6px 14px rgba(140, 72, 31, 0.2);
+  color: #5c2e16;
   flex-shrink: 0;
 }
 

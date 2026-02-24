@@ -1,3 +1,7 @@
+.hiddenFileInput {
+  display: none;
+}
+
 .overline {
   font-size: 0.72rem;
   letter-spacing: 0.16em;

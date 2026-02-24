@@ -233,14 +233,7 @@ export function InfoTab() {
                   <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Rasa
                   </Text>
-                  <Box
-                    style={{
-                      borderRadius: 8,
-                      padding: "10px 12px",
-                      background:
-                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
-                    }}
-                  >
+                  <Box className={classes.infoValueBox}>
                     <Text fw={600} fz="sm">
                       {race || "—"}
                     </Text>
@@ -250,14 +243,7 @@ export function InfoTab() {
                   <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Pochodzenie
                   </Text>
-                  <Box
-                    style={{
-                      borderRadius: 8,
-                      padding: "10px 12px",
-                      background:
-                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
-                    }}
-                  >
+                  <Box className={classes.infoValueBox}>
                     <Text fw={600} fz="sm">
                       {origin || "—"}
                     </Text>
@@ -267,14 +253,7 @@ export function InfoTab() {
                   <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Klasa
                   </Text>
-                  <Box
-                    style={{
-                      borderRadius: 8,
-                      padding: "10px 12px",
-                      background:
-                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
-                    }}
-                  >
+                  <Box className={classes.infoValueBox}>
                     <Text fw={600} fz="sm">
                       {characterClass || "—"}
                     </Text>
@@ -284,14 +263,7 @@ export function InfoTab() {
                   <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Ścieżka
                   </Text>
-                  <Box
-                    style={{
-                      borderRadius: 8,
-                      padding: "10px 12px",
-                      background:
-                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
-                    }}
-                  >
+                  <Box className={classes.infoValueBox}>
                     <Text fw={600} fz="sm">
                       {path || "—"}
                     </Text>

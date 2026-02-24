@@ -1,6 +1,8 @@
 import { ArmorTable } from "@/components/ArmorTable";
 import { ItemsTable } from "@/components/ItemsTable";
 import { UiTile } from "@/components/UiTile";
+import { WeaponsTable } from "@/components/WeaponsTable";
+import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import {
   calculateEncumbrance,
   sumInventoryWeightsFromNotes,
@@ -41,6 +43,17 @@ export function EquipmentTab() {
     <Grid gutter="lg">
       <Grid.Col span={{ base: 12, lg: 6 }}>
         <Stack gap="lg">
+          <UiTile
+            title="Uzbrojenie"
+            description="Podgląd bieżącego arsenału i pełna lista broni."
+            collapsible={false}
+          >
+            <Stack gap="md">
+              <WeaponLoadoutPanel />
+              <WeaponsTable />
+            </Stack>
+          </UiTile>
+
           <UiTile
             title="Zbroja"
             description="Stałe sloty: Głowa, Tułów, Ręce, Nogi. Suma pancerza sugeruje wartość pancerza w walce."

@@ -8,7 +8,20 @@ import {
   type TitleProps,
   UnstyledButton,
 } from "@mantine/core";
-import { ChevronDown } from "lucide-react";
+import {
+  Backpack,
+  BookText,
+  Brain,
+  Briefcase,
+  ChevronDown,
+  Flame,
+  HeartPulse,
+  ScrollText,
+  Shield,
+  Sparkles,
+  Sword,
+  UserRound,
+} from "lucide-react";
 import { type ReactNode, useState } from "react";
 import classes from "./UiTile.module.css";
 
@@ -38,11 +51,35 @@ export function UiTile({
 }: UiTileProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
 
+  const autoIcon = (() => {
+    if (!title) return null;
+    const normalized = title.toLocaleLowerCase("pl-PL");
+    if (normalized.includes("informacje")) return <UserRound size={16} />;
+    if (normalized.includes("zdolno")) return <Sparkles size={16} />;
+    if (normalized.includes("umiejętno")) return <BookText size={16} />;
+    if (normalized.includes("uzbrojeni")) return <Sword size={16} />;
+    if (
+      normalized.includes("zbroja") ||
+      normalized.includes("statystyki walki")
+    )
+      return <Shield size={16} />;
+    if (normalized.includes("ekwipun") || normalized.includes("przedmioty"))
+      return <Backpack size={16} />;
+    if (normalized.includes("lore")) return <ScrollText size={16} />;
+    if (normalized.includes("obłęd")) return <Brain size={16} />;
+    if (normalized.includes("zasoby")) return <HeartPulse size={16} />;
+    if (normalized.includes("klasa")) return <Flame size={16} />;
+    if (normalized.includes("waluta")) return <Briefcase size={16} />;
+    return null;
+  })();
+
+  const resolvedTitleIcon = titleIcon ?? autoIcon;
+
   const titleContent = title ? (
     <div className={classes.headerMain}>
       <div className={classes.titleLine}>
-        {titleIcon ? (
-          <span className={classes.titleIcon}>{titleIcon}</span>
+        {resolvedTitleIcon ? (
+          <span className={classes.titleIcon}>{resolvedTitleIcon}</span>
         ) : null}
         <Title order={3} {...titleProps}>
           {title}
