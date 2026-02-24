@@ -31,7 +31,11 @@ import type {
   Experience,
   PhysicalAttributes,
 } from "@/types/character";
-import { createDefaultCharacter, validateCharacter } from "@/types/character";
+import {
+  createDefaultCharacter,
+  normalizeCharacterNotes,
+  validateCharacter,
+} from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
@@ -196,6 +200,15 @@ const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
       typeof candidate.abilitySchoolCircleUnlocksBySchool === "object"
         ? candidate.abilitySchoolCircleUnlocksBySchool
         : {},
+  };
+};
+
+const migrateLegacyCharacterRecord = (
+  record: Record<string, unknown>,
+): Record<string, unknown> => {
+  return {
+    ...record,
+    notes: normalizeCharacterNotes(record.notes),
   };
 };
 
@@ -543,7 +556,7 @@ const loadFromStorage = (): {
       };
     }
 
-    const parsed = envelope.character;
+    const parsed = migrateLegacyCharacterRecord(envelope.character);
     if (validateCharacter(parsed)) {
       return {
         character: normalizeAndReconcileCharacter(parsed as Character),
@@ -1287,7 +1300,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             error: `Niezgodna wersja zapisu (plik: ${foundVersion}, aplikacja: ${SAVE_VERSION}).`,
           };
         }
-        const parsed = envelope.character;
+        const parsed = migrateLegacyCharacterRecord(envelope.character);
 
         if (!validateCharacter(parsed)) {
           return { success: false, error: "Invalid character data" };

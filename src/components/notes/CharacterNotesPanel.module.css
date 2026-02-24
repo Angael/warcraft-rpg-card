@@ -1,0 +1,71 @@
+.notesGrid {
+  align-items: start;
+}
+
+.noteCard {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  align-self: start;
+  border-color: rgba(149, 91, 42, 0.25);
+  background: radial-gradient(
+      circle at 100% -30%,
+      rgba(255, 196, 127, 0.25),
+      transparent 50%
+    ),
+    linear-gradient(145deg, rgba(255, 247, 233, 0.86), rgba(255, 240, 214, 0.7));
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 220ms
+    ease;
+}
+
+.noteCard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(177, 93, 42, 0.85),
+    rgba(124, 58, 37, 0.65)
+  );
+}
+
+.noteCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(149, 91, 42, 0.45);
+  box-shadow: 0 10px 24px rgba(102, 55, 24, 0.14);
+}
+
+.noteSurface {
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 0.9rem 0.7rem;
+}
+
+.deleteButton {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  z-index: 2;
+}
+
+.noteTitle {
+  font-weight: 750;
+  line-height: 1.2;
+  font-size: 1.02rem;
+  color: #4a2a18;
+  padding-right: 1.65rem;
+}
+
+.noteContent {
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.noteDate {
+  margin-top: 0.25rem;
+  text-align: right;
+}

@@ -1,5 +1,7 @@
 import { ExperiencePanel } from "@/components/ExperiencePanel";
 import { UiTile } from "@/components/UiTile";
+import { ProfileDetailsTile } from "@/components/info/ProfileDetailsTile";
+import { CharacterNotesPanel } from "@/components/notes/CharacterNotesPanel";
 import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
 import { getClassPathNameById } from "@/data/classPaths";
 import { CLASS_NAME } from "@/data/classes";
@@ -13,8 +15,6 @@ import {
   Grid,
   Group,
   Modal,
-  NumberInput,
-  Select,
   Stack,
   Text,
   TextInput,
@@ -22,7 +22,7 @@ import {
   Tooltip,
   UnstyledButton,
 } from "@mantine/core";
-import { Edit3, ScrollText, Sparkles, UserRound } from "lucide-react";
+import { Edit3, Sparkles, UserRound } from "lucide-react";
 import { useState } from "react";
 import classes from "./InfoTab.module.css";
 
@@ -35,16 +35,9 @@ export function InfoTab() {
   const characterImageUrl = useCharacterStore(
     (state) => state.character.characterImageUrl,
   );
-  const background = useCharacterStore((state) => state.character.background);
-  const faithOrPatron = useCharacterStore(
-    (state) => state.character.faithOrPatron,
-  );
-  const affiliation = useCharacterStore((state) => state.character.affiliation);
-  const profession = useCharacterStore((state) => state.character.profession);
   const madness = useCharacterStore((state) => state.character.madness);
   const phobias = useCharacterStore((state) => state.character.phobias);
   const manias = useCharacterStore((state) => state.character.manias);
-  const notes = useCharacterStore((state) => state.character.notes);
   const physicalAttributes = useCharacterStore(
     (state) => state.character.physicalAttributes,
   );
@@ -56,8 +49,10 @@ export function InfoTab() {
     useState(false);
   const [identityModalOpened, setIdentityModalOpened] = useState(false);
   const [characterImageDraft, setCharacterImageDraft] = useState("");
+
   const [nameDraft, setNameDraft] = useState(name);
   const [genderDraft, setGenderDraft] = useState(physicalAttributes.gender);
+
   const race = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? "";
   const origin =
     getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
@@ -65,17 +60,7 @@ export function InfoTab() {
   const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
   const path = getClassPathNameById(pathId) ?? "";
 
-  const hasLoreContent = Boolean(
-    faithOrPatron || affiliation || profession || background,
-  );
   const hasMadnessContent = Boolean(madness || phobias || manias);
-  const hasPhysicalContent = Boolean(
-    physicalAttributes.age ||
-      physicalAttributes.height ||
-      physicalAttributes.weight ||
-      physicalAttributes.appearance,
-  );
-  const hasNotes = Boolean(notes);
   const characterImageInitial = name.trim().charAt(0).toUpperCase() || "?";
 
   const openCharacterImageModal = () => {
@@ -95,14 +80,16 @@ export function InfoTab() {
   };
 
   const cancelIdentityEdit = () => {
-    setNameDraft(name);
-    setGenderDraft(physicalAttributes.gender);
     setIdentityModalOpened(false);
   };
 
   const saveIdentityEdit = () => {
-    updateBasicInfo({ name: nameDraft.trim() || "Nowy Bohater" });
-    updatePhysicalAttributes({ gender: genderDraft.trim() });
+    updateBasicInfo({
+      name: nameDraft.trim() || "Nowy Bohater",
+    });
+    updatePhysicalAttributes({
+      gender: genderDraft.trim(),
+    });
     setIdentityModalOpened(false);
   };
 
@@ -132,6 +119,7 @@ export function InfoTab() {
           </Group>
         </Stack>
       </Modal>
+
       <Modal
         opened={identityModalOpened}
         onClose={cancelIdentityEdit}
@@ -276,58 +264,9 @@ export function InfoTab() {
         </Grid.Col>
       </Grid>
 
-      <ExperiencePanel />
+      <ProfileDetailsTile />
 
-      <UiTile
-        title="Lore"
-        titleIcon={<ScrollText size={18} />}
-        defaultExpanded={hasLoreContent}
-      >
-        <Grid gutter="md">
-          <Grid.Col span={{ base: 12, md: 4 }}>
-            <TextInput
-              label="Wiara / Patron"
-              placeholder="Wpisz wiarę lub patrona"
-              value={faithOrPatron}
-              onChange={(e) =>
-                updateBasicInfo({ faithOrPatron: e.currentTarget.value })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, md: 4 }}>
-            <TextInput
-              label="Przynależność"
-              placeholder="Wpisz przynależność"
-              value={affiliation}
-              onChange={(e) =>
-                updateBasicInfo({ affiliation: e.currentTarget.value })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, md: 4 }}>
-            <TextInput
-              label="Zawód"
-              placeholder="Wpisz zawód"
-              value={profession}
-              onChange={(e) =>
-                updateBasicInfo({ profession: e.currentTarget.value })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={12}>
-            <Textarea
-              label="Tło postaci"
-              placeholder="Historia postaci, pochodzenie, ważne wydarzenia..."
-              autosize
-              minRows={4}
-              value={background}
-              onChange={(e) =>
-                updateBasicInfo({ background: e.currentTarget.value })
-              }
-            />
-          </Grid.Col>
-        </Grid>
-      </UiTile>
+      <ExperiencePanel />
 
       <UiTile
         title="Obłęd"
@@ -383,89 +322,7 @@ export function InfoTab() {
         </Stack>
       </UiTile>
 
-      <UiTile
-        title="Cechy fizyczne"
-        titleIcon={<UserRound size={18} />}
-        defaultExpanded={hasPhysicalContent}
-      >
-        <Stack gap="md">
-          <Grid>
-            <Grid.Col span={3}>
-              <NumberInput
-                label="Wiek"
-                placeholder="25"
-                min={1}
-                value={physicalAttributes.age}
-                onChange={(value) =>
-                  updatePhysicalAttributes({ age: Number(value) || 0 })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <TextInput
-                label="Wzrost"
-                placeholder="180 cm"
-                value={physicalAttributes.height}
-                onChange={(e) =>
-                  updatePhysicalAttributes({
-                    height: e.currentTarget.value,
-                  })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <TextInput
-                label="Waga"
-                placeholder="80 kg"
-                value={physicalAttributes.weight}
-                onChange={(e) =>
-                  updatePhysicalAttributes({
-                    weight: e.currentTarget.value,
-                  })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={3}>
-              <Select
-                label="Rozmiar"
-                placeholder="Średni"
-                data={["Mały", "Średni", "Duży"]}
-                value={physicalAttributes.size}
-                onChange={(value) =>
-                  updatePhysicalAttributes({ size: value || "Średni" })
-                }
-              />
-            </Grid.Col>
-          </Grid>
-
-          <Textarea
-            label="Wygląd"
-            placeholder="Opisz wygląd postaci..."
-            rows={3}
-            value={physicalAttributes.appearance}
-            onChange={(e) =>
-              updatePhysicalAttributes({
-                appearance: e.currentTarget.value,
-              })
-            }
-          />
-        </Stack>
-      </UiTile>
-
-      <UiTile
-        title="Notatki"
-        titleIcon={<ScrollText size={18} />}
-        defaultExpanded={hasNotes}
-      >
-        <Textarea
-          placeholder="Zapiski, historia postaci, cele, ważne wydarzenia..."
-          rows={12}
-          autosize
-          minRows={12}
-          value={notes}
-          onChange={(e) => updateBasicInfo({ notes: e.currentTarget.value })}
-        />
-      </UiTile>
+      <CharacterNotesPanel />
     </Stack>
   );
 }

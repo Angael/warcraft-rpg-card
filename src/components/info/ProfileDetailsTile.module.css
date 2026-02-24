@@ -1,0 +1,49 @@
+.sectionCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(123, 96, 67, 0.26);
+  border-radius: 12px;
+  padding: 12px 14px 14px;
+  background: radial-gradient(
+      circle at 12% 4%,
+      rgba(255, 223, 168, 0.26),
+      transparent 46%
+    ),
+    linear-gradient(
+      153deg,
+      rgba(255, 250, 241, 0.96),
+      rgba(252, 243, 224, 0.82)
+    ),
+    linear-gradient(120deg, rgba(245, 218, 178, 0.2), rgba(229, 197, 151, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84), 0 8px 22px
+    rgba(112, 80, 45, 0.09);
+}
+
+.sectionCard::before {
+  content: "";
+  position: absolute;
+  inset: auto -25% -44% auto;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(190, 130, 72, 0.22),
+    rgba(190, 130, 72, 0)
+  );
+  pointer-events: none;
+}
+
+.sectionTitle {
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b4b2d;
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+}
+
+.contentText {
+  white-space: pre-wrap;
+  line-height: 1.46;
+  color: #4a3724;
+}
