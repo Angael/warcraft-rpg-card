@@ -51,6 +51,74 @@ export const physicalAttributesSchema = type({
 
 export type PhysicalAttributes = typeof physicalAttributesSchema.infer;
 
+export interface CharacterNote {
+  id: string;
+  title: string;
+  content: string;
+  createdAt: string;
+}
+
+const isValidDateString = (value: string): boolean => {
+  return !Number.isNaN(Date.parse(value));
+};
+
+const createCharacterNoteId = (): string => {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+};
+
+export const createCharacterNote = (
+  partial: Partial<CharacterNote>,
+): CharacterNote => {
+  const nowIso = new Date().toISOString();
+  return {
+    id:
+      typeof partial.id === "string" && partial.id.trim().length > 0
+        ? partial.id
+        : createCharacterNoteId(),
+    title: typeof partial.title === "string" ? partial.title : "",
+    content: typeof partial.content === "string" ? partial.content : "",
+    createdAt:
+      typeof partial.createdAt === "string" &&
+      isValidDateString(partial.createdAt)
+        ? partial.createdAt
+        : nowIso,
+  };
+};
+
+export const normalizeCharacterNotes = (value: unknown): CharacterNote[] => {
+  if (typeof value === "string") {
+    if (!value.trim()) return [];
+    return [
+      createCharacterNote({
+        title: "Notatka",
+        content: value,
+      }),
+    ];
+  }
+
+  if (!Array.isArray(value)) return [];
+
+  const normalized = value
+    .map((entry) => {
+      if (!entry || typeof entry !== "object") return null;
+      return createCharacterNote(entry as Partial<CharacterNote>);
+    })
+    .filter((entry): entry is CharacterNote => {
+      if (!entry) return false;
+      return Boolean(entry.title.trim() || entry.content.trim());
+    });
+
+  return normalized.sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  );
+};
+
 // Main character type
 export interface Character {
   // Basic info
@@ -102,7 +170,7 @@ export interface Character {
   grantLedger: GrantLedger;
 
   // Notes
-  notes: string;
+  notes: CharacterNote[];
 
   // Creation state — false until character creation wizard is completed
   isCreated: boolean;
@@ -143,7 +211,17 @@ export const validateCharacter = (data: unknown): data is Character => {
       typeof char.madness === "string" &&
       typeof char.phobias === "string" &&
       typeof char.manias === "string" &&
-      typeof char.notes === "string"
+      Array.isArray(char.notes) &&
+      char.notes.every(
+        (note) =>
+          note &&
+          typeof note === "object" &&
+          typeof (note as CharacterNote).id === "string" &&
+          typeof (note as CharacterNote).title === "string" &&
+          typeof (note as CharacterNote).content === "string" &&
+          typeof (note as CharacterNote).createdAt === "string" &&
+          isValidDateString((note as CharacterNote).createdAt),
+      )
     );
   } catch {
     return false;
@@ -224,7 +302,7 @@ export const createDefaultCharacter = (): Character => ({
   abilities: createDefaultAbilities(),
   grantLedger: createEmptyGrantLedger(),
 
-  notes: "",
+  notes: [],
 
   isCreated: false,
 

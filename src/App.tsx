@@ -2,6 +2,7 @@ import "@mantine/core/styles.css";
 import { AppSidebar } from "@/components/AppSidebar";
 import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
+import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { BattleTab } from "@/components/tabs/BattleTab";
 import { ClassTab } from "@/components/tabs/ClassTab";
@@ -197,6 +198,7 @@ function App() {
           )}
 
           <AppVersionChangelogModal saveVersionStatus={saveVersionStatus} />
+          <NoteEditorModal />
 
           <Modal
             opened={resetModalOpen}

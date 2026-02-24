@@ -1,7 +1,9 @@
 import { UiTile } from "@/components/UiTile";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
+import { getNoteExcerpt, sortNotesByCreatedDate } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
+import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
 import {
   Avatar,
   Badge,
@@ -12,9 +14,16 @@ import {
   Slider,
   Stack,
   Text,
+  UnstyledButton,
 } from "@mantine/core";
-import { ChevronDown, Flame, RotateCcw, Swords } from "lucide-react";
-import { type ChangeEvent, useRef } from "react";
+import {
+  ChevronDown,
+  Flame,
+  NotebookText,
+  RotateCcw,
+  Swords,
+} from "lucide-react";
+import { type ChangeEvent, useMemo, useRef } from "react";
 import classes from "./AppSidebar.module.css";
 
 interface AppSidebarProps {
@@ -76,6 +85,7 @@ export function AppSidebar({
   const updateOtherResource = useCharacterStore(
     (state) => state.updateOtherResource,
   );
+  const openNoteEditor = useNoteEditorModalStore((state) => state.open);
   const exportJSON = useCharacterStore((state) => state.exportJSON);
   const importJSON = useCharacterStore((state) => state.importJSON);
 
@@ -104,6 +114,10 @@ export function AppSidebar({
 
   const isOtherResourceConfigured =
     other.name.trim().length > 0 && other.max > 0;
+  const latestNotes = useMemo(
+    () => sortNotesByCreatedDate(character.notes).slice(0, 3),
+    [character.notes],
+  );
 
   const handleExport = () => {
     const json = exportJSON();
@@ -250,6 +264,45 @@ export function AppSidebar({
             />
           ) : null}
         </Stack>
+      </UiTile>
+
+      <UiTile
+        collapsible={false}
+        className={classes.hideOnCompact}
+        title="Ostatnie Notatki"
+        titleIcon={<NotebookText size={16} />}
+        titleProps={{ order: 4 }}
+        rightSection={
+          <Badge variant="light" color="orange" size="sm">
+            {character.notes.length}
+          </Badge>
+        }
+      >
+        {latestNotes.length === 0 ? (
+          <Text c="dimmed" size="sm">
+            Brak notatek.
+          </Text>
+        ) : (
+          <Stack gap={8}>
+            {latestNotes.map((note) => (
+              <UnstyledButton
+                key={note.id}
+                className={classes.noteChip}
+                type="button"
+                onClick={() => openNoteEditor(note.id)}
+              >
+                <Stack gap={2} style={{ minWidth: 0 }}>
+                  <Text fw={700} size="sm" lineClamp={1}>
+                    {note.title || "Bez tytułu"}
+                  </Text>
+                  <Text c="dimmed" size="xs" lineClamp={2}>
+                    {getNoteExcerpt(note.content, 78) || "Brak treści notatki."}
+                  </Text>
+                </Stack>
+              </UnstyledButton>
+            ))}
+          </Stack>
+        )}
       </UiTile>
 
       <UiTile collapsible={false} className={classes.sidebarActions}>

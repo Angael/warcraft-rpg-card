@@ -41,6 +41,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
 
   const [isSetModalOpen, setIsSetModalOpen] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isSkillDetailsOpen, setIsSkillDetailsOpen] = useState(false);
   const [setLevelDraft, setSetLevelDraft] = useState(1);
   const [setCurrentXPDraft, setSetCurrentXPDraft] = useState(0);
   const [addRawXPDraft, setAddRawXPDraft] = useState(0);
@@ -155,6 +156,15 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
         title="Doświadczenie"
         titleIcon={<Hourglass size={18} />}
         collapsible={false}
+        rightSection={
+          <Button
+            variant="light"
+            size="xs"
+            onClick={() => setIsSkillDetailsOpen((open) => !open)}
+          >
+            {isSkillDetailsOpen ? "Ukryj szczegóły" : "Pokaż szczegóły"}
+          </Button>
+        }
       >
         <Stack gap="sm">
           {character.pendingPathDecisions.length > 0 ? (
@@ -253,7 +263,11 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
             />
           </div>
 
-          <SkillPointsPanel />
+          <SkillPointsPanel
+            detailsOpen={isSkillDetailsOpen}
+            onToggleDetails={() => setIsSkillDetailsOpen((open) => !open)}
+            showDetailsToggle={false}
+          />
         </Stack>
       </UiTile>
 

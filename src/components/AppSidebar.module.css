@@ -61,6 +61,48 @@
     rgba(240, 110, 45, 0.4), 0 8px 24px rgba(184, 72, 30, 0.25);
 }
 
+.noteChip {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid rgba(145, 83, 28, 0.2);
+  border-radius: 10px;
+  padding: 0.5rem 0.55rem;
+  background: radial-gradient(
+      circle at 100% -30%,
+      rgba(255, 196, 127, 0.25),
+      transparent 50%
+    ),
+    linear-gradient(145deg, rgba(255, 247, 233, 0.86), rgba(255, 240, 214, 0.7));
+  transition: transform 170ms ease, border-color 170ms ease, box-shadow 220ms
+    ease;
+}
+
+.noteChip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(177, 93, 42, 0.85),
+    rgba(124, 58, 37, 0.65)
+  );
+}
+
+.noteChip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(145, 83, 28, 0.4);
+  box-shadow: 0 9px 18px rgba(120, 66, 26, 0.11);
+}
+
+.noteModalBody {
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
 @media (max-width: 992px) {
   .sidebarColumn {
     position: static;
