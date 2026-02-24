@@ -256,6 +256,25 @@ export function BattleTab() {
                   </div>
                 </div>
 
+                <div className={classes.combatSummaryGridWide}>
+                  <div className={classes.combatSummaryItem}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Odporność
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {character.combatStats.resistance}
+                    </Text>
+                  </div>
+                  <div className={classes.combatSummaryItem}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Osłona
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {character.combatStats.shieldBonus}
+                    </Text>
+                  </div>
+                </div>
+
                 <div className={classes.chipGrid}>
                   <div className={classes.chip}>
                     <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
@@ -287,25 +306,6 @@ export function BattleTab() {
                     </Text>
                     <Text fw={800} size="lg">
                       {endurance.toFixed(1)}%
-                    </Text>
-                  </div>
-                </div>
-
-                <div className={classes.combatSummaryGridWide}>
-                  <div className={classes.combatSummaryItem}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Odporność
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {character.combatStats.resistance}
-                    </Text>
-                  </div>
-                  <div className={classes.combatSummaryItem}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Osłona
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {character.combatStats.shieldBonus}
                     </Text>
                   </div>
                 </div>
