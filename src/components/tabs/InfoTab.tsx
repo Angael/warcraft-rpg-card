@@ -8,7 +8,6 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,
-  Avatar,
   Box,
   Button,
   Grid,
@@ -23,8 +22,9 @@ import {
   Tooltip,
   UnstyledButton,
 } from "@mantine/core";
-import { Edit3 } from "lucide-react";
+import { Edit3, ScrollText, Sparkles, UserRound } from "lucide-react";
 import { useState } from "react";
+import classes from "./InfoTab.module.css";
 
 export function InfoTab() {
   const name = useCharacterStore((state) => state.character.name);
@@ -56,7 +56,6 @@ export function InfoTab() {
     useState(false);
   const [identityModalOpened, setIdentityModalOpened] = useState(false);
   const [characterImageDraft, setCharacterImageDraft] = useState("");
-  const [isCharacterImageHovered, setIsCharacterImageHovered] = useState(false);
   const [nameDraft, setNameDraft] = useState(name);
   const [genderDraft, setGenderDraft] = useState(physicalAttributes.gender);
   const race = RACE_NAME[raceId as keyof typeof RACE_NAME] ?? "";
@@ -169,50 +168,23 @@ export function InfoTab() {
           <UnstyledButton
             type="button"
             onClick={openCharacterImageModal}
-            onMouseEnter={() => setIsCharacterImageHovered(true)}
-            onMouseLeave={() => setIsCharacterImageHovered(false)}
-            style={{
-              width: "100%",
-              height: "100%",
-              minHeight: 220,
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              overflow: "hidden",
-              borderRadius: 4,
-            }}
+            className={classes.characterImageButton}
           >
             {characterImageUrl ? (
               <img
                 src={characterImageUrl}
                 alt={name || "Obraz postaci"}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  borderRadius: 4,
-                  transform: isCharacterImageHovered
-                    ? "scale(1.04)"
-                    : "scale(1)",
-                  transition: "transform 220ms cubic-bezier(0.2, 0.65, 0.3, 1)",
-                }}
+                className={classes.characterImage}
               />
             ) : (
-              <Avatar
-                alt={name || "Obraz postaci"}
-                size={120}
-                radius="xl"
-                color="gray.6"
-                style={{
-                  transform: isCharacterImageHovered
-                    ? "scale(1.06)"
-                    : "scale(1)",
-                  transition: "transform 220ms cubic-bezier(0.2, 0.65, 0.3, 1)",
-                }}
-              >
-                {characterImageInitial}
-              </Avatar>
+              <div className={classes.characterPlaceholder}>
+                <span className={classes.placeholderRune} aria-hidden="true">
+                  ⚔
+                </span>
+                <span className={classes.placeholderInitial}>
+                  {characterImageInitial}
+                </span>
+              </div>
             )}
           </UnstyledButton>
         </Grid.Col>
@@ -223,6 +195,7 @@ export function InfoTab() {
         >
           <UiTile
             title="Podstawowe informacje"
+            titleIcon={<UserRound size={18} />}
             collapsible={false}
             rightSection={
               <ActionIcon
@@ -261,14 +234,7 @@ export function InfoTab() {
                   <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Rasa
                   </Text>
-                  <Box
-                    style={{
-                      borderRadius: 8,
-                      padding: "10px 12px",
-                      background:
-                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
-                    }}
-                  >
+                  <Box className={classes.infoValueBox}>
                     <Text fw={600} fz="sm">
                       {race || "—"}
                     </Text>
@@ -278,14 +244,7 @@ export function InfoTab() {
                   <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Pochodzenie
                   </Text>
-                  <Box
-                    style={{
-                      borderRadius: 8,
-                      padding: "10px 12px",
-                      background:
-                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
-                    }}
-                  >
+                  <Box className={classes.infoValueBox}>
                     <Text fw={600} fz="sm">
                       {origin || "—"}
                     </Text>
@@ -295,14 +254,7 @@ export function InfoTab() {
                   <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Klasa
                   </Text>
-                  <Box
-                    style={{
-                      borderRadius: 8,
-                      padding: "10px 12px",
-                      background:
-                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
-                    }}
-                  >
+                  <Box className={classes.infoValueBox}>
                     <Text fw={600} fz="sm">
                       {characterClass || "—"}
                     </Text>
@@ -312,14 +264,7 @@ export function InfoTab() {
                   <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
                     Ścieżka
                   </Text>
-                  <Box
-                    style={{
-                      borderRadius: 8,
-                      padding: "10px 12px",
-                      background:
-                        "linear-gradient(135deg, var(--mantine-color-gray-1), var(--mantine-color-gray-0))",
-                    }}
-                  >
+                  <Box className={classes.infoValueBox}>
                     <Text fw={600} fz="sm">
                       {path || "—"}
                     </Text>
@@ -333,7 +278,11 @@ export function InfoTab() {
 
       <ExperiencePanel />
 
-      <UiTile title="Lore" defaultExpanded={hasLoreContent}>
+      <UiTile
+        title="Lore"
+        titleIcon={<ScrollText size={18} />}
+        defaultExpanded={hasLoreContent}
+      >
         <Grid gutter="md">
           <Grid.Col span={{ base: 12, md: 4 }}>
             <TextInput
@@ -380,7 +329,11 @@ export function InfoTab() {
         </Grid>
       </UiTile>
 
-      <UiTile title="Obłęd" defaultExpanded={hasMadnessContent}>
+      <UiTile
+        title="Obłęd"
+        titleIcon={<Sparkles size={18} />}
+        defaultExpanded={hasMadnessContent}
+      >
         <Stack gap="md">
           <TextInput
             label={
@@ -430,7 +383,11 @@ export function InfoTab() {
         </Stack>
       </UiTile>
 
-      <UiTile title="Cechy fizyczne" defaultExpanded={hasPhysicalContent}>
+      <UiTile
+        title="Cechy fizyczne"
+        titleIcon={<UserRound size={18} />}
+        defaultExpanded={hasPhysicalContent}
+      >
         <Stack gap="md">
           <Grid>
             <Grid.Col span={3}>
@@ -495,7 +452,11 @@ export function InfoTab() {
         </Stack>
       </UiTile>
 
-      <UiTile title="Notatki" defaultExpanded={hasNotes}>
+      <UiTile
+        title="Notatki"
+        titleIcon={<ScrollText size={18} />}
+        defaultExpanded={hasNotes}
+      >
         <Textarea
           placeholder="Zapiski, historia postaci, cele, ważne wydarzenia..."
           rows={12}

@@ -1,4 +1,5 @@
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
+import { UiTile } from "@/components/UiTile";
 import {
   applyExperienceCoefficient,
   calculateExperienceCoefficient,
@@ -19,7 +20,6 @@ import {
   Alert,
   Badge,
   Button,
-  Card,
   Group,
   Modal,
   NumberInput,
@@ -28,6 +28,7 @@ import {
   Text,
   Tooltip,
 } from "@mantine/core";
+import { Hourglass } from "lucide-react";
 import { memo, useState } from "react";
 
 export const ExperiencePanel = memo(function ExperiencePanel() {
@@ -150,7 +151,11 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
 
   return (
     <>
-      <Card withBorder padding="md">
+      <UiTile
+        title="Doświadczenie"
+        titleIcon={<Hourglass size={18} />}
+        collapsible={false}
+      >
         <Stack gap="sm">
           {character.pendingPathDecisions.length > 0 ? (
             <Alert
@@ -250,7 +255,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
 
           <SkillPointsPanel />
         </Stack>
-      </Card>
+      </UiTile>
 
       <Modal
         opened={isSetModalOpen}

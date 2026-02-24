@@ -1,8 +1,12 @@
-import { statLabel } from "@/components/tabs/classTab/OptionEffects";
+import {
+  AbilityHoverCard,
+  statLabel,
+} from "@/components/tabs/classTab/OptionEffects";
 import type { SkillGrant } from "@/data/starting/classStartingData";
-import { Badge, Card, Group, Stack, Text } from "@mantine/core";
+import { Card, Stack, Text } from "@mantine/core";
 
 export interface AbilityPreview {
+  id?: string;
   name: string;
   isPassive: boolean;
 }
@@ -22,54 +26,41 @@ export const BonusSection = ({
     Object.keys(stats).length > 0 || skills.length > 0 || abilities.length > 0;
   if (!hasContent) return null;
 
+  const effects: string[] = [];
+
+  for (const [stat, amount] of Object.entries(stats)) {
+    effects.push(statLabel(stat, amount ?? 0));
+  }
+  for (const skill of skills) {
+    effects.push(`${skill.name} (${skill.rank})`);
+  }
+
   return (
     <Card withBorder p="sm">
       <Stack gap={6}>
         <Text size="sm" fw={600}>
           {label}
         </Text>
-        {Object.keys(stats).length > 0 ? (
-          <Group gap={6}>
-            {Object.entries(stats).map(([stat, amount]) => (
-              <Badge
-                key={`${label}-stat-${stat}`}
-                color={(amount ?? 0) >= 0 ? "blue" : "red"}
-                variant="light"
-                size="sm"
-              >
-                {statLabel(stat, amount ?? 0)}
-              </Badge>
-            ))}
-          </Group>
-        ) : null}
-        {skills.length > 0 ? (
-          <Group gap={6}>
-            {skills.map((skill) => (
-              <Badge
-                key={`${label}-skill-${skill.name}-${skill.rank}`}
-                color="teal"
-                variant="light"
-                size="sm"
-              >
-                {skill.name} ({skill.rank})
-              </Badge>
-            ))}
-          </Group>
-        ) : null}
-        {abilities.length > 0 ? (
-          <Group gap={6}>
-            {abilities.map((ability) => (
-              <Badge
-                key={`${label}-ability-${ability.name}`}
-                color="grape"
-                variant="light"
-                size="sm"
-              >
-                {ability.name} ({ability.isPassive ? "pasywna" : "aktywna"})
-              </Badge>
-            ))}
-          </Group>
-        ) : null}
+        <Stack gap={2}>
+          <Text size="xs" fw={600}>
+            Efekty:
+          </Text>
+          {effects.map((effect) => (
+            <Text key={`${label}-effect-${effect}`} size="xs" c="dimmed">
+              • {effect}
+            </Text>
+          ))}
+          {abilities.map((ability) => (
+            <AbilityHoverCard
+              key={`${label}-ability-${ability.id ?? ability.name}`}
+              ability={{
+                id: ability.id ?? "",
+                name: ability.name,
+                isPassive: ability.isPassive,
+              }}
+            />
+          ))}
+        </Stack>
       </Stack>
     </Card>
   );

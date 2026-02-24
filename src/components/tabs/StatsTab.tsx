@@ -11,6 +11,7 @@ import {
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import { Grid, Stack, Table, Text, Title, Tooltip } from "@mantine/core";
+import { Shield, Target } from "lucide-react";
 
 const formatStat = (value: number) => value.toFixed(1);
 
@@ -146,12 +147,20 @@ export function StatsTab() {
     <Stack gap="lg">
       <Grid>
         <Grid.Col span={{ base: 12, md: 8 }}>
-          <UiTile title="Cechy" collapsible={false}>
+          <UiTile
+            title="Cechy"
+            titleIcon={<Target size={18} />}
+            collapsible={false}
+          >
             <CharacteristicsGrid />
           </UiTile>
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 4 }}>
-          <UiTile title="Statystyki pochodne" collapsible={false}>
+          <UiTile
+            title="Statystyki pochodne"
+            titleIcon={<Shield size={18} />}
+            collapsible={false}
+          >
             <Grid gutter="md">
               <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
                 <StatTable title="Zasięgi" rows={rangesRows} />

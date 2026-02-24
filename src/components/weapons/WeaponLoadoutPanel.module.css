@@ -1,0 +1,40 @@
+.selectorRow {
+  flex: 1;
+  min-width: 0;
+}
+
+.weaponFocus {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(119, 83, 41, 0.24);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 239, 208, 0.66),
+    rgba(246, 208, 158, 0.5) 55%,
+    rgba(214, 143, 77, 0.33)
+  );
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.typeIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(145, 90, 39, 0.12);
+  color: #63381b;
+  border: 1px solid rgba(145, 90, 39, 0.2);
+}
+
+@media (max-width: 640px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

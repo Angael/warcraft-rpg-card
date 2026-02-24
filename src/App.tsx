@@ -1,34 +1,32 @@
 import "@mantine/core/styles.css";
+import { AppSidebar } from "@/components/AppSidebar";
 import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
+import { BattleTab } from "@/components/tabs/BattleTab";
 import { ClassTab } from "@/components/tabs/ClassTab";
 import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { SkillsTab } from "@/components/tabs/SkillsTab";
-import { CLASS_NAME } from "@/data/classes";
-import { RACE_NAME } from "@/data/races";
 import { useCharacterStore } from "@/store/characterStore";
-import { useUiStore } from "@/store/uiStore";
 import {
   Button,
-  Container,
   Divider,
-  FileButton,
   Group,
-  Loader,
   MantineProvider,
   Modal,
   Stack,
   Tabs,
   Text,
-  Title,
+  createTheme,
 } from "@mantine/core";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import classes from "./App.module.css";
 
 const TAB_TO_PATH = {
   info: "/info",
+  battle: "/battle",
   combat: "/stats",
   class: "/class",
   skills: "/skills",
@@ -52,20 +50,47 @@ const getTabFromPath = (pathname: string): TabKey => {
   return PATH_TO_TAB[pathname] ?? "info";
 };
 
+const theme = createTheme({
+  fontFamily:
+    '"Space Grotesk", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  fontFamilyMonospace: '"JetBrains Mono", "Fira Code", monospace',
+  primaryColor: "orange",
+  primaryShade: 6,
+  defaultRadius: "md",
+  cursorType: "pointer",
+  fontSmoothing: true,
+  focusRing: "auto",
+  autoContrast: false,
+  headings: {
+    fontFamily:
+      '"Space Grotesk", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    fontWeight: "700",
+    textWrap: "balance",
+    sizes: {
+      h1: { fontSize: "2rem", lineHeight: "1.2" },
+      h2: { fontSize: "1.6rem", lineHeight: "1.25" },
+      h3: { fontSize: "1.2rem", lineHeight: "1.3" },
+      h4: { fontSize: "1.05rem", lineHeight: "1.35" },
+      h5: { fontSize: "0.95rem", lineHeight: "1.4" },
+      h6: { fontSize: "0.85rem", lineHeight: "1.45" },
+    },
+  },
+  components: {
+    Button: {
+      defaultProps: {
+        radius: "md",
+      },
+    },
+    Paper: {
+      defaultProps: {
+        radius: "md",
+      },
+    },
+  },
+});
+
 function App() {
-  const saveStatus = useUiStore((state) => state.saveStatus);
   const isCreated = useCharacterStore((state) => state.character.isCreated);
-  const characterName = useCharacterStore((state) => state.character.name);
-  const characterRaceId = useCharacterStore((state) => state.character.raceId);
-  const characterClassId = useCharacterStore(
-    (state) => state.character.classId,
-  );
-  const characterRace =
-    RACE_NAME[characterRaceId as keyof typeof RACE_NAME] ?? "";
-  const characterClass =
-    CLASS_NAME[characterClassId as keyof typeof CLASS_NAME] ?? "";
-  const exportJSON = useCharacterStore((state) => state.exportJSON);
-  const importJSON = useCharacterStore((state) => state.importJSON);
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
   const saveVersionStatus = useCharacterStore(
     (state) => state.saveVersionStatus,
@@ -76,7 +101,6 @@ function App() {
   );
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
-  const resetFileRef = useRef<() => void>(null);
 
   useEffect(() => {
     const onPopState = () => {
@@ -104,164 +128,72 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleExport = () => {
-    const json = exportJSON();
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${characterName || "character"}-character.json`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleImport = (file: File | null) => {
-    if (!file) return;
-    setImportError(null);
-
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const json = e.target?.result as string;
-      const result = importJSON(json);
-      if (!result.success) {
-        setImportError(result.error || "Nieprawidłowy plik postaci");
-      }
-      resetFileRef.current?.();
-    };
-    reader.readAsText(file);
-  };
-
   const handleReset = () => {
     resetCharacter();
     setResetModalOpen(false);
   };
 
-  const hasCustomName =
-    characterName.trim() !== "" && characterName !== "Nowy Bohater";
-  const hasRaceClass =
-    characterRace.trim() !== "" && characterClass.trim() !== "";
-  const headerTitle = hasCustomName ? characterName : "Karta postaci WoW RPG";
-  const headerSubtitle = hasRaceClass
-    ? `${characterRace} - ${characterClass}`
-    : "Zarządzaj statystykami, ekwipunkiem i rozwojem swojej postaci";
+  const tabsValue: Exclude<TabKey, "battle"> | null =
+    activeTab === "battle" ? null : activeTab;
 
   return (
-    <MantineProvider>
-      <div className="min-h-screen bg-gray-50 p-0 pt-3 sm:p-6">
-        <Container size="xl">
-          <Group
-            justify="space-between"
-            align="center"
-            className="mb-4 rounded-xl border border-gray-200 bg-white/90 p-2 shadow-sm backdrop-blur sm:p-3"
-          >
-            <Button
-              component="a"
-              href="/Warcraft-RPG-9.2.0.pdf"
-              download="Warcraft-RPG-9.2.0.pdf"
-              variant="light"
-              className="w-full sm:w-auto"
-            >
-              Pobierz podręcznik RPG
-            </Button>
-            <Group gap="xs" wrap="wrap" className="w-full sm:w-auto">
-              <Button onClick={handleExport} className="flex-1 sm:flex-none">
-                Eksportuj
-              </Button>
-              <FileButton
-                onChange={handleImport}
-                accept="application/json"
-                resetRef={resetFileRef}
-              >
-                {(props) => (
-                  <Button
-                    variant="outline"
-                    {...props}
-                    className="flex-1 sm:flex-none"
-                  >
-                    Importuj
-                  </Button>
-                )}
-              </FileButton>
-              <Button
-                color="red"
-                variant="outline"
-                onClick={() => setResetModalOpen(true)}
-                className="w-full sm:w-auto"
-              >
-                Stwórz nową postać
-              </Button>
-            </Group>
-          </Group>
-          {importError && (
-            <Text c="red" size="sm" className="mb-4">
-              {importError}
-            </Text>
-          )}
-
+    <MantineProvider theme={theme}>
+      <div className={classes.pageBg}>
+        <div className={classes.rootShell}>
           {!isCreated ? (
-            <Stack pt="md">
-              <CharacterCreationWizard
-                onComplete={() => {
-                  setActiveTab("info");
-                }}
-              />
-            </Stack>
+            <CharacterCreationWizard
+              importError={importError}
+              onImportError={setImportError}
+              onComplete={() => {
+                setActiveTab("info");
+              }}
+            />
           ) : (
-            <>
-              <div className="mb-8">
-                <Group justify="space-between" align="flex-end">
-                  <div>
-                    <Title order={1} className="mb-2">
-                      {headerTitle}
-                    </Title>
-                    <Text c="dimmed">{headerSubtitle}</Text>
-                  </div>
-                  <Group gap="xs">
-                    {saveStatus === "saving" && (
-                      <Group gap={6}>
-                        <Loader size="xs" />
-                        <Text size="sm" c="dimmed">
-                          Zapisywanie...
-                        </Text>
-                      </Group>
-                    )}
-                    {saveStatus === "saved" && (
-                      <Text size="sm" c="green">
-                        Zapisano
-                      </Text>
-                    )}
-                  </Group>
-                </Group>
-              </div>
+            <div className={classes.shellGrid}>
+              <AppSidebar
+                activeTab={activeTab}
+                onOpenBattle={() => setActiveTab("battle")}
+                onOpenReset={() => setResetModalOpen(true)}
+                onImportError={setImportError}
+              />
 
-              <div className="sticky top-0 z-30 mb-3 rounded-xl border border-gray-200 bg-white/95 px-1 py-1 shadow-sm backdrop-blur">
-                <Tabs
-                  variant="pills"
-                  value={activeTab}
-                  onChange={handleTabChange}
-                >
-                  <Tabs.List grow>
-                    <Tabs.Tab value="info">Informacje</Tabs.Tab>
-                    <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
-                    <Tabs.Tab value="class">Klasa</Tabs.Tab>
-                    <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
-                    <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
-                    <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
-                  </Tabs.List>
-                </Tabs>
-              </div>
+              <main className={classes.mainColumn}>
+                {importError && (
+                  <Text c="red" size="sm" mt="xs">
+                    {importError}
+                  </Text>
+                )}
 
-              <Divider />
+                <div className={classes.tabsShell}>
+                  <Tabs
+                    variant="pills"
+                    value={tabsValue}
+                    onChange={handleTabChange}
+                  >
+                    <Tabs.List grow>
+                      <Tabs.Tab value="info">Informacje</Tabs.Tab>
+                      <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
+                      <Tabs.Tab value="class">Klasa</Tabs.Tab>
+                      <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
+                      <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
+                      <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
+                    </Tabs.List>
+                  </Tabs>
+                </div>
 
-              <Stack pt="md">
-                {activeTab === "info" && <InfoTab />}
-                {activeTab === "combat" && <CombatTab />}
-                {activeTab === "class" && <ClassTab />}
-                {activeTab === "skills" && <SkillsTab />}
-                {activeTab === "equipment" && <EquipmentTab />}
-                {activeTab === "abilities" && <AbilitiesTab />}
-              </Stack>
-            </>
+                <Divider my="sm" />
+
+                <Stack>
+                  {activeTab === "info" && <InfoTab />}
+                  {activeTab === "battle" && <BattleTab />}
+                  {activeTab === "combat" && <CombatTab />}
+                  {activeTab === "class" && <ClassTab />}
+                  {activeTab === "skills" && <SkillsTab />}
+                  {activeTab === "equipment" && <EquipmentTab />}
+                  {activeTab === "abilities" && <AbilitiesTab />}
+                </Stack>
+              </main>
+            </div>
           )}
 
           <AppVersionChangelogModal saveVersionStatus={saveVersionStatus} />
@@ -288,7 +220,7 @@ function App() {
               </Button>
             </Group>
           </Modal>
-        </Container>
+        </div>
       </div>
     </MantineProvider>
   );

@@ -1,0 +1,70 @@
+.characterImageButton {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  cursor: pointer;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 101, 50, 0.35);
+  background: linear-gradient(160deg, #fff2de 0%, #f7d09f 45%, #d88f4a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 10px 28px
+    rgba(96, 51, 19, 0.15);
+}
+
+.characterImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 220ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.characterImageButton:hover .characterImage {
+  transform: scale(1.04);
+}
+
+.characterPlaceholder {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff7e6;
+  text-shadow: 0 4px 18px rgba(58, 27, 9, 0.45);
+  background: radial-gradient(
+      circle at 22% 18%,
+      rgba(255, 238, 202, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(circle at 84% 82%, rgba(84, 31, 11, 0.38), transparent 48%),
+    linear-gradient(145deg, #f3b257 0%, #d07131 48%, #6c2a15 100%);
+}
+
+.placeholderRune {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  opacity: 0.86;
+}
+
+.placeholderInitial {
+  font-size: clamp(2.4rem, 6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.infoValueBox {
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(145, 102, 52, 0.22);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 244, 224, 0.95),
+    rgba(249, 227, 194, 0.72)
+  );
+}

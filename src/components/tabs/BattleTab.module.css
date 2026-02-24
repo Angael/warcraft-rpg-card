@@ -1,0 +1,128 @@
+.combatSummaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.combatSummaryGridWide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.combatSummaryItem {
+  border: 1px solid rgba(111, 79, 52, 0.2);
+  border-radius: 12px;
+  background: radial-gradient(
+      circle at 15% 12%,
+      rgba(255, 255, 255, 0.68),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 248, 236, 0.92),
+      rgba(255, 240, 216, 0.86)
+    );
+  padding: 10px 12px;
+}
+
+.chipGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.chip {
+  border: 1px solid rgba(111, 79, 52, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.56);
+  padding: 10px 12px;
+}
+
+.laneGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.abilitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.abilityItem {
+  border: 1px solid rgba(111, 79, 52, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.arsenalCard {
+  border-style: dashed;
+}
+
+.skillGroupTitle {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(92, 56, 33, 0.82);
+}
+
+.skillDeck {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.skillCard {
+  border-radius: 14px;
+  border: 1px solid rgba(112, 74, 37, 0.2);
+  background: radial-gradient(
+      circle at 15% 14%,
+      rgba(255, 255, 255, 0.72),
+      transparent 42%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(255, 247, 234, 0.92),
+      rgba(255, 238, 210, 0.86)
+    );
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(92, 48, 20, 0.08);
+}
+
+.skillChance {
+  color: rgba(102, 52, 24, 0.95);
+}
+
+@media (max-width: 640px) {
+  .combatSummaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .combatSummaryGridWide {
+    grid-template-columns: 1fr;
+  }
+
+  .chipGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .laneGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .abilitiesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .skillDeck {
+    grid-template-columns: 1fr;
+  }
+}

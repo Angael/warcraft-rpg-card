@@ -6,6 +6,7 @@ import {
 } from "@/components/tabs/classTab/BonusSection";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { ResolvedDecisionCard } from "@/components/tabs/classTab/ResolvedDecisionCard";
+import { PanelHeader } from "@/components/ui/PanelHeader";
 import {
   getRaceAbilityBook,
   getRaceOriginsById,
@@ -38,7 +39,13 @@ import type {
   PendingPathDecision,
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Badge, Card, Grid, Group, Stack, Text } from "@mantine/core";
+import { Badge, Grid, Group, Stack, Text } from "@mantine/core";
+import {
+  ArrowBigRightDash,
+  GitBranchPlus,
+  Sparkles,
+  Sword,
+} from "lucide-react";
 import { useMemo, useState } from "react";
 
 const normalize = (value: string): string =>
@@ -115,6 +122,7 @@ export function ClassTab() {
         normalize(origin.originName) === normalize(characterOrigin),
     );
     return (match?.abilities ?? []).map((entry) => ({
+      id: entry.id,
       name: entry.name,
       isPassive: entry.isPassive,
     }));
@@ -171,11 +179,18 @@ export function ClassTab() {
     );
     return [
       ...classStarterAbilities.alwaysGranted.map((ability) => ({
+        id: ability.id,
         name: ability.name,
         isPassive: ability.isPassive,
       })),
       ...(selectedAbility
-        ? [{ name: selectedAbility.name, isPassive: selectedAbility.isPassive }]
+        ? [
+            {
+              id: selectedAbility.id,
+              name: selectedAbility.name,
+              isPassive: selectedAbility.isPassive,
+            },
+          ]
         : []),
     ];
   }, [classStarterAbilities, classChoices.chosenAbility]);
@@ -319,11 +334,18 @@ export function ClassTab() {
 
   return (
     <Stack gap="lg">
-      <UiTile title={classPathTitle || "Klasa - Ścieżka"} collapsible={false}>
+      <UiTile
+        title={classPathTitle || "Klasa - Ścieżka"}
+        titleIcon={<Sword size={18} />}
+        collapsible={false}
+      >
         <Stack gap="md">
-          <Card withBorder p="md">
+          <UiTile collapsible={false}>
             <Stack gap="sm">
-              <Text fw={700}>Statystyki startowe</Text>
+              <PanelHeader
+                icon={<ArrowBigRightDash size={14} />}
+                title="Statystyki startowe"
+              />
               <Grid gutter="sm">
                 <Grid.Col span={{ base: 12, md: 4 }}>
                   {raceData ? (
@@ -333,6 +355,7 @@ export function ClassTab() {
                       skills={raceData.base.skills}
                       abilities={(raceAbilityBook?.baseAbilities ?? []).map(
                         (entry) => ({
+                          id: entry.id,
                           name: entry.name,
                           isPassive: entry.isPassive,
                         }),
@@ -365,12 +388,15 @@ export function ClassTab() {
                 Darmowe PU podstawowe: {classChoices.freePUBasic}
               </Text>
             </Stack>
-          </Card>
+          </UiTile>
 
-          <Card withBorder p="md">
+          <UiTile collapsible={false}>
             <Stack gap="sm">
               <Group justify="space-between" align="center">
-                <Text fw={700}>Decyzje ścieżki</Text>
+                <PanelHeader
+                  icon={<GitBranchPlus size={14} />}
+                  title="Decyzje ścieżki"
+                />
                 {character.pendingPathDecisions.length > 0 ? (
                   <Badge color="yellow" variant="light">
                     Nierozstrzygnięte: {character.pendingPathDecisions.length}
@@ -414,11 +440,15 @@ export function ClassTab() {
                 })
               )}
             </Stack>
-          </Card>
+          </UiTile>
         </Stack>
       </UiTile>
 
-      <UiTile title="Talenty" collapsible={false}>
+      <UiTile
+        title="Talenty"
+        titleIcon={<Sparkles size={18} />}
+        collapsible={false}
+      >
         <TalentsTable />
       </UiTile>
 
