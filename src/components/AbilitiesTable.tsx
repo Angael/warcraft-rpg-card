@@ -28,7 +28,6 @@ import {
   NumberInput,
   Paper,
   ScrollArea,
-  SegmentedControl,
   Stack,
   Switch,
   Tabs,
@@ -38,7 +37,6 @@ import {
 } from "@mantine/core";
 import { memo, useCallback, useMemo, useState } from "react";
 
-type AbilityFilter = "all" | "active" | "passive";
 type CreateFlowStep = "book" | "form";
 
 const SOURCE_CATEGORY_ORDER: SourceCategory[] = [
@@ -346,7 +344,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     (state) => state.character.abilities.unlockedClassAbilityCircles,
   );
 
-  const [filter, setFilter] = useState<AbilityFilter>("all");
   const [query, setQuery] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [bookQuery, setBookQuery] = useState("");
@@ -367,8 +364,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     return resolvedAbilities
       .map((ability, index) => ({ ability, index }))
       .filter(({ ability }) => {
-        if (filter === "passive" && !ability.isPassive) return false;
-        if (filter === "active" && ability.isPassive) return false;
         if (!needle) return true;
         return (
           ability.name.toLowerCase().includes(needle) ||
@@ -386,7 +381,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
           sensitivity: "base",
         });
       });
-  }, [resolvedAbilities, filter, query]);
+  }, [resolvedAbilities, query]);
 
   const groupedAbilities = useMemo<AbilityListGroup[]>(() => {
     const groups = new Map<
@@ -688,35 +683,22 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   return (
     <Stack gap="md">
       <Paper withBorder p="sm">
-        <Group justify="space-between" wrap="wrap">
-          <Group gap="sm">
-            <SegmentedControl
-              value={filter}
-              onChange={(value) => setFilter(value as AbilityFilter)}
-              data={[
-                { label: "Wszystkie", value: "all" },
-                { label: "Aktywne", value: "active" },
-                { label: "Pasywne", value: "passive" },
-              ]}
-            />
-            <TextInput
-              placeholder="Szukaj w nazwie lub opisie..."
-              value={query}
-              onChange={(event) => setQuery(event.currentTarget.value)}
-              rightSection={
-                query ? (
-                  <CloseButton
-                    aria-label="Wyczyść wyszukiwanie"
-                    onClick={() => setQuery("")}
-                  />
-                ) : null
-              }
-            />
-          </Group>
-
-          <Group gap="sm">
-            <Button onClick={openCreateModal}>Dodaj</Button>
-          </Group>
+        <Group gap="sm" wrap="wrap">
+          <TextInput
+            style={{ flex: 1, minWidth: 260 }}
+            placeholder="Szukaj w nazwie lub opisie..."
+            value={query}
+            onChange={(event) => setQuery(event.currentTarget.value)}
+            rightSection={
+              query ? (
+                <CloseButton
+                  aria-label="Wyczyść wyszukiwanie"
+                  onClick={() => setQuery("")}
+                />
+              ) : null
+            }
+          />
+          <Button onClick={openCreateModal}>Dodaj</Button>
         </Group>
       </Paper>
 

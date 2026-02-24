@@ -28,6 +28,7 @@ import {
   Title,
   Tooltip,
 } from "@mantine/core";
+import { HeartPulse, Shield, Swords, Target } from "lucide-react";
 
 const formatStat = (value: number) => value.toFixed(1);
 
@@ -290,19 +291,21 @@ export function CombatTab() {
     <Stack gap="lg">
       <Grid>
         <Grid.Col span={{ base: 12, md: 8 }}>
-          <UiTile title="Cechy" collapsible={false}>
+          <UiTile
+            title="Cechy"
+            titleIcon={<Target size={18} />}
+            collapsible={false}
+          >
             <Stack gap="md">
               <CharacteristicsGrid />
-              <SkillPointsPanel
-                title="PU i PU Podst. pod rozwój cech"
-                inspectable={false}
-              />
+              <SkillPointsPanel show="pu" inspectable={false} />
             </Stack>
           </UiTile>
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 4 }}>
           <UiTile
             title="Statystyki pochodne i umiejętności bitewne"
+            titleIcon={<Shield size={18} />}
             collapsible={false}
           >
             <Grid gutter="md">
@@ -322,6 +325,7 @@ export function CombatTab() {
 
       <UiTile
         title="Zasoby"
+        titleIcon={<HeartPulse size={18} />}
         collapsible={false}
         rightSection={
           <Button size="xs" variant="light" onClick={resetResourcesToMax}>
@@ -332,7 +336,11 @@ export function CombatTab() {
         <ResourcesPanel />
       </UiTile>
 
-      <UiTile title="Statystyki walki" collapsible={false}>
+      <UiTile
+        title="Statystyki walki"
+        titleIcon={<Swords size={18} />}
+        collapsible={false}
+      >
         <Grid gutter="md" align="flex-end">
           <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
             <Text size="sm" fw={600} mb={6}>

@@ -1,11 +1,10 @@
-import { PanelCard } from "@/components/ui/PanelCard";
+import { UiTile } from "@/components/UiTile";
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import {
   ActionIcon,
   Badge,
   Group,
-  Spoiler,
   Stack,
   Text,
   Textarea,
@@ -36,21 +35,13 @@ export function AbilityCard({
 }: AbilityCardProps) {
   const showActions = !readOnly && Boolean(onEdit || onDelete);
   const isBattleVariant = variant === "battle";
-  const spoilerMaxHeight = isBattleVariant ? 88 : 120;
 
   return (
-    <PanelCard padding="md">
+    <UiTile collapsible={false}>
       <Group justify="space-between" align="flex-start" mb="xs">
         <Stack gap={4}>
-          <Group gap={6}>
+          <Group gap={6} wrap="wrap">
             <Text fw={700}>{ability.name || "Nowa zdolność"}</Text>
-            {isModifiedOrCustom ? (
-              <Tooltip label={customTooltipLabel} withArrow>
-                <Pencil size={14} />
-              </Tooltip>
-            ) : null}
-          </Group>
-          <Group gap={6}>
             <Badge
               variant="light"
               color={ability.isPassive ? "grape" : "orange"}
@@ -65,6 +56,11 @@ export function AbilityCard({
               >
                 {ability.puCost} PU
               </Badge>
+            ) : null}
+            {isModifiedOrCustom ? (
+              <Tooltip label={customTooltipLabel} withArrow>
+                <Pencil size={14} />
+              </Tooltip>
             ) : null}
           </Group>
         </Stack>
@@ -89,23 +85,17 @@ export function AbilityCard({
         ) : null}
       </Group>
 
-      <Spoiler
-        maxHeight={spoilerMaxHeight}
-        showLabel="Pokaż więcej"
-        hideLabel="Pokaż mniej"
+      <Text
+        size={isBattleVariant ? "xs" : "sm"}
+        c={isBattleVariant ? "gray.7" : undefined}
+        style={{ whiteSpace: "pre-wrap" }}
       >
-        <Text
-          size={isBattleVariant ? "xs" : "sm"}
-          c={isBattleVariant ? "gray.7" : undefined}
-          style={{ whiteSpace: "pre-wrap" }}
-        >
-          {ability.description ? (
-            <ShortcutAwareText text={ability.description} />
-          ) : (
-            "Brak opisu."
-          )}
-        </Text>
-      </Spoiler>
+        {ability.description ? (
+          <ShortcutAwareText text={ability.description} />
+        ) : (
+          "Brak opisu."
+        )}
+      </Text>
 
       {ability.hasHelperNote && onHelperNoteChange ? (
         <Textarea
@@ -117,6 +107,6 @@ export function AbilityCard({
           onChange={(event) => onHelperNoteChange(event.currentTarget.value)}
         />
       ) : null}
-    </PanelCard>
+    </UiTile>
   );
 }

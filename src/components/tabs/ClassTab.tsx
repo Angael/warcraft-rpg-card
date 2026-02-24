@@ -6,7 +6,6 @@ import {
 } from "@/components/tabs/classTab/BonusSection";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { ResolvedDecisionCard } from "@/components/tabs/classTab/ResolvedDecisionCard";
-import { PanelCard } from "@/components/ui/PanelCard";
 import { PanelHeader } from "@/components/ui/PanelHeader";
 import {
   getRaceAbilityBook,
@@ -337,11 +336,11 @@ export function ClassTab() {
     <Stack gap="lg">
       <UiTile
         title={classPathTitle || "Klasa - Ścieżka"}
-        titleIcon={<Sword size={14} />}
+        titleIcon={<Sword size={18} />}
         collapsible={false}
       >
         <Stack gap="md">
-          <PanelCard padding="md">
+          <UiTile collapsible={false}>
             <Stack gap="sm">
               <PanelHeader
                 icon={<ArrowBigRightDash size={14} />}
@@ -389,9 +388,9 @@ export function ClassTab() {
                 Darmowe PU podstawowe: {classChoices.freePUBasic}
               </Text>
             </Stack>
-          </PanelCard>
+          </UiTile>
 
-          <PanelCard padding="md">
+          <UiTile collapsible={false}>
             <Stack gap="sm">
               <Group justify="space-between" align="center">
                 <PanelHeader
@@ -441,13 +440,13 @@ export function ClassTab() {
                 })
               )}
             </Stack>
-          </PanelCard>
+          </UiTile>
         </Stack>
       </UiTile>
 
       <UiTile
         title="Talenty"
-        titleIcon={<Sparkles size={14} />}
+        titleIcon={<Sparkles size={18} />}
         collapsible={false}
       >
         <TalentsTable />

@@ -1,6 +1,5 @@
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
-import { PanelCard } from "@/components/ui/PanelCard";
-import { PanelHeader } from "@/components/ui/PanelHeader";
+import { UiTile } from "@/components/UiTile";
 import {
   applyExperienceCoefficient,
   calculateExperienceCoefficient,
@@ -152,9 +151,12 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
 
   return (
     <>
-      <PanelCard padding="md">
+      <UiTile
+        title="Doświadczenie"
+        titleIcon={<Hourglass size={18} />}
+        collapsible={false}
+      >
         <Stack gap="sm">
-          <PanelHeader icon={<Hourglass size={14} />} title="Doświadczenie" />
           {character.pendingPathDecisions.length > 0 ? (
             <Alert
               color="yellow"
@@ -253,7 +255,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
 
           <SkillPointsPanel />
         </Stack>
-      </PanelCard>
+      </UiTile>
 
       <Modal
         opened={isSetModalOpen}

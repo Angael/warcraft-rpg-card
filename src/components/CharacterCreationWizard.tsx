@@ -1,4 +1,4 @@
-import { PanelCard } from "@/components/ui/PanelCard";
+import { UiTile } from "@/components/UiTile";
 import {
   type RaceAbilityBookEntry,
   getOriginId,
@@ -753,7 +753,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   return (
     <Stack gap="lg" maw={860} mx="auto">
-      <PanelCard padding="md">
+      <UiTile collapsible={false}>
         <input
           ref={importInputRef}
           type="file"
@@ -787,7 +787,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             </Button>
           </Group>
         </Group>
-      </PanelCard>
+      </UiTile>
 
       {importError && (
         <Text c="red" size="sm">
@@ -795,7 +795,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         </Text>
       )}
 
-      <PanelCard padding="lg">
+      <UiTile collapsible={false}>
         <Stack gap="lg">
           <Group justify="space-between" align="flex-start" gap="md">
             <Box>
@@ -1265,7 +1265,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             )}
           </Group>
         </Stack>
-      </PanelCard>
+      </UiTile>
     </Stack>
   );
 });

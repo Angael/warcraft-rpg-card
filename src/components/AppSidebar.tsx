@@ -1,4 +1,4 @@
-import { PanelCard } from "@/components/ui/PanelCard";
+import { UiTile } from "@/components/UiTile";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { useCharacterStore } from "@/store/characterStore";
@@ -162,7 +162,7 @@ export function AppSidebar({
 
   return (
     <aside className={classes.sidebarColumn}>
-      <PanelCard padding="md" className={classes.hideOnCompact}>
+      <UiTile collapsible={false} className={classes.hideOnCompact}>
         <Group wrap="nowrap" align="center" gap="md">
           <Avatar
             src={character.characterImageUrl || undefined}
@@ -182,7 +182,7 @@ export function AppSidebar({
             </Text>
           </div>
         </Group>
-      </PanelCard>
+      </UiTile>
 
       <div className={classes.hideOnCompact}>
         <Button
@@ -200,7 +200,7 @@ export function AppSidebar({
         </Button>
       </div>
 
-      <PanelCard padding="md" className={classes.hideOnCompact}>
+      <UiTile collapsible={false} className={classes.hideOnCompact}>
         <Stack gap="md">
           <Group justify="space-between" align="center">
             <Text fw={800} size="sm" tt="uppercase" c="dimmed">
@@ -250,9 +250,9 @@ export function AppSidebar({
             />
           ) : null}
         </Stack>
-      </PanelCard>
+      </UiTile>
 
-      <PanelCard padding="md" className={classes.sidebarActions}>
+      <UiTile collapsible={false} className={classes.sidebarActions}>
         <Stack gap="xs">
           <input
             ref={importInputRef}
@@ -293,7 +293,7 @@ export function AppSidebar({
             </Menu.Dropdown>
           </Menu>
         </Stack>
-      </PanelCard>
+      </UiTile>
     </aside>
   );
 }

@@ -2,15 +2,19 @@ import { AbilitiesTable } from "@/components/AbilitiesTable";
 import { MagicSkillsPanel } from "@/components/MagicSkillsPanel";
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { UiTile } from "@/components/UiTile";
+import { TileValuePill } from "@/components/ui/TileValuePill";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Stack } from "@mantine/core";
-import { useMemo } from "react";
+import { Button, Stack } from "@mantine/core";
+import { BookOpenCheck, Sparkles } from "lucide-react";
+import { useMemo, useState } from "react";
 
 export function AbilitiesTab() {
+  const [skillPointsDetailsOpen, setSkillPointsDetailsOpen] = useState(false);
   const abilities = useCharacterStore(
     (state) => state.character.abilities.abilities,
   );
+
   const totalPuUsed = useMemo(
     () =>
       abilities.reduce(
@@ -22,24 +26,36 @@ export function AbilitiesTab() {
 
   return (
     <Stack gap="lg">
-      <UiTile title="Punkty umiejętności" collapsible={false}>
+      <UiTile
+        title="Punkty umiejętności"
+        titleIcon={<BookOpenCheck size={18} />}
+        collapsible={false}
+        rightSection={
+          <Button
+            variant="light"
+            size="xs"
+            onClick={() => setSkillPointsDetailsOpen((open) => !open)}
+          >
+            {skillPointsDetailsOpen ? "Ukryj szczegóły" : "Pokaż szczegóły"}
+          </Button>
+        }
+      >
         <SkillPointsPanel
           show="pu"
-          title="Rozliczenie PU dla zdolności i rozwoju"
+          detailsOpen={skillPointsDetailsOpen}
+          onToggleDetails={() => setSkillPointsDetailsOpen((open) => !open)}
+          showDetailsToggle={false}
         />
       </UiTile>
 
-      <UiTile>
-        <MagicSkillsPanel />
-      </UiTile>
+      <MagicSkillsPanel />
 
       <UiTile
         title="Zdolności"
+        titleIcon={<Sparkles size={18} />}
         description="Zarządzaj aktywnymi i pasywnymi zdolnościami postaci."
         rightSection={
-          <Badge variant="outline" size="lg">
-            Wykorzystane PU: {totalPuUsed}
-          </Badge>
+          <TileValuePill label="Wykorzystane PU" value={totalPuUsed} />
         }
       >
         <AbilitiesTable />

@@ -1,7 +1,6 @@
 import { ArmorTable } from "@/components/ArmorTable";
 import { ItemsTable } from "@/components/ItemsTable";
 import { UiTile } from "@/components/UiTile";
-import { WeaponsTable } from "@/components/WeaponsTable";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import {
   calculateEncumbrance,
@@ -10,6 +9,7 @@ import {
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Grid, NumberInput, Stack, Text, Tooltip } from "@mantine/core";
+import { Backpack, Coins, Shield, Sword, Weight } from "lucide-react";
 
 export function EquipmentTab() {
   const currency = useCharacterStore(
@@ -44,25 +44,19 @@ export function EquipmentTab() {
       <Grid.Col span={{ base: 12, lg: 6 }}>
         <Stack gap="lg">
           <UiTile
-            title="Uzbrojenie"
-            description="Podgląd bieżącego arsenału i pełna lista broni."
-            collapsible={false}
-          >
-            <Stack gap="md">
-              <WeaponLoadoutPanel />
-              <WeaponsTable />
-            </Stack>
-          </UiTile>
-
-          <UiTile
             title="Zbroja"
+            titleIcon={<Shield size={18} />}
             description="Stałe sloty: Głowa, Tułów, Ręce, Nogi. Suma pancerza sugeruje wartość pancerza w walce."
             collapsible={false}
           >
             <ArmorTable />
           </UiTile>
 
-          <UiTile title="Waluta" collapsible={false}>
+          <UiTile
+            title="Waluta"
+            titleIcon={<Coins size={18} />}
+            collapsible={false}
+          >
             <Stack>
               <NumberInput
                 label="Złoto"
@@ -91,7 +85,11 @@ export function EquipmentTab() {
             </Stack>
           </UiTile>
 
-          <UiTile title="Udźwig" collapsible={false}>
+          <UiTile
+            title="Udźwig"
+            titleIcon={<Weight size={18} />}
+            collapsible={false}
+          >
             <Stack gap="xs">
               <Text size="sm" c="dimmed">
                 <Tooltip
@@ -118,14 +116,25 @@ export function EquipmentTab() {
         </Stack>
       </Grid.Col>
       <Grid.Col span={{ base: 12, lg: 6 }}>
-        <UiTile
-          title="Przedmioty i ekwipunek"
-          description="Prosta lista ekwipunku w formie notatki."
-          collapsible={false}
-          h="100%"
-        >
-          <ItemsTable />
-        </UiTile>
+        <Stack gap="lg">
+          <UiTile
+            title="Uzbrojenie"
+            titleIcon={<Sword size={18} />}
+            description="Wybierz broń i zarządzaj jej szczegółami."
+            collapsible={false}
+          >
+            <WeaponLoadoutPanel />
+          </UiTile>
+
+          <UiTile
+            title="Przedmioty i ekwipunek"
+            titleIcon={<Backpack size={18} />}
+            description="Prosta lista ekwipunku w formie notatki."
+            collapsible={false}
+          >
+            <ItemsTable />
+          </UiTile>
+        </Stack>
       </Grid.Col>
     </Grid>
   );

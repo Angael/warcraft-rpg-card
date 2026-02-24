@@ -1,17 +1,29 @@
-.heroCard {
-  position: relative;
-  overflow: hidden;
+.combatSummaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.combatSummaryGridWide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.combatSummaryItem {
+  border: 1px solid rgba(111, 79, 52, 0.2);
+  border-radius: 12px;
   background: radial-gradient(
-      circle at 12% 14%,
-      rgba(255, 255, 255, 0.55),
-      transparent 45%
+      circle at 15% 12%,
+      rgba(255, 255, 255, 0.68),
+      transparent 48%
     ),
     linear-gradient(
-      125deg,
-      rgba(78, 45, 22, 0.1),
-      rgba(170, 87, 35, 0.15),
-      rgba(213, 161, 65, 0.12)
+      145deg,
+      rgba(255, 248, 236, 0.92),
+      rgba(255, 240, 216, 0.86)
     );
+  padding: 10px 12px;
 }
 
 .chipGrid {
@@ -52,20 +64,52 @@
   border-style: dashed;
 }
 
-.weaponFocus {
-  border-radius: 14px;
-  border: 1px solid rgba(99, 74, 47, 0.18);
-  background: linear-gradient(
-    165deg,
-    rgba(255, 250, 242, 0.9),
-    rgba(255, 245, 224, 0.82)
-  );
-  padding: 12px;
+.skillGroupTitle {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(92, 56, 33, 0.82);
+}
+
+.skillDeck {
   display: grid;
-  gap: 8px;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.skillCard {
+  border-radius: 14px;
+  border: 1px solid rgba(112, 74, 37, 0.2);
+  background: radial-gradient(
+      circle at 15% 14%,
+      rgba(255, 255, 255, 0.72),
+      transparent 42%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(255, 247, 234, 0.92),
+      rgba(255, 238, 210, 0.86)
+    );
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(92, 48, 20, 0.08);
+}
+
+.skillChance {
+  color: rgba(102, 52, 24, 0.95);
 }
 
 @media (max-width: 640px) {
+  .combatSummaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .combatSummaryGridWide {
+    grid-template-columns: 1fr;
+  }
+
   .chipGrid {
     grid-template-columns: 1fr;
   }
@@ -75,6 +119,10 @@
   }
 
   .abilitiesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .skillDeck {
     grid-template-columns: 1fr;
   }
 }

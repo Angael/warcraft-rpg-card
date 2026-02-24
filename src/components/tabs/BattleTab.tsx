@@ -1,9 +1,9 @@
+import { UiTile } from "@/components/UiTile";
 import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
 import { MetricLane } from "@/components/ui/MetricLane";
-import { PanelCard } from "@/components/ui/PanelCard";
 import { PanelHeader } from "@/components/ui/PanelHeader";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
@@ -13,22 +13,25 @@ import {
   calculateSpeed,
 } from "@/lib/calculations";
 import {
+  SKILL_REFERENCES,
+  clampSkillRank,
   getSkillBonusForRank,
+  getSkillRankByKey,
   getSkillRankByName,
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import {
-  Badge,
+  CloseButton,
   Grid,
   Group,
-  NumberInput,
   ScrollArea,
   Stack,
   Text,
+  TextInput,
 } from "@mantine/core";
-import { Shield, Swords, WandSparkles, Zap } from "lucide-react";
-import { useMemo } from "react";
+import { Shield, WandSparkles, Zap } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
 import classes from "./BattleTab.module.css";
 
 export function BattleTab() {
@@ -38,9 +41,10 @@ export function BattleTab() {
   );
   const getTotalArmor = useCharacterStore((state) => state.getTotalArmor);
   const getInitiative = useCharacterStore((state) => state.getInitiative);
-  const updateCombatStats = useCharacterStore(
-    (state) => state.updateCombatStats,
+  const skillRankGrantsByKey = useCharacterStore(
+    (state) => state.character.grantLedger.skillRankGrantsByKey,
   );
+  const skills = useCharacterStore((state) => state.character.skills);
 
   const ws = getCharacteristicTotal("WS");
   const agy = getCharacteristicTotal("AGY");
@@ -69,6 +73,7 @@ export function BattleTab() {
   const courage = calculateCourage(character.experience.level, spt);
   const initiative = getInitiative();
   const totalArmor = getTotalArmor();
+  const [abilityQuery, setAbilityQuery] = useState("");
 
   const battleAbilityGroups = useMemo<AbilityListGroup[]>(() => {
     const resolved = character.abilities.abilities.map((ability, index) => ({
@@ -85,157 +90,311 @@ export function BattleTab() {
       { key: "passive", label: "Pasywne", items: passive },
     ];
   }, [character.abilities.abilities]);
-  const activeAbilitiesCount = battleAbilityGroups.find(
-    (group) => group.key === "active",
-  )?.items.length;
-  const passiveAbilitiesCount = battleAbilityGroups.find(
-    (group) => group.key === "passive",
-  )?.items.length;
+
+  const filteredBattleAbilityGroups = useMemo(() => {
+    const needle = abilityQuery.trim().toLowerCase();
+    if (!needle) return battleAbilityGroups;
+    return battleAbilityGroups.map((group) => ({
+      ...group,
+      items: group.items.filter((item) => {
+        const name = item.ability.name.toLowerCase();
+        const description = item.ability.description.toLowerCase();
+        return name.includes(needle) || description.includes(needle);
+      }),
+    }));
+  }, [battleAbilityGroups, abilityQuery]);
+
+  const getGrantedRank = useCallback(
+    (skillKey: string): number => {
+      const grantsBySource = skillRankGrantsByKey[skillKey] ?? {};
+      return Object.values(grantsBySource).reduce(
+        (max, value) => Math.max(max, Math.max(0, Math.floor(value))),
+        0,
+      );
+    },
+    [skillRankGrantsByKey],
+  );
+
+  const skillSummaryByCategory = useMemo(() => {
+    const mapCategory = (
+      category: (typeof SKILL_REFERENCES)[number]["category"],
+    ) => {
+      return SKILL_REFERENCES.filter(
+        (entry) => entry.category === category,
+      ).map((reference) => {
+        const rank = clampSkillRank(
+          reference,
+          getSkillRankByKey(skills, reference.key),
+        );
+        const grantedRank = getGrantedRank(reference.key);
+        const effectiveRank = Math.max(rank, grantedRank);
+        const bonus = getSkillBonusForRank(reference, effectiveRank);
+
+        const chance =
+          reference.characteristics.length === 0
+            ? "-"
+            : reference.characteristics
+                .map((characteristic) =>
+                  calculateSkillChance(
+                    getCharacteristicTotal(characteristic),
+                    reference.category === "battle",
+                    bonus,
+                  ).toFixed(1),
+                )
+                .join(" / ");
+
+        const unlockedEffects = (reference.effectByRank ?? [])
+          .slice(0, effectiveRank)
+          .map((effect) => effect.trim())
+          .filter(Boolean);
+
+        return {
+          key: reference.key,
+          name: reference.name,
+          chance,
+          unlockedEffects,
+        };
+      });
+    };
+
+    return {
+      battle: mapCategory("battle"),
+      basic: mapCategory("basic"),
+      advanced: mapCategory("advanced"),
+    };
+  }, [skills, getCharacteristicTotal, getGrantedRank]);
+
+  const renderSkillSummaryGroup = (
+    title: string,
+    entries: Array<{
+      key: string;
+      name: string;
+      chance: string;
+      unlockedEffects: string[];
+    }>,
+  ) => {
+    return (
+      <Stack gap="xs">
+        <Text className={classes.skillGroupTitle}>{title}</Text>
+        <div className={classes.skillDeck}>
+          {entries.map((entry) => (
+            <div key={entry.key} className={classes.skillCard}>
+              <Group
+                justify="space-between"
+                align="baseline"
+                gap="xs"
+                wrap="nowrap"
+              >
+                <Text fw={700} size="sm" lineClamp={1}>
+                  {entry.name}
+                </Text>
+                <Text fw={700} size="sm" className={classes.skillChance}>
+                  {entry.chance}%
+                </Text>
+              </Group>
+              {entry.unlockedEffects.length > 0 && (
+                <Stack gap="xs">
+                  {entry.unlockedEffects.map((effect) => (
+                    <Text key={effect} size="xs" c="dimmed" lineClamp={3}>
+                      {effect}
+                    </Text>
+                  ))}
+                </Stack>
+              )}
+            </div>
+          ))}
+        </div>
+      </Stack>
+    );
+  };
 
   return (
     <Stack gap="lg">
-      <PanelCard padding="md" className={classes.heroCard}>
-        <Group justify="space-between" align="center" gap="md" wrap="wrap">
-          <PanelHeader icon={<Swords size={16} />} title="Centrum Bitwy" />
-          <Group gap="xs">
-            <Badge variant="dot" color="red" size="lg">
-              Pancerz {totalArmor}
-            </Badge>
-            <Badge variant="dot" color="orange" size="lg">
-              Inicjatywa {initiative.toFixed(1)}
-            </Badge>
-            <Badge variant="dot" color="yellow" size="lg">
-              Odwaga {courage.toFixed(1)}
-            </Badge>
-          </Group>
-        </Group>
-      </PanelCard>
-
       <Grid gutter="md">
         <Grid.Col span={{ base: 12, lg: 6 }}>
-          <PanelCard padding="md">
-            <Stack gap="md">
-              <PanelHeader
-                icon={<Shield size={16} />}
-                title="Defensywa i Tempo"
-              />
+          <Stack gap="md">
+            <UiTile
+              title="Uzbrojenie"
+              titleIcon={<Zap size={18} />}
+              collapsible={false}
+              className={classes.arsenalCard}
+            >
+              <WeaponLoadoutPanel readOnly />
+            </UiTile>
 
-              <div className={classes.chipGrid}>
-                <div className={classes.chip}>
-                  <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                    Parada
-                  </Text>
-                  <Text fw={800} size="lg">
-                    {parry.toFixed(1)}%
-                  </Text>
-                </div>
-                <div className={classes.chip}>
-                  <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                    Unik
-                  </Text>
-                  <Text fw={800} size="lg">
-                    {dodge.toFixed(1)}%
-                  </Text>
-                </div>
-                <div className={classes.chip}>
-                  <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                    Koncentracja
-                  </Text>
-                  <Text fw={800} size="lg">
-                    {concentration.toFixed(1)}%
-                  </Text>
-                </div>
-                <div className={classes.chip}>
-                  <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                    Wytrzymałość
-                  </Text>
-                  <Text fw={800} size="lg">
-                    {endurance.toFixed(1)}%
-                  </Text>
-                </div>
-              </div>
+            <UiTile collapsible={false}>
+              <Stack gap="md">
+                <PanelHeader
+                  icon={<Shield size={16} />}
+                  title="Obrona i Ruch"
+                />
 
-              <Grid gutter="sm">
-                <Grid.Col span={6}>
-                  <NumberInput
-                    label="Odporność"
-                    value={character.combatStats.resistance}
-                    onChange={(value) =>
-                      updateCombatStats({ resistance: Number(value) || 0 })
-                    }
+                <div className={classes.combatSummaryGrid}>
+                  <div className={classes.combatSummaryItem}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Pancerz
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {totalArmor}
+                    </Text>
+                  </div>
+                  <div className={classes.combatSummaryItem}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Inicjatywa
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {initiative.toFixed(1)}
+                    </Text>
+                  </div>
+                  <div className={classes.combatSummaryItem}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Odwaga
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {courage.toFixed(1)}
+                    </Text>
+                  </div>
+                </div>
+
+                <div className={classes.chipGrid}>
+                  <div className={classes.chip}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Parada
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {parry.toFixed(1)}%
+                    </Text>
+                  </div>
+                  <div className={classes.chip}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Unik
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {dodge.toFixed(1)}%
+                    </Text>
+                  </div>
+                  <div className={classes.chip}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Koncentracja
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {concentration.toFixed(1)}%
+                    </Text>
+                  </div>
+                  <div className={classes.chip}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Wytrzymałość
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {endurance.toFixed(1)}%
+                    </Text>
+                  </div>
+                </div>
+
+                <div className={classes.combatSummaryGridWide}>
+                  <div className={classes.combatSummaryItem}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Odporność
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {character.combatStats.resistance}
+                    </Text>
+                  </div>
+                  <div className={classes.combatSummaryItem}>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                      Osłona
+                    </Text>
+                    <Text fw={800} size="lg">
+                      {character.combatStats.shieldBonus}
+                    </Text>
+                  </div>
+                </div>
+
+                <div className={classes.laneGrid}>
+                  <MetricLane
+                    label="Ruch"
+                    value={`${character.combatStats.movement.toFixed(1)} j`}
                   />
-                </Grid.Col>
-                <Grid.Col span={6}>
-                  <NumberInput
-                    label="Osłona"
-                    value={character.combatStats.shieldBonus}
-                    onChange={(value) =>
-                      updateCombatStats({ shieldBonus: Number(value) || 0 })
-                    }
+                  <MetricLane
+                    label="Szarża"
+                    value={`${character.combatStats.charge.toFixed(1)} j`}
                   />
-                </Grid.Col>
-              </Grid>
-
-              <div className={classes.laneGrid}>
-                <MetricLane
-                  label="Ruch"
-                  value={`${character.combatStats.movement.toFixed(1)} j`}
-                />
-                <MetricLane
-                  label="Szarża"
-                  value={`${character.combatStats.charge.toFixed(1)} j`}
-                />
-                <MetricLane
-                  label="Bieg"
-                  value={`${character.combatStats.run.toFixed(1)} j`}
-                />
-                <MetricLane
-                  label="Szybkość"
-                  value={calculateSpeed(agy).toFixed(1)}
-                />
-              </div>
-            </Stack>
-          </PanelCard>
+                  <MetricLane
+                    label="Bieg"
+                    value={`${character.combatStats.run.toFixed(1)} j`}
+                  />
+                  <MetricLane
+                    label="Szybkość"
+                    value={calculateSpeed(agy).toFixed(1)}
+                  />
+                </div>
+              </Stack>
+            </UiTile>
+          </Stack>
         </Grid.Col>
 
         <Grid.Col span={{ base: 12, lg: 6 }}>
-          <PanelCard padding="md">
-            <Stack gap="md">
-              <Group justify="space-between" align="center" wrap="wrap">
+          <Stack gap="md">
+            <UiTile collapsible={false}>
+              <Stack gap="md">
                 <PanelHeader
                   icon={<WandSparkles size={16} />}
-                  title="Gotowe Zdolności"
+                  title="Zdolności"
                 />
-                <Group gap="xs">
-                  <Badge color="blue" variant="light">
-                    Aktywne {activeAbilitiesCount ?? 0}
-                  </Badge>
-                  <Badge color="grape" variant="light">
-                    Pasywne {passiveAbilitiesCount ?? 0}
-                  </Badge>
-                </Group>
-              </Group>
+                <TextInput
+                  placeholder="Szukaj zdolności..."
+                  value={abilityQuery}
+                  onChange={(event) =>
+                    setAbilityQuery(event.currentTarget.value)
+                  }
+                  rightSection={
+                    abilityQuery ? (
+                      <CloseButton
+                        aria-label="Wyczyść wyszukiwanie"
+                        onClick={() => setAbilityQuery("")}
+                      />
+                    ) : null
+                  }
+                />
 
-              {character.abilities.abilities.length > 0 ? (
-                <ScrollArea h={430} type="always" offsetScrollbars>
-                  <AbilityList groups={battleAbilityGroups} mode="battle" />
-                </ScrollArea>
-              ) : (
-                <Text size="sm" c="dimmed">
-                  Nie masz jeszcze zdolności w tej postaci.
-                </Text>
-              )}
-            </Stack>
-          </PanelCard>
+                {character.abilities.abilities.length > 0 ? (
+                  <ScrollArea h={430} type="always" offsetScrollbars>
+                    <AbilityList
+                      groups={filteredBattleAbilityGroups}
+                      mode="battle"
+                    />
+                  </ScrollArea>
+                ) : (
+                  <Text size="sm" c="dimmed">
+                    Nie masz jeszcze zdolności w tej postaci.
+                  </Text>
+                )}
+              </Stack>
+            </UiTile>
+
+            <UiTile
+              title="Wszystkie umiejętności"
+              titleIcon={<Shield size={18} />}
+              collapsible={false}
+            >
+              <Stack gap="md">
+                {renderSkillSummaryGroup(
+                  "Umiejętności bitewne",
+                  skillSummaryByCategory.battle,
+                )}
+                {renderSkillSummaryGroup(
+                  "Umiejętności podstawowe",
+                  skillSummaryByCategory.basic,
+                )}
+                {renderSkillSummaryGroup(
+                  "Umiejętności zaawansowane",
+                  skillSummaryByCategory.advanced,
+                )}
+              </Stack>
+            </UiTile>
+          </Stack>
         </Grid.Col>
       </Grid>
-
-      <PanelCard padding="md" className={classes.arsenalCard}>
-        <Stack gap="md">
-          <PanelHeader icon={<Zap size={16} />} title="Arsenał Bieżący" />
-          <WeaponLoadoutPanel scrollAreaHeight={62} />
-        </Stack>
-      </PanelCard>
     </Stack>
   );
 }

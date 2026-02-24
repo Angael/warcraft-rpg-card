@@ -22,7 +22,7 @@ import {
   Tooltip,
   UnstyledButton,
 } from "@mantine/core";
-import { Edit3 } from "lucide-react";
+import { Edit3, ScrollText, Sparkles, UserRound } from "lucide-react";
 import { useState } from "react";
 import classes from "./InfoTab.module.css";
 
@@ -195,6 +195,7 @@ export function InfoTab() {
         >
           <UiTile
             title="Podstawowe informacje"
+            titleIcon={<UserRound size={18} />}
             collapsible={false}
             rightSection={
               <ActionIcon
@@ -277,7 +278,11 @@ export function InfoTab() {
 
       <ExperiencePanel />
 
-      <UiTile title="Lore" defaultExpanded={hasLoreContent}>
+      <UiTile
+        title="Lore"
+        titleIcon={<ScrollText size={18} />}
+        defaultExpanded={hasLoreContent}
+      >
         <Grid gutter="md">
           <Grid.Col span={{ base: 12, md: 4 }}>
             <TextInput
@@ -324,7 +329,11 @@ export function InfoTab() {
         </Grid>
       </UiTile>
 
-      <UiTile title="Obłęd" defaultExpanded={hasMadnessContent}>
+      <UiTile
+        title="Obłęd"
+        titleIcon={<Sparkles size={18} />}
+        defaultExpanded={hasMadnessContent}
+      >
         <Stack gap="md">
           <TextInput
             label={
@@ -374,7 +383,11 @@ export function InfoTab() {
         </Stack>
       </UiTile>
 
-      <UiTile title="Cechy fizyczne" defaultExpanded={hasPhysicalContent}>
+      <UiTile
+        title="Cechy fizyczne"
+        titleIcon={<UserRound size={18} />}
+        defaultExpanded={hasPhysicalContent}
+      >
         <Stack gap="md">
           <Grid>
             <Grid.Col span={3}>
@@ -439,7 +452,11 @@ export function InfoTab() {
         </Stack>
       </UiTile>
 
-      <UiTile title="Notatki" defaultExpanded={hasNotes}>
+      <UiTile
+        title="Notatki"
+        titleIcon={<ScrollText size={18} />}
+        defaultExpanded={hasNotes}
+      >
         <Textarea
           placeholder="Zapiski, historia postaci, cele, ważne wydarzenia..."
           rows={12}

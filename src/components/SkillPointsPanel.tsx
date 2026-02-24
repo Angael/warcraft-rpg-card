@@ -7,7 +7,6 @@ import { CHARACTERISTIC_NAMES } from "@/types/enums";
 import {
   Badge,
   Button,
-  Card,
   Collapse,
   Grid,
   Group,
@@ -18,7 +17,6 @@ import {
   Text,
   Tooltip,
 } from "@mantine/core";
-import { Sparkles } from "lucide-react";
 import { memo, useMemo, useState } from "react";
 
 type PoolCardProps = {
@@ -45,7 +43,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
         borderColor: overspent ? "var(--mantine-color-red-3)" : accent,
       }}
     >
-      <Stack gap={8}>
+      <Stack gap={6}>
         <Group justify="space-between" align="center">
           <Tooltip label={tooltip} multiline maw={420} withArrow>
             <Text
@@ -60,14 +58,11 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
               {label}
             </Text>
           </Tooltip>
-          <Badge color={overspent ? "red" : "gray"} variant="light" size="sm">
-            wykorzystane
-          </Badge>
         </Group>
 
-        <Group align="flex-end" gap={12}>
+        <Group align="flex-end" gap={10}>
           <Text
-            size="2rem"
+            size="1.7rem"
             fw={800}
             lh={1}
             c={overspent ? "red.7" : "dark.8"}
@@ -80,6 +75,14 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
           <Text size="sm" c="dimmed" pb={5}>
             pozostało
           </Text>
+          <Text
+            size="xs"
+            c="dimmed"
+            pb={6}
+            style={{ fontFamily: '"JetBrains Mono", monospace' }}
+          >
+            pula: {total}
+          </Text>
         </Group>
 
         <Progress
@@ -89,22 +92,13 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
           color={overspent ? "red" : "blue"}
         />
 
-        <Group justify="space-between">
-          <Text
-            size="xs"
-            c="dimmed"
-            style={{ fontFamily: '"JetBrains Mono", monospace' }}
-          >
-            użyto: {spent}
-          </Text>
-          <Text
-            size="xs"
-            c="dimmed"
-            style={{ fontFamily: '"JetBrains Mono", monospace' }}
-          >
-            pula: {total}
-          </Text>
-        </Group>
+        <Text
+          size="xs"
+          c="dimmed"
+          style={{ fontFamily: '"JetBrains Mono", monospace' }}
+        >
+          wydano: {spent}
+        </Text>
       </Stack>
     </Paper>
   );
@@ -113,15 +107,19 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
 interface SkillPointsPanelProps {
   show?: "all" | "pu" | "basic";
   inspectable?: boolean;
-  title?: string;
+  detailsOpen?: boolean;
+  onToggleDetails?: () => void;
+  showDetailsToggle?: boolean;
 }
 
 export const SkillPointsPanel = memo(function SkillPointsPanel({
   show = "all",
   inspectable = true,
-  title,
+  detailsOpen,
+  onToggleDetails,
+  showDetailsToggle = true,
 }: SkillPointsPanelProps) {
-  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [uncontrolledDetailsOpen, setUncontrolledDetailsOpen] = useState(false);
   const level = useCharacterStore((state) => state.character.experience.level);
   const classId = useCharacterStore((state) => state.character.classId);
   const character = useCharacterStore((state) => state.character);
@@ -171,181 +169,166 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
     return map;
   }, [positiveSkillCosts, totalBasicPU]);
 
+  const isDetailsOpen = detailsOpen ?? uncontrolledDetailsOpen;
+  const handleToggleDetails = () => {
+    if (onToggleDetails) {
+      onToggleDetails();
+      return;
+    }
+    setUncontrolledDetailsOpen((open) => !open);
+  };
+
   return (
-    <Card
-      withBorder
-      radius="lg"
-      p="md"
-      style={{
-        background:
-          "radial-gradient(circle at 6% -12%, rgba(14,165,233,0.08), transparent 45%), linear-gradient(180deg, #ffffff, #f8fafc)",
-      }}
-    >
-      <Stack gap="md">
-        <Group justify="space-between" align="center">
-          <Group gap="xs" align="center">
-            <Sparkles size={16} color="var(--mantine-color-cyan-6)" />
-            <Text
-              fw={800}
-              size="sm"
-              style={{ letterSpacing: "0.05em", textTransform: "uppercase" }}
-            >
-              {title ?? "Rozliczenie punktów"}
-            </Text>
-          </Group>
-          {inspectable ? (
-            <Button
-              variant="light"
-              size="xs"
-              onClick={() => setDetailsOpen((open) => !open)}
-            >
-              {detailsOpen ? "Ukryj szczegóły" : "Pokaż szczegóły"}
-            </Button>
-          ) : null}
+    <Stack gap="md">
+      {inspectable && showDetailsToggle ? (
+        <Group justify="flex-end">
+          <Button variant="light" size="xs" onClick={handleToggleDetails}>
+            {isDetailsOpen ? "Ukryj szczegóły" : "Pokaż szczegóły"}
+          </Button>
         </Group>
+      ) : null}
 
-        <SimpleGrid cols={{ base: 1, sm: show === "all" ? 2 : 1 }} spacing="md">
-          {showPU ? (
-            <PoolCard
-              label="PU ogólne"
-              tooltip="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
-              total={totalPU}
-              spent={computedSpending.totalSpentPU}
-              accent="var(--mantine-color-blue-3)"
-            />
-          ) : null}
-          {showBasic ? (
-            <PoolCard
-              label="PU podstawowe"
-              tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe) + bonus klasowy na start"
-              total={totalBasicPU}
-              spent={computedSpending.spentBasicPU}
-              accent="var(--mantine-color-teal-3)"
-            />
-          ) : null}
-        </SimpleGrid>
+      <SimpleGrid cols={{ base: 1, sm: show === "all" ? 2 : 1 }} spacing="md">
+        {showPU ? (
+          <PoolCard
+            label="PU ogólne"
+            tooltip="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
+            total={totalPU}
+            spent={computedSpending.totalSpentPU}
+            accent="var(--mantine-color-blue-3)"
+          />
+        ) : null}
+        {showBasic ? (
+          <PoolCard
+            label="PU podstawowe"
+            tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe) + bonus klasowy na start"
+            total={totalBasicPU}
+            spent={computedSpending.spentBasicPU}
+            accent="var(--mantine-color-teal-3)"
+          />
+        ) : null}
+      </SimpleGrid>
 
-        {inspectable ? (
-          <Collapse in={detailsOpen}>
-            <Grid gutter="md">
-              <Grid.Col span={{ base: 12, md: 6 }}>
-                <Stack gap="sm">
-                  <Text fw={700} size="sm">
-                    Co zużywa PU
+      {inspectable ? (
+        <Collapse in={isDetailsOpen}>
+          <Grid gutter="md">
+            <Grid.Col span={{ base: 12, md: 6 }}>
+              <Stack gap="sm">
+                <Text fw={700} size="sm">
+                  Co zużywa PU
+                </Text>
+
+                {positiveCharacteristicCosts.length === 0 &&
+                positiveSkillCosts.length === 0 &&
+                paidAbilities.length === 0 ? (
+                  <Text size="sm" c="dimmed">
+                    Brak wydanych punktów.
                   </Text>
+                ) : null}
 
-                  {positiveCharacteristicCosts.length === 0 &&
-                  positiveSkillCosts.length === 0 &&
-                  paidAbilities.length === 0 ? (
-                    <Text size="sm" c="dimmed">
-                      Brak wydanych punktów.
+                {positiveCharacteristicCosts.map((entry) => (
+                  <Group
+                    key={`paid-characteristic-${entry.characteristicKey}`}
+                    justify="space-between"
+                  >
+                    <Text size="sm">
+                      Cecha:{" "}
+                      {CHARACTERISTIC_NAMES[
+                        entry.characteristicKey as keyof typeof CHARACTERISTIC_NAMES
+                      ] ?? entry.characteristicKey}{" "}
+                      (Rozwój: {entry.development})
                     </Text>
-                  ) : null}
+                    <Badge variant="light" color="blue">
+                      PU: {entry.paidCost}
+                    </Badge>
+                  </Group>
+                ))}
 
-                  {positiveCharacteristicCosts.map((entry) => (
+                {positiveSkillCosts.map((entry) => {
+                  const name =
+                    getSkillReferenceByKey(entry.skillKey)?.name ??
+                    entry.skillKey;
+                  const allocation = basicPoolAllocation[entry.skillKey];
+                  const poolText =
+                    entry.category === "basic" && allocation
+                      ? `PU Podst.: ${allocation.basic}, PU: ${allocation.general}`
+                      : `PU: ${entry.paidCost}`;
+                  return (
                     <Group
-                      key={`paid-characteristic-${entry.characteristicKey}`}
+                      key={`paid-skill-${entry.skillKey}`}
                       justify="space-between"
                     >
                       <Text size="sm">
-                        Cecha:{" "}
-                        {CHARACTERISTIC_NAMES[
-                          entry.characteristicKey as keyof typeof CHARACTERISTIC_NAMES
-                        ] ?? entry.characteristicKey}{" "}
-                        (Rozwój: {entry.development})
+                        Umiejętność: {name} ({entry.rank})
                       </Text>
                       <Badge variant="light" color="blue">
-                        PU: {entry.paidCost}
+                        {poolText}
                       </Badge>
                     </Group>
-                  ))}
+                  );
+                })}
 
-                  {positiveSkillCosts.map((entry) => {
-                    const name =
-                      getSkillReferenceByKey(entry.skillKey)?.name ??
-                      entry.skillKey;
-                    const allocation = basicPoolAllocation[entry.skillKey];
-                    const poolText =
-                      entry.category === "basic" && allocation
-                        ? `PU Podst.: ${allocation.basic}, PU: ${allocation.general}`
-                        : `PU: ${entry.paidCost}`;
-                    return (
-                      <Group
-                        key={`paid-skill-${entry.skillKey}`}
-                        justify="space-between"
-                      >
-                        <Text size="sm">
-                          Umiejętność: {name} ({entry.rank})
-                        </Text>
-                        <Badge variant="light" color="blue">
-                          {poolText}
-                        </Badge>
-                      </Group>
-                    );
-                  })}
+                {paidAbilities.map((entry) => (
+                  <Group
+                    key={`paid-ability-${entry.abilityId}`}
+                    justify="space-between"
+                  >
+                    <Text size="sm">Zdolność: {entry.name}</Text>
+                    <Badge variant="light" color="indigo">
+                      PU: {entry.paidCost}
+                    </Badge>
+                  </Group>
+                ))}
+              </Stack>
+            </Grid.Col>
 
-                  {paidAbilities.map((entry) => (
-                    <Group
-                      key={`paid-ability-${entry.abilityId}`}
-                      justify="space-between"
-                    >
-                      <Text size="sm">Zdolność: {entry.name}</Text>
-                      <Badge variant="light" color="indigo">
-                        PU: {entry.paidCost}
-                      </Badge>
-                    </Group>
-                  ))}
-                </Stack>
-              </Grid.Col>
+            <Grid.Col span={{ base: 12, md: 6 }}>
+              <Stack gap="sm">
+                <Text fw={700} size="sm">
+                  Co jest darmowe
+                </Text>
 
-              <Grid.Col span={{ base: 12, md: 6 }}>
-                <Stack gap="sm">
-                  <Text fw={700} size="sm">
-                    Co jest darmowe
+                {freeSkills.length === 0 && freeAbilities.length === 0 ? (
+                  <Text size="sm" c="dimmed">
+                    Brak darmowych elementów.
                   </Text>
+                ) : null}
 
-                  {freeSkills.length === 0 && freeAbilities.length === 0 ? (
-                    <Text size="sm" c="dimmed">
-                      Brak darmowych elementów.
-                    </Text>
-                  ) : null}
-
-                  {freeSkills.map((entry) => {
-                    const name =
-                      getSkillReferenceByKey(entry.skillKey)?.name ??
-                      entry.skillKey;
-                    return (
-                      <Group
-                        key={`free-skill-${entry.skillKey}`}
-                        justify="space-between"
-                      >
-                        <Text size="sm">
-                          Umiejętność: {name} ({entry.rank})
-                        </Text>
-                        <Badge variant="light" color="teal">
-                          grant
-                        </Badge>
-                      </Group>
-                    );
-                  })}
-
-                  {freeAbilities.map((entry) => (
+                {freeSkills.map((entry) => {
+                  const name =
+                    getSkillReferenceByKey(entry.skillKey)?.name ??
+                    entry.skillKey;
+                  return (
                     <Group
-                      key={`free-ability-${entry.abilityId}`}
+                      key={`free-skill-${entry.skillKey}`}
                       justify="space-between"
                     >
-                      <Text size="sm">Zdolność: {entry.name}</Text>
+                      <Text size="sm">
+                        Umiejętność: {name} ({entry.rank})
+                      </Text>
                       <Badge variant="light" color="teal">
                         grant
                       </Badge>
                     </Group>
-                  ))}
-                </Stack>
-              </Grid.Col>
-            </Grid>
-          </Collapse>
-        ) : null}
-      </Stack>
-    </Card>
+                  );
+                })}
+
+                {freeAbilities.map((entry) => (
+                  <Group
+                    key={`free-ability-${entry.abilityId}`}
+                    justify="space-between"
+                  >
+                    <Text size="sm">Zdolność: {entry.name}</Text>
+                    <Badge variant="light" color="teal">
+                      grant
+                    </Badge>
+                  </Group>
+                ))}
+              </Stack>
+            </Grid.Col>
+          </Grid>
+        </Collapse>
+      ) : null}
+    </Stack>
   );
 });
