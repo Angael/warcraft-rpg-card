@@ -31,6 +31,25 @@
   box-shadow: 0 14px 40px rgba(70, 53, 20, 0.12);
 }
 
+.tabsHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tabsNav {
+  flex: 1;
+  min-width: 0;
+}
+
+.mobileSidebarBurger {
+  flex-shrink: 0;
+}
+
+.tabsList {
+  flex-wrap: nowrap;
+}
+
 .overline {
   font-size: 0.72rem;
   letter-spacing: 0.16em;
@@ -56,6 +75,18 @@
 
   .tabsShell {
     top: 8px;
+  }
+
+  .tabsList {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabsTab {
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 }
 

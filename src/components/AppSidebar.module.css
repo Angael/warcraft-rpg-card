@@ -19,6 +19,10 @@
   display: block;
 }
 
+.showAllOnCompact .hideOnCompact {
+  display: block;
+}
+
 .battleButton {
   width: 100%;
   border: 1px solid rgba(145, 83, 28, 0.34);
@@ -116,5 +120,9 @@
 
   .hideOnCompact {
     display: none;
+  }
+
+  .showAllOnCompact .hideOnCompact {
+    display: block;
   }
 }

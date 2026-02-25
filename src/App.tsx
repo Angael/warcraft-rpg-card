@@ -12,8 +12,10 @@ import { InfoTab } from "@/components/tabs/InfoTab";
 import { SkillsTab } from "@/components/tabs/SkillsTab";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  Burger,
   Button,
   Divider,
+  Drawer,
   Group,
   MantineProvider,
   Modal,
@@ -22,6 +24,7 @@ import {
   Text,
   createTheme,
 } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import { useEffect, useState } from "react";
 import classes from "./App.module.css";
 
@@ -102,6 +105,8 @@ function App() {
   );
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const isMobile = useMediaQuery("(max-width: 992px)");
 
   useEffect(() => {
     const onPopState = () => {
@@ -123,6 +128,12 @@ function App() {
       window.history.pushState(null, "", targetPath);
     }
   }, [activeTab]);
+
+  useEffect(() => {
+    if (!isMobile) {
+      setMobileSidebarOpen(false);
+    }
+  }, [isMobile]);
 
   const handleTabChange = (value: string | null) => {
     setActiveTab((value as TabKey) || "info");
@@ -151,12 +162,14 @@ function App() {
             />
           ) : (
             <div className={classes.shellGrid}>
-              <AppSidebar
-                activeTab={activeTab}
-                onOpenBattle={() => setActiveTab("battle")}
-                onOpenReset={() => setResetModalOpen(true)}
-                onImportError={setImportError}
-              />
+              {!isMobile && (
+                <AppSidebar
+                  activeTab={activeTab}
+                  onOpenBattle={() => setActiveTab("battle")}
+                  onOpenReset={() => setResetModalOpen(true)}
+                  onImportError={setImportError}
+                />
+              )}
 
               <main className={classes.mainColumn}>
                 {importError && (
@@ -166,20 +179,37 @@ function App() {
                 )}
 
                 <div className={classes.tabsShell}>
-                  <Tabs
-                    variant="pills"
-                    value={tabsValue}
-                    onChange={handleTabChange}
-                  >
-                    <Tabs.List grow>
-                      <Tabs.Tab value="info">Informacje</Tabs.Tab>
-                      <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
-                      <Tabs.Tab value="class">Klasa</Tabs.Tab>
-                      <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
-                      <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
-                      <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
-                    </Tabs.List>
-                  </Tabs>
+                  <div className={classes.tabsHeader}>
+                    {isMobile && (
+                      <Burger
+                        opened={mobileSidebarOpen}
+                        onClick={() =>
+                          setMobileSidebarOpen((opened) => !opened)
+                        }
+                        aria-label="Otwórz panel boczny"
+                        className={classes.mobileSidebarBurger}
+                      />
+                    )}
+                    <Tabs
+                      variant="pills"
+                      value={tabsValue}
+                      onChange={handleTabChange}
+                      className={classes.tabsNav}
+                      classNames={{
+                        list: classes.tabsList,
+                        tab: classes.tabsTab,
+                      }}
+                    >
+                      <Tabs.List grow={!isMobile}>
+                        <Tabs.Tab value="info">Informacje</Tabs.Tab>
+                        <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
+                        <Tabs.Tab value="class">Klasa</Tabs.Tab>
+                        <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
+                        <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
+                        <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
+                      </Tabs.List>
+                    </Tabs>
+                  </div>
                 </div>
 
                 <Divider my="sm" />
@@ -199,6 +229,28 @@ function App() {
 
           <AppVersionChangelogModal saveVersionStatus={saveVersionStatus} />
           <NoteEditorModal />
+          <Drawer
+            opened={Boolean(isMobile && mobileSidebarOpen)}
+            onClose={() => setMobileSidebarOpen(false)}
+            title="Panel postaci"
+            position="left"
+            size="min(92vw, 420px)"
+            padding="md"
+          >
+            <AppSidebar
+              activeTab={activeTab}
+              onOpenBattle={() => {
+                setActiveTab("battle");
+                setMobileSidebarOpen(false);
+              }}
+              onOpenReset={() => {
+                setResetModalOpen(true);
+                setMobileSidebarOpen(false);
+              }}
+              onImportError={setImportError}
+              showAllOnCompact
+            />
+          </Drawer>
 
           <Modal
             opened={resetModalOpen}
