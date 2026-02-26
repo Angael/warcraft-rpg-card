@@ -2,6 +2,7 @@ import { AbilitiesTable } from "@/components/AbilitiesTable";
 import { MagicSkillsPanel } from "@/components/MagicSkillsPanel";
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { UiTile } from "@/components/UiTile";
+import { HerbalismHelperPanel } from "@/components/alchemy/HerbalismHelperPanel";
 import { TileValuePill } from "@/components/ui/TileValuePill";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
@@ -20,6 +21,15 @@ export function AbilitiesTab() {
       abilities.reduce(
         (sum, ability) => sum + Math.max(0, resolveAbility(ability).puCost),
         0,
+      ),
+    [abilities],
+  );
+  const hasHerbalism = useMemo(
+    () =>
+      abilities.some(
+        (ability) =>
+          resolveAbility(ability).abilityId ===
+          "school:prawa_mikstur:herbalizm",
       ),
     [abilities],
   );
@@ -60,6 +70,17 @@ export function AbilitiesTab() {
       >
         <AbilitiesTable />
       </UiTile>
+
+      {hasHerbalism ? (
+        <UiTile
+          title="Alchemia"
+          titleIcon={<Sparkles size={18} />}
+          description="Składniki, receptury i zadania Księgi Mikstur."
+          defaultExpanded
+        >
+          <HerbalismHelperPanel />
+        </UiTile>
+      ) : null}
     </Stack>
   );
 }

@@ -184,4 +184,21 @@ describe("calculateComputedPUSpending", () => {
     expect(spending.spentBasicPU).toBe(3); // wojownik starts with 3 basic PU
     expect(spending.totalSpentPU).toBe(2); // battle 1 + overflow 1
   });
+
+  it("counts fractional ability costs (0.5 PU)", () => {
+    const character = createDefaultCharacter();
+    character.abilities.abilities = [
+      {
+        abilityId: "recipe:test:mikstura",
+        name: "Test Mikstura",
+        puCost: 0.5,
+        bought: true,
+        grantedBySourceIds: [],
+      },
+    ];
+
+    const spending = calculateComputedPUSpending(character);
+    expect(spending.breakdown.abilities).toBe(0.5);
+    expect(spending.totalSpentPU).toBe(0.5);
+  });
 });

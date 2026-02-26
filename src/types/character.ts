@@ -1,4 +1,8 @@
 import { createDefaultSkillsByKey } from "@/lib/skillReferenceData";
+import {
+  type CharacterAlchemyState,
+  createDefaultCharacterAlchemyState,
+} from "@/types/alchemy";
 import type {
   ClassCreationChoices,
   PathDecisionRecord,
@@ -172,6 +176,9 @@ export interface Character {
   // Notes
   notes: CharacterNote[];
 
+  // Alchemy
+  alchemy: CharacterAlchemyState;
+
   // Creation state — false until character creation wizard is completed
   isCreated: boolean;
 
@@ -303,6 +310,7 @@ export const createDefaultCharacter = (): Character => ({
   grantLedger: createEmptyGrantLedger(),
 
   notes: [],
+  alchemy: createDefaultCharacterAlchemyState(),
 
   isCreated: false,
 

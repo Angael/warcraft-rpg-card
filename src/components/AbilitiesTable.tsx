@@ -918,11 +918,15 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
               <NumberInput
                 label="Koszt PU"
                 min={0}
+                step={0.5}
                 value={draft.puCost}
                 onChange={(value) =>
                   setDraft({
                     ...draft,
-                    puCost: Math.max(0, Number(value) || 0),
+                    puCost: Math.max(
+                      0,
+                      Math.round((Number(value) || 0) * 2) / 2,
+                    ),
                   })
                 }
               />
