@@ -24,6 +24,7 @@ interface AppSidebarProps {
   onOpenBattle: () => void;
   onOpenReset: () => void;
   onImportError: (message: string | null) => void;
+  showAllOnCompact?: boolean;
 }
 
 export function AppSidebar({
@@ -31,6 +32,7 @@ export function AppSidebar({
   onOpenBattle,
   onOpenReset,
   onImportError,
+  showAllOnCompact = false,
 }: AppSidebarProps) {
   const character = useCharacterStore((state) => state.character);
   const openNoteEditor = useNoteEditorModalStore((state) => state.open);
@@ -105,9 +107,15 @@ export function AppSidebar({
   ]
     .filter(Boolean)
     .join(" ");
+  const sidebarColumnClass = [
+    classes.sidebarColumn,
+    showAllOnCompact ? classes.showAllOnCompact : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <aside className={classes.sidebarColumn}>
+    <aside className={sidebarColumnClass}>
       <UiTile collapsible={false} className={classes.hideOnCompact}>
         <Group wrap="nowrap" align="center" gap="md">
           <Avatar
