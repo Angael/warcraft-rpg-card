@@ -4,12 +4,14 @@ import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal"
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
+import { AlchemyTab } from "@/components/tabs/AlchemyTab";
 import { BattleTab } from "@/components/tabs/BattleTab";
 import { ClassTab } from "@/components/tabs/ClassTab";
 import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { SkillsTab } from "@/components/tabs/SkillsTab";
+import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Burger,
@@ -36,6 +38,7 @@ const TAB_TO_PATH = {
   skills: "/skills",
   equipment: "/equipment",
   abilities: "/abilities",
+  alchemy: "/alchemy",
 } as const;
 
 type TabKey = keyof typeof TAB_TO_PATH;
@@ -95,6 +98,9 @@ const theme = createTheme({
 
 function App() {
   const isCreated = useCharacterStore((state) => state.character.isCreated);
+  const hasAlchemyAccess = useCharacterStore((state) =>
+    hasAlchemySchoolAccess(state.character),
+  );
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
   const saveVersionStatus = useCharacterStore(
     (state) => state.saveVersionStatus,
@@ -128,6 +134,12 @@ function App() {
       window.history.pushState(null, "", targetPath);
     }
   }, [activeTab]);
+
+  useEffect(() => {
+    if (activeTab === "alchemy" && !hasAlchemyAccess) {
+      setActiveTab("abilities");
+    }
+  }, [activeTab, hasAlchemyAccess]);
 
   useEffect(() => {
     if (!isMobile) {
@@ -207,6 +219,9 @@ function App() {
                         <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
                         <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
                         <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
+                        {hasAlchemyAccess ? (
+                          <Tabs.Tab value="alchemy">Alchemia</Tabs.Tab>
+                        ) : null}
                       </Tabs.List>
                     </Tabs>
                   </div>
@@ -222,6 +237,9 @@ function App() {
                   {activeTab === "skills" && <SkillsTab />}
                   {activeTab === "equipment" && <EquipmentTab />}
                   {activeTab === "abilities" && <AbilitiesTab />}
+                  {activeTab === "alchemy" && hasAlchemyAccess && (
+                    <AlchemyTab />
+                  )}
                 </Stack>
               </main>
             </div>

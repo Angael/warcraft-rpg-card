@@ -1,13 +1,16 @@
 import { IngredientsTab } from "@/components/alchemy/IngredientsTab";
 import { QuestsTab } from "@/components/alchemy/QuestsTab";
 import { RecipesTab } from "@/components/alchemy/RecipesTab";
+import { hasFieldExperience } from "@/lib/alchemy/access";
 import { useCharacterStore } from "@/store/characterStore";
 import { Group, NumberInput, Stack, Tabs, Text, Tooltip } from "@mantine/core";
 import { FlaskConical, Info, Leaf, ScrollText } from "lucide-react";
 import classes from "./HerbalismHelperPanel.module.css";
 
 export function HerbalismHelperPanel() {
-  const alchemy = useCharacterStore((state) => state.character.alchemy);
+  const character = useCharacterStore((state) => state.character);
+  const alchemy = character.alchemy;
+  const canUseQuestTab = hasFieldExperience(character);
   const setPrepSpentTotal = useCharacterStore(
     (state) => state.setAlchemyHerbalismPrepSpentTotal,
   );
@@ -17,7 +20,7 @@ export function HerbalismHelperPanel() {
       <div className={classes.hero}>
         <Stack gap={4}>
           <Text fw={800} className={classes.heroTitle}>
-            Herbalizm i Księga Mikstur
+            Alchemia
           </Text>
           <Text size="sm" className={classes.heroSubtitle}>
             Ten panel śledzi składniki, znane receptury, warzenie mikstur i
@@ -60,9 +63,11 @@ export function HerbalismHelperPanel() {
           <Tabs.Tab value="recipes" leftSection={<FlaskConical size={14} />}>
             Mikstury
           </Tabs.Tab>
-          <Tabs.Tab value="quests" leftSection={<ScrollText size={14} />}>
-            Zadania księgi
-          </Tabs.Tab>
+          {canUseQuestTab ? (
+            <Tabs.Tab value="quests" leftSection={<ScrollText size={14} />}>
+              Zadania księgi
+            </Tabs.Tab>
+          ) : null}
         </Tabs.List>
 
         <Tabs.Panel value="ingredients" pt="md">
@@ -73,9 +78,11 @@ export function HerbalismHelperPanel() {
           <RecipesTab />
         </Tabs.Panel>
 
-        <Tabs.Panel value="quests" pt="md">
-          <QuestsTab />
-        </Tabs.Panel>
+        {canUseQuestTab ? (
+          <Tabs.Panel value="quests" pt="md">
+            <QuestsTab />
+          </Tabs.Panel>
+        ) : null}
       </Tabs>
     </Stack>
   );

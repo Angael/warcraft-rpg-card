@@ -42,6 +42,13 @@ export interface UnifiedAbilitySchoolCircleUnlockGrant {
   circle: number;
 }
 
+export type UnifiedAlchemyRecipeCircle = 0 | 1 | 2 | 3;
+
+export interface UnifiedAlchemyFreeRecipeSlotGrant {
+  circle: UnifiedAlchemyRecipeCircle;
+  count: number;
+}
+
 export interface UnifiedPointsBonuses {
   triumfBaseline?: number;
   preparationPoints?: number;
@@ -64,6 +71,7 @@ export interface UnifiedGrantEffects {
   abilities?: UnifiedAbilityGrant[];
   abilitySchoolUnlocks?: AbilitySchoolId[];
   abilitySchoolCircleUnlocks?: UnifiedAbilitySchoolCircleUnlockGrant[];
+  alchemyFreeRecipeSlots?: UnifiedAlchemyFreeRecipeSlotGrant[];
   resourceMaxBonuses?: UnifiedResourceMaxBonuses;
   armorBonus?: number;
   pointsBonuses?: UnifiedPointsBonuses;
@@ -112,6 +120,9 @@ export interface GrantLedger {
   abilitySchoolCircleUnlocksBySchool: Partial<
     Record<AbilitySchoolId, Record<string, number>>
   >;
+  alchemyFreeRecipeSlotsByCircle: Partial<
+    Record<UnifiedAlchemyRecipeCircle, Record<string, number>>
+  >;
 }
 
 export const createEmptyGrantLedger = (): GrantLedger => ({
@@ -125,4 +136,5 @@ export const createEmptyGrantLedger = (): GrantLedger => ({
   abilityOwnershipById: {},
   abilitySchoolUnlocksBySchool: {},
   abilitySchoolCircleUnlocksBySchool: {},
+  alchemyFreeRecipeSlotsByCircle: {},
 });

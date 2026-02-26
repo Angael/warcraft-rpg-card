@@ -51,7 +51,7 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
           </Text>
         </Stack>
 
-        <Stack gap={6} align="end">
+        <Group gap={6} align="end">
           <Tooltip
             withArrow
             events={{ hover: true, focus: true, touch: true }}
@@ -72,7 +72,7 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
               {isKnown ? <BookCheck size={16} /> : <BookX size={16} />}
             </ActionIcon>
           </Tooltip>
-        </Stack>
+        </Group>
       </Group>
 
       <Text size="sm" className={classes.recipeDescription}>

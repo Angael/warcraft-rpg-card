@@ -389,6 +389,11 @@ const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
       typeof candidate.abilitySchoolCircleUnlocksBySchool === "object"
         ? candidate.abilitySchoolCircleUnlocksBySchool
         : {},
+    alchemyFreeRecipeSlotsByCircle:
+      candidate.alchemyFreeRecipeSlotsByCircle &&
+      typeof candidate.alchemyFreeRecipeSlotsByCircle === "object"
+        ? candidate.alchemyFreeRecipeSlotsByCircle
+        : {},
   };
 };
 
@@ -1622,32 +1627,8 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             ? previous
             : [...previous, recipeId]
           : previous.filter((id) => id !== recipeId);
-        const nextAbilities = known
-          ? state.character.abilities.abilities.some(
-              (ability) => ability.abilityId === recipeId,
-            )
-            ? state.character.abilities.abilities
-            : [
-                ...state.character.abilities.abilities,
-                {
-                  abilityId: recipeId,
-                  name: `Receptura: ${recipe.name}`,
-                  description: recipe.effect,
-                  isPassive: true,
-                  puCost: recipe.puCost,
-                  bought: true,
-                  grantedBySourceIds: [],
-                },
-              ]
-          : state.character.abilities.abilities.filter(
-              (ability) => ability.abilityId !== recipeId,
-            );
         const nextCharacter = applyDerivedFields({
           ...state.character,
-          abilities: {
-            ...state.character.abilities,
-            abilities: nextAbilities,
-          },
           alchemy: {
             ...state.character.alchemy,
             knownRecipeIds,

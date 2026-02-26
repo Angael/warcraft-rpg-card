@@ -26,6 +26,7 @@ describe("calculateComputedPUSpending", () => {
     expect(result.breakdown.basicSkills).toBe(4);
     expect(result.breakdown.advancedSkills).toBe(4);
     expect(result.breakdown.abilities).toBe(2);
+    expect(result.breakdown.alchemyRecipes).toBe(0);
     expect(result.spentBasicPU).toBe(3);
     expect(result.totalSpentPU).toBe(16);
   });
@@ -125,6 +126,7 @@ describe("calculateComputedPUSpending", () => {
     expect(result.breakdown.basicSkills).toBe(0);
     expect(result.breakdown.advancedSkills).toBe(0);
     expect(result.breakdown.abilities).toBe(0);
+    expect(result.breakdown.alchemyRecipes).toBe(0);
     expect(result.spentBasicPU).toBe(0);
     expect(result.totalSpentPU).toBe(0);
   });
@@ -185,20 +187,12 @@ describe("calculateComputedPUSpending", () => {
     expect(spending.totalSpentPU).toBe(2); // battle 1 + overflow 1
   });
 
-  it("counts fractional ability costs (0.5 PU)", () => {
+  it("counts fractional alchemy recipe costs (0.5 PU)", () => {
     const character = createDefaultCharacter();
-    character.abilities.abilities = [
-      {
-        abilityId: "recipe:test:mikstura",
-        name: "Test Mikstura",
-        puCost: 0.5,
-        bought: true,
-        grantedBySourceIds: [],
-      },
-    ];
+    character.alchemy.knownRecipeIds = ["recipe:1:mniejsza_mikstura_energii"];
 
     const spending = calculateComputedPUSpending(character);
-    expect(spending.breakdown.abilities).toBe(0.5);
+    expect(spending.breakdown.alchemyRecipes).toBe(0.5);
     expect(spending.totalSpentPU).toBe(0.5);
   });
 });

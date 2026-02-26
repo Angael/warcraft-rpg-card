@@ -5,6 +5,7 @@ import {
 } from "@/types/enums";
 import type {
   GrantLedger,
+  UnifiedAlchemyRecipeCircle,
   UnifiedGrantBundle,
   UnifiedGrantEffects,
 } from "@/types/grants/unified";
@@ -47,6 +48,7 @@ const POINTS_BONUS_KEYS = [
   "preparationPoints",
   "freeBasicPu",
 ] as const;
+const ALCHEMY_RECIPE_CIRCLES: UnifiedAlchemyRecipeCircle[] = [0, 1, 2, 3];
 
 const applyEffects = (
   ledger: GrantLedger,
@@ -209,6 +211,30 @@ const applyEffects = (
     };
   }
 
+  for (const slot of effects.alchemyFreeRecipeSlots ?? []) {
+    const circle = Math.floor(slot.circle);
+    const count = Math.floor(slot.count);
+    if (
+      !ALCHEMY_RECIPE_CIRCLES.includes(circle as UnifiedAlchemyRecipeCircle)
+    ) {
+      continue;
+    }
+    if (!Number.isFinite(count) || count <= 0) continue;
+    next = {
+      ...next,
+      alchemyFreeRecipeSlotsByCircle: {
+        ...next.alchemyFreeRecipeSlotsByCircle,
+        [circle]: addSourceValue(
+          next.alchemyFreeRecipeSlotsByCircle[
+            circle as UnifiedAlchemyRecipeCircle
+          ],
+          sourceId,
+          count,
+        ),
+      },
+    };
+  }
+
   return next;
 };
 
@@ -238,6 +264,7 @@ export const rollbackSource = (
     abilityOwnershipById: {},
     abilitySchoolUnlocksBySchool: {},
     abilitySchoolCircleUnlocksBySchool: {},
+    alchemyFreeRecipeSlotsByCircle: {},
     armorBonuses: removeSourceValue(ledger.armorBonuses, sourceId) ?? {},
   };
 
@@ -316,6 +343,22 @@ export const rollbackSource = (
     if (stripped) {
       next.abilitySchoolCircleUnlocksBySchool[schoolId as AbilitySchoolId] =
         stripped;
+    }
+  }
+  for (const [circleKey, sourceMap] of Object.entries(
+    ledger.alchemyFreeRecipeSlotsByCircle,
+  )) {
+    const circle = Number(circleKey);
+    if (
+      !ALCHEMY_RECIPE_CIRCLES.includes(circle as UnifiedAlchemyRecipeCircle)
+    ) {
+      continue;
+    }
+    const stripped = removeSourceValue(sourceMap, sourceId);
+    if (stripped) {
+      next.alchemyFreeRecipeSlotsByCircle[
+        circle as UnifiedAlchemyRecipeCircle
+      ] = stripped;
     }
   }
 

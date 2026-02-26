@@ -3,6 +3,7 @@ import type { ClassTalentAbilityDefinition } from "@/data/abilities/classes/tale
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
 import type {
   UnifiedAbilitySchoolCircleUnlockGrant,
+  UnifiedAlchemyFreeRecipeSlotGrant,
   UnifiedPointsBonuses,
   UnifiedResourceMaxBonuses,
   UnifiedSkillChanceGrant,
@@ -23,6 +24,7 @@ export interface TalentDecisionOptionGrant {
   abilities?: Array<ClassAbilityDefinition | ClassTalentAbilityDefinition>;
   abilitySchoolUnlocks?: AbilitySchoolId[];
   abilitySchoolCircleUnlocks?: UnifiedAbilitySchoolCircleUnlockGrant[];
+  alchemyFreeRecipeSlots?: UnifiedAlchemyFreeRecipeSlotGrant[];
   pointsBonuses?: UnifiedPointsBonuses;
 }
 
