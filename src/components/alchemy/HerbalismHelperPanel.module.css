@@ -215,6 +215,7 @@
 
 .metaValue {
   color: #4a3823;
+  white-space: pre-line;
 }
 
 .metaValueAlert {
