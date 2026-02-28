@@ -6,11 +6,13 @@ import {
   Badge,
   Button,
   Group,
+  Image,
   Stack,
   Text,
   Tooltip,
 } from "@mantine/core";
 import { BookCheck, BookX } from "lucide-react";
+import { useMemo, useState } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 
 interface RecipeCardProps {
@@ -25,31 +27,58 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
   );
   const craftedCount = alchemy.brewedPotionStockByRecipeId[recipe.id] ?? 0;
   const isKnown = alchemy.knownRecipeIds.includes(recipe.id);
+  const [imageMissing, setImageMissing] = useState(false);
+  const recipeIconSrc = useMemo(() => {
+    if (recipe.imageSrc) return recipe.imageSrc;
+    const [, , suffix = ""] = recipe.id.split(":");
+    return suffix ? `/potions/${suffix}.webp` : "";
+  }, [recipe.id, recipe.imageSrc]);
+  const iconInitials = recipe.name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
 
   return (
     <div className={classes.recipeCard} data-known={isKnown ? "yes" : "no"}>
       <Group justify="space-between" align="start" wrap="nowrap">
-        <Stack gap={4} className={classes.recipeHeaderMain}>
-          <Text fw={800} className={classes.inlineCountTitle}>
-            {recipe.name}
-            <span
-              className={classes.inlineCount}
-              data-has={craftedCount > 0 ? "yes" : "no"}
-            >
-              x{craftedCount}
-            </span>
-            {!isKnown ? (
-              <Badge
-                size="sm"
-                variant="light"
-                color="orange"
-                className={classes.inlinePuBadge}
+        <Group gap="sm" align="start" wrap="nowrap">
+          <div className={classes.recipeImageWrap}>
+            {recipeIconSrc && !imageMissing ? (
+              <Image
+                src={recipeIconSrc}
+                alt={recipe.name}
+                className={classes.recipeImage}
+                onError={() => setImageMissing(true)}
+              />
+            ) : (
+              <div className={classes.recipeImageFallback}>{iconInitials}</div>
+            )}
+          </div>
+
+          <Stack gap={4} className={classes.recipeHeaderMain}>
+            <Text fw={800} className={classes.inlineCountTitle}>
+              {recipe.name}
+              <span
+                className={classes.inlineCount}
+                data-has={craftedCount > 0 ? "yes" : "no"}
               >
-                {recipe.puCost} PU
-              </Badge>
-            ) : null}
-          </Text>
-        </Stack>
+                x{craftedCount}
+              </span>
+              {!isKnown ? (
+                <Badge
+                  size="sm"
+                  variant="light"
+                  color="orange"
+                  className={classes.inlinePuBadge}
+                >
+                  {recipe.puCost} PU
+                </Badge>
+              ) : null}
+            </Text>
+          </Stack>
+        </Group>
 
         <Group gap={6} align="end">
           <Tooltip

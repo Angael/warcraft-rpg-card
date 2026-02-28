@@ -13,12 +13,12 @@ export interface AlchemyIngredientDefinition {
 export interface AlchemyRecipeDefinition {
   id: string;
   name: string;
+  imageSrc?: string;
   circle: 0 | 1 | 2 | 3;
   puCost: number;
   throwable: boolean;
   ingredients: Array<{ ingredientId: string; amount: number }>;
   effect: string;
-  sourceExcerpt: string;
   weight?: number;
 }
 

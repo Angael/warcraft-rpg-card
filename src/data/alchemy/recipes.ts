@@ -40,8 +40,8 @@ export const ALCHEMY_RECIPES = {
     puCost: 0,
     throwable: false,
     ingredients: [{ ingredientId: I.czarny_lotos, amount: 1 }],
-    effect: "Po transie trwającym minutę otrzymujesz 1 PU (raz w życiu).",
-    sourceExcerpt: "Mikstura działa na każdego tylko 1 raz w życiu.",
+    effect: `Po wypiciu użytkownik zapada w minutowy trans. Po przebudzeniu otrzymuje 1 PU. 
+Mikstura działa na każdego tylko 1 raz w życiu.`,
   },
   mikstura_wewnetrznej_spojnosci: {
     id: "recipe:0:mikstura_wewnetrznej_spojnosci",
@@ -53,10 +53,8 @@ export const ALCHEMY_RECIPES = {
       { ingredientId: I.platki_marzen, amount: 1 },
       { ingredientId: I.krew_krolow, amount: 1 },
     ],
-    effect:
-      "Pozwala ponownie wybrać talenty, kosztem utraty 50 XP i części wspomnień.",
-    sourceExcerpt:
-      "Przy zmianie talentów odzyskujesz PU za utracone zdolności.",
+    effect: `Pozwala ponownie wybrać dostępne dla użytkownika talenty. Użycie wiąże się z wymazaniem niektórych wspomnień, co skutkuje utratą 50 punktów doświadczenia. 
+Jeśli po zmianie talentu tracisz dostęp do określonych zdolności, odzyskujesz PU wydane na te zdolności.`,
   },
   mikstura_plonacej_bramy: {
     id: "recipe:0:mikstura_plonacej_bramy",
@@ -68,9 +66,8 @@ export const ALCHEMY_RECIPES = {
       { ingredientId: I.fioletowy_lotos, amount: 2 },
       { ingredientId: I.felwzrost, amount: 1 },
     ],
-    effect: "Rozlanie tworzy portal i przyzywa 1d4 pomniejsze demony.",
-    sourceExcerpt:
-      "Demony przeważnie wykonują polecenia, ale nie są do tego zmuszone.",
+    effect: `W miejscu rozlania tworzy się portal do wirującej pustki z którego wychodzi 1d4 losowo wybranych pomniejszych demonów. 
+Przeważnie demony są skłonne wykonywać polecenia użytkownika mikstury, jednak nie wiąże ich ku temu żadna siła`,
   },
   mikstura_niewidzialnosci: {
     id: "recipe:0:mikstura_niewidzialnosci",
@@ -81,11 +78,9 @@ export const ALCHEMY_RECIPES = {
     ingredients: [
       { ingredientId: I.duchowy_grzyb, amount: 1 },
       { ingredientId: I.ziolo_pokoju, amount: 1 },
-      { ingredientId: I.ognik_kwiecisty, amount: 1 },
-      { ingredientId: I.rog_wrzosca, amount: 1 },
     ],
-    effect: "Zapewnia niewidzialność na 10 minut.",
-    sourceExcerpt: "Liczy się jako efekt Ukrycia Magicznego.",
+    effect:
+      "Na 10 minut stajesz się Niewidzialny – liczy się tako jako efekt Ukrycia Magicznego. (patrz: TABELA UKRYCIA)",
   },
   mikstura_pustynnego_zaru: {
     id: "recipe:0:mikstura_pustynnego_zaru",
@@ -95,11 +90,11 @@ export const ALCHEMY_RECIPES = {
     throwable: true,
     ingredients: [
       { ingredientId: I.ognik_kwiecisty, amount: 1 },
-      { ingredientId: I.fioletowy_lotos, amount: 1 },
+      { ingredientId: I.rog_wrzosca, amount: 1 },
     ],
-    effect:
-      "Wzmacnia ataki ogniem, a rzucona zadaje obrażenia od ognia i podpala materiały.",
-    sourceExcerpt: "Mikstura świeci światłem równym pochodni przez tydzień.",
+    effect: `Utworzona mikstura świeci światłem równym pochodni przez tydzień po przygotowaniu, a rozlana podpali łatwopalne materiały takie jak papier czy drewno. 
+Po wypiciu wszystkie ataki użytkownika zadają dodatkowe 1d4 obrażeń (Ogień) przez 2 tury. Z każdym wzmocnionym atakiem użytkownik  trzymuje 1 własnych obrażeń prawdziwych. 
+Miksturą można również cisnąć, aby trafionemu celowi zadać 2d12 obrażeń (Ogień).`,
   },
   mikstura_zlodowacenia: {
     id: "recipe:0:mikstura_zlodowacenia",
@@ -111,9 +106,11 @@ export const ALCHEMY_RECIPES = {
       { ingredientId: I.czubek_lodowy, amount: 1 },
       { ingredientId: I.rog_wrzosca, amount: 1 },
     ],
-    effect:
-      "Rozbita tworzy wybuch mrozu, spętanie i trudny teren utrzymujący się 4 tury.",
-    sourceExcerpt: "Obszar pokrywa się lodem; ruch po nim kosztuje podwójnie.",
+    effect: `Utworzona mikstura jest lodowata w dotyku i może zamrozić niewielkie ilości okolicznej wody przez tydzień po utworzeniu. 
+Rozbita tworzy wybuch mrozu, który powoduje spętanie wszystkich celów na obszarze (5). 
+Spętaniu można oprzeć się za pomocą zdania testu na „Wytrzymałość” -10. 
+Cały obszar pokrywa się lodem tworząc trudny teren który będzie utrzymywał się przez 4 tury. 
+Każda jednostka przebyta po trudnym terenie wymaga 2j. ruchu`,
   },
   mikstura_wewnetrznego_ciepla: {
     id: "recipe:0:mikstura_wewnetrznego_ciepla",
@@ -125,8 +122,8 @@ export const ALCHEMY_RECIPES = {
       { ingredientId: I.ognik_kwiecisty, amount: 1 },
       { ingredientId: I.ziolo_pokoju, amount: 1 },
     ],
-    effect: "Daje +35 do testów opierania się zimnu przez 2 doby.",
-    sourceExcerpt: "Mikstura jest przyjemnie ciepła w dotyku.",
+    effect: `Mikstura jest przyjemnie ciepła w dotyku niezależnie od otoczenia. 
+Wypicie rozgrzewa użytkownika dając bonus +35 do testów na oparcie się zimnemu klimatowi. Efekt utrzymuje się przez 2 doby.`,
   },
   chlodnik: {
     id: "recipe:0:chlodnik",
@@ -138,8 +135,8 @@ export const ALCHEMY_RECIPES = {
       { ingredientId: I.czubek_lodowy, amount: 1 },
       { ingredientId: I.ziolo_pokoju, amount: 1 },
     ],
-    effect: "Daje +35 do testów opierania się gorącu przez 2 doby.",
-    sourceExcerpt: "Mikstura jest przyjemnie chłodna w dotyku.",
+    effect: `Mikstura jest przyjemnie chłodna w dotyku niezależnie od otoczenia. Wypicie schładza użytkownika dając bonus +35 do testów na oparcie się gorącemu klimatowi. 
+Efekt utrzymuje się przez 2 doby.`,
   },
   mniejsza_mikstura_leczaca: {
     id: R.mniejsza_mikstura_leczaca,

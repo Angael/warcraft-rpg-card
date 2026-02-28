@@ -21,12 +21,12 @@ const CIRCLE_GROUPS: Array<{ circle: 0 | 1 | 2 | 3; title: string }> = [
 
 export function RecipesTab() {
   const character = useCharacterStore((state) => state.character);
-  const knownRecipeIds = character.alchemy.knownRecipeIds;
+  const { knownRecipeIds, brewedPotionStockByRecipeId } = character.alchemy;
   const [recipeInput, setRecipeInput] = useState("");
   const [recipeQuery, setRecipeQuery] = useState("");
-  const [recipeVisibility, setRecipeVisibility] = useState<"known" | "all">(
-    "known",
-  );
+  const [recipeVisibility, setRecipeVisibility] = useState<
+    "known" | "owned" | "all"
+  >("known");
   const [selectedBrewRecipeId, setSelectedBrewRecipeId] = useState<
     string | null
   >(null);
@@ -36,13 +36,20 @@ export function RecipesTab() {
     const query = recipeQuery.trim().toLocaleLowerCase("pl-PL");
     return RECIPES.filter((recipe) => {
       const isKnown = knownRecipeIds.includes(recipe.id);
+      const isOwned = (brewedPotionStockByRecipeId[recipe.id] ?? 0) > 0;
       if (recipeVisibility === "known" && !isKnown) return false;
+      if (recipeVisibility === "owned" && !isOwned) return false;
 
       if (!query) return true;
       const source = `${recipe.name} ${recipe.effect}`;
       return source.toLocaleLowerCase("pl-PL").includes(query);
     });
-  }, [knownRecipeIds, recipeQuery, recipeVisibility]);
+  }, [
+    brewedPotionStockByRecipeId,
+    knownRecipeIds,
+    recipeQuery,
+    recipeVisibility,
+  ]);
 
   const groupedRecipes = useMemo(() => {
     return CIRCLE_GROUPS.map((group) => ({
@@ -76,10 +83,11 @@ export function RecipesTab() {
         <SegmentedControl
           value={recipeVisibility}
           onChange={(value) =>
-            setRecipeVisibility((value as "known" | "all") ?? "known")
+            setRecipeVisibility((value as "known" | "owned" | "all") ?? "known")
           }
           data={[
             { label: "Tylko znane", value: "known" },
+            { label: "Posiadane", value: "owned" },
             { label: "Wszystkie", value: "all" },
           ]}
         />
