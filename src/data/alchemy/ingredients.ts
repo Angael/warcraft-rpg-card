@@ -16,8 +16,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/ziolo_pokoju.webp",
     commonness: 60,
     whereToFind: ["Tereny łąk i polan (+30)"],
-    sourceExcerpt:
-      "Zioło znajdowane na rozległych łąkach z dala od cywilizacji.",
+    sourceExcerpt: `Zioło, które znaleźć można na rozległych łąkach z dala od cywilizacji. Zbierane jest częściej ze względów estetycznych, niż swoich właściwości.`,
   },
   korzen_zyciodajny: {
     id: "ingredient:korzen_zyciodajny",
@@ -25,8 +24,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/korzen_zyciodajny.webp",
     commonness: 50,
     whereToFind: ["Okolice zbiorników wodnych (+40)"],
-    sourceExcerpt:
-      "Pospolite zioło lecznicze rosnące przy rzekach i jeziorach.",
+    sourceExcerpt: `Pospolite lecznicze zioło, które rośnie w pobliżu rzek i jezior. Jeden z podstawowych składników niemal każdej mikstury leczniczej.`,
   },
   dusichwast: {
     id: "ingredient:dusichwast",
@@ -34,8 +32,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/dusichwast.webp",
     commonness: 50,
     whereToFind: ["Okolice zbiorników wodnych (+30)"],
-    sourceExcerpt:
-      "Popularny wodorost rosnący wewnątrz i na obrzeżach zbiorników wodnych.",
+    sourceExcerpt: `Popularny wodorost rosnący wewnątrz oraz na obrzeżach zbiorników wodnych. Cieszy się złą sławą wśród rybaków i wędkarzy, zaplątując się w haczyki.`,
   },
   rog_wrzosca: {
     id: "ingredient:rog_wrzosca",
@@ -43,8 +40,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/rog_wrzosca.webp",
     commonness: 50,
     whereToFind: ["Okolice lasów lub wiosek Kolcobestii (+30)"],
-    sourceExcerpt:
-      "Korzeń rośliny rosnącej przy drzewach na większości świata.",
+    sourceExcerpt: `Korzeń rośliny rosnącej w pobliżu drzew na większości świata. Z powodu obfitego rozkwitu w pobliżu wiosek Kolcobestii, wiele osób błędnie twierdzi, iż to ich kolce są nasionami tej rośliny.`,
   },
   sine_ziele: {
     id: "ingredient:sine_ziele",
@@ -52,24 +48,21 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/sine_ziele.webp",
     commonness: 45,
     whereToFind: ["Kiedy szuka istota mała lub mniejsza (+15)"],
-    sourceExcerpt:
-      "Zioło o nieprzyjemnym zapachu, trudniejsze do spostrzeżenia dla wysokich osób.",
+    sourceExcerpt: `Zioło o nieprzyjemnym zapachu oraz małych walorach wizualnych. Znane jest w rośnięcia w kuriozalny sposób, przez który jest trudniejsze do spostrzeżenia dla wysokich osób. Prawdopodobnie jest to wywołane przez ewolucję na terenach zamieszkiwanych przez trolle Zandalaru.`,
   },
   krolewski_mago_kwiat: {
     id: "ingredient:krolewski_mago_kwiat",
     name: "Królewski Mago-kwiat",
     imageSrc: "/ingredients/krolewski_mago_kwiat.webp",
     commonness: 40,
-    whereToFind: ["Brak dodatkowych modyfikatorów"],
-    sourceExcerpt: "Stosunkowo rzadki kwiat zawierający Energię Tajemną.",
+    sourceExcerpt: `Stosunkowo rzadki kwiat, który zawiera w sobie Energię Tajemną. Można go spotkać praktycznie w każdym ekosystemie, dzięki czemu stał się podstawą receptur na wiele z magicznych mikstur.`,
   },
   dziki_zelaznokwiat: {
     id: "ingredient:dziki_zelaznokwiat",
     name: "Dziki Żelaznokwiat",
     imageSrc: "/ingredients/dziki_zelaznokwiat.webp",
     commonness: 40,
-    whereToFind: ["Zbocza gór i pagórków"],
-    sourceExcerpt: "Pnącze spotykane najczęściej na zboczach gór i pagórków.",
+    sourceExcerpt: `Pnącze spotykane najczęściej na zboczach gór i pagórków. Znane z dodawania sił po spożyciu, jest poszukiwane przez nawet najmniej zaawansowane rasy. Z tego powodu, przeważnie trzeba wspinać się po stromych zboczach aby zerwać chociaż listek.`,
     harvestChecks: ["Zerwanie wymaga testu: Atletyka"],
   },
   platki_marzen: {
@@ -78,8 +71,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/platki_marzen.webp",
     commonness: 40,
     whereToFind: ["Spokojne lasy i legowiska dzikich zwierząt (+25)"],
-    sourceExcerpt:
-      "Składnik wielu potężnych mikstur, przesiąknięty dziką mocą.",
+    sourceExcerpt: `Kiedyś możliwe do zdobycia jedynie poprzez zabijanie groźnych roślinnych bestii, z czasem rozsiały się na wielu kontynentach Azeroth. Wciąż przesiąknięte dziką mocą starożytnych istot, są składnikiem wielu potężnych mikstur.`,
   },
   felwzrost: {
     id: "ingredient:felwzrost",
@@ -87,7 +79,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/felwzrost.webp",
     commonness: 30,
     whereToFind: ["Tereny dawnych wojen z demonami (+30)"],
-    sourceExcerpt: "Rzadka roślina rosnąca na terenach skażonych energią Fel.",
+    sourceExcerpt: `Rzadka roślina, która rośnie na terenach skażonych demoniczną Energią Fel oraz w miejscach, gdzie życie straciło wiele osób. Jest cenna dzięki ogromnym (oraz nieprzewidywalnym) pokładom energii Fel.`,
   },
   krew_krolow: {
     id: "ingredient:krew_krolow",
@@ -95,16 +87,14 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/krew_krolow.webp",
     commonness: 25,
     whereToFind: ["Zielone tereny oddalone od miast (+15)"],
-    sourceExcerpt: "Rzadka roślina rosnąca daleko od cywilizacji.",
+    sourceExcerpt: `Rzadka roślina rosnąca na spokojnych terenach, daleko od cywilizacji. Legendy głoszą, że czasami spontanicznie wyrasta na grobach szlachetnych mężów.`,
   },
   sloneczna_trawa: {
     id: "ingredient:sloneczna_trawa",
     name: "Słoneczna Trawa",
     imageSrc: "/ingredients/sloneczna_trawa.webp",
     commonness: 25,
-    whereToFind: ["Otwarte przestrzenie i okolice żył magii"],
-    sourceExcerpt:
-      "Silnie nasycona roślina trudna do odróżnienia od zwykłej trawy.",
+    sourceExcerpt: `Silnie nasycona roślina rosnąca na otwartych przestrzeniach, w pobliżu miejsc, gdzie wyzwolono duże ilości magii lub ogólnej okolicy żył magii. Dla przeciętnej osoby jest niemal niemożliwa do odróżnienia od zwykłej, pożółkniętej trawy`,
     harvestChecks: ["Zerwanie wymaga testu: Wyczucie aury"],
   },
   lisi_kwiat: {
@@ -113,16 +103,14 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/lisi_kwiat.webp",
     commonness: 25,
     whereToFind: ["Ciepłe wyspy oraz okolice portów (+25)"],
-    sourceExcerpt: "Niepozorna roślina przepełniona energią natury.",
+    sourceExcerpt: `Niepozorna roślina przepełniona dużą ilością Energii natury. Naturalnie rośnie niemal wyłącznie na dużych wyspach o ciepłym klimacie, jednak przez mnogość swoich zastosowań, jest regularnie transportowany między kontynentami, w trakcie czego gubi nasiona.`,
   },
   zloty_kolec: {
     id: "ingredient:zloty_kolec",
     name: "Złoty Kolec",
     imageSrc: "/ingredients/zloty_kolec.webp",
     commonness: 20,
-    whereToFind: ["Tępiona przez większość cywilizacji"],
-    sourceExcerpt:
-      "Kolczasta roślina o złocistym kolorze i jadowitych kolcach.",
+    sourceExcerpt: `Kolczasta roślina o perfekcyjnie złocistym kolorze. Jest tępiona przez większość cywilizacji gdyż jej kolce są zdolne do wstrzykiwania jadu niefortunnym osobom, które się na nią natkną. Przy jej zrywaniu potrzeba wyjątkowej precyzji, gdyż ukłucie nie tylko sprawia ogromny ból, ale również marnuje jad dla którego jest zbierana.`,
     harvestChecks: ["Zerwanie wymaga testu: Rękodzielnictwo"],
   },
   czarny_lotos: {
@@ -130,9 +118,9 @@ export const ALCHEMY_INGREDIENTS = {
     name: "Czarny Lotos",
     imageSrc: "/ingredients/czarny_lotos.webp",
     commonness: 1,
-    whereToFind: ["Brak modyfikatorów"],
-    sourceExcerpt:
-      "Jedna z najrzadszych roślin na Azeroth. Przy znalezieniu pozwala dobrać drugi gatunek tym samym rzutem.",
+    sourceExcerpt: `Jedna z najrzadszych roślin na Azeroth. Znalezienie jej poza świetną ekspertyzą wymaga dużej ilości szczęścia. Będąc owiana licznymi legendami, jest zbyt rzadka aby określić które z nich są prawdziwe. 
+    
+    *Czarny Lotos jest zawsze otoczony innymi roślinami, kiedy znajdziesz go w trakcie poszukiwań, możesz wybrać aby użyć tego samego wyniku rzutu na pomyślność poszukiwań aby zebrać dodatkowy gatunek roślin.`,
   },
   czubek_lodowy: {
     id: "ingredient:czubek_lodowy",
@@ -140,8 +128,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/czubek_lodowy.webp",
     commonness: 40,
     whereToFind: ["Wymagania: teren permanentnie zaśnieżony"],
-    sourceExcerpt:
-      "Roślina rosnąca w śniegu, tam gdzie nie roztapia się przez cały rok.",
+    sourceExcerpt: `Roślina rosnąca w śniegu, jedynie tam gdzie nie roztapia się przez cały rok. Według plotek wnętrze jej kwiatów chłodzi powietrze dookoła nawet dobę po zerwaniu`,
   },
   ognik_kwiecisty: {
     id: "ingredient:ognik_kwiecisty",
@@ -149,8 +136,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/ognik_kwiecisty.webp",
     commonness: 40,
     whereToFind: ["Wymagania: teren pustynny"],
-    sourceExcerpt:
-      "Roślina rosnąca wyłącznie na pustyniach, łatwa do znalezienia nocą.",
+    sourceExcerpt: `Roślina rosnąca wyłącznie na pustyniach, najłatwiejsza do znalezienia w nocy, dzięki delikatnemu połyskowi jaki roślina emituje w zupełnej ciemności. Delikatny blask przeważnie opisywany jest jako podobny do rozgrzanego metalu.`,
   },
   fioletowy_lotos: {
     id: "ingredient:fioletowy_lotos",
@@ -158,7 +144,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/fioletowy_lotos.webp",
     commonness: 40,
     whereToFind: ["Wymagania: Felwood lub miejsce nasycone energią Fel"],
-    sourceExcerpt: "Bardzo rzadka, silnie magiczna roślina.",
+    sourceExcerpt: `Bardzo rzadka, silnie magiczna roślina. Najczęściej spotykana w pobliżu starożytnych miejsc zamieszkiwania elfów, tytanów lub trolli w lesie Felwood. Wyrasta na skutek mutacji naturalnego lotosu pod wpływem energii Fel.`,
   },
   duchowy_grzyb: {
     id: "ingredient:duchowy_grzyb",
@@ -166,8 +152,7 @@ export const ALCHEMY_INGREDIENTS = {
     imageSrc: "/ingredients/duchowy_grzyb.webp",
     commonness: 40,
     whereToFind: ["Wymagania: jaskinie"],
-    sourceExcerpt:
-      "Grzyb rosnący wyłącznie pod ziemią i świecący własnym światłem.",
+    sourceExcerpt: `Grzyb rosnący wyłącznie pod ziemią, łatwy do odnalezienia dzięki faktowi, że świeci własnym światłem. Przez swój wygląd, wiąże się z nim wiele legend, lecz prawdopodobnie to zwykły grzyb.`,
   },
 } satisfies Record<string, AlchemyIngredientDefinition>;
 

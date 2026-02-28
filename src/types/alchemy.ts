@@ -5,7 +5,7 @@ export interface AlchemyIngredientDefinition {
   name: string;
   imageSrc: string;
   commonness: number;
-  whereToFind: string[];
+  whereToFind?: string[];
   sourceExcerpt: string;
   harvestChecks?: string[];
 }

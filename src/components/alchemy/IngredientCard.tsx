@@ -65,22 +65,21 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
 
       <div className={classes.ingredientMeta}>
         <div className={classes.ingredientMetaBox}>
-          <Text size="xs" fw={700} tt="uppercase" c="dimmed">
-            Opis
-          </Text>
           <Text size="sm" className={classes.metaValue}>
             {ingredient.sourceExcerpt}
           </Text>
         </div>
 
-        <div className={classes.ingredientMetaBox}>
-          <Text size="xs" fw={700} tt="uppercase" c="dimmed">
-            Gdzie szukać
-          </Text>
-          <Text size="sm" className={classes.metaValue}>
-            {ingredient.whereToFind.join("; ")}
-          </Text>
-        </div>
+        {ingredient.whereToFind && (
+          <div className={classes.ingredientMetaBox}>
+            <Text size="xs" fw={700} tt="uppercase" c="dimmed">
+              Gdzie szukać
+            </Text>
+            <Text size="sm" className={classes.metaValue}>
+              {ingredient.whereToFind.join("; ")}
+            </Text>
+          </div>
+        )}
 
         {ingredient.harvestChecks?.length ? (
           <div className={classes.ingredientMetaBox}>
