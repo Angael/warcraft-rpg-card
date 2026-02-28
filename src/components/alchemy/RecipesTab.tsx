@@ -1,16 +1,13 @@
 import { AlchemyBrewDialog } from "@/components/alchemy/AlchemyBrewDialog";
 import { RecipeCard } from "@/components/alchemy/RecipeCard";
-import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
+import { ALCHEMY_RECIPES } from "@/data/alchemy";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
 import { useCharacterStore } from "@/store/characterStore";
 import { Group, SegmentedControl, Stack, Text, TextInput } from "@mantine/core";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 
-const RECIPES = Object.values(ALCHEMY_RECIPES_BY_ID).sort((a, b) => {
-  if (a.circle !== b.circle) return a.circle - b.circle;
-  return a.name.localeCompare(b.name, "pl-PL");
-});
+const RECIPES = Object.values(ALCHEMY_RECIPES);
 
 const CIRCLE_GROUPS: Array<{ circle: 0 | 1 | 2 | 3; title: string }> = [
   { circle: 0, title: "Mikstury Specyficzne" },
