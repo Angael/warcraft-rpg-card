@@ -27,6 +27,7 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
   );
   const craftedCount = alchemy.brewedPotionStockByRecipeId[recipe.id] ?? 0;
   const isKnown = alchemy.knownRecipeIds.includes(recipe.id);
+  const isAlwaysKnown = recipe.puCost === 0;
   const [imageMissing, setImageMissing] = useState(false);
   const recipeIconSrc = useMemo(() => {
     if (recipe.imageSrc) return recipe.imageSrc;
@@ -80,28 +81,30 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
           </Stack>
         </Group>
 
-        <Group gap={6} align="end">
-          <Tooltip
-            withArrow
-            events={{ hover: true, focus: true, touch: true }}
-            label={
-              isKnown
-                ? "Kliknij, aby oznaczyć jako nieznaną."
-                : "Kliknij, aby oznaczyć jako znaną."
-            }
-          >
-            <ActionIcon
-              variant={isKnown ? "filled" : "default"}
-              color={isKnown ? "teal" : "gray"}
-              aria-label={
-                isKnown ? "Oznacz jako nieznaną" : "Oznacz jako znaną"
+        {!isAlwaysKnown && (
+          <Group gap={6} align="end">
+            <Tooltip
+              withArrow
+              events={{ hover: true, focus: true, touch: true }}
+              label={
+                isKnown
+                  ? "Kliknij, aby oznaczyć jako nieznaną."
+                  : "Kliknij, aby oznaczyć jako znaną."
               }
-              onClick={() => setRecipeKnown(recipe.id, !isKnown)}
             >
-              {isKnown ? <BookCheck size={16} /> : <BookX size={16} />}
-            </ActionIcon>
-          </Tooltip>
-        </Group>
+              <ActionIcon
+                variant={isKnown ? "filled" : "default"}
+                color={isKnown ? "teal" : "gray"}
+                aria-label={
+                  isKnown ? "Oznacz jako nieznaną" : "Oznacz jako znaną"
+                }
+                onClick={() => setRecipeKnown(recipe.id, !isKnown)}
+              >
+                {isKnown ? <BookCheck size={16} /> : <BookX size={16} />}
+              </ActionIcon>
+            </Tooltip>
+          </Group>
+        )}
       </Group>
 
       <Text size="sm" className={classes.recipeDescription}>
