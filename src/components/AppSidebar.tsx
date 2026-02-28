@@ -13,9 +13,16 @@ import {
   Menu,
   Stack,
   Text,
+  ThemeIcon,
   UnstyledButton,
 } from "@mantine/core";
-import { ChevronDown, Flame, NotebookText, Swords } from "lucide-react";
+import {
+  ChevronDown,
+  Flame,
+  MoreHorizontal,
+  NotebookText,
+  Swords,
+} from "lucide-react";
 import { type ChangeEvent, useMemo, useRef } from "react";
 import classes from "./AppSidebar.module.css";
 
@@ -116,27 +123,50 @@ export function AppSidebar({
 
   return (
     <aside className={sidebarColumnClass}>
-      <UiTile collapsible={false} className={classes.hideOnCompact}>
-        <Group wrap="nowrap" align="center" gap="md">
-          <Avatar
-            src={character.characterImageUrl || undefined}
-            alt={characterName || "Postać"}
-            radius="lg"
-            size={64}
-            color="dark"
-          >
-            {(characterName.trim().charAt(0) || "?").toUpperCase()}
-          </Avatar>
-          <div style={{ minWidth: 0 }}>
-            <Text fw={800} size="lg" truncate>
-              {headerTitle}
-            </Text>
-            <Text size="sm" c="dimmed" truncate>
-              {headerSubtitle}
-            </Text>
-          </div>
-        </Group>
-      </UiTile>
+      <Menu shadow="md" width={240} position="bottom">
+        <Menu.Target>
+          <UnstyledButton type="button">
+            <UiTile collapsible={false} className={classes.avatarTile}>
+              <Stack gap="sm">
+                <Group wrap="nowrap" align="center" gap="md">
+                  <Avatar
+                    src={character.characterImageUrl || undefined}
+                    alt={characterName || "Postać"}
+                    radius="lg"
+                    size={64}
+                    color="dark"
+                  >
+                    {(characterName.trim().charAt(0) || "?").toUpperCase()}
+                  </Avatar>
+                  <div style={{ minWidth: 0 }}>
+                    <Text fw={800} size="lg" truncate>
+                      {headerTitle}
+                    </Text>
+                    <Text size="sm" c="dimmed" truncate>
+                      {headerSubtitle}
+                    </Text>
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={classes.avatarHintChevron}
+                  />
+                </Group>
+              </Stack>
+            </UiTile>
+          </UnstyledButton>
+        </Menu.Target>
+
+        <Menu.Dropdown>
+          <Menu.Item onClick={handleExport}>Eksport JSON</Menu.Item>
+          <Menu.Item onClick={() => importInputRef.current?.click()}>
+            Import JSON
+          </Menu.Item>
+          <Menu.Divider />
+          <Menu.Item color="red" onClick={onOpenReset}>
+            Stwórz nową postać
+          </Menu.Item>
+        </Menu.Dropdown>
+      </Menu>
 
       <div className={classes.hideOnCompact}>
         <Button
@@ -215,28 +245,6 @@ export function AppSidebar({
           >
             Podręcznik PDF
           </Button>
-
-          <Menu shadow="md" width={240}>
-            <Menu.Target>
-              <Button
-                variant="default"
-                rightSection={<ChevronDown size={16} />}
-              >
-                Postać
-              </Button>
-            </Menu.Target>
-
-            <Menu.Dropdown>
-              <Menu.Item onClick={handleExport}>Eksport JSON</Menu.Item>
-              <Menu.Item onClick={() => importInputRef.current?.click()}>
-                Import JSON
-              </Menu.Item>
-              <Menu.Divider />
-              <Menu.Item color="red" onClick={onOpenReset}>
-                Stwórz nową postać
-              </Menu.Item>
-            </Menu.Dropdown>
-          </Menu>
         </Stack>
       </UiTile>
     </aside>
