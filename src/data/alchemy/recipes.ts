@@ -357,8 +357,8 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: I.lisi_kwiat, amount: 1 },
       { ingredientId: I.korzen_zyciodajny, amount: 1 },
     ],
-    effect: "Zwiększa AGY o 15 na 1d4+1/20 INT tur, z karą po zakończeniu.",
-    sourceExcerpt: "Mikstura poziomu drugiego.",
+    effect: `Zwiększa Zwinność (AGY) postaci o 15 na 1d4+1/20 INT tur.
+Po zakończeniu działania użytkownik traci 0,5 tury oraz 2 punkty kondycji. Jeżeli punkty kondycji użytkownika spadną poniżej 0, otrzymuje 1d10 x każdy niestracony punkt kondycji obrażeń prawdziwych.`,
   },
   mikstura_wyostrzenia_wzroku: {
     id: R.mikstura_wyostrzenia_wzroku,
@@ -370,8 +370,8 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: I.lisi_kwiat, amount: 1 },
       { ingredientId: I.ziolo_pokoju, amount: 1 },
     ],
-    effect: "Zwiększa PER o 15 na 1d4+1/20 INT tur, z karą po zakończeniu.",
-    sourceExcerpt: "Mikstura poziomu drugiego.",
+    effect: `Zwiększa Percepcję (PER) postaci o 15 na 1d4+1/20 INT tur.
+Po zakończeniu działania szansa na sukces wszystkich reakcji użytkownika spada o 30 na 2 tury. `,
   },
   butelka_feromonow: {
     id: "recipe:2:butelka_feromonow",
@@ -383,9 +383,8 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: I.platki_marzen, amount: 1 },
       { ingredientId: I.krew_krolow, amount: 1 },
     ],
-    effect:
-      "Obniża szanse akcji istot ze zmysłem węchu; po wypiciu +10 do CHA-owych umiejętności podstawowych.",
-    sourceExcerpt: "Mikstura poziomu drugiego.",
+    effect: `Zmniejsza szanse wszystkich akcji istot ze zmysłem węchu na obszarze (3) o 10 na 1/20 INT tur.
+Miksturę można również wypić, by zyskać +10 szansy na umiejętności podstawowe której bazą jest Charyzma (CHA) na 1/20 INT godzin.`,
   },
   piorun_w_kolbie: {
     id: "recipe:2:piorun_w_kolbie",
@@ -397,9 +396,7 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: I.krolewski_mago_kwiat, amount: 1 },
       { ingredientId: I.felwzrost, amount: 1 },
     ],
-    effect:
-      "Rozbicie zadaje obrażenia prawdziwe na obszarze (7), większe w wodzie.",
-    sourceExcerpt: "Mikstura poziomu drugiego.",
+    effect: `Przy rozbiciu, zadaje obrażenia prawdziwe równe 1d10+2+1/10 INT na obszarze (7). [W wodzie obrażenia zwiększone są do 150%.]`,
   },
   niestabilna_mikstura: {
     id: "recipe:2:niestabilna_mikstura",
@@ -408,9 +405,13 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
     puCost: 1,
     throwable: true,
     ingredients: [{ ingredientId: I.felwzrost, amount: 3 }],
-    effect:
-      "Losowy efekt 1d6 (wybuch, chaos, implozja, krystalizacja, macka, sprzężenie).",
-    sourceExcerpt: "Mikstura poziomu drugiego.",
+    effect: `Wywołuje 1 z 6 efektów (1d6):
+1. Wybuch – zadaje celowi i na rozbłysku wokół niego 1d10+1/10 INT obrażeń.
+2. Wyładowania Chaosu – zadaje celowi 1d6+1 prawdziwych obrażeń. Na początku swojej kolejnej tury, cel będzie musiał zdać darmowy test na „Koncentrację”, lub otrzymać je ponownie.
+3. Implozja – zadaje 1d8 prawdziwych obrażeń oraz przywołuje Impa, który będzie atakował najbliższy sobie cel.
+4. Krystalizacja – usuwa wszystkie pozytywne i negatywne efekty magiczne obejmujące cel. Zadaje 1d6 prawdziwych obrażeń za każdy zniesiony efekt.
+5. Macka – cel otrzymuje 1d6 obrażeń prawdziwych oraz zostaje Spętany.
+6. Sprzężenie magiczne – rzucający otrzymuje 1d4+2 prawdziwych obrażeń.`,
   },
   mikstura_zmiany_aparycji: {
     id: "recipe:2:mikstura_zmiany_aparycji",
@@ -422,8 +423,8 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: I.sloneczna_trawa, amount: 1 },
       { ingredientId: I.platki_marzen, amount: 1 },
     ],
-    effect: "Na 10 minut przybierasz wygląd innej istoty tego samego rozmiaru.",
-    sourceExcerpt: "Mikstura poziomu drugiego.",
+    effect: `Na 10 minut przybierasz wygląd innej istoty. Otrzymanie obrażeń nie przerywa efektu. 
+Istota musi być (mniej więcej) tego samego rozmiaru co ty.`,
   },
   mikstura_zmiany_rozmiaru: {
     id: "recipe:2:mikstura_zmiany_rozmiaru",
@@ -435,8 +436,7 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: I.platki_marzen, amount: 1 },
       { ingredientId: I.duchowy_grzyb, amount: 1 },
     ],
-    effect: "Na 10 minut zmieniasz rozmiar o jeden większy lub mniejszy.",
-    sourceExcerpt: "Mikstura poziomu drugiego.",
+    effect: `Na 10 minut zmieniasz swój rozmiar o jeden większy lub mniejszy (zmniejszenie/zwiększenie o ok. metr wysokości, zachowując proporcje ciała)`,
   },
   butelka_skrystalizowanej_magii: {
     id: "recipe:2:butelka_skrystalizowanej_magii",
@@ -449,9 +449,7 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: I.krew_krolow, amount: 2 },
       { ingredientId: I.krolewski_mago_kwiat, amount: 2 },
     ],
-    effect:
-      "Ułatwia wykrycie celu Wyczuciem Aury i pozwala pozyskać Kryształ Magiczny.",
-    sourceExcerpt: "Mikstura poziomu drugiego.",
+    effect: `Magia wielu roślin krystalizuje się w postaci kryształu. Rzucona we wroga wypełni go magiczną esencją – wykrycie ich z użyciem „Wyczucia Aury” będzie łatwiejsze o 15, oraz możliwe nawet z odległości kilku kilometrów. Kryształ można usunąć z butelki otrzymując 1 Kryształ magiczny.`,
   },
   wieksza_mikstura_leczenia: {
     id: "recipe:3:wieksza_mikstura_leczenia",
@@ -463,8 +461,7 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: R.mikstura_leczenia, amount: 1 },
       { ingredientId: I.krew_krolow, amount: 1 },
     ],
-    effect: "Przywraca Życie: 1d12+3+1/10 INT.",
-    sourceExcerpt: "Mikstura poziomu trzeciego.",
+    effect: `Po wypiciu przywraca 1d12+3+1/10 INT Życia.`,
   },
   wieksza_mikstura_energii: {
     id: "recipe:3:wieksza_mikstura_energii",
@@ -476,8 +473,7 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: R.mikstura_energii, amount: 1 },
       { ingredientId: I.sloneczna_trawa, amount: 1 },
     ],
-    effect: "Przywraca Energię: 1d10+2+1/10 INT.",
-    sourceExcerpt: "Mikstura poziomu trzeciego.",
+    effect: `Po wypiciu przywraca 1d10+2+1/10 INT Energii.`,
   },
   mikstura_kwasu_spaczenia: {
     id: "recipe:3:mikstura_kwasu_spaczenia",
@@ -486,15 +482,10 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
     puCost: 1,
     throwable: true,
     ingredients: [
-      { ingredientId: R.mniejsza_mikstura_energii, amount: 1 },
-      { ingredientId: I.sloneczna_trawa, amount: 1 },
-      { ingredientId: I.krolewski_mago_kwiat, amount: 1 },
       { ingredientId: I.felwzrost, amount: 2 },
       { ingredientId: I.sine_ziele, amount: 1 },
     ],
-    effect:
-      "Tworzy obszar kwasu z obrażeniami prawdziwymi utrzymujący się 1d6 tur.",
-    sourceExcerpt: "Mikstura poziomu trzeciego.",
+    effect: `Oblewa obszar (4) kwasem, który zadaje prawdziwe obrażenia 1d10+1/10 INT kwas będzie utrzymywał się przed 1d6 tur i zadawał obrażenia każdemu kto wejdzie na jego obszar, lub zakończy w nim turę.`,
   },
   mikstura_promienia: {
     id: "recipe:3:mikstura_promienia",
@@ -506,8 +497,7 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: I.krolewski_mago_kwiat, amount: 2 },
       { ingredientId: I.zloty_kolec, amount: 1 },
     ],
-    effect: "Uwalnia energię w linii 5j i zadaje 2d10+2+1/10 INT obrażeń.",
-    sourceExcerpt: "Mikstura poziomu trzeciego.",
+    effect: `Uwalnia z fiolki ogromną Energię. Wszyscy wrogowie w linii (5 j.) otrzymują 2d10+2+1/10 INT obrażeń.`,
   },
   mikstura_brutalnej_sily: {
     id: "recipe:3:mikstura_brutalnej_sily",
@@ -519,8 +509,8 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: R.mikstura_silnych_rak, amount: 1 },
       { ingredientId: I.krew_krolow, amount: 1 },
     ],
-    effect: "Zwiększa STR o 5+Poziom i daje przewagę na testy atletyki.",
-    sourceExcerpt: "Mikstura poziomu trzeciego.",
+    effect: `Zwiększa Siłę (STR) użytkownika o 5+Poziom na 1d4+1+1/20 INT. Dodatkowo kiedy osoba pod wpływem mikstury wykonuje test na atletykę, wykonuje 2 rzuty i wybiera lepszy wynik. 
+Po zakończeniu działania użytkownik otrzymuje obrażenia równe 1d10 x ilość tur działania mikstury.`,
   },
   mikstura_ekstremalnej_gibkosci: {
     id: "recipe:3:mikstura_ekstremalnej_gibkosci",
@@ -532,8 +522,8 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: R.mikstura_szybkich_nog, amount: 1 },
       { ingredientId: I.krew_krolow, amount: 1 },
     ],
-    effect: "Zwiększa AGY o 5+Poziom i daje przewagę na testy akrobatyki.",
-    sourceExcerpt: "Mikstura poziomu trzeciego.",
+    effect: `Zwiększa Zwinność (AGY) użytkownika o 5+Poziom na 1d4+1+1/20 INT. Dodatkowo kiedy osoba pod wpływem mikstury wykonuje test na akrobatykę, wykonuje 2 rzuty i wybiera lepszy wynik. 
+Po zakończeniu działania użytkownik traci 0,5 tury jak i wartość Kondycji równą 2 + ilość tur działania mikstury`,
   },
   mikstura_sokolego_oka: {
     id: "recipe:3:mikstura_sokolego_oka",
@@ -545,9 +535,8 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
       { ingredientId: R.mikstura_wyostrzenia_wzroku, amount: 1 },
       { ingredientId: I.krew_krolow, amount: 1 },
     ],
-    effect:
-      "Zwiększa PER o 5+Poziom i daje przewagę na testy spostrzegawczości.",
-    sourceExcerpt: "Mikstura poziomu trzeciego.",
+    effect: `Zwiększa Percepcję (PER) użytkownika o 5+Poziom na 1d4+1+1/20 INT. Dodatkowo kiedy osoba pod wpływem mikstury wykonuje test na spostrzegawczość, wykonuje 2 rzuty i wybiera lepszy wynik.
+Po zakończeniu działania szansa na sukces reakcji użytkownika zmniejsza się o 30 jak i nie zadaje on obrażeń krytycznych przez 2 tury.`,
   },
   silna_trucizna: {
     id: "recipe:3:silna_trucizna",
@@ -556,10 +545,11 @@ Po zakończeniu działania użytkownik otrzymuje obrażenia prawdziwe równe (1d
     puCost: 1,
     throwable: false,
     ingredients: [{ ingredientId: I.zloty_kolec, amount: 2 }],
-    effect:
-      "Działa jak Prosta Trucizna, ale z silniejszymi karami i obrażeniami.",
-    sourceExcerpt:
-      "Efekt można oczyścić Większym Oczyszczeniem do 5 minut przed obrażeniami.",
+    effect: `Działa analogicznie do Prostej Trucizny, zapewniając dodatkowe efekty:
+10 minut: Zwiększa karę na wszystkie akcje o -30.
+20 minut: Test na pozostanie przytomnym staje się trudniejszy o -20.
+30 minut: Zwiększa obrażenia do 10d10 obrażeń prawdziwych.
+Efekt można oczyścić za pomocą Większego oczyszczenia do 5 minut przed otrzymaniem obrażeń.`,
   },
 } satisfies Record<string, AlchemyRecipeDefinition>;
 
