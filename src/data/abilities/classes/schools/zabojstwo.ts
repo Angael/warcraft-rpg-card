@@ -9,16 +9,41 @@ export const SCHOOL_ZABOJSTWO = {
       id: "school:zabojstwo:profesjonalny_zlodziej",
       name: "Profesjonalny złodziej",
       description:
-        "[Brak kosztu PU; Wymagania: AGY >= 30] Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.",
+        "[Wymagania: AGY >= 30] Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     trucizny_na_bronie: {
       id: "school:zabojstwo:trucizny_na_bronie",
       name: "Trucizny na Bronie",
-      description:
-        "Łotr zyskuje możliwość wytworzenia i użycia na swoje bronie trucizn, które będą wpływać na ataki podstawowe zadane tą bronią. Na raz możesz mieć 1 truciznę na broni. Wytworzenie Trucizny: Wytwarzasz szkodliwą substancję i napełniasz fiolkę lub inne niewielkie naczynie. Przy wytwarzaniu wybierz jedną z trucizn z tabeli poniżej. Każda taka dawka trucizny waży 0,1 jednostki.",
+      description: `Łotr zyskuje możliwość wytworzenia i użycia na swoje bronie trucizn, które będą wpływać na ataki podstawowe zadane tą bronią. 
+Na raz możesz mieć 1 truciznę na broni.
+
+Wytworzenie Trucizny:
+Wytwarzasz szkodliwą substancję i napełniasz fiolkę lub inne niewielkie naczynie. Przy wytwarzaniu wybierz
+jedną z trucizn z tabeli poniżej. Każda taka dawka trucizny waży 0,1 jednostki.
+Koszt: 1 Punkt Przygotowania
+Czas rzucania: 15 minut
+Szansa: pewne
+
+Trucizny: 
+Przeciwkrzepliwa: Po otrzymaniu obrażeń, wartość leczenia, jaką zraniony cel otrzymuje, jest obniżona o 3. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra.
+Dezorientacji: Cel zraniony tą bronią, będzie miał obniżoną szansę na sukces wszystkich akcji i reakcji o 5. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra.
+Martwicza: Cel zraniony tą bronią otrzymuje na początku swojej tury 1 punkt prawdziwych obrażeń [Natura]. Efekt nie kumuluje się. Efekt kończy się od razu, po zadaniu celowi obrażeń.
+Niestabilnej Magii: Atak bronią zatrutą tą trucizną zadaje o +1 obrażeń więcej, jak również liczy się jako atak magiczny.
+
+Użycie Trucizny:
+Zamaczasz wybraną broń w truciźnie, którą przy sobie posiadasz. Trucizna utrzymuje się na broni przez okres
+1 minuty lub do czasu zadania obrażeń 6 razy atakami podstawowymi tą bronią (wykonany rzut na obrażenia,
+niezależnie od przebicia pancerza celu). Cel zostaje objęty efektem trucizny tylko, jeśli atak sprawił, że cel
+stracił choć jeden punkt życia.
+
+Alternatywnie zanurzyć możesz w truciźnie 6 sztuk amunicji do broni zasięgowej. 
+Wystrzelony strzał podstawowy z trucizną jest tracony w razie niepowodzenia trafienia celu. Inne szczegóły bez zmian
+Koszt: 1 dawka Trucizny
+Czas rzucania: 0,5 tury
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
