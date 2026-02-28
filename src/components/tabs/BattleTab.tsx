@@ -33,6 +33,7 @@ import {
 import { Shield, WandSparkles, Zap } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import classes from "./BattleTab.module.css";
+import { MagicSkillsPanel } from "../MagicSkillsPanel";
 
 export function BattleTab() {
   const character = useCharacterStore((state) => state.character);
@@ -185,7 +186,7 @@ export function BattleTab() {
                 gap="xs"
                 wrap="nowrap"
               >
-                <Text fw={700} size="sm" lineClamp={1}>
+                <Text fw={700} size="sm">
                   {entry.name}
                 </Text>
                 <Text fw={700} size="sm" className={classes.skillChance}>
@@ -335,6 +336,8 @@ export function BattleTab() {
 
         <Grid.Col span={{ base: 12, lg: 6 }}>
           <Stack gap="md">
+            <MagicSkillsPanel />
+
             <UiTile collapsible={false}>
               <Stack gap="md">
                 <PanelHeader
