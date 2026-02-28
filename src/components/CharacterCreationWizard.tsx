@@ -1016,7 +1016,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
                     <Alert
                       variant="light"
                       color="red"
-                      title="Uwaga: ścieżka w trakcie testów"
+                      title="Ta ścieżka nie jest jeszcze wspierana"
                     >
                       Ta ścieżka nie jest jeszcze w pełni przetestowana.
                       Przetestowane ścieżki: Druid Kła, Gladiator, Truciciel.
