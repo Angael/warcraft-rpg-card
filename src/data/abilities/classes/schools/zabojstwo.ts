@@ -51,7 +51,8 @@ Szansa: pewne`,
     szczescie_zabojcy: {
       id: "school:zabojstwo:szczescie_zabojcy",
       name: "Szczęście Zabójcy",
-      description: "Daje dodatkowy Punkt Przeznaczenia.",
+      description:
+        "Daje dodatkowy Punkt Przeznaczenia. Zwiększ maksymalne Przeznaczenie ręcznie w panelu Zasobów (ikona ołówka).",
       isPassive: true,
       puCost: 1,
       krag: 1,

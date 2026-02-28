@@ -329,23 +329,38 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <NumberInput
               size="xs"
               label={
-                <Tooltip
-                  label={GAME_TOOLTIPS.punktyPrzeznaczenia}
-                  multiline
-                  maw={460}
-                  withArrow
-                >
-                  <Text
-                    span
-                    size="xs"
-                    fw={700}
-                    tt="uppercase"
-                    c="dimmed"
-                    style={{ cursor: "help" }}
+                <Group gap={4} wrap="nowrap" align="center">
+                  <Tooltip
+                    label={GAME_TOOLTIPS.punktyPrzeznaczenia}
+                    multiline
+                    maw={460}
+                    withArrow
                   >
-                    Przeznaczenie
-                  </Text>
-                </Tooltip>
+                    <Text
+                      span
+                      size="xs"
+                      fw={700}
+                      tt="uppercase"
+                      c="dimmed"
+                      style={{ cursor: "help" }}
+                    >
+                      Przeznaczenie
+                    </Text>
+                  </Tooltip>
+                  <Tooltip
+                    label="Edytuj maksymalną wartość Przeznaczenia"
+                    withArrow
+                  >
+                    <ActionIcon
+                      size="xs"
+                      variant="subtle"
+                      aria-label="Edytuj maksymalne Przeznaczenie"
+                      onClick={openEditModal}
+                    >
+                      <Pencil size={12} />
+                    </ActionIcon>
+                  </Tooltip>
+                </Group>
               }
               value={destinyPoints}
               min={0}
