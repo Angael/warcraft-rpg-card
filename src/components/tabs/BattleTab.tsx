@@ -3,14 +3,15 @@ import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
-import { MetricLane } from "@/components/ui/MetricLane";
 import { PanelHeader } from "@/components/ui/PanelHeader";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import {
   calculateCourage,
+  calculateShotRange,
   calculateSkillChance,
   calculateSpeed,
+  calculateThrowRange,
 } from "@/lib/calculations";
 import {
   SKILL_REFERENCES,
@@ -29,9 +30,26 @@ import {
   Stack,
   Text,
   TextInput,
+  ThemeIcon,
 } from "@mantine/core";
-import { Shield, WandSparkles, Zap } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import {
+  Activity,
+  ArrowRight,
+  Brain,
+  Flame,
+  Gauge,
+  Hand,
+  Heart,
+  Move,
+  Shield,
+  Sword,
+  Target,
+  WandSparkles,
+  Wind,
+  Zap,
+} from "lucide-react";
+import { type ReactNode, useCallback, useMemo, useState } from "react";
+import { MagicSkillsPanel } from "../MagicSkillsPanel";
 import classes from "./BattleTab.module.css";
 
 export function BattleTab() {
@@ -48,7 +66,9 @@ export function BattleTab() {
 
   const ws = getCharacteristicTotal("WS");
   const agy = getCharacteristicTotal("AGY");
+  const str = getCharacteristicTotal("STR");
   const sta = getCharacteristicTotal("STA");
+  const per = getCharacteristicTotal("PER");
   const spt = getCharacteristicTotal("SPT");
 
   const getBattleSkillBonus = (name: string): number => {
@@ -185,7 +205,7 @@ export function BattleTab() {
                 gap="xs"
                 wrap="nowrap"
               >
-                <Text fw={700} size="sm" lineClamp={1}>
+                <Text fw={700} size="sm">
                   {entry.name}
                 </Text>
                 <Text fw={700} size="sm" className={classes.skillChance}>
@@ -208,6 +228,44 @@ export function BattleTab() {
     );
   };
 
+  const renderMetricCell = (
+    label: string,
+    value: string,
+    icon: ReactNode,
+    tone: "range" | "defense" | "movement",
+    surfaceClassName: string,
+  ) => {
+    const toneClassName =
+      tone === "range"
+        ? classes.metricCellRange
+        : tone === "movement"
+          ? classes.metricCellMovement
+          : classes.metricCellDefense;
+
+    return (
+      <div
+        className={`${surfaceClassName} ${classes.metricCell} ${toneClassName}`}
+      >
+        <ThemeIcon
+          size={34}
+          radius="xl"
+          variant="light"
+          className={classes.metricIcon}
+        >
+          {icon}
+        </ThemeIcon>
+        <div className={classes.metricBody}>
+          <Text size="xs" className={classes.metricLabel}>
+            {label}
+          </Text>
+          <Text fw={800} className={classes.metricValue}>
+            {value}
+          </Text>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <Stack gap="lg">
       <Grid gutter="md">
@@ -224,109 +282,136 @@ export function BattleTab() {
 
             <UiTile collapsible={false}>
               <Stack gap="md">
-                <PanelHeader
-                  icon={<Shield size={16} />}
-                  title="Obrona i Ruch"
-                />
+                <PanelHeader icon={<Shield size={16} />} title="Zasięg" />
+                <div className={classes.rangeGrid}>
+                  {renderMetricCell(
+                    "Strzał",
+                    `${calculateShotRange(per).toFixed(1)} j`,
+                    <Target size={16} />,
+                    "range",
+                    classes.laneCell,
+                  )}
+                  {renderMetricCell(
+                    "Rzut",
+                    `${calculateThrowRange(str).toFixed(1)} j`,
+                    <Hand size={16} />,
+                    "range",
+                    classes.laneCell,
+                  )}
+                </div>
+              </Stack>
+            </UiTile>
+
+            <UiTile collapsible={false}>
+              <Stack gap="md">
+                <PanelHeader icon={<Shield size={16} />} title="Obrona" />
 
                 <div className={classes.combatSummaryGrid}>
-                  <div className={classes.combatSummaryItem}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Pancerz
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {totalArmor}
-                    </Text>
-                  </div>
-                  <div className={classes.combatSummaryItem}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Inicjatywa
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {initiative.toFixed(1)}
-                    </Text>
-                  </div>
-                  <div className={classes.combatSummaryItem}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Odwaga
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {courage.toFixed(1)}
-                    </Text>
-                  </div>
+                  {renderMetricCell(
+                    "Pancerz",
+                    String(totalArmor),
+                    <Shield size={16} />,
+                    "defense",
+                    classes.combatSummaryItem,
+                  )}
+                  {renderMetricCell(
+                    "Inicjatywa",
+                    initiative.toFixed(1),
+                    <Gauge size={16} />,
+                    "defense",
+                    classes.combatSummaryItem,
+                  )}
+                  {renderMetricCell(
+                    "Odwaga",
+                    courage.toFixed(1),
+                    <Flame size={16} />,
+                    "defense",
+                    classes.combatSummaryItem,
+                  )}
                 </div>
 
                 <div className={classes.combatSummaryGridWide}>
-                  <div className={classes.combatSummaryItem}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Odporność
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {character.combatStats.resistance}
-                    </Text>
-                  </div>
-                  <div className={classes.combatSummaryItem}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Osłona
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {character.combatStats.shieldBonus}
-                    </Text>
-                  </div>
+                  {renderMetricCell(
+                    "Odporność",
+                    String(character.combatStats.resistance),
+                    <Shield size={16} />,
+                    "defense",
+                    classes.combatSummaryItem,
+                  )}
+                  {renderMetricCell(
+                    "Osłona",
+                    String(character.combatStats.shieldBonus),
+                    <Shield size={16} />,
+                    "defense",
+                    classes.combatSummaryItem,
+                  )}
                 </div>
 
                 <div className={classes.chipGrid}>
-                  <div className={classes.chip}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Parada
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {parry.toFixed(1)}%
-                    </Text>
-                  </div>
-                  <div className={classes.chip}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Unik
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {dodge.toFixed(1)}%
-                    </Text>
-                  </div>
-                  <div className={classes.chip}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Koncentracja
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {concentration.toFixed(1)}%
-                    </Text>
-                  </div>
-                  <div className={classes.chip}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                      Wytrzymałość
-                    </Text>
-                    <Text fw={800} size="lg">
-                      {endurance.toFixed(1)}%
-                    </Text>
-                  </div>
+                  {renderMetricCell(
+                    "Parada",
+                    `${parry.toFixed(1)}%`,
+                    <Sword size={16} />,
+                    "defense",
+                    classes.chip,
+                  )}
+                  {renderMetricCell(
+                    "Unik",
+                    `${dodge.toFixed(1)}%`,
+                    <Wind size={16} />,
+                    "defense",
+                    classes.chip,
+                  )}
+                  {renderMetricCell(
+                    "Koncentracja",
+                    `${concentration.toFixed(1)}%`,
+                    <Brain size={16} />,
+                    "defense",
+                    classes.chip,
+                  )}
+                  {renderMetricCell(
+                    "Wytrzymałość",
+                    `${endurance.toFixed(1)}%`,
+                    <Heart size={16} />,
+                    "defense",
+                    classes.chip,
+                  )}
                 </div>
+              </Stack>
+            </UiTile>
 
+            <UiTile collapsible={false}>
+              <Stack gap="md">
+                <PanelHeader icon={<Shield size={16} />} title="Ruch" />
                 <div className={classes.laneGrid}>
-                  <MetricLane
-                    label="Ruch"
-                    value={`${character.combatStats.movement.toFixed(1)} j`}
-                  />
-                  <MetricLane
-                    label="Szarża"
-                    value={`${character.combatStats.charge.toFixed(1)} j`}
-                  />
-                  <MetricLane
-                    label="Bieg"
-                    value={`${character.combatStats.run.toFixed(1)} j`}
-                  />
-                  <MetricLane
-                    label="Szybkość"
-                    value={calculateSpeed(agy).toFixed(1)}
-                  />
+                  {renderMetricCell(
+                    "Ruch",
+                    `${character.combatStats.movement.toFixed(1)} j`,
+                    <Move size={16} />,
+                    "movement",
+                    classes.laneCell,
+                  )}
+                  {renderMetricCell(
+                    "Szarża",
+                    `${character.combatStats.charge.toFixed(1)} j`,
+                    <ArrowRight size={16} />,
+                    "movement",
+                    classes.laneCell,
+                  )}
+                  {renderMetricCell(
+                    "Bieg",
+                    `${character.combatStats.run.toFixed(1)} j`,
+                    <Activity size={16} />,
+                    "movement",
+                    classes.laneCell,
+                  )}
+                  {renderMetricCell(
+                    "Szybkość",
+                    calculateSpeed(agy).toFixed(1),
+                    <Zap size={16} />,
+                    "movement",
+                    classes.laneCell,
+                  )}
                 </div>
               </Stack>
             </UiTile>
@@ -335,6 +420,8 @@ export function BattleTab() {
 
         <Grid.Col span={{ base: 12, lg: 6 }}>
           <Stack gap="md">
+            <MagicSkillsPanel />
+
             <UiTile collapsible={false}>
               <Stack gap="md">
                 <PanelHeader

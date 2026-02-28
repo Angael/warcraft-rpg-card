@@ -20,19 +20,19 @@ Ilość znalezionych roślin determinowana jest przez ilość stopni sukcesu otr
     specyficzne_wywary: {
       id: "school:prawa_mikstur:specyficzne_wywary",
       name: "Specyficzne Wywary",
-      description: `[Brak kosztu PU; Wymagania: Poziom 5]
+      description: `[Wymagania: Poziom 5]
 Umożliwia tworzenie mikstur z tabeli mikstur specyficznych. Są to mikstury które nie wymagają większej wprawy alchemicznej, za to niemal zawsze tworzone są z rzadkich lub trudno dostępnych roślin`,
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     doswiadczenie_polowe: {
       id: "school:prawa_mikstur:doswiadczenie_polowe",
       name: "Doświadczenie Polowe",
-      description: `[Brak kosztu PU; Wymagania: umiejętność podstawowa: „Sztuka Przetrwania (2)”]
+      description: `[Wymagania: umiejętność podstawowa: „Sztuka Przetrwania (2)”]
 Liczne wyprawy po składniki alchemiczne pozwalają na łatwiejszą identyfikację potrzebnych roślin. Alchemik zagłębia się w tajniki zielarstwa poprzez serię zadań pozwalających na bardziej skuteczne poszukiwania, w zależności od ilości Punktów Przygotowania poświęconych na szukanie roślin.`,
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
   },

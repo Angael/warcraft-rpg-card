@@ -1,0 +1,320 @@
+.root {
+  --ink: #2c2216;
+  --paper: #f6efe2;
+  --paper-strong: #f1e6d4;
+  --line: #ccb796;
+  --accent: #c76f1b;
+  --accent-deep: #8a4b14;
+  --ok: #15803d;
+  --danger: #dc2626;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: radial-gradient(
+      circle at 18% -20%,
+      rgba(199, 111, 27, 0.22),
+      transparent 58%
+    ),
+    radial-gradient(circle at 92% 120%, rgba(83, 56, 24, 0.19), transparent 50%),
+    linear-gradient(180deg, #fff9ee 0%, #f2e8d8 100%);
+}
+
+.heroTitle {
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  font-size: 1.06rem;
+  letter-spacing: 0.01em;
+}
+
+.heroSubtitle {
+  max-width: 760px;
+}
+
+.prepInputWrap {
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.prepInput {
+  max-width: 100px;
+  margin-left: auto;
+}
+
+.infoIcon {
+  color: var(--accent-deep);
+}
+
+.searchInput {
+  width: min(100%, 520px);
+  flex: 1;
+}
+
+.ingredientGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: flex-start;
+}
+
+.ingredientCard,
+.recipeCard,
+.questCard {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  color: var(--ink);
+  background: radial-gradient(
+      circle at 12% 0%,
+      rgba(255, 255, 255, 0.75),
+      transparent 45%
+    ), linear-gradient(165deg, var(--paper) 0%, var(--paper-strong) 100%);
+
+  transition: opacity 0.1s ease-out, filter 0.1s ease-out;
+}
+
+.ingredientCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ingredientCard {
+  overflow: hidden;
+}
+
+.ingredientBanner {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 250px;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ingredientBanner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--ingredient-image);
+  background-size: cover;
+  background-position: center -30px;
+  transform: scale(1.2);
+  opacity: 1;
+  pointer-events: none;
+}
+
+.ingredientBanner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 239, 226, 0.1) 0%,
+    rgba(246, 239, 226, 0.3) 50%,
+    rgba(246, 239, 226, 0.75) 75%,
+    rgba(246, 239, 226, 1) 100%
+  );
+  pointer-events: none;
+}
+
+.ingredientImageWrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ingredientImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ingredientImageFallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #7a5d3b;
+}
+
+.ingredientTitleWrap {
+  min-width: 0;
+  margin-top: 150px;
+}
+
+.inlineCountTitle {
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-right: auto;
+}
+
+.inlineCount {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 1.06rem;
+  color: #8c7b64;
+}
+
+.inlineCount[data-has="yes"] {
+  color: var(--ok);
+  font-weight: 800;
+}
+
+.inlinePuBadge {
+  margin-left: 4px;
+}
+
+.commonnessPill {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7a3e05;
+  border: 1px solid #d89c62;
+  background: linear-gradient(180deg, #ffe4c7 0%, #f8c998 100%);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+
+.ingredientMeta {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ingredientMetaBox {
+  border: 1px solid #d8c5a9;
+  border-radius: 10px;
+  padding: 8px;
+  background: linear-gradient(180deg, #f7efdf 0%, #efe4cf 100%);
+}
+
+.ingredientCard .ingredientMetaBox {
+  background: linear-gradient(
+    180deg,
+    rgba(247, 239, 223, 0.84) 0%,
+    rgba(239, 228, 207, 0.74) 100%
+  );
+  backdrop-filter: blur(1.8px);
+}
+
+.metaValue {
+  color: #4a3823;
+  white-space: pre-line;
+}
+
+.metaValueAlert {
+  color: #9a3412;
+  font-weight: 700;
+}
+
+.groupTitleWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.groupTitle {
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #6c4a24;
+  border-top: 1px solid #d8c4a6;
+  border-bottom: 1px solid #d8c4a6;
+  padding: 8px 14px;
+}
+
+.recipeGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.recipeHeaderMain {
+  min-width: 0;
+}
+
+.recipeImageWrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: 0 0 56px;
+}
+
+.recipeImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recipeImageFallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #efe2cd 0%, #e2d1b4 100%);
+  color: #7a5d3b;
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.recipeName {
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+}
+
+.recipeDescription {
+  margin: 10px 0;
+  white-space: pre-wrap;
+  color: #473522;
+}
+
+.recipeCard[data-known="no"] {
+  opacity: 0.6;
+  filter: grayscale(50%);
+}
+
+@media (min-width: 960px) {
+  .recipeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1360px) {
+  .recipeGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 840px) {
+  .hero {
+    flex-direction: column;
+  }
+
+  .prepInputWrap {
+    min-width: 0;
+  }
+
+  .searchInput {
+    width: 100%;
+  }
+}

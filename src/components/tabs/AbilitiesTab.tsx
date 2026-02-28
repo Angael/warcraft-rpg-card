@@ -23,7 +23,6 @@ export function AbilitiesTab() {
       ),
     [abilities],
   );
-
   return (
     <Stack gap="lg">
       <UiTile

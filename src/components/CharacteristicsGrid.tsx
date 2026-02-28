@@ -80,7 +80,7 @@ export function CharacteristicsGrid() {
           value: characteristic.bonus,
           type: "number",
           readOnly: true,
-          description: "Bonus Cech jest wyliczany automatycznie z grantów.",
+          description: "Bonus Cech jest wyliczany automatycznie",
           state: "granted",
           ariaLabel: `${characteristicKey} bonus`,
         },

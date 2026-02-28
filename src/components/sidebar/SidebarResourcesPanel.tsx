@@ -1,3 +1,4 @@
+import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -83,6 +84,12 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const updateDestinyPoints = useCharacterStore(
     (state) => state.updateDestinyPoints,
   );
+  const updateAlchemyPreparationPoints = useCharacterStore(
+    (state) => state.updateAlchemyPreparationPoints,
+  );
+  const getCharacteristicTotal = useCharacterStore(
+    (state) => state.getCharacteristicTotal,
+  );
   const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
 
   const { health, energy, energyName, stamina, other } = character.resources;
@@ -90,13 +97,16 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const destinyPoints = character.resources.destinyPoints;
   const maxPreparationPoints = character.resources.maxPreparationPoints;
   const maxDestinyPoints = character.resources.maxDestinyPoints;
+  const alchemyPreparationPoints = character.alchemy.alchemyPreparationPoints;
+  const alchemyPreparationMax = calculateAlchemyPreparationPoints(
+    getCharacteristicTotal("INT"),
+    character.pathDecisionHistory,
+  );
 
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [draftHealthMax, setDraftHealthMax] = useState(health.max);
   const [draftEnergyMax, setDraftEnergyMax] = useState(energy.max);
   const [draftStaminaMax, setDraftStaminaMax] = useState(stamina.max);
-  const [draftPreparationMax, setDraftPreparationMax] =
-    useState(maxPreparationPoints);
   const [draftDestinyMax, setDraftDestinyMax] = useState(maxDestinyPoints);
   const [draftOtherEnabled, setDraftOtherEnabled] = useState(
     other.name.trim().length > 0 && other.max > 0,
@@ -114,7 +124,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
     setDraftHealthMax(health.max);
     setDraftEnergyMax(energy.max);
     setDraftStaminaMax(stamina.max);
-    setDraftPreparationMax(maxPreparationPoints);
     setDraftDestinyMax(maxDestinyPoints);
     setDraftOtherEnabled(otherConfigured);
     setDraftOtherName(other.name);
@@ -130,6 +139,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
       updateOtherResource({ current: other.max });
     }
     updatePreparationPoints(maxPreparationPoints);
+    updateAlchemyPreparationPoints(alchemyPreparationMax);
     updateDestinyPoints(maxDestinyPoints);
   };
 
@@ -140,8 +150,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
       1,
       Math.floor(Number(draftStaminaMax) || 0),
     );
-    const nextPreparationMax = Math.max(0, Number(draftPreparationMax) || 0);
-    const nextDestinyMax = Math.max(0, Number(draftDestinyMax) || 0);
+    const nextPreparationMax = maxPreparationPoints;
+    const nextDestinyMax = Math.max(
+      0,
+      Math.floor(Number(draftDestinyMax) || 0),
+    );
 
     const baseHealth = health.max - character.resources.maxHealthBonus;
     const baseEnergy = energy.max - character.resources.maxEnergyBonus;
@@ -304,6 +317,8 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               value={preparationPoints}
               min={0}
               max={maxPreparationPoints}
+              step={1}
+              allowDecimal={false}
               styles={{ input: { textAlign: "center" } }}
               onChange={(value) =>
                 updatePreparationPoints(Math.max(0, Number(value) || 0))
@@ -314,33 +329,87 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <NumberInput
               size="xs"
               label={
-                <Tooltip
-                  label={GAME_TOOLTIPS.punktyPrzeznaczenia}
-                  multiline
-                  maw={460}
-                  withArrow
-                >
-                  <Text
-                    span
-                    size="xs"
-                    fw={700}
-                    tt="uppercase"
-                    c="dimmed"
-                    style={{ cursor: "help" }}
+                <Group gap={4} wrap="nowrap" align="center">
+                  <Tooltip
+                    label={GAME_TOOLTIPS.punktyPrzeznaczenia}
+                    multiline
+                    maw={460}
+                    withArrow
                   >
-                    Przeznaczenie
-                  </Text>
-                </Tooltip>
+                    <Text
+                      span
+                      size="xs"
+                      fw={700}
+                      tt="uppercase"
+                      c="dimmed"
+                      style={{ cursor: "help" }}
+                    >
+                      Przeznaczenie
+                    </Text>
+                  </Tooltip>
+                  <Tooltip
+                    label="Edytuj maksymalną wartość Przeznaczenia"
+                    withArrow
+                  >
+                    <ActionIcon
+                      size="xs"
+                      variant="subtle"
+                      aria-label="Edytuj maksymalne Przeznaczenie"
+                      onClick={openEditModal}
+                    >
+                      <Pencil size={12} />
+                    </ActionIcon>
+                  </Tooltip>
+                </Group>
               }
               value={destinyPoints}
               min={0}
               max={maxDestinyPoints}
+              step={1}
+              allowDecimal={false}
               styles={{ input: { textAlign: "center" } }}
               onChange={(value) =>
                 updateDestinyPoints(Math.max(0, Number(value) || 0))
               }
             />
           </Grid.Col>
+          {alchemyPreparationMax > 0 ? (
+            <Grid.Col span={12}>
+              <NumberInput
+                size="xs"
+                label={
+                  <Tooltip
+                    label={GAME_TOOLTIPS.punktyPrzygotowaniaAlchemia}
+                    multiline
+                    maw={460}
+                    withArrow
+                  >
+                    <Text
+                      span
+                      size="xs"
+                      fw={700}
+                      tt="uppercase"
+                      c="dimmed"
+                      style={{ cursor: "help" }}
+                    >
+                      Przygotowanie (Alchemia)
+                    </Text>
+                  </Tooltip>
+                }
+                value={alchemyPreparationPoints}
+                min={0}
+                max={alchemyPreparationMax}
+                step={1}
+                allowDecimal={false}
+                styles={{ input: { textAlign: "center" } }}
+                onChange={(value) =>
+                  updateAlchemyPreparationPoints(
+                    Math.max(0, Number(value) || 0),
+                  )
+                }
+              />
+            </Grid.Col>
+          ) : null}
         </Grid>
       </Stack>
 
@@ -380,8 +449,12 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               <NumberInput
                 label="Maks Punkty Przygotowania"
                 min={0}
-                value={draftPreparationMax}
-                onChange={(value) => setDraftPreparationMax(Number(value) || 0)}
+                value={maxPreparationPoints}
+                step={1}
+                allowDecimal={false}
+                description="Wyliczane automatycznie z CHA."
+                readOnly
+                disabled
               />
             </Grid.Col>
             <Grid.Col span={6}>
@@ -389,6 +462,8 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                 label="Maks Punkty Przeznaczenia"
                 min={0}
                 value={draftDestinyMax}
+                step={1}
+                allowDecimal={false}
                 onChange={(value) => setDraftDestinyMax(Number(value) || 0)}
               />
             </Grid.Col>

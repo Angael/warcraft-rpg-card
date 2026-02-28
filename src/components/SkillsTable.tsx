@@ -156,6 +156,9 @@ export const SkillsTable = memo(function SkillsTable({
 }: SkillsTableProps) {
   const isMobile = useMediaQuery("(max-width: 48em)");
   const skills = useCharacterStore((state) => state.character.skills);
+  const skillChanceBonusesByKey = useCharacterStore(
+    (state) => state.character.skillChanceBonusesByKey,
+  );
   const skillRankGrantsByKey = useCharacterStore(
     (state) => state.character.grantLedger.skillRankGrantsByKey,
   );
@@ -207,7 +210,9 @@ export const SkillsTable = memo(function SkillsTable({
       );
       const grantedRank = getGrantedRank(reference.key);
       const effectiveRank = Math.max(rank, grantedRank);
-      const bonus = getSkillBonusForRank(reference, effectiveRank);
+      const rankBonus = getSkillBonusForRank(reference, effectiveRank);
+      const hiddenBonus = skillChanceBonusesByKey[reference.key] ?? 0;
+      const bonus = rankBonus + hiddenBonus;
       const maxRank = getMaxRankForLevel(reference.category, level);
       return {
         key: reference.key,
@@ -234,8 +239,12 @@ export const SkillsTable = memo(function SkillsTable({
               updateRank(reference, Math.max(grantedRank, Number(value) || 0)),
           },
           bonus: {
-            value: bonus > 0 ? String(bonus) : "",
+            value: bonus !== 0 ? String(bonus) : "",
             type: "text",
+            description: hiddenBonus
+              ? `Postać ma dodatkowy bonus +${hiddenBonus}.`
+              : undefined,
+            state: hiddenBonus ? "granted" : undefined,
             readOnly: true,
           },
           chance: {
@@ -269,7 +278,9 @@ export const SkillsTable = memo(function SkillsTable({
       );
       const grantedRank = getGrantedRank(reference.key);
       const effectiveRank = Math.max(rank, grantedRank);
-      const bonus = getSkillBonusForRank(reference, effectiveRank);
+      const rankBonus = getSkillBonusForRank(reference, effectiveRank);
+      const hiddenBonus = skillChanceBonusesByKey[reference.key] ?? 0;
+      const bonus = rankBonus + hiddenBonus;
       const maxRank = getMaxRankForLevel(reference.category, level);
 
       return {

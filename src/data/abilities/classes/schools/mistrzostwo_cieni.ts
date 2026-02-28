@@ -35,8 +35,12 @@ export const SCHOOL_MISTRZOSTWO_CIENI = {
     znikniecie: {
       id: "school:mistrzostwo_cieni:znikniecie",
       name: "Zniknięcie",
-      description:
-        "Znikasz wśród Cieni. Wchodzisz w Ukrycie magiczne. Musisz znajdować się przynajmniej 2 j. od wroga.",
+      description: `Znikasz wśród Cieni. Wchodzisz w Ukrycie magiczne. Musisz znajdować się przynajmniej 2 j. od wroga.
+
+Typ: wzmocnienie
+Czas rzucania: 0,5 tury
+Koszt: 2 Energii
+Szansa: Ukrycie + 10 `,
       isPassive: false,
       puCost: 2,
       krag: 2,

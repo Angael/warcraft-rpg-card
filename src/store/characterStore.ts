@@ -1,12 +1,20 @@
+import {
+  ALCHEMY_INGREDIENTS_BY_ID,
+  ALCHEMY_QUESTS_BY_ID,
+  ALCHEMY_RECIPES_BY_ID,
+} from "@/data/alchemy";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
+import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import { APP_VERSION, SAVE_VERSION } from "@/lib/appMetadata";
 import {
+  calculateAlchemyPreparationPoints,
   calculateCharge,
   calculateInitiative,
   calculateMaxEnergy,
   calculateMaxHealth,
   calculateMaxStamina,
   calculateMovement,
+  calculatePreparationPoints,
   calculateRun,
   calculateSkillChance,
   calculateTotalArmor,
@@ -16,6 +24,8 @@ import {
   getPathDecisionForLevel,
   replacePathDecisionRecord,
 } from "@/lib/classPathDecisions";
+import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
+import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
 import {
   getSkillRankByKey,
   getSkillReferenceByKey,
@@ -26,6 +36,10 @@ import {
 } from "@/lib/talentDecisions";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
 import { setUiSaveStatus } from "@/store/uiStore";
+import {
+  type CharacterAlchemyState,
+  createDefaultCharacterAlchemyState,
+} from "@/types/alchemy";
 import type {
   Character,
   Experience,
@@ -42,6 +56,7 @@ import type { Characteristic } from "@/types/enums";
 import { SIZES, type Size, isClassId } from "@/types/enums";
 import {
   type GrantLedger,
+  type UnifiedGrantEffects,
   createEmptyGrantLedger,
 } from "@/types/grants/unified";
 import type {
@@ -145,11 +160,198 @@ const normalizeOptionalString = (value: unknown): string | undefined =>
 const normalizeOptionalBoolean = (value: unknown): boolean | undefined =>
   typeof value === "boolean" ? value : undefined;
 
-const normalizeOptionalNonNegativeNumber = (
+const normalizeOptionalNonNegativePuCost = (
   value: unknown,
 ): number | undefined => {
   if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
-  return Math.max(0, Math.floor(value));
+  return Math.max(0, Math.round(value * 2) / 2);
+};
+
+const normalizeStringArray = (value: unknown): string[] =>
+  Array.isArray(value)
+    ? value.filter((entry) => typeof entry === "string" && entry.trim().length)
+    : [];
+
+const ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS = Object.values(ALCHEMY_RECIPES_BY_ID)
+  .filter((recipe) => recipe.puCost === 0)
+  .map((recipe) => recipe.id);
+
+const withAlwaysKnownAlchemyRecipeIds = (recipeIds: string[]): string[] =>
+  Array.from(new Set([...recipeIds, ...ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS]));
+
+const normalizeRecordOfNonNegativeInts = (
+  value: unknown,
+): Record<string, number> => {
+  if (!value || typeof value !== "object") return {};
+  const pairs: Array<[string, number]> = [];
+  for (const [key, amount] of Object.entries(value)) {
+    if (typeof amount !== "number" || !Number.isFinite(amount)) continue;
+    const normalizedAmount = Math.max(0, Math.floor(amount));
+    if (normalizedAmount <= 0) continue;
+    pairs.push([key, normalizedAmount]);
+  }
+  return Object.fromEntries(pairs);
+};
+
+const normalizeAlchemyState = (value: unknown): CharacterAlchemyState => {
+  if (!value || typeof value !== "object") {
+    return {
+      ...createDefaultCharacterAlchemyState(),
+      knownRecipeIds: [...ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS],
+    };
+  }
+  const candidate = value as Partial<CharacterAlchemyState>;
+  return {
+    knownRecipeIds: withAlwaysKnownAlchemyRecipeIds(
+      normalizeStringArray(candidate.knownRecipeIds),
+    ),
+    completedQuestIds: normalizeStringArray(candidate.completedQuestIds),
+    ingredientStockById: normalizeRecordOfNonNegativeInts(
+      candidate.ingredientStockById,
+    ),
+    brewedPotionStockByRecipeId: normalizeRecordOfNonNegativeInts(
+      candidate.brewedPotionStockByRecipeId,
+    ),
+    herbalismPrepSpentTotal: Math.max(
+      0,
+      Math.floor(candidate.herbalismPrepSpentTotal ?? 0),
+    ),
+    alchemyPreparationPoints: Math.max(
+      0,
+      Math.floor(candidate.alchemyPreparationPoints ?? 0),
+    ),
+    unlockedPerkIds: normalizeStringArray(candidate.unlockedPerkIds),
+  };
+};
+
+const buildAlchemyInventoryItemName = (
+  kind: "ingredient" | "potion",
+  label: string,
+): string =>
+  kind === "ingredient" ? `Składnik: ${label}` : `Mikstura: ${label}`;
+
+const syncInventoryQuantityForAlchemyItem = (
+  items: Item[],
+  kind: "ingredient" | "potion",
+  itemId: string,
+  label: string,
+  quantity: number,
+  weight: number,
+): Item[] => {
+  const targetName = buildAlchemyInventoryItemName(kind, label);
+  const normalizedQuantity = Math.max(0, Math.floor(quantity));
+  const description = `Auto-sync alchemii (${itemId})`;
+  const existingIndex = items.findIndex((entry) => entry.name === targetName);
+
+  if (normalizedQuantity <= 0) {
+    if (existingIndex < 0) return items;
+    return items.filter((_, index) => index !== existingIndex);
+  }
+
+  const nextItem: Item = {
+    name: targetName,
+    quantity: normalizedQuantity,
+    weight,
+    description,
+  };
+  if (existingIndex < 0) return [...items, nextItem];
+
+  const next = [...items];
+  next[existingIndex] = nextItem;
+  return next;
+};
+
+const rollbackCharacterGrantSource = (
+  character: Character,
+  sourceId: string,
+): Character => {
+  const previousLedger = character.grantLedger;
+  const rolledBackLedger = rollbackSource(previousLedger, sourceId);
+  const characteristics = { ...character.characteristics };
+  const resources = { ...character.resources };
+  const combatStats = { ...character.combatStats };
+  const talentPointBonuses = { ...character.talentPointBonuses };
+  const skillChanceBonusesByKey = { ...character.skillChanceBonusesByKey };
+
+  for (const [key, sourceMap] of Object.entries(previousLedger.statBonuses)) {
+    const sourceAmount = sourceMap?.[sourceId] ?? 0;
+    if (!sourceAmount) continue;
+    const currentCharacteristic = characteristics[key as Characteristic];
+    if (!currentCharacteristic) continue;
+    characteristics[key as Characteristic] = {
+      ...currentCharacteristic,
+      bonus: currentCharacteristic.bonus - sourceAmount,
+    };
+  }
+
+  const healthSourceBonus =
+    previousLedger.resourceMaxBonuses.health?.[sourceId] ?? 0;
+  const energySourceBonus =
+    previousLedger.resourceMaxBonuses.energy?.[sourceId] ?? 0;
+  const staminaSourceBonus =
+    previousLedger.resourceMaxBonuses.stamina?.[sourceId] ?? 0;
+  const prepSourceBonus =
+    previousLedger.resourceMaxBonuses.preparationPoints?.[sourceId] ?? 0;
+  const destinySourceBonus =
+    previousLedger.resourceMaxBonuses.destinyPoints?.[sourceId] ?? 0;
+  if (healthSourceBonus) resources.maxHealthBonus -= healthSourceBonus;
+  if (energySourceBonus) resources.maxEnergyBonus -= energySourceBonus;
+  if (staminaSourceBonus) resources.maxStaminaBonus -= staminaSourceBonus;
+  if (prepSourceBonus) {
+    resources.preparationPoints = Math.max(
+      0,
+      resources.preparationPoints - prepSourceBonus,
+    );
+  }
+  if (destinySourceBonus) {
+    resources.destinyPoints = Math.max(
+      0,
+      resources.destinyPoints - destinySourceBonus,
+    );
+  }
+
+  const armorSourceBonus = previousLedger.armorBonuses[sourceId] ?? 0;
+  if (armorSourceBonus) {
+    combatStats.armorBonusFromTalents -= armorSourceBonus;
+  }
+
+  const triumfBonus =
+    previousLedger.pointsBonuses.triumfBaseline?.[sourceId] ?? 0;
+  const freeBasicPuBonus =
+    previousLedger.pointsBonuses.freeBasicPu?.[sourceId] ?? 0;
+  const pointsPrepBonus =
+    previousLedger.pointsBonuses.preparationPoints?.[sourceId] ?? 0;
+  if (triumfBonus) talentPointBonuses.triumfBaseline -= triumfBonus;
+  if (freeBasicPuBonus) talentPointBonuses.freeBasicPu -= freeBasicPuBonus;
+  if (pointsPrepBonus) {
+    resources.preparationPoints = Math.max(
+      0,
+      resources.preparationPoints - pointsPrepBonus,
+    );
+  }
+
+  for (const [skillKey, sourceMap] of Object.entries(
+    previousLedger.skillChanceBonusesByKey,
+  )) {
+    const sourceAmount = sourceMap?.[sourceId] ?? 0;
+    if (!sourceAmount) continue;
+    const nextValue = (skillChanceBonusesByKey[skillKey] ?? 0) - sourceAmount;
+    if (!nextValue) {
+      delete skillChanceBonusesByKey[skillKey];
+      continue;
+    }
+    skillChanceBonusesByKey[skillKey] = nextValue;
+  }
+
+  return {
+    ...character,
+    characteristics,
+    resources,
+    combatStats,
+    talentPointBonuses,
+    skillChanceBonusesByKey,
+    grantLedger: rolledBackLedger,
+  };
 };
 
 const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
@@ -205,6 +407,11 @@ const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
       typeof candidate.abilitySchoolCircleUnlocksBySchool === "object"
         ? candidate.abilitySchoolCircleUnlocksBySchool
         : {},
+    alchemyFreeRecipeSlotsByCircle:
+      candidate.alchemyFreeRecipeSlotsByCircle &&
+      typeof candidate.alchemyFreeRecipeSlotsByCircle === "object"
+        ? candidate.alchemyFreeRecipeSlotsByCircle
+        : {},
   };
 };
 
@@ -214,6 +421,7 @@ const migrateLegacyCharacterRecord = (
   return {
     ...record,
     notes: normalizeCharacterNotes(record.notes),
+    alchemy: normalizeAlchemyState(record.alchemy),
   };
 };
 
@@ -241,7 +449,7 @@ const normalizeAbilityEntry = (ability: Ability): Ability => {
     description: normalizeOptionalString(ability.description),
     isPassive: normalizeOptionalBoolean(ability.isPassive),
     puCost:
-      normalizeOptionalNonNegativeNumber(ability.puCost) ??
+      normalizeOptionalNonNegativePuCost(ability.puCost) ??
       (catalogEntry ? undefined : 0),
     bought: normalizeOptionalBoolean(ability.bought),
     grantedBySourceIds: Array.isArray(ability.grantedBySourceIds)
@@ -259,6 +467,8 @@ const applyDerivedFields = (character: Character): Character => {
   const sta = getCharacteristicTotal(character.characteristics, "STA");
   const spt = getCharacteristicTotal(character.characteristics, "SPT");
   const agy = getCharacteristicTotal(character.characteristics, "AGY");
+  const cha = getCharacteristicTotal(character.characteristics, "CHA");
+  const intValue = getCharacteristicTotal(character.characteristics, "INT");
   const level = character.experience.level;
   const size = normalizeSize(character.physicalAttributes.size);
   const classCreationChoices = character.classCreationChoices ?? {
@@ -340,6 +550,22 @@ const applyDerivedFields = (character: Character): Character => {
       return [skillKey, { rank: normalizedRank }];
     }),
   );
+  const normalizedAlchemy = normalizeAlchemyState(character.alchemy);
+  const formulaPreparationMax = Math.max(0, calculatePreparationPoints(cha));
+  const normalizedMaxPreparationPoints = normalizeResourceValue(
+    formulaPreparationMax,
+  );
+  const alchemyPreparationMax = Math.max(
+    0,
+    calculateAlchemyPreparationPoints(intValue, pathDecisionHistory),
+  );
+  const normalizedAlchemyPreparationPoints = Math.min(
+    normalizeResourceValue(normalizedAlchemy.alchemyPreparationPoints),
+    alchemyPreparationMax,
+  );
+  const normalizedMaxDestinyPoints = normalizeResourceValue(
+    character.resources.maxDestinyPoints ?? character.resources.destinyPoints,
+  );
 
   return {
     ...character,
@@ -384,26 +610,16 @@ const applyDerivedFields = (character: Character): Character => {
       maxEnergyBonus: character.resources.maxEnergyBonus ?? 0,
       maxStaminaBonus: character.resources.maxStaminaBonus ?? 0,
       maxPreparationPoints: normalizeNonNegativeValue(
-        character.resources.maxPreparationPoints ??
-          character.resources.preparationPoints,
+        normalizedMaxPreparationPoints,
       ),
-      maxDestinyPoints: normalizeNonNegativeValue(
-        character.resources.maxDestinyPoints ??
-          character.resources.destinyPoints,
-      ),
+      maxDestinyPoints: normalizeNonNegativeValue(normalizedMaxDestinyPoints),
       preparationPoints: Math.min(
-        normalizeNonNegativeValue(character.resources.preparationPoints),
-        normalizeNonNegativeValue(
-          character.resources.maxPreparationPoints ??
-            character.resources.preparationPoints,
-        ),
+        normalizeResourceValue(character.resources.preparationPoints),
+        normalizedMaxPreparationPoints,
       ),
       destinyPoints: Math.min(
-        normalizeNonNegativeValue(character.resources.destinyPoints),
-        normalizeNonNegativeValue(
-          character.resources.maxDestinyPoints ??
-            character.resources.destinyPoints,
-        ),
+        normalizeResourceValue(character.resources.destinyPoints),
+        normalizedMaxDestinyPoints,
       ),
       other: character.resources.other ?? { name: "", current: 0, max: 0 },
     },
@@ -422,6 +638,10 @@ const applyDerivedFields = (character: Character): Character => {
       typeof character.skillChanceBonusesByKey === "object"
         ? character.skillChanceBonusesByKey
         : {},
+    alchemy: {
+      ...normalizedAlchemy,
+      alchemyPreparationPoints: normalizedAlchemyPreparationPoints,
+    },
     classCreationChoices,
     talentPointBonuses,
     pathDecisionHistory,
@@ -551,7 +771,7 @@ const loadFromStorage = (): {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) {
       return {
-        character: createDefaultCharacter(),
+        character: normalizeAndReconcileCharacter(createDefaultCharacter()),
         saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),
       };
     }
@@ -578,7 +798,7 @@ const loadFromStorage = (): {
       typeof envelope.character !== "object"
     ) {
       return {
-        character: createDefaultCharacter(),
+        character: normalizeAndReconcileCharacter(createDefaultCharacter()),
         saveVersionStatus,
       };
     }
@@ -592,13 +812,13 @@ const loadFromStorage = (): {
     }
     console.warn("Invalid stored character, using default");
     return {
-      character: createDefaultCharacter(),
+      character: normalizeAndReconcileCharacter(createDefaultCharacter()),
       saveVersionStatus,
     };
   } catch (error) {
     console.error("Error loading character from storage:", error);
     return {
-      character: createDefaultCharacter(),
+      character: normalizeAndReconcileCharacter(createDefaultCharacter()),
       saveVersionStatus: createVersionStatus(null, null),
     };
   }
@@ -710,6 +930,19 @@ interface CharacterState {
   ) => void;
   updateInventoryNotes: (notes: string) => void;
 
+  // Alchemy
+  setAlchemyIngredientStock: (ingredientId: string, quantity: number) => void;
+  setAlchemyBrewedPotionStock: (recipeId: string, quantity: number) => void;
+  brewAlchemyRecipe: (
+    recipeId: string,
+    quantity: number,
+  ) => { success: boolean; error?: string };
+  setAlchemyQuestCompleted: (questId: string, completed: boolean) => void;
+  addAlchemyHerbalismPrepSpent: (amount: number) => void;
+  setAlchemyHerbalismPrepSpentTotal: (amount: number) => void;
+  updateAlchemyPreparationPoints: (points: number) => void;
+  setAlchemyRecipeKnown: (recipeId: string, known: boolean) => void;
+
   // Abilities
   addAbility: (ability: Ability) => void;
   updateAbility: (index: number, ability: Ability) => void;
@@ -820,7 +1053,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     updatePreparationPoints: (points) =>
       set((state) => {
-        const normalizedPoints = normalizeNonNegativeValue(points);
+        const normalizedPoints = normalizeResourceValue(points);
         const maxPoints = normalizeNonNegativeValue(
           state.character.resources.maxPreparationPoints,
         );
@@ -837,7 +1070,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     updateDestinyPoints: (points) =>
       set((state) => {
-        const normalizedPoints = normalizeNonNegativeValue(points);
+        const normalizedPoints = normalizeResourceValue(points);
         const maxPoints = normalizeNonNegativeValue(
           state.character.resources.maxDestinyPoints,
         );
@@ -1150,6 +1383,306 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         return { character: newCharacter };
       }),
 
+    setAlchemyIngredientStock: (ingredientId, quantity) =>
+      set((state) => {
+        const ingredient = ALCHEMY_INGREDIENTS_BY_ID[ingredientId];
+        if (!ingredient) return state;
+        const normalizedQuantity = Math.max(0, Math.floor(quantity));
+        const ingredientStockById = {
+          ...state.character.alchemy.ingredientStockById,
+          [ingredientId]: normalizedQuantity,
+        };
+        if (normalizedQuantity <= 0) {
+          delete ingredientStockById[ingredientId];
+        }
+        const items = syncInventoryQuantityForAlchemyItem(
+          state.character.equipment.items,
+          "ingredient",
+          ingredient.id,
+          ingredient.name,
+          normalizedQuantity,
+          0.05,
+        );
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          alchemy: {
+            ...state.character.alchemy,
+            ingredientStockById,
+          },
+          equipment: {
+            ...state.character.equipment,
+            items,
+          },
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      }),
+
+    setAlchemyBrewedPotionStock: (recipeId, quantity) =>
+      set((state) => {
+        const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
+        if (!recipe) return state;
+        const normalizedQuantity = Math.max(0, Math.floor(quantity));
+        const brewedPotionStockByRecipeId = {
+          ...state.character.alchemy.brewedPotionStockByRecipeId,
+          [recipeId]: normalizedQuantity,
+        };
+        if (normalizedQuantity <= 0) {
+          delete brewedPotionStockByRecipeId[recipeId];
+        }
+        const items = syncInventoryQuantityForAlchemyItem(
+          state.character.equipment.items,
+          "potion",
+          recipe.id,
+          recipe.name,
+          normalizedQuantity,
+          recipe.weight ?? 0.25,
+        );
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          alchemy: {
+            ...state.character.alchemy,
+            brewedPotionStockByRecipeId,
+          },
+          equipment: {
+            ...state.character.equipment,
+            items,
+          },
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      }),
+
+    brewAlchemyRecipe: (recipeId, quantity) => {
+      const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
+      if (!recipe)
+        return { success: false, error: "Nie znaleziono receptury." };
+
+      const normalizedQuantity = Math.max(1, Math.floor(quantity));
+      const validation = validateBrewIngredients(
+        get().character.alchemy,
+        recipeId,
+        normalizedQuantity,
+      );
+      if (!validation.ok) {
+        const firstMissing = validation.missing[0];
+        return {
+          success: false,
+          error: `Brakuje składników (${firstMissing.ingredientId}: ${firstMissing.available}/${firstMissing.required}).`,
+        };
+      }
+
+      set((state) => {
+        const ingredientStockById = {
+          ...state.character.alchemy.ingredientStockById,
+        };
+        const brewedPotionStockByRecipeId = {
+          ...state.character.alchemy.brewedPotionStockByRecipeId,
+        };
+        let items = [...state.character.equipment.items];
+        for (const entry of recipe.ingredients) {
+          const sourceRecipe = ALCHEMY_RECIPES_BY_ID[entry.ingredientId];
+          if (sourceRecipe) {
+            const previousPotion =
+              brewedPotionStockByRecipeId[entry.ingredientId] ?? 0;
+            const nextPotion = Math.max(
+              0,
+              previousPotion - entry.amount * normalizedQuantity,
+            );
+            if (nextPotion <= 0) {
+              delete brewedPotionStockByRecipeId[entry.ingredientId];
+            } else {
+              brewedPotionStockByRecipeId[entry.ingredientId] = nextPotion;
+            }
+            items = syncInventoryQuantityForAlchemyItem(
+              items,
+              "potion",
+              sourceRecipe.id,
+              sourceRecipe.name,
+              nextPotion,
+              sourceRecipe.weight ?? 0.25,
+            );
+            continue;
+          }
+
+          const previousIngredient =
+            ingredientStockById[entry.ingredientId] ?? 0;
+          const nextIngredient = Math.max(
+            0,
+            previousIngredient - entry.amount * normalizedQuantity,
+          );
+          if (nextIngredient <= 0) {
+            delete ingredientStockById[entry.ingredientId];
+          } else {
+            ingredientStockById[entry.ingredientId] = nextIngredient;
+          }
+          const ingredient = ALCHEMY_INGREDIENTS_BY_ID[entry.ingredientId];
+          if (ingredient) {
+            items = syncInventoryQuantityForAlchemyItem(
+              items,
+              "ingredient",
+              ingredient.id,
+              ingredient.name,
+              nextIngredient,
+              0.05,
+            );
+          }
+        }
+
+        brewedPotionStockByRecipeId[recipe.id] =
+          (brewedPotionStockByRecipeId[recipe.id] ?? 0) + normalizedQuantity;
+        items = syncInventoryQuantityForAlchemyItem(
+          items,
+          "potion",
+          recipe.id,
+          recipe.name,
+          brewedPotionStockByRecipeId[recipe.id],
+          recipe.weight ?? 0.25,
+        );
+
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          alchemy: {
+            ...state.character.alchemy,
+            brewedPotionStockByRecipeId,
+            ingredientStockById,
+          },
+          equipment: {
+            ...state.character.equipment,
+            items,
+          },
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      });
+      return { success: true };
+    },
+
+    setAlchemyQuestCompleted: (questId, completed) =>
+      set((state) => {
+        const quest = ALCHEMY_QUESTS_BY_ID[questId];
+        if (!quest) return state;
+        const alreadyCompleted =
+          state.character.alchemy.completedQuestIds.includes(questId);
+        if (completed === alreadyCompleted) return state;
+
+        const sourceId = questId;
+        let nextCharacter = { ...state.character };
+        let completedQuestIds = [...nextCharacter.alchemy.completedQuestIds];
+        let unlockedPerkIds = [...nextCharacter.alchemy.unlockedPerkIds];
+
+        if (completed) {
+          completedQuestIds = [...completedQuestIds, questId];
+          if (
+            quest.reward?.perkId &&
+            !unlockedPerkIds.includes(quest.reward.perkId)
+          ) {
+            unlockedPerkIds = [...unlockedPerkIds, quest.reward.perkId];
+          }
+          const effects: UnifiedGrantEffects = quest.reward?.grantEffects ?? {};
+          if (Object.keys(effects).length > 0) {
+            nextCharacter = applyUnifiedGrantEffectsToCharacter(
+              nextCharacter,
+              effects,
+              sourceId,
+            );
+            nextCharacter = {
+              ...nextCharacter,
+              grantLedger: applyGrantBundle(nextCharacter.grantLedger, {
+                sourceId,
+                effects,
+              }),
+            };
+          }
+        } else {
+          completedQuestIds = completedQuestIds.filter((id) => id !== questId);
+          if (quest.reward?.perkId) {
+            unlockedPerkIds = unlockedPerkIds.filter(
+              (perkId) => perkId !== quest.reward?.perkId,
+            );
+          }
+          nextCharacter = rollbackCharacterGrantSource(nextCharacter, sourceId);
+        }
+
+        const derivedCharacter = applyDerivedFields({
+          ...nextCharacter,
+          alchemy: {
+            ...nextCharacter.alchemy,
+            completedQuestIds,
+            unlockedPerkIds,
+          },
+        });
+
+        debouncedSaveToStorage(derivedCharacter);
+        return { character: derivedCharacter };
+      }),
+
+    addAlchemyHerbalismPrepSpent: (amount) =>
+      set((state) => {
+        const nextTotal =
+          state.character.alchemy.herbalismPrepSpentTotal +
+          Math.max(0, Math.floor(amount));
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          alchemy: {
+            ...state.character.alchemy,
+            herbalismPrepSpentTotal: nextTotal,
+          },
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      }),
+
+    setAlchemyHerbalismPrepSpentTotal: (amount) =>
+      set((state) => {
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          alchemy: {
+            ...state.character.alchemy,
+            herbalismPrepSpentTotal: Math.max(0, Math.floor(amount)),
+          },
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      }),
+
+    updateAlchemyPreparationPoints: (points) =>
+      set((state) => {
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          alchemy: {
+            ...state.character.alchemy,
+            alchemyPreparationPoints: Math.max(0, Math.floor(points || 0)),
+          },
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      }),
+
+    setAlchemyRecipeKnown: (recipeId, known) =>
+      set((state) => {
+        const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
+        if (!recipe) return state;
+        if (!known && recipe.puCost === 0) return state;
+        const previous = state.character.alchemy.knownRecipeIds;
+        const knownRecipeIds = withAlwaysKnownAlchemyRecipeIds(
+          known
+            ? previous.includes(recipeId)
+              ? previous
+              : [...previous, recipeId]
+            : previous.filter((id) => id !== recipeId),
+        );
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          alchemy: {
+            ...state.character.alchemy,
+            knownRecipeIds,
+          },
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      }),
+
     // Abilities
     addAbility: (ability) =>
       set((state) => {
@@ -1356,7 +1889,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     },
 
     resetCharacter: () => {
-      const defaultChar = createDefaultCharacter();
+      const defaultChar = normalizeAndReconcileCharacter(
+        createDefaultCharacter(),
+      );
       set({
         character: defaultChar,
         saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),

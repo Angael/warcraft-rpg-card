@@ -1,5 +1,9 @@
 import { getClassStartingData } from "@/data/starting/classStartingData";
 import { resolveAbility } from "@/lib/abilityCatalog";
+import {
+  type AlchemyRecipePuEntry,
+  calculateAlchemyRecipePuSpending,
+} from "@/lib/alchemy/freeRecipes";
 import { calculateTotalBasicPU } from "@/lib/calculations";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
@@ -39,6 +43,7 @@ export interface ComputedPUSpending {
     basicSkills: number;
     advancedSkills: number;
     abilities: number;
+    alchemyRecipes: number;
   };
   details: {
     characteristics: Array<{
@@ -60,6 +65,7 @@ export interface ComputedPUSpending {
       granted: boolean;
       bought: boolean;
     }>;
+    alchemyRecipes: AlchemyRecipePuEntry[];
   };
 }
 
@@ -182,6 +188,7 @@ export const calculateComputedPUSpending = (
     character.experience.level,
     classFreeBasicPU + (character.talentPointBonuses.freeBasicPu ?? 0),
   );
+  const alchemyRecipeSpending = calculateAlchemyRecipePuSpending(character);
   // Why: basic-skill upgrades have a dedicated pool; general PU should only
   // pay for the part that exceeds currently available basic PU.
   const spentBasicPU = Math.min(basicSkills, totalBasicPU);
@@ -191,6 +198,7 @@ export const calculateComputedPUSpending = (
     battleSkills +
     advancedSkills +
     abilities +
+    alchemyRecipeSpending.totalSpentPU +
     overflowBasicToPU;
 
   return {
@@ -202,6 +210,7 @@ export const calculateComputedPUSpending = (
       basicSkills,
       advancedSkills,
       abilities,
+      alchemyRecipes: alchemyRecipeSpending.totalSpentPU,
     },
     details: {
       characteristics: characteristicDetails
@@ -215,6 +224,7 @@ export const calculateComputedPUSpending = (
       abilities: abilityDetails
         .filter((entry) => entry.paidCost > 0 || entry.bought || entry.granted)
         .sort((a, b) => a.name.localeCompare(b.name, "pl-PL")),
+      alchemyRecipes: alchemyRecipeSpending.entries,
     },
   };
 };

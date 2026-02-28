@@ -26,6 +26,7 @@ describe("calculateComputedPUSpending", () => {
     expect(result.breakdown.basicSkills).toBe(4);
     expect(result.breakdown.advancedSkills).toBe(4);
     expect(result.breakdown.abilities).toBe(2);
+    expect(result.breakdown.alchemyRecipes).toBe(0);
     expect(result.spentBasicPU).toBe(3);
     expect(result.totalSpentPU).toBe(16);
   });
@@ -125,6 +126,7 @@ describe("calculateComputedPUSpending", () => {
     expect(result.breakdown.basicSkills).toBe(0);
     expect(result.breakdown.advancedSkills).toBe(0);
     expect(result.breakdown.abilities).toBe(0);
+    expect(result.breakdown.alchemyRecipes).toBe(0);
     expect(result.spentBasicPU).toBe(0);
     expect(result.totalSpentPU).toBe(0);
   });
@@ -183,5 +185,14 @@ describe("calculateComputedPUSpending", () => {
     expect(spending.breakdown.battleSkills).toBe(1);
     expect(spending.spentBasicPU).toBe(3); // wojownik starts with 3 basic PU
     expect(spending.totalSpentPU).toBe(2); // battle 1 + overflow 1
+  });
+
+  it("counts fractional alchemy recipe costs (0.5 PU)", () => {
+    const character = createDefaultCharacter();
+    character.alchemy.knownRecipeIds = ["recipe:1:mniejsza_mikstura_energii"];
+
+    const spending = calculateComputedPUSpending(character);
+    expect(spending.breakdown.alchemyRecipes).toBe(0.5);
+    expect(spending.totalSpentPU).toBe(0.5);
   });
 });

@@ -151,8 +151,14 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
   const paidAbilities = computedSpending.details.abilities.filter(
     (entry) => entry.paidCost > 0,
   );
+  const paidAlchemyRecipes = computedSpending.details.alchemyRecipes.filter(
+    (entry) => entry.paidCost > 0,
+  );
   const freeAbilities = computedSpending.details.abilities.filter(
     (entry) => entry.paidCost === 0 && entry.granted,
+  );
+  const freeAlchemyRecipes = computedSpending.details.alchemyRecipes.filter(
+    (entry) => entry.isFree,
   );
 
   const basicPoolAllocation = useMemo(() => {
@@ -220,7 +226,8 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
 
                 {positiveCharacteristicCosts.length === 0 &&
                 positiveSkillCosts.length === 0 &&
-                paidAbilities.length === 0 ? (
+                paidAbilities.length === 0 &&
+                paidAlchemyRecipes.length === 0 ? (
                   <Text size="sm" c="dimmed">
                     Brak wydanych punktów.
                   </Text>
@@ -279,6 +286,18 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                     </Badge>
                   </Group>
                 ))}
+
+                {paidAlchemyRecipes.map((entry) => (
+                  <Group
+                    key={`paid-alchemy-recipe-${entry.recipeId}`}
+                    justify="space-between"
+                  >
+                    <Text size="sm">Receptura: {entry.name}</Text>
+                    <Badge variant="light" color="orange">
+                      PU: {entry.paidCost}
+                    </Badge>
+                  </Group>
+                ))}
               </Stack>
             </Grid.Col>
 
@@ -288,7 +307,9 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                   Co jest darmowe
                 </Text>
 
-                {freeSkills.length === 0 && freeAbilities.length === 0 ? (
+                {freeSkills.length === 0 &&
+                freeAbilities.length === 0 &&
+                freeAlchemyRecipes.length === 0 ? (
                   <Text size="sm" c="dimmed">
                     Brak darmowych elementów.
                   </Text>
@@ -321,6 +342,18 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                     <Text size="sm">Zdolność: {entry.name}</Text>
                     <Badge variant="light" color="teal">
                       grant
+                    </Badge>
+                  </Group>
+                ))}
+
+                {freeAlchemyRecipes.map((entry) => (
+                  <Group
+                    key={`free-alchemy-recipe-${entry.recipeId}`}
+                    justify="space-between"
+                  >
+                    <Text size="sm">Receptura: {entry.name}</Text>
+                    <Badge variant="light" color="teal">
+                      0 PU
                     </Badge>
                   </Group>
                 ))}

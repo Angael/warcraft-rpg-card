@@ -9,6 +9,7 @@ import {
   isAbilitySchoolId,
 } from "@/types/enums";
 import type {
+  UnifiedAlchemyRecipeCircle,
   UnifiedGrantEffects,
   UnifiedPointsBonuses,
   UnifiedResourceMaxBonuses,
@@ -34,11 +35,18 @@ export interface UnifiedOptionGrantInput {
     schoolId: string;
     circle: number;
   }>;
+  alchemyFreeRecipeSlots?: Array<{
+    circle: number;
+    count: number;
+  }>;
   pointsBonuses?: UnifiedPointsBonuses;
 }
 
 const isCharacteristic = (value: string): value is Characteristic =>
   CHARACTERISTICS.includes(value as Characteristic);
+const isAlchemyRecipeCircle = (
+  value: number,
+): value is UnifiedAlchemyRecipeCircle => value >= 0 && value <= 3;
 
 const addStatBonus = (
   target: Partial<Record<Characteristic, number>>,
@@ -76,6 +84,8 @@ const compactEffects = (effects: UnifiedGrantEffects): UnifiedGrantEffects => {
     next.abilitySchoolUnlocks = undefined;
   if (!(next.abilitySchoolCircleUnlocks?.length ?? 0))
     next.abilitySchoolCircleUnlocks = undefined;
+  if (!(next.alchemyFreeRecipeSlots?.length ?? 0))
+    next.alchemyFreeRecipeSlots = undefined;
   if (!Object.keys(next.resourceMaxBonuses ?? {}).length)
     next.resourceMaxBonuses = undefined;
   if (!Object.keys(next.pointsBonuses ?? {}).length)
@@ -99,6 +109,7 @@ export const buildUnifiedEffectsFromOptionGrants = (
     abilities: [],
     abilitySchoolUnlocks: [],
     abilitySchoolCircleUnlocks: [],
+    alchemyFreeRecipeSlots: [],
     resourceMaxBonuses: {},
     pointsBonuses: {},
     armorBonus: 0,
@@ -164,6 +175,14 @@ export const buildUnifiedEffectsFromOptionGrants = (
     });
   }
 
+  for (const entry of grants.alchemyFreeRecipeSlots ?? []) {
+    const circle = Math.floor(entry.circle);
+    const count = Math.floor(entry.count);
+    if (!isAlchemyRecipeCircle(circle)) continue;
+    if (!Number.isFinite(count) || count <= 0) continue;
+    effects.alchemyFreeRecipeSlots?.push({ circle, count });
+  }
+
   for (const [key, value] of Object.entries(grants.resourceMaxBonuses ?? {})) {
     const amount = value ?? 0;
     if (!amount) continue;
@@ -204,6 +223,7 @@ export const mergeUnifiedGrantEffects = (
     abilities: [...(target.abilities ?? [])],
     abilitySchoolUnlocks: [...(target.abilitySchoolUnlocks ?? [])],
     abilitySchoolCircleUnlocks: [...(target.abilitySchoolCircleUnlocks ?? [])],
+    alchemyFreeRecipeSlots: [...(target.alchemyFreeRecipeSlots ?? [])],
     resourceMaxBonuses: { ...(target.resourceMaxBonuses ?? {}) },
     pointsBonuses: { ...(target.pointsBonuses ?? {}) },
     armorBonus: target.armorBonus ?? 0,
@@ -234,6 +254,7 @@ export const mergeUnifiedGrantEffects = (
   merged.abilitySchoolCircleUnlocks?.push(
     ...(source.abilitySchoolCircleUnlocks ?? []),
   );
+  merged.alchemyFreeRecipeSlots?.push(...(source.alchemyFreeRecipeSlots ?? []));
   merged.armorBonus = (merged.armorBonus ?? 0) + (source.armorBonus ?? 0);
 
   return compactEffects(merged);

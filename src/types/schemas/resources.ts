@@ -43,9 +43,9 @@ export const createDefaultResources = (): Resources => ({
   maxHealthBonus: 0,
   maxEnergyBonus: 0,
   maxStaminaBonus: 0,
-  preparationPoints: 1.5,
+  preparationPoints: 1,
   destinyPoints: 3,
-  maxPreparationPoints: 1.5,
+  maxPreparationPoints: 1,
   maxDestinyPoints: 3,
   other: { name: "", current: 0, max: 0 },
 });

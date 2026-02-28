@@ -180,7 +180,7 @@ export const deriveAbilitySource = (
 
 const normalizeNonNegative = (value: number | undefined): number => {
   if (typeof value !== "number" || !Number.isFinite(value)) return 0;
-  return Math.max(0, Math.floor(value));
+  return Math.max(0, Math.round(value * 2) / 2);
 };
 
 export const resolveAbility = (ability: Ability): ResolvedAbility => {

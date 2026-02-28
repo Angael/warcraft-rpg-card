@@ -19,6 +19,7 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           grants: {
             statBonuses: { AGY: 3, INT: 4 },
             abilitySchoolUnlocks: [ABILITY_SCHOOL_ID.prawa_mikstur],
+            alchemyFreeRecipeSlots: [{ circle: 1, count: 2 }],
             abilities: [
               SCHOOL_PRAWA_MIKSTUR.abilities.herbalizm,
               SCHOOL_ZABOJSTWO.abilities.trucizny_na_bronie,
@@ -39,6 +40,7 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           optionId: "truciciel-zestaw-malego-alchemika",
           title: "Zestaw Małego Alchemika",
           grants: {
+            alchemyFreeRecipeSlots: [{ circle: 1, count: 2 }],
             abilities: [
               PATH_TRUCICIEL_ABILITIES.zestaw_malego_alchemika,
               PATH_TRUCICIEL_ABILITIES.dodatkowe_mikstury_1,
@@ -64,6 +66,10 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           title: "Wytrwały Zielarz",
           grants: {
             statBonuses: { INT: 3 },
+            alchemyFreeRecipeSlots: [
+              { circle: 1, count: 1 },
+              { circle: 2, count: 1 },
+            ],
             abilities: [PATH_TRUCICIEL_ABILITIES.wytrwaly_zielarz],
           },
         },
@@ -120,6 +126,10 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
               { parameterId: "selectedCharacteristicA", amount: 2 },
               { parameterId: "selectedCharacteristicB", amount: 2 },
               { parameterId: "selectedCharacteristicC", amount: 2 },
+            ],
+            alchemyFreeRecipeSlots: [
+              { circle: 2, count: 2 },
+              { circle: 3, count: 1 },
             ],
             abilities: [
               PATH_TRUCICIEL_ABILITIES.zatruta_precyzja,
