@@ -13,16 +13,9 @@ import {
   Menu,
   Stack,
   Text,
-  ThemeIcon,
   UnstyledButton,
 } from "@mantine/core";
-import {
-  ChevronDown,
-  Flame,
-  MoreHorizontal,
-  NotebookText,
-  Swords,
-} from "lucide-react";
+import { ChevronDown, Flame, NotebookText, Swords } from "lucide-react";
 import { type ChangeEvent, useMemo, useRef } from "react";
 import classes from "./AppSidebar.module.css";
 

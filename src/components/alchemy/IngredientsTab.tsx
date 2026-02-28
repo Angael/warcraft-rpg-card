@@ -1,11 +1,13 @@
 import { IngredientCard } from "@/components/alchemy/IngredientCard";
 import { ALCHEMY_INGREDIENTS } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
+import type { AlchemyIngredientDefinition } from "@/types/alchemy";
 import { Group, SegmentedControl, Stack, TextInput } from "@mantine/core";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 
-const INGREDIENTS = Object.values(ALCHEMY_INGREDIENTS);
+const INGREDIENTS: AlchemyIngredientDefinition[] =
+  Object.values(ALCHEMY_INGREDIENTS);
 
 export function IngredientsTab() {
   const ingredientStockById = useCharacterStore(
@@ -24,7 +26,10 @@ export function IngredientsTab() {
       const stock = ingredientStockById[ingredient.id] ?? 0;
       if (ingredientVisibility === "owned" && stock <= 0) return false;
       if (!query) return true;
-      const source = `${ingredient.name} ${ingredient.sourceExcerpt} ${ingredient.whereToFind.join(" ")}`;
+      const whereToFind = Array.isArray(ingredient.whereToFind)
+        ? ingredient.whereToFind.join(" ")
+        : "";
+      const source = `${ingredient.name} ${ingredient.sourceExcerpt} ${whereToFind}`;
       return source.toLocaleLowerCase("pl-PL").includes(query);
     });
   }, [ingredientQuery, ingredientStockById, ingredientVisibility]);
