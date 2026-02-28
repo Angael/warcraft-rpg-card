@@ -36,6 +36,7 @@ export function HerbalismHelperPanel() {
             <Tooltip
               multiline
               maw={420}
+              events={{ hover: true, focus: true, touch: true }}
               withArrow
               label={
                 "Wpisz łączną liczbę Punktów Przygotowania wydanych na poszukiwania Herbalizmu. " +
