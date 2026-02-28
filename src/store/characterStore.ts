@@ -170,6 +170,13 @@ const normalizeStringArray = (value: unknown): string[] =>
     ? value.filter((entry) => typeof entry === "string" && entry.trim().length)
     : [];
 
+const ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS = Object.values(ALCHEMY_RECIPES_BY_ID)
+  .filter((recipe) => recipe.puCost === 0)
+  .map((recipe) => recipe.id);
+
+const withAlwaysKnownAlchemyRecipeIds = (recipeIds: string[]): string[] =>
+  Array.from(new Set([...recipeIds, ...ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS]));
+
 const normalizeRecordOfNonNegativeInts = (
   value: unknown,
 ): Record<string, number> => {
@@ -186,11 +193,16 @@ const normalizeRecordOfNonNegativeInts = (
 
 const normalizeAlchemyState = (value: unknown): CharacterAlchemyState => {
   if (!value || typeof value !== "object") {
-    return createDefaultCharacterAlchemyState();
+    return {
+      ...createDefaultCharacterAlchemyState(),
+      knownRecipeIds: [...ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS],
+    };
   }
   const candidate = value as Partial<CharacterAlchemyState>;
   return {
-    knownRecipeIds: normalizeStringArray(candidate.knownRecipeIds),
+    knownRecipeIds: withAlwaysKnownAlchemyRecipeIds(
+      normalizeStringArray(candidate.knownRecipeIds),
+    ),
     completedQuestIds: normalizeStringArray(candidate.completedQuestIds),
     ingredientStockById: normalizeRecordOfNonNegativeInts(
       candidate.ingredientStockById,
@@ -743,7 +755,7 @@ const loadFromStorage = (): {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) {
       return {
-        character: createDefaultCharacter(),
+        character: normalizeAndReconcileCharacter(createDefaultCharacter()),
         saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),
       };
     }
@@ -770,7 +782,7 @@ const loadFromStorage = (): {
       typeof envelope.character !== "object"
     ) {
       return {
-        character: createDefaultCharacter(),
+        character: normalizeAndReconcileCharacter(createDefaultCharacter()),
         saveVersionStatus,
       };
     }
@@ -784,13 +796,13 @@ const loadFromStorage = (): {
     }
     console.warn("Invalid stored character, using default");
     return {
-      character: createDefaultCharacter(),
+      character: normalizeAndReconcileCharacter(createDefaultCharacter()),
       saveVersionStatus,
     };
   } catch (error) {
     console.error("Error loading character from storage:", error);
     return {
-      character: createDefaultCharacter(),
+      character: normalizeAndReconcileCharacter(createDefaultCharacter()),
       saveVersionStatus: createVersionStatus(null, null),
     };
   }
@@ -1621,12 +1633,15 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       set((state) => {
         const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
         if (!recipe) return state;
+        if (!known && recipe.puCost === 0) return state;
         const previous = state.character.alchemy.knownRecipeIds;
-        const knownRecipeIds = known
-          ? previous.includes(recipeId)
-            ? previous
-            : [...previous, recipeId]
-          : previous.filter((id) => id !== recipeId);
+        const knownRecipeIds = withAlwaysKnownAlchemyRecipeIds(
+          known
+            ? previous.includes(recipeId)
+              ? previous
+              : [...previous, recipeId]
+            : previous.filter((id) => id !== recipeId),
+        );
         const nextCharacter = applyDerivedFields({
           ...state.character,
           alchemy: {
@@ -1844,7 +1859,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     },
 
     resetCharacter: () => {
-      const defaultChar = createDefaultCharacter();
+      const defaultChar = normalizeAndReconcileCharacter(
+        createDefaultCharacter(),
+      );
       set({
         character: defaultChar,
         saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),
