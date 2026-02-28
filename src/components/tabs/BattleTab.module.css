@@ -39,10 +39,87 @@
   padding: 10px 12px;
 }
 
+.rangeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .laneGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+}
+
+.laneCell {
+  border: 1px solid rgba(111, 79, 52, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+  padding: 10px 12px;
+}
+
+.metricCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metricIcon {
+  border: 1px solid rgba(94, 58, 33, 0.18);
+  color: rgba(87, 49, 20, 0.88);
+  flex-shrink: 0;
+}
+
+.metricBody {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.metricLabel {
+  color: rgba(106, 71, 44, 0.78);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.metricValue {
+  color: rgba(73, 41, 19, 0.92);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.metricCellRange .metricIcon {
+  background: radial-gradient(
+      circle at 28% 24%,
+      rgba(217, 242, 255, 0.9),
+      transparent 65%
+    ),
+    linear-gradient(145deg, rgba(185, 226, 245, 0.45), rgba(201, 245, 238, 0.5));
+}
+
+.metricCellDefense .metricIcon {
+  background: radial-gradient(
+      circle at 28% 24%,
+      rgba(255, 245, 206, 0.88),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 220, 148, 0.36),
+      rgba(255, 234, 193, 0.45)
+    );
+}
+
+.metricCellMovement .metricIcon {
+  background: radial-gradient(
+      circle at 28% 24%,
+      rgba(221, 247, 223, 0.9),
+      transparent 65%
+    ),
+    linear-gradient(145deg, rgba(184, 234, 191, 0.42), rgba(205, 247, 231, 0.5));
 }
 
 .abilitiesGrid {
