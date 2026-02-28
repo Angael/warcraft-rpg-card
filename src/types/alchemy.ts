@@ -41,6 +41,7 @@ export interface CharacterAlchemyState {
   ingredientStockById: Record<string, number>;
   brewedPotionStockByRecipeId: Record<string, number>;
   herbalismPrepSpentTotal: number;
+  alchemyPreparationPoints: number;
   unlockedPerkIds: string[];
 }
 
@@ -51,5 +52,6 @@ export const createDefaultCharacterAlchemyState =
     ingredientStockById: {},
     brewedPotionStockByRecipeId: {},
     herbalismPrepSpentTotal: 0,
+    alchemyPreparationPoints: 0,
     unlockedPerkIds: [],
   });

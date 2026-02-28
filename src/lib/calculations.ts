@@ -1,8 +1,21 @@
+import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Size } from "@/types/enums";
 import { SIZE_HEALTH_MODIFIERS } from "@/types/enums";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
 
 const floor1 = (value: number): number => Math.floor(value * 10) / 10;
+const TRUCICIEL_OPTION_ID_ZESTAW_MALEGO_ALCHEMIKA =
+  "truciciel-zestaw-malego-alchemika";
+const TRUCICIEL_OPTION_ID_PRZYGOTOWANY_TRUCICIEL =
+  "truciciel-przygotowany-truciciel";
+
+const hasPathDecisionOption = (
+  records: PathDecisionRecord[],
+  optionId: string,
+): boolean =>
+  records.some((record) =>
+    record.selectedOptions.some((option) => option.optionId === optionId),
+  );
 
 export const CLASS_BUM_FORMULA_BY_CLASS = {
   Wojownik: "1/2 x (SPT + CHA)",
@@ -269,7 +282,31 @@ export const calculateCourage = (level: number, spt: number): number => {
  * Formula: 1 + 1/20 CHA
  */
 export const calculatePreparationPoints = (cha: number): number => {
-  return floor1(1 + cha / 20);
+  return Math.floor(1 + cha / 20);
+};
+
+/**
+ * Calculate Truciciel alchemy-only preparation pool.
+ * Formula:
+ * - "Zestaw Małego Alchemika": 1 + 1/20 INT
+ * - "Przygotowany Truciciel": doubles that pool
+ */
+export const calculateAlchemyPreparationPoints = (
+  intValue: number,
+  pathDecisionHistory: PathDecisionRecord[] = [],
+): number => {
+  const hasZestawMalegoAlchemika = hasPathDecisionOption(
+    pathDecisionHistory,
+    TRUCICIEL_OPTION_ID_ZESTAW_MALEGO_ALCHEMIKA,
+  );
+  if (!hasZestawMalegoAlchemika) return 0;
+
+  const hasPrzygotowanyTruciciel = hasPathDecisionOption(
+    pathDecisionHistory,
+    TRUCICIEL_OPTION_ID_PRZYGOTOWANY_TRUCICIEL,
+  );
+  const pool = Math.floor(1 + intValue / 20);
+  return hasPrzygotowanyTruciciel ? pool * 2 : pool;
 };
 
 /**

@@ -7,12 +7,14 @@ import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import { APP_VERSION, SAVE_VERSION } from "@/lib/appMetadata";
 import {
+  calculateAlchemyPreparationPoints,
   calculateCharge,
   calculateInitiative,
   calculateMaxEnergy,
   calculateMaxHealth,
   calculateMaxStamina,
   calculateMovement,
+  calculatePreparationPoints,
   calculateRun,
   calculateSkillChance,
   calculateTotalArmor,
@@ -213,6 +215,10 @@ const normalizeAlchemyState = (value: unknown): CharacterAlchemyState => {
     herbalismPrepSpentTotal: Math.max(
       0,
       Math.floor(candidate.herbalismPrepSpentTotal ?? 0),
+    ),
+    alchemyPreparationPoints: Math.max(
+      0,
+      Math.floor(candidate.alchemyPreparationPoints ?? 0),
     ),
     unlockedPerkIds: normalizeStringArray(candidate.unlockedPerkIds),
   };
@@ -461,6 +467,8 @@ const applyDerivedFields = (character: Character): Character => {
   const sta = getCharacteristicTotal(character.characteristics, "STA");
   const spt = getCharacteristicTotal(character.characteristics, "SPT");
   const agy = getCharacteristicTotal(character.characteristics, "AGY");
+  const cha = getCharacteristicTotal(character.characteristics, "CHA");
+  const intValue = getCharacteristicTotal(character.characteristics, "INT");
   const level = character.experience.level;
   const size = normalizeSize(character.physicalAttributes.size);
   const classCreationChoices = character.classCreationChoices ?? {
@@ -543,6 +551,21 @@ const applyDerivedFields = (character: Character): Character => {
     }),
   );
   const normalizedAlchemy = normalizeAlchemyState(character.alchemy);
+  const formulaPreparationMax = Math.max(0, calculatePreparationPoints(cha));
+  const normalizedMaxPreparationPoints = normalizeResourceValue(
+    formulaPreparationMax,
+  );
+  const alchemyPreparationMax = Math.max(
+    0,
+    calculateAlchemyPreparationPoints(intValue, pathDecisionHistory),
+  );
+  const normalizedAlchemyPreparationPoints = Math.min(
+    normalizeResourceValue(normalizedAlchemy.alchemyPreparationPoints),
+    alchemyPreparationMax,
+  );
+  const normalizedMaxDestinyPoints = normalizeResourceValue(
+    character.resources.maxDestinyPoints ?? character.resources.destinyPoints,
+  );
 
   return {
     ...character,
@@ -587,26 +610,16 @@ const applyDerivedFields = (character: Character): Character => {
       maxEnergyBonus: character.resources.maxEnergyBonus ?? 0,
       maxStaminaBonus: character.resources.maxStaminaBonus ?? 0,
       maxPreparationPoints: normalizeNonNegativeValue(
-        character.resources.maxPreparationPoints ??
-          character.resources.preparationPoints,
+        normalizedMaxPreparationPoints,
       ),
-      maxDestinyPoints: normalizeNonNegativeValue(
-        character.resources.maxDestinyPoints ??
-          character.resources.destinyPoints,
-      ),
+      maxDestinyPoints: normalizeNonNegativeValue(normalizedMaxDestinyPoints),
       preparationPoints: Math.min(
-        normalizeNonNegativeValue(character.resources.preparationPoints),
-        normalizeNonNegativeValue(
-          character.resources.maxPreparationPoints ??
-            character.resources.preparationPoints,
-        ),
+        normalizeResourceValue(character.resources.preparationPoints),
+        normalizedMaxPreparationPoints,
       ),
       destinyPoints: Math.min(
-        normalizeNonNegativeValue(character.resources.destinyPoints),
-        normalizeNonNegativeValue(
-          character.resources.maxDestinyPoints ??
-            character.resources.destinyPoints,
-        ),
+        normalizeResourceValue(character.resources.destinyPoints),
+        normalizedMaxDestinyPoints,
       ),
       other: character.resources.other ?? { name: "", current: 0, max: 0 },
     },
@@ -625,7 +638,10 @@ const applyDerivedFields = (character: Character): Character => {
       typeof character.skillChanceBonusesByKey === "object"
         ? character.skillChanceBonusesByKey
         : {},
-    alchemy: normalizedAlchemy,
+    alchemy: {
+      ...normalizedAlchemy,
+      alchemyPreparationPoints: normalizedAlchemyPreparationPoints,
+    },
     classCreationChoices,
     talentPointBonuses,
     pathDecisionHistory,
@@ -924,6 +940,7 @@ interface CharacterState {
   setAlchemyQuestCompleted: (questId: string, completed: boolean) => void;
   addAlchemyHerbalismPrepSpent: (amount: number) => void;
   setAlchemyHerbalismPrepSpentTotal: (amount: number) => void;
+  updateAlchemyPreparationPoints: (points: number) => void;
   setAlchemyRecipeKnown: (recipeId: string, known: boolean) => void;
 
   // Abilities
@@ -1036,7 +1053,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     updatePreparationPoints: (points) =>
       set((state) => {
-        const normalizedPoints = normalizeNonNegativeValue(points);
+        const normalizedPoints = normalizeResourceValue(points);
         const maxPoints = normalizeNonNegativeValue(
           state.character.resources.maxPreparationPoints,
         );
@@ -1053,7 +1070,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     updateDestinyPoints: (points) =>
       set((state) => {
-        const normalizedPoints = normalizeNonNegativeValue(points);
+        const normalizedPoints = normalizeResourceValue(points);
         const maxPoints = normalizeNonNegativeValue(
           state.character.resources.maxDestinyPoints,
         );
@@ -1623,6 +1640,19 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           alchemy: {
             ...state.character.alchemy,
             herbalismPrepSpentTotal: Math.max(0, Math.floor(amount)),
+          },
+        });
+        debouncedSaveToStorage(nextCharacter);
+        return { character: nextCharacter };
+      }),
+
+    updateAlchemyPreparationPoints: (points) =>
+      set((state) => {
+        const nextCharacter = applyDerivedFields({
+          ...state.character,
+          alchemy: {
+            ...state.character.alchemy,
+            alchemyPreparationPoints: Math.max(0, Math.floor(points || 0)),
           },
         });
         debouncedSaveToStorage(nextCharacter);

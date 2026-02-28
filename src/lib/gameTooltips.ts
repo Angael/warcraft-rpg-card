@@ -29,7 +29,9 @@ export const GAME_TOOLTIPS = {
   punktyPrzeznaczenia:
     "Los się do Ciebie nie uśmiechnął? Punkty przeznaczenia mogą to odmienić! Możesz zużyć punkt przeznaczenia, by przerzucić wynik dowolnego rzutu kostką. Punkty Przeznaczenia odnawiają się co sesję.",
   punktyPrzygotowania:
-    "Określają zdolność Bohatera do organizacji swojego czasu na dodatkowe czynności. Niektóre zdolności wymagają zużycia Punktów Przygotowania. Punkty przygotowania regenerują się o świcie każdego dnia.",
+    "Określają zdolność Bohatera do organizacji swojego czasu na dodatkowe czynności. Niektóre zdolności wymagają zużycia Punktów Przygotowania. Punkty przygotowania regenerują się o świcie każdego dnia.\n\nRównanie: 1 + 1/20 CHA",
+  punktyPrzygotowaniaAlchemia:
+    "Dodatkowa pula Punktów Przygotowania używana wyłącznie na alchemię (m.in. Herbalizm), wynikająca z decyzji ścieżki Truciciela.\n\nRównanie: 1 + 1/20 INT\nPrzygotowany Truciciel: x2",
   szalenstwo:
     "Podczas swoich podróży, psychika Bohatera może zostać zraniona równie mocno, co jego ciało. Śmierć przyjaciela? Utrata członów drużyny? Niewytłumaczalne zdarzenia? Spotkania z istotami, których moc przekracza wyobrażenia Bohatera? Wiele mroku kryje się w świecie. Postać może w takich sytuacjach musieć wykonać test na Szaleństwo, według tabeli.",
   ws: "Walka wręcz (WS) odzwierciedla umiejętności postaci w walce bronią białą, jak i bez broni.",
