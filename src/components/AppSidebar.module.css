@@ -33,10 +33,10 @@
   );
 }
 
-.avatarHintChevron{
+.avatarHintChevron {
   color: rgba(120, 66, 26, 0.8);
   transition: transform 170ms ease;
-  margin-left:auto;
+  margin-left: auto;
   flex-shrink: 0;
 }
 

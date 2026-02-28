@@ -32,8 +32,8 @@ import {
 } from "@mantine/core";
 import { Shield, WandSparkles, Zap } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
-import classes from "./BattleTab.module.css";
 import { MagicSkillsPanel } from "../MagicSkillsPanel";
+import classes from "./BattleTab.module.css";
 
 export function BattleTab() {
   const character = useCharacterStore((state) => state.character);
