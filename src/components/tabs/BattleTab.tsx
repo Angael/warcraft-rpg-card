@@ -23,7 +23,7 @@ import {
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
+import { CHARACTERISTICS } from "@/types/enums";
 import {
   CloseButton,
   Grid,
@@ -397,10 +397,7 @@ export function BattleTab() {
 
             <UiTile collapsible={false}>
               <Stack gap="md">
-                <PanelHeader
-                  icon={<Target size={16} />}
-                  title="Cechy (skrót)"
-                />
+                <PanelHeader icon={<Target size={16} />} title="Cechy" />
                 <div className={classes.characteristicQuickGrid}>
                   {CHARACTERISTICS.map((characteristic) => (
                     <div
@@ -410,11 +407,8 @@ export function BattleTab() {
                       <Text className={classes.characteristicQuickKey}>
                         {characteristic}
                       </Text>
-                      <Text className={classes.characteristicQuickName}>
-                        {CHARACTERISTIC_NAMES[characteristic]}
-                      </Text>
                       <Text className={classes.characteristicQuickValue}>
-                        {getCharacteristicTotal(characteristic).toFixed(1)}
+                        {Math.round(getCharacteristicTotal(characteristic))}
                       </Text>
                     </div>
                   ))}
