@@ -17,8 +17,7 @@ Szansa: pewne
 Życie: forma bazowa
 Obrażenia: 1d10+1/15 AGY [fizyczne]
 Zasięg ruchów: +0/+0/+1
-Można wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać
-umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.`,
+Można wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -36,8 +35,7 @@ Szansa: pewne
 Dodatkowy pancerz: +2
 Obrażenia: 1d6+1/15 STR [fizyczne]
 Zasięg ruchów: -1/+1/+1
-Można wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać
-umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. `,
+Można wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. `,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -54,12 +52,9 @@ Szansa: pewne
 Życie: forma bazowa
 Obrażenia: 1d4+1/20 AGY
 Zasięg ruchów: -/-/+1 (w powietrzu) -1/-/- (na lądzie)
-Nie można wykonywać zdolności i rozmawiać. Można używać umiejętności nie wymagających mowy. Nie
-można używać broni ani innych przedmiotów z ekwipunku. Rozmiar Wrony to 1/2 rozmiaru pierwotnego
-Druida. Można przenosić przedmioty o masie do 1+1/20 STR jednostek.
+Nie można wykonywać zdolności i rozmawiać. Można używać umiejętności nie wymagających mowy. Nie można używać broni ani innych przedmiotów z ekwipunku. Rozmiar Wrony to 1/2 rozmiaru pierwotnego Druida. Można przenosić przedmioty o masie do 1+1/20 STR jednostek.
 
-Awanse (3): Postać przywykła do lotów na większe odległości. W sytuacjach poza walką, koszt Kondycji
-utrzymania się w locie spada do 1 na minutę.
+Awanse (3): Postać przywykła do lotów na większe odległości. W sytuacjach poza walką, koszt Kondycji utrzymania się w locie spada do 1 na minutę.
 Awanse (6): W sytuacjach poza walką koszt Kondycji utrzymania się w locie spada do 1 na godzinę`,
       isPassive: false,
       puCost: 1,
@@ -79,8 +74,9 @@ Awanse (6): W sytuacjach poza walką koszt Kondycji utrzymania się w locie spad
       name: "Mówca zwierząt",
       description: `[!nie można wykupić, jeśli wykupiono „Astrologia” i „Zielone usta”!] [Wymagania: wykupione przynajmniej 2 różne zwierzęce formy]
 Bliskie obcowanie ze zwierzętami pozwala Ci nie tylko przybrać ich formę, ale też zrozumieć ich języki.
-Możesz użyć na sobie mocy natury, by przez wybrany przez Ciebie okres czasu rozumieć mowę napotkanych
-zwierząt kręgowych. W tym okresie nie posiadasz jednak bazowej regeneracji Energii. Zwierzęta będą udzielać Ci informacji według swojej własnej inteligencji, wiedzy, jak również okoliczności, lecz ich wstępne nastawienie będzie w większości przypadków pozytywne`,
+Możesz użyć na sobie mocy natury, by przez wybrany przez Ciebie okres czasu rozumieć mowę napotkanych zwierząt kręgowych. 
+W tym okresie nie posiadasz jednak bazowej regeneracji Energii. 
+Zwierzęta będą udzielać Ci informacji według swojej własnej inteligencji, wiedzy, jak również okoliczności, lecz ich wstępne nastawienie będzie w większości przypadków pozytywne`,
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -89,8 +85,7 @@ zwierząt kręgowych. W tym okresie nie posiadasz jednak bazowej regeneracji Ene
       id: "school:dzikosc:forma_jelenia",
       name: "Forma Jelenia",
       description: `[Wymagania: umiejętność podstawowa „Jeździectwo (1)”, STA >= 30]
-Przemieniasz się w szybkiego Jelenia, który sprawnie przemieszcza się po polu walki, a jeszcze skuteczniej w
-czasie długich podróży. Powrót do postaci bazowej zabiera 0,5 tury.
+Przemieniasz się w szybkiego Jelenia, który sprawnie przemieszcza się po polu walki, a jeszcze skuteczniej w czasie długich podróży. Powrót do postaci bazowej zabiera 0,5 tury.
 
 Typ: transformacja
 Czas rzucania: 1 tura
