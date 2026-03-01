@@ -35,6 +35,8 @@ export function AbilityCard({
 }: AbilityCardProps) {
   const showActions = !readOnly && Boolean(onEdit || onDelete);
   const isBattleVariant = variant === "battle";
+  const helperNote = ability.helperNote?.trim() ?? "";
+  const showReadOnlyNote = readOnly && helperNote.length > 0;
 
   return (
     <UiTile collapsible={false}>
@@ -106,6 +108,21 @@ export function AbilityCard({
           value={ability.helperNote}
           onChange={(event) => onHelperNoteChange(event.currentTarget.value)}
         />
+      ) : null}
+
+      {showReadOnlyNote ? (
+        <Stack gap={4} mt="sm">
+          <Text size="xs" fw={700} c={isBattleVariant ? "gray.7" : "dimmed"}>
+            Notatka
+          </Text>
+          <Text
+            size={isBattleVariant ? "xs" : "sm"}
+            c={isBattleVariant ? "gray.7" : "dimmed"}
+            style={{ whiteSpace: "pre-wrap" }}
+          >
+            {helperNote}
+          </Text>
+        </Stack>
       ) : null}
     </UiTile>
   );

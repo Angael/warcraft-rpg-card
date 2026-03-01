@@ -254,7 +254,7 @@ export function CombatTab() {
     {
       label: "Trafienie krytyczne",
       value: calculateCriticalHitChance(per),
-      tooltip: "Szansa na trafienie krytyczne.\n\nRównanie: 10 + 1/5 PER",
+      tooltip: GAME_TOOLTIPS.trafienieKrytyczne,
     },
     {
       label: "Szybkość",
@@ -365,10 +365,7 @@ export function CombatTab() {
                 </Text>
               </Tooltip>
             </Text>
-            <Tooltip
-              label="Wyliczane automatycznie: 20 + poziom + 1/2 SPT"
-              withArrow
-            >
+            <Tooltip label={GAME_TOOLTIPS.odwagaRownanie} withArrow>
               <Badge
                 size="xl"
                 variant="light"

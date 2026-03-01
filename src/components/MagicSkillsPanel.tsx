@@ -6,6 +6,7 @@ import {
   calculateClassBUM,
   calculateUM,
 } from "@/lib/calculations";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, NumberInput, Stack, Text, Tooltip } from "@mantine/core";
@@ -120,12 +121,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
           }}
         >
           <Group gap="sm" wrap="nowrap" justify="space-between">
-            <Tooltip
-              label="Biegłość, z jaką bohater posługuje się szeroko rozumianą magią."
-              multiline
-              maw={300}
-              withArrow
-            >
+            <Tooltip label={GAME_TOOLTIPS.um} multiline maw={300} withArrow>
               <Text
                 size="sm"
                 fw={700}

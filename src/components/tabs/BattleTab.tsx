@@ -3,6 +3,8 @@ import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
+import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
+import { OwnedPotionsTile } from "@/components/tabs/battle/OwnedPotionsTile";
 import { PanelHeader } from "@/components/ui/PanelHeader";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
@@ -32,8 +34,6 @@ import {
   Stack,
   Text,
   TextInput,
-  ThemeIcon,
-  Tooltip,
 } from "@mantine/core";
 import {
   Activity,
@@ -51,7 +51,7 @@ import {
   Wind,
   Zap,
 } from "lucide-react";
-import { type ReactNode, useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { MagicSkillsPanel } from "../MagicSkillsPanel";
 import classes from "./BattleTab.module.css";
 
@@ -122,7 +122,12 @@ export function BattleTab() {
       items: group.items.filter((item) => {
         const name = item.ability.name.toLowerCase();
         const description = item.ability.description.toLowerCase();
-        return name.includes(needle) || description.includes(needle);
+        const helperNote = item.ability.helperNote?.toLowerCase() ?? "";
+        return (
+          name.includes(needle) ||
+          description.includes(needle) ||
+          helperNote.includes(needle)
+        );
       }),
     }));
   }, [battleAbilityGroups, abilityQuery]);
@@ -199,92 +204,37 @@ export function BattleTab() {
     return (
       <Stack gap="xs">
         <Text className={classes.skillGroupTitle}>{title}</Text>
-        <div className={classes.skillDeck}>
+        <Grid gutter="sm">
           {entries.map((entry) => (
-            <div key={entry.key} className={classes.skillCard}>
-              <Group
-                justify="space-between"
-                align="baseline"
-                gap="xs"
-                wrap="nowrap"
-              >
-                <Text fw={700} size="sm">
-                  {entry.name}
-                </Text>
-                <Text fw={700} size="sm" className={classes.skillChance}>
-                  {entry.chance}%
-                </Text>
-              </Group>
-              {entry.unlockedEffects.length > 0 && (
-                <Stack gap="xs">
-                  {entry.unlockedEffects.map((effect) => (
-                    <Text key={effect} size="xs" c="dimmed" lineClamp={3}>
-                      {effect}
-                    </Text>
-                  ))}
-                </Stack>
-              )}
-            </div>
+            <Grid.Col key={entry.key} span={{ base: 12, sm: 6 }}>
+              <div className={classes.skillCard}>
+                <Group
+                  justify="space-between"
+                  align="baseline"
+                  gap="xs"
+                  wrap="nowrap"
+                >
+                  <Text fw={700} size="sm">
+                    {entry.name}
+                  </Text>
+                  <Text fw={700} size="sm" className={classes.skillChance}>
+                    {entry.chance}%
+                  </Text>
+                </Group>
+                {entry.unlockedEffects.length > 0 && (
+                  <Stack gap="xs">
+                    {entry.unlockedEffects.map((effect) => (
+                      <Text key={effect} size="xs" c="dimmed" lineClamp={3}>
+                        {effect}
+                      </Text>
+                    ))}
+                  </Stack>
+                )}
+              </div>
+            </Grid.Col>
           ))}
-        </div>
+        </Grid>
       </Stack>
-    );
-  };
-
-  const renderMetricCell = (
-    label: string,
-    value: string,
-    icon: ReactNode,
-    tone: "range" | "defense" | "movement",
-    surfaceClassName: string,
-    tooltip?: string,
-  ) => {
-    const toneClassName =
-      tone === "range"
-        ? classes.metricCellRange
-        : tone === "movement"
-          ? classes.metricCellMovement
-          : classes.metricCellDefense;
-
-    return (
-      <div
-        className={`${surfaceClassName} ${classes.metricCell} ${toneClassName}`}
-      >
-        <ThemeIcon
-          size={34}
-          radius="xl"
-          variant="light"
-          className={classes.metricIcon}
-        >
-          {icon}
-        </ThemeIcon>
-        <div className={classes.metricBody}>
-          {tooltip ? (
-            <Tooltip
-              label={tooltip}
-              multiline
-              maw={420}
-              withArrow
-              events={{ focus: true, hover: true, touch: true }}
-            >
-              <Text
-                size="xs"
-                className={classes.metricLabel}
-                style={{ cursor: "help" }}
-              >
-                {label}
-              </Text>
-            </Tooltip>
-          ) : (
-            <Text size="xs" className={classes.metricLabel}>
-              {label}
-            </Text>
-          )}
-          <Text fw={800} className={classes.metricValue}>
-            {value}
-          </Text>
-        </div>
-      </div>
     );
   };
 
@@ -305,22 +255,26 @@ export function BattleTab() {
             <UiTile collapsible={false}>
               <Stack gap="md">
                 <PanelHeader icon={<Shield size={16} />} title="Zasięg" />
-                <div className={classes.rangeGrid}>
-                  {renderMetricCell(
-                    "Strzał",
-                    `${calculateShotRange(per).toFixed(1)} j`,
-                    <Target size={16} />,
-                    "range",
-                    classes.laneCell,
-                  )}
-                  {renderMetricCell(
-                    "Rzut",
-                    `${calculateThrowRange(str).toFixed(1)} j`,
-                    <Hand size={16} />,
-                    "range",
-                    classes.laneCell,
-                  )}
-                </div>
+                <Grid gutter="sm">
+                  <Grid.Col span={{ base: 12, sm: 6 }}>
+                    <BattleMetricCell
+                      label="Strzał"
+                      value={`${calculateShotRange(per).toFixed(1)} j`}
+                      icon={<Target size={16} />}
+                      tone="range"
+                      surfaceClassName={classes.laneCell}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6 }}>
+                    <BattleMetricCell
+                      label="Rzut"
+                      value={`${calculateThrowRange(str).toFixed(1)} j`}
+                      icon={<Hand size={16} />}
+                      tone="range"
+                      surfaceClassName={classes.laneCell}
+                    />
+                  </Grid.Col>
+                </Grid>
               </Stack>
             </UiTile>
 
@@ -328,133 +282,154 @@ export function BattleTab() {
               <Stack gap="md">
                 <PanelHeader icon={<Shield size={16} />} title="Obrona" />
 
-                <div className={classes.combatSummaryGrid}>
-                  {renderMetricCell(
-                    "Pancerz",
-                    String(totalArmor),
-                    <Shield size={16} />,
-                    "defense",
-                    classes.combatSummaryItem,
-                  )}
-                  {renderMetricCell(
-                    "Inicjatywa",
-                    initiative.toFixed(1),
-                    <Gauge size={16} />,
-                    "defense",
-                    classes.combatSummaryItem,
-                  )}
-                  {renderMetricCell(
-                    "Odwaga",
-                    courage.toFixed(1),
-                    <Flame size={16} />,
-                    "defense",
-                    classes.combatSummaryItem,
-                  )}
-                </div>
+                <Grid gutter="sm">
+                  <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
+                    <BattleMetricCell
+                      label="Pancerz"
+                      value={String(totalArmor)}
+                      icon={<Shield size={16} />}
+                      tone="defense"
+                      surfaceClassName={classes.combatSummaryItem}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
+                    <BattleMetricCell
+                      label="Inicjatywa"
+                      value={initiative.toFixed(1)}
+                      icon={<Gauge size={16} />}
+                      tone="defense"
+                      surfaceClassName={classes.combatSummaryItem}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
+                    <BattleMetricCell
+                      label="Odwaga"
+                      value={courage.toFixed(1)}
+                      icon={<Flame size={16} />}
+                      tone="defense"
+                      surfaceClassName={classes.combatSummaryItem}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6 }}>
+                    <BattleMetricCell
+                      label="Odporność"
+                      value={String(character.combatStats.resistance)}
+                      icon={<Shield size={16} />}
+                      tone="defense"
+                      surfaceClassName={classes.combatSummaryItem}
+                    />
+                  </Grid.Col>
+                </Grid>
 
-                <div className={classes.combatSummaryGridWide}>
-                  {renderMetricCell(
-                    "Odporność",
-                    String(character.combatStats.resistance),
-                    <Shield size={16} />,
-                    "defense",
-                    classes.combatSummaryItem,
-                  )}
-                </div>
-
-                <div className={classes.chipGrid}>
-                  {renderMetricCell(
-                    "Parada",
-                    `${parry.toFixed(1)}%`,
-                    <Sword size={16} />,
-                    "defense",
-                    classes.chip,
-                  )}
-                  {renderMetricCell(
-                    "Unik",
-                    `${dodge.toFixed(1)}%`,
-                    <Wind size={16} />,
-                    "defense",
-                    classes.chip,
-                  )}
-                  {renderMetricCell(
-                    "Koncentracja",
-                    `${concentration.toFixed(1)}%`,
-                    <Brain size={16} />,
-                    "defense",
-                    classes.chip,
-                  )}
-                  {renderMetricCell(
-                    "Wytrzymałość",
-                    `${endurance.toFixed(1)}%`,
-                    <Heart size={16} />,
-                    "defense",
-                    classes.chip,
-                  )}
-                </div>
+                <Grid gutter="sm">
+                  <Grid.Col span={{ base: 12, sm: 6 }}>
+                    <BattleMetricCell
+                      label="Parada"
+                      value={`${parry.toFixed(1)}%`}
+                      icon={<Sword size={16} />}
+                      tone="defense"
+                      surfaceClassName={classes.chip}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6 }}>
+                    <BattleMetricCell
+                      label="Unik"
+                      value={`${dodge.toFixed(1)}%`}
+                      icon={<Wind size={16} />}
+                      tone="defense"
+                      surfaceClassName={classes.chip}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6 }}>
+                    <BattleMetricCell
+                      label="Koncentracja"
+                      value={`${concentration.toFixed(1)}%`}
+                      icon={<Brain size={16} />}
+                      tone="defense"
+                      surfaceClassName={classes.chip}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6 }}>
+                    <BattleMetricCell
+                      label="Wytrzymałość"
+                      value={`${endurance.toFixed(1)}%`}
+                      icon={<Heart size={16} />}
+                      tone="defense"
+                      surfaceClassName={classes.chip}
+                    />
+                  </Grid.Col>
+                </Grid>
               </Stack>
             </UiTile>
 
             <UiTile collapsible={false}>
               <Stack gap="md">
                 <PanelHeader icon={<Target size={16} />} title="Cechy" />
-                <div className={classes.characteristicQuickGrid}>
+                <Grid columns={10} gutter="sm">
                   {CHARACTERISTICS.map((characteristic) => (
-                    <div
-                      key={characteristic}
-                      className={classes.characteristicQuickCard}
-                    >
-                      <Text className={classes.characteristicQuickKey}>
-                        {characteristic}
-                      </Text>
-                      <Text className={classes.characteristicQuickValue}>
-                        {Math.round(getCharacteristicTotal(characteristic))}
-                      </Text>
-                    </div>
+                    <Grid.Col key={characteristic} span={{ base: 5, md: 2 }}>
+                      <div className={classes.characteristicQuickCard}>
+                        <Text className={classes.characteristicQuickKey}>
+                          {characteristic}
+                        </Text>
+                        <Text className={classes.characteristicQuickValue}>
+                          {Math.round(getCharacteristicTotal(characteristic))}
+                        </Text>
+                      </div>
+                    </Grid.Col>
                   ))}
-                </div>
+                </Grid>
               </Stack>
             </UiTile>
 
             <UiTile collapsible={false}>
               <Stack gap="md">
                 <PanelHeader icon={<Shield size={16} />} title="Ruch" />
-                <div className={classes.laneGrid}>
-                  {renderMetricCell(
-                    "Ruch",
-                    `${character.combatStats.movement.toFixed(1)} j`,
-                    <Move size={16} />,
-                    "movement",
-                    classes.laneCell,
-                    GAME_TOOLTIPS.ruch,
-                  )}
-                  {renderMetricCell(
-                    "Szarża",
-                    `${character.combatStats.charge.toFixed(1)} j`,
-                    <ArrowRight size={16} />,
-                    "movement",
-                    classes.laneCell,
-                    GAME_TOOLTIPS.szarza,
-                  )}
-                  {renderMetricCell(
-                    "Bieg",
-                    `${character.combatStats.run.toFixed(1)} j`,
-                    <Activity size={16} />,
-                    "movement",
-                    classes.laneCell,
-                    GAME_TOOLTIPS.bieg,
-                  )}
-                  {renderMetricCell(
-                    "Szybkość",
-                    calculateSpeed(agy).toFixed(1),
-                    <Zap size={16} />,
-                    "movement",
-                    classes.laneCell,
-                    GAME_TOOLTIPS.szybkosc,
-                  )}
-                </div>
+                <Grid gutter="sm">
+                  <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+                    <BattleMetricCell
+                      label="Ruch"
+                      value={`${character.combatStats.movement.toFixed(1)} j`}
+                      icon={<Move size={16} />}
+                      tone="movement"
+                      surfaceClassName={classes.laneCell}
+                      tooltip={GAME_TOOLTIPS.ruch}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+                    <BattleMetricCell
+                      label="Szarża"
+                      value={`${character.combatStats.charge.toFixed(1)} j`}
+                      icon={<ArrowRight size={16} />}
+                      tone="movement"
+                      surfaceClassName={classes.laneCell}
+                      tooltip={GAME_TOOLTIPS.szarza}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+                    <BattleMetricCell
+                      label="Bieg"
+                      value={`${character.combatStats.run.toFixed(1)} j`}
+                      icon={<Activity size={16} />}
+                      tone="movement"
+                      surfaceClassName={classes.laneCell}
+                      tooltip={GAME_TOOLTIPS.bieg}
+                    />
+                  </Grid.Col>
+                  <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+                    <BattleMetricCell
+                      label="Szybkość"
+                      value={calculateSpeed(agy).toFixed(1)}
+                      icon={<Zap size={16} />}
+                      tone="movement"
+                      surfaceClassName={classes.laneCell}
+                      tooltip={GAME_TOOLTIPS.szybkosc}
+                    />
+                  </Grid.Col>
+                </Grid>
               </Stack>
             </UiTile>
+            <OwnedPotionsTile />
           </Stack>
         </Grid.Col>
 
@@ -462,7 +437,7 @@ export function BattleTab() {
           <Stack gap="md">
             <MagicSkillsPanel />
 
-            <UiTile collapsible={false}>
+            <UiTile collapsible={false} className={classes.abilitiesTile}>
               <Stack gap="md">
                 <PanelHeader
                   icon={<WandSparkles size={16} />}
@@ -485,7 +460,7 @@ export function BattleTab() {
                 />
 
                 {character.abilities.abilities.length > 0 ? (
-                  <ScrollArea h={430} type="always" offsetScrollbars>
+                  <ScrollArea h={560} type="always" offsetScrollbars>
                     <AbilityList
                       groups={filteredBattleAbilityGroups}
                       mode="battle"

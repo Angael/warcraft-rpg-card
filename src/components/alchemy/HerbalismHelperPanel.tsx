@@ -2,6 +2,7 @@ import { IngredientsTab } from "@/components/alchemy/IngredientsTab";
 import { QuestsTab } from "@/components/alchemy/QuestsTab";
 import { RecipesTab } from "@/components/alchemy/RecipesTab";
 import { hasFieldExperience } from "@/lib/alchemy/access";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import { Group, NumberInput, Stack, Tabs, Text, Tooltip } from "@mantine/core";
 import { FlaskConical, Info, Leaf, ScrollText } from "lucide-react";
@@ -38,11 +39,7 @@ export function HerbalismHelperPanel() {
               maw={420}
               events={{ hover: true, focus: true, touch: true }}
               withArrow
-              label={
-                "Wpisz łączną liczbę Punktów Przygotowania wydanych na poszukiwania Herbalizmu. " +
-                "Każde użycie Herbalizmu kosztuje 1 Punkt Przygotowania i trwa 1 godzinę. " +
-                "Ten licznik służy do odblokowywania zadań Zielarza (10/20/40/80)."
-              }
+              label={GAME_TOOLTIPS.herbalizmWydanePunktyPrzygotowania}
             >
               <Info size={14} className={classes.infoIcon} />
             </Tooltip>

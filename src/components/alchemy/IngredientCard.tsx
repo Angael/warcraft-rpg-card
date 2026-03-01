@@ -1,3 +1,4 @@
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
 import { NumberInput, Stack, Text, Tooltip } from "@mantine/core";
@@ -23,12 +24,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
         ["--ingredient-image" as string]: `url("${ingredient.imageSrc}")`,
       }}
     >
-      <Tooltip
-        withArrow
-        multiline
-        maw={360}
-        label="Pospolitość to próg testu pomyślności poszukiwań. Wynik równy lub niższy od pospolitości daje możliwość znalezienia rośliny. Stopnie sukcesu określają liczbę znalezionych sztuk."
-      >
+      <Tooltip withArrow multiline maw={360} label={GAME_TOOLTIPS.pospolitosc}>
         <Text className={classes.commonnessPill} ml="auto">
           Pospolitość: {ingredient.commonness}
         </Text>
@@ -48,10 +44,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
         </Text>
       </Stack>
 
-      <Tooltip
-        label="Ilość składnika w Twoim ekwipunku. To pole wpływa na możliwość warzenia mikstur."
-        withArrow
-      >
+      <Tooltip label={GAME_TOOLTIPS.stanSkladnika} withArrow>
         <NumberInput
           label="Stan w ekwipunku"
           size="xs"

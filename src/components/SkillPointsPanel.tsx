@@ -1,5 +1,6 @@
 import { getClassStartingData } from "@/data/starting/classStartingData";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
@@ -198,7 +199,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
         {showPU ? (
           <PoolCard
             label="PU ogólne"
-            tooltip="Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie)"
+            tooltip={GAME_TOOLTIPS.puOgolne}
             total={totalPU}
             spent={computedSpending.totalSpentPU}
             accent="var(--mantine-color-blue-3)"
@@ -207,7 +208,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
         {showBasic ? (
           <PoolCard
             label="PU podstawowe"
-            tooltip="Pula podstawowa (1 na awans, tylko umiejętności podstawowe) + bonus klasowy na start"
+            tooltip={GAME_TOOLTIPS.puPodstawowe}
             total={totalBasicPU}
             spent={computedSpending.spentBasicPU}
             accent="var(--mantine-color-teal-3)"

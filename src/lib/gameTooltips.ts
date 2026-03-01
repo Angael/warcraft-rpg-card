@@ -8,6 +8,9 @@ export const GAME_TOOLTIPS = {
   pancerz:
     "Ochrona, jaka jest zapewniana postaci. Może być wynikiem zdolności lub zbroi, którą przyodziewa bohater. Zmniejsza obrażenia od większości obrażeń (poza przebijającymi i prawdziwymi).",
   um: "Jest to biegłość, z jaką bohater posługuje się szeroko rozumianą magią. Składa się z wartości bazowej, która wynika z cech postaci (Bazowe Umiejętności Magiczne - BUM), jak również ze Sztuki Magicznej (która odzwierciedla szkolenie, jakie odbyła postać).",
+  puOgolne: "Pula ogólna (5 + 2 na każdy awans, +2 bonus na 10 poziomie).",
+  puPodstawowe:
+    "Pula podstawowa (1 na awans, tylko umiejętności podstawowe) + bonus klasowy na start.",
   wspolczynnikDoswiadczenia:
     "Odzwierciedla łatwość przyswajania nowej wiedzy przez postać. Wartość otrzymanego na koniec sesji doświadczenia mnożymy przez współczynnik doświadczenia.",
   odpornoscNaMagie:
@@ -30,12 +33,21 @@ export const GAME_TOOLTIPS = {
     "Waga wyposażenia, jaka nie przeszkadza Bohaterowi w funkcjonowaniu. Każda nadliczbowa jednostka zmniejsza szansę na sukces wszystkich akcji o 5.",
   odwaga:
     "Odporność Bohatera na straszne widoki i sytuacje. Rzut na Odwagę wykonuje się, gdy zostaniesz objęty celem zdolności ze słowem kluczowym „Strach”.",
+  odwagaRownanie: "Wyliczane automatycznie: 20 + poziom + 1/2 SPT",
+  trafienieKrytyczne:
+    "Szansa na trafienie krytyczne.\n\nRównanie: 10 + 1/5 PER",
   punktyPrzeznaczenia:
     "Los się do Ciebie nie uśmiechnął? Punkty przeznaczenia mogą to odmienić! Możesz zużyć punkt przeznaczenia, by przerzucić wynik dowolnego rzutu kostką. Punkty Przeznaczenia odnawiają się co sesję.",
   punktyPrzygotowania:
     "Określają zdolność Bohatera do organizacji swojego czasu na dodatkowe czynności. Niektóre zdolności wymagają zużycia Punktów Przygotowania. Punkty przygotowania regenerują się o świcie każdego dnia.\n\nRównanie: 1 + 1/20 CHA",
   punktyPrzygotowaniaAlchemia:
     "Dodatkowa pula Punktów Przygotowania używana wyłącznie na alchemię (m.in. Herbalizm), wynikająca z decyzji ścieżki Truciciela.\n\nRównanie: 1 + 1/20 INT\nPrzygotowany Truciciel: x2",
+  pospolitosc:
+    "Pospolitość to próg testu pomyślności poszukiwań. Wynik równy lub niższy od pospolitości daje możliwość znalezienia rośliny. Stopnie sukcesu określają liczbę znalezionych sztuk.",
+  stanSkladnika:
+    "Ilość składnika w Twoim ekwipunku. To pole wpływa na możliwość warzenia mikstur.",
+  herbalizmWydanePunktyPrzygotowania:
+    "Wpisz łączną liczbę Punktów Przygotowania wydanych na poszukiwania Herbalizmu. Każde użycie Herbalizmu kosztuje 1 Punkt Przygotowania i trwa 1 godzinę. Ten licznik służy do odblokowywania zadań Zielarza (10/20/40/80).",
   szalenstwo:
     "Podczas swoich podróży, psychika Bohatera może zostać zraniona równie mocno, co jego ciało. Śmierć przyjaciela? Utrata członów drużyny? Niewytłumaczalne zdarzenia? Spotkania z istotami, których moc przekracza wyobrażenia Bohatera? Wiele mroku kryje się w świecie. Postać może w takich sytuacjach musieć wykonać test na Szaleństwo, według tabeli.",
   ws: "Walka wręcz (WS) odzwierciedla umiejętności postaci w walce bronią białą, jak i bez broni.",

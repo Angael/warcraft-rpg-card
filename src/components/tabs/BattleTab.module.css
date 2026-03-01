@@ -1,15 +1,3 @@
-.combatSummaryGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.combatSummaryGridWide {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
 .combatSummaryItem {
   border: 1px solid rgba(111, 79, 52, 0.2);
   border-radius: 12px;
@@ -26,12 +14,6 @@
   padding: 10px 12px;
 }
 
-.chipGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
 .chip {
   border: 1px solid rgba(111, 79, 52, 0.18);
   border-radius: 12px;
@@ -39,29 +21,11 @@
   padding: 10px 12px;
 }
 
-.rangeGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.laneGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-
 .laneCell {
   border: 1px solid rgba(111, 79, 52, 0.18);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.58);
   padding: 10px 12px;
-}
-
-.characteristicQuickGrid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
 }
 
 .characteristicQuickCard {
@@ -168,23 +132,93 @@
     linear-gradient(145deg, rgba(184, 234, 191, 0.42), rgba(205, 247, 231, 0.5));
 }
 
-.abilitiesGrid {
+.arsenalCard {
+  border-style: dashed;
+}
+
+.abilitiesTile {
+  min-height: 700px;
+}
+
+.potionCard {
+  border-radius: 14px;
+  border: 1px solid #ccb796;
+  background: radial-gradient(
+      circle at 12% 0%,
+      rgba(255, 255, 255, 0.75),
+      transparent 45%
+    ), linear-gradient(165deg, #f6efe2 0%, #f1e6d4 100%);
+  color: #2c2216;
+  padding: 12px;
+}
+
+.potionHeader {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: start;
   gap: 10px;
 }
 
-.abilityItem {
-  border: 1px solid rgba(111, 79, 52, 0.18);
+.potionImageWrap {
+  width: 56px;
+  height: 56px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.58);
-  padding: 10px;
-  display: grid;
-  gap: 6px;
+  overflow: hidden;
+  flex: 0 0 56px;
 }
 
-.arsenalCard {
-  border-style: dashed;
+.potionImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.potionImageFallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #efe2cd 0%, #e2d1b4 100%);
+  color: #7a5d3b;
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.potionTitle {
+  min-width: 0;
+  color: #342414;
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  line-height: 1.2;
+}
+
+.potionCount {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  min-width: 3.2ch;
+  margin-top: -2px;
+}
+
+.potionCountValue {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #8a4b14;
+  line-height: 1;
+}
+
+.potionCountLabel {
+  font-size: 0.68rem;
+  color: #8c7b64;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.potionDescription {
+  margin-top: 10px;
+  white-space: pre-wrap;
+  color: #473522;
 }
 
 .skillGroupTitle {
@@ -193,12 +227,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(92, 56, 33, 0.82);
-}
-
-.skillDeck {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .skillCard {
@@ -225,31 +253,7 @@
 }
 
 @media (max-width: 640px) {
-  .combatSummaryGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .combatSummaryGridWide {
-    grid-template-columns: 1fr;
-  }
-
-  .chipGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .laneGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .characteristicQuickGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .abilitiesGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .skillDeck {
-    grid-template-columns: 1fr;
+  .abilitiesTile {
+    min-height: 620px;
   }
 }
