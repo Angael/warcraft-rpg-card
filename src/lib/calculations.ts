@@ -148,23 +148,16 @@ export const calculateSkillChance = (
 };
 
 /**
- * Calculate total armor (Pancerz)
- * Formula: Base armor + armor bonus + shield + other modifiers
+ * Calculate displayed armor value (Pancerz)
+ * Formula: equipment armor + additional armor bonuses + talent armor bonuses.
+ * Keep decimal precision (for example +0.5 from talents).
  */
 export const calculateTotalArmor = (
-  baseArmor: number,
+  equipmentArmor: number,
   armorBonus: number,
   armorBonusFromTalents: number,
-  shieldBonus: number,
-  otherModifiers: number = 0,
 ): number => {
-  return Math.floor(
-    baseArmor +
-      armorBonus +
-      armorBonusFromTalents +
-      shieldBonus +
-      otherModifiers,
-  );
+  return floor1(equipmentArmor + armorBonus + armorBonusFromTalents);
 };
 
 /**

@@ -338,13 +338,6 @@ export function BattleTab() {
                     "defense",
                     classes.combatSummaryItem,
                   )}
-                  {renderMetricCell(
-                    "Osłona",
-                    String(character.combatStats.shieldBonus),
-                    <Shield size={16} />,
-                    "defense",
-                    classes.combatSummaryItem,
-                  )}
                 </div>
 
                 <div className={classes.chipGrid}>

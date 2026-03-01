@@ -111,6 +111,7 @@ export function CombatTab() {
   const updateCombatStats = useCharacterStore(
     (state) => state.updateCombatStats,
   );
+  const getTotalArmor = useCharacterStore((state) => state.getTotalArmor);
 
   const ws = getCharacteristicTotal("WS");
   const str = getCharacteristicTotal("STR");
@@ -119,13 +120,11 @@ export function CombatTab() {
   const spt = getCharacteristicTotal("SPT");
   const per = getCharacteristicTotal("PER");
   const courage = calculateCourage(experience.level, spt);
-  const suggestedArmor = Math.floor(
-    armorPieces.reduce((sum, piece) => sum + (piece.armorValue || 0), 0),
-  );
-  const computedArmor = Math.max(
+  const suggestedArmor = armorPieces.reduce(
+    (sum, piece) => sum + (piece.armorValue || 0),
     0,
-    suggestedArmor + combatStats.armorBonus + combatStats.armorBonusFromTalents,
   );
+  const computedArmor = getTotalArmor();
 
   const getBattleSkillBonus = (name: string): number => {
     const rank = getSkillRankByName(skills, name);
@@ -350,15 +349,6 @@ export function CombatTab() {
               value={combatStats.resistance}
               onChange={(value) =>
                 updateCombatStats({ resistance: Number(value) || 0 })
-              }
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-            <NumberInput
-              label="Osłona"
-              value={combatStats.shieldBonus}
-              onChange={(value) =>
-                updateCombatStats({ shieldBonus: Number(value) || 0 })
               }
             />
           </Grid.Col>

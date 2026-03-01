@@ -624,8 +624,11 @@ const applyDerivedFields = (character: Character): Character => {
       other: character.resources.other ?? { name: "", current: 0, max: 0 },
     },
     combatStats: {
-      ...character.combatStats,
+      armorBonus: character.combatStats.armorBonus ?? 0,
       armorBonusFromTalents: character.combatStats.armorBonusFromTalents ?? 0,
+      resistance: character.combatStats.resistance ?? 0,
+      reactions: character.combatStats.reactions ?? 1,
+      initiative: character.combatStats.initiative ?? 0,
       movement: calculateMovement(agy),
       charge: calculateCharge(agy),
       run: calculateRun(agy),
@@ -1220,11 +1223,14 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     getTotalArmor: () => {
       const { character } = get();
+      const equipmentArmor = character.equipment.armor.reduce(
+        (sum, piece) => sum + (piece.armorValue || 0),
+        0,
+      );
       return calculateTotalArmor(
-        character.combatStats.baseArmor,
+        equipmentArmor,
         character.combatStats.armorBonus,
         character.combatStats.armorBonusFromTalents,
-        character.combatStats.shieldBonus,
       );
     },
 
