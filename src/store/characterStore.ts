@@ -124,6 +124,19 @@ const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
 };
 
+const normalizeHealthCurrentValue = (
+  value: number,
+  maxHealth: number,
+): number => {
+  if (!Number.isFinite(value)) return 0;
+  const normalizedMaxHealth = Math.max(1, Math.floor(maxHealth));
+  const deathThreshold = Math.floor(10 + normalizedMaxHealth / 2);
+  return Math.max(
+    -deathThreshold,
+    Math.min(Math.floor(value), normalizedMaxHealth),
+  );
+};
+
 const normalizeNonNegativeValue = (value: number): number => {
   if (!Number.isFinite(value)) return 0;
   return Math.max(0, value);
@@ -201,6 +214,7 @@ const normalizeAlchemyState = (value: unknown): CharacterAlchemyState => {
     };
   }
   const candidate = value as Partial<CharacterAlchemyState>;
+
   return {
     knownRecipeIds: withAlwaysKnownAlchemyRecipeIds(
       normalizeStringArray(candidate.knownRecipeIds),
@@ -566,6 +580,16 @@ const applyDerivedFields = (character: Character): Character => {
   const normalizedMaxDestinyPoints = normalizeResourceValue(
     character.resources.maxDestinyPoints ?? character.resources.destinyPoints,
   );
+  const normalizedHealthMax = normalizeResourceValue(
+    calculateMaxHealth(sta, level, size) +
+      (character.resources.maxHealthBonus ?? 0),
+  );
+  const normalizedEnergyMax = normalizeResourceValue(
+    calculateMaxEnergy(spt, level) + (character.resources.maxEnergyBonus ?? 0),
+  );
+  const normalizedStaminaMax = normalizeResourceValue(
+    calculateMaxStamina(sta) + (character.resources.maxStaminaBonus ?? 0),
+  );
 
   return {
     ...character,
@@ -582,26 +606,21 @@ const applyDerivedFields = (character: Character): Character => {
       ...character.resources,
       health: {
         ...character.resources.health,
-        current: normalizeResourceValue(character.resources.health.current),
-        max: normalizeResourceValue(
-          calculateMaxHealth(sta, level, size) +
-            (character.resources.maxHealthBonus ?? 0),
+        current: normalizeHealthCurrentValue(
+          character.resources.health.current,
+          normalizedHealthMax,
         ),
+        max: normalizedHealthMax,
       },
       energy: {
         ...character.resources.energy,
         current: normalizeResourceValue(character.resources.energy.current),
-        max: normalizeResourceValue(
-          calculateMaxEnergy(spt, level) +
-            (character.resources.maxEnergyBonus ?? 0),
-        ),
+        max: normalizedEnergyMax,
       },
       stamina: {
         ...character.resources.stamina,
         current: normalizeResourceValue(character.resources.stamina.current),
-        max: normalizeResourceValue(
-          calculateMaxStamina(sta) + (character.resources.maxStaminaBonus ?? 0),
-        ),
+        max: normalizedStaminaMax,
       },
       energyName:
         character.resources.energyName?.trim() ||
@@ -1034,11 +1053,18 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     updateResource: (resource, updates) =>
       set((state) => {
         const normalizedUpdates: Partial<Resource> = { ...updates };
+        const currentMax =
+          updates.max !== undefined
+            ? normalizeResourceValue(updates.max)
+            : state.character.resources[resource].max;
         if (updates.current !== undefined) {
-          normalizedUpdates.current = normalizeResourceValue(updates.current);
+          normalizedUpdates.current =
+            resource === "health"
+              ? normalizeHealthCurrentValue(updates.current, currentMax)
+              : normalizeResourceValue(updates.current);
         }
         if (updates.max !== undefined) {
-          normalizedUpdates.max = normalizeResourceValue(updates.max);
+          normalizedUpdates.max = currentMax;
         }
         const newCharacter = {
           ...state.character,

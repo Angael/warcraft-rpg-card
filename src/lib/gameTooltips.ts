@@ -16,6 +16,10 @@ export const GAME_TOOLTIPS = {
     "Inicjatywa Bohatera. Na początku walki przez rzut 1d20+Szybkość decydujemy o kolejności akcji postaci – postacie wykonują swoje tury od najwyższej do najniższej Inicjatywy.",
   ruchSzarzaBieg:
     "Odległości, jakie Bohater jest w stanie pokonać przez wykonanie danej akcji.",
+  ruch: "Akcja „Ruch” zajmuje 0,5 tury. W jej wyniku postać przemieszcza się o 1+1/10 AGY j. Jako akcja typu „Ruch”, może być wykonana więcej niż raz na turę.",
+  szarza:
+    "Akcja „Szarża” zajmuje 1 turę. Pozwala przemieścić się do wroga (3+1/10 AGY j.) w zasięg zwarcia, po czym wyprowadzić w niego atak podstawowy (+10 do szansy). Obrażenia zadane przy użyciu „Szarży” są zwiększone o 1/20 AGY. W trakcie szarży postać musi poruszyć się o co najmniej 1 j. i zużywa 1 Kondycji.",
+  bieg: "Akcja „Bieg” zajmuje 1 turę. W jej wyniku postać przemieszcza się o 4+1/5 AGY j. Zużywa 1 Kondycji.",
   zasiegStrzalu:
     "Promień, w jakim Bohater może zadawać obrażenia swoją bronią zasięgową (łukiem, kuszą, strzelbą czy różdżką).",
   zasiegRzutu:

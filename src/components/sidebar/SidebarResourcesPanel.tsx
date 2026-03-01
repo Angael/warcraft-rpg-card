@@ -119,6 +119,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const energyTooltip = isGniew
     ? `${GAME_TOOLTIPS.energia}\n\n${GAME_TOOLTIPS.gniew}`
     : GAME_TOOLTIPS.energia;
+  const deathThreshold = Math.floor(10 + health.max / 2);
 
   const openEditModal = () => {
     setDraftHealthMax(health.max);
@@ -246,6 +247,22 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           color="red"
           onChange={(value) => updateResource("health", { current: value })}
         />
+        {health.current <= 0 ? (
+          <NumberInput
+            size="xs"
+            label="Ujemne Zdrowie"
+            description={`Próg śmierci: -${deathThreshold}`}
+            value={Math.min(0, Math.floor(health.current))}
+            min={-deathThreshold}
+            max={0}
+            step={1}
+            onChange={(value) =>
+              updateResource("health", {
+                current: Math.min(0, Number(value) || 0),
+              })
+            }
+          />
+        ) : null}
 
         <SidebarResourceSlider
           label={energyName.trim() || "Energia"}

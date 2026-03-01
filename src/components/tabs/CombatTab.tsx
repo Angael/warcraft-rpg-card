@@ -145,17 +145,17 @@ export function CombatTab() {
     {
       label: "Ruch",
       value: character.combatStats.movement,
-      tooltip: withEquation(GAME_TOOLTIPS.ruchSzarzaBieg, "1 + 1/10 AGY"),
+      tooltip: GAME_TOOLTIPS.ruch,
     },
     {
       label: "Szarża",
       value: character.combatStats.charge,
-      tooltip: withEquation(GAME_TOOLTIPS.ruchSzarzaBieg, "3 + 1/10 AGY"),
+      tooltip: GAME_TOOLTIPS.szarza,
     },
     {
       label: "Bieg",
       value: character.combatStats.run,
-      tooltip: withEquation(GAME_TOOLTIPS.ruchSzarzaBieg, "4 + 1/5 AGY"),
+      tooltip: GAME_TOOLTIPS.bieg,
     },
     {
       label: "Strzał",
@@ -259,7 +259,7 @@ export function CombatTab() {
     {
       label: "Szybkość",
       value: calculateSpeed(agy),
-      tooltip: withEquation(GAME_TOOLTIPS.szybkosc, "1/5 AGY"),
+      tooltip: GAME_TOOLTIPS.szybkosc,
     },
   ];
 

@@ -13,6 +13,7 @@ import {
   calculateSpeed,
   calculateThrowRange,
 } from "@/lib/calculations";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import {
   SKILL_REFERENCES,
   clampSkillRank,
@@ -22,6 +23,7 @@ import {
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
 import {
   CloseButton,
   Grid,
@@ -31,6 +33,7 @@ import {
   Text,
   TextInput,
   ThemeIcon,
+  Tooltip,
 } from "@mantine/core";
 import {
   Activity,
@@ -234,6 +237,7 @@ export function BattleTab() {
     icon: ReactNode,
     tone: "range" | "defense" | "movement",
     surfaceClassName: string,
+    tooltip?: string,
   ) => {
     const toneClassName =
       tone === "range"
@@ -255,9 +259,27 @@ export function BattleTab() {
           {icon}
         </ThemeIcon>
         <div className={classes.metricBody}>
-          <Text size="xs" className={classes.metricLabel}>
-            {label}
-          </Text>
+          {tooltip ? (
+            <Tooltip
+              label={tooltip}
+              multiline
+              maw={420}
+              withArrow
+              events={{ focus: true, hover: true, touch: true }}
+            >
+              <Text
+                size="xs"
+                className={classes.metricLabel}
+                style={{ cursor: "help" }}
+              >
+                {label}
+              </Text>
+            </Tooltip>
+          ) : (
+            <Text size="xs" className={classes.metricLabel}>
+              {label}
+            </Text>
+          )}
           <Text fw={800} className={classes.metricValue}>
             {value}
           </Text>
@@ -375,6 +397,33 @@ export function BattleTab() {
 
             <UiTile collapsible={false}>
               <Stack gap="md">
+                <PanelHeader
+                  icon={<Target size={16} />}
+                  title="Cechy (skrót)"
+                />
+                <div className={classes.characteristicQuickGrid}>
+                  {CHARACTERISTICS.map((characteristic) => (
+                    <div
+                      key={characteristic}
+                      className={classes.characteristicQuickCard}
+                    >
+                      <Text className={classes.characteristicQuickKey}>
+                        {characteristic}
+                      </Text>
+                      <Text className={classes.characteristicQuickName}>
+                        {CHARACTERISTIC_NAMES[characteristic]}
+                      </Text>
+                      <Text className={classes.characteristicQuickValue}>
+                        {getCharacteristicTotal(characteristic).toFixed(1)}
+                      </Text>
+                    </div>
+                  ))}
+                </div>
+              </Stack>
+            </UiTile>
+
+            <UiTile collapsible={false}>
+              <Stack gap="md">
                 <PanelHeader icon={<Shield size={16} />} title="Ruch" />
                 <div className={classes.laneGrid}>
                   {renderMetricCell(
@@ -383,6 +432,7 @@ export function BattleTab() {
                     <Move size={16} />,
                     "movement",
                     classes.laneCell,
+                    GAME_TOOLTIPS.ruch,
                   )}
                   {renderMetricCell(
                     "Szarża",
@@ -390,6 +440,7 @@ export function BattleTab() {
                     <ArrowRight size={16} />,
                     "movement",
                     classes.laneCell,
+                    GAME_TOOLTIPS.szarza,
                   )}
                   {renderMetricCell(
                     "Bieg",
@@ -397,6 +448,7 @@ export function BattleTab() {
                     <Activity size={16} />,
                     "movement",
                     classes.laneCell,
+                    GAME_TOOLTIPS.bieg,
                   )}
                   {renderMetricCell(
                     "Szybkość",
@@ -404,6 +456,7 @@ export function BattleTab() {
                     <Zap size={16} />,
                     "movement",
                     classes.laneCell,
+                    GAME_TOOLTIPS.szybkosc,
                   )}
                 </div>
               </Stack>

@@ -58,6 +58,47 @@
   padding: 10px 12px;
 }
 
+.characteristicQuickGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.characteristicQuickCard {
+  border: 1px solid rgba(111, 79, 52, 0.2);
+  border-radius: 12px;
+  background: radial-gradient(
+      circle at 18% 14%,
+      rgba(255, 255, 255, 0.74),
+      transparent 44%
+    ),
+    linear-gradient(150deg, rgba(255, 248, 236, 0.9), rgba(255, 241, 220, 0.84));
+  padding: 9px 10px;
+  display: grid;
+  gap: 2px;
+}
+
+.characteristicQuickKey {
+  font-size: 0.67rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(116, 71, 37, 0.88);
+}
+
+.characteristicQuickName {
+  font-size: 0.68rem;
+  color: rgba(106, 71, 44, 0.8);
+  line-height: 1.25;
+}
+
+.characteristicQuickValue {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: rgba(72, 38, 18, 0.94);
+  line-height: 1.2;
+}
+
 .metricCell {
   display: flex;
   align-items: center;
@@ -192,6 +233,10 @@
   }
 
   .laneGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .characteristicQuickGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

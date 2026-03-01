@@ -5,17 +5,19 @@ import { RACE_NAME } from "@/data/races";
 import { getNoteExcerpt, sortNotesByCreatedDate } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
+import { createCharacterNote } from "@/types/character";
 import {
+  ActionIcon,
   Avatar,
-  Badge,
   Button,
   Group,
   Menu,
   Stack,
   Text,
+  Tooltip,
   UnstyledButton,
 } from "@mantine/core";
-import { ChevronDown, Flame, NotebookText, Swords } from "lucide-react";
+import { ChevronDown, Flame, NotebookText, Pencil, Swords } from "lucide-react";
 import { type ChangeEvent, useMemo, useRef } from "react";
 import classes from "./AppSidebar.module.css";
 
@@ -38,6 +40,7 @@ export function AppSidebar({
   const openNoteEditor = useNoteEditorModalStore((state) => state.open);
   const exportJSON = useCharacterStore((state) => state.exportJSON);
   const importJSON = useCharacterStore((state) => state.importJSON);
+  const updateBasicInfo = useCharacterStore((state) => state.updateBasicInfo);
 
   const importInputRef = useRef<HTMLInputElement>(null);
 
@@ -60,6 +63,32 @@ export function AppSidebar({
     () => sortNotesByCreatedDate(character.notes).slice(0, 3),
     [character.notes],
   );
+
+  const handleOpenTodayNote = () => {
+    const now = new Date();
+    const existing = character.notes.find((note) => {
+      const created = new Date(note.createdAt);
+      return (
+        created.getFullYear() === now.getFullYear() &&
+        created.getMonth() === now.getMonth() &&
+        created.getDate() === now.getDate()
+      );
+    });
+
+    if (existing) {
+      openNoteEditor(existing.id);
+      return;
+    }
+
+    const note = createCharacterNote({
+      title: `Notatka ${now.toLocaleDateString("pl-PL")}`,
+      content: "",
+    });
+    updateBasicInfo({
+      notes: sortNotesByCreatedDate([note, ...character.notes]),
+    });
+    openNoteEditor(note.id);
+  };
 
   const handleExport = () => {
     const json = exportJSON();
@@ -188,9 +217,21 @@ export function AppSidebar({
         titleIcon={<NotebookText size={16} />}
         titleProps={{ order: 4 }}
         rightSection={
-          <Badge variant="light" color="orange" size="sm">
-            {character.notes.length}
-          </Badge>
+          <Tooltip
+            label="Notatka na dziś"
+            withArrow
+            events={{ focus: true, hover: true, touch: true }}
+          >
+            <ActionIcon
+              size="sm"
+              variant="subtle"
+              color="orange"
+              aria-label="Utwórz lub otwórz dzisiejszą notatkę"
+              onClick={handleOpenTodayNote}
+            >
+              <Pencil size={14} />
+            </ActionIcon>
+          </Tooltip>
         }
       >
         {latestNotes.length === 0 ? (
