@@ -1,4 +1,5 @@
 export const GAME_TOOLTIPS = {
+  // Ogólne tooltipy (poza skillami i cechami).
   gniew:
     "Gniew zaczyna się od 0. Rośnie o 1 po każdym udanym ataku oraz o 1 na początku każdej tury w walce.",
   zycie:
@@ -34,6 +35,57 @@ export const GAME_TOOLTIPS = {
   odwaga:
     "Odporność Bohatera na straszne widoki i sytuacje. Rzut na Odwagę wykonuje się, gdy zostaniesz objęty celem zdolności ze słowem kluczowym „Strach”.",
   odwagaRownanie: "Wyliczane automatycznie: 20 + poziom + 1/2 SPT",
+
+  // Opisy umiejętności (SKILL_REFERENCES).
+  spostrzegawczosc:
+    "Wykrywanie zagrożeń, pułapek i ukrytych szczegółów otoczenia.",
+  "wyczucie-aury":
+    "Pozwala wyczuwać źródła energii magicznej i aurę potężnych istot.",
+  parada: "Reakcyjna obrona w zwarciu przeciw atakom i szarżom.",
+  unik: "Reakcyjne unikanie ataków wymagających przemieszczenia na sąsiednie pole.",
+  koncentracja: "Odporność umysłu i utrzymanie rzucania zdolności pod presją.",
+  wytrzymalosc: "Przeciwstawianie się efektom fizycznym działającym na ciało.",
+  ukrycie: "Skryte poruszanie i znikanie z pola widzenia przeciwników.",
+  "sztuki-walki": "Chwyty i techniki walki wręcz wykonywane bez użycia broni.",
+  akrobatyka:
+    "Koordynacja i zwinność: akrobacje, balans, przeciskanie przez ciasne przejścia.",
+  atletyka: "Sprawność fizyczna: dźwiganie, skoki, wspinaczka i wysiłek.",
+  blefowanie:
+    "Wprowadzanie innych w błąd i kontrolowanie odbioru własnych działań.",
+  jezdziectwo: "Prowadzenie i dosiadanie wierzchowców, także podczas walki.",
+  kuglarstwo:
+    "Precyzja dłoni: kradzież kieszonkowa, ukryte ruchy, sztuczki manualne.",
+  majsterkowanie:
+    "Naprawa i budowa urządzeń oraz obsługa prostych mechanizmów.",
+  mistycyzm:
+    "Wiedza o magii i religii, identyfikacja właściwości magicznych przedmiotów.",
+  odgrywanie:
+    "Sztuka występu i ekspresji: muzyka, aktorstwo i praca z publicznością.",
+  "otwieranie-zamkow": "Pokonywanie zamków i zabezpieczeń bez użycia klucza.",
+  "pierwsza-pomoc":
+    "Opatrywanie ran, leczenie oraz wiedza medyczna o chorobach i lekarstwach.",
+  plywanie:
+    "Poruszanie się w wodzie i przeciwdziałanie zagrożeniom podczas pływania.",
+  rekodzielnictwo:
+    "Tworzenie i naprawa przedmiotów użytkowych oraz prace rzemieślnicze.",
+  przekonywanie:
+    "Negocjacje, mediacje i wpływanie na decyzje rozmówców argumentacją lub charyzmą.",
+  przeszukiwanie:
+    "Wyszukiwanie śladów, ukrytych obiektów i cennych zasobów w otoczeniu.",
+  "sztuka-przetrwania":
+    "Przetrwanie w terenie: orientacja, pozyskiwanie zasobów i radzenie sobie w naturze.",
+  targowanie: "Negocjowanie cen, warunków handlu i opłacalnych umów.",
+  "wiedza-o-swiecie":
+    "Znajomość historii, geografii i realiów świata przydatna w eksploracji i interakcjach.",
+  zastraszanie:
+    "Wywieranie presji psychicznej i wymuszanie informacji lub posłuszeństwa.",
+  "zbieranie-informacji":
+    "Pozyskiwanie użytecznych informacji z rozmów, kontaktów i obserwacji.",
+  zegluga: "Prowadzenie jednostek pływających i wyznaczanie kursu na akwenach.",
+  mbb: "Premia do działań opartych o walkę wręcz i broń białą.",
+  mbs: "Premia do działań opartych o broń strzelecką i dystansową.",
+  sm: "Premia do umiejętności magicznych i skuteczniejszego władania magią.",
+
   trafienieKrytyczne:
     "Szansa na trafienie krytyczne.\n\nRównanie: 10 + 1/5 PER",
   punktyPrzeznaczenia:
@@ -50,6 +102,8 @@ export const GAME_TOOLTIPS = {
     "Wpisz łączną liczbę Punktów Przygotowania wydanych na poszukiwania Herbalizmu. Każde użycie Herbalizmu kosztuje 1 Punkt Przygotowania i trwa 1 godzinę. Ten licznik służy do odblokowywania zadań Zielarza (10/20/40/80).",
   szalenstwo:
     "Podczas swoich podróży, psychika Bohatera może zostać zraniona równie mocno, co jego ciało. Śmierć przyjaciela? Utrata członów drużyny? Niewytłumaczalne zdarzenia? Spotkania z istotami, których moc przekracza wyobrażenia Bohatera? Wiele mroku kryje się w świecie. Postać może w takich sytuacjach musieć wykonać test na Szaleństwo, według tabeli.",
+
+  // Opisy cech.
   ws: "Walka wręcz (WS) odzwierciedla umiejętności postaci w walce bronią białą, jak i bez broni.",
   bs: "Strzelectwo (BS) określa sprawność postaci w posługiwaniu się broniami zasięgowymi, takimi jak: łuk, kusza czy strzelba. Odzwierciedla też celność rzutów istoty.",
   str: "Siła (STR) pozwala postaci na fizyczną manipulację innymi obiektami. Siła zwiększa obrażenia zadawane przez ataki w walce wręcz. Ponadto określa ilość ekwipunku, który postać będzie w stanie unieść.",

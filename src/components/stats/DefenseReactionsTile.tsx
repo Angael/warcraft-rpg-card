@@ -97,6 +97,7 @@ export function DefenseReactionsTile() {
               icon={<Sword size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.chip}
+              tooltip={GAME_TOOLTIPS.parada}
             />
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 6 }}>
@@ -106,6 +107,7 @@ export function DefenseReactionsTile() {
               icon={<Wind size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.chip}
+              tooltip={GAME_TOOLTIPS.unik}
             />
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 6 }}>
@@ -115,6 +117,7 @@ export function DefenseReactionsTile() {
               icon={<Brain size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.chip}
+              tooltip={GAME_TOOLTIPS.koncentracja}
             />
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 6 }}>
@@ -124,6 +127,7 @@ export function DefenseReactionsTile() {
               icon={<Heart size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.chip}
+              tooltip={GAME_TOOLTIPS.wytrzymalosc}
             />
           </Grid.Col>
         </Grid>

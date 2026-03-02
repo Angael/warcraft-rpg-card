@@ -1,3 +1,4 @@
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import type { Characteristic } from "@/types/enums";
 import type { SkillsByKey } from "@/types/schemas/skills";
 
@@ -23,8 +24,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Spostrzegawczość",
     characteristics: ["PER"],
     category: "battle",
-    description:
-      "Wykrywanie zagrożeń, pułapek i ukrytych szczegółów otoczenia.",
+    description: GAME_TOOLTIPS.spostrzegawczosc,
     bonusByRank: [0, 10, 20, 20],
   },
   {
@@ -32,8 +32,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Wyczucie Aury",
     characteristics: ["SPT"],
     category: "battle",
-    description:
-      "Pozwala wyczuwać źródła energii magicznej i aurę potężnych istot.",
+    description: GAME_TOOLTIPS["wyczucie-aury"],
     bonusByRank: [0, 10, 20, 25],
   },
   {
@@ -41,7 +40,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Parada",
     characteristics: ["WS"],
     category: "battle",
-    description: "Reakcyjna obrona w zwarciu przeciw atakom i szarżom.",
+    description: GAME_TOOLTIPS.parada,
     bonusByRank: [0, 10, 20, 20],
   },
   {
@@ -49,8 +48,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Unik",
     characteristics: ["AGY"],
     category: "battle",
-    description:
-      "Reakcyjne unikanie ataków wymagających przemieszczenia na sąsiednie pole.",
+    description: GAME_TOOLTIPS.unik,
     bonusByRank: [0, 10, 15, 15],
   },
   {
@@ -58,7 +56,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Wytrzymałość",
     characteristics: ["STA"],
     category: "battle",
-    description: "Przeciwstawianie się efektom fizycznym działającym na ciało.",
+    description: GAME_TOOLTIPS.wytrzymalosc,
     bonusByRank: [0, 10, 20, 20],
   },
   {
@@ -66,7 +64,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Koncentracja",
     characteristics: ["SPT"],
     category: "battle",
-    description: "Odporność umysłu i utrzymanie rzucania zdolności pod presją.",
+    description: GAME_TOOLTIPS.koncentracja,
     bonusByRank: [0, 10, 20, 20],
   },
   {
@@ -74,7 +72,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Ukrycie",
     characteristics: ["AGY"],
     category: "battle",
-    description: "Skryte poruszanie i znikanie z pola widzenia przeciwników.",
+    description: GAME_TOOLTIPS.ukrycie,
     bonusByRank: [0, 10, 20, 20],
   },
   {
@@ -82,7 +80,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Sztuki Walki",
     characteristics: ["WS"],
     category: "battle",
-    description: "Chwyty i techniki walki wręcz wykonywane bez użycia broni.",
+    description: GAME_TOOLTIPS["sztuki-walki"],
     bonusByRank: [0, 10, 20, 30],
   },
   {
@@ -90,8 +88,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Akrobatyka",
     characteristics: ["AGY"],
     category: "basic",
-    description:
-      "Koordynacja i zwinność: akrobacje, balans, przeciskanie przez ciasne przejścia.",
+    description: GAME_TOOLTIPS.akrobatyka,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -106,7 +103,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Atletyka",
     characteristics: ["STR"],
     category: "basic",
-    description: "Sprawność fizyczna: dźwiganie, skoki, wspinaczka i wysiłek.",
+    description: GAME_TOOLTIPS.atletyka,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -121,8 +118,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Blefowanie",
     characteristics: ["CHA"],
     category: "basic",
-    description:
-      "Wprowadzanie innych w błąd i kontrolowanie odbioru własnych działań.",
+    description: GAME_TOOLTIPS.blefowanie,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -137,7 +133,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Jeździectwo",
     characteristics: ["AGY"],
     category: "basic",
-    description: "Prowadzenie i dosiadanie wierzchowców, także podczas walki.",
+    description: GAME_TOOLTIPS.jezdziectwo,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "Poziom 1: Pozwala powozić i jeździć wierzchem.",
@@ -152,8 +148,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Kuglarstwo",
     characteristics: ["AGY"],
     category: "basic",
-    description:
-      "Precyzja dłoni: kradzież kieszonkowa, ukryte ruchy, sztuczki manualne.",
+    description: GAME_TOOLTIPS.kuglarstwo,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -168,7 +163,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Majsterkowanie",
     characteristics: ["AGY", "INT"],
     category: "basic",
-    description: "Naprawa i budowa urządzeń oraz obsługa prostych mechanizmów.",
+    description: GAME_TOOLTIPS.majsterkowanie,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -183,8 +178,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Mistycyzm",
     characteristics: ["INT"],
     category: "basic",
-    description:
-      "Wiedza o magii i religii, identyfikacja właściwości magicznych przedmiotów.",
+    description: GAME_TOOLTIPS.mistycyzm,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "Poziom 1: Pozwala identyfikować przedmioty magiczne.",
@@ -199,8 +193,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Odgrywanie & Występy",
     characteristics: ["CHA"],
     category: "basic",
-    description:
-      "Sztuka występu i ekspresji: muzyka, aktorstwo i praca z publicznością.",
+    description: GAME_TOOLTIPS.odgrywanie,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -215,7 +208,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Otwieranie zamków",
     characteristics: ["PER"],
     category: "basic",
-    description: "Pokonywanie zamków i zabezpieczeń bez użycia klucza.",
+    description: GAME_TOOLTIPS["otwieranie-zamkow"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -230,8 +223,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Pierwsza pomoc & Medycyna",
     characteristics: ["INT"],
     category: "basic",
-    description:
-      "Opatrywanie ran, leczenie oraz wiedza medyczna o chorobach i lekarstwach.",
+    description: GAME_TOOLTIPS["pierwsza-pomoc"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -246,8 +238,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Pływanie",
     characteristics: ["STA"],
     category: "basic",
-    description:
-      "Poruszanie się w wodzie i przeciwdziałanie zagrożeniom podczas pływania.",
+    description: GAME_TOOLTIPS.plywanie,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -262,8 +253,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Rękodzielnictwo",
     characteristics: ["INT"],
     category: "basic",
-    description:
-      "Tworzenie i naprawa przedmiotów użytkowych oraz prace rzemieślnicze.",
+    description: GAME_TOOLTIPS.rekodzielnictwo,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -278,8 +268,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Przekonywanie & Dyplomacja",
     characteristics: ["INT", "CHA"],
     category: "basic",
-    description:
-      "Negocjacje, mediacje i wpływanie na decyzje rozmówców argumentacją lub charyzmą.",
+    description: GAME_TOOLTIPS.przekonywanie,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -294,8 +283,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Przeszukiwanie",
     characteristics: ["PER"],
     category: "basic",
-    description:
-      "Wyszukiwanie śladów, ukrytych obiektów i cennych zasobów w otoczeniu.",
+    description: GAME_TOOLTIPS.przeszukiwanie,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -310,8 +298,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Sztuka Przetrwania",
     characteristics: ["STA"],
     category: "basic",
-    description:
-      "Przetrwanie w terenie: orientacja, pozyskiwanie zasobów i radzenie sobie w naturze.",
+    description: GAME_TOOLTIPS["sztuka-przetrwania"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -326,7 +313,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Targowanie",
     characteristics: ["CHA"],
     category: "basic",
-    description: "Negocjowanie cen, warunków handlu i opłacalnych umów.",
+    description: GAME_TOOLTIPS.targowanie,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -341,8 +328,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Wiedza o Świecie",
     characteristics: ["INT"],
     category: "basic",
-    description:
-      "Znajomość historii, geografii i realiów świata przydatna w eksploracji i interakcjach.",
+    description: GAME_TOOLTIPS["wiedza-o-swiecie"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -357,8 +343,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Zastraszanie & Przesłuchiwanie",
     characteristics: ["CHA", "STR"],
     category: "basic",
-    description:
-      "Wywieranie presji psychicznej i wymuszanie informacji lub posłuszeństwa.",
+    description: GAME_TOOLTIPS.zastraszanie,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -373,8 +358,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Zbieranie Informacji",
     characteristics: ["CHA", "INT"],
     category: "basic",
-    description:
-      "Pozyskiwanie użytecznych informacji z rozmów, kontaktów i obserwacji.",
+    description: GAME_TOOLTIPS["zbieranie-informacji"],
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -389,8 +373,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Żegluga & Nawigacja",
     characteristics: ["PER"],
     category: "basic",
-    description:
-      "Prowadzenie jednostek pływających i wyznaczanie kursu na akwenach.",
+    description: GAME_TOOLTIPS.zegluga,
     bonusByRank: [...BASIC_BONUS_BY_RANK],
     effectByRank: [
       "",
@@ -405,7 +388,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Mistrzostwo Broni Białej (MBB)",
     characteristics: [],
     category: "advanced",
-    description: "Premia do działań opartych o walkę wręcz i broń białą.",
+    description: GAME_TOOLTIPS.mbb,
     bonusByRank: [0, 10, 20, 30],
   },
   {
@@ -413,7 +396,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Mistrzostwo Broni Strzeleckiej (MBS)",
     characteristics: [],
     category: "advanced",
-    description: "Premia do działań opartych o broń strzelecką i dystansową.",
+    description: GAME_TOOLTIPS.mbs,
     bonusByRank: [0, 10, 20, 30],
   },
   {
@@ -421,8 +404,7 @@ export const SKILL_REFERENCES: SkillReference[] = [
     name: "Sztuka Magiczna (SM)",
     characteristics: [],
     category: "advanced",
-    description:
-      "Premia do umiejętności magicznych i skuteczniejszego władania magią.",
+    description: GAME_TOOLTIPS.sm,
     bonusByRank: [0, 10, 20, 30],
   },
 ];
