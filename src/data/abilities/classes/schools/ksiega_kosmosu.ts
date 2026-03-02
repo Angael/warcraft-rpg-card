@@ -35,8 +35,13 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
     plaszcz_mglawicy: {
       id: "school:ksiega_kosmosu:plaszcz_mglawicy",
       name: "Płaszcz Mgławicy",
-      description:
-        "Otaczasz się niebiańską opoką, która zapewnia Ci 15% szansy na blok lub zwiększa twoją obecną szansę na blok o +7%.",
+      description: `Otaczasz się niebiańską opoką, która zapewnia Ci 15% szansy na blok lub zwiększa twoją obecną szansę na blok o +7%.
+
+Typ: natychmiastowe, wzmocnienie
+Czas rzucania: 1 tura
+Czas działania: 1 godzina
+Koszt: 2 KM, 4 Energii
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -44,8 +49,13 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
     kolapsar: {
       id: "school:ksiega_kosmosu:kolapsar",
       name: "Kolapsar",
-      description:
-        "[Wymagania: (mag): zdolność „Tajemny Wybuch] Wzmacniasz swój następny „Tajemny Wybuch” mocą zapadającej się gwiazdy. Zada ona obrażenia przebijające, które dodatkowo będą wzmocnione o +2d4 obrażeń.",
+      description: `[Wymagania: (mag): zdolność „Tajemny Wybuch] Wzmacniasz swój następny „Tajemny Wybuch” mocą zapadającej się gwiazdy. Zada ona obrażenia przebijające, które dodatkowo będą wzmocnione o +2d4 obrażeń.
+
+Typ: wzmocnienie, przebijające
+Obrażenia: +2d4 [Magia Tajemna]
+Czas rzucania: darmowa
+Koszt: 1 KM
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 2,
@@ -53,8 +63,13 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
     manipulacja_energia_prozni: {
       id: "school:ksiega_kosmosu:manipulacja_energia_prozni",
       name: "Manipulacja Energią Próżni",
-      description:
-        "Wytwarzasz obszar zmienionej energii próżni, w którego centrum znajdujesz się (w momencie wytworzenia, obszar nie przesuwa się jednak wraz z ruchami Konstelara). Granice obszaru stanowią niestabilne fluktuacje Magii Tajemnej – każda istota, która pragnie wejść lub opuścić strefę, musi zdać test na Wytrzymałość – jeśli nie zda otrzymuje 3d6+1/20 INT natychmiastowych obrażeń przebijających, jeśli zaś zda otrzymuje połowę tych obrażeń. Sam obszar wewnątrz, może być przez Ciebie zmodyfikowany – przy rzuceniu, wybierz 2 z poniższych efektów, by objąć nimi wnętrze obszaru: - wszystkie istoty zaczynające swoją turę na obszarze strefy, regenerują dodatkowo 1 punkt Energii - wszystkie istoty zaczynające swoją turę na obszarze strefy, tracą 1 punkt Energii (nie dotyczy Konstelara) - wszystkie istoty zaczynające swoją turę na obszarze strefy, zyskują spowolnienie (1,1) (nie dotyczy Konstelara) - na początku każdej kolejki inicjatywy na obszarze strefy dochodzi do wybuchu energii tajemnej. Każda obecna istota musi wykonać test na „Koncentrację” - jeśli nie zda, otrzymuje 2d4 natychmiastowych obrażeń prawdziwych, jeśli zda otrzymuje połowę tej wartości (nie dotyczy Konstelara) - zmniejsza szansę na sukces wszystkich akcji i reakcji (z wyjątkiem reakcji darmowych, jak np. „blok”) istot przebywających na obszarze o -15 (nie dotyczy Konstelara) Jeśli Konstelar opuści obszar zdolności przed jej zakończeniem, zdolność przestaje działać.",
+      description: `Wytwarzasz obszar zmienionej energii próżni, w którego centrum znajdujesz się (w momencie wytworzenia, obszar nie przesuwa się jednak wraz z ruchami Konstelara). Granice obszaru stanowią niestabilne fluktuacje Magii Tajemnej – każda istota, która pragnie wejść lub opuścić strefę, musi zdać test na Wytrzymałość – jeśli nie zda otrzymuje 3d6+1/20 INT natychmiastowych obrażeń przebijających, jeśli zaś zda otrzymuje połowę tych obrażeń. Sam obszar wewnątrz, może być przez Ciebie zmodyfikowany – przy rzuceniu, wybierz 2 z poniższych efektów, by objąć nimi wnętrze obszaru: - wszystkie istoty zaczynające swoją turę na obszarze strefy, regenerują dodatkowo 1 punkt Energii - wszystkie istoty zaczynające swoją turę na obszarze strefy, tracą 1 punkt Energii (nie dotyczy Konstelara) - wszystkie istoty zaczynające swoją turę na obszarze strefy, zyskują spowolnienie (1,1) (nie dotyczy Konstelara) - na początku każdej kolejki inicjatywy na obszarze strefy dochodzi do wybuchu energii tajemnej. Każda obecna istota musi wykonać test na „Koncentrację” - jeśli nie zda, otrzymuje 2d4 natychmiastowych obrażeń prawdziwych, jeśli zda otrzymuje połowę tej wartości (nie dotyczy Konstelara) - zmniejsza szansę na sukces wszystkich akcji i reakcji (z wyjątkiem reakcji darmowych, jak np. „blok”) istot przebywających na obszarze o -15 (nie dotyczy Konstelara) Jeśli Konstelar opuści obszar zdolności przed jej zakończeniem, zdolność przestaje działać.
+
+Typ: natychmiastowe, obszarowe (33)
+Czas rzucania: 1 tura
+Czas działania: 1 minuta
+Koszt: 2 KM, 6 Energii
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -62,8 +77,13 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
     supernowa: {
       id: "school:ksiega_kosmosu:supernowa",
       name: "Supernowa",
-      description:
-        "[jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU] Zbierasz energię kosmosu, by imitować wybuch gwiazdy. Zdolność po użyciu posiada 3 etapy: po użyciu, zadajesz natychmiastowe obrażenia prawdziwe na obszarze rozbłysku. Następnie, do swojej kolejnej tury pokrywasz się oślepiającym światłem dającym Ochronę (10). Na początku kolejnej tury, znikasz, niczym upadła gwiazda – możesz wykonać darmowy test na „Ukrycie”, nawet na otwartym terenie (Ukrycie magiczne).",
+      description: `[jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU] Zbierasz energię kosmosu, by imitować wybuch gwiazdy. Zdolność po użyciu posiada 3 etapy: po użyciu, zadajesz natychmiastowe obrażenia prawdziwe na obszarze rozbłysku. Następnie, do swojej kolejnej tury pokrywasz się oślepiającym światłem dającym Ochronę (10). Na początku kolejnej tury, znikasz, niczym upadła gwiazda – możesz wykonać darmowy test na „Ukrycie”, nawet na otwartym terenie (Ukrycie magiczne).
+
+Typ: natychmiastowe, rozbłysk, ochrona (10)
+Obrażenia: 1d8+1/10 INT [Magia Tajemna]
+Czas rzucania: 1 tura
+Koszt: 1 KM, 4 Energii
+Szansa: UM-5`,
       isPassive: false,
       puCost: 3,
       krag: 2,

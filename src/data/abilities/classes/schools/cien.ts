@@ -8,8 +8,14 @@ export const SCHOOL_CIEN = {
     uderzenie_umyslu: {
       id: "school:cien:uderzenie_umyslu",
       name: "Uderzenie umysłu",
-      description:
-        "Kapłan atakuje umysł wroga. Cel musi wykonać darmowy test na „Koncentrację” – jeśli nie zda, obrażenia zdolności rosną do 150%. Nie działa przeciwko obiektom nieożywionym [w tym Konstruktom]. Obrażenia względem Nieumarłych są zmniejszone o połowę.",
+      description: `Kapłan atakuje umysł wroga. Cel musi wykonać darmowy test na „Koncentrację” – jeśli nie zda, obrażenia zdolności rosną do 150%. Nie działa przeciwko obiektom nieożywionym [w tym Konstruktom]. Obrażenia względem Nieumarłych są zmniejszone o połowę.
+
+Typ: natychmiastowe, przebijające
+Obrażenia: 1d6+1/15 SPT [Cień]
+Zasięg: 12+1/20 PER
+Koszt: 2 Energii
+Czas rzucania: 1 Tura
+Szansa: UM + 15`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -17,8 +23,13 @@ export const SCHOOL_CIEN = {
     cien_wejrzenie_w_cienie: {
       id: "school:cien:cien_wejrzenie_w_cienie",
       name: "Wejrzenie w cienie",
-      description:
-        "[Wymagania: 5 PU wydane na zdolności z księgi Cienia] Kapłan pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
+      description: `[Wymagania: 5 PU wydane na zdolności z księgi Cienia] Kapłan pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
+
+Typ: wzmocnienie
+Zasięg: 15+1/20 PER
+Koszt: 1 Energii, wstrzymuje bazową regenerację Energii
+Czas rzucania: 0,5 tury
+Szansa: UM + 15`,
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -26,8 +37,13 @@ export const SCHOOL_CIEN = {
     cisza: {
       id: "school:cien:cisza",
       name: "Cisza",
-      description:
-        "Wytwarzasz magiczną strefę, która pochłania wszelki dźwięk. Na początku każdej tury przebywania na obszarze zaklęcia, istoty będą musiały zdać darmowy test na koncentrację albo zostaną Wyciszone na 1 turę. Strefa utrzymuje się przez 10 tur (licząc od kolejnej tury Kapłana, do końca ostatniej tury).",
+      description: `Wytwarzasz magiczną strefę, która pochłania wszelki dźwięk. Na początku każdej tury przebywania na obszarze zaklęcia, istoty będą musiały zdać darmowy test na koncentrację albo zostaną Wyciszone na 1 turę. Strefa utrzymuje się przez 10 tur (licząc od kolejnej tury Kapłana, do końca ostatniej tury).
+
+Typ: natychmiastowe, obszarowe (6), wyciszenie (1)
+Zasięg: 12+1/10 PER
+Koszt: 4 Energii
+Czas rzucania: 0,5 tury
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -35,8 +51,15 @@ export const SCHOOL_CIEN = {
     uzdrowienie_cieni: {
       id: "school:cien:uzdrowienie_cieni",
       name: "Uzdrowienie Cieni",
-      description:
-        "Koncentrujesz w celu Energię Cienia, która go leczy, lecz zadaje również prawdziwe obrażenia w czasie. Obrażenia w czasie mogą się kumulować.",
+      description: `Koncentrujesz w celu Energię Cienia, która go leczy, lecz zadaje również prawdziwe obrażenia w czasie. Obrażenia w czasie mogą się kumulować.
+
+Typ: natychmiastowe, obrażenia w czasie (2), prawdziwe
+Wartość leczenia: 1d12-1+1/20 CHA
+Obrażenia: 2 [mogą się kumulować]
+Czas rzucania: 0,5 tury
+Koszt: 2 Energii
+Zasięg: 10+1/20 PER
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -44,8 +67,12 @@ export const SCHOOL_CIEN = {
     zanikanie: {
       id: "school:cien:zanikanie",
       name: "Zanikanie",
-      description:
-        "Otaczasz się mrokiem. Otrzymujesz +1 Pancerza do początku kolejnej tury. Na początku następnej tury wchodzisz w Ukrycie magiczne. Ukrycie to utrzymuje się maksymalnie przez 5 tur (30 sekund).",
+      description: `Otaczasz się mrokiem. Otrzymujesz +1 Pancerza do początku kolejnej tury. Na początku następnej tury wchodzisz w Ukrycie magiczne. Ukrycie to utrzymuje się maksymalnie przez 5 tur (30 sekund).
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 2 Energii
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -53,8 +80,13 @@ export const SCHOOL_CIEN = {
     kontrola_cieni: {
       id: "school:cien:kontrola_cieni",
       name: "Kontrola Cieni",
-      description:
-        "Możesz kontrolować ruchy cieni na powierzchniach. Cienie będą uginać się do twojej woli przez czas rzucania zaklęcia. Możesz w dowolnym momencie przestać je kontrolować.",
+      description: `Możesz kontrolować ruchy cieni na powierzchniach. Cienie będą uginać się do twojej woli przez czas rzucania zaklęcia. Możesz w dowolnym momencie przestać je kontrolować.
+
+Typ: natychmiastowe
+Zasięg: 12+1/20 PER
+Czas rzucania: 1 tura
+Koszt: wstrzymuje bazową regenerację Energii na okres kontroli
+Szansa: UM + 20`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -62,8 +94,14 @@ export const SCHOOL_CIEN = {
     macki_pustki: {
       id: "school:cien:macki_pustki",
       name: "Macki Pustki",
-      description:
-        "Przywołujesz z innego wymiaru macki, które wystrzeliwują i zadają wrogowi obrażenia prawdziwe i powodują jego spętanie. Po zakończeniu efektu spętania, Macki dalej pozostają na celu powodując jego spowolnienie. Jeśli cel zginie lub straci przytomność będąc pod wpływem spowolnienia lub spętania wywołanych tą zdolnością, Macka wystrzeli w wybrany cel w zasięgu. Jedna Macka może dokonać takiego przeskoku maksymalnie 4 razy.",
+      description: `Przywołujesz z innego wymiaru macki, które wystrzeliwują i zadają wrogowi obrażenia prawdziwe i powodują jego spętanie. Po zakończeniu efektu spętania, Macki dalej pozostają na celu powodując jego spowolnienie. Jeśli cel zginie lub straci przytomność będąc pod wpływem spowolnienia lub spętania wywołanych tą zdolnością, Macka wystrzeli w wybrany cel w zasięgu. Jedna Macka może dokonać takiego przeskoku maksymalnie 4 razy.
+
+Typ: pocisk, prawdziwe, spętanie, spowolnienie (1,2), klątwa (2)
+Obrażenia: 1d6+1/20 CHA [Cień]
+Zasięg: 12+1/20 PER
+Koszt: 4 Energii
+Czas rzucania: 0,5 tury
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -80,8 +118,12 @@ export const SCHOOL_CIEN = {
     objecia_wampiryzmu: {
       id: "school:cien:objecia_wampiryzmu",
       name: "Objęcia Wampiryzmu",
-      description:
-        "Kolejna zdolność typu Pocisk lub Natychmiastowe, jaką spróbujesz rzucić, przywróci Ci punkty Życia o wartości 50% zadanych obrażeń [nie uwzględniając Pancerza czy Odporności na Magię]. Można użyć raz na turę.",
+      description: `Kolejna zdolność typu Pocisk lub Natychmiastowe, jaką spróbujesz rzucić, przywróci Ci punkty Życia o wartości 50% zadanych obrażeń [nie uwzględniając Pancerza czy Odporności na Magię]. Można użyć raz na turę.
+
+Typ: wzmocnienie
+Koszt: 3 Energii
+Czas rzucania: darmowe
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -89,8 +131,14 @@ export const SCHOOL_CIEN = {
     pocisk_pustki: {
       id: "school:cien:pocisk_pustki",
       name: "Pocisk Pustki",
-      description:
-        "Potężny pocisk negatywnej Energii, który niszczy materię celu.",
+      description: `Potężny pocisk negatywnej Energii, który niszczy materię celu.
+
+Typ: pocisk
+Obrażenia: 1d12 + 1/10 SPT [Cień]
+Zasięg: 12+1/20 PER
+Koszt: 3 Energii
+Czas rzucania: 1 Tura
+Szansa: UM + 7`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -98,8 +146,12 @@ export const SCHOOL_CIEN = {
     kradziez_mysli: {
       id: "school:cien:kradziez_mysli",
       name: "Kradzież Myśli",
-      description:
-        "Pozwala Ci wejść do umysłu istoty i odczytać jej myśli. Im więcej stopni sukcesu, tym głębsze myśli można odczytać. Jeśli cel spodziewa się ataku, może wykonać rzut przeciwstawny na Ducha (SPT - twoje stopnie sukcesu). Cel będzie czuł, że coś się dzieje i może wyczuć rzucającego „Wyczuciem Aury” lub innymi umiejętnościami czy zdolnościami.",
+      description: `Pozwala Ci wejść do umysłu istoty i odczytać jej myśli. Im więcej stopni sukcesu, tym głębsze myśli można odczytać. Jeśli cel spodziewa się ataku, może wykonać rzut przeciwstawny na Ducha (SPT - twoje stopnie sukcesu). Cel będzie czuł, że coś się dzieje i może wyczuć rzucającego „Wyczuciem Aury” lub innymi umiejętnościami czy zdolnościami.
+
+Typ: natychmiastowe
+Koszt: 1 Energii
+Czas rzucania: 1 tura
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -107,8 +159,11 @@ export const SCHOOL_CIEN = {
     mroczne_wizje: {
       id: "school:cien:mroczne_wizje",
       name: "Mroczne Wizje",
-      description:
-        "Pozwala Ci zsyłać na umysł istoty straszne wizje. W zależności od ilości stopni sukcesu możesz częściowo kontrolować ich treść. Istota musi zdać test na Odwagę. Jeśli zawiedzie, przez kolejne 6+1d6 godzin będzie rozkojarzona (w walce jej szansa na sukces wszystkich akcji będzie obniżona o 5+1/20 INT). Jeśli Wizje były zesłane w czasie snu, będą się utrzymywały 2 razy dłużej. Kapłan musiał spojrzeć danej istocie w oczy (przynajmniej raz w przeciągu 7 dni), by móc zesłać na nią wizje.",
+      description: `Pozwala Ci zsyłać na umysł istoty straszne wizje. W zależności od ilości stopni sukcesu możesz częściowo kontrolować ich treść. Istota musi zdać test na Odwagę. Jeśli zawiedzie, przez kolejne 6+1d6 godzin będzie rozkojarzona (w walce jej szansa na sukces wszystkich akcji będzie obniżona o 5+1/20 INT). Jeśli Wizje były zesłane w czasie snu, będą się utrzymywały 2 razy dłużej. Kapłan musiał spojrzeć danej istocie w oczy (przynajmniej raz w przeciągu 7 dni), by móc zesłać na nią wizje.
+
+Koszt: wstrzymuje regenerację Energii na okres rzucania
+Czas rzucania: 30 minut
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -116,8 +171,12 @@ export const SCHOOL_CIEN = {
     krzyk_umyslow: {
       id: "school:cien:krzyk_umyslow",
       name: "Krzyk Umysłów",
-      description:
-        "Wysyła pocisk psychicznej energii, który wywołuje u wszystkich wrogów wokół Kapłana test na Odwagę.",
+      description: `Wysyła pocisk psychicznej energii, który wywołuje u wszystkich wrogów wokół Kapłana test na Odwagę.
+
+Typ: natychmiastowe, rozbłysk, strach (0)
+Koszt: 3 Energii
+Czas rzucania: 0,5 tury
+Szansa: UM + 5`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -125,8 +184,14 @@ export const SCHOOL_CIEN = {
     cienisty_stwor: {
       id: "school:cien:cienisty_stwor",
       name: "Cienisty Stwór",
-      description:
-        "Przywołujesz bestię z odmętów Pustki, która przez okres przywołania może atakować twoich wrogów. Można kontrolować maksymalnie 1 Stwora na raz.",
+      description: `Przywołujesz bestię z odmętów Pustki, która przez okres przywołania może atakować twoich wrogów. Można kontrolować maksymalnie 1 Stwora na raz.
+
+Typ: przywołanie
+Czas rzucania: 1 tura
+Czas przywołania: 3+1/20 SPT tur
+Koszt: 6 Energii
+Zasięg: 12
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -134,8 +199,13 @@ export const SCHOOL_CIEN = {
     szalenstwo_cieni: {
       id: "school:cien:szalenstwo_cieni",
       name: "Szaleństwo Cieni",
-      description:
-        "Atakujesz umysł wybranej istroty (musi być istotą obdarzoną wolą). Ty i cel wykonujecie przeciwstawny rzut na Ducha (SPT) - jeśli Kapłan osiągnie więcej stopni sukcesu, cel wykona atak lub strzał podstawowy (zależnie od dzierżonej przez siebie broni) w najbliższą istotę i straci 0,5 tury ze swojej najbliższej tury - jeśli cel zdolności sąsiaduje z więcej niż 1 istotą, o wyborze decyduje losowanie. Użycie na celu korzystającym z broni do walki wręcz bez innych istot w zasięgu broni skutkuje utratą 0,5 tury celu bez wykonania ataku. Można objąć jeden cel nie częściej niż raz na 4 tury.",
+      description: `Atakujesz umysł wybranej istroty (musi być istotą obdarzoną wolą). Ty i cel wykonujecie przeciwstawny rzut na Ducha (SPT) - jeśli Kapłan osiągnie więcej stopni sukcesu, cel wykona atak lub strzał podstawowy (zależnie od dzierżonej przez siebie broni) w najbliższą istotę i straci 0,5 tury ze swojej najbliższej tury - jeśli cel zdolności sąsiaduje z więcej niż 1 istotą, o wyborze decyduje losowanie. Użycie na celu korzystającym z broni do walki wręcz bez innych istot w zasięgu broni skutkuje utratą 0,5 tury celu bez wykonania ataku. Można objąć jeden cel nie częściej niż raz na 4 tury.
+
+Typ: natychmiastowe
+Koszt: 4 Energii
+Czas rzucania: 0,5 tury
+Zasięg: 8+1/20 SPT
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -143,8 +213,14 @@ export const SCHOOL_CIEN = {
     slowo_cienia_smierc: {
       id: "school:cien:slowo_cienia_smierc",
       name: "Słowo Cienia: Śmierć",
-      description:
-        "Wyzwalasz wewnątrz istoty wybuch energii pustki, który razi zarówno jej ciało i duszę. Nie można użyć na istotach nieposiadających duszy czy jej odpowiednika. Jeśli cel straci przytomność w wyniku obrażeń tej zdolności, zdolność podwoi swoje obrażenia. Jeśli cel pozostaje przytomny po otrzymaniu obrażeń tej zdolności, Kapłan otrzyma równowartość tych obrażeń. Jeśli postać używająca zdolności ma mniej niż 50 Punktów Szaleństwa, zdolność wygeneruje jej 1d4+2 punktów Szaleństwa. Można użyć na celu maksymalnie raz na dzień.",
+      description: `Wyzwalasz wewnątrz istoty wybuch energii pustki, który razi zarówno jej ciało i duszę. Nie można użyć na istotach nieposiadających duszy czy jej odpowiednika. Jeśli cel straci przytomność w wyniku obrażeń tej zdolności, zdolność podwoi swoje obrażenia. Jeśli cel pozostaje przytomny po otrzymaniu obrażeń tej zdolności, Kapłan otrzyma równowartość tych obrażeń. Jeśli postać używająca zdolności ma mniej niż 50 Punktów Szaleństwa, zdolność wygeneruje jej 1d4+2 punktów Szaleństwa. Można użyć na celu maksymalnie raz na dzień.
+
+Typ: natychmiastowe, przebijające
+Obrażenia: 2d6+1/2 poziomu [Cień]
+Zasięg: 12+1/20 PER
+Koszt: 8 Energii, 1 Punkt Przygotowania
+Czas rzucania: 0,5 tury
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -152,8 +228,14 @@ export const SCHOOL_CIEN = {
     slowo_cienia_bol: {
       id: "school:cien:slowo_cienia_bol",
       name: "Słowo Cienia: Ból",
-      description:
-        "Nakładasz na wroga klątwę, która zadaje mu na początku jego tury 3 punkty prawdziwych obrażeń i zmniejsza szansę na sukces pierwszej akcji w turze o 10. Otrzymuje 1 obrażeń więcej od wszystkich pozostałych akcji ofensywnych rzucającego. Można użyć obok innej akcji typu „Zdolność” w turze. Można użyć raz na 4 tury.",
+      description: `Nakładasz na wroga klątwę, która zadaje mu na początku jego tury 3 punkty prawdziwych obrażeń i zmniejsza szansę na sukces pierwszej akcji w turze o 10. Otrzymuje 1 obrażeń więcej od wszystkich pozostałych akcji ofensywnych rzucającego. Można użyć obok innej akcji typu „Zdolność” w turze. Można użyć raz na 4 tury.
+
+Typ: natychmiastowe, klątwa (4), obrażenia w czasie (4), prawdziwe
+Obrażenia: 3 punkty prawdziwych obrażeń [Cień]
+Zasięg: 12+1/20 PER
+Koszt: 3 Energii
+Czas rzucania: 0,5 tury
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -179,8 +261,12 @@ export const SCHOOL_CIEN = {
     dyspersja: {
       id: "school:cien:dyspersja",
       name: "Dyspersja",
-      description:
-        "Rozpraszasz swoją fizyczną postać. Przez tę i 2 kolejne tury otrzymujesz jedynie 25% obrażeń, ale nie możesz rzucać zdolności ani wykonywać jakichkolwiek akcji ofensywnych. W tym czasie, nie blokujesz przejścia przez pole, oraz jesteś w stanie przechodzić przez przestrzenie dwukrotnie mniejsze od twojej fizycznej postaci.",
+      description: `Rozpraszasz swoją fizyczną postać. Przez tę i 2 kolejne tury otrzymujesz jedynie 25% obrażeń, ale nie możesz rzucać zdolności ani wykonywać jakichkolwiek akcji ofensywnych. W tym czasie, nie blokujesz przejścia przez pole, oraz jesteś w stanie przechodzić przez przestrzenie dwukrotnie mniejsze od twojej fizycznej postaci.
+
+Typ: natychmiastowe
+Koszt: 3 Energii
+Czas rzucania: darmowe
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -197,8 +283,13 @@ export const SCHOOL_CIEN = {
     bomba_umyslu: {
       id: "school:cien:bomba_umyslu",
       name: "Bomba Umysłu",
-      description:
-        "Wystrzeliwujesz we istotę cienie, które oplątują się wokół niego. Po upływie 2 kolejnych tur celu, cienie wyzwolą się, wywołując u celu i wszystkich istot na obszarze rozbłysku wokół niego test na Ogłuszenie (10).",
+      description: `Wystrzeliwujesz we istotę cienie, które oplątują się wokół niego. Po upływie 2 kolejnych tur celu, cienie wyzwolą się, wywołując u celu i wszystkich istot na obszarze rozbłysku wokół niego test na Ogłuszenie (10).
+
+Typ: pocisk, klątwa
+Koszt: 3 Energii
+Czas rzucania: 0,5 tury
+Zasięg: 10
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 3,

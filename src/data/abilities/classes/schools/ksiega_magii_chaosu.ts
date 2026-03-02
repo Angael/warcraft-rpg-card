@@ -35,8 +35,13 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
     aura_plomieni: {
       id: "school:ksiega_magii_chaosu:aura_plomieni",
       name: "Aura Płomieni",
-      description:
-        "Otaczasz się Aurą Płomieni, która na koniec tury zadaje obrażenia prawdziwe wszystkim istotom wokół Ciebie.",
+      description: `Otaczasz się Aurą Płomieni, która na koniec tury zadaje obrażenia prawdziwe wszystkim istotom wokół Ciebie.
+
+Typ: wzmocnienie, prawdziwe, rozbłysk, podtrzymywane (5)
+Obrażenia: 1/20 INT [Fel]
+Czas rzucania: 0,5 tury (aktywacja); darmowa (podtrzymanie)
+Koszt: 2 Energii (aktywacja) +1 Energii na początku każdej tury (podtrzymanie)
+Szansa: UM + 10 (aktywacja), UM + 20 (na początku każdej tury – podtrzymanie)`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -44,8 +49,13 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
     wzmocnienie_postrzegania: {
       id: "school:ksiega_magii_chaosu:wzmocnienie_postrzegania",
       name: "Wzmocnienie Postrzegania",
-      description:
-        "Wypuszczasz w otaczające Cię środowisko Falę Fel, polepszając twój „wzrok” wobec wszystkich obiektów i istot w zasięgu jej wpływu. Do końca tury, twoja szansa na trafienie wrogów przy pomocy ataku podstawowego jest większa o 10+1/10 INT. Niepowodzenie na rzucie pochłania cały koszt Energii. Można używać by wykryć Ukryte cele w zasięgu. Można użyć raz na turę.",
+      description: `Wypuszczasz w otaczające Cię środowisko Falę Fel, polepszając twój „wzrok” wobec wszystkich obiektów i istot w zasięgu jej wpływu. Do końca tury, twoja szansa na trafienie wrogów przy pomocy ataku podstawowego jest większa o 10+1/10 INT. Niepowodzenie na rzucie pochłania cały koszt Energii. Można używać by wykryć Ukryte cele w zasięgu. Można użyć raz na turę.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 1 Energii
+Zasięg: 10+1/10 INT
+Szansa: UM + 5`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -80,8 +90,13 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
     klatwa_slabosci: {
       id: "school:ksiega_magii_chaosu:klatwa_slabosci",
       name: "Klątwa Słabości",
-      description:
-        "Osłabiasz wroga swoją magią. W najbliższej turze, wszystkie jego obrażenia będą zmniejszone o 1+1/5 poziomu. Można objąć jeden cel nie częściej niż raz na 4 tury.",
+      description: `Osłabiasz wroga swoją magią. W najbliższej turze, wszystkie jego obrażenia będą zmniejszone o 1+1/5 poziomu. Można objąć jeden cel nie częściej niż raz na 4 tury.
+
+Typ: natychmiastowe
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Zasięg: 10+1/20 PER
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -107,8 +122,14 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
     promien_zaglady: {
       id: "school:ksiega_magii_chaosu:promien_zaglady",
       name: "Promień Zagłady",
-      description:
-        "Wystrzeliwujesz promień Fel, który zadaje obrażenia wszystkim w linii. W pierwszej turze zbierasz w sobie Energię, natomiast w kolejnych turach zadajesz wszystkim celom w ustalonej przez Ciebie wcześniej linii dotkliwe obrażenia. Istoty duże i większe, przez które promień przechodzi na wylot otrzymują 150% obrażeń. Przemieszczenie się przerywa efekt podtrzymania.",
+      description: `Wystrzeliwujesz promień Fel, który zadaje obrażenia wszystkim w linii. W pierwszej turze zbierasz w sobie Energię, natomiast w kolejnych turach zadajesz wszystkim celom w ustalonej przez Ciebie wcześniej linii dotkliwe obrażenia. Istoty duże i większe, przez które promień przechodzi na wylot otrzymują 150% obrażeń. Przemieszczenie się przerywa efekt podtrzymania.
+
+Typ: pocisk, przeszycie, podtrzymywane (2)
+Obrażenia: 1d12+1+1/10 INT [Fel]
+Zasięg: 5+1/20 PER
+Czas rzucania: 0,5 tury (przygotowanie) / 1 tura (aktywacja i podtrzymywanie)
+Koszt: 4 Energii (aktywacja) / 3 Energii (podtrzymywanie)
+Szansa: UM (aktywacja), UM+10 (podtrzymywanie)`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -116,8 +137,13 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
     nova_spaczenia: {
       id: "school:ksiega_magii_chaosu:nova_spaczenia",
       name: "Nova Spaczenia",
-      description:
-        "Zbierasz wokół siebie Energię Fel, która zwiększa twój Pancerz o 1 do początku następnej tury. Na początku twojej następnej tury Upadła Magia uwalnia się i zadaje obrażenia wszystkim istotom wokół ciebie.",
+      description: `Zbierasz wokół siebie Energię Fel, która zwiększa twój Pancerz o 1 do początku następnej tury. Na początku twojej następnej tury Upadła Magia uwalnia się i zadaje obrażenia wszystkim istotom wokół ciebie.
+
+Typ: wzmocnienie, natychmiastowe, rozbłysk
+Obrażenia: 1d8+1/20 INT [Fel]
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -143,8 +169,12 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
     demoniczny_ped: {
       id: "school:ksiega_magii_chaosu:demoniczny_ped",
       name: "Demoniczny Pęd",
-      description:
-        "Kolejna akcja „Bieg” (w tej turze) wymaga jedynie 0,5 tury. Można użyć raz na turę. Kolejny atak podstawowy po wykonaniu tej akcji „Bieg” zyskuje bonusy jednakowe, jak te zapewniane przez Szarżę.",
+      description: `Kolejna akcja „Bieg” (w tej turze) wymaga jedynie 0,5 tury. Można użyć raz na turę. Kolejny atak podstawowy po wykonaniu tej akcji „Bieg” zyskuje bonusy jednakowe, jak te zapewniane przez Szarżę.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 3 Energii, 1 punkt Kondycji
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -152,8 +182,14 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
     ostrzal_spaczonej_magii: {
       id: "school:ksiega_magii_chaosu:ostrzal_spaczonej_magii",
       name: "Ostrzał Spaczonej Magii",
-      description:
-        "Wystrzeliwujesz w cel serię pocisków z energii Fel. Jeśli co najmniej 3 z nich zadadzą obrażenia celowi (wykonano rzut na obrażenia), możesz wyprowadzić w ten cel darmowy atak podstawowy (w tej lub następnej turze). Za każdym razem, kiedy zadajesz obrażenia atakiem podstawowym (wykonano rzut na obrażenia), zmniejsza koszt Energii kolejnego „Ostrzału Spaczonej Magii” o 1 (efekt resetuje się po minucie poza walką).",
+      description: `Wystrzeliwujesz w cel serię pocisków z energii Fel. Jeśli co najmniej 3 z nich zadadzą obrażenia celowi (wykonano rzut na obrażenia), możesz wyprowadzić w ten cel darmowy atak podstawowy (w tej lub następnej turze). Za każdym razem, kiedy zadajesz obrażenia atakiem podstawowym (wykonano rzut na obrażenia), zmniejsza koszt Energii kolejnego „Ostrzału Spaczonej Magii” o 1 (efekt resetuje się po minucie poza walką).
+
+Typ: pocisk, grad (4)
+Obrażenia: 1d8+1/10 INT
+Czas rzucania: 0,5 tury
+Koszt: 10 Energii
+Zasięg: 10+1/20 PER
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -161,8 +197,14 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
     ciecia_chaosu: {
       id: "school:ksiega_magii_chaosu:ciecia_chaosu",
       name: "Cięcia Chaosu",
-      description:
-        "Skaczesz pomiędzy celami będącymi w zasięgu, wykonując w każdego z nich ataki podstawowe (osobny rzut na trafienie za każdy atak). Można zaatakować w ten sposób maksymalnie 1+1/10 AGY celów. Nie można skoczyć ponownie do tego samego celu podczas jednego użycia. Skoki nie generują ataków okazji. Zasięg skoku liczy się do celu najbliższego ataku (pierwszy atak od siebie, kolejne od poprzedniego celu). Można doskakiwać do celów obok których nie ma wolnego pola, o ile pozostaje nad nim przestrzeń, zdolna pomieścić użytkownika. Ostatni cel zdolności musi mieć obok siebie wolne pole.",
+      description: `Skaczesz pomiędzy celami będącymi w zasięgu, wykonując w każdego z nich ataki podstawowe (osobny rzut na trafienie za każdy atak). Można zaatakować w ten sposób maksymalnie 1+1/10 AGY celów. Nie można skoczyć ponownie do tego samego celu podczas jednego użycia. Skoki nie generują ataków okazji. Zasięg skoku liczy się do celu najbliższego ataku (pierwszy atak od siebie, kolejne od poprzedniego celu). Można doskakiwać do celów obok których nie ma wolnego pola, o ile pozostaje nad nim przestrzeń, zdolna pomieścić użytkownika. Ostatni cel zdolności musi mieć obok siebie wolne pole.
+
+Typ: uderzenie, translokacja
+Obrażenia: równe atakowi podstawowemu [fizyczne]
+Koszt: 7 Energii (broń dwuręczna), 4 (broń jednoręczna)
+Zasięg skoku: 2+1/10 AGY
+Czas rzucania: 1 tura
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -170,8 +212,14 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
     demoniczny_skok: {
       id: "school:ksiega_magii_chaosu:demoniczny_skok",
       name: "Demoniczny Skok",
-      description:
-        "[Wymagania: AGY >= 30, umiejętność podstawowa „Akrobatyka (3)” lub „Atletyka (3)”] Pasywna: zwiększa zasięg „Skoku w dal” o 1/15 AGY, a „Skoku wzwyż” o 1/20 AGY. Aktywna: Postać skacze, po czym spada na ziemię w innym miejscu, zadając obrażenia wszystkim celom na obszarze rozbłysku w miejscu lądowania (można uniknąć). Demoniczny Skok nie generuje ataków okazji.",
+      description: `[Wymagania: AGY >= 30, umiejętność podstawowa „Akrobatyka (3)” lub „Atletyka (3)”] Pasywna: zwiększa zasięg „Skoku w dal” o 1/15 AGY, a „Skoku wzwyż” o 1/20 AGY. Aktywna: Postać skacze, po czym spada na ziemię w innym miejscu, zadając obrażenia wszystkim celom na obszarze rozbłysku w miejscu lądowania (można uniknąć). Demoniczny Skok nie generuje ataków okazji.
+
+Typ: Translokacja, rozbłysk
+Obrażenia: 1d8+1/20 INT [fizyczne]
+Zasięg: 3+1/10 AGY
+Czas rzucania: 1 tura
+Koszt: 2 Energii, 2 Kondycji
+Szansa: umiejętność „Atletyka”+10 lub „Akrobatyka”+10`,
       isPassive: false,
       puCost: 1,
       krag: 3,

@@ -17,8 +17,13 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     zakazana_ksiega_nekromancji_wejrzenie_w_cienie: {
       id: "school:zakazana_ksiega_nekromancji:zakazana_ksiega_nekromancji_wejrzenie_w_cienie",
       name: "Wejrzenie w cienie",
-      description:
-        "[Wymagania: >45 SPT] Zdolność pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
+      description: `[Wymagania: >45 SPT] Zdolność pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
+
+Typ: wzmocnienie
+Zasięg: 15+1/20 PER
+Koszt: 1 Energii, wstrzymuje bazową regenerację Energii
+Czas rzucania: 0,5 tury
+Szansa: UM + 15`,
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -26,8 +31,14 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     zakazana_ksiega_nekromancji_ozywienie_zwlok: {
       id: "school:zakazana_ksiega_nekromancji:zakazana_ksiega_nekromancji_ozywienie_zwlok",
       name: "Ożywienie zwłok",
-      description:
-        "Przelewasz w pobliskie zwłoki czarną magię, powołując je do służby jako Ożywione Zwłoki. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].",
+      description: `Przelewasz w pobliskie zwłoki czarną magię, powołując je do służby jako Ożywione Zwłoki. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].
+
+Typ: przywołanie
+Czas rzucania: 1 tura
+Czas przywołania: 10 minut
+Koszt: 2 Energii, 2 Mocy Runicznej (za 1 ożywione zwłoki)
+Zasięg: 5+1/20 SPT
+Szansa: UM+10 (-5 za każde dodatkowe zwłoki)`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -35,8 +46,15 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     tarcza_dusz: {
       id: "school:zakazana_ksiega_nekromancji:tarcza_dusz",
       name: "Tarcza Dusz",
-      description:
-        "Używasz swoich mocy, by umieścić istotę częściowo w Krainie Cieni. Daje jej to szansę na całkowite zablokowanie obrażeń.",
+      description: `Używasz swoich mocy, by umieścić istotę częściowo w Krainie Cieni. Daje jej to szansę na całkowite zablokowanie obrażeń.
+
+Typ: wzmocnienie
+Bonus do bloku: 10+1/20 SPT %
+Czas rzucania: darmowe
+Koszt: 2 Fragmenty Dusz
+Czas działania: 2 tury (celu)
+Zasięg: 10+1/20 PER
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -44,7 +62,14 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     pocisk_cienia: {
       id: "school:zakazana_ksiega_nekromancji:pocisk_cienia",
       name: "Pocisk Cienia",
-      description: "Wystrzeliwujesz we wroga pocisk mroku.",
+      description: `Wystrzeliwujesz we wroga pocisk mroku.
+
+Typ: pocisk
+Obrażenia: 1d10+1/20 SPT [Cień]
+Czas rzucania: 1 tura
+Koszt: 2 Energii
+Zasięg: 10+1/20 PER
+Szansa: UM + 5`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -70,8 +95,18 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     kamien_duszy: {
       id: "school:zakazana_ksiega_nekromancji:kamien_duszy",
       name: "Kamień Duszy",
-      description:
-        "Zamykasz energię życiową istoty w postaci kryształu. Można go użyć w celu przywrócenia sobie punktów Energii. Wymaga przeprowadzenia rytuału na istocie rozumnej posiadającej duszę. Nie można mieć przy sobie więcej niż 1+1/10 Poziomu kamieni Duszy naraz. Wytworzenie:",
+      description: `Zamykasz energię życiową istoty w postaci kryształu. Można go użyć w celu przywrócenia sobie punktów Energii. Wymaga przeprowadzenia rytuału na istocie rozumnej posiadającej duszę. Nie można mieć przy sobie więcej niż 1+1/10 Poziomu kamieni Duszy naraz. Wytworzenie:
+
+Typ: natychmiastowe
+Koszt: wstrzymuje regenerację Energii na czas rzucania
+Czas rzucania: 60 - 1/10 INT minut
+Wymaga: unieruchomionego, bezbronnego celu posiadającego duszę
+Użycie:
+Typ: natychmiastowe
+Wartość przywróconej Energii: 1d4+1/10 SPT poświęconej istoty
+Koszt: 1 Kamień Duszy
+Czas rzucania: 0,5 tury
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -79,8 +114,14 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     pocisk_smierci: {
       id: "school:zakazana_ksiega_nekromancji:pocisk_smierci",
       name: "Pocisk Śmierci",
-      description:
-        "Wystrzeliwujesz we wroga pocisk z energii dusz. Można użyć raz na 3 tur.",
+      description: `Wystrzeliwujesz we wroga pocisk z energii dusz. Można użyć raz na 3 tur.
+
+Typ: pocisk
+Obrażenia: 1d8+1/10 SPT [Śmierć]
+Czas rzucania: darmowa
+Koszt: 3 Energii, 3 Fragmenty Duszy
+Zasięg: 10+1/20 PER
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -88,8 +129,13 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     wiezienie_ciala: {
       id: "school:zakazana_ksiega_nekromancji:wiezienie_ciala",
       name: "Więzienie ciała",
-      description:
-        "Wykorzystujesz swoje moce, by powstrzymać Duszę istoty od opuszczenia ciała. Życie istoty może spaść do wartości ujemnych (przekraczając nawet próg śmierci). Istota traci przytomność lub umiera w takich sytuacjach dopiero, gdy Nekromanta przestanie podtrzymywać tę zdolność [przerwie lub zawiedzie w teście na szanse].",
+      description: `Wykorzystujesz swoje moce, by powstrzymać Duszę istoty od opuszczenia ciała. Życie istoty może spaść do wartości ujemnych (przekraczając nawet próg śmierci). Istota traci przytomność lub umiera w takich sytuacjach dopiero, gdy Nekromanta przestanie podtrzymywać tę zdolność [przerwie lub zawiedzie w teście na szanse].
+
+Typ: natychmiastowe
+Czas rzucania: 1 tura (zdolność wymaga podtrzymywania)
+Koszt: 1 Energii [na turę]
+Zasięg: 3 j.
+Szansa: UM + 10 [rzut co turę]`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -115,8 +161,14 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     wir_krainy_cieni: {
       id: "school:zakazana_ksiega_nekromancji:wir_krainy_cieni",
       name: "Wir Krainy Cieni",
-      description:
-        "Otacza Cię mroczna moc nekromancji. Wszystkie istoty w promieniu 10 j. od Ciebie muszą wykonać darmowy test na „Koncentrację”. Jeśli nie zdadzą, otrzymują obrażenia o wartości 1d8+1/10 SPT, jeśli zdadzą natomiast, obrażenia te są zmniejszone o połowę. Istoty nieprzytomne automatycznie nie zdają tego testu i otrzymują od tej zdolności 300% obrażeń. Zdolność można użyć raz na 4 tury w razie sukcesu lub za 2 tury w razie porażki. Zdolność nie zadaje obrażeń Nieumarłym, zaś Demony, Istoty Pustki i Konstrukty automatycznie zdają test na „Koncentrację”.",
+      description: `Otacza Cię mroczna moc nekromancji. Wszystkie istoty w promieniu 10 j. od Ciebie muszą wykonać darmowy test na „Koncentrację”. Jeśli nie zdadzą, otrzymują obrażenia o wartości 1d8+1/10 SPT, jeśli zdadzą natomiast, obrażenia te są zmniejszone o połowę. Istoty nieprzytomne automatycznie nie zdają tego testu i otrzymują od tej zdolności 300% obrażeń. Zdolność można użyć raz na 4 tury w razie sukcesu lub za 2 tury w razie porażki. Zdolność nie zadaje obrażeń Nieumarłym, zaś Demony, Istoty Pustki i Konstrukty automatycznie zdają test na „Koncentrację”.
+
+Typ: natychmiastowe
+Obrażenia: 1d8+1/10 SPT [Śmierć]
+Czas rzucania: darmowa
+Koszt: 6 Energii, 5 Fragmenty Duszy
+Zasięg: 10 j.
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -142,8 +194,12 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     mroczne_wskrzeszenie: {
       id: "school:zakazana_ksiega_nekromancji:mroczne_wskrzeszenie",
       name: "Mroczne Wskrzeszenie",
-      description:
-        "Opanowujesz do Perfekcji sztukę animacji ciał. Więzisz pierwotną Duszę użytkownika z powrotem w jego Ciele. Można dopłacić 1 jednostkę Pyłu Magicznego i zamknąć Dusze poległej istoty w innym ciele. Po wskrzeszeniu celu przy pomocy tej zdolności, dotyka go efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność (chyba, że posiada już zdolność „Wola Nieumarłego”, „Lisz” lub „Nieumarły Rycerz”):  „Wola Nieumarłego” – kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących Punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.",
+      description: `Opanowujesz do Perfekcji sztukę animacji ciał. Więzisz pierwotną Duszę użytkownika z powrotem w jego Ciele. Można dopłacić 1 jednostkę Pyłu Magicznego i zamknąć Dusze poległej istoty w innym ciele. Po wskrzeszeniu celu przy pomocy tej zdolności, dotyka go efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność (chyba, że posiada już zdolność „Wola Nieumarłego”, „Lisz” lub „Nieumarły Rycerz”):  „Wola Nieumarłego” – kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących Punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.
+
+Typ: natychmiastowe
+Czas rzucania: 10 minut
+Koszt: 8 Energii, 1 Kryształ Magiczny
+Szansa: pewne`,
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -160,8 +216,13 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
     kosciany_wierzchowiec: {
       id: "school:zakazana_ksiega_nekromancji:kosciany_wierzchowiec",
       name: "Kościany Wierzchowiec",
-      description:
-        "Przelewasz magię w okoliczne szczątki zwierzęcia tworząc Kościanego Wierzchowca, które może być twoim Wierzchowcem (o ile spełnia wymagania). Jego wzrok jest twoim wzrokiem. Rumak nie pozwala innym istotom, by go ujeżdżały, chyba, że Nekromanta wydał mu inne polecenie. Typ rumaka to Elitarny Bojowy, wielkości odpowiadającej zwierzęciu za życia. Jego Kondycja jest nieskończona, Odwaga pewna, a wszystkie statystyki podstawowe oraz szanse są zwiększone o 5. Gdy Rumak zostaje zniszczony, maksymalna Energia wraca do normy, jednak obecna Energia nie zmienia się.",
+      description: `Przelewasz magię w okoliczne szczątki zwierzęcia tworząc Kościanego Wierzchowca, które może być twoim Wierzchowcem (o ile spełnia wymagania). Jego wzrok jest twoim wzrokiem. Rumak nie pozwala innym istotom, by go ujeżdżały, chyba, że Nekromanta wydał mu inne polecenie. Typ rumaka to Elitarny Bojowy, wielkości odpowiadającej zwierzęciu za życia. Jego Kondycja jest nieskończona, Odwaga pewna, a wszystkie statystyki podstawowe oraz szanse są zwiększone o 5. Gdy Rumak zostaje zniszczony, maksymalna Energia wraca do normy, jednak obecna Energia nie zmienia się.
+
+Typ: przywołanie
+Koszt: zmniejsza maksymalną Energię na czas przywołania o 4
+Czas przywołania: do odwołania (1 tura [Akcja typu „Inne”]) lub utraty przytomności/śmierci użytkownika
+Czas rzucania: 1 minuta
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 3,

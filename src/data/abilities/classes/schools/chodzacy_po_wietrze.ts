@@ -8,8 +8,13 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     ognista_piesc: {
       id: "school:chodzacy_po_wietrze:ognista_piesc",
       name: "Ognista Pięść",
-      description:
-        "Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury. Trafienie wroga atakiem podstawowym [jeśli wykonano rzut na obrażenia] skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji reakcji celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje.",
+      description: `Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury. Trafienie wroga atakiem podstawowym [jeśli wykonano rzut na obrażenia] skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji reakcji celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje.
+
+Typ: uderzenie
+Obrażenia: 2d6+1/20 AGY+1/20 STR
+Czas rzucania: 0,5 Tury
+Koszt: 2 Energii
+Szansa: „Sztuki Walki” +15`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -17,8 +22,12 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     cios_reki_wloczni: {
       id: "school:chodzacy_po_wietrze:cios_reki_wloczni",
       name: "Cios Ręki Włóczni",
-      description:
-        "Twój kolejny atak podstawowy wyciszy przeciwnika i zmniejsza szansę na sukces jego kolejnej akcji o 10. Wymaga posiadania przynajmniej jednej wolnej ręki. Można użyć raz na 3 tury.",
+      description: `Twój kolejny atak podstawowy wyciszy przeciwnika i zmniejsza szansę na sukces jego kolejnej akcji o 10. Wymaga posiadania przynajmniej jednej wolnej ręki. Można użyć raz na 3 tury.
+
+Typ: wzmocnienie ataku, wyciszenie (1)
+Czas rzucania: darmowe
+Koszt: 2 Energii
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -26,8 +35,13 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     kopniecie_wschodzacego_slonca: {
       id: "school:chodzacy_po_wietrze:kopniecie_wschodzacego_slonca",
       name: "Kopnięcie Wschodzącego Słońca",
-      description:
-        "Zadajesz dotkliwe obrażenia celowi silnym kopnięciem. Po wykonaniu ciosu z sukcesem (nawet jeśli nie zadał obrażeń, został zniweczony reakcją czy zablokowany), możesz odskoczyć o 3 jednostki w stronę przeciwną od zaatakowanego wroga nie generując przy tym ataków okazji.",
+      description: `Zadajesz dotkliwe obrażenia celowi silnym kopnięciem. Po wykonaniu ciosu z sukcesem (nawet jeśli nie zadał obrażeń, został zniweczony reakcją czy zablokowany), możesz odskoczyć o 3 jednostki w stronę przeciwną od zaatakowanego wroga nie generując przy tym ataków okazji.
+
+Typ: uderzenie, translokacja
+Obrażenia: 1d10+1+1/10 AGY
+Czas rzucania: 1 Tura
+Koszt: 3 Energii
+Szansa: „Sztuki Walki” +10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -35,8 +49,13 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     turlanie_sie: {
       id: "school:chodzacy_po_wietrze:turlanie_sie",
       name: "Turlanie się",
-      description:
-        "Wykonujesz przekręcenie się i przemieszczasz się na niewielki dystans. Normalnie generuje ataki okazji. Można wykonać maksymalnie 3 razy na turę. Można wykonać będąc Powalonym, jednak za połowę zasięgu.",
+      description: `Wykonujesz przekręcenie się i przemieszczasz się na niewielki dystans. Normalnie generuje ataki okazji. Można wykonać maksymalnie 3 razy na turę. Można wykonać będąc Powalonym, jednak za połowę zasięgu.
+
+Typ: translokacja
+Czas rzucania: darmowe
+Koszt: 1 Energii
+Zasięg: 1+1/20 AGY
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -71,8 +90,13 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     blyskajace_ostrze: {
       id: "school:chodzacy_po_wietrze:blyskajace_ostrze",
       name: "Błyskające Ostrze",
-      description:
-        "Wzmacniasz swój kolejny atak podstawowy przy użyciu miecza, topora lub broni drzewcowej. Zada on dodatkowo 1/20 WS obrażeń. Jeśli trafi on krytycznie [nawet jeśli zostanie zniweczony reakcją lub blokiem], będziesz mógł wyprowadzić w cel 2 szybkie ataki podstawowe, jednak szansa na sukces każdego z nich będzie zmniejszona o 30. Można użyć raz na turę.",
+      description: `Wzmacniasz swój kolejny atak podstawowy przy użyciu miecza, topora lub broni drzewcowej. Zada on dodatkowo 1/20 WS obrażeń. Jeśli trafi on krytycznie [nawet jeśli zostanie zniweczony reakcją lub blokiem], będziesz mógł wyprowadzić w cel 2 szybkie ataki podstawowe, jednak szansa na sukces każdego z nich będzie zmniejszona o 30. Można użyć raz na turę.
+
+Typ: wzmocnienie ataku
+Obrażenia: +1/20 WS
+Czas rzucania: darmowe
+Koszt: 4 Energii
+Szansa: WS + MBB`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -88,7 +112,13 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     kopniecia_obracajacego_sie_zurawia: {
       id: "school:chodzacy_po_wietrze:kopniecia_obracajacego_sie_zurawia",
       name: "Kopnięcia Obracającego się Żurawia",
-      description: "Zadajesz obrażenia wszystkim wrogom wokół siebie.",
+      description: `Zadajesz obrażenia wszystkim wrogom wokół siebie.
+
+Typ: uderzenie, rozbłysk
+Obrażenia: 1d6 + 1/10 AGY
+Czas rzucania: 0,5 Tury
+Koszt: 3 Energii
+Szansa: „Sztuki Walki” +10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -96,8 +126,13 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     grad_piesci: {
       id: "school:chodzacy_po_wietrze:grad_piesci",
       name: "Grad Pięści",
-      description:
-        "Wyprowadzasz we wroga serię ciosów. Wymaga posiadania przynajmniej jednej wolnej ręki. Każdy trafiony atak regeneruje 1 Energii. Można użyć maksymalnie raz na turę.",
+      description: `Wyprowadzasz we wroga serię ciosów. Wymaga posiadania przynajmniej jednej wolnej ręki. Każdy trafiony atak regeneruje 1 Energii. Można użyć maksymalnie raz na turę.
+
+Typ: uderzenie, grad (4)
+Obrażenia: 1d8 + 1/20 AGY + 1/20 STR
+Czas rzucania: 0,5 tury
+Koszt: 6 Energii
+Szansa: „Sztuki Walki” + 5`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -105,8 +140,16 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     statuetka_bialego_tygrysa: {
       id: "school:chodzacy_po_wietrze:statuetka_bialego_tygrysa",
       name: "Statuetka Białego Tygrysa",
-      description:
-        "Przywołujesz statuetkę przepełnioną energią Ki. Na koniec tury, statuetka zadaje obrażenia natychmiastowe jednemu wybranemu celowi w zasięgu. Statuetka jest średnia i ma 8 życia. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju).",
+      description: `Przywołujesz statuetkę przepełnioną energią Ki. Na koniec tury, statuetka zadaje obrażenia natychmiastowe jednemu wybranemu celowi w zasięgu. Statuetka jest średnia i ma 8 życia. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju).
+
+Typ: przywołanie
+Czas rzucania: 0,5 tury
+Obrażenia: równe atakowi podstawowemu – 2
+Koszt: 4 energii
+Zasięg: 10 j.
+Zasięg (efektu): 5j.
+Czas działania: 2 tury
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -114,8 +157,14 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
     kopniecie_jak_latajacy_smok: {
       id: "school:chodzacy_po_wietrze:kopniecie_jak_latajacy_smok",
       name: "Kopnięcie jak Latający Smok",
-      description:
-        "Skaczesz z nogą wysuniętą do przodu, przemieszczając się na ogromny dystans i zadając obrażenia wszystkim po drodze. Jeśli zdolność ta trafi krytycznie, regeneruje 1 punkt Energii za każdy trafiony cel. Nie generuje Ataków Okazji. Zdolności można zarówno unikać jak i parować.",
+      description: `Skaczesz z nogą wysuniętą do przodu, przemieszczając się na ogromny dystans i zadając obrażenia wszystkim po drodze. Jeśli zdolność ta trafi krytycznie, regeneruje 1 punkt Energii za każdy trafiony cel. Nie generuje Ataków Okazji. Zdolności można zarówno unikać jak i parować.
+
+Typ: translokacja, uderzenie, przeszycie
+Obrażenia: 1d10+1/20 AGY
+Czas rzucania: 0,5 tury
+Koszt: 6 Energii
+Zasięg: 4+1/10 AGY
+Szansa: „Sztuki Walki”`,
       isPassive: false,
       puCost: 2,
       krag: 3,

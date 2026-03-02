@@ -17,8 +17,15 @@ export const SCHOOL_KSIEGA_MOCZAROW = {
     bagienny_podmuch: {
       id: "school:ksiega_moczarow:bagienny_podmuch",
       name: "Bagienny Podmuch",
-      description:
-        "Wytwarzasz podmuch błota i toksycznych, bagiennych gazów, który posyłasz we wskazanego wroga. Wróg trafiony w zakresie trafienia krytycznego musi wykonać darmowy test na „Wytrzymałość” – jeśli nie zda, otrzymuje obrażenia zwiększone o 1d6 i nakłada spowolnienie (1,1).",
+      description: `Wytwarzasz podmuch błota i toksycznych, bagiennych gazów, który posyłasz we wskazanego wroga. Wróg trafiony w zakresie trafienia krytycznego musi wykonać darmowy test na „Wytrzymałość” – jeśli nie zda, otrzymuje obrażenia zwiększone o 1d6 i nakłada spowolnienie (1,1).
+
+Typ: pocisk
+Obrażenia: 1d6+1d10 SPT [Natura]
+Czas rzucania: 0,5 tury
+Koszt: 2 Energii
+Zasięg: 8+1/20 SPT
+Szansa: UM + 5
+Witalność Moczarów (pasywna/aktywna)`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -26,8 +33,13 @@ export const SCHOOL_KSIEGA_MOCZAROW = {
     witalnosc_moczarow: {
       id: "school:ksiega_moczarow:witalnosc_moczarow",
       name: "Witalność Moczarów",
-      description:
-        "Pasywna: kiedy używasz Punktu Przeznaczenia, by przerzucić wynik testu na „Wytrzymałość”, wykonujesz 2 rzuty i wybierasz korzystniejszy wynik. Aktywna: Wzywasz moc Moczarów i otaczasz się osłoną, która utrzymuje się przez maksymalnie 3 tury. (licząc od kolejnej tury rzucającego, do końca ostatniej tury).",
+      description: `Pasywna: kiedy używasz Punktu Przeznaczenia, by przerzucić wynik testu na „Wytrzymałość”, wykonujesz 2 rzuty i wybierasz korzystniejszy wynik. Aktywna: Wzywasz moc Moczarów i otaczasz się osłoną, która utrzymuje się przez maksymalnie 3 tury. (licząc od kolejnej tury rzucającego, do końca ostatniej tury).
+
+Typ: wzmocnienie, osłona
+Wartość Osłony: 1d6+1/20 SPT
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -35,8 +47,12 @@ export const SCHOOL_KSIEGA_MOCZAROW = {
     forma_zaby: {
       id: "school:ksiega_moczarow:forma_zaby",
       name: "Forma Żaby",
-      description:
-        "Przemienia postać w ogromną żabę, która jest wytrzymała i doskonale nadaje się do walki z przeciwnikami małymi i mniejszymi. Żaba jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.",
+      description: `Przemienia postać w ogromną żabę, która jest wytrzymała i doskonale nadaje się do walki z przeciwnikami małymi i mniejszymi. Żaba jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.
+
+Typ: transformacja
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -53,8 +69,13 @@ export const SCHOOL_KSIEGA_MOCZAROW = {
     kompost: {
       id: "school:ksiega_moczarow:kompost",
       name: "Kompost",
-      description:
-        "Niszczysz kontrolowanego przez Ciebie Żywiołaka Moczarów. Otrzymujesz do początku następnej tury Osłonę o wartości jego obecnych punktów Życia + 1/15 SPT. Żywiołak musi znajdować się w zasięgu. Żywiołak mógł wykonać w tej kolejce inicjatywy swoje akcje. Przy niepowodzeniu na rzut zdolności, Żywiołak i tak zostaje zniszczony, postać nie otrzymuje jednak osłony.",
+      description: `Niszczysz kontrolowanego przez Ciebie Żywiołaka Moczarów. Otrzymujesz do początku następnej tury Osłonę o wartości jego obecnych punktów Życia + 1/15 SPT. Żywiołak musi znajdować się w zasięgu. Żywiołak mógł wykonać w tej kolejce inicjatywy swoje akcje. Przy niepowodzeniu na rzut zdolności, Żywiołak i tak zostaje zniszczony, postać nie otrzymuje jednak osłony.
+
+Typ: pocisk
+Czas rzucania: darmowe
+Koszt: 1 Energii
+Zasięg: 8+1/20 SPT
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -62,8 +83,12 @@ export const SCHOOL_KSIEGA_MOCZAROW = {
     forma_krokoliszka: {
       id: "school:ksiega_moczarow:forma_krokoliszka",
       name: "Forma Krokoliszka",
-      description:
-        "[Wymagania: umiejętność podstawowa „Pływanie (3)”] Przemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu. Krokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.",
+      description: `[Wymagania: umiejętność podstawowa „Pływanie (3)”] Przemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu. Krokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.
+
+Typ: transformacja
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -71,8 +96,12 @@ export const SCHOOL_KSIEGA_MOCZAROW = {
     bagienna_wola_walki: {
       id: "school:ksiega_moczarow:bagienna_wola_walki",
       name: "Bagienna Wola Walki",
-      description:
-        "Moc natury przepełnia twojego Żywiołaka Moczarów. Zyskuje on dodatkowe 0,5 tury w tej turze. Można użyć raz na godzinę. Jeśli posiadasz poziom 10-ty, można użyć 1 dodatkowy raz na godzinę, a jeśli na poziomie 13tym wybrałeś bonus ze ścieżki „Ale bagienna ta istota!”, ilość użyć tej zdolności (na godzinę) staje się równa 2+1/15 STA. Dodatkowo, jeśli posiadasz poziom 17-ty, w turze użycia „Bagiennej Woli Walki” Żywiołak Moczarów zyskuje 1 dodatkową akcję reakcji.",
+      description: `Moc natury przepełnia twojego Żywiołaka Moczarów. Zyskuje on dodatkowe 0,5 tury w tej turze. Można użyć raz na godzinę. Jeśli posiadasz poziom 10-ty, można użyć 1 dodatkowy raz na godzinę, a jeśli na poziomie 13tym wybrałeś bonus ze ścieżki „Ale bagienna ta istota!”, ilość użyć tej zdolności (na godzinę) staje się równa 2+1/15 STA. Dodatkowo, jeśli posiadasz poziom 17-ty, w turze użycia „Bagiennej Woli Walki” Żywiołak Moczarów zyskuje 1 dodatkową akcję reakcji.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -89,8 +118,14 @@ export const SCHOOL_KSIEGA_MOCZAROW = {
     blotnisty_gejzer: {
       id: "school:ksiega_moczarow:blotnisty_gejzer",
       name: "Błotnisty Gejzer",
-      description:
-        "Skupiasz energię moczarów w danej lokalizacji, która jest terenem wodnym lub ziemnym (nie można użyć np. na litej skale, w powietrzu itp.). Na początku twojej najbliższej tury, wszystkie istoty na obszarze (i na wysokości do 20 j./metrów nad nim) otrzymają obrażenia od erupcji błotnistego gejzeru.",
+      description: `Skupiasz energię moczarów w danej lokalizacji, która jest terenem wodnym lub ziemnym (nie można użyć np. na litej skale, w powietrzu itp.). Na początku twojej najbliższej tury, wszystkie istoty na obszarze (i na wysokości do 20 j./metrów nad nim) otrzymają obrażenia od erupcji błotnistego gejzeru.
+
+Typ: natychmiastowe, obszarowe (3)
+Obrażenia: 3d6+1/15 SPT [Woda]
+Czas rzucania: 1 tura
+Koszt: 8 Energii
+Zasięg: 10+1/20 PER
+Szansa: UM – 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -98,8 +133,13 @@ export const SCHOOL_KSIEGA_MOCZAROW = {
     bagienna_fala: {
       id: "school:ksiega_moczarow:bagienna_fala",
       name: "Bagienna Fala",
-      description:
-        "Uwalniasz ze swojej dłoni falę bagiennych toksyn, które zadają obrażenia przebijające wszystkim istotom w stożku. Trafieni wrogowie muszą zdać test na Wytrzymałość – jeśli nie zdadzą, otrzymują karę -20 na sukces kolejnej akcji ofensywnej (w swojej najbliższej turze), a jeśli nie zdadzą z co najmniej 4 stopniami porażki, tracą 0,5 tury ze swojej najbliższej tury (zamiast kary do szans).",
+      description: `Uwalniasz ze swojej dłoni falę bagiennych toksyn, które zadają obrażenia przebijające wszystkim istotom w stożku. Trafieni wrogowie muszą zdać test na Wytrzymałość – jeśli nie zdadzą, otrzymują karę -20 na sukces kolejnej akcji ofensywnej (w swojej najbliższej turze), a jeśli nie zdadzą z co najmniej 4 stopniami porażki, tracą 0,5 tury ze swojej najbliższej tury (zamiast kary do szans).
+
+Typ: natychmiastowe, stożek, przebijające
+Obrażenia: 1d6+1/20 STA + 1/15 SPT [Natura]
+Czas rzucania: 1 tura
+Koszt: 8 Energii
+Szansa: UM - 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -107,8 +147,12 @@ export const SCHOOL_KSIEGA_MOCZAROW = {
     wiekszy_zwierzecy_totem: {
       id: "school:ksiega_moczarow:wiekszy_zwierzecy_totem",
       name: "Większy Zwierzęcy Totem",
-      description:
-        "Przelewasz moc w jeden z Totemów, które posiadasz. Następny Totem jakiego użyjesz do przemiany sprawi, że twoja zwierzęca forma otrzyma dodatkowo +5 Życia i 1 dodatkową reakcję na turę. Totem nie powodujący przemiany, otrzymuje zamiast tego +10 Życia i aktywuje swój efekt dwukrotnie w tej turze.",
+      description: `Przelewasz moc w jeden z Totemów, które posiadasz. Następny Totem jakiego użyjesz do przemiany sprawi, że twoja zwierzęca forma otrzyma dodatkowo +5 Życia i 1 dodatkową reakcję na turę. Totem nie powodujący przemiany, otrzymuje zamiast tego +10 Życia i aktywuje swój efekt dwukrotnie w tej turze.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 3 Energii, 1 Punkt Przygotowania
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 3,

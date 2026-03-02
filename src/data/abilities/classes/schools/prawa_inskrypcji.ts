@@ -62,8 +62,11 @@ export const SCHOOL_PRAWA_INSKRYPCJI = {
     zwoj_oslony_magicznej: {
       id: "school:prawa_inskrypcji:zwoj_oslony_magicznej",
       name: "Zwój osłony magicznej",
-      description:
-        "Składniki: Arkusz, 2x pył magiczny Po użyciu zwój zaczyna unosić się w pobliżu posiadacza, tworząc Osłonę. Zwój działa przez 10 tur lub do wyczerpania wartości osłony. Każdą osobę może chronić jednocześnie tylko 1 zwój osłony magicznej.",
+      description: `Składniki: Arkusz, 2x pył magiczny Po użyciu zwój zaczyna unosić się w pobliżu posiadacza, tworząc Osłonę. Zwój działa przez 10 tur lub do wyczerpania wartości osłony. Każdą osobę może chronić jednocześnie tylko 1 zwój osłony magicznej.
+
+Typ: Użycie Przedmiotu
+Wartość osłony: 2d6+3
+Czas rzucania: 1 tura`,
       isPassive: false,
       puCost: 1,
       krag: 2,

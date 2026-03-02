@@ -17,7 +17,11 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     trik: {
       id: "school:wladza_nad_zwierzetami:trik",
       name: "Trik",
-      description: "Polecasz Towarzyszowi wykonać jakąś wyznaczoną akcję.",
+      description: `Polecasz Towarzyszowi wykonać jakąś wyznaczoną akcję.
+
+Typ: komenda
+Czas rzucania: 1 tura
+Szansa: CHA+30+/-modyfikator za trudność Triku`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -34,8 +38,12 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     oswojenie: {
       id: "school:wladza_nad_zwierzetami:oswojenie",
       name: "Oswojenie",
-      description:
-        "Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego].",
+      description: `Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego].
+
+Typ: natychmiastowe
+Czas rzucania: 30 minut
+Koszt: 3 Energii
+Szansa: CHA+15+/-odpowiedni modyfikator (3 rzuty – za każde 10 minut rzucania)`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -43,7 +51,12 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     aspekt_geparda: {
       id: "school:wladza_nad_zwierzetami:aspekt_geparda",
       name: "Aspekt Geparda",
-      description: "Zwiększa zasięg wszystkich ruchów twoich i Towarzysza o 1.",
+      description: `Zwiększa zasięg wszystkich ruchów twoich i Towarzysza o 1.
+
+Typ: stan
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -51,8 +64,12 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     wylizanie_ran: {
       id: "school:wladza_nad_zwierzetami:wylizanie_ran",
       name: "Wylizanie Ran",
-      description:
-        "Przywracasz punkty Życia swojego Zwierzęcego towarzysza do pełna. Można użyć jedynie poza walką.",
+      description: `Przywracasz punkty Życia swojego Zwierzęcego towarzysza do pełna. Można użyć jedynie poza walką.
+
+Typ: natychmiastowe
+Czas rzucania: 10 minut
+Koszt: wstrzymuje bazową regenerację Energii
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -60,8 +77,12 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     strzala_z_przyneta: {
       id: "school:wladza_nad_zwierzetami:strzala_z_przyneta",
       name: "Strzała z Przynętą",
-      description:
-        "Przygotowujesz strzałę z porcją pokarmu dla twojego zwierzaka. Jeśli strzał podstawowy wzmocniony tą zdolnością trafi w cel, kolejny atak/strzał podstawowy Towarzysza wymierzony w ten cel będzie miał szansę na sukces zwiększoną o 10 oraz obrażenia zwiększone o 1/20 CHA.",
+      description: `Przygotowujesz strzałę z porcją pokarmu dla twojego zwierzaka. Jeśli strzał podstawowy wzmocniony tą zdolnością trafi w cel, kolejny atak/strzał podstawowy Towarzysza wymierzony w ten cel będzie miał szansę na sukces zwiększoną o 10 oraz obrażenia zwiększone o 1/20 CHA.
+
+Typ: wzmocnienie strzału
+Czas rzucania: darmowe
+Koszt: 1 Punkt Przygotowania + porcja pokarmu dla Towarzysza
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -69,8 +90,13 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     rozkaz_zabicia: {
       id: "school:wladza_nad_zwierzetami:rozkaz_zabicia",
       name: "Rozkaz zabicia",
-      description:
-        "Zwiększa szansę na trafienie twojego zwierzaka o 20% na kilka tur.",
+      description: `Zwiększa szansę na trafienie twojego zwierzaka o 20% na kilka tur.
+
+Typ: komenda, wzmocnienie
+Czas działania: 3+1/20 CHA tury
+Czas rzucania: 0,5 tury
+Koszt: 2 Energii
+Szansa: CHA+30`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -87,8 +113,13 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     skoordynowany_atak: {
       id: "school:wladza_nad_zwierzetami:skoordynowany_atak",
       name: "Skoordynowany atak",
-      description:
-        "Ty i twój towarzysz razem atakujecie cel, zadając mu obrażenia. Cel musi być w zasięgu ataku/strzału podstawowego zarówno Łowcy jak i Towarzysza. Zdolność może zadawać obrażenia krytyczne, jednak zamiast zadawać 150% obrażeń, jej obrażenia rosną o 1d4+1. Zdolności można użyć nie częściej niż raz na 4 tury. Każde trafienie ataku/strzału podst. twojego Towarzysza (osiągnięto sukces na trafienie, niezależnie od reakcji celu) zmniejsza koszt Energii zdolności o 1.",
+      description: `Ty i twój towarzysz razem atakujecie cel, zadając mu obrażenia. Cel musi być w zasięgu ataku/strzału podstawowego zarówno Łowcy jak i Towarzysza. Zdolność może zadawać obrażenia krytyczne, jednak zamiast zadawać 150% obrażeń, jej obrażenia rosną o 1d4+1. Zdolności można użyć nie częściej niż raz na 4 tury. Każde trafienie ataku/strzału podst. twojego Towarzysza (osiągnięto sukces na trafienie, niezależnie od reakcji celu) zmniejsza koszt Energii zdolności o 1.
+
+Typ: komenda, uderzenie/strzał
+Obrażenia: 1d10+1d4+1/20 AGY + 1/10 CHA [fizyczne]
+Czas rzucania: 1 tura (Zwierzęcy Towarzysz), 0,5 tury (Łowca)
+Koszt: 4 Energii
+Szansa: 0,5 x (WS + MBB lub BS + MBS) + CHA + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -123,8 +154,14 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     rozkaz_szarzy: {
       id: "school:wladza_nad_zwierzetami:rozkaz_szarzy",
       name: "Rozkaz Szarży",
-      description:
-        "Zwierzak szarżuje na dużym dystansie, zadając obrażenia wszystkim celom w linii i mając szansę na ich ogłuszenie. Przemieszczenie nie generuje ataków okazji. Można użyć raz na 4 tury.",
+      description: `Zwierzak szarżuje na dużym dystansie, zadając obrażenia wszystkim celom w linii i mając szansę na ich ogłuszenie. Przemieszczenie nie generuje ataków okazji. Można użyć raz na 4 tury.
+
+Typ: komenda, translokacja, przeszycie, ogłuszenie (10),
+Obrażenia: 1d10+1/10 AGY [fizyczne]
+Czas rzucania: 1 tura (zwierzaka), 0,5 tury (łowcy)
+Zasięg: 3+1/20 AGY
+Koszt: 5 Energii
+Szansa: CHA+15`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -141,8 +178,12 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     zabkowany_strzal: {
       id: "school:wladza_nad_zwierzetami:zabkowany_strzal",
       name: "Ząbkowany strzał",
-      description:
-        "Wzmacniasz swój strzał podstawowy, by pobudzić dzikość Towarzysza. Jeśli strzał trafi w cel [nie zostanie zablokowany lub zniweczy reakcją], Towarzysz wyprowadzi w niego darmowy atak lub strzał podstawowy [o ile jest w zasięgu]. Można użyć maksymalnie raz na turę.",
+      description: `Wzmacniasz swój strzał podstawowy, by pobudzić dzikość Towarzysza. Jeśli strzał trafi w cel [nie zostanie zablokowany lub zniweczy reakcją], Towarzysz wyprowadzi w niego darmowy atak lub strzał podstawowy [o ile jest w zasięgu]. Można użyć maksymalnie raz na turę.
+
+Typ: wzmocnienie strzału
+Czas rzucania: darmowe
+Koszt: 3 Energii
+Szansa: pewne`,
       isPassive: false,
       puCost: 3,
       krag: 3,

@@ -44,8 +44,12 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
     czarna_ksiega_smierci_oczy_ciemnosci: {
       id: "school:czarna_ksiega_smierci:czarna_ksiega_smierci_oczy_ciemnosci",
       name: "Oczy Ciemności",
-      description:
-        "[Wymagania: poziom 7] Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
+      description: `[Wymagania: poziom 7] Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
+
+Typ: wzmocnienie
+Koszt: 1 Energii, wstrzymuje bazową regenerację Energii
+Czas rzucania: 0,5 tury
+Szansa: pewne`,
       isPassive: false,
       puCost: 0,
       krag: 1,
@@ -53,8 +57,14 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
     czarna_ksiega_smierci_ozywienie_zwlok: {
       id: "school:czarna_ksiega_smierci:czarna_ksiega_smierci_ozywienie_zwlok",
       name: "Ożywienie zwłok",
-      description:
-        "Przelewasz w pobliskie zwłoki zebraną Moc Runiczną, powołując je do służby jako Ożywione Zwłoki. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].",
+      description: `Przelewasz w pobliskie zwłoki zebraną Moc Runiczną, powołując je do służby jako Ożywione Zwłoki. Są mało stabilne i rozpadają się po niedługim czasie. Jeśli masz wystarczającą ilość zasobów, możesz wskrzesić na raz nawet 2+1/20 SPT zwłok [szansa na sukces akcji zmniejszona o 5 za każde dodatkowe zwłoki jakie chcesz reanimować].
+
+Typ: przywołanie
+Czas rzucania: 1 tura
+Czas przywołania: 10 minut
+Koszt: 2 Energii, 2 Mocy Runicznej (za 1 ożywione zwłoki)
+Zasięg: 5+1/20 SPT
+Szansa: UM+10 (-5 za każde dodatkowe zwłoki)`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -89,8 +99,14 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
     wstega_smierci: {
       id: "school:czarna_ksiega_smierci:wstega_smierci",
       name: "Wstęga Śmierci",
-      description:
-        "Wysyłasz we wroga pocisk Energii, która zadaje mu obrażenia prawdziwe i przywraca Ci ilość punktów Życia równą zadanym obrażeniom.",
+      description: `Wysyłasz we wroga pocisk Energii, która zadaje mu obrażenia prawdziwe i przywraca Ci ilość punktów Życia równą zadanym obrażeniom.
+
+Typ: pocisk, prawdziwe
+Obrażenia: 1d8+1/20 SPT [Śmierć]
+Czas rzucania: 0,5 tury
+Koszt: 3 Energii, 5 Mocy Runicznej
+Zasięg: 6+1/20 SPT
+Szansa: UM+15`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -98,8 +114,12 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
     cios_smierci: {
       id: "school:czarna_ksiega_smierci:cios_smierci",
       name: "Cios Śmierci",
-      description:
-        "Wzmacniasz swój kolejny atak podstawowy mrocznymi mocami. Trafienie tym ciosem sprawia, że przywracasz sobie 2 punkty Życia i Energii. Szansa na trafienie krytyczne tego ciosu jest zwiększona o 15%. Jeśli cios trafi krytycznie, otrzymasz dodatkowo Osłonę o wartości 1/15 SPT + 1/15 STA do początku swojej następnej tury (jeśli objęty już jesteś osłoną, zwiększy się ona o tę wartość). Można użyć maksymalnie raz na turę.",
+      description: `Wzmacniasz swój kolejny atak podstawowy mrocznymi mocami. Trafienie tym ciosem sprawia, że przywracasz sobie 2 punkty Życia i Energii. Szansa na trafienie krytyczne tego ciosu jest zwiększona o 15%. Jeśli cios trafi krytycznie, otrzymasz dodatkowo Osłonę o wartości 1/15 SPT + 1/15 STA do początku swojej następnej tury (jeśli objęty już jesteś osłoną, zwiększy się ona o tę wartość). Można użyć maksymalnie raz na turę.
+
+Typ: wzmocnienie ataku
+Czas rzucania: darmowa
+Koszt: 4 Mocy Runicznej
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -107,8 +127,13 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
     reka_cieni: {
       id: "school:czarna_ksiega_smierci:reka_cieni",
       name: "Ręka Cieni",
-      description:
-        "Próbujesz przyciągnąć do siebie cel (duży lub mniejszy) wbrew jego woli. Wykonujesz przeciwstawny rzut na szansę zdolności przeciw „Wytrzymałości” celu. Za każdy stopień przewagi w teście, przyciągasz przeciwnika o 1j. w twoją stronę.",
+      description: `Próbujesz przyciągnąć do siebie cel (duży lub mniejszy) wbrew jego woli. Wykonujesz przeciwstawny rzut na szansę zdolności przeciw „Wytrzymałości” celu. Za każdy stopień przewagi w teście, przyciągasz przeciwnika o 1j. w twoją stronę.
+
+Typ: natychmiastowe
+Czas rzucania: darmowe
+Koszt: 3 Energii, 1 Mocy Runicznej
+Zasięg: 6+1/20 SPT
+Szansa: UM+15`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -116,8 +141,13 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
     zamarzniete_pustkowia: {
       id: "school:czarna_ksiega_smierci:zamarzniete_pustkowia",
       name: "Zamarznięte Pustkowia",
-      description:
-        "Otaczasz się lodowatą wichurą. Wszystkie istoty na sąsiednich polach otrzymują na początku swojej tury obrażenia przebijające. Jeśli otrzyma jednorazowo 4 lub więcej obrażeń od tej zdolności, jego szansa na sukces kolejnej akcji spada o 10. Utrzymuje się maksymalnie 3 tury (licząc od kolejnej tury rycerza, do końca ostatniej tury).",
+      description: `Otaczasz się lodowatą wichurą. Wszystkie istoty na sąsiednich polach otrzymują na początku swojej tury obrażenia przebijające. Jeśli otrzyma jednorazowo 4 lub więcej obrażeń od tej zdolności, jego szansa na sukces kolejnej akcji spada o 10. Utrzymuje się maksymalnie 3 tury (licząc od kolejnej tury rycerza, do końca ostatniej tury).
+
+Typ: natychmiastowe, podtrzymywane (3), przebijające
+Czas rzucania: darmowe
+Obrażenia: 1d4+1/20 SPT [Lód]
+Koszt: 4 Energii, 1 Mocy Runicznej (aktywacja) / 1 Mocy Runicznej (podtrzymywanie)
+Szansa: UM+15 (aktywacja), UM+25 (na początku każdej tury podtrzymania)`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -125,8 +155,13 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
     unicestwienie: {
       id: "school:czarna_ksiega_smierci:unicestwienie",
       name: "Unicestwienie",
-      description:
-        "Postać wyprowadza bezwzględny cios w walce wręcz, który jest niemożliwy do zniweczenia blokiem czy reakcją. Każdy trafiony atak podstawowy (wykonano rzut na obrażenia) zwiększa szansę na sukces najbliższego użycia tej zdolności o +5, jak również zmniejsza koszt jej Energii o 1 (bonusy mijają po 1 minucie bez wyprowadzenia ataku podstawowego).",
+      description: `Postać wyprowadza bezwzględny cios w walce wręcz, który jest niemożliwy do zniweczenia blokiem czy reakcją. Każdy trafiony atak podstawowy (wykonano rzut na obrażenia) zwiększa szansę na sukces najbliższego użycia tej zdolności o +5, jak również zmniejsza koszt jej Energii o 1 (bonusy mijają po 1 minucie bez wyprowadzenia ataku podstawowego).
+
+Typ: uderzenie
+Obrażenia: 1d6+6 [fizyczne]
+Czas rzucania: darmowe
+Koszt: 8 Energii, 2 Życia, 1 Mocy Runicznej
+Szansa: WS + MBB – 30`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -161,8 +196,14 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
     runy_smierci: {
       id: "school:czarna_ksiega_smierci:runy_smierci",
       name: "Runy Śmierci",
-      description:
-        "Pasywna: Zwiększa maksymalną ilość Mocy Runicznej o 4. Za każdym razem, kiedy w promieniu 10 j. ginie istota (posiadająca duszę), generujesz dodatkowy punkt (1) Energii Runicznej. Aktywna: Chwytasz duszę wroga który stracił przytomność jednak nadal żyje, zadając jej dotkliwe obrażenia przebijające. Można użyć 1 raz na cel na dzień.",
+      description: `Pasywna: Zwiększa maksymalną ilość Mocy Runicznej o 4. Za każdym razem, kiedy w promieniu 10 j. ginie istota (posiadająca duszę), generujesz dodatkowy punkt (1) Energii Runicznej. Aktywna: Chwytasz duszę wroga który stracił przytomność jednak nadal żyje, zadając jej dotkliwe obrażenia przebijające. Można użyć 1 raz na cel na dzień.
+
+Typ: natychmiastowe, przebijające
+Obrażenia: 1d12+1/10 SPT [Śmierć]
+Czas rzucania: darmowe
+Koszt: 2 Energii
+Zasięg: 3
+Szansa: UM+20`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -215,8 +256,13 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
     sciezka_mrozu: {
       id: "school:czarna_ksiega_smierci:sciezka_mrozu",
       name: "Ścieżka Mrozu",
-      description:
-        "Otacza Cię przeraźliwe Zimno. Na okres działania zdolności zamrażasz całą wodę w promieniu 3 jednostek od siebie. W przypadku zamrażania powierzchni większych akwenów, grubość pokrywy lodowej wynosi 1 metr.",
+      description: `Otacza Cię przeraźliwe Zimno. Na okres działania zdolności zamrażasz całą wodę w promieniu 3 jednostek od siebie. W przypadku zamrażania powierzchni większych akwenów, grubość pokrywy lodowej wynosi 1 metr.
+
+Typ: wzmocnienie
+Czas rzucania: 0,5 tury
+Czas działania: 10 tur [można przedłużać jako akcję darmową, bez potrzeby rzutu na sukces akcji]
+Koszt: 5 Energii
+Szansa: UM+15`,
       isPassive: false,
       puCost: 1,
       krag: 3,

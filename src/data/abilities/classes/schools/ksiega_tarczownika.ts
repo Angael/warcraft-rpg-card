@@ -26,8 +26,12 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     fala_pokoju: {
       id: "school:ksiega_tarczownika:fala_pokoju",
       name: "Fala Pokoju",
-      description:
-        'Tarczownik uderza w swoją tarczę uwalniając potężną falę świetlistej energii, która odpycha przeciwników o 3j. i nakłada na nich klątwę "Zakazu agresji" na 2 tury. Cele mogą wykonać darmowy test na „Wytrzymałość”, by zniwelować odepchnięcie. [Odepchniecie działa na istoty bardzo duże [3x3] lub mniejsze, jak również na obiekty o masie do SPT x 10 kg.] Zakaz agresji: Wszystkie obrażenia zadawane przez postać zostają zmniejszone o 2 (nie kumuluje się).',
+      description: `Zakazu agresji
+
+Typ: pocisk, stożek, klątwa
+Czas rzucania: 1 tura
+Koszt: 3 Energii
+Szansa: UM+15`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -35,8 +39,12 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     zakonczenie_konfliktu: {
       id: "school:ksiega_tarczownika:zakonczenie_konfliktu",
       name: "Zakończenie konfliktu",
-      description:
-        "Tarczownik skupia się na konkretnym przeciwniku. Szansa na sparowanie ataków celu zwiększa się o 20 do kolejnej tury tarczownika. Udane sparowanie liczy się jako próba rozbrojenia przeciwnika. Dodatkowo, cel wykonuje darmowy test na „Wytrzymałość”. Jeśli go nie zda, zostanie odepchnięty o 1 j. do tyłu [o ile jest duży lub mniejszy]. Nie możesz wykonywać akcji ofensywnych wobec tego celu do końca swojej kolejnej tury. Można użyć tylko raz na jednym przeciwniku w ciągu walki. Można użyć maksymalnie raz na turę.",
+      description: `Tarczownik skupia się na konkretnym przeciwniku. Szansa na sparowanie ataków celu zwiększa się o 20 do kolejnej tury tarczownika. Udane sparowanie liczy się jako próba rozbrojenia przeciwnika. Dodatkowo, cel wykonuje darmowy test na „Wytrzymałość”. Jeśli go nie zda, zostanie odepchnięty o 1 j. do tyłu [o ile jest duży lub mniejszy]. Nie możesz wykonywać akcji ofensywnych wobec tego celu do końca swojej kolejnej tury. Można użyć tylko raz na jednym przeciwniku w ciągu walki. Można użyć maksymalnie raz na turę.
+
+Typ: wzmocnienie
+Koszt: 3 Energii
+Czas rzucania: darmowe
+Szansa: Pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -53,8 +61,14 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     ksiega_tarczownika_ognista_tarcza: {
       id: "school:ksiega_tarczownika:ksiega_tarczownika_ognista_tarcza",
       name: "Ognista tarcza",
-      description:
-        "Paladyn napełnia swoją tarczę energią sprawiając, że staje ona w płomieniach. Na koniec każdej tury postać może zadać 1 prawdziwych obrażeń celowi znajdującemu się w zwarciu.",
+      description: `Paladyn napełnia swoją tarczę energią sprawiając, że staje ona w płomieniach. Na koniec każdej tury postać może zadać 1 prawdziwych obrażeń celowi znajdującemu się w zwarciu.
+
+Typ: stan, pocisk, reaktywne
+Obrażenia: 1d6+1/20 INT obrażeń
+Czas rzucania: 1 tura
+Zasięg (Ognistego Pocisku): 10
+Szansa (aktywacji stanu): pewne
+Szansa (Ognistego Pocisku): UM+10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -62,8 +76,12 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     swietliste_przechwycenie: {
       id: "school:ksiega_tarczownika:swietliste_przechwycenie",
       name: "Świetliste przechwycenie",
-      description:
-        "Paladyn za pomocą świetlistej energii osłabia lub niszczy pocisk przelatujący w jego zasięgu. Obrażenia pocisku zmniejszają się o 1d6+1/10 CHA. Tarczownik nie może próbować osłabić i uniknąć tego samego pocisku. Przechwycenie następuje po „Uniku” pierwotnego celu, o ile jest on w zasięgu zdolności.",
+      description: `Paladyn za pomocą świetlistej energii osłabia lub niszczy pocisk przelatujący w jego zasięgu. Obrażenia pocisku zmniejszają się o 1d6+1/10 CHA. Tarczownik nie może próbować osłabić i uniknąć tego samego pocisku. Przechwycenie następuje po „Uniku” pierwotnego celu, o ile jest on w zasięgu zdolności.
+
+Typ: reakcja
+Koszt: 3 Energii
+Zasięg: 1,5 j.
+Szansa: UM+5`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -80,8 +98,12 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     sciana_mocy: {
       id: "school:ksiega_tarczownika:sciana_mocy",
       name: "Ściana mocy",
-      description:
-        "Tarczownik stawia tarczę na ziemi, rozszerzając ja do rozmiarów 3x1 j. Ściana zatrzymuje wszystkie pociski, strzały i wybuchy z obu stron. Wojownik nie może się ruszać ani atakować w trakcie działania umiejętności. Umiejętność dezaktywuje się, jeżeli tarcza otrzyma więcej niż 2 x SPT obrażeń. Podtrzymywanie tarczy nie pobiera energii. Można użyć raz na 10 minut.",
+      description: `Tarczownik stawia tarczę na ziemi, rozszerzając ja do rozmiarów 3x1 j. Ściana zatrzymuje wszystkie pociski, strzały i wybuchy z obu stron. Wojownik nie może się ruszać ani atakować w trakcie działania umiejętności. Umiejętność dezaktywuje się, jeżeli tarcza otrzyma więcej niż 2 x SPT obrażeń. Podtrzymywanie tarczy nie pobiera energii. Można użyć raz na 10 minut.
+
+Typ: Natychmiastowe, podtrzymywane (3)
+Koszt: 5 Energii
+Szansa: Pewne
+Czas rzucania: 1 Tura`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -89,8 +111,15 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     swietliste_polaczenie: {
       id: "school:ksiega_tarczownika:swietliste_polaczenie",
       name: "Świetliste połączenie",
-      description:
-        "Łączysz się z sojusznikiem. Jeżeli otrzyma obrażenia [z rąk wroga], regenerujesz 1 Energii. Jeśli ty otrzymasz obrażenia [z rąk wroga], sojusznik ten zregeneruje 1 Energii. Połączenie zostanie zerwane, jeśli istoty nim objęte oddalą się o 12 j. od siebie.",
+      description: `Łączysz się z sojusznikiem. Jeżeli otrzyma obrażenia [z rąk wroga], regenerujesz 1 Energii. Jeśli ty otrzymasz obrażenia [z rąk wroga], sojusznik ten zregeneruje 1 Energii. Połączenie zostanie zerwane, jeśli istoty nim objęte oddalą się o 12 j. od siebie.
+
+Typ: wzmocnienie, dotyk
+Zasięg (aktywacja): dotyk
+Zasięg (połączenia): 12 j.
+Czas rzucania: 1 tura
+Czas działania: 1 godzina
+Koszt: 4 Energii
+Szansa: UM+10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -107,8 +136,14 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     skrzydla_sprawiedliwosci: {
       id: "school:ksiega_tarczownika:skrzydla_sprawiedliwosci",
       name: "Skrzydła sprawiedliwości",
-      description:
-        "Rozkładasz świetliste skrzydła i delikatnie unosisz się nad ziemię. Skrzydła rozciągają się na 2 j. z twojej prawej i lewej strony, przekierowując w Tarczownika wszystkie wrogie strzały i pociski przechodzące przez skrzydła. Obrażenia od przechwyconych strzałów i pocisków są zmniejszone o 1/20 CHA.",
+      description: `Rozkładasz świetliste skrzydła i delikatnie unosisz się nad ziemię. Skrzydła rozciągają się na 2 j. z twojej prawej i lewej strony, przekierowując w Tarczownika wszystkie wrogie strzały i pociski przechodzące przez skrzydła. Obrażenia od przechwyconych strzałów i pocisków są zmniejszone o 1/20 CHA.
+
+Obrażenia od przechwyconych strzałów i pocisków są zmniejszone o 1/20 CHA.
+Typ: Wzmocnienie
+Koszt: 5 Energii
+Czas rzucania: 0,5 tury
+Czas trwania: 2 tury
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -134,8 +169,12 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     przekazanie_ochrony: {
       id: "school:ksiega_tarczownika:przekazanie_ochrony",
       name: "Przekazanie ochrony",
-      description:
-        "Tarcza rozpada się na drobne elementy, które otaczają twoje ciało zapewniając +2 pancerza oraz zamieniając twoje ręce w bronie jednoręczne zadające 1d6+1/10 SPT obrażeń. W tym stanie nie możesz blokować ani korzystać z innych zdolności.",
+      description: `Tarcza rozpada się na drobne elementy, które otaczają twoje ciało zapewniając +2 pancerza oraz zamieniając twoje ręce w bronie jednoręczne zadające 1d6+1/10 SPT obrażeń. W tym stanie nie możesz blokować ani korzystać z innych zdolności.
+
+Typ: Wzmocnienie, podtrzymywane (10)
+Czas rzucania: 0,5 tury
+Koszt: 3 Energii na turę
+Szansa: UM+10`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -152,8 +191,13 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     powidok_potegi: {
       id: "school:ksiega_tarczownika:powidok_potegi",
       name: "Powidok potęgi",
-      description:
-        "Tarczownik tworzy magiczną replikę swojej tarczy o wymiarach 3x1. Replika samoistnie co turę porusza się o 2 j. w stronę w którą została użyta, zadając 1d8+1/10 SPT obrażeń wrogom przez których przenika. Nie można użyć w trakcie działania Ściany mocy.",
+      description: `Tarczownik tworzy magiczną replikę swojej tarczy o wymiarach 3x1. Replika samoistnie co turę porusza się o 2 j. w stronę w którą została użyta, zadając 1d8+1/10 SPT obrażeń wrogom przez których przenika. Nie można użyć w trakcie działania Ściany mocy.
+
+Typ: Pocisk
+Zasięg: 12+1/10 PER
+Czas rzucania: 1 tura
+Koszt: 4 Energii
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -161,8 +205,13 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
     w_miejscu_ucisnionych: {
       id: "school:ksiega_tarczownika:w_miejscu_ucisnionych",
       name: "W miejscu uciśnionych",
-      description:
-        "Poświata światłości otacza wybranego sojusznika i tarczownika. Do początku kolejnej tury tarczownika, wszystkie obrażenia, które ma otrzymać cel, przekierowywane są na Ciebie. Dodatkowo otrzymujesz na ten okres 1/20 CHA Odporności na Magię. Można użyć raz na 4 tury.",
+      description: `Poświata światłości otacza wybranego sojusznika i tarczownika. Do początku kolejnej tury tarczownika, wszystkie obrażenia, które ma otrzymać cel, przekierowywane są na Ciebie. Dodatkowo otrzymujesz na ten okres 1/20 CHA Odporności na Magię. Można użyć raz na 4 tury.
+
+Typ: Wzmocnienie
+Zasięg: 7
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Szansa: UM+10`,
       isPassive: false,
       puCost: 2,
       krag: 3,

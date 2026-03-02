@@ -8,8 +8,13 @@ export const SCHOOL_POMSTA = {
     cios_krzyzowca: {
       id: "school:pomsta:cios_krzyzowca",
       name: "Cios Krzyżowca",
-      description:
-        "Twój kolejny atak podstawowy zadaje dodatkowe obrażenia od Mocy Świętej.",
+      description: `Twój kolejny atak podstawowy zadaje dodatkowe obrażenia od Mocy Świętej.
+
+Typ: wzmocnienie ataku
+Obrażenia: 1d4+1/20 SPT [Moc Święta]
+Czas rzucania: 0,5 tury
+Koszt: 1 Energii
+Szansa: UM+15`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -43,7 +48,14 @@ export const SCHOOL_POMSTA = {
     swiete_porazenie: {
       id: "school:pomsta:swiete_porazenie",
       name: "Święte Porażenie",
-      description: "Strzelasz we wroga pociskiem Świętej Mocy.",
+      description: `Strzelasz we wroga pociskiem Świętej Mocy.
+
+Typ: pocisk
+Obrażenia: 1d8+1/20 SPT [Moc Święta]
+Czas rzucania: 0,5 tury
+Zasięg: 4+1/10 PER
+Koszt: 3 Energii
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -51,8 +63,12 @@ export const SCHOOL_POMSTA = {
     przykladna_nagana: {
       id: "school:pomsta:przykladna_nagana",
       name: "Przykładna Nagana",
-      description:
-        "Przepełnia twój cios słusznym gniewem. Jeśli powali/zabije on swój cel, wszyscy pozostali wrogowie w zasięgu 6 j. od celu będą musieli zdać test na Odwagę-10.",
+      description: `Przepełnia twój cios słusznym gniewem. Jeśli powali/zabije on swój cel, wszyscy pozostali wrogowie w zasięgu 6 j. od celu będą musieli zdać test na Odwagę-10.
+
+Typ: wzmocnienie ataku, strach (10)
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -60,8 +76,13 @@ export const SCHOOL_POMSTA = {
     swiete_uderzenie: {
       id: "school:pomsta:swiete_uderzenie",
       name: "Święte Uderzenie",
-      description:
-        "Wyprowadzasz we wroga silne uderzenie, które wzmocnione jest świętym uniesieniem. Wymaga broni dwuręcznej. Jeśli zostanie zablokowane lub zniweczone reakcją, zada połowę obrażeń celowi.",
+      description: `Wyprowadzasz we wroga silne uderzenie, które wzmocnione jest świętym uniesieniem. Wymaga broni dwuręcznej. Jeśli zostanie zablokowane lub zniweczone reakcją, zada połowę obrażeń celowi.
+
+Typ: uderzenie
+Obrażenia: 1d12+1/10 CHA [fizyczne]
+Czas rzucania: 0,5 tury
+Koszt: 3 Energii
+Szansa: WS + MBB + 5`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -69,8 +90,14 @@ export const SCHOOL_POMSTA = {
     mlot_osadu: {
       id: "school:pomsta:mlot_osadu",
       name: "Młot Osądu",
-      description:
-        "Rzucasz we wroga młotem z mocy Światłości. Jeśli otrzyma obrażenia, przywracasz sobie 2 punkty Energii. Można użyć raz na 4 tury.",
+      description: `Rzucasz we wroga młotem z mocy Światłości. Jeśli otrzyma obrażenia, przywracasz sobie 2 punkty Energii. Można użyć raz na 4 tury.
+
+Typ: pocisk
+Obrażenia: 1d6+1/20 (SPT + STR) [Moc Święta]
+Czas rzucania: 1 tura
+Zasięg: 6+1/20 SPT
+Koszt: brak
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -78,8 +105,13 @@ export const SCHOOL_POMSTA = {
     piesc_sprawiedliwosci: {
       id: "school:pomsta:piesc_sprawiedliwosci",
       name: "Pięść Sprawiedliwości",
-      description:
-        "Uderzasz we wroga mocą Sprawiedliwości. Może zostać ogłuszony na 1 turę. Można użyć raz na 5 tur.",
+      description: `Uderzasz we wroga mocą Sprawiedliwości. Może zostać ogłuszony na 1 turę. Można użyć raz na 5 tur.
+
+Typ: pocisk, ogłuszenie (20)
+Czas rzucania: 0,5 tury
+Zasięg: 4 +1/20 PER
+Koszt: 6 Energii
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -87,8 +119,13 @@ export const SCHOOL_POMSTA = {
     psalm_zemsty: {
       id: "school:pomsta:psalm_zemsty",
       name: "Psalm Zemsty",
-      description:
-        "Kiedy otrzymujesz obrażenia z rąk wroga, możesz dać się ponieść emocjom i odzyskać trochę Energii.",
+      description: `Kiedy otrzymujesz obrażenia z rąk wroga, możesz dać się ponieść emocjom i odzyskać trochę Energii.
+
+Typ: wzmocnienie, reaktywne
+Wartość Energii: 1d4+2
+Czas rzucania: darmowe
+Koszt: 1 Punkt Przygotowania
+Szansa: 91%`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -96,8 +133,12 @@ export const SCHOOL_POMSTA = {
     wierzchowiec_krzyzowca: {
       id: "school:pomsta:wierzchowiec_krzyzowca",
       name: "Wierzchowiec Krzyżowca",
-      description:
-        "Przywołujesz Niebiańskiego Wierzchowca, którego możesz dosiadać. Możesz sam odwołać Wierzchowca – jest to pewna akcja darmowa. Przywołując Wierzchowca można wybrać, aby natychmiast dosiąść Wierzchowca bez wykonywania testu na jeździectwo. Kiedy wierzchowiec zostanie zniszczony, nie można go przywołać do kolejnego wschodu Słońca. Wierzchowiec znika przy utracie przez Paladyna przytomności lub zaśnie.",
+      description: `Przywołujesz Niebiańskiego Wierzchowca, którego możesz dosiadać. Możesz sam odwołać Wierzchowca - jest to pewna akcja darmowa. Przywołując Wierzchowca można wybrać, aby natychmiast dosiąść Wierzchowca bez wykonywania testu na jeździectwo. Kiedy wierzchowiec zostanie zniszczony, nie można go przywołać do kolejnego wschodu Słońca. Wierzchowiec znika przy utracie przez Paladyna przytomności lub zaśnie.
+
+Typ: przywołanie
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii + 1 Energii w początku kolejnych tur podtrzymania
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -114,8 +155,15 @@ export const SCHOOL_POMSTA = {
     ostrze_sprawiedliwosci: {
       id: "school:pomsta:ostrze_sprawiedliwosci",
       name: "Ostrze Sprawiedliwości",
-      description:
-        "[Wymagania: zdolność „Moc Pomsty”] Wystrzeliwujesz w wybranego wroga miecz stworzony z czystego światła.",
+      description: `[Wymagania: zdolność „Moc Pomsty”]
+Wystrzeliwujesz w wybranego wroga miecz stworzony z czystego światła.
+
+Typ: pocisk
+Obrażenia: d10+1/15 SPT [Moc Święta]
+Czas rzucania: 0,5 tury
+Zasięg: 4+1/10 PER
+Koszt: 3 Mocy Pomsty
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -123,8 +171,13 @@ export const SCHOOL_POMSTA = {
     oko_za_oko: {
       id: "school:pomsta:oko_za_oko",
       name: "Oko za oko",
-      description:
-        "Zadajesz wybranemu wrogowi obrażenia przebijające równe ilości punktów Życia zadanego Ci przez wrogów w ostatniej turze. Można użyć maksymalnie raz na 4 tury. Obrażenia te nie mogą być większe, niż wartość twojego Ducha (SPT).",
+      description: `Zadajesz wybranemu wrogowi obrażenia przebijające równe ilości punktów Życia zadanego Ci przez wrogów w ostatniej turze. Można użyć maksymalnie raz na 4 tury. Obrażenia te nie mogą być większe, niż wartość twojego Ducha (SPT).
+
+Typ: pocisk, przebijające
+Czas rzucania: 1 tura
+Koszt: 4 Energii
+Zasięg: 3+1/20 PER
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -132,8 +185,14 @@ export const SCHOOL_POMSTA = {
     nawalnica_swiatla: {
       id: "school:pomsta:nawalnica_swiatla",
       name: "Nawałnica Światła",
-      description:
-        "[Wymagania: zdolność „Moc Pomsty”] Burza Światła, która zadaje obrażenia i ogłusza wszystkich wrogów wokół Paladyna.",
+      description: `[Wymagania: zdolność „Moc Pomsty”]
+Burza Światła, która zadaje obrażenia i ogłusza wszystkich wrogów wokół Paladyna.
+
+Typ: natychmiastowe, rozbłysk, ogłuszenie (20)
+Obrażenia: 1d12+2+1/10 SPT [Moc Święta]
+Czas rzucania: 1 tura
+Koszt: 6 Mocy Pomsty
+Szansa: UM`,
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -151,7 +210,7 @@ export const SCHOOL_POMSTA = {
       id: "school:pomsta:orez_swiatlosci",
       name: "Oręż Światłości",
       description:
-        "[Wymagania: zdolność „Moc Pomsty”] Przyzywasz uświęconą broń, która służy Ci za osłonę. Jeśli do początku kolejnej tury osłona ta nie zostanie zniszczona, przemienia się ona w rząd broni, która zostaje wystrzelona w tej turze. Powstają 4 bronie, które liczą się jako pociski. Pociski wystrzeliwane są w tym samym czasie, jednak cele dla każdego z nich mogą być wybierane niezależnie. Zdolności można użyć raz na godzinę. Etap 1: Osłona Broni",
+        "[Wymagania: zdolność „Moc Pomsty”] Przyzywasz uświęconą broń, która służy Ci za osłonę. Jeśli do początku kolejnej tury osłona ta nie zostanie zniszczona, przemienia się ona w rząd broni, która zostaje wystrzelona w tej turze. Powstają 4 bronie, które liczą się jako pociski. Pociski wystrzeliwane są w tym samym czasie, jednak cele dla każdego z nich mogą być wybierane niezależnie. Zdolności można użyć raz na godzinę.\n\nEtap 1: Osłona Broni\nTyp: wzmocnienie\nOsłona: (1/10 SPT)d4 + 8\nCzas rzucania: 0,5 tury\nKoszt: 3 Mocy Pomsty, 6 Energii, 2 Kondycji\nSzansa: pewne\n\nEtap 2: Ostrzał\nTyp: pocisk\nObrażenia: d8+1/20 SPT [za 1 pocisk] [Moc Święta]\nCzas rzucania: 0,5 tury\nZasięg: 4+1/10 PER\nKoszt: brak\nSzansa: UM [4 rzuty - każdy osobny na trafienie dla poszczególnych pocisków]",
       isPassive: false,
       puCost: 1,
       krag: 3,

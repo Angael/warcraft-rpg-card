@@ -8,8 +8,14 @@ export const SCHOOL_DYSCYPLINA = {
     slowo_mocy_tarcza: {
       id: "school:dyscyplina:slowo_mocy_tarcza",
       name: "Słowo Mocy: Tarcza",
-      description:
-        "Obejmujesz sojusznika Boską opieką. Zapewniasz mu osłonę, która pochłonie przychodzące obrażenia. Utrzymuje się przez 3 tury (licząc od kolejnej tury Kapłana, do końca ostatniej tury).",
+      description: `Obejmujesz sojusznika Boską opieką. Zapewniasz mu osłonę, która pochłonie przychodzące obrażenia. Utrzymuje się przez 3 tury (licząc od kolejnej tury Kapłana, do końca ostatniej tury).
+
+Typ: natychmiastowe
+Wartość: 1d8+1+1/10 SPT
+Zasięg: 10
+Koszt: 3 Energii
+Czas rzucania: 1 Tura
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -17,8 +23,14 @@ export const SCHOOL_DYSCYPLINA = {
     pokuta: {
       id: "school:dyscyplina:pokuta",
       name: "Pokuta",
-      description:
-        "Kapłan skupia Siłę swojej Woli, zadając wrogowi obrażenia pociskiem Świętej Mocy. Możesz też użyć na sojuszniku, by przywrócić mu ilość Życia równą obrażeniom zdolności. Można użyć raz na 3 tury.",
+      description: `Kapłan skupia Siłę swojej Woli, zadając wrogowi obrażenia pociskiem Świętej Mocy. Możesz też użyć na sojuszniku, by przywrócić mu ilość Życia równą obrażeniom zdolności. Można użyć raz na 3 tury.
+
+Typ: pocisk, grad (3)
+Obrażenia: 1d6+1/20 SPT [Światło]
+Zasięg: 8
+Koszt: 3 Energii
+Czas rzucania: 1 Tura
+Szansa: UM + 5`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -26,8 +38,14 @@ export const SCHOOL_DYSCYPLINA = {
     krzyz_plomieni: {
       id: "school:dyscyplina:krzyz_plomieni",
       name: "Krzyż Płomieni",
-      description:
-        "Zadaje obrażenia na planie Krzyża o wymiarach 3x3. Kapłan przywraca sobie 1d(liczba zranionych wrogów) punktów Energii.",
+      description: `Zadaje obrażenia na planie Krzyża o wymiarach 3x3. Kapłan przywraca sobie 1d(liczba zranionych wrogów) punktów Energii.
+
+Typ: natychmiastowe
+Obrażenia: 1d4+1/10 SPT [Światło]
+Zasięg: 8
+Koszt: 3 Energii
+Czas rzucania: 1 tura
+Szansa: UM`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -71,8 +89,12 @@ export const SCHOOL_DYSCYPLINA = {
     blogoslawiona_gorliwosc: {
       id: "school:dyscyplina:blogoslawiona_gorliwosc",
       name: "Błogosławiona Gorliwość",
-      description:
-        "Skupiasz energię swojej wiary, by twoja następna zdolność, jaką użyjesz w tej turze miała czas rzucania skrócony o 0,5 tury, a jej zasięg użycia (o ile nie jest to zdolność typu „Uderzenie”) zostaje zwiększony o 3 j.",
+      description: `Skupiasz energię swojej wiary, by twoja następna zdolność, jaką użyjesz w tej turze miała czas rzucania skrócony o 0,5 tury, a jej zasięg użycia (o ile nie jest to zdolność typu „Uderzenie”) zostaje zwiększony o 3 j.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 1 Energii + 1 Punkt Przygotowania
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -80,8 +102,14 @@ export const SCHOOL_DYSCYPLINA = {
     zarzut: {
       id: "school:dyscyplina:zarzut",
       name: "Zarzut",
-      description:
-        "Zadajesz wrogowi dotkliwe obrażenia i zmniejszasz Jego szanse na sukces wszystkich akcji w kolejnej turze o 15. Można użyć raz na 4 tury.",
+      description: `Zadajesz wrogowi dotkliwe obrażenia i zmniejszasz Jego szanse na sukces wszystkich akcji w kolejnej turze o 15. Można użyć raz na 4 tury.
+
+Typ: natychmiastowe, klątwa (1)
+Obrażenia: 1d10+1/10 CHA [Światło]
+Zasięg: 8
+Koszt: 4 Energii
+Czas rzucania: 1 tura
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -89,8 +117,13 @@ export const SCHOOL_DYSCYPLINA = {
     slowo_mocy_nagana: {
       id: "school:dyscyplina:slowo_mocy_nagana",
       name: "Słowo Mocy: Nagana",
-      description:
-        "Wzmacniasz swoją kolejną „Pokutę” lub „Porażenie”. Zadadzą one dodatkowe obrażenia i przebiją cel, zadając obrażenia wrogowi znajdującemu się za nim. Można użyć raz na turę.",
+      description: `Wzmacniasz swoją kolejną „Pokutę” lub „Porażenie”. Zadadzą one dodatkowe obrażenia i przebiją cel, zadając obrażenia wrogowi znajdującemu się za nim. Można użyć raz na turę.
+
+Typ: wzmocnienie, przeszycie (1)
+Obrażenia dodatkowe: 1+1/20 SPT
+Czas rzucania: darmowe
+Koszt: 4 Energii (Pokuta) / 2 Energii (Porażenie)
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -116,8 +149,14 @@ export const SCHOOL_DYSCYPLINA = {
     slowo_mocy_bariera: {
       id: "school:dyscyplina:slowo_mocy_bariera",
       name: "Słowo Mocy: Bariera",
-      description:
-        "Otaczasz sojuszników na obszarze tarczą mocy, które zapewnia im osłonę. Osłona utrzymuje się 3 tury (licząc od kolejnej tury każdego celu, do końca ostatniej tury).",
+      description: `Otaczasz sojuszników na obszarze tarczą mocy, które zapewnia im osłonę. Osłona utrzymuje się 3 tury (licząc od kolejnej tury każdego celu, do końca ostatniej tury).
+
+Typ: natychmiastowe, obszarowe (5), osłona
+Wartość: 1d6+1+1/20 SPT
+Zasięg: 10
+Koszt: 6 Energii
+Czas rzucania: 1 tura
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -125,8 +164,13 @@ export const SCHOOL_DYSCYPLINA = {
     slowo_mocy_hart: {
       id: "school:dyscyplina:slowo_mocy_hart",
       name: "Słowo Mocy: Hart",
-      description:
-        "Zwiększasz maksymalne Życie wszystkich sojuszników na obszarze o 2+1/20 SPT na okres 10 minut.",
+      description: `Zwiększasz maksymalne Życie wszystkich sojuszników na obszarze o 2+1/20 SPT na okres 10 minut.
+
+Typ: wzmocnienie
+Zasięg: 10
+Koszt: 4 Energii
+Czas rzucania: 1 tura
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -143,8 +187,14 @@ export const SCHOOL_DYSCYPLINA = {
     slowo_mocy_zapal: {
       id: "school:dyscyplina:slowo_mocy_zapal",
       name: "Słowo Mocy: Zapał",
-      description:
-        "Przepełniasz cel uświęconą motywacją, a jego ruchy zostają przyspieszone. Cel zyskuje na czas działania zdolności dodatkowe 0,5 tury na turę.",
+      description: `Przepełniasz cel uświęconą motywacją, a jego ruchy zostają przyspieszone. Cel zyskuje na czas działania zdolności dodatkowe 0,5 tury na turę.
+
+Typ: wzmocnienie
+Zasięg: 6
+Koszt: 6 Energii
+Czas rzucania: 1 tura
+Czas działania: 3 tury
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -152,8 +202,13 @@ export const SCHOOL_DYSCYPLINA = {
     sila_ducha: {
       id: "school:dyscyplina:sila_ducha",
       name: "Siła Ducha",
-      description:
-        "Zbierasz wokół sojusznika (lub siebie) moc magiczną, która na początku jego najbliższej tury uwolni się i odepchnie wszystkie pobliskie istoty [duże lub mniejsze] o 1d4+1/20 SPT jednostek od celu zdolności. Można użyć raz na 4 tury. Efekt tej zdolności nie generuje wobec odrzuconych celów ataków okazji.",
+      description: `Zbierasz wokół sojusznika (lub siebie) moc magiczną, która na początku jego najbliższej tury uwolni się i odepchnie wszystkie pobliskie istoty [duże lub mniejsze] o 1d4+1/20 SPT jednostek od celu zdolności. Można użyć raz na 4 tury. Efekt tej zdolności nie generuje wobec odrzuconych celów ataków okazji.
+
+Typ: wzmocnienie
+Zasięg: 10
+Koszt: 3 Energii
+Czas rzucania: 0,5 tury
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 3,

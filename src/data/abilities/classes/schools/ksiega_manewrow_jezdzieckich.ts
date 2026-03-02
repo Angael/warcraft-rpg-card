@@ -8,8 +8,11 @@ export const SCHOOL_KSIEGA_MANEWROW_JEZDZIECKICH = {
     klus: {
       id: "school:ksiega_manewrow_jezdzieckich:klus",
       name: "Kłus",
-      description:
-        "Jeździec poświęca całą turę na wydawanie poleceń wierzchowcowi (zamiast połowy), aby zwiększyć zasięg jego ruchów o +1/+1/+3.",
+      description: `Jeździec poświęca całą turę na wydawanie poleceń wierzchowcowi (zamiast połowy), aby zwiększyć zasięg jego ruchów o +1/+1/+3.
+
+Typ: inne
+Czas rzucania: 1 tura
+Szansa: Pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,

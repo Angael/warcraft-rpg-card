@@ -8,8 +8,13 @@ export const SCHOOL_GORZELNIK = {
     antalek: {
       id: "school:gorzelnik:antalek",
       name: "Antałek",
-      description:
-        "Pasywna: Na plecach możesz nosić Antałek wypełniony najwybitniejszymi trunkami. Zaczerpnięcie z Antałka jest możliwe nawet, jeśli ręce Mnicha są zajęte. Aktywna: Mnich pije ze swojego Antałka, zapewniając sobie osłonę. Co trzecie użycie tej zdolności w okresie krótszym niż 10 minut wywołuje test na „Mocną Głowę”. Osłona utrzymuje się przez 2 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). Ponowne użycie „Antałka” w tym okresie powoduje zastąpienie starej osłony nową.",
+      description: `Pasywna: Na plecach możesz nosić Antałek wypełniony najwybitniejszymi trunkami. Zaczerpnięcie z Antałka jest możliwe nawet, jeśli ręce Mnicha są zajęte. Aktywna: Mnich pije ze swojego Antałka, zapewniając sobie osłonę. Co trzecie użycie tej zdolności w okresie krótszym niż 10 minut wywołuje test na „Mocną Głowę”. Osłona utrzymuje się przez 2 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). Ponowne użycie „Antałka” w tym okresie powoduje zastąpienie starej osłony nową.
+
+Typ: inne, osłona
+Wartość osłony: 2d4 + 1/15 STA
+Koszt: 1 Energii, 0,25 litra gorzałki
+Czas rzucania: 0,5 tury
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -43,8 +48,13 @@ export const SCHOOL_GORZELNIK = {
     cios_gasimy_swiatlo: {
       id: "school:gorzelnik:cios_gasimy_swiatlo",
       name: "Cios „Gasimy Światło”",
-      description:
-        "Wzmacniasz siłę kolejnego ciosu swoją masą. Ma on szansę ogłuszyć cel. Wymaga korzystania z kostura, maczugi lub broni drzewcowej.",
+      description: `Wzmacniasz siłę kolejnego ciosu swoją masą. Ma on szansę ogłuszyć cel. Wymaga korzystania z kostura, maczugi lub broni drzewcowej.
+
+Typ: uderzenie, ogłuszenie (0)
+Obrażenia: obrażenia broni + 1/20 STA
+Czas rzucania: 0,5 Tury
+Koszt: 3 Energii
+Szansa: WS + MBB`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -61,8 +71,13 @@ export const SCHOOL_GORZELNIK = {
     oplucie_gorzalka: {
       id: "school:gorzelnik:oplucie_gorzalka",
       name: "Oplucie Gorzałką",
-      description:
-        "[Wymagania: zdolność „Antałek”] Pijesz część swojego trunku i opluwasz nim obszar. Oblani wrogowie są spowolnieni gorzałką na 2 tury.",
+      description: `[Wymagania: zdolność „Antałek”] Pijesz część swojego trunku i opluwasz nim obszar. Oblani wrogowie są spowolnieni gorzałką na 2 tury.
+
+Typ: pocisk, obszarowe (3), spowolnienie (2,2)
+Czas rzucania: 0,5 tury
+Zasięg: 6
+Koszt: 1 Energii, 0,2 litra trunku
+Szansa: UM + 15`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -70,8 +85,13 @@ export const SCHOOL_GORZELNIK = {
     ognisty_oddech: {
       id: "school:gorzelnik:ognisty_oddech",
       name: "Ognisty Oddech",
-      description:
-        "[Wymagania: zdolność „Antałek”] Wypijasz ognisty trunek, po czym zioniesz płomieniami we wrogów.",
+      description: `[Wymagania: zdolność „Antałek”] Wypijasz ognisty trunek, po czym zioniesz płomieniami we wrogów.
+
+Typ: pocisk, stożek
+Obrażenia: 1d6 + 1/20 STA [Ogień] (podwójne w przypadku celów spowolnionych gorzałką)
+Czas rzucania: 0,5 tury
+Koszt: 3 Energii, 0,15 litra trunku
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -97,8 +117,13 @@ export const SCHOOL_GORZELNIK = {
     szybki_lyk: {
       id: "school:gorzelnik:szybki_lyk",
       name: "Szybki Łyk",
-      description:
-        "[Wymagania: zdolność „Antałek”] Zaczerpujesz pośpiesznie ze swojego Antałka. Zyskujesz niewielką osłonę do początku twojej kolejnej tury.",
+      description: `[Wymagania: zdolność „Antałek”] Zaczerpujesz pośpiesznie ze swojego Antałka. Zyskujesz niewielką osłonę do początku twojej kolejnej tury.
+
+Typ: wzmocnienie
+Wartość osłony: 1d4 + 1/20 STA
+Koszt: 1 Energii, 0,1 litra gorzałki, 1 kondycji
+Czas rzucania: darmowe
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -106,8 +131,13 @@ export const SCHOOL_GORZELNIK = {
     obrot_na_druga_nozke: {
       id: "school:gorzelnik:obrot_na_druga_nozke",
       name: "Obrót na drugą nóżkę",
-      description:
-        "Uderza wszystkich pobliskich wrogów pociskami Energii, odsuwa ich od siebie o 1 jednostkę [jeśli rozmiar istot jest duży lub mniejszy]. Ma szansę na ogłuszenie celu.",
+      description: `Uderza wszystkich pobliskich wrogów pociskami Energii, odsuwa ich od siebie o 1 jednostkę [jeśli rozmiar istot jest duży lub mniejszy]. Ma szansę na ogłuszenie celu.
+
+Typ: pocisk, rozbłysk, ogłuszenie (-10)
+Obrażenia: 1d4 + 1/10 STA [Natura]
+Koszt: 4 Energii
+Czas rzucania: 0,5 tury
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -115,8 +145,13 @@ export const SCHOOL_GORZELNIK = {
     trzep_przez_leb: {
       id: "school:gorzelnik:trzep_przez_leb",
       name: "Trzep Przez Łeb!",
-      description:
-        "[Wymagania: zdolność „Antałek”] Uderzasz wroga swoim antałkiem oraz oblewasz go swoim alkoholem, spowalniając go gorzałką. Obrażenia zwiększają się o +2 za każdy 1 litr alkoholu użytego z antałka w tej walce. [maksymalnie +6].",
+      description: `[Wymagania: zdolność „Antałek”] Uderzasz wroga swoim antałkiem oraz oblewasz go swoim alkoholem, spowalniając go gorzałką. Obrażenia zwiększają się o +2 za każdy 1 litr alkoholu użytego z antałka w tej walce. [maksymalnie +6].
+
+Typ: uderzenie, spowolnienie (2,2)
+Obrażenia: 1d6 + 1/20 STR + 1/20 STA
+Koszt: 2 Energii, 0,15 litra gorzałki
+Czas rzucania: 0,5 tury
+Szansa: WS + MBB + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -133,8 +168,15 @@ export const SCHOOL_GORZELNIK = {
     statuetka_czarnego_wolu: {
       id: "school:gorzelnik:statuetka_czarnego_wolu",
       name: "Statuetka Czarnego Wołu",
-      description:
-        "Przywołujesz statuetkę przepełnioną energią Ki. Statuetka zwiększa pancerz sojuszników w zasięgu o 1 i oraz zapewnia +10 do „Wytrzymałości” i „Koncentracji”. Statuetka jest średnia, ma 10 Życia i 3 Pancerza. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju).",
+      description: `Przywołujesz statuetkę przepełnioną energią Ki. Statuetka zwiększa pancerz sojuszników w zasięgu o 1 i oraz zapewnia +10 do „Wytrzymałości” i „Koncentracji”. Statuetka jest średnia, ma 10 Życia i 3 Pancerza. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju).
+
+Typ: przywołanie
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Zasięg: 10 j.
+Zasięg (efektu): 5 j.
+Czas działania: 2 tury
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -187,8 +229,12 @@ export const SCHOOL_GORZELNIK = {
     napojenie: {
       id: "school:gorzelnik:napojenie",
       name: "Napojenie",
-      description:
-        "[Wymagania: zdolność „Antałek”] Unieruchamiasz przeciwnika i wlewasz w niego alkohol ze swojego antałka. Wybrany wróg musi wykonać test na „Mocną Głowę”. Kolejne użycia na tym samym celu powodują test na „Mocną Głowę” trudnejszy do zdania o 5, ale nie kumulują efektów – natomiast wyrzucenie efektu gorszego dla celu nadpisuje obecny. Jeśli wynik jest korzystniejszy dla celu, nic się nie dzieje. Cel musi być w stanie spożywać napoje, być istotą organiczną, oraz rozmiaru dużego lub mniejszego. Wróg zostaje spowolniony gorzałką.",
+      description: `[Wymagania: zdolność „Antałek”] Unieruchamiasz przeciwnika i wlewasz w niego alkohol ze swojego antałka. Wybrany wróg musi wykonać test na „Mocną Głowę”. Kolejne użycia na tym samym celu powodują test na „Mocną Głowę” trudnejszy do zdania o 5, ale nie kumulują efektów – natomiast wyrzucenie efektu gorszego dla celu nadpisuje obecny. Jeśli wynik jest korzystniejszy dla celu, nic się nie dzieje. Cel musi być w stanie spożywać napoje, być istotą organiczną, oraz rozmiaru dużego lub mniejszego. Wróg zostaje spowolniony gorzałką.
+
+Typ: dotyk, spowolnienie [2,1]
+Czas rzucania: 1 tura
+Koszt: 2 Energii, 0,4 litra gorzałki
+Szansa: Sztuki Walki + 10`,
       isPassive: false,
       puCost: 2,
       krag: 3,

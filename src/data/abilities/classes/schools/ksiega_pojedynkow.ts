@@ -17,8 +17,14 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     natarcie: {
       id: "school:ksiega_pojedynkow:natarcie",
       name: "Natarcie",
-      description:
-        "Zwadźca doskakuje do przodu, wykonując atak w jednego z przeciwników.",
+      description: `Zwadźca doskakuje do przodu, wykonując atak w jednego z przeciwników.
+
+Typ: uderzenie, translokacja
+Obrażenia: równe obrażeniom ataku podstawowego
+Czas rzucania: 0,5 tury
+Koszt: 2 Energii
+Zasięg: 2+1/20 AGY
+Szansa: WS + MBB`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -26,8 +32,13 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     walecznosc: {
       id: "school:ksiega_pojedynkow:walecznosc",
       name: "Waleczność",
-      description:
-        "Zwadźca wykorzystuje swoją determinację, by wyprowadzić szybki atak we wroga.",
+      description: `Zwadźca wykorzystuje swoją determinację, by wyprowadzić szybki atak we wroga.
+
+Typ: uderzenie
+Obrażenia: 1d8+1/20 AGY
+Czas rzucania: darmowy
+Koszt: 3 Gniewu
+Szansa: WS + MBB + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -35,8 +46,12 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     wytracenie_z_rownowagi: {
       id: "school:ksiega_pojedynkow:wytracenie_z_rownowagi",
       name: "Wytrącenie z równowagi",
-      description:
-        "Wzmacniasz twój kolejny atak podstawowy. Jeśli trafi cel (wykonano rzut na obrażenia), jego szansa na trafienie Łotra będzie obniżona o 10.",
+      description: `Wzmacniasz twój kolejny atak podstawowy. Jeśli trafi cel (wykonano rzut na obrażenia), jego szansa na trafienie Łotra będzie obniżona o 10.
+
+Typ: wzmocnienie ataku
+Czas rzucania: darmowy
+Koszt: 2 Energii, 1 Gniewu
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -53,8 +68,13 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     ksiega_pojedynkow_samodyscyplina: {
       id: "school:ksiega_pojedynkow:ksiega_pojedynkow_samodyscyplina",
       name: "Samodyscyplina",
-      description:
-        "Zwadźca koncentruje się na swojej sile przeżycia, aby odzyskać część sił witalnych.",
+      description: `Zwadźca koncentruje się na swojej sile przeżycia, aby odzyskać część sił witalnych.
+
+Typ: natychmiastowe
+Leczenie: 1d4+1/20 STA
+Czas rzucania: 0,5 tury
+Koszt: 2 Energii, 2 Gniewu
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -62,7 +82,12 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     pozycja_bojowa: {
       id: "school:ksiega_pojedynkow:pozycja_bojowa",
       name: "Pozycja Bojowa",
-      description: "Ataki podstawowe Łotra generują 1 punkt Gniewu więcej.",
+      description: `Ataki podstawowe Łotra generują 1 punkt Gniewu więcej.
+
+Typ: stan
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -70,7 +95,12 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     pozycja_obronna: {
       id: "school:ksiega_pojedynkow:pozycja_obronna",
       name: "Pozycja Obronna",
-      description: "Otrzymujesz dodatkową akcję reakcji na turę.",
+      description: `Otrzymujesz dodatkową akcję reakcji na turę.
+
+Typ: stan
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -78,8 +108,12 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     cios_w_gardlo: {
       id: "school:ksiega_pojedynkow:cios_w_gardlo",
       name: "Cios w gardło",
-      description:
-        "Twój kolejny atak podstawowy wyciszy trafiony cel, a w przypadku trafienia krytycznego dodatkowo nałoży on efekt Ogłuszenie (0). Po sukcesie tej zdolności nie może być ona użyta na celu ponownie przez 4 tury.",
+      description: `Twój kolejny atak podstawowy wyciszy trafiony cel, a w przypadku trafienia krytycznego dodatkowo nałoży on efekt Ogłuszenie (0). Po sukcesie tej zdolności nie może być ona użyta na celu ponownie przez 4 tury.
+
+Typ: wzmocnienie ataku, Wyciszenie (1), Ogłuszenie (0)
+Czas rzucania: 0,5 tury
+Koszt: 3 Energii/Gniewu
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -87,8 +121,13 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     w_slaby_punkt: {
       id: "school:ksiega_pojedynkow:w_slaby_punkt",
       name: "W słaby punkt",
-      description:
-        "[Wymagania: umiejętność podstawowa „Pierwsza pomoc & Medycyna (2)”] Łotr wyprowadza atak, aby zaatakować punkt witalny. Uderzenie to może zadać obrażenia krytyczne, które liczą się dla niego jako 200%. Przy zadaniu obrażeń, generuje 1 punkt Gniewu, a 2 punkty przy trafieniu krytycznym.",
+      description: `[Wymagania: umiejętność podstawowa „Pierwsza pomoc & Medycyna (2)”] Łotr wyprowadza atak, aby zaatakować punkt witalny. Uderzenie to może zadać obrażenia krytyczne, które liczą się dla niego jako 200%. Przy zadaniu obrażeń, generuje 1 punkt Gniewu, a 2 punkty przy trafieniu krytycznym.
+
+Typ: uderzenie
+Obrażenia: 1d12 + 1/15 AGY
+Czas rzucania: 0,5 tury
+Koszt 3 Gniewu
+Szansa WS + MBB + 5`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -96,8 +135,13 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     rytm_walki: {
       id: "school:ksiega_pojedynkow:rytm_walki",
       name: "Rytm Walki",
-      description:
-        "Zwadźca wczuwa się w rytm walki, zdobywając na okres 3 tur [wliczając turę rzucania] bonusy: +5 szansy na trafienie ataku podstawowego, +3% szansy na trafienie krytyczne.",
+      description: `Zwadźca wczuwa się w rytm walki, zdobywając na okres 3 tur [wliczając turę rzucania] bonusy: +5 szansy na trafienie ataku podstawowego, +3% szansy na trafienie krytyczne.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Czas trwania 3 tury
+Koszt: 4 Energii i 4 Gniewu
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -132,8 +176,12 @@ export const SCHOOL_KSIEGA_POJEDYNKOW = {
     ksiega_pojedynkow_zamaszysty_cios: {
       id: "school:ksiega_pojedynkow:ksiega_pojedynkow_zamaszysty_cios",
       name: "Zamaszysty Cios",
-      description:
-        "Zwadźca wyprowadza serię ciosów w przeciwnika i 2 wybranych wrogów, którzy sąsiadują zarówno z celem, jak i samym Łotrem. Wykonuje osoby rzut na trafienie dla każdego z celów. Cel, który otrzyma obrażenia od tej zdolności, będzie doświadczał kary o wartości -15 do szansy na sukces ataków podstawowych i zdolności typu „uderzenie” wyprowadzanych w Zwadźcę.",
+      description: `Zwadźca wyprowadza serię ciosów w przeciwnika i 2 wybranych wrogów, którzy sąsiadują zarówno z celem, jak i samym Łotrem. Wykonuje osoby rzut na trafienie dla każdego z celów. Cel, który otrzyma obrażenia od tej zdolności, będzie doświadczał kary o wartości -15 do szansy na sukces ataków podstawowych i zdolności typu „uderzenie” wyprowadzanych w Zwadźcę.
+
+Typ: wzmocnienie ataku
+Czas rzucania: 0,5 tury
+Koszt: 1 Energii
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 3,

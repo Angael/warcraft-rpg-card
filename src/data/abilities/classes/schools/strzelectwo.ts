@@ -8,8 +8,14 @@ export const SCHOOL_STRZELECTWO = {
     duchowy_strzal: {
       id: "school:strzelectwo:duchowy_strzal",
       name: "Duchowy strzał",
-      description:
-        "Pocisk stworzony z siły duchowej Łowcy, które zadaje obrażenia pojedynczemu wrogowi.",
+      description: `Pocisk stworzony z siły duchowej Łowcy, które zadaje obrażenia pojedynczemu wrogowi.
+
+Typ: pocisk
+Obrażenia: 1d6+1/10 SPT [Magia Tajemna]
+Czas rzucania: 0,5 tury
+Zasięg: zasięg strzału podstawowego
+Koszt: 3 Energii
+Szansa: UM + 20`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -17,8 +23,12 @@ export const SCHOOL_STRZELECTWO = {
     rykoszet: {
       id: "school:strzelectwo:rykoszet",
       name: "Rykoszet",
-      description:
-        "Twój kolejny strzał podstawowy ma szansę odbić się od pierwotnego celu i uderzyć w dodatkowy cel w zasięgu – wymaga to jednak osiągnięcia 3 stopni sukcesu na rzucie na sukces strzału. Obrażenia odbitego strzału są tożsame z pierwotnym [rzut na obrażenia], jednak jego szansa na trafienie krytyczne jest zmniejszona o połowę.",
+      description: `Twój kolejny strzał podstawowy ma szansę odbić się od pierwotnego celu i uderzyć w dodatkowy cel w zasięgu – wymaga to jednak osiągnięcia 3 stopni sukcesu na rzucie na sukces strzału. Obrażenia odbitego strzału są tożsame z pierwotnym [rzut na obrażenia], jednak jego szansa na trafienie krytyczne jest zmniejszona o połowę.
+
+Typ: wzmocnienie strzału
+Czas rzucania: darmowe
+Koszt: 1 Energii, 1 Punkt Przygotowania
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -26,8 +36,13 @@ export const SCHOOL_STRZELECTWO = {
     wielostrzal: {
       id: "school:strzelectwo:wielostrzal",
       name: "Wielostrzał",
-      description:
-        "Wystrzeliwujesz obok siebie 2 strzały – każdą w inny cel w zasięgu. Akcja „Celowanie” może wpływać na tę zdolność.",
+      description: `Wystrzeliwujesz obok siebie 2 strzały – każdą w inny cel w zasięgu. Akcja „Celowanie” może wpływać na tę zdolność.
+
+Typ: strzał
+Obrażenia: 1d8+1/10 PER
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Szansa: BS+MBS-10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -43,8 +58,12 @@ export const SCHOOL_STRZELECTWO = {
     aspekt_sokola: {
       id: "school:strzelectwo:aspekt_sokola",
       name: "Aspekt Sokoła",
-      description:
-        "Podnosi szansę na sukces umiejętności „Spostrzegawczość” o 10. Zwiększa szansę na trafienie Strzałem podstawowym o 5.",
+      description: `Podnosi szansę na sukces umiejętności „Spostrzegawczość” o 10. Zwiększa szansę na trafienie Strzałem podstawowym o 5.
+
+Typ: stan
+Czas rzucania: 1 tura
+Koszt: brak
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -79,8 +98,14 @@ export const SCHOOL_STRZELECTWO = {
     szybki_ostrzal: {
       id: "school:strzelectwo:szybki_ostrzal",
       name: "Szybki ostrzał",
-      description:
-        "Wystrzeliwujesz we wroga 4 pociski. Zużywa 4 strzały. Zasięg równy strzałowi podstawowemu.",
+      description: `Wystrzeliwujesz we wroga 4 pociski. Zużywa 4 strzały. Zasięg równy strzałowi podstawowemu.
+
+Typ: strzał, grad (4)
+Obrażenia: 1d8+1/10 PER [fizyczne]
+Czas rzucania: 1 tura
+Koszt: 6 Energii
+Szansa: BS+MBS+5
+Zasięg: zasięg strzału podstawowego`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -88,8 +113,14 @@ export const SCHOOL_STRZELECTWO = {
     wybuchowy_pocisk: {
       id: "school:strzelectwo:wybuchowy_pocisk",
       name: "Wybuchowy Pocisk",
-      description:
-        "Przygotowujesz do wystrzału specjalny wybuchowy pocisk, który natychmiastowo zada celowi oraz wszystkim istotom na obszarze rozbłysku wokół niego 1d6+3 obrażeń. Wytworzenie wybuchowego pocisku wymaga 1x Żółtego prochu i 1x strzały, bełtu lub pocisku do broni palnej.",
+      description: `Przygotowujesz do wystrzału specjalny wybuchowy pocisk, który natychmiastowo zada celowi oraz wszystkim istotom na obszarze rozbłysku wokół niego 1d6+3 obrażeń. Wytworzenie wybuchowego pocisku wymaga 1x Żółtego prochu i 1x strzały, bełtu lub pocisku do broni palnej.
+
+Typ: strzał, obszarowe (3), natychmiastowe
+Czas rzucania: 0,5 tury
+Zasięg: zasięg strzału podstawowego
+Obrażenia: 1d6+3 [fizyczne]
+Koszt: 4 Energii
+Szansa: BS + MBS`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -97,8 +128,14 @@ export const SCHOOL_STRZELECTWO = {
     zabojczy_strzal: {
       id: "school:strzelectwo:zabojczy_strzal",
       name: "Zabójczy Strzał",
-      description:
-        "Potężny strzał, który zadaje dotkliwe obrażenia wszystkim celom w linii. Zadanie obrażeń za pomocą „Duchowego strzału” zmniejsza koszt następnego użycia tej umiejętności o 1.",
+      description: `Potężny strzał, który zadaje dotkliwe obrażenia wszystkim celom w linii. Zadanie obrażeń za pomocą „Duchowego strzału” zmniejsza koszt następnego użycia tej umiejętności o 1.
+
+Typ: strzał, przeszycie
+Obrażenia: 1d10+1/10 PER [fizyczne]
+Czas rzucania: darmowa
+Zasięg: zasięg strzału podstawowego
+Koszt: 10 Energii
+Szansa: BS + MBS + 5`,
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -106,8 +143,12 @@ export const SCHOOL_STRZELECTWO = {
     znak_lowcy: {
       id: "school:strzelectwo:znak_lowcy",
       name: "Znak Łowcy",
-      description:
-        "Wybierasz sobie swoją zwierzynę. Obrażenia Twoje i twojego Zwierzęcego Towarzysza będą niwelować 1/15 PER pancerza. Znak łowcy nie może obejmować więcej niż 1 cel na raz. Twój „Duchowy Strzał” – jeśli jest wymierzony w cel „Znaku Łowcy” – zadaje obrażenia równe 1d8+1/10 SPT (zamiast 1d6). Utrzymuje się 10 tur. (licząc od kolejnej tury Łowcy, do końca ostatniej tury).",
+      description: `Wybierasz sobie swoją zwierzynę. Obrażenia Twoje i twojego Zwierzęcego Towarzysza będą niwelować 1/15 PER pancerza. Znak łowcy nie może obejmować więcej niż 1 cel na raz. Twój „Duchowy Strzał” – jeśli jest wymierzony w cel „Znaku Łowcy” – zadaje obrażenia równe 1d8+1/10 SPT (zamiast 1d6). Utrzymuje się 10 tur. (licząc od kolejnej tury Łowcy, do końca ostatniej tury).
+
+Typ: klątwa
+Czas rzucania: 1 tura
+Koszt: 4 Energii
+Szansa: BS + MBS + 10`,
       isPassive: false,
       puCost: 3,
       krag: 3,

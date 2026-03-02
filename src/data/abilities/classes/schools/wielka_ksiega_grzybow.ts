@@ -8,8 +8,25 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
     grzybobranie: {
       id: "school:wielka_ksiega_grzybow:grzybobranie",
       name: "Grzybobranie",
-      description:
-        "Możesz udać się na Grzybobranie, by nazbierać świeżych grzybów. Do końca obecnego dnia, możesz używać Punktów Przygotowania w celu uznania, że podczas czasu spędzonego na „Grzybobraniu” znalazłeś danego grzyba. Uznanie, że znaleziono danego grzyba z listy poniżej jest akcją darmową o koszcie 1 Punktu Przygotowania. Niektóre zdolności mogą poszerzać pulę grzybów, jakie możesz znaleźć podczas „Grzybobrania” (ich koszt może się różnić i będzie zaznaczony w tych zdolnościach). Grzybami można rzucać (szansa na trafienie 60+poziom, typ: strzał) lub zjadać (akcja pewna, typ: Inne), a czas użycia obu tych akcji to 0,5 tury. Grzyby są świeże do końca obecnego dnia, potem nie nadają się już do użytku.",
+      description: `Możesz udać się na Grzybobranie, by nazbierać świeżych grzybów. Do końca obecnego dnia, możesz używać Punktów Przygotowania w celu uznania, że podczas czasu spędzonego na „Grzybobraniu” znalazłeś danego grzyba. Uznanie, że znaleziono danego grzyba z listy poniżej jest akcją darmową o koszcie 1 Punktu Przygotowania. Niektóre zdolności mogą poszerzać pulę grzybów, jakie możesz znaleźć podczas „Grzybobrania” (ich koszt może się różnić i będzie zaznaczony w tych zdolnościach). Grzybami można rzucać (szansa na trafienie 60+poziom, typ: strzał) lub zjadać (akcja pewna, typ: Inne), a czas użycia obu tych akcji to 0,5 tury. Grzyby są świeże do końca obecnego dnia, potem nie nadają się już do użytku.
+
+Typ: wzmocnienie
+Czas rzucania: 30 minut
+Koszt: brak
+Szansa: 91%
+Lista grzybów:
+1.Bardzo odżywczy grzyb – zjedzenie grzyba przywraca istocie 1d4+1 Życia. Rzut tym grzybem zadaje 1 punkt
+obrażeń.
+2.Niesamowicie śmierdzący grzyb – zjedzenie tego grzyba wywołuje test na „Wytrzymałość”: porażka wywołuje
+wymioty, które zabierają 0,5 tury i zmniejszają szansę na kolejną reakcję (w tej lub następnej turze) o -20,
+sukces zaś wytwarza wokół Ciebie aurę smrodu na 1 minutę (nie może zostać oczyszczona) – wszystkie istoty
+na obszarze rozbłysku wokół Ciebie otrzymują karę -15 na sukces akcji ofensywnych i umiejętności. Rzut tym
+grzybem zadaje celowi 1 punkt obrażeń, jak również zmniejsza szansę na sukces jego akcji ofensywnych i
+umiejętności o -15 na okres do końca jego najbliższej tury.
+3. Grzyb pełen energii – zjedzenie tego grzyba zapewnia w kolejnej turze dodatkowo 0,5 tury. Rzut tym
+grzybem zadaje celowi 1d6+1 obrażeń (fizyczne).
+4. Naprawdę smaczny grzyb – zjedzenie tego grzyba zapewnia +10 na sukces kolejnej akcji. Rzut tym grzybem
+zadaje 1 punkt obrażeń.`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -17,8 +34,13 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
     grzybowa_moc: {
       id: "school:wielka_ksiega_grzybow:grzybowa_moc",
       name: "Grzybowa Moc!",
-      description:
-        "Przelewasz moc grzybów w dwóch pobliskich sojuszników. Cele otrzymują 2 punkty Osłony, która utrzymuje się maksymalnie 3 tury. (licząc od kolejnej tury druida, do końca ostatniej tury). Pierwsza akcja ofensywna (nie obszarowe, nie grad) jaką wykonają cele w obecnej i kolejnej turze zada +2 obrażeń. Możesz użyć „Grzybowej Mocy!” tylko na 1 celu, ale nie wpływa to na koszt. Nie można użyć tej zdolności na sobie.",
+      description: `Przelewasz moc grzybów w dwóch pobliskich sojuszników. Cele otrzymują 2 punkty Osłony, która utrzymuje się maksymalnie 3 tury. (licząc od kolejnej tury druida, do końca ostatniej tury). Pierwsza akcja ofensywna (nie obszarowe, nie grad) jaką wykonają cele w obecnej i kolejnej turze zada +2 obrażeń. Możesz użyć „Grzybowej Mocy!” tylko na 1 celu, ale nie wpływa to na koszt. Nie można użyć tej zdolności na sobie.
+
+Typ: wzmocnienie
+Czas rzucania: 0,5 tury
+Koszt: 5 Energii
+Zasięg: 3
+Szansa: UM + 5`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -26,8 +48,14 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
     grzybiczy_promien: {
       id: "school:wielka_ksiega_grzybow:grzybiczy_promien",
       name: "Grzybiczy Promień",
-      description:
-        "Strzelasz w cel promieniem energii grzybni. Koszt Energii tej zdolności jest zredukowany do 0, jeśli w ciągu poprzedniej tury Druid zużył przynajmniej 7 punktów Energii.",
+      description: `Strzelasz w cel promieniem energii grzybni. Koszt Energii tej zdolności jest zredukowany do 0, jeśli w ciągu poprzedniej tury Druid zużył przynajmniej 7 punktów Energii.
+
+Typ: pocisk
+Obrażenia: 1d6+1/15 SPT [Natura]
+Czas rzucania: 0,5 tury
+Koszt: 3 Energii
+Zasięg: 10+1/20 PER
+Szansa: UM + 15`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -35,8 +63,12 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
     grzybiczy_los: {
       id: "school:wielka_ksiega_grzybow:grzybiczy_los",
       name: "Grzybiczy Los",
-      description:
-        "Wgłębiasz się w grzybnię w poszukiwaniu mocy. Wykonaj rzut 1d4, by wylosować efekt z poniższych: 1. Wytrwałość Grzyba – przywraca 1d4-1 punktów Życia i 1 punkt Kondycji 2. Mądrość Grzyba – zwiększa o +10 szansę na sukces kolejnej akcji ofensywnej. Zada ona +1 obrażeń. 3. Sprawność Grzyba – kolejne użycie umiejętności podstawowej (w tej lub kolejnej turze) ma +10 szansy na sukces, jak również ma czas użycia zmniejszony o -0,5 tury. 4. Zasobność Grzyba – przywraca 2 punkty Energii. Następne użycie zdolności (w tej lub kolejnej turze) ma koszt Energii zwiększony o +1. Liczy się jako akcja typu „Inne”.",
+      description: `Wgłębiasz się w grzybnię w poszukiwaniu mocy. Wykonaj rzut 1d4, by wylosować efekt z poniższych: 1. Wytrwałość Grzyba – przywraca 1d4-1 punktów Życia i 1 punkt Kondycji 2. Mądrość Grzyba – zwiększa o +10 szansę na sukces kolejnej akcji ofensywnej. Zada ona +1 obrażeń. 3. Sprawność Grzyba – kolejne użycie umiejętności podstawowej (w tej lub kolejnej turze) ma +10 szansy na sukces, jak również ma czas użycia zmniejszony o -0,5 tury. 4. Zasobność Grzyba – przywraca 2 punkty Energii. Następne użycie zdolności (w tej lub kolejnej turze) ma koszt Energii zwiększony o +1. Liczy się jako akcja typu „Inne”.
+
+Typ: wzmocnienie
+Czas rzucania: 0,5 tury
+Koszt: 1 Energii
+Szansa: UM + 20`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -44,8 +76,13 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
     grzybica_stop: {
       id: "school:wielka_ksiega_grzybow:grzybica_stop",
       name: "Grzybica Stóp",
-      description:
-        "Wysyłasz z dłoni promień grzybni, który spowalnia wroga przy trafieniu.",
+      description: `Wysyłasz z dłoni promień grzybni, który spowalnia wroga przy trafieniu.
+
+Typ: pocisk, spowolnienie (2,5)
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Zasięg: 10+1/20 PER
+Szansa: UM + 5`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -80,8 +117,13 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
     grzybowa_nova: {
       id: "school:wielka_ksiega_grzybow:grzybowa_nova",
       name: "Grzybowa Nova",
-      description:
-        "Uwalniasz z siebie chmurę toksycznych zarodników. Zadajesz obrażenia istotom na obszarze rozbłysku, jak również wywołujesz u nich rzut na „Wytrzymałość” – jeśli nie zdadzą, otrzymują spowolnienie (2,1), a także nie mogą do początku najbliższej tury Grzybomanty wykonywać ataków okazji.",
+      description: `Uwalniasz z siebie chmurę toksycznych zarodników. Zadajesz obrażenia istotom na obszarze rozbłysku, jak również wywołujesz u nich rzut na „Wytrzymałość” – jeśli nie zdadzą, otrzymują spowolnienie (2,1), a także nie mogą do początku najbliższej tury Grzybomanty wykonywać ataków okazji.
+
+Typ: natychmiastowe, rozbłysk
+Obrażenia: 1d6+1/10 SPT [Natura]
+Czas rzucania: 0,5 tury
+Koszt: 6 Energii
+Szansa: UM – 5`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -89,8 +131,14 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
     zarodnikowy_pocisk: {
       id: "school:wielka_ksiega_grzybow:zarodnikowy_pocisk",
       name: "Zarodnikowy Pocisk",
-      description:
-        "Ciskasz w cel pocisk z zarodników. Zadaje on celowi obrażenia przy trafieniu i połowę obrażeń w przypadku pomyślnego zniweczenia reakcją.",
+      description: `Ciskasz w cel pocisk z zarodników. Zadaje on celowi obrażenia przy trafieniu i połowę obrażeń w przypadku pomyślnego zniweczenia reakcją.
+
+Typ: pocisk
+Obrażenia: 1d10+1/10 SPT [Natura]
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Zasięg: 6+1/20 PER
+Szansa: UM - 5`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -125,8 +173,14 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
     przywolanie_grzybowego_olbrzyma: {
       id: "school:wielka_ksiega_grzybow:przywolanie_grzybowego_olbrzyma",
       name: "Przywołanie Grzybowego Olbrzyma",
-      description:
-        "Skupiasz potęgę wszechobecnej grzybni, przyzywając Grzybowego Olbrzyma, by zgniótł twoich przeciwników.",
+      description: `Skupiasz potęgę wszechobecnej grzybni, przyzywając Grzybowego Olbrzyma, by zgniótł twoich przeciwników.
+
+Typ: przywołanie
+Czas rzucania: 1 tura
+Czas przywołania: 5+1/20 SPT tur
+Koszt: 10 Energii
+Zasięg: 8+1/20 PER
+Szansa: UM - 5`,
       isPassive: false,
       puCost: 3,
       krag: 3,

@@ -25,8 +25,14 @@ export const SCHOOL_OCHRONA = {
     tarcza_swiatlosci: {
       id: "school:ochrona:tarcza_swiatlosci",
       name: "Tarcza Światłości",
-      description:
-        "Rzucasz swoją tarczą w wybranego wroga. Tarcza wiedziona mocą Światłości powraca po chwili do twojej ręki.",
+      description: `Rzucasz swoją tarczą w wybranego wroga. Tarcza wiedziona mocą Światłości powraca po chwili do twojej ręki.
+
+Typ: pocisk
+Obrażenia: 1d8+1/20 SPT [Moc Święta]
+Czas rzucania: 1 tura
+Zasięg: 5+1/20 SPT
+Koszt: 2 Energii (wymaga posiadania tarczy na wyposażeniu)
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -34,8 +40,12 @@ export const SCHOOL_OCHRONA = {
     przelamanie_ochrony: {
       id: "school:ochrona:przelamanie_ochrony",
       name: "Przełamanie Ochrony",
-      description:
-        "Wzmacniasz swój kolejny atak podstawowy. Będzie on o 10+1/5 SPT trudniejszy do zablokowania (blok, unik, parada i inne akcje reakcji). Porażka w rzucie na sukces zabiera cały koszt Energii.",
+      description: `Wzmacniasz swój kolejny atak podstawowy. Będzie on o 10+1/5 SPT trudniejszy do zablokowania (blok, unik, parada i inne akcje reakcji). Porażka w rzucie na sukces zabiera cały koszt Energii.
+
+Typ: wzmocnienie ataku
+Czas rzucania: darmowa
+Koszt: 2 Energii
+Szansa: UM + 20`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -69,8 +79,13 @@ export const SCHOOL_OCHRONA = {
     modlitwa_obroncy: {
       id: "school:ochrona:modlitwa_obroncy",
       name: "Modlitwa Obrońcy",
-      description:
-        "Nakłada na ciebie efekt „Wiernego Obrońcy”. Kiedy następnym razem otrzymasz obrażenia, efekt ten zniknie i uleczy Cię. Zdolność można użyć tylko na sobie. Efekt nie kumuluje się. Można użyć raz na turę.",
+      description: `Nakłada na ciebie efekt „Wiernego Obrońcy”. Kiedy następnym razem otrzymasz obrażenia, efekt ten zniknie i uleczy Cię. Zdolność można użyć tylko na sobie. Efekt nie kumuluje się. Można użyć raz na turę.
+
+Typ: natychmiastowe
+Wartość leczenia: 1d6+1/15 STA
+Czas rzucania: darmowe
+Koszt: 5 Energii
+Szansa: UM+15`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -78,8 +93,12 @@ export const SCHOOL_OCHRONA = {
     obronca_ucisnionych: {
       id: "school:ochrona:obronca_ucisnionych",
       name: "Obrońca Uciśnionych",
-      description:
-        "Paladyn otacza się blaskiem sprawiedliwości i męczeństwa. Wszyscy wrogowie zostają sprowokowani na 3 tury (z karą do testu o wartości -10) lub do momentu opuszczenia przez którąś ze stron zwarcia. Można podjąć próbę użycia zdolności maksymalnie 1 raz na turę.",
+      description: `Paladyn otacza się blaskiem sprawiedliwości i męczeństwa. Wszyscy wrogowie zostają sprowokowani na 3 tury (z karą do testu o wartości -10) lub do momentu opuszczenia przez którąś ze stron zwarcia. Można podjąć próbę użycia zdolności maksymalnie 1 raz na turę.
+
+Typ: natychmiastowe, rozbłysk, prowokacja (3)
+Czas rzucania: darmowe
+Koszt: 3 Energii
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -96,8 +115,13 @@ export const SCHOOL_OCHRONA = {
     niezachwiana_wiara: {
       id: "school:ochrona:niezachwiana_wiara",
       name: "Niezachwiana Wiara",
-      description:
-        "Umacniasz swój pancerz przy pomocy Świętego Światła. Twój pancerz rośnie na okres 2+1/15 SPT tur.",
+      description: `Umacniasz swój pancerz przy pomocy Świętego Światła. Twój pancerz rośnie na okres 2+1/15 SPT tur.
+
+Typ: wzmocnienie
+Wartość pancerza: 1/20 CHA
+Czas rzucania: 0,5 tury
+Koszt: 3 Energii
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -105,7 +129,14 @@ export const SCHOOL_OCHRONA = {
     konsekracja: {
       id: "school:ochrona:konsekracja",
       name: "Konsekracja",
-      description: "Zadajesz prawdziwe obrażenia wszystkim wrogom na obszarze.",
+      description: `Zadajesz prawdziwe obrażenia wszystkim wrogom na obszarze.
+
+Typ: natychmiastowe, obszarowe (4), prawdziwe
+Obrażenia: 1d6+1/15 SPT [Moc Święta]
+Czas rzucania: 1 tura
+Zasięg: 4+1/20 PER
+Koszt: 5 Energii
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -113,8 +144,14 @@ export const SCHOOL_OCHRONA = {
     mlot_prawosci: {
       id: "school:ochrona:mlot_prawosci",
       name: "Młot Prawości",
-      description:
-        "Wyprowadzasz we wroga uderzenie swoją bronią wzmocnioną Światłem. Zadaje celowi obrażenia. Jeśli cel otrzymał w przeciągu 2 ostatnich tur Paladyna obrażenia od Konsekracji, uderzenie to wyzwala dodatkową falę, która zadaje obrażenia prawdziwe [natychmiastowe] wszystkim celom w stożku (obejmującym cel uderzenia) i sprawia, że muszą zdać test na „Koncentrację” albo zostaną wyciszeni. Dla określenia typu wykonywanej akcji jest to „uderzenie”. Można użyć nie częściej niż raz na 3 tury.",
+      description: `Wyprowadzasz we wroga uderzenie swoją bronią wzmocnioną Światłem. Zadaje celowi obrażenia. Jeśli cel otrzymał w przeciągu 2 ostatnich tur Paladyna obrażenia od Konsekracji, uderzenie to wyzwala dodatkową falę, która zadaje obrażenia prawdziwe [natychmiastowe] wszystkim celom w stożku (obejmującym cel uderzenia) i sprawia, że muszą zdać test na „Koncentrację” albo zostaną wyciszeni. Dla określenia typu wykonywanej akcji jest to „uderzenie”. Można użyć nie częściej niż raz na 3 tury.
+
+Typ: uderzenie, natychmiastowe, stożek, prawdziwe, wyciszenie (1)
+Obrażenia [uderzenie]: 1d8+1/15 CHA [fizyczne]
+Obrażenia [stożek]: 1d6+1/20 SPT [prawdziwe] [Moc Święta]
+Czas rzucania: 0,5 tury
+Koszt: 3 Energii
+Szansa: WS + MBB`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -122,8 +159,12 @@ export const SCHOOL_OCHRONA = {
     blogoslawienstwo_wolnosci: {
       id: "school:ochrona:blogoslawienstwo_wolnosci",
       name: "Błogosławieństwo Wolności",
-      description:
-        "Znosisz z wybranego celu [nie siebie] większość efektów kontroli tłumu [ogłuszenie, spowolnienie, strach, wyciszenie, spętanie]. Dodatkowo cel ten otrzymuje odporność na te efekty do końca kolejnej tury Paladyna. Jeśli zdjęto z powodzeniem choć jeden negatywny efekt, cel otrzymuje również +10 bonusu szansy na reakcje na ów okres, jak również zostaje uzdrowiony o 1d4+1/20 CHA punktów Życia.",
+      description: `Znosisz z wybranego celu [nie siebie] większość efektów kontroli tłumu [ogłuszenie, spowolnienie, strach, wyciszenie, spętanie]. Dodatkowo cel ten otrzymuje odporność na te efekty do końca kolejnej tury Paladyna. Jeśli zdjęto z powodzeniem choć jeden negatywny efekt, cel otrzymuje również +10 bonusu szansy na reakcje na ów okres, jak również zostaje uzdrowiony o 1d4+1/20 CHA punktów Życia.
+
+Typ: wzmocnienie
+Czas rzucania: 0,5 tury
+Koszt: 2 Energii
+Szansa: UM + 15`,
       isPassive: false,
       puCost: 1,
       krag: 3,
@@ -159,7 +200,7 @@ export const SCHOOL_OCHRONA = {
       id: "school:ochrona:ochrona_przed_falszywymi_bogami",
       name: "Ochrona przed fałszywymi bogami",
       description:
-        "[Wymagania: zdolności „Światło Mnie Broni!”; „Dar Królów”; STA + CHA >= 75] Pasywna: Podnosi Odporność na Magię celu „Daru Królów” o 1. Aktywna: Daje Paladynowi oraz wszystkim wybranym celom na obszarze, znaczącą odporność na wrogie zaklęcia. Wartość Odporności na Magię zostaje zwiększona o 10+1/2 CHA do końca następnej tury Paladyna. Można użyć raz na godzinę.",
+        "[Wymagania: zdolności „Światło Mnie Broni!”; „Dar Królów”; STA + CHA >= 75]\n\nPasywna: Podnosi Odporność na Magię celu „Daru Królów” o 1.\nAktywna: Daje Paladynowi oraz wszystkim wybranym celom na obszarze, znaczącą odporność na wrogie zaklęcia. Wartość Odporności na Magię zostaje zwiększona o 10+1/2 CHA do końca następnej tury Paladyna. Można użyć raz na godzinę.\n\nTyp: natychmiastowe, obszarowe (4)\nCzas rzucania: 0,5 tury\nKoszt: 5 Energii\nZasięg: 4+1/10 CHA\nSzansa: UM - 5",
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -186,7 +227,7 @@ export const SCHOOL_OCHRONA = {
       id: "school:ochrona:swiety_cel_tyra",
       name: "Święty Cel Tyra",
       description:
-        "[Wymagania: „Nauki Miłosierdzia”, umiejętność podstawowa „Mistycyzm (3)”] Wybierasz sprzymierzony cel, w którego dobro wierzysz. Ilekroć otrzyma on obrażenia, zyskujesz 1 ładunek „Obrońcy Niewinnych”. Ilekroć cel zdolności zada obrażenia, tracisz wszystkie ładunki „Obrońcy Niewinnych”.",
+        "[Wymagania: „Nauki Miłosierdzia”, umiejętność podstawowa „Mistycyzm (3)” ]\nWybierasz sprzymierzony cel, w którego dobro wierzysz. Ilekroć otrzyma on obrażenia, zyskujesz 1 ładunek „Obrońcy Niewinnych”. Ilekroć cel zdolności zada obrażenia, tracisz wszystkie ładunki „Obrońcy Niewinnych”.\n\nTyp: natychmiastowe, wzmocnienie\nCzas rzucania: 0,5 tury\nCzas działania: 1/5 CHA tur\nKoszt: 4 Energii\nZasięg: 10+1/10 CHA\nSzansa: pewne\nObrońca Niewinnych - każdy ładunek zwiększa obrażenia kolejnego ataku podstawowego Paladyna o +1, szansę na trafienie ataku o +5, jak również szansę na trafienie krytyczne owego ataku o +2%. Wyprowadzenie z sukcesem ataku podstawowego (wykonano rzut na obrażenia) pochłania wszystkie ładunki zdolności.",
       isPassive: false,
       puCost: 1,
       krag: 3,

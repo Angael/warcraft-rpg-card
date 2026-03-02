@@ -8,8 +8,14 @@ export const SCHOOL_CIERPIENIE = {
     wyssanie_zycia: {
       id: "school:cierpienie:wyssanie_zycia",
       name: "Wyssanie Życia",
-      description:
-        "Wystrzeliwuje magiczny pocisk, który zadaje obrażenia przebijające i przekazuje połowę wartości skradzionego Życia rzucającemu. Wróg musi wykonać darmowy test na „Wytrzymałość” – jeśli nie zda, obrażenia zdolności rosną o +1d4.",
+      description: `Wystrzeliwuje magiczny pocisk, który zadaje obrażenia przebijające i przekazuje połowę wartości skradzionego Życia rzucającemu. Wróg musi wykonać darmowy test na „Wytrzymałość” – jeśli nie zda, obrażenia zdolności rosną o +1d4.
+
+Typ: natychmiastowe, przebijające
+Obrażenia: 1d6+1/20 INT [Cień]
+Koszt: 3 Energii
+Czas rzucania: 1 tura
+Szansa: UM+10
+Zasięg: 6+1/20 SPT`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -26,8 +32,14 @@ export const SCHOOL_CIERPIENIE = {
     agonia: {
       id: "school:cierpienie:agonia",
       name: "Agonia",
-      description:
-        "Rzucasz klątwę na wroga, która sprawia, że otrzymuje prawdziwe obrażenia na koniec każdej tury.",
+      description: `Rzucasz klątwę na wroga, która sprawia, że otrzymuje prawdziwe obrażenia na koniec każdej tury.
+
+Typ: natychmiastowe, obrażenia w czasie (3), prawdziwe
+Obrażenia: 1d4+1/20 INT [Cień]
+Koszt: 3 Energii
+Czas rzucania: 0,5 tury
+Zasięg: 8+1/20 INT
+Szansa: UM+10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -35,8 +47,14 @@ export const SCHOOL_CIERPIENIE = {
     pryzmat_spaczenia: {
       id: "school:cierpienie:pryzmat_spaczenia",
       name: "Pryzmat Spaczenia",
-      description:
-        "Rzucasz na wroga klątwę. Kiedy otrzyma on obrażenia od zdolności Czarnoksiężnika, połowa ich wartości (przed redukcją przez pancerz) zostanie zadana celom w rozbłysku. Efekt nie szkodzi Demonom.",
+      description: `Rzucasz na wroga klątwę. Kiedy otrzyma on obrażenia od zdolności Czarnoksiężnika, połowa ich wartości (przed redukcją przez pancerz) zostanie zadana celom w rozbłysku. Efekt nie szkodzi Demonom.
+
+Typ: natychmiastowe, klątwa
+Czas działania: 3 tury
+Koszt: 2 Energii
+Czas rzucania: darmowe
+Zasięg: 8+1/20 INT
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -44,8 +62,13 @@ export const SCHOOL_CIERPIENIE = {
     nawiedzenie: {
       id: "school:cierpienie:nawiedzenie",
       name: "Nawiedzenie",
-      description:
-        "Wysyłasz pocisk mrocznych wizji, które wywołują u wroga test na Odwagę-10.",
+      description: `Wysyłasz pocisk mrocznych wizji, które wywołują u wroga test na Odwagę-10.
+
+Typ: natychmiastowe, strach (10)
+Koszt: 3 Energii
+Czas rzucania: 0,5 tury
+Zasięg: 6+1/20 INT
+Szansa: UM`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -53,8 +76,18 @@ export const SCHOOL_CIERPIENIE = {
     kamien_zycia: {
       id: "school:cierpienie:kamien_zycia",
       name: "Kamień Życia",
-      description:
-        "Zamykasz energię życiową istoty w postaci kryształu, kosztem jej życia. Można go użyć w celu przywrócenia sobie punktów Życia. Wymaga przeprowadzenia rytuału na istocie rozumnej posiadającej duszę. Nie można mieć przy sobie więcej niż 1+1/10 Poziomu kamieni Życia naraz. Wytworzenie:",
+      description: `Zamykasz energię życiową istoty w postaci kryształu, kosztem jej życia. Można go użyć w celu przywrócenia sobie punktów Życia. Wymaga przeprowadzenia rytuału na istocie rozumnej posiadającej duszę. Nie można mieć przy sobie więcej niż 1+1/10 Poziomu kamieni Życia naraz. Wytworzenie:
+
+Typ: natychmiastowe
+Koszt: zatrzymuje bazową regenerację Energii.
+Czas rzucania: 60 - 1/5 INT minut
+Wymaga: unieruchomionego, bezbronnego celu posiadającego duszę
+Użycie:
+Typ: natychmiastowe
+Wartość leczenia: 1d4+1/10 SPT poświęconej istoty
+Koszt: 1 Kamień Życia
+Czas rzucania: 0,5 tury
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -80,8 +113,12 @@ export const SCHOOL_CIERPIENIE = {
     pietno_zepsucia: {
       id: "school:cierpienie:pietno_zepsucia",
       name: "Piętno zepsucia",
-      description:
-        "Nakłada na wroga piętno. Kiedy otrzymuje on obrażenia, szansa na sukces jego akcji zmniejsza się do końca walki o 1 [Kumuluje się do maksymalnie 10].",
+      description: `Nakłada na wroga piętno. Kiedy otrzymuje on obrażenia, szansa na sukces jego akcji zmniejsza się do końca walki o 1 [Kumuluje się do maksymalnie 10].
+
+Typ: natychmiastowe, klątwa
+Koszt: 4 Energii
+Czas rzucania: darmowe
+Szansa: UM`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -89,8 +126,14 @@ export const SCHOOL_CIERPIENIE = {
     chmura_cierpienia: {
       id: "school:cierpienie:chmura_cierpienia",
       name: "Chmura Cierpienia",
-      description:
-        "[Wymagania: zdolność „Agonia”] Wywołujesz na obszarze eksplozję mieszanki magii Fel i Pustki. Wszystkie istoty na obszarze otrzymują obrażenia przebijające i muszą wykonać darmowy test na „Koncentrację” (Koncentracja - 25). Jeśli go nie zdadzą, zostają objęci zdolnością „Agonia”.",
+      description: `[Wymagania: zdolność „Agonia”] Wywołujesz na obszarze eksplozję mieszanki magii Fel i Pustki. Wszystkie istoty na obszarze otrzymują obrażenia przebijające i muszą wykonać darmowy test na „Koncentrację” (Koncentracja - 25). Jeśli go nie zdadzą, zostają objęci zdolnością „Agonia”.
+
+Typ: natychmiastowe, obszarowe (5), przebijające
+Obrażenia: 1d6+1/20 INT [Cień]
+Koszt: 5 Energii
+Czas rzucania: 1 tura
+Zasięg: 8+1/20 INT
+Szansa: UM + 5`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -107,8 +150,12 @@ export const SCHOOL_CIERPIENIE = {
     gra_chaosu: {
       id: "school:cierpienie:gra_chaosu",
       name: "Gra Chaosu",
-      description:
-        "Skracasz czas rzucania następnej zdolności o czasie rzucania 1 tury lub większym której się podejmujesz w tej turze o 0,5 tury. Zmniejsza jednak szansę na sukces tej zdolności o 15. Można użyć nie częściej niż raz na 3 tury.",
+      description: `Skracasz czas rzucania następnej zdolności o czasie rzucania 1 tury lub większym której się podejmujesz w tej turze o 0,5 tury. Zmniejsza jednak szansę na sukces tej zdolności o 15. Można użyć nie częściej niż raz na 3 tury.
+
+Typ: wzmocnienie
+Koszt: 1 Energii
+Czas rzucania: darmowe
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -116,8 +163,15 @@ export const SCHOOL_CIERPIENIE = {
     zepsuta_sciezka: {
       id: "school:cierpienie:zepsuta_sciezka",
       name: "Zepsuta Ścieżka",
-      description:
-        "Wybierasz 3 punkty w zasięgu zdolności, które nie są zajmowane przez żadną istotę lub obiekt. Wytwarzasz na nich piętno widoczne tylko dla Ciebie. Kiedy jakaś istota wejdzie w jeden z punktów, wszystkie 3 punkty wybuchną energią zepsucia, stając się centrum obszaru (3). Wszystkie istoty na tych obszarach otrzymają obrażenia natychmiastowe przebijające, jak również zostaną objęte efektem obrażeń w czasie, który zadawać im będzie obrażenia przebijające przez 2 tury. Obrażenia różnych piętn nie kumulują się.",
+      description: `Wybierasz 3 punkty w zasięgu zdolności, które nie są zajmowane przez żadną istotę lub obiekt. Wytwarzasz na nich piętno widoczne tylko dla Ciebie. Kiedy jakaś istota wejdzie w jeden z punktów, wszystkie 3 punkty wybuchną energią zepsucia, stając się centrum obszaru (3). Wszystkie istoty na tych obszarach otrzymają obrażenia natychmiastowe przebijające, jak również zostaną objęte efektem obrażeń w czasie, który zadawać im będzie obrażenia przebijające przez 2 tury. Obrażenia różnych piętn nie kumulują się.
+
+Typ: natychmiastowe, przebijające, obrażenia w czasie (2)
+Obrażenia (detonacja): 1d8+1/15 INT [Fel]
+Obrażenia (w czasie): 1d4+1/20 INT [Cień]
+Koszt: 5 Energii
+Czas rzucania: 0,5 tury
+Szansa: UM+5
+Zasięg: 10`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -126,7 +180,7 @@ export const SCHOOL_CIERPIENIE = {
       id: "school:cierpienie:oczy_inkwizytora",
       name: "Oczy Inkwizytora",
       description:
-        "Pasywna: Twoim narządem wzroku stają się dwie kule mocy Fel – Oczy Inkwizytora [by wykupić zdolność wymagany brak fizycznego narządu wzroku]. Kule nie są fizycznie połączone z twoim ciałem, łączą się jednak z twoim umysłem. Kule te mają średnie około 15 cm i liczą się jako obiekty bardzo małe. Kąt widzenia Oczu Inkwizytora jest niemal identyczny z oryginalnymi oczami. Oczy mogą dzielić z Tobą zajmowane pole, lub oddalić się od Ciebie na odległość maksymalnie 5 j. – mogą swobodnie latać w tym promieniu: przemieszczenie oka jest akcją darmową, jednak nie możesz przemieścić ponownie oka do początku swojej kolejnej tury. Oczy liczą się jako elementy ciała postaci. Akcja ofensywa przeciw oku jest równoznaczna z akcją ofensywną przeciw Czarnoksiężnikowi, jednak z racji na bardzo mały rozmiar obiektu, szansa na sukces akcji typu „atak” i „strzał” mają karę do szansy na trafienie o wartości -10. Jeśli Czarnoksiężnik i jego Oko zostają objęci zdolnością obszarową, efekt nie mnoży się, gdyż liczą się oni jako jedna istota (wyjątek stanowią zdolności, których efekt zależy od ilości pól objętych obszarem, a Oczy nie dzielą aktualnie pola z Czarnoksiężnikiem. Nie można objąć zarówno Oka jak i Czarnoksiężnika efektem zwiększającym liczbę celów objętych efektem (np. „Rozpłatanie” czy „Wielostrzał”, gdyż Czarnoksiężnik i Oko Inkwizytora liczą się jako jedna istota. Aktywna – „Spojrzenie Inkwizytora”: wystrzeliwujesz promień Energii z jednego z Oczu Inkwizytora. Zasięg zdolności jest liczony od obecnej pozycji Oka. Po użyciu tej zdolności (niezależnie od sukcesu rzutu na sukces) z jednego Oka, możesz jako akcję darmową powtórzyć użycie tej zdolności jako akcję darmową i wystrzelić z drugiego Oka Inkwizytora, jednak z szansą na sukces zmniejszoną o -15. Użycie „Spojrzenia Inkwizytora” liczy się jako akcja typu „Inne”. Z pojedynczego Oka można próbować oddać wystrzał nie więcej niż raz na turę.",
+        "Pasywna: Twoim narządem wzroku stają się dwie kule mocy Fel - Oczy Inkwizytora [by wykupić zdolność wymagany brak fizycznego narządu wzroku]. Kule nie są fizycznie połączone z twoim ciałem, łączą się jednak z twoim umysłem. Kule te mają średnie około 15 cm i liczą się jako obiekty bardzo małe. Kąt widzenia Oczu Inkwizytora jest niemal identyczny z oryginalnymi oczami. Oczy mogą dzielić z Tobą zajmowane pole, lub oddalić się od Ciebie na odległość maksymalnie 5 j. - mogą swobodnie latać w tym promieniu: przemieszczenie oka jest akcją darmową, jednak nie możesz przemieścić ponownie oka do początku swojej kolejnej tury. Oczy liczą się jako elementy ciała postaci. Akcja ofensywa przeciw oku jest równoznaczna z akcją ofensywną przeciw Czarnoksiężnikowi, jednak z racji na bardzo mały rozmiar obiektu, szansa na sukces akcji typu „atak” i „strzał” mają karę do szansy na trafienie o wartości -10. Jeśli Czarnoksiężnik i jego Oko zostają objęci zdolnością obszarową, efekt nie mnoży się, gdyż liczą się oni jako jedna istota (wyjątek stanowią zdolności, których efekt zależy od ilości pól objętych obszarem, a Oczy nie dzielą aktualnie pola z Czarnoksiężnikiem. Nie można objąć zarówno Oka jak i Czarnoksiężnika efektem zwiększającym liczbę celów objętych efektem (np. „Rozpłatanie” czy „Wielostrzał”, gdyż Czarnoksiężnik i Oko Inkwizytora liczą się jako jedna istota.\n\nAktywna - „Spojrzenie Inkwizytora”: wystrzeliwujesz promień Energii z jednego z Oczu Inkwizytora. Zasięg zdolności jest liczony od obecnej pozycji Oka. Po użyciu tej zdolności (niezależnie od sukcesu rzutu na sukces) z jednego Oka, możesz jako akcję darmową powtórzyć użycie tej zdolności jako akcję darmową i wystrzelić z drugiego Oka Inkwizytora, jednak z szansą na sukces zmniejszoną o -15. Użycie „Spojrzenia Inkwizytora” liczy się jako akcja typu „Inne”. Z pojedynczego Oka można próbować oddać wystrzał nie więcej niż raz na turę.\n\nTyp: pocisk\nObrażenia: 1d6+1/20 INT [Fel] (+1 jeśli cel jest objęty zdolnością „Agonia”)\nCzas rzucania: 0,5 tury\nKoszt: 1 Energii\nZasięg: 8+1/20 PER\nSzansa: „Spostrzegawczość” + 10",
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -170,8 +224,12 @@ export const SCHOOL_CIERPIENIE = {
     upiorna_osobliwosc: {
       id: "school:cierpienie:upiorna_osobliwosc",
       name: "Upiorna Osobliwość",
-      description:
-        "Nakłada na wroga piętno. Jeśli w ciągu tury zadałeś mu przynajmniej 10 obrażeń, na jej koniec regenerujesz 1+1/20 STA Życia. Działa przez 5 tur. Kiedy cel zginie, przywracasz sobie 4 punkty Energii. Efektem może być objęty na raz maksymalnie 1 cel.",
+      description: `Nakłada na wroga piętno. Jeśli w ciągu tury zadałeś mu przynajmniej 10 obrażeń, na jej koniec regenerujesz 1+1/20 STA Życia. Działa przez 5 tur. Kiedy cel zginie, przywracasz sobie 4 punkty Energii. Efektem może być objęty na raz maksymalnie 1 cel.
+
+Typ: natychmiastowe, klątwa
+Koszt: 3 Energii
+Czas rzucania: darmowe
+Szansa: UM`,
       isPassive: false,
       puCost: 3,
       krag: 3,
