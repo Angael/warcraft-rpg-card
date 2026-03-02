@@ -1,6 +1,7 @@
 import { AbilityCard } from "@/components/abilities/AbilityCard";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import { Grid, ScrollArea, Stack, Text } from "@mantine/core";
+import { memo } from "react";
 
 export interface AbilityListItem {
   key: string;
@@ -22,17 +23,13 @@ interface AbilityListProps {
   emptyMessage?: string;
   scrollAreaHeight?: number;
   onEdit?: (index: number) => void;
-  onDelete?: (index: number) => void;
-  onHelperNoteChange?: (index: number, value: string) => void;
 }
 
-function AbilityListInner({
+const AbilityListInner = memo(function AbilityListInner({
   groups,
   mode = "manage",
   emptyMessage = "Brak zdolności.",
   onEdit,
-  onDelete,
-  onHelperNoteChange,
 }: Omit<AbilityListProps, "scrollAreaHeight">) {
   const isBattleMode = mode === "battle";
 
@@ -69,6 +66,7 @@ function AbilityListInner({
                 {group.items.map((item) => (
                   <AbilityCard
                     key={item.key}
+                    abilityIndex={item.index}
                     ability={item.ability}
                     readOnly
                     variant="battle"
@@ -80,14 +78,11 @@ function AbilityListInner({
                 {group.items.map((item) => (
                   <Grid.Col key={item.key} span={{ base: 12, md: 6 }}>
                     <AbilityCard
+                      abilityIndex={item.index}
                       ability={item.ability}
                       isModifiedOrCustom={item.isModifiedOrCustom}
                       customTooltipLabel={item.customTooltipLabel}
-                      onEdit={() => onEdit?.(item.index)}
-                      onDelete={() => onDelete?.(item.index)}
-                      onHelperNoteChange={(value) =>
-                        onHelperNoteChange?.(item.index, value)
-                      }
+                      onEdit={onEdit}
                     />
                   </Grid.Col>
                 ))}
@@ -98,9 +93,12 @@ function AbilityListInner({
       })}
     </Stack>
   );
-}
+});
 
-export function AbilityList({ scrollAreaHeight, ...props }: AbilityListProps) {
+export const AbilityList = memo(function AbilityList({
+  scrollAreaHeight,
+  ...props
+}: AbilityListProps) {
   if (scrollAreaHeight) {
     return (
       <ScrollArea h={scrollAreaHeight} type="always" offsetScrollbars>
@@ -110,4 +108,4 @@ export function AbilityList({ scrollAreaHeight, ...props }: AbilityListProps) {
   }
 
   return <AbilityListInner {...props} />;
-}
+});

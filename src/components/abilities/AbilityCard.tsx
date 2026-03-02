@@ -1,42 +1,61 @@
 import { UiTile } from "@/components/UiTile";
+import { AbilityNote } from "@/components/abilities/AbilityNote";
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
-import {
-  ActionIcon,
-  Badge,
-  Group,
-  Stack,
-  Text,
-  Textarea,
-  Tooltip,
-} from "@mantine/core";
+import { useCharacterStore } from "@/store/characterStore";
+import { ActionIcon, Badge, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { Edit3, Pencil, Trash2 } from "lucide-react";
+import { startTransition, useCallback } from "react";
 
 interface AbilityCardProps {
+  abilityIndex: number;
   ability: ResolvedAbility;
   isModifiedOrCustom?: boolean;
   customTooltipLabel?: string;
-  onEdit?: () => void;
-  onDelete?: () => void;
-  onHelperNoteChange?: (value: string) => void;
+  onEdit?: (index: number) => void;
   variant?: "default" | "battle";
   readOnly?: boolean;
 }
 
 export function AbilityCard({
+  abilityIndex,
   ability,
   isModifiedOrCustom = false,
   customTooltipLabel = "Zdolność niestandardowa",
   onEdit,
-  onDelete,
-  onHelperNoteChange,
   variant = "default",
   readOnly = false,
 }: AbilityCardProps) {
-  const showActions = !readOnly && Boolean(onEdit || onDelete);
+  const updateAbility = useCharacterStore((state) => state.updateAbility);
+  const removeAbility = useCharacterStore((state) => state.removeAbility);
+  const showActions = !readOnly;
   const isBattleVariant = variant === "battle";
-  const helperNote = ability.helperNote?.trim() ?? "";
-  const showReadOnlyNote = readOnly && helperNote.length > 0;
+  const handleEdit = useCallback(() => {
+    onEdit?.(abilityIndex);
+  }, [abilityIndex, onEdit]);
+  const handleDelete = useCallback(() => {
+    const name = ability.name || "tę zdolność";
+    if (window.confirm(`Czy na pewno chcesz usunąć "${name}"?`)) {
+      removeAbility(abilityIndex);
+    }
+  }, [ability.name, abilityIndex, removeAbility]);
+  const handleHelperNoteCommit = useCallback(
+    (value: string) => {
+      const storedAbility =
+        useCharacterStore.getState().character.abilities.abilities[
+          abilityIndex
+        ];
+      if (!storedAbility) return;
+      startTransition(() => {
+        updateAbility(abilityIndex, {
+          ...storedAbility,
+          helperNote: value,
+          hasHelperNote: true,
+        });
+      });
+    },
+    [abilityIndex, updateAbility],
+  );
 
   return (
     <UiTile collapsible={false}>
@@ -68,18 +87,20 @@ export function AbilityCard({
         </Stack>
         {showActions ? (
           <Group gap={4}>
-            <ActionIcon
-              variant="subtle"
-              aria-label="Edytuj zdolność"
-              onClick={onEdit}
-            >
-              <Edit3 size={16} />
-            </ActionIcon>
+            {onEdit ? (
+              <ActionIcon
+                variant="subtle"
+                aria-label="Edytuj zdolność"
+                onClick={handleEdit}
+              >
+                <Edit3 size={16} />
+              </ActionIcon>
+            ) : null}
             <ActionIcon
               variant="subtle"
               color="red"
               aria-label="Usuń zdolność"
-              onClick={onDelete}
+              onClick={handleDelete}
             >
               <Trash2 size={16} />
             </ActionIcon>
@@ -99,30 +120,11 @@ export function AbilityCard({
         )}
       </Text>
 
-      {ability.hasHelperNote && onHelperNoteChange ? (
-        <Textarea
-          mt="sm"
-          label="Notatka pomocnicza"
-          minRows={2}
-          autosize
-          value={ability.helperNote}
-          onChange={(event) => onHelperNoteChange(event.currentTarget.value)}
+      {ability.hasHelperNote ? (
+        <AbilityNote
+          initialValue={ability.helperNote ?? ""}
+          onCommit={handleHelperNoteCommit}
         />
-      ) : null}
-
-      {showReadOnlyNote ? (
-        <Stack gap={4} mt="sm">
-          <Text size="xs" fw={700} c={isBattleVariant ? "gray.7" : "dimmed"}>
-            Notatka
-          </Text>
-          <Text
-            size={isBattleVariant ? "xs" : "sm"}
-            c={isBattleVariant ? "gray.7" : "dimmed"}
-            style={{ whiteSpace: "pre-wrap" }}
-          >
-            {helperNote}
-          </Text>
-        </Stack>
       ) : null}
     </UiTile>
   );

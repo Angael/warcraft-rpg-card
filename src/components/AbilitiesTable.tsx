@@ -329,7 +329,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   );
   const addAbility = useCharacterStore((state) => state.addAbility);
   const updateAbility = useCharacterStore((state) => state.updateAbility);
-  const removeAbility = useCharacterStore((state) => state.removeAbility);
   const raceId = useCharacterStore((state) => state.character.raceId);
   const originId = useCharacterStore((state) => state.character.originId);
   const classId = useCharacterStore((state) => state.character.classId);
@@ -706,20 +705,6 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         groups={groupedAbilities}
         mode="manage"
         onEdit={openEditModal}
-        onDelete={(index) => {
-          const resolvedAbility = resolvedAbilities[index];
-          const name = resolvedAbility?.name || "tę zdolność";
-          if (window.confirm(`Czy na pewno chcesz usunąć "${name}"?`)) {
-            removeAbility(index);
-          }
-        }}
-        onHelperNoteChange={(index, value) =>
-          updateAbility(index, {
-            ...abilities[index],
-            helperNote: value,
-            hasHelperNote: true,
-          })
-        }
       />
 
       {abilities.length === 0 ? (
