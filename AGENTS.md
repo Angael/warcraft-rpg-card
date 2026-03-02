@@ -29,7 +29,9 @@
 - Class talent ID format: `class:talent:<classSlug>:<abilitySlug>`.
 - In path decisions, reference ability objects (not inline ability defs, not string lookups), eg `PATH_X_ABILITIES.y` / `SCHOOL_X.abilities.y`.
 - Skill rank grants use `skillKey` IDs, not localized names.
-- If you add ability files (schools/paths/race books), register in aggregator index or tests fail.
+- Race/origin ability IDs currently generated at runtime in `raceAbilityBook.ts` (`withEntryIds`), not hardcoded in book files.
+- Every source-defined ability must exist in `ABILITY_REGISTRY_BY_ID`.
+- If you add ability files (schools/paths/race books/talents), register in aggregator index or tests fail.
 
 ## Class ability book contract
 - `CLASS_ABILITY_BOOK`: simple `ClassId -> AbilitySchoolId[]`.
