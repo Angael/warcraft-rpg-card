@@ -74,6 +74,7 @@ export function DefenseReactionsTile() {
               icon={<Gauge size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.combatSummaryItem}
+              tooltip={GAME_TOOLTIPS.szybkosc}
             />
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>

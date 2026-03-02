@@ -1,4 +1,4 @@
-import "@/components/ui/LegendInputGrid.css";
+import classes from "@/components/ui/LegendInputGrid.module.css";
 import { Tooltip } from "@mantine/core";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -48,6 +48,27 @@ interface LegendInputGridProps {
   legendColumnWidth?: string;
 }
 
+const VARIANT_CLASS = {
+  default: "",
+  numeric: classes["legend-grid__header-cell--numeric"],
+  priority: classes["legend-grid__header-cell--priority"],
+} as const satisfies Record<LegendGridColumnVariant, string>;
+
+const INPUT_VARIANT_CLASS = {
+  default: "",
+  numeric: classes["legend-grid__input--numeric"],
+  priority: "",
+} as const satisfies Record<LegendGridColumnVariant, string>;
+
+const READONLY_VARIANT_CLASS = {
+  default: "",
+  numeric: "",
+  priority: classes["legend-grid__readonly--priority"],
+} as const satisfies Record<LegendGridColumnVariant, string>;
+
+const cx = (...tokens: Array<string | false | null | undefined>) =>
+  tokens.filter(Boolean).join(" ");
+
 const getColumnStyleVars = (column: LegendGridColumn): CSSProperties => {
   return {
     ...(column.width ? { width: column.width } : {}),
@@ -86,9 +107,11 @@ function GridInput({
   if (cell.readOnly || !onValueChange) {
     const content = (
       <div
-        className={`legend-grid__readonly${
-          cell.multiline ? " legend-grid__readonly--multiline" : ""
-        } legend-grid__readonly--${variant}`}
+        className={cx(
+          classes["legend-grid__readonly"],
+          cell.multiline && classes["legend-grid__readonly--multiline"],
+          READONLY_VARIANT_CLASS[variant],
+        )}
       >
         {cell.render ?? String(cell.value)}
       </div>
@@ -113,7 +136,10 @@ function GridInput({
 
   const input = (
     <input
-      className={`legend-grid__input legend-grid__input--${variant}`}
+      className={cx(
+        classes["legend-grid__input"],
+        INPUT_VARIANT_CLASS[variant],
+      )}
       type={isNumber ? "number" : "text"}
       inputMode={isNumber ? "numeric" : "text"}
       aria-label={cell.ariaLabel}
@@ -194,9 +220,9 @@ export function LegendInputGrid({
   legendColumnWidth = "145px",
 }: LegendInputGridProps) {
   return (
-    <div className="legend-grid-wrap">
+    <div className={classes["legend-grid-wrap"]}>
       <table
-        className="legend-grid"
+        className={classes["legend-grid"]}
         style={
           {
             "--legend-grid-min-width": minTableWidth,
@@ -206,13 +232,14 @@ export function LegendInputGrid({
       >
         <thead>
           <tr>
-            <th className="legend-grid__corner">{cornerLabel}</th>
+            <th className={classes["legend-grid__corner"]}>{cornerLabel}</th>
             {columns.map((column) => (
               <th
                 key={column.key}
-                className={`legend-grid__header-cell legend-grid__header-cell--${
-                  column.variant ?? "default"
-                }`}
+                className={cx(
+                  classes["legend-grid__header-cell"],
+                  VARIANT_CLASS[column.variant ?? "default"],
+                )}
                 style={getColumnStyleVars(column)}
               >
                 {column.label}
@@ -223,7 +250,7 @@ export function LegendInputGrid({
         <tbody>
           {rows.map((row) => (
             <tr key={row.key}>
-              <th className="legend-grid__row-legend">
+              <th className={classes["legend-grid__row-legend"]}>
                 {row.legendTooltip ? (
                   <Tooltip
                     label={row.legendTooltip}
@@ -232,17 +259,22 @@ export function LegendInputGrid({
                     withArrow
                     events={{ focus: true, hover: true, touch: true }}
                   >
-                    <div className="legend-grid__legend-code legend-grid__legend-code--help">
+                    <div
+                      className={cx(
+                        classes["legend-grid__legend-code"],
+                        classes["legend-grid__legend-code--help"],
+                      )}
+                    >
                       {row.legendCode}
                     </div>
                   </Tooltip>
                 ) : (
-                  <div className="legend-grid__legend-code">
+                  <div className={classes["legend-grid__legend-code"]}>
                     {row.legendCode}
                   </div>
                 )}
                 {row.legendName ? (
-                  <div className="legend-grid__legend-name">
+                  <div className={classes["legend-grid__legend-name"]}>
                     {row.legendName}
                   </div>
                 ) : null}
@@ -254,15 +286,16 @@ export function LegendInputGrid({
                 return (
                   <td
                     key={`${row.key}-${column.key}`}
-                    className={`legend-grid__cell${
+                    className={cx(
+                      classes["legend-grid__cell"],
                       isReadOnly
-                        ? " legend-grid__cell--readonly"
-                        : " legend-grid__cell--editable"
-                    }${cell?.multiline ? " legend-grid__cell--multiline" : ""}${
-                      cell?.state === "granted"
-                        ? " legend-grid__cell--granted"
-                        : ""
-                    }`}
+                        ? classes["legend-grid__cell--readonly"]
+                        : classes["legend-grid__cell--editable"],
+                      cell?.multiline &&
+                        classes["legend-grid__cell--multiline"],
+                      cell?.state === "granted" &&
+                        classes["legend-grid__cell--granted"],
+                    )}
                     data-variant={variant}
                     style={getColumnStyleVars(column)}
                   >
