@@ -7,10 +7,10 @@ import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { AlchemyTab } from "@/components/tabs/AlchemyTab";
 import { BattleTab } from "@/components/tabs/BattleTab";
 import { ClassTab } from "@/components/tabs/ClassTab";
-import { CombatTab } from "@/components/tabs/CombatTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { SkillsTab } from "@/components/tabs/SkillsTab";
+import { StatsTab } from "@/components/tabs/StatsTab";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -232,7 +232,7 @@ function App() {
                 <Stack>
                   {activeTab === "info" && <InfoTab />}
                   {activeTab === "battle" && <BattleTab />}
-                  {activeTab === "combat" && <CombatTab />}
+                  {activeTab === "combat" && <StatsTab />}
                   {activeTab === "class" && <ClassTab />}
                   {activeTab === "skills" && <SkillsTab />}
                   {activeTab === "equipment" && <EquipmentTab />}

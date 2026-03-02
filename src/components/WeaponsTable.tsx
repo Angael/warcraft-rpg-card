@@ -1,5 +1,9 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
+import {
+  calculateShotRange,
+  calculateThrowRange,
+  calculateWeaponHitCalculation,
+} from "@/lib/calculations";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
@@ -42,16 +46,6 @@ export const WeaponsTable = memo(function WeaponsTable() {
   const bs = getCharacteristicTotal("BS");
   const str = getCharacteristicTotal("STR");
   const per = getCharacteristicTotal("PER");
-
-  const calculateWeaponHitChance = (weapon: Weapon): number => {
-    const base =
-      weapon.type === "melee"
-        ? ws + mbbRank * 10
-        : weapon.type === "ranged" || weapon.type === "thrown"
-          ? bs + mbsRank * 10
-          : 0;
-    return base + weapon.hitModifier;
-  };
 
   const emptyWeapon = (): Weapon => ({
     name: "",
@@ -98,7 +92,14 @@ export const WeaponsTable = memo(function WeaponsTable() {
         style={{ alignItems: "flex-start" }}
       >
         {weapons.map((weapon, index) => {
-          const hitChance = calculateWeaponHitChance(weapon);
+          const hitChance = calculateWeaponHitCalculation(
+            weapon.type,
+            ws,
+            bs,
+            mbbRank,
+            mbsRank,
+            weapon.hitModifier,
+          ).totalChance;
           const hasHitBadge = hitChance !== 0;
           const hasDamageBadge = weapon.damage.trim() !== "";
           return (

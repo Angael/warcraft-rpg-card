@@ -62,7 +62,7 @@
 }
 
 .legend-grid__header-cell--numeric {
-  width: 72px;
+  width: 48px;
 }
 
 .legend-grid__header-cell--priority {
@@ -135,7 +135,7 @@
 }
 
 .legend-grid__cell[data-variant="numeric"] {
-  width: 72px;
+  width: 48px;
 }
 
 .legend-grid__cell--multiline {
@@ -212,22 +212,8 @@
   font-weight: 700;
 }
 
-.legend-grid-wrap[data-density="comfortable"] {
-  --legend-row-height: 50px;
-  --legend-grid-header-font-size: 0.75rem;
-  --legend-grid-code-font-size: 0.97rem;
-  --legend-grid-name-font-size: 0.75rem;
-}
-
-.legend-grid-wrap[data-density="compact"] {
-  --legend-row-height: 38px;
-  --legend-grid-header-font-size: 0.65rem;
-  --legend-grid-code-font-size: 0.8rem;
-  --legend-grid-name-font-size: 0.66rem;
-}
-
 @media (max-width: 48em) {
-  .legend-grid-wrap[data-density="responsive"] {
+  .legend-grid-wrap {
     --legend-row-height: 38px;
     --legend-grid-header-font-size: 0.65rem;
     --legend-grid-code-font-size: 0.8rem;

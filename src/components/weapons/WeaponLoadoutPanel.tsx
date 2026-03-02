@@ -1,5 +1,9 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
+import {
+  calculateShotRange,
+  calculateThrownWeaponRange,
+  calculateWeaponHitCalculation,
+} from "@/lib/calculations";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
@@ -14,7 +18,6 @@ import {
   Text,
   TextInput,
   Textarea,
-  Tooltip,
 } from "@mantine/core";
 import {
   Bomb,
@@ -92,46 +95,59 @@ export function WeaponLoadoutPanel({
   const activeWeaponStats = useMemo(() => {
     if (!weapon) {
       return {
-        chance: "0%",
-        rangeLabel: "-",
+        totalChance: 0,
+        totalChanceLabel: "0%",
+        breakdownLabel: "Brak wybranej broni.",
+        rangeLabel: null,
+        rangeEquation: null,
+        hasRange: false,
+        isThrown: false,
       };
     }
 
-    const baseChance =
-      weapon.type === "melee"
-        ? ws + mbbRank * 10
-        : weapon.type === "ranged" || weapon.type === "thrown"
-          ? bs + mbsRank * 10
-          : 0;
+    const hit = calculateWeaponHitCalculation(
+      weapon.type,
+      ws,
+      bs,
+      mbbRank,
+      mbsRank,
+      weapon.hitModifier,
+    );
 
-    const chance = `${Math.floor(baseChance + weapon.hitModifier)}%`;
+    if (weapon.type === "ranged") {
+      return {
+        totalChance: hit.totalChance,
+        totalChanceLabel: hit.totalChanceLabel,
+        breakdownLabel: hit.breakdownLabel,
+        rangeLabel: `${calculateShotRange(per).toFixed(1)} j`,
+        rangeEquation: "6 + 1/10 PER",
+        hasRange: true,
+        isThrown: false,
+      };
+    }
 
-    const rangeLabel =
-      weapon.type === "ranged"
-        ? `${calculateShotRange(per).toFixed(1)} j`
-        : weapon.type === "thrown"
-          ? `${calculateThrowRange(str).toFixed(1)} j`
-          : "Wręcz";
+    if (weapon.type === "thrown") {
+      return {
+        totalChance: hit.totalChance,
+        totalChanceLabel: hit.totalChanceLabel,
+        breakdownLabel: hit.breakdownLabel,
+        rangeLabel: `${calculateThrownWeaponRange(str).toFixed(1)} j`,
+        rangeEquation: "5 + 1/15 STR",
+        hasRange: true,
+        isThrown: true,
+      };
+    }
 
     return {
-      chance,
-      rangeLabel,
+      totalChance: hit.totalChance,
+      totalChanceLabel: hit.totalChanceLabel,
+      breakdownLabel: hit.breakdownLabel,
+      rangeLabel: null,
+      rangeEquation: null,
+      hasRange: false,
+      isThrown: false,
     };
   }, [weapon, ws, bs, mbbRank, mbsRank, per, str]);
-
-  const hitChanceEquation = useMemo(() => {
-    if (!weapon) return "Brak wybranej broni.";
-
-    if (weapon.type === "melee") {
-      return `WS (${ws}) + [MBB (${mbbRank}) × 10] + modyfikator (${weapon.hitModifier})`;
-    }
-
-    if (weapon.type === "ranged" || weapon.type === "thrown") {
-      return `BS (${bs}) + [MBS (${mbsRank}) × 10] + modyfikator (${weapon.hitModifier})`;
-    }
-
-    return "Brak standardowego równania dla tego typu broni.";
-  }, [weapon, ws, bs, mbbRank, mbsRank]);
 
   const addWeaponAndOpenEditor = () => {
     const nextWeapon = emptyWeapon();
@@ -233,52 +249,62 @@ export function WeaponLoadoutPanel({
             ) : null}
           </Group>
 
-          <div className={classes.metrics}>
-            <div>
-              <Tooltip label={hitChanceEquation} multiline maw={420} withArrow>
-                <Text
-                  size="xs"
-                  c="dimmed"
-                  tt="uppercase"
-                  fw={700}
-                  style={{ cursor: "help" }}
-                >
+          {weapon.type !== "other" && (
+            <div className={classes.combatMetaRow}>
+              <div className={classes.hitPanel}>
+                <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
                   Trafienie
                 </Text>
-              </Tooltip>
-              <Text fw={700}>{activeWeaponStats.chance}</Text>
+                <Text className={classes.hitValue}>
+                  {activeWeaponStats.totalChanceLabel}
+                </Text>
+                <Text size="xs" c="gray.7" className={classes.breakdownLine}>
+                  {activeWeaponStats.breakdownLabel}
+                </Text>
+              </div>
+              {activeWeaponStats.hasRange ? (
+                <div className={classes.rangePanel}>
+                  <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
+                    Zasięg
+                  </Text>
+                  <Text fw={800}>{activeWeaponStats.rangeLabel}</Text>
+                  {activeWeaponStats.rangeEquation ? (
+                    <Text size="xs" c="dimmed">
+                      {activeWeaponStats.rangeEquation}
+                    </Text>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
-            <div>
-              <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                Zasięg
+          )}
+          {activeWeaponStats.isThrown ? (
+            <div className={classes.throwingNote}>
+              <Text size="xs" c="gray.7" style={{ whiteSpace: "pre-wrap" }}>
+                Dedykowane bronie miotane (oszczepy, topory, sztylety) działają
+                bez kar. Rzut inną bronią: kara `-20` do trafienia oraz spadek
+                kości obrażeń o 2`). <br />
+                Rzut standardową bronią strzelecką (łuk, strzelba itp.):
+                obrażenia `1d4 + 1/20 STR` oraz `-20` do trafienia.
               </Text>
-              <Text fw={700}>{activeWeaponStats.rangeLabel}</Text>
             </div>
-            <div>
-              <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                Waga
-              </Text>
-              <Text fw={700}>{weapon.weight.toFixed(1)} j</Text>
-            </div>
-          </div>
+          ) : null}
 
-          <Stack gap={6}>
-            <Text size="sm" c="gray.8" style={{ whiteSpace: "pre-wrap" }}>
-              Obrażenia:{" "}
-              {weapon.damage.trim() ? (
-                <ShortcutAwareText text={weapon.damage.trim()} />
-              ) : (
-                "Brak wpisanych obrażeń"
-              )}
-            </Text>
-            <Text size="sm" c="gray.7" style={{ whiteSpace: "pre-wrap" }}>
-              {weapon.notes.trim() ? (
+          {weapon.damage.trim() ? (
+            <Stack gap={6}>
+              <Text size="sm" c="gray.8" style={{ whiteSpace: "pre-wrap" }}>
+                Obrażenia: <ShortcutAwareText text={weapon.damage.trim()} />
+              </Text>
+              <Text size="sm" c="gray.7" style={{ whiteSpace: "pre-wrap" }}>
                 <ShortcutAwareText text={weapon.notes.trim()} />
-              ) : (
-                "Brak opisu."
-              )}
+              </Text>
+            </Stack>
+          ) : null}
+
+          {weapon.weight > 0 ? (
+            <Text className={classes.weightCaption}>
+              {weapon.weight.toFixed(1)} j
             </Text>
-          </Stack>
+          ) : null}
         </div>
       ) : (
         <Text size="sm" c="dimmed">

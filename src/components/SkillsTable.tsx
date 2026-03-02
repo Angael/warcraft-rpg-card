@@ -19,7 +19,7 @@ import {
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, Text, Title } from "@mantine/core";
+import { Stack, Text } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { memo } from "react";
 
@@ -145,13 +145,11 @@ const formatRankCostsCaption = (
 
 interface SkillsTableProps {
   categories?: SkillCategory[];
-  showSectionTitles?: boolean;
   showUnlearnedEffects?: boolean;
 }
 
 export const SkillsTable = memo(function SkillsTable({
   categories = ["battle", "basic", "advanced"],
-  showSectionTitles = true,
   showUnlearnedEffects = false,
 }: SkillsTableProps) {
   const isMobile = useMediaQuery("(max-width: 48em)");
@@ -323,14 +321,10 @@ export const SkillsTable = memo(function SkillsTable({
     <Stack gap="lg">
       {showBattle ? (
         <Stack gap={6}>
-          {showSectionTitles ? (
-            <Title order={4}>Umiejętności bitewne</Title>
-          ) : null}
           <LegendInputGrid
             cornerLabel="Nazwa"
             columns={skillColumns}
             rows={toRows(BATTLE_SKILLS)}
-            density="responsive"
             minTableWidth="620px"
             legendColumnWidth="190px"
           />
@@ -345,14 +339,10 @@ export const SkillsTable = memo(function SkillsTable({
 
       {showBasic ? (
         <Stack gap={6}>
-          {showSectionTitles ? (
-            <Title order={4}>Umiejętności podstawowe</Title>
-          ) : null}
           <LegendInputGrid
             cornerLabel="Nazwa"
             columns={skillColumns}
             rows={toRows(BASIC_SKILLS)}
-            density="responsive"
             minTableWidth="620px"
             legendColumnWidth="190px"
           />
@@ -367,9 +357,6 @@ export const SkillsTable = memo(function SkillsTable({
 
       {showAdvanced ? (
         <Stack gap={6}>
-          {showSectionTitles ? (
-            <Title order={4}>Umiejętności zaawansowane</Title>
-          ) : null}
           <Text size="xs" c="dimmed">
             Bonus = ranga × 10.
           </Text>
@@ -377,7 +364,6 @@ export const SkillsTable = memo(function SkillsTable({
             cornerLabel="Nazwa"
             columns={ADVANCED_COLUMNS}
             rows={toAdvancedRows(ADVANCED_SKILLS)}
-            density="responsive"
             minTableWidth="500px"
             legendColumnWidth="190px"
           />

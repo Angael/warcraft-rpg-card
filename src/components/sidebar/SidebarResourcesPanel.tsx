@@ -464,18 +464,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             </Grid.Col>
             <Grid.Col span={6}>
               <NumberInput
-                label="Maks Punkty Przygotowania"
-                min={0}
-                value={maxPreparationPoints}
-                step={1}
-                allowDecimal={false}
-                description="Wyliczane automatycznie z CHA."
-                readOnly
-                disabled
-              />
-            </Grid.Col>
-            <Grid.Col span={6}>
-              <NumberInput
                 label="Maks Punkty Przeznaczenia"
                 min={0}
                 value={draftDestinyMax}

@@ -5,7 +5,6 @@ import type { CSSProperties, ReactNode } from "react";
 type GridCellValue = number | string;
 
 type LegendGridColumnVariant = "default" | "numeric" | "priority";
-type LegendGridDensity = "responsive" | "comfortable" | "compact";
 
 interface LegendGridColumn {
   key: string;
@@ -15,7 +14,7 @@ interface LegendGridColumn {
   align?: "left" | "center" | "right";
 }
 
-export type { LegendGridColumn, LegendGridDensity, LegendGridColumnVariant };
+export type { LegendGridColumn, LegendGridColumnVariant };
 
 export interface LegendGridCell {
   value: GridCellValue;
@@ -47,7 +46,6 @@ interface LegendInputGridProps {
   cornerLabel?: string;
   minTableWidth?: string;
   legendColumnWidth?: string;
-  density?: LegendGridDensity;
 }
 
 const getColumnStyleVars = (column: LegendGridColumn): CSSProperties => {
@@ -194,10 +192,9 @@ export function LegendInputGrid({
   cornerLabel,
   minTableWidth = "640px",
   legendColumnWidth = "145px",
-  density = "responsive",
 }: LegendInputGridProps) {
   return (
-    <div className="legend-grid-wrap" data-density={density}>
+    <div className="legend-grid-wrap">
       <table
         className="legend-grid"
         style={

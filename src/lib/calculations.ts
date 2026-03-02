@@ -1,6 +1,7 @@
 import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Size } from "@/types/enums";
 import { SIZE_HEALTH_MODIFIERS } from "@/types/enums";
+import type { Weapon } from "@/types/schemas";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
 
 const floor1 = (value: number): number => Math.floor(value * 10) / 10;
@@ -199,6 +200,79 @@ export const calculateShotRange = (per: number): number => {
  */
 export const calculateThrowRange = (str: number): number => {
   return floor1(5 + str / 20);
+};
+
+/**
+ * Calculate thrown weapon shot range (Strzał podstawowy bronią miotaną)
+ * Formula: 5 + 1/15 STR
+ */
+export const calculateThrownWeaponRange = (str: number): number => {
+  return floor1(5 + str / 15);
+};
+
+export interface WeaponHitCalculation {
+  totalChance: number;
+  totalChanceLabel: string;
+  equationShorthand: string;
+  breakdownLabel: string;
+  isStandard: boolean;
+}
+
+/**
+ * Calculate weapon hit chance and textual equation/breakdown.
+ * Single source of truth for all weapon hit displays.
+ */
+export const calculateWeaponHitCalculation = (
+  weaponType: Weapon["type"],
+  ws: number,
+  bs: number,
+  mbbRank: number,
+  mbsRank: number,
+  hitModifier: number,
+): WeaponHitCalculation => {
+  const modifierLabel =
+    hitModifier >= 0 ? `+ ${hitModifier}` : `- ${hitModifier}`;
+
+  if (weaponType === "melee") {
+    const totalChance = Math.floor(ws + mbbRank * 10 + hitModifier);
+    return {
+      totalChance,
+      totalChanceLabel: `${totalChance}%`,
+      equationShorthand: "WS + MBB + MOD",
+      breakdownLabel: `WS(${ws}) + MBB(${mbbRank * 10}) ${modifierLabel}`,
+      isStandard: true,
+    };
+  }
+
+  if (weaponType === "ranged") {
+    const totalChance = Math.floor(bs + mbsRank * 10 + hitModifier);
+    return {
+      totalChance,
+      totalChanceLabel: `${totalChance}%`,
+      equationShorthand: "BS + MBS + MOD",
+      breakdownLabel: `BS(${bs}) + MBS(${mbsRank * 10}) ${modifierLabel}`,
+      isStandard: true,
+    };
+  }
+
+  if (weaponType === "thrown") {
+    const totalChance = Math.floor(bs + mbbRank * 10 + hitModifier);
+    return {
+      totalChance,
+      totalChanceLabel: `${totalChance}%`,
+      equationShorthand: "BS + MBB + MOD",
+      breakdownLabel: `BS(${bs}) + MBB(${mbbRank * 10}) ${modifierLabel}`,
+      isStandard: true,
+    };
+  }
+
+  return {
+    totalChance: 0,
+    totalChanceLabel: "0%",
+    equationShorthand: "—",
+    breakdownLabel: "Brak standardowego równania dla tego typu broni.",
+    isStandard: false,
+  };
 };
 
 /**

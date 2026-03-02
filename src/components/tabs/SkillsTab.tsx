@@ -65,7 +65,6 @@ export function SkillsTab() {
       >
         <SkillsTable
           categories={["battle"]}
-          showSectionTitles={false}
           showUnlearnedEffects={showBattleUnlearned}
         />
       </UiTile>
@@ -92,7 +91,6 @@ export function SkillsTab() {
       >
         <SkillsTable
           categories={["basic"]}
-          showSectionTitles={false}
           showUnlearnedEffects={showBasicUnlearned}
         />
       </UiTile>
@@ -106,7 +104,7 @@ export function SkillsTab() {
           </Badge>
         }
       >
-        <SkillsTable categories={["advanced"]} showSectionTitles={false} />
+        <SkillsTable categories={["advanced"]} />
       </UiTile>
     </Stack>
   );

@@ -38,8 +38,11 @@ import {
 import {
   Activity,
   ArrowRight,
+  BookOpenText,
   Brain,
+  Crosshair,
   Flame,
+  Footprints,
   Gauge,
   Hand,
   Heart,
@@ -254,7 +257,7 @@ export function BattleTab() {
 
             <UiTile collapsible={false}>
               <Stack gap="md">
-                <PanelHeader icon={<Shield size={16} />} title="Zasięg" />
+                <PanelHeader icon={<Crosshair size={16} />} title="Zasięg" />
                 <Grid gutter="sm">
                   <Grid.Col span={{ base: 12, sm: 6 }}>
                     <BattleMetricCell
@@ -306,15 +309,6 @@ export function BattleTab() {
                       label="Odwaga"
                       value={courage.toFixed(1)}
                       icon={<Flame size={16} />}
-                      tone="defense"
-                      surfaceClassName={classes.combatSummaryItem}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6 }}>
-                    <BattleMetricCell
-                      label="Odporność"
-                      value={String(character.combatStats.resistance)}
-                      icon={<Shield size={16} />}
                       tone="defense"
                       surfaceClassName={classes.combatSummaryItem}
                     />
@@ -384,7 +378,7 @@ export function BattleTab() {
 
             <UiTile collapsible={false}>
               <Stack gap="md">
-                <PanelHeader icon={<Shield size={16} />} title="Ruch" />
+                <PanelHeader icon={<Footprints size={16} />} title="Ruch" />
                 <Grid gutter="sm">
                   <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
                     <BattleMetricCell
@@ -476,7 +470,7 @@ export function BattleTab() {
 
             <UiTile
               title="Wszystkie umiejętności"
-              titleIcon={<Shield size={18} />}
+              titleIcon={<BookOpenText size={18} />}
               collapsible={false}
             >
               <Stack gap="md">

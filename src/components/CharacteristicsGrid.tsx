@@ -24,7 +24,7 @@ const COLUMNS: LegendGridColumn[] = [
     key: "total",
     label: "Łączna",
     variant: "priority",
-    width: "76px",
+    width: "64px",
   },
 ];
 
@@ -138,9 +138,8 @@ export function CharacteristicsGrid() {
       <LegendInputGrid
         columns={COLUMNS}
         rows={rows}
-        density="responsive"
         legendColumnWidth="96px"
-        minTableWidth="480px"
+        minTableWidth="410px"
       />
       <Text size="xs" c="dimmed">
         Rozwój cech (progi): {characteristicCostCaption}. Maksymalnie 20.

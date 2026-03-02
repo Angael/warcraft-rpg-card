@@ -1,178 +1,144 @@
 import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
+import { SkillPointsPanel } from "@/components/SkillPointsPanel";
+import { SkillsTable } from "@/components/SkillsTable";
 import { UiTile } from "@/components/UiTile";
-
-import {
-  calculateCriticalHitChance,
-  calculateShotRange,
-  calculateSkillChance,
-  calculateSpeed,
-  calculateThrowRange,
-} from "@/lib/calculations";
-import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
+import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
+import { RangeStatsTile } from "@/components/stats/RangeStatsTile";
+import { getMaxRankForLevel } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { Grid, Stack, Table, Text, Title, Tooltip } from "@mantine/core";
-import { Shield, Target } from "lucide-react";
-
-const formatStat = (value: number) => value.toFixed(1);
-
-interface ReadOnlyRow {
-  label: string;
-  tooltip?: string;
-  current?: number;
-  max?: number;
-  value?: number;
-}
-
-interface StatTableProps {
-  title: string;
-  rows: ReadOnlyRow[];
-}
-
-function StatTable({ title, rows }: StatTableProps) {
-  return (
-    <div>
-      <Title order={5} ta="left" mb={4} c="gray.8">
-        {title}
-      </Title>
-      <Table
-        withTableBorder
-        withColumnBorders
-        striped={false}
-        highlightOnHover={false}
-        verticalSpacing={4}
-        horizontalSpacing="xs"
-        fz="xs"
-      >
-        <Table.Tbody>
-          {rows.map((row) => (
-            <Table.Tr key={row.label}>
-              <Table.Td fw={500}>
-                {row.tooltip ? (
-                  <Tooltip label={row.tooltip} multiline maw={460} withArrow>
-                    <Text span fz="xs" style={{ cursor: "help" }}>
-                      {row.label}
-                    </Text>
-                  </Tooltip>
-                ) : (
-                  <Text span fz="xs">
-                    {row.label}
-                  </Text>
-                )}
-              </Table.Td>
-              {row.value !== undefined ? (
-                <Table.Td ta="right" fw={600}>
-                  {formatStat(row.value)}
-                </Table.Td>
-              ) : (
-                <>
-                  <Table.Td ta="right">{formatStat(row.current ?? 0)}</Table.Td>
-                  <Table.Td ta="center" w={18}>
-                    /
-                  </Table.Td>
-                  <Table.Td ta="right" fw={600}>
-                    {formatStat(row.max ?? 0)}
-                  </Table.Td>
-                </>
-              )}
-            </Table.Tr>
-          ))}
-        </Table.Tbody>
-      </Table>
-    </div>
-  );
-}
+import { Badge, Button, Grid, Stack, Switch } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
+import {
+  BookOpenCheck,
+  ScrollText,
+  Sword,
+  Target,
+  WandSparkles,
+} from "lucide-react";
+import { useState } from "react";
 
 export function StatsTab() {
-  const character = useCharacterStore((state) => state.character);
-  const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal,
-  );
+  const [skillPointsDetailsOpen, setSkillPointsDetailsOpen] = useState(false);
+  const [showBattleUnlearned, setShowBattleUnlearned] = useState(false);
+  const [showBasicUnlearned, setShowBasicUnlearned] = useState(false);
 
-  const ws = getCharacteristicTotal("WS");
-  const str = getCharacteristicTotal("STR");
-  const agy = getCharacteristicTotal("AGY");
-  const sta = getCharacteristicTotal("STA");
-  const spt = getCharacteristicTotal("SPT");
-  const per = getCharacteristicTotal("PER");
+  const level = useCharacterStore((state) => state.character.experience.level);
+  const isMobile = useMediaQuery("(max-width: 48em)");
 
-  const rangesRows: ReadOnlyRow[] = [
-    {
-      label: "Ruch",
-      value: character.combatStats.movement,
-      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
-    },
-    {
-      label: "Szarża",
-      value: character.combatStats.charge,
-      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
-    },
-    {
-      label: "Bieg",
-      value: character.combatStats.run,
-      tooltip: GAME_TOOLTIPS.ruchSzarzaBieg,
-    },
-    {
-      label: "Strzał",
-      value: calculateShotRange(per),
-      tooltip: GAME_TOOLTIPS.zasiegStrzalu,
-    },
-    {
-      label: "Rzut",
-      value: calculateThrowRange(str),
-      tooltip: GAME_TOOLTIPS.zasiegRzutu,
-    },
-  ];
-
-  const reactionsRows: ReadOnlyRow[] = [
-    { label: "Parada", value: calculateSkillChance(ws, true, 0) },
-    { label: "Unik", value: calculateSkillChance(agy, true, 0) },
-    { label: "Koncentracja", value: calculateSkillChance(spt, false, 0) },
-    { label: "Wytrzymałość", value: calculateSkillChance(sta, false, 0) },
-  ];
-
-  const otherRows: ReadOnlyRow[] = [
-    { label: "Spostrzegawczość", value: calculateSkillChance(per, false, 0) },
-    { label: "Wyczucie Aury", value: calculateSkillChance(spt, false, 0) },
-    { label: "Ukrycie", value: calculateSkillChance(agy, false, 0) },
-    { label: "Sztuki Walki", value: calculateSkillChance(ws, true, 0) },
-    { label: "Trafienie krytyczne", value: calculateCriticalHitChance(per) },
-    {
-      label: "Szybkość",
-      value: calculateSpeed(agy),
-      tooltip: GAME_TOOLTIPS.szybkosc,
-    },
-  ];
+  const battleMax = getMaxRankForLevel("battle", level);
+  const basicMax = getMaxRankForLevel("basic", level);
+  const advancedMax = getMaxRankForLevel("advanced", level);
 
   return (
     <Stack gap="lg">
+      <UiTile
+        title="Punkty umiejętności"
+        titleIcon={<BookOpenCheck size={18} />}
+        collapsible={false}
+        rightSection={
+          <Button
+            variant="light"
+            size="xs"
+            onClick={() => setSkillPointsDetailsOpen((open) => !open)}
+          >
+            {skillPointsDetailsOpen ? "Ukryj szczegóły" : "Pokaż szczegóły"}
+          </Button>
+        }
+      >
+        <SkillPointsPanel
+          detailsOpen={skillPointsDetailsOpen}
+          onToggleDetails={() => setSkillPointsDetailsOpen((open) => !open)}
+          showDetailsToggle={false}
+        />
+      </UiTile>
+
       <Grid>
-        <Grid.Col span={{ base: 12, md: 8 }}>
-          <UiTile
-            title="Cechy"
-            titleIcon={<Target size={18} />}
-            collapsible={false}
-          >
-            <CharacteristicsGrid />
-          </UiTile>
+        <Grid.Col span={{ base: 12, xl: 5 }}>
+          <Stack gap="lg">
+            <UiTile
+              title="Cechy"
+              titleIcon={<Target size={18} />}
+              collapsible={false}
+            >
+              <CharacteristicsGrid />
+            </UiTile>
+
+            <RangeStatsTile />
+            <DefenseReactionsTile />
+            <MovementStatsTile />
+          </Stack>
         </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 4 }}>
-          <UiTile
-            title="Statystyki pochodne"
-            titleIcon={<Shield size={18} />}
-            collapsible={false}
-          >
-            <Grid gutter="md">
-              <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
-                <StatTable title="Zasięgi" rows={rangesRows} />
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
-                <StatTable title="Reakcje" rows={reactionsRows} />
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, xs: 6, md: 12 }}>
-                <StatTable title="Pozostałe" rows={otherRows} />
-              </Grid.Col>
-            </Grid>
-          </UiTile>
+
+        <Grid.Col span={{ base: 12, xl: 7 }}>
+          <Stack gap="lg">
+            <UiTile
+              title="Umiejętności bitewne"
+              titleIcon={<Sword size={18} />}
+              titleAddon={
+                <Badge variant="light" color="gray" size="sm">
+                  maks. ranga: {battleMax}
+                </Badge>
+              }
+              rightSection={
+                !isMobile && (
+                  <Switch
+                    label="Zobacz wszystkie efekty"
+                    checked={showBattleUnlearned}
+                    onChange={(event) =>
+                      setShowBattleUnlearned(event.currentTarget.checked)
+                    }
+                  />
+                )
+              }
+              collapsible={false}
+            >
+              <SkillsTable
+                categories={["battle"]}
+                showUnlearnedEffects={showBattleUnlearned}
+              />
+            </UiTile>
+
+            <UiTile
+              title="Umiejętności podstawowe"
+              titleIcon={<ScrollText size={18} />}
+              titleAddon={
+                <Badge variant="light" color="gray" size="sm">
+                  maks. ranga: {basicMax}
+                </Badge>
+              }
+              rightSection={
+                !isMobile && (
+                  <Switch
+                    label="Zobacz wszystkie efekty"
+                    checked={showBasicUnlearned}
+                    onChange={(event) =>
+                      setShowBasicUnlearned(event.currentTarget.checked)
+                    }
+                  />
+                )
+              }
+              collapsible={false}
+            >
+              <SkillsTable
+                categories={["basic"]}
+                showUnlearnedEffects={showBasicUnlearned}
+              />
+            </UiTile>
+
+            <UiTile
+              title="Umiejętności zaawansowane"
+              titleIcon={<WandSparkles size={18} />}
+              titleAddon={
+                <Badge variant="light" color="gray" size="sm">
+                  maks. ranga: {advancedMax}
+                </Badge>
+              }
+              collapsible={false}
+            >
+              <SkillsTable categories={["advanced"]} />
+            </UiTile>
+          </Stack>
         </Grid.Col>
       </Grid>
     </Stack>
