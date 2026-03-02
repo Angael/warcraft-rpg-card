@@ -46,7 +46,7 @@ import {
   Sparkles,
   Sword,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 
 const normalize = (value: string): string =>
   value.trim().toLocaleLowerCase("pl-PL");
@@ -194,6 +194,70 @@ export function ClassTab() {
         : []),
     ];
   }, [classStarterAbilities, classChoices.chosenAbility]);
+
+  const startingBonusSections = useMemo(() => {
+    const sections: Array<{ key: string; content: ReactNode }> = [];
+
+    if (raceData) {
+      sections.push({
+        key: "race",
+        content: (
+          <BonusSection
+            label={`Bonusy rasowe (${characterRace})`}
+            stats={raceData.base.stats}
+            skills={raceData.base.skills}
+            abilities={(raceAbilityBook?.baseAbilities ?? []).map((entry) => ({
+              id: entry.id,
+              name: entry.name,
+              isPassive: entry.isPassive,
+            }))}
+          />
+        ),
+      });
+    }
+
+    if (originData) {
+      sections.push({
+        key: "origin",
+        content: (
+          <BonusSection
+            label={`Bonusy z pochodzenia (${characterOrigin})`}
+            stats={originData.stats}
+            skills={originData.skills}
+            abilities={originAbilities}
+          />
+        ),
+      });
+    }
+
+    if (classStartingData) {
+      sections.push({
+        key: "class",
+        content: (
+          <BonusSection
+            label={`Bonusy klasowe (${characterClass})`}
+            stats={classSummaryStats}
+            skills={classSummarySkills}
+            abilities={classSummaryAbilities}
+          />
+        ),
+      });
+    }
+
+    return sections;
+  }, [
+    raceData,
+    characterRace,
+    raceAbilityBook,
+    originData,
+    characterOrigin,
+    originAbilities,
+    classStartingData,
+    characterClass,
+    classSummaryStats,
+    classSummarySkills,
+    classSummaryAbilities,
+  ]);
 
   const [modalState, setModalState] = useState<ModalState | null>(null);
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
@@ -347,42 +411,20 @@ export function ClassTab() {
                 title="Statystyki startowe"
               />
               <Grid gutter="sm">
-                <Grid.Col span={{ base: 12, md: 4 }}>
-                  {raceData ? (
-                    <BonusSection
-                      label={`Bonusy rasowe (${characterRace})`}
-                      stats={raceData.base.stats}
-                      skills={raceData.base.skills}
-                      abilities={(raceAbilityBook?.baseAbilities ?? []).map(
-                        (entry) => ({
-                          id: entry.id,
-                          name: entry.name,
-                          isPassive: entry.isPassive,
-                        }),
-                      )}
-                    />
-                  ) : null}
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 4 }}>
-                  {originData ? (
-                    <BonusSection
-                      label={`Bonusy z pochodzenia (${characterOrigin})`}
-                      stats={originData.stats}
-                      skills={originData.skills}
-                      abilities={originAbilities}
-                    />
-                  ) : null}
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 4 }}>
-                  {classStartingData ? (
-                    <BonusSection
-                      label={`Bonusy klasowe (${characterClass})`}
-                      stats={classSummaryStats}
-                      skills={classSummarySkills}
-                      abilities={classSummaryAbilities}
-                    />
-                  ) : null}
-                </Grid.Col>
+                {startingBonusSections.map((section) => {
+                  const mdSpan =
+                    startingBonusSections.length === 3
+                      ? 4
+                      : startingBonusSections.length === 2
+                        ? 6
+                        : 12;
+
+                  return (
+                    <Grid.Col key={section.key} span={{ base: 12, md: mdSpan }}>
+                      {section.content}
+                    </Grid.Col>
+                  );
+                })}
               </Grid>
               <Text size="sm">
                 Darmowe PU podstawowe: {classChoices.freePUBasic}

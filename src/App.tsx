@@ -9,7 +9,6 @@ import { BattleTab } from "@/components/tabs/BattleTab";
 import { ClassTab } from "@/components/tabs/ClassTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
-import { SkillsTab } from "@/components/tabs/SkillsTab";
 import { StatsTab } from "@/components/tabs/StatsTab";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useCharacterStore } from "@/store/characterStore";
@@ -35,7 +34,6 @@ const TAB_TO_PATH = {
   battle: "/battle",
   combat: "/stats",
   class: "/class",
-  skills: "/skills",
   equipment: "/equipment",
   abilities: "/abilities",
   alchemy: "/alchemy",
@@ -54,6 +52,9 @@ const PATH_TO_TAB: Record<string, TabKey> = {
 };
 
 const getTabFromPath = (pathname: string): TabKey => {
+  if (pathname === "/skills") {
+    return "info";
+  }
   return PATH_TO_TAB[pathname] ?? "info";
 };
 
@@ -216,7 +217,6 @@ function App() {
                         <Tabs.Tab value="info">Informacje</Tabs.Tab>
                         <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
                         <Tabs.Tab value="class">Klasa</Tabs.Tab>
-                        <Tabs.Tab value="skills">Umiejętności</Tabs.Tab>
                         <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
                         <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
                         {hasAlchemyAccess ? (
@@ -234,7 +234,6 @@ function App() {
                   {activeTab === "battle" && <BattleTab />}
                   {activeTab === "combat" && <StatsTab />}
                   {activeTab === "class" && <ClassTab />}
-                  {activeTab === "skills" && <SkillsTab />}
                   {activeTab === "equipment" && <EquipmentTab />}
                   {activeTab === "abilities" && <AbilitiesTab />}
                   {activeTab === "alchemy" && hasAlchemyAccess && (

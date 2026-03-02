@@ -68,6 +68,9 @@ export function BattleTab() {
   const skillRankGrantsByKey = useCharacterStore(
     (state) => state.character.grantLedger.skillRankGrantsByKey,
   );
+  const skillChanceBonusesByKey = useCharacterStore(
+    (state) => state.character.skillChanceBonusesByKey,
+  );
   const skills = useCharacterStore((state) => state.character.skills);
 
   const ws = getCharacteristicTotal("WS");
@@ -159,11 +162,13 @@ export function BattleTab() {
         );
         const grantedRank = getGrantedRank(reference.key);
         const effectiveRank = Math.max(rank, grantedRank);
-        const bonus = getSkillBonusForRank(reference, effectiveRank);
+        const rankBonus = getSkillBonusForRank(reference, effectiveRank);
+        const hiddenBonus = skillChanceBonusesByKey[reference.key] ?? 0;
+        const bonus = rankBonus + hiddenBonus;
 
-        const chance =
-          reference.characteristics.length === 0
-            ? "-"
+        const value =
+          reference.category === "advanced"
+            ? String(bonus)
             : reference.characteristics
                 .map((characteristic) =>
                   calculateSkillChance(
@@ -182,7 +187,7 @@ export function BattleTab() {
         return {
           key: reference.key,
           name: reference.name,
-          chance,
+          value,
           unlockedEffects,
         };
       });
@@ -193,14 +198,14 @@ export function BattleTab() {
       basic: mapCategory("basic"),
       advanced: mapCategory("advanced"),
     };
-  }, [skills, getCharacteristicTotal, getGrantedRank]);
+  }, [skills, getCharacteristicTotal, getGrantedRank, skillChanceBonusesByKey]);
 
   const renderSkillSummaryGroup = (
     title: string,
     entries: Array<{
       key: string;
       name: string;
-      chance: string;
+      value: string;
       unlockedEffects: string[];
     }>,
   ) => {
@@ -221,7 +226,7 @@ export function BattleTab() {
                     {entry.name}
                   </Text>
                   <Text fw={700} size="sm" className={classes.skillChance}>
-                    {entry.chance}%
+                    {`${entry.value}%`}
                   </Text>
                 </Group>
                 {entry.unlockedEffects.length > 0 && (

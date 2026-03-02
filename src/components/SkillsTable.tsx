@@ -27,7 +27,7 @@ const SKILL_COLUMNS: LegendGridColumn[] = [
   {
     key: "characteristic",
     label: "Cecha",
-    width: "90px",
+    width: "84px",
   },
   {
     key: "rank",
@@ -43,7 +43,7 @@ const SKILL_COLUMNS: LegendGridColumn[] = [
     key: "chance",
     label: "Szansa",
     variant: "priority",
-    width: "96px",
+    width: "88px",
   },
   {
     key: "effect",
