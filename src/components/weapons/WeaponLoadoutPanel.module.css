@@ -37,12 +37,10 @@
   line-height: 1;
   margin-top: 2px;
   color: rgba(84, 41, 17, 0.95);
-  font-family: "Space Grotesk", "JetBrains Mono", monospace;
 }
 
 .breakdownLine {
   margin-top: 2px;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
 }
 
 .rangePanel {
@@ -69,7 +67,6 @@
   font-size: 0.72rem;
   font-weight: 700;
   color: rgba(94, 56, 27, 0.76);
-  font-family: "JetBrains Mono", "Fira Code", monospace;
 }
 
 .typeIcon {

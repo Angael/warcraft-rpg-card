@@ -27,7 +27,6 @@
 }
 
 .heroTitle {
-  font-family: "Space Grotesk", "Manrope", sans-serif;
   font-size: 1.06rem;
   letter-spacing: 0.01em;
 }
@@ -154,7 +153,6 @@
 }
 
 .inlineCountTitle {
-  font-family: "Space Grotesk", "Manrope", sans-serif;
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
@@ -162,7 +160,6 @@
 }
 
 .inlineCount {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1.06rem;
   color: #8c7b64;
 }
@@ -231,7 +228,6 @@
 }
 
 .groupTitle {
-  font-family: "Space Grotesk", "Manrope", sans-serif;
   font-size: 0.86rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -273,13 +269,8 @@
   place-items: center;
   background: linear-gradient(180deg, #efe2cd 0%, #e2d1b4 100%);
   color: #7a5d3b;
-  font-family: "Space Grotesk", "Manrope", sans-serif;
   font-size: 0.8rem;
   font-weight: 800;
-}
-
-.recipeName {
-  font-family: "Space Grotesk", "Manrope", sans-serif;
 }
 
 .recipeDescription {

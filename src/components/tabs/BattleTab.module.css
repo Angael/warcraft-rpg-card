@@ -180,7 +180,6 @@
   place-items: center;
   background: linear-gradient(180deg, #efe2cd 0%, #e2d1b4 100%);
   color: #7a5d3b;
-  font-family: "Space Grotesk", "Manrope", sans-serif;
   font-size: 0.8rem;
   font-weight: 800;
 }
@@ -188,7 +187,6 @@
 .potionTitle {
   min-width: 0;
   color: #342414;
-  font-family: "Space Grotesk", "Manrope", sans-serif;
   line-height: 1.2;
 }
 
@@ -201,7 +199,6 @@
 }
 
 .potionCountValue {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1.15rem;
   font-weight: 800;
   color: #8a4b14;

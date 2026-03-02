@@ -60,8 +60,9 @@ const getTabFromPath = (pathname: string): TabKey => {
 
 const theme = createTheme({
   fontFamily:
-    '"Space Grotesk", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  fontFamilyMonospace: '"JetBrains Mono", "Fira Code", monospace',
+    '"Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  fontFamilyMonospace:
+    '"Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   primaryColor: "orange",
   primaryShade: 6,
   defaultRadius: "md",
@@ -71,7 +72,7 @@ const theme = createTheme({
   autoContrast: false,
   headings: {
     fontFamily:
-      '"Space Grotesk", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      '"Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     fontWeight: "700",
     textWrap: "balance",
     sizes: {

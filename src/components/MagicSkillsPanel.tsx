@@ -65,7 +65,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
             variant="light"
             color="gray"
             size="lg"
-            style={{ fontFamily: "JetBrains Mono, monospace", minWidth: 72 }}
+            style={{ minWidth: 72 }}
           >
             {baseBUM.toFixed(1)}%
           </Badge>
@@ -85,7 +85,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
             variant="light"
             color="gray"
             size="lg"
-            style={{ fontFamily: "JetBrains Mono, monospace", minWidth: 72 }}
+            style={{ minWidth: 72 }}
           >
             {smFromRank}%
           </Badge>
@@ -107,7 +107,6 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
             styles={{
               input: {
                 textAlign: "center",
-                fontFamily: "JetBrains Mono, monospace",
               },
             }}
           />
@@ -130,10 +129,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
                 Umiejętności Magiczne
               </Text>
             </Tooltip>
-            <Text
-              fw={800}
-              style={{ fontFamily: "JetBrains Mono, monospace", minWidth: 80 }}
-            >
+            <Text fw={800} style={{ minWidth: 80 }}>
               {umValue.toFixed(1)}%
             </Text>
           </Group>

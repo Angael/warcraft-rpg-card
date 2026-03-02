@@ -53,7 +53,6 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
               style={{
                 cursor: "help",
                 letterSpacing: "0.03em",
-                fontFamily: '"Space Grotesk", "Segoe UI", sans-serif',
               }}
             >
               {label}
@@ -67,21 +66,13 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
             fw={800}
             lh={1}
             c={overspent ? "red.7" : "dark.8"}
-            style={{
-              fontFamily: '"Space Grotesk", "JetBrains Mono", monospace',
-            }}
           >
             {remaining}
           </Text>
           <Text size="sm" c="dimmed" pb={5}>
             pozostało
           </Text>
-          <Text
-            size="xs"
-            c="dimmed"
-            pb={6}
-            style={{ fontFamily: '"JetBrains Mono", monospace' }}
-          >
+          <Text size="xs" c="dimmed" pb={6}>
             pula: {total}
           </Text>
         </Group>
@@ -93,11 +84,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
           color={overspent ? "red" : "blue"}
         />
 
-        <Text
-          size="xs"
-          c="dimmed"
-          style={{ fontFamily: '"JetBrains Mono", monospace' }}
-        >
+        <Text size="xs" c="dimmed">
           wydano: {spent}
         </Text>
       </Stack>
