@@ -9,9 +9,9 @@ export const SCHOOL_ZNISZCZENIE = {
       id: "school:zniszczenie:adept_magii_upadku",
       name: "Adept Magii Upadku",
       description:
-        "[Brak kosztu PU; Wymagania: INT >= 30] Zyskujesz możliwość wpływania poprzez Moc Fel na otaczające Cię żywioły. Możesz używać tej zdolności na poniższe sposoby:  Możesz wpływać na niemagiczny ogień.  Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.  Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.  Możesz sprawić, by ogień rozjaśniał silniej, w niewielkim rozbłysku.  Możesz zmienić kolor płomienia na zielony.  Możesz wpływać na niemagiczną wodę.  Możesz sprawić, by woda na polu 1 j. przestała być zdatna do picia. Będzie miała ohydny smak i zapach, a po wypiciu będzie powodować wymioty.  Możesz wpływać na niemagiczny wiatr.  Możesz sprawić, by siła podmuchów wiatru w obszarze do 10 j. wokół ciebie osłabła. Znosi słaby wiatr, jak również osłabia efekty silnych wichur.",
+        "[Wymagania: INT >= 30] Zyskujesz możliwość wpływania poprzez Moc Fel na otaczające Cię żywioły. Możesz używać tej zdolności na poniższe sposoby:  Możesz wpływać na niemagiczny ogień.  Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.  Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.  Możesz sprawić, by ogień rozjaśniał silniej, w niewielkim rozbłysku.  Możesz zmienić kolor płomienia na zielony.  Możesz wpływać na niemagiczną wodę.  Możesz sprawić, by woda na polu 1 j. przestała być zdatna do picia. Będzie miała ohydny smak i zapach, a po wypiciu będzie powodować wymioty.  Możesz wpływać na niemagiczny wiatr.  Możesz sprawić, by siła podmuchów wiatru w obszarze do 10 j. wokół ciebie osłabła. Znosi słaby wiatr, jak również osłabia efekty silnych wichur.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     inkantacja_do_chaosu: {

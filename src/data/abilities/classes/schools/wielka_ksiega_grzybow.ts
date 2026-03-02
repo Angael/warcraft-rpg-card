@@ -99,9 +99,9 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
       id: "school:wielka_ksiega_grzybow:grzyb_z_wnetrza",
       name: "Grzyb z Wnętrza",
       description:
-        "[Brak kosztu PU; Wymagania: poziom 10] Grzybomanta zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Druid Pazura – kiedy przebywasz w jednej ze „Zwierzęcych Form”, wszystkie istoty na obszarze rozbłysku wokół Ciebie otrzymując karę -10 do szansy na „Koncentrację” i „Umiejętności Magiczne” (efekt ten jest podwajany, jeśli dana istota zadała Ci obrażenia w czasie swojej poprzedniej tury).  Wielki Uzdrowiciel – gdy leczysz sojusznika objetego „Magicznymi Sporami”, możesz zdecydować zdjąć z niego ten efekt aby zwiększyć wartość uzdrowienia o 1d4+wartość osłony.  Mędrzec Grzybni – gdy rzucasz na efekt grzyba, którego możesz znaleźć „Grzybobraniem”, rzucasz dwukrotnie i wybierasz wynik. Alternatywnie, postać może nie wybierać talentu poziomu 10-tego. W takim przypadku zyskuje ona poniższy efekt:  Saprotrof – postać zyskuje dostęp do Zakazanej Księgi Nekromancji. Zyskujesz zdolności: „Kolekcjoner Dusz” i „Ożywienie Zwłok” z tejże księgi. Kiedy obejmujesz sprzymierzoną istotę efektem „Magicznych Spor”, możesz objąć dodatkowo do 1/20 SPT przywołanych istot sprzymierzonych Osłoną z tego efektu.",
+        "[Wymagania: poziom 10] Grzybomanta zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Druid Pazura – kiedy przebywasz w jednej ze „Zwierzęcych Form”, wszystkie istoty na obszarze rozbłysku wokół Ciebie otrzymując karę -10 do szansy na „Koncentrację” i „Umiejętności Magiczne” (efekt ten jest podwajany, jeśli dana istota zadała Ci obrażenia w czasie swojej poprzedniej tury).  Wielki Uzdrowiciel – gdy leczysz sojusznika objetego „Magicznymi Sporami”, możesz zdecydować zdjąć z niego ten efekt aby zwiększyć wartość uzdrowienia o 1d4+wartość osłony.  Mędrzec Grzybni – gdy rzucasz na efekt grzyba, którego możesz znaleźć „Grzybobraniem”, rzucasz dwukrotnie i wybierasz wynik. Alternatywnie, postać może nie wybierać talentu poziomu 10-tego. W takim przypadku zyskuje ona poniższy efekt:  Saprotrof – postać zyskuje dostęp do Zakazanej Księgi Nekromancji. Zyskujesz zdolności: „Kolekcjoner Dusz” i „Ożywienie Zwłok” z tejże księgi. Kiedy obejmujesz sprzymierzoną istotę efektem „Magicznych Spor”, możesz objąć dodatkowo do 1/20 SPT przywołanych istot sprzymierzonych Osłoną z tego efektu.",
       isPassive: true,
-      puCost: 2,
+      puCost: 0,
       krag: 2,
     },
     usypiajace_zarodniki: {
@@ -117,9 +117,9 @@ export const SCHOOL_WIELKA_KSIEGA_GRZYBOW = {
       id: "school:wielka_ksiega_grzybow:przeznaczenie_grzybow",
       name: "Przeznaczenie Grzybów",
       description:
-        "[Brak kosztu PU; Wymagania: zdolność „Grzybiczy Los”] Kiedy używasz zdolności „Grzybiczny Los”, otrzymujesz 2 różne efekty (wykonaj rzut 2d4). Jeśli wylosujesz ten sam efekt podczas pojedynczego użycia, efekty nie kumulują się.",
+        "[Wymagania: zdolność „Grzybiczy Los”] Kiedy używasz zdolności „Grzybiczny Los”, otrzymujesz 2 różne efekty (wykonaj rzut 2d4). Jeśli wylosujesz ten sam efekt podczas pojedynczego użycia, efekty nie kumulują się.",
       isPassive: true,
-      puCost: 3,
+      puCost: 0,
       krag: 3,
     },
     przywolanie_grzybowego_olbrzyma: {

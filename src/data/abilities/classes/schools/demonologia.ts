@@ -90,9 +90,9 @@ export const SCHOOL_DEMONOLOGIA = {
       id: "school:demonologia:rytual_komunikacji_z_wirujaca_otchlania",
       name: "Rytuał Komunikacji z Wirującą Otchłanią",
       description:
-        "[Brak kosztu PU; Wymagania: umiejętność podstawowa Mistycyzm (3), poziom 10] Doświadczenie w Mocy Fel i kontaktach z Demonami umożliwia Ci komunikację z Wirującą Otchłanią. Po 30 minutowym przygotowaniu, możesz wysłać wiadomość głosową prosto do Wymiaru Wirującej Otchłani. Możesz próbować nadać ją do konkretnego Demona lub „w eter”. Demon, który usłyszy wiadomość może odpowiedzieć Ci, a nawet wdać się w konwersację.",
+        "[Wymagania: umiejętność podstawowa Mistycyzm (3), poziom 10] Doświadczenie w Mocy Fel i kontaktach z Demonami umożliwia Ci komunikację z Wirującą Otchłanią. Po 30 minutowym przygotowaniu, możesz wysłać wiadomość głosową prosto do Wymiaru Wirującej Otchłani. Możesz próbować nadać ją do konkretnego Demona lub „w eter”. Demon, który usłyszy wiadomość może odpowiedzieć Ci, a nawet wdać się w konwersację.",
       isPassive: false,
-      puCost: 2,
+      puCost: 0,
       krag: 2,
     },
     wybuchowa_imp_reza: {

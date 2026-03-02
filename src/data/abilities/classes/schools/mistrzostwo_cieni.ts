@@ -95,7 +95,7 @@ Szansa: UM + 10`,
     ostrze_nocy: {
       id: "school:mistrzostwo_cieni:ostrze_nocy",
       name: "Ostrze Nocy",
-      description: `[Brak kosztu PU; Wymagania: zdolność „Złowieszczy Cios”]
+      description: `[Wymagania: zdolność „Złowieszczy Cios”]
 Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu i nałoży na cel klątwę, która pochłonie 4+1/10 SPT leczenia, które cel ma przyjąć. Klątwa utrzymuje się do początku kolejnej tury łotra lub do momentu, kiedy pochłonie odpowiednią wartość leczenia. Nie można wzmocnić jednego ataku tą zdolnością oraz „Złowieszczym Ciosem”.
 
 Typ: wzmocnienie ataku
@@ -104,21 +104,20 @@ Czas rzucania: darmowe
 Koszt: 3 Energii
 Szansa: UM + 10`,
       isPassive: false,
-      puCost: 3,
+      puCost: 0,
       krag: 3,
     },
     mistrzostwo_cieni_oczy_ciemnosci: {
       id: "school:mistrzostwo_cieni:mistrzostwo_cieni_oczy_ciemnosci",
       name: "Oczy Ciemności",
-      description: `[Brak kosztu PU]
-Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
+      description: `Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
 
 Typ: wzmocnienie
 Koszt: 1 Energii, wstrzymuje bazową regenerację Energii
 Czas rzucania: 0,5 tury
 Szansa: pewne`,
       isPassive: false,
-      puCost: 3,
+      puCost: 0,
       krag: 3,
     },
     przejscie_przez_cienie: {

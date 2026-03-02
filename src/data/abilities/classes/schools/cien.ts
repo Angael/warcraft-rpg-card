@@ -18,9 +18,9 @@ export const SCHOOL_CIEN = {
       id: "school:cien:cien_wejrzenie_w_cienie",
       name: "Wejrzenie w cienie",
       description:
-        "[Brak kosztu PU; Wymagania: 5 PU wydane na zdolności z księgi Cienia] Kapłan pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
+        "[Wymagania: 5 PU wydane na zdolności z księgi Cienia] Kapłan pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     cisza: {
@@ -72,9 +72,9 @@ export const SCHOOL_CIEN = {
       id: "school:cien:siec_mysli",
       name: "Sieć Myśli",
       description:
-        "[Brak kosztu PU; Wymagania: umiejętność bitewna Wyczucie Aury (2), INT >= 20] Możesz stworzyć pomiędzy sobą i chętnymi istotami w promieniu do 3 j. połączenie umysłów. Dzięki niemu, możecie porozumiewać się myślami, bez użycia słów. Połączenie pozostaje aktywne do momentu, gdy Kapłan je zakończy lub aż minie 10 minut. W tym czasie, bazowa regeneracja Energii Kapłana zostaje wstrzymana. Połączenie zostaje zakłócone, jeśli między istotami jest warstwa 1 metra kamienia lub ponad 25 cm metalu, jak również jeśli osoba oddali się od innych członków sieci na dystans ponad 100 j. Połączenie nie musi być liczone w prostej linii – może zakręcać w drzwiach, oknach czy szczelinach.",
+        "[Wymagania: umiejętność bitewna Wyczucie Aury (2), INT >= 20] Możesz stworzyć pomiędzy sobą i chętnymi istotami w promieniu do 3 j. połączenie umysłów. Dzięki niemu, możecie porozumiewać się myślami, bez użycia słów. Połączenie pozostaje aktywne do momentu, gdy Kapłan je zakończy lub aż minie 10 minut. W tym czasie, bazowa regeneracja Energii Kapłana zostaje wstrzymana. Połączenie zostaje zakłócone, jeśli między istotami jest warstwa 1 metra kamienia lub ponad 25 cm metalu, jak również jeśli osoba oddali się od innych członków sieci na dystans ponad 100 j. Połączenie nie musi być liczone w prostej linii – może zakręcać w drzwiach, oknach czy szczelinach.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     objecia_wampiryzmu: {

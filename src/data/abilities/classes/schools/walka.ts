@@ -31,9 +31,9 @@ Szansa: pewne`,
       id: "school:walka:mistrz_zwarcia",
       name: "Mistrz zwarcia",
       description:
-        "[Brak kosztu PU; Wymagania: umiejętność „Mistrzostwo Broni Strzeleckiej (3)”]\n\nZnosi karę za strzał w zwarciu.",
+        "[Wymagania: umiejętność „Mistrzostwo Broni Strzeleckiej (3)”]\n\nZnosi karę za strzał w zwarciu.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     postawa_defensywna: {

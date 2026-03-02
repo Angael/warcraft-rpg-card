@@ -18,9 +18,9 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
       id: "school:ksiega_magii_chaosu:slad_duszy",
       name: "Ślad Duszy",
       description:
-        "[Brak kosztu PU; Wymagania: SPT >= 30, umiejętność podstawowa „Sztuka Przetrwania (2)”] Ataki i zdolności Łowcy Demonów ranią też duszę celu. Pozostawia po sobie ślad niczym krwawienia, który jest w stanie wyczuć Łowca Demonów, nawet z odległości wielu kilometrów. Tropienie celu, który był przez Ciebie zraniony w okresie do 7 dni staje się łatwiejsze. Szansa na sukces umiejętności rośnie o 1/2 SPT, lub SPT jeśli cel był demonem.",
+        "[Wymagania: SPT >= 30, umiejętność podstawowa „Sztuka Przetrwania (2)”] Ataki i zdolności Łowcy Demonów ranią też duszę celu. Pozostawia po sobie ślad niczym krwawienia, który jest w stanie wyczuć Łowca Demonów, nawet z odległości wielu kilometrów. Tropienie celu, który był przez Ciebie zraniony w okresie do 7 dni staje się łatwiejsze. Szansa na sukces umiejętności rośnie o 1/2 SPT, lub SPT jeśli cel był demonem.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     ksiega_magii_chaosu_walka_oburacz: {
@@ -99,9 +99,9 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
       id: "school:ksiega_magii_chaosu:esencja_demona",
       name: "Esencja Demona",
       description:
-        "[Brak kosztu PU; Wymagania: poziom 22, „Mrok z Wnętrza”] „Forma Demona” zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Mistrzostwo Zniszczenia – kiedy znajdujesz się w „Formie Demona”, obrażenia wszystkich twoich zdolności rosną o +2, a twoja szansa na trafienie krytyczne rośnie o +2%.  Mistrzostwo Cierpienia – „Forma Demona” zapewnia +1d4 Pancerza (zamiast +1), a koszt Kondycji wejścia w nią zostaje usunięty.  Postrach Wirującej Otchłani – kiedy znajdujesz się w „Formie Demona” wykonanie akcji „Ruch”, „Szarża” lub „Bieg” zapewnia dodatkową reakcję do początku następnej tury.  Strzelec wyborowy – kiedy znajdujesz się w „Formie Demona”, zasięg i obrażenia twojego strzału podstawowego wzrastają o 2.  Mistrz Przetrwania – kiedy znajdujesz się w „Formie Demona” i używasz dwóch broni jednoręcznych, użycie „Ciosu Mangusty” nakłada wzmocnienie jednocześnie na obie bronie. Jeśli używasz broni dwuręcznej, zwiększa bonus do obrażeń „Ciosu Mangusty” do +1/8 AGY.  Władca Bestii – kiedy twój towarzysz znajduje się w „Zwierzęcej Formie Demona”, zyskuje 2 Pancerza, a jego zasięg ruchów zwiększa się o +1/+2/+2.",
+        "[Wymagania: poziom 22, „Mrok z Wnętrza”] „Forma Demona” zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Mistrzostwo Zniszczenia – kiedy znajdujesz się w „Formie Demona”, obrażenia wszystkich twoich zdolności rosną o +2, a twoja szansa na trafienie krytyczne rośnie o +2%.  Mistrzostwo Cierpienia – „Forma Demona” zapewnia +1d4 Pancerza (zamiast +1), a koszt Kondycji wejścia w nią zostaje usunięty.  Postrach Wirującej Otchłani – kiedy znajdujesz się w „Formie Demona” wykonanie akcji „Ruch”, „Szarża” lub „Bieg” zapewnia dodatkową reakcję do początku następnej tury.  Strzelec wyborowy – kiedy znajdujesz się w „Formie Demona”, zasięg i obrażenia twojego strzału podstawowego wzrastają o 2.  Mistrz Przetrwania – kiedy znajdujesz się w „Formie Demona” i używasz dwóch broni jednoręcznych, użycie „Ciosu Mangusty” nakłada wzmocnienie jednocześnie na obie bronie. Jeśli używasz broni dwuręcznej, zwiększa bonus do obrażeń „Ciosu Mangusty” do +1/8 AGY.  Władca Bestii – kiedy twój towarzysz znajduje się w „Zwierzęcej Formie Demona”, zyskuje 2 Pancerza, a jego zasięg ruchów zwiększa się o +1/+2/+2.",
       isPassive: true,
-      puCost: 2,
+      puCost: 0,
       krag: 2,
     },
     promien_zaglady: {

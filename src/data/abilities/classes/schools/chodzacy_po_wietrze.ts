@@ -63,9 +63,9 @@ export const SCHOOL_CHODZACY_PO_WIETRZE = {
       id: "school:chodzacy_po_wietrze:chodzenie_po_powietrzu",
       name: "Chodzenie po powietrzu",
       description:
-        "[Brak kosztu PU; Wymagania: SPT + AGY >= 70] Akcja bieg pozwala Mnichowi przebiec po pionowej powierzchni. Zabiera jednak wtedy dodatkowy punkt Kondycji. Może zakończyć turę na pionowej powierzchni, jednak jeśli na początku kolejnej tury nie będzie kontynuował tej akcji, zacznie spadać z owej powierzchni.",
+        "[Wymagania: SPT + AGY >= 70] Akcja bieg pozwala Mnichowi przebiec po pionowej powierzchni. Zabiera jednak wtedy dodatkowy punkt Kondycji. Może zakończyć turę na pionowej powierzchni, jednak jeśli na początku kolejnej tury nie będzie kontynuował tej akcji, zacznie spadać z owej powierzchni.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     blyskajace_ostrze: {

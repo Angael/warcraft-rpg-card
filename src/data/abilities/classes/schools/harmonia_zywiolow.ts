@@ -18,18 +18,18 @@ export const SCHOOL_HARMONIA_ZYWIOLOW = {
       id: "school:harmonia_zywiolow:rytual_komunikacji",
       name: "Rytuał Komunikacji",
       description:
-        "[Brak kosztu PU, Wymagania: SPT >= 25] Szaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może poprosić o przybycie pobliskiego ducha danego Żywiołu. Duch nie musi stawić się na wezwanie.",
+        "[Wymagania: SPT >= 25] Szaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może poprosić o przybycie pobliskiego ducha danego Żywiołu. Duch nie musi stawić się na wezwanie.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     blaganie_do_zywiolow: {
       id: "school:harmonia_zywiolow:blaganie_do_zywiolow",
       name: "Błaganie do Żywiołów",
       description:
-        "[Brak kosztu PU, Wymagania: poziom 5, SPT >=40] Zbliżasz się coraz bardziej do Duchów Żywiołów. Zyskujesz możliwość wezwania ich na pomoc z konkretną prośbą. Zyskujesz możliwość zamiany zdolności z puli zapewnianej przez „Moc Duchów” o łącznej wartości do 3 PU. Po użyciu, nie można użyć ponownie tej zdolności do kolejnego wschodu Słońca.",
+        "[Wymagania: poziom 5, SPT >=40] Zbliżasz się coraz bardziej do Duchów Żywiołów. Zyskujesz możliwość wezwania ich na pomoc z konkretną prośbą. Zyskujesz możliwość zamiany zdolności z puli zapewnianej przez „Moc Duchów” o łącznej wartości do 3 PU. Po użyciu, nie można użyć ponownie tej zdolności do kolejnego wschodu Słońca.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     harmonia_zywiolow_zaklinanie: {

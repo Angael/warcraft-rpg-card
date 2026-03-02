@@ -18,9 +18,9 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
       id: "school:zakazana_ksiega_nekromancji:zakazana_ksiega_nekromancji_wejrzenie_w_cienie",
       name: "Wejrzenie w cienie",
       description:
-        "[Brak kosztu PU; Wymagania: >45 SPT] Zdolność pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
+        "[Wymagania: >45 SPT] Zdolność pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     zakazana_ksiega_nekromancji_ozywienie_zwlok: {
@@ -53,9 +53,9 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
       id: "school:zakazana_ksiega_nekromancji:zakazana_ksiega_nekromancji_mroczna_sztuka_kontroli_zmarlych",
       name: "Mroczna Sztuka Kontroli Zmarłych",
       description:
-        "[Brak kosztu PU; Wymagania: poziom 5, „Ożywienie zwłok (aktywna)”] Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Nekromanta jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Nekromanty jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
+        "[Wymagania: poziom 5, „Ożywienie zwłok (aktywna)”] Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Nekromanta jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Nekromanty jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     zakazana_ksiega_nekromancji_studnia_dusz: {
@@ -152,9 +152,9 @@ export const SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI = {
       id: "school:zakazana_ksiega_nekromancji:armia_szkieletow",
       name: "Armia Szkieletów",
       description:
-        "Kiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii za sztukę) wybrać jeden z dwóch zaawansowanych wariantów: Szkielet Rozrywacz lub Szkielet Mag. Wśród Ożywionych Zwłok zapewnianych przez „Mroczną Sztukę Kontroli Zmarłych (pasywna)”, może być obecnych 1/10 poziomu tych zaawansowanych wariantów. Ożywiona Ręka (pasywna) [Brak kosztu PU] [Brak kosztu PU; Wymagania: „Ożywienie zwłok (aktywna)”] Kiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii) przywołać dodatkowo Ożywioną Rękę, która będzie twoim wiernym przywołańcem rozmiaru małego. Ożywiona Ręka nie wlicza się do limitu „Ożywienia Zwłok”, jednak można posiadać przywołaną jedynie 1 rękę na raz. Ręka utrzymuje się do czasu jej zniszczenia, lub utraty przytomności/śmierci przywołującego.",
+        "Kiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii za sztukę) wybrać jeden z dwóch zaawansowanych wariantów: Szkielet Rozrywacz lub Szkielet Mag. Wśród Ożywionych Zwłok zapewnianych przez „Mroczną Sztukę Kontroli Zmarłych (pasywna)”, może być obecnych 1/10 poziomu tych zaawansowanych wariantów. Ożywiona Ręka (pasywna) [Wymagania: „Ożywienie zwłok (aktywna)”] Kiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii) przywołać dodatkowo Ożywioną Rękę, która będzie twoim wiernym przywołańcem rozmiaru małego. Ożywiona Ręka nie wlicza się do limitu „Ożywienia Zwłok”, jednak można posiadać przywołaną jedynie 1 rękę na raz. Ręka utrzymuje się do czasu jej zniszczenia, lub utraty przytomności/śmierci przywołującego.",
       isPassive: true,
-      puCost: 2,
+      puCost: 0,
       krag: 3,
     },
     kosciany_wierzchowiec: {

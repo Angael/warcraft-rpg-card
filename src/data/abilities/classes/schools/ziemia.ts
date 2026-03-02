@@ -9,9 +9,9 @@ export const SCHOOL_ZIEMIA = {
       id: "school:ziemia:kontrola_ziemi",
       name: "Kontrola Ziemi",
       description:
-        "[Brak kosztu PU; Wymagania: umiejętność bitewna Wyczucie Aury (2)] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczającą Cię niemagiczną skałę, ziemię i piach. Możesz używać tej zdolności na poniższe sposoby:  Możesz przemieścić glebę lub piach o objętości maksymalnie 1 metra sześciennego na pola przyległe, tworząc niewielkie wgłębienie lub przeciwnie – spowodować utworzenie z okolicznego podłoża niewielkiego wzniesienia. Formacje nie są trwałe – podlegają sile wiatru, grawitacji i innym zjawiskom, które mogą je uszkodzić.  Możesz spowodować ruch skalnego podłoża, przesuwając je niby półpłynną masę. Przesuwanie skał jest powolnym i głośnym procesem – elementy kamienia pękają, trzeszczą i ocierają się o siebie. Możesz przesunąć rozmiar odpowiadający 0,1 metra sześciennego skały na niewielką odległość.",
+        "[Wymagania: umiejętność bitewna Wyczucie Aury (2)] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczającą Cię niemagiczną skałę, ziemię i piach. Możesz używać tej zdolności na poniższe sposoby:  Możesz przemieścić glebę lub piach o objętości maksymalnie 1 metra sześciennego na pola przyległe, tworząc niewielkie wgłębienie lub przeciwnie – spowodować utworzenie z okolicznego podłoża niewielkiego wzniesienia. Formacje nie są trwałe – podlegają sile wiatru, grawitacji i innym zjawiskom, które mogą je uszkodzić.  Możesz spowodować ruch skalnego podłoża, przesuwając je niby półpłynną masę. Przesuwanie skał jest powolnym i głośnym procesem – elementy kamienia pękają, trzeszczą i ocierają się o siebie. Możesz przesunąć rozmiar odpowiadający 0,1 metra sześciennego skały na niewielką odległość.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     szarza_duchow_ziemi: {

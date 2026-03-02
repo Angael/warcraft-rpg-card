@@ -18,9 +18,9 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
       id: "school:ksiega_kosmosu:podroze_przez_wielka_ciemnosc_miedzy_swiatami",
       name: "Podróże przez Wielką Ciemność między Światami",
       description:
-        "[Brak kosztu PU; Wymagania: INT >/= 60] Twoja „Teleportacja” i „Portal” mogą prowadzić do dowolnego znanego Ci miejsca w Stworzeniu. Niezależnie od dystansu, koszt użycia „Portalu” i wymagany przez niego test na „Koncentrację” lub „Wytrzymałość” odpowiadają Stopniowi 1. tej zdolności. Jeśli chcesz objąć tymi zdolnościami inną planetę lub inny wymiar, czas rzucania tych zdolności wydłuża się o minutę.",
+        "[Wymagania: INT >/= 60] Twoja „Teleportacja” i „Portal” mogą prowadzić do dowolnego znanego Ci miejsca w Stworzeniu. Niezależnie od dystansu, koszt użycia „Portalu” i wymagany przez niego test na „Koncentrację” lub „Wytrzymałość” odpowiadają Stopniowi 1. tej zdolności. Jeśli chcesz objąć tymi zdolnościami inną planetę lub inny wymiar, czas rzucania tych zdolności wydłuża się o minutę.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     ucielesnienie_magii_tajemnej: {

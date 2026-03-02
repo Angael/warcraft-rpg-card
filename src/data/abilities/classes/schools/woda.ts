@@ -9,9 +9,9 @@ export const SCHOOL_WODA = {
       id: "school:woda:woda_kontrola_wody",
       name: "Kontrola Wody",
       description:
-        "[Brak kosztu PU; Wymagania: SPT >= 35] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.  Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra kwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Szaman tego zażyczy.  Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].",
+        "[Wymagania: SPT >= 35] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.  Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra kwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Szaman tego zażyczy.  Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     pocisk_wody: {
@@ -144,9 +144,9 @@ export const SCHOOL_WODA = {
       id: "school:woda:orez_laski_oceanow",
       name: "Oręż Łaski Oceanów",
       description:
-        "Ataki podstawowe wzmocnione „Orężem Fal Oceanów” przywracają 1 wybranemu sojusznikowi w promieniu do 5 j. 1 punkt Życia. Trafienie krytyczne atakiem podstawowym przywraca zamiast tego 2 punkty Życia. Emisariusz Wody (pasywna) [Brak kosztu PU] Zwiększa Odporność na Magię i Życie twoich Żywiołaków o 2. Zwiększa zasięg ”Wodnego Pocisku” i „Życiodajnej Wody” Żywiołaka Wody o 4. Zwiększa wartość obrażeń/leczenia z „Wodnego Pocisku” i „Życiodajnej Wody” o +2. Cele trafione „Wodnym Pociskiem” zostają Spowolnione [1,1], a cele „Życiodajnej Wody” otrzymują Ochronę (10).",
+        "Ataki podstawowe wzmocnione „Orężem Fal Oceanów” przywracają 1 wybranemu sojusznikowi w promieniu do 5 j. 1 punkt Życia. Trafienie krytyczne atakiem podstawowym przywraca zamiast tego 2 punkty Życia. Emisariusz Wody (pasywna) Zwiększa Odporność na Magię i Życie twoich Żywiołaków o 2. Zwiększa zasięg ”Wodnego Pocisku” i „Życiodajnej Wody” Żywiołaka Wody o 4. Zwiększa wartość obrażeń/leczenia z „Wodnego Pocisku” i „Życiodajnej Wody” o +2. Cele trafione „Wodnym Pociskiem” zostają Spowolnione [1,1], a cele „Życiodajnej Wody” otrzymują Ochronę (10).",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 3,
     },
     totem_przeplywu_many: {

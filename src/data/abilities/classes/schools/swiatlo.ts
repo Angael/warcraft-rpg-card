@@ -53,9 +53,9 @@ export const SCHOOL_SWIATLO = {
       id: "school:swiatlo:swiatlosc_mym_obronca",
       name: "Światłość mym Obrońcą!",
       description:
-        "[Brak kosztu PU; Wymagania: SPT >= 30, poziom: 5] Kiedy nie zdasz testu na „Odwagę”, możesz wykonać ponowny rzut. Efekt może wystąpić nie częściej niż raz na godzinę.",
+        "[Wymagania: SPT >= 30, poziom: 5] Kiedy nie zdasz testu na „Odwagę”, możesz wykonać ponowny rzut. Efekt może wystąpić nie częściej niż raz na godzinę.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     swietliste_znaki: {
@@ -221,9 +221,9 @@ export const SCHOOL_SWIATLO = {
       id: "school:swiatlo:swiete_slowo_ukojenie",
       name: "Święte Słowo: Ukojenie",
       description:
-        "[Brak kosztu PU; Wymagania: SPT >= 40] Kiedy jeden z twoich sojuszników nie zda testu na Odwagę, Kapłan może uspokoić go swoją mocą.",
+        "[Wymagania: SPT >= 40] Kiedy jeden z twoich sojuszników nie zda testu na Odwagę, Kapłan może uspokoić go swoją mocą.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     skarbnica_wiary: {

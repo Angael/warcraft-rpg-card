@@ -53,9 +53,9 @@ export const SCHOOL_GORZELNIK = {
       id: "school:gorzelnik:mityczna_glowa",
       name: "Mityczna głowa",
       description:
-        "[Brak kosztu PU; Wymagania: STA >= 40] Logiczne ilości trunku nie wpływają już negatywnie na Gorzelnika. Najpotężniejsze trunki natomiast lub absurdalna ilość słabszych, cały czas mogą wpływać na niego niekorzystnie, jednak wyniki rzutów na ich skutek są zmniejszone o 20. Od teraz, co czwarte (nie co trzecie) użycie „Antałka” w okresie 10 minut, powoduje test na „Mocną Głowę”.",
+        "[Wymagania: STA >= 40] Logiczne ilości trunku nie wpływają już negatywnie na Gorzelnika. Najpotężniejsze trunki natomiast lub absurdalna ilość słabszych, cały czas mogą wpływać na niego niekorzystnie, jednak wyniki rzutów na ich skutek są zmniejszone o 20. Od teraz, co czwarte (nie co trzecie) użycie „Antałka” w okresie 10 minut, powoduje test na „Mocną Głowę”.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     oplucie_gorzalka: {
@@ -143,9 +143,9 @@ export const SCHOOL_GORZELNIK = {
       id: "school:gorzelnik:niekonczacy_sie_antalek",
       name: "Niekończący się Antałek",
       description:
-        "[Brak kosztu PU; Wymagania: SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”] W antałku Gorzelnika nigdy nie zabraknie dla niego trunku. Działa tylko, gdy pije się bezpośrednio z antałka, nie można przelewać ani magazynować alkoholu poza nim.",
+        "[Wymagania: SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”] W antałku Gorzelnika nigdy nie zabraknie dla niego trunku. Działa tylko, gdy pije się bezpośrednio z antałka, nie można przelewać ani magazynować alkoholu poza nim.",
       isPassive: true,
-      puCost: 3,
+      puCost: 0,
       krag: 3,
     },
     styl_pijanego_mistrza: {
@@ -161,9 +161,9 @@ export const SCHOOL_GORZELNIK = {
       id: "school:gorzelnik:lotnik_na_podwojnym_gazie",
       name: "Lotnik na podwójnym gazie",
       description:
-        "[Brak kosztu PU; Wymagania: STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”] Jeśli Mnich w ciągu ostatniej minuty był objęty osłoną wywołaną przez zdolności z księgi Gorzelnika, obrażenia od upadku zmniejszone są o połowę.",
+        "[Wymagania: STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”] Jeśli Mnich w ciągu ostatniej minuty był objęty osłoną wywołaną przez zdolności z księgi Gorzelnika, obrażenia od upadku zmniejszone są o połowę.",
       isPassive: true,
-      puCost: 3,
+      puCost: 0,
       krag: 3,
     },
     dar_byka: {

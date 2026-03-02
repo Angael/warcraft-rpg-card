@@ -18,18 +18,18 @@ export const SCHOOL_KSIEGA_ZMIERZCHU = {
       id: "school:ksiega_zmierzchu:inkantacja_wezwania",
       name: "Inkantacja Wezwania",
       description:
-        "[Brak kosztu PU, Wymagania: SPT >= 40] Szaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może zmusić do przybycia pobliskiego ducha danego Żywiołu – przy czym jego forma jest najczęściej jedynie eteryczna. Jeśli Duch nie chce udzielać odpowiedzi na pytania, Kultysta Zmierzchu może zmusić go do odpowiedzi wykonując z nim przeciwstawny rzut: UM Kultysty przeciwko Koncentracji ducha żywiołu.",
+        "[Wymagania: SPT >= 40] Szaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może zmusić do przybycia pobliskiego ducha danego Żywiołu – przy czym jego forma jest najczęściej jedynie eteryczna. Jeśli Duch nie chce udzielać odpowiedzi na pytania, Kultysta Zmierzchu może zmusić go do odpowiedzi wykonując z nim przeciwstawny rzut: UM Kultysty przeciwko Koncentracji ducha żywiołu.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     nagiecie_woli_zywiolow: {
       id: "school:ksiega_zmierzchu:nagiecie_woli_zywiolow",
       name: "Nagięcie Woli Żywiołów",
       description:
-        "[Brak kosztu PU, Wymagania: umiejętność podstawowa „Zastraszanie & Przesłuchiwanie (3)”] Twoje mroczne komendy mogą zmusić Duchy do usłuchania niemal każdego rozkazu. W turze rzucenia tej zdolności z sukcesem masz możliwość używania 1 wybranej zdolności aktywnej z dostępnych Ci Ksiąg, która nie została przez Ciebie wykupiona. Zdolności można użyć nie częściej niż raz na 4 tury.",
+        "[Wymagania: umiejętność podstawowa „Zastraszanie & Przesłuchiwanie (3)”] Twoje mroczne komendy mogą zmusić Duchy do usłuchania niemal każdego rozkazu. W turze rzucenia tej zdolności z sukcesem masz możliwość używania 1 wybranej zdolności aktywnej z dostępnych Ci Ksiąg, która nie została przez Ciebie wykupiona. Zdolności można użyć nie częściej niż raz na 4 tury.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     ksiega_zmierzchu_zaklinanie: {

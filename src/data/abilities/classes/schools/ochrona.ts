@@ -9,9 +9,9 @@ export const SCHOOL_OCHRONA = {
       id: "school:ochrona:charyzmatyczna_osobowosc",
       name: "Charyzmatyczna Osobowość",
       description:
-        "[Brak kosztu PU; Wymagania: CHA >= 30] Jeśli nie zdasz testu na „Blefowanie”, możesz przerzucić rzut bez używania Punktu Przeznaczenia. Efekt może wystąpić nie częściej niż raz na godzinę.",
+        "[Wymagania: CHA >= 30] Jeśli nie zdasz testu na „Blefowanie”, możesz przerzucić rzut bez używania Punktu Przeznaczenia. Efekt może wystąpić nie częściej niż raz na godzinę.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     ochrona_podstawy_obrony: {

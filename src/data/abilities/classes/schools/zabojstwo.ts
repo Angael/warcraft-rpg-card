@@ -8,7 +8,7 @@ export const SCHOOL_ZABOJSTWO = {
     profesjonalny_zlodziej: {
       id: "school:zabojstwo:profesjonalny_zlodziej",
       name: "Profesjonalny złodziej",
-      description: `[Brak kosztu PU; Wymagania: AGY >= 30]
+      description: `[Wymagania: AGY >= 30]
 Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.`,
       isPassive: true,
       puCost: 0,

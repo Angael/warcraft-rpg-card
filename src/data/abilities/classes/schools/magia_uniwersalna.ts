@@ -9,45 +9,45 @@ export const SCHOOL_MAGIA_UNIWERSALNA = {
       id: "school:magia_uniwersalna:magia_uniwersalna_kontrola_plomieni",
       name: "Kontrola Płomieni",
       description:
-        "[Brak kosztu PU; Wymagania: INT >= 30 + zdolność „Kula Ognia” lub INT >= 40] Zyskujesz możliwość wpływania poprzez Moc Tajemną na otaczające Cię niemagiczny ogień. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.  Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.  Możesz sprawić, by ogień rozjaśniał silniej, w niewielkim rozbłysku.  Możesz zapalić pochodnię, koksownik lub inny przedmiot z gotowym łatwopalnym paliwem.",
+        "[Wymagania: INT >= 30 + zdolność „Kula Ognia” lub INT >= 40] Zyskujesz możliwość wpływania poprzez Moc Tajemną na otaczające Cię niemagiczny ogień. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.  Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.  Możesz sprawić, by ogień rozjaśniał silniej, w niewielkim rozbłysku.  Możesz zapalić pochodnię, koksownik lub inny przedmiot z gotowym łatwopalnym paliwem.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     magia_uniwersalna_kontrola_wody: {
       id: "school:magia_uniwersalna:magia_uniwersalna_kontrola_wody",
       name: "Kontrola Wody",
       description:
-        "[Brak kosztu PU; Wymagania: INT >= 30 + zdolność „Lodowy Pocisk” lub INT >=40] Zyskujesz możliwość wpływania poprzez magię tajemną na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.  Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra kwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Mag sobie tego zażyczy.  Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].",
+        "[Wymagania: INT >= 30 + zdolność „Lodowy Pocisk” lub INT >=40] Zyskujesz możliwość wpływania poprzez magię tajemną na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:  Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.  Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra kwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Mag sobie tego zażyczy.  Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując powstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     magia_uniwersalna_kontrola_wiatru: {
       id: "school:magia_uniwersalna:magia_uniwersalna_kontrola_wiatru",
       name: "Kontrola Wiatru",
       description:
-        "[Brak kosztu PU; Wymagania: umiejętność zaawansowana Sztuka Magiczna (3)] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:  Możesz stworzyć podmuch wiatru zdolny do poniesienia ze sobą obiektu o masie do 1 kilograma, lub przewrócenia obiektu o masie o 10 kilogramów. Podmuch może zatrzasnąć lub otworzyć drzwi, zgasić pochodnie lub zerwać część liści z drzewa.  Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę [metr]. Jest to efekt typu pocisk, a więc można go unikać.  Możesz osłabiać istniejący wiatr niemagiczny lub zmienić delikatnie jego trasę.",
+        "[Wymagania: umiejętność zaawansowana Sztuka Magiczna (3)] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:  Możesz stworzyć podmuch wiatru zdolny do poniesienia ze sobą obiektu o masie do 1 kilograma, lub przewrócenia obiektu o masie o 10 kilogramów. Podmuch może zatrzasnąć lub otworzyć drzwi, zgasić pochodnie lub zerwać część liści z drzewa.  Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę [metr]. Jest to efekt typu pocisk, a więc można go unikać.  Możesz osłabiać istniejący wiatr niemagiczny lub zmienić delikatnie jego trasę.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     telekineza: {
       id: "school:magia_uniwersalna:telekineza",
       name: "Telekineza",
       description:
-        "[Brak kosztu PU; Wymagania: INT >= 30, umiejętność podstawowa Mistycyzm (3)] Zyskujesz możliwość przemieszczania przedmiotów siłą swojej woli i energią magiczną. Możesz przesuwać przedmioty o masie do 3 j. wagi. Zasięg twojej telekinezy to 10+1/5 poziomu j. odległości. Przedmiot można przesunąć maksymalnie o 1/20 INT jednostek co turę.",
+        "[Wymagania: INT >= 30, umiejętność podstawowa Mistycyzm (3)] Zyskujesz możliwość przemieszczania przedmiotów siłą swojej woli i energią magiczną. Możesz przesuwać przedmioty o masie do 3 j. wagi. Zasięg twojej telekinezy to 10+1/5 poziomu j. odległości. Przedmiot można przesunąć maksymalnie o 1/20 INT jednostek co turę.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     naprawa: {
       id: "school:magia_uniwersalna:naprawa",
       name: "Naprawa",
       description:
-        "[Brak kosztu PU; Wymagania: INT >= 35, umiejętność podstawowa Rękodzielnictwo (2)] Zyskujesz możliwość wpływania naprawy uszkodzonych obiektów, których dotykasz. Im większe uszkodzenie, tym dłużej czasu należy poświęcić na naprawę [scalenie pojedynczego przerwanego ogniwa w łańcuchu może zająć 6 sekund, a naprawa wyważonych drzwi np. minutę]. Jeśli w uszkodzonym przedmiocie brakuje części, musisz mieć materiał potrzebny do jej uzupełnienia. Przedmiot naprawiany jest według twojej wizji – jeśli w uszkodzonym fragmencie był element, o istnieniu którego nie wiesz, zostanie naprawiony według stanu twojej wiedzy. Nie możesz naprawić przedmiotów, których konstrukcji nie rozumiesz. Aby ocenić, czy przedmiot został poprawnie odtworzony, możesz wykonać test na Rękodzielnictwo.",
+        "[Wymagania: INT >= 35, umiejętność podstawowa Rękodzielnictwo (2)] Zyskujesz możliwość wpływania naprawy uszkodzonych obiektów, których dotykasz. Im większe uszkodzenie, tym dłużej czasu należy poświęcić na naprawę [scalenie pojedynczego przerwanego ogniwa w łańcuchu może zająć 6 sekund, a naprawa wyważonych drzwi np. minutę]. Jeśli w uszkodzonym przedmiocie brakuje części, musisz mieć materiał potrzebny do jej uzupełnienia. Przedmiot naprawiany jest według twojej wizji – jeśli w uszkodzonym fragmencie był element, o istnieniu którego nie wiesz, zostanie naprawiony według stanu twojej wiedzy. Nie możesz naprawić przedmiotów, których konstrukcji nie rozumiesz. Aby ocenić, czy przedmiot został poprawnie odtworzony, możesz wykonać test na Rękodzielnictwo.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     lewitacja: {

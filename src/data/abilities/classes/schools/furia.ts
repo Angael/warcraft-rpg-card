@@ -26,14 +26,14 @@ export const SCHOOL_FURIA = {
     kulturystyka: {
       id: "school:furia:kulturystyka",
       name: "Kulturystyka",
-      description: `[Brak kosztu PU; Wymagania: umiejętność podstawowa Atletyka (3)]
+      description: `[Wymagania: umiejętność podstawowa Atletyka (3)]
 Wojownik jest niezrównanym siłaczem. Otrzymuje dodatkowe bonusy zależne od wartości swojej Siły (STR).
 30 STR: Kiedy wykonujesz rzut na atletykę, możesz wybrać by rzucić 2 razy i skorzystać z lepszego rzutu. Efekt może wystąpić maksymalnie raz na godzinę.
 35 STR: Możesz zużyć dodatkowo 2 punkty Kondycji, by twoja akcja „Szarża” zadała podwójne obrażenia przeszkodom, takim jak drzwi czy ściany.
 40 STR: Zwiększa Maksymalne Obciążenie Wojownika o 4 j.
 45 STR: Możesz używać 2 rzutów i wybierać korzystniejszy, przy każdym rzucie na sukces „Atletyki”, a nie tylko raz na godzinę.`,
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     rozplatanie: {

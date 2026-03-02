@@ -63,9 +63,9 @@ export const SCHOOL_TKANIE_MGIEL = {
       id: "school:tkanie_mgiel:medytacja",
       name: "Medytacja",
       description:
-        "[Brak kosztu PU; Wymagania: umiejętność bitewna „Koncentracja (1)”, SPT ≥ 30] Wyciszasz swoje myśli, oczyszczasz swój umysł. W zamian za godzinę czasu i przygotowanie, zmniejszasz swój poziom Szaleństwa. Można użyć alternatywnie w ciągu 15 minut, jednak wówczas szansa na sukces równa jest „Koncentracji” + 30.",
+        "[Wymagania: umiejętność bitewna „Koncentracja (1)”, SPT ≥ 30] Wyciszasz swoje myśli, oczyszczasz swój umysł. W zamian za godzinę czasu i przygotowanie, zmniejszasz swój poziom Szaleństwa. Można użyć alternatywnie w ciągu 15 minut, jednak wówczas szansa na sukces równa jest „Koncentracji” + 30.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     ki_otoczenia: {

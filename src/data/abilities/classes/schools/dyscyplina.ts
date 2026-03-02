@@ -54,9 +54,9 @@ export const SCHOOL_DYSCYPLINA = {
       id: "school:dyscyplina:duchowe_przewodzenie",
       name: "Duchowe Przewodzenie",
       description:
-        "[Brak kosztu PU; Wymagania: CHA >= 30] Kiedy twój sojusznik wykonuje test na sukces umiejętności podstawowej, o której próbie podjęcia wiesz, możesz go dotknąć i pobłogosławić, zwiększając jego szansę na sukces o 10. Można użyć nie częściej niż raz na minutę.",
+        "[Wymagania: CHA >= 30] Kiedy twój sojusznik wykonuje test na sukces umiejętności podstawowej, o której próbie podjęcia wiesz, możesz go dotknąć i pobłogosławić, zwiększając jego szansę na sukces o 10. Można użyć nie częściej niż raz na minutę.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     znak_pokutnika: {
@@ -99,9 +99,9 @@ export const SCHOOL_DYSCYPLINA = {
       id: "school:dyscyplina:wieksza_pokuta",
       name: "Większa Pokuta",
       description:
-        "[Brak kosztu PU] Obrażenia zdolności „Pokuta” rosną do 1d8+1/20 SPT. Awanse (6): Obrażenie zdolności „Pokuta” rosną do 1d10+1/20 SPT.",
+        "Obrażenia zdolności „Pokuta” rosną do 1d8+1/20 SPT. Awanse (6): Obrażenie zdolności „Pokuta” rosną do 1d10+1/20 SPT.",
       isPassive: true,
-      puCost: 3,
+      puCost: 0,
       krag: 3,
     },
     umocnienie: {

@@ -45,9 +45,9 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
       id: "school:czarna_ksiega_smierci:czarna_ksiega_smierci_oczy_ciemnosci",
       name: "Oczy Ciemności",
       description:
-        "[Brak kosztu PU; Wymagania: poziom 7] Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
+        "[Wymagania: poziom 7] Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     czarna_ksiega_smierci_ozywienie_zwlok: {
@@ -72,9 +72,9 @@ export const SCHOOL_CZARNA_KSIEGA_SMIERCI = {
       id: "school:czarna_ksiega_smierci:czarna_ksiega_smierci_mroczna_sztuka_kontroli_zmarlych",
       name: "Mroczna Sztuka Kontroli Zmarłych",
       description:
-        "[Brak kosztu PU; Wymagania: poziom 5, zdolność „Ożywienie zwłok (aktywna)”] Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Rycerz Śmierci jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Rycerza Śmierci jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
+        "[Wymagania: poziom 5, zdolność „Ożywienie zwłok (aktywna)”] Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Rycerz Śmierci jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Rycerza Śmierci jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     czarna_ksiega_smierci_walka_oburacz: {
