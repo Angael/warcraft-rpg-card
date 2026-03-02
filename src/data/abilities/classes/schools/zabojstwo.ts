@@ -8,8 +8,8 @@ export const SCHOOL_ZABOJSTWO = {
     profesjonalny_zlodziej: {
       id: "school:zabojstwo:profesjonalny_zlodziej",
       name: "Profesjonalny złodziej",
-      description:
-        "[Wymagania: AGY >= 30] Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.",
+      description: `[Brak kosztu PU; Wymagania: AGY >= 30]
+Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.`,
       isPassive: true,
       puCost: 0,
       krag: 1,
@@ -17,30 +17,23 @@ export const SCHOOL_ZABOJSTWO = {
     trucizny_na_bronie: {
       id: "school:zabojstwo:trucizny_na_bronie",
       name: "Trucizny na Bronie",
-      description: `Łotr zyskuje możliwość wytworzenia i użycia na swoje bronie trucizn, które będą wpływać na ataki podstawowe zadane tą bronią. 
-Na raz możesz mieć 1 truciznę na broni.
+      description: `Łotr zyskuje możliwość wytworzenia i użycia na swoje bronie trucizn, które będą wpływać na ataki podstawowe zadane tą bronią. Na raz możesz mieć 1 truciznę na broni.
 
 Wytworzenie Trucizny:
-Wytwarzasz szkodliwą substancję i napełniasz fiolkę lub inne niewielkie naczynie. Przy wytwarzaniu wybierz
-jedną z trucizn z tabeli poniżej. Każda taka dawka trucizny waży 0,1 jednostki.
+Wytwarzasz szkodliwą substancję i napełniasz fiolkę lub inne niewielkie naczynie. Przy wytwarzaniu wybierz jedną z trucizn z tabeli poniżej. Każda taka dawka trucizny waży 0,1 jednostki.
 Koszt: 1 Punkt Przygotowania
 Czas rzucania: 15 minut
 Szansa: pewne
 
-Trucizny: 
+Trucizna:
 Przeciwkrzepliwa: Po otrzymaniu obrażeń, wartość leczenia, jaką zraniony cel otrzymuje, jest obniżona o 3. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra.
 Dezorientacji: Cel zraniony tą bronią, będzie miał obniżoną szansę na sukces wszystkich akcji i reakcji o 5. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra.
 Martwicza: Cel zraniony tą bronią otrzymuje na początku swojej tury 1 punkt prawdziwych obrażeń [Natura]. Efekt nie kumuluje się. Efekt kończy się od razu, po zadaniu celowi obrażeń.
 Niestabilnej Magii: Atak bronią zatrutą tą trucizną zadaje o +1 obrażeń więcej, jak również liczy się jako atak magiczny.
 
 Użycie Trucizny:
-Zamaczasz wybraną broń w truciźnie, którą przy sobie posiadasz. Trucizna utrzymuje się na broni przez okres
-1 minuty lub do czasu zadania obrażeń 6 razy atakami podstawowymi tą bronią (wykonany rzut na obrażenia,
-niezależnie od przebicia pancerza celu). Cel zostaje objęty efektem trucizny tylko, jeśli atak sprawił, że cel
-stracił choć jeden punkt życia.
-
-Alternatywnie zanurzyć możesz w truciźnie 6 sztuk amunicji do broni zasięgowej. 
-Wystrzelony strzał podstawowy z trucizną jest tracony w razie niepowodzenia trafienia celu. Inne szczegóły bez zmian
+Zamaczasz wybraną broń w truciźnie, którą przy sobie posiadasz. Trucizna utrzymuje się na broni przez okres 1 minuty lub do czasu zadania obrażeń 6 razy atakami podstawowymi tą bronią (wykonany rzut na obrażenia, niezależnie od przebicia pancerza celu). Cel zostaje objęty efektem trucizny tylko, jeśli atak sprawił, że cel stracił choć jeden punkt życia.
+[Alternatywnie zanurzyć możesz w truciźnie 6 sztuk amunicji do broni zasięgowej. Wystrzelony strzał podstawowy z trucizną jest tracony w razie niepowodzenia trafienia celu. Inne szczegóły bez zmian]
 Koszt: 1 dawka Trucizny
 Czas rzucania: 0,5 tury
 Szansa: pewne`,
@@ -52,7 +45,7 @@ Szansa: pewne`,
       id: "school:zabojstwo:szczescie_zabojcy",
       name: "Szczęście Zabójcy",
       description:
-        "Daje dodatkowy Punkt Przeznaczenia. Zwiększ maksymalne Przeznaczenie ręcznie w panelu Zasobów (ikona ołówka).",
+        "Daje dodatkowy Punkt Przeznaczenia. Zmianę wykonaj ręcznie zwiększając maksymalne Przeznaczenie w panelu Zasobów (ikona ołówka)",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -78,7 +71,12 @@ Szansa: pewne`,
     plan_zapasowy: {
       id: "school:zabojstwo:plan_zapasowy",
       name: "Plan Zapasowy",
-      description: "Przywracasz sobie 2 punkty Kondycji.",
+      description: `Przywracasz sobie 2 punkty Kondycji.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 1 Punkt Przygotowania
+Szansa: pewne`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -95,8 +93,13 @@ Szansa: pewne`,
     garota: {
       id: "school:zabojstwo:garota",
       name: "Garota",
-      description:
-        "Doskakuje do wroga, zdaje przeciwnikowi dotkliwe obrażenia i wycisza go na 1 turę. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz. Wymaga garoty.",
+      description: `Doskakuje do wroga, zdaje przeciwnikowi dotkliwe obrażenia i wycisza go na 1 turę. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz. Wymaga garoty.
+
+Typ: uderzenie, wyciszenie (1)
+Obrażenia: 1d10+1/10 AGY [fizyczne]
+Czas rzucania: darmowe
+Koszt: 5 Energii
+Szansa: WS + MBB + 5`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -104,8 +107,13 @@ Szansa: pewne`,
     cios_ponizej_pasa: {
       id: "school:zabojstwo:cios_ponizej_pasa",
       name: "Cios poniżej pasa",
-      description:
-        "Doskakuje do wroga i zdaje przeciwnikowi dotkliwe obrażenia. Ma szansę na ogłuszenie celu. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz.",
+      description: `Doskakuje do wroga i zdaje przeciwnikowi dotkliwe obrażenia. Ma szansę na ogłuszenie celu. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz.
+
+Typ: uderzenie, ogłuszenie (10)
+Obrażenia: 1d6+1/10 AGY [fizyczne]
+Czas rzucania: darmowe
+Koszt: 5 Energii
+Szansa: WS + MBB + 5`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -113,8 +121,13 @@ Szansa: pewne`,
     wypatroszenie: {
       id: "school:zabojstwo:wypatroszenie",
       name: "Wypatroszenie",
-      description:
-        "Zdaje przeciwnikowi dotkliwe obrażenia. Może generować trafienia krytyczne. Można użyć maksymalnie 2 razy w przeciągu tury. Aby użyć, cel musiał w tej turze otrzymać od Ciebie obrażenia.",
+      description: `Zdaje przeciwnikowi dotkliwe obrażenia. Może generować trafienia krytyczne. Można użyć maksymalnie 2 razy w przeciągu tury. Aby użyć, cel musiał w tej turze otrzymać od Ciebie obrażenia.
+
+Typ: uderzenie
+Obrażenia: 1d8+1/20 AGY [fizyczne]
+Czas rzucania: darmowe
+Koszt: 3 Energii
+Szansa: WS + MBB`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -122,8 +135,12 @@ Szansa: pewne`,
     vendetta: {
       id: "school:zabojstwo:vendetta",
       name: "Vendetta",
-      description:
-        "Oznaczasz cel. Za każdym razem, gdy twój atak podstawowy lub strzał podstawowy trafia w cel, koszt następnego użycia zdolności „Wypatroszenie” [lub „Patroszący Strzał”] jest zmniejszony o 1. Jednocześnie może być oznaczony tylko 1 cel. Utrzymuje się do śmierci celu lub przez 10 minut.",
+      description: `Oznaczasz cel. Za każdym razem, gdy twój atak podstawowy lub strzał podstawowy trafia w cel, koszt następnego użycia zdolności „Wypatroszenie” [lub „Patroszący Strzał”] jest zmniejszony o 1. Jednocześnie może być oznaczony tylko 1 cel. Utrzymuje się do śmierci celu lub przez 10 minut.
+
+Typ: natychmiastowe, klątwa
+Czas rzucania: darmowe
+Koszt: 5 Energii
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -140,8 +157,12 @@ Szansa: pewne`,
     matactwo: {
       id: "school:zabojstwo:matactwo",
       name: "Matactwo",
-      description:
-        "Możesz jednorazowo użyć zdolności wymagającej ukrycia, mimo znajdowania się poza Ukryciem. Można użyć raz na 4 tury.",
+      description: `Możesz jednorazowo użyć zdolności wymagającej ukrycia, mimo znajdowania się poza Ukryciem. Można użyć raz na 4 tury.
+
+Typ: wzmocnienie
+Czas rzucania: darmowe
+Koszt: 2 Energii
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 3,

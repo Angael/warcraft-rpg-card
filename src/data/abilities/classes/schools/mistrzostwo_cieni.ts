@@ -8,17 +8,22 @@ export const SCHOOL_MISTRZOSTWO_CIENI = {
     cienista_dlon: {
       id: "school:mistrzostwo_cieni:cienista_dlon",
       name: "Cienista dłoń",
-      description:
-        "[Brak kosztu PU; Wymagania: umiejętność zaawansowana Sztuka Magiczna (2), SPT + INT >= 40] Możesz użyć magii Cieni, by otworzyć niewielki portal magiczny do wybranej zacienionej lokacji w promieniu do 10 j. Łotr nie musi widzieć tej lokacji, jednak musi być świadomy jej pozycji w przestrzeni. Przykładami takich lokacji są cień pod murem, ale też m.in. wnętrze cudzej torby czy kieszeni. Przez portal wejściowy przełożyć można tylko dłoń, na maksymalną odległość 20 cm. Po przejściu przez portal, przybiera ona formę niewidzialnej energii magicznej – nie może bezpośrednio uszkodzić lub zranić celu za portalem. Podniesione za portalem przedmioty będą dla obserwatora widoczne jako lewitujące i mogą być przesuwane powoli. Portal może pozostać otwarty maksymalnie przez 30 sekund. W tym czasie Łotr nie może się ruszać, ani wykonywać innych czynności, bez wcześniejszego wyciągnięcia ręki z portalu. Zdolności tej można użyć nie częściej niż raz na godzinę. Szpon Ciemności (pasywna) [!nie można wykupić, jeśli wykupiono „Kafar”!] Jeśli korzystasz z broni dwuręcznej do walki wręcz, twoja szansa na trafienie krytyczne rośnie o 2%, a trafienia krytyczne twoich ataków podstawowych są o 15 trudniejsze do uniknięcia/sparowania przez wroga. Kafar (pasywna) [!nie można wykupić, jeśli wykupiono „Szpon Ciemności”!] Jeśli używasz jednej broni dwuręcznej do walki wręcz, obrażenia twoich ataków podstawowych wzrastają o 1.",
+      description: `[Wymagania: umiejętność zaawansowana Sztuka Magiczna (2), SPT + INT >= 40]
+Możesz użyć magii Cieni, by otworzyć niewielki portal magiczny do wybranej zacienionej lokacji w promieniu do 10 j. Łotr nie musi widzieć tej lokacji, jednak musi być świadomy jej pozycji w przestrzeni. Przykładami takich lokacji są cień pod murem, ale też m.in. wnętrze cudzej torby czy kieszeni. Przez portal wejściowy przełożyć można tylko dłoń, na maksymalną odległość 20 cm. Po przejściu przez portal, przybiera ona formę niewidzialnej energii magicznej – nie może bezpośrednio uszkodzić lub zranić celu za portalem. Podniesione za portalem przedmioty będą dla obserwatora widoczne jako lewitujące i mogą być przesuwane powoli. Portal może pozostać otwarty maksymalnie przez 30 sekund. W tym czasie Łotr nie może się ruszać, ani wykonywać innych czynności, bez wcześniejszego wyciągnięcia ręki z portalu. Zdolności tej można użyć nie częściej niż raz na godzinę.`,
       isPassive: true,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     zlowieszczy_cios: {
       id: "school:mistrzostwo_cieni:zlowieszczy_cios",
       name: "Złowieszczy cios",
-      description:
-        "Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu.",
+      description: `Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu.
+
+Typ: wzmocnienie ataku
+Wartość Przebicia: 50% pancerza celu
+Czas rzucania: darmowe
+Koszt: 2 Energii
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -40,7 +45,7 @@ export const SCHOOL_MISTRZOSTWO_CIENI = {
 Typ: wzmocnienie
 Czas rzucania: 0,5 tury
 Koszt: 2 Energii
-Szansa: Ukrycie + 10 `,
+Szansa: Ukrycie + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -48,8 +53,14 @@ Szansa: Ukrycie + 10 `,
     wachlarz_ostrzy: {
       id: "school:mistrzostwo_cieni:wachlarz_ostrzy",
       name: "Wachlarz Ostrzy",
-      description:
-        "Ciskasz ostrzami zrodzonymi z Cieni w obszar 1x3 j., zadając obrażenia wszystkim obecnym tam celom. Zadanie obrażeń co najmniej dwóm wrogom refunduje koszt Energii tej zdolności.",
+      description: `Ciskasz ostrzami zrodzonymi z Cieni w obszar 1x3 j., zadając obrażenia wszystkim obecnym tam celom. Zadanie obrażeń co najmniej dwóm wrogom refunduje koszt Energii tej zdolności.
+
+Typ: pocisk
+Obrażenia: 1d8+1/10 PER [Cień]
+Zasięg: 3 j.
+Czas rzucania: 0,5 tury
+Koszt: 4 Energii
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -84,8 +95,14 @@ Szansa: Ukrycie + 10 `,
     ostrze_nocy: {
       id: "school:mistrzostwo_cieni:ostrze_nocy",
       name: "Ostrze Nocy",
-      description:
-        "[Brak kosztu PU; Wymagania: zdolność „Złowieszczy Cios”] Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu i nałoży na cel klątwę, która pochłonie 4+1/10 SPT leczenia, które cel ma przyjąć. Klątwa utrzymuje się do początku kolejnej tury łotra lub do momentu, kiedy pochłonie odpowiednią wartość leczenia. Nie można wzmocnić jednego ataku tą zdolnością oraz „Złowieszczym Ciosem”.",
+      description: `[Brak kosztu PU; Wymagania: zdolność „Złowieszczy Cios”]
+Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu i nałoży na cel klątwę, która pochłonie 4+1/10 SPT leczenia, które cel ma przyjąć. Klątwa utrzymuje się do początku kolejnej tury łotra lub do momentu, kiedy pochłonie odpowiednią wartość leczenia. Nie można wzmocnić jednego ataku tą zdolnością oraz „Złowieszczym Ciosem”.
+
+Typ: wzmocnienie ataku
+Wartość Przebicia: 50% pancerza celu
+Czas rzucania: darmowe
+Koszt: 3 Energii
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -93,8 +110,13 @@ Szansa: Ukrycie + 10 `,
     mistrzostwo_cieni_oczy_ciemnosci: {
       id: "school:mistrzostwo_cieni:mistrzostwo_cieni_oczy_ciemnosci",
       name: "Oczy Ciemności",
-      description:
-        "[Brak kosztu PU] Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
+      description: `[Brak kosztu PU]
+Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.
+
+Typ: wzmocnienie
+Koszt: 1 Energii, wstrzymuje bazową regenerację Energii
+Czas rzucania: 0,5 tury
+Szansa: pewne`,
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -102,8 +124,14 @@ Szansa: Ukrycie + 10 `,
     przejscie_przez_cienie: {
       id: "school:mistrzostwo_cieni:przejscie_przez_cienie",
       name: "Przejście przez Cienie",
-      description:
-        "Przemieszczasz się wśród Cieni. Możesz przenikać przez istoty na swojej drodze. Otrzymują one prawdziwe obrażenia niemożliwe do uniknięcia. Opuszczenie strefy kontroli wroga nie generuje ataków okazji.",
+      description: `Przemieszczasz się wśród Cieni. Możesz przenikać przez istoty na swojej drodze. Otrzymują one prawdziwe obrażenia niemożliwe do uniknięcia. Opuszczenie strefy kontroli wroga nie generuje ataków okazji.
+
+Typ: translokacja, prawdziwe
+Obrażenia: 1d6+1/20 PER [Cień]
+Zasięg: 3+1/20 SPT
+Koszt: 3 Energii
+Czas rzucania: 0,5 tury
+Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
       krag: 3,
@@ -111,8 +139,14 @@ Szansa: Ukrycie + 10 `,
     taniec_cieni: {
       id: "school:mistrzostwo_cieni:taniec_cieni",
       name: "Taniec Cieni",
-      description:
-        "Otaczasz się cieniami, które rozmywają twój obraz. Zyskujesz 15% szansy na blok nadchodzących obrażeń, a wszystkie twoje akcje ofensywne są o 15 trudniejsze do uniknięcia. Ciosy wzmocnione „Ostrzem Nocy” zadają w tym okresie +1/10 SPT obrażeń. Można użyć raz na godzinę.",
+      description: `Otaczasz się cieniami, które rozmywają twój obraz. Zyskujesz 15% szansy na blok nadchodzących obrażeń, a wszystkie twoje akcje ofensywne są o 15 trudniejsze do uniknięcia. Ciosy wzmocnione „Ostrzem Nocy” zadają w tym okresie +1/10 SPT obrażeń. Można użyć raz na godzinę.
+
+Typ: wzmocnienie
+Blok: +15%
+Czas działania: 3 tury
+Koszt: 3 Energii, 1 Punkt Przygotowania
+Czas rzucania: darmowe
+Szansa: pewne`,
       isPassive: false,
       puCost: 3,
       krag: 3,
@@ -129,8 +163,13 @@ Szansa: Ukrycie + 10 `,
     znak_zniwiarza: {
       id: "school:mistrzostwo_cieni:znak_zniwiarza",
       name: "Znak Żniwiarza",
-      description:
-        "Oznaczasz cel upiornym piętnem Mrocznej Energii. Obrażenia od kolejnego ataku podstawowego lub strzału podstawowego Łotra są zwiększone do 150% [całość liczy się jako obrażenia od Cienia]. Można użyć z ukrycia. Nie inicjalizuje walki. Znak utrzymuje się na celu przez 2 tury (licząc od kolejnej tury Łotra, do końca ostatniej tury).",
+      description: `Oznaczasz cel upiornym piętnem Mrocznej Energii. Obrażenia od kolejnego ataku podstawowego lub strzału podstawowego Łotra są zwiększone do 150% [całość liczy się jako obrażenia od Cienia]. Można użyć z ukrycia. Nie inicjalizuje walki. Znak utrzymuje się na celu przez 2 tury (licząc od kolejnej tury Łotra, do końca ostatniej tury).
+
+Typ: natychmiastowa, klątwa
+Energia: 3 Energii
+Czas rzucania: 0,5 tury
+Zasięg: 5+1/20 PER
+Szansa: UM + 5`,
       isPassive: false,
       puCost: 2,
       krag: 3,
