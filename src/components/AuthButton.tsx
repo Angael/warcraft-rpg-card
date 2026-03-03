@@ -1,5 +1,5 @@
 import { isFirebaseConfigured } from "@/lib/firebase";
-import { useAuthStore } from "@/store/authStore";
+import { useAuthStore } from "@/store/useAuthStore";
 import { Avatar, Button, Group, Loader, Menu, Text } from "@mantine/core";
 import { LogIn, LogOut, User } from "lucide-react";
 

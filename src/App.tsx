@@ -12,8 +12,8 @@ import { InfoTab } from "@/components/tabs/InfoTab";
 import { StatsTab } from "@/components/tabs/StatsTab";
 import { useFirebaseCharacterSync } from "@/hooks/useFirebaseCharacterSync";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
-import { useAuthStore } from "@/store/authStore";
 import { useCharacterStore } from "@/store/characterStore";
+import { useAuthStore } from "@/store/useAuthStore";
 import {
   Burger,
   Button,

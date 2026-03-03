@@ -1,0 +1,152 @@
+.tile {
+  position: relative;
+  flex-shrink: 0;
+  transition: border-color 170ms ease, box-shadow 220ms ease;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Pulsing dot for "saving" */
+.saveDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 170, 50, 0.85);
+  animation: savePulse 900ms ease-in-out infinite;
+}
+
+@keyframes savePulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Check for "saved" */
+.saveCheck {
+  color: rgba(100, 200, 120, 0.85);
+  animation: saveFadeIn 200ms ease;
+}
+
+@keyframes saveFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 100% -25%,
+    rgba(240, 159, 77, 0.2),
+    transparent 58%
+  );
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.chevron {
+  color: rgba(120, 66, 26, 0.8);
+  transition: transform 200ms ease;
+  flex-shrink: 0;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Static row — collapsed header, no interactivity */
+.characterRowStatic {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Clickable row — cloud character list items */
+.characterRow {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(145, 83, 28, 0.15);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 247, 233, 0.03),
+    rgba(255, 196, 100, 0.02)
+  );
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 200ms
+    ease, background 150ms ease;
+  cursor: pointer;
+}
+
+.characterRow:hover {
+  transform: translateY(-1px);
+  border-color: rgba(145, 83, 28, 0.4);
+  box-shadow: 0 4px 14px rgba(120, 66, 26, 0.12);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 247, 233, 0.07),
+    rgba(255, 196, 100, 0.05)
+  );
+}
+
+.characterRowActive {
+  border-color: rgba(186, 100, 28, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 209, 112, 0.09),
+    rgba(247, 128, 55, 0.06)
+  );
+  box-shadow: 0 0 0 1px rgba(220, 120, 36, 0.25), 0 3px 12px
+    rgba(184, 88, 30, 0.12);
+}
+
+.characterRowActive:hover {
+  transform: translateY(-1px);
+  border-color: rgba(186, 100, 28, 0.65);
+  box-shadow: 0 0 0 1px rgba(220, 120, 36, 0.4), 0 6px 16px
+    rgba(184, 88, 30, 0.18);
+}
+
+.userRow {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(145, 83, 28, 0.15);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 247, 233, 0.04),
+    rgba(255, 196, 100, 0.03)
+  );
+}

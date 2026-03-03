@@ -24,7 +24,7 @@ import {
   getPathDecisionForLevel,
   replacePathDecisionRecord,
 } from "@/lib/classPathDecisions";
-import { auth } from "@/lib/firebase";
+import { auth, isFirebaseConfigured } from "@/lib/firebase";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
 import {
@@ -36,7 +36,10 @@ import {
   replaceTalentDecisionRecord,
 } from "@/lib/talentDecisions";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
-import { saveCharacterToFirestore } from "@/store/authStore";
+import {
+  nameToSlug,
+  saveCharacter,
+} from "@/store/firestoreCharacterRepository";
 import { setUiSaveStatus } from "@/store/uiStore";
 import {
   type CharacterAlchemyState,
@@ -72,6 +75,7 @@ import type {
   Weapon,
 } from "@/types/schemas";
 import type { TalentDecisionRecord } from "@/types/talentProgression";
+import debounce from "debounce";
 import { create } from "zustand";
 
 const STORAGE_KEY = "wow-rpg-character";
@@ -861,33 +865,54 @@ const saveToStorage = (character: Character) => {
   }
 };
 
-// Debounced save to localStorage (for auto-save during edits)
-let saveTimeout: number | null = null;
-let savedTimeout: number | null = null;
+/**
+ * Set to true while a Firestore load is in progress to prevent a debounced
+ * save from clobbering the user's cloud save before it has been loaded.
+ */
+let firestoreLoadInProgress = false;
+
+/** Called by useFirebaseCharacterSync to gate Firestore writes during load. */
+export const setFirestoreLoadInProgress = (value: boolean) => {
+  firestoreLoadInProgress = value;
+};
+
+/** Single entry-point for Firestore saves. No-ops when Firebase is not configured or no user. */
+const saveToFirestore = (character: Character): void => {
+  if (!isFirebaseConfigured || firestoreLoadInProgress) return;
+  const uid = auth?.currentUser?.uid;
+  if (!uid) return;
+  const slug = nameToSlug(character.name || "unnamed");
+  void saveCharacter(
+    uid,
+    slug,
+    toPersistedCharacter(character) as unknown as Record<string, unknown>,
+  ).then(() => {
+    setUiSaveStatus("saved");
+    setTimeout(() => setUiSaveStatus("idle"), 1500);
+  });
+};
+
+const debouncedSaveToLocalStorage = debounce((character: Character) => {
+  saveToStorage(character);
+  // If Firestore will NOT fire (no user / firebase disabled), settle the status here.
+  if (
+    !isFirebaseConfigured ||
+    !auth?.currentUser?.uid ||
+    firestoreLoadInProgress
+  ) {
+    setUiSaveStatus("saved");
+    setTimeout(() => setUiSaveStatus("idle"), 1500);
+  }
+}, 6_000);
+
+const debouncedSaveToFirestore = debounce((character: Character) => {
+  saveToFirestore(character);
+}, 6_000);
 
 const debouncedSaveToStorage = (character: Character) => {
   setUiSaveStatus("saving");
-  if (saveTimeout) {
-    clearTimeout(saveTimeout);
-  }
-  if (savedTimeout) {
-    clearTimeout(savedTimeout);
-  }
-  saveTimeout = setTimeout(() => {
-    saveToStorage(character);
-    const uid = auth?.currentUser?.uid;
-    if (uid) {
-      // Firestore accepts any plain object; cast through unknown to satisfy TS.
-      saveCharacterToFirestore(
-        uid,
-        toPersistedCharacter(character) as unknown as Record<string, unknown>,
-      );
-    }
-    setUiSaveStatus("saved");
-    savedTimeout = setTimeout(() => {
-      setUiSaveStatus("idle");
-    }, 1500);
-  }, 500);
+  debouncedSaveToLocalStorage(character);
+  debouncedSaveToFirestore(character);
 };
 
 interface CharacterState {
@@ -1921,6 +1946,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         );
         set({ character: importedCharacter, saveVersionStatus });
         saveToStorage(importedCharacter);
+        saveToFirestore(importedCharacter);
         return { success: true };
       } catch (error) {
         return { success: false, error: String(error) };

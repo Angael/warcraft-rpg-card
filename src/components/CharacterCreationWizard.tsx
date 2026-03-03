@@ -84,6 +84,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { AuthButton } from "./AuthButton";
 import classes from "./CharacterCreationWizard.module.css";
 
 interface CharacterCreationWizardProps {
@@ -770,6 +771,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             </Text>
           </Box>
           <Group gap="xs">
+            <AuthButton />
             <Button
               variant="default"
               onClick={() => importInputRef.current?.click()}
