@@ -10,7 +10,9 @@ import { ClassTab } from "@/components/tabs/ClassTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { StatsTab } from "@/components/tabs/StatsTab";
+import { useFirebaseCharacterSync } from "@/hooks/useFirebaseCharacterSync";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
+import { useAuthStore } from "@/store/authStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Burger,
@@ -107,6 +109,9 @@ function App() {
   const saveVersionStatus = useCharacterStore(
     (state) => state.saveVersionStatus,
   );
+  const user = useAuthStore((state) => state.user);
+
+  useFirebaseCharacterSync(user);
 
   const [activeTab, setActiveTab] = useState<TabKey>(() =>
     getTabFromPath(window.location.pathname),

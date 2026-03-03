@@ -24,6 +24,7 @@ import {
   getPathDecisionForLevel,
   replacePathDecisionRecord,
 } from "@/lib/classPathDecisions";
+import { auth } from "@/lib/firebase";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
 import {
@@ -35,6 +36,7 @@ import {
   replaceTalentDecisionRecord,
 } from "@/lib/talentDecisions";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
+import { saveCharacterToFirestore } from "@/store/authStore";
 import { setUiSaveStatus } from "@/store/uiStore";
 import {
   type CharacterAlchemyState,
@@ -873,6 +875,14 @@ const debouncedSaveToStorage = (character: Character) => {
   }
   saveTimeout = setTimeout(() => {
     saveToStorage(character);
+    const uid = auth?.currentUser?.uid;
+    if (uid) {
+      // Firestore accepts any plain object; cast through unknown to satisfy TS.
+      saveCharacterToFirestore(
+        uid,
+        toPersistedCharacter(character) as unknown as Record<string, unknown>,
+      );
+    }
     setUiSaveStatus("saved");
     savedTimeout = setTimeout(() => {
       setUiSaveStatus("idle");

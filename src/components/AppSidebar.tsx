@@ -1,3 +1,4 @@
+import { AuthButton } from "@/components/AuthButton";
 import { UiTile } from "@/components/UiTile";
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
 import { CLASS_NAME } from "@/data/classes";
@@ -279,6 +280,7 @@ export function AppSidebar({
           >
             Podręcznik PDF
           </Button>
+          <AuthButton />
         </Stack>
       </UiTile>
     </aside>
