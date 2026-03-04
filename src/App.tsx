@@ -1,6 +1,5 @@
 import "@mantine/core/styles.css";
 import { AppSidebar } from "@/components/AppSidebar";
-import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
@@ -106,9 +105,7 @@ function App() {
     hasAlchemySchoolAccess(state.character),
   );
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
-  const saveVersionStatus = useCharacterStore(
-    (state) => state.saveVersionStatus,
-  );
+
   const user = useAuthStore((state) => state.user);
 
   useFirebaseCharacterSync(user);
@@ -163,6 +160,13 @@ function App() {
     resetCharacter();
     setResetModalOpen(false);
   };
+  const handleOpenReset = (skipConfirm = false) => {
+    if (skipConfirm) {
+      resetCharacter();
+      return;
+    }
+    setResetModalOpen(true);
+  };
 
   const tabsValue: Exclude<TabKey, "battle"> | null =
     activeTab === "battle" ? null : activeTab;
@@ -185,7 +189,7 @@ function App() {
                 <AppSidebar
                   activeTab={activeTab}
                   onOpenBattle={() => setActiveTab("battle")}
-                  onOpenReset={() => setResetModalOpen(true)}
+                  onOpenReset={handleOpenReset}
                   onImportError={setImportError}
                 />
               )}
@@ -250,7 +254,6 @@ function App() {
             </div>
           )}
 
-          <AppVersionChangelogModal saveVersionStatus={saveVersionStatus} />
           <NoteEditorModal />
           <Drawer
             opened={Boolean(isMobile && mobileSidebarOpen)}
@@ -266,8 +269,8 @@ function App() {
                 setActiveTab("battle");
                 setMobileSidebarOpen(false);
               }}
-              onOpenReset={() => {
-                setResetModalOpen(true);
+              onOpenReset={(skipConfirm) => {
+                handleOpenReset(skipConfirm);
                 setMobileSidebarOpen(false);
               }}
               onImportError={setImportError}

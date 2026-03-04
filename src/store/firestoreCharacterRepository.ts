@@ -3,9 +3,11 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   setDoc,
 } from "firebase/firestore";
+import { create } from "zustand";
 
 // Firestore path: characters/{uid}/chars/{nameSlug}
 const CHARACTERS_COLLECTION = "characters";
@@ -30,9 +32,46 @@ export interface CharacterMeta {
   characterImageUrl?: string;
 }
 
+interface FirestoreCharacterListState {
+  characters: CharacterMeta[];
+  isFetching: boolean;
+  lastFetchedUid: string | null;
+  setCharacters: (characters: CharacterMeta[], uid: string | null) => void;
+  setFetching: (isFetching: boolean) => void;
+  clearCharacters: () => void;
+}
+
+export const useFirestoreCharacterListStore =
+  create<FirestoreCharacterListState>((set) => ({
+    characters: [],
+    isFetching: false,
+    lastFetchedUid: null,
+    setCharacters: (characters, uid) =>
+      set({
+        characters,
+        lastFetchedUid: uid,
+      }),
+    setFetching: (isFetching) => set({ isFetching }),
+    clearCharacters: () =>
+      set({
+        characters: [],
+        isFetching: false,
+        lastFetchedUid: null,
+      }),
+  }));
+
 /** List all saved characters (metadata) for the given uid, sorted newest first. */
-export const listCharacters = async (uid: string): Promise<CharacterMeta[]> => {
-  if (!db) return [];
+export const fetchCharactersForUser = async (
+  uid: string,
+): Promise<CharacterMeta[]> => {
+  const { setCharacters, setFetching } =
+    useFirestoreCharacterListStore.getState();
+  setFetching(true);
+  if (!db) {
+    setCharacters([], uid);
+    setFetching(false);
+    return [];
+  }
   try {
     const snap = await getDocs(
       collection(db, CHARACTERS_COLLECTION, uid, CHARS_SUBCOLLECTION),
@@ -51,13 +90,18 @@ export const listCharacters = async (uid: string): Promise<CharacterMeta[]> => {
         characterImageUrl: char?.characterImageUrl as string | undefined,
       });
     }
-    return metas.sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+    const sorted = metas.sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+    setCharacters(sorted, uid);
+    return sorted;
   } catch (err) {
     console.error(
       "[firestoreCharacterRepository] Failed to list characters:",
       err,
     );
+    setCharacters([], uid);
     return [];
+  } finally {
+    setFetching(false);
   }
 };
 
@@ -68,7 +112,6 @@ export const loadCharacter = async (
 ): Promise<Record<string, unknown> | null> => {
   if (!db) return null;
   try {
-    const { getDoc } = await import("firebase/firestore");
     const snap = await getDoc(
       doc(db, CHARACTERS_COLLECTION, uid, CHARS_SUBCOLLECTION, slug),
     );
@@ -108,12 +151,19 @@ export const deleteCharacter = async (
   uid: string,
   slug: string,
 ): Promise<void> => {
+  const store = useFirestoreCharacterListStore.getState();
+  const previous = store.characters;
+  store.setCharacters(
+    previous.filter((character) => character.slug !== slug),
+    uid,
+  );
   if (!db) return;
   try {
     await deleteDoc(
       doc(db, CHARACTERS_COLLECTION, uid, CHARS_SUBCOLLECTION, slug),
     );
   } catch (err) {
+    useFirestoreCharacterListStore.getState().setCharacters(previous, uid);
     console.error(
       "[firestoreCharacterRepository] Failed to delete character:",
       err,

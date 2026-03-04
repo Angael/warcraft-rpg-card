@@ -1,3 +1,4 @@
+import { CharacterRow } from "@/components/CharacterSelectTile";
 import { UiTile } from "@/components/UiTile";
 import {
   type RaceAbilityBookEntry,
@@ -28,6 +29,7 @@ import {
   getClassPathDefinition,
   getPathDecisionForLevel,
 } from "@/lib/classPathDecisions";
+import { isFirebaseConfigured } from "@/lib/firebase";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle } from "@/lib/grants/engine";
@@ -42,7 +44,16 @@ import {
   WOW_RACE_NAMES_BY_ID,
   getDefaultEnergyResourceNameForClass,
 } from "@/lib/wowReferenceData";
-import { useCharacterStore } from "@/store/characterStore";
+import {
+  setFirestoreLoadInProgress,
+  useCharacterStore,
+} from "@/store/characterStore";
+import {
+  type CharacterMeta,
+  loadCharacter,
+  useFirestoreCharacterListStore,
+} from "@/store/firestoreCharacterRepository";
+import { useAuthStore } from "@/store/useAuthStore";
 import { createDefaultCharacter } from "@/types/character";
 import type {
   Characteristic,
@@ -293,8 +304,16 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 }: CharacterCreationWizardProps) {
   const importInputRef = useRef<HTMLInputElement>(null);
   const importJSON = useCharacterStore((state) => state.importJSON);
+  const user = useAuthStore((state) => state.user);
+  const cloudChars = useFirestoreCharacterListStore(
+    (state) => state.characters,
+  );
+  const isCloudListLoading = useFirestoreCharacterListStore(
+    (state) => state.isFetching,
+  );
   const [active, setActive] = useState(0);
   const isDevMode = import.meta.env.DEV;
+  const [loadingCloudSlug, setLoadingCloudSlug] = useState<string | null>(null);
 
   // Step 5: Base characteristics (before summary)
   const [baseCharacteristics, setBaseCharacteristics] = useState<
@@ -743,6 +762,34 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     handleImportCharacter(file);
   };
 
+  const handleLoadCloudCharacter = useCallback(
+    async (meta: CharacterMeta) => {
+      if (!user) return;
+      onImportError?.(null);
+      setLoadingCloudSlug(meta.slug);
+      setFirestoreLoadInProgress(true);
+      try {
+        const raw = await loadCharacter(user.uid, meta.slug);
+        if (!raw) {
+          onImportError?.("Nie udało się pobrać postaci z chmury");
+          return;
+        }
+
+        const result = importJSON(JSON.stringify(raw));
+        if (!result.success) {
+          onImportError?.(result.error || "Nieprawidłowy zapis postaci");
+          return;
+        }
+
+        onComplete();
+      } finally {
+        setFirestoreLoadInProgress(false);
+        setLoadingCloudSlug(null);
+      }
+    },
+    [importJSON, onComplete, onImportError, user],
+  );
+
   const stepMeta = [
     { title: "Rasa", description: "Wybierz rasę" },
     { title: "Pochodzenie", description: "Wybierz pochodzenie" },
@@ -790,6 +837,44 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           </Group>
         </Group>
       </UiTile>
+
+      {isFirebaseConfigured && (
+        <UiTile collapsible={false}>
+          <Stack gap="sm">
+            <Text fw={700} size="sm">
+              Wczytaj postać z chmury
+            </Text>
+            {!user ? (
+              <Text c="dimmed" size="sm">
+                Zaloguj się przez Google, aby zobaczyć zapisane postacie.
+              </Text>
+            ) : isCloudListLoading ? (
+              <Text c="dimmed" size="sm">
+                Ładowanie postaci...
+              </Text>
+            ) : cloudChars.length === 0 ? (
+              <Text c="dimmed" size="sm">
+                Brak zapisanych postaci w chmurze.
+              </Text>
+            ) : (
+              <Stack gap={6}>
+                {cloudChars.map((meta) => (
+                  <CharacterRow
+                    key={meta.slug}
+                    name={meta.name}
+                    raceId={meta.raceId}
+                    classId={meta.classId}
+                    imageUrl={meta.characterImageUrl}
+                    savedAt={meta.savedAt}
+                    isLoading={loadingCloudSlug === meta.slug}
+                    onSelect={() => void handleLoadCloudCharacter(meta)}
+                  />
+                ))}
+              </Stack>
+            )}
+          </Stack>
+        </UiTile>
+      )}
 
       {importError && (
         <Text c="red" size="sm">

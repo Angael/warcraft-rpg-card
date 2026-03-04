@@ -9,8 +9,9 @@ import {
 import {
   type CharacterMeta,
   deleteCharacter,
-  listCharacters,
   loadCharacter,
+  nameToSlug,
+  useFirestoreCharacterListStore,
 } from "@/store/firestoreCharacterRepository";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -38,17 +39,11 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import {
-  type ChangeEvent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import classes from "./CharacterSelectTile.module.css";
 
 interface CharacterSelectTileProps {
-  onOpenReset: () => void;
+  onOpenReset: (skipConfirm?: boolean) => void;
   onImportError: (message: string | null) => void;
   onExpandedChange?: (expanded: boolean) => void;
 }
@@ -68,7 +63,7 @@ const formatDate = (iso: string) => {
   }
 };
 
-interface CharacterRowProps {
+export interface CharacterRowProps {
   name: string;
   raceId?: string;
   classId?: string;
@@ -82,7 +77,7 @@ interface CharacterRowProps {
   static?: boolean;
 }
 
-function CharacterRow({
+export function CharacterRow({
   name,
   raceId,
   classId,
@@ -185,9 +180,11 @@ export function CharacterSelectTile({
   const user = useAuthStore((state) => state.user);
   const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
   const saveStatus = useUiStore((state) => state.saveStatus);
+  const cloudChars = useFirestoreCharacterListStore(
+    (state) => state.characters,
+  );
 
   const [expanded, setExpanded] = useState(false);
-  const [cloudChars, setCloudChars] = useState<CharacterMeta[]>([]);
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<CharacterMeta | null>(
     null,
@@ -195,21 +192,6 @@ export function CharacterSelectTile({
   const [deletingSlug, setDeletingSlug] = useState<string | null>(null);
 
   const importInputRef = useRef<HTMLInputElement>(null);
-
-  const refreshCloudList = useCallback(async () => {
-    if (!user) return;
-    const list = await listCharacters(user.uid);
-    setCloudChars(list);
-  }, [user]);
-
-  // Load cloud list once when user signs in (or on mount if already signed in)
-  useEffect(() => {
-    if (user) {
-      void refreshCloudList();
-    } else {
-      setCloudChars([]);
-    }
-  }, [user, refreshCloudList]);
 
   // Collapse when user signs out
   useEffect(() => {
@@ -253,7 +235,6 @@ export function CharacterSelectTile({
     await deleteCharacter(user.uid, meta.slug);
     setDeleteConfirm(null);
     setDeletingSlug(null);
-    await refreshCloudList();
   };
 
   const handleExport = () => {
@@ -279,7 +260,6 @@ export function CharacterSelectTile({
       } else {
         setExpanded(false);
         onExpandedChange?.(false);
-        void refreshCloudList();
       }
       if (importInputRef.current) importInputRef.current.value = "";
     };
@@ -295,6 +275,11 @@ export function CharacterSelectTile({
   };
 
   const isLoggedIn = isFirebaseConfigured && !!user;
+  const isCurrentCharacterSavedInCloud =
+    isLoggedIn &&
+    cloudChars.some(
+      (meta) => meta.slug === nameToSlug(character.name || "unnamed"),
+    );
 
   return (
     <>
@@ -374,7 +359,7 @@ export function CharacterSelectTile({
                 onClick={() => {
                   setExpanded(false);
                   onExpandedChange?.(false);
-                  onOpenReset();
+                  onOpenReset(isCurrentCharacterSavedInCloud);
                 }}
                 color={isLoggedIn ? undefined : "red"}
                 fullWidth

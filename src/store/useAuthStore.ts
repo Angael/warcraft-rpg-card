@@ -1,5 +1,9 @@
 import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import {
+  fetchCharactersForUser,
+  useFirestoreCharacterListStore,
+} from "@/store/firestoreCharacterRepository";
+import {
   type User,
   signOut as firebaseSignOut,
   onAuthStateChanged,
@@ -25,12 +29,18 @@ export const useAuthStore = create<AuthState>(() => ({
   signOut: async () => {
     if (!auth) return;
     await firebaseSignOut(auth);
+    useFirestoreCharacterListStore.getState().clearCharacters();
   },
 }));
 
 // Subscribe to Firebase auth state and keep the store in sync.
 if (auth) {
   onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      useFirestoreCharacterListStore.getState().clearCharacters();
+    } else {
+      void fetchCharactersForUser(user.uid);
+    }
     useAuthStore.setState({ user, isAuthLoading: false });
   });
 }

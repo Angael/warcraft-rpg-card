@@ -32,7 +32,7 @@ import classes from "./AppSidebar.module.css";
 interface AppSidebarProps {
   activeTab: string;
   onOpenBattle: () => void;
-  onOpenReset: () => void;
+  onOpenReset: (skipConfirm?: boolean) => void;
   onImportError: (message: string | null) => void;
   showAllOnCompact?: boolean;
 }
