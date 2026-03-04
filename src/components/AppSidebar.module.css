@@ -1,51 +1,123 @@
 .sidebarColumn {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   position: sticky;
   top: 16px;
+  max-height: calc(100vh - 32px);
+  min-height: 0;
   padding-right: 2px;
+}
+
+.scrollArea {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+  /* Subtle scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(145, 83, 28, 0.2) transparent;
+  padding-right: 4px;
+  padding-bottom: 4px;
+}
+
+.scrollArea::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollArea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollArea::-webkit-scrollbar-thumb {
+  background: rgba(145, 83, 28, 0.2);
+  border-radius: 4px;
+}
+
+.scrollArea::-webkit-scrollbar-thumb:hover {
+  background: rgba(145, 83, 28, 0.4);
+}
+
+/* Always-visible user strip above the character tile */
+.userStrip {
+  border-radius: 14px;
+  border: 1px solid rgba(111, 79, 52, 0.18);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 248, 236, 0.93)
+  );
+  box-shadow: 0 2px 8px rgba(70, 53, 20, 0.06);
+  min-height: 44px;
+  display: flex;
+  align-items: stretch;
+}
+
+.userStripInner {
+  flex: 1;
+  padding: 8px 12px;
+}
+
+.userAvatarWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.userAvatar {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 2px rgba(145, 83, 28, 0.2);
+}
+
+.userName {
+  color: #3d1f08;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.userEmail {
+  font-size: 10px !important;
+  color: rgba(100, 60, 20, 0.55) !important;
+  letter-spacing: 0.01em;
+}
+
+.signOutBtn {
+  color: rgba(145, 83, 28, 0.5) !important;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.signOutBtn:hover {
+  color: rgba(180, 50, 30, 0.85) !important;
+}
+
+/* Sign-in button — full-width inside the strip */
+.signInBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(100, 60, 20, 0.6);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: color 180ms ease, background 180ms ease;
+  font-family: inherit;
+  border-radius: 14px;
+}
+
+.signInBtn:hover {
+  color: rgba(80, 45, 12, 0.9);
+  background: rgba(145, 83, 28, 0.06);
 }
 
 .sidebarActions {
   margin-top: auto;
-}
-
-.hiddenFileInput {
-  display: none;
-}
-
-.avatarTile {
-  position: relative;
-  overflow: hidden;
-  transition: border-color 170ms ease, box-shadow 220ms ease;
-}
-
-.avatarTile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 100% -25%,
-    rgba(240, 159, 77, 0.2),
-    transparent 58%
-  );
-}
-
-.avatarHintChevron {
-  color: rgba(120, 66, 26, 0.8);
-  transition: transform 170ms ease;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.hideOnCompact {
-  display: block;
-}
-
-.showAllOnCompact .hideOnCompact {
-  display: block;
 }
 
 .battleButton {
@@ -127,15 +199,21 @@
   box-shadow: 0 9px 18px rgba(120, 66, 26, 0.11);
 }
 
-.noteModalBody {
-  white-space: pre-wrap;
-  line-height: 1.45;
+.hideOnCompact {
+  display: block;
+}
+
+.showAllOnCompact .hideOnCompact {
+  display: block;
 }
 
 @media (max-width: 992px) {
   .sidebarColumn {
     position: static;
     max-height: none;
+  }
+
+  .scrollArea {
     overflow: visible;
   }
 

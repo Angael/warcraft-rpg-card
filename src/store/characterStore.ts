@@ -5,7 +5,6 @@ import {
 } from "@/data/alchemy";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
-import { APP_VERSION, SAVE_VERSION } from "@/lib/appMetadata";
 import {
   calculateAlchemyPreparationPoints,
   calculateCharge,
@@ -24,6 +23,7 @@ import {
   getPathDecisionForLevel,
   replacePathDecisionRecord,
 } from "@/lib/classPathDecisions";
+import { auth, isFirebaseConfigured } from "@/lib/firebase";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
 import {
@@ -35,6 +35,10 @@ import {
   replaceTalentDecisionRecord,
 } from "@/lib/talentDecisions";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
+import {
+  nameToSlug,
+  saveCharacter,
+} from "@/store/firestoreCharacterRepository";
 import { setUiSaveStatus } from "@/store/uiStore";
 import {
   type CharacterAlchemyState,
@@ -70,48 +74,19 @@ import type {
   Weapon,
 } from "@/types/schemas";
 import type { TalentDecisionRecord } from "@/types/talentProgression";
+import { notifications } from "@mantine/notifications";
+import debounce from "debounce";
 import { create } from "zustand";
 
 const STORAGE_KEY = "wow-rpg-character";
 const IS_DEV_MODE = import.meta.env.DEV;
 
-export interface SaveVersionStatus {
-  appVersion: string;
-  expectedSaveVersion: string;
-  loadedAppVersion: string | null;
-  loadedSaveVersion: string | null;
-  isMismatch: boolean;
-  isCompatibleMajor: boolean;
-}
-
 interface PersistedCharacterEnvelope {
   meta: {
-    appVersion: string;
-    saveVersion: string;
     savedAt: string;
   };
   character: Record<string, unknown>;
 }
-
-const getMajorVersion = (version: string | null): number | null => {
-  if (!version) return null;
-  const [major] = version.split(".");
-  const parsed = Number(major);
-  return Number.isInteger(parsed) && parsed >= 0 ? parsed : null;
-};
-
-const createVersionStatus = (
-  loadedAppVersion: string | null,
-  loadedSaveVersion: string | null,
-): SaveVersionStatus => ({
-  appVersion: APP_VERSION,
-  expectedSaveVersion: SAVE_VERSION,
-  loadedAppVersion,
-  loadedSaveVersion,
-  isMismatch: loadedSaveVersion !== SAVE_VERSION,
-  isCompatibleMajor:
-    getMajorVersion(loadedSaveVersion) === getMajorVersion(SAVE_VERSION),
-});
 
 const normalizeSize = (size: string): Size => {
   if (SIZES.includes(size as Size)) {
@@ -765,8 +740,6 @@ const toPersistedCharacter = (
 
   return {
     meta: {
-      appVersion: APP_VERSION,
-      saveVersion: SAVE_VERSION,
       savedAt: new Date().toISOString(),
     },
     character: {
@@ -785,64 +758,32 @@ const toPersistedCharacter = (
 };
 
 // Load from localStorage
-const loadFromStorage = (): {
-  character: Character;
-  saveVersionStatus: SaveVersionStatus;
-} => {
+const loadFromStorage = (): Character => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) {
-      return {
-        character: normalizeAndReconcileCharacter(createDefaultCharacter()),
-        saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),
-      };
+      return normalizeAndReconcileCharacter(createDefaultCharacter());
     }
 
     const envelope = JSON.parse(stored) as Partial<PersistedCharacterEnvelope>;
-    const loadedAppVersion =
-      typeof envelope?.meta?.appVersion === "string"
-        ? envelope.meta.appVersion
-        : null;
-    const loadedSaveVersion =
-      typeof envelope?.meta?.saveVersion === "string"
-        ? envelope.meta.saveVersion
-        : null;
-    const saveVersionStatus = createVersionStatus(
-      loadedAppVersion,
-      loadedSaveVersion,
-    );
-
     if (
-      saveVersionStatus.isMismatch ||
       !envelope ||
       typeof envelope !== "object" ||
       !envelope.character ||
       typeof envelope.character !== "object"
     ) {
-      return {
-        character: normalizeAndReconcileCharacter(createDefaultCharacter()),
-        saveVersionStatus,
-      };
+      return normalizeAndReconcileCharacter(createDefaultCharacter());
     }
 
     const parsed = migrateLegacyCharacterRecord(envelope.character);
     if (validateCharacter(parsed)) {
-      return {
-        character: normalizeAndReconcileCharacter(parsed as Character),
-        saveVersionStatus,
-      };
+      return normalizeAndReconcileCharacter(parsed as Character);
     }
     console.warn("Invalid stored character, using default");
-    return {
-      character: normalizeAndReconcileCharacter(createDefaultCharacter()),
-      saveVersionStatus,
-    };
+    return normalizeAndReconcileCharacter(createDefaultCharacter());
   } catch (error) {
     console.error("Error loading character from storage:", error);
-    return {
-      character: normalizeAndReconcileCharacter(createDefaultCharacter()),
-      saveVersionStatus: createVersionStatus(null, null),
-    };
+    return normalizeAndReconcileCharacter(createDefaultCharacter());
   }
 };
 
@@ -859,30 +800,68 @@ const saveToStorage = (character: Character) => {
   }
 };
 
-// Debounced save to localStorage (for auto-save during edits)
-let saveTimeout: number | null = null;
-let savedTimeout: number | null = null;
+/**
+ * Set to true while a Firestore load is in progress to prevent a debounced
+ * save from clobbering the user's cloud save before it has been loaded.
+ */
+let firestoreLoadInProgress = false;
+
+/** Called by useFirebaseCharacterSync to gate Firestore writes during load. */
+export const setFirestoreLoadInProgress = (value: boolean) => {
+  firestoreLoadInProgress = value;
+};
+
+/** Single entry-point for Firestore saves. No-ops when Firebase is not configured or no user. */
+const saveToFirestore = (character: Character): void => {
+  if (!isFirebaseConfigured || firestoreLoadInProgress) return;
+  const uid = auth?.currentUser?.uid;
+  if (!uid) return;
+  const slug = nameToSlug(character.name || "unnamed");
+  void saveCharacter(
+    uid,
+    slug,
+    toPersistedCharacter(character) as unknown as Record<string, unknown>,
+  ).then((ok) => {
+    if (ok) {
+      setUiSaveStatus("saved");
+      setTimeout(() => setUiSaveStatus("idle"), 1500);
+    } else {
+      setUiSaveStatus("idle");
+      notifications.show({
+        color: "red",
+        title: "Błąd zapisu w chmurze",
+        message: "Nie udało się zapisać postaci w chmurze. Sprawdź połączenie.",
+        autoClose: 5000,
+      });
+    }
+  });
+};
+
+const debouncedSaveToLocalStorage = debounce((character: Character) => {
+  saveToStorage(character);
+  // If Firestore will NOT fire (no user / firebase disabled), settle the status here.
+  if (
+    !isFirebaseConfigured ||
+    !auth?.currentUser?.uid ||
+    firestoreLoadInProgress
+  ) {
+    setUiSaveStatus("saved");
+    setTimeout(() => setUiSaveStatus("idle"), 1500);
+  }
+}, 6_000);
+
+const debouncedSaveToFirestore = debounce((character: Character) => {
+  saveToFirestore(character);
+}, 6_000);
 
 const debouncedSaveToStorage = (character: Character) => {
   setUiSaveStatus("saving");
-  if (saveTimeout) {
-    clearTimeout(saveTimeout);
-  }
-  if (savedTimeout) {
-    clearTimeout(savedTimeout);
-  }
-  saveTimeout = setTimeout(() => {
-    saveToStorage(character);
-    setUiSaveStatus("saved");
-    savedTimeout = setTimeout(() => {
-      setUiSaveStatus("idle");
-    }, 1500);
-  }, 500);
+  debouncedSaveToLocalStorage(character);
+  debouncedSaveToFirestore(character);
 };
 
 interface CharacterState {
   character: Character;
-  saveVersionStatus: SaveVersionStatus;
 
   // Basic updates
   updateBasicInfo: (
@@ -981,11 +960,10 @@ interface CharacterState {
 }
 
 export const useCharacterStore = create<CharacterState>((set, get) => {
-  const loadedState = loadFromStorage();
+  const loadedCharacter = loadFromStorage();
 
   return {
-    character: loadedState.character,
-    saveVersionStatus: loadedState.saveVersionStatus,
+    character: loadedCharacter,
 
     // Basic info
     updateBasicInfo: (updates) =>
@@ -1839,7 +1817,6 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       };
       set({
         character: createdCharacter,
-        saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),
       });
       saveToStorage(createdCharacter);
     },
@@ -1874,31 +1851,13 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         const envelope = JSON.parse(
           json,
         ) as Partial<PersistedCharacterEnvelope>;
-        const loadedAppVersion =
-          typeof envelope?.meta?.appVersion === "string"
-            ? envelope.meta.appVersion
-            : null;
-        const loadedSaveVersion =
-          typeof envelope?.meta?.saveVersion === "string"
-            ? envelope.meta.saveVersion
-            : null;
-        const saveVersionStatus = createVersionStatus(
-          loadedAppVersion,
-          loadedSaveVersion,
-        );
         if (
-          saveVersionStatus.isMismatch ||
           !envelope ||
           typeof envelope !== "object" ||
           !envelope.character ||
           typeof envelope.character !== "object"
         ) {
-          const foundVersion =
-            loadedSaveVersion === null ? "brak" : String(loadedSaveVersion);
-          return {
-            success: false,
-            error: `Niezgodna wersja zapisu (plik: ${foundVersion}, aplikacja: ${SAVE_VERSION}).`,
-          };
+          return { success: false, error: "Invalid character data" };
         }
         const parsed = migrateLegacyCharacterRecord(envelope.character);
 
@@ -1909,8 +1868,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         const importedCharacter = normalizeAndReconcileCharacter(
           parsed as Character,
         );
-        set({ character: importedCharacter, saveVersionStatus });
+        set({ character: importedCharacter });
         saveToStorage(importedCharacter);
+        saveToFirestore(importedCharacter);
         return { success: true };
       } catch (error) {
         return { success: false, error: String(error) };
@@ -1923,7 +1883,6 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       );
       set({
         character: defaultChar,
-        saveVersionStatus: createVersionStatus(APP_VERSION, SAVE_VERSION),
       });
       saveToStorage(defaultChar);
     },

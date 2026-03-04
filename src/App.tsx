@@ -1,6 +1,6 @@
 import "@mantine/core/styles.css";
+import "@mantine/notifications/styles.css";
 import { AppSidebar } from "@/components/AppSidebar";
-import { AppVersionChangelogModal } from "@/components/AppVersionChangelogModal";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
@@ -26,6 +26,7 @@ import {
   createTheme,
 } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
+import { Notifications } from "@mantine/notifications";
 import { useEffect, useState } from "react";
 import classes from "./App.module.css";
 
@@ -38,6 +39,7 @@ const TAB_TO_PATH = {
   abilities: "/abilities",
   alchemy: "/alchemy",
 } as const;
+const WIZARD_PATH = "/create";
 
 type TabKey = keyof typeof TAB_TO_PATH;
 
@@ -104,9 +106,6 @@ function App() {
     hasAlchemySchoolAccess(state.character),
   );
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
-  const saveVersionStatus = useCharacterStore(
-    (state) => state.saveVersionStatus,
-  );
 
   const [activeTab, setActiveTab] = useState<TabKey>(() =>
     getTabFromPath(window.location.pathname),
@@ -121,7 +120,10 @@ function App() {
       setActiveTab(getTabFromPath(window.location.pathname));
     };
 
-    if (!PATH_TO_TAB[window.location.pathname]) {
+    if (
+      !PATH_TO_TAB[window.location.pathname] &&
+      window.location.pathname !== WIZARD_PATH
+    ) {
       window.history.replaceState(null, "", TAB_TO_PATH.info);
       setActiveTab("info");
     }
@@ -131,11 +133,24 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!isCreated) return;
     const targetPath = TAB_TO_PATH[activeTab];
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, "", targetPath);
     }
-  }, [activeTab]);
+  }, [activeTab, isCreated]);
+
+  useEffect(() => {
+    if (!isCreated) {
+      if (window.location.pathname !== WIZARD_PATH) {
+        window.history.replaceState(null, "", WIZARD_PATH);
+      }
+      return;
+    }
+    if (window.location.pathname === WIZARD_PATH) {
+      window.history.replaceState(null, "", TAB_TO_PATH[activeTab]);
+    }
+  }, [activeTab, isCreated]);
 
   useEffect(() => {
     if (activeTab === "alchemy" && !hasAlchemyAccess) {
@@ -158,12 +173,20 @@ function App() {
     resetCharacter();
     setResetModalOpen(false);
   };
+  const handleOpenReset = (skipConfirm = false) => {
+    if (skipConfirm) {
+      resetCharacter();
+      return;
+    }
+    setResetModalOpen(true);
+  };
 
   const tabsValue: Exclude<TabKey, "battle"> | null =
     activeTab === "battle" ? null : activeTab;
 
   return (
     <MantineProvider theme={theme}>
+      <Notifications position="top-right" zIndex={1000} />
       <div className={classes.pageBg}>
         <div className={classes.rootShell}>
           {!isCreated ? (
@@ -180,7 +203,7 @@ function App() {
                 <AppSidebar
                   activeTab={activeTab}
                   onOpenBattle={() => setActiveTab("battle")}
-                  onOpenReset={() => setResetModalOpen(true)}
+                  onOpenReset={handleOpenReset}
                   onImportError={setImportError}
                 />
               )}
@@ -245,7 +268,6 @@ function App() {
             </div>
           )}
 
-          <AppVersionChangelogModal saveVersionStatus={saveVersionStatus} />
           <NoteEditorModal />
           <Drawer
             opened={Boolean(isMobile && mobileSidebarOpen)}
@@ -261,8 +283,8 @@ function App() {
                 setActiveTab("battle");
                 setMobileSidebarOpen(false);
               }}
-              onOpenReset={() => {
-                setResetModalOpen(true);
+              onOpenReset={(skipConfirm) => {
+                handleOpenReset(skipConfirm);
                 setMobileSidebarOpen(false);
               }}
               onImportError={setImportError}

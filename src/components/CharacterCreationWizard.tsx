@@ -1,3 +1,4 @@
+import { CharacterRow } from "@/components/CharacterSelectTile";
 import { UiTile } from "@/components/UiTile";
 import {
   type RaceAbilityBookEntry,
@@ -28,6 +29,7 @@ import {
   getClassPathDefinition,
   getPathDecisionForLevel,
 } from "@/lib/classPathDecisions";
+import { isFirebaseConfigured } from "@/lib/firebase";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle } from "@/lib/grants/engine";
@@ -42,7 +44,17 @@ import {
   WOW_RACE_NAMES_BY_ID,
   getDefaultEnergyResourceNameForClass,
 } from "@/lib/wowReferenceData";
-import { useCharacterStore } from "@/store/characterStore";
+import {
+  setFirestoreLoadInProgress,
+  useCharacterStore,
+} from "@/store/characterStore";
+import {
+  type CharacterMeta,
+  loadCharacter,
+  nameToSlug,
+  useFirestoreCharacterListStore,
+} from "@/store/firestoreCharacterRepository";
+import { useAuthStore } from "@/store/useAuthStore";
 import { createDefaultCharacter } from "@/types/character";
 import type {
   Characteristic,
@@ -67,6 +79,7 @@ import {
   Box,
   Button,
   Group,
+  Modal,
   Paper,
   Radio,
   Select,
@@ -84,6 +97,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { AuthButton } from "./AuthButton";
 import classes from "./CharacterCreationWizard.module.css";
 
 interface CharacterCreationWizardProps {
@@ -292,8 +306,20 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 }: CharacterCreationWizardProps) {
   const importInputRef = useRef<HTMLInputElement>(null);
   const importJSON = useCharacterStore((state) => state.importJSON);
+  const user = useAuthStore((state) => state.user);
+  const cloudChars = useFirestoreCharacterListStore(
+    (state) => state.characters,
+  );
+  const isCloudListLoading = useFirestoreCharacterListStore(
+    (state) => state.isFetching,
+  );
   const [active, setActive] = useState(0);
   const isDevMode = import.meta.env.DEV;
+  const [loadingCloudSlug, setLoadingCloudSlug] = useState<string | null>(null);
+  const [importConfirmJson, setImportConfirmJson] = useState<string | null>(
+    null,
+  );
+  const [importConfirmName, setImportConfirmName] = useState<string>("");
 
   // Step 5: Base characteristics (before summary)
   const [baseCharacteristics, setBaseCharacteristics] = useState<
@@ -716,11 +742,41 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     const reader = new FileReader();
     reader.onload = (event) => {
       const json = event.target?.result as string;
-      const result = importJSON(json);
-      if (!result.success) {
-        onImportError?.(result.error || "Nieprawidłowy plik postaci");
+      const applyImport = (payload: string) => {
+        const result = importJSON(payload);
+        if (!result.success) {
+          onImportError?.(result.error || "Nieprawidłowy plik postaci");
+        } else {
+          onComplete();
+        }
+      };
+      const getImportedCharacterName = (payload: string): string | null => {
+        try {
+          const parsed = JSON.parse(payload) as Record<string, unknown>;
+          const record =
+            parsed.character && typeof parsed.character === "object"
+              ? (parsed.character as Record<string, unknown>)
+              : parsed;
+          const name = record.name;
+          if (typeof name !== "string") return null;
+          const trimmed = name.trim();
+          return trimmed.length > 0 ? trimmed : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const importedName = getImportedCharacterName(json);
+      const duplicateExists =
+        Boolean(importedName) &&
+        cloudChars.some(
+          (meta) => meta.slug === nameToSlug(importedName ?? "unnamed"),
+        );
+      if (duplicateExists) {
+        setImportConfirmName(importedName ?? "tej nazwie");
+        setImportConfirmJson(json);
       } else {
-        onComplete();
+        applyImport(json);
       }
 
       if (importInputRef.current) {
@@ -741,6 +797,34 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     const file = event.currentTarget.files?.[0] ?? null;
     handleImportCharacter(file);
   };
+
+  const handleLoadCloudCharacter = useCallback(
+    async (meta: CharacterMeta) => {
+      if (!user) return;
+      onImportError?.(null);
+      setLoadingCloudSlug(meta.slug);
+      setFirestoreLoadInProgress(true);
+      try {
+        const raw = await loadCharacter(user.uid, meta.slug);
+        if (!raw) {
+          onImportError?.("Nie udało się pobrać postaci z chmury");
+          return;
+        }
+
+        const result = importJSON(JSON.stringify(raw));
+        if (!result.success) {
+          onImportError?.(result.error || "Nieprawidłowy zapis postaci");
+          return;
+        }
+
+        onComplete();
+      } finally {
+        setFirestoreLoadInProgress(false);
+        setLoadingCloudSlug(null);
+      }
+    },
+    [importJSON, onComplete, onImportError, user],
+  );
 
   const stepMeta = [
     { title: "Rasa", description: "Wybierz rasę" },
@@ -770,6 +854,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
             </Text>
           </Box>
           <Group gap="xs">
+            <AuthButton />
             <Button
               variant="default"
               onClick={() => importInputRef.current?.click()}
@@ -789,11 +874,97 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         </Group>
       </UiTile>
 
+      {isFirebaseConfigured && (
+        <UiTile collapsible={false}>
+          <Stack gap="sm">
+            <Text fw={700} size="sm">
+              Wczytaj postać z chmury
+            </Text>
+            {!user ? (
+              <Text c="dimmed" size="sm">
+                Zaloguj się przez Google, aby zobaczyć zapisane postacie.
+              </Text>
+            ) : isCloudListLoading ? (
+              <Text c="dimmed" size="sm">
+                Ładowanie postaci...
+              </Text>
+            ) : cloudChars.length === 0 ? (
+              <Text c="dimmed" size="sm">
+                Brak zapisanych postaci w chmurze.
+              </Text>
+            ) : (
+              <Stack gap={6}>
+                {cloudChars.map((meta) => (
+                  <CharacterRow
+                    key={meta.slug}
+                    name={meta.name}
+                    raceId={meta.raceId}
+                    classId={meta.classId}
+                    imageUrl={meta.characterImageUrl}
+                    savedAt={meta.savedAt}
+                    isLoading={loadingCloudSlug === meta.slug}
+                    onSelect={() => void handleLoadCloudCharacter(meta)}
+                  />
+                ))}
+              </Stack>
+            )}
+          </Stack>
+        </UiTile>
+      )}
+
       {importError && (
         <Text c="red" size="sm">
           {importError}
         </Text>
       )}
+
+      <Modal
+        opened={importConfirmJson !== null}
+        onClose={() => {
+          setImportConfirmJson(null);
+          setImportConfirmName("");
+        }}
+        title="Nadpisać postać w chmurze?"
+        size="sm"
+        centered
+      >
+        <Stack gap="md">
+          <Text size="sm">
+            W chmurze istnieje już postać o nazwie{" "}
+            <Text component="span" fw={700}>
+              {importConfirmName}
+            </Text>
+            . Import może ją nadpisać po automatycznym zapisie. Kontynuować?
+          </Text>
+          <Group justify="flex-end" gap="sm">
+            <Button
+              variant="subtle"
+              onClick={() => {
+                setImportConfirmJson(null);
+                setImportConfirmName("");
+              }}
+            >
+              Anuluj
+            </Button>
+            <Button
+              color="red"
+              onClick={() => {
+                if (!importConfirmJson) return;
+                const result = importJSON(importConfirmJson);
+                if (!result.success) {
+                  onImportError?.(result.error || "Nieprawidłowy plik postaci");
+                } else {
+                  onComplete();
+                }
+                setImportConfirmJson(null);
+                setImportConfirmName("");
+              }}
+            >
+              Importuj mimo to
+            </Button>
+          </Group>
+        </Stack>
+      </Modal>
 
       <UiTile collapsible={false}>
         <Stack gap="lg">
