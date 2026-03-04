@@ -39,6 +39,7 @@ const TAB_TO_PATH = {
   abilities: "/abilities",
   alchemy: "/alchemy",
 } as const;
+const WIZARD_PATH = "/create";
 
 type TabKey = keyof typeof TAB_TO_PATH;
 
@@ -123,7 +124,10 @@ function App() {
       setActiveTab(getTabFromPath(window.location.pathname));
     };
 
-    if (!PATH_TO_TAB[window.location.pathname]) {
+    if (
+      !PATH_TO_TAB[window.location.pathname] &&
+      window.location.pathname !== WIZARD_PATH
+    ) {
       window.history.replaceState(null, "", TAB_TO_PATH.info);
       setActiveTab("info");
     }
@@ -133,11 +137,24 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!isCreated) return;
     const targetPath = TAB_TO_PATH[activeTab];
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, "", targetPath);
     }
-  }, [activeTab]);
+  }, [activeTab, isCreated]);
+
+  useEffect(() => {
+    if (!isCreated) {
+      if (window.location.pathname !== WIZARD_PATH) {
+        window.history.replaceState(null, "", WIZARD_PATH);
+      }
+      return;
+    }
+    if (window.location.pathname === WIZARD_PATH) {
+      window.history.replaceState(null, "", TAB_TO_PATH[activeTab]);
+    }
+  }, [activeTab, isCreated]);
 
   useEffect(() => {
     if (activeTab === "alchemy" && !hasAlchemyAccess) {

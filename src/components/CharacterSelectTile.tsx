@@ -12,7 +12,7 @@ import {
   loadCharacter,
   nameToSlug,
   useFirestoreCharacterListStore,
-} from "@/store/characterRepository";
+} from "@/store/firestoreCharacterRepository";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
@@ -190,6 +190,10 @@ export function CharacterSelectTile({
     null,
   );
   const [deletingSlug, setDeletingSlug] = useState<string | null>(null);
+  const [importConfirmJson, setImportConfirmJson] = useState<string | null>(
+    null,
+  );
+  const [importConfirmName, setImportConfirmName] = useState<string>("");
 
   const importInputRef = useRef<HTMLInputElement>(null);
 
@@ -254,12 +258,42 @@ export function CharacterSelectTile({
     const reader = new FileReader();
     reader.onload = (e) => {
       const json = e.target?.result as string;
-      const result = importJSON(json);
-      if (!result.success) {
-        onImportError(result.error || "Nieprawidłowy plik postaci");
+      const applyImport = (payload: string) => {
+        const result = importJSON(payload);
+        if (!result.success) {
+          onImportError(result.error || "Nieprawidłowy plik postaci");
+        } else {
+          setExpanded(false);
+          onExpandedChange?.(false);
+        }
+      };
+      const getImportedCharacterName = (payload: string): string | null => {
+        try {
+          const parsed = JSON.parse(payload) as Record<string, unknown>;
+          const record =
+            parsed.character && typeof parsed.character === "object"
+              ? (parsed.character as Record<string, unknown>)
+              : parsed;
+          const name = record.name;
+          if (typeof name !== "string") return null;
+          const trimmed = name.trim();
+          return trimmed.length > 0 ? trimmed : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const importedName = getImportedCharacterName(json);
+      const duplicateExists =
+        Boolean(importedName) &&
+        cloudChars.some(
+          (meta) => meta.slug === nameToSlug(importedName ?? "unnamed"),
+        );
+      if (duplicateExists) {
+        setImportConfirmName(importedName ?? "tej nazwie");
+        setImportConfirmJson(json);
       } else {
-        setExpanded(false);
-        onExpandedChange?.(false);
+        applyImport(json);
       }
       if (importInputRef.current) importInputRef.current.value = "";
     };
@@ -275,11 +309,12 @@ export function CharacterSelectTile({
   };
 
   const isLoggedIn = isFirebaseConfigured && !!user;
+  const currentCharacterSlug = nameToSlug(character.name || "unnamed");
+  const otherCloudChars = cloudChars.filter(
+    (meta) => meta.slug !== currentCharacterSlug,
+  );
   const isCurrentCharacterSavedInCloud =
-    isLoggedIn &&
-    cloudChars.some(
-      (meta) => meta.slug === nameToSlug(character.name || "unnamed"),
-    );
+    isLoggedIn && cloudChars.some((meta) => meta.slug === currentCharacterSlug);
 
   return (
     <>
@@ -324,9 +359,9 @@ export function CharacterSelectTile({
             {/* Cloud character list */}
             {isLoggedIn && (
               <>
-                {cloudChars.length > 0 ? (
+                {otherCloudChars.length > 0 ? (
                   <Stack gap={6}>
-                    {cloudChars.map((meta) => (
+                    {otherCloudChars.map((meta) => (
                       <CharacterRow
                         key={meta.slug}
                         name={meta.name}
@@ -334,7 +369,6 @@ export function CharacterSelectTile({
                         classId={meta.classId}
                         imageUrl={meta.characterImageUrl}
                         savedAt={meta.savedAt}
-                        isCurrent={meta.name === character.name}
                         isLoading={loadingSlug === meta.slug}
                         onSelect={() => void handleLoadCloud(meta)}
                         onDelete={() => setDeleteConfirm(meta)}
@@ -416,6 +450,55 @@ export function CharacterSelectTile({
       />
 
       {/* Delete confirmation modal */}
+      <Modal
+        opened={importConfirmJson !== null}
+        onClose={() => {
+          setImportConfirmJson(null);
+          setImportConfirmName("");
+        }}
+        title="Nadpisać postać w chmurze?"
+        size="sm"
+        centered
+      >
+        <Stack gap="md">
+          <Text size="sm">
+            W chmurze istnieje już postać o nazwie{" "}
+            <Text component="span" fw={700}>
+              {importConfirmName}
+            </Text>
+            . Import może ją nadpisać po automatycznym zapisie. Kontynuować?
+          </Text>
+          <Group justify="flex-end" gap="sm">
+            <Button
+              variant="subtle"
+              onClick={() => {
+                setImportConfirmJson(null);
+                setImportConfirmName("");
+              }}
+            >
+              Anuluj
+            </Button>
+            <Button
+              color="red"
+              onClick={() => {
+                if (!importConfirmJson) return;
+                const result = importJSON(importConfirmJson);
+                if (!result.success) {
+                  onImportError(result.error || "Nieprawidłowy plik postaci");
+                } else {
+                  setExpanded(false);
+                  onExpandedChange?.(false);
+                }
+                setImportConfirmJson(null);
+                setImportConfirmName("");
+              }}
+            >
+              Importuj mimo to
+            </Button>
+          </Group>
+        </Stack>
+      </Modal>
+
       <Modal
         opened={!!deleteConfirm}
         onClose={() => setDeleteConfirm(null)}

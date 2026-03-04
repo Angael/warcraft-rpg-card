@@ -35,7 +35,10 @@ import {
   replaceTalentDecisionRecord,
 } from "@/lib/talentDecisions";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
-import { nameToSlug, saveCharacter } from "@/store/characterRepository";
+import {
+  nameToSlug,
+  saveCharacter,
+} from "@/store/firestoreCharacterRepository";
 import { setUiSaveStatus } from "@/store/uiStore";
 import {
   type CharacterAlchemyState,
