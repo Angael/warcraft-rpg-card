@@ -1,4 +1,5 @@
 import "@mantine/core/styles.css";
+import "@mantine/notifications/styles.css";
 import { AppSidebar } from "@/components/AppSidebar";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
@@ -9,10 +10,8 @@ import { ClassTab } from "@/components/tabs/ClassTab";
 import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { StatsTab } from "@/components/tabs/StatsTab";
-import { useFirebaseCharacterSync } from "@/hooks/useFirebaseCharacterSync";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useCharacterStore } from "@/store/characterStore";
-import { useAuthStore } from "@/store/useAuthStore";
 import {
   Burger,
   Button,
@@ -27,6 +26,7 @@ import {
   createTheme,
 } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
+import { Notifications } from "@mantine/notifications";
 import { useEffect, useState } from "react";
 import classes from "./App.module.css";
 
@@ -107,10 +107,6 @@ function App() {
   );
   const resetCharacter = useCharacterStore((state) => state.resetCharacter);
 
-  const user = useAuthStore((state) => state.user);
-
-  useFirebaseCharacterSync(user);
-
   const [activeTab, setActiveTab] = useState<TabKey>(() =>
     getTabFromPath(window.location.pathname),
   );
@@ -190,6 +186,7 @@ function App() {
 
   return (
     <MantineProvider theme={theme}>
+      <Notifications position="top-right" zIndex={1000} />
       <div className={classes.pageBg}>
         <div className={classes.rootShell}>
           {!isCreated ? (

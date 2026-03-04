@@ -30,6 +30,7 @@ import {
   Tooltip,
   UnstyledButton,
 } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
 import {
   Check,
   ChevronDown,
@@ -219,14 +220,35 @@ export function CharacterSelectTile({
     setFirestoreLoadInProgress(true);
     try {
       const raw = await loadCharacter(user.uid, meta.slug);
-      if (!raw) return;
+      if (!raw) {
+        notifications.show({
+          color: "red",
+          title: "Błąd wczytywania",
+          message: "Nie znaleziono postaci w chmurze.",
+          autoClose: 5000,
+        });
+        return;
+      }
       const result = importJSON(JSON.stringify(raw));
       if (!result.success) {
         console.error("[CharacterSelectTile] Failed to import:", result.error);
+        notifications.show({
+          color: "red",
+          title: "Błąd wczytywania",
+          message: result.error || "Nie udało się wczytać postaci z chmury.",
+          autoClose: 5000,
+        });
       } else {
         setExpanded(false);
         onExpandedChange?.(false);
       }
+    } catch {
+      notifications.show({
+        color: "red",
+        title: "Błąd wczytywania",
+        message: "Nie udało się wczytać postaci z chmury. Sprawdź połączenie.",
+        autoClose: 5000,
+      });
     } finally {
       setFirestoreLoadInProgress(false);
       setLoadingSlug(null);

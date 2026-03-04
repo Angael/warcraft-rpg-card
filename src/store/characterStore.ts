@@ -74,6 +74,7 @@ import type {
   Weapon,
 } from "@/types/schemas";
 import type { TalentDecisionRecord } from "@/types/talentProgression";
+import { notifications } from "@mantine/notifications";
 import debounce from "debounce";
 import { create } from "zustand";
 
@@ -820,9 +821,19 @@ const saveToFirestore = (character: Character): void => {
     uid,
     slug,
     toPersistedCharacter(character) as unknown as Record<string, unknown>,
-  ).then(() => {
-    setUiSaveStatus("saved");
-    setTimeout(() => setUiSaveStatus("idle"), 1500);
+  ).then((ok) => {
+    if (ok) {
+      setUiSaveStatus("saved");
+      setTimeout(() => setUiSaveStatus("idle"), 1500);
+    } else {
+      setUiSaveStatus("idle");
+      notifications.show({
+        color: "red",
+        title: "Błąd zapisu w chmurze",
+        message: "Nie udało się zapisać postaci w chmurze. Sprawdź połączenie.",
+        autoClose: 5000,
+      });
+    }
   });
 };
 

@@ -131,18 +131,20 @@ export const saveCharacter = async (
   uid: string,
   slug: string,
   envelope: Record<string, unknown>,
-): Promise<void> => {
-  if (!db) return;
+): Promise<boolean> => {
+  if (!db) return false;
   try {
     await setDoc(
       doc(db, CHARACTERS_COLLECTION, uid, CHARS_SUBCOLLECTION, slug),
       envelope,
     );
+    return true;
   } catch (err) {
     console.error(
       "[firestoreCharacterRepository] Failed to save character:",
       err,
     );
+    return false;
   }
 };
 
