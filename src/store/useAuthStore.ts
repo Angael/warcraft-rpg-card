@@ -2,7 +2,7 @@ import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import {
   fetchCharactersForUser,
   useFirestoreCharacterListStore,
-} from "@/store/firestoreCharacterRepository";
+} from "@/store/characterRepository";
 import {
   type User,
   signOut as firebaseSignOut,

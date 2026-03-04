@@ -12,7 +12,7 @@ import {
   loadCharacter,
   nameToSlug,
   useFirestoreCharacterListStore,
-} from "@/store/firestoreCharacterRepository";
+} from "@/store/characterRepository";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import {

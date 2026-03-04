@@ -52,7 +52,7 @@ import {
   type CharacterMeta,
   loadCharacter,
   useFirestoreCharacterListStore,
-} from "@/store/firestoreCharacterRepository";
+} from "@/store/characterRepository";
 import { useAuthStore } from "@/store/useAuthStore";
 import { createDefaultCharacter } from "@/types/character";
 import type {
