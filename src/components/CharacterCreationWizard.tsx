@@ -25,6 +25,17 @@ import {
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
 import {
+  BASE_CHARACTERISTIC_POOL,
+  TESTED_CLASS_IDS,
+  TESTED_CLASS_PATH_IDS,
+  TESTED_RACE_IDS,
+  buildValueCountMap,
+  createInitialBaseCharacteristics,
+  getBaseValueOptions as getCreationBaseValueOptions,
+  mapSkillRanks,
+  statLabel,
+} from "@/domain/character/creation";
+import {
   buildPathDecisionId,
   getClassPathDefinition,
   getPathDecisionForLevel,
@@ -34,10 +45,6 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle } from "@/lib/grants/engine";
 import { toEntityId } from "@/lib/idUtils";
-import {
-  clampSkillRank,
-  getSkillReferenceByName,
-} from "@/lib/skillReferenceData";
 import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import {
   WOW_CLASS_NAMES_BY_ID,
@@ -56,18 +63,10 @@ import {
 } from "@/store/firestoreCharacterRepository";
 import { useAuthStore } from "@/store/useAuthStore";
 import { createDefaultCharacter } from "@/types/character";
-import type {
-  Characteristic,
-  ClassId,
-  ClassPathId,
-  RaceId,
-} from "@/types/enums";
+import type { Characteristic, ClassId, RaceId } from "@/types/enums";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
-  CLASS_ID,
-  CLASS_PATH_ID,
-  RACE_ID,
   isClassId,
   isClassPathId,
   isRaceId,
@@ -106,22 +105,6 @@ interface CharacterCreationWizardProps {
   onImportError?: (message: string | null) => void;
 }
 
-const BASE_CHARACTERISTIC_POOL = [14, 16, 18, 18, 20, 20, 22, 22, 24] as const;
-const TESTED_RACE_IDS = new Set<RaceId>([
-  RACE_ID.sethrakowie,
-  RACE_ID.ludzie,
-  RACE_ID.draenei,
-]);
-const TESTED_CLASS_IDS = new Set<ClassId>([
-  CLASS_ID.druid,
-  CLASS_ID.wojownik,
-  CLASS_ID.lotr,
-]);
-const TESTED_CLASS_PATH_IDS = new Set<ClassPathId>([
-  CLASS_PATH_ID.druid_druid_kla,
-  CLASS_PATH_ID.wojownik_gladiator,
-  CLASS_PATH_ID.lotr_truciciel,
-]);
 const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
   WS: GAME_TOOLTIPS.ws,
   BS: GAME_TOOLTIPS.bs,
@@ -133,12 +116,6 @@ const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
   PER: GAME_TOOLTIPS.per,
   CHA: GAME_TOOLTIPS.cha,
 };
-
-function statLabel(stat: string, bonus: number): string {
-  const name = CHARACTERISTIC_NAMES[stat as Characteristic] ?? stat;
-  const sign = bonus >= 0 ? "+" : "";
-  return `${stat} (${name}) ${sign}${bonus}`;
-}
 
 /** Preview of stat and skill bonuses for a given selection */
 function BonusPreview({
@@ -324,15 +301,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   // Step 5: Base characteristics (before summary)
   const [baseCharacteristics, setBaseCharacteristics] = useState<
     Record<Characteristic, number | null>
-  >(
-    () =>
-      Object.fromEntries(
-        CHARACTERISTICS.map((c, index) => [
-          c,
-          isDevMode ? BASE_CHARACTERISTIC_POOL[index] : null,
-        ]),
-      ) as Record<Characteristic, number | null>,
-  );
+  >(() => createInitialBaseCharacteristics(isDevMode));
 
   // Step 1: Race
   const [selectedRace, setSelectedRace] = useState<RaceId | "">("");
@@ -348,20 +317,11 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const [selectedPath, setSelectedPath] = useState("");
 
   const basePoolCounts = useMemo(() => {
-    const counts = new Map<number, number>();
-    for (const value of BASE_CHARACTERISTIC_POOL) {
-      counts.set(value, (counts.get(value) ?? 0) + 1);
-    }
-    return counts;
+    return buildValueCountMap(BASE_CHARACTERISTIC_POOL);
   }, []);
 
   const baseAssignedCounts = useMemo(() => {
-    const counts = new Map<number, number>();
-    for (const value of Object.values(baseCharacteristics)) {
-      if (value === null) continue;
-      counts.set(value, (counts.get(value) ?? 0) + 1);
-    }
-    return counts;
+    return buildValueCountMap(Object.values(baseCharacteristics));
   }, [baseCharacteristics]);
 
   const allBaseCharacteristicsAssigned = useMemo(
@@ -488,23 +448,12 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   const getBaseValueOptions = useCallback(
     (characteristic: Characteristic) => {
-      const currentValue = baseCharacteristics[characteristic];
-      return [...basePoolCounts.entries()]
-        .map(([value, totalCount]) => {
-          const assignedCount = baseAssignedCounts.get(value) ?? 0;
-          const reservedByCurrent = currentValue === value ? 1 : 0;
-          const available = totalCount - (assignedCount - reservedByCurrent);
-          return { value, available };
-        })
-        .filter((entry) => entry.available > 0)
-        .sort((a, b) => a.value - b.value)
-        .map((entry) => ({
-          value: String(entry.value),
-          label:
-            entry.available > 1
-              ? `${entry.value} (${entry.available}x)`
-              : String(entry.value),
-        }));
+      return getCreationBaseValueOptions(
+        characteristic,
+        baseCharacteristics,
+        basePoolCounts,
+        baseAssignedCounts,
+      );
     },
     [baseAssignedCounts, baseCharacteristics, basePoolCounts],
   );
@@ -535,26 +484,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const prevStep = () => {
     if (active > 0) setActive(active - 1);
   };
-
-  const mapSkillRanks = (
-    characterSkills: Record<string, { rank: number }>,
-    skills: SkillGrant[],
-  ): NonNullable<UnifiedGrantEffects["skillRanks"]> =>
-    skills
-      .map((entry) => {
-        const reference = getSkillReferenceByName(entry.name);
-        if (!reference) return null;
-        const rank = clampSkillRank(reference, entry.rank);
-        const previousRank = characterSkills[reference.key]?.rank ?? 0;
-        if (rank <= previousRank) return null;
-        return { skillKey: reference.key, rank, previousRank };
-      })
-      .filter(
-        (
-          entry,
-        ): entry is { skillKey: string; rank: number; previousRank: number } =>
-          Boolean(entry?.skillKey),
-      );
 
   const handleCreate = () => {
     let character = createDefaultCharacter();

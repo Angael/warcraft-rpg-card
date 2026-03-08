@@ -163,3 +163,11 @@ Scope: repo review for LLM navigability, not product correctness.
   - draft <-> stored ability transforms
   - custom/modified ability detection
 - tests added: `src/domain/abilities/editor.test.ts`
+- stage 4 done: wizard creation helpers extracted to `src/domain/character/creation.ts`
+- wizard no longer owns inline logic for:
+  - base characteristic pool bootstrapping
+  - duplicate-aware base value option calculation
+  - tested race/class/path sets
+  - skill grant -> `skillKey` mapping during creation
+  - stat label formatting helper
+- tests added: `src/domain/character/creation.test.ts`
