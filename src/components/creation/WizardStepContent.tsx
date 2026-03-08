@@ -31,11 +31,11 @@ import {
   Select,
   Stack,
   Text,
-  TextInput,
   Tooltip,
 } from "@mantine/core";
 import { memo } from "react";
-import classes from "../CharacterCreationWizard.module.css";
+import { WizardStepHeader } from "./WizardStepHeader";
+import { WizardSummaryStep } from "./WizardSummaryStep";
 
 const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
   WS: GAME_TOOLTIPS.ws,
@@ -48,15 +48,6 @@ const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
   PER: GAME_TOOLTIPS.per,
   CHA: GAME_TOOLTIPS.cha,
 };
-
-export const WIZARD_STEP_META = [
-  { title: "Rasa", description: "Wybierz rasę" },
-  { title: "Pochodzenie", description: "Wybierz pochodzenie" },
-  { title: "Klasa", description: "Wybierz klasę" },
-  { title: "Ścieżka", description: "Wybierz ścieżkę" },
-  { title: "Cechy", description: "Rozdziel wartości bazowe" },
-  { title: "Podsumowanie", description: "Sprawdź wybory i utwórz postać" },
-] as const;
 
 function BonusPreview({
   stats,
@@ -314,38 +305,7 @@ export const WizardStepContent = memo(function WizardStepContent({
 }: WizardStepContentProps) {
   return (
     <Stack gap="lg">
-      <Group justify="space-between" align="flex-start" gap="md">
-        <Box>
-          <Text className={classes.stepLabel}>
-            Krok {active + 1} z {WIZARD_STEP_META.length}
-          </Text>
-          <Text fw={700} size="lg">
-            {WIZARD_STEP_META[active].title}
-          </Text>
-          <Text size="sm" c="dimmed">
-            {WIZARD_STEP_META[active].description}
-          </Text>
-        </Box>
-        <Group gap={6} className={classes.stepDots}>
-          {WIZARD_STEP_META.map((step, index) => (
-            <button
-              type="button"
-              key={step.title}
-              className={[
-                classes.stepDot,
-                index === active ? classes.stepDotActive : "",
-                index < active ? classes.stepDotComplete : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              onClick={() => {
-                if (index <= active) setActive(index);
-              }}
-              aria-label={`Przejdź do kroku: ${step.title}`}
-            />
-          ))}
-        </Group>
-      </Group>
+      <WizardStepHeader active={active} setActive={setActive} />
 
       {active === 0 ? (
         <Stack gap="md">
@@ -628,132 +588,26 @@ export const WizardStepContent = memo(function WizardStepContent({
       ) : null}
 
       {active === 5 ? (
-        <Stack gap="md">
-          <Text fw={700} size="lg" ta="center">
-            Podsumowanie
-          </Text>
-          <TextInput
-            label="Imię postaci"
-            placeholder="Wprowadź imię postaci"
-            value={characterName}
-            onChange={(e) => setCharacterName(e.currentTarget.value)}
-          />
-          <Paper p="md" withBorder>
-            <Stack gap="xs">
-              <Group>
-                <Text size="sm" fw={600} w={100}>
-                  Imię:
-                </Text>
-                <Text size="sm">{characterName.trim() || "Nowy Bohater"}</Text>
-              </Group>
-              <Group>
-                <Text size="sm" fw={600} w={100}>
-                  Rasa:
-                </Text>
-                <Text size="sm">{selectedRaceName || "—"}</Text>
-              </Group>
-              {selectedOrigin ? (
-                <Group>
-                  <Text size="sm" fw={600} w={100}>
-                    Pochodzenie:
-                  </Text>
-                  <Text size="sm">{selectedOriginName}</Text>
-                </Group>
-              ) : null}
-              <Group>
-                <Text size="sm" fw={600} w={100}>
-                  Klasa:
-                </Text>
-                <Text size="sm">{selectedClassName || "—"}</Text>
-              </Group>
-              {selectedPath ? (
-                <Group>
-                  <Text size="sm" fw={600} w={100}>
-                    Ścieżka:
-                  </Text>
-                  <Text size="sm">{selectedPathName}</Text>
-                </Group>
-              ) : null}
-              <Text size="sm" fw={600} mt={6}>
-                Bazowe Cechy:
-              </Text>
-              {CHARACTERISTICS.map((characteristic) => (
-                <Group key={`summary-${characteristic}`}>
-                  <Text size="sm" fw={600} w={100}>
-                    {characteristic}:
-                  </Text>
-                  <Text size="sm">
-                    {baseCharacteristics[characteristic] ?? "—"}
-                  </Text>
-                </Group>
-              ))}
-            </Stack>
-          </Paper>
-
-          {raceData ? (
-            <BonusPreview
-              label={`Bonusy rasowe (${selectedRaceName})`}
-              stats={raceData.base.stats}
-              skills={raceData.base.skills}
-              abilities={
-                raceAbilityBook?.baseAbilities.map((a) => ({
-                  name: a.name,
-                  isPassive: a.isPassive,
-                })) ?? []
-              }
-            />
-          ) : null}
-          {originData ? (
-            <BonusPreview
-              label={`Bonusy z pochodzenia (${selectedOriginName})`}
-              stats={originData.stats}
-              skills={originData.skills}
-              abilities={originAbilities.map((a) => ({
-                name: a.name,
-                isPassive: a.isPassive,
-              }))}
-            />
-          ) : null}
-          {classStartingData ? (
-            <BonusPreview
-              label={`Bonusy klasowe (${selectedClassName})`}
-              stats={{
-                ...classStartingData.stats,
-                ...(chosenStat && classStartingData.choiceStats
-                  ? {
-                      [chosenStat]:
-                        (classStartingData.stats[chosenStat] ?? 0) +
-                        classStartingData.choiceStats.bonus,
-                    }
-                  : {}),
-              }}
-              skills={[
-                ...classStartingData.basicSkills,
-                ...classStartingData.combatSkills,
-                ...classStartingData.advancedSkills,
-                ...(classStartingData.advancedSkillChoice
-                  ? (classStartingData.advancedSkillChoice.options[
-                      advancedChoiceIdx
-                    ] ?? [])
-                  : []),
-              ]}
-              abilities={[
-                ...classStarterAbilities.alwaysGranted.map((a) => ({
-                  name: a.name,
-                  isPassive: a.isPassive,
-                })),
-                ...(chosenAbility
-                  ? classStarterAbilities.choiceGroup
-                      .filter((a) => a.name === chosenAbility)
-                      .map((a) => ({
-                        name: a.name,
-                        isPassive: a.isPassive,
-                      }))
-                  : []),
-              ]}
-            />
-          ) : null}
-        </Stack>
+        <WizardSummaryStep
+          characterName={characterName}
+          setCharacterName={setCharacterName}
+          selectedRaceName={selectedRaceName}
+          selectedOrigin={selectedOrigin}
+          selectedOriginName={selectedOriginName}
+          selectedClassName={selectedClassName}
+          selectedPath={selectedPath}
+          selectedPathName={selectedPathName}
+          baseCharacteristics={baseCharacteristics}
+          raceData={raceData}
+          raceAbilityBook={raceAbilityBook}
+          originData={originData}
+          originAbilities={originAbilities}
+          classStartingData={classStartingData}
+          classStarterAbilities={classStarterAbilities}
+          chosenStat={chosenStat}
+          chosenAbility={chosenAbility}
+          advancedChoiceIdx={advancedChoiceIdx}
+        />
       ) : null}
 
       <Group justify="space-between" mt="sm">

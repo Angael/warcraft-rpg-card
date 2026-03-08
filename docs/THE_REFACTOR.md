@@ -24,6 +24,9 @@ Scope: repo review for LLM navigability, not product correctness.
   - now mostly wizard state + derived data + submit flow
   - step UI moved to `src/components/creation/WizardStepContent.tsx`
   - import/cloud flow moved to `src/components/creation/WizardImportPanel.tsx`
+- `src/components/creation/WizardStepContent.tsx` 630 LOC
+  - still the main wizard UI hotspot
+  - summary and step header are now split out
 - `src/components/AbilitiesTable.tsx` 162 LOC
   - main list/search shell only
   - modal/book flow moved out to:
@@ -77,6 +80,8 @@ Scope: repo review for LLM navigability, not product correctness.
 - `toggleAlchemyQuestCompletion` rewritten with Immer for clearer nested state changes
 - wizard import/cloud header, cloud list, and import confirmation flow moved to `src/components/creation/WizardImportPanel.tsx`
 - wizard step UI, previews, and step navigation moved to `src/components/creation/WizardStepContent.tsx`
+- wizard summary step moved to `src/components/creation/WizardSummaryStep.tsx`
+- wizard step header/dots moved to `src/components/creation/WizardStepHeader.tsx`
 
 ## Recommended next focus
 
