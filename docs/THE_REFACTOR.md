@@ -17,17 +17,18 @@ Scope: repo review for LLM navigability, not product correctness.
 
 ## Current hotspots
 
-- `src/store/characterStore.ts` 868 LOC
-  - still mixes domain ops, save-status UI, Firestore sync, and some quest/grant logic
-  - better than before, but still the biggest mutation hub
+- `src/store/characterStore.ts` 635 LOC
+  - improved: cloud/local persistence orchestration moved out to `src/store/persistence/characterSync.ts`
+  - improved: actions grouped by concern instead of one flat method wall
+  - still the main mutation hub, but no longer owns storage transport details directly
 - `src/components/CharacterCreationWizard.tsx` 342 LOC
   - now mostly wizard state + derived data + submit flow
   - step UI moved to `src/components/creation/WizardStepContent.tsx`
   - import/cloud flow moved to `src/components/creation/WizardImportPanel.tsx`
-- `src/components/creation/WizardStepContent.tsx` 630 LOC
+- `src/components/creation/WizardStepContent.tsx` 629 LOC
   - still the main wizard UI hotspot
   - summary and step header are now split out
-- `src/components/AbilitiesTable.tsx` 162 LOC
+- `src/components/AbilitiesTable.tsx` 160 LOC
   - main list/search shell only
   - modal/book flow moved out to:
     - `src/components/abilities/AbilityEditorModal.tsx`
@@ -48,9 +49,8 @@ Scope: repo review for LLM navigability, not product correctness.
 
 - `components/` is still partly feature-foldered and partly flat
 - path metadata now lives in `src/data/paths/classPathCatalog.ts`
-- old `src/data/classPaths.ts` is now only a compatibility shim
 - character mutations are now split by concern under `src/domain/character/mutations/`
-- `CharacterCreationWizard.tsx` is now the biggest UI navigation cost
+- `WizardStepContent.tsx` is now the biggest UI navigation cost
 
 ## Tailwind residue status
 
@@ -84,10 +84,15 @@ Scope: repo review for LLM navigability, not product correctness.
 - `AbilitiesTable.tsx` book browser split into `src/components/abilities/AbilityBookBrowser.tsx`
 - `AbilitiesTable.tsx` cut down further by moving modal/form/empty-state UI into focused ability components
 - `toggleAlchemyQuestCompletion` rewritten with Immer for clearer nested state changes
+- `rollbackCharacterGrantSource` rewritten with Immer for clearer ledger rollback
 - wizard import/cloud header, cloud list, and import confirmation flow moved to `src/components/creation/WizardImportPanel.tsx`
 - wizard step UI, previews, and step navigation moved to `src/components/creation/WizardStepContent.tsx`
 - wizard summary step moved to `src/components/creation/WizardSummaryStep.tsx`
 - wizard step header/dots moved to `src/components/creation/WizardStepHeader.tsx`
+- character save/load orchestration now lives in `src/store/persistence/characterSync.ts`
+- `characterStore.ts` now groups actions by concern instead of one flat wall of methods
+- dense store-only grant/alchemy helpers live in `src/store/characterStore.helpers.ts`
+- old `src/data/classPaths.ts` compatibility file removed; canonical metadata path is now `src/data/paths/classPathCatalog.ts`
 
 ## Recommended next focus
 

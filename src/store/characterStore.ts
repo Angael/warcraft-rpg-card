@@ -1,4 +1,4 @@
-import { ALCHEMY_QUESTS_BY_ID, ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
+import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
 import {
   addAbility as addAbilityMutation,
   addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,
@@ -36,12 +36,9 @@ import {
   CHARACTER_STORAGE_KEY,
   applyDerivedFields,
   createDefaultLoadedCharacter,
-  loadCharacterFromStorage,
   normalizeAndReconcileCharacter,
   parseStoredCharacter,
-  saveCharacterToStorage,
   serializeCharacterForExport,
-  toPersistedCharacter,
 } from "@/domain/character/persistence";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import {
@@ -56,18 +53,16 @@ import {
   calculateTotalArmor,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import { auth, isFirebaseConfigured } from "@/lib/firebase";
-import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
-import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
 import {
   getSkillRankByKey,
   getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
+import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
-  nameToSlug,
-  saveCharacter,
-} from "@/store/firestoreCharacterRepository";
-import { setUiSaveStatus } from "@/store/uiStore";
+  characterStorePersistStorage,
+  queueCharacterSync,
+  syncCharacterImmediately,
+} from "@/store/persistence/characterSync";
 import type {
   Character,
   Experience,
@@ -76,7 +71,6 @@ import type {
 import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
-import type { UnifiedGrantEffects } from "@/types/grants/unified";
 import type {
   Ability,
   ArmorPiece,
@@ -87,258 +81,13 @@ import type {
   Resource,
   Weapon,
 } from "@/types/schemas";
-import { notifications } from "@mantine/notifications";
-import debounce from "debounce";
 import { produce } from "immer";
 import { create } from "zustand";
-import {
-  type PersistStorage,
-  type StorageValue,
-  persist,
-} from "zustand/middleware";
+import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
-
-const IS_DEV_MODE = import.meta.env.DEV;
 
 const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
-};
-
-const rollbackCharacterGrantSource = (
-  character: Character,
-  sourceId: string,
-): Character => {
-  const previousLedger = character.grantLedger;
-  const rolledBackLedger = rollbackSource(previousLedger, sourceId);
-  const characteristics = { ...character.characteristics };
-  const resources = { ...character.resources };
-  const combatStats = { ...character.combatStats };
-  const talentPointBonuses = { ...character.talentPointBonuses };
-  const skillChanceBonusesByKey = { ...character.skillChanceBonusesByKey };
-
-  for (const [key, sourceMap] of Object.entries(previousLedger.statBonuses)) {
-    const sourceAmount = sourceMap?.[sourceId] ?? 0;
-    if (!sourceAmount) continue;
-    const currentCharacteristic = characteristics[key as Characteristic];
-    if (!currentCharacteristic) continue;
-    characteristics[key as Characteristic] = {
-      ...currentCharacteristic,
-      bonus: currentCharacteristic.bonus - sourceAmount,
-    };
-  }
-
-  const healthSourceBonus =
-    previousLedger.resourceMaxBonuses.health?.[sourceId] ?? 0;
-  const energySourceBonus =
-    previousLedger.resourceMaxBonuses.energy?.[sourceId] ?? 0;
-  const staminaSourceBonus =
-    previousLedger.resourceMaxBonuses.stamina?.[sourceId] ?? 0;
-  const prepSourceBonus =
-    previousLedger.resourceMaxBonuses.preparationPoints?.[sourceId] ?? 0;
-  const destinySourceBonus =
-    previousLedger.resourceMaxBonuses.destinyPoints?.[sourceId] ?? 0;
-  if (healthSourceBonus) resources.maxHealthBonus -= healthSourceBonus;
-  if (energySourceBonus) resources.maxEnergyBonus -= energySourceBonus;
-  if (staminaSourceBonus) resources.maxStaminaBonus -= staminaSourceBonus;
-  if (prepSourceBonus) {
-    resources.preparationPoints = Math.max(
-      0,
-      resources.preparationPoints - prepSourceBonus,
-    );
-  }
-  if (destinySourceBonus) {
-    resources.destinyPoints = Math.max(
-      0,
-      resources.destinyPoints - destinySourceBonus,
-    );
-  }
-
-  const armorSourceBonus = previousLedger.armorBonuses[sourceId] ?? 0;
-  if (armorSourceBonus) {
-    combatStats.armorBonusFromTalents -= armorSourceBonus;
-  }
-
-  const triumfBonus =
-    previousLedger.pointsBonuses.triumfBaseline?.[sourceId] ?? 0;
-  const freeBasicPuBonus =
-    previousLedger.pointsBonuses.freeBasicPu?.[sourceId] ?? 0;
-  const pointsPrepBonus =
-    previousLedger.pointsBonuses.preparationPoints?.[sourceId] ?? 0;
-  if (triumfBonus) talentPointBonuses.triumfBaseline -= triumfBonus;
-  if (freeBasicPuBonus) talentPointBonuses.freeBasicPu -= freeBasicPuBonus;
-  if (pointsPrepBonus) {
-    resources.preparationPoints = Math.max(
-      0,
-      resources.preparationPoints - pointsPrepBonus,
-    );
-  }
-
-  for (const [skillKey, sourceMap] of Object.entries(
-    previousLedger.skillChanceBonusesByKey,
-  )) {
-    const sourceAmount = sourceMap?.[sourceId] ?? 0;
-    if (!sourceAmount) continue;
-    const nextValue = (skillChanceBonusesByKey[skillKey] ?? 0) - sourceAmount;
-    if (!nextValue) {
-      delete skillChanceBonusesByKey[skillKey];
-      continue;
-    }
-    skillChanceBonusesByKey[skillKey] = nextValue;
-  }
-
-  return {
-    ...character,
-    characteristics,
-    resources,
-    combatStats,
-    talentPointBonuses,
-    skillChanceBonusesByKey,
-    grantLedger: rolledBackLedger,
-  };
-};
-
-const toggleAlchemyQuestCompletion = (
-  character: Character,
-  questId: string,
-  completed: boolean,
-): Character => {
-  const quest = ALCHEMY_QUESTS_BY_ID[questId];
-  if (!quest) return character;
-
-  const alreadyCompleted =
-    character.alchemy.completedQuestIds.includes(questId);
-  if (completed === alreadyCompleted) return character;
-
-  let nextCharacter = character;
-
-  if (completed) {
-    const effects: UnifiedGrantEffects = quest.reward?.grantEffects ?? {};
-    if (Object.keys(effects).length > 0) {
-      nextCharacter = applyUnifiedGrantEffectsToCharacter(
-        nextCharacter,
-        effects,
-        questId,
-      );
-      nextCharacter = {
-        ...nextCharacter,
-        grantLedger: applyGrantBundle(nextCharacter.grantLedger, {
-          sourceId: questId,
-          effects,
-        }),
-      };
-    }
-  } else {
-    nextCharacter = rollbackCharacterGrantSource(nextCharacter, questId);
-  }
-
-  const rewardPerkId = quest.reward?.perkId;
-  const nextWithQuestFlags = produce(nextCharacter, (draft) => {
-    if (completed) {
-      draft.alchemy.completedQuestIds.push(questId);
-      if (
-        rewardPerkId &&
-        !draft.alchemy.unlockedPerkIds.includes(rewardPerkId)
-      ) {
-        draft.alchemy.unlockedPerkIds.push(rewardPerkId);
-      }
-      return;
-    }
-
-    draft.alchemy.completedQuestIds = draft.alchemy.completedQuestIds.filter(
-      (id) => id !== questId,
-    );
-    if (rewardPerkId) {
-      draft.alchemy.unlockedPerkIds = draft.alchemy.unlockedPerkIds.filter(
-        (perkId) => perkId !== rewardPerkId,
-      );
-    }
-  });
-
-  return applyDerivedFields(nextWithQuestFlags);
-};
-
-const saveToStorage = (character: Character) => {
-  if (IS_DEV_MODE) {
-    console.log(
-      "[characterStore] Persist payload",
-      toPersistedCharacter(character).character,
-    );
-  }
-  saveCharacterToStorage(character);
-};
-
-/**
- * Set to true while a Firestore load is in progress to prevent a debounced
- * save from clobbering the user's cloud save before it has been loaded.
- */
-let firestoreLoadInProgress = false;
-
-/** Called by useFirebaseCharacterSync to gate Firestore writes during load. */
-export const setFirestoreLoadInProgress = (value: boolean) => {
-  firestoreLoadInProgress = value;
-};
-
-/** Single entry-point for Firestore saves. No-ops when Firebase is not configured or no user. */
-const saveToFirestore = (character: Character): void => {
-  if (!isFirebaseConfigured || firestoreLoadInProgress) return;
-  const uid = auth?.currentUser?.uid;
-  if (!uid) return;
-  const slug = nameToSlug(character.name || "unnamed");
-  void saveCharacter(
-    uid,
-    slug,
-    toPersistedCharacter(character) as unknown as Record<string, unknown>,
-  ).then((ok) => {
-    if (ok) {
-      setUiSaveStatus("saved");
-      setTimeout(() => setUiSaveStatus("idle"), 1500);
-    } else {
-      setUiSaveStatus("idle");
-      notifications.show({
-        color: "red",
-        title: "Błąd zapisu w chmurze",
-        message: "Nie udało się zapisać postaci w chmurze. Sprawdź połączenie.",
-        autoClose: 5000,
-      });
-    }
-  });
-};
-
-const settleSaveStatus = () => {
-  setUiSaveStatus("saved");
-  setTimeout(() => setUiSaveStatus("idle"), 1500);
-};
-
-const debouncedSaveToFirestore = debounce((character: Character) => {
-  saveToFirestore(character);
-}, 6_000);
-
-const queueCharacterSync = (character: Character) => {
-  setUiSaveStatus("saving");
-  if (
-    !isFirebaseConfigured ||
-    !auth?.currentUser?.uid ||
-    firestoreLoadInProgress
-  ) {
-    settleSaveStatus();
-    return;
-  }
-  debouncedSaveToFirestore(character);
-};
-
-type PersistedCharacterSlice = Pick<CharacterState, "character">;
-
-const characterStorePersistStorage: PersistStorage<PersistedCharacterSlice> = {
-  getItem: (_name): StorageValue<PersistedCharacterSlice> => ({
-    state: { character: loadCharacterFromStorage() },
-    version: 0,
-  }),
-  setItem: (_name, value) => {
-    saveToStorage(value.state.character);
-  },
-  removeItem: (_name) => {
-    globalThis.localStorage?.removeItem(CHARACTER_STORAGE_KEY);
-  },
 };
 
 interface CharacterState {
@@ -450,12 +199,7 @@ export const useCharacterStore = create<CharacterState>()(
         set((state) => {
           state.character = nextCharacter;
         });
-        setUiSaveStatus("saving");
-        if (options?.syncFirestore) {
-          saveToFirestore(nextCharacter);
-          return;
-        }
-        settleSaveStatus();
+        syncCharacterImmediately(nextCharacter, options);
       };
       const updateCharacter = (
         transform: (character: Character) => Character,
@@ -473,14 +217,15 @@ export const useCharacterStore = create<CharacterState>()(
           applyDerivedFields(transform(character)),
         );
 
-      return {
-        character: createDefaultLoadedCharacter(),
-
-        // Basic info
-        updateBasicInfo: (updates) =>
+      const basicInfoActions = {
+        updateBasicInfo: (
+          updates: Parameters<CharacterState["updateBasicInfo"]>[0],
+        ) =>
           updateDerivedCharacter((character) => ({ ...character, ...updates })),
 
-        updatePhysicalAttributes: (updates) =>
+        updatePhysicalAttributes: (
+          updates: Parameters<CharacterState["updatePhysicalAttributes"]>[0],
+        ) =>
           updateDerivedCharacter((character) => ({
             ...character,
             physicalAttributes: {
@@ -489,49 +234,58 @@ export const useCharacterStore = create<CharacterState>()(
             },
           })),
 
-        updateExperience: (updates) =>
-          updateDerivedCharacter((character) => ({
-            ...character,
-            experience: { ...character.experience, ...updates },
-          })),
+        updateExperience: (
+          updates: Parameters<CharacterState["updateExperience"]>[0],
+        ) =>
+          updateDerivedCharacter((character) =>
+            produce(character, (draft) => {
+              Object.assign(draft.experience, updates);
+            }),
+          ),
 
-        // Characteristics
-        updateCharacteristic: (char, updates) =>
-          updateDerivedCharacter((character) => ({
-            ...character,
-            characteristics: {
-              ...character.characteristics,
-              [char]: { ...character.characteristics[char], ...updates },
-            },
-          })),
+        updateCharacteristic: (
+          char: Characteristic,
+          updates: Partial<CharacteristicValue>,
+        ) =>
+          updateDerivedCharacter((character) =>
+            produce(character, (draft) => {
+              Object.assign(draft.characteristics[char], updates);
+            }),
+          ),
+      };
 
-        getCharacteristicTotal: (char) => {
+      const resourceAndCombatActions = {
+        getCharacteristicTotal: (char: Characteristic) => {
           const { character } = get();
           return getCharacteristicTotal(character.characteristics, char);
         },
 
-        // Resources
-        updateResource: (resource, updates) =>
+        updateResource: (
+          resource: "health" | "energy" | "stamina",
+          updates: Partial<Resource>,
+        ) =>
           updateCharacter((character) =>
             updateTrackedResource(character, resource, updates),
           ),
 
-        updatePreparationPoints: (points) =>
+        updatePreparationPoints: (points: number) =>
           updateCharacter((character) =>
             updatePreparationPointsMutation(character, points),
           ),
 
-        updateDestinyPoints: (points) =>
+        updateDestinyPoints: (points: number) =>
           updateCharacter((character) =>
             updateDestinyPointsMutation(character, points),
           ),
 
-        updateOtherResource: (updates) =>
+        updateOtherResource: (
+          updates: Partial<{ name: string; current: number; max: number }>,
+        ) =>
           updateCharacter((character) =>
             updateOtherResourceMutation(character, updates),
           ),
 
-        updateEnergyResourceName: (name) =>
+        updateEnergyResourceName: (name: string) =>
           updateCharacter((character) =>
             updateEnergyResourceNameMutation(character, name),
           ),
@@ -552,7 +306,7 @@ export const useCharacterStore = create<CharacterState>()(
               | "Średni"
               | "Duży";
 
-            const newCharacter = {
+            return {
               ...character,
               resources: {
                 ...character.resources,
@@ -579,42 +333,28 @@ export const useCharacterStore = create<CharacterState>()(
                 },
               },
             };
-            return newCharacter;
           }),
 
-        // Combat
-        updateCombatStats: (updates) =>
+        updateCombatStats: (
+          updates: Parameters<CharacterState["updateCombatStats"]>[0],
+        ) =>
           updateCharacter((character) => {
-            const newCharacter = {
+            const nextCharacter = {
               ...character,
               combatStats: { ...character.combatStats, ...updates },
             };
 
-            // Auto-calculate movement ranges if AGY changed
             if (updates.movement === undefined) {
               const agy = getCharacteristicTotal(
-                newCharacter.characteristics,
+                nextCharacter.characteristics,
                 "AGY",
               );
-              newCharacter.combatStats.movement = calculateMovement(agy);
-              newCharacter.combatStats.charge = calculateCharge(agy);
-              newCharacter.combatStats.run = calculateRun(agy);
+              nextCharacter.combatStats.movement = calculateMovement(agy);
+              nextCharacter.combatStats.charge = calculateCharge(agy);
+              nextCharacter.combatStats.run = calculateRun(agy);
             }
-            return newCharacter;
+            return nextCharacter;
           }),
-
-        addWeapon: (weapon) =>
-          updateCharacter((character) => addWeaponMutation(character, weapon)),
-
-        updateWeapon: (index, weapon) =>
-          updateCharacter((character) =>
-            updateWeaponMutation(character, index, weapon),
-          ),
-
-        removeWeapon: (index) =>
-          updateCharacter((character) =>
-            removeWeaponMutation(character, index),
-          ),
 
         getTotalArmor: () => {
           const { character } = get();
@@ -634,14 +374,15 @@ export const useCharacterStore = create<CharacterState>()(
           const agy = getCharacteristicTotal(character.characteristics, "AGY");
           return calculateInitiative(agy, character.combatStats.initiative);
         },
+      };
 
-        // Skills
-        setSkillRank: (key, rank) =>
+      const skillActions = {
+        setSkillRank: (key: string, rank: number) =>
           updateCharacter((character) =>
             setSkillRankMutation(character, key, rank),
           ),
 
-        getSkillChance: (key) => {
+        getSkillChance: (key: string) => {
           const { character } = get();
           const reference = getSkillReferenceByKey(key);
           if (!reference || reference.characteristics.length === 0) return 0;
@@ -659,41 +400,57 @@ export const useCharacterStore = create<CharacterState>()(
             bonus + hiddenBonus,
           );
         },
+      };
 
-        // Equipment
-        addArmor: (armor) =>
+      const equipmentAndAlchemyActions = {
+        addWeapon: (weapon: Weapon) =>
+          updateCharacter((character) => addWeaponMutation(character, weapon)),
+
+        updateWeapon: (index: number, weapon: Weapon) =>
+          updateCharacter((character) =>
+            updateWeaponMutation(character, index, weapon),
+          ),
+
+        removeWeapon: (index: number) =>
+          updateCharacter((character) =>
+            removeWeaponMutation(character, index),
+          ),
+
+        addArmor: (armor: ArmorPiece) =>
           updateCharacter((character) => addArmorMutation(character, armor)),
 
-        updateArmor: (index, armor) =>
+        updateArmor: (index: number, armor: ArmorPiece) =>
           updateCharacter((character) =>
             updateArmorMutation(character, index, armor),
           ),
 
-        removeArmor: (index) =>
+        removeArmor: (index: number) =>
           updateCharacter((character) => removeArmorMutation(character, index)),
 
-        addItem: (item) =>
+        addItem: (item: Item) =>
           updateCharacter((character) => addItemMutation(character, item)),
 
-        updateItem: (index, item) =>
+        updateItem: (index: number, item: Item) =>
           updateCharacter((character) =>
             updateItemMutation(character, index, item),
           ),
 
-        removeItem: (index) =>
+        removeItem: (index: number) =>
           updateCharacter((character) => removeItemMutation(character, index)),
 
-        updateCurrency: (currency) =>
+        updateCurrency: (
+          currency: Partial<{ gold: number; silver: number; copper: number }>,
+        ) =>
           updateCharacter((character) =>
             updateCurrencyMutation(character, currency),
           ),
 
-        updateInventoryNotes: (notes) =>
+        updateInventoryNotes: (notes: string) =>
           updateCharacter((character) =>
             updateInventoryNotesMutation(character, notes),
           ),
 
-        setAlchemyIngredientStock: (ingredientId, quantity) =>
+        setAlchemyIngredientStock: (ingredientId: string, quantity: number) =>
           updateCharacter((character) =>
             setAlchemyIngredientStockMutation(
               character,
@@ -702,12 +459,12 @@ export const useCharacterStore = create<CharacterState>()(
             ),
           ),
 
-        setAlchemyBrewedPotionStock: (recipeId, quantity) =>
+        setAlchemyBrewedPotionStock: (recipeId: string, quantity: number) =>
           updateCharacter((character) =>
             setAlchemyBrewedPotionStockMutation(character, recipeId, quantity),
           ),
 
-        brewAlchemyRecipe: (recipeId, quantity) => {
+        brewAlchemyRecipe: (recipeId: string, quantity: number) => {
           const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
           if (!recipe)
             return { success: false, error: "Nie znaleziono receptury." };
@@ -732,69 +489,71 @@ export const useCharacterStore = create<CharacterState>()(
           return { success: true };
         },
 
-        setAlchemyQuestCompleted: (questId, completed) =>
+        setAlchemyQuestCompleted: (questId: string, completed: boolean) =>
           updateCharacter((character) =>
             toggleAlchemyQuestCompletion(character, questId, completed),
           ),
 
-        addAlchemyHerbalismPrepSpent: (amount) =>
+        addAlchemyHerbalismPrepSpent: (amount: number) =>
           updateCharacter((character) =>
             addAlchemyHerbalismPrepSpentMutation(character, amount),
           ),
 
-        setAlchemyHerbalismPrepSpentTotal: (amount) =>
+        setAlchemyHerbalismPrepSpentTotal: (amount: number) =>
           updateCharacter((character) =>
             setAlchemyHerbalismPrepSpentTotalMutation(character, amount),
           ),
 
-        updateAlchemyPreparationPoints: (points) =>
+        updateAlchemyPreparationPoints: (points: number) =>
           updateCharacter((character) =>
             updateAlchemyPreparationPointsMutation(character, points),
           ),
 
-        setAlchemyRecipeKnown: (recipeId, known) =>
+        setAlchemyRecipeKnown: (recipeId: string, known: boolean) =>
           updateDerivedCharacter((character) =>
             setAlchemyRecipeKnownMutation(character, recipeId, known),
           ),
+      };
 
-        // Abilities
-        addAbility: (ability) =>
+      const abilityActions = {
+        addAbility: (ability: Ability) =>
           updateCharacter((character) =>
             addAbilityMutation(character, ability),
           ),
 
-        updateAbility: (index, ability) =>
+        updateAbility: (index: number, ability: Ability) =>
           updateCharacter((character) =>
             updateAbilityMutation(character, index, ability),
           ),
 
-        removeAbility: (index) =>
+        removeAbility: (index: number) =>
           updateCharacter((character) =>
             removeAbilityMutation(character, index),
           ),
 
-        updateBumBonusFromEquipment: (value) =>
+        updateBumBonusFromEquipment: (value: number) =>
           updateCharacter((character) =>
             updateBumBonusFromEquipmentMutation(character, value),
           ),
 
-        addPermanentBonus: (bonus) =>
+        addPermanentBonus: (bonus: PermanentBonus) =>
           updateCharacter((character) =>
             addPermanentBonusMutation(character, bonus),
           ),
 
-        updatePermanentBonus: (index, bonus) =>
+        updatePermanentBonus: (index: number, bonus: PermanentBonus) =>
           updateCharacter((character) =>
             updatePermanentBonusMutation(character, index, bonus),
           ),
 
-        removePermanentBonus: (index) =>
+        removePermanentBonus: (index: number) =>
           updateCharacter((character) =>
             removePermanentBonusMutation(character, index),
           ),
+      };
 
-        // Data management
-        setCharacterFromCreation: (character) => {
+      const dataManagementActions = {
+        setCharacterFromCreation: (character: Character) => {
           const derivedCharacter = applyDerivedFields(character);
           const createdCharacter = {
             ...derivedCharacter,
@@ -821,28 +580,22 @@ export const useCharacterStore = create<CharacterState>()(
           setCharacterImmediately(createdCharacter);
         },
 
-        replaceCharacter: (character) =>
+        replaceCharacter: (character: Character) =>
           updateCharacter(() => normalizeAndReconcileCharacter(character)),
 
-        setPendingPathDecisions: (pending) =>
-          updateDerivedCharacter((character) => ({
-            ...character,
-            pendingPathDecisions: pending,
-          })),
+        setPendingPathDecisions: (pending: PendingPathDecision[]) =>
+          updateDerivedCharacter((character) =>
+            produce(character, (draft) => {
+              draft.pendingPathDecisions = pending;
+            }),
+          ),
 
         exportJSON: () => {
           const { character } = get();
-          const payload = serializeCharacterForExport(character);
-          if (IS_DEV_MODE) {
-            console.debug(
-              "[characterStore] Export payload",
-              JSON.parse(payload),
-            );
-          }
-          return payload;
+          return serializeCharacterForExport(character);
         },
 
-        importJSON: (json) => {
+        importJSON: (json: string) => {
           try {
             const importedCharacter = parseStoredCharacter(JSON.parse(json));
             if (!importedCharacter) {
@@ -862,9 +615,19 @@ export const useCharacterStore = create<CharacterState>()(
           setCharacterImmediately(defaultChar);
         },
       };
+
+      return {
+        character: createDefaultLoadedCharacter(),
+        ...basicInfoActions,
+        ...resourceAndCombatActions,
+        ...skillActions,
+        ...equipmentAndAlchemyActions,
+        ...abilityActions,
+        ...dataManagementActions,
+      };
     }),
     {
-      name: "wow-rpg-character",
+      name: CHARACTER_STORAGE_KEY,
       storage: characterStorePersistStorage,
       partialize: (state) => ({ character: state.character }),
     },

@@ -2,10 +2,7 @@ import { PanelCard } from "@/components/ui/PanelCard";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { isFirebaseConfigured } from "@/lib/firebase";
-import {
-  setFirestoreLoadInProgress,
-  useCharacterStore,
-} from "@/store/characterStore";
+import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
   deleteCharacter,
@@ -13,6 +10,7 @@ import {
   nameToSlug,
   useFirestoreCharacterListStore,
 } from "@/store/firestoreCharacterRepository";
+import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import {

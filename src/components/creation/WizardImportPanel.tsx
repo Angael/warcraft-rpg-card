@@ -1,16 +1,14 @@
 import { CharacterRow } from "@/components/CharacterSelectTile";
 import { UiTile } from "@/components/UiTile";
 import { isFirebaseConfigured } from "@/lib/firebase";
-import {
-  setFirestoreLoadInProgress,
-  useCharacterStore,
-} from "@/store/characterStore";
+import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
   loadCharacter,
   nameToSlug,
   useFirestoreCharacterListStore,
 } from "@/store/firestoreCharacterRepository";
+import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import { Box, Button, Group, Modal, Stack, Text } from "@mantine/core";
 import { BookOpen } from "lucide-react";
