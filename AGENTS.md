@@ -29,7 +29,7 @@
 - Class talent ID format: `class:talent:<classSlug>:<abilitySlug>`.
 - In path decisions, reference ability objects (not inline ability defs, not string lookups), eg `PATH_X_ABILITIES.y` / `SCHOOL_X.abilities.y`.
 - Skill rank grants use `skillKey` IDs, not localized names.
-- Race/origin ability IDs currently generated at runtime in `raceAbilityBook.ts` (`withEntryIds`), not hardcoded in book files.
+- Race/origin ability IDs currently generated at runtime in `src/lib/raceAbilityBook.ts` (`withEntryIds`), not hardcoded in book files.
 - Every source-defined ability must exist in `ABILITY_REGISTRY_BY_ID`.
 - If you add ability files (schools/paths/race books/talents), register in aggregator index or tests fail.
 
@@ -41,6 +41,11 @@
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`.
 - If class-path defs changed: also run `pnpm test`.
+
+## Logic file headers
+- Add a short header comment at the top of every new or significantly edited logic file.
+- Include: why the file exists, where it should be used, and optionally what should not live there.
+- Skip this for pure data catalogs, tiny type-only files, and obvious framework entrypoints.
 
 ## Source handbook sync
 - Keep version sync:

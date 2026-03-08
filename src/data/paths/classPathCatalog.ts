@@ -1,11 +1,5 @@
 import { CLASS_ID } from "@/types/enums";
-import {
-  CLASS_PATH_ID,
-  type ClassId,
-  type ClassPathId,
-  isClassId,
-  isClassPathId,
-} from "@/types/enums";
+import { CLASS_PATH_ID, type ClassId, type ClassPathId } from "@/types/enums";
 
 export const CLASS_PATH_NAME: Record<ClassPathId, string> = {
   [CLASS_PATH_ID.wojownik_rycerz]: "Rycerz",
@@ -218,22 +212,3 @@ export const CLASS_PATH_ID_BY_CLASS_AND_PATH = Object.values(
     acc[`${classId}::${classPathId}`] = classPathId;
     return acc;
   }, {});
-
-export const getClassPathNameById = (classPathId: string): string | null =>
-  isClassPathId(classPathId) ? CLASS_PATH_NAME[classPathId] : null;
-
-export const getClassPathIdsForClass = (
-  classId: string,
-): readonly ClassPathId[] => {
-  if (!isClassId(classId)) return [];
-  return CLASS_PATH_IDS_BY_CLASS[classId];
-};
-
-export const getClassPathNameByPathId = (
-  classId: string,
-  pathId: string,
-): string | null => {
-  const classPathId = CLASS_PATH_ID_BY_CLASS_AND_PATH[`${classId}::${pathId}`];
-  if (!classPathId) return null;
-  return CLASS_PATH_NAME[classPathId];
-};

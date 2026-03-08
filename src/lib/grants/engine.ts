@@ -1,3 +1,8 @@
+/**
+ * Why: own grant ledger writes, merges, and rollbacks across all grant sources.
+ * Use in: path, talent, quest, and other progression systems that grant effects.
+ * Keep out: component state and presentation concerns.
+ */
 import {
   type AbilitySchoolId,
   CHARACTERISTICS,

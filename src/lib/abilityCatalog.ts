@@ -1,9 +1,14 @@
+/**
+ * Why: build and resolve the global ability registry used by persisted abilities.
+ * Use in: ability rendering, editing, and any logic that needs ability metadata by ID.
+ * Keep out: UI state, store writes, and source ability definitions.
+ */
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
 import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
-import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook";
 import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import { RACE_NAME } from "@/data/races";
+import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
 import type { ClassPathId } from "@/types/enums";
 import type { Ability } from "@/types/schemas";
 

@@ -1,3 +1,8 @@
+/**
+ * Why: calculate free and paid alchemy recipe spending from the grant ledger.
+ * Use in: PU spending summaries and alchemy progression displays.
+ * Keep out: brewing execution and UI-only formatting.
+ */
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import type { Character } from "@/types/character";

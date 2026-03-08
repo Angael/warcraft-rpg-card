@@ -1,7 +1,12 @@
+/**
+ * Why: own class talent decision lookup, application, and rollback rules.
+ * Use in: talent UI and progression logic when levels unlock or replace talents.
+ * Keep out: raw talent source data and modal-local component state.
+ */
 import {
   getClassTalentDecisionForTier,
   getClassTalentDefinitions,
-} from "@/data/talents";
+} from "@/lib/classTalentData";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { buildUnifiedEffectsFromOptionGrants } from "@/lib/grants/effectsBuilder";
 import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";

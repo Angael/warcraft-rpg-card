@@ -1,13 +1,13 @@
-import { getRaceAbilityBook } from "@/data/abilities/races/raceAbilityBook";
-import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/data/starting/classStartingData";
 import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
 import { getPathDecisionForLevel } from "@/lib/classPathDecisions";
+import {
+  getClassStarterAbilities,
+  getClassStartingData,
+} from "@/lib/classStartingData";
+import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { CLASS_ID, CLASS_PATH_ID, ORIGIN_ID, RACE_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import {

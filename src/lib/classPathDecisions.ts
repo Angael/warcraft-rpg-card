@@ -1,8 +1,13 @@
+/**
+ * Why: own class path decision lookup, application, and rollback rules.
+ * Use in: class tab, creation flow, and path progression logic.
+ * Keep out: raw path source data and component-local modal state.
+ */
 import {
   CLASS_PATH_DEFINITIONS,
   type ClassPathDecisionDefinition,
-  getClassPathDefinition as getClassPathDefinitionByIds,
 } from "@/data/paths/classPathData";
+import { getClassPathDefinition as getClassPathDefinitionByIds } from "@/lib/classPathData";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import {
   buildUnifiedEffectsFromOptionGrants,

@@ -1,5 +1,5 @@
-import { getClassStartingData } from "@/data/starting/classStartingData";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
+import { getClassStartingData } from "@/lib/classStartingData";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";

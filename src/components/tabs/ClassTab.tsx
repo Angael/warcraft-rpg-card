@@ -7,22 +7,14 @@ import {
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { ResolvedDecisionCard } from "@/components/tabs/classTab/ResolvedDecisionCard";
 import { PanelHeader } from "@/components/ui/PanelHeader";
-import {
-  getRaceAbilityBook,
-  getRaceOriginsById,
-} from "@/data/abilities/races/raceAbilityBook";
 import { CLASS_NAME } from "@/data/classes";
-import { getClassPathNameById } from "@/data/paths/classPathCatalog";
 import { RACE_NAME } from "@/data/races";
-import {
-  type SkillGrant,
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/data/starting/classStartingData";
+import type { SkillGrant } from "@/data/starting/classStartingData";
 import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import { getClassPathNameById } from "@/lib/classPathCatalog";
 import {
   applyPathDecisionSelection,
   buildPathDecisionId,
@@ -31,6 +23,11 @@ import {
   replacePathDecisionRecord,
   rollbackPathDecisionRecord,
 } from "@/lib/classPathDecisions";
+import {
+  getClassStarterAbilities,
+  getClassStartingData,
+} from "@/lib/classStartingData";
+import { getRaceAbilityBook, getRaceOriginsById } from "@/lib/raceAbilityBook";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";

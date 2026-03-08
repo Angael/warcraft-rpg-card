@@ -64,7 +64,8 @@ Scope: repo review for LLM navigability, not product correctness.
 ## Data directory
 
 - still mostly data-shaped
-- helper/index logic exists, but the directory is mostly catalogs rather than runtime behavior
+- runtime lookup/build helpers for class abilities, race abilities, class talents, class paths, and class starting data were moved to `src/lib/*`
+- `src/data/*` now leans harder toward source catalogs, typed indexes, and light ID/index derivation only
 - starting race/class grants are now `skillKey`-based, not display-name-based
 
 ## Refactor stages completed
@@ -93,6 +94,13 @@ Scope: repo review for LLM navigability, not product correctness.
 - `characterStore.ts` now groups actions by concern instead of one flat wall of methods
 - dense store-only grant/alchemy helpers live in `src/store/characterStore.helpers.ts`
 - old `src/data/classPaths.ts` compatibility file removed; canonical metadata path is now `src/data/paths/classPathCatalog.ts`
+- runtime helper logic was moved out of `src/data/` into:
+  - `src/lib/classAbilityBook.ts`
+  - `src/lib/raceAbilityBook.ts`
+  - `src/lib/classPathCatalog.ts`
+  - `src/lib/classPathData.ts`
+  - `src/lib/classTalentData.ts`
+  - `src/lib/classStartingData.ts`
 
 ## Recommended next focus
 

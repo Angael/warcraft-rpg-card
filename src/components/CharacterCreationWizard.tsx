@@ -1,20 +1,7 @@
 import { UiTile } from "@/components/UiTile";
 import { WizardImportPanel } from "@/components/creation/WizardImportPanel";
 import { WizardStepContent } from "@/components/creation/WizardStepContent";
-import {
-  getOriginId,
-  getRaceAbilityBook,
-  getRaceOriginsById,
-} from "@/data/abilities/races/raceAbilityBook";
-import {
-  CLASS_PATH_NAME,
-  getClassPathIdsForClass,
-  getClassPathNameById,
-} from "@/data/paths/classPathCatalog";
-import {
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/data/starting/classStartingData";
+import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import {
   getOriginStartingData,
   getRaceStartingData,
@@ -30,10 +17,23 @@ import {
   getBaseValueOptions as getCreationBaseValueOptions,
 } from "@/domain/character/creation";
 import {
+  getClassPathIdsForClass,
+  getClassPathNameById,
+} from "@/lib/classPathCatalog";
+import {
   getClassPathDefinition,
   getPathDecisionForLevel,
 } from "@/lib/classPathDecisions";
+import {
+  getClassStarterAbilities,
+  getClassStartingData,
+} from "@/lib/classStartingData";
 import { toEntityId } from "@/lib/idUtils";
+import {
+  getOriginId,
+  getRaceAbilityBook,
+  getRaceOriginsById,
+} from "@/lib/raceAbilityBook";
 import {
   WOW_CLASS_NAMES_BY_ID,
   WOW_RACE_NAMES_BY_ID,

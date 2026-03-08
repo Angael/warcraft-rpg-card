@@ -1,3 +1,8 @@
+/**
+ * Why: define the canonical skill reference catalog and related lookup helpers.
+ * Use in: skill tables, chance calculations, and creation/progression logic.
+ * Keep out: UI state and persisted character mutations.
+ */
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import type { Characteristic } from "@/types/enums";
 import type { SkillsByKey } from "@/types/schemas/skills";

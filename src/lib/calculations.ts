@@ -1,3 +1,8 @@
+/**
+ * Why: centralize deterministic gameplay stat calculations.
+ * Use in: store derivations, stat panels, and validation logic.
+ * Keep out: persistence concerns and UI state.
+ */
 import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Size } from "@/types/enums";
 import { SIZE_HEALTH_MODIFIERS } from "@/types/enums";

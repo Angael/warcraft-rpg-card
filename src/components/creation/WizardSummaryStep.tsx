@@ -1,7 +1,7 @@
 import type {
   RaceAbilityBook,
   RaceAbilityBookEntry,
-} from "@/data/abilities/races/raceAbilityBook";
+} from "@/data/abilities/races/types";
 import type {
   ClassStarterAbilities,
   ClassStartingData,

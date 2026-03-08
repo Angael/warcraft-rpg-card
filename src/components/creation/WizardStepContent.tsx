@@ -1,7 +1,7 @@
 import {
   type RaceAbilityBook,
   type RaceAbilityBookEntry,
-} from "@/data/abilities/races/raceAbilityBook";
+} from "@/data/abilities/races/types";
 import { CLASS_NAME } from "@/data/classes";
 import type { ClassPathDecisionDefinition } from "@/data/paths/types";
 import { RACE_NAME } from "@/data/races";

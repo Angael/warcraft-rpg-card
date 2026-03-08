@@ -1,2 +1,2 @@
-export * from "./raceAbilityBook";
+export * from "./books";
 export * from "./types";

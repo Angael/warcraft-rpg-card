@@ -1,3 +1,8 @@
+/**
+ * Why: rebuild persisted ability and school unlock state from the grant ledger.
+ * Use in: grant rollback and reconciliation flows.
+ * Keep out: source data definitions and UI-only helpers.
+ */
 import { type AbilitySchoolId, isAbilitySchoolId } from "@/types/enums";
 import type { GrantLedger } from "@/types/grants/unified";
 import type { Ability } from "@/types/schemas/abilities";

@@ -1,5 +1,5 @@
-import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
 import { resolveAbility } from "@/lib/abilityCatalog";
+import { getClassAbilityBook } from "@/lib/classAbilityBook";
 import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import { CLASS_PATH_ID } from "@/types/enums";

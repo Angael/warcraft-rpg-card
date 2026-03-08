@@ -1,9 +1,9 @@
-import { getRaceAbilityBook } from "@/data/abilities/races/raceAbilityBook";
 import {
   getAbilityIdentityKey,
   toStoredAbility,
 } from "@/domain/abilities/editor";
 import { resolveAbility } from "@/lib/abilityCatalog";
+import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import { Button, Paper, Stack, Text } from "@mantine/core";
 import { memo, useMemo } from "react";

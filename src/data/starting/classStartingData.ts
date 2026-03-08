@@ -1,6 +1,5 @@
 import type { ClassAbilityBookEntry } from "@/data/abilities/classes/classAbilityBook";
-import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
-import { CLASS_ID, type ClassId, isClassId } from "@/types/enums";
+import { CLASS_ID, type ClassId } from "@/types/enums";
 
 export interface SkillGrant {
   skillKey: string;
@@ -286,52 +285,4 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       ],
     },
   },
-};
-
-const CLASS_STARTING_DATA_BY_ID: Record<ClassId, ClassStartingData> =
-  Object.fromEntries(Object.entries(CLASS_STARTING_DATA)) as Record<
-    ClassId,
-    ClassStartingData
-  >;
-
-export const getClassStartingData = (
-  classId: string,
-): ClassStartingData | null => {
-  if (!isClassId(classId)) return null;
-  return CLASS_STARTING_DATA_BY_ID[classId];
-};
-
-const lookupAbilityById = (abilityId: string): ClassAbilityBookEntry | null => {
-  const entry = ABILITY_REGISTRY_BY_ID[abilityId];
-  if (!entry) return null;
-  // Extract school name from the ID prefix (school:SCHOOL_ID:*)
-  const parts = abilityId.split(":");
-  const schoolName = parts.length >= 2 ? parts[1] : "";
-  return {
-    id: entry.id,
-    name: entry.name,
-    description: entry.description,
-    isPassive: entry.isPassive,
-    puCost: entry.puCost,
-    krag: null,
-    school: schoolName,
-  };
-};
-
-export const getClassStarterAbilities = (
-  classId: string,
-): ClassStarterAbilities => {
-  if (!isClassId(classId)) return { alwaysGranted: [], choiceGroup: [] };
-  const data = CLASS_STARTING_DATA[classId];
-  const ids = data.startingAbilities;
-  if (!ids) return { alwaysGranted: [], choiceGroup: [] };
-
-  const alwaysGranted = ids.alwaysGranted
-    .map(lookupAbilityById)
-    .filter((entry): entry is ClassAbilityBookEntry => entry !== null);
-  const choiceGroup = ids.choiceGroup
-    .map(lookupAbilityById)
-    .filter((entry): entry is ClassAbilityBookEntry => entry !== null);
-
-  return { alwaysGranted, choiceGroup };
 };

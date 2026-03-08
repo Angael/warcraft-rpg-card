@@ -1,8 +1,8 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
 import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
-import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
+import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
 import {
   isAbilitySchoolId,
   isClassId,

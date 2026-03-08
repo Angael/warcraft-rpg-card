@@ -1,3 +1,8 @@
+/**
+ * Why: provide normalized Warcraft race/class name lookup tables.
+ * Use in: import flows and UI that maps external names back to canonical IDs.
+ * Keep out: gameplay calculations and persisted character state changes.
+ */
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { normalizeLabel } from "@/lib/idUtils";

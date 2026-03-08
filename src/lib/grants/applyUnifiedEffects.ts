@@ -1,3 +1,8 @@
+/**
+ * Why: apply unified grant effects onto a character in one deterministic place.
+ * Use in: path, talent, and quest reward application flows.
+ * Keep out: grant source lookup policy and UI behavior.
+ */
 import type { Character } from "@/types/character";
 import {
   CHARACTERISTICS,

@@ -2,12 +2,6 @@ import {
   AbilityBookBrowser,
   type AbilityBookCandidate,
 } from "@/components/abilities/AbilityBookBrowser";
-import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
-import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
-import {
-  getRaceAbilityBook,
-  getRaceOrigins,
-} from "@/data/abilities/races/raceAbilityBook";
 import { CLASS_NAME } from "@/data/classes";
 import {
   type AbilityDraft,
@@ -18,6 +12,12 @@ import {
   toStoredAbility,
 } from "@/domain/abilities/editor";
 import { resolveAbility } from "@/lib/abilityCatalog";
+import { getClassAbilityBook } from "@/lib/classAbilityBook";
+import {
+  getRaceAbilityBook,
+  getRaceOrigins,
+  getRaceOriginsById,
+} from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import { CLASS_ID, isAbilitySchoolId } from "@/types/enums";
 import {

@@ -1,3 +1,8 @@
+/**
+ * Why: build runtime race/origin ability books with generated IDs and lookup helpers.
+ * Use in: wizard, tabs, ability catalog, and tests that resolve race-origin abilities.
+ * Keep out: raw race book source data and unrelated presentation logic.
+ */
 import { RACE_ABILITY_BOOK_BY_ID as RAW_RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/books";
 import type {
   RaceAbilityBook,
@@ -98,9 +103,3 @@ export const getRaceAbilityBook = (raceId: string): RaceAbilityBook | null =>
 
 export const getRaceNameById = (raceId: string): string | null =>
   RACE_NAME[raceId as keyof typeof RACE_NAME] ?? null;
-
-export type {
-  RaceAbilityBook,
-  RaceAbilityBookEntry,
-  RaceOriginAbilityBook,
-} from "@/data/abilities/races/types";

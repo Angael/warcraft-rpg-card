@@ -1,10 +1,15 @@
-import { getClassStartingData } from "@/data/starting/classStartingData";
+/**
+ * Why: compute PU spending summaries and detailed allocation breakdowns.
+ * Use in: skill point and progression summary UI.
+ * Keep out: component rendering and store mutation logic.
+ */
 import { resolveAbility } from "@/lib/abilityCatalog";
 import {
   type AlchemyRecipePuEntry,
   calculateAlchemyRecipePuSpending,
 } from "@/lib/alchemy/freeRecipes";
 import { calculateTotalBasicPU } from "@/lib/calculations";
+import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 

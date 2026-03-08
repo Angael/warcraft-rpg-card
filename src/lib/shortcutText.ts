@@ -1,3 +1,8 @@
+/**
+ * Why: parse and highlight shortcut markers inside Warcraft RPG text blocks.
+ * Use in: text-rendering components that show handbook-derived descriptions.
+ * Keep out: tooltip copy and unrelated formatting logic.
+ */
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 
 export type AdvancedShortcutToken = "MBB" | "MBS" | "SM" | "UM";
