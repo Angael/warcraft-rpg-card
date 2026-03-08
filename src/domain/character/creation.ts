@@ -17,7 +17,8 @@ import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEf
 import { applyGrantBundle } from "@/lib/grants/engine";
 import {
   clampSkillRank,
-  getSkillReferenceByName,
+  getSkillNameByKey,
+  getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
 import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
@@ -116,7 +117,7 @@ export const mapSkillRanks = (
 ): NonNullable<UnifiedGrantEffects["skillRanks"]> =>
   skills
     .map((entry) => {
-      const reference = getSkillReferenceByName(entry.name);
+      const reference = getSkillReferenceByKey(entry.skillKey);
       if (!reference) return null;
       const rank = clampSkillRank(reference, entry.rank);
       const previousRank = characterSkills[reference.key]?.rank ?? 0;
@@ -212,7 +213,9 @@ export const createCharacterFromWizardInput = (
               input.advancedChoiceIdx
             ] ?? []
           )
-            .map((entry) => `${entry.name} (${entry.rank})`)
+            .map(
+              (entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`,
+            )
             .join(", ")
         : "",
       freePUBasic: input.classStartingData?.freePUBasic ?? 0,

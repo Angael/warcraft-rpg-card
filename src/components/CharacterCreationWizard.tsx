@@ -42,6 +42,7 @@ import {
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { toEntityId } from "@/lib/idUtils";
+import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import {
   WOW_CLASS_NAMES_BY_ID,
   WOW_RACE_NAMES_BY_ID,
@@ -153,12 +154,12 @@ function BonusPreview({
         <Group gap={6} mb={4}>
           {skills.map((sg) => (
             <Badge
-              key={`${sg.name}:${sg.rank}`}
+              key={`${sg.skillKey}:${sg.rank}`}
               color="teal"
               variant="light"
               size="sm"
             >
-              {sg.name} ({sg.rank})
+              {getSkillNameByKey(sg.skillKey)} ({sg.rank})
             </Badge>
           ))}
         </Group>
@@ -261,7 +262,9 @@ function ClassAdvancedSkillChoice({
             <Radio
               key={idx}
               value={String(idx)}
-              label={group.map((sg) => `${sg.name} (${sg.rank})`).join(", ")}
+              label={group
+                .map((sg) => `${getSkillNameByKey(sg.skillKey)} (${sg.rank})`)
+                .join(", ")}
             />
           ))}
         </Stack>

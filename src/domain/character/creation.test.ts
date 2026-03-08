@@ -67,8 +67,8 @@ describe("character creation helpers", () => {
 
   it("maps skill grants to skill keys and skips weaker duplicates", () => {
     const mapped = mapSkillRanks({ parada: { rank: 1 } }, [
-      { name: "Parada", rank: 1 },
-      { name: "Sztuki Walki", rank: 2 },
+      { skillKey: "parada", rank: 1 },
+      { skillKey: "sztuki-walki", rank: 2 },
     ]);
 
     expect(mapped).toEqual([

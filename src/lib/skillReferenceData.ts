@@ -420,6 +420,8 @@ export const getSkillReferenceByName = (name: string): SkillReference | null =>
   SKILL_REFERENCE_BY_NAME.get(name) ?? null;
 export const getSkillReferenceByKey = (key: string): SkillReference | null =>
   SKILL_REFERENCE_BY_KEY.get(key) ?? null;
+export const getSkillNameByKey = (key: string): string =>
+  getSkillReferenceByKey(key)?.name ?? key;
 
 export const createDefaultSkillsByKey = (): SkillsByKey =>
   Object.fromEntries(SKILL_REFERENCES.map((skill) => [skill.key, { rank: 0 }]));

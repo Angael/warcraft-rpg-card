@@ -190,3 +190,7 @@ Scope: repo review for LLM navigability, not product correctness.
   - `postcss.config.cjs`
   - Tailwind import from `src/index.css`
 - removed unused package deps tied to deleted residue from `package.json`
+- stage 7 done: starting race/class skill grants converted from display names to `skillKey`
+- `starting/classStartingData.ts` and `starting/raceStartingData.ts` are now ID-first data, not name-keyed data
+- wizard/class summary UIs now resolve labels at render time via `getSkillNameByKey(...)`
+- creation grant mapping now reads `skillKey` directly instead of re-looking up by localized display name

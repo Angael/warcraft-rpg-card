@@ -31,6 +31,7 @@ import {
   replacePathDecisionRecord,
   rollbackPathDecisionRecord,
 } from "@/lib/classPathDecisions";
+import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
 import type {
@@ -57,7 +58,9 @@ interface ModalState {
 }
 
 const buildSkillGroupKey = (skills: SkillGrant[]): string =>
-  skills.map((entry) => `${entry.name} (${entry.rank})`).join(", ");
+  skills
+    .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
+    .join(", ");
 
 export function ClassTab() {
   const character = useCharacterStore((state) => state.character);
