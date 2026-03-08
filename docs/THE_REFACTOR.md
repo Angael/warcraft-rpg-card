@@ -218,3 +218,34 @@ Scope: repo review for LLM navigability, not product correctness.
 - stage 11 done: alchemy quest completion logic collapsed into one named store-local helper
 - `setAlchemyQuestCompleted` no longer owns a long inline apply/rollback branch inside the store body
 - kept local to `characterStore.ts` to avoid pushing more one-use code into `domain/`
+- stage 12 done: reverted Immer from small Zustand stores where it added syntax but not clarity
+- reverted to plain Zustand in:
+  - `src/store/uiStore.ts`
+  - `src/store/useAuthStore.ts`
+  - `src/store/noteEditorModalStore.ts`
+  - `src/store/firestoreCharacterRepository.ts`
+- rule tightened:
+  - keep Immer where nested mutation noise is real (`characterStore`, grant/mutation internals)
+  - keep plain Zustand where state is flat and `set({ ... })` is shorter
+- persist middleware review:
+  - yes, Zustand `persist` can clean up localStorage wiring in `characterStore.ts`
+  - no, it cannot replace `src/domain/character/persistence.ts`
+  - reason: current boundary does more than storage:
+    - tolerant raw/envelope parsing
+    - legacy repair
+    - normalization/reconciliation
+    - explicit JSON import/export
+  - best-case use of `persist` here:
+    - persist only `character`
+    - keep custom serializer/deserializer around `storage` / `merge` / `onRehydrateStorage`
+  - read: moderate readability win for store shell, not a large simplification overall
+- stage 13 done: `characterStore.ts` now uses Zustand `persist` middleware for the standard localStorage path
+- kept `src/domain/character/persistence.ts` as the real compatibility wall
+- shape:
+  - Zustand `persist` owns hydration/write lifecycle
+  - custom persist storage delegates to `loadCharacterFromStorage()` / `saveCharacterToStorage()`
+  - legacy parse/repair/normalize logic stays outside the store
+- result:
+  - more standard Zustand structure
+  - no duplicate inline load/save wiring in store body
+  - compatibility logic not pushed into middleware callbacks

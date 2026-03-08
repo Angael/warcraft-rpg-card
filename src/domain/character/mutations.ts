@@ -20,22 +20,10 @@ import type {
   Resource,
   Weapon,
 } from "@/types/schemas";
+import { produce } from "immer";
 
 type TrackedResourceKey = "health" | "energy" | "stamina";
 type AlchemyInventoryItemKind = "ingredient" | "potion";
-
-const replaceAtIndex = <T>(
-  items: readonly T[],
-  index: number,
-  next: T,
-): T[] => {
-  const updated = [...items];
-  updated[index] = next;
-  return updated;
-};
-
-const removeAtIndex = <T>(items: readonly T[], index: number): T[] =>
-  items.filter((_, itemIndex) => itemIndex !== index);
 
 const buildAlchemyInventoryItemName = (
   kind: AlchemyInventoryItemKind,
@@ -44,7 +32,7 @@ const buildAlchemyInventoryItemName = (
   kind === "ingredient" ? `Składnik: ${label}` : `Mikstura: ${label}`;
 
 const syncInventoryQuantityForAlchemyItem = (
-  items: readonly Item[],
+  items: Item[],
   kind: AlchemyInventoryItemKind,
   itemId: string,
   label: string,
@@ -56,19 +44,24 @@ const syncInventoryQuantityForAlchemyItem = (
   const description = `Auto-sync alchemii (${itemId})`;
   const existingIndex = items.findIndex((entry) => entry.name === targetName);
 
-  if (normalizedQuantity <= 0) {
-    if (existingIndex < 0) return [...items];
-    return removeAtIndex(items, existingIndex);
-  }
+  return produce(items, (draft) => {
+    if (normalizedQuantity <= 0) {
+      if (existingIndex >= 0) draft.splice(existingIndex, 1);
+      return;
+    }
 
-  const nextItem: Item = {
-    name: targetName,
-    quantity: normalizedQuantity,
-    weight,
-    description,
-  };
-  if (existingIndex < 0) return [...items, nextItem];
-  return replaceAtIndex(items, existingIndex, nextItem);
+    const nextItem: Item = {
+      name: targetName,
+      quantity: normalizedQuantity,
+      weight,
+      description,
+    };
+    if (existingIndex < 0) {
+      draft.push(nextItem);
+      return;
+    }
+    draft[existingIndex] = nextItem;
+  });
 };
 
 export const updateTrackedResource = (
@@ -93,16 +86,9 @@ export const updateTrackedResource = (
     normalizedUpdates.max = currentMax;
   }
 
-  return {
-    ...character,
-    resources: {
-      ...character.resources,
-      [resource]: {
-        ...character.resources[resource],
-        ...normalizedUpdates,
-      },
-    },
-  };
+  return produce(character, (draft) => {
+    Object.assign(draft.resources[resource], normalizedUpdates);
+  });
 };
 
 export const updatePreparationPoints = (
@@ -114,13 +100,9 @@ export const updatePreparationPoints = (
     character.resources.maxPreparationPoints,
   );
 
-  return {
-    ...character,
-    resources: {
-      ...character.resources,
-      preparationPoints: Math.min(normalizedPoints, maxPoints),
-    },
-  };
+  return produce(character, (draft) => {
+    draft.resources.preparationPoints = Math.min(normalizedPoints, maxPoints);
+  });
 };
 
 export const updateDestinyPoints = (
@@ -132,13 +114,9 @@ export const updateDestinyPoints = (
     character.resources.maxDestinyPoints,
   );
 
-  return {
-    ...character,
-    resources: {
-      ...character.resources,
-      destinyPoints: Math.min(normalizedPoints, maxPoints),
-    },
-  };
+  return produce(character, (draft) => {
+    draft.resources.destinyPoints = Math.min(normalizedPoints, maxPoints);
+  });
 };
 
 export const updateEnergyResourceName = (
@@ -150,31 +128,21 @@ export const updateEnergyResourceName = (
   const shouldResetCurrentToZero =
     nextName.toLocaleLowerCase("pl-PL") === "gniew";
 
-  return {
-    ...character,
-    resources: {
-      ...character.resources,
-      energyName: nextName,
-      energy: {
-        ...character.resources.energy,
-        current: shouldResetCurrentToZero
-          ? 0
-          : character.resources.energy.current,
-      },
-    },
-  };
+  return produce(character, (draft) => {
+    draft.resources.energyName = nextName;
+    if (shouldResetCurrentToZero) {
+      draft.resources.energy.current = 0;
+    }
+  });
 };
 
 export const updateOtherResource = (
   character: Character,
   updates: Partial<{ name: string; current: number; max: number }>,
-): Character => ({
-  ...character,
-  resources: {
-    ...character.resources,
-    other: { ...character.resources.other, ...updates },
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    Object.assign(draft.resources.other, updates);
+  });
 
 export const setSkillRank = (
   character: Character,
@@ -190,13 +158,9 @@ export const setSkillRank = (
     Math.max(0, Math.floor(Number(rank) || 0)),
   );
 
-  return {
-    ...character,
-    skills: {
-      ...character.skills,
-      [key]: { rank: normalizedRank },
-    },
-  };
+  return produce(character, (draft) => {
+    draft.skills[key] = { rank: normalizedRank };
+  });
 };
 
 export const setAlchemyRecipeKnown = (
@@ -217,120 +181,83 @@ export const setAlchemyRecipeKnown = (
       : previous.filter((id) => id !== recipeId),
   );
 
-  return {
-    ...character,
-    alchemy: {
-      ...character.alchemy,
-      knownRecipeIds,
-    },
-  };
+  return produce(character, (draft) => {
+    draft.alchemy.knownRecipeIds = knownRecipeIds;
+  });
 };
 
-export const addWeapon = (character: Character, weapon: Weapon): Character => ({
-  ...character,
-  weapons: [...character.weapons, weapon],
-});
+export const addWeapon = (character: Character, weapon: Weapon): Character =>
+  produce(character, (draft) => {
+    draft.weapons.push(weapon);
+  });
 
 export const updateWeapon = (
   character: Character,
   index: number,
   weapon: Weapon,
-): Character => ({
-  ...character,
-  weapons: replaceAtIndex(character.weapons, index, weapon),
-});
+): Character =>
+  produce(character, (draft) => {
+    draft.weapons[index] = weapon;
+  });
 
-export const removeWeapon = (
-  character: Character,
-  index: number,
-): Character => ({
-  ...character,
-  weapons: removeAtIndex(character.weapons, index),
-});
+export const removeWeapon = (character: Character, index: number): Character =>
+  produce(character, (draft) => {
+    draft.weapons.splice(index, 1);
+  });
 
-export const addArmor = (
-  character: Character,
-  armor: ArmorPiece,
-): Character => ({
-  ...character,
-  equipment: {
-    ...character.equipment,
-    armor: [...character.equipment.armor, armor],
-  },
-});
+export const addArmor = (character: Character, armor: ArmorPiece): Character =>
+  produce(character, (draft) => {
+    draft.equipment.armor.push(armor);
+  });
 
 export const updateArmor = (
   character: Character,
   index: number,
   armor: ArmorPiece,
-): Character => ({
-  ...character,
-  equipment: {
-    ...character.equipment,
-    armor: replaceAtIndex(character.equipment.armor, index, armor),
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    draft.equipment.armor[index] = armor;
+  });
 
-export const removeArmor = (
-  character: Character,
-  index: number,
-): Character => ({
-  ...character,
-  equipment: {
-    ...character.equipment,
-    armor: removeAtIndex(character.equipment.armor, index),
-  },
-});
+export const removeArmor = (character: Character, index: number): Character =>
+  produce(character, (draft) => {
+    draft.equipment.armor.splice(index, 1);
+  });
 
-export const addItem = (character: Character, item: Item): Character => ({
-  ...character,
-  equipment: {
-    ...character.equipment,
-    items: [...character.equipment.items, item],
-  },
-});
+export const addItem = (character: Character, item: Item): Character =>
+  produce(character, (draft) => {
+    draft.equipment.items.push(item);
+  });
 
 export const updateItem = (
   character: Character,
   index: number,
   item: Item,
-): Character => ({
-  ...character,
-  equipment: {
-    ...character.equipment,
-    items: replaceAtIndex(character.equipment.items, index, item),
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    draft.equipment.items[index] = item;
+  });
 
-export const removeItem = (character: Character, index: number): Character => ({
-  ...character,
-  equipment: {
-    ...character.equipment,
-    items: removeAtIndex(character.equipment.items, index),
-  },
-});
+export const removeItem = (character: Character, index: number): Character =>
+  produce(character, (draft) => {
+    draft.equipment.items.splice(index, 1);
+  });
 
 export const updateCurrency = (
   character: Character,
   currency: Partial<{ gold: number; silver: number; copper: number }>,
-): Character => ({
-  ...character,
-  equipment: {
-    ...character.equipment,
-    currency: { ...character.equipment.currency, ...currency },
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    Object.assign(draft.equipment.currency, currency);
+  });
 
 export const updateInventoryNotes = (
   character: Character,
   notes: string,
-): Character => ({
-  ...character,
-  equipment: {
-    ...character.equipment,
-    inventoryNotes: notes,
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    draft.equipment.inventoryNotes = notes;
+  });
 
 export const setAlchemyIngredientStock = (
   character: Character,
@@ -341,32 +268,24 @@ export const setAlchemyIngredientStock = (
   if (!ingredient) return character;
 
   const normalizedQuantity = Math.max(0, Math.floor(quantity));
-  const ingredientStockById = {
-    ...character.alchemy.ingredientStockById,
-    [ingredientId]: normalizedQuantity,
-  };
-  if (normalizedQuantity <= 0) {
-    delete ingredientStockById[ingredientId];
-  }
+  const nextCharacter = produce(character, (draft) => {
+    if (normalizedQuantity <= 0) {
+      delete draft.alchemy.ingredientStockById[ingredientId];
+    } else {
+      draft.alchemy.ingredientStockById[ingredientId] = normalizedQuantity;
+    }
 
-  return applyDerivedFields({
-    ...character,
-    alchemy: {
-      ...character.alchemy,
-      ingredientStockById,
-    },
-    equipment: {
-      ...character.equipment,
-      items: syncInventoryQuantityForAlchemyItem(
-        character.equipment.items,
-        "ingredient",
-        ingredient.id,
-        ingredient.name,
-        normalizedQuantity,
-        0.05,
-      ),
-    },
+    draft.equipment.items = syncInventoryQuantityForAlchemyItem(
+      draft.equipment.items,
+      "ingredient",
+      ingredient.id,
+      ingredient.name,
+      normalizedQuantity,
+      0.05,
+    );
   });
+
+  return applyDerivedFields(nextCharacter);
 };
 
 export const setAlchemyBrewedPotionStock = (
@@ -378,32 +297,24 @@ export const setAlchemyBrewedPotionStock = (
   if (!recipe) return character;
 
   const normalizedQuantity = Math.max(0, Math.floor(quantity));
-  const brewedPotionStockByRecipeId = {
-    ...character.alchemy.brewedPotionStockByRecipeId,
-    [recipeId]: normalizedQuantity,
-  };
-  if (normalizedQuantity <= 0) {
-    delete brewedPotionStockByRecipeId[recipeId];
-  }
+  const nextCharacter = produce(character, (draft) => {
+    if (normalizedQuantity <= 0) {
+      delete draft.alchemy.brewedPotionStockByRecipeId[recipeId];
+    } else {
+      draft.alchemy.brewedPotionStockByRecipeId[recipeId] = normalizedQuantity;
+    }
 
-  return applyDerivedFields({
-    ...character,
-    alchemy: {
-      ...character.alchemy,
-      brewedPotionStockByRecipeId,
-    },
-    equipment: {
-      ...character.equipment,
-      items: syncInventoryQuantityForAlchemyItem(
-        character.equipment.items,
-        "potion",
-        recipe.id,
-        recipe.name,
-        normalizedQuantity,
-        recipe.weight ?? 0.25,
-      ),
-    },
+    draft.equipment.items = syncInventoryQuantityForAlchemyItem(
+      draft.equipment.items,
+      "potion",
+      recipe.id,
+      recipe.name,
+      normalizedQuantity,
+      recipe.weight ?? 0.25,
+    );
   });
+
+  return applyDerivedFields(nextCharacter);
 };
 
 export const brewAlchemyRecipe = (
@@ -415,201 +326,155 @@ export const brewAlchemyRecipe = (
   if (!recipe) return character;
 
   const normalizedQuantity = Math.max(1, Math.floor(quantity));
-  const ingredientStockById = { ...character.alchemy.ingredientStockById };
-  const brewedPotionStockByRecipeId = {
-    ...character.alchemy.brewedPotionStockByRecipeId,
-  };
-  let items = [...character.equipment.items];
+  const nextCharacter = produce(character, (draft) => {
+    for (const entry of recipe.ingredients) {
+      const sourceRecipe = ALCHEMY_RECIPES_BY_ID[entry.ingredientId];
+      if (sourceRecipe) {
+        const previousPotion =
+          draft.alchemy.brewedPotionStockByRecipeId[entry.ingredientId] ?? 0;
+        const nextPotion = Math.max(
+          0,
+          previousPotion - entry.amount * normalizedQuantity,
+        );
+        if (nextPotion <= 0) {
+          delete draft.alchemy.brewedPotionStockByRecipeId[entry.ingredientId];
+        } else {
+          draft.alchemy.brewedPotionStockByRecipeId[entry.ingredientId] =
+            nextPotion;
+        }
 
-  for (const entry of recipe.ingredients) {
-    const sourceRecipe = ALCHEMY_RECIPES_BY_ID[entry.ingredientId];
-    if (sourceRecipe) {
-      const previousPotion =
-        brewedPotionStockByRecipeId[entry.ingredientId] ?? 0;
-      const nextPotion = Math.max(
+        draft.equipment.items = syncInventoryQuantityForAlchemyItem(
+          draft.equipment.items,
+          "potion",
+          sourceRecipe.id,
+          sourceRecipe.name,
+          nextPotion,
+          sourceRecipe.weight ?? 0.25,
+        );
+        continue;
+      }
+
+      const previousIngredient =
+        draft.alchemy.ingredientStockById[entry.ingredientId] ?? 0;
+      const nextIngredient = Math.max(
         0,
-        previousPotion - entry.amount * normalizedQuantity,
+        previousIngredient - entry.amount * normalizedQuantity,
       );
-      if (nextPotion <= 0)
-        delete brewedPotionStockByRecipeId[entry.ingredientId];
-      else brewedPotionStockByRecipeId[entry.ingredientId] = nextPotion;
+      if (nextIngredient <= 0) {
+        delete draft.alchemy.ingredientStockById[entry.ingredientId];
+      } else {
+        draft.alchemy.ingredientStockById[entry.ingredientId] = nextIngredient;
+      }
 
-      items = syncInventoryQuantityForAlchemyItem(
-        items,
-        "potion",
-        sourceRecipe.id,
-        sourceRecipe.name,
-        nextPotion,
-        sourceRecipe.weight ?? 0.25,
+      const ingredient = ALCHEMY_INGREDIENTS_BY_ID[entry.ingredientId];
+      if (!ingredient) continue;
+      draft.equipment.items = syncInventoryQuantityForAlchemyItem(
+        draft.equipment.items,
+        "ingredient",
+        ingredient.id,
+        ingredient.name,
+        nextIngredient,
+        0.05,
       );
-      continue;
     }
 
-    const previousIngredient = ingredientStockById[entry.ingredientId] ?? 0;
-    const nextIngredient = Math.max(
-      0,
-      previousIngredient - entry.amount * normalizedQuantity,
+    draft.alchemy.brewedPotionStockByRecipeId[recipe.id] =
+      (draft.alchemy.brewedPotionStockByRecipeId[recipe.id] ?? 0) +
+      normalizedQuantity;
+    draft.equipment.items = syncInventoryQuantityForAlchemyItem(
+      draft.equipment.items,
+      "potion",
+      recipe.id,
+      recipe.name,
+      draft.alchemy.brewedPotionStockByRecipeId[recipe.id],
+      recipe.weight ?? 0.25,
     );
-    if (nextIngredient <= 0) delete ingredientStockById[entry.ingredientId];
-    else ingredientStockById[entry.ingredientId] = nextIngredient;
-
-    const ingredient = ALCHEMY_INGREDIENTS_BY_ID[entry.ingredientId];
-    if (!ingredient) continue;
-    items = syncInventoryQuantityForAlchemyItem(
-      items,
-      "ingredient",
-      ingredient.id,
-      ingredient.name,
-      nextIngredient,
-      0.05,
-    );
-  }
-
-  brewedPotionStockByRecipeId[recipe.id] =
-    (brewedPotionStockByRecipeId[recipe.id] ?? 0) + normalizedQuantity;
-  items = syncInventoryQuantityForAlchemyItem(
-    items,
-    "potion",
-    recipe.id,
-    recipe.name,
-    brewedPotionStockByRecipeId[recipe.id],
-    recipe.weight ?? 0.25,
-  );
-
-  return applyDerivedFields({
-    ...character,
-    alchemy: {
-      ...character.alchemy,
-      brewedPotionStockByRecipeId,
-      ingredientStockById,
-    },
-    equipment: {
-      ...character.equipment,
-      items,
-    },
   });
+
+  return applyDerivedFields(nextCharacter);
 };
 
 export const addAlchemyHerbalismPrepSpent = (
   character: Character,
   amount: number,
 ): Character =>
-  applyDerivedFields({
-    ...character,
-    alchemy: {
-      ...character.alchemy,
-      herbalismPrepSpentTotal:
-        character.alchemy.herbalismPrepSpentTotal +
-        Math.max(0, Math.floor(amount)),
-    },
-  });
+  applyDerivedFields(
+    produce(character, (draft) => {
+      draft.alchemy.herbalismPrepSpentTotal += Math.max(0, Math.floor(amount));
+    }),
+  );
 
 export const setAlchemyHerbalismPrepSpentTotal = (
   character: Character,
   amount: number,
 ): Character =>
-  applyDerivedFields({
-    ...character,
-    alchemy: {
-      ...character.alchemy,
-      herbalismPrepSpentTotal: Math.max(0, Math.floor(amount)),
-    },
-  });
+  applyDerivedFields(
+    produce(character, (draft) => {
+      draft.alchemy.herbalismPrepSpentTotal = Math.max(0, Math.floor(amount));
+    }),
+  );
 
 export const updateAlchemyPreparationPoints = (
   character: Character,
   points: number,
 ): Character =>
-  applyDerivedFields({
-    ...character,
-    alchemy: {
-      ...character.alchemy,
-      alchemyPreparationPoints: Math.max(0, Math.floor(points || 0)),
-    },
-  });
+  applyDerivedFields(
+    produce(character, (draft) => {
+      draft.alchemy.alchemyPreparationPoints = Math.max(
+        0,
+        Math.floor(points || 0),
+      );
+    }),
+  );
 
-export const addAbility = (
-  character: Character,
-  ability: Ability,
-): Character => ({
-  ...character,
-  abilities: {
-    ...character.abilities,
-    abilities: [...character.abilities.abilities, ability],
-  },
-});
+export const addAbility = (character: Character, ability: Ability): Character =>
+  produce(character, (draft) => {
+    draft.abilities.abilities.push(ability);
+  });
 
 export const updateAbility = (
   character: Character,
   index: number,
   ability: Ability,
-): Character => ({
-  ...character,
-  abilities: {
-    ...character.abilities,
-    abilities: replaceAtIndex(character.abilities.abilities, index, ability),
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    draft.abilities.abilities[index] = ability;
+  });
 
-export const removeAbility = (
-  character: Character,
-  index: number,
-): Character => ({
-  ...character,
-  abilities: {
-    ...character.abilities,
-    abilities: removeAtIndex(character.abilities.abilities, index),
-  },
-});
+export const removeAbility = (character: Character, index: number): Character =>
+  produce(character, (draft) => {
+    draft.abilities.abilities.splice(index, 1);
+  });
 
 export const addPermanentBonus = (
   character: Character,
   bonus: PermanentBonus,
-): Character => ({
-  ...character,
-  abilities: {
-    ...character.abilities,
-    permanentBonuses: [...character.abilities.permanentBonuses, bonus],
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    draft.abilities.permanentBonuses.push(bonus);
+  });
 
 export const updatePermanentBonus = (
   character: Character,
   index: number,
   bonus: PermanentBonus,
-): Character => ({
-  ...character,
-  abilities: {
-    ...character.abilities,
-    permanentBonuses: replaceAtIndex(
-      character.abilities.permanentBonuses,
-      index,
-      bonus,
-    ),
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    draft.abilities.permanentBonuses[index] = bonus;
+  });
 
 export const removePermanentBonus = (
   character: Character,
   index: number,
-): Character => ({
-  ...character,
-  abilities: {
-    ...character.abilities,
-    permanentBonuses: removeAtIndex(
-      character.abilities.permanentBonuses,
-      index,
-    ),
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    draft.abilities.permanentBonuses.splice(index, 1);
+  });
 
 export const updateBumBonusFromEquipment = (
   character: Character,
   value: number,
-): Character => ({
-  ...character,
-  abilities: {
-    ...character.abilities,
-    bumBonusFromEquipment: normalizeResourceValue(value),
-  },
-});
+): Character =>
+  produce(character, (draft) => {
+    draft.abilities.bumBonusFromEquipment = normalizeResourceValue(value);
+  });

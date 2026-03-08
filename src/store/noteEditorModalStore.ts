@@ -10,10 +10,6 @@ interface NoteEditorModalState {
 export const useNoteEditorModalStore = create<NoteEditorModalState>((set) => ({
   isOpen: false,
   editingNoteId: null,
-  open: (noteId) =>
-    set({
-      isOpen: true,
-      editingNoteId: noteId ?? null,
-    }),
-  close: () => set({ isOpen: false }),
+  open: (noteId) => set({ isOpen: true, editingNoteId: noteId ?? null }),
+  close: () => set({ isOpen: false, editingNoteId: null }),
 }));
