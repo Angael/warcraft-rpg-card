@@ -3,16 +3,15 @@
 ## Tech Stack
 
 - **Framework**: Vite + React 19 + TypeScript
-- **UI**: Mantine UI 8.x + Tailwind CSS 4.x (for utilities only)
-- **State Management**: Zustand
+- **UI**: Mantine UI 8.x + CSS Modules
+- **State Management**: Zustand (`persist` on the main character store)
 - **Validation**: arktype (not zod)
 - **Package Manager**: **pnpm** (always use pnpm, never npm or yarn)
 
 ## Important Notes
 
 - Using Mantine UI 8.x for components (NOT shadcn/ui)
-- Tailwind CSS 4.x for utility classes only (spacing, flex, etc.)
-- PostCSS configured with `postcss-preset-mantine` and `postcss-simple-vars`
+- Styling is mostly Mantine props + CSS Modules
 - All components wrapped in `MantineProvider`
 - All UI text is in **Polish only** — no English translations in the interface
 
@@ -51,12 +50,11 @@ src/
       classes/classAbilityBook.ts  # Class ability book (isStarter markers)
       races/raceAbilityBook.ts     # Race ability book with origins
   store/
-    characterStore.ts    # Zustand store — single character, debounced localStorage
+    characterStore.ts    # Main Zustand store — single character, persist-backed localStorage
   lib/
     calculations.ts      # All game formulas (XP, health, energy, movement, etc.)
     grants/engine.ts     # Canonical grant ledger engine
     grants/applyUnifiedEffects.ts # Applies resolved grant effects to character state
-    utils.ts             # cn() helper
   types/
     enums.ts             # Characteristics, races, classes, sizes
     character.ts         # Character interface (includes isCreated flag), defaults, validation
@@ -71,7 +69,7 @@ src/
       index.ts           # Re-exports all schemas
   App.tsx                # Main app — gates tabs behind isCreated, shows wizard or tabs
   main.tsx               # Entry point
-  index.css              # Global styles with Tailwind directives
+  index.css              # Global styles
 ```
 
 ## Architecture
@@ -94,9 +92,9 @@ src/
 
 ### State Management
 - Single Zustand store (`useCharacterStore`) holds all character data
-- Debounced localStorage saves (500ms) with visual save status indicator
+- Standard Zustand `persist` for localStorage, plus custom load/repair/normalize boundary in `src/domain/character/persistence.ts`
 - Store functions are stable references — pass directly to child components, no useCallback wrappers needed
-- Migration logic in `loadFromStorage()` handles missing fields from schema changes
+- Compatibility logic lives outside the store, in the persistence boundary
 
 ### Game Formulas (src/lib/calculations.ts)
 - **Health**: `floor(STA/5) + floor(level*STA/20) + size_modifier`
@@ -114,7 +112,7 @@ WS (Walka Wręcz), BS (Strzelnictwo), STR (Siła), AGY (Zręczność), STA (Żyw
 Each has 5 sub-values: base, bonus, development, equipment, temporary
 
 ### Data Persistence
-- Auto-save to localStorage with debounce (500ms)
+- Auto-save to localStorage via Zustand `persist`
 - JSON export (downloads file)
 - JSON import (FileButton + validation)
 - Reset with confirmation modal

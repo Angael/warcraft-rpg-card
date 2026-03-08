@@ -89,6 +89,7 @@ import type {
 } from "@/types/schemas";
 import { notifications } from "@mantine/notifications";
 import debounce from "debounce";
+import { produce } from "immer";
 import { create } from "zustand";
 import {
   type PersistStorage,
@@ -208,20 +209,7 @@ const toggleAlchemyQuestCompletion = (
     character.alchemy.completedQuestIds.includes(questId);
   if (completed === alreadyCompleted) return character;
 
-  let nextCharacter = { ...character };
-  const completedQuestIds = completed
-    ? [...nextCharacter.alchemy.completedQuestIds, questId]
-    : nextCharacter.alchemy.completedQuestIds.filter((id) => id !== questId);
-  const unlockedPerkIds = completed
-    ? quest.reward?.perkId &&
-      !nextCharacter.alchemy.unlockedPerkIds.includes(quest.reward.perkId)
-      ? [...nextCharacter.alchemy.unlockedPerkIds, quest.reward.perkId]
-      : [...nextCharacter.alchemy.unlockedPerkIds]
-    : quest.reward?.perkId
-      ? nextCharacter.alchemy.unlockedPerkIds.filter(
-          (perkId) => perkId !== quest.reward?.perkId,
-        )
-      : [...nextCharacter.alchemy.unlockedPerkIds];
+  let nextCharacter = character;
 
   if (completed) {
     const effects: UnifiedGrantEffects = quest.reward?.grantEffects ?? {};
@@ -243,14 +231,30 @@ const toggleAlchemyQuestCompletion = (
     nextCharacter = rollbackCharacterGrantSource(nextCharacter, questId);
   }
 
-  return applyDerivedFields({
-    ...nextCharacter,
-    alchemy: {
-      ...nextCharacter.alchemy,
-      completedQuestIds,
-      unlockedPerkIds,
-    },
+  const rewardPerkId = quest.reward?.perkId;
+  const nextWithQuestFlags = produce(nextCharacter, (draft) => {
+    if (completed) {
+      draft.alchemy.completedQuestIds.push(questId);
+      if (
+        rewardPerkId &&
+        !draft.alchemy.unlockedPerkIds.includes(rewardPerkId)
+      ) {
+        draft.alchemy.unlockedPerkIds.push(rewardPerkId);
+      }
+      return;
+    }
+
+    draft.alchemy.completedQuestIds = draft.alchemy.completedQuestIds.filter(
+      (id) => id !== questId,
+    );
+    if (rewardPerkId) {
+      draft.alchemy.unlockedPerkIds = draft.alchemy.unlockedPerkIds.filter(
+        (perkId) => perkId !== rewardPerkId,
+      );
+    }
   });
+
+  return applyDerivedFields(nextWithQuestFlags);
 };
 
 const saveToStorage = (character: Character) => {
