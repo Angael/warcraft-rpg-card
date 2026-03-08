@@ -47,17 +47,10 @@ export const useFirestoreCharacterListStore =
     isFetching: false,
     lastFetchedUid: null,
     setCharacters: (characters, uid) =>
-      set({
-        characters,
-        lastFetchedUid: uid,
-      }),
+      set({ characters, lastFetchedUid: uid }),
     setFetching: (isFetching) => set({ isFetching }),
     clearCharacters: () =>
-      set({
-        characters: [],
-        isFetching: false,
-        lastFetchedUid: null,
-      }),
+      set({ characters: [], isFetching: false, lastFetchedUid: null }),
   }));
 
 /** List all saved characters (metadata) for the given uid, sorted newest first. */

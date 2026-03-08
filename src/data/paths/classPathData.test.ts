@@ -1,4 +1,7 @@
-import { CLASS_PATH_IDS_BY_CLASS, CLASS_PATH_NAME } from "@/data/classPaths";
+import {
+  CLASS_PATH_IDS_BY_CLASS,
+  CLASS_PATH_NAME,
+} from "@/data/paths/classPathCatalog";
 import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
 import { describe, expect, it } from "vitest";
 

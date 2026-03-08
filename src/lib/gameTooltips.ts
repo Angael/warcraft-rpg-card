@@ -1,3 +1,8 @@
+/**
+ * Why: centralize reusable gameplay tooltip copy.
+ * Use in: stat and skill UI that needs consistent explanatory text.
+ * Keep out: gameplay calculations and component logic.
+ */
 export const GAME_TOOLTIPS = {
   // Ogólne tooltipy (poza skillami i cechami).
   gniew:

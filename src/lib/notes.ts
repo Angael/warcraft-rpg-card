@@ -1,3 +1,8 @@
+/**
+ * Why: centralize note sorting and filtering helpers.
+ * Use in: note list UI and note-related selectors.
+ * Keep out: modal state and persistence writes.
+ */
 import type { CharacterNote } from "@/types/character";
 
 export const sortNotesByCreatedDate = (

@@ -7,22 +7,14 @@ import {
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { ResolvedDecisionCard } from "@/components/tabs/classTab/ResolvedDecisionCard";
 import { PanelHeader } from "@/components/ui/PanelHeader";
-import {
-  getRaceAbilityBook,
-  getRaceOriginsById,
-} from "@/data/abilities/races/raceAbilityBook";
-import { getClassPathNameById } from "@/data/classPaths";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
-import {
-  type SkillGrant,
-  getClassStarterAbilities,
-  getClassStartingData,
-} from "@/data/starting/classStartingData";
+import type { SkillGrant } from "@/data/starting/classStartingData";
 import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import { getClassPathNameById } from "@/lib/classPathCatalog";
 import {
   applyPathDecisionSelection,
   buildPathDecisionId,
@@ -31,6 +23,12 @@ import {
   replacePathDecisionRecord,
   rollbackPathDecisionRecord,
 } from "@/lib/classPathDecisions";
+import {
+  getClassStarterAbilities,
+  getClassStartingData,
+} from "@/lib/classStartingData";
+import { getRaceAbilityBook, getRaceOriginsById } from "@/lib/raceAbilityBook";
+import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
 import type {
@@ -57,7 +55,9 @@ interface ModalState {
 }
 
 const buildSkillGroupKey = (skills: SkillGrant[]): string =>
-  skills.map((entry) => `${entry.name} (${entry.rank})`).join(", ");
+  skills
+    .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
+    .join(", ");
 
 export function ClassTab() {
   const character = useCharacterStore((state) => state.character);

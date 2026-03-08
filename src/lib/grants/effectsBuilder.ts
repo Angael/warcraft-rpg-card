@@ -1,3 +1,8 @@
+/**
+ * Why: convert grant option definitions into concrete unified effects payloads.
+ * Use in: path and talent decision application logic.
+ * Keep out: direct character mutation and UI formatting.
+ */
 import {
   clampSkillRank,
   getSkillReferenceByKey,

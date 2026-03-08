@@ -1,3 +1,8 @@
+/**
+ * Why: initialize Firebase clients and expose shared auth/firestore instances.
+ * Use in: stores and components that need Firebase integration.
+ * Keep out: app-specific sync orchestration and UI notifications.
+ */
 import { initializeApp } from "firebase/app";
 import { GoogleAuthProvider, getAuth } from "firebase/auth";
 import { initializeFirestore, persistentLocalCache } from "firebase/firestore";

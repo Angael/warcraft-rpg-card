@@ -1,0 +1,254 @@
+import type {
+  RaceAbilityBook,
+  RaceAbilityBookEntry,
+} from "@/data/abilities/races/types";
+import type {
+  ClassStarterAbilities,
+  ClassStartingData,
+  SkillGrant,
+} from "@/data/starting/classStartingData";
+import type { RaceEntry } from "@/data/starting/raceStartingData";
+import { statLabel } from "@/domain/character/creation";
+import { getSkillNameByKey } from "@/lib/skillReferenceData";
+import type { Characteristic } from "@/types/enums";
+import { CHARACTERISTICS } from "@/types/enums";
+import { Badge, Group, Paper, Stack, Text, TextInput } from "@mantine/core";
+import { memo } from "react";
+
+function BonusPreview({
+  stats,
+  skills,
+  abilities,
+  label,
+}: {
+  stats: Partial<Record<string, number>>;
+  skills: SkillGrant[];
+  abilities: { name: string; isPassive: boolean }[];
+  label: string;
+}) {
+  const hasContent =
+    Object.keys(stats).length > 0 || skills.length > 0 || abilities.length > 0;
+  if (!hasContent) return null;
+
+  return (
+    <Paper p="sm" withBorder>
+      <Text size="sm" fw={600} mb={4}>
+        {label}
+      </Text>
+      {Object.keys(stats).length > 0 ? (
+        <Group gap={6} mb={4}>
+          {Object.entries(stats).map(([stat, bonus]) => {
+            const val = bonus ?? 0;
+            return (
+              <Badge
+                key={stat}
+                color={val > 0 ? "blue" : "red"}
+                variant="light"
+                size="sm"
+              >
+                {statLabel(stat, val)}
+              </Badge>
+            );
+          })}
+        </Group>
+      ) : null}
+      {skills.length > 0 ? (
+        <Group gap={6} mb={4}>
+          {skills.map((sg) => (
+            <Badge
+              key={`${sg.skillKey}:${sg.rank}`}
+              color="teal"
+              variant="light"
+              size="sm"
+            >
+              {getSkillNameByKey(sg.skillKey)} ({sg.rank})
+            </Badge>
+          ))}
+        </Group>
+      ) : null}
+      {abilities.length > 0 ? (
+        <Group gap={6}>
+          {abilities.map((a) => (
+            <Badge key={a.name} color="grape" variant="light" size="sm">
+              {a.name} ({a.isPassive ? "pasywna" : "aktywna"})
+            </Badge>
+          ))}
+        </Group>
+      ) : null}
+    </Paper>
+  );
+}
+
+interface WizardSummaryStepProps {
+  characterName: string;
+  setCharacterName: (value: string) => void;
+  selectedRaceName: string;
+  selectedOrigin: string;
+  selectedOriginName: string;
+  selectedClassName: string;
+  selectedPath: string;
+  selectedPathName: string;
+  baseCharacteristics: Record<Characteristic, number | null>;
+  raceData: RaceEntry | null;
+  raceAbilityBook: RaceAbilityBook | null;
+  originData: {
+    stats: Partial<Record<string, number>>;
+    skills: SkillGrant[];
+  } | null;
+  originAbilities: readonly RaceAbilityBookEntry[];
+  classStartingData: ClassStartingData | null;
+  classStarterAbilities: ClassStarterAbilities;
+  chosenStat: string;
+  chosenAbility: string;
+  advancedChoiceIdx: number;
+}
+
+export const WizardSummaryStep = memo(function WizardSummaryStep({
+  characterName,
+  setCharacterName,
+  selectedRaceName,
+  selectedOrigin,
+  selectedOriginName,
+  selectedClassName,
+  selectedPath,
+  selectedPathName,
+  baseCharacteristics,
+  raceData,
+  raceAbilityBook,
+  originData,
+  originAbilities,
+  classStartingData,
+  classStarterAbilities,
+  chosenStat,
+  chosenAbility,
+  advancedChoiceIdx,
+}: WizardSummaryStepProps) {
+  return (
+    <Stack gap="md">
+      <Text fw={700} size="lg" ta="center">
+        Podsumowanie
+      </Text>
+      <TextInput
+        label="Imię postaci"
+        placeholder="Wprowadź imię postaci"
+        value={characterName}
+        onChange={(e) => setCharacterName(e.currentTarget.value)}
+      />
+      <Paper p="md" withBorder>
+        <Stack gap="xs">
+          <Group>
+            <Text size="sm" fw={600} w={100}>
+              Imię:
+            </Text>
+            <Text size="sm">{characterName.trim() || "Nowy Bohater"}</Text>
+          </Group>
+          <Group>
+            <Text size="sm" fw={600} w={100}>
+              Rasa:
+            </Text>
+            <Text size="sm">{selectedRaceName || "—"}</Text>
+          </Group>
+          {selectedOrigin ? (
+            <Group>
+              <Text size="sm" fw={600} w={100}>
+                Pochodzenie:
+              </Text>
+              <Text size="sm">{selectedOriginName}</Text>
+            </Group>
+          ) : null}
+          <Group>
+            <Text size="sm" fw={600} w={100}>
+              Klasa:
+            </Text>
+            <Text size="sm">{selectedClassName || "—"}</Text>
+          </Group>
+          {selectedPath ? (
+            <Group>
+              <Text size="sm" fw={600} w={100}>
+                Ścieżka:
+              </Text>
+              <Text size="sm">{selectedPathName}</Text>
+            </Group>
+          ) : null}
+          <Text size="sm" fw={600} mt={6}>
+            Bazowe Cechy:
+          </Text>
+          {CHARACTERISTICS.map((characteristic) => (
+            <Group key={`summary-${characteristic}`}>
+              <Text size="sm" fw={600} w={100}>
+                {characteristic}:
+              </Text>
+              <Text size="sm">
+                {baseCharacteristics[characteristic] ?? "—"}
+              </Text>
+            </Group>
+          ))}
+        </Stack>
+      </Paper>
+
+      {raceData ? (
+        <BonusPreview
+          label={`Bonusy rasowe (${selectedRaceName})`}
+          stats={raceData.base.stats}
+          skills={raceData.base.skills}
+          abilities={
+            raceAbilityBook?.baseAbilities.map((a) => ({
+              name: a.name,
+              isPassive: a.isPassive,
+            })) ?? []
+          }
+        />
+      ) : null}
+      {originData ? (
+        <BonusPreview
+          label={`Bonusy z pochodzenia (${selectedOriginName})`}
+          stats={originData.stats}
+          skills={originData.skills}
+          abilities={originAbilities.map((a) => ({
+            name: a.name,
+            isPassive: a.isPassive,
+          }))}
+        />
+      ) : null}
+      {classStartingData ? (
+        <BonusPreview
+          label={`Bonusy klasowe (${selectedClassName})`}
+          stats={{
+            ...classStartingData.stats,
+            ...(chosenStat && classStartingData.choiceStats
+              ? {
+                  [chosenStat]:
+                    (classStartingData.stats[chosenStat] ?? 0) +
+                    classStartingData.choiceStats.bonus,
+                }
+              : {}),
+          }}
+          skills={[
+            ...classStartingData.basicSkills,
+            ...classStartingData.combatSkills,
+            ...classStartingData.advancedSkills,
+            ...(classStartingData.advancedSkillChoice
+              ? (classStartingData.advancedSkillChoice.options[
+                  advancedChoiceIdx
+                ] ?? [])
+              : []),
+          ]}
+          abilities={[
+            ...classStarterAbilities.alwaysGranted.map((a) => ({
+              name: a.name,
+              isPassive: a.isPassive,
+            })),
+            ...(chosenAbility
+              ? classStarterAbilities.choiceGroup
+                  .filter((a) => a.name === chosenAbility)
+                  .map((a) => ({
+                    name: a.name,
+                    isPassive: a.isPassive,
+                  }))
+              : []),
+          ]}
+        />
+      ) : null}
+    </Stack>
+  );
+});

@@ -1,3 +1,8 @@
+/**
+ * Why: validate brewing inputs and compute alchemy recipe ingredient requirements.
+ * Use in: alchemy UI and store actions before brewing recipes.
+ * Keep out: persistence, notifications, and component state.
+ */
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,

@@ -16,7 +16,7 @@ The app must fully support 3 specific race/class/path combinations end-to-end be
 |---|---|---|
 | Race abilities (Ludzie) | Done | `src/data/abilities/races/books/ludzie.ts` |
 | Origin abilities | Done | Origins defined in race book |
-| Class starting data | Verified | `TODO_CLASS_STARTING_DATA.md` — OK |
+| Class starting data | Verified | `src/data/starting/classStartingData.ts` — OK |
 | Class ability schools | Done | Furia, Oręż, Protekcja |
 | Path decisions (Gladiator) | Verified | All 6 levels (1/4/7/11/16/22) — OK |
 | Path abilities | Done | `src/data/abilities/paths/wojownik/gladiator.ts` |
@@ -28,7 +28,7 @@ The app must fully support 3 specific race/class/path combinations end-to-end be
 |---|---|---|
 | Race abilities (Draenei) | Done | `src/data/abilities/races/books/draenei.ts` |
 | Origin abilities | Done | Origins defined in race book |
-| Class starting data | Verified | `TODO_CLASS_STARTING_DATA.md` — OK |
+| Class starting data | Verified | `src/data/starting/classStartingData.ts` — OK |
 | Class ability schools | Done | Zabójstwo, Mistrzostwo Cieni, Walka (+Prawa Mikstur unlocked by path) |
 | Path decisions (Truciciel) | Verified | All 6 levels (1/4/9/13/16/21) — OK |
 | Path abilities | Done | `src/data/abilities/paths/lotr/truciciel.ts` |
@@ -40,7 +40,7 @@ The app must fully support 3 specific race/class/path combinations end-to-end be
 |---|---|---|
 | Race abilities (Sethrak) | Done | `src/data/abilities/races/books/sethrakowie.ts` |
 | Origin abilities | Done | Origins defined in race book |
-| Class starting data | Verified | `TODO_CLASS_STARTING_DATA.md` — OK |
+| Class starting data | Verified | `src/data/starting/classStartingData.ts` — OK |
 | Class ability schools | Done | Równowaga, Dzikość, Odnowienie |
 | Path decisions (Druid Kła) | Verified | All 6 levels (1/4/9/12/17/22) — OK |
 | Path abilities | Done | `src/data/abilities/paths/druid/druid_kla.ts` |

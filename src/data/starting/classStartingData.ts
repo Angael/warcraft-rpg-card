@@ -1,9 +1,8 @@
 import type { ClassAbilityBookEntry } from "@/data/abilities/classes/classAbilityBook";
-import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
-import { CLASS_ID, type ClassId, isClassId } from "@/types/enums";
+import { CLASS_ID, type ClassId } from "@/types/enums";
 
 export interface SkillGrant {
-  name: string;
+  skillKey: string;
   rank: number;
 }
 
@@ -41,16 +40,16 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     stats: { WS: 2, STR: 2 },
     choiceStats: { options: ["STA", "CHA"], bonus: 2 },
     basicSkills: [
-      { name: "Atletyka", rank: 2 },
-      { name: "Zastraszanie & Przesłuchiwanie", rank: 1 },
+      { skillKey: "atletyka", rank: 2 },
+      { skillKey: "zastraszanie", rank: 1 },
     ],
     freePUBasic: 3,
     combatSkills: [
-      { name: "Parada", rank: 1 },
-      { name: "Wytrzymałość", rank: 1 },
-      { name: "Sztuki Walki", rank: 1 },
+      { skillKey: "parada", rank: 1 },
+      { skillKey: "wytrzymalosc", rank: 1 },
+      { skillKey: "sztuki-walki", rank: 1 },
     ],
-    advancedSkills: [{ name: "Mistrzostwo Broni Białej (MBB)", rank: 2 }],
+    advancedSkills: [{ skillKey: "mbb", rank: 2 }],
     startingAbilities: {
       alwaysGranted: [
         "school:furia:furia_gniew",
@@ -65,19 +64,19 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     stats: { WS: 2, SPT: 2 },
     choiceStats: { options: ["STA", "CHA"], bonus: 2 },
     basicSkills: [
-      { name: "Przekonywanie & Dyplomacja", rank: 1 },
-      { name: "Jeździectwo", rank: 1 },
-      { name: "Pierwsza pomoc & Medycyna", rank: 1 },
+      { skillKey: "przekonywanie", rank: 1 },
+      { skillKey: "jezdziectwo", rank: 1 },
+      { skillKey: "pierwsza-pomoc", rank: 1 },
     ],
     freePUBasic: 3,
     combatSkills: [
-      { name: "Wytrzymałość", rank: 1 },
-      { name: "Wyczucie Aury", rank: 1 },
-      { name: "Parada", rank: 1 },
+      { skillKey: "wytrzymalosc", rank: 1 },
+      { skillKey: "wyczucie-aury", rank: 1 },
+      { skillKey: "parada", rank: 1 },
     ],
     advancedSkills: [
-      { name: "Mistrzostwo Broni Białej (MBB)", rank: 1 },
-      { name: "Sztuka Magiczna (SM)", rank: 1 },
+      { skillKey: "mbb", rank: 1 },
+      { skillKey: "sm", rank: 1 },
     ],
     startingAbilities: {
       alwaysGranted: [],
@@ -91,22 +90,19 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     // Cechy: +2 AGY, +2 PER, +2 CHA
     stats: { AGY: 2, PER: 2, CHA: 2 },
     basicSkills: [
-      { name: "Sztuka Przetrwania", rank: 2 },
-      { name: "Akrobatyka", rank: 1 },
-      { name: "Pierwsza pomoc & Medycyna", rank: 1 },
-      { name: "Pływanie", rank: 1 },
+      { skillKey: "sztuka-przetrwania", rank: 2 },
+      { skillKey: "akrobatyka", rank: 1 },
+      { skillKey: "pierwsza-pomoc", rank: 1 },
+      { skillKey: "plywanie", rank: 1 },
     ],
     freePUBasic: 2,
     combatSkills: [
-      { name: "Unik", rank: 1 },
-      { name: "Spostrzegawczość", rank: 1 },
+      { skillKey: "unik", rank: 1 },
+      { skillKey: "spostrzegawczosc", rank: 1 },
     ],
     advancedSkills: [],
     advancedSkillChoice: {
-      options: [
-        [{ name: "Mistrzostwo Broni Białej (MBB)", rank: 2 }],
-        [{ name: "Mistrzostwo Broni Strzeleckiej (MBS)", rank: 2 }],
-      ],
+      options: [[{ skillKey: "mbb", rank: 2 }], [{ skillKey: "mbs", rank: 2 }]],
       pick: 1,
     },
     startingAbilities: {
@@ -121,23 +117,23 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     // Cechy: +2 AGY, +2 PER, +2 SPT
     stats: { AGY: 2, PER: 2, SPT: 2 },
     basicSkills: [
-      { name: "Przeszukiwanie", rank: 1 },
-      { name: "Otwieranie zamków", rank: 1 },
-      { name: "Kuglarstwo", rank: 1 },
+      { skillKey: "przeszukiwanie", rank: 1 },
+      { skillKey: "otwieranie-zamkow", rank: 1 },
+      { skillKey: "kuglarstwo", rank: 1 },
     ],
     freePUBasic: 5,
     combatSkills: [
-      { name: "Ukrycie", rank: 1 },
-      { name: "Spostrzegawczość", rank: 1 },
-      { name: "Unik", rank: 1 },
-      { name: "Parada", rank: 1 },
+      { skillKey: "ukrycie", rank: 1 },
+      { skillKey: "spostrzegawczosc", rank: 1 },
+      { skillKey: "unik", rank: 1 },
+      { skillKey: "parada", rank: 1 },
     ],
     advancedSkills: [],
     advancedSkillChoice: {
       options: [
-        [{ name: "Mistrzostwo Broni Białej (MBB)", rank: 1 }],
-        [{ name: "Mistrzostwo Broni Strzeleckiej (MBS)", rank: 1 }],
-        [{ name: "Sztuka Magiczna (SM)", rank: 1 }],
+        [{ skillKey: "mbb", rank: 1 }],
+        [{ skillKey: "mbs", rank: 1 }],
+        [{ skillKey: "sm", rank: 1 }],
       ],
       pick: 1,
     },
@@ -147,16 +143,16 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     // Cechy: +4 SPT, +2 CHA
     stats: { SPT: 4, CHA: 2 },
     basicSkills: [
-      { name: "Przekonywanie & Dyplomacja", rank: 1 },
-      { name: "Mistycyzm", rank: 1 },
-      { name: "Pierwsza pomoc & Medycyna", rank: 1 },
+      { skillKey: "przekonywanie", rank: 1 },
+      { skillKey: "mistycyzm", rank: 1 },
+      { skillKey: "pierwsza-pomoc", rank: 1 },
     ],
     freePUBasic: 3,
     combatSkills: [
-      { name: "Wyczucie Aury", rank: 1 },
-      { name: "Koncentracja", rank: 1 },
+      { skillKey: "wyczucie-aury", rank: 1 },
+      { skillKey: "koncentracja", rank: 1 },
     ],
-    advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
+    advancedSkills: [{ skillKey: "sm", rank: 2 }],
     startingAbilities: {
       alwaysGranted: ["school:dyscyplina:slowo_mocy_tarcza"],
       choiceGroup: [
@@ -169,20 +165,20 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     // Cechy: +3 AGY, +3 SPT
     stats: { AGY: 3, SPT: 3 },
     basicSkills: [
-      { name: "Atletyka", rank: 1 },
-      { name: "Pierwsza pomoc & Medycyna", rank: 1 },
-      { name: "Akrobatyka", rank: 1 },
+      { skillKey: "atletyka", rank: 1 },
+      { skillKey: "pierwsza-pomoc", rank: 1 },
+      { skillKey: "akrobatyka", rank: 1 },
     ],
     freePUBasic: 2,
     combatSkills: [
-      { name: "Wyczucie Aury", rank: 1 },
-      { name: "Koncentracja", rank: 1 },
-      { name: "Wytrzymałość", rank: 1 },
-      { name: "Sztuki Walki", rank: 1 },
+      { skillKey: "wyczucie-aury", rank: 1 },
+      { skillKey: "koncentracja", rank: 1 },
+      { skillKey: "wytrzymalosc", rank: 1 },
+      { skillKey: "sztuki-walki", rank: 1 },
     ],
     advancedSkills: [
-      { name: "Mistrzostwo Broni Białej (MBB)", rank: 1 },
-      { name: "Sztuka Magiczna (SM)", rank: 1 },
+      { skillKey: "mbb", rank: 1 },
+      { skillKey: "sm", rank: 1 },
     ],
     startingAbilities: {
       alwaysGranted: [],
@@ -197,19 +193,19 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     // Cechy: +2 AGY, +2 SPT, +2 STA
     stats: { AGY: 2, SPT: 2, STA: 2 },
     basicSkills: [
-      { name: "Sztuka Przetrwania", rank: 1 },
-      { name: "Wiedza o Świecie", rank: 1 },
-      { name: "Zastraszanie & Przesłuchiwanie", rank: 1 },
+      { skillKey: "sztuka-przetrwania", rank: 1 },
+      { skillKey: "wiedza-o-swiecie", rank: 1 },
+      { skillKey: "zastraszanie", rank: 1 },
     ],
     freePUBasic: 3,
     combatSkills: [
-      { name: "Ukrycie", rank: 1 },
-      { name: "Wytrzymałość", rank: 1 },
-      { name: "Unik", rank: 1 },
+      { skillKey: "ukrycie", rank: 1 },
+      { skillKey: "wytrzymalosc", rank: 1 },
+      { skillKey: "unik", rank: 1 },
     ],
     advancedSkills: [
-      { name: "Mistrzostwo Broni Białej (MBB)", rank: 1 },
-      { name: "Sztuka Magiczna (SM)", rank: 1 },
+      { skillKey: "mbb", rank: 1 },
+      { skillKey: "sm", rank: 1 },
     ],
     startingAbilities: {
       alwaysGranted: ["school:odnowienie:orzezwienie"],
@@ -220,19 +216,19 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     // Cechy: +2 WS, +2 INT, +2 SPT
     stats: { WS: 2, INT: 2, SPT: 2 },
     basicSkills: [
-      { name: "Wiedza o Świecie", rank: 1 },
-      { name: "Sztuka Przetrwania", rank: 1 },
-      { name: "Mistycyzm", rank: 1 },
+      { skillKey: "wiedza-o-swiecie", rank: 1 },
+      { skillKey: "sztuka-przetrwania", rank: 1 },
+      { skillKey: "mistycyzm", rank: 1 },
     ],
     freePUBasic: 3,
     combatSkills: [
-      { name: "Unik", rank: 1 },
-      { name: "Parada", rank: 1 },
-      { name: "Wyczucie Aury", rank: 1 },
+      { skillKey: "unik", rank: 1 },
+      { skillKey: "parada", rank: 1 },
+      { skillKey: "wyczucie-aury", rank: 1 },
     ],
     advancedSkills: [
-      { name: "Mistrzostwo Broni Białej (MBB)", rank: 1 },
-      { name: "Sztuka Magiczna (SM)", rank: 1 },
+      { skillKey: "mbb", rank: 1 },
+      { skillKey: "sm", rank: 1 },
     ],
     startingAbilities: {
       alwaysGranted: [
@@ -247,17 +243,17 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     stats: { INT: 2, SPT: 2 },
     choiceStats: { options: ["STA", "CHA"], bonus: 2 },
     basicSkills: [
-      { name: "Mistycyzm", rank: 1 },
-      { name: "Wiedza o Świecie", rank: 1 },
-      { name: "Blefowanie", rank: 1 },
+      { skillKey: "mistycyzm", rank: 1 },
+      { skillKey: "wiedza-o-swiecie", rank: 1 },
+      { skillKey: "blefowanie", rank: 1 },
     ],
     freePUBasic: 3,
     combatSkills: [
-      { name: "Wyczucie Aury", rank: 1 },
-      { name: "Wytrzymałość", rank: 1 },
-      { name: "Ukrycie", rank: 1 },
+      { skillKey: "wyczucie-aury", rank: 1 },
+      { skillKey: "wytrzymalosc", rank: 1 },
+      { skillKey: "ukrycie", rank: 1 },
     ],
-    advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
+    advancedSkills: [{ skillKey: "sm", rank: 2 }],
     startingAbilities: {
       alwaysGranted: [],
       choiceGroup: [
@@ -270,17 +266,17 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
     // Cechy: +3 INT, +3 SPT
     stats: { INT: 3, SPT: 3 },
     basicSkills: [
-      { name: "Mistycyzm", rank: 1 },
-      { name: "Przekonywanie & Dyplomacja", rank: 1 },
-      { name: "Wiedza o Świecie", rank: 1 },
-      { name: "Zbieranie Informacji", rank: 1 },
+      { skillKey: "mistycyzm", rank: 1 },
+      { skillKey: "przekonywanie", rank: 1 },
+      { skillKey: "wiedza-o-swiecie", rank: 1 },
+      { skillKey: "zbieranie-informacji", rank: 1 },
     ],
     freePUBasic: 2,
     combatSkills: [
-      { name: "Wyczucie Aury", rank: 1 },
-      { name: "Koncentracja", rank: 1 },
+      { skillKey: "wyczucie-aury", rank: 1 },
+      { skillKey: "koncentracja", rank: 1 },
     ],
-    advancedSkills: [{ name: "Sztuka Magiczna (SM)", rank: 2 }],
+    advancedSkills: [{ skillKey: "sm", rank: 2 }],
     startingAbilities: {
       alwaysGranted: ["school:ksiega_mocy_tajemnych:blysk"],
       choiceGroup: [
@@ -289,52 +285,4 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       ],
     },
   },
-};
-
-const CLASS_STARTING_DATA_BY_ID: Record<ClassId, ClassStartingData> =
-  Object.fromEntries(Object.entries(CLASS_STARTING_DATA)) as Record<
-    ClassId,
-    ClassStartingData
-  >;
-
-export const getClassStartingData = (
-  classId: string,
-): ClassStartingData | null => {
-  if (!isClassId(classId)) return null;
-  return CLASS_STARTING_DATA_BY_ID[classId];
-};
-
-const lookupAbilityById = (abilityId: string): ClassAbilityBookEntry | null => {
-  const entry = ABILITY_REGISTRY_BY_ID[abilityId];
-  if (!entry) return null;
-  // Extract school name from the ID prefix (school:SCHOOL_ID:*)
-  const parts = abilityId.split(":");
-  const schoolName = parts.length >= 2 ? parts[1] : "";
-  return {
-    id: entry.id,
-    name: entry.name,
-    description: entry.description,
-    isPassive: entry.isPassive,
-    puCost: entry.puCost,
-    krag: null,
-    school: schoolName,
-  };
-};
-
-export const getClassStarterAbilities = (
-  classId: string,
-): ClassStarterAbilities => {
-  if (!isClassId(classId)) return { alwaysGranted: [], choiceGroup: [] };
-  const data = CLASS_STARTING_DATA[classId];
-  const ids = data.startingAbilities;
-  if (!ids) return { alwaysGranted: [], choiceGroup: [] };
-
-  const alwaysGranted = ids.alwaysGranted
-    .map(lookupAbilityById)
-    .filter((entry): entry is ClassAbilityBookEntry => entry !== null);
-  const choiceGroup = ids.choiceGroup
-    .map(lookupAbilityById)
-    .filter((entry): entry is ClassAbilityBookEntry => entry !== null);
-
-  return { alwaysGranted, choiceGroup };
 };

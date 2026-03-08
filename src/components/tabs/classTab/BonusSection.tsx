@@ -3,6 +3,7 @@ import {
   statLabel,
 } from "@/components/tabs/classTab/OptionEffects";
 import type { SkillGrant } from "@/data/starting/classStartingData";
+import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { Card, Stack, Text } from "@mantine/core";
 
 export interface AbilityPreview {
@@ -32,7 +33,7 @@ export const BonusSection = ({
     effects.push(statLabel(stat, amount ?? 0));
   }
   for (const skill of skills) {
-    effects.push(`${skill.name} (${skill.rank})`);
+    effects.push(`${getSkillNameByKey(skill.skillKey)} (${skill.rank})`);
   }
 
   return (

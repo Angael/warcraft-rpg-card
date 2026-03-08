@@ -1,6 +1,6 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { getClassTalentDefinitions } from "@/data/talents";
 import { getMissingPathDecisionsUpToLevel } from "@/lib/classPathDecisions";
+import { getClassTalentDefinitions } from "@/lib/classTalentData";
 import {
   applyTalentDecisionSelection,
   buildTalentDecisionId,

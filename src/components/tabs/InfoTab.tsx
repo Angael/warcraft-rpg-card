@@ -2,11 +2,11 @@ import { ExperiencePanel } from "@/components/ExperiencePanel";
 import { UiTile } from "@/components/UiTile";
 import { ProfileDetailsTile } from "@/components/info/ProfileDetailsTile";
 import { CharacterNotesPanel } from "@/components/notes/CharacterNotesPanel";
-import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
-import { getClassPathNameById } from "@/data/classPaths";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
+import { getClassPathNameById } from "@/lib/classPathCatalog";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { getRaceOriginsById } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,

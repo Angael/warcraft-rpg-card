@@ -1,3 +1,8 @@
+/**
+ * Why: provide shared label normalization and ID/slug helpers.
+ * Use in: catalog building, matching, and persisted ID generation.
+ * Keep out: entity-specific business rules.
+ */
 export const normalizeLabel = (value: string): string =>
   value.trim().toLocaleLowerCase("pl-PL");
 
