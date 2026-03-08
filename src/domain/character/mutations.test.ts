@@ -3,15 +3,32 @@ import { createEmptyGrantLedger } from "@/types/grants/unified";
 import { describe, expect, it } from "vitest";
 import {
   addAbility,
+  addAlchemyHerbalismPrepSpent,
+  addArmor,
+  addItem,
   addPermanentBonus,
+  addWeapon,
+  brewAlchemyRecipe,
   removeAbility,
+  removeArmor,
+  removeItem,
+  removeWeapon,
+  setAlchemyBrewedPotionStock,
+  setAlchemyHerbalismPrepSpentTotal,
+  setAlchemyIngredientStock,
   setAlchemyRecipeKnown,
   setSkillRank,
   updateAbility,
+  updateAlchemyPreparationPoints,
+  updateArmor,
+  updateBumBonusFromEquipment,
   updateDestinyPoints,
   updateEnergyResourceName,
+  updateItem,
+  updateOtherResource,
   updatePreparationPoints,
   updateTrackedResource,
+  updateWeapon,
 } from "./mutations";
 import { parseStoredCharacter } from "./persistence";
 
@@ -92,5 +109,126 @@ describe("character mutations", () => {
     expect(updatedAbility.abilities.abilities[0]?.name).toBe("Changed");
     expect(withoutAbility.abilities.abilities).toHaveLength(0);
     expect(withBonus.abilities.permanentBonuses).toHaveLength(1);
+  });
+
+  it("updates list-like equipment collections via pure mutations", () => {
+    const character = createDefaultCharacter();
+
+    const withWeapon = addWeapon(character, {
+      name: "Sword",
+      type: "melee",
+      damage: "1k10",
+      hitModifier: 0,
+      count: 1,
+      weight: 2,
+      notes: "",
+    });
+    const updatedWeapon = updateWeapon(withWeapon, 0, {
+      name: "Axe",
+      type: "melee",
+      damage: "1k10",
+      hitModifier: 0,
+      count: 1,
+      weight: 2,
+      notes: "",
+    });
+    const withArmor = addArmor(character, {
+      slot: "body",
+      name: "Mail",
+      armorValue: 2,
+      weight: 8,
+      notes: "",
+    });
+    const updatedArmor = updateArmor(withArmor, 0, {
+      slot: "body",
+      name: "Plate",
+      armorValue: 3,
+      weight: 10,
+      notes: "",
+    });
+    const withItem = addItem(character, {
+      name: "Rope",
+      quantity: 1,
+      weight: 2,
+      description: "",
+    });
+    const updatedItem = updateItem(withItem, 0, {
+      name: "Torch",
+      quantity: 2,
+      weight: 1,
+      description: "",
+    });
+
+    expect(removeWeapon(updatedWeapon, 0).weapons).toHaveLength(0);
+    expect(removeArmor(updatedArmor, 0).equipment.armor).toHaveLength(0);
+    expect(removeItem(updatedItem, 0).equipment.items).toHaveLength(0);
+    expect(updatedWeapon.weapons[0]?.name).toBe("Axe");
+    expect(updatedArmor.equipment.armor[0]?.armorValue).toBe(3);
+    expect(updatedItem.equipment.items[0]?.name).toBe("Torch");
+  });
+
+  it("updates resource-adjacent fields and clamps equipment bum bonus", () => {
+    const character = createDefaultCharacter();
+
+    const withOther = updateOtherResource(character, {
+      name: "Mana",
+      current: 3,
+      max: 9,
+    });
+    const withBum = updateBumBonusFromEquipment(character, 4.8);
+
+    expect(withOther.resources.other.name).toBe("Mana");
+    expect(withOther.resources.other.max).toBe(9);
+    expect(withBum.abilities.bumBonusFromEquipment).toBe(4);
+  });
+
+  it("syncs alchemy stock and brewing into inventory items", () => {
+    const character = createDefaultCharacter();
+    const withIngredient = setAlchemyIngredientStock(
+      character,
+      "ingredient:krolewski_mago_kwiat",
+      3,
+    );
+    const withPotion = setAlchemyBrewedPotionStock(
+      withIngredient,
+      "recipe:1:mniejsza_mikstura_energii",
+      2,
+    );
+    const brewed = brewAlchemyRecipe(
+      withPotion,
+      "recipe:2:mikstura_energii",
+      1,
+    );
+
+    expect(
+      withIngredient.alchemy.ingredientStockById[
+        "ingredient:krolewski_mago_kwiat"
+      ],
+    ).toBe(3);
+    expect(
+      withPotion.alchemy.brewedPotionStockByRecipeId[
+        "recipe:1:mniejsza_mikstura_energii"
+      ],
+    ).toBe(2);
+    expect(
+      brewed.alchemy.brewedPotionStockByRecipeId["recipe:2:mikstura_energii"],
+    ).toBe(1);
+    expect(
+      brewed.equipment.items.some((item) =>
+        item.name.includes("Mikstura: Mikstura Energii"),
+      ),
+    ).toBe(true);
+  });
+
+  it("updates alchemy prep tracking totals and respects derived limits", () => {
+    const character = createDefaultCharacter();
+
+    const withSpent = addAlchemyHerbalismPrepSpent(character, 2.9);
+    const withTotal = setAlchemyHerbalismPrepSpentTotal(withSpent, 7.4);
+    const withPrepPoints = updateAlchemyPreparationPoints(withTotal, 5.8);
+
+    expect(withSpent.alchemy.herbalismPrepSpentTotal).toBe(2);
+    expect(withTotal.alchemy.herbalismPrepSpentTotal).toBe(7);
+    expect(withPrepPoints.alchemy.alchemyPreparationPoints).toBe(0);
   });
 });

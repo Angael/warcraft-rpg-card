@@ -194,3 +194,21 @@ Scope: repo review for LLM navigability, not product correctness.
 - `starting/classStartingData.ts` and `starting/raceStartingData.ts` are now ID-first data, not name-keyed data
 - wizard/class summary UIs now resolve labels at render time via `getSkillNameByKey(...)`
 - creation grant mapping now reads `skillKey` directly instead of re-looking up by localized display name
+- stage 8 done: inventory/alchemy mutation boilerplate moved out of `characterStore.ts` into `src/domain/character/mutations.ts`
+- store no longer owns repeated manual array/object surgery for:
+  - weapons
+  - armor
+  - inventory items
+  - currency / inventory notes / other resource
+  - alchemy ingredient stock
+  - alchemy brewed potion stock
+  - brewing result stock/inventory sync
+  - herbalism/alchemy prep counters
+  - BUM bonus from equipment
+- tests expanded in `src/domain/character/mutations.test.ts`
+- stage 9 done: `characterStore.ts` local update flow normalized with small in-file helpers
+- added local store helpers for:
+  - commit-and-save character updates
+  - derived-field updates
+  - no-op short-circuit when mutation returns same character
+- result: store methods are more uniform and shorter without pushing more code into `domain/`

@@ -1,5 +1,9 @@
-import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
 import {
+  ALCHEMY_INGREDIENTS_BY_ID,
+  ALCHEMY_RECIPES_BY_ID,
+} from "@/data/alchemy";
+import {
+  applyDerivedFields,
   getMinGrantedSkillRank,
   normalizeHealthCurrentValue,
   normalizeNonNegativeValue,
@@ -8,9 +12,17 @@ import {
 } from "@/domain/character/persistence";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
-import type { Ability, PermanentBonus, Resource } from "@/types/schemas";
+import type {
+  Ability,
+  ArmorPiece,
+  Item,
+  PermanentBonus,
+  Resource,
+  Weapon,
+} from "@/types/schemas";
 
 type TrackedResourceKey = "health" | "energy" | "stamina";
+type AlchemyInventoryItemKind = "ingredient" | "potion";
 
 const replaceAtIndex = <T>(
   items: readonly T[],
@@ -24,6 +36,40 @@ const replaceAtIndex = <T>(
 
 const removeAtIndex = <T>(items: readonly T[], index: number): T[] =>
   items.filter((_, itemIndex) => itemIndex !== index);
+
+const buildAlchemyInventoryItemName = (
+  kind: AlchemyInventoryItemKind,
+  label: string,
+): string =>
+  kind === "ingredient" ? `Składnik: ${label}` : `Mikstura: ${label}`;
+
+const syncInventoryQuantityForAlchemyItem = (
+  items: readonly Item[],
+  kind: AlchemyInventoryItemKind,
+  itemId: string,
+  label: string,
+  quantity: number,
+  weight: number,
+): Item[] => {
+  const targetName = buildAlchemyInventoryItemName(kind, label);
+  const normalizedQuantity = Math.max(0, Math.floor(quantity));
+  const description = `Auto-sync alchemii (${itemId})`;
+  const existingIndex = items.findIndex((entry) => entry.name === targetName);
+
+  if (normalizedQuantity <= 0) {
+    if (existingIndex < 0) return [...items];
+    return removeAtIndex(items, existingIndex);
+  }
+
+  const nextItem: Item = {
+    name: targetName,
+    quantity: normalizedQuantity,
+    weight,
+    description,
+  };
+  if (existingIndex < 0) return [...items, nextItem];
+  return replaceAtIndex(items, existingIndex, nextItem);
+};
 
 export const updateTrackedResource = (
   character: Character,
@@ -119,6 +165,17 @@ export const updateEnergyResourceName = (
   };
 };
 
+export const updateOtherResource = (
+  character: Character,
+  updates: Partial<{ name: string; current: number; max: number }>,
+): Character => ({
+  ...character,
+  resources: {
+    ...character.resources,
+    other: { ...character.resources.other, ...updates },
+  },
+});
+
 export const setSkillRank = (
   character: Character,
   key: string,
@@ -168,6 +225,308 @@ export const setAlchemyRecipeKnown = (
     },
   };
 };
+
+export const addWeapon = (character: Character, weapon: Weapon): Character => ({
+  ...character,
+  weapons: [...character.weapons, weapon],
+});
+
+export const updateWeapon = (
+  character: Character,
+  index: number,
+  weapon: Weapon,
+): Character => ({
+  ...character,
+  weapons: replaceAtIndex(character.weapons, index, weapon),
+});
+
+export const removeWeapon = (
+  character: Character,
+  index: number,
+): Character => ({
+  ...character,
+  weapons: removeAtIndex(character.weapons, index),
+});
+
+export const addArmor = (
+  character: Character,
+  armor: ArmorPiece,
+): Character => ({
+  ...character,
+  equipment: {
+    ...character.equipment,
+    armor: [...character.equipment.armor, armor],
+  },
+});
+
+export const updateArmor = (
+  character: Character,
+  index: number,
+  armor: ArmorPiece,
+): Character => ({
+  ...character,
+  equipment: {
+    ...character.equipment,
+    armor: replaceAtIndex(character.equipment.armor, index, armor),
+  },
+});
+
+export const removeArmor = (
+  character: Character,
+  index: number,
+): Character => ({
+  ...character,
+  equipment: {
+    ...character.equipment,
+    armor: removeAtIndex(character.equipment.armor, index),
+  },
+});
+
+export const addItem = (character: Character, item: Item): Character => ({
+  ...character,
+  equipment: {
+    ...character.equipment,
+    items: [...character.equipment.items, item],
+  },
+});
+
+export const updateItem = (
+  character: Character,
+  index: number,
+  item: Item,
+): Character => ({
+  ...character,
+  equipment: {
+    ...character.equipment,
+    items: replaceAtIndex(character.equipment.items, index, item),
+  },
+});
+
+export const removeItem = (character: Character, index: number): Character => ({
+  ...character,
+  equipment: {
+    ...character.equipment,
+    items: removeAtIndex(character.equipment.items, index),
+  },
+});
+
+export const updateCurrency = (
+  character: Character,
+  currency: Partial<{ gold: number; silver: number; copper: number }>,
+): Character => ({
+  ...character,
+  equipment: {
+    ...character.equipment,
+    currency: { ...character.equipment.currency, ...currency },
+  },
+});
+
+export const updateInventoryNotes = (
+  character: Character,
+  notes: string,
+): Character => ({
+  ...character,
+  equipment: {
+    ...character.equipment,
+    inventoryNotes: notes,
+  },
+});
+
+export const setAlchemyIngredientStock = (
+  character: Character,
+  ingredientId: string,
+  quantity: number,
+): Character => {
+  const ingredient = ALCHEMY_INGREDIENTS_BY_ID[ingredientId];
+  if (!ingredient) return character;
+
+  const normalizedQuantity = Math.max(0, Math.floor(quantity));
+  const ingredientStockById = {
+    ...character.alchemy.ingredientStockById,
+    [ingredientId]: normalizedQuantity,
+  };
+  if (normalizedQuantity <= 0) {
+    delete ingredientStockById[ingredientId];
+  }
+
+  return applyDerivedFields({
+    ...character,
+    alchemy: {
+      ...character.alchemy,
+      ingredientStockById,
+    },
+    equipment: {
+      ...character.equipment,
+      items: syncInventoryQuantityForAlchemyItem(
+        character.equipment.items,
+        "ingredient",
+        ingredient.id,
+        ingredient.name,
+        normalizedQuantity,
+        0.05,
+      ),
+    },
+  });
+};
+
+export const setAlchemyBrewedPotionStock = (
+  character: Character,
+  recipeId: string,
+  quantity: number,
+): Character => {
+  const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
+  if (!recipe) return character;
+
+  const normalizedQuantity = Math.max(0, Math.floor(quantity));
+  const brewedPotionStockByRecipeId = {
+    ...character.alchemy.brewedPotionStockByRecipeId,
+    [recipeId]: normalizedQuantity,
+  };
+  if (normalizedQuantity <= 0) {
+    delete brewedPotionStockByRecipeId[recipeId];
+  }
+
+  return applyDerivedFields({
+    ...character,
+    alchemy: {
+      ...character.alchemy,
+      brewedPotionStockByRecipeId,
+    },
+    equipment: {
+      ...character.equipment,
+      items: syncInventoryQuantityForAlchemyItem(
+        character.equipment.items,
+        "potion",
+        recipe.id,
+        recipe.name,
+        normalizedQuantity,
+        recipe.weight ?? 0.25,
+      ),
+    },
+  });
+};
+
+export const brewAlchemyRecipe = (
+  character: Character,
+  recipeId: string,
+  quantity: number,
+): Character => {
+  const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
+  if (!recipe) return character;
+
+  const normalizedQuantity = Math.max(1, Math.floor(quantity));
+  const ingredientStockById = { ...character.alchemy.ingredientStockById };
+  const brewedPotionStockByRecipeId = {
+    ...character.alchemy.brewedPotionStockByRecipeId,
+  };
+  let items = [...character.equipment.items];
+
+  for (const entry of recipe.ingredients) {
+    const sourceRecipe = ALCHEMY_RECIPES_BY_ID[entry.ingredientId];
+    if (sourceRecipe) {
+      const previousPotion =
+        brewedPotionStockByRecipeId[entry.ingredientId] ?? 0;
+      const nextPotion = Math.max(
+        0,
+        previousPotion - entry.amount * normalizedQuantity,
+      );
+      if (nextPotion <= 0)
+        delete brewedPotionStockByRecipeId[entry.ingredientId];
+      else brewedPotionStockByRecipeId[entry.ingredientId] = nextPotion;
+
+      items = syncInventoryQuantityForAlchemyItem(
+        items,
+        "potion",
+        sourceRecipe.id,
+        sourceRecipe.name,
+        nextPotion,
+        sourceRecipe.weight ?? 0.25,
+      );
+      continue;
+    }
+
+    const previousIngredient = ingredientStockById[entry.ingredientId] ?? 0;
+    const nextIngredient = Math.max(
+      0,
+      previousIngredient - entry.amount * normalizedQuantity,
+    );
+    if (nextIngredient <= 0) delete ingredientStockById[entry.ingredientId];
+    else ingredientStockById[entry.ingredientId] = nextIngredient;
+
+    const ingredient = ALCHEMY_INGREDIENTS_BY_ID[entry.ingredientId];
+    if (!ingredient) continue;
+    items = syncInventoryQuantityForAlchemyItem(
+      items,
+      "ingredient",
+      ingredient.id,
+      ingredient.name,
+      nextIngredient,
+      0.05,
+    );
+  }
+
+  brewedPotionStockByRecipeId[recipe.id] =
+    (brewedPotionStockByRecipeId[recipe.id] ?? 0) + normalizedQuantity;
+  items = syncInventoryQuantityForAlchemyItem(
+    items,
+    "potion",
+    recipe.id,
+    recipe.name,
+    brewedPotionStockByRecipeId[recipe.id],
+    recipe.weight ?? 0.25,
+  );
+
+  return applyDerivedFields({
+    ...character,
+    alchemy: {
+      ...character.alchemy,
+      brewedPotionStockByRecipeId,
+      ingredientStockById,
+    },
+    equipment: {
+      ...character.equipment,
+      items,
+    },
+  });
+};
+
+export const addAlchemyHerbalismPrepSpent = (
+  character: Character,
+  amount: number,
+): Character =>
+  applyDerivedFields({
+    ...character,
+    alchemy: {
+      ...character.alchemy,
+      herbalismPrepSpentTotal:
+        character.alchemy.herbalismPrepSpentTotal +
+        Math.max(0, Math.floor(amount)),
+    },
+  });
+
+export const setAlchemyHerbalismPrepSpentTotal = (
+  character: Character,
+  amount: number,
+): Character =>
+  applyDerivedFields({
+    ...character,
+    alchemy: {
+      ...character.alchemy,
+      herbalismPrepSpentTotal: Math.max(0, Math.floor(amount)),
+    },
+  });
+
+export const updateAlchemyPreparationPoints = (
+  character: Character,
+  points: number,
+): Character =>
+  applyDerivedFields({
+    ...character,
+    alchemy: {
+      ...character.alchemy,
+      alchemyPreparationPoints: Math.max(0, Math.floor(points || 0)),
+    },
+  });
 
 export const addAbility = (
   character: Character,
@@ -241,5 +600,16 @@ export const removePermanentBonus = (
       character.abilities.permanentBonuses,
       index,
     ),
+  },
+});
+
+export const updateBumBonusFromEquipment = (
+  character: Character,
+  value: number,
+): Character => ({
+  ...character,
+  abilities: {
+    ...character.abilities,
+    bumBonusFromEquipment: normalizeResourceValue(value),
   },
 });

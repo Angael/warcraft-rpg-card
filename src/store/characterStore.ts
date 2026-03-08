@@ -1,21 +1,36 @@
-import {
-  ALCHEMY_INGREDIENTS_BY_ID,
-  ALCHEMY_QUESTS_BY_ID,
-  ALCHEMY_RECIPES_BY_ID,
-} from "@/data/alchemy";
+import { ALCHEMY_QUESTS_BY_ID, ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
 import {
   addAbility as addAbilityMutation,
+  addAlchemyHerbalismPrepSpent as addAlchemyHerbalismPrepSpentMutation,
+  addArmor as addArmorMutation,
+  addItem as addItemMutation,
   addPermanentBonus as addPermanentBonusMutation,
+  addWeapon as addWeaponMutation,
+  brewAlchemyRecipe as brewAlchemyRecipeMutation,
   removeAbility as removeAbilityMutation,
+  removeArmor as removeArmorMutation,
+  removeItem as removeItemMutation,
   removePermanentBonus as removePermanentBonusMutation,
+  removeWeapon as removeWeaponMutation,
+  setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
+  setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
+  setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
   setAlchemyRecipeKnown as setAlchemyRecipeKnownMutation,
   setSkillRank as setSkillRankMutation,
   updateAbility as updateAbilityMutation,
+  updateAlchemyPreparationPoints as updateAlchemyPreparationPointsMutation,
+  updateArmor as updateArmorMutation,
+  updateBumBonusFromEquipment as updateBumBonusFromEquipmentMutation,
+  updateCurrency as updateCurrencyMutation,
   updateDestinyPoints as updateDestinyPointsMutation,
   updateEnergyResourceName as updateEnergyResourceNameMutation,
+  updateInventoryNotes as updateInventoryNotesMutation,
+  updateItem as updateItemMutation,
+  updateOtherResource as updateOtherResourceMutation,
   updatePermanentBonus as updatePermanentBonusMutation,
   updatePreparationPoints as updatePreparationPointsMutation,
   updateTrackedResource,
+  updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
 import {
   applyDerivedFields,
@@ -78,43 +93,6 @@ const IS_DEV_MODE = import.meta.env.DEV;
 
 const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
-};
-
-const buildAlchemyInventoryItemName = (
-  kind: "ingredient" | "potion",
-  label: string,
-): string =>
-  kind === "ingredient" ? `Składnik: ${label}` : `Mikstura: ${label}`;
-
-const syncInventoryQuantityForAlchemyItem = (
-  items: Item[],
-  kind: "ingredient" | "potion",
-  itemId: string,
-  label: string,
-  quantity: number,
-  weight: number,
-): Item[] => {
-  const targetName = buildAlchemyInventoryItemName(kind, label);
-  const normalizedQuantity = Math.max(0, Math.floor(quantity));
-  const description = `Auto-sync alchemii (${itemId})`;
-  const existingIndex = items.findIndex((entry) => entry.name === targetName);
-
-  if (normalizedQuantity <= 0) {
-    if (existingIndex < 0) return items;
-    return items.filter((_, index) => index !== existingIndex);
-  }
-
-  const nextItem: Item = {
-    name: targetName,
-    quantity: normalizedQuantity,
-    weight,
-    description,
-  };
-  if (existingIndex < 0) return [...items, nextItem];
-
-  const next = [...items];
-  next[existingIndex] = nextItem;
-  return next;
 };
 
 const rollbackCharacterGrantSource = (
@@ -383,63 +361,51 @@ interface CharacterState {
 
 export const useCharacterStore = create<CharacterState>((set, get) => {
   const loadedCharacter = loadFromStorage();
+  const commitCharacter = (nextCharacter: Character) => {
+    debouncedSaveToStorage(nextCharacter);
+    return { character: nextCharacter };
+  };
+  const updateCharacter = (transform: (character: Character) => Character) =>
+    set((state) => {
+      const nextCharacter = transform(state.character);
+      if (nextCharacter === state.character) return state;
+      return commitCharacter(nextCharacter);
+    });
+  const updateDerivedCharacter = (
+    transform: (character: Character) => Character,
+  ) => updateCharacter((character) => applyDerivedFields(transform(character)));
 
   return {
     character: loadedCharacter,
 
     // Basic info
     updateBasicInfo: (updates) =>
-      set((state) => {
-        const derivedCharacter = applyDerivedFields({
-          ...state.character,
-          ...updates,
-        });
-        debouncedSaveToStorage(derivedCharacter);
-        return { character: derivedCharacter };
-      }),
+      updateDerivedCharacter((character) => ({ ...character, ...updates })),
 
     updatePhysicalAttributes: (updates) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          physicalAttributes: {
-            ...state.character.physicalAttributes,
-            ...updates,
-          },
-        };
-
-        const derivedCharacter = applyDerivedFields(newCharacter);
-        debouncedSaveToStorage(derivedCharacter);
-        return { character: derivedCharacter };
-      }),
+      updateDerivedCharacter((character) => ({
+        ...character,
+        physicalAttributes: {
+          ...character.physicalAttributes,
+          ...updates,
+        },
+      })),
 
     updateExperience: (updates) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          experience: { ...state.character.experience, ...updates },
-        };
-
-        const derivedCharacter = applyDerivedFields(newCharacter);
-        debouncedSaveToStorage(derivedCharacter);
-        return { character: derivedCharacter };
-      }),
+      updateDerivedCharacter((character) => ({
+        ...character,
+        experience: { ...character.experience, ...updates },
+      })),
 
     // Characteristics
     updateCharacteristic: (char, updates) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          characteristics: {
-            ...state.character.characteristics,
-            [char]: { ...state.character.characteristics[char], ...updates },
-          },
-        };
-
-        const derivedCharacter = applyDerivedFields(newCharacter);
-        debouncedSaveToStorage(derivedCharacter);
-        return { character: derivedCharacter };
-      }),
+      updateDerivedCharacter((character) => ({
+        ...character,
+        characteristics: {
+          ...character.characteristics,
+          [char]: { ...character.characteristics[char], ...updates },
+        },
+      })),
 
     getCharacteristicTotal: (char) => {
       const { character } = get();
@@ -448,62 +414,32 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     // Resources
     updateResource: (resource, updates) =>
-      set((state) => {
-        const newCharacter = updateTrackedResource(
-          state.character,
-          resource,
-          updates,
-        );
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateTrackedResource(character, resource, updates),
+      ),
 
     updatePreparationPoints: (points) =>
-      set((state) => {
-        const newCharacter = updatePreparationPointsMutation(
-          state.character,
-          points,
-        );
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updatePreparationPointsMutation(character, points),
+      ),
 
     updateDestinyPoints: (points) =>
-      set((state) => {
-        const newCharacter = updateDestinyPointsMutation(
-          state.character,
-          points,
-        );
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateDestinyPointsMutation(character, points),
+      ),
 
     updateOtherResource: (updates) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          resources: {
-            ...state.character.resources,
-            other: { ...state.character.resources.other, ...updates },
-          },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateOtherResourceMutation(character, updates),
+      ),
 
     updateEnergyResourceName: (name) =>
-      set((state) => {
-        const newCharacter = updateEnergyResourceNameMutation(
-          state.character,
-          name,
-        );
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateEnergyResourceNameMutation(character, name),
+      ),
 
     recalculateResources: () =>
-      set((state) => {
-        const { character } = state;
+      updateCharacter((character) => {
         const sta = getCharacteristicTotal(character.characteristics, "STA");
         const spt = getCharacteristicTotal(character.characteristics, "SPT");
         const level = character.experience.level;
@@ -539,17 +475,15 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
             },
           },
         };
-
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
+        return newCharacter;
       }),
 
     // Combat
     updateCombatStats: (updates) =>
-      set((state) => {
+      updateCharacter((character) => {
         const newCharacter = {
-          ...state.character,
-          combatStats: { ...state.character.combatStats, ...updates },
+          ...character,
+          combatStats: { ...character.combatStats, ...updates },
         };
 
         // Auto-calculate movement ranges if AGY changed
@@ -562,41 +496,19 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           newCharacter.combatStats.charge = calculateCharge(agy);
           newCharacter.combatStats.run = calculateRun(agy);
         }
-
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
+        return newCharacter;
       }),
 
     addWeapon: (weapon) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          weapons: [...state.character.weapons, weapon],
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) => addWeaponMutation(character, weapon)),
 
     updateWeapon: (index, weapon) =>
-      set((state) => {
-        const newWeapons = [...state.character.weapons];
-        newWeapons[index] = weapon;
-        const newCharacter = { ...state.character, weapons: newWeapons };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateWeaponMutation(character, index, weapon),
+      ),
 
     removeWeapon: (index) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          weapons: state.character.weapons.filter(
-            (_: Weapon, i: number) => i !== index,
-          ),
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) => removeWeaponMutation(character, index)),
 
     getTotalArmor: () => {
       const { character } = get();
@@ -619,12 +531,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     // Skills
     setSkillRank: (key, rank) =>
-      set((state) => {
-        const newCharacter = setSkillRankMutation(state.character, key, rank);
-        if (newCharacter === state.character) return state;
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        setSkillRankMutation(character, key, rank),
+      ),
 
     getSkillChance: (key) => {
       const { character } = get();
@@ -647,177 +556,46 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     // Equipment
     addArmor: (armor) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          equipment: {
-            ...state.character.equipment,
-            armor: [...state.character.equipment.armor, armor],
-          },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) => addArmorMutation(character, armor)),
 
     updateArmor: (index, armor) =>
-      set((state) => {
-        const newArmor = [...state.character.equipment.armor];
-        newArmor[index] = armor;
-        const newCharacter = {
-          ...state.character,
-          equipment: { ...state.character.equipment, armor: newArmor },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateArmorMutation(character, index, armor),
+      ),
 
     removeArmor: (index) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          equipment: {
-            ...state.character.equipment,
-            armor: state.character.equipment.armor.filter(
-              (_: ArmorPiece, i: number) => i !== index,
-            ),
-          },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) => removeArmorMutation(character, index)),
 
     addItem: (item) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          equipment: {
-            ...state.character.equipment,
-            items: [...state.character.equipment.items, item],
-          },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) => addItemMutation(character, item)),
 
     updateItem: (index, item) =>
-      set((state) => {
-        const newItems = [...state.character.equipment.items];
-        newItems[index] = item;
-        const newCharacter = {
-          ...state.character,
-          equipment: { ...state.character.equipment, items: newItems },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateItemMutation(character, index, item),
+      ),
 
     removeItem: (index) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          equipment: {
-            ...state.character.equipment,
-            items: state.character.equipment.items.filter(
-              (_: Item, i: number) => i !== index,
-            ),
-          },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) => removeItemMutation(character, index)),
 
     updateCurrency: (currency) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          equipment: {
-            ...state.character.equipment,
-            currency: { ...state.character.equipment.currency, ...currency },
-          },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateCurrencyMutation(character, currency),
+      ),
 
     updateInventoryNotes: (notes) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          equipment: { ...state.character.equipment, inventoryNotes: notes },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateInventoryNotesMutation(character, notes),
+      ),
 
     setAlchemyIngredientStock: (ingredientId, quantity) =>
-      set((state) => {
-        const ingredient = ALCHEMY_INGREDIENTS_BY_ID[ingredientId];
-        if (!ingredient) return state;
-        const normalizedQuantity = Math.max(0, Math.floor(quantity));
-        const ingredientStockById = {
-          ...state.character.alchemy.ingredientStockById,
-          [ingredientId]: normalizedQuantity,
-        };
-        if (normalizedQuantity <= 0) {
-          delete ingredientStockById[ingredientId];
-        }
-        const items = syncInventoryQuantityForAlchemyItem(
-          state.character.equipment.items,
-          "ingredient",
-          ingredient.id,
-          ingredient.name,
-          normalizedQuantity,
-          0.05,
-        );
-        const nextCharacter = applyDerivedFields({
-          ...state.character,
-          alchemy: {
-            ...state.character.alchemy,
-            ingredientStockById,
-          },
-          equipment: {
-            ...state.character.equipment,
-            items,
-          },
-        });
-        debouncedSaveToStorage(nextCharacter);
-        return { character: nextCharacter };
-      }),
+      updateCharacter((character) =>
+        setAlchemyIngredientStockMutation(character, ingredientId, quantity),
+      ),
 
     setAlchemyBrewedPotionStock: (recipeId, quantity) =>
-      set((state) => {
-        const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
-        if (!recipe) return state;
-        const normalizedQuantity = Math.max(0, Math.floor(quantity));
-        const brewedPotionStockByRecipeId = {
-          ...state.character.alchemy.brewedPotionStockByRecipeId,
-          [recipeId]: normalizedQuantity,
-        };
-        if (normalizedQuantity <= 0) {
-          delete brewedPotionStockByRecipeId[recipeId];
-        }
-        const items = syncInventoryQuantityForAlchemyItem(
-          state.character.equipment.items,
-          "potion",
-          recipe.id,
-          recipe.name,
-          normalizedQuantity,
-          recipe.weight ?? 0.25,
-        );
-        const nextCharacter = applyDerivedFields({
-          ...state.character,
-          alchemy: {
-            ...state.character.alchemy,
-            brewedPotionStockByRecipeId,
-          },
-          equipment: {
-            ...state.character.equipment,
-            items,
-          },
-        });
-        debouncedSaveToStorage(nextCharacter);
-        return { character: nextCharacter };
-      }),
+      updateCharacter((character) =>
+        setAlchemyBrewedPotionStockMutation(character, recipeId, quantity),
+      ),
 
     brewAlchemyRecipe: (recipeId, quantity) => {
       const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
@@ -838,89 +616,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         };
       }
 
-      set((state) => {
-        const ingredientStockById = {
-          ...state.character.alchemy.ingredientStockById,
-        };
-        const brewedPotionStockByRecipeId = {
-          ...state.character.alchemy.brewedPotionStockByRecipeId,
-        };
-        let items = [...state.character.equipment.items];
-        for (const entry of recipe.ingredients) {
-          const sourceRecipe = ALCHEMY_RECIPES_BY_ID[entry.ingredientId];
-          if (sourceRecipe) {
-            const previousPotion =
-              brewedPotionStockByRecipeId[entry.ingredientId] ?? 0;
-            const nextPotion = Math.max(
-              0,
-              previousPotion - entry.amount * normalizedQuantity,
-            );
-            if (nextPotion <= 0) {
-              delete brewedPotionStockByRecipeId[entry.ingredientId];
-            } else {
-              brewedPotionStockByRecipeId[entry.ingredientId] = nextPotion;
-            }
-            items = syncInventoryQuantityForAlchemyItem(
-              items,
-              "potion",
-              sourceRecipe.id,
-              sourceRecipe.name,
-              nextPotion,
-              sourceRecipe.weight ?? 0.25,
-            );
-            continue;
-          }
-
-          const previousIngredient =
-            ingredientStockById[entry.ingredientId] ?? 0;
-          const nextIngredient = Math.max(
-            0,
-            previousIngredient - entry.amount * normalizedQuantity,
-          );
-          if (nextIngredient <= 0) {
-            delete ingredientStockById[entry.ingredientId];
-          } else {
-            ingredientStockById[entry.ingredientId] = nextIngredient;
-          }
-          const ingredient = ALCHEMY_INGREDIENTS_BY_ID[entry.ingredientId];
-          if (ingredient) {
-            items = syncInventoryQuantityForAlchemyItem(
-              items,
-              "ingredient",
-              ingredient.id,
-              ingredient.name,
-              nextIngredient,
-              0.05,
-            );
-          }
-        }
-
-        brewedPotionStockByRecipeId[recipe.id] =
-          (brewedPotionStockByRecipeId[recipe.id] ?? 0) + normalizedQuantity;
-        items = syncInventoryQuantityForAlchemyItem(
-          items,
-          "potion",
-          recipe.id,
-          recipe.name,
-          brewedPotionStockByRecipeId[recipe.id],
-          recipe.weight ?? 0.25,
-        );
-
-        const nextCharacter = applyDerivedFields({
-          ...state.character,
-          alchemy: {
-            ...state.character.alchemy,
-            brewedPotionStockByRecipeId,
-            ingredientStockById,
-          },
-          equipment: {
-            ...state.character.equipment,
-            items,
-          },
-        });
-        debouncedSaveToStorage(nextCharacter);
-        return { character: nextCharacter };
-      });
+      updateCharacter((character) =>
+        brewAlchemyRecipeMutation(character, recipeId, normalizedQuantity),
+      );
       return { success: true };
     },
 
@@ -984,128 +682,56 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       }),
 
     addAlchemyHerbalismPrepSpent: (amount) =>
-      set((state) => {
-        const nextTotal =
-          state.character.alchemy.herbalismPrepSpentTotal +
-          Math.max(0, Math.floor(amount));
-        const nextCharacter = applyDerivedFields({
-          ...state.character,
-          alchemy: {
-            ...state.character.alchemy,
-            herbalismPrepSpentTotal: nextTotal,
-          },
-        });
-        debouncedSaveToStorage(nextCharacter);
-        return { character: nextCharacter };
-      }),
+      updateCharacter((character) =>
+        addAlchemyHerbalismPrepSpentMutation(character, amount),
+      ),
 
     setAlchemyHerbalismPrepSpentTotal: (amount) =>
-      set((state) => {
-        const nextCharacter = applyDerivedFields({
-          ...state.character,
-          alchemy: {
-            ...state.character.alchemy,
-            herbalismPrepSpentTotal: Math.max(0, Math.floor(amount)),
-          },
-        });
-        debouncedSaveToStorage(nextCharacter);
-        return { character: nextCharacter };
-      }),
+      updateCharacter((character) =>
+        setAlchemyHerbalismPrepSpentTotalMutation(character, amount),
+      ),
 
     updateAlchemyPreparationPoints: (points) =>
-      set((state) => {
-        const nextCharacter = applyDerivedFields({
-          ...state.character,
-          alchemy: {
-            ...state.character.alchemy,
-            alchemyPreparationPoints: Math.max(0, Math.floor(points || 0)),
-          },
-        });
-        debouncedSaveToStorage(nextCharacter);
-        return { character: nextCharacter };
-      }),
+      updateCharacter((character) =>
+        updateAlchemyPreparationPointsMutation(character, points),
+      ),
 
     setAlchemyRecipeKnown: (recipeId, known) =>
-      set((state) => {
-        const nextAlchemyCharacter = setAlchemyRecipeKnownMutation(
-          state.character,
-          recipeId,
-          known,
-        );
-        if (nextAlchemyCharacter === state.character) return state;
-        const nextCharacter = applyDerivedFields({
-          ...nextAlchemyCharacter,
-        });
-        debouncedSaveToStorage(nextCharacter);
-        return { character: nextCharacter };
-      }),
+      updateDerivedCharacter((character) =>
+        setAlchemyRecipeKnownMutation(character, recipeId, known),
+      ),
 
     // Abilities
     addAbility: (ability) =>
-      set((state) => {
-        const newCharacter = addAbilityMutation(state.character, ability);
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) => addAbilityMutation(character, ability)),
 
     updateAbility: (index, ability) =>
-      set((state) => {
-        const newCharacter = updateAbilityMutation(
-          state.character,
-          index,
-          ability,
-        );
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateAbilityMutation(character, index, ability),
+      ),
 
     removeAbility: (index) =>
-      set((state) => {
-        const newCharacter = removeAbilityMutation(state.character, index);
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) => removeAbilityMutation(character, index)),
 
     updateBumBonusFromEquipment: (value) =>
-      set((state) => {
-        const newCharacter = {
-          ...state.character,
-          abilities: {
-            ...state.character.abilities,
-            bumBonusFromEquipment: normalizeResourceValue(value),
-          },
-        };
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updateBumBonusFromEquipmentMutation(character, value),
+      ),
 
     addPermanentBonus: (bonus) =>
-      set((state) => {
-        const newCharacter = addPermanentBonusMutation(state.character, bonus);
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        addPermanentBonusMutation(character, bonus),
+      ),
 
     updatePermanentBonus: (index, bonus) =>
-      set((state) => {
-        const newCharacter = updatePermanentBonusMutation(
-          state.character,
-          index,
-          bonus,
-        );
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        updatePermanentBonusMutation(character, index, bonus),
+      ),
 
     removePermanentBonus: (index) =>
-      set((state) => {
-        const newCharacter = removePermanentBonusMutation(
-          state.character,
-          index,
-        );
-        debouncedSaveToStorage(newCharacter);
-        return { character: newCharacter };
-      }),
+      updateCharacter((character) =>
+        removePermanentBonusMutation(character, index),
+      ),
 
     // Data management
     setCharacterFromCreation: (character) => {
@@ -1145,14 +771,10 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     },
 
     setPendingPathDecisions: (pending) =>
-      set((state) => {
-        const nextCharacter = applyDerivedFields({
-          ...state.character,
-          pendingPathDecisions: pending,
-        });
-        debouncedSaveToStorage(nextCharacter);
-        return { character: nextCharacter };
-      }),
+      updateDerivedCharacter((character) => ({
+        ...character,
+        pendingPathDecisions: pending,
+      })),
 
     exportJSON: () => {
       const { character } = get();
