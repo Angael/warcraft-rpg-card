@@ -1,7 +1,19 @@
+import { getRaceAbilityBook } from "@/data/abilities/races/raceAbilityBook";
+import {
+  getClassStarterAbilities,
+  getClassStartingData,
+} from "@/data/starting/classStartingData";
+import {
+  getOriginStartingData,
+  getRaceStartingData,
+} from "@/data/starting/raceStartingData";
+import { getPathDecisionForLevel } from "@/lib/classPathDecisions";
+import { CLASS_ID, CLASS_PATH_ID, ORIGIN_ID, RACE_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import {
   BASE_CHARACTERISTIC_POOL,
   buildValueCountMap,
+  createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
   getBaseValueOptions,
   mapSkillRanks,
@@ -66,5 +78,47 @@ describe("character creation helpers", () => {
 
   it("formats stat labels consistently", () => {
     expect(statLabel("STR", 2)).toBe("STR (Siła) +2");
+  });
+
+  it("builds a created character with grants and pending decisions", () => {
+    const raceId = RACE_ID.ludzie;
+    const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
+    const classId = CLASS_ID.wojownik;
+    const pathId = CLASS_PATH_ID.wojownik_gladiator;
+    const raceBook = getRaceAbilityBook(raceId);
+    const originAbilities =
+      raceBook?.origins.find((origin) => origin.originId === originId)
+        ?.abilities ?? [];
+
+    const character = createCharacterFromWizardInput({
+      characterName: "Varian",
+      selectedRace: raceId,
+      originId,
+      selectedClass: classId,
+      selectedPath: pathId,
+      selectedPathDefinitionPathId: pathId,
+      baseCharacteristics: createInitialBaseCharacteristics(true),
+      chosenStat: "STA",
+      chosenAbility: "",
+      advancedChoiceIdx: 0,
+      raceData: getRaceStartingData(raceId),
+      raceAbilityBook: raceBook,
+      originData: getOriginStartingData(raceId, originId),
+      originAbilities,
+      classStartingData: getClassStartingData(classId),
+      classStarterAbilities: getClassStarterAbilities(classId),
+      level1PathDecision: getPathDecisionForLevel(classId, pathId, 1),
+    });
+
+    expect(character.isCreated).toBe(true);
+    expect(character.name).toBe("Varian");
+    expect(character.originId).toBe(originId);
+    expect(character.pendingPathDecisions).toHaveLength(1);
+    expect(
+      character.abilities.abilities.some(
+        (a) => a.abilityId === "school:furia:furia_gniew",
+      ),
+    ).toBe(true);
+    expect(character.skills.atletyka.rank).toBe(2);
   });
 });

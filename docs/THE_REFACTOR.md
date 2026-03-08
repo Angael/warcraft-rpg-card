@@ -171,3 +171,22 @@ Scope: repo review for LLM navigability, not product correctness.
   - skill grant -> `skillKey` mapping during creation
   - stat label formatting helper
 - tests added: `src/domain/character/creation.test.ts`
+- stage 5 done: wizard character assembly/grant application moved into `createCharacterFromWizardInput(...)`
+- `CharacterCreationWizard.tsx` no longer owns inline logic for:
+  - base-character assignment into new character
+  - race/origin/class starting grant application
+  - class creation choice summary assembly
+  - initial pending path decision setup
+  - initial pending talent decision derivation
+- stage 6 done: consolidation/deletion pass
+- removed dead files:
+  - `src/components/info/LoreInfoTile.tsx`
+  - `src/components/info/PhysicalInfoTile.tsx`
+  - `src/assets/react.svg`
+  - `src/lib/utils.ts`
+- removed stale styling/config residue:
+  - `tailwind.config.js`
+  - `postcss.config.js`
+  - `postcss.config.cjs`
+  - Tailwind import from `src/index.css`
+- removed unused package deps tied to deleted residue from `package.json`

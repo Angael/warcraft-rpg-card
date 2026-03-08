@@ -1,8 +1,27 @@
-import type { SkillGrant } from "@/data/starting/classStartingData";
+import type {
+  RaceAbilityBook,
+  RaceAbilityBookEntry,
+} from "@/data/abilities/races/types";
+import type { ClassPathDecisionDefinition } from "@/data/paths/types";
+import type {
+  ClassStarterAbilities,
+  ClassStartingData,
+  SkillGrant,
+} from "@/data/starting/classStartingData";
+import type {
+  RaceEntry,
+  RaceStartingData,
+} from "@/data/starting/raceStartingData";
+import { buildPathDecisionId } from "@/lib/classPathDecisions";
+import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
+import { applyGrantBundle } from "@/lib/grants/engine";
 import {
   clampSkillRank,
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
+import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
+import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
+import { type Character, createDefaultCharacter } from "@/types/character";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
@@ -110,3 +129,195 @@ export const mapSkillRanks = (
       ): entry is { skillKey: string; rank: number; previousRank: number } =>
         Boolean(entry?.skillKey),
     );
+
+interface CreateCharacterFromWizardInput {
+  characterName: string;
+  selectedRace: RaceId | "";
+  originId: string;
+  selectedClass: ClassId | "";
+  selectedPath: ClassPathId | "";
+  selectedPathDefinitionPathId: ClassPathId | "";
+  baseCharacteristics: Record<Characteristic, number | null>;
+  chosenStat: string;
+  chosenAbility: string;
+  advancedChoiceIdx: number;
+  raceData: RaceEntry | null;
+  raceAbilityBook: RaceAbilityBook | null;
+  originData: RaceStartingData | null;
+  originAbilities: readonly RaceAbilityBookEntry[];
+  classStartingData: ClassStartingData | null;
+  classStarterAbilities: ClassStarterAbilities;
+  level1PathDecision: ClassPathDecisionDefinition | null;
+}
+
+const applyCreationEffects = (
+  character: Character,
+  effects: UnifiedGrantEffects,
+  sourceId: string,
+): Character => {
+  const withEffects = applyUnifiedGrantEffectsToCharacter(
+    character,
+    effects,
+    sourceId,
+  );
+
+  return {
+    ...withEffects,
+    grantLedger: applyGrantBundle(withEffects.grantLedger, {
+      sourceId,
+      effects,
+    }),
+  };
+};
+
+const toAbilityIds = (entries: readonly { id?: string }[]): string[] =>
+  entries
+    .map((entry) => entry.id)
+    .filter((abilityId): abilityId is string => Boolean(abilityId));
+
+export const createCharacterFromWizardInput = (
+  input: CreateCharacterFromWizardInput,
+): Character => {
+  let character = createDefaultCharacter();
+  const updatedCharacteristics = { ...character.characteristics };
+
+  for (const characteristic of CHARACTERISTICS) {
+    const assignedValue = input.baseCharacteristics[characteristic];
+    if (assignedValue === null) continue;
+    updatedCharacteristics[characteristic] = {
+      ...updatedCharacteristics[characteristic],
+      base: assignedValue,
+    };
+  }
+
+  character = {
+    ...character,
+    name: input.characterName.trim() || "Nowy Bohater",
+    raceId: input.selectedRace,
+    originId: input.originId,
+    classId: input.selectedClass,
+    classPathId: input.selectedPathDefinitionPathId,
+    pathId: input.selectedPath,
+    resources: {
+      ...character.resources,
+      energyName: getDefaultEnergyResourceNameForClass(input.selectedClass),
+    },
+    characteristics: updatedCharacteristics,
+    classCreationChoices: {
+      chosenStat: input.chosenStat,
+      chosenAbility: input.chosenAbility,
+      advancedSkillPackage: input.classStartingData?.advancedSkillChoice
+        ? (
+            input.classStartingData.advancedSkillChoice.options[
+              input.advancedChoiceIdx
+            ] ?? []
+          )
+            .map((entry) => `${entry.name} (${entry.rank})`)
+            .join(", ")
+        : "",
+      freePUBasic: input.classStartingData?.freePUBasic ?? 0,
+    },
+  };
+
+  if (input.raceData) {
+    const effects: UnifiedGrantEffects = {
+      statBonuses: input.raceData.base.stats as Partial<
+        Record<Characteristic, number>
+      >,
+      skillRanks: mapSkillRanks(character.skills, input.raceData.base.skills),
+      abilities: toAbilityIds(input.raceAbilityBook?.baseAbilities ?? []).map(
+        (abilityId) => ({ abilityId }),
+      ),
+    };
+    character = applyCreationEffects(
+      character,
+      effects,
+      `race:${input.selectedRace}`,
+    );
+  }
+
+  if (input.originData && input.originId) {
+    const effects: UnifiedGrantEffects = {
+      statBonuses: input.originData.stats as Partial<
+        Record<Characteristic, number>
+      >,
+      skillRanks: mapSkillRanks(character.skills, input.originData.skills),
+      abilities: toAbilityIds(input.originAbilities).map((abilityId) => ({
+        abilityId,
+      })),
+    };
+    character = applyCreationEffects(
+      character,
+      effects,
+      `origin:${character.originId}`,
+    );
+  }
+
+  if (input.classStartingData) {
+    const classStats = { ...input.classStartingData.stats };
+    if (input.chosenStat && input.classStartingData.choiceStats) {
+      classStats[input.chosenStat] =
+        (classStats[input.chosenStat] ?? 0) +
+        input.classStartingData.choiceStats.bonus;
+    }
+
+    const allSkills = [
+      ...input.classStartingData.basicSkills,
+      ...input.classStartingData.combatSkills,
+      ...input.classStartingData.advancedSkills,
+    ];
+    if (input.classStartingData.advancedSkillChoice) {
+      const group =
+        input.classStartingData.advancedSkillChoice.options[
+          input.advancedChoiceIdx
+        ];
+      if (group) allSkills.push(...group);
+    }
+
+    const classAbilityIds = input.classStarterAbilities.alwaysGranted.map(
+      (ability) => ability.id,
+    );
+    if (input.chosenAbility) {
+      const chosen = input.classStarterAbilities.choiceGroup.find(
+        (ability) => ability.name === input.chosenAbility,
+      );
+      if (chosen) classAbilityIds.push(chosen.id);
+    }
+
+    const effects: UnifiedGrantEffects = {
+      statBonuses: classStats as Partial<Record<Characteristic, number>>,
+      skillRanks: mapSkillRanks(character.skills, allSkills),
+      abilities: classAbilityIds.map((abilityId) => ({ abilityId })),
+    };
+    character = applyCreationEffects(
+      character,
+      effects,
+      `class:${input.selectedClass}`,
+    );
+  }
+
+  if (input.level1PathDecision) {
+    character = {
+      ...character,
+      pendingPathDecisions: [
+        {
+          decisionId: buildPathDecisionId(
+            input.selectedPathDefinitionPathId,
+            1,
+          ),
+          pathId: input.selectedPathDefinitionPathId,
+          classId: input.selectedClass,
+          level: 1,
+          chooseCount: input.level1PathDecision.chooseCount,
+          options: input.level1PathDecision.options,
+        },
+      ],
+    };
+  }
+
+  return {
+    ...character,
+    pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(character),
+    isCreated: true,
+  };
+};

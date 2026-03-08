@@ -30,26 +30,21 @@ import {
   TESTED_CLASS_PATH_IDS,
   TESTED_RACE_IDS,
   buildValueCountMap,
+  createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
   getBaseValueOptions as getCreationBaseValueOptions,
-  mapSkillRanks,
   statLabel,
 } from "@/domain/character/creation";
 import {
-  buildPathDecisionId,
   getClassPathDefinition,
   getPathDecisionForLevel,
 } from "@/lib/classPathDecisions";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
-import { applyGrantBundle } from "@/lib/grants/engine";
 import { toEntityId } from "@/lib/idUtils";
-import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import {
   WOW_CLASS_NAMES_BY_ID,
   WOW_RACE_NAMES_BY_ID,
-  getDefaultEnergyResourceNameForClass,
 } from "@/lib/wowReferenceData";
 import {
   setFirestoreLoadInProgress,
@@ -62,16 +57,15 @@ import {
   useFirestoreCharacterListStore,
 } from "@/store/firestoreCharacterRepository";
 import { useAuthStore } from "@/store/useAuthStore";
-import { createDefaultCharacter } from "@/types/character";
 import type { Characteristic, ClassId, RaceId } from "@/types/enums";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
+  type ClassPathId,
   isClassId,
   isClassPathId,
   isRaceId,
 } from "@/types/enums";
-import type { UnifiedGrantEffects } from "@/types/grants/unified";
 import {
   Alert,
   Badge,
@@ -486,177 +480,30 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   };
 
   const handleCreate = () => {
-    let character = createDefaultCharacter();
-    const updatedCharacteristics = { ...character.characteristics };
-    for (const characteristic of CHARACTERISTICS) {
-      const assignedValue = baseCharacteristics[characteristic];
-      if (assignedValue === null) continue;
-      updatedCharacteristics[characteristic] = {
-        ...updatedCharacteristics[characteristic],
-        base: assignedValue,
-      };
-    }
-
-    // Set basic info
-    character = {
-      ...character,
-      name: characterName.trim() || "Nowy Bohater",
-      raceId: selectedRace,
-      originId:
-        getOriginId(selectedRace, selectedOriginName) ??
-        (selectedOriginName
-          ? `${selectedRace}__${toEntityId(selectedOriginName)}`
-          : ""),
-      classId: selectedClass,
-      classPathId: selectedPathDefinition?.pathId ?? "",
-      pathId: selectedPath,
-      resources: {
-        ...character.resources,
-        energyName: getDefaultEnergyResourceNameForClass(selectedClass),
-      },
-      characteristics: updatedCharacteristics,
-      classCreationChoices: {
-        chosenStat,
-        chosenAbility,
-        advancedSkillPackage: classStartingData?.advancedSkillChoice
-          ? (
-              classStartingData.advancedSkillChoice.options[
-                advancedChoiceIdx
-              ] ?? []
-            )
-              .map((entry) => `${entry.name} (${entry.rank})`)
-              .join(", ")
-          : "",
-        freePUBasic: classStartingData?.freePUBasic ?? 0,
-      },
-    };
-
-    // Apply all grants
-    if (raceData) {
-      const effects: UnifiedGrantEffects = {
-        statBonuses: raceData.base.stats as Partial<
-          Record<Characteristic, number>
-        >,
-        skillRanks: mapSkillRanks(character.skills, raceData.base.skills),
-        abilities: (raceAbilityBook?.baseAbilities ?? [])
-          .map((ability) => ability.id)
-          .filter((abilityId): abilityId is string => Boolean(abilityId))
-          .map((abilityId) => ({ abilityId })),
-      };
-      const sourceId = `race:${selectedRace}`;
-      character = applyUnifiedGrantEffectsToCharacter(
-        character,
-        effects,
-        sourceId,
-      );
-      character = {
-        ...character,
-        grantLedger: applyGrantBundle(character.grantLedger, {
-          sourceId,
-          effects,
-        }),
-      };
-    }
-
-    if (originData && selectedOrigin) {
-      const effects: UnifiedGrantEffects = {
-        statBonuses: originData.stats as Partial<
-          Record<Characteristic, number>
-        >,
-        skillRanks: mapSkillRanks(character.skills, originData.skills),
-        abilities: originAbilities
-          .map((ability) => ability.id)
-          .filter((abilityId): abilityId is string => Boolean(abilityId))
-          .map((abilityId) => ({ abilityId })),
-      };
-      const sourceId = `origin:${character.originId}`;
-      character = applyUnifiedGrantEffectsToCharacter(
-        character,
-        effects,
-        sourceId,
-      );
-      character = {
-        ...character,
-        grantLedger: applyGrantBundle(character.grantLedger, {
-          sourceId,
-          effects,
-        }),
-      };
-    }
-
-    if (classStartingData) {
-      const classStats = { ...classStartingData.stats };
-      if (chosenStat && classStartingData.choiceStats) {
-        classStats[chosenStat] =
-          (classStats[chosenStat] ?? 0) + classStartingData.choiceStats.bonus;
-      }
-
-      const allSkills = [
-        ...classStartingData.basicSkills,
-        ...classStartingData.combatSkills,
-        ...classStartingData.advancedSkills,
-      ];
-      if (classStartingData.advancedSkillChoice) {
-        const group =
-          classStartingData.advancedSkillChoice.options[advancedChoiceIdx];
-        if (group) allSkills.push(...group);
-      }
-
-      const classAbilityIds = classStarterAbilities.alwaysGranted.map(
-        (ability) => ability.id,
-      );
-      if (chosenAbility) {
-        const chosen = classStarterAbilities.choiceGroup.find(
-          (ability) => ability.name === chosenAbility,
-        );
-        if (chosen) classAbilityIds.push(chosen.id);
-      }
-
-      const effects: UnifiedGrantEffects = {
-        statBonuses: classStats as Partial<Record<Characteristic, number>>,
-        skillRanks: mapSkillRanks(character.skills, allSkills),
-        abilities: classAbilityIds.map((abilityId) => ({ abilityId })),
-      };
-      const sourceId = `class:${selectedClass}`;
-      character = applyUnifiedGrantEffectsToCharacter(
-        character,
-        effects,
-        sourceId,
-      );
-      character = {
-        ...character,
-        grantLedger: applyGrantBundle(character.grantLedger, {
-          sourceId,
-          effects,
-        }),
-      };
-    }
-
-    if (level1PathDecision) {
-      character = {
-        ...character,
-        pendingPathDecisions: [
-          {
-            decisionId: buildPathDecisionId(
-              selectedPathDefinition?.pathId ?? "",
-              1,
-            ),
-            pathId: selectedPathDefinition?.pathId ?? "",
-            classId: selectedClass,
-            level: 1,
-            chooseCount: level1PathDecision.chooseCount,
-            options: level1PathDecision.options,
-          },
-        ],
-      };
-    }
-
-    character = {
-      ...character,
-      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(character),
-    };
-
-    character.isCreated = true;
+    const originId =
+      getOriginId(selectedRace, selectedOriginName) ??
+      (selectedOriginName
+        ? `${selectedRace}__${toEntityId(selectedOriginName)}`
+        : "");
+    const character = createCharacterFromWizardInput({
+      characterName,
+      selectedRace,
+      originId,
+      selectedClass,
+      selectedPath: selectedPath as ClassPathId | "",
+      selectedPathDefinitionPathId: selectedPathDefinition?.pathId ?? "",
+      baseCharacteristics,
+      chosenStat,
+      chosenAbility,
+      advancedChoiceIdx,
+      raceData,
+      raceAbilityBook,
+      originData,
+      originAbilities,
+      classStartingData,
+      classStarterAbilities,
+      level1PathDecision,
+    });
 
     // Commit to store
     const store = useCharacterStore.getState();
