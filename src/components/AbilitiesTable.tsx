@@ -1,27 +1,13 @@
-import {
-  AbilityBookBrowser,
-  type AbilityBookCandidate,
-} from "@/components/abilities/AbilityBookBrowser";
+import { AbilitiesToolbar } from "@/components/abilities/AbilitiesToolbar";
+import { AbilityEditorModal } from "@/components/abilities/AbilityEditorModal";
 import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
-import { getClassAbilityBook } from "@/data/abilities/classes/classAbilityBook";
-import { getRaceOriginsById } from "@/data/abilities/races/raceAbilityBook";
+import { EmptyAbilitiesState } from "@/components/abilities/EmptyAbilitiesState";
 import {
-  getRaceAbilityBook,
-  getRaceOrigins,
-} from "@/data/abilities/races/raceAbilityBook";
-import { CLASS_NAME } from "@/data/classes";
-import {
-  type AbilityDraft,
-  createEmptyAbilityDraft,
-  getAbilityIdentityKey,
   getNonStandardAbilityParts,
-  isDraftModifiedFromCatalog,
   isModifiedOrCustomAbility,
-  toAbilityDraft,
-  toStoredAbility,
 } from "@/domain/abilities/editor";
 import {
   type ResolvedAbility,
@@ -29,23 +15,8 @@ import {
   resolveAbility,
 } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
-import { CLASS_ID, isAbilitySchoolId } from "@/types/enums";
-import {
-  Button,
-  CloseButton,
-  Group,
-  Modal,
-  NumberInput,
-  Paper,
-  Stack,
-  Switch,
-  Text,
-  TextInput,
-  Textarea,
-} from "@mantine/core";
-import { memo, useCallback, useMemo, useState } from "react";
-
-type CreateFlowStep = "book" | "form";
+import { Stack, Text } from "@mantine/core";
+import { memo, useMemo, useState } from "react";
 
 const SOURCE_CATEGORY_ORDER: SourceCategory[] = [
   "race",
@@ -69,31 +40,10 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const abilities = useCharacterStore(
     (state) => state.character.abilities.abilities,
   );
-  const addAbility = useCharacterStore((state) => state.addAbility);
-  const updateAbility = useCharacterStore((state) => state.updateAbility);
-  const raceId = useCharacterStore((state) => state.character.raceId);
-  const originId = useCharacterStore((state) => state.character.originId);
-  const classId = useCharacterStore((state) => state.character.classId);
-  const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
-  const originName =
-    getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
-    "";
-  const unlockedClassAbilitySchools = useCharacterStore(
-    (state) => state.character.abilities.unlockedClassAbilitySchools,
-  );
-  const unlockedClassAbilityCircles = useCharacterStore(
-    (state) => state.character.abilities.unlockedClassAbilityCircles,
-  );
 
   const [query, setQuery] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
-  const [bookQuery, setBookQuery] = useState("");
-  const [bookTab, setBookTab] = useState<string>("race");
-  const [hideAddedBookAbilities, setHideAddedBookAbilities] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  const [createFlowStep, setCreateFlowStep] = useState<CreateFlowStep>("book");
-  const [hoveredBookKey, setHoveredBookKey] = useState<string | null>(null);
-  const [draft, setDraft] = useState<AbilityDraft>(createEmptyAbilityDraft());
 
   const resolvedAbilities = useMemo<ResolvedAbility[]>(
     () => abilities.map((ability) => resolveAbility(ability)),
@@ -170,262 +120,21 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
 
   const openCreateModal = () => {
     setEditingIndex(null);
-    setCreateFlowStep("book");
-    setDraft(createEmptyAbilityDraft());
-    setBookQuery("");
-    setBookTab("race");
-    setHideAddedBookAbilities(false);
     setModalOpen(true);
   };
-
-  const raceBook = useMemo(() => getRaceAbilityBook(raceId), [raceId]);
-  const raceOrigins = useMemo(() => getRaceOrigins(raceId), [raceId]);
-  const classBook = useMemo(
-    () => getClassAbilityBook(classId, unlockedClassAbilitySchools),
-    [classId, unlockedClassAbilitySchools],
-  );
-
-  const classBookFilteredByCircle = useMemo(() => {
-    const isTalentGatedClass =
-      classId === CLASS_ID.wojownik ||
-      classId === CLASS_ID.lotr ||
-      classId === CLASS_ID.druid;
-
-    if (!isTalentGatedClass) return classBook;
-
-    return classBook.filter((entry) => {
-      if (!entry.krag || entry.krag <= 2) return true;
-      const parts = entry.id.split(":");
-      const schoolId = parts[1];
-      if (!schoolId || !isAbilitySchoolId(schoolId)) return true;
-      const unlockedCircle = unlockedClassAbilityCircles[schoolId] ?? 0;
-      return unlockedCircle >= entry.krag;
-    });
-  }, [classBook, classId, unlockedClassAbilityCircles]);
-  const selectedOrigin = useMemo(() => {
-    if (!raceBook || !originId) return null;
-    return (
-      raceBook.origins.find(
-        (entry) =>
-          entry.originId === originId ||
-          entry.originName.toLocaleLowerCase("pl-PL") ===
-            originName.trim().toLocaleLowerCase("pl-PL"),
-      ) ?? null
-    );
-  }, [originId, originName, raceBook]);
-
-  const normalizedBookQuery = bookQuery.trim().toLowerCase();
-  const isBookSearchActive = normalizedBookQuery.length > 0;
-
-  const allBookCandidates = useMemo<AbilityBookCandidate[]>(() => {
-    const raceOriginCandidates = selectedOrigin
-      ? selectedOrigin.abilities
-      : (raceBook?.origins.flatMap((originEntry) => originEntry.abilities) ??
-        []);
-
-    const raceCandidates: AbilityBookCandidate[] = raceBook
-      ? [
-          ...raceBook.baseAbilities.map((entry) => ({
-            sourceType: "race" as const,
-            sourceLabel: "Rasa",
-            ...entry,
-          })),
-          ...raceOriginCandidates.map((entry) => ({
-            sourceType: "race" as const,
-            sourceLabel: selectedOrigin
-              ? `Pochodzenie: ${selectedOrigin.originName}`
-              : "Pochodzenie",
-            ...entry,
-          })),
-        ]
-      : [];
-
-    const classCandidates: AbilityBookCandidate[] =
-      classBookFilteredByCircle.map((entry) => ({
-        sourceType: "class",
-        sourceLabel: `Klasa: ${characterClass || "Nieznana"}`,
-        ...entry,
-      }));
-
-    const dedupedClassCandidates = [...classCandidates].filter(
-      (candidate, index, list) =>
-        list.findIndex(
-          (entry) =>
-            getAbilityIdentityKey(entry.id ?? undefined, entry.name) ===
-            getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
-        ) === index,
-    );
-
-    return [...raceCandidates, ...dedupedClassCandidates];
-  }, [raceBook, selectedOrigin, classBookFilteredByCircle, characterClass]);
-
-  const addedAbilityIdentitySet = useMemo(() => {
-    return new Set(
-      abilities.map((ability) =>
-        getAbilityIdentityKey(ability.abilityId, resolveAbility(ability).name),
-      ),
-    );
-  }, [abilities]);
-
-  const filteredBookCandidates = useMemo(() => {
-    return allBookCandidates.filter((candidate) => {
-      const queryOk =
-        !normalizedBookQuery ||
-        candidate.name.toLowerCase().includes(normalizedBookQuery) ||
-        candidate.description.toLowerCase().includes(normalizedBookQuery) ||
-        (candidate.school?.toLowerCase().includes(normalizedBookQuery) ??
-          false);
-      const hideAddedOk =
-        !hideAddedBookAbilities ||
-        !addedAbilityIdentitySet.has(
-          getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
-        );
-
-      return queryOk && hideAddedOk;
-    });
-  }, [
-    allBookCandidates,
-    normalizedBookQuery,
-    hideAddedBookAbilities,
-    addedAbilityIdentitySet,
-  ]);
-
-  const flatBookSearchCandidates = useMemo(
-    () =>
-      [...filteredBookCandidates].sort((a, b) => {
-        if (a.sourceType !== b.sourceType) {
-          return a.sourceType === "race" ? -1 : 1;
-        }
-        if ((a.school ?? "") !== (b.school ?? "")) {
-          return (a.school ?? "").localeCompare(b.school ?? "", "pl");
-        }
-        return a.name.localeCompare(b.name, "pl");
-      }),
-    [filteredBookCandidates],
-  );
-
-  const filteredRaceBookCandidates = useMemo(
-    () =>
-      filteredBookCandidates.filter(
-        (candidate) => candidate.sourceType === "race",
-      ),
-    [filteredBookCandidates],
-  );
-  const filteredClassBookCandidates = useMemo(
-    () =>
-      filteredBookCandidates.filter(
-        (candidate) => candidate.sourceType === "class",
-      ),
-    [filteredBookCandidates],
-  );
-  const schoolTabNames = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          filteredClassBookCandidates
-            .map((candidate) => candidate.school)
-            .filter((school): school is string => Boolean(school?.trim())),
-        ),
-      ).sort((a, b) => a.localeCompare(b, "pl")),
-    [filteredClassBookCandidates],
-  );
-  const applyAbilityFromBook = useCallback((entry: AbilityBookCandidate) => {
-    if (entry.id) {
-      setDraft({
-        abilityId: entry.id,
-        name: entry.name,
-        description: entry.description,
-        isPassive: entry.isPassive,
-        puCost: Math.max(0, entry.puCost ?? 0),
-        hasHelperNote: false,
-        helperNote: "",
-      });
-    } else {
-      setDraft({
-        abilityId: undefined,
-        name: entry.name,
-        description: entry.description,
-        isPassive: entry.isPassive,
-        puCost: Math.max(0, entry.puCost ?? 0),
-        hasHelperNote: false,
-        helperNote: "",
-      });
-    }
-    setCreateFlowStep("form");
-  }, []);
-
-  const handleSetHoveredBookKey = useCallback((key: string | null) => {
-    setHoveredBookKey(key);
-  }, []);
 
   const openEditModal = (index: number) => {
-    const ability = abilities[index];
-    if (!ability) return;
     setEditingIndex(index);
-    setCreateFlowStep("form");
-    setDraft(toAbilityDraft(ability));
     setModalOpen(true);
-  };
-
-  const saveModal = () => {
-    const existingAbility =
-      editingIndex !== null ? abilities[editingIndex] : undefined;
-    const storedAbility = toStoredAbility(draft, existingAbility);
-    if (editingIndex === null) {
-      addAbility(storedAbility);
-    } else {
-      updateAbility(editingIndex, storedAbility);
-    }
-    setModalOpen(false);
-  };
-
-  const initializeRaceAbilities = () => {
-    const raceCandidates = allBookCandidates.filter(
-      (candidate) => candidate.sourceType === "race",
-    );
-    for (const candidate of raceCandidates) {
-      const identityKey = getAbilityIdentityKey(
-        candidate.id ?? undefined,
-        candidate.name,
-      );
-      if (addedAbilityIdentitySet.has(identityKey)) {
-        continue;
-      }
-      addAbility(
-        toStoredAbility({
-          abilityId: undefined,
-          name: candidate.name,
-          description: candidate.description,
-          isPassive: candidate.isPassive,
-          puCost: Math.max(0, candidate.puCost ?? 0),
-          hasHelperNote: false,
-          helperNote: "",
-        }),
-      );
-    }
   };
 
   return (
     <Stack gap="md">
-      <Paper withBorder p="sm">
-        <Group gap="sm" wrap="wrap">
-          <TextInput
-            style={{ flex: 1, minWidth: 260 }}
-            placeholder="Szukaj w nazwie lub opisie..."
-            value={query}
-            onChange={(event) => setQuery(event.currentTarget.value)}
-            rightSection={
-              query ? (
-                <CloseButton
-                  aria-label="Wyczyść wyszukiwanie"
-                  onClick={() => setQuery("")}
-                />
-              ) : null
-            }
-          />
-          <Button onClick={openCreateModal}>Dodaj</Button>
-        </Group>
-      </Paper>
+      <AbilitiesToolbar
+        query={query}
+        onQueryChange={setQuery}
+        onOpenCreate={openCreateModal}
+      />
 
       <AbilityList
         groups={groupedAbilities}
@@ -434,183 +143,18 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       />
 
       {abilities.length === 0 ? (
-        <Paper withBorder p="lg">
-          <Stack align="center" gap="sm">
-            <Text size="sm" c="dimmed" ta="center">
-              Brak zdolności. Możesz je dodać ręcznie albo zainicjalizować
-              zdolności rasowe i pochodzenia.
-            </Text>
-            <Button onClick={initializeRaceAbilities}>
-              Zainicjalizuj zdolności rasowe
-            </Button>
-          </Stack>
-        </Paper>
+        <EmptyAbilitiesState />
       ) : filtered.length === 0 ? (
         <Text size="sm" c="dimmed" ta="center" py="md">
           Brak zdolności pasujących do filtrów.
         </Text>
       ) : null}
 
-      <Modal
+      <AbilityEditorModal
         opened={modalOpen}
+        editingIndex={editingIndex}
         onClose={() => setModalOpen(false)}
-        title={editingIndex === null ? "Nowa zdolność" : "Edytuj zdolność"}
-        centered
-        size={1100}
-      >
-        <Stack gap="md">
-          {editingIndex === null && createFlowStep === "book" ? (
-            <AbilityBookBrowser
-              raceBookLabelVisible={Boolean(raceBook)}
-              selectedOriginMissing={
-                raceBook !== null &&
-                raceBook !== undefined &&
-                raceOrigins.length > 0 &&
-                !selectedOrigin
-              }
-              bookQuery={bookQuery}
-              setBookQuery={setBookQuery}
-              hideAddedBookAbilities={hideAddedBookAbilities}
-              setHideAddedBookAbilities={setHideAddedBookAbilities}
-              isBookSearchActive={isBookSearchActive}
-              flatBookSearchCandidates={flatBookSearchCandidates}
-              filteredRaceBookCandidates={filteredRaceBookCandidates}
-              filteredClassBookCandidates={filteredClassBookCandidates}
-              schoolTabNames={schoolTabNames}
-              bookTab={bookTab}
-              setBookTab={setBookTab}
-              addedAbilityIdentitySet={addedAbilityIdentitySet}
-              hoveredBookKey={hoveredBookKey}
-              setHoveredBookKey={handleSetHoveredBookKey}
-              onSelectCandidate={applyAbilityFromBook}
-            />
-          ) : null}
-
-          {editingIndex === null && createFlowStep === "form" ? (
-            <Group justify="space-between">
-              <Text size="sm" c="dimmed">
-                Dopasuj parametry zdolności przed dodaniem.
-              </Text>
-              <Button
-                variant="subtle"
-                onClick={() => setCreateFlowStep("book")}
-              >
-                Wróć do listy
-              </Button>
-            </Group>
-          ) : null}
-
-          {editingIndex !== null || createFlowStep === "form" ? (
-            <>
-              <TextInput
-                label="Nazwa"
-                value={draft.name}
-                onChange={(event) =>
-                  setDraft({ ...draft, name: event.currentTarget.value })
-                }
-              />
-              <Textarea
-                label="Opis"
-                minRows={4}
-                autosize
-                value={draft.description}
-                onChange={(event) =>
-                  setDraft({ ...draft, description: event.currentTarget.value })
-                }
-              />
-              <NumberInput
-                label="Koszt PU"
-                min={0}
-                step={0.5}
-                value={draft.puCost}
-                onChange={(value) =>
-                  setDraft({
-                    ...draft,
-                    puCost: Math.max(
-                      0,
-                      Math.round((Number(value) || 0) * 2) / 2,
-                    ),
-                  })
-                }
-              />
-              <Switch
-                label="Pokaż notatkę pomocniczą"
-                checked={draft.hasHelperNote}
-                onChange={(event) =>
-                  setDraft({
-                    ...draft,
-                    hasHelperNote: event.currentTarget.checked,
-                  })
-                }
-              />
-              {draft.hasHelperNote ? (
-                <Textarea
-                  label="Notatka pomocnicza"
-                  minRows={2}
-                  autosize
-                  value={draft.helperNote}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      helperNote: event.currentTarget.value,
-                    })
-                  }
-                />
-              ) : null}
-              <Switch
-                label="Pasywna"
-                checked={draft.isPassive}
-                onChange={(event) =>
-                  setDraft({
-                    ...draft,
-                    isPassive: event.currentTarget.checked,
-                  })
-                }
-              />
-            </>
-          ) : null}
-          <Group justify="space-between">
-            <div>
-              {editingIndex !== null &&
-              draft.abilityId &&
-              isDraftModifiedFromCatalog(draft) ? (
-                <Button
-                  variant="subtle"
-                  color="orange"
-                  onClick={() =>
-                    setDraft(
-                      toAbilityDraft({
-                        abilityId: draft.abilityId,
-                      }),
-                    )
-                  }
-                >
-                  Resetuj
-                </Button>
-              ) : null}
-            </div>
-            <Group gap="sm">
-              {editingIndex === null && createFlowStep === "book" ? (
-                <Button
-                  variant="default"
-                  onClick={() => {
-                    setDraft(createEmptyAbilityDraft());
-                    setCreateFlowStep("form");
-                  }}
-                >
-                  Dodaj z palca
-                </Button>
-              ) : null}
-              <Button variant="default" onClick={() => setModalOpen(false)}>
-                Anuluj
-              </Button>
-              {editingIndex !== null || createFlowStep === "form" ? (
-                <Button onClick={saveModal}>Zapisz</Button>
-              ) : null}
-            </Group>
-          </Group>
-        </Stack>
-      </Modal>
+      />
     </Stack>
   );
 });

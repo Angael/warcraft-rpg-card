@@ -22,9 +22,13 @@ Scope: repo review for LLM navigability, not product correctness.
   - better than before, but still the biggest mutation hub
 - `src/components/CharacterCreationWizard.tsx` 1221 LOC
   - still mixes step flow, cloud/import actions, preview rendering, and wizard UI
-- `src/components/AbilitiesTable.tsx` 888 LOC
-  - still large, but reduced
-  - book-browser UI is now split out to `src/components/abilities/AbilityBookBrowser.tsx`
+- `src/components/AbilitiesTable.tsx` 162 LOC
+  - main list/search shell only
+  - modal/book flow moved out to:
+    - `src/components/abilities/AbilityEditorModal.tsx`
+    - `src/components/abilities/AbilityBookBrowser.tsx`
+    - `src/components/abilities/AbilitiesToolbar.tsx`
+    - `src/components/abilities/EmptyAbilitiesState.tsx`
 - large data files are mostly acceptable if they stay data-shaped
 
 ## Dominant style
@@ -67,6 +71,7 @@ Scope: repo review for LLM navigability, not product correctness.
 - small flat Zustand stores reverted from Immer back to plain Zustand
 - main `characterStore.ts` standardized on Zustand `persist`
 - `AbilitiesTable.tsx` book browser split into `src/components/abilities/AbilityBookBrowser.tsx`
+- `AbilitiesTable.tsx` cut down further by moving modal/form/empty-state UI into focused ability components
 - `toggleAlchemyQuestCompletion` rewritten with Immer for clearer nested state changes
 
 ## Recommended next focus
