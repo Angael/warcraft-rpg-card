@@ -188,6 +188,63 @@ const rollbackCharacterGrantSource = (
   };
 };
 
+const toggleAlchemyQuestCompletion = (
+  character: Character,
+  questId: string,
+  completed: boolean,
+): Character => {
+  const quest = ALCHEMY_QUESTS_BY_ID[questId];
+  if (!quest) return character;
+
+  const alreadyCompleted =
+    character.alchemy.completedQuestIds.includes(questId);
+  if (completed === alreadyCompleted) return character;
+
+  let nextCharacter = { ...character };
+  const completedQuestIds = completed
+    ? [...nextCharacter.alchemy.completedQuestIds, questId]
+    : nextCharacter.alchemy.completedQuestIds.filter((id) => id !== questId);
+  const unlockedPerkIds = completed
+    ? quest.reward?.perkId &&
+      !nextCharacter.alchemy.unlockedPerkIds.includes(quest.reward.perkId)
+      ? [...nextCharacter.alchemy.unlockedPerkIds, quest.reward.perkId]
+      : [...nextCharacter.alchemy.unlockedPerkIds]
+    : quest.reward?.perkId
+      ? nextCharacter.alchemy.unlockedPerkIds.filter(
+          (perkId) => perkId !== quest.reward?.perkId,
+        )
+      : [...nextCharacter.alchemy.unlockedPerkIds];
+
+  if (completed) {
+    const effects: UnifiedGrantEffects = quest.reward?.grantEffects ?? {};
+    if (Object.keys(effects).length > 0) {
+      nextCharacter = applyUnifiedGrantEffectsToCharacter(
+        nextCharacter,
+        effects,
+        questId,
+      );
+      nextCharacter = {
+        ...nextCharacter,
+        grantLedger: applyGrantBundle(nextCharacter.grantLedger, {
+          sourceId: questId,
+          effects,
+        }),
+      };
+    }
+  } else {
+    nextCharacter = rollbackCharacterGrantSource(nextCharacter, questId);
+  }
+
+  return applyDerivedFields({
+    ...nextCharacter,
+    alchemy: {
+      ...nextCharacter.alchemy,
+      completedQuestIds,
+      unlockedPerkIds,
+    },
+  });
+};
+
 const saveToStorage = (character: Character) => {
   if (IS_DEV_MODE) {
     console.log(
@@ -631,63 +688,9 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     },
 
     setAlchemyQuestCompleted: (questId, completed) =>
-      set((state) => {
-        const quest = ALCHEMY_QUESTS_BY_ID[questId];
-        if (!quest) return state;
-        const alreadyCompleted =
-          state.character.alchemy.completedQuestIds.includes(questId);
-        if (completed === alreadyCompleted) return state;
-
-        const sourceId = questId;
-        let nextCharacter = { ...state.character };
-        let completedQuestIds = [...nextCharacter.alchemy.completedQuestIds];
-        let unlockedPerkIds = [...nextCharacter.alchemy.unlockedPerkIds];
-
-        if (completed) {
-          completedQuestIds = [...completedQuestIds, questId];
-          if (
-            quest.reward?.perkId &&
-            !unlockedPerkIds.includes(quest.reward.perkId)
-          ) {
-            unlockedPerkIds = [...unlockedPerkIds, quest.reward.perkId];
-          }
-          const effects: UnifiedGrantEffects = quest.reward?.grantEffects ?? {};
-          if (Object.keys(effects).length > 0) {
-            nextCharacter = applyUnifiedGrantEffectsToCharacter(
-              nextCharacter,
-              effects,
-              sourceId,
-            );
-            nextCharacter = {
-              ...nextCharacter,
-              grantLedger: applyGrantBundle(nextCharacter.grantLedger, {
-                sourceId,
-                effects,
-              }),
-            };
-          }
-        } else {
-          completedQuestIds = completedQuestIds.filter((id) => id !== questId);
-          if (quest.reward?.perkId) {
-            unlockedPerkIds = unlockedPerkIds.filter(
-              (perkId) => perkId !== quest.reward?.perkId,
-            );
-          }
-          nextCharacter = rollbackCharacterGrantSource(nextCharacter, sourceId);
-        }
-
-        const derivedCharacter = applyDerivedFields({
-          ...nextCharacter,
-          alchemy: {
-            ...nextCharacter.alchemy,
-            completedQuestIds,
-            unlockedPerkIds,
-          },
-        });
-
-        debouncedSaveToStorage(derivedCharacter);
-        return { character: derivedCharacter };
-      }),
+      updateCharacter((character) =>
+        toggleAlchemyQuestCompletion(character, questId, completed),
+      ),
 
     addAlchemyHerbalismPrepSpent: (amount) =>
       updateCharacter((character) =>

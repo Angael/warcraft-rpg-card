@@ -215,3 +215,6 @@ Scope: repo review for LLM navigability, not product correctness.
 - stage 10 done: store tail save paths normalized
 - `setCharacterFromCreation`, `importJSON`, and `resetCharacter` now go through one immediate-set/save helper
 - `replaceCharacter` now follows the same character-update path as the rest of the store
+- stage 11 done: alchemy quest completion logic collapsed into one named store-local helper
+- `setAlchemyQuestCompleted` no longer owns a long inline apply/rollback branch inside the store body
+- kept local to `characterStore.ts` to avoid pushing more one-use code into `domain/`
