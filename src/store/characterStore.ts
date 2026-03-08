@@ -3,26 +3,32 @@ import {
   ALCHEMY_QUESTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
 } from "@/data/alchemy";
-import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
+import {
+  applyDerivedFields,
+  getMinGrantedSkillRank,
+  loadCharacterFromStorage,
+  normalizeAndReconcileCharacter,
+  normalizeHealthCurrentValue,
+  normalizeNonNegativeValue,
+  parseStoredCharacter,
+  saveCharacterToStorage,
+  serializeCharacterForExport,
+  toPersistedCharacter,
+  withAlwaysKnownAlchemyRecipeIds,
+} from "@/domain/character/persistence";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import {
-  calculateAlchemyPreparationPoints,
   calculateCharge,
   calculateInitiative,
   calculateMaxEnergy,
   calculateMaxHealth,
   calculateMaxStamina,
   calculateMovement,
-  calculatePreparationPoints,
   calculateRun,
   calculateSkillChance,
   calculateTotalArmor,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import {
-  getPathDecisionForLevel,
-  replacePathDecisionRecord,
-} from "@/lib/classPathDecisions";
 import { auth, isFirebaseConfigured } from "@/lib/firebase";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
@@ -31,38 +37,19 @@ import {
   getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
 import {
-  getTalentDecisionForTier,
-  replaceTalentDecisionRecord,
-} from "@/lib/talentDecisions";
-import { getDefaultEnergyResourceNameForClass } from "@/lib/wowReferenceData";
-import {
   nameToSlug,
   saveCharacter,
 } from "@/store/firestoreCharacterRepository";
 import { setUiSaveStatus } from "@/store/uiStore";
-import {
-  type CharacterAlchemyState,
-  createDefaultCharacterAlchemyState,
-} from "@/types/alchemy";
 import type {
   Character,
   Experience,
   PhysicalAttributes,
 } from "@/types/character";
-import {
-  createDefaultCharacter,
-  normalizeCharacterNotes,
-  validateCharacter,
-} from "@/types/character";
+import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
-import type { PathDecisionRecord } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
-import { SIZES, type Size, isClassId } from "@/types/enums";
-import {
-  type GrantLedger,
-  type UnifiedGrantEffects,
-  createEmptyGrantLedger,
-} from "@/types/grants/unified";
+import type { UnifiedGrantEffects } from "@/types/grants/unified";
 import type {
   Ability,
   ArmorPiece,
@@ -73,144 +60,14 @@ import type {
   Resource,
   Weapon,
 } from "@/types/schemas";
-import type { TalentDecisionRecord } from "@/types/talentProgression";
 import { notifications } from "@mantine/notifications";
 import debounce from "debounce";
 import { create } from "zustand";
 
-const STORAGE_KEY = "wow-rpg-character";
 const IS_DEV_MODE = import.meta.env.DEV;
-
-interface PersistedCharacterEnvelope {
-  meta: {
-    savedAt: string;
-  };
-  character: Record<string, unknown>;
-}
-
-const normalizeSize = (size: string): Size => {
-  if (SIZES.includes(size as Size)) {
-    return size as Size;
-  }
-  return "Średni";
-};
 
 const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
-};
-
-const normalizeHealthCurrentValue = (
-  value: number,
-  maxHealth: number,
-): number => {
-  if (!Number.isFinite(value)) return 0;
-  const normalizedMaxHealth = Math.max(1, Math.floor(maxHealth));
-  const deathThreshold = Math.floor(10 + normalizedMaxHealth / 2);
-  return Math.max(
-    -deathThreshold,
-    Math.min(Math.floor(value), normalizedMaxHealth),
-  );
-};
-
-const normalizeNonNegativeValue = (value: number): number => {
-  if (!Number.isFinite(value)) return 0;
-  return Math.max(0, value);
-};
-
-const normalizePathDecisionRecord = (
-  record: PathDecisionRecord,
-): PathDecisionRecord => ({
-  ...record,
-  pathId: record.pathId ?? "",
-  classId: isClassId(record.classId) ? record.classId : "",
-  selectedOptions: record.selectedOptions.map((option) => ({
-    optionId: option.optionId ?? "",
-    manualOnly: Boolean(option.manualOnly),
-    selectedParameters:
-      option.selectedParameters && typeof option.selectedParameters === "object"
-        ? option.selectedParameters
-        : {},
-  })),
-  notes: record.notes ?? [],
-});
-
-const normalizeTalentDecisionRecord = (
-  record: TalentDecisionRecord,
-): TalentDecisionRecord => ({
-  ...record,
-  classId: isClassId(record.classId) ? record.classId : "",
-  notes: record.notes ?? [],
-});
-
-const normalizeOptionalString = (value: unknown): string | undefined =>
-  typeof value === "string" ? value : undefined;
-
-const normalizeOptionalBoolean = (value: unknown): boolean | undefined =>
-  typeof value === "boolean" ? value : undefined;
-
-const normalizeOptionalNonNegativePuCost = (
-  value: unknown,
-): number | undefined => {
-  if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
-  return Math.max(0, Math.round(value * 2) / 2);
-};
-
-const normalizeStringArray = (value: unknown): string[] =>
-  Array.isArray(value)
-    ? value.filter((entry) => typeof entry === "string" && entry.trim().length)
-    : [];
-
-const ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS = Object.values(ALCHEMY_RECIPES_BY_ID)
-  .filter((recipe) => recipe.puCost === 0)
-  .map((recipe) => recipe.id);
-
-const withAlwaysKnownAlchemyRecipeIds = (recipeIds: string[]): string[] =>
-  Array.from(new Set([...recipeIds, ...ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS]));
-
-const normalizeRecordOfNonNegativeInts = (
-  value: unknown,
-): Record<string, number> => {
-  if (!value || typeof value !== "object") return {};
-  const pairs: Array<[string, number]> = [];
-  for (const [key, amount] of Object.entries(value)) {
-    if (typeof amount !== "number" || !Number.isFinite(amount)) continue;
-    const normalizedAmount = Math.max(0, Math.floor(amount));
-    if (normalizedAmount <= 0) continue;
-    pairs.push([key, normalizedAmount]);
-  }
-  return Object.fromEntries(pairs);
-};
-
-const normalizeAlchemyState = (value: unknown): CharacterAlchemyState => {
-  if (!value || typeof value !== "object") {
-    return {
-      ...createDefaultCharacterAlchemyState(),
-      knownRecipeIds: [...ALWAYS_KNOWN_ALCHEMY_RECIPE_IDS],
-    };
-  }
-  const candidate = value as Partial<CharacterAlchemyState>;
-
-  return {
-    knownRecipeIds: withAlwaysKnownAlchemyRecipeIds(
-      normalizeStringArray(candidate.knownRecipeIds),
-    ),
-    completedQuestIds: normalizeStringArray(candidate.completedQuestIds),
-    ingredientStockById: normalizeRecordOfNonNegativeInts(
-      candidate.ingredientStockById,
-    ),
-    brewedPotionStockByRecipeId: normalizeRecordOfNonNegativeInts(
-      candidate.brewedPotionStockByRecipeId,
-    ),
-    herbalismPrepSpentTotal: Math.max(
-      0,
-      Math.floor(candidate.herbalismPrepSpentTotal ?? 0),
-    ),
-    alchemyPreparationPoints: Math.max(
-      0,
-      Math.floor(candidate.alchemyPreparationPoints ?? 0),
-    ),
-    unlockedPerkIds: normalizeStringArray(candidate.unlockedPerkIds),
-  };
 };
 
 const buildAlchemyInventoryItemName = (
@@ -343,462 +200,17 @@ const rollbackCharacterGrantSource = (
   };
 };
 
-const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
-  if (!ledger || typeof ledger !== "object") return createEmptyGrantLedger();
-  const candidate = ledger as Partial<GrantLedger>;
-  return {
-    ...createEmptyGrantLedger(),
-    ...candidate,
-    statBonuses:
-      candidate.statBonuses && typeof candidate.statBonuses === "object"
-        ? candidate.statBonuses
-        : {},
-    skillRankGrantsByKey:
-      candidate.skillRankGrantsByKey &&
-      typeof candidate.skillRankGrantsByKey === "object"
-        ? candidate.skillRankGrantsByKey
-        : {},
-    skillPreviousRanksBySource:
-      candidate.skillPreviousRanksBySource &&
-      typeof candidate.skillPreviousRanksBySource === "object"
-        ? candidate.skillPreviousRanksBySource
-        : {},
-    skillChanceBonusesByKey:
-      candidate.skillChanceBonusesByKey &&
-      typeof candidate.skillChanceBonusesByKey === "object"
-        ? candidate.skillChanceBonusesByKey
-        : {},
-    resourceMaxBonuses:
-      candidate.resourceMaxBonuses &&
-      typeof candidate.resourceMaxBonuses === "object"
-        ? candidate.resourceMaxBonuses
-        : {},
-    armorBonuses:
-      candidate.armorBonuses && typeof candidate.armorBonuses === "object"
-        ? candidate.armorBonuses
-        : {},
-    pointsBonuses:
-      candidate.pointsBonuses && typeof candidate.pointsBonuses === "object"
-        ? candidate.pointsBonuses
-        : {},
-    abilityOwnershipById:
-      candidate.abilityOwnershipById &&
-      typeof candidate.abilityOwnershipById === "object"
-        ? candidate.abilityOwnershipById
-        : {},
-    abilitySchoolUnlocksBySchool:
-      candidate.abilitySchoolUnlocksBySchool &&
-      typeof candidate.abilitySchoolUnlocksBySchool === "object"
-        ? candidate.abilitySchoolUnlocksBySchool
-        : {},
-    abilitySchoolCircleUnlocksBySchool:
-      candidate.abilitySchoolCircleUnlocksBySchool &&
-      typeof candidate.abilitySchoolCircleUnlocksBySchool === "object"
-        ? candidate.abilitySchoolCircleUnlocksBySchool
-        : {},
-    alchemyFreeRecipeSlotsByCircle:
-      candidate.alchemyFreeRecipeSlotsByCircle &&
-      typeof candidate.alchemyFreeRecipeSlotsByCircle === "object"
-        ? candidate.alchemyFreeRecipeSlotsByCircle
-        : {},
-  };
-};
-
-const migrateLegacyCharacterRecord = (
-  record: Record<string, unknown>,
-): Record<string, unknown> => {
-  return {
-    ...record,
-    notes: normalizeCharacterNotes(record.notes),
-    alchemy: normalizeAlchemyState(record.alchemy),
-  };
-};
-
-const getMinGrantedSkillRank = (
-  ledger: GrantLedger,
-  skillKey: string,
-): number => {
-  const grantsBySource = ledger.skillRankGrantsByKey[skillKey] ?? {};
-  return Object.values(grantsBySource).reduce(
-    (max, value) => Math.max(max, Math.max(0, Math.floor(value))),
-    0,
-  );
-};
-
-const normalizeAbilityEntry = (ability: Ability): Ability => {
-  const abilityId =
-    typeof ability.abilityId === "string" && ability.abilityId.trim()
-      ? ability.abilityId
-      : undefined;
-  const catalogEntry = getAbilityCatalogEntryById(abilityId);
-
-  return {
-    abilityId,
-    name: normalizeOptionalString(ability.name),
-    description: normalizeOptionalString(ability.description),
-    isPassive: normalizeOptionalBoolean(ability.isPassive),
-    puCost:
-      normalizeOptionalNonNegativePuCost(ability.puCost) ??
-      (catalogEntry ? undefined : 0),
-    bought: normalizeOptionalBoolean(ability.bought),
-    grantedBySourceIds: Array.isArray(ability.grantedBySourceIds)
-      ? ability.grantedBySourceIds.filter(
-          (sourceId) =>
-            typeof sourceId === "string" && sourceId.trim().length > 0,
-        )
-      : [],
-    hasHelperNote: normalizeOptionalBoolean(ability.hasHelperNote),
-    helperNote: normalizeOptionalString(ability.helperNote),
-  };
-};
-
-const applyDerivedFields = (character: Character): Character => {
-  const sta = getCharacteristicTotal(character.characteristics, "STA");
-  const spt = getCharacteristicTotal(character.characteristics, "SPT");
-  const agy = getCharacteristicTotal(character.characteristics, "AGY");
-  const cha = getCharacteristicTotal(character.characteristics, "CHA");
-  const intValue = getCharacteristicTotal(character.characteristics, "INT");
-  const level = character.experience.level;
-  const size = normalizeSize(character.physicalAttributes.size);
-  const classCreationChoices = character.classCreationChoices ?? {
-    chosenStat: "",
-    chosenAbility: "",
-    advancedSkillPackage: "",
-    freePUBasic: 0,
-  };
-  const pathDecisionHistory = Array.isArray(character.pathDecisionHistory)
-    ? character.pathDecisionHistory.map((record) =>
-        normalizePathDecisionRecord(record as PathDecisionRecord),
-      )
-    : [];
-  const pendingPathDecisions = Array.isArray(character.pendingPathDecisions)
-    ? character.pendingPathDecisions.map((decision) => ({
-        ...decision,
-        pathId: decision.pathId ?? "",
-        classId: isClassId(decision.classId) ? decision.classId : "",
-      }))
-    : [];
-  const talentDecisionHistory = Array.isArray(character.talentDecisionHistory)
-    ? character.talentDecisionHistory.map((record) =>
-        normalizeTalentDecisionRecord(record as TalentDecisionRecord),
-      )
-    : [];
-  const pendingTalentDecisions = Array.isArray(character.pendingTalentDecisions)
-    ? character.pendingTalentDecisions.map((decision) => ({
-        ...decision,
-        classId: isClassId(decision.classId) ? decision.classId : "",
-      }))
-    : [];
-  const normalizedAbilities = {
-    ...character.abilities,
-    abilities: (character.abilities?.abilities ?? []).map(
-      normalizeAbilityEntry,
-    ),
-    unlockedClassAbilitySchools: Array.isArray(
-      character.abilities?.unlockedClassAbilitySchools,
-    )
-      ? character.abilities.unlockedClassAbilitySchools
-      : [],
-    unlockedClassAbilityCircles:
-      character.abilities?.unlockedClassAbilityCircles &&
-      typeof character.abilities.unlockedClassAbilityCircles === "object"
-        ? character.abilities.unlockedClassAbilityCircles
-        : {},
-  };
-  const talentPointBonuses =
-    character.talentPointBonuses &&
-    typeof character.talentPointBonuses === "object"
-      ? {
-          triumfBaseline:
-            typeof character.talentPointBonuses.triumfBaseline === "number"
-              ? character.talentPointBonuses.triumfBaseline
-              : 0,
-          freeBasicPu:
-            typeof character.talentPointBonuses.freeBasicPu === "number"
-              ? character.talentPointBonuses.freeBasicPu
-              : 0,
-        }
-      : { triumfBaseline: 0, freeBasicPu: 0 };
-
-  const resolvedClassId = character.classId?.trim() ?? "";
-  const resolvedRaceId = character.raceId?.trim() ?? "";
-  const resolvedOriginId = character.originId?.trim() ?? "";
-  const resolvedPathId =
-    character.pathId?.trim() || character.classPathId?.trim() || "";
-  const normalizedGrantLedger = normalizeGrantLedger(character.grantLedger);
-  const normalizedSkills = Object.fromEntries(
-    Object.entries(character.skills).map(([skillKey, progress]) => {
-      const minGrantedRank = getMinGrantedSkillRank(
-        normalizedGrantLedger,
-        skillKey,
-      );
-      const normalizedRank = Math.max(
-        minGrantedRank,
-        Math.max(0, Math.floor(progress?.rank ?? 0)),
-      );
-      return [skillKey, { rank: normalizedRank }];
-    }),
-  );
-  const normalizedAlchemy = normalizeAlchemyState(character.alchemy);
-  const formulaPreparationMax = Math.max(0, calculatePreparationPoints(cha));
-  const normalizedMaxPreparationPoints = normalizeResourceValue(
-    formulaPreparationMax,
-  );
-  const alchemyPreparationMax = Math.max(
-    0,
-    calculateAlchemyPreparationPoints(intValue, pathDecisionHistory),
-  );
-  const normalizedAlchemyPreparationPoints = Math.min(
-    normalizeResourceValue(normalizedAlchemy.alchemyPreparationPoints),
-    alchemyPreparationMax,
-  );
-  const normalizedMaxDestinyPoints = normalizeResourceValue(
-    character.resources.maxDestinyPoints ?? character.resources.destinyPoints,
-  );
-  const normalizedHealthMax = normalizeResourceValue(
-    calculateMaxHealth(sta, level, size) +
-      (character.resources.maxHealthBonus ?? 0),
-  );
-  const normalizedEnergyMax = normalizeResourceValue(
-    calculateMaxEnergy(spt, level) + (character.resources.maxEnergyBonus ?? 0),
-  );
-  const normalizedStaminaMax = normalizeResourceValue(
-    calculateMaxStamina(sta) + (character.resources.maxStaminaBonus ?? 0),
-  );
-
-  return {
-    ...character,
-    raceId: resolvedRaceId,
-    originId: resolvedOriginId,
-    classId: resolvedClassId,
-    classPathId: resolvedPathId,
-    pathId: resolvedPathId,
-    characterImageUrl:
-      typeof character.characterImageUrl === "string"
-        ? character.characterImageUrl.trim()
-        : "",
-    resources: {
-      ...character.resources,
-      health: {
-        ...character.resources.health,
-        current: normalizeHealthCurrentValue(
-          character.resources.health.current,
-          normalizedHealthMax,
-        ),
-        max: normalizedHealthMax,
-      },
-      energy: {
-        ...character.resources.energy,
-        current: normalizeResourceValue(character.resources.energy.current),
-        max: normalizedEnergyMax,
-      },
-      stamina: {
-        ...character.resources.stamina,
-        current: normalizeResourceValue(character.resources.stamina.current),
-        max: normalizedStaminaMax,
-      },
-      energyName:
-        character.resources.energyName?.trim() ||
-        getDefaultEnergyResourceNameForClass(character.classId),
-      maxHealthBonus: character.resources.maxHealthBonus ?? 0,
-      maxEnergyBonus: character.resources.maxEnergyBonus ?? 0,
-      maxStaminaBonus: character.resources.maxStaminaBonus ?? 0,
-      maxPreparationPoints: normalizeNonNegativeValue(
-        normalizedMaxPreparationPoints,
-      ),
-      maxDestinyPoints: normalizeNonNegativeValue(normalizedMaxDestinyPoints),
-      preparationPoints: Math.min(
-        normalizeResourceValue(character.resources.preparationPoints),
-        normalizedMaxPreparationPoints,
-      ),
-      destinyPoints: Math.min(
-        normalizeResourceValue(character.resources.destinyPoints),
-        normalizedMaxDestinyPoints,
-      ),
-      other: character.resources.other ?? { name: "", current: 0, max: 0 },
-    },
-    combatStats: {
-      armorBonus: character.combatStats.armorBonus ?? 0,
-      armorBonusFromTalents: character.combatStats.armorBonusFromTalents ?? 0,
-      resistance: character.combatStats.resistance ?? 0,
-      reactions: character.combatStats.reactions ?? 1,
-      initiative: character.combatStats.initiative ?? 0,
-      movement: calculateMovement(agy),
-      charge: calculateCharge(agy),
-      run: calculateRun(agy),
-    },
-    skills: normalizedSkills,
-    abilities: normalizedAbilities,
-    grantLedger: normalizedGrantLedger,
-    skillChanceBonusesByKey:
-      character.skillChanceBonusesByKey &&
-      typeof character.skillChanceBonusesByKey === "object"
-        ? character.skillChanceBonusesByKey
-        : {},
-    alchemy: {
-      ...normalizedAlchemy,
-      alchemyPreparationPoints: normalizedAlchemyPreparationPoints,
-    },
-    classCreationChoices,
-    talentPointBonuses,
-    pathDecisionHistory,
-    pendingPathDecisions,
-    talentDecisionHistory,
-    pendingTalentDecisions,
-  };
-};
-
-const reconcileHistoricalDecisionGrants = (character: Character): Character => {
-  let next = { ...character };
-
-  const orderedPathRecords = [...next.pathDecisionHistory].sort(
-    (a, b) => a.level - b.level,
-  );
-  for (const record of orderedPathRecords) {
-    const decisionDef = getPathDecisionForLevel(
-      record.classId,
-      record.pathId,
-      record.level,
-    );
-    if (!decisionDef) continue;
-
-    const selectedOptionIds = record.selectedOptions.map(
-      (option) => option.optionId,
-    );
-    const hasAllSelectedOptions = selectedOptionIds.every((selectedOptionId) =>
-      decisionDef.options.some(
-        (option) => option.optionId === selectedOptionId,
-      ),
-    );
-    if (!hasAllSelectedOptions) continue;
-
-    const selectedParametersByOption = Object.fromEntries(
-      record.selectedOptions.map((option) => [
-        option.optionId,
-        option.selectedParameters ?? {},
-      ]),
-    );
-
-    next = replacePathDecisionRecord(
-      next,
-      {
-        decisionId: record.decisionId,
-        pathId: record.pathId,
-        classId: record.classId,
-        level: record.level,
-        chooseCount: decisionDef.chooseCount,
-        options: decisionDef.options,
-      },
-      record,
-      selectedOptionIds,
-      selectedParametersByOption,
-    );
-  }
-
-  const orderedTalentRecords = [...next.talentDecisionHistory].sort(
-    (a, b) => a.tier - b.tier,
-  );
-  for (const record of orderedTalentRecords) {
-    const decisionDef = getTalentDecisionForTier(record.classId, record.tier);
-    if (!decisionDef) continue;
-    if (
-      !decisionDef.options.some(
-        (option) => option.optionId === record.selectedOption.optionId,
-      )
-    )
-      continue;
-
-    next = replaceTalentDecisionRecord(
-      next,
-      {
-        decisionId: record.decisionId,
-        classId: record.classId,
-        tier: record.tier,
-        chooseCount: 1,
-        options: decisionDef.options,
-      },
-      record,
-      record.selectedOption.optionId,
-    );
-  }
-
-  return next;
-};
-
-const normalizeAndReconcileCharacter = (character: Character): Character => {
-  const normalized = applyDerivedFields(character);
-  const reconciled = reconcileHistoricalDecisionGrants(normalized);
-  return applyDerivedFields(reconciled);
-};
-
-const toPersistedCharacter = (
-  character: Character,
-): PersistedCharacterEnvelope => {
-  const { movement, charge, run, ...combatStats } = character.combatStats;
-  const pathDecisionHistory = character.pathDecisionHistory;
-  const talentDecisionHistory = character.talentDecisionHistory;
-
-  return {
-    meta: {
-      savedAt: new Date().toISOString(),
-    },
-    character: {
-      ...character,
-      pathDecisionHistory,
-      talentDecisionHistory,
-      resources: {
-        ...character.resources,
-        health: { current: character.resources.health.current },
-        energy: { current: character.resources.energy.current },
-        stamina: { current: character.resources.stamina.current },
-      },
-      combatStats,
-    },
-  };
-};
-
-// Load from localStorage
-const loadFromStorage = (): Character => {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) {
-      return normalizeAndReconcileCharacter(createDefaultCharacter());
-    }
-
-    const envelope = JSON.parse(stored) as Partial<PersistedCharacterEnvelope>;
-    if (
-      !envelope ||
-      typeof envelope !== "object" ||
-      !envelope.character ||
-      typeof envelope.character !== "object"
-    ) {
-      return normalizeAndReconcileCharacter(createDefaultCharacter());
-    }
-
-    const parsed = migrateLegacyCharacterRecord(envelope.character);
-    if (validateCharacter(parsed)) {
-      return normalizeAndReconcileCharacter(parsed as Character);
-    }
-    console.warn("Invalid stored character, using default");
-    return normalizeAndReconcileCharacter(createDefaultCharacter());
-  } catch (error) {
-    console.error("Error loading character from storage:", error);
-    return normalizeAndReconcileCharacter(createDefaultCharacter());
-  }
-};
-
-// Save to localStorage (synchronous, for export/reset)
 const saveToStorage = (character: Character) => {
-  try {
-    const payload = toPersistedCharacter(character);
-    if (IS_DEV_MODE) {
-      console.log("[characterStore] Persist payload", payload.character);
-    }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-  } catch (error) {
-    console.error("Error saving character to storage:", error);
+  if (IS_DEV_MODE) {
+    console.log(
+      "[characterStore] Persist payload",
+      toPersistedCharacter(character).character,
+    );
   }
+  saveCharacterToStorage(character);
 };
+
+const loadFromStorage = (): Character => loadCharacterFromStorage();
 
 /**
  * Set to true while a Firestore load is in progress to prevent a debounced
@@ -1839,35 +1251,19 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     exportJSON: () => {
       const { character } = get();
-      const payload = toPersistedCharacter(character);
+      const payload = serializeCharacterForExport(character);
       if (IS_DEV_MODE) {
-        console.debug("[characterStore] Export payload", payload);
+        console.debug("[characterStore] Export payload", JSON.parse(payload));
       }
-      return JSON.stringify(payload, null, 2);
+      return payload;
     },
 
     importJSON: (json) => {
       try {
-        const envelope = JSON.parse(
-          json,
-        ) as Partial<PersistedCharacterEnvelope>;
-        if (
-          !envelope ||
-          typeof envelope !== "object" ||
-          !envelope.character ||
-          typeof envelope.character !== "object"
-        ) {
+        const importedCharacter = parseStoredCharacter(JSON.parse(json));
+        if (!importedCharacter) {
           return { success: false, error: "Invalid character data" };
         }
-        const parsed = migrateLegacyCharacterRecord(envelope.character);
-
-        if (!validateCharacter(parsed)) {
-          return { success: false, error: "Invalid character data" };
-        }
-
-        const importedCharacter = normalizeAndReconcileCharacter(
-          parsed as Character,
-        );
         set({ character: importedCharacter });
         saveToStorage(importedCharacter);
         saveToFirestore(importedCharacter);
