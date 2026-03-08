@@ -11,8 +11,8 @@ import {
   getRaceAbilityBook,
   getRaceOriginsById,
 } from "@/data/abilities/races/raceAbilityBook";
-import { getClassPathNameById } from "@/data/classPaths";
 import { CLASS_NAME } from "@/data/classes";
+import { getClassPathNameById } from "@/data/paths/classPathCatalog";
 import { RACE_NAME } from "@/data/races";
 import {
   type SkillGrant,

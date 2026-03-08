@@ -47,8 +47,9 @@ Scope: repo review for LLM navigability, not product correctness.
 ## Current deviations / risks
 
 - `components/` is still partly feature-foldered and partly flat
-- `data/classPaths.ts` and `data/paths/classPathData.ts` still split one concept across two discovery points
-- `src/domain/character/mutations.ts` is useful but needs discipline so it does not become the next mega-file
+- path metadata now lives in `src/data/paths/classPathCatalog.ts`
+- old `src/data/classPaths.ts` is now only a compatibility shim
+- character mutations are now split by concern under `src/domain/character/mutations/`
 - `CharacterCreationWizard.tsx` is now the biggest UI navigation cost
 
 ## Tailwind residue status
@@ -56,7 +57,7 @@ Scope: repo review for LLM navigability, not product correctness.
 - Tailwind runtime/config is gone
 - stale residue was still present in docs/config and was cleaned further:
   - removed `components.json`
-  - updated `CLAUDE.md`
+  - removed `CLAUDE.md`
   - removed stale `TODO_CLASS_STARTING_DATA.md` references from `docs/MVP.md`
 - remaining style system is Mantine + CSS Modules
 
@@ -69,7 +70,12 @@ Scope: repo review for LLM navigability, not product correctness.
 ## Refactor stages completed
 
 - character load/save/import/export compatibility moved behind `src/domain/character/persistence.ts`
-- repeated pure character writes moved into `src/domain/character/mutations.ts`
+- repeated pure character writes now live under:
+  - `src/domain/character/mutations/resources.ts`
+  - `src/domain/character/mutations/equipment.ts`
+  - `src/domain/character/mutations/alchemy.ts`
+  - `src/domain/character/mutations/abilities.ts`
+  - `src/domain/character/mutations.ts` is now only a barrel
 - ability editor transforms moved into `src/domain/abilities/editor.ts`
 - wizard creation helpers and creation assembly moved into `src/domain/character/creation.ts`
 - dead files and stale Tailwind/PostCSS residue removed
@@ -85,7 +91,6 @@ Scope: repo review for LLM navigability, not product correctness.
 
 ## Recommended next focus
 
-- keep shrinking `CharacterCreationWizard.tsx`
-  - best targets: cloud/import block and step rendering blocks
 - keep `characterStore.ts` from re-accumulating one-off orchestration logic
+- keep `WizardStepContent.tsx` moving toward smaller step-group components if wizard work resumes
 - avoid adding more generic abstraction layers unless they remove a real duplicated invariant

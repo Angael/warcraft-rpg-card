@@ -2,7 +2,7 @@ import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
 import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/data/abilities/races/raceAbilityBook";
-import { CLASS_PATH_NAME } from "@/data/classPaths";
+import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import { RACE_NAME } from "@/data/races";
 import type { ClassPathId } from "@/types/enums";
 import type { Ability } from "@/types/schemas";

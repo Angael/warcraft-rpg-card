@@ -10,7 +10,7 @@ import {
   CLASS_PATH_NAME,
   getClassPathIdsForClass,
   getClassPathNameById,
-} from "@/data/classPaths";
+} from "@/data/paths/classPathCatalog";
 import {
   getClassStarterAbilities,
   getClassStartingData,
