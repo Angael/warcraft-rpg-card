@@ -20,9 +20,10 @@ Scope: repo review for LLM navigability, not product correctness.
 - `src/store/characterStore.ts` 868 LOC
   - still mixes domain ops, save-status UI, Firestore sync, and some quest/grant logic
   - better than before, but still the biggest mutation hub
-- `src/components/CharacterCreationWizard.tsx` 972 LOC
-  - import/cloud flow is now split out to `src/components/creation/WizardImportPanel.tsx`
-  - still mixes step flow, preview rendering, and wizard step UI
+- `src/components/CharacterCreationWizard.tsx` 342 LOC
+  - now mostly wizard state + derived data + submit flow
+  - step UI moved to `src/components/creation/WizardStepContent.tsx`
+  - import/cloud flow moved to `src/components/creation/WizardImportPanel.tsx`
 - `src/components/AbilitiesTable.tsx` 162 LOC
   - main list/search shell only
   - modal/book flow moved out to:
@@ -75,6 +76,7 @@ Scope: repo review for LLM navigability, not product correctness.
 - `AbilitiesTable.tsx` cut down further by moving modal/form/empty-state UI into focused ability components
 - `toggleAlchemyQuestCompletion` rewritten with Immer for clearer nested state changes
 - wizard import/cloud header, cloud list, and import confirmation flow moved to `src/components/creation/WizardImportPanel.tsx`
+- wizard step UI, previews, and step navigation moved to `src/components/creation/WizardStepContent.tsx`
 
 ## Recommended next focus
 
