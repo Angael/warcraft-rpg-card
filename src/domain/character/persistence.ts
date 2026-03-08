@@ -55,7 +55,7 @@ const normalizeSize = (size: string): Size => {
   return "Średni";
 };
 
-const normalizeResourceValue = (value: number): number => {
+export const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
 };
 

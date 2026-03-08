@@ -4,17 +4,27 @@ import {
   ALCHEMY_RECIPES_BY_ID,
 } from "@/data/alchemy";
 import {
+  addAbility as addAbilityMutation,
+  addPermanentBonus as addPermanentBonusMutation,
+  removeAbility as removeAbilityMutation,
+  removePermanentBonus as removePermanentBonusMutation,
+  setAlchemyRecipeKnown as setAlchemyRecipeKnownMutation,
+  setSkillRank as setSkillRankMutation,
+  updateAbility as updateAbilityMutation,
+  updateDestinyPoints as updateDestinyPointsMutation,
+  updateEnergyResourceName as updateEnergyResourceNameMutation,
+  updatePermanentBonus as updatePermanentBonusMutation,
+  updatePreparationPoints as updatePreparationPointsMutation,
+  updateTrackedResource,
+} from "@/domain/character/mutations";
+import {
   applyDerivedFields,
-  getMinGrantedSkillRank,
   loadCharacterFromStorage,
   normalizeAndReconcileCharacter,
-  normalizeHealthCurrentValue,
-  normalizeNonNegativeValue,
   parseStoredCharacter,
   saveCharacterToStorage,
   serializeCharacterForExport,
   toPersistedCharacter,
-  withAlwaysKnownAlchemyRecipeIds,
 } from "@/domain/character/persistence";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import {
@@ -439,64 +449,31 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     // Resources
     updateResource: (resource, updates) =>
       set((state) => {
-        const normalizedUpdates: Partial<Resource> = { ...updates };
-        const currentMax =
-          updates.max !== undefined
-            ? normalizeResourceValue(updates.max)
-            : state.character.resources[resource].max;
-        if (updates.current !== undefined) {
-          normalizedUpdates.current =
-            resource === "health"
-              ? normalizeHealthCurrentValue(updates.current, currentMax)
-              : normalizeResourceValue(updates.current);
-        }
-        if (updates.max !== undefined) {
-          normalizedUpdates.max = currentMax;
-        }
-        const newCharacter = {
-          ...state.character,
-          resources: {
-            ...state.character.resources,
-            [resource]: {
-              ...state.character.resources[resource],
-              ...normalizedUpdates,
-            },
-          },
-        };
+        const newCharacter = updateTrackedResource(
+          state.character,
+          resource,
+          updates,
+        );
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
 
     updatePreparationPoints: (points) =>
       set((state) => {
-        const normalizedPoints = normalizeResourceValue(points);
-        const maxPoints = normalizeNonNegativeValue(
-          state.character.resources.maxPreparationPoints,
+        const newCharacter = updatePreparationPointsMutation(
+          state.character,
+          points,
         );
-        const newCharacter = {
-          ...state.character,
-          resources: {
-            ...state.character.resources,
-            preparationPoints: Math.min(normalizedPoints, maxPoints),
-          },
-        };
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
 
     updateDestinyPoints: (points) =>
       set((state) => {
-        const normalizedPoints = normalizeResourceValue(points);
-        const maxPoints = normalizeNonNegativeValue(
-          state.character.resources.maxDestinyPoints,
+        const newCharacter = updateDestinyPointsMutation(
+          state.character,
+          points,
         );
-        const newCharacter = {
-          ...state.character,
-          resources: {
-            ...state.character.resources,
-            destinyPoints: Math.min(normalizedPoints, maxPoints),
-          },
-        };
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
@@ -516,23 +493,10 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     updateEnergyResourceName: (name) =>
       set((state) => {
-        const trimmedName = name.trim();
-        const nextName = trimmedName.length > 0 ? trimmedName : "Energia";
-        const shouldResetCurrentToZero =
-          nextName.toLocaleLowerCase("pl-PL") === "gniew";
-        const newCharacter = {
-          ...state.character,
-          resources: {
-            ...state.character.resources,
-            energyName: nextName,
-            energy: {
-              ...state.character.resources.energy,
-              current: shouldResetCurrentToZero
-                ? 0
-                : state.character.resources.energy.current,
-            },
-          },
-        };
+        const newCharacter = updateEnergyResourceNameMutation(
+          state.character,
+          name,
+        );
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
@@ -656,25 +620,8 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     // Skills
     setSkillRank: (key, rank) =>
       set((state) => {
-        const reference = getSkillReferenceByKey(key);
-        if (!reference) return state;
-        // Why: granted ranks are owned by source effects and cannot be dropped
-        // manually; this guard keeps store state consistent regardless of UI.
-        const minGrantedRank = getMinGrantedSkillRank(
-          state.character.grantLedger,
-          key,
-        );
-        const normalizedRank = Math.max(
-          minGrantedRank,
-          Math.max(0, Math.floor(Number(rank) || 0)),
-        );
-        const newCharacter = {
-          ...state.character,
-          skills: {
-            ...state.character.skills,
-            [key]: { rank: normalizedRank },
-          },
-        };
+        const newCharacter = setSkillRankMutation(state.character, key, rank);
+        if (newCharacter === state.character) return state;
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
@@ -1080,23 +1027,14 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     setAlchemyRecipeKnown: (recipeId, known) =>
       set((state) => {
-        const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
-        if (!recipe) return state;
-        if (!known && recipe.puCost === 0) return state;
-        const previous = state.character.alchemy.knownRecipeIds;
-        const knownRecipeIds = withAlwaysKnownAlchemyRecipeIds(
-          known
-            ? previous.includes(recipeId)
-              ? previous
-              : [...previous, recipeId]
-            : previous.filter((id) => id !== recipeId),
+        const nextAlchemyCharacter = setAlchemyRecipeKnownMutation(
+          state.character,
+          recipeId,
+          known,
         );
+        if (nextAlchemyCharacter === state.character) return state;
         const nextCharacter = applyDerivedFields({
-          ...state.character,
-          alchemy: {
-            ...state.character.alchemy,
-            knownRecipeIds,
-          },
+          ...nextAlchemyCharacter,
         });
         debouncedSaveToStorage(nextCharacter);
         return { character: nextCharacter };
@@ -1105,40 +1043,25 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     // Abilities
     addAbility: (ability) =>
       set((state) => {
-        const newCharacter = {
-          ...state.character,
-          abilities: {
-            ...state.character.abilities,
-            abilities: [...state.character.abilities.abilities, ability],
-          },
-        };
+        const newCharacter = addAbilityMutation(state.character, ability);
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
 
     updateAbility: (index, ability) =>
       set((state) => {
-        const newAbilities = [...state.character.abilities.abilities];
-        newAbilities[index] = ability;
-        const newCharacter = {
-          ...state.character,
-          abilities: { ...state.character.abilities, abilities: newAbilities },
-        };
+        const newCharacter = updateAbilityMutation(
+          state.character,
+          index,
+          ability,
+        );
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
 
     removeAbility: (index) =>
       set((state) => {
-        const newCharacter = {
-          ...state.character,
-          abilities: {
-            ...state.character.abilities,
-            abilities: state.character.abilities.abilities.filter(
-              (_: Ability, i: number) => i !== index,
-            ),
-          },
-        };
+        const newCharacter = removeAbilityMutation(state.character, index);
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
@@ -1158,46 +1081,28 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
 
     addPermanentBonus: (bonus) =>
       set((state) => {
-        const newCharacter = {
-          ...state.character,
-          abilities: {
-            ...state.character.abilities,
-            permanentBonuses: [
-              ...state.character.abilities.permanentBonuses,
-              bonus,
-            ],
-          },
-        };
+        const newCharacter = addPermanentBonusMutation(state.character, bonus);
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
 
     updatePermanentBonus: (index, bonus) =>
       set((state) => {
-        const newBonuses = [...state.character.abilities.permanentBonuses];
-        newBonuses[index] = bonus;
-        const newCharacter = {
-          ...state.character,
-          abilities: {
-            ...state.character.abilities,
-            permanentBonuses: newBonuses,
-          },
-        };
+        const newCharacter = updatePermanentBonusMutation(
+          state.character,
+          index,
+          bonus,
+        );
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),
 
     removePermanentBonus: (index) =>
       set((state) => {
-        const newCharacter = {
-          ...state.character,
-          abilities: {
-            ...state.character.abilities,
-            permanentBonuses: state.character.abilities.permanentBonuses.filter(
-              (_: PermanentBonus, i: number) => i !== index,
-            ),
-          },
-        };
+        const newCharacter = removePermanentBonusMutation(
+          state.character,
+          index,
+        );
         debouncedSaveToStorage(newCharacter);
         return { character: newCharacter };
       }),

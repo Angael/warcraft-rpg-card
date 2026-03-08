@@ -147,3 +147,19 @@ Scope: repo review for LLM navigability, not product correctness.
   - string notes -> note array
   - missing `isCreated` -> `true`
 - tests added: `src/domain/character/persistence.test.ts`
+- stage 2 done: small pure mutation layer extracted to `src/domain/character/mutations.ts`
+- store now delegates repeated pure updates for:
+  - tracked resources
+  - preparation/destiny points
+  - energy resource naming
+  - skill rank mutation
+  - alchemy recipe-known mutation
+  - ability/permanent bonus add-update-remove
+- tests added: `src/domain/character/mutations.test.ts`
+- stage 3 done: `AbilitiesTable` editor helpers extracted to `src/domain/abilities/editor.ts`
+- component no longer owns inline logic for:
+  - draft creation
+  - ability identity keys
+  - draft <-> stored ability transforms
+  - custom/modified ability detection
+- tests added: `src/domain/abilities/editor.test.ts`
