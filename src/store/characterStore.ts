@@ -365,6 +365,14 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
     debouncedSaveToStorage(nextCharacter);
     return { character: nextCharacter };
   };
+  const setCharacterImmediately = (
+    nextCharacter: Character,
+    options?: { syncFirestore?: boolean },
+  ) => {
+    set({ character: nextCharacter });
+    saveToStorage(nextCharacter);
+    if (options?.syncFirestore) saveToFirestore(nextCharacter);
+  };
   const updateCharacter = (transform: (character: Character) => Character) =>
     set((state) => {
       const nextCharacter = transform(state.character);
@@ -758,17 +766,11 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
           },
         },
       };
-      set({
-        character: createdCharacter,
-      });
-      saveToStorage(createdCharacter);
+      setCharacterImmediately(createdCharacter);
     },
 
-    replaceCharacter: (character) => {
-      const nextCharacter = normalizeAndReconcileCharacter(character);
-      set({ character: nextCharacter });
-      debouncedSaveToStorage(nextCharacter);
-    },
+    replaceCharacter: (character) =>
+      updateCharacter(() => normalizeAndReconcileCharacter(character)),
 
     setPendingPathDecisions: (pending) =>
       updateDerivedCharacter((character) => ({
@@ -791,9 +793,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
         if (!importedCharacter) {
           return { success: false, error: "Invalid character data" };
         }
-        set({ character: importedCharacter });
-        saveToStorage(importedCharacter);
-        saveToFirestore(importedCharacter);
+        setCharacterImmediately(importedCharacter, { syncFirestore: true });
         return { success: true };
       } catch (error) {
         return { success: false, error: String(error) };
@@ -804,10 +804,7 @@ export const useCharacterStore = create<CharacterState>((set, get) => {
       const defaultChar = normalizeAndReconcileCharacter(
         createDefaultCharacter(),
       );
-      set({
-        character: defaultChar,
-      });
-      saveToStorage(defaultChar);
+      setCharacterImmediately(defaultChar);
     },
   };
 });

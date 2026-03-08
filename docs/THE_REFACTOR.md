@@ -212,3 +212,6 @@ Scope: repo review for LLM navigability, not product correctness.
   - derived-field updates
   - no-op short-circuit when mutation returns same character
 - result: store methods are more uniform and shorter without pushing more code into `domain/`
+- stage 10 done: store tail save paths normalized
+- `setCharacterFromCreation`, `importJSON`, and `resetCharacter` now go through one immediate-set/save helper
+- `replaceCharacter` now follows the same character-update path as the rest of the store
