@@ -22,7 +22,7 @@ export const GAME_TOOLTIPS = {
   odpornosc:
     "Odporność jednostki przeciwko obrażeniom magicznym. Chroni przed obrażeniami „Przebijającymi”, ale nie przed „Prawdziwymi”.",
   szybkosc:
-    "Inicjatywa Bohatera. Na początku walki przez rzut 1d20+Szybkość decydujemy o kolejności akcji postaci – postacie wykonują swoje tury od najwyższej do najniższej Inicjatywy.",
+    "Inicjatywa Bohatera. Na początku walki rzut 1d20 + Szybkość (1/5 AGY) decyduje o kolejności akcji postaci.",
   ruchSzarzaBieg:
     "Odległości, jakie Bohater jest w stanie pokonać przez wykonanie danej akcji.",
   ruch: "Akcja „Ruch” zajmuje 0,5 tury. W jej wyniku postać przemieszcza się o 1+1/10 AGY j. Jako akcja typu „Ruch”, może być wykonana więcej niż raz na turę.",
