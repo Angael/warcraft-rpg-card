@@ -4,7 +4,7 @@ import classes from "../BattleTab.module.css";
 
 interface BattleMetricCellProps {
   label: string;
-  value: string;
+  value: string | number;
   icon: ReactNode;
   tone: "range" | "defense" | "movement";
   surfaceClassName: string;

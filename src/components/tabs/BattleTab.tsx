@@ -3,13 +3,13 @@ import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
+import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
 import { OwnedPotionsTile } from "@/components/tabs/battle/OwnedPotionsTile";
 import { PanelHeader } from "@/components/ui/PanelHeader";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import {
-  calculateCourage,
   calculateShotRange,
   calculateSkillChance,
   calculateSpeed,
@@ -21,8 +21,6 @@ import {
   clampSkillRank,
   getSkillBonusForRank,
   getSkillRankByKey,
-  getSkillRankByName,
-  getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS } from "@/types/enums";
@@ -39,19 +37,12 @@ import {
   Activity,
   ArrowRight,
   BookOpenText,
-  Brain,
   Crosshair,
-  Flame,
   Footprints,
-  Gauge,
   Hand,
-  Heart,
   Move,
-  Shield,
-  Sword,
   Target,
   WandSparkles,
-  Wind,
   Zap,
 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
@@ -63,8 +54,6 @@ export function BattleTab() {
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
-  const getTotalArmor = useCharacterStore((state) => state.getTotalArmor);
-  const getInitiative = useCharacterStore((state) => state.getInitiative);
   const skillRankGrantsByKey = useCharacterStore(
     (state) => state.character.grantLedger.skillRankGrantsByKey,
   );
@@ -73,35 +62,9 @@ export function BattleTab() {
   );
   const skills = useCharacterStore((state) => state.character.skills);
 
-  const ws = getCharacteristicTotal("WS");
   const agy = getCharacteristicTotal("AGY");
   const str = getCharacteristicTotal("STR");
-  const sta = getCharacteristicTotal("STA");
   const per = getCharacteristicTotal("PER");
-  const spt = getCharacteristicTotal("SPT");
-
-  const getBattleSkillBonus = (name: string): number => {
-    const rank = getSkillRankByName(character.skills, name);
-    const reference = getSkillReferenceByName(name);
-    return reference ? getSkillBonusForRank(reference, rank) : 0;
-  };
-
-  const parry = calculateSkillChance(ws, true, getBattleSkillBonus("Parada"));
-  const dodge = calculateSkillChance(agy, true, getBattleSkillBonus("Unik"));
-  const concentration = calculateSkillChance(
-    spt,
-    true,
-    getBattleSkillBonus("Koncentracja"),
-  );
-  const endurance = calculateSkillChance(
-    sta,
-    true,
-    getBattleSkillBonus("Wytrzymałość"),
-  );
-
-  const courage = calculateCourage(character.experience.level, spt);
-  const initiative = getInitiative();
-  const totalArmor = getTotalArmor();
   const [abilityQuery, setAbilityQuery] = useState("");
 
   const battleAbilityGroups = useMemo<AbilityListGroup[]>(() => {
@@ -286,80 +249,7 @@ export function BattleTab() {
               </Stack>
             </UiTile>
 
-            <UiTile collapsible={false}>
-              <Stack gap="md">
-                <PanelHeader icon={<Shield size={16} />} title="Obrona" />
-
-                <Grid gutter="sm">
-                  <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
-                    <BattleMetricCell
-                      label="Pancerz"
-                      value={String(totalArmor)}
-                      icon={<Shield size={16} />}
-                      tone="defense"
-                      surfaceClassName={classes.combatSummaryItem}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
-                    <BattleMetricCell
-                      label="Inicjatywa"
-                      value={initiative.toFixed(1)}
-                      icon={<Gauge size={16} />}
-                      tone="defense"
-                      surfaceClassName={classes.combatSummaryItem}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
-                    <BattleMetricCell
-                      label="Odwaga"
-                      value={courage.toFixed(1)}
-                      icon={<Flame size={16} />}
-                      tone="defense"
-                      surfaceClassName={classes.combatSummaryItem}
-                    />
-                  </Grid.Col>
-                </Grid>
-
-                <Grid gutter="sm">
-                  <Grid.Col span={{ base: 12, sm: 6 }}>
-                    <BattleMetricCell
-                      label="Parada"
-                      value={`${parry.toFixed(1)}%`}
-                      icon={<Sword size={16} />}
-                      tone="defense"
-                      surfaceClassName={classes.chip}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6 }}>
-                    <BattleMetricCell
-                      label="Unik"
-                      value={`${dodge.toFixed(1)}%`}
-                      icon={<Wind size={16} />}
-                      tone="defense"
-                      surfaceClassName={classes.chip}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6 }}>
-                    <BattleMetricCell
-                      label="Koncentracja"
-                      value={`${concentration.toFixed(1)}%`}
-                      icon={<Brain size={16} />}
-                      tone="defense"
-                      surfaceClassName={classes.chip}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6 }}>
-                    <BattleMetricCell
-                      label="Wytrzymałość"
-                      value={`${endurance.toFixed(1)}%`}
-                      icon={<Heart size={16} />}
-                      tone="defense"
-                      surfaceClassName={classes.chip}
-                    />
-                  </Grid.Col>
-                </Grid>
-              </Stack>
-            </UiTile>
+            <DefenseReactionsTile />
 
             <UiTile collapsible={false}>
               <Stack gap="md">

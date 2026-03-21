@@ -15,7 +15,7 @@ import {
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { Grid, Stack } from "@mantine/core";
-import { Brain, Flame, Gauge, Heart, Shield, Sword, Wind } from "lucide-react";
+import { Brain, Flame, Heart, Shield, Sword, Wind, Zap } from "lucide-react";
 
 export function DefenseReactionsTile() {
   const character = useCharacterStore((state) => state.character);
@@ -60,7 +60,7 @@ export function DefenseReactionsTile() {
           <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
             <BattleMetricCell
               label="Pancerz"
-              value={totalArmor.toFixed(1)}
+              value={totalArmor}
               icon={<Shield size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.combatSummaryItem}
@@ -69,9 +69,9 @@ export function DefenseReactionsTile() {
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
             <BattleMetricCell
-              label="Inicjatywa"
-              value={calculateSpeed(agy).toFixed(1)}
-              icon={<Gauge size={16} />}
+              label="Szybkość"
+              value={Math.floor(calculateSpeed(agy))}
+              icon={<Zap size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.combatSummaryItem}
               tooltip={GAME_TOOLTIPS.szybkosc}
@@ -80,7 +80,7 @@ export function DefenseReactionsTile() {
           <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
             <BattleMetricCell
               label="Odwaga"
-              value={courage.toFixed(1)}
+              value={Math.floor(courage)}
               icon={<Flame size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.combatSummaryItem}
@@ -93,7 +93,7 @@ export function DefenseReactionsTile() {
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <BattleMetricCell
               label="Parada"
-              value={`${parry.toFixed(1)}%`}
+              value={`${Math.floor(parry)}%`}
               icon={<Sword size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.chip}
@@ -103,7 +103,7 @@ export function DefenseReactionsTile() {
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <BattleMetricCell
               label="Unik"
-              value={`${dodge.toFixed(1)}%`}
+              value={`${Math.floor(dodge)}%`}
               icon={<Wind size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.chip}
@@ -113,7 +113,7 @@ export function DefenseReactionsTile() {
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <BattleMetricCell
               label="Koncentracja"
-              value={`${concentration.toFixed(1)}%`}
+              value={`${Math.floor(concentration)}%`}
               icon={<Brain size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.chip}
@@ -123,7 +123,7 @@ export function DefenseReactionsTile() {
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <BattleMetricCell
               label="Wytrzymałość"
-              value={`${endurance.toFixed(1)}%`}
+              value={`${Math.floor(endurance)}%`}
               icon={<Heart size={16} />}
               tone="defense"
               surfaceClassName={battleClasses.chip}
