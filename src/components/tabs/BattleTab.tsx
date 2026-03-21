@@ -4,18 +4,13 @@ import {
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
-import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
+import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
+import { RangeStatsTile } from "@/components/stats/RangeStatsTile";
 import { OwnedPotionsTile } from "@/components/tabs/battle/OwnedPotionsTile";
 import { PanelHeader } from "@/components/ui/PanelHeader";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
-import {
-  calculateShotRange,
-  calculateSkillChance,
-  calculateSpeed,
-  calculateThrowRange,
-} from "@/lib/calculations";
-import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { calculateSkillChance } from "@/lib/calculations";
 import {
   SKILL_REFERENCES,
   clampSkillRank,
@@ -33,18 +28,7 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
-import {
-  Activity,
-  ArrowRight,
-  BookOpenText,
-  Crosshair,
-  Footprints,
-  Hand,
-  Move,
-  Target,
-  WandSparkles,
-  Zap,
-} from "lucide-react";
+import { BookOpenText, Target, WandSparkles, Zap } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { MagicSkillsPanel } from "../MagicSkillsPanel";
 import classes from "./BattleTab.module.css";
@@ -62,9 +46,6 @@ export function BattleTab() {
   );
   const skills = useCharacterStore((state) => state.character.skills);
 
-  const agy = getCharacteristicTotal("AGY");
-  const str = getCharacteristicTotal("STR");
-  const per = getCharacteristicTotal("PER");
   const [abilityQuery, setAbilityQuery] = useState("");
 
   const battleAbilityGroups = useMemo<AbilityListGroup[]>(() => {
@@ -223,31 +204,7 @@ export function BattleTab() {
               <WeaponLoadoutPanel readOnly />
             </UiTile>
 
-            <UiTile collapsible={false}>
-              <Stack gap="md">
-                <PanelHeader icon={<Crosshair size={16} />} title="Zasięg" />
-                <Grid gutter="sm">
-                  <Grid.Col span={{ base: 12, sm: 6 }}>
-                    <BattleMetricCell
-                      label="Strzał"
-                      value={`${calculateShotRange(per).toFixed(1)} j`}
-                      icon={<Target size={16} />}
-                      tone="range"
-                      surfaceClassName={classes.laneCell}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6 }}>
-                    <BattleMetricCell
-                      label="Rzut"
-                      value={`${calculateThrowRange(str).toFixed(1)} j`}
-                      icon={<Hand size={16} />}
-                      tone="range"
-                      surfaceClassName={classes.laneCell}
-                    />
-                  </Grid.Col>
-                </Grid>
-              </Stack>
-            </UiTile>
+            <RangeStatsTile />
 
             <DefenseReactionsTile />
 
@@ -271,53 +228,7 @@ export function BattleTab() {
               </Stack>
             </UiTile>
 
-            <UiTile collapsible={false}>
-              <Stack gap="md">
-                <PanelHeader icon={<Footprints size={16} />} title="Ruch" />
-                <Grid gutter="sm">
-                  <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
-                    <BattleMetricCell
-                      label="Ruch"
-                      value={`${character.combatStats.movement.toFixed(1)} j`}
-                      icon={<Move size={16} />}
-                      tone="movement"
-                      surfaceClassName={classes.laneCell}
-                      tooltip={GAME_TOOLTIPS.ruch}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
-                    <BattleMetricCell
-                      label="Szarża"
-                      value={`${character.combatStats.charge.toFixed(1)} j`}
-                      icon={<ArrowRight size={16} />}
-                      tone="movement"
-                      surfaceClassName={classes.laneCell}
-                      tooltip={GAME_TOOLTIPS.szarza}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
-                    <BattleMetricCell
-                      label="Bieg"
-                      value={`${character.combatStats.run.toFixed(1)} j`}
-                      icon={<Activity size={16} />}
-                      tone="movement"
-                      surfaceClassName={classes.laneCell}
-                      tooltip={GAME_TOOLTIPS.bieg}
-                    />
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
-                    <BattleMetricCell
-                      label="Szybkość"
-                      value={calculateSpeed(agy).toFixed(1)}
-                      icon={<Zap size={16} />}
-                      tone="movement"
-                      surfaceClassName={classes.laneCell}
-                      tooltip={GAME_TOOLTIPS.szybkosc}
-                    />
-                  </Grid.Col>
-                </Grid>
-              </Stack>
-            </UiTile>
+            <MovementStatsTile />
             <OwnedPotionsTile />
           </Stack>
         </Grid.Col>
