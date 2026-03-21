@@ -93,6 +93,10 @@ export const GAME_TOOLTIPS = {
 
   trafienieKrytyczne:
     "Szansa na trafienie krytyczne.\n\nRównanie: 10 + 1/5 PER",
+  karaZaStrzalWZwarciu:
+    "Wszystkie akcje typu „Strzał” posiadają karę o wartości -20 na sukces za oddanie strzału w zwarciu.",
+  modyfikatorTrafieniaZaRozmiarCelu:
+    "Modyfikator trafienia zależnie od rozmiaru celu: bardzo mały -10, mały -5, średni 0, duży +5, bardzo duży +10.",
   punktyPrzeznaczenia:
     "Los się do Ciebie nie uśmiechnął? Punkty przeznaczenia mogą to odmienić! Możesz zużyć punkt przeznaczenia, by przerzucić wynik dowolnego rzutu kostką. Punkty Przeznaczenia odnawiają się co sesję.",
   punktyPrzygotowania:

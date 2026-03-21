@@ -132,6 +132,83 @@
     linear-gradient(145deg, rgba(184, 234, 191, 0.42), rgba(205, 247, 231, 0.5));
 }
 
+.metricCellAttack .metricIcon {
+  background: radial-gradient(
+      circle at 28% 24%,
+      rgba(255, 221, 194, 0.92),
+      transparent 65%
+    ),
+    linear-gradient(145deg, rgba(245, 194, 154, 0.5), rgba(255, 232, 197, 0.56));
+}
+
+.attackNote {
+  border: 1px solid rgba(111, 79, 52, 0.18);
+  border-radius: 14px;
+  background: radial-gradient(
+      circle at 12% 10%,
+      rgba(255, 255, 255, 0.78),
+      transparent 42%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(255, 245, 232, 0.94),
+      rgba(248, 229, 200, 0.88)
+    );
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 20px
+    rgba(90, 46, 18, 0.08);
+}
+
+.attackNoteHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(103, 50, 22, 0.92);
+}
+
+.attackNoteTitle {
+  color: rgba(91, 45, 18, 0.94);
+  font-size: 0.82rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.attackScaleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.attackScaleChip {
+  border-radius: 12px;
+  border: 1px solid rgba(133, 86, 45, 0.14);
+  background: rgba(255, 255, 255, 0.56);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.attackScaleValue {
+  color: rgba(117, 52, 12, 0.94);
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.attackScaleLabel {
+  margin-top: 4px;
+  color: rgba(111, 79, 52, 0.82);
+  font-size: 0.7rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.attackNoteText {
+  color: rgba(101, 67, 40, 0.86);
+  line-height: 1.4;
+}
+
 .arsenalCard {
   border-style: dashed;
 }

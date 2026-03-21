@@ -3,6 +3,7 @@ import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
+import { AttackStatsTile } from "@/components/stats/AttackStatsTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { RangeStatsTile } from "@/components/stats/RangeStatsTile";
@@ -204,6 +205,7 @@ export function BattleTab() {
               <WeaponLoadoutPanel readOnly />
             </UiTile>
 
+            <AttackStatsTile />
             <RangeStatsTile />
 
             <DefenseReactionsTile />
