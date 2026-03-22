@@ -1,5 +1,8 @@
 import { Textarea } from "@mantine/core";
-import { useCallback, useEffect, useRef } from "react";
+import debounce from "debounce";
+import { useMemo, useRef } from "react";
+
+const NOTE_COMMIT_DEBOUNCE_MS = 400;
 
 interface AbilityNoteProps {
   initialValue?: string;
@@ -7,39 +10,30 @@ interface AbilityNoteProps {
 }
 
 export function AbilityNote({ initialValue = "", onCommit }: AbilityNoteProps) {
-  const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const lastCommittedRef = useRef(initialValue);
+  const onCommitRef = useRef(onCommit);
+  onCommitRef.current = onCommit;
 
-  const commitIfChanged = useCallback(() => {
-    const nextValue = textAreaRef.current?.value ?? "";
-    if (nextValue === lastCommittedRef.current) return;
-    lastCommittedRef.current = nextValue;
-    onCommit(nextValue);
-  }, [onCommit]);
-
-  useEffect(() => {
-    lastCommittedRef.current = initialValue;
-    if (!textAreaRef.current) return;
-    if (textAreaRef.current.value !== initialValue) {
-      textAreaRef.current.value = initialValue;
-    }
-  }, [initialValue]);
-
-  useEffect(() => {
-    return () => {
-      commitIfChanged();
-    };
-  }, [commitIfChanged]);
+  const queueCommit = useMemo(
+    () =>
+      debounce((nextValue: string) => {
+        if (nextValue === lastCommittedRef.current) return;
+        lastCommittedRef.current = nextValue;
+        onCommitRef.current(nextValue);
+      }, NOTE_COMMIT_DEBOUNCE_MS),
+    [],
+  );
 
   return (
     <Textarea
-      ref={textAreaRef}
       mt="sm"
       label="Notatka pomocnicza"
       minRows={2}
       autosize
       defaultValue={initialValue}
-      onBlur={commitIfChanged}
+      onChange={(event) => {
+        queueCommit(event.currentTarget.value);
+      }}
     />
   );
 }
