@@ -148,11 +148,8 @@ export function InfoTab() {
         </Stack>
       </Modal>
 
-      <Grid gutter="md" align="stretch">
-        <Grid.Col
-          span={{ base: 12, sm: 4, md: 3, lg: 2 }}
-          style={{ display: "flex" }}
-        >
+      <Grid gutter="md" align="start">
+        <Grid.Col span={{ base: 12, sm: 4, md: 3, lg: 2 }}>
           <UnstyledButton
             type="button"
             onClick={openCharacterImageModal}
@@ -177,10 +174,7 @@ export function InfoTab() {
           </UnstyledButton>
         </Grid.Col>
 
-        <Grid.Col
-          span={{ base: 12, sm: 8, md: 9, lg: 10 }}
-          style={{ display: "flex" }}
-        >
+        <Grid.Col span={{ base: 12, sm: 8, md: 9, lg: 10 }}>
           <UiTile
             title="Podstawowe informacje"
             titleIcon={<UserRound size={18} />}
@@ -195,7 +189,7 @@ export function InfoTab() {
                 <Edit3 size={16} />
               </ActionIcon>
             }
-            style={{ width: "100%", height: "100%" }}
+            style={{ width: "100%" }}
           >
             <Stack gap="md">
               <Grid gutter="xs">
