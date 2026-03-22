@@ -15,42 +15,36 @@ const OTHER_ACTIONS = [
     eyebrow: "0,5 tury",
     title: "Celowanie",
     body: "Zwiększa szansę na trafienie Strzału podstawowego o 10.",
-    accent: "Akcja typu Inne",
     tooltip: GAME_TOOLTIPS.celowanie,
   },
   {
     eyebrow: "1 tura",
     title: "Skupienie",
     body: "Zwiększa szansę na sukces użycia kolejnej zdolności o 10.",
-    accent: "Akcja typu Inne",
     tooltip: GAME_TOOLTIPS.skupienie,
   },
   {
     eyebrow: "1 tura",
     title: "Akcja defensywa",
     body: "Zwiększa liczbę akcji Reakcji do początku kolejnej tury o 1.",
-    accent: "Akcja typu Inne",
     tooltip: GAME_TOOLTIPS.akcjaDefensywa,
   },
   {
     eyebrow: "1 tura",
     title: "Rozbrojenie",
     body: "Wykonujesz test przeciwstawny na WS + MBB w zwarciu. Jeśli osiągniesz więcej stopni sukcesu, wytrącasz broń z ręki przeciwnika.",
-    accent: "Podniesienie broni zajmuje 0,5 tury",
     tooltip: GAME_TOOLTIPS.rozbrojenie,
   },
   {
     eyebrow: "Najczęściej 0,5 tury",
     title: "Użycie przedmiotu",
     body: "Używasz przedmiotu, np. dźwigni, mikstury albo artefaktu. Szczegóły zależą od typu przedmiotu.",
-    accent: "Akcja typu Inne",
     tooltip: GAME_TOOLTIPS.uzyciePrzedmiotu,
   },
   {
     eyebrow: "0,5 tury",
     title: "Dobranie / Zmiana broni",
     body: "Dobierasz uzbrojenie do rąk z ekwipunku lub z pola obok siebie. Poprzednią broń możesz schować albo upuścić.",
-    accent: "Akcja typu Inne",
     tooltip: GAME_TOOLTIPS.dobranieZmianaBroni,
   },
 ] as const;
@@ -76,9 +70,6 @@ export function OtherActionsTile() {
               </Text>
               <Text size="sm" className={battleClasses.ruleCardBody}>
                 {action.body}
-              </Text>
-              <Text className={battleClasses.ruleCardAccent}>
-                {action.accent}
               </Text>
               {index % 3 === 0 ? (
                 <Sparkles size={14} className={battleClasses.ruleCardCorner} />

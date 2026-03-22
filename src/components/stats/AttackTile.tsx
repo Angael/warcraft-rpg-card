@@ -60,25 +60,32 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
       <Text className={battleClasses.attackPanelTitle}>{title}</Text>
 
       <div className={battleClasses.attackPanelRows}>
-        {rows.map((row) => (
-          <div
-            key={`${title}-${row.label}`}
-            className={battleClasses.attackPanelRow}
-          >
-            {row.tooltip ? (
-              <BetterTooltip label={row.tooltip} multiline maw={420}>
-                <Text className={battleClasses.attackPanelLabel}>
-                  {row.label}
-                </Text>
-              </BetterTooltip>
-            ) : (
+        {rows.map((row) => {
+          const content = (
+            <div className={battleClasses.attackPanelRow}>
               <Text className={battleClasses.attackPanelLabel}>
                 {row.label}
               </Text>
-            )}
-            <Text className={battleClasses.attackPanelValue}>{row.value}</Text>
-          </div>
-        ))}
+              <Text className={battleClasses.attackPanelValue}>
+                {row.value}
+              </Text>
+            </div>
+          );
+
+          if (!row.tooltip)
+            return <div key={`${title}-${row.label}`}>{content}</div>;
+
+          return (
+            <BetterTooltip
+              key={`${title}-${row.label}`}
+              label={row.tooltip}
+              multiline
+              maw={420}
+            >
+              {content}
+            </BetterTooltip>
+          );
+        })}
       </div>
     </div>
   );

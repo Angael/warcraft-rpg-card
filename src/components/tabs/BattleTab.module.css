@@ -336,13 +336,6 @@
   white-space: pre-wrap;
 }
 
-.ruleCardAccent {
-  color: rgba(130, 72, 29, 0.92);
-  font-size: 0.72rem;
-  line-height: 1.3;
-  font-weight: 800;
-}
-
 .ruleStats {
   display: grid;
   gap: 8px;
