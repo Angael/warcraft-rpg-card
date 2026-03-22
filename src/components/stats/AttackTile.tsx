@@ -18,16 +18,8 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { SegmentedControl, Stack, Text } from "@mantine/core";
-import {
-  ArrowRight,
-  Crosshair,
-  Hand,
-  Sparkles,
-  Sword,
-  Target,
-  Zap,
-} from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { Sword } from "lucide-react";
+import { useState } from "react";
 
 type AttackMode = "melee" | "shot" | "throw" | "improvised";
 
@@ -38,11 +30,8 @@ interface AttackPanelRow {
 }
 
 interface AttackPanelCardProps {
-  icon: ReactNode;
   title: string;
-  accent: string;
   rows: AttackPanelRow[];
-  note?: string;
 }
 
 const ATTACK_MODE_OPTIONS: Array<{ label: string; value: AttackMode }> = [
@@ -65,22 +54,10 @@ const floorTenths = (value: number): number => Math.floor(value * 10) / 10;
 const formatMetric = (value: number): string =>
   Number.isInteger(value) ? String(value) : value.toFixed(1);
 
-function AttackPanelCard({
-  icon,
-  title,
-  accent,
-  rows,
-  note,
-}: AttackPanelCardProps) {
+function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
   return (
     <div className={battleClasses.attackPanelCard}>
-      <div className={battleClasses.attackPanelHead}>
-        <div className={battleClasses.attackPanelIcon}>{icon}</div>
-        <div className={battleClasses.attackPanelMeta}>
-          <Text className={battleClasses.attackPanelAccent}>{accent}</Text>
-          <Text className={battleClasses.attackPanelTitle}>{title}</Text>
-        </div>
-      </div>
+      <Text className={battleClasses.attackPanelTitle}>{title}</Text>
 
       <div className={battleClasses.attackPanelRows}>
         {rows.map((row) => (
@@ -103,10 +80,6 @@ function AttackPanelCard({
           </div>
         ))}
       </div>
-
-      {note ? (
-        <Text className={battleClasses.attackPanelNote}>{note}</Text>
-      ) : null}
     </div>
   );
 }
@@ -176,22 +149,17 @@ export function AttackTile() {
     mode === "melee"
       ? [
           {
-            icon: <Sword size={18} />,
             title: "Atak podstawowy",
-            accent: "walka w zwarciu",
             rows: [
               {
                 label: "Trafienie",
                 value: meleeHit.totalChanceLabel,
                 tooltip: `${meleeHit.equationShorthand}\n${meleeHit.breakdownLabel}`,
               },
-              { label: "Zasięg", value: "zwarcie" },
             ],
           },
           {
-            icon: <ArrowRight size={18} />,
             title: "Szarża",
-            accent: "atak ruchowy",
             rows: [
               {
                 label: "Trafienie",
@@ -210,9 +178,7 @@ export function AttackTile() {
       : mode === "shot"
         ? [
             {
-              icon: <Crosshair size={18} />,
               title: "Strzał podstawowy",
-              accent: "atak dystansowy",
               rows: [
                 {
                   label: "Trafienie",
@@ -226,15 +192,13 @@ export function AttackTile() {
                 },
                 {
                   label: "Strzał w zwarciu",
-                  value: "-20",
+                  value: "-20%",
                   tooltip: GAME_TOOLTIPS.karaZaStrzalWZwarciu,
                 },
               ],
             },
             {
-              icon: <Sparkles size={18} />,
               title: "Celowanie",
-              accent: "akcja typu inne",
               rows: [
                 {
                   label: "Premia",
@@ -257,9 +221,7 @@ export function AttackTile() {
         : mode === "throw"
           ? [
               {
-                icon: <Target size={18} />,
                 title: "Rzut",
-                accent: "broń miotana",
                 rows: [
                   {
                     label: "Trafienie",
@@ -279,30 +241,16 @@ export function AttackTile() {
                   },
                 ],
               },
-              {
-                icon: <Zap size={18} />,
-                title: "Założenia",
-                accent: "czytaj jako skrót",
-                rows: [
-                  { label: "Baza", value: "BS + MBB" },
-                  { label: "Typ", value: "broń miotana" },
-                  { label: "Formuła zasięgu", value: "5 + 1/15 STR" },
-                ],
-                note: "Pokazuje standardowy rzut dedykowaną bronią miotaną. Nietypowe wyjątki rozpatruj osobno.",
-              },
             ]
           : [
               {
-                icon: <Hand size={18} />,
                 title: "Broń improwizowana",
-                accent: "zwarcie i improwizacja",
                 rows: [
                   {
                     label: "Trafienie",
                     value: `${improvisedHitChance}%`,
                     tooltip: `WS + MBB - 10\nWS(${ws}) + MBB(${mbbRank * 10}) - 10`,
                   },
-                  { label: "Zasięg", value: "zwarcie" },
                   {
                     label: "Strzał w zwarciu",
                     value: "-20",
@@ -312,15 +260,12 @@ export function AttackTile() {
                 ],
               },
               {
-                icon: <Sword size={18} />,
                 title: "Obrażenia",
-                accent: "reguła podstawowa",
                 rows: [
                   { label: "Goła pięść", value: "1 + 1/20 STR" },
                   { label: "Jednoręczna", value: "1d6-1 + 1/20 STR" },
                   { label: "Dwuręczna", value: "1d10-2 + 1/10 STR" },
                 ],
-                note: "Kara -10 dotyczy improwizowanej broni. Goła pięść ma własne obrażenia bazowe.",
               },
             ];
 
@@ -343,20 +288,15 @@ export function AttackTile() {
           {modePanels.map((panel) => (
             <AttackPanelCard
               key={panel.title}
-              icon={panel.icon}
               title={panel.title}
-              accent={panel.accent}
               rows={panel.rows}
-              note={panel.note}
             />
           ))}
         </div>
 
         <div className={battleClasses.attackModeGrid}>
           <AttackPanelCard
-            icon={<Sparkles size={18} />}
             title="Trafienie krytyczne"
-            accent="reguła wspólna"
             rows={[
               {
                 label: "Szansa",
@@ -374,19 +314,7 @@ export function AttackTile() {
           <div
             className={`${battleClasses.attackPanelCard} ${battleClasses.attackScaleCard}`}
           >
-            <div className={battleClasses.attackPanelHead}>
-              <div className={battleClasses.attackPanelIcon}>
-                <Target size={18} />
-              </div>
-              <div className={battleClasses.attackPanelMeta}>
-                <Text className={battleClasses.attackPanelAccent}>
-                  reguła wspólna
-                </Text>
-                <Text className={battleClasses.attackPanelTitle}>
-                  Rozmiar celu
-                </Text>
-              </div>
-            </div>
+            <Text className={battleClasses.attackPanelTitle}>Rozmiar celu</Text>
 
             <div className={battleClasses.attackScaleGrid}>
               {TARGET_SIZE_MODIFIERS.map((modifier) => (

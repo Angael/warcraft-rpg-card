@@ -7,7 +7,6 @@ import { AttackTile } from "@/components/stats/AttackTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
-import { RangeStatsTile } from "@/components/stats/RangeStatsTile";
 import { OwnedPotionsTile } from "@/components/tabs/battle/OwnedPotionsTile";
 import { PanelHeader } from "@/components/ui/PanelHeader";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
@@ -208,9 +207,11 @@ export function BattleTab() {
               <WeaponLoadoutPanel readOnly />
             </UiTile>
 
-            <RangeStatsTile />
-
             <DefenseReactionsTile />
+
+            <OtherActionsTile />
+
+            <MovementStatsTile />
 
             <UiTile collapsible={false}>
               <Stack gap="md">
@@ -232,8 +233,6 @@ export function BattleTab() {
               </Stack>
             </UiTile>
 
-            <MovementStatsTile />
-            <OtherActionsTile />
             <OwnedPotionsTile />
           </Stack>
         </Grid.Col>
