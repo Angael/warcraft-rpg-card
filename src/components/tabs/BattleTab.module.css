@@ -177,15 +177,11 @@
 
 .attackScaleGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
 }
 
 .attackScaleChip {
-  border-radius: 12px;
-  border: 1px solid rgba(133, 86, 45, 0.14);
-  background: rgba(255, 255, 255, 0.56);
-  padding: 10px 8px;
   text-align: center;
 }
 
@@ -207,6 +203,230 @@
 .attackNoteText {
   color: rgba(101, 67, 40, 0.86);
   line-height: 1.4;
+}
+
+.modeTabs {
+  background: linear-gradient(
+    145deg,
+    rgba(250, 240, 224, 0.9),
+    rgba(244, 227, 198, 0.88)
+  );
+  border-radius: 999px;
+  padding: 4px;
+  border: 1px solid rgba(125, 84, 46, 0.16);
+}
+
+.modeTabLabel {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.attackModeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.attackPanelCard {
+  border-radius: 16px;
+  border: 1px solid rgba(114, 73, 36, 0.18);
+  background: radial-gradient(
+      circle at 14% 12%,
+      rgba(255, 255, 255, 0.8),
+      transparent 42%
+    ),
+    linear-gradient(155deg, rgba(255, 247, 234, 0.96), rgba(247, 230, 201, 0.9));
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 10px 24px
+    rgba(92, 48, 20, 0.06);
+}
+
+.attackPanelHead {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.attackPanelIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: rgba(109, 58, 26, 0.94);
+  border: 1px solid rgba(129, 83, 43, 0.16);
+  background: radial-gradient(
+      circle at 30% 26%,
+      rgba(255, 222, 196, 0.95),
+      transparent 64%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(245, 194, 154, 0.44),
+      rgba(255, 238, 213, 0.58)
+    );
+}
+
+.attackPanelMeta {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.attackPanelAccent {
+  color: rgba(144, 94, 48, 0.82);
+  font-size: 0.66rem;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.attackPanelTitle {
+  color: rgba(84, 43, 19, 0.97);
+  font-size: 1.02rem;
+  line-height: 1.15;
+  font-weight: 900;
+}
+
+.attackPanelRows {
+  display: grid;
+  gap: 8px;
+}
+
+.attackPanelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid rgba(121, 79, 42, 0.12);
+  padding-top: 8px;
+}
+
+.attackPanelLabel {
+  color: rgba(106, 71, 44, 0.8);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: help;
+}
+
+.attackPanelValue {
+  color: rgba(81, 41, 18, 0.96);
+  font-size: 0.96rem;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.attackPanelNote {
+  color: rgba(105, 69, 42, 0.86);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.attackScaleCard {
+  gap: 10px;
+}
+
+.ruleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.ruleCard {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(112, 74, 37, 0.18);
+  background: radial-gradient(
+      circle at 14% 14%,
+      rgba(255, 255, 255, 0.74),
+      transparent 42%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(255, 247, 234, 0.92),
+      rgba(255, 236, 205, 0.86)
+    );
+  padding: 11px 12px;
+  display: grid;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(92, 48, 20, 0.06);
+}
+
+.ruleCardEyebrow {
+  color: rgba(141, 93, 46, 0.82);
+  font-size: 0.66rem;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ruleCardTitle {
+  color: rgba(83, 43, 18, 0.96);
+  font-size: 0.98rem;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.ruleCardBody {
+  color: rgba(85, 58, 35, 0.88);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.ruleCardAccent {
+  color: rgba(130, 72, 29, 0.92);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.ruleStats {
+  display: grid;
+  gap: 8px;
+}
+
+.ruleStatRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(122, 81, 44, 0.12);
+}
+
+.ruleStatLabel {
+  color: rgba(106, 71, 44, 0.8);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: help;
+}
+
+.ruleStatValue {
+  color: rgba(83, 43, 18, 0.96);
+  font-size: 0.94rem;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.ruleCardCorner {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: rgba(152, 94, 47, 0.7);
 }
 
 .arsenalCard {

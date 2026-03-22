@@ -93,10 +93,24 @@ export const GAME_TOOLTIPS = {
 
   trafienieKrytyczne:
     "Szansa na trafienie krytyczne.\n\nRównanie: 10 + 1/5 PER",
+  obrazeniaKrytyczne:
+    "Trafienie krytyczne zadaje 150% normalnych obrażeń (x1,5).",
   karaZaStrzalWZwarciu:
     "Wszystkie akcje typu „Strzał” posiadają karę o wartości -20 na sukces za oddanie strzału w zwarciu.",
   modyfikatorTrafieniaZaRozmiarCelu:
     "Modyfikator trafienia zależnie od rozmiaru celu: bardzo mały -10, mały -5, średni 0, duży +5, bardzo duży +10.",
+  celowanie:
+    "Celowanie zajmuje 0,5 tury i zwiększa szansę na trafienie „Strzału podstawowego” o 10.",
+  skupienie:
+    "Skupienie zajmuje 1 turę i zwiększa szansę na sukces użycia kolejnej zdolności o 10.",
+  akcjaDefensywa:
+    "Akcja defensywa zajmuje 1 turę i zwiększa liczbę akcji „Reakcji” do początku kolejnej tury o 1.",
+  rozbrojenie:
+    "Rozbrojenie zajmuje 1 turę. Wykonujesz test przeciwstawny na WS + MBB z celem akcji w zwarciu. Jeśli osiągniesz więcej stopni sukcesu, wytrącasz broń z ręki przeciwnika. Jej podniesienie zajmuje 0,5 tury.",
+  uzyciePrzedmiotu:
+    "Użycie przedmiotu to akcja typu „Inne”. Dotyczy np. dźwigni, mikstur czy artefaktów. Najczęściej zajmuje 0,5 tury.",
+  dobranieZmianaBroni:
+    "Dobranie / Zmiana broni zajmuje 0,5 tury. Dobierasz uzbrojenie do rąk z ekwipunku lub z pola obok siebie. Dotychczasową broń możesz schować lub upuścić.",
   punktyPrzeznaczenia:
     "Los się do Ciebie nie uśmiechnął? Punkty przeznaczenia mogą to odmienić! Możesz zużyć punkt przeznaczenia, by przerzucić wynik dowolnego rzutu kostką. Punkty Przeznaczenia odnawiają się co sesję.",
   punktyPrzygotowania:

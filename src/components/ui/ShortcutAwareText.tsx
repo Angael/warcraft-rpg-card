@@ -1,3 +1,4 @@
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { CLASS_NAME } from "@/data/classes";
 import {
   CLASS_BUM_FORMULA_BY_CLASS,
@@ -17,7 +18,7 @@ import {
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
-import { Text, Tooltip } from "@mantine/core";
+import { Text } from "@mantine/core";
 import { memo } from "react";
 
 interface ShortcutAwareTextProps {
@@ -27,7 +28,6 @@ interface ShortcutAwareTextProps {
 export const ShortcutAwareText = memo(function ShortcutAwareText({
   text,
 }: ShortcutAwareTextProps) {
-  const tooltipEvents = { hover: true, focus: true, touch: true } as const;
   const skills = useCharacterStore((state) => state.character.skills);
   const classId = useCharacterStore((state) => state.character.classId);
   const bumBonusFromEquipment = useCharacterStore(
@@ -98,15 +98,13 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
         : (segment.numerator / denominator) * details.value;
       const floored = Math.floor(rawValue);
       return (
-        <Tooltip
+        <BetterTooltip
           key={`fraction-${segment.token}-${index}`}
           label={
             isInvalidFraction
               ? "Nieprawidłowy ułamek (dzielenie przez 0)"
               : `(${segment.numerator}/${segment.denominator}) × ${details.label} (${details.value}) = ${floored}`
           }
-          withArrow
-          events={tooltipEvents}
         >
           <Text
             span
@@ -116,7 +114,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
           >
             {segment.value}
           </Text>
-        </Tooltip>
+        </BetterTooltip>
       );
     }
 
@@ -124,11 +122,9 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
     const details = getTokenDetails(token);
     if (token === "UM") {
       return (
-        <Tooltip
+        <BetterTooltip
           key={`${token}-${index}`}
           label={`${details.label}: ${details.value.toFixed(1)}%`}
-          withArrow
-          events={tooltipEvents}
         >
           <Text
             span
@@ -138,7 +134,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
           >
             {token}
           </Text>
-        </Tooltip>
+        </BetterTooltip>
       );
     }
     if (isAdvancedShortcutToken(token)) {
@@ -147,11 +143,9 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
       const rank = getSkillRankByName(skills, skillName);
       const bonus = reference ? getSkillBonusForRank(reference, rank) : 0;
       return (
-        <Tooltip
+        <BetterTooltip
           key={`${token}-${index}`}
           label={`${skillName}: ${bonus}`}
-          withArrow
-          events={tooltipEvents}
         >
           <Text
             span
@@ -161,17 +155,15 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
           >
             {token}
           </Text>
-        </Tooltip>
+        </BetterTooltip>
       );
     }
 
     const characteristic = token as Characteristic;
     return (
-      <Tooltip
+      <BetterTooltip
         key={`${characteristic}-${index}`}
         label={`${details.label}: ${details.value}`}
-        withArrow
-        events={tooltipEvents}
       >
         <Text
           span
@@ -181,7 +173,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
         >
           {characteristic}
         </Text>
-      </Tooltip>
+      </BetterTooltip>
     );
   });
 });

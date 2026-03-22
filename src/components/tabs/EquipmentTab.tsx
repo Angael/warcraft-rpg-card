@@ -1,6 +1,7 @@
 import { ArmorTable } from "@/components/ArmorTable";
 import { ItemsTable } from "@/components/ItemsTable";
 import { UiTile } from "@/components/UiTile";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import {
   calculateEncumbrance,
@@ -8,7 +9,7 @@ import {
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Grid, NumberInput, Stack, Text, Tooltip } from "@mantine/core";
+import { Badge, Grid, NumberInput, Stack, Text } from "@mantine/core";
 import { Backpack, Coins, Shield, Sword, Weight } from "lucide-react";
 
 export function EquipmentTab() {
@@ -92,16 +93,15 @@ export function EquipmentTab() {
           >
             <Stack gap="xs">
               <Text size="sm" c="dimmed">
-                <Tooltip
+                <BetterTooltip
                   label={GAME_TOOLTIPS.obciazenie}
                   multiline
                   maw={460}
-                  withArrow
                 >
                   <Text span style={{ cursor: "help" }}>
                     Obciążenie
                   </Text>
-                </Tooltip>
+                </BetterTooltip>
                 : 1/5 STR + 1/10 STA + 1 (mały) / 3 (średni) / 5 (duży)
               </Text>
               <Badge size="lg" variant="light" color="blue">

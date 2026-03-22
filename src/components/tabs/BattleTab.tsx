@@ -3,9 +3,10 @@ import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
-import { AttackStatsTile } from "@/components/stats/AttackStatsTile";
+import { AttackTile } from "@/components/stats/AttackTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
+import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
 import { RangeStatsTile } from "@/components/stats/RangeStatsTile";
 import { OwnedPotionsTile } from "@/components/tabs/battle/OwnedPotionsTile";
 import { PanelHeader } from "@/components/ui/PanelHeader";
@@ -196,6 +197,8 @@ export function BattleTab() {
       <Grid gutter="md">
         <Grid.Col span={{ base: 12, lg: 6 }}>
           <Stack gap="md">
+            <AttackTile />
+
             <UiTile
               title="Uzbrojenie"
               titleIcon={<Zap size={18} />}
@@ -205,7 +208,6 @@ export function BattleTab() {
               <WeaponLoadoutPanel readOnly />
             </UiTile>
 
-            <AttackStatsTile />
             <RangeStatsTile />
 
             <DefenseReactionsTile />
@@ -231,6 +233,7 @@ export function BattleTab() {
             </UiTile>
 
             <MovementStatsTile />
+            <OtherActionsTile />
             <OwnedPotionsTile />
           </Stack>
         </Grid.Col>

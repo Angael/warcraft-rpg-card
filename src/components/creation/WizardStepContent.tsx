@@ -1,3 +1,4 @@
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import {
   type RaceAbilityBook,
   type RaceAbilityBookEntry,
@@ -31,7 +32,6 @@ import {
   Select,
   Stack,
   Text,
-  Tooltip,
 } from "@mantine/core";
 import { memo } from "react";
 import { WizardStepHeader } from "./WizardStepHeader";
@@ -555,16 +555,15 @@ export const WizardStepContent = memo(function WizardStepContent({
             <Stack gap="xs">
               {CHARACTERISTICS.map((characteristic) => (
                 <Group key={characteristic} justify="space-between" grow>
-                  <Tooltip
+                  <BetterTooltip
                     label={CHARACTERISTIC_TOOLTIPS[characteristic]}
                     multiline
                     maw={460}
-                    withArrow
                   >
                     <Text size="sm" fw={500} style={{ cursor: "help" }}>
                       {characteristic} ({CHARACTERISTIC_NAMES[characteristic]})
                     </Text>
-                  </Tooltip>
+                  </BetterTooltip>
                   <Select
                     placeholder="Wybierz"
                     data={getBaseValueOptions(characteristic)}

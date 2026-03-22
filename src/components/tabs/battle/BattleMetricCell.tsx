@@ -1,4 +1,5 @@
-import { Text, ThemeIcon, Tooltip } from "@mantine/core";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Text, ThemeIcon } from "@mantine/core";
 import { type ReactNode, memo } from "react";
 import classes from "../BattleTab.module.css";
 
@@ -42,13 +43,7 @@ export const BattleMetricCell = memo(function BattleMetricCell({
       </ThemeIcon>
       <div className={classes.metricBody}>
         {tooltip ? (
-          <Tooltip
-            label={tooltip}
-            multiline
-            maw={420}
-            withArrow
-            events={{ focus: true, hover: true, touch: true }}
-          >
+          <BetterTooltip label={tooltip} multiline maw={420}>
             <Text
               size="xs"
               className={classes.metricLabel}
@@ -56,7 +51,7 @@ export const BattleMetricCell = memo(function BattleMetricCell({
             >
               {label}
             </Text>
-          </Tooltip>
+          </BetterTooltip>
         ) : (
           <Text size="xs" className={classes.metricLabel}>
             {label}

@@ -1,9 +1,10 @@
 import { UiTile } from "@/components/UiTile";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
-import { ActionIcon, Badge, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { ActionIcon, Badge, Group, Stack, Text } from "@mantine/core";
 import { Edit3, Pencil, Trash2 } from "lucide-react";
 import { startTransition, useCallback } from "react";
 
@@ -79,9 +80,9 @@ export function AbilityCard({
               </Badge>
             ) : null}
             {isModifiedOrCustom ? (
-              <Tooltip label={customTooltipLabel} withArrow>
+              <BetterTooltip label={customTooltipLabel}>
                 <Pencil size={14} />
-              </Tooltip>
+              </BetterTooltip>
             ) : null}
           </Group>
         </Stack>

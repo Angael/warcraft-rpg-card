@@ -1,5 +1,5 @@
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import classes from "@/components/ui/LegendInputGrid.module.css";
-import { Tooltip } from "@mantine/core";
 import type { CSSProperties, ReactNode } from "react";
 
 type GridCellValue = number | string;
@@ -122,15 +122,9 @@ function GridInput({
     }
 
     return (
-      <Tooltip
-        label={cell.description}
-        multiline
-        maw={380}
-        withArrow
-        events={{ focus: true, hover: true, touch: true }}
-      >
+      <BetterTooltip label={cell.description} multiline maw={380}>
         {content}
-      </Tooltip>
+      </BetterTooltip>
     );
   }
 
@@ -200,15 +194,9 @@ function GridInput({
   if (!cell.description) return input;
 
   return (
-    <Tooltip
-      label={cell.description}
-      multiline
-      maw={380}
-      withArrow
-      events={{ focus: true, hover: true, touch: true }}
-    >
+    <BetterTooltip label={cell.description} multiline maw={380}>
       {input}
-    </Tooltip>
+    </BetterTooltip>
   );
 }
 
@@ -252,13 +240,7 @@ export function LegendInputGrid({
             <tr key={row.key}>
               <th className={classes["legend-grid__row-legend"]}>
                 {row.legendTooltip ? (
-                  <Tooltip
-                    label={row.legendTooltip}
-                    multiline
-                    maw={380}
-                    withArrow
-                    events={{ focus: true, hover: true, touch: true }}
-                  >
+                  <BetterTooltip label={row.legendTooltip} multiline maw={380}>
                     <div
                       className={cx(
                         classes["legend-grid__legend-code"],
@@ -267,7 +249,7 @@ export function LegendInputGrid({
                     >
                       {row.legendCode}
                     </div>
-                  </Tooltip>
+                  </BetterTooltip>
                 ) : (
                   <div className={classes["legend-grid__legend-code"]}>
                     {row.legendCode}

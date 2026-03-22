@@ -1,4 +1,5 @@
 import { UiTile } from "@/components/UiTile";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { TileValuePill } from "@/components/ui/TileValuePill";
 import { CLASS_NAME } from "@/data/classes";
 import {
@@ -9,7 +10,7 @@ import {
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Group, NumberInput, Stack, Text, Tooltip } from "@mantine/core";
+import { Badge, Group, NumberInput, Stack, Text } from "@mantine/core";
 import { WandSparkles } from "lucide-react";
 import { memo } from "react";
 
@@ -72,7 +73,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
         </Group>
 
         <Group gap="sm" wrap="nowrap" justify="space-between">
-          <Tooltip label={`Ranga SM: ${smRank} × 10`} withArrow>
+          <BetterTooltip label={`Ranga SM: ${smRank} × 10`}>
             <Text
               size="sm"
               c="dimmed"
@@ -80,7 +81,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
             >
               Sztuka Magiczna
             </Text>
-          </Tooltip>
+          </BetterTooltip>
           <Badge
             variant="light"
             color="gray"
@@ -120,7 +121,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
           }}
         >
           <Group gap="sm" wrap="nowrap" justify="space-between">
-            <Tooltip label={GAME_TOOLTIPS.um} multiline maw={300} withArrow>
+            <BetterTooltip label={GAME_TOOLTIPS.um} multiline maw={300}>
               <Text
                 size="sm"
                 fw={700}
@@ -128,7 +129,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
               >
                 Umiejętności Magiczne
               </Text>
-            </Tooltip>
+            </BetterTooltip>
             <Text fw={800} style={{ minWidth: 80 }}>
               {umValue.toFixed(1)}%
             </Text>

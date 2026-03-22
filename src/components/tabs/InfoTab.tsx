@@ -2,6 +2,7 @@ import { ExperiencePanel } from "@/components/ExperiencePanel";
 import { UiTile } from "@/components/UiTile";
 import { ProfileDetailsTile } from "@/components/info/ProfileDetailsTile";
 import { CharacterNotesPanel } from "@/components/notes/CharacterNotesPanel";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { getClassPathNameById } from "@/lib/classPathCatalog";
@@ -19,7 +20,6 @@ import {
   Text,
   TextInput,
   Textarea,
-  Tooltip,
   UnstyledButton,
 } from "@mantine/core";
 import { Edit3, Sparkles, UserRound } from "lucide-react";
@@ -276,16 +276,15 @@ export function InfoTab() {
         <Stack gap="md">
           <TextInput
             label={
-              <Tooltip
+              <BetterTooltip
                 label={GAME_TOOLTIPS.szalenstwo}
                 multiline
                 maw={460}
-                withArrow
               >
                 <Text span style={{ cursor: "help" }}>
                   Szaleństwo
                 </Text>
-              </Tooltip>
+              </BetterTooltip>
             }
             placeholder="Krótki opis szaleństwa"
             value={madness}

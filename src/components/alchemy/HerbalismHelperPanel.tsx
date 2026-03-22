@@ -1,10 +1,11 @@
 import { IngredientsTab } from "@/components/alchemy/IngredientsTab";
 import { QuestsTab } from "@/components/alchemy/QuestsTab";
 import { RecipesTab } from "@/components/alchemy/RecipesTab";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { hasFieldExperience } from "@/lib/alchemy/access";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, NumberInput, Stack, Tabs, Text, Tooltip } from "@mantine/core";
+import { Group, NumberInput, Stack, Tabs, Text } from "@mantine/core";
 import { FlaskConical, Info, Leaf, ScrollText } from "lucide-react";
 import classes from "./HerbalismHelperPanel.module.css";
 
@@ -34,15 +35,14 @@ export function HerbalismHelperPanel() {
             <Text size="xs" fw={700} tt="uppercase" c="dimmed">
               Punkty Przygotowania zużyte na Herbalizm
             </Text>
-            <Tooltip
+            <BetterTooltip
               multiline
               maw={420}
               events={{ hover: true, focus: true, touch: true }}
-              withArrow
               label={GAME_TOOLTIPS.herbalizmWydanePunktyPrzygotowania}
             >
               <Info size={14} className={classes.infoIcon} />
-            </Tooltip>
+            </BetterTooltip>
           </Group>
           <NumberInput
             min={0}

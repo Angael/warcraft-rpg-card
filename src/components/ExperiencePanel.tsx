@@ -1,5 +1,6 @@
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { UiTile } from "@/components/UiTile";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import {
   applyExperienceCoefficient,
   calculateExperienceCoefficient,
@@ -26,7 +27,6 @@ import {
   Progress,
   Stack,
   Text,
-  Tooltip,
 } from "@mantine/core";
 import { Hourglass } from "lucide-react";
 import { memo, useState } from "react";
@@ -224,16 +224,15 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
               <Text fw={700}>Poziom {experience.level}</Text>
               <Text size="sm" c="dimmed">
                 &middot; Wsp.:{" "}
-                <Tooltip
+                <BetterTooltip
                   label={GAME_TOOLTIPS.wspolczynnikDoswiadczenia}
                   multiline
                   maw={460}
-                  withArrow
                 >
                   <Text span style={{ cursor: "help" }}>
                     {expCoefficient}%
                   </Text>
-                </Tooltip>
+                </BetterTooltip>
               </Text>
             </Group>
             <Group gap="xs">

@@ -1,3 +1,4 @@
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { PanelCard } from "@/components/ui/PanelCard";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
@@ -25,7 +26,6 @@ import {
   Modal,
   Stack,
   Text,
-  Tooltip,
   UnstyledButton,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
@@ -129,7 +129,7 @@ export function CharacterRow({
           <Loader size="xs" color="orange" />
         ) : (
           onDelete && (
-            <Tooltip label="Usuń z chmury" withArrow>
+            <BetterTooltip label="Usuń z chmury">
               <ActionIcon
                 size="sm"
                 variant="subtle"
@@ -142,7 +142,7 @@ export function CharacterRow({
               >
                 <Trash2 size={14} />
               </ActionIcon>
-            </Tooltip>
+            </BetterTooltip>
           )
         ))}
     </Group>
