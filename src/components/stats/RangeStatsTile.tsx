@@ -1,7 +1,6 @@
 import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
-import { PanelHeader } from "@/components/ui/PanelHeader";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
@@ -17,9 +16,12 @@ export function RangeStatsTile() {
   const str = getCharacteristicTotal("STR");
 
   return (
-    <UiTile collapsible={false}>
+    <UiTile
+      title="Zasięg"
+      titleIcon={<Crosshair size={18} />}
+      collapsible={false}
+    >
       <Stack gap="md">
-        <PanelHeader icon={<Crosshair size={16} />} title="Zasięg" />
         <Grid gutter="sm">
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <BattleMetricCell

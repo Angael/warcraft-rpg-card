@@ -8,7 +8,6 @@ import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
 import { OwnedPotionsTile } from "@/components/tabs/battle/OwnedPotionsTile";
-import { PanelHeader } from "@/components/ui/PanelHeader";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { calculateSkillChance } from "@/lib/calculations";
@@ -213,9 +212,12 @@ export function BattleTab() {
 
             <MovementStatsTile />
 
-            <UiTile collapsible={false}>
+            <UiTile
+              title="Cechy"
+              titleIcon={<Target size={18} />}
+              collapsible={false}
+            >
               <Stack gap="md">
-                <PanelHeader icon={<Target size={16} />} title="Cechy" />
                 <Grid columns={10} gutter="sm">
                   {CHARACTERISTICS.map((characteristic) => (
                     <Grid.Col key={characteristic} span={{ base: 5, md: 2 }}>
@@ -241,12 +243,13 @@ export function BattleTab() {
           <Stack gap="md">
             <MagicSkillsPanel />
 
-            <UiTile collapsible={false} className={classes.abilitiesTile}>
+            <UiTile
+              title="Zdolności"
+              titleIcon={<WandSparkles size={18} />}
+              collapsible={false}
+              className={classes.abilitiesTile}
+            >
               <Stack gap="md">
-                <PanelHeader
-                  icon={<WandSparkles size={16} />}
-                  title="Zdolności"
-                />
                 <TextInput
                   placeholder="Szukaj zdolności..."
                   value={abilityQuery}

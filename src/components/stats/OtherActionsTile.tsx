@@ -5,7 +5,6 @@
  */
 import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
-import { PanelHeader } from "@/components/ui/PanelHeader";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { Stack, Text } from "@mantine/core";
 import { Hand, ShieldPlus, Sparkles } from "lucide-react";
@@ -51,10 +50,12 @@ const OTHER_ACTIONS = [
 
 export function OtherActionsTile() {
   return (
-    <UiTile collapsible={false}>
+    <UiTile
+      title="Akcje typu Inne"
+      titleIcon={<Hand size={18} />}
+      collapsible={false}
+    >
       <Stack gap="md">
-        <PanelHeader icon={<Hand size={16} />} title="Akcje typu Inne" />
-
         <div className={battleClasses.ruleGrid}>
           {OTHER_ACTIONS.map((action, index) => (
             <div

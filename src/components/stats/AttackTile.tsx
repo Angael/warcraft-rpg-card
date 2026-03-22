@@ -6,7 +6,6 @@
 import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { PanelHeader } from "@/components/ui/PanelHeader";
 import {
   calculateCriticalHitChance,
   calculateShotRange,
@@ -277,10 +276,8 @@ export function AttackTile() {
             ];
 
   return (
-    <UiTile collapsible={false}>
+    <UiTile title="Atak" titleIcon={<Sword size={18} />} collapsible={false}>
       <Stack gap="md">
-        <PanelHeader icon={<Sword size={16} />} title="Atak" />
-
         <SegmentedControl
           fullWidth
           radius="xl"

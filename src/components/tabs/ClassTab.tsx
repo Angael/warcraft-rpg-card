@@ -6,7 +6,6 @@ import {
 } from "@/components/tabs/classTab/BonusSection";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { ResolvedDecisionCard } from "@/components/tabs/classTab/ResolvedDecisionCard";
-import { PanelHeader } from "@/components/ui/PanelHeader";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import type { SkillGrant } from "@/data/starting/classStartingData";
@@ -37,7 +36,7 @@ import type {
   PendingPathDecision,
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Badge, Grid, Group, Stack, Text } from "@mantine/core";
+import { Badge, Grid, Stack, Text } from "@mantine/core";
 import {
   ArrowBigRightDash,
   GitBranchPlus,
@@ -404,12 +403,12 @@ export function ClassTab() {
         collapsible={false}
       >
         <Stack gap="md">
-          <UiTile collapsible={false}>
+          <UiTile
+            title="Statystyki startowe"
+            titleIcon={<ArrowBigRightDash size={18} />}
+            collapsible={false}
+          >
             <Stack gap="sm">
-              <PanelHeader
-                icon={<ArrowBigRightDash size={14} />}
-                title="Statystyki startowe"
-              />
               <Grid gutter="sm">
                 {startingBonusSections.map((section) => {
                   const mdSpan =
@@ -432,24 +431,23 @@ export function ClassTab() {
             </Stack>
           </UiTile>
 
-          <UiTile collapsible={false}>
+          <UiTile
+            title="Decyzje ścieżki"
+            titleIcon={<GitBranchPlus size={18} />}
+            rightSection={
+              character.pendingPathDecisions.length > 0 ? (
+                <Badge color="yellow" variant="light">
+                  Nierozstrzygnięte: {character.pendingPathDecisions.length}
+                </Badge>
+              ) : (
+                <Badge color="teal" variant="light">
+                  Wszystkie decyzje uzupełnione
+                </Badge>
+              )
+            }
+            collapsible={false}
+          >
             <Stack gap="sm">
-              <Group justify="space-between" align="center">
-                <PanelHeader
-                  icon={<GitBranchPlus size={14} />}
-                  title="Decyzje ścieżki"
-                />
-                {character.pendingPathDecisions.length > 0 ? (
-                  <Badge color="yellow" variant="light">
-                    Nierozstrzygnięte: {character.pendingPathDecisions.length}
-                  </Badge>
-                ) : (
-                  <Badge color="teal" variant="light">
-                    Wszystkie decyzje uzupełnione
-                  </Badge>
-                )}
-              </Group>
-
               {!pathDefinition ? (
                 <Text size="sm" c="dimmed">
                   Brak definicji ścieżki dla tej klasy.
