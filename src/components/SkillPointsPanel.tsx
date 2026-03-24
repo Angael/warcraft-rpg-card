@@ -1,3 +1,4 @@
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -16,7 +17,6 @@ import {
   SimpleGrid,
   Stack,
   Text,
-  Tooltip,
 } from "@mantine/core";
 import { memo, useMemo, useState } from "react";
 
@@ -46,7 +46,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
     >
       <Stack gap={6}>
         <Group justify="space-between" align="center">
-          <Tooltip label={tooltip} multiline maw={420} withArrow>
+          <BetterTooltip label={tooltip} multiline maw={420}>
             <Text
               fw={700}
               size="sm"
@@ -57,7 +57,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
             >
               {label}
             </Text>
-          </Tooltip>
+          </BetterTooltip>
         </Group>
 
         <Group align="flex-end" gap={10}>

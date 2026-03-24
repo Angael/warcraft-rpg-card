@@ -1,4 +1,5 @@
-import { Text, ThemeIcon, Tooltip } from "@mantine/core";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Text, ThemeIcon } from "@mantine/core";
 import { type ReactNode, memo } from "react";
 import classes from "../BattleTab.module.css";
 
@@ -6,7 +7,7 @@ interface BattleMetricCellProps {
   label: string;
   value: string | number;
   icon: ReactNode;
-  tone: "range" | "defense" | "movement";
+  tone: "range" | "defense" | "movement" | "attack";
   surfaceClassName: string;
   tooltip?: string;
 }
@@ -22,9 +23,11 @@ export const BattleMetricCell = memo(function BattleMetricCell({
   const toneClassName =
     tone === "range"
       ? classes.metricCellRange
-      : tone === "movement"
-        ? classes.metricCellMovement
-        : classes.metricCellDefense;
+      : tone === "attack"
+        ? classes.metricCellAttack
+        : tone === "movement"
+          ? classes.metricCellMovement
+          : classes.metricCellDefense;
 
   return (
     <div
@@ -40,13 +43,7 @@ export const BattleMetricCell = memo(function BattleMetricCell({
       </ThemeIcon>
       <div className={classes.metricBody}>
         {tooltip ? (
-          <Tooltip
-            label={tooltip}
-            multiline
-            maw={420}
-            withArrow
-            events={{ focus: true, hover: true, touch: true }}
-          >
+          <BetterTooltip label={tooltip} multiline maw={420}>
             <Text
               size="xs"
               className={classes.metricLabel}
@@ -54,7 +51,7 @@ export const BattleMetricCell = memo(function BattleMetricCell({
             >
               {label}
             </Text>
-          </Tooltip>
+          </BetterTooltip>
         ) : (
           <Text size="xs" className={classes.metricLabel}>
             {label}

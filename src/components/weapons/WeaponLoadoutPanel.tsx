@@ -1,10 +1,4 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import {
-  calculateShotRange,
-  calculateThrownWeaponRange,
-  calculateWeaponHitCalculation,
-} from "@/lib/calculations";
-import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
 import {
@@ -29,7 +23,7 @@ import {
   Sword,
   Trash2,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import classes from "./WeaponLoadoutPanel.module.css";
 
 const emptyWeapon = (): Weapon => ({
@@ -66,10 +60,6 @@ export function WeaponLoadoutPanel({
   readOnly = false,
 }: WeaponLoadoutPanelProps) {
   const weapons = useCharacterStore((state) => state.character.weapons);
-  const skills = useCharacterStore((state) => state.character.skills);
-  const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal,
-  );
   const addWeapon = useCharacterStore((state) => state.addWeapon);
   const updateWeapon = useCharacterStore((state) => state.updateWeapon);
   const removeWeapon = useCharacterStore((state) => state.removeWeapon);
@@ -79,75 +69,7 @@ export function WeaponLoadoutPanel({
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [draft, setDraft] = useState<Weapon>(emptyWeapon());
 
-  const ws = getCharacteristicTotal("WS");
-  const bs = getCharacteristicTotal("BS");
-  const str = getCharacteristicTotal("STR");
-  const per = getCharacteristicTotal("PER");
-
-  const mbbRank = getSkillRankByName(skills, "Mistrzostwo Broni Białej (MBB)");
-  const mbsRank = getSkillRankByName(
-    skills,
-    "Mistrzostwo Broni Strzeleckiej (MBS)",
-  );
-
   const weapon = weapons[activeWeaponIndex] ?? null;
-
-  const activeWeaponStats = useMemo(() => {
-    if (!weapon) {
-      return {
-        totalChance: 0,
-        totalChanceLabel: "0%",
-        breakdownLabel: "Brak wybranej broni.",
-        rangeLabel: null,
-        rangeEquation: null,
-        hasRange: false,
-        isThrown: false,
-      };
-    }
-
-    const hit = calculateWeaponHitCalculation(
-      weapon.type,
-      ws,
-      bs,
-      mbbRank,
-      mbsRank,
-      weapon.hitModifier,
-    );
-
-    if (weapon.type === "ranged") {
-      return {
-        totalChance: hit.totalChance,
-        totalChanceLabel: hit.totalChanceLabel,
-        breakdownLabel: hit.breakdownLabel,
-        rangeLabel: `${calculateShotRange(per).toFixed(1)} j`,
-        rangeEquation: "6 + 1/10 PER",
-        hasRange: true,
-        isThrown: false,
-      };
-    }
-
-    if (weapon.type === "thrown") {
-      return {
-        totalChance: hit.totalChance,
-        totalChanceLabel: hit.totalChanceLabel,
-        breakdownLabel: hit.breakdownLabel,
-        rangeLabel: `${calculateThrownWeaponRange(str).toFixed(1)} j`,
-        rangeEquation: "5 + 1/15 STR",
-        hasRange: true,
-        isThrown: true,
-      };
-    }
-
-    return {
-      totalChance: hit.totalChance,
-      totalChanceLabel: hit.totalChanceLabel,
-      breakdownLabel: hit.breakdownLabel,
-      rangeLabel: null,
-      rangeEquation: null,
-      hasRange: false,
-      isThrown: false,
-    };
-  }, [weapon, ws, bs, mbbRank, mbsRank, per, str]);
 
   const addWeaponAndOpenEditor = () => {
     const nextWeapon = emptyWeapon();
@@ -248,55 +170,18 @@ export function WeaponLoadoutPanel({
               </Group>
             ) : null}
           </Group>
-
-          {weapon.type !== "other" && (
-            <div className={classes.combatMetaRow}>
-              <div className={classes.hitPanel}>
-                <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                  Trafienie
-                </Text>
-                <Text className={classes.hitValue}>
-                  {activeWeaponStats.totalChanceLabel}
-                </Text>
-                <Text size="xs" c="gray.7" className={classes.breakdownLine}>
-                  {activeWeaponStats.breakdownLabel}
-                </Text>
-              </div>
-              {activeWeaponStats.hasRange ? (
-                <div className={classes.rangePanel}>
-                  <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
-                    Zasięg
-                  </Text>
-                  <Text fw={800}>{activeWeaponStats.rangeLabel}</Text>
-                  {activeWeaponStats.rangeEquation ? (
-                    <Text size="xs" c="dimmed">
-                      {activeWeaponStats.rangeEquation}
-                    </Text>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-          )}
-          {activeWeaponStats.isThrown ? (
-            <div className={classes.throwingNote}>
-              <Text size="xs" c="gray.7" style={{ whiteSpace: "pre-wrap" }}>
-                Dedykowane bronie miotane (oszczepy, topory, sztylety) działają
-                bez kar. Rzut inną bronią: kara `-20` do trafienia oraz spadek
-                kości obrażeń o 2`). <br />
-                Rzut standardową bronią strzelecką (łuk, strzelba itp.):
-                obrażenia `1d4 + 1/20 STR` oraz `-20` do trafienia.
-              </Text>
-            </div>
-          ) : null}
-
-          {weapon.damage.trim() ? (
+          {weapon.damage.trim() || weapon.notes.trim() ? (
             <Stack gap={6}>
-              <Text size="sm" c="gray.8" style={{ whiteSpace: "pre-wrap" }}>
-                Obrażenia: <ShortcutAwareText text={weapon.damage.trim()} />
-              </Text>
-              <Text size="sm" c="gray.7" style={{ whiteSpace: "pre-wrap" }}>
-                <ShortcutAwareText text={weapon.notes.trim()} />
-              </Text>
+              {weapon.damage.trim() ? (
+                <Text size="sm" c="gray.8" style={{ whiteSpace: "pre-wrap" }}>
+                  Obrażenia: <ShortcutAwareText text={weapon.damage.trim()} />
+                </Text>
+              ) : null}
+              {weapon.notes.trim() ? (
+                <Text size="sm" c="gray.7" style={{ whiteSpace: "pre-wrap" }}>
+                  <ShortcutAwareText text={weapon.notes.trim()} />
+                </Text>
+              ) : null}
             </Stack>
           ) : null}
 

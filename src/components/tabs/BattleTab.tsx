@@ -3,11 +3,11 @@ import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
+import { AttackTile } from "@/components/stats/AttackTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
-import { RangeStatsTile } from "@/components/stats/RangeStatsTile";
+import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
 import { OwnedPotionsTile } from "@/components/tabs/battle/OwnedPotionsTile";
-import { PanelHeader } from "@/components/ui/PanelHeader";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { calculateSkillChance } from "@/lib/calculations";
@@ -195,6 +195,8 @@ export function BattleTab() {
       <Grid gutter="md">
         <Grid.Col span={{ base: 12, lg: 6 }}>
           <Stack gap="md">
+            <AttackTile />
+
             <UiTile
               title="Uzbrojenie"
               titleIcon={<Zap size={18} />}
@@ -204,13 +206,18 @@ export function BattleTab() {
               <WeaponLoadoutPanel readOnly />
             </UiTile>
 
-            <RangeStatsTile />
-
             <DefenseReactionsTile />
 
-            <UiTile collapsible={false}>
+            <OtherActionsTile />
+
+            <MovementStatsTile />
+
+            <UiTile
+              title="Cechy"
+              titleIcon={<Target size={18} />}
+              collapsible={false}
+            >
               <Stack gap="md">
-                <PanelHeader icon={<Target size={16} />} title="Cechy" />
                 <Grid columns={10} gutter="sm">
                   {CHARACTERISTICS.map((characteristic) => (
                     <Grid.Col key={characteristic} span={{ base: 5, md: 2 }}>
@@ -228,7 +235,6 @@ export function BattleTab() {
               </Stack>
             </UiTile>
 
-            <MovementStatsTile />
             <OwnedPotionsTile />
           </Stack>
         </Grid.Col>
@@ -237,12 +243,13 @@ export function BattleTab() {
           <Stack gap="md">
             <MagicSkillsPanel />
 
-            <UiTile collapsible={false} className={classes.abilitiesTile}>
+            <UiTile
+              title="Zdolności"
+              titleIcon={<WandSparkles size={18} />}
+              collapsible={false}
+              className={classes.abilitiesTile}
+            >
               <Stack gap="md">
-                <PanelHeader
-                  icon={<WandSparkles size={16} />}
-                  title="Zdolności"
-                />
                 <TextInput
                   placeholder="Szukaj zdolności..."
                   value={abilityQuery}

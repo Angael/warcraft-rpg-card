@@ -1,3 +1,4 @@
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
@@ -9,7 +10,6 @@ import {
   Image,
   Stack,
   Text,
-  Tooltip,
 } from "@mantine/core";
 import { BookCheck, BookX } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -83,8 +83,7 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
 
         {!isAlwaysKnown && (
           <Group gap={6} align="end">
-            <Tooltip
-              withArrow
+            <BetterTooltip
               events={{ hover: true, focus: true, touch: true }}
               label={
                 isKnown
@@ -102,7 +101,7 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
               >
                 {isKnown ? <BookCheck size={16} /> : <BookX size={16} />}
               </ActionIcon>
-            </Tooltip>
+            </BetterTooltip>
           </Group>
         )}
       </Group>
@@ -113,14 +112,11 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
 
       <Group justify="flex-end" align="center" wrap="wrap">
         {isKnown ? (
-          <Tooltip
-            withArrow
-            label="Otwórz okno warzenia. Tam ustawisz ilość, zobaczysz wymagane składniki i wykonasz warzenie."
-          >
+          <BetterTooltip label="Otwórz okno warzenia. Tam ustawisz ilość, zobaczysz wymagane składniki i wykonasz warzenie.">
             <Button size="xs" onClick={() => onOpenBrew(recipe.id)}>
               Uwarz
             </Button>
-          </Tooltip>
+          </BetterTooltip>
         ) : null}
       </Group>
     </div>

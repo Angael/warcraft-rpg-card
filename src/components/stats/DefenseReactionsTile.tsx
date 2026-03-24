@@ -1,7 +1,6 @@
 import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
-import { PanelHeader } from "@/components/ui/PanelHeader";
 import {
   calculateCourage,
   calculateSkillChance,
@@ -52,10 +51,12 @@ export function DefenseReactionsTile() {
   const totalArmor = getTotalArmor();
 
   return (
-    <UiTile collapsible={false}>
+    <UiTile
+      title="Obrona i Reakcje"
+      titleIcon={<Shield size={18} />}
+      collapsible={false}
+    >
       <Stack gap="md">
-        <PanelHeader icon={<Shield size={16} />} title="Obrona i Reakcje" />
-
         <Grid gutter="sm">
           <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
             <BattleMetricCell

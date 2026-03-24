@@ -59,6 +59,24 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
       physicalAttributes.appearance,
   );
 
+  const loreFields = [
+    { label: "Wiara / Patron", value: faithOrPatron },
+    { label: "Przynależność", value: affiliation },
+    { label: "Zawód", value: profession },
+    { label: "Tło", value: background },
+  ].filter((field) => field.value.trim().length > 0);
+
+  const physicalFields = [
+    {
+      label: "Wiek",
+      value: physicalAttributes.age > 0 ? String(physicalAttributes.age) : "",
+    },
+    { label: "Wzrost", value: physicalAttributes.height },
+    { label: "Waga", value: physicalAttributes.weight },
+    { label: "Rozmiar", value: physicalAttributes.size },
+    { label: "Wygląd", value: physicalAttributes.appearance },
+  ].filter((field) => field.value.trim().length > 0);
+
   const openEditModal = () => {
     setFaithOrPatronDraft(faithOrPatron);
     setAffiliationDraft(affiliation);
@@ -207,71 +225,45 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
         }
       >
         <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md">
-          <Stack gap={6} className={classes.sectionCard}>
-            <Text size="xs" c="dimmed" className={classes.sectionTitle}>
-              Lore
-            </Text>
-            <Text size="sm" className={classes.contentText}>
-              <Text span c="dimmed" fw={700}>
-                Wiara / Patron:{" "}
+          {loreFields.length > 0 ? (
+            <Stack gap={6} className={classes.sectionCard}>
+              <Text size="xs" c="dimmed" className={classes.sectionTitle}>
+                Lore
               </Text>
-              {faithOrPatron || "—"}
-            </Text>
-            <Text size="sm" className={classes.contentText}>
-              <Text span c="dimmed" fw={700}>
-                Przynależność:{" "}
-              </Text>
-              {affiliation || "—"}
-            </Text>
-            <Text size="sm" className={classes.contentText}>
-              <Text span c="dimmed" fw={700}>
-                Zawód:{" "}
-              </Text>
-              {profession || "—"}
-            </Text>
-            <Text size="sm" className={classes.contentText}>
-              <Text span c="dimmed" fw={700}>
-                Tło:{" "}
-              </Text>
-              {background || "—"}
-            </Text>
-          </Stack>
+              {loreFields.map((field) => (
+                <Text
+                  key={field.label}
+                  size="sm"
+                  className={classes.contentText}
+                >
+                  <Text span c="dimmed" fw={700}>
+                    {field.label}:{" "}
+                  </Text>
+                  {field.value}
+                </Text>
+              ))}
+            </Stack>
+          ) : null}
 
-          <Stack gap={6} className={classes.sectionCard}>
-            <Text size="xs" c="dimmed" className={classes.sectionTitle}>
-              Cechy fizyczne
-            </Text>
-            <Text size="sm" className={classes.contentText}>
-              <Text span c="dimmed" fw={700}>
-                Wiek:{" "}
+          {physicalFields.length > 0 ? (
+            <Stack gap={6} className={classes.sectionCard}>
+              <Text size="xs" c="dimmed" className={classes.sectionTitle}>
+                Cechy fizyczne
               </Text>
-              {physicalAttributes.age || "—"}
-            </Text>
-            <Text size="sm" className={classes.contentText}>
-              <Text span c="dimmed" fw={700}>
-                Wzrost:{" "}
-              </Text>
-              {physicalAttributes.height || "—"}
-            </Text>
-            <Text size="sm" className={classes.contentText}>
-              <Text span c="dimmed" fw={700}>
-                Waga:{" "}
-              </Text>
-              {physicalAttributes.weight || "—"}
-            </Text>
-            <Text size="sm" className={classes.contentText}>
-              <Text span c="dimmed" fw={700}>
-                Rozmiar:{" "}
-              </Text>
-              {physicalAttributes.size || "—"}
-            </Text>
-            <Text size="sm" className={classes.contentText}>
-              <Text span c="dimmed" fw={700}>
-                Wygląd:{" "}
-              </Text>
-              {physicalAttributes.appearance || "—"}
-            </Text>
-          </Stack>
+              {physicalFields.map((field) => (
+                <Text
+                  key={field.label}
+                  size="sm"
+                  className={classes.contentText}
+                >
+                  <Text span c="dimmed" fw={700}>
+                    {field.label}:{" "}
+                  </Text>
+                  {field.value}
+                </Text>
+              ))}
+            </Stack>
+          ) : null}
         </SimpleGrid>
       </UiTile>
     </>

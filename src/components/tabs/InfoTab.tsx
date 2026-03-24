@@ -2,6 +2,7 @@ import { ExperiencePanel } from "@/components/ExperiencePanel";
 import { UiTile } from "@/components/UiTile";
 import { ProfileDetailsTile } from "@/components/info/ProfileDetailsTile";
 import { CharacterNotesPanel } from "@/components/notes/CharacterNotesPanel";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { getClassPathNameById } from "@/lib/classPathCatalog";
@@ -19,7 +20,6 @@ import {
   Text,
   TextInput,
   Textarea,
-  Tooltip,
   UnstyledButton,
 } from "@mantine/core";
 import { Edit3, Sparkles, UserRound } from "lucide-react";
@@ -148,11 +148,8 @@ export function InfoTab() {
         </Stack>
       </Modal>
 
-      <Grid gutter="md" align="stretch">
-        <Grid.Col
-          span={{ base: 12, sm: 4, md: 3, lg: 2 }}
-          style={{ display: "flex" }}
-        >
+      <Grid gutter="md" align="start">
+        <Grid.Col span={{ base: 12, sm: 4, md: 3, lg: 2 }}>
           <UnstyledButton
             type="button"
             onClick={openCharacterImageModal}
@@ -177,10 +174,7 @@ export function InfoTab() {
           </UnstyledButton>
         </Grid.Col>
 
-        <Grid.Col
-          span={{ base: 12, sm: 8, md: 9, lg: 10 }}
-          style={{ display: "flex" }}
-        >
+        <Grid.Col span={{ base: 12, sm: 8, md: 9, lg: 10 }}>
           <UiTile
             title="Podstawowe informacje"
             titleIcon={<UserRound size={18} />}
@@ -195,7 +189,7 @@ export function InfoTab() {
                 <Edit3 size={16} />
               </ActionIcon>
             }
-            style={{ width: "100%", height: "100%" }}
+            style={{ width: "100%" }}
           >
             <Stack gap="md">
               <Grid gutter="xs">
@@ -276,16 +270,15 @@ export function InfoTab() {
         <Stack gap="md">
           <TextInput
             label={
-              <Tooltip
+              <BetterTooltip
                 label={GAME_TOOLTIPS.szalenstwo}
                 multiline
                 maw={460}
-                withArrow
               >
                 <Text span style={{ cursor: "help" }}>
                   Szaleństwo
                 </Text>
-              </Tooltip>
+              </BetterTooltip>
             }
             placeholder="Krótki opis szaleństwa"
             value={madness}

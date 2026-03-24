@@ -1,7 +1,6 @@
 import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
-import { PanelHeader } from "@/components/ui/PanelHeader";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import { Grid, Stack } from "@mantine/core";
@@ -11,9 +10,12 @@ export function MovementStatsTile() {
   const character = useCharacterStore((state) => state.character);
 
   return (
-    <UiTile collapsible={false}>
+    <UiTile
+      title="Ruch"
+      titleIcon={<Footprints size={18} />}
+      collapsible={false}
+    >
       <Stack gap="md">
-        <PanelHeader icon={<Footprints size={16} />} title="Ruch" />
         <Grid gutter="sm">
           <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
             <BattleMetricCell

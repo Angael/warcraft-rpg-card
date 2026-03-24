@@ -1,3 +1,4 @@
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
@@ -15,7 +16,6 @@ import {
   Switch,
   Text,
   TextInput,
-  Tooltip,
 } from "@mantine/core";
 import { Pencil, RotateCcw } from "lucide-react";
 import { memo, useState } from "react";
@@ -44,7 +44,7 @@ function SidebarResourceSlider({
   return (
     <Box>
       <Group justify="space-between" mb={6}>
-        <Tooltip label={tooltip} multiline maw={460} withArrow>
+        <BetterTooltip label={tooltip} multiline maw={460}>
           <Text
             size="xs"
             fw={700}
@@ -54,7 +54,7 @@ function SidebarResourceSlider({
           >
             {label}
           </Text>
-        </Tooltip>
+        </BetterTooltip>
         <Badge variant="light" color={color} size="sm">
           {safeValue}/{safeMax}
         </Badge>
@@ -313,11 +313,10 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <NumberInput
               size="xs"
               label={
-                <Tooltip
+                <BetterTooltip
                   label={GAME_TOOLTIPS.punktyPrzygotowania}
                   multiline
                   maw={460}
-                  withArrow
                 >
                   <Text
                     span
@@ -329,7 +328,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                   >
                     Przygotowanie
                   </Text>
-                </Tooltip>
+                </BetterTooltip>
               }
               value={preparationPoints}
               min={0}
@@ -347,11 +346,10 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               size="xs"
               label={
                 <Group gap={4} wrap="nowrap" align="center">
-                  <Tooltip
+                  <BetterTooltip
                     label={GAME_TOOLTIPS.punktyPrzeznaczenia}
                     multiline
                     maw={460}
-                    withArrow
                   >
                     <Text
                       span
@@ -363,11 +361,8 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                     >
                       Przeznaczenie
                     </Text>
-                  </Tooltip>
-                  <Tooltip
-                    label="Edytuj maksymalną wartość Przeznaczenia"
-                    withArrow
-                  >
+                  </BetterTooltip>
+                  <BetterTooltip label="Edytuj maksymalną wartość Przeznaczenia">
                     <ActionIcon
                       size="xs"
                       variant="subtle"
@@ -376,7 +371,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                     >
                       <Pencil size={12} />
                     </ActionIcon>
-                  </Tooltip>
+                  </BetterTooltip>
                 </Group>
               }
               value={destinyPoints}
@@ -395,11 +390,10 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               <NumberInput
                 size="xs"
                 label={
-                  <Tooltip
+                  <BetterTooltip
                     label={GAME_TOOLTIPS.punktyPrzygotowaniaAlchemia}
                     multiline
                     maw={460}
-                    withArrow
                   >
                     <Text
                       span
@@ -411,7 +405,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                     >
                       Przygotowanie (Alchemia)
                     </Text>
-                  </Tooltip>
+                  </BetterTooltip>
                 }
                 value={alchemyPreparationPoints}
                 min={0}

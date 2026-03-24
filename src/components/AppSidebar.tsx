@@ -1,6 +1,7 @@
 import { CharacterSelectTile } from "@/components/CharacterSelectTile";
 import { UiTile } from "@/components/UiTile";
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { getNoteExcerpt, sortNotesByCreatedDate } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
@@ -15,7 +16,6 @@ import {
   Group,
   Stack,
   Text,
-  Tooltip,
   UnstyledButton,
 } from "@mantine/core";
 import {
@@ -141,7 +141,7 @@ export function AppSidebar({
                     </Text>
                   )}
                 </Stack>
-                <Tooltip label="Wyloguj się" withArrow position="top-end">
+                <BetterTooltip label="Wyloguj się" position="top-end">
                   <ActionIcon
                     variant="subtle"
                     color="red"
@@ -152,7 +152,7 @@ export function AppSidebar({
                   >
                     <LogOut size={13} />
                   </ActionIcon>
-                </Tooltip>
+                </BetterTooltip>
               </Group>
             ) : (
               <button
@@ -206,11 +206,7 @@ export function AppSidebar({
               titleIcon={<NotebookText size={16} />}
               titleProps={{ order: 4 }}
               rightSection={
-                <Tooltip
-                  label="Notatka na dziś"
-                  withArrow
-                  events={{ focus: true, hover: true, touch: true }}
-                >
+                <BetterTooltip label="Notatka na dziś">
                   <ActionIcon
                     size="sm"
                     variant="subtle"
@@ -220,7 +216,7 @@ export function AppSidebar({
                   >
                     <Pencil size={14} />
                   </ActionIcon>
-                </Tooltip>
+                </BetterTooltip>
               }
             >
               {latestNotes.length === 0 ? (

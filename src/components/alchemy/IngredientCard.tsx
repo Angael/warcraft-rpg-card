@@ -1,7 +1,8 @@
+import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
-import { NumberInput, Stack, Text, Tooltip } from "@mantine/core";
+import { NumberInput, Stack, Text } from "@mantine/core";
 import classes from "./HerbalismHelperPanel.module.css";
 
 interface IngredientCardProps {
@@ -24,11 +25,11 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
         ["--ingredient-image" as string]: `url("${ingredient.imageSrc}")`,
       }}
     >
-      <Tooltip withArrow multiline maw={360} label={GAME_TOOLTIPS.pospolitosc}>
+      <BetterTooltip multiline maw={360} label={GAME_TOOLTIPS.pospolitosc}>
         <Text className={classes.commonnessPill} ml="auto">
           Pospolitość: {ingredient.commonness}
         </Text>
-      </Tooltip>
+      </BetterTooltip>
 
       <div className={classes.ingredientBanner} aria-hidden="true" />
 
@@ -44,7 +45,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
         </Text>
       </Stack>
 
-      <Tooltip label={GAME_TOOLTIPS.stanSkladnika} withArrow>
+      <BetterTooltip label={GAME_TOOLTIPS.stanSkladnika}>
         <NumberInput
           label="Stan w ekwipunku"
           size="xs"
@@ -54,7 +55,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
             setIngredientStock(ingredient.id, Number(value) || 0)
           }
         />
-      </Tooltip>
+      </BetterTooltip>
 
       <div className={classes.ingredientMeta}>
         <div className={classes.ingredientMetaBox}>

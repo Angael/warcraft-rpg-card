@@ -1,5 +1,4 @@
 import { UiTile } from "@/components/UiTile";
-import { PanelHeader } from "@/components/ui/PanelHeader";
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
@@ -94,9 +93,12 @@ export function OwnedPotionsTile() {
   }
 
   return (
-    <UiTile collapsible={false}>
+    <UiTile
+      title="Mikstury"
+      titleIcon={<FlaskConical size={18} />}
+      collapsible={false}
+    >
       <Stack gap="md">
-        <PanelHeader icon={<FlaskConical size={16} />} title="Mikstury" />
         <Stack gap="sm">
           {ownedPotions.map((entry) => (
             <OwnedPotionCard key={entry.recipe.id} entry={entry} />
