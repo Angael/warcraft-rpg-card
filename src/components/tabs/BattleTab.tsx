@@ -252,6 +252,8 @@ export function BattleTab() {
               <Stack gap="md">
                 <TextInput
                   placeholder="Szukaj zdolności..."
+                  autoComplete="one-time-code"
+                  name="battle-ability-search"
                   value={abilityQuery}
                   onChange={(event) =>
                     setAbilityQuery(event.currentTarget.value)

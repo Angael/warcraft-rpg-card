@@ -219,6 +219,8 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
         <Text fw={600}>Księga zdolności</Text>
         <TextInput
           placeholder="Szukaj zdolności..."
+          autoComplete="one-time-code"
+          name="ability-book-search"
           value={bookQuery}
           onChange={(event) => setBookQuery(event.currentTarget.value)}
           rightSection={

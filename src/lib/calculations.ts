@@ -236,7 +236,11 @@ export const calculateWeaponHitCalculation = (
   hitModifier: number,
 ): WeaponHitCalculation => {
   const modifierLabel =
-    hitModifier >= 0 ? `+ ${hitModifier}` : `- ${hitModifier}`;
+    hitModifier === 0
+      ? ""
+      : hitModifier > 0
+        ? ` + ${hitModifier}`
+        : ` - ${Math.abs(hitModifier)}`;
 
   if (weaponType === "melee") {
     const totalChance = Math.floor(ws + mbbRank * 10 + hitModifier);
@@ -244,7 +248,7 @@ export const calculateWeaponHitCalculation = (
       totalChance,
       totalChanceLabel: `${totalChance}%`,
       equationShorthand: "WS + MBB + MOD",
-      breakdownLabel: `WS(${ws}) + MBB(${mbbRank * 10}) ${modifierLabel}`,
+      breakdownLabel: `WS(${ws}) + MBB(${mbbRank * 10})${modifierLabel}`,
       isStandard: true,
     };
   }
@@ -255,7 +259,7 @@ export const calculateWeaponHitCalculation = (
       totalChance,
       totalChanceLabel: `${totalChance}%`,
       equationShorthand: "BS + MBS + MOD",
-      breakdownLabel: `BS(${bs}) + MBS(${mbsRank * 10}) ${modifierLabel}`,
+      breakdownLabel: `BS(${bs}) + MBS(${mbsRank * 10})${modifierLabel}`,
       isStandard: true,
     };
   }
@@ -266,7 +270,7 @@ export const calculateWeaponHitCalculation = (
       totalChance,
       totalChanceLabel: `${totalChance}%`,
       equationShorthand: "BS + MBB + MOD",
-      breakdownLabel: `BS(${bs}) + MBB(${mbbRank * 10}) ${modifierLabel}`,
+      breakdownLabel: `BS(${bs}) + MBB(${mbbRank * 10})${modifierLabel}`,
       isStandard: true,
     };
   }

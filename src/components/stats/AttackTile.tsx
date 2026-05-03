@@ -53,6 +53,16 @@ const floorTenths = (value: number): number => Math.floor(value * 10) / 10;
 const formatMetric = (value: number): string =>
   Number.isInteger(value) ? String(value) : value.toFixed(1);
 
+const formatHitTooltip = (
+  breakdownLabel: string,
+  fallbackModifierText?: string,
+): string => {
+  if (fallbackModifierText) {
+    return `${breakdownLabel}\n${fallbackModifierText}`;
+  }
+  return breakdownLabel;
+};
+
 function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
   return (
     <div className={battleClasses.attackPanelCard}>
@@ -160,7 +170,7 @@ export function AttackTile() {
               {
                 label: "Trafienie",
                 value: meleeHit.totalChanceLabel,
-                tooltip: `${meleeHit.equationShorthand}\n${meleeHit.breakdownLabel}`,
+                tooltip: formatHitTooltip(meleeHit.breakdownLabel),
               },
             ],
           },
@@ -170,7 +180,7 @@ export function AttackTile() {
               {
                 label: "Trafienie",
                 value: chargeHit.totalChanceLabel,
-                tooltip: `${chargeHit.equationShorthand}\n${chargeHit.breakdownLabel}`,
+                tooltip: formatHitTooltip(chargeHit.breakdownLabel),
               },
               {
                 label: "Bonus obrażeń",
@@ -189,7 +199,7 @@ export function AttackTile() {
                 {
                   label: "Trafienie",
                   value: shotHit.totalChanceLabel,
-                  tooltip: `${shotHit.equationShorthand}\n${shotHit.breakdownLabel}`,
+                  tooltip: formatHitTooltip(shotHit.breakdownLabel),
                 },
                 {
                   label: "Zasięg",
@@ -232,7 +242,7 @@ export function AttackTile() {
                   {
                     label: "Trafienie",
                     value: throwHit.totalChanceLabel,
-                    tooltip: `${throwHit.equationShorthand}\n${throwHit.breakdownLabel}`,
+                    tooltip: formatHitTooltip(throwHit.breakdownLabel),
                   },
                   {
                     label: "Zasięg",
@@ -255,10 +265,13 @@ export function AttackTile() {
                   {
                     label: "Trafienie",
                     value: `${improvisedHitChance}%`,
-                    tooltip: `WS + MBB - 10\nWS(${ws}) + MBB(${mbbRank * 10}) - 10`,
+                    tooltip: formatHitTooltip(
+                      `WS(${ws}) + MBB(${mbbRank * 10})`,
+                      "-10 za improwizowaną broń",
+                    ),
                   },
                   {
-                    label: "Strzał w zwarciu",
+                    label: "W zwarciu",
                     value: "-20",
                     tooltip: GAME_TOOLTIPS.karaZaStrzalWZwarciu,
                   },

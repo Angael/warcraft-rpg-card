@@ -18,6 +18,8 @@ export const AbilitiesToolbar = memo(function AbilitiesToolbar({
         <TextInput
           style={{ flex: 1, minWidth: 260 }}
           placeholder="Szukaj w nazwie lub opisie..."
+          autoComplete="one-time-code"
+          name="ability-search-toolbar"
           value={query}
           onChange={(event) => onQueryChange(event.currentTarget.value)}
           rightSection={
