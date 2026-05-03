@@ -10,88 +10,122 @@ import {
   TextInput,
   Textarea,
 } from "@mantine/core";
-import { memo, useEffect, useMemo, useState } from "react";
+import debounce from "debounce";
+import { memo, useMemo, useRef } from "react";
+
+const NOTE_SAVE_DEBOUNCE_MS = 400;
 
 export const NoteEditorModal = memo(function NoteEditorModal() {
   const notes = useCharacterStore((state) => state.character.notes);
   const updateBasicInfo = useCharacterStore((state) => state.updateBasicInfo);
   const isOpen = useNoteEditorModalStore((state) => state.isOpen);
   const editingNoteId = useNoteEditorModalStore((state) => state.editingNoteId);
+  const setEditingNoteId = useNoteEditorModalStore(
+    (state) => state.setEditingNoteId,
+  );
   const close = useNoteEditorModalStore((state) => state.close);
 
-  const editingNote = useMemo(
-    () =>
-      editingNoteId === null
-        ? null
-        : (notes.find((note) => note.id === editingNoteId) ?? null),
-    [editingNoteId, notes],
+  const editingNote =
+    editingNoteId === null
+      ? null
+      : (notes.find((note) => note.id === editingNoteId) ?? null);
+
+  const titleInputRef = useRef<HTMLInputElement>(null);
+  const contentTextareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const noteFieldKey = `${isOpen ? "open" : "closed"}:${editingNote?.id ?? "new"}`;
+
+  const commitDraft = useMemo(
+    () => () => {
+      const normalizedTitle = titleInputRef.current?.value.trim() ?? "";
+      const normalizedContent = contentTextareaRef.current?.value.trim() ?? "";
+      const currentEditingNoteId =
+        useNoteEditorModalStore.getState().editingNoteId;
+      const existingNotes = useCharacterStore.getState().character.notes;
+
+      if (!normalizedTitle && !normalizedContent) {
+        if (!currentEditingNoteId) return;
+
+        updateBasicInfo({
+          notes: sortNotesByCreatedDate(
+            existingNotes.filter((note) => note.id !== currentEditingNoteId),
+          ),
+        });
+        setEditingNoteId(null);
+        return;
+      }
+
+      if (currentEditingNoteId) {
+        updateBasicInfo({
+          notes: sortNotesByCreatedDate(
+            existingNotes.map((note) =>
+              note.id === currentEditingNoteId
+                ? {
+                    ...note,
+                    title: normalizedTitle || "Nowa notatka",
+                    content: normalizedContent,
+                  }
+                : note,
+            ),
+          ),
+        });
+        return;
+      }
+
+      const note = createCharacterNote({
+        title: normalizedTitle || "Nowa notatka",
+        content: normalizedContent,
+      });
+      setEditingNoteId(note.id);
+      updateBasicInfo({
+        notes: sortNotesByCreatedDate([note, ...existingNotes]),
+      });
+    },
+    [setEditingNoteId, updateBasicInfo],
   );
 
-  const [titleDraft, setTitleDraft] = useState("");
-  const [contentDraft, setContentDraft] = useState("");
+  const queueSave = useMemo(
+    () => debounce(commitDraft, NOTE_SAVE_DEBOUNCE_MS),
+    [commitDraft],
+  );
 
-  useEffect(() => {
-    if (!isOpen) return;
-    setTitleDraft(editingNote?.title ?? "");
-    setContentDraft(editingNote?.content ?? "");
-  }, [isOpen, editingNote]);
-
-  const handleSave = () => {
-    const normalizedTitle = titleDraft.trim();
-    const normalizedContent = contentDraft.trim();
-
-    if (!normalizedTitle && !normalizedContent) {
-      close();
-      return;
-    }
-
-    if (editingNoteId) {
-      const next = notes.map((note) =>
-        note.id === editingNoteId
-          ? { ...note, title: normalizedTitle, content: normalizedContent }
-          : note,
-      );
-      updateBasicInfo({ notes: sortNotesByCreatedDate(next) });
-      close();
-      return;
-    }
-
-    const note = createCharacterNote({
-      title: normalizedTitle || "Nowa notatka",
-      content: normalizedContent,
-    });
-    updateBasicInfo({ notes: sortNotesByCreatedDate([note, ...notes]) });
+  const handleClose = () => {
+    queueSave.flush();
+    commitDraft();
     close();
   };
 
   return (
     <Modal
       opened={isOpen}
-      onClose={close}
+      onClose={handleClose}
       title={editingNote ? "Edytuj notatkę" : "Nowa notatka"}
       centered
       size="lg"
     >
       <Stack gap="sm">
         <TextInput
+          key={`title:${noteFieldKey}`}
+          ref={titleInputRef}
           label="Tytuł"
-          value={titleDraft}
-          onChange={(e) => setTitleDraft(e.currentTarget.value)}
+          defaultValue={editingNote?.title ?? ""}
+          onChange={() => queueSave()}
           placeholder="Nazwa notatki"
         />
         <Textarea
+          key={`content:${noteFieldKey}`}
+          ref={contentTextareaRef}
           label="Treść"
           minRows={8}
           autosize
-          value={contentDraft}
-          onChange={(e) => setContentDraft(e.currentTarget.value)}
+          defaultValue={editingNote?.content ?? ""}
+          onChange={() => queueSave()}
           placeholder="Wpisz szczegóły notatki..."
         />
         <Group justify="flex-end">
-          <Button variant="default" onClick={close}>
-            Anuluj
+          <Button variant="default" onClick={handleClose}>
+            Zamknij
           </Button>
-          <Button onClick={handleSave}>Zapisz</Button>
         </Group>
       </Stack>
     </Modal>
