@@ -104,7 +104,7 @@ export const GAME_TOOLTIPS = {
   skupienie:
     "Skupienie zajmuje 1 turę i zwiększa szansę na sukces użycia kolejnej zdolności o 10.",
   akcjaDefensywa:
-    "Akcja defensywa zajmuje 1 turę i zwiększa liczbę akcji „Reakcji” do początku kolejnej tury o 1.",
+    "Akcja defensywna zajmuje 1 turę i zwiększa liczbę akcji „Reakcji” do początku kolejnej tury o 1.",
   rozbrojenie:
     "Rozbrojenie zajmuje 1 turę. Wykonujesz test przeciwstawny na WS + MBB z celem akcji w zwarciu. Jeśli osiągniesz więcej stopni sukcesu, wytrącasz broń z ręki przeciwnika. Jej podniesienie zajmuje 0,5 tury.",
   uzyciePrzedmiotu:

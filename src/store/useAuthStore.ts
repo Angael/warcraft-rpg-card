@@ -1,4 +1,14 @@
+/**
+ * Why: keep auth state, cloud character metadata, and active in-memory character in sync.
+ * Use in: auth lifecycle events where signing in should ignore local saves and signing out can restore them.
+ * Keep out: Firestore document loading and character mutation helpers.
+ */
+import {
+  createDefaultLoadedCharacter,
+  loadCharacterFromStorage,
+} from "@/domain/character/persistence";
 import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
+import { useCharacterStore } from "@/store/characterStore";
 import {
   fetchCharactersForUser,
   useFirestoreCharacterListStore,
@@ -38,7 +48,9 @@ if (auth) {
   onAuthStateChanged(auth, (user) => {
     if (!user) {
       useFirestoreCharacterListStore.getState().clearCharacters();
+      useCharacterStore.setState({ character: loadCharacterFromStorage() });
     } else {
+      useCharacterStore.setState({ character: createDefaultLoadedCharacter() });
       void fetchCharactersForUser(user.uid);
     }
     useAuthStore.setState({ user, isAuthLoading: false });

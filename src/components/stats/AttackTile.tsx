@@ -37,7 +37,7 @@ const ATTACK_MODE_OPTIONS: Array<{ label: string; value: AttackMode }> = [
   { label: "Walka Wręcz", value: "melee" },
   { label: "Strzał", value: "shot" },
   { label: "Rzut", value: "throw" },
-  { label: "Broń Improwizowana", value: "improvised" },
+  { label: "Atak improwizowany", value: "improvised" },
 ];
 
 const TARGET_SIZE_MODIFIERS = [
@@ -197,7 +197,7 @@ export function AttackTile() {
                   tooltip: GAME_TOOLTIPS.zasiegStrzalu,
                 },
                 {
-                  label: "Strzał w zwarciu",
+                  label: "W zwarciu",
                   value: "-20%",
                   tooltip: GAME_TOOLTIPS.karaZaStrzalWZwarciu,
                 },
@@ -241,7 +241,7 @@ export function AttackTile() {
                       "Strzał podstawowy bronią miotaną. Równanie: 5 + 1/15 STR",
                   },
                   {
-                    label: "Strzał w zwarciu",
+                    label: "W zwarciu",
                     value: "-20",
                     tooltip: GAME_TOOLTIPS.karaZaStrzalWZwarciu,
                   },
@@ -250,7 +250,7 @@ export function AttackTile() {
             ]
           : [
               {
-                title: "Broń improwizowana",
+                title: "Atak improwizowany",
                 rows: [
                   {
                     label: "Trafienie",

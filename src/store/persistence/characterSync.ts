@@ -1,5 +1,11 @@
+/**
+ * Why: keep the zustand character store aligned with the chosen persistence backend.
+ * Use in: store hydration and autosave so auth state cleanly switches between local and cloud storage.
+ * Keep out: Firestore query details and character mutation logic.
+ */
 import {
   CHARACTER_STORAGE_KEY,
+  createDefaultLoadedCharacter,
   loadCharacterFromStorage,
   saveCharacterToStorage,
   toPersistedCharacter,
@@ -23,11 +29,16 @@ const IS_DEV_MODE = import.meta.env.DEV;
  */
 let firestoreLoadInProgress = false;
 
+const shouldUseLocalStorage = (): boolean =>
+  !(isFirebaseConfigured && Boolean(auth?.currentUser?.uid));
+
 export const setFirestoreLoadInProgress = (value: boolean) => {
   firestoreLoadInProgress = value;
 };
 
 const saveToStorage = (character: Character) => {
+  if (!shouldUseLocalStorage()) return;
+
   if (IS_DEV_MODE) {
     console.log(
       "[characterStore] Persist payload",
@@ -100,14 +111,21 @@ type PersistedCharacterSlice = { character: Character };
 
 export const characterStorePersistStorage: PersistStorage<PersistedCharacterSlice> =
   {
-    getItem: (_name): StorageValue<PersistedCharacterSlice> => ({
-      state: { character: loadCharacterFromStorage() },
-      version: 0,
-    }),
+    getItem: (_name): StorageValue<PersistedCharacterSlice> => {
+      const character = shouldUseLocalStorage()
+        ? loadCharacterFromStorage()
+        : createDefaultLoadedCharacter();
+
+      return {
+        state: { character },
+        version: 0,
+      };
+    },
     setItem: (_name, value) => {
       saveToStorage(value.state.character);
     },
     removeItem: (_name) => {
+      if (!shouldUseLocalStorage()) return;
       globalThis.localStorage?.removeItem(CHARACTER_STORAGE_KEY);
     },
   };

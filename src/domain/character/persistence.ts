@@ -44,9 +44,41 @@ export const CHARACTER_STORAGE_KEY = "wow-rpg-character";
 export interface PersistedCharacterEnvelope {
   meta: {
     savedAt: string;
+    saveHash: string;
   };
   character: Record<string, unknown>;
 }
+
+const stableStringify = (value: unknown): string => {
+  if (value === null || typeof value !== "object") {
+    return JSON.stringify(value);
+  }
+
+  if (Array.isArray(value)) {
+    return `[${value.map((entry) => stableStringify(entry)).join(",")}]`;
+  }
+
+  const entries = Object.entries(value as Record<string, unknown>).sort(
+    ([left], [right]) => left.localeCompare(right),
+  );
+  return `{${entries
+    .map(
+      ([key, entryValue]) =>
+        `${JSON.stringify(key)}:${stableStringify(entryValue)}`,
+    )
+    .join(",")}}`;
+};
+
+const hashPersistedSave = (serialized: string): string => {
+  let hash = 0x811c9dc5;
+
+  for (let index = 0; index < serialized.length; index += 1) {
+    hash ^= serialized.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+
+  return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
+};
 
 const normalizeSize = (size: string): Size => {
   if (SIZES.includes(size as Size)) {
@@ -571,21 +603,28 @@ export const toPersistedCharacter = (
   character: Character,
 ): PersistedCharacterEnvelope => {
   const { movement, charge, run, ...combatStats } = character.combatStats;
+  const savedAt = new Date().toISOString();
+  const persistedCharacter = {
+    ...character,
+    resources: {
+      ...character.resources,
+      health: { current: character.resources.health.current },
+      energy: { current: character.resources.energy.current },
+      stamina: { current: character.resources.stamina.current },
+    },
+    combatStats,
+  };
+  const serializedWithoutHash = stableStringify({
+    meta: { savedAt },
+    character: persistedCharacter,
+  });
 
   return {
     meta: {
-      savedAt: new Date().toISOString(),
+      savedAt,
+      saveHash: hashPersistedSave(serializedWithoutHash),
     },
-    character: {
-      ...character,
-      resources: {
-        ...character.resources,
-        health: { current: character.resources.health.current },
-        energy: { current: character.resources.energy.current },
-        stamina: { current: character.resources.stamina.current },
-      },
-      combatStats,
-    },
+    character: persistedCharacter,
   };
 };
 

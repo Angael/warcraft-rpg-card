@@ -24,7 +24,7 @@ const OTHER_ACTIONS = [
   },
   {
     eyebrow: "1 tura",
-    title: "Akcja defensywa",
+    title: "Akcja defensywna",
     body: "Zwiększa liczbę akcji Reakcji do początku kolejnej tury o 1.",
     tooltip: GAME_TOOLTIPS.akcjaDefensywa,
   },
