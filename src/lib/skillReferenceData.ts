@@ -461,20 +461,21 @@ export const getMaxRankForLevel = (
   category: SkillCategory,
   level: number,
 ): number => {
-  switch (category) {
-    case "battle":
-      // Ranks 1-2 always available, rank 3 at level 8
-      return level >= 8 ? 3 : 2;
-    case "basic":
-      // Ranks 1-2 always, rank 3 at lvl 8, rank 4 at lvl 12, rank 5 at lvl 16
-      if (level >= 16) return 5;
-      if (level >= 12) return 4;
-      if (level >= 8) return 3;
-      return 2;
-    case "advanced":
-      // Ranks 1-2 always, rank 3 at level 5
-      return level >= 5 ? 3 : 2;
+  if (category === "battle") {
+    // Ranks 1-2 always available, rank 3 at level 8
+    return level >= 8 ? 3 : 2;
   }
+
+  if (category === "basic") {
+    // Ranks 1-2 always, rank 3 at lvl 8, rank 4 at lvl 12, rank 5 at lvl 16
+    if (level >= 16) return 5;
+    if (level >= 12) return 4;
+    if (level >= 8) return 3;
+    return 2;
+  }
+
+  // Ranks 1-2 always, rank 3 at level 5
+  return level >= 5 ? 3 : 2;
 };
 
 export const getSkillBonusForRank = (

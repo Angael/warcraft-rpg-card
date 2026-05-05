@@ -49,5 +49,5 @@
 
 ## Source handbook sync
 - Keep version sync:
-  - `public/Warcraft-RPG-9.2.0.pdf`
-  - `public/warcraft-rpg-9.2.0.txt`
+  - `public/Warcraft-RPG-9.3.0.pdf`
+  - `public/warcraft-rpg-9.3.0.txt`

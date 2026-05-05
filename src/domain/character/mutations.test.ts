@@ -76,6 +76,15 @@ describe("character mutations", () => {
     expect(next.skills.parada.rank).toBe(2);
   });
 
+  it("does not allow raising skill ranks above the level cap", () => {
+    const character = createDefaultCharacter();
+    character.experience.level = 1;
+
+    const next = setSkillRank(character, "parada", 3);
+
+    expect(next.skills.parada.rank).toBe(2);
+  });
+
   it("keeps zero-pu alchemy recipes always known", () => {
     const character = parseStoredCharacter(createDefaultCharacter());
     expect(character).not.toBeNull();

@@ -4,7 +4,10 @@ import {
   normalizeNonNegativeValue,
   normalizeResourceValue,
 } from "@/domain/character/persistence";
-import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
+import {
+  getMaxRankForLevel,
+  getSkillReferenceByKey,
+} from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import type { Resource } from "@/types/schemas";
 import { produce } from "immer";
@@ -100,9 +103,13 @@ export const setSkillRank = (
   if (!reference) return character;
 
   const minGrantedRank = getMinGrantedSkillRank(character.grantLedger, key);
+  const maxRank = Math.max(
+    minGrantedRank,
+    getMaxRankForLevel(reference.category, character.experience.level),
+  );
   const normalizedRank = Math.max(
     minGrantedRank,
-    Math.max(0, Math.floor(Number(rank) || 0)),
+    Math.min(maxRank, Math.max(0, Math.floor(Number(rank) || 0))),
   );
 
   return produce(character, (draft) => {

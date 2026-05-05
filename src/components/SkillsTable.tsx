@@ -178,7 +178,12 @@ export const SkillsTable = memo(function SkillsTable({
     reference: (typeof SKILL_REFERENCES)[number],
     rank: number,
   ) => {
-    const normalizedRank = clampSkillRank(reference, rank);
+    const grantedRank = getGrantedRank(reference.key);
+    const levelMaxRank = getMaxRankForLevel(reference.category, level);
+    const normalizedRank = Math.max(
+      grantedRank,
+      Math.min(levelMaxRank, clampSkillRank(reference, rank)),
+    );
     setSkillRank(reference.key, normalizedRank);
   };
 
@@ -211,7 +216,10 @@ export const SkillsTable = memo(function SkillsTable({
       const rankBonus = getSkillBonusForRank(reference, effectiveRank);
       const hiddenBonus = skillChanceBonusesByKey[reference.key] ?? 0;
       const bonus = rankBonus + hiddenBonus;
-      const maxRank = getMaxRankForLevel(reference.category, level);
+      const maxRank = Math.max(
+        grantedRank,
+        getMaxRankForLevel(reference.category, level),
+      );
       return {
         key: reference.key,
         legendCode: reference.name,
@@ -279,7 +287,10 @@ export const SkillsTable = memo(function SkillsTable({
       const rankBonus = getSkillBonusForRank(reference, effectiveRank);
       const hiddenBonus = skillChanceBonusesByKey[reference.key] ?? 0;
       const bonus = rankBonus + hiddenBonus;
-      const maxRank = getMaxRankForLevel(reference.category, level);
+      const maxRank = Math.max(
+        grantedRank,
+        getMaxRankForLevel(reference.category, level),
+      );
 
       return {
         key: reference.key,

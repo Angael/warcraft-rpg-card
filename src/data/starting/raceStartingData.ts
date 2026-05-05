@@ -8,7 +8,7 @@ import {
 } from "@/types/enums";
 /**
  * Starting stat bonuses and skills for each race and origin.
- * Source: warcraft-rpg-9.2.0.txt (race descriptions)
+ * Source: warcraft-rpg-9.3.0.txt (race descriptions)
  *
  * Abilities are NOT stored here — they come from raceAbilityBook.ts.
  * This file only tracks stats and skill grants.

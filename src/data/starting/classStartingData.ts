@@ -32,7 +32,7 @@ export interface ClassStarterAbilities {
 
 /**
  * Starting characteristics, skills and free PU for each class.
- * Source: warcraft-rpg-9.2.0.txt, lines 3215-3463 (class descriptions)
+ * Source: warcraft-rpg-9.3.0.txt, lines 3215-3463 (class descriptions)
  */
 export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
   [CLASS_ID.wojownik]: {
