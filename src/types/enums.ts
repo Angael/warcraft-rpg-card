@@ -54,6 +54,10 @@ export const RACE_ID = {
   koboldy: "koboldy",
   eteryczni: "eteryczni",
   vulpera: "vulpera",
+  saurokowie: "saurokowie",
+  grummle: "grummle",
+  zarodnikowce: "zarodnikowce",
+  niffeni: "niffeni",
 } as const;
 
 export type RaceId = (typeof RACE_ID)[keyof typeof RACE_ID];
@@ -170,6 +174,7 @@ export const CLASS_PATH_ID = {
     "czarnoksieznik_prawnik_z_piekla_rodem",
   czarnoksieznik_czarownik_pustki: "czarnoksieznik_czarownik_pustki",
   czarnoksieznik_lamacz_umyslow: "czarnoksieznik_lamacz_umyslow",
+  czarnoksieznik_plugawiciel_krwi: "czarnoksieznik_plugawiciel_krwi",
   mag_mag_dalaranu: "mag_mag_dalaranu",
   mag_mag_starszej_drogi: "mag_mag_starszej_drogi",
   mag_akolita_kultu_potepionych: "mag_akolita_kultu_potepionych",

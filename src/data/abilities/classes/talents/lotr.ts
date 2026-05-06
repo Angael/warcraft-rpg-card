@@ -149,7 +149,7 @@ Koszt: 4 punkty Kondycji`,
     id: "class:talent:lotr:komfort_przede_wszystkim",
     name: "Komfort przede wszystkim",
     description:
-      "Jeśli w promieniu 8 jednostek nie znajduje się żaden przeciwnik, na koniec tury otrzymujesz dodatkowy ładunek „Kombinacji”. Ładunki nie generują się, jeżeli w ciągu ostatnich 6 tur nie zadałeś żadnych obrażeń. Ładunki zanikają w tempie 1 na minutę poza walką.",
+      "Jeśli w promieniu 8 jednostek nie znajduje się żaden przeciwnik, na koniec tury otrzymujesz dodatkowy ładunek na rzecz zdolności „Kombinacja” lub „Zabójcza Kombinacja”. Ładunki nie generują się, jeżeli w ciągu ostatnich 6 tur nie zadałeś żadnych obrażeń. Ładunki zanikają w tempie 1 na minutę poza walką.",
     isPassive: true,
     puCost: 0,
   },

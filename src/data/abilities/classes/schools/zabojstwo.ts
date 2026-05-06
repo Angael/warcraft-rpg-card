@@ -95,10 +95,11 @@ Szansa: pewne`,
       name: "Garota",
       description: `Doskakuje do wroga, zdaje przeciwnikowi dotkliwe obrażenia i wycisza go na 1 turę. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz. Wymaga garoty.
 
-Typ: uderzenie, wyciszenie (1)
+Typ: uderzenie, wyciszenie (1), translokacja
 Obrażenia: 1d10+1/10 AGY [fizyczne]
 Czas rzucania: darmowe
 Koszt: 5 Energii
+Zasięg: 3+1/20 AGY
 Szansa: WS + MBB + 5`,
       isPassive: false,
       puCost: 2,
@@ -109,10 +110,11 @@ Szansa: WS + MBB + 5`,
       name: "Cios poniżej pasa",
       description: `Doskakuje do wroga i zdaje przeciwnikowi dotkliwe obrażenia. Ma szansę na ogłuszenie celu. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz.
 
-Typ: uderzenie, ogłuszenie (10)
+Typ: uderzenie, ogłuszenie (10), translokacja
 Obrażenia: 1d6+1/10 AGY [fizyczne]
 Czas rzucania: darmowe
 Koszt: 5 Energii
+Zasięg: 3+1/20 AGY
 Szansa: WS + MBB + 5`,
       isPassive: false,
       puCost: 2,
@@ -149,10 +151,33 @@ Szansa: pewne`,
       id: "school:zabojstwo:przygotowanie",
       name: "Przygotowanie",
       description:
-        "Pierwsza zdolność użyta przez łotra w turze, ma dodatkowo 10% szansy na sukces i zadaje +2 obrażeń.",
+        "Pierwsza zdolność zadająca obrażenia użyta przez łotra w turze, ma dodatkowo 10% szansy na sukces i zadaje +2 obrażeń.",
       isPassive: true,
       puCost: 2,
       krag: 3,
+    },
+    strzal_w_tyl_glowy: {
+      id: "school:zabojstwo:strzal_w_tyl_glowy",
+      name: "Strzał w tył głowy",
+      description:
+        "Podczas użycia Ataku Okazji, możesz wykonać strzał podstawowy (zamiast ataku podstawowego) w cel.",
+      isPassive: true,
+      puCost: 1,
+      krag: 3,
+    },
+    substancja_usypiajaca: {
+      id: "school:zabojstwo:substancja_usypiajaca",
+      name: "Substancja Usypiająca",
+      description: `Doskakujesz do wroga i wywołujesz test na Uśpienie (10). Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz.
+
+Typ: uderzenie, uśpienie (10), translokacja
+Czas rzucania: 0,5 tury
+Koszt: 2 Energii
+Zasięg: 3+1/20 AGY
+Szansa: WS + MBB + 5`,
+      isPassive: false,
+      puCost: 0,
+      krag: 1,
     },
     matactwo: {
       id: "school:zabojstwo:matactwo",
@@ -183,6 +208,37 @@ Szansa: pewne`,
         "Używając „Garoty” lub „Ciosu poniżej pasa” odsłaniasz słabe punkty w obronie przeciwnika. Do końca twojej tury twoje kolejne obrażenia penetrują połowę pancerza celu.",
       isPassive: true,
       puCost: 2,
+      krag: 3,
+    },
+    dobijajacy_strzal: {
+      id: "school:zabojstwo:dobijajacy_strzal",
+      name: "Dobijający Strzał",
+      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
+Wykonujesz precyzyjny strzał, mający na celu dobić przeciwnika. Unieprzytomnienie lub zabicie wroga Dobijającym Strzałem powoduje odzyskanie 1d4+1 Energii i 1 ładunku Kombinacji. Zadaje 200% obrażeń w nieprzytomne lub powalone cele.
+
+Typ: strzał
+Obrażenia: 1d12+2+1/10 PER
+Czas rzucania: darmowe
+Koszt: 2 Energii (broń dwuręczna)/6 Energii (broń jednoręczna), 4 ładunki Zabójczej Kombinacji
+Szansa: BS+MBS+10
+Zasięg: równy strzałowi podstawowemu`,
+      isPassive: false,
+      puCost: 0,
+      krag: 3,
+    },
+    rozjatrzenie: {
+      id: "school:zabojstwo:rozjatrzenie",
+      name: "Rozjątrzenie",
+      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
+Wpuszczasz silną truciznę przy kolejnym ataku/strzale podstawowym, zadając obrażenia prawdziwe co turę. Wszystkie efekty "Trucizn na Bronie" na celu Rozjątrzenia trwają aż do zakończenia trwania efektu Rozjątrzenia.
+
+Typ: wzmocnienie ataku/wzmocnienie strzału, obrażenia w czasie (3), prawdziwe
+Obrażenia: 1d8 + 1/20 AGY
+Czas rzucania: darmowe
+Koszt: 2 Energii, 4 ładunki Zabójczej Kombinacji
+Szansa: pewne`,
+      isPassive: false,
+      puCost: 0,
       krag: 3,
     },
   },

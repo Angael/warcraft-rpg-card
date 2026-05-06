@@ -98,9 +98,10 @@ Szansa: UM + 10`,
     swieta_ochrona: {
       id: "school:swiatlo:swieta_ochrona",
       name: "Święta Ochrona",
-      description: `Do końca twojej kolejnej tury otacza Cię niezniszczalna osłona Świętej Światłości. Można użyć raz na godzinę. Wrogowie nie będą atakować Cię w tym stanie. Stajesz się całkowicie odporny na obrażenia.
+      description: `Otacza Cię niemal niezniszczalna osłona Świętej Światłości. Można użyć raz na godzinę. Otrzymujesz potężną osłonę, która utrzymuje się do początku twojej kolejnej tury (osłona nie może być przedłużona przez efekty przedmiotów czy innych zdolności). Wrogowie, którzy mimo tego chcieliby Cię zaatakować, muszą najpierw zdać darmowy test na Koncentrację z karą -20 – jeśli nie zda, nie może wybrać Cię za cel swoich akcji ofensywnych dopóki jesteś objęty osłoną z tej zdolności.
 
-Typ: wzmocnienie
+Typ: wzmocnienie, osłona
+Wartość osłony: 2x(SPT+CHA)+100
 Czas rzucania: darmowe
 Koszt: 5 Energii
 Szansa: pewne`,

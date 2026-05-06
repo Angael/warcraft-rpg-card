@@ -499,6 +499,34 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
     },
     origins: {},
   },
+  [RACE_ID.saurokowie]: {
+    base: {
+      stats: { STA: 4, STR: 3, CHA: -2 },
+      skills: [{ skillKey: "ukrycie", rank: 1 }],
+    },
+    origins: {},
+  },
+  [RACE_ID.grummle]: {
+    base: {
+      stats: { STA: 3, INT: 2, CHA: 2, AGY: -2 },
+      skills: [{ skillKey: "targowanie", rank: 1 }],
+    },
+    origins: {},
+  },
+  [RACE_ID.zarodnikowce]: {
+    base: {
+      stats: { SPT: 3, AGY: 2, CHA: 2, STR: -2 },
+      skills: [{ skillKey: "przekonywanie", rank: 1 }],
+    },
+    origins: {},
+  },
+  [RACE_ID.niffeni]: {
+    base: {
+      stats: { PER: 3, STR: 2, STA: 2, AGY: -2 },
+      skills: [{ skillKey: "sztuka-przetrwania", rank: 1 }],
+    },
+    origins: {},
+  },
 };
 
 const RACE_STARTING_DATA_BY_ID: Record<RaceId, RaceEntry> = Object.fromEntries(

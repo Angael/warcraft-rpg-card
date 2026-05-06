@@ -283,5 +283,20 @@ Szansa: pewne`,
       puCost: 2,
       krag: 3,
     },
+    odnowienie_zycia: {
+      id: "school:odnowienie:odnowienie_zycia",
+      name: "Odnowienie Życia",
+      description: `Przelewasz moc natury skupiając się na siłach życiowych, które opuściły żywe stworzenia. Zdolność ma 2 zastosowania:
+Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać przywrócenie, Druid powinien użyć 1 Kryształu Magicznego jako katalizatora.
+Przebudzenie natury – energia natury przywraca do życia okoliczne rośliny i zwierzęta. W zasięgu 10 j./metrów od użytkownika, wszystkie zwierzęta i rośliny których resztki organiczne się tam znajdują, wracają do życia w pełni sił. Jeśli w okolicy nie było roślin i zwierząt, miejsce porasta bujną roślinnością. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
+
+Typ: natychmiastowe, dotyk
+Czas rzucania: 10 minut / 3 tury
+Koszt: 8 Energii
+Szansa: pewne / 3x rzut na UM`,
+      isPassive: false,
+      puCost: 2,
+      krag: 3,
+    },
   },
 } satisfies AbilitySchoolDefinition;

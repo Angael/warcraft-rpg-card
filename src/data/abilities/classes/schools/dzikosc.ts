@@ -279,7 +279,7 @@ Obrażenia: atak podstawowy [fizyczne]
 Koszt: 5 Energii
 Zasięg skoku: 2+1/10 AGY (Forma Kota) lub 2+1/15 AGY (Forma Niedźwiedzia)
 Czas rzucania: 1 tura
-Szansa: WS + MBB – 10 `,
+Szansa: pewne`,
       isPassive: false,
       puCost: 2,
       krag: 3,

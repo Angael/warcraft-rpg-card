@@ -1,3 +1,4 @@
+import { PATH_CZARNOKSIEZNIK_PLUGAWICIEL_KRWI } from "@/data/paths/czarnoksieznik/plugawiciel_krwi";
 import { PATH_DRUID_DRUID_KLA } from "@/data/paths/druid/druid_kla";
 import { PATH_LOTR_TRUCICIEL } from "@/data/paths/lotr/truciciel";
 import type { ClassPathDefinition } from "@/data/paths/types";
@@ -10,6 +11,8 @@ export const CLASS_PATH_DEFINITIONS: Partial<
   [CLASS_PATH_ID.wojownik_gladiator]: PATH_WOJOWNIK_GLADIATOR,
   [CLASS_PATH_ID.lotr_truciciel]: PATH_LOTR_TRUCICIEL,
   [CLASS_PATH_ID.druid_druid_kla]: PATH_DRUID_DRUID_KLA,
+  [CLASS_PATH_ID.czarnoksieznik_plugawiciel_krwi]:
+    PATH_CZARNOKSIEZNIK_PLUGAWICIEL_KRWI,
 };
 
 export type {

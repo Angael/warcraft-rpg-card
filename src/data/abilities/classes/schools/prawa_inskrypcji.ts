@@ -18,7 +18,7 @@ export const SCHOOL_PRAWA_INSKRYPCJI = {
       id: "school:prawa_inskrypcji:zwoj_zapisania_pomniejszego_zaklecia",
       name: "Zwój zapisania pomniejszego zaklęcia",
       description:
-        'Składniki: Arkusz, 1 pył magiczny Umożliwia zapisanie na zwoju zaklęcia Kręgu 1. Z jego użyciem, każdy może użyć zdolności za połowę jej kosztu Energii. Sukces zdolności determinuje się za pomocą Umiejętności Magicznych osoby używającej zwoju. Rzucenie zaklęcia ze zwoju zajmuje ilość tur równą czasowi rzucania zaklęcia oraz liczy się jako typ akcji "użycie przedmiotu".',
+        'Składniki: Arkusz, 1 pył magiczny Umożliwia zapisanie na zwoju zdolności Kręgu 1 (typu Pocisk, Natychmiastowe, Translokacja). Z jego użyciem, każdy może użyć zdolności za połowę jej kosztu Energii. Sukces zdolności determinuje się za pomocą Umiejętności Magicznych osoby używającej zwoju. Rzucenie zaklęcia ze zwoju zajmuje ilość tur równą czasowi rzucania zaklęcia oraz liczy się jako typ akcji "użycie przedmiotu".',
       isPassive: false,
       puCost: 1,
       krag: 1,
@@ -45,7 +45,7 @@ export const SCHOOL_PRAWA_INSKRYPCJI = {
       id: "school:prawa_inskrypcji:zwoj_zapisania_wiekszego_zaklecia",
       name: "Zwój zapisania większego zaklęcia",
       description:
-        'Wymagania: Zwój zapisania pomniejszego zaklęcia Składniki: arkusz, 3x pył magiczny Umożliwia zapisanie na zwoju zaklęcia Kręgu II. Każdy może użyć zdolności za połowę jej kosztu energii. Sukces zdolności równy jest (Umiejętności Magicznych osoby używającej zwoju -10). Rzucenie zaklęcia ze zwoju zajmuje 0,5 tury + czas rzucania zaklęcia oraz liczy się jako typ akcji "użycie przedmiotu".',
+        'Wymagania: Zwój zapisania pomniejszego zaklęcia Składniki: arkusz, 3x pył magiczny Umożliwia zapisanie na zwoju zdolności Kręgu II (typu Pocisk, Natychmiastowe, Translokacja). Każdy może użyć zdolności za połowę jej kosztu energii. Sukces zdolności równy jest (Umiejętności Magicznych osoby używającej zwoju -10). Rzucenie zaklęcia ze zwoju zajmuje 0,5 tury + czas rzucania zaklęcia oraz liczy się jako typ akcji "użycie przedmiotu".',
       isPassive: false,
       puCost: 2,
       krag: 2,
@@ -75,7 +75,7 @@ Czas rzucania: 1 tura`,
       id: "school:prawa_inskrypcji:zwoj_zapisania_najwyzszego_zaklecia",
       name: "Zwój zapisania najwyższego zaklęcia",
       description:
-        '[Wymagania: zdolność „Zwój zapisania większego zaklęcia”] Składniki: arkusz, kryształ magiczny, 1 pył magiczny Umożliwia zapisanie na zwoju zaklęcia Kręgu III. Każdy może użyć zdolności za połowę jej kosztu energii (nie mniej niż 1). Sukces zdolności równy jest (Umiejętności Magicznych osoby używającej zwoju – 20). Rzucenie zaklęcia ze zwoju zajmuje 1 turę + czas rzucania zaklęcia oraz liczy się jako typ akcji "użycie przedmiotu".',
+        '[Wymagania: zdolność „Zwój zapisania większego zaklęcia”] Składniki: arkusz, kryształ magiczny, 1 pył magiczny Umożliwia zapisanie na zwoju zdolności Kręgu III (typu Pocisk, Natychmiastowe, Translokacja). Każdy może użyć zdolności za połowę jej kosztu energii (nie mniej niż 1). Sukces zdolności równy jest (Umiejętności Magicznych osoby używającej zwoju – 20). Rzucenie zaklęcia ze zwoju zajmuje 1 turę + czas rzucania zaklęcia oraz liczy się jako typ akcji "użycie przedmiotu".',
       isPassive: false,
       puCost: 1,
       krag: 3,

@@ -26,7 +26,7 @@ export const PATH_TRUCICIEL_ABILITIES = {
   },
   dlugotrwale_trucizny: {
     id: "path:lotr:truciciel:dlugotrwale_trucizny",
-    name: "Długotrwałe Trucizny",
+    name: "Wytrzymałe Trucizny",
     description:
       "Od teraz efekt „Trucizny na Bronie” obejmuje 10 ataków podstawowych bronią do walki wręcz lub 10 sztuk amunicji.",
     isPassive: true,

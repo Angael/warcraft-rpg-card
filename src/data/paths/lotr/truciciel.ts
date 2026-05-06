@@ -56,7 +56,7 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
       options: [
         {
           optionId: "truciciel-dlugotrwale-trucizny",
-          title: "Długotrwałe Trucizny",
+          title: "Wytrzymałe Trucizny",
           grants: {
             abilities: [PATH_TRUCICIEL_ABILITIES.dlugotrwale_trucizny],
           },

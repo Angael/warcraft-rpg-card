@@ -169,9 +169,9 @@ Szansa: UM + 10`,
     kokon_zycia: {
       id: "school:tkanie_mgiel:kokon_zycia",
       name: "Kokon życia",
-      description: `Otaczasz sojusznika (nie siebie) warstwą Życiodajnej mgły, która chroni przed wszelką szkodą. Sojusznik nie może być celem akcji ofensywnych i jest całkowicie odporny na obrażenia. Postać ta nie może wykonywać żadnych akcji, jak również nie może zostać celem efektów akcji sojuszników. Efekt trwa do początku kolejnej tury Mnicha. Po wyjściu z „Kokonu Życia” cel zostaje uleczony o połowę brakującego mu Życia. Wartość uzdrowienia nie może przekroczyć SPT rzucającego. Można użyć raz na 4 tury.
+      description: `Otaczasz sojusznika (nie siebie) warstwą Życiodajnej mgły, która chroni przed wszelką szkodą. Sojusznik nie może być celem akcji ofensywnych i objęty jest Osłoną o wartości 5 x SPT do zakończenia trwania zdolności. Postać ta nie może wykonywać żadnych akcji, jak również nie może zostać celem efektów akcji innych istot. Efekt trwa do początku kolejnej tury Mnicha. Po wyjściu z „Kokonu Życia” cel zostaje uleczony o połowę brakującego mu Życia. Wartość uzdrowienia nie może przekroczyć SPT rzucającego. Można użyć raz na 4 tury.
 
-Typ: pocisk
+Typ: pocisk, osłona
 Czas rzucania: 0,5 tury
 Koszt: 5 Energii
 Zasięg: 10
@@ -220,15 +220,16 @@ Szansa: UM`,
     odrodzenie_smoka_przyczajone_szczescie: {
       id: "school:tkanie_mgiel:odrodzenie_smoka_przyczajone_szczescie",
       name: "Odrodzenie Smoka, Przyczajone Szczęście",
-      description: `Bliskość z Chi Świata zbliża Cię do świata duchów. Zdolność ma 2 zastosowania:  Wskrzeszenie – istota, która zmarła do 3 dni temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Regularne modlitwy w miejscu kultu lub chłodzenie zwłok może przedłużyć okres 3 dni do maksymalnie 7 dni. Aby wykonać Wskrzeszenie, należy użyć 1 Kryształu Magicznego jako katalizatora.  Wezwanie Czcigodnego Przodka – prosisz ducha zmarłej istoty o przybycie. Musisz wywołać ducha poprzez jeden z warunków: znasz jego imię, znajdujesz się blisko miejsca jego śmierci / pochówku, posiadasz przedmiot ważny dla zmarłego. Im więcej z tych warunków spełniasz, tym większa szansa, że Duch przybędzie (jednak decyzja zawsze jest w rękach Mistrza Gry, gdyż nie każdy Duch chce być wezwanym). Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
+      description: `Bliskość z Chi Świata zbliża Cię do świata duchów. Zdolność ma 2 zastosowania:
+ Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, należy użyć 1 Kryształu Magicznego jako katalizatora.
+ Rytuał Większego Oczyszczenia – Mnich koncentruje otaczającą Energię Ki, by przywrócić wewnętrzną równowagę otaczajacego Świata. Mnich może objąć 1/15 SPT istot w zasięgu do 10 j. efektem większego oczyszczenia (można objąć siebie). Mnich wykonuje rzut UM z karą -10 przeciwko UM istoty, która nałożyła większą klątwę – jeśli osiągnie większą ilość stopni sukcesu, efekt większej klątwy zostaje oczyszczony. Istota może wybrać, by skupić swoje siły duchowe na mniejszej ilości celów – za każdy potencjalny cel, którego nie obejmuje, zyskuje bonus +10 wobec pozostałych celów tej zdolności. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
 
-Typ: natychmiastowe/przywołanie
+Typ: natychmiastowe/przywołanie, dotyk
 Czas rzucania: 10 minut
 Koszt: 8 Energii
-Zasięg: zwarcie
 Szansa: pewne`,
       isPassive: false,
-      puCost: 3,
+      puCost: 2,
       krag: 3,
     },
   },

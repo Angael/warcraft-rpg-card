@@ -37,4 +37,8 @@ export const RACE_NAME: Record<RaceId, string> = {
   [RACE_ID.koboldy]: "Koboldy",
   [RACE_ID.eteryczni]: "Eteryczni",
   [RACE_ID.vulpera]: "Vulpera",
+  [RACE_ID.saurokowie]: "Saurokowie",
+  [RACE_ID.grummle]: "Grummle",
+  [RACE_ID.zarodnikowce]: "Zarodnikowce",
+  [RACE_ID.niffeni]: "Niffeni",
 };

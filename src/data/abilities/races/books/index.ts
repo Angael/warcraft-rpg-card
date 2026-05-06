@@ -7,6 +7,7 @@ import { RACE_FURBOLGI_BOOK } from "@/data/abilities/races/books/furbolgi";
 import { RACE_GNOLLE_BOOK } from "@/data/abilities/races/books/gnolle";
 import { RACE_GNOMY_BOOK } from "@/data/abilities/races/books/gnomy";
 import { RACE_GOBLINY_BOOK } from "@/data/abilities/races/books/gobliny";
+import { RACE_GRUMMLE_BOOK } from "@/data/abilities/races/books/grummle";
 import { RACE_HOZENI_BOOK } from "@/data/abilities/races/books/hozeni";
 import { RACE_JINYU_BOOK } from "@/data/abilities/races/books/jinyu";
 import { RACE_KOBOLDY_BOOK } from "@/data/abilities/races/books/koboldy";
@@ -18,12 +19,14 @@ import { RACE_MOGU_BOOK } from "@/data/abilities/races/books/mogu";
 import { RACE_MURLOKI_BOOK } from "@/data/abilities/races/books/murloki";
 import { RACE_NAGI_BOOK } from "@/data/abilities/races/books/nagi";
 import { RACE_NIEUMARLI_BOOK } from "@/data/abilities/races/books/nieumarli";
+import { RACE_NIFFENI_BOOK } from "@/data/abilities/races/books/niffeni";
 import { RACE_NOCNE_ELFY_BOOK } from "@/data/abilities/races/books/nocne_elfy";
 import { RACE_OGRY_BOOK } from "@/data/abilities/races/books/ogry";
 import { RACE_ORKOWIE_BOOK } from "@/data/abilities/races/books/orkowie";
 import { RACE_PANDARENI_BOOK } from "@/data/abilities/races/books/pandareni";
 import { RACE_PLEMIE_MROCZNEJ_WLOCZNI_BOOK } from "@/data/abilities/races/books/plemie_mrocznej_wloczni";
 import { RACE_PLEMIONA_TROLLI_BOOK } from "@/data/abilities/races/books/plemiona_trolli";
+import { RACE_SAUROKOWIE_BOOK } from "@/data/abilities/races/books/saurokowie";
 import { RACE_SETHRAKOWIE_BOOK } from "@/data/abilities/races/books/sethrakowie";
 import { RACE_SMOCZY_SLUZEBNICY_BOOK } from "@/data/abilities/races/books/smoczy_sluzebnicy";
 import { RACE_TAURENI_BOOK } from "@/data/abilities/races/books/taureni";
@@ -34,6 +37,7 @@ import { RACE_TUSKARROWIE_BOOK } from "@/data/abilities/races/books/tuskarrowie"
 import { RACE_VRYKULE_BOOK } from "@/data/abilities/races/books/vrykule";
 import { RACE_VULPERA_BOOK } from "@/data/abilities/races/books/vulpera";
 import { RACE_WYSOKIE_ELFY_BOOK } from "@/data/abilities/races/books/wysokie_elfy";
+import { RACE_ZARODNIKOWCE_BOOK } from "@/data/abilities/races/books/zarodnikowce";
 import { RACE_ID } from "@/types/enums";
 
 export const RACE_ABILITY_BOOK_BY_ID = {
@@ -73,4 +77,8 @@ export const RACE_ABILITY_BOOK_BY_ID = {
   [RACE_ID.koboldy]: RACE_KOBOLDY_BOOK,
   [RACE_ID.eteryczni]: RACE_ETERYCZNI_BOOK,
   [RACE_ID.vulpera]: RACE_VULPERA_BOOK,
+  [RACE_ID.saurokowie]: RACE_SAUROKOWIE_BOOK,
+  [RACE_ID.grummle]: RACE_GRUMMLE_BOOK,
+  [RACE_ID.zarodnikowce]: RACE_ZARODNIKOWCE_BOOK,
+  [RACE_ID.niffeni]: RACE_NIFFENI_BOOK,
 } as const;

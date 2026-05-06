@@ -197,6 +197,22 @@ Szansa: UM + 10`,
       puCost: 1,
       krag: 3,
     },
+    duch_przodkow: {
+      id: "school:harmonia_zywiolow:duch_przodkow",
+      name: "Duch Przodków",
+      description: `[Wymagania: SPT >= 40; Zdolność nie może zostać wykupiona za pulę PU pochodzącą ze zdolności „Moc Duchów”]
+
+Twoja bliskość z przodkami pozwala przywoływać duchy zmarłych. Zdolność ma 2 zastosowania:
+ Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, Szaman powinien użyć 1 Kryształu Magicznego jako katalizatora.
+ Wezwanie Czcigodnego Przodka – prosisz ducha zmarłej istoty o przybycie. Musisz wywołać ducha poprzez jeden z warunków: znasz jego imię, znajdujesz się blisko miejsca jego śmierci / pochówku, posiadasz przedmiot ważny dla zmarłego. Im więcej z tych warunków spełniasz, tym większa szansa, że Duch przybędzie (jednak decyzja zawsze jest w rękach Mistrza Gry, gdyż nie każdy Duch chce być wezwanym). Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.
+Typ: natychmiastowe/przywołanie, dotyk
+Czas rzucania: 10 minut
+Koszt: 8 Energii
+Szansa: pewne`,
+      isPassive: false,
+      puCost: 2,
+      krag: 3,
+    },
     pocisk_zywiolow: {
       id: "school:harmonia_zywiolow:pocisk_zywiolow",
       name: "Pocisk Żywiołów",
@@ -205,7 +221,19 @@ Typ: pocisk [lub natychmiastowe, jeśli zaznaczono w opisie efektu]
 Czas rzucania: 0,5 tury
 Koszt: 6 Energii
 Zasięg: 10+1/20 PER
-Szansa: UM`,
+Szansa: UM
+Efekty podstawowe:
+ Nawał Burzy (Powietrze) – posyłasz w cel furię wichury i błyskawic. Zadajesz przy trafieniu 3d6+1/20 INT i odrzucasz trafiony cel [duży lub mniejszy] o 2d4 j.
+ Dziki Pirowybuch (Ogień) – posyłasz najpotężniejszą kulę Ognia. Zadaje 4d4+4+1/10 INT obrażeń. Za każdą 4 wyrzuconą na kości d4 w pierwotnym rzucie dorzucasz kolejną d4. Wyniki dodatkowych kości mogą generować kolejne rzuty dodatkowymi kośćmi.
+ Szczelina (Ziemia) – fala sejsmiczna rozchodzi się w linii o szerokości 3 j. i długości równej zasięgowi, w wybranym przez Szamana kierunku, zadając wszystkim istotom na swoim obszarze 2d8+1/20 INT obrażeń. Dodatkowo na obszarze powstaje gruzowisko, która stanowi wyjątkowo trudny teren. Ruch na dystansie 1 j. przez gruzowisko wymaga poświęcenia aż 3 j. normalnego ruchu.
+ Fala Przypływu (Woda) – zadaje wybranemu celowi 1d8+1/10 INT obrażeń i przywraca wszystkim sojusznikom w zasięgu rozbłysku wokół niego tyle samo brakujących punktów Życia.
+Efekty łączone:
+ Furia Słoneczna (Powietrze + Ogień) – na wrogów spadają z nieba siarczyste promienie plazmy. Zadają obrażenia na obszarze (3) o wartości 2d6+6+1/20 INT. Cele, które otrzymały obrażenia od tej zdolności otrzymują karę -2 do pancerza do końca kolejnej tury Szamana.
+ Erupcja Wulkaniczna (Ogień + Ziemia) – na obszarze [5] eksploduje podłoże skalne. Wszystkie istoty na obszarze otrzymują 3d4+4 obrażeń natychmiastowych [fizyczne]. Ze szczelin w strzaskanej ziemi wylewa się Magma, pokrywając ten sam obszar. Każda istota, która zaczyna na nim turę lub przez niego przechodzi, otrzymuje 1d4+1 natychmiastowych obrażeń prawdziwych i zostaje spowolniona [2,1]. Efekt Magmy utrzymuje się przez 5 minut [50 tur] – po tym czasie Magma stygnie i zamienia się z powrotem w kamień.
+ Grząskie Błota (Ziemia + Woda) – wytwarzasz na obszarze strefę błota, którego łączna powierzchnia musi być równa obszarowi 9+1/10 SPT pól. Przynajmniej 1 pole błota musi znajdować się w odległości do 1,5 j. od Szamana, a każde pole błota musi łączyć się przynajmniej z jednym innym polem błota. Każda istota przechodząca przez pole z błotem zostaje spowolniona [2,2], a jej szansa na sukces wszystkich akcji spada o 15 do początku jego kolejnej tury. Błoto utrzymuje się przez 10 minut [100 tur].
+ Pole Statyczne (Woda + Powietrze) – w powietrzu wokół Ciebie czuć elektryczność. Wszyscy wrogowie Szamana w promieniu równym zasięgowi zdolności otrzymują na koniec jego tury 1d4 obrażeń prawdziwych natychmiastowych. Efekt utrzymuje się 6 tur i przez cały czas jest wycentrowany na Szamanie.
+ Burza Piaskowa (Powietrze + Ziemia) – wzbijasz ogromne tumany kurzu i pyłu, które pokrywają obszar [7], zadając 2d4+1/20 INT obrażeń natychmiastowych wszystkim wrogom w zasięgu i powodując utrudnione widzenie na obszarze – wszystkie istoty w jej obrębie mogą próbować wejść w „Ukrycie”. Burza szaleje na terenie przez 3 tury – zdolność ma Efekt Powtórny (3).
+ Gejzer (Woda + Ogień) – z gruntu bucha wrząca woda pod ogromnym ciśnieniem. Zadaje przy trafieniu 2d10+1/10 INT na obszarze [3], odrzucając wszystkie cele [duże lub mniejsze] poza obszar efektu zdolności. Jeśli odrzucenie jest niemożliwe, zadaje obrażenia prawdziwe.`,
       isPassive: false,
       puCost: 3,
       krag: 3,

@@ -37,6 +37,21 @@ Szansa: UM + 10`,
       puCost: 1,
       krag: 1,
     },
+    gwiazdy_cieni: {
+      id: "school:mistrzostwo_cieni:gwiazdy_cieni",
+      name: "Gwiazdy Cieni",
+      description: `Rzucasz we wroga trzema shurikenami. Możesz się przemieszczać w czasie rzucania o 2+1/10 AGY j. (generuje Ataki Okazji).
+
+Typ: pocisk, grad (3), translokacja
+Obrażenia: 1d6+1/20 PER [Cień]
+Koszt: 1 Energii
+Zasięg: 6+1/20 PER
+Czas rzucania: 1 tura
+Szansa: UM + 5`,
+      isPassive: false,
+      puCost: 0,
+      krag: 1,
+    },
     znikniecie: {
       id: "school:mistrzostwo_cieni:znikniecie",
       name: "Zniknięcie",
@@ -53,7 +68,7 @@ Szansa: Ukrycie + 10`,
     wachlarz_ostrzy: {
       id: "school:mistrzostwo_cieni:wachlarz_ostrzy",
       name: "Wachlarz Ostrzy",
-      description: `Ciskasz ostrzami zrodzonymi z Cieni w obszar 1x3 j., zadając obrażenia wszystkim obecnym tam celom. Zadanie obrażeń co najmniej dwóm wrogom refunduje koszt Energii tej zdolności.
+      description: `Ciskasz ostrzami zrodzonymi z Cieni w obszar 1x3 j., z centrum na polu przyległym do łotra, zadając obrażenia wszystkim obecnym tam celom. Zadanie obrażeń co najmniej dwóm wrogom refunduje koszt Energii tej zdolności.
 
 Typ: pocisk
 Obrażenia: 1d8+1/10 PER [Cień]
@@ -77,10 +92,19 @@ Szansa: UM + 10`,
     zabojcza_kombinacja: {
       id: "school:mistrzostwo_cieni:zabojcza_kombinacja",
       name: "Zabójcza Kombinacja",
-      description:
-        "Co trzecia użyta przez Ciebie zdolność z kosztem Energii (w ciągu maksymalnie minuty), ma ten koszt obniżony o 3 punkty.",
+      description: `[!nie można wykupić, jeśli wykupiono „Kombinacja”!]
+Na koniec każdej tury, w której udało Ci się użyć zdolności aktywnej oraz zadać obrażenia, otrzymujesz ładunek „Zabójczej Kombinacji”, maksymalnie do 4. Możesz użyć 2 ładunki, by zmniejszyć koszt następnej zdolności o 4 Energii. Dodatkowo, przy odblokowaniu Kręgu III, otrzymujesz dostęp do potężnych zdolności zużywających 4 ładunki „Zabójczej Kombinacji”.`,
       isPassive: true,
       puCost: 2,
+      krag: 2,
+    },
+    kombinacja: {
+      id: "school:mistrzostwo_cieni:kombinacja",
+      name: "Kombinacja",
+      description: `[!nie można wykupić, jeśli wykupiono „Zabójcza Kombinacja”!]
+Co trzecia użyta przez Ciebie zdolność z kosztem Energii (w ciągu maksymalnie minuty), ma ten koszt obniżony o 3 punkty.`,
+      isPassive: true,
+      puCost: 0,
       krag: 2,
     },
     szybki_i_ciemny: {
@@ -171,6 +195,77 @@ Zasięg: 5+1/20 PER
 Szansa: UM + 5`,
       isPassive: false,
       puCost: 2,
+      krag: 3,
+    },
+    cieniste_rozprucie: {
+      id: "school:mistrzostwo_cieni:cieniste_rozprucie",
+      name: "Cieniste Rozprucie",
+      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
+Wykonujesz potężne cięcie, przepełnione energią cieni. Wyzwolona energia po skutecznym ataku daje ci Osłonę, jeśli przeciwnik straci przytomność, albo zadaje Ci obrażenia prawdziwe, jeśli tak się nie stanie.
+
+Typ: uderzenie, osłona, prawdziwe
+Obrażenia (uderzenie): 2d10+1/10 SPT
+Osłona/obrażenia prawdziwe: 1d8 +1/20 SPT
+Czas rzucania: darmowe
+Koszt: 4 Energii, 4 ładunki Zabójczej Kombinacji
+Szansa: WS+MBB+5`,
+      isPassive: false,
+      puCost: 0,
+      krag: 3,
+    },
+    kradziez_cienia: {
+      id: "school:mistrzostwo_cieni:kradziez_cienia",
+      name: "Kradzież Cienia",
+      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
+Znikasz z obecnego miejsca i chowasz się w cieniu swojego przeciwnika, odsłaniając jego słabe punkty, powodując zmniejszenie jego pancerza o 50%, szanse na trafienie go zwiększają się o 10, a szansa na trafienie krytyczne wobec niego zwiększona jest o 5 do początku twojej następnej tury. Można użyć tylko z ukrycia. W czasie trwania efektu nie możesz wykonywać akcji, ale nie możesz być również celem akcji ofensywnych (dalej możesz otrzymać obrażenia obszarowe) i nieprzerwanie znajdujesz się w Ukryciu. Na początku twojej następnej tury, wyskakujesz z cienia pojawiając się na wybranym polu obok celu, wyprowadzając pewny atak podstawowy, który zada pewne obrażenia krytyczne.
+
+Typ: translokacja, uderzenie, klątwa (1)
+Czas rzucania: 1 tura
+Obrażenia: obrażenia ataku podstawowego (150%)
+Koszt: 2 Energii, 4 ładunki Zabójczej Kombinacji
+Zasięg: 8+1/20 PER
+Szansa: UM`,
+      isPassive: false,
+      puCost: 0,
+      krag: 3,
+    },
+    smierc_z_wysoka: {
+      id: "school:mistrzostwo_cieni:smierc_z_wysoka",
+      name: "Śmierć z wysoka",
+      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
+Wykonujesz zwinny manewr zadając natychmiastowe obrażenia w rozbłysku, następnie wyskakujesz i rzucasz się na cel w zasięgu, wykonując w niego atak podstawowy, z szansą na trafienie krytyczne zwiększoną o 10. Każdy cel trafiony przez rozbłysk liczy się jako 1 atak na poczet zdolności pasywnych "Skrytobójca" i "Szybki Atak". Wyskok nie generuje Ataków Okazji.
+
+Typ: uderzenie, translokacja, rozbłysk, natychmiastowe
+Obrażenia (rozbłysk): 1d6+1/20 AGY
+Obrażenia (doskok): obrażenia broni
+Czas rzucania: 0,5 tury
+Koszt: 4 ładunki Zabójczej Kombinacji, 2 Kondycji
+Zasięg: 2+1/10 AGY
+Szansa: WS+MBB+10 (rozbłysk), szansa na atak podstawowy (doskok)`,
+      isPassive: false,
+      puCost: 0,
+      krag: 3,
+    },
+    zabojczy_wir: {
+      id: "school:mistrzostwo_cieni:zabojczy_wir",
+      name: "Zabójczy Wir",
+      description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
+Wykonujesz obrót, wykonująć wściekłe, szybkie ataki wszystkimi brońmi jakie trzymasz w rękach. Każdą bronią jaką trzymasz, możesz wykonać 4+1/10 PER ataków lub strzałów podstawowych w cele w zasięgu danej broni.
+
+Typ: uderzenie, strzał
+Obrażenia: równe obrażeniom używanych broni`,
+      isPassive: false,
+      puCost: 0,
+      krag: 3,
+    },
+    wachlarz_zatrutych_ostrzy: {
+      id: "school:mistrzostwo_cieni:wachlarz_zatrutych_ostrzy",
+      name: "Wachlarz Zatrutych Ostrzy",
+      description: `[Brak kosztu PU; Wymagania: zdolności „Wachlarz Ostrzy”, „Trucizny na bronie”, SPT>=35]
+
+Użycie „Wachlarza Ostrzy” obejmuje cele wybranym efektem z „Trucizn na bronie”.`,
+      isPassive: true,
+      puCost: 0,
       krag: 3,
     },
   },

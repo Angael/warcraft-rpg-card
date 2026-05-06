@@ -146,11 +146,12 @@ Szansa: UM + 7`,
     kradziez_mysli: {
       id: "school:cien:kradziez_mysli",
       name: "Kradzież Myśli",
-      description: `Pozwala Ci wejść do umysłu istoty i odczytać jej myśli. Im więcej stopni sukcesu, tym głębsze myśli można odczytać. Jeśli cel spodziewa się ataku, może wykonać rzut przeciwstawny na Ducha (SPT - twoje stopnie sukcesu). Cel będzie czuł, że coś się dzieje i może wyczuć rzucającego „Wyczuciem Aury” lub innymi umiejętnościami czy zdolnościami.
+      description: `Pozwala Ci wejść do umysłu istoty i odczytać jej myśli. Im więcej stopni sukcesu, tym głębsze myśli można odczytać. Jeśli cel spodziewa się ataku, może wykonać rzut przeciwstawny na „Koncentrację”+10 by oprzeć się zdolności – wówczas porównuje się stopnie sukcesu w rzucie na zdolność i Koncentracji celu. Po skutecznym użyciu, cel będzie czuł, że coś się dzieje i może wyczuć rzucającego „Wyczuciem Aury” lub innymi umiejętnościami czy zdolnościami.
 
 Typ: natychmiastowe
 Koszt: 1 Energii
-Czas rzucania: 1 tura
+Czas rzucania: 0,5 tury
+Zasięg: 12+1/20 SPT
 Szansa: UM + 10`,
       isPassive: false,
       puCost: 2,
@@ -275,7 +276,7 @@ Szansa: UM + 10`,
       id: "school:cien:slowo_cienia_widmo_spoza_czasu",
       name: "Słowo Cienia: Widmo spoza Czasu",
       description:
-        "Jeśli jedna z twoich zdolności [nie istoty przywołane] zada obrażenia (przynajmniej 1 celowi), zyskujesz 1 ładunek „Widma” (maksymalnie 7 ładunków). Kiedy posiadasz 5 ładunków „Widma”, obrażenia Pocisku Pustki rosną o 1d6, a na koniec tury regenerujesz 1 Punkt Życia. Niepowodzenie w rzucaniu „Pocisku Pustki” sprawia, że tracisz 2 ładunki „Widma”. Zablokowanie lub uniknięcie tej zdolności będzie miało taki sam efekt. Jeśli w przeciągu tury nie uda ci się rzucić żadnej zdolności, tracisz 1 ładunek „Widma”.",
+        "Jeśli jedna z twoich zdolności [nie istoty przywołane] zada obrażenia (przynajmniej 1 celowi), zyskujesz 1 ładunek „Widma” (maksymalnie 7 ładunków). Kiedy posiadasz 5 ładunków „Widma”, obrażenia Pocisku Pustki rosną o 1d6+2, a na koniec tury regenerujesz 1d4 Punkt Życia. Niepowodzenie w rzucaniu „Pocisku Pustki” sprawia, że tracisz 2 ładunki „Widma”. Zablokowanie lub uniknięcie tej zdolności, jak również nie rzucenie żadnej zdolności w turze powoduje utratę 1 ładunku „Widma”.",
       isPassive: true,
       puCost: 2,
       krag: 3,

@@ -16,6 +16,7 @@
 ## ID-first rules (strict)
 - Use enum IDs from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`, `AbilitySchoolId`).
 - Persist/use IDs, not labels; no name-keyed fallbacks unless explicitly requested.
+- Never rename an existing persisted ID/key (`optionId`, `skillKey`, ability IDs, enum IDs). Changing labels is safe; changing persisted IDs corrupts save compatibility.
 - Avoid `Record<string, ...>` for race/origin/class/school maps; use typed records.
 - Canonical catalog ability unchanged by user => persist only `abilityId`.
 - Customized or custom ability => persist overrides explicitly.

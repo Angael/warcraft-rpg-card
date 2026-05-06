@@ -19,7 +19,7 @@ export const RACE_DRAENEI_BOOK: RaceAbilityBook = {
         {
           name: "Gniew Naaru (aktywna)",
           description:
-            "zadajesz celowi 1d6+2 punktów natychmiastowych obrażeń przebijających. Można użyć trzy razy na dzień – darmowa, pewna akcja „Inne”. Można użyć maksymalnie raz na dwie tury.",
+            "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych obrażeń przebijających. Można użyć trzy razy na dzień – darmowa, pewna akcja „Inne”. Można użyć maksymalnie raz na dwie tury.",
           isPassive: false,
           puCost: null,
           krag: null,
@@ -47,7 +47,7 @@ export const RACE_DRAENEI_BOOK: RaceAbilityBook = {
         {
           name: "Dar Naaru (aktywna)",
           description:
-            "przywraca celowi 1d6+2 Życia. Można użyć trzy razy na dzień, jako darmowej, pewnej akcji „Inne”. Można użyć raz na dwie tury.",
+            "przywraca celowi w zasięgu 10 j. 1d6+2 Życia. Można użyć trzy razy na dzień, jako darmowej, pewnej akcji „Inne”. Można użyć raz na dwie tury.",
           isPassive: false,
           puCost: null,
           krag: null,

@@ -29,7 +29,7 @@ export const PATH_GLADIATOR_ABILITIES = {
     id: "path:wojownik:gladiator:specjalizacja_bron_drzewcowa",
     name: "Specjalizacja: Broń Drzewcowa",
     description:
-      "Ataki podstawowe wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele w zasięgu 2,5 jednostki.",
+      "Twoje ataki podstawowe wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele w zasięgu 2,5 jednostki, o ile pomiędzy tobą a celem nie znajduje się żadna przeszkoda lub istota.",
     isPassive: true,
     puCost: 0,
   },
@@ -45,7 +45,7 @@ export const PATH_GLADIATOR_ABILITIES = {
     id: "path:wojownik:gladiator:specjalizacja_blizniacze_ostrza",
     name: "Specjalizacja: Bliźniacze Ostrza",
     description:
-      "Jeśli oba twoje ataki podstawowe trafiły, możesz wyprowadzić kolejny atak podstawowy ze zmniejszoną szansą trafienia.",
+      "Jeśli oba twoje ataki podstawowe w twojej turze trafiły cel [wykonywałeś rzuty na obrażenia], możesz wyprowadzić kolejny atak podstawowy, jednak jego szansa na trafienie jest zmniejszona o 20.",
     isPassive: true,
     puCost: 0,
   },
@@ -53,7 +53,7 @@ export const PATH_GLADIATOR_ABILITIES = {
     id: "path:wojownik:gladiator:specjalizacja_wielkie_ostrze",
     name: "Specjalizacja: Wielkie Ostrze",
     description:
-      "Jeśli korzystasz z jednej broni dwuręcznej, obrażenia „Heroicznego Ciosu” rosną.",
+      "Jeśli korzystasz z jednej broni dwuręcznej, obrażenia „Heroicznego Ciosu” rosną do 1d10+1/10 STR.",
     isPassive: true,
     puCost: 0,
   },
@@ -61,7 +61,7 @@ export const PATH_GLADIATOR_ABILITIES = {
     id: "path:wojownik:gladiator:ulubieniec_tlumu",
     name: "Ulubieniec Tłumu",
     description:
-      "Użycie okrzyku bojowego zwiększa obrażenia kolejnego trafionego ataku podstawowego lub szarży.",
+      "Użycie okrzyku bojowego zwiększa obrażenia twojego kolejnego trafionego ataku podstawowego lub szarży o 1/10 CHA.",
     isPassive: true,
     puCost: 0,
   },
@@ -84,7 +84,7 @@ export const PATH_GLADIATOR_ABILITIES = {
     id: "path:wojownik:gladiator:ostrze_gniewu",
     name: "Ostrze Gniewu",
     description:
-      "Ataki podstawowe generują dodatkowo 1 punkt Gniewu i utrudniają Paradę przeciwnika.",
+      "Jeśli korzystasz z 1 broni, twoje ataki podstawowe generują dodatkowo 1 Punkt Gniewu. Zmniejsza szansę na zablokowanie twoich ataków przy użyciu „Parady” o 10.",
     isPassive: true,
     puCost: 0,
   },
@@ -92,7 +92,7 @@ export const PATH_GLADIATOR_ABILITIES = {
     id: "path:wojownik:gladiator:rozdzierajace_uderzenia",
     name: "Rozdzierające Uderzenia",
     description:
-      "Kolejne ataki podstawowe mogą ignorować pancerz celu, z limitem kumulacji.",
+      "Zadanie obrażeń atakiem podstawowym sprawia, że twoje kolejne ataki podstawowe zignorują 1 punkt Pancerza celu. Efekt może kumulować się maksymalnie 3 razy. Niepowodzenie w rzucie na atak podstawowy lub jego zniweczenie reakcją spowoduje zresetowanie tego bonusu.",
     isPassive: true,
     puCost: 0,
   },

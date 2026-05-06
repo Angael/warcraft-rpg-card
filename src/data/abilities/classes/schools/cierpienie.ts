@@ -83,7 +83,7 @@ Koszt: zatrzymuje bazową regenerację Energii.
 Czas rzucania: 60 - 1/5 INT minut
 Wymaga: unieruchomionego, bezbronnego celu posiadającego duszę
 Użycie:
-Typ: natychmiastowe
+Typ: użycie przedmiotu [inne]
 Wartość leczenia: 1d4+1/10 SPT poświęconej istoty
 Koszt: 1 Kamień Życia
 Czas rzucania: 0,5 tury

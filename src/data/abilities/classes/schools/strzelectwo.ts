@@ -95,6 +95,21 @@ Szansa: pewne`,
       puCost: 2,
       krag: 2,
     },
+    zadlo_wiwerny: {
+      id: "school:strzelectwo:zadlo_wiwerny",
+      name: "Żądło Wiwerny",
+      description: `Strzelasz we wroga pocisk z usypiającym jadem, który przy trafieniu powoduje test na Uśpienie celu.
+
+Typ: strzał, uśpienie (10)
+Czas rzucania: 1 tura
+Zasięg: zasięg strzału podstawowego
+Obrażenia: 1d8+1/10 PER [fizyczne]
+Koszt: 4 Energii
+Szansa: BS + MBS + 5`,
+      isPassive: false,
+      puCost: 2,
+      krag: 2,
+    },
     szybki_ostrzal: {
       id: "school:strzelectwo:szybki_ostrzal",
       name: "Szybki ostrzał",
@@ -185,6 +200,15 @@ Szansa: BS + MBS + 10`,
       name: "Potrójny Wielostrzał",
       description:
         "Możesz zwiększyć ilość celów „Wielostrzału” do trzech, dopłacając do jego kosztu 1 punkt Energii. Awanse (4): Trafienie krytyczne może oddziaływać na obrażenia „Wielostrzału”.",
+      isPassive: true,
+      puCost: 1,
+      krag: 3,
+    },
+    strzal_w_tyl_glowy: {
+      id: "school:strzelectwo:strzal_w_tyl_glowy",
+      name: "Strzał w tył głowy",
+      description:
+        "Podczas użycia Ataku Okazji, możesz wykonać strzał podstawowy (zamiast ataku podstawowego) w cel.",
       isPassive: true,
       puCost: 1,
       krag: 3,

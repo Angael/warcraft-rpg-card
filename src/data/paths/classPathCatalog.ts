@@ -81,6 +81,7 @@ export const CLASS_PATH_NAME: Record<ClassPathId, string> = {
     "Prawnik z Piekła Rodem",
   [CLASS_PATH_ID.czarnoksieznik_czarownik_pustki]: "Czarownik Pustki",
   [CLASS_PATH_ID.czarnoksieznik_lamacz_umyslow]: "Łamacz Umysłów",
+  [CLASS_PATH_ID.czarnoksieznik_plugawiciel_krwi]: "Plugawiciel Krwi",
   [CLASS_PATH_ID.mag_mag_dalaranu]: "Mag Dalaranu",
   [CLASS_PATH_ID.mag_mag_starszej_drogi]: "Mag Starszej Drogi",
   [CLASS_PATH_ID.mag_akolita_kultu_potepionych]: "Akolita Kultu Potępionych",
@@ -188,6 +189,7 @@ export const CLASS_PATH_IDS_BY_CLASS: Record<ClassId, readonly ClassPathId[]> =
       CLASS_PATH_ID.czarnoksieznik_prawnik_z_piekla_rodem,
       CLASS_PATH_ID.czarnoksieznik_czarownik_pustki,
       CLASS_PATH_ID.czarnoksieznik_lamacz_umyslow,
+      CLASS_PATH_ID.czarnoksieznik_plugawiciel_krwi,
     ],
     [CLASS_ID.mag]: [
       CLASS_PATH_ID.mag_mag_dalaranu,

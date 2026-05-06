@@ -39,13 +39,10 @@ Wojownik jest niezrównanym siłaczem. Otrzymuje dodatkowe bonusy zależne od wa
     rozplatanie: {
       id: "school:furia:rozplatanie",
       name: "Rozpłatanie",
-      description: `Po trafieniu wroga kolejnym atakiem podstawowym, możesz zaatakować również innego wroga znajdującego się obok pierwotnego celu. Można nałożyć na 2 bronie naraz (za podwójny koszt Gniewu).
+      description: `Po trafieniu wroga atakiem podstawowym z 4 stopniami sukcesu możesz zużyć 4 Gniewu (broń dwuręczna)/2 Gniewu (broń jednoręczna), by wykonać darmowy atak podstawowy w jednego wroga graniczącego zarówno z tobą, jak i celem ataku. Dodatkowy atak z tego efektu może aktywować się wyłącznie raz na turę, oraz jego szansa na trafienie oraz szansa na trafienie krytyczne są przepołowione.
 
-Typ: wzmocnienie ataku
-Czas rzucania: 0,5 tury
-Koszt: 3 Gniewu (broń dwuręczna)/ 2 Gniewu (broń jednoręczna)
-Szansa: pewne`,
-      isPassive: false,
+Typ: pasywna`,
+      isPassive: true,
       puCost: 1,
       krag: 1,
     },
@@ -182,6 +179,15 @@ Szansa: WS+MBB`,
         "Kiedy ktoś zada ci obrażenia w zwarciu, możesz wykonać w ten cel darmowy atak podstawowy w swojej najbliższej turze. Atak ten zadaje dodatkowo +1/5 poziomu obrażeń, jednak szansa na jego sukces jest mniejsza o 25. Może się aktywować 1 raz na kolejkę inicjatywy.",
       isPassive: true,
       puCost: 2,
+      krag: 3,
+    },
+    masywne_ciecie: {
+      id: "school:furia:masywne_ciecie",
+      name: "Masywne Cięcie",
+      description: `[Brak kosztu PU; Wymagania: poziom 15, zdolność „Rozpłatanie”]
+Usuwa karę do szansy na trafienie oraz trafienie krytyczne „Rozpłatania”, oraz zmniejsza koszt użycia dla broni dwuręcznej do 3 Gniewu.`,
+      isPassive: true,
+      puCost: 0,
       krag: 3,
     },
   },

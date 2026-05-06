@@ -100,13 +100,13 @@ Szansa: pewne`,
       id: "school:ziemia:tarcza_ziemi",
       name: "Tarcza Ziemi",
       description: `Wzywasz Duchy Ziemi, by osłoniły Ciebie lub sojusznika w zasięgu. Z okolicznych powierzchni wyrywają się kamienne bloki, kamyczki, a nawet żwir czy piasek, po czym zaczynają krążyć wokół celu. Osłona utrzymuje się przez okres 6 tur (licząc od kolejnej tury Szamana, do końca ostatniej tury).
-Wzmocnienie [wymaga "Potęga Ziemi"]: koszt +3 Energii, szansa na sukces - 10, wartość osłony +1d6.
+Wzmocnienie [wymaga "Potęga Ziemi"]: koszt +2 Energii, szansa na sukces - 20, wartość osłony +2d4.
 
 Typ: wzmocnienie
-Wartość Osłony: 1d6+1/20 SPT
+Wartość Osłony: 2d4+1/20 SPT
 Czas rzucania: 0,5 tury
 Zasięg: 5+1/20 PER
-Koszt: 3 Energii
+Koszt: 2 Energii
 Szansa: UM + 5`,
       isPassive: false,
       puCost: 1,
@@ -145,7 +145,7 @@ Czas działania: 3 Tury`,
 Wzmocnienie [wymaga "Potęga Ziemi"]: koszt +1 Energii, zwiększa obszar na obszarowe (3)
 
 Typ: pocisk, obszarowe (2)
-Obrażenia: 2d6+1/15 INT [Natura]
+Obrażenia: 2d6+1/15 INT [fizyczne]
 Czas rzucania: 1 tura
 Zasięg: 5+1/20 PER
 Koszt: 3 Energii
@@ -162,9 +162,9 @@ Wzmocnienie [wymaga "Potęga Ziemi"]: szansa na sukces -20, zdolność objąć m
 
 Typ: wzmocnienie
 Wartość Osłony: 2d4+1/20 SPT
-Czas rzucania: 0,5 tury
-Zasięg: 5+1/20 PER
-Koszt: 3 Energii
+Czas rzucania: 1 tura
+Zasięg: 8+1/20 PER
+Koszt: 4 Energii
 Szansa: UM`,
       isPassive: false,
       puCost: 2,
@@ -240,7 +240,7 @@ Szansa: UM - 10`,
       id: "school:ziemia:ufortyfikowana_pozycja",
       name: "Ufortyfikowana Pozycja",
       description:
-        'Na początku każdej tury Szamana, istoty które pozostają objęte "Fortyfikacją" otrzymują zwiększenie wartości osłony zapewnianej przez tą zdolność o wartości +1d4 punktów. Efekt działa nawet, jeśli pierwotna osłona ze zdolności została już zniszczona. Efekt "Ufortyfikowanej Pozycji" kończy się wraz z ukończeniem czasu działania zdolności, otrzymaniem przez cel osłony z innego źródła, jak również w momencie gdy cel "Fortyfikacji" poruszy się z pierwotnego miejsca.',
+        'Na początku każdej tury Szamana, istoty które pozostają objęte "Fortyfikacją" oraz "Tarczą Ziemi" otrzymują zwiększenie wartości osłony zapewnianej przez tą zdolność o wartości +1d4 punktów. Efekt działa nawet, jeśli pierwotna osłona ze zdolności została już zniszczona. Efekt "Ufortyfikowanej Pozycji" kończy się wraz z ukończeniem czasu działania zdolności, otrzymaniem przez cel osłony z innego źródła, jak również w momencie gdy cel "Fortyfikacji" lub "Tarczy Ziemi" poruszy się z pierwotnego miejsca.',
       isPassive: true,
       puCost: 2,
       krag: 3,
@@ -249,7 +249,7 @@ Szansa: UM - 10`,
       id: "school:ziemia:potega_ziemi",
       name: "Potęga Ziemi",
       description:
-        "Bliskość z Duchami Ziemi pozwala Ci rzucać bieglej zdolności z tej Księgi. W zależności od zdolności, zdolności zyskują dodatkowe bonusy, ale też efekty negatywne, jak np. zwiększony koszt użycia. W momencie rzucania Szaman wybiera, czy używa wersji podstawowej czy wzmocnionej.",
+        "Bliskość z Duchami Ziemi pozwala Ci rzucać bieglej zdolności z tej Księgi. W zależności od zdolności, zdolności zyskują dodatkowe bonusy, ale też efekty negatywne, jak np. zwiększony koszt użycia. W momencie rzucania Szaman wybiera, czy używa wersji podstawowej czy wzmocnionej. Awanse (3): Po objęciu osłoną ze zdolności Księgi Ziemi, cel otrzymuje +1 Pancerza do końca swojej kolejnej tury.",
       isPassive: true,
       puCost: 1,
       krag: 3,
