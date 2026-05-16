@@ -2,6 +2,7 @@ import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import { AppSidebar } from "@/components/AppSidebar";
 import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
+import { FloatingHelpers } from "@/components/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { AlchemyTab } from "@/components/tabs/AlchemyTab";
@@ -187,7 +188,7 @@ function App() {
   return (
     <MantineProvider theme={theme}>
       <Notifications position="top-right" zIndex={1000} />
-      <div className={classes.pageBg}>
+      <div className={classes.pageBg} data-has-helpers={isCreated}>
         <div className={classes.rootShell}>
           {!isCreated ? (
             <CharacterCreationWizard
@@ -269,6 +270,7 @@ function App() {
           )}
 
           <NoteEditorModal />
+          {isCreated ? <FloatingHelpers /> : null}
           <Drawer
             opened={Boolean(isMobile && mobileSidebarOpen)}
             onClose={() => setMobileSidebarOpen(false)}

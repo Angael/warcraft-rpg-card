@@ -274,6 +274,8 @@ const migrateLegacyCharacterRecord = (
   return {
     ...record,
     notes: normalizeCharacterNotes(record.notes),
+    scratchNotes:
+      typeof record.scratchNotes === "string" ? record.scratchNotes : "",
     alchemy: normalizeAlchemyState(record.alchemy),
     isCreated: typeof record.isCreated === "boolean" ? record.isCreated : true,
   };

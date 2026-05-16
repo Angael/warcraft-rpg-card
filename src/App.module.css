@@ -3,6 +3,10 @@
   padding: 16px;
 }
 
+.pageBg[data-has-helpers="true"] {
+  padding-bottom: max(120px, calc(env(safe-area-inset-bottom) + 120px));
+}
+
 .rootShell {
   width: min(100%, 1840px);
   margin: 0 auto;
@@ -69,6 +73,10 @@
     padding: 12px;
   }
 
+  .pageBg[data-has-helpers="true"] {
+    padding-bottom: max(112px, calc(env(safe-area-inset-bottom) + 112px));
+  }
+
   .shellGrid {
     grid-template-columns: 1fr;
   }
@@ -93,6 +101,10 @@
 @media (max-width: 640px) {
   .pageBg {
     padding: 8px;
+  }
+
+  .pageBg[data-has-helpers="true"] {
+    padding-bottom: max(128px, calc(env(safe-area-inset-bottom) + 128px));
   }
 
   .overline {

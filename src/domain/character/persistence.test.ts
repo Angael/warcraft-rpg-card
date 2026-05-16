@@ -6,10 +6,12 @@ describe("character persistence boundary", () => {
   it("loads a persisted envelope", () => {
     const character = createDefaultCharacter();
     character.name = "Thrall";
+    character.scratchNotes = "Burza, ognisko, wilki";
 
     const loaded = parseStoredCharacter(toPersistedCharacter(character));
 
     expect(loaded?.name).toBe("Thrall");
+    expect(loaded?.scratchNotes).toBe("Burza, ognisko, wilki");
   });
 
   it("loads a raw character object without an envelope", () => {
@@ -34,5 +36,6 @@ describe("character persistence boundary", () => {
     expect(loaded?.isCreated).toBe(true);
     expect(loaded?.notes).toHaveLength(1);
     expect(loaded?.notes[0]?.content).toBe("stara notatka");
+    expect(loaded?.scratchNotes).toBe("");
   });
 });

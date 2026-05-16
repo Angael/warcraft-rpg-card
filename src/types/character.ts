@@ -175,6 +175,7 @@ export interface Character {
 
   // Notes
   notes: CharacterNote[];
+  scratchNotes: string;
 
   // Alchemy
   alchemy: CharacterAlchemyState;
@@ -218,6 +219,7 @@ export const validateCharacter = (data: unknown): data is Character => {
       typeof char.madness === "string" &&
       typeof char.phobias === "string" &&
       typeof char.manias === "string" &&
+      typeof char.scratchNotes === "string" &&
       Array.isArray(char.notes) &&
       char.notes.every(
         (note) =>
@@ -310,6 +312,7 @@ export const createDefaultCharacter = (): Character => ({
   grantLedger: createEmptyGrantLedger(),
 
   notes: [],
+  scratchNotes: "",
   alchemy: createDefaultCharacterAlchemyState(),
 
   isCreated: false,

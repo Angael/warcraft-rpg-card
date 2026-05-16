@@ -157,6 +157,7 @@ interface CharacterState {
     currency: Partial<{ gold: number; silver: number; copper: number }>,
   ) => void;
   updateInventoryNotes: (notes: string) => void;
+  updateScratchNotes: (notes: string) => void;
 
   // Alchemy
   setAlchemyIngredientStock: (ingredientId: string, quantity: number) => void;
@@ -449,6 +450,12 @@ export const useCharacterStore = create<CharacterState>()(
           updateCharacter((character) =>
             updateInventoryNotesMutation(character, notes),
           ),
+
+        updateScratchNotes: (notes: string) =>
+          updateCharacter((character) => ({
+            ...character,
+            scratchNotes: notes,
+          })),
 
         setAlchemyIngredientStock: (ingredientId: string, quantity: number) =>
           updateCharacter((character) =>
