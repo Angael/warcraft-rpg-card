@@ -5,8 +5,8 @@
  */
 import {
   CLASS_PATH_IDS_BY_CLASS,
-  CLASS_PATH_ID_BY_CLASS_AND_PATH,
   CLASS_PATH_NAME,
+  hasClassPath,
 } from "@/data/paths/classPathCatalog";
 import { type ClassPathId, isClassId, isClassPathId } from "@/types/enums";
 
@@ -24,7 +24,7 @@ export const getClassPathNameByPathId = (
   classId: string,
   pathId: string,
 ): string | null => {
-  const classPathId = CLASS_PATH_ID_BY_CLASS_AND_PATH[`${classId}::${pathId}`];
-  if (!classPathId) return null;
-  return CLASS_PATH_NAME[classPathId];
+  if (!isClassId(classId) || !isClassPathId(pathId)) return null;
+  if (!hasClassPath(classId, pathId)) return null;
+  return CLASS_PATH_NAME[pathId];
 };
