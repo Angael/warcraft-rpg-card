@@ -3,7 +3,11 @@ import {
   type AbilityBookCandidate,
 } from "@/components/abilities/AbilityBookBrowser";
 import { CLASS_NAME } from "@/data/classes";
-import { getAbilityBookSchoolTabs } from "@/domain/abilities/book";
+import {
+  type AbilityBookTabId,
+  getAbilityBookSchoolTabs,
+  sortAbilityBookSearchCandidates,
+} from "@/domain/abilities/book";
 import {
   type AbilityDraft,
   createEmptyAbilityDraft,
@@ -63,7 +67,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   );
 
   const [bookQuery, setBookQuery] = useState("");
-  const [bookTab, setBookTab] = useState<string>("race");
+  const [bookTab, setBookTab] = useState<AbilityBookTabId>("race");
   const [hideAddedBookAbilities, setHideAddedBookAbilities] = useState(false);
   const [createFlowStep, setCreateFlowStep] = useState<CreateFlowStep>("book");
   const [hoveredBookKey, setHoveredBookKey] = useState<string | null>(null);
@@ -203,16 +207,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   );
 
   const flatBookSearchCandidates = useMemo(
-    () =>
-      [...filteredBookCandidates].sort((a, b) => {
-        if (a.sourceType !== b.sourceType) {
-          return a.sourceType === "race" ? -1 : 1;
-        }
-        if ((a.school ?? "") !== (b.school ?? "")) {
-          return (a.school ?? "").localeCompare(b.school ?? "", "pl");
-        }
-        return a.name.localeCompare(b.name, "pl");
-      }),
+    () => sortAbilityBookSearchCandidates(filteredBookCandidates),
     [filteredBookCandidates],
   );
 

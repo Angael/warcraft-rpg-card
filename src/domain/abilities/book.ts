@@ -23,12 +23,17 @@ export interface AbilityBookSchoolTab {
   label: string;
 }
 
+export type AbilityBookTabId = "race" | AbilitySchoolId;
+
 export interface AbilityBookCircleGroup {
   circleKey: string;
   circleLabel: string;
   circle: number | null;
   candidates: AbilityBookCandidate[];
 }
+
+const comparePolishLabels = (left: string, right: string): number =>
+  left.localeCompare(right, "pl");
 
 export const getAbilityBookSchoolTabs = (
   candidates: readonly AbilityBookCandidate[],
@@ -46,7 +51,7 @@ export const getAbilityBookSchoolTabs = (
   }
 
   return Array.from(tabsById.values()).sort((a, b) =>
-    a.label.localeCompare(b.label, "pl"),
+    comparePolishLabels(a.label, b.label),
   );
 };
 
@@ -109,3 +114,20 @@ export const getAbilityBookCircleGroupsBySchool = (
     ]),
   );
 };
+
+export const sortAbilityBookSearchCandidates = (
+  candidates: readonly AbilityBookCandidate[],
+): AbilityBookCandidate[] =>
+  [...candidates].sort((left, right) => {
+    if (left.sourceType !== right.sourceType) {
+      return left.sourceType === "race" ? -1 : 1;
+    }
+
+    if (left.schoolId !== right.schoolId) {
+      if (left.schoolId === null) return -1;
+      if (right.schoolId === null) return 1;
+      return left.schoolId.localeCompare(right.schoolId);
+    }
+
+    return comparePolishLabels(left.name, right.name);
+  });

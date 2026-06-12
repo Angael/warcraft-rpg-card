@@ -7,6 +7,7 @@ import type {
   AbilityBookCandidate,
   AbilityBookCircleGroup,
   AbilityBookSchoolTab,
+  AbilityBookTabId,
 } from "@/domain/abilities/book";
 import { getAbilityIdentityKey } from "@/domain/abilities/editor";
 import {
@@ -143,8 +144,8 @@ interface AbilityBookBrowserProps {
   filteredRaceBookCandidates: AbilityBookCandidate[];
   filteredClassBookCandidates: AbilityBookCandidate[];
   schoolTabs: AbilityBookSchoolTab[];
-  bookTab: string;
-  setBookTab: (value: string) => void;
+  bookTab: AbilityBookTabId;
+  setBookTab: (value: AbilityBookTabId) => void;
   addedAbilityIdentitySet: Set<string>;
   hoveredBookKey: string | null;
   setHoveredBookKey: (key: string | null) => void;
@@ -244,7 +245,9 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
           ) : (
             <Tabs
               value={bookTab}
-              onChange={(value) => setBookTab(value || "race")}
+              onChange={(value) =>
+                setBookTab((value || "race") as AbilityBookTabId)
+              }
             >
               <Tabs.List>
                 <Tabs.Tab value="race">Rasowe</Tabs.Tab>

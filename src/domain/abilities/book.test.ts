@@ -5,6 +5,7 @@ import {
   getAbilityBookCircleGroups,
   getAbilityBookCircleGroupsBySchool,
   getAbilityBookSchoolTabs,
+  sortAbilityBookSearchCandidates,
 } from "./book";
 
 const candidate = (
@@ -85,5 +86,16 @@ describe("ability book helpers", () => {
       [ABILITY_SCHOOL_ID.ogien, [["Płomień"]]],
       [ABILITY_SCHOOL_ID.orez, [["Cięcie"]]],
     ]);
+  });
+
+  it("sorts search candidates by source and canonical school id before labels", () => {
+    expect(
+      sortAbilityBookSearchCandidates([
+        candidate(ABILITY_SCHOOL_ID.orez, "Z renamed Oręż", "Cięcie"),
+        candidate(null, null, "Zdolność rasowa"),
+        candidate(ABILITY_SCHOOL_ID.ogien, "Z renamed Ogień", "Płomień"),
+        candidate(ABILITY_SCHOOL_ID.orez, "A renamed Oręż", "Blok"),
+      ]).map((entry) => entry.name),
+    ).toEqual(["Zdolność rasowa", "Płomień", "Blok", "Cięcie"]);
   });
 });
