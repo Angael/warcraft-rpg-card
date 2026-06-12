@@ -4,6 +4,10 @@ export type GrantSourceKind =
   | "race"
   | "origin"
   | "class"
+  | "ability"
+  | "skill"
+  | "quest"
+  | "alchemy_quest"
   | "path_decision"
   | "talent_decision";
 
@@ -49,6 +53,10 @@ export interface UnifiedAlchemyFreeRecipeSlotGrant {
   count: number;
 }
 
+export interface UnifiedGrantAbilityInput {
+  id: string;
+}
+
 export interface UnifiedPointsBonuses {
   triumfBaseline?: number;
   preparationPoints?: number;
@@ -77,8 +85,23 @@ export interface UnifiedGrantEffects {
   pointsBonuses?: UnifiedPointsBonuses;
 }
 
+export interface UnifiedGrantInput<AbilityInput = UnifiedGrantAbilityInput> {
+  statBonuses?: Partial<Record<Characteristic, number>>;
+  selectedCharacteristicBonuses?: UnifiedSelectableStatGrant[];
+  skillRanks?: UnifiedSkillRankInput[];
+  skillChanceBonuses?: UnifiedSkillChanceGrant[];
+  abilities?: AbilityInput[];
+  abilitySchoolUnlocks?: AbilitySchoolId[];
+  abilitySchoolCircleUnlocks?: UnifiedAbilitySchoolCircleUnlockGrant[];
+  alchemyFreeRecipeSlots?: UnifiedAlchemyFreeRecipeSlotGrant[];
+  resourceMaxBonuses?: UnifiedResourceMaxBonuses;
+  armorBonus?: number;
+  pointsBonuses?: UnifiedPointsBonuses;
+}
+
 export interface UnifiedGrantBundle {
   sourceId: string;
+  source?: GrantSourceRef;
   effects: UnifiedGrantEffects;
 }
 

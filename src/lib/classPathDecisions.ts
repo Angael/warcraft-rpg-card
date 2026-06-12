@@ -8,29 +8,17 @@ import {
   type ClassPathDecisionDefinition,
 } from "@/data/paths/classPathData";
 import { getClassPathDefinition as getClassPathDefinitionByIds } from "@/lib/classPathData";
-import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import {
-  buildUnifiedEffectsFromOptionGrants,
-  mergeUnifiedGrantEffects,
-} from "@/lib/grants/effectsBuilder";
-import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
-import {
-  maxSourceValue,
-  rebuildAbilitiesFromOwnership,
-  unlockedSchoolCirclesFromLedger,
-  unlockedSchoolsFromLedger,
-} from "@/lib/grants/rollbackUtils";
+  applyUnifiedGrantBundleToCharacter,
+  rollbackUnifiedGrantSourceFromCharacter,
+} from "@/lib/grants/applyUnifiedEffects";
+import { buildUnifiedEffectsFromOptionGrants } from "@/lib/grants/effectsBuilder";
 import type { Character } from "@/types/character";
 import type {
   PathDecisionOption,
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
-import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
-import type { UnifiedGrantEffects } from "@/types/grants/unified";
-
-const isCharacteristic = (value: string): value is Characteristic =>
-  CHARACTERISTICS.includes(value as Characteristic);
 
 const PATH_DECISION_BY_PATH_AND_LEVEL = Object.values(
   CLASS_PATH_DEFINITIONS,
@@ -93,13 +81,11 @@ const applyResolvedGrants = (
   selectedParameters: Record<string, string>,
 ): {
   character: Character;
-  effects: UnifiedGrantEffects;
 } => {
   const grants = option.grants;
   if (!grants) {
     return {
       character,
-      effects: {},
     };
   }
 
@@ -110,12 +96,10 @@ const applyResolvedGrants = (
   );
 
   return {
-    character: applyUnifiedGrantEffectsToCharacter(
-      character,
+    character: applyUnifiedGrantBundleToCharacter(character, {
+      sourceId: grantedById,
       effects,
-      grantedById,
-    ),
-    effects,
+    }),
   };
 };
 
@@ -194,20 +178,18 @@ export const applyPathDecisionSelection = (
     selectedOptionIds.includes(option.optionId),
   );
   let next = { ...character };
-  let aggregateEffects: UnifiedGrantEffects = {};
 
   for (const option of selected) {
     const selectedParameters =
       selectedParametersByOption[option.optionId] ?? {};
     const grantedById = `${decision.classId}_${decision.pathId}_${decision.level}`;
-    const { character: after, effects } = applyResolvedGrants(
+    const { character: after } = applyResolvedGrants(
       next,
       grantedById,
       option,
       selectedParameters,
     );
     next = after;
-    aggregateEffects = mergeUnifiedGrantEffects(aggregateEffects, effects);
   }
 
   const notes = selected
@@ -226,15 +208,8 @@ export const applyPathDecisionSelection = (
     })),
     notes,
   };
-  const sourceId = `${decision.classId}_${decision.pathId}_${decision.level}`;
-  const grantLedger = applyGrantBundle(next.grantLedger, {
-    sourceId,
-    effects: aggregateEffects,
-  });
-
   return {
     ...next,
-    grantLedger,
     pathDecisionHistory: [...next.pathDecisionHistory, record],
     pendingPathDecisions: next.pendingPathDecisions.filter(
       (entry) => entry.decisionId !== decision.decisionId,
@@ -246,105 +221,15 @@ export const rollbackPathDecisionRecord = (
   character: Character,
   record: PathDecisionRecord,
 ): Character => {
-  let next = { ...character };
   const sourceId = `${record.classId}_${record.pathId}_${record.level}`;
-  const previousLedger = next.grantLedger;
-  const rolledBackLedger = rollbackSource(previousLedger, sourceId);
-  const characteristics = { ...next.characteristics };
-  const skills = { ...next.skills };
-  const resources = { ...next.resources };
+  const next = rollbackUnifiedGrantSourceFromCharacter(character, sourceId);
 
-  for (const [key, sourceMap] of Object.entries(previousLedger.statBonuses)) {
-    const characteristic = key as Characteristic;
-    if (!isCharacteristic(characteristic)) continue;
-    const sourceAmount = sourceMap?.[sourceId] ?? 0;
-    if (!sourceAmount) continue;
-    characteristics[characteristic] = {
-      ...characteristics[characteristic],
-      bonus: characteristics[characteristic].bonus - sourceAmount,
-    };
-  }
-
-  const healthSourceBonus =
-    previousLedger.resourceMaxBonuses.health?.[sourceId] ?? 0;
-  const energySourceBonus =
-    previousLedger.resourceMaxBonuses.energy?.[sourceId] ?? 0;
-  const staminaSourceBonus =
-    previousLedger.resourceMaxBonuses.stamina?.[sourceId] ?? 0;
-  const prepSourceBonus =
-    previousLedger.resourceMaxBonuses.preparationPoints?.[sourceId] ?? 0;
-  const destinySourceBonus =
-    previousLedger.resourceMaxBonuses.destinyPoints?.[sourceId] ?? 0;
-
-  if (healthSourceBonus) resources.maxHealthBonus -= healthSourceBonus;
-  if (energySourceBonus) resources.maxEnergyBonus -= energySourceBonus;
-  if (staminaSourceBonus) resources.maxStaminaBonus -= staminaSourceBonus;
-  if (prepSourceBonus) {
-    resources.preparationPoints = Math.max(
-      0,
-      resources.preparationPoints - prepSourceBonus,
-    );
-  }
-  if (destinySourceBonus) {
-    resources.destinyPoints = Math.max(
-      0,
-      resources.destinyPoints - destinySourceBonus,
-    );
-  }
-
-  const abilities = {
-    ...next.abilities,
-    abilities: rebuildAbilitiesFromOwnership(
-      [...next.abilities.abilities],
-      rolledBackLedger.abilityOwnershipById,
-    ),
-    unlockedClassAbilitySchools: unlockedSchoolsFromLedger(rolledBackLedger),
-    unlockedClassAbilityCircles:
-      unlockedSchoolCirclesFromLedger(rolledBackLedger),
-  };
-
-  for (const [skillKey, sourceMap] of Object.entries(
-    previousLedger.skillRankGrantsByKey,
-  )) {
-    if (!(sourceId in (sourceMap ?? {}))) continue;
-    const oldMaxRank = maxSourceValue(sourceMap);
-    const nextMaxRank = maxSourceValue(
-      rolledBackLedger.skillRankGrantsByKey[skillKey],
-    );
-    const currentRank = skills[skillKey]?.rank ?? 0;
-    if (currentRank !== oldMaxRank) continue;
-
-    const previousRank =
-      previousLedger.skillPreviousRanksBySource[sourceId]?.[skillKey];
-    if (typeof previousRank === "number") {
-      if (previousRank <= 0) {
-        delete skills[skillKey];
-        continue;
-      }
-      skills[skillKey] = { rank: previousRank };
-      continue;
-    }
-
-    if (nextMaxRank <= 0) {
-      delete skills[skillKey];
-      continue;
-    }
-    skills[skillKey] = { rank: nextMaxRank };
-  }
-
-  next = {
+  return {
     ...next,
-    characteristics,
-    skills,
-    resources,
-    abilities,
-    grantLedger: rolledBackLedger,
     pathDecisionHistory: next.pathDecisionHistory.filter(
       (entry) => entry.decisionId !== record.decisionId,
     ),
   };
-
-  return next;
 };
 
 export const prunePathDecisionsAboveLevel = (

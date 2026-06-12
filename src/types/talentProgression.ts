@@ -1,32 +1,15 @@
 import type { ClassAbilityDefinition } from "@/data/abilities/classes/classAbilityBook";
 import type { ClassTalentAbilityDefinition } from "@/data/abilities/classes/talents";
-import type { AbilitySchoolId, Characteristic } from "@/types/enums";
-import type {
-  UnifiedAbilitySchoolCircleUnlockGrant,
-  UnifiedAlchemyFreeRecipeSlotGrant,
-  UnifiedPointsBonuses,
-  UnifiedResourceMaxBonuses,
-  UnifiedSkillChanceGrant,
-  UnifiedSkillRankInput,
-} from "@/types/grants/unified";
+import type { UnifiedGrantInput } from "@/types/grants/unified";
 
 // Why: keep persisted talent progression minimal and source-driven; UI strings
 // are derived live so save files remain stable as content evolves.
 
 export type TalentTier = 5 | 10 | 15 | 20 | 25;
 
-export interface TalentDecisionOptionGrant {
-  statBonuses?: Partial<Record<Characteristic, number>>;
-  resourceMaxBonuses?: UnifiedResourceMaxBonuses;
-  armorBonus?: number;
-  skillRanks?: UnifiedSkillRankInput[];
-  skillChanceBonuses?: UnifiedSkillChanceGrant[];
-  abilities?: Array<ClassAbilityDefinition | ClassTalentAbilityDefinition>;
-  abilitySchoolUnlocks?: AbilitySchoolId[];
-  abilitySchoolCircleUnlocks?: UnifiedAbilitySchoolCircleUnlockGrant[];
-  alchemyFreeRecipeSlots?: UnifiedAlchemyFreeRecipeSlotGrant[];
-  pointsBonuses?: UnifiedPointsBonuses;
-}
+export type TalentDecisionOptionGrant = UnifiedGrantInput<
+  ClassAbilityDefinition | ClassTalentAbilityDefinition
+>;
 
 export interface TalentDecisionOption {
   optionId: string;

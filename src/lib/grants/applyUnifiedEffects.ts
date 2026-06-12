@@ -3,13 +3,23 @@
  * Use in: path, talent, and quest reward application flows.
  * Keep out: grant source lookup policy and UI behavior.
  */
+import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
+import {
+  maxSourceValue,
+  rebuildAbilitiesFromOwnership,
+  unlockedSchoolCirclesFromLedger,
+  unlockedSchoolsFromLedger,
+} from "@/lib/grants/rollbackUtils";
 import type { Character } from "@/types/character";
 import {
   CHARACTERISTICS,
   type Characteristic,
   isAbilitySchoolId,
 } from "@/types/enums";
-import type { UnifiedGrantEffects } from "@/types/grants/unified";
+import type {
+  UnifiedGrantBundle,
+  UnifiedGrantEffects,
+} from "@/types/grants/unified";
 import { produce } from "immer";
 
 const withAddedGrantSource = (
@@ -149,3 +159,144 @@ export const applyUnifiedGrantEffectsToCharacter = (
       }
     }
   });
+
+// Why: every active grant should update visible character state and the rollback
+// ledger together; this prevents new grant sources from forgetting one side.
+export const applyUnifiedGrantBundleToCharacter = (
+  character: Character,
+  bundle: UnifiedGrantBundle,
+): Character => {
+  const withEffects = applyUnifiedGrantEffectsToCharacter(
+    character,
+    bundle.effects,
+    bundle.sourceId,
+  );
+
+  return {
+    ...withEffects,
+    grantLedger: applyGrantBundle(withEffects.grantLedger, bundle),
+  };
+};
+
+// Why: rollback must mirror bundle application for every grant field; keeping it
+// here avoids path/talent/quest-specific rollback drift when new effects exist.
+export const rollbackUnifiedGrantSourceFromCharacter = (
+  character: Character,
+  sourceId: string,
+): Character => {
+  const previousLedger = character.grantLedger;
+  const rolledBackLedger = rollbackSource(previousLedger, sourceId);
+
+  return produce(character, (draft) => {
+    draft.grantLedger = rolledBackLedger;
+
+    for (const [key, sourceMap] of Object.entries(previousLedger.statBonuses)) {
+      if (!CHARACTERISTICS.includes(key as Characteristic)) continue;
+      const sourceAmount = sourceMap?.[sourceId] ?? 0;
+      if (!sourceAmount) continue;
+      draft.characteristics[key as Characteristic].bonus -= sourceAmount;
+    }
+
+    const healthSourceBonus =
+      previousLedger.resourceMaxBonuses.health?.[sourceId] ?? 0;
+    const energySourceBonus =
+      previousLedger.resourceMaxBonuses.energy?.[sourceId] ?? 0;
+    const staminaSourceBonus =
+      previousLedger.resourceMaxBonuses.stamina?.[sourceId] ?? 0;
+    const prepResourceSourceBonus =
+      previousLedger.resourceMaxBonuses.preparationPoints?.[sourceId] ?? 0;
+    const destinySourceBonus =
+      previousLedger.resourceMaxBonuses.destinyPoints?.[sourceId] ?? 0;
+
+    if (healthSourceBonus) draft.resources.maxHealthBonus -= healthSourceBonus;
+    if (energySourceBonus) draft.resources.maxEnergyBonus -= energySourceBonus;
+    if (staminaSourceBonus) {
+      draft.resources.maxStaminaBonus -= staminaSourceBonus;
+    }
+    if (destinySourceBonus) {
+      draft.resources.destinyPoints = Math.max(
+        0,
+        draft.resources.destinyPoints - destinySourceBonus,
+      );
+    }
+
+    const prepPointsSourceBonus =
+      previousLedger.pointsBonuses.preparationPoints?.[sourceId] ?? 0;
+    if (prepResourceSourceBonus || prepPointsSourceBonus) {
+      draft.resources.preparationPoints = Math.max(
+        0,
+        draft.resources.preparationPoints -
+          prepResourceSourceBonus -
+          prepPointsSourceBonus,
+      );
+    }
+
+    const armorSourceBonus = previousLedger.armorBonuses[sourceId] ?? 0;
+    if (armorSourceBonus) {
+      draft.combatStats.armorBonusFromTalents -= armorSourceBonus;
+    }
+
+    const triumfSourceBonus =
+      previousLedger.pointsBonuses.triumfBaseline?.[sourceId] ?? 0;
+    const freeBasicPuSourceBonus =
+      previousLedger.pointsBonuses.freeBasicPu?.[sourceId] ?? 0;
+    if (triumfSourceBonus) {
+      draft.talentPointBonuses.triumfBaseline -= triumfSourceBonus;
+    }
+    if (freeBasicPuSourceBonus) {
+      draft.talentPointBonuses.freeBasicPu -= freeBasicPuSourceBonus;
+    }
+
+    for (const [skillKey, sourceMap] of Object.entries(
+      previousLedger.skillRankGrantsByKey,
+    )) {
+      if (!(sourceId in (sourceMap ?? {}))) continue;
+      const oldMaxRank = maxSourceValue(sourceMap);
+      const nextMaxRank = maxSourceValue(
+        rolledBackLedger.skillRankGrantsByKey[skillKey],
+      );
+      const currentRank = draft.skills[skillKey]?.rank ?? 0;
+      if (currentRank !== oldMaxRank) continue;
+
+      const previousRank =
+        previousLedger.skillPreviousRanksBySource[sourceId]?.[skillKey];
+      if (typeof previousRank === "number") {
+        if (previousRank <= 0) {
+          delete draft.skills[skillKey];
+          continue;
+        }
+        draft.skills[skillKey] = { rank: previousRank };
+        continue;
+      }
+
+      if (nextMaxRank <= 0) {
+        delete draft.skills[skillKey];
+        continue;
+      }
+      draft.skills[skillKey] = { rank: nextMaxRank };
+    }
+
+    for (const [skillKey, sourceMap] of Object.entries(
+      previousLedger.skillChanceBonusesByKey,
+    )) {
+      const sourceAmount = sourceMap?.[sourceId] ?? 0;
+      if (!sourceAmount) continue;
+      const nextValue =
+        (draft.skillChanceBonusesByKey[skillKey] ?? 0) - sourceAmount;
+      if (!nextValue) {
+        delete draft.skillChanceBonusesByKey[skillKey];
+        continue;
+      }
+      draft.skillChanceBonusesByKey[skillKey] = nextValue;
+    }
+
+    draft.abilities.abilities = rebuildAbilitiesFromOwnership(
+      [...draft.abilities.abilities],
+      rolledBackLedger.abilityOwnershipById,
+    );
+    draft.abilities.unlockedClassAbilitySchools =
+      unlockedSchoolsFromLedger(rolledBackLedger);
+    draft.abilities.unlockedClassAbilityCircles =
+      unlockedSchoolCirclesFromLedger(rolledBackLedger);
+  });
+};

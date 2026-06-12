@@ -1,25 +1,13 @@
 import type { ClassAbilityDefinition } from "@/data/abilities/classes/classAbilityBook";
 import type { PathAbilityDefinition } from "@/data/abilities/paths";
-import type { AbilitySchoolId, Characteristic } from "@/types/enums";
-import type {
-  UnifiedAlchemyFreeRecipeSlotGrant,
-  UnifiedResourceMaxBonuses,
-  UnifiedSelectableStatGrant,
-  UnifiedSkillRankInput,
-} from "@/types/grants/unified";
+import type { UnifiedGrantInput } from "@/types/grants/unified";
 
 // Why: these types intentionally store IDs and selections only; labels/prompts
 // are derived at runtime to avoid stale duplicated persisted data.
 
-export interface PathDecisionOptionGrant {
-  statBonuses?: Partial<Record<Characteristic, number>>;
-  selectedCharacteristicBonuses?: UnifiedSelectableStatGrant[];
-  skillRanks?: UnifiedSkillRankInput[];
-  abilities?: Array<ClassAbilityDefinition | PathAbilityDefinition>;
-  abilitySchoolUnlocks?: AbilitySchoolId[];
-  alchemyFreeRecipeSlots?: UnifiedAlchemyFreeRecipeSlotGrant[];
-  resourceMaxBonuses?: UnifiedResourceMaxBonuses;
-}
+export type PathDecisionOptionGrant = UnifiedGrantInput<
+  ClassAbilityDefinition | PathAbilityDefinition
+>;
 
 export interface PathDecisionParameter {
   parameterId: string;

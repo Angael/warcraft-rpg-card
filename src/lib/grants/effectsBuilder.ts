@@ -15,37 +15,15 @@ import {
 } from "@/types/enums";
 import type {
   UnifiedAlchemyRecipeCircle,
+  UnifiedGrantAbilityInput,
   UnifiedGrantEffects,
+  UnifiedGrantInput,
   UnifiedPointsBonuses,
   UnifiedResourceMaxBonuses,
-  UnifiedSkillRankInput,
 } from "@/types/grants/unified";
 
-export interface UnifiedOptionGrantInput {
-  statBonuses?: Partial<Record<Characteristic, number>>;
-  selectedCharacteristicBonuses?: Array<{
-    parameterId: string;
-    amount: number;
-  }>;
-  skillRanks?: UnifiedSkillRankInput[];
-  skillChanceBonuses?: Array<{
-    skillKey: string;
-    amount: number;
-  }>;
-  resourceMaxBonuses?: UnifiedResourceMaxBonuses;
-  armorBonus?: number;
-  abilities?: Array<{ id: string }>;
-  abilitySchoolUnlocks?: string[];
-  abilitySchoolCircleUnlocks?: Array<{
-    schoolId: string;
-    circle: number;
-  }>;
-  alchemyFreeRecipeSlots?: Array<{
-    circle: number;
-    count: number;
-  }>;
-  pointsBonuses?: UnifiedPointsBonuses;
-}
+export type UnifiedOptionGrantInput<AbilityInput = UnifiedGrantAbilityInput> =
+  UnifiedGrantInput<AbilityInput>;
 
 const isCharacteristic = (value: string): value is Characteristic =>
   CHARACTERISTICS.includes(value as Characteristic);
@@ -213,54 +191,4 @@ export const buildUnifiedEffectsFromOptionGrants = (
   }
 
   return compactEffects(effects);
-};
-
-// Why: path decisions can combine multiple selected options into one source
-// bundle; this keeps merge semantics consistent with builder output.
-export const mergeUnifiedGrantEffects = (
-  target: UnifiedGrantEffects,
-  source: UnifiedGrantEffects,
-): UnifiedGrantEffects => {
-  const merged: UnifiedGrantEffects = {
-    statBonuses: { ...(target.statBonuses ?? {}) },
-    skillRanks: [...(target.skillRanks ?? [])],
-    skillChanceBonuses: [...(target.skillChanceBonuses ?? [])],
-    abilities: [...(target.abilities ?? [])],
-    abilitySchoolUnlocks: [...(target.abilitySchoolUnlocks ?? [])],
-    abilitySchoolCircleUnlocks: [...(target.abilitySchoolCircleUnlocks ?? [])],
-    alchemyFreeRecipeSlots: [...(target.alchemyFreeRecipeSlots ?? [])],
-    resourceMaxBonuses: { ...(target.resourceMaxBonuses ?? {}) },
-    pointsBonuses: { ...(target.pointsBonuses ?? {}) },
-    armorBonus: target.armorBonus ?? 0,
-  };
-
-  for (const [key, value] of Object.entries(source.statBonuses ?? {})) {
-    addStatBonus(merged.statBonuses ?? {}, key as Characteristic, value ?? 0);
-  }
-  for (const [key, value] of Object.entries(source.resourceMaxBonuses ?? {})) {
-    addResourceBonus(
-      merged.resourceMaxBonuses ?? {},
-      key as keyof UnifiedResourceMaxBonuses,
-      value ?? 0,
-    );
-  }
-  for (const [key, value] of Object.entries(source.pointsBonuses ?? {})) {
-    addPointBonus(
-      merged.pointsBonuses ?? {},
-      key as keyof UnifiedPointsBonuses,
-      value ?? 0,
-    );
-  }
-
-  merged.skillRanks?.push(...(source.skillRanks ?? []));
-  merged.skillChanceBonuses?.push(...(source.skillChanceBonuses ?? []));
-  merged.abilities?.push(...(source.abilities ?? []));
-  merged.abilitySchoolUnlocks?.push(...(source.abilitySchoolUnlocks ?? []));
-  merged.abilitySchoolCircleUnlocks?.push(
-    ...(source.abilitySchoolCircleUnlocks ?? []),
-  );
-  merged.alchemyFreeRecipeSlots?.push(...(source.alchemyFreeRecipeSlots ?? []));
-  merged.armorBonus = (merged.armorBonus ?? 0) + (source.armorBonus ?? 0);
-
-  return compactEffects(merged);
 };

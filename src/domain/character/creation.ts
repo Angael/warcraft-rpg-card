@@ -13,8 +13,7 @@ import type {
   RaceStartingData,
 } from "@/data/starting/raceStartingData";
 import { buildPathDecisionId } from "@/lib/classPathDecisions";
-import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
-import { applyGrantBundle } from "@/lib/grants/engine";
+import { applyUnifiedGrantBundleToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import {
   clampSkillRank,
   getSkillNameByKey,
@@ -155,21 +154,11 @@ const applyCreationEffects = (
   character: Character,
   effects: UnifiedGrantEffects,
   sourceId: string,
-): Character => {
-  const withEffects = applyUnifiedGrantEffectsToCharacter(
-    character,
-    effects,
+): Character =>
+  applyUnifiedGrantBundleToCharacter(character, {
     sourceId,
-  );
-
-  return {
-    ...withEffects,
-    grantLedger: applyGrantBundle(withEffects.grantLedger, {
-      sourceId,
-      effects,
-    }),
-  };
-};
+    effects,
+  });
 
 const toAbilityIds = (entries: readonly { id?: string }[]): string[] =>
   entries
