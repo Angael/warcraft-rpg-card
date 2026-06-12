@@ -16,13 +16,9 @@ import {
 } from "@/types/enums";
 
 export interface ClassAbilityBookEntry extends ClassAbilityDefinition {
+  schoolId: AbilitySchoolId;
   school: string;
 }
-
-const normalizeLabel = (value: unknown): string => {
-  if (typeof value !== "string") return "";
-  return value.trim().toLocaleLowerCase("pl-PL");
-};
 
 const getClassSchoolIds = (classId: string): readonly AbilitySchoolId[] => {
   if (!isClassId(classId)) return [];
@@ -34,6 +30,7 @@ const flattenSchoolAbilities = (
 ): ClassAbilityBookEntry[] =>
   Object.values(school.abilities).map((ability) => ({
     ...ability,
+    schoolId: school.id,
     school: school.name,
   }));
 
@@ -43,9 +40,8 @@ const dedupeAbilities = (
   const seen = new Set<string>();
   const deduped: ClassAbilityBookEntry[] = [];
   for (const entry of entries) {
-    const key = `${normalizeLabel(entry.school)}::${normalizeLabel(entry.name)}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+    if (seen.has(entry.id)) continue;
+    seen.add(entry.id);
     deduped.push(entry);
   }
   return deduped;

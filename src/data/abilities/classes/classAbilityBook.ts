@@ -1,7 +1,9 @@
+import type { AbilitySchoolId } from "@/types/enums";
 import { CLASS_ABILITY_SCHOOL_IDS_BY_CLASS } from "./classSchoolMap";
 import type { ClassAbilityDefinition } from "./types";
 
 export interface ClassAbilityBookEntry extends ClassAbilityDefinition {
+  schoolId: AbilitySchoolId;
   school: string;
 }
 

@@ -140,7 +140,7 @@ interface CreateCharacterFromWizardInput {
   selectedPathDefinitionPathId: ClassPathId | "";
   baseCharacteristics: Record<Characteristic, number | null>;
   chosenStat: string;
-  chosenAbility: string;
+  chosenAbilityId: string;
   advancedChoiceIdx: number;
   raceData: RaceEntry | null;
   raceAbilityBook: RaceAbilityBook | null;
@@ -191,6 +191,11 @@ export const createCharacterFromWizardInput = (
     };
   }
 
+  const selectedClassAbility =
+    input.classStarterAbilities.choiceGroup.find(
+      (ability) => ability.id === input.chosenAbilityId,
+    ) ?? null;
+
   character = {
     ...character,
     name: input.characterName.trim() || "Nowy Bohater",
@@ -206,7 +211,8 @@ export const createCharacterFromWizardInput = (
     characteristics: updatedCharacteristics,
     classCreationChoices: {
       chosenStat: input.chosenStat,
-      chosenAbility: input.chosenAbility,
+      chosenAbilityId: selectedClassAbility?.id ?? "",
+      chosenAbility: selectedClassAbility?.name ?? "",
       advancedSkillPackage: input.classStartingData?.advancedSkillChoice
         ? (
             input.classStartingData.advancedSkillChoice.options[
@@ -280,9 +286,9 @@ export const createCharacterFromWizardInput = (
     const classAbilityIds = input.classStarterAbilities.alwaysGranted.map(
       (ability) => ability.id,
     );
-    if (input.chosenAbility) {
+    if (input.chosenAbilityId) {
       const chosen = input.classStarterAbilities.choiceGroup.find(
-        (ability) => ability.name === input.chosenAbility,
+        (ability) => ability.id === input.chosenAbilityId,
       );
       if (chosen) classAbilityIds.push(chosen.id);
     }

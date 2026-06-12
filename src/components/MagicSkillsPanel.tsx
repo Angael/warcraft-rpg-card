@@ -1,22 +1,21 @@
 import { UiTile } from "@/components/UiTile";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { TileValuePill } from "@/components/ui/TileValuePill";
-import { CLASS_NAME } from "@/data/classes";
 import {
-  CLASS_BUM_FORMULA_BY_CLASS,
+  CLASS_BUM_FORMULA_BY_CLASS_ID,
   calculateClassBUM,
   calculateUM,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { isClassId } from "@/types/enums";
 import { Badge, Group, NumberInput, Stack, Text } from "@mantine/core";
 import { WandSparkles } from "lucide-react";
 import { memo } from "react";
 
 export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const classId = useCharacterStore((state) => state.character.classId);
-  const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
   const skills = useCharacterStore((state) => state.character.skills);
   const bumBonusFromEquipment = useCharacterStore(
     (state) => state.character.abilities.bumBonusFromEquipment,
@@ -35,17 +34,13 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const smRank = getSkillRankByName(skills, "Sztuka Magiczna (SM)");
   const smFromRank = smRank * 10;
 
-  const knownClassName = (
-    Object.keys(CLASS_BUM_FORMULA_BY_CLASS) as Array<
-      keyof typeof CLASS_BUM_FORMULA_BY_CLASS
-    >
-  ).find((className) => className === characterClass);
-  const baseBUM = knownClassName
-    ? calculateClassBUM(knownClassName, spt, cha, sta, intValue)
+  const knownClassId = isClassId(classId) ? classId : null;
+  const baseBUM = knownClassId
+    ? calculateClassBUM(knownClassId, spt, cha, sta, intValue)
     : 0;
   const umValue = calculateUM(baseBUM, smRank, bumBonusFromEquipment || 0);
-  const bumFormula = knownClassName
-    ? CLASS_BUM_FORMULA_BY_CLASS[knownClassName]
+  const bumFormula = knownClassId
+    ? CLASS_BUM_FORMULA_BY_CLASS_ID[knownClassId]
     : "Brak wzoru dla tej klasy";
 
   return (

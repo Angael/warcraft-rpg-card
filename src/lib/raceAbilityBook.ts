@@ -70,6 +70,16 @@ export const getOriginId = (
 const getRaceBookEntry = (raceId: string): RaceAbilityBook | null =>
   RACE_ABILITY_BOOK_BY_ID[raceId] ?? null;
 
+export const getRaceOriginById = (
+  raceId: string,
+  originId: string,
+): RaceOriginAbilityBook | null => {
+  const entry = getRaceBookEntry(raceId);
+  if (!entry || !originId.trim()) return null;
+
+  return entry.origins.find((origin) => origin.originId === originId) ?? null;
+};
+
 export const getRaceOrigins = (raceId: string): string[] => {
   const entry = getRaceBookEntry(raceId);
   if (!entry) return [];

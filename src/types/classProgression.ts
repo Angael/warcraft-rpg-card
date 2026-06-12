@@ -59,6 +59,7 @@ export interface PathDecisionRecord {
 
 export interface ClassCreationChoices {
   chosenStat: string;
+  chosenAbilityId: string;
   chosenAbility: string;
   advancedSkillPackage: string;
   freePUBasic: number;

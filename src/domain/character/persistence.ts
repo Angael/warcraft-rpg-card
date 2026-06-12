@@ -15,6 +15,7 @@ import {
   getPathDecisionForLevel,
   replacePathDecisionRecord,
 } from "@/lib/classPathDecisions";
+import { getOriginId } from "@/lib/raceAbilityBook";
 import {
   getTalentDecisionForTier,
   replaceTalentDecisionRecord,
@@ -327,11 +328,16 @@ export const applyDerivedFields = (character: Character): Character => {
   const intValue = getCharacteristicTotal(character.characteristics, "INT");
   const level = character.experience.level;
   const size = normalizeSize(character.physicalAttributes.size);
-  const classCreationChoices = character.classCreationChoices ?? {
+  const rawClassCreationChoices = character.classCreationChoices ?? {
     chosenStat: "",
+    chosenAbilityId: "",
     chosenAbility: "",
     advancedSkillPackage: "",
     freePUBasic: 0,
+  };
+  const classCreationChoices = {
+    ...rawClassCreationChoices,
+    chosenAbilityId: rawClassCreationChoices.chosenAbilityId ?? "",
   };
   const pathDecisionHistory = Array.isArray(character.pathDecisionHistory)
     ? character.pathDecisionHistory.map((record) =>
@@ -389,7 +395,11 @@ export const applyDerivedFields = (character: Character): Character => {
 
   const resolvedClassId = character.classId?.trim() ?? "";
   const resolvedRaceId = character.raceId?.trim() ?? "";
-  const resolvedOriginId = character.originId?.trim() ?? "";
+  const rawOriginId = character.originId?.trim() ?? "";
+  const resolvedOriginId =
+    (resolvedRaceId && rawOriginId
+      ? getOriginId(resolvedRaceId, rawOriginId)
+      : null) ?? rawOriginId;
   const resolvedPathId =
     character.pathId?.trim() || character.classPathId?.trim() || "";
   const normalizedGrantLedger = normalizeGrantLedger(character.grantLedger);

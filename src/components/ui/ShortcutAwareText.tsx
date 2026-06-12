@@ -1,10 +1,5 @@
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { CLASS_NAME } from "@/data/classes";
-import {
-  CLASS_BUM_FORMULA_BY_CLASS,
-  calculateClassBUM,
-  calculateUM,
-} from "@/lib/calculations";
+import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import {
   ADVANCED_SHORTCUT_NAMES,
   type ShortcutToken,
@@ -17,7 +12,11 @@ import {
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
+import {
+  CHARACTERISTIC_NAMES,
+  type Characteristic,
+  isClassId,
+} from "@/types/enums";
 import { Text } from "@mantine/core";
 import { memo } from "react";
 
@@ -38,18 +37,12 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
   );
 
   const getUMValue = (): number => {
-    const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
-    const knownClassName = (
-      Object.keys(CLASS_BUM_FORMULA_BY_CLASS) as Array<
-        keyof typeof CLASS_BUM_FORMULA_BY_CLASS
-      >
-    ).find((cn) => cn === characterClass);
-    if (!knownClassName) return 0;
+    if (!isClassId(classId)) return 0;
     const spt = getCharacteristicTotal("SPT");
     const cha = getCharacteristicTotal("CHA");
     const sta = getCharacteristicTotal("STA");
     const intValue = getCharacteristicTotal("INT");
-    const baseBUM = calculateClassBUM(knownClassName, spt, cha, sta, intValue);
+    const baseBUM = calculateClassBUM(classId, spt, cha, sta, intValue);
     const smRank = getSkillRankByName(skills, "Sztuka Magiczna (SM)");
     return calculateUM(baseBUM, smRank, bumBonusFromEquipment || 0);
   };

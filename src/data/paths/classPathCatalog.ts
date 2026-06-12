@@ -205,12 +205,11 @@ export const CLASS_PATH_IDS_BY_CLASS: Record<ClassId, readonly ClassPathId[]> =
     ],
   };
 
-export const CLASS_PATH_ID_BY_CLASS_AND_PATH = Object.values(
+export const CLASS_PATH_ID_BY_CLASS_AND_PATH = Object.entries(
   CLASS_PATH_IDS_BY_CLASS,
-)
-  .flat()
-  .reduce<Record<string, ClassPathId>>((acc, classPathId) => {
-    const [classId] = classPathId.split("_");
+).reduce<Record<string, ClassPathId>>((acc, [classId, classPathIds]) => {
+  for (const classPathId of classPathIds) {
     acc[`${classId}::${classPathId}`] = classPathId;
-    return acc;
-  }, {});
+  }
+  return acc;
+}, {});

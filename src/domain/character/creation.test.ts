@@ -99,7 +99,7 @@ describe("character creation helpers", () => {
       selectedPathDefinitionPathId: pathId,
       baseCharacteristics: createInitialBaseCharacteristics(true),
       chosenStat: "STA",
-      chosenAbility: "",
+      chosenAbilityId: "",
       advancedChoiceIdx: 0,
       raceData: getRaceStartingData(raceId),
       raceAbilityBook: raceBook,
@@ -120,5 +120,42 @@ describe("character creation helpers", () => {
       ),
     ).toBe(true);
     expect(character.skills.atletyka.rank).toBe(2);
+  });
+
+  it("uses class starter ability ids for pick-one grants", () => {
+    const raceId = RACE_ID.ludzie;
+    const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
+    const classId = CLASS_ID.paladyn;
+    const pathId = CLASS_PATH_ID.paladyn_rycerz_srebrnej_dloni;
+    const chosenAbilityId = "school:pomsta:cios_krzyzowca";
+
+    const character = createCharacterFromWizardInput({
+      characterName: "Turalyon",
+      selectedRace: raceId,
+      originId,
+      selectedClass: classId,
+      selectedPath: pathId,
+      selectedPathDefinitionPathId: "",
+      baseCharacteristics: createInitialBaseCharacteristics(true),
+      chosenStat: "STA",
+      chosenAbilityId,
+      advancedChoiceIdx: 0,
+      raceData: getRaceStartingData(raceId),
+      raceAbilityBook: getRaceAbilityBook(raceId),
+      originData: getOriginStartingData(raceId, originId),
+      originAbilities: [],
+      classStartingData: getClassStartingData(classId),
+      classStarterAbilities: getClassStarterAbilities(classId),
+      level1PathDecision: null,
+    });
+
+    expect(character.classCreationChoices.chosenAbilityId).toBe(
+      chosenAbilityId,
+    );
+    expect(
+      character.abilities.abilities.some(
+        (ability) => ability.abilityId === chosenAbilityId,
+      ),
+    ).toBe(true);
   });
 });
