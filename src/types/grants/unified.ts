@@ -1,5 +1,15 @@
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
 
+export type GrantSourceId = string;
+export type AbilityId = string;
+export type SkillKey = string;
+export type SourceValueMap = Record<GrantSourceId, number>;
+export type SkillSourceValueLedger = Record<SkillKey, SourceValueMap>;
+export type SourceSkillValueLedger = Record<
+  GrantSourceId,
+  Record<SkillKey, number>
+>;
+
 export type GrantSourceKind =
   | "race"
   | "origin"
@@ -9,26 +19,26 @@ export type GrantSourceKind =
 
 export interface GrantSourceRef {
   kind: GrantSourceKind;
-  id: string;
+  id: GrantSourceId;
 }
 
 export interface UnifiedAbilityGrant {
-  abilityId: string;
+  abilityId: AbilityId;
 }
 
 export interface UnifiedSkillRankGrant {
-  skillKey: string;
+  skillKey: SkillKey;
   rank: number;
   previousRank?: number;
 }
 
 export interface UnifiedSkillRankInput {
-  skillKey: string;
+  skillKey: SkillKey;
   rank: number;
 }
 
 export interface UnifiedSkillChanceGrant {
-  skillKey: string;
+  skillKey: SkillKey;
   amount: number;
 }
 
@@ -78,17 +88,17 @@ export interface UnifiedGrantEffects {
 }
 
 export interface UnifiedGrantBundle {
-  sourceId: string;
+  sourceId: GrantSourceId;
   effects: UnifiedGrantEffects;
 }
 
 export type SourceNumericLedger<T extends string> = Partial<
-  Record<T, Record<string, number>>
+  Record<T, SourceValueMap>
 >;
 
 export interface AbilityOwnershipLedgerEntry {
   bought: boolean;
-  grantedBySourceIds: string[];
+  grantedBySourceIds: GrantSourceId[];
 }
 
 export interface GrantLedger {
@@ -97,31 +107,33 @@ export interface GrantLedger {
   statBonuses: SourceNumericLedger<Characteristic>;
   // Why: skill rank grants are "max wins", so each source must keep its offered
   // rank to recompute correctly after rollback.
-  skillRankGrantsByKey: Record<string, Record<string, number>>;
+  skillRankGrantsByKey: SkillSourceValueLedger;
   // Why: skill rank grants can upgrade existing non-grant rank; rollback needs
   // to restore exact previous rank for that source when it is removed.
-  skillPreviousRanksBySource: Record<string, Record<string, number>>;
+  skillPreviousRanksBySource: SourceSkillValueLedger;
   // Why: skill chance is additive and must support overlap-safe rollback.
-  skillChanceBonusesByKey: Record<string, Record<string, number>>;
+  skillChanceBonusesByKey: SkillSourceValueLedger;
   // Why: resource caps and point pools can be affected by many grants at once.
   resourceMaxBonuses: SourceNumericLedger<
     "health" | "energy" | "stamina" | "preparationPoints" | "destinyPoints"
   >;
-  armorBonuses: Record<string, number>;
+  armorBonuses: SourceValueMap;
   pointsBonuses: SourceNumericLedger<
     "triumfBaseline" | "preparationPoints" | "freeBasicPu"
   >;
   // Why: abilities can be both bought and granted by multiple sources; this
   // tracks ownership to preserve/refund correctly on source changes.
-  abilityOwnershipById: Record<string, AbilityOwnershipLedgerEntry>;
+  abilityOwnershipById: Record<AbilityId, AbilityOwnershipLedgerEntry>;
   // Why: school unlocks/circles overlap between sources; keeping source sets
   // makes rollback deterministic.
-  abilitySchoolUnlocksBySchool: Partial<Record<AbilitySchoolId, string[]>>;
+  abilitySchoolUnlocksBySchool: Partial<
+    Record<AbilitySchoolId, GrantSourceId[]>
+  >;
   abilitySchoolCircleUnlocksBySchool: Partial<
-    Record<AbilitySchoolId, Record<string, number>>
+    Record<AbilitySchoolId, SourceValueMap>
   >;
   alchemyFreeRecipeSlotsByCircle: Partial<
-    Record<UnifiedAlchemyRecipeCircle, Record<string, number>>
+    Record<UnifiedAlchemyRecipeCircle, SourceValueMap>
   >;
 }
 

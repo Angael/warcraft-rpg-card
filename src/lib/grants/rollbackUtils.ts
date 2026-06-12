@@ -4,12 +4,10 @@
  * Keep out: source data definitions and UI-only helpers.
  */
 import { type AbilitySchoolId, isAbilitySchoolId } from "@/types/enums";
-import type { GrantLedger } from "@/types/grants/unified";
+import type { GrantLedger, SourceValueMap } from "@/types/grants/unified";
 import type { Ability } from "@/types/schemas/abilities";
 
-export const maxSourceValue = (
-  sourceMap: Record<string, number> | undefined,
-): number =>
+export const maxSourceValue = (sourceMap: SourceValueMap | undefined): number =>
   Object.values(sourceMap ?? {}).reduce(
     (max, value) => (value > max ? value : max),
     0,
