@@ -23,6 +23,13 @@ export interface AbilityBookSchoolTab {
   label: string;
 }
 
+export interface AbilityBookCircleGroup {
+  circleKey: string;
+  circleLabel: string;
+  circle: number | null;
+  candidates: AbilityBookCandidate[];
+}
+
 export const getAbilityBookSchoolTabs = (
   candidates: readonly AbilityBookCandidate[],
 ): AbilityBookSchoolTab[] => {
@@ -40,5 +47,65 @@ export const getAbilityBookSchoolTabs = (
 
   return Array.from(tabsById.values()).sort((a, b) =>
     a.label.localeCompare(b.label, "pl"),
+  );
+};
+
+const getCircleKey = (circle: number | null): string =>
+  circle === null ? "no-circle" : `circle:${circle}`;
+
+const getCircleLabel = (circle: number | null): string =>
+  circle === null ? "Bez kręgu" : `Krąg ${circle}`;
+
+export const getAbilityBookCircleGroups = (
+  candidates: readonly AbilityBookCandidate[],
+): AbilityBookCircleGroup[] => {
+  const groupsByCircle = new Map<string, AbilityBookCircleGroup>();
+
+  for (const candidate of candidates) {
+    const circle = candidate.krag ?? null;
+    const circleKey = getCircleKey(circle);
+    const existingGroup = groupsByCircle.get(circleKey);
+
+    if (existingGroup) {
+      existingGroup.candidates.push(candidate);
+      continue;
+    }
+
+    groupsByCircle.set(circleKey, {
+      circleKey,
+      circleLabel: getCircleLabel(circle),
+      circle,
+      candidates: [candidate],
+    });
+  }
+
+  return Array.from(groupsByCircle.values()).sort((left, right) => {
+    if (left.circle === null && right.circle === null) return 0;
+    if (left.circle === null) return 1;
+    if (right.circle === null) return -1;
+    return left.circle - right.circle;
+  });
+};
+
+export const getAbilityBookCircleGroupsBySchool = (
+  candidates: readonly AbilityBookCandidate[],
+  schoolIds: readonly AbilitySchoolId[],
+): Map<AbilitySchoolId, AbilityBookCircleGroup[]> => {
+  const candidatesBySchool = new Map<AbilitySchoolId, AbilityBookCandidate[]>(
+    schoolIds.map((schoolId) => [schoolId, []]),
+  );
+
+  for (const candidate of candidates) {
+    if (!candidate.schoolId || !candidatesBySchool.has(candidate.schoolId)) {
+      continue;
+    }
+    candidatesBySchool.get(candidate.schoolId)?.push(candidate);
+  }
+
+  return new Map(
+    schoolIds.map((schoolId) => [
+      schoolId,
+      getAbilityBookCircleGroups(candidatesBySchool.get(schoolId) ?? []),
+    ]),
   );
 };
