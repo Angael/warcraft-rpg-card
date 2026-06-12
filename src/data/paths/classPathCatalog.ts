@@ -205,11 +205,7 @@ export const CLASS_PATH_IDS_BY_CLASS: Record<ClassId, readonly ClassPathId[]> =
     ],
   };
 
-export const CLASS_PATH_ID_BY_CLASS_AND_PATH = Object.entries(
-  CLASS_PATH_IDS_BY_CLASS,
-).reduce<Record<string, ClassPathId>>((acc, [classId, classPathIds]) => {
-  for (const classPathId of classPathIds) {
-    acc[`${classId}::${classPathId}`] = classPathId;
-  }
-  return acc;
-}, {});
+export const hasClassPath = (
+  classId: ClassId,
+  classPathId: ClassPathId,
+): boolean => CLASS_PATH_IDS_BY_CLASS[classId].includes(classPathId);

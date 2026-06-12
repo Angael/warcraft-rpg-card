@@ -1,5 +1,9 @@
-import { CLASS_PATH_IDS_BY_CLASS } from "@/data/paths/classPathCatalog";
+import {
+  CLASS_PATH_IDS_BY_CLASS,
+  hasClassPath,
+} from "@/data/paths/classPathCatalog";
 import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
+import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 
 describe("CLASS_PATH_DEFINITIONS coverage", () => {
@@ -61,5 +65,14 @@ describe("CLASS_PATH_DEFINITIONS coverage", () => {
       mismatches,
       `Class path definitions assigned to the wrong class:\n${mismatches.join("\n")}`,
     ).toEqual([]);
+  });
+
+  it("resolves class path membership from canonical ids", () => {
+    expect(
+      hasClassPath(CLASS_ID.wojownik, CLASS_PATH_ID.wojownik_gladiator),
+    ).toBe(true);
+    expect(hasClassPath(CLASS_ID.druid, CLASS_PATH_ID.wojownik_gladiator)).toBe(
+      false,
+    );
   });
 });

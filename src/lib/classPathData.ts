@@ -3,6 +3,7 @@
  * Use in: path decision logic and screens that need a concrete path definition.
  * Keep out: raw path metadata and UI-specific formatting.
  */
+import { hasClassPath } from "@/data/paths/classPathCatalog";
 import {
   CLASS_PATH_DEFINITIONS,
   type ClassPathDefinition,
@@ -20,8 +21,9 @@ export const getClassPathDefinition = (
   classId: string,
   pathId: string,
 ): ClassPathDefinition | null => {
-  if (!isClassId(classId)) return null;
-  const definition = getClassPathDefinitionById(pathId);
+  if (!isClassId(classId) || !isClassPathId(pathId)) return null;
+  if (!hasClassPath(classId, pathId)) return null;
+  const definition = CLASS_PATH_DEFINITIONS[pathId] ?? null;
   if (!definition) return null;
   return definition.classId === classId ? definition : null;
 };
