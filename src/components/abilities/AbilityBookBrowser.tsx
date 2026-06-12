@@ -1,4 +1,8 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
+import type {
+  AbilityBookCandidate,
+  AbilityBookSchoolTab,
+} from "@/domain/abilities/book";
 import { getAbilityIdentityKey } from "@/domain/abilities/editor";
 import {
   Badge,
@@ -13,17 +17,7 @@ import {
 } from "@mantine/core";
 import { memo } from "react";
 
-export interface AbilityBookCandidate {
-  id?: string;
-  sourceType: "race" | "class";
-  sourceLabel: string;
-  name: string;
-  description: string;
-  isPassive: boolean;
-  puCost: number | null;
-  krag: number | null;
-  school: string | null;
-}
+export type { AbilityBookCandidate } from "@/domain/abilities/book";
 
 interface AbilityCircleGroup {
   circle: string;
@@ -97,14 +91,14 @@ const AbilityBookItem = memo(function AbilityBookItem({
 });
 
 const AbilityCircleBlock = memo(function AbilityCircleBlock({
-  school,
+  schoolKey,
   circleGroup,
   addedAbilityIdentitySet,
   hoveredBookKey,
   setHoveredBookKey,
   onSelectCandidate,
 }: {
-  school: string;
+  schoolKey: string;
   circleGroup: AbilityCircleGroup;
   addedAbilityIdentitySet: Set<string>;
   hoveredBookKey: string | null;
@@ -117,7 +111,7 @@ const AbilityCircleBlock = memo(function AbilityCircleBlock({
         {circleGroup.circle}
       </Text>
       {circleGroup.candidates.map((candidate, index) => {
-        const key = `${school}-${circleGroup.circle}-${candidate.sourceType}-${candidate.name}-${index}`;
+        const key = `${schoolKey}-${circleGroup.circle}-${getAbilityIdentityKey(candidate.id ?? undefined, candidate.name)}-${index}`;
         const isAlreadyAdded = addedAbilityIdentitySet.has(
           getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
         );
@@ -172,7 +166,7 @@ interface AbilityBookBrowserProps {
   flatBookSearchCandidates: AbilityBookCandidate[];
   filteredRaceBookCandidates: AbilityBookCandidate[];
   filteredClassBookCandidates: AbilityBookCandidate[];
-  schoolTabNames: string[];
+  schoolTabs: AbilityBookSchoolTab[];
   bookTab: string;
   setBookTab: (value: string) => void;
   addedAbilityIdentitySet: Set<string>;
@@ -192,7 +186,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
   flatBookSearchCandidates,
   filteredRaceBookCandidates,
   filteredClassBookCandidates,
-  schoolTabNames,
+  schoolTabs,
   bookTab,
   setBookTab,
   addedAbilityIdentitySet,
@@ -203,11 +197,11 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
   const raceBookCircles = groupCandidatesByCircle(filteredRaceBookCandidates);
 
   const classBookCirclesBySchool = Object.fromEntries(
-    schoolTabNames.map((schoolName) => [
-      schoolName,
+    schoolTabs.map((tab) => [
+      tab.schoolId,
       groupCandidatesByCircle(
         filteredClassBookCandidates.filter(
-          (candidate) => candidate.school === schoolName,
+          (candidate) => candidate.schoolId === tab.schoolId,
         ),
       ),
     ]),
@@ -282,9 +276,9 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
             >
               <Tabs.List>
                 <Tabs.Tab value="race">Rasowe</Tabs.Tab>
-                {schoolTabNames.map((schoolName) => (
-                  <Tabs.Tab key={schoolName} value={schoolName}>
-                    {schoolName}
+                {schoolTabs.map((tab) => (
+                  <Tabs.Tab key={tab.schoolId} value={tab.schoolId}>
+                    {tab.label}
                   </Tabs.Tab>
                 ))}
               </Tabs.List>
@@ -299,7 +293,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
                     raceBookCircles.map((circleGroup) => (
                       <AbilityCircleBlock
                         key={`race-${circleGroup.circle}`}
-                        school="race"
+                        schoolKey="race"
                         circleGroup={circleGroup}
                         addedAbilityIdentitySet={addedAbilityIdentitySet}
                         hoveredBookKey={hoveredBookKey}
@@ -311,20 +305,20 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
                 </Stack>
               </Tabs.Panel>
 
-              {schoolTabNames.map((schoolName) => (
-                <Tabs.Panel key={schoolName} value={schoolName} pt="sm">
+              {schoolTabs.map((tab) => (
+                <Tabs.Panel key={tab.schoolId} value={tab.schoolId} pt="sm">
                   <Stack gap="md">
-                    {(classBookCirclesBySchool[schoolName] ?? []).length ===
+                    {(classBookCirclesBySchool[tab.schoolId] ?? []).length ===
                     0 ? (
                       <Text size="sm" c="dimmed">
                         Brak zdolności w tej szkole dla wybranych filtrów.
                       </Text>
                     ) : (
-                      (classBookCirclesBySchool[schoolName] ?? []).map(
+                      (classBookCirclesBySchool[tab.schoolId] ?? []).map(
                         (circleGroup) => (
                           <AbilityCircleBlock
-                            key={`${schoolName}-${circleGroup.circle}`}
-                            school={schoolName}
+                            key={`${tab.schoolId}-${circleGroup.circle}`}
+                            schoolKey={tab.schoolId}
                             circleGroup={circleGroup}
                             addedAbilityIdentitySet={addedAbilityIdentitySet}
                             hoveredBookKey={hoveredBookKey}

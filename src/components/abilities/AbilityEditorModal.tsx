@@ -3,6 +3,7 @@ import {
   type AbilityBookCandidate,
 } from "@/components/abilities/AbilityBookBrowser";
 import { CLASS_NAME } from "@/data/classes";
+import { getAbilityBookSchoolTabs } from "@/domain/abilities/book";
 import {
   type AbilityDraft,
   createEmptyAbilityDraft,
@@ -19,7 +20,7 @@ import {
   getRaceOrigins,
 } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
-import { CLASS_ID, isAbilitySchoolId } from "@/types/enums";
+import { CLASS_ID } from "@/types/enums";
 import {
   Button,
   Group,
@@ -104,10 +105,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
 
     return classBook.filter((entry) => {
       if (!entry.krag || entry.krag <= 2) return true;
-      const parts = entry.id.split(":");
-      const schoolId = parts[1];
-      if (!schoolId || !isAbilitySchoolId(schoolId)) return true;
-      const unlockedCircle = unlockedClassAbilityCircles[schoolId] ?? 0;
+      const unlockedCircle = unlockedClassAbilityCircles[entry.schoolId] ?? 0;
       return unlockedCircle >= entry.krag;
     });
   }, [classBook, classId, unlockedClassAbilityCircles]);
@@ -126,16 +124,20 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
     const raceCandidates: AbilityBookCandidate[] = raceBook
       ? [
           ...raceBook.baseAbilities.map((entry) => ({
+            ...entry,
             sourceType: "race" as const,
             sourceLabel: "Rasa",
-            ...entry,
+            schoolId: null,
+            school: null,
           })),
           ...raceOriginCandidates.map((entry) => ({
+            ...entry,
             sourceType: "race" as const,
             sourceLabel: selectedOrigin
               ? `Pochodzenie: ${selectedOrigin.originName}`
               : "Pochodzenie",
-            ...entry,
+            schoolId: null,
+            school: null,
           })),
         ]
       : [];
@@ -230,15 +232,8 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
     [filteredBookCandidates],
   );
 
-  const schoolTabNames = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          filteredClassBookCandidates
-            .map((candidate) => candidate.school)
-            .filter((school): school is string => Boolean(school?.trim())),
-        ),
-      ).sort((a, b) => a.localeCompare(b, "pl")),
+  const schoolTabs = useMemo(
+    () => getAbilityBookSchoolTabs(filteredClassBookCandidates),
     [filteredClassBookCandidates],
   );
 
@@ -293,7 +288,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
             flatBookSearchCandidates={flatBookSearchCandidates}
             filteredRaceBookCandidates={filteredRaceBookCandidates}
             filteredClassBookCandidates={filteredClassBookCandidates}
-            schoolTabNames={schoolTabNames}
+            schoolTabs={schoolTabs}
             bookTab={bookTab}
             setBookTab={setBookTab}
             addedAbilityIdentitySet={addedAbilityIdentitySet}
