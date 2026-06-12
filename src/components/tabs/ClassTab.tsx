@@ -26,7 +26,11 @@ import {
   getClassStarterAbilities,
   getClassStartingData,
 } from "@/lib/classStartingData";
-import { getRaceAbilityBook, getRaceOriginsById } from "@/lib/raceAbilityBook";
+import {
+  getRaceAbilityBook,
+  getRaceOriginById,
+  getRaceOriginsById,
+} from "@/lib/raceAbilityBook";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import { getMissingTalentDecisionsUpToLevel } from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
@@ -44,9 +48,6 @@ import {
   Sword,
 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
-
-const normalize = (value: string): string =>
-  value.trim().toLocaleLowerCase("pl-PL");
 
 interface ModalState {
   decision: PendingPathDecision;
@@ -115,17 +116,13 @@ export function ClassTab() {
     if (!raceAbilityBook || !character.originId) {
       return [] as AbilityPreview[];
     }
-    const match = raceAbilityBook.origins.find(
-      (origin) =>
-        origin.originId === character.originId ||
-        normalize(origin.originName) === normalize(characterOrigin),
-    );
+    const match = getRaceOriginById(character.raceId, character.originId);
     return (match?.abilities ?? []).map((entry) => ({
       id: entry.id,
       name: entry.name,
       isPassive: entry.isPassive,
     }));
-  }, [raceAbilityBook, character.originId, characterOrigin]);
+  }, [raceAbilityBook, character.raceId, character.originId]);
   const classStartingData = useMemo(
     () => getClassStartingData(character.classId),
     [character.classId],
@@ -174,7 +171,10 @@ export function ClassTab() {
   const classSummaryAbilities = useMemo(() => {
     if (!classStarterAbilities) return [] as AbilityPreview[];
     const selectedAbility = classStarterAbilities.choiceGroup.find(
-      (ability) => ability.name === classChoices.chosenAbility,
+      (ability) =>
+        ability.id === classChoices.chosenAbilityId ||
+        (!classChoices.chosenAbilityId &&
+          ability.name === classChoices.chosenAbility),
     );
     return [
       ...classStarterAbilities.alwaysGranted.map((ability) => ({
@@ -192,7 +192,11 @@ export function ClassTab() {
           ]
         : []),
     ];
-  }, [classStarterAbilities, classChoices.chosenAbility]);
+  }, [
+    classStarterAbilities,
+    classChoices.chosenAbility,
+    classChoices.chosenAbilityId,
+  ]);
 
   const startingBonusSections = useMemo(() => {
     const sections: Array<{ key: string; content: ReactNode }> = [];

@@ -1,4 +1,5 @@
 import { createDefaultCharacter } from "@/types/character";
+import { ORIGIN_ID, RACE_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import { parseStoredCharacter, toPersistedCharacter } from "./persistence";
 
@@ -37,5 +38,15 @@ describe("character persistence boundary", () => {
     expect(loaded?.notes).toHaveLength(1);
     expect(loaded?.notes[0]?.content).toBe("stara notatka");
     expect(loaded?.scratchNotes).toBe("");
+  });
+
+  it("migrates legacy origin labels to persisted origin IDs", () => {
+    const legacy = createDefaultCharacter();
+    legacy.raceId = RACE_ID.ludzie;
+    legacy.originId = "KRÓLESTWO STORMWIND";
+
+    const loaded = parseStoredCharacter(legacy);
+
+    expect(loaded?.originId).toBe(ORIGIN_ID.ludzie__krolestwo_stormwind);
   });
 });

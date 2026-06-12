@@ -15,8 +15,8 @@ import { resolveAbility } from "@/lib/abilityCatalog";
 import { getClassAbilityBook } from "@/lib/classAbilityBook";
 import {
   getRaceAbilityBook,
+  getRaceOriginById,
   getRaceOrigins,
-  getRaceOriginsById,
 } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import { CLASS_ID, isAbilitySchoolId } from "@/types/enums";
@@ -87,10 +87,6 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   }, [abilities, editingIndex, opened]);
 
   const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
-  const originName =
-    getRaceOriginsById(raceId).find((origin) => origin.id === originId)?.name ??
-    "";
-
   const raceBook = useMemo(() => getRaceAbilityBook(raceId), [raceId]);
   const raceOrigins = useMemo(() => getRaceOrigins(raceId), [raceId]);
   const classBook = useMemo(
@@ -118,15 +114,8 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
 
   const selectedOrigin = useMemo(() => {
     if (!raceBook || !originId) return null;
-    return (
-      raceBook.origins.find(
-        (entry) =>
-          entry.originId === originId ||
-          entry.originName.toLocaleLowerCase("pl-PL") ===
-            originName.trim().toLocaleLowerCase("pl-PL"),
-      ) ?? null
-    );
-  }, [originId, originName, raceBook]);
+    return getRaceOriginById(raceId, originId);
+  }, [originId, raceBook, raceId]);
 
   const allBookCandidates = useMemo<AbilityBookCandidate[]>(() => {
     const raceOriginCandidates = selectedOrigin

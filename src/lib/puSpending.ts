@@ -64,7 +64,8 @@ export interface ComputedPUSpending {
       paidCost: number;
     }>;
     abilities: Array<{
-      abilityId: string;
+      abilityKey: string;
+      abilityId: string | undefined;
       name: string;
       paidCost: number;
       granted: boolean;
@@ -172,11 +173,12 @@ export const calculateComputedPUSpending = (
 
   const abilityDetails: ComputedPUSpending["details"]["abilities"] = [];
   const abilities = (character.abilities?.abilities ?? []).reduce(
-    (total, ability) => {
+    (total, ability, index) => {
       const resolved = resolveAbility(ability);
       const paidCost = resolved.puCost;
       abilityDetails.push({
-        abilityId: ability.abilityId ?? ability.name ?? "custom",
+        abilityKey: ability.abilityId ?? `custom:${index}`,
+        abilityId: ability.abilityId,
         name: resolved.name,
         paidCost,
         granted: (ability.grantedBySourceIds ?? []).length > 0,

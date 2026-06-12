@@ -4,8 +4,12 @@
  * Keep out: persistence concerns and UI state.
  */
 import type { PathDecisionRecord } from "@/types/classProgression";
-import type { Size } from "@/types/enums";
-import { SIZE_HEALTH_MODIFIERS } from "@/types/enums";
+import {
+  CLASS_ID,
+  type ClassId,
+  SIZE_HEALTH_MODIFIERS,
+  type Size,
+} from "@/types/enums";
 import type { Weapon } from "@/types/schemas";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
 
@@ -23,35 +27,39 @@ const hasPathDecisionOption = (
     record.selectedOptions.some((option) => option.optionId === optionId),
   );
 
-export const CLASS_BUM_FORMULA_BY_CLASS = {
-  Wojownik: "1/2 x (SPT + CHA)",
-  Paladyn: "1/2 x (SPT + CHA)",
-  Łowca: "1/2 x (SPT + STA)",
-  Łotr: "1/2 x (SPT + INT)",
-  Kapłan: "1/2 x (SPT + CHA)",
-  Mnich: "1/2 x (SPT + STA)",
-  Druid: "1/2 x (SPT + STA)",
-  Szaman: "1/2 x (SPT + INT)",
-  Czarnoksiężnik: "1/2 x (SPT + INT)",
-  Mag: "1/2 x (SPT + INT)",
-} as const;
+export const CLASS_BUM_FORMULA_BY_CLASS_ID: Record<ClassId, string> = {
+  [CLASS_ID.wojownik]: "1/2 x (SPT + CHA)",
+  [CLASS_ID.paladyn]: "1/2 x (SPT + CHA)",
+  [CLASS_ID.lowca]: "1/2 x (SPT + STA)",
+  [CLASS_ID.lotr]: "1/2 x (SPT + INT)",
+  [CLASS_ID.kaplan]: "1/2 x (SPT + CHA)",
+  [CLASS_ID.mnich]: "1/2 x (SPT + STA)",
+  [CLASS_ID.druid]: "1/2 x (SPT + STA)",
+  [CLASS_ID.szaman]: "1/2 x (SPT + INT)",
+  [CLASS_ID.czarnoksieznik]: "1/2 x (SPT + INT)",
+  [CLASS_ID.mag]: "1/2 x (SPT + INT)",
+};
 
 export const calculateClassBUM = (
-  className: keyof typeof CLASS_BUM_FORMULA_BY_CLASS,
+  classId: ClassId,
   spt: number,
   cha: number,
   sta: number,
   int: number,
 ): number => {
   if (
-    className === "Wojownik" ||
-    className === "Paladyn" ||
-    className === "Kapłan"
+    classId === CLASS_ID.wojownik ||
+    classId === CLASS_ID.paladyn ||
+    classId === CLASS_ID.kaplan
   ) {
     return floor1((spt + cha) / 2);
   }
 
-  if (className === "Łowca" || className === "Mnich" || className === "Druid") {
+  if (
+    classId === CLASS_ID.lowca ||
+    classId === CLASS_ID.mnich ||
+    classId === CLASS_ID.druid
+  ) {
     return floor1((spt + sta) / 2);
   }
 
