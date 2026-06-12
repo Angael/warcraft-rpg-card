@@ -1,13 +1,18 @@
+import { SCHOOL_OREZ } from "@/data/abilities/classes/schools/orez";
+import { SCHOOL_PRAWA_MIKSTUR } from "@/data/abilities/classes/schools/prawa_mikstur";
+import { SCHOOL_ZABOJSTWO } from "@/data/abilities/classes/schools/zabojstwo";
+import { PATH_GLADIATOR_ABILITIES } from "@/data/abilities/paths/wojownik/gladiator";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getClassAbilityBook } from "@/lib/classAbilityBook";
 import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
-import { CLASS_PATH_ID } from "@/types/enums";
+import { ABILITY_SCHOOL_ID, CLASS_PATH_ID } from "@/types/enums";
 import { CLASS_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import {
   applyPathDecisionSelection,
   buildPathDecisionId,
+  buildPathDecisionSourceId,
   getClassPathDefinition,
   getPathDecisionForLevel,
   prunePathDecisionsAboveLevel,
@@ -229,7 +234,8 @@ describe("classPathDecisions", () => {
     expect(
       applied.abilities.abilities.some(
         (ability) =>
-          resolveAbility(ability).name === "Specjalizacja: Topory" &&
+          ability.abilityId ===
+            PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id &&
           (ability.grantedBySourceIds ?? []).length > 0,
       ),
     ).toBe(true);
@@ -243,12 +249,16 @@ describe("classPathDecisions", () => {
 
     expect(
       replaced.abilities.abilities.some(
-        (ability) => resolveAbility(ability).name === "Specjalizacja: Topory",
+        (ability) =>
+          ability.abilityId ===
+          PATH_GLADIATOR_ABILITIES.specjalizacja_topory.id,
       ),
     ).toBe(false);
     expect(
       replaced.abilities.abilities.some(
-        (ability) => resolveAbility(ability).name === "Specjalizacja: Miecze",
+        (ability) =>
+          ability.abilityId ===
+          PATH_GLADIATOR_ABILITIES.specjalizacja_miecze.id,
       ),
     ).toBe(true);
   });
@@ -273,11 +283,12 @@ describe("classPathDecisions", () => {
       "truciciel-podstawy",
     ]);
 
+    const poisonAbilityId = SCHOOL_ZABOJSTWO.abilities.trucizny_na_bronie.id;
     const poisonFromPath = updated.abilities.abilities.find(
-      (ability) => ability.abilityId === "school:zabojstwo:trucizny_na_bronie",
+      (ability) => ability.abilityId === poisonAbilityId,
     );
     const poisonFromBook = getClassAbilityBook("lotr").find(
-      (ability) => ability.name === "Trucizny na Bronie",
+      (ability) => ability.id === poisonAbilityId,
     );
 
     expect(poisonFromPath).toBeDefined();
@@ -290,17 +301,19 @@ describe("classPathDecisions", () => {
     );
     expect(
       updated.abilities.abilities.some(
-        (ability) => ability.abilityId === "school:prawa_mikstur:herbalizm",
+        (ability) =>
+          ability.abilityId === SCHOOL_PRAWA_MIKSTUR.abilities.herbalizm.id,
       ),
     ).toBe(true);
     expect(
       updated.abilities.abilities.some(
         (ability) =>
-          ability.abilityId === "school:prawa_mikstur:specyficzne_wywary",
+          ability.abilityId ===
+          SCHOOL_PRAWA_MIKSTUR.abilities.specyficzne_wywary.id,
       ),
     ).toBe(true);
     expect(updated.abilities.unlockedClassAbilitySchools).toContain(
-      "prawa_mikstur",
+      ABILITY_SCHOOL_ID.prawa_mikstur,
     );
   });
 
@@ -334,7 +347,9 @@ describe("classPathDecisions", () => {
         {
           optionId: "unlock-again",
           title: "unlock-again",
-          grants: { abilitySchoolUnlocks: ["prawa_mikstur"] },
+          grants: {
+            abilitySchoolUnlocks: [ABILITY_SCHOOL_ID.prawa_mikstur],
+          },
         },
       ],
     };
@@ -355,7 +370,7 @@ describe("classPathDecisions", () => {
       firstRecord,
     );
     expect(rolledBackFirst.abilities.unlockedClassAbilitySchools).toContain(
-      "prawa_mikstur",
+      ABILITY_SCHOOL_ID.prawa_mikstur,
     );
   });
 
@@ -411,7 +426,7 @@ describe("classPathDecisions", () => {
 
   it("keeps overlapping ability grant after rolling back one source", () => {
     const base = createDefaultCharacter();
-    const abilityId = "school:orez:heroiczny_cios";
+    const abilityId = SCHOOL_OREZ.abilities.heroiczny_cios.id;
 
     const firstDecision: PendingPathDecision = {
       decisionId: "synthetic-ability-1",
@@ -496,19 +511,27 @@ describe("classPathDecisions", () => {
     );
     expect(abilityAfterRollback).toBeDefined();
     expect(abilityAfterRollback?.grantedBySourceIds).toEqual([
-      `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
+      buildPathDecisionSourceId(
+        secondRecord.classId,
+        secondRecord.pathId,
+        secondRecord.level,
+      ),
     ]);
     expect(
       rolledBack.grantLedger.abilityOwnershipById[abilityId]
         ?.grantedBySourceIds,
     ).toEqual([
-      `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
+      buildPathDecisionSourceId(
+        secondRecord.classId,
+        secondRecord.pathId,
+        secondRecord.level,
+      ),
     ]);
   });
 
   it("replace decision updates only that decision source ownership", () => {
     const base = createDefaultCharacter();
-    const abilityId = "school:orez:heroiczny_cios";
+    const abilityId = SCHOOL_OREZ.abilities.heroiczny_cios.id;
 
     const firstDecision: PendingPathDecision = {
       decisionId: "synthetic-replace-1",
@@ -592,7 +615,11 @@ describe("classPathDecisions", () => {
       replaced.grantLedger.abilityOwnershipById[abilityId]
         ?.grantedBySourceIds ?? [];
     expect(ownedSources).toEqual([
-      `${secondRecord.classId}_${secondRecord.pathId}_${secondRecord.level}`,
+      buildPathDecisionSourceId(
+        secondRecord.classId,
+        secondRecord.pathId,
+        secondRecord.level,
+      ),
     ]);
     expect(
       replaced.abilities.abilities.some(
