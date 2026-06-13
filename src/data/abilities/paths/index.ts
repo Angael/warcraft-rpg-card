@@ -9,12 +9,14 @@ export { PATH_GLADIATOR_ABILITIES } from "./wojownik/gladiator";
 export { PATH_SZYBKOSTRZELNY_ABILITIES } from "./lotr/szybkostrzelny";
 export { PATH_TRUCICIEL_ABILITIES } from "./lotr/truciciel";
 export { PATH_PLUGAWICIEL_KRWI_ABILITIES } from "./czarnoksieznik/plugawiciel_krwi";
+export { PATH_SZAMAN_BITEWNY_ABILITIES } from "./szaman/szaman_bitewny";
 
 import { PATH_PLUGAWICIEL_KRWI_ABILITIES } from "./czarnoksieznik/plugawiciel_krwi";
 import { PATH_DRUID_KLA_ABILITIES } from "./druid/druid_kla";
 import { PATH_KAPLAN_TYTANOW_ABILITIES } from "./kaplan/kaplan_tytanow";
 import { PATH_SZYBKOSTRZELNY_ABILITIES } from "./lotr/szybkostrzelny";
 import { PATH_TRUCICIEL_ABILITIES } from "./lotr/truciciel";
+import { PATH_SZAMAN_BITEWNY_ABILITIES } from "./szaman/szaman_bitewny";
 import { PATH_BERSERKER_ABILITIES } from "./wojownik/berserker";
 import { PATH_GLADIATOR_ABILITIES } from "./wojownik/gladiator";
 
@@ -26,4 +28,5 @@ export const ALL_PATH_ABILITIES: Record<string, PathAbilityDefinition>[] = [
   PATH_KAPLAN_TYTANOW_ABILITIES,
   PATH_DRUID_KLA_ABILITIES,
   PATH_PLUGAWICIEL_KRWI_ABILITIES,
+  PATH_SZAMAN_BITEWNY_ABILITIES,
 ];
