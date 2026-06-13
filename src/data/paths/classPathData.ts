@@ -11,11 +11,13 @@ import { PATH_WOJOWNIK_BERSERKER } from "@/data/paths/wojownik/berserker";
 import { PATH_WOJOWNIK_GLADIATOR } from "@/data/paths/wojownik/gladiator";
 import { PATH_WOJOWNIK_PIESNIARZ_BITEWNY } from "@/data/paths/wojownik/piesniarz_bitewny";
 import { PATH_WOJOWNIK_POGROMCA } from "@/data/paths/wojownik/pogromca";
+import { PATH_WOJOWNIK_RYCERZ } from "@/data/paths/wojownik/rycerz";
 import { CLASS_PATH_ID, type ClassPathId } from "@/types/enums";
 
 export const CLASS_PATH_DEFINITIONS: Partial<
   Record<ClassPathId, ClassPathDefinition>
 > = {
+  [CLASS_PATH_ID.wojownik_rycerz]: PATH_WOJOWNIK_RYCERZ,
   [CLASS_PATH_ID.wojownik_gladiator]: PATH_WOJOWNIK_GLADIATOR,
   [CLASS_PATH_ID.wojownik_berserker]: PATH_WOJOWNIK_BERSERKER,
   [CLASS_PATH_ID.wojownik_pogromca]: PATH_WOJOWNIK_POGROMCA,
