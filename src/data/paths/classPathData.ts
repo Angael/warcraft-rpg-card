@@ -4,6 +4,7 @@ import { PATH_DRUID_DRUID_KLA } from "@/data/paths/druid/druid_kla";
 import { PATH_KAPLAN_KAPLAN_TYTANOW } from "@/data/paths/kaplan/kaplan_tytanow";
 import { PATH_LOTR_SZYBKOSTRZELNY } from "@/data/paths/lotr/szybkostrzelny";
 import { PATH_LOTR_TRUCICIEL } from "@/data/paths/lotr/truciciel";
+import { PATH_MAG_MAG_DALARANU } from "@/data/paths/mag/mag_dalaranu";
 import { PATH_SZAMAN_SZAMAN_BITEWNY } from "@/data/paths/szaman/szaman_bitewny";
 import type { ClassPathDefinition } from "@/data/paths/types";
 import { PATH_WOJOWNIK_BERSERKER } from "@/data/paths/wojownik/berserker";
@@ -24,6 +25,7 @@ export const CLASS_PATH_DEFINITIONS: Partial<
   [CLASS_PATH_ID.czarnoksieznik_plugawiciel_krwi]:
     PATH_CZARNOKSIEZNIK_PLUGAWICIEL_KRWI,
   [CLASS_PATH_ID.szaman_szaman_bitewny]: PATH_SZAMAN_SZAMAN_BITEWNY,
+  [CLASS_PATH_ID.mag_mag_dalaranu]: PATH_MAG_MAG_DALARANU,
 };
 
 export type {
