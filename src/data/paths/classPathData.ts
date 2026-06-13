@@ -4,6 +4,7 @@ import { PATH_KAPLAN_KAPLAN_TYTANOW } from "@/data/paths/kaplan/kaplan_tytanow";
 import { PATH_LOTR_SZYBKOSTRZELNY } from "@/data/paths/lotr/szybkostrzelny";
 import { PATH_LOTR_TRUCICIEL } from "@/data/paths/lotr/truciciel";
 import type { ClassPathDefinition } from "@/data/paths/types";
+import { PATH_WOJOWNIK_BERSERKER } from "@/data/paths/wojownik/berserker";
 import { PATH_WOJOWNIK_GLADIATOR } from "@/data/paths/wojownik/gladiator";
 import { CLASS_PATH_ID, type ClassPathId } from "@/types/enums";
 
@@ -11,6 +12,7 @@ export const CLASS_PATH_DEFINITIONS: Partial<
   Record<ClassPathId, ClassPathDefinition>
 > = {
   [CLASS_PATH_ID.wojownik_gladiator]: PATH_WOJOWNIK_GLADIATOR,
+  [CLASS_PATH_ID.wojownik_berserker]: PATH_WOJOWNIK_BERSERKER,
   [CLASS_PATH_ID.lotr_truciciel]: PATH_LOTR_TRUCICIEL,
   [CLASS_PATH_ID.lotr_szybkostrzelny]: PATH_LOTR_SZYBKOSTRZELNY,
   [CLASS_PATH_ID.kaplan_kaplan_tytanow]: PATH_KAPLAN_KAPLAN_TYTANOW,
