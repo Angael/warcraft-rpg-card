@@ -18,6 +18,9 @@ export const PATH_DRUID_DRUID_KLA: ClassPathDefinition = {
           grants: {
             statBonuses: { INT: 5, AGY: 2, SPT: -2 },
             abilitySchoolUnlocks: [ABILITY_SCHOOL_ID.powietrze],
+            abilitySchoolCircleUnlocks: [
+              { schoolId: ABILITY_SCHOOL_ID.powietrze, circle: 2 },
+            ],
             abilities: [
               PATH_DRUID_KLA_ABILITIES.wezowe_formy,
               PATH_DRUID_KLA_ABILITIES.moc_natury,

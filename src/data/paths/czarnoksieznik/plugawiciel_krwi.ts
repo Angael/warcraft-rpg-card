@@ -2,6 +2,10 @@ import { PATH_PLUGAWICIEL_KRWI_ABILITIES } from "@/data/abilities/paths/czarnoks
 import type { ClassPathDefinition } from "@/data/paths/types";
 import { ABILITY_SCHOOL_ID, CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 
+// TODO(sourcebook): Obłąkana Magia Krwi grants +10 Szaleństwa and Skaziciel
+// grants leather armor access. The character model has no Szaleństwo pool or
+// armor proficiency ledger, so those mechanics are preserved in ability text
+// instead of rollback-aware effects.
 export const PATH_CZARNOKSIEZNIK_PLUGAWICIEL_KRWI: ClassPathDefinition = {
   classId: CLASS_ID.czarnoksieznik,
   pathId: CLASS_PATH_ID.czarnoksieznik_plugawiciel_krwi,
