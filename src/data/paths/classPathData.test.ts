@@ -13,7 +13,9 @@ describe("CLASS_PATH_DEFINITIONS coverage", () => {
     for (const definition of Object.values(CLASS_PATH_DEFINITIONS)) {
       if (!definition) continue;
       if (definition.pathId in CLASS_PATH_DEFINITIONS) continue;
-      missingCanonicalKeys.push(`${definition.classId} -> ${definition.pathId}`);
+      missingCanonicalKeys.push(
+        `${definition.classId} -> ${definition.pathId}`,
+      );
     }
 
     expect(
