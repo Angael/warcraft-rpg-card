@@ -17,6 +17,10 @@ export interface PathDecisionOptionGrant {
   skillRanks?: UnifiedSkillRankInput[];
   abilities?: Array<ClassAbilityDefinition | PathAbilityDefinition>;
   abilitySchoolUnlocks?: AbilitySchoolId[];
+  abilitySchoolCircleUnlocks?: Array<{
+    schoolId: AbilitySchoolId;
+    circle: number;
+  }>;
   alchemyFreeRecipeSlots?: UnifiedAlchemyFreeRecipeSlotGrant[];
   resourceMaxBonuses?: UnifiedResourceMaxBonuses;
 }
