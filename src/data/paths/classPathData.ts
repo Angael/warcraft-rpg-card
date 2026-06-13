@@ -1,3 +1,4 @@
+import { PATH_CZARNOKSIEZNIK_LOWCA_DEMONOW } from "@/data/paths/czarnoksieznik/lowca_demonow";
 import { PATH_CZARNOKSIEZNIK_PLUGAWICIEL_KRWI } from "@/data/paths/czarnoksieznik/plugawiciel_krwi";
 import { PATH_DRUID_DRUID_KLA } from "@/data/paths/druid/druid_kla";
 import { PATH_KAPLAN_KAPLAN_TYTANOW } from "@/data/paths/kaplan/kaplan_tytanow";
@@ -18,6 +19,8 @@ export const CLASS_PATH_DEFINITIONS: Partial<
   [CLASS_PATH_ID.lotr_szybkostrzelny]: PATH_LOTR_SZYBKOSTRZELNY,
   [CLASS_PATH_ID.kaplan_kaplan_tytanow]: PATH_KAPLAN_KAPLAN_TYTANOW,
   [CLASS_PATH_ID.druid_druid_kla]: PATH_DRUID_DRUID_KLA,
+  [CLASS_PATH_ID.czarnoksieznik_lowca_demonow]:
+    PATH_CZARNOKSIEZNIK_LOWCA_DEMONOW,
   [CLASS_PATH_ID.czarnoksieznik_plugawiciel_krwi]:
     PATH_CZARNOKSIEZNIK_PLUGAWICIEL_KRWI,
   [CLASS_PATH_ID.szaman_szaman_bitewny]: PATH_SZAMAN_SZAMAN_BITEWNY,
