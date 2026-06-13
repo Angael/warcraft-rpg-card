@@ -319,7 +319,6 @@ export const createDefaultCharacter = (): Character => ({
 
   classCreationChoices: {
     chosenStat: "",
-    chosenAbilityId: "",
     chosenAbility: "",
     advancedSkillPackage: "",
     freePUBasic: 0,

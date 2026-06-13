@@ -171,10 +171,7 @@ export function ClassTab() {
   const classSummaryAbilities = useMemo(() => {
     if (!classStarterAbilities) return [] as AbilityPreview[];
     const selectedAbility = classStarterAbilities.choiceGroup.find(
-      (ability) =>
-        ability.id === classChoices.chosenAbilityId ||
-        (!classChoices.chosenAbilityId &&
-          ability.name === classChoices.chosenAbility),
+      (ability) => ability.name === classChoices.chosenAbility,
     );
     return [
       ...classStarterAbilities.alwaysGranted.map((ability) => ({
@@ -192,11 +189,7 @@ export function ClassTab() {
           ]
         : []),
     ];
-  }, [
-    classStarterAbilities,
-    classChoices.chosenAbility,
-    classChoices.chosenAbilityId,
-  ]);
+  }, [classStarterAbilities, classChoices.chosenAbility]);
 
   const startingBonusSections = useMemo(() => {
     const sections: Array<{ key: string; content: ReactNode }> = [];

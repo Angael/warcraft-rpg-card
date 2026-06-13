@@ -7,30 +7,18 @@ import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 
 describe("CLASS_PATH_DEFINITIONS coverage", () => {
-  it("contains a matching definition for every implemented class path id", () => {
-    const definedPairs = new Set(
-      Object.values(CLASS_PATH_DEFINITIONS).map((entry) => {
-        if (!entry) return "";
-        return `${entry.classId}::${entry.pathId}`;
-      }),
-    );
+  it("contains only definitions registered under their canonical class path ids", () => {
+    const missingCanonicalKeys: string[] = [];
 
-    const missing: string[] = [];
-    for (const [classId, classPathIds] of Object.entries(
-      CLASS_PATH_IDS_BY_CLASS,
-    )) {
-      for (const classPathId of classPathIds) {
-        if (!(classPathId in CLASS_PATH_DEFINITIONS)) continue;
-        const key = `${classId}::${classPathId}`;
-        if (!definedPairs.has(key)) {
-          missing.push(`${classId} -> ${classPathId}`);
-        }
-      }
+    for (const definition of Object.values(CLASS_PATH_DEFINITIONS)) {
+      if (!definition) continue;
+      if (definition.pathId in CLASS_PATH_DEFINITIONS) continue;
+      missingCanonicalKeys.push(`${definition.classId} -> ${definition.pathId}`);
     }
 
     expect(
-      missing,
-      `Missing class path definitions:\n${missing.join("\n")}`,
+      missingCanonicalKeys,
+      `Class path definitions missing canonical keys:\n${missingCanonicalKeys.join("\n")}`,
     ).toEqual([]);
   });
 

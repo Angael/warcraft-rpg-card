@@ -328,16 +328,11 @@ export const applyDerivedFields = (character: Character): Character => {
   const intValue = getCharacteristicTotal(character.characteristics, "INT");
   const level = character.experience.level;
   const size = normalizeSize(character.physicalAttributes.size);
-  const rawClassCreationChoices = character.classCreationChoices ?? {
+  const classCreationChoices = character.classCreationChoices ?? {
     chosenStat: "",
-    chosenAbilityId: "",
     chosenAbility: "",
     advancedSkillPackage: "",
     freePUBasic: 0,
-  };
-  const classCreationChoices = {
-    ...rawClassCreationChoices,
-    chosenAbilityId: rawClassCreationChoices.chosenAbilityId ?? "",
   };
   const pathDecisionHistory = Array.isArray(character.pathDecisionHistory)
     ? character.pathDecisionHistory.map((record) =>

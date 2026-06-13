@@ -211,7 +211,6 @@ export const createCharacterFromWizardInput = (
     characteristics: updatedCharacteristics,
     classCreationChoices: {
       chosenStat: input.chosenStat,
-      chosenAbilityId: selectedClassAbility?.id ?? "",
       chosenAbility: selectedClassAbility?.name ?? "",
       advancedSkillPackage: input.classStartingData?.advancedSkillChoice
         ? (

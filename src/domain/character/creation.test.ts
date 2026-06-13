@@ -149,8 +149,8 @@ describe("character creation helpers", () => {
       level1PathDecision: null,
     });
 
-    expect(character.classCreationChoices.chosenAbilityId).toBe(
-      chosenAbilityId,
+    expect(character.classCreationChoices.chosenAbility).toBe(
+      "Cios Krzyżowca",
     );
     expect(
       character.abilities.abilities.some(
