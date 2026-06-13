@@ -265,7 +265,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
 
                 {paidAbilities.map((entry) => (
                   <Group
-                    key={`paid-ability-${entry.abilityId}`}
+                    key={`paid-ability-${entry.abilityKey}`}
                     justify="space-between"
                   >
                     <Text size="sm">Zdolność: {entry.name}</Text>
@@ -324,7 +324,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
 
                 {freeAbilities.map((entry) => (
                   <Group
-                    key={`free-ability-${entry.abilityId}`}
+                    key={`free-ability-${entry.abilityKey}`}
                     justify="space-between"
                   >
                     <Text size="sm">Zdolność: {entry.name}</Text>

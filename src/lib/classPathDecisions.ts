@@ -62,6 +62,12 @@ const buildDecisionId = (pathId: string, level: number) =>
   `${pathId}::${level}`;
 export const buildPathDecisionId = buildDecisionId;
 
+export const buildPathDecisionSourceId = (
+  classId: string,
+  pathId: string,
+  level: number,
+) => `${classId}_${pathId}_${level}`;
+
 const hasDecisionInHistory = (
   history: PathDecisionRecord[],
   decisionId: string,
@@ -199,7 +205,11 @@ export const applyPathDecisionSelection = (
   for (const option of selected) {
     const selectedParameters =
       selectedParametersByOption[option.optionId] ?? {};
-    const grantedById = `${decision.classId}_${decision.pathId}_${decision.level}`;
+    const grantedById = buildPathDecisionSourceId(
+      decision.classId,
+      decision.pathId,
+      decision.level,
+    );
     const { character: after, effects } = applyResolvedGrants(
       next,
       grantedById,
@@ -226,7 +236,11 @@ export const applyPathDecisionSelection = (
     })),
     notes,
   };
-  const sourceId = `${decision.classId}_${decision.pathId}_${decision.level}`;
+  const sourceId = buildPathDecisionSourceId(
+    decision.classId,
+    decision.pathId,
+    decision.level,
+  );
   const grantLedger = applyGrantBundle(next.grantLedger, {
     sourceId,
     effects: aggregateEffects,
@@ -247,7 +261,11 @@ export const rollbackPathDecisionRecord = (
   record: PathDecisionRecord,
 ): Character => {
   let next = { ...character };
-  const sourceId = `${record.classId}_${record.pathId}_${record.level}`;
+  const sourceId = buildPathDecisionSourceId(
+    record.classId,
+    record.pathId,
+    record.level,
+  );
   const previousLedger = next.grantLedger;
   const rolledBackLedger = rollbackSource(previousLedger, sourceId);
   const characteristics = { ...next.characteristics };

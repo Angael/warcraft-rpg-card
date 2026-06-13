@@ -99,7 +99,7 @@ interface WizardSummaryStepProps {
   classStartingData: ClassStartingData | null;
   classStarterAbilities: ClassStarterAbilities;
   chosenStat: string;
-  chosenAbility: string;
+  chosenAbilityId: string;
   advancedChoiceIdx: number;
 }
 
@@ -120,7 +120,7 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
   classStartingData,
   classStarterAbilities,
   chosenStat,
-  chosenAbility,
+  chosenAbilityId,
   advancedChoiceIdx,
 }: WizardSummaryStepProps) {
   return (
@@ -238,9 +238,9 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
               name: a.name,
               isPassive: a.isPassive,
             })),
-            ...(chosenAbility
+            ...(chosenAbilityId
               ? classStarterAbilities.choiceGroup
-                  .filter((a) => a.name === chosenAbility)
+                  .filter((a) => a.id === chosenAbilityId)
                   .map((a) => ({
                     name: a.name,
                     isPassive: a.isPassive,

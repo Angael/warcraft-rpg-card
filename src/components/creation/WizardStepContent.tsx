@@ -144,12 +144,12 @@ function ClassStatChoice({
 
 function ClassAbilityChoice({
   choiceGroup,
-  chosenAbility,
-  setChosenAbility,
+  chosenAbilityId,
+  setChosenAbilityId,
 }: {
   choiceGroup: ClassStarterAbilities["choiceGroup"];
-  chosenAbility: string;
-  setChosenAbility: (v: string) => void;
+  chosenAbilityId: string;
+  setChosenAbilityId: (v: string) => void;
 }) {
   if (choiceGroup.length === 0) return null;
   return (
@@ -157,12 +157,12 @@ function ClassAbilityChoice({
       <Text size="sm" fw={500} mb={4}>
         Wybierz zdolność:
       </Text>
-      <Radio.Group value={chosenAbility} onChange={setChosenAbility}>
+      <Radio.Group value={chosenAbilityId} onChange={setChosenAbilityId}>
         <Stack gap={4}>
           {choiceGroup.map((a) => (
             <Radio
-              key={a.name}
-              value={a.name}
+              key={a.id}
+              value={a.id}
               label={`${a.name} (${a.isPassive ? "pasywna" : "aktywna"})`}
             />
           ))}
@@ -221,8 +221,8 @@ interface WizardStepContentProps {
   setCharacterName: (value: string) => void;
   chosenStat: string;
   setChosenStat: (value: string) => void;
-  chosenAbility: string;
-  setChosenAbility: (value: string) => void;
+  chosenAbilityId: string;
+  setChosenAbilityId: (value: string) => void;
   advancedChoiceIdx: number;
   setAdvancedChoiceIdx: (value: number) => void;
   handleRaceChange: (value: string) => void;
@@ -274,8 +274,8 @@ export const WizardStepContent = memo(function WizardStepContent({
   setCharacterName,
   chosenStat,
   setChosenStat,
-  chosenAbility,
-  setChosenAbility,
+  chosenAbilityId,
+  setChosenAbilityId,
   advancedChoiceIdx,
   setAdvancedChoiceIdx,
   handleRaceChange,
@@ -436,8 +436,8 @@ export const WizardStepContent = memo(function WizardStepContent({
                 <Paper p="sm" withBorder>
                   <ClassAbilityChoice
                     choiceGroup={classStarterAbilities.choiceGroup}
-                    chosenAbility={chosenAbility}
-                    setChosenAbility={setChosenAbility}
+                    chosenAbilityId={chosenAbilityId}
+                    setChosenAbilityId={setChosenAbilityId}
                   />
                 </Paper>
               ) : null}
@@ -604,7 +604,7 @@ export const WizardStepContent = memo(function WizardStepContent({
           classStartingData={classStartingData}
           classStarterAbilities={classStarterAbilities}
           chosenStat={chosenStat}
-          chosenAbility={chosenAbility}
+          chosenAbilityId={chosenAbilityId}
           advancedChoiceIdx={advancedChoiceIdx}
         />
       ) : null}

@@ -10,6 +10,9 @@ import {
 } from "@/types/enums";
 import type {
   GrantLedger,
+  GrantSourceId,
+  SkillKey,
+  SourceValueMap,
   UnifiedAlchemyRecipeCircle,
   UnifiedGrantBundle,
   UnifiedGrantEffects,
@@ -22,18 +25,18 @@ import { produce } from "immer";
 // and deterministic recomputation without deleting unrelated overlapping grants.
 
 const addSourceValue = (
-  sourceMap: Record<string, number> | undefined,
-  sourceId: string,
+  sourceMap: SourceValueMap | undefined,
+  sourceId: GrantSourceId,
   amount: number,
-): Record<string, number> => ({
+): SourceValueMap => ({
   ...(sourceMap ?? {}),
   [sourceId]: (sourceMap?.[sourceId] ?? 0) + amount,
 });
 
 const removeSourceValue = (
-  sourceMap: Record<string, number> | undefined,
-  sourceId: string,
-): Record<string, number> | undefined => {
+  sourceMap: SourceValueMap | undefined,
+  sourceId: GrantSourceId,
+): SourceValueMap | undefined => {
   if (!sourceMap || !(sourceId in sourceMap)) return sourceMap;
   const { [sourceId]: _removed, ...rest } = sourceMap;
   return Object.keys(rest).length > 0 ? rest : undefined;
@@ -49,16 +52,18 @@ const RESOURCE_MAX_BONUS_KEYS = [
   "preparationPoints",
   "destinyPoints",
 ] as const;
+type ResourceMaxBonusKey = (typeof RESOURCE_MAX_BONUS_KEYS)[number];
 const POINTS_BONUS_KEYS = [
   "triumfBaseline",
   "preparationPoints",
   "freeBasicPu",
 ] as const;
+type PointsBonusKey = (typeof POINTS_BONUS_KEYS)[number];
 const ALCHEMY_RECIPE_CIRCLES: UnifiedAlchemyRecipeCircle[] = [0, 1, 2, 3];
 
 const applyEffects = (
   ledger: GrantLedger,
-  sourceId: string,
+  sourceId: GrantSourceId,
   effects: UnifiedGrantEffects,
 ): GrantLedger =>
   produce(ledger, (draft) => {
@@ -227,7 +232,7 @@ export const applyGrantBundle = (
 
 export const rollbackSource = (
   ledger: GrantLedger,
-  sourceId: string,
+  sourceId: GrantSourceId,
 ): GrantLedger =>
   produce(ledger, (draft) => {
     // Why: rollback is source-centric, not feature-centric. This guarantees we
@@ -344,25 +349,25 @@ export const rollbackSource = (
     }
   });
 
-const sumValues = (sourceMap: Record<string, number> | undefined): number =>
+const sumValues = (sourceMap: SourceValueMap | undefined): number =>
   Object.values(sourceMap ?? {}).reduce((total, amount) => total + amount, 0);
 
-const maxValues = (sourceMap: Record<string, number> | undefined): number =>
+const maxValues = (sourceMap: SourceValueMap | undefined): number =>
   Object.values(sourceMap ?? {}).reduce(
     (max, amount) => (amount > max ? amount : max),
     0,
   );
 
 export interface EffectiveGrantState {
-  statBonuses: Record<string, number>;
-  skillRanksByKey: Record<string, number>;
-  skillChanceBonusesByKey: Record<string, number>;
-  resourceMaxBonuses: Record<string, number>;
+  statBonuses: Partial<Record<Characteristic, number>>;
+  skillRanksByKey: Record<SkillKey, number>;
+  skillChanceBonusesByKey: Record<SkillKey, number>;
+  resourceMaxBonuses: Partial<Record<ResourceMaxBonusKey, number>>;
   armorBonus: number;
-  pointsBonuses: Record<string, number>;
+  pointsBonuses: Partial<Record<PointsBonusKey, number>>;
   abilityOwnershipById: GrantLedger["abilityOwnershipById"];
   unlockedAbilitySchools: AbilitySchoolId[];
-  unlockedAbilitySchoolCircles: Record<string, number>;
+  unlockedAbilitySchoolCircles: Partial<Record<AbilitySchoolId, number>>;
 }
 
 export const recomputeFromBaseAndLedger = (
@@ -397,13 +402,15 @@ export const recomputeFromBaseAndLedger = (
     for (const [resourceKey, sourceMap] of Object.entries(
       ledger.resourceMaxBonuses,
     )) {
-      draft.resourceMaxBonuses[resourceKey] =
-        (base.resourceMaxBonuses[resourceKey] ?? 0) + sumValues(sourceMap);
+      const key = resourceKey as ResourceMaxBonusKey;
+      draft.resourceMaxBonuses[key] =
+        (base.resourceMaxBonuses[key] ?? 0) + sumValues(sourceMap);
     }
 
     for (const [pointsKey, sourceMap] of Object.entries(ledger.pointsBonuses)) {
-      draft.pointsBonuses[pointsKey] =
-        (base.pointsBonuses[pointsKey] ?? 0) + sumValues(sourceMap);
+      const key = pointsKey as PointsBonusKey;
+      draft.pointsBonuses[key] =
+        (base.pointsBonuses[key] ?? 0) + sumValues(sourceMap);
     }
 
     draft.unlockedAbilitySchools = dedupe([
@@ -416,8 +423,9 @@ export const recomputeFromBaseAndLedger = (
     for (const [schoolId, sourceMap] of Object.entries(
       ledger.abilitySchoolCircleUnlocksBySchool,
     )) {
-      draft.unlockedAbilitySchoolCircles[schoolId] = Math.max(
-        base.unlockedAbilitySchoolCircles[schoolId] ?? 0,
+      const key = schoolId as AbilitySchoolId;
+      draft.unlockedAbilitySchoolCircles[key] = Math.max(
+        base.unlockedAbilitySchoolCircles[key] ?? 0,
         maxValues(sourceMap),
       );
     }

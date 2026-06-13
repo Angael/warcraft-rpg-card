@@ -15,6 +15,7 @@ import {
   getPathDecisionForLevel,
   replacePathDecisionRecord,
 } from "@/lib/classPathDecisions";
+import { getOriginId } from "@/lib/raceAbilityBook";
 import {
   getTalentDecisionForTier,
   replaceTalentDecisionRecord,
@@ -389,7 +390,11 @@ export const applyDerivedFields = (character: Character): Character => {
 
   const resolvedClassId = character.classId?.trim() ?? "";
   const resolvedRaceId = character.raceId?.trim() ?? "";
-  const resolvedOriginId = character.originId?.trim() ?? "";
+  const rawOriginId = character.originId?.trim() ?? "";
+  const resolvedOriginId =
+    (resolvedRaceId && rawOriginId
+      ? getOriginId(resolvedRaceId, rawOriginId)
+      : null) ?? rawOriginId;
   const resolvedPathId =
     character.pathId?.trim() || character.classPathId?.trim() || "";
   const normalizedGrantLedger = normalizeGrantLedger(character.grantLedger);

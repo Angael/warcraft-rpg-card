@@ -28,12 +28,7 @@ import {
   getClassStarterAbilities,
   getClassStartingData,
 } from "@/lib/classStartingData";
-import { toEntityId } from "@/lib/idUtils";
-import {
-  getOriginId,
-  getRaceAbilityBook,
-  getRaceOriginsById,
-} from "@/lib/raceAbilityBook";
+import { getRaceAbilityBook, getRaceOriginsById } from "@/lib/raceAbilityBook";
 import {
   WOW_CLASS_NAMES_BY_ID,
   WOW_RACE_NAMES_BY_ID,
@@ -77,7 +72,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const [selectedClass, setSelectedClass] = useState<ClassId | "">("");
   const [characterName, setCharacterName] = useState("");
   const [chosenStat, setChosenStat] = useState("");
-  const [chosenAbility, setChosenAbility] = useState("");
+  const [chosenAbilityId, setChosenAbilityId] = useState("");
   const [advancedChoiceIdx, setAdvancedChoiceIdx] = useState(0);
   // Step 4: Path
   const [selectedPath, setSelectedPath] = useState("");
@@ -191,7 +186,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     const data = getClassStartingData(value);
     setChosenStat(data?.choiceStats?.options[0] ?? "");
     const abilities = getClassStarterAbilities(value);
-    setChosenAbility(abilities.choiceGroup[0]?.name ?? "");
+    setChosenAbilityId(abilities.choiceGroup[0]?.id ?? "");
     setAdvancedChoiceIdx(0);
     setSelectedPath("");
   }, []);
@@ -252,21 +247,16 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   };
 
   const handleCreate = () => {
-    const originId =
-      getOriginId(selectedRace, selectedOriginName) ??
-      (selectedOriginName
-        ? `${selectedRace}__${toEntityId(selectedOriginName)}`
-        : "");
     const character = createCharacterFromWizardInput({
       characterName,
       selectedRace,
-      originId,
+      originId: selectedOrigin,
       selectedClass,
       selectedPath: selectedPath as ClassPathId | "",
       selectedPathDefinitionPathId: selectedPathDefinition?.pathId ?? "",
       baseCharacteristics,
       chosenStat,
-      chosenAbility,
+      chosenAbilityId,
       advancedChoiceIdx,
       raceData,
       raceAbilityBook,
@@ -307,8 +297,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           setCharacterName={setCharacterName}
           chosenStat={chosenStat}
           setChosenStat={setChosenStat}
-          chosenAbility={chosenAbility}
-          setChosenAbility={setChosenAbility}
+          chosenAbilityId={chosenAbilityId}
+          setChosenAbilityId={setChosenAbilityId}
           advancedChoiceIdx={advancedChoiceIdx}
           setAdvancedChoiceIdx={setAdvancedChoiceIdx}
           handleRaceChange={handleRaceChange}

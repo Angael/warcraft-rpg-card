@@ -1,13 +1,13 @@
+import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
 /**
  * Why: freeze all persisted identifiers in one place so accidental renames fail tests.
  * Use in: save-compatibility checks for skills, path decisions, talent decisions, and abilities.
  * Keep out: runtime migration or UI-specific validation.
  */
 import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
-import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
 import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
-import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { CLASS_TALENT_DEFINITIONS } from "@/data/talents/classTalentData";
+import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { describe, expect, it } from "vitest";
 
 const collectPersistedIds = () => {

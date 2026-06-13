@@ -3,6 +3,7 @@
  * Use in: creation flow, skill-point UI, and tests that need validated class starters.
  * Keep out: raw class starting tables and unrelated progression logic.
  */
+import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import {
   CLASS_STARTING_DATA,
   type ClassStarterAbilities,
@@ -10,7 +11,12 @@ import {
 } from "@/data/starting/classStartingData";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import type { ClassAbilityBookEntry } from "@/lib/classAbilityBook";
-import { type ClassId, isClassId } from "@/types/enums";
+import {
+  type AbilitySchoolId,
+  type ClassId,
+  isAbilitySchoolId,
+  isClassId,
+} from "@/types/enums";
 
 const CLASS_STARTING_DATA_BY_ID: Record<ClassId, ClassStartingData> =
   Object.fromEntries(Object.entries(CLASS_STARTING_DATA)) as Record<
@@ -29,7 +35,10 @@ const lookupAbilityById = (abilityId: string): ClassAbilityBookEntry | null => {
   const entry = ABILITY_REGISTRY_BY_ID[abilityId];
   if (!entry) return null;
   const parts = abilityId.split(":");
-  const schoolName = parts.length >= 2 ? parts[1] : "";
+  const schoolId =
+    parts[0] === "school" && isAbilitySchoolId(parts[1]) ? parts[1] : null;
+  if (!schoolId) return null;
+  const school = ABILITY_SCHOOLS_BY_ID[schoolId as AbilitySchoolId];
   return {
     id: entry.id,
     name: entry.name,
@@ -37,7 +46,8 @@ const lookupAbilityById = (abilityId: string): ClassAbilityBookEntry | null => {
     isPassive: entry.isPassive,
     puCost: entry.puCost,
     krag: null,
-    school: schoolName,
+    schoolId,
+    school: school.name,
   };
 };
 
