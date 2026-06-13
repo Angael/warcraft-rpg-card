@@ -3,6 +3,7 @@ import type { PathAbilityDefinition } from "@/data/abilities/paths";
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
 import type {
   UnifiedAlchemyFreeRecipeSlotGrant,
+  UnifiedPointsBonuses,
   UnifiedResourceMaxBonuses,
   UnifiedSelectableStatGrant,
   UnifiedSkillRankInput,
@@ -23,6 +24,7 @@ export interface PathDecisionOptionGrant {
   }>;
   alchemyFreeRecipeSlots?: UnifiedAlchemyFreeRecipeSlotGrant[];
   resourceMaxBonuses?: UnifiedResourceMaxBonuses;
+  pointsBonuses?: UnifiedPointsBonuses;
 }
 
 export interface PathDecisionParameter {
