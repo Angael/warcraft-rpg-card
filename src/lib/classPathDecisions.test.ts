@@ -374,6 +374,34 @@ describe("classPathDecisions", () => {
     );
   });
 
+  it("applies Truciciel's Prawdziwy Alchemik sourcebook grants", () => {
+    const base = {
+      ...createDefaultCharacter(),
+      classId: CLASS_ID.lotr,
+      pathId: CLASS_PATH_ID.lotr_truciciel,
+      experience: {
+        ...createDefaultCharacter().experience,
+        level: 13,
+      },
+    };
+
+    const decision = createDecision(
+      CLASS_ID.lotr,
+      CLASS_PATH_ID.lotr_truciciel,
+      13,
+    );
+    const updated = applyPathDecisionSelection(base, decision, [
+      "truciciel-prawdziwy-alchemik",
+    ]);
+
+    expect(
+      updated.abilities.unlockedClassAbilityCircles[
+        ABILITY_SCHOOL_ID.prawa_mikstur
+      ],
+    ).toBe(3);
+    expect(updated.talentPointBonuses.freeBasicPu).toBe(3);
+  });
+
   it("keeps overlapping stat grant after rolling back one source", () => {
     const base = createDefaultCharacter();
 

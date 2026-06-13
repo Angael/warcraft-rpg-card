@@ -91,6 +91,10 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           optionId: "truciciel-prawdziwy-alchemik",
           title: "Prawdziwy Alchemik",
           grants: {
+            abilitySchoolCircleUnlocks: [
+              { schoolId: ABILITY_SCHOOL_ID.prawa_mikstur, circle: 3 },
+            ],
+            pointsBonuses: { freeBasicPu: 3 },
             abilities: [PATH_TRUCICIEL_ABILITIES.prawdziwy_alchemik],
           },
         },
