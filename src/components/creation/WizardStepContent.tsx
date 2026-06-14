@@ -12,7 +12,11 @@ import type {
   SkillGrant,
 } from "@/data/starting/classStartingData";
 import type { RaceEntry } from "@/data/starting/raceStartingData";
-import { statLabel } from "@/domain/character/creation";
+import {
+  TESTED_CLASS_IDS,
+  TESTED_RACE_IDS,
+  statLabel,
+} from "@/domain/character/creation";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Characteristic, ClassId, RaceId } from "@/types/enums";
@@ -20,6 +24,8 @@ import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
   type ClassPathId,
+  isClassId,
+  isRaceId,
 } from "@/types/enums";
 import {
   Alert,
@@ -48,6 +54,8 @@ const CHARACTERISTIC_TOOLTIPS: Record<Characteristic, string> = {
   PER: GAME_TOOLTIPS.per,
   CHA: GAME_TOOLTIPS.cha,
 };
+
+const notReadyLabel = (label: string): string => `${label} (niegotowe)`;
 
 function BonusPreview({
   stats,
@@ -315,7 +323,10 @@ export const WizardStepContent = memo(function WizardStepContent({
             placeholder="Wybierz rasę"
             data={Object.entries(RACE_NAME).map(([id, name]) => ({
               value: id,
-              label: name,
+              label:
+                isRaceId(id) && TESTED_RACE_IDS.has(id)
+                  ? name
+                  : notReadyLabel(name),
             }))}
             value={selectedRace}
             onChange={(value) => handleRaceChange(value ?? "")}
@@ -391,7 +402,10 @@ export const WizardStepContent = memo(function WizardStepContent({
             placeholder="Wybierz klasę"
             data={Object.entries(CLASS_NAME).map(([id, name]) => ({
               value: id,
-              label: name,
+              label:
+                isClassId(id) && TESTED_CLASS_IDS.has(id)
+                  ? name
+                  : notReadyLabel(name),
             }))}
             value={selectedClass}
             onChange={(value) => handleClassChange(value ?? "")}

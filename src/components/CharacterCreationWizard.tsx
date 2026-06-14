@@ -145,7 +145,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     () =>
       getClassPathIdsForClass(selectedClass).map((classPathId) => ({
         value: classPathId,
-        label: CLASS_PATH_NAME[classPathId],
+        label: TESTED_CLASS_PATH_IDS.has(classPathId)
+          ? CLASS_PATH_NAME[classPathId]
+          : `${CLASS_PATH_NAME[classPathId]} (niegotowe)`,
       })),
     [selectedClass],
   );
