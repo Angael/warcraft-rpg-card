@@ -1,4 +1,3 @@
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
@@ -58,10 +57,6 @@ export function AlchemyBrewDialog({
       }
     >
       <Stack gap="sm">
-        <Text size="sm" c="dimmed">
-          <ShortcutAwareText text={recipe.effect} />
-        </Text>
-
         <Stack gap={6}>
           <Text size="xs" fw={700} tt="uppercase" c="dimmed">
             Wymagane składniki

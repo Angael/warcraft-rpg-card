@@ -4,6 +4,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
 import { ActionIcon, Text } from "@mantine/core";
 import { Minus, Plus } from "lucide-react";
+import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
 import { AlchemyItemCard } from "./AlchemyItemCard";
 import classes from "./HerbalismHelperPanel.module.css";
 
@@ -66,9 +67,10 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
     >
       <div className={classes.ingredientMeta}>
         <div className={classes.ingredientMetaBox}>
-          <Text size="sm" className={classes.metaValue}>
-            {ingredient.sourceExcerpt}
-          </Text>
+          <AlchemyDescriptionText
+            text={ingredient.sourceExcerpt}
+            className={classes.metaValue}
+          />
         </div>
 
         {ingredient.whereToFind && (

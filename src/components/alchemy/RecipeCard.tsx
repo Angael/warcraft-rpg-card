@@ -1,10 +1,10 @@
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
-import { ActionIcon, Badge, Button, Group, Text } from "@mantine/core";
+import { ActionIcon, Badge, Button, Group } from "@mantine/core";
 import { BookCheck, BookX, Minus, Plus } from "lucide-react";
 import { useMemo } from "react";
+import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
 import { AlchemyItemCard } from "./AlchemyItemCard";
 import classes from "./HerbalismHelperPanel.module.css";
 
@@ -112,9 +112,11 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
         </>
       }
     >
-      <Text size="sm" className={classes.recipeDescription}>
-        <ShortcutAwareText text={recipe.effect} />
-      </Text>
+      <AlchemyDescriptionText
+        text={recipe.effect}
+        className={classes.recipeDescription}
+        shortcutAware
+      />
     </AlchemyItemCard>
   );
 }
