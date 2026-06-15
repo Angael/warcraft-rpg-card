@@ -24,6 +24,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
     <AlchemyItemCard
       name={ingredient.name}
       imageSrc={ingredient.imageSrc}
+      scaleImage
       commonness={
         <BetterTooltip multiline maw={360} label={GAME_TOOLTIPS.pospolitosc}>
           <Text className={classes.commonnessPill}>

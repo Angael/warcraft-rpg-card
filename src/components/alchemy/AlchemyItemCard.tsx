@@ -12,6 +12,7 @@ interface AlchemyItemCardProps {
   hasStock: boolean;
   stockActions: ReactNode;
   dimmed?: boolean;
+  scaleImage?: boolean;
   children: ReactNode;
 }
 
@@ -25,6 +26,7 @@ export function AlchemyItemCard({
   hasStock,
   stockActions,
   dimmed = false,
+  scaleImage = false,
   children,
 }: AlchemyItemCardProps) {
   const [imageMissing, setImageMissing] = useState(false);
@@ -42,7 +44,10 @@ export function AlchemyItemCard({
     >
       <Group justify="space-between" align="start" wrap="nowrap">
         <Group gap="sm" align="start" wrap="nowrap">
-          <div className={classes.alchemyItemImageWrap}>
+          <div
+            className={classes.alchemyItemImageWrap}
+            data-scale-image={scaleImage ? "yes" : "no"}
+          >
             {imageSrc && !imageMissing ? (
               <Image
                 src={imageSrc}
