@@ -11,7 +11,7 @@ import {
   Stack,
   Text,
 } from "@mantine/core";
-import { BookCheck, BookX } from "lucide-react";
+import { BookCheck, BookX, Minus, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 
@@ -25,7 +25,11 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
   const setRecipeKnown = useCharacterStore(
     (state) => state.setAlchemyRecipeKnown,
   );
+  const setPotionStock = useCharacterStore(
+    (state) => state.setAlchemyBrewedPotionStock,
+  );
   const craftedCount = alchemy.brewedPotionStockByRecipeId[recipe.id] ?? 0;
+  const hasPotionStock = craftedCount > 0;
   const isKnown = alchemy.knownRecipeIds.includes(recipe.id);
   const isAlwaysKnown = recipe.puCost === 0;
   const [imageMissing, setImageMissing] = useState(false);
@@ -61,12 +65,6 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
           <Stack gap={4} className={classes.recipeHeaderMain}>
             <Text fw={800} className={classes.inlineCountTitle}>
               {recipe.name}
-              <span
-                className={classes.inlineCount}
-                data-has={craftedCount > 0 ? "yes" : "no"}
-              >
-                x{craftedCount}
-              </span>
               {!isKnown ? (
                 <Badge
                   size="sm"
@@ -110,7 +108,42 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
         <ShortcutAwareText text={recipe.effect} />
       </Text>
 
-      <Group justify="flex-end" align="center" wrap="wrap">
+      <Group className={classes.stockBar} justify="space-between" wrap="nowrap">
+        <Group gap="sm" wrap="nowrap">
+          <Text
+            className={classes.stockCount}
+            data-has={hasPotionStock ? "yes" : "no"}
+          >
+            x{craftedCount}
+          </Text>
+
+          <BetterTooltip label="Dodaj 1 miksturę do ekwipunku.">
+            <ActionIcon
+              variant="light"
+              color="teal"
+              size="lg"
+              radius="md"
+              aria-label={`Dodaj 1 miksturę: ${recipe.name}`}
+              onClick={() => setPotionStock(recipe.id, craftedCount + 1)}
+            >
+              <Plus size={18} />
+            </ActionIcon>
+          </BetterTooltip>
+          <BetterTooltip label="Odejmij 1 miksturę.">
+            <ActionIcon
+              variant="light"
+              color="orange"
+              size="lg"
+              radius="md"
+              disabled={!hasPotionStock}
+              aria-label={`Odejmij 1 miksturę: ${recipe.name}`}
+              onClick={() => setPotionStock(recipe.id, craftedCount - 1)}
+            >
+              <Minus size={18} />
+            </ActionIcon>
+          </BetterTooltip>
+        </Group>
+
         {isKnown ? (
           <BetterTooltip label="Otwórz okno warzenia. Tam ustawisz ilość, zobaczysz wymagane składniki i wykonasz warzenie.">
             <Button size="xs" onClick={() => onOpenBrew(recipe.id)}>
