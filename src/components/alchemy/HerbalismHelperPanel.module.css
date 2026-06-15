@@ -58,7 +58,7 @@
 }
 
 .stockBar {
-  width: 100%;
+  width: calc(100% + 24px);
   margin: 12px -12px -12px;
   padding: 10px 12px;
   border-top: 1px solid #d8c4a6;
@@ -89,8 +89,7 @@
   align-items: flex-start;
 }
 
-.ingredientCard,
-.recipeCard,
+.alchemyItemCard,
 .questCard {
   position: relative;
   border: 1px solid var(--line);
@@ -104,77 +103,6 @@
     ), linear-gradient(165deg, var(--paper) 0%, var(--paper-strong) 100%);
 
   transition: opacity 0.1s ease-out, filter 0.1s ease-out;
-}
-
-.ingredientCard > * {
-  position: relative;
-  z-index: 1;
-}
-
-.ingredientCard {
-  overflow: hidden;
-}
-
-.ingredientBanner {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 250px;
-  border-radius: 14px 14px 0 0;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.ingredientBanner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--ingredient-image);
-  background-size: cover;
-  background-position: center -30px;
-  transform: scale(1.2);
-  opacity: 1;
-  pointer-events: none;
-}
-
-.ingredientBanner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(246, 239, 226, 0.1) 0%,
-    rgba(246, 239, 226, 0.3) 50%,
-    rgba(246, 239, 226, 0.75) 75%,
-    rgba(246, 239, 226, 1) 100%
-  );
-  pointer-events: none;
-}
-
-.ingredientImageWrap {
-  width: 68px;
-  height: 68px;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.ingredientImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.ingredientImageFallback {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  color: #7a5d3b;
-}
-
-.ingredientTitleWrap {
-  min-width: 0;
-  margin-top: 150px;
 }
 
 .inlineCountTitle {
@@ -258,11 +186,11 @@
   gap: 12px;
 }
 
-.recipeHeaderMain {
+.alchemyItemHeaderMain {
   min-width: 0;
 }
 
-.recipeImageWrap {
+.alchemyItemImageWrap {
   width: 56px;
   height: 56px;
   border-radius: 12px;
@@ -270,13 +198,13 @@
   flex: 0 0 56px;
 }
 
-.recipeImage {
+.alchemyItemImage {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.recipeImageFallback {
+.alchemyItemImageFallback {
   width: 100%;
   height: 100%;
   display: grid;
@@ -287,13 +215,16 @@
   font-weight: 800;
 }
 
-.recipeDescription {
+.alchemyItemBody {
   margin: 10px 0;
+}
+
+.recipeDescription {
   white-space: pre-wrap;
   color: #473522;
 }
 
-.recipeCard[data-known="no"] {
+.alchemyItemCard[data-dimmed="yes"] {
   opacity: 0.6;
   filter: grayscale(50%);
 }
