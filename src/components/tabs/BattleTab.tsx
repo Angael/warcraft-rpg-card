@@ -3,11 +3,11 @@ import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
+import { AlchemyInventoryList } from "@/components/alchemy/AlchemyInventoryList";
 import { AttackTile } from "@/components/stats/AttackTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
-import { OwnedPotionsTile } from "@/components/tabs/battle/OwnedPotionsTile";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { calculateSkillChance } from "@/lib/calculations";
@@ -27,8 +27,15 @@ import {
   Stack,
   Text,
   TextInput,
+  Textarea,
 } from "@mantine/core";
-import { BookOpenText, Target, WandSparkles, Zap } from "lucide-react";
+import {
+  Backpack,
+  BookOpenText,
+  Target,
+  WandSparkles,
+  Zap,
+} from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { MagicSkillsPanel } from "../MagicSkillsPanel";
 import classes from "./BattleTab.module.css";
@@ -45,6 +52,12 @@ export function BattleTab() {
     (state) => state.character.skillChanceBonusesByKey,
   );
   const skills = useCharacterStore((state) => state.character.skills);
+  const inventoryNotes = useCharacterStore(
+    (state) => state.character.equipment.inventoryNotes,
+  );
+  const updateInventoryNotes = useCharacterStore(
+    (state) => state.updateInventoryNotes,
+  );
 
   const [abilityQuery, setAbilityQuery] = useState("");
 
@@ -235,7 +248,24 @@ export function BattleTab() {
               </Stack>
             </UiTile>
 
-            <OwnedPotionsTile />
+            <UiTile
+              title="Ekwipunek"
+              titleIcon={<Backpack size={18} />}
+              collapsible={false}
+            >
+              <Stack gap="sm">
+                <Textarea
+                  placeholder="Wpisz cały ekwipunek postaci (przedmioty, zasoby, notatki)..."
+                  autosize
+                  minRows={8}
+                  value={inventoryNotes}
+                  onChange={(event) =>
+                    updateInventoryNotes(event.currentTarget.value)
+                  }
+                />
+                <AlchemyInventoryList />
+              </Stack>
+            </UiTile>
           </Stack>
         </Grid.Col>
 

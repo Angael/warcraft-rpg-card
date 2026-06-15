@@ -1,5 +1,6 @@
+import { AlchemyInventoryList } from "@/components/alchemy/AlchemyInventoryList";
 import { useCharacterStore } from "@/store/characterStore";
-import { Textarea } from "@mantine/core";
+import { Stack, Textarea } from "@mantine/core";
 import { memo } from "react";
 
 export const ItemsTable = memo(function ItemsTable() {
@@ -11,12 +12,15 @@ export const ItemsTable = memo(function ItemsTable() {
   );
 
   return (
-    <Textarea
-      placeholder="Wpisz cały ekwipunek postaci (przedmioty, zasoby, notatki)..."
-      autosize
-      minRows={12}
-      value={inventoryNotes}
-      onChange={(event) => updateInventoryNotes(event.currentTarget.value)}
-    />
+    <Stack gap="sm">
+      <Textarea
+        placeholder="Wpisz cały ekwipunek postaci (przedmioty, zasoby, notatki)..."
+        autosize
+        minRows={12}
+        value={inventoryNotes}
+        onChange={(event) => updateInventoryNotes(event.currentTarget.value)}
+      />
+      <AlchemyInventoryList />
+    </Stack>
   );
 });

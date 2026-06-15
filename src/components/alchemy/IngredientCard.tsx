@@ -2,7 +2,10 @@ import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
-import { NumberInput, Stack, Text } from "@mantine/core";
+import { ActionIcon, Text } from "@mantine/core";
+import { Minus, Plus } from "lucide-react";
+import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
+import { AlchemyItemCard } from "./AlchemyItemCard";
 import classes from "./HerbalismHelperPanel.module.css";
 
 interface IngredientCardProps {
@@ -16,52 +19,58 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
   const setIngredientStock = useCharacterStore(
     (state) => state.setAlchemyIngredientStock,
   );
+  const hasStock = stock > 0;
 
   return (
-    <div
-      className={classes.ingredientCard}
-      data-has-image={ingredient.imageSrc ? "yes" : "no"}
-      style={{
-        ["--ingredient-image" as string]: `url("${ingredient.imageSrc}")`,
-      }}
+    <AlchemyItemCard
+      name={ingredient.name}
+      imageSrc={ingredient.imageSrc}
+      scaleImage
+      commonness={
+        <BetterTooltip multiline maw={360} label={GAME_TOOLTIPS.pospolitosc}>
+          <Text className={classes.commonnessPill}>
+            Pospolitość: {ingredient.commonness}
+          </Text>
+        </BetterTooltip>
+      }
+      stockCount={`x${stock}`}
+      hasStock={hasStock}
+      stockActions={
+        <>
+          <BetterTooltip label="Dodaj 1 składnik.">
+            <ActionIcon
+              variant="light"
+              color="teal"
+              size="lg"
+              radius="md"
+              aria-label={`Dodaj 1 składnik: ${ingredient.name}`}
+              onClick={() => setIngredientStock(ingredient.id, stock + 1)}
+            >
+              <Plus size={18} />
+            </ActionIcon>
+          </BetterTooltip>
+          <BetterTooltip label="Odejmij 1 składnik.">
+            <ActionIcon
+              variant="light"
+              color="orange"
+              size="lg"
+              radius="md"
+              disabled={!hasStock}
+              aria-label={`Odejmij 1 składnik: ${ingredient.name}`}
+              onClick={() => setIngredientStock(ingredient.id, stock - 1)}
+            >
+              <Minus size={18} />
+            </ActionIcon>
+          </BetterTooltip>
+        </>
+      }
     >
-      <BetterTooltip multiline maw={360} label={GAME_TOOLTIPS.pospolitosc}>
-        <Text className={classes.commonnessPill} ml="auto">
-          Pospolitość: {ingredient.commonness}
-        </Text>
-      </BetterTooltip>
-
-      <div className={classes.ingredientBanner} aria-hidden="true" />
-
-      <Stack gap={2} className={classes.ingredientTitleWrap}>
-        <Text fw={700} className={classes.inlineCountTitle}>
-          {ingredient.name}
-          <span
-            className={classes.inlineCount}
-            data-has={stock > 0 ? "yes" : "no"}
-          >
-            x{stock}
-          </span>
-        </Text>
-      </Stack>
-
-      <BetterTooltip label={GAME_TOOLTIPS.stanSkladnika}>
-        <NumberInput
-          label="Stan w ekwipunku"
-          size="xs"
-          min={0}
-          value={stock}
-          onChange={(value) =>
-            setIngredientStock(ingredient.id, Number(value) || 0)
-          }
-        />
-      </BetterTooltip>
-
       <div className={classes.ingredientMeta}>
         <div className={classes.ingredientMetaBox}>
-          <Text size="sm" className={classes.metaValue}>
-            {ingredient.sourceExcerpt}
-          </Text>
+          <AlchemyDescriptionText
+            text={ingredient.sourceExcerpt}
+            className={classes.metaValue}
+          />
         </div>
 
         {ingredient.whereToFind && (
@@ -86,6 +95,6 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
           </div>
         ) : null}
       </div>
-    </div>
+    </AlchemyItemCard>
   );
 }

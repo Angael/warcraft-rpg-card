@@ -1,18 +1,11 @@
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
-import {
-  ActionIcon,
-  Badge,
-  Button,
-  Group,
-  Image,
-  Stack,
-  Text,
-} from "@mantine/core";
-import { BookCheck, BookX } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ActionIcon, Badge, Button, Group } from "@mantine/core";
+import { BookCheck, BookX, Minus, Plus } from "lucide-react";
+import { useMemo } from "react";
+import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
+import { AlchemyItemCard } from "./AlchemyItemCard";
 import classes from "./HerbalismHelperPanel.module.css";
 
 interface RecipeCardProps {
@@ -25,63 +18,38 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
   const setRecipeKnown = useCharacterStore(
     (state) => state.setAlchemyRecipeKnown,
   );
+  const setPotionStock = useCharacterStore(
+    (state) => state.setAlchemyBrewedPotionStock,
+  );
   const craftedCount = alchemy.brewedPotionStockByRecipeId[recipe.id] ?? 0;
+  const hasPotionStock = craftedCount > 0;
   const isKnown = alchemy.knownRecipeIds.includes(recipe.id);
   const isAlwaysKnown = recipe.puCost === 0;
-  const [imageMissing, setImageMissing] = useState(false);
   const recipeIconSrc = useMemo(() => {
     if (recipe.imageSrc) return recipe.imageSrc;
     const [, , suffix = ""] = recipe.id.split(":");
     return suffix ? `/potions/${suffix}.webp` : "";
   }, [recipe.id, recipe.imageSrc]);
-  const iconInitials = recipe.name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
 
   return (
-    <div className={classes.recipeCard} data-known={isKnown ? "yes" : "no"}>
-      <Group justify="space-between" align="start" wrap="nowrap">
-        <Group gap="sm" align="start" wrap="nowrap">
-          <div className={classes.recipeImageWrap}>
-            {recipeIconSrc && !imageMissing ? (
-              <Image
-                src={recipeIconSrc}
-                alt={recipe.name}
-                className={classes.recipeImage}
-                onError={() => setImageMissing(true)}
-              />
-            ) : (
-              <div className={classes.recipeImageFallback}>{iconInitials}</div>
-            )}
-          </div>
-
-          <Stack gap={4} className={classes.recipeHeaderMain}>
-            <Text fw={800} className={classes.inlineCountTitle}>
-              {recipe.name}
-              <span
-                className={classes.inlineCount}
-                data-has={craftedCount > 0 ? "yes" : "no"}
-              >
-                x{craftedCount}
-              </span>
-              {!isKnown ? (
-                <Badge
-                  size="sm"
-                  variant="light"
-                  color="orange"
-                  className={classes.inlinePuBadge}
-                >
-                  {recipe.puCost} PU
-                </Badge>
-              ) : null}
-            </Text>
-          </Stack>
-        </Group>
-
-        {!isAlwaysKnown && (
+    <AlchemyItemCard
+      name={recipe.name}
+      imageSrc={recipeIconSrc}
+      dimmed={!isKnown}
+      headerBadge={
+        !isKnown ? (
+          <Badge
+            size="sm"
+            variant="light"
+            color="orange"
+            className={classes.inlinePuBadge}
+          >
+            {recipe.puCost} PU
+          </Badge>
+        ) : null
+      }
+      headerAction={
+        !isAlwaysKnown ? (
           <Group gap={6} align="end">
             <BetterTooltip
               events={{ hover: true, focus: true, touch: true }}
@@ -103,22 +71,52 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
               </ActionIcon>
             </BetterTooltip>
           </Group>
-        )}
-      </Group>
-
-      <Text size="sm" className={classes.recipeDescription}>
-        <ShortcutAwareText text={recipe.effect} />
-      </Text>
-
-      <Group justify="flex-end" align="center" wrap="wrap">
-        {isKnown ? (
-          <BetterTooltip label="Otwórz okno warzenia. Tam ustawisz ilość, zobaczysz wymagane składniki i wykonasz warzenie.">
-            <Button size="xs" onClick={() => onOpenBrew(recipe.id)}>
-              Uwarz
-            </Button>
+        ) : null
+      }
+      stockCount={`x${craftedCount}`}
+      hasStock={hasPotionStock}
+      stockActions={
+        <>
+          <BetterTooltip label="Dodaj 1 miksturę do ekwipunku.">
+            <ActionIcon
+              variant="light"
+              color="teal"
+              size="lg"
+              radius="md"
+              aria-label={`Dodaj 1 miksturę: ${recipe.name}`}
+              onClick={() => setPotionStock(recipe.id, craftedCount + 1)}
+            >
+              <Plus size={18} />
+            </ActionIcon>
           </BetterTooltip>
-        ) : null}
-      </Group>
-    </div>
+          <BetterTooltip label="Odejmij 1 miksturę.">
+            <ActionIcon
+              variant="light"
+              color="orange"
+              size="lg"
+              radius="md"
+              disabled={!hasPotionStock}
+              aria-label={`Odejmij 1 miksturę: ${recipe.name}`}
+              onClick={() => setPotionStock(recipe.id, craftedCount - 1)}
+            >
+              <Minus size={18} />
+            </ActionIcon>
+          </BetterTooltip>
+          {isKnown ? (
+            <BetterTooltip label="Otwórz okno warzenia. Tam ustawisz ilość, zobaczysz wymagane składniki i wykonasz warzenie.">
+              <Button size="xs" onClick={() => onOpenBrew(recipe.id)}>
+                Uwarz
+              </Button>
+            </BetterTooltip>
+          ) : null}
+        </>
+      }
+    >
+      <AlchemyDescriptionText
+        text={recipe.effect}
+        className={classes.recipeDescription}
+        shortcutAware
+      />
+    </AlchemyItemCard>
   );
 }

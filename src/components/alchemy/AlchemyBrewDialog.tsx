@@ -1,18 +1,9 @@
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
 } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
-import {
-  Button,
-  Divider,
-  Group,
-  Modal,
-  NumberInput,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { Button, Group, Modal, NumberInput, Stack, Text } from "@mantine/core";
 import { useEffect, useMemo, useState } from "react";
 
 interface AlchemyBrewDialogProps {
@@ -28,9 +19,6 @@ export function AlchemyBrewDialog({
 }: AlchemyBrewDialogProps) {
   const alchemy = useCharacterStore((state) => state.character.alchemy);
   const brewRecipe = useCharacterStore((state) => state.brewAlchemyRecipe);
-  const setPotionStock = useCharacterStore(
-    (state) => state.setAlchemyBrewedPotionStock,
-  );
   const [quantity, setQuantity] = useState(1);
   const [feedback, setFeedback] = useState("");
 
@@ -38,10 +26,6 @@ export function AlchemyBrewDialog({
     () => (recipeId ? ALCHEMY_RECIPES_BY_ID[recipeId] : null),
     [recipeId],
   );
-
-  const craftedAmount = recipe
-    ? (alchemy.brewedPotionStockByRecipeId[recipe.id] ?? 0)
-    : 0;
 
   useEffect(() => {
     if (!opened) return;
@@ -73,10 +57,6 @@ export function AlchemyBrewDialog({
       }
     >
       <Stack gap="sm">
-        <Text size="sm" c="dimmed">
-          <ShortcutAwareText text={recipe.effect} />
-        </Text>
-
         <Stack gap={6}>
           <Text size="xs" fw={700} tt="uppercase" c="dimmed">
             Wymagane składniki
@@ -127,21 +107,6 @@ export function AlchemyBrewDialog({
           >
             Uwarz
           </Button>
-        </Group>
-
-        <Divider
-          label="Zarządzanie stanem gotowych mikstur"
-          labelPosition="center"
-        />
-
-        <Group align="end" gap="xs" wrap="wrap">
-          <NumberInput
-            label="Uwarzone w ekwipunku"
-            min={0}
-            value={craftedAmount}
-            onChange={(value) => setPotionStock(recipe.id, Number(value) || 0)}
-            w={210}
-          />
         </Group>
 
         {feedback ? (
