@@ -1,0 +1,88 @@
+/**
+ * Why: keep quick arithmetic parsing and display local to the sum helper.
+ * Use from: FloatingHelpers accordion content.
+ * Keep out: parentheses, decimals, multiplication, division, percentages, and panel shell behavior.
+ */
+import { Group, Text, Textarea } from "@mantine/core";
+import { useCallback, useEffect, useRef, useState } from "react";
+import classes from "./FloatingHelpers.module.css";
+
+type SumOutcome = {
+  total: number;
+};
+
+const calculateSum = (rawExpression: string): SumOutcome | null => {
+  const expression = rawExpression.replaceAll(/\s+/g, "").replace(/[+-]+$/, "");
+  if (!expression) return null;
+  if (!/^[+\-\d]+$/.test(expression)) return null;
+
+  const terms = expression.match(/[+-]?\d+/g);
+  if (!terms || terms.join("") !== expression) {
+    return null;
+  }
+
+  return {
+    total: terms.reduce((sum, term) => sum + Number(term), 0),
+  };
+};
+
+export function QuickSumHelper() {
+  const [sumExpression, setSumExpression] = useState("70 + 5 - 10");
+  const [selectionRange, setSelectionRange] = useState({ end: 0, start: 0 });
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const selectedExpression =
+    selectionRange.start === selectionRange.end
+      ? sumExpression
+      : sumExpression.slice(selectionRange.start, selectionRange.end);
+  const sumOutcome = calculateSum(selectedExpression);
+  const hasSumExpression = selectedExpression.trim().length > 0;
+  const sumError = hasSumExpression && !sumOutcome;
+
+  const updateSelectionRange = useCallback((textarea: HTMLTextAreaElement) => {
+    setSelectionRange({
+      start: textarea.selectionStart,
+      end: textarea.selectionEnd,
+    });
+  }, []);
+
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+
+    const syncSelectionRange = () => updateSelectionRange(textarea);
+
+    document.addEventListener("selectionchange", syncSelectionRange);
+    return () => {
+      document.removeEventListener("selectionchange", syncSelectionRange);
+    };
+  }, [updateSelectionRange]);
+
+  return (
+    <div className={classes.sectionStack}>
+      <Group align="flex-start" gap="sm" wrap="nowrap">
+        <Textarea
+          ref={textareaRef}
+          label="Liczby"
+          value={sumExpression}
+          onChange={(event) => {
+            setSumExpression(event.currentTarget.value);
+            updateSelectionRange(event.currentTarget);
+          }}
+          onSelect={(event) => updateSelectionRange(event.currentTarget)}
+          placeholder="70 + 5 - 10"
+          error={sumError ? "Wpisz liczby rozdzielone + albo -." : undefined}
+          autosize
+          minRows={1}
+          maxRows={3}
+          style={{ flex: 1 }}
+        />
+
+        <div className={classes.quickSumResult}>
+          <Text fw={900} className={classes.quickSumResultValue}>
+            = {sumOutcome ? Math.round(sumOutcome.total) : "-"}
+          </Text>
+        </div>
+      </Group>
+    </div>
+  );
+}

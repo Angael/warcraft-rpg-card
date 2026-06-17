@@ -44,6 +44,19 @@
   border: 1px solid rgba(154, 90, 22, 0.14);
 }
 
+.quickSumResult {
+  min-width: 76px;
+  padding-top: 27px;
+  text-align: right;
+}
+
+.quickSumResultValue {
+  font-size: 1.75rem;
+  line-height: 1.05;
+  color: light-dark(var(--mantine-color-dark-8), var(--mantine-color-gray-0));
+  font-variant-numeric: tabular-nums;
+}
+
 .fab {
   position: relative;
   box-shadow: 0 16px 36px rgba(99, 59, 10, 0.26);
