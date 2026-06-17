@@ -9,9 +9,6 @@
 }
 
 .scrollArea {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   overflow-y: auto;
   overflow-x: hidden;
   flex: 1;
@@ -19,8 +16,17 @@
   /* Subtle scrollbar */
   scrollbar-width: thin;
   scrollbar-color: rgba(145, 83, 28, 0.2) transparent;
-  padding-right: 4px;
-  padding-bottom: 4px;
+  margin-left: -24px;
+  margin-right: -8px;
+}
+
+.scrollContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 24px;
+  padding-right: 12px;
+  padding-bottom: 24px;
 }
 
 .scrollArea::-webkit-scrollbar {
@@ -215,6 +221,14 @@
 
   .scrollArea {
     overflow: visible;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .scrollContent {
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0;
   }
 
   .sidebarActions {

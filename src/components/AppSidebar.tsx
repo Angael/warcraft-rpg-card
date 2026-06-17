@@ -100,167 +100,169 @@ export function AppSidebar({
   return (
     <aside className={sidebarColumnClass}>
       <div className={classes.scrollArea}>
-        {/* Always-visible user strip */}
-        {isFirebaseConfigured && (
-          <div className={classes.userStrip}>
-            {user ? (
-              <Group
-                gap={8}
-                wrap="nowrap"
-                align="center"
-                className={classes.userStripInner}
-              >
-                <div className={classes.userAvatarWrap}>
-                  <Avatar
-                    src={user.photoURL ?? undefined}
-                    size={28}
-                    radius="xl"
-                    color="orange"
-                    className={classes.userAvatar}
-                  >
-                    {(user.displayName?.charAt(0) ?? "?").toUpperCase()}
-                  </Avatar>
-                </div>
-                <Stack gap={0} style={{ flex: 1, minWidth: 0 }}>
-                  <Text
-                    size="xs"
-                    fw={700}
-                    truncate
-                    className={classes.userName}
-                  >
-                    {user.displayName ?? "Użytkownik"}
-                  </Text>
-                  {user.email && (
+        <div className={classes.scrollContent}>
+          {/* Always-visible user strip */}
+          {isFirebaseConfigured && (
+            <div className={classes.userStrip}>
+              {user ? (
+                <Group
+                  gap={8}
+                  wrap="nowrap"
+                  align="center"
+                  className={classes.userStripInner}
+                >
+                  <div className={classes.userAvatarWrap}>
+                    <Avatar
+                      src={user.photoURL ?? undefined}
+                      size={28}
+                      radius="xl"
+                      color="orange"
+                      className={classes.userAvatar}
+                    >
+                      {(user.displayName?.charAt(0) ?? "?").toUpperCase()}
+                    </Avatar>
+                  </div>
+                  <Stack gap={0} style={{ flex: 1, minWidth: 0 }}>
                     <Text
                       size="xs"
-                      c="dimmed"
+                      fw={700}
                       truncate
-                      className={classes.userEmail}
+                      className={classes.userName}
                     >
-                      {user.email}
+                      {user.displayName ?? "Użytkownik"}
                     </Text>
-                  )}
-                </Stack>
-                <BetterTooltip label="Wyloguj się" position="top-end">
-                  <ActionIcon
-                    variant="subtle"
-                    color="red"
-                    size="sm"
-                    onClick={signOut}
-                    aria-label="Wyloguj się"
-                    className={classes.signOutBtn}
-                  >
-                    <LogOut size={13} />
-                  </ActionIcon>
-                </BetterTooltip>
-              </Group>
-            ) : (
-              <button
-                type="button"
-                className={classes.signInBtn}
-                onClick={signInWithGoogle}
-              >
-                <LogIn size={13} />
-                <span>Zaloguj przez Google</span>
-              </button>
-            )}
-          </div>
-        )}
-
-        <CharacterSelectTile
-          onOpenReset={onOpenReset}
-          onImportError={onImportError}
-          onExpandedChange={setTileExpanded}
-        />
-
-        <Collapse in={!tileExpanded}>
-          <Stack gap={12} mt={0}>
-            <div className={classes.hideOnCompact}>
-              <Button
-                className={battleButtonClass}
-                variant="default"
-                onClick={onOpenBattle}
-                leftSection={
-                  activeTab === "battle" ? (
-                    <Flame size={16} />
-                  ) : (
-                    <Swords size={16} />
-                  )
-                }
-                fullWidth
-              >
-                {activeTab === "battle"
-                  ? "Tryb Walki Aktywny"
-                  : "Przejdź do Trybu Walki"}
-              </Button>
-            </div>
-
-            <UiTile collapsible={false} className={classes.hideOnCompact}>
-              <SidebarResourcesPanel />
-            </UiTile>
-
-            <UiTile
-              collapsible={false}
-              className={classes.hideOnCompact}
-              title="Ostatnie Notatki"
-              titleIcon={<NotebookText size={16} />}
-              titleProps={{ order: 4 }}
-              rightSection={
-                <BetterTooltip label="Notatka na dziś">
-                  <ActionIcon
-                    size="sm"
-                    variant="subtle"
-                    color="orange"
-                    aria-label="Utwórz lub otwórz dzisiejszą notatkę"
-                    onClick={handleOpenTodayNote}
-                  >
-                    <Pencil size={14} />
-                  </ActionIcon>
-                </BetterTooltip>
-              }
-            >
-              {latestNotes.length === 0 ? (
-                <Text c="dimmed" size="sm">
-                  Brak notatek.
-                </Text>
-              ) : (
-                <Stack gap={8}>
-                  {latestNotes.map((note) => (
-                    <UnstyledButton
-                      key={note.id}
-                      className={classes.noteChip}
-                      type="button"
-                      onClick={() => openNoteEditor(note.id)}
+                    {user.email && (
+                      <Text
+                        size="xs"
+                        c="dimmed"
+                        truncate
+                        className={classes.userEmail}
+                      >
+                        {user.email}
+                      </Text>
+                    )}
+                  </Stack>
+                  <BetterTooltip label="Wyloguj się" position="top-end">
+                    <ActionIcon
+                      variant="subtle"
+                      color="red"
+                      size="sm"
+                      onClick={signOut}
+                      aria-label="Wyloguj się"
+                      className={classes.signOutBtn}
                     >
-                      <Stack gap={2} style={{ minWidth: 0 }}>
-                        <Text fw={700} size="sm" lineClamp={1}>
-                          {note.title || "Bez tytułu"}
-                        </Text>
-                        <Text c="dimmed" size="xs" lineClamp={2}>
-                          {getNoteExcerpt(note.content, 78) ||
-                            "Brak treści notatki."}
-                        </Text>
-                      </Stack>
-                    </UnstyledButton>
-                  ))}
-                </Stack>
-              )}
-            </UiTile>
-
-            <UiTile collapsible={false} className={classes.sidebarActions}>
-              <Stack gap="xs">
-                <Button
-                  component="a"
-                  href="/Warcraft-RPG-9.3.0.pdf"
-                  download="Warcraft-RPG-9.3.0.pdf"
-                  variant="light"
+                      <LogOut size={13} />
+                    </ActionIcon>
+                  </BetterTooltip>
+                </Group>
+              ) : (
+                <button
+                  type="button"
+                  className={classes.signInBtn}
+                  onClick={signInWithGoogle}
                 >
-                  Podręcznik PDF
+                  <LogIn size={13} />
+                  <span>Zaloguj przez Google</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          <CharacterSelectTile
+            onOpenReset={onOpenReset}
+            onImportError={onImportError}
+            onExpandedChange={setTileExpanded}
+          />
+
+          <Collapse in={!tileExpanded}>
+            <Stack gap={12} mt={0}>
+              <div className={classes.hideOnCompact}>
+                <Button
+                  className={battleButtonClass}
+                  variant="default"
+                  onClick={onOpenBattle}
+                  leftSection={
+                    activeTab === "battle" ? (
+                      <Flame size={16} />
+                    ) : (
+                      <Swords size={16} />
+                    )
+                  }
+                  fullWidth
+                >
+                  {activeTab === "battle"
+                    ? "Tryb Walki Aktywny"
+                    : "Przejdź do Trybu Walki"}
                 </Button>
-              </Stack>
-            </UiTile>
-          </Stack>
-        </Collapse>
+              </div>
+
+              <UiTile collapsible={false} className={classes.hideOnCompact}>
+                <SidebarResourcesPanel />
+              </UiTile>
+
+              <UiTile
+                collapsible={false}
+                className={classes.hideOnCompact}
+                title="Ostatnie Notatki"
+                titleIcon={<NotebookText size={16} />}
+                titleProps={{ order: 4 }}
+                rightSection={
+                  <BetterTooltip label="Notatka na dziś">
+                    <ActionIcon
+                      size="sm"
+                      variant="subtle"
+                      color="orange"
+                      aria-label="Utwórz lub otwórz dzisiejszą notatkę"
+                      onClick={handleOpenTodayNote}
+                    >
+                      <Pencil size={14} />
+                    </ActionIcon>
+                  </BetterTooltip>
+                }
+              >
+                {latestNotes.length === 0 ? (
+                  <Text c="dimmed" size="sm">
+                    Brak notatek.
+                  </Text>
+                ) : (
+                  <Stack gap={8}>
+                    {latestNotes.map((note) => (
+                      <UnstyledButton
+                        key={note.id}
+                        className={classes.noteChip}
+                        type="button"
+                        onClick={() => openNoteEditor(note.id)}
+                      >
+                        <Stack gap={2} style={{ minWidth: 0 }}>
+                          <Text fw={700} size="sm" lineClamp={1}>
+                            {note.title || "Bez tytułu"}
+                          </Text>
+                          <Text c="dimmed" size="xs" lineClamp={2}>
+                            {getNoteExcerpt(note.content, 78) ||
+                              "Brak treści notatki."}
+                          </Text>
+                        </Stack>
+                      </UnstyledButton>
+                    ))}
+                  </Stack>
+                )}
+              </UiTile>
+
+              <UiTile collapsible={false} className={classes.sidebarActions}>
+                <Stack gap="xs">
+                  <Button
+                    component="a"
+                    href="/Warcraft-RPG-9.3.0.pdf"
+                    download="Warcraft-RPG-9.3.0.pdf"
+                    variant="light"
+                  >
+                    Podręcznik PDF
+                  </Button>
+                </Stack>
+              </UiTile>
+            </Stack>
+          </Collapse>
+        </div>
       </div>
     </aside>
   );
