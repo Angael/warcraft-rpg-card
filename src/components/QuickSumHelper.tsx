@@ -3,7 +3,7 @@
  * Use from: FloatingHelpers accordion content.
  * Keep out: parentheses, decimals, multiplication, division, percentages, and panel shell behavior.
  */
-import { Group, Text, Textarea } from "@mantine/core";
+import { Button, Group, Text, Textarea } from "@mantine/core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import classes from "./FloatingHelpers.module.css";
 
@@ -45,6 +45,25 @@ export function QuickSumHelper() {
     });
   }, []);
 
+  const insertOperator = useCallback(
+    (operator: "+" | "-") => {
+      const beforeSelection = sumExpression.slice(0, selectionRange.start);
+      const afterSelection = sumExpression.slice(selectionRange.end);
+      const operatorText = ` ${operator} `;
+      const nextCursorPosition = beforeSelection.length + operatorText.length;
+
+      setSumExpression(`${beforeSelection}${operatorText}${afterSelection}`);
+      setSelectionRange({ start: nextCursorPosition, end: nextCursorPosition });
+
+      window.requestAnimationFrame(() => {
+        const textarea = textareaRef.current;
+        textarea?.focus();
+        textarea?.setSelectionRange(nextCursorPosition, nextCursorPosition);
+      });
+    },
+    [selectionRange.end, selectionRange.start, sumExpression],
+  );
+
   useEffect(() => {
     const textarea = textareaRef.current;
     if (!textarea) return;
@@ -83,6 +102,27 @@ export function QuickSumHelper() {
             = {sumOutcome ? Math.round(sumOutcome.total) : "-"}
           </Text>
         </div>
+      </Group>
+
+      <Group gap="xs" wrap="nowrap">
+        <Button
+          aria-label="Dodaj plus do szybkiego sumowania"
+          className={classes.quickSumOperatorButton}
+          onClick={() => insertOperator("+")}
+          type="button"
+          variant="light"
+        >
+          +
+        </Button>
+        <Button
+          aria-label="Dodaj minus do szybkiego sumowania"
+          className={classes.quickSumOperatorButton}
+          onClick={() => insertOperator("-")}
+          type="button"
+          variant="light"
+        >
+          −
+        </Button>
       </Group>
     </div>
   );
