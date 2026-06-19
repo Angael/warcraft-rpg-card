@@ -71,6 +71,7 @@ export function QuickSumHelper() {
           onSelect={(event) => updateSelectionRange(event.currentTarget)}
           placeholder="70 + 5 - 10"
           error={sumError ? "Wpisz liczby rozdzielone + albo -." : undefined}
+          inputMode="numeric"
           autosize
           minRows={1}
           maxRows={3}
