@@ -44,6 +44,12 @@
   border: 1px solid rgba(154, 90, 22, 0.14);
 }
 
+.quickSumOperatorButton {
+  flex: 1;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
 .quickSumResult {
   min-width: 76px;
   padding-top: 27px;
