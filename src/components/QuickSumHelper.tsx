@@ -90,7 +90,7 @@ export function QuickSumHelper() {
           onSelect={(event) => updateSelectionRange(event.currentTarget)}
           placeholder="70 + 5 - 10"
           error={sumError ? "Wpisz liczby rozdzielone + albo -." : undefined}
-          inputMode="numeric"
+          inputMode="tel"
           autosize
           minRows={1}
           maxRows={3}
@@ -109,6 +109,8 @@ export function QuickSumHelper() {
           aria-label="Dodaj plus do szybkiego sumowania"
           className={classes.quickSumOperatorButton}
           onClick={() => insertOperator("+")}
+          onPointerDown={(event) => event.preventDefault()}
+          tabIndex={-1}
           type="button"
           variant="light"
         >
@@ -118,6 +120,8 @@ export function QuickSumHelper() {
           aria-label="Dodaj minus do szybkiego sumowania"
           className={classes.quickSumOperatorButton}
           onClick={() => insertOperator("-")}
+          onPointerDown={(event) => event.preventDefault()}
+          tabIndex={-1}
           type="button"
           variant="light"
         >
