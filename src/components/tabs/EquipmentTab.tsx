@@ -61,11 +61,19 @@ export function EquipmentTab() {
     setIsCurrencyModalOpen(true);
   };
 
-  const handleAddCurrency = () => {
+  const getCurrencyAdjustment = () => ({
+    gold: Math.max(0, Math.floor(addedGold)),
+    silver: Math.max(0, Math.floor(addedSilver)),
+    copper: Math.max(0, Math.floor(addedCopper)),
+  });
+
+  const handleAdjustCurrency = (direction: 1 | -1) => {
+    const adjustment = getCurrencyAdjustment();
+
     updateCurrency({
-      gold: currency.gold + Math.max(0, Math.floor(addedGold)),
-      silver: currency.silver + Math.max(0, Math.floor(addedSilver)),
-      copper: currency.copper + Math.max(0, Math.floor(addedCopper)),
+      gold: Math.max(0, currency.gold + direction * adjustment.gold),
+      silver: Math.max(0, currency.silver + direction * adjustment.silver),
+      copper: Math.max(0, currency.copper + direction * adjustment.copper),
     });
     setIsCurrencyModalOpen(false);
   };
@@ -181,7 +189,7 @@ export function EquipmentTab() {
       <Modal
         opened={isCurrencyModalOpen}
         onClose={() => setIsCurrencyModalOpen(false)}
-        title="Dodaj walutę"
+        title="Zmień walutę"
         centered
       >
         <Stack gap="sm">
@@ -214,13 +222,10 @@ export function EquipmentTab() {
             }
           />
           <Group justify="flex-end">
-            <Button
-              variant="default"
-              onClick={() => setIsCurrencyModalOpen(false)}
-            >
-              Anuluj
+            <Button variant="default" onClick={() => handleAdjustCurrency(-1)}>
+              Odejmij
             </Button>
-            <Button onClick={handleAddCurrency}>Dodaj</Button>
+            <Button onClick={() => handleAdjustCurrency(1)}>Dodaj</Button>
           </Group>
         </Stack>
       </Modal>
