@@ -1,5 +1,6 @@
 import { CharacterRow } from "@/components/CharacterSelectTile";
 import { UiTile } from "@/components/UiTile";
+import { RemoteCharacterImportPanel } from "@/components/creation/RemoteCharacterImportPanel";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -37,7 +38,7 @@ export const WizardImportPanel = memo(function WizardImportPanel({
     (state) => state.isFetching,
   );
 
-  const [loadingCloudSlug, setLoadingCloudSlug] = useState<string | null>(null);
+  const [loadingCloudKey, setLoadingCloudKey] = useState<string | null>(null);
   const [importConfirmJson, setImportConfirmJson] = useState<string | null>(
     null,
   );
@@ -110,13 +111,13 @@ export const WizardImportPanel = memo(function WizardImportPanel({
   };
 
   const handleLoadCloudCharacter = useCallback(
-    async (meta: CharacterMeta) => {
-      if (!user) return;
+    async (meta: CharacterMeta, ownerUid = user?.uid) => {
+      if (!ownerUid) return;
       onImportError?.(null);
-      setLoadingCloudSlug(meta.slug);
+      setLoadingCloudKey(`${ownerUid}:${meta.slug}`);
       setFirestoreLoadInProgress(true);
       try {
-        const raw = await loadCharacter(user.uid, meta.slug);
+        const raw = await loadCharacter(ownerUid, meta.slug);
         if (!raw) {
           onImportError?.("Nie udało się pobrać postaci z chmury");
           return;
@@ -131,7 +132,7 @@ export const WizardImportPanel = memo(function WizardImportPanel({
         onComplete();
       } finally {
         setFirestoreLoadInProgress(false);
-        setLoadingCloudSlug(null);
+        setLoadingCloudKey(null);
       }
     },
     [importJSON, onComplete, onImportError, user],
@@ -204,12 +205,21 @@ export const WizardImportPanel = memo(function WizardImportPanel({
                     classId={meta.classId}
                     imageUrl={meta.characterImageUrl}
                     savedAt={meta.savedAt}
-                    isLoading={loadingCloudSlug === meta.slug}
+                    isLoading={loadingCloudKey === `${user.uid}:${meta.slug}`}
                     onSelect={() => void handleLoadCloudCharacter(meta)}
                   />
                 ))}
               </Stack>
             )}
+
+            {user ? (
+              <RemoteCharacterImportPanel
+                loadingCloudKey={loadingCloudKey}
+                onLoadCharacter={(meta, ownerUid) =>
+                  void handleLoadCloudCharacter(meta, ownerUid)
+                }
+              />
+            ) : null}
           </Stack>
         </UiTile>
       ) : null}

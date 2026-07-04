@@ -111,6 +111,7 @@ function App() {
   const [activeTab, setActiveTab] = useState<TabKey>(() =>
     getTabFromPath(window.location.pathname),
   );
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -118,6 +119,7 @@ function App() {
 
   useEffect(() => {
     const onPopState = () => {
+      setCurrentPath(window.location.pathname);
       setActiveTab(getTabFromPath(window.location.pathname));
     };
 
@@ -126,6 +128,7 @@ function App() {
       window.location.pathname !== WIZARD_PATH
     ) {
       window.history.replaceState(null, "", TAB_TO_PATH.info);
+      setCurrentPath(TAB_TO_PATH.info);
       setActiveTab("info");
     }
 
@@ -135,9 +138,11 @@ function App() {
 
   useEffect(() => {
     if (!isCreated) return;
+    if (window.location.pathname === WIZARD_PATH) return;
     const targetPath = TAB_TO_PATH[activeTab];
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, "", targetPath);
+      setCurrentPath(targetPath);
     }
   }, [activeTab, isCreated]);
 
@@ -145,13 +150,11 @@ function App() {
     if (!isCreated) {
       if (window.location.pathname !== WIZARD_PATH) {
         window.history.replaceState(null, "", WIZARD_PATH);
+        setCurrentPath(WIZARD_PATH);
       }
       return;
     }
-    if (window.location.pathname === WIZARD_PATH) {
-      window.history.replaceState(null, "", TAB_TO_PATH[activeTab]);
-    }
-  }, [activeTab, isCreated]);
+  }, [isCreated]);
 
   useEffect(() => {
     if (activeTab === "alchemy" && !hasAlchemyAccess) {
@@ -167,6 +170,7 @@ function App() {
 
   const handleTabChange = (value: string | null) => {
     setActiveTab((value as TabKey) || "info");
+    setCurrentPath(TAB_TO_PATH[(value as TabKey) || "info"]);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -184,19 +188,23 @@ function App() {
 
   const tabsValue: Exclude<TabKey, "battle"> | null =
     activeTab === "battle" ? null : activeTab;
+  const isWizardRoute = currentPath === WIZARD_PATH;
+  const handleWizardComplete = () => {
+    setActiveTab("info");
+    window.history.pushState(null, "", TAB_TO_PATH.info);
+    setCurrentPath(TAB_TO_PATH.info);
+  };
 
   return (
     <MantineProvider theme={theme}>
       <Notifications position="top-right" zIndex={1000} />
       <div className={classes.pageBg} data-has-helpers={isCreated}>
         <div className={classes.rootShell}>
-          {!isCreated ? (
+          {!isCreated || isWizardRoute ? (
             <CharacterCreationWizard
               importError={importError}
               onImportError={setImportError}
-              onComplete={() => {
-                setActiveTab("info");
-              }}
+              onComplete={handleWizardComplete}
             />
           ) : (
             <div className={classes.shellGrid}>

@@ -53,16 +53,11 @@ export const useFirestoreCharacterListStore =
       set({ characters: [], isFetching: false, lastFetchedUid: null }),
   }));
 
-/** List all saved characters (metadata) for the given uid, sorted newest first. */
-export const fetchCharactersForUser = async (
+/** Read all saved character metadata for the given uid, sorted newest first. */
+export const readCharacterMetasForUser = async (
   uid: string,
 ): Promise<CharacterMeta[]> => {
-  const { setCharacters, setFetching } =
-    useFirestoreCharacterListStore.getState();
-  setFetching(true);
   if (!db) {
-    setCharacters([], uid);
-    setFetching(false);
     return [];
   }
   try {
@@ -83,16 +78,27 @@ export const fetchCharactersForUser = async (
         characterImageUrl: char?.characterImageUrl as string | undefined,
       });
     }
-    const sorted = metas.sort((a, b) => b.savedAt.localeCompare(a.savedAt));
-    setCharacters(sorted, uid);
-    return sorted;
+    return metas.sort((a, b) => b.savedAt.localeCompare(a.savedAt));
   } catch (err) {
     console.error(
       "[firestoreCharacterRepository] Failed to list characters:",
       err,
     );
-    setCharacters([], uid);
     return [];
+  }
+};
+
+/** List all saved characters (metadata) for the given uid, sorted newest first. */
+export const fetchCharactersForUser = async (
+  uid: string,
+): Promise<CharacterMeta[]> => {
+  const { setCharacters, setFetching } =
+    useFirestoreCharacterListStore.getState();
+  setFetching(true);
+  try {
+    const metas = await readCharacterMetasForUser(uid);
+    setCharacters(metas, uid);
+    return metas;
   } finally {
     setFetching(false);
   }
