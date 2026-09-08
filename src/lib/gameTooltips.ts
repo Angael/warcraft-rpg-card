@@ -22,7 +22,7 @@ export const GAME_TOOLTIPS = {
   odpornosc:
     "Odporność jednostki przeciwko obrażeniom magicznym. Chroni przed obrażeniami „Przebijającymi”, ale nie przed „Prawdziwymi”.",
   szybkosc:
-    "Inicjatywa Bohatera. Na początku walki rzut 1d20 + Szybkość (1/5 AGY) decyduje o kolejności akcji postaci.",
+    "Inicjatywa Bohatera. Na początku walki rzut 1d20 + Szybkość (1/5 AGY) decyduje o kolejności akcji postaci. Przy remisie gracze wybierają, kto działa pierwszy; jeśli remis dotyczy postaci gracza i NPC, postać gracza działa pierwsza.",
   ruchSzarzaBieg:
     "Odległości, jakie Bohater jest w stanie pokonać przez wykonanie danej akcji.",
   ruch: "Akcja „Ruch” zajmuje 0,5 tury. W jej wyniku postać przemieszcza się o 1+1/10 AGY j. Jako akcja typu „Ruch”, może być wykonana więcej niż raz na turę.",
@@ -36,7 +36,7 @@ export const GAME_TOOLTIPS = {
   kondycja:
     "Odporność Bohatera na zmęczenie. Akcje Szarża, Bieg oraz niektóre zdolności wymagają zużycia Kondycji. Regenerujesz 1 punkt Kondycji za minutę odpoczynku.",
   obciazenie:
-    "Waga wyposażenia, jaka nie przeszkadza Bohaterowi w funkcjonowaniu. Każda nadliczbowa jednostka zmniejsza szansę na sukces wszystkich akcji o 5.",
+    "Waga wyposażenia, jaka nie przeszkadza Bohaterowi w funkcjonowaniu. Pancerz obecnie noszony przez postać nie wlicza się do Obciążenia. Każda nadliczbowa jednostka zmniejsza szansę na sukces wszystkich akcji o 5.",
   odwaga:
     "Odporność Bohatera na straszne widoki i sytuacje. Rzut na Odwagę wykonuje się, gdy zostaniesz objęty celem zdolności ze słowem kluczowym „Strach”.",
   odwagaRownanie: "Wyliczane automatycznie: 20 + poziom + 1/2 SPT",
@@ -105,6 +105,9 @@ export const GAME_TOOLTIPS = {
     "Skupienie zajmuje 1 turę i zwiększa szansę na sukces użycia kolejnej zdolności o 10.",
   akcjaDefensywa:
     "Akcja defensywna zajmuje 1 turę i zwiększa liczbę akcji „Reakcji” do początku kolejnej tury o 1.",
+  blok: "Blok ignoruje wszystkie premie i kary do Reakcji. Nieudany Blok nie jest traktowany jako nieudany test dla efektów wyzwalanych niezdaniem testu.",
+  atakOkazji:
+    "Domyślną akcją Ataku Okazji jest podstawowy atak wręcz. Podstawowy strzał jest dozwolony wyłącznie wtedy, gdy wyraźnie zapewnia go odpowiedni atut.",
   rozbrojenie:
     "Rozbrojenie zajmuje 1 turę. Wykonujesz test przeciwstawny na WS + MBB z celem akcji w zwarciu. Jeśli osiągniesz więcej stopni sukcesu, wytrącasz broń z ręki przeciwnika. Jej podniesienie zajmuje 0,5 tury.",
   uzyciePrzedmiotu:

@@ -9,7 +9,7 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
       id: "school:ksiega_tarczownika:niegodziwe_narzedzia_wielka_tarcza_opieki",
       name: "Niegodziwe narzędzia: Wielka Tarcza Opieki",
       description:
-        "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń prawdziwych [Światło] pod koniec jego tury. Jakakolwiek tarcza podniesiona przez Tarczownika zostaje świetliście rozszerzona, stając się bronią dwuręczną zadającą 1d6 + 1/20 SPT obrażeń. Szansa na paradę jest obliczana za pomocą średniej wartości Walki Wręcz (WS) i Ducha (SPT) [zamiast WS].",
+        "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń prawdziwych [Moc Święta] pod koniec jego tury. Jakakolwiek tarcza podniesiona przez Tarczownika zostaje świetliście rozszerzona, stając się bronią dwuręczną zadającą 1d6 + 1/20 SPT obrażeń. Szansa na paradę jest obliczana za pomocą średniej wartości Walki Wręcz (WS) i Ducha (SPT) [zamiast WS].",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -18,7 +18,7 @@ export const SCHOOL_KSIEGA_TARCZOWNIKA = {
       id: "school:ksiega_tarczownika:niegodziwe_narzedzia_dwie_tarcze_sprawiedliwosci",
       name: "Niegodziwe narzędzia: Dwie tarcze sprawiedliwości",
       description:
-        "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń prawdziwych [Światło] pod koniec jego tury. Tarcza podniesiona przez Tarczownika staje się bronią jednoręczną, która zadaje 1d4 + 1/20 SPT obrażeń. Możesz korzystać z dwóch tarcz, wówczas szansa na blok to średnia wartość bloku obu tarcz +5%. Przy trafionym ataku jedną z tarczy, możesz wykonać atak drugą z tarczy w ten sam cel.",
+        "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń prawdziwych [Moc Święta] pod koniec jego tury. Tarcza podniesiona przez Tarczownika staje się bronią jednoręczną, która zadaje 1d4 + 1/20 SPT obrażeń. Możesz korzystać z dwóch tarcz, wówczas szansa na blok to średnia wartość bloku obu tarcz +5%. Przy trafionym ataku jedną z tarczy, możesz wykonać atak drugą z tarczy w ten sam cel.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -99,8 +99,9 @@ Szansa: UM+5`,
       id: "school:ksiega_tarczownika:sciana_mocy",
       name: "Ściana mocy",
       description: `Tarczownik stawia tarczę na ziemi, rozszerzając ja do rozmiarów 3x1 j. Ściana zatrzymuje wszystkie pociski, strzały i wybuchy z obu stron. Wojownik nie może się ruszać ani atakować w trakcie działania umiejętności. Umiejętność dezaktywuje się, jeżeli tarcza otrzyma więcej niż 2 x SPT obrażeń. Podtrzymywanie tarczy nie pobiera energii. Można użyć raz na 10 minut.
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: Natychmiastowe, podtrzymywane (3)
+Typ: Natychmiastowe, Podtrzymywane (3)
 Koszt: 5 Energii
 Szansa: Pewne
 Czas rzucania: 1 Tura`,
@@ -170,8 +171,9 @@ Szansa: UM`,
       id: "school:ksiega_tarczownika:przekazanie_ochrony",
       name: "Przekazanie ochrony",
       description: `Tarcza rozpada się na drobne elementy, które otaczają twoje ciało zapewniając +2 pancerza oraz zamieniając twoje ręce w bronie jednoręczne zadające 1d6+1/10 SPT obrażeń. W tym stanie nie możesz blokować ani korzystać z innych zdolności.
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: Wzmocnienie, podtrzymywane (10)
+Typ: Wzmocnienie, Podtrzymywane (10)
 Czas rzucania: 0,5 tury
 Koszt: 3 Energii na turę
 Szansa: UM+10`,

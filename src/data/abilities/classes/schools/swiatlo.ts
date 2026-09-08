@@ -258,7 +258,7 @@ Szansa: UM + 10`,
       description: `Porażasz przeciwnika mocą światłości. Zmniejsza szansę celu na sukces kolejnej akcji o 5.
 
 Typ: pocisk
-Obrażenia: 1d6+1/10 SPT [Światło]
+Obrażenia: 1d6+1/10 SPT [Moc Święta]
 Zasięg: 8+1/20 PER
 Koszt: 2 Energii
 Czas rzucania: 1 tura
@@ -354,7 +354,7 @@ Szansa: UM`,
       description: `Wymawiasz słowa nadziei, które splatają się jako Światłość w twych dłoniach. Przy sukcesie zdolności, odzyskujesz 1d4 punktów Energii. Za każde 2 nadliczbowe stopnie sukcesu, wybierasz dodatkowy cel w zasięgu – jeśli będzie to wróg, wystrzelisz w niego pocisk zadający obrażenia i przywrócisz sobie dodatkowo 1 punkt Energi; jeśli natomiast celem będzie sojusznik (inny niż rzucający), zostanie on uleczony i odzyska 1 punkt Energii lub Kondycji. Zdolności można użyć raz na 4 tury. Nie można użyć, jeśli posiada się więcej niż 10 Punktów Szaleństwa.
 
 Typ: pocisk, przebijające
-Obrażenia: 1d6+1/20 CHA[Światłość]
+Obrażenia: 1d6+1/20 CHA [Moc Święta]
 Uzdrowienie: 2d4+1/20 CHA
 Czas rzucania: 1 tura
 Koszt: 2 Energii, 1 Punkt Przygotowania

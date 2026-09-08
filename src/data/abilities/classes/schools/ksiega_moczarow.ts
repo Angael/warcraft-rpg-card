@@ -121,7 +121,7 @@ Szansa: pewne`,
       description: `Skupiasz energię moczarów w danej lokalizacji, która jest terenem wodnym lub ziemnym (nie można użyć np. na litej skale, w powietrzu itp.). Na początku twojej najbliższej tury, wszystkie istoty na obszarze (i na wysokości do 20 j./metrów nad nim) otrzymają obrażenia od erupcji błotnistego gejzeru.
 
 Typ: natychmiastowe, obszarowe (3)
-Obrażenia: 3d6+1/15 SPT [Woda]
+Obrażenia: 3d6+1/15 SPT [Natura]
 Czas rzucania: 1 tura
 Koszt: 8 Energii
 Zasięg: 10+1/20 PER

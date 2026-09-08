@@ -29,6 +29,18 @@ const OTHER_ACTIONS = [
     tooltip: GAME_TOOLTIPS.akcjaDefensywa,
   },
   {
+    eyebrow: "Akcja Reakcji",
+    title: "Blok",
+    body: "Ignoruje premie i kary do Reakcji; nieudany Blok nie jest nieudanym testem.",
+    tooltip: GAME_TOOLTIPS.blok,
+  },
+  {
+    eyebrow: "Akcja Reakcji",
+    title: "Atak Okazji",
+    body: "Domyślnie podstawowy atak wręcz; podstawowy strzał tylko z odpowiednim atutem.",
+    tooltip: GAME_TOOLTIPS.atakOkazji,
+  },
+  {
     eyebrow: "1 tura",
     title: "Rozbrojenie",
     body: "Wykonujesz test przeciwstawny na WS + MBB w zwarciu. Jeśli osiągniesz więcej stopni sukcesu, wytrącasz broń z ręki przeciwnika.",

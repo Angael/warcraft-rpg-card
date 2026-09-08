@@ -55,7 +55,7 @@ Szansa: UM + 5`,
     znikniecie: {
       id: "school:mistrzostwo_cieni:znikniecie",
       name: "Zniknięcie",
-      description: `Znikasz wśród Cieni. Wchodzisz w Ukrycie magiczne. Musisz znajdować się przynajmniej 2 j. od wroga.
+      description: `Znikasz wśród Cieni. Wchodzisz w Ukrycie magiczne. Ukrycie magiczne może trwać maksymalnie 30 minut. Musisz znajdować się przynajmniej 2 j. od wroga.
 
 Typ: wzmocnienie
 Czas rzucania: 0,5 tury

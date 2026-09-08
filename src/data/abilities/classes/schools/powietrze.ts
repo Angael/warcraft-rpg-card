@@ -135,8 +135,9 @@ Szansa: UM`,
       id: "school:powietrze:burza_z_piorunami",
       name: "Burza z piorunami",
       description: `Przywołujesz nad obszarem ciemne chmury burzowe. Na koniec tury rzucania zadajesz do 4+1/15 SPT dowolnym wrogom obrażenia w formie pocisku błyskawic kierującego się od strony chmur na obszarze. Na koniec kolejnych tur podtrzymywania, znowu możesz uderzyć w nowo wybrane cele pociskami błyskawic. Jeśli panuje naturalna Burza lub ulewa, koszt rzucania jest zmniejszony o 3, a koszt podtrzymania o 2 Energii.
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: pocisk, obszarowe (20), podtrzymywane (4)
+Typ: pocisk, obszarowe (20), Podtrzymywane (4)
 Obrażenia: 1d8+1/10 INT [Natura]
 Czas rzucania: 1 tura (aktywacja i podtrzymywanie)
 Koszt: 6 Energii + 3 Energii za każdą turę podtrzymania
