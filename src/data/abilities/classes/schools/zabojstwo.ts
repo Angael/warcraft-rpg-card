@@ -160,7 +160,7 @@ Szansa: pewne`,
       id: "school:zabojstwo:strzal_w_tyl_glowy",
       name: "Strzał w tył głowy",
       description:
-        "Podczas użycia Ataku Okazji, możesz wykonać strzał podstawowy (zamiast ataku podstawowego) w cel.",
+        "Podczas użycia Ataku Okazji możesz wykonać strzał podstawowy (zamiast podstawowego ataku wręcz) w cel; ta zdolność jest wyraźnym wyjątkiem od zasady, że Atak Okazji domyślnie wykonuje się jako podstawowy atak wręcz.",
       isPassive: true,
       puCost: 1,
       krag: 3,

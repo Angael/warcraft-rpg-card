@@ -26,7 +26,7 @@ Szansa: UM + 10`,
       description: `Kapłan skupia Siłę swojej Woli, zadając wrogowi obrażenia pociskiem Świętej Mocy. Możesz też użyć na sojuszniku, by przywrócić mu ilość Życia równą obrażeniom zdolności. Można użyć raz na 3 tury.
 
 Typ: pocisk, grad (3)
-Obrażenia: 1d6+1/20 SPT [Światło]
+Obrażenia: 1d6+1/20 SPT [Moc Święta]
 Zasięg: 8
 Koszt: 3 Energii
 Czas rzucania: 1 Tura
@@ -41,7 +41,7 @@ Szansa: UM + 5`,
       description: `Zadaje obrażenia na planie Krzyża o wymiarach 3x3. Kapłan przywraca sobie 1d(liczba zranionych wrogów) punktów Energii.
 
 Typ: natychmiastowe
-Obrażenia: 1d4+1/10 SPT [Światło]
+Obrażenia: 1d4+1/10 SPT [Moc Święta]
 Zasięg: 8
 Koszt: 3 Energii
 Czas rzucania: 1 tura
@@ -105,7 +105,7 @@ Szansa: pewne`,
       description: `Zadajesz wrogowi dotkliwe obrażenia i zmniejszasz Jego szanse na sukces wszystkich akcji w kolejnej turze o 15. Można użyć raz na 4 tury.
 
 Typ: natychmiastowe, klątwa (1)
-Obrażenia: 1d10+1/10 CHA [Światło]
+Obrażenia: 1d10+1/10 CHA [Moc Święta]
 Zasięg: 8
 Koszt: 4 Energii
 Czas rzucania: 1 tura

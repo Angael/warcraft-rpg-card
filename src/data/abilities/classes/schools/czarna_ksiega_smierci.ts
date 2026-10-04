@@ -142,8 +142,9 @@ Szansa: UM+15`,
       id: "school:czarna_ksiega_smierci:zamarzniete_pustkowia",
       name: "Zamarznięte Pustkowia",
       description: `Otaczasz się lodowatą wichurą. Wszystkie istoty na sąsiednich polach otrzymują na początku swojej tury obrażenia przebijające. Jeśli otrzyma jednorazowo 4 lub więcej obrażeń od tej zdolności, jego szansa na sukces kolejnej akcji spada o 10. Utrzymuje się maksymalnie 3 tury (licząc od kolejnej tury rycerza, do końca ostatniej tury).
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: natychmiastowe, podtrzymywane (3), przebijające
+Typ: natychmiastowe, Podtrzymywane (3), przebijające
 Czas rzucania: darmowe
 Obrażenia: 1d4+1/20 SPT [Lód]
 Koszt: 4 Energii, 1 Mocy Runicznej (aktywacja) / 1 Mocy Runicznej (podtrzymywanie)

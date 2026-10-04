@@ -37,7 +37,7 @@ export const PATH_PLUGAWICIEL_KRWI_ABILITIES = {
     id: "path:czarnoksieznik:plugawiciel_krwi:rozbryzg",
     name: "Rozbryzg",
     description:
-      "gdy unieprzytomnisz wroga [istotę organiczną], którego zraniłeś w walce zdolnością z Księgi Krwi, możesz spowodować wybuch jego tkanek, natychmiast go uśmiercając i zadając 1d4+1/10 INT obrażeń prawdziwych wokół celu. Rozbryzg można aktywować raz na turę, maksymalnie 1/10 Szaleństwa razy na dobę.",
+      "gdy unieprzytomnisz wroga [istotę organiczną], którego zraniłeś w walce zdolnością z Księgi Krwi, możesz spowodować wybuch jego tkanek. Nieprzytomny cel otrzymuje dwukrotność normalnych obrażeń „Rozbryzgu”, czyli 2 x (1d4+1/10 INT) obrażeń prawdziwych wokół celu. Rozbryzg można aktywować raz na turę, maksymalnie 1/10 Szaleństwa razy na dobę.",
     isPassive: true,
     puCost: 0,
   },
@@ -77,7 +77,7 @@ export const PATH_PLUGAWICIEL_KRWI_ABILITIES = {
     id: "path:czarnoksieznik:plugawiciel_krwi:fel_w_zylach",
     name: "Fel w żyłach",
     description:
-      "zmieniasz całą swoją krew w żyłach w płonący Fel. Wszystkie zadawane oraz otrzymywane przez Ciebie obrażenia wzrastają o 2, otrzymujesz +10% do szansy na trafienie krytyczne. Na koniec tury twoja gorejąca krew zadaje tobie oraz istotom w zasięgu 4 j. od Ciebie 1d6+1/10 INT obrażeń. Można użyć jako darmowej akcji, raz na dobę.",
+      "zmieniasz całą swoją krew w żyłach w płonący Fel. Wszystkie zadawane oraz otrzymywane przez Ciebie obrażenia wzrastają o 2, otrzymujesz +10% do szansy na trafienie krytyczne. Na koniec tury twoja gorejąca krew zadaje tobie oraz istotom w zasięgu 4 j. od Ciebie 1d6+1/10 INT obrażeń. Efekt trwa 1/20 INT tur. Można użyć jako darmowej akcji, raz na dobę.",
     isPassive: false,
     puCost: 0,
   },

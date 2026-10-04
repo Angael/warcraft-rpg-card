@@ -38,7 +38,7 @@ Szansa: UM`,
     ksiega_ognia_ognisty_cios: {
       id: "school:ksiega_ognia:ksiega_ognia_ognisty_cios",
       name: "Ognisty Cios",
-      description: `Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego i sprawi, że odrzuci on trafiony cel o 1d3 jednostki. Jeśli wzmocnioną bronią jest „Lodowa Lanca”, trafiony cios spowoduje dodatkowo spowolnienie celu [2,2].
+      description: `Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego, a trafiony cel musi wykonać test na Wytrzymałość; jeśli go nie zda, zostanie odrzucony o 1d4 jednostki [odrzucenie działa na istoty rozmiaru: duży lub mniejsze]. Jeśli wzmocnioną bronią jest „Lodowa Lanca”, trafiony cios spowoduje dodatkowo spowolnienie celu [2,2].
 
 Typ: wzmocnienie ataku
 Obrażenia dodatkowe: 1d4+1+1/20 INT [Ogień]
@@ -161,8 +161,9 @@ Szansa: UM – 10`,
       id: "school:ksiega_ognia:deszcz_meteorow",
       name: "Deszcz Meteorów",
       description: `Na początku kolejnej tury maga, na obszarze wycentrowanym na nim, spadną z niebios ogniste głazy. Każda istota w obszarze otrzyma dotkliwe obrażenia, oraz może zostać ogłuszona. Mag może wpływać na trajektorię meteorytów, aby uchronić do 1/10 INT istot przed trafieniem (w tym siebie), wykonując za każdą z nich test na UM-15. Deszcz można podtrzymać kolejną turę kosztem połowy energii oraz nie zużywając punktu przygotowania, jednak próba uchronienia każdego z pól staje się wtedy trudniejsza o 15.
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: pocisk, obszarowe (9), podtrzymywane (1), ogłuszenie (-10)
+Typ: pocisk, obszarowe (9), Podtrzymywane (1), ogłuszenie (-10)
 Obrażenia: 1d10+4+1/10 INT
 Czas rzucania: 1 tura
 Koszt: 6 Energii, 1 Punkt Przygotowania (aktywacja) / 3 Energii (podtrzymywanie)

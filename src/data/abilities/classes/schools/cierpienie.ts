@@ -32,7 +32,7 @@ Zasięg: 6+1/20 SPT`,
     agonia: {
       id: "school:cierpienie:agonia",
       name: "Agonia",
-      description: `Rzucasz klątwę na wroga, która sprawia, że otrzymuje prawdziwe obrażenia na koniec każdej tury.
+      description: `Rzucasz klątwę na wroga, która sprawia, że otrzymuje prawdziwe obrażenia na początku każdej swojej tury.
 
 Typ: natychmiastowe, obrażenia w czasie (3), prawdziwe
 Obrażenia: 1d4+1/20 INT [Cień]
@@ -84,6 +84,7 @@ Czas rzucania: 60 - 1/5 INT minut
 Wymaga: unieruchomionego, bezbronnego celu posiadającego duszę
 Użycie:
 Typ: użycie przedmiotu [inne]
+Waga: 0,05 j.
 Wartość leczenia: 1d4+1/10 SPT poświęconej istoty
 Koszt: 1 Kamień Życia
 Czas rzucania: 0,5 tury

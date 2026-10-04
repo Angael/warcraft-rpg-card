@@ -43,7 +43,7 @@ Szansa: UM + 15`,
     ogien_ognisty_cios: {
       id: "school:ogien:ogien_ognisty_cios",
       name: "Ognisty Cios",
-      description: `Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego i sprawi, że jego trafiony cel musi wykonać rzut na Wytrzymałość - jeśli nie zda, zostanie odrzucony o 1d4 jednostki [odrzucenie działa na istoty rozmiaru: duży lub mniejsze].
+      description: `Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego, a trafiony cel musi wykonać test na Wytrzymałość; jeśli go nie zda, zostanie odrzucony o 1d4 jednostki [odrzucenie działa na istoty rozmiaru: duży lub mniejsze].
 
 Typ: wzmocnienie ataku
 Obrażenia dodatkowe: 1d4+1+1/20 INT [Ogień]
@@ -163,9 +163,10 @@ Szansa: UM + 5`,
     ogniokol: {
       id: "school:ogien:ogniokol",
       name: "Ogniokół",
-      description: `Tworzysz pierścień płomieni, który utrzymujesz swoimi zasobami magicznymi. Zadaje obrażenia natychmiastowe wszystkim celom które znajdują się na obszarze zdolności, następnie płomienie mogą pozostać na obszarze, raniąc postacie przechodzące przez nie lub kończące w nich turę. Płomienie mogą być podtrzymywane w kolejnych turach jako akcja darmowa o standardowym koszcie Energii.
+      description: `Tworzysz pierścień płomieni, który utrzymujesz swoimi zasobami magicznymi. Zadaje obrażenia natychmiastowe wszystkim celom które znajdują się na obszarze zdolności, następnie płomienie mogą pozostać na obszarze, raniąc postacie przechodzące przez nie lub kończące w nich turę. W kolejnych turach efekt może być utrzymywany jako akcja darmowa o standardowym koszcie Energii.
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: natychmiastowe, pierścień (4), podtrzymywane (3)
+Typ: natychmiastowe, pierścień (4), Podtrzymywane (3)
 Obrażenia: 1d8+1/20 INT [Ogień]
 Czas rzucania: 1 tura (aktywacja); darmowa (podtrzymywanie)
 Koszt: 4 Energii / 4 Energii

@@ -36,8 +36,9 @@ export const SCHOOL_KSIEGA_MAGII_CHAOSU = {
       id: "school:ksiega_magii_chaosu:aura_plomieni",
       name: "Aura Płomieni",
       description: `Otaczasz się Aurą Płomieni, która na koniec tury zadaje obrażenia prawdziwe wszystkim istotom wokół Ciebie.
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: wzmocnienie, prawdziwe, rozbłysk, podtrzymywane (5)
+Typ: wzmocnienie, prawdziwe, rozbłysk, Podtrzymywane (5)
 Obrażenia: 1/20 INT [Fel]
 Czas rzucania: 0,5 tury (aktywacja); darmowa (podtrzymanie)
 Koszt: 2 Energii (aktywacja) +1 Energii na początku każdej tury (podtrzymanie)
@@ -123,8 +124,9 @@ Szansa: UM + 10`,
       id: "school:ksiega_magii_chaosu:promien_zaglady",
       name: "Promień Zagłady",
       description: `Wystrzeliwujesz promień Fel, który zadaje obrażenia wszystkim w linii. W pierwszej turze zbierasz w sobie Energię, natomiast w kolejnych turach zadajesz wszystkim celom w ustalonej przez Ciebie wcześniej linii dotkliwe obrażenia. Istoty duże i większe, przez które promień przechodzi na wylot otrzymują 150% obrażeń. Przemieszczenie się przerywa efekt podtrzymania.
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: pocisk, przeszycie, podtrzymywane (2)
+Typ: pocisk, przeszycie, Podtrzymywane (2)
 Obrażenia: 1d12+1+1/10 INT [Fel]
 Zasięg: 5+1/20 PER
 Czas rzucania: 0,5 tury (przygotowanie) / 1 tura (aktywacja i podtrzymywanie)

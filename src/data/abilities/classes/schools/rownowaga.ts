@@ -28,7 +28,7 @@ Jeśli „Słoneczny Blask” używany jest natomiast w dzień pod otwartym nieb
 sukces o 10.
 
 Typ: pocisk, przebijające
-Obrażenia: 1d4+1/15 SPT [Światło]
+Obrażenia: 1d4+1/15 SPT [Moc Święta]
 Koszt: 2 Energii
 Czas rzucania: 0,5 tury
 Zasięg: 10
@@ -138,7 +138,7 @@ Szansa: UM`,
       id: "school:rownowaga:furia_nocy",
       name: "Furia Nocy",
       description: `Z Księżyca spada filar płomieni. Tworzy na 5 tur strefę tajemnych wyładowań. Wszyscy, którzy rozpoczynają na niej turę, otrzymują 1d6+1/20 INT [Magia Tajemna] obrażeń (prawdziwych) i zostają spowolnieni. 
-Można użyć jedynie po zachodzie Słońca. 
+Można użyć o dowolnej porze; w dzień obowiązuje kara -20.
 Można używać w zamkniętych pomieszczeniach.
 
 Typ: natychmiastowe, obszarowe (5), spowolnienie (2,2), efekt powtórny (4)
@@ -198,9 +198,10 @@ Szansa: UM`,
     zacmienie: {
       id: "school:rownowaga:zacmienie",
       name: "Zaćmienie",
-      description: `Powodujesz chwilowe zaćmienie księżyca lub słońca, w zależności od pory dnia, wzmacniając siłę twoich zaklęć. Można użyć raz na 5 tur. Gdy na niebie widnieje słońce, twoje zdolności zadające obrażenia od Światła i Natury zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii). Gdy na niebie widnieje księżyc, twoje zdolności zadające obrażenia od Magii Tajemnej zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii).
+      description: `Powodujesz chwilowe zaćmienie księżyca lub słońca, w zależności od pory dnia, wzmacniając siłę twoich zaklęć. Można użyć raz na 5 tur. Gdy na niebie widnieje słońce, twoje zdolności zadające obrażenia od Mocy Świętej i Natury zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii). Gdy na niebie widnieje księżyc, twoje zdolności zadające obrażenia od Magii Tajemnej zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii).
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: wzmocnienie, podtrzymywane (2)
+Typ: wzmocnienie, Podtrzymywane (2)
 Koszt: 5 Energii (aktywacja)/ 2 Energii (podtrzymywanie)
 Czas rzucania: darmowe (aktywacja i podtrzymywanie)
 Czas trwania: 2 tury

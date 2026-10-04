@@ -201,8 +201,9 @@ Szansa: pewne`,
       id: "school:orez:wir_ostrzy",
       name: "Wir Ostrzy",
       description: `Postać obraca się wraz ze swoją bronią, stając się śmiercionośnym wirem. Wir Ostrzy generuje 1 punkt Gniewu za każdego trafionego wroga (maksymalnie 3 na turę). Na początku każdej tury wykonujesz rzut na podtrzymanie (maksymalnie 2x), lecz jeśli go nie zdajesz, tracisz jedynie 0,5 tury. Zdolność można użyć raz na 5 tur.
+Podczas podtrzymywania zdolności postać ma -10 do „Uniku” i „Parady”.
 
-Typ: uderzenie, rozbłysk, podtrzymywane (2)
+Typ: uderzenie, rozbłysk, Podtrzymywane (2)
 Obrażenia: obrażenia broni+1/5 STR
 Czas rzucania: 1 tura
 Koszt: 4 Gniewu (za każdą turę)
