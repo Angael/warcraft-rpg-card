@@ -243,3 +243,15 @@
     display: block;
   }
 }
+
+.notesTitleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.notesTitleLink:hover,
+.notesTitleLink:focus-visible {
+  color: var(--mantine-color-orange-8);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,5 +1,6 @@
 import { UiTile } from "@/components/UiTile";
 import {
+  NOTES_PANEL_ANCHOR_ID,
   filterNotes,
   formatNoteCreatedAt,
   getNoteExcerpt,
@@ -42,91 +43,93 @@ export function CharacterNotesPanel() {
   };
 
   return (
-    <UiTile
-      title="Notatki"
-      titleIcon={<ScrollText size={18} />}
-      defaultExpanded
-      rightSection={
-        <Button
-          size="compact-xs"
-          variant="subtle"
-          leftSection={<Plus size={13} />}
-          onClick={() => openNoteEditor()}
-        >
-          Dodaj notatkę
-        </Button>
-      }
-    >
-      <Stack gap="md">
-        <TextInput
-          value={searchInput}
-          onChange={(e) => {
-            const value = e.currentTarget.value;
-            setSearchInput(value);
-            startTransition(() => {
-              setSearchQuery(value);
-            });
-          }}
-          leftSection={<Search size={16} />}
-          placeholder="Szukaj po tytule lub treści notatki..."
-          label="Szukaj notatek"
-        />
-
-        <Badge variant="light">
-          {filteredNotes.length} / {notes.length} notatek
-        </Badge>
-
-        {filteredNotes.length === 0 ? (
-          <Text size="sm" c="dimmed">
-            Brak notatek pasujących do wyszukiwania.
-          </Text>
-        ) : (
-          <SimpleGrid
-            cols={{ base: 1, sm: 2, xl: 3 }}
-            spacing="md"
-            className={classes.notesGrid}
+    <div id={NOTES_PANEL_ANCHOR_ID} className={classes.anchor}>
+      <UiTile
+        title="Notatki"
+        titleIcon={<ScrollText size={18} />}
+        defaultExpanded
+        rightSection={
+          <Button
+            size="compact-xs"
+            variant="subtle"
+            leftSection={<Plus size={13} />}
+            onClick={() => openNoteEditor()}
           >
-            {filteredNotes.map((note) => (
-              <Card
-                key={note.id}
-                withBorder
-                className={classes.noteCard}
-                onClick={() => openNoteEditor(note.id)}
-              >
-                <ActionIcon
-                  variant="subtle"
-                  color="red"
-                  aria-label="Usuń notatkę"
-                  className={classes.deleteButton}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    removeNote(note.id);
-                  }}
+            Dodaj notatkę
+          </Button>
+        }
+      >
+        <Stack gap="md">
+          <TextInput
+            value={searchInput}
+            onChange={(e) => {
+              const value = e.currentTarget.value;
+              setSearchInput(value);
+              startTransition(() => {
+                setSearchQuery(value);
+              });
+            }}
+            leftSection={<Search size={16} />}
+            placeholder="Szukaj po tytule lub treści notatki..."
+            label="Szukaj notatek"
+          />
+
+          <Badge variant="light">
+            {filteredNotes.length} / {notes.length} notatek
+          </Badge>
+
+          {filteredNotes.length === 0 ? (
+            <Text size="sm" c="dimmed">
+              Brak notatek pasujących do wyszukiwania.
+            </Text>
+          ) : (
+            <SimpleGrid
+              cols={{ base: 1, sm: 2, xl: 3 }}
+              spacing="md"
+              className={classes.notesGrid}
+            >
+              {filteredNotes.map((note) => (
+                <Card
+                  key={note.id}
+                  withBorder
+                  className={classes.noteCard}
+                  onClick={() => openNoteEditor(note.id)}
                 >
-                  <Trash2 size={15} />
-                </ActionIcon>
-                <Stack gap="sm" className={classes.noteSurface}>
-                  <Text className={classes.noteTitle} lineClamp={2}>
-                    {note.title || "Bez tytułu"}
-                  </Text>
-                  <Text size="sm" c="dimmed" className={classes.noteContent}>
-                    {getNoteExcerpt(note.content, 230) ||
-                      "Brak treści notatki."}
-                  </Text>
-                  <Text
-                    size="xs"
-                    c="dimmed"
-                    fw={600}
-                    className={classes.noteDate}
+                  <ActionIcon
+                    variant="subtle"
+                    color="red"
+                    aria-label="Usuń notatkę"
+                    className={classes.deleteButton}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      removeNote(note.id);
+                    }}
                   >
-                    {formatNoteCreatedAt(note.createdAt)}
-                  </Text>
-                </Stack>
-              </Card>
-            ))}
-          </SimpleGrid>
-        )}
-      </Stack>
-    </UiTile>
+                    <Trash2 size={15} />
+                  </ActionIcon>
+                  <Stack gap="sm" className={classes.noteSurface}>
+                    <Text className={classes.noteTitle} lineClamp={2}>
+                      {note.title || "Bez tytułu"}
+                    </Text>
+                    <Text size="sm" c="dimmed" className={classes.noteContent}>
+                      {getNoteExcerpt(note.content, 230) ||
+                        "Brak treści notatki."}
+                    </Text>
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      fw={600}
+                      className={classes.noteDate}
+                    >
+                      {formatNoteCreatedAt(note.createdAt)}
+                    </Text>
+                  </Stack>
+                </Card>
+              ))}
+            </SimpleGrid>
+          )}
+        </Stack>
+      </UiTile>
+    </div>
   );
 }

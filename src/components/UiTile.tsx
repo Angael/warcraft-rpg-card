@@ -13,7 +13,7 @@ import { type ReactNode, useState } from "react";
 import classes from "./UiTile.module.css";
 
 interface UiTileProps extends CardProps {
-  title?: string;
+  title?: ReactNode;
   titleIcon?: ReactNode;
   titleProps?: Omit<TitleProps, "children">;
   titleAddon?: ReactNode;
