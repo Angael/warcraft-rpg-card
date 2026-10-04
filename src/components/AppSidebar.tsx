@@ -3,7 +3,11 @@ import { UiTile } from "@/components/UiTile";
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { isFirebaseConfigured } from "@/lib/firebase";
-import { getNoteExcerpt, sortNotesByCreatedDate } from "@/lib/notes";
+import {
+  NOTES_PANEL_ANCHOR_ID,
+  getNoteExcerpt,
+  sortNotesByCreatedDate,
+} from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -32,6 +36,7 @@ import classes from "./AppSidebar.module.css";
 interface AppSidebarProps {
   activeTab: string;
   onOpenBattle: () => void;
+  onOpenNotes: () => void;
   onOpenReset: (skipConfirm?: boolean) => void;
   onImportError: (message: string | null) => void;
   showAllOnCompact?: boolean;
@@ -40,6 +45,7 @@ interface AppSidebarProps {
 export function AppSidebar({
   activeTab,
   onOpenBattle,
+  onOpenNotes,
   onOpenReset,
   onImportError,
   showAllOnCompact = false,
@@ -203,7 +209,18 @@ export function AppSidebar({
               <UiTile
                 collapsible={false}
                 className={classes.hideOnCompact}
-                title="Ostatnie Notatki"
+                title={
+                  <a
+                    href={`/info#${NOTES_PANEL_ANCHOR_ID}`}
+                    className={classes.notesTitleLink}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      onOpenNotes();
+                    }}
+                  >
+                    Ostatnie Notatki
+                  </a>
+                }
                 titleIcon={<NotebookText size={16} />}
                 titleProps={{ order: 4 }}
                 rightSection={

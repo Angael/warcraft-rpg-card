@@ -12,6 +12,7 @@ import { EquipmentTab } from "@/components/tabs/EquipmentTab";
 import { InfoTab } from "@/components/tabs/InfoTab";
 import { StatsTab } from "@/components/tabs/StatsTab";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
+import { NOTES_PANEL_ANCHOR_ID } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   Burger,
@@ -186,6 +187,17 @@ function App() {
     setResetModalOpen(true);
   };
 
+  const handleOpenNotes = () => {
+    setActiveTab("info");
+    setMobileSidebarOpen(false);
+    // Wait for the info tab to mount before scrolling to its notes panel.
+    window.setTimeout(() => {
+      document
+        .getElementById(NOTES_PANEL_ANCHOR_ID)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 0);
+  };
+
   const tabsValue: Exclude<TabKey, "battle"> | null =
     activeTab === "battle" ? null : activeTab;
   const isWizardRoute = currentPath === WIZARD_PATH;
@@ -212,6 +224,7 @@ function App() {
                 <AppSidebar
                   activeTab={activeTab}
                   onOpenBattle={() => setActiveTab("battle")}
+                  onOpenNotes={handleOpenNotes}
                   onOpenReset={handleOpenReset}
                   onImportError={setImportError}
                 />
@@ -293,6 +306,7 @@ function App() {
                 setActiveTab("battle");
                 setMobileSidebarOpen(false);
               }}
+              onOpenNotes={handleOpenNotes}
               onOpenReset={(skipConfirm) => {
                 handleOpenReset(skipConfirm);
                 setMobileSidebarOpen(false);

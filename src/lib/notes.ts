@@ -5,6 +5,8 @@
  */
 import type { CharacterNote } from "@/types/character";
 
+export const NOTES_PANEL_ANCHOR_ID = "notatki";
+
 export const sortNotesByCreatedDate = (
   notes: CharacterNote[],
 ): CharacterNote[] => {
