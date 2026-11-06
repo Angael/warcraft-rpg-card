@@ -52,7 +52,7 @@ export const RACE_NOCNE_ELFY_BOOK: RaceAbilityBook = {
         {
           name: "Sztuczki",
           description:
-            "otrzymujesz dostęp do Księgi Magii Uniwersalnej Maga i otrzymujesz 3 PU do wydania na zdolności z tejże księgi. Jeśli posiadałeś już do niej dostęp, zamiast tego zyskujesz 2 PU do wydania na zdolności z tejże księgi. Otrzymujesz dodatkowe 1 PU na poziomie 5, 10, 15, 20 i 25.",
+            "otrzymujesz dostęp do Księgi Magii Uniwersalnej Maga i otrzymujesz 2 PU do wydania na zdolności z tejże księgi. Jeśli posiadałeś już do niej dostęp, zamiast tego zyskujesz 3 PU do wydania na zdolności z tejże księgi. Otrzymujesz dodatkowe 1 PU na poziomie 5, 10, 15, 20 i 25.",
           isPassive: true,
           puCost: null,
           krag: null,

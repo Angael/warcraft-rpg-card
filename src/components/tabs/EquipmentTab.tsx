@@ -135,7 +135,7 @@ export function EquipmentTab() {
             </UiTile>
 
             <UiTile
-              title="Udźwig"
+              title="Obciążenie"
               titleIcon={<Weight size={18} />}
               collapsible={false}
             >

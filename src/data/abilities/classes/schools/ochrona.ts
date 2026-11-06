@@ -131,8 +131,8 @@ Szansa: UM + 10`,
       name: "Konsekracja",
       description: `Zadajesz prawdziwe obrażenia wszystkim wrogom na obszarze.
 
-Typ: natychmiastowe, obszarowe (4), prawdziwe
-Obrażenia: 1d6+1/15 SPT [Moc Święta]
+Typ: natychmiastowe, obszarowe (4), efekt powtórny (2), prawdziwe
+Obrażenia: 1d4+1/20 SPT [Moc Święta]
 Czas rzucania: 1 tura
 Zasięg: 4+1/20 PER
 Koszt: 5 Energii

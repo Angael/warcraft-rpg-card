@@ -133,7 +133,7 @@ Szansa: 91%`,
     wierzchowiec_krzyzowca: {
       id: "school:pomsta:wierzchowiec_krzyzowca",
       name: "Wierzchowiec Krzyżowca",
-      description: `Przywołujesz Niebiańskiego Wierzchowca, którego możesz dosiadać. Możesz sam odwołać Wierzchowca - jest to pewna akcja darmowa. Przywołując Wierzchowca można wybrać, aby natychmiast dosiąść Wierzchowca bez wykonywania testu na jeździectwo. Kiedy wierzchowiec zostanie zniszczony, nie można go przywołać do kolejnego wschodu Słońca. Wierzchowiec znika przy utracie przez Paladyna przytomności lub zaśnie.
+      description: `Przywołujesz Niebiańskiego Wierzchowca, którego możesz dosiadać. Możesz sam odwołać Wierzchowca - jest to pewna akcja darmowa. Przywołując Wierzchowca można wybrać, aby natychmiast dosiąść Wierzchowca bez wykonywania testu na jeździectwo. Kiedy wierzchowiec zostanie zniszczony, nie można go przywołać do kolejnego wschodu Słońca. Wierzchowiec znika, gdy Paladyn straci przytomność, zaśnie lub zginie.
 
 Typ: przywołanie
 Czas rzucania: 0,5 tury

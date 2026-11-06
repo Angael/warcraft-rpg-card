@@ -309,8 +309,8 @@ export const SKILL_REFERENCES: SkillReference[] = [
       "",
       "",
       "",
-      "Poziom 4: Zawodowy Tropiciel (aktywna) - po namierzeniu celu wyznaczasz Cel Łowów: +30 do tropienia przez 1 godzinę, a porażkę możesz ograniczyć do 1 stopnia.",
-      "Poziom 4: Zawodowy Tropiciel (aktywna) - po namierzeniu celu wyznaczasz Cel Łowów: +30 do tropienia przez 1 godzinę, a porażkę możesz ograniczyć do 1 stopnia.\nPoziom 5: Mistrz Przetrwania we wszelkim terenie (aktywna) - do końca tury ignorujesz spowolnienia i kary trudnego terenu (darmowa akcja, 1 raz na godzinę).",
+      "Poziom 4: Zawodowy Tropiciel (aktywna) - po namierzeniu celu wyznaczasz Cel Łowów: +30 do tropienia przez 1 godzinę, a porażkę możesz ograniczyć do 1 stopnia. Dodatkowo otrzymujesz dostęp do Księgi Kucharskiej, a jeśli już ją posiadasz – 1 PU do wydania na jej przepisy.",
+      "Poziom 4: Zawodowy Tropiciel (aktywna) - po namierzeniu celu wyznaczasz Cel Łowów: +30 do tropienia przez 1 godzinę, a porażkę możesz ograniczyć do 1 stopnia. Dodatkowo otrzymujesz dostęp do Księgi Kucharskiej, a jeśli już ją posiadasz – 1 PU do wydania na jej przepisy.\nPoziom 5: Mistrz Przetrwania we wszelkim terenie (aktywna) - do końca tury ignorujesz spowolnienia i kary trudnego terenu (darmowa akcja, 1 raz na godzinę).",
     ],
   },
   {

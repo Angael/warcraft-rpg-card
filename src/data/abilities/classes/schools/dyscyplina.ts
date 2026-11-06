@@ -166,7 +166,7 @@ Szansa: UM`,
       name: "Słowo Mocy: Hart",
       description: `Zwiększasz maksymalne Życie wszystkich sojuszników na obszarze o 2+1/20 SPT na okres 10 minut.
 
-Typ: wzmocnienie
+Typ: wzmocnienie, obszarowe (5)
 Zasięg: 10
 Koszt: 4 Energii
 Czas rzucania: 1 tura

@@ -56,9 +56,9 @@ Szansa: pewne`,
     },
     plastyczne_podejscie: {
       id: "school:przetrwanie:plastyczne_podejscie",
-      name: "Plastyczne podejście",
+      name: "Wyposażenie Partyzanckie",
       description:
-        "Po zmianie broni, zyskujesz do końca obecnej tury bonus +3% na trafienie krytyczne.",
+        "Po zmianie broni, zyskujesz do początku kolejnej tury bonus +3% na trafienie krytyczne. Działa również z rzutem i strzałem podstawowym bronią miotaną.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -80,7 +80,7 @@ Szansa: umiejętność „Sztuka przetrwania”`,
     aspekt_zolwia: {
       id: "school:przetrwanie:aspekt_zolwia",
       name: "Aspekt Żółwia",
-      description: `Zapewnia trzy (3) dodatkowe akcje reakcji na turę. Podnosi szansę na sukces akcji reakcji o 10. W czasie działania aspektu postać nie może atakować ani używać większości zdolności czy umiejętności.
+      description: `Zapewnia trzy (3) dodatkowe akcje reakcji na turę. Podnosi szansę na sukces testów „Wytrzymałości” i „Koncentracji” o 10 oraz zwiększa Pancerz o 1. W czasie działania aspektu postać nie może atakować ani używać większości zdolności czy umiejętności.
 
 Typ: stan
 Czas rzucania: 1 tura

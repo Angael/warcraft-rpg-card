@@ -9,7 +9,7 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
       id: "school:wladza_nad_zwierzetami:zwierzecy_towarzysz",
       name: "Zwierzęcy Towarzysz",
       description:
-        "Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy. Można wybrać jednego z trzech podstawowych towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające. Gdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza – dzięki zdolności „Oswojenie”.",
+        "Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy. Można wybrać jednego z trzech podstawowych towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające. Gdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza, oswajając napotkaną bestię – stanie się ona jego nowym Towarzyszem [zamiast poprzedniego]. Typ nowo oswojonego zwierzęcia określa GM. Oswojenie: Typ: natychmiastowe; Czas rzucania: 30 minut; Koszt: 3 Energii; Szansa: CHA+15+/-odpowiedni modyfikator (3 rzuty – za każde 10 minut rzucania).",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -38,7 +38,8 @@ Szansa: CHA+30+/-modyfikator za trudność Triku`,
     oswojenie: {
       id: "school:wladza_nad_zwierzetami:oswojenie",
       name: "Oswojenie",
-      description: `Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego].
+      description: `[10.1.0: zdolność włączona do „Zwierzęcego Towarzysza” – nie wymaga osobnego wykupienia]
+Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego].
 
 Typ: natychmiastowe
 Czas rzucania: 30 minut
