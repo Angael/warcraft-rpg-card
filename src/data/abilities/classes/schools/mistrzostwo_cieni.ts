@@ -250,10 +250,14 @@ Szansa: WS+MBB+10 (rozbłysk), szansa na atak podstawowy (doskok)`,
       id: "school:mistrzostwo_cieni:zabojczy_wir",
       name: "Zabójczy Wir",
       description: `[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”]
-Wykonujesz obrót, wykonująć wściekłe, szybkie ataki wszystkimi brońmi jakie trzymasz w rękach. Każdą bronią jaką trzymasz, możesz wykonać 4+1/10 PER ataków lub strzałów podstawowych w cele w zasięgu danej broni, przy czym każda broń może wyprowadzić maksymalnie 1 atak w ten sam cel.
+Wykonujesz obrót, wykonując wściekłe, szybkie ataki wszystkimi brońmi jakie trzymasz w rękach. Każdą bronią jaką trzymasz, możesz wykonać 4+1/10 PER ataków lub strzałów podstawowych w cele w zasięgu danej broni. Każda broń nie może wyprowadzić więcej niż 1 atak/strzał w 1 cel.
 
 Typ: uderzenie, strzał
-Obrażenia: równe obrażeniom używanych broni`,
+Obrażenia: równe obrażeniom używanych broni
+Czas rzucania: 1 tura
+Koszt: 4 ładunki Zabójczej Kombinacji
+Zasięg: rozbłysk (broń do walki wręcz), zasięg broni (broń do walki zasięgowej)
+Szansa: pewne`,
       isPassive: false,
       puCost: 0,
       krag: 3,

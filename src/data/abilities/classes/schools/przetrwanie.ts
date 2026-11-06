@@ -58,7 +58,7 @@ Szansa: pewne`,
       id: "school:przetrwanie:plastyczne_podejscie",
       name: "Wyposażenie Partyzanckie",
       description:
-        "Po zmianie broni, zyskujesz do początku kolejnej tury bonus +3% na trafienie krytyczne. Działa również z rzutem i strzałem podstawowym bronią miotaną.",
+        "Użycie rzutu, strzału podstawowego bronią miotaną lub zmiany broni zapewnia +3% szansy na trafienie krytyczne do początku kolejnej tury.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -80,7 +80,7 @@ Szansa: umiejętność „Sztuka przetrwania”`,
     aspekt_zolwia: {
       id: "school:przetrwanie:aspekt_zolwia",
       name: "Aspekt Żółwia",
-      description: `Zapewnia trzy (3) dodatkowe akcje reakcji na turę. Podnosi szansę na sukces testów „Wytrzymałości” i „Koncentracji” o 10 oraz zwiększa Pancerz o 1. W czasie działania aspektu postać nie może atakować ani używać większości zdolności czy umiejętności.
+      description: `Zapewnia trzy (3) dodatkowe akcje reakcji na turę, jak również zwiększa wartość Pancerza postaci o +1. Podnosi szansę na sukces „Wytrzymałości” i „Koncentracji” o 10. W czasie działania aspektu postać nie może atakować ani używać zdolności (poza tymi typu „stan”) czy umiejętności.
 
 Typ: stan
 Czas rzucania: 1 tura
@@ -139,6 +139,20 @@ Czas wykonania: 15 minut
 Szansa: pewne`,
       isPassive: false,
       puCost: 2,
+      krag: 2,
+    },
+    elastyczna_taktyka: {
+      id: "school:przetrwanie:elastyczna_taktyka",
+      name: "Elastyczna Taktyka",
+      description: `[Brak kosztu PU; Wymagania: posiadanie co najmniej 3 zdolności lub talentów typu „Stan”]
+Łowca może w pewnych warunkach skrócić czas rzucania zdolności typu „Stan” z ksiąg i drzewka talentów Łowcy do 0,5 tury (zamiast 1 tury). Aby było to możliwe, postać musi spełniać warunek zależny od Aspektu:
+- Aspekt Sokoła – w odległości 10-1/10 PER j. nie znajduje się żadna wroga istota;
+- Aspekt Małpy – 2 lub więcej wrogów znajduje się w zwarciu z postacią;
+- Aspekt Żółwia – obecne Życie postaci mniejsze lub równe 50% Maksymalnego Życia;
+- Aspekt Geparda – postać lub Zwierzęcy Towarzysz znajdują się pod wpływem spowolnienia lub spętania;
+- Aspekt Żelaznego Jastrzębia – suma Strzelectwa (BS) i Percepcji (PER) postaci większe lub równe 90.`,
+      isPassive: true,
+      puCost: 0,
       krag: 2,
     },
     pulapki_bezpieczenstwa: {

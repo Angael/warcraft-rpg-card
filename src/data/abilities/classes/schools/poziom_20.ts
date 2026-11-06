@@ -9,8 +9,8 @@ export const SCHOOL_POZIOM_20 = {
       id: "school:poziom_20:3_aspekt_dziczy",
       name: "3. „Aspekt Dziczy”",
       description:
-        "Raz na turę możesz zmienić Aspekt jako akcję darmową, za koszt 2 Energii lub 1 Kondycji. Zwiększa UM o 5. 4. „Koordynacja Ruchów” (pasywna) – po wyprowadzeniu ataku podstawowego lub strzału podstawowego, Łowca ma możliwość przemieszczenia się za darmo na dystans 1/20 AGY w dowolnym kierunku. Zwiększa szansę na „Unik” i „Paradę” o 3.",
-      isPassive: true,
+        "Aktywna: jeśli znajdujesz się pod wpływem zdolności typu „Stan”, możesz użyć efektu tego talentu, by zamiast tego wejść w inny posiadany przez siebie „Stan”. Jest to pewna akcja darmowa o koszcie 2 Energii lub 1 Kondycji.",
+      isPassive: false,
       puCost: 3,
       krag: 3,
     },

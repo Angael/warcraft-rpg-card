@@ -49,7 +49,7 @@ export const RACE_LUDZIE_BOOK: RaceAbilityBook = {
         {
           name: "Silni Duchem",
           description:
-            "kiedy twoje Życie spadnie do 1/3 maksymalnej wartości lub niżej, odzyskujesz 1d6+2 Energii / Gniewu i zyskujesz 1 punkt Odporności na Magię do końca walki. Efekt może aktywować się nie częściej niż raz na godzinę.",
+            "kiedy twoje Życie spadnie poniżej 1/3 wartości maksymalnej, otrzymujesz 1d6+2 Energii / Gniewu, oraz +1 Odporności na Magię do końca walki. Może się aktywować raz na godzinę.",
           isPassive: true,
           puCost: null,
           krag: null,

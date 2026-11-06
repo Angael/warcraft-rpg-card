@@ -8,8 +8,14 @@ export const SCHOOL_WLADZA_NAD_ZWIERZETAMI = {
     zwierzecy_towarzysz: {
       id: "school:wladza_nad_zwierzetami:zwierzecy_towarzysz",
       name: "Zwierzęcy Towarzysz",
-      description:
-        "Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy. Można wybrać jednego z trzech podstawowych towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające. Gdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza, oswajając napotkaną bestię – stanie się ona jego nowym Towarzyszem [zamiast poprzedniego]. Typ nowo oswojonego zwierzęcia określa GM. Oswojenie: Typ: natychmiastowe; Czas rzucania: 30 minut; Koszt: 3 Energii; Szansa: CHA+15+/-odpowiedni modyfikator (3 rzuty – za każde 10 minut rzucania).",
+      description: `Pasywna: Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy. Można wybrać jednego z trzech podstawowych typów towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające (do ustalenia z Mistrzem Gry).
+Gdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza.
+Aktywna: Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego]. Typ nowego towarzysza [ofensywny, defensywny, przebiegły] określa Mistrz Gry.
+
+Typ: natychmiastowe
+Czas rzucania: 30 minut
+Koszt: wstrzymuje regenerację Energii
+Szansa: CHA+15+/-odpowiedni modyfikator (3 rzuty – za każde 10 minut rzucania)`,
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -187,6 +193,24 @@ Koszt: 3 Energii
 Szansa: pewne`,
       isPassive: false,
       puCost: 3,
+      krag: 3,
+    },
+    sztuczka: {
+      id: "school:wladza_nad_zwierzetami:sztuczka",
+      name: "Sztuczka",
+      description: `[Brak kosztu PU; Wymagania: zdolność „Trik”]
+Twój towarzysz może wykonać nagłą sztuczkę w czasie walki. Można użyć zdolności na poniższe sposoby:
+- Towarzysz może przeturlać się o 3 j. Jeśli wykonano z sukcesem, towarzysz odzyskuje 0,5 tury. Generuje Ataki Okazji.
+- Towarzysz może przemieścić się za istotę, z którą jest w zwarciu. Kolejny atak/strzał podstawowy który Towarzysz wyprowadzi w cel za który się przemieścił, będzie niemożliwy do zniweczenia reakcją.
+- Towarzysz może zamienić się z chętnym sojusznikiem [mogącym się przemieścić] w odległości do 2 j. miejscami. Nie generuje Ataków Okazji.
+Sztuczki można użyć raz na 3 tury. Nie można użyć, kiedy Łowca jest nieprzytomny.
+
+Typ: translokacja
+Czas rzucania: 0,5 tury (Towarzysza), darmowe (Łowcy)
+Koszt: darmowe
+Szansa: CHA+30`,
+      isPassive: false,
+      puCost: 0,
       krag: 3,
     },
   },

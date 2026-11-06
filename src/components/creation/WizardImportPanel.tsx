@@ -151,7 +151,7 @@ export const WizardImportPanel = memo(function WizardImportPanel({
 
         <Group justify="space-between" align="center" gap="md">
           <Box>
-            <Text className={classes.overline}>Warcraft RPG 9.3.0</Text>
+            <Text className={classes.overline}>Warcraft RPG 10.1.0</Text>
             <Text fw={800} size="xl">
               Kreator postaci
             </Text>
@@ -166,8 +166,8 @@ export const WizardImportPanel = memo(function WizardImportPanel({
             </Button>
             <Button
               component="a"
-              href="/Warcraft-RPG-9.3.0.pdf"
-              download="Warcraft-RPG-9.3.0.pdf"
+              href="/Warcraft-RPG-10.1.0.pdf"
+              download="Warcraft-RPG-10.1.0.pdf"
               variant="light"
               leftSection={<BookOpen size={16} />}
             >

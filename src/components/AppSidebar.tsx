@@ -269,8 +269,8 @@ export function AppSidebar({
                 <Stack gap="xs">
                   <Button
                     component="a"
-                    href="/Warcraft-RPG-9.3.0.pdf"
-                    download="Warcraft-RPG-9.3.0.pdf"
+                    href="/Warcraft-RPG-10.1.0.pdf"
+                    download="Warcraft-RPG-10.1.0.pdf"
                     variant="light"
                   >
                     Podręcznik PDF
