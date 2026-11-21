@@ -1,3 +1,4 @@
+import { analytics } from "@/analytics";
 import { sortNotesByCreatedDate } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
@@ -90,8 +91,14 @@ export const NoteEditorModal = memo(function NoteEditorModal() {
   );
 
   const handleClose = () => {
+    const wasNew = editingNote === null;
+    const hasContent = Boolean(
+      titleInputRef.current?.value.trim() ||
+        contentTextareaRef.current?.value.trim(),
+    );
     queueSave.flush();
     commitDraft();
+    if (hasContent) analytics.track("note_saved", { is_new: wasNew });
     close();
   };
 

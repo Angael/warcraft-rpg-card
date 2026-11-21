@@ -1,3 +1,4 @@
+import { analytics } from "@/analytics";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { PanelCard } from "@/components/ui/PanelCard";
 import { CLASS_NAME } from "@/data/classes";
@@ -237,6 +238,7 @@ export function CharacterSelectTile({
           autoClose: 5000,
         });
       } else {
+        analytics.track("character_loaded", { source: "cloud" });
         setExpanded(false);
         onExpandedChange?.(false);
       }
@@ -257,12 +259,14 @@ export function CharacterSelectTile({
     if (!user) return;
     setDeletingSlug(meta.slug);
     await deleteCharacter(user.uid, meta.slug);
+    analytics.track("character_deleted");
     setDeleteConfirm(null);
     setDeletingSlug(null);
   };
 
   const handleExport = () => {
     const json = exportJSON();
+    analytics.track("character_exported");
     const blob = new Blob([json], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -283,6 +287,7 @@ export function CharacterSelectTile({
         if (!result.success) {
           onImportError(result.error || "Nieprawidłowy plik postaci");
         } else {
+          analytics.track("character_loaded", { source: "file" });
           setExpanded(false);
           onExpandedChange?.(false);
         }
@@ -506,6 +511,7 @@ export function CharacterSelectTile({
                 if (!result.success) {
                   onImportError(result.error || "Nieprawidłowy plik postaci");
                 } else {
+                  analytics.track("character_loaded", { source: "file" });
                   setExpanded(false);
                   onExpandedChange?.(false);
                 }

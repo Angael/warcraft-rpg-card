@@ -1,3 +1,4 @@
+import { analytics } from "@/analytics";
 import { UiTile } from "@/components/UiTile";
 import { WizardImportPanel } from "@/components/creation/WizardImportPanel";
 import { WizardStepContent } from "@/components/creation/WizardStepContent";
@@ -270,6 +271,10 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     // Commit to store
     const store = useCharacterStore.getState();
     store.setCharacterFromCreation(character);
+    analytics.track("character_created", {
+      race: character.raceId,
+      class: character.classId,
+    });
     onComplete();
   };
 

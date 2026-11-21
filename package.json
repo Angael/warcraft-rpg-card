@@ -30,6 +30,7 @@
     "firebase": "^12.10.0",
     "immer": "^11.1.4",
     "lucide-react": "^0.563.0",
+    "minalytics": "github:Angael/analytics#main&path:client",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "zustand": "^5.0.11"

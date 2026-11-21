@@ -1,3 +1,4 @@
+import { analytics } from "@/analytics";
 import { CharacterRow } from "@/components/CharacterSelectTile";
 import { UiTile } from "@/components/UiTile";
 import { RemoteCharacterImportPanel } from "@/components/creation/RemoteCharacterImportPanel";
@@ -57,6 +58,7 @@ export const WizardImportPanel = memo(function WizardImportPanel({
           if (!result.success) {
             onImportError?.(result.error || "Nieprawidłowy plik postaci");
           } else {
+            analytics.track("character_loaded", { source: "file" });
             onComplete();
           }
         };
@@ -129,6 +131,7 @@ export const WizardImportPanel = memo(function WizardImportPanel({
           return;
         }
 
+        analytics.track("character_loaded", { source: "cloud" });
         onComplete();
       } finally {
         setFirestoreLoadInProgress(false);
@@ -266,6 +269,7 @@ export const WizardImportPanel = memo(function WizardImportPanel({
                 if (!result.success) {
                   onImportError?.(result.error || "Nieprawidłowy plik postaci");
                 } else {
+                  analytics.track("character_loaded", { source: "file" });
                   onComplete();
                 }
                 setImportConfirmJson(null);

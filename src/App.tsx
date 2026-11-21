@@ -1,3 +1,4 @@
+import { analytics } from "@/analytics";
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import { AppSidebar } from "@/components/AppSidebar";
@@ -177,11 +178,13 @@ function App() {
 
   const handleReset = () => {
     resetCharacter();
+    analytics.track("character_reset");
     setResetModalOpen(false);
   };
   const handleOpenReset = (skipConfirm = false) => {
     if (skipConfirm) {
       resetCharacter();
+      analytics.track("character_reset");
       return;
     }
     setResetModalOpen(true);
