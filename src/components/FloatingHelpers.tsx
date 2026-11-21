@@ -82,6 +82,7 @@ export function FloatingHelpers() {
           <Accordion
             variant="separated"
             radius="lg"
+            classNames={{ item: classes.accordionItem }}
             defaultValue="success-levels"
           >
             <Accordion.Item value="success-levels">
