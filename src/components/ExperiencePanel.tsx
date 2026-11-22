@@ -251,7 +251,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
                 Do poziomu {experience.level + 1}
               </Text>
               <Text size="xs" c="dimmed">
-                {experience.currentXP} / {nextLevelXP} PD
+                {Number(experience.currentXP.toFixed(2))} / {nextLevelXP} PD
               </Text>
             </Group>
             <Progress
