@@ -1,0 +1,2514 @@
+{
+  "chunkId": "c16-paths-mag",
+  "pageStart": 160,
+  "pageEnd": 172,
+  "entries": [
+    {
+      "id": "classPath:mag:mag_dalaranu",
+      "kind": "classPath",
+      "name": "Mag Dalaranu",
+      "page": 160,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:mag_dalaranu:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 160,
+      "parentId": "classPath:mag:mag_dalaranu",
+      "text": "",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:1:autorytet_kirin_tor",
+      "kind": "pathOption",
+      "name": "Autorytet Kirin Tor",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:1",
+      "text": "Twoja Maksymalna Energia zwiększa się o 1+1/10 CHA. Zwiększa Współczynnik Doświadczenia o 1/5 CHA %.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:1:ksiega_zaklec",
+      "kind": "pathOption",
+      "name": "Księga Zaklęć",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:1",
+      "text": "zaczynasz grę z Księgą, którą możesz używać trzymając w drugiej dłoni. Księga zapewnia 1+1/5 poziomu INT oraz CHA. Dodatkowo, daje Ci możliwość korzystania z wybranych zdolności aktywnych z ksiąg Maga, które zapisane są w księdze, bez potrzeby ich wykupywania. Zdolności z księgi mogą być warte 4+1/5 poziomu PU. Możesz zmienić zaklęcie zapisane w księdze za koszt 1 Punktu Przygotowania za każdy PU wartości zdolności.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:mag_dalaranu:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 160,
+      "parentId": "classPath:mag:mag_dalaranu",
+      "text": "",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 11,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:11:dekonstrukcja",
+      "kind": "pathOption",
+      "name": "Dekonstrukcja",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:11",
+      "text": "skraca czas rzucania Kuli Ognia, Lodowego Pocisku i Tajemnego Wybuchu do 0,5 tury. Możesz zużyć 1 Punkt Przygotowania, by skrócić czas rzucania dowolnej zdolności o 0,5 tury (można użyć raz na turę). Jeśli czas rzucania zostaje skrócony do 0, akcja liczy się jako darmowa i nie zużywa limitu akcji danego typu.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 11
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:11:wirtuoz_magii",
+      "kind": "pathOption",
+      "name": "Wirtuoz Magii",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:11",
+      "text": "zwiększa Odporność na Magię Maga o 1. Jeśli w promieniu 3 j. od Maga nie ma innej istoty [poza istotami przywołanymi przez Maga], może on użyć reakcji, by zmniejszyć obrażenia dowolnego ataku magicznego [typu: Pocisk lub Natychmiastowe] o 1d6+1/10 INT.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:mag:mag_dalaranu:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 160,
+      "parentId": "classPath:mag:mag_dalaranu",
+      "text": "",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 16,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:16:aura_wiedzy",
+      "kind": "pathOption",
+      "name": "Aura Wiedzy",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:16",
+      "text": "zwiększasz szansę na sukces akcji ofensywnych sojuszników (nie swoich) w zasięgu 5 j. o 1+1/10 CHA oraz ich szansę na trafienie krytyczne o 3.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:16:magister_cytadeli",
+      "kind": "pathOption",
+      "name": "Magister Cytadeli",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:16",
+      "text": "podnosisz swój maksymalny poziom do 27, jak również podnosi twój Współczynnik Doświadczenia o 7%. Możesz poświęcić 2 Punkty Przygotowania i 4 godziny czasu, by wyedukować chętną istotę, co zwiększa trwale jej Współczynnik Doświadczenia o 5%. Efektu można użyć raz na danej istocie.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:mag:mag_dalaranu:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 160,
+      "parentId": "classPath:mag:mag_dalaranu",
+      "text": "",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 3,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:3:nauczyciel",
+      "kind": "pathOption",
+      "name": "Nauczyciel",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:3",
+      "text": "Mag i jego towarzysze mogą jednorazowo (każdy z osobna) zwiększyć swoją Inteligencję o 3 za 50 punktów Doświadczenia. Podnosi „Wiedzę o Świecie” na poziom wyżej. Zapewnia +3 STA.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 3
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:3:pycha_magow",
+      "kind": "pathOption",
+      "name": "Pycha Magów",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:3",
+      "text": "Mag i jego towarzysze mogą jednorazowo (każdy z osobna) zwiększyć swoją Charyzmę o 3 za 50 punktów Doświadczenia. Podnosi „Zastraszanie” na poziom wyżej. Zapewnia +3 CHA.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:mag:mag_dalaranu:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 160,
+      "parentId": "classPath:mag:mag_dalaranu",
+      "text": "",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:8:mistrzostwo_pociskow",
+      "kind": "pathOption",
+      "name": "Mistrzostwo Pocisków",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:8",
+      "text": "obrażenia zdolności typu „Pocisk” rzucanych przez Maga rosną o 1/15 CHA. Stają się one dodatkowo trudniejsze do uniknięcia za pomocą „Bloku” oraz „Uniku ”o 10.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:8:przewaga",
+      "kind": "pathOption",
+      "name": "Przewaga",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:8",
+      "text": "zwiększa zasięg zdolności ofensywnych Maga o 1/10 CHA. Zwiększa zasięg strzału podstawowego o 1+1/10 CHA.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:8:ksiega_wiekszej_magii",
+      "kind": "pathOption",
+      "name": "Księga Większej Magii",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:8",
+      "text": "możesz zapisać w Księdze więcej zaklęć – o wartości dodatkowych 2 PU. Zwiększa szansę na sukces zdolności zapisanych w Księdze o +5.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:mag:mag_dalaranu:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 160,
+      "parentId": "classPath:mag:mag_dalaranu",
+      "text": "",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mag:mag_dalaranu:21:arcymag",
+      "kind": "pathOption",
+      "name": "Arcymag",
+      "page": 160,
+      "parentId": "pathLevel:mag:mag_dalaranu:21",
+      "text": "Zadanie (!): Posiadaj 40 punktów Inteligencji i Charyzmy (nie licząc ekwipunku). Nagroda (?): Zyskujesz dostęp do zdolności Kręgu 3-ciego ze wszystkich Ksiąg Maga. Możesz zapisać w swojej Księdze zaklęcia o dodatkowej wartości 4 PU.",
+      "classPathId": "classPath:mag:mag_dalaranu",
+      "level": 21
+    },
+    {
+      "id": "classPath:mag:mag_starszej_drogi",
+      "kind": "classPath",
+      "name": "Mag Starszej Drogi",
+      "page": 161,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:mag_starszej_drogi:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 161,
+      "parentId": "classPath:mag:mag_starszej_drogi",
+      "text": "",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:1:wyladowanie",
+      "kind": "pathOption",
+      "name": "Wyładowanie",
+      "page": 161,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:1",
+      "text": "rzuty na sukces zaklęć w zakresie trafienia krytyczne powodują wyzwolenie dodatkowego efektu. Rzut na efekt z tabeli.",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:1:opt_2",
+      "kind": "pathOption",
+      "name": "+3 INT, +4 PER, +2 Maksymalnej Energii",
+      "page": 161,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:1",
+      "text": "",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:mag_starszej_drogi:5",
+      "kind": "pathLevel",
+      "name": "Poziom 5",
+      "page": 161,
+      "parentId": "classPath:mag:mag_starszej_drogi",
+      "text": "",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 5,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:5:wzmocnione_pociski",
+      "kind": "pathOption",
+      "name": "Wzmocnione Pociski",
+      "page": 161,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:5",
+      "text": "gdy rzuciłeś z sukcesem zdolność typu pocisk (nie „obszarowe” lub „grad”), możesz dopłacić 1 Energii, by zwiększyć zadane obrażenia o 1d4. Decyzja podejmowana po akcjach reakcji celu.",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 5
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:5:tajemne_blyskawice",
+      "kind": "pathOption",
+      "name": "Tajemne Błyskawice",
+      "page": 161,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:5",
+      "text": "daje Magowi dostęp do zdolności 1. i 2. Kręgu z księgi Powietrza Szamana. Otrzymujesz 4 PU do wydania na zdolności z tej księgi.",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 5
+    },
+    {
+      "id": "pathLevel:mag:mag_starszej_drogi:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 161,
+      "parentId": "classPath:mag:mag_starszej_drogi",
+      "text": "",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:13:wygnanie",
+      "kind": "pathOption",
+      "name": "Wygnanie",
+      "page": 161,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:13",
+      "text": "możesz wygnać wybrany cel ze świata materialnego na okres 1 tury. Cel pojawia się z powrotem na koniec kolejnej tury Maga. W tym czasie cel nie może otrzymywać, ani zadawać obrażeń, ale może się przemieszczać. Można użyć na celu nie częściej niż 1 raz na 10 tur. Cel może zdać test na swoje UM-30, by wyjść z tego stanu (akcja ta wymaga 0,5 tury). [Typ: „Inne”, klątwa; Czas rzucania: 0,5 tury Koszt: 4 Energii; Szansa: UM+5]",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 13,
+      "fields": {
+        "Typ": "„Inne”, klątwa",
+        "Czas rzucania": "0,5 tury Koszt: 4 Energii",
+        "Szansa": "UM+5"
+      }
+    },
+    {
+      "id": "pathLevel:mag:mag_starszej_drogi:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 161,
+      "parentId": "classPath:mag:mag_starszej_drogi",
+      "text": "",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 17,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:17:tarcza_many",
+      "kind": "pathOption",
+      "name": "Tarcza Many",
+      "page": 161,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:17",
+      "text": "otrzymujesz zdolność „Osłonę Mocy Tajemnych” z księgi Mocy Tajemnych Maga (jeśli już ją posiadasz, odzyskujesz 2 PU). Możesz użyć jej na sobie. Przelicznik wchłoniętych obrażeń na koszt Energii maga wzrasta z 3 do 4.",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:17:pierscienie_mocy",
+      "kind": "pathOption",
+      "name": "Pierścienie Mocy",
+      "page": 161,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:17",
+      "text": "otaczają Cię magiczne znaki (liczba Punktów Przygotowania). Po zostaniu zaatakowanym (nawet jeśli atak nie trafił lub został zniwelowany reakcją), możesz aktywować pierścień (darmowa reakcja), by rzucić wybrane zaklęcie o czasie rzucania do 0,5 tury. Zdolność ta nie zużyje kosztu Energii, ale jej szansa na sukces jest zmniejszona o 15. Znaki odnawiają się wraz z Punktami Przygotowania.",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:mag:mag_starszej_drogi:9",
+      "kind": "pathLevel",
+      "name": "Poziom 9",
+      "page": 161,
+      "parentId": "classPath:mag:mag_starszej_drogi",
+      "text": "",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 9,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:9:krystalizacja",
+      "kind": "pathOption",
+      "name": "Krystalizacja",
+      "page": 161,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:9",
+      "text": "Mag zmienia strukturę ciała celu. Maksymalne Życie celu spada o 4, jego zasięg ruchów o -1/-2/-2, a jego Pancerz będzie wzrastał o 2. Efekt powtarza się co dobę. Kiedy ktoś próbuje oczyścić efekt, Mag i oczyszczający wykonują przeciwstawny rzut na 1d100+UM. Możesz rzucić na cel, który widziałeś w przeciągu ostatniej doby. [Typ: natychmiastowe, klątwa; Czas rzucania: 1 tura; Koszt: 3 Energii; Szansa: UM+10]",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 9,
+      "fields": {
+        "Typ": "natychmiastowe, klątwa",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii",
+        "Szansa": "UM+10"
+      }
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:9:mana_w_powietrzu",
+      "kind": "pathOption",
+      "name": "Mana w powietrzu",
+      "page": 161,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:9",
+      "text": "kiedy używasz Punktu Przeznaczenia, koszt rzucenia twojej kolejnej zdolności zmniejsza się o 3 Energii. Wejście w Tryb Heroiczny przywraca całą Energię.",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 9
+    },
+    {
+      "id": "pathLevel:mag:mag_starszej_drogi:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 162,
+      "parentId": "classPath:mag:mag_starszej_drogi",
+      "text": "Otrzymujesz 1 z poniższych (w zależności od talentu specjalizacji z poziomu 10.):",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:22:osobliwosc_magia_tajemna",
+      "kind": "pathOption",
+      "name": "Osobliwość [Magia Tajemna]",
+      "page": 162,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:22",
+      "text": "zakrzywiasz materię rzeczywistości w swojej dłoni, a następnie wysyłasz tą anomalię w wybranym kierunku (w linii prostej). Osobliwość przebija się przez wszystkie cele w linii i zadaje im obrażenia prawdziwe. Mag może dokonać drugi rzut, który dokona detonacji Osobliwości w wybranym punkcie jej trasy [zadając obrażenia obszarowe (3)]. Jeśli Mag sam nie zdetonuje Osobliwości, wybuchnie ona na maksymalnym zasięgu zdolności. Energia wpływa też na Maga. Musi zdać darmowy test na Koncentrację – jeśli zawiedzie zostaje Ogłuszony. Typ: pocisk, prawdziwe, obszarowe (3) Czas rzucania: 1 tura Obrażenia: 1d12+1/10 INT (prawdziwe) [osobliwość], 1d20+1/20 INT [detonacja] Koszt: 12 Energii Zasięg: 20+1/5 INT Szansa: UM-15 (1. rzut na sukces, 2. na detonację)",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:22:meteor_ogien",
+      "kind": "pathOption",
+      "name": "Meteor [Ogień]",
+      "page": 162,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:22",
+      "text": "zsyłasz z Niebios ognisty głaz. Z opóźnieniem spada on na obszar, zadając olbrzymie obrażenia. Meteor spada z opóźnieniem. Typ: pocisk, obszarowe (5), obszarowe (33) Czas rzucania: 3 tury Obrażenia: 5d10+1/2 INT [epicentrum], 2d10+1/5 INT [obszar zewnętrzny] Koszt: 30 Energii (10 na początek każdej tury) Opóźnienie: 1+1d4 tur (od zakończenia rzucania) Zasięg: 50+1/2 INT Szansa: UM-20 (3x)",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:mag_starszej_drogi:22:fala_glebi_mroz",
+      "kind": "pathOption",
+      "name": "Fala Głębi [Mróz]",
+      "page": 162,
+      "parentId": "pathLevel:mag:mag_starszej_drogi:22",
+      "text": "przywołujesz falę z Wodnych Żywiołaków. Fala przesuwa się z prędkością do 3 jednostek na turę. Cel, który wejdzie w kontakt z falą otrzyma 1d20+1/10 INT obrażeń i zostanie spowolniony (1,1). Za początek każdej tury przebywania w obszarze fali, cel będzie musiał zdać test na Pływanie - 30 (za własne pół tury) – jeśli zawiedzie, otrzyma (1d4+liczba stopni porażki w teście) prawdziwych obrażeń. Typ: przywołanie (okres 4+1/10 INT tur) Wymiary Fali: 3 x 10+1/10 INT Czas rzucania: 2 tury Koszt: 15 Energii Zasięg: 3+1/10 INT j. (najkrótsza odległość) Szansa: UM-20 (2x)",
+      "classPathId": "classPath:mag:mag_starszej_drogi",
+      "level": 22
+    },
+    {
+      "id": "classPath:mag:akolita_kultu_potepionych",
+      "kind": "classPath",
+      "name": "Akolita Kultu Potępionych",
+      "page": 163,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:akolita_kultu_potepionych:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 163,
+      "parentId": "classPath:mag:akolita_kultu_potepionych",
+      "text": "",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:1:sciezka_potepionych",
+      "kind": "pathOption",
+      "name": "Ścieżka Potępionych",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:1",
+      "text": "daje Magowi możliwość wykupywania zdolności zawartych w Zakazanej Księdze Nekromancji. Otrzymujesz zdolność „Kolekcjoner Dusz” z tejże księgi. Tracisz dostęp do zdolności z Księgi Mocy Tajemnych.",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:1:wola_umarlych",
+      "kind": "pathOption",
+      "name": "Wola umarłych",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:1",
+      "text": "na poziomach 5, 10, 15, 20 i 25 otrzymujesz +2 Ducha (SPT).",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:1:opt_3",
+      "kind": "pathOption",
+      "name": "+ 10 Szaleństwa",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:1",
+      "text": "",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:akolita_kultu_potepionych:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 163,
+      "parentId": "classPath:mag:akolita_kultu_potepionych",
+      "text": "",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:13:ozywienie_nieumarlego_ranga_ii",
+      "kind": "pathOption",
+      "name": "Ożywienie nieumarłego [ranga II]",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:13",
+      "text": "możesz od teraz kontrolować 2 Nieumarłych poziomu pospolitego zapewnianych przez Ożywienie nieumarłego. Dodatkowo, masz możliwość ożywienia istot nieumarłych poziomu awanturniczego, jednak w tym przypadku istota taka liczy się jako dwie istoty poziomu pospolitego, jeśli chodzi o limit kontroli. Przywołanie istoty poziomu awanturniczego wymaga 2 ciał [lub jednego rozmiaru dużego], jak również 2 Punktów Przygotowania.",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:mag:akolita_kultu_potepionych:18",
+      "kind": "pathLevel",
+      "name": "Poziom 18",
+      "page": 163,
+      "parentId": "classPath:mag:akolita_kultu_potepionych",
+      "text": "",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 18,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:18:sluga_chlodu_i_ciemnosci",
+      "kind": "pathOption",
+      "name": "Sługa Chłodu i Ciemności",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:18",
+      "text": "co trzeci raz kiedy spowalniasz jakiegoś wroga, generujesz dodatkowo 2 Fragmenty Duszy.",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 18
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:18:armia_umarlych",
+      "kind": "pathOption",
+      "name": "Armia Umarłych",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:18",
+      "text": "jeśli rozpoczynasz turę kontrolując co najmniej 5 istot przywołanych, generujesz 1 punkt Energii.",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 18
+    },
+    {
+      "id": "pathLevel:mag:akolita_kultu_potepionych:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 163,
+      "parentId": "classPath:mag:akolita_kultu_potepionych",
+      "text": "",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:4:ozywienie_nieumarlego_ranga_i",
+      "kind": "pathOption",
+      "name": "Ożywienie Nieumarłego [ranga I]",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:4",
+      "text": "możesz powołać do życia Nieumarłą Istotę poziomu pospolitego. Na raz możesz mieć przywołaną jedną taką istotę. Możesz wydawać istocie polecenia myślami o ile znajduje się w odległości do 100 metrów, jednak nie widzisz oczami istoty. Jeśli dystans dzielący Cię od istoty jest większy niż 100 metrów, tracisz przytomność lub umierasz, Nieumarły staje się dziki i wykazuje agresję do wszystkich istot. Jeśli odzyskasz przytomność lub wejdziesz z powrotem w zasięg kontroli (i posiadasz kontakt wzrokowy z Nieumarłym), wykonaj rzut na SPT – jeśli zdasz, przejmujesz kontrolę nad istotą. Możesz pozbawić życia kontrolowanego nieumarłego [1 tura, pewna]. [Typ: przywołanie; Czas rzucania: 1 tura; Koszt: 4 Energii + 1 Punkt Przygotowania + 1 ciało; Zasięg: 5+1/20 SPT; Szansa: pewne]",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 4,
+      "fields": {
+        "Typ": "przywołanie",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Energii + 1 Punkt Przygotowania + 1 ciało",
+        "Zasięg": "5+1/20 SPT",
+        "Szansa": "pewne"
+      }
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:4:istota_nocy",
+      "kind": "pathOption",
+      "name": "Istota Nocy",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:4",
+      "text": "Nekromanta nie musi spać. Dodatkowo zapewnia +1 Punkt Przygotowania.",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mag:akolita_kultu_potepionych:9",
+      "kind": "pathLevel",
+      "name": "Poziom 9",
+      "page": 163,
+      "parentId": "classPath:mag:akolita_kultu_potepionych",
+      "text": "",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 9,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:9:pochloniecie_dusz",
+      "kind": "pathOption",
+      "name": "Pochłonięcie Dusz",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:9",
+      "text": "możesz zużyć część Fragmentów Duszy, by przywrócić sobie brakujące Życie. [Typ: natychmiastowe; Wartość Leczenia: 1d6+1/20 SPT; Czas rzucania: darmowe; Koszt: 2 Fragmenty Duszy; Szansa: UM+15]",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 9,
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Wartość Leczenia": "1d6+1/20 SPT",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Fragmenty Duszy",
+        "Szansa": "UM+15"
+      }
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:9:kosa_smierci",
+      "kind": "pathOption",
+      "name": "Kosa Śmierci",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:9",
+      "text": "jeśli posiadasz co najmniej 6 Fragmentów Dusz, twoje ataki podstawowe zadają obrażenia zwiększone o 1/20 SPT. Zwiększa Walkę Wręcz (WS) o 5.",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 9
+    },
+    {
+      "id": "pathLevel:mag:akolita_kultu_potepionych:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 163,
+      "parentId": "classPath:mag:akolita_kultu_potepionych",
+      "text": "",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:22:nekrolord",
+      "kind": "pathOption",
+      "name": "Nekrolord",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:22",
+      "text": "jeśli posiadasz co najmniej 6 Fragmentów Duszy, stajesz się ciągle objęty zdolnością „Tarcza Dusz”. Zdolność „Udręczone Dusze” (jeśli aktywna) przywraca na koniec tury zarówno 1 punkt Życia, jak i Energii.",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:akolita_kultu_potepionych:22:ozywienie_nieumarlego_ranga_iii",
+      "kind": "pathOption",
+      "name": "Ożywienie nieumarłego [ranga III]",
+      "page": 163,
+      "parentId": "pathLevel:mag:akolita_kultu_potepionych:22",
+      "text": "możesz kontrolować 3 nieumarłych poziomu pospolitego. Zyskujesz również możliwość przywołania istot nieumarłych poziomu rycerskiego. Do ich utworzenia potrzebne są 6 pobliskich zwłok [zwłoki istoty dużej liczą się za 2 średnie lub mniejsze], jak również 3 Punkty Przygotowania. Istota taka liczy się za 3 istoty poziomu pospolitego.",
+      "classPathId": "classPath:mag:akolita_kultu_potepionych",
+      "level": 22
+    },
+    {
+      "id": "classPath:mag:spaczony_mag",
+      "kind": "classPath",
+      "name": "Spaczony Mag",
+      "page": 164,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:spaczony_mag:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 164,
+      "parentId": "classPath:mag:spaczony_mag",
+      "text": "",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:1:zakazana_magia",
+      "kind": "pathOption",
+      "name": "Zakazana Magia",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:1",
+      "text": "daje Magowi możliwość wykupywania zdolności z księgi Cierpienia Czarnoksiężnika, traci jednak dostęp do zdolności z Księgi Mrozu. Otrzymujesz 3 PU do wydania na zdolności z księgi Cierpienia. Na poziomie 10-tym możesz wybrać „Mistrzostwo Cierpienia” z drzewka talentów Czarnoksiężnika.",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:1:zielone_sfery",
+      "kind": "pathOption",
+      "name": "Zielone Sfery",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:1",
+      "text": "zyskujesz możliwość wzmocnienia kolejnej zdolności z księgi Ognia (akcja darmowa). Można użyć do 3 razy na godzinę, nie częściej niż raz na turę. Wybierz jeden z efektów:  Zwiększasz obrażenia zdolności o 2+1/10 INT (1+1/20 INT w przypadku obrażeń w czasie, obrażeń obszarowych i gradu)  Podwajasz zasięg rzucenia zdolności  Zwiększasz obszar zdolności obszarowych (z X do X+4)",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:1:opt_3",
+      "kind": "pathOption",
+      "name": "+4 INT, +2 STA, -2 SPT",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:1",
+      "text": "",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:spaczony_mag:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 164,
+      "parentId": "classPath:mag:spaczony_mag",
+      "text": "",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:4:magia_zasilana_zyciem",
+      "kind": "pathOption",
+      "name": "Magia Zasilana Życiem",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:4",
+      "text": "zwiększa twoje UM o wartość równą 10+1/5 STA. Kiedy chcesz rzucić zdolność możesz wybrać, by zadała ona dodatkowo +1/10 STA obrażeń (+1/20 STA w przypadku obrażeń w czasie, obszarowych, gradu), jednak zadała również tobie obrażenia o wartości 2 punktów życia (obrażenia własne prawdziwe otrzymywane niezależnie od wyniku testu na sukces zdolności). Koszt akcji to 1 punkt Kondycji.",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:4:opt_2",
+      "kind": "pathOption",
+      "name": "+4 Maksymalne Punkty Życia",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:4",
+      "text": "",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mag:spaczony_mag:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 164,
+      "parentId": "classPath:mag:spaczony_mag",
+      "text": "",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:8:spaczone_plomienie",
+      "kind": "pathOption",
+      "name": "Spaczone Płomienie",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:8",
+      "text": "jeśli 1 cel objęty jest zarówno efektem obrażeń w czasie z Księgi Ognia, jak również efektem negatywnym z księgi Cierpienia, na początek swojej tury będzie otrzymywał 1d4+1/20 INT obrażeń prawdziwych.",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:8:zglebianie_demonologii",
+      "kind": "pathOption",
+      "name": "Zgłębianie Demonologii",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:8",
+      "text": "otrzymujesz dostęp do 1-wszego i 2-giego poziomu Księgi Demonologii Czarnoksiężnika, jak również 3 PU do wydania na zdolności zawarte w tej księdze.",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:mag:spaczony_mag:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 164,
+      "parentId": "classPath:mag:spaczony_mag",
+      "text": "",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 12,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:12:plomien_i_bol",
+      "kind": "pathOption",
+      "name": "Płomień i Ból",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:12",
+      "text": "możesz zużyć 1 Punkt Przygotowania by sprawić, że czas rzucania kolejnej zdolności typu „obrażenia w czasie” lub „klątwa” będzie skrócony o 0,5 tury. Otrzymujesz +1 Punkt Przygotowania.",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 12
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:12:tarcza_zycia",
+      "kind": "pathOption",
+      "name": "Tarcza Życia",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:12",
+      "text": "możesz zużyć 1 Punkt Przygotowania, by otrzymać Osłonę o mocy 2d6+1/20 STA, jednak otrzymać również 1d4 własnych obrażeń prawdziwych. Osłona otrzymuje się przez maksymalnie 4 godziny.",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:mag:spaczony_mag:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 164,
+      "parentId": "classPath:mag:spaczony_mag",
+      "text": "",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:16:reka_wirujacej_otchlani",
+      "kind": "pathOption",
+      "name": "Ręka Wirującej Otchłani",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:16",
+      "text": "zwiększa zasięg wszystkich twoich zdolności o 2+1/8 STA.",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:16:opt_2",
+      "kind": "pathOption",
+      "name": "+3 STA, +1 Punkt Przygotowania",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:16",
+      "text": "",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:mag:spaczony_mag:20",
+      "kind": "pathLevel",
+      "name": "Poziom 20",
+      "page": 164,
+      "parentId": "classPath:mag:spaczony_mag",
+      "text": "",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 20,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:20:piromanta",
+      "kind": "pathOption",
+      "name": "Piromanta",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:20",
+      "text": "za każdym razem kiedy wróg otrzymuje obrażenia w czasie (zadane przez jedną z twoich zdolności z księgi Ognia lub Cierpienia), otrzymujesz ładunek 1 ładunek „Piromanty”. Możesz mieć maksymalnie 10 ładunków. Tracisz 1 ładunek na koniec każdej tury, w której nie użyłeś żadnej zdolności ofensywnej. Jako akcję darmową możesz zużywać ładunki, by otrzymać wybrany z poniższych efektów:  Regenerujesz 1d4 Energii – koszt: 3 ładunki  Regenerujesz 2d4 Życia – koszt: 3 ładunki  Zwiększasz zasięg swoich ruchów do końca obecnej tury o +1/+2/+3 – koszt: 3 ładunki  Regenerujesz 1 Punkt Przygotowania – koszt: 8 ładunków",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 20
+    },
+    {
+      "id": "pathOption:mag:spaczony_mag:20:moc_otchlani",
+      "kind": "pathOption",
+      "name": "Moc Otchłani",
+      "page": 164,
+      "parentId": "pathLevel:mag:spaczony_mag:20",
+      "text": "zwiększa twoją Maksymalną Wartość Życia o 2+1/5 INT. Możesz użyć „Zielonych Sfer” dodatkowo 2 razy na godzinę.",
+      "classPathId": "classPath:mag:spaczony_mag",
+      "level": 20
+    },
+    {
+      "id": "classPath:mag:dziedzic_tytanow",
+      "kind": "classPath",
+      "name": "Dziedzic Tytanów",
+      "page": 165,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:dziedzic_tytanow:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 165,
+      "parentId": "classPath:mag:dziedzic_tytanow",
+      "text": "",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:1:dziedzictwo_magii_tajemnej",
+      "kind": "pathOption",
+      "name": "Dziedzictwo Magii Tajemnej",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:1",
+      "text": "Mag zyskuje 4 PU do wykorzystania na zdolności z księgi Mocy Tajemnych. Zwiększa szansę na sukces zdolności z Księgi Mocy Tajemnych o 5%.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+      "kind": "pathOption",
+      "name": "Forma Wykuta przez Tytanów",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:1",
+      "text": "zyskujesz możliwość chwilowego przezwyciężenia Klątwy Ciała i przybrania formy z kamienia, metalu i magii. Jako akcję darmową (pewną) możesz przybrać te formę. Kiedy w niej jesteś, zyskujesz +1 Pancerza, odporność na Strach, +10% szansy na sukces „Koncentracji” i „Wytrzymałości”, jak również odporność na efekty czytania w myślach. W tej formie możesz przebywać łącznie 2+poziom tur dziennie (minione tury nalicza się na początku każdej kolejnej tury Maga). Na początku swojej tury Mag może zdecydować czy wychodzi z formy (akcja pewna, darmowa) czy pozostaje w niej na kolejną turę.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:1:opt_3",
+      "kind": "pathOption",
+      "name": "+2 INT, +2 STA, +2 STR",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:1",
+      "text": "",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:8:cialo_z_platyny",
+      "kind": "pathOption",
+      "name": "Ciało z Platyny",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:8",
+      "text": "kiedy wykonujesz rzut na umiejętność interpersonalną, możesz zużyć 1 turę „Formy Wykutej przez Tytanów”, by rzucić 2 kośćmi d100 i wybrać korzystniejszy wynik.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:8:cialo_z_prawdziwego_srebra",
+      "kind": "pathOption",
+      "name": "Ciało z Prawdziwego Srebra",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:8",
+      "text": "w „Formie Wykutej przez Tytanów” dajesz odporność na Strach wszystkim sojusznikom w zasięgu 5 j., jak również +20 bonusu do testów przeciwko Strachowi wszystkim sojusznikom w zasięgu 10 j.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:mag:dziedzic_tytanow:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 165,
+      "parentId": "classPath:mag:dziedzic_tytanow",
+      "text": "",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:13:blogoslawiony_przez_panteon",
+      "kind": "pathOption",
+      "name": "Błogosławiony przez Panteon",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:13",
+      "text": "możesz wybrać jednego z Tytanów, a otrzymasz jego Dar.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:13:opt_2",
+      "kind": "pathOption",
+      "name": "+2 PU do wydania na umiejętności podstawowe",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:13",
+      "text": "",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:mag:dziedzic_tytanow:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 165,
+      "parentId": "classPath:mag:dziedzic_tytanow",
+      "text": "",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:16:reka_panteonu",
+      "kind": "pathOption",
+      "name": "Ręka Panteonu",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:16",
+      "text": "zwiększa zasięg wszystkich twoich zdolności o 4. Zwiększa obrażenia wszystkich twoich zdolności o 1.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:mag:dziedzic_tytanow:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 165,
+      "parentId": "classPath:mag:dziedzic_tytanow",
+      "text": "",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:22:zlamanie_klatwy_ciala",
+      "kind": "pathOption",
+      "name": "Złamanie Klątwy Ciała",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:22",
+      "text": "na zawsze łamiesz Klątwę Ciała i na stałe przyjmujesz „Formę Wykutą przez Tytanów”, wraz ze wszystkimi jej bonusami. Bonusy, jakie zapewnia ona do „Koncentracji” i „Wytrzymałości” rosną do +15%, a zapewniana wartość bonusu do pancerza zwiększa się do +2. Wszystkie efekty, które przy wykorzystaniu pobierają 1 turę z dostępnego czasu „Formy Wykutej przez Tytanów” stają się od tej pory pozbawione kosztu. Od tej pory nie musisz jeść, spać, pić, ani oddychać.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 22
+    },
+    {
+      "id": "pathLevel:mag:dziedzic_tytanow:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 165,
+      "parentId": "classPath:mag:dziedzic_tytanow",
+      "text": "Ciała i na stałe przyjmujesz „Formę Wykutą przez",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:4:porzadkowanie_swiata",
+      "kind": "pathOption",
+      "name": "Porządkowanie Świata",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:4",
+      "text": "zwiększa szansę na sukces akcji ofensywnych wymierzonych przeciw Istotom Pustki o 5, oraz zadawane im obrażenia o 1.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:4:opt_2",
+      "kind": "pathOption",
+      "name": "+3 SPT lub +3 STA",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:4",
+      "text": "+3 SPT lub +3 STA",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mag:dziedzic_tytanow:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 165,
+      "parentId": "classPath:mag:dziedzic_tytanow",
+      "text": "Wszystkie efekty, które przy wykorzystaniu",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 8,
+      "choose": 3
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:8:cialo_z_elementium",
+      "kind": "pathOption",
+      "name": "Ciało z Elementium",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:8",
+      "text": "w „Formie Wykutej przez Tytanów” zyskujesz +1 Odporności na Magię.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:8:mechanizmy_mimirona",
+      "kind": "pathOption",
+      "name": "Mechanizmy Mimirona",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:8",
+      "text": "w „Formie Wykutej przez Tytanów” zyskujesz odporność na „Wyciszenie”.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:22:wywyzszenie_konstelara",
+      "kind": "pathOption",
+      "name": "Wywyższenie Konstelara",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:22",
+      "text": "od tej pory, twoje ciało staje się złożone jedynie z magii tajemnej. Zyskujesz dostęp do Księgi Kosmosu, jak również zyskujesz 5 PU do wykorzystania na jej zawartość. Zyskujesz zdolność „Wywyższenie Konstelara (pasywna)” z tej Księgi. Kiedy wchodzisz w „Formę Wykutą przez Tytanów” nie wpływa ona na wygląd, lecz zapewnia bonusy.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:8:cialo_z_titanium",
+      "kind": "pathOption",
+      "name": "Ciało z Titanium",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:8",
+      "text": "w „Formie Wykutej przez Tytanów” zyskujesz odporność na „Spowolnienie” i „Spętanie”.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:8:cialo_z_thorium",
+      "kind": "pathOption",
+      "name": "Ciało z Thorium",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:8",
+      "text": "w „Formie Wykutej przez Tytanów” zyskujesz odporność na „Ogłuszenie”.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mag:dziedzic_tytanow:8:cialo_z_mithrilu",
+      "kind": "pathOption",
+      "name": "Ciało z Mithrilu",
+      "page": 165,
+      "parentId": "pathLevel:mag:dziedzic_tytanow:8",
+      "text": "w „Formie Wykutej przez Tytanów” zyskujesz +1/+2/+3 do ruchu.",
+      "classPathId": "classPath:mag:dziedzic_tytanow",
+      "level": 8
+    },
+    {
+      "id": "classPath:mag:magiczne_ostrze",
+      "kind": "classPath",
+      "name": "Magiczne Ostrze",
+      "page": 166,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:magiczne_ostrze:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 166,
+      "parentId": "classPath:mag:magiczne_ostrze",
+      "text": "",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:1:szermierz",
+      "kind": "pathOption",
+      "name": "Szermierz",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:1",
+      "text": "otrzymujesz dostęp do księgi Walki Łotra. Zyskujesz zdolność „Szybki atak” z tejże księgi. Zyskujesz również zdolność „Nieczyste Zagrywki”, jednak nie możesz jej używać by powtarzać w turze akcji typu „zdolność”. Na poziomie 10-tym możesz wybrać talent „Największy Szermierz na całym Azeroth”, zamiast jednego z talentów z drzewka Maga. Jeśli go wybierzesz, możesz wykupić również zdolność „Zabójcza Kombinacja” z księgi Mistrzostwa Cienia łotra.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:1:jednorecznosc",
+      "kind": "pathOption",
+      "name": "Jednoręczność",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:1",
+      "text": "jeśli nie używasz w drugiej dłoni żadnego przedmiotu w czasie walki, zyskujesz dodatkową akcję reakcji na turę, jednak szansa na jej sukces jest obniżona o 15.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:1:opt_3",
+      "kind": "pathOption",
+      "name": "+2 WS, +2 AGY, +2 INT",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:1",
+      "text": "",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:magiczne_ostrze:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 166,
+      "parentId": "classPath:mag:magiczne_ostrze",
+      "text": "",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 3
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:3:glify_magiczne",
+      "kind": "pathOption",
+      "name": "Glify Magiczne",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:3",
+      "text": "kiedy możesz wykonać darmowy atak podstawowy zapewniany przez „Szybki atak”, zamiast tego możesz użyć Glifu.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:mag:magiczne_ostrze:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 166,
+      "parentId": "classPath:mag:magiczne_ostrze",
+      "text": "",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:7:pancerze_lekkie",
+      "kind": "pathOption",
+      "name": "Pancerze Lekkie",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:7",
+      "text": "dodaje klasę pancerza: lekkie. Zmniejsza maksymalną Energię o 4.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:7:reakcja_tajemna",
+      "kind": "pathOption",
+      "name": "Reakcja tajemna",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:7",
+      "text": "zyskujesz kolejną akcję reakcji, jednak szansa na jej sukces jest zmniejszona o 25.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:7:tajemna_mobilnosc",
+      "kind": "pathOption",
+      "name": "Tajemna Mobilność",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:7",
+      "text": "zdolność „Błysk” może być użyta raz na turę jako akcja darmowa, jednak jej koszt przy takim zastosowaniu jest zwiększony o 2 Energii. Jeśli „Błysk” staje się akcją darmową z innego źródła, koszt Energii tej zdolności jest zniesiony.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 7
+    },
+    {
+      "id": "pathLevel:mag:magiczne_ostrze:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 166,
+      "parentId": "classPath:mag:magiczne_ostrze",
+      "text": "",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 12,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:12:gotowe_znaki",
+      "kind": "pathOption",
+      "name": "Gotowe znaki",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:12",
+      "text": "możesz zużyć 1 Punkt Przygotowania, by jako darmową akcję móc użyć jednego ze swoich Glifów [można użyć raz na 4 tury] . Zyskujesz również 1 Punkt Przygotowania.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 12
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:12:lancuch_znakow_magicznych",
+      "kind": "pathOption",
+      "name": "Łańcuch Znaków Magicznych",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:12",
+      "text": "użycie Glifu regeneruje Magowi 3 punkty Energii.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:mag:magiczne_ostrze:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 166,
+      "parentId": "classPath:mag:magiczne_ostrze",
+      "text": "",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:16:skumulowana_moc",
+      "kind": "pathOption",
+      "name": "Skumulowana Moc",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:16",
+      "text": "użycie zdolności lub Glifu zwiększa obrażenia od kolejnego wyprowadzonego ataku podstawowego o 1d4. Jeśli atak ten zada obrażenia, zyskujesz +2 Odporności na Magię do początku kolejnej tury.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:mag:magiczne_ostrze:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 166,
+      "parentId": "classPath:mag:magiczne_ostrze",
+      "text": "",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:22:wachlarz_mieczy",
+      "kind": "pathOption",
+      "name": "Wachlarz Mieczy",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:22",
+      "text": "za 0,5 tury [akcja typu „Inne”] masz możliwość przywołania 6 mieczy z czystej magii, które tworzą wachlarz za twoimi plecami. Koszt tej akcji to 6 Energii. Miecze dają Ci 24% szansy na „blok”. Raz na turę, jako akcję darmową, możesz chwycić jedno z ostrzy w swoją wolną rękę i wykonać nią atak podstawowy. Obrażenia tego ataku to 1d8+ 1/20 INT + 1/20 AGY. Niezależnie czy atak zadał obrażenia czy nie, miecz znika po jego wyprowadzeniu, a szansa na „blok” tej zdolności zmniejsza się o 4%. Skuteczny „blok” również powoduje utratę 1 miecza i spadek szansy na blok o 4%. Wszystkie miecze znikają po upływie 10 tur. Można użyć raz na dzień.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:magiczne_ostrze:22:mur_ostrzy",
+      "kind": "pathOption",
+      "name": "Mur Ostrzy",
+      "page": 166,
+      "parentId": "pathLevel:mag:magiczne_ostrze:22",
+      "text": "wytwarzasz mur wirujących ostrzy na wybranej pozycji. Mur obejmuje 3x1 j., a jego środek musi znajdować się w czasie rzucania w zasięgu 6+1/20 INT. Powstający mur odrzuca cele na swoim obszarze o 1d4 j. do tyłu względem Maga i zadaje im 2d8+1/10 INT obrażeń natychmiastowych. W każdą istotę, która przechodzi przez pola zajęte przez mur, wyprowadzone zostaje uderzenie o pewnym sukcesie, a którego obrażenia to 2d6+1/15 INT. Istoty, które otrzymały te obrażenia, zostają spowolnione (3,1). Jest to zdolność o czasie rzucania 1 tury i szansie pewnej, koszcie Energii równym 6. Można użyć raz na 4 tury. Mur utrzymuje się przez 3 tury.",
+      "classPathId": "classPath:mag:magiczne_ostrze",
+      "level": 22
+    },
+    {
+      "id": "classPath:mag:alchemik",
+      "kind": "classPath",
+      "name": "Alchemik",
+      "page": 167,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:alchemik:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 167,
+      "parentId": "classPath:mag:alchemik",
+      "text": "",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 12,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:alchemik:12:zielarz_doskonaly",
+      "kind": "pathOption",
+      "name": "Zielarz doskonały",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:12",
+      "text": "otrzymujesz za darmo zdolność „Ekspert Herbalizmu” z Księgi Tajemnic Alchemicznych. Skraca czas użycia „Herbalizmu” do 30 minut. Otrzymujesz dodatkowo 1 Punkt Przygotowania.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:mag:alchemik:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 167,
+      "parentId": "classPath:mag:alchemik",
+      "text": "",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:alchemik:1:poczatek_drogi_ku_poznaniu",
+      "kind": "pathOption",
+      "name": "Początek drogi ku poznaniu",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:1",
+      "text": "zyskujesz dostęp do Księgi Tajemnic Alchemicznych. Otrzymujesz zdolność pasywną Herbalizm oraz 3 wybrane mikstury pierwszego poziomu z tejże księgi.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:alchemik:12:poznanie_szerszej_prawdy",
+      "kind": "pathOption",
+      "name": "Poznanie szerszej prawdy",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:12",
+      "text": "kiedy Alchemik użyje zdolności z innej klasy, zyskuje bonus +5 szansy na sukces i +1 do obrażeń kolejnej zdolności z księgi Maga [efekt kumuluje się i utrzymuje maksymalnie do 1 minuty poza walką]. Zapewnia +2 PU na zdolności spoza ksiąg Maga.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 12
+    },
+    {
+      "id": "pathOption:mag:alchemik:1:kunsztowne_mikstury",
+      "kind": "pathOption",
+      "name": "Kunsztowne mikstury (!)",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:1",
+      "text": "wykonaj 20 mikstur alchemicznych. Nagroda (?) –mikstury stają się bezpieczniejsze. Można wypić 5 stworzonych przez Ciebie mikstur bez efektów ubocznych. Nie tyczy się mikstur kupionych. Dodatkowo zwiększa twój INT o 4.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:alchemik:1:opt_4",
+      "kind": "pathOption",
+      "name": "+3 STA, +3 AGY",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:1",
+      "text": "",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:alchemik:1:opt_5",
+      "kind": "pathOption",
+      "name": "+2 Punkty Przygotowania",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:1",
+      "text": "",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:alchemik:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 167,
+      "parentId": "classPath:mag:alchemik",
+      "text": "",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:alchemik:4:obce_ksiegi",
+      "kind": "pathOption",
+      "name": "Obce Księgi",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:4",
+      "text": "zyskujesz dostęp do zaklęć pierwszego poziomu z ksiąg „Równowagi” Druida, „Ognia”, „Ziemi”, „Powietrza” i „Wody” Szamana oraz „Cieni” Kapłana. Zyskujesz 3 PU do wydania w ramach zdolności tych ksiąg.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:alchemik:4:magiczne_przedawkowanie",
+      "kind": "pathOption",
+      "name": "Magiczne przedawkowanie (!)",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:4",
+      "text": "uzyskaj 3 efekty niepożądane po wypiciu mikstury. Nagroda (?) – wybierz jedną z ewolucji. Zapewnia +4 STA i +2 do wybranej innej Cechy. Zyskujesz zdolność „Zaczerpnięcie Życia” z Księgi Zniszczenia Czarnoksiężnika, a jej koszt Życia jest obniżony do 2 punktów.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mag:alchemik:6",
+      "kind": "pathLevel",
+      "name": "Poziom 6",
+      "page": 167,
+      "parentId": "classPath:mag:alchemik",
+      "text": "",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 6
+    },
+    {
+      "id": "pathOption:mag:alchemik:6:postac_otrzymuje_pule_2_pu_do_wydania_w_zakresie",
+      "kind": "pathOption",
+      "name": "Postać otrzymuje pulę 2 PU do wydania w zakresie",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:6",
+      "text": "„Księgi Tajemnic Alchemicznych”. Otrzymuje kolejne +1 PU na poziomach 12-tym i 18-tym.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 6
+    },
+    {
+      "id": "pathLevel:mag:alchemik:9",
+      "kind": "pathLevel",
+      "name": "Poziom 9",
+      "page": 167,
+      "parentId": "classPath:mag:alchemik",
+      "text": "",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 9,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:alchemik:9:energetyczne_lekarstwa",
+      "kind": "pathOption",
+      "name": "Energetyczne Lekarstwa",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:9",
+      "text": "jeśli ty lub sojusznik wypijecie w ciągu dnia 2 mikstury przywracające życie/energię (mniejsze, zwykłe czy większe), trzecia mikstura lecząca przywróci dwukrotność zasobu. Efekt resetuje się po co 3-ciej miksturze.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 9
+    },
+    {
+      "id": "pathOption:mag:alchemik:9:mikstury_balistyczne",
+      "kind": "pathOption",
+      "name": "„Mikstury balistyczne”",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:9",
+      "text": "zwiększa zasięg rzutu i strzału miksturą o +2 j. Zwiększa szasnę na sukces trafienia miksturą w cel (zarówno rzutu, jak i strzału) o +10. Jeśli postać posiada co najmniej 80 Percepcji + Inteligencji, szansa na trafienie krytyczne może oddziaływać na mikstury zadające obrażenia (jednak zamiast zadawać 150% obrażeń, zadają one obrażenia zwiększone o +1/10 PER).",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 9
+    },
+    {
+      "id": "pathLevel:mag:alchemik:15",
+      "kind": "pathLevel",
+      "name": "Poziom 15",
+      "page": 167,
+      "parentId": "classPath:mag:alchemik",
+      "text": "",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 15
+    },
+    {
+      "id": "pathOption:mag:alchemik:15:wielkie_dzielo",
+      "kind": "pathOption",
+      "name": "Wielkie Dzieło",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:15",
+      "text": "zyskujesz dostęp do III kręgu Księgi Tajemnic Alchemicznych. Zapewnia +4 PU do wydania w zakresie tej księgi, jak również bonus +2 do wszystkich Cech. Zapewnia dodatkowe +2 do wszystkich Cech i +2 PU na poziomie 25-tym.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 15
+    },
+    {
+      "id": "pathLevel:mag:alchemik:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 167,
+      "parentId": "classPath:mag:alchemik",
+      "text": "",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 21,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:alchemik:21:niestabilne_wzmocnienie",
+      "kind": "pathOption",
+      "name": "Niestabilne Wzmocnienie",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:21",
+      "text": "kiedy wytwarzasz miksturę, możesz wzmocnić ją kosztem jej trwałości – po 1 dniu od wytworzenia przestaje być efektywna. Przy użyciu wzmocnionej mikstury (zadającej obrażenia lub przywracającej zasób) rzuć na „Majsterkowanie” – jeśli zdasz wartość efektu owej mikstury wzrośnie o +3d4, jeśli nie zdasz zaś mikstura traci swoje właściwości i nie daje efektu",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mag:alchemik:21:iskra_oswiecenia",
+      "kind": "pathOption",
+      "name": "Iskra Oświecenia",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:21",
+      "text": "za każdą poznaną zdolność spoza ksiąg Maga lub Księgi Tajemnic Alchemicznych, Alchemik zyskuje +1 INT (maksymalnie +15 INT). Za każdą umiejętność podstawową rozwiniętą na poziom 5-ty, postać zyskuje +1 STA (maksymalnie +10 STA).",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mag:alchemik:21:panaceum",
+      "kind": "pathOption",
+      "name": "Panaceum",
+      "page": 167,
+      "parentId": "pathLevel:mag:alchemik:21",
+      "text": "mikstury przywracające istocie życie lub energię liczą się dla niej jedynie jako 0,5 mikstury dla progu wystąpienia efektów niepożądanych. Zwiększa skuteczność efektu mikstur leczących o +4, a mikstur przywracających energię o +2. Jeśli Alchemik posiada zdolność „Pierwsza Pomoc & Medycyna (5)”, jego Odwaga rośnie o +10.",
+      "classPathId": "classPath:mag:alchemik",
+      "level": 21
+    },
+    {
+      "id": "classPath:mag:technomag",
+      "kind": "classPath",
+      "name": "Technomag",
+      "page": 168,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:technomag:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 168,
+      "parentId": "classPath:mag:technomag",
+      "text": "",
+      "classPathId": "classPath:mag:technomag",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:technomag:1:majsterkowicz",
+      "kind": "pathOption",
+      "name": "Majsterkowicz",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:1",
+      "text": "zyskujesz dostęp do Księgi Inżynierii Ogólnej i Rozbiórki majstra. Otrzymujesz za darmo zdolność „Zawodowy Inżynier”, „Złom” oraz 2 PU do wydania na zdolności z tych Ksiąg.",
+      "classPathId": "classPath:mag:technomag",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:technomag:1:wynalazca",
+      "kind": "pathOption",
+      "name": "Wynalazca",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:1",
+      "text": "zyskujesz dostęp do projektów z Suplementu Magicznych Wynalazków. Wytworzenie każdego wynalazku zajmuje 6 godzin oraz kosztuje 1 Punkt Przygotowania. Zaczynasz grę z 1 wybranym wynalazkiem [z wynalazków tych może korzystać tylko Technomag].",
+      "classPathId": "classPath:mag:technomag",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:technomag:1:podreczny_warsztat",
+      "kind": "pathOption",
+      "name": "Podręczny warsztat",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:1",
+      "text": "zwiększa maksymalne Obciążenie o 2 j. Otrzymujesz 1 Punkt Przygotowania oraz „Majsterkowanie (1 i 2)”.",
+      "classPathId": "classPath:mag:technomag",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:technomag:1:opt_4",
+      "kind": "pathOption",
+      "name": "+2 AGY, +2 INT",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:1",
+      "text": "+2 AGY, +2 INT",
+      "classPathId": "classPath:mag:technomag",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:technomag:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 168,
+      "parentId": "classPath:mag:technomag",
+      "text": "",
+      "classPathId": "classPath:mag:technomag",
+      "level": 11
+    },
+    {
+      "id": "pathOption:mag:technomag:11:mana_bomby",
+      "kind": "pathOption",
+      "name": "Mana-bomby",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:11",
+      "text": "twoje materiały wybuchowe zyskują następujące efekty (w zależności od wybranego talentu na poziomie 10-tym):\n- „Specjalizacja w Magii Ognia”: cele zostają objęte zdolnością „Podpalenie” [bez kosztów, przeliczniki z INT Technomaga]. Otrzymujesz zdolność „Niszczycielskie Eksplozje”.\n- „Specjalizacja w Magii Mrozu”: cele zostają Spowolnione (2,1). Za każdy cel, który otrzymał obrażenia, generujesz ładunek „Lodowych Sopli”.\n- „Specjalizacja w Magii Tajemnej”: obrażenia wybuchów stają się natychmiastowe, a obszar wybuchu (lub rozstawionego Pola Minowego) zwiększa się do (X+1). Jeśli co najmniej 5 istot otrzymało obrażenia, regenerujesz 1d4+1 Energii.",
+      "classPathId": "classPath:mag:technomag",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:mag:technomag:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 168,
+      "parentId": "classPath:mag:technomag",
+      "text": "",
+      "classPathId": "classPath:mag:technomag",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathLevel:mag:technomag:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 168,
+      "parentId": "classPath:mag:technomag",
+      "text": "",
+      "classPathId": "classPath:mag:technomag",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:technomag:4:wzmocniony_lancuch",
+      "kind": "pathOption",
+      "name": "Wzmocniony łańcuch",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:4",
+      "text": "zwiększa obrażenia „Ostrza Łańcuchowego” o 1+1/10 Poziomu Technomaga. Może być używane jako broń dwuręczna, zadająca 1d10+5, o koszcie Energii zwiększonym do 3.",
+      "classPathId": "classPath:mag:technomag",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:technomag:16:cyber_zaplecze",
+      "kind": "pathOption",
+      "name": "Cyber-zaplecze",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:16",
+      "text": "otrzymujesz zdolność „Mech-Plecak”. Waga „Mech-Plecaka” jest niwelowana, jeśli nosisz jeden z Magicznych Wynalazków („Mech Plecak” staje się ich modyfikacją). Zniszczenie „Mech Plecaka” nie niszczy Magicznego Wynalazku.",
+      "classPathId": "classPath:mag:technomag",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:technomag:4:wzmocniona_lufa",
+      "kind": "pathOption",
+      "name": "Wzmocniona lufa",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:4",
+      "text": "zasięg strzału „Strzelbą Ognia” zwiększa się o +1/15 INT. Zadanie obrażeń krytycznych tą bronią, obejmuje dodatkowo cel zdolnością „Podpalenie” maga [bez kosztów, przeliczniki z INT Technomaga].",
+      "classPathId": "classPath:mag:technomag",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:technomag:16:opt_4",
+      "kind": "pathOption",
+      "name": "+2 PU do wydania na zdolności z Księgi Technologii lub Inżynierii Ogólnej",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:16",
+      "text": "",
+      "classPathId": "classPath:mag:technomag",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:technomag:21:cudo_techniki",
+      "kind": "pathOption",
+      "name": "Cudo Techniki",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:21",
+      "text": "możesz skonstruować Mecha, do którego jesteś w stanie wsiadać. Koszt to 15 żelaza, części o wartości 10 złota, 3 Kryształy Magiczne oraz 3 Punkty Przygotowania. Konstrukcja Mecha zajmuje 24h (można podzielić na max. 3 razy).",
+      "classPathId": "classPath:mag:technomag",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mag:technomag:4:wzmocnione_rekawice",
+      "kind": "pathOption",
+      "name": "Wzmocnione rękawice",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:4",
+      "text": "usuwa karę do umiejętności podstawowych Mechanicznej Ręki. Użytkownik może wydać 1 Energii, by obrażenia nią zadawane w tej turze wynosiły 1d6+1/20 STR (użytkownika) +1/15 INT (Technomaga).",
+      "classPathId": "classPath:mag:technomag",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mag:technomag:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 168,
+      "parentId": "classPath:mag:technomag",
+      "text": "",
+      "classPathId": "classPath:mag:technomag",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:technomag:7:magiczne_pradnice",
+      "kind": "pathOption",
+      "name": "Magiczne prądnice",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:7",
+      "text": "po wydaniu 10 Energii w trakcie walki, możesz raz użyć „Mechanizm: Stacja z Uzbrojeniem” lub „Podkręcenie Stacji” jako akcję darmową bez kosztu Energii.",
+      "classPathId": "classPath:mag:technomag",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mag:technomag:7:przegrzanie",
+      "kind": "pathOption",
+      "name": "Przegrzanie",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:7",
+      "text": "po wydaniu 10 Energii w trakcie walki, w następnej turze zostajesz Wyciszony, zadawane przez ciebie obrażenia wzrastają o +3, oraz kolejna akcja „Ruch” będzie darmowa.",
+      "classPathId": "classPath:mag:technomag",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mag:technomag:7:chmura_dymu",
+      "kind": "pathOption",
+      "name": "Chmura dymu",
+      "page": 168,
+      "parentId": "pathLevel:mag:technomag:7",
+      "text": "po wydaniu 10 Energii w trakcie walki, możesz otoczyć się dymem, by wejść w „Ukrycie” [niemagiczne, choć możesz zniknąć nawet na otwartej przestrzeni].",
+      "classPathId": "classPath:mag:technomag",
+      "level": 7
+    },
+    {
+      "id": "classPath:mag:arkaniczny_animator",
+      "kind": "classPath",
+      "name": "Arkaniczny Animator",
+      "page": 169,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:arkaniczny_animator:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 169,
+      "parentId": "classPath:mag:arkaniczny_animator",
+      "text": "",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:arkaniczny_animator:1:ozywienie_przedmiotu",
+      "kind": "pathOption",
+      "name": "Ożywienie przedmiotu",
+      "page": 169,
+      "parentId": "pathLevel:mag:arkaniczny_animator:1",
+      "text": "możesz nadać umysł przedmiotowi, który go nie posiada. Może Ci służyć według tabeli, jednak przedmiot nie posiada i nie zachowuje wspomnień. Możesz ożywić przedmiot Bardzo Mały, od poziomu 5 – Mały, poziomu 10 – Średni, poziomu 15 – Duży, poziomu 20 – Bardzo Duży. Rytuał trwa godzinę. Możesz nadać świadomość 1 przedmiotowi na raz – po nadaniu świadomości innemu przedmiotowi, poprzedni ją traci.",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:arkaniczny_animator:1:mag_materii",
+      "kind": "pathOption",
+      "name": "Mag materii",
+      "page": 169,
+      "parentId": "pathLevel:mag:arkaniczny_animator:1",
+      "text": "Rozpoczynasz grę ze zdolnościami „Zaklinanie”, „Telekineza”, „Lewitacja” i „Naprawa”.",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:arkaniczny_animator:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 169,
+      "parentId": "classPath:mag:arkaniczny_animator",
+      "text": "",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mag:arkaniczny_animator:17:belkoczace_ksiegi",
+      "kind": "pathOption",
+      "name": "Bełkoczące Księgi",
+      "page": 169,
+      "parentId": "pathLevel:mag:arkaniczny_animator:17",
+      "text": "otrzymujesz zdolność „Zwój Ochrony Lokacji” z Księgi Inskrypcji. Możesz zakląć Zwoje zdolnościami Kręgu II. Możesz połączyć 4 zwoje w Bełkoczącą Księgę, która zna wszystkie zdolności Zwojów i może używać ich wymiennie. Dodatkowo potrafi poruszać się i mówić… najczęściej w najmniej odpowiednim momencie.",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:mag:arkaniczny_animator:6",
+      "kind": "pathLevel",
+      "name": "Poziom 6",
+      "page": 169,
+      "parentId": "classPath:mag:arkaniczny_animator",
+      "text": "",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 6,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:arkaniczny_animator:6:w_mnogosci_sila",
+      "kind": "pathOption",
+      "name": "W mnogości siła",
+      "page": 169,
+      "parentId": "pathLevel:mag:arkaniczny_animator:6",
+      "text": "możesz użyć „Ożywienia Przedmiotu” na 2 przedmiotach jednocześnie, jednak ich szanse na wszystkie akcje są przepołowione.",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 6
+    },
+    {
+      "id": "pathOption:mag:arkaniczny_animator:6:telekinetyczny_rzut",
+      "kind": "pathOption",
+      "name": "Telekinetyczny Rzut",
+      "page": 169,
+      "parentId": "pathLevel:mag:arkaniczny_animator:6",
+      "text": "magicznie rzucasz luźnym, lub ożywionym przez Ciebie przedmiotem w okolicy z ogromną prędkością. Przy trafieniu krytycznym luźnym przedmiotem, staje się ożywiony [na 4 tury, niezależnie od ograniczenia Ożywionych Przedmiotów]. Przy trafieniu krytycznym ożywionym przedmiotem, wywołuje Ogłuszenie (0) celu. [Typ: pocisk; Koszt: 2 Energii; Obrażenia: 1d10+1/10 INT; Czas rzucania: 1 tura; Szansa: UM+10]",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 6,
+      "fields": {
+        "Typ": "pocisk",
+        "Koszt": "2 Energii",
+        "Obrażenia": "1d10+1/10 INT",
+        "Czas rzucania": "1 tura",
+        "Szansa": "UM+10"
+      }
+    },
+    {
+      "id": "pathLevel:mag:arkaniczny_animator:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 169,
+      "parentId": "classPath:mag:arkaniczny_animator",
+      "text": "",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 12,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:arkaniczny_animator:12:ozywiona_zbroja",
+      "kind": "pathOption",
+      "name": "Ożywiona zbroja",
+      "page": 169,
+      "parentId": "pathLevel:mag:arkaniczny_animator:12",
+      "text": "możesz ożywić dowolny zestaw zbroi (głowa, tułów, ręce, nogi; dowolny typ) w Ożywioną Zbroję, która będzie walczyć u twojego boku.",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 12
+    },
+    {
+      "id": "pathOption:mag:arkaniczny_animator:12:telekinetyczne_ostrza",
+      "kind": "pathOption",
+      "name": "Telekinetyczne Ostrza",
+      "page": 169,
+      "parentId": "pathLevel:mag:arkaniczny_animator:12",
+      "text": "umożliwia korzystanie z 2 broni jednoręcznych do walki wręcz, bez użycia rąk. Szansa na taki atak równa jest (WS+INT/2)+MBB, a obrażenia to 1d6+1/20 INT. Po skutecznym ataku taką bronią, możesz wyprowadzić kolejny, darmowy atak. [raz na turę]. Mag korzysta z efektów Zaklęć obecnych na broniach.",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:mag:arkaniczny_animator:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 169,
+      "parentId": "classPath:mag:arkaniczny_animator",
+      "text": "",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mag:arkaniczny_animator:21:burza_materii",
+      "kind": "pathOption",
+      "name": "Burza materii",
+      "page": 169,
+      "parentId": "pathLevel:mag:arkaniczny_animator:21",
+      "text": "mag wzbudza wszystkie przedmioty na obszarze, rozpętując chaos. Istoty znajdujące się w burzy dostają karę -10 do wszystkich akcji, a na koniec tury otrzymują obrażenia. Burza liczy się jako trudny teren. Każdy przedmiot ożywiony przez Maga jest odporny na te efekty, ponadto w obrębie burzy otrzymuje bonus +10 do wszystkich akcji, może wykonać darmową akcję „Ruch” raz na turę, oraz zwiększa obrażenia burzy o 1 [max 4]. Można użyć raz na godzinę. [typ: natychmiastowe, obszarowe (5), efekt powtórny (3); obrażenia: 1d12+1/10 INT; Koszt: 6 Energii, Zasięg: 10j.; Czas rzucania: 1 tura]",
+      "classPathId": "classPath:mag:arkaniczny_animator",
+      "level": 21,
+      "fields": {
+        "Typ": "natychmiastowe, obszarowe (5), efekt powtórny (3)",
+        "Obrażenia": "1d12+1/10 INT",
+        "Koszt": "6 Energii",
+        "Zasięg": "10j.",
+        "Czas rzucania": "1 tura"
+      }
+    },
+    {
+      "id": "classPath:mag:zaklinacz_bojowy",
+      "kind": "classPath",
+      "name": "Zaklinacz Bojowy",
+      "page": 170,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:zaklinacz_bojowy:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 170,
+      "parentId": "classPath:mag:zaklinacz_bojowy",
+      "text": "",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:1:zaklinanie_bojowe",
+      "kind": "pathOption",
+      "name": "Zaklinanie Bojowe",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:1",
+      "text": "na początku walki, możesz objąć elementy pancerza jednego sojusznika (nie siebie) jednym typem poznanego Zaklęcia z Księgi Zaklinania. Użycie Zaklęcia Kręgu II i III zawiera w sobie również ulepszenia wcześniejszych kręgów danego rodzaju. Zaklinanie Bojowe kosztuje 4 Energii i 1 Punkt Przygotowania, nie posiada standardowego kosztu, czasu nakładania ani wymagań, ale znika po minucie poza walką. Można użyć Zaklinania Bojowego na standardowo zaklętym ekwipunku bez utraty pierwotnych wzmocnień.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:1:rozpoczynasz_gre_ze_zdolnoscia_zaklinanie_z",
+      "kind": "pathOption",
+      "name": "Rozpoczynasz grę ze zdolnością „Zaklinanie” z",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:1",
+      "text": "Księgi Magii Uniwersalnej.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:1:mistyk",
+      "kind": "pathOption",
+      "name": "Mistyk",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:1",
+      "text": "za każdy wykupiony poziom „Mistycyzmu” otrzymujesz 1 PU do wydania na zdolności z Księgi Zaklinania, +1 INT oraz +2 UM.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:zaklinacz_bojowy:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 170,
+      "parentId": "classPath:mag:zaklinacz_bojowy",
+      "text": "",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:4:tajemna_doskonalosc",
+      "kind": "pathOption",
+      "name": "Tajemna Doskonałość",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:4",
+      "text": "roztaczasz wokół siebie magiczną aurę. Wszyscy sojusznicy Zaklinacza w promieniu 5j. od niego otrzymują +5 INT.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:4:runiczne_gniazda",
+      "kind": "pathOption",
+      "name": "Runiczne Gniazda",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:4",
+      "text": "możesz zaklinać pancerz na tułów dwoma różnymi rodzajami Zaklęć, bez niszczenia pierwotnego efektu. Drugie Zaklęcie nie może być ulepszane zaklęciami z wyższych kręgów, nie liczy się również do limitu Zaklęć z Zaklinania Bojowego.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:4:magiczny_splot",
+      "kind": "pathOption",
+      "name": "Magiczny Splot",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:4",
+      "text": "po użyciu Zaklinania Bojowego, możesz dodatkowo użyć 4 Energii i uwspólnić zasoby Energii twoje i celu. Oboje korzystacie ze wspólnej puli sumy waszych Energii. Nie można użyć na celu, który nie korzysta z Energii.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:9:pieczec_lodu",
+      "kind": "pathOption",
+      "name": "Pieczęć Lodu",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:9",
+      "text": "po użyciu zdolności z Księgi Lodu, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by spowolnić [2,1] wszystkich wrogów w zasięgu 4j. wokół celu Zaklinania Bojowego.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 9
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:9:pieczec_tajemna",
+      "kind": "pathOption",
+      "name": "Pieczęć Tajemna",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:9",
+      "text": "po użyciu zdolności z Księgi Mocy Tajemnych, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by przywrócić sobie oraz celowi twojego Zaklinania Bojowego 1d4 Energii.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 9
+    },
+    {
+      "id": "pathLevel:mag:zaklinacz_bojowy:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 170,
+      "parentId": "classPath:mag:zaklinacz_bojowy",
+      "text": "",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 12,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:12:zaklecie_ofensywne",
+      "kind": "pathOption",
+      "name": "Zaklęcie ofensywne",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:12",
+      "text": "możesz dopłacić 3 Energii, by Zaklinanie Bojowe nałożyło na cel efekt, który będzie zwiększał obrażenia celu o 1.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 12
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:12:zaklecie_defensywne",
+      "kind": "pathOption",
+      "name": "Zaklęcie defensywne",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:12",
+      "text": "możesz dopłacić 3 Energii, by Zaklinanie Bojowe zwiększyło Pancerz celu o 1.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 12
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:12:zaklecie_leczace",
+      "kind": "pathOption",
+      "name": "Zaklęcie leczące",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:12",
+      "text": "możesz dopłacić 3 Energii, by Zaklinanie Bojowe nałożyło na cel efekt, który będzie przywracał mu na koniec każdej tury 1d4-1 Życia.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 12
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:12:zaklecie_rozszerzone",
+      "kind": "pathOption",
+      "name": "Zaklęcie rozszerzone",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:12",
+      "text": "możesz dopłacić 3 Energii, by Zaklinanie Bojowe objęło również bronie celu.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:mag:zaklinacz_bojowy:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 170,
+      "parentId": "classPath:mag:zaklinacz_bojowy",
+      "text": "",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:16:transmogryfikacja",
+      "kind": "pathOption",
+      "name": "Transmogryfikacja",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:16",
+      "text": "zyskujesz dostęp do potężnej magii, mogącej drastycznie zmieniać wygląd przedmiotów, za koszt pyłu lub kryształów magicznych, według tabeli.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:16:przekuwanie",
+      "kind": "pathOption",
+      "name": "Przekuwanie",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:16",
+      "text": "możesz zmieniać bonus przedmiotu do wybranej statystyki na wybraną dowolną statystykę (poza WS i BS), o wartości zmniejszonej o 1. Zmiana jednej statystyki wymaga 30 minut pracy i 1 j. Pyłu Magicznego.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:mag:zaklinacz_bojowy:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 170,
+      "parentId": "classPath:mag:zaklinacz_bojowy",
+      "text": "",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 21,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:21:wybuch_zaklec",
+      "kind": "pathOption",
+      "name": "Wybuch Zaklęć",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:21",
+      "text": "cel Zaklinania Bojowego może wysadzić Zaklęcia, tracąc bonusy z Zaklinania Bojowego, by zadać 1d4+1 obrażeń magicznych w rozbłysku za każdy zaklęty przedmiot. [0,5 tury, akcja pewna typu „inne”]",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:21:symulakrum",
+      "kind": "pathOption",
+      "name": "Symulakrum",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:21",
+      "text": "cel twojego Zaklinania Bojowego może korzystać z dwóch wybranych, wykupionych przez Ciebie zdolności pasywnych.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:21:ulepszone_zaklinanie_bojowe",
+      "kind": "pathOption",
+      "name": "Ulepszone Zaklinanie Bojowe",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:21",
+      "text": "możesz wybrać dodatkowy cel Zaklinania Bojowego na początku walki, za dopłatą 3 Energii.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 21
+    },
+    {
+      "id": "pathLevel:mag:zaklinacz_bojowy:9",
+      "kind": "pathLevel",
+      "name": "Poziom 9",
+      "page": 170,
+      "parentId": "classPath:mag:zaklinacz_bojowy",
+      "text": "",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 9,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:zaklinacz_bojowy:9:pieczec_ognia",
+      "kind": "pathOption",
+      "name": "Pieczęć Ognia",
+      "page": 170,
+      "parentId": "pathLevel:mag:zaklinacz_bojowy:9",
+      "text": "po użyciu zdolności z Księgi Ognia, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by zadać wszystkim wrogom w rozbłysku wokół celu twojego Zaklinania Bojowego 1d4+2 obrażeń natychmiastowych przebijających.",
+      "classPathId": "classPath:mag:zaklinacz_bojowy",
+      "level": 9
+    },
+    {
+      "id": "classPath:mag:piromanta",
+      "kind": "classPath",
+      "name": "Piromanta",
+      "page": 171,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:piromanta:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 171,
+      "parentId": "classPath:mag:piromanta",
+      "text": "",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:piromanta:1:mag_wszelkiego_ognia",
+      "kind": "pathOption",
+      "name": "Mag wszelkiego ognia",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:1",
+      "text": "daje Magowi dostęp do księgi Ognia Szamana, traci jednak dostęp do zdolności z Księgi Mrozu. Wykupując zdolność z Księgi Ognia Maga, otrzymujesz zdolność o analogicznej nazwie z księgi Szamana (oraz „Pocisk Ognia” i „Uderzenie Dzikich Płomieni” podczas wykupienia „Kuli Ognia” i „Uderzenia Płomieni”). Zdolności pasywne z Ksiąg Ognia [zarówno Szamana i Maga] wpływają na zdolności z obu tych ksiąg.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:piromanta:1:aura_ciepla",
+      "kind": "pathOption",
+      "name": "Aura Ciepła",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:1",
+      "text": "piromanta oraz istoty które pozostają w zasięgu 5 j. od niego, wykonują rzuty na oparcie się zimnemu klimatowi dwukrotnie i wybierają lepszy wynik.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:piromanta:1:opt_3",
+      "kind": "pathOption",
+      "name": "+3 INT",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:1",
+      "text": "",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:piromanta:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 171,
+      "parentId": "classPath:mag:piromanta",
+      "text": "",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 13,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:piromanta:13:zar_z_wnetrza",
+      "kind": "pathOption",
+      "name": "Żar z wnętrza",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:13",
+      "text": "jeśli na kostce [1d4] \"Wypalenia Ran\" wypadnie 4, dorzuć kolejne 1d4 [maksymalnie raz]. Podczas aktywacji bonusu z poziomu 4 tej ścieżki, możesz użyć \"Wypalenia Ran\" jako akcji darmowej.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mag:piromanta:13:tajemne_inferno",
+      "kind": "pathOption",
+      "name": "Tajemne Inferno",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:13",
+      "text": "przy trafieniu krytycznym „Tajemnym Wybuchem” lub „Tajemną Eksplozją” zmniejszasz Odporność Na Magię celu o 1/20 INT i podpalasz go, zadając 1+1/20 INT obrażeń prawdziwych na początku jego 2 kolejnych tur.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:mag:piromanta:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 171,
+      "parentId": "classPath:mag:piromanta",
+      "text": "",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 17,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:piromanta:17:przebudzenie_feniksa",
+      "kind": "pathOption",
+      "name": "Przebudzenie Feniksa",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:17",
+      "text": "jeśli twoje życie miałoby spaść do 0 lub niżej, ustawione zostaje na 1d10+1/10 INT, a jeśli to istota zadała obrażenia, zostaje objęta \"Podpaleniem\" [bez kosztów]. Efekt może aktywować się raz dziennie.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mag:piromanta:17:rozgrzanie_broni",
+      "kind": "pathOption",
+      "name": "Rozgrzanie broni",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:17",
+      "text": "możesz objąć \"Ognistym Ciosem\" lub \"Orężem Ognistego Języka\" również wybranego sojusznika w zasięgu 10 j. Przy rzucie na inicjatywę, możesz objąć wybraną istotę w zasięgu jedną z tych zdolności jako akcja darmowa.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:mag:piromanta:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 171,
+      "parentId": "classPath:mag:piromanta",
+      "text": "",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:piromanta:4:ogien_porzadku",
+      "kind": "pathOption",
+      "name": "Ogień Porządku",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:4",
+      "text": "co trzecie rzucenie zdolności z Księgi Magii Tajemnej sprawia, że kolejna zdolność z Księgi Ognia Szamana będzie skrócona o 0,5 tury, pewna i natychmiastowa.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mag:piromanta:4:ogien_dzikosci",
+      "kind": "pathOption",
+      "name": "Ogień Dzikości",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:4",
+      "text": "co trzecie rzucenie zdolności z Księgi Ognia Maga, sprawia, że kolejna zdolność z Księgi Ognia Szamana będzie miała +10% szansy na trafienie krytyczne, rzuty na obrażenia wykonujesz dwukrotnie i wybierasz lepszy wynik, a limit dodatkowych kostek za maksymalne obrażenia zwiększa się do 3.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mag:piromanta:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 171,
+      "parentId": "classPath:mag:piromanta",
+      "text": "",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:piromanta:22:pelnia_piromancji",
+      "kind": "pathOption",
+      "name": "Pełnia Piromancji",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:22",
+      "text": "otrzymujesz dostęp do Kręgu III Ognia Szamana. Aktywacja bonusu z Poziomu 4 tej ścieżki przywraca 3 Energii.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 22
+    },
+    {
+      "id": "pathLevel:mag:piromanta:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 171,
+      "parentId": "classPath:mag:piromanta",
+      "text": "III Ognia Szamana. Aktywacja bonusu z Poziomu 4",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:piromanta:8:rozdzki_plomieni",
+      "kind": "pathOption",
+      "name": "Różdżki płomieni",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:8",
+      "text": "strzały różdżki, na potrzeby bonusów liczą się jako zdolność z księgi Ognia (zachowując typ „strzał”). Zwiększa obrażenia różdżek do 1d8+1/20 INT.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mag:piromanta:22:furia_zywiolu_ognia",
+      "kind": "pathOption",
+      "name": "Furia Żywiołu Ognia",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:22",
+      "text": "otrzymujesz talent „Wstrząs Lawy” z poziomu 5 Szamana. Koszt PU zdolności „Wulkan” zmniejszony jest o 1/15 INT, a Punkty Przygotowania postaci podczas rytuały mogą wynieść wartości ujemne – wówczas Piromanta w kolejnych dniach po wypoczynku, zamiast regenerować się do pełni zasobu, dodaje wartość maksymalnych Punktów przygotowania do obecnej wartości.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:piromanta:8:zarzewie",
+      "kind": "pathOption",
+      "name": "Zarzewie",
+      "page": 171,
+      "parentId": "pathLevel:mag:piromanta:8",
+      "text": "akcja \"Skupienie\" zajmuje teraz 0,5 tury i powoduje, że przy rzucie na obrażenia kolejnej zdolności, wyrzucenie maksymalnej wartości pozwala dorzucić kolejną taką kostkę (raz na zdolność). Jeśli ta zdolność miałaby już ten efekt, zwiększa zakres aktywacji tego efektu o wynik o 1 niższy.",
+      "classPathId": "classPath:mag:piromanta",
+      "level": 8
+    },
+    {
+      "id": "classPath:mag:wedrujacy_w_czasie",
+      "kind": "classPath",
+      "name": "Wędrujący w czasie",
+      "page": 172,
+      "parentId": "class:mag",
+      "text": "",
+      "classId": "class:mag"
+    },
+    {
+      "id": "pathLevel:mag:wedrujacy_w_czasie:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 172,
+      "parentId": "classPath:mag:wedrujacy_w_czasie",
+      "text": "",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:1:chronomancja",
+      "kind": "pathOption",
+      "name": "Chronomancja",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:1",
+      "text": "otrzymujesz „Zaklęcie Spowalniające” z Księgi Mocy Tajemnych Maga. Możesz używać tej zdolności w sposoby alternatywne według tabeli. Każdy sposób użycia dzieli czas odnowienia zdolności.",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:1:skradziony_czas",
+      "kind": "pathOption",
+      "name": "Skradziony czas",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:1",
+      "text": "otrzymujesz zasób Piasków Czasu (PC), który pozwala Ci używać zdolności zdobywanej w tej ścieżce. Możesz posiadać maksymalnie 4 PC. Generujesz 1 PC za każdym razem gdy użyjesz „Zaklęcia Spowalniającego” lub Punktu Przeznaczenia [Tryb Heroiczny zapewnia 2 PC]. Możesz użyć 4 PC, by kolejne użycie „Zaklęcia Spowalniającego” stało się akcją darmową.",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:1:opt_3",
+      "kind": "pathOption",
+      "name": "+5% współczynnik doświadczenia, +1 Punkt Przeznaczenia",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:1",
+      "text": "+5% współczynnik doświadczenia, +1 Punkt Przeznaczenia",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mag:wedrujacy_w_czasie:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 172,
+      "parentId": "classPath:mag:wedrujacy_w_czasie",
+      "text": "",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 3,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:3:wejrzenie_w_linie_czasu",
+      "kind": "pathOption",
+      "name": "Wejrzenie w linie czasu",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:3",
+      "text": "możesz użyć 1 PC, by podczas użycia kolejnego Punktu Przeznaczenia rzucić 2 razy i móc wybrać wynik.",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 3
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:3:zamrozony_czas",
+      "kind": "pathOption",
+      "name": "Zamrożony czas",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:3",
+      "text": "użycie „Lodowych Sopli” zapewnia 1 PC.",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:mag:wedrujacy_w_czasie:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 172,
+      "parentId": "classPath:mag:wedrujacy_w_czasie",
+      "text": "",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:7:przejscie_czasoprzestrzenne",
+      "kind": "pathOption",
+      "name": "Przejście czasoprzestrzenne",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:7",
+      "text": "użycie „Błysku” w zakresie trafienia krytycznego zapewnia natychmiastowo 1 PC oraz 1d4 Życia i Energii.",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:7:cofniecie",
+      "kind": "pathOption",
+      "name": "Cofnięcie",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:7",
+      "text": "możesz wywołać ponowny rzut na reakcję celu. Rzut następuje po ujawnieniu efektu rzutu. Jest to darmowa reakcja, nie zużywa więc reakcji w turze. [typ: reakcja; koszt: 1 Energii + 1 PC; szansa: UM+10; zasięg: 10+1/10 INT]",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 7,
+      "fields": {
+        "Typ": "reakcja",
+        "Koszt": "1 Energii + 1 PC",
+        "Szansa": "UM+10",
+        "Zasięg": "10+1/10 INT"
+      }
+    },
+    {
+      "id": "pathLevel:mag:wedrujacy_w_czasie:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 172,
+      "parentId": "classPath:mag:wedrujacy_w_czasie",
+      "text": "",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 12
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:12:przewiniecie_czasu",
+      "kind": "pathOption",
+      "name": "Przewinięcie czasu",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:12",
+      "text": "dla wszystkich celów w zasięgu, natychmiastowo mijają 4 tury. Nikt nie może w ich czasie podjąć akcji, ale efekty w czasie, czasy odnowienia i inne efekty liczą się, tak, jakby upłynęły 4 tury. [typ: natychmiastowe; czas rzucania: 0,5 tury; koszt: 3 PC; zasięg: 10 j.; szansa: UM]",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 12,
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "3 PC",
+        "Zasięg": "10 j.",
+        "Szansa": "UM"
+      }
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:12:temporalne_wizje",
+      "kind": "pathOption",
+      "name": "Temporalne Wizje",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:12",
+      "text": "otrzymujesz dostęp do rytuału Brązowego smoczego stada z tabeli.",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:mag:wedrujacy_w_czasie:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 172,
+      "parentId": "classPath:mag:wedrujacy_w_czasie",
+      "text": "",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 17,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:17:nieoznaczonosc",
+      "kind": "pathOption",
+      "name": "Nieoznaczoność",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:17",
+      "text": "po wygenerowaniu PC, tworzysz 1 Lustrzane Odbicie [efekt ze zdolności „Specjalizacja w Iluzjach”]. Możesz do woli zamieniać się miejscami ze swoimi Lustrzanymi Odbiciami, jako darmowa akcja do użycia raz na turę, lub darmowa reakcja [w turze innych istot].",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:17:zatrzymanie",
+      "kind": "pathOption",
+      "name": "Zatrzymanie",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:17",
+      "text": "otrzymujesz nowe alternatywne użycie „Zaklęcia Spowalniającego” - wprowadzasz cel w stazę, przez co nie można obrać go jako cel dowolnych efektów, ale traci on swoją kolejną turę. Otrzymuje on w tym czasie 50% obrażeń. Koszt takiego użycia to 4 PC.",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:mag:wedrujacy_w_czasie:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 172,
+      "parentId": "classPath:mag:wedrujacy_w_czasie",
+      "text": "",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:22:ochrona_przed_paradoksem",
+      "kind": "pathOption",
+      "name": "Ochrona przed paradoksem",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:22",
+      "text": "jeśli po użyciu Punktu Przeznaczenia nie osiągnąłeś sukcesu, możesz ponowić rzut. Efekt może aktywować się raz dziennie.",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mag:wedrujacy_w_czasie:22:krok_w_wiecznosc",
+      "kind": "pathOption",
+      "name": "Krok w wieczność",
+      "page": 172,
+      "parentId": "pathLevel:mag:wedrujacy_w_czasie:22",
+      "text": "podnosisz swój maksymalny poziom do 30. Poziomy po 25-tym poziomie zapewniają jedynie 1 PU. Na poziomie 30 możesz wybrać kolejny talent poziomu 25-tego. Przestajesz się starzeć i nie możesz umrzeć z przyczyn naturalnych.",
+      "classPathId": "classPath:mag:wedrujacy_w_czasie",
+      "level": 22
+    },
+    {
+      "id": "pathLevel:mag:technomag:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 168,
+      "parentId": "classPath:mag:technomag",
+      "text": "",
+      "classPathId": "classPath:mag:technomag",
+      "level": 21
+    }
+  ]
+}

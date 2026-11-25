@@ -1,5 +1,11 @@
 # Bare-Min Agent Notes
 
+## Layout (pnpm workspace)
+- `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
+- `packages/handbook` — handbook JSON (`data/`), types, validator (`node packages/handbook/scripts/validate.ts`).
+- Wiki code: `apps/web/src/wiki` (lazy chunk). Never import `wiki/lib/loadHandbook` or handbook data from eager sheet code.
+- Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`.
+
 ## Non-obvious invariants (keep)
 - `Character.isCreated` gates app: `false` wizard, `true` normal tabs.
 - Race/origin/class/path immutable after creation; change requires reset/new character.
@@ -50,5 +56,5 @@
 
 ## Source handbook sync
 - Keep version sync:
-  - `public/Warcraft-RPG-10.1.0.pdf`
-  - `public/warcraft-rpg-10.1.0.txt`
+  - `apps/web/public/Warcraft-RPG-10.1.0.pdf`
+  - `apps/web/public/warcraft-rpg-10.1.0.txt` (also read by the handbook validator)

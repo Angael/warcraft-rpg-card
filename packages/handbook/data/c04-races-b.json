@@ -1,0 +1,282 @@
+{
+  "chunkId": "c04-races-b",
+  "pageStart": 36,
+  "pageEnd": 50,
+  "entries": [
+    {
+      "id": "origin:plemiona_trolli:trolle_zandalari",
+      "kind": "origin",
+      "name": "Trolle Zandalari",
+      "page": 36,
+      "parentId": "race:plemiona_trolli",
+      "text": "Trolle Zandalari\nKraina Bogów\nZandalari są niezwykle potężnym podgatunkiem Trolli.\nByli pierwszym plemieniem, jakie osiedliło się w Górach Zandalaru, które są domem dla licznych Loa – bóstw czczonych przez Trolle. Stworzyli oni najstarszą rodzimą dla Azeroth cywilizację, która wkrótce przerodziła się w wielkie Imperium. Ośrodek ich mocy znajduje się w Złotym Mieście Zuldazar.\n\nMiasto Złota\nUlice Zuldazaru są ponoć wybrukowane złotem. Zandalar jest jednak skąpany w magicznych mgłach, które chronią go przed światem zewnętrznym. Daremne starania awanturników, którzy szukali krainy płynącej złotem, sprowadziły na większość z nich jedynie tułaczkę i śmierć na otwartym oceanie.\n\nRozmiar: średni [2,2-2,7 m]\nJęzyki: wspólny, zandali\nPrzynależność: Neutralne lub Horda\nCechy rasowe: +2 AGY, +3 SPT\nZdolności rasowe:\n „Trollowa regeneracja” – jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punktów Życia (1d2-1 jeśli troll jest nieprzytomny).\n „Kraina Bogów”– otrzymujesz „Mistycyzm (1)”. Wybierz Loa, którego czcisz, a otrzymasz Jego błogosławieństwo:\n Rezan, Loa Królów – otrzymujesz 1 dodatkowy Punkt Przeznaczenia. Kiedy używasz Punktu Przeznaczenia w celu przerzutu, rzucasz 2 razy i wybierasz wynik.\n Gonk, Władca Łowów – zwiększa zasięg ruchów twojej postaci o +1/+1/+2. Zaczynasz z umiejętnością „Sztuka Przetrwania (1)”.\n Pa’ku, Mistrzyni Wiatrów – zwiększa szansę na sukces „Uniku” i „Parady” o 5.\n Bwonsamdi, Loa Śmierci – kiedy otrzymujesz obrażenia i masz z tego powodu stracić przytomność, otrzymujesz dodatkową 1 turę (można użyć raz na godzinę). Zdolność nie aktywuje się, jeśli otrzymane obrażenia są wystarczające do zabicia postaci. Tracisz przytomność dopiero, jeśli na jej koniec twoje Życie nadal pozostaje ujemne.\n Torga, Mądry Loa Żółwi –zyskujesz 3 PU do wykorzystania na zdolności aktywne. Otrzymujesz „Koncentrację (1)”.\n Krag’wa, Pan Żab – kiedy twoja Energia spadnie poniżej 1/3 wartości maksymalnej, możesz przywrócić sobie 1/3 swojej maksymalnej Energii [efekt można aktywować raz na godzinę i jest to pewna akcja darmowa].\n Akunda, Loa Nowego Początku – otrzymujesz 2 PU na um. podst., 2 PU na um. bitewne i 2 PU na um.\nzaawansowane. Twoje nowe imię brzmi „Akunda”.\n Jani, Władca Śmieci – rzut 99-100 liczy się jak krytyczny sukces. Jeśli poszukujesz przedmiotu o wartości poniżej 10 srebra, masz szansę znaleźć go –\nrzut to SPT+10-wartość w srebrze [można użyć raz na dzień, a akcja zajmuje 1 minutę]. Znalezionego przedmiotu nie można sprzedać, trzeba zaś wyrzucić w okresie do 5 dni od znalezienia."
+    },
+    {
+      "id": "race:arakkoa",
+      "kind": "race",
+      "name": "Arakkoa",
+      "page": 37,
+      "text": "Arakkoa\nDzieci Rakshar\nArakkoa to rasa inteligentnych i przenikliwych ptasich stworzeń. Dom swój mają na odległym Draenorze, który w ich języku nazywa się Rakshar („Słoneczny Kamień”).\nNiegdyś stworzyli w tym świecie potężne Imperium, które dominowało z wysokich iglic swoich miast i patrzyło z pogardą na inne rasy, takie jak Ogry czy Orkowie.\n\nKlątwa i rozłam\nSpołeczeństwo Arakkoa rozdarło się, kiedy na część z nich spadła niemożliwa do oczyszczenia klątwa Sethe. Dotknięci klątwą zostali okrzyknięci potwornościami. Rozpoczęły się prześladowania, a Przeklęci musieli ratować się ucieczką i schronieniem w cieniach.\n\nBONUSY RASOWE\nCechy rasowe: +3 INT, +2 SPT, -3 STA\nJęzyki: wspólny, krucza mowa, orczy lub draenei\nPrzynależność: Neutralne\nZdolności rasowe:\n „Szybka nauka” – przy awansie na poziomy: 2, 4, 6 i 8\notrzymujesz dodatkowy Punkt Umiejętności.\n „Poliglota” – kiedy jesteś świadkiem rozmowy w języku, którego nie znasz, możesz wykonać rzut na INT+20. Jeśli go zdasz, rozumiesz ogólny przekaz konwersacji."
+    },
+    {
+      "id": "origin:arakkoa:wysocy_arakkoa",
+      "kind": "origin",
+      "name": "Wysocy Arakkoa",
+      "page": 37,
+      "parentId": "race:arakkoa",
+      "text": "Miasta ze złota i kryształu, wzniesione na niedostępnych dla niższych ras iglicach Araku, były domem dla szlachetnych Arakkoa przez tysiąclecia. Władali potężną magią i magiczną technologią. Niestety ich majestatyczne miasta zostały zaatakowane i splądrowane przez opanowanych przez Demony Orków. Obecnie, szlachetni, nieskalani klątwą Arakkoa są niemałą rzadkością. Jednak w żyłach tych, którzy się ostali, wciąż płynie moc Słońca.\nRozmiar: średni [1,7-2,4 m]\nBONUSY DODATKOWE\n „Dzieci Niebios” – Arakkoa ma zdolność lotu.\nW czasie lotu nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych].\n +3 CHA\n Otrzymuje: „Spostrzegawczość (1)”"
+    },
+    {
+      "id": "origin:arakkoa:przeklety_arakkoa",
+      "kind": "origin",
+      "name": "Przeklęty Arakkoa",
+      "page": 37,
+      "parentId": "race:arakkoa",
+      "text": "Większość pozostałych przy życiu Arakkoa znajduje się pod wpływem Klątwy Sethe. Przeklęta moc ciemności splamiła szlachetnych Arakkoa, deformują ich ciała. Niezdolni do lotu, zostali uznani za swoich zdrowych współbraci za niegodnych. Przeklęci nie mieli wyboru, musieli udać się na wygnanie do dolnego świata. Z dala od światła iglic, zaczęli czcić Anzu, bóstwo Cieni, które dawało im opiekę przed Słońcem. Obecnie Arakkoa tułają się po pozostałościach Draenoru. Wiele z nich szuka nowego celu w życiu.\nRozmiar: średni [1,6 - 2,2 m]\nBONUSY DODATKOWE\n „Życie w cieniach” – Arakkoa rozpoczynają grę z umiejętnością „Ukrycie (2)”. Po wyjściu z Ukrycia, Arakkoa zyskuje 1 dodatkową akcję reakcji do początku swojej kolejnej tury.\n +3 SPT\n Otrzymuje: „Wyczucie Aury (1)”"
+    },
+    {
+      "id": "race:aqir",
+      "kind": "race",
+      "name": "Aqir",
+      "page": 38,
+      "text": "Aqir\nDzieci Przedwiecznych Bogów\nAqir to zdecydowanie jedna z najstarszych ras zamieszkujących Azeroth. Zostali stworzeni przez samych Przedwiecznych Bogów jeszcze za czasów Czarnego Imperium. Niegdyś występowali niemal na całym świecie, jednak w wyniku wielu konfliktów i pojawiania się nowych ras, rasa ta została rozdzielona.\n\nBONUSY RASOWE\nCechy rasowe: +4 PER, -2 STR\nJęzyki: wspólny, Aqir\nPrzynależność: Neutralne\nZdolności rasowe:\n „Wysłannik Przedwiecznych Bogów” – zwiększa\nOdporność na Magię o 1. Jeśli masz przynajmniej 33\nSzaleństwa, uzyskujesz dodatkowo 4 Szybkości.\n „Dzieci Pustki” – podnosi wartość Progu Obłędu o 25."
+    },
+    {
+      "id": "origin:aqir:nerubianie",
+      "kind": "origin",
+      "name": "Nerubianie",
+      "page": 38,
+      "parentId": "race:aqir",
+      "text": "Nerubianie to lud Aqir, który zamieszkuje podziemne królestwo Azjol’Nerub. Jego korytarze rozciągają się niemal pod całym Northrend. Przez tysiąclecia prowadziły wojny z Trollami i Vrykulami, jednak stopniowo ich cywilizacja zaczęła coraz bardziej cenić rozwój kultury i nauki. Kiedy Król Lisz rozszerzał swoje wpływy na Northrendzie, mroczne imperium stało naprzeciwko jego mocy. Po straszliwej wojnie, armie umarłych wdarły się do podziemnych korytarzy. Większość populacji Nerubii straciła życie. Wielu zostało wskrzeszonych do służby po stronie Plagi. Ci którzy przeżyli, schronili się w najbardziej niedostępnych z korytarzy. Upadek Króla Lisza dał Nerubianom szansę na odbudowę swojego państwa. Zadanie to nie będzie łatwe, jednak Nerubianie nie zamierzają się poddawać.\n\nRozmiar: duży [1,7 - 2,5 m]\nBONUSY DODATKOWE\n- „Pajęczyna Śmierci” – będąc w odległości 2 j., możesz owinąć cel w lepki kokon. Otrzymuje on 1d6+2 prawdziwych obrażeń i zostaje Spętany na 1 turę. Otrzymanie obrażeń przez cel przerwie Spętanie. Po skończeniu efektu Spętania, cel zostaje spowolniony (1,3). Można użyć raz na godzinę.\n- +5 INT, -2 STA\n- Otrzymuje: „Spostrzegawczość (1)”"
+    },
+    {
+      "id": "origin:aqir:mantydzi",
+      "kind": "origin",
+      "name": "Mantydzi",
+      "page": 38,
+      "parentId": "race:aqir",
+      "text": "Rasa Aqir, która zamieszkuje rejony zachodniej Pandarii.\nTworzą Imperium niezachwianych wojownik i knujących Panów feudalnych. Co sto lat dorasta nowe pokolenie tych istot. Rozpoczynają wtedy wielką inwazję na wschodnią część kontynentu, z której wracają tylko najlepiej przystosowani. Dzięki temu, każde kolejne pokolenie jest szybsze, silniejsze i sprytniejsze.\nRozmiar: średni [1,6-2,2 m]\nBONUSY DODATKOWE\n „Metamorfoza” – na poziomie 8-mym możesz wybrać jedną metamorfozę z tabeli. Możesz wybrać dodatkową metamorfozę na poziomach 16-tym i 24-tym.\n +3 AGY\n Otrzymuje: „Wyczucie Aury (1)”"
+    },
+    {
+      "id": "race:mogu",
+      "kind": "race",
+      "name": "Mogu",
+      "page": 39,
+      "text": "Wojownicy i Władcy\n\nLud Mogu pochodzi od kamiennych konstruktów stworzonych przez Tytanów, by strzec Azeroth przed zagrożeniami. Z biegiem tysiącleci kamienne ciała przemieniły się w mięso i kości, nieśmiertelność minęła, a pamięć o stwórcach przepadła. W Mogu pozostała jednak potrzeba do walki – stali się ludem wojowników, którzy walczyli z początku między sobą, a potem, po zjednoczeniu przez Króla Grzmotu, ruszyli do podboju Świata. Z\npoczątku Mogu przejęli większą część południa planety, jednak z biegiem stuleci ich Imperium podupadało, aż w końcu musieli zadowolić się stałą domeną w środkowej część Pandarii.\n\nMistrzowie Niewolników\nGospodarka Mogu opierała się na zniewalaniu podbitych ludów. Za pomocą tysięcy niewolników, inżynierowie Mogu\nstworzyli wielkie konstrukcje: mury, pałace, fortece. Ich rozmach równał się z włościami Nocnych Elfów czy\nKrasnoludów. Ostatecznie jednak, ich niewielkie już Imperium upadło niemal całkowicie pod naporem buntów tychże niewolników.\n\nRozmiar: duży [2,9-3,5 m]\nJęzyki: wspólny, mogu, zandali\nPrzynależność: Neutralne\nCechy rasowe: +2 STR, +2 INT, +3 STA, -2 AGY\nZdolności rasowe:\n „Dziedzictwo Tytanów” – za każdy przedmiot magiczny, z którego w danej chwili korzysta Mogu, jego Duch (SPT) wzrasta o 1. Dodatkowo, otrzymuje bonus o wartości 1 Odporności na Magię, jeśli cały jego ekwipunek składa się z przedmiotów magicznych.\n „Potęga Króla Grzmotu” – za każdym razem, kiedy zadajesz wrogowi obrażenia [nie obrażenia w czasie], zyskujesz 1 ładunek „Grzmotu”. Po zebraniu 5 ładunków, możesz przywrócić sobie 1d4 Energii i sprawić, by kolejny trafiony atak podstawowy, strzał podstawowy lub pocisk użyty w tej turze zadały obrażenia zwiększone o 1/15 SPT. Ładunki resetują się każdego dnia.\n Otrzymuje: „Mistycyzm (1)” i „Atletyka (1)”"
+    },
+    {
+      "id": "race:tolvir",
+      "kind": "race",
+      "name": "Tol’Vir",
+      "page": 39,
+      "text": "Słudzy Tytanicznego Opiekuna\n\nKamienni Tol’virowie powstali w Kuźni Woli jako jedna z ras służących tytanom. Ruszyli z opiekunem Ra na południe z zadaniem strzeżenia Kuźni Stworzenia, gdzie z biegiem lat, zaadaptowali się do pustynnych warunków i stworzyli swoją własną kulturę. Część Tol’virów z upływem mileniów dotknięta została klątwą ciała. Dlatego też, Tol’viry z klanu Neferset sprzymierzyły się ze Śmiercioskrzydłym, który obiecał przywrócić ich kamienne ciała. W odpowiedzi, organiczny klan Ramkahen rozgromił ich za zbrodnie przeciw tytanom. Chociaż Opiekun Ra zapadł w głęboki stupor, pozostają mu wierni, czekając na jego powrót.\nCzczą słońce, przewodzeni przez kolejne generacje faraonów i kapłanów słońca, zwalczając przeciwników sił porządku.\n\nRozmiar: duży [2,1-2,7 m]\nJęzyki: wspólny, tytaniczny\nPrzynależność: Neutralne\nCechy rasowe: +3 STR, +2 INT\nZdolności rasowe:\n „Istota czteronożna” – istota wykorzystuje do przemieszczania się cztery kończyny dolne. Zyskuje efekty z suplementu istoty czworonożnej. Zasięgi skoków postaci wzrastają o 2.\n „Kraina Stwórców” – za każdy przedmiot magiczny, z którego w danej chwili korzysta Tol’vir, jego Duch (SPT) i Zręczność (AGY) wzrastają o 1.\n „Tytaniczni strażnicy” – zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko istotom pustki.\n „Na cztery łapy” – powstanie z Powalenia jest akcją darmową. Obrażenia od upadku zmniejszają się o 1/10\nAGY.\n „Dary Wielkiego Ra” – przed zachodem słońca, szansa na sukces „Koncentracji” i „Odwagi” wzrasta o 5."
+    },
+    {
+      "id": "race:murloki",
+      "kind": "race",
+      "name": "Murloki",
+      "page": 40,
+      "text": "Murloki\nWładcy Wszystkich Mórz i Sadzawek\nMurloki to rasa dwunożnych istot wodno-lądowych, które spotkać można praktycznie wszędzie, gdzie jest woda.\nZamieszkują głębiny oceanów, jak również wybrzeża, mokradła, okolice rzek i jezior. Mówi się, że Murloki zamieszkiwały Azeroth na długo przed pojawieniem się Trolli. Są uważane przez większość ras za głupie, lecz przepełnia je pewna ukryta na pozór bystrość.\n\nMurloki w swoim środowisku\nMurloki żyją w bardzo gęsto zaludnionych wioskach. Ich cykl reprodukcyjny jest dość szybki, dzięki czemu mimo znacznej śmiertelności [ze strony drapieżników, jak i poszukiwaczy przygód i wściekłych chłopów], są w stanie dominować w wodnych ekosystemach. Mimo, że dźwięki wydawane przez Murloki przypominają nieartykułowalne odgłosy, w rzeczywistości rasa ta porozumiewa się w Nerglish, czyli „niższym” językiem mórz i oceanów.\n\nBONUSY RASOWE\nRozmiar: mały [0,7-0,9 m]\nJęzyki: nerglish, wspólny (?)\nPrzynależność: Neutralne\nCechy rasowe: -2 do wszystkich cech\nZdolności rasowe:\n „Śluz” – kiedy Murlok otrzymuje obrażenia [nie w czasie], istoty wokół niego zostają spowolnione [1,1].\nEfekt ten nie kumuluje się.\n „Jak ryba w wodzie” – Murlok rozpoczyna grę z umiejętnością podstawową „Pływanie (3)”. Zwiększa zasięg ruchu w wodzie o +1/+1/+3. Murlok może swobodnie oddychać pod wodą, tak samo jak na lądzie.\n Otrzymuje: „Unik (1)”\n\n „Długim marszem Życie jest” – Murlok rozpoczyna grę, jako młody osobnik. Co poziom, wzrost Murloka rośnie dodatkowo o 0,09 metra. Z biegiem czasu dorasta i\nzdobywa dodatkowe umiejętności:\n Poziom 3:\nDorastanie – istota staje się średnia, a więc wzrasta jej życie, lecz staje się łatwiejsza do trafienia. Otrzymuje dodatkowo +2 AGY i +2 STA.\n Poziom 7:\nGotowość do Reprodukcji (aktywna) – Murlok może złożyć Jajko. Musi o nie dbać przez 1 dzień. Po tym okresie, Jajko wykluwa się. Nowonarodzony Murlok będzie towarzyszył rodzicowi przez 7 dni, jako jego „Towarzysz”. Po tym czasie, może usamodzielnić się i opuścić swojego opiekuna lub pozostać z nim dalej.\nJeśli w czasie wychowywania, opiekun zginie, młody osobnik przejmuje po nim schedę. Nie możesz złożyć kolejnego jajka, póki towarzyszy Ci Nowonarodzony.\n Poziom 11:\nRola Społeczna – wybierz jedną z poniższych ról\nspołecznych, jaką pełnić będziesz:\no Murlok Grabieżca – zwiększa statystyki: +4 WS,\n+4 STR, +2 AGY, +2 STA. Zwiększa zasięg Szarży o 1 j. Jeśli masz przy sobie przedmiot: sieć, możesz zarzucić ją przy wykonaniu akcji „Szarża” z sukcesem krytycznym. Jako akcję darmową, możesz wykonać rzut, o szansie na sukces 60+poziom.\nRzut może być wykonany w cel szarży lub inny cel w zasięgu 5+1/20 STR. Przy trafieniu siecią celu, otrzymuje 1d6+1/20 STR + 1/20 AGY obrażeń i zostaje spętany na okres 1 tury.\no Murlok Brzegowiec – zwiększa statystyki: +2 WS\nlub +2 BS, +4 PER, +4 AGY, +2 SPT. Ataki i strzały podst. z 4 stopniami sukcesu obejmują cel „śluzem”.\no Murlok Wyrocznia - zwiększa statystyki: +4 SPT,\n+4 INT, +4 CHA. Zyskujesz możliwość zaczerpnięcia z naturalnego związku z wodą, by przywrócić sobie i 2 wybranych istotom w promieniu 5 j. Energię, o wartości 1d4 punktów.\nAkcja zajmuje 0,5 tury, jest pewna i liczy się jako typ „Inne”. Można użyć raz na 4 tury.\n Poziom 18:\nNadmurlok – rozmiar zwiększa się do rozmiaru: duży, a więc bonus do Życia zapewniany przez rozmiar rośnie, ale cel jest łatwiejszy do trafienia. Zwiększa spowolnienie zapewniane przez „Śluz” do [2,2].\nDodatkowo, zapewnia +4 STA i +4 do innej, wybranej cechy i 0,25 metra wzrostu."
+    },
+    {
+      "id": "race:nagi",
+      "kind": "race",
+      "name": "Nagi",
+      "page": 41,
+      "text": "Imperium Głębin\nTajemnicze Nagi to potężna rasa, której Imperium dominuje nad głębinami niemal wszystkich mórz i oceanów.\nCi Mistrzowie we władaniu magią podporządkowali sobie wiele innych podwodnych ras, umacniając ciągle swoje wpływy. Wedle legend, są to potomkowie starożytnych Elfów Wysokiego Rodu, które zostały pochłonięte przed dziesięcioma tysiącami lat przez głębiny. Wszystkie Nagi czczą Królową Azsharę (jedną z najpotężniejszych użytkowniczek magii w historii) za swoją boginię, stawiając ku jej chwale świątynie i kaplice, które znaleźć można wzdłuż mórz i wybrzeży całego Azeroth.Tajemnicze Pakty\nPlotki o układach Nag z mrocznymi siłami krążą wśród ludności niemal całego świata. Żeglarze opowiadają o bluźnierczych rytuałach, których echa rzekomo odpijają się cicho wśród bezmiaru wód podczas długich rejsów. Plotki potwierdzają zapiski o udziale Nag w wielu dziwnych wydarzeniach w historii – począwszy od Inwazji Legionu, poprzez udział w próbie wywołania Godziny Zmierzchu.\n\nBONUSY RASOWE\nJęzyki: wspólny, nazja, darnassian\nPrzynależność: Neutralne\nCechy rasowe: +3 AGY\nZdolności rasowe:\n „Czarodzieła” – istota otrzymuje dostęp do Czarodzieła.\nNa początku walki wybierz jedno z nich, a aktywuje się w jej trakcie.\n „Postrach Wód” – Naga rozpoczyna grę z umiejętnością podstawową „Pływanie (4)”. Zwiększa zasięg ruchu w wodzie o +0/+1/+2. Postać może swobodnie oddychać pod wodą, tak samo jak na lądzie."
+    },
+    {
+      "id": "origin:nagi:syrena",
+      "kind": "origin",
+      "name": "Syrena",
+      "page": 41,
+      "parentId": "race:nagi",
+      "text": "Po przemianie w istoty wodne, wśród Nag zaszedł znaczny dymorfizm płciowy. Kobiety (znacznie delikatniejsze budową od mężczyzn) stanowią inteligencję społeczeństwa, która żyje dłużej i odpowiada za zarządzanie Imperium, jak również rozwój magii i innych sztuk. Zachowują one zarówno część elfickich cech wyglądu, jak również niesamowity potencjał tej rasy do władania magią.\nRozmiar: średni [długość około 3,1-3,4 m]\nBONUSY DODATKOWE\n „Wężowe ciało” – istota nie posiada nóg. Zyskuje efekty z suplementu istoty pełzającej.\n „Magia w Żyłach” – rozpoczyna z umiejętnością zaawansowaną „Sztuka Magiczna (1)”. Jeśli już posiadasz [z klasy], zamiast tego „Sztuka Magiczna (2)”. Jeśli również posiadasz, zyskujesz umiejętność „Sztuka Magiczna (3)”.\n „Blask Azshary” – Charyzma postaci rośnie o 1+1/10 INT. Raz na minutę możesz przywrócić celowi w zasięgu do 5+1/10 INT j. Energię o wartości 1d4+1/20 CHA (akcja pewna typu „Inne” o czasie rzucania 0,5 tury).\n Otrzymuje „Wyczucie Aury (1)”\n +4 INT, -2 STR"
+    },
+    {
+      "id": "origin:nagi:myrmidon",
+      "kind": "origin",
+      "name": "Myrmidon",
+      "page": 41,
+      "parentId": "race:nagi",
+      "text": "Więksi i masywniejsi od kobiet, mężczyźni Nag są bardziej zbliżeni wyglądem do bestii niż do ich elfich przodków. Zawsze wierni swojej Królowej, Myrmidoni stanowią trzon armii Nazjatar, jak również nadzorują przyziemne sprawy społeczeństwa, takie jak zaopatrzenie, pozyskiwanie zasobów, jak i znaczną część rzemiosła.\n\nRozmiar: średni [długość około 3,2-3,8 m]\nBONUSY DODATKOWE\n- „Wężowe ciało” – istota nie posiada nóg. Zyskuje efekty z suplementu istoty pełzającej.\n- „Siła Nazjatar” – wraz z biegiem lat Myrmidoni stają się potężniejsi. Na poziomach 5, 10, 15, 20 i 25 zyskują +1 STR i +1 STA, jak również rosną o 0,25 m długości. Na poziomie 10-tym wybierz jeden z poniższych efektów:\n  - Czempion – zapewnia +2% szansy na trafienie krytyczne, kiedy postać posługuje się bronią dwuręczną do walki w zwarciu. Trafienie krytyczne zapewnia 1 bonusu do obrażeń kolejnemu atakowi podstawowemu;\n  - Zwiadowca – zapewnia 2 PU na umiejętności podstawowe. Każdy poziom „Sztuki Przetrwania” zapewnia +1 BS, i +1 PER;\n  - Naga Anomalia – postać zyskuje 1 wybraną Mutację, jak również +2 do wybranej Cechy.\nNa poziomie 20-tym istota staje się duża.\n- Otrzymuje „Parada (1)”\n- +4 STR, -2 INT"
+    },
+    {
+      "id": "race:jinyu",
+      "kind": "race",
+      "name": "Jinyu",
+      "page": 42,
+      "text": "Lud Magicznych Wód\nJinyu to rasa wywodząca się z Murloków, których ciała i umysły ewoluowały dzięki magicznym wodom w sadzawkach Doliny Wiecznego Rozkwitu na Pandarii.\nPokojowe Jinyu czczą Niebian – duchy dzikich bogów strzegące Pandarii. W zamian za trybut, Niebianie jeszcze głębiej rozwinęli ich siły duchowe i inteligencję, błogosławiąc ich.\nCiężar Wojen\nImperium Jinyu było rozległe w okresie przed Rozbiciem świata. Gdy Lei Shen, legendarny cesarz Mogu, zaatakował ten pokojowy lud, bronili się dzielnie przez 40 dni i nocy, by ostatecznie ulec i zostać niewolnikami na wiele lat, wraz z Pandarenami i innymi cywilizacjami Pandarii.\n\nBONUSY RASOWE\nRozmiar: średni [około 1,9-2,6 m]\nJęzyki: wspólny, nerglish, mogu\nPrzynależność: Neutralne, Przymierze\nCechy rasowe: +3 SPT\nZdolności rasowe:\n „Harmonia Wód” – otrzymuje „Koncentracja (1)”. Po zdaniu testu na Koncentrację, generujesz 1d4-1\nEnergii / Gniewu i redukujesz Szaleństwo o 1.\n „Jak ryba w wodzie” – Jinyu rozpoczyna grę z umiejętnością podstawową „Pływanie (3)”. Zwiększa zasięg ruchu w wodzie o +1/+1/+3. Jinyu może swobodnie oddychać pod wodą, tak samo jak na lądzie."
+    },
+    {
+      "id": "origin:jinyu:ankoanie",
+      "kind": "origin",
+      "name": "Ankoanie",
+      "page": 42,
+      "parentId": "race:jinyu",
+      "text": "Ankoanie to głębinowi kuzyni Jinyu, którzy opuścili Pandarię lata temu, by polować w morskich głębinach. Zostali praktycznie wytępieni przez Nagi, dlatego klan Ostrza Fali walczy z tymi stworzeniami od lat, poprzysięgając zemstę po tym, gdy ich lider został zabity przez Królową Azsharę. Ten dumny lud jest tak nieliczny, że nie mogą liczyć na odbudowę trwałej cywilizacji, ale pojedyncze klany zaskakują wielu swoją determinacją i zręcznością.\n\nBONUSY DODATKOWE\n- „Taniec ostrzy” - jeśli w swojej turze przemieściłeś się o co najmniej 4 j., oraz wykonałeś akcję ofensywną, zyskujesz 1 ładunek Zwinności. Możesz posiadać maksymalnie 5 ładunków. Na początku tury, możesz jako darmowa akcja wykorzystać 2 Zwinności by podnieść pierwsze zadawane obrażenia w obecnej turze o 1+1/10 poziomu lub zwiększyć zasięg ruchów o +1/+1/+2 w tej turze.\n- „Walczący o przetrwanie” – Jeśli Życie Ankoana spadnie poniżej 1/3 maksymalnej wartości, otrzymuje dodatkową reakcję na turę.\n- „Nemezis z głębin” – zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko Nagom.\n- Otrzymuje „Sztuka Przetrwania (1 i 2)”\n- +2 AGY, +2 STR, -2 SPT"
+    },
+    {
+      "id": "origin:jinyu:jinyu_z_pearlfin",
+      "kind": "origin",
+      "name": "Jinyu z Pearlfin",
+      "page": 42,
+      "parentId": "race:jinyu",
+      "text": "Lud Pearlfin w swojej świetności tysiąclecia temu pomógł Hozenom. Z czasem rośli w siłę, aż zepchnęli Jinyu zamieszkujących Pandarię niemal wyłącznie do wioski Pearlfin, ostatniego bastionu, gdzie wodny lud ma przewagę nad wrogiem. Niektórzy Jinyu wsłuchują się w płynący nurt, by czytać przyszłość i pomóc zrozumieć codzienne rozterki. Takich mędrców nazywa się Mówcami Wód i szanowani są nie tylko wśród Jinyu, ale również wśród innych ras.\nBONUSY DODATKOWE\n „Magia Źródeł” – po skutecznym wykonaniu zdolności w turze, na jej koniec możesz jednokrotnie przywrócić 1 punkt Życia sobie, lub wybranemu sojusznikowi w zasięgu 5 j.\n „Strumień Świadomości” – Jinyu może zapytać duchy wody o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Nie musi ona zawierać dokładnej odpowiedzi na zadane pytanie.\nPrzeprowadzenie rytuału zajmuje 30 minut i musi odbywać się pod wodą. Możesz przeprowadzić 1 rytuał dziennie.\n Otrzymuje „Wyczucie Aury (1)”\n +4 INT, -2 STA"
+    },
+    {
+      "id": "race:hozeni",
+      "kind": "race",
+      "name": "Hozeni",
+      "page": 43,
+      "text": "Prości Mieszkańcy Lasów\n\nHozeni to lud podobny do małp, dysponujący jednak większą od nich inteligencją. Rasa ta zamieszkuje Pandarię, z głównymi siedzibami obecnymi w Jadeitowym Lesie na wschodzie kontynentu, jednak osady Hozenów można spotkać na wielu wyspach Wielkiego Morza. Przedstawiciele tej rasy słyną z „niedojrzałego” zachowania, płatania dowcipów i wprowadzania zamętu, jednak też z poszukiwania radości w życiu. Przedstawiciele innych ras, którzy napotkali Hozenów opisują ich jako „Grupę 14-latków biegających i bawiących się w lasach”.\n\nHozeni byli niegdyś jedną z ras podporządkowanych przez straszliwych i brutalnych Mogu. Zbuntowali się oni jednak razem z Pandarenami i uwolnili się z niewoli rasy olbrzymów. Hozeni bardzo cenią sobie swobodę, jednak podchodzą z ciekawością do wszelkich obcych.\n\nRozmiar: średni [1,2-1,6 m]\nJęzyki: wspólny, hozen, pandareński lub mogu\nPrzynależność: Neutralne, Horda\nCechy rasowe: +3 AGY, +2 CHA, +2 PER, -2 INT\nZdolności rasowe:\n „Życie na drzewach” – kiedy istota wspina się, jej prędkość jest jednakowa z prędkością ruchu. Kiedy wykonujesz test na „Akrobatykę”, wykonujesz 2 rzuty i wybierasz korzystniejszy,  „Małpia Ucieczka” – możesz wykonać specjalną akcję „Bieg” za 0,5 tury mniej. Jeśli wykorzystasz tą akcję, nie wywołasz ataków okazji, a wszystkie istoty na obszarze rozbłysku wokół punktu początkowego zostają spowolnione (2,1). Małpią Ucieczkę możesz wykonać jedynie jednokrotnie – potem, musisz zjeść 1 porcję dziennego prowiantu, by efektu można było użyć ponownie.\n „Gibka Małpa” – rozpoczyna z umiejętnością „Unik (1)”.\nZwiększa szansę na sukces „Uniku” o 3.\n\nBONUSY RASOWE"
+    },
+    {
+      "id": "race:saurokowie",
+      "kind": "race",
+      "name": "Saurokowie",
+      "page": 43,
+      "text": "Stworzeni do walki\n\nLud jaszczuroludzi zwanych Saurokami, według legend Pandarii, powstał w wyniku eksperymentów Mogu, którzy stworzyć chcieli rasę sług urodzonych do walki za ich imperium. W ten sposób stworzyli sobie krwiożerczych wrogów – z czasem, rebelianci Sauroków atakowali Mogu, żyjąc ze wszystkiego co zrabują. Obecnie prowadzą podobny, łupieżczy styl życia. Kierowani swoimi morderczymi instynktami i nienasyconym głodem atakują wszystkie ludy Pandarii, zorganizowani w kryjące się po gęstwinach bandy. Ich pierwotny głód mięsa i walki nie pozwala im zorganizować się w złożone społeczeństwo, ale pojedyncze grupy potrafią zorganizować ataki poza Pandarię – najsłynniejsza, poprowadzona przez Vordrakę Koszmar Głębokich Mórz, obrała za cel Wędrującą Wyspę pandarenów.\n\nRozmiar: średni [1,6-2,1 m]\nJęzyki: wspólny, mogu\nPrzynależność: Neutralne\nCechy rasowe: +4 STA, +3 STR, -2 CHA\nZdolności rasowe:\n „Lud Brutali” – zyskujesz zasób „Brutalności”, której możesz posiadać od 0 do 7. Zaczynasz walkę z 3\nładunkami „Brutalności\". Jeśli zadałeś wrogowi obrażenia w swojej turze, na jej koniec otrzymujesz 1 ładunek, natomiast jeśli nie zadałeś obrażeń, tracisz 1 ładunek.\nPostać posiada modyfikatory zależne od posiadanej\nBrutalności: 0-1: -5% szansy na sukces akcji ofensywnych.\n-4% na trafienie krytyczne; 2-5: +3% na trafienie\nkrytyczne, 6-7: +5% szansy na sukces akcji ofensywnych.\n+4% na trafienie krytyczne.\n „Zasadzka” – pierwsza akcja ofensywna wykonana z Ukrycia lub w turze zaskoczenia zadaje obrażenia zwiększone o 3. [1 dla zdolności obszarowych i ‘grad’].\n Otrzymuje „Ukrycie (1)”."
+    },
+    {
+      "id": "race:grummle",
+      "kind": "race",
+      "name": "Grummle",
+      "page": 44,
+      "text": "Górscy Handlarze\n\nGrummle to przyjazna rasa handlarzy, która krąży po ścieżkach wysokich gór. Nie posiadają swoich ziem czy polityki – są nomadycznym ludem, który skupia się na handlu. Służą oni również pomocą pokojowym ludom Pandarii, obierając rolę przewodników górskich lub tragarzy. Wspaniale odnajdują się w tym fachu, ponieważ są w stanie dźwigać na swoich barkach ciężary wielokrotnie cięższe od nich samych – najczęściej w formie wysokich plecaków i skrzyń związanych ze sobą zwanych „Grummloplecakami”. Ważnymi towarzyszami Grummli są włochate jaki, które pomagają im przenosić najcięższe ładunki.\n\nGrummle są niezwykle przesądne i wierzą w siłę tzw.\n„Farcików” – miejsc, drobnych przedmiotów, lub nawet konkretnych istot, które mają przynosić im szczęście.\nWiększość Grummli ma wiele takich Farcików przy sobie.\nMają one zwykle charakterystyczny zapach, które Grummle wyczuwają swoim czułym zmysłem węchu.\n\nRozmiar: mały [0,7-1 m]\nJęzyki: wspólny, mogu\nPrzynależność: Neutralne\nCechy rasowe: +3 STA, +2 INT, +2 CHA, -2 AGY\nZdolności rasowe:\n „Farcik” – Grummle ma przy sobie „Farciki” – są to bliskie jego sercu drobne przedmioty, które wedle przesądów, dają szczęście. Rozpoczynasz grę z 1\nFarcikiem. Ważą one 0,05 j. Każdego dnia, masz 10% szans na znalezienie swoim węchem kolejnego, do maksymalnie 3. Podczas użycia Punktu Przeznaczenia, możesz rzucić 3 kośćmi i wybrać 1 z wyników – efektu można użyć raz za każdy posiadany przy sobie Farcik.\n „Grummlo-plecak” – obciążenie Grummla zwiększa się o 3+1/5 poziomu. Możesz skrócić akcję „Użycie Przedmiotu” o 0,5 tury, kosztem 1 Kondycji. Każdy posiadany Farcik zapewnia 1 użycie efektu dziennie.\n „Nomadyczny lud gór” – podczas rzucania na przeciwstawienie się trudnym warunkom klimatycznym, rzucasz 2 razy i wybierasz lepszy wynik.\n „Obładowani Handlarze” - otrzymuje „Targowanie (1)” i „Atletyka (1)”. Możesz przerzucić 2 rzuty na te umiejętności w ciągu dnia bez zużycia Punktu Przeznaczenia."
+    },
+    {
+      "id": "race:furbolgi",
+      "kind": "race",
+      "name": "Furbolgi",
+      "page": 44,
+      "text": "Lud Lasów\n\nFurbolgi to dzieci Dzikich Bogów – Ursoca i Ursola. Żyją w plemionach, które upodobały sobie życie w wydrążonych przez nich pniach drzew i wielkich jaskiniach pod nimi. Ich społeczeństwo dzieli się na dwie główne kasty, z których każda wyznaje nauki jednego z dwóch boskich braci jako te, którymi kierować chce się w życiu. Wyznawcy Ursola to druidzi, szamani i mędrcy – dbają o naturę wokół, zwolennicy nauk Ursoca natomiast trenują fizycznie, by zostać wojownikami, myśliwymi i budowniczymi. Niezależnie od kasty, Furbolgi kochają oba swoje bóstwa, jako swoich przodków i obrońców. Furbolgi żyjące licznie w puszczach północnego Kalimdoru są od wieków sojusznikami Nocnych Elfów, jednak mają też przyjazne stosunki z Taurenami. Ich lud znaleźć można też w puszczy Ferelas, jak również na wschodnim Northrend.\n\nRozmiar: duży [2,3-3,0 m]\nJęzyki: wspólny, furbolgów, darnassian lub taur-ahe\nPrzynależność: Neutralne, Przymierze\nCechy rasowe: +4 STA, +3 SPT, +2 STR, -2 CHA, -2 INT\nZdolności rasowe:\n „Dar Ursola”- zyskujesz 2 PU do wydania na zdolności 1-wszego Kręgu z jednej z poniższych Ksiąg: „Ziemi”\nSzamana, „Odnowienia” Druida lub „Cienia” Kapłana. Na poziomie 10-tym, możesz otrzymać jedną zdolność aktywną 2-giego Kręgu z tej samej Księgi. Jeśli nie masz dostępu do zasobów Energii, twoja Energia równa jest 6+1/5 poziomu.\n „Dar Ursoca” – jeśli w ciągu tury zużyłeś przynajmniej 3\nEnergii / Gniewu, zyskujesz na jej koniec 1 Odporności na Magię do końca swojej następnej tury. Raz na dzień, może wyzwolić z siebie okrzyk, który zwiększy Pancerz wszystkich twoich sojuszników [nie twój] o +1 do początku twojej kolejnej tury.\n ”Lud Lasów” – rozpoczyna z umiejętnością „Sztuka Przetrwania (1)” Jeśli znajdujesz się na terenach leśnych [nie dżungla tropikalna], zyskujesz możliwość przerzucenia rzutu na tę umiejętność podstawową bez zużycia punktu przeznaczenia. Efekt można wykorzystać 3 razy na dzień."
+    },
+    {
+      "id": "race:smoczy_sluzebnicy",
+      "kind": "race",
+      "name": "Smoczy Służebnicy",
+      "page": 45,
+      "text": "Smoczy Służebnicy\nTajemnicza geneza\nPowstanie ras służebnych smoków jest owiane mrokami historii. Według niektórych teorii smoki kontrolowały ewolucję pomniejszych istot i nakierowały ją za pomocą magii ku powstaniu owych gatunków. Inne teorie twierdzą, że przedstawicielami tych ras stają się śmiertelni, którzy wiernie służyli Smoczym Bogom. Niektóre teorie głoszą nawet, że niezależnie od rasy każdy może zamienić się w smoczą hybrydę, jeśli przez długi czas przebywa blisko smoków. Odpowiedź na to pytanie znają pewnie tylko najstarsze Smoki i być może sami przedstawiciele tych ras.\n\nBONUSY RASOWE\nCechy rasowe: +2 STA\nJęzyki: wspólny, drakoniczny\nPrzynależność: Neutralne\nZdolności rasowe:\n „Moc Aspektów” – wybierz Smocze Stado z tabeli, a otrzymasz jego błogosławieństwo postaci. Otrzymujesz tożsame błogosławieństwa na poziomach 8-mym, 15-tym i 23-cim.\n „Dziedzictwo Porządku” – zwiększa szansę na sukces Koncentracji o 5. Kiedy postać ma otrzymać Szaleństwo pierwszy raz w ciągu dnia, redukuje jego ilość o 1d4.\n Otrzymuje „Atletyka (1)”."
+    },
+    {
+      "id": "origin:smoczy_sluzebnicy:drakonidzi",
+      "kind": "origin",
+      "name": "Drakonidzi",
+      "page": 45,
+      "parentId": "race:smoczy_sluzebnicy",
+      "text": "Niewiele jest wiadomo o potężnych Drakonidach, jednak przeważnie stanowią oni najsilniejszych strażników smoczych legowisk. Rzadko opuszczają przybytki swoich mistrzów, a ich pojawienie się w zewnętrznym świecie może wskazywać na gniew skrzydlatych mistrzów.\nRozmiar: duży [3,6-4,5 m]\nBONUSY DODATKOWE\n „Smocze Łuski” – istota otrzymuje 15/+5 szansy na „Blok”. Istota posiada 15 szansy na „blok” nawet kiedy jest ogłuszona i nieprzytomna. Po udanym „bloku” kolejne obrażenia zadane przez istotę (ma być wykonany rzut) wzrastają o 2 (1 jeśli „grad” lub „obszarowe”).\n +3 STR, +2 STA, -2 AGY, +10 Odwagi"
+    },
+    {
+      "id": "origin:smoczy_sluzebnicy:dracthyr",
+      "kind": "origin",
+      "name": "Dracthyr",
+      "page": 45,
+      "parentId": "race:smoczy_sluzebnicy",
+      "text": "Najmniej liczni ze wszystkich służebnych ras, mieli być stworzeni podobno przez jednego ze Smoczych Aspektów jako regularna armia smoków. Uznani za nieudany eksperyment zostali zamknięci na tysiąclecia i dopiero niedawno odzyskali wolność i poszukują miejsca na świecie.\nRozmiar: średni [1,9-2,4 m]\nBONUSY DODATKOWE\n „Smocze Skrzydła” – istota ma zdolność lotu.\nW czasie lotu nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Istota nie może zatrzymać się w powietrzu.\n +3 AGY"
+    },
+    {
+      "id": "origin:smoczy_sluzebnicy:smocze_pomioty",
+      "kind": "origin",
+      "name": "Smocze Pomioty",
+      "page": 45,
+      "parentId": "race:smoczy_sluzebnicy",
+      "text": "Smocze Pomioty to najczęstsi przedstawiciele Smoczych Służebników. Wierni czy to danemu Smoczemu Stadu czy to konkretnemu Smokowi, pełnią swoją służbę przez tysiąclecia. Są opiekunami przybytków i skarbów, stróżami jaj i piskląt, a nieraz nawet wysłannikami swoich mistrzów.\nIstoty te nie raz są bardzo uzdolnione magicznie i wydają się śmiertelnym równie mistyczne co ich mistrzowie.\nRozmiar: duży [1,8-2,6 m]\nBONUSY DODATKOWE\n „Drakoniczna Wiedza” – kiedy postać ma wykonać test, może wybrać by wykonać rzut 2 razy i wybrać wynik.\nEfekt może nastąpić 3 razy dziennie.\n „Istota czteronożna” – istota wykorzystuje do przemieszczania się czterech kończyn dolnych. Zyskuje efekty z suplementu istoty czworonożnej.\n +3 SPT"
+    },
+    {
+      "id": "race:vrykule",
+      "kind": "race",
+      "name": "Vrykule",
+      "page": 46,
+      "text": "Vrykule\nOlbrzymy z Północy\nVrykule to rasa przerażających pół-olbrzymów wywodząca się z terytoriów niegościnnej Północnej Grani. Ich tajemniczą, wojowniczą kulturę przenika dążenie do śmierci w boju, by zasłużyć na trafienie do Sal Męstwa. Wiele Klanów lubuje się w tresurze straszliwych proto-smoków.\n\nBONUSY RASOWE\nRozmiar: duży [3,3-4,1 m]\nCechy rasowe: +2 STR, +2 STA, -2 SPT\nJęzyki: wspólny, vrykul\nPrzynależność: Neutralne\nZdolności rasowe:\n „Heroiczna Saga” – użycie akcji „Trybu Heroicznego” zwiększa współczynnik doświadczenia postaci do początku następnej sesji o 25% (efekt nie kumuluje się).\nNa początku każdej sesji postać ma szansę zregenerować jeden ze zniszczonych Punktów Przeznaczenia równą 10+1/2 poziomu %."
+    },
+    {
+      "id": "origin:vrykule:klany_burzowych_szczytow",
+      "kind": "origin",
+      "name": "Klany Burzowych Szczytów",
+      "page": 46,
+      "parentId": "race:vrykule",
+      "text": "Klany Vrykuli zamieszkujące na dalekiej północy Północnej Grani zdają się być dotknięte przez burzę i mróz. Od południowych krewnych odróżnia je skóra o błękitnych odcieniach, jak również niemal fanatyczne oddanie swoim bóstwom. Wiele z tych klanów cechuje matriarchalne społeczeństwo i silniejsze skupienie wokół praw i tradycji.\nBONUSY DODATKOWE\n „Gniew Thorima” – pierwsza instancja obrażeń zadana danemu wrogowi w ciągu godziny zostaje zwiększona o 1d4+1 punktów obrażeń [Błyskawica].\n Otrzymuje „Mistycyzm (1)”\n +5 SPT, -2 AGY"
+    },
+    {
+      "id": "origin:vrykule:ymirjar",
+      "kind": "origin",
+      "name": "Ymirjar",
+      "page": 46,
+      "parentId": "race:vrykule",
+      "text": "Mimo surowej i nieustępliwej natury, niektóre klany poddały się panowaniu Króla Lisza. Ich członkowie poczęli czcić go jako Boga Śmierci, a jego nienaturalne „dary” stały się uznawane za błogosławieństwa.\n\nBONUSY DODATKOWE\n- „Wola Nieumarłego” – kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.\n- Istota jest Nieumarła. Otrzymuje „Wytrzymałość (1)”\n- „Przegniły Umysł” – podnosi wartość Progu Obłędu o 25.\n- +5 STA, -2 CHA"
+    },
+    {
+      "id": "origin:vrykule:nadmorskie_klany",
+      "kind": "origin",
+      "name": "Nadmorskie Klany",
+      "page": 46,
+      "parentId": "race:vrykule",
+      "text": "Większość Vrykuli prowadzi żywot wojowników i łupieżców.\nNa swoich długich okrętach napadają odległe wybrzeża, grabiąc ich bogactwa, a następnie znikając wśród morza.\nNajwiększa część populacji Vrykuli zamieszkuje południowo-wschodnie rejony Północnej Grani, jednak osiedla tej rasy odnaleźć można też m.in. na Złamanych Wyspach, okolicach Kul’Tirasu, a nawet na wyspach Mórz Południowych. Żaden statek ani wioska, nie mogą się czuć całkowicie bezpieczne.\nBONUSY DODATKOWE\n „Atak Łupieżcy” – postać posiada dodatkowy zasób „Łupienie”(maksymalnie 20 ładunków). Postać zaczyna walkę z ilością ładunków równą ilości widzianych przez siebie wrogów w zasięgu do 25 j. Jeśli w ciągu tury postać wykonała rzut na obrażenia, zyskuje na jej koniec dodatkowy 1 ładunek. Za koszt 5 ładunków, postać może wzmocnić jedną ze swoich akcji ofensywnych (nie obszarowe, nie grad), by zwiększyć jej obrażenia o 1d4.\nPo ukończonej walce, szansa na sukces „Przeszukiwania” w zamiarze ograbienia celu tego ataku rośnie o 10, a ilość znalezionych monet lub podobnych dóbr niemagicznych może być większa nawet o 20%.\n Otrzymuje „Żegluga & Nawigacja (1)”\n +3 PER"
+    },
+    {
+      "id": "race:centaury",
+      "kind": "race",
+      "name": "Centaury",
+      "page": 47,
+      "text": "Koczowniczy Łupieżcy\n\nPustkowia i stepy środkowego Kalimdoru są domem dla przerażających Centaurów – koczowniczego ludu najeźdźców. Centaury cenią sobie siłę i przebiegłość.\nEksploatują tereny ze zwierzyny, napadają obecne tam ludy, a następnie podążają dalej swoją trasą grabieży. Wojna jest powołaniem Centaurów – prowadzą ciągłe walki z Taurenami, Kolcobestiami, Harpiami czy nawet innymi klanami własnego ludu. Konflikty i ciągłe walki panują nieraz nawet w obrębie jednego klanu, dlatego Khanowie [liderzy Klanu] otaczają się gronem zaufanych i silnych wojowników, którzy poprzez przemoc i strach umacniają autorytet Khana. Wierzenie tego ludu mogą różnić się znacząco w zależności od klanu. Wiele z nich wyznaje pokrętne, pełne przemocy formy szamanizmu, lecz powszechny jest także kult mrocznych mocy – spaczonych Żywiołaków, a nawet Demonów czy dziwnych istot drzemiących we wnętrzu ziemi.\n\nRozmiar: duży [2,0-2,6 m]\nJęzyki: wspólny\nPrzynależność: Neutralne\nCechy rasowe: +3 STR, +4 AGY, -2 INT\nZdolności rasowe:\n „Atak kopytami” – Centaur może poświęcić 0,5 tury by wyprowadzić specjalną akcję typu „Atak” przy pomocy swoich kopyt [może zadawać obrażenia krytyczne].\nZadaje on obrażenia o wartości 1d4+1/20 STA i szansie na sukces równej WS+MBB+10. Atak ten możesz wykonać jako akcję darmową, po zakończeniu ruchu przy pomocy „Szarży” lub „Biegu”.\n „Istota czteronożna” – istota wykorzystuje do przemieszczania się czterech kończyn dolnych. Zyskuje efekty z suplementu istoty czworonożnej. Prędkość podróży Centaura [niebitewna] wynosić może do 12+1/20 STA + 1/20 AGY km/h.\n „Końska Prędkość” – zwiększa zasięg ruchów o +1/+1/+3.\n „Walka zaczepna” – istota otrzymuje zdolność „Heroiczny rzut” z księgi Oręża Wojownika. Pierwszy wykonany w ciągu godziny „Heroiczny rzut” nie pobiera kosztu w Punkcie Przygotowania.\n „Stepowy Łupieżca” – otrzymuje „Przeszukiwanie (1)”.\nRaz na dzień możesz przerzucić wartość rzutu na tą umiejętność bez użycia Punktu Przeznaczenia.\n\nBONUSY RASOWE"
+    },
+    {
+      "id": "race:kolcobestie",
+      "kind": "race",
+      "name": "Kolcobestie",
+      "page": 47,
+      "text": "Dzieci Agamaggana\n\nKolcobestie są rasą bardzo wytrwałą. Jako śmiertelni potomkowie Dzikiego Boga Agamaggana, Kolcobestie nieraz stawiały czoła Centaurom i Taurenom w walce o dominację nad Pustkowiami środkowego Kalimdoru. Mimo braku siły czy szybkości odpowiedniej dla swoich oponentów, Kolcobestie nadrabiały to niezłamaną wolą przeżycia i łatwością dostosowania się do trudnych warunków środowiska. Kultura tego ludu jest surowa, nieraz uważana przez inne ludy za prymitywną, jednak Kolcobestie są dumne ze swojego dziedzictwa. Ich osiedla znajdują się pośród wielkich krzewów cierniowych, które [jak wierzą Kolcobestie] wyrosły z krwi ich Boga, by dawać jego dzieciom schronienie przed wszelkimi zagrożeniami.\n\nRozmiar: średni [1,5-1,8 m]\nJęzyki: wspólny\nPrzynależność: Neutralne\nCechy rasowe: +4 STA, +3 SPT, -2 INT\nZdolności rasowe:\n „Przetrwanie na Pustkowiach”- gdy Kolcobestia otrzymuje umiejętność podstawową z rasy lub klasy, może wybrać by zamiast tego zrefundować jej koszt PU.\nPU z tych umiejętności mogą zostać wykorzystane do zakupienia jedynie innych umiejętności podstawowych.\nDodatkowo, rasa ta otrzymuje +2 PU przeznaczone do wydania na umiejętności.\n „Dar Agamaggana” – zwiększa Odporność na Magię o 1.\nKiedy istota ma poniżej 1/3 maksymalnego Życia, jej szansa na sukces akcji ofensywnych rośnie o 5.\n „Kolce” – Kolcobestia może poświęcić 0,5 tury, by wyprowadzić w cel zasięgu 6 j. specjalny strzał podstawowy jednym ze swoich kolców. Strzał zadaje przy trafieniu 1d6+1/20 STA obrażeń. Szansa na trafienie strzału to 60+poziom. Kiedy jesteś trafiony akcją ofensywną, którą możesz „Uniknąć” lub „Parować”, możesz zamiast tego zużyć reakcję, by wystrzelić w istotę atakującą [o ile jest w zasięgu] jeden z Kolców.\nAkcja wroga i wystrzelenie kolca dzieją się równolegle i w razie trafień efekty obu tych akcji wchodzą w życie.\n Otrzymuje: „Sztuka Przetrwania (1)”"
+    },
+    {
+      "id": "race:gnolle",
+      "kind": "race",
+      "name": "Gnolle",
+      "page": 48,
+      "text": "Dzicy Łupieżcy\n\nGnolle są rasą dziką, brutalną i drapieżną. Ich plemiona skupiają się wokół najsilniejszych osobników i rządzone są twardą ręką. Gnolle prowadzą w większości koczownicy tryb życia – przemierzają obrzeża ziem ras osiadłych [i bardziej cywilizowanych], grabiąc je, plądrując i mordując pomniejsze grupy oporu. Kiedy przeciwnicy zbierają wobec nich większe siły, Gnolle najczęściej uciekają przez niedostępne dzicze. Czasami zdarza się, że jeden Gnoll, będzie tak silny i charyzmatyczny, że zjednoczy ze sobą wiele pomniejszych plemion. Gnoll taki zostaje obwołany „królem” i ma do swojej dyspozycji armię spragnionych walki grabieżców.\n\nRozmiar: średni [1,4-1,7 m]\nJęzyki: wspólny\nPrzynależność: Neutralne\nCechy rasowe: +2 STR, +3 AGY\nZdolności rasowe:\n „Drapieżność” – kiedy Gnoll zadaje obrażenia wrogowi [nie w czasie], zyskuje +3% szansy na trafienie krytyczne do końca kolejnej tury [nie kumuluje się].\nPo zabiciu wroga, który składał się z ciała, możesz poświęcić 5 minut, by pozyskać z pozostałości określoną liczbę dziennych porcji jedzenia [cel mały: 1 porcja,\nśredni: 2 porcje, duży: 4 porcje].\n „Taktyka stadna” – jeśli w promieniu 4 j., jest co najmniej 2 innych sojuszników [nie istoty przywołane], Gnoll zyskuje 1 Pancerza, a szansa na sukces akcji „Unik” zwiększa się o 4.\n „Łupieżca” – Rozpoczyna z umiejętnością „Przeszukiwanie (1)”. Kiedy wykonujesz rzut na Przeszukiwanie w celu znalezienia cennych przedmiotów w cudzej własności, rzucasz 1 dodatkową kością i wybierasz korzystniejszy wynik."
+    },
+    {
+      "id": "race:koboldy",
+      "kind": "race",
+      "name": "Koboldy",
+      "page": 48,
+      "text": "Mieszkańcy Podziemi\n\nKoboldy to pospolita rasa, którą spotkać można na niemal każdym lądzie Azeroth. Zamieszkują jaskinie, czasem całe ich sieci, tworząc przy tym podziemnie „królestwa”.\nCzasami, Większość Koboldów lęka się powierzchni i jej mieszkańców, dlatego nawet jeśli muszą opuścić podziemne domeny, rzadko zapuszczają się daleko od wejścia do nich.\nSą natomiast terytorialne, więc gdy inne rasy drążą w skałach swoje korytarze i kopalnie, mogą stać się one celem ataku masy podobnych do szczurów istot.\n\nKoboldy lękają się Ciemności. Cześć oddają Świecuni, która chroni ich od mroku podziemia. Świecunia towarzyszy każdemu Koboldowi, gdyż Ci dzierżą je na swoich głowach.\n\nRozmiar: mały [1-1,3 m]\nJęzyki: wspólny\nPrzynależność: Neutralne\nCechy rasowe: +3 STA, +2 PER, +2 STR, -2 INT\nZdolności rasowe:\n „Świecunia” – Kobold nie rozstaje się ze swoją\nŚwiecunią. Zawsze ma ją na swojej głowie. Kobold musi poświęcić przynajmniej 15 minut dzienne, na zaopatrzenie ją woskowiną ze swoich uszu. Jeśli Świecunia pali się, Kobold zyskuje 10 Odwagi. Na poziomie 1-wszym poznajesz 2 zdolności 1-wszego Kręgu z Księgi Ognia Maga, ale może z nich korzystać tylko, jeśli Świecunia się pali. Świecunia oświetla dodatkowo ciemności, stanowiąc punkt światła. Jeśli nie posiadasz zasobu Energii, wynosi ona 6+1/5 poziomu.\n „Lęk przed Ciemnością” – Świecunia Kobolda ma 10\npunktów „stabilności”. Jeśli płonie, na początku każdej tury odzyskuje 1 punkt. Kiedy Kobold otrzymuje obrażenia [nie w czasie, nie własne], Świecunia traci 1\npunkt. Utrata przytomności powoduje utratę 4 punktów.\nKiedy Świecunia zgaśnie, potrzeba 1 tury by ją rozpalić.\nRozpalona od nowa Świecunia ma 6 punktów stabilności.\nKobold otrzymuje modyfikatory, zależne od „stabilności”\nŚwiecuni: stabilność od 7 do 10: + 5% szansy na sukces akcji ofensywnych.; stabilność o wartościach od 3 do 6:\n+1/+1/+2 Ruchu; stabilność od 0 do 2: -10 Odwagi, a na początku każdej tury Kobold musi zdać test na Odwagę – jeśli nie zda, ucieka w panice (efekt „Strach”).\n Otrzymuje: „Spostrzegawczość (1)”"
+    },
+    {
+      "id": "race:eteryczni",
+      "kind": "race",
+      "name": "Eteryczni",
+      "page": 49,
+      "text": "Zgubieni przez pustkę\n\nTajemniczy, inteligentni Eteryczni są rzadko występującymi na Azeroth zbiegami ze swojej rodzimej planety K’aresh, która została zniszczona przez Władcę Pustki – Dimensiusa Pochłaniającego. Otworzył on niezliczone portale wokół planety, rozdzierając ją magią tajemną i pustką.\nŚmiertelnicy z K’aresh postawili barierę, która ochroniła ich przed śmiercią, jednak obdarła ich z ciała. Energia która przepełniła ich ciało, stała się ich siłą, zwiększając ich możliwości magiczne i inteligencję, niemal pozwalając na pokonanie Władcy. Owinęli się magicznymi więzami, umożliwiając życie jako istoty z energii. Z biegiem lat zmuszeni zostali do opuszczenia swojej planety, stając się krążącymi po galaktykach nomadami. Wykorzystając swoją zaawansowaną technologię i znajomość magii z dalekich zakątków kosmosu, stali się doskonałymi handlarzami.\nWiększością Eterycznych rządzą Książęta Nexusa z\nKonsorcjum – galaktycznej gildii kupieckiej. Eteryczny mają bardzo luźną moralność - dołączą się do dowolnej frakcji, o ile sprzyja to interesom ich gildii lub ich samym.\n\nRozmiar: średni [1,9-2,8 m]\nJęzyki: wspólny\nPrzynależność: Neutralne\nCechy rasowe: +3 CHA, +2 INT, +2 SPT, -2 STA\nZdolności rasowe:\n „Ciało z Energii” – Eteryczni nie mają ciała; składają się z czystej magii i bandaży trzymających ich kształt w\nryzach. Zyskują następujące cechy:\no Początkowe Życie Eterycznego zmniejsza się o 10.\nOtrzymuje za to dodatkowe Życie o wartości 1/3 SPT.\nJeśli nie posiadasz zasobu Energii (np. z powodu zdolności), co piąty poziom otrzymujesz +2 SPT\n[poziomy: 5, 10, 15, 20, 25].\no Nie możesz stać się Nieumarłym. Nie musisz oddychać ani spać. Musisz spożywać posiłki i pić.\no Możesz dostosowywać kształt i rozmiar swojego ciała (+- 40 cm).\n „Technomancja” – otrzymujesz oba bonusy poziomu 16\nze ścieżki „Zaklinacza Bojowego”. Jeśli zyskasz te bonusy na późniejszym etapie gry (ze ścieżki), zamiast tego otrzymasz +3 do dwóch wybranych cech i 1 PU.\n „Międzygwiezdni Handlarze” – możesz zidentyfikować jeden magiczny przedmiot w zasięgu 15 j. w 1 turę (maksymalnie poziomu Artefakt). Efektu można użyć 2\nrazy na dzień.\n Otrzymuje „Targowanie (1 i 2)” oraz „Mistycyzm (1)"
+    },
+    {
+      "id": "race:vulpera",
+      "kind": "race",
+      "name": "Vulpera",
+      "page": 49,
+      "text": "Mieszkańcy Piasków\n\nVulpera zamieszkiwali piaski Vol’dun przez pokolenia.\nZnani jako lud handlarzy i podróżników, Vulpera opanowali sztukę przetrwania w niegościnnym klimacie do granic możliwości. Przez setki lat koegzystowały w pokoju wraz ze współzamieszkującymi krainę Sethrakami, jednak imperialistyczne zapędy ich nowych przywódców sprawiły, że postanowili zniewolić lud lisków i wykorzystywać ich jako swoich niewolników. Vulpery o pasywnej naturze i braku scentralizowanego państwa, nie były w stanie obronić się przed agresorami."
+    },
+    {
+      "id": "origin:vulpera:voldunai",
+      "kind": "origin",
+      "name": "Voldunai",
+      "page": 49,
+      "parentId": "race:vulpera",
+      "text": "Dzięki swojemu sprytowi, wiele lisków uciekło z zasadzek Sethraków. Połączyli oni siły z innymi frakcjami przeciwnymi Cesarzowi Sethraków, takimi jak wyznawcy Akundy, „Wierni” Sethrakowie, którzy byli prześladowani przez Cesarskich „Niewiernych”, jak również z banitami z Imperium Zandalari, którzy walczyli na pustyni o przetrwanie. Razem, stawiają opór przeważającym liczebnie wrogom i wspomagają się w walce o surowce.\n\nRozmiar: mały [0,8-1,1 m]\nJęzyki: wspólny, zandali\nPrzynależność: Neutralne lub Horda\nCechy rasowe: +3 AGY, +2 PER\nZdolności rasowe:\n „Lis Pustyni”- zwiększa zasięg ruchów o +1/+1/+3.\n „Wszystko się upchnie” – zwiększa Maksymalne\nObciążenie o 4 j. Może przystosować swojego wierzchowca, by zwiększyć jego Udźwig Sprzętu o 25%.\n „Mistrzowie Przetrwania” - rozpoczyna z umiejętnością „Sztuka Przetrwania (3)”. Rzuty na „Sztukę Przetrwania” mogą się odbywać przy korzystaniu ze Zręczności albo Percepcji (zamiast Żywotności) Jeśli istota poświęci na odpoczynek przynajmniej 10 minut, otrzymuje dodatkowe maksymalne punkty Życia o wartości 1 + 1/5 poziomu + 1/20 AGY [nie kumulują się].\nZanikają one po 3 godzinach bez odpoczynku.\n Otrzymuje: „Targowanie (1)”"
+    },
+    {
+      "id": "race:zarodnikowce",
+      "kind": "race",
+      "name": "Zarodnikowce",
+      "page": 50,
+      "text": "Potomkowie Botaana\n\nZarodnikowce to dość prymitywna i łagodna rasa, posługująca się niespotykanym językiem, wywodząca się z Draenoru. Po zniszczeniu wielkiego Botaana, powstało wiele ras świadomych istot zbudowanych z roślin i grzybów.\nMłode zarodnikowców wyłaniają się z worków zarodnikowych, których największe zgromadzenie znajduje się w Bagnach Zangarmarsh, w Dolinie Rodnej. Ich stolica, Sporeggar, jest nieustannie zagrożona ze strony innych, agresywniejszych potomków Botaana lub w ostatnich latach ze strony nag Illidana. Ich przyjazne usposobienie pozwoliło im zyskać regularną pomoc od awanturników, którzy zapuścili się w odległe regiony strzaskanego Draenoru.\nAktualnie, Zarodnikowce oferują pomocne mikstury, grzyby i inne przedmioty w zamian za pomoc w obranianiu ich stolicy, jak i w jej rozbudowie.\n\nRozmiar: mały [0,8-1,1 m]\nJęzyki: wspólny, sporespeak\nPrzynależność: Neutralne\nCechy rasowe: +3 SPT, +2 AGY, +2 CHA, -2 STR\nZdolności rasowe:\n „Magia Zarodników”- zyskujesz dostęp do Wielkiej Księgi Grzybów. Otrzymujesz zdolność „Zgrzybiały Osobnik” z tej księgi, nawet jeśli nie spełniasz warunków, jednak Awanse liczą się dopiero od poziomu 8mego postaci. Nie możesz wykupić zdolności „Grzyb z Wnętrza” tej księgi.\nJeśli nie masz zasobu Energii, otrzymujesz go: wynosi 5+1/5 poziomu.\n „Znajomość botaniki”– zyskujesz zdolność „Herbalizm” z Księgi Tajemnic Alchemicznych.\n „Rozsianie zarodników” – za 0,5 tury, wyzwalasz falę usypiających zarodników. Wszystkie istoty w rozbłysku muszą wykonać test na „Uśpienie (0)”. Możesz użyć tego efektu raz na 10 tur, maksymalnie 3 razy dziennie.\n Otrzymuje: „Przekonywanie & Dyplomacja (1)”.\n\nBONUSY RASOWE"
+    },
+    {
+      "id": "race:niffeni",
+      "kind": "race",
+      "name": "Niffeni",
+      "page": 50,
+      "text": "Mieszkańcy podziemi\n\nNiffeni to rasa spotykana niemal wyłącznie w sieciach podziemnych jaskiń głęboko pod powierzchnią Azeroth.\nJako istoty podziemne mają one skrajnie słaby zmysł wzroku – rekompensują to jednak doskonałym węchem i możliwością wykrywania drgań twardych powierzchni. Ich wielkie szpony nie są szczególnie użyteczne jako broń w walce, jednak pozwalają na doskonałe kopanie – zarówno przez podłoża ziemiste, jak i litą skałę.\n\nNiffeni nie mają wielkiej miłości do złota czy innych surowców uważanych na powierzchni za szlachetne – ich skarbami są za to substancje o wyjątkowo silnych zapachach, które nazywają Smrodkami.\n\nRozmiar: mały [0,85-1,2 m]\nJęzyki: wspólny\nPrzynależność: Neutralne\nCechy rasowe: +3 PER, +2 STR, +2 STA, -2 AGY\nZdolności rasowe:\n „Ślepe jak krety” – istota otrzymuje karę -15 do wszystkich testów opartych wyłacznie na zmyśle wzroku.\nIstota staje się odporna na wszystkie efekty oślepienia (np. „Oślepiające Światło” Paladyna czy „Święte Słowo:\nBlask” Kapłana).\n „Twórca tuneli” – istota jest w stanie wykonywać stabilne tunele przy pomocy silnych łap. Czas wykonania tunelu zależy od kilku czynników (według tabeli).\n „Rzut smrodkiem” – istota może wykonać w cel rzut posiadanym w ekwipunku wyjątkowo śmierdzącym\nobiektem [typ: strzał; czas rzucania: 0,5 tury, zasięg:\n6+1/20 STR; szansa: 60+poziom] – akcja może się liczyć jako akcja „strzał” lub „inne”. Trafiony staje się wyjątkowo śmierdzący, otrzymując na 2+1/20 poziomu (Niffena) tury karę do sukcesu akcji o wartości -10+1/5\npoziomu (Niffena). Efekt nie może być oczyszczony.\nDodatkowo, ślad zapachu utrzymuje się na celu, zapewniając Niffenowi bonus +20 do testów na „Sztukę Przetrwania” i „Spostrzegawczość” w celu tropienia i wykrycia celu na okres 1 dnia (lub krócej, jeśli cel się umyje – ocenia Mistrz Gry).\n Otrzymuje „Sztuka przetrwania (1)”."
+    }
+  ]
+}

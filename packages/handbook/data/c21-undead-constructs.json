@@ -1,0 +1,745 @@
+{
+  "chunkId": "c21-undead-constructs",
+  "pageStart": 225,
+  "pageEnd": 247,
+  "entries": [
+    {
+      "id": "creature:ozywione_zwloki",
+      "kind": "creature",
+      "name": "OŻYWIONE ZWŁOKI",
+      "page": 225,
+      "group": "NIEUMARLI",
+      "text": "Życie: 10 [istota średnia]\nPancerz: 2\nAtak podstawowy: 1d6+2 [fizyczne] 50%\nZasięg Ruchu: 2/3/- [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 1\nSzansa na:\nUnik: 35\nParada: 35\nWytrzymałość: 50\nKoncentracja: 20\nSpostrzegawczość: 10\nUkrycie: 20\nOdwaga: pewne\nEfekty pasywne:\n Szansa na Blok: 15%\n Sterta Kości – po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n30\n30\n15\n20\n10\n5\n10\n5\nPrzywoływane przez: Ożywienie Zwłok (Czarna Księga Śmierci), Ożywienie Zwłok (Zakazana Księga Nekromancji)",
+      "size": "średnia",
+      "stats": {
+        "WS": "30",
+        "BS": "-",
+        "STR": "30",
+        "AGY": "15",
+        "STA": "20",
+        "PER": "10",
+        "INT": "5",
+        "SPT": "10",
+        "CHA": "5"
+      }
+    },
+    {
+      "id": "creature:szkielet_rozrywacz",
+      "kind": "creature",
+      "name": "SZKIELET ROZRYWACZ",
+      "page": 225,
+      "group": "NIEUMARLI",
+      "text": "Życie: 14 [istota średnia]\nPancerz: 2\nAtak podstawowy: 1d6+2 [fizyczne] 60%\nZasięg Ruchu: 3/5/- [bonus do obrażeń Szarży: +2]\nAkcje reakcji: 1\nSzansa na:\nUnik: 35\nParada: 45\nWytrzymałość: 50\nKoncentracja: 20\nSpostrzegawczość: 15\nUkrycie: 20\nOdwaga: pewne\nEfekty pasywne:\n Szansa na Blok: 15%\n Natarcie Oburącz – po zaatakowaniu celu, może wykonać dodatkowy cios bronią trzymaną w drugiej ręce, jednak z szansą zmniejszoną o -20.\n Rozerwanie – w momencie śmierci lub po skończeniu czasu przywołania, szkielet wybucha, zadając wszystkim istotom wokół siebie 1d4+2 punktów prawdziwych obrażeń (natychmiastowe).\n Sterta Kości – po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n40\n35\n25\n25\n15\n5\n10\n5\nPrzywoływane przez: Armia Szkieletów",
+      "size": "średnia",
+      "stats": {
+        "WS": "40",
+        "BS": "-",
+        "STR": "35",
+        "AGY": "25",
+        "STA": "25",
+        "PER": "15",
+        "INT": "5",
+        "SPT": "10",
+        "CHA": "5"
+      }
+    },
+    {
+      "id": "creature:szkielet_mag",
+      "kind": "creature",
+      "name": "SZKIELET MAG",
+      "page": 226,
+      "group": "NIEUMARLI",
+      "text": "Życie: 12 [istota średnia]\nPancerz: 2\nAtak podstawowy: 1d4+1 [fizyczne] 50%\nZasięg Ruchu: 2/3/- [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 1\nSzansa na:\nUnik: 40\nParada: 35\nWytrzymałość: 50\nKoncentracja: 40\nSpostrzegawczość: 20\nUkrycie: 25\nOdwaga: pewne\nEfekty pasywne:\n Szansa na Blok: 15%\n Magia Zmarłych – istota posiada pulę 6 punktów Energii. Regeneruje 1 punkt Energii za każdą minutę poza walką.\n Pocisk Mrozu – wystrzeliwuje w cel pocisk mrożący krew w żyłach, zadając 1d8+3 obrażeń, oraz\nspowalniając go. [Typ: pocisk, spowolnienie (1,1); Czas rzucania: 1 tura; Koszt: 1 Energii; Zasięg: 8 j.;\nSzansa: 55%]\n Zbezczeszczona Posługa – Szkielet Mag może przywrócić [jedynie] przywołującemu 1d4+1 Życia i\nEnergii. [Typ: natychmiastowe; Czas rzucania: 1 tura; Koszt: 3 Energii; Zasięg: 8 j.; Szansa: pewne]\n Aura Posłuszeństwa – zwiększa szansę na akcje wszystkich innych istot przywołanych pod kontrolą osoby przywołującej Szkieleta Maga o +5 [może się kumulować].\n Sterta Kości – po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n30\n30\n18\n22\n20\n15\n20\n10\nPrzywoływane przez: Armia Szkieletów",
+      "size": "średnia",
+      "stats": {
+        "WS": "30",
+        "BS": "-",
+        "STR": "30",
+        "AGY": "18",
+        "STA": "22",
+        "PER": "20",
+        "INT": "15",
+        "SPT": "20",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:ozywiona_reka",
+      "kind": "creature",
+      "name": "OŻYWIONA RĘKA",
+      "page": 226,
+      "group": "NIEUMARLI",
+      "text": "Życie: 5 [istota mała]\nAtak podstawowy: 1d4 [fizyczne] 30%\nZasięg Ruchu: 4/-/Zasięg Rzutu: 6 j.\nAkcje reakcji: 1\nSzansa na:\nUnik: 30\nParada: 15\nWytrzymałość: 30\nKoncentracja: 10\nSpostrzegawczość: 20\nUkrycie: 40\nOdwaga: pewne\nEfekty pasywne:\n Przywołujący może wydawać mentalne polecenia dłoni, o ile znajduje się ona w zasięgu 1/20 INT km.\nJeśli ręka oddali się na większą odległość, będzie wykonywać ostatnie wydane polecenia.\n Zwinne palce – Ożywiona ręka ma 45% szansy na „Kuglarstwo”. Gdy Ożywiona Ręka rzuca na „Kuglarstwo”, rzuca dwukrotnie i wybiera lepszy wynik.\n Lewitacja – przywołujący może aktywnie kontrolować Ożywioną Rękę swoją magią, by unieść ją w powietrze. Lewitując, ręka może oddalić się na maksymalnie 1/2 INT metrów od przywołującego. [typ:\npodtrzymywane, natychmiastowe, czas rzucania: 1 tura; koszt: 2 Energii (za każdą turę)]\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n25\n15\n30\n10\n5\n5\n10\n5\nPrzywoływane przez: Ożywiona Ręka",
+      "size": "mała",
+      "stats": {
+        "WS": "25",
+        "BS": "-",
+        "STR": "15",
+        "AGY": "30",
+        "STA": "10",
+        "PER": "5",
+        "INT": "5",
+        "SPT": "10",
+        "CHA": "5"
+      }
+    },
+    {
+      "id": "creature:wierny_zmarly",
+      "kind": "creature",
+      "name": "WIERNY ZMARŁY",
+      "page": 227,
+      "group": "NIEUMARLI",
+      "text": "Życie: 20 [istota średnia]\nAtak podstawowy: 1d8+3 [magiczne], 55%\nSzansa na trafienie krytyczne: 15%\nOdporność na magię: 3\nZasięg ruchu: 3/5/8 [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 1\nSzansa na:\nUnik: 33\nParada: 45\nWytrzymałość: 40\nKoncentracja: 66\nSpostrzegawczość: 35\nUkrycie: 30\nOdwaga: pewne\nEfekty pasywne:\n Odporność na Spowolnienie i Spętanie\n Eteryczna Forma – otrzymuje jedynie 50% obrażeń ze źródeł fizycznych.\n Magia Zmarłych – istota posiada pulę 6 punktów Energii. Nie regeneruje ona Energii będąc przywołaną.\nZdolności aktywne:\n Dotyk Grobu – wykonuje w cel uderzenie, które przelewa w niego energię zaświatów. Zadaje mu obrażenia przebijające o wartości 1d6+2. [Typ: uderzenie; Czas rzucania: 1 tura; Koszt: 3 Energii; Szansa: 91%]\n Opieka z Zaświatów – kiedy jeden z żyjących sprzymierzeńców Wiernego Zmarłego ma stracić przytomność, Wierny Zmarły może jako darmową reakcję zamienić się obecną wartością Życia z owym sojusznikiem. Niezależnie od jej sukcesu Wierny Zmarły znika z pola walki, wracając do zaświatów. [Typ:\nreakcja; Czas rzucania: darmowa reakcja; Koszt: 3 Energii; Zasięg: 10 j., Szansa: 91%]\n\nWS\nBS\nSTR\nAGY\nSTA\n35\n15\n32\n22\n34\nPrzywoływany przez: Wsparcie Poległych (Strażnik Umarłych)\n\nPER\n25\n\nINT\n20\n\nSPT\n60\n\nCHA\n20",
+      "size": "średnia",
+      "stats": {
+        "WS": "35",
+        "BS": "15",
+        "STR": "32",
+        "AGY": "22",
+        "STA": "34",
+        "PER": "25",
+        "INT": "20",
+        "SPT": "60",
+        "CHA": "20"
+      }
+    },
+    {
+      "id": "creature:upiorna_maska",
+      "kind": "creature",
+      "name": "UPIORNA MASKA",
+      "page": 227,
+      "group": "NIEUMARLI",
+      "text": "Życie: 10 [istota mała]\nPancerz: 3\nOdporność na magię: 2\nZasięg ruchu: 3/-/Akcja reakcji: 1\nSzansa na:\nUnik: 45\nParada: 20\nWytrzymałość: 35\nKoncentracja: 25\nSpostrzegawczość: 50\nUkrycie: 30\nOdwaga: pewne\nEfekty pasywne:\n Odporność na Spętanie, Ogłuszenie, Wyciszenie,\nSpowolnienie, Strach\nZdolności aktywne:\n Promień z oczu – strzela promieniem z magii krwi, wzbudzając strach w celu i zadając 1d4+1 obrażeń\nprzebijających. [Typ: natychmiastowe, strach (-20); Czas rzucania: 1 tura; Szansa: 50%, Zasięg 3j.]\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n5\n5\n10\n20\n30\n40\n10\n40\n10\nPrzywoływana przez: Krwawe Duchy",
+      "size": "mała",
+      "stats": {
+        "WS": "5",
+        "BS": "5",
+        "STR": "10",
+        "AGY": "20",
+        "STA": "30",
+        "PER": "40",
+        "INT": "10",
+        "SPT": "40",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:mikro_mumia",
+      "kind": "creature",
+      "name": "MIKRO-MUMIA",
+      "page": 228,
+      "group": "NIEUMARLI",
+      "text": "Życie: 12 [istota mała]\nPancerz: 1\nOdporność na magię: 2\nAtak podstawowy: 1d4+1 [fizyczne], 45%\nZasięg ruchu: 3/-/Akcje reakcji: 1\nSzansa na:\nUnik: 33\nParada: 33\nWytrzymałość: 43\nKoncentracja: 42\nSpostrzegawczość: 15\nUkrycie: 33\nOdwaga: pewne\nEfekty pasywne:\n Odrodzenie– kiedy Życie istoty spada do 0, jej Życie zostaje ustawione na 1d8+2. Efekt może wystąpić maksymalnie 1 raz na dobę.\nZdolności aktywne:\n Błogosławieństwo Starożytnych – za 0,5 tury (akcja typu natychmiastowe) istota może wzmocnić wybranego sojusznika, zapewniając mu +1 do wszystkich zadanych obrażeń do końca jego najbliżej tury (nie kumuluje się).\nJest to akcja pewna.\nWS\nBS\nSTR\nAGY\nSTA\n33\n10\n14\n22\n33\nPrzywołane przez: Zmumifikowani Strażnicy (Dziedzic Starożytnych)\n\nPER\n22\n\nINT\n12\n\nSPT\n32\n\nCHA\n12",
+      "size": "mała",
+      "stats": {
+        "WS": "33",
+        "BS": "10",
+        "STR": "14",
+        "AGY": "22",
+        "STA": "33",
+        "PER": "22",
+        "INT": "12",
+        "SPT": "32",
+        "CHA": "12"
+      }
+    },
+    {
+      "id": "creature:czcigodna_mumia",
+      "kind": "creature",
+      "name": "CZCIGODNA MUMIA",
+      "page": 228,
+      "group": "NIEUMARLI",
+      "text": "Życie: 32 [istota duża]\nPancerz: 1\nOdporność na magię: 2\nAtak podstawowy: 1d10+4 [fizyczne], 70%\nZasięg ruchu: 5/-/Akcje reakcji: 2\nSzansa na:\nUnik: 57\nParada: 60\nWytrzymałość: 66\nKoncentracja: 60\nSpostrzegawczość: 47\nUkrycie: 47\nOdwaga: pewne\nEfekty pasywne:\n Odrodzenie– kiedy Życie istoty spada do 0, jej Życie zostaje ustawione na 2d8+4. Efekt może wystąpić maksymalnie 1 raz na dobę.\n Starożytny Zapał– istota może wykonać swoje akcje w turze w której jest przywołana. Akcje „Ruch” nie generują ataków okazji.\n Życie dla Króla– kiedy Życie istoty ma zostać obniżone do 0, przywołująca ją postać zostaje uzdrowiona za 3d4 punktów Życia.\nWS\nBS\nSTR\nAGY\nSTA\n50\n32\n46\n45\n56\nPrzywołane przez: Zmumifikowani Strażnicy (Dziedzic Starożytnych)\n\nPER\n35\n\nINT\n16\n\nSPT\n50\n\nCHA\n27",
+      "size": "duża",
+      "stats": {
+        "WS": "50",
+        "BS": "32",
+        "STR": "46",
+        "AGY": "45",
+        "STA": "56",
+        "PER": "35",
+        "INT": "16",
+        "SPT": "50",
+        "CHA": "27"
+      }
+    },
+    {
+      "id": "creature:kosciany_wierzchowiec",
+      "kind": "creature",
+      "name": "KOŚCIANY WIERZCHOWIEC",
+      "page": 229,
+      "group": "NIEUMARLI",
+      "text": "Życie: 25\nAtak podstawowy: 1d8+3 [fizyczne], szansa odpowiadająca typowi wierzchowca +5\nZasięg ruchu: odp. typowi wierzch.\nAkcje reakcji: 1\nSzansa na Unik: odp. typowi wierzch. +5\nSzansa na Paradę: odp. typowi wierzch. +5\nSzansa na Wytrzymałość: odp. typowi wierzch. +5\nSzansa na Koncentrację: odp. typowi wierzch. +5\nSzansa na Spostrzegawczość: odp. typowi wierzch. +5\nOdwaga: pewne\nUdźwig: odp. typowi wierzch. -1 j.\nKondycja: ∞\nNajcięższy pancerz: odp. typowi wierzch.\nEfekty pasywne:\n Drugie życie – posiada wszystkie efekty pasywne odpowiednie dla typu wierzchowca, jakim było stworzenie za życia. Podstawowe statystyki są równe odpowiadającemu typowi wierzchowca z bonusem +5.\n Sterta Kości – po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie.\nWS\nBS\nSTR\nAGY\nSTA\nX+5\nX+5\nX+5\nX+5\nX+5\nPrzywołane przez: Kościany Wierzchowiec\n\nPER\nX+5\n\nINT\nX+5\n\nSPT\nX+5\n\nCHA\nX+5",
+      "stats": {
+        "WS": "X+5",
+        "BS": "X+5",
+        "STR": "X+5",
+        "AGY": "X+5",
+        "STA": "X+5",
+        "PER": "X+5",
+        "INT": "X+5",
+        "SPT": "X+5",
+        "CHA": "X+5"
+      }
+    },
+    {
+      "id": "creature:swietlista_studnia",
+      "kind": "creature",
+      "name": "ŚWIETLISTA STUDNIA",
+      "page": 230,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 5+poziom [obiekt mały]\nUzdrowienie: 1d6+1/20 CHA [1 tura]\nSzansa na uzdrowienie: pewne\nPancerz: 2, Odporność na magię: 6\nAkcje reakcji: Zasięg ruchu: Efekty pasywne:\n Aura Słońca – zwiększa Odporność na Magię wszystkich istot sprzymierzonych w promieniu do 5 j.\no +1.\n Nie wykonuje testów na „Unik” i „Paradę”.\nAutomatycznie zdaje testy na „Odwagę”,\n„Koncentrację” i „Wytrzymałość”.\nWS\nBS\nSTR\nAGY\nSTA\nPrzywoływana przez: Świetlista Studnia\n\nPER\n-\n\nINT\n-\n\nSPT\n-\n\nCHA\n-",
+      "size": "mały",
+      "stats": {
+        "WS": "-",
+        "BS": "-",
+        "STR": "-",
+        "AGY": "-",
+        "STA": "-",
+        "PER": "-",
+        "INT": "-",
+        "SPT": "-",
+        "CHA": "-"
+      }
+    },
+    {
+      "id": "creature:totemiczny_golem",
+      "kind": "creature",
+      "name": "TOTEMICZNY GOLEM",
+      "page": 230,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 20 + życie złączonych Totemów [istota bardzo duża]\nAtak podstawowy: 1d10+6 [fizyczne], 70%\nSzansa na trafienie krytyczne: 18%\nPancerz: 5\nOdporność na magię: 3\nZasięg ruchu: 3/5/7 [bonus do obrażeń Szarży: +3]\nAkcje reakcji: 2\nSzansa na:\nUnik: 22\nParada: 44\nWytrzymałość: 77\nKoncentracja: 66\nSpostrzegawczość: 44\nUkrycie: 11\nOdwaga: 66\nEfekty pasywne:\n Kiedy ataki podstawowe tej istoty zostaną zniweczone przy pomocy „Parady” lub „Bloku”, cel i tak otrzymuje połowę wartości obrażeń.\n Golem posiada efekty wszystkich Totemów, z których został stworzony.\n Wielka Maczuga – jeśli w skład Totemicznego Golema wchodzi „Totem Podniebny”, Golem może używać go jako maczugi, co zwiększa obrażenia ataku podstawowego do 2d8+6.\n Totemiczny Cykl – „Wzmocnienie totemów” może przedłużyć działanie Totemicznego Golema, jednak pojedynczy Golem może zostać objęty tą zdolnością do (1/20 SPT Szamana) razy.\nWS\nBS\nSTR\nAGY\n40\n30\n60\n20\nPrzywoływany przez: talent „Totemiczny Golem”\n\nSTA\n80\n\nPER\n40\n\nINT\n16\n\nSPT\n60\n\nCHA\n16",
+      "size": "bardzo\nduża",
+      "stats": {
+        "WS": "40",
+        "BS": "30",
+        "STR": "60",
+        "AGY": "20",
+        "STA": "80",
+        "PER": "40",
+        "INT": "16",
+        "SPT": "60",
+        "CHA": "16"
+      }
+    },
+    {
+      "id": "creature:golem_kuzni",
+      "kind": "creature",
+      "name": "GOLEM KUŹNI",
+      "page": 231,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 28 [istota średnia]\nAtak podstawowy: 1d10+4 [fizyczne], 60%\nPancerz: 5\nZasięg ruchu: 3/7/- [bonus do obrażeń Szarży: +1d6]\nAkcje reakcji: 1\nSzansa na:\nUnik: 30\nParada: 55\nWytrzymałość: 91\nKoncentracja: 91\nSpostrzegawczość: 20\nUkrycie: 20\nOdwaga: pewne\nEfekty pasywne:\n Odporność na Spętanie. Spowolnienie i Uśpienie.\n Metaliczna Szarża – Istota nie posiada Kondycji.\nMoże wykonywać akcję „Szarża” nie częściej niż raz na 3 tury.\n Aura Gorąca – wszystkie istoty sprzymierzone\nGolemowi w promieniu do 3 j., zyskują odporność na Spętanie.\n Dezaktywacja – po pokonaniu Golem zostaje dezaktywowany. Można naprawić jego uszkodzenia i aktywować go poprzez pracę w kuźni przez 4 godziny. Jeśli Golem otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\n40\n15\n40\n20\n50\n20\n20\n15\nPrzywoływany przez: Golem Kuźni (Kleryk Kuźni), Krasnoludzkie Wynalazki (Krasnoludzka Inżynieria)\n\nCHA\n10",
+      "size": "średnia",
+      "stats": {
+        "WS": "40",
+        "BS": "15",
+        "STR": "40",
+        "AGY": "20",
+        "STA": "50",
+        "PER": "20",
+        "INT": "20",
+        "SPT": "15",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:tytaniczny_konstrukt",
+      "kind": "creature",
+      "name": "TYTANICZNY KONSTRUKT",
+      "page": 231,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 20 [istota średnia]\nPancerz: 4\nAtak podstawowy: 1d8+4 [fizyczne], 60%\nZasięg ruchu: 3/5/- [bonus do obrażeń Szarży: +1d4]\nAkcje reakcji: 1\nSzansa na:\nUnik: 22\nParada: 50\nWytrzymałość: 80\nKoncentracja: 60\nSpostrzegawczość: 15\nUkrycie: 25\nOdwaga: pewne\nEfekty pasywne:\n Odporność na Spętanie, Spowolnienie i Uśpienie.\n Kamienna Szarża – Istota nie posiada Kondycji. Może wykonać jednak akcję „Szarża” nie częściej niż raz na 3\ntury.\n Dezaktywacja - po pokonaniu, Golem zostaje dezaktywowany. Można naprawić go i aktywować poprzez pracę przez 1 godzinę (test na Majsterkowanie z kara -20) . Jeśli Golem otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie niszczony.\nZdolności aktywne:\n Protokół Bezpieczeństwa - Golem otacza się osłoną z magii tajemnej, której wartość wynosi 10 punktów.\nEfektu można użyć raz na godzinę. [typ: natychmiastowe; Czas rzucania: 0,5 tury, Szansa: pewne]\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n50\n10\n45\n20\n50\n15\n30\n20\nPrzywoływany przez: Moc Opiekunów (Kapłan Tytanów)",
+      "size": "średnia",
+      "stats": {
+        "WS": "50",
+        "BS": "10",
+        "STR": "45",
+        "AGY": "20",
+        "STA": "50",
+        "PER": "15",
+        "INT": "-",
+        "SPT": "30",
+        "CHA": "20"
+      }
+    },
+    {
+      "id": "creature:tytaniczny_kolos",
+      "kind": "creature",
+      "name": "TYTANICZNY KOLOS",
+      "page": 232,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 90 [istota ogromna (4x4 j.)]\nPancerz: 3\nOdporność na magię: 1\nAtak podstawowy: 1d12+6 [fizyczne], 75%\nSzansa na trafienie krytyczne: 24%\nZasięg ruchu: 4/6/- [bonus do obrażeń Szarży: +2d4]\nAkcje reakcji: 2\nSzansa na:\nUnik: 40\nParada: 50\nWytrzymałość: 91\nKoncentracja: 80\nSpostrzegawczość: 45\nUkrycie: 15\nOdwaga: pewne\nEfekty pasywne:\n Odporność na Spętanie, Spowolnienie, Uśpienie,\nWyciszenie i Ogłuszenie\n Większa Kamienna Szarża – Istota nie posiada\nKondycji. Może wykonać jednak akcję „Szarża” nie częściej niż raz na 2 tury.\n Edykty Mistrza Ra – zwiększa obrażenia o dodatkowe 1d4 przeciwko Żywiołakom i istotom Pustki.\n Istota zrodzona z magii – istotę można leczyć zdolnościami tak jak istotę organiczną.\nZdolności aktywne:\n Tarcza Stwórców - Kolos otacza się osłoną z magii tajemnej, której wartość wynosi 10d4 punktów.\nEfektu można użyć raz na dzień. [typ: natychmiastowe; Czas rzucania: 0,5 tury; Szansa: pewne]\n Promień Dekonstrukcji – Kolos wystrzeliwuje z dłoni promień Energii, który zadaje obrażenia o wartości 3d4+3 [Magia Tajemna] celowi w zasięgu. Zdolność może zadawać obrażenia krytyczne.\n[Typ: pocisk; Czas rzucania: 0,5 tury; Zasięg: 15; Szansa: 70%]\nWS\nBS\nSTR\nAGY\nSTA\n45\n36\n68\n32\n90\nPrzywoływany przez: Tytaniczny Kolos (Dziedzic Starożytnych)\n\nPER\n50\n\nINT\n40\n\nSPT\n80\n\nCHA\n50",
+      "size": "ogromna (4x4 j.)",
+      "stats": {
+        "WS": "45",
+        "BS": "36",
+        "STR": "68",
+        "AGY": "32",
+        "STA": "90",
+        "PER": "50",
+        "INT": "40",
+        "SPT": "80",
+        "CHA": "50"
+      }
+    },
+    {
+      "id": "creature:mech_sterowany",
+      "kind": "creature",
+      "name": "MECH STEROWANY",
+      "page": 233,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 40 [istota duża]\nAtak podstawowy: 1d12+2 [fizyczne], 50%\nPancerz: 5\nZasięg ruchu: 4/7/9 [bonus do obrażeń Szarży: +1d6]\nAkcje reakcji: 1\nSzansa na:\nUnik: 20\nParada: 30\nWytrzymałość: 91\nKoncentracja: 91\nSpostrzegawczość: 20\nUkrycie: 15\nOdwaga: pewne\nEfekt pasywny:\n Odporność na Spętanie i Spowolnienie.\n Pełny bak - Istota nie posiada Kondycji. Może wykonać jednak akcję „Szarża” oraz „Bieg” nie częściej niż raz na 2 tury.\n Rozbudowa – możesz dostosować wielkość Mecha skonstruować go o 1 rozmiar mniejszego lub większego, wykorzystując o 3x żelaza mniej/więcej.\nPrzeróbka już istniejącego Mecha wymaga 1 Kryształu Magicznego, 3h czasu, oraz zużywa 3x Żelaza (zwiększenie)/dostarcza 2x Żelaza (zmniejszenie).\n Dezaktywacja – po pokonaniu Mech zostaje dezaktywowany. Można naprawić jego uszkodzenia i aktywować go poprzez użycie 2x żelaza, 1 punktu przygotowania oraz 4 godzin pracy. Jeśli Golem otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.\n Sterowanie manualne – Mech porusza się samodzielnie, jednak można go również pilotować i korzystać z niego jako wierzchowca, o ile istota jest co najmniej o rozmiar mniejsza niż Mech. Jeśli pilotujący posiada Majsterkowanie (4), Mech zyskuje odporność na Wyciszenie, Ogłuszenie oraz bonus +20 do ataku podstawowego, Uniku i Parady.\n Tryb awaryjny – jeśli Mech spadnie poniżej 10 Życia, Mech może wykonać natychmiastową akcję typu „Ruch” oraz otrzymać 6 Osłony.\nZdolności aktywne (można korzystać wyłącznie podczas pilotowania!):\n Chwytak – przy kolejnym ataku podstawowym, Mech zada obrażenia prawdziwe oraz spróbuje pochwycić cel, o ile jest średni lub mniejszy. Wówczas, cel nie może wykonywać żadnych akcji oraz reakcji, poza próbą wydostania się (test na „Atletykę”, 0,5 tury). W przypadku celów większych niż średni, cel może wykonywać akcje normalnie, poza akcjami typu „Ruch” oraz „Unik” do momentu uwolnienia. Gdy Mech trzyma istotę, nie może wykonywać ataków podstawowych, a gdy trzyma istotę większą niż średnia, nie może również wykonywać akcji typu „Ruch”. Istota może być trzymana maksymalnie 2 tury. Celowe zwolnienie uchwytu trwa 0,5 tury Mecha. Można użyć raz na godzinę na\ncel. [Typ: wzmocnienie ataku, Czas rzucania: 0,5 tury, Szansa: pewne]\n Wyjście Ewakuacyjne – możesz ewakuować się z Mecha używając katapultującego siedzenia. Powoduje natychmiastowe zejście z wierzchowca i przemieszczenie pilota o 3 j. w wybranym przez niego kierunku. Liczy się jako Spadanie z wierzchowca. [Typ: inne, czas trwania: darmowe, szansa: pewne]\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n40\n25\n50\n20\n60\n15\n10\n10\n10\nPrzywoływany przez: Cudo Techniki (Technomanta)",
+      "size": "duża",
+      "stats": {
+        "WS": "40",
+        "BS": "25",
+        "STR": "50",
+        "AGY": "20",
+        "STA": "60",
+        "PER": "15",
+        "INT": "10",
+        "SPT": "10",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:ozywiona_zbroja",
+      "kind": "creature",
+      "name": "OŻYWIONA ZBROJA",
+      "page": 234,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 20 [rozmiar średni]\nAtak podstawowy: zależne od używanej broni [fizyczne], 40%\nSzansa na trafienie krytyczne: 10%\nPancerz: suma pancerza elementów zbroi\nZasięg Ruchu: 2/3/6 [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 2\nKondycja: 3\nSzansa na:\nUnik: 25\nParada: 35\nWytrzymałość: 50\nKoncentracja: 35\nSpostrzegawczość: 15\nUkrycie: 10\nOdwaga: pewne\nEfekty pasywne:\n Ożywiona przy pomocy magii – efekty, które niszczą punkty Energii celu, zadają zamiast tego tej istocie obrażenia prawdziwe.\n Zbroja Rycerza – Ożywiona Zbroja może zostać wyposażona w bronie do walki wręcz, jak również tarczę – modyfikator obrażeń broni zostaje zamieniony na +1/20 SPT (Maga) [broń jednoręczna] lub +1/10 SPT (Maga) [broń dwuręczna]. W zależności od zestawu broni na wyposażeniu, Ożywiona Zbroja zyskuje jeden z 3 efektów:\n- 1 broń dwuręczna – jeśli Mag użył w ciągu tury co najmniej 6 Energii, kolejny atak podstawowy Zbroi (w tej lub kolejnej turze) zada dodatkowo 1d4+1 obrażeń [Magia Tajemna];\n- 2 bronie jednoręczne – po zaatakowaniu celu korzystając z broni jednoręcznej, może wykonać dodatkowy atak bronią trzymaną w drugiej ręcej. Jeśli oba ataki trafiły w cel [wykonany był rzut na obrażenia], Zbroja przywraca Magowi 2 punkty Energii;\n- 1 broń jednoręczna i tarcza – jeśli w ciagu swojej tury postać nie przemieściła się, zyskuje ona do końca swojej następnej tury bonus +5 do szansy na „Paradę” i „Blok”, jak również osłonę o wartości 1d4+2. Efekty nie kumulują się.\n Magia ożywionego pancerza – zbroja może czerpać korzyści z efektów pasywnych zapewnianych przez poszczególne elementy pancerza (głowa, tułów, ręce, nogi), jak również do tych z używanej przez nią broni i/lub tarczy. Zbroja czerpie również bonusy z zapewnianych przez nie Cech – za każde 5 punktów zapewniane przez ekwipunek, zyskuje następujący bonus:\n- STR - +1 Życia, +1 Kondycji, +1 do szansy na „Paradę”.\n- AGY - +2 do szansy na „Unik” i „Paradę”, +3 do szansy na „Ukrycie”;\n- STA - +0,5 Pancerza;\n- INT - +4 szansy na sukces ataku podstawowego;\n- SPT - +3 Życia;\n- PER - +2% szansy na trafienie krytyczne, +3 do szansy na „Spostrzegawczość”;\n- CHA - +3 szansy na „Wytrzymałość” i „Koncentrację”.\nBonusy do Cech sumują się również z bazowymi Cechami Ożywionej Zbroi w celu wyliczania szansy na ewentualne umiejętności podstawowe – Zbroja może wykonywać jedynie umiejętności podstawowe opierające się na STR, AGY i STA.\nZdolności aktywne (Maga):\n Ożywienie Zbroi – ożywienie Zbroi wymaga 4 elementów Pancerza (głowa, tułów, ręce, nogi), jak również 1 Kryształu Magicznego, 1 godziny czasu i 4 maksymalnej Energii Maga (Energia wraca do normy gdy Zbroja ginie). Wymiana pojedynczego elementu pancerza na inny lub ponowne ożywienie wcześniej zniszczonej Ożywionej Zbroi (spadek Życia zbroi do <=0) wymaga jedynie 10 minut i 1 j.\nPyłu Magicznego.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n35\n10\n30\n15\n40\n15\nPrzywoływany przez: Ożywiona Zbroja (Arkaniczny Animator)",
+      "size": "średni",
+      "stats": {
+        "WS": "35",
+        "BS": "10",
+        "STR": "30",
+        "AGY": "15",
+        "STA": "40",
+        "PER": "15",
+        "INT": "-",
+        "SPT": "-",
+        "CHA": "-"
+      }
+    },
+    {
+      "id": "creature:mecha_zwierzak",
+      "kind": "creature",
+      "name": "MECHA-ZWIERZAK",
+      "page": 235,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 15 [rozmiar mały]\nAtak podstawowy: 1d4 [fizyczne], 20%\nPancerz: 3\nZasięg ruchu: 4/6/8 [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 1\nSzansa na:\nUnik: 30\nParada: 15\nWytrzymałość: 40\nKoncentracja: 20\nSpostrzegawczość: 40\nUkrycie: 50\nOdwaga: pewne\nEfekt pasywny:\n Istota nie posiada Kondycji. Może wykonać akcję „Szarża” i „Bieg” nie częściej niż raz na 2 tury.\n Dezaktywacja – po pokonaniu Mecha-Zwierzak zostaje dezaktywowany. Można naprawić jego uszkodzenia i aktywować go poprzez użycie 1 Złomu, oraz 15-1/10 INT minut pracy. Jeśli MechaZwierzak otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.\n Procesor – Mecha-Zwierzak może przyjmować wypowiedziane na głos komendy twoje, lub innych autoryzowanych istot. Po wykonaniu komendy, o ile nie zostanie poinstruowany inaczej, wróci do właściciela. Wydanie komendy w trakcie walki zajmuje 0,5 tury.\n Dysk pamięci – Mecha-Zwierzak posiada zmysł wzroku i słuchu – przechowuje przetworzone informacje z ostatnich 7 dni. Po tym czasie, pamięć zaczyna się nadpisywać. Mecha-Zwierzak zawsze pamięta jednak swojego właściciela (chyba, że informacja ta zostanie celowo usunięta).\n Ograniczony informator – Mecha-Zwierzak nie ma możliwości mowy. Wbudowane moduły mogą jedynie wydawać dźwięki przypominające stworzone zwierzę. Mecha-Zwierzak może jednak przytakiwać i zaprzeczać na zadane pytania.\nWS\nBS\nSTR\n20\n12\nPrzywoływany przez: Mecha-Zwierzak\n\nAGY\n30\n\nSTA\n25\n\nPER\n30\n\nINT\n10\n\nSPT\n10\n\nCHA\n10",
+      "size": "mały",
+      "stats": {
+        "WS": "20",
+        "BS": "-",
+        "STR": "12",
+        "AGY": "30",
+        "STA": "25",
+        "PER": "30",
+        "INT": "10",
+        "SPT": "10",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:zyrokopter",
+      "kind": "creature",
+      "name": "ŻYROKOPTER",
+      "page": 236,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 35 [rozmiar duży]\nPancerz: 4\nZasięg ruchu: 4/-/12\nEfekt pasywny:\n Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.\n Pojazd – Liczy się jako wierzchowiec. Może pomieścić 2 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Jako pojazd, nie może wykonywać żadnych reakcji i samodzielnych akcji.\n\n\nLot – Żyrokopter ma zdolność do lotu. Jeśli nie jest w trakcie lotu, pierwszą akcją Żyrokoptera jaką musi wykonać jest podniesienie się do lotu (akcja „Ruch” w górę). Akcja „Bieg” nie zabiera kondycji, ale wymaga zdania testu na „Jeździectwo” lub „Majsterkowanie” – w przypadku porażki, Żyrokopter wykonuje standardowe 2 akcje „Ruch” i otrzymuje 1d4+1 obrażeń prawdziwych.\n Dezaktywacja – po pokonaniu Żyrokopter zostaje zdezelowany. Jeśli jest w trakcie lotu, w swojej turze zaczyna spadać z prędkością 15 j. na turę. Można naprawić jego uszkodzenia i aktywować go poprzez użycie 2x żelaza, 1 punktu przygotowania oraz 4 godzin pracy. Jeśli otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.\nZdolności aktywne:\n Bombardowanie – możesz przechowywać w luku Żyrokoptera ładunki do łącznej masy 10 j.\nWypuszczenie 1 przedmiotu z luku jest akcją typu „inne”, o koszcie rzucania 0,5 tury Żyrokoptera, z szansą „Majsterkowanie+20” pilota, do użycia 1 raz na turę.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\nPrzywoływany przez: Krasnoludzkie Wynalazki (Krasnoludzka Inżynieria)",
+      "size": "duży",
+      "stats": {
+        "WS": "-",
+        "BS": "-",
+        "STR": "-",
+        "AGY": "-",
+        "STA": "-",
+        "PER": "-",
+        "INT": "-",
+        "SPT": "-",
+        "CHA": "-"
+      }
+    },
+    {
+      "id": "creature:czolg_parowy",
+      "kind": "creature",
+      "name": "CZOŁG PAROWY",
+      "page": 236,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 75 [rozmiar bardzo duży]\nStrzał podstawowy: 4d4+4 [fizyczne], 70%\nZasięg strzału: 15+1/10 INT (twórcy)\nPancerz: 4\nZasięg ruchu: 3/6/9\nEfekt pasywny:\n Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.\n Pojazd – Liczy się jako wierzchowiec. Może pomieścić 2 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Jako pojazd, nie może wykonywać żadnych reakcji i samodzielnych akcji.\n\n\nDezaktywacja – po pokonaniu Wóz zostaje zdezelowany. Można naprawić jego uszkodzenia i aktywować go poprzez użycie 2x żelaza, 1 punktu przygotowania oraz 4 godzin pracy. Jeśli otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.\n Wóz opancerzony – zadanie obrażeń istotom w czołgu jest niemożliwe, dopóki czołg nie jest dezaktywowany. Istoty w środku są odizolowane od środowiska zewnętrznego.\n Rozpęd – Akcja „Bieg” i „Szarża” czołgu wymaga zdania testu na „Jeździectwo” lub „Majsterkowanie”.\nCzołg nie wykonuje ataków podstawowych poza „Szarżą”, która po zdaniu testu zadaje 2d6+2 obrażeń prawdziwych. Istoty duże lub mniejsze mogą wyłącznie wykonać „Unik” by zniweczyć taką szarżę.\nNiepowodzenie w teście przy obu akcjach powoduje zamiast wybranej akcji, dwukrotną akcję „Ruch”.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\nPrzywoływany przez: Krasnoludzkie Wynalazki (Krasnoludzka Inżynieria)",
+      "size": "bardzo duży",
+      "stats": {
+        "WS": "-",
+        "BS": "-",
+        "STR": "-",
+        "AGY": "-",
+        "STA": "-",
+        "PER": "-",
+        "INT": "-",
+        "SPT": "-",
+        "CHA": "-"
+      }
+    },
+    {
+      "id": "creature:woz_z_miesem",
+      "kind": "creature",
+      "name": "WÓZ Z MIĘSEM",
+      "page": 237,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 40 [rozmiar duży]\nAtak podstawowy: 1d10+3 [fizyczne], 60%\nPancerz: 4\nZasięg ruchu: 4/7/9 [bonus do obrażeń Szarży: +3]\nEfekt pasywny:\n Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.\n Pojazd – Liczy się jako wierzchowiec. Może pomieścić 3 istoty średnie [istoty małe liczą się jako 0,5\nśredniej, duże jako 2 średnie].Jako pojazd, nie może wykonywać żadnych reakcji i samodzielnych akcji.\n\n\nKatapulta – Wóz posiada magazyn na zwłoki, mieszczący do 6 zwłok istot średnich (inne wielkości liczą się jak wyżej). Możesz wystrzelić zwłoki, zadając zwłokom i celowi obrażenia. Przy porażce, zwłoki lądują 1j. bliżej wozu za każdy stopień porażki, stanowiąc trudny teren. Jeśli wóz najedzie na zwłoki, zbierze je spowrotem. [typ: strzał; obrażenia: 1d10+2, szansa: 70%, czas rzucania: 0,5 tury,\nzasięg: 12 j.]\n Dezaktywacja – po pokonaniu Wóz zostaje zdezelowany. Można naprawić jego uszkodzenia i aktywować go poprzez użycie 2x żelaza, 1 punktu przygotowania oraz 4 godzin pracy. Jeśli otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\nPrzywoływany przez: Rzeźnia na kołach (Inżynieria Plagi)",
+      "size": "duży",
+      "stats": {
+        "WS": "-",
+        "BS": "-",
+        "STR": "-",
+        "AGY": "-",
+        "STA": "-",
+        "PER": "-",
+        "INT": "-",
+        "SPT": "-",
+        "CHA": "-"
+      }
+    },
+    {
+      "id": "creature:grabiezca_spaczenia",
+      "kind": "creature",
+      "name": "GRABIEŻCA SPACZENIA",
+      "page": 238,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 100 [rozmiar ogromny (4x4 j.)]\nPancerz: 4\nOdporność na magię: 2\nAtak podstawowy: 3d6+4 [fizyczne], 75%\nSzansa na trafienie krytyczne: 16%\nZasięg ruchu: 3/5/- [bonus do obrażeń Szarży: +6]\nAkcje reakcji: 2\nSzansa na:\nUnik: 25\nParada: 55\nWytrzymałość: 91\nKoncentracja: 80\nSpostrzegawczość: 40\nUkrycie: 10\nOdwaga: pewne\nEfekty pasywne:\n Odporność na Spętanie, Spowolnienie, Uśpienie,\nWyciszenie i Ogłuszenie\n Tratowanie – Istota nie posiada Kondycji. Może wykonać jednak akcję „Szarża” nie częściej niż raz na 2 tury. Akcja „Szarża” nie jest blokowana przez istoty duże lub mniejsze, zadając 1d12+2 obrażeń fizycznych istotom po drodze [istoty mogą wykonać darmową akcję „Unik” by otrzymać połowę obrażeń]\n Niepowstrzymany – w razie zniweczenia akcji ofensywnych Grabieżcy, zadają one i tak 50% standardowych obrażeń.\n Kolos – „Unik” grabieżcy nie przemieszcza go.\nZdolności aktywne:\n Przerażający Jazgot – każdy kto usłyszał syrenę Grabieżcy Spaczenia, i jakimś cudem uszedł z życiem, zapamięta ją już do końca swoich dni. Grabieżca wydaje okropny, metaliczny ryk, wywołując test na Strach wszystkich wrogich istot w zasięgu 7 j. Po zakończeniu efektu Strachu, istoty otrzymują karę -15\ndo swoich akcji w swojej kolejnej turze. Można użyć raz na godzinę. [typ: natychmiastowe, strach (10);\nCzas rzucania: 0,5 tury; Szansa: pewne]\n Stąpnięcie – kolosalne uderzenie nogą powoduje potężną falę uderzeniową. Istoty na obszarze rozbłysku wykonują test na Ogłuszenie (10). Dodatkowo, wszystkie cele w zasięgu do 3 j. od Grabieżcy otrzymują 1d10+2 fizycznych obrażeń natychmiastowych. [Typ: natychmiastowe, ogłuszenie (0); Czas rzucania: 0,5\ntury; Zasięg: 15; Szansa: 70%]\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\n40\n30\n70\n25\n90\n40\n20\nPrzywoływany przez: Technologiczny Szczyt Legionu (Inżynieria Płonącego Legionu)\n\nSPT\n50\n\nCHA\n15",
+      "size": "ogromny (4x4 j.)",
+      "stats": {
+        "WS": "40",
+        "BS": "30",
+        "STR": "70",
+        "AGY": "25",
+        "STA": "90",
+        "PER": "40",
+        "INT": "20",
+        "SPT": "50",
+        "CHA": "15"
+      }
+    },
+    {
+      "id": "creature:krwawy_golem",
+      "kind": "creature",
+      "name": "KRWAWY GOLEM",
+      "page": 239,
+      "group": "KONSTRUKTY",
+      "text": "Życie: 20 [istota duża]\nAtak podstawowy: 1d8+3 [fizyczne], 60%\nPancerz: 4\nZasięg ruchu: 3/5/7 [bonus do obrażeń Szarży: +1d8]\nAkcje reakcji: 1\nSzansa na:\nUnik: 20\nParada: 50\nWytrzymałość: 80\nKoncentracja: 80\nSpostrzegawczość: 12\nUkrycie: 20\nOdwaga: pewne\nEfekty pasywne:\n Odporność na Spętanie. Spowolnienie i Uśpienie.\n Krwawa Szarża – Istota nie posiada Kondycji.\nMoże wykonywać akcję „Szarża” i „Bieg” kosztem 3 Życia.\n Koncentrat Życia – Krwawy Golem może liczyć się zarówno jako konstrukt, jak i jednostka organiczna. Jeśli „Kula Krwi” jest użyta w celu zbudowania golema, zostaje ona umieszczona w golemie [dalej można z niej korzystać] a Golem otrzymuje dodatkowe Życie o wartości połowy Życia Kuli oraz +5 do szans na akcje ofensywne.\nJeśli golem zostanie dezaktywowany, Kula znika.\n Nasycenie – jeśli Golem zadał obrażenia w swojej turze, na jej koniec regeneruje 1d4 Życia.\n Dezaktywacja – po pokonaniu Golem zostaje dezaktywowany i przestaje liczyć się jak jednostka organiczna. Można naprawić jego uszkodzenia i aktywować go zużywając materiały o wartości 1 złotej monety i 3 litrów krwi. Jeśli Golem otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, jest całkowicie zniszczony.\nZdolności aktywne:\n Karmazynowy wystrzał – Anima wystrzeliwuje wokół Golema. Zdolność ta liczy się jako zdolność Księgi Krwi stwórcy, na potrzeby synergii. [typ: pocisk, rozbłysk; Obrażenia: 1d8+3 [Krew], Koszt: 6\nŻycia (golema); Szansa: 75%]\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n40\n15\n40\n20\n50\n20\n20\n15\n10\nPrzywoływany przez: Golem Animy (Inżynieria Mogu)",
+      "size": "duża",
+      "stats": {
+        "WS": "40",
+        "BS": "15",
+        "STR": "40",
+        "AGY": "20",
+        "STA": "50",
+        "PER": "20",
+        "INT": "20",
+        "SPT": "15",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:cienisty_stwor",
+      "kind": "creature",
+      "name": "CIENISTY STWÓR",
+      "page": 240,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 12 [istota średnia]\nAtak podstawowy: 1d4+2 [Cień, przebijające], 60%\nPancerz: 2\nZasięg ruchu: 4/6/- [bonus do obrażeń Szarży: +1]\nAkcja reakcji: 1\nSzansa na:\nUnik: 40\nParada: 34\nWytrzymałość: 30\nKoncentracja: 70\nSpostrzegawczość: 30\nUkrycie: 40\nOdwaga: pewne\nEfekty pasywne:\n Pijawka – Za każdym razem, gdy zadaje obrażenia, przywraca Kapłanowi 1d4-1 punktów Energii.\nWS\nBS\nSTR\n40\n10\n20\nPrzywoływany przez: Cienisty Stwór\n\nAGY\n34\n\nSTA\n15\n\nPER\n15\n\nINT\n20\n\nSPT\n67\n\nCHA\n10\n\nPER\n33\n\nINT\n18\n\nSPT\n33\n\nCHA\n18",
+      "size": "średnia",
+      "stats": {
+        "WS": "40",
+        "BS": "10",
+        "STR": "20",
+        "AGY": "34",
+        "STA": "15",
+        "PER": "15",
+        "INT": "20",
+        "SPT": "67",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:niebianski_wierzchowiec",
+      "kind": "creature",
+      "name": "NIEBIAŃSKI WIERZCHOWIEC",
+      "page": 240,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 20\nAtak podstawowy: 1d6+2 [fizyczne], 45%\nZasięg ruchu: 5/8/12 [bonus do obrażeń Szarży: +2]\nKondycja: niewyczerpana\nAkcje reakcji: 1\nSzansa na:\nUnik: 45\nParada: Wytrzymałość: 45\nKoncentracja: 45\nSpostrzegawczość: 35\nUkrycie: 15\nOdwaga: pewne\nUdźwig: 9 j.\nEfekty pasywne:\n Ta istota jest o 1 rozmiar większa od Paladyna.\n Odskok: Wierzchowiec może używać uniku przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n Świetlisty pęd: Pierwszy atak podstawowy\nPaladyna po akcji bieg wierzchowca, zada dodatkowo 1/20 SPT (jeźdźca) obrażeń.\nWS\nBS\nSTR\nAGY\n25\n15\n26\n40\nPrzywoływany przez: Wierzchowiec Krzyżowca\n\nSTA\n25",
+      "stats": {
+        "WS": "25",
+        "BS": "15",
+        "STR": "26",
+        "AGY": "40",
+        "STA": "25",
+        "PER": "33",
+        "INT": "18",
+        "SPT": "33",
+        "CHA": "18"
+      }
+    },
+    {
+      "id": "creature:straznik_krolow",
+      "kind": "creature",
+      "name": "STRAŻNIK KRÓLÓW",
+      "page": 241,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 50 [istota duża]\nAtak podstawowy: 1d10+5 [fizyczne], 75%\nSzansa na trafienie krytyczne: 16%\nPancerz: 4\nOdporność na magię: 4\nZasięg ruchu: 4/6/10 [bonus do obrażeń Szarży: +2]\nKondycja: 6\nAkcja reakcji: 2\nSzansa na:\nUnik: 40\nParada: 57\nWytrzymałość: 71\nKoncentracja: 84\nSpostrzegawczość: 38\nUkrycie: 20\nOdwaga: pewne\nEfekty pasywne:\n Pierwsza „Dłoń Uzdrowienia” użyta przez Strażnika Królów w ciągu jego tury jest akcją darmową.\nZdolności aktywne:\n Cios Strażnika – Strażnik wzmacnia swój kolejny atak podstawowy Jego obrażenia rosną o +1d4 i stają się magiczne [Moc Święta]. Obrażenia rosną o dodatkowe +1d4 względem Nieumarłych, Demonów i\nIstot Pustki. [Typ: wzmocnienie ataku; Czas rzucania: 0,5 tury; Szansa: pewne]\n Dłoń Uzdrowienia – Strażnik Królów uzdrawia cel (nie siebie), przywracając mu 2d4+2 punktów Życia.\nMożna użyć na Nieumarłym, Demonie lub Istocie Pustki, by zamiast tego zadać celowi obrażenia przebijające [Moc Święta] o takiej samej wartości. [Typ: natychmiastowe; Czas rzucania:\n1 tura; Zasięg: 6j., Szansa: 91%]\nWS\nBS\nSTR\nAGY\n45\n20\n50\n30\nPrzywoływany przez: talent „Strażnik Królów”\n\nSTA\n69\n\nPER\n30\n\nINT\n30\n\nSPT\n90\n\nCHA\n70",
+      "size": "duża",
+      "stats": {
+        "WS": "45",
+        "BS": "20",
+        "STR": "50",
+        "AGY": "30",
+        "STA": "69",
+        "PER": "30",
+        "INT": "30",
+        "SPT": "90",
+        "CHA": "70"
+      }
+    },
+    {
+      "id": "creature:sadzonka",
+      "kind": "creature",
+      "name": "SADZONKA",
+      "page": 241,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 8 [istota mała]\nAtak podstawowy: 1d4+1 [fizyczne], 29%\nPancerz: 2\nOdporność na magię: 1\nZasięg Ruchu: 3/5/- [bonus do obrażeń Szarży: +1]\nKondycja: 2\nAkcja reakcji: 1\nSzansa na:\nUnik: 22\nParada: 20\nWytrzymałość: 15\nKoncentracja: 28\nSpostrzegawczość: 12\nUkrycie: 50\nOdwaga: 33\nEfekty pasywne:\n Roślinna istota – Sadzonka ma bonus +50 do „Ukrycia” w środowisku roślinnym.\n Uśpienie – po przywołaniu istota zaczyna jako nieaktywna.\nNa początku każdej tury Druida, który ją przywołał, ma 40+poziom (Druida)% szansy na obudzenie się. Istota pozostaje przywołana przez 3 tury (od momentu obudzenia).\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\n20\n10\n12\n20\n14\n12\n12\n16\nPrzywoływana przez: Sadzonki, Rzut Sadzonką (Mówca Drzew), Uderzenie Aspektu (Smoczy Czempion)\n\nCHA\n12",
+      "size": "mała",
+      "stats": {
+        "WS": "20",
+        "BS": "10",
+        "STR": "12",
+        "AGY": "20",
+        "STA": "14",
+        "PER": "12",
+        "INT": "12",
+        "SPT": "16",
+        "CHA": "12"
+      }
+    },
+    {
+      "id": "creature:drzewiec",
+      "kind": "creature",
+      "name": "DRZEWIEC",
+      "page": 242,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 8+1/5 STA [istota średnia]\nAtak podstawowy: 1d8+1+1/20 SPT [fizyczne], 60%\nSzansa na trafienie krytyczne: 12%\nPancerz: 2\nZasięg ruchu: 3/5/- [bonus do obrażeń Szarży: +2]\nKondycja: 3\nAkcja reakcji: 1\nSzansa na:\nUnik: 25\nParada: 45\nWytrzymałość: 50\nKoncentracja: 50\nSpostrzegawczość: 20\nUkrycie: 35\nOdwaga: 50\nEfekty pasywne:\n Leśna istota - Drzewiec ma bonus +30 do „Ukrycia” w terenie leśnym.\n Trafienie krytyczne Drzewca przywraca Druidowi 1 Energii i wydłuża czas jego przywołania o 1 turę.\nWS\nBS\nSTR\nAGY\nSTA\nPER\n30\n15\n30\n20\n35\n20\nPrzywoływany przez: talent „Drzewiec”, Uderzenie Aspektu (Smoczy Czempion)\n\nINT\n10\n\nSPT\n25\n\nCHA\n10\n\nINT\n10\n\nSPT\n10\n\nCHA\n10",
+      "size": "średnia",
+      "stats": {
+        "WS": "30",
+        "BS": "15",
+        "STR": "30",
+        "AGY": "20",
+        "STA": "35",
+        "PER": "20",
+        "INT": "10",
+        "SPT": "25",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:aberracja",
+      "kind": "creature",
+      "name": "ABERRACJA",
+      "page": 242,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 10 [istota średnia]\nAtak podstawowy: 1d4+1 [fizyczne, prawdziwe], 40%\nPancerz: 1\nOdporność na magię: 2\nZasięg ruchu: 4/-/Akcja reakcji: 1\nSzansa na:\nUnik: 45\nParada: 20\nWytrzymałość: 60\nKoncentracja: 91\nSpostrzegawczość: 25\nUkrycie: 45\nOdwaga: pewna\nEfekty pasywne:\n Galaretowata forma – Aberracja może wykonywać reakcję „Unik” przeciwko akcjom typu „atak”. Kiedy Aberracja wykonuje akcję „Unik”, nie musi przemieszczać się na sąsiednie pole. Istota może również przeciskać się przez niewielkie szczeliny tak, jakby była bardzo mała.\nWS\nBS\nSTR\nAGY\nSTA\n20\n10\n22\n35\n25\nPrzywoływana przez: Ewolucyjny Odrzut (Mroczny Szaman)\n\nPER\n15",
+      "size": "średnia",
+      "stats": {
+        "WS": "20",
+        "BS": "10",
+        "STR": "22",
+        "AGY": "35",
+        "STA": "25",
+        "PER": "15",
+        "INT": "10",
+        "SPT": "10",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:koszmarny_szlam",
+      "kind": "creature",
+      "name": "KOSZMARNY SZLAM",
+      "page": 243,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 44 [istota duża]\nAtak podstawowy: 1d6+4 [fizyczne, prawdziwe], 70%\nSzansa na trafienie krytyczne: 20%\nPancerz: 2\nOdporność na magię: 4\nZasięg ruchu: 4/-/Akcje reakcji: 2\nSzansa na:\nUnik: 45\nParada: 30\nWytrzymałość: 91\nKoncentracja: 91\nSpostrzegawczość: 35\nUkrycie: 45\nOdwaga: pewna\nEfekt pasywny:\n Istota jest odporna na Spowolnienie, Spętanie,\nWyciszenie, Odrzucenie i Powalenie\n Ataki podstawowe wykonane przeciwko celom żyjącym [wykonano rzut na obrażenia]\nprzywracają istocie 1d4+1 punktów Życia.\n Pochłonianie i Ewolucja – Szlam może wchłonąć nieprzytomny lub martwy cel. Musi znajdować się przy nim i wykonać akcję pewną typu „Inne” o czasie 0,5 tury, żeby wchłonąć cel. Nieprzytomny cel otrzymuje 10 obrażeń prawdziwych na turę i zostaje uwolniony dopiero, kiedy Koszmarny Szlam zostanie zniszczony. Kiedy szlam wchłania martwy cel, który nie zdążył się rozłożyć lub nieprzytomny cel umiera w jego wnętrzu, generuje to 1 PE dla Mrocznego Szamana [maksymalnie 4 PE na godzinę;\ncel musiał być istotą żyjącą]. Jeśli cel wykonał atak podstawowy, który pozbawił celu przytomność, może pochłonąć go jako akcję darmową w tej turze. Koszmarny Szlam może pochłaniać jedynie istoty średnie lub mniejsze.\n Galaretowata forma – Aberracja może wykonywać reakcję „Unik” przeciwko akcjom typu „atak”. Kiedy Aberracja wykonuje akcję „Unik”, nie musi przemieszczać się na sąsiednie pole. Istota może również przeciskać się przez niewielkie szczeliny tak, jakby była mała.\nWS\nBS\nSTR\nAGY\nSTA\n30\n20\n50\n20\n80\nPrzywoływany przez: Koszmarny Szlam (Mroczny Szaman)\n\nPER\n40\n\nINT\n12\n\nSPT\n12\n\nCHA\n12",
+      "size": "duża",
+      "stats": {
+        "WS": "30",
+        "BS": "20",
+        "STR": "50",
+        "AGY": "20",
+        "STA": "80",
+        "PER": "40",
+        "INT": "12",
+        "SPT": "12",
+        "CHA": "12"
+      }
+    },
+    {
+      "id": "creature:chmara_krukow",
+      "kind": "creature",
+      "name": "CHMARA KRUKÓW",
+      "page": 243,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 2 + 1/5 CHA + 1/5 INT [istota średnia]\nAtak podstawowy: 2d4+1 [fizyczne, prawdziwe], 60%\nSzansa na trafienie krytyczne: 10%\nPancerz: 0\nOdporność na magię: 1\nZasięg ruchu: 4/-/Akcje reakcji: 1\nSzansa na:\nUnik: 40\nParada: Wytrzymałość: 20\nKoncentracja: 25\nSpostrzegawczość: 40\nUkrycie: 45\nOdwaga: 70\nEfekty pasywne:\n Stado – ze względu na swoją specyfikę, chmara zachowuje się inaczej od typowej istoty przywołanej: nie jest w stanie wykonywać parady, otrzymuje 50% obrażeń od ataków fizycznych, za to 150% od wszelkich efektów obszarowych. Wartość obrażeń jakie zadaje chmara maleje o połowę, gdy posiada połowę lub mniej Życia.\n Zakłócające krzyki – wszystkie istoty przyległe do Chmary Kruków posiadają karę -15 do wszystkich rzutów na Koncentrację.\nWS\nBS\nSTR\nAGY\nSTA\n30\n10\n35\n25\nPrzywoływana przez: Chmara Kruków (Demoniczny Tropiciel)\n\nPER\n40\n\nINT\n15\n\nSPT\n10\n\nCHA\n5",
+      "size": "średnia",
+      "stats": {
+        "WS": "30",
+        "BS": "-",
+        "STR": "10",
+        "AGY": "35",
+        "STA": "25",
+        "PER": "40",
+        "INT": "15",
+        "SPT": "10",
+        "CHA": "5"
+      }
+    },
+    {
+      "id": "creature:aktywny_zaklety_zwoj",
+      "kind": "creature",
+      "name": "AKTYWNY ZAKLĘTY ZWÓJ",
+      "page": 244,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 7 [istota mała]\nPancerz: 0\nStrzał podstawowy: Odpowiadający zapisanemu zaklęciu,\n50%\nZasięg ruchu: -/-/Akcje reakcji: 0\nEfekty pasywne:\n Pasywny ostrzał – Na początku każdej tury zwój automatycznie próbuje zaatakować widoczną istotę zgadzającą się z opisem, znajdującą się w zasięgu zapisanego zaklęcia.\n Uchodząca magia – Na koniec każdej tury zwój traci 1\npunkt Życia, niezależnie od tego czy oddał strzał. Efekt można zatrzymać na 1 turę, poprzez przelanie w niego 1 punktu Energii. Jest to pewna akcja o czasie 0,5 tury i zasięgu 12 j. Efekt nie kumuluje się.\nWS\nBS\nSTR\nAGY\nSTA\n5\nPrzywoływany przez: Zwój Ochrony Lokacji\n\nPER\n15\n\nINT\n10\n\nSPT\n10\n\nCHA\n-\n\nPER\n15\n\nINT\n15\n\nSPT\n15\n\nCHA\n-",
+      "size": "mała",
+      "stats": {
+        "WS": "-",
+        "BS": "-",
+        "STR": "-",
+        "AGY": "-",
+        "STA": "5",
+        "PER": "15",
+        "INT": "10",
+        "SPT": "10",
+        "CHA": "-"
+      }
+    },
+    {
+      "id": "creature:belkoczaca_ksiega",
+      "kind": "creature",
+      "name": "BEŁKOCZĄCA KSIĘGA",
+      "page": 244,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 28 [istota mała]\nPancerz: 2\nStrzał podstawowy: Odpowiadający zapisanym zaklęciom,\n70%\nZasięg ruchu: 3/-/Akcje reakcji: 0\nEfekty pasywne:\n Pasywny ostrzał – Na początku każdej tury zwój automatycznie próbuje zaatakować widoczną istotę zgadzającą się z opisem, znajdującą się w zasięgu zapisanych zaklęć.\n Uchodząca magia – Na koniec każdej tury zwój traci 1\npunkt Życia, niezależnie od tego czy oddał strzał. Efekt można zatrzymać na 1 turę, poprzez przelanie w niego 1 punktu Energii. Jest to pewna akcja o czasie 0,5 tury i zasięgu 12 j. Efekt nie kumuluje się.\n Wyrwane strony – gdy Życie księgi spadnie poniżej 1, rozpada się na 4 Aktywne Zaklęte Zwoje z których była złożona (ustawione obok siebie, w formacji 2x2, o ile jest miejsce)\nWS\nBS\nSTR\nAGY\nSTA\n15\nPrzywoływany przez: Bełkoczące Księgi (Arkaniczny Animator)",
+      "size": "mała",
+      "stats": {
+        "WS": "-",
+        "BS": "-",
+        "STR": "-",
+        "AGY": "-",
+        "STA": "15",
+        "PER": "15",
+        "INT": "15",
+        "SPT": "15",
+        "CHA": "-"
+      }
+    },
+    {
+      "id": "creature:roj_szaranczy",
+      "kind": "creature",
+      "name": "RÓJ SZARAŃCZY",
+      "page": 245,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 12+1/2 poziomu [istota średnia]\nAtak podstawowy: 1d6+1 [fizyczne, prawdziwe], 55%\nSzansa na trafienie krytyczne: 10%\nPancerz: 1\nZasięg ruchu: 4/-/Akcje reakcji: 2\nSzansa na:\nUnik: 45\nParada: Wytrzymałość: 25\nKoncentracja: 20\nSpostrzegawczość: 20\nUkrycie: 25\nOdwaga: pewne\nEfekty pasywne:\n Żarłoczność – za każdym razem, gdy Rój zada obrażenia, przywraca sobie tyle samo życia.\n Stado – ze względu na swoją specyfikę, rój zachowuje się inaczej od typowej istoty przywołanej: nie jest w stanie wykonywać parady, otrzymuje 50% obrażeń od ataków fizycznych, za to 150% od wszelkich efektów obszarowych. Wartość obrażeń jakie zadaje rój maleje o połowę, gdy posiada połowę lub mniej Życia.\n\n\nWS\nBS\nSTR\nAGY\nSTA\n35\n11\n31\n26\nPrzywoływana przez: Plaga Szarańczy (Dziedzic Starożytnych)\n\nPER\n14\n\nINT\n6\n\nSPT\n6\n\nCHA\n6",
+      "size": "średnia",
+      "stats": {
+        "WS": "35",
+        "BS": "-",
+        "STR": "11",
+        "AGY": "31",
+        "STA": "26",
+        "PER": "14",
+        "INT": "6",
+        "SPT": "6",
+        "CHA": "6"
+      }
+    },
+    {
+      "id": "creature:ogromna_zaba",
+      "kind": "creature",
+      "name": "OGROMNA ŻABA",
+      "page": 245,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 10 [istota średnia]\nAtak podstawowy: 1d4+2 [fizyczne], 45%\nSzansa na trafienie krytyczne: 10%\nPancerz: 1\nZasięg ruchu: 2/-/6\nKondycja: 3\nAkcje reakcji: 1\nSzansa na:\nUnik: 35\nParada: 20\nWytrzymałość: 30\nKoncentracja: 15\nSpostrzegawczość: 15\nUkrycie: 20\nOdwaga: 25\nEfekty pasywne:\n Małe jest smaczne – zwiększa obrażenia ataku podstawowego względem małych i bardzo małych istot o 1d4.\n Długi Język – żaba może wykonać atak podstawowy językiem, co zmniejsza obrażenia o 1, jednak daje atakowi podstawowemu zasięg równy 6 j.\n Żabi Skok – istota posiada 3 punkty Kondycji. Akcja „Bieg” istoty nie jest blokowana przez istoty na jej drodze, jak również nie wywołuje ataków okazji.\n Istota wodno-lądowa – kiedy istota znajduje się w wodzie, zyskuje bonus +10 do szansy na „Unik”, „Ukrycie”, jak również +1/-/+2 do zasięgów ruchu.\n\n\nWS\nBS\nSTR\nAGY\n35\n25\n31\nPrzywoływana przez: Plaga Żab (Dziedzic Starożytnych)\n\nSTA\n30\n\nPER\n16\n\nINT\n6\n\nSPT\n6\n\nCHA\n6",
+      "size": "średnia",
+      "stats": {
+        "WS": "35",
+        "BS": "-",
+        "STR": "25",
+        "AGY": "31",
+        "STA": "30",
+        "PER": "16",
+        "INT": "6",
+        "SPT": "6",
+        "CHA": "6"
+      }
+    },
+    {
+      "id": "creature:podniebny_waz",
+      "kind": "creature",
+      "name": "PODNIEBNY WĄŻ",
+      "page": 246,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 80 [istota ogromna]\nPancerz: 2\nOdporność na magię: 3\nAtak podstawowy: 1d10+5 [fizyczne], 75%\nSzansa na trafienie krytyczne: 17%\nZasięg ruchu: 7/9/16 [bonus do obrażeń Szarży: +6]\nKondycja: 5\nAkcje reakcji: 2\nSzansa na:\nUnik: 55\nParada: 30\nWytrzymałość: 65\nKoncentracja: 70\nSpostrzegawczość: 55\nUkrycie: 20\nOdwaga: 80\nEfekty pasywne:\n Odporność na Spętanie i Spowolnienie.\n Istota z chmur – Podniebny Wąż posiada Ochronę (15).\n Istota potrafi latać. Zasięg lotu jest tożsamy z zasięgiem ruchu. Podniebnego Węża można dosiadać, o ile kierujący posiada umiejętność podstawową „Jeździectwo (5)”. Podniebny Wąż może udźwignąć istoty o łącznej wadze ok. 250 kg. Ani Wąż, ani jeźdźcy nie mogą wykonywać akcji ofensywnych w czasie lotu.\nPrędkość lotu poza walką wynosi ok. 40 km/h.\nZdolności aktywne:\n Pikowanie z niebios – Podniebny Wąż wylatuje wysoko w powietrze nie generując Ataków Okazji, przez co nie może być celem żadnych akcji w walce. Na początku swojej następnej tury, ląduje w wybranym miejscu w zasięgu, zadając obrażenia, lub zapewniając osłonę w rozbłysku (Podniebny Wąż wybiera podczas lądowania). Podniebny Wąż będzie preferował lądować na miejscach niezajętych przez inne istoty, jeśli nie będzie to możliwe, zadaje 2d4 obrażeń prawdziwych istotom pod nim, oraz odrzuca je na najbliższe wolne pola. Zdolności można użyć raz na godzinę. [typ: translokacja, pocisk, rozbłysk;\nObrażenia/osłona: 1d12+5; Czas rzucania: 1 tura; Zasięg: 10 j. Szansa: pewne]\n Smagnięcie Ogonem – Wąż zmiata wszystkie cele w stożku przesuwając je na pierwsze wolne pole przy granicy obszaru stożka w wybranym kierunku (na lewo, prawo, lub od siebie). Cele (niezależnie od sukcesu reakcji na odsunięcie) wykonują darmowy test na Wytrzymałość. Jeśli go nie zdadzą, zostają Powaleni. Można użyć raz na 4 tury. [Typ: uderzenie, stożek; Czas rzucania: 1 tura; Szansa: 70%]\nWS\nBS\nSTR\nAGY\nSTA\nPER\n45\n15\n50\n60\n70\n60\nPrzywoływany przez: Wezwanie Podniebnego Węża (Droga Pokoju)\n\nINT\n35\n\nSPT\n80\n\nCHA\n60",
+      "size": "ogromna",
+      "stats": {
+        "WS": "45",
+        "BS": "15",
+        "STR": "50",
+        "AGY": "60",
+        "STA": "70",
+        "PER": "60",
+        "INT": "35",
+        "SPT": "80",
+        "CHA": "60"
+      }
+    },
+    {
+      "id": "creature:dyniatko",
+      "kind": "creature",
+      "name": "DYNIĄTKO",
+      "page": 247,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 15 [istota mała]\nPancerz: 1\nAtak podstawowy: 1d6+2 [fizyczne], 60%\nSzansa na trafienie krytyczne: 12%\nZasięg ruchu: 4/6/- [bonus do obrażeń Szarży: +2]\nKondycja: 3\nAkcja reakcji: 2\nSzansa na:\nUnik: 55\nParada: 30\nWytrzymałość: 40\nKoncentracja: 50\nSpostrzegawczość: 25\nUkrycie: 45\nOdwaga: 60\nEfekty pasywne:\n Aura Psikusa – wszyscy wrogowie w zasięgu 5 j. od Dyniątka otrzymują -5 do wszystkich akcji. Efekt nie kumuluje się.\n Pękające Dynie – w momencie śmierci, zadaje 1d8+3 obrażeń fizycznych i nakłada Strach (-20) na obszarze rozbłysku.\n Pnącza – trafienia krytyczne Dyniątka wywołują Spętanie.\nWS\nBS\nSTR\nAGY\nSTA\nPER\n30\n15\n30\n20\n35\n20\nPrzywoływane przez: Święta Uczta – efekt „Zaduszniki” (Kapłan Uczty)\n\nINT\n10\n\nSPT\n25\n\nCHA\n10",
+      "size": "mała",
+      "stats": {
+        "WS": "30",
+        "BS": "15",
+        "STR": "30",
+        "AGY": "20",
+        "STA": "35",
+        "PER": "20",
+        "INT": "10",
+        "SPT": "25",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "creature:duchowy_zwiadowca",
+      "kind": "creature",
+      "name": "DUCHOWY ZWIADOWCA",
+      "page": 247,
+      "group": "POZOSTAŁE",
+      "text": "Życie: 20 [istota mała]\nAtak podstawowy: 1d4+1 [Natura, przebijające], 40%\nRuch: 2/3/- [bonus do obrażeń Szarży: +1]\nKondycja: 3\nSzansa na:\nUnik: 42\nParada: 32\nWytrzymałość: 20\nKoncentracja: 52\nOdwaga: 52\nEfekty pasywne:\n Duchowy Zwiadowca może latać z prędkością 5/7/-.\nPodczas lotu przemieszcza się zazwyczaj na wysokości do 20+1/2 SPT j. (postaci), jednak podczas przelatywania nad przeszkodami terenu może wznieść się krótkotrwale (do 1 minuty) na dwukrotność tej wysokości.\n Duchowy Zwiadowca może wykonać akcję „Szarża” podczas lotu, podwajając bonus do obrażeń Szarży.\nJednak jeśli jej cel nie znajduje się w trakcie lotu, kończy się lądowaniem na podłożu.\n Duchowy Zwiadowca może wejść w Magiczne\nUkrycie (czas rzucania: 0,5 tury). Na potrzeby przeciwstawnych testów na wykrywanie, jego\nUkrycie wynosi: 25+SPT postaci.\n Przy przeciwstawnym rzucie na wykrycie Ukrytych celów, Duchowy Zwiadomowca rzuca dwukrotnie i wybiera lepszy wynik. Szansa na „Spostrzegawczość” Duchowego Zwiadowcy jest równa 55% lub szansie Wybrańca (jeśli jest wyższa).\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n32\n14\n12\n32\n20\n35\n14\n32\n8\nPrzywoływane przez: Duch-Zwiadowca (Wybraniec Dzikich Ostępów)",
+      "size": "mała",
+      "stats": {
+        "WS": "32",
+        "BS": "14",
+        "STR": "12",
+        "AGY": "32",
+        "STA": "20",
+        "PER": "35",
+        "INT": "14",
+        "SPT": "32",
+        "CHA": "8"
+      }
+    }
+  ]
+}

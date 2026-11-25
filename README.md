@@ -10,6 +10,12 @@ Web app for creating and managing Warcraft RPG characters (Polish UI).
 - Vitest (tests)
 - Biome (lint/format)
 
+## Layout
+
+- `apps/web` — the app (character sheet, hub at `/`, handbook wiki at `/wiki`, tools at `/narzedzia`).
+- `packages/handbook` — the Warcraft RPG 10.1.0 handbook extracted to JSON (`data/*.json`), entry types and
+  validator. Source of truth for the wiki; lazy-loaded by the web app, never in the initial bundle.
+
 ## Run
 
 ```bash
@@ -34,4 +40,4 @@ pnpm build      # production build
 
 ## Note on tests
 
-`pnpm test` currently includes a strict class-path coverage test (`src/data/paths/classPathData.test.ts`) that fails until all planned path definitions are implemented.
+`pnpm test` currently includes a strict class-path coverage test (`apps/web/src/data/paths/classPathData.test.ts`) that fails until all planned path definitions are implemented.

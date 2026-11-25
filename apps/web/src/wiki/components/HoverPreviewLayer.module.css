@@ -1,0 +1,8 @@
+.card {
+  position: fixed;
+  z-index: 300;
+  max-height: min(70vh, 520px);
+  overflow: auto;
+  background: linear-gradient(165deg, #fffdf8, #fff6e8);
+  border-color: rgba(111, 79, 52, 0.22);
+}

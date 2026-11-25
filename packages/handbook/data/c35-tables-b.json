@@ -1,0 +1,1611 @@
+{
+  "chunkId": "c35-tables-b",
+  "pageStart": 506,
+  "pageEnd": 530,
+  "entries": [
+    {
+      "id": "table:tabela_ewolucji",
+      "kind": "table",
+      "name": "Tabela Ewolucji",
+      "page": 506,
+      "text": "Tabela Ewolucji NR KOSZT [PE] NAZWA & EFEKT 1 5 Liczne Macki: Na twoim ciele rosną liczne macki. Twoja Charyzma (CHA) spada o 8. Wygląda to paskudnie… 2 10 Pokrycie Śluzem: Za każdym razem, kiedy zostajesz zraniony przez wroga w zwarciu, zostaje on spowolniony (2,2). Zmniejsza Charyzmę (CHA) o 5. 3 10 Macka za rękę: Tracisz jedną z rąk, a zamiast jej zyskujesz długą mackę. Możesz używać broni dwuręcznej bez zmian. Nie możesz używać broni jednoręcznej przy użyciu macki. Ręką-Macką możesz atakować cele oddalone do 3 j. (o ile na drodze nie stoi żadna przeszkoda / inna istota) atak zadaje 1d8+3 obrażeń. Możesz go wykonać za 0,5 tury (niezależnie od ataku zdrową ręką), a jeśli jesteś wyszkolony w użytkowaniu dwóch broni na raz, możesz wykonać oba ataki za 0,5 tury. Zmniejsza Siłę (STR) o 5. 4 10 Łuski: Zwiększa Żywotność (STA) o 8. Zmniejsza Zręczność (AGY) o 5. Otrzymanie obrażeń w tej turze zmniejsza wartość kolejnych obrażeń otrzymanych w tej turze o 1. 5 10 Ogon zamiast Nóg: Tracisz swoje nogi, a zamiast nich zyskujesz długi wężowy ogon (jeśli ma już ogon, pojawić się może dodatkowy). Zyskujesz dodatkową akcję reakcji na turę, jednak zasięg twoich ruchów spada (-1/-1/-1). Stworzenia zaczynają dotyczyć cechy z suplementu pełzającej istoty. 6 10 Błoniaste Skrzydła: Umożliwia postaci latanie. Zasięg lotu (1 tura) to zasięg Biegu-1. Każda tura zakończona w locie kosztuje 1 punkt Kondycji. W czasie lotu postać nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Zmniejsza Żywotność (STA) o 5. 7 10 Dodatkowe Oczy: Na twoim ciele pojawiają się dodatkowe oczy. Zwiększają twoją Percepcję (PER) o 5. Zwiększa szansa na sukces wszystkich testów na „Spostrzegawczość” o 15. Zmniejsza maksymalną Energię o 3. 8 10 Śmierć przed oczami: Kiedy spoglądasz przez dłuższy czas (ponad 1 minutę) na daną istotę, zaczynasz dostrzegasz liczne, szaleńcze wizję dotyczące jej zgonu. Możesz zwiększyć kolejne obrażenia zadawane przez Ciebie w ten cel o 2+1/20 Szaleństwa. Musisz pozostawać w kontakcie wzrokowym z tym celem przez przynajmniej 10 tur. Zwiększenie obrażeń jest akcją darmową i tyczy się kolejnego trafionego ciosu wobec danego celu w tej turze. Można użyć raz na walkę (nie częściej niż na godzinę). 9 12 Przerost Mięśni: Twoje ramiona i barki rosną nieproporcjonalnie do reszty twojego ciała [gdzieniegdzie widać nienaturalne ruchy pod powierzchnią skóry]. Zwiększa Siłę (STR) o 6, ale zmniejsza Inteligencję (INT) o 6. Przelicznik (o ile jest z Siły) do używania broni w zwarciu rośnie do: 1/8 STR (broń dwuręczna), 1/15 STR (broń jednoręczna). 10 12 Ręka Szaleństwa: Macki oplatają twoją rękę. Obrażenia twoich ataków podstawowych jedną z broni (jedną jednoręczną lub dwuręczną) trzymanej w tej ręce rosną o 1/20 twojego Szaleństwa. Zmniejsza twoją Zręczność (AGY) o 10. 11 12 Oko Przedwiecznych: Na twojej klatce piersiowej pojawia się wielkie Oko (rozmiarów zbliżonych do twojej pięści). Jeżeli nie jest zakryte, zwiększa twoją Percepcję (PER) o 10. Ponadto, możesz wysłać z oka pocisk psychiczny, który zada celowi 1d10+4+1/5 poziomu obrażeń [Cień] i odepchnie go o 2+1d4 j. [czas rzucania: 1 tura; Koszt: 4 Energii/Gniewu; Zasięg: 5+1/10 PER; Szansa: PER+20]. Wycięcie otworu tej wielkości na napierśniku (u profesjonalisty) zmniejszy jego Pancerz o 0,5. 12 14 Zdegenerowany Umysł: Podnosi Próg Obłędu [PO] o 50 punktów. Obniża Inteligencję (INT) o 5. Tabela Ewolucji NR KOSZT [PE] NAZWA & EFEKT 1 5 Liczne Macki: Na twoim ciele rosną liczne macki. Twoja Charyzma (CHA) spada o 8. Wygląda to paskudnie… 2 10 Pokrycie Śluzem: Za każdym razem, kiedy zostajesz zraniony przez wroga w zwarciu, zostaje on spowolniony (2,2). Zmniejsza Charyzmę (CHA) o 5. 3 10 Macka za rękę: Tracisz jedną z rąk, a zamiast jej zyskujesz długą mackę. Możesz używać broni dwuręcznej bez zmian. Nie możesz używać broni jednoręcznej przy użyciu macki. Ręką-Macką możesz atakować cele oddalone do 3 j. (o ile na drodze nie stoi żadna przeszkoda / inna istota) atak zadaje 1d8+3 obrażeń. Możesz go wykonać za 0,5 tury (niezależnie od ataku zdrową ręką), a jeśli jesteś wyszkolony w użytkowaniu dwóch broni na raz, możesz wykonać oba ataki za 0,5 tury. Zmniejsza Siłę (STR) o 5. 4 10 Łuski: Zwiększa Żywotność (STA) o 8. Zmniejsza Zręczność (AGY) o 5. Otrzymanie obrażeń w tej turze zmniejsza wartość kolejnych obrażeń otrzymanych w tej turze o 1. 5 10 Ogon zamiast Nóg: Tracisz swoje nogi, a zamiast nich zyskujesz długi wężowy ogon (jeśli ma już ogon, pojawić się może dodatkowy). Zyskujesz dodatkową akcję reakcji na turę, jednak zasięg twoich ruchów spada (-1/-1/-1). Stworzenia zaczynają dotyczyć cechy z suplementu pełzającej istoty. 6 10 Błoniaste Skrzydła: Umożliwia postaci latanie. Zasięg lotu (1 tura) to zasięg Biegu-1. Każda tura zakończona w locie kosztuje 1 punkt Kondycji. W czasie lotu postać nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Zmniejsza Żywotność (STA) o 5. 7 10 Dodatkowe Oczy: Na twoim ciele pojawiają się dodatkowe oczy. Zwiększają twoją Percepcję (PER) o 5. Zwiększa szansa na sukces wszystkich testów na „Spostrzegawczość” o 15. Zmniejsza maksymalną Energię o 3. 8 10 Śmierć przed oczami: Kiedy spoglądasz przez dłuższy czas (ponad 1 minutę) na daną istotę, zaczynasz dostrzegasz liczne, szaleńcze wizję dotyczące jej zgonu. Możesz zwiększyć kolejne obrażenia zadawane przez Ciebie w ten cel o 2+1/20 Szaleństwa. Musisz pozostawać w kontakcie wzrokowym z tym celem przez przynajmniej 10 tur. Zwiększenie obrażeń jest akcją darmową i tyczy się kolejnego trafionego ciosu wobec danego celu w tej turze. Można użyć raz na walkę (nie częściej niż na godzinę). 9 12 Przerost Mięśni: Twoje ramiona i barki rosną nieproporcjonalnie do reszty twojego ciała [gdzieniegdzie widać nienaturalne ruchy pod powierzchnią skóry]. Zwiększa Siłę (STR) o 6, ale zmniejsza Inteligencję (INT) o 6. Przelicznik (o ile jest z Siły) do używania broni w zwarciu rośnie do: 1/8 STR (broń dwuręczna), 1/15 STR (broń jednoręczna). 10 12 Ręka Szaleństwa: Macki oplatają twoją rękę. Obrażenia twoich ataków podstawowych jedną z broni (jedną jednoręczną lub dwuręczną) trzymanej w tej ręce rosną o 1/20 twojego Szaleństwa. Zmniejsza twoją Zręczność (AGY) o 10. 11 12 Oko Przedwiecznych: Na twojej klatce piersiowej pojawia się wielkie Oko (rozmiarów zbliżonych do twojej pięści). Jeżeli nie jest zakryte, zwiększa twoją Percepcję (PER) o 10. Ponadto, możesz wysłać z oka pocisk psychiczny, który zada celowi 1d10+4+1/5 poziomu obrażeń [Cień] i odepchnie go o 2+1d4 j. [czas rzucania: 1 tura; Koszt: 4 Energii/Gniewu; Zasięg: 5+1/10 PER; Szansa: PER+20]. Wycięcie otworu tej wielkości na napierśniku (u profesjonalisty) zmniejszy jego Pancerz o 0,5. 12 14 Zdegenerowany Umysł: Podnosi Próg Obłędu [PO] o 50 punktów. Obniża Inteligencję (INT) o 5.",
+      "columns": [
+        "NR",
+        "KOSZT [PE]",
+        "NAZWA & EFEKT"
+      ],
+      "rows": [
+        [
+          "1",
+          "5",
+          "Liczne Macki: Na twoim ciele rosną liczne macki. Twoja Charyzma (CHA) spada o 8. Wygląda to paskudnie…"
+        ],
+        [
+          "2",
+          "10",
+          "Pokrycie Śluzem: Za każdym razem, kiedy zostajesz zraniony przez wroga w zwarciu, zostaje on spowolniony (2,2). Zmniejsza Charyzmę (CHA) o 5."
+        ],
+        [
+          "3",
+          "10",
+          "Macka za rękę: Tracisz jedną z rąk, a zamiast jej zyskujesz długą mackę. Możesz używać broni dwuręcznej bez zmian. Nie możesz używać broni jednoręcznej przy użyciu macki. Ręką-Macką możesz atakować cele oddalone do 3 j. (o ile na drodze nie stoi żadna przeszkoda / inna istota) atak zadaje 1d8+3 obrażeń. Możesz go wykonać za 0,5 tury (niezależnie od ataku zdrową ręką), a jeśli jesteś wyszkolony w użytkowaniu dwóch broni na raz, możesz wykonać oba ataki za 0,5 tury. Zmniejsza Siłę (STR) o 5."
+        ],
+        [
+          "4",
+          "10",
+          "Łuski: Zwiększa Żywotność (STA) o 8. Zmniejsza Zręczność (AGY) o 5. Otrzymanie obrażeń w tej turze zmniejsza wartość kolejnych obrażeń otrzymanych w tej turze o 1."
+        ],
+        [
+          "5",
+          "10",
+          "Ogon zamiast Nóg: Tracisz swoje nogi, a zamiast nich zyskujesz długi wężowy ogon (jeśli ma już ogon, pojawić się może dodatkowy). Zyskujesz dodatkową akcję reakcji na turę, jednak zasięg twoich ruchów spada (-1/-1/-1). Stworzenia zaczynają dotyczyć cechy z suplementu pełzającej istoty."
+        ],
+        [
+          "6",
+          "10",
+          "Błoniaste Skrzydła: Umożliwia postaci latanie. Zasięg lotu (1 tura) to zasięg Biegu-1. Każda tura zakończona w locie kosztuje 1 punkt Kondycji. W czasie lotu postać nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Zmniejsza Żywotność (STA) o 5."
+        ],
+        [
+          "7",
+          "10",
+          "Dodatkowe Oczy: Na twoim ciele pojawiają się dodatkowe oczy. Zwiększają twoją Percepcję (PER) o 5. Zwiększa szansa na sukces wszystkich testów na „Spostrzegawczość” o 15. Zmniejsza maksymalną Energię o 3."
+        ],
+        [
+          "8",
+          "10",
+          "Śmierć przed oczami: Kiedy spoglądasz przez dłuższy czas (ponad 1 minutę) na daną istotę, zaczynasz dostrzegasz liczne, szaleńcze wizję dotyczące jej zgonu. Możesz zwiększyć kolejne obrażenia zadawane przez Ciebie w ten cel o 2+1/20 Szaleństwa. Musisz pozostawać w kontakcie wzrokowym z tym celem przez przynajmniej 10 tur. Zwiększenie obrażeń jest akcją darmową i tyczy się kolejnego trafionego ciosu wobec danego celu w tej turze. Można użyć raz na walkę (nie częściej niż na godzinę)."
+        ],
+        [
+          "9",
+          "12",
+          "Przerost Mięśni: Twoje ramiona i barki rosną nieproporcjonalnie do reszty twojego ciała [gdzieniegdzie widać nienaturalne ruchy pod powierzchnią skóry]. Zwiększa Siłę (STR) o 6, ale zmniejsza Inteligencję (INT) o 6. Przelicznik (o ile jest z Siły) do używania broni w zwarciu rośnie do: 1/8 STR (broń dwuręczna), 1/15 STR (broń jednoręczna)."
+        ],
+        [
+          "10",
+          "12",
+          "Ręka Szaleństwa: Macki oplatają twoją rękę. Obrażenia twoich ataków podstawowych jedną z broni (jedną jednoręczną lub dwuręczną) trzymanej w tej ręce rosną o 1/20 twojego Szaleństwa. Zmniejsza twoją Zręczność (AGY) o 10."
+        ],
+        [
+          "11",
+          "12",
+          "Oko Przedwiecznych: Na twojej klatce piersiowej pojawia się wielkie Oko (rozmiarów zbliżonych do twojej pięści). Jeżeli nie jest zakryte, zwiększa twoją Percepcję (PER) o 10. Ponadto, możesz wysłać z oka pocisk psychiczny, który zada celowi 1d10+4+1/5 poziomu obrażeń [Cień] i odepchnie go o 2+1d4 j. [czas rzucania: 1 tura; Koszt: 4 Energii/Gniewu; Zasięg: 5+1/10 PER; Szansa: PER+20]. Wycięcie otworu tej wielkości na napierśniku (u profesjonalisty) zmniejszy jego Pancerz o 0,5."
+        ],
+        [
+          "12",
+          "14",
+          "Zdegenerowany Umysł: Podnosi Próg Obłędu [PO] o 50 punktów. Obniża Inteligencję (INT) o 5."
+        ]
+      ],
+      "aliases": [
+        "tabela",
+        "ewolucji",
+        "tabela",
+        "zasady",
+        "efekty"
+      ]
+    },
+    {
+      "id": "rule:ewolucja:zasady_ogolne",
+      "kind": "rule",
+      "name": "Zasady ogólne Ewolucji",
+      "page": 507,
+      "text": "Za każdym razem, kiedy istota poddawana jest Ewolucji, musi wykonać Trudny Test na Szaleństwo.\n- Istotę można „bezpiecznie” poddać Ewolucji 3 razy. Każda kolejna zmiana doprowadzi do spadku Maksymalnego Życia o 4.\n- Jeśli przy losowaniu efektu z tej tabeli, wyrzucisz drugi raz ten sam efekt, powtórz rzut [efekty te się nie kumulują]."
+    },
+    {
+      "id": "creature:duchowy_obronca",
+      "kind": "creature",
+      "name": "Duchowy Obrońca",
+      "page": 512,
+      "text": "Szansa na trafienie (atak podstawowy): SPT + MBB\nObrażenia (atak podstawowy): 1d6+1/20 SPT\nPancerz: 3\nUM: równe UM Mnicha\nAkcja reakcji: 2\nZasięg ruchu: 3/5/8\nZasięg Szarży: 5\nZasięg Biegu: 8\nUnik: 15 + modyfikator umiejętności\nParada: 30 + modyfikator umiejętności\nWytrzymałość: 35 + modyfikator umiejętności\nKoncentracja: 30 + modyfikator umiejętności\nSpostrzegawczość: 15 + modyfikator Umiejętności\nEfekty pasywne i aktywne: Obrażenia „Szarży” zmieniają się na 1d12+1/10 SPT. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Paladyna\n3: Zwiększa Odwagę Mnicha o 10.\n5: 2 wybrane zdolności 1-wszego Kręgu Paladyna, +1 Energii\n7: Świetlista Ochrona (aktywna): Jeśli sojusznik w promieniu do 4j. od Manifestacji zostaje objęta celem pocisku lub strzału, Manifestacja może przekierować na siebie atak. Akcji tej można użyć raz na turę. Nie zużywa puli akcji reakcji Manfestacji.\n9: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n11: Wybierz 1 z poniższych: Determinacja (pasywna): kiedy Manifestacja otrzymuje obrażenia, Mnich regeneruje 1 punkt Życia i Energii. Efekt może aktywować się maksymalnie 2 razy na turę. Płaszcz Światłości (pasywna): Manifestacja i wszyscy sojusznicy w promieniu do 4j. od Manifestacji otrzymują tylko połowę obrażeń od zdolności obszarowych. [obrażenia odliczane już po redukcji przez Pancerz i Odproność na Magię].\n13: 2 wybrane zdolności 2-giego Kręgu Paladyna\n15: Wybierz 1 z poniższych: Taran Światłości (pasywna): obrażenia Szarży rosną o kolejne 1d10 obrażeń, ale koszt Kondycji tej akcji rośnie o 1. Opoka Światła (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur Pancerz Mnicha rośnie o wartość Pancerza Manifestacji, a obrażenia od ataków podst. Mnicha rosną o 1d4+1/20 SPT. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n19: 2 wybrane zdolności 1-wszego Kręgu Paladyna, 2 wybrane zdolności 2-giego Kręgu Paladyna\n21: +1 Odporności na Magię\n23: Wybierz 1 z poniższych: Światło Serca (pasywna): zwiększa skuteczność zdolności leczących wyprowadzanych przez Manifestację. Wartość przywracanych przez nie punktów Życia rośnie o 2, a szansa na ich sukces rośnie o 10. Stożek Oczyszczenia (aktywna): wystrzeliwujesz promień światła, które zadaje wszystkim wrogom w stożku d10+1/15 SPT obrażeń przebijających. Sojusznicy w stożku zostają oczyszczeni ze wszystkich neagtywnych efektów, którymi są objęci. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +1 Pancerza (Manifestacji), +2 Życia Mnicha"
+    },
+    {
+      "id": "creature:duchowy_drapieznik",
+      "kind": "creature",
+      "name": "Duchowy Drapieżnik",
+      "page": 513,
+      "text": "Szansa na trafienie (atak podstawowy): SPT + MBB\nObrażenia (atak podstawowy): 1d8+1/15 SPT\nPancerz: 2\nUM: równe UM Mnicha\nAkcja reakcji: 2\nZasięg ruchu: 3/5/8 [bonus do obrażeń szarży: +1/20 SPT]\nUnik: 30 + modyfikator umiejętności\nParada: 30 + modyfikator umiejętności\nWytrzymałość: 25 + modyfikator umiejętności\nKoncentracja: 20 + modyfikator umiejętności\nSpostrzegawczość: 25 + modyfikator Umiejętności\nEfekty pasywne i aktywne: Manifestacja może oddalić się maksymalnie 7+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 1 zdolność 1-wszego Kręgu Szamana, 1 zdolność 1-wszego Kręgu Paladyna\n3: Maskowanie (aktywna) – jeśli w promieniu 4 j. od Manifestacji nie ma żadnego wroga, może ona wejść [za koszt 1 Punktu Energii] w magiczne Ukrycie. Istoty z „Wykryciem Aury (3)” automatycznie wykrywają zamaskowaną Manifestację. Jest to akcja darmowa.\n5: 1 wybrana zdolność 1-wszego Kręgu Paladyna, 1 wybrana zdolność 2-giego Kręgu Szamana, 1 wybrana darmowa (nie wymagająca kosztu PU) zdolność z Księgi Szamana (musisz spełniać wymagania)\n7: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n9: Jeśli Manifestacja trafiła atakiem podstawowym w swojej turze (nawet jeśli został on zniweczony „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 15.\n11: Wybierz 1 z poniższych: Tarcza Błyskawic (aktywna): Manifestacja otacza się osłoną o wartości 1d6+1/10 SPT do końca kolejnej tury Mnicha. W momencie zniszczenia lub upłynięcia czasu działania tarcza uwalnia z siebie rozbłysk mocy błyskawic – natychmiastowe obrażenia prawdziwe o wartości 1d6. Można użyć raz na godzinę jako darmowej akcji pewnej o koszcie 3 Energii. Prędkość Błyskawicy (aktywna): kolejna „Szarża” Manifestacji spowoduje teleportację do celu i będzie niemożliwa do „Uniknięcia” lub „Parady”. Koszt Energii tej akcji wynosi 3, a szansa na sukces jest pewna (jednak nadal odbywa się rzut na sukces szarży). Jest to akcja darmowa.\n13: 1 wybrana zdolności 2-giego Kręgu Paladyna, 1 wybrana zdolności 2-giego Kręgu Szamana\n15: Aura Męstwa (pasywna): wszyscy sojusznicy w promieniu 4 j. od Manifestacji, jak również sama Manifestacją, stają się odporni na efekty Strachu.\n17: Jeśli Manifestacja trafiła w swojej turze dwoma atakami podstawowymi (nawet jeśli zostały one zniweczone „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 30.\n19: Wybierz 1 z poniższych: +1 Odporności na magię; Opoka Błyskawic (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur obrażenia twoich ataków podstawowych rosną o 1d6+1/20 SPT. Dodatkowo w tym czasie stajesz się odporny na efekty kontroli tłumu. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n21: +1 Pancerza (Manifestacji), +1 Życia Mnicha\n23: Wybierz 1 z poniższych: Manifestacja otrzymuje zdolność „Zamieć” Maga – modyfikator obrażeń zdolności zmienia się z Inteligencji (INT) na Ducha (SPT); Manifestacja otrzymuje zdolność „Grad Pięści” Mnicha\n25: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n\n* Kiedy Manifestacja może wybrać zdolności Szamana, nie może wybierać zdolności z Księgi Harmonii, a jedynie 4 Ksiąg Żywiołów: Powietrza, Wody, Ognia lub Ziemi."
+    },
+    {
+      "id": "creature:duchowy_smok",
+      "kind": "creature",
+      "name": "Duchowy Smok",
+      "page": 514,
+      "text": "Szansa na trafienie (atak podstawowy): SPT + MBB - 10\nObrażenia (atak podstawowy): 1d6+1/20 SPT\nPancerz: 2\nUM: równe UM Mnicha + 10\nAkcja reakcji: 2\nZasięg ruchu: 2/-/7 [nie może szarżować]\nUnik: 30 + modyfikator umiejętności\nParada: 15 + modyfikator umiejętności\nWytrzymałość: 15 + modyfikator umiejętności\nKoncentracja: 20 + modyfikator umiejętności\nSpostrzegawczość: 25 + modyfikator Umiejętności\nEfekty pasywne i aktywne: Przeliczniki obrażeń zdolności wymagające Inteligencji nie korzystają ze statystyki Mnicha, a Duchowego Smoka. Bazowa Inteligencja Manifestacji wynosi 30. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Maga\n3: +2 Energii Mnicha, +1 Życia Mnicha\n5: 2 wybrane zdolności 1-wszego Kręgu Maga, +1 Energii\n7: Aura Ochrony przed Magią (pasywna): wszyscy sojusznicy w promieniu do 4 j. od Manifestacji zyskują +1 Odporności na magię. Efekt obejmuje również Manifestację.\n9: +10 Inteligencji (Manifestacji), +2 Energii Mnicha\n11: Wybierz 1 z poniższych: Wzmocnione Pociski (aktywna) – gdy rzuciłeś z sukcesem Lodowy Pocisk lub Kulę Ognia, możesz dopłacić 1 Energii, by zwiększyć zadane obrażenia o 1d4. Decyzja podejmowana przed akcjami reakcji celu. Aura Chłodu (pasywna): wszyscy wrogowie w promieniu do 4j. od Manifestacji otrzymują spowolnienie [1,1] w momencie wejścia w aurę, a także na początku każdej tury rozpoczętej w jej obszarze.\n13: 2 wybrane zdolności 2-giego Kręgu Maga\n15: Wybierz 1 z poniższych: Eteryczny Byt (pasywna): kiedy Manifestacja wykonuje akcję „Unik” rzucasz dwie kostki i wybierasz korzystniejszy wynik. Opoka Jadeitowego Płomienia (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur regeneracja Energii Mnicha na początku tury jest zwiększona o 2. Wszystkie wrogie istoty na obszarze rozbłysku wokół Ciebie muszą zdać darmowy test na „Unik” – jeśli nie zdadzą, otrzymają 1d4 prawdziwych obrażeń. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +10 Inteligencji (Manifestacji), +1 Pancerza (Manifestacji)\n19: 1 wybrana zdolność 1-wszego Kręgu Maga, 1 wybrana zdolność 2-giego Kręgu Maga\n21: Jeśli Manifestacja zada 1 zdolnością więcej niż 15 obrażeń, regenerujesz 2 punkty Energii.\n23: Wybierz 1 z poniższych: Mądrość Smoka (pasywna): Manifestacja i Mnich stają się permamentnie odporni na efekt „Wyciszenie”. Oddech Smoka (aktywna): wystrzeliwujesz promień magii, które zadaje wszystkim wrogom w stożku 1d10+5 obrażeń prawdziwych i odrzuca ich o 1d4+1 jednostek do tyłu względem Manifestacji. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +10 Inteligencji (Manifestacji), +2 Energii Mnicha"
+    },
+    {
+      "id": "supplement:esencji_burzy_ognia_i_ziemi",
+      "kind": "supplement",
+      "name": "Suplement Esencji Burzy, Ognia i Ziemi",
+      "page": 515,
+      "text": "Postać rozdziela się na 3 odrębne istoty – esencję Burzy, Ognia i Ziemi. Każda esencja liczy się jak oddzielna postać, korzystająca z szans, ekwipunku i bonusów dostępnych dla niepodzielonej postaci [a nie wyłącznie dla „esencji”]. Oznacza to, że czasy odnowienia zdolności poszczególnych esencji nie są dzielone, można obrać 3 esencje jako 3 osobne cele zdolności, każda z esencji atakuje czy rusza się niezależnie według swoich możliwości – wszystkimi jednak kieruje jeden, ten sam gracz.\n\nPodczas użycia zdolności „Burza, Ogień i Ziemia”, postać wybiera, która z esencji będzie esencją główną, a które 2 będą poboczną. Esencja główna pozostaje w miejscu postaci, poboczne pojawiają się w zasięgu 3 j. od niej, w wybranym przez Ciebie miejscu.\n\nNiektóre bonusy ze ścieżki dotyczą konkretnej esencji, wówczas zarówno niepodzielona postać jak i pozostałe esencje z niej nie korzystają.\n\nEsencja główna korzysta ze wszystkich Cech, bonusów i zdolności postaci. Jedyną różnicą, jest to, że wszelkie obrażenia, osłony oraz leczenie jakie wykona, zmniejszone są do połowy.\n\nEsencje poboczne posiadają bazowo 10 Życia, 4 Energii i nie mają Pancerza. Mogą wykonywać dowolne akcje m. in. ruch, atak strzał czy rzut, z wyjątkiem zdolności – dana esencja może korzystać wyłącznie ze zdolności odpowiadającej mu księgi Szamana (Burza – księga Powietrza, Ogień – księga Ognia, Ziemia – księga Ziemi). Życie i Energia podnoszą się odpowiednio o +5 i +2 co 5-ty poziom [5, 10, 15, 20, 25].\n\nUtrata przytomności dowolnej esencji nie wpływa w żaden sposób na inne esencje. Esencje poboczne jednak znikają, a ciało esencji głównej pozostaje na polu bitwy. Śmierć esencji głownej powoduje śmierć postaci.\n\nCzasy odnowienia zdolności zyskiwanych z magicznego ekwipunku są dzielone – nie jest możliwe wykorzystać zdolności aktywnej z broni 3 razy, na każdej z esencji, ale bonusy bierne obejmują wszystkie esencje. Każda esencja liczy się jako nosząca pełen ekwipunek postaci – jej wizerunek, zmieniony nieco dopasowując się do żywiołu, widnieje na każdej z esencji.\n\nEsencje poboczne nie mogą oddalić się od głównej na dystans większy niż 20 j. Jeśli dystans ten jest większy, esencja poboczna znika.\n\nJeśli obie esencje poboczne znikną lub zostaną zniszczone, postać wraca do normalnej postaci (kara do obrażeń, leczenia i osłon znika)."
+    },
+    {
+      "id": "table:tabela_ukrycia",
+      "kind": "table",
+      "name": "Tabela Ukrycia",
+      "page": 516,
+      "text": "Wykonywanie akcji reakcji względem akcji ofensywnych wyprowadzanych przez Ukryty dla Ciebie cel ma karę do sukcesu o wartości -20. Odległość 4 j. od istoty sprawia, że wykonać ona może darmowy rzut na Spostrzegawczość w celu wykrycia. Odległość 2 j. od istoty sprawia, że automatycznie zostajesz dla niej ujawniony (chyba, że między wami znajduje się przeszkoda). Ukrycie magiczne pozwala na negację efektów wykrycia (zarówno darmowego rzutu z 4 j. jak i automatycznego wykrycia z 2 j.).",
+      "columns": [
+        "W ukryciu można",
+        "Sytuacje, które spowodują wyjście z Ukrycia"
+      ],
+      "rows": [
+        [
+          "używać akcji „Ruch” i „Bieg”",
+          "atak podstawowy"
+        ],
+        [
+          "pić mikstury",
+          "akcja „Szarża”"
+        ],
+        [
+          "zmienić broń",
+          "strzał podstawowy"
+        ],
+        [
+          "wykonywać niektóre zdolności (zaznaczone w opisie)",
+          "użycie zdolności (chyba, że zaznaczone inaczej w opisie)"
+        ],
+        [
+          "wykonywać akcję „Celowania”",
+          "wykonanie akcji reakcji"
+        ],
+        [
+          "wykonywać akcję „Skupienie”",
+          "użycie większości przedmiotów zużywalnych"
+        ],
+        [
+          "wykonywać akcję „Akcja defensywna”",
+          "używanie większości umiejętności"
+        ],
+        [
+          "użyć umiejętności „Kuglarstwo”",
+          "otrzymanie obrażeń (w razie obrażeń w czasie nałożonych wcześniej, Istota musi wykonać darmowy test na Koncentrację – jeśli go nie zda, wychodzi z Ukrycia)"
+        ],
+        [
+          "podnosić niewielkie przedmioty (istota musi wtedy zdać test na Kuglarstwo z modyfikatorem nadanym przez Mistrza Gry)",
+          "utrata przytomności lub śmierć"
+        ]
+      ],
+      "aliases": [
+        "skradanie",
+        "niewidzialność",
+        "wykrywanie",
+        "ukrywanie"
+      ]
+    },
+    {
+      "id": "table:tabela_mocnej_glowy",
+      "kind": "table",
+      "name": "Tabela Mocnej Głowy",
+      "page": 517,
+      "text": "Tabela Mocnej Głowy Wartość Efekt 0 i wartości ujemne Twarda Głowa. Alkohol nawet Cię nie rusza. 01-10 „Na drugą nóżkę”. Jesteś lekko podchmielony. Szansa na sukces twojej następnej akcji w ciągu godziny spada o 5. Z pewnością chcesz pić więcej. 11-20 Jadaczka się nie zamyka. Alkohol sprawia, że się rozgadasz. Szansa na sukces wszystkich akcji w ciągu kolejnej godziny spada o 5, ale szansa na sukces testów opartych a Charyzmie rośnie o 15. 21-30 „Widziałem Murloka Cień! …”. Zaczynasz śpiewać piosenki z głębi serca. Szansa na sukces wszystkich akcji w ciągu kolejnej godziny spada o 5. 31-40 „Hej! Hej! Hej! Cześć! Tutaj! Halo!”. Robisz się pobudzony. Denerwujesz wszystkich dookoła Ciebie. Szansa na sukces wszystkich akcji w ciągu kolejnych dwóch godzin spada o 5. 41-50 „Ten Gnom wygląda podejrzanie!”. Przyczepiasz się do pojedynczego osobnika w karczmie, który wygląda najbardziej podejrzanie (według Ciebie). Jesteś wobec niego natarczywy i irytujący – ewidentnie szukasz okazji, żeby go wywalić z lokalu. Szansa na sukces wszystkich akcji w spada o 5, aż do momentu odespania przynajmniej 8 godzin. 51-60 Karczemna Bójka. Rozpoczynasz bójkę z osobnikami w promieniu do 20 metrów. Szansa na sukces wszystkich akcji w spada o 10, aż do momentu odespania przynajmniej 8 godzin. 61-70 „To mi chyba jednak na dziś starczy …”. Wymiotujesz i stajesz się śpiący. Szansa na sukces wszystkich akcji w spada o 10, aż do momentu odespania przynajmniej 8 godzin 71 i więcej Gasną Światła. Tracisz przytomność. Twoje ciało jest wyczerpane – twoja obecna Kondycja i Energia spadają o 6. Po przebudzeniu, szansa na sukces wszystkich akcji spada o 20 na 24 godziny. Tabela Mocnej Głowy Wartość Efekt 0 i wartości ujemne Twarda Głowa. Alkohol nawet Cię nie rusza. 01-10 „Na drugą nóżkę”. Jesteś lekko podchmielony. Szansa na sukces twojej następnej akcji w ciągu godziny spada o 5. Z pewnością chcesz pić więcej. 11-20 Jadaczka się nie zamyka. Alkohol sprawia, że się rozgadasz. Szansa na sukces wszystkich akcji w ciągu kolejnej godziny spada o 5, ale szansa na sukces testów opartych a Charyzmie rośnie o 15. 21-30 „Widziałem Murloka Cień! …”. Zaczynasz śpiewać piosenki z głębi serca. Szansa na sukces wszystkich akcji w ciągu kolejnej godziny spada o 5. 31-40 „Hej! Hej! Hej! Cześć! Tutaj! Halo!”. Robisz się pobudzony. Denerwujesz wszystkich dookoła Ciebie. Szansa na sukces wszystkich akcji w ciągu kolejnych dwóch godzin spada o 5. 41-50 „Ten Gnom wygląda podejrzanie!”. Przyczepiasz się do pojedynczego osobnika w karczmie, który wygląda najbardziej podejrzanie (według Ciebie). Jesteś wobec niego natarczywy i irytujący – ewidentnie szukasz okazji, żeby go wywalić z lokalu. Szansa na sukces wszystkich akcji w spada o 5, aż do momentu odespania przynajmniej 8 godzin. 51-60 Karczemna Bójka. Rozpoczynasz bójkę z osobnikami w promieniu do 20 metrów. Szansa na sukces wszystkich akcji w spada o 10, aż do momentu odespania przynajmniej 8 godzin. 61-70 „To mi chyba jednak na dziś starczy …”. Wymiotujesz i stajesz się śpiący. Szansa na sukces wszystkich akcji w spada o 10, aż do momentu odespania przynajmniej 8 godzin 71 i więcej Gasną Światła. Tracisz przytomność. Twoje ciało jest wyczerpane – twoja obecna Kondycja i Energia spadają o 6. Po przebudzeniu, szansa na sukces wszystkich akcji spada o 20 na 24 godziny. Kiedy gracz wykonuje test na skutki upicia alkoholem, wykonuje poniższy test: 1d100 – STA +/- modyfikator od Mistrza Gry, a następnie sprawdza skutki alkoholu w tabeli.",
+      "columns": [
+        "Wartość",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "0 i wartości ujemne",
+          "Twarda Głowa. Alkohol nawet Cię nie rusza."
+        ],
+        [
+          "01-10",
+          "„Na drugą nóżkę”. Jesteś lekko podchmielony. Szansa na sukces twojej następnej akcji w ciągu godziny spada o 5. Z pewnością chcesz pić więcej."
+        ],
+        [
+          "11-20",
+          "Jadaczka się nie zamyka. Alkohol sprawia, że się rozgadasz. Szansa na sukces wszystkich akcji w ciągu kolejnej godziny spada o 5, ale szansa na sukces testów opartych a Charyzmie rośnie o 15."
+        ],
+        [
+          "21-30",
+          "„Widziałem Murloka Cień! …”. Zaczynasz śpiewać piosenki z głębi serca. Szansa na sukces wszystkich akcji w ciągu kolejnej godziny spada o 5."
+        ],
+        [
+          "31-40",
+          "„Hej! Hej! Hej! Cześć! Tutaj! Halo!”. Robisz się pobudzony. Denerwujesz wszystkich dookoła Ciebie. Szansa na sukces wszystkich akcji w ciągu kolejnych dwóch godzin spada o 5."
+        ],
+        [
+          "41-50",
+          "„Ten Gnom wygląda podejrzanie!”. Przyczepiasz się do pojedynczego osobnika w karczmie, który wygląda najbardziej podejrzanie (według Ciebie). Jesteś wobec niego natarczywy i irytujący – ewidentnie szukasz okazji, żeby go wywalić z lokalu. Szansa na sukces wszystkich akcji w spada o 5, aż do momentu odespania przynajmniej 8 godzin."
+        ],
+        [
+          "51-60",
+          "Karczemna Bójka. Rozpoczynasz bójkę z osobnikami w promieniu do 20 metrów. Szansa na sukces wszystkich akcji w spada o 10, aż do momentu odespania przynajmniej 8 godzin."
+        ],
+        [
+          "61-70",
+          "„To mi chyba jednak na dziś starczy …”. Wymiotujesz i stajesz się śpiący. Szansa na sukces wszystkich akcji w spada o 10, aż do momentu odespania przynajmniej 8 godzin"
+        ],
+        [
+          "71 i więcej",
+          "Gasną Światła. Tracisz przytomność. Twoje ciało jest wyczerpane – twoja obecna Kondycja i Energia spadają o 6. Po przebudzeniu, szansa na sukces wszystkich akcji spada o 20 na 24 godziny."
+        ]
+      ],
+      "aliases": [
+        "alkohol",
+        "upicie",
+        "pijany",
+        "trzeźwość"
+      ]
+    },
+    {
+      "id": "table:tabela_bazowych_umiejetnosci_magicznych_bum",
+      "kind": "table",
+      "name": "Tabela Bazowych Umiejętności Magicznych (BUM)",
+      "page": 518,
+      "text": "Tabela Bazowych Umiejętności Magicznych (BUM) Klasa Bazowe UM (BUM) Wojownik 1/2 x (SPT + CHA) Paladyn 1/2 x (SPT + CHA) Łowca 1/2 x (SPT + STA) Łotr 1/2 x (SPT + INT) Kapłan 1/2 x (SPT + CHA) Mnich 1/2 x (SPT + STA) Druid 1/2 x (SPT + STA) Szaman 1/2 x (SPT + INT) Czarnoksiężnik 1/2 x (SPT + INT) Mag 1/2 x (SPT + INT) Majster 1/2 x (SPT + INT) Tabela Bazowych Umiejętności Magicznych (BUM) Klasa Bazowe UM (BUM) Wojownik 1/2 x (SPT + CHA) Paladyn 1/2 x (SPT + CHA) Łowca 1/2 x (SPT + STA) Łotr 1/2 x (SPT + INT) Kapłan 1/2 x (SPT + CHA) Mnich 1/2 x (SPT + STA) Druid 1/2 x (SPT + STA) Szaman 1/2 x (SPT + INT) Czarnoksiężnik 1/2 x (SPT + INT) Mag 1/2 x (SPT + INT) Majster 1/2 x (SPT + INT)",
+      "columns": [
+        "Klasa",
+        "Bazowe UM (BUM)"
+      ],
+      "rows": [
+        [
+          "Wojownik",
+          "1/2 x (SPT + CHA)"
+        ],
+        [
+          "Paladyn",
+          "1/2 x (SPT + CHA)"
+        ],
+        [
+          "Łowca",
+          "1/2 x (SPT + STA)"
+        ],
+        [
+          "Łotr",
+          "1/2 x (SPT + INT)"
+        ],
+        [
+          "Kapłan",
+          "1/2 x (SPT + CHA)"
+        ],
+        [
+          "Mnich",
+          "1/2 x (SPT + STA)"
+        ],
+        [
+          "Druid",
+          "1/2 x (SPT + STA)"
+        ],
+        [
+          "Szaman",
+          "1/2 x (SPT + INT)"
+        ],
+        [
+          "Czarnoksiężnik",
+          "1/2 x (SPT + INT)"
+        ],
+        [
+          "Mag",
+          "1/2 x (SPT + INT)"
+        ],
+        [
+          "Majster",
+          "1/2 x (SPT + INT)"
+        ]
+      ],
+      "aliases": [
+        "tabela",
+        "bazowych",
+        "umiejetnosci",
+        "magicznych",
+        "bum"
+      ]
+    },
+    {
+      "id": "table:dary_tytanow",
+      "kind": "table",
+      "name": "Tabela Darów Tytanów",
+      "page": 519,
+      "text": "Tabela Darów Tytanów Tytan Dar Eonar, Dawczyni Życia +7 Ducha (SPT). Ta, która sieje życie we Wszechświecie: zyskujesz dostęp do 1-wszego i 2-giego Kręgu Księgi Odnowienia Druida. Zyskujesz 8 PU do wydania na zdolności zawarte w tej Księdze. Na poziomie 18-tym zyskujesz talent „Wielki Uzdrowiciel” z drzewka talentów Druida, jak również 1 talent jego 5-tego poziomu. Aman’Thul, Wysoki Ojciec Panteonu +3 Inteligencji (INT), +3 Ducha (SPT). Pan Czasu: otrzymujesz talent „Zakrzywienie Czasu” (tabela talentów Maga, poziom 25-ty). Otrzymujesz zdolność „Zaklęcie spowalniające” z Księgi Mocy Tajemnej Maga (jeśli ją posiadałeś, odzyskujesz 2 PU; możesz użyć go raz na dzień jako darmowej akcji pewnej bez kosztu Energii). Khaz’goroth, Kowal Światów +10 Siły (STR), +5 Walki Wręcz (WS). Młot Stworzenia: tak długo, jak dzierżysz w dłoniach młot (jednoręczny lub dwuręczny), zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Ziemi” i „Ognia” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Ziemia” lub „Mistrzostwo Żywiołów: Ogień”. Pan Ognia i Ziemi: zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Ognia lub Ziemi. Golganneth, Pan Niebios i Huczących Oceanów +7 SPT. Ten, który stworzył Nieboskłon i Morza: zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Powietrza” i „Wody” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Powietrze” lub „Mistrzostwo Żywiołów: Woda”. Pan Wód i Wiatrów: zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Powietrza lub Wody. Aggramar, Czempion Panteonu +5 WS, +7 STA. Zyskujesz zdolność „Podstawy obrony” paladyna. Kiedy korzystasz z tarczy, twoja szansa na blok rośnie o +1/10 INT. Niebiański Obrońca: otrzymujesz dostęp do 1-wszego i 2-giego poziomu Księgi Ochrony Paladyna. Zmniejsz koszt Energii zdolności Paladyna o 1. Otrzymujesz 5 PU do wydania na zawartość tej księgi. Norgannon, Strażnik Niebiańskiej Magii i Wiedzy +5 Inteligencji (INT). Wiedza Kosmosu: Otrzymujesz wszystkie talenty 10-tego poziomu Maga. Uzyskujesz po 8 PU do wydania na zdolności 3 Kręgu. Mistrz Magii: rzuty w zakresie 92-94 nie kończą się zawsze pewną porażką. Znosi negatywne efekty za rzuty w zakresie 95-98, ale nadal kończą się one porażką. Sargeras, Mroczny Tytan +2 do wszystkich Cech; na poziomie 22-gim nie otrzymujesz bonusu ze ścieżki. Upadek: tracisz dostęp do Księgi Mocy Tajemnych Maga (wszystkie zainwestowane PU zostają zrefundowane). Zyskujesz dostęp do Ksiąg Zniszczenia, Cierpienia i Demonologii Czarnoksiężnika (1-wszy i 2-gi Krąg). Na poziomie 18-tym zyskujesz dostęp do wybranego talentu 10-tego poziomu Czarnoksiężnika i 4 PU. Moc Antorusa: na 22-gim poziomie Życie postaci zwiększa się o 5+1/10 SPT. Pierwsza instancja obrażeń jaką zadajesz danemu wrogowi zadaje mu +2d4 obrażeń (nie obszarowe; reset co dzień). Tabela Darów Tytanów Tytan Dar Eonar, Dawczyni Życia +7 Ducha (SPT). Ta, która sieje życie we Wszechświecie: zyskujesz dostęp do 1-wszego i 2-giego Kręgu Księgi Odnowienia Druida. Zyskujesz 8 PU do wydania na zdolności zawarte w tej Księdze. Na poziomie 18-tym zyskujesz talent „Wielki Uzdrowiciel” z drzewka talentów Druida, jak również 1 talent jego 5-tego poziomu. Aman’Thul, Wysoki Ojciec Panteonu +3 Inteligencji (INT), +3 Ducha (SPT). Pan Czasu: otrzymujesz talent „Zakrzywienie Czasu” (tabela talentów Maga, poziom 25-ty). Otrzymujesz zdolność „Zaklęcie spowalniające” z Księgi Mocy Tajemnej Maga (jeśli ją posiadałeś, odzyskujesz 2 PU; możesz użyć go raz na dzień jako darmowej akcji pewnej bez kosztu Energii). Khaz’goroth, Kowal Światów +10 Siły (STR), +5 Walki Wręcz (WS). Młot Stworzenia: tak długo, jak dzierżysz w dłoniach młot (jednoręczny lub dwuręczny), zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Ziemi” i „Ognia” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Ziemia” lub „Mistrzostwo Żywiołów: Ogień”. Pan Ognia i Ziemi: zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Ognia lub Ziemi. Golganneth, Pan Niebios i Huczących Oceanów +7 SPT. Ten, który stworzył Nieboskłon i Morza: zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Powietrza” i „Wody” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Powietrze” lub „Mistrzostwo Żywiołów: Woda”. Pan Wód i Wiatrów: zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Powietrza lub Wody. Aggramar, Czempion Panteonu +5 WS, +7 STA. Zyskujesz zdolność „Podstawy obrony” paladyna. Kiedy korzystasz z tarczy, twoja szansa na blok rośnie o +1/10 INT. Niebiański Obrońca: otrzymujesz dostęp do 1-wszego i 2-giego poziomu Księgi Ochrony Paladyna. Zmniejsz koszt Energii zdolności Paladyna o 1. Otrzymujesz 5 PU do wydania na zawartość tej księgi. Norgannon, Strażnik Niebiańskiej Magii i Wiedzy +5 Inteligencji (INT). Wiedza Kosmosu: Otrzymujesz wszystkie talenty 10-tego poziomu Maga. Uzyskujesz po 8 PU do wydania na zdolności 3 Kręgu. Mistrz Magii: rzuty w zakresie 92-94 nie kończą się zawsze pewną porażką. Znosi negatywne efekty za rzuty w zakresie 95-98, ale nadal kończą się one porażką. Sargeras, Mroczny Tytan +2 do wszystkich Cech; na poziomie 22-gim nie otrzymujesz bonusu ze ścieżki. Upadek: tracisz dostęp do Księgi Mocy Tajemnych Maga (wszystkie zainwestowane PU zostają zrefundowane). Zyskujesz dostęp do Ksiąg Zniszczenia, Cierpienia i Demonologii Czarnoksiężnika (1-wszy i 2-gi Krąg). Na poziomie 18-tym zyskujesz dostęp do wybranego talentu 10-tego poziomu Czarnoksiężnika i 4 PU. Moc Antorusa: na 22-gim poziomie Życie postaci zwiększa się o 5+1/10 SPT. Pierwsza instancja obrażeń jaką zadajesz danemu wrogowi zadaje mu +2d4 obrażeń (nie obszarowe; reset co dzień).",
+      "columns": [
+        "Tytan",
+        "Dar"
+      ],
+      "rows": [
+        [
+          "Eonar, Dawczyni Życia",
+          "+7 Ducha (SPT). Ta, która sieje życie we Wszechświecie (pasywna): zyskujesz dostęp do 1-wszego i 2-giego Kręgu Księgi Odnowienia Druida. Zyskujesz 8 PU do wydania na zdolności zawarte w tej Księdze. Na poziomie 18-tym zyskujesz talent „Wielki Uzdrowiciel” z drzewka talentów Druida, jak również 1 talent jego 5-tego poziomu."
+        ],
+        [
+          "Aman’Thul, Wysoki Ojciec Panteonu",
+          "+3 Inteligencji (INT), +3 Ducha (SPT). Pan Czasu (pasywna): otrzymujesz talent „Zakrzywienie Czasu” (tabela talentów Maga, poziom 25-ty). Otrzymujesz zdolność „Zaklęcie spowalniające” z Księgi Mocy Tajemnej Maga (jeśli ją posiadałeś, odzyskujesz 2 PU; możesz użyć go raz na dzień jako darmowej akcji pewnej bez kosztu Energii)."
+        ],
+        [
+          "Khaz’goroth, Kowal Światów",
+          "+10 Siły (STR), +5 Walki Wręcz (WS). Młot Stworzenia (pasywna): tak długo, jak dzierżysz w dłoniach młot (jednoręczny lub dwuręczny), zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Ziemi” i „Ognia” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Ziemia” lub „Mistrzostwo Żywiołów: Ogień”. Pan Ognia i Ziemi (pasywna): zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Ognia lub Ziemi."
+        ],
+        [
+          "Golganneth, Pan Niebios i Huczących Oceanów",
+          "+7 SPT. Ten, który stworzył Nieboskłon i Morza: zyskujesz dostęp do 1-wszego i 2-giego Kręgu z Ksiąg „Powietrza” i „Wody” Szamana. Na poziomie 18-tym wybierz jeden z talentów 10-tego poziomu Szamana: „Mistrzostwo Żywiołów: Powietrze” lub „Mistrzostwo Żywiołów: Woda”. Pan Wód i Wiatrów: zyskujesz zdolność „Przywołanie Żywiołaka” Szamana. Możesz przywołać jedynie Żywiołaka Powietrza lub Wody."
+        ],
+        [
+          "Aggramar, Czempion Panteonu",
+          "+5 WS, +7 STA. Zyskujesz zdolność „Podstawy obrony” paladyna. Kiedy korzystasz z tarczy, twoja szansa na blok rośnie o +1/10 INT. Niebiański Obrońca (pasywna): otrzymujesz dostęp do 1-wszego i 2-giego poziomu Księgi Ochrony Paladyna. Zmniejsz koszt Energii zdolności Paladyna o 1. Otrzymujesz 5 PU do wydania na zawartość tej księgi."
+        ],
+        [
+          "Norgannon, Strażnik Niebiańskiej Magii i Wiedzy",
+          "+5 Inteligencji (INT). Wiedza Kosmosu (pasywna): Otrzymujesz wszystkie talenty 10-tego poziomu Maga. Uzyskujesz po 8 PU do wydania na zdolności 3 Kręgu. Mistrz Magii (pasywna): rzuty w zakresie 92-94 nie kończą się zawsze pewną porażką. Znosi negatywne efekty za rzuty w zakresie 95-98, ale nadal kończą się one porażką."
+        ],
+        [
+          "Sargeras, Mroczny Tytan",
+          "+2 do wszystkich Cech; na poziomie 22-gim nie otrzymujesz bonusu ze ścieżki. Upadek (pasywna): tracisz dostęp do Księgi Mocy Tajemnych Maga (wszystkie zainwestowane PU zostają zrefundowane). Zyskujesz dostęp do Ksiąg Zniszczenia, Cierpienia i Demonologii Czarnoksiężnika (1-wszy i 2-gi Krąg). Na poziomie 18-tym zyskujesz dostęp do wybranego talentu 10-tego poziomu Czarnoksiężnika i 4 PU. Moc Antorusa (pasywna): na 22-gim poziomie Życie postaci zwiększa się o 5+1/10 SPT. Pierwsza instancja obrażeń jaką zadajesz danemu wrogowi zadaje mu +2d4 obrażeń (nie obszarowe; reset co dzień)."
+        ]
+      ],
+      "aliases": [
+        "dary",
+        "tytanow",
+        "tabela",
+        "zasady",
+        "efekty"
+      ]
+    },
+    {
+      "id": "table:widzenia_w_ciemnosci",
+      "kind": "table",
+      "name": "Tabela Widzenia w Ciemności",
+      "page": 522,
+      "text": "Tabela Widzenia w Ciemności Rasa Umiejętność widzenia w ciemności Zasięg widzenia Ludzie Brak - Krasnoludy [Miedziobrodzi, Dziki Młot] Pólmrok 10 j. Krasnolud [Czarnorytni] Całkowita ciemność 15 j. Gnomy Brak - Ludzie z Gilneas Brak - Worgeni Brak (w formie człowieka); Pólmrok (w formie Worgena) 15 j. Draenei [Exodaru] Całkowita ciemność 15 j. Draenei [A.Ś.] Całkowita ciemność 15 j. Draenei [Złamani] Brak - Nocne Elfy Całkowita ciemność 20 j. Wysokie Elfy Całkowita ciemność 20 j. Orkowie Brak - Taureni Brak - Ogry Brak - Trolle [Zandalari] Całkowita ciemność 15 j. Trolle [wszystkie inne plemiona] Brak - Gobliny Brak - Nieumarli Całkowita ciemność 20 j. Pandareni Brak - Tuskarrowie Brak - Tortollanie Brak - Sethrakowie Pólmrok 10 j. Arakkoa [Wysoki] Brak - Arakkoa [Przeklęty] Półmrok 10 j. Aqir Całkowita ciemność 20 j. Mogu Brak - Tol’vir Pólmrok 10 j. Murloki Brak - Nagi Całkowita ciemność 20 j. Jinyu [z Pearlfin] Brak - Jinyu [Ankoan] Całkowita ciemność 20 j. Saurokowie Półmrok 15 j. Grummle Brak (opierają się za to na węchu) 15 j. Hozeni Brak - Furbolgi Pólmrok 10 j. Smoczy Służebnicy Brak - Vrykule [N.K.] Brak - Vrykule [K.B.Sz] Brak - Vrykule [Ymirjar] Całkowita ciemność 20 j. Centaury Brak - Kolcobestie Brak - Gnolle Półmrok 15 j. Koboldy Brak - Eteryczny Całkowita ciemność 20 j. Vulpera Pólmrok 10 j. Zarodnikowce Całkowita Ciemność 10 j. Niffen Brak (opierają się za to na wstrząsach gruntu i węchu) 20 j. Tabela Widzenia w Ciemności Rasa Umiejętność widzenia w ciemności Zasięg widzenia Ludzie Brak - Krasnoludy [Miedziobrodzi, Dziki Młot] Pólmrok 10 j. Krasnolud [Czarnorytni] Całkowita ciemność 15 j. Gnomy Brak - Ludzie z Gilneas Brak - Worgeni Brak (w formie człowieka); Pólmrok (w formie Worgena) 15 j. Draenei [Exodaru] Całkowita ciemność 15 j. Draenei [A.Ś.] Całkowita ciemność 15 j. Draenei [Złamani] Brak - Nocne Elfy Całkowita ciemność 20 j. Wysokie Elfy Całkowita ciemność 20 j. Orkowie Brak - Taureni Brak - Ogry Brak - Trolle [Zandalari] Całkowita ciemność 15 j. Trolle [wszystkie inne plemiona] Brak - Gobliny Brak - Nieumarli Całkowita ciemność 20 j. Pandareni Brak - Tuskarrowie Brak - Tortollanie Brak - Sethrakowie Pólmrok 10 j. Arakkoa [Wysoki] Brak - Arakkoa [Przeklęty] Półmrok 10 j. Aqir Całkowita ciemność 20 j. Mogu Brak - Tol’vir Pólmrok 10 j. Murloki Brak - Nagi Całkowita ciemność 20 j. Jinyu [z Pearlfin] Brak - Jinyu [Ankoan] Całkowita ciemność 20 j. Saurokowie Półmrok 15 j. Grummle Brak (opierają się za to na węchu) 15 j. Hozeni Brak - Furbolgi Pólmrok 10 j. Smoczy Służebnicy Brak - Vrykule [N.K.] Brak - Vrykule [K.B.Sz] Brak - Vrykule [Ymirjar] Całkowita ciemność 20 j. Centaury Brak - Kolcobestie Brak - Gnolle Półmrok 15 j. Koboldy Brak - Eteryczny Całkowita ciemność 20 j. Vulpera Pólmrok 10 j. Zarodnikowce Całkowita Ciemność 10 j. Niffen Brak (opierają się za to na wstrząsach gruntu i węchu) 20 j. Istoty nie widzące w ciemnościach, standardowo widzą na odległość do 5 j. w półmroku (zależnie od różnych czynników jak jasność księżyca czy świec). W całkowitej ciemności nie widzą nic. Obiekty w ciemnościach liczą się jak posiadające Ukrycie wobec obserwatora (i dopóki nie wyjdą z ciemności, pozostają w tym stanie).",
+      "columns": [
+        "Rasa",
+        "Umiejętność widzenia w ciemności",
+        "Zasięg widzenia"
+      ],
+      "rows": [
+        [
+          "Ludzie",
+          "Brak",
+          "-"
+        ],
+        [
+          "Krasnoludy [Miedziobrodzi, Dziki Młot]",
+          "Pólmrok",
+          "10 j."
+        ],
+        [
+          "Krasnolud [Czarnorytni]",
+          "Całkowita ciemność",
+          "15 j."
+        ],
+        [
+          "Gnomy",
+          "Brak",
+          "-"
+        ],
+        [
+          "Ludzie z Gilneas",
+          "Brak",
+          "-"
+        ],
+        [
+          "Worgeni",
+          "Brak (w formie człowieka); Pólmrok (w formie Worgena)",
+          "15 j."
+        ],
+        [
+          "Draenei [Exodaru]",
+          "Całkowita ciemność",
+          "15 j."
+        ],
+        [
+          "Draenei [A.Ś.]",
+          "Całkowita ciemność",
+          "15 j."
+        ],
+        [
+          "Draenei [Złamani]",
+          "Brak",
+          "-"
+        ],
+        [
+          "Nocne Elfy",
+          "Całkowita ciemność",
+          "20 j."
+        ],
+        [
+          "Wysokie Elfy",
+          "Całkowita ciemność",
+          "20 j."
+        ],
+        [
+          "Orkowie",
+          "Brak",
+          "-"
+        ],
+        [
+          "Taureni",
+          "Brak",
+          "-"
+        ],
+        [
+          "Ogry",
+          "Brak",
+          "-"
+        ],
+        [
+          "Trolle [Zandalari]",
+          "Całkowita ciemność",
+          "15 j."
+        ],
+        [
+          "Trolle [wszystkie inne plemiona]",
+          "Brak",
+          "-"
+        ],
+        [
+          "Gobliny",
+          "Brak",
+          "-"
+        ],
+        [
+          "Nieumarli",
+          "Całkowita ciemność",
+          "20 j."
+        ],
+        [
+          "Pandareni",
+          "Brak",
+          "-"
+        ],
+        [
+          "Tuskarrowie",
+          "Brak",
+          "-"
+        ],
+        [
+          "Tortollanie",
+          "Brak",
+          "-"
+        ],
+        [
+          "Sethrakowie",
+          "Pólmrok",
+          "10 j."
+        ],
+        [
+          "Arakkoa [Wysoki]",
+          "Brak",
+          "-"
+        ],
+        [
+          "Arakkoa [Przeklęty]",
+          "Półmrok",
+          "10 j."
+        ],
+        [
+          "Aqir",
+          "Całkowita ciemność",
+          "20 j."
+        ],
+        [
+          "Mogu",
+          "Brak",
+          "-"
+        ],
+        [
+          "Tol’vir",
+          "Pólmrok",
+          "10 j."
+        ],
+        [
+          "Murloki",
+          "Brak",
+          "-"
+        ],
+        [
+          "Nagi",
+          "Całkowita ciemność",
+          "20 j."
+        ],
+        [
+          "Jinyu [z Pearlfin]",
+          "Brak",
+          "-"
+        ],
+        [
+          "Jinyu [Ankoan]",
+          "Całkowita ciemność",
+          "20 j."
+        ],
+        [
+          "Saurokowie",
+          "Półmrok",
+          "15 j."
+        ],
+        [
+          "Grummle",
+          "Brak (opierają się za to na węchu)",
+          "15 j."
+        ],
+        [
+          "Hozeni",
+          "Brak",
+          "-"
+        ],
+        [
+          "Furbolgi",
+          "Pólmrok",
+          "10 j."
+        ],
+        [
+          "Smoczy Służebnicy",
+          "Brak",
+          "-"
+        ],
+        [
+          "Vrykule [N.K.]",
+          "Brak",
+          "-"
+        ],
+        [
+          "Vrykule [K.B.Sz]",
+          "Brak",
+          "-"
+        ],
+        [
+          "Vrykule [Ymirjar]",
+          "Całkowita ciemność",
+          "20 j."
+        ],
+        [
+          "Centaury",
+          "Brak",
+          "-"
+        ],
+        [
+          "Kolcobestie",
+          "Brak",
+          "-"
+        ],
+        [
+          "Gnolle",
+          "Półmrok",
+          "15 j."
+        ],
+        [
+          "Koboldy",
+          "Brak",
+          "-"
+        ],
+        [
+          "Eteryczny",
+          "Całkowita ciemność",
+          "20 j."
+        ],
+        [
+          "Vulpera",
+          "Pólmrok",
+          "10 j."
+        ],
+        [
+          "Zarodnikowce",
+          "Całkowita Ciemność",
+          "10 j."
+        ],
+        [
+          "Niffen",
+          "Brak (opierają się za to na wstrząsach gruntu i węchu)",
+          "20 j."
+        ]
+      ],
+      "aliases": [
+        "ciemność",
+        "noc",
+        "wzrok",
+        "widzenie"
+      ]
+    },
+    {
+      "id": "supplement:istot_niestandardowych",
+      "kind": "supplement",
+      "name": "Suplement Istot Niestandardowych",
+      "page": 524,
+      "text": "Forma Ognistej Wiwerny. Forma Drzewca. Nowonarodzony Murlok."
+    },
+    {
+      "id": "supplement:forma_ognistej_wiwerny",
+      "kind": "supplement",
+      "name": "Forma Ognistej Wiwerny",
+      "page": 524,
+      "text": "Życie: forma bazowa +4\nRuch: +1/+1/+3\nObrażenia (zwarcie): 1d10+1/15 AGY + 1/15 INT\nDodatkowy Pancerz: +3\nKoncentracja: +20%\nWytrzymałość: +10%\nUwaga: Można wykonywać jedynie zdolności typu Dzikość. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n- Istota bardzo duża [3x3 j.]\n- Odporność na: „Spętanie”\n- Aura gorąca – wszystkie istoty sprzymierzone z Druidem w promieniu do 2 j., zyskują odporność na spętanie.\n- Lot – poza walką, Druid w tej formie może swobodnie latać w przestworzach. W walce, istota nie generuje ataków okazji, kiedy opuszcza strefę kontroli wroga.\n- Wzmocnienie Płomieni – podnosi obrażenia zapewniane przez Płomienne Formy do 3 punktów."
+    },
+    {
+      "id": "supplement:forma_drzewca",
+      "kind": "supplement",
+      "name": "Forma Drzewca",
+      "page": 524,
+      "text": "Życie: forma bazowa +2\nRuch: -1/-1/-1\nObrażenia (zwarcie): 1d6+1/20 SPT\nDodatkowy Pancerz: +1\nUwaga: Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n- Rzut Sadzonką – silnie rzucasz we wroga małym sprzymierzeńcem lasów. Zdolność ta przywołuje nieaktywną Sadzonkę na dowolnym polu przyległym do wroga, nawet jeśli zostanie uniknięta lub zniweczona inną reakcją (np. blokiem). Możesz użyć w jednej turze obok zdolności „Sadzonki”. [Typ: pocisk; Obrażenia: 1d6+1/20 SPT; Czas rzucania: 0,5 tury; Zasięg: 7+1/20 SPT; Szansa: UM+5; Koszt: 1 Energii]\n- Drewniany Młot – możesz zniszczyć jedną Sadzonkę w odległości do 4j. od Ciebie (obudzoną), by wzmocnić obrażenia od swojego kolejnego ataku podstawowego o +2+1/15 SPT. Będzie on niemożliwy do sparowania i zablokowania. [typ: wzmocnienie ataku; czas rzucania: darmowe; szansa: pewne, koszt 2 Energii]"
+    },
+    {
+      "id": "creature:nowonarodzony_murlok",
+      "kind": "creature",
+      "name": "Nowonarodzony Murlok",
+      "page": 524,
+      "text": "Życie: 10 [istota mała]\nPancerz: 1\nZasięg Ruchu: 3/5/8 [bonus do obrażeń Szarży: +1]\nSzansa na kryt: 14%\nReakcje: Unik 32%, Parada 20%, Konc. 19%, Spost. 14%, Ukryc. 30%, Odwaga 32%\nUnik (1), Ukrycie (1), Pływanie (3)\n„Jak Murlok w wodzie” – Zwiększa zasięg ruchu w wodzie o +1/+1/+3. Murlok może swobodnie oddychać pod wodą, tak samo jak na lądzie.\nAtak podstawowy (szturchnięcie): 1d6+1 obrażeń (28%)\nStrzał podstawowy (rzut kamyczkiem): 1d4+1 obrażeń (28%)\n„Śluz” – kiedy Murlok otrzymuje obrażenia [nie w czasie], istoty wokół niego zostają spowolnione [1,1]. Efekt ten nie kumuluje się.\nCzarujące dziecko – kiedy Nowonarodzony Murlok znajduje się przy swoim rodzicu, kiedy ten wykonuje testy na „Blefowanie”, lub inny z sojuszników wykonuje test w obecności i nowonarodzonego i Murloka rodzica (Rodzic pomaga podczas rozmów), Nowonarodzony zapewnia bonus +10 do szansy na sukces tego rzutu.",
+      "stats": {
+        "WS": "18",
+        "BS": "18",
+        "STR": "10",
+        "AGY": "20",
+        "STA": "16",
+        "PER": "14",
+        "INT": "10",
+        "SPT": "14",
+        "CHA": "10"
+      },
+      "size": "mała"
+    },
+    {
+      "id": "table:broni_kleryka_kuzni",
+      "kind": "table",
+      "name": "Tabela Broni Kleryka Kuźni",
+      "page": 525,
+      "text": "Tabela Broni Kleryka Kuźni Nazwa Typ Obrażenia Bonusy do Cech Bonusy dodatkowe Młot Błogosławionego Ognia Młot dwuręczny 1d12+1/8 STR 1+1/5 poziomu do: WS, STR, SPT Aktywacja efektu dodatkowego Młota Dwuręcznego [z Suplementu Przedmiotów] powoduje Ogłuszenie (-10) oraz zadaje dodatkowo 1/20 SPT obrażeń [Ogień]. Ogłuszenie (-10) zmienia się w Ogłuszenie (0) na poziomie 15-tym. Bastion Kowadła Tarcza 1d6+1/10 STR 1+1/5 poziomu do: STR, STA, SPT Tarcza ta musi być trzymana oburącz. Kleryk blokuje linię strzału wrogom, przez co nie mogą wystrzelić strzałów i pocisków w cele w linii prostej za Klerykiem. Dodatkowo, raz na turę, kiedy sojusznik znajdujący się obok Kleryka ma zostać uderzony akcją „uderzenie” lub „strzał”, Kleryk może sprawić, by atakujący wykonał 2 rzuty i wybrał gorszy wynik. Wierny Towarzysz Kowala Młot jednoręczny 1d8+1/15 STR 1+1/5 poziomu do: SPT, CHA, STA Zwiększa limit Wzmocnień przedmiotów, jakie utrzymać może Kleryk o 2. Do wytwarzania wzmocnień nie potrzebujesz już kuźni. Czas potrzebny do wytworzenia Wzmocnień przedmiotów jest skrócony o połowę. Węglowy Smok Strzelba dwuręczna 1d10+1/8 PER 1+1/5 poziomu do: BS, CHA, STA Przy wyborze tej broni przy tworzeniu postaci, Mistrzostwo Broni Strzeleckiej postaci podnosi się na wyższy poziom. Kiedy rzucasz zdolności typu „Wzmocnienie ataku”, możesz wybrać, by wzmocniły zamiast tego twój strzał podstawowy. Tabela Broni Kleryka Kuźni Nazwa Typ Obrażenia Bonusy do Cech Bonusy dodatkowe Młot Błogosławionego Ognia Młot dwuręczny 1d12+1/8 STR 1+1/5 poziomu do: WS, STR, SPT Aktywacja efektu dodatkowego Młota Dwuręcznego [z Suplementu Przedmiotów] powoduje Ogłuszenie (-10) oraz zadaje dodatkowo 1/20 SPT obrażeń [Ogień]. Ogłuszenie (-10) zmienia się w Ogłuszenie (0) na poziomie 15-tym. Bastion Kowadła Tarcza 1d6+1/10 STR 1+1/5 poziomu do: STR, STA, SPT Tarcza ta musi być trzymana oburącz. Kleryk blokuje linię strzału wrogom, przez co nie mogą wystrzelić strzałów i pocisków w cele w linii prostej za Klerykiem. Dodatkowo, raz na turę, kiedy sojusznik znajdujący się obok Kleryka ma zostać uderzony akcją „uderzenie” lub „strzał”, Kleryk może sprawić, by atakujący wykonał 2 rzuty i wybrał gorszy wynik. Wierny Towarzysz Kowala Młot jednoręczny 1d8+1/15 STR 1+1/5 poziomu do: SPT, CHA, STA Zwiększa limit Wzmocnień przedmiotów, jakie utrzymać może Kleryk o 2. Do wytwarzania wzmocnień nie potrzebujesz już kuźni. Czas potrzebny do wytworzenia Wzmocnień przedmiotów jest skrócony o połowę. Węglowy Smok Strzelba dwuręczna 1d10+1/8 PER 1+1/5 poziomu do: BS, CHA, STA Przy wyborze tej broni przy tworzeniu postaci, Mistrzostwo Broni Strzeleckiej postaci podnosi się na wyższy poziom. Kiedy rzucasz zdolności typu „Wzmocnienie ataku”, możesz wybrać, by wzmocniły zamiast tego twój strzał podstawowy.",
+      "columns": [
+        "Nazwa",
+        "Typ",
+        "Obrażenia",
+        "Bonusy do Cech",
+        "Bonusy dodatkowe"
+      ],
+      "rows": [
+        [
+          "Młot Błogosławionego Ognia",
+          "Młot dwuręczny",
+          "1d12+1/8 STR",
+          "1+1/5 poziomu do: WS, STR, SPT",
+          "Aktywacja efektu dodatkowego Młota Dwuręcznego [z Suplementu Przedmiotów] powoduje Ogłuszenie (-10) oraz zadaje dodatkowo 1/20 SPT obrażeń [Ogień]. Ogłuszenie (-10) zmienia się w Ogłuszenie (0) na poziomie 15-tym."
+        ],
+        [
+          "Bastion Kowadła",
+          "Tarcza",
+          "1d6+1/10 STR",
+          "1+1/5 poziomu do: STR, STA, SPT",
+          "Tarcza ta musi być trzymana oburącz. Kleryk blokuje linię strzału wrogom, przez co nie mogą wystrzelić strzałów i pocisków w cele w linii prostej za Klerykiem. Dodatkowo, raz na turę, kiedy sojusznik znajdujący się obok Kleryka ma zostać uderzony akcją „uderzenie” lub „strzał”, Kleryk może sprawić, by atakujący wykonał 2 rzuty i wybrał gorszy wynik."
+        ],
+        [
+          "Wierny Towarzysz Kowala",
+          "Młot jednoręczny",
+          "1d8+1/15 STR",
+          "1+1/5 poziomu do: SPT, CHA, STA",
+          "Zwiększa limit Wzmocnień przedmiotów, jakie utrzymać może Kleryk o 2. Do wytwarzania wzmocnień nie potrzebujesz już kuźni. Czas potrzebny do wytworzenia Wzmocnień przedmiotów jest skrócony o połowę."
+        ],
+        [
+          "Węglowy Smok",
+          "Strzelba dwuręczna",
+          "1d10+1/8 PER",
+          "1+1/5 poziomu do: BS, CHA, STA",
+          "Przy wyborze tej broni przy tworzeniu postaci, Mistrzostwo Broni Strzeleckiej postaci podnosi się na wyższy poziom. Kiedy rzucasz zdolności typu „Wzmocnienie ataku”, możesz wybrać, by wzmocniły zamiast tego twój strzał podstawowy."
+        ]
+      ],
+      "aliases": [
+        "broni",
+        "kleryka",
+        "kuzni",
+        "tabela",
+        "zasady"
+      ]
+    },
+    {
+      "id": "table:wzmocnienia_kleryka_kuzni",
+      "kind": "table",
+      "name": "Tabela Wzmocnień",
+      "page": 525,
+      "text": "Tabela Wzmocnień Poziom Limit Wzmocnień Znane Wzmocnienia 1 3 2 2 3 2 3 3 2 4 3 3 5 3 3 6 4 3 7 4 4 8 4 4 9 4 4 10 4 5 11 4 5 12 5 5 13 5 6 14 5 6 15 5 7 16 6 7 17 6 7 18 6 7 19 6 8 20 6 8 21 6 8 22 7 9 23 7 9 24 7 9 25 7 10 Tabela Wzmocnień Poziom Limit Wzmocnień Znane Wzmocnienia 1 3 2 2 3 2 3 3 2 4 3 3 5 3 3 6 4 3 7 4 4 8 4 4 9 4 4 10 4 5 11 4 5 12 5 5 13 5 6 14 5 6 15 5 7 16 6 7 17 6 7 18 6 7 19 6 8 20 6 8 21 6 8 22 7 9 23 7 9 24 7 9 25 7 10",
+      "columns": [
+        "Poziom",
+        "Limit Wzmocnień",
+        "Znane Wzmocnienia"
+      ],
+      "rows": [
+        [
+          "1",
+          "3",
+          "2"
+        ],
+        [
+          "2",
+          "3",
+          "2"
+        ],
+        [
+          "3",
+          "3",
+          "2"
+        ],
+        [
+          "4",
+          "3",
+          "3"
+        ],
+        [
+          "5",
+          "3",
+          "3"
+        ],
+        [
+          "6",
+          "4",
+          "3"
+        ],
+        [
+          "7",
+          "4",
+          "4"
+        ],
+        [
+          "8",
+          "4",
+          "4"
+        ],
+        [
+          "9",
+          "4",
+          "4"
+        ],
+        [
+          "10",
+          "4",
+          "5"
+        ],
+        [
+          "11",
+          "4",
+          "5"
+        ],
+        [
+          "12",
+          "5",
+          "5"
+        ],
+        [
+          "13",
+          "5",
+          "6"
+        ],
+        [
+          "14",
+          "5",
+          "6"
+        ],
+        [
+          "15",
+          "5",
+          "7"
+        ],
+        [
+          "16",
+          "6",
+          "7"
+        ],
+        [
+          "17",
+          "6",
+          "7"
+        ],
+        [
+          "18",
+          "6",
+          "7"
+        ],
+        [
+          "19",
+          "6",
+          "8"
+        ],
+        [
+          "20",
+          "6",
+          "8"
+        ],
+        [
+          "21",
+          "6",
+          "8"
+        ],
+        [
+          "22",
+          "7",
+          "9"
+        ],
+        [
+          "23",
+          "7",
+          "9"
+        ],
+        [
+          "24",
+          "7",
+          "9"
+        ],
+        [
+          "25",
+          "7",
+          "10"
+        ]
+      ],
+      "aliases": [
+        "wzmocnienia",
+        "kleryka",
+        "kuzni",
+        "tabela",
+        "zasady"
+      ]
+    },
+    {
+      "id": "item:kowal",
+      "kind": "item",
+      "name": "Kowal",
+      "page": 526,
+      "category": "wzmocnienie przedmiotu",
+      "text": "(pasywna) Czas wykonania: -. Wymagania: brak. Efekt: Zyskujesz możliwość wykonywania niemagicznych elementów pancerza [lekki i płytowy], broni do walki w zwarciu, jak również zasięgowych broni palnych. Wykonania jednego z powyższych wymaga metalu o wartości 75% standardowej ceny przedmiotu wykonywanego, jak również poświęcenia 8 godzin czasu i 1 Punktu Przygotowania. Dodatkowo, można wykonywać metalowe, niemagiczne przedmioty użytkowe, takie jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut. By wykonywać przedmioty, Kowal potrzebuje kuźni."
+    },
+    {
+      "id": "item:buty_szybkosci",
+      "kind": "item",
+      "name": "Buty Szybkości",
+      "page": 526,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 2 godziny. Wymagania: brak. Typ przedmiotu: buty. Efekt: Buty przepełnione są mocą. Posiadają 5 ładunków kumulacji. Możesz zużyć 2 ładunki, by jako akcję darmową zwiększyć zasięg ruchów do końca obecnej tury o +1/+1/+2. Możesz zużyć 4 ładunki, by zwiększyć zasięg ruchów do końca obecnej tury o +2/+2/+4. Możesz załadować buty zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, buty same przywracają sobie 1d4+1 ładunków."
+    },
+    {
+      "id": "item:magiczne_strzaly",
+      "kind": "item",
+      "name": "Magiczne strzały",
+      "page": 526,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 2 godziny. Wymagania: brak. Typ przedmiotu: łuk, kusza, broń palna. Efekt: Broń nie wymaga amunicji do strzału. Przy wystrzale, strzała, bełt bądź nabój same pojawiają się, a po trafieniu w cel lub chybieniu, rozpływają się w powietrzu."
+    },
+    {
+      "id": "item:runa_oslony_umyslu",
+      "kind": "item",
+      "name": "Runa Osłony Umysłu",
+      "page": 526,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 4 godziny. Wymagania: brak. Typ przedmiotu: hełm. Efekt: Moc przepełniająca przedmiot wzmacnia koncentrację użytkownika. Przedmiot zyskuje 5 ładunków. Jeśli masz zdać test na Koncentrację, możesz zużyć 1 ładunek, by wykonać 2 rzuty i wybrać korzystniejszy, lub zużyć 3 ładunki, by mieć zagwarantowane zdanie testu. Możesz załadować runę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, runa sama przywraca sobie 1d4+1 ładunków."
+    },
+    {
+      "id": "item:runa_ujawnienia",
+      "kind": "item",
+      "name": "Runa Ujawnienia",
+      "page": 526,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 4 godziny. Wymagania: brak. Typ przedmiotu: rękawice. Efekt: Moc przepełniająca przedmiot umożliwia ujawnienie tego, co ukryte. Przedmiot zyskuje 5 ładunków. Możesz użyć 1 ładunku, by ujawnić ślady magii na wszystkich przedmiotach w promieniu do 10 metrów [niebojowe]. Możesz zużyć 3 ładunki, by runa ujawniła wszystkie istoty i przedmioty magiczne w promieniu do 15 j. Użytkownik poznaje dokładną lokalizację ujawnionych celów. Cele błyszczą delikatnym, pomarańczowym światłem, które ułatwia ich zobaczenie innym istotom niż użytkownik [+30 na Spostrzegawczość], jak również sprawia, że nie mogą one wejść w magiczne Ukrycie. Efekt ten utrzymuje się 1 minutę [10 tur]. Efekt obejmuje wszystkie istoty na obszarze, poza użytkownikiem. Możesz załadować runę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, runa sama przywraca sobie 1d4+1 ładunków."
+    },
+    {
+      "id": "item:zaklinanie",
+      "kind": "item",
+      "name": "Zaklinanie",
+      "page": 526,
+      "category": "wzmocnienie przedmiotu",
+      "text": "(pasywna) Czas wykonania: -. Wymagania: INT >= 20. Efekt: Kleryk Kuźni otrzymuje dostęp do Księgi Zaklinania. Otrzymuje za darmo zdolność pasywną „Odczarowanie”, jak również 2 dodatkowe PU do wydania na zdolności z tejże księgi."
+    },
+    {
+      "id": "item:dzialo_wbudowane",
+      "kind": "item",
+      "name": "Działo wbudowane",
+      "page": 526,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 8 godzin. Wymagania: dostęp do Księgi Technologii. Typ przedmiotu: mechaniczna ręka. Efekt: Mechaniczna ręka ma wbudowaną magiczną broń palną. Jako akcję darmową możesz zastąpić dłoń mechanicznej ręki działkiem. Działko liczy się jako broń palna jednoręczna. Obrażenia działka to 1d6+1/20 SPT, szansa na sukces strzału to BS+MBS+5, ale każdy strzał kosztuje 1 punkt Energii [niezależnie czy trafia w cel, czy akcja nie kończy się sukcesem. Nie wymaga amunicji. Zamiana działka w rękę zajmuje 0,5 tury [„Inne”]."
+    },
+    {
+      "id": "item:ostrze_reczne",
+      "kind": "item",
+      "name": "Ostrzę ręczne",
+      "page": 526,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 8 godzin. Wymagania: dostęp do Księgi Technologii. Typ przedmiotu: mechaniczna ręka. Efekt: Mechaniczna ręka ma wbudowaną magiczną broń do walki wręcz. Jako akcję darmową możesz zastąpić dłoń mechanicznej ręki ostrzem. Ostrze liczy się jako broń do zwarcia jednoręczna. Obrażenia ostrza to 1d8+1/20 STR, szansa na sukces ataku podstawowego to WS+MBB. Możesz aktywować ostrze, by zaczęło wirować – wirujące ostrze zyskuje +2 penetracji pancerza dla pierwszego trafionego ataku. Jest to akcja „wzmocnienie ataku”, która jest darmowa, koszt 1 Energii. Można wykonać tą akcję raz na 3 tury."
+    },
+    {
+      "id": "item:przewodnik_blyskawic",
+      "kind": "item",
+      "name": "Przewodnik Błyskawic",
+      "page": 527,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 6 godzin. Wymagania: poziom 4. Typ przedmiotu: dowolna broń. Efekt: Broń przepełnia moc błyskawic. Posiada ona 5 ładunków. Możesz zużyć 4 ładunki, by wystrzelić w linii prostej pocisk magiczny, który trafia wszystkie cele w linii o długości 10 j. Obrażenia tego pocisku błyskawic to 1d12+3. Użycie broni zajmuje 0,5 tury, szansa 91%, o typie „Inne”. Niepowodzenie przy tym rzucie zużywa 4 ładunki [tak samo jak sukces]. O świcie każdego dnia, broń sama przywraca sobie 1d4+1 ładunków. Dodatkowo, kiedy zadajesz trafienie krytyczne atakiem podstawowym lub strzałem podstawowym tą bronią, generujesz 1 ładunek."
+    },
+    {
+      "id": "item:runa_konwersji",
+      "kind": "item",
+      "name": "Runa Konwersji",
+      "page": 527,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 4. Typ przedmiotu: rękawice. Efekt: Moc równowagi przepełnia ręce osoby noszącej wzmocnione rękawice. Przedmiot zyskuje 5 ładunków. Jako akcję darmową, można zużyć od 1 do 5 ładunków, by przemienić energię wewnętrzną użytkownika w osłonę. Za 1 punkt Energii i 1 użyty ładunek, zyskujesz d4 punktów Osłony, która utrzymuje się przez 2 tury (licząc od kolejnej tury użytkownika, do końca ostatniej tury). Możesz załadować runę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, runa sama przywraca sobie 1d4+1 ładunków."
+    },
+    {
+      "id": "item:bron_powracajaca",
+      "kind": "item",
+      "name": "Broń powracająca",
+      "page": 527,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 4. Typ przedmiotu: broń miotana. Efekt: Magia, magnetyzm lub wydłużająca się linka łączą broń z ręką rzucającego, umożliwiając na ich powrót do jego dłoni. Po rzuceniu broni miotanej, powraca ona sama do ręki rzucającego."
+    },
+    {
+      "id": "item:odpychajaca_tarcza",
+      "kind": "item",
+      "name": "Odpychająca Tarcza",
+      "page": 527,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 7. Typ przedmiotu: tarcza. Efekt: Tarcza przepełniona jest mocą. Posiada 5 ładunków kumulacji. Możesz zużyć 2 ładunki, by jako akcję darmową odrzucić wybrany cel w zwarciu (duży lub mniejszy) o 1d3 j. od siebie. Możesz zużyć 4 ładunki, by odrzucić wszystkie cele wokół siebie [rozbłysk] w zwarciu. Możesz załadować tarczę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, tarcza sama przywraca sobie 1d4+1 ładunków."
+    },
+    {
+      "id": "item:roz_zarzone_kroki",
+      "kind": "item",
+      "name": "Rozżarzone Kroki",
+      "page": 527,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 7. Typ przedmiotu: buty [pancerz lekki lub płytowy]. Efekt: Buty przepełnione są mocą. Osoba nosząca buty staje się odporna na spowolnienie. Dodatkowo, buty posiadają 5 ładunków. Jako akcję darmową, noszący może zużyć 2 ładunki, by zdjąć z siebie efekty Spętania. Może również [akcja darmowa] zużyć 4 ładunki, by zdjąć z siebie i sojuszników w promieniu do 6 j. wszystkie efekty spowolnienia i spętania."
+    },
+    {
+      "id": "item:modyfikacja_celownik",
+      "kind": "item",
+      "name": "Modyfikacja: Celownik",
+      "page": 527,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 12 godzin. Wymagania: poziom 7, „Magiczne strzały”. Typ przedmiotu: łuk, kusza, broń palna. Efekt: Broń nie wymaga amunicji do strzału. Przy wystrzale, strzała, bełt bądź nabój same pojawiają się, a po trafieniu w cel lub chybieniu, rozpływają się w powietrzu. Zwiększa zasięg broni o 2. Jeśli wykonałeś akcję „Celowanie”, bonus z niej płynący jest zwiększony o dodatkowe +5, a szansa za sukces „Uniku” lub „Parady” skierowanej przeciwko strzałowi poprzedzonego „celowaniem” jest mniejsza o 10."
+    },
+    {
+      "id": "item:modyfikacja_topienie",
+      "kind": "item",
+      "name": "Modyfikacja: Topienie",
+      "page": 527,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 12 godzin. Wymagania: poziom 7, „Magiczne strzały”. Typ przedmiotu: kusza, broń palna. Efekt: Broń nie wymaga amunicji do strzału. Zmniejsza zasięg broni o 6. Usuwa negatywny modyfikator ze strzałów w zwarciu. Przy kontakcie, pocisk magiczny rozpada się na chmurę rozżarzonej magii, która zadaje obrażenia celom za pierwotnym celem. Przy trafieniu, istoty znajdujące się na polach za celem [stożek o kącie przy istocie 90 stopni, zasięg 2 j.] otrzymają dodatkowo d4+1/20 SPT obrażeń prawdziwych."
+    },
+    {
+      "id": "item:naczynie_blyskawic",
+      "kind": "item",
+      "name": "Naczynie Błyskawic",
+      "page": 527,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 12 godzin. Wymagania: poziom 7, „Przewodnik Błyskawic”. Typ przedmiotu: dowolna broń. Efekt: Broń przepełnia moc błyskawic. Posiada ona 10 ładunków. Możesz zużyć 4 ładunki, by wystrzelić w linii prostej pocisk magiczny, który trafia wszystkie cele w linii o długości 10 j. Obrażenia tego pocisku błyskawic to 1d12+5. Użycie broni zajmuje 0,5 tury, szansa 91%, o typie „Inne”. Niepowodzenie przy tym rzucie zużywa 2 ładunki. O świcie każdego dnia, broń sama przywraca sobie 1d6+2 ładunków. Dodatkowo, kiedy zadajesz trafienie krytyczne atakiem podstawowym lub strzałem podstawowym tą bronią, generujesz 1 ładunek."
+    },
+    {
+      "id": "item:utwardzona_tarcza",
+      "kind": "item",
+      "name": "Utwardzona Tarcza",
+      "page": 528,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 13. Typ przedmiotu: tarcza. Efekt: Magia przepełnia tarczę. Kiedy osoba dzierżąca tarczę otrzymuje obrażenia (poznaje wartość obrażeń), może wybrać by aktywować moc skupioną w tarczy. Otrzymuje dodatkowe punkty Pancerza o wartości +2, które wliczą się, by zmniejszyć już otrzymane obrażenia. Dodatkowe punkty Pancerza będą utrzymywać się do końca kolejnej tury posiadacza tarczy. Można użyć raz na dzień, ale możesz zużyć 1 jednostkę Magicznego Pyłu [0,5 tury, pewna], by przywrócić tarczy możliwość ponownego użycia."
+    },
+    {
+      "id": "item:akumulator_magiczny",
+      "kind": "item",
+      "name": "Akumulator Magiczny",
+      "page": 528,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 13. Typ przedmiotu: napierśnik. Efekt: Dodatkowe kryształy many wzmacniają naturalne pokłady Energii użytkownika. Zwiększa maksymalną Energię o 3."
+    },
+    {
+      "id": "item:modyfikacja_mozdzierz",
+      "kind": "item",
+      "name": "Modyfikacja: Moździerz",
+      "page": 528,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 36 godzin. Wymagania: poziom 13. Typ przedmiotu: broń palna. Efekt: Zwiększa masę broni o 4 jednostki. Jeśli użytkownik ma mniej niż 30 STR, zyskuje karę [-10] na trafienie strzałów podstawowych wykonywanych tą bronią. Zwiększa zasięg broni o 3 j. Broni można używać na 2 sposoby: Bombardowanie: minimalny zasięg strzału to 5 jednostek. Jeśli strzał podstawowy nie został poprzedzony „celowaniem”, jego szansa na sukces jest zmniejszona o 20. Strzały podstawowe tej broni zadają obrażenia na obszarze 2x2 j. Jeśli pocisk trafił w cel, cel zostaje spowolniony [1,1]. Odrzucająca kula armatnia: maksymalny zasięg to 7 jednostek. Strzelasz pocisk w linii. Trafia on w pierwszy cel na linii – jeśli cel wykona „unik”, pocisk leci dalej. Szansa na trafienie tym strzałem jest zmniejszona o 10. Przy trafieniu, pocisk odrzuci dodatkowo cel o 1d3 jednostek. „Modyfikacja: Moździerz” może być nałożona jedynie na „Węglowego Smoka”, może być jednak nałożona na broń, która objęta jest już innym Wzmocnieniem Przedmiotu - w takim przypadku, nie wlicza się do limitu wzmocnień Kleryka."
+    },
+    {
+      "id": "item:pancerz_wykuty_swiatlem",
+      "kind": "item",
+      "name": "Pancerz Wykuty Światłem",
+      "page": 528,
+      "category": "wzmocnienie przedmiotu",
+      "text": "Czas wykonania: 12 godzin. Wymagania: poziom 16. Typ: napierśnik [pancerz lekki lub płytowy]. Efekt: Przepełnia metal zbroi czystą energią Światła. Kiedy osoba nosząca przedmiot otrzymuje obrażenia [z rąk wroga], napierśnik zaczyna „krwawić” złocistą mocą. Do początku najbliższej tury użytkownika, szansa na blok osoby noszącej pancerz rośnie o 10%."
+    },
+    {
+      "id": "table:glify_magicznego_ostrza",
+      "kind": "table",
+      "name": "Glify",
+      "page": 529,
+      "text": "Glify Nazwa Wymagania Efekt Glif Pomniejszego Zaklęcia INT >= 30 Używając Glifu rzucasz wybraną znaną Ci zdolność z ksiąg Maga o czasie rzucania 0,5 tury. Glif Porywistego Wiatru brak Odrzucasz wszystkich wrogów [rozmiar duży lub mniejszy] na obszarze rozbłysku o 1d4 j. od siebie. Odrzucenie nie generuje Ataków Okazji. Glif Ochrony Parada (1) Tworzysz magiczną barierę wokół siebie. Kiedy masz otrzymać obrażenia, możesz otrzymać Osłonę o wartości 1d8+1/15 INT. Efekt utrzymuje się dwie kolejne tury. Glif Naładowania MBB (3) Zwiększa obrażenia 3 kolejnych wyprowadzonych ataków podstawowych o 1d4+1/20 INT. Glif Prędkości AGY >= 30 Możesz wykonać w tej turze darmową akcję „Bieg”. Akcja ta nie wywoła ataków okazji. Glif Większego Zaklęcia INT >= 45 Używając Glifu rzucasz wybraną znaną Ci zdolność z ksiąg Maga o czasie rzucania 1 tury. Glify Nazwa Wymagania Efekt Glif Pomniejszego Zaklęcia INT >= 30 Używając Glifu rzucasz wybraną znaną Ci zdolność z ksiąg Maga o czasie rzucania 0,5 tury. Glif Porywistego Wiatru brak Odrzucasz wszystkich wrogów [rozmiar duży lub mniejszy] na obszarze rozbłysku o 1d4 j. od siebie. Odrzucenie nie generuje Ataków Okazji. Glif Ochrony Parada (1) Tworzysz magiczną barierę wokół siebie. Kiedy masz otrzymać obrażenia, możesz otrzymać Osłonę o wartości 1d8+1/15 INT. Efekt utrzymuje się dwie kolejne tury. Glif Naładowania MBB (3) Zwiększa obrażenia 3 kolejnych wyprowadzonych ataków podstawowych o 1d4+1/20 INT. Glif Prędkości AGY >= 30 Możesz wykonać w tej turze darmową akcję „Bieg”. Akcja ta nie wywoła ataków okazji. Glif Większego Zaklęcia INT >= 45 Używając Glifu rzucasz wybraną znaną Ci zdolność z ksiąg Maga o czasie rzucania 1 tury. SUPLEMENT MAGICZNEGO OSTRZA",
+      "columns": [
+        "Nazwa",
+        "Wymagania",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "Glif Pomniejszego Zaklęcia",
+          "INT >= 30",
+          "Używając Glifu rzucasz wybraną znaną Ci zdolność z ksiąg Maga o czasie rzucania 0,5 tury."
+        ],
+        [
+          "Glif Porywistego Wiatru",
+          "brak",
+          "Odrzucasz wszystkich wrogów [rozmiar duży lub mniejszy] na obszarze rozbłysku o 1d4 j. od siebie. Odrzucenie nie generuje Ataków Okazji."
+        ],
+        [
+          "Glif Ochrony",
+          "Parada (1)",
+          "Tworzysz magiczną barierę wokół siebie. Kiedy masz otrzymać obrażenia, możesz otrzymać Osłonę o wartości 1d8+1/15 INT. Efekt utrzymuje się dwie kolejne tury."
+        ],
+        [
+          "Glif Naładowania",
+          "MBB (3)",
+          "Zwiększa obrażenia 3 kolejnych wyprowadzonych ataków podstawowych o 1d4+1/20 INT."
+        ],
+        [
+          "Glif Prędkości",
+          "AGY >= 30",
+          "Możesz wykonać w tej turze darmową akcję „Bieg”. Akcja ta nie wywoła ataków okazji."
+        ],
+        [
+          "Glif Większego Zaklęcia",
+          "INT >= 45",
+          "Używając Glifu rzucasz wybraną znaną Ci zdolność z ksiąg Maga o czasie rzucania 1 tury."
+        ]
+      ],
+      "aliases": [
+        "glify",
+        "magicznego",
+        "ostrza",
+        "tabela",
+        "zasady"
+      ]
+    },
+    {
+      "id": "table:inflacji",
+      "kind": "table",
+      "name": "Tabela Inflacji",
+      "page": 530,
+      "text": "Tabela Inflacji Poziom postaci Monety miedziane Monety srebrne Monety złote 1-2 2d6 - - 3-4 4d6 - - 5-6 6d6 - - 7-8 10d6 - - 9-10 2d6 1 - 11-12 6d6 1 - 13-14 10d6 1d4 - 15-16 10d6 2d4 - 17-18 10d6 4d6 - 19-20 10d6 8d6 - 21-22 10d6 10d6 - 23-24 10d6 10d6 1 25 i wyżej 10d6 10d6 1d4 Tabela Inflacji Poziom postaci Monety miedziane Monety srebrne Monety złote 1-2 2d6 - - 3-4 4d6 - - 5-6 6d6 - - 7-8 10d6 - - 9-10 2d6 1 - 11-12 6d6 1 - 13-14 10d6 1d4 - 15-16 10d6 2d4 - 17-18 10d6 4d6 - 19-20 10d6 8d6 - 21-22 10d6 10d6 - 23-24 10d6 10d6 1 25 i wyżej 10d6 10d6 1d4 Wartość wygenerowanyc monet.",
+      "columns": [
+        "Poziom postaci",
+        "Monety miedziane",
+        "Monety srebrne",
+        "Monety złote"
+      ],
+      "rows": [
+        [
+          "1-2",
+          "2d6",
+          "-",
+          "-"
+        ],
+        [
+          "3-4",
+          "4d6",
+          "-",
+          "-"
+        ],
+        [
+          "5-6",
+          "6d6",
+          "-",
+          "-"
+        ],
+        [
+          "7-8",
+          "10d6",
+          "-",
+          "-"
+        ],
+        [
+          "9-10",
+          "2d6",
+          "1",
+          "-"
+        ],
+        [
+          "11-12",
+          "6d6",
+          "1",
+          "-"
+        ],
+        [
+          "13-14",
+          "10d6",
+          "1d4",
+          "-"
+        ],
+        [
+          "15-16",
+          "10d6",
+          "2d4",
+          "-"
+        ],
+        [
+          "17-18",
+          "10d6",
+          "4d6",
+          "-"
+        ],
+        [
+          "19-20",
+          "10d6",
+          "8d6",
+          "-"
+        ],
+        [
+          "21-22",
+          "10d6",
+          "10d6",
+          "-"
+        ],
+        [
+          "23-24",
+          "10d6",
+          "10d6",
+          "1"
+        ],
+        [
+          "25 i wyżej",
+          "10d6",
+          "10d6",
+          "1d4"
+        ]
+      ],
+      "aliases": [
+        "pieniądze",
+        "monety",
+        "złoto",
+        "waluta"
+      ]
+    },
+    {
+      "id": "table:tabela_siedmiu_glow",
+      "kind": "table",
+      "name": "Tabela Siedmiu Głów",
+      "page": 508,
+      "columns": [
+        "RZUT",
+        "EFEKT"
+      ],
+      "rows": [
+        [
+          "01",
+          "SHA ZWĄTPIENIA: Zdolności ofensywne zmniejszają szansę na sukces kolejnej akcji wroga o 5, kiedy zadają obrażenia. Efekt ten nie może się kumulować. Aura Zwątpienia: w razie niepowodzenia wykonywanej akcji, istota otrzyma karę -10 na sukces kolejnej swojej akcji. Tyczy się wszystkich istot w promieniu 20 jednostek."
+        ],
+        [
+          "02",
+          "SHA ROZPACZY: Kiedy nakładasz na wroga wyciszenie, spętanie lub ogłuszenie, szansa na sukces kolejnej akcji celu zmniejsza się o 10. Aura Rozpaczy: kiedy poziom życia istot w promieniu 20 j. spada poniżej połowy, szansa na sukces ich akcji jest mniejsza o 10."
+        ],
+        [
+          "03",
+          "SHA PRZEMOCY: Jeśli twoja zdolność zraniła wroga, wszyscy sojusznicy w promieniu 4j. od niego otrzymują bonus +5 do sukcesu akcji ofensywnych wymierzonych w ten cel w ich kolejnej turze. Aura Przemocy: zwiększa zasięg ruchów wszystkich istot w promieniu 20 j. o +1/+1/+2, o ile wykazują one chęć wyrządzenia krzywdy widzianej przez siebie istocie."
+        ],
+        [
+          "04",
+          "SHA NIENAWIŚCI: Raz na 10 tur, masz możliwość przelania w istotę otaczających negatywnych emocji. Obrażenia zadawane przez nią wzrosną o 2, ale jej szansa na sukces wszystkich akcji spadnie o 10. Efekt utrzymuje się 3 tury (licząc od kolejnej tury celu, do końca ostatniej tury). Aura Nienawiści: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zwiększy się jej szansa na sukces jej kolejnej akcji o 10. Efekt nie kumuluje się."
+        ],
+        [
+          "05",
+          "SHA GNIEWU: Za każdym razem, gdy rzucisz zdolność i zada ona obrażenia wrogowi, lub otrzymasz obrażenia z rąk wroga, zyskujesz 1 ładunek „Mrocznego Gniewu”. Kiedy zbierzesz 7 ładunków, możesz je wykorzystać, by zyskać dodatkowe 0,5 tury w turze. Aura Gniewu: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zregeneruje 1 punkt Energii (lub Gniewu). Efekt może wystąpić maksymalnie raz na turę."
+        ],
+        [
+          "06",
+          "SHA STRACHU: Kiedy wróg nie zdaje wywołanego przez Ciebie testu na strach, otrzymuje dodatkowo 1d4+1/5 poziomu prawdziwych obrażeń [nie przerywających efektu strachu]. Aura Strachu: zmniejsza Odwagę wszystkich istot w promieniu 20 j. o 15."
+        ],
+        [
+          "07",
+          "SHA PYCHY: Kiedy ginie/przytomność traci istota, której zadałeś obrażenia w przeciągu ostatnich 3 tur, regenerujesz 1 punkt Energii. Efekt może wystąpić tylko raz w przypadku pojedynczej istoty. Aura Pychy: zwiększa szansę na sukces akcji ofensywnych wszystkich istot w promieniu 20 j. o 5, ale zmniejsza szansę na sukces ich akcji reakcji o 5 [nie tyczy się bloku]."
+        ]
+      ],
+      "text": "Tabela Siedmiu Głów RZUT EFEKT 01 SHA ZWĄTPIENIA: Zdolności ofensywne zmniejszają szansę na sukces kolejnej akcji wroga o 5, kiedy zadają obrażenia. Efekt ten nie może się kumulować. Aura Zwątpienia: w razie niepowodzenia wykonywanej akcji, istota otrzyma karę -10 na sukces kolejnej swojej akcji. Tyczy się wszystkich istot w promieniu 20 jednostek. 02 SHA ROZPACZY: Kiedy nakładasz na wroga wyciszenie, spętanie lub ogłuszenie, szansa na sukces kolejnej akcji celu zmniejsza się o 10. Aura Rozpaczy: kiedy poziom życia istot w promieniu 20 j. spada poniżej połowy, szansa na sukces ich akcji jest mniejsza o 10. 03 SHA PRZEMOCY: Jeśli twoja zdolność zraniła wroga, wszyscy sojusznicy w promieniu 4j. od niego otrzymują bonus +5 do sukcesu akcji ofensywnych wymierzonych w ten cel w ich kolejnej turze. Aura Przemocy: zwiększa zasięg ruchów wszystkich istot w promieniu 20 j. o +1/+1/+2, o ile wykazują one chęć wyrządzenia krzywdy widzianej przez siebie istocie. 04 SHA NIENAWIŚCI: Raz na 10 tur, masz możliwość przelania w istotę otaczających negatywnych emocji. Obrażenia zadawane przez nią wzrosną o 2, ale jej szansa na sukces wszystkich akcji spadnie o 10. Efekt utrzymuje się 3 tury (licząc od kolejnej tury celu, do końca ostatniej tury). Aura Nienawiści: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zwiększy się jej szansa na sukces jej kolejnej akcji o 10. Efekt nie kumuluje się. 05 SHA GNIEWU: Za każdym razem, gdy rzucisz zdolność i zada ona obrażenia wrogowi, lub otrzymasz obrażenia z rąk wroga, zyskujesz 1 ładunek „Mrocznego Gniewu”. Kiedy zbierzesz 7 ładunków, możesz je wykorzystać, by zyskać dodatkowe 0,5 tury w turze. Aura Gniewu: kiedy istota w promieniu do 20 j. od Ciebie otrzyma obrażenia z rąk wroga, zregeneruje 1 punkt Energii (lub Gniewu). Efekt może wystąpić maksymalnie raz na turę. 06 SHA STRACHU: Kiedy wróg nie zdaje wywołanego przez Ciebie testu na strach, otrzymuje dodatkowo 1d4+1/5 poziomu prawdziwych obrażeń [nie przerywających efektu strachu]. Aura Strachu: zmniejsza Odwagę wszystkich istot w promieniu 20 j. o 15. 07 SHA PYCHY: Kiedy ginie/przytomność traci istota, której zadałeś obrażenia w przeciągu ostatnich 3 tur, regenerujesz 1 punkt Energii. Efekt może wystąpić tylko raz w przypadku pojedynczej istoty. Aura Pychy: zwiększa szansę na sukces akcji ofensywnych wszystkich istot w promieniu 20 j. o 5, ale zmniejsza szansę na sukces ich akcji reakcji o 5 [nie tyczy się bloku].",
+      "aliases": [
+        "tabela",
+        "siedmiu",
+        "glow",
+        "tabela",
+        "zasady"
+      ]
+    },
+    {
+      "id": "table:tabela_wszechogarniajacej_mocy",
+      "kind": "table",
+      "name": "Tabela Wszechogarniającej Mocy",
+      "page": 509,
+      "columns": [
+        "RZUT",
+        "EFEKT"
+      ],
+      "rows": [
+        [
+          "01",
+          "Nieograniczona Moc! Zdolność zadaje 200% swoich obrażeń."
+        ],
+        [
+          "02",
+          "Tajemne wzmocnienie. Zdolność zadaje 150% swoich obrażeń."
+        ],
+        [
+          "03",
+          "Zakrzywienie czasu: Przyspieszenie. Rzucający otrzymuje dodatkowe 0,5 tury w tej turze."
+        ],
+        [
+          "04",
+          "Pryzmatyczny pancerz. Otrzymujesz osłonę o wartości 1d6+2 Życia do początku swojej następnej tury."
+        ],
+        [
+          "05",
+          "Zwiększony Przepływ. Zdolność zadaje dodatkowo 1d6 obrażeń, ale zabiera o 1 Energii więcej."
+        ],
+        [
+          "06",
+          "Przeładowanie Kinetyczne. Zdolność odrzuca swój cel/cele o 1d4+1 j. w stronę przeciwną od Maga (działa, jeśli istota jest duża lub mniejsza)."
+        ],
+        [
+          "07",
+          "Mana w Powietrzu. Regenerujesz 2 punkty Energii."
+        ],
+        [
+          "08",
+          "Zakrzywienie Czasu: Spowolnienie. Rzucający traci 0,5 tury w swojej kolejnej turze."
+        ],
+        [
+          "09",
+          "Krystalizacja. Otrzymujesz 1d4+2 prawdziwych obrażeń (natychmiastowe). Twój Pancerz zwiększa się o 3 do końca twojej kolejnej tury."
+        ],
+        [
+          "10",
+          "Przeciążenie. Tracisz kontrolę nad mocą. Możesz stracić 4 Energii lub stać się celem zdolności."
+        ]
+      ],
+      "text": "Tabela Wszechogarniającej Mocy RZUT EFEKT 01 Nieograniczona Moc! Zdolność zadaje 200% swoich obrażeń. 02 Tajemne wzmocnienie. Zdolność zadaje 150% swoich obrażeń. 03 Zakrzywienie czasu: Przyspieszenie. Rzucający otrzymuje dodatkowe 0,5 tury w tej turze. 04 Pryzmatyczny pancerz. Otrzymujesz osłonę o wartości 1d6+2 Życia do początku swojej następnej tury. 05 Zwiększony Przepływ. Zdolność zadaje dodatkowo 1d6 obrażeń, ale zabiera o 1 Energii więcej. 06 Przeładowanie Kinetyczne. Zdolność odrzuca swój cel/cele o 1d4+1 j. w stronę przeciwną od Maga (działa, jeśli istota jest duża lub mniejsza). 07 Mana w Powietrzu. Regenerujesz 2 punkty Energii. 08 Zakrzywienie Czasu: Spowolnienie. Rzucający traci 0,5 tury w swojej kolejnej turze. 09 Krystalizacja. Otrzymujesz 1d4+2 prawdziwych obrażeń (natychmiastowe). Twój Pancerz zwiększa się o 3 do końca twojej kolejnej tury. 10 Przeciążenie. Tracisz kontrolę nad mocą. Możesz stracić 4 Energii lub stać się celem zdolności.",
+      "aliases": [
+        "tabela",
+        "wszechogarniajacej",
+        "mocy",
+        "tabela",
+        "zasady"
+      ]
+    },
+    {
+      "id": "table:tabela_magii_rytualnej",
+      "kind": "table",
+      "name": "Tabela Magii Rytualnej",
+      "page": 510,
+      "columns": [
+        "Nazwa Rytuału",
+        "Opis"
+      ],
+      "rows": [
+        [
+          "Rytuał Szybkiego Przywołania",
+          "Zmniejsza czas rzucania zdolności typu „Przywołanie” o 0,5 tury oraz jej koszt Energii o 1, jednak tak użytej zdolności można użyć maksymalnie raz na turę. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału."
+        ],
+        [
+          "Rytuał Wzmocnienia Pocisku",
+          "Zwiększa zadawane obrażenia przez zdolność typu „Pocisk” o 1d6, ale zwiększa również koszt Energii zdolności o 2. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału."
+        ],
+        [
+          "Rytuał Oszczędzania Energii",
+          "Zmniejsza koszt Energii wybranej zdolności o 3. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału."
+        ],
+        [
+          "Rytuał Przywołania Impów",
+          "Kiedy w czasie walki otrzymujesz obrażenia, możesz użyć darmowej reakcji by aktywować ten rytuał. Spowoduje on pojawienie się obok Ciebie [na przyległych polach] 2 Żałosnych Impów. Dwukrotne użycie reakcji zużywa rytuał."
+        ],
+        [
+          "Rytuał Poświęcenia",
+          "Kiedy masz otrzymać obrażenia ze źródła innego niż zdolności „natychmiastowe”, możesz zużyć swoją reakcję by aktywować ten rytuał. Spowoduje on, że pobliski Imp (w zasięgu do 3j. od celu) skoczy na drogę ciosu / strzału / pocisku i przyjmie go zamiast celu. Jeśli kontrolujesz Impa, możesz wybrać który z nich otrzyma cios. Jeśli nie kontrolujesz w danej chwili Impa również możesz aktywować ten Rytuał, jednak będziesz musiał zapłacić 2 Energii i stracić 0,5 tury z twojej najbliższej tury. Dwukrotne użycie tej reakcji zużywa rytuał."
+        ],
+        [
+          "Rytuał Demonicznej Tarczy",
+          "Możesz zwiększyć Pancerz swoich Demonów o 2 na okres 3 tur. Aktywacja jest akcją darmową. Efekt nie kumuluje się. Akcja ta zużywa rytuał."
+        ],
+        [
+          "Rytuał Zielonego Światła",
+          "Jako akcja darmowa, możesz wyzwolić wokół siebie błysk o zasięgu 3j., który zabierze wszystkim wrogim istotom w zasięgu 1 akcję reakcji do początku ich kolejnej tury oraz zada im 1d4 prawdziwych obrażeń natychmiastowych. Dwukrotne użycie tej akcji zużywa rytuał."
+        ],
+        [
+          "Rytuał Reanimacji",
+          "Rytuał aktywuje się automatycznie w momencie, kiedy twoje Życie spadnie poniżej 0. Przywraca Ci on 1d6+1/5 poziomu Życia. Można być w posiadaniu tylko jednego Rytuału Reanimacji naraz. Aktywacja zużywa rytuał."
+        ],
+        [
+          "Rytuał Kręgu Magicznego",
+          "Pozostawiasz Krąg Magiczny w miejscu przeprowadzania Rytuału. Jeśli krąg znajduje się na obiekcie przemieszczającym się, przemieszcza się wraz z nim. Możesz użyć 3 tur, by otworzyć portal z obecnej lokalizacji do kręgu. Portal utrzymuje się minutę."
+        ]
+      ],
+      "text": "Tabela Magii Rytualnej Nazwa Rytuału Opis Rytuał Szybkiego Przywołania Zmniejsza czas rzucania zdolności typu „Przywołanie” o 0,5 tury oraz jej koszt Energii o 1, jednak tak użytej zdolności można użyć maksymalnie raz na turę. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału. Rytuał Wzmocnienia Pocisku Zwiększa zadawane obrażenia przez zdolność typu „Pocisk” o 1d6, ale zwiększa również koszt Energii zdolności o 2. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału. Rytuał Oszczędzania Energii Zmniejsza koszt Energii wybranej zdolności o 3. Podczas przygotowywania rytuału wybierasz zdolność, którą wzmacniasz. Podczas rzucania zdolności wybierasz, czy korzystasz ze zdolności wzmocnionej czy zwykłej. Rzucenie wzmocnionej zdolności 3 razy powoduje zużycie przygotowanego Rytuału. Rytuał Przywołania Impów Kiedy w czasie walki otrzymujesz obrażenia, możesz użyć darmowej reakcji by aktywować ten rytuał. Spowoduje on pojawienie się obok Ciebie [na przyległych polach] 2 Żałosnych Impów. Dwukrotne użycie reakcji zużywa rytuał. Rytuał Poświęcenia Kiedy masz otrzymać obrażenia ze źródła innego niż zdolności „natychmiastowe”, możesz zużyć swoją reakcję by aktywować ten rytuał. Spowoduje on, że pobliski Imp (w zasięgu do 3j. od celu) skoczy na drogę ciosu / strzału / pocisku i przyjmie go zamiast celu. Jeśli kontrolujesz Impa, możesz wybrać który z nich otrzyma cios. Jeśli nie kontrolujesz w danej chwili Impa również możesz aktywować ten Rytuał, jednak będziesz musiał zapłacić 2 Energii i stracić 0,5 tury z twojej najbliższej tury. Dwukrotne użycie tej reakcji zużywa rytuał. Rytuał Demonicznej Tarczy Możesz zwiększyć Pancerz swoich Demonów o 2 na okres 3 tur. Aktywacja jest akcją darmową. Efekt nie kumuluje się. Akcja ta zużywa rytuał. Rytuał Zielonego Światła Jako akcja darmowa, możesz wyzwolić wokół siebie błysk o zasięgu 3j., który zabierze wszystkim wrogim istotom w zasięgu 1 akcję reakcji do początku ich kolejnej tury oraz zada im 1d4 prawdziwych obrażeń natychmiastowych. Dwukrotne użycie tej akcji zużywa rytuał. Rytuał Reanimacji Rytuał aktywuje się automatycznie w momencie, kiedy twoje Życie spadnie poniżej 0. Przywraca Ci on 1d6+1/5 poziomu Życia. Można być w posiadaniu tylko jednego Rytuału Reanimacji naraz. Aktywacja zużywa rytuał. Rytuał Kręgu Magicznego Pozostawiasz Krąg Magiczny w miejscu przeprowadzania Rytuału. Jeśli krąg znajduje się na obiekcie przemieszczającym się, przemieszcza się wraz z nim. Możesz użyć 3 tur, by otworzyć portal z obecnej lokalizacji do kręgu. Portal utrzymuje się minutę.",
+      "aliases": [
+        "tabela",
+        "magii",
+        "rytualnej",
+        "tabela",
+        "zasady"
+      ]
+    },
+    {
+      "id": "supplement:duchowych_manifestacji",
+      "kind": "supplement",
+      "name": "Suplement Duchowych Manifestacji",
+      "page": 511,
+      "text": "Manifestacja i Mnich mają wspólną Pulę Energii, Życia, Kondycji, Punktów Przygotowania i Punktów Przeznaczenia.\n\nKiedy Manifestacja otrzyma obrażenia, są one redukowane przez jej Pancerz i/lub Odporność na magię. Następnie są one przekazywane Mnichowi poprzez ich połączenie jako obrażenia prawdziwe (nie liczą się jako obrażenia własne).\n\nJeśli Manifestacja objęta jest osłoną, nie jest objęty nią Mnich. Jeśli Mnich objęty jest osłoną, przyjmie ona obrażenia przekazywane przez Manifestację.\n\nManifestacja nie może wejść w Ukrycie niemagiczne.\n\nEwentualne testy na umiejętności podstawowe są liczone z Ducha Mnicha + odpowiedni modyfikator.\n\nManifestacja nie może mówić.\n\nManifestacja może oddalić się od Mnicha na określony dystans (właściwy dla konkretnego typu Manifestacji). Jeśli dystans dzielący Mnicha od Manifestacji jest większy, Manifestacja znika.\n\nUtrata przytomności Mnicha powoduje dematerializację Manifestacji."
+    },
+    {
+      "id": "table:metamorfoz",
+      "kind": "table",
+      "name": "Tabela Metamorfoz",
+      "page": 520,
+      "columns": [
+        "Metamorfoza",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "Skrzydła",
+          "Mantyd może latać z prędkością 4/-/-. W czasie lotu postać nie może wykonywać skomplikowanych akcji [m.in. ofensywnych]. Jeśli postać otrzyma obrażenia w czasie lotu [nie obrażenia w czasie], musi zdać test na Wytrzymałość, albo jego prędkość ruchu w kolejnej turze zostanie przepołowiona. W przypadku utraty przytomności, zaczyna spadać i może otrzymać obrażenia od upadku."
+        ],
+        [
+          "Gruczoły Adrenaliny",
+          "Mantyd może zyskać w tej turze dodatkowe 0,5 tury. Użycie gruczołów jest akcją darmową, pewną. W kolejnej turze natomiast, Mantyd utraci 0,5 tury. Gruczołów można użyć nie częściej niż raz na cztery tury."
+        ],
+        [
+          "Odnóża skoczne",
+          "Para odnóży Mantyda przystosowuje się do skoku. Możesz zwiększyć zasięg Biegu o +3 oraz sprawić, że zajmą one jedynie 0,5 tury. Tak wzmocnione pochłoną one jednak dodatkowo 2 punkty kondycji. Używając wzmocnionego biegu możesz przeskakiwać nad przeszkodami o wysokości do 4 m, istotami oraz wszelkimi rozpadlinami."
+        ],
+        [
+          "Przedłużone kończyny chwytne",
+          "Zwiększa zasięg ataku wręcz i strefę kontroli o 1 j. Nie możesz wykonywać ataków wręcz, jeśli między tobą a celem znajduje się inna istota lub przeszkoda uniemożliwiająca kontakt."
+        ],
+        [
+          "Oczy Mozaikowe",
+          "Szansa na Spostrzegawczość postaci wzrasta o +5, a jej szansa na trafienie krytyczne o +1%. Raz na dzień możesz wykonać przerzut testu na Spostrzegawczość bez użycia Punktu Przeznaczenia."
+        ],
+        [
+          "Naturalny Kamuflaż",
+          "Chitynowy Pancerz Mantyda może dostosować się do otaczającego środowiska, zwiększając szansę na zlanie się z otoczeniem. Przed pójściem spać [co najmniej 6h] wybierz środowisko: las, kamieniste, pustynne, pustynia śnieżna, moczary, miasto. Typ kamuflażu można zmienić tylko we śnie. Kiedy jesteś w wybranym typie środowiska, masz możliwość wejścia w Ukrycie nawet na otwartym terenie, zyskujesz +5 do szansy na sukces tej umiejętności. Dodatkowo, jeśli nie zdasz rzutu na sukces Ukrycia, masz możliwość wykonania przerzutu bez użycia Punktu Przeznaczenia (efekt ten może się aktywować raz na dzień)."
+        ],
+        [
+          "Termowizja",
+          "Możesz wyczuwać temperaturę celów. Ciemność nie stanowi dla ciebie przeszkody w wizji, o ile cel oddaje do środowiska więcej ciepła niż tło. Dodatkowo możesz tropić istoty po śladach ciepła jakie zostawiły po sobie w otoczeniu. Kiedy wykonujesz test na „Sztukę Przetrwania”, by wytropić cel, który znajdował się w twojej lokacji do godziny, zyskujesz +10 szansy na sukces, a kiedy nie zdasz owego testu, możesz go przerzucić bez użycia Punktu Przeznaczenia (raz na dzień)."
+        ],
+        [
+          "Gruczoł Jadowy",
+          "Zyskujesz możliwość wyprowadzenia ataku w zwarciu przy pomocy żuwaczek. Obrażenia żuwaczek to 1d8+1/15 STR. Jeśli zadasz obrażenia atakiem żuwaczek, cel będzie otrzymywał 2 punkty obrażeń prawdziwych przez kolejne 3 tury."
+        ]
+      ],
+      "text": "Tabela Metamorfoz Metamorfoza Efekt Skrzydła Mantyd może latać z prędkością 4/-/-. W czasie lotu postać nie może wykonywać skomplikowanych akcji [m.in. ofensywnych]. Jeśli postać otrzyma obrażenia w czasie lotu [nie obrażenia w czasie], musi zdać test na Wytrzymałość, albo jego prędkość ruchu w kolejnej turze zostanie przepołowiona. W przypadku utraty przytomności, zaczyna spadać i może otrzymać obrażenia od upadku. Gruczoły Adrenaliny Mantyd może zyskać w tej turze dodatkowe 0,5 tury. Użycie gruczołów jest akcją darmową, pewną. W kolejnej turze natomiast, Mantyd utraci 0,5 tury. Gruczołów można użyć nie częściej niż raz na cztery tury. Odnóża skoczne Para odnóży Mantyda przystosowuje się do skoku. Możesz zwiększyć zasięg Biegu o +3 oraz sprawić, że zajmą one jedynie 0,5 tury. Tak wzmocnione pochłoną one jednak dodatkowo 2 punkty kondycji. Używając wzmocnionego biegu możesz przeskakiwać nad przeszkodami o wysokości do 4 m, istotami oraz wszelkimi rozpadlinami. Przedłużone kończyny chwytne Zwiększa zasięg ataku wręcz i strefę kontroli o 1 j. Nie możesz wykonywać ataków wręcz, jeśli między tobą a celem znajduje się inna istota lub przeszkoda uniemożliwiająca kontakt. Oczy Mozaikowe Szansa na Spostrzegawczość postaci wzrasta o +5, a jej szansa na trafienie krytyczne o +1%. Raz na dzień możesz wykonać przerzut testu na Spostrzegawczość bez użycia Punktu Przeznaczenia. Naturalny Kamuflaż Chitynowy Pancerz Mantyda może dostosować się do otaczającego środowiska, zwiększając szansę na zlanie się z otoczeniem. Przed pójściem spać [co najmniej 6h] wybierz środowisko: las, kamieniste, pustynne, pustynia śnieżna, moczary, miasto. Typ kamuflażu można zmienić tylko we śnie. Kiedy jesteś w wybranym typie środowiska, masz możliwość wejścia w Ukrycie nawet na otwartym terenie, zyskujesz +5 do szansy na sukces tej umiejętności. Dodatkowo, jeśli nie zdasz rzutu na sukces Ukrycia, masz możliwość wykonania przerzutu bez użycia Punktu Przeznaczenia (efekt ten może się aktywować raz na dzień). Termowizja Możesz wyczuwać temperaturę celów. Ciemność nie stanowi dla ciebie przeszkody w wizji, o ile cel oddaje do środowiska więcej ciepła niż tło. Dodatkowo możesz tropić istoty po śladach ciepła jakie zostawiły po sobie w otoczeniu. Kiedy wykonujesz test na „Sztukę Przetrwania”, by wytropić cel, który znajdował się w twojej lokacji do godziny, zyskujesz +10 szansy na sukces, a kiedy nie zdasz owego testu, możesz go przerzucić bez użycia Punktu Przeznaczenia (raz na dzień). Gruczoł Jadowy Zyskujesz możliwość wyprowadzenia ataku w zwarciu przy pomocy żuwaczek. Obrażenia żuwaczek to 1d8+1/15 STR. Jeśli zadasz obrażenia atakiem żuwaczek, cel będzie otrzymywał 2 punkty obrażeń prawdziwych przez kolejne 3 tury.",
+      "aliases": [
+        "metamorfoz",
+        "tabela",
+        "zasady",
+        "efekty"
+      ]
+    },
+    {
+      "id": "table:zmian_posmiertnych",
+      "kind": "table",
+      "name": "Tabela Zmian Pośmiertnych",
+      "page": 521,
+      "text": " Tabela Zmian Pośmiertnych Rasa Tracona zdolność / efekt Ludzie Traci: „Determinacja” Krasnoludy Traci: „Pragnienie Odkryć” Gnomy Traci: „Mistrzowie Ucieczki” Ludzie z Gilneas Traci: „Determinacja” Worgeni ! Nie mogą zostać nieumarłymi! Draenei [Exodaru] Traci: „Dar Naaru” Draenei [A.Ś.] Traci: „Gniew Naaru” Draenei [Złamani] Traci: „Męczeński Żywot” Nocne Elfy Traci: „Dzieci Gwiazd” Wysokie Elfy Traci: „Magiczne Zmysły” Orkowie Traci: „Szał Bitewny” Taureni Traci: „Długa Wędrówka” Ogry Tracisz 2 PU [jeśli pozostaje niewykorzystane] lub kolejny awans na poziom nie zapewni 2 PU [jeśli przemiana zaszła na maksymalnym poziomie, zamiast tego zyskuje -3 do wszystkich Cech]. Trolle [wszystkie] Traci: „Trollowa Regeneracja” Gobliny Traci: „Niewyparzona Gęba” Nieumarli Brak efektów Pandareni Traci: „Dusza Podróżnika” Tuskarrowie Traci: „Przetrwanie w Chłodzie” Tortollanie Traci: „Pancerna Skorupa” Sethrakowie Traci: „Dzieci Loa Błyskawic” Arakkoa [Wysoki] Traci: „Dzieci Niebios” Arakkoa [Przeklęty] Tracisz 2 PU [jeśli pozostaje niewykorzystane] lub kolejny awans na poziom nie zapewni 2 PU [jeśli przemiana zaszła na maksymalnym poziomie, zamiast tego zyskuje -3 do wszystkich Cech]. Aqir Traci: „Wysłannik Przedwiecznych Bogów” Mogu Traci: „Dziedzictwo Tytanów” Tol’vir Traci: „Kraina Stwórców” Murloki Traci: „Śluz” Nagi Traci: „Czarodzieło” Jinyu [z Pearlfin] Traci: „Strumień Świadomości” Jinyu [Ankoan] Traci: „Taniec Ostrzy” Saurokowie Traci: „Zasadzka” Grummle Traci: „Grummlo-plecak” Hozeni Traci: „Małpia Ucieczka” Furbolgi Traci: „Dar Ursola” lub „Dar Ursoca” [do wyboru przez gracza] Smoczy Służebnicy Traci: „Moc Aspektów” Vrykule [N.K.] Traci: „Atak Łupieżcy” Vrykule [K.B.Sz] Traci: „Gniew Thorima” Vrykule [Ymirjar] Brak efektów Centaury Traci: „Końska Prędkość” Kolcobestie Traci: „Dar Agamaggana” Gnolle Traci: „Taktyka Stadna” Koboldy Traci: „Lęk przed Ciemnością” Eteryczny ! Nie mogą zostać nieumarłymi! Vulpera Traci: „Mistrzowie Przetrwania” Zarodnikowce Traci: „Rozsianie Zarodników” Niffeni Traci: „Rzut smrodkiem”",
+      "columns": [
+        "Rasa",
+        "Tracona zdolność / efekt"
+      ],
+      "rows": [
+        [
+          "Ludzie",
+          "Traci: „Determinacja”"
+        ],
+        [
+          "Krasnoludy",
+          "Traci: „Pragnienie Odkryć”"
+        ],
+        [
+          "Gnomy",
+          "Traci: „Mistrzowie Ucieczki”"
+        ],
+        [
+          "Ludzie z Gilneas",
+          "Traci: „Determinacja”"
+        ],
+        [
+          "Worgeni",
+          "! Nie mogą zostać nieumarłymi!"
+        ],
+        [
+          "Draenei [Exodaru]",
+          "Traci: „Dar Naaru”"
+        ],
+        [
+          "Draenei [A.Ś.]",
+          "Traci: „Gniew Naaru”"
+        ],
+        [
+          "Draenei [Złamani]",
+          "Traci: „Męczeński Żywot”"
+        ],
+        [
+          "Nocne Elfy",
+          "Traci: „Dzieci Gwiazd”"
+        ],
+        [
+          "Wysokie Elfy",
+          "Traci: „Magiczne Zmysły”"
+        ],
+        [
+          "Orkowie",
+          "Traci: „Szał Bitewny”"
+        ],
+        [
+          "Taureni",
+          "Traci: „Długa Wędrówka”"
+        ],
+        [
+          "Ogry",
+          "Tracisz 2 PU [jeśli pozostaje niewykorzystane] lub kolejny awans na poziom nie zapewni 2 PU [jeśli przemiana zaszła na maksymalnym poziomie, zamiast tego zyskuje -3 do wszystkich Cech]."
+        ],
+        [
+          "Trolle [wszystkie]",
+          "Traci: „Trollowa Regeneracja”"
+        ],
+        [
+          "Gobliny",
+          "Traci: „Niewyparzona Gęba”"
+        ],
+        [
+          "Nieumarli",
+          "Brak efektów"
+        ],
+        [
+          "Pandareni",
+          "Traci: „Dusza Podróżnika”"
+        ],
+        [
+          "Tuskarrowie",
+          "Traci: „Przetrwanie w Chłodzie”"
+        ],
+        [
+          "Tortollanie",
+          "Traci: „Pancerna Skorupa”"
+        ],
+        [
+          "Sethrakowie",
+          "Traci: „Dzieci Loa Błyskawic”"
+        ],
+        [
+          "Arakkoa [Wysoki]",
+          "Traci: „Dzieci Niebios”"
+        ],
+        [
+          "Arakkoa [Przeklęty]",
+          "Tracisz 2 PU [jeśli pozostaje niewykorzystane] lub kolejny awans na poziom nie zapewni 2 PU [jeśli przemiana zaszła na maksymalnym poziomie, zamiast tego zyskuje -3 do wszystkich Cech]."
+        ],
+        [
+          "Aqir",
+          "Traci: „Wysłannik Przedwiecznych Bogów”"
+        ],
+        [
+          "Mogu",
+          "Traci: „Dziedzictwo Tytanów”"
+        ],
+        [
+          "Tol’vir",
+          "Traci: „Kraina Stwórców”"
+        ],
+        [
+          "Murloki",
+          "Traci: „Śluz”"
+        ],
+        [
+          "Nagi",
+          "Traci: „Czarodzieło”"
+        ],
+        [
+          "Jinyu [z Pearlfin]",
+          "Traci: „Strumień Świadomości”"
+        ],
+        [
+          "Jinyu [Ankoan]",
+          "Traci: „Taniec Ostrzy”"
+        ],
+        [
+          "Saurokowie",
+          "Traci: „Zasadzka”"
+        ],
+        [
+          "Grummle",
+          "Traci: „Grummlo-plecak”"
+        ],
+        [
+          "Hozeni",
+          "Traci: „Małpia Ucieczka”"
+        ],
+        [
+          "Furbolgi",
+          "Traci: „Dar Ursola” lub „Dar Ursoca” [do wyboru przez gracza]"
+        ],
+        [
+          "Smoczy Służebnicy",
+          "Traci: „Moc Aspektów”"
+        ],
+        [
+          "Vrykule [N.K.]",
+          "Traci: „Atak Łupieżcy”"
+        ],
+        [
+          "Vrykule [K.B.Sz]",
+          "Traci: „Gniew Thorima”"
+        ],
+        [
+          "Vrykule [Ymirjar]",
+          "Brak efektów"
+        ],
+        [
+          "Centaury",
+          "Traci: „Końska Prędkość”"
+        ],
+        [
+          "Kolcobestie",
+          "Traci: „Dar Agamaggana”"
+        ],
+        [
+          "Gnolle",
+          "Traci: „Taktyka Stadna”"
+        ],
+        [
+          "Koboldy",
+          "Traci: „Lęk przed Ciemnością”"
+        ],
+        [
+          "Eteryczny",
+          "! Nie mogą zostać nieumarłymi!"
+        ],
+        [
+          "Vulpera",
+          "Traci: „Mistrzowie Przetrwania”"
+        ],
+        [
+          "Zarodnikowce",
+          "Traci: „Rozsianie Zarodników”"
+        ],
+        [
+          "Niffeni",
+          "Traci: „Rzut smrodkiem”"
+        ]
+      ],
+      "aliases": [
+        "zmian",
+        "posmiertnych",
+        "tabela",
+        "zasady",
+        "efekty"
+      ]
+    },
+    {
+      "id": "table:widzenia_w_ciemnosci_dalszy_ciag",
+      "kind": "table",
+      "name": "Tabela Widzenia w Ciemności",
+      "page": 523,
+      "text": " Tabela Widzenia w Ciemności Rasa Umiejętność widzenia w ciemności Zasięg widzenia Vulpera Pólmrok 10 j. Zarodnikowce Całkowita Ciemność 10 j. Niffen Brak (opierają się za to na wstrząsach gruntu i węchu) 20 j.",
+      "columns": [
+        "Rasa",
+        "Umiejętność widzenia w ciemności",
+        "Zasięg widzenia"
+      ],
+      "rows": [
+        [
+          "Vulpera",
+          "Pólmrok",
+          "10 j."
+        ],
+        [
+          "Zarodnikowce",
+          "Całkowita Ciemność",
+          "10 j."
+        ],
+        [
+          "Niffen",
+          "Brak (opierają się za to na wstrząsach gruntu i węchu)",
+          "20 j."
+        ]
+      ],
+      "aliases": [
+        "ciemność",
+        "noc",
+        "wzrok",
+        "widzenie"
+      ]
+    },
+    {
+      "id": "supplement:nieumarly",
+      "kind": "supplement",
+      "name": "Nieumarły",
+      "page": 521,
+      "text": "Postać nie musi oddychać pod wodą, jeść, spać ani pić. Nieumarły może jednak spożywać przygotowane potrawy i napoje, czerpiąc z nich normalne korzyści."
+    }
+  ]
+}

@@ -27,3 +27,22 @@ body {
 #root {
   min-height: 100vh;
 }
+
+/* Wiki / handbook tokens: same warm parchment palette as the sheet (PanelCard, tabs shell). */
+:root {
+  --wk-ink: #2d2418;
+  --wk-ink-soft: #3f3426;
+  --wk-muted: rgba(93, 74, 45, 0.72);
+  --wk-line: rgba(111, 79, 52, 0.16);
+  --wk-line-strong: rgba(111, 79, 52, 0.3);
+  --wk-surface: rgba(255, 252, 245, 0.96);
+  --wk-surface-2: #f7f0e3;
+  --wk-gold: var(--mantine-color-orange-5);
+  --wk-gold-soft: rgba(255, 146, 43, 0.14);
+  --wk-accent: var(--mantine-color-orange-8);
+  --wk-link: #a04a10;
+  --wk-ok: #2f7d4f;
+  --wk-warn: #c27a10;
+  --wk-radius: 12px;
+  --wk-shadow: 0 12px 26px rgba(70, 53, 20, 0.08);
+}

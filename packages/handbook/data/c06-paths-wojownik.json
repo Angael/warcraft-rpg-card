@@ -1,0 +1,2665 @@
+{
+  "chunkId": "c06-paths-wojownik",
+  "pageStart": 58,
+  "pageEnd": 70,
+  "entries": [
+    {
+      "id": "classPath:wojownik:rycerz",
+      "kind": "classPath",
+      "name": "Rycerz",
+      "page": 58,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:rycerz:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 58,
+      "parentId": "classPath:wojownik:rycerz",
+      "text": "",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:1:swiety_wojownik",
+      "kind": "pathOption",
+      "name": "Święty Wojownik",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:1",
+      "text": "obok Gniewu, zyskujesz również zasoby Energii. Twoja Energia jest równa 5+1/5 poziomu. Możesz wykupywać zdolności 1-wszego Kręgu Paladyna oraz zdolności jego wybranego 2-giego kręgu. Możesz za darmo wybrać 2 zdolności kręgu 1-wszego Paladyna.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:1:giermek",
+      "kind": "pathOption",
+      "name": "Giermek",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:1",
+      "text": "zwiększa Ducha (SPT) o 5. Rozpoczynasz z umiejętnością „Koncentracja (1)”",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:wojownik:rycerz:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 58,
+      "parentId": "classPath:wojownik:rycerz",
+      "text": "",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathLevel:wojownik:rycerz:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 58,
+      "parentId": "classPath:wojownik:rycerz",
+      "text": "",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 13,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:4:tarcza_pomsty",
+      "kind": "pathOption",
+      "name": "Tarcza Pomsty",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:4",
+      "text": "użycie „Grzmotnięcia Tarczą” zmniejsza czas rzucania „Tarczy Światłości” o 0,5 tury w tej lub kolejnej turze. Użycie „Tarczy Światłości” zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” w tej lub kolejnej turze o +1/15 CHA.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:13:samotna_walka",
+      "kind": "pathOption",
+      "name": "Samotna walka",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:13",
+      "text": "zwiększa Żywotność (STA) o 4. Jeśli w promieniu 5 j. nie ma żadnego sprzymierzeńca, twoja szansa na sukces ataków podstawowych rośnie o 5, a szansa na trafienie krytyczne rośnie o 3%.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 13
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:13:duma_komandora",
+      "kind": "pathOption",
+      "name": "Duma Komandora",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:13",
+      "text": "zwiększa Charyzmę (CHA) o 4. Za każdym razem, kiedy wykonujesz Okrzyk, zwiększasz dodatkowo szansę na sukces kolejnej akcji wszystkim sojusznikom w promieniu do 12 j. (nie sobie) o 5 oraz przywracasz im 1 punkt Energii.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 13
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:4:ferwor",
+      "kind": "pathOption",
+      "name": "Ferwor",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:4",
+      "text": "jeśli użyłeś 6 Gniewu w ciągu tury, twoja kolejna zdolność lecząca wyprowadzona na sojusznika ma czas rzucania skrócony o 0,5 tury.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:4:heroiczny_cios_krzyzowca",
+      "kind": "pathOption",
+      "name": "Heroiczny Cios Krzyżowca",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:4",
+      "text": "wyprowadzasz potężny cios, który zadaje 1d12 + 1/20 STR + 1/20 CHA. Użycie jest darmową akcją typu „Uderzenie” o szansie na sukces równej WS+MBB+10 i koszcie 6 Energii i 6 Gniewu. Zadanie obrażeń „Heroicznym Ciosem” zmniejsza koszt następnego użycia o 1 Energii, a zadanie obrażeń atakiem wzmocnionym „Ciosem Krzyżowca” zmniejsza koszt następnego użycia o 1 Gniewu.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:wojownik:rycerz:18",
+      "kind": "pathLevel",
+      "name": "Poziom 18",
+      "page": 58,
+      "parentId": "classPath:wojownik:rycerz",
+      "text": "",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 18,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:18:obronca_krolestwa",
+      "kind": "pathOption",
+      "name": "Obrońca Królestwa",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:18",
+      "text": "możesz używać jednocześnie jednej broni dwuręcznej do walki w zwarciu i tarczy. Obrażenia broni dwuręcznej pozostają niezmienione. Szansa na blok zapewniana przez tarczę rośnie o 1+1/10 SPT.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 18
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:18:czempion",
+      "kind": "pathOption",
+      "name": "Czempion",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:18",
+      "text": "twoja Energia rośnie o 5. Zasięg Okrzyków rośnie o 1/20 SPT. Po użyciu zdolności Paladyna, twój kolejny atak podstawowy zignoruje 2 punkty Pancerza celu.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 18
+    },
+    {
+      "id": "pathLevel:wojownik:rycerz:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 58,
+      "parentId": "classPath:wojownik:rycerz",
+      "text": "",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 22
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:22:pelne_uswiecenie",
+      "kind": "pathOption",
+      "name": "Pełne Uświęcenie",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:22",
+      "text": "możesz wykupywać zdolności 3 Kręgu z jednej z ksiąg Paladyna [uzależnionej od wyboru danego Kręgu 2 przy „Świętym Wojowniku”]. Otrzymujesz 2 PU.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 22
+    },
+    {
+      "id": "pathLevel:wojownik:rycerz:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 58,
+      "parentId": "classPath:wojownik:rycerz",
+      "text": "",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:8:szpica",
+      "kind": "pathOption",
+      "name": "Szpica",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:8",
+      "text": "jeśli wykonujesz akcję „Szarża” wobec celu który nie sąsiaduje z żadnym z twoich sojuszników, zadajesz dodatkowo 1+1/20 CHA obrażeń, a twoja szansa na trafienie krytyczne wobec tej akcji jest zwiększona o 3%.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 8
+    },
+    {
+      "id": "pathOption:wojownik:rycerz:8:dowodzenie",
+      "kind": "pathOption",
+      "name": "Dowodzenie",
+      "page": 58,
+      "parentId": "pathLevel:wojownik:rycerz:8",
+      "text": "za każdym razem, kiedy wykonujesz jeden ze swoich Okrzyków, regenerujesz 1 punkt Energii.",
+      "classPathId": "classPath:wojownik:rycerz",
+      "level": 8
+    },
+    {
+      "id": "classPath:wojownik:gladiator",
+      "kind": "classPath",
+      "name": "Gladiator",
+      "page": 59,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:gladiator:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 59,
+      "parentId": "classPath:wojownik:gladiator",
+      "text": "",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 1,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:1:zawodowiec",
+      "kind": "pathOption",
+      "name": "Zawodowiec",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:1",
+      "text": "zwiększa Siłę (STR) o 4. Rozpoczynasz z umiejętnością „Parada (2)”.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:1:niewolnik",
+      "kind": "pathOption",
+      "name": "Niewolnik",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:1",
+      "text": "zwiększa Żywotność (STA) o 4. Rozpoczynasz z umiejętnością „Wytrzymałość (2)”.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:1:awanturnik",
+      "kind": "pathOption",
+      "name": "Awanturnik",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:1",
+      "text": "zwiększa Charyzmę (CHA) o 6. Rozpoczynasz z umiejętnością „Sztuki Walki (2)”.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:wojownik:gladiator:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 59,
+      "parentId": "classPath:wojownik:gladiator",
+      "text": "",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:4:specjalizacja_miecze",
+      "kind": "pathOption",
+      "name": "Specjalizacja: Miecze",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:4",
+      "text": "kiedy korzystasz z samych mieczy, twoje szanse na Paradę i Unik rosną o 4+1/20 WS.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:4:specjalizacja_mloty",
+      "kind": "pathOption",
+      "name": "Specjalizacja: Młoty",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:4",
+      "text": "kiedy wykonujesz atak podstawowy młotem, jego obrażenia penetrują dodatkowo 1 punkt Pancerza.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:4:specjalizacja_topory",
+      "kind": "pathOption",
+      "name": "Specjalizacja: Topory",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:4",
+      "text": "atak podstawowy przy użyciu topora, który trafił w zakresie 01-08, będzie zadawał 200% obrażeń (zamiast 150%).",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:4:specjalizacja_bron_drzewcowa",
+      "kind": "pathOption",
+      "name": "Specjalizacja: Broń Drzewcowa",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:4",
+      "text": "twoje ataki podstawowe wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele w zasięgu 2,5 jednostki (o ile pomiędzy tobą a celem nie znajduje się żadna przeszkoda lub istota).",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:wojownik:gladiator:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 59,
+      "parentId": "classPath:wojownik:gladiator",
+      "text": "",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 11,
+      "choose": 2
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:11:opt_1",
+      "kind": "pathOption",
+      "name": "+2 do wybranej Cechy",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:11",
+      "text": "+2 do wybranej Cechy",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 11
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:11:opt_2",
+      "kind": "pathOption",
+      "name": "Zaczynasz każdą walkę z 1 dodatkowym punktem Gniewu",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:11",
+      "text": "Zaczynasz każdą walkę z 1 dodatkowym punktem Gniewu",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 11
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:11:opt_3",
+      "kind": "pathOption",
+      "name": "-1 Życia, +5 wybranej Cechy",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:11",
+      "text": "-1 Życia, +5 wybranej Cechy",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 11
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:11:opt_4",
+      "kind": "pathOption",
+      "name": "+4 CHA",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:11",
+      "text": "+4 CHA",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:wojownik:gladiator:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 59,
+      "parentId": "classPath:wojownik:gladiator",
+      "text": "",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 16
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:16:mistrz_areny",
+      "kind": "pathOption",
+      "name": "Mistrz Areny",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:16",
+      "text": "jeśli w promieniu 8-1/10 CHA [min. 2,5 j.] jest tylko jeden wróg, twoja szansa na wszystkie akcje wymierzone przeciw niemu rośnie o 6, a także generujesz dodatkowo 1 punkt Gniewu na koniec tury.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 16
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:16:opt_2",
+      "kind": "pathOption",
+      "name": "+2 STR, +2 CHA",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:16",
+      "text": "+2 STR, +2 CHA",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:wojownik:gladiator:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 59,
+      "parentId": "classPath:wojownik:gladiator",
+      "text": "",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:22:ostrze_gniewu",
+      "kind": "pathOption",
+      "name": "Ostrze Gniewu",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:22",
+      "text": "jeśli korzystasz z 1 broni, twoje ataki podstawowe generują dodatkowo 1 Punkt Gniewu. Zmniejsza szansę na zablokowanie twoich ataków przy użyciu „Parady” o 10.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 22
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:22:rozdzierajace_uderzenia",
+      "kind": "pathOption",
+      "name": "Rozdzierające Uderzenia",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:22",
+      "text": "zadanie obrażeń atakiem podstawowym sprawia, że twoje kolejne ataki podstawowe zignorują 1 punkt Pancerza celu. Efekt może kumulować się maksymalnie 3 razy. Niepowodzenie w rzucie na atak podstawowy lub jego zniweczenie reakcją spowoduje zresetowanie tego bonusu.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 22
+    },
+    {
+      "id": "pathLevel:wojownik:gladiator:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 59,
+      "parentId": "classPath:wojownik:gladiator",
+      "text": "",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:7:specjalizacja_tarcze",
+      "kind": "pathOption",
+      "name": "Specjalizacja: Tarcze",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:7",
+      "text": "jeśli korzystasz z tarczy, jej szansa na blok rośnie o 5, a twój Pancerz o 1.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 7
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:7:specjalizacja_blizniacze_ostrza",
+      "kind": "pathOption",
+      "name": "Specjalizacja: Bliźniacze Ostrza",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:7",
+      "text": "jeśli oba twoje ataki podstawowe w twojej turze trafiły cel [wykonywałeś rzuty na obrażenia], możesz wyprowadzić kolejny atak podstawowy, jednak jego szansa na trafienie jest zmniejszona o 20.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 7
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:7:specjalizacja_wielkie_ostrze",
+      "kind": "pathOption",
+      "name": "Specjalizacja: Wielkie Ostrze",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:7",
+      "text": "jeśli korzystasz z jednej broni dwuręcznej, obrażenia „Heroicznego Ciosu” rosną do 1d10+1/10 STR.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 7
+    },
+    {
+      "id": "pathOption:wojownik:gladiator:7:ulubieniec_tlumu",
+      "kind": "pathOption",
+      "name": "Ulubieniec Tłumu",
+      "page": 59,
+      "parentId": "pathLevel:wojownik:gladiator:7",
+      "text": "użycie okrzyku bojowego zwiększa obrażenia twojego kolejnego trafionego ataku podstawowego lub szarży o 1/10 CHA.",
+      "classPathId": "classPath:wojownik:gladiator",
+      "level": 7
+    },
+    {
+      "id": "classPath:wojownik:berserker",
+      "kind": "classPath",
+      "name": "Berserker",
+      "page": 60,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:berserker:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 60,
+      "parentId": "classPath:wojownik:berserker",
+      "text": "",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:berserker:1:opt_1",
+      "kind": "pathOption",
+      "name": "Zmniejsza współczynnik doświadczenia o 10%.",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:1",
+      "text": "Zmniejsza współczynnik doświadczenia o 10%.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:berserker:1:prawdziwy_berserker",
+      "kind": "pathOption",
+      "name": "Prawdziwy Berserker",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:1",
+      "text": "bycie w „Stanie Berserkera” sprawia, że kiedy otrzymujesz obrażenia, twoja szansa na sukces kolejnego ataku podstawowego rośnie o 5, a jego obrażenia o 1 [nie kumuluje się].",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:berserker:1:opt_3",
+      "kind": "pathOption",
+      "name": "+2 STR, +2 STA",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:1",
+      "text": "+2 STR, +2 STA",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:wojownik:berserker:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 60,
+      "parentId": "classPath:wojownik:berserker",
+      "text": "",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 11
+    },
+    {
+      "id": "pathOption:wojownik:berserker:11:krew_na_rekach",
+      "kind": "pathOption",
+      "name": "Krew na rękach",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:11",
+      "text": "trafiony we wroga atak podstawowy [rzut na obrażenia] zmniejsza koszt Życia kolejnego „Krwawego Szału” o 1. [może się kumulować maksymalnie 2 razy].",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 11
+    },
+    {
+      "id": "pathOption:wojownik:berserker:11:demoralizujace_jeki",
+      "kind": "pathOption",
+      "name": "Demoralizujące Jęki",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:11",
+      "text": "zwiększa karę na sukces nakładaną przez „Demoralizujący Okrzyk” o 5. Kiedy istota objęta tym okrzykiem otrzyma obrażenia, kara ta urośnie dodatkowo o 2.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:wojownik:berserker:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 60,
+      "parentId": "classPath:wojownik:berserker",
+      "text": "",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 3,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:berserker:3:ramiona_ponad_bronie",
+      "kind": "pathOption",
+      "name": "Ramiona ponad bronie",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:3",
+      "text": "twoje ręce liczą się jako bronie jednoręczne do walki w zwarciu. Obrażenia tych broni to 1d8+1/20 STR. Jeśli nie korzystasz z innych broni, otrzymujesz 1+1/5 poziomu do wszystkich cech. Jeśli posiadasz przynajmniej 40 Siły (STR), możesz powtarzać w przeciągu tury wielokrotnie ten sam typ akcji.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 3
+    },
+    {
+      "id": "pathOption:wojownik:berserker:3:rzez",
+      "kind": "pathOption",
+      "name": "Rzeź",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:3",
+      "text": "jeśli korzystasz z 1 broni, jej obrażenia wzrastają do 1d12+1/10 STR (dwuręcznej) lub d8+1/20 STR (jednoręcznej). Ilekroć w promieniu 5 j. od Ciebie umiera lub przytomność traci wróg, któremu zadałeś obrażenia w ciągu ostatnich 3 tur, generujesz 2 punkty Gniewu.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:wojownik:berserker:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 60,
+      "parentId": "classPath:wojownik:berserker",
+      "text": "",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 16
+    },
+    {
+      "id": "pathOption:wojownik:berserker:16:bastion_gniewu",
+      "kind": "pathOption",
+      "name": "Bastion Gniewu",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:16",
+      "text": "na końcu każdej tury, w której „Ostatni Bastion” jest aktywny, otrzymujesz 1 Pancerza. Efekt ten może się kumulować maksymalnie 2 razy. Bonus kończy się na początku tury, jeśli nie jesteś objęty tą zdolnością.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 16
+    },
+    {
+      "id": "pathOption:wojownik:berserker:16:niezniszczalny_taran",
+      "kind": "pathOption",
+      "name": "Niezniszczalny Taran",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:16",
+      "text": "możesz zwiększyć koszt swojej szarży o 1 Kondycji, by zadała ona dodatkowo 1d6 obrażeń. Jeśli korzystasz z Tarczy, twoje ataki podstawowe zadają obrażenia o modyfikatorze 1/15 STR.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:wojownik:berserker:6",
+      "kind": "pathLevel",
+      "name": "Poziom 6",
+      "page": 60,
+      "parentId": "classPath:wojownik:berserker",
+      "text": "",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 6,
+      "choose": 2
+    },
+    {
+      "id": "pathOption:wojownik:berserker:6:adrenalina",
+      "kind": "pathOption",
+      "name": "Adrenalina",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:6",
+      "text": "kiedy twoje Życie jest poniżej 1/2 swojej wartości maksymalnej, obrażenia twoich ataków podstawowych rosną o 1.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 6
+    },
+    {
+      "id": "pathOption:wojownik:berserker:6:emocje",
+      "kind": "pathOption",
+      "name": "Emocje",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:6",
+      "text": "kiedy twoje Życie jest poniżej 1/2 swojej wartości maksymalnej, otrzymujesz bonus do prędkości ruchu o wartości +1/+1/+2 .",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 6
+    },
+    {
+      "id": "pathOption:wojownik:berserker:6:wola_przetrwania",
+      "kind": "pathOption",
+      "name": "Wola Przetrwania",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:6",
+      "text": "kiedy twoje Życie jest poniżej 1/2 swojej wartości maksymalnej, otrzymujesz dodatkowo 1 punkt Pancerza.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 6
+    },
+    {
+      "id": "pathOption:wojownik:berserker:6:ujscie_szalu",
+      "kind": "pathOption",
+      "name": "Ujście Szału",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:6",
+      "text": "kiedy twoje Życie jest poniżej 1/2 swojej wartości maksymalnej, zasięg twoich Okrzyków jest podwojony.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 6
+    },
+    {
+      "id": "pathOption:wojownik:berserker:6:zaprzeczenie",
+      "kind": "pathOption",
+      "name": "Zaprzeczenie",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:6",
+      "text": "kiedy twoje Życie jest poniżej 1/2 swojej wartości maksymalnej, twoja Odporność na Magię rośnie o 2.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 6
+    },
+    {
+      "id": "pathOption:wojownik:berserker:6:desperacja",
+      "kind": "pathOption",
+      "name": "Desperacja",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:6",
+      "text": "kiedy twoje Życie jest poniżej 1/2 swojej wartości maksymalnej, twoja szansa na trafienie krytyczne rośnie o 4%.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 6
+    },
+    {
+      "id": "pathLevel:wojownik:berserker:23",
+      "kind": "pathLevel",
+      "name": "Poziom 23",
+      "page": 60,
+      "parentId": "classPath:wojownik:berserker",
+      "text": "",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 23
+    },
+    {
+      "id": "pathOption:wojownik:berserker:23:niepohamowany_szal",
+      "kind": "pathOption",
+      "name": "Niepohamowany szał",
+      "page": 60,
+      "parentId": "pathLevel:wojownik:berserker:23",
+      "text": "kiedy twoje Życie jest poniżej 1/2 swojej wartości maksymalnej, możesz wejść w szał, trwający 2 tury. W trakcie szału generacja Gniewu jest podwojona, a twoja szansa na trafienie krytyczne rośnie o 10%. Podczas szału nie możesz wykonywać akcji reakcji. Wejście w szał jest darmową akcją o pewnym sukcesie. Efekt może aktywować się raz na godzinę.",
+      "classPathId": "classPath:wojownik:berserker",
+      "level": 23
+    },
+    {
+      "id": "classPath:wojownik:pogromca",
+      "kind": "classPath",
+      "name": "Pogromca",
+      "page": 61,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:pogromca:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 61,
+      "parentId": "classPath:wojownik:pogromca",
+      "text": "",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:1:harpun",
+      "kind": "pathOption",
+      "name": "Harpun",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:1",
+      "text": "rozpoczynasz grę ze „Szczęśliwym Harpunem”, który możesz trzymać w swojej drugiej dłoni. Harpun na wyposażeniu zwiększa twoją szansę na „Paradę” o 3+1/5 poziomu. Jest to jednoręczna broń do walki w zwarciu. Obrażenia harpuna to 1d6+1/20 STR. Harpun zapewnia dodatkowo STR i STA o wartości 1+1/5 Poziomu i na potrzeby bonusów liczy się jako przedmiot magiczny.",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:1:techniki_pogromcy",
+      "kind": "pathOption",
+      "name": "Techniki Pogromcy",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:1",
+      "text": "Pogromca zyskuje dostęp do Księgi Harpunnika. Otrzymuje zdolności „Rzut Harpunem” i „Zasoby Mórz”, jak również 2+1/5 poziomu PU do wydania na zdolności z tej księgi.",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:1:wilk_morski",
+      "kind": "pathOption",
+      "name": "Wilk Morski",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:1",
+      "text": "Pogromca zyskuje umiejętności „Pływanie (1)” i „Żegluga & Nawigacja (1)”. Traci dostęp do pancerzy lekkich i płytowych, ale w zamian zyskuje 1 dodatkową reakcję na turę.",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:1:opt_4",
+      "kind": "pathOption",
+      "name": "+2 STR, +2 PER",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:1",
+      "text": "+2 STR, +2 PER",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:10:upor_pogromcy_specjalizacja_protekcja",
+      "kind": "pathOption",
+      "name": "Upór Pogromcy [Specjalizacja: Protekcja”]",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:10",
+      "text": "zwiększa Odporność na Magię o 2. Zwiększa Kondycję o 3.",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 10
+    },
+    {
+      "id": "pathLevel:wojownik:pogromca:14",
+      "kind": "pathLevel",
+      "name": "Poziom 14",
+      "page": 61,
+      "parentId": "classPath:wojownik:pogromca",
+      "text": "",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 14,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:14:okrzyk_pogromcy",
+      "kind": "pathOption",
+      "name": "Okrzyk Pogromcy",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:14",
+      "text": "kiedy zadajesz ostateczny cios wrogowi (traci przytomność bądź umiera), regenerujesz 1 punkt Triumfu. Postać otrzymuje +5 CHA.",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 14
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:14:cel_gniewu",
+      "kind": "pathOption",
+      "name": "Cel Gniewu",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:14",
+      "text": "jeśli na początku tury Pogromcy w zasięgu do 5 j. od niego znajduje się istota duża, Pogromca generuje 1 punkt Gniewu. Bonus ten rośnie do 2 punktów Gniewu, jeśli jest to istota bardzo duża lub większa.",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 14
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:14:bez_litosci",
+      "kind": "pathOption",
+      "name": "Bez litości!",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:14",
+      "text": "jeśli posiadasz przy sobie jednoręczną broń zasięgową, po próbie wyprowadzenia ataku podstawowego o wartości 11, 22, 33, 44, 55, 66, 77, 88 lub 99, możesz jako akcja darmowa podjąć ją, wykonać 1 darmowy strzał podstawowy, a następnie odłożyć. Zapewnia MBS (1, 2, 3).",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 14
+    },
+    {
+      "id": "pathLevel:wojownik:pogromca:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 61,
+      "parentId": "classPath:wojownik:pogromca",
+      "text": "",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 3
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:3:pogromca_krakenow",
+      "kind": "pathOption",
+      "name": "Pogromca Krakenów",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:3",
+      "text": "szansa na akcje ofensywne przeciwko celom dużym lub większym jest zwiększona o 5. Zadajesz dodakowe 2 obrażeń celom bardzo dużym lub większym.",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 3
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:3:opt_2",
+      "kind": "pathOption",
+      "name": "+2 Kondycji",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:3",
+      "text": "+2 Kondycji",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:wojownik:pogromca:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 61,
+      "parentId": "classPath:wojownik:pogromca",
+      "text": "",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:17:zatwardzialy_mysliwy",
+      "kind": "pathOption",
+      "name": "Zatwardziały Myśliwy",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:17",
+      "text": "po wykonaniu ataku podstawowego (sukces na rzut, niezależnie od reakcji celu), szansa na sukces twojej „Wytrzymałości” rośnie o 7 do początku twojej kolejnej tury [efekt ten nie kumuluje się].",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:wojownik:pogromca:10",
+      "kind": "pathLevel",
+      "name": "Poziom 10",
+      "page": 61,
+      "parentId": "classPath:wojownik:pogromca",
+      "text": "",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 10
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:10:furia_mysliwego_specjalizacja_furia",
+      "kind": "pathOption",
+      "name": "Furia Myśliwego [„Specjalizacja: Furia”]",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:10",
+      "text": "zwiększa obrażenia Harpuna do 1d10+1/15 STR. Kiedy zadajesz ostateczny cios wrogowi (traci przytomność bądź umiera), zyskujesz 1 akcję reakcji do początku kolejnej tury. Efekt może wystąpić raz za danego wroga na dzień.",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 10
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:10:orez_pogromcy_specjalizacja_orez",
+      "kind": "pathOption",
+      "name": "Oręż Pogromcy [„Specjalizacja: Oręż”]",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:10",
+      "text": "Harpun staje się przystosowany do trzymania jako broń dwuręczna. Jego obrażenia stają się równe 1d12+1/8 STR. Harpun zapewnia od teraz również 2+1/5 poziomu Percepcji (PER) i Zręczności (AGY), oraz 1 Siły (STR) i Żywotności (STA).",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 10
+    },
+    {
+      "id": "pathLevel:wojownik:pogromca:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 61,
+      "parentId": "classPath:wojownik:pogromca",
+      "text": "",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 21
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:21:harpun_przeznaczenia",
+      "kind": "pathOption",
+      "name": "Harpun Przeznaczenia",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:21",
+      "text": "możesz użyć swojego Punktu Przeznaczenia, by wzmocnić się do końca walki (maksymalnie do 3 minut). Szansa za sukces ataku podstawowego wyprowadzanego „Szczęśliwym Harpunem” wzrasta o 5, a twoja Inicjatywa w tej walce rośnie o 4. Dodatkowo, twoja szansa na trafienie krytyczne rośnie o 3% (jeśli nie korzystasz z tarczy) lub szansa na blok rośnie o 3% (jeśli korzystasz z tarczy). Decyzja podejmowana jest na początku walki (w momencie rzutu na inicjatywę lub zaraz po otrzymaniu wartości tego rzutu).",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 21
+    },
+    {
+      "id": "pathOption:wojownik:pogromca:21:opt_2",
+      "kind": "pathOption",
+      "name": "+1 Punkt Przeznaczenia",
+      "page": 61,
+      "parentId": "pathLevel:wojownik:pogromca:21",
+      "text": "+1 Punkt Przeznaczenia",
+      "classPathId": "classPath:wojownik:pogromca",
+      "level": 21
+    },
+    {
+      "id": "classPath:wojownik:wojownik_zywiolow",
+      "kind": "classPath",
+      "name": "Wojownik Żywiołów",
+      "page": 62,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:wojownik_zywiolow:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 62,
+      "parentId": "classPath:wojownik:wojownik_zywiolow",
+      "text": "",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:wojownik_zywiolow:1:moc_zywiolow",
+      "kind": "pathOption",
+      "name": "Moc Żywiołów",
+      "page": 62,
+      "parentId": "pathLevel:wojownik:wojownik_zywiolow:1",
+      "text": "obok Gniewu, zyskujesz również zasoby Energii. Twoja Energia jest równa 5+1/5 poziomu. Możesz wykupywać zdolności 1-wszego Kręgu Szamana z Ksiąg: Powietrza, Ognia, Ziemi i Wody. Przeliczniki do obrażeń z Inteligencji obecne w tych Księgach zostają zamienione na przeliczniki z Ducha (SPT). Zyskujesz 3 PU do wydania na zdolności z tych Ksiąg.",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:wojownik_zywiolow:1:opt_2",
+      "kind": "pathOption",
+      "name": "+2 STR , +2 SPT",
+      "page": 62,
+      "parentId": "pathLevel:wojownik:wojownik_zywiolow:1",
+      "text": "+2 STR , +2 SPT",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:wojownik:wojownik_zywiolow:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 62,
+      "parentId": "classPath:wojownik:wojownik_zywiolow",
+      "text": "",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 13
+    },
+    {
+      "id": "pathOption:wojownik:wojownik_zywiolow:13:wieksze_dary_zywiolow",
+      "kind": "pathOption",
+      "name": "Większe Dary Żywiołów",
+      "page": 62,
+      "parentId": "pathLevel:wojownik:wojownik_zywiolow:13",
+      "text": "możesz użyć Daru Żywiołów dwa razy na godzinę [zamiast raz]. Dary Żywiołów otrzymują dodatkowy efekt:\n- Dar Powietrza – na koniec tury, jako akcja darmowa, możesz zadać wybranemu celowi w zasięgu 5 j. 1d4 obrażeń prawdziwych.\n- Dar Ognia – na koniec tury zadajesz wszystkim celom na obszarze rozbłysku wokół Ciebie 1 punkt obrażeń prawdziwych.\n- Dar Wody – na koniec każdej tury regenerujesz 2 punkty Życia.\n- Dar Ziemi – na koniec każdej tury, możesz dać osłonę o wartości 3 punktów Życia wybranemu sojusznikowi w zasięgu 5 j. Osłona utrzymuje się do końca twojej kolejnej tury.",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:wojownik:wojownik_zywiolow:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 62,
+      "parentId": "classPath:wojownik:wojownik_zywiolow",
+      "text": "",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:wojownik_zywiolow:4:dary_zywiolow",
+      "kind": "pathOption",
+      "name": "Dary Żywiołów",
+      "page": 62,
+      "parentId": "pathLevel:wojownik:wojownik_zywiolow:4",
+      "text": "zyskujesz możliwość otoczyć się Mocą konkretnego Żywiołu, która wspomoże Cię w walce. Raz na godzinę, jako akcja darmowa, możesz na okres 10 tur wzmocnić się jednym z poniższych efektów:\n- Dar Powietrza – zwiększa twój zasięg ruchu o +1/+1/+2.\n- Dar Ognia – na koniec tury generujesz 1 punkt Gniewu.\n- Dar Wody – na koniec każdej tury regenerujesz 1 punkt Energii.\n- Dar Ziemi – na koniec tury zyskujesz Osłonę o wartości 2, która utrzymuje się do końca kolejnej tury. Wartość otrzymywanej osłony rośnie o 1 na poziomach 10-tym i 20-tym.",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:wojownik:wojownik_zywiolow:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 62,
+      "parentId": "classPath:wojownik:wojownik_zywiolow",
+      "text": "",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:wojownik_zywiolow:17:znajomosc_duchow",
+      "kind": "pathOption",
+      "name": "Znajomość Duchów",
+      "page": 62,
+      "parentId": "pathLevel:wojownik:wojownik_zywiolow:17",
+      "text": "zyskujesz dostęp do zdolności 2-giego Kręgu z wybranej z Ksiąg Szamana: Powietrza, Ognia, Ziemi lub Wody. Zyskujesz 3 PU do wydania w tej księdze.",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:wojownik_zywiolow:22:ryk_zywiolow",
+      "kind": "pathOption",
+      "name": "Ryk Żywiołów",
+      "page": 62,
+      "parentId": "pathLevel:wojownik:wojownik_zywiolow:22",
+      "text": "jeśli posiadasz przynajmniej 40 Charyzmy (CHA), możesz wzmocnić Dary Żywiołów. W momencie kiedy decydujesz się użyć Daru Żywiołów, wszystkie wybrane przez Ciebie istoty w promieniu do 10 j. muszą zdać test na Koncentrację. Jeśli go nie zdadzą, otrzymują 2d4 obrażeń prawdziwych i zostają Ogłuszone. Jeśli zaś zdadzą, nie zostają Ogłuszone, i otrzymują jedynie połowę obrażeń.",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 22
+    },
+    {
+      "id": "pathLevel:wojownik:wojownik_zywiolow:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 62,
+      "parentId": "classPath:wojownik:wojownik_zywiolow",
+      "text": "",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca",
+      "kind": "pathOption",
+      "name": "Barbarzyńca",
+      "page": 62,
+      "parentId": "pathLevel:wojownik:wojownik_zywiolow:7",
+      "text": "jeśli wszystkie elementy twojego Pancerza są typu „Skóry”, zyskujesz 1 akcję reakcji na turę, szansa na sukces zdolności oraz ataków podstawowych rośnie o 5, szansa na trafienie krytyczne rośnie o 2%, a maksymalna Energia rośnie o 2.",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 7
+    },
+    {
+      "id": "pathOption:wojownik:wojownik_zywiolow:7:gniew_zywiolow",
+      "kind": "pathOption",
+      "name": "Gniew Żywiołów",
+      "page": 62,
+      "parentId": "pathLevel:wojownik:wojownik_zywiolow:7",
+      "text": "każdy zużyty przez Ciebie punkt Gniewu zwiększa szansę na sukces kolejnej zdolności Szamana o 5.",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 7
+    },
+    {
+      "id": "classPath:wojownik:karczemny_awanturnik",
+      "kind": "classPath",
+      "name": "Karczemny Awanturnik",
+      "page": 63,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:karczemny_awanturnik:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 63,
+      "parentId": "classPath:wojownik:karczemny_awanturnik",
+      "text": "",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:1:pijak",
+      "kind": "pathOption",
+      "name": "Pijak",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:1",
+      "text": "postać traci dostęp do Księgi Protekcji, ale zyskuje dostęp do zdolności z Księgi Gorzelnika Mnicha. Szansa na sukces zdolności z tej księgi liczone z UM są zastępowane „Wytrzymałością” postaci. Otrzymujesz za darmo zdolności „Antałek” i Cios „Gasimy Światło””. Karczemny Awanturnik zyskuje zasób Energii równy 4+1/5 STA, a na początku każdej swojej tury regeneruje 1 jej punkt. Na poziomie 10-tym może wybrać talent „Zawodowy Alkoholik” z drzewka Mnicha (zamiast „Specjalizacja: Protekcja”).",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
+      "kind": "pathOption",
+      "name": "Ulubiony Kufel",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:1",
+      "text": "rozpoczynasz grę z „Ulubionym Kuflem” – przedmiotem, który zapewnia +2 do STR, jak również +1+1/5 poziomu do STA i CHA. Kufel może liczyć się jako talizman lub maczuga jednoręczna (dla potrzeby bonusów liczy się jako przedmiot magiczny).",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:1:opt_3",
+      "kind": "pathOption",
+      "name": "+5 do szansy na „Wytrzymałość”",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:1",
+      "text": "+5 do szansy na „Wytrzymałość”",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:8:rozwalmy_te_bude",
+      "kind": "pathOption",
+      "name": "Rozwalmy tę budę!",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:8",
+      "text": "bronie improwizowane używane przez Karczemnego Awanturnika zadają obrażenia tożsame ze standardowym uzbrojeniem. Wykonanie „Heroicznego rzutu” przy pomocy kufli, butelek lub beczek, zadaje dodatkowo 1 obrażeń i generuje 1d4 Gniewu.",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 8
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:8:pijany_zwyciezca",
+      "kind": "pathOption",
+      "name": "Pijany Zwycięzca",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:8",
+      "text": "jeśli używasz swojego „Ulubionego Kufla” jako talizmanu, możesz sprawić, by przez najbliższą minutę nie być pod wpływem kar do szans na sukces w wyniku negatywnych efektów z Tabeli Mocnej Głowy, Ponadto 3 najbliższe akcje jakich użyjesz otrzymają bonus do szansy na sukces równy wcześniejszej karze. Aktywacja „Pijanego Zwycięzcy” jest darmową, pewną akcją typu „inne”, którą można wykonać raz na godzinę bez kosztu zasobów (każde kolejne użycie wymaga 1 Punktu Przygotowania). Ta zdolność nie wpływa na efekty inne niż kara do szans na sukces.",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:wojownik:karczemny_awanturnik:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 63,
+      "parentId": "classPath:wojownik:karczemny_awanturnik",
+      "text": "",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 13
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:13:szal_od_gorzaly",
+      "kind": "pathOption",
+      "name": "Szał od gorzały",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:13",
+      "text": "użycie „Antałka” albo „Szybkiego Łyku” zwiększa szansę na trafienie krytyczne postaci do końca jej następnej tury o +4%.",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 13
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:13:opt_2",
+      "kind": "pathOption",
+      "name": "+2 Energii",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:13",
+      "text": "+2 Energii",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:wojownik:karczemny_awanturnik:18",
+      "kind": "pathLevel",
+      "name": "Poziom 18",
+      "page": 63,
+      "parentId": "classPath:wojownik:karczemny_awanturnik",
+      "text": "",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 18,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:18:rozsierdzony_pijak",
+      "kind": "pathOption",
+      "name": "Rozsierdzony Pijak",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:18",
+      "text": "kiedy używasz zdolności „Antałek”, możesz użyć 1 Gniewu, by zwiększyć wartość pozyskiwanej Osłony o +1d4. Wartość rośnie do 2d4, jeśli obecna wartość Życia jest poniżej 1/3 wartości maksymalnej.",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 18
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:18:karczemna_bojka",
+      "kind": "pathOption",
+      "name": "Karczemna Bójka",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:18",
+      "text": "zadanie obrażeń atakiem podstawowym lub „Heroicznym rzutem” wykonanych bronią improwizowaną regeneruje 1 punkt Energii, jak również zwiększa obrażenia „Heroicznego Rzutu” i „Heroicznego Ciosu” o 1 na okres 1 minuty (efekt utrzymuje się 3 tury i może kumulować się do maksymalnie 2 ładunków – kolejne użycia go odświeżają).",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 18
+    },
+    {
+      "id": "pathLevel:wojownik:karczemny_awanturnik:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 63,
+      "parentId": "classPath:wojownik:karczemny_awanturnik",
+      "text": "",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:4:gniewne_popijanie",
+      "kind": "pathOption",
+      "name": "Gniewne Popijanie",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:4",
+      "text": "jeśli w ciągu obecnej tury postać zużyła przynajmniej 5 punktów Gniewu, czas użycia „Antałka” zostaje zmniejszony o 0,5 tury [jeśli „Antałek” miałby być akcją darmową przed aktywacją, efekt ten wygeneruje postaci 0,5 tury].",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:wojownik:karczemny_awanturnik:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 63,
+      "parentId": "classPath:wojownik:karczemny_awanturnik",
+      "text": "",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:8:do_bitki_i_do_wypitki",
+      "kind": "pathOption",
+      "name": "Do bitki i do wypitki",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:8",
+      "text": "istota trafiona atakiem podstawowym twojego „Ulubionego Kufla” otrzymuje efekt Spowolnienia (1,2). Istota ta liczy się jako spowolniona gorzałką. Jeśli w tej turze Karczemny Awanturnik wydał przynajmniej 3 Gniewu, koszt „Ognistego Oddechu” spada do 1 punktu Energii, a jego obrażenia rosną o 1.",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:wojownik:karczemny_awanturnik:23",
+      "kind": "pathLevel",
+      "name": "Poziom 23",
+      "page": 63,
+      "parentId": "classPath:wojownik:karczemny_awanturnik",
+      "text": "",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 23
+    },
+    {
+      "id": "pathOption:wojownik:karczemny_awanturnik:23:zamykamy_bar",
+      "kind": "pathOption",
+      "name": "Zamykamy Bar",
+      "page": 63,
+      "parentId": "pathLevel:wojownik:karczemny_awanturnik:23",
+      "text": "„Cios „Gasimy Światło” zwiększa obrażenia ataku podstawowego który obejmuje o +1d4. Efekt Ogłuszenia wywoływany przez to wzmocnienie ataku ignoruje potencjalną odporność na Ogłuszenie - po niezdanym teście takiego przeciwnika, traci 0,5 tury w swojej najbliższej turze.",
+      "classPathId": "classPath:wojownik:karczemny_awanturnik",
+      "level": 23
+    },
+    {
+      "id": "classPath:wojownik:kowal_wojenny",
+      "kind": "classPath",
+      "name": "Kowal Wojenny",
+      "page": 64,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik",
+      "pageEnd": 65
+    },
+    {
+      "id": "pathLevel:wojownik:kowal_wojenny:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 64,
+      "parentId": "classPath:wojownik:kowal_wojenny",
+      "text": "",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:1:kowal",
+      "kind": "pathOption",
+      "name": "Kowal",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:1",
+      "text": "zyskujesz dostęp do treści zawartych w Suplemencie Kowala.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:1:ostrzenie_i_przygotowanie_broni",
+      "kind": "pathOption",
+      "name": "Ostrzenie i przygotowanie broni",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:1",
+      "text": "zyskujesz możliwość wzmocnienia pojedynczego elementu broni do walki w zwarciu na kolejne 24 godziny (w przypadku broni miotanej, do 5 sztuk). Broń zuskuje 5 szansy na trafienie i zadaje dodatkowe 1 obrażeń. Wzmocnione broni wymaga poświęcenia 15 minut czasu i 1 Punktu Przygotowania. Wymaga skorzystania z „Narzędzi Kowala”.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:1:opt_3",
+      "kind": "pathOption",
+      "name": "+3 STR, +1 Punkt Przygotowania",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:1",
+      "text": "+3 STR, +1 Punkt Przygotowania",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:1:opt_4",
+      "kind": "pathOption",
+      "name": "+2% współczynnika doświadczenia",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:1",
+      "text": "+2% współczynnika doświadczenia",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:1:opt_5",
+      "kind": "pathOption",
+      "name": "Otrzymujesz przedmiot „Narzędzia Kowala”",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:1",
+      "text": "Otrzymujesz przedmiot „Narzędzia Kowala”",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:wojownik:kowal_wojenny:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 64,
+      "parentId": "classPath:wojownik:kowal_wojenny",
+      "text": "",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 3,
+      "choose": 2
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:3:kolczasta_tarcza",
+      "kind": "pathOption",
+      "name": "Kolczasta Tarcza",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:3",
+      "text": "kiedy wróg wykonuje w Ciebie atak podstawowy lub uderzenie, możesz wykorzystać reakcję, aby zadać mu 1d4+1 obrażeń. Jeżeli z sukcesem wykonałeś „blok” przeciw jego atakowi, reakcja staje się darmowa. By korzystać z tego efektu, wymagana jest tarcza. Na poziomie 13-tym, obrażenia te stają się prawdziwe.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 3
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:3:zabkowane_ostrze",
+      "kind": "pathOption",
+      "name": "Ząbkowane Ostrze",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:3",
+      "text": "broń przy trafieniu krytycznym zadaje dodatkowo 1 obrażeń i spowalnia wroga [2,2]. Wymaga korzystania z miecza, topora lub broni drzewcowej.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 3
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:3:mlot_kowala",
+      "kind": "pathOption",
+      "name": "Młot Kowala",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:3",
+      "text": "zwiększa szansę na trafienie atakiem podstawowym korzystając z broni do walki wręcz o 5, jak również szansę na sukces „Parady” o 3. Wymaga korzystania z młota.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 3
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:3:zaklety_arsenal",
+      "kind": "pathOption",
+      "name": "Zaklęty arsenał",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:3",
+      "text": "Kowal Wojenny otrzymuje dostęp do Księgi Zaklinania. Kowal otrzymuje zdolność pasywną „Odczarowanie” z tej księgi, jak również +4 INT.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 3
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:3:dociazona_zbroja",
+      "kind": "pathOption",
+      "name": "Dociążona zbroja",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:3",
+      "text": "Przeciwnik trafiony szarżą przez Kowala otrzymuję karę -25 na najbliższą reakcje (w tej lub kolejnej turze).",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 3
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:3:pas_na_narzedzia",
+      "kind": "pathOption",
+      "name": "Pas na narzędzia",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:3",
+      "text": "Maksymalne Obciążenie kowala zwiększa się o 5.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:wojownik:kowal_wojenny:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 64,
+      "parentId": "classPath:wojownik:kowal_wojenny",
+      "text": "",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 8
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:8:sila_przygotowania",
+      "kind": "pathOption",
+      "name": "Siła Przygotowania",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:8",
+      "text": "zyskujesz dodatkową pulę Punktów Przygotowania o wartości 1/15 STR + 1/20 STA. Możesz wykorzystywać je jedynie na efekty zapewniane przez tą ścieżkę. Na poziomie 17-tym, ta pula podwaja się.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 8
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:8:kucie_na_miare",
+      "kind": "pathOption",
+      "name": "Kucie na miarę",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:8",
+      "text": "zyskujesz możliwość wzmocnienia Pancerzy należących do sojuszników. Za 4 Punkty Przygotowania i 2 godziny pracy, możesz wzmocnić dany element pancerza tak, by zapewniał dodakowe 0,25 Pancerza (wymaga zdanego testu na „Kowalstwo”). Wymaga skorzystania z „Narzędzi Kowala”. Praca w kuźni skraca czas wykonania do 1 godziny. Począwszy od poziomu 15-tego, nowo wzmocnione elementy Pancerza zapewniają użytkownikowi dodatkowo +1 STA, a od poziomu 23-giego, wartość zapewnianego bonusu rośnie do 0,5 Pancerza.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:wojownik:kowal_wojenny:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 64,
+      "parentId": "classPath:wojownik:kowal_wojenny",
+      "text": "",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 13,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:13:kunsztowna_bron",
+      "kind": "pathOption",
+      "name": "Kunsztowna Broń",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:13",
+      "text": "możesz ulepszyć broń do walki wręcz. Akcja zabiera 4 godziny i 6 Punktów Przygotowania, jak również wymaga zdania testu na „Kowalstwo”. Przy sukcesie broń zapewnia użytkownikowi bonus do trafienia krytycznego: +3% (broń dwuręczna) lub +2% (broń jednoręczna) [efekt może się kumulować]. Dodatkowo, jeśli to Kowal korzysta z tej broni, zyskuje dodatkowy bonus: Broń można aktywować aby następny atak podstawowy zmniejszył Pancerz celu o 2 do końca kolejnej tury kowala. Jest to wzmocnienie ataku zajmujące 0,5 tury, o pewnym sukcesie. Efektu można użyć jeden raz na 10 minut.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 13
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:13:kunsztowna_tarcza",
+      "kind": "pathOption",
+      "name": "Kunsztowna Tarcza",
+      "page": 64,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:13",
+      "text": "Kowal ma możliwość wzmocnienia danej tarczy. Akcja zabiera 4 godziny i 6 Punktów Przygotowania, jak również wymaga zdania testu na „Kowalstwo”. Przy sukcesie, szansa na „blok” zapewniana przez tę tarczę rośnie na stałe o +3. Dodatkowo, jeśli to Kowal korzysta z tej tarczy, zyskuje dodatkowy bonus: po nieudanej próbie „bloku” akcji typu „strzał” lub „pocisk” może przepołowić otrzymane obrażenia [po redukcji przez Pancerz] – możesz użyć tego efektu maksymalnie 1 raz na 10 minut.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:wojownik:kowal_wojenny:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 65,
+      "parentId": "classPath:wojownik:kowal_wojenny",
+      "text": "",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 17,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:17:mistrz_metalurgii",
+      "kind": "pathOption",
+      "name": "Mistrz metalurgii",
+      "page": 65,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:17",
+      "text": "Skraca czas wykonywania przedmiotów i wzmocnień z „Kowalstwa” o 1/3. Elementy pancerza płytowego ulepszone zdolnością „Kucie na miarę” zapewniają dodatkowy bonus +1 STR, natomiast elementy pancerza lekkiego +1 AGY.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:17:oleje_na_bronie",
+      "kind": "pathOption",
+      "name": "Oleje na bronie",
+      "page": 65,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:17",
+      "text": "Kowal Wojenny otrzymuje dostęp do pierwszego i drugiego kręgu Księgi Tajemnic Alchemicznych. Kowal otrzymuje zdolność pasywną „Herbalizm” z tej księgi, jak również +5 INT.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:17:runiczne_wzmocnienia",
+      "kind": "pathOption",
+      "name": "Runiczne wzmocnienia",
+      "page": 65,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:17",
+      "text": "Kowal Wojenny uczy się podstawowych run wzmacniających przedmioty. Podczas „Ostrzenia i przygotowania broni” może nałożyć na oręż runę, którą można jednorazowo aktywować, aby przy następnym ataku eksplodowała, zadając dodatkowo 1d10 obrażeń [Ogień]. Aktywacja runy jest darmową akcją typu „inne” o pewnym sukcesie.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:wojownik:kowal_wojenny:23",
+      "kind": "pathLevel",
+      "name": "Poziom 23",
+      "page": 65,
+      "parentId": "classPath:wojownik:kowal_wojenny",
+      "text": "",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 23,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:23:mistrzowskie_hartowanie_wymaga_oleje_na_bronie",
+      "kind": "pathOption",
+      "name": "Mistrzowskie hartowanie (Wymaga: „Oleje na bronie)",
+      "page": 65,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:23",
+      "text": "Kowal wojenny otrzymuje dostaje dostęp do 3-ciego kręgu księgi Tajemnic Alchemicznych. Podczas użycia „Ostrzenia i przygotowania broni” może nałożyć na oręż jedną z trucizn zapewnianych przez zdolność „Trucizny na bronie” z Księgi Zabójstwa łotra. Nałożenie trucizny nie zajmuje dodatkowego czasu, jednak zachowuje koszt Punktów Przygotowania. Nałożona trucizna będzie utrzymywać się przez 24 godziny.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 23
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:23:runy_antymagiczne_wymaga_runiczne_wzmocnienia",
+      "kind": "pathOption",
+      "name": "Runy antymagiczne (Wymaga: „Runiczne wzmocnienia”)",
+      "page": 65,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:23",
+      "text": "Podczas użycia zdolności „Kucie na miarę” kowal może nałożyć na każdy element pancerza runę antymagiczną. Jeżeli użytkownik pancerza nosi na sobie co najmniej 3 runy, może aktywować je aby oczyścić z siebie jeden, wybrany, negatywny efekt oraz otrzymać 2 Odporności na Magię do końca swojej kolejnej tury.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 23
+    },
+    {
+      "id": "classPath:wojownik:dziki_barbarzynca",
+      "kind": "classPath",
+      "name": "Dziki Barbarzyńca",
+      "page": 66,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:dziki_barbarzynca:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 66,
+      "parentId": "classPath:wojownik:dziki_barbarzynca",
+      "text": "",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:1:wsciekla_bestia",
+      "kind": "pathOption",
+      "name": "Wściekła Bestia",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:1",
+      "text": "zyskujesz dostęp do Księgi Dzikości Druida. Zdolności te kosztują Gniew zamiast Energii, o tej samej wartości. Będąc w formie zwierzęcej, możesz aktywnie używać zdolności typu Komenda i Okrzyk oraz czerpać korzyści ze zdolności pasywnych i Stanów. Na poziomie 10-tym możesz wybrać talent „Druid Pazura” z drzewka Druida.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:1:prymitywne_uzbrojenie",
+      "kind": "pathOption",
+      "name": "Prymitywne Uzbrojenie",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:1",
+      "text": "tracisz dostęp do księgi Protekcji wojownika oraz pancerzy płytowych i lekkich.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:1:opt_3",
+      "kind": "pathOption",
+      "name": "Otrzymujesz umiejętność „Sztuka Przetrwania (2)”",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:1",
+      "text": "Otrzymujesz umiejętność „Sztuka Przetrwania (2)”",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:1:opt_4",
+      "kind": "pathOption",
+      "name": "+3 CHA lub +2 STR lub +2 AGY",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:1",
+      "text": "+3 CHA lub +2 STR lub +2 AGY",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:12:gola_doskonalosc",
+      "kind": "pathOption",
+      "name": "Goła Doskonałość",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:12",
+      "text": "jeśli nie nosisz elementu ekwipunku na tułowiu, otrzymujesz 1 Pancerza oraz 2+1/5 Poziomu do wszystkich Cech.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 12
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:12:bestialska_sila",
+      "kind": "pathOption",
+      "name": "Bestialska Siła",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:12",
+      "text": "na początku walki wykonujesz rzut na „Sztukę Przetrwania”. Nie będąc w formie zwierzęcej, otrzymujesz +1/20 STA obrażeń do ataków podstawowych na tyle tur, ile stopni sukcesu osiągnąłeś w teście.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:wojownik:dziki_barbarzynca:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 66,
+      "parentId": "classPath:wojownik:dziki_barbarzynca",
+      "text": "",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:4:zwierzeca_adaptacja",
+      "kind": "pathOption",
+      "name": "Zwierzęca Adaptacja",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:4",
+      "text": "kiedy twoje Życie jest poniżej 1/2 maksymalnej wartości, możesz wejść w formę zwierzęcą jako darmowa akcja o koszcie 1 Kondycji, dodatkowo generując 2 Gniewu.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:4:mordercze_wycie",
+      "kind": "pathOption",
+      "name": "Mordercze Wycie",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:4",
+      "text": "zwiększa zasięg Okrzyków o 1. Jeśli w zasięgu Okrzyku znajduje się co najmniej 5 istot, generujesz 1 Gniewu.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:wojownik:dziki_barbarzynca:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 66,
+      "parentId": "classPath:wojownik:dziki_barbarzynca",
+      "text": "",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 17,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:17:instynkt_stadny",
+      "kind": "pathOption",
+      "name": "Instynkt Stadny",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:17",
+      "text": "zadawanie obrażeń przez twojego towarzysza [nie w czasie] generuje Barbarzyńcy 1 punkt Gniewu. Wymaga przebywania w zwierzęcych formie.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:17:flankowanie",
+      "kind": "pathOption",
+      "name": "Flankowanie",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:17",
+      "text": "jeśli ty i twój towarzysz sąsiadujecie z jednym wrogiem, obrażenia zadawane temu wrogowi przez Ciebie i towarzysza zwiększone są o 1. Wymaga nie przebywania w zwierzęcej formie.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:wojownik:dziki_barbarzynca:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 66,
+      "parentId": "classPath:wojownik:dziki_barbarzynca",
+      "text": "",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 7
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:7:moj_brat_niedzwiedz",
+      "kind": "pathOption",
+      "name": "Mój Brat Niedźwiedź",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:7",
+      "text": "otrzymujesz dostęp do Księgi Władzy Nad Zwierzętami Łowcy oraz zdolności „Zwierzęcy Towarzysz” i „Oswojenie” z tej księgi. Zdolności te kosztują Gniew zamiast Energii, o tej samej wartości. Na poziomie 10-tym możesz wybrać talent „Władca Bestii” z drzewka Łowcy.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 7
+    },
+    {
+      "id": "pathLevel:wojownik:dziki_barbarzynca:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 66,
+      "parentId": "classPath:wojownik:dziki_barbarzynca",
+      "text": "",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 12,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:12:zwierzecy_ryk",
+      "kind": "pathOption",
+      "name": "Zwierzęcy Ryk",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:12",
+      "text": "jeżeli walczysz w miejscu, gdzie w obrębie 0,5 km przebywać może dzikie zwierzę, możesz wezwać bestię do walki po twojej stronie (poziom pospolity, na poziomie 22 poziom awanturniczy). Przybędzie na początku twojej następnej tury, na obrzeża pola walki. Tylko jedna bestia może zostać wezwana na raz. [Typ: Okrzyk; Czas rzucania: 0,5 tury; Szansa: CHA+25, Koszt: 3 Triumfu]",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 12,
+      "fields": {
+        "Typ": "Okrzyk",
+        "Czas rzucania": "0,5 tury",
+        "Szansa": "CHA+25",
+        "Koszt": "3 Triumfu"
+      }
+    },
+    {
+      "id": "pathLevel:wojownik:dziki_barbarzynca:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 66,
+      "parentId": "classPath:wojownik:dziki_barbarzynca",
+      "text": "",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:22:bratnia_dusza",
+      "kind": "pathOption",
+      "name": "Bratnia Dusza",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:22",
+      "text": "uczysz się walczyć jak twój najbliższy kompan. Dostajesz bonus zależny od aktualnie posiadanego typu towarzysza:\n- Ofensywny – zwiększa zasięg ruchów o +1/+1/+1. Szansa na trafienie krytyczne wzrasta o 3%.\n- Defensywny – otrzymujesz 1 Pancerza, +4 STA, oraz +5 do szans na wszystkie reakcje.\n- Przebiegły – zwiększa obrażenia od „Heroicznego Rzutu”, zasięg rzutu i Punkty Przygotowania Postaci o 2. Jeśli wykonasz „Heroiczny Rzut” wraz z strzałem podstawowym towarzysza w jeden cel w swojej turze, zostaje on spętany [jeśli jest odporny na Spętanie, otrzymuje 1d6+2 obrażeń prawdziwych].",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 22
+    },
+    {
+      "id": "pathOption:wojownik:dziki_barbarzynca:22:bohater_ostepow",
+      "kind": "pathOption",
+      "name": "Bohater Ostępów",
+      "page": 66,
+      "parentId": "pathLevel:wojownik:dziki_barbarzynca:22",
+      "text": "możesz wykonywać zdolności „Heroiczny Cios” i „Heroiczny Skok” w formie zwierzęcej. Na początku tury będąc w formie zwierzęcej, generujesz dodatkowe 1 Gniewu.",
+      "classPathId": "classPath:wojownik:dziki_barbarzynca",
+      "level": 22
+    },
+    {
+      "id": "classPath:wojownik:zolnierz_upadlych",
+      "kind": "classPath",
+      "name": "Żołnierz Upadłych",
+      "page": 67,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:zolnierz_upadlych:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 67,
+      "parentId": "classPath:wojownik:zolnierz_upadlych",
+      "text": "",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:1:moce_smierci",
+      "kind": "pathOption",
+      "name": "Moce śmierci",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:1",
+      "text": "zyskujesz dostęp do Czarnej Księgi Śmierci, oraz zdolności „Moc Runiczna” i „Krwawy Pakt”. Zdolności zmniejszające maksymalną Energię, zmniejszają maksymalne Życie.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:1:rycerz_krwi",
+      "kind": "pathOption",
+      "name": "Rycerz krwi",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:1",
+      "text": "postać nie może zadać obrażeń krytycznych w przytomne cele. Zamiast tego, nakłada na cel efekt „Krwawienia”, który zada na początku 2 kolejnych tur celu 1d4+1+1/10 poziomu obrażeń prawdziwych. Jeśli miałbyś zadać 200% obrażeń krytycznych, zwiększasz kostkę obrażeń krwawienia [z d4 do d6].",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:1:opt_3",
+      "kind": "pathOption",
+      "name": "+4 SPT, +2 STA",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:1",
+      "text": "+4 SPT, +2 STA",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:wojownik:zolnierz_upadlych:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 67,
+      "parentId": "classPath:wojownik:zolnierz_upadlych",
+      "text": "",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:4:laknace_ostrze",
+      "kind": "pathOption",
+      "name": "Łaknące Ostrze",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:4",
+      "text": "wartość leczenia „Zwycięskiego zrywu” wzrasta do 1d4+1/20 SPT. Efekt nie jest tracony przy chybieniu. Zabójstwo wroga powoduje dodatkowe użycie efektu.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:4:nieuchronna_smierc",
+      "kind": "pathOption",
+      "name": "Nieuchronna Śmierć",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:4",
+      "text": "możesz wykonać darmowy atak okazji, kosztem zyskania 1d4 Szaleństwa. Efekt może wystąpić raz na 4 tury. Jeśli posiadasz więcej niż 75 Szaleństwa, efektu można użyć raz na turę, a szansa na trafienie krytyczne takiego ataku zwiększa się o 3%.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:wojownik:zolnierz_upadlych:9",
+      "kind": "pathLevel",
+      "name": "Poziom 9",
+      "page": 67,
+      "parentId": "classPath:wojownik:zolnierz_upadlych",
+      "text": "",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 9,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:9:echo_umarlych",
+      "kind": "pathOption",
+      "name": "Echo umarłych",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:9",
+      "text": "podczas użycia zdolności typu „Okrzyk”, możesz dopłacić 2 punkty Mocy Runicznej, aby podwoić jego zasięg. Dodatkowo, okrzyk aktywuje się ponownie w następnej turze [efekt powtórny (1)].",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 9
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:9:w_objeciach_smierci",
+      "kind": "pathOption",
+      "name": "W objęciach śmierci",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:9",
+      "text": "zamiast Gniewu, możesz podtrzymywać „Ostatni Bastion” kosztem 2 Mocy Runicznej i zyskania 1d4 Szaleństwa. Efektu można użyć (1+1/25 Szaleństwa) razy w ciągu dnia.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 9
+    },
+    {
+      "id": "pathLevel:wojownik:zolnierz_upadlych:14",
+      "kind": "pathLevel",
+      "name": "Poziom 14",
+      "page": 67,
+      "parentId": "classPath:wojownik:zolnierz_upadlych",
+      "text": "",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 14
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:14:zmarly_czempion",
+      "kind": "pathOption",
+      "name": "Zmarły Czempion",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:14",
+      "text": "jeśli posiadasz talent „Władca Śmierci”, zyskujesz zdolności „Cios Krzyżowca”, „Konsekracja” z Księgi Pomsty Paladyna oraz „Unicestwienie” z Czarnej Księgi Śmierci. Możesz zyskać te bonusy do zdolności Rycerza Śmierci, które pochodzą z wyboru Mocy Krwi. Jeśli posiadasz inny talent poziomu 10, „Krwawienie” trwa o jedną turę dłużej.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 14
+    },
+    {
+      "id": "pathLevel:wojownik:zolnierz_upadlych:19",
+      "kind": "pathLevel",
+      "name": "Poziom 19",
+      "page": 67,
+      "parentId": "classPath:wojownik:zolnierz_upadlych",
+      "text": "",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 19,
+      "choose": 2
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:19:odrzucenie_smiertelnosci",
+      "kind": "pathOption",
+      "name": "Odrzucenie śmiertelności",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:19",
+      "text": "postać staje się Nieumarła. Zyskuje zdolności rasowe „Wola Nieumarłego” i „Przegniły Umysł”, a maksymalne Życie wzrasta o 3+1/10 Szaleństwa, traci jednak bonus rasowy według tabeli.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 19
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:19:granica_poczytalnosci",
+      "kind": "pathOption",
+      "name": "Granica Poczytalności",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:19",
+      "text": "kiedy poziom Szaleństwa osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie zwiększa się powyżej tego poziomu. Zamiast tego, kiedy masz otrzymać Szaleństwo, otrzymujesz 3 obrażenia prawdziwe za każdy nadliczbowy punkt Szaleństwa.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 19
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:19:krwotok",
+      "kind": "pathOption",
+      "name": "Krwotok",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:19",
+      "text": "zwiększa kostkę obrażeń „Krwawienia” [z d4 do d6, z d6 do d8]. Możesz jako akcja darmowa pochłonąć wszystkie efekty „Krwawienia” i odzyskać 1d6+2 Życia za każdy.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 19
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:19:kontrola_posoki",
+      "kind": "pathOption",
+      "name": "Kontrola Posoki",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:19",
+      "text": "koszt Życia zdolności zmniejsza się o 1. Zwiększa Ducha (SPT) o 4.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 19
+    },
+    {
+      "id": "pathLevel:wojownik:zolnierz_upadlych:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 67,
+      "parentId": "classPath:wojownik:zolnierz_upadlych",
+      "text": "",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:22:mistrz_krwi",
+      "kind": "pathOption",
+      "name": "Mistrz Krwi",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:22",
+      "text": "zyskujesz dostęp do 1 i 2 kręgu Księgi Krwi oraz 3 PU do wydania z tej księgi. Dostajesz jeden z talentów z tej księgi: „Pole Krwi”, „Lepka Krew” lub „Krwawa Globulka”.",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 22
+    },
+    {
+      "id": "pathOption:wojownik:zolnierz_upadlych:22:awatar_potepienia",
+      "kind": "pathOption",
+      "name": "Awatar Potępienia",
+      "page": 67,
+      "parentId": "pathLevel:wojownik:zolnierz_upadlych:22",
+      "text": "wszyscy nieprzytomni wrogowie w zasięgu 5j. od ciebie otrzymują na koniec twojej tury 1d6+1/20 SPT obrażeń. Jeśli od tego efektu zginie przynajmniej 1 wróg, możesz wykonać natychmiast zdolność ofensywną o czasie rzucania 0,5 tury, a twój Próg Obłędu zwiększa się o 1 (maksymalnie 25).",
+      "classPathId": "classPath:wojownik:zolnierz_upadlych",
+      "level": 22
+    },
+    {
+      "id": "classPath:wojownik:piesniarz_bitewny",
+      "kind": "classPath",
+      "name": "Pieśniarz Bitewny",
+      "page": 68,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:piesniarz_bitewny:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 68,
+      "parentId": "classPath:wojownik:piesniarz_bitewny",
+      "text": "",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:1:wojenna_piesn",
+      "kind": "pathOption",
+      "name": "Wojenna Pieśń",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:1",
+      "text": "podczas użycia zdolności typu „Okrzyk”, możesz wywołać dodatkowe efekty:\n- Przywracasz 1 celowi 1d4+1 Życia\n- Przywracasz 1 celowi 1 Energii/Gniewu\n- Zadajesz 1 celowi 1d4 obrażeń przebijających Nie możesz być celem tych efektów. Zasięg efektu jest równy okrzykowi. Jeśli efekt wywołany jest czymś innym niż okrzyk, zasięg wynosi 6 j.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:1:bitewny_rytm",
+      "kind": "pathOption",
+      "name": "Bitewny Rytm",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:1",
+      "text": "możesz użyć akcji „Skupienie” obejmując jednocześnie sojusznicze istoty w zasięgu 1/10 CHA j. Jest to akcja typu „inne”, zajmuje 0,5 tury i ma szansę równą „Odgrywanie i Występy”+10.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:1:ciezka_muzyka_nie_pancerz",
+      "kind": "pathOption",
+      "name": "Ciężka muzyka, nie pancerz",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:1",
+      "text": "tracisz dostęp do pancerzy płytowych. Otrzymujesz 2 Maksymalnego Triumfu i „Odgrywanie i Występy (1 i 2)”.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:1:opt_4",
+      "kind": "pathOption",
+      "name": "+4 CHA, +2 WS",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:1",
+      "text": "+4 CHA, +2 WS",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:wojownik:piesniarz_bitewny:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 68,
+      "parentId": "classPath:wojownik:piesniarz_bitewny",
+      "text": "",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 11
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:11:bardowska_inspiracja",
+      "kind": "pathOption",
+      "name": "Bardowska Inspiracja",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:11",
+      "text": "za 1 Punkt Przygotowania i 1h czasu, możesz zainspirować sojuszników. Rzuć na „Odgrywanie i Występy”. Za każdy stopień sukcesu, sojusznicy otrzymują 1 bonus +10 do szans na dowolny test na 24h [można użyć 1 bonusu na akcję, po rzucie].",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 11
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:11:triumfalny_zryw",
+      "kind": "pathOption",
+      "name": "Triumfalny zryw",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:11",
+      "text": "utrata przytomności wroga regeneruje 1 Triumfu i aktywuje „Wojenną Pieśń”. Może aktywować się raz na turę.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:wojownik:piesniarz_bitewny:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 68,
+      "parentId": "classPath:wojownik:piesniarz_bitewny",
+      "text": "",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 17,
+      "choose": 2
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:17:godna_prezencja",
+      "kind": "pathOption",
+      "name": "Godna Prezencja",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:17",
+      "text": "jeśli nie korzystasz z żadnego elementu pancerza lekkiego, otrzymujesz +10 CHA.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:17:piesn_potegi",
+      "kind": "pathOption",
+      "name": "Pieśń Potęgi",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:17",
+      "text": "otrzymujesz dodatkowe użycie „Wojennej Pieśni” do wyboru: zwiększasz trafienie krytyczne celu o 3 do końca jego następnej tury.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:17:wzmacniajaca_piesn",
+      "kind": "pathOption",
+      "name": "Wzmacniająca Pieśń",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:17",
+      "text": "otrzymujesz dodatkowe użycie „Wojennej Pieśni” do wyboru: zwiększasz kolejne obrażenia zadane przez cel o 1.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:17:wirtuoz",
+      "kind": "pathOption",
+      "name": "Wirtuoz",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:17",
+      "text": "rzut w zakresie trafienia krytycznego na „Odgrywanie i Występy” aktywuje „Wojenną Pieśń”. Podwaja zarobki z twoich występów.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:17:dzwieczna_tarcza",
+      "kind": "pathOption",
+      "name": "Dźwięczna tarcza",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:17",
+      "text": "Blok aktywuje „Wojenną Pieśń”. Szansa na blok zwiększa się o 1+1/20 CHA.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:wojownik:piesniarz_bitewny:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 68,
+      "parentId": "classPath:wojownik:piesniarz_bitewny",
+      "text": "",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 21
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:21:oniemiajace_solo",
+      "kind": "pathOption",
+      "name": "Oniemiające Solo",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:21",
+      "text": "wszyscy wrogowie wykonują rzut na „Koncentrację”. Jeśli nie zdadzą, w najbliższej turze będą zbliżać się do pieśniarza, nie wykonując żadnych akcji ofensywnych. Wszyscy sojusznicy w zasięgu zostają objęci jednym, wybranym efektem „Wojennej Pieśni”. Można użyć raz na godzinę. [Typ: okrzyk, czas rzucania: 1 tura, Koszt: 4 Triumfu, Zasięg: 3+1/10 CHA, Szansa: „Odgrywanie i Występy”]",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 21,
+      "fields": {
+        "Typ": "okrzyk",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Triumfu",
+        "Zasięg": "3+1/10 CHA",
+        "Szansa": "„Odgrywanie i Występy”"
+      }
+    },
+    {
+      "id": "pathLevel:wojownik:piesniarz_bitewny:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 68,
+      "parentId": "classPath:wojownik:piesniarz_bitewny",
+      "text": "",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 3,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:3:chorzysta",
+      "kind": "pathOption",
+      "name": "Chórzysta",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:3",
+      "text": "jeśli nie korzystasz z instrumentu podczas walki, zasięg twoich Okrzyków zwiększa się o 4j. Gdy aktywujesz „Wojenną Pieśń”, możesz dopłacić 2 Gniewu by objąć 2 dodatkowe istoty.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 3
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:3:instrumentalista",
+      "kind": "pathOption",
+      "name": "Instrumentalista",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:3",
+      "text": "możesz korzystać z instrumentów jako broni [instrumenty powyżej 70cm można używać jako broń dwuręczna]. Jeśli korzystasz z instrumentu, na początku walki rzuć na „Odgrywanie i Występy”, Za każde 2 stopnie sukcesu otrzymujesz 0,5 tury do wykorzystania w walce [raz na turę]. Efekty „Wojennej Pieśni” zwiększają się o 1/20 CHA.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:wojownik:piesniarz_bitewny:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 68,
+      "parentId": "classPath:wojownik:piesniarz_bitewny",
+      "text": "",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:7:mocny_akord",
+      "kind": "pathOption",
+      "name": "Mocny Akord",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:7",
+      "text": "kosztem 1 Triumfu, możesz zmniejszyć koszt kolejnego wzmocnienia ataku o 3 Gniewu i zwiększyć obrażenia tego ataku o 1.",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 7
+    },
+    {
+      "id": "pathOption:wojownik:piesniarz_bitewny:7:ogluszajace_nuty",
+      "kind": "pathOption",
+      "name": "Ogłuszające nuty",
+      "page": 68,
+      "parentId": "pathLevel:wojownik:piesniarz_bitewny:7",
+      "text": "wywołujesz Ogłuszenie (10) u wybranego celu. Można użyć raz na 3 tury. [typ: okrzyk, czas rzucania: darmowe, koszt: 2 Triumfu, Szansa: Odgrywanie i Występy + 10]",
+      "classPathId": "classPath:wojownik:piesniarz_bitewny",
+      "level": 7,
+      "fields": {
+        "Typ": "okrzyk",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Triumfu",
+        "Szansa": "Odgrywanie i Występy + 10"
+      }
+    },
+    {
+      "id": "classPath:wojownik:zwojownik",
+      "kind": "classPath",
+      "name": "Zwojownik",
+      "page": 69,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:zwojownik:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 69,
+      "parentId": "classPath:wojownik:zwojownik",
+      "text": "",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:1:pioro_silniejsze_od_miecza",
+      "kind": "pathOption",
+      "name": "Pióro silniejsze od miecza",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:1",
+      "text": "otrzymujesz dostęp do Księgi Inskrypcji oraz 4 PU do wydania na jej zawartość. Tracisz jednak dostęp do pancerzy ciężkich.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:1:kompetencje_na_pismie",
+      "kind": "pathOption",
+      "name": "Kompetencje na piśmie",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:1",
+      "text": "obok Gniewu, zyskujesz również zasoby Energii. Twoja Energia jest równa 5+1/5 poziomu+1/10 SPT. Możesz wykupywać zdolności zdolności 1-wszego Kręgu Maga. Nie możesz jednak dowolnie ich używać, a jedynie tworzyć zwoje na ich podstawie.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:1:zasob_wiedzy",
+      "kind": "pathOption",
+      "name": "Zasób wiedzy",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:1",
+      "text": "Zwojownik może wykonywać zwoje o łącznej wartości 1/10 INT + 1/5 poziomu Pyłu Magicznego dziennie, bez zużycia Pyłu.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:1:opt_4",
+      "kind": "pathOption",
+      "name": "+4 CHA, +2 STA",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:1",
+      "text": "+4 CHA, +2 STA",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:wojownik:zwojownik:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 69,
+      "parentId": "classPath:wojownik:zwojownik",
+      "text": "",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:4:pisarz_zawodowy",
+      "kind": "pathOption",
+      "name": "Pisarz zawodowy",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:4",
+      "text": "skraca czas potrzebny na spisywanie zwojów do 20 min. Twoja Inteligencja rośnie o 5+1/5 STR.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:4:gniewne_czary",
+      "kind": "pathOption",
+      "name": "Gniewne czary",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:4",
+      "text": "Zwojownik może rzucać zaklęcia ze zwojów zarówno za pomocą Energii jak i Gniewu. Zdolność rzucona z uzyciem co najmniej 1 Gniewu, ma szansę na sukces zwiększoną o 10. Zadanie obrażeń za pomocą zwoju generuje 1 Gniewu.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:4:opt_3",
+      "kind": "pathOption",
+      "name": "+2 SPT",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:4",
+      "text": "+2 SPT",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:wojownik:zwojownik:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 69,
+      "parentId": "classPath:wojownik:zwojownik",
+      "text": "",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:7:pisarskie_oswiecenie",
+      "kind": "pathOption",
+      "name": "Pisarskie oświecenie",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:7",
+      "text": "otrzymujesz dostęp do I i II Kręgu Księgi Światła Kapłana i 2 PU do wydania w ich obrębie. Nie możesz jednak dowolnie ich używać, a jedynie tworzyć zwoje na ich podstawie. Dodatkowo otrzymujesz +2 SPT.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 7
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:7:kaligraficzna_rownowaga",
+      "kind": "pathOption",
+      "name": "Kaligraficzna równowaga",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:7",
+      "text": "otrzymujesz dostęp do I i II Kręgu Księgi Równowagi Druida i 2 PU do wydania w ich obrębie. Nie możesz jednak dowolnie ich używać, a jedynie tworzyć zwoje na ich podstawie. Dodatkowo otrzymujesz +2 STA.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 7
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:7:mroczne_natchnienie",
+      "kind": "pathOption",
+      "name": "Mroczne natchnienie",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:7",
+      "text": "otrzymujesz dostęp do I i II Kręgu Księgi Cierpienia Czarnoksiężnika i 2 PU do wydania w ich obrębie. Nie możesz jednak dowolnie ich używać, a jedynie tworzyć zwoje na ich podstawie. Dodatkowo otrzymujesz +2 INT.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 7
+    },
+    {
+      "id": "pathLevel:wojownik:zwojownik:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 69,
+      "parentId": "classPath:wojownik:zwojownik",
+      "text": "",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 12,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:12:szybki_zwoj",
+      "kind": "pathOption",
+      "name": "Szybki zwój",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:12",
+      "text": "jeżeli zwojownik w ciągu tury zużył łącznie co najmniej 5 Gniewu lub Energii, czas rzucania kolejnego zwoju w tej lub kolejnej turze zmiejsza się o 0,5 tury.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 12
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:12:magia_i_miecz",
+      "kind": "pathOption",
+      "name": "Magia i miecz",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:12",
+      "text": "po zadaniu przeciwnikowi obrażeń za pomocą ataku podstawowego, szansa na trafienie go za pomocą zdolności ze zwoju zwiększa się o 15. Zadanie przeciwnikowi obrażeń za pomocą zwoju, zwiększa szansę na trafienie atakiem podstawowym o 15, do końca twojej kolejnej tury. Kumuluje się do 2 razy.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:wojownik:zwojownik:18",
+      "kind": "pathLevel",
+      "name": "Poziom 18",
+      "page": 69,
+      "parentId": "classPath:wojownik:zwojownik",
+      "text": "",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 18
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:18:cialo_i_umysl",
+      "kind": "pathOption",
+      "name": "Ciało i Umysł",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:18",
+      "text": "rzucenie zdolności ze zwoju zwiększa szansę na trafienie krytyczne o 4% na 2 tury. Trafienie Krytyczne zmniejsza koszt użycia kolejnego zwoju o 1 Energii. Oba efekty nie kumulują się.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 18
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:18:magiczny_okrzyk",
+      "kind": "pathOption",
+      "name": "Magiczny Okrzyk",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:18",
+      "text": "podczas wykonywania Okrzyku, Zwojownik może dopłacić 2 Kondycji, aby przywrócić 1d4+1 Energii sobie i swoim sojusznikom w zasięgu 2+1/10 CHA.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 18
+    },
+    {
+      "id": "pathLevel:wojownik:zwojownik:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 69,
+      "parentId": "classPath:wojownik:zwojownik",
+      "text": "",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 22
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:22:heroiczny_zwoj",
+      "kind": "pathOption",
+      "name": "Heroiczny Zwój",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:22",
+      "text": "podczas używania „Heroicznego Rzutu” możesz rzucić przygotowanym zwojem. Bazowe obrażenia takiego zwoju wynoszą 1d4+1/10 INT. Po trafieniu przeciwnika, aktywuje się zdolność na nim zapisana, obierając za cel trafioną istotę.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 22
+    },
+    {
+      "id": "pathOption:wojownik:zwojownik:22:ulepszona_formula",
+      "kind": "pathOption",
+      "name": "Ulepszona Formuła",
+      "page": 69,
+      "parentId": "pathLevel:wojownik:zwojownik:22",
+      "text": "zdolności używane za pomocą twoich zwojów mogą zadawać obrażenia krytyczne.",
+      "classPathId": "classPath:wojownik:zwojownik",
+      "level": 22
+    },
+    {
+      "id": "classPath:wojownik:technologiczna_piechota",
+      "kind": "classPath",
+      "name": "Technologiczna Piechota",
+      "page": 70,
+      "parentId": "class:wojownik",
+      "text": "",
+      "classId": "class:wojownik"
+    },
+    {
+      "id": "pathLevel:wojownik:technologiczna_piechota:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 70,
+      "parentId": "classPath:wojownik:technologiczna_piechota",
+      "text": "",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:wojownik:technologiczna_piechota:14",
+      "kind": "pathLevel",
+      "name": "Poziom 14",
+      "page": 70,
+      "parentId": "classPath:wojownik:technologiczna_piechota",
+      "text": "",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 14
+    },
+    {
+      "id": "pathLevel:wojownik:technologiczna_piechota:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 70,
+      "parentId": "classPath:wojownik:technologiczna_piechota",
+      "text": "",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathLevel:wojownik:technologiczna_piechota:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 70,
+      "parentId": "classPath:wojownik:technologiczna_piechota",
+      "text": "",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 17,
+      "choose": 1
+    },
+    {
+      "id": "pathLevel:wojownik:technologiczna_piechota:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 70,
+      "parentId": "classPath:wojownik:technologiczna_piechota",
+      "text": "",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathLevel:wojownik:technologiczna_piechota:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 70,
+      "parentId": "classPath:wojownik:technologiczna_piechota",
+      "text": "",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 21,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:wojownik:kowal_wojenny:23:mistrzowskie_profilowanie",
+      "kind": "pathOption",
+      "name": "Mistrzowskie profilowanie",
+      "page": 65,
+      "parentId": "pathLevel:wojownik:kowal_wojenny:23",
+      "text": "Zwiększa się siła efektów dodatkowych oręża objętego \"Ostrzeniem i przygotowaniem broni\" (patrz: Suplement Przedmiotów). Dokładne działanie zależy od rodzaju broni:\n- Miecze: Obrażenia efektu dodatkowego rosną do +2 (broń jednoręczna) lub +4 (broń dwuręczna)\n- Topory: Obrażenia efektu krwawienia zwiększają się z 2 do 4 na turę.\n- Maczugi/Młoty: Pierwsze trafienie przeciwnika w trakcie walki w zakresie 5+1/2 WS wywołuje u niego Ogłuszenie (0).\n- Bronie drzewcowe: możesz wykonywać ataki w zasięgu 2,5 j. tak, jakby ten znajdował się w zwarciu (o ile między nimi nie stoi inny cel).\n- Sztylety: Ataki okazji za pomocą sztyletu zadają dodatkowe 1d4+1 obrażeń. Znosi karę za rzut bronią do tego nie przystosowaną.\n- Kostury: Zwiększa zasięg akcji „Ruch” użytkownika o 1.\n- Bronie miotane: Zmniejsza szanse na złamanie o połowę, a zasięg rzutu za ich pomocą zwiększa się o 2. Kowal może nałożyć efekt „Ostrzenia i przygotowania broni” na dodatkowe 5 sztuk broni jednym użyciem.",
+      "classPathId": "classPath:wojownik:kowal_wojenny",
+      "level": 23
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:17:zamykana_kabina",
+      "kind": "pathOption",
+      "name": "Zamykana Kabina",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:17",
+      "text": "przebywając w Mech-Pancerzu, jesteś chroniony od warunków atmosferycznych i posiadasz zapas tlenu na 24h.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:17:wspomaganie",
+      "kind": "pathOption",
+      "name": "Wspomaganie",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:17",
+      "text": "przebywając w Mech-Pancerzu, Obciążenie zwiększa się o 4 j. Jeśli korzystasz z „Projektu: Rakietowe Buty” w Mech-Pancerzu, pierwsze 5 minut lotu dziennie nie zużywa paliwa.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 17
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:8:pole_magnetyczne",
+      "kind": "pathOption",
+      "name": "Pole Magnetyczne",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:8",
+      "text": "zdolność „Pole Prowokujące” nie pozwala istotom z wbudowanymi elementami metalowymi lub w pancerzu lekkim/płytowym oddalić się od wojownika dalej niż 3+1/20 INT j. w najbliższej turze [nawet jeśli nie zostały objęte Prowokacją]. Jeśli to wojownik wyjdzie z zasięgu, efekt znika.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 8
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:8:przyciagniecie_magnetyczne",
+      "kind": "pathOption",
+      "name": "Przyciągnięcie Magnetyczne",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:8",
+      "text": "możesz przyciągnąć do siebie istotę z wbudowanymi elementami metalowymi lub w pancerzu lekkim/płytowym w zasięgu 4+1/10 INT. Wykonujesz przeciwstawny test „Majsterkowanie” +10, przeciw „Wytrzymałości” celu – cel zostaje przyciągnięty o 1 j. za każde 2 stopnie przewagi w teście. [typ: „inne”’; czas rzucania: 0,5 tury; Koszt: 2 Energii]",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 8,
+      "fields": {
+        "Typ": "„inne”’",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii"
+      }
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:21:magnetyczny_chwyt",
+      "kind": "pathOption",
+      "name": "Magnetyczny chwyt",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:21",
+      "text": "ignorujesz efekt rzutu 96-97 na akcji „atak”. Otrzymujesz bonus +10 do akcji „Rozbrojenie”. Możesz przyciągać do swojej ręki i podnosić metalowe przedmioty w odległości 3 j.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 21
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:21:magnetyczna_tarcza",
+      "kind": "pathOption",
+      "name": "Magnetyczna tarcza",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:21",
+      "text": "możesz użyć „Bloku” wobec akcji wykonanych w cele przyległe do Ciebie. [max. 2 razy na kolejkę inicjatywy]",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 21
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:1:podstawy_technologii",
+      "kind": "pathOption",
+      "name": "Podstawy Technologii",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:1",
+      "text": "otrzymujesz dostęp do Księgi Inżynierii Ogólnej i Księgi Fortyfikacji majstra. Zyskujesz zdolność „Złom” oraz 2 PU do wydania na zawartość tych ksiąg.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:1:technologiczne_bronie",
+      "kind": "pathOption",
+      "name": "Technologiczne Bronie",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:1",
+      "text": "możesz zmodyfikować posiadaną przez Ciebie broń, by jej przeliczniki obrażeń liczone były z INT, zamiast bazowej cechy. Koszt to 1 Punkt Przygotowania, 30 minut czasu i części mechaniczne warte 10 srebra. Tylko Technologiczna Piechota może korzystać z tej broni.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:1:zasilanie",
+      "kind": "pathOption",
+      "name": "Zasilanie",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:1",
+      "text": "obok Gniewu, zyskujesz również zasoby Energii. Twoja Energia jest równa 5+1/5 poziomu+1/10 INT.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:1:opt_4",
+      "kind": "pathOption",
+      "name": "+4 INT, +2 CHA",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:1",
+      "text": "+4 INT, +2 CHA",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 1
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:14:mech_pancerz",
+      "kind": "pathOption",
+      "name": "Mech-pancerz",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:14",
+      "text": "możesz skonstruować pancerz do którego jesteś w stanie wsiadać, dalej mogąc korzystać z przedmiotów i zdolności. Pancerz posiada INT Życia i 4 Pancerza i będzie przyjmował za Ciebie obrażenia. Dopóki jesteś w pancerzu, wszystkie przeliczniki z Siły (STR) zmienione są na Inteligencję (INT). Jeśli Życie Pancerza osiągnie 0 lub niżej, tracisz zdolność podejmowania akcji, poza wyjściem z Pancerza. Wejście i wyjście z Pancerza zajmuje 1 turę. Jeśli Pancerz otrzyma obrażenia, które sprawią, że jego Życie spadnie do przeciwności jego maksymalnego Życia, wybucha, zostając całkowicie zniszczony i zadając 2d12+4 obrażeń prawdziwych natychmiastowych w zasięgu 3 j. Koszt budowy to 10 żelaza, części o wartości 6 złota, oraz 2 Punkty Przygotowania. Konstrukcja Pancerza zajmuje 6h. Naprawa wymaga 1 Złomu i 10 minut czasu za każde brakujące 10 Życia Pancerza.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 14
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:14:opt_2",
+      "kind": "pathOption",
+      "name": "+1 poziom umiejętności podst. „Majsterkowanie”",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:14",
+      "text": "+1 poziom umiejętności podst. „Majsterkowanie”",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 14
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:4:megafon",
+      "kind": "pathOption",
+      "name": "Megafon",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:4",
+      "text": "zwiększa zasięg okrzyków o 1/10 INT j. Raz na dzień, możesz jako pewna akcja darmowa zużyć 2 Złomu i wygenerować 1+1/20 INT Triumfu.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 4
+    },
+    {
+      "id": "pathOption:wojownik:technologiczna_piechota:4:obuwie_odrzutowe",
+      "kind": "pathOption",
+      "name": "Obuwie Odrzutowe",
+      "page": 70,
+      "parentId": "pathLevel:wojownik:technologiczna_piechota:4",
+      "text": "otrzymujesz „Projekt: Rakietowe Buty” z Księgi Technologii. Nosząc Rakietowe Buty, możesz raz na godzinę wykonać darmową akcję „Ruch”.",
+      "classPathId": "classPath:wojownik:technologiczna_piechota",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:wojownik:wojownik_zywiolow:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 62,
+      "parentId": "classPath:wojownik:wojownik_zywiolow",
+      "text": "",
+      "classPathId": "classPath:wojownik:wojownik_zywiolow",
+      "level": 22
+    }
+  ]
+}

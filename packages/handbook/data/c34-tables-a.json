@@ -1,0 +1,4766 @@
+{
+  "chunkId": "c34-tables-a",
+  "pageStart": 485,
+  "pageEnd": 505,
+  "entries": [
+    {
+      "id": "supplement:tabele_dodatkowe",
+      "kind": "supplement",
+      "name": "Tabele dodatkowe",
+      "page": 485,
+      "text": "TABELE DODATKOWE\n1. TABELA WARTOŚCI PANCERZA (tabelka)\n2. SUPLEMENT PRZEDMIOTÓW (tabelka)\n3. TABELE PECHA (tabelka)\n4. TABELE SZALEŃTWA (tabelka)\n5. TABELE FOBII I MANII (tabelka)\n6. SUPLEMENT WIERZCHOWCÓW (tabelka)\n7. TABELA MAGII ENTROPII (tabelka)\n8. TABELA EWOLUCJI (tabelka)\n9. TABELA SIEDMIU GŁÓW (tabelka)\n10. TABELA WSZECHOGARNIAJĄCEJ MOCY (tabelka)\n11. TABELA MAGII RYTUALNEJ (tabelka)\n12. SUPLEMENT DUCHOWYCH MANIFESTACJI (tabelka)\n13. SUPLEMENT ESENCJI BURZY, OGNIA I ZIEMI (tabelka)\n14. TABELA UKRYCIA (tabelka)\n15. TABELA MOCNEJ GŁOWY (tabelka)\n16. TABELA BAZOWYCH UMIEJĘTNOŚCI MAGICZNYCH (tabelka)\n17. TABELA DARÓW TYTANÓW (tabelka)\n18. TABELA METAMORFOZ (tabelka)\n19. TABELA ZMIAN POŚMIERTNYCH (tabelka)\n20. TABELA WIDZENIA W CIEMNOŚCI (tabelka)\n21. SUPLEMENT ISTOT NIESTANDARDOWYCH (tabelka)\n22. SUPLEMENT KLERYKA KUŹNI (tabelka)\n23. SUPLEMENT MAGICZNEGO OSTRZA (tabelka)\n24. TABELA DUCHOWYCH ZWIERZĘCYCH FORM (tabelka)\n25. SUPLEMENT KOWALA (tabelka)\n26. SUPLEMENT PRZEDSIĘBIORCY (tabelka)\n27. SUPLEMENT SZALONEGO NAUKOWCA (tabelka)\n28. SUPLEMENT ISTOTY CZWORONOŻNEJ I PEŁZAJĄCEJ (tabelka)\n29. SUPLEMENT CZARODZIEŁA (tabelka)\n\n30. SUPLEMENT SMOCZYCH STAD (tabelka)\n31. SUPLEMENT ZAKLĘTEGO KOTŁA (tabelka)\n32. SUPLEMENT MAGICZNYCH WYNALAZKÓW (tabelka)\n33. TABELA EFEKTÓW NIEPOŻĄDANYCH (tabelka)\n34. TABELA INFUZJI NEKROLITY (tabelka)\n35. TABELA TRANSMOGRYFIKACJI (tabelka)\n36. TABELA DEMONICZNEJ KRWI (tabelka)\n37. TABELA KONTROLI UMYSŁU (tabelka)\n38. TABELA FORMOWANIA CIAŁA (tabelka)\n39. TABELA CHRONOMANCJI (tabelka)\n40. TABELA ŚWIĄTECZNYCH UCZT (tabelka)",
+      "pageEnd": 486
+    },
+    {
+      "id": "table:pancerz_plytowy_wartosci_na_element_ekwipunku",
+      "kind": "table",
+      "name": "Pancerz płytowy — wartości na element ekwipunku",
+      "page": 487,
+      "text": "Pancerz płytowy\n\nWARTOŚCI PANCERZA NA ELEMENT EKWIPUNKU\nPancerz płytowy\nGłowa\nTułów\nRęce\nNogi\nSUMA\n\nZwyczajny\n1\n1,5\n1\n1\n4,5\n\nMagiczny\n1\n1,5\n1\n1\n4,5\n\nArtefakt\n1,25\n1,75\n1,25\n1,25\n5,5\n\nRelikwia\n1,5\n2\n1,5\n1,5\n6,5\n\nZwyczajny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nMagiczny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nArtefakt\n1\n1,5\n1\n1\n4,5\n\nRelikwia\n1,25\n1,75\n1,25\n1,25\n5,5\n\nZwyczajny\n0,5\n1\n0,5\n0,5\n2,5\n\nMagiczny\n0,5\n1\n0,5\n0,5\n2,5\n\nArtefakt\n0,75\n1,25\n0,75\n0,75\n3,5\n\nRelikwia\n1\n1,5\n1\n1\n4,5\n\nZwyczajny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nMagiczny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nArtefakt\n0,5\n1\n0,5\n0,5\n2,5\n\nRelikwia\n0,75\n1,25\n0,75\n0,75\n3,5\n\nTkanina\n1,5\n\nSkóra\n2,5\n\nPancerz lekki\n3,5\n\nPancerz płytowy\n4,5\n\nPancerz lekki\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz skórzany\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz z tkaniny\nGłowa\nTułów\nRęce\nNogi\nSUMA\nZbroje wierzchowców\nZestaw",
+      "columns": [
+        "Element",
+        "Zwyczajny",
+        "Magiczny",
+        "Artefakt",
+        "Relikwia"
+      ],
+      "rows": [
+        [
+          "Głowa",
+          "1",
+          "1",
+          "1,25",
+          "1,5"
+        ],
+        [
+          "Tułów",
+          "1,5",
+          "1,5",
+          "1,75",
+          "2"
+        ],
+        [
+          "Ręce",
+          "1",
+          "1",
+          "1,25",
+          "1,5"
+        ],
+        [
+          "Nogi",
+          "1",
+          "1",
+          "1,25",
+          "1,5"
+        ],
+        [
+          "SUMA",
+          "4,5",
+          "4,5",
+          "5,5",
+          "6,5"
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "table:pancerz_lekki_wartosci_na_element_ekwipunku",
+      "kind": "table",
+      "name": "Pancerz lekki — wartości na element ekwipunku",
+      "page": 487,
+      "text": "Pancerz lekki\n\nWARTOŚCI PANCERZA NA ELEMENT EKWIPUNKU\nPancerz płytowy\nGłowa\nTułów\nRęce\nNogi\nSUMA\n\nZwyczajny\n1\n1,5\n1\n1\n4,5\n\nMagiczny\n1\n1,5\n1\n1\n4,5\n\nArtefakt\n1,25\n1,75\n1,25\n1,25\n5,5\n\nRelikwia\n1,5\n2\n1,5\n1,5\n6,5\n\nZwyczajny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nMagiczny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nArtefakt\n1\n1,5\n1\n1\n4,5\n\nRelikwia\n1,25\n1,75\n1,25\n1,25\n5,5\n\nZwyczajny\n0,5\n1\n0,5\n0,5\n2,5\n\nMagiczny\n0,5\n1\n0,5\n0,5\n2,5\n\nArtefakt\n0,75\n1,25\n0,75\n0,75\n3,5\n\nRelikwia\n1\n1,5\n1\n1\n4,5\n\nZwyczajny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nMagiczny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nArtefakt\n0,5\n1\n0,5\n0,5\n2,5\n\nRelikwia\n0,75\n1,25\n0,75\n0,75\n3,5\n\nTkanina\n1,5\n\nSkóra\n2,5\n\nPancerz lekki\n3,5\n\nPancerz płytowy\n4,5\n\nPancerz lekki\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz skórzany\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz z tkaniny\nGłowa\nTułów\nRęce\nNogi\nSUMA\nZbroje wierzchowców\nZestaw",
+      "columns": [
+        "Element",
+        "Zwyczajny",
+        "Magiczny",
+        "Artefakt",
+        "Relikwia"
+      ],
+      "rows": [
+        [
+          "Głowa",
+          "0,75",
+          "0,75",
+          "1",
+          "1,25"
+        ],
+        [
+          "Tułów",
+          "1,25",
+          "1,25",
+          "1,5",
+          "1,75"
+        ],
+        [
+          "Ręce",
+          "0,75",
+          "0,75",
+          "1",
+          "1,25"
+        ],
+        [
+          "Nogi",
+          "0,75",
+          "0,75",
+          "1",
+          "1,25"
+        ],
+        [
+          "SUMA",
+          "3,5",
+          "3,5",
+          "4,5",
+          "5,5"
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "table:pancerz_skorzany_wartosci_na_element_ekwipunku",
+      "kind": "table",
+      "name": "Pancerz skórzany — wartości na element ekwipunku",
+      "page": 487,
+      "text": "Pancerz skórzany\n\nWARTOŚCI PANCERZA NA ELEMENT EKWIPUNKU\nPancerz płytowy\nGłowa\nTułów\nRęce\nNogi\nSUMA\n\nZwyczajny\n1\n1,5\n1\n1\n4,5\n\nMagiczny\n1\n1,5\n1\n1\n4,5\n\nArtefakt\n1,25\n1,75\n1,25\n1,25\n5,5\n\nRelikwia\n1,5\n2\n1,5\n1,5\n6,5\n\nZwyczajny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nMagiczny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nArtefakt\n1\n1,5\n1\n1\n4,5\n\nRelikwia\n1,25\n1,75\n1,25\n1,25\n5,5\n\nZwyczajny\n0,5\n1\n0,5\n0,5\n2,5\n\nMagiczny\n0,5\n1\n0,5\n0,5\n2,5\n\nArtefakt\n0,75\n1,25\n0,75\n0,75\n3,5\n\nRelikwia\n1\n1,5\n1\n1\n4,5\n\nZwyczajny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nMagiczny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nArtefakt\n0,5\n1\n0,5\n0,5\n2,5\n\nRelikwia\n0,75\n1,25\n0,75\n0,75\n3,5\n\nTkanina\n1,5\n\nSkóra\n2,5\n\nPancerz lekki\n3,5\n\nPancerz płytowy\n4,5\n\nPancerz lekki\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz skórzany\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz z tkaniny\nGłowa\nTułów\nRęce\nNogi\nSUMA\nZbroje wierzchowców\nZestaw",
+      "columns": [
+        "Element",
+        "Zwyczajny",
+        "Magiczny",
+        "Artefakt",
+        "Relikwia"
+      ],
+      "rows": [
+        [
+          "Głowa",
+          "0,5",
+          "0,5",
+          "0,75",
+          "1"
+        ],
+        [
+          "Tułów",
+          "1",
+          "1",
+          "1,25",
+          "1,5"
+        ],
+        [
+          "Ręce",
+          "0,5",
+          "0,5",
+          "0,75",
+          "1"
+        ],
+        [
+          "Nogi",
+          "0,5",
+          "0,5",
+          "0,75",
+          "1"
+        ],
+        [
+          "SUMA",
+          "2,5",
+          "2,5",
+          "3,5",
+          "4,5"
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "table:pancerz_z_tkaniny_wartosci_na_element_ekwipunku",
+      "kind": "table",
+      "name": "Pancerz z tkaniny — wartości na element ekwipunku",
+      "page": 487,
+      "text": "Pancerz z tkaniny\n\nWARTOŚCI PANCERZA NA ELEMENT EKWIPUNKU\nPancerz płytowy\nGłowa\nTułów\nRęce\nNogi\nSUMA\n\nZwyczajny\n1\n1,5\n1\n1\n4,5\n\nMagiczny\n1\n1,5\n1\n1\n4,5\n\nArtefakt\n1,25\n1,75\n1,25\n1,25\n5,5\n\nRelikwia\n1,5\n2\n1,5\n1,5\n6,5\n\nZwyczajny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nMagiczny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nArtefakt\n1\n1,5\n1\n1\n4,5\n\nRelikwia\n1,25\n1,75\n1,25\n1,25\n5,5\n\nZwyczajny\n0,5\n1\n0,5\n0,5\n2,5\n\nMagiczny\n0,5\n1\n0,5\n0,5\n2,5\n\nArtefakt\n0,75\n1,25\n0,75\n0,75\n3,5\n\nRelikwia\n1\n1,5\n1\n1\n4,5\n\nZwyczajny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nMagiczny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nArtefakt\n0,5\n1\n0,5\n0,5\n2,5\n\nRelikwia\n0,75\n1,25\n0,75\n0,75\n3,5\n\nTkanina\n1,5\n\nSkóra\n2,5\n\nPancerz lekki\n3,5\n\nPancerz płytowy\n4,5\n\nPancerz lekki\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz skórzany\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz z tkaniny\nGłowa\nTułów\nRęce\nNogi\nSUMA\nZbroje wierzchowców\nZestaw",
+      "columns": [
+        "Element",
+        "Zwyczajny",
+        "Magiczny",
+        "Artefakt",
+        "Relikwia"
+      ],
+      "rows": [
+        [
+          "Głowa",
+          "0,25",
+          "0,25",
+          "0,5",
+          "0,75"
+        ],
+        [
+          "Tułów",
+          "0,75",
+          "0,75",
+          "1",
+          "1,25"
+        ],
+        [
+          "Ręce",
+          "0,25",
+          "0,25",
+          "0,5",
+          "0,75"
+        ],
+        [
+          "Nogi",
+          "0,25",
+          "0,25",
+          "0,5",
+          "0,75"
+        ],
+        [
+          "SUMA",
+          "1,5",
+          "1,5",
+          "2,5",
+          "3,5"
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "table:zbroje_wierzchowcow",
+      "kind": "table",
+      "name": "Zbroje wierzchowców",
+      "page": 487,
+      "text": "Zbroje wierzchowców\nZestaw",
+      "columns": [
+        "Zestaw",
+        "Tkanina",
+        "Skóra",
+        "Pancerz lekki",
+        "Pancerz płytowy"
+      ],
+      "rows": [
+        [
+          "Zestaw",
+          "1,5",
+          "2,5",
+          "3,5",
+          "4,5"
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "table:suplement_przedmiotow",
+      "kind": "table",
+      "name": "SUPLEMENT PRZEDMIOTÓW",
+      "page": 488,
+      "text": "SUPLEMENT PRZEDMIOTÓW\nPoniższy suplement nie zawiera zbyt wielkiej ilości przedmiotów. W razie chęci kupna przedmiotu niezawartego w tym suplemencie, skonsultuj to z Mistrzem Gry.",
+      "columns": [
+        "Informacja",
+        "Treść"
+      ],
+      "rows": [
+        [
+          "Suplement przedmiotów",
+          "Poniższy suplement nie zawiera zbyt wielkiej ilości przedmiotów. W razie chęci kupna przedmiotu niezawartego w tym suplemencie, skonsultuj to z Mistrzem Gry."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "table:bronie_jednoreczne",
+      "kind": "table",
+      "name": "BRONIE JEDNORĘCZNE",
+      "page": 488,
+      "text": "BRONIE JEDNORĘCZNE\nNazwa\nMiecz Jednoręczny\n\nObrażenia\nd6+1/20 STR\n\nTopór Jednoręczny\n\nd6+1/20 STR\n\nMłot jednoręczny / Maczuga jednoręczna\n\nd6+1/20 STR\n\nBroń Drzewcowa\nJednoręczna\n\nd6+1/20 STR\n\nSztylet\n\nd6+1/20 PER",
+      "columns": [
+        "Nazwa",
+        "Obrażenia",
+        "Efekty dodatkowe",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Miecz Jednoręczny",
+          "d6+1/20 STR",
+          "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +1 (kumuluje się do 2 razy).",
+          "30 srebra",
+          "1 j."
+        ],
+        [
+          "Topór Jednoręczny",
+          "d6+1/20 STR",
+          "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 2 tury. [Nie kumuluje się].",
+          "25 srebra",
+          "1 j."
+        ],
+        [
+          "Młot jednoręczny / Maczuga jednoręczna",
+          "d6+1/20 STR",
+          "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 2 punkty pancerza.",
+          "20 srebra",
+          "1,5 j."
+        ],
+        [
+          "Broń Drzewcowa Jednoręczna",
+          "d6+1/20 STR",
+          "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +1.",
+          "20 srebra",
+          "1 j."
+        ],
+        [
+          "Sztylet",
+          "d6+1/20 PER",
+          "Przelicznik obrażeń wynosi 1/20 PER (zamiast 1/20 STR). Zmniejsza szansę na sukces testów na „Przeszukiwanie” w celu znalezienia tej broni (jeśli jest ukryta) o 25.",
+          "15 srebra",
+          "0,5 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "item:miecz_jednoreczny",
+      "kind": "item",
+      "name": "Miecz Jednoręczny",
+      "page": 488,
+      "parentId": "table:bronie_jednoreczne",
+      "category": "broń jednoręczna",
+      "fields": {
+        "Nazwa": "Miecz Jednoręczny",
+        "Obrażenia": "d6+1/20 STR",
+        "Efekty dodatkowe": "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +1 (kumuluje się do 2 razy).",
+        "Cena": "30 srebra",
+        "Waga": "1 j."
+      },
+      "text": "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +1 (kumuluje się do 2 razy).",
+      "aliases": [
+        "miecz jednoręczny",
+        "broń jednoręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:topor_jednoreczny",
+      "kind": "item",
+      "name": "Topór Jednoręczny",
+      "page": 488,
+      "parentId": "table:bronie_jednoreczne",
+      "category": "broń jednoręczna",
+      "fields": {
+        "Nazwa": "Topór Jednoręczny",
+        "Obrażenia": "d6+1/20 STR",
+        "Efekty dodatkowe": "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 2 tury. [Nie kumuluje się].",
+        "Cena": "25 srebra",
+        "Waga": "1 j."
+      },
+      "text": "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 2 tury. [Nie kumuluje się].",
+      "aliases": [
+        "topór jednoręczny",
+        "broń jednoręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:mlot_jednoreczny_maczuga_jednoreczna",
+      "kind": "item",
+      "name": "Młot jednoręczny / Maczuga jednoręczna",
+      "page": 488,
+      "parentId": "table:bronie_jednoreczne",
+      "category": "broń jednoręczna",
+      "fields": {
+        "Nazwa": "Młot jednoręczny / Maczuga jednoręczna",
+        "Obrażenia": "d6+1/20 STR",
+        "Efekty dodatkowe": "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 2 punkty pancerza.",
+        "Cena": "20 srebra",
+        "Waga": "1,5 j."
+      },
+      "text": "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 2 punkty pancerza.",
+      "aliases": [
+        "młot jednoręczny / maczuga jednoręczna",
+        "broń jednoręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:bron_drzewcowa_jednoreczna",
+      "kind": "item",
+      "name": "Broń Drzewcowa Jednoręczna",
+      "page": 488,
+      "parentId": "table:bronie_jednoreczne",
+      "category": "broń jednoręczna",
+      "fields": {
+        "Nazwa": "Broń Drzewcowa Jednoręczna",
+        "Obrażenia": "d6+1/20 STR",
+        "Efekty dodatkowe": "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +1.",
+        "Cena": "20 srebra",
+        "Waga": "1 j."
+      },
+      "text": "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +1.",
+      "aliases": [
+        "broń drzewcowa jednoręczna",
+        "broń jednoręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:sztylet",
+      "kind": "item",
+      "name": "Sztylet",
+      "page": 488,
+      "parentId": "table:bronie_jednoreczne",
+      "category": "broń jednoręczna",
+      "fields": {
+        "Nazwa": "Sztylet",
+        "Obrażenia": "d6+1/20 PER",
+        "Efekty dodatkowe": "Przelicznik obrażeń wynosi 1/20 PER (zamiast 1/20 STR). Zmniejsza szansę na sukces testów na „Przeszukiwanie” w celu znalezienia tej broni (jeśli jest ukryta) o 25.",
+        "Cena": "15 srebra",
+        "Waga": "0,5 j."
+      },
+      "text": "Przelicznik obrażeń wynosi 1/20 PER (zamiast 1/20 STR). Zmniejsza szansę na sukces testów na „Przeszukiwanie” w celu znalezienia tej broni (jeśli jest ukryta) o 25.",
+      "aliases": [
+        "sztylet",
+        "broń jednoręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:bronie_dwureczna",
+      "kind": "table",
+      "name": "BRONIE DWURĘCZNA",
+      "page": 488,
+      "text": "BRONIE DWURĘCZNA\nNazwa\nMiecz Dwuręczny\n\nObrażenia\nd10+1/10 STR\n\nTopór Dwuręczny\n\nd10+1/10 STR\n\nMłot Dwuręczny / Maczuga\nDwuręczna\n\nd10+1/10 STR\n\nBroń Drzewcowa\nDwuręczna\n\nd10+1/10 STR\n\nKostur\n\nd8+1/10 STR\n\nEfekty dodatkowe\nSukces „Parady” w zakresie 5+1/2 WS\nsprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +1 (kumuluje się do 2\nrazy).\nZadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS\nnakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 2 tury. [Nie kumuluje się].\nTrafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 2 punkty pancerza.\nWyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +1.\nPrzelicznik obrażeń wynosi 1/20 PER\n(zamiast 1/20 STR). Zmniejsza szansę na sukces testów na „Przeszukiwanie” w celu znalezienia tej broni (jeśli jest ukryta) o 25.\n\nCena\n30 srebra\n\nWaga:\n1 j.\n\n25 srebra\n\n1 j.\n\n20 srebra\n\n1,5 j.\n\n20 srebra\n\n1 j.\n\n15 srebra\n\n0,5 j.\n\nDodatkowe\nSukces „Parady” w zakresie 5+1/2 WS\nsprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +2 (Kumuluje się do 2\nrazy).\nZadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS\nnakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 3 tury. [Nie kumuluje się].\nTrafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 3 punkty pancerza.\nWyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +2.\nUM posiadacza zwiększa się o 5.\nMoże być trzymany w jednej ręce, ale zmniejsza to obrażenia ataku tej broni do 1d6+1/20 STR.\n\nCena\n45 srebra\n\nWaga:\n2 j.\n\n40 srebra\n\n2,5 j.\n\n35 srebra\n\n3 j.\n\n35 srebra\n\n2,5 j.\n\n15 srebra\n\n1,5 j.",
+      "columns": [
+        "Nazwa",
+        "Obrażenia",
+        "Efekty dodatkowe",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Miecz Dwuręczny",
+          "d10+1/10 STR",
+          "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +2 (Kumuluje się do 2 razy).",
+          "45 srebra",
+          "2 j."
+        ],
+        [
+          "Topór Dwuręczny",
+          "d10+1/10 STR",
+          "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 3 tury. [Nie kumuluje się].",
+          "40 srebra",
+          "2,5 j."
+        ],
+        [
+          "Młot Dwuręczny / Maczuga Dwuręczna",
+          "d10+1/10 STR",
+          "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 3 punkty pancerza.",
+          "35 srebra",
+          "3 j."
+        ],
+        [
+          "Broń Drzewcowa Dwuręczna",
+          "d10+1/10 STR",
+          "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +2.",
+          "35 srebra",
+          "2,5 j."
+        ],
+        [
+          "Kostur",
+          "d8+1/10 STR",
+          "UM posiadacza zwiększa się o 5. Może być trzymany w jednej ręce, ale zmniejsza to obrażenia ataku tej broni do 1d6+1/20 STR.",
+          "15 srebra",
+          "1,5 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "item:miecz_dwureczny",
+      "kind": "item",
+      "name": "Miecz Dwuręczny",
+      "page": 488,
+      "parentId": "table:bronie_dwureczna",
+      "category": "broń dwuręczna",
+      "fields": {
+        "Nazwa": "Miecz Dwuręczny",
+        "Obrażenia": "d10+1/10 STR",
+        "Efekty dodatkowe": "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +2 (Kumuluje się do 2 razy).",
+        "Cena": "45 srebra",
+        "Waga": "2 j."
+      },
+      "text": "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +2 (Kumuluje się do 2 razy).",
+      "aliases": [
+        "miecz dwuręczny",
+        "broń dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:topor_dwureczny",
+      "kind": "item",
+      "name": "Topór Dwuręczny",
+      "page": 488,
+      "parentId": "table:bronie_dwureczna",
+      "category": "broń dwuręczna",
+      "fields": {
+        "Nazwa": "Topór Dwuręczny",
+        "Obrażenia": "d10+1/10 STR",
+        "Efekty dodatkowe": "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 3 tury. [Nie kumuluje się].",
+        "Cena": "40 srebra",
+        "Waga": "2,5 j."
+      },
+      "text": "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 3 tury. [Nie kumuluje się].",
+      "aliases": [
+        "topór dwuręczny",
+        "broń dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:mlot_dwureczny_maczuga_dwureczna",
+      "kind": "item",
+      "name": "Młot Dwuręczny / Maczuga Dwuręczna",
+      "page": 488,
+      "parentId": "table:bronie_dwureczna",
+      "category": "broń dwuręczna",
+      "fields": {
+        "Nazwa": "Młot Dwuręczny / Maczuga Dwuręczna",
+        "Obrażenia": "d10+1/10 STR",
+        "Efekty dodatkowe": "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 3 punkty pancerza.",
+        "Cena": "35 srebra",
+        "Waga": "3 j."
+      },
+      "text": "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 3 punkty pancerza.",
+      "aliases": [
+        "młot dwuręczny / maczuga dwuręczna",
+        "broń dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:bron_drzewcowa_dwureczna",
+      "kind": "item",
+      "name": "Broń Drzewcowa Dwuręczna",
+      "page": 488,
+      "parentId": "table:bronie_dwureczna",
+      "category": "broń dwuręczna",
+      "fields": {
+        "Nazwa": "Broń Drzewcowa Dwuręczna",
+        "Obrażenia": "d10+1/10 STR",
+        "Efekty dodatkowe": "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +2.",
+        "Cena": "35 srebra",
+        "Waga": "2,5 j."
+      },
+      "text": "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +2.",
+      "aliases": [
+        "broń drzewcowa dwuręczna",
+        "broń dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:kostur",
+      "kind": "item",
+      "name": "Kostur",
+      "page": 488,
+      "parentId": "table:bronie_dwureczna",
+      "category": "broń dwuręczna",
+      "fields": {
+        "Nazwa": "Kostur",
+        "Obrażenia": "d8+1/10 STR",
+        "Efekty dodatkowe": "UM posiadacza zwiększa się o 5. Może być trzymany w jednej ręce, ale zmniejsza to obrażenia ataku tej broni do 1d6+1/20 STR.",
+        "Cena": "15 srebra",
+        "Waga": "1,5 j."
+      },
+      "text": "UM posiadacza zwiększa się o 5. Może być trzymany w jednej ręce, ale zmniejsza to obrażenia ataku tej broni do 1d6+1/20 STR.",
+      "aliases": [
+        "kostur",
+        "broń dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:bronie_miotane_1",
+      "kind": "table",
+      "name": "BRONIE MIOTANE (1)",
+      "page": 489,
+      "text": "BRONIE MIOTANE (1)\nNazwa\nObrażenia\nEfekty dodatkowe\nCena\nWaga:\nOszczep/Harpun\nd8+1/20 STR 20% szansy na złamanie po strzale.\n15 srebra 1 j.\nTopór do miotania\nd6+1/20 STR 10% szansy na złamanie po strzale.\n10 srebra 0,4 j.\nSztylet do rzucania\nd6+1/20 PER 10% szansy na złamanie po strzale.\n8 srebra 0,25 j.\n1)Zasięg rzutu równy jest 5+1/20 STR jednostek. Można używać również jako broni do walki w zwarciu, lecz szansa na trafienie jest wtedy zmniejszona o 10.",
+      "columns": [
+        "Nazwa",
+        "Obrażenia",
+        "Efekty dodatkowe",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Oszczep/Harpun",
+          "d8+1/20 STR",
+          "20% szansy na złamanie po strzale.",
+          "15 srebra",
+          "1 j."
+        ],
+        [
+          "Topór do miotania",
+          "d6+1/20 STR",
+          "10% szansy na złamanie po strzale.",
+          "10 srebra",
+          "0,4 j."
+        ],
+        [
+          "Sztylet do rzucania",
+          "d6+1/20 PER",
+          "10% szansy na złamanie po strzale.",
+          "8 srebra",
+          "0,25 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "item:oszczep_harpun",
+      "kind": "item",
+      "name": "Oszczep/Harpun",
+      "page": 489,
+      "parentId": "table:bronie_miotane_1",
+      "category": "broń miotana",
+      "fields": {
+        "Nazwa": "Oszczep/Harpun",
+        "Obrażenia": "d8+1/20 STR",
+        "Efekty dodatkowe": "20% szansy na złamanie po strzale.",
+        "Cena": "15 srebra",
+        "Waga": "1 j."
+      },
+      "text": "20% szansy na złamanie po strzale.",
+      "aliases": [
+        "oszczep/harpun",
+        "broń miotana",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:topor_do_miotania",
+      "kind": "item",
+      "name": "Topór do miotania",
+      "page": 489,
+      "parentId": "table:bronie_miotane_1",
+      "category": "broń miotana",
+      "fields": {
+        "Nazwa": "Topór do miotania",
+        "Obrażenia": "d6+1/20 STR",
+        "Efekty dodatkowe": "10% szansy na złamanie po strzale.",
+        "Cena": "10 srebra",
+        "Waga": "0,4 j."
+      },
+      "text": "10% szansy na złamanie po strzale.",
+      "aliases": [
+        "topór do miotania",
+        "broń miotana",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:sztylet_do_rzucania",
+      "kind": "item",
+      "name": "Sztylet do rzucania",
+      "page": 489,
+      "parentId": "table:bronie_miotane_1",
+      "category": "broń miotana",
+      "fields": {
+        "Nazwa": "Sztylet do rzucania",
+        "Obrażenia": "d6+1/20 PER",
+        "Efekty dodatkowe": "10% szansy na złamanie po strzale.",
+        "Cena": "8 srebra",
+        "Waga": "0,25 j."
+      },
+      "text": "10% szansy na złamanie po strzale.",
+      "aliases": [
+        "sztylet do rzucania",
+        "broń miotana",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:bronie_zasiegowa_jednoreczna_2",
+      "kind": "table",
+      "name": "BRONIE ZASIĘGOWA JEDNORĘCZNA (2)",
+      "page": 489,
+      "text": "BRONIE ZASIĘGOWA JEDNORĘCZNA (2)\nNazwa\nObrażenia\nKusza jednoręczna\nd6+1/20 PER\n\nDodatkowe\nTrafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza celu.\nTrafienie strzałem podstawowym tą bronią w zakresie 5+1/2 BS, zabierze dodatkowo 1 jednostkę amunicji i zada obrażenia zwiększone o 1d4.\nSzansa na trafienie strzału podstawowego różdżką jest zwiększona o 1/5 twoich Umiejętności Magicznych (UM). Korzystać z różdżek mogą tylko istoty posiadające odpowiednią zdolność pasywną.\n\nCena\n20 srebra\n\nWaga:\n1 j.\n\n30 srebra\n\n1 j.\n\n50 srebra\n\n0,5 j.\n\nEfekty dodatkowe\nStrzał oddany z Ukrycia nie zawsze powoduje twoje wyjście z tego stanu.\nWykonujesz darmowy test: Ukrycie-10.\nJeśli go zdasz, pozostajesz w Ukryciu.\nKusza\nd8+1/10 PER Trafienie strzałem podstawowym tą bronią z 3 stopniami sukcesu zapewnia penetrację 2 punktów Pancerza celu.\nBroń palna dwuręczna\nd8+1/10 PER Trafienie strzałem podstawowym w zakresie 5+1/2 BS, zabierze dodatkowo 2 jednostki amunicji i zada obrażenia zwiększone o 1d6.\n2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.\n\nCena\n20 srebra\n\nWaga:\n1,5 j.\n\n30 srebra\n\n2 j.\n\n45 srebra\n\n2 j.\n\nCena\n10 miedziaków\n15 miedziaków\n20 miedziaków\n1 srebra\n\nWaga:\n0,02 j.\n0,02 j.\n0,02 j.\n0,1 j.\n\nBroń palna jednoręczna\n\nd6+1/20 PER\n\nRóżdżka\n\nd6+1/20 INT",
+      "columns": [
+        "Nazwa",
+        "Obrażenia",
+        "Efekty dodatkowe",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Kusza jednoręczna",
+          "d6+1/20 PER",
+          "Trafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza celu.",
+          "20 srebra",
+          "1 j."
+        ],
+        [
+          "Broń palna jednoręczna",
+          "d6+1/20 PER",
+          "Trafienie strzałem podstawowym tą bronią w zakresie 5+1/2 BS, zabierze dodatkowo 1 jednostkę amunicji i zada obrażenia zwiększone o 1d4.",
+          "30 srebra",
+          "1 j."
+        ],
+        [
+          "Różdżka",
+          "d6+1/20 INT",
+          "Szansa na trafienie strzału podstawowego różdżką jest zwiększona o 1/5 twoich Umiejętności Magicznych (UM). Korzystać z różdżek mogą tylko istoty posiadające odpowiednią zdolność pasywną.",
+          "50 srebra",
+          "0,5 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "item:kusza_jednoreczna",
+      "kind": "item",
+      "name": "Kusza jednoręczna",
+      "page": 489,
+      "parentId": "table:bronie_zasiegowa_jednoreczna_2",
+      "category": "broń zasięgowa jednoręczna",
+      "fields": {
+        "Nazwa": "Kusza jednoręczna",
+        "Obrażenia": "d6+1/20 PER",
+        "Efekty dodatkowe": "Trafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza celu.",
+        "Cena": "20 srebra",
+        "Waga": "1 j."
+      },
+      "text": "Trafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza celu.",
+      "aliases": [
+        "kusza jednoręczna",
+        "broń zasięgowa dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:bron_palna_jednoreczna",
+      "kind": "item",
+      "name": "Broń palna jednoręczna",
+      "page": 489,
+      "parentId": "table:bronie_zasiegowa_jednoreczna_2",
+      "category": "broń zasięgowa jednoręczna",
+      "fields": {
+        "Nazwa": "Broń palna jednoręczna",
+        "Obrażenia": "d6+1/20 PER",
+        "Efekty dodatkowe": "Trafienie strzałem podstawowym tą bronią w zakresie 5+1/2 BS, zabierze dodatkowo 1 jednostkę amunicji i zada obrażenia zwiększone o 1d4.",
+        "Cena": "30 srebra",
+        "Waga": "1 j."
+      },
+      "text": "Trafienie strzałem podstawowym tą bronią w zakresie 5+1/2 BS, zabierze dodatkowo 1 jednostkę amunicji i zada obrażenia zwiększone o 1d4.",
+      "aliases": [
+        "broń palna jednoręczna",
+        "broń zasięgowa dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:rozdzka",
+      "kind": "item",
+      "name": "Różdżka",
+      "page": 489,
+      "parentId": "table:bronie_zasiegowa_jednoreczna_2",
+      "category": "broń zasięgowa jednoręczna",
+      "fields": {
+        "Nazwa": "Różdżka",
+        "Obrażenia": "d6+1/20 INT",
+        "Efekty dodatkowe": "Szansa na trafienie strzału podstawowego różdżką jest zwiększona o 1/5 twoich Umiejętności Magicznych (UM). Korzystać z różdżek mogą tylko istoty posiadające odpowiednią zdolność pasywną.",
+        "Cena": "50 srebra",
+        "Waga": "0,5 j."
+      },
+      "text": "Szansa na trafienie strzału podstawowego różdżką jest zwiększona o 1/5 twoich Umiejętności Magicznych (UM). Korzystać z różdżek mogą tylko istoty posiadające odpowiednią zdolność pasywną.",
+      "aliases": [
+        "różdżka",
+        "broń zasięgowa dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:bronie_zasiegowa_dwureczna_2",
+      "kind": "table",
+      "name": "BRONIE ZASIĘGOWA DWURĘCZNA (2)",
+      "page": 489,
+      "text": "BRONIE ZASIĘGOWA DWURĘCZNA (2)\nNazwa\nObrażenia\nŁuk\nd8+1/10 PER",
+      "columns": [
+        "Nazwa",
+        "Obrażenia",
+        "Efekty dodatkowe",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Łuk",
+          "d8+1/10 PER",
+          "Strzał oddany z Ukrycia nie zawsze powoduje twoje wyjście z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w Ukryciu.",
+          "20 srebra",
+          "1,5 j."
+        ],
+        [
+          "Kusza",
+          "d8+1/10 PER",
+          "Trafienie strzałem podstawowym tą bronią z 3 stopniami sukcesu zapewnia penetrację 2 punktów Pancerza celu.",
+          "30 srebra",
+          "2 j."
+        ],
+        [
+          "Broń palna dwuręczna",
+          "d8+1/10 PER",
+          "Trafienie strzałem podstawowym w zakresie 5+1/2 BS, zabierze dodatkowo 2 jednostki amunicji i zada obrażenia zwiększone o 1d6.",
+          "45 srebra",
+          "2 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek",
+        "broń",
+        "bronie"
+      ]
+    },
+    {
+      "id": "item:luk",
+      "kind": "item",
+      "name": "Łuk",
+      "page": 489,
+      "parentId": "table:bronie_zasiegowa_dwureczna_2",
+      "category": "broń zasięgowa dwuręczna",
+      "fields": {
+        "Nazwa": "Łuk",
+        "Obrażenia": "d8+1/10 PER",
+        "Efekty dodatkowe": "Strzał oddany z Ukrycia nie zawsze powoduje twoje wyjście z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w Ukryciu.",
+        "Cena": "20 srebra",
+        "Waga": "1,5 j."
+      },
+      "text": "Strzał oddany z Ukrycia nie zawsze powoduje twoje wyjście z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w Ukryciu.",
+      "aliases": [
+        "łuk",
+        "broń zasięgowa dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:kusza",
+      "kind": "item",
+      "name": "Kusza",
+      "page": 489,
+      "parentId": "table:bronie_zasiegowa_dwureczna_2",
+      "category": "broń zasięgowa dwuręczna",
+      "fields": {
+        "Nazwa": "Kusza",
+        "Obrażenia": "d8+1/10 PER",
+        "Efekty dodatkowe": "Trafienie strzałem podstawowym tą bronią z 3 stopniami sukcesu zapewnia penetrację 2 punktów Pancerza celu.",
+        "Cena": "30 srebra",
+        "Waga": "2 j."
+      },
+      "text": "Trafienie strzałem podstawowym tą bronią z 3 stopniami sukcesu zapewnia penetrację 2 punktów Pancerza celu.",
+      "aliases": [
+        "kusza",
+        "broń zasięgowa dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:bron_palna_dwureczna",
+      "kind": "item",
+      "name": "Broń palna dwuręczna",
+      "page": 489,
+      "parentId": "table:bronie_zasiegowa_dwureczna_2",
+      "category": "broń zasięgowa dwuręczna",
+      "fields": {
+        "Nazwa": "Broń palna dwuręczna",
+        "Obrażenia": "d8+1/10 PER",
+        "Efekty dodatkowe": "Trafienie strzałem podstawowym w zakresie 5+1/2 BS, zabierze dodatkowo 2 jednostki amunicji i zada obrażenia zwiększone o 1d6.",
+        "Cena": "45 srebra",
+        "Waga": "2 j."
+      },
+      "text": "Trafienie strzałem podstawowym w zakresie 5+1/2 BS, zabierze dodatkowo 2 jednostki amunicji i zada obrażenia zwiększone o 1d6.",
+      "aliases": [
+        "broń palna dwuręczna",
+        "broń zasięgowa dwuręczna",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:amunicja_i_inne_bitewne",
+      "kind": "table",
+      "name": "AMUNICJA I INNE BITEWNE",
+      "page": 489,
+      "text": "AMUNICJA I INNE BITEWNE\nNazwa\nStrzała\nBełt\nPocisk + Proch na 1 strzał\nGarota\n\nEfekty/dodatkowe\n30% szansy na złamanie po strzale 30% szansy na złamanie po strzale Nie do wielokrotnego użycia.\nPostać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” +\n10 przeciwko „Wytrzymałości” celu. Jeśli cel go nie zda, zostaje wyciszony na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości 20 do szansy na test.\n25% szansy na przerwanie po użyciu.",
+      "columns": [
+        "Nazwa",
+        "Efekty dodatkowe",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Strzała",
+          "30% szansy na złamanie po strzale",
+          "10 miedziaków",
+          "0,02 j."
+        ],
+        [
+          "Bełt",
+          "30% szansy na złamanie po strzale",
+          "15 miedziaków",
+          "0,02 j."
+        ],
+        [
+          "Pocisk + Proch na 1 strzał",
+          "Nie do wielokrotnego użycia.",
+          "20 miedziaków",
+          "0,02 j."
+        ],
+        [
+          "Garota",
+          "Postać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” + 10 przeciwko „Wytrzymałości” celu. Jeśli cel go nie zda, zostaje wyciszony na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości -20 do szansy na test. 25% szansy na przerwanie po użyciu.",
+          "1 srebra",
+          "0,1 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:strzala",
+      "kind": "item",
+      "name": "Strzała",
+      "page": 489,
+      "parentId": "table:amunicja_i_inne_bitewne",
+      "category": "amunicja",
+      "fields": {
+        "Nazwa": "Strzała",
+        "Efekty dodatkowe": "30% szansy na złamanie po strzale",
+        "Cena": "10 miedziaków",
+        "Waga": "0,02 j."
+      },
+      "text": "30% szansy na złamanie po strzale",
+      "aliases": [
+        "strzała",
+        "amunicja",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:belt",
+      "kind": "item",
+      "name": "Bełt",
+      "page": 489,
+      "parentId": "table:amunicja_i_inne_bitewne",
+      "category": "amunicja",
+      "fields": {
+        "Nazwa": "Bełt",
+        "Efekty dodatkowe": "30% szansy na złamanie po strzale",
+        "Cena": "15 miedziaków",
+        "Waga": "0,02 j."
+      },
+      "text": "30% szansy na złamanie po strzale",
+      "aliases": [
+        "bełt",
+        "amunicja",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:pocisk_proch_na_1_strzal",
+      "kind": "item",
+      "name": "Pocisk + Proch na 1 strzał",
+      "page": 489,
+      "parentId": "table:amunicja_i_inne_bitewne",
+      "category": "amunicja",
+      "fields": {
+        "Nazwa": "Pocisk + Proch na 1 strzał",
+        "Efekty dodatkowe": "Nie do wielokrotnego użycia.",
+        "Cena": "20 miedziaków",
+        "Waga": "0,02 j."
+      },
+      "text": "Nie do wielokrotnego użycia.",
+      "aliases": [
+        "pocisk + proch na 1 strzał",
+        "amunicja",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:garota",
+      "kind": "item",
+      "name": "Garota",
+      "page": 489,
+      "parentId": "table:amunicja_i_inne_bitewne",
+      "category": "amunicja",
+      "fields": {
+        "Nazwa": "Garota",
+        "Efekty dodatkowe": "Postać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” + 10 przeciwko „Wytrzymałości” celu. Jeśli cel go nie zda, zostaje wyciszony na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości -20 do szansy na test. 25% szansy na przerwanie po użyciu.",
+        "Cena": "1 srebra",
+        "Waga": "0,1 j."
+      },
+      "text": "Postać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” + 10 przeciwko „Wytrzymałości” celu. Jeśli cel go nie zda, zostaje wyciszony na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości -20 do szansy na test. 25% szansy na przerwanie po użyciu.",
+      "aliases": [
+        "garota",
+        "amunicja",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:pancerz_plytowy",
+      "kind": "table",
+      "name": "PANCERZ PŁYTOWY",
+      "page": 490,
+      "text": "PANCERZ PŁYTOWY\nNazwa\nGłowa\nTułów\nRęce\nNogi\n\nCena\n20 srebra\n30 srebra\n20 srebra\n20 srebra\n\nWaga\n0,7 j.\n2,8 j.\n2,1 j.\n1,4 j.",
+      "columns": [
+        "Nazwa",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Głowa",
+          "20 srebra",
+          "0,7 j."
+        ],
+        [
+          "Tułów",
+          "30 srebra",
+          "2,8 j."
+        ],
+        [
+          "Ręce",
+          "20 srebra",
+          "2,1 j."
+        ],
+        [
+          "Nogi",
+          "20 srebra",
+          "1,4 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:glowa",
+      "kind": "item",
+      "name": "Głowa",
+      "page": 490,
+      "parentId": "table:pancerz_plytowy",
+      "category": "pancerz płytowy",
+      "fields": {
+        "Nazwa": "Głowa",
+        "Cena": "20 srebra",
+        "Waga": "0,7 j."
+      },
+      "text": "Cena: 20 srebra; Waga: 0,7 j.",
+      "aliases": [
+        "głowa",
+        "pancerz płytowy",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:tulow",
+      "kind": "item",
+      "name": "Tułów",
+      "page": 490,
+      "parentId": "table:pancerz_plytowy",
+      "category": "pancerz płytowy",
+      "fields": {
+        "Nazwa": "Tułów",
+        "Cena": "30 srebra",
+        "Waga": "2,8 j."
+      },
+      "text": "Cena: 30 srebra; Waga: 2,8 j.",
+      "aliases": [
+        "tułów",
+        "pancerz płytowy",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:rece",
+      "kind": "item",
+      "name": "Ręce",
+      "page": 490,
+      "parentId": "table:pancerz_plytowy",
+      "category": "pancerz płytowy",
+      "fields": {
+        "Nazwa": "Ręce",
+        "Cena": "20 srebra",
+        "Waga": "2,1 j."
+      },
+      "text": "Cena: 20 srebra; Waga: 2,1 j.",
+      "aliases": [
+        "ręce",
+        "pancerz płytowy",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:nogi",
+      "kind": "item",
+      "name": "Nogi",
+      "page": 490,
+      "parentId": "table:pancerz_plytowy",
+      "category": "pancerz płytowy",
+      "fields": {
+        "Nazwa": "Nogi",
+        "Cena": "20 srebra",
+        "Waga": "1,4 j."
+      },
+      "text": "Cena: 20 srebra; Waga: 1,4 j.",
+      "aliases": [
+        "nogi",
+        "pancerz płytowy",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:pancerz_lekki",
+      "kind": "table",
+      "name": "PANCERZ LEKKI",
+      "page": 490,
+      "text": "PANCERZ LEKKI\nNazwa\nGłowa\nTułów\nRęce\nNogi\n\nCena\n15 srebra\n25 srebra\n15 srebra\n15 srebra\n\nWaga\n0,5 j.\n2 j.\n1,5 j.\n1 j.",
+      "columns": [
+        "Nazwa",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Głowa",
+          "15 srebra",
+          "0,5 j."
+        ],
+        [
+          "Tułów",
+          "25 srebra",
+          "2 j."
+        ],
+        [
+          "Ręce",
+          "15 srebra",
+          "1,5 j."
+        ],
+        [
+          "Nogi",
+          "15 srebra",
+          "1 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:glowa_2",
+      "kind": "item",
+      "name": "Głowa",
+      "page": 490,
+      "parentId": "table:pancerz_lekki",
+      "category": "pancerz lekki",
+      "fields": {
+        "Nazwa": "Głowa",
+        "Cena": "15 srebra",
+        "Waga": "0,5 j."
+      },
+      "text": "Cena: 15 srebra; Waga: 0,5 j.",
+      "aliases": [
+        "głowa",
+        "pancerz lekki",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:tulow_2",
+      "kind": "item",
+      "name": "Tułów",
+      "page": 490,
+      "parentId": "table:pancerz_lekki",
+      "category": "pancerz lekki",
+      "fields": {
+        "Nazwa": "Tułów",
+        "Cena": "25 srebra",
+        "Waga": "2 j."
+      },
+      "text": "Cena: 25 srebra; Waga: 2 j.",
+      "aliases": [
+        "tułów",
+        "pancerz lekki",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:rece_2",
+      "kind": "item",
+      "name": "Ręce",
+      "page": 490,
+      "parentId": "table:pancerz_lekki",
+      "category": "pancerz lekki",
+      "fields": {
+        "Nazwa": "Ręce",
+        "Cena": "15 srebra",
+        "Waga": "1,5 j."
+      },
+      "text": "Cena: 15 srebra; Waga: 1,5 j.",
+      "aliases": [
+        "ręce",
+        "pancerz lekki",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:nogi_2",
+      "kind": "item",
+      "name": "Nogi",
+      "page": 490,
+      "parentId": "table:pancerz_lekki",
+      "category": "pancerz lekki",
+      "fields": {
+        "Nazwa": "Nogi",
+        "Cena": "15 srebra",
+        "Waga": "1 j."
+      },
+      "text": "Cena: 15 srebra; Waga: 1 j.",
+      "aliases": [
+        "nogi",
+        "pancerz lekki",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:pancerz_skorzany",
+      "kind": "table",
+      "name": "PANCERZ SKÓRZANY",
+      "page": 490,
+      "text": "PANCERZ SKÓRZANY\nNazwa\nGłowa\nTułów\nRęce\nNogi\n\nCena\n12 srebra\n20 srebra\n12 srebra\n12 srebra\n\nWaga\n0,3 j.\n1,2 j.\n0,9 j.\n0,6 j.",
+      "columns": [
+        "Nazwa",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Głowa",
+          "12 srebra",
+          "0,3 j."
+        ],
+        [
+          "Tułów",
+          "20 srebra",
+          "1,2 j."
+        ],
+        [
+          "Ręce",
+          "12 srebra",
+          "0,9 j."
+        ],
+        [
+          "Nogi",
+          "12 srebra",
+          "0,6 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:glowa_3",
+      "kind": "item",
+      "name": "Głowa",
+      "page": 490,
+      "parentId": "table:pancerz_skorzany",
+      "category": "pancerz skórzany",
+      "fields": {
+        "Nazwa": "Głowa",
+        "Cena": "12 srebra",
+        "Waga": "0,3 j."
+      },
+      "text": "Cena: 12 srebra; Waga: 0,3 j.",
+      "aliases": [
+        "głowa",
+        "pancerz skórzany",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:tulow_3",
+      "kind": "item",
+      "name": "Tułów",
+      "page": 490,
+      "parentId": "table:pancerz_skorzany",
+      "category": "pancerz skórzany",
+      "fields": {
+        "Nazwa": "Tułów",
+        "Cena": "20 srebra",
+        "Waga": "1,2 j."
+      },
+      "text": "Cena: 20 srebra; Waga: 1,2 j.",
+      "aliases": [
+        "tułów",
+        "pancerz skórzany",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:rece_3",
+      "kind": "item",
+      "name": "Ręce",
+      "page": 490,
+      "parentId": "table:pancerz_skorzany",
+      "category": "pancerz skórzany",
+      "fields": {
+        "Nazwa": "Ręce",
+        "Cena": "12 srebra",
+        "Waga": "0,9 j."
+      },
+      "text": "Cena: 12 srebra; Waga: 0,9 j.",
+      "aliases": [
+        "ręce",
+        "pancerz skórzany",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:nogi_3",
+      "kind": "item",
+      "name": "Nogi",
+      "page": 490,
+      "parentId": "table:pancerz_skorzany",
+      "category": "pancerz skórzany",
+      "fields": {
+        "Nazwa": "Nogi",
+        "Cena": "12 srebra",
+        "Waga": "0,6 j."
+      },
+      "text": "Cena: 12 srebra; Waga: 0,6 j.",
+      "aliases": [
+        "nogi",
+        "pancerz skórzany",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:pancerz_z_tkaniny",
+      "kind": "table",
+      "name": "PANCERZ Z TKANINY",
+      "page": 490,
+      "text": "PANCERZ Z TKANINY\nNazwa\nGłowa\nTułów\nRęce\nNogi\n\nCena\n8 srebra\n12 srebra\n8 srebra\n8 srebra\n\nWaga\n0,1 j.\n0,4 j.\n0,3 j.\n0,2 j.",
+      "columns": [
+        "Nazwa",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Głowa",
+          "8 srebra",
+          "0,1 j."
+        ],
+        [
+          "Tułów",
+          "12 srebra",
+          "0,4 j."
+        ],
+        [
+          "Ręce",
+          "8 srebra",
+          "0,3 j."
+        ],
+        [
+          "Nogi",
+          "8 srebra",
+          "0,2 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:glowa_4",
+      "kind": "item",
+      "name": "Głowa",
+      "page": 490,
+      "parentId": "table:pancerz_z_tkaniny",
+      "category": "pancerz z tkaniny",
+      "fields": {
+        "Nazwa": "Głowa",
+        "Cena": "8 srebra",
+        "Waga": "0,1 j."
+      },
+      "text": "Cena: 8 srebra; Waga: 0,1 j.",
+      "aliases": [
+        "głowa",
+        "pancerz z tkaniny",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:tulow_4",
+      "kind": "item",
+      "name": "Tułów",
+      "page": 490,
+      "parentId": "table:pancerz_z_tkaniny",
+      "category": "pancerz z tkaniny",
+      "fields": {
+        "Nazwa": "Tułów",
+        "Cena": "12 srebra",
+        "Waga": "0,4 j."
+      },
+      "text": "Cena: 12 srebra; Waga: 0,4 j.",
+      "aliases": [
+        "tułów",
+        "pancerz z tkaniny",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:rece_4",
+      "kind": "item",
+      "name": "Ręce",
+      "page": 490,
+      "parentId": "table:pancerz_z_tkaniny",
+      "category": "pancerz z tkaniny",
+      "fields": {
+        "Nazwa": "Ręce",
+        "Cena": "8 srebra",
+        "Waga": "0,3 j."
+      },
+      "text": "Cena: 8 srebra; Waga: 0,3 j.",
+      "aliases": [
+        "ręce",
+        "pancerz z tkaniny",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:nogi_4",
+      "kind": "item",
+      "name": "Nogi",
+      "page": 490,
+      "parentId": "table:pancerz_z_tkaniny",
+      "category": "pancerz z tkaniny",
+      "fields": {
+        "Nazwa": "Nogi",
+        "Cena": "8 srebra",
+        "Waga": "0,2 j."
+      },
+      "text": "Cena: 8 srebra; Waga: 0,2 j.",
+      "aliases": [
+        "nogi",
+        "pancerz z tkaniny",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:zbroje_dla_wierzchowcow",
+      "kind": "table",
+      "name": "ZBROJE DLA WIERZCHOWCÓW",
+      "page": 490,
+      "text": "ZBROJE DLA WIERZCHOWCÓW\nNazwa\nCena\nWaga\nZbroja płytowa\n80 srebra\n7 j.\nZbroja lekka\n50 srebra\n5 j.\nZbroja skórzana\n35 srebra\n3 j.\nZbroja z tkaniny\n20 srebra\n1.5 j.\n3) Waga pancerzy noszonych w ekwipunku liczy się do Obciążenia, a podczas ich noszenia, nie dolicza się ich.\nsa",
+      "columns": [
+        "Nazwa",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Zbroja płytowa",
+          "80 srebra",
+          "7 j."
+        ],
+        [
+          "Zbroja lekka",
+          "50 srebra",
+          "5 j."
+        ],
+        [
+          "Zbroja skórzana",
+          "35 srebra",
+          "3 j."
+        ],
+        [
+          "Zbroja z tkaniny",
+          "20 srebra",
+          "1.5 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:zbroja_plytowa",
+      "kind": "item",
+      "name": "Zbroja płytowa",
+      "page": 490,
+      "parentId": "table:zbroje_dla_wierzchowcow",
+      "category": "zbroja wierzchowca",
+      "fields": {
+        "Nazwa": "Zbroja płytowa",
+        "Cena": "80 srebra",
+        "Waga": "7 j."
+      },
+      "text": "Cena: 80 srebra; Waga: 7 j.",
+      "aliases": [
+        "zbroja płytowa",
+        "zbroja wierzchowca",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:zbroja_lekka",
+      "kind": "item",
+      "name": "Zbroja lekka",
+      "page": 490,
+      "parentId": "table:zbroje_dla_wierzchowcow",
+      "category": "zbroja wierzchowca",
+      "fields": {
+        "Nazwa": "Zbroja lekka",
+        "Cena": "50 srebra",
+        "Waga": "5 j."
+      },
+      "text": "Cena: 50 srebra; Waga: 5 j.",
+      "aliases": [
+        "zbroja lekka",
+        "zbroja wierzchowca",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:zbroja_skorzana",
+      "kind": "item",
+      "name": "Zbroja skórzana",
+      "page": 490,
+      "parentId": "table:zbroje_dla_wierzchowcow",
+      "category": "zbroja wierzchowca",
+      "fields": {
+        "Nazwa": "Zbroja skórzana",
+        "Cena": "35 srebra",
+        "Waga": "3 j."
+      },
+      "text": "Cena: 35 srebra; Waga: 3 j.",
+      "aliases": [
+        "zbroja skórzana",
+        "zbroja wierzchowca",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:zbroja_z_tkaniny",
+      "kind": "item",
+      "name": "Zbroja z tkaniny",
+      "page": 490,
+      "parentId": "table:zbroje_dla_wierzchowcow",
+      "category": "zbroja wierzchowca",
+      "fields": {
+        "Nazwa": "Zbroja z tkaniny",
+        "Cena": "20 srebra",
+        "Waga": "1.5 j."
+      },
+      "text": "Cena: 20 srebra; Waga: 1.5 j.",
+      "aliases": [
+        "zbroja z tkaniny",
+        "zbroja wierzchowca",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:tarcze_3",
+      "kind": "table",
+      "name": "TARCZE (3)",
+      "page": 490,
+      "text": "TARCZE (3)\nNazwa\nCena\nWaga\nTarcza Improwizowana\n5 srebra\n0,2 j.\n(10% na „Blok”)\nTarcza (15% na „Blok”)\n20 srebra\n0,4 j.\n3) Korzystanie z Tarczy możliwe jest tylko, jeśli postać posiada odpowiednią zdolność pasywną.",
+      "columns": [
+        "Nazwa",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Tarcza Improwizowana (10% na „Blok”)",
+          "5 srebra",
+          "0,2 j."
+        ],
+        [
+          "Tarcza (15% na „Blok”)",
+          "20 srebra",
+          "0,4 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:tarcza_improwizowana_10_na_blok",
+      "kind": "item",
+      "name": "Tarcza Improwizowana (10% na „Blok”)",
+      "page": 490,
+      "parentId": "table:tarcze_3",
+      "category": "tarcza",
+      "fields": {
+        "Nazwa": "Tarcza Improwizowana (10% na „Blok”)",
+        "Cena": "5 srebra",
+        "Waga": "0,2 j."
+      },
+      "text": "Cena: 5 srebra; Waga: 0,2 j.",
+      "aliases": [
+        "tarcza improwizowana (10% na „blok”)",
+        "tarcza",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:tarcza_15_na_blok",
+      "kind": "item",
+      "name": "Tarcza (15% na „Blok”)",
+      "page": 490,
+      "parentId": "table:tarcze_3",
+      "category": "tarcza",
+      "fields": {
+        "Nazwa": "Tarcza (15% na „Blok”)",
+        "Cena": "20 srebra",
+        "Waga": "0,4 j."
+      },
+      "text": "Cena: 20 srebra; Waga: 0,4 j.",
+      "aliases": [
+        "tarcza (15% na „blok”)",
+        "tarcza",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:artykuly_niebitewne",
+      "kind": "table",
+      "name": "ARTYKUŁY NIEBITEWNE",
+      "page": 490,
+      "text": "",
+      "columns": [
+        "Nazwa",
+        "Cena",
+        "Efekt",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Lina [10 metrów]",
+          "2 srebra",
+          "To jest lina.",
+          "0,5 j."
+        ],
+        [
+          "Pochodnia",
+          "1 srebra",
+          "Pochodnię można zapalić. Wymaga rzutu na umiejętność „Sztuka Przetrwania”.",
+          "0,5 j."
+        ],
+        [
+          "Wędka",
+          "5 srebra",
+          "Zwiększa szansę na sukces „Sztuki Przetrwania” przy łowieniu ryb o 30.",
+          "1 j."
+        ],
+        [
+          "Krzesiwo",
+          "3 srebra",
+          "Zwiększa szansę na sukces „Sztuki Przetrwania” przy próbie rozpalenia ognia o 30.",
+          "0,5 j."
+        ],
+        [
+          "Instrument muzyczny",
+          "+/- 10 srebra",
+          "Do ustalenia z Mistrzem Gry.",
+          "+/- 1j."
+        ],
+        [
+          "Antałek Gorzelnika",
+          "10 srebra",
+          "Interesujący Antałek dla prawdziwego miłośnika alkoholu. Ma pojemność do 10 litrów cieczy.",
+          "1 j. [liczone bez trunku]"
+        ],
+        [
+          "1 litr „sikacza” do Antałka",
+          "50 miedziaków",
+          "Nie najlepsze, ale klepie!",
+          "0,5 j."
+        ],
+        [
+          "Luneta",
+          "12 srebra",
+          "Pozwala obserwować lokacje oraz istoty ze znacznie większej odległości.",
+          "0,5 j."
+        ],
+        [
+          "Bandaże",
+          "1 srebra",
+          "Zwiększa szansę na sukces „Medycyny i Pierwszej Pomocy” w celu Zabezpieczenia Rany lub Leczenia Ran o 30. Zużywa się.",
+          "0,1 j."
+        ],
+        [
+          "Wytrych",
+          "4 srebra",
+          "Wyspecjalizowane narzędzie do otwierania zamków. Dodatkowo zwiększa szansę na sukces „Otwierania zamków” o 10. Łamie się przy rzucie w zakresie 92-100.",
+          "0,2 j."
+        ],
+        [
+          "Zestaw do makijażu",
+          "10 srebra",
+          "Pozwala upiększyć twarz lub podszyć się pod inną osobę. Skuteczność charakteryzacji ocenia Mistrz Gry. Zestaw zawiera 10 użyć.",
+          "1 j."
+        ],
+        [
+          "Zestaw wspinaczkowy",
+          "25 srebra",
+          "Zestaw zawiera haki, czekany oraz zaczepy. Zwiększa szansę na sukces umiejętności wykorzystywanych do wspinaczki o 30. Można połączyć z liną, aby znacznie zwiększyć bezpieczeństwo wspinania.",
+          "1 j."
+        ],
+        [
+          "Zestaw do pisania",
+          "5 srebra",
+          "Zawiera 20 stron pergaminu, kałamarz z atramentem z zapasem na zapisanie 20 stron oraz pióro.",
+          "0,5 j."
+        ],
+        [
+          "Śpiwór",
+          "5 srebra",
+          "Wygodniejszy niż spanie na ziemi. Śpiwory specjalistyczne (dostosowane do specyficznych klimatów) kosztują 10 srebra i ważą 0,5 j. więcej.",
+          "0,5 j."
+        ],
+        [
+          "Namiot",
+          "30 srebra",
+          "Dobrze mieć dach nad głową. Namioty specjalistyczne (dostosowane do specyficznych klimatów) kosztują 45 srebra i ważą 1,5 j. więcej.",
+          "1,5 j."
+        ]
+      ],
+      "pageEnd": 491,
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:lina_10_metrow",
+      "kind": "item",
+      "name": "Lina [10 metrów]",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Lina [10 metrów]",
+        "Cena": "2 srebra",
+        "Efekt": "To jest lina.",
+        "Waga": "0,5 j."
+      },
+      "text": "To jest lina.",
+      "aliases": [
+        "lina [10 metrów]",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:pochodnia",
+      "kind": "item",
+      "name": "Pochodnia",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Pochodnia",
+        "Cena": "1 srebra",
+        "Efekt": "Pochodnię można zapalić. Wymaga rzutu na umiejętność „Sztuka Przetrwania”.",
+        "Waga": "0,5 j."
+      },
+      "text": "Pochodnię można zapalić. Wymaga rzutu na umiejętność „Sztuka Przetrwania”.",
+      "aliases": [
+        "pochodnia",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:wedka",
+      "kind": "item",
+      "name": "Wędka",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Wędka",
+        "Cena": "5 srebra",
+        "Efekt": "Zwiększa szansę na sukces „Sztuki Przetrwania” przy łowieniu ryb o 30.",
+        "Waga": "1 j."
+      },
+      "text": "Zwiększa szansę na sukces „Sztuki Przetrwania” przy łowieniu ryb o 30.",
+      "aliases": [
+        "wędka",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:krzesiwo",
+      "kind": "item",
+      "name": "Krzesiwo",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Krzesiwo",
+        "Cena": "3 srebra",
+        "Efekt": "Zwiększa szansę na sukces „Sztuki Przetrwania” przy próbie rozpalenia ognia o 30.",
+        "Waga": "0,5 j."
+      },
+      "text": "Zwiększa szansę na sukces „Sztuki Przetrwania” przy próbie rozpalenia ognia o 30.",
+      "aliases": [
+        "krzesiwo",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:instrument_muzyczny",
+      "kind": "item",
+      "name": "Instrument muzyczny",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Instrument muzyczny",
+        "Cena": "+/- 10 srebra",
+        "Efekt": "Do ustalenia z Mistrzem Gry.",
+        "Waga": "+/- 1j."
+      },
+      "text": "Do ustalenia z Mistrzem Gry.",
+      "aliases": [
+        "instrument muzyczny",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:antalek_gorzelnika",
+      "kind": "item",
+      "name": "Antałek Gorzelnika",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Antałek Gorzelnika",
+        "Cena": "10 srebra",
+        "Efekt": "Interesujący Antałek dla prawdziwego miłośnika alkoholu. Ma pojemność do 10 litrów cieczy.",
+        "Waga": "1 j. [liczone bez trunku]"
+      },
+      "text": "Interesujący Antałek dla prawdziwego miłośnika alkoholu. Ma pojemność do 10 litrów cieczy.",
+      "aliases": [
+        "antałek gorzelnika",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1_litr_sikacza_do_antalka",
+      "kind": "item",
+      "name": "1 litr „sikacza” do Antałka",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "1 litr „sikacza” do Antałka",
+        "Cena": "50 miedziaków",
+        "Efekt": "Nie najlepsze, ale klepie!",
+        "Waga": "0,5 j."
+      },
+      "text": "Nie najlepsze, ale klepie!",
+      "aliases": [
+        "1 litr „sikacza” do antałka",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:luneta",
+      "kind": "item",
+      "name": "Luneta",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Luneta",
+        "Cena": "12 srebra",
+        "Efekt": "Pozwala obserwować lokacje oraz istoty ze znacznie większej odległości.",
+        "Waga": "0,5 j."
+      },
+      "text": "Pozwala obserwować lokacje oraz istoty ze znacznie większej odległości.",
+      "aliases": [
+        "luneta",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:bandaze",
+      "kind": "item",
+      "name": "Bandaże",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Bandaże",
+        "Cena": "1 srebra",
+        "Efekt": "Zwiększa szansę na sukces „Medycyny i Pierwszej Pomocy” w celu Zabezpieczenia Rany lub Leczenia Ran o 30. Zużywa się.",
+        "Waga": "0,1 j."
+      },
+      "text": "Zwiększa szansę na sukces „Medycyny i Pierwszej Pomocy” w celu Zabezpieczenia Rany lub Leczenia Ran o 30. Zużywa się.",
+      "aliases": [
+        "bandaże",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:wytrych",
+      "kind": "item",
+      "name": "Wytrych",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Wytrych",
+        "Cena": "4 srebra",
+        "Efekt": "Wyspecjalizowane narzędzie do otwierania zamków. Dodatkowo zwiększa szansę na sukces „Otwierania zamków” o 10. Łamie się przy rzucie w zakresie 92-100.",
+        "Waga": "0,2 j."
+      },
+      "text": "Wyspecjalizowane narzędzie do otwierania zamków. Dodatkowo zwiększa szansę na sukces „Otwierania zamków” o 10. Łamie się przy rzucie w zakresie 92-100.",
+      "aliases": [
+        "wytrych",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:zestaw_do_makijazu",
+      "kind": "item",
+      "name": "Zestaw do makijażu",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Zestaw do makijażu",
+        "Cena": "10 srebra",
+        "Efekt": "Pozwala upiększyć twarz lub podszyć się pod inną osobę. Skuteczność charakteryzacji ocenia Mistrz Gry. Zestaw zawiera 10 użyć.",
+        "Waga": "1 j."
+      },
+      "text": "Pozwala upiększyć twarz lub podszyć się pod inną osobę. Skuteczność charakteryzacji ocenia Mistrz Gry. Zestaw zawiera 10 użyć.",
+      "aliases": [
+        "zestaw do makijażu",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:zestaw_wspinaczkowy",
+      "kind": "item",
+      "name": "Zestaw wspinaczkowy",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Zestaw wspinaczkowy",
+        "Cena": "25 srebra",
+        "Efekt": "Zestaw zawiera haki, czekany oraz zaczepy. Zwiększa szansę na sukces umiejętności wykorzystywanych do wspinaczki o 30. Można połączyć z liną, aby znacznie zwiększyć bezpieczeństwo wspinania.",
+        "Waga": "1 j."
+      },
+      "text": "Zestaw zawiera haki, czekany oraz zaczepy. Zwiększa szansę na sukces umiejętności wykorzystywanych do wspinaczki o 30. Można połączyć z liną, aby znacznie zwiększyć bezpieczeństwo wspinania.",
+      "aliases": [
+        "zestaw wspinaczkowy",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:zestaw_do_pisania",
+      "kind": "item",
+      "name": "Zestaw do pisania",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Zestaw do pisania",
+        "Cena": "5 srebra",
+        "Efekt": "Zawiera 20 stron pergaminu, kałamarz z atramentem z zapasem na zapisanie 20 stron oraz pióro.",
+        "Waga": "0,5 j."
+      },
+      "text": "Zawiera 20 stron pergaminu, kałamarz z atramentem z zapasem na zapisanie 20 stron oraz pióro.",
+      "aliases": [
+        "zestaw do pisania",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:spiwor",
+      "kind": "item",
+      "name": "Śpiwór",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Śpiwór",
+        "Cena": "5 srebra",
+        "Efekt": "Wygodniejszy niż spanie na ziemi. Śpiwory specjalistyczne (dostosowane do specyficznych klimatów) kosztują 10 srebra i ważą 0,5 j. więcej.",
+        "Waga": "0,5 j."
+      },
+      "text": "Wygodniejszy niż spanie na ziemi. Śpiwory specjalistyczne (dostosowane do specyficznych klimatów) kosztują 10 srebra i ważą 0,5 j. więcej.",
+      "aliases": [
+        "śpiwór",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:namiot",
+      "kind": "item",
+      "name": "Namiot",
+      "page": 490,
+      "parentId": "table:artykuly_niebitewne",
+      "category": "ekwipunek",
+      "fields": {
+        "Nazwa": "Namiot",
+        "Cena": "30 srebra",
+        "Efekt": "Dobrze mieć dach nad głową. Namioty specjalistyczne (dostosowane do specyficznych klimatów) kosztują 45 srebra i ważą 1,5 j. więcej.",
+        "Waga": "1,5 j."
+      },
+      "text": "Dobrze mieć dach nad głową. Namioty specjalistyczne (dostosowane do specyficznych klimatów) kosztują 45 srebra i ważą 1,5 j. więcej.",
+      "aliases": [
+        "namiot",
+        "ekwipunek",
+        "sklep",
+        "cena",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:artykuly_spozywcze",
+      "kind": "table",
+      "name": "ARTYKUŁY SPOŻYWCZE",
+      "page": 491,
+      "text": "",
+      "columns": [
+        "Nazwa",
+        "Cena",
+        "Efekt",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Mąka",
+          "3 miedziaki",
+          "Stanowi składnik do przepisów w Księdze Kucharskiej.",
+          "0,05 j."
+        ],
+        [
+          "Jajko",
+          "2 miedziaki/sztuka",
+          "Stanowi składnik do przepisów w Księdze Kucharskiej. Po podstawowej obróbce (bez wymaganego przepisu), 10 jajek zapewnia pokarm na 1 dzień.",
+          "0,05 j."
+        ],
+        [
+          "Kakao",
+          "2 miedziaki",
+          "Stanowi składnik do przepisów w Księdze Kucharskiej.",
+          "0,05 j."
+        ],
+        [
+          "Prowiant na 1 dzień",
+          "25 miedziaków",
+          "Generyczny, suchy prowiant. Zapewnia pokarm na 1 dzień.",
+          "0,1 j."
+        ],
+        [
+          "Chleb",
+          "12 miedziaków",
+          "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+          "0,1 j."
+        ],
+        [
+          "Ser",
+          "25-90 miedziaków",
+          "Zapewnia pokarm na 1 dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej. Wykwintne, starzone Sery mogą wywołać efekt dodatkowy „Wykwintnego, Dojrzewającego Sera” [do decyzji MG].",
+          "0,1 j."
+        ],
+        [
+          "Miód",
+          "40 miedziaków",
+          "Zapewnia pokarm na 1 dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+          "0,1 j."
+        ],
+        [
+          "Warzywa/Owoce",
+          "10 miedziaków",
+          "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej. Tracą zdatność do spożycia po 3 dniach bez warunków konserwujących.",
+          "0,1 j."
+        ],
+        [
+          "Czekolada",
+          "20 miedziaków",
+          "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+          "0,1 j."
+        ],
+        [
+          "1 porcja surowego mięsa",
+          "8 miedziaków",
+          "Stanowi 1 porcję pokarmu dla Zwierzęcego Towarzysza. Zwierzak powinien otrzymywać 3 takie porcje na dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+          "0,05 j."
+        ],
+        [
+          "Porcja pokarmu dla Zwierzęcego Towarzysza",
+          "8 miedziaków",
+          "Generyczny prowiant dla towarzysza. Zawiera pojedynczą porcję pokarmu. Zwierzak powinien otrzymać 3 takie porcje na dzień.",
+          "0,05 j."
+        ],
+        [
+          "Butelka piwa",
+          "20 miedziaków – 2 srebra",
+          "Wypicie 2 butelek wywołuje test na mocną głowę.",
+          "0,5 j."
+        ],
+        [
+          "Butelka wina",
+          "1-4 srebra",
+          "Wypicie wywołuje test na mocną głowę.",
+          "0,5 j."
+        ],
+        [
+          "Butelka destylatu",
+          "3-7 srebra",
+          "Wywołuje 1/4 zawartości wywołuje test na mocną głowę.",
+          "0,5 j."
+        ],
+        [
+          "Antałek Gorzelnika",
+          "10 srebra",
+          "Interesujący Antałek dla prawdziwego miłośnika alkoholu. Ma pojemność do 10 litrów cieczy.",
+          "1 j. [liczone bez trunku]"
+        ],
+        [
+          "1 litr „sikacza” do Antałka",
+          "50 miedziaków",
+          "Nie najlepsze, ale klepie!",
+          "0,5 j."
+        ]
+      ],
+      "pageEnd": 492,
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:maka",
+      "kind": "item",
+      "name": "Mąka",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Mąka",
+        "Cena": "3 miedziaki",
+        "Efekt": "Stanowi składnik do przepisów w Księdze Kucharskiej.",
+        "Waga": "0,05 j."
+      },
+      "text": "Stanowi składnik do przepisów w Księdze Kucharskiej.",
+      "aliases": [
+        "mąka",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:jajko",
+      "kind": "item",
+      "name": "Jajko",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Jajko",
+        "Cena": "2 miedziaki/sztuka",
+        "Efekt": "Stanowi składnik do przepisów w Księdze Kucharskiej. Po podstawowej obróbce (bez wymaganego przepisu), 10 jajek zapewnia pokarm na 1 dzień.",
+        "Waga": "0,05 j."
+      },
+      "text": "Stanowi składnik do przepisów w Księdze Kucharskiej. Po podstawowej obróbce (bez wymaganego przepisu), 10 jajek zapewnia pokarm na 1 dzień.",
+      "aliases": [
+        "jajko",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:kakao",
+      "kind": "item",
+      "name": "Kakao",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Kakao",
+        "Cena": "2 miedziaki",
+        "Efekt": "Stanowi składnik do przepisów w Księdze Kucharskiej.",
+        "Waga": "0,05 j."
+      },
+      "text": "Stanowi składnik do przepisów w Księdze Kucharskiej.",
+      "aliases": [
+        "kakao",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:prowiant_na_1_dzien",
+      "kind": "item",
+      "name": "Prowiant na 1 dzień",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Prowiant na 1 dzień",
+        "Cena": "25 miedziaków",
+        "Efekt": "Generyczny, suchy prowiant. Zapewnia pokarm na 1 dzień.",
+        "Waga": "0,1 j."
+      },
+      "text": "Generyczny, suchy prowiant. Zapewnia pokarm na 1 dzień.",
+      "aliases": [
+        "prowiant na 1 dzień",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:chleb",
+      "kind": "item",
+      "name": "Chleb",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Chleb",
+        "Cena": "12 miedziaków",
+        "Efekt": "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+        "Waga": "0,1 j."
+      },
+      "text": "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+      "aliases": [
+        "chleb",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:ser",
+      "kind": "item",
+      "name": "Ser",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Ser",
+        "Cena": "25-90 miedziaków",
+        "Efekt": "Zapewnia pokarm na 1 dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej. Wykwintne, starzone Sery mogą wywołać efekt dodatkowy „Wykwintnego, Dojrzewającego Sera” [do decyzji MG].",
+        "Waga": "0,1 j."
+      },
+      "text": "Zapewnia pokarm na 1 dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej. Wykwintne, starzone Sery mogą wywołać efekt dodatkowy „Wykwintnego, Dojrzewającego Sera” [do decyzji MG].",
+      "aliases": [
+        "ser",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:miod",
+      "kind": "item",
+      "name": "Miód",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Miód",
+        "Cena": "40 miedziaków",
+        "Efekt": "Zapewnia pokarm na 1 dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+        "Waga": "0,1 j."
+      },
+      "text": "Zapewnia pokarm na 1 dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+      "aliases": [
+        "miód",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:warzywa_owoce",
+      "kind": "item",
+      "name": "Warzywa/Owoce",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Warzywa/Owoce",
+        "Cena": "10 miedziaków",
+        "Efekt": "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej. Tracą zdatność do spożycia po 3 dniach bez warunków konserwujących.",
+        "Waga": "0,1 j."
+      },
+      "text": "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej. Tracą zdatność do spożycia po 3 dniach bez warunków konserwujących.",
+      "aliases": [
+        "warzywa/owoce",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:czekolada",
+      "kind": "item",
+      "name": "Czekolada",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Czekolada",
+        "Cena": "20 miedziaków",
+        "Efekt": "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+        "Waga": "0,1 j."
+      },
+      "text": "Zapewnia pokarm na 0,5 dnia. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+      "aliases": [
+        "czekolada",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1_porcja_surowego_miesa",
+      "kind": "item",
+      "name": "1 porcja surowego mięsa",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "1 porcja surowego mięsa",
+        "Cena": "8 miedziaków",
+        "Efekt": "Stanowi 1 porcję pokarmu dla Zwierzęcego Towarzysza. Zwierzak powinien otrzymywać 3 takie porcje na dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+        "Waga": "0,05 j."
+      },
+      "text": "Stanowi 1 porcję pokarmu dla Zwierzęcego Towarzysza. Zwierzak powinien otrzymywać 3 takie porcje na dzień. Stanowi też składnik do przepisów w Księdze Kucharskiej.",
+      "aliases": [
+        "1 porcja surowego mięsa",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:porcja_pokarmu_dla_zwierzecego_towarzysza",
+      "kind": "item",
+      "name": "Porcja pokarmu dla Zwierzęcego Towarzysza",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Porcja pokarmu dla Zwierzęcego Towarzysza",
+        "Cena": "8 miedziaków",
+        "Efekt": "Generyczny prowiant dla towarzysza. Zawiera pojedynczą porcję pokarmu. Zwierzak powinien otrzymać 3 takie porcje na dzień.",
+        "Waga": "0,05 j."
+      },
+      "text": "Generyczny prowiant dla towarzysza. Zawiera pojedynczą porcję pokarmu. Zwierzak powinien otrzymać 3 takie porcje na dzień.",
+      "aliases": [
+        "porcja pokarmu dla zwierzęcego towarzysza",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:butelka_piwa",
+      "kind": "item",
+      "name": "Butelka piwa",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Butelka piwa",
+        "Cena": "20 miedziaków – 2 srebra",
+        "Efekt": "Wypicie 2 butelek wywołuje test na mocną głowę.",
+        "Waga": "0,5 j."
+      },
+      "text": "Wypicie 2 butelek wywołuje test na mocną głowę.",
+      "aliases": [
+        "butelka piwa",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:butelka_wina",
+      "kind": "item",
+      "name": "Butelka wina",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Butelka wina",
+        "Cena": "1-4 srebra",
+        "Efekt": "Wypicie wywołuje test na mocną głowę.",
+        "Waga": "0,5 j."
+      },
+      "text": "Wypicie wywołuje test na mocną głowę.",
+      "aliases": [
+        "butelka wina",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:butelka_destylatu",
+      "kind": "item",
+      "name": "Butelka destylatu",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Butelka destylatu",
+        "Cena": "3-7 srebra",
+        "Efekt": "Wywołuje 1/4 zawartości wywołuje test na mocną głowę.",
+        "Waga": "0,5 j."
+      },
+      "text": "Wywołuje 1/4 zawartości wywołuje test na mocną głowę.",
+      "aliases": [
+        "butelka destylatu",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:antalek_gorzelnika_2",
+      "kind": "item",
+      "name": "Antałek Gorzelnika",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "Antałek Gorzelnika",
+        "Cena": "10 srebra",
+        "Efekt": "Interesujący Antałek dla prawdziwego miłośnika alkoholu. Ma pojemność do 10 litrów cieczy.",
+        "Waga": "1 j. [liczone bez trunku]"
+      },
+      "text": "Interesujący Antałek dla prawdziwego miłośnika alkoholu. Ma pojemność do 10 litrów cieczy.",
+      "aliases": [
+        "antałek gorzelnika",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1_litr_sikacza_do_antalka_2",
+      "kind": "item",
+      "name": "1 litr „sikacza” do Antałka",
+      "page": 491,
+      "parentId": "table:artykuly_spozywcze",
+      "category": "żywność",
+      "fields": {
+        "Nazwa": "1 litr „sikacza” do Antałka",
+        "Cena": "50 miedziaków",
+        "Efekt": "Nie najlepsze, ale klepie!",
+        "Waga": "0,5 j."
+      },
+      "text": "Nie najlepsze, ale klepie!",
+      "aliases": [
+        "1 litr „sikacza” do antałka",
+        "żywność",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:materialy",
+      "kind": "table",
+      "name": "MATERIAŁY",
+      "page": 492,
+      "text": "",
+      "columns": [
+        "Nazwa",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "1x Żółty Proch",
+          "50 miedziaków",
+          "0,02 j."
+        ],
+        [
+          "1x Pył Magiczny",
+          "20 srebra",
+          "0,02 j."
+        ],
+        [
+          "1x Kryształ Magiczny",
+          "3 złota",
+          "0,5 j."
+        ],
+        [
+          "1x Serce Magii",
+          "100 złota",
+          "1 j."
+        ],
+        [
+          "1x Miedź",
+          "10 srebra",
+          "0,25 j."
+        ],
+        [
+          "1x Żelazo",
+          "25 srebra",
+          "0,25 j."
+        ],
+        [
+          "1x Korzeń Ziemny",
+          "8 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Zioło Pokoju",
+          "12 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Korzeń Życiodajny",
+          "10 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Dusichwast",
+          "8 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Róg Wrzośca",
+          "12 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Sine Ziele",
+          "15 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Królewski Mago-Kwiat",
+          "25 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Dziki Żelazno-Kwiat",
+          "30 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Płatki Marzeń",
+          "25 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Felwzrost",
+          "35 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Krew Królów",
+          "45 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Słoneczna Trawa",
+          "50 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Lisi Kwiat",
+          "45 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Złoty Kolec",
+          "55 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Czubek Lodowy",
+          "30 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Ognik Kwiecisty",
+          "30 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Fioletowy Lotos",
+          "30 srebra",
+          "0,05 j."
+        ],
+        [
+          "1x Duchowy Grzyb",
+          "25 srebra",
+          "0,05 j."
+        ]
+      ],
+      "pageEnd": 493,
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:1x_zolty_proch",
+      "kind": "item",
+      "name": "1x Żółty Proch",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Żółty Proch",
+        "Cena": "50 miedziaków",
+        "Waga": "0,02 j."
+      },
+      "text": "Cena: 50 miedziaków; Waga: 0,02 j.",
+      "aliases": [
+        "1x żółty proch",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_pyl_magiczny",
+      "kind": "item",
+      "name": "1x Pył Magiczny",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Pył Magiczny",
+        "Cena": "20 srebra",
+        "Waga": "0,02 j."
+      },
+      "text": "Cena: 20 srebra; Waga: 0,02 j.",
+      "aliases": [
+        "1x pył magiczny",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_krysztal_magiczny",
+      "kind": "item",
+      "name": "1x Kryształ Magiczny",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Kryształ Magiczny",
+        "Cena": "3 złota",
+        "Waga": "0,5 j."
+      },
+      "text": "Cena: 3 złota; Waga: 0,5 j.",
+      "aliases": [
+        "1x kryształ magiczny",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_serce_magii",
+      "kind": "item",
+      "name": "1x Serce Magii",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Serce Magii",
+        "Cena": "100 złota",
+        "Waga": "1 j."
+      },
+      "text": "Cena: 100 złota; Waga: 1 j.",
+      "aliases": [
+        "1x serce magii",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_miedz",
+      "kind": "item",
+      "name": "1x Miedź",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Miedź",
+        "Cena": "10 srebra",
+        "Waga": "0,25 j."
+      },
+      "text": "Cena: 10 srebra; Waga: 0,25 j.",
+      "aliases": [
+        "1x miedź",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_zelazo",
+      "kind": "item",
+      "name": "1x Żelazo",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Żelazo",
+        "Cena": "25 srebra",
+        "Waga": "0,25 j."
+      },
+      "text": "Cena: 25 srebra; Waga: 0,25 j.",
+      "aliases": [
+        "1x żelazo",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_korzen_ziemny",
+      "kind": "item",
+      "name": "1x Korzeń Ziemny",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Korzeń Ziemny",
+        "Cena": "8 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 8 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x korzeń ziemny",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_ziolo_pokoju",
+      "kind": "item",
+      "name": "1x Zioło Pokoju",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Zioło Pokoju",
+        "Cena": "12 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 12 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x zioło pokoju",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_korzen_zyciodajny",
+      "kind": "item",
+      "name": "1x Korzeń Życiodajny",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Korzeń Życiodajny",
+        "Cena": "10 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 10 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x korzeń życiodajny",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_dusichwast",
+      "kind": "item",
+      "name": "1x Dusichwast",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Dusichwast",
+        "Cena": "8 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 8 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x dusichwast",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_rog_wrzosca",
+      "kind": "item",
+      "name": "1x Róg Wrzośca",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Róg Wrzośca",
+        "Cena": "12 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 12 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x róg wrzośca",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_sine_ziele",
+      "kind": "item",
+      "name": "1x Sine Ziele",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Sine Ziele",
+        "Cena": "15 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 15 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x sine ziele",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_krolewski_mago_kwiat",
+      "kind": "item",
+      "name": "1x Królewski Mago-Kwiat",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Królewski Mago-Kwiat",
+        "Cena": "25 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 25 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x królewski mago-kwiat",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_dziki_zelazno_kwiat",
+      "kind": "item",
+      "name": "1x Dziki Żelazno-Kwiat",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Dziki Żelazno-Kwiat",
+        "Cena": "30 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 30 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x dziki żelazno-kwiat",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_platki_marzen",
+      "kind": "item",
+      "name": "1x Płatki Marzeń",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Płatki Marzeń",
+        "Cena": "25 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 25 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x płatki marzeń",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_felwzrost",
+      "kind": "item",
+      "name": "1x Felwzrost",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Felwzrost",
+        "Cena": "35 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 35 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x felwzrost",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_krew_krolow",
+      "kind": "item",
+      "name": "1x Krew Królów",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Krew Królów",
+        "Cena": "45 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 45 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x krew królów",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_sloneczna_trawa",
+      "kind": "item",
+      "name": "1x Słoneczna Trawa",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Słoneczna Trawa",
+        "Cena": "50 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 50 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x słoneczna trawa",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_lisi_kwiat",
+      "kind": "item",
+      "name": "1x Lisi Kwiat",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Lisi Kwiat",
+        "Cena": "45 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 45 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x lisi kwiat",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_zloty_kolec",
+      "kind": "item",
+      "name": "1x Złoty Kolec",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Złoty Kolec",
+        "Cena": "55 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 55 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x złoty kolec",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_czubek_lodowy",
+      "kind": "item",
+      "name": "1x Czubek Lodowy",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Czubek Lodowy",
+        "Cena": "30 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 30 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x czubek lodowy",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_ognik_kwiecisty",
+      "kind": "item",
+      "name": "1x Ognik Kwiecisty",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Ognik Kwiecisty",
+        "Cena": "30 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 30 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x ognik kwiecisty",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_fioletowy_lotos",
+      "kind": "item",
+      "name": "1x Fioletowy Lotos",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Fioletowy Lotos",
+        "Cena": "30 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 30 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x fioletowy lotos",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:1x_duchowy_grzyb",
+      "kind": "item",
+      "name": "1x Duchowy Grzyb",
+      "page": 492,
+      "parentId": "table:materialy",
+      "category": "materiał",
+      "fields": {
+        "Nazwa": "1x Duchowy Grzyb",
+        "Cena": "25 srebra",
+        "Waga": "0,05 j."
+      },
+      "text": "Cena: 25 srebra; Waga: 0,05 j.",
+      "aliases": [
+        "1x duchowy grzyb",
+        "materiał",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:urzadzenia_technologiczne",
+      "kind": "table",
+      "name": "URZĄDZENIA TECHNOLOGICZNE",
+      "page": 493,
+      "text": "4)Zasięg rzutu równy jest 5+1/20 STR jednostek. Szansa na trafienie to 60+poziom rzucającego",
+      "columns": [
+        "Nazwa",
+        "Opis",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Granat (4)",
+          "d8+3 obrażeń przy trafieniu",
+          "12 srebra",
+          "0,25 j."
+        ],
+        [
+          "Flara",
+          "Odsłania ukryte istoty na obszarze (5). Zasięg: 10 j.",
+          "10 srebra",
+          "0,25 j."
+        ],
+        [
+          "Bomba Miedziowa",
+          "Zadaje 2d20+8 obrażeń na obszarze (7). Wymaga podpalenia lontu. Detonacja po 0,5 tury + 0,5 tury za 3 metry lontu",
+          "2 złota",
+          "10 j."
+        ],
+        [
+          "Lont",
+          "3 metry lontu",
+          "1 srebra",
+          "0,1 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:granat_4",
+      "kind": "item",
+      "name": "Granat (4)",
+      "page": 493,
+      "parentId": "table:urzadzenia_technologiczne",
+      "category": "urządzenie",
+      "fields": {
+        "Nazwa": "Granat (4)",
+        "Opis": "d8+3 obrażeń przy trafieniu",
+        "Cena": "12 srebra",
+        "Waga": "0,25 j."
+      },
+      "text": "d8+3 obrażeń przy trafieniu",
+      "aliases": [
+        "granat (4)",
+        "urządzenie",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:flara",
+      "kind": "item",
+      "name": "Flara",
+      "page": 493,
+      "parentId": "table:urzadzenia_technologiczne",
+      "category": "urządzenie",
+      "fields": {
+        "Nazwa": "Flara",
+        "Opis": "Odsłania ukryte istoty na obszarze (5). Zasięg: 10 j.",
+        "Cena": "10 srebra",
+        "Waga": "0,25 j."
+      },
+      "text": "Odsłania ukryte istoty na obszarze (5). Zasięg: 10 j.",
+      "aliases": [
+        "flara",
+        "urządzenie",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:bomba_miedziowa",
+      "kind": "item",
+      "name": "Bomba Miedziowa",
+      "page": 493,
+      "parentId": "table:urzadzenia_technologiczne",
+      "category": "urządzenie",
+      "fields": {
+        "Nazwa": "Bomba Miedziowa",
+        "Opis": "Zadaje 2d20+8 obrażeń na obszarze (7). Wymaga podpalenia lontu. Detonacja po 0,5 tury + 0,5 tury za 3 metry lontu",
+        "Cena": "2 złota",
+        "Waga": "10 j."
+      },
+      "text": "Zadaje 2d20+8 obrażeń na obszarze (7). Wymaga podpalenia lontu. Detonacja po 0,5 tury + 0,5 tury za 3 metry lontu",
+      "aliases": [
+        "bomba miedziowa",
+        "urządzenie",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:lont",
+      "kind": "item",
+      "name": "Lont",
+      "page": 493,
+      "parentId": "table:urzadzenia_technologiczne",
+      "category": "urządzenie",
+      "fields": {
+        "Nazwa": "Lont",
+        "Opis": "3 metry lontu",
+        "Cena": "1 srebra",
+        "Waga": "0,1 j."
+      },
+      "text": "3 metry lontu",
+      "aliases": [
+        "lont",
+        "urządzenie",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:gadzety_gadzetonu_dodatek",
+      "kind": "table",
+      "name": "GADŻETY GADŻETONU [Dodatek]",
+      "page": 493,
+      "text": "",
+      "columns": [
+        "Nazwa",
+        "Opis",
+        "Cena",
+        "Waga"
+      ],
+      "rows": [
+        [
+          "Telefon [Stacjonarny]",
+          "Pozwala dzwonić na inne telefony.",
+          "10 srebra",
+          "3 j."
+        ],
+        [
+          "Radiostacja [Mobilna]",
+          "Może służyć do nadawania sygnałów i wiadomości do innych radiostacji. Musi być podłączona do pojazdu.",
+          "50 srebra",
+          "4 j."
+        ],
+        [
+          "Radiostacja [Stacjonarna]",
+          "Może służyć do nadawania sygnałów i wiadomości do innych radiostacji.",
+          "30 srebra",
+          "10 j."
+        ],
+        [
+          "Motorower [Wierzchowiec]",
+          "Z. ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej. Może udźwignąć istoty małe i średnie [o zbliżonej łącznej masie do 200 kg – 2 miejsca siedzące]. Udźwig na sprzęt to 7 j. Kondycja: niewyczerpana",
+          "8 złota",
+          "20 j."
+        ],
+        [
+          "Samochód",
+          "Zasięg ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Udźwig na sprzęt to 20 j. Kondycja: niewyczerpana",
+          "16 złota",
+          "80 j."
+        ]
+      ],
+      "aliases": [
+        "sklep",
+        "cennik",
+        "przedmioty",
+        "ekwipunek"
+      ]
+    },
+    {
+      "id": "item:telefon_stacjonarny",
+      "kind": "item",
+      "name": "Telefon [Stacjonarny]",
+      "page": 493,
+      "parentId": "table:gadzety_gadzetonu_dodatek",
+      "category": "gadżet",
+      "fields": {
+        "Nazwa": "Telefon [Stacjonarny]",
+        "Opis": "Pozwala dzwonić na inne telefony.",
+        "Cena": "10 srebra",
+        "Waga": "3 j."
+      },
+      "text": "Pozwala dzwonić na inne telefony.",
+      "aliases": [
+        "telefon [stacjonarny]",
+        "gadżet",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:radiostacja_mobilna",
+      "kind": "item",
+      "name": "Radiostacja [Mobilna]",
+      "page": 493,
+      "parentId": "table:gadzety_gadzetonu_dodatek",
+      "category": "gadżet",
+      "fields": {
+        "Nazwa": "Radiostacja [Mobilna]",
+        "Opis": "Może służyć do nadawania sygnałów i wiadomości do innych radiostacji. Musi być podłączona do pojazdu.",
+        "Cena": "50 srebra",
+        "Waga": "4 j."
+      },
+      "text": "Może służyć do nadawania sygnałów i wiadomości do innych radiostacji. Musi być podłączona do pojazdu.",
+      "aliases": [
+        "radiostacja [mobilna]",
+        "gadżet",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:radiostacja_stacjonarna",
+      "kind": "item",
+      "name": "Radiostacja [Stacjonarna]",
+      "page": 493,
+      "parentId": "table:gadzety_gadzetonu_dodatek",
+      "category": "gadżet",
+      "fields": {
+        "Nazwa": "Radiostacja [Stacjonarna]",
+        "Opis": "Może służyć do nadawania sygnałów i wiadomości do innych radiostacji.",
+        "Cena": "30 srebra",
+        "Waga": "10 j."
+      },
+      "text": "Może służyć do nadawania sygnałów i wiadomości do innych radiostacji.",
+      "aliases": [
+        "radiostacja [stacjonarna]",
+        "gadżet",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:motorower_wierzchowiec",
+      "kind": "item",
+      "name": "Motorower [Wierzchowiec]",
+      "page": 493,
+      "parentId": "table:gadzety_gadzetonu_dodatek",
+      "category": "gadżet",
+      "fields": {
+        "Nazwa": "Motorower [Wierzchowiec]",
+        "Opis": "Z. ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej. Może udźwignąć istoty małe i średnie [o zbliżonej łącznej masie do 200 kg – 2 miejsca siedzące]. Udźwig na sprzęt to 7 j. Kondycja: niewyczerpana",
+        "Cena": "8 złota",
+        "Waga": "20 j."
+      },
+      "text": "Z. ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej. Może udźwignąć istoty małe i średnie [o zbliżonej łącznej masie do 200 kg – 2 miejsca siedzące]. Udźwig na sprzęt to 7 j. Kondycja: niewyczerpana",
+      "aliases": [
+        "motorower [wierzchowiec]",
+        "gadżet",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "item:samochod",
+      "kind": "item",
+      "name": "Samochód",
+      "page": 493,
+      "parentId": "table:gadzety_gadzetonu_dodatek",
+      "category": "gadżet",
+      "fields": {
+        "Nazwa": "Samochód",
+        "Opis": "Zasięg ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Udźwig na sprzęt to 20 j. Kondycja: niewyczerpana",
+        "Cena": "16 złota",
+        "Waga": "80 j."
+      },
+      "text": "Zasięg ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Udźwig na sprzęt to 20 j. Kondycja: niewyczerpana",
+      "aliases": [
+        "samochód",
+        "gadżet",
+        "sklep",
+        "cena",
+        "ekwipunek",
+        "przedmiot"
+      ]
+    },
+    {
+      "id": "table:ataki_podstawowe_i_zdolnosci_typu_uderzenie",
+      "kind": "table",
+      "name": "Ataki podstawowe i zdolności typu „Uderzenie”",
+      "page": 494,
+      "text": "Ataki podstawowe i zdolności typu „Uderzenie”\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPostać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona.\nPostać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu.\nPostać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu zwiększone o 2. Musi wykonać darmowy test na „Wytrzymałość”, lub zostanie Ogłuszona na 1 turę.",
+      "columns": [
+        "Rzut",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "92-95",
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPostać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona.\nPostać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu.\nPostać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu zwiększone o 2. Musi\nwykonać darmowy test na „Wytrzymałość”, lub zostanie Ogłuszona na 1 turę."
+        ],
+        [
+          "96-97",
+          ""
+        ],
+        [
+          "98-99",
+          ""
+        ],
+        [
+          "100",
+          ""
+        ]
+      ],
+      "aliases": [
+        "walka",
+        "atak",
+        "uderzenie",
+        "wzmocnienie",
+        "obrażenia"
+      ]
+    },
+    {
+      "id": "table:strzaly_podstawowe_i_zdolnosci_typu_strzal",
+      "kind": "table",
+      "name": "Strzały podstawowe i zdolności typu „Strzał”",
+      "page": 494,
+      "text": "Strzały podstawowe i zdolności typu „Strzał”\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPostać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona.\nPostać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela w swoją część ciała i sam otrzymuje obrażenia.\nPróbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela on sobie w nogę i sam otrzymuje obrażenia. Siła strzału powoduje, że broń uderza strzelającego w głowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę.",
+      "columns": [
+        "Rzut",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "92-95",
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPostać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona.\nPostać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie\nma żadnych sojuszników, przyjmujemy, że strzela w swoją część ciała i sam otrzymuje obrażenia.\nPróbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego\ncelu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że\nstrzela on sobie w nogę i sam otrzymuje obrażenia. Siła strzału powoduje, że broń uderza strzelającego w\ngłowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę."
+        ],
+        [
+          "96-97",
+          ""
+        ],
+        [
+          "98-99",
+          ""
+        ],
+        [
+          "100",
+          ""
+        ]
+      ],
+      "aliases": [
+        "walka",
+        "strzał",
+        "dystans",
+        "wzmocnienie",
+        "obrażenia"
+      ]
+    },
+    {
+      "id": "table:zdolnosci_typu_pocisk_natychmiastowe_i_przywolanie",
+      "kind": "table",
+      "name": "Zdolności typu „Pocisk”, „Natychmiastowe” i „Przywołanie”",
+      "page": 494,
+      "text": "Zdolności typu „Pocisk”, „Natychmiastowe” i „Przywołanie”\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Postać otrzymuje również obrażenia prawdziwe o wartości 1d4+1 (związane z utratą kontroli nad niebezpieczną Energią).\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią).\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d8+2/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę.",
+      "columns": [
+        "Rzut",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "92-95",
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Postać otrzymuje również\nobrażenia prawdziwe o wartości 1d4+1 (związane z utratą kontroli nad niebezpieczną Energią).\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia\nprawdziwe o wartości 1d6+1/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią).\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia\nprawdziwe o wartości 1d8+2/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Musi\nzdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
+        ],
+        [
+          "96-97",
+          ""
+        ],
+        [
+          "98-99",
+          ""
+        ],
+        [
+          "100",
+          ""
+        ]
+      ],
+      "aliases": [
+        "czar",
+        "pocisk",
+        "magia",
+        "wzmocnienie",
+        "obrażenia"
+      ]
+    },
+    {
+      "id": "table:zdolnosci_typu_wzmocnienie_wzmocnienie_ataku_i_wzmocnienie_strzalu",
+      "kind": "table",
+      "name": "Zdolności typu „Wzmocnienie”, „Wzmocnienie Ataku” i „Wzmocnienie Strzału”",
+      "page": 494,
+      "text": "Zdolności typu „Wzmocnienie”, „Wzmocnienie Ataku” i „Wzmocnienie Strzału”\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności.\nBohater zużywa wszystkie punkty Energii. Szansa na jego kolejną akcję zmniejsza się o 20.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Szansa na jego kolejną akcję zmniejsza się o 20. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1. Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę.",
+      "columns": [
+        "Rzut",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "92-95",
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności.\nBohater zużywa wszystkie punkty Energii. Szansa na jego kolejną akcję zmniejsza się o 20.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Szansa na jego kolejną akcję\nzmniejsza się o 20. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1. Musi zdać darmowy test na\n„Koncentrację” lub zostanie ogłuszony na 1 turę."
+        ],
+        [
+          "96-97",
+          ""
+        ],
+        [
+          "98-99",
+          ""
+        ],
+        [
+          "100",
+          ""
+        ]
+      ],
+      "aliases": [
+        "buff",
+        "wzmocnienie",
+        "premia",
+        "bonus"
+      ]
+    },
+    {
+      "id": "table:akcje_reakcji",
+      "kind": "table",
+      "name": "Akcje reakcji",
+      "page": 494,
+      "text": "Akcje reakcji\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPewne niepowodzenie. Obrażenia od akcji wywołującej tę reakcję są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień].\nPewne niepowodzenie. Wszelkie obrażenia jakie postać otrzymuje do początku swojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień].\nPewne niepowodzenie. Obrażenia jakie otrzymujesz do początku twojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Musisz zdać darmowy test na „Koncentrację”/„Wytrzymałość” lub zostaniesz ogłuszony na 1 turę.",
+      "columns": [
+        "Rzut",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "92-95",
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPewne niepowodzenie. Obrażenia od akcji wywołującej tę reakcję są zwiększone do 150% [może się\nkumulować z obrażeniami krytycznymi trafień].\nPewne niepowodzenie. Wszelkie obrażenia jakie postać otrzymuje do początku swojej następnej tury są\nzwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień].\nPewne niepowodzenie. Obrażenia jakie otrzymujesz do początku twojej następnej tury są zwiększone do\n150% [może się kumulować z obrażeniami krytycznymi trafień]. Musisz zdać darmowy test na\n„Koncentrację”/„Wytrzymałość” lub zostaniesz ogłuszony na 1 turę."
+        ],
+        [
+          "96-97",
+          ""
+        ],
+        [
+          "98-99",
+          ""
+        ],
+        [
+          "100",
+          ""
+        ]
+      ],
+      "aliases": [
+        "reakcja",
+        "walka",
+        "kontratak",
+        "akcja"
+      ]
+    },
+    {
+      "id": "table:tabele_szalenstwa",
+      "kind": "table",
+      "name": "Tabele szaleństwa",
+      "page": 495,
+      "text": "TABELE SZALEŃSTWA\nTYP TESTU\n\nSZANSA NA\nPUNKTY\nSZANSA NA\nPRZYKŁADY\nZDANIE TESTU SZALEŃSTWA\nRACJONALIZACJĘ SYTUACJI\nSZALEŃSTWA PRZY PORAŻCE\n\nTest łatwy\n(Mroczne Myśli)\n\nSPT + 15\n\n1d4\n\nINT-10\n\nTest średni\n(Trauma)\n\nSPT\n\n2d4\n\nINT\n\nTest trudny\n(Paszcza\nSzaleństwa!)\n\nSPT - 15\n\n3d4\n\nINT+10\n\nBycie świadkiem\nniewytłumaczalnej\nsytuacji;\nBycie ofiarą zdrady;\nUjrzenie mrocznych\nwizji;\nŚmierć członka\ndrużyny lub\nukochanej osoby;\nUjrzenie po raz\npierwszy\nPrzedwiecznej Istoty\nŚmierć wszystkich\npozostałych\nczłonków drużyny;\nWalka z istotą boską;\nStanie naprzeciwko\narmii Demonów",
+      "columns": [
+        "Typ testu",
+        "Szansa na zdanie testu",
+        "Punkty szaleństwa przy porażce",
+        "Szansa na racjonalizację",
+        "Przykłady sytuacji"
+      ],
+      "rows": [
+        [
+          "Test łatwy (Mroczne Myśli)",
+          "SPT + 15",
+          "1d4",
+          "INT-10",
+          "Bycie świadkiem niewytłumaczalnej sytuacji; Bycie ofiarą zdrady; Ujrzenie mrocznych wizji;"
+        ],
+        [
+          "Test średni (Trauma)",
+          "SPT",
+          "2d4",
+          "INT",
+          "Śmierć członka drużyny lub ukochanej osoby; Ujrzenie po raz pierwszy Przedwiecznej Istoty"
+        ],
+        [
+          "Test trudny (Paszcza Szaleństwa!)",
+          "SPT - 15",
+          "3d4",
+          "INT+10",
+          "Śmierć wszystkich pozostałych członków drużyny; Walka z istotą boską; Stanie naprzeciwko armii Demonów"
+        ]
+      ],
+      "aliases": [
+        "szaleństwo",
+        "obłęd",
+        "psychika",
+        "fobia",
+        "mania"
+      ]
+    },
+    {
+      "id": "rule:tabele_szalenstwa:zasady",
+      "kind": "rule",
+      "name": "Zasady testów szaleństwa",
+      "page": 495,
+      "text": "Jeśli podczas Testu Szaleństwo spowodowanego przez czynnik zewnętrzny uzyskałeś 4 punkty Szaleństwa lub więcej, musisz wykonać rzut na Racjonalizację. Jeśli zdasz go, zyskujesz Fobię (rzut z tabeli lub fobię określoną przez Mistrza Gry).\nFobie nie wpływają bezpośrednio na mechanikę, lecz w przypadku wystąpienia drastycznego czynnika, wobec którego Bohater odczuwa irracjonalny lęk, Mistrz Gry może poprosić o test na Odwagę z odpowiednim modyfikatorem.\nKiedy postać po raz pierwszy osiąga wartość Szaleństwa równą 33 lub więcej, zyskuje ona Manię.\nMożliwy jest rzut z tabeli, lecz proponowane jest uzgodnienie swojego stanu z Mistrzem Gry i wybranie czegoś, czego odgrywanie będzie interesujące dla Gracza.\nKiedy postać po raz pierwszy osiąga wartość Szaleństwa równą 66 lub więcej, zyskuje ona 2 Manie lub 1 chorobę psychiczną (do uzgodnienia z Mistrzem Gry).\nUmysł, który doznał w swoim życiu doznał wielu traum, staje się mniej podatny na koszmary kryjące się na świecie. Za każde 50 punkty Szaleństwa, Bohater rzuca na test Szaleństwa dodatkową kością d100, po czym wybiera wiążący wyników.\nNie istnieje górny limit wartości Szaleństwa, istotny jest natomiast Próg Obłędu [PO].\nJego bazowa wartość wynosi 100, lecz może być ona zwiększona – na przykład w wyniku mutacji.\nPrzy osiągnięciu Progu Obłędu, Bohater gubi się w odmętach swojego szaleństwa. Postać zyskuje efekt pasywny „Obłęd”. Świat w zmysłach obłąkanego może różnić się od rzeczywistości. Jeśli jego Szaleństwo spadnie poniżej wartości PO, traci go.\nObłęd (pasywna) – szansa na sukces wszystkich akcji Bohatera spada o 5+wartość Punktów Szaleństwa powyżej PO.\nKrytyczne niepowodzenie testu na Odwagę może wywołać test na Szaleństwo. Rzut w zakresie 92-95 wywołuje Test łatwy, 96-99 wywołuje Test średni, natomiast o wartości 100 – Test trudny."
+    },
+    {
+      "id": "table:przykladowe_fobie",
+      "kind": "table",
+      "name": "Przykładowe fobie",
+      "page": 496,
+      "text": "",
+      "columns": [
+        "Lp.",
+        "Fobia"
+      ],
+      "rows": [
+        [
+          "1",
+          "Ablutofobia: lęk przed myciem i kąpielami"
+        ],
+        [
+          "2",
+          "Akrofobia: lęk wysokości"
+        ],
+        [
+          "3",
+          "Aerofobia: lęk przed lataniem"
+        ],
+        [
+          "4",
+          "Agorafobia: lęk przed otwartą przestrzenią"
+        ],
+        [
+          "5",
+          "Androfobia: lęk przed mężczyznami"
+        ],
+        [
+          "6",
+          "Arachnofobia: lęk przed pająkami"
+        ],
+        [
+          "7",
+          "Astrafobia: lęk przed błyskawicami"
+        ],
+        [
+          "8",
+          "Atefobia: lęk przed ruinami"
+        ],
+        [
+          "9",
+          "Balistofobia: lęk przed pociskami i kulami"
+        ],
+        [
+          "10",
+          "Basofobia: lęk przed upadkiem"
+        ],
+        [
+          "11",
+          "Botanofobia: lęk przed roślinami"
+        ],
+        [
+          "12",
+          "Cheimafobia: lęk przed zimnem"
+        ],
+        [
+          "13",
+          "Dementofobia: lęk przed szaleństwem"
+        ],
+        [
+          "14",
+          "Demonofobia: lęk przed demonami"
+        ],
+        [
+          "15",
+          "Demofobia: lęk przed tłumami"
+        ],
+        [
+          "16",
+          "Disposofobia: lęk przed wyrzucaniem rzeczy"
+        ],
+        [
+          "17",
+          "Ejsoptrofobia: lęk przed odbiciem w lustrze"
+        ],
+        [
+          "18",
+          "Eklezjofobia: lęk przed miejscami kultu                  sprawowania ważnego stanowiska"
+        ],
+        [
+          "19",
+          "Entofobia: lęk przed owadami"
+        ],
+        [
+          "20",
+          "Fasmofobia: lęk przed duchami i zjawami"
+        ],
+        [
+          "21",
+          "Gerontofobia: lęk przed starymi i starością"
+        ],
+        [
+          "22",
+          "Gynofobia: lęk przed kobietami"
+        ],
+        [
+          "23",
+          "Hemofobia: lęk przed krwią"
+        ],
+        [
+          "24",
+          "Hamartofobia: lęk przed zgrzeszeniem"
+        ],
+        [
+          "25",
+          "Hafefobia: lęk przed dotykiem"
+        ],
+        [
+          "26",
+          "Herpetofobia: lęk przed gadami"
+        ],
+        [
+          "27",
+          "Hoplofobia: lęk przed bronią palną"
+        ],
+        [
+          "28",
+          "Hydrofobia: lęk przed wodą"
+        ],
+        [
+          "29",
+          "Ksenofobia: lęk przed obcymi/ cudzoziemcami"
+        ],
+        [
+          "30",
+          "Ligirofobia: lęk przed głośnymi dźwiękami"
+        ],
+        [
+          "31",
+          "Mechanofobia: lęk przed maszynami"
+        ],
+        [
+          "32",
+          "Megalofobia: lęk przed dużymi rzeczami / istotami"
+        ],
+        [
+          "33",
+          "Mikrofobia: lęk przed małymi rzeczami / istotami                                             melodii"
+        ],
+        [
+          "34",
+          "Mizofobia: lęk przed brudem, zanieczyszczeniami                                   historii"
+        ],
+        [
+          "35",
+          "Monofobia: lęk przed samotnością"
+        ],
+        [
+          "36",
+          "Myksofobia: lęk przed śluzem                         wszystkiego lub konkretnej grupy / osoby"
+        ],
+        [
+          "37",
+          "Nekrofobia: lęk przed istotami martwymi"
+        ],
+        [
+          "38",
+          "Ornitofobia: lęk przed ptakami                       (zdarzeń, myśli itp.) np. przez zapisywanie ich"
+        ],
+        [
+          "39",
+          "Parazytofobia: lęk przed pasożytami"
+        ],
+        [
+          "40",
+          "Pirofobia: lęk przed ogniem                          maski / zasłaniania twarzy"
+        ],
+        [
+          "41",
+          "Potofobia: lęk przed alkoholem"
+        ],
+        [
+          "42",
+          "Rabdofobia: lęk przed magią"
+        ],
+        [
+          "43",
+          "Selenofobia: lęk przed księżycem                     śmiertelnej klątwy"
+        ],
+        [
+          "44",
+          "Skotofobia: lęk przed ciemnością"
+        ],
+        [
+          "45",
+          "Wikkafobia: lęk przed czarownikami / czarami"
+        ]
+      ],
+      "aliases": [
+        "strach",
+        "szaleństwo",
+        "obłęd",
+        "lęk"
+      ]
+    },
+    {
+      "id": "table:przykladowe_manie",
+      "kind": "table",
+      "name": "Przykładowe manie",
+      "page": 496,
+      "text": "",
+      "columns": [
+        "Lp.",
+        "Mania"
+      ],
+      "rows": [
+        [
+          "1",
+          "Ablutomania: kompulsywne mycie się"
+        ],
+        [
+          "2",
+          "Aboulomania: niezdolność decydowania"
+        ],
+        [
+          "3",
+          "Achluomania: zamiłowanie do ciemności"
+        ],
+        [
+          "4",
+          "Agatomania: patologiczna uprzejmość"
+        ],
+        [
+          "5",
+          "Aichmomania: obsesja na punkcie ostrzy"
+        ],
+        [
+          "6",
+          "Algomania: obsesja na punkcie bólu"
+        ],
+        [
+          "7",
+          "Amenomania: irracjonalna wesołość"
+        ],
+        [
+          "8",
+          "Antomania: obsesja na punkcie kwiatów"
+        ],
+        [
+          "9",
+          "Asotikomania: obsesyjne wydawanie pieniędzy"
+        ],
+        [
+          "10",
+          "Bibliomania: obsesja na punkcie czytania"
+        ],
+        [
+          "11",
+          "Cheimatomania: anormalna miłość do zimna"
+        ],
+        [
+          "12",
+          "Daknomania: obsesja na punkcie zabijania"
+        ],
+        [
+          "13",
+          "Dikemania: obsesyjna potrzeba sprawiedliwości"
+        ],
+        [
+          "14",
+          "Dipsomania: potrzeba ciągłego picia alkoholu"
+        ],
+        [
+          "15",
+          "Egomania: skrajny egocentryzm"
+        ],
+        [
+          "16",
+          "Ekdemomania: obsesyjna potrzeba wędrówek"
+        ],
+        [
+          "17",
+          "Empleomania: nienasycona potrzeba"
+        ],
+        [
+          "18",
+          "Episteomania: nienasycona potrzeba wiedzy"
+        ],
+        [
+          "19",
+          "Fotomania: patologiczna miłość do światła"
+        ],
+        [
+          "20",
+          "Hemartomania: przekonanie o byciu grzesznym"
+        ],
+        [
+          "21",
+          "Hoplomania: miłość do broni palnej"
+        ],
+        [
+          "22",
+          "Hydromania: irracjonalna potrzeba picia wody"
+        ],
+        [
+          "23",
+          "Ikonomania: obsesja na punkcie portretów"
+        ],
+        [
+          "24",
+          "Kallomania : obsesja na punkcie własnej urody"
+        ],
+        [
+          "25",
+          "Klazomania: kompulsja wydawania okrzyków"
+        ],
+        [
+          "26",
+          "Kleptomania: potrzeba dokonywania kradzieży"
+        ],
+        [
+          "27",
+          "Koloromania: obsesja na punkcie danego koloru"
+        ],
+        [
+          "28",
+          "Ksenomania: obsesja na punkcie obcych"
+        ],
+        [
+          "29",
+          "Linonomania: obsesja na punkcie lin i sznurów"
+        ],
+        [
+          "30",
+          "Lipemania: skłonność do napadów melancholii"
+        ],
+        [
+          "31",
+          "Mania zadawania pytań"
+        ],
+        [
+          "32",
+          "Melomania: obsesja na punkcie muzyki /"
+        ],
+        [
+          "33",
+          "Mitomania: patologiczne wyolbrzymianie"
+        ],
+        [
+          "34",
+          "Mizomania: obsesyjna nienawiść wobec"
+        ],
+        [
+          "35",
+          "Notomania: przymus utrwalania wszystkiego"
+        ],
+        [
+          "36",
+          "Personamania: kompulsja ciągłego noszenia"
+        ],
+        [
+          "37",
+          "Piromania: obsesja zaprószania ognia"
+        ],
+        [
+          "38",
+          "Tanatomania: przekonanie, że padło się ofiarą"
+        ],
+        [
+          "39",
+          "Teomania: przekonanie o własnej boskości"
+        ],
+        [
+          "40",
+          "Wikkamania: obsesja na punkcie magii"
+        ]
+      ],
+      "aliases": [
+        "szaleństwo",
+        "obłęd",
+        "obsesja"
+      ]
+    },
+    {
+      "id": "rule:suplement_wierzchowcow:slowa_kluczowe",
+      "kind": "rule",
+      "name": "Słowa kluczowe",
+      "page": 497,
+      "text": "Słowa kluczowe\nWierzchowiec\nWierzchowcem może zostać każda chętna istota o rozmiarze większym od jeźdźca. Wyjątkiem są postacie rozmiaru dużego, które mogą dosiadać duże wierzchowce. Warunkiem skutecznego dosiadania jakiejkolwiek istoty, jest posiadanie wykupionej umiejętności „Jeździectwo (1)”. Jeździec zawsze ma pełną kontrolę nad wierzchowcem i dzieli z nim inicjatywę, chyba że inaczej uzna mistrz gry. Wierzchowcem nie może zostać postać kontrolowana przez innego gracza."
+    },
+    {
+      "id": "rule:spadanie_z_wierzchowca",
+      "kind": "rule",
+      "name": "Spadanie z wierzchowca",
+      "page": 497,
+      "text": "Spadanie z wierzchowca\nWiele czynników może doprowadzić do sytuacji w której postać spada z wierzchowca. W takim momencie bohater może wykonać darmowy test na „Jeździectwo”. Sukces testu pozwala bezpiecznie wylądować na ziemi, na wybranym przez siebie polu obok wierzchowca (generuje ataki okazji). W\nprzypadku porażki lub niewykonania testu, jeździec spada obok konia w kierunku determinowanym przez rozpatrzenie rzutu kością d12, zgodnie z tarczą zegara (generuje ataki okazji). Upadek dodatkowo skutkuje otrzymaniem 1d4+1 obrażeń prawdziwych oraz powaleniem postaci."
+    },
+    {
+      "id": "rule:panika",
+      "kind": "rule",
+      "name": "Panika",
+      "page": 497,
+      "text": "Panika\nWierzchowiec na skutek niepowodzenia w teście na Odwagę, może zacząć uciekać w panice (Efekt:\n„Strach”). Przerażony wierzchowiec zaczyna uciekać natychmiast kiedy nadchodzi jego inicjatywa, nawet jeżeli dzieli ją z ujeżdżającą go postiacią. Jeździec spada z wierzchowca w momencie, kiedy przerażony wierzchowiec podejmuje pierwszy ruch. Szansa na bezpieczne lądowanie w takiej sytaucji, jest zmniejszona o 10."
+    },
+    {
+      "id": "rule:wchodzenie_i_schodzenie_z_wierzchowca",
+      "kind": "rule",
+      "name": "Wchodzenie i schodzenie z wierzchowca",
+      "page": 497,
+      "text": "Wchodzenie i schodzenie z wierzchowca\nWejście na wierzchowca zajmuje 1 turę, a zejście z niego 0,5. Są to akcje typu translokacja, generujące ataki okazji. Obie akcje można przyśpieszyć o 0,5 tury podejmując test na „Jeździectwo”. Od momentu wejścia na wierzchowca, zajmuje on razem z jeźdźcem to samo pole. Porażka w teście skutkuje spadnięciem z wierzchowca, bez możliwości bezpiecznego lądowania."
+    },
+    {
+      "id": "rule:pancerz",
+      "kind": "rule",
+      "name": "Pancerz",
+      "page": 497,
+      "text": "Pancerz\nKażdy z wierzchowców może nosić pancerz odpowiedni dla swojego typu. Zdjęcie lub nałożenie dowolnej zbroi na wierzchowca zajmuje 10 minut. Dopasowany i poprawnie nałożony pancerz, nie wlicza się do limitu obciążenia wierzchowca. W przeciwieństwie do standardowych pancerzy, zbroja wierzchowca nie dzieli się na części, jak i nie może być konwencjonalnie zaklinana."
+    },
+    {
+      "id": "rule:zasady_walki_na_wierzchowcu",
+      "kind": "rule",
+      "name": "Zasady walki na wierzchowcu",
+      "page": 497,
+      "text": "Zasady walki na wierzchowcu"
+    },
+    {
+      "id": "rule:wydawanie_polecen_wierzchowcowi",
+      "kind": "rule",
+      "name": "Wydawanie poleceń wierzchowcowi",
+      "page": 497,
+      "text": "Wydawanie poleceń wierzchowcowi\nDosiadany wierzchowiec nie podejmuje żadnych akcji, dopóki nie otrzyma polecenia od dosiadającej go postaci, może jednak normalnie korzystać z akcji reakcji. Jeździec może poświęcić 0,5 tury aby wydać polecenia wierzchowcowi. Jest to pewna akcja typu „inne”, po której wierzchowiec natychmiast wykorzystuje swoją pełną turę na dowolne akcje. Poleceń nie można wydawać więcej niż 1 raz na turę."
+    },
+    {
+      "id": "rule:statystyki_wierzchowca",
+      "kind": "rule",
+      "name": "Statystyki wierzchowca",
+      "page": 497,
+      "text": "Statystyki wierzchowca\nWierzchowiec posiada własne statystyki których używa do wykonywania swoich akcji oraz reakcji.\nWierzchowiec posiada własny limit reakcji niezależny od reakcji jeźdźca."
+    },
+    {
+      "id": "rule:szarza",
+      "kind": "rule",
+      "name": "Szarża",
+      "page": 497,
+      "text": "Szarża\nPierwszy atak podstawowy lub zdolność typu „Uderzenie” jeźdźca wykonane po biegu lub szarży wierzchowca, liczą się jako akcja typu „Szarża”, pod warunkiem, że Bieg lub Szarża i atak zostały wykonane w tej samej turze."
+    },
+    {
+      "id": "rule:wierzchowiec_otrzymuje_obrazenia",
+      "kind": "rule",
+      "name": "Wierzchowiec otrzymuje obrażenia",
+      "page": 498,
+      "text": "Wierzchowiec otrzymuje obrażenia\nZa każdym razem, kiedy wierzchowiec otrzymuje obrażenia, musi zdać test na Odwagę lub wpaść w panikę. Utrata przytomnności lub śmierć wierzchowca skutkuje spadnięciem jeźdźca, a test na bezpieczne lądowanie jest trudniejszy o 20."
+    },
+    {
+      "id": "rule:przesuniecie_jezdzca_lub_wierzchowca",
+      "kind": "rule",
+      "name": "Przesunięcie jeźdźca lub wierzchowca",
+      "page": 498,
+      "text": "Przesunięcie jeźdźca lub wierzchowca\nPrzesunięcie wierzchowca lub jeźdźca nie rozdziela ich ruchu, więc przesuwają się razem. Jeśli przesunięcie ma odbyć się na 3 lub więcej jednostek, wówczas jeździec spada po przebyciu całego dystansu. (zgodnie z zasadami spisanymi w sekcji „Spadanie z wierzchowca”)."
+    },
+    {
+      "id": "rule:ataki_wierzchowca",
+      "kind": "rule",
+      "name": "Ataki wierzchowca",
+      "page": 498,
+      "text": "Ataki wierzchowca\nAtakujący wierzchowiec jak i jeździec wytrącają się nawzajem z równowagi. Próba wykonania akcji ofensywnej przez wierzchowca zmniejsza szansę na sukces wszystkich akcji ofensywnych jeźdźca w tej turze o 30. Efekt działa również na ataki wierzchowca po próbie ataku jeźdźca."
+    },
+    {
+      "id": "rule:jezdziec_celem_akcji_ofensywnej",
+      "kind": "rule",
+      "name": "Jeździec celem akcji ofensywnej",
+      "page": 498,
+      "text": "Jeździec celem akcji ofensywnej\nPostać na wierzchowcu może normalnie wykonywać reakcje, jednak w przypadku Uniku - nie przemieszcza się oraz wykonuje Unik z karą o wartości -20. Jeżeli wskutek ataku jeździec straci przytomność, wierzchowiec musi zdać test na odwagę lub wpaść w panikę."
+    },
+    {
+      "id": "rule:umiejetnosci_obszarowe",
+      "kind": "rule",
+      "name": "Umiejętności obszarowe",
+      "page": 498,
+      "text": "Umiejętności obszarowe\nJeżeli zarówno jeździec jak i wierzchowiec staną się celem ataku obszarowego, jeździec otrzymuje pełne obrażenia, natomiast wierzchowiec jedynie połowę."
+    },
+    {
+      "id": "rule:zasady_walki_na_zwierzecym_towarzyszu",
+      "kind": "rule",
+      "name": "Zasady walki na zwierzęcym towarzyszu",
+      "page": 498,
+      "text": "Zasady walki na zwierzęcym towarzyszu"
+    },
+    {
+      "id": "rule:zwierzecy_towarzysz_jako_wierzchowiec",
+      "kind": "rule",
+      "name": "Zwierzęcy towarzysz jako wierzchowiec",
+      "page": 498,
+      "text": "Zwierzęcy towarzysz jako wierzchowiec\nWyjątkowe połączenie pomiędzy zwierzęcym towarzyszem, a jego właścicielem pozwala im na bardziej efektywną komunikacje. Zwierzęcy towarzysz jest uznawany za wierzchowca, jednak ani jego, ani Jeźdźca nie obejmują zasady walki na wierzchowcu, zamiast tego stosują się zasady wymienione w tej sekcji."
+    },
+    {
+      "id": "rule:wydawanie_polecen_zwierzecemu_towarzyszowi",
+      "kind": "rule",
+      "name": "Wydawanie poleceń zwierzęcemu towarzyszowi",
+      "page": 498,
+      "text": "Wydawanie poleceń zwierzęcemu towarzyszowi\nJeździec i towarzysz po dosiądnięciu, traktowani są jako 2 standardowe istoty zajmujące to samo pole i normalnie wykonują swoje tury.\n\nJeździec celem akcji ofensywnej\nPostać na zwierzęcym towarzyszu może normalnie wykonywać reakcje, jednak w przypadku Uniku nie przemieszcza się oraz wykonuje Unik z karą o wartości -20."
+    },
+    {
+      "id": "rule:dosiadanie_towarzysza_tego_samego_rozmiaru",
+      "kind": "rule",
+      "name": "Dosiadanie towarzysza tego samego rozmiaru",
+      "page": 498,
+      "text": "Dosiadanie towarzysza tego samego rozmiaru\nJeździec oraz jego towarzysz czasami są w stanie być skuteczni w walce pomimo tego samego rozmiaru. Takie rozwiązanie należy jednak uzgodnić z mistrzem gry."
+    },
+    {
+      "id": "creature:wierzchowiec_niebojowy_sredni",
+      "kind": "creature",
+      "name": "Wierzchowiec Niebojowy (Średni)",
+      "page": 499,
+      "text": "Wierzchowiec Niebojowy (Średni)\n\nPrzykładowy wierzchowiec:\nOsiodłany Szczurek\n\nStandardowa cena: 75 srebrnych monet\nŻycie: 8\nAtak podstawowy: 1d4+1 [fizyczne], 30%\nZasięg ruchu: 5/-/12\nAkcje reakcji: 1\nSzansa na Unik: 40\nSzansa na Paradę: -Szansa na Wytrzymałość: 25\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 45\nOdwaga: 25%\nUdźwig: 5 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n Odskok: Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n20\n10\n16\n40\n14\n30\n16\n14\n22",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_bojowy_sredni",
+      "kind": "creature",
+      "name": "Wierzchowiec Bojowy (Średni)",
+      "page": 499,
+      "text": "Wierzchowiec Bojowy (Średni)\n\nPrzykładowy wierzchowiec:\nDzik\n\nStandardowa cena: 3 srebrnych monet\nŻycie: 12\nAtak podstawowy: 1d4+2 [fizyczne], 45%\nZasięg ruchu: 5/7/12\nAkcje reakcji: 1\nSzansa na Unik: 45\nSzansa na Paradę: -Szansa na Wytrzymałość: 35\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 35\nOdwaga: 50%\nUdźwig: 4 j.\nNajcięższy pancerz: Lekki\nEfekty pasywne:\n Odskok: Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n28\n10\n20\n40\n18\n22\n16\n16\n18",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_niebojowy_duzy",
+      "kind": "creature",
+      "name": "Wierzchowiec Niebojowy (Duży)",
+      "page": 500,
+      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1 złota moneta\nŻycie: 11\nAtak podstawowy: 1d6+1 [fizyczne], 30%\nZasięg ruchu: 5/-/12\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: -Szansa na Wytrzymałość: 25\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 45\nOdwaga: 30%\nUdźwig: 8 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n Odskok: Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\nWS\n20\n\nBS\n10\n\nSTR\n24\n\nAGY\n40\n\nSTA\n18",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_bojowy_duzy",
+      "kind": "creature",
+      "name": "Wierzchowiec Bojowy (Duży)",
+      "page": 500,
+      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 4 złote monety\nŻycie: 15\nAtak podstawowy: 1d6+2 [fizyczne], 45%\nZasięg ruchu: 5/7/12\nAkcje reakcji: 1\nSzansa na Unik: 45\nSzansa na Paradę: -Szansa na Wytrzymałość: 35\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 35\nOdwaga: 50%\nUdźwig: 7 j.\nNajcięższy pancerz: Lekki\nEfekty pasywne:\n Odskok: Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n28\n40\n22\n\nPrzykładowy wierzchowiec:\nKoń podróżny\n\nPER\n30\n\nINT\n18\n\nSPT\n14\n\nCHA\n22\n\nPrzykładowy wierzchowiec\nKoń bitewny\n\nPER\n22\n\nINT\n18\n\nSPT\n16\n\nCHA\n18",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_niebojowy_duzy_2",
+      "kind": "creature",
+      "name": "Wierzchowiec Niebojowy (Duży)",
+      "page": 501,
+      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1,5 złotych monet\nŻycie: 14\nAtak podstawowy: 1d8+1 [fizyczne], 30%\nZasięg ruchu: 4/-/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 20\nSzansa na Wytrzymałość: 30\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 40\nOdwaga: 35%\nUdźwig: 12 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n Pociągowy: Może przekroczyć udźwig o max. 3\njednostki, jednak jego zasięgi ruchów zmniejszą się o 1 za każdą nadliczbową jednostkę.\nWS\n20\n\nBS\n10\n\nSTR\n32\n\nAGY\n40\n\nSTA\n28",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_bojowy_duzy_2",
+      "kind": "creature",
+      "name": "Wierzchowiec Bojowy (Duży)",
+      "page": 501,
+      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 5 złotych monety\nŻycie: 18\nAtak podstawowy: 1d8+2 [fizyczne], 45%\nZasięg ruchu: 4/6/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 30\nOdwaga: 55%\nUdźwig: 11 j.\nNajcięższy pancerz: lekki\nEfekty pasywne:\n Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\n Pociągowy: Może przekroczyć udźwig o max. 3\njednostki, jednak jego prędkość zmniejsza się o 1\nza każdą nadliczbową jednostkę.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n40\n40\n32\n\nPrzykładowy wierzchowiec:\nKodo pakunkowy\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nRacicznik\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_elitarny_lekki_sredni",
+      "kind": "creature",
+      "name": "Wierzchowiec Elitarny lekki (Średni)",
+      "page": 502,
+      "text": "Wierzchowiec Elitarny lekki (Średni)\n\nPrzykładowy wierzchowiec:\nRaptor\n\nStandardowa cena: 6 złotych monet\nŻycie: 16\nAtak podstawowy: 1d6+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 35\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 45\nUdźwig: 5 j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n45\n\nBS\n10\n\nSTR\n30\n\nAGY\n40",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_elitarny_ciezki_sredni",
+      "kind": "creature",
+      "name": "Wierzchowiec Elitarny ciężki (Średni)",
+      "page": 502,
+      "text": "Wierzchowiec Elitarny ciężki (Średni)\n\nSTA\n27\n\nPER\n40\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nBaran bojowy\n\nStandardowa cena: 8 złotych monet\nŻycie: 24\nAtak podstawowy: 1d8+2 [fizyczne], 50%\nZasięg ruchu: 5/7/13\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55\nUdźwig: 7 j.\nNajcięższy pancerz: Płytowy\n\nEfekty pasywne:\n Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n40\n10\n35\n40\n30\n35\n22\n30\n18",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_elitarny_lekki_duzy",
+      "kind": "creature",
+      "name": "Wierzchowiec Elitarny Lekki (Duży)",
+      "page": 503,
+      "text": "Wierzchowiec Elitarny Lekki (Duży)\nStandardowa cena: 8 złotych monet\nŻycie: 22\nAtak podstawowy: 1d8+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 35\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 45%\nUdźwig: 7 j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n45\n10\n30\n40\n27",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_elitarny_ciezki_duzy",
+      "kind": "creature",
+      "name": "Wierzchowiec Elitarny Ciężki (Duży)",
+      "page": 503,
+      "text": "Wierzchowiec Elitarny Ciężki (Duży)\nStandardowa cena: 10 złotych monet\nŻycie: 30\nAtak podstawowy: 1d10+2 [fizyczne], 50%\nZasięg ruchu: 5/7/13\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55%\nUdźwig: 9j.\nNajcięższy pancerz: Płytowy\nEfekty pasywne:\n Waleczny: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n40\n\nBS\n10\n\nSTR\n35\n\nAGY\n40\n\nSTA\n32\n\nPrzykładowy wierzchowiec:\nPrzerośnięty wilk\n\nPER\n40\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nNiedźwiedź w goglach\n\nPER\n35\n\nINT\n22\n\nSPT\n30\n\nCHA\n18",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_elitarny_lekki_duzy_2",
+      "kind": "creature",
+      "name": "Wierzchowiec Elitarny Lekki (Duży)",
+      "page": 504,
+      "text": "Wierzchowiec Elitarny Lekki (Duży)\nStandardowa cena: 12 złotych monet\nŻycie: 28\nAtak podstawowy: 1d10+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55%\nUdźwig: 9j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n45\n\nBS\n10\n\nSTR\n40\n\nAGY\n40\n\nSTA\n35",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "creature:wierzchowiec_elitarny_ciezki_duzy_2",
+      "kind": "creature",
+      "name": "Wierzchowiec Elitarny Ciężki (Duży)",
+      "page": 504,
+      "text": "Wierzchowiec Elitarny Ciężki (Duży)\nStandardowa cena: 16 złotych monet\nŻycie: 36\nAtak podstawowy: 1d12+2 [fizyczne], 50%\nZasięg ruchu: 5/5/11\nAkcje reakcji: 1\nSzansa na Unik: 25\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 45\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 45\nOdwaga: 65%\nUdźwig: 11j.\nNajcięższy pancerz: Płytowy\nEfekty pasywne:\n Waleczny: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n40\n10\n45\n40\n40\n\nPrzykładowy wierzchowiec:\nGibki bazyliszek\n\nPER\n35\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nWyszkolony Elekk\n\nPER\n32\n\nINT\n22\n\nSPT\n30\n\nCHA\n18",
+      "group": "WIERZCHOWCE"
+    },
+    {
+      "id": "table:tabela_magii_entropii",
+      "kind": "table",
+      "name": "Tabela Magii Entropii",
+      "page": 505,
+      "text": "",
+      "columns": [
+        "Rzut",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "01",
+          "Pomijasz ten efekt i rzucasz zamiast tego na 2 efekty z tej tabeli. Jeśli masz co najmniej 50 punktów Szaleństwa, zyskujesz do końca sesji dodatkowy Punkt Przeznaczenia."
+        ],
+        [
+          "02-03",
+          "Przywołujesz jednego (1) Wędrowca Pustki. Będzie Ci służył przez 10 minut, po czym zniknie bez śladu."
+        ],
+        [
+          "04-05",
+          "Możesz użyć w tej turze dwukrotnie zdolności „Pocisk Pustki” jako akcji darmowych, bez kosztu Energii, lecz z szansą zmniejszoną o 15. Cele wybierane przez Kapłana."
+        ],
+        [
+          "06-07",
+          "Przywołujesz Mocarną Mackę w wybranym punkcie w promieniu 5 jednostek. Macka utrzymuje się przez 4 tury i zadaje obrażenia w zwarciu o wartości 1d8+4. Szansa na trafienie: 70%. Życie Macki równe 25."
+        ],
+        [
+          "08-10",
+          "Otrzymujesz dodatkowe 0,5 tury w kolejnej turze."
+        ],
+        [
+          "11-13",
+          "Twoja kolejna próba przywołania Cienistego Stwora staje się akcją darmową i nie wymaga kosztu Energii. Efekt utrzymuje się do 10 tur."
+        ],
+        [
+          "14-17",
+          "Przenosisz się do wybranego punktu w promieniu 8 jednostek."
+        ],
+        [
+          "18-22",
+          "Twój Pancerz wzrasta o 1 do początku kolejnej tury. Szansa na twoją kolejną akcję rośnie o 10."
+        ],
+        [
+          "23-25",
+          "Wchodzisz w Ukrycie magiczne na okres 3 tur. Szansa na kolejną akcję rośnie o 7."
+        ],
+        [
+          "26-28",
+          "Tworzysz na niezajętym polu pułapkę ze skoncentrowanych cieni, która jest niewidoczna dla wrogów (w zasięgu do 8 jednostek). Po wejściu w nią, istota otrzyma 1d6 prawdziwych obrażeń i będzie mogła zostać Ogłuszona (1)."
+        ],
+        [
+          "29-30",
+          "Jeśli w tej lub kolejnej turze użyjesz Macki Pustki i akcja ta zakończy się sukcesem, koszt Energii tej zdolności zostanie zrefundowany."
+        ],
+        [
+          "31-33",
+          "Pierwszy atak podstawowy, wyprowadzony przez Ciebie w ciągu najbliższych 3 tur, zada dodatkowo 1d4+2 obrażeń prawdziwych."
+        ],
+        [
+          "34-37",
+          "Twoje trzy (3) kolejne zdolności mogą zadać obrażenia krytyczne."
+        ],
+        [
+          "38-41",
+          "Wywołujesz eksplozję Cieni wokół Ciebie. Nova zadaje 1d4+2 prawdziwych obrażeń wszystkim celom w promieniu 3 jednostek."
+        ],
+        [
+          "42-44",
+          "Otrzymujesz 2 punkty prawdziwych obrażeń. Regenerujesz 4 punkty Energii."
+        ],
+        [
+          "45-47",
+          "Regenerujesz 1d8 punktów Energii."
+        ],
+        [
+          "48-50",
+          "Twoje ciało się zmienia. Rzucasz na 1 z efektów z tabeli Ewolucji."
+        ],
+        [
+          "51-53",
+          "Twoje kolejne Uzdrowienie Cieni nie nałoży na cel obrażeń w czasie, a wartość przywróconego Życia zostanie zwiększona o 2. Efekt utrzymuje się do 10 tur."
+        ],
+        [
+          "54-56",
+          "Otrzymujesz osłonę o wartości d10+2 punktów Życia. Utrzymuje się ona do końca kolejnej tury."
+        ],
+        [
+          "57-60",
+          "Trzy (3) najbliższe istoty (w promieniu do 10 jednostek) otrzymują 1d4 prawdziwych obrażeń natychmiastowych. Regenerujesz Życie o wartości połowy sumy zadanych obrażeń."
+        ],
+        [
+          "61-63",
+          "Rzucasz „Pocisk Pustki” w najbliższy cel – jako darmowej akcji jednak z kosztem Energii. Jeśli nie masz zasobów na zdolność, otrzymujesz 1d8+2 punktów obrażeń."
+        ],
+        [
+          "64-66",
+          "Możesz użyć 1 Punkt Przygotowania, by przywrócić sobie 3 punkty Życia i Energii."
+        ],
+        [
+          "67-69",
+          "Możesz poświęcić wybraną ilość punktów Życia (od 1 do 5). Otrzymujesz ilość punktów Energii o wartości poświęconego Życia."
+        ],
+        [
+          "70-72",
+          "Przenosisz się na losową pozycję w promieniu 8 jednostek."
+        ],
+        [
+          "73-75",
+          "Tracisz 2 punkty Energii, ale regenerujesz 2 punkty Życia."
+        ],
+        [
+          "76-77",
+          "Tracisz 1 Energii."
+        ],
+        [
+          "78-80",
+          "Wybierz jeden z poniższych efektów:\n- Zostajesz wyciszony na 1 turę.\n- Wybrany sojusznik w promieniu do 10 j. otrzymuje d6+2 obrażeń przebijających.\n- Tracisz 5 Energii."
+        ],
+        [
+          "81-83",
+          "Ty i wszystkie istoty w promieniu do 10 j. muszą wykonać Łatwy Test na Szaleństwo."
+        ],
+        [
+          "84-87",
+          "Otrzymujesz 2 obrażeń na koniec turę przez 3 tury."
+        ],
+        [
+          "88-90",
+          "Zostajesz Ogłuszony do końca kolejnej tury."
+        ],
+        [
+          "91-93",
+          "Na początku tury otrzymujesz 3 punkty obrażeń. Utrzymuje się aż do momentu oczyszczenia."
+        ],
+        [
+          "94-96",
+          "Przywołujesz trzech (3) Wędrowców Pustki. Będą atakować Kapłana. Utrzymują się przez 5 tur lub do śmierci Kapłana."
+        ],
+        [
+          "97-98",
+          "Tracisz całą Energię."
+        ],
+        [
+          "99-100",
+          "Otrzymujesz 1d10+5 prawdziwych obrażeń. Wykonujesz Trudny Test na Szaleństwo."
+        ]
+      ],
+      "aliases": [
+        "entropia",
+        "chaos",
+        "dzika magia",
+        "rzut",
+        "losowy efekt"
+      ]
+    },
+    {
+      "id": "supplement:artykuly_spozywcze",
+      "kind": "supplement",
+      "name": "Pozostałe artykuły spożywcze",
+      "page": 492,
+      "text": "Ciąg dalszy tabeli „Artykuły spożywcze”.",
+      "refs": [
+        "table:artykuly_spozywcze"
+      ]
+    },
+    {
+      "id": "supplement:skladniki_materialow",
+      "kind": "supplement",
+      "name": "Składniki alchemiczne",
+      "page": 493,
+      "text": "Ciąg dalszy tabeli „Materiały”.",
+      "refs": [
+        "table:materialy"
+      ]
+    },
+    {
+      "id": "supplement:podpis_zakodowany",
+      "kind": "supplement",
+      "name": "Podpis zakodowany",
+      "page": 504,
+      "text": "01000001 01110101 01110100 01101111 01110010 01100001 01101101 01101001 00100000 01110000 01101111 01100100 01110010 11000100 10011001 01100011 01111010\n01101110 01101001 01101011 01100001 00100000 01110011 11000100 10000101 00111010 00100000 01000110 01101001 01101100 01101001 01110000 00100000 01010000\n01100001 01110011 01101110 01101001 01101011 00101100 00100000 01001101 01100001 01110010 01100101 01101011 00100000 01010011 01100001 01110010 01101110\n01100001 01100011 01101011 01101001 00100000 01101111 01110010 01100001 01111010 00100000 01001101 01100001 01110100 01100101 01110101 01110011 01111010\n00100000 01010111 01110010 01101111 01101110 01110011 01101011 01101001 00101110"
+    }
+  ]
+}

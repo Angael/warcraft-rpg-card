@@ -1,0 +1,64 @@
+.content {
+  overflow: hidden;
+  border: 1px solid rgba(111, 79, 52, 0.22);
+  background: linear-gradient(165deg, #fffdf8, #fff7ea);
+}
+
+.modalBody {
+  padding: 0;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--wk-muted);
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(111, 79, 52, 0.22);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--wk-muted);
+  font-size: 0.9rem;
+  cursor: text;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.trigger:hover,
+.trigger:focus-visible {
+  border-color: var(--mantine-color-orange-5);
+  box-shadow: 0 0 0 3px rgba(255, 146, 43, 0.15);
+}
+
+.triggerCompact {
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.triggerIcon {
+  flex-shrink: 0;
+  color: var(--mantine-color-orange-7);
+}
+
+.triggerLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.triggerKbd {
+  display: inline-flex;
+  gap: 2px;
+  flex-shrink: 0;
+}

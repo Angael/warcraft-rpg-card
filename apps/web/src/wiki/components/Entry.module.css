@@ -1,0 +1,455 @@
+.link {
+  color: var(--wk-link);
+  text-decoration: underline dotted rgba(160, 74, 16, 0.5);
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.link:hover {
+  text-decoration-style: solid;
+}
+
+.page {
+  font-size: 0.75rem;
+  color: var(--wk-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grow {
+  flex: 1;
+}
+
+.kindBadge {
+  text-transform: none;
+}
+
+.rich {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--wk-ink-soft);
+}
+.rich p {
+  margin: 0 0 0.6em;
+  white-space: pre-line;
+}
+.rich p:last-child {
+  margin-bottom: 0;
+}
+.rich ul {
+  margin: 0 0 0.6em;
+  padding-left: 1.2em;
+}
+.rich li {
+  margin: 0.15em 0;
+}
+.rich li::marker {
+  color: var(--wk-gold);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  color: var(--wk-ink);
+}
+.previewHead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.previewName {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+.preview .rich {
+  font-size: 0.9rem;
+}
+.context {
+  font-size: 0.82rem;
+  color: var(--wk-muted);
+  margin: 2px 0 8px;
+}
+.previewChildren {
+  margin: 8px 0 0;
+  padding-left: 1.1em;
+  font-size: 0.85rem;
+  color: var(--wk-ink-soft);
+}
+.previewChildren li {
+  margin: 2px 0;
+}
+
+/* Requirements / restrictions (warning rail). */
+.req {
+  margin: 0 0 10px;
+  padding: 6px 10px 6px 24px;
+  border-left: 3px solid var(--wk-warn);
+  background: rgba(194, 122, 16, 0.08);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.85rem;
+}
+
+.facts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.dice {
+  font-weight: 700;
+  color: var(--wk-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* "Rolls & math" card. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 0 0 14px;
+  border: 1px solid var(--wk-line-strong);
+  border-radius: var(--wk-radius);
+  background: var(--wk-surface);
+  overflow: hidden;
+  box-shadow: var(--wk-shadow);
+}
+.stat {
+  padding: 7px 11px 8px;
+  background: var(--wk-surface);
+  min-width: 0;
+  /* Cell rules drawn as shadows so a short last row leaves no colored gap. */
+  box-shadow: 1px 0 0 var(--wk-line), 0 1px 0 var(--wk-line);
+}
+.stat dt {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--wk-muted);
+  line-height: 1.2;
+}
+.stat dd {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  color: var(--wk-ink);
+  overflow-wrap: anywhere;
+}
+.statKey {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 146, 43, 0.12),
+    var(--wk-surface)
+  );
+}
+.statKey dd {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.statsCompact {
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  margin-bottom: 10px;
+  box-shadow: none;
+}
+.statsCompact .stat {
+  padding: 4px 8px 5px;
+}
+.statsCompact .stat dd {
+  font-size: 0.85rem;
+}
+.statsCompact .statKey dd {
+  font-size: 0.95rem;
+}
+
+/* Creatures. */
+.creature {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.creatureCompact {
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.creature .stats {
+  margin: 0;
+}
+.coreStats {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  border: 1px solid var(--wk-line-strong);
+  border-radius: var(--wk-radius);
+  overflow: hidden;
+  background: var(--wk-surface);
+}
+.coreStats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 2px;
+  border-left: 1px solid var(--wk-line);
+}
+.coreStats > div:first-child {
+  border-left: 0;
+}
+.coreStats span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--wk-muted);
+}
+.coreStats strong {
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.creatureCompact .coreStats strong {
+  font-size: 0.92rem;
+}
+.actions h3 {
+  margin: 4px 0 8px;
+  font-size: 1.05rem;
+}
+.action {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--wk-line);
+  border-left: 3px solid var(--wk-gold);
+  border-radius: var(--wk-radius);
+  background: var(--wk-surface);
+}
+.actionName {
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin-bottom: 6px;
+}
+
+/* Tables. */
+.tableWrap {
+  container-type: inline-size;
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 1px solid var(--wk-line-strong);
+  border-radius: var(--wk-radius);
+  background: var(--wk-surface);
+  box-shadow: var(--wk-shadow);
+  -webkit-overflow-scrolling: touch;
+}
+/* Long tables scroll inside the frame so the header can stay visible. */
+.tableTall {
+  max-height: min(75vh, 720px);
+  overflow-y: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  padding: 7px 10px;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #61361a;
+  background: #f6e3c9;
+  border-bottom: 2px solid var(--wk-line-strong);
+  white-space: nowrap;
+}
+.table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--wk-line);
+  vertical-align: top;
+}
+.table th[data-col="num"],
+.table td[data-col="num"] {
+  text-align: right;
+  white-space: nowrap;
+}
+.table td[data-col="long"] {
+  min-width: 260px;
+  color: var(--wk-ink-soft);
+}
+.table tbody tr:nth-child(even) td {
+  background: rgba(247, 240, 227, 0.8);
+}
+.table tbody tr:hover td {
+  background: rgba(255, 146, 43, 0.09);
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.firstCol {
+  font-weight: 700;
+  color: var(--wk-ink);
+  min-width: 120px;
+}
+.firstCol .link {
+  font-weight: 700;
+}
+.emptyCell {
+  color: var(--wk-muted);
+}
+
+/* Narrow frames: one card per row, each cell labelled with its column. */
+@container (max-width: 560px) {
+  .tableWrap[data-cards] {
+    overflow: visible;
+    max-height: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  [data-cards] .table,
+  [data-cards] .table tbody,
+  [data-cards] .table tr,
+  [data-cards] .table td {
+    display: block;
+    width: auto;
+  }
+  [data-cards] .table thead {
+    display: none;
+  }
+  [data-cards] .table tr {
+    margin-bottom: 8px;
+    border: 1px solid var(--wk-line-strong);
+    border-radius: var(--wk-radius);
+    background: var(--wk-surface);
+    overflow: hidden;
+  }
+  [data-cards] .table tbody tr:nth-child(even) td,
+  [data-cards] .table tbody tr:hover td {
+    background: transparent;
+  }
+  [data-cards] .table td {
+    display: flex;
+    gap: 10px;
+    padding: 4px 10px;
+    min-width: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  [data-cards] .table td::before {
+    content: attr(data-label);
+    flex: 0 0 34%;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--wk-muted);
+    padding-top: 2px;
+  }
+  [data-cards] .table td[data-col="num"] {
+    text-align: left;
+  }
+  [data-cards] .table td.firstCol {
+    display: block;
+    padding: 7px 10px;
+    font-size: 1rem;
+    background: rgba(255, 146, 43, 0.1) !important;
+    border-bottom: 1px solid var(--wk-line);
+  }
+  [data-cards] .table td.firstCol::before {
+    display: none;
+  }
+  [data-cards] .table td:last-child {
+    border-bottom: 0;
+  }
+}
+.more {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  color: var(--wk-muted);
+  border-top: 1px solid var(--wk-line);
+}
+
+.ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 0 0 12px;
+}
+.ingLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+  margin-right: 4px;
+}
+
+/* Items: price / weight / damage chips + labeled long fields. */
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.itemCompact {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.itemChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.itemChip {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 92px;
+  padding: 6px 12px 7px;
+  border: 1px solid var(--wk-line-strong);
+  border-radius: 10px;
+  background: var(--wk-surface);
+}
+.itemChip[data-key="cena"] {
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 176, 5, 0.16),
+    var(--wk-surface)
+  );
+  border-color: rgba(194, 122, 16, 0.4);
+}
+.itemChip[data-key="obrazenia"] {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 146, 43, 0.14),
+    var(--wk-surface)
+  );
+}
+.itemChipLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+}
+.itemChip strong {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--wk-ink);
+}
+.itemCompact .itemChip {
+  min-width: 0;
+  padding: 3px 9px 4px;
+}
+.itemCompact .itemChip strong {
+  font-size: 0.92rem;
+}
+.itemLong .ingLabel {
+  display: block;
+  margin-bottom: 2px;
+}

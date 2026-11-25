@@ -1,0 +1,1607 @@
+{
+  "chunkId": "c10-paths-kaplan-a",
+  "pageStart": 101,
+  "pageEnd": 108,
+  "entries": [
+    {
+      "id": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "kind": "classPath",
+      "name": "Wyznawca Świętego Światła",
+      "page": 101,
+      "parentId": "class:kaplan",
+      "text": "",
+      "classId": "class:kaplan"
+    },
+    {
+      "id": "pathLevel:kaplan:wyznawca_swietego_swiatla:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 101,
+      "parentId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "text": "",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:1:osadzenie",
+      "kind": "pathOption",
+      "name": "Osądzenie",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:1",
+      "text": "ataki podstawowe Kapłana i jego zdolności ofensywne z Księgi Światła zadają dodatkowo 1/20 CHA obrażeń.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:1:spowiednik",
+      "kind": "pathOption",
+      "name": "Spowiednik",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:1",
+      "text": "Kapłan może uwalniać siebie lub innych od ciężaru spoczywającego na duszy. Za 10 punktów Doświadczenia (spowiadanego) może obniżyć Szaleństwo spowiadanego o 4+1d4.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:1:opt_3",
+      "kind": "pathOption",
+      "name": "+2 CHA, +2 STA",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:1",
+      "text": "+2 CHA, +2 STA",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:kaplan:wyznawca_swietego_swiatla:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 101,
+      "parentId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "text": "",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 3
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:3:nauczyciel_wiary",
+      "kind": "pathOption",
+      "name": "Nauczyciel Wiary",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:3",
+      "text": "Kapłan i jego towarzysze mogą jednorazowo (każdy z osobna) zwiększyć swój Duch (SPT) o 4 za 50 punktów Doświadczenia.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 3
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:3:opt_2",
+      "kind": "pathOption",
+      "name": "+3 SPT",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:3",
+      "text": "+3 SPT",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:kaplan:wyznawca_swietego_swiatla:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 101,
+      "parentId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "text": "",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:7:kaplan_bitewny",
+      "kind": "pathOption",
+      "name": "Kapłan Bitewny",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:7",
+      "text": "umożliwia Kapłanowi korzystanie z pancerzy lekkich. Zasięg zdolności, które rzucasz na sojuszników rośnie o 2.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 7
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:7:odrzucenie_mroku",
+      "kind": "pathOption",
+      "name": "Odrzucenie Mroku",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:7",
+      "text": "za każdym razem, gdy otrzymujesz punkty Szaleństwa, otrzymujesz ich o 1 mniej [nie mniej niż 1]. Uniemożliwia Ci korzystanie ze zdolności Księgi Cienia. Wszystkie PU wykorzystanie na zdolności z tej księgi zostają zwrócone. Możesz wzmocnić swoje zdolności ofensywne. Za nadliczbową jednostkę (1) Energii możesz wzmocnić obrażenia zadawane przez tą zdolność o 1d4 [maksymalnie do 2 jednostek nadliczbowej Energii na użycie]. Decyzja o wzmocnieniu przed rzutem na obrażenia.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 7
+    },
+    {
+      "id": "pathLevel:kaplan:wyznawca_swietego_swiatla:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 101,
+      "parentId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "text": "",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 11,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:11:sluzebnik_tyra",
+      "kind": "pathOption",
+      "name": "Służebnik Tyra",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:11",
+      "text": "łaska Tytana Światłości spływa na Ciebie. Możesz wykupywać zdolności 1-wszego Kręgu Paladyna oraz zdolności jego wybranego 2-giego kręgu. Możesz za darmo wybrać 1 zdolność kręgu 1-wszego Paladyna.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 11
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:11:swiatlo_naaru",
+      "kind": "pathOption",
+      "name": "Światło Naaru",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:11",
+      "text": "za każdą turę (licząc od początku walki) w której nie zadałeś obrażeń, wartości leczenia jakie wyprowadzasz są zwiększone o 2 [maksymalna kumulacja do 4; reset przy zadaniu obrażeń]. Dodatkowo twój Duch (SPT) rośnie o 4.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:kaplan:wyznawca_swietego_swiatla:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 101,
+      "parentId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "text": "",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 16,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:16:flary",
+      "kind": "pathOption",
+      "name": "Flary",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:16",
+      "text": "wokół Ciebie krążyć zaczynają 3 Kule Mocy Światłości. Jeśli masz zostać trafiony atakiem podstawowym, strzałem podstawowym lub zdolnością typu: „Uderzenie”, „Strzał” lub „Pocisk”, możesz zasłonić się jedną z Kul jako darmowa reakcja, by zmniejszyć obrażenia od tej akcji ofensywnej o 1d8+1/20 SPT. Użycie zużywa 1 kulę. Regenerujesz 1 Kulę na 4 godziny.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 16
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:16:swiety_ogien",
+      "kind": "pathOption",
+      "name": "Święty Ogień",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:16",
+      "text": "otaczasz się aurą Świętego Ognia. Na koniec tury wyzwalasz rozbłysk, który zadaje 1 punkt prawdziwych obrażeń wrogom i przywraca Ci 1 punkt Energii, jeśli zranił przynajmniej 1 cel.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:kaplan:wyznawca_swietego_swiatla:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 101,
+      "parentId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "text": "",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:22:ostatnia_nadzieja",
+      "kind": "pathOption",
+      "name": "Ostatnia Nadzieja",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:22",
+      "text": "kiedy zostajesz jedynym przytomnym członkiem drużyny, możesz za darmo uzdrowić / wskrzesić 2 wybranych sojuszników (Życie ustawione na 4d4). Dodatkowo zwiększa Charyzmę o 4. [może aktywować się raz dziennie]",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 22
+    },
+    {
+      "id": "pathOption:kaplan:wyznawca_swietego_swiatla:22:niebianska_forma",
+      "kind": "pathOption",
+      "name": "Niebiańska Forma",
+      "page": 101,
+      "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:22",
+      "text": "możesz przybrać formę z czystego Światła [typ: stan; czas rzucania: 1 tura; koszt: 4 Energii, szansa: pewne]. Będąc w tej formie, twoje „Porażenie” oślepia cel, zmniejszając jego szansę na wszystkie akcje w kolejnej turze o 10. Co czwarta instancja uzdrowienia sojusznika regeneruje Ci 1d4 punkty Energii.",
+      "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
+      "level": 22,
+      "fields": {
+        "Typ": "stan",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Energii",
+        "Szansa": "pewne"
+      }
+    },
+    {
+      "id": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "kind": "classPath",
+      "name": "Kultysta Przedwiecznych Bogów",
+      "page": 102,
+      "parentId": "class:kaplan",
+      "text": "",
+      "classId": "class:kaplan"
+    },
+    {
+      "id": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 102,
+      "parentId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:1:droga_obledu",
+      "kind": "pathOption",
+      "name": "Droga Obłędu",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:1",
+      "text": "za każdym razem, gdy otrzymujesz punkty Szaleństwa, otrzymujesz dodatkowo 15 punktów doświadczenia [do 45 punktów na sesję]. „Uderzenie Umysłu” i „Macki Pustki” zadają obrażenia zwiększone o 1/50 twoich punktów Szaleństwa. „Pocisk Pustki” zadaje obrażenia zwiększone o 1/25 twoich punktów Szaleństwa.",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 102,
+      "parentId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 3
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:3:akolita_nowego_swiata",
+      "kind": "pathOption",
+      "name": "Akolita Nowego Świata",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:3",
+      "text": "jeśli masz przynajmniej 33 punkty Szaleństwa, przy użyciu Punktu Przeznaczenia w celu przerzucenia rzutu, rzucasz 2 razy i wybierasz korzystniejszy wynik.",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 3
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:3:pierwsze_wizje",
+      "kind": "pathOption",
+      "name": "Pierwsze Wizje",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:3",
+      "text": "+5 SPT, +3 Szaleństwa",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 102,
+      "parentId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:7:powierzchnia_swieci_jasno_skrywajac_cienie",
+      "kind": "pathOption",
+      "name": "Powierzchnia świeci jasno, skrywając cienie",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:7",
+      "text": "jeśli masz przynajmniej 50 punktów Szaleństwa, twoje zdolności leczące wyprowadzone w zakresie trafienia krytycznego przywrócą 150% Życia. Po osiągnięciu poziomu 16-tego tracisz dostęp do zdolności z księgi Światła Kapłana. PU użyte do wykupienia zdolności z tejże Księgi zostaną zrefundowane. „Uderzenie Umysłu” i „Pocisk Pustki” wyrzucone w zakresie trafienia krytycznego wywołają test na „Ogłuszenie (0)”.",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 7
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:7:szepty_cieni",
+      "kind": "pathOption",
+      "name": "Szepty Cieni",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:7",
+      "text": "będąc w Ukryciu wywołanym przez „Zanikanie”, na koniec każdej tury możesz zregenerować 1d4 punktów Życia i Energii, ale musisz wykonać Łatwy Test na Szaleństwo.",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 7
+    },
+    {
+      "id": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 102,
+      "parentId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 12,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:12:yogg_saron_bog_smierci",
+      "kind": "pathOption",
+      "name": "Yogg-Saron, Bóg Śmierci",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:12",
+      "text": "zyskujesz dostęp do Zakazanej Księgi Nekromancji. Darmowo wybierasz 2 zdolności 1 Kręgu z tej Księgi.",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 12
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:12:nzoth_krol_szalenstwa",
+      "kind": "pathOption",
+      "name": "N’Zoth, Król Szaleństwa",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:12",
+      "text": "twoje Życie rośnie o 1+1/10 twojej Inteligencji; ilość Punktów Przeznaczenia rośnie o 1. Dodatkowo zdolność „Mroczne Wizje” może nakłaniać cel do woli Kapłana. Rzucający i cel wykonują rzut na Duch (SPT) – jeśli Kapłan osiągnie więcej stopni sukcesu, może wywrzeć na celu określoną przez siebie sugestię. Im więcej stopni sukcesu względem celu, tym lepszy skutek.",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 12
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:12:yshaarj_bestia_o_siedmiu_glowach",
+      "kind": "pathOption",
+      "name": "Y’Shaarj, Bestia o Siedmiu Głowach",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:12",
+      "text": "na początku każdego starcia rzucasz d7. Otrzymujesz bonusy jednego z aspektów Sha. Efekty Aury oddziaływają również na Kapłana.",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 12
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:12:cthun_pan_chaosu",
+      "kind": "pathOption",
+      "name": "C’Thun, Pan Chaosu",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:12",
+      "text": "jeśli przy rzucie na sukces zdolności wyrzucisz: 11, 22, 33, 44, 55, 66, 77, 88 lub 99, rzucasz na efekt z tabeli.",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 102,
+      "parentId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 16
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:16:skraj_poczytalnosci",
+      "kind": "pathOption",
+      "name": "Skraj Poczytalności",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:16",
+      "text": "kiedy poziom Szaleństwa osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może się już zwiększyć. Zamiast tego, gdy masz otrzymać kolejne punkty, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt prawdziwych obrażeń za każdy punkt Szaleństwa. Jeśli nie zdasz, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się].",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 16
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:16:erupcja_pustki",
+      "kind": "pathOption",
+      "name": "Erupcja Pustki",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:16",
+      "text": "jeśli masz co najmniej 100 punktów Szaleństwa, możesz obniżyć szanse na sukces „Uderzenia Umysłu” i „Pocisku Pustki” o 15, by stały się one zdolnościami Natychmiastowymi .",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:23",
+      "kind": "pathLevel",
+      "name": "Poziom 23",
+      "page": 102,
+      "parentId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 23
+    },
+    {
+      "id": "pathOption:kaplan:kultysta_przedwiecznych_bogow:23:wrota_nyalotha",
+      "kind": "pathOption",
+      "name": "Wrota Ny’Alotha",
+      "page": 102,
+      "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:23",
+      "text": "otwierasz przejście [3x1 pola] do wymiaru przekraczającego możliwości pojmowania śmiertelników. Z tej niezbadanej przestrzeni nie ma powrotu.\n\nCzas rzucania: 3 tury\nSzansa: UM-15 (3x)\nKoszt: 3 Energii co turę przywoływania\nZasięg rzucania: 6 + 1/10 Szaleństwa [jednostek]\nWrota utrzymują się 9 tur i mają szansę (67%) na pochwycenie każdej pobliskiej istoty w zasięgu 15 jednostek (osobny rzut na każdy cel w zasięgu) Obcymi Mackami. Macka ma 10+1/10 STA Życia i będzie przyciągała pochwyconą istotę o 1d4+1 jednostek co turę do momentu jej uwolnienia lub zagłady w odmętach Śniącego Miasta.",
+      "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
+      "level": 23,
+      "fields": {
+        "Czas rzucania": "3 tury",
+        "Szansa": "UM-15 (3x)",
+        "Koszt": "3 Energii co turę przywoływania",
+        "Zasięg rzucania": "6 + 1/10 Szaleństwa [jednostek]"
+      }
+    },
+    {
+      "id": "classPath:kaplan:kaplan_tytanow",
+      "kind": "classPath",
+      "name": "Kapłan Tytanów",
+      "page": 103,
+      "parentId": "class:kaplan",
+      "text": "",
+      "classId": "class:kaplan"
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_tytanow:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 103,
+      "parentId": "classPath:kaplan:kaplan_tytanow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:1:sciezka_porzadku",
+      "kind": "pathOption",
+      "name": "Ścieżka Porządku",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:1",
+      "text": "Kapłan traci dostęp do zdolności z Księgi Cienia. Zamiast tego zyskuje dostęp do 1wszego i 2-giegu Kręgu zdolności z Księgi Mocy Tajemnych Maga. Na poziomie 10 możesz wybrać talent „Specjalizacja w Magii Tajemnej” (z drzewka talentów Maga).",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:1:dar_stworcow",
+      "kind": "pathOption",
+      "name": "Dar Stwórców",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:1",
+      "text": "zwiększa UM Kapłana o 1/3 INT.",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:1:opt_3",
+      "kind": "pathOption",
+      "name": "+4 INT",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:1",
+      "text": "+4 INT",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:11:przeplyw_mocy",
+      "kind": "pathOption",
+      "name": "Przepływ Mocy",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:11",
+      "text": "rzucenie z sukcesem zdolności z Księgi Światła lub Dyscypliny zmniejsza koszt kolejnej zdolności z księgi „Mocy Tajemnych” o 1 Energii. Efekt kumuluje się do 4 razy, a wszystkie ładunki są tracone w ciągu 10 minut bez walki.",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_tytanow:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 103,
+      "parentId": "classPath:kaplan:kaplan_tytanow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:4:wybuch_tajemnego_swiatla",
+      "kind": "pathOption",
+      "name": "Wybuch Tajemnego Światła",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:4",
+      "text": "łączysz Moce Tajemne i Światło. Zadaje obrażenia pojedynczemu celowi i wytwarza obok niego Anomalię. Kiedy ty lub sojusznik wejdziecie w nią (nie liczy się samo przebiegnięcie przez pole przez nią zajmowane), przywróci ona 1d4 Życia i Energii wbiegającemu i zniknie. [Typ: natychmiastowe; Obrażenia: 1d8+1/20INT+1/20SPT; Koszt: 2 Energii; Czas rzucania: 0,5 tury; Zasięg: 8+1/20 PER; Szansa: UM+10]. Można użyć raz na 4 tury.",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 4,
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Obrażenia": "1d8+1/20INT+1/20SPT",
+        "Koszt": "2 Energii",
+        "Czas rzucania": "0,5 tury",
+        "Zasięg": "8+1/20 PER",
+        "Szansa": "UM+10"
+      }
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:4:opt_2",
+      "kind": "pathOption",
+      "name": "+2 INT, +2 SPT",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:4",
+      "text": "+2 INT, +2 SPT",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_tytanow:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 103,
+      "parentId": "classPath:kaplan:kaplan_tytanow",
+      "text": "Wybierz jeden z poniższych talentów Maga:",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:7:tajemny_intelekt_pasywna",
+      "kind": "pathOption",
+      "name": "Tajemny Intelekt",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:7",
+      "text": "„Tajemny Intelekt (pasywna)”",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 7,
+      "activation": "pasywna"
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:7:mobilnosc_pasywna",
+      "kind": "pathOption",
+      "name": "Mobilność",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:7",
+      "text": "„Mobilność (pasywna)”",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 7,
+      "activation": "pasywna"
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:7:niewidzialnosc_aktywna",
+      "kind": "pathOption",
+      "name": "Niewidzialność",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:7",
+      "text": "„Niewidzialność (aktywna)”",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 7,
+      "activation": "aktywna"
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_tytanow:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 103,
+      "parentId": "classPath:kaplan:kaplan_tytanow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 11,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:11:nova_swiatla",
+      "kind": "pathOption",
+      "name": "Nova Światła",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:11",
+      "text": "Błysk może przywrócić 1d4 punktów Życia celom obok pierwotnej lokalizacji Kapłana i punktu końcowego. Wartości leczenia z punktu wyjściowego i końcowego nie kumulują się.",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 11
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:11:sprzezenie_tajemne",
+      "kind": "pathOption",
+      "name": "Sprzężenie Tajemne",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:11",
+      "text": "rzucenie z sukcesem zdolności z Księgi Mocy Tajemnych zwiększa wartość uzdrowienia kolejnej zdolności leczącej z Księgi Światła o 1. Efekt kumuluje się do 5 razy, a wszystkie ładunki są tracone w ciągu 10 minut bez walki.",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_tytanow:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 103,
+      "parentId": "classPath:kaplan:kaplan_tytanow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 16,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:16:zywiolak_swiata",
+      "kind": "pathOption",
+      "name": "Żywiołak Świata",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:16",
+      "text": "zyskujesz możliwość przywołania Żywiołaka Świata. Jest to akcja typu „Inne” o czasie rzucania 1 tury, pewna, o koszcie 7 Energii i zasięgu 5 j. Akcję tą możesz wykonać raz na godzinę. Żywiołak po przywołaniu utrzymuje się 1d4+1+1/20 INT tur.",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 16
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:16:zywiolak_tajemny",
+      "kind": "pathOption",
+      "name": "Żywiołak Tajemny",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:16",
+      "text": "zyskujesz możliwość przywołania Żywiołaka Tajemnego. Jest to akcja typu „Inne” o czasie rzucania 1 tury, pewna, o koszcie 7 Energii i zasięgu 5 jednostek. Akcję tą możesz wykonać raz na godzinę. Żywiołak po przywołaniu utrzymuje się 1d4+1+1/20 INT tur.",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_tytanow:23",
+      "kind": "pathLevel",
+      "name": "Poziom 23",
+      "page": 103,
+      "parentId": "classPath:kaplan:kaplan_tytanow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 23,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:23:blogoslawienstwo_panteonu",
+      "kind": "pathOption",
+      "name": "Błogosławieństwo Panteonu",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:23",
+      "text": "jeśli przy rzucie na sukces zdolności Kapłana wyrzucisz cyfrę w wartościach trafienia krytycznego, będziesz mógł rzucić „Tajemny Wybuch” lub „Tajemną Eksplozję” jako darmową akcje i bez kosztu Energii. Zwiększa szansę na trafienie krytyczne Kapłana o 3%.",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 23
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_tytanow:23:moc_opiekunow",
+      "kind": "pathOption",
+      "name": "Moc Opiekunów",
+      "page": 103,
+      "parentId": "pathLevel:kaplan:kaplan_tytanow:23",
+      "text": "raz na dzień, masz możliwość wezwania na pomoc najbliższą placówkę Tytanów. Jest to akcja darmowa. Rzucasz (1d3) na efekt:\n1. Wsparcie Konstruktów – z portali pojawiają się Tytaniczne Konstrukty (4), które będą Cię wspomagać w walce. Teleportują się do Placówki po upływie 1 minuty.\n2. Płomień Mistrzów – na wybrany przez Ciebie obszar (9) spada Ogień z Nieba. Wszystkie istoty na obszarze otrzymują 3d8+1/5 SPT obrażeń [Magia Tajemna] natychmiastowych.\n3. Portal Ewakuacyjny – w promieniu 4 jednostek od Kapłana pojawia się portal, który prowadzi w głąb bezpiecznej placówki Tytanów. Utrzymuje się przez 5 tur.",
+      "classPathId": "classPath:kaplan:kaplan_tytanow",
+      "level": 23
+    },
+    {
+      "id": "classPath:kaplan:kaplan_dzikich_bogow",
+      "kind": "classPath",
+      "name": "Kapłan Dzikich Bogów",
+      "page": 104,
+      "parentId": "class:kaplan",
+      "text": "",
+      "classId": "class:kaplan"
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_dzikich_bogow:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 104,
+      "parentId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:1:opieka_bogow",
+      "kind": "pathOption",
+      "name": "Opieka Bogów",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:1",
+      "text": "nad losem Kapłana czuwają liczni Bogowie. Kapłan otrzymuje 3 Punkty Opieki [PO]. Użycie ich jest darmową akcją. Zużyte PO regenerują się na początku każdego dnia. Punkty można zużyć na poniższe czynności:\n- Przerzut (wybranego rzutu)– koszt 2 PO;\n- Zadanie obrażeń większych o 1d6 (decyzja przed rzutem na obrażenia) – 1 PO;\n- Regeneracja (sobie; będąc przytomnym) 1d4 punktów Życia i Energii – 1 PO;\n- Powstanie (będąc nieprzytomnym) na 1d4+2 punktach Życia – 2 PO.",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:1:wyslannik_dzikich_bogow",
+      "kind": "pathOption",
+      "name": "Wysłannik Dzikich Bogów",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:1",
+      "text": "Kapłan zyskuje dostęp do 1-wszego Kręgu zdolności Druida. Otrzymujesz za darmo wybrane 2 jego zdolności.",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:1:opt_3",
+      "kind": "pathOption",
+      "name": "+3 SPT, +3 CHA",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:1",
+      "text": "+3 SPT, +3 CHA",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_dzikich_bogow:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 104,
+      "parentId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:4:transfer_sil",
+      "kind": "pathOption",
+      "name": "Transfer Sił",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:4",
+      "text": "jako akcję darmową możesz zamienić 1 Punkt Przygotowania na 1 brakujący Punkt Opieki. Musisz być przytomny, by wykonać tą akcję. Można użyć raz na turę.",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:4:opt_2",
+      "kind": "pathOption",
+      "name": "+1 Punkt Przygotowania, +2 STA, +2 SPT",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:4",
+      "text": "+1 Punkt Przygotowania, +2 STA, +2 SPT",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_dzikich_bogow:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 104,
+      "parentId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 8,
+      "choose": 2
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:8:sciezka_bostw_nieba",
+      "kind": "pathOption",
+      "name": "Ścieżka Bóstw Nieba",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:8",
+      "text": "Kapłan zyskuje dostęp do 1. i 2. Kręgu zdolności Księgi Powietrza Szamana. Otrzymujesz za darmo 2 jego zdolności z jej 1. Kręgu. Zwiększa Ducha (SPT) o 3.",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 8
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:8:sciezka_plomiennych_bostw",
+      "kind": "pathOption",
+      "name": "Ścieżka Płomiennych Bóstw",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:8",
+      "text": "Kapłan zyskuje dostęp do 1. i 2. Kręgu zdolności Księgi Ognia Maga. Otrzymujesz za darmo 2 jego zdolności z jej 1. Kręgu. Zwiększa Inteligencję (INT) o 4.",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 8
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:8:sciezka_dzikich_ostepow",
+      "kind": "pathOption",
+      "name": "Ścieżka Dzikich Ostępów",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:8",
+      "text": "Kapłan zyskuje dostęp do zdolności 2-giego Kręgu z Ksiąg Druida. Otrzymujesz 2 PU do wydania w obrębie Ksiąg Druida. Zwiększa Żywotność (STA) o 3.",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_dzikich_bogow:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 104,
+      "parentId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 13
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:13:gniew_bogow",
+      "kind": "pathOption",
+      "name": "Gniew Bogów",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:13",
+      "text": "wszystkie obrażenia zadawane przez zdolności z ksiąg innych niż Kapłana rosną o 1/20 CHA. Zwiększa maksymalną wartość Punktów Opieki do 5.",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_dzikich_bogow:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 104,
+      "parentId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 17
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:17:wysoki_kaplan",
+      "kind": "pathOption",
+      "name": "Wysoki Kapłan",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:17",
+      "text": "zwiększa ilość Punktów Przygotowania o +1/20 SPT. Zyskujesz 4 PU do wydania na umiejętności podstawowe.",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:kaplan:kaplan_dzikich_bogow:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 104,
+      "parentId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "text": "",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 21
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:21:boski_opiekun",
+      "kind": "pathOption",
+      "name": "Boski Opiekun",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:21",
+      "text": "otrzymujesz wiernego sługę bóstwa jako swojego opiekuna – wybierz typ Towarzysza (tabelka). Otrzyma on Pancerz, jak również bonus do obrażeń ataku/strzału podstawowego o wartości 1/20 SPT. Jeśli Towarzysz umrze, będziesz mógł go ponownie przyzwać po zakończeniu walki (przygotowanie zaklęcia zajmuje 10 minut i wymaga zużycia 1 Punktu Przygotowania, lecz jest to akcja pewna).",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 21
+    },
+    {
+      "id": "pathOption:kaplan:kaplan_dzikich_bogow:21:opt_2",
+      "kind": "pathOption",
+      "name": "+3 CHA, +2 STA",
+      "page": 104,
+      "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:21",
+      "text": "+3 CHA, +2 STA",
+      "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
+      "level": 21
+    },
+    {
+      "id": "classPath:kaplan:krwawy_apostol",
+      "kind": "classPath",
+      "name": "Krwawy Apostoł",
+      "page": 105,
+      "parentId": "class:kaplan",
+      "text": "",
+      "classId": "class:kaplan"
+    },
+    {
+      "id": "pathLevel:kaplan:krwawy_apostol:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 105,
+      "parentId": "classPath:kaplan:krwawy_apostol",
+      "text": "",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:1:moc_z_krwi",
+      "kind": "pathOption",
+      "name": "Moc z Krwi",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:1",
+      "text": "zyskujesz dostęp do zdolności z mistycznej Księgi Krwi. Tracisz jednak dostęp do zdolności z księgi Dyscypliny.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:1:krwawy_pakt",
+      "kind": "pathOption",
+      "name": "Krwawy Pakt",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:1",
+      "text": "Kapłan może rzucać swoje zdolności za koszt punktów Życia (zamiast Energii). Koszt rzucania zdolności z Księgi Krwi jest równy kosztowi Energii. W przypadku zdolności z innych ksiąg, koszt jest zwiększony o jedną (1) jednostkę.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:1:ochronne_mojo",
+      "kind": "pathOption",
+      "name": "Ochronne Mojo",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:1",
+      "text": "zyskujesz dostęp do pancerzy skórzanych. Zwiększa Żywotność (STA) o 4.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:kaplan:krwawy_apostol:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 105,
+      "parentId": "classPath:kaplan:krwawy_apostol",
+      "text": "",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:4:kradziez_zycia",
+      "kind": "pathOption",
+      "name": "Kradzież Życia",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:4",
+      "text": "zadanie obrażeń zdolnościami z Księgi Krwi może przywrócić Kapłanowi punkty Życia o wartości 20% zadanych obrażeń. Efekt może aktywować się maksymalnie raz na turę. Nadmiar leczenia przekształcany jest w osłonę, która utrzymuje się do początku kolejnej tury.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:kaplan:krwawy_apostol:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 105,
+      "parentId": "classPath:kaplan:krwawy_apostol",
+      "text": "",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:8:krew_to_zycie",
+      "kind": "pathOption",
+      "name": "Krew to Życie",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:8",
+      "text": "twoje maksymalne Życie zwiększa się o 1+1/10 SPT. Można wybrać tylko, jeśli nie jesteś istotą Nieumarłą. Jeśli zostajesz wskrzeszony jako Nieumarły, tracisz ten bonus i musisz wybrać inny bonus tego poziomu.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 8
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:8:wampiryzm",
+      "kind": "pathOption",
+      "name": "Wampiryzm",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:8",
+      "text": "raz na godzinę możesz wyssać energię życiową z istoty w zasięgu do 5 jednostek. Jest to darmowa, pewna akcja typu natychmiastowe. Zadaje 1d4+2 obrażeń prawdziwych i przywraca tę samą ilość Życia rzucającemu.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 8
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:8:skazona_krew",
+      "kind": "pathOption",
+      "name": "Skażona Krew",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:8",
+      "text": "istoty zranione przez zdolność „Pocisk Krwi” lub „Nova Krwi” otrzymują klątwę. Klątwa ta zadaje im 1 punkt obrażeń prawdziwych na początku ich kolejnych 2 tur. Nie kumuluje się.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:kaplan:krwawy_apostol:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 105,
+      "parentId": "classPath:kaplan:krwawy_apostol",
+      "text": "",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 12,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:12:kula_krwi",
+      "kind": "pathOption",
+      "name": "Kula Krwi",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:12",
+      "text": "masz możliwość przeprowadzenia rytuału, który wyssie z istoty krew i zmagazynuje ją w postaci kuli, lewitującej w odległości do 2 j. od Kapłana i podążającej za jego wolą. Istota musi mieć rozmiar średni lub duży i być żywa [nie Nieumarły, Konstrukt, Demon lub byt Pustki]. Przeprowadzenie rytuału zajmuje 10 minut i ma pewny sukces. Kula znika, kiedy Kapłan straci przytomność, uśnie lub po upływie 24 godzin. Kula ma 7+poziom Kapłana punktów Życia. Istota objęta rytuałem otrzymuje obrażenia prawdziwe o wartości Życia Kuli. Możesz kontrolować jedynie 1 kulę na raz. Kula nie może zostać uleczona. Jako akcję [Inną] zajmującą 0,5 tury o pewnym sukcesie, możesz wyssać z Kuli d8+1/20 SPT Życia i przywrócić je sojusznikowi w zasięgu 10 j od Kapłana. Kula znika po wyczerpaniu zapasów zmagazynowanej krwi.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 12
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:12:krwawy_pralat",
+      "kind": "pathOption",
+      "name": "Krwawy Prałat",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:12",
+      "text": "zyskujesz dostęp do pancerzy lekkich. Zwiększa Żywotność (STA) o 3.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:kaplan:krwawy_apostol:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 105,
+      "parentId": "classPath:kaplan:krwawy_apostol",
+      "text": "",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 21
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:21:opt_1",
+      "kind": "pathOption",
+      "name": "+4 Życia",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:21",
+      "text": "+4 Życia",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 21
+    },
+    {
+      "id": "pathOption:kaplan:krwawy_apostol:21:krwawy_ksiezyc",
+      "kind": "pathOption",
+      "name": "Krwawy Księżyc",
+      "page": 105,
+      "parentId": "pathLevel:kaplan:krwawy_apostol:21",
+      "text": "na niebie dominować zaczyna ogromny Krwawy Księżyc [niezależnie od pory dnia]. Na 5 kolejnych tur, koszt Energii wszystkich twoich zdolności zostaje zmniejszony o połowę. Zdolności z Księgi Krwi zadają w tym okresie obrażenia przebijające [o ile nie zadają już obrażeń przebijających lub prawdziwych]. Użycie „Krwawego Księżyca” jest akcją natychmiastową o pewnym sukcesie. Koszt wynosi 10 punktów Życia, czas rzucania to 1 tura. Można użyć raz na godzinę.",
+      "classPathId": "classPath:kaplan:krwawy_apostol",
+      "level": 21
+    },
+    {
+      "id": "classPath:kaplan:zawierzony_smokom",
+      "kind": "classPath",
+      "name": "Zawierzony Smokom",
+      "page": 106,
+      "parentId": "class:kaplan",
+      "text": "",
+      "classId": "class:kaplan"
+    },
+    {
+      "id": "pathLevel:kaplan:zawierzony_smokom:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 106,
+      "parentId": "classPath:kaplan:zawierzony_smokom",
+      "text": "",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:1:stado",
+      "kind": "pathOption",
+      "name": "Stado",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:1",
+      "text": "wybierz Smocze Stado z tabeli, któremu służysz. Wpływa na Smocze Błogosławieństwa postaci i zdolności, jakie otrzymujesz przy dalszych awansach. Otrzymujesz 1 Smocze Błogosławieństwo Postaci teraz, jak również na poziomach 4-tym, 12tym, i 16-tym.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:1:smocze_skrzydla",
+      "kind": "pathOption",
+      "name": "Smocze Skrzydła",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:1",
+      "text": "jeśli suma twojego Ducha (SPT) i Zręczności (AGY) wynosi co najmniej 70, możesz wezwać moc stada, by użyczyło Ci skrzydeł i zdolności latania na 10 minut. Można użyć 1+1/5 poziomu razy na dzień. W czasie lotu nie możesz wykonywać żadnych skomplikowanych akcji [m.in. bitewnych]. Jeśli już posiadałeś zdolność do lotu, możesz dać „Smocze Skrzydła” wybranemu sojusznikowi, jednak wówczas efekt ten trwa jedynie 1 minutę.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:kaplan:zawierzony_smokom:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 106,
+      "parentId": "classPath:kaplan:zawierzony_smokom",
+      "text": "",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:4:opt_1",
+      "kind": "pathOption",
+      "name": "„Porażenie”, „Pokuta” i „Uderzenie Umysłu”",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:4",
+      "text": "„Porażenie”, „Pokuta” i „Uderzenie Umysłu” otrzymują Smocze Błogosławieństwo zdolności.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:4:zioniecie",
+      "kind": "pathOption",
+      "name": "Zionięcie",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:4",
+      "text": "wywołujesz podmuch wzmocniony Smoczym Błogosławieństwem [Typ: pocisk, stożek; Czas rzucania: 1 tura; Koszt: 3 Energii; Obrażenia: 2d4+1/15 SPT]. Obrażenia zwiększają się o 1d4 na poziomach 10-tym i 20-tym.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 4,
+      "fields": {
+        "Typ": "pocisk, stożek",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii",
+        "Obrażenia": "2d4+1/15 SPT"
+      }
+    },
+    {
+      "id": "pathLevel:kaplan:zawierzony_smokom:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 106,
+      "parentId": "classPath:kaplan:zawierzony_smokom",
+      "text": "",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:7:lot_wiary",
+      "kind": "pathOption",
+      "name": "Lot Wiary",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:7",
+      "text": "„Skok Wiary” zapewnia sojusznikowi możliwość latania na kolejną minutę. Efekt może aktywować się maksymalnie 1 raz dziennie na danym sojuszniku. Czas lotu zwiększa się do 5 minut na poziomie 10-tym i do 15 minut na 20-tym. W czasie lotu nie może wykonywać żadnych skomplikowanych akcji [m.in. bitewnych].",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 7
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:7:plomien_aspektow",
+      "kind": "pathOption",
+      "name": "Płomień Aspektów",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:7",
+      "text": "„Krzyż Płomieni” zyskuje rozmiar 5x5.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 7
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:7:ryk_smoka",
+      "kind": "pathOption",
+      "name": "Ryk Smoka",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:7",
+      "text": "„Krzyk Umysłów” wywołuje Strach (10) u istot do 3 j. od Ciebie. Jeśli przynajmniej 3 cele nie zdadzą testu na Odwagę, refundujesz 0,5 tury.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 7
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:7:ku_chwale_azeroth",
+      "kind": "pathOption",
+      "name": "Ku chwale Azeroth!",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:7",
+      "text": "otrzymujesz MBB (1). Udane trafienie atakiem podstawowym (nawet jeśli został zniweczony reakcją) skraca czas rzucania kolejnej zdolności objętej Smoczym Błogosławieństwem w tej turze o 0,5 tury.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 7
+    },
+    {
+      "id": "pathLevel:kaplan:zawierzony_smokom:12",
+      "kind": "pathLevel",
+      "name": "Poziom 12",
+      "page": 106,
+      "parentId": "classPath:kaplan:zawierzony_smokom",
+      "text": "",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 12
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:12:opt_1",
+      "kind": "pathOption",
+      "name": "„Pocisk Pustki”, „Zarzut”, „Krzyż Płomieni” oraz „Święta Nova”",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:12",
+      "text": "„Pocisk Pustki”, „Zarzut”, „Krzyż Płomieni” oraz „Święta Nova” otrzymują Smocze Błogosławieństwo zdolności.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 12
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:12:opt_2",
+      "kind": "pathOption",
+      "name": "Otrzymujesz bonus zależny od posiadanego Smoczego Stada",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:12",
+      "text": "Otrzymujesz bonus zależny od posiadanego Smoczego Stada:\n- Czerwone – użycie zdolności leczącej lub zapewniającej osłonę, zwiększa obrażenia następnej zdolności wzmocnionej Smoczym Błogosławieństwem o 1 [nie kumuluje się]\n- Zielone – otrzymujesz dostęp do Księgi Odnowienia Druida oraz zdolność „Orzeźwienie” z tej księgi. Po użyciu „Orzeźwienia”, kolejna zdolność ze Smoczym Błogosławieństwem może chwilowo uśpić przeciwnika – wywołać test na Uśpienie (-10).\n- Brązowe – otrzymujesz +4 PU oraz „Zaklęcie Spowalniające” (z księgi Mocy Tajemnej Maga) objęte Smoczym Błogosławieństwem zdolności.\n- Niebieskie – otrzymujesz dostęp do Księgi Magii Uniwersalnej Maga oraz 4 PU do wydania na zdolności z tejże księgi. Jeśli posiadasz przynajmniej 40 INT, otrzymujesz dostęp do Kręgu 1. wszystkich Ksiąg Maga.\n- Czarne – otrzymujesz dostęp do pancerzy skórzanych i lekkich. Użycie na sobie zdolności leczącej lub zapewniającej osłonę aktywuje efekt Smoczego Błogosławieństwa na obszarze rozbłysku.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 12
+    },
+    {
+      "id": "pathLevel:kaplan:zawierzony_smokom:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 106,
+      "parentId": "classPath:kaplan:zawierzony_smokom",
+      "text": "",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 16
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:16:rytualy_obroncow_azeroth",
+      "kind": "pathOption",
+      "name": "Rytuały Obrońców Azeroth",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:16",
+      "text": "dostajesz dostęp do rytuału twojego Smoczego Stada. Każdy kosztuje 2 Punkty przygotowania i 1 godzinę czasu.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:kaplan:zawierzony_smokom:20",
+      "kind": "pathLevel",
+      "name": "Poziom 20",
+      "page": 106,
+      "parentId": "classPath:kaplan:zawierzony_smokom",
+      "text": "",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 20
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:20:apostol_aspektu",
+      "kind": "pathOption",
+      "name": "Apostoł Aspektu",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:20",
+      "text": "wszystkie zdolności ofensywne z ksiąg Kapłana objęte są Smoczym Błogosławieństwem.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 20
+    },
+    {
+      "id": "pathOption:kaplan:zawierzony_smokom:20:zasluzony_sluga",
+      "kind": "pathOption",
+      "name": "Zasłużony Sługa",
+      "page": 106,
+      "parentId": "pathLevel:kaplan:zawierzony_smokom:20",
+      "text": "twoja bliskość do smoków upodobania do niego twoje ciało. Otrzymujesz bonusy rasowe oraz upodabniasz się do jednej wybranej rasy Smoczych Służebników. Jeżeli już nim byłeś, otrzymujesz +3 PU oraz +3 do dwóch wybranych cech.",
+      "classPathId": "classPath:kaplan:zawierzony_smokom",
+      "level": 20
+    },
+    {
+      "id": "classPath:kaplan:lowca_cieni",
+      "kind": "classPath",
+      "name": "Łowca Cieni",
+      "page": 107,
+      "parentId": "class:kaplan",
+      "text": "",
+      "classId": "class:kaplan"
+    },
+    {
+      "id": "pathLevel:kaplan:lowca_cieni:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 107,
+      "parentId": "classPath:kaplan:lowca_cieni",
+      "text": "",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:1:lowca_duchow",
+      "kind": "pathOption",
+      "name": "Łowca Duchów",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:1",
+      "text": "zyskujesz dostęp do zdolności z księgi Strzelectwa łowcy. Tracisz jednak dostęp do zdolności z księgi Światła. Na poziomie 10-tym możesz wybrać talent „Strzelec Wyborowy” z drzewka talentów Łowcy.",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:1:ze_uroki",
+      "kind": "pathOption",
+      "name": "Złe Uroki",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:1",
+      "text": "otrzymujesz dostęp do Księgi Cierpienia Czarnoksiężnika. Wszystkie przeliczniki z Inteligencji [INT] zostają zamienione na przeliczniki z Ducha [SPT]. Otrzymujesz 3 PU do wydania na zdolności aktywne z tej księgi.",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:1:ochronne_mojo",
+      "kind": "pathOption",
+      "name": "Ochronne Mojo",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:1",
+      "text": "zyskujesz dostęp do pancerzy skórzanych. Zwiększa Żywotność (STA) o 4.",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:kaplan:lowca_cieni:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 107,
+      "parentId": "classPath:kaplan:lowca_cieni",
+      "text": "",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:4:strzaly_urokow",
+      "kind": "pathOption",
+      "name": "Strzały Uroków",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:4",
+      "text": "możesz wytworzyć wzmocnione magicznie strzały. Wybierasz jedną znaną Ci zdolność 1-wszego Kręgu o czasie rzucania 0,5 tury, która jest typu pocisk lub natychmiastowe, a za koszt 1 Punkt Przygotowania może ona zostać zaklęta w wybrany kawałek amunicji. Kiedy wystrzeliwujesz strzał podstawowy [po sukcesie rzutu na trafienie, ale przed reakcjami celu], możesz zdecydować by użyć Strzały Uroków. Kiedy strzał trafi w cel [musi wystąpić rzut na obrażenia, nie ma znaczenia jednak czy życie celu spadnie], zostanie celem tej zdolności [jej sukces jest pewny, bez kosztu Energii]. Możesz posiadać 4+1/5 poziomu wzmocnionych strzał na raz.",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:4:opt_2",
+      "kind": "pathOption",
+      "name": "+3 PER",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:4",
+      "text": "+3 PER",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:kaplan:lowca_cieni:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 107,
+      "parentId": "classPath:kaplan:lowca_cieni",
+      "text": "",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:7:oponcza_cieni",
+      "kind": "pathOption",
+      "name": "Opończa Cieni",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:7",
+      "text": "Ukrycie zapewniane przez zdolność „Zanikanie” utrzymuje się przez 10 minut. Jeśli posiadasz „Ukrycie (3)”, otrzymujesz bonus +10 do szansy na pozostanie w Ukryciu po strzale z łuku, a strzały wykonane z Ukrycia mają +2% szansy na trafienie krytyczne.",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 7
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:7:mojo_szybkosci",
+      "kind": "pathOption",
+      "name": "Mojo Szybkości",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:7",
+      "text": "zwiększa Szybkość Łowcy Cieni o 1/10 SPT. W turze zaskoczenia, Łowca Cieni zyskuje dodatkowe 0,5 tury.",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 7
+    },
+    {
+      "id": "pathLevel:kaplan:lowca_cieni:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 107,
+      "parentId": "classPath:kaplan:lowca_cieni",
+      "text": "",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 13,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:13:mojo_znachorow",
+      "kind": "pathOption",
+      "name": "Mojo Znachorów",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:13",
+      "text": "zyskujesz dostęp do zdolności 1-wszego Kręgu z Ksiąg Powietrza, Ognia, Ziemi i Wody Szamana. Zyskujesz pulę 2 PU do wykorzystania na zdolności z tych Ksiąg. Możesz wzmocnić swoje strzały zdolnościami z tych ksiąg nawet, jeśli zajmują one 1 turę czasu rzucania, jednak możesz posiadać jedynie 2 strzały wzmocnione tymi zdolnościami. Zyskujesz również zdolność „Zły Urok” z Księgi Harmonii Szamana.",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 13
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:13:mojo_mysliwych",
+      "kind": "pathOption",
+      "name": "Mojo Myśliwych",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:13",
+      "text": "zyskujesz pulę 3 PU do wykorzystania na umiejętności podstawowe. Akcja Celowanie zwiększa również szansę na sukces kolejnej akcji reakcji o 5. Dodatkowo, możesz raz na turę użyć akcji Celowanie jako akcji darmowej, jednak za koszt 1 punktu Kondycji",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 13
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:13:mojo_bestii",
+      "kind": "pathOption",
+      "name": "Mojo Bestii",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:13",
+      "text": "zyskujesz dostęp do zdolności 1-wszego i 2-giego z Księgi Dzikości Druida. Przeliczniki ze Zręczności [AGY] dla tych zdolności są zamienione na przeliczniki z Ducha [SPT]. Zyskujesz 3 PU do wydania na zdolności z tej Księgi.",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:kaplan:lowca_cieni:19",
+      "kind": "pathLevel",
+      "name": "Poziom 19",
+      "page": 107,
+      "parentId": "classPath:kaplan:lowca_cieni",
+      "text": "",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 19
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:19:strzaly_wiekszych_urokow",
+      "kind": "pathOption",
+      "name": "Strzały Większych Uroków",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:19",
+      "text": "od teraz możesz wzmacniać swoje strzały znanymi Ci zdolnościami z Kręgu 2-giego i 3-ciego [natychmiastowe lub pocisk]. Możesz posiadać przy sobie do 2 strzał wzmocnionych takimi zdolnościami [wliczają się również do całkowitego limitu 5 Wzmocnionych Strzał]. Wytworzenie strzały z zaklęciem Kręgu 2-giego lub 3-ciego wymaga użycia 2 Punktów Przygotowania.",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 19
+    },
+    {
+      "id": "pathOption:kaplan:lowca_cieni:19:opt_2",
+      "kind": "pathOption",
+      "name": "+2 Punkty Przygotowania",
+      "page": 107,
+      "parentId": "pathLevel:kaplan:lowca_cieni:19",
+      "text": "+2 Punkty Przygotowania",
+      "classPathId": "classPath:kaplan:lowca_cieni",
+      "level": 19
+    },
+    {
+      "id": "classPath:kaplan:prorok",
+      "kind": "classPath",
+      "name": "Prorok",
+      "page": 108,
+      "parentId": "class:kaplan",
+      "text": "",
+      "classId": "class:kaplan"
+    },
+    {
+      "id": "pathLevel:kaplan:prorok:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 108,
+      "parentId": "classPath:kaplan:prorok",
+      "text": "",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:prorok:1:jasnowidzenie",
+      "kind": "pathOption",
+      "name": "Jasnowidzenie",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:1",
+      "text": "na początku sesji wykonujesz 3 rzuty d100. Rzuty te mogą odpowiadać akcjom z przyszłości. Gdy istota którą widzisz wykonuje test, którego jesteś świadomy, możesz podmienić wynik rzutu z jedną z wyrzuconych przez Ciebie kości. Możesz zamienić rzuty swoje, sojusznika lub wroga. Podmiana następuje po ujawnieniu efektu rzutu [np. trafienie, trafienie kryt., niepowodzenie itp.]. Rzut sprzed zamiany uważany jest za alternatywną przyszłość, która się nie wydarzyła. Zamiany można użyć 1 raz na turę (obecnej istoty)",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:prorok:1:swiadek_przeznaczenia",
+      "kind": "pathOption",
+      "name": "Świadek Przeznaczenia",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:1",
+      "text": "kiedy osiągniesz 40 SPT, zyskujesz 1 dodatkowy Punkt Przeznaczenia.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 1
+    },
+    {
+      "id": "pathOption:kaplan:prorok:1:medrzec",
+      "kind": "pathOption",
+      "name": "Mędrzec",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:1",
+      "text": "twoja Inteligencja rośnie o 5+1/5 SPT.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:kaplan:prorok:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 108,
+      "parentId": "classPath:kaplan:prorok",
+      "text": "",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:prorok:4:zamyslenie_proroka",
+      "kind": "pathOption",
+      "name": "Zamyślenie Proroka",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:4",
+      "text": "możesz pogrążyć się w zadumie, by zapytać siły wyższe o odpowiedź na jasno określone przez siebie pytanie. Pytanie nie powinno tyczyć się wyników określonych akcji, a informacji statycznych [lokacja, tożsamość itp.]. Odpowiedź najczęściej pojawi się w formie wizji, nie zawsze łatwej do interpretacji. Nie musi ona zawierać dokładnej odpowiedzi na zadane pytanie. Przeprowadzenie rytuału zajmuje 30 minut. Możesz przeprowadzić 1 rytuał dziennie.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 4
+    },
+    {
+      "id": "pathOption:kaplan:prorok:4:opt_2",
+      "kind": "pathOption",
+      "name": "+4 SPT",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:4",
+      "text": "+4 SPT",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:kaplan:prorok:9",
+      "kind": "pathLevel",
+      "name": "Poziom 9",
+      "page": 108,
+      "parentId": "classPath:kaplan:prorok",
+      "text": "",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 9,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:prorok:9:prorok_swiatlosci",
+      "kind": "pathOption",
+      "name": "Prorok Światłości",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:9",
+      "text": "użycie Jasnowidzenia umożliwia Prorokowi rzucenie „Szybkiego Uzdrowienia” jako akcji darmowej z bazowym kosztem energii. Jeśli wartość użyta przy podmianie mieście się w zakresie trafienia krytycznego Proroka, może zamiast tego użyć „Uzdrowienia”. Efekt może się aktywować raz na turę.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 9
+    },
+    {
+      "id": "pathOption:kaplan:prorok:9:prorok_pustki",
+      "kind": "pathOption",
+      "name": "Prorok Pustki",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:9",
+      "text": "użycie Jasnowidzenia umożliwia Prorokowi rzucenie „Uderzenia Umysłu” jako akcji darmowej z bazowym kosztem energii. Jeśli wartość użyta przy podmianie mieści się w zakresie trafienia krytycznego Proroka, może zamiast tego użyć „Pocisku Pustki”. Efekt może się aktywować raz na turę.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 9
+    },
+    {
+      "id": "pathOption:kaplan:prorok:9:prorok_bogow",
+      "kind": "pathOption",
+      "name": "Prorok Bogów",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:9",
+      "text": "jeśli nie posiadasz już reakcji, możesz zapłacić 2 punkty Energii, by móc wykonać kolejną reakcję. Twoja szansa na sukces tej reakcji jest większa o 3+1/10 SPT. Efektu tego można użyć nie więcej niż raz na turę.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 9
+    },
+    {
+      "id": "pathLevel:kaplan:prorok:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 108,
+      "parentId": "classPath:kaplan:prorok",
+      "text": "",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 13,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:kaplan:prorok:13:skupienie_na_wizji",
+      "kind": "pathOption",
+      "name": "Skupienie na Wizji",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:13",
+      "text": "akcja „Skupienie” zajmuje teraz jedynie 0,5 tury. Dodatkowo zapewnia ona zwiększenie wartości obrażeń, leczenia lub osłony będących efektem najbliższej rzuconej z sukcesem zdolności Proroka (w tej lub kolejnej turze) o 1d4.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 13
+    },
+    {
+      "id": "pathOption:kaplan:prorok:13:prorocze_sny",
+      "kind": "pathOption",
+      "name": "Prorocze sny",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:13",
+      "text": "na początku sesji wykonujesz dodatkowy rzut na Jasnowidzenie. Użycie Jasnowidzenia regeneruje Ci 2 punkty Energii.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 13
+    },
+    {
+      "id": "pathOption:kaplan:prorok:13:sprawdzajace_sie_wizje",
+      "kind": "pathOption",
+      "name": "Sprawdzające się wizje",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:13",
+      "text": "szansa na sukces kolejnej akcji celu Jasnowidzenia rośnie o 20 (sojusznik) lub spada o 20 (wróg).",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:kaplan:prorok:19",
+      "kind": "pathLevel",
+      "name": "Poziom 19",
+      "page": 108,
+      "parentId": "classPath:kaplan:prorok",
+      "text": "",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 19,
+      "choose": 2
+    },
+    {
+      "id": "pathOption:kaplan:prorok:19:ten_ktory_zmienia_terazniejszosc",
+      "kind": "pathOption",
+      "name": "Ten, który zmienia teraźniejszość",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:19",
+      "text": "ilekroć używasz Punktu Przeznaczenia, by przerzucić szansę na sukces jednej z akcji, rzut odbywa się 2 razy i wybierany jest korzystniejszy wynik.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 19
+    },
+    {
+      "id": "pathOption:kaplan:prorok:19:ten_ktory_odmienia_kolej_rzeczy",
+      "kind": "pathOption",
+      "name": "Ten, który odmienia kolej rzeczy",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:19",
+      "text": "możesz użyć swojego Punktu Przeznaczenia, by móc przerzucić rzut sojuszniczego celu [nie musi być chętny]. Jest to darmowa reakcja, którą możesz użyć raz na turę. Dodatkowo, zyskujesz 1 dodatkowy Punkt Przeznaczenia.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 19
+    },
+    {
+      "id": "pathOption:kaplan:prorok:19:ten_ktory_lamie_przeznaczenie",
+      "kind": "pathOption",
+      "name": "Ten, który łamie przeznaczenie",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:19",
+      "text": "raz na dzień, możesz zużyć 2 Punkty Przeznaczenia, by użyć akcji „Trybu Heroicznego” bez niszczenia swojego Punktu Przeznaczenia.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 19
+    },
+    {
+      "id": "pathOption:kaplan:prorok:19:ten_ktory_widzi_przyszlosci",
+      "kind": "pathOption",
+      "name": "Ten, który widzi przyszłości",
+      "page": 108,
+      "parentId": "pathLevel:kaplan:prorok:19",
+      "text": "na początku sesji wykonujesz 1 dodatkowy rzut na „Jasnowidzenie”.",
+      "classPathId": "classPath:kaplan:prorok",
+      "level": 19
+    }
+  ]
+}

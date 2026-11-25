@@ -1,5 +1,8 @@
-node_modules
-dist
+**/node_modules
+**/dist
+legacy
+tmp
+packages/handbook/.pages
 .git
 .gitignore
 .claude

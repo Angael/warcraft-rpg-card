@@ -1,0 +1,173 @@
+/**
+ * Why: in-memory handbook index (by id, children, kind, name) plus display helpers (titles, context lines,
+ * breadcrumbs, back-references) shared by every wiki view.
+ * Use in: wiki pages, quick find, linkify; data loading lives in loadHandbook.ts.
+ * Keep out: data imports (keeps this testable) and rules logic.
+ */
+import type { EntryKind, HandbookChunk, HandbookEntry } from "@wrpg/handbook";
+
+export {
+  BROWSE_KINDS,
+  KIND_LABELS,
+  KIND_SINGULAR,
+} from "./kinds";
+
+export interface HandbookIndex {
+  entries: HandbookEntry[];
+  byId: Map<string, HandbookEntry>;
+  children: Map<string, HandbookEntry[]>;
+  byKind: Map<EntryKind, HandbookEntry[]>;
+  /** Normalized name → entries (for linking „quoted" names in rules text). */
+  byName: Map<string, HandbookEntry[]>;
+  /** Hidden search synonyms by entry id (search-aliases.json); merged with `entry.aliases` by search. */
+  aliases: Map<string, string[]>;
+}
+
+export function normalizeName(s: string): string {
+  return s
+    .toLocaleLowerCase("pl")
+    .replace(/ł/g, "l")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[„”"'’]/g, "")
+    .trim();
+}
+
+export function buildIndex(
+  chunks: HandbookChunk[],
+  aliasFile?: Record<string, string[]>,
+): HandbookIndex {
+  const entries: HandbookEntry[] = [];
+  const byId = new Map<string, HandbookEntry>();
+  const children = new Map<string, HandbookEntry[]>();
+  const byKind = new Map<EntryKind, HandbookEntry[]>();
+  const byName = new Map<string, HandbookEntry[]>();
+  const sorted = [...chunks].sort((a, b) => a.pageStart - b.pageStart);
+  for (const chunk of sorted) {
+    for (const e of chunk.entries) {
+      if (byId.has(e.id)) continue;
+      entries.push(e);
+      byId.set(e.id, e);
+      push(byKind, e.kind, e);
+      push(byName, normalizeName(e.name), e);
+      if (e.parentId) push(children, e.parentId, e);
+    }
+  }
+  const aliases = new Map<string, string[]>();
+  for (const [id, list] of Object.entries(aliasFile ?? {}))
+    if (Array.isArray(list))
+      aliases.set(
+        id,
+        list.filter((a) => typeof a === "string"),
+      );
+  return { entries, byId, children, byKind, byName, aliases };
+}
+
+function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
+  const list = map.get(key);
+  if (list) list.push(value);
+  else map.set(key, [value]);
+}
+
+/** Ancestors from root to the direct parent. */
+export function breadcrumb(
+  index: HandbookIndex,
+  entry: HandbookEntry,
+): HandbookEntry[] {
+  const out: HandbookEntry[] = [];
+  const seen = new Set<string>();
+  let cur = entry.parentId ? index.byId.get(entry.parentId) : undefined;
+  while (cur && !seen.has(cur.id)) {
+    seen.add(cur.id);
+    out.unshift(cur);
+    cur = cur.parentId ? index.byId.get(cur.parentId) : undefined;
+  }
+  return out;
+}
+
+/** Entries whose `refs` mention this id ("linked here"). Computed lazily and cached. */
+let backrefCache:
+  | { index: HandbookIndex; map: Map<string, HandbookEntry[]> }
+  | undefined;
+export function backrefs(index: HandbookIndex, id: string): HandbookEntry[] {
+  if (backrefCache?.index !== index) {
+    const map = new Map<string, HandbookEntry[]>();
+    for (const e of index.entries)
+      for (const r of e.refs ?? []) push(map, r, e);
+    backrefCache = { index, map };
+  }
+  return backrefCache.map.get(id) ?? [];
+}
+
+// ---- display context ------------------------------------------------------
+
+const ROMAN = ["", "I", "II", "III", "IV", "V"];
+export const roman = (n: number) => ROMAN[n] ?? String(n);
+
+/** Display title: container entries get their parent's name ("Rycerz · Poziom 1"). */
+export function entryTitle(index: HandbookIndex, e: HandbookEntry): string {
+  if (e.kind === "pathLevel" || e.kind === "talentTier") {
+    const p = e.parentId ? index.byId.get(e.parentId) : undefined;
+    const label =
+      e.kind === "talentTier" ? `Talenty, poziom ${e.level}` : e.name;
+    return p ? `${p.name} · ${label}` : label;
+  }
+  return e.name;
+}
+
+/** Short "where does this belong" line: class/path/school/level, for search results and previews. */
+export function entryContext(
+  index: HandbookIndex,
+  e: HandbookEntry,
+): string | undefined {
+  const get = (id?: string) => (id ? index.byId.get(id) : undefined);
+  const parts: string[] = [];
+  switch (e.kind) {
+    case "ability": {
+      const school = get(e.parentId);
+      if (school?.kind === "abilitySchool") {
+        const cls = get(school.classId);
+        if (cls) parts.push(cls.name);
+        parts.push(school.name);
+      } else if (school) parts.push(school.name);
+      if (e.circle) parts.push(`Krąg ${roman(e.circle)}`);
+      break;
+    }
+    case "talent":
+      parts.push(get(e.classId)?.name ?? "", `Talent poz. ${e.level}`);
+      break;
+    case "pathOption":
+    case "pathLevel": {
+      const path = get(e.classPathId);
+      const cls = path?.parentId ? get(path.parentId) : undefined;
+      if (cls) parts.push(cls.name);
+      if (path) parts.push(path.name);
+      if (e.kind === "pathOption") parts.push(`Poziom ${e.level}`);
+      break;
+    }
+    case "talentTier":
+      parts.push(get(e.classId)?.name ?? "");
+      break;
+    case "abilitySchool":
+      parts.push(get(e.classId)?.name ?? get(e.parentId)?.name ?? "");
+      break;
+    case "recipe":
+    case "item":
+      if (e.category) parts.push(e.category);
+      if (get(e.parentId)) parts.push(get(e.parentId)!.name);
+      break;
+    case "creature":
+      if (e.group) parts.push(e.group);
+      break;
+    default:
+      if (get(e.parentId)) parts.push(get(e.parentId)!.name);
+  }
+  const out = parts.filter(Boolean).join(" · ");
+  return out || undefined;
+}
+
+export function pageLabel(e: Pick<HandbookEntry, "page" | "pageEnd">): string {
+  return e.pageEnd && e.pageEnd !== e.page
+    ? `s. ${e.page}–${e.pageEnd}`
+    : `s. ${e.page}`;
+}

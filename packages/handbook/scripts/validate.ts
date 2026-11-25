@@ -1,0 +1,256 @@
+/**
+ * Validates extracted handbook chunks (packages/handbook/data/*.json).
+ * Checks: JSON shape per kind, id format/uniqueness, parent links, page ranges,
+ * and per-page text coverage against the source handbook (lossless extraction).
+ * Usage: node packages/handbook/scripts/validate.ts [chunkId ...]
+ *   exit 1 on errors. Coverage below threshold is reported as an error per page.
+ */
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import type { HandbookChunk, HandbookEntry } from "../src/types.ts";
+
+const COVERAGE_MIN = 0.9;
+/** Legal notice pages, intentionally not extracted. */
+const SKIP_PAGES = new Set([1, 573]);
+const pkg = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(pkg, "../..");
+const only = new Set(process.argv.slice(2));
+
+const pages = readFileSync(
+  path.join(root, "apps/web/public/warcraft-rpg-10.1.0.txt"),
+  "utf8",
+).split("\f");
+const words = (s: string): string[] =>
+  s
+    .toLowerCase()
+    .replace(/strona\s*\|\s*\d+/g, " ")
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((w) => w.length >= 3);
+
+const KINDS = new Set([
+  "rule",
+  "keyword",
+  "race",
+  "origin",
+  "class",
+  "classPath",
+  "pathLevel",
+  "pathOption",
+  "skill",
+  "abilitySchool",
+  "ability",
+  "talentTier",
+  "talent",
+  "creature",
+  "table",
+  "item",
+  "recipe",
+  "ingredient",
+  "supplement",
+]);
+
+const errors: string[] = [];
+const warnings: string[] = [];
+const allIds = new Map<string, string>();
+const allEntries: { chunk: string; e: HandbookEntry }[] = [];
+const chunks: HandbookChunk[] = [];
+
+const files = readdirSync(path.join(pkg, "data"))
+  .filter((f) => f.endsWith(".json"))
+  .sort();
+for (const file of files) {
+  let chunk: HandbookChunk;
+  try {
+    chunk = JSON.parse(readFileSync(path.join(pkg, "data", file), "utf8"));
+  } catch (err) {
+    const mine = !only.size || only.has(file.replace(/\.json$/, ""));
+    (mine ? errors : warnings).push(
+      `${file}: invalid JSON (${(err as Error).message})`,
+    );
+    continue;
+  }
+  chunks.push(chunk);
+  for (const e of chunk.entries ?? []) {
+    allEntries.push({ chunk: chunk.chunkId, e });
+    const prev = allIds.get(e.id);
+    if (prev)
+      (only.size && !only.has(chunk.chunkId) && !only.has(prev)
+        ? warnings
+        : errors
+      ).push(`${chunk.chunkId}: duplicate id ${e.id} (also in ${prev})`);
+    allIds.set(e.id, chunk.chunkId);
+  }
+}
+
+for (const { chunk, e } of allEntries) {
+  if (only.size && !only.has(chunk)) continue;
+  const at = `${chunk}: ${e.id ?? "<no id>"}`;
+  if (!KINDS.has(e.kind)) errors.push(`${at}: unknown kind ${e.kind}`);
+  if (typeof e.id !== "string" || !e.id.startsWith(`${e.kind}:`))
+    errors.push(`${at}: id must start with "${e.kind}:"`);
+  else if (!/^[a-zA-Z]+(:[a-z0-9_]+)+$/.test(e.id))
+    errors.push(`${at}: id segments must be slugs [a-z0-9_]`);
+  if (typeof e.name !== "string" || !e.name.trim())
+    errors.push(`${at}: missing name`);
+  if (typeof e.text !== "string") errors.push(`${at}: text must be a string`);
+  if (!Number.isInteger(e.page)) errors.push(`${at}: page must be an integer`);
+  if (
+    e.pageEnd !== undefined &&
+    (!Number.isInteger(e.pageEnd) || e.pageEnd < e.page)
+  )
+    errors.push(`${at}: bad pageEnd`);
+  if (e.parentId && !allIds.has(e.parentId))
+    warnings.push(`${at}: parentId ${e.parentId} not found (yet)`);
+  if (e.kind === "table") {
+    if (!Array.isArray(e.columns) || !Array.isArray(e.rows))
+      errors.push(`${at}: table needs columns and rows`);
+    else
+      e.rows.forEach((r, i) => {
+        if (!Array.isArray(r) || r.length !== e.columns.length)
+          errors.push(
+            `${at}: row ${i} has ${r?.length} cells, expected ${e.columns.length}`,
+          );
+      });
+  }
+  if (
+    (e.kind === "pathLevel" ||
+      e.kind === "pathOption" ||
+      e.kind === "talentTier" ||
+      e.kind === "talent") &&
+    !Number.isInteger(e.level)
+  )
+    errors.push(`${at}: level must be an integer`);
+  if (
+    e.kind === "skill" &&
+    !["basic", "battle", "advanced"].includes(e.category)
+  )
+    errors.push(`${at}: bad skill category`);
+  if ("puCost" in e && e.puCost !== undefined && typeof e.puCost !== "number")
+    errors.push(`${at}: puCost must be a number`);
+}
+
+// Granularity: catch "page dump" extractions that pass coverage but don't split entries.
+const childCount = new Map<string, number>();
+for (const { e } of allEntries)
+  if (e.parentId)
+    childCount.set(e.parentId, (childCount.get(e.parentId) ?? 0) + 1);
+const ABILITY_MARKER = /\((aktywna|pasywna|zadanie)\)/g;
+for (const { chunk, e } of allEntries) {
+  if (only.size && !only.has(chunk)) continue;
+  const at = `${chunk}: ${e.id}`;
+  const text = typeof e.text === "string" ? e.text : "";
+  const kids = childCount.get(e.id) ?? 0;
+  if (e.kind === "pathLevel" && kids === 0)
+    errors.push(
+      `${at}: pathLevel has no pathOption children — split each option into its own pathOption entry`,
+    );
+  if (e.kind === "talentTier" && kids === 0)
+    errors.push(
+      `${at}: talentTier has no talent children — split each talent into its own talent entry`,
+    );
+  if (
+    !["ability", "talent", "pathOption", "creature", "class", "skill"].includes(
+      e.kind,
+    )
+  ) {
+    const markers = text.match(ABILITY_MARKER)?.length ?? 0;
+    if (markers >= 2)
+      errors.push(
+        `${at}: text contains ${markers} "(aktywna/pasywna/zadanie)" markers — each ability/talent must be its own entry`,
+      );
+  }
+  if (text.length > 6000 && e.kind !== "table")
+    errors.push(
+      `${at}: text is ${text.length} chars — too large, split into proper child entries`,
+    );
+  if (/strona\s*\d+|część\s*\d+|page\s*\d+/i.test(e.name))
+    errors.push(
+      `${at}: name "${e.name}" looks like a page/part dump — entries must follow handbook headings, not pages`,
+    );
+  if (
+    e.kind === "table" &&
+    (!Array.isArray(e.columns) ||
+      e.columns.length < 2 ||
+      !Array.isArray(e.rows) ||
+      e.rows.length === 0)
+  )
+    errors.push(
+      `${at}: table must have >= 2 columns and >= 1 row (split cells using the .layout.txt page)`,
+    );
+  if (
+    !text.trim() &&
+    kids === 0 &&
+    !["table", "pathLevel", "pathOption"].includes(e.kind)
+  )
+    errors.push(
+      `${at}: empty text and no children — its source text was put somewhere else; move it here`,
+    );
+}
+
+// Coverage: words of each source page must appear in the extracted content of entries touching that page.
+const contentByPage = new Map<number, Set<string>>();
+const addContent = (page: number, s: string) => {
+  const set = contentByPage.get(page) ?? new Set<string>();
+  for (const w of words(s)) set.add(w);
+  contentByPage.set(page, set);
+};
+const entryContent = (e: HandbookEntry): string => {
+  const parts: string[] = [e.name, e.text];
+  const anyE = e as unknown as Record<string, unknown>;
+  for (const key of ["fields", "stats"]) {
+    const f = anyE[key] as Record<string, string> | undefined;
+    if (f) for (const [k, v] of Object.entries(f)) parts.push(k, v);
+  }
+  for (const key of [
+    "requirements",
+    "ingredients",
+    "columns",
+    "characteristics",
+  ]) {
+    const arr = anyE[key] as string[] | undefined;
+    if (Array.isArray(arr)) parts.push(...arr);
+  }
+  if (Array.isArray(anyE.rows))
+    for (const r of anyE.rows as string[][]) parts.push(...r);
+  if (Array.isArray(anyE.ranks))
+    for (const r of anyE.ranks as { text: string }[]) parts.push(r.text);
+  if (Array.isArray(anyE.actions))
+    for (const a of anyE.actions as { name: string; text: string }[])
+      parts.push(a.name, a.text);
+  if (typeof anyE.group === "string") parts.push(anyE.group);
+  if (typeof anyE.size === "string") parts.push(anyE.size);
+  if (typeof anyE.activation === "string") parts.push(anyE.activation);
+  return parts.join(" ");
+};
+for (const { e } of allEntries) {
+  const end = e.pageEnd ?? e.page;
+  const content = entryContent(e);
+  for (let p = e.page; p <= end; p++) addContent(p, content);
+}
+for (const c of chunks)
+  for (const l of c.leftovers ?? []) addContent(l.page, l.text);
+
+let checkedPages = 0;
+for (const c of chunks) {
+  if (only.size && !only.has(c.chunkId)) continue;
+  for (let p = c.pageStart; p <= c.pageEnd; p++) {
+    if (SKIP_PAGES.has(p)) continue;
+    const src = new Set(words(pages[p - 1] ?? ""));
+    if (src.size === 0) continue;
+    checkedPages++;
+    const have = contentByPage.get(p) ?? new Set<string>();
+    const missing = [...src].filter((w) => !have.has(w));
+    const cov = 1 - missing.length / src.size;
+    if (cov < COVERAGE_MIN)
+      errors.push(
+        `${c.chunkId}: page ${p} coverage ${(cov * 100).toFixed(0)}% < ${COVERAGE_MIN * 100}% — missing e.g.: ${missing.slice(0, 15).join(", ")}`,
+      );
+  }
+}
+
+for (const w of warnings) console.warn(`warn  ${w}`);
+for (const e of errors) console.error(`error ${e}`);
+console.log(
+  `${chunks.length} chunks, ${allEntries.length} entries, ${checkedPages} pages checked, ${errors.length} errors, ${warnings.length} warnings`,
+);
+process.exit(errors.length ? 1 : 0);

@@ -1,0 +1,179 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: min(70vh, 620px);
+  color: var(--wk-ink);
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--wk-line);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.searchRow:focus-within {
+  border-bottom-color: var(--mantine-color-orange-5);
+}
+
+.glyph {
+  flex-shrink: 0;
+  color: var(--mantine-color-orange-7);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.12rem;
+  color: var(--wk-ink);
+  outline: none;
+}
+
+.esc {
+  border: 1px solid var(--wk-line-strong);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  font: inherit;
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  color: var(--wk-muted);
+  cursor: pointer;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  overflow: auto;
+  border-right: 1px solid var(--wk-line);
+}
+
+.groupLabel {
+  padding: 8px 8px 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  grid-template-areas: "badge name" "badge meta";
+  column-gap: 10px;
+  row-gap: 1px;
+  align-items: center;
+  padding: 5px 8px 5px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.item > :first-child {
+  grid-area: badge;
+}
+
+.itemActive {
+  background: rgba(255, 146, 43, 0.16);
+}
+
+.cmdMarker {
+  display: grid;
+  place-items: center;
+}
+
+.cmdIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(147, 92, 43, 0.12);
+  color: #61361a;
+}
+
+.name {
+  grid-area: name;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name mark {
+  background: transparent;
+  color: var(--mantine-color-orange-8);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.meta {
+  grid-area: meta;
+  font-size: 0.76rem;
+  color: var(--wk-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  color: var(--wk-muted);
+  font-style: italic;
+}
+
+.previewPane {
+  overflow: auto;
+  padding: 14px 16px;
+  background: rgba(247, 240, 227, 0.6);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--wk-muted);
+  line-height: 2;
+}
+
+@media (max-width: 700px) {
+  .root {
+    height: 100dvh;
+  }
+
+  .body {
+    grid-template-columns: 1fr;
+  }
+
+  .list {
+    border-right: 0;
+  }
+
+  .previewPane {
+    display: none;
+  }
+}
+
+.retry {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--mantine-color-orange-7);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

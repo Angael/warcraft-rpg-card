@@ -1,0 +1,94 @@
+/**
+ * Why: wiki landing: big quick-find entry, one tile per entry kind with counts, and the class → path and
+ * race → origin trees (the most common ways players browse the handbook).
+ * Use in: WikiRoutes (`/wiki`).
+ */
+import { PanelCard } from "@/components/ui/PanelCard";
+import { Title } from "@mantine/core";
+import { Link } from "react-router";
+import { EntryLink } from "../components/Entry";
+import { QuickFindTrigger } from "../components/QuickFind";
+import { BROWSE_KINDS, KIND_LABELS, kindHref } from "../lib/kinds";
+import { useHandbook } from "../lib/loadHandbook";
+import { WikiLoading } from "./WikiShared";
+import s from "./wiki.module.css";
+
+export function WikiHomePage() {
+  const hb = useHandbook();
+  return (
+    <div className={s.page}>
+      <header className={s.hero}>
+        <div className={s.overline}>Podręcznik</div>
+        <Title order={1}>Warcraft RPG 10.1</Title>
+        <p className={s.heroLead}>
+          {hb ? `${hb.entries.length} wpisów z podręcznika. ` : ""}Najedź na
+          link, by zobaczyć podgląd; kliknij, by otworzyć.
+        </p>
+        <QuickFindTrigger
+          className={s.heroSearch}
+          label="Szukaj zdolności, zasad, słów kluczowych…"
+        />
+      </header>
+
+      <section className={s.kindGrid} aria-label="Działy">
+        {BROWSE_KINDS.map((k) => (
+          <Link key={k} className={s.kindCard} to={kindHref(k)}>
+            <span className={s.kindName}>{KIND_LABELS[k]}</span>
+            <span className={s.kindCount}>
+              {hb ? (hb.byKind.get(k)?.length ?? 0) : ""}
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      {!hb ? (
+        <WikiLoading />
+      ) : (
+        <div className={s.twoCol}>
+          <PanelCard padding="md">
+            <Title order={3} mb="sm">
+              Klasy i ścieżki
+            </Title>
+            <ul className={s.tree}>
+              {(hb.byKind.get("class") ?? []).map((c) => (
+                <li key={c.id}>
+                  <EntryLink id={c.id} />
+                  <ul>
+                    {(hb.children.get(c.id) ?? [])
+                      .filter((x) => x.kind === "classPath")
+                      .map((p) => (
+                        <li key={p.id}>
+                          <EntryLink id={p.id} />
+                        </li>
+                      ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </PanelCard>
+          <PanelCard padding="md">
+            <Title order={3} mb="sm">
+              Rasy i pochodzenia
+            </Title>
+            <ul className={s.tree}>
+              {(hb.byKind.get("race") ?? []).map((r) => (
+                <li key={r.id}>
+                  <EntryLink id={r.id} />
+                  <ul>
+                    {(hb.children.get(r.id) ?? [])
+                      .filter((x) => x.kind === "origin")
+                      .map((o) => (
+                        <li key={o.id}>
+                          <EntryLink id={o.id} />
+                        </li>
+                      ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </PanelCard>
+        </div>
+      )}
+    </div>
+  );
+}

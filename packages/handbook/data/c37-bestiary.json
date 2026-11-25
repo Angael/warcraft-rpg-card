@@ -1,0 +1,1079 @@
+{
+  "chunkId": "c37-bestiary",
+  "pageStart": 557,
+  "pageEnd": 573,
+  "entries": [
+    {
+      "id": "rule:bestiariusz_wstep",
+      "kind": "rule",
+      "name": "Wstęp i aspekty techniczne",
+      "page": 557,
+      "text": "W Bestiariuszu zawarto informacje na temat istot, jakie Bohaterowie mogą spotkać w czasie swoich przygód. Ich statystyki są przedstawione w sposób uogólniony, cechy poszczególnych osobników mogą się różnych – wszystko zawsze zależy od woli i zamiarów Mistrza Gry."
+    },
+    {
+      "id": "rule:bestia_kregi_wyzwania",
+      "kind": "rule",
+      "name": "Krąg Wyzwania [KW]",
+      "page": 557,
+      "text": "Istoty opisane w Bestiariuszu posiadają zapisany przy swojej nazwie tak zwany Krąg Wyzwania [KW], który określa w sposób uogólniony wyzywanie, jakie istota może stanowić dla Bohaterów. Istnieje 7 Kręgów Wyzwań, które odpowiadają sile istot. Warto zauważyć, że ze względu na swoje mechaniki, poszczególne istoty zawarte w tym Bestiariuszu mogą stanowić dla konkretnej drużyny Bohaterów znaczne wyzwanie lub być pokonane łatwiej niż wskazywałby na to ich Krąg Wyzywania.\n\nLista Kręgów Wyzwania:\n- 1. Pospolity\n- 2. Awanturniczy\n- 3. Rycerski\n- 4. Bohaterski\n- 5. Epicki\n- 6. Legendarny\n- 7. Boski"
+    },
+    {
+      "id": "rule:bestie_pospolite",
+      "kind": "rule",
+      "name": "1. Istoty Kręgu Pospolitego",
+      "page": 557,
+      "text": "Krąg ten obejmuje istoty dość pospolite. Są one w przybliżeniu równe sile Bohaterowi na poziomie pierwszym lub nawet od niego słabsze. Krąg ten obejmuje szeroki zakres istot, których siła nie ma być równa, a raczej symbolizować codzienne wyzwania, których pokonanie jest możliwe dla większości."
+    },
+    {
+      "id": "rule:bestie_awanturnicze",
+      "kind": "rule",
+      "name": "2. Istoty Kręgu Awanturniczego",
+      "page": 557,
+      "text": "Krąg ten obejmuje istoty o poziomie mocy zbliżonym do postaci poziomu piątego. Może stanowić znaczne wyzwanie dla bohaterów niższych poziomów, zwłaszcza kiedy nie występuje w pojedynkę."
+    },
+    {
+      "id": "rule:bestie_rycerskie",
+      "kind": "rule",
+      "name": "3. Istoty Kręgu Rycerskiego",
+      "page": 557,
+      "text": "Krąg ten obejmuje istoty o poziomie zbliżonym do Bohatera w okolicach poziomu 10-tego. Sam może stanowić znaczące wyzwanie dla niskopoziomowych postaci. Nawet w przypadku graczy na wyższych poziomach, doskonale nadaje się na istotę towarzyszącą głównemu oponentowi starcia."
+    },
+    {
+      "id": "rule:bestie_bohaterskie",
+      "kind": "rule",
+      "name": "4. Istoty Kręgu Bohaterskiego",
+      "page": 557,
+      "text": "Krąg ten obejmuje istoty o poziomie zbliżonym do Bohatera w okolicach poziomu 15-tego. Sam oczywiście może stanowić znaczące wyzwanie dla niskopoziomowych postaci. Stworzenia na tym poziomie są stosunkowo rzadko spotykane, stanowiąc poważne kłopoty dla zawodowych żołnierzy. Do starcia z nimi potrzeba prawdziwych Bohaterów."
+    },
+    {
+      "id": "rule:bestie_epickie",
+      "kind": "rule",
+      "name": "5. Istoty Kręgu Epickiego",
+      "page": 557,
+      "text": "Krąg ten obejmuje stworzenia potężne – mogące stanowić wyzwanie dla grup postaci wysokiego poziomu [powyżej 15-tego], jednak nie powinny wymagać szczególnych przygotowań i zachowania ścisłych taktyk w czasie walki. Ich poziom mocy jest zbliżony do czterech Bohaterów Graczy poziomu 15-tego, jednak różne kompozycje drużyn mogą radzić sobie różnie z poszczególnymi oponentami."
+    },
+    {
+      "id": "rule:bestie_legendarnie",
+      "kind": "rule",
+      "name": "6. Istoty Kręgu Legendarnego",
+      "page": 557,
+      "text": "W Kręgu tym można znaleźć najpotężniejsze istoty, które pokonać powinna być w stanie drużyna Bohaterów Graczy. W Kręgu tym znaleźć można pół-bogów, najpotężniejsze z Żywiołaków, starożytne smoki, potężne demony i inne byty, których poziom nigdy nie będzie możliwy do osiągnięcia przez jakiegokolwiek z graczy. Do walki z nimi gracze powinni być w szczycie swoich możliwości – posiadać wykupione mikstury, najlepsze pancerze (artefakty i relikty), wszystkie zdolności z limitem użyć dostępne. Czasami, do walki z nimi może okazać się potrzebna pomoc Bohatera Niezależnego, jednak nie jest to reguła."
+    },
+    {
+      "id": "rule:bestie_boskie",
+      "kind": "rule",
+      "name": "7. Istoty Kręgu Boskiego",
+      "page": 557,
+      "text": "Krąg ten obejmuje Władców Żywiołów, najpotężniejsze demony, Dzikich Bogów czy najstarsze Smoki. Walka z tymi istotami z założenia ma być niemożliwa dla przeciętnej grupy graczy, nawet poziomu 25-tego. Czasami jednak – ze wsparciem potężnych Bohaterów Niezależnych, armii, czy innych grup Bohaterów Graczy, walka taka może okazać się możliwa do wygrania."
+    },
+    {
+      "id": "rule:rozdzial_i_bestie",
+      "kind": "rule",
+      "name": "ROZDZIAŁ I: BESTIE",
+      "page": 558,
+      "text": "Szeroko rozumiane bestie to jeden z najbardziej rozpowszechnionych rodzajów istot jakie spotkać można na Azeroth. Dzikie zwierzęta zamieszkują praktycznie każdy z możliwych ekosystemów. Stanowią nieraz symbol danej cech człowieka, tak jak np. lew odzwierciedla odwagę, osioł upór, czy sowa mądrość.\n\nNiektóre kultury oddają cześć poszczególnym gatunkom.\n\nDruidzi posiadają zdolność przemiany w niektóre gatunki."
+    },
+    {
+      "id": "creature:wilk",
+      "kind": "creature",
+      "name": "Wilk",
+      "page": 558,
+      "group": "1. Bestie poziomu pospolitego",
+      "size": "średnia",
+      "text": "Życie: 12 [istota średnia]\nPancerz: 1\nOdporność na Magię: 0\nZasięg Ruchu: 4/6/10\nBonus Szarży: +1\nSzansa na trafienie krytyczne: 14%\nReakcje 1x\nUnik 28%\nParada 23%\nKoncentracja 22%\nWytrzymałość 30%\nSpostrzegawczość 30%\nUkrycie 40%\nOdwaga 33%\nSztuka Przetrwania (3) [40%], Spostrzegawczość (1), Ukrycie [1], Pływanie (1) [30%]\nAtak Stadny (pasywna) – kiedy wykonuje atak podstawowy w cel, która sąsiaduje z sojusznikiem Wilka, Wilk wykonuje rzut na sukces ataku 2 razy i wybiera korzystniejszy z rzutów.\nAtak podstawowy (szczęka): 1d6+2 obrażeń (42%)\nWS 22; BS -; STR 20; AGY 30; STA 20; PER 20; INT 10; SPT 16; CHA 14",
+      "stats": {
+        "Życie": "12",
+        "Pancerz": "1",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "4/6/10",
+        "Bonus Szarży": "+1",
+        "Szansa na trafienie krytyczne": "14%",
+        "Reakcje": "1x",
+        "Unik": "28%",
+        "Parada": "23%",
+        "Koncentracja": "22%",
+        "Wytrzymałość": "30%",
+        "Spostrzegawczość": "30%",
+        "Ukrycie": "40%",
+        "Odwaga": "33%",
+        "WS": "22",
+        "BS": "-",
+        "STR": "20",
+        "AGY": "30",
+        "STA": "20",
+        "PER": "20",
+        "INT": "10",
+        "SPT": "16",
+        "CHA": "14"
+      },
+      "actions": [
+        {
+          "name": "Atak Stadny (pasywna)",
+          "text": "kiedy wykonuje atak podstawowy w cel, która sąsiaduje z sojusznikiem Wilka, Wilk wykonuje rzut na sukces ataku 2 razy i wybiera korzystniejszy z rzutów."
+        },
+        {
+          "name": "Atak podstawowy (szczęka)",
+          "text": "1d6+2 obrażeń (42%)"
+        }
+      ]
+    },
+    {
+      "id": "creature:kruk",
+      "kind": "creature",
+      "name": "Kruk",
+      "page": 559,
+      "group": "1. Bestie poziomu pospolitego",
+      "size": "mała",
+      "text": "Życie: 6 [istota mała]\nPancerz: 0\nOdporność na Magię: 0\nZasięg Ruchu: 2/4/5 [ląd] | 4/6/10 [lot]\nBonus Szarży: +2\nSzansa na trafienie krytyczne: 14%\nReakcje 1x\nUnik 28%\nParada 23%\nKoncentracja 30%\nWytrzymałość 20%\nSpostrzegawczość 40%\nUkrycie 40%\nOdwaga 32%\nSztuka Przetrwania (2) [34%], Spostrzegawczość (1), Ukrycie [1]\nLot – Kruk może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Kruk może wykonywać reakcje w czasie lotu – szansa na sukces Parady i Uniku w jego trakcie rośnie o 5.\nAtak podstawowy (dziobnięcie): 1d4+1 obrażeń (30%)\nWS 20; BS 15; STR 10; AGY 30; STA 14; PER 30; INT 14; SPT 14; CHA 12",
+      "stats": {
+        "Życie": "6",
+        "Pancerz": "0",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "2/4/5 [ląd] | 4/6/10 [lot]",
+        "Bonus Szarży": "+2",
+        "Szansa na trafienie krytyczne": "14%",
+        "Reakcje": "1x",
+        "Unik": "28%",
+        "Parada": "23%",
+        "Koncentracja": "30%",
+        "Wytrzymałość": "20%",
+        "Spostrzegawczość": "40%",
+        "Ukrycie": "40%",
+        "Odwaga": "32%",
+        "WS": "20",
+        "BS": "15",
+        "STR": "10",
+        "AGY": "30",
+        "STA": "14",
+        "PER": "30",
+        "INT": "14",
+        "SPT": "14",
+        "CHA": "12"
+      },
+      "actions": [
+        {
+          "name": "Lot",
+          "text": "Kruk może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Kruk może wykonywać reakcje w czasie lotu – szansa na sukces Parady i Uniku w jego trakcie rośnie o 5."
+        },
+        {
+          "name": "Atak podstawowy (dziobnięcie)",
+          "text": "1d4+1 obrażeń (30%)"
+        }
+      ]
+    },
+    {
+      "id": "creature:mastiff",
+      "kind": "creature",
+      "name": "Mastiff",
+      "page": 559,
+      "group": "1. Bestie poziomu pospolitego",
+      "size": "średnia",
+      "text": "Życie: 16 [istota średnia]\nPancerz: 1\nOdporność na Magię: 0\nZasięg Ruchu: 3/5/8\nBonus Szarży: +d4\nSzansa na trafienie krytyczne: 13%\nReakcje 1x\nUnik 25%\nParada 25%\nKoncentracja 35%\nWytrzymałość 35%\nSpostrzegawczość 28%\nUkrycie 25%\nOdwaga 35%\nSztuka Przetrwania (1) [35%], Spostrzegawczość (1), Koncentracja (1), Pływanie (1) [35%]\nMasywny (pasywna) – wykonując akcję „Szarża”, Mastiff ma +7% szansy na trafienie krytyczne. Trafienie krytyczne Szarży wywołuje u celu test na Ogłuszenie (-10).\nAtak podstawowy (szczęka): 1d6+3 obrażeń (46%)\nWS 26; BS -; STR 30; AGY 25; STA 25; PER 18; INT 10; SPT 20; CHA 14",
+      "stats": {
+        "Życie": "16",
+        "Pancerz": "1",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "3/5/8",
+        "Bonus Szarży": "+d4",
+        "Szansa na trafienie krytyczne": "13%",
+        "Reakcje": "1x",
+        "Unik": "25%",
+        "Parada": "25%",
+        "Koncentracja": "35%",
+        "Wytrzymałość": "35%",
+        "Spostrzegawczość": "28%",
+        "Ukrycie": "25%",
+        "Odwaga": "35%",
+        "WS": "26",
+        "BS": "-",
+        "STR": "30",
+        "AGY": "25",
+        "STA": "25",
+        "PER": "18",
+        "INT": "10",
+        "SPT": "20",
+        "CHA": "14"
+      },
+      "actions": [
+        {
+          "name": "Masywny (pasywna)",
+          "text": "wykonując akcję „Szarża”, Mastiff ma +7% szansy na trafienie krytyczne. Trafienie krytyczne Szarży wywołuje u celu test na Ogłuszenie (-10)."
+        },
+        {
+          "name": "Atak podstawowy (szczęka)",
+          "text": "1d6+3 obrażeń (46%)"
+        }
+      ]
+    },
+    {
+      "id": "creature:hiena",
+      "kind": "creature",
+      "name": "Hiena",
+      "page": 559,
+      "group": "1. Bestie poziomu pospolitego",
+      "size": "średnia",
+      "text": "Życie: 16 [istota średnia]\nPancerz: 1\nOdporność na Magię: 0\nZasięg Ruchu: 3/5/8\nBonus Szarży: +1\nSzansa na trafienie krytyczne: 14%\nReakcje 1x\nUnik 25%\nParada 35%\nKoncentracja 22%\nWytrzymałość 22%\nSpostrzegawczość 20%\nUkrycie 35%\nOdwaga 31%\nSztuka Przetrwania (3) [40%], Ukrycie [1], Pływanie (1) [30%], Parada (1)\nTaktyka Stadna (pasywna) – kiedy w promieniu 4 jednostek od Hieny jest przynajmniej 2 innych sojuszników, Hiena zyskuje +1 Pancerza, a jej szansa na sukces akcji „Unik” rośnie o 4%.\nAtak podstawowy (szczęka): 1d6+2 obrażeń (46%)\nWS 26; BS -; STR 20; AGY 25; STA 25; PER 20; INT 10; SPT 12; CHA 12",
+      "stats": {
+        "Życie": "16",
+        "Pancerz": "1",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "3/5/8",
+        "Bonus Szarży": "+1",
+        "Szansa na trafienie krytyczne": "14%",
+        "Reakcje": "1x",
+        "Unik": "25%",
+        "Parada": "35%",
+        "Koncentracja": "22%",
+        "Wytrzymałość": "22%",
+        "Spostrzegawczość": "20%",
+        "Ukrycie": "35%",
+        "Odwaga": "31%",
+        "WS": "26",
+        "BS": "-",
+        "STR": "20",
+        "AGY": "25",
+        "STA": "25",
+        "PER": "20",
+        "INT": "10",
+        "SPT": "12",
+        "CHA": "12"
+      },
+      "actions": [
+        {
+          "name": "Taktyka Stadna (pasywna)",
+          "text": "kiedy w promieniu 4 jednostek od Hieny jest przynajmniej 2 innych sojuszników, Hiena zyskuje +1 Pancerza, a jej szansa na sukces akcji „Unik” rośnie o 4%."
+        },
+        {
+          "name": "Atak podstawowy (szczęka)",
+          "text": "1d6+2 obrażeń (46%)"
+        }
+      ]
+    },
+    {
+      "id": "creature:wojownik_szmaragdowego_roju",
+      "kind": "creature",
+      "name": "Wojownik Szmaragdowego Roju",
+      "page": 560,
+      "group": "2. Bestie poziomu awanturniczego",
+      "size": "średnia",
+      "text": "Życie: 28 [istota średnia]\nPancerz: 2\nOdporność na Magię: 0\nZasięg Ruchu: 4/6/9\nBonus Szarży: +1d4\nSzansa na trafienie krytyczne: 15%\nReakcje 2x\nUnik 28%\nParada 38%\nKoncentracja 31%\nWytrzymałość 41%\nSpostrzegawczość 25%\nUkrycie 50%\nOdwaga 43%\nSztuka Przetrwania (3) [50%], Parada (1), Ukrycie (2)\nAtak podstawowy (cięcie odnóżami): 1d8+2 obrażeń (50%)\nWS 30; BS -; STR 20; AGY 30; STA 30; PER 25; INT 8; SPT 36; CHA 11",
+      "stats": {
+        "Życie": "28",
+        "Pancerz": "2",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "4/6/9",
+        "Bonus Szarży": "+1d4",
+        "Szansa na trafienie krytyczne": "15%",
+        "Reakcje": "2x",
+        "Unik": "28%",
+        "Parada": "38%",
+        "Koncentracja": "31%",
+        "Wytrzymałość": "41%",
+        "Spostrzegawczość": "25%",
+        "Ukrycie": "50%",
+        "Odwaga": "43%",
+        "WS": "30",
+        "BS": "-",
+        "STR": "20",
+        "AGY": "30",
+        "STA": "30",
+        "PER": "25",
+        "INT": "8",
+        "SPT": "36",
+        "CHA": "11"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy (cięcie odnóżami)",
+          "text": "1d8+2 obrażeń (50%)"
+        }
+      ]
+    },
+    {
+      "id": "creature:nocna_pantera",
+      "kind": "creature",
+      "name": "Nocna Pantera",
+      "page": 560,
+      "group": "2. Bestie poziomu awanturniczego",
+      "size": "duża",
+      "text": "Życie: 25 [istota duża]\nPancerz: 1\nOdporność na Magię: 1\nZasięg Ruchu: 4/6/10\nBonus Szarży: +3\nSzansa na trafienie krytyczne: 16%\nReakcje 1x\nUnik 51%\nParada 31%\nKoncentracja 57%\nWytrzymałość 57%\nSpostrzegawczość 50%\nUkrycie 45%\nOdwaga 55%\nSpostrzegawczość (2), Ukrycie (2), Unik (2), Pływanie (2) [65%], Sztuka Przetrwania (3), Atletyka & Akrobatyka (3) [35%|50%]\nAtak podstawowy (szczęka): 1d10+3 (60%).\nZabójca (pasywna) – akcja ofensywna wykonana z ukrycia zada pewne trafienie krytyczne.\nStworzenie Nocne (pasywna) – kiedy Nocna Pantera wykonuje „Ukrycie” w ciemności lub słabym oświetleniu, może w nie wejść nawet na otwartej przestrzeni [liczy się jako niewidzialność magiczna].\nWS 30; BS -; STR 15; AGY 30; STA 25; PER 30; INT 13; SPT 40; CHA 20",
+      "stats": {
+        "Życie": "25",
+        "Pancerz": "1",
+        "Odporność na Magię": "1",
+        "Zasięg Ruchu": "4/6/10",
+        "Bonus Szarży": "+3",
+        "Szansa na trafienie krytyczne": "16%",
+        "Reakcje": "1x",
+        "Unik": "51%",
+        "Parada": "31%",
+        "Koncentracja": "57%",
+        "Wytrzymałość": "57%",
+        "Spostrzegawczość": "50%",
+        "Ukrycie": "45%",
+        "Odwaga": "55%",
+        "WS": "30",
+        "BS": "-",
+        "STR": "15",
+        "AGY": "30",
+        "STA": "25",
+        "PER": "30",
+        "INT": "13",
+        "SPT": "40",
+        "CHA": "20"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy (szczęka)",
+          "text": "1d10+3 (60%)."
+        },
+        {
+          "name": "Zabójca (pasywna)",
+          "text": "akcja ofensywna wykonana z ukrycia zada pewne trafienie krytyczne."
+        },
+        {
+          "name": "Stworzenie Nocne (pasywna)",
+          "text": "kiedy Nocna Pantera wykonuje „Ukrycie” w ciemności lub słabym oświetleniu, może w nie wejść nawet na otwartej przestrzeni [liczy się jako niewidzialność magiczna]."
+        }
+      ]
+    },
+    {
+      "id": "rule:rozdzial_ii_nieumarli",
+      "kind": "rule",
+      "name": "ROZDZIAŁ II: NIEUMARLI",
+      "page": 564,
+      "text": "Ożywione przez magie szczątki istot żywych od tysiącleci są znane na całym Azeroth, jednak dopiero po powstaniu Plagi stały się znaczącym zagrożeniem. Zwłoki ożywiane być mogą przez Nekromantów, moce Demoniczne czy starożytne klątwy.\n\nNiektórzy Nieumarli posiadają wolną wolę, jednak znacząca większość jest poddana woli swego stwórcy."
+    },
+    {
+      "id": "rule:zdolnosci_nieumarlych",
+      "kind": "rule",
+      "name": "Zdolności należne wszystkim Nieumarłym potworom",
+      "page": 564,
+      "text": "Odporność na Strach – istota nie umarła nie posiada Odwagi. Jest zamiast tego całkowicie odporna na efekty typu „Strach”.\n\nOdporność na Zmęczenie – Nieumarli nie posiadają Kondycji. Nie mogą wykonywać akcji „Bieg”, a ich akcja „Szarża” może być użyta nie częściej niż raz na 2 tury.\n\nUmarli – istota Nieumarła nie traci przytomności przy osiągnięciu 0 punktów Życia, a zamiast tego rozpada się.\n\nIstota nie musi spać, jeść ani oddychać."
+    },
+    {
+      "id": "creature:cien",
+      "kind": "creature",
+      "name": "Cień",
+      "page": 565,
+      "group": "1. Nieumarli poziomu pospolitego",
+      "size": "średnia",
+      "text": "Życie: 7 [istota średnia]\nPancerz: 0 [otrzymuje tylko połowę obrażeń ze źródeł fizycznych]\nOdporność na Magię: 3\nZasięg Ruchu: 4/6/-\nBonus Szarży: +1\nSzansa na trafienie krytyczne: -\nReakcje 1x\nUnik 28%\nParada 23%\nKoncentracja 22%\nWytrzymałość 18%\nSpostrzegawczość 40%\nUkrycie 50%\nOdwaga -\nSztuka Przetrwania (2) [34%], Spostrzegawczość (1), Ukrycie [3], Wyczucie Aury (1) [32%]\nAtak podstawowy (niematerialny dotyk): 1d4 obrażeń przebijających (30%)\nNiewidzialność – Cień może stać się magicznie niewidzialny. Akcja ta zajmuje 0,5 tury [musi wykonać rzut na Ukrycie + 10], Oczy Pana Umarłych – istota, która przywołała Cienia może połączyć się z jego jaźnią. Widzi ona jego oczami i może wykonywać nim ruchy. Połączenie może być utrzymane na odległość do 10 kilometrów. Kiedy Nekromanta kieruje bezpośrednio Cieniem, nie może robić innych czynności. Cień rozumie proste polecenia, a jeśli natrafi na swój cel, może sam telepatycznie informować mistrza.\nWS 20; BS 15; STR 10; AGY 30; STA 14; PER 30; INT 16; SPT 22; CHA 5",
+      "stats": {
+        "Życie": "7",
+        "Pancerz": "0 [otrzymuje tylko połowę obrażeń ze źródeł fizycznych]",
+        "Odporność na Magię": "3",
+        "Zasięg Ruchu": "4/6/-",
+        "Bonus Szarży": "+1",
+        "Szansa na trafienie krytyczne": "-",
+        "Reakcje": "1x",
+        "Unik": "28%",
+        "Parada": "23%",
+        "Koncentracja": "22%",
+        "Wytrzymałość": "18%",
+        "Spostrzegawczość": "40%",
+        "Ukrycie": "50%",
+        "Odwaga": "-",
+        "WS": "20",
+        "BS": "15",
+        "STR": "10",
+        "AGY": "30",
+        "STA": "14",
+        "PER": "30",
+        "INT": "16",
+        "SPT": "22",
+        "CHA": "5"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy (niematerialny dotyk)",
+          "text": "1d4 obrażeń przebijających (30%)"
+        },
+        {
+          "name": "Niewidzialność",
+          "text": "Cień może stać się magicznie niewidzialny. Akcja ta zajmuje 0,5 tury [musi wykonać rzut na Ukrycie + 10],"
+        },
+        {
+          "name": "Oczy Pana Umarłych",
+          "text": "istota, która przywołała Cienia może połączyć się z jego jaźnią. Widzi ona jego oczami i może wykonywać nim ruchy. Połączenie może być utrzymane na odległość do 10 kilometrów. Kiedy Nekromanta kieruje bezpośrednio Cieniem, nie może robić innych czynności. Cień rozumie proste polecenia, a jeśli natrafi na swój cel, może sam telepatycznie informować mistrza."
+        }
+      ]
+    },
+    {
+      "id": "creature:ghoul",
+      "kind": "creature",
+      "name": "Ghoul",
+      "page": 565,
+      "group": "1. Nieumarli poziomu pospolitego",
+      "size": "średnia",
+      "text": "Życie: 13 [istota średnia]\nPancerz: 2\nOdporność na Magię: 0\nZasięg Ruchu: 4/7/-\nBonus Szarży: +1\nSzansa na trafienie krytyczne: 12%\nReakcje 1x\nUnik 28%\nParada 38%\nKoncentracja 24%\nWytrzymałość 34%\nSpostrzegawczość 24%\nUkrycie 30%\nOdwaga -\nSztuka Przetrwania (1) [30%], Spostrzegawczość (1), Parada (1), Pływanie (1) [34%], Atletyka & Akrobatyka (1) [38%/40%]\nAtak podstawowy (łapa): 1d6+2 obrażeń (50%)\nKanibalizm (aktywna) – Ghoul może zjeść zwłoki, by przywrócić sobie 1d6+2 brakujących punktów Życia. Akcja ta zajmuje 1 turę.\nSterta Kości (pasywna) – po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie.\nWS 30; BS -; STR 28; AGY 30; STA 24; PER 14; INT 10; SPT 16; CHA 5",
+      "stats": {
+        "Życie": "13",
+        "Pancerz": "2",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "4/7/-",
+        "Bonus Szarży": "+1",
+        "Szansa na trafienie krytyczne": "12%",
+        "Reakcje": "1x",
+        "Unik": "28%",
+        "Parada": "38%",
+        "Koncentracja": "24%",
+        "Wytrzymałość": "34%",
+        "Spostrzegawczość": "24%",
+        "Ukrycie": "30%",
+        "Odwaga": "-",
+        "WS": "30",
+        "BS": "-",
+        "STR": "28",
+        "AGY": "30",
+        "STA": "24",
+        "PER": "14",
+        "INT": "10",
+        "SPT": "16",
+        "CHA": "5"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy (łapa)",
+          "text": "1d6+2 obrażeń (50%)"
+        },
+        {
+          "name": "Kanibalizm (aktywna)",
+          "text": "Ghoul może zjeść zwłoki, by przywrócić sobie 1d6+2 brakujących punktów Życia. Akcja ta zajmuje 1 turę."
+        },
+        {
+          "name": "Sterta Kości (pasywna)",
+          "text": "po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie."
+        }
+      ]
+    },
+    {
+      "id": "creature:fantom",
+      "kind": "creature",
+      "name": "Fantom",
+      "page": 566,
+      "group": "1. Nieumarli poziomu pospolitego",
+      "size": "średnia",
+      "text": "Życie: 11 [istota średnia]\nPancerz: 1\nOdporność na Magię: 1\nZasięg Ruchu: 5/8/-\nBonus Szarży: +3\nSzansa na trafienie krytyczne: 15%\nReakcje 1x\nUnik 44%\nParada 28%\nKoncentracja 20%\nWytrzymałość 24%\nSpostrzegawczość 35%\nUkrycie 50%\nOdwaga -\nSztuka Przetrwania (1) [30%], Spostrzegawczość (1), Pływanie (1) [34%], Atletyka & Akrobatyka (1) [30%/50%], Ukrycie (1), Unik (1)\nAtak podstawowy (łapa): 1d6+2 obrażeń (50%)\nWidmo Mordercy (pasywna) – trafienie krytyczne tej istoty powoduje dodatkowo, że cel zostaje spętany na jedną turę.\nSterta Kości (pasywna) – po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie.\nWS 30; BS -; STR 20; AGY 40; STA 20; PER 25; INT 12; SPT 16; CHA 5",
+      "stats": {
+        "Życie": "11",
+        "Pancerz": "1",
+        "Odporność na Magię": "1",
+        "Zasięg Ruchu": "5/8/-",
+        "Bonus Szarży": "+3",
+        "Szansa na trafienie krytyczne": "15%",
+        "Reakcje": "1x",
+        "Unik": "44%",
+        "Parada": "28%",
+        "Koncentracja": "20%",
+        "Wytrzymałość": "24%",
+        "Spostrzegawczość": "35%",
+        "Ukrycie": "50%",
+        "Odwaga": "-",
+        "WS": "30",
+        "BS": "-",
+        "STR": "20",
+        "AGY": "40",
+        "STA": "20",
+        "PER": "25",
+        "INT": "12",
+        "SPT": "16",
+        "CHA": "5"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy (łapa)",
+          "text": "1d6+2 obrażeń (50%)"
+        },
+        {
+          "name": "Widmo Mordercy (pasywna)",
+          "text": "trafienie krytyczne tej istoty powoduje dodatkowo, że cel zostaje spętany na jedną turę."
+        },
+        {
+          "name": "Sterta Kości (pasywna)",
+          "text": "po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie."
+        }
+      ]
+    },
+    {
+      "id": "creature:zombie",
+      "kind": "creature",
+      "name": "Zombie",
+      "page": 566,
+      "group": "1. Nieumarli poziomu pospolitego",
+      "size": "średnia",
+      "text": "Życie: 20 [istota średnia]\nPancerz: 1\nOdporność na Magię: 0\nZasięg Ruchu: 2/3/-\nBonus Szarży: -\nSzansa na trafienie krytyczne: -\nReakcje 1x\nUnik 18%\nParada 28%\nKoncentracja 49%\nWytrzymałość 67%\nSpostrzegawczość 12%\nUkrycie 14%\nOdwaga -\nAtletyka & Akrobatyka (1) [30%/50%], Koncentracja (2)\nAtak podstawowy (łapa): 1d6+3 obrażeń (50%)\nZawodzenie Grobu (aktywne) – Zombie jęczy. Wywołując Prowokację (3). Jest to akcja typu „Zdolność”, której użycie zajmuje 0,5 tury.\nSterta Kości (pasywna) – po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie.\nWS 30; BS -; STR 32; AGY 14; STA 32; PER 12; INT 4; SPT 4; CHA 1",
+      "stats": {
+        "Życie": "20",
+        "Pancerz": "1",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "2/3/-",
+        "Bonus Szarży": "-",
+        "Szansa na trafienie krytyczne": "-",
+        "Reakcje": "1x",
+        "Unik": "18%",
+        "Parada": "28%",
+        "Koncentracja": "49%",
+        "Wytrzymałość": "67%",
+        "Spostrzegawczość": "12%",
+        "Ukrycie": "14%",
+        "Odwaga": "-",
+        "WS": "30",
+        "BS": "-",
+        "STR": "32",
+        "AGY": "14",
+        "STA": "32",
+        "PER": "12",
+        "INT": "4",
+        "SPT": "4",
+        "CHA": "1"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy (łapa)",
+          "text": "1d6+3 obrażeń (50%)"
+        },
+        {
+          "name": "Zawodzenie Grobu (aktywne)",
+          "text": "Zombie jęczy. Wywołując Prowokację (3). Jest to akcja typu „Zdolność”, której użycie zajmuje 0,5 tury."
+        },
+        {
+          "name": "Sterta Kości (pasywna)",
+          "text": "po zniszczeniu, istota pozostawia stertę kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie."
+        }
+      ]
+    },
+    {
+      "id": "creature:dzierzyciel_plagi",
+      "kind": "creature",
+      "name": "Dzierżyciel Plagi",
+      "page": 567,
+      "group": "2. Nieumarli poziomu awanturniczego",
+      "size": "duża",
+      "text": "Życie: 26 [istota duża]\nPancerz: 3\nOdporność na Magię: 2\nZasięg Ruchu: 4/7/-\nBonus Szarży: +1d4\nSzansa na trafienie krytyczne: 20%\nReakcje 2x\nUnik 38%\nParada 41%\nKoncentracja 38%\nWytrzymałość 52%\nSpostrzegawczość 30%\nUkrycie 30%\nOdwaga -\nParada (1), Unik (1), Atletyka & Akrobatyka (2) [52%/50%], Koncentracja (1), Spostrzegawczość (1)\nAtak podstawowy (łapa): 1d8+3 obrażeń (65%)\nNosiciel Plagi (pasywne) – trafienie krytyczne zadaje dodatkowo celowi 1d4 obrażeń prawdziwych [Cień]. W momencie śmierci, istota uwalnia chmurę toksyn – wszystkie istoty na obszarze rozbłysku otrzymują 2d4 prawdziwych obrażeń natychmiastowych.\nSterta Kości (pasywna) – po zniszczeniu, istota pozostawia po sobie 3 sterty kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie.\nWS 35; BS -; STR 32; AGY 30; STA 30; PER 20; INT 10; SPT 16; CHA 5",
+      "stats": {
+        "Życie": "26",
+        "Pancerz": "3",
+        "Odporność na Magię": "2",
+        "Zasięg Ruchu": "4/7/-",
+        "Bonus Szarży": "+1d4",
+        "Szansa na trafienie krytyczne": "20%",
+        "Reakcje": "2x",
+        "Unik": "38%",
+        "Parada": "41%",
+        "Koncentracja": "38%",
+        "Wytrzymałość": "52%",
+        "Spostrzegawczość": "30%",
+        "Ukrycie": "30%",
+        "Odwaga": "-",
+        "WS": "35",
+        "BS": "-",
+        "STR": "32",
+        "AGY": "30",
+        "STA": "30",
+        "PER": "20",
+        "INT": "10",
+        "SPT": "16",
+        "CHA": "5"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy (łapa)",
+          "text": "1d8+3 obrażeń (65%)"
+        },
+        {
+          "name": "Nosiciel Plagi (pasywne)",
+          "text": "trafienie krytyczne zadaje dodatkowo celowi 1d4 obrażeń prawdziwych [Cień]. W momencie śmierci, istota uwalnia chmurę toksyn – wszystkie istoty na obszarze rozbłysku otrzymują 2d4 prawdziwych obrażeń natychmiastowych."
+        },
+        {
+          "name": "Sterta Kości (pasywna)",
+          "text": "po zniszczeniu, istota pozostawia po sobie 3 sterty kości, które ponownie można ożywić. Jeśli istota otrzyma obrażenia, które sprawią, że jej Życie spadnie do przeciwności jej maksymalnego Życia, istota jest całkowicie niszczona, a sterta kości nie powstanie."
+        }
+      ]
+    },
+    {
+      "id": "creature:kosciany_golem",
+      "kind": "creature",
+      "name": "Kościany Golem",
+      "page": 567,
+      "group": "2. Nieumarli poziomu awanturniczego",
+      "size": "średnia",
+      "text": "Życie: 21 [istota średnia]\nPancerz: 3\nOdporność na Magię: 0\nZasięg Ruchu: 4/6/-\nBonus Szarży: +d6\nSzansa na trafienie krytyczne: 15%\nReakcje 1x\nUnik 28%\nParada 41%\nKoncentracja 46%\nWytrzymałość 49%\nSpostrzegawczość 22%\nUkrycie 31%\nOdwaga -\nParada (1), Koncentracja (2), Atletyka & Akrobatyka (1) [38%/41%]\nAtak podstawowy (kościane ostrze): 1d8+2 obrażeń (55%)\nStrzał podstawowy (kościany pocisk): 1d6+2 obrażeń (50%, zasięg 10 j.). Ten strzał zadaje Kościanemu Golemowi 1 punkt obrażeń prawdziwych.\nIstota może powtarzać akcje tego samego typu w ciągu swojej tury.\nTornado Kości (aktywna) – Kościany Golem może zadać sobie 4 punkty obrazeń prawdziwych i stworzyć z części kości wir wokół siebie. Każda istota na obszarze rozbłysku wokół Golema otrzymuje 1d4+1 obrażeń prawdziwych na koniec tury Golema, a Golem zyskuje 15% szansy na blok. Tornado utrzumuje się przez 3 tury i przemieszcza się wraz z Golemem. Można użyć raz na 10 tur. [Szansa: pewne, Czas rzucania: 0,5 tury]\nWS 35; BS 30; STR 28; AGY 31; STA 27; PER 22; INT 8; SPT 16; CHA 5",
+      "stats": {
+        "Życie": "21",
+        "Pancerz": "3",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "4/6/-",
+        "Bonus Szarży": "+d6",
+        "Szansa na trafienie krytyczne": "15%",
+        "Reakcje": "1x",
+        "Unik": "28%",
+        "Parada": "41%",
+        "Koncentracja": "46%",
+        "Wytrzymałość": "49%",
+        "Spostrzegawczość": "22%",
+        "Ukrycie": "31%",
+        "Odwaga": "-",
+        "WS": "35",
+        "BS": "30",
+        "STR": "28",
+        "AGY": "31",
+        "STA": "27",
+        "PER": "22",
+        "INT": "8",
+        "SPT": "16",
+        "CHA": "5"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy (kościane ostrze)",
+          "text": "1d8+2 obrażeń (55%)"
+        },
+        {
+          "name": "Strzał podstawowy (kościany pocisk)",
+          "text": "1d6+2 obrażeń (50%, zasięg 10 j.). Ten strzał zadaje Kościanemu Golemowi 1 punkt obrażeń prawdziwych."
+        },
+        {
+          "name": "Tornado Kości (aktywna)",
+          "text": "Kościany Golem może zadać sobie 4 punkty obrażeń prawdziwych i stworzyć z części kości wir wokół siebie. Każda istota na obszarze rozbłysku wokół Golema otrzymuje 1d4+1 obrażeń prawdziwych na koniec tury Golema, a Golem zyskuje 15% szansy na blok. Tornado utrzymuje się przez 3 tury i przemieszcza się wraz z Golemem. Można użyć raz na 10 tur. [Szansa: pewne, Czas rzucania: 0,5 tury]"
+        }
+      ]
+    },
+    {
+      "id": "creature:banshee",
+      "kind": "creature",
+      "name": "Banshee",
+      "page": 568,
+      "group": "2. Nieumarli poziomu awanturniczego",
+      "size": "średnia",
+      "text": "Życie: 16 [istota średnia]\nPancerz: 0 [otrzymuje tylko połowę obrażeń ze źródeł fizycznych]\nOdporność na Magię: 4\nZasięg Ruchu: 4/6/-\nBonus Szarży: +1\nSzansa na trafienie krytyczne: -\nReakcje 1x\nUnik 40%\nParada 28%\nKoncentracja 43%\nWytrzymałość 32%\nSpostrzegawczość 40%\nUkrycie 54%\nOdwaga -\nWyczucie Aury (1) [45%], Unik (1), Spostrzegawczość (1), Ukrycie (2), Koncentracja (2)\nOdporność na: Spowolnienie, Spętanie\nEteryczny – istota może przenikać przez ściany. Będąc w nich, nie widzi co jest po przeciwnej stronie i nie może wykonywać żadnych innych akcji. Istota nie może zakończyć tury w ścianie [otrzymuje 1d4 obrażeń prawdziwych].\nAtak podstawowy (dotyk śmierci): 1d6 obrażeń przebijających (40%)\nPocisk Śmierci (pocisk) – potężny pocisk energii śmierci, który wyrywa Życie z celu. Zadaje 1d10+3 obrażeń przy trafieniu. [Szansa na sukces: 65%, Czas rzucania: 0,5 tury, Zasięg: 10 j.].\nKlątwa (aktywna) – kiedy Banshee trafia Atakiem podstawowym lub Pociskiem Śmierci cel i zadaje mu obrażenia [odbył się rzut na obrażenia, bez znaczenia czy przebił on wartość pancerz i odporności na magię], może rzucić na ten cel „Klątwę” (akcja darmowa, pewna). Cel zyskuje następujące kary:\n- -10 na sukces akcji ofensywnych i umiejętności podstawowych\n- -2 do pierwszych obrażeń, jakie istota zada w ciągu swojej tury „Klątwą” objęty może być na raz maksymalnie jeden cel. Klątwa utrzymuje się maksymalnie 10 tur, jednak kolejne akcje ofensywne w ten sam cel mogą ją przedłużyć.\nKrzyk Banshee (aktywna) – Banshee wydaje przeraźliwy Krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymują 1d4 obrażeń prawdziwych (natychmiastowych), a ich szansa na sukces kolejnej akcji spada o 15. Można użyć raz na godzinę, jako darmową, pewną akcję [Inne].\nWS 30; BS -; STR 10; AGY 34; STA 22; PER 30; INT 35; SPT 35; CHA 14",
+      "stats": {
+        "Życie": "16",
+        "Pancerz": "0 [otrzymuje tylko połowę obrażeń ze źródeł fizycznych]",
+        "Odporność na Magię": "4",
+        "Zasięg Ruchu": "4/6/-",
+        "Bonus Szarży": "+1",
+        "Szansa na trafienie krytyczne": "-",
+        "Reakcje": "1x",
+        "Unik": "40%",
+        "Parada": "28%",
+        "Koncentracja": "43%",
+        "Wytrzymałość": "32%",
+        "Spostrzegawczość": "40%",
+        "Ukrycie": "54%",
+        "Odwaga": "-",
+        "WS": "30",
+        "BS": "-",
+        "STR": "10",
+        "AGY": "34",
+        "STA": "22",
+        "PER": "30",
+        "INT": "35",
+        "SPT": "35",
+        "CHA": "14"
+      }
+    },
+    {
+      "id": "creature:abominacja",
+      "kind": "creature",
+      "name": "Abominacja",
+      "page": 568,
+      "group": "3. Nieumarli poziomu rycerskiego",
+      "size": "bardzo duża",
+      "text": "Życie: 46 [istota bardzo duża]\nPancerz: 3\nOdporność na Magię: 2\nZasięg Ruchu: 4/6/-\nBonus Szarży: +1d4\nSzansa na trafienie krytyczne: 14%\nReakcje 1x\nUnik 22%\nParada 52%\nKoncentracja 60%\nWytrzymałość 38%\nSpostrzegawczość 38%\nUkrycie 20%\nOdwaga -\nParada (2), Koncentracja (2), Spostrzegawczość (1)\nOdporność na: Spowolnienie, Ogłuszenie\nAtak podstawowy (Sierp): 1d8+2 (72%)\nAtak podstawowy (Tasak) : 1d6+5 (67%)\nRwiemy i rąbiemy! (pasywna) – po wykonaniu ataku podstawowego jedną z broni, Abominacja może wyprowadzić atak drugą ze swoich broni jako akcję darmową. Efekt może wystąpić raz na turę. Cele trafione przez którąś z broni Abominacji otrzymują spowolnienie (1,1), którego efekty nie kumulują się.\nHak (strzał) – Abominacja ciska we wskazaną istotę swój potężny hak. Jeśli istota zostaje trafiona, otrzymuje obrażenia o wartości 1d10+5. Cel musi wykonać test na „Atletykę” z karą na sukces o wartości -10 – jeśli nie zda, Abominacja przyciąga istotę o 2d4 j. w swoją stronę. Akcję tą można wykonać raz na 3 tury. [Czas rzucania: 0,5 tury; Koszt: brak; Szansa: 60%, Zasięg: od 3 do 10 j.]\nPochłonięcie (pocisk) – Abominacja może spróbować pochwycić istotę średnią lub mniejszą przy pomocy swoich jelit i zamknąć ją w klatce ze swoich żeber i mięsa. Można użyć na istocie w zasięgu do 3 j. od Abominacji. Będąc w brzuchu Abominacji, istota pochwycona może próbować uwolnić się z więzów jelit rzucając test na Atletykę (z karą -10) za swoje 0,5 tury. Kiedy istota jest pochwycona przez jelita, nie może wykonywać innych akcji poza mówieniem. [Czas rzucania: 1 tura; Szansa: 80%; Koszt: brak]. Abominacja może użyć tej zdolności nie cześciej niż raz na godzinę (licząc od momentu uwolnienia pochwyconej istoty). Abominacja może wypluć pochwyconą istotą [0,5 tury, „Inne”, pewne]. Istota w środku abominacji nie może być w czasie walki celem akcji.\nWS 37; BS 30; STR 10; AGY 20; STA 50; PER 28; INT 14; SPT 15; CHA 5",
+      "stats": {
+        "Życie": "46",
+        "Pancerz": "3",
+        "Odporność na Magię": "2",
+        "Zasięg Ruchu": "4/6/-",
+        "Bonus Szarży": "+1d4",
+        "Szansa na trafienie krytyczne": "14%",
+        "Reakcje": "1x",
+        "Unik": "22%",
+        "Parada": "52%",
+        "Koncentracja": "60%",
+        "Wytrzymałość": "38%",
+        "Spostrzegawczość": "38%",
+        "Ukrycie": "20%",
+        "Odwaga": "-",
+        "WS": "37",
+        "BS": "30",
+        "STR": "10",
+        "AGY": "20",
+        "STA": "50",
+        "PER": "28",
+        "INT": "14",
+        "SPT": "15",
+        "CHA": "5"
+      }
+    },
+    {
+      "id": "creature:miesny_olbrzym",
+      "kind": "creature",
+      "name": "Mięsny Olbrzym",
+      "page": 569,
+      "group": "3. Nieumarli poziomu rycerskiego",
+      "size": "bardzo duża",
+      "text": "Życie: 55 [istota bardzo duża]\nPancerz: 2\nOdporność na Magię: 3\nZasięg Ruchu: 4/6/-\nBonus Szarży: +1d4+1\nSzansa na trafienie krytyczne: 12%\nReakcje 1x\nUnik 23%\nParada 45%\nKoncentracja 62%\nWytrzymałość 80%\nSpostrzegawczość 24%\nUkrycie 22%\nOdwaga -\nParada (1), Koncentracja (2), Sztuka Przetrwania (1) [64%]\nOdporność na: Spowolnienie, Spętanie\nAtak podstawowy (Martwe szpony): 1d8+5 (72%)\nGłód Mięsa (pasywna) – jeśli atak podstawowy Mięsnego Olbrzyma zadał obrażenia celowi (wykonany został rzut na wartość obrażeń), istota może wykonać dodatkowy atak podstawowy w tej turze, jednak z szansą na sukces zmniejszoną o 10. Efekt może wystąpić raz na turę.\nPrzyjęcie Mięsa (pasywna/aktywna) – Mięsny Olbrzym pragnie przyjmować w siebie mięsiwo żywych, pragnąc ich krwi.\n- Pasywna: każdy atak podstawowy Mięsnego Olbrzyma, który zadał obrażenia (wykonany był rzut na wartość obrażeń), przywraca tej istocie 3 brakujące punkty Życia. By efekt zadziałał, cel musi mieć żywe ciało (nie może być istotą przywołaną, Żywiołakiem, innym Nieumarłym, czy Konstruktem.\n- Aktywna: Mięsny Olbrzym może pożreć ciało martwej istoty. Leczy się w zależności od rozmiaru istoty:\n- istota mała lub mniejsza: 1d4 Życia\n- istota średnia: 2d4 Życia\n- istota duża lub większa 3d4 Życia\nAkcja ta jest pewna, zajmuje 0,5 tury i liczy się jako inne. Jeśli istota wykonała w ciągu tej tury atak podstawowy w tą istotę, może użyć tej akcji jako akcji darmowej.\nBestia Rzeźni (pasywna) – istota zadaje 200% obrażeń nieprzytomnym celom.\nWS 42; BS -; STR 53; AGY 22; STA 54; PER 24; INT 10; SPT 25; CHA 1",
+      "stats": {
+        "Życie": "55",
+        "Pancerz": "2",
+        "Odporność na Magię": "3",
+        "Zasięg Ruchu": "4/6/-",
+        "Bonus Szarży": "+1d4+1",
+        "Szansa na trafienie krytyczne": "12%",
+        "Reakcje": "1x",
+        "Unik": "23%",
+        "Parada": "45%",
+        "Koncentracja": "62%",
+        "Wytrzymałość": "80%",
+        "Spostrzegawczość": "24%",
+        "Ukrycie": "22%",
+        "Odwaga": "-",
+        "WS": "42",
+        "BS": "-",
+        "STR": "53",
+        "AGY": "22",
+        "STA": "54",
+        "PER": "24",
+        "INT": "10",
+        "SPT": "25",
+        "CHA": "1"
+      }
+    },
+    {
+      "id": "creature:strzyga",
+      "kind": "creature",
+      "name": "Strzyga",
+      "page": 569,
+      "group": "3. Nieumarli poziomu rycerskiego",
+      "size": "duża",
+      "text": "Życie: 38 [istota duża]\nPancerz: 2\nOdporność na Magię: 2\nZasięg Ruchu: 5/8/-\nBonus Szarży: +4\nSzansa na trafienie krytyczne: 15%\nReakcje 1x\nUnik 42%\nParada 40%\nKoncentracja 42%\nWytrzymałość 45%\nSpostrzegawczość 40%\nUkrycie 38%\nOdwaga -\nAtletyka & Akrobatyka (1) [46%/48], Unik (1), Parada (1), Spostrzegawczość (1), Koncentracja (1)\nOdporność na: Wyciszenie\nAtak podstawowy (Łapa): 1d10+3 obrażeń przebijających (64%)\nIstota może powtarzać akcje jednego typu w czasie swojej tury\nTrzaskające Dusze Wyładowania (pasywna) – ataki podstawowe Strzygi, które zadały obrażenia (wykonany był rzut na obrażenia) celowi posiadającemu duszę lub jej odpowiednik (nie Konstrukt), generują Nekromancie 1 Fragment Duszy.\nWyładowanie Elektryczne (aktywna) – Strzyga wyzwala z siebie falę wysokiego napięcia, która zadaje obrażenia natychmiastowe wszystkim na obszarze rozbłysku wokół siebie o wartości 2d4+3 (przebijające). Dodatkowo regeneruje to Nekromancie Energię w ilości 1d(liczba trafionych celów). Zdolności tej można użyć raz na 3 tury. [Czas rzucania: darmowe; Koszt: 3 Życia, Szansa: pewne]\nUciekające napięcie (pasywna) – kiedy maksymalne Życie Strzygi jest poniżej 1/3 wartości maksymalnej, na początku każdej tury Strzyga zadaje 1d4 obrażeń prawdziwych losowej istocie w promieniu do 1,5 j.\nWS 34; BS -; STR 36; AGY 38; STA 38; PER 30; INT 20; SPT 35; CHA 10",
+      "stats": {
+        "Życie": "38",
+        "Pancerz": "2",
+        "Odporność na Magię": "2",
+        "Zasięg Ruchu": "5/8/-",
+        "Bonus Szarży": "+4",
+        "Szansa na trafienie krytyczne": "15%",
+        "Reakcje": "1x",
+        "Unik": "42%",
+        "Parada": "40%",
+        "Koncentracja": "42%",
+        "Wytrzymałość": "45%",
+        "Spostrzegawczość": "40%",
+        "Ukrycie": "38%",
+        "Odwaga": "-",
+        "WS": "34",
+        "BS": "-",
+        "STR": "36",
+        "AGY": "38",
+        "STA": "38",
+        "PER": "30",
+        "INT": "20",
+        "SPT": "35",
+        "CHA": "10"
+      }
+    },
+    {
+      "id": "rule:rozdzial_ii_zywiolaki",
+      "kind": "rule",
+      "name": "ROZDZIAŁ II: Żywiołaki",
+      "page": 570,
+      "text": "Żywiołaki to pradawne Duchy Żywiołów, które uzyskały fizyczne formy. Na Azeroth, Żywiołaki zostały przykute do Wymiaru Żywiołów przez Tytanów. Kiedy przywołany Żywiołak umiera w świecie fizycznym, jego Duch wraca do odpowiedniego mu Wymiaru Żywiołów.\n\nNajpotężniejsze Żywiołaki to Władcy Żywiołów, którzy władają pomniejszymi Żywiołakami od czasów, gdy Azeroth dopiero powstawało."
+    },
+    {
+      "id": "rule:zdolnosci_zywiolakow",
+      "kind": "rule",
+      "name": "Zdolności należne wszystkim Żywiołakom",
+      "page": 570,
+      "text": "Odporność na Zmęczenie – Żywiołaki nie posiadają Kondycji. Nie mogą zazwyczaj wykonywać akcji „Bieg”, a ich akcja „Szarża” może być użyta nie częściej niż raz na 2 tury.\n\nIstota nie musi spać, jeść ani oddychać.\n\nIstota jest odporna na niemagiczne efekty negatywne swojego Żywiołu, lecz zostaje osłabiona lub wręcz rozpada się pod wpływem przeciwnego Żywiołu (np. Żywiołak Ognia nie otrzyma obrażeń stojąc w niemagicznych płomieniach, ale kiedy zanurzy się w wodzie może to skończyć się rozpadem jego formy)"
+    },
+    {
+      "id": "creature:zywiolak_swiata_2",
+      "kind": "creature",
+      "name": "Żywiołak Świata",
+      "page": 571,
+      "group": "2. Żywiołaki poziomu awanturniczego",
+      "size": "duża",
+      "text": "Życie: 26 [istota duża]\nPancerz: 3\nOdporność na Magię: 2\nZasięg Ruchu: 3/5/-\nBonus Szarży: +1\nSzansa na trafienie krytyczne: 20%\nReakcje 1x\nUnik 24%\nParada 42%\nKoncentracja 52%\nWytrzymałość 52%\nSpostrzegawczość 32%\nUkrycie 24%\nOdwaga -\nParada (1), Atletyka & Akrobatyka (2) [52%/34%], Koncentracja (2), Wyczucie Aury (2) [55%]\nAtak podstawowy (krystaliczy cios): 1d8+4 obrażeń (65%)\nBlask (pasywne) – na koniec swojej tury przywraca wszystkim sojusznikom na obszarze rozbłysku 1d4 punktów Życia.\nWybuch Azerytu (pasywna) – trafienie krytyczne istoty nie powoduje zadania 150% obrażeń. Zamiast tego (po udanym ataku podstawowym w zakresie trafienia krytycznego) może jako akcja darmowa wywołać wybuch Energii na obszarze [3] (natychmiastowe, pewna, „Inne”, o zasięgu 6 j.), który zada wrogom na obszarze 1d4+1 obrażeń prawdziwych [Magia Tajemna] i przywróci sojusznikom na tym obszarze tyle samo Życia.\nWS 35; BS -; STR 42; AGY 24; STA 35; PER 32; INT 20; SPT 35; CHA 20",
+      "stats": {
+        "Życie": "26",
+        "Pancerz": "3",
+        "Odporność na Magię": "2",
+        "Zasięg Ruchu": "3/5/-",
+        "Bonus Szarży": "+1",
+        "Szansa na trafienie krytyczne": "20%",
+        "Reakcje": "1x",
+        "Unik": "24%",
+        "Parada": "42%",
+        "Koncentracja": "52%",
+        "Wytrzymałość": "52%",
+        "Spostrzegawczość": "32%",
+        "Ukrycie": "24%",
+        "Odwaga": "-",
+        "WS": "35",
+        "BS": "-",
+        "STR": "42",
+        "AGY": "24",
+        "STA": "35",
+        "PER": "32",
+        "INT": "20",
+        "SPT": "35",
+        "CHA": "20"
+      }
+    },
+    {
+      "id": "creature:zywiolak_tajemny_2",
+      "kind": "creature",
+      "name": "Żywiołak Tajemny",
+      "page": 571,
+      "group": "2. Żywiołaki poziomu awanturniczego",
+      "size": "średnia",
+      "text": "Życie: 25 [istota średnia]\nPancerz: 1\nOdporność na Magię: 4\nZasięg Ruchu: 4/7/-\nBonus Szarży: +1d4+1\nSzansa na trafienie krytyczne: 18%\nReakcje 1x\nUnik 39%\nParada 38%\nKoncentracja 39%\nWytrzymałość 46%\nSpostrzegawczość 40%\nUkrycie 32%\nOdwaga -\nParada (1), Unik (1), Koncentracja (1), Mistycyzm (2) [42%], Wyczucie Aury (3) [45%]\nAtak podstawowy (tajemne szpony): 1d10+1d4+4 obrażeń (60%)\n[ataki podstawowe Żywiołaka zadają obrażenia od Magii Tajemnej]\nPrzyciągająca Osobliwość (aktywne) – Żywiołak Tajemny przyciąga wybrany cel w zasięgu do 5 jednostek o 1d4+1 jednostki (istota musi być duża lub mniejsza). Jeśli po tej akcji istota znajdzie się na polu przyległym do Żywiołaka, zostaje objęta Prowokacją (1). Zdolności tej można użyć jedynie raz na pojedyncze przywołanie Żywiołaka. Przyciągająca Osobliwość to akcja typu „Inne” i natychmiastowe, pewna, o czasie rzucania 0,5 tury.\nDestabilizacja (pasywna) – kiedy umiera lub znika, Żywiołak zadaje wszystkim istotom na obszarze rozbłysku wokół siebie 1d12+1/10 INT (przywołującego) obrażeń [Magia Tajemna].\nWS 30; BS -; STR 32; AGY 32; STA 32; PER 40; INT 22; SPT 25; CHA 16",
+      "stats": {
+        "Życie": "25",
+        "Pancerz": "1",
+        "Odporność na Magię": "4",
+        "Zasięg Ruchu": "4/7/-",
+        "Bonus Szarży": "+1d4+1",
+        "Szansa na trafienie krytyczne": "18%",
+        "Reakcje": "1x",
+        "Unik": "39%",
+        "Parada": "38%",
+        "Koncentracja": "39%",
+        "Wytrzymałość": "46%",
+        "Spostrzegawczość": "40%",
+        "Ukrycie": "32%",
+        "Odwaga": "-",
+        "WS": "30",
+        "BS": "-",
+        "STR": "32",
+        "AGY": "32",
+        "STA": "32",
+        "PER": "40",
+        "INT": "22",
+        "SPT": "25",
+        "CHA": "16"
+      }
+    },
+    {
+      "id": "rule:rozdzial_iv_konstrukty",
+      "kind": "rule",
+      "name": "ROZDZIAŁ IV: KONSTRUKTY",
+      "page": 572,
+      "text": "Od drewnianych totemów, przez kamienne statuy i golemy, kończąc na skomplikowanych samodzielnych jednostkach mechanicznych – świat Azeroth jest pełen konstruktów nieożywionych, które stanowią zarówno starożytną przeszłość, jak i świetlaną, technologiczną przyszłość. Konstrukty, jako istoty lub przedmioty nieorganiczne, posiadają specyficzne właściwości i nie interagują tak samo ze zdolnościami leczącymi jak większość istot."
+    },
+    {
+      "id": "rule:zdolnosci_konstruktow",
+      "kind": "rule",
+      "name": "Zdolności należne wszystkim Konstruktom",
+      "page": 572,
+      "text": "Odporność na Strach – Konstrukt nie posiada Odwagi. Jest zamiast tego całkowicie odporny na efekty typu „Strach”.\n\nOdporność na Zmęczenie – Konstrukty nie posiadają Kondycji. Mogą standardowo wykonywać akcje „Bieg” i „Szarża” bez jej kosztu (o ile je posiadają).\n\nMechanizm nieożywiony – większość zdolności i akcji leczących nie jest w stanie przywrócić brakujących punktów Życia Konstruktom (chyba, że zaznaczono inaczej w opisie danej akcji lub danego Konstruktu). Kiedy życie Konstruktu osiągnięciu 0 punktów, ulega on dezaktywacji – nie może wykonywać żadnych akcji do momentu swojej naprawy.\n\nIstota nie musi spać, jeść ani oddychać.\n\nWszystkie totemy, Mechanizmy: Stacje i statuetki Mnicha liczą się jako Konstrukty."
+    },
+    {
+      "id": "creature:wielki_malpiszon",
+      "kind": "creature",
+      "name": "Wielki Małpiszon",
+      "page": 561,
+      "group": "3. Bestie poziomu rycerskiego",
+      "size": "średnia",
+      "text": "Życie: 55 [istota średnia]\nPancerz: 2\nOdporność na Magię: 0\nZasięg Ruchu: 4/6/9\nBonus Szarży: +2\nSzansa na trafienie krytyczne: 15%\nReakcje 1x\nUnik 28%\nParada 41%\nKoncentracja 34%\nWytrzymałość 44%\nSpostrzegawczość 35%\nUkrycie 40%\nOdwaga 35\nSztuka Przetrwania (2) [60%], Atletyka & Akrobatyka (2) [60%|50%], Parada (1), Spostrzegawczość (1), Pływanie (1)\nMoże powtarzać akcje\nMistrz Wspinaczki (pasywna) – Małpiszon może wyśmienicie się wspinać. Wszystkie rzuty na „Atletykę i Akrobatykę” związane ze wspinaczką wykonuje 2 razy i wybiera lepszy wynik.\nAtak podstawowy (uderzenie): 1d8+4 obrażeń (65%)\nWS 35; BS 15; STR 40; AGY 30; STA 40; PER 25; INT 13; SPT 20; CHA 14",
+      "stats": {
+        "Życie": "55",
+        "Pancerz": "2",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "4/6/9",
+        "Bonus Szarży": "+2",
+        "Szansa na trafienie krytyczne": "15%",
+        "Reakcje": "1x",
+        "Unik": "28%",
+        "Parada": "41%",
+        "Koncentracja": "34%",
+        "Wytrzymałość": "44%",
+        "Spostrzegawczość": "35%",
+        "Ukrycie": "40%",
+        "Odwaga": "35",
+        "WS": "35",
+        "BS": "15",
+        "STR": "40",
+        "AGY": "30",
+        "STA": "40",
+        "PER": "25",
+        "INT": "13",
+        "SPT": "20",
+        "CHA": "14"
+      }
+    },
+    {
+      "id": "creature:olbrzymi_krab_ladowy",
+      "kind": "creature",
+      "name": "Olbrzymi Krab Lądowy",
+      "page": 561,
+      "group": "3. Bestie poziomu rycerskiego",
+      "size": "duża",
+      "text": "Życie: 75 [istota duża]\nPancerz: 4\nOdporność na Magię: 0\nZasięg Ruchu: 2/-/-\nBonus Szarży: brak\nSzansa na trafienie krytycznego: 13%\nReakcje 1x\nUnik 19%\nParada 38%\nKoncentracja 34%\nWytrzymałość 55%\nSpostrzegawczość 35%\nUkrycie 15%\nOdwaga -\nParada (1)\n!Wykonując akcję ataku podstawowego, w ramach 0,5 tury, wykonuje atak mniejszym i większym szczypcem [w ten sam lub w osobne cele]!\nAtak podstawowy (mniejsze szczypce): 1d8+3 obrażeń (75%)\nAtak podstawowy (większe szczypce): 2d6+6 obrażeń (50%), trafiony cel musi zdać test na Ogłuszenie (-10)\nOdporność na Strach\nWS 30; BS -; STR 60; AGY 15; STA 40; PER 15; INT 6; SPT 10; CHA 6",
+      "stats": {
+        "Życie": "75",
+        "Pancerz": "4",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "2/-/-",
+        "Bonus Szarży": "brak",
+        "Szansa na trafienie krytyczne": "13%",
+        "Reakcje": "1x",
+        "Unik": "19%",
+        "Parada": "38%",
+        "Koncentracja": "34%",
+        "Wytrzymałość": "55%",
+        "Spostrzegawczość": "35%",
+        "Ukrycie": "15%",
+        "Odwaga": "- ",
+        "WS": "30",
+        "BS": "-",
+        "STR": "60",
+        "AGY": "15",
+        "STA": "40",
+        "PER": "15",
+        "INT": "6",
+        "SPT": "10",
+        "CHA": "6"
+      }
+    },
+    {
+      "id": "creature:krokoliszek",
+      "kind": "creature",
+      "name": "Krokoliszek",
+      "page": 562,
+      "group": "3. Bestie poziomu rycerskiego",
+      "size": "duża",
+      "text": "Życie: 60 [istota duża]\nPancerz: 4\nOdporność na Magię: 0\nZasięg Ruchu: 2/4/5 [ląd] | 5/7/12 [woda]\nBonus Szarży: +3\nSzansa na trafienie krytyczne: 16%\nReakcje 1x\nUnik 19%\nParada 31%\nKoncentracja 50%\nWytrzymałość 60%\nSpostrzegawczość 50%\nUkrycie 45%\nOdwaga 55%\nSpostrzegawczość (2), Ukrycie (2), Koncentracja (1), Pływanie (3) [65%], Sztuka Przetrwania (3)\nAtak podstawowy (szczęka): 2d6+5 (30%). W przypadku trafienia krytycznego cel musi wykonać test na Ogłuszenie (10). Jeśli cel zostanie ogłuszony, Krokoliszek może wybrać, by pochwycić szczękami cel – liczy się jako „spętanie” możliwe do przerwania przez test na „Atletykę” celu przeciwko „Koncentracji” Krokoliszka [test zajmuje 0,5 tury i jest akcją typu „Inne”]. Krokoliszek sam może wybrać, by puścić cel [akcja darmowa]. Kiedy krokoliszek ma pochwycony szczękami cel, nie może wykonywać żadnych innych akcji poza ruchem [test przeciwstawny na „Siłę [STR]” z pochwyconym celem] i „Wirem Śmierci”.\nStworzenie Wodno-Lądowe (pasywna) – będąc w środowisku wodnym, Krokoliszek zyskuje +40% szansy na trafienie atakiem podstawowym, jak również +14% szansy na trafienie krytyczne. Dodatkowo, jego szansa na Ukrycie rośnie wtedy o 30%, a szansa na „Unik” o 20%.\nWir Śmierci (aktywna) – jeśli wróg jest pochwycony przez atak podstawowy Krokoliszka, Krokoliszek może poświęcić 0,5 tury, na wyprowadzenie tego uderzenia. Bestia zaczyna obracać się wokół własnej osi, zadając celowi 3d4 natychmiastowych obrażeń prawdziwych. Akcję tą można powtarzać wielokrotnie w czasie tury. Akcja ta może być wykonana jedynie przez Krokoliszka, który przynajmniej w połowie znajduje się w wodzie.\nWS 30; BS -; STR 50; AGY 15; STA 45; PER 30; INT 10; SPT 50; CHA 20",
+      "stats": {
+        "Życie": "60",
+        "Pancerz": "4",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "2/4/5 [ląd] | 5/7/12 [woda]",
+        "Bonus Szarży": "+3",
+        "Szansa na trafienie krytyczne": "16%",
+        "Reakcje": "1x",
+        "Unik": "19%",
+        "Parada": "31%",
+        "Koncentracja": "50%",
+        "Wytrzymałość": "60%",
+        "Spostrzegawczość": "50%",
+        "Ukrycie": "45%",
+        "Odwaga": "55%",
+        "WS": "30",
+        "BS": "-",
+        "STR": "50",
+        "AGY": "15",
+        "STA": "45",
+        "PER": "30",
+        "INT": "10",
+        "SPT": "50",
+        "CHA": "20"
+      }
+    },
+    {
+      "id": "creature:krolowa_szmaragdowego_roju",
+      "kind": "creature",
+      "name": "Królowa Szmaragdowego Roju",
+      "page": 562,
+      "group": "4. Bestie poziomu bohaterskiego",
+      "size": "średnia",
+      "text": "Życie: 100 [istota średnia]\nPancerz: 0\nOdporność na Magię: 0\nZasięg Ruchu: 2/4/5 [ląd] | 4/6/10 [lot]\nBonus Szarży: +1d4\nSzansa na trafienie krytyczne: 18%\nReakcje 2x\nUnik 31%\nParada 37%\nKoncentracja 55%\nWytrzymałość 70%\nSpostrzegawczość 50%\nUkrycie 45%\nOdwaga 55%\nSpostrzegawczość (1), Ukrycie (1), Koncentracja (2)\n!Wykonując akcję ataku podstawowego, w ramach 0,5 tury Królowa wykonuje 2 ataki odnóżami i 1 atak żadłem [cele mogą być wspólne lub osobne dla każdego z tych ataków]. W przypadku akcji „Szarża”, Królowa wykonuje 2 ataki odnóżami w ten sam cel [każdy zyskuje bonus z Szarży]!\nAtak podstawowy (odnóża): 1d8+2 obrażeń (50%)\nAtak podstawowy (żądło): 1d6+3 obrażeń (65%), jeśli atak przebije pancerz celu, otrzyma ona dodatkowo 1d4 obrażeń prawdziwych i wywoła test na Ogłuszenie (10)\nLot – Królowa Szmaragdowego Roju może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Owad może wykonywać reakcje w czasie lotu – szansa na sukces Parady i Uniku w jego trakcie rośnie o 5.\nFeromony (pasywna) – każdy osobnik z Roju Królowej w promieniu 20 jednostek od królowej zyskuje +60 Odwagi. Dodatkowo, szansa na sukces akcji ofensywnych innych członków roju w tym zasięgu o +5.\nWS 45; BS -; STR 30; AGY 35; STA 50; PER 40; INT 20; SPT 60; CHA 60",
+      "stats": {
+        "Życie": "100",
+        "Pancerz": "0",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "2/4/5 [ląd] | 4/6/10 [lot]",
+        "Bonus Szarży": "+1d4",
+        "Szansa na trafienie krytyczne": "18%",
+        "Reakcje": "2x",
+        "Unik": "31%",
+        "Parada": "37%",
+        "Koncentracja": "55%",
+        "Wytrzymałość": "70%",
+        "Spostrzegawczość": "50%",
+        "Ukrycie": "45%",
+        "Odwaga": "55%",
+        "WS": "45",
+        "BS": "-",
+        "STR": "30",
+        "AGY": "35",
+        "STA": "50",
+        "PER": "40",
+        "INT": "20",
+        "SPT": "60",
+        "CHA": "60"
+      }
+    },
+    {
+      "id": "creature:starozytna_hydra",
+      "kind": "creature",
+      "name": "Starożytna Hydra",
+      "page": 563,
+      "group": "5. Bestie poziomu epickiego",
+      "size": "bardzo duża",
+      "text": "Życie: 250 [istota bardzo duża]\nPancerz: 3\nOdporność na Magię: 2\nZasięg Ruchu: 4/6/10\nBonus Szarży: +1d6\nSzansa na trafienie krytyczne: 17%\nReakcje 1x\nUnik 28%\nParada 53%\nKoncentracja 81%\nWytrzymałość 85%\nSpostrzegawczość 35%\nUkrycie 45%\nOdwaga 65%\nParada (1), Spostrzegawczość (1), Koncentracja (2), Pływanie (3)\n„Co trzy głowy …” (pasywna) – kiedy Hydra wykonuje rzut na Spostrzegawczość, rzuca 3 razy i wybiera najlepszy wynik.\nHydra (pasywna): wykonując atak podstawowy lub szarzę 1 z głów, może jako akcje darmowe wykonać dodatkowo 2 ataki podstawowe w inne cele [bez kar] lub w ten same cel [kara -30 na sukces].\nAtaki podstawowy (Paszcza): 2d8+6 obrażenia (75%)\nKwaśna Krew: kiedy otrzymuje obrażenia, ma 20% szansy na zadanie losowemu przyległemu wrogowi 1d4 prawdziwych obrażeń [rośnie o +10 za każdy przyległy cel].\nWS 55; BS -; STR 120; AGY 30; STA 85; PER 35; INT 11; SPT 80; CHA 20",
+      "stats": {
+        "Życie": "250",
+        "Pancerz": "3",
+        "Odporność na Magię": "2",
+        "Zasięg Ruchu": "4/6/10",
+        "Bonus Szarży": "+1d6",
+        "Szansa na trafienie krytyczne": "17%",
+        "Reakcje": "1x",
+        "Unik": "28%",
+        "Parada": "53%",
+        "Koncentracja": "81%",
+        "Wytrzymałość": "85%",
+        "Spostrzegawczość": "35%",
+        "Ukrycie": "45%",
+        "Odwaga": "65%",
+        "WS": "55",
+        "BS": "-",
+        "STR": "120",
+        "AGY": "30",
+        "STA": "85",
+        "PER": "35",
+        "INT": "11",
+        "SPT": "80",
+        "CHA": "20"
+      }
+    },
+    {
+      "id": "creature:dorosly_diablozaur",
+      "kind": "creature",
+      "name": "Dorosły Diabłozaur",
+      "page": 563,
+      "group": "5. Bestie poziomu epickiego",
+      "size": "bardzo duża",
+      "text": "Życie: 200 [istota bardzo duża]\nPancerz: 4\nOdporność na Magię: 0\nZasięg Ruchu: 5/7/11\nBonus Szarży: +1d6+2\nSzansa na trafienie krytyczne: 20%\nReakcje 2x\nUnik 34%\nParada 56%\nKoncentracja 75%\nWytrzymałość 80%\nSpostrzegawczość 60%\nUkrycie 40%\nOdwaga -\nSpostrzegawczość (2), Koncentracja (2), Pływanie (2), Sztuka Przetrwania (3) [100%]\nSzczytowy Drapieżnik (pasywna) – ta istota nie zna strachu [odporna na „Strach”]. Zmniejsza Odwagę wszystkich istot w promieniu 30 jednostek o 20. Wszystkie bestie, które widzą Diabłozaura, muszą wykonać test na Strach (0).\nAtaki podstawowy (Paszcza): 2d8+10 obrażenia (90%). Szczęka Diabłozaura jest tak masywna, że szansa na „Paradę” jego ataków jest zmniejszona o 20.\nRyk Króla Bestii: wszystkie istoty w promieniu 30 jednostek muszą wykonać test na „Strach (0)”. Jest to akcja darmowa, która Diabłozaur może wykonać raz na 4 tury.\nSzał (pasywna) – kiedy Życie istoty spadnie do 80 lub poniżej, wpada w szał pozwalający jej powtarzać akcje jednego typu w czasie trwania tury i otrzymuje dodatkowo 0,5 tury na turę.\nWS 60; BS -; STR 100; AGY 40; STA 75; PER 40; INT 13; SPT 90; CHA 50",
+      "stats": {
+        "Życie": "200",
+        "Pancerz": "4",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "5/7/11",
+        "Bonus Szarży": "+1d6+2",
+        "Szansa na trafienie krytyczne": "20%",
+        "Reakcje": "2x",
+        "Unik": "34%",
+        "Parada": "56%",
+        "Koncentracja": "75%",
+        "Wytrzymałość": "80%",
+        "Spostrzegawczość": "60%",
+        "Ukrycie": "40%",
+        "Odwaga": "-",
+        "WS": "60",
+        "BS": "-",
+        "STR": "100",
+        "AGY": "40",
+        "STA": "75",
+        "PER": "40",
+        "INT": "13",
+        "SPT": "90",
+        "CHA": "50"
+      }
+    }
+  ]
+}

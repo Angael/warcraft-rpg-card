@@ -1,0 +1,2256 @@
+{
+  "chunkId": "c12-paths-mnich",
+  "pageStart": 117,
+  "pageEnd": 126,
+  "entries": [
+    {
+      "id": "classPath:mnich:droga_duszy",
+      "kind": "classPath",
+      "name": "Droga Duszy",
+      "page": 117,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_duszy:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 117,
+      "parentId": "classPath:mnich:droga_duszy",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:1:duchowa_manifestacja",
+      "kind": "pathOption",
+      "name": "Duchowa Manifestacja",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:1",
+      "text": "zyskujesz możliwość przyzwania do walki swojej formy astralnej. Ty i twoja Manifestacja macie łącznie 1 turę do rozdysponowania na wykonywane akcje. Możecie wykonywać akcje tego samego typu. Manifestacja jest przedłużeniem twojej duszy. W tabeli znajdują się zasady działania Manifestacji i typy Manifestacji dostępne do wyboru (wybór rodzaju jest dokonywany raz i do końca życia Mnicha nie ulegnie ona zmianie). Przywołanie Manifestacji jest akcją darmową, bez Kosztu Energii, o szansie na sukces równiej 91% i zasięgu 3 j., której można użyć raz na turę. Odwołanie raz przywołanej manifestacji zajmuje 0,5 tury, lecz jest akcją o pewnym sukcesie.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:1:ograniczony_cielesny_potencjal",
+      "kind": "pathOption",
+      "name": "Ograniczony Cielesny Potencjał",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:1",
+      "text": "przy awansie na nowy poziom, Mnich otrzymuje tylko 1,5 Punktu Umiejętności.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_duszy:5",
+      "kind": "pathLevel",
+      "name": "Poziom 5",
+      "page": 117,
+      "parentId": "classPath:mnich:droga_duszy",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 5
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:5:opt_1",
+      "kind": "pathOption",
+      "name": "+2 PU",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:5",
+      "text": "+2 PU",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 5
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:5:opt_2",
+      "kind": "pathOption",
+      "name": "+3 SPT lub +3 STA",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:5",
+      "text": "+3 SPT lub +3 STA",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 5
+    },
+    {
+      "id": "pathLevel:mnich:droga_duszy:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 117,
+      "parentId": "classPath:mnich:droga_duszy",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:8:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:8",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:8:energia_ruchu",
+      "kind": "pathOption",
+      "name": "Energia Ruchu",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:8",
+      "text": "akcja „Bieg” i „Szarża” (Manifestacji, jak i twoja) refunduje 1d4 Energii. Twoja maksymalna Energia zwiększa się o zasięg twojego „Ruchu”.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:8:mobilnosc",
+      "kind": "pathOption",
+      "name": "Mobilność",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:8",
+      "text": "akcja „Bieg” twojej Manifestacji zajmuje teraz tylko 0,5 tury. Jeśli w czasie tego ruchu Manifestacja przebiegnie na polu przyległym do twojego, możesz wykonać darmową akcję „Ruch”. Może się aktywować maksymalnie raz na turę.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:mnich:droga_duszy:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 117,
+      "parentId": "classPath:mnich:droga_duszy",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 11,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:11:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:11",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 11
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:11:uwolnienie_mocy",
+      "kind": "pathOption",
+      "name": "Uwolnienie Mocy",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:11",
+      "text": "po turze przywołania swojej Manifestacji, możesz zyskać nadliczbową turę (w jej trakcie akcje może wykonywać jedynie Manifestacja). Możesz zdecydować czy chcesz ją wykonać od razu po swojej poprzedniej turze, czy na koniec kolejki. Efekt można użyć raz na godzinę.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 11
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:11:kooperacja",
+      "kind": "pathOption",
+      "name": "Kooperacja",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:11",
+      "text": "jeśli ty i Manifestacja znajdujecie się w odległości do 3 j., szansa na sukces wszystkich waszych akcji rośnie o 5. Jeśli zarówno Mnich, jak i Manifestacja zranili w turze ten sam cel, na koniec tury cel ten otrzymuje 1d4+1 prawdziwych obrażeń natychmiastowych.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 11
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:11:emanujaca_energia",
+      "kind": "pathOption",
+      "name": "Emanująca Energia",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:11",
+      "text": "wyzwalasz ze swojej Manifestacji rozbłysk Energii. Wszyscy sojusznicy wokół niej odzyskują 1d4+2 Energii. Jest to akcja darmowa, którą możesz wykonać raz na 4 tury. Szansa na sukces tej akcji jest pewna.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:mnich:droga_duszy:15",
+      "kind": "pathLevel",
+      "name": "Poziom 15",
+      "page": 117,
+      "parentId": "classPath:mnich:droga_duszy",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 15
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:15:ogien_zaporowy",
+      "kind": "pathOption",
+      "name": "Ogień zaporowy",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:15",
+      "text": "jeśli twoja Manifestacja znajduje się obok Ciebie lub na trajektorii pocisku/strzału skierowanego w Ciebie, możesz poświęcić 0,5 tury z twojej najbliższej tury, by móc wyprowadzić przeciwstawny atak przy pomocy Manifestacji. Wybierasz atak lub zdolność ofensywną Manifestacji, po czym rzucasz na sukces akcji, a następnie na jej obrażenia. Musi być to akcja, którą da się wykonać w 0,5 tury. Odejmujesz obrażenia ciosu od obrażeń wyprowadzonego w Ciebie ciosu. Nie można wyprowadzić przeciwko atakom obszarowym. Można użyć po niepowodzeniu akcji „Unik”.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 15
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:15:wykluczenie_slabosci",
+      "kind": "pathOption",
+      "name": "Wykluczenie Słabości",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:15",
+      "text": "jeśli zarówno Mnich, jak i Manifestacja zostaną objęci działaniem tej samej zdolności obszarowej, Manifestacja nie otrzyma obrażeń od tej zdolności.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 15
+    },
+    {
+      "id": "pathLevel:mnich:droga_duszy:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 117,
+      "parentId": "classPath:mnich:droga_duszy",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mnich:droga_duszy:22:perfekcja",
+      "kind": "pathOption",
+      "name": "Perfekcja",
+      "page": 117,
+      "parentId": "pathLevel:mnich:droga_duszy:22",
+      "text": "w każdej turze otrzymujesz dodatkowo 0,5 tury.",
+      "classPathId": "classPath:mnich:droga_duszy",
+      "level": 22
+    },
+    {
+      "id": "classPath:mnich:droga_ostrza",
+      "kind": "classPath",
+      "name": "Droga Ostrza",
+      "page": 118,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_ostrza:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 118,
+      "parentId": "classPath:mnich:droga_ostrza",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:1:szybkosc_ostrza",
+      "kind": "pathOption",
+      "name": "Szybkość Ostrza",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:1",
+      "text": "jeśli korzystasz jedynie z mieczy, toporów lub broni drzewcowych, zasięg twoich ruchów wzrasta o +1/+1/+2.",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:1:mistrzostwo_oreza",
+      "kind": "pathOption",
+      "name": "Mistrzostwo Oręża",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:1",
+      "text": "otrzymujesz zdolność „Gniew” z Księgi Furii, nie tracisz jednak dostępu do Energii. Maksymalna wartość Gniewu, jaką możesz zebrać to 6. Otrzymujesz dostęp do zdolności z 1. i 2. Kręgu księgi Oręża Wojownika.",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:1:opt_3",
+      "kind": "pathOption",
+      "name": "+4 WS, +4 STR",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:1",
+      "text": "+4 WS, +4 STR",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_ostrza:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 118,
+      "parentId": "classPath:mnich:droga_ostrza",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:4:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:4",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:4:wywazone_ostrze",
+      "kind": "pathOption",
+      "name": "Wyważone Ostrze",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:4",
+      "text": "jeśli korzystasz z dwuręcznej broni drzewcowej, miecza lub topora, nadal możesz używasz zdolności, które wymagają posiadania przynajmniej 1 wolnej ręki. Obrażenia ataków podstawowych twojej broni dwuręcznej do walki w zwarciu wzrastają do 1d12+1/10 STR.",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:4:dwa_ostrza",
+      "kind": "pathOption",
+      "name": "Dwa ostrza",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:4",
+      "text": "możesz korzystać z dwóch broni jednoręcznych. Kiedy wykonujesz akcję „atak podstawowy” bronią jednoręczną, w jego ramach możesz wykonać dwa ataki [zamiast jednego] skierowane w ten sam cel. W przypadku „Szarży”, oba ataki zyskują zapewniany przez nią bonus do obrażeń. Dodatkowy atak może być wykonany 2 razy w ciągu jednej tury.",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mnich:droga_ostrza:15",
+      "kind": "pathLevel",
+      "name": "Poziom 15",
+      "page": 118,
+      "parentId": "classPath:mnich:droga_ostrza",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 15
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:15:lustrzane_odbicia",
+      "kind": "pathOption",
+      "name": "Lustrzane Odbicia",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:15",
+      "text": "Przemieszczasz się o 2j. (nie generuje ataków okazji) tworząc w nowej lokacji 3 Lustrzane Odbicia swojej postaci, w promieniu 2j. od siebie. Powidoki są dla wrogów niemożliwe do odróżnienia i poruszają się w tym samym czasie co mnich, sojusznicy są jednak w stanie rozpoznać właściwą wersję. Odbicia zawsze pozostają w zasięgu 2j. od ciebie, odwzorowując akcje i obierając te same cele ataków. Wróg jest w stanie wykryć, która wersja jest prawdziwa, o ile ma „Wyczucie Aury (3)” i zda test z modyfikatorem -10 (automatyczny). Odbicia utrzymują się przez okres 3 tur (począwszy od tury kolejnej). Można użyć raz na 5 tur. [Typ: translokacja; Czas rzucania: 1 tura; Koszt: 5 Energii; Szansa: 91%]",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 15,
+      "fields": {
+        "Typ": "translokacja",
+        "Czas rzucania": "1 tura",
+        "Koszt": "5 Energii",
+        "Szansa": "91%"
+      }
+    },
+    {
+      "id": "pathLevel:mnich:droga_ostrza:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 118,
+      "parentId": "classPath:mnich:droga_ostrza",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:22:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:22",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:22:powidok",
+      "kind": "pathOption",
+      "name": "Powidok",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:22",
+      "text": "po wykonaniu akcji „Szarża” zyskujesz do początku kolejnej tury dodatkową akcję reakcji i bonus +5 na sukces wszystkich akcji reakcji. Dodatkowo po wykonaniu „Szarży” możesz wytworzyć jedno (1) Lustrzane Odbicie [patrz wyżej].",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:22:przedluzenie_istnienia",
+      "kind": "pathOption",
+      "name": "Przedłużenie istnienia",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:22",
+      "text": "łączysz swoją duszę ze swoją bronią. Stanowi ona teraz przedłużenie twojej istoty. Kiedy trafisz krytycznie swoim atakiem podstawowym, możesz [za koszt 2 punktu Energii] wysłać w ten cel Falę Energii Duchowej. Fala ta zadaje 1d6+1/15 SPT obrażeń przebijających celowi i wszystkim wrogom w linii za nim [zasięg do 10 j.]. Można wysłać maksymalnie 1 Falę na turę.",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 22
+    },
+    {
+      "id": "pathLevel:mnich:droga_ostrza:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 118,
+      "parentId": "classPath:mnich:droga_ostrza",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 11,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:11:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:11",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 11
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:11:gola_doskonalosc",
+      "kind": "pathOption",
+      "name": "Goła Doskonałość",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:11",
+      "text": "jeśli nie nosisz elementu ekwipunku na tułowiu, otrzymujesz +1 Pancerza oraz 2+1/5 Poziomu do wszystkich Cech. Kiedy zadajesz wrogowi obrażenia krytyczne, możesz przywrócić sojusznikowi w promieniu do 4j. od Ciebie 1d4 punktów Energii [maks. 1x na turę].",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 11
+    },
+    {
+      "id": "pathOption:mnich:droga_ostrza:11:szkolenie_w_pancerzach_lekkich",
+      "kind": "pathOption",
+      "name": "Szkolenie w pancerzach lekkich",
+      "page": 118,
+      "parentId": "pathLevel:mnich:droga_ostrza:11",
+      "text": "daje Ci możliwość korzystania z pancerzy lekkich. Zwiększa Siłę (STR) i Zręczność (AGY) o 2.",
+      "classPathId": "classPath:mnich:droga_ostrza",
+      "level": 11
+    },
+    {
+      "id": "classPath:mnich:droga_rownowagi",
+      "kind": "classPath",
+      "name": "Droga Równowagi",
+      "page": 119,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_rownowagi:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 119,
+      "parentId": "classPath:mnich:droga_rownowagi",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:1:pustelnik",
+      "kind": "pathOption",
+      "name": "Pustelnik",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:1",
+      "text": "Otrzymujesz umiejętność „Sztuka Przetrwania (1)”. Podnosi Żywotność (STA) o 5.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:1:pielgrzym",
+      "kind": "pathOption",
+      "name": "Pielgrzym",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:1",
+      "text": "Otrzymujesz umiejętność „Wiedza o Świecie (1)”. Podnosi Zręczność (AGY) o 5.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:1:zakonnik",
+      "kind": "pathOption",
+      "name": "Zakonnik",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:1",
+      "text": "Otrzymujesz umiejętność „Koncentracja (1)”. Podnosi Ducha (SPT) o 5.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_rownowagi:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 119,
+      "parentId": "classPath:mnich:droga_rownowagi",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 3
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:3:rownowaga",
+      "kind": "pathOption",
+      "name": "Równowaga",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:3",
+      "text": "możesz przywrócić sobie trochę brakującej siły. Jeśli twoja Energia jest poniżej połowy, możesz przywrócić sobie 1d4+1 Energii i zyskać +10% szansy na kolejną akcję ofensywną. Jeśli twoje Życie jest poniżej połowy, możesz przywrócić sobie 1d4+1 Życia i otrzymać +10% szansy na kolejną reakcję. Można użyć efektu 1+1/5 poziomu razy na godzinę.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 3
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:3:opt_2",
+      "kind": "pathOption",
+      "name": "+2 STA, +2 SPT",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:3",
+      "text": "+2 STA, +2 SPT",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:mnich:droga_rownowagi:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 119,
+      "parentId": "classPath:mnich:droga_rownowagi",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:7:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:7",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:7:ksiegi_blyskawic",
+      "kind": "pathOption",
+      "name": "Księgi Błyskawic",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:7",
+      "text": "otrzymujesz dostęp do 1. i 2. Kręgu zdolności księgi Powietrza Szamana. Za darmo otrzymujesz 2 zdolności z jej 1. Kręgu.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:7:mistrzostwo_we_wladaniu_bronia_dwureczna",
+      "kind": "pathOption",
+      "name": "Mistrzostwo we władaniu bronią dwuręczną",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:7",
+      "text": "kiedy używasz broni dwuręcznej do walki w zwarciu, twoja szansa na sukces Ataku Podstawowego i Szarży rośnie o 5. Dodatkowo, nadal możesz używasz zdolności, które wymagają posiadania przynajmniej 1 wolnej ręki.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:7:dobrze_wywazony_kij",
+      "kind": "pathOption",
+      "name": "Dobrze wyważony kij",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:7",
+      "text": "zwiększa obrażenia ataku dwuręcznego kosturem do 1d10. Możesz (jako akcja darmowa) wydać 1 Energii, by zwiększyć obrażenia ataku podstawowego lub szarży przy użyciu kostura o 1d4 [przed rzutem na obrażenia, po potwierdzeniu trafienia celu]. Kostur zwiększa od teraz twoje UM o +10 [zamiast +5].",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 7
+    },
+    {
+      "id": "pathLevel:mnich:droga_rownowagi:10",
+      "kind": "pathLevel",
+      "name": "Poziom 10",
+      "page": 119,
+      "parentId": "classPath:mnich:droga_rownowagi",
+      "text": "Otrzymujesz 1 z poniższych [w zależności od wybranego talentu specjalizacji poziomu 10-tego].",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 10,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:10:opt_1",
+      "kind": "pathOption",
+      "name": "Otrzymujesz 1 z poniższych [w zależności od wybranego talentu specjalizacji poziomu 10-tego].",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:10",
+      "text": "Otrzymujesz 1 z poniższych [w zależności od wybranego talentu specjalizacji poziomu 10-tego].",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 10
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:10:wiatr_wiatr_jak_podloga",
+      "kind": "pathOption",
+      "name": "Wiatr [„Wiatr jak podłoga”]",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:10",
+      "text": "otrzymujesz „blok” o wartości 15% przeciwko strzałom i pociskom. Raz na 10 tur możesz wywołać porywisty wiatr, który odepchnie widoczną istotę [duża lub mniejsza] o 1 j. w wybranym kierunku. Jest to darmowa akcja pewna.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 10
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:10:woda_medycyna_poludnia",
+      "kind": "pathOption",
+      "name": "Woda [„Medycyna Południa”]",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:10",
+      "text": "zyskujesz zdolność oczyszczenia wybranego celu w zasięgu 12 j. z wszystkich negatywnych efektów. Jest to akcja darmowa, którą możesz wykonać 3 razy na godzinę. Szansa na sukces akcji wynosi 91%. Dodatkowo zwiększa zasięg wszystkich innych zdolności zasięgowych Mnicha o 2.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 10
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:10:ziemia_zawodowy_alkoholik",
+      "kind": "pathOption",
+      "name": "Ziemia [„Zawodowy alkoholik”]",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:10",
+      "text": "otrzymujesz dostęp do pancerzy lekkich. Ilekroć wykonujesz akcję „Szarża”, możesz wskoczyć na swój antałek i uderzyć razem z nim we wroga. Akcja ta kosztuje 1 Energii i 1 dodatkowy punkt Kondycji, zwiększa zasięg Szarży o 3, sprawia, że Szarża zadaje obrażenia dodatkowo zwiększone o 1/20 STA, przy trafieniu wywołuje u wroga test na Ogłuszenie (0), jak również staje się o 20 trudniejsza do skontrowania akcjami reakcji.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 10
+    },
+    {
+      "id": "pathLevel:mnich:droga_rownowagi:15",
+      "kind": "pathLevel",
+      "name": "Poziom 15",
+      "page": 119,
+      "parentId": "classPath:mnich:droga_rownowagi",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 15,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:15:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:15",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 15
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:15:strefa_zakazana",
+      "kind": "pathOption",
+      "name": "„Strefa Zakazana”",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:15",
+      "text": "tworzy na obszarze rozbłysku strefę, której nie mogą przekroczyć wrogowie. Wrogowie aktualnie znajdujący się w strefie zostają poza nią odepchnięci. Strefa utrzymuje się przez 3 tury. Można użyć z sukcesem raz na godzinę. [Koszt: 3 Energii; Czas rzucania: darmowa; Szansa: UM + 15]",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 15,
+      "fields": {
+        "Koszt": "3 Energii",
+        "Czas rzucania": "darmowa",
+        "Szansa": "UM + 15"
+      }
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:15:strefa_bez_wyjscia",
+      "kind": "pathOption",
+      "name": "„Strefa bez wyjścia”",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:15",
+      "text": "tworzy w promieniu 4,5 jednostki od Mnicha strefę, której wrogowie nie mogą opuścić. Strefa utrzymuje się przez 3 tury lub do momentu, kiedy sam Mnich ją opuści. Nowi wrogowie mogą wejść do strefy. Można użyć z sukcesem raz na godzinę. [Koszt: 3 Energii; Czas rzucania: darmowa; Szansa: UM + 10]",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 15,
+      "fields": {
+        "Koszt": "3 Energii",
+        "Czas rzucania": "darmowa",
+        "Szansa": "UM + 10"
+      }
+    },
+    {
+      "id": "pathLevel:mnich:droga_rownowagi:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 119,
+      "parentId": "classPath:mnich:droga_rownowagi",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 21,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:21:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:21",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:21:zelazny_umysl",
+      "kind": "pathOption",
+      "name": "Żelazny Umysł",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:21",
+      "text": "kiedy masz wykonać test na Koncentrację lub Wytrzymałość [własny lub darmowy], rzucasz 2 razy i wybierasz korzystniejszy wynik.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mnich:droga_rownowagi:21:energiczny_pacyfista",
+      "kind": "pathOption",
+      "name": "Energiczny Pacyfista",
+      "page": 119,
+      "parentId": "pathLevel:mnich:droga_rownowagi:21",
+      "text": "jeśli w ciągu 2 ostatnich tur nie wykonałeś ataku podstawowego, szarży, uderzenia lub strzału podstawowego, na koniec tury regenerujesz dodatkowo 1 punkt Energii.",
+      "classPathId": "classPath:mnich:droga_rownowagi",
+      "level": 21
+    },
+    {
+      "id": "classPath:mnich:droga_cieni",
+      "kind": "classPath",
+      "name": "Droga Cieni",
+      "page": 120,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_cieni:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 120,
+      "parentId": "classPath:mnich:droga_cieni",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:1:wojownik_shado_pan",
+      "kind": "pathOption",
+      "name": "Wojownik Shado-Pan",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:1",
+      "text": "Mnich zyskuje dostęp do zdolności 1-wszego i 2-giego Kręgu Księgi Mistrzostwa Cieni Łotra. Otrzymujesz zdolność „Szpon Ciemności” z tej Księgi.",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:1:opt_2",
+      "kind": "pathOption",
+      "name": "Morderczy Trening– jeśli suma twojej Zręczności (AGY) i Żywotności (STA) wynosi co najmniej 70, możesz wykonywać w ciągu tury wiele akcji tego samego typu.",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:1",
+      "text": "Morderczy Trening– jeśli suma twojej Zręczności (AGY) i Żywotności (STA) wynosi co najmniej 70, możesz wykonywać w ciągu tury wiele akcji tego samego typu.",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_cieni:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 120,
+      "parentId": "classPath:mnich:droga_cieni",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:4:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:4",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:4:wywazona_bron",
+      "kind": "pathOption",
+      "name": "Wyważona Broń",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:4",
+      "text": "jeśli korzystasz z broni dwuręcznej, nadal możesz używasz zdolności, które wymagają posiadania przynajmniej 1 wolnej ręki. Kiedy spełnisz wymagania „Morderczego Treningu”, sukces akcji reakcji w zakresie 01-07 powoduje refundację akcji reakcji.",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:4:szkolenie_w_walce_zasiegowej",
+      "kind": "pathOption",
+      "name": "Szkolenie w walce zasięgowej",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:4",
+      "text": "Mnich zyskuje Mistrzostwo Broni Strzeleckiej (1 i 2). Zyskuje możliwość dokonania wymiany broni jako akcji darmowej [maksymalnie 3+1/5 poziomu razy dziennie]. Kiedy spełniasz wymagania „Morderczego Treningu”, możesz wykonać akcję „Celowanie” jako akcję darmową raz na turę.",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mnich:droga_cieni:7",
+      "kind": "pathLevel",
+      "name": "Poziom 7",
+      "page": 120,
+      "parentId": "classPath:mnich:droga_cieni",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 7,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:7:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:7",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:7:przyczajony_tygrys",
+      "kind": "pathOption",
+      "name": "Przyczajony Tygrys",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:7",
+      "text": "kiedy rozpoczynasz turę w ukryciu, zyskujesz bonus na sukces wszystkich akcji o wartości +5 do końca tury, a wszystkie obrażenia zadawane w tej turze rosną o 1.",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 7
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:7:opt_3",
+      "kind": "pathOption",
+      "name": "Mistrzostwo w zabijaniu - otrzymujesz dostęp do zdolności 1-wszego Kręgu z Księgi Zabójstwa Łotra. Otrzymujesz 2 PU do wydania na zdolności z tej Księgi.",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:7",
+      "text": "Mistrzostwo w zabijaniu - otrzymujesz dostęp do zdolności 1-wszego Kręgu z Księgi Zabójstwa Łotra. Otrzymujesz 2 PU do wydania na zdolności z tej Księgi.",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 7
+    },
+    {
+      "id": "pathLevel:mnich:droga_cieni:11",
+      "kind": "pathLevel",
+      "name": "Poziom 11",
+      "page": 120,
+      "parentId": "classPath:mnich:droga_cieni",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 11
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:11:ruch_cieni",
+      "kind": "pathOption",
+      "name": "Ruch Cieni",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:11",
+      "text": "zwiększa zasięg ruchów o +1/+1/+3. Możesz użyć 1 Punktu Przygotowania, by sprawić, że twój kolejny trafiony atak podstawowy lub strzał podstawowy zadał obrażenia przebijające, jak również zyskać dodatkową 1 reakcję do początku kolejnej tury.",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 11
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:11:opt_2",
+      "kind": "pathOption",
+      "name": "+1 Punkt Przygotowania",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:11",
+      "text": "+1 Punkt Przygotowania",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 11
+    },
+    {
+      "id": "pathLevel:mnich:droga_cieni:16",
+      "kind": "pathLevel",
+      "name": "Poziom 16",
+      "page": 120,
+      "parentId": "classPath:mnich:droga_cieni",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 16,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:16:zaslona_cieni",
+      "kind": "pathOption",
+      "name": "Zasłona Cieni",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:16",
+      "text": "możesz użyć swojej bliskości z Cieniami, by wytworzyć na obszarze (3) z środkiem na twoim polu [jeśli jesteś istotą dużą, jest to obszar (4)] Strefę Mroku, która utrzymuje się 5 tur. Każda istota rozpoczynająca na niej turę, nie może wykonywać ataków okazji i zyskuje karę na sukces wszystkich akcji ofensywnych o wartości -15 [efekty utrzymują się do kolejnego początku jej tury]. Efekt to akcja darmowa o szansie na sukces równej UM+20 i koszcie 3 Energii. Można użyć zdolności raz na 5 tur [jeśli rzut na sukces zakończył się niepowodzeniem, możesz spróbować ponownie w następnej turze].",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 16
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:16:skoczek",
+      "kind": "pathOption",
+      "name": "Skoczek",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:16",
+      "text": "zyskujesz bonus do rzutów na „Akrobatykę” o wartości +10. Jeśli w czasie akcji „Szarża” przemieściłeś się przynajmniej 4 jednostki w linii prostej, zadaje ona dodatkowo 1d4+1 natychmiastowych obrażeń prawdziwych [nie mnożą się przy trafieniu krytycznym].",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 16
+    },
+    {
+      "id": "pathLevel:mnich:droga_cieni:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 120,
+      "parentId": "classPath:mnich:droga_cieni",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:21:jednosc_z_cieniami",
+      "kind": "pathOption",
+      "name": "Jedność z Cieniami",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:21",
+      "text": "zwiększa szansę na sukces „Ukrycia” o 10. Jeśli posiadasz „Ukrycie (3)”, szansa na wykrycie Cię przy pomocy „Wyczucia Aury” spada do -50 [zamiast -20]. Wróg, który aktywnie próbuje Cię dostrzec „Spostrzegawczością”, otrzymuje karę o wartości -20.",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mnich:droga_cieni:21:opt_2",
+      "kind": "pathOption",
+      "name": "+1 Punkt Przygotowania",
+      "page": 120,
+      "parentId": "pathLevel:mnich:droga_cieni:21",
+      "text": "+1 Punkt Przygotowania",
+      "classPathId": "classPath:mnich:droga_cieni",
+      "level": 21
+    },
+    {
+      "id": "classPath:mnich:droga_niebian",
+      "kind": "classPath",
+      "name": "Droga Niebian",
+      "page": 121,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_niebian:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 121,
+      "parentId": "classPath:mnich:droga_niebian",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:1:niebianskie_style",
+      "kind": "pathOption",
+      "name": "Niebiańskie Style",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:1",
+      "text": "Mnich uczy się naśladować swoim stylem walki i kontrolą Chi boskich Opiekunów Pandarii. Poświęcając 0,5 tury, może wejść w jeden z poniższych stanów. o Styl Węża – co druga akcja, która zadaje obrażenia przynajmniej 1 wrogowi, regeneruje 1 punkt Energii dwóm wybranym istotom w zasięgu do 6 j. (może objąć Mnicha). o Styl Żurawia – za każdym razem, kiedy twoja zdolność przywraca punkty Życia sojusznikowi (lecz nie samemu Mnichowi), Mnich regeneruje 1d4 punkt Życia sobie lub wybranemu sojusznikowi w zasięgu do 6 j., który nie został uzdrowiony przez tą zdolność. o Styl Tygrysa – zwiększa obrażenia od ataków podstawowych i zdolności typu „Uderzenie” o +1, jak również zapewnia bonus +3 do Uniku i Parady. o Styl Wołu – zapewnia +1 Pancerza, jak również +10 do „Wytrzymałości” i „Koncentracji”.",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:1:opt_2",
+      "kind": "pathOption",
+      "name": "Otrzymujesz umiejętność Mistycyzm (1).",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:1",
+      "text": "Otrzymujesz umiejętność Mistycyzm (1).",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:1:opt_3",
+      "kind": "pathOption",
+      "name": "+1 AGY, +1 STA, +1 INT, +1 SPT,",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:1",
+      "text": "+1 AGY, +1 STA, +1 INT, +1 SPT,",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_niebian:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 121,
+      "parentId": "classPath:mnich:droga_niebian",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:4:plynne_przejscia",
+      "kind": "pathOption",
+      "name": "Płynne Przejścia",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:4",
+      "text": "możesz zmienić/wejść w jeden ze stanów jako akcję darmową, jednak za koszt 2 punktów Kondycji. Można użyć raz na turę.",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:4:opt_2",
+      "kind": "pathOption",
+      "name": "+2 Kondycji, +2 do wybranej Cechy",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:4",
+      "text": "+2 Kondycji, +2 do wybranej Cechy",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mnich:droga_niebian:9",
+      "kind": "pathLevel",
+      "name": "Poziom 9",
+      "page": 121,
+      "parentId": "classPath:mnich:droga_niebian",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 9,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:9:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:9",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 9
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:9:pielgrzym_czterech_swiatyn",
+      "kind": "pathOption",
+      "name": "Pielgrzym Czterech Świątyń",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:9",
+      "text": "zyskujesz +3 PU do wydania na umiejętności podstawowe. Za każdy posiadany poziom umiejętności „Mistycyzm”, otrzymujesz +1 maksymalnej Energii. Za każdy poziom umiejętności „Wiedza o Świecie” posiadany przez postać, otrzymuje ona +1 Kondycji.",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 9
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:9:dar_wszystkich_niebian",
+      "kind": "pathOption",
+      "name": "Dar Wszystkich Niebian",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:9",
+      "text": "otrzymujesz wszystkie pozostałe talenty 5-tego poziomu Mnicha.",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 9
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:9:wojownik_zlotego_lotosu",
+      "kind": "pathOption",
+      "name": "Wojownik Złotego Lotosu",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:9",
+      "text": "zapewnia dostęp do zdolności pierwszego Kręgu z ksiąg Paladyna. Zapewnia +2 PU do wydania na zdolności aktywne z tych ksiąg. Zwiększa Charyzmę (CHA) postaci o +1 za każdą wykupioną zdolność z ksiąg Paladyna (maksymalnie do +10).",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 9
+    },
+    {
+      "id": "pathLevel:mnich:droga_niebian:14",
+      "kind": "pathLevel",
+      "name": "Poziom 14",
+      "page": 121,
+      "parentId": "classPath:mnich:droga_niebian",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 14
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:14:dotyk_niebios",
+      "kind": "pathOption",
+      "name": "Dotyk Niebios",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:14",
+      "text": "pierwszy atak podstawowy wyprowadzony przez Mnicha po wejściu w jeden ze stanów (w tej lub kolejnej turze) wywoła dodatkowy efekt, zależny od stanu: o Oddech Węża – niezależnie czy atak został zniweczony czy nie, po jego ukończeniu Mnich zadaje celowi dodatkowo 1d4 punkty obrażeń prawdziwych i przywraca sobie tyle samo Energii. Efekt liczy się jako zdolność natychmiastowa. o Skrzydło Żurawia – niezależnie czy atak został zniweczony czy nie, po jego ukończeniu Mnich wyzwala falę światła, która na rozbłysku wokół Mnicha zadaje 1d6+1 obrażeń przebijających wrogom i przywraca tyle samo punktów Życia sojusznikom. Efekt liczy się jako zdolność natychmiastowa. o Pazur Tygrysa – atak podstawowy wzmocniony tym efektem ma +10% szansy na trafienie krytyczne. Jeśli zada obrażenia, Mnich może wykonać następną akcję „Ruch” w tej turze jako akcję darmową. o Wola Wołu – niezależnie czy atak został zniweczony czy nie, po jego ukończeniu Mnich zostaje objęty efektem wzmocnienia, który utrzymuje się maksymalnie do końca kolejnej tury Mnicha – jeśli w jego czasie Mnich otrzyma obrażenia, efekt zniknie i przywróci mu 1d8+2 punktów Życia.",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 14
+    },
+    {
+      "id": "pathLevel:mnich:droga_niebian:19",
+      "kind": "pathLevel",
+      "name": "Poziom 19",
+      "page": 121,
+      "parentId": "classPath:mnich:droga_niebian",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 19,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:19:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:19",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 19
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:19:cykl_niebios",
+      "kind": "pathOption",
+      "name": "Cykl Niebios",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:19",
+      "text": "kiedy wykonujesz atak wzmocniony „Dotykiem Niebios”, kolejny atak wzmocniony „Dotykiem Niebios” (maksymalnie w ciągu minuty) ma podwojone wartości liczbowe tego efektu (np. bonus do traf. kryt. rośnie do +20%, a fala ze „Skrzydła Żurawia” ma wartość 2d6+2). Kolejne efekty stanowią trzykrotność, a następnie czterokrotność wartości bazowych. Powtórzenie jakiegokolwiek ze stanów resetuje efekt tej zdolności.",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 19
+    },
+    {
+      "id": "pathOption:mnich:droga_niebian:19:mistrzostwo_wszystkich_sciezek",
+      "kind": "pathOption",
+      "name": "Mistrzostwo wszystkich ścieżek",
+      "page": 121,
+      "parentId": "pathLevel:mnich:droga_niebian:19",
+      "text": "jeśli Mnich rozwinął przynajmniej dwukrotnie wartości każdej z tych Cech: AGY, STA, INT SPT, zyskuje dostęp do wszystkich talentów 10-tego poziomu Mnicha i +4 PU do wydania na zdolności aktywne.",
+      "classPathId": "classPath:mnich:droga_niebian",
+      "level": 19
+    },
+    {
+      "id": "classPath:mnich:droga_piesci",
+      "kind": "classPath",
+      "name": "Droga Pięści",
+      "page": 122,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_piesci:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 122,
+      "parentId": "classPath:mnich:droga_piesci",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:1:zelazne_piesci",
+      "kind": "pathOption",
+      "name": "Żelazne Pięści",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:1",
+      "text": "atak podstawowy wykonany nieuzbrojoną pięścią zadaje obrażenia równe 1d8+1/20 AGY. Szansa na trafienie atakiem pięścią to szansa na sukces umiejętności „Sztuki Walki”.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:1:niesamowity_refleks",
+      "kind": "pathOption",
+      "name": "Niesamowity Refleks",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:1",
+      "text": "możesz używać reakcji „Unik” przeciwko akcjom typu „atak”. Twoja szansa na unik nie może wzrosnąć powyżej 65.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:1:cialo_i_duch",
+      "kind": "pathOption",
+      "name": "Ciało i Duch",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:1",
+      "text": "jeśli masz przynajmniej 35 Ducha (SPT), możesz wykonywać w ciągu tury wiele akcji tego samego typu, a twoja szansa na sukces ataków podstawowych rośnie o 10.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:1:pokora",
+      "kind": "pathOption",
+      "name": "Pokora",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:1",
+      "text": "tracisz dostęp do pancerzy skórzanych.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_piesci:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 122,
+      "parentId": "classPath:mnich:droga_piesci",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:4:fala",
+      "kind": "pathOption",
+      "name": "Fala",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:4",
+      "text": "jeśli w ciągu tury zużyłeś przynajmniej 3 Energii, na jej koniec generujesz 1 ładunek Fali. Możesz posiadać maksymalnie 6 ładunków Fali. Punkty Fali zanikają w ciągu minuty po walce. Możesz zużyć Fali, by uzyskać poniższe efekty: o „Regeneracja” – przywracasz sobie 1d6+1/15 STA punktów Życia. Koszt: 3 ładunki Fali o „Uderzenie” – wykonujesz dodatkowy darmowy atak podstawowy. Koszt: 3 ładunki Fali o „Olśnienie” – przywracasz sobie 1d4+1/20 SPT punktów Energii. Koszt: 3 ładunki Fali",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 4
+    },
+    {
+      "id": "pathLevel:mnich:droga_piesci:14",
+      "kind": "pathLevel",
+      "name": "Poziom 14",
+      "page": 122,
+      "parentId": "classPath:mnich:droga_piesci",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 14,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:14:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:14",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 14
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:14:furia_grzmotu",
+      "kind": "pathOption",
+      "name": "Furia Grzmotu",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:14",
+      "text": "zmniejsza szansę na trafienie krytyczne o 3. Zadanie wrogowi obrażeń krytycznych przy pomocy ataku podstawowego lub zdolności powoduje, że musi on zdać test na Ogłuszenie (-10).",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 14
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:14:rozerwanie",
+      "kind": "pathOption",
+      "name": "Rozerwanie",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:14",
+      "text": "trafienie krytyczne atakiem podstawowym lub zdolnością pozwala na wykonanie 1 darmowego ataku podstawowego w inny cel w zasięgu.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 14
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:14:uzdrawiajaca_fala",
+      "kind": "pathOption",
+      "name": "Uzdrawiająca Fala",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:14",
+      "text": "twoje zdolności leczące wyprowadzone w zakresie trafienia krytycznego przywracają 150% Życia swojemu celowi, a także przywracają Ci 2 punkty Energii.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 14
+    },
+    {
+      "id": "pathLevel:mnich:droga_piesci:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 122,
+      "parentId": "classPath:mnich:droga_piesci",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 21,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:21:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:21",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:21:ciosy_grzmotu",
+      "kind": "pathOption",
+      "name": "Ciosy Grzmotu",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:21",
+      "text": "jeśli przynajmniej raz w przeciągu tury trafiłeś wroga atakiem podstawowym lub uderzeniem, na koniec tury możesz zapłacić 1 Energii, by wyprowadzić w niego 1 darmowy atak podstawowy. Szansa na sukces tego ataku jest zmniejszona o 20.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 21
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:21:wewnetrzny_smok",
+      "kind": "pathOption",
+      "name": "Wewnętrzny Smok",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:21",
+      "text": "posyłasz w wybranym kierunku pocisk swojej wewnętrznej Energii. Zadaje on wszystkim wrogom w linii (o szerokości 3 j. i długości 10 jednostek) obrażenia przebijające o wysokości 1d8+1/15 SPT oraz przywraca wszystkim sojusznikom w tym obszarze 1d8+1/15 SPT punktów Życia. Można użyć raz na godzinę. Akcja zajmuje 1 turę, a jej sukces jest pewny. Koszt zdolności równy 3 punkty Energii.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 21
+    },
+    {
+      "id": "pathLevel:mnich:droga_piesci:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 122,
+      "parentId": "classPath:mnich:droga_piesci",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:8:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:8",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:8:piesc_tygrysa",
+      "kind": "pathOption",
+      "name": "Pięść Tygrysa",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:8",
+      "text": "wzmacniasz swój kolejny atak pięścią. Zada on obrażenia zwiększone o 1d6+1/10 SPT. Jeśli cios ten zostanie zniweczony „blokiem” lub reakcją, cel otrzyma mimo tego połowę wartości obrażeń. Nie można użyć by wzmocnić „Szarżę”. Czas rzucania: darmowe, koszt: 4 Energii, Szansa: UM+10. Można użyć raz na 3 tury.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:8:opt_3",
+      "kind": "pathOption",
+      "name": "Doskonałe Skupienie - jeśli od końca poprzedniej tury nie otrzymałeś obrażeń, możesz użyć akcji „Skupienie” jako akcji darmowej [raz na turę].",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:8",
+      "text": "Doskonałe Skupienie - jeśli od końca poprzedniej tury nie otrzymałeś obrażeń, możesz użyć akcji „Skupienie” jako akcji darmowej [raz na turę].",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mnich:droga_piesci:8:obronca_swiata",
+      "kind": "pathOption",
+      "name": "Obrońca Świata",
+      "page": 122,
+      "parentId": "pathLevel:mnich:droga_piesci:8",
+      "text": "kiedy otrzymujesz Osłonę, regenerujesz 1 punkt Energii. Może się aktywować raz na turę.",
+      "classPathId": "classPath:mnich:droga_piesci",
+      "level": 8
+    },
+    {
+      "id": "classPath:mnich:droga_ziol",
+      "kind": "classPath",
+      "name": "Droga Ziół",
+      "page": 123,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_ziol:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 123,
+      "parentId": "classPath:mnich:droga_ziol",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:1:znawca_roslin",
+      "kind": "pathOption",
+      "name": "Znawca roślin",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:1",
+      "text": "otrzymujesz umiejętność „Pierwsza pomoc & Medycyna (2)” oraz „Sztuka Przetrwania (1)”. Otrzymujesz dostęp do Księgi Tajemnic Alchemicznych, zdolność pasywną „Herbalizm” jak i 4 PU do wydania na zawartość tejże księgi. Wszystkie przeliczniki w tej księdze liczone są z SPT zamiast INT.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:1:rytualny_napar",
+      "kind": "pathOption",
+      "name": "Rytualny napar",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:1",
+      "text": "otrzymujesz zdolność „Medytacja”, nawet jeśli nie spełniasz warunków. Sojusznicy mnicha również mogą korzystać z efektu zdolności „Medytacja”, poświęcając wraz z nim czas, kosztem jednego dowolnego zioła, lecz bez kosztu Punktów Przygotowania.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:1:dobrze_nawodniony",
+      "kind": "pathOption",
+      "name": "Dobrze nawodniony",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:1",
+      "text": "spożycie dowolnego płynu w trakcie walki daje ci bonus +5 do kolejnej reakcji i +5 do kolejnej akcji ofensywnej do końca kolejnej tury.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_ziol:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 123,
+      "parentId": "classPath:mnich:droga_ziol",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:4:przerwa",
+      "kind": "pathOption",
+      "name": "Przerwa",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:4",
+      "text": "przy użyciu zdolności „Medytacja” możesz wybrać 1 poniższy dodatkowy efekt: o „Dla Zdrowia” – zapewniasz dodatkowe 3 maksymalne punkty Życia do końca dnia. o „Dla Umysłu” – zapewniasz 2 dodatkowe maksymalne punkty Energii o wartości do końca dnia. o „Dla Siły” – zapewniasz +1 do pierwszych obrażeń zadawanych w walce do końca dnia. Przy awansie na poziom 13 bonusy podwajają się a na poziomie 19 potrajają się.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:4:prawdziwy_detoks",
+      "kind": "pathOption",
+      "name": "Prawdziwy detoks",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:8",
+      "text": "zdolność „Detoks” może zresetować limit bezpiecznie wypitych mikstur. Za każdy przywrócony w ten sposób ładunek, Mnich regeneruje 1 Energii celowi „Detoksu” i sobie (nie kumuluje się gdy użyte na sobie). Efekt może wystąpić na danym celu raz na dzień.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:mnich:droga_ziol:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 123,
+      "parentId": "classPath:mnich:droga_ziol",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 13,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:13:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:13",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:13:slaby_punkt",
+      "kind": "pathOption",
+      "name": "Słaby punkt",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:13",
+      "text": "twoje ataki podstawowe i zdolności typu „Uderzenie” zadają 1 obrażeń więcej, jeśli są wyprowadzone w istotę, która była celem mikstury miotanej w przeciągu maksymalnie 3 ostatnich tur.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:13:naturalny_herbalista",
+      "kind": "pathOption",
+      "name": "Naturalny herbalista",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:13",
+      "text": "otrzymujesz dostęp do I i II kręgu Księgi Odnowienia Druida oraz 4 PU do wydania na zdolności z tej księgi.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:13:herbatka_z_pradem",
+      "kind": "pathOption",
+      "name": "Herbatka z prądem",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:13",
+      "text": "zawartość antałka może być równoważną mieszanką gorzałki i herbaty – przygotowaną z jednego dowolnego zioła i wrzącej wody. Wówczas „Antałek” oraz „Szybki Łyk” zapewniają +2 Osłony, zdolności spowalniające gorzałką zadają dodatkowo 1d4+1 obrażeń prawdziwych, a „Ognisty oddech” zadaje obrażenia prawdziwe. Testy na „Mocną głowę” z użyciem mieszanki są łatwiejsze do zdania o 20.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:mnich:droga_ziol:19",
+      "kind": "pathLevel",
+      "name": "Poziom 19",
+      "page": 123,
+      "parentId": "classPath:mnich:droga_ziol",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 19
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:19:udoskonalone_receptury",
+      "kind": "pathOption",
+      "name": "Udoskonalone receptury",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:19",
+      "text": "otrzymujesz dostęp do 3-ciego Kręgu Księgi Tajemnic Alchemicznych. Otrzymujesz 3 PU do wydania na zawartość tejże księgi.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 19
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:19:efektywny_odpoczynek",
+      "kind": "pathOption",
+      "name": "Efektywny odpoczynek",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:19",
+      "text": "zdolność „Medytacja” zajmuje teraz 30 minut, usuwa dodatkowe 1d4 szaleństwa i liczy się jako 3 godziny snu.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 19
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:19:kolekcjoner_panaceum",
+      "kind": "pathOption",
+      "name": "Kolekcjoner panaceum",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:19",
+      "text": "za każde 5 wykupionych mikstur, otrzymujesz +1 do wszystkich cech [kumuluje się max. 5 razy]. Jeśli masz wykupione >20 mikstur, otrzymujesz 1 Punkt Przeznaczenia oraz przy rzucie na efekt mikstury rzucasz dwukrotnie i wybierasz lepszy wynik.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 19
+    },
+    {
+      "id": "pathLevel:mnich:droga_ziol:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 123,
+      "parentId": "classPath:mnich:droga_ziol",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 8,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:8:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:8",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:8:infuzowany_alkohol",
+      "kind": "pathOption",
+      "name": "Infuzowany alkohol",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:8",
+      "text": "możesz sprawić, że zdolność „Antałek” będzie zapewniać dodatkowo efekt mikstury (nie miotanej). „Szybki Łyk” również korzysta z efektu, jednak wszelkie wartości liczbowe są przepołowione (min. 1). Koszt to 1 Punkt Przygotowania, 1h czasu i ilość ziół potrzebna do stworzenia mikstury. Taka zdolność „Antałek” liczy się jako 1 mikstura, a „Szybki Łyk” jako 0,5 mikstury do limitu bezpiecznie wypitych mikstur. Efekt utrzymuje się 48 godzin lub do opróżnienia infuzowanej zawartości antałka.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mnich:droga_ziol:8:lyk_na_szczescie",
+      "kind": "pathOption",
+      "name": "Łyk na szczęście",
+      "page": 123,
+      "parentId": "pathLevel:mnich:droga_ziol:8",
+      "text": "wypicie mikstury zwiększa szansę na trafienie krytyczne Mnicha o 4% na kolejne 2 tury.",
+      "classPathId": "classPath:mnich:droga_ziol",
+      "level": 8
+    },
+    {
+      "id": "classPath:mnich:droga_pokoju",
+      "kind": "classPath",
+      "name": "Droga Pokoju",
+      "page": 124,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_pokoju:8",
+      "kind": "pathLevel",
+      "name": "Poziom 8",
+      "page": 124,
+      "parentId": "classPath:mnich:droga_pokoju",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:8:przytroczony_antalek",
+      "kind": "pathOption",
+      "name": "Przytroczony antałek",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:8",
+      "text": "możesz przywiązać swój antałek do broni drzewcowej, by spowalniała gorzałką (1,1). Jeśli „Pacyfizm” jest aktywny, trafienie krytyczne „Niegroźnym pchnięciem” zapewnia 1d4+2/ +3 Osłony oraz kolejną, dodatkową reakcję do początku kolejnej tury.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 8
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:8:pelny_brzuch",
+      "kind": "pathOption",
+      "name": "Pełny brzuch",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:8",
+      "text": "otrzymujesz dostęp do Księgi Kucharskiej i zdolność „Podstawy Kuchni\". Jeśli do „Poczęstunku” użyjesz dania stworzonego z Księgu Kucharskiej, otrzymujesz bonus +10 do rzutu na „Przekonywanie & Dyplomację” z tego efektu.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 8
+    },
+    {
+      "id": "pathLevel:mnich:droga_pokoju:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 124,
+      "parentId": "classPath:mnich:droga_pokoju",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:1:niegrozne_pchniecie",
+      "kind": "pathOption",
+      "name": "Niegroźne pchnięcie",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:1",
+      "text": "masz możliwość wykonania ataków podstawowych z użyciem gołej pięści lub broni drzewcowej, bez zadania obrażeń (jednak z nałożeniem wszelkich efektów z ewentualnych wzmocnień ataku). Po użyciu takiego ataku podstawowego, zyskujesz dodatkową reakcję do początku kolejnej tury.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:1:pacyfizm",
+      "kind": "pathOption",
+      "name": "Pacyfizm",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:1",
+      "text": "jeśli w walce postać nie wykonała jeszcze żadnej akcji wywołującej obrażenia, posiada +10 do szans na wszystkie akcje i reakcje.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:1:opt_3",
+      "kind": "pathOption",
+      "name": "+2 WS, +2 SPT, +2 PU na Um. Podstawowe",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:1",
+      "text": "+2 WS, +2 SPT, +2 PU na Um. Podstawowe",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_pokoju:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 124,
+      "parentId": "classPath:mnich:droga_pokoju",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:13:cios_i_rzut",
+      "kind": "pathOption",
+      "name": "Cios i rzut",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:13",
+      "text": "możesz używać standardowych chwytów rozpisanych w opisie „Sztuk Walki” w jednej turze obok innych akcji typu „Atak”.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:mnich:droga_pokoju:18",
+      "kind": "pathLevel",
+      "name": "Poziom 18",
+      "page": 124,
+      "parentId": "classPath:mnich:droga_pokoju",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 18
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:18:rozwijajaca_sztuka",
+      "kind": "pathOption",
+      "name": "Rozwijająca Sztuka",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:18",
+      "text": "otrzymujesz dwa niewybrane bonusy z poziomu 4. Dodatkowo, wybierz jeden z poniższych efektów: o Jeśli posiadasz 5 Um. Podstawowych na Poziomie 5, otrzymujesz +5 WS. o Jeśli posiadasz 5 Um. Podstawowych na Poziomie 5, otrzymujesz 1 Punkt Przygotowania i +5 SPT.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 18
+    },
+    {
+      "id": "pathLevel:mnich:droga_pokoju:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 124,
+      "parentId": "classPath:mnich:droga_pokoju",
+      "text": "Wybierz jedno z poniższych:",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:22:wezwanie_podniebnego_weza",
+      "kind": "pathOption",
+      "name": "Wezwanie Podniebnego Węża",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:22",
+      "text": "postać może poświęcić 10 minut i 2 punkty przygotowania, by przyzwać Podniebnego Węża, który będzie jej służył przez kolejne 9 godzin - po tym czasie traci nad nim kontrolę. Za każdą akcję ofensywną wykonaną w zasięgu 25 j. od Węża (przez dowolną istotę), czas ten skraca się o 15 minut.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:22:strefa_zen",
+      "kind": "pathOption",
+      "name": "Strefa Zen",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:22",
+      "text": "tworzysz magiczną strefę na 2 tury, która przytłacza agresywne jednostki. Jeśli istota znajdzie się w strefie, przed pierwszą wykonaną akcją zadającą obrażenia musi wykonać test na Ogłuszenie (20). Następnie staje się odporna na ten efekt. W strefie nie można zadać obrażeń krytycznych. Można użyć raz na dzień. [typ: natychmiastowe, obszarowe (40) – postać musi znajdować się w centrum obszaru; czas rzucania: 1 tura; koszt: 5 Energii, 2 Punkty Przygotowania]",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 22,
+      "fields": {
+        "Typ": "natychmiastowe, obszarowe (40) – postać musi znajdować się w centrum obszaru",
+        "Czas rzucania": "1 tura",
+        "Koszt": "5 Energii, 2 Punkty Przygotowania"
+      }
+    },
+    {
+      "id": "pathLevel:mnich:droga_pokoju:4",
+      "kind": "pathLevel",
+      "name": "Poziom 4",
+      "page": 124,
+      "parentId": "classPath:mnich:droga_pokoju",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 4,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:4:poczestunek",
+      "kind": "pathOption",
+      "name": "Poczęstunek",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:4",
+      "text": "wręczasz wybranemu wrogowi prowiant na 0,25 dnia, by nie wywoływać dla niego Ataków Okazji w tej turze. Możesz wykonać darmowy rzut na „Przekonywanie & Dyplomację”. Jeśli zdasz z 3 stopniami sukcesu, szanse na sukces akcji i reakcji wroga zmniejszają się o 5+1/5 poziomu, do czasu pozbycia się prowiantu. Wróg może upuścić prowiant jako darmową akcję. Akcja nie działa na Konstrukty. [typ: inne; zasięg: dotyk; koszt: 2 Energii; czas rzucania: 0,5 tury]",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 4,
+      "fields": {
+        "Typ": "inne",
+        "Zasięg": "dotyk",
+        "Koszt": "2 Energii",
+        "Czas rzucania": "0,5 tury"
+      }
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:4:wytracenie",
+      "kind": "pathOption",
+      "name": "Wytrącenie",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:4",
+      "text": "zwiększa szansę na sukces akcji „Rozbrojenie” o 10. Od teraz zajmuje ona 0,5 tury. Po sukcesie tej akcji, możesz wykonać darmowy rzut na „Kuglarstwo”. Jeśli zdasz z przynajmniej 3 stopniami sukcesu, wytrącasz broń na 1d4 j. w wybranym kierunku. Ten rzut na Kuglarstwo może odbyć się raz na 4 tury.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:4:natchnienie_niebian",
+      "kind": "pathOption",
+      "name": "Natchnienie Niebian",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:4",
+      "text": "jeśli korzystasz z instrumentu podczas użycia „Pieśni Chi-Ji”, koszt użycia zmniejsza się o 1, a obszar zwiększa się do obszarowe (4). Przy użyciu tej zdolności możesz wykonać darmowy rzut na „Odgrywanie i Występy” – jeśli zdasz z przynajmniej 3 stopniami sukcesu, zwiększasz próg reakcji i leczenie z efektu „Pieśni Nadziei” oraz kary do szans z efektu „Uspokojającej Pieśni” o 3.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 4
+    },
+    {
+      "id": "pathOption:mnich:droga_pokoju:4:oniemiajace_rzezby",
+      "kind": "pathOption",
+      "name": "Oniemiające rzeźby",
+      "page": 124,
+      "parentId": "pathLevel:mnich:droga_pokoju:4",
+      "text": "jeśli przywołujesz dowolną Statuetkę ze zdolności Mnicha, możesz wykonać darmowy rzut na „Rękodzielnictwo”. Jeśli zdasz z 3 stopniami sukcesu lub więcej, Statuetka otrzymuje +5 Życia, a zasięg jej efektu zwiększa się o 1.",
+      "classPathId": "classPath:mnich:droga_pokoju",
+      "level": 4
+    },
+    {
+      "id": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "kind": "classPath",
+      "name": "Droga Burzy, Ziemi i Ognia",
+      "page": 125,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 125,
+      "parentId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:1:sila_zywiolow",
+      "kind": "pathOption",
+      "name": "Siła Żywiołów",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:1",
+      "text": "otrzymujesz dostęp do ksiąg Powietrza, Ziemi i Ognia Szamana. Otrzymujesz po 2 PU (sumarycznie 6) do wydania na zdolności z każdej z tych Ksiąg.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:1:burza_ziemia_i_ogien",
+      "kind": "pathOption",
+      "name": "Burza, Ziemia i Ogień",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:1",
+      "text": "możesz podzielić się na 3 części – esencję Burzy, Ziemi i Ognia, które będą liczyć się jako osobne istoty, według spisanych zasad. Podczas użycia zdolności, wybierz jedną z esencji, która będzię główną. Esencje poboczne są twoimi kopiami poza posiadaniem: 10 Życia, 4 Energii i brakiem Pancerza. Życie i Energia esencji wzrastają z poziomem. Obrażenia, leczenie i osłony wszystkich Esencji są zmniejszone o połowę. Rozdzielenie trwa maksymalnie 10 tur. Esencja główna może wchłonąć esencje poboczne [0,5 tury, pewne] i się scalić. [typ: przywołanie; czas rzucania: 1 tura; koszt: 3 Energii; Szansa: pewne]",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 1,
+      "fields": {
+        "Typ": "przywołanie",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii",
+        "Szansa": "pewne"
+      }
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:1:opt_3",
+      "kind": "pathOption",
+      "name": "+2 do 3 wybranych cech",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:1",
+      "text": "+2 do 3 wybranych cech",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:5",
+      "kind": "pathLevel",
+      "name": "Poziom 5",
+      "page": 125,
+      "parentId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 5
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:5:wstrzasy",
+      "kind": "pathOption",
+      "name": "Wstrząsy",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:5",
+      "text": "otrzymujesz następujące talenty 5-tego poziomu szamana: Wstrząs Lawy, Ziemi lub Burzy. Dzielą one czas odnowienia. Esencje mogą korzystać tylko ze wstrząsów swojego żywiołu [ich czas odnowienia jest odrębny].",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 5
+    },
+    {
+      "id": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:9",
+      "kind": "pathLevel",
+      "name": "Poziom 9",
+      "page": 125,
+      "parentId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 9,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:9:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:9",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 9
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:9:twardy_jak_skala",
+      "kind": "pathOption",
+      "name": "Twardy jak skała",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:9",
+      "text": "esencja Ziemi zyskuje +1 Pancerza. Jeśli jest to poboczna esencja, bonus podwaja się. Na poziomie 17-tym, esencja Ziemi objęta jest zdolnością „Dar Deepholm”.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 9
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:9:nagly_jak_piorun",
+      "kind": "pathOption",
+      "name": "Nagły jak piorun",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:9",
+      "text": "esencja Burzy posiada bonus +1+1/+2 do zasięgu ruchów. Jeśli jest to poboczna esencja, bonusy podwajają się. Na poziomie 17-tym, esencja Burzy objęta jest zdolnością „Dar Czterech Wiatrów” – dodatkowy atak z tej zdolności jest atakiem bez broni, aktywowanym bez wymagania.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 9
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:9:potezny_jak_ogien",
+      "kind": "pathOption",
+      "name": "Potężny jak ogień",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:9",
+      "text": "esencja Ognia zadaje obrażenia od Ognia zwiększone o 1. Jeśli jest to poboczna esencja, obrażenia od zdolności zadają 100% wartości [a nie połowę]. Na poziomie 17-tym, esencja Ognia objęta jest zdolnością „Dar Sulfurona”.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 9
+    },
+    {
+      "id": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:13",
+      "kind": "pathLevel",
+      "name": "Poziom 13",
+      "page": 125,
+      "parentId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "text": "Wybierz 1 poniższych:",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 13,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:13:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 poniższych:",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:13",
+      "text": "Wybierz 1 poniższych:",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:13:rozsadek_medrca",
+      "kind": "pathOption",
+      "name": "Rozsądek mędrca",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:13",
+      "text": "zyskujesz +10 INT. Po użyciu zdolności w turze, na jej koniec regenerujesz 1 Energii wybranemu sojusznikowi w zasięgu 5 j.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:13:przesyl_zycia",
+      "kind": "pathOption",
+      "name": "Przesył Życia",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:13",
+      "text": "Esencje Poboczne otrzymują +5 Życia. Leczenie Mnicha przywraca 1 Życia sojusznikowi w zasięgu 5 j.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 13
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:13:przyplyw_esencji",
+      "kind": "pathOption",
+      "name": "Przypływ esencji",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:13",
+      "text": "Scalenie esencji staje się akcją darmową. Wchłonięcie esencji pobocznych regeneruje za każdą 1d6+2 Życia.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 13
+    },
+    {
+      "id": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 125,
+      "parentId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 17,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:17:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:17",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:17:jadeitowy_piorun",
+      "kind": "pathOption",
+      "name": "Jadeitowy Piorun",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:17",
+      "text": "otrzymujesz zdolność „Błyskawica” z księgi Powietrza szamana. Zmniejsza jej koszt o 1 Energii [o 2 dla Esencji Burzy]. Użycie „Błyskawicy” w cel w zwarciu, powoduje jego odrzucenie w wybranym kierunku o 1d4 jednostki.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:17:oddech_czystego_ognia",
+      "kind": "pathOption",
+      "name": "Oddech Czystego Ognia",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:17",
+      "text": "„Ognisty Oddech” liczy się również jako zdolność z księgi Ognia szamana. Za każdy wydany 1 litr alkoholu w walce, obszar zdolności (stożek) wydłuża się o 1 j",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:17:jednosc_z_ziemia",
+      "kind": "pathOption",
+      "name": "Jedność z ziemią",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:17",
+      "text": "otrzymanie Osłony powoduje poniższe efekty, w zależności od środowiska w jakim się znajdujesz (lub jakie jest najbliższe): o Las/teren trawiasty – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Życia. o Góry – Osłona zwiększa się o 1d4. o Woda – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Energii. Powyższe efekty są podwojone na Esencji Ziemi.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:22",
+      "kind": "pathLevel",
+      "name": "Poziom 22",
+      "page": 125,
+      "parentId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 22,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:22:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:22",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:22:mistrzostwie_zgranie",
+      "kind": "pathOption",
+      "name": "Mistrzostwie zgranie",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:22",
+      "text": "esencje poboczne mogą korzystać ze zdolności z ksiąg Mnicha. Otrzymujesz zdolność „Połączenie Duszy”, mogąc wybrać Ogień, Błyskawicę lub Ziemię [jeśli już posiadałeś tę zdolność i/lub inną wybraną moc, zamieniona jest na te 3 moce połączone]. Po rozdzieleniu, każda z esencji posiada odpowiadającą jej moc.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 22
+    },
+    {
+      "id": "pathOption:mnich:droga_burzy_ziemi_i_ognia:22:ostateczna_fala_zywiolow",
+      "kind": "pathOption",
+      "name": "Ostateczna Fala Żywiołów",
+      "page": 125,
+      "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:22",
+      "text": "otrzymujesz zdolność „Pocisk Żywiołów”. Dostępne dla nierozdzielonej postaci efekty pocisku, to dowolne Efekty Łączone Ognia, Ziemi i Powietrza. Po rozdzieleniu, esencje mogą użyć jedynie pojedyncze efekty odpowiadającego żywiołu, jednak nie dzielą one czasu odnowienia z połączonymi efektami.",
+      "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
+      "level": 22
+    },
+    {
+      "id": "classPath:mnich:droga_plomienia",
+      "kind": "classPath",
+      "name": "Droga Płomienia",
+      "page": 126,
+      "parentId": "class:mnich",
+      "text": "",
+      "classId": "class:mnich"
+    },
+    {
+      "id": "pathLevel:mnich:droga_plomienia:1",
+      "kind": "pathLevel",
+      "name": "Poziom 1",
+      "page": 126,
+      "parentId": "classPath:mnich:droga_plomienia",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:1:pokaz_ognia",
+      "kind": "pathOption",
+      "name": "Pokaz Ognia",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:1",
+      "text": "otrzymujesz dostęp do I kręgu Księgi Ognia Maga i zdolność „Kula Ognia” z tej księgi. Wszystkie przeliczniki zmieniają się na SPT, ale zdolności z tej księgi kosztują dodatkowo po 0,1 litra gorzałki za każde 1 Energii zdolności.",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:1:plonaca_dusza",
+      "kind": "pathOption",
+      "name": "Płonąca dusza",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:1",
+      "text": "wszystkie obrażenia typu „Ogień” zwiększone są o 1.",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:1:opt_3",
+      "kind": "pathOption",
+      "name": "+3 WS lub +3 SPT",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:1",
+      "text": "+3 WS lub +3 SPT",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 1
+    },
+    {
+      "id": "pathLevel:mnich:droga_plomienia:17",
+      "kind": "pathLevel",
+      "name": "Poziom 17",
+      "page": 126,
+      "parentId": "classPath:mnich:droga_plomienia",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 17,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:17:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:17",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:17:ogien_zwalczaj_ogniem",
+      "kind": "pathOption",
+      "name": "Ogień zwalczaj ogniem",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:17",
+      "text": "otrzymujesz zdolność „Ognista Tarcza” maga. Jeśli Ognisty Pocisk miałby być wystrzelony w przeciwnika w zwarciu, możesz użyć zamiast tego darmowego „Ognistego Ciosu” [jeśli się odnawia, zamiast tego możesz skrócić czas odnowienia o 1 turę] lub „Ognistego Oddechu” wobec niego, bez kosztów.",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:17:plonace_statuetki",
+      "kind": "pathOption",
+      "name": "Płonące statuetki",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:17",
+      "text": "„Statuetki” przywołane przez zdolności Mnicha zadają wrogom w swoim zasięgu na koniec tury 1d4 obrażeń natychmiastowych przebijających [Ogień]. Zadanie obrażeń wręcz statuetce i aktywacja jej efektu wywołuje ponowne zadanie tych obrażeń.",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 17
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:17:wewnetrzny_zar",
+      "kind": "pathOption",
+      "name": "Wewnętrzny Żar",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:17",
+      "text": "oczyszczasz do 2 negatywnych efektów jakimi jesteś objęty. Za każdy oczyszczony efekt, odzyskujesz 1 Energii, 1 Kondycji i zwiększasz kolejne zadawane obrażenia od Ognia o 1. Można użyć raz na 4 tury, jako darmowej akcji. Dodatkowo, stajesz się odporny na negatywne efekty zimnego klimatu. Postać jest zawsze ciepła w dotyku i stanowi delikatne źródło światła [do 5 j. w całkowitej ciemności, otrzymuje wówczas karę -5 na „Ukrycie”]",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 17
+    },
+    {
+      "id": "pathLevel:mnich:droga_plomienia:3",
+      "kind": "pathLevel",
+      "name": "Poziom 3",
+      "page": 126,
+      "parentId": "classPath:mnich:droga_plomienia",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 3,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:3:opt_1",
+      "kind": "pathOption",
+      "name": "Wybierz 1 z poniższych:",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:3",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 3
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:3:rozgrzewka",
+      "kind": "pathOption",
+      "name": "Rozgrzewka",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:3",
+      "text": "jeśli wykonałeś w 2 ostatnich turach akcję typu „Ruch”, na koniec tury regenerujesz 1 Kondycji i Energii. Efekt może aktywować się 1+1/20 AGY razy na godzinę.",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 3
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:3:rozgrzewajacy_alkohol",
+      "kind": "pathOption",
+      "name": "Rozgrzewający alkohol",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:3",
+      "text": "jeśli w 2 ostatnich turach wykonywałeś zdolności „Szybki Łyk” lub „Antałek”, na koniec tury przywracasz sobie 1d4+2 Życia.",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 3
+    },
+    {
+      "id": "pathLevel:mnich:droga_plomienia:6",
+      "kind": "pathLevel",
+      "name": "Poziom 6",
+      "page": 126,
+      "parentId": "classPath:mnich:droga_plomienia",
+      "text": "",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 6
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:6:prawdziwy_ogien",
+      "kind": "pathOption",
+      "name": "Prawdziwy ogień",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:6",
+      "text": "zdolności „Ognista Pięść”, „Pocisk Fali” i „Kopnięcie Wschodzącego Słońca” na potrzeby synergii liczą się jako zadające obrażenia typu „Ogień” [ich typ obrażeń pozostaje taki sam].",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 6
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:6:opt_2",
+      "kind": "pathOption",
+      "name": "+1 do wszystkich cech",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:6",
+      "text": "+1 do wszystkich cech",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 6
+    },
+    {
+      "id": "pathLevel:mnich:droga_plomienia:21",
+      "kind": "pathLevel",
+      "name": "Poziom 21",
+      "page": 126,
+      "parentId": "classPath:mnich:droga_plomienia",
+      "text": "Wybierz 1 z poniższych:",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 21,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:21:bekniecie_smoka",
+      "kind": "pathOption",
+      "name": "Beknięcie Smoka",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:21",
+      "text": "możesz zionąć wielkim płomieniem, raniąc wszystkie cele w linii. Obrażenia i zasięg tej zdolności zwiększają się o 1 za każdy 1 litr gorzałki wykorzystany na zdolności w tej walce. Każde użycie „Antałka” i „Szybkiego Łyku” zmniejsza koszt użycia o 1 Energii. [typ: pocisk, przeszycie; Obrażenia: 1d12+1/10 STA [Ogień]; Czas rzucania: 1 tura; Koszt: 8 Energii, 0,2 litra gorzałki; Zasięg: 6 j.]",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 21,
+      "fields": {
+        "Typ": "pocisk, przeszycie",
+        "Obrażenia": "1d12+1/10 STA [Ogień]",
+        "Czas rzucania": "1 tura",
+        "Koszt": "8 Energii, 0,2 litra gorzałki",
+        "Zasięg": "6 j."
+      }
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:21:furia_ognistych_kopniec",
+      "kind": "pathOption",
+      "name": "Furia Ognistych Kopnięć",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:21",
+      "text": "zwiększa zasięg odskoku z „Kopnięcia Wschodzącego Słońca” do 5j. Po wykonaniu zdolności możesz odskoczyć w dowolną stronę i odległość [nie tylko na maksymalną], oraz jeśli wylądujesz na innej istocie, możesz powtórzyć tę zdolność jako akcję darmową, o standardowym koszcie Energii. Darmowe użycia „Kopnięcia Wschodzącego Słońca” z efektu „Nauk Klasztornych” mogą się kumulować.",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 21
+    },
+    {
+      "id": "pathLevel:mnich:droga_plomienia:10",
+      "kind": "pathLevel",
+      "name": "Poziom 10",
+      "page": 126,
+      "parentId": "classPath:mnich:droga_plomienia",
+      "text": "Otrzymujesz 1 z poniższych [w zależności od wybranego talentu specjalizacji poziomu 10-tego].",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 10,
+      "choose": 1
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:10:rozpalenie_wiatr_jak_podloga",
+      "kind": "pathOption",
+      "name": "Rozpalenie [„Wiatr jak podłoga”]",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:10",
+      "text": "po zadaniu obrażeń krytycznych, zwiększasz kolejne obrażenia typu „Ogień” o 1d4 i skraca czas rzucania kolejnej zdolności z Księgi Ognia maga o czasie rzucania 1 tury o 0,5 tury. Efekt nie kumuluje się.",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 10
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:10:plomien_zycia_medycyna_poludnia",
+      "kind": "pathOption",
+      "name": "Płomień Życia [„Medycyna Południa”]",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:10",
+      "text": "po zadaniu obrażeń typu „Ogień”, twoja kolejna zdolność lecząca przywróci 1 Życia więcej i kosztować będzie 1 Energii mniej. Efekt kumuluje się do 2 razy.",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 10
+    },
+    {
+      "id": "pathOption:mnich:droga_plomienia:10:latwopalny_alkohol_zawodowy_alkoholik",
+      "kind": "pathOption",
+      "name": "Łatwopalny alkohol [„Zawodowy Alkoholik”]",
+      "page": 126,
+      "parentId": "pathLevel:mnich:droga_plomienia:10",
+      "text": "istoty spowolnione gorzałką otrzymują 150% obrażeń od Ognia [nie kumuluje się z podwojeniem obrażeń „Ognistego Oddechu]. Zdolność „Oplucie Gorzałką” może liczyć się jako akcja typu „Inne” [można więc użyć innego typu zdolności obok niej w turze].",
+      "classPathId": "classPath:mnich:droga_plomienia",
+      "level": 10
+    }
+  ]
+}

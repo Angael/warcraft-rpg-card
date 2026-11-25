@@ -1,0 +1,237 @@
+/**
+ * Handbook entry types — the typed representation of the Warcraft RPG 10.1.0 handbook.
+ * Source of truth for the wiki (apps/web/src/wiki).
+ *
+ * Design rules (these are what extraction agents follow):
+ * - Lossless first: every entry keeps `text` = the verbatim source text of that entry
+ *   (Polish, original wording, original numbers). Structured fields are a *convenience
+ *   copy* of facts already present in `text`; never put information only in a field.
+ * - Flat list of entries linked by `parentId`. No deep nesting; easy for search & links.
+ * - IDs are deterministic: `<kind>:<slug path>` built with `slugify` (see ./slug.ts).
+ * - Unknown/unclear values stay as strings. Never invent numbers.
+ */
+
+/** Page number in the PDF (1-based, as printed "Strona | N"). */
+export type Page = number;
+
+export type EntryKind =
+  /** Prose rule section/subsection (core rules, mechanics, creation, development, sleep, heroic mode...). */
+  | "rule"
+  /** Keyword / glossary term (SŁOWA KLUCZOWE, status effects, damage types, action types). */
+  | "keyword"
+  | "race"
+  /** Race origin/subrace (e.g. Ludzie → Upadłe Królestwa). parentId = race id. */
+  | "origin"
+  | "class"
+  /** Class path (ŚCIEŻKI ...). parentId = class id. */
+  | "classPath"
+  /** One "Poziom N" block of a class path. parentId = classPath id. */
+  | "pathLevel"
+  /** One selectable or granted option inside a pathLevel. parentId = pathLevel id. */
+  | "pathOption"
+  | "skill"
+  /** Ability school / book (e.g. ORĘŻ, KSIĘGA MROZU, CZARNA KSIĘGA ŚMIERCI). parentId = class id when class-bound. */
+  | "abilitySchool"
+  /** A single ability. parentId = abilitySchool id (or talent / pathOption id when granted there). */
+  | "ability"
+  /** Talent tier block (TALENTY X, POZIOM 5/10/15/20...). parentId = class id. */
+  | "talentTier"
+  /** One talent option inside a tier. parentId = talentTier id. */
+  | "talent"
+  /** Stat block of a creature (companion, summon, elemental, demon, construct, bestiary). */
+  | "creature"
+  /** Any table (armor values, items, madness, mounts, inflation, ...). */
+  | "table"
+  /** Single item (weapon, armor piece, gear, mount, consumable) when listed individually. */
+  | "item"
+  /** Craftable recipe: potion, cooking recipe, engineering project, inscription scroll, enchantment, ritual. */
+  | "recipe"
+  /** Alchemy/cooking ingredient or herb. */
+  | "ingredient"
+  /** Supplement / misc section that fits nothing above (keep text verbatim). */
+  | "supplement";
+
+export interface HandbookEntryBase {
+  /** Deterministic id: `${kind}:${slug path}`. Unique across the whole handbook. */
+  id: string;
+  kind: EntryKind;
+  /** Display name exactly as in the handbook (keep Polish diacritics). */
+  name: string;
+  /** First page the entry appears on. */
+  page: Page;
+  /** Last page if the entry spans pages; omit when same as `page`. */
+  pageEnd?: Page;
+  /** Parent entry id (hierarchy). */
+  parentId?: string;
+  /**
+   * Verbatim source text of this entry, without the heading line itself and without
+   * text that belongs to child entries. Join wrapped lines; keep paragraphs with "\n\n"
+   * and list items with "\n- ". Do not translate, summarize, or fix typos.
+   */
+  text: string;
+  /** Ids of other entries this text explicitly mentions (abilities, skills, keywords...). Optional, best-effort. */
+  refs?: string[];
+  /** Free tags for filtering, e.g. ["passive"], ["fear"], ["warrior"]. Optional. */
+  tags?: string[];
+  /**
+   * Hidden search synonyms (Polish, lowercase), never rendered: what a player might type to find this
+   * entry, e.g. ["sklep", "cennik", "miecz"] on a weapon price table. Optional.
+   */
+  aliases?: string[];
+}
+
+/** "Label: value" lines from an entry, verbatim (e.g. { "Typ": "natychmiastowe", "Zasięg": "10" }). */
+export type LabeledFields = Record<string, string>;
+
+export interface RuleEntry extends HandbookEntryBase {
+  kind: "rule" | "keyword" | "supplement";
+}
+
+export interface RaceEntry extends HandbookEntryBase {
+  kind: "race" | "origin";
+  /** Labeled facts verbatim: size, base stats, bonuses, languages, etc. */
+  fields?: LabeledFields;
+}
+
+export interface ClassEntry extends HandbookEntryBase {
+  kind: "class";
+  /** e.g. { "Dostępny typ pancerza": "tkanina, skóra" , "Zasób": "Gniew" } */
+  fields?: LabeledFields;
+}
+
+export interface ClassPathEntry extends HandbookEntryBase {
+  kind: "classPath";
+  classId: string;
+}
+
+export interface PathLevelEntry extends HandbookEntryBase {
+  kind: "pathLevel";
+  classPathId: string;
+  level: number;
+  /** "Wybierz N z poniższych" → N. Omit when everything listed is granted. */
+  choose?: number;
+}
+
+export interface PathOptionEntry extends HandbookEntryBase {
+  kind: "pathOption";
+  classPathId: string;
+  level: number;
+  /** Same convention as AbilityEntry (normalized: bare lowercase word, no parentheses). */
+  activation?: string;
+  /** "Label: value" facts when the option is itself an active ability (Typ, Koszt, Szansa, ...). */
+  fields?: LabeledFields;
+}
+
+export interface SkillEntry extends HandbookEntryBase {
+  kind: "skill";
+  category: "basic" | "battle" | "advanced";
+  /** Characteristic abbreviations from the heading, e.g. ["INT", "CHA"]. */
+  characteristics: string[];
+  /** Per-rank effect text when the handbook lists ranks ("Poziom 1:", "Ranga 2"...). */
+  ranks?: { rank: number; text: string }[];
+}
+
+export interface AbilitySchoolEntry extends HandbookEntryBase {
+  kind: "abilitySchool";
+  /** Owning class id if the school belongs to a class section, else omit (advanced books). */
+  classId?: string;
+}
+
+export interface AbilityEntry extends HandbookEntryBase {
+  kind: "ability";
+  /** Circle from "KRĄG I/II/III" headers → 1/2/3. Omit if none. */
+  circle?: number;
+  /** Normalized marker: "aktywna" | "pasywna" | "zadanie" | other, bare lowercase word without parentheses. */
+  activation?: string;
+  /** PU cost from "[N PU]" / "(N PU)" (use number, 0.5 allowed). Omit if not stated. "[Brak kosztu PU]" → 0. */
+  puCost?: number;
+  /** Bracketed requirement/restriction notes verbatim, e.g. "Wymagania: zdolność „Teleportacja”", "!nie można wykupić, jeśli ...". */
+  requirements?: string[];
+  /** "Label: value" lines (Typ, Czas rzucania, Wartość, Koszt, Zasięg, Szansa, Czas trwania, Odnowienie...). */
+  fields?: LabeledFields;
+}
+
+export interface TalentTierEntry extends HandbookEntryBase {
+  kind: "talentTier";
+  classId: string;
+  level: number;
+}
+
+export interface TalentEntry extends HandbookEntryBase {
+  kind: "talent";
+  classId: string;
+  level: number;
+  /** Normalized: bare lowercase word ("aktywna", "pasywna"), no parentheses. */
+  activation?: string;
+  /** "Label: value" facts when the talent is an active ability (e.g. "[Typ: strzał; Koszt: 3 Energii]"). */
+  fields?: LabeledFields;
+}
+
+export interface CreatureEntry extends HandbookEntryBase {
+  kind: "creature";
+  /** Section it belongs to, verbatim (e.g. "ŻYWIOŁAKI", "DEMONY", "ROZDZIAŁ I: BESTIE"). */
+  group?: string;
+  /** e.g. "średnia", "duża", "ogromna (4x4 j.)" verbatim. */
+  size?: string;
+  /** Stat lines verbatim: { "Życie": "11", "Pancerz": "2", "WS": "30", ... }. */
+  stats?: LabeledFields;
+  /** Named attacks/abilities of the creature with verbatim text. */
+  actions?: { name: string; text: string }[];
+}
+
+export interface TableEntry extends HandbookEntryBase {
+  kind: "table";
+  columns: string[];
+  /** Each row has exactly columns.length cells; empty cell = "". */
+  rows: string[][];
+}
+
+export interface ItemEntry extends HandbookEntryBase {
+  kind: "item";
+  /** e.g. "broń miotana", "pancerz płytowy", "wierzchowiec", "żywność". */
+  category?: string;
+  fields?: LabeledFields;
+}
+
+export interface RecipeEntry extends HandbookEntryBase {
+  kind: "recipe";
+  /** e.g. "mikstura", "gotowanie", "projekt", "zwój", "zaklęcie przedmiotu", "rytuał". */
+  category?: string;
+  puCost?: number;
+  /** Ingredients verbatim, e.g. ["1x Płatki Marzeń", "2x Sine Ziele"]. */
+  ingredients?: string[];
+  fields?: LabeledFields;
+}
+
+export interface IngredientEntry extends HandbookEntryBase {
+  kind: "ingredient";
+  fields?: LabeledFields;
+}
+
+export type HandbookEntry =
+  | RuleEntry
+  | RaceEntry
+  | ClassEntry
+  | ClassPathEntry
+  | PathLevelEntry
+  | PathOptionEntry
+  | SkillEntry
+  | AbilitySchoolEntry
+  | AbilityEntry
+  | TalentTierEntry
+  | TalentEntry
+  | CreatureEntry
+  | TableEntry
+  | ItemEntry
+  | RecipeEntry
+  | IngredientEntry;
+
+/** One extraction chunk file: packages/handbook/data/<chunkId>.json */
+export interface HandbookChunk {
+  chunkId: string;
+  pageStart: Page;
+  pageEnd: Page;
+  entries: HandbookEntry[];
+  /** Anything the extractor could not place or was unsure about (page + verbatim text + reason). */
+  leftovers?: { page: Page; text: string; reason: string }[];
+}

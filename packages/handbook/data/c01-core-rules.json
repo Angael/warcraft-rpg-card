@@ -1,0 +1,378 @@
+{
+  "chunkId": "c01-core-rules",
+  "pageStart": 1,
+  "pageEnd": 14,
+  "entries": [
+    {
+      "id": "rule:spis_tresci",
+      "kind": "rule",
+      "name": "Spis treści",
+      "page": 1,
+      "text": "1. Jak grać?......................................................... 1.1. Cechy i statystyki ................................... 1.2. Mechaniki gry ......................................... 2. Tworzenie i rozwój postaci ........................ 2.1. Tworzenie Postaci.................................. 2.2. Rozwój postaci ........................................ 2.3. Pomocnik awansowania ....................... 3. Kim można grać ............................................ 3.1. Rasy ............................................................ 3.2. Klasy ........................................................... 3.3. Ścieżki ........................................................ 4. Umiejętności ................................................... 4.1. Umiejętności podstawowe................... 4.2. Umiejętności bitewne ........................... 4.3. Umiejętności zaawansowane .............. 5. Kompani (tabelki) ........................................ 6. Istoty Przywołane (tabelki) ....................... 7. Zdolności klasowe ........................................ 7.1. Słowa Kluczowe ..................................... 7.2. Wojownik ................................................. 7.3. Paladyn...................................................... 7.4. Łowca ........................................................ 7.5. Łotr ............................................................ 7.6. Kapłan ....................................................... 7.7. Mnich ........................................................ 7.8. Druid ......................................................... 7.9. Szaman ..................................................... 7.10. Czarnoksiężnik ....................................... 7.11. Mag ............................................................ 7.12. Majster ...................................................... 8. Księgi Zaawansowane (zdolności) .............. 9. Tabele Dodatkowe (tabelki) ......................... 10. Bestiariusz (tabelki) ........................................"
+    },
+    {
+      "id": "rule:zasady_podstawowe",
+      "kind": "rule",
+      "name": "Zasady podstawowe",
+      "page": 3,
+      "text": "Zasada 1. Mistrz Gry ma zawsze rację [Chyba, że jej nie ma, wtedy go zapytaj]. Zasada 2. Nie przekrzykujemy się na sesjach, zwłaszcza tych przez serwer na Discordzie. To niemiłe. Zasada 3. W trakcie walki, w interesie gracza jest przypomnieć Mistrzowi Gry jaki efekt dokładnie ma dana zdolność, by nie zaistniały nieporozumienia. [Może nie za każdym użyciem w walce, ale wiadomo – GM też człowiek, zapomnieć może]."
+    },
+    {
+      "id": "rule:cechy_i_statystyki",
+      "kind": "rule",
+      "name": "Cechy i statystyki",
+      "page": 4,
+      "text": "Walka wręcz (WS) odzwierciedla umiejętności postaci w walce bronią białą, jak i bez broni. Strzelectwo (BS) określa sprawność postaci w posługiwaniu się broniami zasięgowymi, takimi jak: łuk, kusza czy strzelba. Odzwierciedla też celność rzutów istoty. Siła (STR) pozwala postaci na fizyczną manipulację innymi obiektami – nie ważne czy jest to podniesienie pióra i kartki papieru, czy odcięcie głowy plugawego ghoula. Każde stworzenie, które potrafi fizycznie wpływać na otaczający je świat, musi mieć przynajmniej 1 Siły. Siła zwiększa obrażenia zadawane przez ataki w walce wręcz. Ponadto określa ilość ekwipunku, który postać będzie w stanie unieść. Zręczność (AGY) jest tym, co pozwala na wykonywanie zwinnych ruchów, unikanie niebezpieczeństw kryjących się w straszliwym świecie, a także na zwinną manipulację przedmiotami. Każda istota, która potrafi się poruszać, musi mieć przynajmniej 1 Zręczności. Zręczność zwiększa szybkość postaci w walce, pozwala jej pokonywać większe odległości, a także daje szansę uniknięcia zatrważających niebezpieczeństw. Żywotność (STA) determinuje ogólne zdrowie postaci. Determinuję jej wytrzymałość i odporność na niebezpieczeństwa. Każda żywa istota ma przynajmniej 1 Żywotności. Żywotność zwiększa maksymalną pulę zdrowia postaci. Inteligencja (INT) określa zdolność jednostki do myślenia, uczenia się i rozumienia otaczającego ją świata. Każda istota, która jest świadoma i zdolna do dokonywania jakichkolwiek decyzji, musi mieć przynajmniej 1 Inteligencji. Inteligencja zwiększa efektywność wykonywania wielu profesji, których sztuki są zbyt trudno do pojęcia dla prostych umysłów. Osoba inteligentna uczy się o wiele szybciej, przez co zdobywa podczas podróży więcej doświadczenia. Zwiększa ona również szansę na pojęcie tajemnic świata nadprzyrodzonego, dlatego jest niezwykle ceniona przez wszystkich użytkowników magii. Duch (SPT) określa zasoby Energii danej osoby. Pozwala na skupienie w najtrudniejszych nawet warunkach, a także na przetrwanie nieszczęść, jakie nieraz zsyła na nas świat. Duch zwiększa maksymalną ilość Energii, które mogą być wykorzystywane do wykonywania specjalnych umiejętności, a także rzucania zaklęć. Jest niezwykle ceniony przez uzdrowicieli i kapłanów, gdyż świadczy o bliskości osoby z mocami wyższymi, dając jej w ten sposób więcej łask. Percepcja (PER) to zdolność do postrzegania świata fizycznego. Istota, która ma 0 Percepcji, nie jest w stanie odbierać ze środowiska żadnych bodźców fizycznych i jest całkowicie ślepa – jej zmysły nie funkcjonują. Percepcja daje szansę, na dostrzeżenie zbliżającego się zagrożenia i znalezienie ukrytych przedmiotów. Pozwala również, na znalezienie słabszych punktów przeciwnika i zadanie mu dokładnych, morderczych ciosów. Charyzma (CHA) to umiejętność do interakcji z innymi istotami, zarówno z pojedynczymi istotami, jak i całością społeczeństwa. Osoby charyzmatyczne mają zdolności przywódcze, mogą podporządkowywać innych do swojej woli. Każda istota, która jest w jakikolwiek sposób wchodzić w interakcję z innymi istotami musi mieć przynajmniej 1 Charyzmy."
+    },
+    {
+      "id": "keyword:rozmiar",
+      "kind": "keyword",
+      "name": "ROZMIAR",
+      "page": 5,
+      "text": " Bardzo Mały – wrogowie przeprowadzający akcje typu „Atak” i „Strzał”, mają 10 mniej szansy na trafienie bardzo małego celu. Rozpoczyna z mniejszą ilością maksymalnego Życia. Można przebywać jednocześnie na polu gdzie znajduje się istota bardzo mała oraz nie blokuje przejścia przez swoje pole.  Mały – wrogowie przeprowadzający akcje typu „Atak” i „Strzał”, mają 5 mniej szansy na trafienie małego celu. Rozpoczyna z mniejszą ilością maksymalnego Życia. Nie blokuje przejścia przez swoje pole.  Średni – brak modyfikatorów  Duży – wrogowie przeprowadzający akcje typu „Atak” i „Strzał”, mają 5 więcej szansy na trafienie dużego celu. Rozpoczyna z większą ilością maksymalnego Życia. Zajmuje 4 (2x2) pola w walce.  Bardzo Duży – wrogowie akcje typu „Atak” i „Strzał”, mają 10 więcej szansy na trafienie bardzo dużego celu. Rozpoczyna z większą ilością maksymalnego Życia. Zajmuje 9 (3x3) pól w walce. Niestandardowe bestie, które bohaterowie napotkają na swojej drodze, mogą być jeszcze mniejsze lub większe – wówczas szanse na trafienie zmniejszają i zwiększają się analogicznie (+/-5 co rozmiar)."
+    },
+    {
+      "id": "keyword:zycie",
+      "kind": "keyword",
+      "name": "ŻYCIE",
+      "page": 5,
+      "text": "Określa ilość obrażeń, jakie postać może przyjąć. Spadek do 0 powoduje utratę przytomności. Spadek do –(10+1/2 maksymalnego Życia), zwanego Progiem Śmierci, powoduje śmierć bohatera gracza. Życie regeneruje się naturalnie w tempie 1 punktu na 8 godzin."
+    },
+    {
+      "id": "keyword:energia",
+      "kind": "keyword",
+      "name": "ENERGIA",
+      "page": 5,
+      "text": "Zasoby wewnętrznej siły postaci. Wykorzystywana do rzucania większości Zdolności. Na początku każdej tury regenerujesz 1 punkt Energii."
+    },
+    {
+      "id": "keyword:pancerz",
+      "kind": "keyword",
+      "name": "PANCERZ",
+      "page": 5,
+      "text": "Ochrona, jaka jest zapewniana postaci. Może być wynikiem zdolności lub zbroi, którą przyodziewa bohater. Zmniejsza obrażenia od większości obrażeń (poza przebijającymi i prawdziwymi)."
+    },
+    {
+      "id": "keyword:umiejetnosci_magiczne",
+      "kind": "keyword",
+      "name": "UMIEJĘTNOŚCI MAGICZNE (UM)",
+      "page": 5,
+      "text": "Jest to biegłość, z jaką bohater posługuje się szeroko rozumianą magią. Składa się z wartości bazowej, która wynika z cech postaci (Bazowe Umiejętności Magiczne - BUM), jak również ze Sztuki Magicznej (która odzwierciedla szkolenie, jakie odbyła postać)."
+    },
+    {
+      "id": "keyword:wspolczynnik_doswiadczenia",
+      "kind": "keyword",
+      "name": "WSPÓŁCZYNNIK DOŚWIADCZENIA",
+      "page": 5,
+      "text": "Odzwierciedla łatwość przyswajania nowej wiedzy przez postać. Wartość otrzymanego doświadczenia mnożymy przez współczynnik doświadczenia."
+    },
+    {
+      "id": "keyword:odpornosc_na_magie",
+      "kind": "keyword",
+      "name": "ODPORNOŚĆ NA MAGIĘ",
+      "page": 5,
+      "text": "Odporność jednostki przeciwko obrażeniom magicznym. Chroni przed obrażeniami „Przebijającymi”, ale nie przed „Prawdziwymi” (oraz fizycznymi)"
+    },
+    {
+      "id": "keyword:szybkosc",
+      "kind": "keyword",
+      "name": "SZYBKOŚĆ",
+      "page": 5,
+      "text": "Inicjatywa Bohatera. Na początku walki przez rzut 1d20+Szybkość decydujemy o kolejności akcji postaci – postacie wykonują swoje tury od najwyższej do najniższej Inicjatywy. W przypadku równej Inicjatywy graczy, wybierają oni kto pierwszy będzie podejmować akcje. Jeśli Inicjatywa gracza oraz postaci niezależnej są równe, pierwszy podejmuje akcje gracz."
+    },
+    {
+      "id": "keyword:ruch_szarza_bieg",
+      "kind": "keyword",
+      "name": "RUCH, SZARŻA, BIEG",
+      "page": 5,
+      "text": "Odległości, jakie Bohater jest w stanie pokonać przez wykonanie danej akcji."
+    },
+    {
+      "id": "keyword:zasieg_strzalu",
+      "kind": "keyword",
+      "name": "ZASIĘG STRZAŁU",
+      "page": 5,
+      "text": "Promień, w jakim Bohater może zadawać obrażenia swoją bronią zasięgową (łukiem, kuszą, strzelbą czy różdżką)."
+    },
+    {
+      "id": "keyword:zasieg_rzutu",
+      "kind": "keyword",
+      "name": "ZASIĘG RZUTU",
+      "page": 5,
+      "text": "Promień, w jakim Bohater może rzucać przedmioty i zadawać obrażenia swoją bronią miotaną."
+    },
+    {
+      "id": "keyword:kondycja",
+      "kind": "keyword",
+      "name": "KONDYCJA",
+      "page": 5,
+      "text": "Odporność Bohatera na zmęczenie. Akcje Szarża, Bieg oraz niektóre zdolności wymagają zużycia Kondycji. Regenerujesz 1 punkt Kondycji za minutę odpoczynku."
+    },
+    {
+      "id": "keyword:obciazenie",
+      "kind": "keyword",
+      "name": "OBCIĄŻENIE",
+      "page": 6,
+      "text": "Waga wyposażenia, jaka nie przeszkadza Bohaterowi w funkcjonowaniu. Każda nadliczbowa jednostka zmniejsza szansę na sukces wszystkich akcji o 5. Elementy pancerza noszone przez postać nie liczą się do Obciążenia."
+    },
+    {
+      "id": "keyword:odwaga",
+      "kind": "keyword",
+      "name": "ODWAGA",
+      "page": 6,
+      "text": "Odporność Bohatera na straszne widoki i sytuacje. Rzut na Odwagę wykonuje się, gdy zostaniesz objęty celem zdolności ze słowem kluczowym „Strach”."
+    },
+    {
+      "id": "keyword:punkty_przeznaczenia",
+      "kind": "keyword",
+      "name": "PUNKTY PRZEZNACZENIA",
+      "page": 6,
+      "text": "Los się do Ciebie nie uśmiechnął? Punkty przeznaczenia mogą to odmienić! Możesz zużyć punkt przeznaczenia, by przerzucić wynik dowolnego rzutu kostką. Punkty Przeznaczenia odnawiają się co sesję."
+    },
+    {
+      "id": "keyword:punkty_przygotowania",
+      "kind": "keyword",
+      "name": "PUNKTY PRZYGOTOWANIA",
+      "page": 6,
+      "text": "Określają zdolność Bohatera do organizacji swojego czasu na dodatkowe czynności. Niektóre zdolności wymagają zużycia Punktów Przygotowania. Punkty przygotowania regenerują się o świcie każdego dnia."
+    },
+    {
+      "id": "keyword:szalenstwo",
+      "kind": "keyword",
+      "name": "SZALEŃSTWO",
+      "page": 6,
+      "text": "Podczas swoich podróży, psychika Bohatera może zostać zraniona równie mocno, co jego ciało. Śmierć przyjaciela? Utrata członków drużyny? Niewytłumaczalne zdarzenia? Spotkania z istotami, których moc przekracza wyobrażenia Bohatera? Wiele mroku kryje się w świecie. Postać może w takich sytuacjach musieć wykonać test na Szaleństwo, według tabeli."
+    },
+    {
+      "id": "rule:mechaniki_gry",
+      "kind": "rule",
+      "name": "Mechaniki gry",
+      "page": 7,
+      "text": "Walka rozpoczyna się od ustalenia Inicjatywy (rzut d20 + „Szybkość” postaci). Istoty o największej inicjatywie mają swoją kolejkę przed postaciami o niższej wartości inicjatywy. Każda czynność, którą może wykonać postać ma przypisany typ akcji oraz zajmuje określoną ilość czasu w turze. Każdy ma do dyspozycji 1 turę (zakłada się, że trwa ona ok. 6 sekund), a po jej wykonaniu przychodzi tura kolejnej istoty z kolejki Inicjatywy. Istota nie może wykonać dwóch akcji tego samego typu w czasie jednej tury, z wyjątkiem akcji typu „Ruch” i „Inne”, którą można wykonać nieograniczoną ilość razy, o ile jest to możliwe w danej sytuacji. Akcje darmowe nie liczą się do tego limitu [chyba, że zaznaczono inaczej w opisie]. Typy akcji to: Akcje typy „Atak”:     Atak podstawowy Szarża Umiejętność bitewna „Sztuki Walki” Zdolności typu „Uderzenie” Akcje typu „Strzał”:   Strzał podstawowy Zdolności typu „Strzał” Akcje typu „Reakcja”:     Główne reakcje: Umiejętności „Unik”, „Parada” „Wytrzymałość”, „Koncentracja” (patrz: „Umiejętności bitewne”) Atak okazji Zdolności typu „Reakcja” Blok Akcje typu „Użycie zdolności”:  Większość zdolności (poza: „uderzenie”, „strzał” lub jeśli zdolność ma zaznaczone inaczej w opisie) Akcje typu „Ruch”:     Ruch Bieg Zdolności typu „Translokacja” Skok Akcje typu „Inne”        Użycie Umiejętności Podstawowej lub Bitewnej, nie będącej reakcją Celowanie Skupienie Akcja defensywna Rozbrojenie Użycie Przedmiotu Dobranie/zmiana broni"
+    },
+    {
+      "id": "keyword:atak_podstawowy",
+      "kind": "keyword",
+      "name": "Atak Podstawowy",
+      "page": 8,
+      "text": "Akcja „Atak podstawowy” zajmuje 0,5 tury i powoduje wyprowadzania standardowego ataku w walce wręcz. Jego szansa na sukces to WS + MBB. Zadaje on obrażenia od broni (szczegóły w Suplemencie Przedmiotów). Atak podstawowy bez broni zadaje obrażenia równe 1+1/20 STR. Atak podstawowy bronią improwizowaną zadaje obrażenia równe 1d6-1+1/20 STR [broń jednoręczna], lub 1d102+1/10 STR [broń dwuręczna]. Szansa na trafienie ataku wyprowadzonego bronią improwizowaną jest zmniejszona o 10."
+    },
+    {
+      "id": "keyword:strzal_podstawowy",
+      "kind": "keyword",
+      "name": "Strzał Podstawowy",
+      "page": 8,
+      "text": "Akcja „Strzał podstawowy” zajmuje 0,5 tury. Jest to standardowa akcja ofensywna przy użyciu broni zasięgowej: łuków, kusz, strzelb i różdżek. Jego szansa to BS+MBS. Zadaje obrażenia od broni (szczegóły w Suplemencie Przedmiotów). Niepowodzenie akcji „Strzał” - kiedy postać nie zdaje testu na akcję typu „strzał”, strzały i tak są wystrzeliwane z broni. Kara za strzał w zwarciu - wszystkie akcje typu „Strzał” posiadają karę o wartości -20 na sukces za oddanie strzału w cel w zwarciu. Strzał w cel poza zwarciem, mimo posiadania innej istoty w zwarciu, odbywa się bez kar. W przeciwieństwie do akcji typu „wzmocnienie ataku”, akcja „wzmocnienie strzału” nie utrzymuje się (w razie chybienia atakiem) do końca kolejnej tury, a tracone są wraz ze strzałem – wzmocniona strzała opuszcza broń strzelecką, w przeciwieństwie do broni białej, która zostałaby w ręce atakującego."
+    },
+    {
+      "id": "keyword:strzal_podstawowy_bronia_miotana",
+      "kind": "keyword",
+      "name": "Strzał podstawowy bronią miotaną",
+      "page": 8,
+      "text": "Użytkowanie broni miotanej różni się od typowej broni strzeleckiej. Zasięg strzału podstawowego dla tego typu uzbrojenia wynosi 5+1/15 STR j., natomiast szansa na trafienie jest kalkulowana używając Strzelectwa (BS) i Mistrzostwa Broni Białej (zamiast Mistrzostwa Broni Strzeleckiej), a więc wynosi BS + MBB. Do strzałów podstawowych bronią miotaną przeznaczone jest specjalnie wyważone uzbrojenie: oszczepy, topory i sztylety. Jeśli istota wykonuje rzut inną bronią niż do tego celu przeznaczono, kostka obrażeń spada (z 1d(X) to 1d(X-2), a szansa na sukces zmniejsza się o 20. Wykonanie rzutu standardową bronią strzelecką (łuki, strzelby itp.) zada jedynie 1d4+1/20 STR, a szansa na trafienie jest zmniejszona o 20."
+    },
+    {
+      "id": "keyword:trafienie_krytyczne",
+      "kind": "keyword",
+      "name": "Trafienie krytyczne",
+      "page": 8,
+      "text": "Rzut w zakresie trafienia krytycznego na akcje typu „atak” lub „strzał” powoduje zadanie 150% obrażeń. Taki rzut nie skutkuje jednak pewnym sukcesem: na przykład, zakładając szansę na trafienie krytyczne o wartości 17, oraz szansę na atak podstawowy o wartości 14, rzut na sukces o wartości 15 kończy się niepowodzeniem. Zdolności nie zadają obrażeń krytycznych (te, które nie posiadają typu akcji „atak” lub „strzał”). Niektóre specjalne zdolności i bonusy umożliwiają również na zadanie obrażeń krytycznych zdolnościami, lub wywołanie innych efektów opisanych w danym bonusie."
+    },
+    {
+      "id": "rule:wzmacnianie_atakow_strzalow",
+      "kind": "rule",
+      "name": "Wzmacnianie ataków / strzałów",
+      "page": 8,
+      "text": "Jeśli zdolność zwiększająca obrażenia ataku podstawowego lub strzału podstawowego zadaje inny typ obrażeń niż „fizyczne”, obrażenia od wzmocnienia są redukowane dodatkowo przez Odporność na Magię. Wzmocnienie ataku nie zostaje utracone w przypadku zniwelowania ataku przez reakcję – działa do momentu zadania pierwszych obrażeń lub skończenia czasu trwania wzmocnienia. Wzmocnienie strzału jest zużywane wraz z wystrzeleniem strzału."
+    },
+    {
+      "id": "keyword:reakcja",
+      "kind": "keyword",
+      "name": "Reakcja",
+      "page": 9,
+      "text": "Akcja „Reakcja” jako jedyna nie jest używana w czasie tury gracza, lecz w momencie, kiedy gracz jest atakowany. Ten typ akcji może być użyty bazowo raz na turę. Przeciwko pojedynczej akcji wroga, można użyć maksymalnie 1 reakcji, chyba że jedna z nich jest darmowa. „Blok”, darmowa reakcja opisana szczegółowo poniżej, nie czerpie korzyści z bonusów oraz kar do szans wszystkich reakcji, efekt musi konkretnie precyzować, że wpływa blok (a więc +5 do szans reakcji nie zwiększy szans na blok, ale +5 do szans na blok już tak, mimo tego, że Blok jest reakcją). „Blok” jest nietypową, darmową akcją typu „Reakcja”, co znaczy, że można jej używać niezależnie od limitu reakcji na turę, a modyfikacje szans na reakcje nie wpływają na szansę bloku. Może wykonać go osoba korzystająca z tarczy lub istota, która otrzymuje szansę na niego z innych źródeł. Blok to szansa na całkowite uniknięcie obrażeń, o ile nie przekraczają one (15+poziom blokującego) punktów (nadmiar obrażeń większych niż ta wartość jest przekazywany postaci). Blok jest reakcją, więc nie może chronić przed obrażeniami natychmiastowymi. Blok nie chroni przed obrażeniami od upadku. Blok w zakresie 96-100 nie generuje efektów z Tabeli „Pecha”. W związku ze standardowo niską szansą, Blok nie ma interakcji z efektami pasywnymi, które biorą pod uwagę lub aktywują się w momencie nie zdania testu na sukces (np. zdolność rasowa człowieka „Determinacja”) – chyba, że zaznaczono inaczej. Akcja „Atak okazji” jest nietypową akcją typu „Reakcja”. Umożliwia zaatakowanie atakiem podstawowym wroga, który opuszcza twoją strefę zwarcia [promień 1,5 j. wokół Ciebie]. Jeśli wróg opuścił twoją strefę zwarcia w wyniku twojej akcji (pchnięcia, zdolności itp.), wówczas nie możesz wykonać Ataku Okazji. Jeśli wróg w którego próbujesz wykonać Atak Okazji, zarazem wszedł w i opuścił twoją strefę kontroli jedną, nieswoją akcją (pchnięcie, zdolność innej istoty), Atak Okazji w taki cel odbywa się z karą -30 do sukcesu."
+    },
+    {
+      "id": "keyword:ruch",
+      "kind": "keyword",
+      "name": "Ruch",
+      "page": 9,
+      "text": "Akcja „Ruch” zajmuje 0,5 tury. W jej wyniku postać przemieszcza się o 1+1/10 AGY j. Jako akcja typu „Ruch”, może być wykonana więcej niż raz na turę. Akcja „Szarża” zajmuję 1 turę. Pozwala przemieścić się do wroga (3+1/10 AGY j.) w zasięg zwarcia, po czym wyprowadzić w niego atak podstawowy (z szansą na sukces zwiększoną o 10). Dodatkowo, obrażenia zadane przy użyciu „Szarży” są zwiększone o 1/20 AGY. W trakcie szarży, postać musi poruszyć się o co najmniej 1 j. Nie można użyć przeciwko przeciwnikowi, który na początku szarży znajduje się w zwarciu z postacią. Zużywa 1 Kondycji. Akcja „Bieg” zajmuję 1 turę. W jej wyniku postać przemieszcza się o 4+1/5 AGY j. Zużywa 1 Kondycji. Akcja „Skok” zajmuje 0,5 tury i zużywa 2 Kondycji. Akcja ta dzieli się na dwie osobne akcje: „Skok w dal” i „Skok wzwyż”: „Skok w dal” ma zasięg 2+1/15 STR j., o ile przed jego wykonaniem wykonałeś rozbieg długości przynajmniej 3 j. w kierunku skoku (jeśli tego nie zrobiłeś, zasięg skoku jest skrócony do połowy tej wartości zaokrąglonej w dół). Podejmując się skoku, możesz wykonać rzut na „Atletykę” – za każde 2 stopnie sukcesu rzutu, zasięg skoku zwiększa się o 1 j., natomiast za każde 2 stopnie porażki, zmniejsza się o 1 j. Niektóre czynniki zmniejszają zasięg „Skoku w dal”. Są to między innymi: - rozmiar mały lub mniejszy – zmniejsza o 1 j. - używanie pancerzy lekkich (co najmniej 3 elementy lekkie lub cięższe) – zmniejsza o 1 j. [nie kumuluje się z karą za pancerze płytowe] - używanie pancerzy płytowych (co najmniej 3 elementy płytowe) – zmniejsza o 2 j. - wartość Żywotności (STA) większa od Siły (STR) co najmniej dwukrotnie – zmniejsza o 1 j. „Skok wzwyż” ma zasięg 1+1/20 STR j. i wymaga co najmniej 2 j. rozpędu (inaczej jego zasięg jest zmniejszony do połowy tej wartości zaokrąglonej w dół). Podejmując się skoku, możesz wykonać rzut na „Atletykę” – za każde 3 stopnie sukcesu rzutu, zasięg skoku zwiększa się o 1 j., natomiast za każde 3 stopnie porażki, zmniejsza się o 1 j."
+    },
+    {
+      "id": "keyword:tryb_heroiczny",
+      "kind": "keyword",
+      "name": "Tryb Heroiczny",
+      "page": 14,
+      "text": "Walka z potężnym wrogiem? Starcie z obiektem swojej nienawiści? Stawianie ostatniej linii oporu? Jeśli myślisz, że wszelka nadzieja stracona, mylisz się – nie tak łatwo pokonać prawdziwego Bohatera! W dowolnym momencie walki, gracz może zniszczyć 1 Punkt Przeznaczenia, by nagiąć prawa świata ku swojej korzyści. Punkt nie odnowi się na początku kolejnej sesji, jest tracony bezpowrotnie. W pierwszej kolejności, wykorzystywane są „puste” Punkty Przeznaczenia (to jest użyte już w tej sesji). Oto akcje, dla których można użyć Trybu Heroicznego:  Otrzymanie nadliczbowej tury – obowiązuje po zakończeniu tury postaci, podczas której użycie Trybu Heroicznego zostało zadeklarowane. Możliwe zadeklarowanie podczas swojej tury – wtedy postać wykonuje 2 tury pod rząd.  Zapewnieniu sukcesu akcji – jeśli jest to akcja ofensywna, staje się niemożliwa do uniknięcia / zablokowania przy użyciu „Parady” lub „bloku”. Sukces akcji jest uznawany jako krytyczny.  Przywrócenie połowy maksymalnej wartości Życia – możliwe nawet, jeśli postać jest nieprzytomna.  Anulowanie otrzymanych obrażeń – należy określić od razu po zakończeniu tury istoty, która zadała obrażenia.  Zwiększenie zadanych obrażeń do 150% - mnoży się z wartością trafienia krytycznego, jeśli takie miało miejsce, jak również innymi modyfikatorami. Tryb Heroiczny nie może być wykorzystany w walce przeciwko innemu graczowi (chyba, że ze względu na szczególne okoliczności Mistrz Gry zezwoli na to). Możliwe jest wykorzystanie wielu akcji Trybu Heroicznego na raz / pod rząd."
+    },
+    {
+      "id": "rule:sen_i_odpoczynek",
+      "kind": "rule",
+      "name": "Sen i Odpoczynek",
+      "page": 13,
+      "text": "Każdy potrzebuje odpoczynku. Postać musi przespać w ciągu doby przynajmniej 6 godzin. Jeśli nie spała od ponad 18 godzin, otrzymuje karę na sukces wszystkich akcji o wartości -5 x ilość godzin bez snu (nadliczbowa) – kumuluje się maksymalnie do wartości -50. Niektóre efekty i zdolności można użyć / zachodzą raz na dzień / na początku dnia. Dzień ów zaczyna się w momencie zakończenia odpoczynku, czyli co najmniej 6 godzin snu (jak powyżej) i 2 godzin na czynności nie wymagające wysiłku (poranna toaleta, czytanie, ucztowanie). Nie możesz uzyskać statusu „nowego dnia” dwukrotnie w ciągu jednej doby. Podsumowując, nowy dzień dla postaci zaczyna się w momencie „przebudzenia się”, a nie względem zegara."
+    },
+    {
+      "id": "rule:widzenie_w_ciemnosci",
+      "kind": "rule",
+      "name": "Widzenie w ciemności",
+      "page": 13,
+      "text": "Gracz może natrafić na warunki ograniczonej widoczności z powodu braku dostatecznego oświetlenia. Efekty te, oraz jak różne rasy radzą sobie w takich warunkach zawarte są w Tabeli Widzenia W Ciemności."
+    },
+    {
+      "id": "keyword:trudny_teren",
+      "kind": "keyword",
+      "name": "Trudny Teren",
+      "page": 13,
+      "text": "W trakcie swoich podróży, jak również w efekcie niektórych zdolności, możesz natrafić na Trudny Teren – może to być oblodzona jaskinia, zrujnowana podłoga, czy gęsta dżungla. Poruszanie się w trudnym terenie pochłania więcej jednostek ruchu – na przejście 1 j. trudnego terenu, musisz poświęcić 2 j. twojego ruchu."
+    },
+    {
+      "id": "rule:trudne_warunki_klimatyczne",
+      "kind": "rule",
+      "name": "Trudne warunki klimatyczne",
+      "page": 13,
+      "text": "Podczas podróży możesz napotkać niespotykanie niekorzystne warunki pogodowe i klimatyczne, które utrudnią dalszą wędrówkę. Za każde 8 godzin w trudnych warunkach, musisz wykonać test na „Wytrzymałość”. Jeśli nie zdasz, otrzymuje karę na sukces wszystkich akcji o wartości -5 x ilość stopni porażki – kumuluje się maksymalnie do wartości -50. Każda godzina wypoczynku w komfortowych warunkach zmniejsza karę o 5."
+    },
+    {
+      "id": "rule:blokowanie_ruchu",
+      "kind": "rule",
+      "name": "Blokowanie ruchu i ruch przez zajęte pola",
+      "page": 10,
+      "text": "Podczas użycia powyższych akcji, nie można przekroczyć pól na których znajdują się inne istoty średnie lub większe (o ile Mistrz Gry nie zdecyduje inaczej). Istoty małe lub mniejsze nie blokują przejścia przez pole. Istoty duże lub większe mogą próbować przejść przez miejsca [nie istoty] mniejsze od siebie o co najmniej jedną jednostkę, jeśli skutecznie zdadzą test na „Akrobatykę”. Przy niezdanym teście, zatrzymują się a akcja kończy się przed przewężeniem."
+    },
+    {
+      "id": "keyword:akcje_inne",
+      "kind": "keyword",
+      "name": "Akcje typu „inne”",
+      "page": 10,
+      "text": "       Celowanie (0,5 tury) – zwiększa szansę na trafienie „Strzału podstawowego” o 10. Skupienie (1 tura) – zwiększa szansę na sukces użycia kolejnej zdolności o 10. Akcja defensywna (1 tura) – zwiększa liczbę akcji „Reakcji” do początku kolejnej tury o 1. Rozbrojenie (1 tura) – wykonujesz test przeciwstawny na WS + MBB z celem akcji (w zwarciu). Jeśli osiągniesz więcej stopni sukcesu niż oponent, wytrącasz broń z ręki przeciwnika. Jej podniesienie zajmuje 0,5 tury. Użycie przedmiotu – używasz przedmiotu: np. dźwigni, mikstury czy artefaktu. Szczegóły specyficzne dla poszczególnych typów przedmiotów. Najczęściej jest to 0,5 tury. Dobranie / Zmiana broni (0,5 tury) – dobierasz uzbrojenie do swoich rąk (znajdujące się wcześniej w twoim ekwipunku lub tuż obok Ciebie). Bronie, które trzymałeś do tej pory w rękach możesz schować do ekwipunku lub upuścić na ziemię. Poza wymienionymi akcjami, niektóre zdolności są akcją typu „inne”, co wskazano w opisie zdolności."
+    },
+    {
+      "id": "rule:wykonywanie_rzutu_na_sukces",
+      "kind": "rule",
+      "name": "Wykonywanie rzutu na sukces",
+      "page": 10,
+      "text": "Do osiągnięcia sukcesu na większość skomplikowanych czynności wykonuje się rzut kością d100. Jeśli wynik jest mniejszy lub równy szansie na sukces, postać odnosi w teście sukces. Przy niektórych testach konieczne jest zdobycie określonej liczby stopni sukcesu."
+    },
+    {
+      "id": "rule:okreslanie_stopni_sukcesu_lub_porazki",
+      "kind": "rule",
+      "name": "Określanie stopni sukcesu lub porażki",
+      "page": 10,
+      "text": "Przy teście na sukces można otrzymać określoną liczbę stopni sukcesu albo porażki. Zdanie testu automatycznie przyznaje postaci jeden stopień sukcesu. Dodatkowe stopnie sukcesu zdobywane są po zdaniu testu, za każde 10 punktów marginesu między uzyskanym wynikiem, a szansą na powodzenie. Nieodmiennie za każde 10 punktów marginesu między rzutem niezdającym testu, a szansą na jego zdanie przyznaje się postaci 1 stopień porażki. Przykłady: Postać podejmuje się testu którego szansa na sukces wynosi 42. Test udany: -Przy rzucie 42-33 otrzymuje 1 stopień sukcesu -Przy rzucie 32-23 otrzymuje 2 stopnie sukcesu -Przy rzucie 22-13 otrzymuje 3 stopnie sukcesu itd. Test nieudany: -Przy rzucie 43-52 otrzymuje 1 stopień porażki -Przy rzucie 53-62 otrzymuje 2 stopnie porażki -Przy rzucie 63-72 otrzymuje 3 stopnie porażki itd. Określanie stopni sukcesu w przypadku zdolności które wymagają zliczania nadliczbowych stopni sukcesu dla dodatkowych efektów (jak „Łańcuch Błyskawic” szamana czy „Święte Słowo: Pocieszenie” kapłana) liczą je, wyjątkowo, do całkowitej szansy i bonusów, nawet jeśli wartość ta przekracza 92 lub nawet 100. Przykład: Wyjątkowo uzdolniony magicznie szaman rzuca zdolność „Uzdrawiająca Fala”, mając sumarycznie szansę na sukces wartą 117. Nie może wyrzucić kością więcej niż 100, a rzut w zakresie 92-100 wciąż liczy się jako porażka, jednak stopnie sukcesu wciąż naliczają się na potrzeby tej zdolności. Test udany: -Przy rzucie 100-92 otrzymuje 1 stopień porażki (Pech) -Przy rzucie 91-88 otrzymuje 3 stopnie sukcesu (licząc od całej szansy: 117-108: 1 stopień sukcesu, 107-98: 2 stopnie sukcesu, 97-88: 3 stopnie sukcesu). -Przy rzucie 87-78 otrzymuje 4 stopnie sukcesu -Przy rzucie 77-68 otrzymuje 5 stopni sukcesu itd."
+    },
+    {
+      "id": "rule:niepowodzenie_rzucania_zdolnosci",
+      "kind": "rule",
+      "name": "Niepowodzenie w rzucaniu zdolności",
+      "page": 11,
+      "text": "Do rzucenia większości zdolności, Bohaterowi potrzebna jest Energia. Kiedy postaci nie powiedzie się jednak rzut na zdolność, nie traci on całego kosztu Energii, a jedynie jego połowę. Jeśli koszt zaklęcia był wartością nieparzystą, wartość utraconej Energii zaokrąglamy w dół. To samo tyczy się, jeśli koszt zdolności był wartością Życia. Niepowodzenie w rzucie na sukces zdolności darmowej, pozwala na ponowny rzut na sukces tej zdolności, jeśli spełnione są inne wymagania. Niepowodzenie w rzucie na sukces zdolności, która może być użyta tylko raz na turę, uniemożliwia kolejną próbę rzucenia tej zdolności w tej turze. Niepowodzenie w rzucie na sukces zdolności, która może być użyta tylko raz na X tur, uniemożliwia kolejną próbę rzucenia tej zdolności w tej turze. Niepowodzenie w rzucie na sukces zdolności, która może być użyta raz na walkę/dzień, uniemożliwia kolejną próbę rzucenia tej zdolności w tej turze, ale pozwala na kolejną próbę po okresie 5 tur."
+    },
+    {
+      "id": "keyword:pech",
+      "kind": "keyword",
+      "name": "Pech",
+      "page": 11,
+      "text": "Rzut w zakresie 92-100 zawsze kończy się porażką. To po prostu Pech. Przy wartościach powyżej 96 następują dodatkowo negatywne efekty z Tabeli Pecha. Akcje typu „Inne” oraz niektóre wyklaryfikowane akcje, jak „Blok”, pomimo rzutu w tym zakresie, nie powodują efektów z Tabeli Pecha."
+    },
+    {
+      "id": "keyword:czekanie",
+      "kind": "keyword",
+      "name": "Czekanie",
+      "page": 11,
+      "text": "Gracz może, zamiast podejmować akcje w swojej turze walki, zdecydować, że czeka za wybraną istotę (według inicjatywy). Wówczas, zacznie swoją turę dopiero po wybranej postaci. Efekty aktywujące się na początku tury danej istoty, pomimo deklaracji Czekania, aktywują się niezmiennie, zgodnie z kolejką inicjatywy."
+    },
+    {
+      "id": "keyword:czas_trwania_tury",
+      "kind": "keyword",
+      "name": "Czas trwania tury",
+      "page": 11,
+      "text": "Zakłada się, że jedna tura trwa 6 sekund. Zgodnie z tą zasadą, 1 minuta to 10 tur."
+    },
+    {
+      "id": "rule:otrzymywanie_utrata_tur",
+      "kind": "rule",
+      "name": "Otrzymywanie/utrata tur",
+      "page": 11,
+      "text": "Niektóre efekty i zdolności zapewniają dodatkową „turę w turze” lub „0,5 tury w turze”. Analogicznie, istnieją efekty, które zabierają część tury w turze. Rozumie się przez to, że w czasie swojej tury w kolejce inicjatywy, zamiast podejmować akcje o łącznym czasie działania do 1 tury (0,5 tury + 0,5 tury lub akcja za 1 turę), możesz podjąć akcje o większej lub mniejszej sumie czasu działania. Na przykład, postać która otrzyma 0,5 tury w swojej turze, może użyć akcji „Ruch” (0,5 tury), a następnie zdolności o czasie trwania 1 tura. Dodatkowe tury/części tury w turze wciąż posiadają ograniczenie na powtarzanie akcji (tzn. jeśli użyłeś akcji „Szarża”, która liczy się jako akcja typu „Atak”, nawet mimo posiadania 1,5 tury w turze, nie możesz zaraz po niej użyć ataku podstawowego, ponieważ również jest to akcja typu „Atak”.) Istnieją również efekty które dają postaci turę „natychmiast”, zamiast podczas twojej tury, jak np. efekt Bwonsamdiego, Loa Śmierci z bonusu rasowego Trolli Zandalari i Trolli Mrocznej Włóczni – wówczas jest to dodatkowa tura wykonywana zaraz po istocie, która właśnie wykonuje turę. W dodatkowej turze uzyskanej natychmiast, ograniczenie na wykonywanie tych samych akcji resetuje się."
+    },
+    {
+      "id": "rule:czas_dzialania_zdolnosci",
+      "kind": "rule",
+      "name": "Czas działania zdolności",
+      "page": 11,
+      "text": "Czas działania efektów, zdolności itp. w czasie, domyślnie zaczyna się liczyć się z obecną turą użytkownika i kończy się z końcem ostatniej tury efektu (np. jeśli efekt trwa 2 tury, oznacza to, że obejmuje on turę w której efekt został rzucony oraz do końca kolejnej tury, a wraz z jej zakończeniem się kończy), chyba że w opisie zaznaczono inaczej."
+    },
+    {
+      "id": "rule:czas_odnowienia_zdolnosci_efektow",
+      "kind": "rule",
+      "name": "Czas odnowienia zdolności/efektów",
+      "page": 11,
+      "text": "Niektóre efekty i zdolności mają dopisek np. „Można użyć raz na 4 tury”. W takim przypadku, czas odnowienia efektu wynosi 4 tury. Niektóre bonusy skracają lub wpływają na czas odnowienia."
+    },
+    {
+      "id": "rule:efekty_jednoimienne",
+      "kind": "rule",
+      "name": "Efekty jednoimienne",
+      "page": 11,
+      "text": "Efekty jednoimienne obejmujące tę samą postać nie kumulują się, chyba że zaznaczono inaczej w opisie konkretnej zdolności."
+    },
+    {
+      "id": "keyword:efekty_kontroli_tlumu",
+      "kind": "keyword",
+      "name": "Efekty kontroli tłumu",
+      "page": 12,
+      "text": "Jako efekty kontroli tłumu uważa się: „Spowolnienie”, „Ogłuszenie”, „Wyciszenie”, „Spętanie”, „Strach”, „Uśpienie” oraz „Prowokacja” (patrz: podrozdział „Słowa Kluczowe”)."
+    },
+    {
+      "id": "rule:wzmacnianie_obrazen_w_czasie",
+      "kind": "rule",
+      "name": "Wzmacnianie obrażeń w czasie, podtrzymywanych i efektów powtórnych",
+      "page": 12,
+      "text": "Jeśli otrzymałeś bonus do zadawanych obrażeń, wywoływane przez Ciebie efekty trwające wiele tur mają specyficzne zasady:  Zdolności i efekty ze słowami kluczowymi „Obrażenia w czasie” oraz „Efekt Powtórny” korzystają z bonusów jedynie, jeśli zostaną rzucone w turze, kiedy bonus obejmuje postać – zwiększone obrażenia obowiązują tylko przy pierwszej instancji, każda kolejna instancja zadaje regularne obrażenia. Znaczy to, że otrzymaniu bonusu do obrażeń po pierwotnym użyciu zdolności nie wzmacnia kolejnych instancji.  Zdolności i efekty ze słowem kluczowym „podtrzymywane” korzystają z bonusów za każdą instancją podczas trwania bonusu. Znaczy to, że w momencie zakończenia trwania bonusu do obrażeń, kolejne instancje podtrzymywanej zdolności będą zadawać regularne obrażenia."
+    },
+    {
+      "id": "rule:zdolnosci_obszarowe",
+      "kind": "rule",
+      "name": "Zdolności Obszarowe",
+      "page": 12,
+      "text": "Obszar zdolności obszarowych (Obszarowe [X]) jest liczony od środka obszaru, który zdolność ma objąć. Jeśli liczba X jest parzysta, jakiekolwiek ze środkowych pól liczyć się może jako środek obszaru. Zdolności „Obszarowe”, „Stożek” i „Pierścień” aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności muszą pokrywać się z polami zajmowanymi przez cel. Jako zdolności obszarowe (na potrzeby różnych bonusów) liczy się zdolności typu „Obszarowe”, „Stożek”, „Pierścień”, „Rozbłysk”, „Przeszycie” i „Okrzyk”."
+    },
+    {
+      "id": "keyword:awanse",
+      "kind": "keyword",
+      "name": "Awanse",
+      "page": 12,
+      "text": "Część zdolności ma wpisany pod sobą efekt „Awanse (X)”. Oznacza to, że zdolność otrzymuje dodatkowe efekty po X awansach na wyższy poziom postaci od czasu wykupienia zdolności."
+    },
+    {
+      "id": "rule:kolizja_przy_przesunieciach",
+      "kind": "rule",
+      "name": "Kolizja przy przesunięciach",
+      "page": 12,
+      "text": "Niektóre zdolności oraz efekty odpychają swoje cele. Poza przesunięciem o daną ilość jednostek na planszy, występują dodatkowe efekty przy kolizji:  Jeśli cel uderzy w przeszkodę terenu lub inny, nieruchomy, nieinteraktywny obiekt, skutkuje to otrzymaniem 1d4 obrażeń prawdziwych przez odpychaną istotę. Dodatkowo, jeśli odepchnięcie ma odbyć się na 3 lub więcej jednostek (nawet jeśli przeszkoda zatrzyma ten ruch wcześniej niż 3 j.), wywołuje test na Ogłuszenie (0).  Jeśli cel uderzy w inną istotę, skutkuje to otrzymaniem 1d4 obrażeń prawdziwych przez odpychaną istotę, jak i tę stanowiącą przeszkodę. Dodatkowo, jeśli odepchnięcie ma odbyć się na 3 lub więcej jednostek (nawet jeśli przeszkoda zatrzyma ten ruch wcześniej niż 3 j.), wywołuje test na Ogłuszenie (-10)."
+    },
+    {
+      "id": "rule:obrazenia_od_upadku",
+      "kind": "rule",
+      "name": "Obrażenia od upadku",
+      "page": 12,
+      "text": "Obrażenia od upadku równe są 1 punktowi obrażeń prawdziwych za 1 pokonaną w trakcie upadku jednostkę/metr wysokości. Spadający może wykonać rzut na „Akrobatykę” – jeśli zda, odejmuje ilość stopni sukcesu od wartości obrażeń, jakie miałby otrzymać od upadku."
+    },
+    {
+      "id": "rule:utrata_przytomnosci",
+      "kind": "rule",
+      "name": "Utrata Przytomności",
+      "page": 12,
+      "text": "Osoba, której wartość życia osiągnęła 0 lub mniej, staje się nieprzytomna i doznaje efektu Powalenia (patrz: podrozdział „Słowa Kluczowe”). Dodatkowo, w tym czasie nie może wykonywać żadnych akcji ani reakcji. Jeśli postać zostaje uleczona i jej życie jest wyższe od 0, odzyskuje ona przytomność. Jeśli postać, która odzyskała przytomność miała swoją kolejkę na pasku inicjatywy pominiętą ze względu na brak przytomności, jej tura zostaje przesunięta na koniec kolejki inicjatywy, jednak przed osoby, które deklarowały „czekanie” na koniec kolejki."
+    }
+  ],
+  "leftovers": [
+    {
+      "page": 1,
+      "text": "Informacja prawna: Niniejszy podręcznik (treści, teksty, ilustracje, zdjęcia itp.) jest objęty prawem autorskim i podlega ochronie na mocy „Ustawy o prawie autorskim i prawach pokrewnych” z dnia 4 lutego 1994 r. (tekst ujednolicony: Dz.U. 2006 nr 90 poz. 631). Kopiowanie, przetwarzanie, rozpowszechnianie tych materiałów w całości lub w części bez zgody autora jest zabronione. Jednocześnie twórcy nie są właścicielami zamieszczonych grafik, nie roszczą sobie praw do nich, ani nie czerpią z ich używania żadnych korzyści materialnych.",
+      "reason": "Informacja prawna pominięta jako nota prawna zgodnie z zasadami ekstrakcji; zachowana w leftovers, aby spełnić kontrolę pokrycia strony."
+    }
+  ]
+}
