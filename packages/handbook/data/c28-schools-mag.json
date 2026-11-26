@@ -6,7 +6,7 @@
     {
       "id": "abilitySchool:magia_uniwersalna",
       "kind": "abilitySchool",
-      "name": "MAGIA UNIWERSALNA",
+      "name": "Magia Uniwersalna",
       "page": 369,
       "text": "",
       "classId": "class:mag"
@@ -14,7 +14,7 @@
     {
       "id": "abilitySchool:ksiega_ognia",
       "kind": "abilitySchool",
-      "name": "KSIĘGA OGNIA",
+      "name": "Księga Ognia",
       "page": 373,
       "text": "",
       "classId": "class:mag"
@@ -22,7 +22,7 @@
     {
       "id": "abilitySchool:ksiega_mrozu",
       "kind": "abilitySchool",
-      "name": "KSIĘGA MROZU",
+      "name": "Księga Mrozu",
       "page": 376,
       "text": "",
       "classId": "class:mag"
@@ -30,7 +30,7 @@
     {
       "id": "abilitySchool:ksiega_mocy_tajemnych",
       "kind": "abilitySchool",
-      "name": "KSIĘGA MOCY TAJEMNYCH",
+      "name": "Księga Mocy Tajemnych",
       "page": 379,
       "text": "",
       "classId": "class:mag"
@@ -209,7 +209,7 @@
       "name": "Wyczarowanie Napoju",
       "page": 371,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Skupiasz otaczającą cię magię na pustym naczyniu (do 10 litrów), by wypełniło się czystą wodą pitną.",
+      "text": "Skupiasz otaczającą cię magię na pustym naczyniu (do 10 litrów), by wypełniło się czystą wodą pitną.\n\nAwanse (5): Możesz stworzyć bardziej wytworne napoje jak np. leżakowane wino czy orzeźwiający sok. Wypicie wytwornego napoju zapewnia +5 do szans na umiejętności podstawowe na kolejne 20 minut.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
@@ -217,7 +217,7 @@
         "Czas rzucania": "10 minut",
         "Koszt": "wstrzymuje bazową regenerację energii na czas rzucania zdolności",
         "Zasięg": "5 j.",
-        "Szansa": "pewne Awanse (5): Możesz stworzyć bardziej wytworne napoje jak np. leżakowane wino czy orzeźwiający sok. Wypicie wytwornego napoju zapewnia +5 do szans na umiejętności podstawowe na kolejne 20 minut."
+        "Szansa": "pewne"
       }
     },
     {
@@ -319,7 +319,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d12+1/10 INT [Ogień",
+        "Obrażenia": "1d12+1/10 INT [Ogień]",
         "Czas rzucania": "1 tura",
         "Koszt": "2 Energii",
         "Zasięg": "12+1/20 PER",
@@ -337,7 +337,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowy, obrażenia w czasie (2)",
-        "Obrażenia": "1d4+1+1/20 INT [Ogień",
+        "Obrażenia": "1d4+1+1/20 INT [Ogień]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii",
         "Zasięg": "12+1/20 PER",
@@ -355,7 +355,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "wzmocnienie ataku, spowolnienie (2,2)",
-        "Obrażenia dodatkowe": "+1d4+1/20 INT [Ogień",
+        "Obrażenia dodatkowe": "+1d4+1/20 INT [Ogień]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii",
         "Szansa": "UM + 10"
@@ -398,7 +398,7 @@
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Obrażenia": "1d8+1/20 INT [Ogień",
+        "Obrażenia": "1d8+1/20 INT [Ogień]",
         "Typ": "natychmiastowe, przebijające",
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
@@ -432,7 +432,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, obszarowe (7)",
-        "Obrażenia": "1d10+1/10 INT [Ogień",
+        "Obrażenia": "1d10+1/10 INT [Ogień]",
         "Czas rzucania": "1 tura",
         "Koszt": "7 Energii",
         "Zasięg": "10+1/20 PER",
@@ -450,7 +450,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, pułapka",
-        "Obrażenia": "1d10+1/10 INT [Ogień",
+        "Obrażenia": "1d10+1/10 INT [Ogień]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
         "Szansa": "UM + 5"
@@ -468,7 +468,7 @@
       "puCost": 3,
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d10+5+1/5 INT [Ogień",
+        "Obrażenia": "1d10+5+1/5 INT [Ogień]",
         "Czas rzucania": "1 tura",
         "Koszt": "6 Energii",
         "Zasięg": "15+1/10 PER",
@@ -560,7 +560,7 @@
       "name": "Przyzwanie Feniksa",
       "page": 375,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Posyłasz w niebo Ognistego Feniksa. W momencie przywołania wykona on lot od Ciebie na wskazaną pozycję w zasięgu, obejmując wszystkie cele w linii [szerokość 2 j.] zdolnością „Podpalenie” [typ: pocisk]. Obrażenia zadawane przez „Ognisty Pocisk” Feniksa liczą się jako zdolności Maga, więc czerpią wszystkie benefity z jego zdolności pasywnych.",
+      "text": "Posyłasz w niebo Ognistego Feniksa. W momencie przywołania wykona on lot od Ciebie na wskazaną pozycję w zasięgu, obejmując wszystkie cele w linii [szerokość 2 j.] zdolnością „Podpalenie”",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
@@ -586,7 +586,12 @@
       "fields": {
         "Typ": "wzmocnienie, pocisk, natychmiastowe",
         "Czas rzucania": "0,5 tury",
-        "Koszt": "5 Energii Szansa (główna zdolność): pewne Obrażenia (pierwotny pocisk): 1d8+1/10 INT [Ogień] Obrażenia (odłamek): 1d4+1 [Ogień, prawdziwe] Zasięg (pocisk): 10+1/20 PER Szansa (pocisk): UM+ 5"
+        "Koszt": "5 Energii",
+        "Szansa (główna zdolność)": "pewne",
+        "Obrażenia (pierwotny pocisk)": "1d8+1/10 INT [Ogień]",
+        "Obrażenia (odłamek)": "1d4+1 [Ogień, prawdziwe]",
+        "Zasięg (pocisk)": "10+1/20 PER",
+        "Szansa (pocisk)": "UM+ 5"
       }
     },
     {
@@ -600,7 +605,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, spowolnienie (1,2)",
-        "Obrażenia": "1d8+1/10 INT [Lód",
+        "Obrażenia": "1d8+1/10 INT [Lód]",
         "Czas rzucania": "1 tura",
         "Koszt": "1 Energii",
         "Zasięg": "7+1/20 INT",
@@ -635,7 +640,7 @@
       "activation": "pasywna/aktywna",
       "fields": {
         "Typ": "pocisk, grad (5)",
-        "Obrażenia": "1d4+1/10 INT [Lód",
+        "Obrażenia": "1d4+1/10 INT [Lód]",
         "Czas rzucania": "darmowa",
         "Koszt": "brak",
         "Zasięg": "7+1/20 INT",
@@ -669,7 +674,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, prawdziwe",
-        "Obrażenia": "1d4+1/20 INT [Lód",
+        "Obrażenia": "1d4+1/20 INT [Lód]",
         "Czas rzucania": "darmowe",
         "Koszt": "2 Energii",
         "Zasięg": "10+1/20 INT",
@@ -687,7 +692,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, stożek, spowolnienie (2,1)",
-        "Obrażenia": "1d8+1/10 INT [Lód",
+        "Obrażenia": "1d8+1/10 INT [Lód]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
         "Szansa": "UM"
@@ -714,7 +719,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, obszarowe (4), spowolnienie (2,1), efekt powtórny (1)",
-        "Obrażenia": "1d4+1/10 INT [Lód",
+        "Obrażenia": "1d4+1/10 INT [Lód]",
         "Czas rzucania": "1 tura",
         "Koszt": "5 Energii",
         "Zasięg": "7+1/20 INT",
@@ -727,16 +732,17 @@
       "name": "Lodowa Lanca",
       "page": 377,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Tworzysz i wystrzeliwujesz lancę, która zadaje obrażenia wrogowi i celowi za nim. Efekt przeszycia jest niwelowany, jeśli pierwszy cel zablokuje Lancę blokiem. Mag może jej używać również jako broni do walki wręcz (dwuręczna) [Obrażenia: 1d6+1/10 INT+1/10 STR; +1/10 INT do reakcji „Parady”].",
+      "text": "Tworzysz i wystrzeliwujesz lancę, która zadaje obrażenia wrogowi i celowi za nim. Efekt przeszycia jest niwelowany, jeśli pierwszy cel zablokuje Lancę blokiem. Mag może jej używać również jako broni do walki wręcz (dwuręczna).",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Obrażenia": "1d12+1/10 INT [Lód",
+        "Obrażenia": "1d12+1/10 INT [Lód]",
         "Typ": "pocisk, przeszycie (1)",
         "Czas rzucania": "1 tura",
         "Koszt": "3 Energii",
         "Zasięg": "12+1/20 INT",
-        "Szansa": "UM"
+        "Szansa": "UM",
+        "Obrażenia broni wręcz": "1d6+1/10 INT+1/10 STR; +1/10 INT do reakcji „Parady”"
       }
     },
     {
@@ -778,7 +784,7 @@
       "puCost": 3,
       "fields": {
         "Typ": "natychmiastowe, pierścień (3), spętanie, spowolnienie (2,1)",
-        "Obrażenia": "1d10+4+1/10 INT [Lód",
+        "Obrażenia": "1d10+4+1/10 INT [Lód]",
         "Czas rzucania": "1 tura",
         "Koszt": "9 Energii",
         "Zasięg": "10+1/10 INT",
@@ -865,7 +871,7 @@
       ],
       "fields": {
         "Typ": "pocisk, grad (3), spowolnienie (1,1)",
-        "Obrażenia": "1d8-1+1/20 INT [Lód",
+        "Obrażenia": "1d8-1+1/20 INT [Lód]",
         "Czas rzucania": "1 tura",
         "Koszt": "2 Energii",
         "Zasięg": "10+1/20 INT",
@@ -883,7 +889,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe",
-        "Obrażenia": "1d8+1+1/20 INT [Magia Tajemna",
+        "Obrażenia": "1d8+1+1/20 INT [Magia Tajemna]",
         "Czas rzucania": "1 tura",
         "Koszt": "1 Energii",
         "Zasięg": "5+1/20 INT",
@@ -918,7 +924,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, grad (3)",
-        "Obrażenia": "1d6+1/20 INT [Magia Tajemna",
+        "Obrażenia": "1d6+1/20 INT [Magia Tajemna]",
         "Czas rzucania": "1 tura",
         "Koszt": "1 Energii",
         "Zasięg": "8+1/20 INT",
@@ -936,7 +942,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, rozbłysk",
-        "Obrażenia": "1d6+1/10 INT [Magia Tajemna",
+        "Obrażenia": "1d6+1/10 INT [Magia Tajemna]",
         "Czas rzucania": "1 tura",
         "Koszt": "3 Energii",
         "Szansa": "UM + 5"
@@ -964,7 +970,7 @@
       "fields": {
         "Typ": "wzmocnienie",
         "Czas rzucania": "0,5 tury",
-        "Koszt": "3 Energii + 1 Energii za każdą kolejną turę [liczy się co koniec tury Maga",
+        "Koszt": "3 Energii + 1 Energii za każdą kolejną turę [liczy się co koniec tury Maga]",
         "Szansa": "UM + 5",
         "Zasięg": "8+1/20 INT"
       }
@@ -1123,7 +1129,7 @@
       ],
       "fields": {
         "Typ": "pocisk, grad (3)",
-        "Obrażenia": "2d6+1/15 INT [Magia Tajemna",
+        "Obrażenia": "2d6+1/15 INT [Magia Tajemna]",
         "Czas rzucania": "1 tura",
         "Koszt": "8 Energii",
         "Zasięg": "14+1/20 INT",
@@ -1167,7 +1173,8 @@
         "Zasięg": "globalny",
         "Długość efektu otępienia": "(1 x ilość stopni porażki) godzin",
         "Szansa": "pewne Stopień 1.",
-        "Koszt": "10 Energii + 1 Kryształ Magiczny (otwarcie) oraz 3 Energii za każdą istotę przechodzącą przez Portal Modyfikator do testu na Koncentrację (przy przechodzeniu przez portal): -15"
+        "Koszt": "10 Energii + 1 Kryształ Magiczny (otwarcie) oraz 3 Energii za każdą istotę przechodzącą przez Portal",
+        "Modyfikator do testu na Koncentrację": "-15"
       }
     },
     {
@@ -1185,7 +1192,8 @@
       ],
       "fields": {
         "Zasięg": "inna planeta bądź inny wymiar",
-        "Koszt": "13 Energii + 3x Kryształ Magiczny (otwarcie) oraz 4 Energii za każdą istotę przechodzącą przez Portal Modyfikator do testu na Koncentrację (przy przechodzeniu przez portal): -30"
+        "Koszt": "13 Energii + 3x Kryształ Magiczny (otwarcie) oraz 4 Energii za każdą istotę przechodzącą przez Portal",
+        "Modyfikator do testu na Koncentrację": "-30"
       }
     },
     {

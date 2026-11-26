@@ -932,14 +932,14 @@
       "name": "Taniec śmierci",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:22",
-      "text": "obracasz się oddając strzały podstawowe w każdego przeciwnika w zasięgu 4+1/20 PER. Jeżeli zadałeś obrażenia co najmniej 4 celom, możesz wykonać darmową akcję „Ruch” oraz podtrzymać umiejętność za pół kosztu Ekscytacji i Energii.  | 9 Energii, 12 ekscytacji [broń dwuręczna])",
+      "text": "obracasz się oddając strzały podstawowe w każdego przeciwnika w zasięgu 4+1/20 PER. Jeżeli zadałeś obrażenia co najmniej 4 celom, możesz wykonać darmową akcję „Ruch” oraz podtrzymać umiejętność za pół kosztu Ekscytacji i Energii.",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 22,
       "fields": {
         "Typ": "Strzał, podtrzymywane (2)",
         "Czas rzucania": "1 tura",
         "Szansa": "91%",
-        "Koszt": "6 Energii, 9 ekscytacji (broń jednoręczna] | 9 Energii, 12 ekscytacji [broń dwuręczna])"
+        "Koszt": "6 Energii, 9 ekscytacji (broń jednoręczna) | 9 Energii, 12 ekscytacji (broń dwuręczna)"
       }
     },
     {

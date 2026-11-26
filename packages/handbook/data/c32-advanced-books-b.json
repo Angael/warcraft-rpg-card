@@ -6,7 +6,7 @@
     {
       "id": "abilitySchool:ksiega_paktow",
       "kind": "abilitySchool",
-      "name": "KSIĘGA PAKTÓW",
+      "name": "Księga Paktów",
       "page": 437,
       "text": "- Moc umów Prawnika pochodzi od jego Patrona, zwanego dalej Pracodawcą.\n- Pracodawca ma wgląd do dokumentacji podpisywanej w jego imieniu przez Prawnika.\n- Część zdolności z tej Księgi, ma wpisane w nazwę słowo „Umowa” i tak będą nazywane w opisach\n\nniektórych zdolności i bonusów ze ścieżki.\n- Umowy mogą być podpisywane z każdą istotą posiadającą duszę. Postanowienia Umowy są niezwykle\n\ntrudne do złamania. Umowy Kręgu 1-wszego i 2-giego liczą się jako większe klątwy. Umowy Kręgu 3ciego również są zaliczane do tej kategorii, jednak ich złamanie wymaga od oczyszczającego posiadania Serca Magii.\n- Osoba podpisująca Umowę zobowiązuje się zapłacić Pracodawcy Prawnika. W przypadku Umów Kręgu 1-wszego i 2-giego, jest to najczęściej zobowiązanie/przysługa – może być ona sprecyzowana w momencie podpisania Umowy lub nieokreślona (wtedy istota musi zobowiązuje się ją wykonać w czasie i w formie, jaką zaproponuje w przyszłości Prawnik lub jego Pracodawca). W zapiskach mogą być przedstawione ramy takiej nieokreślonej umowy – np. że nie będzie wymagała od osoby podpisującej samobójstwa czy popełnienia morderstwa. Warunek umowy musi być z korzyścią dla Pracodawcy lub z korzyścią dla Prawnika, ale bez potencjalnych strat dla Pracodawcy.\n- W przypadku Umów Kręgu 3-ciego, ceną może być Dusza osoby, artefakt lub inne dobra wartościowe dla Prawnika i Pracodawcy.\n- Prawnik może podpisać umowę „sam ze sobą” (ostatecznie i tak jest tylko pośrednikiem). Umowa taka nie wymaga od niego zapłaty o ile działa w najlepszym interesie Pracodawcy."
     },
@@ -95,7 +95,7 @@
         "Koszt": "1 SP",
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
-        "Szansa": "pewne Mniejsze nieczyste Uzdrowienie Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym"
+        "Szansa": "pewne"
       }
     },
     {
@@ -104,7 +104,7 @@
       "name": "Umowa: Obietnica Mniejszej Ochrony",
       "page": 438,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Typ: natychmiastowe Wartość leczenia: 1d4+1/15 INT Koszt: 2 Energii, 1 Życia Czas rzucania: 0,5 tury Zasięg: 10+1/20 INT Szansa: 91%",
+      "text": "Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym „Umowa: Obietnica Mniejszej Ochrony (aktywna)”.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -249,7 +249,7 @@
         "Koszt": "3 SP",
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
-        "Szansa": "pewne Nieczyste Uzdrowienie Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym"
+        "Szansa": "pewne"
       }
     },
     {
@@ -258,7 +258,7 @@
       "name": "Umowa: Obietnica Ochrony",
       "page": 440,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Typ: natychmiastowe Wartość leczenia: 1d10+1/10 INT Koszt: 3 Energii, 2 Życia Czas działania: 24 godziny Zasięg: 10+1/20 INT Szansa: 91%",
+      "text": "Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym „Umowa: Obietnica Ochrony (aktywna)”.",
       "activation": "aktywna",
       "circle": 3,
       "fields": {
@@ -290,7 +290,7 @@
     {
       "id": "abilitySchool:ksiega_kosmosu",
       "kind": "abilitySchool",
-      "name": "KSIĘGA KOSMOSU",
+      "name": "Księga Kosmosu",
       "page": 441,
       "text": "KRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
     },
@@ -401,8 +401,8 @@
       ],
       "fields": {
         "Pasywna": "„Błysku” można używać na dowolną odległość. Zwiększa zasięg „Błysku” o +4.",
-        "Aktywna": "kiedy masz stać się celem ataku zadającego obrażenia magiczne (akcja ofensywna może zadawać",
-        "Typ": "natychmiastowe, reakcja Wartość redukcji: 2d4+1/20 INT",
+        "Aktywna": "kiedy masz stać się celem ataku zadającego obrażenia magiczne (akcja ofensywna może zadawać również obrażenia prawdziwe, czy przebijające), jednak nie są to obrażenia od „Fel”, możesz jako darmową reakcję zmniejszyć wartość obrażeń jakie otrzymasz (można wykonać po „bloku” i innych akcjach reakcji).",
+        "Typ": "natychmiastowe, reakcja",
         "Wartość redukcji": "2d4+1/20 INT",
         "Czas rzucania": "darmowa reakcja",
         "Koszt": "1 KM, 1 Energii",
@@ -433,7 +433,7 @@
     {
       "id": "abilitySchool:ksiega_moczarow",
       "kind": "abilitySchool",
-      "name": "KSIĘGA MOCZARÓW",
+      "name": "Księga Moczarów",
       "page": 444,
       "text": ""
     },
@@ -457,15 +457,12 @@
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "wzmocnienie, osłona Wartość Osłony: 1d6+1/20 SPT",
+        "Typ": "pocisk",
         "Obrażenia": "1d6+1d10 SPT [Natura]",
         "Czas rzucania": "0,5 tury",
-        "Koszt": "4 Energii",
+        "Koszt": "2 Energii",
         "Zasięg": "8+1/20 SPT",
-        "Szansa": "UM + 10",
-        "Pasywna": "kiedy używasz Punktu Przeznaczenia, by przerzucić wynik testu na „Wytrzymałość”, wykonujesz 2",
-        "Aktywna": "Wzywasz moc Moczarów i otaczasz się osłoną, która utrzymuje się przez maksymalnie 3 tury. (licząc",
-        "Wartość Osłony": "1d6+1/20 SPT"
+        "Szansa": "UM + 5"
       }
     },
     {
@@ -474,19 +471,18 @@
       "name": "Forma Żaby",
       "page": 445,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Przemienia postać w ogromną żabę, która jest wytrzymała i doskonale nadaje się do walki z przeciwnikami małymi i mniejszymi. Żaba jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.",
+      "text": "Przemienia postać w ogromną żabę, która jest wytrzymała i doskonale nadaje się do walki z przeciwnikami małymi i mniejszymi. Żaba jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.\n\nUwaga:\n- Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Dodatkowe zdolności:\n- Połknięcie – po trafieniu atakiem podst. w istotę małą lub mniejszą możesz spróbować połknąć cel – cel wykonuje darmowy test na „Wytrzymałość”, jeśli nie zdaje, zostaje zjedzony. Na raz możesz mieć zjedzony maksymalnie 1 cel mały (istoty bardzo małe liczą się jako 1/3 istoty małej). Połknięta istota otrzymuje na koniec każdej tury żaby 2d4 obrażeń prawdziwych. Połknięta istota może w czasie swojej tury wykonać test przeciwstawny (swoja Atletyka przeciw Wytrzymałości żaby), by wydostać się z jej żołądka. Test może być wykonany raz na turę, lecz zajmuje jedynie 0,5 tury (nie można wykonywać innych akcji niż próba wydostania się).\n- Długi Język – żaba może wykonać atak podst. swoim językiem, co zmniejsza obrażenia o 1, jednak daje atakowi podst. zasięg równy 6 j.\n- Małe jest smaczne – zwiększa obrażenia ataku podstawowego względem małych i bardzo małych istot o 1d4.\n- Zdrowe Odżywanie – jeśli zmniejszysz punkty życia istoty małej lub mniejszej do 0 lub mniej atakiem podst. (możesz automatycznie połknąć cel) lub „połknięciem”, istota umiera i zostaje przez ciebie strawiona, co przywraca Ci 2d4+2 punktów Życia.\n\nDodatkowe zdolności:\n- Połknięcie – po trafieniu atakiem podst. w istotę małą lub mniejszą możesz spróbować połknąć cel – cel wykonuje darmowy test na „Wytrzymałość”, jeśli nie zdaje, zostaje zjedzony. Na raz możesz mieć zjedzony maksymalnie 1 cel mały (istoty bardzo małe liczą się jako 1/3 istoty małej). Połknięta istota otrzymuje na koniec każdej tury żaby 2d4 obrażeń prawdziwych. Połknięta istota może w czasie swojej tury wykonać test przeciwstawny (swoja Atletyka przeciw Wytrzymałości żaby), by wydostać się z jej żołądka. Test może być wykonany raz na turę, lecz zajmuje jedynie 0,5 tury (nie można wykonywać innych akcji niż próba wydostania się).\n- Długi Język – żaba może wykonać atak podst. swoim językiem, co zmniejsza obrażenia o 1, jednak daje atakowi podst. zasięg równy 6 j.\n- Małe jest smaczne – zwiększa obrażenia ataku podstawowego względem małych i bardzo małych istot o 1d4.\n- Zdrowe Odżywanie – jeśli zmniejszysz punkty życia istoty małej lub mniejszej do 0 lub mniej atakiem podst. (możesz automatycznie połknąć cel) lub „połknięciem”, istota umiera i zostaje przez ciebie strawiona, co przywraca Ci 2d4+2 punktów Życia.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "transformacja",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
-        "Szansa": "pewne\n\nForma żaby",
-        "Życie": "forma bazowa +5 Ruch: -1/-1/-1 Obrażenia (paszcza): 1d6 + 1 + 1/20 STR Bonus do „Wytrzymałości”: +10 Uwaga:\n- Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Dodatkowe zdolności:\n- Połknięcie – po trafieniu atakiem podst. w istotę małą lub mniejszą możesz spróbować połknąć cel – cel wykonuje darmowy test na „Wytrzymałość”, jeśli nie zdaje, zostaje zjedzony. Na raz możesz mieć zjedzony maksymalnie 1 cel mały (istoty bardzo małe liczą się jako 1/3 istoty małej). Połknięta istota otrzymuje na koniec każdej tury żaby 2d4 obrażeń prawdziwych. Połknięta istota może w czasie swojej tury wykonać test przeciwstawny (swoja Atletyka przeciw Wytrzymałości żaby), by wydostać się z jej żołądka. Test może być wykonany raz na turę, lecz zajmuje jedynie 0,5 tury (nie można wykonywać innych akcji niż próba wydostania się).\n- Długi Język – żaba może wykonać atak podst. swoim językiem, co zmniejsza obrażenia o 1, jednak daje atakowi podst. zasięg równy 6 j.\n- Małe jest smaczne – zwiększa obrażenia ataku podstawowego względem małych i bardzo małych istot o 1d4.\n- Zdrowe Odżywanie – jeśli zmniejszysz punkty życia istoty małej lub mniejszej do 0 lub mniej atakiem podst. (możesz automatycznie połknąć cel) lub „połknięciem”, istota umiera i zostaje przez ciebie strawiona, co przywraca Ci 2d4+2 punktów Życia.",
+        "Szansa": "pewne",
+        "Życie": "+5",
         "Ruch": "-1/-1/-1",
         "Obrażenia (paszcza)": "1d6 + 1 + 1/20 STR",
-        "Uwaga": "",
-        "Dodatkowe zdolności": ""
+        "Bonus do „Wytrzymałości”": "+10"
       }
     },
     {
@@ -522,7 +518,7 @@
       "name": "Forma Krokoliszka",
       "page": 446,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Przemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu. Krokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.",
+      "text": "Przemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu. Krokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.\n\nUwaga:\n- Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Dodatkowe zdolności:\n- Wielkie szczęki – szansa na trafienie atakiem podstawowym szczękami jest zmniejszona o 30. Szansa na sukces zdolności „Dzikość”, jeśli ma ona skorzystać z kości obrażeń ataku szczękami jest zmniejszona o 40. Kary te zostają zmniejszone o połowę, jeśli te akcje są wyprowadzane z wody i zniesione całkowicie, jeśli dodatkową są wyprowadzane z Ukrycia.\n- Długi Ogon – atak podstawowy ogonem może być wyprowadzany w cele oddalone nawet o 2,5 j., jeśli w linii ataku nie znajduje się inna istota lub przeszkoda.\n- Wir Śmierci – kiedy Krokoliszek trafił wroga atakiem podstawowym szczękami (wykonano rzut na obrażenia) może wybrać by zacząć obracać się wokół swojej osi, dotkliwie raniąc wroga. Podjęcie akcji jest darmowe i zabiera 3 punkty Kondycji. Wykonaj z wrogiem test przeciwstawny na Wytrzymałość – jeśli wygrasz, zadajesz wrogowi 3d4 natychmiastowych obrażeń prawdziwych. Jeśli znajdujesz się na lądzie dłużej niż od początku obecnej tury, obrażenia są zmniejszone o 1d4.\n\nDodatkowe zdolności:\n- Wielkie szczęki – szansa na trafienie atakiem podstawowym szczękami jest zmniejszona o 30. Szansa na sukces zdolności „Dzikość”, jeśli ma ona skorzystać z kości obrażeń ataku szczękami jest zmniejszona o 40. Kary te zostają zmniejszone o połowę, jeśli te akcje są wyprowadzane z wody i zniesione całkowicie, jeśli dodatkową są wyprowadzane z Ukrycia.\n- Długi Ogon – atak podstawowy ogonem może być wyprowadzany w cele oddalone nawet o 2,5 j., jeśli w linii ataku nie znajduje się inna istota lub przeszkoda.\n- Wir Śmierci – kiedy Krokoliszek trafił wroga atakiem podstawowym szczękami (wykonano rzut na obrażenia) może wybrać by zacząć obracać się wokół swojej osi, dotkliwie raniąc wroga. Podjęcie akcji jest darmowe i zabiera 3 punkty Kondycji. Wykonaj z wrogiem test przeciwstawny na Wytrzymałość – jeśli wygrasz, zadajesz wrogowi 3d4 natychmiastowych obrażeń prawdziwych. Jeśli znajdujesz się na lądzie dłużej niż od początku obecnej tury, obrażenia są zmniejszone o 1d4.",
       "activation": "aktywna",
       "circle": 1,
       "requirements": [
@@ -532,13 +528,13 @@
         "Typ": "transformacja",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
-        "Szansa": "pewne\n\nForma krokoliszka",
-        "Życie": "forma bazowa +4 Ruch: -1/-1/-1 (na lądzie) / +0/+2/+3 (w wodzie) Atak podstawowy (atak szczękami): 2d6+1/8 STR Atak podstawowy (cios ogonem): 1d8+1/10 STR Bonus do „Wytrzymałości”: +10 Bonus do „Uniku”: -10 (tylko na lądzie) / +5 (w wodzie) Uwaga:\n- Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Dodatkowe zdolności:\n- Wielkie szczęki – szansa na trafienie atakiem podstawowym szczękami jest zmniejszona o 30. Szansa na sukces zdolności „Dzikość”, jeśli ma ona skorzystać z kości obrażeń ataku szczękami jest zmniejszona o 40. Kary te zostają zmniejszone o połowę, jeśli te akcje są wyprowadzane z wody i zniesione całkowicie, jeśli dodatkową są wyprowadzane z Ukrycia.\n- Długi Ogon – atak podstawowy ogonem może być wyprowadzany w cele oddalone nawet o 2,5 j., jeśli w linii ataku nie znajduje się inna istota lub przeszkoda.\n- Wir Śmierci – kiedy Krokoliszek trafił wroga atakiem podstawowym szczękami (wykonano rzut na obrażenia) może wybrać by zacząć obracać się wokół swojej osi, dotkliwie raniąc wroga. Podjęcie akcji jest darmowe i zabiera 3 punkty Kondycji. Wykonaj z wrogiem test przeciwstawny na Wytrzymałość – jeśli wygrasz, zadajesz wrogowi 3d4 natychmiastowych obrażeń prawdziwych. Jeśli znajdujesz się na lądzie dłużej niż od początku obecnej tury, obrażenia są zmniejszone o 1d4.",
+        "Szansa": "pewne",
+        "Życie": "+4",
         "Ruch": "-1/-1/-1 (na lądzie) / +0/+2/+3 (w wodzie)",
         "Atak podstawowy (atak szczękami)": "2d6+1/8 STR",
         "Atak podstawowy (cios ogonem)": "1d8+1/10 STR",
-        "Uwaga": "",
-        "Dodatkowe zdolności": ""
+        "Bonus do „Wytrzymałości”": "+10",
+        "Bonus do „Uniku”": "-10 (tylko na lądzie) / +5 (w wodzie)"
       }
     },
     {
@@ -598,16 +594,11 @@
         "bonus „Bagienny Osiłek”, STA >/= 40"
       ],
       "fields": {
-        "Typ": "natychmiastowe",
+        "Typ": "natychmiastowe, stożek, przebijające",
         "Obrażenia": "1d6+1/20 STA + 1/15 SPT [Natura]",
-        "Czas rzucania": "0,5 tury",
-        "Koszt": "1 Energii",
-        "Szansa": "UM - 20",
-        "Pasywna": "Żywiołak Moczarów staje się istotą dużą. Jego maksymalne Życie wzrasta o +5.",
-        "Aktywna": "Przywracasz Życie swojemu Żywiołakowi Moczarów. Liczy się jako akcja typu „Inne” względem użycia",
-        "Wartość leczenia": "1d6+1",
-        "Zasięg": "10+1/20 PER",
-        "Wymagania": "bonus „Bagienny Osiłek”, STA >/= 40]\n\nPasywna: Żywiołak Moczarów staje się istotą dużą. Jego maksymalne Życie wzrasta o +5. Aktywna: Przywracasz Życie swojemu Żywiołakowi Moczarów. Liczy się jako akcja typu „Inne” względem użycia akcji w turze (dla tabeli Pecha nadal liczy się jako natychmiastowe). Liczy się jako akcja darmowa, jeśli zarówno wartość Życia Żywiołaka jak i Twoja są obecnie poniżej 1/2 wartości maksymalnej."
+        "Czas rzucania": "1 tura",
+        "Koszt": "8 Energii",
+        "Szansa": "UM - 10"
       }
     },
     {
@@ -663,7 +654,7 @@
     {
       "id": "abilitySchool:wielka_ksiega_grzybow",
       "kind": "abilitySchool",
-      "name": "WIELKA KSIĘGA GRZYBÓW",
+      "name": "Wielka Księga Grzybów",
       "page": 449,
       "text": ""
     },
@@ -673,14 +664,14 @@
       "name": "Grzybobranie",
       "page": 449,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Możesz udać się na Grzybobranie, by nazbierać świeżych grzybów. Do końca obecnego dnia, możesz używać Punktów Przygotowania w celu uznania, że podczas czasu spędzonego na „Grzybobraniu” znalazłeś danego grzyba. Uznanie, że znaleziono danego grzyba z listy poniżej jest akcją darmową o koszcie 1 Punktu Przygotowania. Niektóre zdolności mogą poszerzać pulę grzybów, jakie możesz znaleźć podczas „Grzybobrania” (ich koszt może się różnić i będzie zaznaczony w tych zdolnościach). Grzybami można rzucać (szansa na trafienie 60+poziom, typ: strzał) lub zjadać (akcja pewna, typ: Inne), a czas użycia obu tych akcji to 0,5 tury. Grzyby są świeże do końca obecnego dnia, potem nie nadają się już do użytku.",
+      "text": "Możesz udać się na Grzybobranie, by nazbierać świeżych grzybów. Do końca obecnego dnia, możesz używać Punktów Przygotowania w celu uznania, że podczas czasu spędzonego na „Grzybobraniu” znalazłeś danego grzyba. Uznanie, że znaleziono danego grzyba z listy poniżej jest akcją darmową o koszcie 1 Punktu Przygotowania. Niektóre zdolności mogą poszerzać pulę grzybów, jakie możesz znaleźć podczas „Grzybobrania” (ich koszt może się różnić i będzie zaznaczony w tych zdolnościach). Grzybami można rzucać (szansa na trafienie 60+poziom, typ: strzał) lub zjadać (akcja pewna, typ: Inne), a czas użycia obu tych akcji to 0,5 tury. Grzyby są świeże do końca obecnego dnia, potem nie nadają się już do użytku.\n\nLista grzybów: 1.Bardzo odżywczy grzyb – zjedzenie grzyba przywraca istocie 1d4+1 Życia. Rzut tym grzybem zadaje 1 punkt obrażeń. 2.Niesamowicie śmierdzący grzyb – zjedzenie tego grzyba wywołuje test na „Wytrzymałość”: porażka wywołuje wymioty, które zabierają 0,5 tury i zmniejszają szansę na kolejną reakcję (w tej lub następnej turze) o -20, sukces zaś wytwarza wokół Ciebie aurę smrodu na 1 minutę (nie może zostać oczyszczona) – wszystkie istoty na obszarze rozbłysku wokół Ciebie otrzymują karę -15 na sukces akcji ofensywnych i umiejętności. Rzut tym grzybem zadaje celowi 1 punkt obrażeń, jak również zmniejsza szansę na sukces jego akcji ofensywnych i umiejętności o -15 na okres do końca jego najbliższej tury.\n3. Grzyb pełen energii – zjedzenie tego grzyba zapewnia w kolejnej turze dodatkowo 0,5 tury. Rzut tym grzybem zadaje celowi 1d6+1 obrażeń (fizyczne).\n4. Naprawdę smaczny grzyb – zjedzenie tego grzyba zapewnia +10 na sukces kolejnej akcji. Rzut tym grzybem zadaje 1 punkt obrażeń.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "wzmocnienie",
         "Czas rzucania": "30 minut",
         "Koszt": "brak",
-        "Szansa": "91% Lista grzybów: 1.Bardzo odżywczy grzyb – zjedzenie grzyba przywraca istocie 1d4+1 Życia. Rzut tym grzybem zadaje 1 punkt obrażeń. 2.Niesamowicie śmierdzący grzyb – zjedzenie tego grzyba wywołuje test na „Wytrzymałość”: porażka wywołuje wymioty, które zabierają 0,5 tury i zmniejszają szansę na kolejną reakcję (w tej lub następnej turze) o -20, sukces zaś wytwarza wokół Ciebie aurę smrodu na 1 minutę (nie może zostać oczyszczona) – wszystkie istoty na obszarze rozbłysku wokół Ciebie otrzymują karę -15 na sukces akcji ofensywnych i umiejętności. Rzut tym grzybem zadaje celowi 1 punkt obrażeń, jak również zmniejsza szansę na sukces jego akcji ofensywnych i umiejętności o -15 na okres do końca jego najbliższej tury.\n3. Grzyb pełen energii – zjedzenie tego grzyba zapewnia w kolejnej turze dodatkowo 0,5 tury. Rzut tym grzybem zadaje celowi 1d6+1 obrażeń (fizyczne).\n4. Naprawdę smaczny grzyb – zjedzenie tego grzyba zapewnia +10 na sukces kolejnej akcji. Rzut tym grzybem zadaje 1 punkt obrażeń.",
+        "Szansa": "91%",
         "Lista grzybów": ""
       }
     },
@@ -960,7 +951,7 @@
     {
       "id": "abilitySchool:ksiega_zmierzchu",
       "kind": "abilitySchool",
-      "name": "KSIĘGA ZMIERZCHU",
+      "name": "Księga Zmierzchu",
       "page": 454,
       "text": "KRĄG III [dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
     },
@@ -1141,7 +1132,7 @@
     {
       "id": "abilitySchool:ksiega_zaklinania",
       "kind": "abilitySchool",
-      "name": "KSIĘGA ZAKLINANIA",
+      "name": "Księga Zaklinania",
       "page": 457,
       "text": "- Zaklęcie przedmiotu wymaga 0,5 godziny pracy. Szansa na sukces tej akcji jest pewna.\n- Zaklęcie danego kręgu powoduje, że przedmiot zaczyna liczyć się jako przedmiot konkretnej rzadkości\n\n(o ile nie posiada większej): Kręgu I – przedmiot magiczny, Kręgu II – artefakt, Kręgu III – relikt.\n- Niektóre zaklęcia ograniczone są do konkretnego rodzaju przedmiotu, wskazanego w nazwie. Jeśli w\n\nnazwie Zaklęcia nie pojawia się nazwa konkretnego ekwipunku, można użyć go na dowolnym elemencie ekwipunku.\n- Jeden element ekwipunku może dzierżyć na sobie tylko 1 rodzaj wzmocnienia z „Księgi Zaklinania” oraz jego ulepszenia w kolejnych kręgach (bonusy wówczas kumulują się). Rzucenie innego rodzaju zaklęcia na ten sam fragment ekwipunku powoduje zniszczenie poprzedniego wzmocnienia bez rekompensaty składników potrzebnych do jego rzucenia. Wyjątkiem są Nad-zaklęcia, które nie powodują usunięcia poprzedniego wzmocnienia.\n- Kiedy zaklęcie ma zwiększyć statystykę, nie może zwiększyć WS czy BS (chyba, że w opisie zaznaczono inaczej).\n- Jeśli zaklęcie zwiększa losową statystykę, wykonujesz rzut 1d9 (z WS i BS, gdzie 1 to WS a 9 to CHA; według kolejności na karcie postaci) lub 1d7 (bez WS i BS, gdzie 1 to STR a 7 to CHA).\n\nKRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego]"
     },
@@ -1234,7 +1225,7 @@
       "name": "Zaklęcie: Rozwój",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył; Efekt: Zwiększa losową statystykę o 2.",
+      "text": "Efekt",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył;",
@@ -1250,7 +1241,7 @@
       "name": "Zaklęcie: Siła Ziemi",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Korzeń Ziemny Efekt: +1 Energii [maksymalnej]",
+      "text": "Efekt",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Korzeń Ziemny",
@@ -1267,7 +1258,7 @@
       "name": "Zaklęcie: Ziołowa siła",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Korzeń Ziemny, 1x Korzeń Życiodajny Efekt: +2 Życia [maksymalnego]",
+      "text": "Efekt",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Korzeń Ziemny, 1x Korzeń Życiodajny",
@@ -1285,7 +1276,7 @@
       "name": "Zaklęcie broni: Eter",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Ziele Pokoju Efekt: sukces akcji zwiększa szansę na sukces kolejnej akcji o 5.",
+      "text": "Efekt",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Ziele Pokoju",
@@ -1302,7 +1293,7 @@
       "name": "Zaklęcie peleryny: Ukrycie",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Korzeń Ziemny Efekt: +3 do „Ukrycia”, +5 do „Kuglarstwa”, +1 AGY",
+      "text": "Efekt",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Korzeń Ziemny",
@@ -1319,7 +1310,7 @@
       "name": "Zaklęcie pancerza: Wytrzymałość Kypari",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Kryształ Kypari [70 srebra] Efekt: kiedy masz otrzymać obrażenia krytyczne, twój pancerz zwiększa się o 2 do początku twojej następnej tury [efekt nie może się kumulować].",
+      "text": "Efekt",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Kryształ Kypari [70 srebra]",
@@ -1336,7 +1327,7 @@
       "name": "Zaklęcie broni: Przypływ mocy",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Felwzrost Efekt: utrata przytomności lub śmierć wroga w promieniu 10 j. regeneruje 1 punkt Energii.",
+      "text": "Efekt",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Felwzrost",
@@ -1429,7 +1420,7 @@
       "name": "Zaklęcie broni: Rozbicie",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 2x Magiczny Kryształ, 1x Róg Wrzośca Efekt: +1% na trafienie krytyczne. Skuteczne trafienie krytyczne bronią (wykonano rzut na obrażenia) zmniejsza pancerz celu o 1 na 2 tury (użytkownika broni). Efekt nie kumuluje się.",
+      "text": "Efekt",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "2x Magiczny Kryształ, 1x Róg Wrzośca",
@@ -1476,17 +1467,19 @@
       "name": "Zaklęcie: Największy Rozwój",
       "page": 459,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Wymagania: „Zaklęcie pancerza: Dalszy Rozwój” Koszt: 3x Magiczny Kryształ; 1x magiczny pył Efekt: Zwiększa losową statystykę o 2. Musisz wybrać statystykę, której nie daje jeszcze zaklinany przedmiot.",
+      "text": "Efekt",
       "category": "zaklęcie",
       "puCost": 2,
       "fields": {
-        "Wymagania": "„Zaklęcie pancerza: Dalszy Rozwój”",
         "Koszt": "3x Magiczny Kryształ; 1x magiczny pył",
         "Efekt": "Zwiększa losową statystykę o 2. Musisz wybrać statystykę, której nie daje jeszcze zaklinany przedmiot."
       },
       "ingredients": [
         "3x Magiczny Kryształ",
         "1x magiczny pył"
+      ],
+      "requirements": [
+        "„Zaklęcie pancerza: Dalszy Rozwój”"
       ]
     },
     {
@@ -1716,7 +1709,7 @@
       "name": "Trujący jak Muchomor",
       "page": 453,
       "parentId": "talentTier:druid:grzybomanta:20",
-      "text": "Efekt pasywny: ataki podstawowe i zdolności typu „Uderzenie”, które zadają obrażenia Grzybomancie [wykonano rzut na obrażenia], nakładają na istotę je wyprowadzającą klątwę, która zadaje na koniec jej 2 najbliższych tur 1 punkt obrażeń prawdziwych. Efekt aktywny: postać może zebrać esencję swojej trucizny i wzmocnić najbliższą zdolność typu pocisk, jaką uda mu się z sukcesem rzucić w tej lub następnej turze [nie obszarowa, nie grad]. Zdolność ta zada dodatkowo 2d4 punkty obrażeń prawdziwych natychmiastowo w momencie trafienia, jak również na koniec dwóch najbliższych tur celu. Cel może próbować wykonać (za koszt swojej reakcji) test na „Wytrzymałość”, by skrócić czas działania efektu o 1 turę. Oczyszczenie efektu skraca czas działania efektu o 1 turę. [Typ: wzmocnienie;",
+      "text": "Efekt pasywny: ataki podstawowe i zdolności typu „Uderzenie”, które zadają obrażenia Grzybomancie [wykonano rzut na obrażenia], nakładają na istotę je wyprowadzającą klątwę, która zadaje na koniec jej 2 najbliższych tur 1 punkt obrażeń prawdziwych. Efekt aktywny: postać może zebrać esencję swojej trucizny i wzmocnić najbliższą zdolność typu pocisk, jaką uda mu się z sukcesem rzucić w tej lub następnej turze [nie obszarowa, nie grad]. Zdolność ta zada dodatkowo 2d4 punkty obrażeń prawdziwych natychmiastowo w momencie trafienia, jak również na koniec dwóch najbliższych tur celu. Cel może próbować wykonać (za koszt swojej reakcji) test na „Wytrzymałość”, by skrócić czas działania efektu o 1 turę. Oczyszczenie efektu skraca czas działania efektu o 1 turę.",
       "classId": "class:druid",
       "level": 20,
       "activation": "pasywna/aktywna",
@@ -1724,7 +1717,7 @@
         "Typ": "wzmocnienie",
         "Czas rzucania": "darmowe;",
         "Koszt": "brak;",
-        "Szansa": "pewne. Efektu można użyć nie częściej niż raz na minutę]"
+        "Szansa": "pewne. Efektu można użyć nie częściej niż raz na minutę"
       }
     },
     {
@@ -1744,6 +1737,42 @@
       "circle": 3,
       "activation": "aktywna",
       "puCost": 4
+    },
+    {
+      "id": "ability:ksiega_moczarow:witalnosc_moczarow",
+      "kind": "ability",
+      "name": "Witalność Moczarów",
+      "page": 445,
+      "parentId": "abilitySchool:ksiega_moczarow",
+      "text": "### Pasywna\nkiedy używasz Punktu Przeznaczenia, by przerzucić wynik testu na „Wytrzymałość”, wykonujesz 2 rzuty i wybierasz korzystniejszy wynik.\n\n### Aktywna\nWzywasz moc Moczarów i otaczasz się osłoną, która utrzymuje się przez maksymalnie 3 tury. (licząc od kolejnej tury rzucającego, do końca ostatniej tury).",
+      "activation": "pasywna/aktywna",
+      "fields": {
+        "Typ": "wzmocnienie, osłona",
+        "Wartość Osłony": "1d6+1/20 SPT",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "4 Energii",
+        "Szansa": "UM + 10"
+      }
+    },
+    {
+      "id": "ability:ksiega_moczarow:wiekszy_bo_na_bagiennym_nawozie",
+      "kind": "ability",
+      "name": "Większy, bo na bagiennym nawozie",
+      "page": 447,
+      "parentId": "abilitySchool:ksiega_moczarow",
+      "text": "### Pasywna\nŻywiołak Moczarów staje się istotą dużą. Jego maksymalne Życie wzrasta o +5.\n\n### Aktywna\nPrzywracasz Życie swojemu Żywiołakowi Moczarów. Liczy się jako akcja typu „Inne” względem użycia akcji w turze (dla tabeli Pecha nadal liczy się jako natychmiastowe). Liczy się jako akcja darmowa, jeśli zarówno wartość Życia Żywiołaka jak i Twoja są obecnie poniżej 1/2 wartości maksymalnej.",
+      "activation": "pasywna/aktywna",
+      "requirements": [
+        "bonus „Bagienny Osiłek”, STA >/= 40"
+      ],
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Wartość leczenia": "1d6+1",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "1 Energii",
+        "Zasięg": "10+1/20 PER",
+        "Szansa": "UM - 20"
+      }
     }
   ]
 }

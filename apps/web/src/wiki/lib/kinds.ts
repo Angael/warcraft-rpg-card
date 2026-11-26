@@ -115,3 +115,41 @@ export function entryHref(id: string): string {
     return `${WIKI_ROOT}/wpis/${encodeURIComponent(`classPath:${lvl[1]}`)}#poziom-${lvl[2]}`;
   return `${WIKI_ROOT}/wpis/${encodeURIComponent(id)}`;
 }
+
+/** Polish count forms per kind: [1, 2–4, 5+] ("1 poziom", "3 poziomy", "12 poziomów"). */
+const KIND_FORMS: Record<EntryKind, [string, string, string]> = {
+  rule: ["zasada", "zasady", "zasad"],
+  keyword: ["termin", "terminy", "terminów"],
+  race: ["rasa", "rasy", "ras"],
+  origin: ["pochodzenie", "pochodzenia", "pochodzeń"],
+  class: ["klasa", "klasy", "klas"],
+  classPath: ["ścieżka", "ścieżki", "ścieżek"],
+  pathLevel: ["poziom", "poziomy", "poziomów"],
+  pathOption: ["opcja", "opcje", "opcji"],
+  skill: ["umiejętność", "umiejętności", "umiejętności"],
+  abilitySchool: ["szkoła", "szkoły", "szkół"],
+  ability: ["zdolność", "zdolności", "zdolności"],
+  talentTier: ["próg talentów", "progi talentów", "progów talentów"],
+  talent: ["talent", "talenty", "talentów"],
+  creature: ["istota", "istoty", "istot"],
+  table: ["tabela", "tabele", "tabel"],
+  item: ["przedmiot", "przedmioty", "przedmiotów"],
+  recipe: ["receptura", "receptury", "receptur"],
+  ingredient: ["składnik", "składniki", "składników"],
+  supplement: ["dodatek", "dodatki", "dodatków"],
+};
+
+/** Polish plural form index for n: 0 → one, 1 → few (2–4, not 12–14), 2 → many. */
+export function pluralIndex(n: number): 0 | 1 | 2 {
+  if (n === 1) return 0;
+  const d = n % 10;
+  const dd = n % 100;
+  return d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? 1 : 2;
+}
+
+export const plural = (n: number, forms: [string, string, string]) =>
+  `${n} ${forms[pluralIndex(n)]}`;
+
+/** "12 poziomów", "1 pochodzenie", "3 zdolności". */
+export const countLabel = (kind: EntryKind, n: number) =>
+  plural(n, KIND_FORMS[kind]);

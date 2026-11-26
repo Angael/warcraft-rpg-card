@@ -794,7 +794,7 @@
       "name": "Nova Pustki i Zepsucia –wywołujesz wybuch",
       "page": 140,
       "parentId": "pathLevel:szaman:mroczny_szaman:19",
-      "text": "Nova Pustki i Zepsucia –wywołujesz wybuch negatywnych energii, który obejmuje wszystkie cele na obszarze (9, 18 lub 27) w zasięgu do 10+1/5 INT j. Nova zadaje natychmiastowo obrażenia o wartości 1/15 INT(1d4+1) obrażeń prawdziwych [Cień], jak również nakłada klątwę, która zadaje na początku każdej tury celu dodatkowe 1d4+1 obrażeń prawdziwych [Śmierć] – klątwa utrzymuje się do 10 tur. Istoty, które otrzymały od zdolności co najmniej 30 punktów obrażeń, zostają objęte losową Mutacją [jeśli istota jest śmiertelna – ostateczną decyzję co do statusu podejmuje Mistrz Gry]. W chwili przemiany istota musi zdać test na Odwagę – jeśli nie zda, zostaje Ogłuszona na 1d4 tur, jak również spowolnienie (2,10) [Czas rzucania: 1 tura; Koszt: 10 Energii; Szansa: UM].",
+      "text": "Nova Pustki i Zepsucia –wywołujesz wybuch negatywnych energii, który obejmuje wszystkie cele na obszarze (9, 18 lub 27) w zasięgu do 10+1/5 INT j. Nova zadaje natychmiastowo obrażenia o wartości 1/15 INT(1d4+1) obrażeń prawdziwych [Cień], jak również nakłada klątwę, która zadaje na początku każdej tury celu dodatkowe 1d4+1 obrażeń prawdziwych [Śmierć] – klątwa utrzymuje się do 10 tur. Istoty, które otrzymały od zdolności co najmniej 30 punktów obrażeń, zostają objęte losową Mutacją [jeśli istota jest śmiertelna – ostateczną decyzję co do statusu podejmuje Mistrz Gry]. W chwili przemiany istota musi zdać test na Odwagę – jeśli nie zda, zostaje Ogłuszona na 1d4 tur, jak również spowolnienie (2,10)",
       "classPathId": "classPath:szaman:mroczny_szaman",
       "level": 19,
       "fields": {
@@ -2196,7 +2196,7 @@
       "name": "To moje bagno!",
       "page": 147,
       "parentId": "pathLevel:szaman:bagienny_pustelnik:17",
-      "text": "sprawiasz, że obszar 7 j. wokół Ciebie staje się Trudnym Terenem, na którym sojusznicy posiadają +2 Pancerza. Efekt trwa 2 tury. Koszt tej zdolności zmniejsza się o 1 za każdą spowolnioną przez Ciebie istotę w ciągu ostatniej minuty. [typ: natychmiastowe, koszt: 12 Energii, szansa: UM-5, czas rzucania: darmowe].",
+      "text": "sprawiasz, że obszar 7 j. wokół Ciebie staje się Trudnym Terenem, na którym sojusznicy posiadają +2 Pancerza. Efekt trwa 2 tury. Koszt tej zdolności zmniejsza się o 1 za każdą spowolnioną przez Ciebie istotę w ciągu ostatniej minuty.",
       "classPathId": "classPath:szaman:bagienny_pustelnik",
       "level": 17,
       "fields": {

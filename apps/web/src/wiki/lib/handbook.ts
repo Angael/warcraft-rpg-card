@@ -171,3 +171,14 @@ export function pageLabel(e: Pick<HandbookEntry, "page" | "pageEnd">): string {
     ? `s. ${e.page}–${e.pageEnd}`
     : `s. ${e.page}`;
 }
+
+/** Children counted per kind in first-seen order (tables excluded: they render inline). */
+export function childCounts(
+  index: HandbookIndex,
+  id: string,
+): Array<[EntryKind, number]> {
+  const counts = new Map<EntryKind, number>();
+  for (const c of index.children.get(id) ?? [])
+    if (c.kind !== "table") counts.set(c.kind, (counts.get(c.kind) ?? 0) + 1);
+  return [...counts];
+}

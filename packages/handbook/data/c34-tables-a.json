@@ -271,7 +271,7 @@
     {
       "id": "table:suplement_przedmiotow",
       "kind": "table",
-      "name": "SUPLEMENT PRZEDMIOTÓW",
+      "name": "Suplement Przedmiotów",
       "page": 488,
       "text": "",
       "columns": [
@@ -294,7 +294,7 @@
     {
       "id": "table:bronie_jednoreczne",
       "kind": "table",
-      "name": "BRONIE JEDNORĘCZNE",
+      "name": "Bronie Jednoręczne",
       "page": 488,
       "text": "",
       "columns": [
@@ -473,7 +473,7 @@
     {
       "id": "table:bronie_dwureczna",
       "kind": "table",
-      "name": "BRONIE DWURĘCZNA",
+      "name": "Bronie Dwuręczna",
       "page": 488,
       "text": "",
       "columns": [
@@ -652,7 +652,7 @@
     {
       "id": "table:bronie_miotane_1",
       "kind": "table",
-      "name": "BRONIE MIOTANE (1)",
+      "name": "Bronie Miotane (1)",
       "page": 489,
       "text": "1) Zasięg rzutu równy jest 5+1/20 STR jednostek. Można używać również jako broni do walki w zwarciu, lecz szansa na trafienie jest wtedy zmniejszona o 10.",
       "columns": [
@@ -769,7 +769,7 @@
     {
       "id": "table:bronie_zasiegowa_jednoreczna_2",
       "kind": "table",
-      "name": "BRONIE ZASIĘGOWA JEDNORĘCZNA (2)",
+      "name": "Bronie Zasięgowa Jednoręczna (2)",
       "page": 489,
       "text": "2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "columns": [
@@ -886,7 +886,7 @@
     {
       "id": "table:bronie_zasiegowa_dwureczna_2",
       "kind": "table",
-      "name": "BRONIE ZASIĘGOWA DWURĘCZNA (2)",
+      "name": "Bronie Zasięgowa Dwuręczna (2)",
       "page": 489,
       "text": "",
       "columns": [
@@ -1003,7 +1003,7 @@
     {
       "id": "table:amunicja_i_inne_bitewne",
       "kind": "table",
-      "name": "AMUNICJA I INNE BITEWNE",
+      "name": "Amunicja I Inne Bitewne",
       "page": 489,
       "text": "",
       "columns": [
@@ -1140,7 +1140,7 @@
     {
       "id": "table:pancerz_plytowy",
       "kind": "table",
-      "name": "PANCERZ PŁYTOWY",
+      "name": "Pancerz Płytowy",
       "page": 490,
       "text": "",
       "columns": [
@@ -1268,7 +1268,7 @@
     {
       "id": "table:pancerz_lekki",
       "kind": "table",
-      "name": "PANCERZ LEKKI",
+      "name": "Pancerz Lekki",
       "page": 490,
       "text": "",
       "columns": [
@@ -1396,7 +1396,7 @@
     {
       "id": "table:pancerz_skorzany",
       "kind": "table",
-      "name": "PANCERZ SKÓRZANY",
+      "name": "Pancerz Skórzany",
       "page": 490,
       "text": "",
       "columns": [
@@ -1524,7 +1524,7 @@
     {
       "id": "table:pancerz_z_tkaniny",
       "kind": "table",
-      "name": "PANCERZ Z TKANINY",
+      "name": "Pancerz z Tkaniny",
       "page": 490,
       "text": "",
       "columns": [
@@ -1652,7 +1652,7 @@
     {
       "id": "table:zbroje_dla_wierzchowcow",
       "kind": "table",
-      "name": "ZBROJE DLA WIERZCHOWCÓW",
+      "name": "Zbroje dla Wierzchowców",
       "page": 490,
       "text": "3) Waga pancerzy noszonych w ekwipunku liczy się do Obciążenia, a podczas ich noszenia, nie dolicza się ich.",
       "columns": [
@@ -1780,7 +1780,7 @@
     {
       "id": "table:tarcze_3",
       "kind": "table",
-      "name": "TARCZE (3)",
+      "name": "Tarcze (3)",
       "page": 490,
       "text": "3) Korzystanie z Tarczy możliwe jest tylko, jeśli postać posiada odpowiednią zdolność pasywną.",
       "columns": [
@@ -1854,7 +1854,7 @@
     {
       "id": "table:artykuly_niebitewne",
       "kind": "table",
-      "name": "ARTYKUŁY NIEBITEWNE",
+      "name": "Artykuły Niebitewne",
       "page": 490,
       "text": "",
       "columns": [
@@ -2296,7 +2296,7 @@
     {
       "id": "table:artykuly_spozywcze",
       "kind": "table",
-      "name": "ARTYKUŁY SPOŻYWCZE",
+      "name": "Artykuły Spożywcze",
       "page": 491,
       "text": "",
       "columns": [
@@ -2782,7 +2782,7 @@
     {
       "id": "table:materialy",
       "kind": "table",
-      "name": "MATERIAŁY",
+      "name": "Materiały",
       "page": 492,
       "text": "",
       "columns": [
@@ -3451,7 +3451,7 @@
     {
       "id": "table:urzadzenia_technologiczne",
       "kind": "table",
-      "name": "URZĄDZENIA TECHNOLOGICZNE",
+      "name": "Urządzenia Technologiczne",
       "page": 493,
       "text": "4)Zasięg rzutu równy jest 5+1/20 STR jednostek. Szansa na trafienie to 60+poziom rzucającego",
       "columns": [
@@ -3714,7 +3714,7 @@
       "category": "gadżet",
       "fields": {
         "Nazwa": "Motorower [Wierzchowiec]",
-        "Opis": "Z. ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej. Może udźwignąć istoty małe i średnie [o zbliżonej łącznej masie do 200 kg – 2 miejsca siedzące]. Udźwig na sprzęt to 7 j. Kondycja: niewyczerpana",
+        "Opis": "Z. ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej. Może udźwignąć istoty małe i średnie [o zbliżonej łącznej masie do 200 kg – 2 miejsca siedzące]. Udźwig na sprzęt to 7 j. Kondycja: niewyczerpana]",
         "Cena": "8 złota",
         "Waga": "20 j."
       },
@@ -3737,7 +3737,7 @@
       "category": "gadżet",
       "fields": {
         "Nazwa": "Samochód",
-        "Opis": "Zasięg ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Udźwig na sprzęt to 20 j. Kondycja: niewyczerpana",
+        "Opis": "Zasięg ruchów: 8/-/20 [Sprint może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Udźwig na sprzęt to 20 j. Kondycja: niewyczerpana]",
         "Cena": "16 złota",
         "Waga": "80 j."
       },
@@ -3764,7 +3764,7 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPostać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona.\nPostać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu.\nPostać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu zwiększone o 2. Musi\nwykonać darmowy test na „Wytrzymałość”, lub zostanie Ogłuszona na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Postać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona. Postać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu. Postać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu zwiększone o 2. Musi wykonać darmowy test na „Wytrzymałość”, lub zostanie Ogłuszona na 1 turę."
         ],
         [
           "96-97",
@@ -3800,7 +3800,7 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPostać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona.\nPostać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie\nma żadnych sojuszników, przyjmujemy, że strzela w swoją część ciała i sam otrzymuje obrażenia.\nPróbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego\ncelu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że\nstrzela on sobie w nogę i sam otrzymuje obrażenia. Siła strzału powoduje, że broń uderza strzelającego w\ngłowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Postać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela w swoją część ciała i sam otrzymuje obrażenia. Próbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela on sobie w nogę i sam otrzymuje obrażenia. Siła strzału powoduje, że broń uderza strzelającego w głowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę."
         ],
         [
           "96-97",
@@ -3836,7 +3836,7 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Postać otrzymuje również\nobrażenia prawdziwe o wartości 1d4+1 (związane z utratą kontroli nad niebezpieczną Energią).\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia\nprawdziwe o wartości 1d6+1/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią).\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia\nprawdziwe o wartości 1d8+2/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Musi\nzdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Postać otrzymuje również obrażenia prawdziwe o wartości 1d4+1 (związane z utratą kontroli nad niebezpieczną Energią). Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d8+2/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
         ],
         [
           "96-97",
@@ -3872,7 +3872,7 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności.\nBohater zużywa wszystkie punkty Energii. Szansa na jego kolejną akcję zmniejsza się o 20.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Szansa na jego kolejną akcję\nzmniejsza się o 20. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1. Musi zdać darmowy test na\n„Koncentrację” lub zostanie ogłuszony na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater zużywa wszystkie punkty Energii. Szansa na jego kolejną akcję zmniejsza się o 20. Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Szansa na jego kolejną akcję zmniejsza się o 20. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1. Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
         ],
         [
           "96-97",
@@ -3907,7 +3907,7 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPewne niepowodzenie. Obrażenia od akcji wywołującej tę reakcję są zwiększone do 150% [może się\nkumulować z obrażeniami krytycznymi trafień].\nPewne niepowodzenie. Wszelkie obrażenia jakie postać otrzymuje do początku swojej następnej tury są\nzwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień].\nPewne niepowodzenie. Obrażenia jakie otrzymujesz do początku twojej następnej tury są zwiększone do\n150% [może się kumulować z obrażeniami krytycznymi trafień]. Musisz zdać darmowy test na\n„Koncentrację”/„Wytrzymałość” lub zostaniesz ogłuszony na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Pewne niepowodzenie. Obrażenia od akcji wywołującej tę reakcję są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Pewne niepowodzenie. Wszelkie obrażenia jakie postać otrzymuje do początku swojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Pewne niepowodzenie. Obrażenia jakie otrzymujesz do początku twojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Musisz zdać darmowy test na „Koncentrację”/„Wytrzymałość” lub zostaniesz ogłuszony na 1 turę."
         ],
         [
           "96-97",
@@ -4696,7 +4696,7 @@
         ],
         [
           "78-80",
-          "Wybierz jeden z poniższych efektów:\n- Zostajesz wyciszony na 1 turę.\n- Wybrany sojusznik w promieniu do 10 j. otrzymuje d6+2 obrażeń przebijających.\n- Tracisz 5 Energii."
+          "Wybierz jeden z poniższych efektów: - Zostajesz wyciszony na 1 turę. - Wybrany sojusznik w promieniu do 10 j. otrzymuje d6+2 obrażeń przebijających. - Tracisz 5 Energii."
         ],
         [
           "81-83",

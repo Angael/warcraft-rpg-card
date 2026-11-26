@@ -577,7 +577,7 @@
       "text": "Roślina rosnąca w śniegu, jedynie tam gdzie nie roztapia się przez cały rok. Według plotek wnętrze jej kwiatów chłodzi powietrze dookoła nawet dobę po zerwaniu.",
       "fields": {
         "Pospolitość": "40",
-        "Teren": "Wymagania: Teren permanentnie zaśnieżony"
+        "Teren": "Teren permanentnie zaśnieżony"
       }
     },
     {
@@ -589,7 +589,7 @@
       "text": "Roślina rosnąca wyłącznie na pustyniach, najłatwiejsza do znalezienia w nocy, dzięki delikatnemu połyskowi jaki roślina emituje w zupełnej ciemności. Delikatny blask przeważnie opisywany jest jako podobny do rozgrzanego metalu.",
       "fields": {
         "Pospolitość": "40",
-        "Teren": "Wymagania: Teren pustynny"
+        "Teren": "Teren pustynny"
       }
     },
     {
@@ -601,7 +601,7 @@
       "text": "Bardzo rzadka, silnie magiczna roślina. Najczęściej spotykana w pobliżu starożytnych miejsc zamieszkiwania elfów, tytanów lub trolli w lesie Felwood. Wyrasta na skutek mutacji naturalnego lotosu pod wpływem energii Fel.",
       "fields": {
         "Pospolitość": "40",
-        "Teren": "Wymagania: Las Felwood (lub inne miejsce nasączone energią Fel)"
+        "Teren": "Las Felwood (lub inne miejsce nasączone energią Fel)"
       }
     },
     {
@@ -613,7 +613,7 @@
       "text": "Grzyb rosnący wyłącznie pod ziemią, łatwy do odnalezienia dzięki faktowi, że świeci własnym światłem. Przez swój wygląd, wiąże się z nim wiele legend, lecz prawdopodobnie to zwykły grzyb.",
       "fields": {
         "Pospolitość": "40",
-        "Teren": "Wymagania: Jaskinie"
+        "Teren": "Jaskinie"
       }
     },
     {
@@ -1697,9 +1697,15 @@
       "name": "Zwój zapisania większego zaklęcia",
       "page": 430,
       "parentId": "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
-      "text": "Wymagania: Zwój zapisania pomniejszego zaklęcia Składniki: arkusz, 3x pył magiczny Umożliwia zapisanie na zwoju zdolności Kręgu II (typu Wzmocnienie, Pocisk, Natychmiastowe, Translokacja). Każdy może użyć zdolności za połowę jej kosztu energii. Sukces zdolności równy jest (Umiejętności Magicznych osoby używającej zwoju -10). Rzucenie zaklęcia ze zwoju zajmuje 0,5 tury + czas rzucania zaklęcia oraz liczy się jako typ akcji \"użycie przedmiotu\".",
+      "text": "Umożliwia zapisanie na zwoju zdolności Kręgu II (typu Wzmocnienie, Pocisk, Natychmiastowe, Translokacja). Każdy może użyć zdolności za połowę jej kosztu energii. Sukces zdolności równy jest (Umiejętności Magicznych osoby używającej zwoju -10). Rzucenie zaklęcia ze zwoju zajmuje 0,5 tury + czas rzucania zaklęcia oraz liczy się jako typ akcji \"użycie przedmiotu\".",
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "requirements": [
+        "Zwój zapisania pomniejszego zaklęcia"
+      ],
+      "fields": {
+        "Składniki": "arkusz, 3x pył magiczny"
+      }
     },
     {
       "id": "ability:ksiega_inskrypcji:zwoj_zapisania_ulepszenia",

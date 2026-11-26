@@ -230,7 +230,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "Inne, natychmiastowe, obszarowe (7), spowolnienie (1,1)",
-        "Obrażenia": "1d6+1/20 INT [fizyczne",
+        "Obrażenia": "1d6+1/20 INT [fizyczne]",
         "Czas rzucania": "1 tura",
         "Zasięg": "4+1/20 INT",
         "Koszt": "4 Energii, 1 Złom",
@@ -248,7 +248,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "wzmocnienie strzału",
-        "Obrażenia": "1d4+1 [fizyczne",
+        "Obrażenia": "1d4+1 [fizyczne]",
         "Czas rzucania": "darmowe",
         "Koszt": "5 Energii",
         "Szansa": "pewne"
@@ -633,7 +633,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, przebijające",
-        "Obrażenia": "2d4+1/20 INT [Ogień",
+        "Obrażenia": "2d4+1/20 INT [Ogień]",
         "Czas rzucania": "1 tura",
         "Zasięg": "10+1/20 INT",
         "Koszt": "3 Energii",
@@ -759,7 +759,7 @@
       "fields": {
         "Typ": "natychmiastowe, przebijające",
         "Wartość leczenia": "2d6-2+1/15 INT",
-        "Obrażenia": "1d6+1/20 INT [Błyskawica",
+        "Obrażenia": "1d6+1/20 INT [Błyskawica]",
         "Czas rzucania": "0,5 tury",
         "Zasięg": "4+1/15 INT",
         "Koszt": "7 Energii",

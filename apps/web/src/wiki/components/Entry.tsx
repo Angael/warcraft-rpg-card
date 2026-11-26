@@ -1,7 +1,7 @@
 /**
  * Why: handbook entry rendering shared by wiki pages and quick-find previews: EntryLink (router link that the
  * HoverPreviewLayer picks up), RichText (FORMAT.md markup: paragraphs, lists, sub-headings, **bold**, with
- * auto-linked names), StatCard ("rolls & math" grid), ItemStats (price/weight/damage chips), EntryFacts
+ * auto-linked names), StatList (calm label/value stat block with key-stat pills), ItemStats (price/weight/damage pills), EntryFacts
  * (activation / Krąg / PU badges), Requirements, QuestCard, alchemy thumbnails and ingredient lists,
  * CreatureBlock, TableView (+ notes callout, child tables) and EntryPreview.
  * Use in: wiki pages, QuickFindDialog, HoverPreviewLayer.
@@ -27,7 +27,6 @@ import {
   parseIngredient,
 } from "../lib/alchemyImages";
 import {
-  KEY_STATS,
   type Quest,
   abilityMeta,
   activationOf,
@@ -36,6 +35,7 @@ import {
   creatureAction,
   creatureBody,
   creatureStats,
+  normActivation,
   orderedFields,
   questOf,
   statFields,
@@ -43,16 +43,18 @@ import {
 } from "../lib/entryText";
 import {
   KIND_SINGULAR,
+  childCounts,
   entryContext,
   entryTitle,
   normalizeName,
   pageLabel,
   roman,
 } from "../lib/handbook";
-import { entryHref } from "../lib/kinds";
+import { countLabel, entryHref } from "../lib/kinds";
 import { linkify, splitBold, stripMarkup, toBlocks } from "../lib/linkify";
 import { useHandbook } from "../lib/loadHandbook";
 import s from "./Entry.module.css";
+import { KindIcon, kindGroup } from "./KindMarker";
 
 const cx = (...names: Array<string | false | undefined>) =>
   names.filter(Boolean).join(" ");
@@ -247,6 +249,7 @@ const KIND_COLOR: Partial<Record<HandbookEntry["kind"], MantineColor>> = {
 export function KindBadge({ entry }: { entry: HandbookEntry }) {
   return (
     <Badge
+      tt="none"
       size="sm"
       variant="light"
       radius="sm"
@@ -277,6 +280,22 @@ function StatValue({ text }: { text: string }) {
   return <>{out}</>;
 }
 
+/** "aktywna" / "pasywna" / other activation marker as a small badge. */
+export function ActivationBadge({ value }: { value: string }) {
+  const active = value.startsWith("aktyw");
+  return (
+    <Badge
+      size="sm"
+      radius="sm"
+      variant={active ? "filled" : "light"}
+      color={active ? "orange" : value.startsWith("pasyw") ? "teal" : "gray"}
+      tt="none"
+    >
+      {value}
+    </Badge>
+  );
+}
+
 /** Facts line for abilities/recipes/talents: activation, circle, PU cost. */
 export function EntryFacts({ entry }: { entry: HandbookEntry }) {
   const act = activationOf(entry);
@@ -286,25 +305,10 @@ export function EntryFacts({ entry }: { entry: HandbookEntry }) {
   return (
     <span className={s.facts}>
       {(act?.split("/") ?? []).map((a) => (
-        <Badge
-          key={a}
-          size="sm"
-          radius="sm"
-          variant={a.startsWith("aktyw") ? "filled" : "light"}
-          color={
-            a.startsWith("aktyw")
-              ? "orange"
-              : a.startsWith("pasyw")
-                ? "teal"
-                : "gray"
-          }
-          tt="lowercase"
-        >
-          {a}
-        </Badge>
+        <ActivationBadge key={a} value={a} />
       ))}
       {circle ? (
-        <Badge size="sm" radius="sm" variant="outline" color="dark">
+        <Badge size="sm" radius="sm" variant="outline" color="dark" tt="none">
           Krąg {roman(circle)}
         </Badge>
       ) : null}
@@ -485,29 +489,89 @@ export function IngredientList({
   );
 }
 
-/** "Rolls & math" card: the entry's stat fields as a grid, key numbers emphasized. */
-export function StatCard({
+/** Stats shown as compact pills (short values only); the rest become label/value rows. */
+const PILL_STATS = new Set([
+  "Koszt",
+  "Szansa",
+  "Zasięg",
+  "Czas rzucania",
+  "Czas trwania",
+  "Odnowienie",
+  "Typ",
+]);
+const ACCENT_STATS = new Set(["Obrażenia", "Leczenie"]);
+const PILL_MAX = 26;
+const INLINE_MAX = 44;
+
+/**
+ * Stat block for abilities, race/origin/class fields, creature stats and item fields: calm label/value
+ * rows, short key stats (Koszt, Szansa, Zasięg…) as pills, damage/healing with a subtle accent.
+ * `inline` (cards, previews) renders every short field as a chip and only long values as rows.
+ */
+export function StatList({
   fields,
-  compact,
+  inline,
+  className,
 }: {
-  fields: LabeledFields;
-  compact?: boolean;
+  fields: LabeledFields | Array<[string, string]>;
+  inline?: boolean;
+  className?: string;
 }) {
+  const all = (Array.isArray(fields) ? fields : orderedFields(fields)).filter(
+    ([, v]) => v?.trim(),
+  );
+  if (!all.length) return null;
+  const pills: Array<[string, string]> = [];
+  const rows: Array<[string, string]> = [];
+  for (const kv of all) {
+    const [k, v] = kv;
+    if (
+      inline
+        ? v.length <= INLINE_MAX
+        : PILL_STATS.has(k) && v.length <= PILL_MAX
+    )
+      pills.push(kv);
+    else rows.push(kv);
+  }
   return (
-    <dl className={cx(s.stats, compact && s.statsCompact)}>
-      {orderedFields(fields).map(([k, v]) => (
-        <div key={k} className={cx(s.stat, KEY_STATS.has(k) && s.statKey)}>
-          <dt>{k}</dt>
-          <dd>
-            <StatValue text={v || "—"} />
-          </dd>
+    <div className={cx(s.statList, inline && s.statListInline, className)}>
+      {pills.length ? (
+        <div className={s.pills}>
+          {pills.map(([k, v]) => (
+            <span
+              key={k}
+              className={s.pill}
+              data-tone={ACCENT_STATS.has(k) ? "accent" : undefined}
+            >
+              <span className={s.pillLabel}>{k}</span>
+              <span className={s.pillValue}>
+                <StatValue text={v} />
+              </span>
+            </span>
+          ))}
         </div>
-      ))}
-    </dl>
+      ) : null}
+      {rows.length ? (
+        <dl className={s.statRows}>
+          {rows.map(([k, v]) => (
+            <div
+              key={k}
+              className={s.statRow}
+              data-tone={ACCENT_STATS.has(k) ? "accent" : undefined}
+            >
+              <dt>{k}</dt>
+              <dd>
+                <StatValue text={v} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+    </div>
   );
 }
 
-/** Entry text without the facts already shown by StatCard / CreatureBlock. */
+/** Entry text without the facts already shown by StatList / CreatureBlock. */
 export function EntryBody({
   entry,
   maxChars,
@@ -551,19 +615,18 @@ export function CreatureBlock({
   links?: boolean;
 }) {
   const stats = creatureStats(entry.stats ?? {});
-  const actions = (entry.actions ?? []).map((a) => ({
-    name: a.name,
-    ...creatureAction(entry.text, a),
-  }));
+  const actions = (entry.actions ?? []).map((a) => {
+    const parsed = creatureAction(entry.text, a);
+    return {
+      name: a.name,
+      activation: normActivation(a.activation),
+      text: parsed.text,
+      fields:
+        a.fields && Object.keys(a.fields).length ? a.fields : parsed.fields,
+    };
+  });
   return (
     <div className={cx(s.creature, compact && s.creatureCompact)}>
-      {entry.size ? (
-        <div className={s.facts}>
-          <Badge size="sm" radius="sm" variant="light" color="gray">
-            istota {entry.size}
-          </Badge>
-        </div>
-      ) : null}
       {stats.core.length ? (
         <div className={s.coreStats}>
           {stats.core.map(([k, v]) => (
@@ -574,17 +637,30 @@ export function CreatureBlock({
           ))}
         </div>
       ) : null}
-      {stats.other.length ? (
-        <StatCard fields={Object.fromEntries(stats.other)} compact />
+      {stats.other.length || entry.size ? (
+        <StatList
+          fields={[
+            ...(entry.size
+              ? ([["Rozmiar", entry.size]] as Array<[string, string]>)
+              : []),
+            ...stats.other,
+          ]}
+          inline={compact}
+        />
       ) : null}
       {!compact && actions.length ? (
         <div className={s.actions}>
-          <h3>Zdolności</h3>
+          <h3 className={s.sectionLabel}>Zdolności</h3>
           {actions.map((a, i) => (
             <div key={i} className={s.action}>
-              <div className={s.actionName}>{a.name}</div>
-              {a.fields ? <StatCard fields={a.fields} compact /> : null}
-              <RichText text={a.text} refs={entry.refs} links={links} />
+              <div className={s.actionHead}>
+                <span className={s.actionName}>{a.name}</span>
+                {a.activation ? <ActivationBadge value={a.activation} /> : null}
+              </div>
+              {a.fields ? <StatList fields={a.fields} inline /> : null}
+              {a.text ? (
+                <RichText text={a.text} refs={entry.refs} links={links} />
+              ) : null}
             </div>
           ))}
         </div>
@@ -808,33 +884,49 @@ export function ItemStats({
   compact?: boolean;
 }) {
   const { chips, long } = itemFacts(entry);
-  if (!chips.length && !long.length && !entry.category) return null;
+  if (!chips.length && !long.length) return null;
   return (
-    <div className={cx(s.item, compact && s.itemCompact)}>
+    <div className={cx(s.statList, compact && s.statListInline)}>
       {chips.length ? (
-        <div className={s.itemChips}>
+        <div className={s.pills}>
           {chips.map(([k, v]) => {
             const key = normalizeName(k);
             return (
-              <div key={k} className={s.itemChip} data-key={key}>
-                <span className={s.itemChipLabel}>
+              <span
+                key={k}
+                className={s.pill}
+                data-tone={
+                  key === "cena"
+                    ? "gold"
+                    : key === "obrazenia"
+                      ? "accent"
+                      : undefined
+                }
+              >
+                <span className={s.pillLabel}>
                   {ITEM_ICONS[key] ?? null}
                   {k}
                 </span>
-                <strong>
+                <span className={s.pillValue}>
                   <StatValue text={v} />
-                </strong>
-              </div>
+                </span>
+              </span>
             );
           })}
         </div>
       ) : null}
-      {long.map(([k, v]) => (
-        <div key={k} className={s.itemLong}>
-          <span className={s.ingLabel}>{k}</span>
-          <RichText text={v} links={!compact} previews={!compact} />
-        </div>
-      ))}
+      {long.length ? (
+        <dl className={s.statRows}>
+          {long.map(([k, v]) => (
+            <div key={k} className={s.statRow} data-long>
+              <dt>{k}</dt>
+              <dd>
+                <RichText text={v} links={!compact} previews={!compact} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
     </div>
   );
 }
@@ -869,7 +961,7 @@ export function EntryContent({
   return (
     <>
       <Requirements entry={entry} compact={compact} links={links} />
-      {fields ? <StatCard fields={fields} compact={compact} /> : null}
+      {fields ? <StatList fields={fields} inline={compact} /> : null}
       {entry.kind === "item" ? (
         <ItemStats entry={entry} compact={compact} />
       ) : null}
@@ -898,7 +990,19 @@ export function EntryContent({
   );
 }
 
-/** Compact preview (hover card, quick-find pane). */
+/** True when the entry has something of its own to show (text, stats, table, quest…), not only children. */
+export function hasOwnContent(entry: HandbookEntry): boolean {
+  if (entry.kind === "table")
+    return entry.rows.length > 0 || Boolean(tableNotes(entry));
+  if (entry.kind === "creature") return true;
+  if (entry.kind === "recipe" && entry.ingredients?.length) return true;
+  if (entry.kind === "item" && itemFacts(entry).chips.length) return true;
+  return Boolean(fieldsOf(entry) || questOf(entry) || bodyText(entry));
+}
+
+const PREVIEW_CHILDREN = 8;
+
+/** Compact preview (hover card, quick-find pane). Entries without text fall back to children / refs. */
 export function EntryPreview({
   entry,
   links = false,
@@ -909,43 +1013,69 @@ export function EntryPreview({
   const hb = useHandbook();
   const title = hb ? entryTitle(hb, entry) : entry.name;
   const context = hb ? entryContext(hb, entry) : undefined;
-  const children =
-    entry.kind === "pathLevel" || entry.kind === "talentTier"
-      ? (hb?.children.get(entry.id) ?? [])
-      : [];
+  const kids = (hb?.children.get(entry.id) ?? []).filter(
+    (c) => c.kind !== "table",
+  );
+  const counts = hb ? childCounts(hb, entry.id) : [];
+  const own = hasOwnContent(entry);
+  const detailed = entry.kind === "pathLevel" || entry.kind === "talentTier";
+  const refs = own
+    ? []
+    : (entry.refs ?? []).flatMap((r) => hb?.byId.get(r) ?? []);
+  const list = detailed || !own ? (kids.length ? kids : refs) : [];
   return (
-    <div className={s.preview}>
+    <div className={s.preview} data-kind-group={kindGroup(entry.kind)}>
       <div className={s.previewHead}>
-        <KindBadge entry={entry} />
-        <EntryFacts entry={entry} />
-        <span className={s.grow} />
+        <KindIcon kind={entry.kind} size={15} />
+        <div className={s.previewTitles}>
+          <div className={s.previewKind}>
+            {KIND_SINGULAR[entry.kind]}
+            {context ? <span> · {context}</span> : null}
+          </div>
+          <h3 className={s.previewName}>
+            <EntryThumb entry={entry} size={24} />
+            {title}
+          </h3>
+        </div>
         <PageRef entry={entry} />
       </div>
-      <h3 className={s.previewName}>
-        <EntryThumb entry={entry} size={28} />
-        {title}
-      </h3>
-      {context ? <div className={s.context}>{context}</div> : null}
-      <EntryContent
-        entry={entry}
-        compact
-        previews={false}
-        links={links}
-        maxChars={1400}
-      />
-      {children.length ? (
+      <EntryFacts entry={entry} />
+      {counts.length && !detailed ? (
+        <div className={s.previewCounts}>
+          {counts.map(([k, n]) => (
+            <span key={k} data-kind-group={kindGroup(k)}>
+              {countLabel(k, n)}
+            </span>
+          ))}
+        </div>
+      ) : null}
+      <div className={s.previewBody}>
+        <EntryContent
+          entry={entry}
+          compact
+          previews={false}
+          links={links}
+          maxChars={900}
+        />
+      </div>
+      {list.length ? (
         <ul className={s.previewChildren}>
-          {children.map((c) => {
-            const body = stripMarkup(bodyText(c));
+          {list.slice(0, PREVIEW_CHILDREN).map((c) => {
+            const body = detailed ? stripMarkup(bodyText(c)) : "";
             return (
               <li key={c.id}>
-                <strong>{c.name}</strong>
+                <strong>{hb ? entryTitle(hb, c) : c.name}</strong>
                 {body
-                  ? ` — ${body.slice(0, 120)}${body.length > 120 ? "…" : ""}`
+                  ? ` — ${body.slice(0, 110)}${body.length > 110 ? "…" : ""}`
                   : ""}
               </li>
             );
           })}
+          {list.length > PREVIEW_CHILDREN ? (
+            <li className={s.previewMore}>
+              … i {list.length - PREVIEW_CHILDREN} więcej
+            </li>
+          ) : null}
         </ul>
       ) : null}
     </div>

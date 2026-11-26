@@ -45,4 +45,78 @@ body {
   --wk-warn: #c27a10;
   --wk-radius: 12px;
   --wk-shadow: 0 12px 26px rgba(70, 53, 20, 0.08);
+  --wk-container: 1320px;
+}
+
+/* Wiki kind accents (KindMarker groups): any element with data-kind-group gets --ka / --ka-bg / --ka-line. */
+[data-kind-group] {
+  --ka: #6b5a45;
+  --ka-bg: rgba(120, 110, 100, 0.12);
+  --ka-line: rgba(120, 110, 100, 0.24);
+}
+[data-kind-group="character"] {
+  --ka: var(--mantine-color-orange-8);
+  --ka-bg: rgba(255, 146, 43, 0.15);
+  --ka-line: rgba(232, 89, 12, 0.26);
+}
+[data-kind-group="power"] {
+  --ka: var(--mantine-color-blue-7);
+  --ka-bg: rgba(34, 139, 230, 0.12);
+  --ka-line: rgba(28, 126, 214, 0.24);
+}
+[data-kind-group="rule"] {
+  --ka: var(--mantine-color-yellow-9);
+  --ka-bg: rgba(250, 176, 5, 0.16);
+  --ka-line: rgba(230, 119, 0, 0.26);
+}
+[data-kind-group="equipment"] {
+  --ka: var(--mantine-color-teal-8);
+  --ka-bg: rgba(18, 184, 134, 0.13);
+  --ka-line: rgba(9, 146, 104, 0.26);
+}
+[data-kind-group="crafting"] {
+  --ka: var(--mantine-color-grape-7);
+  --ka-bg: rgba(190, 75, 219, 0.11);
+  --ka-line: rgba(156, 54, 181, 0.24);
+}
+[data-kind-group="creature"] {
+  --ka: var(--mantine-color-red-8);
+  --ka-bg: rgba(250, 82, 82, 0.12);
+  --ka-line: rgba(224, 49, 49, 0.24);
+}
+
+/* Scrollbars: thin warm-parchment thumb on a transparent track, app-wide. */
+:root {
+  --wk-scroll-thumb: rgba(111, 79, 52, 0.28);
+  --wk-scroll-thumb-hover: rgba(160, 74, 16, 0.55);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--wk-scroll-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--wk-scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--wk-scroll-thumb-hover);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
 }

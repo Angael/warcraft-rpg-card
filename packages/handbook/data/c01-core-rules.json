@@ -27,119 +27,119 @@
     {
       "id": "keyword:rozmiar",
       "kind": "keyword",
-      "name": "ROZMIAR",
+      "name": "Rozmiar",
       "page": 5,
       "text": "- Bardzo Mały – wrogowie przeprowadzający akcje typu „Atak” i „Strzał”, mają 10 mniej szansy na trafienie bardzo małego celu. Rozpoczyna z mniejszą ilością maksymalnego Życia. Można przebywać jednocześnie na polu gdzie znajduje się istota bardzo mała oraz nie blokuje przejścia przez swoje pole.\n- Mały – wrogowie przeprowadzający akcje typu „Atak” i „Strzał”, mają 5 mniej szansy na trafienie małego celu. Rozpoczyna z mniejszą ilością maksymalnego Życia. Nie blokuje przejścia przez swoje pole.\n- Średni – brak modyfikatorów\n- Duży – wrogowie przeprowadzający akcje typu „Atak” i „Strzał”, mają 5 więcej szansy na trafienie dużego celu. Rozpoczyna z większą ilością maksymalnego Życia. Zajmuje 4 (2x2) pola w walce.\n- Bardzo Duży – wrogowie akcje typu „Atak” i „Strzał”, mają 10 więcej szansy na trafienie bardzo dużego celu. Rozpoczyna z większą ilością maksymalnego Życia. Zajmuje 9 (3x3) pól w walce.\n\nNiestandardowe bestie, które bohaterowie napotkają na swojej drodze, mogą być jeszcze mniejsze lub większe – wówczas szanse na trafienie zmniejszają i zwiększają się analogicznie (+/-5 co rozmiar)."
     },
     {
       "id": "keyword:zycie",
       "kind": "keyword",
-      "name": "ŻYCIE",
+      "name": "Życie",
       "page": 5,
       "text": "Określa ilość obrażeń, jakie postać może przyjąć. Spadek do 0 powoduje utratę przytomności. Spadek do –(10+1/2 maksymalnego Życia), zwanego Progiem Śmierci, powoduje śmierć bohatera gracza. Życie regeneruje się naturalnie w tempie 1 punktu na 8 godzin."
     },
     {
       "id": "keyword:energia",
       "kind": "keyword",
-      "name": "ENERGIA",
+      "name": "Energia",
       "page": 5,
       "text": "Zasoby wewnętrznej siły postaci. Wykorzystywana do rzucania większości Zdolności. Na początku każdej tury regenerujesz 1 punkt Energii."
     },
     {
       "id": "keyword:pancerz",
       "kind": "keyword",
-      "name": "PANCERZ",
+      "name": "Pancerz",
       "page": 5,
       "text": "Ochrona, jaka jest zapewniana postaci. Może być wynikiem zdolności lub zbroi, którą przyodziewa bohater. Zmniejsza obrażenia od większości obrażeń (poza przebijającymi i prawdziwymi)."
     },
     {
       "id": "keyword:umiejetnosci_magiczne",
       "kind": "keyword",
-      "name": "UMIEJĘTNOŚCI MAGICZNE (UM)",
+      "name": "Umiejętności Magiczne (UM)",
       "page": 5,
       "text": "Jest to biegłość, z jaką bohater posługuje się szeroko rozumianą magią. Składa się z wartości bazowej, która wynika z cech postaci (Bazowe Umiejętności Magiczne - BUM), jak również ze Sztuki Magicznej (która odzwierciedla szkolenie, jakie odbyła postać)."
     },
     {
       "id": "keyword:wspolczynnik_doswiadczenia",
       "kind": "keyword",
-      "name": "WSPÓŁCZYNNIK DOŚWIADCZENIA",
+      "name": "Współczynnik Doświadczenia",
       "page": 5,
       "text": "Odzwierciedla łatwość przyswajania nowej wiedzy przez postać. Wartość otrzymanego doświadczenia mnożymy przez współczynnik doświadczenia."
     },
     {
       "id": "keyword:odpornosc_na_magie",
       "kind": "keyword",
-      "name": "ODPORNOŚĆ NA MAGIĘ",
+      "name": "Odporność na Magię",
       "page": 5,
       "text": "Odporność jednostki przeciwko obrażeniom magicznym. Chroni przed obrażeniami „Przebijającymi”, ale nie przed „Prawdziwymi” (oraz fizycznymi)"
     },
     {
       "id": "keyword:szybkosc",
       "kind": "keyword",
-      "name": "SZYBKOŚĆ",
+      "name": "Szybkość",
       "page": 5,
       "text": "Inicjatywa Bohatera. Na początku walki przez rzut 1d20+Szybkość decydujemy o kolejności akcji postaci – postacie wykonują swoje tury od najwyższej do najniższej Inicjatywy. W przypadku równej Inicjatywy graczy, wybierają oni kto pierwszy będzie podejmować akcje. Jeśli Inicjatywa gracza oraz postaci niezależnej są równe, pierwszy podejmuje akcje gracz."
     },
     {
       "id": "keyword:ruch_szarza_bieg",
       "kind": "keyword",
-      "name": "RUCH, SZARŻA, BIEG",
+      "name": "Ruch, Szarża, Bieg",
       "page": 5,
       "text": "Odległości, jakie Bohater jest w stanie pokonać przez wykonanie danej akcji."
     },
     {
       "id": "keyword:zasieg_strzalu",
       "kind": "keyword",
-      "name": "ZASIĘG STRZAŁU",
+      "name": "Zasięg Strzału",
       "page": 5,
       "text": "Promień, w jakim Bohater może zadawać obrażenia swoją bronią zasięgową (łukiem, kuszą, strzelbą czy różdżką)."
     },
     {
       "id": "keyword:zasieg_rzutu",
       "kind": "keyword",
-      "name": "ZASIĘG RZUTU",
+      "name": "Zasięg Rzutu",
       "page": 5,
       "text": "Promień, w jakim Bohater może rzucać przedmioty i zadawać obrażenia swoją bronią miotaną."
     },
     {
       "id": "keyword:kondycja",
       "kind": "keyword",
-      "name": "KONDYCJA",
+      "name": "Kondycja",
       "page": 5,
       "text": "Odporność Bohatera na zmęczenie. Akcje Szarża, Bieg oraz niektóre zdolności wymagają zużycia Kondycji. Regenerujesz 1 punkt Kondycji za minutę odpoczynku."
     },
     {
       "id": "keyword:obciazenie",
       "kind": "keyword",
-      "name": "OBCIĄŻENIE",
+      "name": "Obciążenie",
       "page": 6,
       "text": "Waga wyposażenia, jaka nie przeszkadza Bohaterowi w funkcjonowaniu. Każda nadliczbowa jednostka zmniejsza szansę na sukces wszystkich akcji o 5. Elementy pancerza noszone przez postać nie liczą się do Obciążenia."
     },
     {
       "id": "keyword:odwaga",
       "kind": "keyword",
-      "name": "ODWAGA",
+      "name": "Odwaga",
       "page": 6,
       "text": "Odporność Bohatera na straszne widoki i sytuacje. Rzut na Odwagę wykonuje się, gdy zostaniesz objęty celem zdolności ze słowem kluczowym „Strach”."
     },
     {
       "id": "keyword:punkty_przeznaczenia",
       "kind": "keyword",
-      "name": "PUNKTY PRZEZNACZENIA",
+      "name": "Punkty Przeznaczenia",
       "page": 6,
       "text": "Los się do Ciebie nie uśmiechnął? Punkty przeznaczenia mogą to odmienić! Możesz zużyć punkt przeznaczenia, by przerzucić wynik dowolnego rzutu kostką. Punkty Przeznaczenia odnawiają się co sesję."
     },
     {
       "id": "keyword:punkty_przygotowania",
       "kind": "keyword",
-      "name": "PUNKTY PRZYGOTOWANIA",
+      "name": "Punkty Przygotowania",
       "page": 6,
       "text": "Określają zdolność Bohatera do organizacji swojego czasu na dodatkowe czynności. Niektóre zdolności wymagają zużycia Punktów Przygotowania. Punkty przygotowania regenerują się o świcie każdego dnia."
     },
     {
       "id": "keyword:szalenstwo",
       "kind": "keyword",
-      "name": "SZALEŃSTWO",
+      "name": "Szaleństwo",
       "page": 6,
       "text": "Podczas swoich podróży, psychika Bohatera może zostać zraniona równie mocno, co jego ciało. Śmierć przyjaciela? Utrata członków drużyny? Niewytłumaczalne zdarzenia? Spotkania z istotami, których moc przekracza wyobrażenia Bohatera? Wiele mroku kryje się w świecie. Postać może w takich sytuacjach musieć wykonać test na Szaleństwo, według tabeli.",
       "refs": [

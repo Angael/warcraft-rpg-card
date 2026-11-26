@@ -6,21 +6,21 @@
     {
       "id": "rule:umiejetnosci:basic",
       "kind": "rule",
-      "name": "UMIEJĘTNOŚCI PODSTAWOWE",
+      "name": "Umiejętności Podstawowe",
       "page": 182,
       "text": "Szansa na sukces umiejętności podstawowej wyliczana jest ze wzoru: 1/2 Cechy + 15 + modyfikator umiejętności\n\nKażdy poziom Umiejętności Podstawowej kosztuje 1 PU, oraz od Poziomu 3 w górę wymaga odpowiedniego poziomu postaci."
     },
     {
       "id": "rule:umiejetnosci:battle",
       "kind": "rule",
-      "name": "UMIEJĘTNOŚCI BITEWNE",
+      "name": "Umiejętności Bitewne",
       "page": 189,
       "text": "Szansa na sukces umiejętności podstawowej wyliczana jest ze wzoru: 1/2 Cechy + 10 + modyfikator umiejętności\n\nKażdy kolejny poziom Umiejętności Bitewnej kosztuje 1 PU więcej. Dodatkowo, wykupienie poziomu 3 Umiejętności Bitewnej wymaga Poziomu 8-ego postaci."
     },
     {
       "id": "rule:umiejetnosci:advanced",
       "kind": "rule",
-      "name": "UMIEJĘTNOŚCI ZAAWANSOWANE",
+      "name": "Umiejętności Zaawansowane",
       "page": 191,
       "text": ""
     },
@@ -894,7 +894,7 @@
     {
       "id": "skill:mistrzostwo_broni_bialej",
       "kind": "skill",
-      "name": "MISTRZOSTWO BRONI BIAŁEJ",
+      "name": "Mistrzostwo Broni Białej",
       "page": 191,
       "text": "Doświadczenie, jakie postać ma w dziedzinie walki bronią w zwarciu. Dodajemy ją jako wartość do cechy Walka wręcz (WS) przy wykonywaniu ataku podstawowego, szarży oraz niektórych zdolności.",
       "category": "advanced",
@@ -919,7 +919,7 @@
     {
       "id": "skill:mistrzostwo_broni_strzeleckiej",
       "kind": "skill",
-      "name": "MISTRZOSTWO BRONI STRZELECKIEJ",
+      "name": "Mistrzostwo Broni Strzeleckiej",
       "page": 191,
       "text": "Doświadczenie, jakie postać ma w dziedzinie walki bronią zasięgową – nie ważne czy jest to łuk, strzelba czy różdżka. Dodajemy ją jako wartość do cechy Strzelectwo (BS) przy wykonywaniu strzału podstawowego oraz zdolności związanych z bronią zasięgową.",
       "category": "advanced",
@@ -944,7 +944,7 @@
     {
       "id": "skill:sztuka_magiczna",
       "kind": "skill",
-      "name": "SZTUKA MAGICZNA",
+      "name": "Sztuka Magiczna",
       "page": 191,
       "text": "Doświadczenie, jakie postać ma w dziedzinie władania magią. Jest doliczana do Bazowych Umiejętności Magicznych przy obliczaniu wartości Umiejętności magicznych (UM) postaci.",
       "category": "advanced",

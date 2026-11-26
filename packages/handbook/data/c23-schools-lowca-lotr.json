@@ -6,7 +6,7 @@
     {
       "id": "abilitySchool:strzelectwo",
       "kind": "abilitySchool",
-      "name": "STRZELECTWO",
+      "name": "Strzelectwo",
       "page": 272,
       "parentId": "class:lowca",
       "text": "",
@@ -267,7 +267,7 @@
     {
       "id": "abilitySchool:przetrwanie",
       "kind": "abilitySchool",
-      "name": "PRZETRWANIE",
+      "name": "Przetrwanie",
       "page": 275,
       "parentId": "class:lowca",
       "text": "",
@@ -568,7 +568,7 @@
     {
       "id": "abilitySchool:wladza_nad_zwierzetami",
       "kind": "abilitySchool",
-      "name": "WŁADZA NAD ZWIERZĘTAMI",
+      "name": "Władza nad Zwierzętami",
       "page": 278,
       "parentId": "class:lowca",
       "text": "",
@@ -809,7 +809,7 @@
     {
       "id": "abilitySchool:zabojstwo",
       "kind": "abilitySchool",
-      "name": "ZABÓJSTWO",
+      "name": "Zabójstwo",
       "page": 282,
       "parentId": "class:lotr",
       "text": "",
@@ -1141,7 +1141,7 @@
     {
       "id": "abilitySchool:mistrzostwo_cieni",
       "kind": "abilitySchool",
-      "name": "MISTRZOSTWO CIENI",
+      "name": "Mistrzostwo Cieni",
       "page": 285,
       "parentId": "class:lotr",
       "text": "",
@@ -1452,7 +1452,7 @@
     {
       "id": "abilitySchool:walka",
       "kind": "abilitySchool",
-      "name": "WALKA",
+      "name": "Walka",
       "page": 288,
       "parentId": "class:lotr",
       "text": "",
@@ -1611,7 +1611,7 @@
       ],
       "puCost": 0,
       "fields": {
-        "Typ": "uderzenie, translokacja, rozbłysk, natychmiastowe Obrażenia (rozbłysk): 1d6+1/20 AGY [fizyczne] Obrażenia (doskok): obrażenia broni [fizyczne]",
+        "Typ": "uderzenie, translokacja, rozbłysk, natychmiastowe",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 ładunki Zabójczej Kombinacji, 2 Kondycji",
         "Zasięg": "2+1/10 AGY",
@@ -1995,7 +1995,8 @@
       "fields": {
         "Typ": "stan",
         "Czas rzucania": "1 tura",
-        "Koszt": "brak. Szansa: pewne"
+        "Koszt": "brak",
+        "Szansa": "pewne"
       }
     },
     {

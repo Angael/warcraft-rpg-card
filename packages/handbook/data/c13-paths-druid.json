@@ -131,7 +131,7 @@
       "name": "Baśniowy Ogień",
       "page": 127,
       "parentId": "pathLevel:druid:nauki_cenariusa:13",
-      "text": "zmniejszasz Pancerz wybranego celu o 3 na 1+1/20 SPT tur (celu). Można użyć raz na 4 tury [Typ: natychmiastowe; Koszt: 3 Energii; Czas rzucania: 1 tura; Zasięg: 8+1/20 PER ; Szansa: UM+15].",
+      "text": "zmniejszasz Pancerz wybranego celu o 3 na 1+1/20 SPT tur (celu). Można użyć raz na 4 tury",
       "classPathId": "classPath:druid:nauki_cenariusa",
       "level": 13,
       "fields": {
@@ -1598,7 +1598,7 @@
       "name": "Leczące gwiazdy",
       "page": 134,
       "parentId": "pathLevel:druid:adept_astromancji:8",
-      "text": "możesz wzmocnić „Spadające Gwiazdy” by dodatkowo leczyły sojuszników na obszarze za 50% wartości. [koszt: 2 GP]",
+      "text": "możesz wzmocnić „Spadające Gwiazdy” by dodatkowo leczyły sojuszników na obszarze za 50% wartości.",
       "classPathId": "classPath:druid:adept_astromancji",
       "level": 8,
       "fields": {
@@ -1642,7 +1642,7 @@
       "name": "Poszerzenie firmamentu",
       "page": 134,
       "parentId": "pathLevel:druid:adept_astromancji:15",
-      "text": "możesz zwiększyć obszar „Spadających Gwiazd” lub „Furii Nocy” do (8) i zwiększyć ich obrażenia o 1. [koszt: 2 GP] Limit GP zwiększa się o 2.",
+      "text": "możesz zwiększyć obszar „Spadających Gwiazd” lub „Furii Nocy” do (8) i zwiększyć ich obrażenia o 1.",
       "classPathId": "classPath:druid:adept_astromancji",
       "level": 15,
       "fields": {
@@ -1887,7 +1887,7 @@
       "name": "Objęcia Koszmaru",
       "page": 135,
       "parentId": "pathLevel:druid:druid_kla:22",
-      "text": "wyzwalasz potężną Energię wypaczonego Szmaragdowego Koszmaru, wykrzywiając okoliczną naturę i mutując zwierzęta. Obejmujesz Uśpieniem (10) wszystkie istoty w zasięgu 10 j., nie licząc siebie i twoich istot przywołanych. Istoty śniące otrzymują 1d8+2 prawdziwych obrażeń i 1 Szaleństwa na początku swojej tury. Można użyć raz na dzień. [typ: natychmiastowe, Czas rzucania: 1 tura, Szansa UM-10, Koszt: 10 Energii].",
+      "text": "wyzwalasz potężną Energię wypaczonego Szmaragdowego Koszmaru, wykrzywiając okoliczną naturę i mutując zwierzęta. Obejmujesz Uśpieniem (10) wszystkie istoty w zasięgu 10 j., nie licząc siebie i twoich istot przywołanych. Istoty śniące otrzymują 1d8+2 prawdziwych obrażeń i 1 Szaleństwa na początku swojej tury. Można użyć raz na dzień.",
       "classPathId": "classPath:druid:druid_kla",
       "level": 22,
       "fields": {
@@ -1903,7 +1903,7 @@
       "name": "Oczyszczony Druid Kła",
       "page": 135,
       "parentId": "pathLevel:druid:druid_kla:22",
-      "text": "wypierasz moce Koszmaru, skupiając się na swoim przeznaczeniu – przywracaniu natury do swojej świetności. Wokół Ciebie (10 j.) wyrastają kwiaty, krzewy, ziemia staje się żyzna, a źródła czyste. Wszystkie istoty na obszarze odzyskują 2d4 Życia i 1d4 Energii przez kolejne 3 tury. Przywołujesz 2d4 uśpionych Sadzonek oraz 1d4 Drzewców na okres 10 tur. Można użyć raz na dzień. [typ: natychmiastowe, Czas rzucania: 1 tura, Szansa UM-10, Koszt: 10 Energii].",
+      "text": "wypierasz moce Koszmaru, skupiając się na swoim przeznaczeniu – przywracaniu natury do swojej świetności. Wokół Ciebie (10 j.) wyrastają kwiaty, krzewy, ziemia staje się żyzna, a źródła czyste. Wszystkie istoty na obszarze odzyskują 2d4 Życia i 1d4 Energii przez kolejne 3 tury. Przywołujesz 2d4 uśpionych Sadzonek oraz 1d4 Drzewców na okres 10 tur. Można użyć raz na dzień.",
       "classPathId": "classPath:druid:druid_kla",
       "level": 22,
       "fields": {

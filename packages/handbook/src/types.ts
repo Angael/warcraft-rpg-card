@@ -83,6 +83,14 @@ export interface HandbookEntryBase {
    * removed from `text` (which may then be empty).
    */
   quest?: { task: string; reward: string };
+  /**
+   * Requirement/restriction notes verbatim without the "Wymagania:" label (e.g. "Poziom 5",
+   * "zdolność „Teleportacja”"), removed from `text`. Used by abilities, talents, path options,
+   * items and recipes.
+   */
+  requirements?: string[];
+  /** PU cost ("[N PU]" → N, "[Brak kosztu PU]" → 0), removed from `text`. */
+  puCost?: number;
 }
 
 /** "Label: value" lines from an entry, verbatim (e.g. { "Typ": "natychmiastowe", "Zasięg": "10" }). */
@@ -148,10 +156,6 @@ export interface AbilityEntry extends HandbookEntryBase {
   circle?: number;
   /** Normalized marker: "aktywna" | "pasywna" | "zadanie" | other, bare lowercase word without parentheses. */
   activation?: string;
-  /** PU cost from "[N PU]" / "(N PU)" (use number, 0.5 allowed). Omit if not stated. "[Brak kosztu PU]" → 0. */
-  puCost?: number;
-  /** Bracketed requirement/restriction notes verbatim, e.g. "Wymagania: zdolność „Teleportacja”", "!nie można wykupić, jeśli ...". */
-  requirements?: string[];
   /** "Label: value" lines (Typ, Czas rzucania, Wartość, Koszt, Zasięg, Szansa, Czas trwania, Odnowienie...). */
   fields?: LabeledFields;
 }
@@ -180,8 +184,13 @@ export interface CreatureEntry extends HandbookEntryBase {
   size?: string;
   /** Stat lines verbatim: { "Życie": "11", "Pancerz": "2", "WS": "30", ... }. */
   stats?: LabeledFields;
-  /** Named attacks/abilities of the creature with verbatim text. */
-  actions?: { name: string; text: string }[];
+  /** Named attacks/abilities of the creature: verbatim text plus their bracketed stat line as `fields`. */
+  actions?: {
+    name: string;
+    text: string;
+    activation?: string;
+    fields?: LabeledFields;
+  }[];
 }
 
 export interface TableEntry extends HandbookEntryBase {
@@ -202,7 +211,6 @@ export interface RecipeEntry extends HandbookEntryBase {
   kind: "recipe";
   /** e.g. "mikstura", "gotowanie", "projekt", "zwój", "zaklęcie przedmiotu", "rytuał". */
   category?: string;
-  puCost?: number;
   /** Ingredients verbatim, e.g. ["1x Płatki Marzeń", "2x Sine Ziele"]. */
   ingredients?: string[];
   fields?: LabeledFields;

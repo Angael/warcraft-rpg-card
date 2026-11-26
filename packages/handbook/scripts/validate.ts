@@ -181,6 +181,8 @@ for (const { chunk, e } of allEntries) {
     !text.trim() &&
     kids === 0 &&
     !(e as { quest?: unknown }).quest &&
+    !(e as { refs?: unknown[] }).refs?.length &&
+    !(e as { actions?: unknown[] }).actions?.length &&
     !["table", "pathLevel", "pathOption"].includes(e.kind)
   )
     errors.push(
@@ -195,6 +197,7 @@ const addContent = (page: number, s: string) => {
   for (const w of words(s)) set.add(w);
   contentByPage.set(page, set);
 };
+const nameById = new Map(allEntries.map(({ e }) => [e.id, e.name]));
 const entryContent = (e: HandbookEntry): string => {
   const parts: string[] = [e.name, e.text];
   const anyE = e as unknown as Record<string, unknown>;
@@ -216,14 +219,24 @@ const entryContent = (e: HandbookEntry): string => {
   if (Array.isArray(anyE.ranks))
     for (const r of anyE.ranks as { text: string }[]) parts.push(r.text);
   if (Array.isArray(anyE.actions))
-    for (const a of anyE.actions as { name: string; text: string }[])
-      parts.push(a.name, a.text);
+    for (const a of anyE.actions as {
+      name: string;
+      text: string;
+      activation?: string;
+      fields?: Record<string, string>;
+    }[]) {
+      parts.push(a.name, a.text, a.activation ?? "");
+      for (const [k, v] of Object.entries(a.fields ?? {})) parts.push(k, v);
+    }
   if (typeof anyE.group === "string") parts.push(anyE.group);
   if (typeof anyE.size === "string") parts.push(anyE.size);
   if (typeof anyE.activation === "string") parts.push(anyE.activation);
   if (typeof anyE.puCost === "number") parts.push(String(anyE.puCost), "PU");
   const quest = anyE.quest as { task: string; reward: string } | undefined;
   if (quest) parts.push(quest.task, quest.reward);
+  // Index entries (empty text + refs) list the referenced entries by name.
+  if (!e.text.trim() && Array.isArray(anyE.refs))
+    for (const id of anyE.refs as string[]) parts.push(nameById.get(id) ?? "");
   return parts.join(" ");
 };
 for (const { e } of allEntries) {

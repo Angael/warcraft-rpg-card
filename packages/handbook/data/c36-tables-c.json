@@ -53,28 +53,44 @@
       "kind": "supplement",
       "name": "Kowal: Adept",
       "page": 533,
-      "text": "Kowal: Adept (zadanie)\nZadanie (!): Poświęć na pracę przy swoim rzemiośle 10 Punktów Przygotowania.\nNagroda (?): +1 STR, +1 STA, +1 % współczynnika doświadczenia"
+      "text": "",
+      "quest": {
+        "task": "Poświęć na pracę przy swoim rzemiośle 10 Punktów Przygotowania.",
+        "reward": "+1 STR, +1 STA, +1 % współczynnika doświadczenia"
+      }
     },
     {
       "id": "supplement:kowal_ekspert",
       "kind": "supplement",
       "name": "Kowal: Ekspert",
       "page": 533,
-      "text": "Kowal: Ekspert (zadanie)\nZadanie (!):Poświęć na pracę przy swoim rzemiośle 25 Punktów Przygotowania.\nNagroda (?): +2 STR, +1 STA +1% współczynnika doświadczenia"
+      "text": "",
+      "quest": {
+        "task": "Poświęć na pracę przy swoim rzemiośle 25 Punktów Przygotowania.",
+        "reward": "+2 STR, +1 STA +1% współczynnika doświadczenia"
+      }
     },
     {
       "id": "supplement:kowal_mistrz",
       "kind": "supplement",
       "name": "Kowal: Mistrz",
       "page": 533,
-      "text": "Kowal: Mistrz (zadanie)\nZadanie (!): Poświęć na pracę przy swoim rzemiośle 60 Punktów Przygotowania.\nNagroda (?): +2 STR, +2 STA, +1% współczynnika doświadczenia"
+      "text": "",
+      "quest": {
+        "task": "Poświęć na pracę przy swoim rzemiośle 60 Punktów Przygotowania.",
+        "reward": "+2 STR, +2 STA, +1% współczynnika doświadczenia"
+      }
     },
     {
       "id": "supplement:kowal_legenda",
       "kind": "supplement",
       "name": "Kowal: Legenda",
       "page": 533,
-      "text": "Kowal: Legenda (zadanie)\nZadanie (!):Poświęć na pracę przy swoim rzemiośle 150 Punktów Przygotowania.\nNagroda (?): +3 STR, +2 STA, +1% współczynnika doświadczenia\nProste Rzemiosło\nZyskujesz możliwość wykonywania niemagicznych elementów pancerza [lekki i płytowy], broni do walki w zwarciu, jak również zasięgowych broni palnych. Wykonania jednego z powyższych wymaga metalu o wartości 60% standardowej ceny przedmiotu wykonywanego, jak również 8 godzin czasu i 1 Punktu Przygotowania.\nDodatkowo, można wykonywać metalowe, niemagiczne przedmioty użytkowe, takie jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut. By wykonywać przedmioty, Kowal potrzebuje* kuźni.\nKunsztowne Przedmioty\nDoświadczony Kowal może wytwarzać unikatowe przedmioty z niestandardowych składników. Od poziomu 9-tego może wytwarzać w ten sposób artefakty, a od 18-tego relikty. Składniki, czas pracy i inne wymagania ustala Mistrz Gry, jednak standardowo wykonanie artefaktu wymaga co najmniej 10 Punktów Przygotowania i 10 godzin pracy, a reliktu 20 Punktów Przygotowania i 20 godzin pracy (praca może być rozłożona na kilka dni), jednak wartości te mogą być zmienne i zależne od oceny Mistrza Gry, typu wykonywanego przedmiotu, okoliczności w jakich praca się odbywa (np. wykonanie sztyletu zajmie prawdopodobnie mniej czasu niż napierśnika płytowego, a praca we własnym warsztacie przebiegać będzie sprawniej niż w prowizorycznie wykonanej kuźni)."
+      "text": "Proste Rzemiosło\nZyskujesz możliwość wykonywania niemagicznych elementów pancerza [lekki i płytowy], broni do walki w zwarciu, jak również zasięgowych broni palnych. Wykonania jednego z powyższych wymaga metalu o wartości 60% standardowej ceny przedmiotu wykonywanego, jak również 8 godzin czasu i 1 Punktu Przygotowania.\nDodatkowo, można wykonywać metalowe, niemagiczne przedmioty użytkowe, takie jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut. By wykonywać przedmioty, Kowal potrzebuje* kuźni.\nKunsztowne Przedmioty\nDoświadczony Kowal może wytwarzać unikatowe przedmioty z niestandardowych składników. Od poziomu 9-tego może wytwarzać w ten sposób artefakty, a od 18-tego relikty. Składniki, czas pracy i inne wymagania ustala Mistrz Gry, jednak standardowo wykonanie artefaktu wymaga co najmniej 10 Punktów Przygotowania i 10 godzin pracy, a reliktu 20 Punktów Przygotowania i 20 godzin pracy (praca może być rozłożona na kilka dni), jednak wartości te mogą być zmienne i zależne od oceny Mistrza Gry, typu wykonywanego przedmiotu, okoliczności w jakich praca się odbywa (np. wykonanie sztyletu zajmie prawdopodobnie mniej czasu niż napierśnika płytowego, a praca we własnym warsztacie przebiegać będzie sprawniej niż w prowizorycznie wykonanej kuźni).",
+      "quest": {
+        "task": "Poświęć na pracę przy swoim rzemiośle 150 Punktów Przygotowania.",
+        "reward": "+3 STR, +2 STA, +1% współczynnika doświadczenia"
+      }
     },
     {
       "id": "supplement:suplement_kowala",
@@ -95,7 +111,7 @@
       "kind": "supplement",
       "name": "Suplement przedsiębiorcy – akcje",
       "page": 535,
-      "text": "OCHRONIARZ\nŻycie: 17 [istota średnia]\nPancerz: 3\nOdporność na Magię: 0\nZasięg Ruchu: 3/5/8\nBonus Szarży: +1\nSzansa na kryt: 14%\nReakcje\nUnik Parada\nKonc.\nSpost. Ukryc. Odwaga\n1x\n28% 22%\n22%\n32%\n40%\n33%\nSpostrzegawczość (1), Parada (1), Przeszukiwanie (1) [32%]\nAtak podstawowy (pałka): 1d10+2 obrażeń (42%)\nHeroiczny Cios (uderzenie): 1d8+1 (52%, akcja darmowa, koszt: 3 Gniewu)\nGniew (pasywna) – na początku każdej tury walki generuje 1 Gniewu. Trafiony (nie zniweczony reakcją) atak podstawowy generuje 1 punkt Gniewu.\n\nWS\n22\n\nBS\n-\n\nSTR\n20\n\nAGY\n20\n\nSTA\n20\n\nPER\n22\n\nINT\n18\n\nSPT\n16\n\nCHA\n16\n\nAkcje specjalne przedsiębiorcy\nNazwa: Działalność\nKoszt: 1 Punkt Przygotowania\nWymagania: „Dobroczyńca”\nCharytatywna\n1 złota moneta\nEfekt: Organizujesz akcję charytatywną. Możesz wybrać jej formę. Czy będzie to organizacja gali charytatywnej w ważnej dla obywateli sprawie? Czy zorganizujesz posiłki dla głodujących? Czy będzie to protest na rzecz ochrony czyichś praw? Wszystko zależy od Przedsiębiorcy.\nW zależności od sukcesu, jaki odniesie twoja akcja charytatywna, zyskujesz +2d6 Reputacji. Rzutu tego nie można przerzucać używając Punktu Przeznaczenia. Rzutu tego dokonujesz dopiero po upływie 12\ngodzin od podjęcia decyzji o przeprowadzeniu „Działalności Charytatywnej”.\nNazwa: Nielegalne Pieniądze\n\nKoszt: 2 Punkty Przygotowania\nWymagania: „Szemrane Interesy”\n50 srebrnych monet\nEfekt: Nie każdy Przedsiębiorca trzyma się litery prawa – czasami perspektywa łatwiejszego zarobku jest w stanie złamać nawet prawych ludzi. Nielegalne akcje obejmują przemyt, kradzieże, handel narkotykami, czy nielegalną produkcję alkoholu [a także wiele innych, których wymieniać tu nie ma sensu]. Gracz\n[za porozumieniem z Mistrzem Gry] powinien wybrać jaką dziedziną zbrodni będzie parać się Przedsiębiorca i jego firma.\nKażda nielegalna działalność obarczona jest ryzykiem i wymaga dokładnego planowania.\nPo podjęciu decyzji o użyciu „Nielegalnych Pieniędzy”, musisz odczekać 8 godzin, by dowiedzieć się, jaki był skutek akcji. W 8-mej godzinie oczekiwania wykonujesz rzut na sukces: d100-INT o progu zdawalności 50%. Za każdą popełnioną nielegalną akcję [chyba, że rzut na sukces osiągnął co najmniej 4\nstopnie sukcesu], próg zdawalności obniża się o 10%, co reprezentuje zwiększoną czujność organów ścigania. Za każdy dzień bez popełnienia przestępstwa, wartość kary do sukcesu zmniejsza się o 5, aż do ponownego ustabilizowania na 50%.\nZa udaną nielegalną akcję, zyskujesz 20d8 srebrnych monet.\nW razie niepowodzenia nielegalnej akcji, tropy mogą prowadzić do twojego przedsiębiorstwa. Nie zdobywasz środków finansowych, a zamiast tego tracisz 15 Reputacji. Niepowodzenie w przedziale rzutu 92-100 powoduje utratę dodatkowo kolejnych 10 Reputacji."
+      "text": ""
     },
     {
       "id": "supplement:reputacja_przedsiebiorcy",
@@ -109,14 +125,14 @@
       "kind": "supplement",
       "name": "Suplement szalonego naukowca – przełomowe ulepszenia",
       "page": 537,
-      "text": "SUPLEMENT SZALONEGO NAUKOWCA – tabela Przełomowych Ulepszeń L.p. PRZEŁOMOWE ULEPSZENIE\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nMechaniczno Magiczne Ostrza Zagłady\nEfekt: kiedy zaaplikowano, zmienia modyfikator obrażeń ataków podstawowych i strzałów podstawowych Towarzysza na odpowiedni modyfikator z Inteligencji (INT).\nWytworzenie: składniki metalowe o koszcie 15 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza.\nMiotacz Trucizny Śmierci\nEfekt: Łowca może użyć swoje 0,5 tury [typ: „Inne”], by aktywować zamontowany na Towarzyszu miotacz. Miotacz nakłada natychmiastowo na wszystkie istoty na obszarze stożka klątwę, która zadaje istotom na początku ich 2 kolejnych tur 1d4+1/20 INT obrażeń prawdziwych. Można użyć raz na godzinę.\nWytworzenie: składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.\nDramatyczne Operacje na Układzie Nerwowym\nEfekt: Operacja Łowcy sprawia, że Towarzysz staje się pozbawiony wszelkich wyższych funkcji umysłowych. Zwiększa szansę na sukces jego akcji ofensywnych o 10, lecz zmniejsza szansę na sukces jego akcji reakcji o 5. Dodatkowo staje się całkowicie odporny na efekty strachu.\nWytworzenie: 2 Punkty Przygotowania, 3 godziny – przeprowadzenie operacji na Towarzyszu\nZaaplikowanie: tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza\nGenerator Wyładowania Zniszczenia\nEfekt: Łowca może użyć swoje 0,5 tury [typ: „Inne”], by aktywować zamontowany na Towarzyszu generator elektryczny. Generator wywołuje natychmiastowo na obszarze rozbłysku wokół Towarzysza wyładowanie elektryczne, które zadaje wszystkim istotom 2d4+4 obrażeń prawdziwych, jednak prąd rani też Towarzysza, zadając mu 1d4+2 obrażenia prawdziwe. Można użyć raz na godzinę.\nWytworzenie: składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.\nAntyorganiczna Bomba Unicestwienia i Latających Flaków\nEfekt: Łowca może użyć swoje 0,5 tury [typ: „Inne”], by aktywować zamontowaną w Towarzyszu bombę. Bomba eksploduje, zadając Towarzyszowi 4d6+6 obrażeń prawdziwych i 3d6+4 obrażeń natychmiastowych wszystkim celom na obszarze (5) ze środkiem w punkcie Towarzysza.\nPo aktywacji Ulepszenie znika i trzeba je wykonać od nowa.\nWytworzenie: składniki metalowe o koszcie 25 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 10 minut. Można zdjąć z Towarzysza.\nMega Osłona chroniąca przed Zagładą\nEfekt: Łowca może użyć swoje 0,5 tury [typ: „Inne”], by aktywować zamontowany na Towarzyszu generator osłony. Towarzysz zyskuje osłonę o wartości 2d6+1/10 INT Życia, która utrzymuje się przez 3 tury Łowcy. (licząc od kolejnej tury łowcy, do końca ostatniej tury). Można użyć raz na godzinę.\nWytworzenie: składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza.\nTurbo Silnik Ostatecznej Prędkości\nEfekt: Łowca może użyć swoje 0,5 tury [typ: „Inne”], by aktywować zamontowany na Towarzyszu silnik. W tej turze, Towarzysz może użyć jako akcji darmowej 1 akcji „Bieg” lub „Szarża”. Akcja „Bieg” zapewniana przez to Ulepszenie nie generuje ataków okazji, a akcja „Szarża” zapewnia dodatkowo\n+1d4 bonusu do obrażeń przy trafieniu. Można użyć raz na godzinę.\nWytworzenie: składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza.\nPełne Opancerzenie Ciężkiego Metalu\nEfekt: kiedy zaaplikowano, zwiększa Pancerz Towarzysza o +1, lecz zmniejsza maksymalną kondycję\nTowarzysza o 4.\nWytworzenie: składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza.\nDozownik niestabilnych i bardzo niebezpiecznych Stymulantów\nEfekt: Łowca może użyć swoje 0,5 tury [typ: „Inne”], by aktywować zamontowany na Towarzyszu dozownik. Towarzysz może w tej turze powtarzać akcje jednego typu i otrzymuje +10% szansy na trafienie krytyczne. Towarzysz otrzymuje na klątwę, która zadaje mu na koniec tej i kolejnej tury 1d4+1 obrażeń prawdziwych.\nWytworzenie: składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+      "text": ""
     },
     {
       "id": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
       "kind": "supplement",
       "name": "Suplement szalonego naukowca – ciąg dalszy",
       "page": 539,
-      "text": "Wytworzenie: 2 Punkty Przygotowania, 1 godziny – przeprowadzenie zabiegu na Towarzyszu\nZaaplikowanie: tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20\n\nCelownik Ostatecznego Trafiania, Mocarnego Celowania\nEfekt: Łowca może ustawić jako akcję darmową [typu: „Inne”] istotę (w zasięgu maksymalnie 10 j. od\nŁowcy) za preferowany cel akcji ofensywnych swojego Towarzysza. Przez najbliższe 3 tury Towarzysz może używać raz na turę „Celowania” jako akcji darmowej, która może objąć również atak podst., a wartość bonusu z Celowania rośnie do +10+1/10 INT Łowcy. Można użyć raz na godzinę.\nWytworzenie: składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.\nOgnista Boom-zuka\nEfekt: Łowca może użyć swoje 0,5 tury [typ: „Inne”], by aktywować zamontowany na Towarzyszu system specjalnych pocisków. Zasięg systemu (względem Towarzysza) wynosi 10+1/10 INT j., a maksymalny zasięg między Towarzyszem na Łowcą nie może być większy niż 10 j. Wykonaj 3 rzuty na sukces wystrzelenia każdego z pocisków – szansa na sukces równa 60+poziom (Łowcy). Pociski mogą być wystrzelone w jeden lub w różne cele w zasięgu. Każdy pocisk zadaje 1d8+1/15 INT punktów obrażeń magicznych [Ogień]. Można użyć raz na godzinę.\nWytworzenie: składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.\nMutagen: Obślizgłe cielsko\nEfekt: po zaaplikowaniu mutagenu, ciało Towarzysza zaczyna wydzielać gęsty śluz. Każda istota, która wchodzi na obszar rozbłysku wokół Towarzysza, otrzymuje spowolnienie (1,1). Dodatkowo, bariera śluzowa chroni częściowo Towarzysza przed efektami magii, zwiększając Odporność na Magię o 1.\nWytworzenie: 2 Punkty Przygotowania, 1 godziny – przeprowadzenie zabiegu na Towarzyszu\nZaaplikowanie: tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza\nMatryca Giga Wzmocnienia Sojuszników\nEfekt: Łowca może użyć swoje 0,5 tury [typ: „Inne”], by włączyć specjalny generator zamontowany na\nTowarzyszy. Wszystkie przyjazne Łowcy istoty (poza Towarzyszem, jednak Łowca się wlicza) w zasięgu 10 j. od Towarzysza otrzymują bonus od szansy na sukces akcji ofensywnych o wartości +10.\nDodatkowo, rzuty w zakresie krytycznych porażek sojuszników dalej pozostają porażką, jednak nie niosą za sobą dodatkowych negatywnych efektów z tabeli. Efekt utrzymuje się do końca kolejnej tury Łowcy.\nWytworzenie: składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina\nZaaplikowanie: nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.\nOperacja - Implantacja kolca jadowego\nEfekt: Towarzysz ma możliwość za 0,5 tury użyć doczepionego kolca, by zadać 1d4+1 obrażeń prawdziwych i nałożyć klątwę, zadającą 1 obrażeń prawdziwych na początku kolejnych 2 tur celu.\nJeśli towarzysz wyprowadził atak podstawowy lub paradę w zakresie 01-15, kolejne użycie jest akcją darmową.\nWytworzenie: składniki o koszcie 15 srebra, 2 Punkty Przygotowania, 1 godzina\nZaaplikowanie: tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza\nWzmocnienie - doczepiany ogon\nEfekt: Możesz doczepić towarzyszowi dodatkowy ogon. Gdy go posiada, otrzymuje dodatkową reakcję na turę, +5 szansy na Paradę oraz -5 szansy na Unik. Towarzysz może również odrzucić ogon w miejscu gdzie się aktualnie znajduje, by nie wywoływać ataków okazji w tej turze.\nWytworzenie: składniki metalowe o koszcie 10 srebra, 1 Punkt Przygotowania, 1 godzina czasu\nZaaplikowanie: nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+      "text": ""
     },
     {
       "id": "table:tabela_fanatyzmu",
@@ -216,7 +232,7 @@
       "kind": "supplement",
       "name": "Suplement magicznych wynalazków",
       "page": 547,
-      "text": "SUPLEMENT MAGICZNYCH WYNALAZKÓW\nSUPER CHŁODZIWO FR33Z\nKlasa: artefakt\nSkładniki: 4x żelazo, części (90 srebra), 1x Kryształ Magiczny\nWaga: 4 j.\nEfekt (pasywny): Zaczynasz walkę z 1 dodatkowym ładunkiem „Lodowych Sopli”. Ładunek ten nie liczy się do maksymalnego limitu ładunków i może zostać wyzwolony, by spowodować dodatkową instancję obrażeń, niezależnie od stopni sukcesu. Ładunek ten odnawia się, gdy wydasz kumulatywnie 10 Energii na inne akcje w walce.\nEfekt (aktywny): Możesz uruchomić Tryb Subzero i zużyć do 6 ładunków „Lodowych Sopli”, by za każdy zużyty ładunek, zamrozić wybrane przez Ciebie pole w zasięgu do 10j., aby sprawić, że przez kolejne 10 tur przejście przez nie wywoływać będzie darmowy test na „Akrobatykę”. W przypadku porażki, istota natychmiast zostaje powalona i kończy ruch. Jeśli postać zaczyna turę na oblodzonym polu, wyjście z niego nie powoduje testu (postać nie przechodzi przez pole, na którym już się znajdowała). Jeśli podczas użycia na danym polu znajduje się istota, musi zdać test na „Wytrzymałość”, albo zostanie spętana.\n\nGENERATOR PŁOMIENI FL4M3\nKlasa: artefakt\nSkładniki: 4x żelazo, części (90 srebra), 1x Kryształ Magiczny\nWaga: 4 j.\nEfekt (pasywny): Zwiększa szansę na trafienie krytyczne postaci o +2%. Bonus zwiększa się o +1, gdy wydasz kumulatywnie 10 Energii na inne akcje w walce. (kumuluje się do 3 razy). Przy 3 ładunkach, zwiększa obrażenia od zdolności aktywnych z księgi Ognia o +2. Ładunki znikają po minucie bez używania Energii.\nEfekt (aktywny): Możesz aktywować Awaryjny Ogień Krzyżowy – wyzwalasz potężną wiązkę płomieni w 4\nkierunkach, wycentrowane na tobie (użytkownik nie otrzymuje obrażeń), zadając obrażenia wszystkim celom w linii. W przypadku niepowodzenia rzutu na tę zdolność, generator bucha płomieniami wokół, zadając obrażenia wszystkim celom na obszarze (3), wycentrowanym na użytkowniku. Można użyć raz na 4\ntury. (Typ: inne, przeszycie; Czas rzucania: 1 tura, Szansa: 91%, Koszt: 6 energii, Obrażenia: 1d10+3, Zasięg:\n5j.)\n\nARKANO-AMPLIFIKATOR M4N4\nKlasa: artefakt\nSkładniki: 4x żelazo, części (90 srebra), 1x Kryształ Magiczny\nWaga: 4 j.\nEfekt (pasywny): Podwaja generację Energii ze źródeł innych niż naturalna regeneracja Energii. Zwiększa UM o 5. Premia do UM zwiększa się o +1 do końca trwania walki, gdy wydasz kumulatywnie 10 Energii na inne akcje w walce (kumuluje się do 5 razy). Przy 5 ładunkach, naturalna regeneracja Energii zostaje podwojona. Ładunki znikają po minucie bez używania\nEnergii.\nEfekt (aktywny): Możesz aktywować Kwantową Relokalizację – dowolnie zamienić miejscami wszystkie istoty w zasięgu 6 j. Efektowi można się oprzeć, zdając darmowy test na „Koncentrację” (Typ: inne, Czas rzucania: 1 tura, Szansa: pewne, Koszt: 2 energii za każdą zamienioną miejscami parę istot). Można użyć raz na 10 tur."
+      "text": ""
     },
     {
       "id": "table:tabela_efektow_niepozadanych",
@@ -355,19 +371,19 @@
       "rows": [
         [
           "Niewielka",
-          "Niewielka – na przykład zmiana koloru, subtelne zmiany kształtu rzędu\ndelikatne zakrzywienie ostrza, dodanie delikatnej poświaty"
+          "Niewielka – na przykład zmiana koloru, subtelne zmiany kształtu rzędu delikatne zakrzywienie ostrza, dodanie delikatnej poświaty"
         ],
         [
           "Średnia",
-          "Średnia – na przykład dodanie skomplikowanych wzorów, dodanie lub\nzmiana elementów w około ~50% powierzchni przedmiotu, większa\nzmiana kształtu bez dużych zmian właściwości przedmiotu (z miecza na\nszablę, z długiej zbroi za pas na napierśnik o tym samym wyglądzie),"
+          "Średnia – na przykład dodanie skomplikowanych wzorów, dodanie lub zmiana elementów w około ~50% powierzchni przedmiotu, większa zmiana kształtu bez dużych zmian właściwości przedmiotu (z miecza na szablę, z długiej zbroi za pas na napierśnik o tym samym wyglądzie),"
         ],
         [
           "Duża",
-          "Duża – na przykład zupełna zmiana wyglądu przedmiotu na inny\nprzedmiot tego typu, dodanie wielu nieistniejących wcześniej elementów"
+          "Duża – na przykład zupełna zmiana wyglądu przedmiotu na inny przedmiot tego typu, dodanie wielu nieistniejących wcześniej elementów"
         ],
         [
           "Drastyczna",
-          "Drastyczna – zmiana typu przedmiotu (pancerza płytowego na tkaninę,\nmiecza na włócznię, kija na broń palną itd.), całkowite ukrycie całego\nelementu ekwipunku"
+          "Drastyczna – zmiana typu przedmiotu (pancerza płytowego na tkaninę, miecza na włócznię, kija na broń palną itd.), całkowite ukrycie całego elementu ekwipunku"
         ]
       ],
       "aliases": [
@@ -1025,6 +1041,606 @@
         "kryminalista",
         "poziomy reputacji"
       ]
+    },
+    {
+      "id": "creature:suplement_przedsiebiorcy_akcje:ochroniarz",
+      "kind": "creature",
+      "name": "Ochroniarz",
+      "page": 535,
+      "parentId": "supplement:suplement_przedsiebiorcy_akcje",
+      "text": "Spostrzegawczość (1), Parada (1), Przeszukiwanie (1) [32%]",
+      "size": "średnia",
+      "stats": {
+        "Życie": "17",
+        "Pancerz": "3",
+        "Odporność na Magię": "0",
+        "Zasięg Ruchu": "3/5/8",
+        "Bonus Szarży": "+1",
+        "Szansa na kryt": "14%",
+        "WS": "22",
+        "BS": "-",
+        "STR": "20",
+        "AGY": "20",
+        "STA": "20",
+        "PER": "22",
+        "INT": "18",
+        "SPT": "16",
+        "CHA": "16",
+        "Reakcje": "1x; Unik 28%; Parada 22%; Konc. 22%; Spost. 32%; Ukryc. 40%; Odwaga 33%"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy (pałka)",
+          "text": "1d10+2 obrażeń (42%)"
+        },
+        {
+          "name": "Heroiczny Cios (uderzenie)",
+          "text": "1d8+1 (52%, akcja darmowa, koszt: 3 Gniewu)",
+          "fields": {
+            "Koszt": "3 Gniewu",
+            "Szansa": "52%"
+          }
+        },
+        {
+          "name": "Gniew",
+          "text": "na początku każdej tury walki generuje 1 Gniewu. Trafiony (nie zniweczony reakcją) atak podstawowy generuje 1 punkt Gniewu.",
+          "activation": "pasywna"
+        }
+      ]
+    },
+    {
+      "id": "ability:suplement_przedsiebiorcy_akcje:dziaalnosc_charytatywna",
+      "kind": "ability",
+      "name": "Działalność Charytatywna",
+      "page": 535,
+      "parentId": "supplement:suplement_przedsiebiorcy_akcje",
+      "text": "Organizujesz akcję charytatywną. Możesz wybrać jej formę. Czy będzie to organizacja gali charytatywnej w ważnej dla obywateli sprawie? Czy zorganizujesz posiłki dla głodujących? Czy będzie to protest na rzecz ochrony czyichś praw? Wszystko zależy od Przedsiębiorcy. W zależności od sukcesu, jaki odniesie twoja akcja charytatywna, zyskujesz +2d6 Reputacji. Rzutu tego nie można przerzucać używając Punktu Przeznaczenia. Rzutu tego dokonujesz dopiero po upływie 12 godzin od podjęcia decyzji o przeprowadzeniu „Działalności Charytatywnej”.",
+      "requirements": [
+        "„Dobroczyńca”"
+      ],
+      "fields": {
+        "Koszt": "1 Punkt Przygotowania",
+        "Wydatek": "1 złota moneta"
+      }
+    },
+    {
+      "id": "ability:suplement_przedsiebiorcy_akcje:nielegalne_pieniadze",
+      "kind": "ability",
+      "name": "Nielegalne Pieniądze",
+      "page": 535,
+      "parentId": "supplement:suplement_przedsiebiorcy_akcje",
+      "text": "Nie każdy Przedsiębiorca trzyma się litery prawa – czasami perspektywa łatwiejszego zarobku jest w stanie złamać nawet prawych ludzi. Nielegalne akcje obejmują przemyt, kradzieże, handel narkotykami, czy nielegalną produkcję alkoholu [a także wiele innych, których wymieniać tu nie ma sensu]. Gracz [za porozumieniem z Mistrzem Gry] powinien wybrać jaką dziedziną zbrodni będzie parać się Przedsiębiorca i jego firma. Każda nielegalna działalność obarczona jest ryzykiem i wymaga dokładnego planowania. Po podjęciu decyzji o użyciu „Nielegalnych Pieniędzy”, musisz odczekać 8 godzin, by dowiedzieć się, jaki był skutek akcji. W 8-mej godzinie oczekiwania wykonujesz rzut na sukces: d100-INT o progu zdawalności 50%. Za każdą popełnioną nielegalną akcję [chyba, że rzut na sukces osiągnął co najmniej 4 stopnie sukcesu], próg zdawalności obniża się o 10%, co reprezentuje zwiększoną czujność organów ścigania. Za każdy dzień bez popełnienia przestępstwa, wartość kary do sukcesu zmniejsza się o 5, aż do ponownego ustabilizowania na 50%. Za udaną nielegalną akcję, zyskujesz 20d8 srebrnych monet. W razie niepowodzenia nielegalnej akcji, tropy mogą prowadzić do twojego przedsiębiorstwa. Nie zdobywasz środków finansowych, a zamiast tego tracisz 15 Reputacji. Niepowodzenie w przedziale rzutu 92-100 powoduje utratę dodatkowo kolejnych 10 Reputacji.",
+      "requirements": [
+        "„Szemrane Interesy”"
+      ],
+      "fields": {
+        "Koszt": "2 Punkty Przygotowania",
+        "Wydatek": "50 srebrnych monet"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:mechaniczno_magiczne_ostrza_zagady",
+      "kind": "recipe",
+      "name": "Mechaniczno Magiczne Ostrza Zagłady",
+      "page": 537,
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+      "text": "kiedy zaaplikowano, zmienia modyfikator obrażeń ataków podstawowych i strzałów podstawowych Towarzysza na odpowiedni modyfikator z Inteligencji (INT).",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "kiedy zaaplikowano, zmienia modyfikator obrażeń ataków podstawowych i strzałów podstawowych Towarzysza na odpowiedni modyfikator z Inteligencji (INT).",
+        "Wytworzenie": "składniki metalowe o koszcie 15 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:miotacz_trucizny_smierci",
+      "kind": "recipe",
+      "name": "Miotacz Trucizny Śmierci",
+      "page": 537,
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu miotacz. Miotacz nakłada natychmiastowo na wszystkie istoty na obszarze stożka klątwę, która zadaje istotom na początku ich 2 kolejnych tur 1d4+1/20 INT obrażeń prawdziwych. Można użyć raz na godzinę.",
+      "category": "ulepszenie",
+      "fields": {
+        "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_miotacz_trucizny_smierci:miotacz_trucizny_smierci",
+      "kind": "ability",
+      "name": "Miotacz Trucizny Śmierci",
+      "page": 537,
+      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:miotacz_trucizny_smierci",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu miotacz. Miotacz nakłada natychmiastowo na wszystkie istoty na obszarze stożka klątwę, która zadaje istotom na początku ich 2 kolejnych tur 1d4+1/20 INT obrażeń prawdziwych. Można użyć raz na godzinę.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:dramatyczne_operacje_na_ukadzie_nerwowym",
+      "kind": "recipe",
+      "name": "Dramatyczne Operacje Na Układzie Nerwowym",
+      "page": 537,
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+      "text": "Operacja Łowcy sprawia, że Towarzysz staje się pozbawiony wszelkich wyższych funkcji umysłowych. Zwiększa szansę na sukces jego akcji ofensywnych o 10, lecz zmniejsza szansę na sukces jego akcji reakcji o 5. Dodatkowo staje się całkowicie odporny na efekty strachu.",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "Operacja Łowcy sprawia, że Towarzysz staje się pozbawiony wszelkich wyższych funkcji umysłowych. Zwiększa szansę na sukces jego akcji ofensywnych o 10, lecz zmniejsza szansę na sukces jego akcji reakcji o 5. Dodatkowo staje się całkowicie odporny na efekty strachu.",
+        "Wytworzenie": "2 Punkty Przygotowania, 3 godziny – przeprowadzenie operacji na Towarzyszu",
+        "Zaaplikowanie": "tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:generator_wyadowania_zniszczenia",
+      "kind": "recipe",
+      "name": "Generator Wyładowania Zniszczenia",
+      "page": 537,
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator elektryczny. Generator wywołuje natychmiastowo na obszarze rozbłysku wokół Towarzysza wyładowanie elektryczne, które zadaje wszystkim istotom 2d4+4 obrażeń prawdziwych, jednak prąd rani też Towarzysza, zadając mu 1d4+2 obrażenia prawdziwe. Można użyć raz na godzinę.",
+      "category": "ulepszenie",
+      "fields": {
+        "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_generator_wyadowania_zniszczenia:generator_wyadowania_zniszczenia",
+      "kind": "ability",
+      "name": "Generator Wyładowania Zniszczenia",
+      "page": 537,
+      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:generator_wyadowania_zniszczenia",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator elektryczny. Generator wywołuje natychmiastowo na obszarze rozbłysku wokół Towarzysza wyładowanie elektryczne, które zadaje wszystkim istotom 2d4+4 obrażeń prawdziwych, jednak prąd rani też Towarzysza, zadając mu 1d4+2 obrażenia prawdziwe. Można użyć raz na godzinę.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:antyorganiczna_bomba_unicestwienia_i_latajacych_flakow",
+      "kind": "recipe",
+      "name": "Antyorganiczna Bomba Unicestwienia I Latających Flaków",
+      "page": 537,
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowaną w Towarzyszu bombę. Bomba eksploduje, zadając Towarzyszowi 4d6+6 obrażeń prawdziwych i 3d6+4 obrażeń natychmiastowych wszystkim celom na obszarze (5) ze środkiem w punkcie Towarzysza. Po aktywacji Ulepszenie znika i trzeba je wykonać od nowa.",
+      "category": "ulepszenie",
+      "fields": {
+        "Wytworzenie": "składniki metalowe o koszcie 25 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 10 minut. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_antyorganiczna_bomba_unicestwienia_i_latajacych_flakow:antyorganiczna_bomba_unicestwienia_i_latajacych_flakow",
+      "kind": "ability",
+      "name": "Antyorganiczna Bomba Unicestwienia I Latających Flaków",
+      "page": 537,
+      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:antyorganiczna_bomba_unicestwienia_i_latajacych_flakow",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowaną w Towarzyszu bombę. Bomba eksploduje, zadając Towarzyszowi 4d6+6 obrażeń prawdziwych i 3d6+4 obrażeń natychmiastowych wszystkim celom na obszarze (5) ze środkiem w punkcie Towarzysza. Po aktywacji Ulepszenie znika i trzeba je wykonać od nowa.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "„Inne”"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:mega_osona_chroniaca_przed_zagada",
+      "kind": "recipe",
+      "name": "Mega Osłona Chroniąca Przed Zagładą",
+      "page": 537,
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator osłony. Towarzysz zyskuje osłonę o wartości 2d6+1/10 INT Życia, która utrzymuje się przez 3 tury Łowcy. (licząc od kolejnej tury łowcy, do końca ostatniej tury). Można użyć raz na godzinę.",
+      "category": "ulepszenie",
+      "fields": {
+        "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_mega_osona_chroniaca_przed_zagada:mega_osona_chroniaca_przed_zagada",
+      "kind": "ability",
+      "name": "Mega Osłona Chroniąca Przed Zagładą",
+      "page": 537,
+      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:mega_osona_chroniaca_przed_zagada",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator osłony. Towarzysz zyskuje osłonę o wartości 2d6+1/10 INT Życia, która utrzymuje się przez 3 tury Łowcy. (licząc od kolejnej tury łowcy, do końca ostatniej tury). Można użyć raz na godzinę.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:turbo_silnik_ostatecznej_predkosci",
+      "kind": "recipe",
+      "name": "Turbo Silnik Ostatecznej Prędkości",
+      "page": 537,
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu silnik. W tej turze, Towarzysz może użyć jako akcji darmowej 1 akcji „Bieg” lub „Szarża”. Akcja „Bieg” zapewniana przez to Ulepszenie nie generuje ataków okazji, a akcja „Szarża” zapewnia dodatkowo +1d4 bonusu do obrażeń przy trafieniu. Można użyć raz na godzinę.",
+      "category": "ulepszenie",
+      "fields": {
+        "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_turbo_silnik_ostatecznej_predkosci:turbo_silnik_ostatecznej_predkosci",
+      "kind": "ability",
+      "name": "Turbo Silnik Ostatecznej Prędkości",
+      "page": 537,
+      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:turbo_silnik_ostatecznej_predkosci",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu silnik. W tej turze, Towarzysz może użyć jako akcji darmowej 1 akcji „Bieg” lub „Szarża”. Akcja „Bieg” zapewniana przez to Ulepszenie nie generuje ataków okazji, a akcja „Szarża” zapewnia dodatkowo +1d4 bonusu do obrażeń przy trafieniu. Można użyć raz na godzinę.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:pene_opancerzenie_ciezkiego_metalu",
+      "kind": "recipe",
+      "name": "Pełne Opancerzenie Ciężkiego Metalu",
+      "page": 537,
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+      "text": "kiedy zaaplikowano, zwiększa Pancerz Towarzysza o +1, lecz zmniejsza maksymalną kondycję Towarzysza o 4.",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "kiedy zaaplikowano, zwiększa Pancerz Towarzysza o +1, lecz zmniejsza maksymalną kondycję Towarzysza o 4.",
+        "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:dozownik_niestabilnych_i_bardzo_niebezpiecznych_stymulantow",
+      "kind": "recipe",
+      "name": "Dozownik Niestabilnych I Bardzo Niebezpiecznych Stymulantów",
+      "page": 537,
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu dozownik. Towarzysz może w tej turze powtarzać akcje jednego typu i otrzymuje +10% szansy na trafienie krytyczne. Towarzysz otrzymuje na klątwę, która zadaje mu na koniec tej i kolejnej tury 1d4+1 obrażeń prawdziwych.",
+      "category": "ulepszenie",
+      "fields": {
+        "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza. Strona | 537"
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_dozownik_niestabilnych_i_bardzo_niebezpiecznych_stymulantow:dozownik_niestabilnych_i_bardzo_niebezpiecznych_stymulantow",
+      "kind": "ability",
+      "name": "Dozownik Niestabilnych I Bardzo Niebezpiecznych Stymulantów",
+      "page": 537,
+      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:dozownik_niestabilnych_i_bardzo_niebezpiecznych_stymulantow",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu dozownik. Towarzysz może w tej turze powtarzać akcje jednego typu i otrzymuje +10% szansy na trafienie krytyczne. Towarzysz otrzymuje na klątwę, która zadaje mu na koniec tej i kolejnej tury 1d4+1 obrażeń prawdziwych.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "„Inne”"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:mutagen_odrazajace_macki",
+      "kind": "recipe",
+      "name": "Mutagen: Odrażające Macki",
+      "page": 538,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "kiedy zaaplikowano, z tkanek Towarzysza zaczynają wyrastać liczne macki. Zmniejsza Maksymalne Życie Towarzysza o 4. Raz na turę Towarzysz może wykonać darmowy atak podstawowy swoimi mackami, które mają szanse na sukces zmniejszoną o 10, zasięgiem 3 j. [o ile nic nie stoi na drodze między Towarzyszem na celem], z obrażeniami równymi 1d6+2. Kiedy Towarzysz jest obok Łowcy, Łowca zyskuje +5+1/10 INT bonusu do testów na „Zastraszanie”.",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "kiedy zaaplikowano, z tkanek Towarzysza zaczynają wyrastać liczne macki. Zmniejsza Maksymalne Życie Towarzysza o 4. Raz na turę Towarzysz może wykonać darmowy atak podstawowy swoimi mackami, które mają szanse na sukces zmniejszoną o 10, zasięgiem 3 j. [o ile nic nie stoi na drodze między Towarzyszem na celem], z obrażeniami równymi 1d6+2. Kiedy Towarzysz jest obok Łowcy, Łowca zyskuje +5+1/10 INT bonusu do testów na „Zastraszanie”.",
+        "Wytworzenie": "2 Punkty Przygotowania, 1 godzina – przeprowadzenie zabiegu na Towarzyszu",
+        "Zaaplikowanie": "tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:mutagen_przerost_taki_ze_az_skora_peka",
+      "kind": "recipe",
+      "name": "Mutagen: Przerost Taki, Że Aż Skóra Pęka",
+      "page": 538,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "kiedy zaaplikowano, ciało Towarzysza zaczyna nienaturalnie rosnąć. Zwiększa rozmiar twojego Towarzysza do „duży”, co zwiększa jego Maksymalne Życie o 1+1/10 INT Łowcy. W związku tym, że pokrycie ciała Towarzysza nie rozrasta się jednak w odpowiednim tempie do przerostu innych tkanek, zmniejsza Pancerz Towarzysza o 1. Tego Mutagenu możesz użyć na Towarzyszu dodatkowo 1 raz [liczy się jakby Towarzysz objęty był 2 osobnymi Przełomowymi Ulepszeniami], co podwaja zapewniany bonus do Życia [sumarycznie 2+1/5 INT], zwiększa rozmiar do „Bardzo duży”, zwiększa zasięg ataków podstawowych o 1,5 j., a strzałów podstawowych o +2 j., jednak zmniejsza dodatkowo zasięg ruchów Towarzysza o -1/-1/-1.",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "kiedy zaaplikowano, ciało Towarzysza zaczyna nienaturalnie rosnąć. Zwiększa rozmiar twojego Towarzysza do „duży”, co zwiększa jego Maksymalne Życie o 1+1/10 INT Łowcy. W związku tym, że pokrycie ciała Towarzysza nie rozrasta się jednak w odpowiednim tempie do przerostu innych tkanek, zmniejsza Pancerz Towarzysza o 1. Tego Mutagenu możesz użyć na Towarzyszu dodatkowo 1 raz [liczy się jakby Towarzysz objęty był 2 osobnymi Przełomowymi Ulepszeniami], co podwaja zapewniany bonus do Życia [sumarycznie 2+1/5 INT], zwiększa rozmiar do „Bardzo duży”, zwiększa zasięg ataków podstawowych o 1,5 j., a strzałów podstawowych o +2 j., jednak zmniejsza dodatkowo zasięg ruchów Towarzysza o -1/-1/-1.",
+        "Wytworzenie": "2 Punkty Przygotowania, 1 godziny – przeprowadzenie zabiegu na Towarzyszu",
+        "Zaaplikowanie": "tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:operacja_hybrydyzacja",
+      "kind": "recipe",
+      "name": "Operacja – Hybrydyzacja",
+      "page": 538,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "Łowca przeprowadza operację, w wyniku której doszywa do ciała Towarzysza fragmenty innych zwierząt. Możesz wybrać jeden z typów Towarzysza (nie typ, którego okazem jest twój Towarzysz), a Towarzysz otrzyma bonusy: -  Typ ofensywny: twój Towarzysz otrzymuje zdolność „Furia” Towarzysza typu ofensywnego. Liczy się ona zarówno do ataków, jak i strzałów podstawowych. Zwiększa maksymalne Życie Towarzysza o +2, jak również jego Kondycję o +1. -  Typ defensywny: twój Towarzysz otrzymuje zdolność „Ryk” Towarzysza typu defensywnego. Zwiększa maksymalne Życie Towarzysza o +4. -  Typ przebiegły: twój Towarzysz otrzymuje zdolność „Trujące ataki” Towarzysza typu przebiegłego. Zwiększa zasięg ruchów Towarzysza o +1/+1/+3. Dodatkowo, nadliczbowe części ciała pozwalają na atakowanie większej liczby celów: kiedy Towarzysz wykonuje atak podst. w cel, może wykonać dodatkowy (darmowy) atak podst. w inny cel w swoim zasięgu, który znajduje się nie dalej niż 1,5 j. od pierwotnego celu, jednak z karą -20 na sukces. Jeśli Towarzysz wykonuje strzał podstawowy w inny cel, może wykonać jako akcję darmową kolejny strzał podstawowy w inny cel w zasięgu, będący nie dalej niż 2,5 j. od celu pierwotnego, jednak z karą -30 na sukces. Masz możliwość przeprowadzenia „Operacji – Hybrydyzacji” dodatkowy raz, by zapewnić mu dodatkowe części ciała z brakującego mu jeszcze typu. Otrzymujesz ten bonus, jednak nie zyskujesz możliwości wykonywania dodatkowych ataków lub strzałów. Przeprowadzenie „Operacji Hybrydyzacji” dodatkowy raz liczy się jako 1 Przełomowe Ulepszenie, nie jako 2 jak pierwotne przeprowadzenie.",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "Łowca przeprowadza operację, w wyniku której doszywa do ciała Towarzysza fragmenty innych zwierząt. Możesz wybrać jeden z typów Towarzysza (nie typ, którego okazem jest twój Towarzysz), a Towarzysz otrzyma bonusy: -  Typ ofensywny: twój Towarzysz otrzymuje zdolność „Furia (pasywna)” Towarzysza typu ofensywnego. Liczy się ona zarówno do ataków, jak i strzałów podstawowych. Zwiększa maksymalne Życie Towarzysza o +2, jak również jego Kondycję o +1. -  Typ defensywny: twój Towarzysz otrzymuje zdolność „Ryk (aktywna)” Towarzysza typu defensywnego. Zwiększa maksymalne Życie Towarzysza o +4. -  Typ przebiegły: twój Towarzysz otrzymuje zdolność „Trujące ataki (pasywna)” Towarzysza typu przebiegłego. Zwiększa zasięg ruchów Towarzysza o +1/+1/+3. Dodatkowo, nadliczbowe części ciała pozwalają na atakowanie większej liczby celów: kiedy Towarzysz wykonuje atak podst. w cel, może wykonać dodatkowy (darmowy) atak podst. w inny cel w swoim zasięgu, który znajduje się nie dalej niż 1,5 j. od pierwotnego celu, jednak z karą -20 na sukces. Jeśli Towarzysz wykonuje strzał podstawowy w inny cel, może wykonać jako akcję darmową kolejny strzał podstawowy w inny cel w zasięgu, będący nie dalej niż 2,5 j. od celu pierwotnego, jednak z karą -30 na sukces. Masz możliwość przeprowadzenia „Operacji – Hybrydyzacji” dodatkowy raz, by zapewnić mu dodatkowe części ciała z brakującego mu jeszcze typu. Otrzymujesz ten bonus, jednak nie zyskujesz możliwości wykonywania dodatkowych ataków lub strzałów. Przeprowadzenie „Operacji Hybrydyzacji” dodatkowy raz liczy się jako 1 Przełomowe Ulepszenie, nie jako 2 jak pierwotne przeprowadzenie.",
+        "Wytworzenie": "2 Punkty Przygotowania, 3 godziny – przeprowadzenie operacji na Towarzyszu",
+        "Zaaplikowanie": "tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza. Operacja jest na tyle skomplikowana, że liczy się Towarzyszowi, jako zaaplikowanie aż dwóch „Przełomowych Ulepszeń” [jeśli została przeprowadzona dwukrotnie, liczy się sumarycznie jako 3 „Przełomowe Ulepszenia”].",
+        "Szczegóły efektu": "Łowca przeprowadza operację, w wyniku której doszywa do ciała Towarzysza fragmenty innych zwierząt. Możesz wybrać jeden z typów Towarzysza (nie typ, którego okazem jest twój Towarzysz), a Towarzysz otrzyma bonusy: -  Typ ofensywny: twój Towarzysz otrzymuje zdolność „Furia (pasywna)” Towarzysza typu ofensywnego. Liczy się ona zarówno do ataków, jak i strzałów podstawowych. Zwiększa maksymalne Życie Towarzysza o +2, jak również jego Kondycję o +1. -  Typ defensywny: twój Towarzysz otrzymuje zdolność „Ryk (aktywna)” Towarzysza typu defensywnego. Zwiększa maksymalne Życie Towarzysza o +4. -  Typ przebiegły: twój Towarzysz otrzymuje zdolność „Trujące ataki (pasywna)” Towarzysza typu przebiegłego. Zwiększa zasięg ruchów Towarzysza o +1/+1/+3. Dodatkowo, nadliczbowe części ciała pozwalają na atakowanie większej liczby celów: kiedy Towarzysz wykonuje atak podst. w cel, może wykonać dodatkowy (darmowy) atak podst. w inny cel w swoim zasięgu, który znajduje się nie dalej niż 1,5 j. od pierwotnego celu, jednak z karą -20 na sukces. Jeśli Towarzysz wykonuje strzał podstawowy w inny cel, może wykonać jako akcję darmową kolejny strzał podstawowy w inny cel w zasięgu, będący nie dalej niż 2,5 j. od celu pierwotnego, jednak z karą -30 na sukces. Masz możliwość przeprowadzenia „Operacji – Hybrydyzacji” dodatkowy raz, by zapewnić mu dodatkowe części ciała z brakującego mu jeszcze typu. Otrzymujesz ten bonus, jednak nie zyskujesz możliwości wykonywania dodatkowych ataków lub strzałów. Przeprowadzenie „Operacji Hybrydyzacji” dodatkowy raz liczy się jako 1 Przełomowe Ulepszenie, nie jako 2 jak pierwotne przeprowadzenie."
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:mutagen_zombestia",
+      "kind": "recipe",
+      "name": "Mutagen: Zombestia",
+      "page": 538,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "zaaplikowanie tego mutagenu wprowadza towarzysza w stan nie-śmierci. Dla wyczucia aury i innych efektów liczy się jako Nieumarły. Zwiększa Maksymalne Życie Towarzysza o +3. Towarzysz umiera, kiedy jego życie spadnie do 0. Możesz poświęcić 1 Punkt Przygotowania, by wskrzesić Zombestię . Dodatkowo, neoromantyczne energie Zombestii sprawiają, że wartość leczenia otrzymywana przez cele ataków i strzałów Zombestii jest zmniejszona o -2 (efekt utrzymuje się do początku kolejnej tury Zombestii).",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "zaaplikowanie tego mutagenu wprowadza towarzysza w stan nie-śmierci. Dla wyczucia aury i innych efektów liczy się jako Nieumarły. Zwiększa Maksymalne Życie Towarzysza o +3. Towarzysz umiera, kiedy jego życie spadnie do 0. Możesz poświęcić 1 Punkt Przygotowania, by wskrzesić Zombestię (szansa: pewne; czas rzucania: 1 minuta). Dodatkowo, neoromantyczne energie Zombestii sprawiają, że wartość leczenia otrzymywana przez cele ataków i strzałów Zombestii jest zmniejszona o -2 (efekt utrzymuje się do początku kolejnej tury Zombestii).",
+        "Wytworzenie": "2 Punkty Przygotowania, 1 godziny – przeprowadzenie zabiegu na Towarzyszu",
+        "Zaaplikowanie": "tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza",
+        "Szansa": "pewne",
+        "Czas rzucania": "1 minuta"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:mutagen_podatnosc_tkanek",
+      "kind": "recipe",
+      "name": "Mutagen: Podatność Tkanek",
+      "page": 538,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "po zaaplikowaniu, tkanki Towarzysza stają się niezwykle łatwe do modyfikacji. Zmniejsza maksymalne Życie Towarzysza o 2. Zwiększa limit „Przełomowych Ulepszeń”, jakimi objąć można Towarzysza o 3.",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "po zaaplikowaniu, tkanki Towarzysza stają się niezwykle łatwe do modyfikacji. Zmniejsza maksymalne Życie Towarzysza o 2. Zwiększa limit „Przełomowych Ulepszeń”, jakimi objąć można Towarzysza o 3.",
+        "Wytworzenie": "2 Punkty Przygotowania, 1 godziny – przeprowadzenie zabiegu na Towarzyszu",
+        "Zaaplikowanie": "tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:celownik_ostatecznego_trafiania_mocarnego_celowania",
+      "kind": "recipe",
+      "name": "Celownik Ostatecznego Trafiania, Mocarnego Celowania",
+      "page": 539,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "Łowca może ustawić jako akcję darmową  istotę (w zasięgu maksymalnie 10 j. od Łowcy) za preferowany cel akcji ofensywnych swojego Towarzysza. Przez najbliższe 3 tury Towarzysz może używać raz na turę „Celowania” jako akcji darmowej, która może objąć również atak podst., a wartość bonusu z Celowania rośnie do +10+1/10 INT Łowcy. Można użyć raz na godzinę.",
+      "category": "ulepszenie",
+      "fields": {
+        "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "ability:suplement_szalonego_naukowca_ciag_dalszy_celownik_ostatecznego_trafiania_mocarnego_celowania:celownik_ostatecznego_trafiania_mocarnego_celowania",
+      "kind": "ability",
+      "name": "Celownik Ostatecznego Trafiania, Mocarnego Celowania",
+      "page": 539,
+      "parentId": "recipe:suplement_szalonego_naukowca_ciag_dalszy:celownik_ostatecznego_trafiania_mocarnego_celowania",
+      "text": "Łowca może ustawić jako akcję darmową  istotę (w zasięgu maksymalnie 10 j. od Łowcy) za preferowany cel akcji ofensywnych swojego Towarzysza. Przez najbliższe 3 tury Towarzysz może używać raz na turę „Celowania” jako akcji darmowej, która może objąć również atak podst., a wartość bonusu z Celowania rośnie do +10+1/10 INT Łowcy. Można użyć raz na godzinę.",
+      "activation": "aktywna",
+      "fields": {
+        "Typu": "„Inne”",
+        "Odnowienie": "godzinę"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:ognista_boom_zuka",
+      "kind": "recipe",
+      "name": "Ognista Boom-Zuka",
+      "page": 539,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu system specjalnych pocisków. Zasięg systemu (względem Towarzysza) wynosi 10+1/10 INT j., a maksymalny zasięg między Towarzyszem na Łowcą nie może być większy niż 10 j. Wykonaj 3 rzuty na sukces wystrzelenia każdego z pocisków – szansa na sukces równa 60+poziom (Łowcy). Pociski mogą być wystrzelone w jeden lub w różne cele w zasięgu. Każdy pocisk zadaje 1d8+1/15 INT punktów obrażeń magicznych [Ogień]. Można użyć raz na godzinę.",
+      "category": "ulepszenie",
+      "fields": {
+        "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "ability:suplement_szalonego_naukowca_ciag_dalszy_ognista_boom_zuka:ognista_boom_zuka",
+      "kind": "ability",
+      "name": "Ognista Boom-Zuka",
+      "page": 539,
+      "parentId": "recipe:suplement_szalonego_naukowca_ciag_dalszy:ognista_boom_zuka",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu system specjalnych pocisków. Zasięg systemu (względem Towarzysza) wynosi 10+1/10 INT j., a maksymalny zasięg między Towarzyszem na Łowcą nie może być większy niż 10 j. Wykonaj 3 rzuty na sukces wystrzelenia każdego z pocisków – szansa na sukces równa 60+poziom (Łowcy). Pociski mogą być wystrzelone w jeden lub w różne cele w zasięgu. Każdy pocisk zadaje 1d8+1/15 INT punktów obrażeń magicznych [Ogień]. Można użyć raz na godzinę.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:mutagen_obslizge_cielsko",
+      "kind": "recipe",
+      "name": "Mutagen: Obślizgłe Cielsko",
+      "page": 539,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "po zaaplikowaniu mutagenu, ciało Towarzysza zaczyna wydzielać gęsty śluz. Każda istota, która wchodzi na obszar rozbłysku wokół Towarzysza, otrzymuje spowolnienie (1,1). Dodatkowo, bariera śluzowa chroni częściowo Towarzysza przed efektami magii, zwiększając Odporność na Magię o 1.",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "po zaaplikowaniu mutagenu, ciało Towarzysza zaczyna wydzielać gęsty śluz. Każda istota, która wchodzi na obszar rozbłysku wokół Towarzysza, otrzymuje spowolnienie (1,1). Dodatkowo, bariera śluzowa chroni częściowo Towarzysza przed efektami magii, zwiększając Odporność na Magię o 1.",
+        "Wytworzenie": "2 Punkty Przygotowania, 1 godziny – przeprowadzenie zabiegu na Towarzyszu",
+        "Zaaplikowanie": "tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:matryca_giga_wzmocnienia_sojusznikow",
+      "kind": "recipe",
+      "name": "Matryca Giga Wzmocnienia Sojuszników",
+      "page": 539,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "Łowca może użyć swoje 0,5 tury , by włączyć specjalny generator zamontowany na Towarzyszy. Wszystkie przyjazne Łowcy istoty (poza Towarzyszem, jednak Łowca się wlicza) w zasięgu 10 j. od Towarzysza otrzymują bonus od szansy na sukces akcji ofensywnych o wartości +10. Dodatkowo, rzuty w zakresie krytycznych porażek sojuszników dalej pozostają porażką, jednak nie niosą za sobą dodatkowych negatywnych efektów z tabeli. Efekt utrzymuje się do końca kolejnej tury Łowcy.",
+      "category": "ulepszenie",
+      "fields": {
+        "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "ability:suplement_szalonego_naukowca_ciag_dalszy_matryca_giga_wzmocnienia_sojusznikow:matryca_giga_wzmocnienia_sojusznikow",
+      "kind": "ability",
+      "name": "Matryca Giga Wzmocnienia Sojuszników",
+      "page": 539,
+      "parentId": "recipe:suplement_szalonego_naukowca_ciag_dalszy:matryca_giga_wzmocnienia_sojusznikow",
+      "text": "Łowca może użyć swoje 0,5 tury , by włączyć specjalny generator zamontowany na Towarzyszy. Wszystkie przyjazne Łowcy istoty (poza Towarzyszem, jednak Łowca się wlicza) w zasięgu 10 j. od Towarzysza otrzymują bonus od szansy na sukces akcji ofensywnych o wartości +10. Dodatkowo, rzuty w zakresie krytycznych porażek sojuszników dalej pozostają porażką, jednak nie niosą za sobą dodatkowych negatywnych efektów z tabeli. Efekt utrzymuje się do końca kolejnej tury Łowcy.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "„Inne”"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:operacja_implantacja_kolca_jadowego",
+      "kind": "recipe",
+      "name": "Operacja - Implantacja Kolca Jadowego",
+      "page": 539,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "Towarzysz ma możliwość za 0,5 tury użyć doczepionego kolca, by zadać 1d4+1 obrażeń prawdziwych i nałożyć klątwę, zadającą 1 obrażeń prawdziwych na początku kolejnych 2 tur celu. Jeśli towarzysz wyprowadził atak podstawowy lub paradę w zakresie 01-15, kolejne użycie jest akcją darmową.",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "Towarzysz ma możliwość za 0,5 tury użyć doczepionego kolca, by zadać 1d4+1 obrażeń prawdziwych i nałożyć klątwę, zadającą 1 obrażeń prawdziwych na początku kolejnych 2 tur celu. Jeśli towarzysz wyprowadził atak podstawowy lub paradę w zakresie 01-15, kolejne użycie jest akcją darmową.",
+        "Wytworzenie": "składniki o koszcie 15 srebra, 2 Punkty Przygotowania, 1 godzina",
+        "Zaaplikowanie": "tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
+      }
+    },
+    {
+      "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:wzmocnienie_doczepiany_ogon",
+      "kind": "recipe",
+      "name": "Wzmocnienie - Doczepiany Ogon",
+      "page": 539,
+      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "text": "Możesz doczepić towarzyszowi dodatkowy ogon. Gdy go posiada, otrzymuje dodatkową reakcję na turę, +5 szansy na Paradę oraz -5 szansy na Unik. Towarzysz może również odrzucić ogon w miejscu gdzie się aktualnie znajduje, by nie wywoływać ataków okazji w tej turze.",
+      "category": "ulepszenie",
+      "fields": {
+        "Efekt": "Możesz doczepić towarzyszowi dodatkowy ogon. Gdy go posiada, otrzymuje dodatkową reakcję na turę, +5 szansy na Paradę oraz -5 szansy na Unik. Towarzysz może również odrzucić ogon w miejscu gdzie się aktualnie znajduje, by nie wywoływać ataków okazji w tej turze.",
+        "Wytworzenie": "składniki metalowe o koszcie 10 srebra, 1 Punkt Przygotowania, 1 godzina czasu",
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza. Strona | 539"
+      },
+      "ingredients": [
+        "składniki metalowe"
+      ]
+    },
+    {
+      "id": "recipe:suplement_magicznych_wynalazkow:super_chodziwo_fr33z",
+      "kind": "recipe",
+      "name": "Super Chłodziwo Fr33Z",
+      "page": 547,
+      "parentId": "supplement:suplement_magicznych_wynalazkow",
+      "text": "",
+      "category": "artefakt",
+      "fields": {
+        "Klasa": "artefakt",
+        "Waga": "4 j.",
+        "Efekt (pasywny)": "Zaczynasz walkę z 1 dodatkowym ładunkiem „Lodowych Sopli”. Ładunek ten nie liczy się do maksymalnego limitu ładunków i może zostać wyzwolony, by spowodować dodatkową instancję obrażeń, niezależnie od stopni sukcesu. Ładunek ten odnawia się, gdy wydasz kumulatywnie 10 Energii na inne akcje w walce.",
+        "Efekt (aktywny)": "Możesz uruchomić Tryb Subzero i zużyć do 6 ładunków „Lodowych Sopli”, by za każdy zużyty ładunek, zamrozić wybrane przez Ciebie pole w zasięgu do 10j., aby sprawić, że przez kolejne 10 tur przejście przez nie wywoływać będzie darmowy test na „Akrobatykę”. W przypadku porażki, istota natychmiast zostaje powalona i kończy ruch. Jeśli postać zaczyna turę na oblodzonym polu, wyjście z niego nie powoduje testu (postać nie przechodzi przez pole, na którym już się znajdowała). Jeśli podczas użycia na danym polu znajduje się istota, musi zdać test na „Wytrzymałość”, albo zostanie spętana."
+      },
+      "ingredients": [
+        "4x żelazo",
+        "części (90 srebra)",
+        "1x Kryształ Magiczny"
+      ]
+    },
+    {
+      "id": "ability:suplement_magicznych_wynalazkow_super_chodziwo_fr33z:tryb_subzero",
+      "kind": "ability",
+      "name": "Tryb Subzero",
+      "page": 547,
+      "parentId": "recipe:suplement_magicznych_wynalazkow:super_chodziwo_fr33z",
+      "text": "Możesz uruchomić Tryb Subzero i zużyć do 6 ładunków „Lodowych Sopli”, by za każdy zużyty ładunek, zamrozić wybrane przez Ciebie pole w zasięgu do 10j., aby sprawić, że przez kolejne 10 tur przejście przez nie wywoływać będzie darmowy test na „Akrobatykę”. W przypadku porażki, istota natychmiast zostaje powalona i kończy ruch. Jeśli postać zaczyna turę na oblodzonym polu, wyjście z niego nie powoduje testu (postać nie przechodzi przez pole, na którym już się znajdowała). Jeśli podczas użycia na danym polu znajduje się istota, musi zdać test na „Wytrzymałość”, albo zostanie spętana.",
+      "activation": "aktywna",
+      "fields": {}
+    },
+    {
+      "id": "recipe:suplement_magicznych_wynalazkow:generator_pomieni_fl4m3",
+      "kind": "recipe",
+      "name": "Generator Płomieni Fl4M3",
+      "page": 547,
+      "parentId": "supplement:suplement_magicznych_wynalazkow",
+      "text": "",
+      "category": "artefakt",
+      "fields": {
+        "Klasa": "artefakt",
+        "Waga": "4 j.",
+        "Efekt (pasywny)": "Zwiększa szansę na trafienie krytyczne postaci o +2%. Bonus zwiększa się o +1, gdy wydasz kumulatywnie 10 Energii na inne akcje w walce. (kumuluje się do 3 razy). Przy 3 ładunkach, zwiększa obrażenia od zdolności aktywnych z księgi Ognia o +2. Ładunki znikają po minucie bez używania Energii.",
+        "Efekt (aktywny)": "Możesz aktywować Awaryjny Ogień Krzyżowy – wyzwalasz potężną wiązkę płomieni w 4 kierunkach, wycentrowane na tobie (użytkownik nie otrzymuje obrażeń), zadając obrażenia wszystkim celom w linii. W przypadku niepowodzenia rzutu na tę zdolność, generator bucha płomieniami wokół, zadając obrażenia wszystkim celom na obszarze (3), wycentrowanym na użytkowniku. Można użyć raz na 4 tury."
+      },
+      "ingredients": [
+        "4x żelazo",
+        "części (90 srebra)",
+        "1x Kryształ Magiczny"
+      ]
+    },
+    {
+      "id": "ability:suplement_magicznych_wynalazkow_generator_pomieni_fl4m3:awaryjny_ogien_krzyzowy",
+      "kind": "ability",
+      "name": "Awaryjny Ogień Krzyżowy",
+      "page": 547,
+      "parentId": "recipe:suplement_magicznych_wynalazkow:generator_pomieni_fl4m3",
+      "text": "Możesz aktywować Awaryjny Ogień Krzyżowy – wyzwalasz potężną wiązkę płomieni w 4 kierunkach, wycentrowane na tobie (użytkownik nie otrzymuje obrażeń), zadając obrażenia wszystkim celom w linii. W przypadku niepowodzenia rzutu na tę zdolność, generator bucha płomieniami wokół, zadając obrażenia wszystkim celom na obszarze (3), wycentrowanym na użytkowniku. Można użyć raz na 4 tury.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "inne, przeszycie",
+        "Czas rzucania": "1 tura",
+        "Szansa": "91%",
+        "Koszt": "6 energii",
+        "Obrażenia": "1d10+3",
+        "Zasięg": "5j.",
+        "Odnowienie": "4 tury"
+      }
+    },
+    {
+      "id": "recipe:suplement_magicznych_wynalazkow:arkano_amplifikator_m4n4",
+      "kind": "recipe",
+      "name": "Arkano-Amplifikator M4N4",
+      "page": 547,
+      "parentId": "supplement:suplement_magicznych_wynalazkow",
+      "text": "",
+      "category": "artefakt",
+      "fields": {
+        "Klasa": "artefakt",
+        "Waga": "4 j.",
+        "Efekt (pasywny)": "Podwaja generację Energii ze źródeł innych niż naturalna regeneracja Energii. Zwiększa UM o 5. Premia do UM zwiększa się o +1 do końca trwania walki, gdy wydasz kumulatywnie 10 Energii na inne akcje w walce (kumuluje się do 5 razy). Przy 5 ładunkach, naturalna regeneracja Energii zostaje podwojona. Ładunki znikają po minucie bez używania Energii.",
+        "Efekt (aktywny)": "Możesz aktywować Kwantową Relokalizację – dowolnie zamienić miejscami wszystkie istoty w zasięgu 6 j. Efektowi można się oprzeć, zdając darmowy test na „Koncentrację” (Typ: inne, Czas rzucania: 1 tura, Szansa: pewne, Koszt: 2 energii za każdą zamienioną miejscami parę istot). Można użyć raz na 10 tur. Strona | 547"
+      },
+      "ingredients": [
+        "4x żelazo",
+        "części (90 srebra)",
+        "1x Kryształ Magiczny"
+      ]
+    },
+    {
+      "id": "ability:suplement_magicznych_wynalazkow_arkano_amplifikator_m4n4:kwantowa_relokalizacja",
+      "kind": "ability",
+      "name": "Kwantowa Relokalizacja",
+      "page": 547,
+      "parentId": "recipe:suplement_magicznych_wynalazkow:arkano_amplifikator_m4n4",
+      "text": "Możesz aktywować Kwantową Relokalizację – dowolnie zamienić miejscami wszystkie istoty w zasięgu 6 j. Efektowi można się oprzeć, zdając darmowy test na „Koncentrację” (Typ: inne, Czas rzucania: 1 tura, Szansa: pewne, Koszt: 2 energii za każdą zamienioną miejscami parę istot). Można użyć raz na 10 tur. Strona | 547",
+      "activation": "aktywna",
+      "fields": {
+        "Odnowienie": "10 tur"
+      }
     }
   ]
 }

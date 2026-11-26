@@ -60,7 +60,7 @@
       "circle": 1,
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "2d8+1+1/10 INT [Fel",
+        "Obrażenia": "2d8+1+1/10 INT [Fel]",
         "Koszt": "4 Energii",
         "Czas rzucania": "1 tura",
         "Zasięg": "10+1/10 PER",
@@ -79,7 +79,7 @@
       "circle": 1,
       "fields": {
         "Typ": "natychmiastowe, stożek",
-        "Obrażenia": "1d10+1/20 INT [Fel",
+        "Obrażenia": "1d10+1/20 INT [Fel]",
         "Koszt": "4 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM + 5"
@@ -143,7 +143,7 @@
       "circle": 2,
       "fields": {
         "Typ": "natychmiastowe, rozbłysk",
-        "Obrażenia": "1d6+1/10 INT [Fel",
+        "Obrażenia": "1d6+1/10 INT [Fel]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
         "Szansa": "UM"
@@ -177,7 +177,7 @@
       "circle": 2,
       "fields": {
         "Typ": "dotyk, prawdziwe",
-        "Obrażenia": "1d8+1+1/20 INT [Fel",
+        "Obrażenia": "1d8+1+1/20 INT [Fel]",
         "Czas rzucania": "1 tura",
         "Koszt": "3 Energii",
         "Szansa": "UM + 10 (1. test) oraz WS+MBB+10 (2. test)"
@@ -195,7 +195,7 @@
       "puCost": 2,
       "fields": {
         "Typ": "pocisk, obszarowe (5)",
-        "Obrażenia": "1d6+1/10 INT [Fel",
+        "Obrażenia": "1d6+1/10 INT [Fel]",
         "Czas rzucania": "1 Tura",
         "Koszt": "5 Energii",
         "Zasięg": "10+1/10 PER",
@@ -239,7 +239,7 @@
         "Czas rzucania": "2 tury",
         "Zasięg": "10+1/10 PER",
         "Koszt": "9 Energii",
-        "Szansa": "UM – 10 (x2) [dowolny z rzutów liczy się do trafienia krytycznego, jeśli oba zostaną rzucone w zakresie trafienia krytycznego, obrażenia zwiększają się o kolejne 50%"
+        "Szansa": "UM – 10 (x2) [dowolny z rzutów liczy się do trafienia krytycznego, jeśli oba zostaną rzucone w zakresie trafienia krytycznego, obrażenia zwiększają się o kolejne 50%]"
       }
     },
     {
@@ -296,7 +296,7 @@
       "circle": 1,
       "fields": {
         "Typ": "natychmiastowe, przebijające",
-        "Obrażenia": "1d6+1/20 INT [Cień",
+        "Obrażenia": "1d6+1/20 INT [Cień]",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 tura",
         "Szansa": "UM+10",
@@ -324,7 +324,7 @@
       "circle": 1,
       "fields": {
         "Typ": "natychmiastowe, obrażenia w czasie (3), prawdziwe",
-        "Obrażenia": "1d4+1/20 INT [Cień",
+        "Obrażenia": "1d4+1/20 INT [Cień]",
         "Koszt": "3 Energii",
         "Czas rzucania": "0,5 tury",
         "Zasięg": "8+1/20 INT",
@@ -376,7 +376,7 @@
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "użycie przedmiotu [inne",
+        "Typ": "użycie przedmiotu [inne]",
         "Koszt": "1 Kamień Życia",
         "Czas rzucania": "0,5 tury",
         "Wartość leczenia": "1d4+1/10 SPT poświęconej istoty",
@@ -433,7 +433,7 @@
       "circle": 2,
       "fields": {
         "Typ": "natychmiastowe, obszarowe (5), przebijające",
-        "Obrażenia": "1d6+1/20 INT [Cień",
+        "Obrażenia": "1d6+1/20 INT [Cień]",
         "Koszt": "5 Energii",
         "Czas rzucania": "1 tura",
         "Zasięg": "8+1/20 INT",
@@ -485,8 +485,8 @@
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM+5",
         "Zasięg": "10",
-        "Obrażenia (detonacja)": "1d8+1/15 INT [Fel",
-        "Obrażenia (w czasie)": "1d4+1/20 INT [Cień"
+        "Obrażenia (detonacja)": "1d8+1/15 INT [Fel]",
+        "Obrażenia (w czasie)": "1d4+1/20 INT [Cień]"
       }
     },
     {
@@ -620,7 +620,7 @@
       "circle": 1,
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d4+1/20 INT [Fel",
+        "Obrażenia": "1d4+1/20 INT [Fel]",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 tura",
         "Zasięg": "8+1/20 PER",
@@ -723,7 +723,7 @@
       "circle": 2,
       "fields": {
         "Typ": "pocisk, prawdziwe, przywołanie",
-        "Obrażenia": "1d4+1/20 INT [Fel",
+        "Obrażenia": "1d4+1/20 INT [Fel]",
         "Koszt": "4 Energii",
         "Czas rzucania": "1 tura",
         "Zasięg": "6+1/20 INT",
@@ -800,7 +800,7 @@
       "puCost": 2,
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d8+1/10 INT [Fel",
+        "Obrażenia": "1d8+1/10 INT [Fel]",
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowe",
         "Zasięg": "3 j. od Impa",
@@ -819,7 +819,7 @@
       "puCost": 3,
       "fields": {
         "Typ": "przywołanie, pocisk, obszarowe (3), ogłuszenie (10)",
-        "Obrażenia": "1d10+2+1/10 INT [Fel",
+        "Obrażenia": "1d10+2+1/10 INT [Fel]",
         "Koszt": "10 Energii",
         "Czas rzucania": "1 Tura",
         "Zasięg": "10+1/20 INT",

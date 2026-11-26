@@ -6,7 +6,7 @@
     {
       "id": "abilitySchool:swiatlo_kaplana",
       "kind": "abilitySchool",
-      "name": "ŚWIATŁO",
+      "name": "Światło",
       "page": 292,
       "parentId": "class:kaplan",
       "text": "",
@@ -23,7 +23,7 @@
       "circle": 1,
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d6+1/10 SPT [Moc Święta",
+        "Obrażenia": "1d6+1/10 SPT [Moc Święta]",
         "Zasięg": "8+1/20 PER",
         "Koszt": "2 Energii",
         "Czas rzucania": "1 tura",
@@ -295,7 +295,7 @@
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "natychmiastowe, przebijające, rozbłysk Wartość obrażeń/leczenia: 1d4+1/20 SPT [Moc Święta",
+        "Typ": "natychmiastowe, przebijające, rozbłysk",
         "Wartość obrażeń/leczenia": "1d4+1/20 SPT [Moc Święta]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
@@ -333,7 +333,7 @@
       "puCost": 2,
       "fields": {
         "Typ": "pocisk, natychmiastowe, prawdziwe",
-        "Wartość leczenia": "1d10+1/10 SPT [Moc Święta",
+        "Wartość leczenia": "1d10+1/10 SPT [Moc Święta]",
         "Czas rzucania": "1 tura",
         "Koszt": "5 Energii",
         "Zasięg": "8+1/20 PER",
@@ -423,7 +423,7 @@
     {
       "id": "abilitySchool:dyscyplina",
       "kind": "abilitySchool",
-      "name": "DYSCYPLINA",
+      "name": "Dyscyplina",
       "page": 297,
       "parentId": "class:kaplan",
       "text": "",
@@ -471,7 +471,7 @@
       "circle": 1,
       "fields": {
         "Typ": "natychmiastowe",
-        "Obrażenia": "1d4+1/10 SPT [Moc Święta",
+        "Obrażenia": "1d4+1/10 SPT [Moc Święta]",
         "Zasięg": "8",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 tura",
@@ -499,7 +499,7 @@
       "circle": 1,
       "fields": {
         "Typ": "pocisk, grad (3)",
-        "Obrażenia": "1d6+1/20 SPT [Moc Święta",
+        "Obrażenia": "1d6+1/20 SPT [Moc Święta]",
         "Zasięg": "8",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 Tura",
@@ -658,7 +658,7 @@
       "circle": 2,
       "fields": {
         "Typ": "natychmiastowe, klątwa (1)",
-        "Obrażenia": "1d10+1/10 CHA [Moc Święta",
+        "Obrażenia": "1d10+1/10 CHA [Moc Święta]",
         "Zasięg": "8",
         "Koszt": "4 Energii",
         "Czas rzucania": "1 tura",
@@ -716,7 +716,7 @@
     {
       "id": "abilitySchool:cien",
       "kind": "abilitySchool",
-      "name": "CIEŃ",
+      "name": "Cień",
       "page": 300,
       "parentId": "class:kaplan",
       "text": "",
@@ -767,7 +767,7 @@
       "circle": 1,
       "fields": {
         "Typ": "natychmiastowe, przebijające",
-        "Obrażenia": "1d6+1/15 SPT [Cień",
+        "Obrażenia": "1d6+1/15 SPT [Cień]",
         "Zasięg": "12+1/20 PER",
         "Koszt": "2 Energii",
         "Czas rzucania": "1 Tura",
@@ -786,7 +786,7 @@
       "fields": {
         "Typ": "natychmiastowe, obrażenia w czasie (2), prawdziwe",
         "Wartość leczenia": "1d12-1+1/20 CHA",
-        "Obrażenia": "2 [Cień; mogą się kumulować",
+        "Obrażenia": "2 [Cień; mogą się kumulować]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii",
         "Zasięg": "10+1/20 PER",
@@ -859,7 +859,7 @@
       "circle": 1,
       "fields": {
         "Typ": "pocisk, prawdziwe, spętanie, spowolnienie (1,2), klątwa (2)",
-        "Obrażenia": "1d6+1/20 CHA [Cień",
+        "Obrażenia": "1d6+1/20 CHA [Cień]",
         "Zasięg": "12+1/20 PER",
         "Koszt": "4 Energii",
         "Czas rzucania": "0,5 tury",
@@ -908,7 +908,7 @@
       "circle": 2,
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d12 + 1/10 SPT [Cień",
+        "Obrażenia": "1d12 + 1/10 SPT [Cień]",
         "Zasięg": "12+1/20 PER",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 Tura",
@@ -976,7 +976,7 @@
       "puCost": 2,
       "fields": {
         "Typ": "natychmiastowe, klątwa (4), obrażenia w czasie (4), prawdziwe",
-        "Obrażenia": "3 punkty prawdziwych obrażeń [Cień",
+        "Obrażenia": "3 punkty prawdziwych obrażeń [Cień]",
         "Zasięg": "12+1/20 PER",
         "Koszt": "3 Energii",
         "Czas rzucania": "0,5 tury",
@@ -1005,7 +1005,7 @@
       "circle": 2,
       "fields": {
         "Typ": "natychmiastowe, przebijające",
-        "Obrażenia": "2d6+1/2 poziomu [Cień",
+        "Obrażenia": "2d6+1/2 poziomu [Cień]",
         "Zasięg": "12+1/20 PER",
         "Koszt": "8 Energii, 1 Punkt Przygotowania",
         "Czas rzucania": "0,5 tury",
@@ -1317,15 +1317,16 @@
       "name": "Wielki Wybuch",
       "page": 304,
       "parentId": "talentTier:kaplan:25_2",
-      "text": "„Wielki Wybuch” (aktywna) – posyła na obszar zarówno Energie Mroku, jak i Światła, które w kontakcie tworzą eksplozję. Można użyć raz na 1+1/10 SPT razy dziennie. Liczy się jako zdolność zarówno z Ksiąg Światła, Dyscypliny, jak i Cienia. [typ: natychmiastowe, obszarowe(5), spowolnienie (1,2);",
+      "text": "„Wielki Wybuch” (aktywna) – posyła na obszar zarówno Energie Mroku, jak i Światła, które w kontakcie tworzą eksplozję. Można użyć raz na 1+1/10 SPT razy dziennie. Liczy się jako zdolność zarówno z Ksiąg Światła, Dyscypliny, jak i Cienia.",
       "classId": "class:kaplan",
       "level": 25,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, obszarowe(5), spowolnienie (1,2)",
-        "Obrażenia": "1d12+1/10 SPT. koszt: 4 Energii.",
-        "Czas rzucania": "1 tura.",
-        "Szansa": "pewne"
+        "Obrażenia": "1d12+1/10 SPT",
+        "Czas rzucania": "1 tura",
+        "Szansa": "pewne",
+        "Koszt": "4 Energii"
       }
     },
     {
@@ -1375,7 +1376,7 @@
     {
       "id": "abilitySchool:chodzacy_po_wietrze",
       "kind": "abilitySchool",
-      "name": "CHODZĄCY PO WIETRZE",
+      "name": "Chodzący po Wietrze",
       "page": 305,
       "parentId": "class:mnich",
       "text": "",
@@ -1408,7 +1409,7 @@
       "circle": 1,
       "fields": {
         "Typ": "uderzenie, translokacja",
-        "Obrażenia": "1d10+1+1/10 AGY [fizyczne",
+        "Obrażenia": "1d10+1+1/10 AGY [fizyczne]",
         "Czas rzucania": "1 Tura",
         "Koszt": "3 Energii",
         "Szansa": "„Sztuki Walki” +10"
@@ -1425,7 +1426,7 @@
       "circle": 1,
       "fields": {
         "Typ": "uderzenie",
-        "Obrażenia": "2d6+1/20 AGY+1/20 STR [fizyczne",
+        "Obrażenia": "2d6+1/20 AGY+1/20 STR [fizyczne]",
         "Czas rzucania": "0,5 Tury",
         "Koszt": "2 Energii",
         "Szansa": "„Sztuki Walki” +15"
@@ -1459,7 +1460,7 @@
       "circle": 1,
       "fields": {
         "Typ": "wzmocnienie ataku",
-        "Obrażenia": "+1/20 WS [fizyczne",
+        "Obrażenia": "+1/20 WS [fizyczne]",
         "Czas rzucania": "darmowe",
         "Koszt": "4 Energii",
         "Szansa": "WS + MBB"
@@ -1491,7 +1492,7 @@
       "circle": 2,
       "fields": {
         "Typ": "uderzenie, grad (4)",
-        "Obrażenia": "1d8 + 1/20 AGY + 1/20 STR [fizyczne",
+        "Obrażenia": "1d8 + 1/20 AGY + 1/20 STR [fizyczne]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "6 Energii",
         "Szansa": "„Sztuki Walki” + 5"
@@ -1508,7 +1509,7 @@
       "circle": 2,
       "fields": {
         "Typ": "uderzenie, rozbłysk",
-        "Obrażenia": "1d6 + 1/10 AGY [fizyczne",
+        "Obrażenia": "1d6 + 1/10 AGY [fizyczne]",
         "Czas rzucania": "0,5 Tury",
         "Koszt": "3 Energii",
         "Szansa": "„Sztuki Walki” +10"
@@ -1546,7 +1547,7 @@
       "fields": {
         "Typ": "przywołanie",
         "Czas rzucania": "0,5 tury",
-        "Obrażenia": "równe atakowi podstawowemu – 2 [fizyczne",
+        "Obrażenia": "równe atakowi podstawowemu – 2 [fizyczne]",
         "Koszt": "4 Energii",
         "Zasięg": "10 j. Zasięg (efektu): 5j.",
         "Zasięg (efektu)": "5j.",
@@ -1576,7 +1577,7 @@
       "puCost": 2,
       "fields": {
         "Typ": "translokacja, uderzenie, przeszycie",
-        "Obrażenia": "1d10+1/20 AGY [fizyczne",
+        "Obrażenia": "1d10+1/20 AGY [fizyczne]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "6 Energii",
         "Zasięg": "4+1/10 AGY",
@@ -1653,7 +1654,7 @@
     {
       "id": "abilitySchool:tkanie_mgiel",
       "kind": "abilitySchool",
-      "name": "TKANIE MGIEŁ",
+      "name": "Tkanie Mgieł",
       "page": 309,
       "parentId": "class:mnich",
       "text": "",
@@ -1755,7 +1756,7 @@
       "circle": 1,
       "fields": {
         "Typ": "pocisk, prawdziwe",
-        "Obrażenia": "1d4+1/20 SPT [Natura",
+        "Obrażenia": "1d4+1/20 SPT [Natura]",
         "Czas rzucania": "1 tura",
         "Koszt": "1 Energii",
         "Zasięg": "8+1/20 SPT",
@@ -1975,7 +1976,7 @@
       "name": "Złamanie Limitu: Rzeźbiarz Mirażu",
       "page": 312,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "„Złamanie Limitu”!]",
+      "text": "„Złamanie Limitu”! Sprawiasz, że twoja kolejna „Statuetka Jadeitowego Smoka” posiadać będzie dodatkowo 12 Życia i 2 Pancerza, a jej użycie będzie akcją darmową. Jej zasięg leczenia, wartość leczenia oraz czas działania będą zwiększone o 2. Ponadto, tak wzmocniona Statuetka Jadeitowego Smoka nie będzie liczyć się do limitu przywołanych pozostałych statuetek. Można użyć raz na 4 tury.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -1987,14 +1988,13 @@
         "Typ": "wzmocnienie",
         "Czas rzucania": "darmowe",
         "Koszt": "2 Energii, 3 Kondycji",
-        "Szansa": "pewne",
-        "Wymagania": "„Statuetka Jadeitowego Smoka”] Sprawiasz, że twoja kolejna „Statuetka Jadeitowego Smoka” posiadać będzie dodatkowo 12 Życia i 2 Pancerza, a jej użycie będzie akcją darmową. Jej zasięg leczenia, wartość leczenia oraz czas działania będą zwiększone o 2. Ponadto, tak wzmocniona Statuetka Jadeitowego Smoka nie będzie liczyć się do limitu przywołanych pozostałych statuetek. Można użyć raz na 4 tury."
+        "Szansa": "pewne"
       }
     },
     {
       "id": "abilitySchool:gorzelnik",
       "kind": "abilitySchool",
-      "name": "GORZELNIK",
+      "name": "Gorzelnik",
       "page": 313,
       "parentId": "class:mnich",
       "text": "",
@@ -2040,7 +2040,7 @@
       "circle": 1,
       "fields": {
         "Typ": "uderzenie, ogłuszenie (0)",
-        "Obrażenia": "obrażenia broni + 1/20 STA [fizyczne",
+        "Obrażenia": "obrażenia broni + 1/20 STA [fizyczne]",
         "Czas rzucania": "0,5 Tury",
         "Koszt": "3 Energii",
         "Szansa": "WS + MBB"
@@ -2161,7 +2161,7 @@
       "circle": 2,
       "fields": {
         "Typ": "pocisk, rozbłysk, ogłuszenie (-10)",
-        "Obrażenia": "1d4 + 1/10 STA [Natura",
+        "Obrażenia": "1d4 + 1/10 STA [Natura]",
         "Koszt": "4 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM + 10"
@@ -2255,7 +2255,7 @@
       ],
       "fields": {
         "Typ": "uderzenie, spowolnienie (2,2)",
-        "Obrażenia": "1d6 + 1/20 STR + 1/20 STA [fizyczne",
+        "Obrażenia": "1d6 + 1/20 STR + 1/20 STA [fizyczne]",
         "Koszt": "2 Energii, 0,15 litra gorzałki",
         "Czas rzucania": "0,5 tury",
         "Szansa": "WS + MBB + 10"
@@ -2303,7 +2303,7 @@
         "zdolność „Antałek”"
       ],
       "fields": {
-        "Typ": "dotyk, spowolnienie [2,1",
+        "Typ": "dotyk, spowolnienie [2,1]",
         "Czas rzucania": "1 tura",
         "Koszt": "2 Energii, 0,4 litra gorzałki",
         "Szansa": "Sztuki Walki + 10"
@@ -2331,7 +2331,7 @@
       "name": "Złamanie Limitu: Alkoholizm",
       "page": 315,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "„Złamanie Limitu”!]",
+      "text": "„Złamanie Limitu”! Na 3 tury [wliczając obecną] użycie „Antałka” staje się akcją darmową, która może być wykonana raz na turę, a generowana osłona wzrasta o 150%. Użycie „Antałka” w tym czasie zapewnia do początku następnej tury odporność na efekty kontroli tłumu. Można użyć raz na 10 tur.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -2343,8 +2343,7 @@
         "Typ": "wzmocnienie",
         "Czas rzucania": "darmowe",
         "Koszt": "3 Energii, 3 Kondycji",
-        "Szansa": "pewne",
-        "Wymagania": "zdolność „Antałek”] Na 3 tury [wliczając obecną] użycie „Antałka” staje się akcją darmową, która może być wykonana raz na turę, a generowana osłona wzrasta o 150%. Użycie „Antałka” w tym czasie zapewnia do początku następnej tury odporność na efekty kontroli tłumu. Można użyć raz na 10 tur."
+        "Szansa": "pewne"
       }
     },
     {
@@ -2472,7 +2471,7 @@
         "Typ": "natychmiastowe, stożek",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
-        "Szansa": "pewne]. Jeśli Mnich miał co najmniej 5 stopni przewagi w teście, zostanie on powalony. Jeśli cel zdolności podczas ruchu trafi na przeszkodę terenu, otrzymuje 1d4 obrażeń prawdziwych (a jeśli ponad to miałby zostać przewrócony, otrzymuje ogłuszenie)."
+        "Szansa": "pewne"
       }
     },
     {
@@ -2489,7 +2488,7 @@
         "Typ": "natychmiastowe",
         "Czas rzucania": "darmowa",
         "Zasięg": "6",
-        "Szansa": "pewne]."
+        "Szansa": "pewne"
       }
     },
     {

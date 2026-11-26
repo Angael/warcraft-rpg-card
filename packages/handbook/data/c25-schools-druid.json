@@ -41,7 +41,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d6+1+1/20 SPT [Magia Tajemna",
+        "Obrażenia": "1d6+1+1/20 SPT [Magia Tajemna]",
         "Koszt": "1 Energii",
         "Czas rzucania": "0,5 tury",
         "Zasięg": "10",
@@ -59,7 +59,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, przebijające",
-        "Obrażenia": "1d4+1/15 SPT [Natura",
+        "Obrażenia": "1d4+1/15 SPT [Natura]",
         "Koszt": "2 Energii",
         "Czas rzucania": "0,5 tury",
         "Zasięg": "10",
@@ -146,7 +146,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, osłona",
-        "Obrażenia": "1d8+1/20 SPT [Natura",
+        "Obrażenia": "1d8+1/20 SPT [Natura]",
         "Koszt": "4 Energii",
         "Czas rzucania": "1 tura",
         "Zasięg": "10",
@@ -174,7 +174,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, obszarowe (6), efekt powtórny (1)",
-        "Obrażenia": "1d6+1+1/20 SPT [Magia Tajemna",
+        "Obrażenia": "1d6+1+1/20 SPT [Magia Tajemna]",
         "Czas rzucania": "1 tura",
         "Koszt": "6 Energii",
         "Zasięg": "10",
@@ -215,7 +215,7 @@
       "puCost": 2,
       "fields": {
         "Typ": "natychmiastowe, obszarowe (5), prawdziwe, spowolnienie (2,2), efekt powtórny (4)",
-        "Obrażenia": "1d6+1/20 INT [Magia Tajemna",
+        "Obrażenia": "1d6+1/20 INT [Magia Tajemna]",
         "Czas rzucania": "1 tura",
         "Koszt": "8 Energii",
         "Zasięg": "15",
@@ -262,7 +262,7 @@
       "name": "Zaćmienie",
       "page": 320,
       "parentId": "abilitySchool:rownowaga",
-      "text": "Powodujesz chwilowe zaćmienie księżyca lub słońca, w zależności od pory dnia, wzmacniając siłę twoich zaklęć. Można użyć raz na 5 tur. Gdy na niebie widnieje słońce, twoje zdolności zadające obrażenia od Światła i Natury zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii). Gdy na niebie widnieje księżyc, twoje zdolności zadające obrażenia od Magii Tajemnej zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii).",
+      "text": "Powodujesz chwilowe zaćmienie księżyca lub słońca, w zależności od pory dnia, wzmacniając siłę twoich zaklęć. Można użyć raz na 5 tur. Gdy na niebie widnieje słońce, twoje zdolności zadające obrażenia od Światła i Natury zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii). Gdy na niebie widnieje księżyc, twoje zdolności zadające obrażenia od Magii Tajemnej zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii).\n\nAwanse (4): Księżycowy Ogień (przy zaćmieniu księżyca) i Słoneczny Blask (przy zaćmieniu słońca) mogą zadawać obrażenia krytyczne w czasie trwania zdolności. Awanse (8): Podczas trwania „Zaćmienia” zapewnia postaci +4% szansy na trafienie krytyczne.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
@@ -271,7 +271,7 @@
         "Koszt": "5 Energii (aktywacja)/ 2 Energii (podtrzymywanie)",
         "Czas rzucania": "darmowe (aktywacja i podtrzymywanie)",
         "Czas trwania": "2 tury",
-        "Szansa": "UM Awanse (4): Księżycowy Ogień (przy zaćmieniu księżyca) i Słoneczny Blask (przy zaćmieniu słońca) mogą zadawać obrażenia krytyczne w czasie trwania zdolności. Awanse (8): Podczas trwania „Zaćmienia” zapewnia postaci +4% szansy na trafienie krytyczne."
+        "Szansa": "UM"
       }
     },
     {
@@ -280,7 +280,7 @@
       "name": "Forma Kota",
       "page": 321,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Przemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury.",
+      "text": "Przemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury.\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
@@ -289,7 +289,7 @@
         "Koszt": "brak",
         "Szansa": "pewne Życie: forma bazowa",
         "Życie": "forma bazowa",
-        "Obrażenia": "1d10+1/15 AGY [fizyczne] Zasięg ruchów: +0/+0/+1 Można wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
+        "Obrażenia": "1d10+1/15 AGY [fizyczne]",
         "Zasięg ruchów": "+0/+0/+1"
       }
     },
@@ -299,7 +299,7 @@
       "name": "Forma Niedźwiedzia",
       "page": 321,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Przemienia Druida w postać potężnego Niedźwiedzia, który jest niezwykle wytrzymały. Powrót do postaci bazowej zabiera 0,5 tury.",
+      "text": "Przemienia Druida w postać potężnego Niedźwiedzia, który jest niezwykle wytrzymały. Powrót do postaci bazowej zabiera 0,5 tury.\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
@@ -309,7 +309,7 @@
         "Szansa": "pewne Życie: forma bazowa + 2 Dodatkowy pancerz: +2",
         "Życie": "forma bazowa + 2",
         "Dodatkowy pancerz": "+2",
-        "Obrażenia": "1d6+1/15 STR [fizyczne] Zasięg ruchów: -1/+1/+1 Można wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
+        "Obrażenia": "1d6+1/15 STR [fizyczne]",
         "Zasięg ruchów": "-1/+1/+1"
       }
     },
@@ -319,7 +319,7 @@
       "name": "Forma Wrony",
       "page": 321,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Przemienia Druida w postać skrzydlatej wrony, który jest w stanie latać. Zasięg lotu na turę jest równy zasięgowi Biegu+1. Za każdą turę zakończoną w locie Druid zużywa 1 punkt Kondycji. Powrót do postaci bazowej zabiera 0,5 tury.",
+      "text": "Przemienia Druida w postać skrzydlatej wrony, który jest w stanie latać. Zasięg lotu na turę jest równy zasięgowi Biegu+1. Za każdą turę zakończoną w locie Druid zużywa 1 punkt Kondycji. Powrót do postaci bazowej zabiera 0,5 tury.\n\nNie można wykonywać zdolności i rozmawiać. Można używać umiejętności nie wymagających mowy. Nie można używać broni ani innych przedmiotów z ekwipunku. Rozmiar Wrony to 1/2 rozmiaru pierwotnego Druida. Można przenosić przedmioty o masie do 1+1/20 STR jednostek. Awanse (3): Postać przywykła do lotów na większe odległości. W sytuacjach poza walką, koszt Kondycji utrzymania się w locie spada do 1 na minutę. Awanse (6): W sytuacjach poza walką koszt Kondycji utrzymania się w locie spada do 1 na godzinę.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
@@ -328,7 +328,7 @@
         "Koszt": "brak",
         "Szansa": "pewne Życie: forma bazowa",
         "Życie": "forma bazowa",
-        "Obrażenia": "1d4+1/20 AGY Zasięg ruchów: -/-/+1 (w powietrzu) / -1/-/- (na lądzie) Nie można wykonywać zdolności i rozmawiać. Można używać umiejętności nie wymagających mowy. Nie można używać broni ani innych przedmiotów z ekwipunku. Rozmiar Wrony to 1/2 rozmiaru pierwotnego Druida. Można przenosić przedmioty o masie do 1+1/20 STR jednostek. Awanse (3): Postać przywykła do lotów na większe odległości. W sytuacjach poza walką, koszt Kondycji utrzymania się w locie spada do 1 na minutę. Awanse (6): W sytuacjach poza walką koszt Kondycji utrzymania się w locie spada do 1 na godzinę.",
+        "Obrażenia": "1d4+1/20 AGY",
         "Zasięg ruchów": "-/-/+1 (w powietrzu) / -1/-/- (na lądzie)"
       }
     },
@@ -363,7 +363,7 @@
       "name": "Forma Jelenia",
       "page": 322,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Przemieniasz się w szybkiego Jelenia, który sprawnie przemieszcza się po polu walki, a jeszcze skuteczniej w czasie długich podróży. Powrót do postaci bazowej zabiera 0,5 tury.",
+      "text": "Przemieniasz się w szybkiego Jelenia, który sprawnie przemieszcza się po polu walki, a jeszcze skuteczniej w czasie długich podróży. Powrót do postaci bazowej zabiera 0,5 tury.\n\nNie można używać zdolności. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Forma Jelenia (Podróżna) Udźwig jeźdźca | Zasięg Ruchów | Udźwig sprzętu </= średni | 5/8/13 | +4 j. Inne efekty „Potężna Szarża” (pasywna) – bonus obrażeń od Szarży wynosi 1d4+1/10 AGY (zamiast standardowego modyfikatora obrażeń) „Stały rozmiar” (pasywna) – istota liczy się jako duża (niezależnie od pierwotnego rozmiaru Druida). „Forma podróżna” (pasywna) – jeśli zasięgi ruchów postaci są równe lub większe zasięgom ruchów tej transformacji, podczas przemiany postać zyskuje zamiast ich bonus do zasięgów ruchu o wartości +1/+2/+4. Wszystkie juki i przedmioty znajdujące się na udźwigu Druida w tej formie spadają na ziemię, kiedy ten wychodzi z tej formy. Jeśli Druid wychodzi z tej formy, kiedy inna istota dosiada go, istota dosiadająca musi wykonać test na Akrobatykę – jeśli nie zda zostaje powalony na ziemię i otrzymuje 1d4 obrażeń prawdziwych.",
       "circle": 1,
       "activation": "aktywna",
       "puCost": 0,
@@ -374,10 +374,8 @@
         "Typ": "transformacja",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
-        "Szansa": "pewne Życie: forma bazowa Dodatkowy pancerz: brak",
-        "Życie": "forma bazowa",
-        "Dodatkowy pancerz": "brak",
-        "Obrażenia": "1d6+1/20 STA [fizyczne] Nie można używać zdolności. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Forma Jelenia (Podróżna) Udźwig jeźdźca | Zasięg Ruchów | Udźwig sprzętu </= średni | 5/8/13 | +4 j. Inne efekty „Potężna Szarża” (pasywna) – bonus obrażeń od Szarży wynosi 1d4+1/10 AGY (zamiast standardowego modyfikatora obrażeń) „Stały rozmiar” (pasywna) – istota liczy się jako duża (niezależnie od pierwotnego rozmiaru Druida). „Forma podróżna” (pasywna) – jeśli zasięgi ruchów postaci są równe lub większe zasięgom ruchów tej transformacji, podczas przemiany postać zyskuje zamiast ich bonus do zasięgów ruchu o wartości +1/+2/+4. Wszystkie juki i przedmioty znajdujące się na udźwigu Druida w tej formie spadają na ziemię, kiedy ten wychodzi z tej formy. Jeśli Druid wychodzi z tej formy, kiedy inna istota dosiada go, istota dosiadająca musi wykonać test na Akrobatykę – jeśli nie zda zostaje powalony na ziemię i otrzymuje 1d4 obrażeń prawdziwych."
+        "Szansa": "pewne",
+        "Obrażenia": "1d6+1/20 STA [fizyczne]"
       }
     },
     {
@@ -391,7 +389,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "równe atakowi podstawowemu [natura",
+        "Obrażenia": "równe atakowi podstawowemu [natura]",
         "Koszt": "3 Energii",
         "Czas rzucania": "0,5 tury",
         "Zasięg": "3",
@@ -422,7 +420,7 @@
       "name": "Forma Morsa",
       "page": 323,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Przemienia Druida w postać grubego morsa, który jest w stanie zwinnie poruszać się pod wodą, jak również wstrzymać oddech na godzinę. Powrót do postaci bazowej zabiera 1 turę.",
+      "text": "Przemienia Druida w postać grubego morsa, który jest w stanie zwinnie poruszać się pod wodą, jak również wstrzymać oddech na godzinę. Powrót do postaci bazowej zabiera 1 turę.\n\nNie można wykonywać zdolności. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
@@ -432,7 +430,7 @@
         "Szansa": "pewne Życie: forma bazowa Dodatkowy pancerz: +1",
         "Życie": "forma bazowa",
         "Dodatkowy pancerz": "+1",
-        "Obrażenia": "brak Zasięg ruchów: +2/+3/+5 (w wodzie) / -1/-2/-3 (na lądzie) Nie można wykonywać zdolności. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
+        "Obrażenia": "brak",
         "Zasięg ruchów": "+2/+3/+5 (w wodzie) / -1/-2/-3 (na lądzie)"
       }
     },
@@ -536,8 +534,8 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "uderzenie, ogłuszenie [1",
-        "Obrażenia": "atak podstawowy + 1/15 STA [fizyczne",
+        "Typ": "uderzenie, ogłuszenie [1]",
+        "Obrażenia": "atak podstawowy + 1/15 STA [fizyczne]",
         "Koszt": "5 Energii Zasięg doskoku: 2+1/10 AGY",
         "Zasięg doskoku": "2+1/10 AGY",
         "Czas rzucania": "0,5 tury",
@@ -567,7 +565,7 @@
       "puCost": 2,
       "fields": {
         "Typ": "uderzenie, translokacja",
-        "Obrażenia": "atak podstawowy [fizyczne",
+        "Obrażenia": "atak podstawowy [fizyczne]",
         "Koszt": "5 Energii Zasięg skoku: 2+1/10 AGY (Forma Kota) lub 2+1/15 AGY (Forma Niedźwiedzia)",
         "Zasięg skoku": "2+1/10 AGY (Forma Kota) lub 2+1/15 AGY (Forma Niedźwiedzia)",
         "Czas rzucania": "1 tura",
@@ -703,7 +701,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, prawdziwe, spowolnienie (2,2)",
-        "Obrażenia": "1d6+1/20 SPT [Natura",
+        "Obrażenia": "1d6+1/20 SPT [Natura]",
         "Czas rzucania": "1 tura",
         "Koszt": "4 Energii",
         "Zasięg": "10",
@@ -758,7 +756,7 @@
       "activation": "aktywna",
       "fields": {
         "Typ": "wzmocnienie, osłona",
-        "Czas rzucania": "0,5 tury Wartość osłony: 1d6+1/10 SPT Zwiększenie obrażeń: 1+1/20 STA [fizyczne",
+        "Czas rzucania": "0,5 tury Wartość osłony: 1d6+1/10 SPT Zwiększenie obrażeń: 1+1/20 STA [fizyczne]",
         "Wartość osłony": "1d6+1/10 SPT",
         "Zwiększenie obrażeń": "1+1/20 STA [fizyczne]",
         "Koszt": "4 Energii",
@@ -836,7 +834,7 @@
       ],
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d10+1/10 SPT [Natura",
+        "Obrażenia": "1d10+1/10 SPT [Natura]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
         "Zasięg": "10",

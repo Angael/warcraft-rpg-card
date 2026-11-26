@@ -22,45 +22,15 @@ import {
   EntryThumb,
   PageRef,
 } from "../components/Entry";
-import { bodyText } from "../lib/entryText";
+import { KindIcon, kindGroup } from "../components/KindMarker";
+import { entryMetaLine } from "../lib/entryMeta";
 import { entryTitle } from "../lib/handbook";
 import { KIND_LABELS, kindFromSlug } from "../lib/kinds";
-import { stripMarkup } from "../lib/linkify";
 import { useHandbook } from "../lib/loadHandbook";
 import { buildSearchDocs, search } from "../lib/search";
 import { WikiItemsPage } from "./WikiItemsPage";
 import { Crumbs, WikiLoading, WikiNotFound } from "./WikiShared";
 import s from "./wiki.module.css";
-
-const SNIPPET_KINDS = new Set<HandbookEntry["kind"]>([
-  "keyword",
-  "rule",
-  "ingredient",
-  "supplement",
-]);
-
-/** Second line in a kind list (dnd-finder style): key facts or a short text snippet. */
-function rowMeta(e: HandbookEntry): string | undefined {
-  switch (e.kind) {
-    case "creature":
-      return [e.size, e.stats?.Życie ? `Życie ${e.stats.Życie}` : ""]
-        .filter(Boolean)
-        .join(" · ");
-    case "recipe":
-      return [e.category, e.ingredients?.slice(0, 3).join(", ")]
-        .filter(Boolean)
-        .join(" · ");
-    case "table":
-      return e.rows.length
-        ? `${e.rows.length} ${e.rows.length === 1 ? "wiersz" : "wierszy"} · ${e.columns.join(", ")}`
-        : undefined;
-    default: {
-      if (!SNIPPET_KINDS.has(e.kind)) return undefined;
-      const t = stripMarkup(bodyText(e)).replace(/\s+/g, " ").trim();
-      return t.length > 110 ? `${t.slice(0, 109).trimEnd()}…` : t || undefined;
-    }
-  }
-}
 
 /** Groups rendered in the first pass; the rest follow in a transition. */
 const FIRST_GROUPS = 12;
@@ -124,28 +94,38 @@ export function WikiKindPage() {
   if (!hb) return <WikiLoading />;
   if (kind === "item") return <WikiItemsPage hb={hb} />;
 
+  const flat = groups.length === 1 && !groups[0]?.parent;
   return (
-    <div className={s.page}>
+    <div className={s.page} data-kind-group={kindGroup(kind)}>
       <Crumbs items={[<span key="k">{KIND_LABELS[kind]}</span>]} />
       <header className={s.kindHeader}>
-        <Title order={1} className={s.grow}>
+        <KindIcon kind={kind} size={20} className={s.kindHeaderIcon} />
+        <Title order={1} className={s.kindTitle}>
           {KIND_LABELS[kind]}
         </Title>
+        <span className={s.kindTotal}>
+          {deferredFilter
+            ? `${visible.length} z ${all.length}`
+            : `${all.length} wpisów`}
+        </span>
+      </header>
+      <div className={s.kindToolbar}>
         <TextInput
           className={s.kindFilter}
           type="search"
-          placeholder="Filtruj…"
+          size="md"
+          radius="md"
+          placeholder={`Filtruj: ${KIND_LABELS[kind].toLocaleLowerCase("pl")}…`}
           aria-label="Filtruj wpisy"
-          leftSection={<Search size={14} />}
+          leftSection={<Search size={16} />}
           value={filter}
           onChange={(e) => setFilter(e.currentTarget.value)}
         />
-        <span className={s.kindTotal}>{visible.length} wpisów</span>
-      </header>
+      </div>
       {visible.length === 0 ? (
         <div className={s.empty}>Brak wpisów.</div>
       ) : (
-        <div className={s.groups}>
+        <div className={s.groups} data-flat={flat || undefined}>
           {shownGroups.map((g, gi) => (
             <section key={g.parent?.id ?? `g${gi}`} className={s.group}>
               {g.parent ? (
@@ -153,24 +133,28 @@ export function WikiKindPage() {
                   <EntryLink id={g.parent.id}>
                     {entryTitle(hb, g.parent)}
                   </EntryLink>
+                  <span className={s.groupCount}>{g.items.length}</span>
                 </h2>
               ) : null}
               <ul className={s.entryList}>
-                {g.items.map((e) => (
-                  <li key={e.id} className={s.entryRow}>
-                    <div className={s.entryRowMain}>
-                      <EntryThumb entry={e} size={22} />
-                      <EntryLink id={e.id}>{entryTitle(hb, e)}</EntryLink>
-                      <span className={s.listFacts}>
-                        <EntryFacts entry={e} />
-                        <PageRef entry={e} />
-                      </span>
-                    </div>
-                    {rowMeta(e) ? (
-                      <div className={s.entryRowMeta}>{rowMeta(e)}</div>
-                    ) : null}
-                  </li>
-                ))}
+                {g.items.map((e) => {
+                  const meta = entryMetaLine(e, hb);
+                  return (
+                    <li key={e.id} className={s.entryRow}>
+                      <div className={s.entryRowMain}>
+                        <EntryThumb entry={e} size={22} />
+                        <EntryLink id={e.id}>{entryTitle(hb, e)}</EntryLink>
+                        <span className={s.listFacts}>
+                          <EntryFacts entry={e} />
+                          <PageRef entry={e} />
+                        </span>
+                      </div>
+                      {meta ? (
+                        <div className={s.entryRowMeta}>{meta}</div>
+                      ) : null}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ))}

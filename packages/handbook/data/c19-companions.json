@@ -54,10 +54,26 @@
     {
       "id": "creature:ofensywny_przywolany",
       "kind": "creature",
-      "name": "OFENSYWNY",
+      "name": "Ofensywny",
       "page": 192,
-      "text": "Życie: 10 + 1/10 CHA + 1/2 poziomu\nPancerz: 2\nObrażenia: 1d10+1/10 CHA\nSzansa na trafienie (walka wręcz): 50+2/5 CHA\nSzansa na traf. krytyczne: 10+1/2 poziomu +1/10 CHA\nZasięg ruchu: 4/6/10 [bonus do obrażeń Szarży: +3]\nKondycja: 2 + 1/10 CHA\nSzansa na Unik: 20 + 1/2 CHA\nSzansa na Paradę: 20 + 1/2 CHA\nSzansa na Wytrzymałość: 20 + 1/2 CHA\nSzansa na Koncentrację: 5 + 1/2 CHA\nSzansa na Spostrzegawczość: 15 + 1/2 CHA\nSzansa na Ukrycie: 20 + 1/2 CHA",
-      "group": "Zwierzęcy Towarzysze"
+      "text": "",
+      "group": "Zwierzęcy Towarzysze",
+      "stats": {
+        "Życie": "10 + 1/10 CHA + 1/2 poziomu",
+        "Pancerz": "2",
+        "Obrażenia": "1d10+1/10 CHA",
+        "Szansa na trafienie (walka wręcz)": "50+2/5 CHA",
+        "Szansa na traf. krytyczne": "10+1/2 poziomu +1/10 CHA",
+        "Zasięg ruchu": "4/6/10 [bonus do obrażeń Szarży: +3]",
+        "Kondycja": "2 + 1/10 CHA",
+        "Szansa na Unik": "20 + 1/2 CHA",
+        "Szansa na Paradę": "20 + 1/2 CHA",
+        "Szansa na Wytrzymałość": "20 + 1/2 CHA",
+        "Szansa na Koncentrację": "5 + 1/2 CHA",
+        "Szansa na Spostrzegawczość": "15 + 1/2 CHA",
+        "Szansa na Ukrycie": "20 + 1/2 CHA"
+      },
+      "actions": []
     },
     {
       "id": "table:statystyki_defensyny_przywolany",
@@ -115,10 +131,26 @@
     {
       "id": "creature:defensyny_przywolany",
       "kind": "creature",
-      "name": "DEFENSYNY",
+      "name": "Defensyny",
       "page": 192,
-      "text": "Życie: 12 + 1/10 CHA + poziom\nPancerz: 2\nObrażenia: 1d8+1/15 CHA\nSzansa na trafienie (walka wręcz): 45+2/5 CHA\nSzansa na traf. krytyczne: 10+1/5 poziomu +1/10 CHA\nZasięg ruchu: 3/5/7 [bonus do obrażeń Szarży: +2]\nKondycja: 3 + 1/10 CHA\nSzansa na Unik: 5 + 1/2 CHA\nSzansa na Paradę: 10 + CHA\nSzansa na Wytrzymałość: 15 + CHA\nSzansa na Koncentrację: 5 + CHA\nSzansa na Spostrzegawczość: 10 + 1/2 CHA\nSzansa na Ukrycie: 5 + 1/2 CHA",
-      "group": "Zwierzęcy Towarzysze"
+      "text": "",
+      "group": "Zwierzęcy Towarzysze",
+      "stats": {
+        "Życie": "12 + 1/10 CHA + poziom",
+        "Pancerz": "2",
+        "Obrażenia": "1d8+1/15 CHA",
+        "Szansa na trafienie (walka wręcz)": "45+2/5 CHA",
+        "Szansa na traf. krytyczne": "10+1/5 poziomu +1/10 CHA",
+        "Zasięg ruchu": "3/5/7 [bonus do obrażeń Szarży: +2]",
+        "Kondycja": "3 + 1/10 CHA",
+        "Szansa na Unik": "5 + 1/2 CHA",
+        "Szansa na Paradę": "10 + CHA",
+        "Szansa na Wytrzymałość": "15 + CHA",
+        "Szansa na Koncentrację": "5 + CHA",
+        "Szansa na Spostrzegawczość": "10 + 1/2 CHA",
+        "Szansa na Ukrycie": "5 + 1/2 CHA"
+      },
+      "actions": []
     },
     {
       "id": "table:statystyki_przebiegly_przywolany",
@@ -184,10 +216,28 @@
     {
       "id": "creature:przebiegly_przywolany",
       "kind": "creature",
-      "name": "PRZEBIEGŁY",
+      "name": "Przebiegły",
       "page": 193,
-      "text": "Życie: 8 + 1/15 CHA + 1/2 poziomu\nPancerz: 1\nObrażenia: 1d8+1/10 CHA\nSzansa na trafienie (walka dystansowa): 50+2/5 CHA\nSzansa na trafienie (walka wręcz): 30+2/5 CHA\nSzansa na traf. krytyczne: 10+1/5 poziomu +1/10 CHA\nZasięg ataku: 6 + 1/10 CHA\nZasięg ruchu: 4/6/10 [bonus do obrażeń Szarży: +2]\nKondycja: 1 + 1/10 CHA\nSzansa na Unik: 10 + CHA\nSzansa na Paradę: 10 + 1/2 CHA\nSzansa na Wytrzymałość: 10 + 1/2 CHA\nSzansa na Koncentrację: 10 + 1/2 CHA\nSzansa na Spostrzegawczość: 20 + 1/2 CHA\nSzansa na Ukrycie: 15 + 1/2 CHA",
-      "group": "Zwierzęcy Towarzysze"
+      "text": "",
+      "group": "Zwierzęcy Towarzysze",
+      "stats": {
+        "Życie": "8 + 1/15 CHA + 1/2 poziomu",
+        "Pancerz": "1",
+        "Obrażenia": "1d8+1/10 CHA",
+        "Szansa na trafienie (walka dystansowa)": "50+2/5 CHA",
+        "Szansa na trafienie (walka wręcz)": "30+2/5 CHA",
+        "Szansa na traf. krytyczne": "10+1/5 poziomu +1/10 CHA",
+        "Zasięg ataku": "6 + 1/10 CHA",
+        "Zasięg ruchu": "4/6/10 [bonus do obrażeń Szarży: +2]",
+        "Kondycja": "1 + 1/10 CHA",
+        "Szansa na Unik": "10 + CHA",
+        "Szansa na Paradę": "10 + 1/2 CHA",
+        "Szansa na Wytrzymałość": "10 + 1/2 CHA",
+        "Szansa na Koncentrację": "10 + 1/2 CHA",
+        "Szansa na Spostrzegawczość": "20 + 1/2 CHA",
+        "Szansa na Ukrycie": "15 + 1/2 CHA"
+      },
+      "actions": []
     },
     {
       "id": "rule:istoty_przywolane",
@@ -203,7 +253,27 @@
       "name": "Żywiołaki",
       "page": 194,
       "parentId": "rule:istoty_przywolane",
-      "text": "- 1.1. Żywiołak Powietrza\n- 1.2. Żywiołak Wody\n- 1.3. Żywiołak Ognia\n- 1.4. Żywiołak Ziemi\n- 1.5. Pomniejszy Żywiołak Powietrza\n- 1.6. Pomniejszy Żywiołak Ognia\n- 1.7. Pomniejszy Żywiołak Ziemi\n- 1.8. Pomniejszy Żywiołak Wody\n- 1.9. Feniks\n- 1.10. Żywiołak Mrozu\n- 1.11. Żywiołak Moczarów\n- 1.12. Żywiołak Świata\n- 1.13. Żywiołak Tajemny\n- 1.14. Furiat\n- 1.15. Żywiołak Pieniądza\n- 1.16. Grzybowy Olbrzym\n- 1.17. Duch Świętych Płomieni\n- 1.18. Żywiołak Słodyczy"
+      "text": "",
+      "refs": [
+        "creature:zywiolak_powietrza_przywolany",
+        "creature:zywiolak_wody_przywolany",
+        "creature:zywiolak_ognia_przywolany",
+        "creature:zywiolak_ziemi_przywolany",
+        "creature:pomniejszy_zywiolak_powietrza_przywolany",
+        "creature:pomniejszy_zywiolak_ognia_przywolany",
+        "creature:pomniejszy_zywiolak_ziemi_przywolany",
+        "creature:pomniejszy_zywiolak_wody_przywolany",
+        "creature:feniks_przywolany",
+        "creature:zywiolak_mrozu_przywolany",
+        "creature:zywiolak_moczarow_przywolany",
+        "creature:zywiolak_swiata_2",
+        "creature:zywiolak_tajemny_2",
+        "creature:furiat_przywolany",
+        "creature:zywiolak_pieniadza_przywolany",
+        "creature:grzybowy_olbrzym_przywolany",
+        "creature:duch_swietych_plomieni_przywolany",
+        "creature:zywiolak_slodyczy_przywolany"
+      ]
     },
     {
       "id": "rule:istoty_przywolane:spis_demony",
@@ -211,7 +281,36 @@
       "name": "Demony",
       "page": 194,
       "parentId": "rule:istoty_przywolane",
-      "text": "- 2.1. Impy\n- 2.1.1. Żałosny Imp\n- 2.1.2. Imp Kawalerzysta\n- 2.1.3. Grell\n- 2.2. Pomniejsze Demony\n- 2.2.1. Szef Impów\n- 2.2.2. Sukkub\n- 2.2.3. Strażnik Gniewu\n- 2.2.4. Strażnik Spaczenia\n- 2.2.5. Ogar Spaczenia\n- 2.2.6. Wędrowiec Pustki\n- 2.2.7. Biesun\n- 2.2.8. Mo’arg Inżynier\n- 2.2.9. Bestia Spaczenia\n- 2.2.10. Nietoperz Spaczenia\n- 2.3. Większe Demony\n- 2.3.1. Impulsywna Matka\n- 2.3.2. Inkwizytor Legionu\n- 2.3.3. Mroczny Patrzący\n- 2.3.4. Imp-erator\n- 2.3.5. Strażnik Zagłady\n- 2.4. Impy Chowańce\n- 2.4.1. Imp Magik\n- 2.4.2. Imp Złomiarz\n- 2.4.3. Podstępny Diabełek\n- 2.4.4. Imp Biurkowy\n- 2.5. Pozostałe Demony\n- 2.5.1. Ponury Rumak\n- 2.5.2. Pomiot Pustki\n- 2.5.3. Ogar Pustki\n- 2.5.4. Oko Kilrogga\n- 2.5.5. Potężny Infernal\n- 2.5.6. Piekielny Krąg"
+      "text": "",
+      "refs": [
+        "creature:zalosny_imp",
+        "creature:imp_kawalerzysta",
+        "creature:grell",
+        "creature:szef_impow",
+        "creature:sukkub",
+        "creature:straznik_gniewu",
+        "creature:straznik_spaczenia",
+        "creature:ogar_spaczenia",
+        "creature:wedrowiec_pustki",
+        "creature:biesun",
+        "creature:mo_arg_inzynier",
+        "creature:bestia_spaczenia",
+        "creature:nietoperz_spaczenia",
+        "creature:inkwizytor_legionu",
+        "creature:mroczny_patrzacy",
+        "creature:imp_erator",
+        "creature:straznik_zaglady",
+        "creature:imp_magik",
+        "creature:imp_zlomiarz",
+        "creature:podstepny_diabelek",
+        "creature:imp_biurkowy",
+        "creature:ponury_rumak",
+        "creature:pomiot_pustki",
+        "creature:ogar_pustki",
+        "creature:oko_kilrogga",
+        "creature:potezny_infernal",
+        "creature:piekielny_krag"
+      ]
     },
     {
       "id": "rule:istoty_przywolane:spis_nieumarli",
@@ -219,7 +318,17 @@
       "name": "Nieumarli",
       "page": 194,
       "parentId": "rule:istoty_przywolane",
-      "text": "- 3.1. Bestiariusz (Nieumarli)\n- 3.2. Ożywione Zwłoki\n- 3.3. Szkielet Rozrywacz\n- 3.4. Szkielet Mag\n- 3.5. Ożywiona Ręka\n- 3.6. Wierny Zmarły\n- 3.7. Upiorna Maska\n- 3.8. Mikromumia\n- 3.9. Czcigodna Mumia\n- 3.10. Kościany Wierzchowiec"
+      "text": "",
+      "refs": [
+        "creature:ozywione_zwloki",
+        "creature:szkielet_rozrywacz",
+        "creature:szkielet_mag",
+        "creature:ozywiona_reka",
+        "creature:wierny_zmarly",
+        "creature:upiorna_maska",
+        "creature:czcigodna_mumia",
+        "creature:kosciany_wierzchowiec"
+      ]
     },
     {
       "id": "rule:istoty_przywolane:spis_konstrukty",
@@ -227,7 +336,22 @@
       "name": "Konstrukty",
       "page": 194,
       "parentId": "rule:istoty_przywolane",
-      "text": "- 4.1. Świetlista Studnia\n- 4.2. Totemiczny Golem\n- 4.3. Golem Kuźni\n- 4.4. Tytaniczny Konstrukt\n- 4.5. Tytaniczny Kolos\n- 4.6. Mech Sterowany\n- 4.7. Ożywiona Zbroja\n- 4.8. Mecha-Zwierzak\n- 4.9. Żyrokopter\n- 4.10. Czołg Parowy\n- 4.11. Wóz z mięsem\n- 4.12. Grabieżca Spaczenia\n- 4.13. Krwawy Golem"
+      "text": "",
+      "refs": [
+        "creature:swietlista_studnia",
+        "creature:totemiczny_golem",
+        "creature:golem_kuzni",
+        "creature:tytaniczny_konstrukt",
+        "creature:tytaniczny_kolos",
+        "creature:mech_sterowany",
+        "creature:ozywiona_zbroja",
+        "creature:mecha_zwierzak",
+        "creature:zyrokopter",
+        "creature:czolg_parowy",
+        "creature:woz_z_miesem",
+        "creature:grabiezca_spaczenia",
+        "creature:krwawy_golem"
+      ]
     },
     {
       "id": "rule:istoty_przywolane:spis_pozostale",
@@ -235,7 +359,23 @@
       "name": "Pozostałe",
       "page": 195,
       "parentId": "rule:istoty_przywolane",
-      "text": "- 5.1. Cienisty Stwór\n- 5.2. Niebiański Wierzchowiec\n- 5.3. Strażnik Królów\n- 5.4. Sadzonka\n- 5.5 Drzewiec\n- 5.6 Aberracja\n- 5.7 Koszmarny Szlam\n- 5.8 Chmara Kruków\n- 5.9 Aktywny Zaklęty Zwój\n- 5.10 Rój Szarańczy\n- 5.11. Ogromna Żaba\n- 5.12. Podniebny Wąż\n- 5.13. Dyniątko\n- 5.14. Duchowy Zwiadowca"
+      "text": "",
+      "refs": [
+        "creature:cienisty_stwor",
+        "creature:niebianski_wierzchowiec",
+        "creature:straznik_krolow",
+        "creature:sadzonka",
+        "creature:drzewiec",
+        "creature:aberracja",
+        "creature:koszmarny_szlam",
+        "creature:chmara_krukow",
+        "creature:aktywny_zaklety_zwoj",
+        "creature:roj_szaranczy",
+        "creature:ogromna_zaba",
+        "creature:podniebny_waz",
+        "creature:dyniatko",
+        "creature:duchowy_zwiadowca"
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_powietrza_odpornosc_na_spetanie_i_ogluszenie",
@@ -320,10 +460,30 @@
     {
       "id": "creature:zywiolak_powietrza_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK POWIETRZA",
+      "name": "Żywiołak Powietrza",
       "page": 196,
       "group": "Żywiołaki",
-      "text": "Życie: 9 [istota średnia]\nAtak podstawowy: 1d6+1 [fizyczne], 55%\nPancerz: 1\nZasięg ruchu: 4/6/10 [bonus do obrażeń Szarży: +2]\nAkcje reakcji: 2\nSzansa na:\nUnik: 30\nParada: 30\nWytrzymałość: 40\nKoncentracja: 45\nSpostrzegawczość: 35\nUkrycie: 20\nOdwaga: 50\nEfekt pasywny:\nPrzywoływany przez: Przywołanie Żywiołaka"
+      "text": "",
+      "size": "średnia",
+      "stats": {
+        "Życie": "9",
+        "Pancerz": "1",
+        "Zasięg ruchu": "4/6/10 [bonus do obrażeń Szarży: +2]",
+        "Akcje reakcji": "2",
+        "Unik": "30",
+        "Parada": "30",
+        "Wytrzymałość": "40",
+        "Koncentracja": "45",
+        "Spostrzegawczość": "35",
+        "Ukrycie": "20",
+        "Odwaga": "50"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d6+1 [fizyczne], 55%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_wody_ataki_okazji_zadaja_1_obrazen_i_maja_20_szansy_na",
@@ -414,10 +574,30 @@
     {
       "id": "creature:zywiolak_wody_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK WODY",
+      "name": "Żywiołak Wody",
       "page": 196,
       "group": "Żywiołaki",
-      "text": "Życie: 11 [istota średnia]\nAtak podstawowy: 1d6+2 [fizyczne], 25%\nOdporność na magię: 1\nZasięg ruchu: 3/5/- [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 1\nSzansa na:\nUnik: 18\nParada: 18\nWytrzymałość: 50\nKoncentracja: 66\nSpostrzegawczość: 32\nUkrycie: 20\nOdwaga: 70\nEfekty pasywne:\nPrzywoływany przez: Przywołanie Żywiołaka"
+      "text": "",
+      "size": "średnia",
+      "stats": {
+        "Życie": "11",
+        "Odporność na magię": "1",
+        "Zasięg ruchu": "3/5/- [bonus do obrażeń Szarży: +1]",
+        "Akcje reakcji": "1",
+        "Unik": "18",
+        "Parada": "18",
+        "Wytrzymałość": "50",
+        "Koncentracja": "66",
+        "Spostrzegawczość": "32",
+        "Ukrycie": "20",
+        "Odwaga": "70"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d6+2 [fizyczne], 25%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_ognia_podtrzymanie_ognia",
@@ -477,10 +657,34 @@
     {
       "id": "creature:zywiolak_ognia_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK OGNIA",
+      "name": "Żywiołak Ognia",
       "page": 197,
       "group": "Żywiołaki",
-      "text": "Życie: 11 [istota średnia]\nAtak podstawowy: 1d6+2 [fizyczne] 40%\nStrzał podstawowy: 1d10+3 [Ogień] 55%\nZasięg strzału: 8j.\nZasięg ruchu: 3/5/- [bonus do obrażeń Szarży: +2]\nAkcje reakcji: 1\nSzansa na:\nUnik: 30\nParada: 20\nWytrzymałość: 30\nKoncentracja: 55\nSpostrzegawczość: 35\nUkrycie: 15\nOdwaga: pewne\nEfekty pasywne:\nPrzywoływany przez: Przywołanie Żywiołaka STA\n34\nPER\n25\nINT\n20\nSPT\n26\nCHA\n18\nSTA\n59\nPER\n20\nINT\n20\nSPT\n26\nCHA\n18"
+      "text": "34\nPER\n25\nINT\n20\nSPT\n26\nCHA\n18\nSTA\n59\nPER\n20\nINT\n20\nSPT\n26\nCHA\n18",
+      "size": "średnia",
+      "stats": {
+        "Życie": "11",
+        "Zasięg strzału": "8j.",
+        "Zasięg ruchu": "3/5/- [bonus do obrażeń Szarży: +2]",
+        "Akcje reakcji": "1",
+        "Unik": "30",
+        "Parada": "20",
+        "Wytrzymałość": "30",
+        "Koncentracja": "55",
+        "Spostrzegawczość": "35",
+        "Ukrycie": "15",
+        "Odwaga": "pewne"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d6+2 [fizyczne] 40%"
+        },
+        {
+          "name": "Strzał podstawowy",
+          "text": "1d10+3 [Ogień] 55%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_ziemi_majestatyczna_obecnosc",
@@ -532,10 +736,30 @@
     {
       "id": "creature:zywiolak_ziemi_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK ZIEMI",
+      "name": "Żywiołak Ziemi",
       "page": 197,
       "group": "Żywiołaki",
-      "text": "Życie: 17 [istota duża]\nAtak podstawowy: 1d8+2 [fizyczne] 40%\nPancerz: 4\nAkcje reakcji: 2\nZasięg ruchu: 2/4/- [bonus do obrażeń Szarży: +2]\nSzansa na:\nUnik: 15\nParada: 40\nWytrzymałość: 65\nKoncentracja: 55\nSpostrzegawczość: 32\nUkrycie: 15\nOdwaga: 80\nEfekty pasywne:\nPrzywoływany przez: Przywołanie Żywiołaka"
+      "text": "",
+      "size": "duża",
+      "stats": {
+        "Życie": "17",
+        "Pancerz": "4",
+        "Akcje reakcji": "2",
+        "Zasięg ruchu": "2/4/- [bonus do obrażeń Szarży: +2]",
+        "Unik": "15",
+        "Parada": "40",
+        "Wytrzymałość": "65",
+        "Koncentracja": "55",
+        "Spostrzegawczość": "32",
+        "Ukrycie": "15",
+        "Odwaga": "80"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d8+2 [fizyczne] 40%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_powietrza_istota_posiada_wyczucie_aury_1_35",
@@ -611,10 +835,32 @@
     {
       "id": "creature:pomniejszy_zywiolak_powietrza_przywolany",
       "kind": "creature",
-      "name": "POMNIEJSZY ŻYWIOŁAK POWIETRZA",
+      "name": "Pomniejszy Żywiołak Powietrza",
       "page": 198,
       "group": "Żywiołaki",
-      "text": "Życie: 2 [istota malutka: -15 do szansy na trafienie]\nStrzał podstawowy: 1d4-1 [Błyskawica] 50%\nZasięg strzału: 10 j.\nPancerz: 1\nOdporność na magię: 4\nAkcje reakcji: 1\nZasięg ruchu: 4/-/Szansa na:\nUnik: 60\nParada: 25\nWytrzymałość: 40\nKoncentracja: 40\nSpostrzegawczość: 45\nUkrycie: 40\nOdwaga: 20\nEfekty pasywne:\nPrzywoływany przez: Pomniejszy Duch Powietrza"
+      "text": "",
+      "size": "malutka: -15 do szansy na trafienie",
+      "stats": {
+        "Życie": "2",
+        "Zasięg strzału": "10 j.",
+        "Pancerz": "1",
+        "Odporność na magię": "4",
+        "Akcje reakcji": "1",
+        "Zasięg ruchu": "4/-/Szansa na:",
+        "Unik": "60",
+        "Parada": "25",
+        "Wytrzymałość": "40",
+        "Koncentracja": "40",
+        "Spostrzegawczość": "45",
+        "Ukrycie": "40",
+        "Odwaga": "20"
+      },
+      "actions": [
+        {
+          "name": "Strzał podstawowy",
+          "text": "1d4-1 [Błyskawica] 50%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_ognia_istota_posiada_wyczucie_aury_1_40",
@@ -690,10 +936,31 @@
     {
       "id": "creature:pomniejszy_zywiolak_ognia_przywolany",
       "kind": "creature",
-      "name": "POMNIEJSZY ŻYWIOŁAK OGNIA",
+      "name": "Pomniejszy Żywiołak Ognia",
       "page": 198,
       "group": "Żywiołaki",
-      "text": "Życie: 3 [istota malutka: -15 do szansy na trafienie]\nStrzał podstawowy: 1 [ogień, przebijające] 40%\nZasięg strzału: 8 j.\nOdporność na magię: 5\nZasięg ruchu: 4/-/Akcja reakcji: 1\nSzansa na:\nUnik: 55\nParada: 30\nWytrzymałość: 30\nKoncentracja: 40\nSpostrzegawczość: 40\nUkrycie: 25\nOdwaga: 30\nEfekty pasywne:\nPrzywoływany przez: Pomniejszy Duch Ognia"
+      "text": "",
+      "size": "malutka: -15 do szansy na trafienie",
+      "stats": {
+        "Życie": "3",
+        "Zasięg strzału": "8 j.",
+        "Odporność na magię": "5",
+        "Zasięg ruchu": "4/-/",
+        "Akcja reakcji": "1",
+        "Unik": "55",
+        "Parada": "30",
+        "Wytrzymałość": "30",
+        "Koncentracja": "40",
+        "Spostrzegawczość": "40",
+        "Ukrycie": "25",
+        "Odwaga": "30"
+      },
+      "actions": [
+        {
+          "name": "Strzał podstawowy",
+          "text": "1 [ogień, przebijające] 40%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_ziemi_istota_moze_uzywac_wyczucia_aury_20",
@@ -777,10 +1044,31 @@
     {
       "id": "creature:pomniejszy_zywiolak_ziemi_przywolany",
       "kind": "creature",
-      "name": "POMNIEJSZY ŻYWIOŁAK ZIEMI",
+      "name": "Pomniejszy Żywiołak Ziemi",
       "page": 199,
       "group": "Żywiołaki",
-      "text": "Życie: 6 [istota malutka: -15 do szansy na trafienie]\nAtak podstawowy: 1d3+1 [fizyczne] 40%\nPancerz: 3\nOdporność na magię: 3\nAkcje reakcji: 1\nZasięg ruchu: 3/5/- [bonus obrażeń od Szarży: +1]\nSzansa na:\nUnik: 25\nParada: 40\nWytrzymałość: 70\nKoncentracja: 60\nSpostrzegawczość: 20\nUkrycie: 30\nOdwaga: 25\nEfekty pasywne:\nPrzywoływany przez: Pomniejszy Duch Ziemi"
+      "text": "",
+      "size": "malutka: -15 do szansy na trafienie",
+      "stats": {
+        "Życie": "6",
+        "Pancerz": "3",
+        "Odporność na magię": "3",
+        "Akcje reakcji": "1",
+        "Zasięg ruchu": "3/5/- [bonus obrażeń od Szarży: +1]",
+        "Unik": "25",
+        "Parada": "40",
+        "Wytrzymałość": "70",
+        "Koncentracja": "60",
+        "Spostrzegawczość": "20",
+        "Ukrycie": "30",
+        "Odwaga": "25"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d3+1 [fizyczne] 40%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_wody_istota_posiada_wyczucie_aury_2_55",
@@ -856,10 +1144,32 @@
     {
       "id": "creature:pomniejszy_zywiolak_wody_przywolany",
       "kind": "creature",
-      "name": "POMNIEJSZY ŻYWIOŁAK WODY",
+      "name": "Pomniejszy Żywiołak Wody",
       "page": 200,
       "group": "Żywiołaki",
-      "text": "Życie: 5 [istota malutka: -15 do szansy na trafienie]\nStrzał podstawowy: 1d3 [Natura] 30%\nZasięg strzalu: 8j.\nPancerz: 2\nOdporność na magię: 4\nZasięg ruchu: 3/-/Akcja reakcji: 1\nSzansa na:\nUnik: 45\nParada: 15\nWytrzymałość: 30\nKoncentracja: 30\nSpostrzegawczość: 30\nUkrycie: 45\nOdwaga: 20\nEfekty pasywne:\nPrzywoływany przez: Pomniejszy Duch Wody"
+      "text": "",
+      "size": "malutka: -15 do szansy na trafienie",
+      "stats": {
+        "Życie": "5",
+        "Zasięg strzalu": "8j.",
+        "Pancerz": "2",
+        "Odporność na magię": "4",
+        "Zasięg ruchu": "3/-/",
+        "Akcja reakcji": "1",
+        "Unik": "45",
+        "Parada": "15",
+        "Wytrzymałość": "30",
+        "Koncentracja": "30",
+        "Spostrzegawczość": "30",
+        "Ukrycie": "45",
+        "Odwaga": "20"
+      },
+      "actions": [
+        {
+          "name": "Strzał podstawowy",
+          "text": "1d3 [Natura] 30%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:feniks_aura_ognia",
@@ -926,10 +1236,31 @@
     {
       "id": "creature:feniks_przywolany",
       "kind": "creature",
-      "name": "FENIKS",
+      "name": "Feniks",
       "page": 200,
       "group": "Żywiołaki",
-      "text": "Życie: 18 [istota duża]\nAtak podstawowy: 1d6+1 [fizyczne] 65%\nPancerz: 0\nOdporność na magię: 3\nZasięg ruchu: 4/6/- [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 2\nSzansa na:\nUnik: 40\nParada: 25\nWytrzymałość: 50\nKoncentracja: 50\nSpostrzegawczość: 30\nUkrycie: 20\nOdwaga: 70\nEfekty pasywne:\nPrzywoływany przez: Przyzwanie Feniksa PER\n30\nINT\n40\nSPT\n35\nCHA\n25"
+      "text": "30\nINT\n40\nSPT\n35\nCHA\n25",
+      "size": "duża",
+      "stats": {
+        "Życie": "18",
+        "Pancerz": "0",
+        "Odporność na magię": "3",
+        "Zasięg ruchu": "4/6/- [bonus do obrażeń Szarży: +1]",
+        "Akcje reakcji": "2",
+        "Unik": "40",
+        "Parada": "25",
+        "Wytrzymałość": "50",
+        "Koncentracja": "50",
+        "Spostrzegawczość": "30",
+        "Ukrycie": "20",
+        "Odwaga": "70"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d6+1 [fizyczne] 65%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_mrozu_odpornosc_na_spowolnienie_i_spetanie",
@@ -1006,10 +1337,31 @@
     {
       "id": "creature:zywiolak_mrozu_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK MROZU",
+      "name": "Żywiołak Mrozu",
       "page": 201,
       "group": "Żywiołaki",
-      "text": "Życie: 22 [istota duża]\nAtak podstawowy: 1d8+3 [fizyczne], 45%\nPancerz: 2\nOdporność na magię: 1\nZasięg ruchu: 3/5/- [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 2\nSzansa na:\nUnik: 22\nParada: 38\nWytrzymałość: 60\nKoncentracja: 60\nSpostrzegawczość: 40\nUkrycie: 20\nOdwaga: 91\nEfekty pasywne:\nPrzywoływany przez: Żywiołak Mrozu"
+      "text": "",
+      "size": "duża",
+      "stats": {
+        "Życie": "22",
+        "Pancerz": "2",
+        "Odporność na magię": "1",
+        "Zasięg ruchu": "3/5/- [bonus do obrażeń Szarży: +1]",
+        "Akcje reakcji": "2",
+        "Unik": "22",
+        "Parada": "38",
+        "Wytrzymałość": "60",
+        "Koncentracja": "60",
+        "Spostrzegawczość": "40",
+        "Ukrycie": "20",
+        "Odwaga": "91"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d8+3 [fizyczne], 45%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_moczarow_zywiolak_posiada_plywanie_4_75_i_atletyke_1_40",
@@ -1069,10 +1421,32 @@
     {
       "id": "creature:zywiolak_moczarow_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK MOCZARÓW",
+      "name": "Żywiołak Moczarów",
       "page": 201,
       "group": "Żywiołaki",
-      "text": "Życie: 4+1/2 poziomu + 1/5 STA(postaci) [istota średnia]\nAtak podstawowy: 1d6+2 [fizyczne] (WS+10 %)\nSzansa na trafienie krytyczne: 10+1/2 poziomu %\nPancerz: 2\nOdporność na magię: 1\nZasięg Ruchu: 3/5/8 [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 1\nSzansa na:\nUnik: 20+poziom\nParada: 25+poziom\nWytrzymałość: 65\nKoncentracja: 45\nSpostrzegawczość: 30\nUkrycie: 40\nOdwaga: 65\nEfekty pasywne:\nPrzywoływany przez: Żywiołak Moczarów (Mieszkaniec Moczarów), Żywiołak Moczarów (Bagienny Pustelnik)\nCHA\n10"
+      "text": "CHA\n10",
+      "size": "średnia",
+      "stats": {
+        "Życie": "4+1/2 poziomu + 1/5 STA(postaci)",
+        "Szansa na trafienie krytyczne": "10+1/2 poziomu %",
+        "Pancerz": "2",
+        "Odporność na magię": "1",
+        "Zasięg ruchu": "3/5/8 [bonus do obrażeń Szarży: +1]",
+        "Akcje reakcji": "1",
+        "Unik": "20+poziom",
+        "Parada": "25+poziom",
+        "Wytrzymałość": "65",
+        "Koncentracja": "45",
+        "Spostrzegawczość": "30",
+        "Ukrycie": "40",
+        "Odwaga": "65"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d6+2 [fizyczne] (WS+10 %)"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_swiata_blask",
@@ -1141,10 +1515,32 @@
     {
       "id": "creature:zywiolak_swiata_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK ŚWIATA",
+      "name": "Żywiołak Świata",
       "page": 202,
       "group": "Żywiołaki",
-      "text": "Życie: 26 [istota duża]\nAtak podstawowy: 1d8+4 [fizyczne] 65%\nSzansa na trafienie krytyczne: 20%\nPancerz: 3\nOdporność na magię: 2\nZasięg Ruchu: 3/5/- [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 1\nSzansa na:\nUnik: 25\nParada: 42\nWytrzymałość: 52\nKoncentracja: 52\nSpostrzegawczość: 32\nUkrycie: 25\nOdwaga: pewne\nEfekty pasywne:\nPrzywoływany przez: Żywiołak Świata (Kapłan Tytanów)"
+      "text": "",
+      "size": "duża",
+      "stats": {
+        "Życie": "26",
+        "Szansa na trafienie krytyczne": "20%",
+        "Pancerz": "3",
+        "Odporność na magię": "2",
+        "Zasięg ruchu": "3/5/- [bonus do obrażeń Szarży: +1]",
+        "Akcje reakcji": "1",
+        "Unik": "25",
+        "Parada": "42",
+        "Wytrzymałość": "52",
+        "Koncentracja": "52",
+        "Spostrzegawczość": "32",
+        "Ukrycie": "25",
+        "Odwaga": "pewne"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d8+4 [fizyczne] 65%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_tajemny_destabilizacja",
@@ -1219,10 +1615,32 @@
     {
       "id": "creature:zywiolak_tajemny_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK TAJEMNY",
+      "name": "Żywiołak Tajemny",
       "page": 202,
       "group": "Żywiołaki",
-      "text": "Życie: 25 [istota średnia]\nAtak podstawowy: 1d10+1d4+4 [Magia Tajemna] 60%\nSzansa na trafienie krytyczne: 18%\nPancerz: 1\nOdporność na magię: 4\nZasięg Ruchu: 4/7/- [bonus do obrażeń Szarży: +1d4+1]\nAkcje reakcji: 1\nSzansa na:\nUnik: 39\nParada: 38\nWytrzymałość: 39\nKoncentracja: 39\nSpostrzegawczość: 40\nUkrycie: 32\nOdwaga: pewne\nEfekty pasywne:\nPrzywoływany przez: Żywiołak Tajemny (Kapłan Tytanów)"
+      "text": "",
+      "size": "średnia",
+      "stats": {
+        "Życie": "25",
+        "Szansa na trafienie krytyczne": "18%",
+        "Pancerz": "1",
+        "Odporność na magię": "4",
+        "Zasięg ruchu": "4/7/- [bonus do obrażeń Szarży: +1d4+1]",
+        "Akcje reakcji": "1",
+        "Unik": "39",
+        "Parada": "38",
+        "Wytrzymałość": "39",
+        "Koncentracja": "39",
+        "Spostrzegawczość": "40",
+        "Ukrycie": "32",
+        "Odwaga": "pewne"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d10+1d4+4 [Magia Tajemna] 60%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:furiat_wyzwolony_zywiolak",
@@ -1305,10 +1723,31 @@
     {
       "id": "creature:furiat_przywolany",
       "kind": "creature",
-      "name": "FURIAT",
+      "name": "Furiat",
       "page": 203,
       "group": "Żywiołaki",
-      "text": "Życie: 30 [istota duża]\nAtak podstawowy: 2d6+4 [fizyczne] 65%\nPancerz: 2\nOdporność na magię: 2\nAkcje reakcji: 2\nZasięg ruchu: 4/6/- [bonus do obrażeń Szarży: +1]\nSzansa na:\nUnik: 32\nParada: 44\nWytrzymałość: 52\nKoncentracja: 52\nSpostrzegawczość: 40\nUkrycie: 15\nOdwaga: 80\nEfekty pasywne:\nPrzywoływany przez: Przywołanie Furiata AGY\n32\nSTA\n42\nPER\n20\nINT\n22\nSPT\n42\nCHA\n26"
+      "text": "32\nSTA\n42\nPER\n20\nINT\n22\nSPT\n42\nCHA\n26",
+      "size": "duża",
+      "stats": {
+        "Życie": "30",
+        "Pancerz": "2",
+        "Odporność na magię": "2",
+        "Akcje reakcji": "2",
+        "Zasięg ruchu": "4/6/- [bonus do obrażeń Szarży: +1]",
+        "Unik": "32",
+        "Parada": "44",
+        "Wytrzymałość": "52",
+        "Koncentracja": "52",
+        "Spostrzegawczość": "40",
+        "Ukrycie": "15",
+        "Odwaga": "80"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "2d6+4 [fizyczne] 65%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_pieniadza_energia",
@@ -1393,10 +1832,31 @@
     {
       "id": "creature:zywiolak_pieniadza_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK PIENIĄDZA",
+      "name": "Żywiołak Pieniądza",
       "page": 204,
       "group": "Żywiołaki",
-      "text": "Życie: 25+1/2 CHA [rozmiar duży lub średni – wybór w momencie przywołania]\nAtak podstawowy: 2d4-1+1/15 CHA [fizyczne], 75%\nSzansa na trafienie krytyczne: 10+1/10 CHA %\nPancerz: 4\nOdporność na magię: 2\nZasięg Ruchu: 4/6/- [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 1\nSzansa na:\nUnik: 45\nParada: 55\nWytrzymałość: 70\nKoncentracja: 70\nSpostrzegawczość: 20\nUkrycie: 15\nOdwaga: 80\nEfekty pasywne:\nPrzywoływany przez: Żywiołak Pieniądza (Kapłan Banku Światowego)"
+      "text": "",
+      "stats": {
+        "Życie": "25+1/2 CHA [rozmiar duży lub średni – wybór w momencie przywołania]",
+        "Szansa na trafienie krytyczne": "10+1/10 CHA %",
+        "Pancerz": "4",
+        "Odporność na magię": "2",
+        "Zasięg ruchu": "4/6/- [bonus do obrażeń Szarży: +1]",
+        "Akcje reakcji": "1",
+        "Unik": "45",
+        "Parada": "55",
+        "Wytrzymałość": "70",
+        "Koncentracja": "70",
+        "Spostrzegawczość": "20",
+        "Ukrycie": "15",
+        "Odwaga": "80"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "2d4-1+1/15 CHA [fizyczne], 75%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:grzybowy_olbrzym_istota_posiada_zasob_energii",
@@ -1485,10 +1945,31 @@
     {
       "id": "creature:grzybowy_olbrzym_przywolany",
       "kind": "creature",
-      "name": "GRZYBOWY OLBRZYM",
+      "name": "Grzybowy Olbrzym",
       "page": 205,
       "group": "Żywiołaki",
-      "text": "Życie: 60 [istota bardzo duża]\nAtak podstawowy: 1d12+2 [fizyczne] 70%\nPancerz: 1\nOdporność na magię: 4\nZasięg Ruchu: 3/5/7 [bonus do obrażeń Szarży: +2]\nAkcje reakcji: 1\nSzansa na:\nUnik: 20\nParada: 50\nWytrzymałość: 91\nKoncentracja: 45\nSpostrzegawczość: 40\nUkrycie: 10\nOdwaga: 90\nEfekty pasywne:\nPrzywoływany przez: Przywołanie Grzybowego Olbrzyma"
+      "text": "",
+      "size": "bardzo duża",
+      "stats": {
+        "Życie": "60",
+        "Pancerz": "1",
+        "Odporność na magię": "4",
+        "Zasięg ruchu": "3/5/7 [bonus do obrażeń Szarży: +2]",
+        "Akcje reakcji": "1",
+        "Unik": "20",
+        "Parada": "50",
+        "Wytrzymałość": "91",
+        "Koncentracja": "45",
+        "Spostrzegawczość": "40",
+        "Ukrycie": "10",
+        "Odwaga": "90"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d12+2 [fizyczne] 70%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:duch_swietych_plomieni_odpornosc_na_spowolnienie_spetanie_wyciszenie_uspienie",
@@ -1604,10 +2085,35 @@
     {
       "id": "creature:duch_swietych_plomieni_przywolany",
       "kind": "creature",
-      "name": "DUCH ŚWIĘTYCH PŁOMIENI",
+      "name": "Duch Świętych Płomieni",
       "page": 206,
       "group": "Żywiołaki",
-      "text": "Życie: 48 [istota duża]\nAtak podstawowy: 1d8+2 [Ogień], 65%\nStrzał podstawowy: 1d6+2 [Ogień], 55%\nPancerz: 0\nOdporność na magię: 3\nZasięg ruchu: 3/5/- [bonus do obrażeń Szarży: +1]\nAkcje reakcji: 2\nSzansa na:\nUnik: 40\nParada: 25\nWytrzymałość: 50\nKoncentracja: 91\nSpostrzegawczość: 40\nUkrycie: 20\nOdwaga: pewne\nEfekty pasywne:\nPrzywoływany przez: Duch Świętych Płomieni (Opiekun Świętych Płomieni)"
+      "text": "",
+      "size": "duża",
+      "stats": {
+        "Życie": "48",
+        "Pancerz": "0",
+        "Odporność na magię": "3",
+        "Zasięg ruchu": "3/5/- [bonus do obrażeń Szarży: +1]",
+        "Akcje reakcji": "2",
+        "Unik": "40",
+        "Parada": "25",
+        "Wytrzymałość": "50",
+        "Koncentracja": "91",
+        "Spostrzegawczość": "40",
+        "Ukrycie": "20",
+        "Odwaga": "pewne"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d8+2 [Ogień], 65%"
+        },
+        {
+          "name": "Strzał podstawowy",
+          "text": "1d6+2 [Ogień], 55%"
+        }
+      ]
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_slodyczy_aura_cukierka",
@@ -1712,10 +2218,35 @@
     {
       "id": "creature:zywiolak_slodyczy_przywolany",
       "kind": "creature",
-      "name": "ŻYWIOŁAK SŁODYCZY",
+      "name": "Żywiołak Słodyczy",
       "page": 207,
       "group": "Żywiołaki",
-      "text": "Życie: 25 [istota średnia]\nAtak podstawowy: 1d8+2 [fizyczne], 60%\nStrzał podstawowy: 1d10+2 [fizyczne], 50%\nSzansa na trafienie krytyczne: 14%\nPancerz: 2\nZasięg ruchu: 4/6/- [bonus do obrażeń Szarży: +2]\nAkcja reakcji: 1\nSzansa na:\nUnik: 40\nParada: 45\nWytrzymałość: 55\nKoncentracja: 50\nSpostrzegawczość: 20\nUkrycie: 25\nOdwaga: 60\nEfekty pasywne:\nPrzywoływane przez: Święta Uczta – efekt „Zaduszniki” (Kapłan Uczty)"
+      "text": "",
+      "size": "średnia",
+      "stats": {
+        "Życie": "25",
+        "Szansa na trafienie krytyczne": "14%",
+        "Pancerz": "2",
+        "Zasięg ruchu": "4/6/- [bonus do obrażeń Szarży: +2]",
+        "Akcja reakcji": "1",
+        "Unik": "40",
+        "Parada": "45",
+        "Wytrzymałość": "55",
+        "Koncentracja": "50",
+        "Spostrzegawczość": "20",
+        "Ukrycie": "25",
+        "Odwaga": "60"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d8+2 [fizyczne], 60%"
+        },
+        {
+          "name": "Strzał podstawowy",
+          "text": "1d10+2 [fizyczne], 50%"
+        }
+      ]
     }
   ]
 }

@@ -30,7 +30,7 @@ import {
 import { KIND_SINGULAR } from "../lib/kinds";
 import s from "./KindMarker.module.css";
 
-type Group =
+export type KindGroup =
   | "character"
   | "power"
   | "rule"
@@ -41,7 +41,7 @@ type Group =
 
 const KIND_META: Record<
   EntryKind,
-  { icon: LucideIcon; group: Group; short: string }
+  { icon: LucideIcon; group: KindGroup; short: string }
 > = {
   race: { icon: Users, group: "character", short: "Rasa" },
   origin: { icon: Compass, group: "character", short: "Pochodz." },
@@ -63,6 +63,32 @@ const KIND_META: Record<
   creature: { icon: PawPrint, group: "creature", short: "Istota" },
   supplement: { icon: BookPlus, group: "misc", short: "Dodatek" },
 };
+
+/** Accent group of a kind; set as `data-kind-group` to get `--ka` / `--ka-bg` / `--ka-line` (index.css). */
+export const kindGroup = (kind: EntryKind): KindGroup =>
+  KIND_META[kind]?.group ?? "misc";
+
+/** Kind icon in a tinted square, colored by its accent group. */
+export function KindIcon({
+  kind,
+  size = 15,
+  className,
+}: {
+  kind: EntryKind;
+  size?: number;
+  className?: string;
+}) {
+  const Icon = KIND_META[kind]?.icon ?? Shield;
+  return (
+    <span
+      className={className ? `${s.kindIcon} ${className}` : s.kindIcon}
+      data-kind-group={kindGroup(kind)}
+      aria-hidden="true"
+    >
+      <Icon size={size} strokeWidth={2.1} />
+    </span>
+  );
+}
 
 export function KindMarker({ kind }: { kind: EntryKind }) {
   const meta = KIND_META[kind];

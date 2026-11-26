@@ -1351,7 +1351,10 @@
       "activation": "aktywna",
       "text": "uderzasz swojego wroga w głowę, zadając mu 1d12+1/10 STR. Zadanie obrażeń wrogowi przy pomocy tej zdolności generuje 6 punkty Gniewu. Można użyć raz na 4 tury. .",
       "fields": {
-        "Typ": "uderzenie. Koszt: brak. Czas rzucania: 1 tura. Szansa: WS + MBB + 5"
+        "Typ": "uderzenie",
+        "Koszt": "brak",
+        "Czas rzucania": "1 tura",
+        "Szansa": "WS + MBB + 5"
       }
     },
     {
@@ -1440,9 +1443,9 @@
       "classId": "class:wojownik",
       "level": 5,
       "activation": "aktywna",
-      "text": "wojownik wywołuje test na Strach (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel. (",
+      "text": "wojownik wywołuje test na Strach (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
       "fields": {
-        "Szansa": "pewne.)"
+        "Szansa": "pewne"
       }
     },
     {
@@ -2622,12 +2625,12 @@
       "classId": "class:paladyn",
       "level": 5,
       "activation": "aktywna",
-      "text": "oślepiasz wszystkie cele na obszarze (5). Wykonują one darmowy test na Koncentrację. Jeśli zawiodą, na okres kolejnej tury, ich szansa na sukces wszystkich akcji jest zmniejszona o 20. (",
+      "text": "oślepiasz wszystkie cele na obszarze (5). Wykonują one darmowy test na Koncentrację. Jeśli zawiodą, na okres kolejnej tury, ich szansa na sukces wszystkich akcji jest zmniejszona o 20.",
       "fields": {
         "Szansa": "UM+10",
         "Czas rzucania": "0,5 tury.",
         "Koszt": "2 Energii",
-        "Zasięg": "6+1/15 PER)"
+        "Zasięg": "6+1/15 PER"
       }
     },
     {

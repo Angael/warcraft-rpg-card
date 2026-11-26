@@ -615,7 +615,7 @@
       "kind": "supplement",
       "name": "Forma Drzewca",
       "page": 524,
-      "text": "Życie: forma bazowa +2\nRuch: -1/-1/-1\nObrażenia (zwarcie): 1d6+1/20 SPT\nDodatkowy Pancerz: +1\nUwaga: Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n- Rzut Sadzonką – silnie rzucasz we wroga małym sprzymierzeńcem lasów. Zdolność ta przywołuje nieaktywną Sadzonkę na dowolnym polu przyległym do wroga, nawet jeśli zostanie uniknięta lub zniweczona inną reakcją (np. blokiem). Możesz użyć w jednej turze obok zdolności „Sadzonki”. [Typ: pocisk; Obrażenia: 1d6+1/20 SPT; Czas rzucania: 0,5 tury; Zasięg: 7+1/20 SPT; Szansa: UM+5; Koszt: 1 Energii]\n- Drewniany Młot – możesz zniszczyć jedną Sadzonkę w odległości do 4j. od Ciebie (obudzoną), by wzmocnić obrażenia od swojego kolejnego ataku podstawowego o +2+1/15 SPT. Będzie on niemożliwy do sparowania i zablokowania. [typ: wzmocnienie ataku; czas rzucania: darmowe; szansa: pewne, koszt 2 Energii]"
+      "text": ""
     },
     {
       "id": "creature:nowonarodzony_murlok",
@@ -839,7 +839,11 @@
       "name": "Kowal",
       "page": 526,
       "category": "wzmocnienie przedmiotu",
-      "text": "(pasywna) Czas wykonania: -. Wymagania: brak. Efekt: Zyskujesz możliwość wykonywania niemagicznych elementów pancerza [lekki i płytowy], broni do walki w zwarciu, jak również zasięgowych broni palnych. Wykonania jednego z powyższych wymaga metalu o wartości 75% standardowej ceny przedmiotu wykonywanego, jak również poświęcenia 8 godzin czasu i 1 Punktu Przygotowania. Dodatkowo, można wykonywać metalowe, niemagiczne przedmioty użytkowe, takie jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut. By wykonywać przedmioty, Kowal potrzebuje kuźni."
+      "text": "Zyskujesz możliwość wykonywania niemagicznych elementów pancerza [lekki i płytowy], broni do walki w zwarciu, jak również zasięgowych broni palnych. Wykonania jednego z powyższych wymaga metalu o wartości 75% standardowej ceny przedmiotu wykonywanego, jak również poświęcenia 8 godzin czasu i 1 Punktu Przygotowania. Dodatkowo, można wykonywać metalowe, niemagiczne przedmioty użytkowe, takie jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut. By wykonywać przedmioty, Kowal potrzebuje kuźni.",
+      "fields": {
+        "Aktywacja": "pasywna",
+        "Czas wykonania": "-"
+      }
     },
     {
       "id": "item:buty_szybkosci",
@@ -847,7 +851,11 @@
       "name": "Buty Szybkości",
       "page": 526,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 2 godziny. Wymagania: brak. Typ przedmiotu: buty. Efekt: Buty przepełnione są mocą. Posiadają 5 ładunków kumulacji. Możesz zużyć 2 ładunki, by jako akcję darmową zwiększyć zasięg ruchów do końca obecnej tury o +1/+1/+2. Możesz zużyć 4 ładunki, by zwiększyć zasięg ruchów do końca obecnej tury o +2/+2/+4. Możesz załadować buty zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, buty same przywracają sobie 1d4+1 ładunków."
+      "text": "Buty przepełnione są mocą. Posiadają 5 ładunków kumulacji. Możesz zużyć 2 ładunki, by jako akcję darmową zwiększyć zasięg ruchów do końca obecnej tury o +1/+1/+2. Możesz zużyć 4 ładunki, by zwiększyć zasięg ruchów do końca obecnej tury o +2/+2/+4. Możesz załadować buty zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, buty same przywracają sobie 1d4+1 ładunków.",
+      "fields": {
+        "Czas wykonania": "2 godziny",
+        "Typ przedmiotu": "buty"
+      }
     },
     {
       "id": "item:magiczne_strzaly",
@@ -855,7 +863,11 @@
       "name": "Magiczne strzały",
       "page": 526,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 2 godziny. Wymagania: brak. Typ przedmiotu: łuk, kusza, broń palna. Efekt: Broń nie wymaga amunicji do strzału. Przy wystrzale, strzała, bełt bądź nabój same pojawiają się, a po trafieniu w cel lub chybieniu, rozpływają się w powietrzu."
+      "text": "Broń nie wymaga amunicji do strzału. Przy wystrzale, strzała, bełt bądź nabój same pojawiają się, a po trafieniu w cel lub chybieniu, rozpływają się w powietrzu.",
+      "fields": {
+        "Czas wykonania": "2 godziny",
+        "Typ przedmiotu": "łuk, kusza, broń palna"
+      }
     },
     {
       "id": "item:runa_oslony_umyslu",
@@ -863,7 +875,11 @@
       "name": "Runa Osłony Umysłu",
       "page": 526,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 4 godziny. Wymagania: brak. Typ przedmiotu: hełm. Efekt: Moc przepełniająca przedmiot wzmacnia koncentrację użytkownika. Przedmiot zyskuje 5 ładunków. Jeśli masz zdać test na Koncentrację, możesz zużyć 1 ładunek, by wykonać 2 rzuty i wybrać korzystniejszy, lub zużyć 3 ładunki, by mieć zagwarantowane zdanie testu. Możesz załadować runę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, runa sama przywraca sobie 1d4+1 ładunków."
+      "text": "Moc przepełniająca przedmiot wzmacnia koncentrację użytkownika. Przedmiot zyskuje 5 ładunków. Jeśli masz zdać test na Koncentrację, możesz zużyć 1 ładunek, by wykonać 2 rzuty i wybrać korzystniejszy, lub zużyć 3 ładunki, by mieć zagwarantowane zdanie testu. Możesz załadować runę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, runa sama przywraca sobie 1d4+1 ładunków.",
+      "fields": {
+        "Czas wykonania": "4 godziny",
+        "Typ przedmiotu": "hełm"
+      }
     },
     {
       "id": "item:runa_ujawnienia",
@@ -871,7 +887,11 @@
       "name": "Runa Ujawnienia",
       "page": 526,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 4 godziny. Wymagania: brak. Typ przedmiotu: rękawice. Efekt: Moc przepełniająca przedmiot umożliwia ujawnienie tego, co ukryte. Przedmiot zyskuje 5 ładunków. Możesz użyć 1 ładunku, by ujawnić ślady magii na wszystkich przedmiotach w promieniu do 10 metrów [niebojowe]. Możesz zużyć 3 ładunki, by runa ujawniła wszystkie istoty i przedmioty magiczne w promieniu do 15 j. Użytkownik poznaje dokładną lokalizację ujawnionych celów. Cele błyszczą delikatnym, pomarańczowym światłem, które ułatwia ich zobaczenie innym istotom niż użytkownik [+30 na Spostrzegawczość], jak również sprawia, że nie mogą one wejść w magiczne Ukrycie. Efekt ten utrzymuje się 1 minutę [10 tur]. Efekt obejmuje wszystkie istoty na obszarze, poza użytkownikiem. Możesz załadować runę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, runa sama przywraca sobie 1d4+1 ładunków."
+      "text": "Moc przepełniająca przedmiot umożliwia ujawnienie tego, co ukryte. Przedmiot zyskuje 5 ładunków. Możesz użyć 1 ładunku, by ujawnić ślady magii na wszystkich przedmiotach w promieniu do 10 metrów [niebojowe]. Możesz zużyć 3 ładunki, by runa ujawniła wszystkie istoty i przedmioty magiczne w promieniu do 15 j. Użytkownik poznaje dokładną lokalizację ujawnionych celów. Cele błyszczą delikatnym, pomarańczowym światłem, które ułatwia ich zobaczenie innym istotom niż użytkownik [+30 na Spostrzegawczość], jak również sprawia, że nie mogą one wejść w magiczne Ukrycie. Efekt ten utrzymuje się 1 minutę [10 tur]. Efekt obejmuje wszystkie istoty na obszarze, poza użytkownikiem. Możesz załadować runę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, runa sama przywraca sobie 1d4+1 ładunków.",
+      "fields": {
+        "Czas wykonania": "4 godziny",
+        "Typ przedmiotu": "rękawice"
+      }
     },
     {
       "id": "item:zaklinanie",
@@ -879,7 +899,14 @@
       "name": "Zaklinanie",
       "page": 526,
       "category": "wzmocnienie przedmiotu",
-      "text": "(pasywna) Czas wykonania: -. Wymagania: INT >= 20. Efekt: Kleryk Kuźni otrzymuje dostęp do Księgi Zaklinania. Otrzymuje za darmo zdolność pasywną „Odczarowanie”, jak również 2 dodatkowe PU do wydania na zdolności z tejże księgi."
+      "text": "Kleryk Kuźni otrzymuje dostęp do Księgi Zaklinania. Otrzymuje za darmo zdolność pasywną „Odczarowanie”, jak również 2 dodatkowe PU do wydania na zdolności z tejże księgi.",
+      "fields": {
+        "Aktywacja": "pasywna",
+        "Czas wykonania": "-"
+      },
+      "requirements": [
+        "INT >= 20"
+      ]
     },
     {
       "id": "item:dzialo_wbudowane",
@@ -887,7 +914,14 @@
       "name": "Działo wbudowane",
       "page": 526,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 8 godzin. Wymagania: dostęp do Księgi Technologii. Typ przedmiotu: mechaniczna ręka. Efekt: Mechaniczna ręka ma wbudowaną magiczną broń palną. Jako akcję darmową możesz zastąpić dłoń mechanicznej ręki działkiem. Działko liczy się jako broń palna jednoręczna. Obrażenia działka to 1d6+1/20 SPT, szansa na sukces strzału to BS+MBS+5, ale każdy strzał kosztuje 1 punkt Energii [niezależnie czy trafia w cel, czy akcja nie kończy się sukcesem. Nie wymaga amunicji. Zamiana działka w rękę zajmuje 0,5 tury [„Inne”]."
+      "text": "Mechaniczna ręka ma wbudowaną magiczną broń palną. Jako akcję darmową możesz zastąpić dłoń mechanicznej ręki działkiem. Działko liczy się jako broń palna jednoręczna. Obrażenia działka to 1d6+1/20 SPT, szansa na sukces strzału to BS+MBS+5, ale każdy strzał kosztuje 1 punkt Energii [niezależnie czy trafia w cel, czy akcja nie kończy się sukcesem. Nie wymaga amunicji. Zamiana działka w rękę zajmuje 0,5 tury [„Inne”].",
+      "fields": {
+        "Czas wykonania": "8 godzin",
+        "Typ przedmiotu": "mechaniczna ręka"
+      },
+      "requirements": [
+        "dostęp do Księgi Technologii"
+      ]
     },
     {
       "id": "item:ostrze_reczne",
@@ -895,7 +929,14 @@
       "name": "Ostrzę ręczne",
       "page": 526,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 8 godzin. Wymagania: dostęp do Księgi Technologii. Typ przedmiotu: mechaniczna ręka. Efekt: Mechaniczna ręka ma wbudowaną magiczną broń do walki wręcz. Jako akcję darmową możesz zastąpić dłoń mechanicznej ręki ostrzem. Ostrze liczy się jako broń do zwarcia jednoręczna. Obrażenia ostrza to 1d8+1/20 STR, szansa na sukces ataku podstawowego to WS+MBB. Możesz aktywować ostrze, by zaczęło wirować – wirujące ostrze zyskuje +2 penetracji pancerza dla pierwszego trafionego ataku. Jest to akcja „wzmocnienie ataku”, która jest darmowa, koszt 1 Energii. Można wykonać tą akcję raz na 3 tury."
+      "text": "Mechaniczna ręka ma wbudowaną magiczną broń do walki wręcz. Jako akcję darmową możesz zastąpić dłoń mechanicznej ręki ostrzem. Ostrze liczy się jako broń do zwarcia jednoręczna. Obrażenia ostrza to 1d8+1/20 STR, szansa na sukces ataku podstawowego to WS+MBB. Możesz aktywować ostrze, by zaczęło wirować – wirujące ostrze zyskuje +2 penetracji pancerza dla pierwszego trafionego ataku. Jest to akcja „wzmocnienie ataku”, która jest darmowa, koszt 1 Energii. Można wykonać tą akcję raz na 3 tury.",
+      "fields": {
+        "Czas wykonania": "8 godzin",
+        "Typ przedmiotu": "mechaniczna ręka"
+      },
+      "requirements": [
+        "dostęp do Księgi Technologii"
+      ]
     },
     {
       "id": "item:przewodnik_blyskawic",
@@ -903,7 +944,14 @@
       "name": "Przewodnik Błyskawic",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 6 godzin. Wymagania: poziom 4. Typ przedmiotu: dowolna broń. Efekt: Broń przepełnia moc błyskawic. Posiada ona 5 ładunków. Możesz zużyć 4 ładunki, by wystrzelić w linii prostej pocisk magiczny, który trafia wszystkie cele w linii o długości 10 j. Obrażenia tego pocisku błyskawic to 1d12+3. Użycie broni zajmuje 0,5 tury, szansa 91%, o typie „Inne”. Niepowodzenie przy tym rzucie zużywa 4 ładunki [tak samo jak sukces]. O świcie każdego dnia, broń sama przywraca sobie 1d4+1 ładunków. Dodatkowo, kiedy zadajesz trafienie krytyczne atakiem podstawowym lub strzałem podstawowym tą bronią, generujesz 1 ładunek."
+      "text": "Broń przepełnia moc błyskawic. Posiada ona 5 ładunków. Możesz zużyć 4 ładunki, by wystrzelić w linii prostej pocisk magiczny, który trafia wszystkie cele w linii o długości 10 j. Obrażenia tego pocisku błyskawic to 1d12+3. Użycie broni zajmuje 0,5 tury, szansa 91%, o typie „Inne”. Niepowodzenie przy tym rzucie zużywa 4 ładunki [tak samo jak sukces]. O świcie każdego dnia, broń sama przywraca sobie 1d4+1 ładunków. Dodatkowo, kiedy zadajesz trafienie krytyczne atakiem podstawowym lub strzałem podstawowym tą bronią, generujesz 1 ładunek.",
+      "fields": {
+        "Czas wykonania": "6 godzin",
+        "Typ przedmiotu": "dowolna broń"
+      },
+      "requirements": [
+        "poziom 4"
+      ]
     },
     {
       "id": "item:runa_konwersji",
@@ -911,7 +959,14 @@
       "name": "Runa Konwersji",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 4. Typ przedmiotu: rękawice. Efekt: Moc równowagi przepełnia ręce osoby noszącej wzmocnione rękawice. Przedmiot zyskuje 5 ładunków. Jako akcję darmową, można zużyć od 1 do 5 ładunków, by przemienić energię wewnętrzną użytkownika w osłonę. Za 1 punkt Energii i 1 użyty ładunek, zyskujesz d4 punktów Osłony, która utrzymuje się przez 2 tury (licząc od kolejnej tury użytkownika, do końca ostatniej tury). Możesz załadować runę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, runa sama przywraca sobie 1d4+1 ładunków."
+      "text": "Moc równowagi przepełnia ręce osoby noszącej wzmocnione rękawice. Przedmiot zyskuje 5 ładunków. Jako akcję darmową, można zużyć od 1 do 5 ładunków, by przemienić energię wewnętrzną użytkownika w osłonę. Za 1 punkt Energii i 1 użyty ładunek, zyskujesz d4 punktów Osłony, która utrzymuje się przez 2 tury (licząc od kolejnej tury użytkownika, do końca ostatniej tury). Możesz załadować runę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, runa sama przywraca sobie 1d4+1 ładunków.",
+      "fields": {
+        "Czas wykonania": "4 godziny",
+        "Typ przedmiotu": "rękawice"
+      },
+      "requirements": [
+        "poziom 4"
+      ]
     },
     {
       "id": "item:bron_powracajaca",
@@ -919,7 +974,14 @@
       "name": "Broń powracająca",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 4. Typ przedmiotu: broń miotana. Efekt: Magia, magnetyzm lub wydłużająca się linka łączą broń z ręką rzucającego, umożliwiając na ich powrót do jego dłoni. Po rzuceniu broni miotanej, powraca ona sama do ręki rzucającego."
+      "text": "Magia, magnetyzm lub wydłużająca się linka łączą broń z ręką rzucającego, umożliwiając na ich powrót do jego dłoni. Po rzuceniu broni miotanej, powraca ona sama do ręki rzucającego.",
+      "fields": {
+        "Czas wykonania": "4 godziny",
+        "Typ przedmiotu": "broń miotana"
+      },
+      "requirements": [
+        "poziom 4"
+      ]
     },
     {
       "id": "item:odpychajaca_tarcza",
@@ -927,7 +989,14 @@
       "name": "Odpychająca Tarcza",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 7. Typ przedmiotu: tarcza. Efekt: Tarcza przepełniona jest mocą. Posiada 5 ładunków kumulacji. Możesz zużyć 2 ładunki, by jako akcję darmową odrzucić wybrany cel w zwarciu (duży lub mniejszy) o 1d3 j. od siebie. Możesz zużyć 4 ładunki, by odrzucić wszystkie cele wokół siebie [rozbłysk] w zwarciu. Możesz załadować tarczę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, tarcza sama przywraca sobie 1d4+1 ładunków."
+      "text": "Tarcza przepełniona jest mocą. Posiada 5 ładunków kumulacji. Możesz zużyć 2 ładunki, by jako akcję darmową odrzucić wybrany cel w zwarciu (duży lub mniejszy) o 1d3 j. od siebie. Możesz zużyć 4 ładunki, by odrzucić wszystkie cele wokół siebie [rozbłysk] w zwarciu. Możesz załadować tarczę zużywając 1 jednostkę Magicznego pyłu [0,5 tury]. Dodatkowo, o świcie każdego dnia, tarcza sama przywraca sobie 1d4+1 ładunków.",
+      "fields": {
+        "Czas wykonania": "4 godziny",
+        "Typ przedmiotu": "tarcza"
+      },
+      "requirements": [
+        "poziom 7"
+      ]
     },
     {
       "id": "item:roz_zarzone_kroki",
@@ -935,7 +1004,14 @@
       "name": "Rozżarzone Kroki",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 7. Typ przedmiotu: buty [pancerz lekki lub płytowy]. Efekt: Buty przepełnione są mocą. Osoba nosząca buty staje się odporna na spowolnienie. Dodatkowo, buty posiadają 5 ładunków. Jako akcję darmową, noszący może zużyć 2 ładunki, by zdjąć z siebie efekty Spętania. Może również [akcja darmowa] zużyć 4 ładunki, by zdjąć z siebie i sojuszników w promieniu do 6 j. wszystkie efekty spowolnienia i spętania."
+      "text": "Buty przepełnione są mocą. Osoba nosząca buty staje się odporna na spowolnienie. Dodatkowo, buty posiadają 5 ładunków. Jako akcję darmową, noszący może zużyć 2 ładunki, by zdjąć z siebie efekty Spętania. Może również [akcja darmowa] zużyć 4 ładunki, by zdjąć z siebie i sojuszników w promieniu do 6 j. wszystkie efekty spowolnienia i spętania.",
+      "fields": {
+        "Czas wykonania": "4 godziny",
+        "Typ przedmiotu": "buty [pancerz lekki lub płytowy]"
+      },
+      "requirements": [
+        "poziom 7"
+      ]
     },
     {
       "id": "item:modyfikacja_celownik",
@@ -943,7 +1019,15 @@
       "name": "Modyfikacja: Celownik",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 12 godzin. Wymagania: poziom 7, „Magiczne strzały”. Typ przedmiotu: łuk, kusza, broń palna. Efekt: Broń nie wymaga amunicji do strzału. Przy wystrzale, strzała, bełt bądź nabój same pojawiają się, a po trafieniu w cel lub chybieniu, rozpływają się w powietrzu. Zwiększa zasięg broni o 2. Jeśli wykonałeś akcję „Celowanie”, bonus z niej płynący jest zwiększony o dodatkowe +5, a szansa za sukces „Uniku” lub „Parady” skierowanej przeciwko strzałowi poprzedzonego „celowaniem” jest mniejsza o 10."
+      "text": "Broń nie wymaga amunicji do strzału. Przy wystrzale, strzała, bełt bądź nabój same pojawiają się, a po trafieniu w cel lub chybieniu, rozpływają się w powietrzu. Zwiększa zasięg broni o 2. Jeśli wykonałeś akcję „Celowanie”, bonus z niej płynący jest zwiększony o dodatkowe +5, a szansa za sukces „Uniku” lub „Parady” skierowanej przeciwko strzałowi poprzedzonego „celowaniem” jest mniejsza o 10.",
+      "fields": {
+        "Czas wykonania": "12 godzin",
+        "Typ przedmiotu": "łuk, kusza, broń palna"
+      },
+      "requirements": [
+        "poziom 7",
+        "„Magiczne strzały”"
+      ]
     },
     {
       "id": "item:modyfikacja_topienie",
@@ -951,7 +1035,15 @@
       "name": "Modyfikacja: Topienie",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 12 godzin. Wymagania: poziom 7, „Magiczne strzały”. Typ przedmiotu: kusza, broń palna. Efekt: Broń nie wymaga amunicji do strzału. Zmniejsza zasięg broni o 6. Usuwa negatywny modyfikator ze strzałów w zwarciu. Przy kontakcie, pocisk magiczny rozpada się na chmurę rozżarzonej magii, która zadaje obrażenia celom za pierwotnym celem. Przy trafieniu, istoty znajdujące się na polach za celem [stożek o kącie przy istocie 90 stopni, zasięg 2 j.] otrzymają dodatkowo d4+1/20 SPT obrażeń prawdziwych."
+      "text": "Broń nie wymaga amunicji do strzału. Zmniejsza zasięg broni o 6. Usuwa negatywny modyfikator ze strzałów w zwarciu. Przy kontakcie, pocisk magiczny rozpada się na chmurę rozżarzonej magii, która zadaje obrażenia celom za pierwotnym celem. Przy trafieniu, istoty znajdujące się na polach za celem [stożek o kącie przy istocie 90 stopni, zasięg 2 j.] otrzymają dodatkowo d4+1/20 SPT obrażeń prawdziwych.",
+      "fields": {
+        "Czas wykonania": "12 godzin",
+        "Typ przedmiotu": "kusza, broń palna"
+      },
+      "requirements": [
+        "poziom 7",
+        "„Magiczne strzały”"
+      ]
     },
     {
       "id": "item:naczynie_blyskawic",
@@ -959,7 +1051,15 @@
       "name": "Naczynie Błyskawic",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 12 godzin. Wymagania: poziom 7, „Przewodnik Błyskawic”. Typ przedmiotu: dowolna broń. Efekt: Broń przepełnia moc błyskawic. Posiada ona 10 ładunków. Możesz zużyć 4 ładunki, by wystrzelić w linii prostej pocisk magiczny, który trafia wszystkie cele w linii o długości 10 j. Obrażenia tego pocisku błyskawic to 1d12+5. Użycie broni zajmuje 0,5 tury, szansa 91%, o typie „Inne”. Niepowodzenie przy tym rzucie zużywa 2 ładunki. O świcie każdego dnia, broń sama przywraca sobie 1d6+2 ładunków. Dodatkowo, kiedy zadajesz trafienie krytyczne atakiem podstawowym lub strzałem podstawowym tą bronią, generujesz 1 ładunek."
+      "text": "Broń przepełnia moc błyskawic. Posiada ona 10 ładunków. Możesz zużyć 4 ładunki, by wystrzelić w linii prostej pocisk magiczny, który trafia wszystkie cele w linii o długości 10 j. Obrażenia tego pocisku błyskawic to 1d12+5. Użycie broni zajmuje 0,5 tury, szansa 91%, o typie „Inne”. Niepowodzenie przy tym rzucie zużywa 2 ładunki. O świcie każdego dnia, broń sama przywraca sobie 1d6+2 ładunków. Dodatkowo, kiedy zadajesz trafienie krytyczne atakiem podstawowym lub strzałem podstawowym tą bronią, generujesz 1 ładunek.",
+      "fields": {
+        "Czas wykonania": "12 godzin",
+        "Typ przedmiotu": "dowolna broń"
+      },
+      "requirements": [
+        "poziom 7",
+        "„Przewodnik Błyskawic”"
+      ]
     },
     {
       "id": "item:utwardzona_tarcza",
@@ -967,7 +1067,14 @@
       "name": "Utwardzona Tarcza",
       "page": 528,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 13. Typ przedmiotu: tarcza. Efekt: Magia przepełnia tarczę. Kiedy osoba dzierżąca tarczę otrzymuje obrażenia (poznaje wartość obrażeń), może wybrać by aktywować moc skupioną w tarczy. Otrzymuje dodatkowe punkty Pancerza o wartości +2, które wliczą się, by zmniejszyć już otrzymane obrażenia. Dodatkowe punkty Pancerza będą utrzymywać się do końca kolejnej tury posiadacza tarczy. Można użyć raz na dzień, ale możesz zużyć 1 jednostkę Magicznego Pyłu [0,5 tury, pewna], by przywrócić tarczy możliwość ponownego użycia."
+      "text": "Magia przepełnia tarczę. Kiedy osoba dzierżąca tarczę otrzymuje obrażenia (poznaje wartość obrażeń), może wybrać by aktywować moc skupioną w tarczy. Otrzymuje dodatkowe punkty Pancerza o wartości +2, które wliczą się, by zmniejszyć już otrzymane obrażenia. Dodatkowe punkty Pancerza będą utrzymywać się do końca kolejnej tury posiadacza tarczy. Można użyć raz na dzień, ale możesz zużyć 1 jednostkę Magicznego Pyłu [0,5 tury, pewna], by przywrócić tarczy możliwość ponownego użycia.",
+      "fields": {
+        "Czas wykonania": "4 godziny",
+        "Typ przedmiotu": "tarcza"
+      },
+      "requirements": [
+        "poziom 13"
+      ]
     },
     {
       "id": "item:akumulator_magiczny",
@@ -975,7 +1082,14 @@
       "name": "Akumulator Magiczny",
       "page": 528,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 4 godziny. Wymagania: poziom 13. Typ przedmiotu: napierśnik. Efekt: Dodatkowe kryształy many wzmacniają naturalne pokłady Energii użytkownika. Zwiększa maksymalną Energię o 3."
+      "text": "Dodatkowe kryształy many wzmacniają naturalne pokłady Energii użytkownika. Zwiększa maksymalną Energię o 3.",
+      "fields": {
+        "Czas wykonania": "4 godziny",
+        "Typ przedmiotu": "napierśnik"
+      },
+      "requirements": [
+        "poziom 13"
+      ]
     },
     {
       "id": "item:modyfikacja_mozdzierz",
@@ -983,7 +1097,14 @@
       "name": "Modyfikacja: Moździerz",
       "page": 528,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 36 godzin. Wymagania: poziom 13. Typ przedmiotu: broń palna. Efekt: Zwiększa masę broni o 4 jednostki. Jeśli użytkownik ma mniej niż 30 STR, zyskuje karę [-10] na trafienie strzałów podstawowych wykonywanych tą bronią. Zwiększa zasięg broni o 3 j. Broni można używać na 2 sposoby: Bombardowanie: minimalny zasięg strzału to 5 jednostek. Jeśli strzał podstawowy nie został poprzedzony „celowaniem”, jego szansa na sukces jest zmniejszona o 20. Strzały podstawowe tej broni zadają obrażenia na obszarze 2x2 j. Jeśli pocisk trafił w cel, cel zostaje spowolniony [1,1]. Odrzucająca kula armatnia: maksymalny zasięg to 7 jednostek. Strzelasz pocisk w linii. Trafia on w pierwszy cel na linii – jeśli cel wykona „unik”, pocisk leci dalej. Szansa na trafienie tym strzałem jest zmniejszona o 10. Przy trafieniu, pocisk odrzuci dodatkowo cel o 1d3 jednostek. „Modyfikacja: Moździerz” może być nałożona jedynie na „Węglowego Smoka”, może być jednak nałożona na broń, która objęta jest już innym Wzmocnieniem Przedmiotu - w takim przypadku, nie wlicza się do limitu wzmocnień Kleryka."
+      "text": "Zwiększa masę broni o 4 jednostki. Jeśli użytkownik ma mniej niż 30 STR, zyskuje karę [-10] na trafienie strzałów podstawowych wykonywanych tą bronią. Zwiększa zasięg broni o 3 j. Broni można używać na 2 sposoby: Bombardowanie: minimalny zasięg strzału to 5 jednostek. Jeśli strzał podstawowy nie został poprzedzony „celowaniem”, jego szansa na sukces jest zmniejszona o 20. Strzały podstawowe tej broni zadają obrażenia na obszarze 2x2 j. Jeśli pocisk trafił w cel, cel zostaje spowolniony [1,1]. Odrzucająca kula armatnia: maksymalny zasięg to 7 jednostek. Strzelasz pocisk w linii. Trafia on w pierwszy cel na linii – jeśli cel wykona „unik”, pocisk leci dalej. Szansa na trafienie tym strzałem jest zmniejszona o 10. Przy trafieniu, pocisk odrzuci dodatkowo cel o 1d3 jednostek. „Modyfikacja: Moździerz” może być nałożona jedynie na „Węglowego Smoka”, może być jednak nałożona na broń, która objęta jest już innym Wzmocnieniem Przedmiotu - w takim przypadku, nie wlicza się do limitu wzmocnień Kleryka.",
+      "fields": {
+        "Czas wykonania": "36 godzin",
+        "Typ przedmiotu": "broń palna"
+      },
+      "requirements": [
+        "poziom 13"
+      ]
     },
     {
       "id": "item:pancerz_wykuty_swiatlem",
@@ -991,7 +1112,14 @@
       "name": "Pancerz Wykuty Światłem",
       "page": 528,
       "category": "wzmocnienie przedmiotu",
-      "text": "Czas wykonania: 12 godzin. Wymagania: poziom 16. Typ: napierśnik [pancerz lekki lub płytowy]. Efekt: Przepełnia metal zbroi czystą energią Światła. Kiedy osoba nosząca przedmiot otrzymuje obrażenia [z rąk wroga], napierśnik zaczyna „krwawić” złocistą mocą. Do początku najbliższej tury użytkownika, szansa na blok osoby noszącej pancerz rośnie o 10%."
+      "text": "Przepełnia metal zbroi czystą energią Światła. Kiedy osoba nosząca przedmiot otrzymuje obrażenia [z rąk wroga], napierśnik zaczyna „krwawić” złocistą mocą. Do początku najbliższej tury użytkownika, szansa na blok osoby noszącej pancerz rośnie o 10%.",
+      "fields": {
+        "Czas wykonania": "12 godzin",
+        "Typ": "napierśnik [pancerz lekki lub płytowy]"
+      },
+      "requirements": [
+        "poziom 16"
+      ]
     },
     {
       "id": "table:glify_magicznego_ostrza",
@@ -1606,6 +1734,52 @@
       "name": "Nieumarły",
       "page": 521,
       "text": "Postać nie musi oddychać pod wodą, jeść, spać ani pić. Nieumarły może jednak spożywać przygotowane potrawy i napoje, czerpiąc z nich normalne korzyści."
+    },
+    {
+      "id": "creature:forma_drzewca:forma_drzewca",
+      "kind": "creature",
+      "name": "Forma Drzewca",
+      "page": 524,
+      "parentId": "supplement:forma_drzewca",
+      "text": "Uwaga: Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
+      "stats": {
+        "Życie": "forma bazowa +2",
+        "Ruch": "-1/-1/-1",
+        "Obrażenia (zwarcie)": "1d6+1/20 SPT",
+        "Dodatkowy Pancerz": "+1"
+      }
+    },
+    {
+      "id": "ability:forma_drzewca:rzut_sadzonka",
+      "kind": "ability",
+      "name": "Rzut Sadzonką",
+      "page": 524,
+      "parentId": "supplement:forma_drzewca",
+      "text": "silnie rzucasz we wroga małym sprzymierzeńcem lasów. Zdolność ta przywołuje nieaktywną Sadzonkę na dowolnym polu przyległym do wroga, nawet jeśli zostanie uniknięta lub zniweczona inną reakcją (np. blokiem). Możesz użyć w jednej turze obok zdolności „Sadzonki”.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk",
+        "Obrażenia": "1d6+1/20 SPT",
+        "Czas rzucania": "0,5 tury",
+        "Zasięg": "7+1/20 SPT",
+        "Szansa": "UM+5",
+        "Koszt": "1 Energii"
+      }
+    },
+    {
+      "id": "ability:forma_drzewca:drewniany_mot",
+      "kind": "ability",
+      "name": "Drewniany Młot",
+      "page": 524,
+      "parentId": "supplement:forma_drzewca",
+      "text": "możesz zniszczyć jedną Sadzonkę w odległości do 4j. od Ciebie (obudzoną), by wzmocnić obrażenia od swojego kolejnego ataku podstawowego o +2+1/15 SPT. Będzie on niemożliwy do sparowania i zablokowania.",
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie ataku",
+        "Czas rzucania": "darmowe",
+        "Szansa": "pewne",
+        "Koszt": "2 Energii"
+      }
     }
   ]
 }
