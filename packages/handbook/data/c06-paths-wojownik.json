@@ -558,7 +558,10 @@
       "parentId": "pathLevel:wojownik:berserker:3",
       "text": "twoje ręce liczą się jako bronie jednoręczne do walki w zwarciu. Obrażenia tych broni to 1d8+1/20 STR. Jeśli nie korzystasz z innych broni, otrzymujesz 1+1/5 poziomu do wszystkich cech. Jeśli posiadasz przynajmniej 40 Siły (STR), możesz powtarzać w przeciągu tury wielokrotnie ten sam typ akcji.",
       "classPathId": "classPath:wojownik:berserker",
-      "level": 3
+      "level": 3,
+      "refs": [
+        "table:bronie_jednoreczne"
+      ]
     },
     {
       "id": "pathOption:wojownik:berserker:3:rzez",
@@ -627,7 +630,7 @@
       "name": "Emocje",
       "page": 60,
       "parentId": "pathLevel:wojownik:berserker:6",
-      "text": "kiedy twoje Życie jest poniżej 1/2 swojej wartości maksymalnej, otrzymujesz bonus do prędkości ruchu o wartości +1/+1/+2 .",
+      "text": "kiedy twoje Życie jest poniżej 1/2 swojej wartości maksymalnej, otrzymujesz bonus do prędkości ruchu o wartości +1/+1/+2.",
       "classPathId": "classPath:wojownik:berserker",
       "level": 6
     },
@@ -946,7 +949,7 @@
       "name": "+2 STR , +2 SPT",
       "page": 62,
       "parentId": "pathLevel:wojownik:wojownik_zywiolow:1",
-      "text": "+2 STR , +2 SPT",
+      "text": "+2 STR, +2 SPT",
       "classPathId": "classPath:wojownik:wojownik_zywiolow",
       "level": 1
     },
@@ -1694,7 +1697,7 @@
       "name": "Zwierzęcy Ryk",
       "page": 66,
       "parentId": "pathLevel:wojownik:dziki_barbarzynca:12",
-      "text": "jeżeli walczysz w miejscu, gdzie w obrębie 0,5 km przebywać może dzikie zwierzę, możesz wezwać bestię do walki po twojej stronie (poziom pospolity, na poziomie 22 poziom awanturniczy). Przybędzie na początku twojej następnej tury, na obrzeża pola walki. Tylko jedna bestia może zostać wezwana na raz. [Typ: Okrzyk; Czas rzucania: 0,5 tury; Szansa: CHA+25, Koszt: 3 Triumfu]",
+      "text": "jeżeli walczysz w miejscu, gdzie w obrębie 0,5 km przebywać może dzikie zwierzę, możesz wezwać bestię do walki po twojej stronie (poziom pospolity, na poziomie 22 poziom awanturniczy). Przybędzie na początku twojej następnej tury, na obrzeża pola walki. Tylko jedna bestia może zostać wezwana na raz.",
       "classPathId": "classPath:wojownik:dziki_barbarzynca",
       "level": 12,
       "fields": {
@@ -2113,7 +2116,7 @@
       "name": "Oniemiające Solo",
       "page": 68,
       "parentId": "pathLevel:wojownik:piesniarz_bitewny:21",
-      "text": "wszyscy wrogowie wykonują rzut na „Koncentrację”. Jeśli nie zdadzą, w najbliższej turze będą zbliżać się do pieśniarza, nie wykonując żadnych akcji ofensywnych. Wszyscy sojusznicy w zasięgu zostają objęci jednym, wybranym efektem „Wojennej Pieśni”. Można użyć raz na godzinę. [Typ: okrzyk, czas rzucania: 1 tura, Koszt: 4 Triumfu, Zasięg: 3+1/10 CHA, Szansa: „Odgrywanie i Występy”]",
+      "text": "wszyscy wrogowie wykonują rzut na „Koncentrację”. Jeśli nie zdadzą, w najbliższej turze będą zbliżać się do pieśniarza, nie wykonując żadnych akcji ofensywnych. Wszyscy sojusznicy w zasięgu zostają objęci jednym, wybranym efektem „Wojennej Pieśni”. Można użyć raz na godzinę.",
       "classPathId": "classPath:wojownik:piesniarz_bitewny",
       "level": 21,
       "fields": {
@@ -2182,7 +2185,7 @@
       "name": "Ogłuszające nuty",
       "page": 68,
       "parentId": "pathLevel:wojownik:piesniarz_bitewny:7",
-      "text": "wywołujesz Ogłuszenie (10) u wybranego celu. Można użyć raz na 3 tury. [typ: okrzyk, czas rzucania: darmowe, koszt: 2 Triumfu, Szansa: Odgrywanie i Występy + 10]",
+      "text": "wywołujesz Ogłuszenie (10) u wybranego celu. Można użyć raz na 3 tury.",
       "classPathId": "classPath:wojownik:piesniarz_bitewny",
       "level": 7,
       "fields": {
@@ -2504,7 +2507,10 @@
       "parentId": "pathLevel:wojownik:kowal_wojenny:23",
       "text": "Zwiększa się siła efektów dodatkowych oręża objętego \"Ostrzeniem i przygotowaniem broni\" (patrz: Suplement Przedmiotów). Dokładne działanie zależy od rodzaju broni:\n- Miecze: Obrażenia efektu dodatkowego rosną do +2 (broń jednoręczna) lub +4 (broń dwuręczna)\n- Topory: Obrażenia efektu krwawienia zwiększają się z 2 do 4 na turę.\n- Maczugi/Młoty: Pierwsze trafienie przeciwnika w trakcie walki w zakresie 5+1/2 WS wywołuje u niego Ogłuszenie (0).\n- Bronie drzewcowe: możesz wykonywać ataki w zasięgu 2,5 j. tak, jakby ten znajdował się w zwarciu (o ile między nimi nie stoi inny cel).\n- Sztylety: Ataki okazji za pomocą sztyletu zadają dodatkowe 1d4+1 obrażeń. Znosi karę za rzut bronią do tego nie przystosowaną.\n- Kostury: Zwiększa zasięg akcji „Ruch” użytkownika o 1.\n- Bronie miotane: Zmniejsza szanse na złamanie o połowę, a zasięg rzutu za ich pomocą zwiększa się o 2. Kowal może nałożyć efekt „Ostrzenia i przygotowania broni” na dodatkowe 5 sztuk broni jednym użyciem.",
       "classPathId": "classPath:wojownik:kowal_wojenny",
-      "level": 23
+      "level": 23,
+      "refs": [
+        "table:suplement_przedmiotow"
+      ]
     },
     {
       "id": "pathOption:wojownik:technologiczna_piechota:17:zamykana_kabina",
@@ -2524,7 +2530,10 @@
       "parentId": "pathLevel:wojownik:technologiczna_piechota:17",
       "text": "przebywając w Mech-Pancerzu, Obciążenie zwiększa się o 4 j. Jeśli korzystasz z „Projektu: Rakietowe Buty” w Mech-Pancerzu, pierwsze 5 minut lotu dziennie nie zużywa paliwa.",
       "classPathId": "classPath:wojownik:technologiczna_piechota",
-      "level": 17
+      "level": 17,
+      "refs": [
+        "recipe:rakietowe_buty"
+      ]
     },
     {
       "id": "pathOption:wojownik:technologiczna_piechota:8:pole_magnetyczne",
@@ -2542,7 +2551,7 @@
       "name": "Przyciągnięcie Magnetyczne",
       "page": 70,
       "parentId": "pathLevel:wojownik:technologiczna_piechota:8",
-      "text": "możesz przyciągnąć do siebie istotę z wbudowanymi elementami metalowymi lub w pancerzu lekkim/płytowym w zasięgu 4+1/10 INT. Wykonujesz przeciwstawny test „Majsterkowanie” +10, przeciw „Wytrzymałości” celu – cel zostaje przyciągnięty o 1 j. za każde 2 stopnie przewagi w teście. [typ: „inne”’; czas rzucania: 0,5 tury; Koszt: 2 Energii]",
+      "text": "możesz przyciągnąć do siebie istotę z wbudowanymi elementami metalowymi lub w pancerzu lekkim/płytowym w zasięgu 4+1/10 INT. Wykonujesz przeciwstawny test „Majsterkowanie” +10, przeciw „Wytrzymałości” celu – cel zostaje przyciągnięty o 1 j. za każde 2 stopnie przewagi w teście.",
       "classPathId": "classPath:wojownik:technologiczna_piechota",
       "level": 8,
       "fields": {
@@ -2649,7 +2658,10 @@
       "parentId": "pathLevel:wojownik:technologiczna_piechota:4",
       "text": "otrzymujesz „Projekt: Rakietowe Buty” z Księgi Technologii. Nosząc Rakietowe Buty, możesz raz na godzinę wykonać darmową akcję „Ruch”.",
       "classPathId": "classPath:wojownik:technologiczna_piechota",
-      "level": 4
+      "level": 4,
+      "refs": [
+        "recipe:rakietowe_buty"
+      ]
     },
     {
       "id": "pathLevel:wojownik:wojownik_zywiolow:22",

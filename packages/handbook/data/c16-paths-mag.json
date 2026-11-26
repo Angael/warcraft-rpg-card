@@ -192,9 +192,14 @@
       "name": "Arcymag",
       "page": 160,
       "parentId": "pathLevel:mag:mag_dalaranu:21",
-      "text": "Zadanie (!): Posiadaj 40 punktów Inteligencji i Charyzmy (nie licząc ekwipunku). Nagroda (?): Zyskujesz dostęp do zdolności Kręgu 3-ciego ze wszystkich Ksiąg Maga. Możesz zapisać w swojej Księdze zaklęcia o dodatkowej wartości 4 PU.",
+      "text": "",
       "classPathId": "classPath:mag:mag_dalaranu",
-      "level": 21
+      "level": 21,
+      "activation": "zadanie",
+      "quest": {
+        "task": "Posiadaj 40 punktów Inteligencji i Charyzmy (nie licząc ekwipunku).",
+        "reward": "Zyskujesz dostęp do zdolności Kręgu 3-ciego ze wszystkich Ksiąg Maga. Możesz zapisać w swojej Księdze zaklęcia o dodatkowej wartości 4 PU."
+      }
     },
     {
       "id": "classPath:mag:mag_starszej_drogi",
@@ -223,7 +228,10 @@
       "parentId": "pathLevel:mag:mag_starszej_drogi:1",
       "text": "rzuty na sukces zaklęć w zakresie trafienia krytyczne powodują wyzwolenie dodatkowego efektu. Rzut na efekt z tabeli.",
       "classPathId": "classPath:mag:mag_starszej_drogi",
-      "level": 1
+      "level": 1,
+      "refs": [
+        "table:tabela_magii_entropii"
+      ]
     },
     {
       "id": "pathOption:mag:mag_starszej_drogi:1:opt_2",
@@ -282,13 +290,14 @@
       "name": "Wygnanie",
       "page": 161,
       "parentId": "pathLevel:mag:mag_starszej_drogi:13",
-      "text": "możesz wygnać wybrany cel ze świata materialnego na okres 1 tury. Cel pojawia się z powrotem na koniec kolejnej tury Maga. W tym czasie cel nie może otrzymywać, ani zadawać obrażeń, ale może się przemieszczać. Można użyć na celu nie częściej niż 1 raz na 10 tur. Cel może zdać test na swoje UM-30, by wyjść z tego stanu (akcja ta wymaga 0,5 tury). [Typ: „Inne”, klątwa; Czas rzucania: 0,5 tury Koszt: 4 Energii; Szansa: UM+5]",
+      "text": "możesz wygnać wybrany cel ze świata materialnego na okres 1 tury. Cel pojawia się z powrotem na koniec kolejnej tury Maga. W tym czasie cel nie może otrzymywać, ani zadawać obrażeń, ale może się przemieszczać. Można użyć na celu nie częściej niż 1 raz na 10 tur. Cel może zdać test na swoje UM-30, by wyjść z tego stanu (akcja ta wymaga 0,5 tury).",
       "classPathId": "classPath:mag:mag_starszej_drogi",
       "level": 13,
       "fields": {
         "Typ": "„Inne”, klątwa",
-        "Czas rzucania": "0,5 tury Koszt: 4 Energii",
-        "Szansa": "UM+5"
+        "Czas rzucania": "0,5 tury",
+        "Szansa": "UM+5",
+        "Koszt": "4 Energii"
       }
     },
     {
@@ -339,7 +348,7 @@
       "name": "Krystalizacja",
       "page": 161,
       "parentId": "pathLevel:mag:mag_starszej_drogi:9",
-      "text": "Mag zmienia strukturę ciała celu. Maksymalne Życie celu spada o 4, jego zasięg ruchów o -1/-2/-2, a jego Pancerz będzie wzrastał o 2. Efekt powtarza się co dobę. Kiedy ktoś próbuje oczyścić efekt, Mag i oczyszczający wykonują przeciwstawny rzut na 1d100+UM. Możesz rzucić na cel, który widziałeś w przeciągu ostatniej doby. [Typ: natychmiastowe, klątwa; Czas rzucania: 1 tura; Koszt: 3 Energii; Szansa: UM+10]",
+      "text": "Mag zmienia strukturę ciała celu. Maksymalne Życie celu spada o 4, jego zasięg ruchów o -1/-2/-2, a jego Pancerz będzie wzrastał o 2. Efekt powtarza się co dobę. Kiedy ktoś próbuje oczyścić efekt, Mag i oczyszczający wykonują przeciwstawny rzut na 1d100+UM. Możesz rzucić na cel, który widziałeś w przeciągu ostatniej doby.",
       "classPathId": "classPath:mag:mag_starszej_drogi",
       "level": 9,
       "fields": {
@@ -515,7 +524,7 @@
       "name": "Ożywienie Nieumarłego [ranga I]",
       "page": 163,
       "parentId": "pathLevel:mag:akolita_kultu_potepionych:4",
-      "text": "możesz powołać do życia Nieumarłą Istotę poziomu pospolitego. Na raz możesz mieć przywołaną jedną taką istotę. Możesz wydawać istocie polecenia myślami o ile znajduje się w odległości do 100 metrów, jednak nie widzisz oczami istoty. Jeśli dystans dzielący Cię od istoty jest większy niż 100 metrów, tracisz przytomność lub umierasz, Nieumarły staje się dziki i wykazuje agresję do wszystkich istot. Jeśli odzyskasz przytomność lub wejdziesz z powrotem w zasięg kontroli (i posiadasz kontakt wzrokowy z Nieumarłym), wykonaj rzut na SPT – jeśli zdasz, przejmujesz kontrolę nad istotą. Możesz pozbawić życia kontrolowanego nieumarłego [1 tura, pewna]. [Typ: przywołanie; Czas rzucania: 1 tura; Koszt: 4 Energii + 1 Punkt Przygotowania + 1 ciało; Zasięg: 5+1/20 SPT; Szansa: pewne]",
+      "text": "możesz powołać do życia Nieumarłą Istotę poziomu pospolitego. Na raz możesz mieć przywołaną jedną taką istotę. Możesz wydawać istocie polecenia myślami o ile znajduje się w odległości do 100 metrów, jednak nie widzisz oczami istoty. Jeśli dystans dzielący Cię od istoty jest większy niż 100 metrów, tracisz przytomność lub umierasz, Nieumarły staje się dziki i wykazuje agresję do wszystkich istot. Jeśli odzyskasz przytomność lub wejdziesz z powrotem w zasięg kontroli (i posiadasz kontakt wzrokowy z Nieumarłym), wykonaj rzut na SPT – jeśli zdasz, przejmujesz kontrolę nad istotą. Możesz pozbawić życia kontrolowanego nieumarłego [1 tura, pewna].",
       "classPathId": "classPath:mag:akolita_kultu_potepionych",
       "level": 4,
       "fields": {
@@ -553,7 +562,7 @@
       "name": "Pochłonięcie Dusz",
       "page": 163,
       "parentId": "pathLevel:mag:akolita_kultu_potepionych:9",
-      "text": "możesz zużyć część Fragmentów Duszy, by przywrócić sobie brakujące Życie. [Typ: natychmiastowe; Wartość Leczenia: 1d6+1/20 SPT; Czas rzucania: darmowe; Koszt: 2 Fragmenty Duszy; Szansa: UM+15]",
+      "text": "możesz zużyć część Fragmentów Duszy, by przywrócić sobie brakujące Życie.",
       "classPathId": "classPath:mag:akolita_kultu_potepionych",
       "level": 9,
       "fields": {
@@ -640,7 +649,7 @@
       "name": "Zielone Sfery",
       "page": 164,
       "parentId": "pathLevel:mag:spaczony_mag:1",
-      "text": "zyskujesz możliwość wzmocnienia kolejnej zdolności z księgi Ognia (akcja darmowa). Można użyć do 3 razy na godzinę, nie częściej niż raz na turę. Wybierz jeden z efektów:  Zwiększasz obrażenia zdolności o 2+1/10 INT (1+1/20 INT w przypadku obrażeń w czasie, obrażeń obszarowych i gradu)  Podwajasz zasięg rzucenia zdolności  Zwiększasz obszar zdolności obszarowych (z X do X+4)",
+      "text": "zyskujesz możliwość wzmocnienia kolejnej zdolności z księgi Ognia (akcja darmowa). Można użyć do 3 razy na godzinę, nie częściej niż raz na turę. Wybierz jeden z efektów:\n- Zwiększasz obrażenia zdolności o 2+1/10 INT (1+1/20 INT w przypadku obrażeń w czasie, obrażeń obszarowych i gradu)\n- Podwajasz zasięg rzucenia zdolności\n- Zwiększasz obszar zdolności obszarowych (z X do X+4)",
       "classPathId": "classPath:mag:spaczony_mag",
       "level": 1
     },
@@ -793,7 +802,7 @@
       "name": "Piromanta",
       "page": 164,
       "parentId": "pathLevel:mag:spaczony_mag:20",
-      "text": "za każdym razem kiedy wróg otrzymuje obrażenia w czasie (zadane przez jedną z twoich zdolności z księgi Ognia lub Cierpienia), otrzymujesz ładunek 1 ładunek „Piromanty”. Możesz mieć maksymalnie 10 ładunków. Tracisz 1 ładunek na koniec każdej tury, w której nie użyłeś żadnej zdolności ofensywnej. Jako akcję darmową możesz zużywać ładunki, by otrzymać wybrany z poniższych efektów:  Regenerujesz 1d4 Energii – koszt: 3 ładunki  Regenerujesz 2d4 Życia – koszt: 3 ładunki  Zwiększasz zasięg swoich ruchów do końca obecnej tury o +1/+2/+3 – koszt: 3 ładunki  Regenerujesz 1 Punkt Przygotowania – koszt: 8 ładunków",
+      "text": "za każdym razem kiedy wróg otrzymuje obrażenia w czasie (zadane przez jedną z twoich zdolności z księgi Ognia lub Cierpienia), otrzymujesz ładunek 1 ładunek „Piromanty”. Możesz mieć maksymalnie 10 ładunków. Tracisz 1 ładunek na koniec każdej tury, w której nie użyłeś żadnej zdolności ofensywnej. Jako akcję darmową możesz zużywać ładunki, by otrzymać wybrany z poniższych efektów:\n- Regenerujesz 1d4 Energii – koszt: 3 ładunki\n- Regenerujesz 2d4 Życia – koszt: 3 ładunki\n- Zwiększasz zasięg swoich ruchów do końca obecnej tury o +1/+2/+3 – koszt: 3 ładunki\n- Regenerujesz 1 Punkt Przygotowania – koszt: 8 ładunków",
       "classPathId": "classPath:mag:spaczony_mag",
       "level": 20
     },
@@ -1175,7 +1184,7 @@
       "name": "Gotowe znaki",
       "page": 166,
       "parentId": "pathLevel:mag:magiczne_ostrze:12",
-      "text": "możesz zużyć 1 Punkt Przygotowania, by jako darmową akcję móc użyć jednego ze swoich Glifów [można użyć raz na 4 tury] . Zyskujesz również 1 Punkt Przygotowania.",
+      "text": "możesz zużyć 1 Punkt Przygotowania, by jako darmową akcję móc użyć jednego ze swoich Glifów [można użyć raz na 4 tury]. Zyskujesz również 1 Punkt Przygotowania.",
       "classPathId": "classPath:mag:magiczne_ostrze",
       "level": 12
     },
@@ -1306,9 +1315,14 @@
       "name": "Kunsztowne mikstury (!)",
       "page": 167,
       "parentId": "pathLevel:mag:alchemik:1",
-      "text": "wykonaj 20 mikstur alchemicznych. Nagroda (?) –mikstury stają się bezpieczniejsze. Można wypić 5 stworzonych przez Ciebie mikstur bez efektów ubocznych. Nie tyczy się mikstur kupionych. Dodatkowo zwiększa twój INT o 4.",
+      "text": "",
       "classPathId": "classPath:mag:alchemik",
-      "level": 1
+      "level": 1,
+      "quest": {
+        "task": "wykonaj 20 mikstur alchemicznych.",
+        "reward": "Mikstury stają się bezpieczniejsze. Można wypić 5 stworzonych przez Ciebie mikstur bez efektów ubocznych. Nie tyczy się mikstur kupionych. Dodatkowo zwiększa twój INT o 4."
+      },
+      "activation": "zadanie"
     },
     {
       "id": "pathOption:mag:alchemik:1:opt_4",
@@ -1357,9 +1371,14 @@
       "name": "Magiczne przedawkowanie (!)",
       "page": 167,
       "parentId": "pathLevel:mag:alchemik:4",
-      "text": "uzyskaj 3 efekty niepożądane po wypiciu mikstury. Nagroda (?) – wybierz jedną z ewolucji. Zapewnia +4 STA i +2 do wybranej innej Cechy. Zyskujesz zdolność „Zaczerpnięcie Życia” z Księgi Zniszczenia Czarnoksiężnika, a jej koszt Życia jest obniżony do 2 punktów.",
+      "text": "",
       "classPathId": "classPath:mag:alchemik",
-      "level": 4
+      "level": 4,
+      "quest": {
+        "task": "uzyskaj 3 efekty niepożądane po wypiciu mikstury.",
+        "reward": "Wybierz jedną z ewolucji. Zapewnia +4 STA i +2 do wybranej innej Cechy. Zyskujesz zdolność „Zaczerpnięcie Życia” z Księgi Zniszczenia Czarnoksiężnika, a jej koszt Życia jest obniżony do 2 punktów."
+      },
+      "activation": "zadanie"
     },
     {
       "id": "pathLevel:mag:alchemik:6",
@@ -1701,7 +1720,10 @@
       "parentId": "pathLevel:mag:arkaniczny_animator:1",
       "text": "możesz nadać umysł przedmiotowi, który go nie posiada. Może Ci służyć według tabeli, jednak przedmiot nie posiada i nie zachowuje wspomnień. Możesz ożywić przedmiot Bardzo Mały, od poziomu 5 – Mały, poziomu 10 – Średni, poziomu 15 – Duży, poziomu 20 – Bardzo Duży. Rytuał trwa godzinę. Możesz nadać świadomość 1 przedmiotowi na raz – po nadaniu świadomości innemu przedmiotowi, poprzedni ją traci.",
       "classPathId": "classPath:mag:arkaniczny_animator",
-      "level": 1
+      "level": 1,
+      "refs": [
+        "table:tabela_nadania_swiadomosci"
+      ]
     },
     {
       "id": "pathOption:mag:arkaniczny_animator:1:mag_materii",
@@ -1760,7 +1782,7 @@
       "name": "Telekinetyczny Rzut",
       "page": 169,
       "parentId": "pathLevel:mag:arkaniczny_animator:6",
-      "text": "magicznie rzucasz luźnym, lub ożywionym przez Ciebie przedmiotem w okolicy z ogromną prędkością. Przy trafieniu krytycznym luźnym przedmiotem, staje się ożywiony [na 4 tury, niezależnie od ograniczenia Ożywionych Przedmiotów]. Przy trafieniu krytycznym ożywionym przedmiotem, wywołuje Ogłuszenie (0) celu. [Typ: pocisk; Koszt: 2 Energii; Obrażenia: 1d10+1/10 INT; Czas rzucania: 1 tura; Szansa: UM+10]",
+      "text": "magicznie rzucasz luźnym, lub ożywionym przez Ciebie przedmiotem w okolicy z ogromną prędkością. Przy trafieniu krytycznym luźnym przedmiotem, staje się ożywiony [na 4 tury, niezależnie od ograniczenia Ożywionych Przedmiotów]. Przy trafieniu krytycznym ożywionym przedmiotem, wywołuje Ogłuszenie (0) celu.",
       "classPathId": "classPath:mag:arkaniczny_animator",
       "level": 6,
       "fields": {
@@ -1818,7 +1840,7 @@
       "name": "Burza materii",
       "page": 169,
       "parentId": "pathLevel:mag:arkaniczny_animator:21",
-      "text": "mag wzbudza wszystkie przedmioty na obszarze, rozpętując chaos. Istoty znajdujące się w burzy dostają karę -10 do wszystkich akcji, a na koniec tury otrzymują obrażenia. Burza liczy się jako trudny teren. Każdy przedmiot ożywiony przez Maga jest odporny na te efekty, ponadto w obrębie burzy otrzymuje bonus +10 do wszystkich akcji, może wykonać darmową akcję „Ruch” raz na turę, oraz zwiększa obrażenia burzy o 1 [max 4]. Można użyć raz na godzinę. [typ: natychmiastowe, obszarowe (5), efekt powtórny (3); obrażenia: 1d12+1/10 INT; Koszt: 6 Energii, Zasięg: 10j.; Czas rzucania: 1 tura]",
+      "text": "mag wzbudza wszystkie przedmioty na obszarze, rozpętując chaos. Istoty znajdujące się w burzy dostają karę -10 do wszystkich akcji, a na koniec tury otrzymują obrażenia. Burza liczy się jako trudny teren. Każdy przedmiot ożywiony przez Maga jest odporny na te efekty, ponadto w obrębie burzy otrzymuje bonus +10 do wszystkich akcji, może wykonać darmową akcję „Ruch” raz na turę, oraz zwiększa obrażenia burzy o 1 [max 4]. Można użyć raz na godzinę.",
       "classPathId": "classPath:mag:arkaniczny_animator",
       "level": 21,
       "fields": {
@@ -2008,7 +2030,10 @@
       "parentId": "pathLevel:mag:zaklinacz_bojowy:16",
       "text": "zyskujesz dostęp do potężnej magii, mogącej drastycznie zmieniać wygląd przedmiotów, za koszt pyłu lub kryształów magicznych, według tabeli.",
       "classPathId": "classPath:mag:zaklinacz_bojowy",
-      "level": 16
+      "level": 16,
+      "refs": [
+        "table:tabela_transmogryfikacji"
+      ]
     },
     {
       "id": "pathOption:mag:zaklinacz_bojowy:16:przekuwanie",
@@ -2312,7 +2337,10 @@
       "parentId": "pathLevel:mag:wedrujacy_w_czasie:1",
       "text": "otrzymujesz „Zaklęcie Spowalniające” z Księgi Mocy Tajemnych Maga. Możesz używać tej zdolności w sposoby alternatywne według tabeli. Każdy sposób użycia dzieli czas odnowienia zdolności.",
       "classPathId": "classPath:mag:wedrujacy_w_czasie",
-      "level": 1
+      "level": 1,
+      "refs": [
+        "table:tabela_chronomancji"
+      ]
     },
     {
       "id": "pathOption:mag:wedrujacy_w_czasie:1:skradziony_czas",
@@ -2392,7 +2420,7 @@
       "name": "Cofnięcie",
       "page": 172,
       "parentId": "pathLevel:mag:wedrujacy_w_czasie:7",
-      "text": "możesz wywołać ponowny rzut na reakcję celu. Rzut następuje po ujawnieniu efektu rzutu. Jest to darmowa reakcja, nie zużywa więc reakcji w turze. [typ: reakcja; koszt: 1 Energii + 1 PC; szansa: UM+10; zasięg: 10+1/10 INT]",
+      "text": "możesz wywołać ponowny rzut na reakcję celu. Rzut następuje po ujawnieniu efektu rzutu. Jest to darmowa reakcja, nie zużywa więc reakcji w turze.",
       "classPathId": "classPath:mag:wedrujacy_w_czasie",
       "level": 7,
       "fields": {
@@ -2418,7 +2446,7 @@
       "name": "Przewinięcie czasu",
       "page": 172,
       "parentId": "pathLevel:mag:wedrujacy_w_czasie:12",
-      "text": "dla wszystkich celów w zasięgu, natychmiastowo mijają 4 tury. Nikt nie może w ich czasie podjąć akcji, ale efekty w czasie, czasy odnowienia i inne efekty liczą się, tak, jakby upłynęły 4 tury. [typ: natychmiastowe; czas rzucania: 0,5 tury; koszt: 3 PC; zasięg: 10 j.; szansa: UM]",
+      "text": "dla wszystkich celów w zasięgu, natychmiastowo mijają 4 tury. Nikt nie może w ich czasie podjąć akcji, ale efekty w czasie, czasy odnowienia i inne efekty liczą się, tak, jakby upłynęły 4 tury.",
       "classPathId": "classPath:mag:wedrujacy_w_czasie",
       "level": 12,
       "fields": {
@@ -2437,7 +2465,10 @@
       "parentId": "pathLevel:mag:wedrujacy_w_czasie:12",
       "text": "otrzymujesz dostęp do rytuału Brązowego smoczego stada z tabeli.",
       "classPathId": "classPath:mag:wedrujacy_w_czasie",
-      "level": 12
+      "level": 12,
+      "refs": [
+        "table:tabela_rytualow_aspektu"
+      ]
     },
     {
       "id": "pathLevel:mag:wedrujacy_w_czasie:17",

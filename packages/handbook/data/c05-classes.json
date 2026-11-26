@@ -15,9 +15,10 @@
       "kind": "class",
       "name": "Wojownik",
       "page": 51,
-      "text": "Dostępny typ pancerza: tkanina, skóra, lekki i płytowy\nEkwipunek początkowy:\n- miecz dwuręczny lub topór jednoręczny + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 3x Oszczep lub 5x Topór do rzucania\n- prowiant na 5 dni\n\nCechy: +2 WS, +2 STR, +2 STA lub +2 CHA\nZdolności:\n- „Gniew” (pasywna)\n- „Heroiczny Cios” (aktywna)\n- „Triumf” (pasywna)\n\nUmiejętności podstawowe:\nAtletyka (1 i 2), Zastraszanie & Przesłuchiwanie (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nParada (1), Wytrzymałość (1), Sztuki Walki (1)\n\nUmiejętności zaawansowane:\nMistrzostwo Broni Białej (1 i 2)",
+      "text": "Ekwipunek początkowy:\n- miecz dwuręczny lub topór jednoręczny + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 3x Oszczep lub 5x Topór do rzucania\n- prowiant na 5 dni\n\nZdolności:\n- „Gniew” (pasywna)\n- „Heroiczny Cios” (aktywna)\n- „Triumf” (pasywna)\n\nUmiejętności podstawowe: Atletyka (1 i 2), Zastraszanie & Przesłuchiwanie (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: Parada (1), Wytrzymałość (1), Sztuki Walki (1)\n\nUmiejętności zaawansowane:\n\nMistrzostwo Broni Białej (1 i 2)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina, skóra, lekki i płytowy"
+        "Dostępny typ pancerza": "tkanina, skóra, lekki i płytowy",
+        "Cechy": "+2 WS, +2 STR, +2 STA lub +2 CHA"
       }
     },
     {
@@ -25,9 +26,10 @@
       "kind": "class",
       "name": "Paladyn",
       "page": 51,
-      "text": "Dostępny typ pancerza: tkanina, skóra, lekki i płytowy\nEkwipunek początkowy:\n- miecz dwuręczny lub maczuga jednoręczna + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 5x Bandaż\n- prowiant na 4 dni\n\nCechy: +2 WS, +2 SPT, +2 STA lub +2 CHA\nZdolności:\n- „Święte Światło” (aktywna) lub „Cios Krzyżowca” (aktywna)\n\nUmiejętności podstawowe:\nPrzekonywanie & Dyplomacja (1), Jeździectwo (1), Pierwsza Pomoc & Medycyna (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nWytrzymałość (1), Wyczucie Aury (1), Parada (1)\n\nUmiejętności zaawansowane:\nMistrzostwo Broni Białej (1), Sztuka Magiczna (1)",
+      "text": "Ekwipunek początkowy:\n- miecz dwuręczny lub maczuga jednoręczna + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 5x Bandaż\n- prowiant na 4 dni\n\nZdolności:\n- „Święte Światło” (aktywna) lub „Cios Krzyżowca” (aktywna)\n\nUmiejętności podstawowe: Przekonywanie & Dyplomacja (1), Jeździectwo (1), Pierwsza Pomoc & Medycyna (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: Wytrzymałość (1), Wyczucie Aury (1), Parada (1)\n\nUmiejętności zaawansowane: Mistrzostwo Broni Białej (1), Sztuka Magiczna (1)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina, skóra, lekki i płytowy"
+        "Dostępny typ pancerza": "tkanina, skóra, lekki i płytowy",
+        "Cechy": "+2 WS, +2 SPT, +2 STA lub +2 CHA"
       }
     },
     {
@@ -35,9 +37,10 @@
       "kind": "class",
       "name": "Łowca",
       "page": 52,
-      "text": "Dostępny typ pancerza: tkanina, skóra, lekki\nEkwipunek początkowy:\n- Dzida dwuręczna lub łuk + 40 strzał\n- 1x Lina (20 metrów)\n- 5x Pochodnia\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nCechy: +2 AGY, +2 PER, +2 CHA\nZdolności:\n- „Duchowy Strzał” (aktywna) lub „Cios Mangusty” (aktywna)\n- „Zwierzęcy Towarzysz” (pasywna)\n\nUmiejętności podstawowe:\nSztuka Przetrwania (1 i 2), Akrobatyka (1), Pierwsza Pomoc (1), Pływanie (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nUnik (1), Spostrzegawczość (1)\n\nUmiejętności zaawansowane:\nMistrzostwo Broni Białej (1 i 2) lub Mistrzostwo Broni Strzeleckiej (1 i 2)",
+      "text": "Ekwipunek początkowy:\n- Dzida dwuręczna lub łuk + 40 strzał\n- 1x Lina (20 metrów)\n- 5x Pochodnia\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nZdolności:\n- „Duchowy Strzał” (aktywna) lub „Cios Mangusty” (aktywna)\n- „Zwierzęcy Towarzysz” (pasywna)\n\nUmiejętności podstawowe: Sztuka Przetrwania (1 i 2), Akrobatyka (1), Pierwsza Pomoc (1), Pływanie (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\nUnik (1), Spostrzegawczość (1)\n\nUmiejętności zaawansowane: Mistrzostwo Broni Białej (1 i 2) lub Mistrzostwo Broni Strzeleckiej (1 i 2)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina, skóra, lekki"
+        "Dostępny typ pancerza": "tkanina, skóra, lekki",
+        "Cechy": "+2 AGY, +2 PER, +2 CHA"
       }
     },
     {
@@ -45,9 +48,10 @@
       "kind": "class",
       "name": "Łotr",
       "page": 52,
-      "text": "Dostępny typ pancerza: tkanina, skóra\nEkwipunek początkowy:\n- 2x sztylet lub miecz dwuręczny lub sztylet + kusza jednoręczna + 30 bełtów\n- 1x Wytrych\n- 1x Lina (20 metrów)\n- prowiant na 4 dni\n\nCechy: +2 AGY, +2 PER, +2 SPT\nZdolności:\n- brak\n\nUmiejętności podstawowe:\nPrzeszukiwanie (1), Otwieranie Zamków (1), Kuglarstwo (1), +5 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nUkrycie (1), Spostrzegawczość (1), Unik (1), Parada (1)\n\nUmiejętności zaawansowane:\nMistrzostwo Broni Białej (1) lub Mistrzostwo Broni Strzeleckiej (1) lub Sztuka Magiczna (1)",
+      "text": "Ekwipunek początkowy:\n- 2x sztylet lub miecz dwuręczny lub sztylet + kusza jednoręczna + 30 bełtów\n- 1x Wytrych\n- 1x Lina (20 metrów)\n- prowiant na 4 dni\n\nZdolności:\n- brak\n\nUmiejętności podstawowe: Przeszukiwanie (1), Otwieranie Zamków (1), Kuglarstwo (1), +5 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: Ukrycie (1), Spostrzegawczość (1), Unik (1), Parada (1)\n\nUmiejętności zaawansowane: Mistrzostwo Broni Białej (1) lub Mistrzostwo Broni Strzeleckiej (1) lub Sztuka Magiczna (1)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina, skóra"
+        "Dostępny typ pancerza": "tkanina, skóra",
+        "Cechy": "+2 AGY, +2 PER, +2 SPT"
       }
     },
     {
@@ -55,9 +59,10 @@
       "kind": "class",
       "name": "Kapłan",
       "page": 53,
-      "text": "Dostępny typ pancerza: tkanina\nEkwipunek początkowy:\n- Kostur\n- Święty wisiorek [naszyjnik] (+3 losowa cecha, 0,25 j.)\n- 4x Pochodnia\n- prowiant na 4 dni\n\nCechy: +4 SPT, +2 CHA\nZdolności:\n- „Uzdrowienie” (aktywna) lub „Uderzenie Umysłu” (aktywna)\n- „Słowo Mocy: Tarcza” (aktywna)\n\nUmiejętności podstawowe:\nPrzekonywanie & Dyplomacja (1), Mistycyzm (1), Pierwsza Pomoc & Medycyna (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nWyczucie Aury (1), Koncentracja (1)\n\nUmiejętności zaawansowane:\nSztuka Magiczna (1 i 2)",
+      "text": "Ekwipunek początkowy:\n- Kostur\n- Święty wisiorek [naszyjnik] (+3 losowa cecha, 0,25 j.)\n- 4x Pochodnia\n- prowiant na 4 dni\n\nZdolności:\n- „Uzdrowienie” (aktywna) lub „Uderzenie Umysłu” (aktywna)\n- „Słowo Mocy: Tarcza” (aktywna)\n\nUmiejętności podstawowe: Przekonywanie & Dyplomacja (1), Mistycyzm (1), Pierwsza Pomoc & Medycyna (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\nWyczucie Aury (1), Koncentracja (1)\n\nUmiejętności zaawansowane:\n\nSztuka Magiczna (1 i 2)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina"
+        "Dostępny typ pancerza": "tkanina",
+        "Cechy": "+4 SPT, +2 CHA"
       }
     },
     {
@@ -65,9 +70,10 @@
       "kind": "class",
       "name": "Mnich",
       "page": 53,
-      "text": "Dostępny typ pancerza: tkanina, skóra\nEkwipunek początkowy:\n- Broń drzewcowa dwuręczna\n- napierśnik [skóra, tułów]\n- nogawice [skóra, nogi]\n- 1x Krzesiwo\n- prowiant na 5 dni\n\nCechy: +3 AGY, +3 SPT\nZdolności:\n- „Cios „Gasimy Światło”” (aktywna) lub „Detoks” (aktywna) lub „Ognista Pięść” (aktywna)\n\nUmiejętności podstawowe:\nAtletyka (1), Pierwsza Pomoc & Medycyna (1), Akrobatyka (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nWyczucie Aury (1), Koncentracja (1), Wytrzymałość (1), Sztuki Walki (1)\n\nUmiejętności zaawansowane:\nMistrzostwo Broni Białej (1), Sztuka Magiczna (1)",
+      "text": "Ekwipunek początkowy:\n- Broń drzewcowa dwuręczna\n- napierśnik [skóra, tułów]\n- nogawice [skóra, nogi]\n- 1x Krzesiwo\n- prowiant na 5 dni\n\nZdolności:\n- „Cios „Gasimy Światło”” (aktywna) lub „Detoks” (aktywna) lub „Ognista Pięść” (aktywna)\n\nUmiejętności podstawowe: Atletyka (1), Pierwsza Pomoc & Medycyna (1), Akrobatyka (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: Wyczucie Aury (1), Koncentracja (1), Wytrzymałość (1), Sztuki Walki (1)\n\nUmiejętności zaawansowane: Mistrzostwo Broni Białej (1), Sztuka Magiczna (1)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina, skóra"
+        "Dostępny typ pancerza": "tkanina, skóra",
+        "Cechy": "+3 AGY, +3 SPT"
       }
     },
     {
@@ -75,9 +81,10 @@
       "kind": "class",
       "name": "Druid",
       "page": 54,
-      "text": "Dostępny typ pancerza: tkanina, skóra\nEkwipunek początkowy:\n- Kostur\n- Znak lasu [talizman] (+2 losowej statystyki, +2 losowej statystyki, 0,25 j.)\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nCechy: +2 AGY, +2 SPT, +2 STA\nZdolności:\n- „Orzeźwienie” (aktywna)\n\nUmiejętności podstawowe:\nSztuka Przetrwania (1), Wiedza o Świecie (1), Zastraszanie (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nUkrycie (1), Wytrzymałość (1), Unik (1)\n\nUmiejętności zaawansowane:\nMistrzostwo Broni Białej (1), Sztuka Magiczna (1)",
+      "text": "Ekwipunek początkowy:\n- Kostur\n- Znak lasu [talizman] (+2 losowej statystyki, +2 losowej statystyki, 0,25 j.)\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nZdolności:\n- „Orzeźwienie” (aktywna)\n\nUmiejętności podstawowe: Sztuka Przetrwania (1), Wiedza o Świecie (1), Zastraszanie (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\nUkrycie (1), Wytrzymałość (1), Unik (1)\n\nUmiejętności zaawansowane: Mistrzostwo Broni Białej (1), Sztuka Magiczna (1)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina, skóra"
+        "Dostępny typ pancerza": "tkanina, skóra",
+        "Cechy": "+2 AGY, +2 SPT, +2 STA"
       }
     },
     {
@@ -85,9 +92,10 @@
       "kind": "class",
       "name": "Szaman",
       "page": 54,
-      "text": "Dostępny typ pancerza: tkanina, skóra, lekki\nEkwipunek początkowy:\n- Maczuga dwuręczna lub Topór jednoręczny + Talizman wody [talizman] (+1 Energii, 0,25 j.),\n- Napierśnik [lekki, tułów]\n- prowiant na 5 dni\n\nCechy: +2 WS, +2 INT, +2 SPT\nZdolności:\n- „Pocisk Błyskawic” (aktywna)\n- „Moc Duchów” (pasywna)\n\nUmiejętności podstawowe:\nWiedza o Świecie (1), Sztuka Przetrwania (1), Mistycyzm (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nUnik (1), Parada (1), Wyczucie Aury (1)\n\nUmiejętności zaawansowane:\nMistrzostwo Broni Białej (1), Sztuka Magiczna (1)",
+      "text": "Ekwipunek początkowy:\n- Maczuga dwuręczna lub Topór jednoręczny + Talizman wody [talizman] (+1 Energii, 0,25 j.),\n- Napierśnik [lekki, tułów]\n- prowiant na 5 dni\n\nZdolności:\n- „Pocisk Błyskawic” (aktywna)\n- „Moc Duchów” (pasywna)\n\nUmiejętności podstawowe: Wiedza o Świecie (1), Sztuka Przetrwania (1), Mistycyzm (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: Unik (1), Parada (1), Wyczucie Aury (1)\n\nUmiejętności zaawansowane: Mistrzostwo Broni Białej (1), Sztuka Magiczna (1)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina, skóra, lekki"
+        "Dostępny typ pancerza": "tkanina, skóra, lekki",
+        "Cechy": "+2 WS, +2 INT, +2 SPT"
       }
     },
     {
@@ -95,9 +103,10 @@
       "kind": "class",
       "name": "Czarnoksiężnik",
       "page": 55,
-      "text": "Dostępny typ pancerza: tkanina\nEkwipunek początkowy:\n- Kostur\n- Serce Impa [talizman] (+2 Życia, +2 losowej statystyki, 0,25 j.)\n- Fiolka z krwią Eredara [zużywalne, 0,25 j.] (zwiększa szansę na sukces twoich zdolności o 20 i ich obrażenia o 2 na 5 tur)\n- prowiant na 4 dni\n\nCechy: +2 INT, +2 SPT, +2 STA lub +2 CHA\nZdolności:\n- „Pocisk Chaosu” (aktywna) lub „Demoniczny Pocisk” (aktywna)\n\nUmiejętności podstawowe:\nMistycyzm (1), Wiedza o Świecie (1), Blefowanie(1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nWyczucie Aury (1), Wytrzymałość (1), Ukrycie (1)\n\nUmiejętności zaawansowane:\nSztuka Magiczna (1 i 2)",
+      "text": "Ekwipunek początkowy:\n- Kostur\n- Serce Impa [talizman] (+2 Życia, +2 losowej statystyki, 0,25 j.)\n- Fiolka z krwią Eredara [zużywalne, 0,25 j.] (zwiększa szansę na sukces twoich zdolności o 20 i ich obrażenia o 2 na 5 tur)\n- prowiant na 4 dni\n\nZdolności:\n- „Pocisk Chaosu” (aktywna) lub „Demoniczny Pocisk” (aktywna)\n\nUmiejętności podstawowe: Mistycyzm (1), Wiedza o Świecie (1), Blefowanie(1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: Wyczucie Aury (1), Wytrzymałość (1), Ukrycie (1)\n\nUmiejętności zaawansowane:\n\nSztuka Magiczna (1 i 2)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina"
+        "Dostępny typ pancerza": "tkanina",
+        "Cechy": "+2 INT, +2 SPT, +2 STA lub +2 CHA"
       }
     },
     {
@@ -105,9 +114,10 @@
       "kind": "class",
       "name": "Mag",
       "page": 55,
-      "text": "Dostępny typ pancerza: tkanina\nEkwipunek początkowy:\n- Kostur\n- 1x Mniejsza Mikstura Energii (0,25 j.)\n- Szata [tkanina, tułów]\n- prowiant na 4 dni\n\nCechy: +3 INT, +3 SPT\nZdolności:\n- „Kula Ognia” (aktywna) lub „Lodowy Pocisk” (aktywna)\n- „Błysk” (aktywna)\n\nUmiejętności podstawowe:\nMistycyzm (1), Przekonywanie & Dyplomacja (1), Wiedza o Świecie (1), Zbieranie Informacji (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nWyczucie Aury (1), Koncentracja (1)\n\nUmiejętności zaawansowane:\nSztuka Magiczna (1 i 2)",
+      "text": "Ekwipunek początkowy:\n- Kostur\n- 1x Mniejsza Mikstura Energii (0,25 j.)\n- Szata [tkanina, tułów]\n- prowiant na 4 dni\n\nZdolności:\n- „Kula Ognia” (aktywna) lub „Lodowy Pocisk” (aktywna)\n- „Błysk” (aktywna)\n\nUmiejętności podstawowe: Mistycyzm (1), Przekonywanie & Dyplomacja (1), Wiedza o Świecie (1), Zbieranie Informacji (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\nWyczucie Aury (1), Koncentracja (1)\n\nUmiejętności zaawansowane:\n\nSztuka Magiczna (1 i 2)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina"
+        "Dostępny typ pancerza": "tkanina",
+        "Cechy": "+3 INT, +3 SPT"
       }
     },
     {
@@ -115,9 +125,10 @@
       "kind": "class",
       "name": "Majster",
       "page": 56,
-      "text": "Dostępny typ pancerza: tkanina, skóra\nEkwipunek początkowy:\n- Młot dwuręczny lub broń palna dwuręczna + 30 pocisków wraz z prochem\n- Skórzana Kurtka [skóra, tułów]\n- 8 j. Żótego Prochu\n- Części o wartości 50 srebra\n- prowiant na 4 dni\n\nCechy: +3 AGY, +3 INT\nZdolności:\n- „Zawodowy Inżynier” (pasywna)\n- „Złom” (pasywna/aktywna)\n- „Genialny Strzał” (aktywna) lub „Cios Techniczny” (aktywna)\n\nUmiejętności podstawowe:\nMajsterkowanie (1 i 2), Wiedza o Świecie (1), + 3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\nWytrzymałość (1), Koncentracja (1)\n\nUmiejętności zaawansowane:\nMistrzostwo Broni Białej (1), Mistrzostwo Broni Strzeleckiej (1)",
+      "text": "Ekwipunek początkowy:\n- Młot dwuręczny lub broń palna dwuręczna + 30 pocisków wraz z prochem\n- Skórzana Kurtka [skóra, tułów]\n- 8 j. Żótego Prochu\n- Części o wartości 50 srebra\n- prowiant na 4 dni\n\nZdolności:\n- „Zawodowy Inżynier” (pasywna)\n- „Złom” (pasywna/aktywna)\n- „Genialny Strzał” (aktywna) lub „Cios Techniczny” (aktywna)\n\nUmiejętności podstawowe: Majsterkowanie (1 i 2), Wiedza o Świecie (1), + 3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\nWytrzymałość (1), Koncentracja (1)\n\nUmiejętności zaawansowane: Mistrzostwo Broni Białej (1), Mistrzostwo Broni Strzeleckiej (1)",
       "fields": {
-        "Dostępny typ pancerza": "tkanina, skóra"
+        "Dostępny typ pancerza": "tkanina, skóra",
+        "Cechy": "+3 AGY, +3 INT"
       }
     },
     {

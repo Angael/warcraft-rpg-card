@@ -320,7 +320,7 @@
       "name": "Lustrzane Odbicia",
       "page": 118,
       "parentId": "pathLevel:mnich:droga_ostrza:15",
-      "text": "Przemieszczasz się o 2j. (nie generuje ataków okazji) tworząc w nowej lokacji 3 Lustrzane Odbicia swojej postaci, w promieniu 2j. od siebie. Powidoki są dla wrogów niemożliwe do odróżnienia i poruszają się w tym samym czasie co mnich, sojusznicy są jednak w stanie rozpoznać właściwą wersję. Odbicia zawsze pozostają w zasięgu 2j. od ciebie, odwzorowując akcje i obierając te same cele ataków. Wróg jest w stanie wykryć, która wersja jest prawdziwa, o ile ma „Wyczucie Aury (3)” i zda test z modyfikatorem -10 (automatyczny). Odbicia utrzymują się przez okres 3 tur (począwszy od tury kolejnej). Można użyć raz na 5 tur. [Typ: translokacja; Czas rzucania: 1 tura; Koszt: 5 Energii; Szansa: 91%]",
+      "text": "Przemieszczasz się o 2j. (nie generuje ataków okazji) tworząc w nowej lokacji 3 Lustrzane Odbicia swojej postaci, w promieniu 2j. od siebie. Powidoki są dla wrogów niemożliwe do odróżnienia i poruszają się w tym samym czasie co mnich, sojusznicy są jednak w stanie rozpoznać właściwą wersję. Odbicia zawsze pozostają w zasięgu 2j. od ciebie, odwzorowując akcje i obierając te same cele ataków. Wróg jest w stanie wykryć, która wersja jest prawdziwa, o ile ma „Wyczucie Aury (3)” i zda test z modyfikatorem -10 (automatyczny). Odbicia utrzymują się przez okres 3 tur (począwszy od tury kolejnej). Można użyć raz na 5 tur.",
       "classPathId": "classPath:mnich:droga_ostrza",
       "level": 15,
       "fields": {
@@ -620,7 +620,7 @@
       "name": "„Strefa Zakazana”",
       "page": 119,
       "parentId": "pathLevel:mnich:droga_rownowagi:15",
-      "text": "tworzy na obszarze rozbłysku strefę, której nie mogą przekroczyć wrogowie. Wrogowie aktualnie znajdujący się w strefie zostają poza nią odepchnięci. Strefa utrzymuje się przez 3 tury. Można użyć z sukcesem raz na godzinę. [Koszt: 3 Energii; Czas rzucania: darmowa; Szansa: UM + 15]",
+      "text": "tworzy na obszarze rozbłysku strefę, której nie mogą przekroczyć wrogowie. Wrogowie aktualnie znajdujący się w strefie zostają poza nią odepchnięci. Strefa utrzymuje się przez 3 tury. Można użyć z sukcesem raz na godzinę.",
       "classPathId": "classPath:mnich:droga_rownowagi",
       "level": 15,
       "fields": {
@@ -635,7 +635,7 @@
       "name": "„Strefa bez wyjścia”",
       "page": 119,
       "parentId": "pathLevel:mnich:droga_rownowagi:15",
-      "text": "tworzy w promieniu 4,5 jednostki od Mnicha strefę, której wrogowie nie mogą opuścić. Strefa utrzymuje się przez 3 tury lub do momentu, kiedy sam Mnich ją opuści. Nowi wrogowie mogą wejść do strefy. Można użyć z sukcesem raz na godzinę. [Koszt: 3 Energii; Czas rzucania: darmowa; Szansa: UM + 10]",
+      "text": "tworzy w promieniu 4,5 jednostki od Mnicha strefę, której wrogowie nie mogą opuścić. Strefa utrzymuje się przez 3 tury lub do momentu, kiedy sam Mnich ją opuści. Nowi wrogowie mogą wejść do strefy. Można użyć z sukcesem raz na godzinę.",
       "classPathId": "classPath:mnich:droga_rownowagi",
       "level": 15,
       "fields": {
@@ -1163,7 +1163,7 @@
       "name": "Fala",
       "page": 122,
       "parentId": "pathLevel:mnich:droga_piesci:4",
-      "text": "jeśli w ciągu tury zużyłeś przynajmniej 3 Energii, na jej koniec generujesz 1 ładunek Fali. Możesz posiadać maksymalnie 6 ładunków Fali. Punkty Fali zanikają w ciągu minuty po walce. Możesz zużyć Fali, by uzyskać poniższe efekty: o „Regeneracja” – przywracasz sobie 1d6+1/15 STA punktów Życia. Koszt: 3 ładunki Fali o „Uderzenie” – wykonujesz dodatkowy darmowy atak podstawowy. Koszt: 3 ładunki Fali o „Olśnienie” – przywracasz sobie 1d4+1/20 SPT punktów Energii. Koszt: 3 ładunki Fali",
+      "text": "jeśli w ciągu tury zużyłeś przynajmniej 3 Energii, na jej koniec generujesz 1 ładunek Fali. Możesz posiadać maksymalnie 6 ładunków Fali. Punkty Fali zanikają w ciągu minuty po walce. Możesz zużyć Fali, by uzyskać poniższe efekty:\n- „Regeneracja” – przywracasz sobie 1d6+1/15 STA punktów Życia. Koszt: 3 ładunki Fali\n- „Uderzenie” – wykonujesz dodatkowy darmowy atak podstawowy. Koszt: 3 ładunki Fali\n- „Olśnienie” – przywracasz sobie 1d4+1/20 SPT punktów Energii. Koszt: 3 ładunki Fali",
       "classPathId": "classPath:mnich:droga_piesci",
       "level": 4
     },
@@ -1375,7 +1375,7 @@
       "name": "Przerwa",
       "page": 123,
       "parentId": "pathLevel:mnich:droga_ziol:4",
-      "text": "przy użyciu zdolności „Medytacja” możesz wybrać 1 poniższy dodatkowy efekt: o „Dla Zdrowia” – zapewniasz dodatkowe 3 maksymalne punkty Życia do końca dnia. o „Dla Umysłu” – zapewniasz 2 dodatkowe maksymalne punkty Energii o wartości do końca dnia. o „Dla Siły” – zapewniasz +1 do pierwszych obrażeń zadawanych w walce do końca dnia. Przy awansie na poziom 13 bonusy podwajają się a na poziomie 19 potrajają się.",
+      "text": "przy użyciu zdolności „Medytacja” możesz wybrać 1 poniższy dodatkowy efekt:\n- „Dla Zdrowia” – zapewniasz dodatkowe 3 maksymalne punkty Życia do końca dnia.\n- „Dla Umysłu” – zapewniasz 2 dodatkowe maksymalne punkty Energii o wartości do końca dnia.\n- „Dla Siły” – zapewniasz +1 do pierwszych obrażeń zadawanych w walce do końca dnia. Przy awansie na poziom 13 bonusy podwajają się a na poziomie 19 potrajają się.",
       "classPathId": "classPath:mnich:droga_ziol",
       "level": 4
     },
@@ -1667,7 +1667,7 @@
       "name": "Strefa Zen",
       "page": 124,
       "parentId": "pathLevel:mnich:droga_pokoju:22",
-      "text": "tworzysz magiczną strefę na 2 tury, która przytłacza agresywne jednostki. Jeśli istota znajdzie się w strefie, przed pierwszą wykonaną akcją zadającą obrażenia musi wykonać test na Ogłuszenie (20). Następnie staje się odporna na ten efekt. W strefie nie można zadać obrażeń krytycznych. Można użyć raz na dzień. [typ: natychmiastowe, obszarowe (40) – postać musi znajdować się w centrum obszaru; czas rzucania: 1 tura; koszt: 5 Energii, 2 Punkty Przygotowania]",
+      "text": "tworzysz magiczną strefę na 2 tury, która przytłacza agresywne jednostki. Jeśli istota znajdzie się w strefie, przed pierwszą wykonaną akcją zadającą obrażenia musi wykonać test na Ogłuszenie (20). Następnie staje się odporna na ten efekt. W strefie nie można zadać obrażeń krytycznych. Można użyć raz na dzień.",
       "classPathId": "classPath:mnich:droga_pokoju",
       "level": 22,
       "fields": {
@@ -1693,7 +1693,7 @@
       "name": "Poczęstunek",
       "page": 124,
       "parentId": "pathLevel:mnich:droga_pokoju:4",
-      "text": "wręczasz wybranemu wrogowi prowiant na 0,25 dnia, by nie wywoływać dla niego Ataków Okazji w tej turze. Możesz wykonać darmowy rzut na „Przekonywanie & Dyplomację”. Jeśli zdasz z 3 stopniami sukcesu, szanse na sukces akcji i reakcji wroga zmniejszają się o 5+1/5 poziomu, do czasu pozbycia się prowiantu. Wróg może upuścić prowiant jako darmową akcję. Akcja nie działa na Konstrukty. [typ: inne; zasięg: dotyk; koszt: 2 Energii; czas rzucania: 0,5 tury]",
+      "text": "wręczasz wybranemu wrogowi prowiant na 0,25 dnia, by nie wywoływać dla niego Ataków Okazji w tej turze. Możesz wykonać darmowy rzut na „Przekonywanie & Dyplomację”. Jeśli zdasz z 3 stopniami sukcesu, szanse na sukces akcji i reakcji wroga zmniejszają się o 5+1/5 poziomu, do czasu pozbycia się prowiantu. Wróg może upuścić prowiant jako darmową akcję. Akcja nie działa na Konstrukty.",
       "classPathId": "classPath:mnich:droga_pokoju",
       "level": 4,
       "fields": {
@@ -1768,7 +1768,7 @@
       "name": "Burza, Ziemia i Ogień",
       "page": 125,
       "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:1",
-      "text": "możesz podzielić się na 3 części – esencję Burzy, Ziemi i Ognia, które będą liczyć się jako osobne istoty, według spisanych zasad. Podczas użycia zdolności, wybierz jedną z esencji, która będzię główną. Esencje poboczne są twoimi kopiami poza posiadaniem: 10 Życia, 4 Energii i brakiem Pancerza. Życie i Energia esencji wzrastają z poziomem. Obrażenia, leczenie i osłony wszystkich Esencji są zmniejszone o połowę. Rozdzielenie trwa maksymalnie 10 tur. Esencja główna może wchłonąć esencje poboczne [0,5 tury, pewne] i się scalić. [typ: przywołanie; czas rzucania: 1 tura; koszt: 3 Energii; Szansa: pewne]",
+      "text": "możesz podzielić się na 3 części – esencję Burzy, Ziemi i Ognia, które będą liczyć się jako osobne istoty, według spisanych zasad. Podczas użycia zdolności, wybierz jedną z esencji, która będzię główną. Esencje poboczne są twoimi kopiami poza posiadaniem: 10 Życia, 4 Energii i brakiem Pancerza. Życie i Energia esencji wzrastają z poziomem. Obrażenia, leczenie i osłony wszystkich Esencji są zmniejszone o połowę. Rozdzielenie trwa maksymalnie 10 tur. Esencja główna może wchłonąć esencje poboczne [0,5 tury, pewne] i się scalić.",
       "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
       "level": 1,
       "fields": {
@@ -2190,7 +2190,7 @@
       "name": "Beknięcie Smoka",
       "page": 126,
       "parentId": "pathLevel:mnich:droga_plomienia:21",
-      "text": "możesz zionąć wielkim płomieniem, raniąc wszystkie cele w linii. Obrażenia i zasięg tej zdolności zwiększają się o 1 za każdy 1 litr gorzałki wykorzystany na zdolności w tej walce. Każde użycie „Antałka” i „Szybkiego Łyku” zmniejsza koszt użycia o 1 Energii. [typ: pocisk, przeszycie; Obrażenia: 1d12+1/10 STA [Ogień]; Czas rzucania: 1 tura; Koszt: 8 Energii, 0,2 litra gorzałki; Zasięg: 6 j.]",
+      "text": "możesz zionąć wielkim płomieniem, raniąc wszystkie cele w linii. Obrażenia i zasięg tej zdolności zwiększają się o 1 za każdy 1 litr gorzałki wykorzystany na zdolności w tej walce. Każde użycie „Antałka” i „Szybkiego Łyku” zmniejsza koszt użycia o 1 Energii.",
       "classPathId": "classPath:mnich:droga_plomienia",
       "level": 21,
       "fields": {

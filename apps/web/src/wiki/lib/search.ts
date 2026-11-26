@@ -179,10 +179,24 @@ export function highlightRanges(
   query: string,
 ): Array<[number, number]> {
   const folded = foldPreservingLength(text);
+  const taken = new Uint8Array(folded.length);
   const out: Array<[number, number]> = [];
-  for (const t of normalize(query).split(/\s+/).filter(Boolean)) {
-    const i = folded.indexOf(t);
-    if (i >= 0) out.push([i, i + t.length]);
+  const isWordStart = (i: number) =>
+    i === 0 || !/[\p{L}\p{N}]/u.test(folded[i - 1]);
+  // Longest tokens first so short ones ("z") can't steal a spot inside a longer word.
+  const tokens = [
+    ...new Set(normalize(query).split(/\s+/).filter(Boolean)),
+  ].sort((a, b) => b.length - a.length);
+  for (const t of tokens) {
+    const hits: number[] = [];
+    for (let i = folded.indexOf(t); i >= 0; i = folded.indexOf(t, i + 1)) {
+      if (!taken.subarray(i, i + t.length).some(Boolean)) hits.push(i);
+    }
+    // Prefer word-start matches; tokens of 1–2 chars only ever match at a word start.
+    const i = hits.find(isWordStart) ?? (t.length > 2 ? hits[0] : undefined);
+    if (i === undefined) continue;
+    taken.fill(1, i, i + t.length);
+    out.push([i, i + t.length]);
   }
   return out.sort((a, b) => a[0] - b[0]);
 }

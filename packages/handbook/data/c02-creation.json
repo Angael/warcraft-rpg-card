@@ -44,7 +44,10 @@
       "name": "Krok piąty: Ustalanie statystyk",
       "page": 15,
       "pageEnd": 16,
-      "text": "Życie: 1/5 STA + poziom x STA / 20 + 8 (mały*) lub 10 (średni*) lub 12 (duży*)\nTrafienie Krytyczne: 10+1/5 PER %\nObrażenia Krytyczne: 150% obrażeń (x1,5)\nEnergia: 1/5 SPT + poziom x SPT / 50 +4\nBazowe Umiejętności Magiczne (BUM): zależne od klasy (tabelka)\nUmiejętności Magiczne (UM): BUM + Sztuka Magiczna (SM) + dodatkowe modyfikatory (np. korzystanie z Kostura)\nWspółczynnik Doświadczenia: 100+1/5 INT %\nSzybkość: 1/5 AGY\nRuch: 1+1/10 AGY\nSzarża: 3+1/10 AGY\nBieg: 4+1/5 AGY\nZasięg Strzału: 6+1/10 PER\nZasięg Rzutu: 5+1/20 STR\nKondycja: 2+1/5 STA\nObciążenie: 1/5 STR+1/10 STA + 1 (mały*) lub 3 (średni*) lub 5 (duży*)\nOdwaga: 20+poziom+1/2 SPT\nSzansa na Umiejętności Podstawowe: 15+1/2 cechy + odpowiedni modyfikator\nSzansa na Umiejętności Bitewne: 10+1/2 Cechy + odpowiedni modyfikator\nSzansa na trafienie bronią wręcz: Ranga MBB (Mistrzostwo Broni Białej) x 10 + WS\nSzansa na trafienie bronią dystansową: Ranga MBS (Mistrzostwo Broni Strzeleckiej) x 10 + BS\nPunkty Przygotowania: 1+1/20 CHA\nPunkty Przeznaczenia: 3\n* - Zależne od rozmiaru postaci (według rasy)"
+      "text": "**Życie**: 1/5 STA + poziom x STA / 20 + 8 (mały*) lub 10 (średni*) lub 12 (duży*)\n\n**Trafienie Krytyczne**: 10+1/5 PER %\n\n**Obrażenia Krytyczne**: 150% obrażeń (x1,5)\n\n**Energia**: 1/5 SPT + poziom x SPT / 50 +4\n\n**Bazowe Umiejętności Magiczne (BUM)**: zależne od klasy (tabelka)\n\n**Umiejętności Magiczne (UM)**: BUM + Sztuka Magiczna (SM) + dodatkowe modyfikatory (np. korzystanie z Kostura)\n\n**Współczynnik Doświadczenia**: 100+1/5 INT %\n\n**Szybkość**: 1/5 AGY\n\n**Ruch**: 1+1/10 AGY\n\n**Szarża**: 3+1/10 AGY\n\n**Bieg**: 4+1/5 AGY\n\n**Zasięg Strzału**: 6+1/10 PER\n\n**Zasięg Rzutu**: 5+1/20 STR\n\n**Kondycja**: 2+1/5 STA\n\n**Obciążenie**: 1/5 STR+1/10 STA + 1 (mały*) lub 3 (średni*) lub 5 (duży*)\n\n**Odwaga**: 20+poziom+1/2 SPT\n\n**Szansa na Umiejętności Podstawowe**: 15+1/2 cechy + odpowiedni modyfikator\n\n**Szansa na Umiejętności Bitewne**: 10+1/2 Cechy + odpowiedni modyfikator\n\n**Szansa na trafienie bronią wręcz**: Ranga MBB (Mistrzostwo Broni Białej) x 10 + WS\n\n**Szansa na trafienie bronią dystansową**: Ranga MBS (Mistrzostwo Broni Strzeleckiej) x 10 + BS\n\n**Punkty Przygotowania**: 1+1/20 CHA\n\n**Punkty Przeznaczenia**: 3\n\n* - Zależne od rozmiaru postaci (według rasy)",
+      "refs": [
+        "table:tabela_bazowych_umiejetnosci_magicznych_bum"
+      ]
     },
     {
       "id": "rule:tworzenie_postaci:krok_szosty_rozdanie_punktow_umiejetnosci",
@@ -58,7 +61,10 @@
       "kind": "rule",
       "name": "Poziom postaci",
       "page": 17,
-      "text": "Każda postać zaczyna na poziomie 1. Co określoną poniżej ilość punktów doświadczenia, postać awansuje na wyższy poziom. Koszt awansu na dany poziom to 25 + (numer poziomu X 25)."
+      "text": "Każda postać zaczyna na poziomie 1. Co określoną poniżej ilość punktów doświadczenia, postać awansuje na wyższy poziom. Koszt awansu na dany poziom to 25 + (numer poziomu X 25).",
+      "refs": [
+        "table:doswiadczenie_wymagane_do_awansu"
+      ]
     },
     {
       "id": "table:doswiadczenie_wymagane_do_awansu",
@@ -178,7 +184,8 @@
         "awansu",
         "tabela",
         "zasady"
-      ]
+      ],
+      "parentId": "rule:rozwoj_postaci:poziom_postaci"
     },
     {
       "id": "rule:rozwoj_postaci:awans_na_wyzszy_poziom",
@@ -192,7 +199,10 @@
       "kind": "rule",
       "name": "Rozwój cech",
       "page": 18,
-      "text": "Każdą z cech można rozwinąć cztery razy, podnosząc wartość tej cechy o 5."
+      "text": "Każdą z cech można rozwinąć cztery razy, podnosząc wartość tej cechy o 5.",
+      "refs": [
+        "table:koszt_rozwoju_cech"
+      ]
     },
     {
       "id": "table:koszt_rozwoju_cech",
@@ -228,14 +238,18 @@
         "cech",
         "tabela",
         "zasady"
-      ]
+      ],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:rozwoj_cech"
     },
     {
       "id": "rule:wydawanie_punktow_umiejetnosci:umiejetnosc_podstawowa",
       "kind": "rule",
       "name": "Wykupienie umiejętności podstawowej",
       "page": 18,
-      "text": "Każda umiejętność podstawowa ma pięć poziomów."
+      "text": "Każda umiejętność podstawowa ma pięć poziomów.",
+      "refs": [
+        "table:wykupienie_umiejetnosci_podstawowej"
+      ]
     },
     {
       "id": "table:wykupienie_umiejetnosci_podstawowej",
@@ -281,14 +295,18 @@
         "podstawowej",
         "tabela",
         "zasady"
-      ]
+      ],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:umiejetnosc_podstawowa"
     },
     {
       "id": "rule:wydawanie_punktow_umiejetnosci:umiejetnosc_bitewna",
       "kind": "rule",
       "name": "Wykupienie umiejętności bitewnej",
       "page": 18,
-      "text": "Każda umiejętność bitewna ma trzy poziomy."
+      "text": "Każda umiejętność bitewna ma trzy poziomy.",
+      "refs": [
+        "table:wykupienie_umiejetnosci_bitewnej"
+      ]
     },
     {
       "id": "table:wykupienie_umiejetnosci_bitewnej",
@@ -324,14 +342,18 @@
         "bitewnej",
         "tabela",
         "zasady"
-      ]
+      ],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:umiejetnosc_bitewna"
     },
     {
       "id": "rule:wydawanie_punktow_umiejetnosci:umiejetnosc_zaawansowana",
       "kind": "rule",
       "name": "Wykupienie umiejętności zaawansowanej",
       "page": 18,
-      "text": "Każda umiejętność zaawansowana ma trzy poziomy."
+      "text": "Każda umiejętność zaawansowana ma trzy poziomy.",
+      "refs": [
+        "table:wykupienie_umiejetnosci_zaawansowanej"
+      ]
     },
     {
       "id": "table:wykupienie_umiejetnosci_zaawansowanej",
@@ -367,14 +389,18 @@
         "zaawansowanej",
         "tabela",
         "zasady"
-      ]
+      ],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:umiejetnosc_zaawansowana"
     },
     {
       "id": "rule:wydawanie_punktow_umiejetnosci:zdolnosci",
       "kind": "rule",
       "name": "Wykupienie zdolności",
       "page": 18,
-      "text": "Każda zdolność jest przypisana do jednego z trzech kręgów."
+      "text": "Każda zdolność jest przypisana do jednego z trzech kręgów.",
+      "refs": [
+        "table:wykupienie_zdolnosci"
+      ]
     },
     {
       "id": "table:wykupienie_zdolnosci",
@@ -410,7 +436,8 @@
         "tabela",
         "zasady",
         "efekty"
-      ]
+      ],
+      "parentId": "rule:wydawanie_punktow_umiejetnosci:zdolnosci"
     },
     {
       "id": "rule:pomocnik_awansowania",

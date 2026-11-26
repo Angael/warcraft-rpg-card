@@ -8,7 +8,7 @@
       "kind": "supplement",
       "name": "Księgi zaawansowane",
       "page": 399,
-      "text": "Dostęp do poniższych ksiąg jest bazowo ograniczony dla większości klas – należy go najpierw otrzymać z konkretnego bonusu (np. ze ścieżki bądź z rozwiniętej Umiejętności Podstawowej).\n\nCzarna Księga Śmierci\nKsięga Magii Chaosu\nKsięga Tajemnic Alchemicznych\nKsięga Kucharska\nKsięga Kosmosu\nWielka Księga Grzybów\nKsięga Zaklinania\nKsięga Tarczownika\nKsięga Pojedynków\nKsięga Dominacji\nZakazana Księga Nekromancji\nKsięga Krwi\nKsięga Inskrypcji\nKsięga Paktów\nKsięga Moczarów\nKsięga Zmierzchu\nKsięga Technologii\nKsięga Harpunnika\nKsięga Manewrów Jeździeckich"
+      "text": "Dostęp do poniższych ksiąg jest bazowo ograniczony dla większości klas – należy go najpierw otrzymać z konkretnego bonusu (np. ze ścieżki bądź z rozwiniętej Umiejętności Podstawowej).\n\nCzarna Księga Śmierci Księga Magii Chaosu Księga Tajemnic Alchemicznych Księga Kucharska Księga Kosmosu Wielka Księga Grzybów Księga Zaklinania Księga Tarczownika Księga Pojedynków Księga Dominacji Zakazana Księga Nekromancji Księga Krwi Księga Inskrypcji Księga Paktów Księga Moczarów Księga Zmierzchu Księga Technologii Księga Harpunnika Księga Manewrów Jeździeckich"
     },
     {
       "id": "abilitySchool:czarna_ksiega_smierci",
@@ -63,9 +63,13 @@
       "name": "Oczy Ciemności",
       "page": 400,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
-      "text": "[Brak kosztu PU; Wymagania: poziom 7] Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa. Typ: wzmocnienie Koszt: 1 Energii, wstrzymuje bazową regenerację Energii Czas rzucania: 0,5 tury Szansa: pewne",
+      "text": "Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa. Typ: wzmocnienie Koszt: 1 Energii, wstrzymuje bazową regenerację Energii Czas rzucania: 0,5 tury Szansa: pewne",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "puCost": 0,
+      "requirements": [
+        "poziom 7"
+      ]
     },
     {
       "id": "ability:czarna_ksiega_smierci:ozywienie_zwlok",
@@ -93,9 +97,13 @@
       "name": "Mroczna Sztuka Kontroli Zmarłych",
       "page": 401,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
-      "text": "[Brak kosztu PU; Wymagania: poziom 5, zdolność „Ożywienie zwłok (aktywna)”]\n\nZyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Rycerz Śmierci jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Rycerza Śmierci jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
+      "text": "Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Rycerz Śmierci jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Rycerza Śmierci jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0,
+      "requirements": [
+        "poziom 5, zdolność „Ożywienie zwłok (aktywna)”"
+      ]
     },
     {
       "id": "ability:czarna_ksiega_smierci:walka_oburacz",
@@ -173,10 +181,13 @@
       "name": "Wir Śmierci",
       "page": 402,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
-      "text": "[Wymagania: zdolność „Walka oburącz”; STR >= 35]\n\nModyfikator obrażeń twoich ataków bronią jednoręczną do walki wręcz korzystającej z Siły rośnie do +1/15 STR [zamiast być równy +1/20 STR]. Jeśli korzystasz z dwóch broni jednoręcznych, możesz zwiększyć koszt Ciosu Krzyżowca o 2 Energii, by ten objął swoim efektem ataki obiema z broni.",
+      "text": "Modyfikator obrażeń twoich ataków bronią jednoręczną do walki wręcz korzystającej z Siły rośnie do +1/15 STR [zamiast być równy +1/20 STR]. Jeśli korzystasz z dwóch broni jednoręcznych, możesz zwiększyć koszt Ciosu Krzyżowca o 2 Energii, by ten objął swoim efektem ataki obiema z broni.",
       "circle": 1,
       "activation": "pasywna",
-      "puCost": 1
+      "puCost": 1,
+      "requirements": [
+        "zdolność „Walka oburącz”; STR >= 35"
+      ]
     },
     {
       "id": "ability:czarna_ksiega_smierci:cios_rycerza_smierci",
@@ -217,10 +228,13 @@
       "name": "Natarcie Lodowca",
       "page": 403,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
-      "text": "[Wymagania: zdolności „Walka oburącz”, „Moc Mrozu”; umiejętność zaawansowana Sztuka Magiczna (2)]\n\nTrafienie pojedynczego wroga przy pomocy ataku podstawowego dwa razy w przeciągu tury (wykonane zostały rzuty na obrażenia), powoduje generację 1 ładunku „Lodowych Sopli”.",
+      "text": "Trafienie pojedynczego wroga przy pomocy ataku podstawowego dwa razy w przeciągu tury (wykonane zostały rzuty na obrażenia), powoduje generację 1 ładunku „Lodowych Sopli”.",
       "circle": 1,
       "activation": "pasywna",
-      "puCost": 1
+      "puCost": 1,
+      "requirements": [
+        "zdolności „Walka oburącz”, „Moc Mrozu”; umiejętność zaawansowana Sztuka Magiczna (2)"
+      ]
     },
     {
       "id": "ability:czarna_ksiega_smierci:nieczysta_aura",
@@ -289,9 +303,13 @@
       "name": "Wejrzenie w cienie",
       "page": 406,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
-      "text": "[Brak kosztu PU; Wymagania: >45 SPT] Zdolność pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa. Typ: wzmocnienie Zasięg: 15+1/20 PER Koszt: 1 Energii, wstrzymuje bazową regenerację Energii Czas rzucania: 0,5 tury Szansa: UM + 15",
+      "text": "Zdolność pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa. Typ: wzmocnienie Zasięg: 15+1/20 PER Koszt: 1 Energii, wstrzymuje bazową regenerację Energii Czas rzucania: 0,5 tury Szansa: UM + 15",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "puCost": 0,
+      "requirements": [
+        ">45 SPT"
+      ]
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:ozywienie_zwlok",
@@ -329,9 +347,13 @@
       "name": "Mroczna Sztuka Kontroli Zmarłych",
       "page": 407,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
-      "text": "[Brak kosztu PU; Wymagania: poziom 5, „Ożywienie zwłok (aktywna)”]\n\nZyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Nekromanta jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Nekromanty jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
+      "text": "Zyskujesz możliwość ożywienia zwłok w sposób alternatywny. Możesz sprawić, by zwłoki nie rozpadały się po upływie 10 minut, a zamiast tego utrzymywały się dopóki Nekromanta jest przytomny. Za każde przywołane w ten sposób Ożywione Zwłoki, maksymalna Energia Nekromanty jest zmniejszona o 2. Po zniszczeniu Ożywionych Zwłok, Maksymalna Energia wraca do normy, jednak Energia obecna pozostaje na swoim poziomie. Możesz kontrolować w ten sposób maksymalnie 1+1/5 poziomu Ożywionych Zwłok.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0,
+      "requirements": [
+        "poziom 5, „Ożywienie zwłok (aktywna)”"
+      ]
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:studnia_dusz",
@@ -409,7 +431,7 @@
       "name": "Filakterium",
       "page": 408,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
-      "text": "Mistrz Nekromancji może wytworzyć obiekt, który ochroni go przed wizją niechybnego zgonu. W momencie śmierci Nekromanty, zostanie od wskrzeszony jako potężny Lisz. Pojawi się w miejscu pozostawienia przez siebie Filakterium. Filakterium jest powiązane z duszą Nekromanty, aktywuje się niezależnie od dystansu dzielącego postać od obiektu, o ile oboje przebywają w tym samym wymiarze lub dusza Nekromanty nie zostanie pochwycona. Wykonanie Filakterium wymaga drogocennych składników: 2x Serce Magii/6x Magiczny Kryształ, przetopionego czystego złota (o wartości 25 złotych monet). Filakterium rozładowuje się przy aktywacji [można je doładować wykorzystując 1x Serce Magii/2x Magiczny Kryształ]. Obiekt ten waży 10 jednostek. Po wskrzeszeniu się przy pomocy Filakterium (po raz pierwszy), dotyka cię efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność pasywną [jeśli już umarłeś, tracisz zdolność „Nieumarły” i zyskujesz poniższą zdolność]:  „Lisz” – postać Lisza to jedynie szkielet, a więc nie posiada Żywotności (STA). Wszystkie testy i współczynniki, których składową jest Żywotność, opierają się zamiast tego na średniej wartości Charyzmy i Ducha (1/2 CHA + 1/2 SPT). Nie musi jeść, pić, spać, czy też oddychać, a spożywanie pokarmów nie przynosi żadnych korzyści. Zmniejsza zasięg Ruchu, Szarży i Biegu o 1. Jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, obrażenia zadawane przez twoje Istoty Przywołane rosną o 1. Dodatkowo, im dłużej jesteś Liszem, tym większą moc zyskujesz, Zyskujesz dodatkowe bonusy co kilka poziomów względem zyskania zdolności [„Awanse” na kolejne poziomy].  Przyzwyczajenie do ruchu eterycznego (2 Awanse): usuwa karę do zasięgów Ruchu, Szarży i Biegu zapewniają przez zdolność „Lisz”.  Generał Umarłych (4 Awanse): jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, zwiększa zasięg ruchów wszystkich twoich istot przywołanych o +1/+1/+3.  Arcylisz (6 Awansów): otrzymujesz jednorazowo +5 do dwóch wybranych Cech. Otrzymujesz jednorazowo +2 PU. Otrzymujesz dodatkowy bonus zależny od twojej klasy: - „Mistrz Potępionych” (Mag) – Ty, jak również wszystkie istoty przez Ciebie przywołane otrzymują +1 Odporności na Magię. Otrzymujesz zdolność „Sieć Myśli” oraz możliwość wyboru 2 innych zdolności 1-wszego poziomu z Księgi Cienia Kapłana. Możesz stale łączyć się w „Sieci Myśli” ze swoim Panem, niezależnie od odległości was dzielącej. - „Prawda Boga Śmierci” (Kapłan) – zdolności z Księgi Cieni Kapłana powodują wytworzenie 1 dodatkowego „Fragmentu Duszy”, jeśli zadały obrażenia przynajmniej 1 celowi. - „Tarcza Splugawionych Dusz” (Szaman) – jeśli użyjesz na sobie „Tarczy Dusz”, jej efekt nie kończy się, dopóki nie utracisz przytomności lub sam jej nie wyłączysz (0,5 tury, pewne). - „Wysłannik Krainy Cieni” (Druid) – wszyscy wrogowie w promieniu 25 j. mają szansę na sukces reakcji oraz Odwagę zmniejszone o 10. - „Herald Rozkładu” (Czarnoksiężnik) – zwiększa obrażenia i bonus do obrażeń „Niestabilności Dusz” odpowiednio do 4d4 oraz 3+1/20 INT. „Wir Krainy Cieni”może zostać teraz użyty raz na 3 tury, a w przypadku porażki można użyć w kolejnej turze.",
+      "text": "Mistrz Nekromancji może wytworzyć obiekt, który ochroni go przed wizją niechybnego zgonu. W momencie śmierci Nekromanty, zostanie od wskrzeszony jako potężny Lisz. Pojawi się w miejscu pozostawienia przez siebie Filakterium. Filakterium jest powiązane z duszą Nekromanty, aktywuje się niezależnie od dystansu dzielącego postać od obiektu, o ile oboje przebywają w tym samym wymiarze lub dusza Nekromanty nie zostanie pochwycona. Wykonanie Filakterium wymaga drogocennych składników: 2x Serce Magii/6x Magiczny Kryształ, przetopionego czystego złota (o wartości 25 złotych monet). Filakterium rozładowuje się przy aktywacji [można je doładować wykorzystując 1x Serce Magii/2x Magiczny Kryształ]. Obiekt ten waży 10 jednostek. Po wskrzeszeniu się przy pomocy Filakterium (po raz pierwszy), dotyka cię efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność pasywną [jeśli już umarłeś, tracisz zdolność „Nieumarły” i zyskujesz poniższą zdolność]: \n- „Lisz” – postać Lisza to jedynie szkielet, a więc nie posiada Żywotności (STA). Wszystkie testy i współczynniki, których składową jest Żywotność, opierają się zamiast tego na średniej wartości Charyzmy i Ducha (1/2 CHA + 1/2 SPT). Nie musi jeść, pić, spać, czy też oddychać, a spożywanie pokarmów nie przynosi żadnych korzyści. Zmniejsza zasięg Ruchu, Szarży i Biegu o 1. Jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, obrażenia zadawane przez twoje Istoty Przywołane rosną o 1. Dodatkowo, im dłużej jesteś Liszem, tym większą moc zyskujesz, Zyskujesz dodatkowe bonusy co kilka poziomów względem zyskania zdolności [„Awanse” na kolejne poziomy]. \n- Przyzwyczajenie do ruchu eterycznego (2 Awanse): usuwa karę do zasięgów Ruchu, Szarży i Biegu zapewniają przez zdolność „Lisz”. \n- Generał Umarłych (4 Awanse): jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, zwiększa zasięg ruchów wszystkich twoich istot przywołanych o +1/+1/+3. \n- Arcylisz (6 Awansów): otrzymujesz jednorazowo +5 do dwóch wybranych Cech. Otrzymujesz jednorazowo +2 PU. Otrzymujesz dodatkowy bonus zależny od twojej klasy: - „Mistrz Potępionych” (Mag) – Ty, jak również wszystkie istoty przez Ciebie przywołane otrzymują +1 Odporności na Magię. Otrzymujesz zdolność „Sieć Myśli” oraz możliwość wyboru 2 innych zdolności 1-wszego poziomu z Księgi Cienia Kapłana. Możesz stale łączyć się w „Sieci Myśli” ze swoim Panem, niezależnie od odległości was dzielącej. - „Prawda Boga Śmierci” (Kapłan) – zdolności z Księgi Cieni Kapłana powodują wytworzenie 1 dodatkowego „Fragmentu Duszy”, jeśli zadały obrażenia przynajmniej 1 celowi. - „Tarcza Splugawionych Dusz” (Szaman) – jeśli użyjesz na sobie „Tarczy Dusz”, jej efekt nie kończy się, dopóki nie utracisz przytomności lub sam jej nie wyłączysz (0,5 tury, pewne). - „Wysłannik Krainy Cieni” (Druid) – wszyscy wrogowie w promieniu 25 j. mają szansę na sukces reakcji oraz Odwagę zmniejszone o 10. - „Herald Rozkładu” (Czarnoksiężnik) – zwiększa obrażenia i bonus do obrażeń „Niestabilności Dusz” odpowiednio do 4d4 oraz 3+1/20 INT. „Wir Krainy Cieni”może zostać teraz użyty raz na 3 tury, a w przypadku porażki można użyć w kolejnej turze.",
       "circle": 1,
       "activation": "pasywna",
       "puCost": 3
@@ -431,7 +453,7 @@
       "name": "Mroczne Wskrzeszenie",
       "page": 409,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
-      "text": "Opanowujesz do Perfekcji sztukę animacji ciał. Więzisz pierwotną Duszę użytkownika z powrotem w jego Ciele. Można dopłacić 1 jednostkę Pyłu Magicznego i zamknąć Dusze poległej istoty w innym ciele. Po wskrzeszeniu celu przy pomocy tej zdolności, dotyka go efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność (chyba, że posiada już zdolność „Wola Nieumarłego”, „Lisz” lub „Nieumarły Rycerz”):  „Wola Nieumarłego” – kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących Punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu. Typ: natychmiastowe Czas rzucania: 10 minut Koszt: 8 Energii, 1 Kryształ Magiczny Szansa: pewne",
+      "text": "Opanowujesz do Perfekcji sztukę animacji ciał. Więzisz pierwotną Duszę użytkownika z powrotem w jego Ciele. Można dopłacić 1 jednostkę Pyłu Magicznego i zamknąć Dusze poległej istoty w innym ciele. Po wskrzeszeniu celu przy pomocy tej zdolności, dotyka go efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność (chyba, że posiada już zdolność „Wola Nieumarłego”, „Lisz” lub „Nieumarły Rycerz”): \n- „Wola Nieumarłego” – kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących Punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu. Typ: natychmiastowe Czas rzucania: 10 minut Koszt: 8 Energii, 1 Kryształ Magiczny Szansa: pewne",
       "circle": 1,
       "activation": "aktywna",
       "puCost": 3
@@ -453,9 +475,13 @@
       "name": "Ożywiona Ręka",
       "page": 409,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
-      "text": "[Brak kosztu PU; Wymagania: „Ożywienie zwłok (aktywna)”]\n\nKiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii) przywołać dodatkowo Ożywioną Rękę, która będzie twoim wiernym przywołańcem rozmiaru małego. Ożywiona Ręka nie wlicza się do limitu „Ożywienia Zwłok”, jednak można posiadać przywołaną jedynie 1 rękę na raz. Ręka utrzymuje się do czasu jej zniszczenia, lub utraty przytomności/śmierci przywołującego.",
+      "text": "Kiedy przywołujesz Ożywione Zwłoki, możesz (za dopłatą 1 punktu Energii) przywołać dodatkowo Ożywioną Rękę, która będzie twoim wiernym przywołańcem rozmiaru małego. Ożywiona Ręka nie wlicza się do limitu „Ożywienia Zwłok”, jednak można posiadać przywołaną jedynie 1 rękę na raz. Ręka utrzymuje się do czasu jej zniszczenia, lub utraty przytomności/śmierci przywołującego.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0,
+      "requirements": [
+        "„Ożywienie zwłok (aktywna)”"
+      ]
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:kosciany_wierzchowiec",
@@ -491,9 +517,13 @@
       "name": "Ślad Duszy",
       "page": 410,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
-      "text": "[Brak kosztu PU; Wymagania: SPT >= 30, umiejętność podstawowa „Sztuka Przetrwania (2)”]\n\nAtaki i zdolności Łowcy Demonów ranią też duszę celu. Pozostawia po sobie ślad niczym krwawienia, który jest w stanie wyczuć Łowca Demonów, nawet z odległości wielu kilometrów. Tropienie celu, który był przez Ciebie zraniony w okresie do 7 dni staje się łatwiejsze. Szansa na sukces umiejętności rośnie o 1/2 SPT, lub SPT jeśli cel był demonem.",
+      "text": "Ataki i zdolności Łowcy Demonów ranią też duszę celu. Pozostawia po sobie ślad niczym krwawienia, który jest w stanie wyczuć Łowca Demonów, nawet z odległości wielu kilometrów. Tropienie celu, który był przez Ciebie zraniony w okresie do 7 dni staje się łatwiejsze. Szansa na sukces umiejętności rośnie o 1/2 SPT, lub SPT jeśli cel był demonem.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0,
+      "requirements": [
+        "SPT >= 30, umiejętność podstawowa „Sztuka Przetrwania (2)”"
+      ]
     },
     {
       "id": "ability:ksiega_magii_chaosu:walka_oburacz",
@@ -571,9 +601,12 @@
       "name": "Mrok z Wnętrza",
       "page": 411,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
-      "text": "[Wymagania: poziom 10]\n\nŁowca Demonów zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Mistrzostwo Zniszczenia – zwiększa szansę na trafienie krytyczne postaci o 3%, a jej Inteligencję (INT) o +4. Kiedy użyjesz z sukcesem zdolność typu „Pocisk” lub „Natychmiastowe” możesz dopłacić 2 punkty Energii i 1 Kondycji, by zwiększyć jej obrażenia o 1d4.  Mistrzostwo Cierpienia – zwiększa maksymalne Życie postaci o 10. Cele objęte twoją „Agonią” lub\n\n„Zepsuciem” zadają Ci obrażenia zmniejszone o 1 punkt (ze wszystkich źródeł) [jeśli cel jest objęty obydwoma efektami, wartość otrzymywanych obrażeń jest zmniejszona o 2].  Postrach Wirującej Otchłani – zwiększa Walkę Wręcz (WS) postaci o +3, a jej Umiejętności Magiczne (UM) o +5. Na początku walki możesz wydać 3 punkty Energii, by zwiększyć swoją Szybkość na czas jej trwania o +4.  Strzelec wyborowy – zwiększa Strzelectwo (BS) postaci o 4. Trafienie krytyczne strzału podstawowego skraca czas użycia kolejnej akcji „Celowanie” o 0,5 tury [skrócenie czasu użycia kumuluje się].  Mistrz Przetrwania – zwiększa Zręczność (AGY) postaci o 3. Utrata przytomności lub śmierć celu twojego ataku podstawowego w twojej turze pozwala wykonać natychmiastową, darmową akcję „Szarża” w cel w zasięgu, o koszcie Kondycji zwiększonym o 3.  Władca Bestii – zwiększa maksymalne Życie zwierzęcego towarzysza o 5. Po akcji „Szarża” lub „Bieg”, towarzysz otrzymuje dodatkową reakcję do wykorzystania do swojej następnej tury.",
+      "text": "Łowca Demonów zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego: \n- Mistrzostwo Zniszczenia – zwiększa szansę na trafienie krytyczne postaci o 3%, a jej Inteligencję (INT) o +4. Kiedy użyjesz z sukcesem zdolność typu „Pocisk” lub „Natychmiastowe” możesz dopłacić 2 punkty Energii i 1 Kondycji, by zwiększyć jej obrażenia o 1d4. \n- Mistrzostwo Cierpienia – zwiększa maksymalne Życie postaci o 10. Cele objęte twoją „Agonią” lub\n\n„Zepsuciem” zadają Ci obrażenia zmniejszone o 1 punkt (ze wszystkich źródeł) [jeśli cel jest objęty obydwoma efektami, wartość otrzymywanych obrażeń jest zmniejszona o 2]. \n- Postrach Wirującej Otchłani – zwiększa Walkę Wręcz (WS) postaci o +3, a jej Umiejętności Magiczne (UM) o +5. Na początku walki możesz wydać 3 punkty Energii, by zwiększyć swoją Szybkość na czas jej trwania o +4. \n- Strzelec wyborowy – zwiększa Strzelectwo (BS) postaci o 4. Trafienie krytyczne strzału podstawowego skraca czas użycia kolejnej akcji „Celowanie” o 0,5 tury [skrócenie czasu użycia kumuluje się]. \n- Mistrz Przetrwania – zwiększa Zręczność (AGY) postaci o 3. Utrata przytomności lub śmierć celu twojego ataku podstawowego w twojej turze pozwala wykonać natychmiastową, darmową akcję „Szarża” w cel w zasięgu, o koszcie Kondycji zwiększonym o 3. \n- Władca Bestii – zwiększa maksymalne Życie zwierzęcego towarzysza o 5. Po akcji „Szarża” lub „Bieg”, towarzysz otrzymuje dodatkową reakcję do wykorzystania do swojej następnej tury.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "poziom 10"
+      ]
     },
     {
       "id": "ability:ksiega_magii_chaosu:esencja_demona",
@@ -581,9 +614,13 @@
       "name": "Esencja Demona",
       "page": 411,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
-      "text": "[Brak kosztu PU; Wymagania: poziom 22, „Mrok z Wnętrza”]\n\n„Forma Demona” zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:  Mistrzostwo Zniszczenia – kiedy znajdujesz się w „Formie Demona”, obrażenia wszystkich twoich zdolności rosną o +2, a twoja szansa na trafienie krytyczne rośnie o +2%.  Mistrzostwo Cierpienia – „Forma Demona” zapewnia +1d4 Pancerza (zamiast +1), a koszt Kondycji wejścia w nią zostaje usunięty.  Postrach Wirującej Otchłani – kiedy znajdujesz się w „Formie Demona” wykonanie akcji „Ruch”, „Szarża” lub „Bieg” zapewnia dodatkową reakcję do początku następnej tury.  Strzelec wyborowy – kiedy znajdujesz się w „Formie Demona”, zasięg i obrażenia twojego strzału podstawowego wzrastają o 2.  Mistrz Przetrwania – kiedy znajdujesz się w „Formie Demona” i używasz dwóch broni jednoręcznych, użycie „Ciosu Mangusty” nakłada wzmocnienie jednocześnie na obie bronie. Jeśli używasz broni dwuręcznej, zwiększa bonus do obrażeń „Ciosu Mangusty” do +1/8 AGY.  Władca Bestii – kiedy twój towarzysz znajduje się w „Zwierzęcej Formie Demona”, zyskuje 2 Pancerza, a jego zasięg ruchów zwiększa się o +1/+2/+2.",
+      "text": "„Forma Demona” zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego: \n- Mistrzostwo Zniszczenia – kiedy znajdujesz się w „Formie Demona”, obrażenia wszystkich twoich zdolności rosną o +2, a twoja szansa na trafienie krytyczne rośnie o +2%. \n- Mistrzostwo Cierpienia – „Forma Demona” zapewnia +1d4 Pancerza (zamiast +1), a koszt Kondycji wejścia w nią zostaje usunięty. \n- Postrach Wirującej Otchłani – kiedy znajdujesz się w „Formie Demona” wykonanie akcji „Ruch”, „Szarża” lub „Bieg” zapewnia dodatkową reakcję do początku następnej tury. \n- Strzelec wyborowy – kiedy znajdujesz się w „Formie Demona”, zasięg i obrażenia twojego strzału podstawowego wzrastają o 2. \n- Mistrz Przetrwania – kiedy znajdujesz się w „Formie Demona” i używasz dwóch broni jednoręcznych, użycie „Ciosu Mangusty” nakłada wzmocnienie jednocześnie na obie bronie. Jeśli używasz broni dwuręcznej, zwiększa bonus do obrażeń „Ciosu Mangusty” do +1/8 AGY. \n- Władca Bestii – kiedy twój towarzysz znajduje się w „Zwierzęcej Formie Demona”, zyskuje 2 Pancerza, a jego zasięg ruchów zwiększa się o +1/+2/+2.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0,
+      "requirements": [
+        "poziom 22, „Mrok z Wnętrza”"
+      ]
     },
     {
       "id": "ability:ksiega_magii_chaosu:promien_zaglady",
@@ -611,9 +648,12 @@
       "name": "Wola Łamiąca Przeznaczenie",
       "page": 412,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
-      "text": "[Wymagania: poziom 7]\n\nKiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat. Awanse (5): Zyskujesz dodatkowy Punkt Przeznaczenia.",
+      "text": "Kiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat. Awanse (5): Zyskujesz dodatkowy Punkt Przeznaczenia.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "poziom 7"
+      ]
     },
     {
       "id": "ability:ksiega_magii_chaosu:serce_demona",
@@ -665,10 +705,13 @@
       "name": "Demoniczny Skok",
       "page": 413,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
-      "text": "[Wymagania: AGY >= 30, umiejętność podstawowa „Akrobatyka (3)” lub „Atletyka (3)”]\n\nPasywna: zwiększa zasięg „Skoku w dal” o 1/15 AGY, a „Skoku wzwyż” o 1/20 AGY. Aktywna: Postać skacze, po czym spada na ziemię w innym miejscu, zadając obrażenia wszystkim celom na obszarze rozbłysku w miejscu lądowania (można uniknąć). Demoniczny Skok nie generuje ataków okazji. Typ: Translokacja, rozbłysk Obrażenia: 1d8+1/20 INT [fizyczne] Zasięg: 3+1/10 AGY Czas rzucania: 1 tura Koszt: 2 Energii, 2 Kondycji Szansa: umiejętność „Atletyka”+10 lub „Akrobatyka”+10",
+      "text": "Pasywna: zwiększa zasięg „Skoku w dal” o 1/15 AGY, a „Skoku wzwyż” o 1/20 AGY. Aktywna: Postać skacze, po czym spada na ziemię w innym miejscu, zadając obrażenia wszystkim celom na obszarze rozbłysku w miejscu lądowania (można uniknąć). Demoniczny Skok nie generuje ataków okazji. Typ: Translokacja, rozbłysk Obrażenia: 1d8+1/20 INT [fizyczne] Zasięg: 3+1/10 AGY Czas rzucania: 1 tura Koszt: 2 Energii, 2 Kondycji Szansa: umiejętność „Atletyka”+10 lub „Akrobatyka”+10",
       "circle": 1,
       "activation": "pasywna/aktywna",
-      "puCost": 1
+      "puCost": 1,
+      "requirements": [
+        "AGY >= 30, umiejętność podstawowa „Akrobatyka (3)” lub „Atletyka (3)”"
+      ]
     },
     {
       "id": "abilitySchool:ksiega_krwi",
@@ -848,7 +891,7 @@
       "name": "Krwawe Ożywienie",
       "page": 418,
       "parentId": "abilitySchool:ksiega_krwi",
-      "text": "Możesz wskrzesić martwą istotę – niezależnie od czasu jaki minął od jej śmierci. Do wskrzeszenia potrzebne są pozostałości ciała. Istota powraca do świata żywych mając 25% swojego maksymalnego Życia. Otrzymuje ona 1d6 Szaleństwa i efekt „Skażony”. Efekt ten można usunąć jedynie zdolnością Wskrzeszenie – jeśli cel umarł „niedawno”, wtedy powraca do życia, jeśli zaś Wskrzeszenie użyte zostanie na stare zwłoki, ożywieniec zostaje zniszczony i nie może zostać ożywiony tą zdolnością przez kolejny dzień.  „Skażony” – na koniec każdej tury, otrzymuje 1d4-1 punkty obrażeń prawdziwych [nie otrzymuje ich, kiedy jest obejmowany rytuałem zdolności „Wskrzeszenie”. Szansa na sukces wszystkich zdolności jest zmniejszona o 10. Kiedy życie istoty spada do 0, umiera ona zamiast zostać nieprzytomna. Typ: natychmiastowe Czas rzucania: 1 tura Koszt: 6 Energii, 7 Życia Szansa: UM – 15",
+      "text": "Możesz wskrzesić martwą istotę – niezależnie od czasu jaki minął od jej śmierci. Do wskrzeszenia potrzebne są pozostałości ciała. Istota powraca do świata żywych mając 25% swojego maksymalnego Życia. Otrzymuje ona 1d6 Szaleństwa i efekt „Skażony”. Efekt ten można usunąć jedynie zdolnością Wskrzeszenie – jeśli cel umarł „niedawno”, wtedy powraca do życia, jeśli zaś Wskrzeszenie użyte zostanie na stare zwłoki, ożywieniec zostaje zniszczony i nie może zostać ożywiony tą zdolnością przez kolejny dzień. \n- „Skażony” – na koniec każdej tury, otrzymuje 1d4-1 punkty obrażeń prawdziwych [nie otrzymuje ich, kiedy jest obejmowany rytuałem zdolności „Wskrzeszenie”. Szansa na sukces wszystkich zdolności jest zmniejszona o 10. Kiedy życie istoty spada do 0, umiera ona zamiast zostać nieprzytomna. Typ: natychmiastowe Czas rzucania: 1 tura Koszt: 6 Energii, 7 Życia Szansa: UM – 15",
       "circle": 1,
       "activation": "aktywna",
       "puCost": 2

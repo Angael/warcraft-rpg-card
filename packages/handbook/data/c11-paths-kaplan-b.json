@@ -88,7 +88,7 @@
       "name": "Poziom 8",
       "page": 109,
       "parentId": "classPath:kaplan:straznik_umarlych",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:straznik_umarlych",
       "level": 8,
       "choose": 1
@@ -139,7 +139,7 @@
       "name": "Łaska Śmierci",
       "page": 109,
       "parentId": "pathLevel:kaplan:straznik_umarlych:12",
-      "text": "kiedy otrzymujesz obrażenia i masz z tego powodu stracić przytomność, otrzymujesz dodatkową pełną turę (można użyć raz na godzinę). Zdolność nie aktywuje się, jeśli otrzymane obrażenia są wystarczające do zabicia postaci. Tracisz przytomność dopiero, jeśli na jej koniec twoje Życie nadal pozostaje ujemne.",
+      "text": "kiedy otrzymujesz obrażenia i masz z tego powodu stracić przytomność, otrzymujesz dodatkową pełną turę (można użyć raz na godzinę). Zdolność nie aktywuje się, jeśli otrzymane obrażenia są wystarczające do zabicia postaci. Tracisz przytomność dopiero, jeśli na jej koniec twoje Życie nadal pozostaje ujemne. Jeśli postać posiada już zdolność z tożsamym efektem, zamiast tego otrzymuje +4 Życia, +2 Energii, jak również +2 PU do wykorzystania na dowolne zdolności.",
       "classPathId": "classPath:kaplan:straznik_umarlych",
       "level": 12
     },
@@ -218,7 +218,7 @@
       "name": "Poziom 1",
       "page": 110,
       "parentId": "classPath:kaplan:dziedzic_starozytnych",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:dziedzic_starozytnych",
       "level": 1,
       "choose": 1
@@ -239,7 +239,7 @@
       "name": "Opiekun Kolebki",
       "page": 110,
       "parentId": "pathLevel:kaplan:dziedzic_starozytnych:1",
-      "text": "postać zyskuje dostęp do 1wszego Kręgu Księgi Odnowienia Druida i 3 PU do wydania na zawarte w niej zdolności. Po uzdrowieniu sojusznika zdolnością z Ksiąg Kapłana, czas rzucania następnej zdolności z Księgi Druida spada o 0,5 tury, jednak jej koszt wzrasta o +1 Energii (efekt może nastąpić maksymalnie raz na turę).",
+      "text": "postać zyskuje dostęp do 1-wszego Kręgu Księgi Odnowienia Druida i 3 PU do wydania na zawarte w niej zdolności. Po uzdrowieniu sojusznika zdolnością z Ksiąg Kapłana, czas rzucania następnej zdolności z Księgi Druida spada o 0,5 tury, jednak jej koszt wzrasta o +1 Energii (efekt może nastąpić maksymalnie raz na turę).",
       "classPathId": "classPath:kaplan:dziedzic_starozytnych",
       "level": 1
     },
@@ -269,7 +269,7 @@
       "name": "Poziom 6",
       "page": 110,
       "parentId": "classPath:kaplan:dziedzic_starozytnych",
-      "text": " Wybierz 2 z poniższych:",
+      "text": "Wybierz 2 z poniższych:",
       "classPathId": "classPath:kaplan:dziedzic_starozytnych",
       "level": 6,
       "choose": 2
@@ -300,7 +300,7 @@
       "name": "Plaga Owrzodzeń",
       "page": 110,
       "parentId": "pathLevel:kaplan:dziedzic_starozytnych:6",
-      "text": "postać zyskuje dostęp do 1wszego poziomu Księgi Cierpienia Czarnoksiężnika. Współczynniki z Inteligencji (INT) tej księgi zostają zamienione na wartości Ducha (SPT). Akcje ofensywne Kapłana i przywołane przez niego istoty zadają +1 obrażeń celowi objętemu zdolnością „Agonia”.",
+      "text": "postać zyskuje dostęp do 1-wszego poziomu Księgi Cierpienia Czarnoksiężnika. Współczynniki z Inteligencji (INT) tej księgi zostają zamienione na wartości Ducha (SPT). Akcje ofensywne Kapłana i przywołane przez niego istoty zadają +1 obrażeń celowi objętemu zdolnością „Agonia”.",
       "classPathId": "classPath:kaplan:dziedzic_starozytnych",
       "level": 6
     },
@@ -310,7 +310,7 @@
       "name": "Plaga Ciemności",
       "page": 110,
       "parentId": "pathLevel:kaplan:dziedzic_starozytnych:6",
-      "text": "zdolności z Księgi Cieni Kapłana nakładają na cel specjalne efekty do końca kolejnej tury Kapłana. Jeśli cel jest sprzymierzeńcem zyskuje Ochronę (10). Jeśli cel jest wrogiem, zyskuje on klątwę nakładającą karę 4% na trafienie krytyczne i -15 do testów na Spostrzegawczość. Efekty nie kumulują się.",
+      "text": "zdolności z Księgi Cieni Kapłana nakładają na cel specjalne efekty do końca kolejnej tury Kapłana. Jeśli cel jest sprzymierzeńcem zyskuje Ochronę (10). Jeśli cel jest wrogiem, zyskuje on klątwę nakładającą karę -4% na trafienie krytyczne i -15 do testów na Spostrzegawczość. Efekty nie kumulują się.",
       "classPathId": "classPath:kaplan:dziedzic_starozytnych",
       "level": 6
     },
@@ -330,7 +330,7 @@
       "name": "Poziom 11",
       "page": 111,
       "parentId": "classPath:kaplan:dziedzic_starozytnych",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:dziedzic_starozytnych",
       "level": 11,
       "choose": 1
@@ -371,7 +371,7 @@
       "name": "Poziom 17",
       "page": 111,
       "parentId": "classPath:kaplan:dziedzic_starozytnych",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:dziedzic_starozytnych",
       "level": 17,
       "choose": 1
@@ -491,7 +491,7 @@
       "name": "Poziom 8",
       "page": 112,
       "parentId": "classPath:kaplan:mentalista",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:mentalista",
       "level": 8,
       "choose": 1
@@ -522,7 +522,7 @@
       "name": "Poziom 12",
       "page": 112,
       "parentId": "classPath:kaplan:mentalista",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:mentalista",
       "level": 12,
       "choose": 1
@@ -553,7 +553,7 @@
       "name": "Poziom 17",
       "page": 112,
       "parentId": "classPath:kaplan:mentalista",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:mentalista",
       "level": 17,
       "choose": 1
@@ -584,7 +584,7 @@
       "name": "Poziom 23",
       "page": 112,
       "parentId": "classPath:kaplan:mentalista",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:mentalista",
       "level": 23,
       "choose": 1
@@ -597,7 +597,10 @@
       "parentId": "pathLevel:kaplan:mentalista:23",
       "text": "możesz przeprowadzić rytuał na unieruchomionej, przytomnej istocie, by zmienić ją w twojego oddanego sojusznika. Będzie traktował Cię jak bliskiego przyjaciela. Szczegóły rytuału są opisane w tabeli.",
       "classPathId": "classPath:kaplan:mentalista",
-      "level": 23
+      "level": 23,
+      "refs": [
+        "table:tabela_kontroli_umyslu"
+      ]
     },
     {
       "id": "pathOption:kaplan:mentalista:23:nadanie_swiadomosci",
@@ -607,7 +610,10 @@
       "parentId": "pathLevel:kaplan:mentalista:23",
       "text": "możesz nadać umysł przedmiotowi, który go nie posiada. Może udzielić informacji jakich był świadkiem gdy jeszcze nie był świadomy i służyć u twojego boku, według tabeli. Rytuał trwa godzinę. Możesz nadać świadomość 1 przedmiotowi na raz – po nadaniu świadomości innemu przedmiotowi, poprzedni ją traci.",
       "classPathId": "classPath:kaplan:mentalista",
-      "level": 23
+      "level": 23,
+      "refs": [
+        "table:tabela_nadania_swiadomosci"
+      ]
     },
     {
       "id": "classPath:kaplan:kaplan_banku_swiatowego",
@@ -686,7 +692,10 @@
       "parentId": "pathLevel:kaplan:kaplan_banku_swiatowego:4",
       "text": "postać może poświęcić 2 Punkty Przygotowania, by przeprowadzić 10 minutowe nabożeństwo z szansą na sukces 91% - jeśli zda, wytwarza ona ilość monet (według tabeli), która spełnia wszystykie wymogi autentyczności.",
       "classPathId": "classPath:kaplan:kaplan_banku_swiatowego",
-      "level": 4
+      "level": 4,
+      "refs": [
+        "table:inflacji"
+      ]
     },
     {
       "id": "pathOption:kaplan:kaplan_banku_swiatowego:4:slowo_mocy_deflacja",
@@ -734,7 +743,7 @@
       "name": "Poziom 14",
       "page": 113,
       "parentId": "classPath:kaplan:kaplan_banku_swiatowego",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:kaplan_banku_swiatowego",
       "level": 14,
       "choose": 1
@@ -745,7 +754,7 @@
       "name": "Deszcz Monet",
       "page": 113,
       "parentId": "pathLevel:kaplan:kaplan_banku_swiatowego:14",
-      "text": "zsyłasz na cel lawinę duchowych monet. Można użyć 1 raz na 4 tury. Jeśli zdolność zada obrażenia wszystkimi 4 instancjami obrażeń gradu, regenerujesz 1 Punkt Przygotowania sobie lub sojusznikowi w zasięgu do 10 j. – nie więcej niż 1 Punkt Przygotowania na istotę na dzień. [typ: natychmiastowe, grad, przebijające; obrażenia: 1d4+1/15 CHA; czas rzucania: 0,5 tury; zasięg: 10 j.; szansa: UM].",
+      "text": "zsyłasz na cel lawinę duchowych monet. Można użyć 1 raz na 4 tury. Jeśli zdolność zada obrażenia wszystkimi 4 instancjami obrażeń gradu, regenerujesz 1 Punkt Przygotowania sobie lub sojusznikowi w zasięgu do 10 j. – nie więcej niż 1 Punkt Przygotowania na istotę na dzień.",
       "classPathId": "classPath:kaplan:kaplan_banku_swiatowego",
       "level": 14,
       "fields": {
@@ -792,7 +801,7 @@
       "name": "Żywiołak Pieniądza",
       "page": 113,
       "parentId": "pathLevel:kaplan:kaplan_banku_swiatowego:21",
-      "text": "możesz przywołać potężnego Żywiołaka Pieniądza, który będzie walczył po twojej stronie przez najbliższą minutę. Moc Żywiołaka będzie zależna od twojej Charyzmy i posiadanego majątku. [typ: przywołanie; koszt: 10 Energii; czas rzucania: 0,5 tury; zasięg: 5 j.; szansa: pewne]. Można użyć raz na godzinę.",
+      "text": "możesz przywołać potężnego Żywiołaka Pieniądza, który będzie walczył po twojej stronie przez najbliższą minutę. Moc Żywiołaka będzie zależna od twojej Charyzmy i posiadanego majątku. Można użyć raz na godzinę.",
       "classPathId": "classPath:kaplan:kaplan_banku_swiatowego",
       "level": 21,
       "fields": {
@@ -858,7 +867,7 @@
       "name": "Poziom 4",
       "page": 114,
       "parentId": "classPath:kaplan:opiekun_swietych_plomieni",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:opiekun_swietych_plomieni",
       "level": 4,
       "choose": 1
@@ -889,7 +898,7 @@
       "name": "Poziom 9",
       "page": 114,
       "parentId": "classPath:kaplan:opiekun_swietych_plomieni",
-      "text": " Wybierz 2 z poniższych:",
+      "text": "Wybierz 2 z poniższych:",
       "classPathId": "classPath:kaplan:opiekun_swietych_plomieni",
       "level": 9,
       "choose": 2
@@ -950,7 +959,7 @@
       "name": "Poziom 14",
       "page": 114,
       "parentId": "classPath:kaplan:opiekun_swietych_plomieni",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:opiekun_swietych_plomieni",
       "level": 14,
       "choose": 1
@@ -991,7 +1000,7 @@
       "name": "Poziom 18",
       "page": 115,
       "parentId": "classPath:kaplan:opiekun_swietych_plomieni",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:opiekun_swietych_plomieni",
       "level": 18,
       "choose": 1
@@ -1032,7 +1041,7 @@
       "name": "Poziom 23",
       "page": 115,
       "parentId": "classPath:kaplan:opiekun_swietych_plomieni",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:opiekun_swietych_plomieni",
       "level": 23,
       "choose": 1
@@ -1084,7 +1093,14 @@
       "parentId": "pathLevel:kaplan:kaplan_uczty:1",
       "text": "zyskujesz dostęp do Księgi Kucharskiej. Otrzymuje zdolność „Podstawy Kuchni” i 2 przepisy 1-wszego kręgu z tejże księgi.",
       "classPathId": "classPath:kaplan:kaplan_uczty",
-      "level": 1
+      "level": 1,
+      "refs": [
+        "table:przepisy_kucharskie_strona_432",
+        "table:przepisy_kucharskie_strona_433",
+        "table:przepisy_kucharskie_strona_434",
+        "table:przepisy_kucharskie_strona_435",
+        "table:przepisy_kucharskie_strona_436"
+      ]
     },
     {
       "id": "pathOption:kaplan:kaplan_uczty:1:blogoslawiony_posilek",
@@ -1112,7 +1128,7 @@
       "name": "Poziom 3",
       "page": 116,
       "parentId": "classPath:kaplan:kaplan_uczty",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:kaplan_uczty",
       "level": 3,
       "choose": 1
@@ -1153,7 +1169,7 @@
       "name": "Poziom 7",
       "page": 116,
       "parentId": "classPath:kaplan:kaplan_uczty",
-      "text": " Wybierz 1 z poniższych:",
+      "text": "Wybierz 1 z poniższych:",
       "classPathId": "classPath:kaplan:kaplan_uczty",
       "level": 7,
       "choose": 1
@@ -1204,7 +1220,7 @@
       "name": "Święte Słowo: Przejedzenie",
       "page": 116,
       "parentId": "pathLevel:kaplan:kaplan_uczty:10",
-      "text": "[„Zawierzenie Światłu”] – przywraca 2d6+1/10 STA Życia. Zapewnia dodatkowe 1d4 Życia jeśli cel nie jest głodny, oraz kolejne 1d4 jeśli jest objęty efektem z twoich przepisów. Nadmiar leczenia zmienia się w Osłonę, trwającą 2 tury. Można użyć raz na godzinę. [typ: natychmiastowe; Koszt: 5 Energii; Czas rzucania: darmowe; Zasięg: 12 j.; Szansa: UM]",
+      "text": "[„Zawierzenie Światłu”] – przywraca 2d6+1/10 STA Życia. Zapewnia dodatkowe 1d4 Życia jeśli cel nie jest głodny, oraz kolejne 1d4 jeśli jest objęty efektem z twoich przepisów. Nadmiar leczenia zmienia się w Osłonę, trwającą 2 tury. Można użyć raz na godzinę.",
       "classPathId": "classPath:kaplan:kaplan_uczty",
       "level": 10,
       "fields": {
@@ -1221,7 +1237,7 @@
       "name": "Słowo Mocy: Dokładka",
       "page": 116,
       "parentId": "pathLevel:kaplan:kaplan_uczty:10",
-      "text": "[„Służba Dyscyplinarna”] – zwiększasz obecne Osłony sojuszników w zasięgu o 1d8+1/10 STA. Jeśli sojusznik w zasięgu nie posiada aktywnej Osłony, zyskuje Osłonę o połowie tej wartości. Można użyć raz na godzinę. [typ: natychmiastowe, obszarowe (6); Koszt: 5 Energii; Czas rzucania: darmowe; Zasięg: 12 j.; Szansa: UM]",
+      "text": "[„Służba Dyscyplinarna”] – zwiększasz obecne Osłony sojuszników w zasięgu o 1d8+1/10 STA. Jeśli sojusznik w zasięgu nie posiada aktywnej Osłony, zyskuje Osłonę o połowie tej wartości. Można użyć raz na godzinę.",
       "classPathId": "classPath:kaplan:kaplan_uczty",
       "level": 10,
       "fields": {
@@ -1238,7 +1254,7 @@
       "name": "Słowo Cienia: Głód",
       "page": 116,
       "parentId": "pathLevel:kaplan:kaplan_uczty:10",
-      "text": "[„Objęcia Cieni”] – wrogowie na obszarze muszą zdać test na „Wytrzymałość”. Jeśli go nie zdadzą, otrzymują karę -10 do wszystkich akcji. Jeśli cele były głodne, rzut na „Wytrzymałość” wykonują dwukrotnie i wybierają gorszy wynik. Efekt utrzymuje się do momentu zjedzenia jakiegokolwiek pokarmu. Nie działa na cele nie mogące odczuwać głodu. [typ: natychmiastowe, obszarowe (2); Koszt: 5 Energii; Czas rzucania: darmowe; Zasięg: 12 j.; Szansa: UM]",
+      "text": "[„Objęcia Cieni”] – wrogowie na obszarze muszą zdać test na „Wytrzymałość”. Jeśli go nie zdadzą, otrzymują karę -10 do wszystkich akcji. Jeśli cele były głodne, rzut na „Wytrzymałość” wykonują dwukrotnie i wybierają gorszy wynik. Efekt utrzymuje się do momentu zjedzenia jakiegokolwiek pokarmu. Nie działa na cele nie mogące odczuwać głodu.",
       "classPathId": "classPath:kaplan:kaplan_uczty",
       "level": 10,
       "fields": {
@@ -1267,7 +1283,10 @@
       "parentId": "pathLevel:kaplan:kaplan_uczty:16",
       "text": "„Błogosławieństwo Uczty” zapewnia przy swojej aktywacji dodatkowy bonus z tabeli. Wybór święta uzależniony jest od bliskości jego daty w kalendarzu.",
       "classPathId": "classPath:kaplan:kaplan_uczty",
-      "level": 16
+      "level": 16,
+      "refs": [
+        "table:tabela_swiatecznych_uczt"
+      ]
     },
     {
       "id": "pathLevel:kaplan:kaplan_uczty:20",

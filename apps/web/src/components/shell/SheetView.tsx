@@ -29,7 +29,7 @@ import {
   Text,
 } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { BookOpen, Calculator, House } from "lucide-react";
+import { BookOpen, House } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import classes from "../../App.module.css";
@@ -202,15 +202,6 @@ export function SheetView() {
             leftSection={<BookOpen size={14} />}
           >
             Podręcznik
-          </Button>
-          <Button
-            component={Link}
-            to="/narzedzia"
-            variant="light"
-            size="compact-sm"
-            leftSection={<Calculator size={14} />}
-          >
-            Narzędzia
           </Button>
         </div>
         <AppSidebar

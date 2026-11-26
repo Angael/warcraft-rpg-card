@@ -65,7 +65,11 @@ export function linkify(
     if (!e || e.id === selfId || e.name.length < 3) continue;
     if (spans.some((s) => s.id === ref)) continue;
     const at = lower.indexOf(e.name.toLocaleLowerCase("pl"));
-    if (at >= 0) spans.push({ start: at, end: at + e.name.length, id: ref });
+    // Whole words only; an inflected ending stays inside the link („Herbalizmu”).
+    if (at < 0 || (at > 0 && /\p{L}/u.test(text[at - 1]!))) continue;
+    let end = at + e.name.length;
+    while (end < text.length && /\p{L}/u.test(text[end]!)) end++;
+    spans.push({ start: at, end, id: ref });
   }
   spans.sort((a, b) => a.start - b.start);
   const out: Segment[] = [];
@@ -82,10 +86,15 @@ export function linkify(
 
 export type Block =
   | { type: "p"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "h"; text: string }
+  | { type: "ul"; items: string[] }
+  | { type: "ol"; items: string[]; start: number };
 
-const BULLET = /^\s*(?:[-•–]\s+|\uF0B7\s*)(?=\S)/;
-const NUMBERED = /^\s*\d{1,2}[.)]\s+/;
+/** "- item", "• item", "– item" or a PDF private-use bullet glyph (old extraction). */
+const BULLET = /^\s*(?:[-•–]\s+|[\uE000-\uF8FF]\s*)(?=\S)/;
+const NUMBERED = /^\s*(\d{1,2})[.)]\s+(?=\S)/;
+/** FORMAT.md inline sub-heading: "### Heading" on its own line. */
+const SUBHEADING = /^\s*#{2,4}\s+(?=\S)/;
 /** "Rozmiar: średni" — short capitalised label then a colon (a field line, not prose). */
 const FIELD = /^\s*[A-ZĄĆĘŁŃÓŚŹŻ][^.:!?„"]{0,28}:(\s|$)/;
 /** "BONUSY RASOWE" — all-caps heading line. */
@@ -95,6 +104,7 @@ const HEADING = /^[A-ZĄĆĘŁŃÓŚŹŻ0-9 ,/()-]{3,}$/;
 function isHardStart(line: string): boolean {
   return (
     NUMBERED.test(line) ||
+    SUBHEADING.test(line) ||
     FIELD.test(line) ||
     /^\s+\S/.test(line) ||
     (HEADING.test(line.trim()) && /[A-ZĄĆĘŁŃÓŚŹŻ]{3}/.test(line))
@@ -117,41 +127,57 @@ function joinWrapped(prev: string, next: string): string {
 }
 
 /**
- * Splits handbook text into blocks. The extracted text keeps the PDF's hard line breaks mid-sentence, so
- * single newlines are unwrapped into spaces; blank lines separate paragraphs; "- "/"• " lines become list
- * items (wrapped continuation lines are joined onto the item); numbered, indented, heading and
- * "Label: value" field lines keep their own line (as "\n" inside the paragraph).
+ * Splits handbook text into blocks, per packages/handbook/FORMAT.md: blank lines separate paragraphs,
+ * "- " lines are bullet items, "1. " lines numbered items, "### X" lines sub-headings (`**bold**` is
+ * handled inline by the renderer). Old-format text keeps the PDF's hard line breaks mid-sentence, so
+ * single newlines are unwrapped into spaces (wrapped continuation lines are joined onto list items too);
+ * indented, all-caps heading and "Label: value" field lines keep their own line ("\n" inside the paragraph).
  */
 export function toBlocks(text: string): Block[] {
   const blocks: Block[] = [];
   for (const para of text.split(/\n\s*\n/)) {
     const lines = para.split("\n").filter((l) => l.trim() !== "");
     let buf: string[] = [];
-    let items: string[] | undefined;
+    let list: Extract<Block, { type: "ul" | "ol" }> | undefined;
     const flushP = () => {
       if (buf.length) blocks.push({ type: "p", text: buf.join("\n") });
       buf = [];
     };
-    const flushUl = () => {
-      if (items) blocks.push({ type: "ul", items });
-      items = undefined;
+    const flushList = () => {
+      if (list) blocks.push(list);
+      list = undefined;
     };
     let prevLine: string | undefined;
     for (const line of lines) {
-      if (BULLET.test(line)) {
+      const num = NUMBERED.exec(line);
+      if (SUBHEADING.test(line)) {
         flushP();
-        items ??= [];
-        items.push(line.replace(BULLET, "").trim());
+        flushList();
+        blocks.push({ type: "h", text: line.replace(SUBHEADING, "").trim() });
+      } else if (BULLET.test(line)) {
+        flushP();
+        if (list?.type !== "ul") {
+          flushList();
+          list = { type: "ul", items: [] };
+        }
+        list.items.push(line.replace(BULLET, "").trim());
+      } else if (num) {
+        flushP();
+        if (list?.type !== "ol") {
+          flushList();
+          list = { type: "ol", items: [], start: Number(num[1]) };
+        }
+        list.items.push(line.slice(num[0].length).trim());
       } else if (
-        items &&
+        list &&
         !isHardStart(line) &&
         prevLine &&
         !isHardEnd(prevLine)
       ) {
-        const last = items.length - 1;
-        items[last] = joinWrapped(items[last] ?? "", line);
+        const last = list.items.length - 1;
+        list.items[last] = joinWrapped(list.items[last] ?? "", line);
       } else {
-        flushUl();
+        flushList();
         const last = buf.length - 1;
         if (last >= 0 && prevLine && !isHardStart(line) && !isHardEnd(prevLine))
           buf[last] = joinWrapped(buf[last] ?? "", line);
@@ -160,7 +186,28 @@ export function toBlocks(text: string): Block[] {
       prevLine = line;
     }
     flushP();
-    flushUl();
+    flushList();
   }
   return blocks;
+}
+
+export type Emphasis = { text: string; bold?: boolean };
+
+/** Splits "**term** rest" markup into bold / plain runs (unmatched "**" stays literal). */
+export function splitBold(text: string): Emphasis[] {
+  if (!text.includes("**")) return [{ text }];
+  const out: Emphasis[] = [];
+  let pos = 0;
+  for (const m of text.matchAll(/\*\*(.+?)\*\*/g)) {
+    if (m.index > pos) out.push({ text: text.slice(pos, m.index) });
+    out.push({ text: m[1] ?? "", bold: true });
+    pos = m.index + m[0].length;
+  }
+  if (pos < text.length) out.push({ text: text.slice(pos) });
+  return out;
+}
+
+/** Plain text without markup (for snippets, search previews and length checks). */
+export function stripMarkup(text: string): string {
+  return text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^\s*#{2,4}\s+/gm, "");
 }

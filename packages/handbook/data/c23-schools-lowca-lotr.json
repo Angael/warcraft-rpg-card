@@ -18,9 +18,17 @@
       "name": "Duchowy strzał",
       "page": 272,
       "parentId": "abilitySchool:strzelectwo",
-      "text": "Pocisk stworzony z siły duchowej Łowcy, które zadaje obrażenia pojedynczemu wrogowi. Typ: pocisk Obrażenia: 1d6+1/10 SPT [Magia Tajemna] Czas rzucania: 0,5 tury Zasięg: zasięg strzału podstawowego Koszt: 3 Energii Szansa: UM + 20",
+      "text": "Pocisk stworzony z siły duchowej Łowcy, które zadaje obrażenia pojedynczemu wrogowi.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk",
+        "Obrażenia": "1d6+1/10 SPT [Magia Tajemna]",
+        "Czas rzucania": "0,5 tury",
+        "Zasięg": "zasięg strzału podstawowego",
+        "Koszt": "3 Energii",
+        "Szansa": "UM + 20"
+      }
     },
     {
       "id": "ability:strzelectwo:rykoszet",
@@ -28,9 +36,15 @@
       "name": "Rykoszet",
       "page": 272,
       "parentId": "abilitySchool:strzelectwo",
-      "text": "Twój kolejny strzał podstawowy ma szansę odbić się od pierwotnego celu i uderzyć w dodatkowy cel w zasięgu – wymaga to jednak osiągnięcia 3 stopni sukcesu na rzucie na sukces strzału. Obrażenia odbitego strzału są tożsame z pierwotnym [rzut na obrażenia], jednak jego szansa na trafienie krytyczne jest zmniejszona o połowę. Typ: wzmocnienie strzału Czas rzucania: darmowe Koszt: 1 Energii, 1 Punkt Przygotowania Szansa: pewne",
+      "text": "Twój kolejny strzał podstawowy ma szansę odbić się od pierwotnego celu i uderzyć w dodatkowy cel w zasięgu – wymaga to jednak osiągnięcia 3 stopni sukcesu na rzucie na sukces strzału. Obrażenia odbitego strzału są tożsame z pierwotnym [rzut na obrażenia], jednak jego szansa na trafienie krytyczne jest zmniejszona o połowę.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie strzału",
+        "Czas rzucania": "darmowe",
+        "Koszt": "1 Energii, 1 Punkt Przygotowania",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:strzelectwo:wielostrzal",
@@ -38,9 +52,16 @@
       "name": "Wielostrzał",
       "page": 272,
       "parentId": "abilitySchool:strzelectwo",
-      "text": "Wystrzeliwujesz obok siebie 2 strzały – każdą w inny cel w zasięgu. Akcja „Celowanie” może wpływać na tę zdolność. Typ: strzał Obrażenia: 1d8+1/10 PER [fizyczne] Czas rzucania: 0,5 tury Koszt: 4 Energii Szansa: BS+MBS-10",
+      "text": "Wystrzeliwujesz obok siebie 2 strzały – każdą w inny cel w zasięgu. Akcja „Celowanie” może wpływać na tę zdolność.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "strzał",
+        "Obrażenia": "1d8+1/10 PER [fizyczne]",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "4 Energii",
+        "Szansa": "BS+MBS-10"
+      }
     },
     {
       "id": "ability:strzelectwo:ostrozne_celowanie",
@@ -58,9 +79,15 @@
       "name": "Aspekt Sokoła",
       "page": 272,
       "parentId": "abilitySchool:strzelectwo",
-      "text": "Podnosi szansę na sukces umiejętności „Spostrzegawczość” o 10. Zwiększa szansę na trafienie Strzałem podstawowym o 5. Typ: stan Czas rzucania: 1 tura Koszt: brak Szansa: pewne",
+      "text": "Podnosi szansę na sukces umiejętności „Spostrzegawczość” o 10. Zwiększa szansę na trafienie Strzałem podstawowym o 5.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "stan",
+        "Czas rzucania": "1 tura",
+        "Koszt": "brak",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:strzelectwo:duchowe_mistrzostwo",
@@ -98,9 +125,17 @@
       "name": "Żądło Wiwerny",
       "page": 273,
       "parentId": "abilitySchool:strzelectwo",
-      "text": "Strzelasz we wroga pocisk z usypiającym jadem, który przy trafieniu powoduje test na Uśpienie celu. Typ: strzał, uśpienie (10) Czas rzucania: 1 tura Zasięg: zasięg strzału podstawowego Obrażenia: 1d8+1/10 PER [fizyczne] Koszt: 4 Energii Szansa: BS + MBS + 5",
+      "text": "Strzelasz we wroga pocisk z usypiającym jadem, który przy trafieniu powoduje test na Uśpienie celu.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "strzał, uśpienie (10)",
+        "Czas rzucania": "1 tura",
+        "Zasięg": "zasięg strzału podstawowego",
+        "Obrażenia": "1d8+1/10 PER [fizyczne]",
+        "Koszt": "4 Energii",
+        "Szansa": "BS + MBS + 5"
+      }
     },
     {
       "id": "ability:strzelectwo:szybki_ostrzal",
@@ -108,9 +143,17 @@
       "name": "Szybki ostrzał",
       "page": 273,
       "parentId": "abilitySchool:strzelectwo",
-      "text": "Wystrzeliwujesz we wroga 4 pociski. Zużywa 4 strzały. Zasięg równy strzałowi podstawowemu. Typ: strzał, grad (4) Obrażenia: 1d8+1/10 PER [fizyczne] Czas rzucania: 1 tura Koszt: 6 Energii Szansa: BS+MBS+5 Zasięg: zasięg strzału podstawowego",
+      "text": "Wystrzeliwujesz we wroga 4 pociski. Zużywa 4 strzały. Zasięg równy strzałowi podstawowemu.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "strzał, grad (4)",
+        "Obrażenia": "1d8+1/10 PER [fizyczne]",
+        "Czas rzucania": "1 tura",
+        "Koszt": "6 Energii",
+        "Szansa": "BS+MBS+5",
+        "Zasięg": "zasięg strzału podstawowego"
+      }
     },
     {
       "id": "ability:strzelectwo:wybuchowy_pocisk",
@@ -118,9 +161,17 @@
       "name": "Wybuchowy Pocisk",
       "page": 273,
       "parentId": "abilitySchool:strzelectwo",
-      "text": "Przygotowujesz do wystrzału specjalny wybuchowy pocisk, który natychmiastowo zada celowi oraz wszystkim istotom na obszarze rozbłysku wokół niego 1d6+3 obrażeń. Wytworzenie wybuchowego pocisku wymaga 1x Żółtego prochu i 1x strzały, bełtu lub pocisku do broni palnej. Typ: strzał, obszarowe (3), natychmiastowe Czas rzucania: 0,5 tury Zasięg: zasięg strzału podstawowego Obrażenia: 1d6+3 [fizyczne] Koszt: 4 Energii Szansa: BS + MBS",
+      "text": "Przygotowujesz do wystrzału specjalny wybuchowy pocisk, który natychmiastowo zada celowi oraz wszystkim istotom na obszarze rozbłysku wokół niego 1d6+3 obrażeń. Wytworzenie wybuchowego pocisku wymaga 1x Żółtego prochu i 1x strzały, bełtu lub pocisku do broni palnej.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "strzał, obszarowe (3), natychmiastowe",
+        "Czas rzucania": "0,5 tury",
+        "Zasięg": "zasięg strzału podstawowego",
+        "Obrażenia": "1d6+3 [fizyczne]",
+        "Koszt": "4 Energii",
+        "Szansa": "BS + MBS"
+      }
     },
     {
       "id": "ability:strzelectwo:zabojczy_strzal",
@@ -128,10 +179,18 @@
       "name": "Zabójczy Strzał",
       "page": 273,
       "parentId": "abilitySchool:strzelectwo",
-      "text": "Potężny strzał, który zadaje dotkliwe obrażenia wszystkim celom w linii. Zadanie obrażeń za pomocą „Duchowego strzału” zmniejsza koszt następnego użycia tej umiejętności o 1. Typ: strzał, przeszycie Obrażenia: 1d10+1/10 PER [fizyczne] Czas rzucania: darmowa Zasięg: zasięg strzału podstawowego Koszt: 10 Energii Szansa: BS + MBS + 5",
+      "text": "Potężny strzał, który zadaje dotkliwe obrażenia wszystkim celom w linii. Zadanie obrażeń za pomocą „Duchowego strzału” zmniejsza koszt następnego użycia tej umiejętności o 1.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "strzał, przeszycie",
+        "Obrażenia": "1d10+1/10 PER [fizyczne]",
+        "Czas rzucania": "darmowa",
+        "Zasięg": "zasięg strzału podstawowego",
+        "Koszt": "10 Energii",
+        "Szansa": "BS + MBS + 5"
+      }
     },
     {
       "id": "ability:strzelectwo:strzaly_mocy",
@@ -161,10 +220,16 @@
       "name": "Znak Łowcy",
       "page": 274,
       "parentId": "abilitySchool:strzelectwo",
-      "text": "Wybierasz sobie swoją zwierzynę. Obrażenia Twoje i twojego Zwierzęcego Towarzysza będą niwelować 1/15 PER pancerza. Znak łowcy nie może obejmować więcej niż 1 cel na raz. Twój „Duchowy Strzał” – jeśli jest wymierzony w cel „Znaku Łowcy” – zadaje obrażenia równe 1d8+1/10 SPT (zamiast 1d6). Utrzymuje się 10 tur. (licząc od kolejnej tury Łowcy, do końca ostatniej tury). Typ: klątwa Czas rzucania: 1 tura Koszt: 4 Energii Szansa: BS + MBS + 10",
+      "text": "Wybierasz sobie swoją zwierzynę. Obrażenia Twoje i twojego Zwierzęcego Towarzysza będą niwelować 1/15 PER pancerza. Znak łowcy nie może obejmować więcej niż 1 cel na raz. Twój „Duchowy Strzał” – jeśli jest wymierzony w cel „Znaku Łowcy” – zadaje obrażenia równe 1d8+1/10 SPT (zamiast 1d6). Utrzymuje się 10 tur. (licząc od kolejnej tury Łowcy, do końca ostatniej tury).",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "klątwa",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Energii",
+        "Szansa": "BS + MBS + 10"
+      }
     },
     {
       "id": "ability:strzelectwo:ciagly_ogien",
@@ -214,9 +279,16 @@
       "name": "Cios Mangusty",
       "page": 275,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Wzmacniasz swój kolejny atak podstawowy. Zada on dodatkowe obrażenia, a jego trafienie krytyczne przywraca 1d4+1 punktów Energii. Typ: wzmocnienie ataku Obrażenia: + 1/10 AGY [fizyczne] Czas rzucania: darmowe Koszt: 3 Energii Szansa: pewne",
+      "text": "Wzmacniasz swój kolejny atak podstawowy. Zada on dodatkowe obrażenia, a jego trafienie krytyczne przywraca 1d4+1 punktów Energii.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie ataku",
+        "Obrażenia": "+ 1/10 AGY [fizyczne]",
+        "Czas rzucania": "darmowe",
+        "Koszt": "3 Energii",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:przetrwanie:wyczucie_zagrozenia",
@@ -234,9 +306,15 @@
       "name": "Aspekt Małpy",
       "page": 275,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Zapewnia jedną (1) dodatkową akcję reakcji na turę. Typ: stan Czas rzucania: 1 tura Koszt: brak Szansa: pewne",
+      "text": "Zapewnia jedną (1) dodatkową akcję reakcji na turę.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "stan",
+        "Czas rzucania": "1 tura",
+        "Koszt": "brak",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:przetrwanie:ognista_pulapka",
@@ -244,9 +322,15 @@
       "name": "Ognista pułapka",
       "page": 275,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Umieszczasz na polu pułapkę, która wybucha i zadaje obrażenia gdy znajduje się nad nią cel. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 2 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”. Typ: pułapka, natychmiastowe Obrażenia: 1d10+4 [Ogień] Czas rzucania: 0,5 tury Czas wykonania: 15 minut Szansa: pewne",
+      "text": "Umieszczasz na polu pułapkę, która wybucha i zadaje obrażenia gdy znajduje się nad nią cel. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 2 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pułapka, natychmiastowe",
+        "Obrażenia": "1d10+4 [Ogień]",
+        "Czas rzucania": "0,5 tury Czas wykonania: 15 minut",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:przetrwanie:wyposazenie_partyzanckie",
@@ -264,9 +348,16 @@
       "name": "Odzyskanie Sił",
       "page": 275,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Postać poświęca czas i skupienie na wyleczenie swoich ran. Można użyć raz na 4 tury. Typ: wzmocnienie Wartość leczenia: 1d6+1/20 STA Czas rzucania: 1 tura Koszt: 3 Energii Szansa: umiejętność „Sztuka przetrwania”",
+      "text": "Postać poświęca czas i skupienie na wyleczenie swoich ran. Można użyć raz na 4 tury.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Wartość leczenia": "1d6+1/20 STA",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii",
+        "Szansa": "umiejętność „Sztuka przetrwania”"
+      }
     },
     {
       "id": "ability:przetrwanie:aspekt_zolwia",
@@ -274,9 +365,15 @@
       "name": "Aspekt Żółwia",
       "page": 275,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Zapewnia trzy (3) dodatkowe akcje reakcji na turę, jak również zwiększa wartość Pancerza postaci o +1. Podnosi szansę na sukces „Wytrzymałości” i „Koncentracji” o 10. W czasie działania aspektu postać nie może atakować ani używać zdolności (poza tymi typu „stan”) czy umiejętności. Typ: stan Czas rzucania: 1 tura Koszt: brak Szansa: pewne",
+      "text": "Zapewnia trzy (3) dodatkowe akcje reakcji na turę, jak również zwiększa wartość Pancerza postaci o +1. Podnosi szansę na sukces „Wytrzymałości” i „Koncentracji” o 10. W czasie działania aspektu postać nie może atakować ani używać zdolności (poza tymi typu „stan”) czy umiejętności.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "stan",
+        "Czas rzucania": "1 tura",
+        "Koszt": "brak",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:przetrwanie:pulapki_miotane",
@@ -294,9 +391,16 @@
       "name": "Zaprzestanie walki",
       "page": 276,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Odskakujesz do tyłu od wroga, nie generując Ataków Okazji. Porażka w tym teście przemieszcza postać, jednak wrogowie mogą wykonywać Ataki Okazji. Typ: translokacja Czas rzucania: 0,5 tury Zasięg: 4+1/20 AGY Koszt: 1 Energii Szansa: Unik + 10",
+      "text": "Odskakujesz do tyłu od wroga, nie generując Ataków Okazji. Porażka w tym teście przemieszcza postać, jednak wrogowie mogą wykonywać Ataki Okazji.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "translokacja",
+        "Czas rzucania": "0,5 tury",
+        "Zasięg": "4+1/20 AGY",
+        "Koszt": "1 Energii",
+        "Szansa": "Unik + 10"
+      }
     },
     {
       "id": "ability:przetrwanie:pokrojenie",
@@ -304,9 +408,15 @@
       "name": "Pokrojenie",
       "page": 276,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Pasywna: Wyprowadzony atak podstawowy (niezależnie od zniweczenia reakcją) daje ładunek „Pokrojenia”. Możesz posiadać maksymalnie 8 ładunków „Pokrojenia”. Ładunki resetują się po minucie poza walką. Aktywna: Możesz zużyć 4 ładunki „Pokrojenia”, by twój kolejny atak podstawowy zadał również obrażenia wrogom, którzy graniczą zarówno z tobą, jak i celem ataku. Dodatkowi przeciwnicy nie mogą próbować go zniweczyć reakcją. Typ: wzmocnienie ataku Czas rzucania: darmowe Koszt: darmowe Szansa: pewne",
+      "text": "Pasywna: Wyprowadzony atak podstawowy (niezależnie od zniweczenia reakcją) daje ładunek „Pokrojenia”. Możesz posiadać maksymalnie 8 ładunków „Pokrojenia”. Ładunki resetują się po minucie poza walką. Aktywna: Możesz zużyć 4 ładunki „Pokrojenia”, by twój kolejny atak podstawowy zadał również obrażenia wrogom, którzy graniczą zarówno z tobą, jak i celem ataku. Dodatkowi przeciwnicy nie mogą próbować go zniweczyć reakcją.",
       "circle": 2,
-      "activation": "pasywna/aktywna"
+      "activation": "pasywna/aktywna",
+      "fields": {
+        "Typ": "wzmocnienie ataku",
+        "Czas rzucania": "darmowe",
+        "Koszt": "darmowe",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:przetrwanie:zamrazajaca_pulapka",
@@ -314,9 +424,15 @@
       "name": "Zamrażająca pułapka",
       "page": 276,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Umieszczasz na polu pułapkę, która aktywuje się, zadaje obrażenia i wywołuje spętanie celu na 1 turę, gdy ten znajduje się nad nią. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 2 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”. Typ: pułapka, natychmiastowe, spętanie, prawdziwe Obrażenia: 1d4+2 [Lód] Czas rzucania: 0,5 tury Czas wykonania: 15 minut Szansa: pewne",
+      "text": "Umieszczasz na polu pułapkę, która aktywuje się, zadaje obrażenia i wywołuje spętanie celu na 1 turę, gdy ten znajduje się nad nią. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 2 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pułapka, natychmiastowe, spętanie, prawdziwe",
+        "Obrażenia": "1d4+2 [Lód]",
+        "Czas rzucania": "0,5 tury Czas wykonania: 15 minut",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:przetrwanie:elastyczna_taktyka",
@@ -324,12 +440,13 @@
       "name": "Elastyczna Taktyka",
       "page": 276,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "[Brak kosztu PU; Wymagania: posiadanie co najmniej 3 zdolności lub talentów typu „Stan”] Łowca może w pewnych warunkach skrócić czas rzucania zdolności typu „Stan” z ksiąg i drzewka talentów Łowcy do 0,5 tury (zamiast 1 tury). Aby było to możliwe, postać musi spełniać warunek zależny od Aspektu:\n\n- Aspekt Sokoła – w odległości 10-1/10 PER j. nie znajduje się żadna wroga istota;\n\n- Aspekt Małpy – 2 lub więcej wrogów znajduje się w zwarciu z postacią;\n\n- Aspekt Żółwia – obecne Życie postaci mniejsze lub równe 50% Maksymalnego Życia;\n\n- Aspekt Geparda – postać lub Zwierzęcy Towarzysz znajdują się pod wpływem spowolnienia lub spętania;\n\n- Aspekt Żelaznego Jastrzębia – suma Strzlectwa (BS) i Percepcji (PER) postaci większe lub równe 90.",
+      "text": "Łowca może w pewnych warunkach skrócić czas rzucania zdolności typu „Stan” z ksiąg i drzewka talentów Łowcy do 0,5 tury (zamiast 1 tury). Aby było to możliwe, postać musi spełniać warunek zależny od Aspektu:\n\n- Aspekt Sokoła – w odległości 10-1/10 PER j. nie znajduje się żadna wroga istota;\n- Aspekt Małpy – 2 lub więcej wrogów znajduje się w zwarciu z postacią;\n- Aspekt Żółwia – obecne Życie postaci mniejsze lub równe 50% Maksymalnego Życia;\n- Aspekt Geparda – postać lub Zwierzęcy Towarzysz znajdują się pod wpływem spowolnienia lub spętania;\n- Aspekt Żelaznego Jastrzębia – suma Strzlectwa (BS) i Percepcji (PER) postaci większe lub równe 90.",
       "circle": 2,
       "activation": "pasywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: posiadanie co najmniej 3 zdolności lub talentów typu „Stan”"
-      ]
+        "posiadanie co najmniej 3 zdolności lub talentów typu „Stan”"
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:przetrwanie:pulapki_bezpieczenstwa",
@@ -337,12 +454,13 @@
       "name": "Pułapki bezpieczeństwa",
       "page": 276,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "[Brak kosztu PU; Wymagania: umiejętność podstawowa „Sztuka Przetrwania (4)”, PER >= 30] Możesz wykonać sieć zabezpieczeń wokół obecnej pozycji. Wymaga to użycia co najmniej 6 pułapek. Istota która będzie chciała wkroczyć na tą pozycję będzie musiała zdać przeciwstawny test: swoja „Spostrzegawczość” przeciwko „Sztuce Przetrwania” Łowcy. Jeśli nie zda, wpada w jedną z pułapek i informuje Łowcę o swoim położeniu. Każda dodatkowa rozstawiona pułapka zwiększa szansę Łowcy przy przeciwstawnym teście o 10. Niewykorzystane pułapki Łowca może zebrać przed opuszczeniem lokacji. Lokacja powinna być naturalnie predysponowana do zabezpieczenia: jaskinia, kanion, wąwóz, strome wzgórze, budynek itp.",
+      "text": "Możesz wykonać sieć zabezpieczeń wokół obecnej pozycji. Wymaga to użycia co najmniej 6 pułapek. Istota która będzie chciała wkroczyć na tą pozycję będzie musiała zdać przeciwstawny test: swoja „Spostrzegawczość” przeciwko „Sztuce Przetrwania” Łowcy. Jeśli nie zda, wpada w jedną z pułapek i informuje Łowcę o swoim położeniu. Każda dodatkowa rozstawiona pułapka zwiększa szansę Łowcy przy przeciwstawnym teście o 10. Niewykorzystane pułapki Łowca może zebrać przed opuszczeniem lokacji. Lokacja powinna być naturalnie predysponowana do zabezpieczenia: jaskinia, kanion, wąwóz, strome wzgórze, budynek itp.",
       "circle": 3,
       "activation": "pasywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: umiejętność podstawowa „Sztuka Przetrwania (4)”, PER >= 30"
-      ]
+        "umiejętność podstawowa „Sztuka Przetrwania (4)”, PER >= 30"
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:przetrwanie:cios_drapieznika",
@@ -350,10 +468,16 @@
       "name": "Cios Drapieżnika",
       "page": 276,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Zwiększa obrażenia kolejnego ataku podstawowego do 150%. Można użyć raz na 4 tury jako darmowej akcji. Bonus może się mnożyć z bonusem zapewnianym przez trafienie krytyczne i inne modyfikatory. Efekt nie działa na atak wykonany w ramach akcji „Szarża”. Typ: wzmocnienie ataku Czas rzucania: darmowe Koszt: 3 Energii Szansa: pewne",
+      "text": "Zwiększa obrażenia kolejnego ataku podstawowego do 150%. Można użyć raz na 4 tury jako darmowej akcji. Bonus może się mnożyć z bonusem zapewnianym przez trafienie krytyczne i inne modyfikatory. Efekt nie działa na atak wykonany w ramach akcji „Szarża”.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "wzmocnienie ataku",
+        "Czas rzucania": "darmowe",
+        "Koszt": "3 Energii",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:przetrwanie:uderzenie_raptora",
@@ -361,10 +485,17 @@
       "name": "Uderzenie Raptora",
       "page": 277,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "Silne uderzenie, które jest niemożliwe do zablokowania lub zniweczenia reakcją. Można użyć raz na turę. Trafienie [rzut na obrażenia] celu atakiem wzmocnionym „Ciosem Mangusty” zmniejsza koszt użycia tej zdolności o 1 Energii. Typ: uderzenie Obrażenia: obrażenia broni z odpowiednim modyfikatorem [fizyczne] Czas rzucania: darmowe Koszt: 5 Energii Szansa: WS + MBB + 10",
+      "text": "Silne uderzenie, które jest niemożliwe do zablokowania lub zniweczenia reakcją. Można użyć raz na turę. Trafienie [rzut na obrażenia] celu atakiem wzmocnionym „Ciosem Mangusty” zmniejsza koszt użycia tej zdolności o 1 Energii.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "uderzenie",
+        "Obrażenia": "obrażenia broni z odpowiednim modyfikatorem [fizyczne]",
+        "Czas rzucania": "darmowe",
+        "Koszt": "5 Energii",
+        "Szansa": "WS + MBB + 10"
+      }
     },
     {
       "id": "ability:przetrwanie:jadowita_pulapka",
@@ -372,13 +503,20 @@
       "name": "Jadowita Pułapka",
       "page": 277,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "[Wymagania: zdolność „Ognista Pułapka”] Umieszczasz na polu pułapkę, która wybucha i zatruwa cel, gdy ten znajduje się nad nią. Cel otrzymuje obrażenia prawdziwe w momencie aktywacji, jak również na początku swoich kolejnych 3 tur. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 4 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”. Typ: pułapka, natychmiastowe, obrażenia w czasie (3), prawdziwe Obrażenia (pierwotne): 1d6+1/5 poziomu [Natura] Obrażenia (w czasie): 1d4+1/5 poziomu [Natura] Czas rzucania: 0,5 tury Czas wykonania: 30 minut Szansa: pewne",
+      "text": "Umieszczasz na polu pułapkę, która wybucha i zatruwa cel, gdy ten znajduje się nad nią. Cel otrzymuje obrażenia prawdziwe w momencie aktywacji, jak również na początku swoich kolejnych 3 tur. Każda pułapka waży 0,5 j. i wymaga wcześniejszego wykonania przy pomocy 4 sztuk Żółtego Prochu. Położenie pułapki na polu (do 1,5 j.) liczy się jako akcja „Inne”.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "requirements": [
-        "Wymagania: zdolność „Ognista Pułapka”"
-      ]
+        "zdolność „Ognista Pułapka”"
+      ],
+      "fields": {
+        "Typ": "pułapka, natychmiastowe, obrażenia w czasie (3), prawdziwe",
+        "Obrażenia (pierwotne)": "1d6+1/5 poziomu [Natura]",
+        "Obrażenia (w czasie)": "1d4+1/5 poziomu [Natura]",
+        "Czas rzucania": "0,5 tury Czas wykonania: 30 minut",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:przetrwanie:furia_mangusty",
@@ -408,12 +546,12 @@
       "name": "Mistrz Pułapek Miotanych",
       "page": 277,
       "parentId": "abilitySchool:przetrwanie",
-      "text": "[Wymagania: zdolność „Pułapki Miotane”] Zwiększa szansę na sukces rzutu pułapką o +10. Jeśli rzut wykonano przynajmniej z 3 stopniami sukcesu, obrażenia pułapki przy trafieniu celu rosną o +1d4 (wzrost obrażeń nie dotyczy obrażeń w czasie). Awanse (3): zwiększa zasięg rzutu pułapką o +2 j. Awanse (6): zwiększa szansę na sukces rzutu pułapką o dodatkowe +5. Rzuty wykonane z przynajmniej 5 stopniami sukcesu zadają dodatkowo +1d4 obrażeń (wzrost obrażeń nie dotyczy obrażeń w czasie).",
+      "text": "Zwiększa szansę na sukces rzutu pułapką o +10. Jeśli rzut wykonano przynajmniej z 3 stopniami sukcesu, obrażenia pułapki przy trafieniu celu rosną o +1d4 (wzrost obrażeń nie dotyczy obrażeń w czasie). Awanse (3): zwiększa zasięg rzutu pułapką o +2 j. Awanse (6): zwiększa szansę na sukces rzutu pułapką o dodatkowe +5. Rzuty wykonane z przynajmniej 5 stopniami sukcesu zadają dodatkowo +1d4 obrażeń (wzrost obrażeń nie dotyczy obrażeń w czasie).",
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2,
       "requirements": [
-        "Wymagania: zdolność „Pułapki Miotane”"
+        "zdolność „Pułapki Miotane”"
       ]
     },
     {
@@ -442,9 +580,15 @@
       "name": "Zwierzęcy Towarzysz",
       "page": 278,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Pasywna: Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy. Można wybrać jednego z trzech podstawowych typów towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające (do ustalenia z Mistrzem Gry). Gdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza. Aktywna: Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego]. Typ nowego towarzysza [ofensywny, defensywny, przebiegły] określa Mistrz Gry. Typ: natychmiastowe Czas rzucania: 30 minut Koszt: wstrzymuje regenerację Energii Szansa: CHA+15+/-odpowiedni modyfikator (3 rzuty – za każde 10 minut rzucania)",
+      "text": "Pasywna: Łowca zawsze ma przy swoim boku Zwierzęcego Towarzysza. Posiada odrębną turę na wykonywanie akcji, bezpośrednio przed lub po Łowcy. Można wybrać jednego z trzech podstawowych typów towarzyszy. Dokładny gatunek zwierzęcia z jakim postać rozpoczyna grę jest wyborem gracza – jednak nie może być to zwierzę latające (do ustalenia z Mistrzem Gry). Gdy Łowca traci przytomność, towarzysz musi zdać test na „Odwagę”, jeśli go nie zda, doznaje efektu „Strachu”. Łowca może porzucić i zmienić towarzysza. Aktywna: Łowca próbuje oswoić napotkaną bestię. Stanie się ona jego nowym Towarzyszem [zamiast poprzedniego]. Typ nowego towarzysza [ofensywny, defensywny, przebiegły] określa Mistrz Gry.",
       "circle": 1,
-      "activation": "pasywna/aktywna"
+      "activation": "pasywna/aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "30 minut",
+        "Koszt": "wstrzymuje regenerację Energii",
+        "Szansa": "CHA+15+/-odpowiedni modyfikator (3 rzuty – za każde 10 minut rzucania)"
+      }
     },
     {
       "id": "ability:wladza_nad_zwierzetami:trik",
@@ -452,9 +596,14 @@
       "name": "Trik",
       "page": 278,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Polecasz Towarzyszowi wykonać jakąś wyznaczoną akcję. Typ: komenda Czas rzucania: 1 tura Szansa: CHA+30+/-modyfikator za trudność Triku",
+      "text": "Polecasz Towarzyszowi wykonać jakąś wyznaczoną akcję.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "komenda",
+        "Czas rzucania": "1 tura",
+        "Szansa": "CHA+30+/-modyfikator za trudność Triku"
+      }
     },
     {
       "id": "ability:wladza_nad_zwierzetami:za_przykladem",
@@ -472,9 +621,15 @@
       "name": "Aspekt Geparda",
       "page": 278,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Zwiększa zasięg wszystkich ruchów twoich i Towarzysza o 1. Typ: stan Czas rzucania: 1 tura Koszt: brak Szansa: pewne",
+      "text": "Zwiększa zasięg wszystkich ruchów twoich i Towarzysza o 1.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "stan",
+        "Czas rzucania": "1 tura",
+        "Koszt": "brak",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:wladza_nad_zwierzetami:wylizanie_ran",
@@ -482,9 +637,15 @@
       "name": "Wylizanie Ran",
       "page": 278,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Przywracasz punkty Życia swojego Zwierzęcego towarzysza do pełna. Można użyć jedynie poza walką. Typ: natychmiastowe Czas rzucania: 10 minut Koszt: wstrzymuje bazową regenerację Energii Szansa: pewne",
+      "text": "Przywracasz punkty Życia swojego Zwierzęcego towarzysza do pełna. Można użyć jedynie poza walką.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "10 minut",
+        "Koszt": "wstrzymuje bazową regenerację Energii",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:wladza_nad_zwierzetami:strzala_z_przyneta",
@@ -492,9 +653,15 @@
       "name": "Strzała z Przynętą",
       "page": 278,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Przygotowujesz strzałę z porcją pokarmu dla twojego zwierzaka. Jeśli strzał podstawowy wzmocniony tą zdolnością trafi w cel, kolejny atak/strzał podstawowy Towarzysza wymierzony w ten cel będzie miał szansę na sukces zwiększoną o 10 oraz obrażenia zwiększone o 1/20 CHA. Typ: wzmocnienie strzału Czas rzucania: darmowe Koszt: 1 Punkt Przygotowania + porcja pokarmu dla Towarzysza Szansa: pewne",
+      "text": "Przygotowujesz strzałę z porcją pokarmu dla twojego zwierzaka. Jeśli strzał podstawowy wzmocniony tą zdolnością trafi w cel, kolejny atak/strzał podstawowy Towarzysza wymierzony w ten cel będzie miał szansę na sukces zwiększoną o 10 oraz obrażenia zwiększone o 1/20 CHA.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie strzału",
+        "Czas rzucania": "darmowe",
+        "Koszt": "1 Punkt Przygotowania + porcja pokarmu dla Towarzysza",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:wladza_nad_zwierzetami:rozkaz_zabicia",
@@ -502,9 +669,16 @@
       "name": "Rozkaz zabicia",
       "page": 278,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Zwiększa szansę na trafienie twojego zwierzaka o 20% na kilka tur. Typ: komenda, wzmocnienie Czas działania: 3+1/20 CHA tury Czas rzucania: 0,5 tury Koszt: 2 Energii Szansa: CHA+30",
+      "text": "Zwiększa szansę na trafienie twojego zwierzaka o 20% na kilka tur.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "komenda, wzmocnienie",
+        "Czas działania": "3+1/20 CHA tury",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii",
+        "Szansa": "CHA+30"
+      }
     },
     {
       "id": "ability:wladza_nad_zwierzetami:gniew_bestii",
@@ -522,9 +696,16 @@
       "name": "Skoordynowany atak",
       "page": 279,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Ty i twój towarzysz razem atakujecie cel, zadając mu obrażenia. Cel musi być w zasięgu ataku/strzału podstawowego zarówno Łowcy jak i Towarzysza. Zdolność może zadawać obrażenia krytyczne, jednak zamiast zadawać 150% obrażeń, jej obrażenia rosną o 1d4+1. Zdolności można użyć nie częściej niż raz na 4 tury. Każde trafienie ataku/strzału podst. twojego Towarzysza (osiągnięto sukces na trafienie, niezależnie od reakcji celu) zmniejsza koszt Energii zdolności o 1. Typ: komenda, uderzenie/strzał Obrażenia: 1d10+1d4+1/20 AGY + 1/10 CHA [fizyczne] Czas rzucania: 1 tura (Zwierzęcy Towarzysz), 0,5 tury (Łowca) Koszt: 4 Energii Szansa: 0,5 x (WS + MBB lub BS + MBS) + CHA + 10",
+      "text": "Ty i twój towarzysz razem atakujecie cel, zadając mu obrażenia. Cel musi być w zasięgu ataku/strzału podstawowego zarówno Łowcy jak i Towarzysza. Zdolność może zadawać obrażenia krytyczne, jednak zamiast zadawać 150% obrażeń, jej obrażenia rosną o 1d4+1. Zdolności można użyć nie częściej niż raz na 4 tury. Każde trafienie ataku/strzału podst. twojego Towarzysza (osiągnięto sukces na trafienie, niezależnie od reakcji celu) zmniejsza koszt Energii zdolności o 1.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "komenda, uderzenie/strzał",
+        "Obrażenia": "1d10+1d4+1/20 AGY + 1/10 CHA [fizyczne]",
+        "Czas rzucania": "1 tura (Zwierzęcy Towarzysz), 0,5 tury (Łowca)",
+        "Koszt": "4 Energii",
+        "Szansa": "0,5 x (WS + MBB lub BS + MBS) + CHA + 10"
+      }
     },
     {
       "id": "ability:wladza_nad_zwierzetami:zwierzak_gruboskorny",
@@ -542,7 +723,7 @@
       "name": "Drapieżnik doskonały",
       "page": 279,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Zwiększa zasięg ruchu towarzysza o +1/+1/+1, jak również zapewnia dodatkowy bonus w zależności od typu:\n\n- Ofensywny – +3% szansy na trafienie krytyczne (Towarzysza i Łowcy);\n\n- Defensywny – +1 punkt pancerza;\n\n- Przebiegły – +1 dodatkową reakcję na turę.\n\nAwanse (4): Zwiększa Maksymalne Życie Towarzysza o +8. Awanse (8): Zapewnia Towarzyszowi +5 do szansy na sukces ataku/strzału podstawowego. Zwiększa obrażenia ataku/strzału podstawowego Towarzysza o +1. Awanse (12): Zapewnia Towarzyszowi dodatkowy bonus zależny od jego typu:\n\n- Ofensywny – zwiększa obrażenia ataku podstawowego o 1d4-1;\n\n- Defensywny – zapewnia dodatkowo +1 Pancerza, +5 do szansy na „Paradę”, jak również +4 Życia;\n\n- Przebiegły – zwiększa obrażenia „Trujących Ataków” do 4 punktów obrażeń na turę, jak również\n\nsprawia, że akcja „Bieg” wzmocniona „Zmianą Pozycji” nie generuje ataków okazji.",
+      "text": "Zwiększa zasięg ruchu towarzysza o +1/+1/+1, jak również zapewnia dodatkowy bonus w zależności od typu:\n\n- Ofensywny – +3% szansy na trafienie krytyczne (Towarzysza i Łowcy);\n- Defensywny – +1 punkt pancerza;\n- Przebiegły – +1 dodatkową reakcję na turę.\n\nAwanse (4): Zwiększa Maksymalne Życie Towarzysza o +8. Awanse (8): Zapewnia Towarzyszowi +5 do szansy na sukces ataku/strzału podstawowego. Zwiększa obrażenia ataku/strzału podstawowego Towarzysza o +1. Awanse (12): Zapewnia Towarzyszowi dodatkowy bonus zależny od jego typu:\n\n- Ofensywny – zwiększa obrażenia ataku podstawowego o 1d4-1;\n- Defensywny – zapewnia dodatkowo +1 Pancerza, +5 do szansy na „Paradę”, jak również +4 Życia;\n- Przebiegły – zwiększa obrażenia „Trujących Ataków” do 4 punktów obrażeń na turę, jak również\n\nsprawia, że akcja „Bieg” wzmocniona „Zmianą Pozycji” nie generuje ataków okazji.",
       "circle": 3,
       "activation": "pasywna",
       "puCost": 4
@@ -564,10 +745,18 @@
       "name": "Rozkaz Szarży",
       "page": 279,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Zwierzak szarżuje na dużym dystansie, zadając obrażenia wszystkim celom w linii i mając szansę na ich ogłuszenie. Przemieszczenie nie generuje ataków okazji. Można użyć raz na 4 tury. Typ: komenda, translokacja, przeszycie, ogłuszenie (10), Obrażenia: 1d10+1/10 AGY [fizyczne] Czas rzucania: 1 tura (zwierzaka), 0,5 tury (łowcy) Zasięg: 3+1/20 AGY Koszt: 5 Energii Szansa: CHA+15",
+      "text": "Zwierzak szarżuje na dużym dystansie, zadając obrażenia wszystkim celom w linii i mając szansę na ich ogłuszenie. Przemieszczenie nie generuje ataków okazji. Można użyć raz na 4 tury.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "komenda, translokacja, przeszycie, ogłuszenie (10)",
+        "Obrażenia": "1d10+1/10 AGY [fizyczne]",
+        "Czas rzucania": "1 tura (zwierzaka), 0,5 tury (łowcy)",
+        "Zasięg": "3+1/20 AGY",
+        "Koszt": "5 Energii",
+        "Szansa": "CHA+15"
+      }
     },
     {
       "id": "ability:wladza_nad_zwierzetami:aspekty_bestii",
@@ -586,10 +775,16 @@
       "name": "Ząbkowany strzał",
       "page": 279,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "Wzmacniasz swój strzał podstawowy, by pobudzić dzikość Towarzysza. Jeśli strzał trafi w cel [nie zostanie zablokowany lub zniweczy reakcją], Towarzysz wyprowadzi w niego darmowy atak lub strzał podstawowy [o ile jest w zasięgu]. Można użyć maksymalnie raz na turę. Typ: wzmocnienie strzału Czas rzucania: darmowe Koszt: 3 Energii Szansa: pewne",
+      "text": "Wzmacniasz swój strzał podstawowy, by pobudzić dzikość Towarzysza. Jeśli strzał trafi w cel [nie zostanie zablokowany lub zniweczy reakcją], Towarzysz wyprowadzi w niego darmowy atak lub strzał podstawowy [o ile jest w zasięgu]. Można użyć maksymalnie raz na turę.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "wzmocnienie strzału",
+        "Czas rzucania": "darmowe",
+        "Koszt": "3 Energii",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:wladza_nad_zwierzetami:sztuczka",
@@ -597,12 +792,19 @@
       "name": "Sztuczka",
       "page": 280,
       "parentId": "abilitySchool:wladza_nad_zwierzetami",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Trik”] Twój towarzysz może wykonać nagłą sztuczkę w czasie walki. Można użyć zdolności na poniższe sposoby:\n\n- Towarzysz może przeturlać się o 3 j. Jeśli wykonano z sukcesem, towarzysz odzyskuje 0,5 tury.\n\nGeneruje ataki Okazji.\n\n- Towarzysz może przemieścić się za istotę, z którą jest w zwarciu. Kolejny atak/strzał podstawowy\n\nktóry Towarzysz wyprowadzi w cel za który się przemieścił, będzie niemożliwy do zniweczenia reakcją.\n\n- Towarzysz może zamienić się z chętnym sojusznikiem [mogącym się przemieścić] w odległości do 2 j.\n\nmiejscami. Nie generuje Ataków Okazji Sztuczki można użyć raz na 3 tury. Nie można użyć, kiedy Łowca jest nieprzytomny. Typ: translokacja Czas rzucania: 0,5 tury (Towarzysza), darmowe (Łowcy) Koszt: darmowe Szansa: CHA+30",
+      "text": "Twój towarzysz może wykonać nagłą sztuczkę w czasie walki. Można użyć zdolności na poniższe sposoby:\n\n- Towarzysz może przeturlać się o 3 j. Jeśli wykonano z sukcesem, towarzysz odzyskuje 0,5 tury.\n\nGeneruje ataki Okazji.\n\n- Towarzysz może przemieścić się za istotę, z którą jest w zwarciu. Kolejny atak/strzał podstawowy\n\nktóry Towarzysz wyprowadzi w cel za który się przemieścił, będzie niemożliwy do zniweczenia reakcją.\n\n- Towarzysz może zamienić się z chętnym sojusznikiem [mogącym się przemieścić] w odległości do 2 j.\n\nmiejscami. Nie generuje Ataków Okazji Sztuczki można użyć raz na 3 tury. Nie można użyć, kiedy Łowca jest nieprzytomny.",
       "circle": 3,
       "activation": "pasywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: zdolność „Trik”"
-      ]
+        "zdolność „Trik”"
+      ],
+      "puCost": 0,
+      "fields": {
+        "Typ": "translokacja",
+        "Czas rzucania": "0,5 tury (Towarzysza), darmowe (Łowcy)",
+        "Koszt": "darmowe",
+        "Szansa": "CHA+30"
+      }
     },
     {
       "id": "abilitySchool:zabojstwo",
@@ -619,12 +821,13 @@
       "name": "Profesjonalny złodziej",
       "page": 282,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "[Brak kosztu PU; Wymagania: AGY >= 30] Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.",
+      "text": "Dzięki swojej finezji i doskonale wyostrzonym zmysłom, Łotr opanował profesjonalnie umiejętność włamywania się. Ilekroć Łotr poświęca na otwarcie zamka za pomocą umiejętności „Otwieranie zamków” przynajmniej minutę, wykonuje dwa rzuty na sukces i wybiera korzystniejszy wynik.",
       "circle": 1,
       "activation": "pasywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: AGY >= 30"
-      ]
+        "AGY >= 30"
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:zabojstwo:trucizny_na_bronie",
@@ -632,9 +835,47 @@
       "name": "Trucizny na Bronie",
       "page": 282,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "Łotr zyskuje możliwość wytworzenia i użycia na swoje bronie trucizn, które będą wpływać na ataki podstawowe zadane tą bronią. Na raz możesz mieć 1 truciznę na broni. Wytworzenie Trucizny: Wytwarzasz szkodliwą substancję i napełniasz fiolkę lub inne niewielkie naczynie. Przy wytwarzaniu wybierz jedną z trucizn z tabeli poniżej. Każda taka dawka trucizny waży 0,1 jednostki. Koszt: 1 Punkt Przygotowania Czas rzucania: 15 minut Szansa: pewne Trucizna:              Opis efektu Przeciwkrzepliwa       Po otrzymaniu obrażeń, wartość leczenia, jaką zraniony cel otrzymuje, jest obniżona o 3. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra. Dezorientacji          Cel zraniony tą bronią, będzie miał obniżoną szansę na sukces wszystkich akcji i reakcji o 5. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra. Martwicza              Cel zraniony tą bronią otrzymuje na początku swojej tury 1 punkt prawdziwych obrażeń [Natura]. Efekt nie kumuluje się. Efekt kończy się od razu, po zadaniu celowi obrażeń. Niestabilnej Magii     Atak bronią zatrutą tą trucizną zadaje o +1 obrażeń więcej, jak również liczy się jako atak magiczny. Użycie Trucizny: Zamaczasz wybraną broń w truciźnie, którą przy sobie posiadasz. Trucizna utrzymuje się na broni przez okres 1 minuty lub do czasu zadania obrażeń 6 razy atakami podstawowymi tą bronią (wykonany rzut na obrażenia, niezależnie od przebicia pancerza celu). Cel zostaje objęty efektem trucizny tylko, jeśli atak sprawił, że cel stracił choć jeden punkt życia. [Alternatywnie zanurzyć możesz w truciźnie 6 sztuk amunicji do broni zasięgowej. Wystrzelony strzał podstawowy z trucizną jest tracony w razie niepowodzenia trafienia celu. Inne szczegóły bez zmian] Koszt: 1 dawka Trucizny Czas rzucania: 0,5 tury Szansa: pewne",
+      "text": "Łotr zyskuje możliwość wytworzenia i użycia na swoje bronie trucizn, które będą wpływać na ataki podstawowe zadane tą bronią. Na raz możesz mieć 1 truciznę na broni.\n\n### Wytworzenie Trucizny\nWytwarzasz szkodliwą substancję i napełniasz fiolkę lub inne niewielkie naczynie. Przy wytwarzaniu wybierz jedną z trucizn z tabeli poniżej. Każda taka dawka trucizny waży 0,1 jednostki.\n\n### Użycie Trucizny\nZamaczasz wybraną broń w truciźnie, którą przy sobie posiadasz. Trucizna utrzymuje się na broni przez okres 1 minuty lub do czasu zadania obrażeń 6 razy atakami podstawowymi tą bronią (wykonany rzut na obrażenia, niezależnie od przebicia pancerza celu). Cel zostaje objęty efektem trucizny tylko, jeśli atak sprawił, że cel stracił choć jeden punkt życia. [Alternatywnie zanurzyć możesz w truciźnie 6 sztuk amunicji do broni zasięgowej. Wystrzelony strzał podstawowy z trucizną jest tracony w razie niepowodzenia trafienia celu. Inne szczegóły bez zmian]",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Koszt": "1 Punkt Przygotowania; 1 dawka Trucizny",
+        "Czas rzucania": "15 minut; 0,5 tury",
+        "Szansa": "pewne; pewne"
+      },
+      "refs": [
+        "table:trucizny_na_bronie_trucizny"
+      ]
+    },
+    {
+      "id": "table:trucizny_na_bronie_trucizny",
+      "kind": "table",
+      "name": "Trucizny",
+      "page": 282,
+      "parentId": "ability:zabojstwo:trucizny_na_bronie",
+      "text": "",
+      "columns": [
+        "Trucizna",
+        "Opis efektu"
+      ],
+      "rows": [
+        [
+          "Przeciwkrzepliwa",
+          "Po otrzymaniu obrażeń, wartość leczenia, jaką zraniony cel otrzymuje, jest obniżona o 3. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra."
+        ],
+        [
+          "Dezorientacji",
+          "Cel zraniony tą bronią, będzie miał obniżoną szansę na sukces wszystkich akcji i reakcji o 5. Efekt nie kumuluje się. Efekt działa do początku kolejnej tury Łotra."
+        ],
+        [
+          "Martwicza",
+          "Cel zraniony tą bronią otrzymuje na początku swojej tury 1 punkt prawdziwych obrażeń [Natura]. Efekt nie kumuluje się. Efekt kończy się od razu, po zadaniu celowi obrażeń."
+        ],
+        [
+          "Niestabilnej Magii",
+          "Atak bronią zatrutą tą trucizną zadaje o +1 obrażeń więcej, jak również liczy się jako atak magiczny."
+        ]
+      ]
     },
     {
       "id": "ability:zabojstwo:szczescie_zabojcy",
@@ -672,9 +913,15 @@
       "name": "Plan Zapasowy",
       "page": 283,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "Przywracasz sobie 2 punkty Kondycji. Typ: wzmocnienie Czas rzucania: darmowe Koszt: 1 Punkt Przygotowania Szansa: pewne",
+      "text": "Przywracasz sobie 2 punkty Kondycji.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "darmowe",
+        "Koszt": "1 Punkt Przygotowania",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:zabojstwo:krytyczne_podejscie",
@@ -692,9 +939,16 @@
       "name": "Substancja Usypiająca",
       "page": 283,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "Doskakuje do wroga i wywołuje test na Uśpienie (10). Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz. Typ: uderzenie, uśpienie (10), translokacja Czas rzucania: 0,5 tury Koszt: 2 Energii Zasięg: 3+1/20 AGY Szansa: WS + MBB + 5",
+      "text": "Doskakuje do wroga i wywołuje test na Uśpienie (10). Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "uderzenie, uśpienie (10), translokacja",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii",
+        "Zasięg": "3+1/20 AGY",
+        "Szansa": "WS + MBB + 5"
+      }
     },
     {
       "id": "ability:zabojstwo:garota",
@@ -702,9 +956,17 @@
       "name": "Garota",
       "page": 283,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "Doskakuje do wroga, zadaje przeciwnikowi dotkliwe obrażenia i wycisza go na 1 turę. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz. Wymaga garoty. Typ: uderzenie, wyciszenie (1), translokacja Obrażenia: 1d10+1/10 AGY [fizyczne] Czas rzucania: darmowe Koszt: 5 Energii Zasięg: 3+1/20 AGY Szansa: WS + MBB + 5",
+      "text": "Doskakuje do wroga, zadaje przeciwnikowi dotkliwe obrażenia i wycisza go na 1 turę. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz. Wymaga garoty.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "uderzenie, wyciszenie (1), translokacja",
+        "Obrażenia": "1d10+1/10 AGY [fizyczne]",
+        "Czas rzucania": "darmowe",
+        "Koszt": "5 Energii",
+        "Zasięg": "3+1/20 AGY",
+        "Szansa": "WS + MBB + 5"
+      }
     },
     {
       "id": "ability:zabojstwo:cios_ponizej_pasa",
@@ -712,9 +974,17 @@
       "name": "Cios poniżej pasa",
       "page": 283,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "Doskakuje do wroga i zadaje przeciwnikowi dotkliwe obrażenia. Ma szansę na ogłuszenie celu. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz. Typ: uderzenie, ogłuszenie (10), translokacja Obrażenia: 1d6+1/10 AGY [fizyczne] Czas rzucania: darmowe Koszt: 5 Energii Zasięg: 3+1/20 AGY Szansa: WS + MBB + 5",
+      "text": "Doskakuje do wroga i zadaje przeciwnikowi dotkliwe obrażenia. Ma szansę na ogłuszenie celu. Można użyć tylko z ukrycia. Zasięg doskoku to 3+1/20 AGY. Nie wymaga broni do walki wręcz.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "uderzenie, ogłuszenie (10), translokacja",
+        "Obrażenia": "1d6+1/10 AGY [fizyczne]",
+        "Czas rzucania": "darmowe",
+        "Koszt": "5 Energii",
+        "Zasięg": "3+1/20 AGY",
+        "Szansa": "WS + MBB + 5"
+      }
     },
     {
       "id": "ability:zabojstwo:wypatroszenie",
@@ -722,9 +992,16 @@
       "name": "Wypatroszenie",
       "page": 283,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "Zdaje przeciwnikowi dotkliwe obrażenia. Może generować trafienia krytyczne. Można użyć maksymalnie 2 razy w przeciągu tury. Aby użyć, cel musiał w tej turze otrzymać od Ciebie obrażenia. Typ: uderzenie Obrażenia: 1d8+1/20 AGY [fizyczne] Czas rzucania: darmowe Koszt: 3 Energii Szansa: WS + MBB",
+      "text": "Zdaje przeciwnikowi dotkliwe obrażenia. Może generować trafienia krytyczne. Można użyć maksymalnie 2 razy w przeciągu tury. Aby użyć, cel musiał w tej turze otrzymać od Ciebie obrażenia.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "uderzenie",
+        "Obrażenia": "1d8+1/20 AGY [fizyczne]",
+        "Czas rzucania": "darmowe",
+        "Koszt": "3 Energii",
+        "Szansa": "WS + MBB"
+      }
     },
     {
       "id": "ability:zabojstwo:dobijajacy_strzal",
@@ -732,12 +1009,21 @@
       "name": "Dobijający Strzał",
       "page": 284,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”] Wykonujesz precyzyjny strzał, mający na celu dobić przeciwnika. Unieprzytomnienie lub zabicie wroga Dobijającym Strzałem powoduje odzyskanie 1d4+1 Energii i 1 ładunku Kombinacji. Zadaje 200% obrażeń w nieprzytomne lub powalone cele. Typ: strzał Obrażenia: 1d12+2+1/10 PER [fizyczne] Czas rzucania: darmowe Koszt: 2 Energii (broń dwuręczna)/6 Energii (broń jednoręczna), 4 ładunki Zabójczej Kombinacji Szansa: BS+MBS+10 Zasięg: równy strzałowi podstawowemu",
+      "text": "Wykonujesz precyzyjny strzał, mający na celu dobić przeciwnika. Unieprzytomnienie lub zabicie wroga Dobijającym Strzałem powoduje odzyskanie 1d4+1 Energii i 1 ładunku Kombinacji. Zadaje 200% obrażeń w nieprzytomne lub powalone cele.",
       "circle": 3,
       "activation": "aktywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”"
-      ]
+        "zdolność „Zabójcza Kombinacja”"
+      ],
+      "puCost": 0,
+      "fields": {
+        "Typ": "strzał",
+        "Obrażenia": "1d12+2+1/10 PER [fizyczne]",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Energii (broń dwuręczna)/6 Energii (broń jednoręczna), 4 ładunki Zabójczej Kombinacji",
+        "Szansa": "BS+MBS+10",
+        "Zasięg": "równy strzałowi podstawowemu"
+      }
     },
     {
       "id": "ability:zabojstwo:rozjatrzenie",
@@ -745,12 +1031,20 @@
       "name": "Rozjątrzenie",
       "page": 284,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”] Wpuszczasz silną truciznę przy kolejnym ataku/strzale podstawowym, zadając obrażenia prawdziwe co turę. Wszystkie efekty \"Trucizn na Bronie\" na celu Rozjątrzenia trwają aż do zakończenia trwania efektu Rozjątrzenia. Typ: wzmocnienie ataku/wzmocnienie strzału, obrażenia w czasie (3), prawdziwe Obrażenia: 1d8 + 1/20 AGY [Natura] Czas rzucania: darmowe Koszt: 2 Energii, 4 ładunki Zabójczej Kombinacji Szansa: pewne",
+      "text": "Wpuszczasz silną truciznę przy kolejnym ataku/strzale podstawowym, zadając obrażenia prawdziwe co turę. Wszystkie efekty \"Trucizn na Bronie\" na celu Rozjątrzenia trwają aż do zakończenia trwania efektu Rozjątrzenia.",
       "circle": 3,
       "activation": "aktywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”"
-      ]
+        "zdolność „Zabójcza Kombinacja”"
+      ],
+      "puCost": 0,
+      "fields": {
+        "Typ": "wzmocnienie ataku/wzmocnienie strzału, obrażenia w czasie (3), prawdziwe",
+        "Obrażenia": "1d8 + 1/20 AGY [Natura]",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Energii, 4 ładunki Zabójczej Kombinacji",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:zabojstwo:vendetta",
@@ -758,10 +1052,16 @@
       "name": "Vendetta",
       "page": 284,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "Oznaczasz cel. Za każdym razem, gdy twój atak podstawowy lub strzał podstawowy trafia w cel, koszt następnego użycia zdolności „Wypatroszenie” [lub „Patroszący Strzał”] jest zmniejszony o 1. Jednocześnie może być oznaczony tylko 1 cel. Utrzymuje się do śmierci celu lub przez 10 minut. Typ: natychmiastowe, klątwa Czas rzucania: darmowe Koszt: 5 Energii Szansa: pewne",
+      "text": "Oznaczasz cel. Za każdym razem, gdy twój atak podstawowy lub strzał podstawowy trafia w cel, koszt następnego użycia zdolności „Wypatroszenie” [lub „Patroszący Strzał”] jest zmniejszony o 1. Jednocześnie może być oznaczony tylko 1 cel. Utrzymuje się do śmierci celu lub przez 10 minut.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "natychmiastowe, klątwa",
+        "Czas rzucania": "darmowe",
+        "Koszt": "5 Energii",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:zabojstwo:przygotowanie",
@@ -791,10 +1091,16 @@
       "name": "Matactwo",
       "page": 284,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "Możesz jednorazowo użyć zdolności wymagającej ukrycia, mimo znajdowania się poza Ukryciem. Można użyć raz na 4 tury. Typ: wzmocnienie Czas rzucania: darmowe Koszt: 2 Energii Szansa: pewne",
+      "text": "Możesz jednorazowo użyć zdolności wymagającej ukrycia, mimo znajdowania się poza Ukryciem. Można użyć raz na 4 tury.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Energii",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:zabojstwo:wykrwawienie",
@@ -824,12 +1130,13 @@
       "name": "Wachlarz Zatrutych Ostrzy",
       "page": 284,
       "parentId": "abilitySchool:zabojstwo",
-      "text": "[Brak kosztu PU; Wymagania: zdolności „Wachlarz Ostrzy”, „Trucizny na bronie”, SPT>=35] Użycie „Wachlarza Ostrzy” obejmuje cele wybranym efektem z „Trucizn na bronie”.",
+      "text": "Użycie „Wachlarza Ostrzy” obejmuje cele wybranym efektem z „Trucizn na bronie”.",
       "circle": 3,
       "activation": "pasywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: zdolności „Wachlarz Ostrzy”, „Trucizny na bronie”, SPT>=35"
-      ]
+        "zdolności „Wachlarz Ostrzy”, „Trucizny na bronie”, SPT>=35"
+      ],
+      "puCost": 0
     },
     {
       "id": "abilitySchool:mistrzostwo_cieni",
@@ -846,12 +1153,13 @@
       "name": "Cienista dłoń",
       "page": 285,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "[Brak kosztu PU; Wymagania: umiejętność zaawansowana Sztuka Magiczna (2), SPT + INT >= 40] Możesz użyć magii Cieni, by otworzyć niewielki portal magiczny do wybranej zacienionej lokacji w promieniu do 10 j. Łotr nie musi widzieć tej lokacji, jednak musi być świadomy jej pozycji w przestrzeni. Przykładami takich lokacji są cień pod murem, ale też m.in. wnętrze cudzej torby czy kieszeni. Przez portal wejściowy przełożyć można tylko dłoń, na maksymalną odległość 20 cm. Po przejściu przez portal, przybiera ona formę niewidzialnej energii magicznej – nie może bezpośrednio uszkodzić lub zranić celu za portalem. Podniesione za portalem przedmioty będą dla obserwatora widoczne jako lewitujące i mogą być przesuwane powoli. Portal może pozostać otwarty maksymalnie przez 30 sekund. W tym czasie Łotr nie może się ruszać, ani wykonywać innych czynności, bez wcześniejszego wyciągnięcia ręki z portalu. Zdolności tej można użyć nie częściej niż raz na godzinę.",
+      "text": "Możesz użyć magii Cieni, by otworzyć niewielki portal magiczny do wybranej zacienionej lokacji w promieniu do 10 j. Łotr nie musi widzieć tej lokacji, jednak musi być świadomy jej pozycji w przestrzeni. Przykładami takich lokacji są cień pod murem, ale też m.in. wnętrze cudzej torby czy kieszeni. Przez portal wejściowy przełożyć można tylko dłoń, na maksymalną odległość 20 cm. Po przejściu przez portal, przybiera ona formę niewidzialnej energii magicznej – nie może bezpośrednio uszkodzić lub zranić celu za portalem. Podniesione za portalem przedmioty będą dla obserwatora widoczne jako lewitujące i mogą być przesuwane powoli. Portal może pozostać otwarty maksymalnie przez 30 sekund. W tym czasie Łotr nie może się ruszać, ani wykonywać innych czynności, bez wcześniejszego wyciągnięcia ręki z portalu. Zdolności tej można użyć nie częściej niż raz na godzinę.",
       "circle": 1,
       "activation": "pasywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: umiejętność zaawansowana Sztuka Magiczna (2), SPT + INT >= 40"
-      ]
+        "umiejętność zaawansowana Sztuka Magiczna (2), SPT + INT >= 40"
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:mistrzostwo_cieni:szpon_ciemnosci",
@@ -879,9 +1187,15 @@
       "name": "Złowieszczy cios",
       "page": 285,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu. Typ: wzmocnienie ataku Wartość Przebicia: 50% pancerza celu Czas rzucania: darmowe Koszt: 2 Energii Szansa: UM + 10",
+      "text": "Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie ataku Wartość Przebicia: 50% pancerza celu",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Energii",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:gwiazdy_cieni",
@@ -889,9 +1203,17 @@
       "name": "Gwiazdy Cieni",
       "page": 285,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "Rzucasz we wroga trzema shurikenami. Możesz się przemieszczać w czasie rzucania o 2+1/10 AGY j. (generuje Ataki Okazji). Typ: pocisk, grad (3), translokacja Obrażenia: 1d6+1/20 PER [Cień] Koszt: 1 Energii Zasięg: 6+1/20 PER Czas rzucania: 1 tura Szansa: UM + 5",
+      "text": "Rzucasz we wroga trzema shurikenami. Możesz się przemieszczać w czasie rzucania o 2+1/10 AGY j. (generuje Ataki Okazji).",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk, grad (3), translokacja",
+        "Obrażenia": "1d6+1/20 PER [Cień]",
+        "Koszt": "1 Energii",
+        "Zasięg": "6+1/20 PER",
+        "Czas rzucania": "1 tura",
+        "Szansa": "UM + 5"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:cios_w_plecy",
@@ -909,9 +1231,15 @@
       "name": "Zniknięcie",
       "page": 285,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "Znikasz wśród Cieni. Wchodzisz w Ukrycie magiczne. Musisz znajdować się przynajmniej 2 j. od wroga. Ukrycie to utrzymuje się maksymalnie przez 30 minut. Typ: wzmocnienie Czas rzucania: 0,5 tury Koszt: 2 Energii Szansa: Ukrycie + 10",
+      "text": "Znikasz wśród Cieni. Wchodzisz w Ukrycie magiczne. Musisz znajdować się przynajmniej 2 j. od wroga. Ukrycie to utrzymuje się maksymalnie przez 30 minut.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii",
+        "Szansa": "Ukrycie + 10"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:mroczne_serce",
@@ -959,9 +1287,17 @@
       "name": "Wachlarz Ostrzy",
       "page": 286,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "Ciskasz ostrzami zrodzonymi z Cieni w obszar 1x3 j., z centrum na polu przyległym do łotra, zadając obrażenia wszystkim obecnym tam celom. Zadanie obrażeń co najmniej dwóm wrogom refunduje koszt Energii tej zdolności. Typ: pocisk Obrażenia: 1d8+1/10 PER [Cień] Zasięg: 3 j. Czas rzucania: 0,5 tury Koszt: 4 Energii Szansa: UM + 10",
+      "text": "Ciskasz ostrzami zrodzonymi z Cieni w obszar 1x3 j., z centrum na polu przyległym do łotra, zadając obrażenia wszystkim obecnym tam celom. Zadanie obrażeń co najmniej dwóm wrogom refunduje koszt Energii tej zdolności.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk",
+        "Obrażenia": "1d8+1/10 PER [Cień]",
+        "Zasięg": "3 j.",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "4 Energii",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:cieniste_rozprucie",
@@ -969,12 +1305,21 @@
       "name": "Cieniste Rozprucie",
       "page": 286,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”] Wykonujesz potężne cięcie, przepełnione energią cieni. Wyzwolona energia po skutecznym ataku daje ci Osłonę, jeśli przeciwnik straci przytomność, albo zadaje Ci obrażenia prawdziwe, jeśli tak się nie stanie. Typ: uderzenie, osłona, prawdziwe Obrażenia (uderzenie): 2d10+1/10 SPT [Cień] Osłona/obrażenia prawdziwe: 1d8 +1/20 SPT [Cień] Czas rzucania: darmowe Koszt: 4 Energii, 4 ładunki Zabójczej Kombinacji Szansa: WS+MBB+5",
+      "text": "Wykonujesz potężne cięcie, przepełnione energią cieni. Wyzwolona energia po skutecznym ataku daje ci Osłonę, jeśli przeciwnik straci przytomność, albo zadaje Ci obrażenia prawdziwe, jeśli tak się nie stanie.",
       "circle": 3,
       "activation": "aktywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”"
-      ]
+        "zdolność „Zabójcza Kombinacja”"
+      ],
+      "puCost": 0,
+      "fields": {
+        "Typ": "uderzenie, osłona, prawdziwe",
+        "Obrażenia (uderzenie)": "2d10+1/10 SPT [Cień]",
+        "Osłona/obrażenia prawdziwe": "1d8 +1/20 SPT [Cień]",
+        "Czas rzucania": "darmowe",
+        "Koszt": "4 Energii, 4 ładunki Zabójczej Kombinacji",
+        "Szansa": "WS+MBB+5"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:kradziez_cienia",
@@ -982,12 +1327,21 @@
       "name": "Kradzież Cienia",
       "page": 286,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”] Znikasz z obecnego miejsca i chowasz się w cieniu swojego przeciwnika, odsłaniając jego słabe punkty, powodując zmniejszenie jego pancerza o 50%, szanse na trafienie go zwiększają się o 10, a szansa na trafienie krytyczne wobec niego zwiększona jest o 5 do początku twojej następnej tury. Można użyć tylko z ukrycia. W czasie trwania efektu nie możesz wykonywać akcji, ale nie możesz być również celem akcji (dalej możesz otrzymać obrażenia obszarowe) i nieprzerwanie znajdujesz się w Ukryciu. Na początku twojej następnej tury, wyskakujesz z cienia pojawiając się na wybranym polu obok celu, wyprowadzając pewny atak podstawowy, który zada pewne obrażenia krytyczne. Typ: translokacja, uderzenie, klątwa (1) Czas rzucania: 1 tura Obrażenia: obrażenia ataku podstawowego (150%) Koszt: 2 Energii, 4 ładunki Zabójczej Kombinacji Zasięg: 8+1/20 PER Szansa: UM",
+      "text": "Znikasz z obecnego miejsca i chowasz się w cieniu swojego przeciwnika, odsłaniając jego słabe punkty, powodując zmniejszenie jego pancerza o 50%, szanse na trafienie go zwiększają się o 10, a szansa na trafienie krytyczne wobec niego zwiększona jest o 5 do początku twojej następnej tury. Można użyć tylko z ukrycia. W czasie trwania efektu nie możesz wykonywać akcji, ale nie możesz być również celem akcji (dalej możesz otrzymać obrażenia obszarowe) i nieprzerwanie znajdujesz się w Ukryciu. Na początku twojej następnej tury, wyskakujesz z cienia pojawiając się na wybranym polu obok celu, wyprowadzając pewny atak podstawowy, który zada pewne obrażenia krytyczne.",
       "circle": 3,
       "activation": "aktywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”"
-      ]
+        "zdolność „Zabójcza Kombinacja”"
+      ],
+      "puCost": 0,
+      "fields": {
+        "Typ": "translokacja, uderzenie, klątwa (1)",
+        "Czas rzucania": "1 tura",
+        "Obrażenia": "obrażenia ataku podstawowego (150%)",
+        "Koszt": "2 Energii, 4 ładunki Zabójczej Kombinacji",
+        "Zasięg": "8+1/20 PER",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:ostrze_nocy",
@@ -995,12 +1349,19 @@
       "name": "Ostrze Nocy",
       "page": 286,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Złowieszczy Cios”] Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu i nałoży na cel klątwę, która pochłonie 4+1/10 SPT leczenia, które cel ma przyjąć. Klątwa utrzymuje się do początku kolejnej tury łotra lub do momentu, kiedy pochłonie odpowiednią wartość leczenia. Nie można wzmocnić jednego ataku tą zdolnością oraz „Złowieszczym Ciosem”. Typ: wzmocnienie ataku Wartość Przebicia: 50% pancerza celu Czas rzucania: darmowe Koszt: 3 Energii Szansa: UM + 10",
+      "text": "Wzmacnia kolejny atak podstawowy mocą Cienia. Przebije on część punktów pancerza celu i nałoży na cel klątwę, która pochłonie 4+1/10 SPT leczenia, które cel ma przyjąć. Klątwa utrzymuje się do początku kolejnej tury łotra lub do momentu, kiedy pochłonie odpowiednią wartość leczenia. Nie można wzmocnić jednego ataku tą zdolnością oraz „Złowieszczym Ciosem”.",
       "circle": 3,
       "activation": "aktywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: zdolność „Złowieszczy Cios”"
-      ]
+        "zdolność „Złowieszczy Cios”"
+      ],
+      "puCost": 0,
+      "fields": {
+        "Typ": "wzmocnienie ataku Wartość Przebicia: 50% pancerza celu",
+        "Czas rzucania": "darmowe",
+        "Koszt": "3 Energii",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:oczy_ciemnosci",
@@ -1008,12 +1369,19 @@
       "name": "Oczy Ciemności",
       "page": 287,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "[Brak kosztu PU] Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa. Typ: wzmocnienie Koszt: 1 Energii, wstrzymuje bazową regenerację Energii Czas rzucania: 0,5 tury Szansa: pewne",
+      "text": "Pozwala na dostosowanie oczu postaci do widzenia w absolutnej ciemności. Przez kolejne 10 minut, możesz widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
       "circle": 3,
       "activation": "aktywna",
       "requirements": [
         "Brak kosztu PU"
-      ]
+      ],
+      "puCost": 0,
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Koszt": "1 Energii, wstrzymuje bazową regenerację Energii",
+        "Czas rzucania": "0,5 tury",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:przejscie_przez_cienie",
@@ -1021,10 +1389,18 @@
       "name": "Przejście przez Cienie",
       "page": 287,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "Przemieszczasz się wśród Cieni. Możesz przenikać przez istoty na swojej drodze. Otrzymują one prawdziwe obrażenia niemożliwe do uniknięcia. Opuszczenie strefy kontroli wroga nie generuje ataków okazji. Typ: translokacja, prawdziwe Obrażenia: 1d6+1/20 PER [Cień] Zasięg: 3+1/20 SPT Koszt: 3 Energii Czas rzucania: 0,5 tury Szansa: UM + 10",
+      "text": "Przemieszczasz się wśród Cieni. Możesz przenikać przez istoty na swojej drodze. Otrzymują one prawdziwe obrażenia niemożliwe do uniknięcia. Opuszczenie strefy kontroli wroga nie generuje ataków okazji.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "translokacja, prawdziwe",
+        "Obrażenia": "1d6+1/20 PER [Cień]",
+        "Zasięg": "3+1/20 SPT",
+        "Koszt": "3 Energii",
+        "Czas rzucania": "0,5 tury",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:taniec_cieni",
@@ -1032,10 +1408,17 @@
       "name": "Taniec Cieni",
       "page": 287,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "Otaczasz się cieniami, które rozmywają twój obraz. Zyskujesz 15% szansy na blok nadchodzących obrażeń, a wszystkie twoje akcje ofensywne są o 15 trudniejsze do uniknięcia. Ciosy wzmocnione „Ostrzem Nocy” zadają w tym okresie +1/10 SPT obrażeń. Można użyć raz na godzinę. Typ: wzmocnienie Blok: +15% Czas działania: 3 tury Koszt: 3 Energii, 1 Punkt Przygotowania Czas rzucania: darmowe Szansa: pewne",
+      "text": "Otaczasz się cieniami, które rozmywają twój obraz. Zyskujesz 15% szansy na blok nadchodzących obrażeń, a wszystkie twoje akcje ofensywne są o 15 trudniejsze do uniknięcia. Ciosy wzmocnione „Ostrzem Nocy” zadają w tym okresie +1/10 SPT obrażeń. Można użyć raz na godzinę.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "wzmocnienie Blok: +15%",
+        "Czas działania": "3 tury",
+        "Koszt": "3 Energii, 1 Punkt Przygotowania",
+        "Czas rzucania": "darmowe",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:mistrzostwo_cieni:kolekcjoner_kosci",
@@ -1054,10 +1437,17 @@
       "name": "Znak Żniwiarza",
       "page": 287,
       "parentId": "abilitySchool:mistrzostwo_cieni",
-      "text": "Oznaczasz cel upiornym piętnem Mrocznej Energii. Obrażenia od kolejnego ataku podstawowego lub strzału podstawowego Łotra są zwiększone do 150% [całość liczy się jako obrażenia od Cienia]. Można użyć z ukrycia bez jego przerwania. Nie inicjalizuje walki. Znak utrzymuje się na celu przez 2 tury (licząc od kolejnej tury Łotra, do końca ostatniej tury). Typ: natychmiastowa, klątwa Koszt: 3 Energii Czas rzucania: 0,5 tury Zasięg: 5+1/20 PER Szansa: UM + 5",
+      "text": "Oznaczasz cel upiornym piętnem Mrocznej Energii. Obrażenia od kolejnego ataku podstawowego lub strzału podstawowego Łotra są zwiększone do 150% [całość liczy się jako obrażenia od Cienia]. Można użyć z ukrycia bez jego przerwania. Nie inicjalizuje walki. Znak utrzymuje się na celu przez 2 tury (licząc od kolejnej tury Łotra, do końca ostatniej tury).",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "natychmiastowa, klątwa",
+        "Koszt": "3 Energii",
+        "Czas rzucania": "0,5 tury",
+        "Zasięg": "5+1/20 PER",
+        "Szansa": "UM + 5"
+      }
     },
     {
       "id": "abilitySchool:walka",
@@ -1104,9 +1494,15 @@
       "name": "Sprint",
       "page": 288,
       "parentId": "abilitySchool:walka",
-      "text": "Kolejna akcja „Bieg” (w tej turze) wymaga jedynie 0,5 tury. Można użyć raz na turę. Typ: natychmiastowe Czas rzucania: darmowe Koszt: 3 Energii Szansa: pewne",
+      "text": "Kolejna akcja „Bieg” (w tej turze) wymaga jedynie 0,5 tury. Można użyć raz na turę.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "darmowe",
+        "Koszt": "3 Energii",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:walka:mistrz_zwarcia",
@@ -1114,12 +1510,13 @@
       "name": "Mistrz zwarcia",
       "page": 288,
       "parentId": "abilitySchool:walka",
-      "text": "[Brak kosztu PU; Wymagania: umiejętność „Mistrzostwo Broni Strzeleckiej (3)”] Znosi karę za strzał w zwarciu.",
+      "text": "Znosi karę za strzał w zwarciu.",
       "circle": 1,
       "activation": "pasywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: umiejętność „Mistrzostwo Broni Strzeleckiej (3)”"
-      ]
+        "umiejętność „Mistrzostwo Broni Strzeleckiej (3)”"
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:walka:postawa_defensywna",
@@ -1127,9 +1524,15 @@
       "name": "Postawa defensywna",
       "page": 288,
       "parentId": "abilitySchool:walka",
-      "text": "Zwiększa szansę na sukces umiejętności reakcji o 5 na jedną turę. Daje na ten okres dodatkową akcję reakcji. Można użyć raz na turę. Typ: natychmiastowe Czas rzucania: darmowe Koszt: 2 Energii Szansa: WS + MBB + 10",
+      "text": "Zwiększa szansę na sukces umiejętności reakcji o 5 na jedną turę. Daje na ten okres dodatkową akcję reakcji. Można użyć raz na turę.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Energii",
+        "Szansa": "WS + MBB + 10"
+      }
     },
     {
       "id": "ability:walka:miedzy_oczy",
@@ -1137,9 +1540,16 @@
       "name": "Między oczy",
       "page": 288,
       "parentId": "abilitySchool:walka",
-      "text": "Wykonujesz dokładny strzał ze swojej broni zasięgowej, zadając dotkliwe obrażenia. Może zadawać obrażenia krytyczne, a ich szansa na zadanie obrażeń krytycznych rośnie o 7. Zasięg równy zasięgowy broni zasięgowej Łotra. Można użyć raz na turę. Dla innych zdolności i efektów liczy się jako strzał podstawowy. Typ: strzał Obrażenia: 1d6+1/10 PER [broń jednoręczna] | 1d8+1/8 PER [broń dwuręczna] [fizyczne] Koszt: 2 Energii [broń jednoręczna] | 4 Energii [broń dwuręczna] Czas rzucania: 0,5 tury Szansa: BS + MBS",
+      "text": "Wykonujesz dokładny strzał ze swojej broni zasięgowej, zadając dotkliwe obrażenia. Może zadawać obrażenia krytyczne, a ich szansa na zadanie obrażeń krytycznych rośnie o 7. Zasięg równy zasięgowy broni zasięgowej Łotra. Można użyć raz na turę. Dla innych zdolności i efektów liczy się jako strzał podstawowy.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "strzał",
+        "Obrażenia": "1d6+1/10 PER [broń jednoręczna] | 1d8+1/8 PER [broń dwuręczna] [fizyczne]",
+        "Koszt": "2 Energii [broń jednoręczna] | 4 Energii [broń dwuręczna]",
+        "Czas rzucania": "0,5 tury",
+        "Szansa": "BS + MBS"
+      }
     },
     {
       "id": "ability:walka:lamacz_mieczy",
@@ -1167,9 +1577,15 @@
       "name": "Pchnięcie",
       "page": 289,
       "parentId": "abilitySchool:walka",
-      "text": "Twój kolejny atak podstawowy przebije cel, mogąc zadać obrażenia przeciwnikowi znajdującemu się za nim. Atak zada dodatkowe obrażenia. Można użyć raz na turę. Typ: wzmocnienie ataku, przeszycie (1) Obrażenia dodatkowe: 1+1/20 AGY Czas rzucania: darmowe Koszt: 2 Energii [broń jednoręczna] | 3 Energii [broń dwuręczna] Szansa: pewna",
+      "text": "Twój kolejny atak podstawowy przebije cel, mogąc zadać obrażenia przeciwnikowi znajdującemu się za nim. Atak zada dodatkowe obrażenia. Można użyć raz na turę.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie ataku, przeszycie (1) Obrażenia dodatkowe: 1+1/20 AGY",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Energii [broń jednoręczna] | 3 Energii [broń dwuręczna]",
+        "Szansa": "pewna"
+      }
     },
     {
       "id": "ability:walka:kontratak",
@@ -1187,12 +1603,20 @@
       "name": "Śmierć z wysoka",
       "page": 289,
       "parentId": "abilitySchool:walka",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”] Wykonujesz zwinny manewr zadając natychmiastowe obrażenia w rozbłysku, następnie wyskakujesz i rzucasz się na cel w zasięgu, wykonując w niego atak podstawowy, z szansą na trafienie krytyczne zwiększoną o 10. Każdy cel trafiony przez rozbłysk liczy się jako 1 atak na poczet zdolności pasywnych \"Skrytobójca\" i \"Szybki Atak\". Wyskok nie generuje Ataków Okazji. Typ: uderzenie, translokacja, rozbłysk, natychmiastowe Obrażenia (rozbłysk): 1d6+1/20 AGY [fizyczne] Obrażenia (doskok): obrażenia broni [fizyczne] Czas rzucania: 0,5 tury Koszt: 4 ładunki Zabójczej Kombinacji, 2 Kondycji Zasięg: 2+1/10 AGY Szansa: WS+MBB+10 (rozbłysk), szansa na atak podstawowy (doskok)",
+      "text": "Wykonujesz zwinny manewr zadając natychmiastowe obrażenia w rozbłysku, następnie wyskakujesz i rzucasz się na cel w zasięgu, wykonując w niego atak podstawowy, z szansą na trafienie krytyczne zwiększoną o 10. Każdy cel trafiony przez rozbłysk liczy się jako 1 atak na poczet zdolności pasywnych \"Skrytobójca\" i \"Szybki Atak\". Wyskok nie generuje Ataków Okazji.",
       "circle": 3,
       "activation": "aktywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”"
-      ]
+        "zdolność „Zabójcza Kombinacja”"
+      ],
+      "puCost": 0,
+      "fields": {
+        "Typ": "uderzenie, translokacja, rozbłysk, natychmiastowe Obrażenia (rozbłysk): 1d6+1/20 AGY [fizyczne] Obrażenia (doskok): obrażenia broni [fizyczne]",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "4 ładunki Zabójczej Kombinacji, 2 Kondycji",
+        "Zasięg": "2+1/10 AGY",
+        "Szansa": "WS+MBB+10 (rozbłysk), szansa na atak podstawowy (doskok)"
+      }
     },
     {
       "id": "ability:walka:zabojczy_wir",
@@ -1200,12 +1624,21 @@
       "name": "Zabójczy Wir",
       "page": 289,
       "parentId": "abilitySchool:walka",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”] Wykonujesz obrót, wykonując wściekłe, szybkie ataki wszystkimi brońmi jakie trzymasz w rękach. Każdą bronią jaką trzymasz, możesz wykonać 4+1/10 PER ataków lub strzałów podstawowych w cele w zasięgu danej broni. Każda broń nie może wyprowadzić więcej niż 1 atak/strzał w 1 cel. Typ: uderzenie, strzał Obrażenia: równe obrażeniom używanych broni Czas rzucania: 1 tura Koszt: 4 ładunki Zabójczej Kombinacji Zasięg: rozbłysk (broń do walki wręcz), zasięg broni (broń do walki zasięgowej) Szansa: pewne",
+      "text": "Wykonujesz obrót, wykonując wściekłe, szybkie ataki wszystkimi brońmi jakie trzymasz w rękach. Każdą bronią jaką trzymasz, możesz wykonać 4+1/10 PER ataków lub strzałów podstawowych w cele w zasięgu danej broni. Każda broń nie może wyprowadzić więcej niż 1 atak/strzał w 1 cel.",
       "circle": 3,
       "activation": "aktywna",
       "requirements": [
-        "Brak kosztu PU; Wymagania: zdolność „Zabójcza Kombinacja”"
-      ]
+        "zdolność „Zabójcza Kombinacja”"
+      ],
+      "puCost": 0,
+      "fields": {
+        "Typ": "uderzenie, strzał",
+        "Obrażenia": "równe obrażeniom używanych broni",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 ładunki Zabójczej Kombinacji",
+        "Zasięg": "rozbłysk (broń do walki wręcz), zasięg broni (broń do walki zasięgowej)",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:walka:smialy_atak",
@@ -1213,10 +1646,16 @@
       "name": "Śmiały atak",
       "page": 289,
       "parentId": "abilitySchool:walka",
-      "text": "Pasywna: Twoje trafienie krytyczne we wroga (wykonany był rzut na obrażenia) powoduje, że możesz wykonać w niego w tej turze darmowy atak podstawowy. Nie może aktywować się więcej niż 1 raz w przeciągu tury. Aktywna: postać może podnieść skuteczność swoich ataków do początku kolejnej tury. Po aktywacji tej zdolności, szansa na sukces ataków i strzałów podstawowych rośnie o +5, a ich obrażenia o +1, Odwaga postaci rośnie o +10, ale szansa na sukces „Uniku” i „Parady spadają o -10. Typ: Wzmocnienie Czas rzucania: darmowe Koszt: 1 Energii lub 1 Kondycji Szansa: pewne",
+      "text": "Pasywna: Twoje trafienie krytyczne we wroga (wykonany był rzut na obrażenia) powoduje, że możesz wykonać w niego w tej turze darmowy atak podstawowy. Nie może aktywować się więcej niż 1 raz w przeciągu tury. Aktywna: postać może podnieść skuteczność swoich ataków do początku kolejnej tury. Po aktywacji tej zdolności, szansa na sukces ataków i strzałów podstawowych rośnie o +5, a ich obrażenia o +1, Odwaga postaci rośnie o +10, ale szansa na sukces „Uniku” i „Parady spadają o -10.",
       "circle": 3,
       "activation": "pasywna/aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "Wzmocnienie",
+        "Czas rzucania": "darmowe",
+        "Koszt": "1 Energii lub 1 Kondycji",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:walka:smiala_inicjacja",
@@ -1246,10 +1685,17 @@
       "name": "Taniec Miecza",
       "page": 290,
       "parentId": "abilitySchool:walka",
-      "text": "Przemieszczasz się 2 jednostki do przodu i wyprowadzasz atak we wszystkich pobliskich wrogów. Możesz w ten sposób ominąć 1 wroga (nie generując ataku okazji) i przeniknąć sprytnymi ruchami na pole za nim. Każdy zraniony cel liczy się jako 1 atak na poczet zdolności pasywnej „Szybki Atak”. Typ: translokacja, uderzenie Obrażenia: 1d6+1/20 AGY [fizyczne] Koszt: 5 Energii Czas rzucania: 1 tura Szansa: WS + MBB",
+      "text": "Przemieszczasz się 2 jednostki do przodu i wyprowadzasz atak we wszystkich pobliskich wrogów. Możesz w ten sposób ominąć 1 wroga (nie generując ataku okazji) i przeniknąć sprytnymi ruchami na pole za nim. Każdy zraniony cel liczy się jako 1 atak na poczet zdolności pasywnej „Szybki Atak”.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "translokacja, uderzenie",
+        "Obrażenia": "1d6+1/20 AGY [fizyczne]",
+        "Koszt": "5 Energii",
+        "Czas rzucania": "1 tura",
+        "Szansa": "WS + MBB"
+      }
     },
     {
       "id": "ability:walka:naplyw_adrenaliny",
@@ -1257,10 +1703,16 @@
       "name": "Napływ Adrenaliny",
       "page": 290,
       "parentId": "abilitySchool:walka",
-      "text": "Na początku 3 kolejnych tur, zregenerujesz dodatkowo 2 punkt Energii. Można użyć tylko, jeśli znajdujesz się poniżej 50% maksymalnych punktów Życia. Można użyć raz na godzinę. Typ: wzmocnienie Czas rzucania: darmowe Koszt: brak Szansa: pewne",
+      "text": "Na początku 3 kolejnych tur, zregenerujesz dodatkowo 2 punkt Energii. Można użyć tylko, jeśli znajdujesz się poniżej 50% maksymalnych punktów Życia. Można użyć raz na godzinę.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "darmowe",
+        "Koszt": "brak",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:walka:ekspercki_kontratak",
@@ -1268,12 +1720,12 @@
       "name": "Ekspercki Kontratak",
       "page": 290,
       "parentId": "abilitySchool:walka",
-      "text": "[Wymagania: umiejętność „Spostrzegawczość (2)”, zdolności „Krytyczne Podejście”, „Kontratak”] Usuwa koszt Kondycji Kontrataku. Jeśli Kontratak wykonano przy pomocy broni jednoręcznej w zakresie trafienia krytycznego, zadaje on 150% obrażeń [zdolność „Krytyczne Podejście” nie wpływa na kontrataki].",
+      "text": "Usuwa koszt Kondycji Kontrataku. Jeśli Kontratak wykonano przy pomocy broni jednoręcznej w zakresie trafienia krytycznego, zadaje on 150% obrażeń [zdolność „Krytyczne Podejście” nie wpływa na kontrataki].",
       "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
       "requirements": [
-        "Wymagania: umiejętność „Spostrzegawczość (2)”, zdolności „Krytyczne Podejście”, „Kontratak”"
+        "umiejętność „Spostrzegawczość (2)”, zdolności „Krytyczne Podejście”, „Kontratak”"
       ]
     },
     {
@@ -1282,7 +1734,7 @@
       "name": "Poziom 5",
       "page": 281,
       "parentId": "class:lowca",
-      "text": "Duchowy Strzelec — zdolność „Duchowy Strzał” może wywoływać trafienie krytyczne. Trafienie krytyczne Tajemnego Strzału refunduje 2 punkty Energii.\nI po strachu — zwiększa Odwagę Łowcy o 15. Utrata przytomności przez Łowcę nie powoduje już, że Towarzysz musi zdać test na Odwagę, a zamiast tego dostaje on darmową turę (poza kolejnością) po celu, który spowodował utratę przytomności Łowcy.\nDzika bestia — zwiększa obrażenia ataku podstawowego lub strzału podstawowego wykonywanego przez Zwierzęcego Towarzysza o 1 i jego maksymalne Życie o 4.\nStrzał Kobry — wystrzeliwujesz we wroga zatruty pocisk. Zadaje on 1d6 prawdziwych obrażeń przy kontakcie. Jeśli obrażenia wyniosły 4, 5 lub 6, nakłada dodatkowo na wroga truciznę (klątwę), która zada mu na początku jego tury 2 punkty prawdziwych obrażeń(utrzymuje się przez okres 2 kolejnych tur celu). Można użyć raz na 3 tury. [Typ: strzał; Czas rzucania: darmowe; Koszt: 3 Energii; Szansa: BS + MBS + 5]",
+      "text": "",
       "classId": "class:lowca",
       "level": 5
     },
@@ -1325,7 +1777,7 @@
       "name": "Strzał Kobry",
       "page": 281,
       "parentId": "talentTier:lowca:5",
-      "text": "wystrzeliwujesz we wroga zatruty pocisk. Zadaje on 1d6 prawdziwych obrażeń przy kontakcie. Jeśli obrażenia wyniosły 4, 5 lub 6, nakłada dodatkowo na wroga truciznę (klątwę), która zada mu na początku jego tury 2 punkty prawdziwych obrażeń(utrzymuje się przez okres 2 kolejnych tur celu). Można użyć raz na 3 tury. [Typ: strzał; Czas rzucania: darmowe; Koszt: 3 Energii; Szansa: BS + MBS + 5]",
+      "text": "wystrzeliwujesz we wroga zatruty pocisk. Zadaje on 1d6 prawdziwych obrażeń przy kontakcie. Jeśli obrażenia wyniosły 4, 5 lub 6, nakłada dodatkowo na wroga truciznę (klątwę), która zada mu na początku jego tury 2 punkty prawdziwych obrażeń(utrzymuje się przez okres 2 kolejnych tur celu). Można użyć raz na 3 tury.",
       "classId": "class:lowca",
       "level": 5,
       "activation": "aktywna",
@@ -1342,7 +1794,7 @@
       "name": "Poziom 10",
       "page": 281,
       "parentId": "class:lowca",
-      "text": "Strzelec wyborowy — pozwala wykupić zdolności kręgu 3 typu Strzelectwo. Zwiększa szansę na sukces umiejętności typu Strzelectwo o 5.\nMistrz przetrwania — pozwala wykupić zdolności kręgu 3 typu Przetrwanie. Zwiększa szansę na sukces umiejętności typu Przetrwanie o 5.\nWładca Bestii — pozwala wykupić zdolności kręgu 3 typu Władza nad zwierzętami. Zwiększa szansę na sukces umiejętności tego typu o 5.",
+      "text": "",
       "classId": "class:lowca",
       "level": 10
     },
@@ -1385,7 +1837,7 @@
       "name": "Poziom 15",
       "page": 281,
       "parentId": "class:lowca",
-      "text": "Wola Przeżycia — kiedy Zwierzęcy Towarzysz kończy turę mając mniej niż połowę maksymalnego Życia, może zaczerpnąć do rezerw swych sił, by przywrócić sobie 1d4+1 Życia. Efekt może się aktywować maksymalnie 1/10 CHA razy dziennie.\nTaktyki partyzanckie — od teraz możesz Unikać ataków wyprowadzanych w walce wręcz. Kiedy Unikasz ataku okazji, nie tracisz akcji reakcji.\nŻycie to pułapki — użycie pułapki zwiększa zasięg ruchu Łowcy o +1/+1/+2 na 2 tury [efekt może się kumulować 2 razy]. Zwiększa szansę na Unik o 5.\nDuchowa Koncentracja — „Skupienie” zwiększa szansę na trafienie kolejnym „Duchowym Strzałem” o dodatkowe 10, a jego obrażenia o +1d4. Skupienie zajmuje teraz tylko 0,5 tury.",
+      "text": "",
       "classId": "class:lowca",
       "level": 15
     },
@@ -1439,7 +1891,7 @@
       "name": "Poziom 20",
       "page": 281,
       "parentId": "class:lowca",
-      "text": "Inicjacja — zwiększa szansę na trafienie krytyczne akcji „Szarża” o 5%. Zwiększa obrażenia „Szarży” o 1d4 punktów obrażeń.\nWściekła Bestia — obrażenia otrzymane przez Zwierzęcego Towarzysza zwiększają obrażenia od ataku podstawowego zadane przez niego w kolejnej turze o 2. [może się kumulować]\nAspekt Dziczy — jeśli znajdujesz się pod wpływem zdolności typu „Stan”, możesz użyć efektu tego talentu, by zamiast tego wejść w inny posiadany przez siebie „Stan”. Jest to pewna akcja darmowa o koszcie 2 Energii lub 1 Kondycji.\nKoordynacja Ruchów — po wyprowadzeniu ataku podstawowego lub strzału podstawowego, Łowca ma możliwość przemieszczenia się za darmo na dystans 1/20 AGY w dowolnym kierunku. Zwiększa szansę na „Unik” i „Paradę” o 3.",
+      "text": "",
       "classId": "class:lowca",
       "level": 20
     },
@@ -1493,7 +1945,7 @@
       "name": "Poziom 25",
       "page": 281,
       "parentId": "class:lowca",
-      "text": "Przewaga Pozycji — jeśli jesteś z danym wrogiem w zwarciu przez przynajmniej 2 tury (na koniec tury), możesz wyprowadzić w niego na początku każdej kolejnej tury 1 atak podstawowy, jako darmową akcję.\nWielokrotny cios — zadanie obrażeń przynajmniej 4 razy w przeciągu tury [Łowca razem z Towarzyszem], powoduje wzrost wszystkich obrażeń zadawanych przez Łowcę i Towarzysza w kolejnej turze o +1, jak również sprawia, że Łowca regeneruje 2 punkty Energii.\nWiększe pułapki — pułapki oddziaływają również na obszarze rozbłysku. Zwiększa obrażenia zadawane przez pułapki (również obrażenia w czasie) o +1.\nAspekt Żelaznego Jastrzębia — zwiększa obrażenia zadawane przez strzały podstawowe o +2; obrażenia jego zdolności typu „Strzał” o +1, jak również zwiększa zasięg strzału o +2 j. Jeśli cel twoich akcji ofensywnych jest oddalony o co najmniej 10 j., szansa trafienie krytyczne tej akcji wzrasta o +1/10 BS. [Typ: stan, Czas rzucania: 1 tura, Koszt: brak. Szansa: pewne]. Strona | 281",
+      "text": "",
       "classId": "class:lowca",
       "level": 25
     },
@@ -1536,7 +1988,7 @@
       "name": "Aspekt Żelaznego Jastrzębia",
       "page": 281,
       "parentId": "talentTier:lowca:25",
-      "text": "zwiększa obrażenia zadawane przez strzały podstawowe o +2; obrażenia jego zdolności typu „Strzał” o +1, jak również zwiększa zasięg strzału o +2 j. Jeśli cel twoich akcji ofensywnych jest oddalony o co najmniej 10 j., szansa trafienie krytyczne tej akcji wzrasta o +1/10 BS. [Typ: stan, Czas rzucania: 1 tura, Koszt: brak. Szansa: pewne]. Strona | 281",
+      "text": "zwiększa obrażenia zadawane przez strzały podstawowe o +2; obrażenia jego zdolności typu „Strzał” o +1, jak również zwiększa zasięg strzału o +2 j. Jeśli cel twoich akcji ofensywnych jest oddalony o co najmniej 10 j., szansa trafienie krytyczne tej akcji wzrasta o +1/10 BS. . Strona | 281",
       "classId": "class:lowca",
       "level": 25,
       "activation": "aktywna",
@@ -1552,7 +2004,7 @@
       "name": "Poziom 5",
       "page": 291,
       "parentId": "class:lotr",
-      "text": "Treningi sprawnościowe — zwiększa maksymalne Życie o 2, a maksymalną Kondycję o 1. Umiejętności „Atletyka” i „Akrobatyka” rośnie na poziom wyżej (może osiągnąć poziom 3 lub wyższy, mimo ograniczenia minimalnego poziomu).\nCzęsty Konsument — Zadanie (!): Wypij 10 Mikstur wytworzonych na drodze Alchemii. Nagroda (?): Wypicie Mikstury przywraca Ci o 50% więcej Życia i Energii.\nDziedzictwo Złodzieja — zwiększa szansę na „Spostrzegawczość” o 5. Otrzymujesz 4 PU do wydania na umiejętności podstawowe, których cechą bazową jest (lub może być) Zręczność, Percepcja lub Żywotność. 4. „Patroszący Strzał (aktywna) – szybki strzał, który zadaje dotkliwe obrażenia fizyczne (nie wpływa na niego odporność na magię). Dzieli limit 2 użyć na turę ze zdolnością „Wypatroszenie”. [typ: strzał; Obrażenia: 1d8+1/20 AGY [fizyczne]; koszt: 4 Energii; Czas rzucania: darmowe; Szansa: BS + MBS; Zasięg: zasięg strzału podstawowego]\nPatroszący Strzał — szybki strzał, który zadaje dotkliwe obrażenia fizyczne (nie wpływa na niego odporność na magię). Dzieli limit 2 użyć na turę ze zdolnością „Wypatroszenie”. [typ: strzał; Obrażenia: 1d8+1/20 AGY [fizyczne]; koszt: 4 Energii; Czas rzucania: darmowe; Szansa: BS + MBS; Zasięg: zasięg strzału podstawowego]",
+      "text": "",
       "classId": "class:lotr",
       "level": 5
     },
@@ -1573,10 +2025,14 @@
       "name": "Częsty Konsument",
       "page": 291,
       "parentId": "talentTier:lotr:5",
-      "text": "Zadanie (!): Wypij 10 Mikstur wytworzonych na drodze Alchemii. Nagroda (?): Wypicie Mikstury przywraca Ci o 50% więcej Życia i Energii.",
+      "text": "",
       "classId": "class:lotr",
       "level": 5,
-      "activation": "pasywna/zadanie"
+      "activation": "zadanie",
+      "quest": {
+        "task": "Wypij 10 Mikstur wytworzonych na drodze Alchemii.",
+        "reward": "Wypicie Mikstury przywraca Ci o 50% więcej Życia i Energii."
+      }
     },
     {
       "id": "talent:lotr:5:dziedzictwo_zlodzieja",
@@ -1584,18 +2040,10 @@
       "name": "Dziedzictwo Złodzieja",
       "page": 291,
       "parentId": "talentTier:lotr:5",
-      "text": "zwiększa szansę na „Spostrzegawczość” o 5. Otrzymujesz 4 PU do wydania na umiejętności podstawowe, których cechą bazową jest (lub może być) Zręczność, Percepcja lub Żywotność. 4. „Patroszący Strzał (aktywna) – szybki strzał, który zadaje dotkliwe obrażenia fizyczne (nie wpływa na niego odporność na magię). Dzieli limit 2 użyć na turę ze zdolnością „Wypatroszenie”. [typ: strzał; Obrażenia: 1d8+1/20 AGY [fizyczne]; koszt: 4 Energii; Czas rzucania: darmowe; Szansa: BS + MBS; Zasięg: zasięg strzału podstawowego]",
+      "text": "zwiększa szansę na „Spostrzegawczość” o 5. Otrzymujesz 4 PU do wydania na umiejętności podstawowe, których cechą bazową jest (lub może być) Zręczność, Percepcja lub Żywotność.",
       "classId": "class:lotr",
       "level": 5,
-      "activation": "pasywna",
-      "fields": {
-        "Typ": "strzał",
-        "Obrażenia": "1d8+1/20 AGY [fizyczne]",
-        "Koszt": "4 Energii",
-        "Czas rzucania": "darmowe",
-        "Szansa": "BS + MBS",
-        "Zasięg": "zasięg strzału podstawowego"
-      }
+      "activation": "pasywna"
     },
     {
       "id": "talentTier:lotr:10",
@@ -1603,7 +2051,7 @@
       "name": "Poziom 10",
       "page": 291,
       "parentId": "class:lotr",
-      "text": "Cichy, ale zabójczy — umożliwia wykupienie zdolności Kręgu 3 typu „Zabójstwo”. Daje + 5 bonusu szansy na sukces umiejętności typu „Zabójstwo”.\nZabójca Cieni — umożliwia wykupienie zdolności Kręgu 3 typu „Mistrzostwo Cieni”. Daje + 5 bonusu szansy na sukces umiejętności typu „Mistrzostwo Cieni”.\nNajwiększy Szermierz na całym Azeroth — umożliwia wykupienie zdolności Kręgu 3 typu „Walka”. Daje + 5 bonusu szansy na sukces umiejętności typu „Walka”.",
+      "text": "",
       "classId": "class:lotr",
       "level": 10
     },
@@ -1646,7 +2094,7 @@
       "name": "Poziom 15",
       "page": 291,
       "parentId": "class:lotr",
-      "text": "Mistrz zasadzki — na początku każdej walki automatycznie wchodzisz w Ukrycie magiczne. Zwiększa szansę na sukces akcji Ukrycie o 5.\nSzybka Trutka — możesz użyć zatrucia broni zapewnianego przez „Trucizny na Bronie” jako akcji darmowej. Efektu tego możesz użyć nie częściej niż 3 razy na minutę. Zyskujesz dodatkowo 1 Punkt Przygotowania.\nPopychadło — jeśli atak podstawowy wzmocniony pchnięciem trafi wroga [dużego lub mniejszego], odrzuca go o 1d3 jednostki w tył. Może wywołać to u Ciebie i twoich sojuszników atak okazji. Jeśli wróg trafi w inną istotę lub przeszkodę, otrzyma dodatkowo d4 prawdziwych obrażeń.\nGrupowe Ukrycie — Ukrycie Łotra może zadziałać też na wszystkich jego sojuszników w zasięgu 3 jednostek. Grupę łatwiej jest wykryć za każdego dodatkowego członka [o 5].",
+      "text": "",
       "classId": "class:lotr",
       "level": 15
     },
@@ -1700,7 +2148,7 @@
       "name": "Poziom 20",
       "page": 291,
       "parentId": "class:lotr",
-      "text": "Nadbieg — daje dodatkowe 0,5 tury w tej turze. Można użyć jako darmowej akcji, raz na turę. [Szansa: pewne, Koszt: 4 punkty Kondycji]\nPrzewaga — zwiększa zasięg akcji „Szarża” o 1. W czasie wykonywania Szarży można rzucić we wroga zdolność „Gwiazdy Cieni”, jednak z modyfikatorem szansy na sukces -10.\nPewny krok i ręka na spluwie — jeśli w przeciągu tury wykonałeś przynajmniej 1 akcję „Ruch”, na jej koniec możesz wyprowadzić pojedynczy strzał podstawowy we wroga w zasięgu.",
+      "text": "",
       "classId": "class:lotr",
       "level": 20
     },
@@ -1710,7 +2158,7 @@
       "name": "Nadbieg",
       "page": 291,
       "parentId": "talentTier:lotr:20",
-      "text": "daje dodatkowe 0,5 tury w tej turze. Można użyć jako darmowej akcji, raz na turę. [Szansa: pewne, Koszt: 4 punkty Kondycji]",
+      "text": "daje dodatkowe 0,5 tury w tej turze. Można użyć jako darmowej akcji, raz na turę.",
       "classId": "class:lotr",
       "level": 20,
       "activation": "aktywna",
@@ -1747,7 +2195,7 @@
       "name": "Poziom 25",
       "page": 291,
       "parentId": "class:lotr",
-      "text": "Skupienie Cieni — wejście w „Ukrycie” zmniejsza koszt następnego użycia dowolnej Zdolności o połowę. Zniknięcie staje się akcją darmową, ale jego koszt rośnie do 4 Energii.\nBrudne Sztuczki — usuwa koszt Energii „Garoty” i „Ciosu poniżej pasa\". Od teraz te zdolności zadają obrażenia prawdziwe.\nMistrz Uderzenia — kiedy wyprowadzasz akcje ofensywne przeciwko celowi, który nie wykonał jeszcze żadnych akcji w tej turze, szansa na trafienie krytyczne tych akcji jest większa o 7%.\nKomfort przede wszystkim — jeśli w promieniu 8 jednostek nie znajduje się żaden przeciwnik, na koniec tury otrzymujesz dodatkowy ładunek na rzecz zdolności „Kombinacja” lub „Zabójcza Kombinacja”. Ładunki nie generują się, jeżeli w ciągu ostatnich 6 tur nie zadałeś żadnych obrażeń. Ładunki zanikają w tempie 1 na minutę poza walką. Strona | 291",
+      "text": "",
       "classId": "class:lotr",
       "level": 25
     },
@@ -1801,7 +2249,7 @@
       "name": "Patroszący Strzał",
       "page": 291,
       "parentId": "talentTier:lotr:5",
-      "text": "szybki strzał, który zadaje dotkliwe obrażenia fizyczne (nie wpływa na niego odporność na magię). Dzieli limit 2 użyć na turę ze zdolnością „Wypatroszenie”. [typ: strzał; Obrażenia: 1d8+1/20 AGY [fizyczne]; koszt: 4 Energii; Czas rzucania: darmowe; Szansa: BS + MBS; Zasięg: zasięg strzału podstawowego]",
+      "text": "szybki strzał, który zadaje dotkliwe obrażenia fizyczne (nie wpływa na niego odporność na magię). Dzieli limit 2 użyć na turę ze zdolnością „Wypatroszenie”.",
       "classId": "class:lotr",
       "level": 5,
       "activation": "aktywna",

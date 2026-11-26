@@ -1,6 +1,8 @@
 /**
- * Why: entry `text` is verbatim, so it repeats facts also in `fields`; these pure helpers derive what the UI
- * shows (stat fields with a parse-at-render fallback, body text without those duplicates, creature blocks).
+ * Why: entry `text` may still repeat facts that live in typed fields (old extraction format) or hold them
+ * only as text (new FORMAT.md data moves them out); these pure helpers derive what the UI shows either way:
+ * stat fields, PU cost / requirements / quest with a parse-at-render fallback, body text without those
+ * duplicates, creature blocks and table notes without the flattened table dump.
  * Use in: wiki entry renderers and quick-find previews.
  * Keep out: rules logic and DOM code.
  */
@@ -107,15 +109,95 @@ function sameFields(a: LabeledFields, b: LabeledFields): boolean {
 const fold = (s: string) =>
   s.replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
 
+// ---- ability header: PU cost, requirements, quest ---------------------------
+
+/** "[2 PU; Wymagania: Poziom 5]" / "[Brak kosztu PU]" / "(1 PU)" at the very start of old-format text. */
+const HEADER_BRACKET =
+  /^\s*(?:\[([^[\]]*\bPU\b[^[\]]*)\]|\(\s*(\d+(?:[.,]\d+)?)\s*PU\s*\))\s*/;
+
+function parseHeader(
+  text: string,
+): { puCost?: number; requirements: string[]; length: number } | undefined {
+  const m = HEADER_BRACKET.exec(text);
+  if (!m) return undefined;
+  if (m[2]) return { puCost: num(m[2]), requirements: [], length: m[0].length };
+  let puCost: number | undefined;
+  const requirements: string[] = [];
+  for (const raw of (m[1] ?? "").split(";")) {
+    const part = raw.trim();
+    if (!part) continue;
+    if (/^brak kosztu pu$/i.test(part)) puCost = 0;
+    else if (/^\d+(?:[.,]\d+)?\s*PU$/i.test(part)) puCost = num(part);
+    else requirements.push(part.replace(/^Wymagania:\s*/i, ""));
+  }
+  return { puCost, requirements, length: m[0].length };
+}
+const num = (s: string) => Number.parseFloat(s.replace(",", "."));
+
+export interface AbilityMeta {
+  puCost?: number;
+  requirements: string[];
+}
+
+/** PU cost and requirements: typed fields first, else the old-format header bracket in `text`. */
+export function abilityMeta(e: HandbookEntry): AbilityMeta {
+  const typedPu = "puCost" in e ? e.puCost : undefined;
+  const typedReq = "requirements" in e ? e.requirements : undefined;
+  const parsed =
+    typedPu === undefined || !typedReq?.length
+      ? parseHeader(e.text ?? "")
+      : undefined;
+  return {
+    puCost: typedPu ?? parsed?.puCost,
+    requirements: typedReq?.length ? typedReq : (parsed?.requirements ?? []),
+  };
+}
+
+export interface Quest {
+  task: string;
+  reward: string;
+}
+
+const QUEST =
+  /Zadanie\s*\(!\)\s*:\s*([\s\S]*?)\s*Nagroda\s*\(\?\)\s*:\s*([\s\S]*)$/;
+
+/** Quest task / reward: typed `quest`, else parsed from "Zadanie (!): … Nagroda (?): …" in `text`. */
+export function questOf(e: HandbookEntry): Quest | undefined {
+  if ("quest" in e && e.quest?.task) return e.quest;
+  if (e.kind !== "ability" && e.kind !== "talent" && e.kind !== "pathOption")
+    return undefined;
+  const m = QUEST.exec(e.text ?? "");
+  return m ? { task: m[1]!.trim(), reward: m[2]!.trim() } : undefined;
+}
+
+const escapeRe = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Drops the quest task/reward from the text (typed quest: exact copies only; old format: the whole tail). */
+function stripQuest(e: HandbookEntry, t: string): string {
+  const typed = "quest" in e ? e.quest : undefined;
+  if (!typed) return questOf(e) ? t.replace(QUEST, "") : t;
+  const ws = (x: string) => escapeRe(x.trim()).replace(/\s+/g, "\\s+");
+  return t
+    .replace(new RegExp(`Zadanie\\s*\\(!\\)\\s*:\\s*${ws(typed.task)}`), "")
+    .replace(
+      new RegExp(`Nagroda\\s*\\(\\?\\)\\s*:\\s*${ws(typed.reward)}`),
+      "",
+    );
+}
+
 /**
- * Body text for display: drops "Label: value" lines already shown as fields, inline stat brackets,
- * a leading "(aktywna)" marker, and capitalizes the first letter.
+ * Body text for display: drops "Label: value" lines already shown as fields, inline stat brackets, the
+ * PU/requirements header bracket, quest task/reward text, a leading "(aktywna)" marker, a repeated entry
+ * name, and capitalizes the first letter.
  */
 export function bodyText(e: HandbookEntry): string {
   if (e.kind === "table") return tableNotes(e);
   // Only what the stat card actually renders may be removed from the text.
   const fields = statFields(e);
   let t = e.text ?? "";
+  const header = parseHeader(t);
+  if (header) t = t.slice(header.length);
+  t = stripQuest(e, t);
   if (fields) {
     const shown = new Map(
       Object.entries(fields).map(([k, v]) => [fold(k), fold(v)]),
@@ -147,7 +229,17 @@ export function bodyText(e: HandbookEntry): string {
     t = t.replace(/^\s*\(([^)]{3,25})\)\s*/, (all, w: string) =>
       normActivation(w) === act ? "" : all,
     );
+  t = dropLeadingName(t, e.name);
   return capitalizeFirst(t.replace(/\n{3,}/g, "\n\n").trim());
+}
+
+/** "BRONIE DWURĘCZNE\n…" — the heading repeated as the first line of old-format text. */
+function dropLeadingName(t: string, name: string): string {
+  const nl = t.search(/\n/);
+  const first = nl < 0 ? t : t.slice(0, nl);
+  return fold(first.replace(/^#+\s*/, "")) === fold(name)
+    ? t.slice(first.length)
+    : t;
 }
 
 export function capitalizeFirst(t: string): string {
@@ -287,23 +379,39 @@ export function columnKinds(columns: string[], rows: string[][]): ColumnKind[] {
   });
 }
 
+const WORD = /[\p{L}\p{N}]+/gu;
+const words = (t: string) => fold(t).match(WORD) ?? [];
+
 /**
- * A table's verbatim `text` is the flattened table (heading, headers, cells). Drop every line that is just the
- * name, a header or (part of) a cell already rendered by the table; what remains are notes under the table.
+ * Notes under a table. FORMAT.md tables keep only notes in `text`, but old extractions hold the flattened
+ * table (heading, headers, cells, even a second variant of the rows). Drop every line that is the name, a
+ * header or (part of) a cell, and every line whose words are (almost) all table words ("30 srebra",
+ * "Waga:", a cell sentence with other numbers); what remains are real notes, or "" (never a raw dump).
  */
 export function tableNotes(
   e: Extract<HandbookEntry, { kind: "table" }>,
 ): string {
-  if (!e.rows.length) return capitalizeFirst((e.text ?? "").trim());
+  const text = (e.text ?? "").trim();
+  if (!e.rows.length)
+    return capitalizeFirst(dropLeadingName(text, e.name).trim());
   const shown = [e.name, ...e.columns, ...e.rows.flat()]
     .map(fold)
     .filter(Boolean);
   const exact = new Set(shown);
   const blob = shown.join(" \u0001 ");
-  const kept = (e.text ?? "").split("\n").filter((line) => {
-    const l = fold(line);
+  const tableWords = new Set(words(shown.join(" ")));
+  const kept = text.split("\n").filter((line) => {
+    const l = fold(line.replace(/^\s*(?:[-•]|#+)\s*/, "")).replace(/:$/, "");
     if (!l) return true;
-    return !exact.has(l) && !blob.includes(l);
+    if (exact.has(l) || blob.includes(l)) return false;
+    const w = words(l);
+    const named = w.filter((x) => !/^\d+$/.test(x));
+    if (!named.length) return false;
+    const hits = named.filter((x) => tableWords.has(x)).length;
+    return !(
+      hits === named.length ||
+      (named.length >= 5 && hits / named.length >= 0.75)
+    );
   });
   return capitalizeFirst(
     kept

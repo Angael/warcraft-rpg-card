@@ -41,12 +41,20 @@
       "name": "Kontrola Płomieni",
       "page": 369,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "[Brak kosztu PU; Wymagania: INT >= 30 + zdolność „Kula Ognia” lub INT >= 40] Zyskujesz możliwość wpływania poprzez Moc Tajemną na otaczające Cię niemagiczny ogień. Możesz używać tej zdolności na poniższe sposoby:\n\n- Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.\n\n- Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.\n\n- Możesz sprawić, by ogień rozjaśniał silniej, w niewielkim rozbłysku.\n\n- Możesz zapalić pochodnię, koksownik lub inny przedmiot z gotowym łatwopalnym paliwem.\n\nTyp: natychmiastowe Czas rzucania: 0,5 tury Koszt: brak Zasięg: 12 j. Szansa: pewne",
+      "text": "Zyskujesz możliwość wpływania poprzez Moc Tajemną na otaczające Cię niemagiczny ogień. Możesz używać tej zdolności na poniższe sposoby:\n\n- Możesz sprawić, że płomień na polu 1 j. przygasi się lub zgaśnie całkowicie.\n\n- Możesz sprawić, że rozprzestrzeni się on o 1 j. w wybranym kierunku, o ile ma tam potrzebne paliwo.\n\n- Możesz sprawić, by ogień rozjaśniał silniej, w niewielkim rozbłysku.\n\n- Możesz zapalić pochodnię, koksownik lub inny przedmiot z gotowym łatwopalnym paliwem.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe Czas rzucania: 0,5 tury Koszt: brak Zasięg: 12 j. Szansa: pewne"
-      }
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "brak",
+        "Zasięg": "12 j.",
+        "Szansa": "pewne"
+      },
+      "puCost": 0,
+      "requirements": [
+        "INT >= 30 + zdolność „Kula Ognia” lub INT >= 40"
+      ]
     },
     {
       "id": "ability:magia_uniwersalna:kontrola_wody",
@@ -54,9 +62,20 @@
       "name": "Kontrola Wody",
       "page": 369,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "[Brak kosztu PU; Wymagania: INT >= 30 + zdolność „Lodowy Pocisk” lub INT >=40] Zyskujesz możliwość wpływania poprzez magię tajemną na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:\n\n- Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.\n\n- Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra\n\nkwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Mag sobie tego zażyczy.\n\n- Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując\n\npowstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza]. Typ: natychmiastowe Czas rzucania: 1 tura Koszt: 1 Energii Zasięg: 10 Szansa: pewna",
+      "text": "Zyskujesz możliwość wpływania poprzez magię tajemną na otaczającą Cię niemagiczną wodę. Możesz używać tej zdolności na poniższe sposoby:\n\n- Możesz sprawić, że woda na polu 1 j. ochłodzi się lub ociepli o 10 stopni.\n\n- Możesz sprawić, że woda o objętości max. 1 metra sześciennego na polu powierzchni maksymalne metra\n\nkwadratowego rozstąpi się z niego na okoliczne pola, pozostawiając jedynie ślad wilgoci. Woda wróci na miejsce po upływie minuty lub wcześniej, jeśli Mag sobie tego zażyczy.\n\n- Możesz sprawić, by woda nad powierzchnią o polu 1 metra sześciennego zaczęła się skraplać, wywołując\n\npowstanie rosy / mżawki [zależnie od stopnia wilgotności powietrza].",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "puCost": 0,
+      "requirements": [
+        "INT >= 30 + zdolność „Lodowy Pocisk” lub INT >=40"
+      ],
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "1 tura",
+        "Koszt": "1 Energii",
+        "Zasięg": "10",
+        "Szansa": "pewna"
+      }
     },
     {
       "id": "ability:magia_uniwersalna:kontrola_wiatru",
@@ -64,12 +83,20 @@
       "name": "Kontrola Wiatru",
       "page": 370,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "[Brak kosztu PU; Wymagania: umiejętność zaawansowana Sztuka Magiczna (3)] Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:\n\n- Możesz stworzyć podmuch wiatru zdolny do poniesienia ze sobą obiektu o masie do 1 kilograma, lub\n\nprzewrócenia obiektu o masie o 10 kilogramów. Podmuch może zatrzasnąć lub otworzyć drzwi, zgasić pochodnie lub zerwać część liści z drzewa.\n\n- Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę [metr]. Jest to efekt\n\ntypu pocisk, a więc można go unikać.\n\n- Możesz osłabiać istniejący wiatr niemagiczny lub zmienić delikatnie jego trasę.\n\nTyp: natychmiastowe Czas rzucania: 1 tura Koszt: 1 Energii Zasięg: 10 Szansa: pewna",
+      "text": "Zyskujesz możliwość wpływania poprzez Moc Duchów na otaczające Cię powietrze. Możesz używać tej zdolności na poniższe sposoby:\n\n- Możesz stworzyć podmuch wiatru zdolny do poniesienia ze sobą obiektu o masie do 1 kilograma, lub\n\nprzewrócenia obiektu o masie o 10 kilogramów. Podmuch może zatrzasnąć lub otworzyć drzwi, zgasić pochodnie lub zerwać część liści z drzewa.\n\n- Możesz wywołać wicher, który odepchnie wybraną przez Ciebie istotę o 1 jednostkę [metr]. Jest to efekt\n\ntypu pocisk, a więc można go unikać.\n\n- Możesz osłabiać istniejący wiatr niemagiczny lub zmienić delikatnie jego trasę.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe Czas rzucania: 1 tura Koszt: 1 Energii Zasięg: 10 Szansa: pewna"
-      }
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "1 tura",
+        "Koszt": "1 Energii",
+        "Zasięg": "10",
+        "Szansa": "pewna"
+      },
+      "puCost": 0,
+      "requirements": [
+        "umiejętność zaawansowana Sztuka Magiczna (3)"
+      ]
     },
     {
       "id": "ability:magia_uniwersalna:telekineza",
@@ -77,9 +104,13 @@
       "name": "Telekineza",
       "page": 370,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "[Brak kosztu PU; Wymagania: INT >= 30, umiejętność podstawowa Mistycyzm (3)] Zyskujesz możliwość przemieszczania przedmiotów siłą swojej woli i energią magiczną. Możesz przesuwać przedmioty o masie do 3 j. wagi. Zasięg twojej telekinezy to 10+1/5 poziomu j. odległości. Przedmiot można przesunąć maksymalnie o 1/20 INT jednostek co turę.",
+      "text": "Zyskujesz możliwość przemieszczania przedmiotów siłą swojej woli i energią magiczną. Możesz przesuwać przedmioty o masie do 3 j. wagi. Zasięg twojej telekinezy to 10+1/5 poziomu j. odległości. Przedmiot można przesunąć maksymalnie o 1/20 INT jednostek co turę.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0,
+      "requirements": [
+        "INT >= 30, umiejętność podstawowa Mistycyzm (3)"
+      ]
     },
     {
       "id": "ability:magia_uniwersalna:naprawa",
@@ -87,9 +118,13 @@
       "name": "Naprawa",
       "page": 370,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "[Brak kosztu PU; Wymagania: INT >= 35, umiejętność podstawowa Rękodzielnictwo (2)] Zyskujesz możliwość wpływania naprawy uszkodzonych obiektów, których dotykasz. Im większe uszkodzenie, tym dłużej czasu należy poświęcić na naprawę [scalenie pojedynczego przerwanego ogniwa w łańcuchu może zająć 6 sekund, a naprawa wyważonych drzwi np. minutę]. Jeśli w uszkodzonym przedmiocie brakuje części, musisz mieć materiał potrzebny do jej uzupełnienia. Przedmiot naprawiany jest według twojej wizji – jeśli w uszkodzonym fragmencie był element, o istnieniu którego nie wiesz, zostanie naprawiony według stanu twojej wiedzy. Nie możesz naprawić przedmiotów, których konstrukcji nie rozumiesz. Aby ocenić, czy przedmiot został poprawnie odtworzony, możesz wykonać test na Rękodzielnictwo.",
+      "text": "Zyskujesz możliwość wpływania naprawy uszkodzonych obiektów, których dotykasz. Im większe uszkodzenie, tym dłużej czasu należy poświęcić na naprawę [scalenie pojedynczego przerwanego ogniwa w łańcuchu może zająć 6 sekund, a naprawa wyważonych drzwi np. minutę]. Jeśli w uszkodzonym przedmiocie brakuje części, musisz mieć materiał potrzebny do jej uzupełnienia. Przedmiot naprawiany jest według twojej wizji – jeśli w uszkodzonym fragmencie był element, o istnieniu którego nie wiesz, zostanie naprawiony według stanu twojej wiedzy. Nie możesz naprawić przedmiotów, których konstrukcji nie rozumiesz. Aby ocenić, czy przedmiot został poprawnie odtworzony, możesz wykonać test na Rękodzielnictwo.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0,
+      "requirements": [
+        "INT >= 35, umiejętność podstawowa Rękodzielnictwo (2)"
+      ]
     },
     {
       "id": "ability:magia_uniwersalna:lewitacja",
@@ -97,9 +132,15 @@
       "name": "Lewitacja",
       "page": 370,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Dotykasz chętną istotę (lub obiekt nieożywiony o masie do 2xINT) sprawiając, że będzie ona unosiła się do 2 metrów nad powierzchnią ziemi przez okres do 2 minut [Mag może wcześniej zakończyć ten efekt]. W razie upadku z wysokości, powoduje wyhamowanie i brak otrzymania obrażeń (musi być czas na rzucenie zaklęcia w trakcie upadku). Można użyć na sobie. Mag może poświęcić 0,5 tury, aby poruszyć osobą/obiektem z prędkością 1/20 INT j. na turę. Można kontrolować na raz 1/10 INT zaklęć „Lewitacji”. Postać unosząca się nad ziemią, nie może wykonywać akcji ofensywnych. Typ: wzmocnienie, dotyk Koszt: 1 Energii, wstrzymuje bazową regenerację Energii Czas rzucania: 0,5 tury Szansa: UM + 10",
+      "text": "Dotykasz chętną istotę (lub obiekt nieożywiony o masie do 2xINT) sprawiając, że będzie ona unosiła się do 2 metrów nad powierzchnią ziemi przez okres do 2 minut [Mag może wcześniej zakończyć ten efekt]. W razie upadku z wysokości, powoduje wyhamowanie i brak otrzymania obrażeń (musi być czas na rzucenie zaklęcia w trakcie upadku). Można użyć na sobie. Mag może poświęcić 0,5 tury, aby poruszyć osobą/obiektem z prędkością 1/20 INT j. na turę. Można kontrolować na raz 1/10 INT zaklęć „Lewitacji”. Postać unosząca się nad ziemią, nie może wykonywać akcji ofensywnych.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie, dotyk",
+        "Koszt": "1 Energii, wstrzymuje bazową regenerację Energii",
+        "Czas rzucania": "0,5 tury",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:magia_uniwersalna:rozproszenie",
@@ -107,9 +148,16 @@
       "name": "Rozproszenie",
       "page": 370,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Mag skupia się na mocy otaczającej daną istotę i próbuje ją rozproszyć. Wysyła magiczny pocisk, który nie zadaje obrażeń, ale niszczy czary otaczające cel. Pocisk może usunąć w ten sposób pozytywny efekt magiczny wzmacniający cel lub negatywny efekt z sojusznika. Można użyć w 1 turze obok innego zaklęcia. Typ: pocisk, oczyszczenie Czas rzucania: 0,5 tury Koszt: 2 Energii Zasięg: 6+1/20 PER Szansa: UM",
+      "text": "Mag skupia się na mocy otaczającej daną istotę i próbuje ją rozproszyć. Wysyła magiczny pocisk, który nie zadaje obrażeń, ale niszczy czary otaczające cel. Pocisk może usunąć w ten sposób pozytywny efekt magiczny wzmacniający cel lub negatywny efekt z sojusznika. Można użyć w 1 turze obok innego zaklęcia.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk, oczyszczenie",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii",
+        "Zasięg": "6+1/20 PER",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:magia_uniwersalna:iluzja",
@@ -117,9 +165,16 @@
       "name": "Iluzja",
       "page": 371,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Wytwarzasz iluzoryczny obiekt o rozmiarach do 1/20 INT metra3. Iluzja nie może się przemieszczać ani wydawać dźwięków. Iluzja utrzymuje się do 1/10 INT godzin lub do momentu wyłączenia Iluzji przez Maga, jego zaśnięcia, utraty przytomności bądź śmierci. Przez ten czas zatrzymana jest regeneracja Energii maga. Typ: natychmiastowe Czas rzucania: 1 tura Koszt: 2 Energii, wstrzymuje bazową regenerację Energii Zasięg: 8+1/20 INT Szansa: UM + 10",
+      "text": "Wytwarzasz iluzoryczny obiekt o rozmiarach do 1/20 INT metra3. Iluzja nie może się przemieszczać ani wydawać dźwięków. Iluzja utrzymuje się do 1/10 INT godzin lub do momentu wyłączenia Iluzji przez Maga, jego zaśnięcia, utraty przytomności bądź śmierci. Przez ten czas zatrzymana jest regeneracja Energii maga.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "1 tura",
+        "Koszt": "2 Energii, wstrzymuje bazową regenerację Energii",
+        "Zasięg": "8+1/20 INT",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:magia_uniwersalna:zaklinanie",
@@ -137,9 +192,16 @@
       "name": "Wyczarowanie Jedzenia",
       "page": 371,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Skupiasz otaczającą cię magię, by wytworzyć 1/15 INT jednodniowych porcji prowiantu. Może przyjąć dowolną formę wysnutą przez wyobraźnię Maga. Najczęściej nie jest to wykwintne danie, jednak jest pożywne. By ocenić jakość wytworzonego prowiantu, możesz wykonać test UM+10 i ocenić stopnie sukcesu bądź porażki. Typ: natychmiastowe Czas rzucania: 10 minut Koszt: wstrzymuje bazową regenerację energii na czas rzucania zdolności, 1 punkt przygotowania Zasięg: 5 j. Szansa: pewne",
+      "text": "Skupiasz otaczającą cię magię, by wytworzyć 1/15 INT jednodniowych porcji prowiantu. Może przyjąć dowolną formę wysnutą przez wyobraźnię Maga. Najczęściej nie jest to wykwintne danie, jednak jest pożywne. By ocenić jakość wytworzonego prowiantu, możesz wykonać test UM+10 i ocenić stopnie sukcesu bądź porażki.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "10 minut",
+        "Koszt": "wstrzymuje bazową regenerację energii na czas rzucania zdolności, 1 punkt przygotowania",
+        "Zasięg": "5 j.",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:magia_uniwersalna:wyczarowanie_napoju",
@@ -147,9 +209,16 @@
       "name": "Wyczarowanie Napoju",
       "page": 371,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Skupiasz otaczającą cię magię na pustym naczyniu (do 10 litrów), by wypełniło się czystą wodą pitną. Typ: natychmiastowe Czas rzucania: 10 minut Koszt: wstrzymuje bazową regenerację energii na czas rzucania zdolności Zasięg: 5 j. Szansa: pewne Awanse (5): Możesz stworzyć bardziej wytworne napoje jak np. leżakowane wino czy orzeźwiający sok. Wypicie wytwornego napoju zapewnia +5 do szans na umiejętności podstawowe na kolejne 20 minut.",
+      "text": "Skupiasz otaczającą cię magię na pustym naczyniu (do 10 litrów), by wypełniło się czystą wodą pitną.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "10 minut",
+        "Koszt": "wstrzymuje bazową regenerację energii na czas rzucania zdolności",
+        "Zasięg": "5 j.",
+        "Szansa": "pewne Awanse (5): Możesz stworzyć bardziej wytworne napoje jak np. leżakowane wino czy orzeźwiający sok. Wypicie wytwornego napoju zapewnia +5 do szans na umiejętności podstawowe na kolejne 20 minut."
+      }
     },
     {
       "id": "ability:magia_uniwersalna:plecak_bez_dna",
@@ -167,9 +236,16 @@
       "name": "Świetlik",
       "page": 371,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Tworzysz kulę Światła, która oświetla obszar w zasięgu 3 j. od źródła. Świetlik zajmuje 1 j. , jest rozmiaru małego i może być przemieszczany przez maga (jednokrotnie w turze jako darmowa akcja). Typ: przywołanie Czas rzucania: 0,5 tury Koszt: 1 Energii Zasięg: 6+1/20 SPT Szansa: UM + 20",
+      "text": "Tworzysz kulę Światła, która oświetla obszar w zasięgu 3 j. od źródła. Świetlik zajmuje 1 j. , jest rozmiaru małego i może być przemieszczany przez maga (jednokrotnie w turze jako darmowa akcja).",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "przywołanie",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "1 Energii",
+        "Zasięg": "6+1/20 SPT",
+        "Szansa": "UM + 20"
+      }
     },
     {
       "id": "ability:magia_uniwersalna:ukazanie_mysli",
@@ -177,9 +253,16 @@
       "name": "Ukazanie Myśli",
       "page": 371,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Zyskujesz możliwość ukazania swoich myśli w formie hologramu z energii magicznej [ma barwę odpowiednią dla typu energii używanej przez rzucającego]. Obraz znika, kiedy rzucający przestanie się na nim skupiać. Typ: przywołanie Czas rzucania: 1 tura Koszt: 4 Energii Zasięg: 3 Szansa: UM + 20",
+      "text": "Zyskujesz możliwość ukazania swoich myśli w formie hologramu z energii magicznej [ma barwę odpowiednią dla typu energii używanej przez rzucającego]. Obraz znika, kiedy rzucający przestanie się na nim skupiać.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "przywołanie",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Energii",
+        "Zasięg": "3",
+        "Szansa": "UM + 20"
+      }
     },
     {
       "id": "ability:magia_uniwersalna:utworzenie_krysztalow_komunikacji",
@@ -187,9 +270,15 @@
       "name": "Utworzenie Kryształów Komunikacji",
       "page": 372,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Umożliwia utworzenie pary związanych ze sobą kryształów. Kryształ pozwala na przesyłanie myślą wiadomości, które będą możliwe do odczytu przy użyciu drugiego z kryształów. Wiadomości wysłane przez kryształ będą możliwe do odczytu przez dobę, po czym z niego znikną. Przesył wiadomości jest natychmiastowy. Do odczytu wiadomości wymagana jest Sztuka Magiczna (1), ale do wysłania potrzebna jest Sztuka Magiczna (2). Typ: przywołanie Czas rzucania: 2 godziny Szansa: pewne Koszt: 2 kryształy magiczne, wstrzymuje regenerację Energii.",
+      "text": "Umożliwia utworzenie pary związanych ze sobą kryształów. Kryształ pozwala na przesyłanie myślą wiadomości, które będą możliwe do odczytu przy użyciu drugiego z kryształów. Wiadomości wysłane przez kryształ będą możliwe do odczytu przez dobę, po czym z niego znikną. Przesył wiadomości jest natychmiastowy. Do odczytu wiadomości wymagana jest Sztuka Magiczna (1), ale do wysłania potrzebna jest Sztuka Magiczna (2).",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "przywołanie",
+        "Czas rzucania": "2 godziny",
+        "Szansa": "pewne",
+        "Koszt": "2 kryształy magiczne, wstrzymuje regenerację Energii."
+      }
     },
     {
       "id": "ability:magia_uniwersalna:utworzenie_krysztalu_many",
@@ -197,9 +286,14 @@
       "name": "Utworzenie Kryształu Many",
       "page": 372,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "Możesz przemienić Pył Magiczny na specjalny kryształ. Użycie Kryształu zużywa go i przywraca istocie używającej 1d4+2 Energii. Użycie kryształu zajmuje 0,5 tury i może być wykonane przez każdą istotę ze Sztuką Magiczną na poziomie 1 lub wyższym. Przerwanie wytwarzania w trakcie powoduje utratę Magicznego Pyłu. Czas rzucania: 5 minut Szansa: pewne Koszt: wstrzymuje regenerację Energii.",
+      "text": "Możesz przemienić Pył Magiczny na specjalny kryształ. Użycie Kryształu zużywa go i przywraca istocie używającej 1d4+2 Energii. Użycie kryształu zajmuje 0,5 tury i może być wykonane przez każdą istotę ze Sztuką Magiczną na poziomie 1 lub wyższym. Przerwanie wytwarzania w trakcie powoduje utratę Magicznego Pyłu.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Czas rzucania": "5 minut",
+        "Szansa": "pewne",
+        "Koszt": "wstrzymuje regenerację Energii."
+      }
     },
     {
       "id": "ability:magia_uniwersalna:specjalizacja_w_iluzjach",
@@ -207,9 +301,12 @@
       "name": "Specjalizacja w Iluzjach",
       "page": 372,
       "parentId": "abilitySchool:magia_uniwersalna",
-      "text": "[Wymagania: zdolność „Iluzja”, INT >= 50] Zdolność „Iluzja” zyskuje 4 alternatywne możliwości użycia: 1. Większa iluzja – Wytwarzasz bardziej zaawansowany iluzoryczny obiekt. Zwiększa maksymalny rozmiar iluzji do 1/10 INT metra3 oraz umożliwia jej poruszanie i wydawanie dźwięków według mentalnych rozkazów Maga. Zmiana cech iluzji zajmuje 0,5 tury [akcja typu „Inne”]. 2. Magiczne przebranie – Możesz zmienić wygląd swój lub wybranego sojusznika, aby upodobnić go do innej istoty. Pod wpływem zaklęcia, szansa na sukces umiejętności „Odgrywanie & Występy” (użytej w celu podszywania się), wzrasta o maksymalnie 1/3 INT rzucającego. Efektywność zaklęcia jest mniejsza przy drastycznych zmianach wyglądu (np. próba upodobnienia centaura do ogra), a jego skuteczność ocenia Mistrz Gry. 3. Iluzoryczny kamuflaż – Możesz zmienić wygląd ciała i ekwipunku tak, aby nadać im kolory zbliżone do otoczenia. Można użyć na sobie lub sojuszniku. Pod wpływem zaklęcia, szansa na sukces umiejętności „Ukrycie” wzrasta o maksymalnie 1/3 INT rzucającego. Efektywnosć zaklęcia jest większa w bardziej jednorodnych lokacjach (np. na polanie, w przeciwieństwie do miasta), a jego skuteczność ocenia Mistrz Gry. 4. Lustrzane Odbicia - Możesz wygenerować 1d4 Lustrzanych Odbić. Koszt użycia zdolności w tym celu jest większy o 2. Każde Lustrzane Odbicie ma 1 punkt Życia i znika po otrzymaniu obrażeń. Wszystkie odbicia wyglądają jak idealne kopie rzucającego, dokładnie odzwierciedlając jego akcje, nie zadają jednak obrażeń i nie wywołują żadnych efektów. Iluzje nie mogą fizycznie oddziaływać na świat zewnętrzny, oraz są odporne na efekty mentalne. Utrzymuje się do 2+1/20 INT tur lub do momentu zakończenia Iluzji przez Maga. Przez ten czas wstrzymuje bazową regenerację Energii. Do odróżnienia odbicia od rzeczywistej postaci wymagane jest zdanie testu posiadając „Wyczucie Aury (3)”. Test jest darmowy oraz odbywa się oraz z szansą +10 jeżeli przeciwnik znajdzie się w odległości 7 j. od iluzji.",
+      "text": "Zdolność „Iluzja” zyskuje 4 alternatywne możliwości użycia: 1. Większa iluzja – Wytwarzasz bardziej zaawansowany iluzoryczny obiekt. Zwiększa maksymalny rozmiar iluzji do 1/10 INT metra3 oraz umożliwia jej poruszanie i wydawanie dźwięków według mentalnych rozkazów Maga. Zmiana cech iluzji zajmuje 0,5 tury [akcja typu „Inne”]. 2. Magiczne przebranie – Możesz zmienić wygląd swój lub wybranego sojusznika, aby upodobnić go do innej istoty. Pod wpływem zaklęcia, szansa na sukces umiejętności „Odgrywanie & Występy” (użytej w celu podszywania się), wzrasta o maksymalnie 1/3 INT rzucającego. Efektywność zaklęcia jest mniejsza przy drastycznych zmianach wyglądu (np. próba upodobnienia centaura do ogra), a jego skuteczność ocenia Mistrz Gry. 3. Iluzoryczny kamuflaż – Możesz zmienić wygląd ciała i ekwipunku tak, aby nadać im kolory zbliżone do otoczenia. Można użyć na sobie lub sojuszniku. Pod wpływem zaklęcia, szansa na sukces umiejętności „Ukrycie” wzrasta o maksymalnie 1/3 INT rzucającego. Efektywnosć zaklęcia jest większa w bardziej jednorodnych lokacjach (np. na polanie, w przeciwieństwie do miasta), a jego skuteczność ocenia Mistrz Gry. 4. Lustrzane Odbicia - Możesz wygenerować 1d4 Lustrzanych Odbić. Koszt użycia zdolności w tym celu jest większy o 2. Każde Lustrzane Odbicie ma 1 punkt Życia i znika po otrzymaniu obrażeń. Wszystkie odbicia wyglądają jak idealne kopie rzucającego, dokładnie odzwierciedlając jego akcje, nie zadają jednak obrażeń i nie wywołują żadnych efektów. Iluzje nie mogą fizycznie oddziaływać na świat zewnętrzny, oraz są odporne na efekty mentalne. Utrzymuje się do 2+1/20 INT tur lub do momentu zakończenia Iluzji przez Maga. Przez ten czas wstrzymuje bazową regenerację Energii. Do odróżnienia odbicia od rzeczywistej postaci wymagane jest zdanie testu posiadając „Wyczucie Aury (3)”. Test jest darmowy oraz odbywa się oraz z szansą +10 jeżeli przeciwnik znajdzie się w odległości 7 j. od iluzji.",
       "circle": 2,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "zdolność „Iluzja”, INT >= 50"
+      ]
     },
     {
       "id": "ability:ksiega_ognia:kula_ognia",
@@ -217,9 +314,17 @@
       "name": "Kula Ognia",
       "page": 373,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Wystrzeliwujesz we wroga pocisk ognia. Typ: pocisk Obrażenia: 1d12+1/10 INT [Ogień] Czas rzucania: 1 tura Koszt: 2 Energii Zasięg: 12+1/20 PER Szansa: UM + 10",
+      "text": "Wystrzeliwujesz we wroga pocisk ognia.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk",
+        "Obrażenia": "1d12+1/10 INT [Ogień",
+        "Czas rzucania": "1 tura",
+        "Koszt": "2 Energii",
+        "Zasięg": "12+1/20 PER",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:ksiega_ognia:podpalenie",
@@ -227,9 +332,17 @@
       "name": "Podpalenie",
       "page": 373,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Podpalasz ogniem wroga. Otrzymuje obrażenia w momencie rzucenia zdolności, jak również na początku 2 swoich kolejnych tur. Typ: natychmiastowy, obrażenia w czasie (2) Obrażenia: 1d4+1+1/20 INT [Ogień] Czas rzucania: 0,5 tury Koszt: 2 Energii Zasięg: 12+1/20 PER Szansa: UM",
+      "text": "Podpalasz ogniem wroga. Otrzymuje obrażenia w momencie rzucenia zdolności, jak również na początku 2 swoich kolejnych tur.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowy, obrażenia w czasie (2)",
+        "Obrażenia": "1d4+1+1/20 INT [Ogień",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii",
+        "Zasięg": "12+1/20 PER",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_ognia:ognisty_cios",
@@ -237,9 +350,16 @@
       "name": "Ognisty Cios",
       "page": 373,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego i sprawi, że jego trafiony cel musi wykonać rzut na Wytrzymałość – jeśli nie zda, zostanie odrzucony o 1d4 jednostki [odrzucenie działa na istoty rozmiaru: duży lub mniejsze]. Jeśli wzmocnioną bronią jest „Lodowa Lanca”, trafiony cios spowoduje dodatkowo spowolnienie celu [2,2]. Typ: wzmocnienie ataku, spowolnienie (2,2) Obrażenia dodatkowe: +1d4+1/20 INT [Ogień] Czas rzucania: 0,5 tury Koszt: 2 Energii Szansa: UM + 10",
+      "text": "Otaczasz swoją broń płomieniami. Zwiększają one obrażenia kolejnego ataku podstawowego i sprawi, że jego trafiony cel musi wykonać rzut na Wytrzymałość – jeśli nie zda, zostanie odrzucony o 1d4 jednostki [odrzucenie działa na istoty rozmiaru: duży lub mniejsze]. Jeśli wzmocnioną bronią jest „Lodowa Lanca”, trafiony cios spowoduje dodatkowo spowolnienie celu [2,2].",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie ataku, spowolnienie (2,2)",
+        "Obrażenia dodatkowe": "+1d4+1/20 INT [Ogień",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:ksiega_ognia:plomienne_ostrze",
@@ -257,9 +377,16 @@
       "name": "Wypalenie rany",
       "page": 373,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Zamykasz rany celu mocą ognia i przywracasz mu część Życia. Typ: natychmiastowe Leczenie: 1d4+1/20 INT Czas rzucania: 0,5 tury Koszt: 1 Energii Zasięg: 5+1/20 INT Szansa: UM + 10",
+      "text": "Zamykasz rany celu mocą ognia i przywracasz mu część Życia.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe Leczenie: 1d4+1/20 INT",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "1 Energii",
+        "Zasięg": "5+1/20 INT",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:ksiega_ognia:spopielenie",
@@ -267,9 +394,17 @@
       "name": "Spopielenie",
       "page": 373,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Cel wybucha od środka. Otrzymuje obrażenia przebijające. Obrażenia: 1d8+1/20 INT [Ogień] Typ: natychmiastowe, przebijające Czas rzucania: 0,5 tury Koszt: 3 Energii Zasięg: 5+1/20 PER Szansa: UM",
+      "text": "Cel wybucha od środka. Otrzymuje obrażenia przebijające.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Obrażenia": "1d8+1/20 INT [Ogień",
+        "Typ": "natychmiastowe, przebijające",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "3 Energii",
+        "Zasięg": "5+1/20 PER",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_ognia:ognista_tarcza",
@@ -277,9 +412,14 @@
       "name": "Ognista Tarcza",
       "page": 374,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Pierwsze obrażenia od wroga, jaki otrzymasz w danej turze, spowodują wystrzelenie w atakującego Ognistego Pocisku (o ile jest w zasięgu). Typ: stan, pocisk, reaktywne Obrażenia: 1d6+1/20 INT obrażeń Czas rzucania: 1 tura Zasięg (Ognistego Pocisku): 10 Szansa (aktywacji stanu): pewne Szansa (Ognistego Pocisku): UM+10",
+      "text": "Pierwsze obrażenia od wroga, jaki otrzymasz w danej turze, spowodują wystrzelenie w atakującego Ognistego Pocisku (o ile jest w zasięgu).",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "stan, pocisk, reaktywne",
+        "Obrażenia": "1d6+1/20 INT obrażeń",
+        "Czas rzucania": "1 tura Zasięg (Ognistego Pocisku): 10 Szansa (aktywacji stanu): pewne Szansa (Ognistego Pocisku): UM+10"
+      }
     },
     {
       "id": "ability:ksiega_ognia:uderzenie_plomieni",
@@ -287,9 +427,17 @@
       "name": "Uderzenie Płomieni",
       "page": 374,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Cały obszar staje w morzu płomieni. Możesz zmniejszyć obszar o 1, jednak razem z tym zmniejszasz szansę na sukces zdolności o 5. Możesz zmniejszyć maksymalnie 3 razy (do obszaru 4). Typ: natychmiastowe, obszarowe (7) Obrażenia: 1d10+1/10 INT [Ogień] Czas rzucania: 1 tura Koszt: 7 Energii Zasięg: 10+1/20 PER Szansa: UM",
+      "text": "Cały obszar staje w morzu płomieni. Możesz zmniejszyć obszar o 1, jednak razem z tym zmniejszasz szansę na sukces zdolności o 5. Możesz zmniejszyć maksymalnie 3 razy (do obszaru 4).",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, obszarowe (7)",
+        "Obrażenia": "1d10+1/10 INT [Ogień",
+        "Czas rzucania": "1 tura",
+        "Koszt": "7 Energii",
+        "Zasięg": "10+1/20 PER",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_ognia:runa_ognia",
@@ -297,9 +445,16 @@
       "name": "Runa Ognia",
       "page": 374,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Tworzysz na ziemi (1 pole) ognistą pułapkę. Kiedy jakikolwiek cel (poza samym Magiem) wejdzie w to pole, Runa wybuchnie i zada dotkliwe obrażenia celowi i wszystkim jego sąsiadom. Runa utrzymuje się przez 10 tur. (licząc od kolejnej tury maga, do końca ostatniej tury). Typ: natychmiastowe, pułapka Obrażenia: 1d10+1/10 INT [Ogień] Czas rzucania: 0,5 tury Koszt: 3 Energii Szansa: UM + 5",
+      "text": "Tworzysz na ziemi (1 pole) ognistą pułapkę. Kiedy jakikolwiek cel (poza samym Magiem) wejdzie w to pole, Runa wybuchnie i zada dotkliwe obrażenia celowi i wszystkim jego sąsiadom. Runa utrzymuje się przez 10 tur. (licząc od kolejnej tury maga, do końca ostatniej tury).",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, pułapka",
+        "Obrażenia": "1d10+1/10 INT [Ogień",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "3 Energii",
+        "Szansa": "UM + 5"
+      }
     },
     {
       "id": "ability:ksiega_ognia:pirowybuch",
@@ -307,10 +462,18 @@
       "name": "Pirowybuch",
       "page": 374,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Pirowybuch to najpotężniejszy pocisk magiczny, jaki większość Magów jest w stanie wytworzyć. Tajniki tego zaklęcia są przekazywane tylko doświadczonym adeptom sztuki magicznej, gdyż moc, jaką daje Magowi to zaklęcie jest niewyobrażalna. Typ: pocisk Obrażenia: 1d10+5+1/5 INT [Ogień] Czas rzucania: 1 tura Koszt: 6 Energii Zasięg: 15+1/10 PER Szansa: UM – 10",
+      "text": "Pirowybuch to najpotężniejszy pocisk magiczny, jaki większość Magów jest w stanie wytworzyć. Tajniki tego zaklęcia są przekazywane tylko doświadczonym adeptom sztuki magicznej, gdyż moc, jaką daje Magowi to zaklęcie jest niewyobrażalna.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "pocisk",
+        "Obrażenia": "1d10+5+1/5 INT [Ogień",
+        "Czas rzucania": "1 tura",
+        "Koszt": "6 Energii",
+        "Zasięg": "15+1/10 PER",
+        "Szansa": "UM – 10"
+      }
     },
     {
       "id": "ability:ksiega_ognia:nagrzewanie",
@@ -329,10 +492,17 @@
       "name": "Deszcz Meteorów",
       "page": 374,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Na początku kolejnej tury maga, na obszarze wycentrowanym na nim, spadną z niebios ogniste głazy. Każda istota w obszarze otrzyma dotkliwe obrażenia, oraz może zostać ogłuszona. Mag może wpływać na trajektorię meteorytów, aby uchronić do 1/10 INT istot przed trafieniem (w tym siebie), wykonując za każdą z nich test na UM-15. Deszcz można podtrzymać kolejną turę kosztem połowy energii oraz nie zużywając punktu przygotowania, jednak próba uchronienia każdego z pól staje się wtedy trudniejsza o 15. Typ: pocisk, obszarowe (9), podtrzymywane (1), ogłuszenie (-10) Obrażenia: 1d10+4+1/10 INT Czas rzucania: 1 tura Koszt: 6 Energii, 1 Punkt Przygotowania (aktywacja) / 3 Energii (podtrzymywanie) Szansa: UM-15",
+      "text": "Na początku kolejnej tury maga, na obszarze wycentrowanym na nim, spadną z niebios ogniste głazy. Każda istota w obszarze otrzyma dotkliwe obrażenia, oraz może zostać ogłuszona. Mag może wpływać na trajektorię meteorytów, aby uchronić do 1/10 INT istot przed trafieniem (w tym siebie), wykonując za każdą z nich test na UM-15. Deszcz można podtrzymać kolejną turę kosztem połowy energii oraz nie zużywając punktu przygotowania, jednak próba uchronienia każdego z pól staje się wtedy trudniejsza o 15.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "pocisk, obszarowe (9), podtrzymywane (1), ogłuszenie (-10)",
+        "Obrażenia": "1d10+4+1/10 INT",
+        "Czas rzucania": "1 tura",
+        "Koszt": "6 Energii, 1 Punkt Przygotowania (aktywacja) / 3 Energii (podtrzymywanie)",
+        "Szansa": "UM-15"
+      }
     },
     {
       "id": "ability:ksiega_ognia:ostrze_zywego_ognia",
@@ -340,10 +510,13 @@
       "name": "Ostrze Żywego Ognia",
       "page": 374,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "[Wymagania: zdolność „Płomienne Ostrze”] Dodatkowe obrażenia zapewniane przez „Płomienne Ostrze” wzrastają do 1d4+1/20 INT (zamiast 1+1/20 INT).",
+      "text": "Dodatkowe obrażenia zapewniane przez „Płomienne Ostrze” wzrastają do 1d4+1/20 INT (zamiast 1+1/20 INT).",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1
+      "puCost": 1,
+      "requirements": [
+        "zdolność „Płomienne Ostrze”"
+      ]
     },
     {
       "id": "ability:ksiega_ognia:piromania",
@@ -351,10 +524,13 @@
       "name": "Piromania",
       "page": 375,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "[Wymagania: zdolność „Podpalenie”] Trafienia krytyczne wpływają teraz na zdolności Księgi Ognia, a twoja szansa na trafienie krytyczne rośnie o 4%. Zamiast zwiększać obrażenia, powodują jednak możliwość objęcia celów, które otrzymały od zdolności obrażenia zdolnością „Podpalenie” (akcja pewna, darmowa i bez kosztu Energii). Pierwotne obrażenia „Podpalenia” rzuconego dzięki „Piromanii” kumulują się z obrażeniami zdolności, która wywołała „Piromanię”, dzięki czemu nie przechodzą powtórnie przez Pancerz czy Odporność na Magię. Awanse (4): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/20 INT (zamiast 1d4+1+1/20 INT). Awanse (8): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/15 INT (zamiast 2d4+1+1/20 INT).",
+      "text": "Trafienia krytyczne wpływają teraz na zdolności Księgi Ognia, a twoja szansa na trafienie krytyczne rośnie o 4%. Zamiast zwiększać obrażenia, powodują jednak możliwość objęcia celów, które otrzymały od zdolności obrażenia zdolnością „Podpalenie” (akcja pewna, darmowa i bez kosztu Energii). Pierwotne obrażenia „Podpalenia” rzuconego dzięki „Piromanii” kumulują się z obrażeniami zdolności, która wywołała „Piromanię”, dzięki czemu nie przechodzą powtórnie przez Pancerz czy Odporność na Magię. Awanse (4): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/20 INT (zamiast 1d4+1+1/20 INT). Awanse (8): zwiększa obrażenia zdolności „Podpalenie” do 2d4+1+1/15 INT (zamiast 2d4+1+1/20 INT).",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 2
+      "puCost": 2,
+      "requirements": [
+        "zdolność „Podpalenie”"
+      ]
     },
     {
       "id": "ability:ksiega_ognia:ogniste_pociski",
@@ -362,10 +538,21 @@
       "name": "Ogniste pociski",
       "page": 375,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "[jeśli wykupiono „Tajemne pociski (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU] Mag wystrzeliwuje w cel pięć magicznych pocisków Jeśli przynajmniej 3 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 3 punkty Energii. Typ: pocisk, grad (5) Obrażenia: 1d6+1/20 INT Czas rzucania: 1 tura Koszt: 3 Energii Zasięg: 10+1/20 INT Szansa: UM + 5",
+      "text": "Mag wystrzeliwuje w cel pięć magicznych pocisków Jeśli przynajmniej 3 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 3 punkty Energii.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "requirements": [
+        "jeśli wykupiono „Tajemne pociski (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU"
+      ],
+      "fields": {
+        "Typ": "pocisk, grad (5)",
+        "Obrażenia": "1d6+1/20 INT",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii",
+        "Zasięg": "10+1/20 INT",
+        "Szansa": "UM + 5"
+      }
     },
     {
       "id": "ability:ksiega_ognia:przyzwanie_feniksa",
@@ -373,12 +560,17 @@
       "name": "Przyzwanie Feniksa",
       "page": 375,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Posyłasz w niebo Ognistego Feniksa. W momencie przywołania wykona on lot od Ciebie na wskazaną pozycję w zasięgu, obejmując wszystkie cele w linii [szerokość 2 j.] zdolnością „Podpalenie” [typ: pocisk]. Obrażenia zadawane przez „Ognisty Pocisk” Feniksa liczą się jako zdolności Maga, więc czerpią wszystkie benefity z jego zdolności pasywnych. Typ: przywołanie, pocisk Czas rzucania: 1 tura Czas przywołania: 6 tur Koszt: 7 Energii + 1 Punkt Przygotowania Zasięg: 10 Szansa: UM",
+      "text": "Posyłasz w niebo Ognistego Feniksa. W momencie przywołania wykona on lot od Ciebie na wskazaną pozycję w zasięgu, obejmując wszystkie cele w linii [szerokość 2 j.] zdolnością „Podpalenie” [typ: pocisk]. Obrażenia zadawane przez „Ognisty Pocisk” Feniksa liczą się jako zdolności Maga, więc czerpią wszystkie benefity z jego zdolności pasywnych.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
       "fields": {
-        "Typ": "pocisk"
+        "Typ": "przywołanie, pocisk",
+        "Czas rzucania": "1 tura",
+        "Czas przywołania": "6 tur",
+        "Koszt": "7 Energii + 1 Punkt Przygotowania",
+        "Zasięg": "10",
+        "Szansa": "UM"
       }
     },
     {
@@ -387,10 +579,15 @@
       "name": "Płomień Feniksa",
       "page": 375,
       "parentId": "abilitySchool:ksiega_ognia",
-      "text": "Mag otacza się płaszczem płomieni. Otrzymuje bonus +2 do Odporności na Magię. Na początku dwóch kolejnych tur tracisz po 1 punkt Odporności na Magię i możesz wystrzelić w cel w zasięgu pocisk ognia (jako akcja darmowa), który zada obrażenia przy trafieniu celu. Jeśli pocisk ten trafi cel (wykonano rzut na obrażenia), wybucha i może trafić swoimi odłamkami w 2 inne cele w zasięgu do 3 j. od pierwotnego celu zdolności (odłamki zadają obrażenia natychmiastowe prawdziwe). Zdolności tej można użyć jedynie raz na 3 tury. Jeśli w tej lub poprzedniej turze wyprowadziłeś trafienie krytyczne lub rzuciłeś na sukces zdolności w zakresie trafienia krytycznego [niezależnie czy wykonano rzut na obrażenia], możesz użyć tej zdolności obok innej zdolności w turze [niezależnie od ograniczeń akcji na turę]. Typ: wzmocnienie, pocisk, natychmiastowe Czas rzucania: 0,5 tury Koszt: 5 Energii Szansa (główna zdolność): pewne Obrażenia (pierwotny pocisk): 1d8+1/10 INT [Ogień] Obrażenia (odłamek): 1d4+1 [Ogień, prawdziwe] Zasięg (pocisk): 10+1/20 PER Szansa (pocisk): UM+ 5",
+      "text": "Mag otacza się płaszczem płomieni. Otrzymuje bonus +2 do Odporności na Magię. Na początku dwóch kolejnych tur tracisz po 1 punkt Odporności na Magię i możesz wystrzelić w cel w zasięgu pocisk ognia (jako akcja darmowa), który zada obrażenia przy trafieniu celu. Jeśli pocisk ten trafi cel (wykonano rzut na obrażenia), wybucha i może trafić swoimi odłamkami w 2 inne cele w zasięgu do 3 j. od pierwotnego celu zdolności (odłamki zadają obrażenia natychmiastowe prawdziwe). Zdolności tej można użyć jedynie raz na 3 tury. Jeśli w tej lub poprzedniej turze wyprowadziłeś trafienie krytyczne lub rzuciłeś na sukces zdolności w zakresie trafienia krytycznego [niezależnie czy wykonano rzut na obrażenia], możesz użyć tej zdolności obok innej zdolności w turze [niezależnie od ograniczeń akcji na turę].",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "wzmocnienie, pocisk, natychmiastowe",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "5 Energii Szansa (główna zdolność): pewne Obrażenia (pierwotny pocisk): 1d8+1/10 INT [Ogień] Obrażenia (odłamek): 1d4+1 [Ogień, prawdziwe] Zasięg (pocisk): 10+1/20 PER Szansa (pocisk): UM+ 5"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:lodowy_pocisk",
@@ -398,9 +595,17 @@
       "name": "Lodowy Pocisk",
       "page": 376,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Pocisk chłodu, który przy trafieniu zadaje obrażenia i spowalnia cel. Typ: pocisk, spowolnienie (1,2) Obrażenia: 1d8+1/10 INT [Lód] Czas rzucania: 1 tura Koszt: 1 Energii Zasięg: 7+1/20 INT Szansa: UM + 10",
+      "text": "Pocisk chłodu, który przy trafieniu zadaje obrażenia i spowalnia cel.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk, spowolnienie (1,2)",
+        "Obrażenia": "1d8+1/10 INT [Lód",
+        "Czas rzucania": "1 tura",
+        "Koszt": "1 Energii",
+        "Zasięg": "7+1/20 INT",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:zamarzniecie",
@@ -408,9 +613,16 @@
       "name": "Zamarznięcie",
       "page": 376,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Mag używając swojej mocy sprawia, że woda na danym obszarze zamarza. Maksymalnie może zamrozić 1/5 obszar do 1/5 INT j. Typ: natychmiastowe, obszarowe (do 1/5 INT) Czas rzucania: 0,5 tury Koszt: 1 Energii Zasięg: 10+1/20 INT Szansa: UM + 10",
+      "text": "Mag używając swojej mocy sprawia, że woda na danym obszarze zamarza. Maksymalnie może zamrozić 1/5 obszar do 1/5 INT j.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, obszarowe (do 1/5 INT)",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "1 Energii",
+        "Zasięg": "10+1/20 INT",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:lodowe_sople",
@@ -418,9 +630,17 @@
       "name": "Lodowe Sople",
       "page": 376,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Za każdym razem, gdy uda Ci się rzucić zaklęcie Księgi Mrozu, zyskujesz 1 ładunek „Lodowych Sopli” (do maksymalnie pięciu sopli, znikające po minucie poza walką). Kiedy zbierzesz pięć ładunków, możesz aktywować Lodowe Sople, jako darmową akcję, by wystrzelić w wybranego wroga wszystkie 5 sopli. Wystrzelenie lodowych sopli nie generuje dodatkowego ładunku lodowych sopli. Typ: pocisk, grad (5) Obrażenia: 1d4+1/10 INT [Lód] Czas rzucania: darmowa Koszt: brak Zasięg: 7+1/20 INT Szansa: UM + 10",
+      "text": "Za każdym razem, gdy uda Ci się rzucić zaklęcie Księgi Mrozu, zyskujesz 1 ładunek „Lodowych Sopli” (do maksymalnie pięciu sopli, znikające po minucie poza walką). Kiedy zbierzesz pięć ładunków, możesz aktywować Lodowe Sople, jako darmową akcję, by wystrzelić w wybranego wroga wszystkie 5 sopli. Wystrzelenie lodowych sopli nie generuje dodatkowego ładunku lodowych sopli.",
       "circle": 1,
-      "activation": "pasywna/aktywna"
+      "activation": "pasywna/aktywna",
+      "fields": {
+        "Typ": "pocisk, grad (5)",
+        "Obrażenia": "1d4+1/10 INT [Lód",
+        "Czas rzucania": "darmowa",
+        "Koszt": "brak",
+        "Zasięg": "7+1/20 INT",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:nova_mrozu",
@@ -428,9 +648,15 @@
       "name": "Nova Mrozu",
       "page": 376,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Uwalniasz rozbłysk mroźnej Energii, który powoduje spętanie wszystkich istot znajdujących się na obszarze 3 j. wokół Maga. Otrzymanie obrażeń przez spętany cel przerywa efekt. Przez następną turę (po ukończeniu efektu spętania) cel jest dodatkowo spowolniony. Typ: natychmiastowe, spętanie (1), spowolnienie (1,2) Zasięg efektu: 3 j. Czas rzucania: 0,5 tury Koszt: 1 Energii Szansa: UM + 20",
+      "text": "Uwalniasz rozbłysk mroźnej Energii, który powoduje spętanie wszystkich istot znajdujących się na obszarze 3 j. wokół Maga. Otrzymanie obrażeń przez spętany cel przerywa efekt. Przez następną turę (po ukończeniu efektu spętania) cel jest dodatkowo spowolniony.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, spętanie (1), spowolnienie (1,2) Zasięg efektu: 3 j.",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "1 Energii",
+        "Szansa": "UM + 20"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:rozbicie_zamrozenia",
@@ -438,9 +664,17 @@
       "name": "Rozbicie Zamrożenia",
       "page": 376,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Pochłania efekty spowolnienia nałożone na wrogów przez moc Maga i zadaje im prawdziwe obrażenia. Można użyć maksymalnie raz na turę. Typ: natychmiastowe, prawdziwe Obrażenia: 1d4+1/20 INT [Lód] Czas rzucania: darmowe Koszt: 2 Energii Zasięg: 10+1/20 INT Szansa: UM + 5",
+      "text": "Pochłania efekty spowolnienia nałożone na wrogów przez moc Maga i zadaje im prawdziwe obrażenia. Można użyć maksymalnie raz na turę.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, prawdziwe",
+        "Obrażenia": "1d4+1/20 INT [Lód",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Energii",
+        "Zasięg": "10+1/20 INT",
+        "Szansa": "UM + 5"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:podmuch_zimna",
@@ -448,9 +682,16 @@
       "name": "Podmuch Zimna",
       "page": 376,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Zadajesz obrażenia wszystkim celom w stożku i spowalniasz ich. Typ: natychmiastowe, stożek, spowolnienie (2,1) Obrażenia: 1d8+1/10 INT [Lód] Czas rzucania: 0,5 tury Koszt: 3 Energii Szansa: UM",
+      "text": "Zadajesz obrażenia wszystkim celom w stożku i spowalniasz ich.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, stożek, spowolnienie (2,1)",
+        "Obrażenia": "1d8+1/10 INT [Lód",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "3 Energii",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:wzmocnione_spowolnienie",
@@ -468,9 +709,17 @@
       "name": "Zamieć",
       "page": 377,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Mag przywołuje z niebios lodowe kolce, które spadają na wrogów. Dodatkowo towarzyszy im mroźny wiatr, który spowalnia wrogów. Efekt samoistnie podtrzymuje się w kolejnej turze. Typ: pocisk, obszarowe (4), spowolnienie (2,1), efekt powtórny (1) Obrażenia: 1d4+1/10 INT [Lód] Czas rzucania: 1 tura Koszt: 5 Energii Zasięg: 7+1/20 INT Szansa: UM",
+      "text": "Mag przywołuje z niebios lodowe kolce, które spadają na wrogów. Dodatkowo towarzyszy im mroźny wiatr, który spowalnia wrogów. Efekt samoistnie podtrzymuje się w kolejnej turze.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk, obszarowe (4), spowolnienie (2,1), efekt powtórny (1)",
+        "Obrażenia": "1d4+1/10 INT [Lód",
+        "Czas rzucania": "1 tura",
+        "Koszt": "5 Energii",
+        "Zasięg": "7+1/20 INT",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:lodowa_lanca",
@@ -478,11 +727,16 @@
       "name": "Lodowa Lanca",
       "page": 377,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Tworzysz i wystrzeliwujesz lancę, która zadaje obrażenia wrogowi i celowi za nim. Efekt przeszycia jest niwelowany, jeśli pierwszy cel zablokuje Lancę blokiem. Mag może jej używać również jako broni do walki wręcz (dwuręczna) [Obrażenia: 1d6+1/10 INT+1/10 STR; +1/10 INT do reakcji „Parady”]. Typ: pocisk, przeszycie (1) Obrażenia: 1d12+1/10 INT [Lód] Czas rzucania: 1 tura Koszt: 3 Energii Zasięg: 12+1/20 INT Szansa: UM",
+      "text": "Tworzysz i wystrzeliwujesz lancę, która zadaje obrażenia wrogowi i celowi za nim. Efekt przeszycia jest niwelowany, jeśli pierwszy cel zablokuje Lancę blokiem. Mag może jej używać również jako broni do walki wręcz (dwuręczna) [Obrażenia: 1d6+1/10 INT+1/10 STR; +1/10 INT do reakcji „Parady”].",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Obrażenia": "1d6+1/10 INT+1/10 STR; +1/10 INT do reakcji „Parady”"
+        "Obrażenia": "1d12+1/10 INT [Lód",
+        "Typ": "pocisk, przeszycie (1)",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii",
+        "Zasięg": "12+1/20 INT",
+        "Szansa": "UM"
       }
     },
     {
@@ -491,9 +745,15 @@
       "name": "Lodowa Tarcza",
       "page": 377,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Mag otacza się lodową powłoką. Zapewnia ona dodatkowy pancerz, jak i spowalnia każdego kto zaatakuje go w zwarciu (trafienie). Typ: stan, reaktywne, spowolnienie (2,2) Pancerz: +1 Czas rzucania: 1 tura Szansa: pewne",
+      "text": "Mag otacza się lodową powłoką. Zapewnia ona dodatkowy pancerz, jak i spowalnia każdego kto zaatakuje go w zwarciu (trafienie).",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "stan, reaktywne, spowolnienie (2,2)",
+        "Pancerz": "+1",
+        "Czas rzucania": "1 tura",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:zlodowacenie",
@@ -501,9 +761,10 @@
       "name": "Zlodowacenie",
       "page": 377,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "[Brak kosztu PU] Istoty spowolnione [X,Y] przez twoje zdolności z Księgi Mrozu mają szansę na unik zmniejszoną o pięciokrotność wartości X (X x 5).",
+      "text": "Istoty spowolnione [X,Y] przez twoje zdolności z Księgi Mrozu mają szansę na unik zmniejszoną o pięciokrotność wartości X (X x 5).",
       "circle": 3,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0
     },
     {
       "id": "ability:ksiega_mrozu:pierscien_lodu",
@@ -511,10 +772,18 @@
       "name": "Pierścień Lodu",
       "page": 377,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Tworzysz na ziemi magiczny krąg przepełniony magią lodu. Zadaje dotkliwe obrażenia oraz powoduje spętanie istot stojących na jego obrzeżach, jednak nie w środku. Cele zajmujące więcej niż 1 pole otrzymują dodatkowo 50% obrażeń za każde nadliczbowe pole kręgu, które zajmują. Pojedyncza istota może otrzymać maksymalnie 200% obrażeń. Typ: natychmiastowe, pierścień (3), spętanie, spowolnienie (2,1) Obrażenia: 1d10+4+1/10 INT [Lód] Czas rzucania: 1 tura Koszt: 9 Energii Zasięg: 10+1/10 INT Szansa: UM – 10",
+      "text": "Tworzysz na ziemi magiczny krąg przepełniony magią lodu. Zadaje dotkliwe obrażenia oraz powoduje spętanie istot stojących na jego obrzeżach, jednak nie w środku. Cele zajmujące więcej niż 1 pole otrzymują dodatkowo 50% obrażeń za każde nadliczbowe pole kręgu, które zajmują. Pojedyncza istota może otrzymać maksymalnie 200% obrażeń.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "natychmiastowe, pierścień (3), spętanie, spowolnienie (2,1)",
+        "Obrażenia": "1d10+4+1/10 INT [Lód",
+        "Czas rzucania": "1 tura",
+        "Koszt": "9 Energii",
+        "Zasięg": "10+1/10 INT",
+        "Szansa": "UM – 10"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:lodowa_kula",
@@ -522,10 +791,18 @@
       "name": "Lodowa Kula",
       "page": 377,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Tworzysz na niezajętej pozycji w zasięgu Lodową Kulę. Utrzymuje się ona 3 tury, jest rozmiaru małego. Na końcu każdej tury zadaje 1 punkt obrażeń na obszarze rozbłysku wokół siebie. Generuje Magowi 1 ładunek „Lodowych Sopli” za każdy zraniony cel. Kula może się przemieszczać [począwszy od kolejnej tury od przywołania] o 3 j. na turę – nie przenika ona przez przeszkody czy istoty. Można użyć raz na 10 tur. Typ: przywołanie, natychmiastowe, prawdziwe Czas rzucania: darmowe Czas działania: 3 tury Koszt: 5 Energii Zasięg: 10+1/10 PER Szansa: UM +10",
+      "text": "Tworzysz na niezajętej pozycji w zasięgu Lodową Kulę. Utrzymuje się ona 3 tury, jest rozmiaru małego. Na końcu każdej tury zadaje 1 punkt obrażeń na obszarze rozbłysku wokół siebie. Generuje Magowi 1 ładunek „Lodowych Sopli” za każdy zraniony cel. Kula może się przemieszczać [począwszy od kolejnej tury od przywołania] o 3 j. na turę – nie przenika ona przez przeszkody czy istoty. Można użyć raz na 10 tur.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "przywołanie, natychmiastowe, prawdziwe",
+        "Czas rzucania": "darmowe",
+        "Czas działania": "3 tury",
+        "Koszt": "5 Energii",
+        "Zasięg": "10+1/10 PER",
+        "Szansa": "UM +10"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:lodowy_blok",
@@ -533,10 +810,15 @@
       "name": "Lodowy Blok",
       "page": 378,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Kiedy jesteś atakowany, zamiast wykonywać Unik lub Paradę, możesz zamknąć się w lodzie, co zapewnia potężną osłonę. Istota pozostaje zamrożona (przez co nie może wykonywać większości akcji) do momentu zniszczenia osłony lub do momentu rozmrożenia się, co zajmuje 0,5 tury i liczy się jako pewna akcja „Inne”. W czasie zamrożenia, zdolności typu „stan” nie działają, jednak nie zostają przerwane. Zdolności można użyć również jako akcji o czasie rzucania 0,5 tury. Efekt może być użyty dopiero po 3 turach od wyjścia ze stanu zamrożenia, by nie doprowadzić do hipotermii – jeśli używany jest częściej, użycie powoduje otrzymanie przez Maga 3d6+6 prawdziwych obrażeń. Będąc zamrożonym istota widzi i słyszy otaczający świat w ograniczonym stopniu – kara -30 do testów na „Spostrzegawczość”. Istota pozostająca zamrożona przez dłuższy czas zaczyna cierpieć na efekty hipotermii (o ile jest istotą żywą) – efekty zależne od czasu:\n\n- Dłużej niż minuta – po rozmrożeniu postać zyskuje karę -10 na sukces wszystkich akcji na godzinę.\n\n- Dłużej niż godzina – do końca dnia zmniejsza wartość Maksymalnego Życia istoty o 25%. Postać\n\nzyskuje do końca dnia karę -10 na sukces wszystkich akcji.\n\n- Dłużej niż 6 godzin – metabolizm postaci zaczyna spowalniać: kara do „Spostrzegawczości” rośnie do\n\n-45. Może podejmować próbę wyjścia z „Zamrożenia jedynie raz na godzinę”, jednak by akcja powiodła się Mag musi zdać test na „Wytrzymałość” (każda kolejna próba nakłada karę -10 do sukcesu, jednak szansa nie może być mniejsza niż 10%). Po wyjściu z zamrożenia efekty jak przy wyjściu po godzinie.\n\n- Dłużej niż dzień – postać wchodzi w stan zbliżony do hibernacji. Nie może sama próbować wyjść z\n\nefektu zamrożenia. Nieodpowiednie wydobycie istoty z efektu może zakończyć się dotkliwym urazem lub nawet jej śmiercią. Efekty po wyjściu zależne od czasu i okoliczności – oceniane przez Mistrza Gry. Typ: reakcja / wzmocnienie, osłona Osłona: 15+INT Koszt: 3 Energii Szansa: UM",
+      "text": "Kiedy jesteś atakowany, zamiast wykonywać Unik lub Paradę, możesz zamknąć się w lodzie, co zapewnia potężną osłonę. Istota pozostaje zamrożona (przez co nie może wykonywać większości akcji) do momentu zniszczenia osłony lub do momentu rozmrożenia się, co zajmuje 0,5 tury i liczy się jako pewna akcja „Inne”. W czasie zamrożenia, zdolności typu „stan” nie działają, jednak nie zostają przerwane. Zdolności można użyć również jako akcji o czasie rzucania 0,5 tury. Efekt może być użyty dopiero po 3 turach od wyjścia ze stanu zamrożenia, by nie doprowadzić do hipotermii – jeśli używany jest częściej, użycie powoduje otrzymanie przez Maga 3d6+6 prawdziwych obrażeń. Będąc zamrożonym istota widzi i słyszy otaczający świat w ograniczonym stopniu – kara -30 do testów na „Spostrzegawczość”. Istota pozostająca zamrożona przez dłuższy czas zaczyna cierpieć na efekty hipotermii (o ile jest istotą żywą) – efekty zależne od czasu:\n\n- Dłużej niż minuta – po rozmrożeniu postać zyskuje karę -10 na sukces wszystkich akcji na godzinę.\n\n- Dłużej niż godzina – do końca dnia zmniejsza wartość Maksymalnego Życia istoty o 25%. Postać\n\nzyskuje do końca dnia karę -10 na sukces wszystkich akcji.\n\n- Dłużej niż 6 godzin – metabolizm postaci zaczyna spowalniać: kara do „Spostrzegawczości” rośnie do\n\n-45. Może podejmować próbę wyjścia z „Zamrożenia jedynie raz na godzinę”, jednak by akcja powiodła się Mag musi zdać test na „Wytrzymałość” (każda kolejna próba nakłada karę -10 do sukcesu, jednak szansa nie może być mniejsza niż 10%). Po wyjściu z zamrożenia efekty jak przy wyjściu po godzinie.\n\n- Dłużej niż dzień – postać wchodzi w stan zbliżony do hibernacji. Nie może sama próbować wyjść z\n\nefektu zamrożenia. Nieodpowiednie wydobycie istoty z efektu może zakończyć się dotkliwym urazem lub nawet jej śmiercią. Efekty po wyjściu zależne od czasu i okoliczności – oceniane przez Mistrza Gry.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "reakcja / wzmocnienie, osłona Osłona: 15+INT",
+        "Koszt": "3 Energii",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:zywiolak_mrozu",
@@ -544,10 +826,18 @@
       "name": "Żywiołak Mrozu",
       "page": 378,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "Mistrz magii chłodu przywołuje potężnego Żywiołaka, który od teraz walczyć będzie u Jego boku przez ograniczony czas. Żywiołak ma dostęp do zdolności „Lodowy pocisk”. Można kontrolować maksymalnie 1 Żywiołaka. Jeśli nie kontrolujesz w danej chwili Żywiołaka, trafienie wroga „Lodowym soplem” zmniejsza koszt następnego użycia Żywiołaka Mrozu o 1 Energii. Kiedy „Kula Lodu” lub atak podstawowy Żywiołaka zadają wrogowi obrażenia, generuje Magowi 1 ładunek „Lodowych Sopli”. Typ: przywołanie Czas rzucania: 1 tura Koszt: 10 Energii Zasięg: 3+1/20 INT Szansa: UM – 10 Czas przywołania: 10 minut",
+      "text": "Mistrz magii chłodu przywołuje potężnego Żywiołaka, który od teraz walczyć będzie u Jego boku przez ograniczony czas. Żywiołak ma dostęp do zdolności „Lodowy pocisk”. Można kontrolować maksymalnie 1 Żywiołaka. Jeśli nie kontrolujesz w danej chwili Żywiołaka, trafienie wroga „Lodowym soplem” zmniejsza koszt następnego użycia Żywiołaka Mrozu o 1 Energii. Kiedy „Kula Lodu” lub atak podstawowy Żywiołaka zadają wrogowi obrażenia, generuje Magowi 1 ładunek „Lodowych Sopli”.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "fields": {
+        "Typ": "przywołanie",
+        "Czas rzucania": "1 tura",
+        "Koszt": "10 Energii",
+        "Zasięg": "3+1/20 INT",
+        "Szansa": "UM – 10",
+        "Czas przywołania": "10 minut"
+      }
     },
     {
       "id": "ability:ksiega_mrozu:lodowe_wlocznie",
@@ -566,10 +856,21 @@
       "name": "Lodowe pociski",
       "page": 378,
       "parentId": "abilitySchool:ksiega_mrozu",
-      "text": "[jeśli wykupiono „Tajemne pociski (aktywna)”, koszt wykupienia zdolności jest obniżony o 1 PU] Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 2 punkt Energii. Jeśli wszystkie 3 trafiły w cel [wykonano rzut na obrażenia], generujesz dodatkowo 1 ładunek „Lodowych Sopli”. Typ: pocisk, grad (3), spowolnienie (1,1) Obrażenia: 1d8-1+1/20 INT [Lód] Czas rzucania: 1 tura Koszt: 2 Energii Zasięg: 10+1/20 INT Szansa: UM",
+      "text": "Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 2 punkt Energii. Jeśli wszystkie 3 trafiły w cel [wykonano rzut na obrażenia], generujesz dodatkowo 1 ładunek „Lodowych Sopli”.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 1
+      "puCost": 1,
+      "requirements": [
+        "jeśli wykupiono „Tajemne pociski (aktywna)”, koszt wykupienia zdolności jest obniżony o 1 PU"
+      ],
+      "fields": {
+        "Typ": "pocisk, grad (3), spowolnienie (1,1)",
+        "Obrażenia": "1d8-1+1/20 INT [Lód",
+        "Czas rzucania": "1 tura",
+        "Koszt": "2 Energii",
+        "Zasięg": "10+1/20 INT",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:tajemny_wybuch",
@@ -577,9 +878,17 @@
       "name": "Tajemny Wybuch",
       "page": 379,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Mag wywołuje wybuch czystej Mocy Tajemnej. Typ: natychmiastowe Obrażenia: 1d8+1+1/20 INT [Magia Tajemna] Czas rzucania: 1 tura Koszt: 1 Energii Zasięg: 5+1/20 INT Szansa: UM + 5",
+      "text": "Mag wywołuje wybuch czystej Mocy Tajemnej.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Obrażenia": "1d8+1+1/20 INT [Magia Tajemna",
+        "Czas rzucania": "1 tura",
+        "Koszt": "1 Energii",
+        "Zasięg": "5+1/20 INT",
+        "Szansa": "UM + 5"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:blysk",
@@ -587,9 +896,16 @@
       "name": "Błysk",
       "page": 379,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Czarodziej używa swojej tajemnej sztuki, by przenieść się w mgnieniu oka w niedalekie miejsce, nie bliżej niż 5j. od miejsca użycia. Nie generuje ataków okazji. Można użyć będąc Powalonym. Typ: translokacja, natychmiastowe Zasięg: 5+1/20 INT Czas rzucania: 0,5 tury Koszt: 1 Energii Szansa: UM + 5",
+      "text": "Czarodziej używa swojej tajemnej sztuki, by przenieść się w mgnieniu oka w niedalekie miejsce, nie bliżej niż 5j. od miejsca użycia. Nie generuje ataków okazji. Można użyć będąc Powalonym.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "translokacja, natychmiastowe",
+        "Zasięg": "5+1/20 INT",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "1 Energii",
+        "Szansa": "UM + 5"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:tajemne_pociski",
@@ -597,9 +913,17 @@
       "name": "Tajemne pociski",
       "page": 379,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 1 punkt Energii. Typ: pocisk, grad (3) Obrażenia: 1d6+1/20 INT [Magia Tajemna] Czas rzucania: 1 tura Koszt: 1 Energii Zasięg: 8+1/20 INT Szansa: UM - 5",
+      "text": "Mag wystrzeliwuje w cel trzy magiczne pociski. Jeśli przynajmniej 2 pociski sięgnęły celu [rzut na obrażenia został wykonany], przywraca 1 punkt Energii.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk, grad (3)",
+        "Obrażenia": "1d6+1/20 INT [Magia Tajemna",
+        "Czas rzucania": "1 tura",
+        "Koszt": "1 Energii",
+        "Zasięg": "8+1/20 INT",
+        "Szansa": "UM - 5"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:tajemna_eksplozja",
@@ -607,9 +931,16 @@
       "name": "Tajemna Eksplozja",
       "page": 379,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Wyzwalasz z siebie magiczną energię i zadajesz obrażenia wszystkim wrogom dookoła Ciebie. Typ: natychmiastowe, rozbłysk Obrażenia: 1d6+1/10 INT [Magia Tajemna] Czas rzucania: 1 tura Koszt: 3 Energii Szansa: UM + 5",
+      "text": "Wyzwalasz z siebie magiczną energię i zadajesz obrażenia wszystkim wrogom dookoła Ciebie.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, rozbłysk",
+        "Obrażenia": "1d6+1/10 INT [Magia Tajemna",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii",
+        "Szansa": "UM + 5"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:podstawy_korzystania_z_rozdzek_i_kosturow",
@@ -627,9 +958,16 @@
       "name": "Zebranie Magii",
       "page": 379,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Wzmacniasz zmysły istoty Magią Tajemną. Zyskuje ona na czas działania efektu +5% szansy na „Spostrzegawczość” i +2% szansy na trafienie krytyczne. Można objąć na raz maksymalnie 1 cel. Można użyć na sobie. Zdolność przestanie działać w momencie, gdy Energia użytkownika się skończy, lub jeśli użyto na sojuszniku, w momencie gdy dzieli was więcej niż wynosi maksymalny zasięg zdolności. Typ: wzmocnienie Czas rzucania: 0,5 tury Koszt: 3 Energii + 1 Energii za każdą kolejną turę [liczy się co koniec tury Maga] Szansa: UM + 5 Zasięg: 8+1/20 INT",
+      "text": "Wzmacniasz zmysły istoty Magią Tajemną. Zyskuje ona na czas działania efektu +5% szansy na „Spostrzegawczość” i +2% szansy na trafienie krytyczne. Można objąć na raz maksymalnie 1 cel. Można użyć na sobie. Zdolność przestanie działać w momencie, gdy Energia użytkownika się skończy, lub jeśli użyto na sojuszniku, w momencie gdy dzieli was więcej niż wynosi maksymalny zasięg zdolności.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "3 Energii + 1 Energii za każdą kolejną turę [liczy się co koniec tury Maga",
+        "Szansa": "UM + 5",
+        "Zasięg": "8+1/20 INT"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:zaklecie_spowalniajace",
@@ -637,9 +975,16 @@
       "name": "Zaklęcie spowalniające",
       "page": 380,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Mag zaburza upływ czasu celu. Cel straci 0,5 tury w swojej najbliższej turze. Można użyć nie częściej niż raz na 4 tury. Typ: natychmiastowe, klątwa Czas rzucania: 0,5 tury Koszt: 4 Energii Zasięg: 5+1/20 INT Szansa: UM + 5",
+      "text": "Mag zaburza upływ czasu celu. Cel straci 0,5 tury w swojej najbliższej turze. Można użyć nie częściej niż raz na 4 tury.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, klątwa",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "4 Energii",
+        "Zasięg": "5+1/20 INT",
+        "Szansa": "UM + 5"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:polimorfia",
@@ -647,9 +992,17 @@
       "name": "Polimorfia",
       "page": 380,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Zamienia cel w owcę (będącą wielkości oryginalnego celu). Cel musi być istotą organiczną. Otrzymanie obrażeń przez cel lub próba zmiany lokalizacji celu przez osoby inne niż sam cel znosi efekt. Efekt utrzymuje się przez 1d10+1/10 INT minut. Będąc w formie owcy, istota może jedynie wykonywać ruchy 3/-/-. W momencie rzucenia zdolności i na koniec każdej swojej tury, cel wykonuje rzut na „Koncentrację”. Jeśli powiedzie, efekty zaklęcia zostają zniesione. Zaklęcie to działa dużo skutecznej na prostaczków (brana jest pod uwagę różnica INT rzucającego i celu, jak również poziom celu). Poniższa tabelka przedstawia zmienne i ich wpływ: INT (celu) INT(rzucającego) Efekt Maksymalne Życie (celu) poziom (rzucającego) Efekt ≥2 Brak modyfikatorów do rzutu na „Koncentrację” ≥ 15 Cel rzuca na „Koncentrację” 2 razy i wybiera lepszy wynik > 0,5 i < 2 Cel zyskuje karę do rzutu na „Koncentrację” o wartości -10 > 3 i < 15 Cel wykonuje pojedynczy rzut na „Koncentrację” ≤ 0,5 Cel zyskuje karę do rzutu na „Koncentrację” o wartości -20 ≤3 Cel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik Jeśli zdolność użyta została poza walką na celu niespodziewającym się tego, cel wykonuje jedynie rzut wstępny na „Koncentrację”, a następnie powtarza rzut jedynie co minutę (zamiast co turę). Przez cel niespodziewający się rozumiemy taki, który nie ma obecnie powodów do niepokoju o swój dobrostan –przykładowo będzie to strażnik stojący spokojnie na nocnej warcie, ale nie gwardzista wyczekujący intruzów w czasie ataku na jego twierdzę. Typ: przemiana Czas rzucania: 1 tura Koszt: 4 Energii Zasięg: 6+1/20 INT Czas działania: 1d10+1/10 INT minut Szansa: UM",
+      "text": "Zamienia cel w owcę (będącą wielkości oryginalnego celu). Cel musi być istotą organiczną. Otrzymanie obrażeń przez cel lub próba zmiany lokalizacji celu przez osoby inne niż sam cel znosi efekt. Efekt utrzymuje się przez 1d10+1/10 INT minut. Będąc w formie owcy, istota może jedynie wykonywać ruchy 3/-/-. W momencie rzucenia zdolności i na koniec każdej swojej tury, cel wykonuje rzut na „Koncentrację”. Jeśli powiedzie, efekty zaklęcia zostają zniesione. Zaklęcie to działa dużo skutecznej na prostaczków (brana jest pod uwagę różnica INT rzucającego i celu, jak również poziom celu). Poniższa tabelka przedstawia zmienne i ich wpływ: INT (celu) INT(rzucającego) Efekt Maksymalne Życie (celu) poziom (rzucającego) Efekt ≥2 Brak modyfikatorów do rzutu na „Koncentrację” ≥ 15 Cel rzuca na „Koncentrację” 2 razy i wybiera lepszy wynik > 0,5 i < 2 Cel zyskuje karę do rzutu na „Koncentrację” o wartości -10 > 3 i < 15 Cel wykonuje pojedynczy rzut na „Koncentrację” ≤ 0,5 Cel zyskuje karę do rzutu na „Koncentrację” o wartości -20 ≤3 Cel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik Jeśli zdolność użyta została poza walką na celu niespodziewającym się tego, cel wykonuje jedynie rzut wstępny na „Koncentrację”, a następnie powtarza rzut jedynie co minutę (zamiast co turę). Przez cel niespodziewający się rozumiemy taki, który nie ma obecnie powodów do niepokoju o swój dobrostan –przykładowo będzie to strażnik stojący spokojnie na nocnej warcie, ale nie gwardzista wyczekujący intruzów w czasie ataku na jego twierdzę.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "przemiana",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Energii",
+        "Zasięg": "6+1/20 INT",
+        "Czas działania": "1d10+1/10 INT minut",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:teleportacja",
@@ -657,9 +1010,16 @@
       "name": "Teleportacja",
       "page": 380,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Potężniejsza wersja błyśnięcia. Pozwala Magowi na przeniesienie się na dużo większy dystans. Czas rzucania można wydłużyć się do 5 tur, by szansa na zdolność stała się pewna. Typ: translokacja Dystans: (1/5 INT) km, lub niedawno odwiedzone miejsce (max. 1 dzień temu) Czas rzucania: 2 tury / 5 tur Koszt: 3 Energii Szansa: UM + 10 (x2) / pewne",
+      "text": "Potężniejsza wersja błyśnięcia. Pozwala Magowi na przeniesienie się na dużo większy dystans. Czas rzucania można wydłużyć się do 5 tur, by szansa na zdolność stała się pewna.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "translokacja",
+        "Dystans": "(1/5 INT) km, lub niedawno odwiedzone miejsce (max. 1 dzień temu)",
+        "Czas rzucania": "2 tury / 5 tur",
+        "Koszt": "3 Energii",
+        "Szansa": "UM + 10 (x2) / pewne"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:oslona_mocy_tajemnych",
@@ -667,9 +1027,17 @@
       "name": "Osłona Mocy Tajemnych",
       "page": 380,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Mag otacza wybrany cel (nie siebie) magiczną osłoną. Tarcza ta całkowicie chroni przed obrażeniami na okres 1 tury. Za każde 3 punkty obrażeń, jakie przyjęła na siebie tarcza (przed redukcją przez pancerz), rzucający Mag traci 1 punkt Energii. Typ: reakcja / natychmiastowe, reaktywne Czas rzucania: reakcja / 0,5 tury Koszt: 2 Energii + 1 Energii za każde 3 obrażeń przyjętych przez tarczę Czas działania: do początku tury celu tarczy / do początku tury maga Zasięg: 10+1/10 INT Szansa: UM",
+      "text": "Mag otacza wybrany cel (nie siebie) magiczną osłoną. Tarcza ta całkowicie chroni przed obrażeniami na okres 1 tury. Za każde 3 punkty obrażeń, jakie przyjęła na siebie tarcza (przed redukcją przez pancerz), rzucający Mag traci 1 punkt Energii.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "reakcja / natychmiastowe, reaktywne",
+        "Czas rzucania": "reakcja / 0,5 tury",
+        "Koszt": "2 Energii + 1 Energii za każde 3 obrażeń przyjętych przez tarczę",
+        "Czas działania": "do początku tury celu tarczy / do początku tury maga",
+        "Zasięg": "10+1/10 INT",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:tajemne_mistrzostwo",
@@ -687,9 +1055,15 @@
       "name": "Ciasteczka Magiczne",
       "page": 381,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Wytwarza magiczne ciastka, które kiedy spożyte, zwiększają Maksymalną Energię o 1+1/20 INT Energii przez 30 minut. Ciastka znikają po godzinie. Przy zjedzeniu więcej niż 1 ciastka, efekty nie kumulują się. Typ: przywołanie Czas rzucania: 1 tura Koszt: 3 Energii Ilość wytwarzanych ciasteczek: 1d4+1 Szansa: UM + 10",
+      "text": "Wytwarza magiczne ciastka, które kiedy spożyte, zwiększają Maksymalną Energię o 1+1/20 INT Energii przez 30 minut. Ciastka znikają po godzinie. Przy zjedzeniu więcej niż 1 ciastka, efekty nie kumulują się.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "przywołanie",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii Ilość wytwarzanych ciasteczek: 1d4+1",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:mistrzostwo_energii",
@@ -719,10 +1093,20 @@
       "name": "Pryzmat Arkanum",
       "page": 381,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "[Wymagania: zdolności „Tajemne Pociski”, „Tajemny Wybuch”, „Lodowy Pocisk”, „Kula Ognia”] Wytwarzasz na wybranym polu magiczny pryzmat, który przekształca magię tajemną. Posiada on 12 Życia, 3 odporności na magię i ma rozmiar mały. Możesz rzucić na pryzmat „Tajemne Pociski”, by oprócz zadania mu obrażeń spowodować, że każdy trafiony pocisk zmieni się kolejno w „Tajemny Wybuch”, „Lodowy Pocisk”, i „Kulę Ognia”, rzucane z miejsca pryzmatu. Te zaklęcia objęte są wszelkimi efektami pasywnymi maga. W przypadku dodatkowych instancji obrażeń, kolejność się powtarza (po Kuli Ognia rzucany jest Tajemny Wybuch). Jednocześnie istnieć może maksymalnie 1/20 INT pryzmatów. Typ: przywołanie Czas rzucania: 0,5 tury Czas działania (po stworzeniu): 5 tur Koszt: 5 energii Zasięg: 3+1/20 PER Szansa: UM",
+      "text": "Wytwarzasz na wybranym polu magiczny pryzmat, który przekształca magię tajemną. Posiada on 12 Życia, 3 odporności na magię i ma rozmiar mały. Możesz rzucić na pryzmat „Tajemne Pociski”, by oprócz zadania mu obrażeń spowodować, że każdy trafiony pocisk zmieni się kolejno w „Tajemny Wybuch”, „Lodowy Pocisk”, i „Kulę Ognia”, rzucane z miejsca pryzmatu. Te zaklęcia objęte są wszelkimi efektami pasywnymi maga. W przypadku dodatkowych instancji obrażeń, kolejność się powtarza (po Kuli Ognia rzucany jest Tajemny Wybuch). Jednocześnie istnieć może maksymalnie 1/20 INT pryzmatów.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "requirements": [
+        "zdolności „Tajemne Pociski”, „Tajemny Wybuch”, „Lodowy Pocisk”, „Kula Ognia”"
+      ],
+      "fields": {
+        "Typ": "przywołanie",
+        "Czas rzucania": "0,5 tury Czas działania (po stworzeniu): 5 tur",
+        "Koszt": "5 energii",
+        "Zasięg": "3+1/20 PER",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:wieksze_tajemne_pociski",
@@ -730,10 +1114,21 @@
       "name": "Większe tajemne pociski",
       "page": 381,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "[Wymagania: zdolność „Tajemne pociski”] Pasywna: Jeśli cel „Tajemnych Pocisków” lub „Większych Tajemnych Pocisków” ma 4 punkty Pancerza lub więcej, wartość jego Pancerza względem tych zdolności liczy się jako 3. Aktywna: Mag wystrzeliwuje w cel trzy potężne magiczne pociski. Za każdy trafiony pocisk [wykonano rzut na obrażenia], Mag regeneruje 2 punkty Energii. Można użyć raz na 4 tury. Typ: pocisk, grad (3) Obrażenia: 2d6+1/15 INT [Magia Tajemna] Czas rzucania: 1 tura Koszt: 8 Energii Zasięg: 14+1/20 INT Szansa: UM – 15",
+      "text": "Pasywna: Jeśli cel „Tajemnych Pocisków” lub „Większych Tajemnych Pocisków” ma 4 punkty Pancerza lub więcej, wartość jego Pancerza względem tych zdolności liczy się jako 3. Aktywna: Mag wystrzeliwuje w cel trzy potężne magiczne pociski. Za każdy trafiony pocisk [wykonano rzut na obrażenia], Mag regeneruje 2 punkty Energii. Można użyć raz na 4 tury.",
       "circle": 3,
       "activation": "pasywna/aktywna",
-      "puCost": 3
+      "puCost": 3,
+      "requirements": [
+        "zdolność „Tajemne pociski”"
+      ],
+      "fields": {
+        "Typ": "pocisk, grad (3)",
+        "Obrażenia": "2d6+1/15 INT [Magia Tajemna",
+        "Czas rzucania": "1 tura",
+        "Koszt": "8 Energii",
+        "Zasięg": "14+1/20 INT",
+        "Szansa": "UM – 15"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:ewokacja",
@@ -741,10 +1136,16 @@
       "name": "Ewokacja",
       "page": 381,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Dzięki mistrzostwu w swojej dziedzinie, Czarodziej potrafi wyczuć subtelny przepływ Mocy Tajemnej przez otaczający go świat. Raz na godzinę, Mag może wykonać rytuał, który przywraca mu wartość zasobów energii równą jego INT. Typ: natychmiastowe Czas rzucania: 1 tura Koszt: brak Szansa: UM",
+      "text": "Dzięki mistrzostwu w swojej dziedzinie, Czarodziej potrafi wyczuć subtelny przepływ Mocy Tajemnej przez otaczający go świat. Raz na godzinę, Mag może wykonać rytuał, który przywraca mu wartość zasobów energii równą jego INT.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "1 tura",
+        "Koszt": "brak",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:portal",
@@ -752,10 +1153,22 @@
       "name": "Portal",
       "page": 382,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "[Wymagania: zdolność „Teleportacja”, >/= 40 INT] Najpotężniejsze zaklęcie translokacji. Mag otwiera portal do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Portal może pozostać otwarty maksymalnie przez 1 minutę. Po zamknięciu Portalu Mag rzuca dodatkowo 1d12 – jeśli wynik rzutu będzie równy lub mniejszy niż ilość użyć „Portalu” w ciągu ostatniego dnia, zdolności tej nie będzie można użyć przez kolejne 4+1d4 godziny. Portal stanowi wir energii tajemnej, przez środek którego można dostrzec bardzo rozmyty obraz strony przeciwnej – wszystkie testy na spostrzegawczość na dostrzeżenie czegoś przez portal odbywają się z modyfikatorem -40, a nawet w razie sukcesu pozyskane informacje są dość ogólnikowe. Koszt utworzenia portalu różni się w zależności od dystansu (poszczególne dystanse opisano jako „stopnie” – im większy zasięg, tym wyższy stopień, a co za tym idzie większy koszt energii, większa szansa na otępienie, jak również ewentualne wymaganie wykorzystania dodatkowych zasobów. W czasie, gdy portal jest otwarty, Energia Maga nie regeneruje się, ani nie może zostać przywrócona. Osoba przechodząca przez portal musi wykonać rzut na Koncentrację lub Wytrzymałość (wybór rzucającego, z odpowiednim modyfikatorem zależnym od stopnia zdolności). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście. Typ: portal Dystans: miejsce, które odwiedził już Mag (dokładny zasięg zależny od „stopnia”) Czas rzucania: 1 minuta Zasięg: 5+1/20 INT Długość efektu otępienia: (1 x ilość stopni porażki) godzin Szansa: pewne Stopień 1. Zasięg: do 2 + 1/5 INT km Koszt: 4 Energii (otwarcie) oraz 1 Energii za każdą istotę, która przemieszcza się przez Portal Modyfikator do testu na Koncentrację (przy przechodzeniu przez portal): +15 Stopień 2. Zasięg: do 10 + 3 x INT km Koszt: 7 Energii + 1 Pył Magiczny (otwarcie) oraz 2 Energii za każdą istotę przechodzącą przez Portal Modyfikator do testu na Koncentrację (przy przechodzeniu przez portal): +0 Stopień 3. Zasięg: globalny Koszt: 10 Energii + 1 Kryształ Magiczny (otwarcie) oraz 3 Energii za każdą istotę przechodzącą przez Portal Modyfikator do testu na Koncentrację (przy przechodzeniu przez portal): -15",
+      "text": "Najpotężniejsze zaklęcie translokacji. Mag otwiera portal do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Portal może pozostać otwarty maksymalnie przez 1 minutę. Po zamknięciu Portalu Mag rzuca dodatkowo 1d12 – jeśli wynik rzutu będzie równy lub mniejszy niż ilość użyć „Portalu” w ciągu ostatniego dnia, zdolności tej nie będzie można użyć przez kolejne 4+1d4 godziny. Portal stanowi wir energii tajemnej, przez środek którego można dostrzec bardzo rozmyty obraz strony przeciwnej – wszystkie testy na spostrzegawczość na dostrzeżenie czegoś przez portal odbywają się z modyfikatorem -40, a nawet w razie sukcesu pozyskane informacje są dość ogólnikowe. Koszt utworzenia portalu różni się w zależności od dystansu (poszczególne dystanse opisano jako „stopnie” – im większy zasięg, tym wyższy stopień, a co za tym idzie większy koszt energii, większa szansa na otępienie, jak również ewentualne wymaganie wykorzystania dodatkowych zasobów. W czasie, gdy portal jest otwarty, Energia Maga nie regeneruje się, ani nie może zostać przywrócona. Osoba przechodząca przez portal musi wykonać rzut na Koncentrację lub Wytrzymałość (wybór rzucającego, z odpowiednim modyfikatorem zależnym od stopnia zdolności). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 1
+      "puCost": 1,
+      "requirements": [
+        "zdolność „Teleportacja”, >/= 40 INT"
+      ],
+      "fields": {
+        "Typ": "portal",
+        "Dystans": "miejsce, które odwiedził już Mag (dokładny zasięg zależny od „stopnia”)",
+        "Czas rzucania": "1 minuta",
+        "Zasięg": "globalny",
+        "Długość efektu otępienia": "(1 x ilość stopni porażki) godzin",
+        "Szansa": "pewne Stopień 1.",
+        "Koszt": "10 Energii + 1 Kryształ Magiczny (otwarcie) oraz 3 Energii za każdą istotę przechodzącą przez Portal Modyfikator do testu na Koncentrację (przy przechodzeniu przez portal): -15"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:wrota_miedzywymiarowe",
@@ -763,9 +1176,17 @@
       "name": "Wrota Międzywymiarowe",
       "page": 382,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Portal”, >/= 60 INT, poziom >/= 20] Dodaje dodatkowy „stopień” zasięgu do zdolności „Portal” Stopień 4. Zasięg: inna planeta bądź inny wymiar Koszt: 13 Energii + 3x Kryształ Magiczny (otwarcie) oraz 4 Energii za każdą istotę przechodzącą przez Portal Modyfikator do testu na Koncentrację (przy przechodzeniu przez portal): -30",
+      "text": "Dodaje dodatkowy „stopień” zasięgu do zdolności „Portal” Stopień 4.",
       "circle": 3,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0,
+      "requirements": [
+        "zdolność „Portal”, >/= 60 INT, poziom >/= 20"
+      ],
+      "fields": {
+        "Zasięg": "inna planeta bądź inny wymiar",
+        "Koszt": "13 Energii + 3x Kryształ Magiczny (otwarcie) oraz 4 Energii za każdą istotę przechodzącą przez Portal Modyfikator do testu na Koncentrację (przy przechodzeniu przez portal): -30"
+      }
     },
     {
       "id": "ability:ksiega_mocy_tajemnych:skupienie_magii",
@@ -773,10 +1194,17 @@
       "name": "Skupienie Magii",
       "page": 382,
       "parentId": "abilitySchool:ksiega_mocy_tajemnych",
-      "text": "Pasywna: Zapewnia dodatkowo 1 Punkt Przygotowania. Aktywna: Mag skupia magię tajemną zwiększając swoją szansę na trafienie krytyczne o 1+1/10 INT %. Trafienie krytyczne wpływa na zdolności Maga – zamiast jednak zwiększać wartość obrażeń do 150%, zapewnia w przypadku rzucenia zdolności w ich zakresie bonus do obrażeń (tej zdolności) o wartości +3, a w przypadku zdolności typu „grad”, zwiększa ilość instancji o 1. Typ: wzmocnienie Czas rzucania: 1 minuta Czas działania: 10 minut Koszt: 1 Punkt Przygotowania Szansa: pewne",
+      "text": "Pasywna: Zapewnia dodatkowo 1 Punkt Przygotowania. Aktywna: Mag skupia magię tajemną zwiększając swoją szansę na trafienie krytyczne o 1+1/10 INT %. Trafienie krytyczne wpływa na zdolności Maga – zamiast jednak zwiększać wartość obrażeń do 150%, zapewnia w przypadku rzucenia zdolności w ich zakresie bonus do obrażeń (tej zdolności) o wartości +3, a w przypadku zdolności typu „grad”, zwiększa ilość instancji o 1.",
       "circle": 3,
       "activation": "pasywna/aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "1 minuta",
+        "Czas działania": "10 minut",
+        "Koszt": "1 Punkt Przygotowania",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "talentTier:mag:5",
@@ -911,7 +1339,7 @@
       "name": "Niewidzialność",
       "page": 383,
       "parentId": "talentTier:mag:15",
-      "text": "natychmiastowo wchodzisz w Ukrycie magiczne, niezależnie od otoczenia. Zdolność działa 10 minut, ale możesz ją odświeżyć będąc w Ukryciu. [Typ: wzmocnienie, Koszt: 4 Energii, Czas rzucania: 0,5 tury, Szansa: UM + 10]",
+      "text": "natychmiastowo wchodzisz w Ukrycie magiczne, niezależnie od otoczenia. Zdolność działa 10 minut, ale możesz ją odświeżyć będąc w Ukryciu.",
       "classId": "class:mag",
       "level": 15,
       "activation": "aktywna",
@@ -950,13 +1378,14 @@
       "name": "Rewersja czasu",
       "page": 383,
       "parentId": "talentTier:mag:20",
-      "text": "przywraca Życie, Energię i lokalizację oraz efekty obejmujące Maga do stanu z początku poprzedniej tury. Można użyć raz na dzień. [Czas rzucania: 0,5 tury Koszt: 3 Energii, 1 Punkt Przygotowania; Szansa: pewne]",
+      "text": "przywraca Życie, Energię i lokalizację oraz efekty obejmujące Maga do stanu z początku poprzedniej tury. Można użyć raz na dzień.",
       "classId": "class:mag",
       "level": 20,
       "activation": "aktywna",
       "fields": {
-        "Czas rzucania": "0,5 tury Koszt: 3 Energii, 1 Punkt Przygotowania",
-        "Szansa": "pewne"
+        "Czas rzucania": "0,5 tury",
+        "Szansa": "pewne",
+        "Koszt": "3 Energii, 1 Punkt Przygotowania"
       }
     },
     {
@@ -987,7 +1416,7 @@
       "name": "Trójzaklęcie",
       "page": 383,
       "parentId": "talentTier:mag:25",
-      "text": "potężny pocisk magiczny, który łączy w sobie moc Mrozu, Energii Tajemnej i Ognia. Zadaje 1d6+1d8+1d10+1+1/5 INT obrażeń, jak również spowalnia. Po użyciu tego zaklęcia rzuć 1d4 – jeśli wyrzucisz 1, nie tracisz kosztu Energii tej zdolności. Można użyć raz na godzinę. Liczy się jako zdolność zarówno z Księgi Ognia, Mrozu i Mocy Tajemnych. [Typ: pocisk, spowolnienie (2,1), Koszt: 7 Energii, Czas rzucania: 1 Tura, Szansa: 91%]",
+      "text": "potężny pocisk magiczny, który łączy w sobie moc Mrozu, Energii Tajemnej i Ognia. Zadaje 1d6+1d8+1d10+1+1/5 INT obrażeń, jak również spowalnia. Po użyciu tego zaklęcia rzuć 1d4 – jeśli wyrzucisz 1, nie tracisz kosztu Energii tej zdolności. Można użyć raz na godzinę. Liczy się jako zdolność zarówno z Księgi Ognia, Mrozu i Mocy Tajemnych.",
       "classId": "class:mag",
       "level": 25,
       "activation": "aktywna",

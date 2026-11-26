@@ -8,7 +8,7 @@
       "kind": "abilitySchool",
       "name": "KSIĘGA PAKTÓW",
       "page": 437,
-      "text": " Moc umów Prawnika pochodzi od jego Patrona, zwanego dalej Pracodawcą.\n Pracodawca ma wgląd do dokumentacji podpisywanej w jego imieniu przez Prawnika.\n Część zdolności z tej Księgi, ma wpisane w nazwę słowo „Umowa” i tak będą nazywane w opisach\n\nniektórych zdolności i bonusów ze ścieżki.\n Umowy mogą być podpisywane z każdą istotą posiadającą duszę. Postanowienia Umowy są niezwykle\n\ntrudne do złamania. Umowy Kręgu 1-wszego i 2-giego liczą się jako większe klątwy. Umowy Kręgu 3ciego również są zaliczane do tej kategorii, jednak ich złamanie wymaga od oczyszczającego posiadania Serca Magii.\n Osoba podpisująca Umowę zobowiązuje się zapłacić Pracodawcy Prawnika. W przypadku Umów Kręgu 1-wszego i 2-giego, jest to najczęściej zobowiązanie/przysługa – może być ona sprecyzowana w momencie podpisania Umowy lub nieokreślona (wtedy istota musi zobowiązuje się ją wykonać w czasie i w formie, jaką zaproponuje w przyszłości Prawnik lub jego Pracodawca). W zapiskach mogą być przedstawione ramy takiej nieokreślonej umowy – np. że nie będzie wymagała od osoby podpisującej samobójstwa czy popełnienia morderstwa. Warunek umowy musi być z korzyścią dla Pracodawcy lub z korzyścią dla Prawnika, ale bez potencjalnych strat dla Pracodawcy.\n W przypadku Umów Kręgu 3-ciego, ceną może być Dusza osoby, artefakt lub inne dobra wartościowe dla Prawnika i Pracodawcy.\n Prawnik może podpisać umowę „sam ze sobą” (ostatecznie i tak jest tylko pośrednikiem). Umowa taka nie wymaga od niego zapłaty o ile działa w najlepszym interesie Pracodawcy."
+      "text": "- Moc umów Prawnika pochodzi od jego Patrona, zwanego dalej Pracodawcą.\n- Pracodawca ma wgląd do dokumentacji podpisywanej w jego imieniu przez Prawnika.\n- Część zdolności z tej Księgi, ma wpisane w nazwę słowo „Umowa” i tak będą nazywane w opisach\n\nniektórych zdolności i bonusów ze ścieżki.\n- Umowy mogą być podpisywane z każdą istotą posiadającą duszę. Postanowienia Umowy są niezwykle\n\ntrudne do złamania. Umowy Kręgu 1-wszego i 2-giego liczą się jako większe klątwy. Umowy Kręgu 3ciego również są zaliczane do tej kategorii, jednak ich złamanie wymaga od oczyszczającego posiadania Serca Magii.\n- Osoba podpisująca Umowę zobowiązuje się zapłacić Pracodawcy Prawnika. W przypadku Umów Kręgu 1-wszego i 2-giego, jest to najczęściej zobowiązanie/przysługa – może być ona sprecyzowana w momencie podpisania Umowy lub nieokreślona (wtedy istota musi zobowiązuje się ją wykonać w czasie i w formie, jaką zaproponuje w przyszłości Prawnik lub jego Pracodawca). W zapiskach mogą być przedstawione ramy takiej nieokreślonej umowy – np. że nie będzie wymagała od osoby podpisującej samobójstwa czy popełnienia morderstwa. Warunek umowy musi być z korzyścią dla Pracodawcy lub z korzyścią dla Prawnika, ale bez potencjalnych strat dla Pracodawcy.\n- W przypadku Umów Kręgu 3-ciego, ceną może być Dusza osoby, artefakt lub inne dobra wartościowe dla Prawnika i Pracodawcy.\n- Prawnik może podpisać umowę „sam ze sobą” (ostatecznie i tak jest tylko pośrednikiem). Umowa taka nie wymaga od niego zapłaty o ile działa w najlepszym interesie Pracodawcy."
     },
     {
       "id": "ability:ksiega_paktow:duchowe_transakcje",
@@ -16,7 +16,7 @@
       "name": "Duchowe Transakcje",
       "page": 437,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Zyskujesz dodatkowy zasób – Szczodrość Pracodawcy (SP). Możesz posiadać do 1/10 INT + 1/10 PER tego zasobu. Na początku każdego dnia odzyskujesz 1 punkt SP (jeśli INT + PER >/= 70, odzyskujesz zamiast tego 2\npunkty SP).",
+      "text": "Zyskujesz dodatkowy zasób – Szczodrość Pracodawcy (SP). Możesz posiadać do 1/10 INT + 1/10 PER tego zasobu. Na początku każdego dnia odzyskujesz 1 punkt SP (jeśli INT + PER >/= 70, odzyskujesz zamiast tego 2 punkty SP).",
       "activation": "pasywna",
       "circle": 1
     },
@@ -26,7 +26,7 @@
       "name": "Obrót Kruczków Prawnych",
       "page": 437,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Jeśli na koniec dnia masz przynajmniej 2 niewykorzystane Punkty Przygotowania, otrzymujesz dodatkowo 1\npunkt Szczodrości Pracodawcy.",
+      "text": "Jeśli na koniec dnia masz przynajmniej 2 niewykorzystane Punkty Przygotowania, otrzymujesz dodatkowo 1 punkt Szczodrości Pracodawcy.",
       "activation": "pasywna",
       "circle": 1
     },
@@ -36,7 +36,7 @@
       "name": "Umowa: Pomniejsza Zmiana Wyglądu",
       "page": 438,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Osoba, która podpisała Umowę może zmienić swój wygląd na kolejne 24 godziny. Nie może zmienić rasy, ani płci. Może zmienić cechy takie jak: fryzurę, zarost, rysy twarzy, stopień umięśnienia (bez wpływu na STR czy STA), wzrost (w zakresie +/- 20 cm), wagę (w zakresie +/- 20 kg), karnacja. Przemiana nie jest Iluzją, a efektem magicznym, który pozostawia na celu aurę mrocznej magii (Cienie) w czasie działania (do wykrycia wymagane „Wyczucie Aury (3)”).\nTyp: większa klątwa\nKoszt: 1 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Osoba, która podpisała Umowę może zmienić swój wygląd na kolejne 24 godziny. Nie może zmienić rasy, ani płci. Może zmienić cechy takie jak: fryzurę, zarost, rysy twarzy, stopień umięśnienia (bez wpływu na STR czy STA), wzrost (w zakresie +/- 20 cm), wagę (w zakresie +/- 20 kg), karnacja. Przemiana nie jest Iluzją, a efektem magicznym, który pozostawia na celu aurę mrocznej magii (Cienie) w czasie działania (do wykrycia wymagane „Wyczucie Aury (3)”).",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -53,7 +53,7 @@
       "name": "Umowa: Pomniejsze Wsparcie Fortuny",
       "page": 438,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę otrzymuje bonus +10 do wszystkich rzutów na „Targowanie” na kolejne 24\ngodziny. W tym okresie, może wykonać 1 przerzut testu na „Targowanie” bez kosztu Punktów Przeznaczenia.\nTyp: większa klątwa\nKoszt: 1 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę otrzymuje bonus +10 do wszystkich rzutów na „Targowanie” na kolejne 24 godziny. W tym okresie, może wykonać 1 przerzut testu na „Targowanie” bez kosztu Punktów Przeznaczenia.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -70,7 +70,7 @@
       "name": "Umowa: Nieczysta Tarcza",
       "page": 438,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę otrzymuje ochronę od najcięższych ran. Kiedy życie istoty spada do 1/3\nMaksymalnych punktów Życia lub poniżej, automatycznie aktywuje się Osłona o wartości 10 punktów Życia.\nEfekt może aktywować się raz. Umowa działa przez 24 godziny.\nTyp: większa klątwa, osłona\nKoszt: 2 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę otrzymuje ochronę od najcięższych ran. Kiedy życie istoty spada do 1/3 Maksymalnych punktów Życia lub poniżej, automatycznie aktywuje się Osłona o wartości 10 punktów Życia. Efekt może aktywować się raz. Umowa działa przez 24 godziny.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -87,7 +87,7 @@
       "name": "Umowa: Obietnica Mniejszej Ochrony",
       "page": 438,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „Mniejsze Nieczyste Uzdrowienie”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.\nTyp: większa klątwa\nKoszt: 1 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne\nMniejsze nieczyste Uzdrowienie\nUzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym",
+      "text": "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „Mniejsze Nieczyste Uzdrowienie”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -95,7 +95,7 @@
         "Koszt": "1 SP",
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
-        "Szansa": "pewne"
+        "Szansa": "pewne Mniejsze nieczyste Uzdrowienie Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym"
       }
     },
     {
@@ -104,7 +104,7 @@
       "name": "Umowa: Obietnica Mniejszej Ochrony",
       "page": 438,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Typ: natychmiastowe\nWartość leczenia: 1d4+1/15 INT\nKoszt: 2 Energii, 1 Życia\nCzas rzucania: 0,5 tury\nZasięg: 10+1/20 INT\nSzansa: 91%",
+      "text": "Typ: natychmiastowe Wartość leczenia: 1d4+1/15 INT Koszt: 2 Energii, 1 Życia Czas rzucania: 0,5 tury Zasięg: 10+1/20 INT Szansa: 91%",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -122,7 +122,7 @@
       "name": "Umowa: Mniejszy Uśmiech Losu",
       "page": 438,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę otrzymuje szansę, że los uśmiechnie się do niej bardziej niż zwykle. Kiedy wykonasz rzut na sukces, możesz wybrać by obniżyć wartość rzutu o 5. Efekt może wywołać trafienie krytyczne; może zanegować efekty krytycznej porażki. Efektu można użyć tylko raz, maksymalnie w ciągu kolejnych 24 godzin.\nTyp: większa klątwa\nKoszt: 1 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę otrzymuje szansę, że los uśmiechnie się do niej bardziej niż zwykle. Kiedy wykonasz rzut na sukces, możesz wybrać by obniżyć wartość rzutu o 5. Efekt może wywołać trafienie krytyczne; może zanegować efekty krytycznej porażki. Efektu można użyć tylko raz, maksymalnie w ciągu kolejnych 24 godzin.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -139,7 +139,7 @@
       "name": "Umowa: Zmiana Wyglądu",
       "page": 439,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę może zmienić swój wygląd na kolejne 24 godziny. Może zmienić cechy takie jak:\nrasa, płeć, głos, fryzurę, zarost, rysy twarzy, stopień umięśnienia (bez wpływu na STR czy STA), wzrost (w zakresie +/- 50 cm), wagę (w zakresie +/- 50 kg), karnacja. Przemiana nie jest Iluzją, a efektem magicznym, który pozostawia na celu aurę mrocznej magii (Cienie) w czasie działania (do wykrycia wymagane „Wyczucie Aury (3)”).\nTyp: większa klątwa\nKoszt: 3 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę może zmienić swój wygląd na kolejne 24 godziny. Może zmienić cechy takie jak: rasa, płeć, głos, fryzurę, zarost, rysy twarzy, stopień umięśnienia (bez wpływu na STR czy STA), wzrost (w zakresie +/- 50 cm), wagę (w zakresie +/- 50 kg), karnacja. Przemiana nie jest Iluzją, a efektem magicznym, który pozostawia na celu aurę mrocznej magii (Cienie) w czasie działania (do wykrycia wymagane „Wyczucie Aury (3)”).",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -156,7 +156,7 @@
       "name": "Umowa: Nieskrępowanie",
       "page": 439,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę zyskuje siłę fizyczną i mentalną od Patrona. Przez kolejne 24 godziny, istota może próbować zdjąć z siebie efekt kontroli tłumu jako darmowa akcja/reakcja, z szansą zwiększoną o +10.\nMożna użyć tego efektu 3 razy w ciągu trwania paktu.\nTyp: większa klątwa\nKoszt: 1 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę zyskuje siłę fizyczną i mentalną od Patrona. Przez kolejne 24 godziny, istota może próbować zdjąć z siebie efekt kontroli tłumu jako darmowa akcja/reakcja, z szansą zwiększoną o +10. Można użyć tego efektu 3 razy w ciągu trwania paktu.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -173,7 +173,7 @@
       "name": "Umowa: Ochrona Osobista",
       "page": 439,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę zobowiązuje się chronić Prawnika, utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci. W zamian, otrzymuje +5 do wszystkich cech, a efekty leczące rzucone przez podpisującego na Czarnoksiężnika zwiększone są 1. Jeśli podpisujący celowo skrzywdzi Czarnoksiężnika, otrzymuje większą klątwę – poza utratą bonusów, zyskuje -5 do wszystkich cech, a czas trwania Paktu wydłuża się do czasu nieokreślonego.\nTyp: większa klątwa\nKoszt: 2 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę zobowiązuje się chronić Prawnika, utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci. W zamian, otrzymuje +5 do wszystkich cech, a efekty leczące rzucone przez podpisującego na Czarnoksiężnika zwiększone są 1. Jeśli podpisujący celowo skrzywdzi Czarnoksiężnika, otrzymuje większą klątwę – poza utratą bonusów, zyskuje -5 do wszystkich cech, a czas trwania Paktu wydłuża się do czasu nieokreślonego.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -190,7 +190,7 @@
       "name": "Umowa: Nieodparty czar",
       "page": 439,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę wydaje się wyjątkowo charyzmatyczna dla rozmówców. Pakt sprawia, że istota wydaje się swoim rozmówcom (z pierwszego wrażenia) bardziej przyjazna i godna zaufania, oraz otrzymuje bonus +5 do wszystkich umiejętności interpersonalnych (Blefowanie, Odgrywanie & Występy, Przekonywanie &\nDyplomacja, Targowanie, Wiedza o Świecie, Zastraszanie & Przesłuchiwanie, Zbieranie Informacji)\nTyp: większa klątwa\nKoszt: 2 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę wydaje się wyjątkowo charyzmatyczna dla rozmówców. Pakt sprawia, że istota wydaje się swoim rozmówcom (z pierwszego wrażenia) bardziej przyjazna i godna zaufania, oraz otrzymuje bonus +5 do wszystkich umiejętności interpersonalnych (Blefowanie, Odgrywanie & Występy, Przekonywanie & Dyplomacja, Targowanie, Wiedza o Świecie, Zastraszanie & Przesłuchiwanie, Zbieranie Informacji)",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -207,7 +207,7 @@
       "name": "Umowa: Nieśmiertelność",
       "page": 439,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę dzięki mocy Pracodawcy nagina prawa życia i śmierci. Istota po zawarciu paktu pada nieprzytomna dopiero posiadając –(1/2 poziomu) punktów Życia. Istota przestaje się starzeć i nie może umrzeć z przyczyn naturalnych. Umiera dopiero od obrażeń równych dwukrotności swojego maksymalnego Życia.\nTyp: większa klątwa\nKoszt: 8 SP, 4 maksymalnego zdrowia Prawnika bądź życie innej, inteligentnej osoby posiadającej duszę\nCzas rzucania: darmowe\nCzas działania: nieokreślone\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę dzięki mocy Pracodawcy nagina prawa życia i śmierci. Istota po zawarciu paktu pada nieprzytomna dopiero posiadając –(1/2 poziomu) punktów Życia. Istota przestaje się starzeć i nie może umrzeć z przyczyn naturalnych. Umiera dopiero od obrażeń równych dwukrotności swojego maksymalnego Życia.",
       "activation": "aktywna",
       "circle": 3,
       "fields": {
@@ -224,7 +224,7 @@
       "name": "Umowa: Uśmiech Losu",
       "page": 440,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę otrzymuje szansę, że los uśmiechnie się do niej bardziej niż zwykle. Kiedy wykonasz rzut na sukces, możesz wybrać by obniżyć wartość rzutu o 10. Efekt może wywołać trafienie krytyczne; może zanegować efekty krytycznej porażki. Efektu można użyć maksymalnie 3 razy, maksymalnie w ciągu kolejnych 24 godzin.\nTyp: większa klątwa\nKoszt: 3 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę otrzymuje szansę, że los uśmiechnie się do niej bardziej niż zwykle. Kiedy wykonasz rzut na sukces, możesz wybrać by obniżyć wartość rzutu o 10. Efekt może wywołać trafienie krytyczne; może zanegować efekty krytycznej porażki. Efektu można użyć maksymalnie 3 razy, maksymalnie w ciągu kolejnych 24 godzin.",
       "activation": "aktywna",
       "circle": 3,
       "fields": {
@@ -241,7 +241,7 @@
       "name": "Umowa: Obietnica Ochrony",
       "page": 440,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „Mniejsze Nieczyste Uzdrowienie” (patrz „Umowa:\nMniejsza Obietnica Ochrony), lub „Nieczyste Uzdrowienie”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.\nTyp: większa klątwa\nKoszt: 3 SP\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne\nNieczyste Uzdrowienie\nUzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym",
+      "text": "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „Mniejsze Nieczyste Uzdrowienie” (patrz „Umowa: Mniejsza Obietnica Ochrony), lub „Nieczyste Uzdrowienie”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.",
       "activation": "aktywna",
       "circle": 3,
       "fields": {
@@ -249,7 +249,7 @@
         "Koszt": "3 SP",
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
-        "Szansa": "pewne"
+        "Szansa": "pewne Nieczyste Uzdrowienie Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym"
       }
     },
     {
@@ -258,7 +258,7 @@
       "name": "Umowa: Obietnica Ochrony",
       "page": 440,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Typ: natychmiastowe\nWartość leczenia: 1d10+1/10 INT\nKoszt: 3 Energii, 2 Życia\nCzas działania: 24 godziny\nZasięg: 10+1/20 INT\nSzansa: 91%",
+      "text": "Typ: natychmiastowe Wartość leczenia: 1d10+1/10 INT Koszt: 3 Energii, 2 Życia Czas działania: 24 godziny Zasięg: 10+1/20 INT Szansa: 91%",
       "activation": "aktywna",
       "circle": 3,
       "fields": {
@@ -276,7 +276,7 @@
       "name": "Umowa: Wzmocnienie Potęgi",
       "page": 440,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota która podpisała Umowę staje się awatarem Pracodawcy. Wszystkie obrażenia zadawane przez istotę wzrastają o 1, jej maksymalna Energia wzrasta o 5, szansa na trafienie krytyczne wzrasta o 2, a szansa na trafienie istot przywołanych przez istotę podpisującą umowę o 5. Może otrzymać dodatkowe cechy i elementy wyglądu, zależnie od Patrona. Po upływie 24 godzin, Patron opuszcza ciało istoty, żywiąc się na stałe Życiem istoty.\nTyp: większa klątwa\nKoszt: 5 SP, 2 maksymalnego Życia istoty (po 24 godzinach)\nCzas rzucania: darmowe\nCzas działania: 24 godziny\nSzansa: pewne",
+      "text": "Istota która podpisała Umowę staje się awatarem Pracodawcy. Wszystkie obrażenia zadawane przez istotę wzrastają o 1, jej maksymalna Energia wzrasta o 5, szansa na trafienie krytyczne wzrasta o 2, a szansa na trafienie istot przywołanych przez istotę podpisującą umowę o 5. Może otrzymać dodatkowe cechy i elementy wyglądu, zależnie od Patrona. Po upływie 24 godzin, Patron opuszcza ciało istoty, żywiąc się na stałe Życiem istoty.",
       "activation": "aktywna",
       "circle": 3,
       "fields": {
@@ -292,7 +292,7 @@
       "kind": "abilitySchool",
       "name": "KSIĘGA KOSMOSU",
       "page": 441,
-      "text": "KRĄG III\n[dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
+      "text": "KRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
     },
     {
       "id": "ability:ksiega_kosmosu:wywyzszenie_konstelara",
@@ -300,7 +300,7 @@
       "name": "Wywyższenie Konstelara",
       "page": 441,
       "parentId": "abilitySchool:ksiega_kosmosu",
-      "text": "Twoje ciało staje się złożone jedynie z Mocy Tajemnej. Od tej pory nie masz wartości Punktów Życia; za każdym razem, kiedy otrzymujesz obrażenia, zmniejszają one twoją wartość Punktów Energii. Zyskujesz nowy wzór na Energię, który równy jest:\n𝐩𝐨𝐳𝐢𝐨𝐦 𝐱 (𝐒𝐏𝐓+𝐒𝐓𝐀)\n1/5 STA + 1/5 SPT +\n+ 10 (mały) lub 12 (średni) lub 14 (duży).\n𝟐𝟎\nWszystkie zdolności i efekty, które przywracają punkty Życia, zamiast tego przywracają Ci Energię, jednak jedynie 50% wartości (jeśli efekt przywróciłby Ci 12 Życia, przywróci zamiast tego 6 Energii, minimum 1). Nie musisz (i nie możesz) jeść, pić, spać ani oddychać. Ilekroć umrzesz na Planie Rzeczywistym, twoja esencja wraca do Wymiaru Porządku, skąd może zostać przywołana (1 Punkt Przygotowania, 30 minut czasu) przez Przyjazną Ci postać z Sztuką Magiczną na poziomie 3 (możesz odmówić przywołania).\nMasz możliwość iluzorycznego zachowania swojej pierwotnej formy organicznej – wejście lub wyjście z formy organicznej zajmuje 0,5 tury. Będąc w formie organicznej, szanse wszystkich akcji oraz reakcji są zmniejszone o 10. Iluzję wyczuć mogą jedynie istoty posiadające „Wyczucie Aury (3)”, zdając specjalny rzut przeciwstawny przeciw Ukryciu + 20 postaci konstelara.",
+      "text": "Twoje ciało staje się złożone jedynie z Mocy Tajemnej. Od tej pory nie masz wartości Punktów Życia; za każdym razem, kiedy otrzymujesz obrażenia, zmniejszają one twoją wartość Punktów Energii. Zyskujesz nowy wzór na Energię, który równy jest: 𝐩𝐨𝐳𝐢𝐨𝐦 𝐱 (𝐒𝐏𝐓+𝐒𝐓𝐀) 1/5 STA + 1/5 SPT + + 10 (mały) lub 12 (średni) lub 14 (duży). 𝟐𝟎 Wszystkie zdolności i efekty, które przywracają punkty Życia, zamiast tego przywracają Ci Energię, jednak jedynie 50% wartości (jeśli efekt przywróciłby Ci 12 Życia, przywróci zamiast tego 6 Energii, minimum 1). Nie musisz (i nie możesz) jeść, pić, spać ani oddychać. Ilekroć umrzesz na Planie Rzeczywistym, twoja esencja wraca do Wymiaru Porządku, skąd może zostać przywołana (1 Punkt Przygotowania, 30 minut czasu) przez Przyjazną Ci postać z Sztuką Magiczną na poziomie 3 (możesz odmówić przywołania). Masz możliwość iluzorycznego zachowania swojej pierwotnej formy organicznej – wejście lub wyjście z formy organicznej zajmuje 0,5 tury. Będąc w formie organicznej, szanse wszystkich akcji oraz reakcji są zmniejszone o 10. Iluzję wyczuć mogą jedynie istoty posiadające „Wyczucie Aury (3)”, zdając specjalny rzut przeciwstawny przeciw Ukryciu + 20 postaci konstelara.",
       "activation": "pasywna",
       "circle": 1
     },
@@ -310,12 +310,13 @@
       "name": "Podróże przez Wielką Ciemność między Światami",
       "page": 441,
       "parentId": "abilitySchool:ksiega_kosmosu",
-      "text": "[Brak kosztu PU; Wymagania: INT >/= 60]\n\nTwoja „Teleportacja” i „Portal” mogą prowadzić do dowolnego znanego Ci miejsca w Stworzeniu. Niezależnie od dystansu, koszt użycia „Portalu” i wymagany przez niego test na „Koncentrację” lub „Wytrzymałość” odpowiadają Stopniowi 1. tej zdolności. Jeśli chcesz objąć tymi zdolnościami inną planetę lub inny wymiar, czas rzucania tych zdolności wydłuża się o minutę.",
+      "text": "Twoja „Teleportacja” i „Portal” mogą prowadzić do dowolnego znanego Ci miejsca w Stworzeniu. Niezależnie od dystansu, koszt użycia „Portalu” i wymagany przez niego test na „Koncentrację” lub „Wytrzymałość” odpowiadają Stopniowi 1. tej zdolności. Jeśli chcesz objąć tymi zdolnościami inną planetę lub inny wymiar, czas rzucania tych zdolności wydłuża się o minutę.",
       "activation": "pasywna",
       "circle": 1,
       "requirements": [
         "INT >/= 60"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej",
@@ -323,7 +324,7 @@
       "name": "Ucieleśnienie Magii Tajemnej",
       "page": 441,
       "parentId": "abilitySchool:ksiega_kosmosu",
-      "text": "Zmniejsza koszt Energii wszystkich zdolności (z twojej pierwotnej klasy) o 1.\nZwiększa o +1 wartość obrażeń ze zdolności zadających obrażenia od Mocy Tajemnej.\nZyskujesz nowy zasób – Kosmiczną Moc (KM), który to zasób jest wykorzystywany do używania niektórych potężnych zdolności z Księgi Kosmosu. Ilość Kosmicznej Mocy równa jest 1/5 INT. Na początku każdego dnia, regenerujesz 1d4+1 punktów KM.",
+      "text": "Zmniejsza koszt Energii wszystkich zdolności (z twojej pierwotnej klasy) o 1. Zwiększa o +1 wartość obrażeń ze zdolności zadających obrażenia od Mocy Tajemnej. Zyskujesz nowy zasób – Kosmiczną Moc (KM), który to zasób jest wykorzystywany do używania niektórych potężnych zdolności z Księgi Kosmosu. Ilość Kosmicznej Mocy równa jest 1/5 INT. Na początku każdego dnia, regenerujesz 1d4+1 punktów KM.",
       "activation": "pasywna",
       "circle": 2
     },
@@ -333,7 +334,7 @@
       "name": "Płaszcz Mgławicy",
       "page": 442,
       "parentId": "abilitySchool:ksiega_kosmosu",
-      "text": "Otaczasz się niebiańską opoką, która zapewnia Ci 15% szansy na blok lub zwiększa twoją obecną szansę na blok o +7%.\nTyp: natychmiastowe, wzmocnienie\nCzas rzucania: 1 tura\nCzas działania: 1 godzina\nKoszt: 2 KM, 4 Energii\nSzansa: pewne",
+      "text": "Otaczasz się niebiańską opoką, która zapewnia Ci 15% szansy na blok lub zwiększa twoją obecną szansę na blok o +7%.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -351,7 +352,7 @@
       "name": "Kolapsar",
       "page": 442,
       "parentId": "abilitySchool:ksiega_kosmosu",
-      "text": "[Wymagania: (mag): zdolność „Tajemny Wybuch, (druid): zdolność „Księżycowy Ogień”]\nWzmacniasz twój następny „Tajemny Wybuch” lub „Księżycowy Ogień” mocą zapadającej się gwiazdy. Zada on obrażenia przebijające, które dodatkowo będą wzmocnione o +2d4 obrażeń.\nTyp: wzmocnienie, przebijające\nObrażenia: +2d4 [Magia Tajemna]\nCzas rzucania: darmowa\nKoszt: 1 KM\nSzansa: pewne",
+      "text": "Wzmacniasz twój następny „Tajemny Wybuch” lub „Księżycowy Ogień” mocą zapadającej się gwiazdy. Zada on obrażenia przebijające, które dodatkowo będą wzmocnione o +2d4 obrażeń.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 1,
@@ -372,7 +373,7 @@
       "name": "Manipulacja Energią Próżni",
       "page": 442,
       "parentId": "abilitySchool:ksiega_kosmosu",
-      "text": "Wytwarzasz obszar zmienionej energii próżni, w którego centrum znajdujesz się (w momencie wytworzenia, obszar nie przesuwa się jednak wraz z ruchami Konstelara). Granice obszaru stanowią niestabilne fluktuacje Magii Tajemnej – każda istota, która pragnie wejść lub opuścić strefę, musi zdać test na Wytrzymałość – jeśli nie zda otrzymuje 3d6+1/20 INT natychmiastowych obrażeń przebijających, jeśli zaś zda otrzymuje połowę tych obrażeń. Sam obszar wewnątrz, może być przez Ciebie zmodyfikowany – przy rzuceniu, wybierz 2 z poniższych efektów, by objąć nimi wnętrze obszaru:\n- wszystkie istoty zaczynające swoją turę na obszarze strefy, regenerują dodatkowo 1 punkt Energii\n- wszystkie istoty zaczynające swoją turę na obszarze strefy, tracą 1 punkt Energii (nie dotyczy Konstelara)\n- wszystkie istoty zaczynające swoją turę na obszarze strefy, zyskują spowolnienie (1,1) (nie dotyczy Konstelara)\n- na początku każdej kolejki inicjatywy na obszarze strefy dochodzi do wybuchu energii tajemnej. Każda obecna istota musi wykonać test na „Koncentrację” - jeśli nie zda, otrzymuje 2d4 natychmiastowych obrażeń prawdziwych, jeśli zda otrzymuje połowę tej wartości (nie dotyczy Konstelara)\n- zmniejsza szansę na sukces wszystkich akcji i reakcji (z wyjątkiem reakcji darmowych, jak np. „blok”) istot przebywających na obszarze o -15 (nie dotyczy Konstelara)\nJeśli Konstelar opuści obszar zdolności przed jej zakończeniem, zdolność przestaje działać.\nTyp: natychmiastowe, obszarowe (33)\nCzas rzucania: 1 tura\nCzas działania: 1 minuta\nKoszt: 2 KM, 6 Energii\nSzansa: UM",
+      "text": "Wytwarzasz obszar zmienionej energii próżni, w którego centrum znajdujesz się (w momencie wytworzenia, obszar nie przesuwa się jednak wraz z ruchami Konstelara). Granice obszaru stanowią niestabilne fluktuacje Magii Tajemnej – każda istota, która pragnie wejść lub opuścić strefę, musi zdać test na Wytrzymałość – jeśli nie zda otrzymuje 3d6+1/20 INT natychmiastowych obrażeń przebijających, jeśli zaś zda otrzymuje połowę tych obrażeń. Sam obszar wewnątrz, może być przez Ciebie zmodyfikowany – przy rzuceniu, wybierz 2 z poniższych efektów, by objąć nimi wnętrze obszaru: - wszystkie istoty zaczynające swoją turę na obszarze strefy, regenerują dodatkowo 1 punkt Energii - wszystkie istoty zaczynające swoją turę na obszarze strefy, tracą 1 punkt Energii (nie dotyczy Konstelara) - wszystkie istoty zaczynające swoją turę na obszarze strefy, zyskują spowolnienie (1,1) (nie dotyczy Konstelara) - na początku każdej kolejki inicjatywy na obszarze strefy dochodzi do wybuchu energii tajemnej. Każda obecna istota musi wykonać test na „Koncentrację” - jeśli nie zda, otrzymuje 2d4 natychmiastowych obrażeń prawdziwych, jeśli zda otrzymuje połowę tej wartości (nie dotyczy Konstelara) - zmniejsza szansę na sukces wszystkich akcji i reakcji (z wyjątkiem reakcji darmowych, jak np. „blok”) istot przebywających na obszarze o -15 (nie dotyczy Konstelara) Jeśli Konstelar opuści obszar zdolności przed jej zakończeniem, zdolność przestaje działać.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -390,17 +391,18 @@
       "name": "Kontrola Pól Kwantowych",
       "page": 442,
       "parentId": "abilitySchool:ksiega_kosmosu",
-      "text": "[Wymagania: INT >/= 55; „Błysk (aktywna)”]\n\nPasywna: „Błysku” można używać na dowolną odległość. Zwiększa zasięg „Błysku” o +4.\nAktywna: kiedy masz stać się celem ataku zadającego obrażenia magiczne (akcja ofensywna może zadawać również obrażenia prawdziwe, czy przebijające), jednak nie są to obrażenia od „Fel”, możesz jako darmową reakcję zmniejszyć wartość obrażeń jakie otrzymasz (można wykonać po „bloku” i innych akcjach reakcji).\nMożna użyć maksymalnie 3 razy na turę.\nTyp: natychmiastowe, reakcja\nWartość redukcji: 2d4+1/20 INT\nCzas rzucania: darmowa reakcja\nKoszt: 1 KM, 1 Energii\nSzansa: pewne",
+      "text": "Pasywna: „Błysku” można używać na dowolną odległość. Zwiększa zasięg „Błysku” o +4. Aktywna: kiedy masz stać się celem ataku zadającego obrażenia magiczne (akcja ofensywna może zadawać również obrażenia prawdziwe, czy przebijające), jednak nie są to obrażenia od „Fel”, możesz jako darmową reakcję zmniejszyć wartość obrażeń jakie otrzymasz (można wykonać po „bloku” i innych akcjach reakcji). Można użyć maksymalnie 3 razy na turę.",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2,
       "requirements": [
-        "INT >/= 55; „Błysk (aktywna)”"
+        "INT >/= 55",
+        "„Błysk (aktywna)”"
       ],
       "fields": {
         "Pasywna": "„Błysku” można używać na dowolną odległość. Zwiększa zasięg „Błysku” o +4.",
         "Aktywna": "kiedy masz stać się celem ataku zadającego obrażenia magiczne (akcja ofensywna może zadawać",
-        "Typ": "natychmiastowe, reakcja",
+        "Typ": "natychmiastowe, reakcja Wartość redukcji: 2d4+1/20 INT",
         "Wartość redukcji": "2d4+1/20 INT",
         "Czas rzucania": "darmowa reakcja",
         "Koszt": "1 KM, 1 Energii",
@@ -413,17 +415,20 @@
       "name": "Supernowa",
       "page": 443,
       "parentId": "abilitySchool:ksiega_kosmosu",
-      "text": "[jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU]\nZbierasz energię kosmosu, by imitować wybuch gwiazdy. Zdolność po użyciu posiada 3 etapy: po użyciu, zadajesz natychmiastowe obrażenia prawdziwe na obszarze rozbłysku. Następnie, do swojej kolejnej tury pokrywasz się oślepiającym światłem dającym Ochronę (10). Na początku kolejnej tury, znikasz, niczym upadła gwiazda – możesz wykonać darmowy test na „Ukrycie”, nawet na otwartym terenie (Ukrycie magiczne, trwa maksymalnie 5 tur/30 sekund).\nTyp: natychmiastowe, rozbłysk, ochrona (10)\nObrażenia: 1d8+1/10 INT [Magia Tajemna]\nCzas rzucania: 1 tura\nKoszt: 1 KM, 4 Energii\nSzansa: UM-5",
+      "text": "Zbierasz energię kosmosu, by imitować wybuch gwiazdy. Zdolność po użyciu posiada 3 etapy: po użyciu, zadajesz natychmiastowe obrażenia prawdziwe na obszarze rozbłysku. Następnie, do swojej kolejnej tury pokrywasz się oślepiającym światłem dającym Ochronę (10). Na początku kolejnej tury, znikasz, niczym upadła gwiazda – możesz wykonać darmowy test na „Ukrycie”, nawet na otwartym terenie (Ukrycie magiczne, trwa maksymalnie 5 tur/30 sekund).",
       "activation": "aktywna",
       "circle": 3,
-      "puCost": 3,
+      "puCost": 1,
       "fields": {
         "Typ": "natychmiastowe, rozbłysk, ochrona (10)",
         "Obrażenia": "1d8+1/10 INT [Magia Tajemna]",
         "Czas rzucania": "1 tura",
         "Koszt": "1 KM, 4 Energii",
         "Szansa": "UM-5"
-      }
+      },
+      "requirements": [
+        "jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o"
+      ]
     },
     {
       "id": "abilitySchool:ksiega_moczarow",
@@ -438,7 +443,7 @@
       "name": "Totemy Duchów Natury",
       "page": 444,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Zdolność ma różne efekty, w zależności od twojej klasy:\nDruid nie może przemieniać się w formy bez korzystania z przygotowanego specjalnego totemu. Niektóre totemy zapewniają dodatkowe bonusy swoim formom. Magia totemu zużywa się przy użyciu. Możesz tworzyć totemy dla form, które poznałeś (wykupione).\nSzaman może użyć specjalnego totemu nasyconego mocą zwierząt, do przyzwania dowolnego totemu ze swoich zdolności, zapewniając totemowi, poza podstawowymi efektami, określone bonusy. Totem Żaby i Totem Krokoliszka nie wpływają na przyzywane totemy, natomiast umożliwiają przemianę w formy dostępne w tej księdze.\nPrzygotowanie konkretnego amuletu konkretnego zwierzęcia wymaga 1 Punkt Przygotowania i 30 minut wolnego czasu. Masa pojedynczego totemu to 0,2 j.",
+      "text": "Zdolność ma różne efekty, w zależności od twojej klasy: Druid nie może przemieniać się w formy bez korzystania z przygotowanego specjalnego totemu. Niektóre totemy zapewniają dodatkowe bonusy swoim formom. Magia totemu zużywa się przy użyciu. Możesz tworzyć totemy dla form, które poznałeś (wykupione). Szaman może użyć specjalnego totemu nasyconego mocą zwierząt, do przyzwania dowolnego totemu ze swoich zdolności, zapewniając totemowi, poza podstawowymi efektami, określone bonusy. Totem Żaby i Totem Krokoliszka nie wpływają na przyzywane totemy, natomiast umożliwiają przemianę w formy dostępne w tej księdze. Przygotowanie konkretnego amuletu konkretnego zwierzęcia wymaga 1 Punkt Przygotowania i 30 minut wolnego czasu. Masa pojedynczego totemu to 0,2 j.",
       "activation": "pasywna",
       "circle": 1
     },
@@ -448,11 +453,11 @@
       "name": "Bagienny Podmuch",
       "page": 445,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Wytwarzasz podmuch błota i toksycznych, bagiennych gazów, który posyłasz we wskazanego wroga. Wróg trafiony w zakresie trafienia krytycznego musi wykonać darmowy test na „Wytrzymałość” – jeśli nie zda, otrzymuje obrażenia zwiększone o 1d6 i nakłada spowolnienie (1,1).\nTyp: pocisk\nObrażenia: 1d6+1d10 SPT [Natura]\nCzas rzucania: 0,5 tury\nKoszt: 2 Energii\nZasięg: 8+1/20 SPT\nSzansa: UM + 5\nWitalność Moczarów (pasywna/aktywna)\n\nPasywna: kiedy używasz Punktu Przeznaczenia, by przerzucić wynik testu na „Wytrzymałość”, wykonujesz 2\nrzuty i wybierasz korzystniejszy wynik.\nAktywna: Wzywasz moc Moczarów i otaczasz się osłoną, która utrzymuje się przez maksymalnie 3 tury. (licząc od kolejnej tury rzucającego, do końca ostatniej tury).\nTyp: wzmocnienie, osłona\nWartość Osłony: 1d6+1/20 SPT\nCzas rzucania: 0,5 tury\nKoszt: 4 Energii\nSzansa: UM + 10",
+      "text": "Wytwarzasz podmuch błota i toksycznych, bagiennych gazów, który posyłasz we wskazanego wroga. Wróg trafiony w zakresie trafienia krytycznego musi wykonać darmowy test na „Wytrzymałość” – jeśli nie zda, otrzymuje obrażenia zwiększone o 1d6 i nakłada spowolnienie (1,1).",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "wzmocnienie, osłona",
+        "Typ": "wzmocnienie, osłona Wartość Osłony: 1d6+1/20 SPT",
         "Obrażenia": "1d6+1d10 SPT [Natura]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
@@ -469,15 +474,15 @@
       "name": "Forma Żaby",
       "page": 445,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Przemienia postać w ogromną żabę, która jest wytrzymała i doskonale nadaje się do walki z przeciwnikami małymi i mniejszymi. Żaba jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.\nTyp: transformacja\nCzas rzucania: 1 tura\nKoszt: brak\nSzansa: pewne\n\nForma żaby\nŻycie: forma bazowa +5\nRuch: -1/-1/-1\nObrażenia (paszcza): 1d6 + 1 + 1/20 STR\nBonus do „Wytrzymałości”: +10\nUwaga:\n Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n Połknięcie – po trafieniu atakiem podst. w istotę małą lub mniejszą możesz spróbować połknąć cel – cel wykonuje darmowy test na „Wytrzymałość”, jeśli nie zdaje, zostaje zjedzony. Na raz możesz mieć zjedzony maksymalnie 1 cel mały (istoty bardzo małe liczą się jako 1/3 istoty małej). Połknięta istota otrzymuje na koniec każdej tury żaby 2d4 obrażeń prawdziwych. Połknięta istota może w czasie swojej tury wykonać test przeciwstawny (swoja Atletyka przeciw Wytrzymałości żaby), by wydostać się z jej żołądka. Test może być wykonany raz na turę, lecz zajmuje jedynie 0,5 tury (nie można wykonywać innych akcji niż próba wydostania się).\n Długi Język – żaba może wykonać atak podst. swoim językiem, co zmniejsza obrażenia o 1, jednak daje atakowi podst. zasięg równy 6 j.\n Małe jest smaczne – zwiększa obrażenia ataku podstawowego względem małych i bardzo małych istot o 1d4.\n Zdrowe Odżywanie – jeśli zmniejszysz punkty życia istoty małej lub mniejszej do 0 lub mniej atakiem podst.\n(możesz automatycznie połknąć cel) lub „połknięciem”, istota umiera i zostaje przez ciebie strawiona, co przywraca Ci 2d4+2 punktów Życia.",
+      "text": "Przemienia postać w ogromną żabę, która jest wytrzymała i doskonale nadaje się do walki z przeciwnikami małymi i mniejszymi. Żaba jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "transformacja",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
-        "Szansa": "pewne",
-        "Życie": "forma bazowa +5",
+        "Szansa": "pewne\n\nForma żaby",
+        "Życie": "forma bazowa +5 Ruch: -1/-1/-1 Obrażenia (paszcza): 1d6 + 1 + 1/20 STR Bonus do „Wytrzymałości”: +10 Uwaga:\n- Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Dodatkowe zdolności:\n- Połknięcie – po trafieniu atakiem podst. w istotę małą lub mniejszą możesz spróbować połknąć cel – cel wykonuje darmowy test na „Wytrzymałość”, jeśli nie zdaje, zostaje zjedzony. Na raz możesz mieć zjedzony maksymalnie 1 cel mały (istoty bardzo małe liczą się jako 1/3 istoty małej). Połknięta istota otrzymuje na koniec każdej tury żaby 2d4 obrażeń prawdziwych. Połknięta istota może w czasie swojej tury wykonać test przeciwstawny (swoja Atletyka przeciw Wytrzymałości żaby), by wydostać się z jej żołądka. Test może być wykonany raz na turę, lecz zajmuje jedynie 0,5 tury (nie można wykonywać innych akcji niż próba wydostania się).\n- Długi Język – żaba może wykonać atak podst. swoim językiem, co zmniejsza obrażenia o 1, jednak daje atakowi podst. zasięg równy 6 j.\n- Małe jest smaczne – zwiększa obrażenia ataku podstawowego względem małych i bardzo małych istot o 1d4.\n- Zdrowe Odżywanie – jeśli zmniejszysz punkty życia istoty małej lub mniejszej do 0 lub mniej atakiem podst. (możesz automatycznie połknąć cel) lub „połknięciem”, istota umiera i zostaje przez ciebie strawiona, co przywraca Ci 2d4+2 punktów Życia.",
         "Ruch": "-1/-1/-1",
         "Obrażenia (paszcza)": "1d6 + 1 + 1/20 STR",
         "Uwaga": "",
@@ -500,7 +505,7 @@
       "name": "Kompost",
       "page": 446,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Niszczysz kontrolowanego przez Ciebie Żywiołaka Moczarów. Otrzymujesz do początku następnej tury Osłonę o wartości jego obecnych punktów Życia + 1/15 SPT. Żywiołak musi znajdować się w zasięgu. Żywiołak mógł wykonać w tej kolejce inicjatywy swoje akcje. Przy niepowodzeniu na rzut zdolności, Żywiołak i tak zostaje zniszczony, postać nie otrzymuje jednak osłony.\nTyp: natychmiastowe, osłona\nCzas rzucania: darmowe\nKoszt: 1 Energii\nZasięg: 8+1/20 SPT\nSzansa: UM + 10",
+      "text": "Niszczysz kontrolowanego przez Ciebie Żywiołaka Moczarów. Otrzymujesz do początku następnej tury Osłonę o wartości jego obecnych punktów Życia + 1/15 SPT. Żywiołak musi znajdować się w zasięgu. Żywiołak mógł wykonać w tej kolejce inicjatywy swoje akcje. Przy niepowodzeniu na rzut zdolności, Żywiołak i tak zostaje zniszczony, postać nie otrzymuje jednak osłony.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -517,7 +522,7 @@
       "name": "Forma Krokoliszka",
       "page": 446,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "[Wymagania: umiejętność podstawowa „Pływanie (3)”]\nPrzemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu.\nKrokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.\nTyp: transformacja\nCzas rzucania: 1 tura\nKoszt: brak\nSzansa: pewne\n\nForma krokoliszka\nŻycie: forma bazowa +4\nRuch: -1/-1/-1 (na lądzie) / +0/+2/+3 (w wodzie)\nAtak podstawowy (atak szczękami): 2d6+1/8 STR\nAtak podstawowy (cios ogonem): 1d8+1/10 STR\nBonus do „Wytrzymałości”: +10\nBonus do „Uniku”: -10 (tylko na lądzie) / +5 (w wodzie)\nUwaga:\n Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n Wielkie szczęki – szansa na trafienie atakiem podstawowym szczękami jest zmniejszona o 30. Szansa na sukces zdolności „Dzikość”, jeśli ma ona skorzystać z kości obrażeń ataku szczękami jest zmniejszona o 40. Kary te zostają zmniejszone o połowę, jeśli te akcje są wyprowadzane z wody i zniesione całkowicie, jeśli dodatkową są wyprowadzane z Ukrycia.\n Długi Ogon – atak podstawowy ogonem może być wyprowadzany w cele oddalone nawet o 2,5 j., jeśli w linii ataku nie znajduje się inna istota lub przeszkoda.\n Wir Śmierci – kiedy Krokoliszek trafił wroga atakiem podstawowym szczękami (wykonano rzut na obrażenia) może wybrać by zacząć obracać się wokół swojej osi, dotkliwie raniąc wroga. Podjęcie akcji jest darmowe i zabiera 3 punkty Kondycji. Wykonaj z wrogiem test przeciwstawny na Wytrzymałość – jeśli wygrasz, zadajesz wrogowi 3d4 natychmiastowych obrażeń prawdziwych. Jeśli znajdujesz się na lądzie dłużej niż od początku obecnej tury, obrażenia są zmniejszone o 1d4.",
+      "text": "Przemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu. Krokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.",
       "activation": "aktywna",
       "circle": 1,
       "requirements": [
@@ -527,8 +532,8 @@
         "Typ": "transformacja",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
-        "Szansa": "pewne",
-        "Życie": "forma bazowa +4",
+        "Szansa": "pewne\n\nForma krokoliszka",
+        "Życie": "forma bazowa +4 Ruch: -1/-1/-1 (na lądzie) / +0/+2/+3 (w wodzie) Atak podstawowy (atak szczękami): 2d6+1/8 STR Atak podstawowy (cios ogonem): 1d8+1/10 STR Bonus do „Wytrzymałości”: +10 Bonus do „Uniku”: -10 (tylko na lądzie) / +5 (w wodzie) Uwaga:\n- Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Dodatkowe zdolności:\n- Wielkie szczęki – szansa na trafienie atakiem podstawowym szczękami jest zmniejszona o 30. Szansa na sukces zdolności „Dzikość”, jeśli ma ona skorzystać z kości obrażeń ataku szczękami jest zmniejszona o 40. Kary te zostają zmniejszone o połowę, jeśli te akcje są wyprowadzane z wody i zniesione całkowicie, jeśli dodatkową są wyprowadzane z Ukrycia.\n- Długi Ogon – atak podstawowy ogonem może być wyprowadzany w cele oddalone nawet o 2,5 j., jeśli w linii ataku nie znajduje się inna istota lub przeszkoda.\n- Wir Śmierci – kiedy Krokoliszek trafił wroga atakiem podstawowym szczękami (wykonano rzut na obrażenia) może wybrać by zacząć obracać się wokół swojej osi, dotkliwie raniąc wroga. Podjęcie akcji jest darmowe i zabiera 3 punkty Kondycji. Wykonaj z wrogiem test przeciwstawny na Wytrzymałość – jeśli wygrasz, zadajesz wrogowi 3d4 natychmiastowych obrażeń prawdziwych. Jeśli znajdujesz się na lądzie dłużej niż od początku obecnej tury, obrażenia są zmniejszone o 1d4.",
         "Ruch": "-1/-1/-1 (na lądzie) / +0/+2/+3 (w wodzie)",
         "Atak podstawowy (atak szczękami)": "2d6+1/8 STR",
         "Atak podstawowy (cios ogonem)": "1d8+1/10 STR",
@@ -542,7 +547,7 @@
       "name": "Bagienna Wola Walki",
       "page": 446,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Moc natury przepełnia twojego Żywiołaka Moczarów. Zyskuje on dodatkowe 0,5 tury w tej turze. Można użyć raz na godzinę. Jeśli posiadasz poziom 10-ty, można użyć 1 dodatkowy raz na godzinę, a jeśli na poziomie 13tym wybrałeś bonus ze ścieżki „Ale bagienna ta istota!”, ilość użyć tej zdolności (na godzinę) staje się równa 2+1/15 STA. Dodatkowo, jeśli posiadasz poziom 17-ty, w turze użycia „Bagiennej Woli Walki” Żywiołak Moczarów zyskuje 1 dodatkową akcję reakcji.\nTyp: wzmocnienie\nCzas rzucania: darmowe\nKoszt: brak\nSzansa: pewne",
+      "text": "Moc natury przepełnia twojego Żywiołaka Moczarów. Zyskuje on dodatkowe 0,5 tury w tej turze. Można użyć raz na godzinę. Jeśli posiadasz poziom 10-ty, można użyć 1 dodatkowy raz na godzinę, a jeśli na poziomie 13tym wybrałeś bonus ze ścieżki „Ale bagienna ta istota!”, ilość użyć tej zdolności (na godzinę) staje się równa 2+1/15 STA. Dodatkowo, jeśli posiadasz poziom 17-ty, w turze użycia „Bagiennej Woli Walki” Żywiołak Moczarów zyskuje 1 dodatkową akcję reakcji.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -568,7 +573,7 @@
       "name": "Błotnisty Gejzer",
       "page": 447,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Skupiasz energię moczarów w danej lokalizacji, która jest terenem wodnym lub ziemnym (nie można użyć np.\nna litej skale, w powietrzu itp.). Na początku twojej najbliższej tury, wszystkie istoty na obszarze (i na wysokości do 20 j./metrów nad nim) otrzymają obrażenia od erupcji błotnistego gejzeru.\nTyp: natychmiastowe, obszarowe (3)\nObrażenia: 3d6+1/15 SPT [Natura]\nCzas rzucania: 1 tura\nKoszt: 8 Energii\nZasięg: 10+1/20 PER\nSzansa: UM – 10",
+      "text": "Skupiasz energię moczarów w danej lokalizacji, która jest terenem wodnym lub ziemnym (nie można użyć np. na litej skale, w powietrzu itp.). Na początku twojej najbliższej tury, wszystkie istoty na obszarze (i na wysokości do 20 j./metrów nad nim) otrzymają obrażenia od erupcji błotnistego gejzeru.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -586,7 +591,7 @@
       "name": "Bagienna Fala",
       "page": 447,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Uwalniasz ze swojej dłoni falę bagiennych toksyn, które zadają obrażenia przebijające wszystkim istotom w stożku. Trafieni wrogowie muszą zdać test na Wytrzymałość – jeśli nie zdadzą, otrzymują karę -20 na sukces kolejnej akcji ofensywnej (w swojej najbliższej turze), a jeśli nie zdadzą z co najmniej 4 stopniami porażki, tracą 0,5 tury ze swojej najbliższej tury (zamiast kary do szans).\nTyp: natychmiastowe, stożek, przebijające\nObrażenia: 1d6+1/20 STA + 1/15 SPT [Natura]\nCzas rzucania: 1 tura\nKoszt: 8 Energii\nSzansa: UM - 10\n\nWiększy, bo na bagiennym nawozie (pasywna / aktywna)\n[Wymagania: bonus „Bagienny Osiłek”, STA >/= 40]\n\nPasywna: Żywiołak Moczarów staje się istotą dużą. Jego maksymalne Życie wzrasta o +5.\nAktywna: Przywracasz Życie swojemu Żywiołakowi Moczarów. Liczy się jako akcja typu „Inne” względem użycia akcji w turze (dla tabeli Pecha nadal liczy się jako natychmiastowe). Liczy się jako akcja darmowa, jeśli zarówno wartość Życia Żywiołaka jak i Twoja są obecnie poniżej 1/2 wartości maksymalnej.\nTyp: natychmiastowe\nWartość leczenia: 1d6+1\nCzas rzucania: 0,5 tury\nKoszt: 1 Energii\nZasięg: 10+1/20 PER\nSzansa: UM - 20",
+      "text": "Uwalniasz ze swojej dłoni falę bagiennych toksyn, które zadają obrażenia przebijające wszystkim istotom w stożku. Trafieni wrogowie muszą zdać test na Wytrzymałość – jeśli nie zdadzą, otrzymują karę -20 na sukces kolejnej akcji ofensywnej (w swojej najbliższej turze), a jeśli nie zdadzą z co najmniej 4 stopniami porażki, tracą 0,5 tury ze swojej najbliższej tury (zamiast kary do szans).",
       "activation": "aktywna",
       "circle": 2,
       "requirements": [
@@ -601,7 +606,8 @@
         "Pasywna": "Żywiołak Moczarów staje się istotą dużą. Jego maksymalne Życie wzrasta o +5.",
         "Aktywna": "Przywracasz Życie swojemu Żywiołakowi Moczarów. Liczy się jako akcja typu „Inne” względem użycia",
         "Wartość leczenia": "1d6+1",
-        "Zasięg": "10+1/20 PER"
+        "Zasięg": "10+1/20 PER",
+        "Wymagania": "bonus „Bagienny Osiłek”, STA >/= 40]\n\nPasywna: Żywiołak Moczarów staje się istotą dużą. Jego maksymalne Życie wzrasta o +5. Aktywna: Przywracasz Życie swojemu Żywiołakowi Moczarów. Liczy się jako akcja typu „Inne” względem użycia akcji w turze (dla tabeli Pecha nadal liczy się jako natychmiastowe). Liczy się jako akcja darmowa, jeśli zarówno wartość Życia Żywiołaka jak i Twoja są obecnie poniżej 1/2 wartości maksymalnej."
       }
     },
     {
@@ -610,7 +616,7 @@
       "name": "Większy Zwierzęcy Totem",
       "page": 447,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Przelewasz moc w jeden z Totemów, które posiadasz. Następny Totem jakiego użyjesz do przemiany sprawi, że twoja zwierzęca forma otrzyma dodatkowo +5 Życia i 1 dodatkową reakcję na turę. Totem nie powodujący przemiany, otrzymuje zamiast tego +10 Życia i aktywuje swój efekt dwukrotnie w tej turze.\nTyp: wzmocnienie\nCzas rzucania: darmowe\nKoszt: 3 Energii, 1 Punkt Przygotowania\nSzansa: pewne",
+      "text": "Przelewasz moc w jeden z Totemów, które posiadasz. Następny Totem jakiego użyjesz do przemiany sprawi, że twoja zwierzęca forma otrzyma dodatkowo +5 Życia i 1 dodatkową reakcję na turę. Totem nie powodujący przemiany, otrzymuje zamiast tego +10 Życia i aktywuje swój efekt dwukrotnie w tej turze.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -627,19 +633,10 @@
       "name": "Krew orzeźwia moczary",
       "page": 447,
       "parentId": "abilitySchool:ksiega_moczarow",
-      "text": "Kiedy Żywiołak Moczarów zadaje obrażenia istocie, której wartość Życia jest równa lub mniejsza 1/3 jej wartości maksymalnej, Żywiołak może przywrócić 1 punkt Energii sobie lub innej istocie w promieniu do 6 j.\nEfekt może przywrócić maksymalnie 2 punkty Energii na turę.\nBłoto Ostateczne (pasywna / aktywna) [4 PU]\nPasywna: ilekroć zadajesz obrażenia w cel, który jest spowolniony, te obrażenia są zwiększone o X wartości spowolnienia (X, Y). Zdolność nie daje korzyści, jeśli cel jest odporny na spowolnienie.\nAktywna: Wytwarzasz strefę błota, która spowalnia wszystkie cele na obszarze (nie licząc rzucającego i jego\nŻywiołaka Moczarów) (1,1) – efekt ten odświeża się co turę, o ile cel nie jest objęty innymi efektami spowolnienia. Jeśli istota była już spowolniona przed użyciem tej zdolności, wartość i czas tego spowolnienia (1,1) są dodawane do wartości spowolnienia, jakim objęty jest już cel.\nTyp: natychmiastowe, obszarowe (33)\nCzas rzucania: 0,5 tury\nKoszt: 7 Energii\nZasięg: 5\nSzansa: UM",
+      "text": "Kiedy Żywiołak Moczarów zadaje obrażenia istocie, której wartość Życia jest równa lub mniejsza 1/3 jej wartości maksymalnej, Żywiołak może przywrócić 1 punkt Energii sobie lub innej istocie w promieniu do 6 j. Efekt może przywrócić maksymalnie 2 punkty Energii na turę.",
       "activation": "pasywna",
       "circle": 3,
-      "puCost": 2,
-      "fields": {
-        "Pasywna": "ilekroć zadajesz obrażenia w cel, który jest spowolniony, te obrażenia są zwiększone o X wartości",
-        "Aktywna": "Wytwarzasz strefę błota, która spowalnia wszystkie cele na obszarze (nie licząc rzucającego i jego",
-        "Typ": "natychmiastowe, obszarowe (33)",
-        "Czas rzucania": "0,5 tury",
-        "Koszt": "7 Energii",
-        "Zasięg": "5",
-        "Szansa": "UM"
-      }
+      "puCost": 2
     },
     {
       "id": "ability:ksiega_moczarow:glebia_mulu",
@@ -676,14 +673,14 @@
       "name": "Grzybobranie",
       "page": 449,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Możesz udać się na Grzybobranie, by nazbierać świeżych grzybów. Do końca obecnego dnia, możesz używać Punktów Przygotowania w celu uznania, że podczas czasu spędzonego na „Grzybobraniu” znalazłeś danego grzyba. Uznanie, że znaleziono danego grzyba z listy poniżej jest akcją darmową o koszcie 1 Punktu Przygotowania. Niektóre zdolności mogą poszerzać pulę grzybów, jakie możesz znaleźć podczas „Grzybobrania” (ich koszt może się różnić i będzie zaznaczony w tych zdolnościach). Grzybami można rzucać (szansa na trafienie 60+poziom, typ: strzał) lub zjadać (akcja pewna, typ: Inne), a czas użycia obu tych akcji to 0,5 tury. Grzyby są świeże do końca obecnego dnia, potem nie nadają się już do użytku.\nTyp: wzmocnienie\nCzas rzucania: 30 minut\nKoszt: brak\nSzansa: 91%\nLista grzybów:\n1.Bardzo odżywczy grzyb – zjedzenie grzyba przywraca istocie 1d4+1 Życia. Rzut tym grzybem zadaje 1 punkt obrażeń.\n2.Niesamowicie śmierdzący grzyb – zjedzenie tego grzyba wywołuje test na „Wytrzymałość”: porażka wywołuje wymioty, które zabierają 0,5 tury i zmniejszają szansę na kolejną reakcję (w tej lub następnej turze) o -20, sukces zaś wytwarza wokół Ciebie aurę smrodu na 1 minutę (nie może zostać oczyszczona) – wszystkie istoty na obszarze rozbłysku wokół Ciebie otrzymują karę -15 na sukces akcji ofensywnych i umiejętności. Rzut tym grzybem zadaje celowi 1 punkt obrażeń, jak również zmniejsza szansę na sukces jego akcji ofensywnych i umiejętności o -15 na okres do końca jego najbliższej tury.\n3. Grzyb pełen energii – zjedzenie tego grzyba zapewnia w kolejnej turze dodatkowo 0,5 tury. Rzut tym grzybem zadaje celowi 1d6+1 obrażeń (fizyczne).\n4. Naprawdę smaczny grzyb – zjedzenie tego grzyba zapewnia +10 na sukces kolejnej akcji. Rzut tym grzybem zadaje 1 punkt obrażeń.",
+      "text": "Możesz udać się na Grzybobranie, by nazbierać świeżych grzybów. Do końca obecnego dnia, możesz używać Punktów Przygotowania w celu uznania, że podczas czasu spędzonego na „Grzybobraniu” znalazłeś danego grzyba. Uznanie, że znaleziono danego grzyba z listy poniżej jest akcją darmową o koszcie 1 Punktu Przygotowania. Niektóre zdolności mogą poszerzać pulę grzybów, jakie możesz znaleźć podczas „Grzybobrania” (ich koszt może się różnić i będzie zaznaczony w tych zdolnościach). Grzybami można rzucać (szansa na trafienie 60+poziom, typ: strzał) lub zjadać (akcja pewna, typ: Inne), a czas użycia obu tych akcji to 0,5 tury. Grzyby są świeże do końca obecnego dnia, potem nie nadają się już do użytku.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "wzmocnienie",
         "Czas rzucania": "30 minut",
         "Koszt": "brak",
-        "Szansa": "91%",
+        "Szansa": "91% Lista grzybów: 1.Bardzo odżywczy grzyb – zjedzenie grzyba przywraca istocie 1d4+1 Życia. Rzut tym grzybem zadaje 1 punkt obrażeń. 2.Niesamowicie śmierdzący grzyb – zjedzenie tego grzyba wywołuje test na „Wytrzymałość”: porażka wywołuje wymioty, które zabierają 0,5 tury i zmniejszają szansę na kolejną reakcję (w tej lub następnej turze) o -20, sukces zaś wytwarza wokół Ciebie aurę smrodu na 1 minutę (nie może zostać oczyszczona) – wszystkie istoty na obszarze rozbłysku wokół Ciebie otrzymują karę -15 na sukces akcji ofensywnych i umiejętności. Rzut tym grzybem zadaje celowi 1 punkt obrażeń, jak również zmniejsza szansę na sukces jego akcji ofensywnych i umiejętności o -15 na okres do końca jego najbliższej tury.\n3. Grzyb pełen energii – zjedzenie tego grzyba zapewnia w kolejnej turze dodatkowo 0,5 tury. Rzut tym grzybem zadaje celowi 1d6+1 obrażeń (fizyczne).\n4. Naprawdę smaczny grzyb – zjedzenie tego grzyba zapewnia +10 na sukces kolejnej akcji. Rzut tym grzybem zadaje 1 punkt obrażeń.",
         "Lista grzybów": ""
       }
     },
@@ -693,7 +690,7 @@
       "name": "Grzybowa Moc!",
       "page": 449,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Przelewasz moc grzybów w dwóch pobliskich sojuszników. Cele otrzymują 2 punkty Osłony, która utrzymuje się maksymalnie 3 tury. Pierwsza akcja ofensywna (nie obszarowe, nie grad) jaką wykonają cele w obecnej i kolejnej turze zada +2 obrażeń. Możesz użyć „Grzybowej Mocy!” tylko na 1 celu, ale nie wpływa to na koszt.\nNie można użyć tej zdolności na sobie.\nTyp: wzmocnienie, osłona\nCzas rzucania: 0,5 tury\nKoszt: 5 Energii\nZasięg: 3\nSzansa: UM + 5",
+      "text": "Przelewasz moc grzybów w dwóch pobliskich sojuszników. Cele otrzymują 2 punkty Osłony, która utrzymuje się maksymalnie 3 tury. Pierwsza akcja ofensywna (nie obszarowe, nie grad) jaką wykonają cele w obecnej i kolejnej turze zada +2 obrażeń. Możesz użyć „Grzybowej Mocy!” tylko na 1 celu, ale nie wpływa to na koszt. Nie można użyć tej zdolności na sobie.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -710,7 +707,7 @@
       "name": "Grzybiczy Promień",
       "page": 450,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Strzelasz w cel promieniem energii grzybni. Koszt Energii tej zdolności jest zredukowany do 0, jeśli w ciągu poprzedniej tury zużyłeś przynajmniej 7 punktów Energii.\nTyp: pocisk\nObrażenia: 1d6+1/15 SPT [Natura]\nCzas rzucania: 0,5 tury\nKoszt: 3 Energii\nZasięg: 10+1/20 PER\nSzansa: UM + 15",
+      "text": "Strzelasz w cel promieniem energii grzybni. Koszt Energii tej zdolności jest zredukowany do 0, jeśli w ciągu poprzedniej tury zużyłeś przynajmniej 7 punktów Energii.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -728,7 +725,7 @@
       "name": "Grzybiczy Los",
       "page": 450,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Wgłębiasz się w grzybnię w poszukiwaniu mocy. Wykonaj rzut 1d4, by uzyskać jeden poniższych efektów:\n1. Wytrwałość Grzyba – przywraca 1d4-1 punktów Życia i 1 punkt Kondycji 2. Mądrość Grzyba – zwiększa o +10 szansę na sukces kolejnej akcji ofensywnej. Zada ona +1 obrażeń.\n3. Sprawność Grzyba – kolejne użycie umiejętności podstawowej (w tej lub kolejnej turze) ma +10\nszansy na sukces, jak również ma czas użycia zmniejszony o -0,5 tury.\n4. Zasobność Grzyba – przywraca 2 punkty Energii. Następne użycie zdolności (w tej lub kolejnej turze) ma koszt Energii zwiększony o +1.\nLiczy się jako akcja typu „Inne”.\nTyp: wzmocnienie\nCzas rzucania: 0,5 tury\nKoszt: 1 Energii\nSzansa: UM + 20",
+      "text": "Wgłębiasz się w grzybnię w poszukiwaniu mocy. Wykonaj rzut 1d4, by uzyskać jeden poniższych efektów: 1. Wytrwałość Grzyba – przywraca 1d4-1 punktów Życia i 1 punkt Kondycji 2. Mądrość Grzyba – zwiększa o +10 szansę na sukces kolejnej akcji ofensywnej. Zada ona +1 obrażeń. 3. Sprawność Grzyba – kolejne użycie umiejętności podstawowej (w tej lub kolejnej turze) ma +10 szansy na sukces, jak również ma czas użycia zmniejszony o -0,5 tury. 4. Zasobność Grzyba – przywraca 2 punkty Energii. Następne użycie zdolności (w tej lub kolejnej turze) ma koszt Energii zwiększony o +1. Liczy się jako akcja typu „Inne”.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -744,7 +741,7 @@
       "name": "Grzybica Stóp",
       "page": 450,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Wysyłasz z dłoni promień grzybni, który spowalnia wroga przy trafieniu.\nTyp: pocisk, spowolnienie (2,5)\nCzas rzucania: 0,5 tury\nKoszt: 4 Energii\nZasięg: 10+1/20 PER\nSzansa: UM + 5",
+      "text": "Wysyłasz z dłoni promień grzybni, który spowalnia wroga przy trafieniu.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -761,7 +758,7 @@
       "name": "Legendarna Grzybica Stóp",
       "page": 450,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "[Wymagania: zdolność „Grzybica Stóp”, poziom 12]\n\nKiedy używasz zdolności „Grzybica Stóp”, możesz dopłacić 1 Punkt Przygotowania, by cel musiał wykonać test na Wytrzymałość – dodatkowe efekty zdolności zależą od wyniku testu:\n- Cel zdaje z > niż 4 stopniami sukcesu: brak dodatkowych efektów\n- Cel zdaje z ≤ 3 stopniami sukcesu: spowolnienie utrzymuje się przez minutę. Może zostać oczyszczone.\n- Cel nie zdaje testu: spowolnienie utrzymuje się bez określonego końca. Efekty oczyszczenia zmniejszają siłę spowolnienia o 1, lecz mogą zadziałać maksymalnie raz na dzień. Większe oczyszczenie usuwa efekt.",
+      "text": "Kiedy używasz zdolności „Grzybica Stóp”, możesz dopłacić 1 Punkt Przygotowania, by cel musiał wykonać test na Wytrzymałość – dodatkowe efekty zdolności zależą od wyniku testu:\n- Cel zdaje z > niż 4 stopniami sukcesu: brak dodatkowych efektów\n- Cel zdaje z ≤ 3 stopniami sukcesu: spowolnienie utrzymuje się przez minutę. Może zostać oczyszczone.\n- Cel nie zdaje testu: spowolnienie utrzymuje się bez określonego końca. Efekty oczyszczenia zmniejszają siłę spowolnienia o 1, lecz mogą zadziałać maksymalnie raz na dzień. Większe oczyszczenie usuwa efekt.",
       "activation": "pasywna",
       "circle": 1,
       "requirements": [
@@ -784,11 +781,12 @@
       "name": "Zgrzybiały Osobnik",
       "page": 450,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "[Wymagania: zdolność „Grzybobranie”; poziom 8]\n\nNa ciele grzybomanty rosną liczne grzyby, które może zebrać. Na początku każdego dnia pojawia się na nim grzyb, który może zerwać. Wykonujesz rzut (1d4) by określić, który z listy grzybów z „Grzybobrania” urósł tego dnia. Możesz go zebrać bez kosztu Punktu Przygotowania. Rosnące Grzyby czerpią siłę z zasobów Grzybomanty, przez co jego Maksymalna Energia spada o 1.\nAwanse (3): Na Druidzie rośnie więcej grzybów. Rzuć dodatkową kostką 1d4, by określić jaki inny grzyb z „Grzybobrania” rośnie dziś na Druidzie. Maksymalna Energia Grzybomanty spada ponownie o 1.\nAwanse (5): Na Druidzie rośnie więcej grzybów. Rzuć dodatkową kostką 1d4, by określić jaki inny grzyb z „Grzybobrania” rośnie dziś na Druidzie. Jeśli masz wykupione „Dobre Grzyby” lub „Niedobre grzyby”, zamiast tego rzuć 1d4 i zbierz grzyba z listy odpowiedniej zdolności. Maksymalna Energia Grzybomanty spada o 1.",
+      "text": "Na ciele grzybomanty rosną liczne grzyby, które może zebrać. Na początku każdego dnia pojawia się na nim grzyb, który może zerwać. Wykonujesz rzut (1d4) by określić, który z listy grzybów z „Grzybobrania” urósł tego dnia. Możesz go zebrać bez kosztu Punktu Przygotowania. Rosnące Grzyby czerpią siłę z zasobów Grzybomanty, przez co jego Maksymalna Energia spada o 1. Awanse (3): Na Druidzie rośnie więcej grzybów. Rzuć dodatkową kostką 1d4, by określić jaki inny grzyb z „Grzybobrania” rośnie dziś na Druidzie. Maksymalna Energia Grzybomanty spada ponownie o 1. Awanse (5): Na Druidzie rośnie więcej grzybów. Rzuć dodatkową kostką 1d4, by określić jaki inny grzyb z „Grzybobrania” rośnie dziś na Druidzie. Jeśli masz wykupione „Dobre Grzyby” lub „Niedobre grzyby”, zamiast tego rzuć 1d4 i zbierz grzyba z listy odpowiedniej zdolności. Maksymalna Energia Grzybomanty spada o 1.",
       "activation": "pasywna",
       "circle": 2,
       "requirements": [
-        "zdolność „Grzybobranie”; poziom 8"
+        "zdolność „Grzybobranie”",
+        "poziom 8"
       ],
       "fields": {
         "Awanse (3)": "Na Druidzie rośnie więcej grzybów. Rzuć dodatkową kostką 1d4, by określić jaki inny grzyb z",
@@ -801,7 +799,7 @@
       "name": "Grzybowa Nova",
       "page": 451,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Uwalniasz z siebie chmurę toksycznych zarodników. Zadajesz obrażenia istotom na obszarze rozbłysku, jak również wywołujesz u nich rzut na „Wytrzymałość” – jeśli nie zdadzą, otrzymują spowolnienie (2,1), a także nie mogą do początku najbliższej tury Grzybomanty wykonywać Ataków Okazji.\nTyp: natychmiastowe, rozbłysk\nObrażenia: 1d6+1/10 SPT [Natura]\nCzas rzucania: 0,5 tury\nKoszt: 6 Energii\nSzansa: UM – 5",
+      "text": "Uwalniasz z siebie chmurę toksycznych zarodników. Zadajesz obrażenia istotom na obszarze rozbłysku, jak również wywołujesz u nich rzut na „Wytrzymałość” – jeśli nie zdadzą, otrzymują spowolnienie (2,1), a także nie mogą do początku najbliższej tury Grzybomanty wykonywać Ataków Okazji.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -818,7 +816,7 @@
       "name": "Zarodnikowy Pocisk",
       "page": 451,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Ciskasz w cel pocisk z zarodników. Zadaje on celowi obrażenia przy trafieniu i połowę obrażeń w przypadku pomyślnego zniweczenia reakcją.\nTyp: pocisk\nObrażenia: 1d10+1/10 SPT [Natura]\nCzas rzucania: 0,5 tury\nKoszt: 4 Energii\nZasięg: 6+1/20 PER\nSzansa: UM - 5",
+      "text": "Ciskasz w cel pocisk z zarodników. Zadaje on celowi obrażenia przy trafieniu i połowę obrażeń w przypadku pomyślnego zniweczenia reakcją.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -836,12 +834,13 @@
       "name": "Grzyb z Wnętrza",
       "page": 451,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "[Brak kosztu PU; Wymagania: poziom 10]\n\nGrzybomanta zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:\n Druid Pazura – kiedy przebywasz w jednej ze „Zwierzęcych Form”, wszystkie istoty na obszarze rozbłysku wokół Ciebie otrzymując karę -10 do szansy na „Koncentrację” i „Umiejętności Magiczne”\n(efekt ten jest podwajany, jeśli dana istota zadała Ci obrażenia w czasie swojej poprzedniej tury).\n Wielki Uzdrowiciel – gdy leczysz sojusznika objetego „Magicznymi Sporami”, możesz zdecydować zdjąć z niego ten efekt aby zwiększyć wartość uzdrowienia o 1d4+wartość osłony.\n Mędrzec Grzybni – gdy rzucasz na efekt grzyba, którego możesz znaleźć „Grzybobraniem”, rzucasz dwukrotnie i wybierasz wynik.\nAlternatywnie, postać może nie wybierać talentu poziomu 10-tego. W takim przypadku zyskuje ona poniższy\nefekt:\n Saprotrof – postać zyskuje dostęp do Zakazanej Księgi Nekromancji. Zyskujesz zdolności: „Kolekcjoner\n\nDusz” i „Ożywienie Zwłok” z tejże księgi. Kiedy obejmujesz sprzymierzoną istotę efektem „Magicznych Spor”, możesz objąć dodatkowo do 1/20 SPT przywołanych istot sprzymierzonych Osłoną z tego efektu.",
+      "text": "Grzybomanta zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:\n- Druid Pazura – kiedy przebywasz w jednej ze „Zwierzęcych Form”, wszystkie istoty na obszarze rozbłysku wokół Ciebie otrzymując karę -10 do szansy na „Koncentrację” i „Umiejętności Magiczne” (efekt ten jest podwajany, jeśli dana istota zadała Ci obrażenia w czasie swojej poprzedniej tury).\n- Wielki Uzdrowiciel – gdy leczysz sojusznika objetego „Magicznymi Sporami”, możesz zdecydować zdjąć z niego ten efekt aby zwiększyć wartość uzdrowienia o 1d4+wartość osłony.\n- Mędrzec Grzybni – gdy rzucasz na efekt grzyba, którego możesz znaleźć „Grzybobraniem”, rzucasz dwukrotnie i wybierasz wynik. Alternatywnie, postać może nie wybierać talentu poziomu 10-tego. W takim przypadku zyskuje ona poniższy efekt:\n- Saprotrof – postać zyskuje dostęp do Zakazanej Księgi Nekromancji. Zyskujesz zdolności: „Kolekcjoner\n\nDusz” i „Ożywienie Zwłok” z tejże księgi. Kiedy obejmujesz sprzymierzoną istotę efektem „Magicznych Spor”, możesz objąć dodatkowo do 1/20 SPT przywołanych istot sprzymierzonych Osłoną z tego efektu.",
       "activation": "pasywna",
       "circle": 2,
       "requirements": [
         "poziom 10"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:wielka_ksiega_grzybow:dobre_grzyby",
@@ -849,7 +848,7 @@
       "name": "Dobre Grzyby",
       "page": 451,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "[Wymagania: zdolność „Grzybobranie”]\n\nDodaje dodatkową listę grzybów, jakie znaleźć możesz „Grzybobraniem”. Koszt Punktów Przygotowania grzybów z listy tej zdolności to 2 Punkty Przygotowania.\nLista grzybów:\n1. Święty Grzyb – zjedzenie grzyba napełnia duszę istoty Światłością: przywraca istocie 1d12+6 Życia, jak również zmniejsza poziom „Szaleństwa” istoty o 1d4. Zmniejsza obrażenia zadawane przez istotę na okres obecnej i następnej tury o 1/20 SPT (jedzącego). Rzut tym grzybem zadaje 1 punkt obrażeń prawdziwych i zmniejsza obrażenia zadawane przez istotę o 2 na okres 1d4 tur.\n2. Tajemny Grzyb – zjedzenie grzyba przepełnia istotę magią tajemną: przywraca jej 1d4 Energii, jak również zwiększa wartość następnych obrażeń magicznych jakie ta zada o 1d4-1+1/20 SPT (jedzącego). Rzut tym grzybem zadaje 3d4+1 punkty obrażeń przebijających i otacza cel tajemną poświatą która sprawia, że ma on karę na sukces reakcji (nie darmowych) o wartości -10 do końca kolejnej tury rzucającego.\n3. Grzyb pełen Życia – w grzybie tym jest sama esencja Życia. Zjedzenie tego grzyba sprawia, że na koniec obecnej i 3 kolejnych tury istota będzie regenerowała +4 Punkty Życia, +2 Punkt Energii i +1 Punkt Kondycji.\nRzut tym grzybem zadaje 1d8+1 obrażeń i wywołuje Spętanie celu na okres 1 tury.\n4. Azerydz – zjedzenie grzyba napełnia istotę energią samej planety: zapewnia 0,5 tury w kolejnej turze i zwiększa pierwsze zadane przez nią obrażenia w kolejnej turze o 2d4 (1d4 w wypadku zdolności obszarowych i „Grad”). Rzut Azerydzem powoduje wybuch na obszarze [3x3] - zmniejsza Odporność Na Magię istot objętych o 2 na 2 tury, następnie zadaje 1d12+2 obrażeń magicznych natychmiastowych.",
+      "text": "Dodaje dodatkową listę grzybów, jakie znaleźć możesz „Grzybobraniem”. Koszt Punktów Przygotowania grzybów z listy tej zdolności to 2 Punkty Przygotowania. Lista grzybów:\n1. Święty Grzyb – zjedzenie grzyba napełnia duszę istoty Światłością: przywraca istocie 1d12+6 Życia, jak również zmniejsza poziom „Szaleństwa” istoty o 1d4. Zmniejsza obrażenia zadawane przez istotę na okres obecnej i następnej tury o 1/20 SPT (jedzącego). Rzut tym grzybem zadaje 1 punkt obrażeń prawdziwych i zmniejsza obrażenia zadawane przez istotę o 2 na okres 1d4 tur.\n2. Tajemny Grzyb – zjedzenie grzyba przepełnia istotę magią tajemną: przywraca jej 1d4 Energii, jak również zwiększa wartość następnych obrażeń magicznych jakie ta zada o 1d4-1+1/20 SPT (jedzącego). Rzut tym grzybem zadaje 3d4+1 punkty obrażeń przebijających i otacza cel tajemną poświatą która sprawia, że ma on karę na sukces reakcji (nie darmowych) o wartości -10 do końca kolejnej tury rzucającego.\n3. Grzyb pełen Życia – w grzybie tym jest sama esencja Życia. Zjedzenie tego grzyba sprawia, że na koniec obecnej i 3 kolejnych tury istota będzie regenerowała +4 Punkty Życia, +2 Punkt Energii i +1 Punkt Kondycji. Rzut tym grzybem zadaje 1d8+1 obrażeń i wywołuje Spętanie celu na okres 1 tury.\n4. Azerydz – zjedzenie grzyba napełnia istotę energią samej planety: zapewnia 0,5 tury w kolejnej turze i zwiększa pierwsze zadane przez nią obrażenia w kolejnej turze o 2d4 (1d4 w wypadku zdolności obszarowych i „Grad”). Rzut Azerydzem powoduje wybuch na obszarze [3x3] - zmniejsza Odporność Na Magię istot objętych o 2 na 2 tury, następnie zadaje 1d12+2 obrażeń magicznych natychmiastowych.",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2,
@@ -866,7 +865,7 @@
       "name": "Niedobre Grzyby",
       "page": 452,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Dodaje dodatkową listę grzybów, jakie znaleźć możesz „Grzybobraniem”. Koszt Punktów Przygotowania grzybów z listy tej zdolności to 2 Punkty Przygotowania.\nLista grzybów:\n1. Grzyb z Pustką w środku – w głowie osoby, która zjadła tego grzyba, pojawiają się liczne wizje różnych wersji przyszłości. Istota otrzymuje 1d4 Szaleństwa, otrzymuje +1 akcję reakcji w tej i następnej kolejce inicjatywy, a szansa na sukces akcji ofensywnych rośnie o +10. Rzut tym grzybem zadaje obrażenia obszarowe (2) o wartości 4d4+4 punktów obrażeń przebijających [Cień], a jeśli istota otrzymała od tej zdolności co najmniej 10 punktów obrażeń, musi wykonać rzut na „Koncentrację” – jeśli nie zda, otrzymuje 1d4 punktów Szaleństwa.\n2. Fel-grzyb – ten grzyb wypełniony spaczoną magii pochodzi ponoć z samej Wirującej Otchłani. Żywi się on życiem osoby, która go zjadła, zadając jej 2d4+2 punktów obrażeń prawdziwych [Fel]. W zamian za to wypełnia ją jednak nieludzką mocą, generując 2d4-1 Energii lub Gniewu, jak również zapewniając +0,5 tury w obecnej oraz kolejnej turze istoty. Rzut tym grzybem zadaje obrażenia obszarowe (3) o wartości 2d12+2\npunktów [Fel]. Osoba znajdująca się centrum obszaru wybuchu otrzymuje 150% obrażeń.\n3. Muchomor śmierci – grzyb wypełnia potężna moc Śmierci, która zadaje po 2+1d4 minutach od zjedzenia 6d6+6 punktów obrażeń prawdziwych [Śmierć], jak również obniża wartość maksymalnego życia celu o połowę tej wartości. Cel wykonuje darmowy test na „Wytrzymałość”, a jeśli zda otrzymuje jedynie połowę obrażeń. Grzyba tego można rozdrobnić i dodać do pokarmu lub napoju, jednak efektywność jest zależna od ilości spożytego zatrutego materiału. Rzut tym grzybem zadaje 4 punkty obrażeń prawdziwych, jak również nakłada klątwę, która zadaje na początek każdej tury celu 1d4 punkty obrażeń prawdziwych (po otrzymaniu obrażeń od klątwy, cel może jako darmową reakcję wykonać test na „Wytrzymałość” – jeśli zda, klątwa jest zdejmowana)\n4. Grzyb Runiczny – po zjedzeniu, moce runicznej magii dominacji przytłaczają wszystkie inne bodźce – istota nakłada Większe Oczyszczenie na wszystkie trwające efekty oraz wprowadza go w stan magicznej stazy do swojej kolejnej tury (nie może być celem akcji ofensywnych). Postać ta nie może wykonywać żadnych akcji, jak również nie może zostać celem efektów akcji sojuszników. Przy rzucie grzybem, powoduje test na Ogłuszenie (10). Po zakończeniu trwania Ogłuszenia, nakłada Spętanie. Po zakończeniu trwania Spętania, nakłada Spowolnienie [1,1].",
+      "text": "Dodaje dodatkową listę grzybów, jakie znaleźć możesz „Grzybobraniem”. Koszt Punktów Przygotowania grzybów z listy tej zdolności to 2 Punkty Przygotowania. Lista grzybów:\n1. Grzyb z Pustką w środku – w głowie osoby, która zjadła tego grzyba, pojawiają się liczne wizje różnych wersji przyszłości. Istota otrzymuje 1d4 Szaleństwa, otrzymuje +1 akcję reakcji w tej i następnej kolejce inicjatywy, a szansa na sukces akcji ofensywnych rośnie o +10. Rzut tym grzybem zadaje obrażenia obszarowe (2) o wartości 4d4+4 punktów obrażeń przebijających [Cień], a jeśli istota otrzymała od tej zdolności co najmniej 10 punktów obrażeń, musi wykonać rzut na „Koncentrację” – jeśli nie zda, otrzymuje 1d4 punktów Szaleństwa.\n2. Fel-grzyb – ten grzyb wypełniony spaczoną magii pochodzi ponoć z samej Wirującej Otchłani. Żywi się on życiem osoby, która go zjadła, zadając jej 2d4+2 punktów obrażeń prawdziwych [Fel]. W zamian za to wypełnia ją jednak nieludzką mocą, generując 2d4-1 Energii lub Gniewu, jak również zapewniając +0,5 tury w obecnej oraz kolejnej turze istoty. Rzut tym grzybem zadaje obrażenia obszarowe (3) o wartości 2d12+2 punktów [Fel]. Osoba znajdująca się centrum obszaru wybuchu otrzymuje 150% obrażeń.\n3. Muchomor śmierci – grzyb wypełnia potężna moc Śmierci, która zadaje po 2+1d4 minutach od zjedzenia 6d6+6 punktów obrażeń prawdziwych [Śmierć], jak również obniża wartość maksymalnego życia celu o połowę tej wartości. Cel wykonuje darmowy test na „Wytrzymałość”, a jeśli zda otrzymuje jedynie połowę obrażeń. Grzyba tego można rozdrobnić i dodać do pokarmu lub napoju, jednak efektywność jest zależna od ilości spożytego zatrutego materiału. Rzut tym grzybem zadaje 4 punkty obrażeń prawdziwych, jak również nakłada klątwę, która zadaje na początek każdej tury celu 1d4 punkty obrażeń prawdziwych (po otrzymaniu obrażeń od klątwy, cel może jako darmową reakcję wykonać test na „Wytrzymałość” – jeśli zda, klątwa jest zdejmowana)\n4. Grzyb Runiczny – po zjedzeniu, moce runicznej magii dominacji przytłaczają wszystkie inne bodźce – istota nakłada Większe Oczyszczenie na wszystkie trwające efekty oraz wprowadza go w stan magicznej stazy do swojej kolejnej tury (nie może być celem akcji ofensywnych). Postać ta nie może wykonywać żadnych akcji, jak również nie może zostać celem efektów akcji sojuszników. Przy rzucie grzybem, powoduje test na Ogłuszenie (10). Po zakończeniu trwania Ogłuszenia, nakłada Spętanie. Po zakończeniu trwania Spętania, nakłada Spowolnienie [1,1].",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2,
@@ -891,12 +890,13 @@
       "name": "Przeznaczenie Grzybów",
       "page": 452,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Grzybiczy Los”]\nKiedy używasz zdolności „Grzybiczy Los”, otrzymujesz 2 różne efekty (wykonaj rzut 2d4). Jeśli wylosujesz ten sam efekt podczas pojedynczego użycia, efekty nie kumulują się.",
+      "text": "Kiedy używasz zdolności „Grzybiczy Los”, otrzymujesz 2 różne efekty (wykonaj rzut 2d4). Jeśli wylosujesz ten sam efekt podczas pojedynczego użycia, efekty nie kumulują się.",
       "activation": "pasywna",
       "circle": 3,
       "requirements": [
         "zdolność „Grzybiczy Los”"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:wielka_ksiega_grzybow:przywolanie_grzybowego_olbrzyma",
@@ -904,13 +904,13 @@
       "name": "Przywołanie Grzybowego Olbrzyma",
       "page": 452,
       "parentId": "abilitySchool:wielka_ksiega_grzybow",
-      "text": "Skupiasz potęgę wszechobecnej grzybni, przyzywając Grzybowego Olbrzyma, by zgniótł twoich przeciwników.\nTyp: przywołanie\nCzas rzucania: 1 tura\nCzas przywołania: 5+1/20 SPT tur\nKoszt: 10 Energii\nZasięg: 8+1/20 PER\nSzansa: UM - 5",
+      "text": "Skupiasz potęgę wszechobecnej grzybni, przyzywając Grzybowego Olbrzyma, by zgniótł twoich przeciwników.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 3,
       "fields": {
         "Typ": "przywołanie",
-        "Czas rzucania": "1 tura",
+        "Czas rzucania": "1 tura Czas przywołania: 5+1/20 SPT tur",
         "Czas przywołania": "5+1/20 SPT tur",
         "Koszt": "10 Energii",
         "Zasięg": "8+1/20 PER",
@@ -962,7 +962,7 @@
       "kind": "abilitySchool",
       "name": "KSIĘGA ZMIERZCHU",
       "page": 454,
-      "text": "KRĄG III\n[dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
+      "text": "KRĄG III [dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
     },
     {
       "id": "ability:ksiega_zmierzchu:dziedzictwo_czarnego_imperium",
@@ -980,7 +980,7 @@
       "name": "Inkantacja Wezwania",
       "page": 454,
       "parentId": "abilitySchool:ksiega_zmierzchu",
-      "text": "[Brak kosztu PU, Wymagania: SPT >= 40]\nSzaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może zmusić do przybycia pobliskiego ducha danego Żywiołu – przy czym jego forma jest najczęściej jedynie eteryczna. Jeśli Duch nie chce udzielać odpowiedzi na pytania, Kultysta Zmierzchu może zmusić go do odpowiedzi wykonując z nim przeciwstawny rzut: UM Kultysty przeciwko Koncentracji ducha żywiołu.\nTyp: przywołanie\nKoszt: 1 Punkt Przygotowania\nCzas rzucania: 30 minut\nSzansa: pewne",
+      "text": "Szaman ma możliwość komunikowania się z duchami pobliskich żywiołów. Wypełniając 30-minutowy Rytuał, może zmusić do przybycia pobliskiego ducha danego Żywiołu – przy czym jego forma jest najczęściej jedynie eteryczna. Jeśli Duch nie chce udzielać odpowiedzi na pytania, Kultysta Zmierzchu może zmusić go do odpowiedzi wykonując z nim przeciwstawny rzut: UM Kultysty przeciwko Koncentracji ducha żywiołu.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -988,7 +988,11 @@
         "Koszt": "1 Punkt Przygotowania",
         "Czas rzucania": "30 minut",
         "Szansa": "pewne"
-      }
+      },
+      "puCost": 0,
+      "requirements": [
+        "SPT >= 40"
+      ]
     },
     {
       "id": "ability:ksiega_zmierzchu:nagiecie_woli_zywiolow",
@@ -996,7 +1000,7 @@
       "name": "Nagięcie Woli Żywiołów",
       "page": 454,
       "parentId": "abilitySchool:ksiega_zmierzchu",
-      "text": "[Brak kosztu PU, Wymagania: umiejętność podstawowa „Zastraszanie & Przesłuchiwanie (3)”]\nTwoje mroczne komendy mogą zmusić Duchy do usłuchania niemal każdego rozkazu. W turze rzucenia tej zdolności z sukcesem masz możliwość używania 1 wybranej zdolności aktywnej z dostępnych Ci Ksiąg, która nie została przez Ciebie wykupiona. Zdolności można użyć nie częściej niż raz na 4 tury.\nTyp: natychmiastowe\nKoszt: 1 Energii, +1 Punkt Szaleństwa\nCzas rzucania: darmowe\nSzansa: Zastraszanie & Przesłuchiwanie + 5",
+      "text": "Twoje mroczne komendy mogą zmusić Duchy do usłuchania niemal każdego rozkazu. W turze rzucenia tej zdolności z sukcesem masz możliwość używania 1 wybranej zdolności aktywnej z dostępnych Ci Ksiąg, która nie została przez Ciebie wykupiona. Zdolności można użyć nie częściej niż raz na 4 tury.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -1004,7 +1008,11 @@
         "Koszt": "1 Energii, +1 Punkt Szaleństwa",
         "Czas rzucania": "darmowe",
         "Szansa": "Zastraszanie & Przesłuchiwanie + 5"
-      }
+      },
+      "puCost": 0,
+      "requirements": [
+        "umiejętność podstawowa „Zastraszanie & Przesłuchiwanie (3)”"
+      ]
     },
     {
       "id": "ability:ksiega_zmierzchu:zaklinanie",
@@ -1022,7 +1030,7 @@
       "name": "Zasoby Rytualne",
       "page": 454,
       "parentId": "abilitySchool:ksiega_zmierzchu",
-      "text": "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut [spędzonych na medytacji]. Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień.\nPula Rytualna: specjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
+      "text": "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut [spędzonych na medytacji]. Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień. Pula Rytualna: specjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
       "activation": "pasywna",
       "circle": 1,
       "fields": {
@@ -1035,7 +1043,7 @@
       "name": "Krzyki Żywiołów",
       "page": 455,
       "parentId": "abilitySchool:ksiega_zmierzchu",
-      "text": "Do końca tury zwiększa szansę na trafienie krytyczne o +10%.\nTyp: wzmocnienie\nCzas rzucania: darmowe\nKoszt: 1 Punkt Przygotowania, +2 Szaleństwa\nSzansa: pewne",
+      "text": "Do końca tury zwiększa szansę na trafienie krytyczne o +10%.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -1061,7 +1069,7 @@
       "name": "Przywołanie Żywiołaka",
       "page": 455,
       "parentId": "abilitySchool:ksiega_zmierzchu",
-      "text": "Przywołujesz Duchy Żywiołów. Wybierasz, którego z nich chcesz wezwać. Utrzymuje się przez 10 tur. (licząc od kolejnej tury Szamana, do końca ostatniej tury). Żywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi. Żywiołak wspiera Cię według twoich poleceń. Możesz odwołać przywołanego Żywiołaka [0,5 tury].\nDostępne Duchy Żywiołów to:\n1. Żywiołak Powietrza\n2. Żywiołak Wody\n3. Żywiołak Ognia\n4. Żywiołak Ziemi\nTyp: przywołanie\nKoszt: 6 Energii\nCzas rzucania: 1 tura\nZasięg: 3+1/20 INT\nSzansa: UM",
+      "text": "Przywołujesz Duchy Żywiołów. Wybierasz, którego z nich chcesz wezwać. Utrzymuje się przez 10 tur. (licząc od kolejnej tury Szamana, do końca ostatniej tury). Żywiołak będzie silniejszy, jeśli poznasz tajniki 3 Kręgu z danej księgi. Żywiołak wspiera Cię według twoich poleceń. Możesz odwołać przywołanego Żywiołaka [0,5 tury]. Dostępne Duchy Żywiołów to: 1. Żywiołak Powietrza 2. Żywiołak Wody 3. Żywiołak Ognia 4. Żywiołak Ziemi",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -1079,7 +1087,7 @@
       "name": "Przywołanie Furiata",
       "page": 455,
       "parentId": "abilitySchool:ksiega_zmierzchu",
-      "text": "Przeprowadzasz rytuał, który ma na celu wyzwolenie rozgniewanego Ducha Żywiołu spod dominacji tytanicznych uzurpatorów. Powstały Furiat nie jest bezpośrednio kontrolowany przez Szamana. Furiat nie ma określonego czas przywołania – utrzymuje się do momentu, gdy jego Życie nie spadnie do 0. Żywiołaki tego typu są agresywne w stosunku do istot innych niż żywiołaki tego samego żywiołu.\nPrzebywanie w obszarze odpowiednim dla danego Żywiołu, skraca czas rzucania do 10 minut i obniża koszt do 1 Punkt Przygotowania. Furiat zyskuje dodatkowe bonusy zależne od swego Żywiołu.\n Powietrze – Furiat może powtarzać w swojej turze akcje jednego typu. Zwiększa zasięg ruchów o +1/+2/+3.\nPrzywołanie ułatwia przebywanie w obszarze burzy lub wichury, a także na szczytach najwyższych gór.\n Woda – Furiat zyskuje +2 Odporności na Magię. Ataki podstawowe istoty wywołują spowolnienie (1,2), a Pocisk Gniewu wywołuje test na Wytrzymałość celu – jeśli nie zda, cel zostaje spętany. Przywołanie jest łatwiejsze w podwodnych głębinach, w okolicach wirów wodnych, czy w czasie powodzi.\n Ogień – zwiększa obrażenia ataku podstawowego o +2. Istota może zadawać obrażenia kryt. z szansą 15%.\nPrzywołanie ułatwia przebywanie w bezpośredniej okolicy aktywnego wulkanu lub w obszarze pożaru.\n Ziemia – zwiększa Pancerz Furiata o +1, jak również jego Maksymalne Życie o +10. Przywołanie ułatwia przebywanie w masywnych podziemnych korytarzach, sieciach jaskiń.\nTyp: przywołanie\nCzas rzucania: 30 minut\nKoszt: ustawia Energię na 50% wartości maksymalnej na cały czas rzucania, 2 Punkty Przygotowania\nSzansa: pewne",
+      "text": "Przeprowadzasz rytuał, który ma na celu wyzwolenie rozgniewanego Ducha Żywiołu spod dominacji tytanicznych uzurpatorów. Powstały Furiat nie jest bezpośrednio kontrolowany przez Szamana. Furiat nie ma określonego czas przywołania – utrzymuje się do momentu, gdy jego Życie nie spadnie do 0. Żywiołaki tego typu są agresywne w stosunku do istot innych niż żywiołaki tego samego żywiołu. Przebywanie w obszarze odpowiednim dla danego Żywiołu, skraca czas rzucania do 10 minut i obniża koszt do 1 Punkt Przygotowania. Furiat zyskuje dodatkowe bonusy zależne od swego Żywiołu. - Powietrze – Furiat może powtarzać w swojej turze akcje jednego typu. Zwiększa zasięg ruchów o +1/+2/+3. Przywołanie ułatwia przebywanie w obszarze burzy lub wichury, a także na szczytach najwyższych gór. - Woda – Furiat zyskuje +2 Odporności na Magię. Ataki podstawowe istoty wywołują spowolnienie (1,2), a Pocisk Gniewu wywołuje test na Wytrzymałość celu – jeśli nie zda, cel zostaje spętany. Przywołanie jest łatwiejsze w podwodnych głębinach, w okolicach wirów wodnych, czy w czasie powodzi. - Ogień – zwiększa obrażenia ataku podstawowego o +2. Istota może zadawać obrażenia kryt. z szansą 15%. Przywołanie ułatwia przebywanie w bezpośredniej okolicy aktywnego wulkanu lub w obszarze pożaru. - Ziemia – zwiększa Pancerz Furiata o +1, jak również jego Maksymalne Życie o +10. Przywołanie ułatwia przebywanie w masywnych podziemnych korytarzach, sieciach jaskiń.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -1095,7 +1103,7 @@
       "name": "Wyzwolone Żywiołaki",
       "page": 456,
       "parentId": "abilitySchool:ksiega_zmierzchu",
-      "text": "Podwaja czas utrzymywania się wszystkich Żywiołaków. Twoje żywiołaki zyskują +10 maksymalnego Życia.\nZyskujesz możliwość przywołania Żywiołaka na nieokreślony czas (do snu bądź utraty przytomności), jednak zmniejsza to maksymalną Energię o 4 przez cały czas, kiedy istota jest przywołana.",
+      "text": "Podwaja czas utrzymywania się wszystkich Żywiołaków. Twoje żywiołaki zyskują +10 maksymalnego Życia. Zyskujesz możliwość przywołania Żywiołaka na nieokreślony czas (do snu bądź utraty przytomności), jednak zmniejsza to maksymalną Energię o 4 przez cały czas, kiedy istota jest przywołana.",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2
@@ -1106,12 +1114,12 @@
       "name": "Wypiętrzenie",
       "page": 456,
       "parentId": "abilitySchool:ksiega_zmierzchu",
-      "text": "Uderzasz w ziemię lub podłoże wykonane z metalu, nasycając je energią mroku i żywiołów. Wysyłasz falę energii (liczącą się jako pocisk) w linii o długości równej zasięgowi zdolności i szerokości 3 j. (jeśli rzucający jest istotą średnią lub mniejszą) lub 4 j. (jeśli rzucający jest istotą dużą lub większą). Fala uderzeniowa zadaje obrażenia i pozostawia obszar strzaskania, który spowalnia wszystkie istoty, które zaczynają na nim swoją turę.\nNa początku kolejnej tury Szamana obszar ulega nagłemu wypiętrzeniu, zadając wszystkim istotom będącym na nim 2d4 obrażeń prawdziwych natychmiastowych (Cień) i przyciągając istoty o 1d4 j. (średnie lub mniejsze) lub 1 j. (duże) w stronę pierwotnego użycia zdolności przez Szamana. Efekt przyciągnięcia nie działa na istoty bardzo duże lub większe.\nTyp: uderzenie, pocisk, spowolnienie (2,1), natychmiastowe\nObrażenia (pierwotne): 2d8+1/20 STR + 1/20 SPT (fizyczne)\nKoszt: 10 Energii\nCzas rzucania: 0,5 tury\nZasięg: 5+1/20 STR + 1/20 SPT\nSzansa: UM",
+      "text": "Uderzasz w ziemię lub podłoże wykonane z metalu, nasycając je energią mroku i żywiołów. Wysyłasz falę energii (liczącą się jako pocisk) w linii o długości równej zasięgowi zdolności i szerokości 3 j. (jeśli rzucający jest istotą średnią lub mniejszą) lub 4 j. (jeśli rzucający jest istotą dużą lub większą). Fala uderzeniowa zadaje obrażenia i pozostawia obszar strzaskania, który spowalnia wszystkie istoty, które zaczynają na nim swoją turę. Na początku kolejnej tury Szamana obszar ulega nagłemu wypiętrzeniu, zadając wszystkim istotom będącym na nim 2d4 obrażeń prawdziwych natychmiastowych (Cień) i przyciągając istoty o 1d4 j. (średnie lub mniejsze) lub 1 j. (duże) w stronę pierwotnego użycia zdolności przez Szamana. Efekt przyciągnięcia nie działa na istoty bardzo duże lub większe.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
       "fields": {
-        "Typ": "uderzenie, pocisk, spowolnienie (2,1), natychmiastowe",
+        "Typ": "uderzenie, pocisk, spowolnienie (2,1), natychmiastowe Obrażenia (pierwotne): 2d8+1/20 STR + 1/20 SPT (fizyczne)",
         "Obrażenia (pierwotne)": "2d8+1/20 STR + 1/20 SPT (fizyczne)",
         "Koszt": "10 Energii",
         "Czas rzucania": "0,5 tury",
@@ -1135,7 +1143,7 @@
       "kind": "abilitySchool",
       "name": "KSIĘGA ZAKLINANIA",
       "page": 457,
-      "text": " Zaklęcie przedmiotu wymaga 0,5 godziny pracy. Szansa na sukces tej akcji jest pewna.\n Zaklęcie danego kręgu powoduje, że przedmiot zaczyna liczyć się jako przedmiot konkretnej rzadkości\n\n(o ile nie posiada większej): Kręgu I – przedmiot magiczny, Kręgu II – artefakt, Kręgu III – relikt.\n Niektóre zaklęcia ograniczone są do konkretnego rodzaju przedmiotu, wskazanego w nazwie. Jeśli w\n\nnazwie Zaklęcia nie pojawia się nazwa konkretnego ekwipunku, można użyć go na dowolnym elemencie ekwipunku.\n Jeden element ekwipunku może dzierżyć na sobie tylko 1 rodzaj wzmocnienia z „Księgi Zaklinania” oraz jego ulepszenia w kolejnych kręgach (bonusy wówczas kumulują się). Rzucenie innego rodzaju zaklęcia na ten sam fragment ekwipunku powoduje zniszczenie poprzedniego wzmocnienia bez rekompensaty składników potrzebnych do jego rzucenia. Wyjątkiem są Nad-zaklęcia, które nie powodują usunięcia poprzedniego wzmocnienia.\n Kiedy zaklęcie ma zwiększyć statystykę, nie może zwiększyć WS czy BS (chyba, że w opisie zaznaczono inaczej).\n Jeśli zaklęcie zwiększa losową statystykę, wykonujesz rzut 1d9 (z WS i BS, gdzie 1 to WS a 9 to CHA;\nwedług kolejności na karcie postaci) lub 1d7 (bez WS i BS, gdzie 1 to STR a 7 to CHA).\n\nKRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego]"
+      "text": "- Zaklęcie przedmiotu wymaga 0,5 godziny pracy. Szansa na sukces tej akcji jest pewna.\n- Zaklęcie danego kręgu powoduje, że przedmiot zaczyna liczyć się jako przedmiot konkretnej rzadkości\n\n(o ile nie posiada większej): Kręgu I – przedmiot magiczny, Kręgu II – artefakt, Kręgu III – relikt.\n- Niektóre zaklęcia ograniczone są do konkretnego rodzaju przedmiotu, wskazanego w nazwie. Jeśli w\n\nnazwie Zaklęcia nie pojawia się nazwa konkretnego ekwipunku, można użyć go na dowolnym elemencie ekwipunku.\n- Jeden element ekwipunku może dzierżyć na sobie tylko 1 rodzaj wzmocnienia z „Księgi Zaklinania” oraz jego ulepszenia w kolejnych kręgach (bonusy wówczas kumulują się). Rzucenie innego rodzaju zaklęcia na ten sam fragment ekwipunku powoduje zniszczenie poprzedniego wzmocnienia bez rekompensaty składników potrzebnych do jego rzucenia. Wyjątkiem są Nad-zaklęcia, które nie powodują usunięcia poprzedniego wzmocnienia.\n- Kiedy zaklęcie ma zwiększyć statystykę, nie może zwiększyć WS czy BS (chyba, że w opisie zaznaczono inaczej).\n- Jeśli zaklęcie zwiększa losową statystykę, wykonujesz rzut 1d9 (z WS i BS, gdzie 1 to WS a 9 to CHA; według kolejności na karcie postaci) lub 1d7 (bez WS i BS, gdzie 1 to STR a 7 to CHA).\n\nKRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego]"
     },
     {
       "id": "ability:ksiega_zaklinania:magia_plynaca_przez_palce",
@@ -1143,12 +1151,13 @@
       "name": "Magia płynąca przez palce",
       "page": 457,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "[Brak kosztu PU; Wymagania: umiejętność podstawowa: „Mistycyzm (2)”]\nZaklinacz ma do czynienia z wieloma komponentami oraz magią z przeróżnych źródeł o zmiennej mocy. Samo nauczenie się korzystania z takich zasobów sprawia, że umysł i umiejętności manipulacji magią Zaklinacza rosną wraz z doświadczeniem w swoim fachu.",
+      "text": "Zaklinacz ma do czynienia z wieloma komponentami oraz magią z przeróżnych źródeł o zmiennej mocy. Samo nauczenie się korzystania z takich zasobów sprawia, że umysł i umiejętności manipulacji magią Zaklinacza rosną wraz z doświadczeniem w swoim fachu.",
       "activation": "zadanie",
       "circle": 1,
       "requirements": [
         "umiejętność podstawowa: „Mistycyzm (2)”"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:ksiega_zaklinania:zaklinacz_adept",
@@ -1156,12 +1165,12 @@
       "name": "Zaklinacz: Adept",
       "page": 457,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Zadanie (!): Wydaj 3 PU na zdolności z księgi Zaklinania.\nNagroda (?): +2 Maksymalnej Energii",
+      "text": "",
       "activation": "zadanie",
       "circle": 1,
-      "fields": {
-        "Zadanie (!)": "Wydaj 3 PU na zdolności z księgi Zaklinania.",
-        "Nagroda (?)": "+2 Maksymalnej Energii"
+      "quest": {
+        "task": "Wydaj 3 PU na zdolności z księgi Zaklinania.",
+        "reward": "+2 Maksymalnej Energii"
       }
     },
     {
@@ -1170,12 +1179,12 @@
       "name": "Zaklinacz: Ekspert",
       "page": 457,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Zadanie (!): Wydaj 5 PU na zdolności z księgi Zaklinania.\nNagroda (?): +5 do szansy na „Koncentrację”, +5 do szansy na „Mistycyzm”",
+      "text": "",
       "activation": "zadanie",
       "circle": 1,
-      "fields": {
-        "Zadanie (!)": "Wydaj 5 PU na zdolności z księgi Zaklinania.",
-        "Nagroda (?)": "+5 do szansy na „Koncentrację”, +5 do szansy na „Mistycyzm”"
+      "quest": {
+        "task": "Wydaj 5 PU na zdolności z księgi Zaklinania.",
+        "reward": "+5 do szansy na „Koncentrację”, +5 do szansy na „Mistycyzm”"
       }
     },
     {
@@ -1184,12 +1193,12 @@
       "name": "Zaklinacz: Mistrz",
       "page": 457,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Zadanie (!): Wydaj 8 PU na zdolności z księgi Zaklinania.\nNagroda (?): Wybierz jedno: +5 INT lub +5 SPT",
+      "text": "",
       "activation": "zadanie",
       "circle": 1,
-      "fields": {
-        "Zadanie (!)": "Wydaj 8 PU na zdolności z księgi Zaklinania.",
-        "Nagroda (?)": "Wybierz jedno: +5 INT lub +5 SPT"
+      "quest": {
+        "task": "Wydaj 8 PU na zdolności z księgi Zaklinania.",
+        "reward": "Wybierz jedno: +5 INT lub +5 SPT"
       }
     },
     {
@@ -1198,15 +1207,15 @@
       "name": "Zaklinacz: Legenda",
       "page": 457,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "[Wymagania: Poziom 15]\n\nZadanie (!): Wydaj 10 PU na zdolności z księgi Zaklinania.\nNagroda (?): Przy rzucie na „Mistycyzm” rzucasz dwukrotnie i wybierasz lepszy wynik. +1 Odporności na\nMagię",
+      "text": "",
       "activation": "zadanie",
       "circle": 1,
       "requirements": [
         "Poziom 15"
       ],
-      "fields": {
-        "Zadanie (!)": "Wydaj 10 PU na zdolności z księgi Zaklinania.",
-        "Nagroda (?)": "Przy rzucie na „Mistycyzm” rzucasz dwukrotnie i wybierasz lepszy wynik. +1 Odporności na"
+      "quest": {
+        "task": "Wydaj 10 PU na zdolności z księgi Zaklinania.",
+        "reward": "Przy rzucie na „Mistycyzm” rzucasz dwukrotnie i wybierasz lepszy wynik. +1 Odporności na Magię"
       }
     },
     {
@@ -1225,7 +1234,7 @@
       "name": "Zaklęcie: Rozwój",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył;\nEfekt: Zwiększa losową statystykę o 2.",
+      "text": "Koszt: 3x Magiczny Pył; Efekt: Zwiększa losową statystykę o 2.",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył;",
@@ -1241,7 +1250,7 @@
       "name": "Zaklęcie: Siła Ziemi",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Korzeń Ziemny\nEfekt: +1 Energii [maksymalnej]",
+      "text": "Koszt: 3x Magiczny Pył, 1x Korzeń Ziemny Efekt: +1 Energii [maksymalnej]",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Korzeń Ziemny",
@@ -1258,7 +1267,7 @@
       "name": "Zaklęcie: Ziołowa siła",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Korzeń Ziemny, 1x Korzeń Życiodajny\nEfekt: +2 Życia [maksymalnego]",
+      "text": "Koszt: 3x Magiczny Pył, 1x Korzeń Ziemny, 1x Korzeń Życiodajny Efekt: +2 Życia [maksymalnego]",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Korzeń Ziemny, 1x Korzeń Życiodajny",
@@ -1276,7 +1285,7 @@
       "name": "Zaklęcie broni: Eter",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Ziele Pokoju\nEfekt: sukces akcji zwiększa szansę na sukces kolejnej akcji o 5.",
+      "text": "Koszt: 3x Magiczny Pył, 1x Ziele Pokoju Efekt: sukces akcji zwiększa szansę na sukces kolejnej akcji o 5.",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Ziele Pokoju",
@@ -1293,7 +1302,7 @@
       "name": "Zaklęcie peleryny: Ukrycie",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Korzeń Ziemny\nEfekt: +3 do „Ukrycia”, +5 do „Kuglarstwa”, +1 AGY",
+      "text": "Koszt: 3x Magiczny Pył, 1x Korzeń Ziemny Efekt: +3 do „Ukrycia”, +5 do „Kuglarstwa”, +1 AGY",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Korzeń Ziemny",
@@ -1310,11 +1319,11 @@
       "name": "Zaklęcie pancerza: Wytrzymałość Kypari",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Kryształ Kypari [70 srebra]\nEfekt: kiedy masz otrzymać obrażenia krytyczne, twój pancerz zwiększa się o 2 do początku twojej następnej tury [efekt nie może się kumulować].",
+      "text": "Koszt: 3x Magiczny Pył, 1x Kryształ Kypari [70 srebra] Efekt: kiedy masz otrzymać obrażenia krytyczne, twój pancerz zwiększa się o 2 do początku twojej następnej tury [efekt nie może się kumulować].",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Kryształ Kypari [70 srebra]",
-        "Efekt": "kiedy masz otrzymać obrażenia krytyczne, twój pancerz zwiększa się o 2 do początku twojej następnej"
+        "Efekt": "kiedy masz otrzymać obrażenia krytyczne, twój pancerz zwiększa się o 2 do początku twojej następnej tury [efekt nie może się kumulować]."
       },
       "ingredients": [
         "3x Magiczny Pył",
@@ -1327,7 +1336,7 @@
       "name": "Zaklęcie broni: Przypływ mocy",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 3x Magiczny Pył, 1x Felwzrost\nEfekt: utrata przytomności lub śmierć wroga w promieniu 10 j. regeneruje 1 punkt Energii.",
+      "text": "Koszt: 3x Magiczny Pył, 1x Felwzrost Efekt: utrata przytomności lub śmierć wroga w promieniu 10 j. regeneruje 1 punkt Energii.",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Felwzrost",
@@ -1344,7 +1353,7 @@
       "name": "Zaklęcie: Dalszy Rozwój",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Wymagania przedmiotu: „Zaklęcie: Rozwój”;\nKoszt: 2x Magiczny Kryształ, 2x Magiczny Pył;\nEfekt: Zwiększa losową statystykę o 2.",
+      "text": "Wymagania przedmiotu: „Zaklęcie: Rozwój”;",
       "category": "zaklęcie",
       "fields": {
         "Wymagania przedmiotu": "„Zaklęcie: Rozwój”;",
@@ -1362,7 +1371,7 @@
       "name": "Zaklęcie: Moc Ziemi",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Wymagania przedmiotu: „Zaklęcie: Siła Ziemi”;\nKoszt: 2x Magiczny Kryształ, 1x Korzeń Ziemny, 1x Płatki Marzeń\nEfekt: +2 Energii [maksymalnej]",
+      "text": "Wymagania przedmiotu: „Zaklęcie: Siła Ziemi”;",
       "category": "zaklęcie",
       "fields": {
         "Wymagania przedmiotu": "„Zaklęcie: Siła Ziemi”;",
@@ -1381,7 +1390,7 @@
       "name": "Zaklęcie: Ziołowa Moc",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Wymagania przedmiotu: „Zaklęcie: Ziołowa Siła”;\nKoszt: 2x Magiczny Kryształ, 1x Dziki Żelaznokwiat, 1x Korzeń Życiodajny, 1x Zioło Pokoju\nEfekt: +2 Życia [maksymalnego]",
+      "text": "Wymagania przedmiotu: „Zaklęcie: Ziołowa Siła”;",
       "category": "zaklęcie",
       "fields": {
         "Wymagania przedmiotu": "„Zaklęcie: Ziołowa Siła”;",
@@ -1401,7 +1410,7 @@
       "name": "Zaklęcie peleryny: Niewidka",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Wymagania przedmiotu: „Zaklęcie peleryny: Ukrycie”\nKoszt: 2x Magiczny Kryształ, 1x Korzeń Ziemny, 1x Krew Królów\nEfekt: +3 do „Ukrycia”, +5 do „Kuglarstwa”, +1 AGY",
+      "text": "Wymagania przedmiotu: „Zaklęcie peleryny: Ukrycie”",
       "category": "zaklęcie",
       "fields": {
         "Wymagania przedmiotu": "„Zaklęcie peleryny: Ukrycie”",
@@ -1420,11 +1429,11 @@
       "name": "Zaklęcie broni: Rozbicie",
       "page": 458,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Koszt: 2x Magiczny Kryształ, 1x Róg Wrzośca\nEfekt: +1% na trafienie krytyczne. Skuteczne trafienie krytyczne bronią (wykonano rzut na obrażenia) zmniejsza pancerz celu o 1 na 2 tury (użytkownika broni). Efekt nie kumuluje się.",
+      "text": "Koszt: 2x Magiczny Kryształ, 1x Róg Wrzośca Efekt: +1% na trafienie krytyczne. Skuteczne trafienie krytyczne bronią (wykonano rzut na obrażenia) zmniejsza pancerz celu o 1 na 2 tury (użytkownika broni). Efekt nie kumuluje się.",
       "category": "zaklęcie",
       "fields": {
         "Koszt": "2x Magiczny Kryształ, 1x Róg Wrzośca",
-        "Efekt": "+1% na trafienie krytyczne. Skuteczne trafienie krytyczne bronią (wykonano rzut na obrażenia)"
+        "Efekt": "+1% na trafienie krytyczne. Skuteczne trafienie krytyczne bronią (wykonano rzut na obrażenia) zmniejsza pancerz celu o 1 na 2 tury (użytkownika broni). Efekt nie kumuluje się."
       },
       "ingredients": [
         "2x Magiczny Kryształ",
@@ -1437,13 +1446,13 @@
       "name": "Istota Wszechrzeczy",
       "page": 459,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Zadanie (!): zniszcz artefakt i posiądź Serce Magii\nNagroda (?): możesz wybierać, jaką statystykę nadadzą przedmiotowi twoje zaklęcia Zaklinania, które zapewniają bonus do losowej statystyki. Otrzymujesz dodatkowo na stałe +3 SPT lub +3 INT.",
+      "text": "",
       "activation": "zadanie",
       "circle": 3,
       "puCost": 2,
-      "fields": {
-        "Zadanie (!)": "zniszcz artefakt i posiądź Serce Magii",
-        "Nagroda (?)": "możesz wybierać, jaką statystykę nadadzą przedmiotowi twoje zaklęcia Zaklinania, które"
+      "quest": {
+        "task": "zniszcz artefakt i posiądź Serce Magii",
+        "reward": "możesz wybierać, jaką statystykę nadadzą przedmiotowi twoje zaklęcia Zaklinania, które zapewniają bonus do losowej statystyki. Otrzymujesz dodatkowo na stałe +3 SPT lub +3 INT."
       }
     },
     {
@@ -1452,13 +1461,13 @@
       "name": "Mistrzostwo magicznego fachu",
       "page": 459,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Zadanie (!): Zaklnij 5 przedmiotów oraz odczaruj 5 przedmiotów.\nNagroda (?): Twoje eksperckie, magiczne ręce umieją efektywniej wykorzystać zasoby. Masz szansę na zużycie 1\nMagicznego Pyłu/Magicznego kryształu mniej przy zaklinaniu, oraz na otrzymanie 1 więcej przy odczarowywaniu. Szansa wynosi INT+10 %.",
+      "text": "",
       "activation": "zadanie",
       "circle": 3,
       "puCost": 1,
-      "fields": {
-        "Zadanie (!)": "Zaklnij 5 przedmiotów oraz odczaruj 5 przedmiotów.",
-        "Nagroda (?)": "Twoje eksperckie, magiczne ręce umieją efektywniej wykorzystać zasoby. Masz szansę na zużycie 1"
+      "quest": {
+        "task": "Zaklnij 5 przedmiotów oraz odczaruj 5 przedmiotów.",
+        "reward": "Twoje eksperckie, magiczne ręce umieją efektywniej wykorzystać zasoby. Masz szansę na zużycie 1 Magicznego Pyłu/Magicznego kryształu mniej przy zaklinaniu, oraz na otrzymanie 1 więcej przy odczarowywaniu. Szansa wynosi INT+10 %."
       }
     },
     {
@@ -1467,7 +1476,7 @@
       "name": "Zaklęcie: Największy Rozwój",
       "page": 459,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Wymagania: „Zaklęcie pancerza: Dalszy Rozwój”\nKoszt: 3x Magiczny Kryształ; 1x magiczny pył\nEfekt: Zwiększa losową statystykę o 2. Musisz wybrać statystykę, której nie daje jeszcze zaklinany przedmiot.",
+      "text": "Wymagania: „Zaklęcie pancerza: Dalszy Rozwój” Koszt: 3x Magiczny Kryształ; 1x magiczny pył Efekt: Zwiększa losową statystykę o 2. Musisz wybrać statystykę, której nie daje jeszcze zaklinany przedmiot.",
       "category": "zaklęcie",
       "puCost": 2,
       "fields": {
@@ -1486,7 +1495,7 @@
       "name": "Zaklęcie: Wszechpotęga Ziemi",
       "page": 459,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Wymagania przedmiotu: „Zaklęcie pancerza: Moc Ziemi”;\nKoszt: 3x Magiczny Kryształ, 3x Korzeń Ziemny, 1x Płatki Marzeń\nEfekt: +2 Energii [maksymalnej]",
+      "text": "Wymagania przedmiotu: „Zaklęcie pancerza: Moc Ziemi”;",
       "category": "zaklęcie",
       "puCost": 1,
       "fields": {
@@ -1506,7 +1515,7 @@
       "name": "Zaklęcie: Ziołowa Wszechpotęga",
       "page": 459,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Wymagania przedmiotu: „Zaklęcie: Ziołowa Siła”;\nKoszt: 3x Magiczny Kryształ, 1x Dziki Żelaznokwiat, 3x Korzeń Życiodajny, 1x Zioło Pokoju\nEfekt: +3 Życia [maksymalnego]",
+      "text": "Wymagania przedmiotu: „Zaklęcie: Ziołowa Siła”;",
       "category": "zaklęcie",
       "puCost": 1,
       "fields": {
@@ -1527,13 +1536,13 @@
       "name": "Zaklęcie peleryny: Niewidzialność",
       "page": 459,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Wymagania przedmiotu: „Zaklęcie peleryny: Niewidka”\nKoszt: 3x Magiczny Kryształ, 1x Korzeń Ziemny, 2x Krew Królów, 1x Słoneczna Trawa;\nEfekt: +1 AGY, możesz za 0,5 tury natychmiastowo wejść w Ukrycie magiczne na 5 tur/30 sekund. Można użyć raz na godzinę.",
+      "text": "Wymagania przedmiotu: „Zaklęcie peleryny: Niewidka”",
       "category": "zaklęcie",
       "puCost": 1,
       "fields": {
         "Wymagania przedmiotu": "„Zaklęcie peleryny: Niewidka”",
         "Koszt": "3x Magiczny Kryształ, 1x Korzeń Ziemny, 2x Krew Królów, 1x Słoneczna Trawa;",
-        "Efekt": "+1 AGY, możesz za 0,5 tury natychmiastowo wejść w Ukrycie magiczne na 5 tur/30 sekund. Można użyć"
+        "Efekt": "+1 AGY, możesz za 0,5 tury natychmiastowo wejść w Ukrycie magiczne na 5 tur/30 sekund. Można użyć raz na godzinę."
       },
       "ingredients": [
         "3x Magiczny Kryształ",
@@ -1548,11 +1557,11 @@
       "name": "Nad-zaklęcie: Puls Esencji Świata",
       "page": 459,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Potężne zaklęcie, korzystające z energii samej tytanicznej esencji śpiącej pod powierzchnią Azeroth. Efekt zależny jest od elementu ekwipunku na jakim jest użyte. Wymaga Azerytu, który jest niesamowicie rzadkim minerałem. Można zakląć ekwipunek dowolnej rzadkości, nie niszcząc poprzedniego wzmocnienia. Zaklęcie powoduje zmianę rzadkości przedmiotu na „Relikt”.\nKoszt: 1x Serce Magii, 2x Azeryt, 2x Złoty Kolec\nEfekt [broń do walki wręcz]: trzymający otrzymuje bonus +1 do wszystkich statystyk (łącznie z WS i BS).\nMożesz aktywować moc świata w broni, by na twoje 3 najbliższe tury broń rozbłysnęła świetlistym powidokiem, umożliwiając wykonywanie ataków podstawowych tą bronią w cele w zasięgu do 4j. (o ile między wami nie znajduje się żadna istota średnia lub większa).\nEfekt [broń do walki zasięgowej]: trzymający otrzymuje bonus +1 do wszystkich statystyk (łącznie z WS i BS).\nMożesz aktywować moc świata w broni, by na twoje 3 najbliższe tury broń rozbłysnęła świetlistym powidokiem, powodując, że każdy oddany strzał podstawowy tą bronią będzie miał Przebicie (1) zadające obrażenia magiczne [Światło, Natura] o wartości połowy obrażeń strzału.\nEfekt [pancerz]: Moc świata zapewnia dodatkowe 0,25 pancerza, oraz +1 do wybranej cechy (o ile bonus do tej statystyki zapewniany przez ekwipunek nie przekracza +3).\nEfekt [tarcza]: Zapewnia 0,5 pancerza. Rzut na blok w zakresie 01-05 zwiększa szansę na blok o 5% do początku twojej kolejnej tury.\nEfekt [przedmiot trzymany nie będący bronią]: Zwiększa UM o 5. Rzuty 92 i 93 na sukces zdolności nie liczą się już jako pewna porażka.\nEfekt [peleryna i „inne”]: Zapewnia +1 do dwóch wybranych cech (łącznie z BS i WS, o ile bonus do tej statystyki zapewniany przez ekwipunek nie przekracza +3). Efekty leczące istotę noszącą przedmiot zwiększone są o 1.",
+      "text": "Potężne zaklęcie, korzystające z energii samej tytanicznej esencji śpiącej pod powierzchnią Azeroth. Efekt zależny jest od elementu ekwipunku na jakim jest użyte. Wymaga Azerytu, który jest niesamowicie rzadkim minerałem. Można zakląć ekwipunek dowolnej rzadkości, nie niszcząc poprzedniego wzmocnienia. Zaklęcie powoduje zmianę rzadkości przedmiotu na „Relikt”.",
       "category": "zaklęcie",
       "puCost": 3,
       "fields": {
-        "Koszt": "1x Serce Magii, 2x Azeryt, 2x Złoty Kolec"
+        "Koszt": "1x Serce Magii, 2x Azeryt, 2x Złoty Kolec Efekt [broń do walki wręcz]: trzymający otrzymuje bonus +1 do wszystkich statystyk (łącznie z WS i BS). Możesz aktywować moc świata w broni, by na twoje 3 najbliższe tury broń rozbłysnęła świetlistym powidokiem, umożliwiając wykonywanie ataków podstawowych tą bronią w cele w zasięgu do 4j. (o ile między wami nie znajduje się żadna istota średnia lub większa). Efekt [broń do walki zasięgowej]: trzymający otrzymuje bonus +1 do wszystkich statystyk (łącznie z WS i BS). Możesz aktywować moc świata w broni, by na twoje 3 najbliższe tury broń rozbłysnęła świetlistym powidokiem, powodując, że każdy oddany strzał podstawowy tą bronią będzie miał Przebicie (1) zadające obrażenia magiczne [Światło, Natura] o wartości połowy obrażeń strzału. Efekt [pancerz]: Moc świata zapewnia dodatkowe 0,25 pancerza, oraz +1 do wybranej cechy (o ile bonus do tej statystyki zapewniany przez ekwipunek nie przekracza +3). Efekt [tarcza]: Zapewnia 0,5 pancerza. Rzut na blok w zakresie 01-05 zwiększa szansę na blok o 5% do początku twojej kolejnej tury. Efekt [przedmiot trzymany nie będący bronią]: Zwiększa UM o 5. Rzuty 92 i 93 na sukces zdolności nie liczą się już jako pewna porażka. Efekt [peleryna i „inne”]: Zapewnia +1 do dwóch wybranych cech (łącznie z BS i WS, o ile bonus do tej statystyki zapewniany przez ekwipunek nie przekracza +3). Efekty leczące istotę noszącą przedmiot zwiększone są o 1."
       },
       "ingredients": [
         "1x Serce Magii",
@@ -1566,11 +1575,12 @@
       "name": "Nad-zaklęcie: Rozerwanie Mocy Fel",
       "page": 460,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Potężne zaklęcie, korzystające z krwi potężnych demonów z legendarnej planety Argus. Efekt zależny jest od elementu ekwipunku na jakim jest użyte. Można zakląć ekwipunek dowolnej rzadkości, nie niszcząc poprzedniego wzmocnienia. Zaklęcie powoduje zmianę rzadkości przedmiotu na „Relikt”.\nKoszt: 1x Serce Magii, 2x Fiolka z krwią Eredara, 2x Złoty Kolec\nEfekt [broń]: przy skutecznym ataku (wykonano rzut na obrażenia), zadaje celowi dodatkowo 1d4 obrażeń prawdziwych, jednak posiadacz broni również otrzymuje równowartość obrażeń prawdziwych z tego efektu.\nEfekt [pancerz]: na koniec każdej tury walki otrzymujesz 1 obrażeń prawdziwych, następnie otrzymujesz 1d4+1\nOsłony.\nEfekt [tarcza]: skuteczny blok powoduje wybuch energii Fel na rozbłysku wokół posiadacza tarczy, zadający obrażenia prawdziwe, zależne od poziomu postaci wykonującej blok, zadaje jednak 1 obrażeń prawdziwych dzierżącemu tarczę.\nObrażenia:\n\nPoziom 1-5: 1d4\nPoziom 6-10: 1d6\nPoziom 11-15: 1d8\nPoziom 16-20: 1d10\nPoziom 21-25: 1d12\nEfekt [przedmiot trzymany nie będący bronią]: dopóki trzymasz przedmiot, możesz używać zdolności Czarnoksiężnika „Zaczerpnięcie Życia”. Jeśli już ją posiadasz, zwiększa generację Energii z tej zdolności o 1.\nEfekt [peleryna i „inne”]: nosząc przedmiot, posiadasz Ochronę (10), lecz otrzymujesz na koniec każdej tury walki 1d4-1 obrażeń prawdziwych.",
+      "text": "Potężne zaklęcie, korzystające z krwi potężnych demonów z legendarnej planety Argus. Efekt zależny jest od elementu ekwipunku na jakim jest użyte. Można zakląć ekwipunek dowolnej rzadkości, nie niszcząc poprzedniego wzmocnienia. Zaklęcie powoduje zmianę rzadkości przedmiotu na „Relikt”.",
       "category": "zaklęcie",
       "puCost": 3,
       "fields": {
-        "Koszt": "1x Serce Magii, 2x Fiolka z krwią Eredara, 2x Złoty Kolec"
+        "Koszt": "1x Serce Magii, 2x Fiolka z krwią Eredara, 2x Złoty Kolec Efekt [broń]: przy skutecznym ataku (wykonano rzut na obrażenia), zadaje celowi dodatkowo 1d4 obrażeń prawdziwych, jednak posiadacz broni również otrzymuje równowartość obrażeń prawdziwych z tego efektu. Efekt [pancerz]: na koniec każdej tury walki otrzymujesz 1 obrażeń prawdziwych, następnie otrzymujesz 1d4+1 Osłony. Efekt [tarcza]: skuteczny blok powoduje wybuch energii Fel na rozbłysku wokół posiadacza tarczy, zadający obrażenia prawdziwe, zależne od poziomu postaci wykonującej blok, zadaje jednak 1 obrażeń prawdziwych dzierżącemu tarczę.",
+        "Obrażenia": "Poziom 1-5: 1d4 Poziom 6-10: 1d6 Poziom 11-15: 1d8 Poziom 16-20: 1d10 Poziom 21-25: 1d12 Efekt [przedmiot trzymany nie będący bronią]: dopóki trzymasz przedmiot, możesz używać zdolności Czarnoksiężnika „Zaczerpnięcie Życia”. Jeśli już ją posiadasz, zwiększa generację Energii z tej zdolności o 1. Efekt [peleryna i „inne”]: nosząc przedmiot, posiadasz Ochronę (10), lecz otrzymujesz na koniec każdej tury walki 1d4-1 obrażeń prawdziwych."
       },
       "ingredients": [
         "1x Serce Magii",
@@ -1584,11 +1594,11 @@
       "name": "Nad-zaklęcie: Objęcia Natury",
       "page": 460,
       "parentId": "abilitySchool:ksiega_zaklinania",
-      "text": "Potężne zaklęcie, wykorzystujące esencję samej przyrody, dzięki mocy zielonych smoków – opiekunów natury na Azeroth. Efekt zależny jest od elementu ekwipunku na jakim jest użyte. Można zakląć ekwipunek dowolnej rzadkości, nie niszcząc poprzedniego wzmocnienia. Zaklęcie powoduje zmianę rzadkości przedmiotu na „Relikt”.\nKoszt: 1x Serce Magii, 1x łuska zielonego smoka, 1x Płatki Marzeń, 1x Słoneczna Trawa, 1x Lisi Kwiat, 1x\nKrólewski Mago-Kwiat, 1 Sine Ziele\nEfekt [broń]: jeśli wykonasz trafienie krytyczne, możesz zamiast pomnożyć obrażenia, podjąć się próby chwilowego uśpienia go – wykonuje test na Uśpienie (10). Po uśpieniu, cel staje się odporny na ten efekt na kolejne 4 tury.\nEfekt [pancerz]: przy otrzymaniu trafienia krytycznego, możesz sprawić by obrażenia nie zostały pomnożone, oraz odzyskujesz 1d4 Życia. Efektu można użyć raz na 6 tur. [dodatkowe elementy pancerza wzmacniają efekt, skracając czas odnowienia o 1 turę oraz zwiększając leczenie o +1 za każdy element]\nEfekt [tarcza]: przed rzutem na blok, możesz wybrać by rzucać dwukrotnie i wybrać lepszy wynik (może aktywować się raz na kolejkę inicjatywy). Skuteczny blok trafienia krytycznego resetuje ten limit.\nEfekt [przedmiot trzymany niebędący bronią]: dopóki trzymasz przedmiot, możesz używać zdolności „Orzeźwienie” druida. Jeśli już ją posiadałeś, skraca czas odnowienia tej zdolności o turę.\nEfekt [peleryna i „inne”]: możesz wydać 4 Energii, by wykonać nadliczbową reakcję, z bonusem +5 do szansy.\nMożna użyć raz na kolejkę inicjatywy. [dodatkowe elementy ekwipunku dodają dodatkowe użycie]",
+      "text": "Potężne zaklęcie, wykorzystujące esencję samej przyrody, dzięki mocy zielonych smoków – opiekunów natury na Azeroth. Efekt zależny jest od elementu ekwipunku na jakim jest użyte. Można zakląć ekwipunek dowolnej rzadkości, nie niszcząc poprzedniego wzmocnienia. Zaklęcie powoduje zmianę rzadkości przedmiotu na „Relikt”.",
       "category": "zaklęcie",
       "puCost": 3,
       "fields": {
-        "Koszt": "1x Serce Magii, 1x łuska zielonego smoka, 1x Płatki Marzeń, 1x Słoneczna Trawa, 1x Lisi Kwiat, 1x"
+        "Koszt": "1x Serce Magii, 1x łuska zielonego smoka, 1x Płatki Marzeń, 1x Słoneczna Trawa, 1x Lisi Kwiat, 1x Królewski Mago-Kwiat, 1 Sine Ziele Efekt [broń]: jeśli wykonasz trafienie krytyczne, możesz zamiast pomnożyć obrażenia, podjąć się próby chwilowego uśpienia go – wykonuje test na Uśpienie (10). Po uśpieniu, cel staje się odporny na ten efekt na kolejne 4 tury. Efekt [pancerz]: przy otrzymaniu trafienia krytycznego, możesz sprawić by obrażenia nie zostały pomnożone, oraz odzyskujesz 1d4 Życia. Efektu można użyć raz na 6 tur. [dodatkowe elementy pancerza wzmacniają efekt, skracając czas odnowienia o 1 turę oraz zwiększając leczenie o +1 za każdy element] Efekt [tarcza]: przed rzutem na blok, możesz wybrać by rzucać dwukrotnie i wybrać lepszy wynik (może aktywować się raz na kolejkę inicjatywy). Skuteczny blok trafienia krytycznego resetuje ten limit. Efekt [przedmiot trzymany niebędący bronią]: dopóki trzymasz przedmiot, możesz używać zdolności „Orzeźwienie” druida. Jeśli już ją posiadałeś, skraca czas odnowienia tej zdolności o turę. Efekt [peleryna i „inne”]: możesz wydać 4 Energii, by wykonać nadliczbową reakcję, z bonusem +5 do szansy. Można użyć raz na kolejkę inicjatywy. [dodatkowe elementy ekwipunku dodają dodatkowe użycie]"
       },
       "ingredients": [
         "1x Serce Magii",
@@ -1673,7 +1683,7 @@
       "name": "Szlachetny jak borowik",
       "page": 453,
       "parentId": "talentTier:druid:grzybomanta:5",
-      "text": "zwiększa Odwagę Grzybomanty o +10. Postać otrzymuje +4 PU\ndo wydania na umiejętności podstawowe, których bazową Cechą jest/może być Charyzma.\n\nPOZIOM 10",
+      "text": "zwiększa Odwagę Grzybomanty o +10. Postać otrzymuje +4 PU do wydania na umiejętności podstawowe, których bazową Cechą jest/może być Charyzma.\n\nPOZIOM 10",
       "classId": "class:druid",
       "level": 5,
       "activation": "pasywna"
@@ -1684,7 +1694,7 @@
       "name": "Mędrzec Grzybni",
       "page": 453,
       "parentId": "talentTier:druid:grzybomanta:10",
-      "text": "pozwala na wykupienie zdolności III Kręgu z Księgi Grzybomanty.\nZwiększa szansę na sukces wszystkich zdolności z tej księgi o 5.\n\nPOZIOM 15",
+      "text": "pozwala na wykupienie zdolności III Kręgu z Księgi Grzybomanty. Zwiększa szansę na sukces wszystkich zdolności z tej księgi o 5.\n\nPOZIOM 15",
       "classId": "class:druid",
       "level": 10,
       "activation": "pasywna"
@@ -1695,7 +1705,7 @@
       "name": "Prawdziwy jak prawdziwek",
       "page": 453,
       "parentId": "talentTier:druid:grzybomanta:15",
-      "text": "zdolność „Grzybowa Nova” zadaje od teraz obrażenia prawdziwe. Istota, która ma wykonać rzut na „Wytrzymałość” wobec tej zdolności, otrzymuje karę -10\ndo tego testu. Można wybrać, by zdolność obejmowała jedynie wybrane cele na obszarze rozbłysku.\n\nPOZIOM 20",
+      "text": "zdolność „Grzybowa Nova” zadaje od teraz obrażenia prawdziwe. Istota, która ma wykonać rzut na „Wytrzymałość” wobec tej zdolności, otrzymuje karę -10 do tego testu. Można wybrać, by zdolność obejmowała jedynie wybrane cele na obszarze rozbłysku.\n\nPOZIOM 20",
       "classId": "class:druid",
       "level": 15,
       "activation": "pasywna"
@@ -1706,15 +1716,15 @@
       "name": "Trujący jak Muchomor",
       "page": 453,
       "parentId": "talentTier:druid:grzybomanta:20",
-      "text": "Efekt pasywny: ataki podstawowe i zdolności typu „Uderzenie”, które zadają obrażenia Grzybomancie\n[wykonano rzut na obrażenia], nakładają na istotę je wyprowadzającą klątwę, która zadaje na koniec jej 2 najbliższych tur 1 punkt obrażeń prawdziwych.\nEfekt aktywny: postać może zebrać esencję swojej trucizny i wzmocnić najbliższą zdolność typu pocisk, jaką uda mu się z sukcesem rzucić w tej lub następnej turze [nie obszarowa, nie grad].\nZdolność ta zada dodatkowo 2d4 punkty obrażeń prawdziwych natychmiastowo w momencie trafienia, jak również na koniec dwóch najbliższych tur celu. Cel może próbować wykonać (za koszt swojej reakcji) test na „Wytrzymałość”, by skrócić czas działania efektu o 1 turę. Oczyszczenie efektu skraca czas działania efektu o 1 turę. [Typ: wzmocnienie; Czas rzucania: darmowe; Koszt: brak; Szansa:\npewne. Efektu można użyć nie częściej niż raz na minutę]",
+      "text": "Efekt pasywny: ataki podstawowe i zdolności typu „Uderzenie”, które zadają obrażenia Grzybomancie [wykonano rzut na obrażenia], nakładają na istotę je wyprowadzającą klątwę, która zadaje na koniec jej 2 najbliższych tur 1 punkt obrażeń prawdziwych. Efekt aktywny: postać może zebrać esencję swojej trucizny i wzmocnić najbliższą zdolność typu pocisk, jaką uda mu się z sukcesem rzucić w tej lub następnej turze [nie obszarowa, nie grad]. Zdolność ta zada dodatkowo 2d4 punkty obrażeń prawdziwych natychmiastowo w momencie trafienia, jak również na koniec dwóch najbliższych tur celu. Cel może próbować wykonać (za koszt swojej reakcji) test na „Wytrzymałość”, by skrócić czas działania efektu o 1 turę. Oczyszczenie efektu skraca czas działania efektu o 1 turę. [Typ: wzmocnienie;",
       "classId": "class:druid",
       "level": 20,
       "activation": "pasywna/aktywna",
       "fields": {
         "Typ": "wzmocnienie",
-        "Czas rzucania": "darmowe",
-        "Koszt": "brak",
-        "Szansa": "pewne. Efektu można użyć nie częściej niż raz na minutę"
+        "Czas rzucania": "darmowe;",
+        "Koszt": "brak;",
+        "Szansa": "pewne. Efektu można użyć nie częściej niż raz na minutę]"
       }
     },
     {
@@ -1723,6 +1733,17 @@
       "name": "Księga Zaklinania — Krąg III",
       "page": 458,
       "text": "KRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego]"
+    },
+    {
+      "id": "ability:ksiega_moczarow:bloto_ostateczne",
+      "kind": "ability",
+      "name": "Błoto Ostateczne",
+      "page": 447,
+      "parentId": "abilitySchool:ksiega_moczarow",
+      "text": "### Pasywna\nilekroć zadajesz obrażenia w cel, który jest spowolniony, te obrażenia są zwiększone o X wartości spowolnienia (X, Y). Zdolność nie daje korzyści, jeśli cel jest odporny na spowolnienie.\n\n### Aktywna\nWytwarzasz strefę błota, która spowalnia wszystkie cele na obszarze (nie licząc rzucającego i jego Żywiołaka Moczarów) (1,1) – efekt ten odświeża się co turę, o ile cel nie jest objęty innymi efektami spowolnienia. Jeśli istota była już spowolniona przed użyciem tej zdolności, wartość i czas tego spowolnienia (1,1) są dodawane do wartości spowolnienia, jakim objęty jest już cel.",
+      "circle": 3,
+      "activation": "aktywna",
+      "puCost": 4
     }
   ]
 }

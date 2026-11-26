@@ -180,6 +180,7 @@ for (const { chunk, e } of allEntries) {
   if (
     !text.trim() &&
     kids === 0 &&
+    !(e as { quest?: unknown }).quest &&
     !["table", "pathLevel", "pathOption"].includes(e.kind)
   )
     errors.push(
@@ -220,6 +221,9 @@ const entryContent = (e: HandbookEntry): string => {
   if (typeof anyE.group === "string") parts.push(anyE.group);
   if (typeof anyE.size === "string") parts.push(anyE.size);
   if (typeof anyE.activation === "string") parts.push(anyE.activation);
+  if (typeof anyE.puCost === "number") parts.push(String(anyE.puCost), "PU");
+  const quest = anyE.quest as { task: string; reward: string } | undefined;
+  if (quest) parts.push(quest.task, quest.reward);
   return parts.join(" ");
 };
 for (const { e } of allEntries) {

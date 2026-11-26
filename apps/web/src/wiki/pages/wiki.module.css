@@ -36,7 +36,7 @@
 
 /* Landing. */
 .hero {
-  max-width: 760px;
+  max-width: 880px;
   padding: 12px 0 18px;
 }
 .heroLead {
@@ -93,12 +93,21 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 16px;
+  align-items: start;
+}
+@media (min-width: 1200px) {
+  .twoCol {
+    grid-template-columns: 1fr 1fr;
+  }
+  .homeWide {
+    grid-column: 1 / -1;
+  }
 }
 .tree {
   list-style: none;
   margin: 0;
   padding: 0;
-  columns: 2 200px;
+  columns: 190px;
   column-gap: 20px;
 }
 .tree > li {
@@ -152,7 +161,7 @@
   padding-bottom: 8px;
 }
 .groups {
-  columns: 3 300px;
+  columns: 320px;
   column-gap: 14px;
 }
 .group {
@@ -191,6 +200,9 @@
   align-items: baseline;
   gap: 8px;
 }
+.entryRowMain > img {
+  align-self: center;
+}
 .entryRowMeta {
   font-size: 0.78rem;
   line-height: 1.35;
@@ -208,45 +220,239 @@
   flex-shrink: 0;
 }
 
-/* Entry page. */
+/* Entry page: header, then main column + right column (infobox, link lists); one column below 1200px. */
 .entryPage {
+  --wk-side: 340px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 20px;
-  align-items: start;
-}
-.entryPage[data-no-aside="true"] {
   grid-template-columns: minmax(0, 1fr);
-}
-.entryPage[data-no-aside="true"] .entryAside {
-  display: none;
-}
-.entryMain {
-  min-width: 0;
-}
-.entryCard {
-  overflow: visible;
+  grid-template-areas:
+    "head"
+    "wide"
+    "info"
+    "main"
+    "side";
+  gap: 16px;
+  align-items: start;
+  max-width: 1560px;
+  margin: 0 auto;
 }
 .entryHead {
-  margin-bottom: 14px;
+  grid-area: head;
+  min-width: 0;
 }
-.headRow {
+.entryWide {
+  grid-area: wide;
+  min-width: 0;
+}
+.entryWide > div {
+  margin: 0;
+}
+.entryInfo {
+  grid-area: info;
+  min-width: 0;
+}
+.entryMain {
+  grid-area: main;
+  min-width: 0;
+}
+.entrySide {
+  grid-area: side;
+  min-width: 0;
+}
+.entryPage:not(:has(.entryWide)) {
+  grid-template-areas:
+    "head"
+    "info"
+    "main"
+    "side";
+}
+@media (min-width: 1200px) {
+  .entryPage,
+  .entryPage:not(:has(.entryWide)) {
+    grid-template-columns: minmax(0, 1fr) var(--wk-side);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "head head"
+      "wide wide"
+      "main info"
+      "main side";
+    column-gap: 24px;
+  }
+  .entryPage:not(:has(.entryWide)) {
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "head head"
+      "main info"
+      "main side";
+  }
+}
+@media (min-width: 1600px) {
+  .entryPage {
+    --wk-side: 380px;
+  }
+}
+/* Table pages: no infobox (meta sits in the header); without notes/children the link lists span the width. */
+.entryPage[data-kind="table"]:not(:has(.entryCard)):not(:has(.children)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  grid-template-areas:
+    "head"
+    "wide"
+    "side"
+    "main";
+}
+.entryPage[data-kind="table"]:not(:has(.entryCard)):not(:has(.children))
+  .sideLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+}
+.headMeta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--wk-muted);
+}
+/* The card hugs its content (text ≤ 78ch / 90ch); child tables can still widen it to the column. */
+.entryCard {
+  overflow: visible;
+  width: fit-content;
+  min-width: min(100%, 36rem);
+  max-width: 100%;
+}
+@media (min-width: 1600px) {
+  .entryText {
+    max-width: 90ch !important;
+  }
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.titleThumb {
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(70, 53, 20, 0.18);
 }
 .entryTitle {
-  margin-top: 8px;
+  margin: 0;
 }
 .context {
   margin-top: 2px;
   color: var(--wk-muted);
   font-weight: 500;
 }
+.blockTitle {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+}
+
+/* Infobox (right column). */
+.infobox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: visible;
+}
+.infobox > * {
+  margin-bottom: 0 !important;
+}
+.infoImage {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 4px;
+  border-radius: 12px;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 146, 43, 0.18),
+    transparent 70%
+  );
+}
+.infoImage img {
+  width: 88px;
+  height: 88px;
+  border-radius: 14px;
+}
+.infoChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.infoMeta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--wk-line);
+  font-size: 0.86rem;
+}
+.infoMeta dt {
+  color: var(--wk-muted);
+  font-size: 0.78rem;
+  padding-top: 1px;
+}
+.infoMeta dd {
+  margin: 0;
+  min-width: 0;
+}
+.sideLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.asideLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.asideSiblings {
+  columns: 1;
+}
+.asideSiblings li[data-current] {
+  font-weight: 700;
+  color: var(--wk-ink);
+  padding-left: 8px;
+  border-left: 3px solid var(--mantine-color-orange-5);
+}
+.asideMore {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--wk-link);
+  text-decoration: none;
+  cursor: pointer;
+}
+.asideMore:hover {
+  text-decoration: underline;
+}
+@media (min-width: 700px) and (max-width: 1199px) {
+  .sideLinks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: start;
+  }
+}
 .entryText {
-  font-size: 1.02rem;
-  max-width: 75ch;
+  font-size: 1.04rem;
+  max-width: 78ch;
+}
+.levelText {
+  max-width: 85ch;
+  margin-bottom: 10px;
 }
 .block {
   margin: 16px 0 0;
@@ -302,6 +508,47 @@
 .childText {
   margin-top: 4px;
   font-size: 0.9rem;
+}
+.childCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cardRefs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--wk-line);
+}
+.cardRefsLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+  margin-right: 2px;
+}
+.linkGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 6px;
+}
+.linkTile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid rgba(111, 79, 52, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  min-width: 0;
+}
+.linkTile:hover {
+  border-color: var(--mantine-color-orange-5);
 }
 
 /* Path page: one section per level, options inline. */
@@ -364,40 +611,6 @@
   border-color: var(--mantine-color-orange-5);
   background: rgba(255, 146, 43, 0.12);
 }
-.chipParent {
-  font-weight: 700;
-  border-color: var(--mantine-color-orange-5);
-}
-.related {
-  margin-top: 22px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  border: 1px solid rgba(111, 79, 52, 0.18);
-  background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.7),
-    rgba(255, 248, 236, 0.93)
-  );
-}
-.relatedTitle {
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(93, 74, 45, 0.75);
-  margin: 0 0 8px;
-}
-.relRow {
-  display: grid;
-  grid-template-columns: 86px minmax(0, 1fr);
-  align-items: start;
-  gap: 5px;
-  margin-bottom: 6px;
-}
-.relLabel {
-  font-size: 0.78rem;
-  color: var(--wk-muted);
-  padding-top: 3px;
-}
 .prevNext {
   display: flex;
   flex-wrap: wrap;
@@ -411,16 +624,6 @@
   text-decoration: none;
   font-weight: 500;
 }
-.entryAside {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  position: sticky;
-  top: 86px;
-  max-height: calc(100vh - 110px);
-  overflow: auto;
-  min-width: 0;
-}
 .asideTitle {
   margin: 0 0 6px;
   font-size: 1rem;
@@ -433,22 +636,6 @@
 }
 .asideList li {
   padding: 2px 0;
-}
-
-@media (max-width: 992px) {
-  .entryPage {
-    grid-template-columns: 1fr;
-  }
-  .entryAside {
-    position: static;
-    max-height: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .relRow {
-    grid-template-columns: 1fr;
-  }
 }
 
 .itemHead {

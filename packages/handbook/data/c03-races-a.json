@@ -8,7 +8,13 @@
       "kind": "race",
       "name": "Ludzie",
       "page": 21,
-      "text": "BONUSY RASOWE\nRozmiar: średni [1,6 - 1,9]\nJęzyki: wspólny, ludzki\nPrzynależność: Przymierze\nCechy rasowe: +2 STA\nZdolności rasowe:"
+      "text": "",
+      "fields": {
+        "Rozmiar": "średni [1,6 - 1,9]",
+        "Języki": "wspólny, ludzki",
+        "Przynależność": "Przymierze",
+        "Cechy rasowe": "+2 STA"
+      }
     },
     {
       "id": "ability:ludzie:determinacja",
@@ -16,7 +22,7 @@
       "name": "Determinacja",
       "page": 21,
       "parentId": "race:ludzie",
-      "text": "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków].\nPostać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu."
+      "text": "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu."
     },
     {
       "id": "ability:ludzie:wzajemna_nienawisc",
@@ -32,7 +38,7 @@
       "name": "Za Przymierze!",
       "page": 21,
       "parentId": "origin:ludzie:krolestwo_stormwind",
-      "text": "zwiększasz szansę na\nsukces kolejnej akcji swojej i sojuszników w ich najbliższej turze o 10 oraz wartość pierwszych zadanych przez nich i siebie obrażeń o 2. Można użyć raz na godzinę, jako akcji darmowej „Inne”.",
+      "text": "zwiększasz szansę na sukces kolejnej akcji swojej i sojuszników w ich najbliższej turze o 10 oraz wartość pierwszych zadanych przez nich i siebie obrażeń o 2. Można użyć raz na godzinę, jako akcji darmowej „Inne”.",
       "activation": "aktywna"
     },
     {
@@ -49,7 +55,7 @@
       "name": "Silni Duchem",
       "page": 21,
       "parentId": "origin:ludzie:upadle_krolestwa",
-      "text": "kiedy twoje Życie spadnie poniżej 1/3\nwartości maksymalnej, otrzymujesz 1d6+2 Energii/\nGniewu, oraz +1 Odporności na Magię do końca walki.\nMoże się aktywować raz na godzinę."
+      "text": "kiedy twoje Życie spadnie poniżej 1/3 wartości maksymalnej, otrzymujesz 1d6+2 Energii/ Gniewu, oraz +1 Odporności na Magię do końca walki. Może się aktywować raz na godzinę."
     },
     {
       "id": "ability:ludzie_upadle_krolestwa:zemsta",
@@ -65,7 +71,7 @@
       "name": "Królestwa Wschodu",
       "page": 21,
       "parentId": "race:ludzie",
-      "text": "Ludzie są jedną z najmłodszych ras zamieszkujących Azeroth, jednak w niedługim czasie stali się też jedną z najbardziej liczebnych. Mimo krótszej długości życia niż większość innych ras, udało im się zbudować siedem potężnych państw (Stormwind, Lordaeron, Stromgard, Gilneas, Alterac, Kul’Tiras i Dalaran) i zdominować Wschodnie Królestwa. W ostatnich dziesięcioleciach wiele z tych królestw napotkał jednak koniec: czy to z winy straszliwych najeźdźców czy zdrady i intryg. Obecnie, jedynie Stormwind, Kul’Tiras i Dalaran zachowały część swojej dawnej potęgi.\n\nKOŚCIÓŁ ŚWIĘTEGO ŚWIATŁA\nLudzie czczą Świętą Światłość – siłę dobra i szlachetności, która przepływa przez cały świat. Jej wyznawcy pragną stworzyć świat pełen honoru i sprawiedliwości. Kapłani są przewodnikami i wsparciem dla swoich społeczności.\nLegendy głoszą, że starożytna mądrość została przekazana Ludziom przez Tytana Tyra, najszlachetniejszego ze wszystkich bogów."
+      "text": "Ludzie są jedną z najmłodszych ras zamieszkujących Azeroth, jednak w niedługim czasie stali się też jedną z najbardziej liczebnych. Mimo krótszej długości życia niż większość innych ras, udało im się zbudować siedem potężnych państw (Stormwind, Lordaeron, Stromgard, Gilneas, Alterac, Kul’Tiras i Dalaran) i zdominować Wschodnie Królestwa. W ostatnich dziesięcioleciach wiele z tych królestw napotkał jednak koniec: czy to z winy straszliwych najeźdźców czy zdrady i intryg. Obecnie, jedynie Stormwind, Kul’Tiras i Dalaran zachowały część swojej dawnej potęgi.\n\n### KOŚCIÓŁ ŚWIĘTEGO ŚWIATŁA\n\nLudzie czczą Świętą Światłość – siłę dobra i szlachetności, która przepływa przez cały świat. Jej wyznawcy pragną stworzyć świat pełen honoru i sprawiedliwości. Kapłani są przewodnikami i wsparciem dla swoich społeczności. Legendy głoszą, że starożytna mądrość została przekazana Ludziom przez Tytana Tyra, najszlachetniejszego ze wszystkich bogów."
     },
     {
       "id": "origin:ludzie:krolestwo_stormwind",
@@ -73,7 +79,11 @@
       "name": "Królestwo Stormwind",
       "page": 21,
       "parentId": "race:ludzie",
-      "text": "Ludzie z Królestwa Stormwind stanowi trzon Przymierza.\nJego rycerze, kapłani, paladyni i magowie walczyli we wszystkich trzech wojnach przeciwko Hordzie. Mimo wielu przeciwności losu i niepowodzeń, ludzie ci niosą przed sobą światło nadziei dla całego Azeroth.\nBONUSY DODATKOWE\n +3 CHA\n Otrzymuje: „Zbieranie informacji (1)”"
+      "text": "Ludzie z Królestwa Stormwind stanowi trzon Przymierza. Jego rycerze, kapłani, paladyni i magowie walczyli we wszystkich trzech wojnach przeciwko Hordzie. Mimo wielu przeciwności losu i niepowodzeń, ludzie ci niosą przed sobą światło nadziei dla całego Azeroth.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 CHA",
+        "Otrzymuje": "„Zbieranie informacji (1)”"
+      }
     },
     {
       "id": "origin:ludzie:krolestwo_kultiras",
@@ -81,7 +91,11 @@
       "name": "Królestwo Kul’Tiras",
       "page": 21,
       "parentId": "race:ludzie",
-      "text": "Przed tysiącem lat miasto-państwo Kul’Tiras zostało założone na wyspie na zachód od Wschodnich Królestw.\nBezpieczne od wojen, Królestwo rozwijało się dzięki bogatym darom Oceanu i kwitnącemu handlowi. Dumny lud zamieszkujący Kul’Tiras może pochwalić się jedną z najpotężniejszych flotylli świata, jak i najszybszym rozwojem gospodarki spośród ludzkich nacji.\nBONUSY DODATKOWE\n +3 PER\n Otrzymuje: „Żegluga & Nawigacja (1)”"
+      "text": "Przed tysiącem lat miasto-państwo Kul’Tiras zostało założone na wyspie na zachód od Wschodnich Królestw. Bezpieczne od wojen, Królestwo rozwijało się dzięki bogatym darom Oceanu i kwitnącemu handlowi. Dumny lud zamieszkujący Kul’Tiras może pochwalić się jedną z najpotężniejszych flotylli świata, jak i najszybszym rozwojem gospodarki spośród ludzkich nacji.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 PER",
+        "Otrzymuje": "„Żegluga & Nawigacja (1)”"
+      }
     },
     {
       "id": "origin:ludzie:upadle_krolestwa",
@@ -89,14 +103,24 @@
       "name": "Upadłe Królestwa",
       "page": 21,
       "parentId": "race:ludzie",
-      "text": "Lordaeron, Alterac, Stromgard – wielkie i potężne\nKrólestwa Ludzi, które przez tysiąc lat dominowały na północy kontynentu. Wyniszczone przez inwazje Orków, Plagę Nieumarłych i intrygi polityczne, zniknęły z map Azeroth. Wielu zginęło, jednak Ci, którzy przeżyli walczą o przetrwanie. Niektórzy z nich ciągle marzą o odbudowie swoich domów i odrodzeniu Królestwa ich przodków.\nBONUSY DODATKOWE\n +3 SPT\n Otrzymuje: „Sztuka Przetrwania (1)”"
+      "text": "Lordaeron, Alterac, Stromgard – wielkie i potężne Królestwa Ludzi, które przez tysiąc lat dominowały na północy kontynentu. Wyniszczone przez inwazje Orków, Plagę Nieumarłych i intrygi polityczne, zniknęły z map Azeroth. Wielu zginęło, jednak Ci, którzy przeżyli walczą o przetrwanie. Niektórzy z nich ciągle marzą o odbudowie swoich domów i odrodzeniu Królestwa ich przodków.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 SPT",
+        "Otrzymuje": "„Sztuka Przetrwania (1)”"
+      }
     },
     {
       "id": "race:krasnoludy",
       "kind": "race",
       "name": "Krasnoludy",
       "page": 22,
-      "text": "DZIECI TYTANÓW\nSami Tytani stworzyli Krasnoludy, by Ci pomagali im kształtować wczesny Świat. Początkowo byli stworzeniami ze skały i metalu, lecz po tysiącleciach ich skóra stała się delikatna, a ich władza nad ziemią przeminęła.\nKrasnoludy to potężna, dumna rasa, która włada znaczną częścią powierzchni Wschodnich Królestw. Rzadko opuszcza ona swoje fortece, lecz gdy bitwa wzywa, podnoszą się by bronić swoich przyjaciół i sojuszników z niezrównaną odwagą i męstwem.\n\nTRZY KLANY\nSpołeczność Krasnoludów dzieli się na trzy główne klany:\nMiedziobrodych, Czarnorytnych i Dzikie Młoty. Różnią się one kulturą, tradycjami czy wierzeniami. Niegdyś były w stanie ciągłych konfliktów, obecnie jednak są rządzone wspólnie przez Radę Trzech Młotów.\n\nBONUSY RASOWE\nRozmiar: średni [1,15 - 1,4 m]\nJęzyki: wspólny, krasnoludzki\nPrzynależność: Przymierze\nCechy rasowe: +4 STA, -2 AGY\nZdolności rasowe:"
+      "text": "### DZIECI TYTANÓW\n\nSami Tytani stworzyli Krasnoludy, by Ci pomagali im kształtować wczesny Świat. Początkowo byli stworzeniami ze skały i metalu, lecz po tysiącleciach ich skóra stała się delikatna, a ich władza nad ziemią przeminęła. Krasnoludy to potężna, dumna rasa, która włada znaczną częścią powierzchni Wschodnich Królestw. Rzadko opuszcza ona swoje fortece, lecz gdy bitwa wzywa, podnoszą się by bronić swoich przyjaciół i sojuszników z niezrównaną odwagą i męstwem.\n\n### TRZY KLANY\n\nSpołeczność Krasnoludów dzieli się na trzy główne klany: Miedziobrodych, Czarnorytnych i Dzikie Młoty. Różnią się one kulturą, tradycjami czy wierzeniami. Niegdyś były w stanie ciągłych konfliktów, obecnie jednak są rządzone wspólnie przez Radę Trzech Młotów.",
+      "fields": {
+        "Rozmiar": "średni [1,15 - 1,4 m]",
+        "Języki": "wspólny, krasnoludzki",
+        "Przynależność": "Przymierze",
+        "Cechy rasowe": "+4 STA, -2 AGY"
+      }
     },
     {
       "id": "ability:krasnoludy:pragnienie_odkryc",
@@ -120,7 +144,7 @@
       "name": "Tatuaże Burzy",
       "page": 22,
       "parentId": "origin:krasnoludy:klan_dzikiego_mlota",
-      "text": "kiedy posiadasz mniej niż 1/3\nswojego maksymalnego Życia, twoja szansa na trafienie krytyczne rośnie o 4%, a zasięg ruchu o +1/+1/+2."
+      "text": "kiedy posiadasz mniej niż 1/3 swojego maksymalnego Życia, twoja szansa na trafienie krytyczne rośnie o 4%, a zasięg ruchu o +1/+1/+2."
     },
     {
       "id": "ability:krasnoludy_klan_czarnorytnych:ognista_krew",
@@ -136,7 +160,7 @@
       "name": "Forma z kamienia",
       "page": 22,
       "parentId": "origin:krasnoludy:klan_miedziobrodych",
-      "text": "zwiększa Pancerz\nkrasnoluda o 5. Działa do początku następnej tury krasnoluda. Aktywacja „Formy z kamienia” usuwa z krasnoluda 1 negatywny (wybrany) efekt. Można użyć raz na godzinę, jako darmowej akcji „Inne”.",
+      "text": "zwiększa Pancerz krasnoluda o 5. Działa do początku następnej tury krasnoluda. Aktywacja „Formy z kamienia” usuwa z krasnoluda 1 negatywny (wybrany) efekt. Można użyć raz na godzinę, jako darmowej akcji „Inne”.",
       "activation": "aktywna"
     },
     {
@@ -145,7 +169,11 @@
       "name": "Klan Dzikiego Młota",
       "page": 22,
       "parentId": "race:krasnoludy",
-      "text": "Krasnoludy z klanu Dzikiego Młota słyną z niesłychanej zaciekłości i niezłomności. Głęboko cenią Naturę i wielką estymą darzą filozofie szamańskie. Znani są z niezwykłej więzi łączącej ich z majestatycznymi gryfami – nie traktują ich jak wierzchowce, a jako równych sobie przyjaciół, z którymi się wychowują i dorastają.\nBONUSY DODATKOWE\n +3 AGY\n Otrzymuje: „Jeździectwo (1)”"
+      "text": "Krasnoludy z klanu Dzikiego Młota słyną z niesłychanej zaciekłości i niezłomności. Głęboko cenią Naturę i wielką estymą darzą filozofie szamańskie. Znani są z niezwykłej więzi łączącej ich z majestatycznymi gryfami – nie traktują ich jak wierzchowce, a jako równych sobie przyjaciół, z którymi się wychowują i dorastają.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 AGY",
+        "Otrzymuje": "„Jeździectwo (1)”"
+      }
     },
     {
       "id": "origin:krasnoludy:klan_czarnorytnych",
@@ -153,7 +181,11 @@
       "name": "Klan Czarnorytnych",
       "page": 22,
       "parentId": "race:krasnoludy",
-      "text": "Przez wiele dziesięcioleci, Klan Czarnorytnych musiał służyć przerażającemu Władcy Ognia. Niewola nigdy nie złamała jednak ducha walki odważnych Krasnoludów.\nTeraz, kiedy Mroczna Kuźnia stała się wolna spod tyranii Ragnarosa, nastał czas by lud ten ponownie odnalazł swoje miejsce na Świecie.\nBONUSY DODATKOWE\n +3 PER\n Otrzymuje: „Majsterkowanie (1)”"
+      "text": "Przez wiele dziesięcioleci, Klan Czarnorytnych musiał służyć przerażającemu Władcy Ognia. Niewola nigdy nie złamała jednak ducha walki odważnych Krasnoludów. Teraz, kiedy Mroczna Kuźnia stała się wolna spod tyranii Ragnarosa, nastał czas by lud ten ponownie odnalazł swoje miejsce na Świecie.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 PER",
+        "Otrzymuje": "„Majsterkowanie (1)”"
+      }
     },
     {
       "id": "origin:krasnoludy:klan_miedziobrodych",
@@ -161,14 +193,23 @@
       "name": "Klan Miedziobrodych",
       "page": 22,
       "parentId": "race:krasnoludy",
-      "text": "Dumny klan, który ma swoją siedzibę w starożytnej fortecy Żelaznej Kuźni. Są znani jako niezrównani sojusznicy, którzy nigdy nie łamią danego słowa. Wysoko cenią swój honor, swoją Krasnoludzką dumę. Są bliskimi sprzymierzeńcami Ludzi ze Stormwind i Gnomów.\nBONUSY DODATKOWE\n +3 STR\n Otrzymuje: „Majsterkowanie (1)”"
+      "text": "Dumny klan, który ma swoją siedzibę w starożytnej fortecy Żelaznej Kuźni. Są znani jako niezrównani sojusznicy, którzy nigdy nie łamią danego słowa. Wysoko cenią swój honor, swoją Krasnoludzką dumę. Są bliskimi sprzymierzeńcami Ludzi ze Stormwind i Gnomów.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 STR",
+        "Otrzymuje": "„Majsterkowanie (1)”"
+      }
     },
     {
       "id": "race:gnomy",
       "kind": "race",
       "name": "Gnomy",
       "page": 23,
-      "text": "DZIECI TYTANÓW\nGnomy zostały stworzone przez wszechmocnych Tytanów, by sprawować pieczę nad ich placówkami. Były istotami z metalu i magii tajemnej. Na skutek tajemniczej Klątwy Ciała stały się jednak śmiertelne (podobnie jak ich krewniacy – Krasnoludy).\n\nKULT POSTĘPU\nGnomy to rasa drobnych i wysoce inteligentnych istot, znanych ze swojego mistrzostwa w dziedzinie technologii.\nSą stworzeniami ciekawskimi. Kiedy jednego z nich zafascynuje jakaś tajemnica, będzie dążyć z całych sił, by ją rozwikłać. Wierzą, że życie jest kontrolowane przez cudowne prawa wszechświata, którym podlegają wszystkie istoty. Powyższe cechy świetnie predysponują ich rodzaj do poznawania tajników Magii. Każdy Gnom nienawidzi natomiast, gdy przedstawiciele innych ras oceniają go inaczej, ze względu na ich niski wzrost.\n\nCUDA TECHNOLOGICZNE\nTechnologia Gnomów uchodzi za najbardziej zaawansowaną na Azeroth. Są w stanie tworzyć potężne machiny wojenne, pojazdy, jak również urządzenia zamieniające obiekty testowe w kurczaki. Od wieków otwarcie rywalizują na polu technologicznym z chciwymi i nieprzewidywalnymi Goblinami.\n\nBONUSY RASOWE\nRozmiar: mały [0,7 -0,9 m]\nJęzyki: wspólny, gnomski, krasnoludzki lub gobliński\nCechy rasowe: +2 INT, +2 PER, -2 STR\nZdolności rasowe:"
+      "text": "### DZIECI TYTANÓW\n\nGnomy zostały stworzone przez wszechmocnych Tytanów, by sprawować pieczę nad ich placówkami. Były istotami z metalu i magii tajemnej. Na skutek tajemniczej Klątwy Ciała stały się jednak śmiertelne (podobnie jak ich krewniacy – Krasnoludy).\n\n### KULT POSTĘPU\n\nGnomy to rasa drobnych i wysoce inteligentnych istot, znanych ze swojego mistrzostwa w dziedzinie technologii. Są stworzeniami ciekawskimi. Kiedy jednego z nich zafascynuje jakaś tajemnica, będzie dążyć z całych sił, by ją rozwikłać. Wierzą, że życie jest kontrolowane przez cudowne prawa wszechświata, którym podlegają wszystkie istoty. Powyższe cechy świetnie predysponują ich rodzaj do poznawania tajników Magii. Każdy Gnom nienawidzi natomiast, gdy przedstawiciele innych ras oceniają go inaczej, ze względu na ich niski wzrost.\n\n### CUDA TECHNOLOGICZNE\n\nTechnologia Gnomów uchodzi za najbardziej zaawansowaną na Azeroth. Są w stanie tworzyć potężne machiny wojenne, pojazdy, jak również urządzenia zamieniające obiekty testowe w kurczaki. Od wieków otwarcie rywalizują na polu technologicznym z chciwymi i nieprzewidywalnymi Goblinami.",
+      "fields": {
+        "Rozmiar": "mały [0,7 -0,9 m]",
+        "Języki": "wspólny, gnomski, krasnoludzki lub gobliński",
+        "Cechy rasowe": "+2 INT, +2 PER, -2 STR"
+      }
     },
     {
       "id": "ability:gnomy:mistrzowie_ucieczki",
@@ -176,7 +217,7 @@
       "name": "Mistrzowie Ucieczki",
       "page": 23,
       "parentId": "race:gnomy",
-      "text": "Gnom może zużyć 2 punkty\nEnergii / Gniewu i 1 Kondycji, by w tej turze nie wywoływać ataków okazji."
+      "text": "### Gnom może zużyć 2 punkty\n\nEnergii / Gniewu i 1 Kondycji, by w tej turze nie wywoływać ataków okazji."
     },
     {
       "id": "ability:gnomy:inzynieria_gnomow",
@@ -184,7 +225,7 @@
       "name": "Inżynieria Gnomów",
       "page": 23,
       "parentId": "race:gnomy",
-      "text": "zyskujesz dostęp do Księgi\nTechnologii. Otrzymujesz za darmo zdolność „Majster” oraz 3 PU do wydania na projekty z tejże Księgi."
+      "text": "zyskujesz dostęp do Księgi Technologii. Otrzymujesz za darmo zdolność „Majster” oraz 3 PU do wydania na projekty z tejże Księgi."
     },
     {
       "id": "ability:gnomy_gnomy_gnomeregan:blyskotliwosc",
@@ -192,7 +233,7 @@
       "name": "Błyskotliwość",
       "page": 23,
       "parentId": "origin:gnomy:gnomy_gnomeregan",
-      "text": "zwiększa Współczynnik\nDoświadczenia o 10%. Gnom rozpoczyna z dodatkowym Punktem Umiejętności."
+      "text": "zwiększa Współczynnik Doświadczenia o 10%. Gnom rozpoczyna z dodatkowym Punktem Umiejętności."
     },
     {
       "id": "ability:gnomy_gnomy_gnomeregan:spelniony_geniusz",
@@ -200,7 +241,7 @@
       "name": "Spełniony Geniusz",
       "page": 23,
       "parentId": "origin:gnomy:gnomy_gnomeregan",
-      "text": "po osiągnięciu poziomu\n20-tego, Gnom otrzymuje 1 dodatkowy PU, a jego\nInteligencja (INT) i Charyzma (CHA) rosną o 2."
+      "text": "po osiągnięciu poziomu 20-tego, Gnom otrzymuje 1 dodatkowy PU, a jego Inteligencja (INT) i Charyzma (CHA) rosną o 2."
     },
     {
       "id": "ability:gnomy_gnomy_mechagon:analiza_bitewna",
@@ -208,7 +249,7 @@
       "name": "Analiza Bitewna",
       "page": 23,
       "parentId": "origin:gnomy:gnomy_mechagon",
-      "text": "jako darmową akcję możesz rozpocząć skanowanie wybranego celu. Możesz skanować na raz tylko jeden cel. Przez cały ten czas musisz widzieć cel. Po upływie 5 tur [30 sekund]\nszansa na sukces wszystkich akcji ofensywnych wymierzonych w ten cel wzrasta o 5, a zadawane mu obrażenia rosną o 1. Możesz wtedy zacząć skanować kolejny cel. Analiza celu utrzymuje się 10 minut.\nMożesz mieć zeskanowane na raz do 3 istot. Jeśli zeskanowany cel wejdzie w Ukrycie, nadal możesz go atakować, jednak z karą -20 na sukces. Dodatkowo, wszelkie testy na „Spostrzegawczość” lub „Przeszukiwanie” wobec zeskanowanego celu mają szanse na sukcez zwiększoną o 15."
+      "text": "jako darmową akcję możesz rozpocząć skanowanie wybranego celu. Możesz skanować na raz tylko jeden cel. Przez cały ten czas musisz widzieć cel. Po upływie 5 tur [30 sekund] szansa na sukces wszystkich akcji ofensywnych wymierzonych w ten cel wzrasta o 5, a zadawane mu obrażenia rosną o 1. Możesz wtedy zacząć skanować kolejny cel. Analiza celu utrzymuje się 10 minut. Możesz mieć zeskanowane na raz do 3 istot. Jeśli zeskanowany cel wejdzie w Ukrycie, nadal możesz go atakować, jednak z karą -20 na sukces. Dodatkowo, wszelkie testy na „Spostrzegawczość” lub „Przeszukiwanie” wobec zeskanowanego celu mają szanse na sukcez zwiększoną o 15."
     },
     {
       "id": "origin:gnomy:gnomy_gnomeregan",
@@ -216,7 +257,12 @@
       "name": "Gnomy Gnomeregan[u]",
       "page": 23,
       "parentId": "race:gnomy",
-      "text": "Pierwsze Gnomy zawędrowały w Góry Khaz Modan, gdzie założyli miasto Gnomeregan i zostały sojusznikami Krasnoludów. W trakcie Drugiej Wojny, Gnomy wstąpiły do przymierza, któremu zapewniały wsparcie ich wysokiej technologii oraz siły przemysłowej. Na skutek niedawnej inwazji Troggów i radiacji, populacja Gnomów znacząco się skurczyła – szacuje się, że nawet o 80%.\nPrzynależność: Przymierze\nBONUSY DODATKOWE\n +3 INT\n Otrzymuje: „Wiedza o Świecie (1)”"
+      "text": "Pierwsze Gnomy zawędrowały w Góry Khaz Modan, gdzie założyli miasto Gnomeregan i zostały sojusznikami Krasnoludów. W trakcie Drugiej Wojny, Gnomy wstąpiły do przymierza, któremu zapewniały wsparcie ich wysokiej technologii oraz siły przemysłowej. Na skutek niedawnej inwazji Troggów i radiacji, populacja Gnomów znacząco się skurczyła – szacuje się, że nawet o 80%.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Przymierze",
+        "Cechy rasowe": "+3 INT",
+        "Otrzymuje": "„Wiedza o Świecie (1)”"
+      }
     },
     {
       "id": "origin:gnomy:gnomy_mechagon",
@@ -224,14 +270,25 @@
       "name": "Gnomy Mechagon[u]",
       "page": 23,
       "parentId": "race:gnomy",
-      "text": "Część Gnomów wyruszyła w przeszłości z bezpiecznego Gnomereganu. Kierowali się na Zachód, gdzie na samotnej wyspie odnaleźli starożytny kompleks Tytanów.\nUczynili z niego swój nowy dom, który nazwali\nMechagonem. Poprzez wszczepianie mechanicznych implantów, Gnomy te starają się ograniczyć skutki Klątwy Ciała.\nPrzynależność: Neutralne\nBONUSY DODATKOWE\n +3 STA\n Otrzymuje: „Majsterkowanie (1)”"
+      "text": "Część Gnomów wyruszyła w przeszłości z bezpiecznego Gnomereganu. Kierowali się na Zachód, gdzie na samotnej wyspie odnaleźli starożytny kompleks Tytanów. Uczynili z niego swój nowy dom, który nazwali Mechagonem. Poprzez wszczepianie mechanicznych implantów, Gnomy te starają się ograniczyć skutki Klątwy Ciała.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Neutralne",
+        "Cechy rasowe": "+3 STA",
+        "Otrzymuje": "„Majsterkowanie (1)”"
+      }
     },
     {
       "id": "race:krolestwo_gilneas",
       "kind": "race",
       "name": "Królestwo Gilneas",
       "page": 24,
-      "text": "KRÓLESTWO ZA MUREM\nPodczas gdy reszta Wschodnich Królestw zmagała się z kryzysami Trzeciej Wojny, Królestwo Gilneas postanowiło osłonić się przed zmartwieniami budując ogromny mur.\nPaństwo zerwało kontakty z zewnętrznym światem i rozpoczęło politykę izolacyjną.\n\nKLĄTWA WILKA\nW ciągu ostatnich lat, na granicach Gilneas zaczęły pojawiać się dziwne, podobne do wilków humanoidalne istoty. Nie wiadomo dokładnie skąd pochodziły –\nniektórzy twierdzą, że były efektem eksperymentów\nMagów Królewskich, mającym na celu powstrzymanie\nNieumarłych, inni mówią, że to starożytne potwory stworzone przez magię starszą niż ludzkość. Pewnym jest natomiast, że ugryzienie przez taką istotę nakłada na nieszczęsną ofiarę klątwę. Po kilku dniach gorączki i omamów, człowiek przemienia się w potwora.\n\nINWAZJA PORZUCONYCH\nZ kryzysu wewnętrznego wywołanego pojawieniem się Worgenów skorzystali Porzuceni. Wypowiedzieli ukrytemu za murem Królestwu otwartą wojnę, której Gilneas nie mógł wygrać. Większość populacji udała się na tułaczkę po wielkim, nieznanym świecie.\n\nBONUSY RASOWE\nRozmiar: średni [człowiek: 1,6-1,9 m, Worgen: 1,8-2,1 m]\nJęzyki: wspólny, ludzki\nPrzynależność: Przymierze\nCechy rasowe: +2 STA\nZdolności rasowe:"
+      "text": "### KRÓLESTWO ZA MUREM\n\nPodczas gdy reszta Wschodnich Królestw zmagała się z kryzysami Trzeciej Wojny, Królestwo Gilneas postanowiło osłonić się przed zmartwieniami budując ogromny mur. Państwo zerwało kontakty z zewnętrznym światem i rozpoczęło politykę izolacyjną.\n\n### KLĄTWA WILKA\n\nW ciągu ostatnich lat, na granicach Gilneas zaczęły pojawiać się dziwne, podobne do wilków humanoidalne istoty. Nie wiadomo dokładnie skąd pochodziły – niektórzy twierdzą, że były efektem eksperymentów\n\n### Magów Królewskich, mającym na celu powstrzymanie\n\nNieumarłych, inni mówią, że to starożytne potwory stworzone przez magię starszą niż ludzkość. Pewnym jest natomiast, że ugryzienie przez taką istotę nakłada na nieszczęsną ofiarę klątwę. Po kilku dniach gorączki i omamów, człowiek przemienia się w potwora.\n\n### INWAZJA PORZUCONYCH\n\nZ kryzysu wewnętrznego wywołanego pojawieniem się Worgenów skorzystali Porzuceni. Wypowiedzieli ukrytemu za murem Królestwu otwartą wojnę, której Gilneas nie mógł wygrać. Większość populacji udała się na tułaczkę po wielkim, nieznanym świecie.",
+      "fields": {
+        "Rozmiar": "średni [człowiek: 1,6-1,9 m, Worgen: 1,8-2,1 m]",
+        "Języki": "wspólny, ludzki",
+        "Przynależność": "Przymierze",
+        "Cechy rasowe": "+2 STA"
+      }
     },
     {
       "id": "ability:krolestwo_gilneas:widmo_wilka",
@@ -239,7 +296,7 @@
       "name": "Widmo Wilka",
       "page": 24,
       "parentId": "race:krolestwo_gilneas",
-      "text": "na początku tury, Bohater ma 25\nszansy na oczyszczenie 1 negatywnego (wybranego) efektu magicznego, którym jest objęty."
+      "text": "na początku tury, Bohater ma 25 szansy na oczyszczenie 1 negatywnego (wybranego) efektu magicznego, którym jest objęty."
     },
     {
       "id": "ability:krolestwo_gilneas:niestygnacy_gniew",
@@ -255,7 +312,7 @@
       "name": "Determinacja",
       "page": 24,
       "parentId": "origin:krolestwo_gilneas:ludzie_z_gilneas",
-      "text": "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków].\nPostać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu."
+      "text": "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu."
     },
     {
       "id": "ability:krolestwo_gilneas_worgeni:forma_wilka",
@@ -263,7 +320,7 @@
       "name": "Forma Wilka",
       "page": 24,
       "parentId": "origin:krolestwo_gilneas:worgeni",
-      "text": "przeklęty człowiek może zmieniać swoją formę w Worgena. W tej postaci zasięg jego Szarży i Biegu jest zwiększony o 1, a jego szansa na trafienie krytyczne rośnie o 3%. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY\n(zwarcie). Transformacja jest darmową, pewną akcją.\nPowrót do formy Człowieka zajmuje 0,5 tury i jest pewną akcją typu „Inne”."
+      "text": "przeklęty człowiek może zmieniać swoją formę w Worgena. W tej postaci zasięg jego Szarży i Biegu jest zwiększony o 1, a jego szansa na trafienie krytyczne rośnie o 3%. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY (zwarcie). Transformacja jest darmową, pewną akcją. Powrót do formy Człowieka zajmuje 0,5 tury i jest pewną akcją typu „Inne”."
     },
     {
       "id": "ability:krolestwo_gilneas_worgeni:klatwa_wilka",
@@ -279,7 +336,11 @@
       "name": "Ludzie z Gilneas",
       "page": 24,
       "parentId": "race:krolestwo_gilneas",
-      "text": "Nie wszyscy mieszkańcy Gilneas doświadczyli Klątwy Wilka. Wielu z nich nadal próbuje wieść spokojne życie na uchodźctwie. Niektórzy jednak wybrali ryzykowny żywot.\nPrzemierzają całe Azeroth polując na siły nieczyste.\nSzczególną nienawiść odczuwają w stosunku do wszystkiego co jest nieumarłe.\nBONUSY DODATKOWE\n +5 Odwagi\n +3 PER\n Otrzymuje: „Wyczucie Aury (1)”"
+      "text": "Nie wszyscy mieszkańcy Gilneas doświadczyli Klątwy Wilka. Wielu z nich nadal próbuje wieść spokojne życie na uchodźctwie. Niektórzy jednak wybrali ryzykowny żywot. Przemierzają całe Azeroth polując na siły nieczyste. Szczególną nienawiść odczuwają w stosunku do wszystkiego co jest nieumarłe.\n\n### BONUSY DODATKOWE\n\n- +5 Odwagi",
+      "fields": {
+        "Cechy rasowe": "+3 PER",
+        "Otrzymuje": "„Wyczucie Aury (1)”"
+      }
     },
     {
       "id": "origin:krolestwo_gilneas:worgeni",
@@ -287,14 +348,23 @@
       "name": "Worgen[i]",
       "page": 24,
       "parentId": "race:krolestwo_gilneas",
-      "text": "Dotknięci Klątwą Wilka obywatele Gilneas uczą się kontrolować swoje zwierzęce instynkty. To co wydało się z początku koszmarem na jawie, rozpoczęło rodzić owoce.\nWorgeni poprzysięgli przekuć tę klątwę w swoją siłę.\nWielu zaciągnęło się do armii Przymierza, inni podróżują po świecie jako poszukiwacze przygód. Każdy chce odnaleźć swoje miejsce w wielkim świecie.\nBONUSY DODATKOWE\n +3 STR, +3 AGY, -3 INT\n Otrzymuje: „Zastraszenie & Przesłuchiwanie (1)”"
+      "text": "Dotknięci Klątwą Wilka obywatele Gilneas uczą się kontrolować swoje zwierzęce instynkty. To co wydało się z początku koszmarem na jawie, rozpoczęło rodzić owoce. Worgeni poprzysięgli przekuć tę klątwę w swoją siłę. Wielu zaciągnęło się do armii Przymierza, inni podróżują po świecie jako poszukiwacze przygód. Każdy chce odnaleźć swoje miejsce w wielkim świecie.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 STR, +3 AGY, -3 INT",
+        "Otrzymuje": "„Zastraszenie & Przesłuchiwanie (1)”"
+      }
     },
     {
       "id": "race:draenei",
       "kind": "race",
       "name": "Draenei",
       "page": 25,
-      "text": "EREDAROWIE & ARGUS\nEredarowie są starożytną rasą, która zrodziła się na odległej planecie o nazwie Argus. Przez tysiące lat, ich cywilizacja rozwijała się w pokoju i dobrobycie. Opanowali oni niemal do perfekcji tajniki magii i wszelkiego rzemiosła. Rządzeni byli przez trójkę najmądrzejszych Eredarów: Velena, Archimonda i Kil’Jaedena, którzy tworzyli Triumwirat. Ich dobrobyt miał być wkrótce jednak zakłócony – ich moc została bowiem dostrzeżona przez samego Sargerasa, Upadłego Tytana i stwórcę Legionu.\n\nSARGERAS & WYGNANI\nSargeras ukazał się przywódcom Eredarów. Proponował im moc, wiedzę i dostatek, jakiego nie mogli sobie wyobrazić.\nArchimond i Kil’Jaeden zostali uwiedzeni przez obietnice boskiej istoty i jej chwałę – zamierzali postępować zgodnie z wszystkimi jej poleceniami. Velen jako jedyny miał wątpliwości. Podczas gdy medytował, objawiło mu się Naaru, istota stworzona z czystego Światła. Ostrzegła przywódcę o złych zamiarach Sargerasa i umożliwiła mu ucieczkę z rąk Tytana. Ona i jej podobne byty, miały przybyć na Argus w okrętach z magii i kryształu, by zabrać w gwiazdy tych, którzy oprą się pokusom. Velen i Ci, którzy mu zaufali, udali się na banicję i przyjęli miano Draenei, co oznacza „Wygnani”.\n\nBONUSY RASOWE\nRozmiar: duży [1,9-2,5 m]\nJęzyki: wspólny, draenei\nCechy rasowe: +2 SPT\nZdolności rasowe:"
+      "text": "### EREDAROWIE & ARGUS\n\nEredarowie są starożytną rasą, która zrodziła się na odległej planecie o nazwie Argus. Przez tysiące lat, ich cywilizacja rozwijała się w pokoju i dobrobycie. Opanowali oni niemal do perfekcji tajniki magii i wszelkiego rzemiosła. Rządzeni byli przez trójkę najmądrzejszych Eredarów: Velena, Archimonda i Kil’Jaedena, którzy tworzyli Triumwirat. Ich dobrobyt miał być wkrótce jednak zakłócony – ich moc została bowiem dostrzeżona przez samego Sargerasa, Upadłego Tytana i stwórcę Legionu.\n\n### SARGERAS & WYGNANI\n\nSargeras ukazał się przywódcom Eredarów. Proponował im moc, wiedzę i dostatek, jakiego nie mogli sobie wyobrazić. Archimond i Kil’Jaeden zostali uwiedzeni przez obietnice boskiej istoty i jej chwałę – zamierzali postępować zgodnie z wszystkimi jej poleceniami. Velen jako jedyny miał wątpliwości. Podczas gdy medytował, objawiło mu się Naaru, istota stworzona z czystego Światła. Ostrzegła przywódcę o złych zamiarach Sargerasa i umożliwiła mu ucieczkę z rąk Tytana. Ona i jej podobne byty, miały przybyć na Argus w okrętach z magii i kryształu, by zabrać w gwiazdy tych, którzy oprą się pokusom. Velen i Ci, którzy mu zaufali, udali się na banicję i przyjęli miano Draenei, co oznacza „Wygnani”.",
+      "fields": {
+        "Rozmiar": "duży [1,9-2,5 m]",
+        "Języki": "wspólny, draenei",
+        "Cechy rasowe": "+2 SPT"
+      }
     },
     {
       "id": "ability:draenei:meczenski_zywot",
@@ -310,7 +380,7 @@
       "name": "Gniew Naaru",
       "page": 25,
       "parentId": "origin:draenei:armia_swiatlosci",
-      "text": "zadajesz celowi w zasięgu 10 j.\n1d6+2 punktów natychmiastowych obrażeń przebijających.\nMożna użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
+      "text": "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych obrażeń przebijających. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
       "activation": "aktywna"
     },
     {
@@ -319,7 +389,7 @@
       "name": "Ścieżka przez Cienie",
       "page": 25,
       "parentId": "origin:draenei:zlamani",
-      "text": "Złamany ma możliwość\nwejścia w magiczne Ukrycie. Szansa na sukces równa\n„Ukrycie”+20, czas rzucania: darmowe, koszt: 2 Energii.\nUkrycie utrzymuje się 10 minut. Można użyć trzy razy dziennie, nie częściej niż raz na godzinę.",
+      "text": "### Złamany ma możliwość\n\nwejścia w magiczne Ukrycie. Szansa na sukces równa „Ukrycie”+20, czas rzucania: darmowe, koszt: 2 Energii. Ukrycie utrzymuje się 10 minut. Można użyć trzy razy dziennie, nie częściej niż raz na godzinę.",
       "activation": "aktywna"
     },
     {
@@ -337,7 +407,12 @@
       "name": "Draenei z Exodaru",
       "page": 25,
       "parentId": "race:draenei",
-      "text": "Velen podróżował wśród gwiazd przez wiele tysiącleci. W tym czasie odnalazł wiele żyznych światów, jednak tym, na którym Draenei zawitali na najdłużej okazała się planeta Draenor. Jej mieszkańcami byli pokojowi, plemienni Orkowie, prymitywne Ogry i zadufane w sobie Arakkoa.\nKiedy jednak Legion ponownie odnalazł Draenei i spaczył Orków, by Ci im służyli, Velen musiał znowu ratować się ucieczką. Ponownie wyruszyli w długą drogę, tym razem znajdując planetę zwaną Azeroth.\nPrzynależność: Przymierze\nBONUSY DODATKOWE\n +3 STA\n Otrzymuje: „Mistycyzm (1)”"
+      "text": "Velen podróżował wśród gwiazd przez wiele tysiącleci. W tym czasie odnalazł wiele żyznych światów, jednak tym, na którym Draenei zawitali na najdłużej okazała się planeta Draenor. Jej mieszkańcami byli pokojowi, plemienni Orkowie, prymitywne Ogry i zadufane w sobie Arakkoa. Kiedy jednak Legion ponownie odnalazł Draenei i spaczył Orków, by Ci im służyli, Velen musiał znowu ratować się ucieczką. Ponownie wyruszyli w długą drogę, tym razem znajdując planetę zwaną Azeroth.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Przymierze",
+        "Cechy rasowe": "+3 STA",
+        "Otrzymuje": "„Mistycyzm (1)”"
+      }
     },
     {
       "id": "origin:draenei:armia_swiatlosci",
@@ -345,7 +420,12 @@
       "name": "Armia Światłości",
       "page": 25,
       "parentId": "race:draenei",
-      "text": "W dniu ucieczki Draenei z Argus, ku gwiazdom ruszyło wiele kryształowych okrętów. Większość podążyła za Prorokiem Velenem, by odnaleźć gdzieś wśród światła obcych słońc swój nowy dom. Część jednak zdecydowała się obrać drogę zemsty, drogę wojny. Przez tysiąclecia prowadzili oni walki partyzanckie przeciwko Legionowi, tytułując się Armią Światłości. Nie spoczną, póki zło nie zostanie całkowicie wykorzenione.\nPrzynależność: Przymierze\nBONUSY DODATKOWE\n +3 STA, +2 SPT, -2 INT\n Otrzymuje: „Przekonywanie & Dyplomacja (1)”"
+      "text": "W dniu ucieczki Draenei z Argus, ku gwiazdom ruszyło wiele kryształowych okrętów. Większość podążyła za Prorokiem Velenem, by odnaleźć gdzieś wśród światła obcych słońc swój nowy dom. Część jednak zdecydowała się obrać drogę zemsty, drogę wojny. Przez tysiąclecia prowadzili oni walki partyzanckie przeciwko Legionowi, tytułując się Armią Światłości. Nie spoczną, póki zło nie zostanie całkowicie wykorzenione.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Przymierze",
+        "Cechy rasowe": "+3 STA, +2 SPT, -2 INT",
+        "Otrzymuje": "„Przekonywanie & Dyplomacja (1)”"
+      }
     },
     {
       "id": "origin:draenei:zlamani",
@@ -353,14 +433,24 @@
       "name": "Złamani",
       "page": 25,
       "parentId": "race:draenei",
-      "text": "Ci Draenei, którym nie udało się opuścić Draenoru, musieli uciekać się do szukania schronień w niedostępnych lasach i moczarach. Wraz z upływem czasu, niestabilna energia Fel wywierała coraz większy wpływ na ich ciała. Z czasem Światło przestało słuchać ich modlitw, a ciała stały się zmutowanymi korpusami. Mimo, że zostali „złamani”, Draenei nie zamierzają się poddać, dopóki tli się jeszcze w ich sercach choćby niewielka nadzieja.\nPrzynależność: Neutralne\nBONUSY DODATKOWE\n +1 Odporności na Magię\n +3 AGY, +3 PER, -3 CHA\n Otrzymuje: „Ukrycie (1)”"
+      "text": "Ci Draenei, którym nie udało się opuścić Draenoru, musieli uciekać się do szukania schronień w niedostępnych lasach i moczarach. Wraz z upływem czasu, niestabilna energia Fel wywierała coraz większy wpływ na ich ciała. Z czasem Światło przestało słuchać ich modlitw, a ciała stały się zmutowanymi korpusami. Mimo, że zostali „złamani”, Draenei nie zamierzają się poddać, dopóki tli się jeszcze w ich sercach choćby niewielka nadzieja.\n\n### BONUSY DODATKOWE\n\n- +1 Odporności na Magię",
+      "fields": {
+        "Przynależność": "Neutralne",
+        "Cechy rasowe": "+3 AGY, +3 PER, -3 CHA",
+        "Otrzymuje": "„Ukrycie (1)”"
+      }
     },
     {
       "id": "race:nocne_elfy",
       "kind": "race",
       "name": "Nocne Elfy",
       "page": 26,
-      "text": "ŚWIT IMPERIUM\nElfy to starożytna rasa, która rozwinęła się nad brzegami Studni Wieczności. Ich Imperium, które poczęło rozwijać się około 12 000 lat temu zdominowało świat, dzięki mistrzostwu we władaniu magią tajemną. Pokonując stare Imperia Trolli i zapędzając je w najbardziej niedostępne lasy i góry, Imperium Dzieci Gwiazd zdobyło kontrolę niemal nad całym Azeroth.\n\nLEGION I WIELKIE ROZDARCIE\nPotęga Elfów i ich zaklęć nie uszła uwadze istot z innych planów egzystencji. Demony z Wirującej Otchłani wysłały do Królowej Elfów Azshary swoich posłańców, obiecując wielką moc i spełnienie wszelkich jej marzeń, jeśli ta pomoże przywołać na Azeroth ich armie. Azshara w swojej pysze zgodziła się na układ. Tak rozpoczęła się pierwsza inwazja Legionu na Azeroth. Walki trwały latami, Imperium drżało, miliony umierało. Ostatecznie plany Legionu zostały powstrzymane, lecz odbyło się to wielkim kosztem – Studnia Wieczności eksplodowała, powodując największy kataklizm jaki widział świat.\nWielki kontynent rozpadł się, tworząc mapę świata jaką znamy dzisiaj. Pozbawione źródła siły, mniej liczne i wyczerpane wojną, państwo Elfów nigdy nie wróciło już do pełni swojej siły. Wyczekują oni jednak ciągle powrotu Legionu, by być gotowi stanąć z nim do walki i ponownie ocalić Azeroth.\n\nBONUSY RASOWE\nRozmiar: średni [2,0 m -2,4 m]\nJęzyki: wspólny, darnassian\nCechy rasowe: +2 AGY\nZdolności rasowe:"
+      "text": "### ŚWIT IMPERIUM\n\nElfy to starożytna rasa, która rozwinęła się nad brzegami Studni Wieczności. Ich Imperium, które poczęło rozwijać się około 12 000 lat temu zdominowało świat, dzięki mistrzostwu we władaniu magią tajemną. Pokonując stare Imperia Trolli i zapędzając je w najbardziej niedostępne lasy i góry, Imperium Dzieci Gwiazd zdobyło kontrolę niemal nad całym Azeroth.\n\n### LEGION I WIELKIE ROZDARCIE\n\nPotęga Elfów i ich zaklęć nie uszła uwadze istot z innych planów egzystencji. Demony z Wirującej Otchłani wysłały do Królowej Elfów Azshary swoich posłańców, obiecując wielką moc i spełnienie wszelkich jej marzeń, jeśli ta pomoże przywołać na Azeroth ich armie. Azshara w swojej pysze zgodziła się na układ. Tak rozpoczęła się pierwsza inwazja Legionu na Azeroth. Walki trwały latami, Imperium drżało, miliony umierało. Ostatecznie plany Legionu zostały powstrzymane, lecz odbyło się to wielkim kosztem – Studnia Wieczności eksplodowała, powodując największy kataklizm jaki widział świat. Wielki kontynent rozpadł się, tworząc mapę świata jaką znamy dzisiaj. Pozbawione źródła siły, mniej liczne i wyczerpane wojną, państwo Elfów nigdy nie wróciło już do pełni swojej siły. Wyczekują oni jednak ciągle powrotu Legionu, by być gotowi stanąć z nim do walki i ponownie ocalić Azeroth.",
+      "fields": {
+        "Rozmiar": "średni [2,0 m -2,4 m]",
+        "Języki": "wspólny, darnassian",
+        "Cechy rasowe": "+2 AGY"
+      }
     },
     {
       "id": "ability:nocne_elfy:dzieci_gwiazd",
@@ -368,7 +458,7 @@
       "name": "Dzieci Gwiazd",
       "page": 26,
       "parentId": "race:nocne_elfy",
-      "text": "co piąty poziom otrzymujesz\ndodatkowo 2 Ducha (SPT)[poziomy: 5, 10, 15, 20, 25]."
+      "text": "co piąty poziom otrzymujesz dodatkowo 2 Ducha (SPT)[poziomy: 5, 10, 15, 20, 25]."
     },
     {
       "id": "ability:nocne_elfy:pamiec_wojny_starozytnych",
@@ -376,7 +466,7 @@
       "name": "Pamięć Wojny Starożytnych",
       "page": 26,
       "parentId": "race:nocne_elfy",
-      "text": "zwiększa o 5 szansę\nna sukces wszystkich akcji ofensywnych wymierzonych przeciwko Demonom."
+      "text": "zwiększa o 5 szansę na sukces wszystkich akcji ofensywnych wymierzonych przeciwko Demonom."
     },
     {
       "id": "ability:nocne_elfy_kaldorei:nocni_lowcy",
@@ -384,7 +474,7 @@
       "name": "Nocni łowcy",
       "page": 26,
       "parentId": "origin:nocne_elfy:kaldorei",
-      "text": "zwiększa szansę na trafienie krytyczne\nNocnego Elfa o 2% (4% podczas starć odbywających się po zachodzie Słońca)."
+      "text": "zwiększa szansę na trafienie krytyczne Nocnego Elfa o 2% (4% podczas starć odbywających się po zachodzie Słońca)."
     },
     {
       "id": "ability:nocne_elfy_kaldorei:nocne_istoty",
@@ -400,7 +490,7 @@
       "name": "Sztuczki",
       "page": 26,
       "parentId": "origin:nocne_elfy:wysoko_urodzeni",
-      "text": "otrzymujesz dostęp do Księgi Magii\nUniwersalnej Maga i otrzymujesz 2 PU do wydania na zdolności z tejże księgi. Jeśli posiadałeś już do niej dostęp, zamiast tego zyskujesz 3 PU do wydania na zdolności z tejże księgi. Otrzymujesz dodatkowe 1 PU\nna poziomie 5, 10, 15, 20 i 25."
+      "text": "otrzymujesz dostęp do Księgi Magii Uniwersalnej Maga i otrzymujesz 2 PU do wydania na zdolności z tejże księgi. Jeśli posiadałeś już do niej dostęp, zamiast tego zyskujesz 3 PU do wydania na zdolności z tejże księgi. Otrzymujesz dodatkowe 1 PU na poziomie 5, 10, 15, 20 i 25."
     },
     {
       "id": "ability:nocne_elfy_wysoko_urodzeni:magia_w_zylach",
@@ -416,7 +506,12 @@
       "name": "Kaldorei",
       "page": 26,
       "parentId": "race:nocne_elfy",
-      "text": "Po katastrofalnej eksplozji Studni Wieczności i rozdarciu Azeroth, potrzebna była znacząca zmiana sposobu życia Elfów. Wielkie Imperium obróciło się w perzynę, wiele milionów niewinnych żyć zostało utraconych. Przywódcy byłej rebelii stanęli na czele nowo powstającej społeczności.\nPostanowili obarczyć winą za kataklizm lekkomyślne używanie mocy tajemnej, które to miało zwrócić na świat uwagę Legionu. Oficjalnie zakazano studiowania mocy tajemnej – akademie zamykano, a wszelkie księgi jej nauczające zostały niszczone. Postanowiono, że nowe państwo elfów będzie utrzymane w duchu nauk druidycznych i skupione wokół kultu Elune.\nPrzynależność: Przymierze\nBONUSY DODATKOWE\n +3 SPT, +2 STA, -2 INT\n Otrzymuje: „Sztuka Przetrwania (1)”"
+      "text": "Po katastrofalnej eksplozji Studni Wieczności i rozdarciu Azeroth, potrzebna była znacząca zmiana sposobu życia Elfów. Wielkie Imperium obróciło się w perzynę, wiele milionów niewinnych żyć zostało utraconych. Przywódcy byłej rebelii stanęli na czele nowo powstającej społeczności. Postanowili obarczyć winą za kataklizm lekkomyślne używanie mocy tajemnej, które to miało zwrócić na świat uwagę Legionu. Oficjalnie zakazano studiowania mocy tajemnej – akademie zamykano, a wszelkie księgi jej nauczające zostały niszczone. Postanowiono, że nowe państwo elfów będzie utrzymane w duchu nauk druidycznych i skupione wokół kultu Elune.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Przymierze",
+        "Cechy rasowe": "+3 SPT, +2 STA, -2 INT",
+        "Otrzymuje": "„Sztuka Przetrwania (1)”"
+      }
     },
     {
       "id": "origin:nocne_elfy:wysoko_urodzeni",
@@ -424,14 +519,25 @@
       "name": "Wysoko Urodzeni",
       "page": 26,
       "parentId": "race:nocne_elfy",
-      "text": "Nie wszystkie Elfy porzuciły swoje kontakty z magią tajemną. W różnych zakątkach Azeroth znaleźć można odizolowane kolonie Wysoko Urodzonych, pozostałości po Imperium, które zniknęło 10 000 lat temu. Przeważnie otoczone są potężnymi zaklęciami, które skutecznie zapewniają im bezpieczeństwo niezależnie od zmian w otaczającym świecie. Część z nich przyłączyło się oficjalnie do Przymierza, inne do Hordy, lecz większość pozostała neutralna i obojętna na konflikty gorszych ras.\nPrzynależność: Przymierze lub Neutralne lub Horda\nBONUSY DODATKOWE\n +3 INT, +3 CHA, -3 SPT\n Otrzymuje: „Mistycyzm (1)”"
+      "text": "Nie wszystkie Elfy porzuciły swoje kontakty z magią tajemną. W różnych zakątkach Azeroth znaleźć można odizolowane kolonie Wysoko Urodzonych, pozostałości po Imperium, które zniknęło 10 000 lat temu. Przeważnie otoczone są potężnymi zaklęciami, które skutecznie zapewniają im bezpieczeństwo niezależnie od zmian w otaczającym świecie. Część z nich przyłączyło się oficjalnie do Przymierza, inne do Hordy, lecz większość pozostała neutralna i obojętna na konflikty gorszych ras.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Przymierze lub Neutralne lub Horda",
+        "Cechy rasowe": "+3 INT, +3 CHA, -3 SPT",
+        "Otrzymuje": "„Mistycyzm (1)”"
+      }
     },
     {
       "id": "race:wysokie_elfy",
       "kind": "race",
       "name": "Wysokie Elfy",
       "page": 27,
-      "text": "Założenie Quel’Thalas\nPo zakończonej Wojnie Starożytnych, społeczność Elfów w Kalimdorze odrzuciła użytkowanie mocy tajemnej. Wysokie Elfy są potomkami Wysoko Urodzonych (najwyższej kasty upadłego Imperium Kaldorei), którzy wyruszyli za Ocean, by zbudować własne królestwo i w spokoju kontynuować zgłębianie tajników magii. Porzucili kult księżyca i nocną aktywność, na zawsze wiążąc się ze Słońcem.\n\nWojny z Imperium Amani\nZiemie, na których osiadły Elfy, nie były niezamieszkałe.\nPiękne, mistyczne lasy stanowiły dom dla Trolli Amani –\ndumnego plemienia wojowników. Elfy toczyły z Trollami wojny przez tysiąclecia, wzmagając obustronną nienawiść.\n\nZniszczenie Studni Słońca\n\nStudnia Słońca zaopatrywała populację Elfów w energię magiczną. To starożytne miejsce mocy zostało zniszczone podczas niedawnej inwazji Plagi. Wiele Elfów zginęło w tamtych dniach. Rozbite społeczeństwo, bez źródła mocy, rozpadło się na dwie główne frakcje. Większa z nich przyjęła miano Krwawych Elfów i odwróciła się od Przymierza, które odmówiło im pomocy w potrzebie.\n\nBONUSY RASOWE\nRozmiar: średni [1,7-2,0 m]\nJęzyki: wspólny, thalassian\nCechy rasowe: +2 AGY, +2 PER, -2 STA\nZdolności rasowe:\n Otrzymuje: „Wyczucie Aury (1)”"
+      "text": "### Założenie Quel’Thalas\n\nPo zakończonej Wojnie Starożytnych, społeczność Elfów w Kalimdorze odrzuciła użytkowanie mocy tajemnej. Wysokie Elfy są potomkami Wysoko Urodzonych (najwyższej kasty upadłego Imperium Kaldorei), którzy wyruszyli za Ocean, by zbudować własne królestwo i w spokoju kontynuować zgłębianie tajników magii. Porzucili kult księżyca i nocną aktywność, na zawsze wiążąc się ze Słońcem.\n\n### Wojny z Imperium Amani\n\nZiemie, na których osiadły Elfy, nie były niezamieszkałe. Piękne, mistyczne lasy stanowiły dom dla Trolli Amani – dumnego plemienia wojowników. Elfy toczyły z Trollami wojny przez tysiąclecia, wzmagając obustronną nienawiść.\n\n### Zniszczenie Studni Słońca\n\nStudnia Słońca zaopatrywała populację Elfów w energię magiczną. To starożytne miejsce mocy zostało zniszczone podczas niedawnej inwazji Plagi. Wiele Elfów zginęło w tamtych dniach. Rozbite społeczeństwo, bez źródła mocy, rozpadło się na dwie główne frakcje. Większa z nich przyjęła miano Krwawych Elfów i odwróciła się od Przymierza, które odmówiło im pomocy w potrzebie.",
+      "fields": {
+        "Rozmiar": "średni [1,7-2,0 m]",
+        "Języki": "wspólny, thalassian",
+        "Cechy rasowe": "+2 AGY, +2 PER, -2 STA",
+        "Otrzymuje": "„Wyczucie Aury (1)”"
+      }
     },
     {
       "id": "ability:wysokie_elfy:magiczne_zmysly",
@@ -439,7 +545,7 @@
       "name": "Magiczne Zmysły",
       "page": 27,
       "parentId": "race:wysokie_elfy",
-      "text": "co piąty poziom otrzymujesz\ndodatkowo 2 Percepcji (PER)[poziomy: 5, 10, 15, 20, 25]."
+      "text": "co piąty poziom otrzymujesz dodatkowo 2 Percepcji (PER)[poziomy: 5, 10, 15, 20, 25]."
     },
     {
       "id": "ability:wysokie_elfy:magia_w_zylach",
@@ -455,7 +561,7 @@
       "name": "Światło Studni",
       "page": 27,
       "parentId": "origin:wysokie_elfy:krwawe_elfy_laska_slonca",
-      "text": "przywracasz sobie i wybranemu celowi 1d4+1 Życia. Regenerujesz tyle samo Energii.\nMożna użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek."
+      "text": "przywracasz sobie i wybranemu celowi 1d4+1 Życia. Regenerujesz tyle samo Energii. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek."
     },
     {
       "id": "ability:wysokie_elfy_wysokie_elfy_srebrne_przymierze:tajemna_czystosc",
@@ -471,7 +577,11 @@
       "name": "Krwawa Elfy: Pakt Upadku",
       "page": 27,
       "parentId": "race:wysokie_elfy",
-      "text": "Po zniszczeniu przez Plagę Studni Słońca, Elfy zaczęły popadać w głód many. Zapasy kryształów magicznych szybko się zmniejszały. Pozbawione sojuszników, Elfy udały się pod wodzą księcia Kael’thasa w daleką i niebezpieczną podróż do ruin Draenoru. Tam odnalazły one moc, która uchroni ich lud na zawsze od głodu – demoniczną energię Fel. Dzięki nauce jej kontroli, Elfy mogą wysysać energię z żywych istot. Utraciły jednak przez to łaskę Światła.\nPrzynależność: Horda\nBONUSY DODATKOWE\n +3 PER, +3 INT, -3 SPT"
+      "text": "Po zniszczeniu przez Plagę Studni Słońca, Elfy zaczęły popadać w głód many. Zapasy kryształów magicznych szybko się zmniejszały. Pozbawione sojuszników, Elfy udały się pod wodzą księcia Kael’thasa w daleką i niebezpieczną podróż do ruin Draenoru. Tam odnalazły one moc, która uchroni ich lud na zawsze od głodu – demoniczną energię Fel. Dzięki nauce jej kontroli, Elfy mogą wysysać energię z żywych istot. Utraciły jednak przez to łaskę Światła.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Horda",
+        "Cechy rasowe": "+3 PER, +3 INT, -3 SPT"
+      }
     },
     {
       "id": "ability:wysokie_elfy_krwawe_elfy_pakt_upadku:pakt_upadku",
@@ -487,7 +597,11 @@
       "name": "Krwawa Elfy: Łaska Słońca",
       "page": 27,
       "parentId": "race:wysokie_elfy",
-      "text": "Po odparciu Władcy Demonów Kil’Jaedena, Krwawe Elfy udowodniły, że są w stanie odkupić swoje liczne grzechy.\nDzięki ofierze Mu’ru, jednego ze Świetlistych Naaru, Słoneczna Studnia została odnowiona jako mieszanka czystych energii Tajemnej i Światła. Ci, którzy chcą porzucić drogę spaczenia mogą złączyć swego ducha z tym świętym miejsce i być wolni od głodu magii.\nPrzynależność: Horda\nBONUSY DODATKOWE\n „Światło Studni” – przywracasz sobie i wybranemu celowi 1d4+1 Życia. Regenerujesz tyle samo Energii.\nMożna użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek.\n +3 SPT, +3 CHA, -3 INT"
+      "text": "Po odparciu Władcy Demonów Kil’Jaedena, Krwawe Elfy udowodniły, że są w stanie odkupić swoje liczne grzechy. Dzięki ofierze Mu’ru, jednego ze Świetlistych Naaru, Słoneczna Studnia została odnowiona jako mieszanka czystych energii Tajemnej i Światła. Ci, którzy chcą porzucić drogę spaczenia mogą złączyć swego ducha z tym świętym miejsce i być wolni od głodu magii.\n\n### BONUSY DODATKOWE\n\n- „Światło Studni” – przywracasz sobie i wybranemu celowi 1d4+1 Życia. Regenerujesz tyle samo Energii. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek.",
+      "fields": {
+        "Przynależność": "Horda",
+        "Cechy rasowe": "+3 SPT, +3 CHA, -3 INT"
+      }
     },
     {
       "id": "origin:wysokie_elfy:wysokie_elfy_srebrne_przymierze",
@@ -495,14 +609,23 @@
       "name": "Wysokie Elfy: Srebrne Przymierze",
       "page": 27,
       "parentId": "race:wysokie_elfy",
-      "text": "Nie wszystkie Elfy odwróciły się od Przymierza. Te, które odmówiły przyjęcia miana Krwawych Elfów i utrzymują dawne sojusze, nadal tytułują się Wysokimi Elfami. Ich społeczność odeszła z królestwa Quel’Thalas i skupiła się w mieście Dalaranie, które zaspokaja ich popyt na magię.\nPrzynależność: Przymierze\nBONUSY DODATKOWE\n +3 INT"
+      "text": "Nie wszystkie Elfy odwróciły się od Przymierza. Te, które odmówiły przyjęcia miana Krwawych Elfów i utrzymują dawne sojusze, nadal tytułują się Wysokimi Elfami. Ich społeczność odeszła z królestwa Quel’Thalas i skupiła się w mieście Dalaranie, które zaspokaja ich popyt na magię.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Przymierze",
+        "Cechy rasowe": "+3 INT"
+      }
     },
     {
       "id": "race:orkowie",
       "kind": "race",
       "name": "Orkowie",
       "page": 28,
-      "text": "Plemiona Draenoru\nOrkowie wywodzą się ze świata o nazwie Draenor. Tworzyli społeczeństwo pełne szacunku do duchów natury i przodków, które podzielone było na liczne klany.\n\nPakt Mannorotha\nDraenor został odnaleziony przez siły Legionu. Demony oszukały orkowych liderów, obiecując im siłę i dostatek dla wszystkich plemion. Większość Orków wypiła krew potężnego Mannorotha, poddając się mu tym samym nieświadomie w niewolę. W zamian za siłę, stali się pionkami w planach Władców Legionu.\n\nNiewola i Wojny\nArmia zniewolonych Orków wyruszyła przez Mroczny\nPortal do obcego świata. Rozpoczęła się wielka inwazja. To właśnie by ją powstrzymać, zawarte zostało Przymierze.\n\nBONUSY RASOWE\nRozmiar: średni [1,6-2,0 m]\nJęzyki: wspólny, orczy\nCechy rasowe: +2 STR\nZdolności rasowe:\n +12 Odwagi"
+      "text": "### Plemiona Draenoru\n\nOrkowie wywodzą się ze świata o nazwie Draenor. Tworzyli społeczeństwo pełne szacunku do duchów natury i przodków, które podzielone było na liczne klany.\n\n### Pakt Mannorotha\n\nDraenor został odnaleziony przez siły Legionu. Demony oszukały orkowych liderów, obiecując im siłę i dostatek dla wszystkich plemion. Większość Orków wypiła krew potężnego Mannorotha, poddając się mu tym samym nieświadomie w niewolę. W zamian za siłę, stali się pionkami w planach Władców Legionu.\n\n### Niewola i Wojny\n\n### Armia zniewolonych Orków wyruszyła przez Mroczny\n\nPortal do obcego świata. Rozpoczęła się wielka inwazja. To właśnie by ją powstrzymać, zawarte zostało Przymierze.\n\n\n- +12 Odwagi",
+      "fields": {
+        "Rozmiar": "średni [1,6-2,0 m]",
+        "Języki": "wspólny, orczy",
+        "Cechy rasowe": "+2 STR"
+      }
     },
     {
       "id": "ability:orkowie:szal_bitewny",
@@ -518,7 +641,7 @@
       "name": "Ochrona Przodków",
       "page": 28,
       "parentId": "origin:orkowie:orkowie_maghar",
-      "text": "prosisz przodków o pomoc.\nGenerujesz 1d6+2 punktów Energii / Gniewu i zwiększasz swoją Odporność na Magię o 5 do początku swojej kolejnej tury. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne”."
+      "text": "prosisz przodków o pomoc. Generujesz 1d6+2 punktów Energii / Gniewu i zwiększasz swoją Odporność na Magię o 5 do początku swojej kolejnej tury. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne”."
     },
     {
       "id": "ability:orkowie_orkowie_hordy:lok_tar_ogar",
@@ -542,7 +665,12 @@
       "name": "Orkowie Mag’har",
       "page": 28,
       "parentId": "race:orkowie",
-      "text": "Nie wszyscy Orkowie wpadli w sidła Legionu i wypili demoniczną krew. Zachowali oni naturalny kolor skóry, kultywują swoje pradawne, szamanistyczne tradycje i kult Przodków. Są skupieni na walce o przetrwanie w co raz to mniej gościnnym świecie, jednak nigdy nie zapominają o honorze i treningu w świętych, rytualnych walkach.\nPrzynależność: Horda lub Neutralne\nBONUSY DODATKOWE\n +3 SPT\n Otrzymuje: „Sztuka Przetrwania (1)”"
+      "text": "Nie wszyscy Orkowie wpadli w sidła Legionu i wypili demoniczną krew. Zachowali oni naturalny kolor skóry, kultywują swoje pradawne, szamanistyczne tradycje i kult Przodków. Są skupieni na walce o przetrwanie w co raz to mniej gościnnym świecie, jednak nigdy nie zapominają o honorze i treningu w świętych, rytualnych walkach.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Horda lub Neutralne",
+        "Cechy rasowe": "+3 SPT",
+        "Otrzymuje": "„Sztuka Przetrwania (1)”"
+      }
     },
     {
       "id": "origin:orkowie:spaczeni_orkowie",
@@ -550,7 +678,12 @@
       "name": "Spaczeni Orkowie",
       "page": 28,
       "parentId": "race:orkowie",
-      "text": "Niektórym Orkom nie wystarczyła siła paktu Mannorotha –\npragnąc coraz więcej mocy, poczęli regularnie pić krew demonów. Są teraz silniejsi, szybsi i bystrzejsi, lecz ich ciała zostały wykrzywione przez niestabilne moce na obraz demonów. Zaprzedali swoją duszę w zamian za potęgę.\nPrzynależność: Neutralne\nBONUSY DODATKOWE\n +2 STR, +2 INT, +2 AGY, -2 SPT\n Otrzymuje: „Zastraszanie & Przesłuchiwanie (1)”"
+      "text": "Niektórym Orkom nie wystarczyła siła paktu Mannorotha – pragnąc coraz więcej mocy, poczęli regularnie pić krew demonów. Są teraz silniejsi, szybsi i bystrzejsi, lecz ich ciała zostały wykrzywione przez niestabilne moce na obraz demonów. Zaprzedali swoją duszę w zamian za potęgę.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Neutralne",
+        "Cechy rasowe": "+2 STR, +2 INT, +2 AGY, -2 SPT",
+        "Otrzymuje": "„Zastraszanie & Przesłuchiwanie (1)”"
+      }
     },
     {
       "id": "origin:orkowie:orkowie_hordy",
@@ -558,14 +691,25 @@
       "name": "Orkowie Hordy",
       "page": 28,
       "parentId": "race:orkowie",
-      "text": "Po przegranych wojnach, Orkowie byli zniewoleni, resztę swoich dni mieli spędzić w specjalnych obozach. Młody Ork o imieniu Thrall zjednoczył grupy Orków chowające się po lasach i uwolnił współbraci z obozów. Następnie poprowadził ich przez Ocean, do odległej krainy Kalimdor, gdzie Orkowie założyli swój nowy dom. Powstała Nowa Horda, Horda pełna honoru i dumy.\nPrzynależność: Horda\nBONUSY DODATKOWE\n +3 STA\n Otrzymuje: „Atletyka (1)”"
+      "text": "Po przegranych wojnach, Orkowie byli zniewoleni, resztę swoich dni mieli spędzić w specjalnych obozach. Młody Ork o imieniu Thrall zjednoczył grupy Orków chowające się po lasach i uwolnił współbraci z obozów. Następnie poprowadził ich przez Ocean, do odległej krainy Kalimdor, gdzie Orkowie założyli swój nowy dom. Powstała Nowa Horda, Horda pełna honoru i dumy.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Horda",
+        "Cechy rasowe": "+3 STA",
+        "Otrzymuje": "„Atletyka (1)”"
+      }
     },
     {
       "id": "race:taureni",
       "kind": "race",
       "name": "Taureni",
       "page": 29,
-      "text": "Koczowniczy Taureni\nTaureni są starożytnym, koczowniczym ludem. Niektóre taureńskie przekazy ustne zdają się opowiadać jeszcze o czasach Czarnego Imperium. Przez tysiąclecia Taureni przemierzali wielkie połacie Kalimdoru.\n\nWierzenia\nWszystkich Taurenów łączy szacunek do przodków i duchów natury. Ich miasta nie próbują nigdy zastąpić naturalnego środowiska, a raczej stopić się z nim. Stawiają swoje zabudowania na majestatycznych płaskowyżach, w bliskości pięknych klifów czy wodospadów. Dodatkowo, wielu Taurenów wyznaje nauki druidów.\n\nBONUSY RASOWE\nRozmiar: duży [2,5-3,5 m]\nJęzyki: wspólny, orczy, taur-ahe\nCechy rasowe: +2 STR, +4 STA, -2 AGY, -2 PER\nZdolności rasowe:\n Otrzymuje: „Sztuka Przetrwania (1)”"
+      "text": "### Koczowniczy Taureni\n\nTaureni są starożytnym, koczowniczym ludem. Niektóre taureńskie przekazy ustne zdają się opowiadać jeszcze o czasach Czarnego Imperium. Przez tysiąclecia Taureni przemierzali wielkie połacie Kalimdoru.\n\n### Wierzenia\n\nWszystkich Taurenów łączy szacunek do przodków i duchów natury. Ich miasta nie próbują nigdy zastąpić naturalnego środowiska, a raczej stopić się z nim. Stawiają swoje zabudowania na majestatycznych płaskowyżach, w bliskości pięknych klifów czy wodospadów. Dodatkowo, wielu Taurenów wyznaje nauki druidów.",
+      "fields": {
+        "Rozmiar": "duży [2,5-3,5 m]",
+        "Języki": "wspólny, orczy, taur-ahe",
+        "Cechy rasowe": "+2 STR, +4 STA, -2 AGY, -2 PER",
+        "Otrzymuje": "„Sztuka Przetrwania (1)”"
+      }
     },
     {
       "id": "ability:taureni:dluga_wedrowka",
@@ -573,7 +717,7 @@
       "name": "Długa Wędrówka",
       "page": 29,
       "parentId": "race:taureni",
-      "text": "co piąty poziom otrzymujesz\n2 Żywotności (STA)[poziomy: 5, 10, 15, 20, 25]."
+      "text": "co piąty poziom otrzymujesz 2 Żywotności (STA)[poziomy: 5, 10, 15, 20, 25]."
     },
     {
       "id": "ability:taureni_taureni_wysokogorscy:dar_cenariusa",
@@ -589,7 +733,7 @@
       "name": "Duch Eche’ro",
       "page": 29,
       "parentId": "origin:taureni:taureni_wysokogorscy",
-      "text": "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3\ni otrzymać dodatkowo Osłonę o wartości 3 punkty Życia do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”."
+      "text": "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3 i otrzymać dodatkowo Osłonę o wartości 3 punkty Życia do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”."
     },
     {
       "id": "ability:taureni_klan_krwawego_kopyta:krzepa",
@@ -597,7 +741,7 @@
       "name": "Krzepa",
       "page": 29,
       "parentId": "origin:taureni:klan_krwawego_kopyta",
-      "text": "obrażenia krytyczne zadawane przez postać zostają zwiększone o 1+1/20 STR [nie mnożące się].\nZdolności leczące w zakresie wartości krytycznych przywracają dodatkowo 1+1/20 SPT Życia swojemu celowi."
+      "text": "obrażenia krytyczne zadawane przez postać zostają zwiększone o 1+1/20 STR [nie mnożące się]. Zdolności leczące w zakresie wartości krytycznych przywracają dodatkowo 1+1/20 SPT Życia swojemu celowi."
     },
     {
       "id": "ability:taureni_klan_krwawego_kopyta:rozgrzanie",
@@ -613,7 +757,11 @@
       "name": "Taureni Wysokogórscy",
       "page": 29,
       "parentId": "race:taureni",
-      "text": "Taureni zamieszkujący wysokie szczyty górskie Złamanych Wysp mają szczególny kontakt z naturą. Podczas Wojny Starożytnych ich przodkowie ruszyli do starcia przeciw Demonów u boku Dzikich Bogów. W nagrodę, półbóg Cenarius udzielił im i ich potomkom błogosławieństwa, którego znakiem jest ich charakterystyczne poroże.\nPrzynależność: Horda lub Neutralne\nBONUSY DODATKOWE\n +2 AGY"
+      "text": "Taureni zamieszkujący wysokie szczyty górskie Złamanych Wysp mają szczególny kontakt z naturą. Podczas Wojny Starożytnych ich przodkowie ruszyli do starcia przeciw Demonów u boku Dzikich Bogów. W nagrodę, półbóg Cenarius udzielił im i ich potomkom błogosławieństwa, którego znakiem jest ich charakterystyczne poroże.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Przynależność": "Horda lub Neutralne",
+        "Cechy rasowe": "+2 AGY"
+      }
     },
     {
       "id": "origin:taureni:taunka",
@@ -621,7 +769,11 @@
       "name": "Taunka",
       "page": 29,
       "parentId": "race:taureni",
-      "text": "Przodkowie Taurenów, którzy przebywali na północy\nKalimdoru przed Wielkim Rozdarciem, zostali w jego wyniku tam uwięzieni. Przez tysiąclecia przystosowywali się do trudnych warunków Northrendu. Obecnie są prawdziwymi mistrzami przetrwania.\nPrzynależność: Horda lub Neutralne\nBONUSY DODATKOWE\n +2 Energii\n +2 STA"
+      "text": "### Przodkowie Taurenów, którzy przebywali na północy\n\nKalimdoru przed Wielkim Rozdarciem, zostali w jego wyniku tam uwięzieni. Przez tysiąclecia przystosowywali się do trudnych warunków Northrendu. Obecnie są prawdziwymi mistrzami przetrwania.\n\n### BONUSY DODATKOWE\n\n- +2 Energii",
+      "fields": {
+        "Przynależność": "Horda lub Neutralne",
+        "Cechy rasowe": "+2 STA"
+      }
     },
     {
       "id": "origin:taureni:klan_krwawego_kopyta",
@@ -629,14 +781,24 @@
       "name": "Klan Krwawego Kopyta",
       "page": 29,
       "parentId": "race:taureni",
-      "text": "Taureni z Klanu Krwawego Kopyta przeżyli w swojej historii wiele trudności i nieszczęść. Przez inwazje dzikich Centaurów zostali wypchnięci z żyznych pól krainy Mulgore i byli zmuszeni błąkać się po Pustkowiach w poszukiwaniu zasobów potrzebnych do przeżycia. Sytuacja odmieniła się, kiedy do Kalimdoru przybyła Horda pod wodzą Thralla.\nOrkowie pomogli Taurenom odbić swoją ojczyznę. Okazało się, że oba ludy łączy cześć oddawana przodkom i duchom natury, jak również honor i zaciekłość wykazywana w walce.\nTaureni dołączyli do Hordy, razem z Orkami i Trollami Mrocznej Włóczni stanowią jeden z jej głównych filarów.\nPrzynależność: Horda\nBONUSY DODATKOWE\n +3 Życia\n +2 SPT"
+      "text": "Taureni z Klanu Krwawego Kopyta przeżyli w swojej historii wiele trudności i nieszczęść. Przez inwazje dzikich Centaurów zostali wypchnięci z żyznych pól krainy Mulgore i byli zmuszeni błąkać się po Pustkowiach w poszukiwaniu zasobów potrzebnych do przeżycia. Sytuacja odmieniła się, kiedy do Kalimdoru przybyła Horda pod wodzą Thralla. Orkowie pomogli Taurenom odbić swoją ojczyznę. Okazało się, że oba ludy łączy cześć oddawana przodkom i duchom natury, jak również honor i zaciekłość wykazywana w walce. Taureni dołączyli do Hordy, razem z Orkami i Trollami Mrocznej Włóczni stanowią jeden z jej głównych filarów.\n\n### BONUSY DODATKOWE\n\n- +3 Życia",
+      "fields": {
+        "Przynależność": "Horda",
+        "Cechy rasowe": "+2 SPT"
+      }
     },
     {
       "id": "race:ogry",
       "kind": "race",
       "name": "Ogry",
       "page": 30,
-      "text": "Imperium Gorian\nOgry pochodzą ze świata o nazwie Draenor. Jeśli wierzyć starożytnym legendom Orków, Ogry stworzyły tam kiedyś podobno działające sprawnie Imperium. Państwo miało mieć zapędy ekspansywne i parać się handlem i wyzyskiem niewolników. Nawet jeśli owo straszliwe państwo kiedyś istniało, na szczęście przepadło w odmętach historii.\n\nPrzybycie na Azeroth\nPrymitywne Ogry zostały podporządkowane przez powstającą Orkową Hordę. Plugawa armia wyruszyła przez Mroczny Portal i zaatakowała Azeroth. Orkowie przegrali wojnę, a Ogry rozeszły się po odludnych miejscach. Obecnie Ogry można spotkać w niemal każdym zakątku Draenoru i Azeroth. Niektóre klany na powrót dołączyły w szeregi Hordy.\n\nBONUSY RASOWE\nRozmiar: duży [2,5-4,0 m]\nJęzyki: wspólny, ogrzy, orczy lub gobliński\nPrzynależność: Horda lub Neutralne\nCechy rasowe: +2 STR, +2 STA, -2 AGY\nZdolności rasowe:"
+      "text": "### Imperium Gorian\n\nOgry pochodzą ze świata o nazwie Draenor. Jeśli wierzyć starożytnym legendom Orków, Ogry stworzyły tam kiedyś podobno działające sprawnie Imperium. Państwo miało mieć zapędy ekspansywne i parać się handlem i wyzyskiem niewolników. Nawet jeśli owo straszliwe państwo kiedyś istniało, na szczęście przepadło w odmętach historii.\n\n### Przybycie na Azeroth\n\nPrymitywne Ogry zostały podporządkowane przez powstającą Orkową Hordę. Plugawa armia wyruszyła przez Mroczny Portal i zaatakowała Azeroth. Orkowie przegrali wojnę, a Ogry rozeszły się po odludnych miejscach. Obecnie Ogry można spotkać w niemal każdym zakątku Draenoru i Azeroth. Niektóre klany na powrót dołączyły w szeregi Hordy.",
+      "fields": {
+        "Rozmiar": "duży [2,5-4,0 m]",
+        "Języki": "wspólny, ogrzy, orczy lub gobliński",
+        "Przynależność": "Horda lub Neutralne",
+        "Cechy rasowe": "+2 STR, +2 STA, -2 AGY"
+      }
     },
     {
       "id": "ability:ogry:maczuga_od_kolyski",
@@ -660,7 +822,7 @@
       "name": "Szał bitewny",
       "page": 30,
       "parentId": "origin:ogry:mok_nathal",
-      "text": "otrzymanie obrażeń zwiększa szansę na trafienie krytyczne do końca twojej najbliższej tury o 5%\n(może się kumulować do 3 ładunków)."
+      "text": "otrzymanie obrażeń zwiększa szansę na trafienie krytyczne do końca twojej najbliższej tury o 5% (może się kumulować do 3 ładunków)."
     },
     {
       "id": "ability:ogry_ogry_wojownicy:chodzace_miesnie",
@@ -668,7 +830,7 @@
       "name": "Chodzące Mięśnie",
       "page": 30,
       "parentId": "origin:ogry:ogry_wojownicy",
-      "text": "co piąty poziom otrzymujesz\n2 punkty Siły (STR)[poziomy: 5, 10, 15, 20, 25]."
+      "text": "co piąty poziom otrzymujesz 2 punkty Siły (STR)[poziomy: 5, 10, 15, 20, 25]."
     },
     {
       "id": "ability:ogry_ogry_wojownicy:potezne_grzmotniecie",
@@ -676,7 +838,7 @@
       "name": "Potężne Grzmotnięcie",
       "page": 30,
       "parentId": "origin:ogry:ogry_wojownicy",
-      "text": "raz na 4 tury masz możliwość wzmocnić swój kolejny atak podstawowy w tej turze.\nJeśli trafi cel, zada mu dodatkowo 1d4 obrażeń i odrzuci cel o 1d4 j. do tyłu [o ile jest duży lub mniejszy]. Jest to darmowa, pewna akcja „Inne” ."
+      "text": "raz na 4 tury masz możliwość wzmocnić swój kolejny atak podstawowy w tej turze. Jeśli trafi cel, zada mu dodatkowo 1d4 obrażeń i odrzuci cel o 1d4 j. do tyłu [o ile jest duży lub mniejszy]. Jest to darmowa, pewna akcja „Inne” ."
     },
     {
       "id": "origin:ogry:ogrzy_magowie",
@@ -684,7 +846,11 @@
       "name": "Ogrzy Magowie",
       "page": 30,
       "parentId": "race:ogry",
-      "text": "Nieliczne Ogry rodzą się z dodatkową głową. Są one inteligentniejsze od swoich pobratymców i posiadają predyspozycje do użytkowania magii. Często zajmują funkcje liderów Ogrzych społeczności lub ich doradców.\nIch koordynacja ruchowa jednak jest ograniczona, gdyż obie głowy mają osobne osobowości i różne pomysły.\nBONUSY DODATKOWE\n +1 Odporności na Magię\n +3 INT, +3 STA, -3 AGY\n Otrzymuje: „Koncentracja (1)”"
+      "text": "Nieliczne Ogry rodzą się z dodatkową głową. Są one inteligentniejsze od swoich pobratymców i posiadają predyspozycje do użytkowania magii. Często zajmują funkcje liderów Ogrzych społeczności lub ich doradców. Ich koordynacja ruchowa jednak jest ograniczona, gdyż obie głowy mają osobne osobowości i różne pomysły.\n\n### BONUSY DODATKOWE\n\n- +1 Odporności na Magię",
+      "fields": {
+        "Cechy rasowe": "+3 INT, +3 STA, -3 AGY",
+        "Otrzymuje": "„Koncentracja (1)”"
+      }
     },
     {
       "id": "origin:ogry:mok_nathal",
@@ -692,7 +858,11 @@
       "name": "Mok’nathal",
       "page": 30,
       "parentId": "race:ogry",
-      "text": "Mok’nathal to klan pół-ogrów, pół-orków. Członkowie klanu są potężni jak Ogry, lecz posiadają inteligencję Orka. PółOgry są rzadkością na Azeroth, większość z nich żyje w Draenorze. Bycie Mok’nathal to nie tylko pochodzenie, to filozofia życia opierająca się na dumie i wytrwałości.\nBONUSY DODATKOWE\n +3 AGY\n Otrzymuje: „Ukrycie (1)”"
+      "text": "Mok’nathal to klan pół-ogrów, pół-orków. Członkowie klanu są potężni jak Ogry, lecz posiadają inteligencję Orka. PółOgry są rzadkością na Azeroth, większość z nich żyje w Draenorze. Bycie Mok’nathal to nie tylko pochodzenie, to filozofia życia opierająca się na dumie i wytrwałości.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 AGY",
+        "Otrzymuje": "„Ukrycie (1)”"
+      }
     },
     {
       "id": "origin:ogry:ogry_wojownicy",
@@ -700,14 +870,24 @@
       "name": "Ogry Wojownicy",
       "page": 30,
       "parentId": "race:ogry",
-      "text": "Ogry to prawdopodobnie jedna z najsilniejszych ras. Ogry są silne… bardzo silne. W czasach wojen bywały stosowane jako żywe machiny oblężnicze – przedzierały się przez formacje wrogów i prowizoryczne fortyfikacje. Ci, którzy decydują się stanąć z Ogrem do walki twarzą w twarz, prawdopodobnie nie są od Ogra dużo mądrzejsi.\nBONUSY DODATKOWE\n +3 STR, +3 STA, -3 INT\n Otrzymuje: „Wytrzymałość (1)”"
+      "text": "Ogry to prawdopodobnie jedna z najsilniejszych ras. Ogry są silne… bardzo silne. W czasach wojen bywały stosowane jako żywe machiny oblężnicze – przedzierały się przez formacje wrogów i prowizoryczne fortyfikacje. Ci, którzy decydują się stanąć z Ogrem do walki twarzą w twarz, prawdopodobnie nie są od Ogra dużo mądrzejsi.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 STR, +3 STA, -3 INT",
+        "Otrzymuje": "„Wytrzymałość (1)”"
+      }
     },
     {
       "id": "race:plemiona_trolli",
       "kind": "race",
       "name": "Plemiona Trolli",
       "page": 31,
-      "text": "Prawowici Władcy Świata\nTrolle to starożytna rasa, która zamieszkuje niemal wszystkie rejony Azeroth. Od lodowych pustkowi, przez bujne dżungle, po rozpalone pustynie, ich narody zdominowały każdy ekosystem. Niegdyś Imperium Trolli rządziło niemal całym Światem – być może nadchodzi czas, by odzyskali swoje prawowite dziedzictwo.\n\nBONUSY RASOWE\nRozmiar: średni [2,0-2,5 m]\nJęzyki: wspólny, zandali\nPrzynależność: Neutralne\nCechy rasowe: +2 AGY\nZdolności rasowe:"
+      "text": "### Prawowici Władcy Świata\n\nTrolle to starożytna rasa, która zamieszkuje niemal wszystkie rejony Azeroth. Od lodowych pustkowi, przez bujne dżungle, po rozpalone pustynie, ich narody zdominowały każdy ekosystem. Niegdyś Imperium Trolli rządziło niemal całym Światem – być może nadchodzi czas, by odzyskali swoje prawowite dziedzictwo.",
+      "fields": {
+        "Rozmiar": "średni [2,0-2,5 m]",
+        "Języki": "wspólny, zandali",
+        "Przynależność": "Neutralne",
+        "Cechy rasowe": "+2 AGY"
+      }
     },
     {
       "id": "ability:plemiona_trolli:trollowa_regeneracja",
@@ -731,7 +911,7 @@
       "name": "Pomścić Zul’Jina!",
       "page": 31,
       "parentId": "origin:plemiona_trolli:trolle_amani",
-      "text": "Ty i sojusznicy w\npromieniu 10 j. możecie wykonać w obecnej / najbliższej turze 1 akcję „Ruch” jako akcję darmową. Dodatkowo po wykonaniu tego ruchu, szansa na sukces kolejnej reakcji rośnie o 10. Można użyć raz na godzinę.",
+      "text": "### Ty i sojusznicy w\n\npromieniu 10 j. możecie wykonać w obecnej / najbliższej turze 1 akcję „Ruch” jako akcję darmową. Dodatkowo po wykonaniu tego ruchu, szansa na sukces kolejnej reakcji rośnie o 10. Można użyć raz na godzinę.",
       "activation": "aktywna"
     },
     {
@@ -748,7 +928,7 @@
       "name": "Bogowie Piasków",
       "page": 31,
       "parentId": "origin:plemiona_trolli:trolle_farraki",
-      "text": "wybierz Loa, którego czcisz,\na otrzymasz Jego błogosławieństwo:"
+      "text": "wybierz Loa, którego czcisz, a otrzymasz Jego błogosławieństwo:"
     },
     {
       "id": "ability:plemiona_trolli_trolle_farraki:eraka_no_kimbul",
@@ -756,7 +936,7 @@
       "name": "Eraka no Kimbul",
       "page": 31,
       "parentId": "origin:plemiona_trolli:trolle_farraki",
-      "text": "zwiększa Odwagę o 20. Raz na 5\ntur możesz wywołać u wybranego wroga w promieniu 3 j. test na Strach (0). Jest to darmowa akcja „Inna”."
+      "text": "zwiększa Odwagę o 20. Raz na 5 tur możesz wywołać u wybranego wroga w promieniu 3 j. test na Strach (0). Jest to darmowa akcja „Inna”."
     },
     {
       "id": "ability:plemiona_trolli_trolle_farraki:elortha_no_shadra",
@@ -772,7 +952,7 @@
       "name": "Ueetay no Mueh'Zala",
       "page": 31,
       "parentId": "origin:plemiona_trolli:trolle_farraki",
-      "text": "kiedy wróg w promieniu 10 j.\ntraci przytomność lub umiera, regenerujesz 1 Energii / Gniewu. Może wystąpić maksymalnie raz za wroga."
+      "text": "kiedy wróg w promieniu 10 j. traci przytomność lub umiera, regenerujesz 1 Energii / Gniewu. Może wystąpić maksymalnie raz za wroga."
     },
     {
       "id": "origin:plemiona_trolli:trolle_drakkari",
@@ -780,7 +960,11 @@
       "name": "Trolle Drakkari",
       "page": 31,
       "parentId": "race:plemiona_trolli",
-      "text": "Trolle Drakkari trwały przez tysiąclecia na lodowych połaciach Northrendu. Toczyli wojny z Nerubianami czy Vrykulami, lecz nie mogło się to równać z Inwazją Nieumarłych, która przetoczyła się ostatnio po ich ziemiach.\nW obliczu zniszczeń trolle zwróciły się przeciwko własnym bóstwom i ukradły im moc. Drakkari przegrały wojnę mimo to, lecz teraz pozbawione są opieki Loa. Czy ich królestwu uda się kiedyś odnaleźć odkupienie?\nBONUSY DODATKOWE\n +3 STA, +3 CHA, -3 SPT\n Otrzymuje: „Sztuka Przetrwania (1)”"
+      "text": "Trolle Drakkari trwały przez tysiąclecia na lodowych połaciach Northrendu. Toczyli wojny z Nerubianami czy Vrykulami, lecz nie mogło się to równać z Inwazją Nieumarłych, która przetoczyła się ostatnio po ich ziemiach. W obliczu zniszczeń trolle zwróciły się przeciwko własnym bóstwom i ukradły im moc. Drakkari przegrały wojnę mimo to, lecz teraz pozbawione są opieki Loa. Czy ich królestwu uda się kiedyś odnaleźć odkupienie?\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 STA, +3 CHA, -3 SPT",
+        "Otrzymuje": "„Sztuka Przetrwania (1)”"
+      }
     },
     {
       "id": "origin:plemiona_trolli:trolle_amani",
@@ -788,7 +972,11 @@
       "name": "Trolle Amani",
       "page": 31,
       "parentId": "race:plemiona_trolli",
-      "text": "Leśne Trolle stanowią odwiecznych wrogów Wysokich\nElfów. Podczas Inwazji Orków, Amani dołączyli do ich siły, by razem pokonać ludzi i elfów. Obecnie to dumne plemię zostało samo, bez sprzymierzeńców. Amani jednak przetrwają i odnajdą swoją zemstę. Pomścić Zul’Jina!\nBONUSY DODATKOWE\n +3 PER\n Otrzymuje: „Akrobatyka (1)”"
+      "text": "### Leśne Trolle stanowią odwiecznych wrogów Wysokich\n\nElfów. Podczas Inwazji Orków, Amani dołączyli do ich siły, by razem pokonać ludzi i elfów. Obecnie to dumne plemię zostało samo, bez sprzymierzeńców. Amani jednak przetrwają i odnajdą swoją zemstę. Pomścić Zul’Jina!\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 PER",
+        "Otrzymuje": "„Akrobatyka (1)”"
+      }
     },
     {
       "id": "origin:plemiona_trolli:trolle_gurubashi",
@@ -796,7 +984,11 @@
       "name": "Trolle Gurubashi",
       "page": 31,
       "parentId": "race:plemiona_trolli",
-      "text": "Zamieszkujące południe Wschodnich Królestw dżunglowe Trolle są znane z wyjątkowej brutalności i barbarzyństwa.\nIch kapłani parają się mrocznymi rytuałami. Ich społeczność jest obecnie podzielona na liczne plemiona.\nBONUSY DODATKOWE\n +3 STR, +3 STA, -3 INT\n Otrzymuje: „Atletyka (1)”"
+      "text": "Zamieszkujące południe Wschodnich Królestw dżunglowe Trolle są znane z wyjątkowej brutalności i barbarzyństwa. Ich kapłani parają się mrocznymi rytuałami. Ich społeczność jest obecnie podzielona na liczne plemiona.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 STR, +3 STA, -3 INT",
+        "Otrzymuje": "„Atletyka (1)”"
+      }
     },
     {
       "id": "origin:plemiona_trolli:trolle_farraki",
@@ -804,7 +996,11 @@
       "name": "Trolle Farraki",
       "page": 31,
       "parentId": "race:plemiona_trolli",
-      "text": "Trolle z plemienia Furii Piasku to prawdziwi mistrzowie przetrwania. Zbudowali swoje państwo na Tanaris –\nnajwiększej pustyni na całym Azeroth. Mimo wielu wojen ze straszliwymi Aquirami i ekstremalnych warunków, ich cywilizacja trwa od tysiącleci.\nBONUSY DODATKOWE\n +3 SPT, +2 STA, -2 PER\n Otrzymuje: „Przeszukiwanie (1)”"
+      "text": "Trolle z plemienia Furii Piasku to prawdziwi mistrzowie przetrwania. Zbudowali swoje państwo na Tanaris – największej pustyni na całym Azeroth. Mimo wielu wojen ze straszliwymi Aquirami i ekstremalnych warunków, ich cywilizacja trwa od tysiącleci.\n\n### BONUSY DODATKOWE",
+      "fields": {
+        "Cechy rasowe": "+3 SPT, +2 STA, -2 PER",
+        "Otrzymuje": "„Przeszukiwanie (1)”"
+      }
     },
     {
       "id": "origin:trolle_mrocznej_wloczni:plemie_mrocznej_wloczni",
@@ -827,7 +1023,10 @@
       "kind": "race",
       "name": "Nieumarli",
       "page": 33,
-      "text": "Klątwa Nieumarłych\nWiększość Nieumarłych jest pozbawionymi rozumu, pustymi skorupami powołanymi do życia przez mroczną magię, straszliwe czyny lub wciąż żywe emocje. Część umarłych zachowała jednak swoją wolę i wspomnienia.\n\nBONUSY RASOWE\nCechy rasowe: +2 SPT, +2 PER, -2 CHA\nZdolności rasowe:"
+      "text": "### Klątwa Nieumarłych\n\nWiększość Nieumarłych jest pozbawionymi rozumu, pustymi skorupami powołanymi do życia przez mroczną magię, straszliwe czyny lub wciąż żywe emocje. Część umarłych zachowała jednak swoją wolę i wspomnienia.",
+      "fields": {
+        "Cechy rasowe": "+2 SPT, +2 PER, -2 CHA"
+      }
     },
     {
       "id": "ability:nieumarli:wola_nieumarlego",
@@ -835,7 +1034,7 @@
       "name": "Wola Nieumarłego",
       "page": 33,
       "parentId": "race:nieumarli",
-      "text": "kiedy Nieumarły używa Punktu\nPrzeznaczenia, przywraca sobie (1+1/5 poziomu) d4\nbrakujących punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu."
+      "text": "kiedy Nieumarły używa Punktu\n\n### Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4\n\nbrakujących punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu."
     },
     {
       "id": "ability:nieumarli:przegnily_umysl",
@@ -851,9 +1050,10 @@
       "name": "Krzyk Banshee",
       "page": 33,
       "parentId": "origin:nieumarli:porzuceni_umarle_elfy",
-      "text": "wydajesz przeraźliwy krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymają 1d4 prawdziwych obrażeń, a ich szansa na sukces kolejnej akcji spadnie o 15. Można wykonać raz na godzinę, jako darmową,\npewną akcję [typ: Inne].",
+      "text": "wydajesz przeraźliwy krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymają 1d4 prawdziwych obrażeń, a ich szansa na sukces kolejnej akcji spadnie o 15. Można wykonać raz na godzinę, jako darmową, pewną akcję.",
       "fields": {
-        "Typ": "Inne"
+        "Typ": "Inne",
+        "typ": "Inne"
       }
     },
     {
@@ -862,7 +1062,7 @@
       "name": "Determinacja",
       "page": 33,
       "parentId": "origin:nieumarli:porzuceni_mieszkancy_lordaeronu",
-      "text": "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków].\nPostać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu."
+      "text": "jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” [maksymalnie 7 ładunków]. Postać może zużyć (jako darmową akcję) wszystkie zebrane przez siebie ładunki, gdy ma nie zdać wybranego testu, by obniżyć wyrzucony wynik o 2 x liczba ładunków. Obniżenie wartości rzutu nie może wywołać krytycznego sukcesu."
     },
     {
       "id": "ability:nieumarli_porzuceni_mieszkancy_lordaeronu:nieczysta_regeneracja",
@@ -878,7 +1078,12 @@
       "name": "Porzuceni: Umarłe Elfy",
       "page": 33,
       "parentId": "race:nieumarli",
-      "text": "Kiedy Król Lisz zaatakował Quel’Thalas, wiele Wysokich Elfów straciło życie. Obecnie, razem z nieumarłymi ludźmi z Lordaeronu, stanowią „Porzuconych”.\nJęzyki: wspólny, thalassian, gutterspeak\nPrzynależność: Horda\nBONUSY DODATKOWE\n Istota jest Nieumarła. Otrzymuje „Wyczucie Aury (1)”\n +3 PER"
+      "text": "Kiedy Król Lisz zaatakował Quel’Thalas, wiele Wysokich Elfów straciło życie. Obecnie, razem z nieumarłymi ludźmi z Lordaeronu, stanowią „Porzuconych”.\n\n### BONUSY DODATKOWE\n\n- Istota jest Nieumarła. Otrzymuje „Wyczucie Aury (1)”",
+      "fields": {
+        "Języki": "wspólny, thalassian, gutterspeak",
+        "Przynależność": "Horda",
+        "Cechy rasowe": "+3 PER"
+      }
     },
     {
       "id": "origin:nieumarli:san_layn",
@@ -886,7 +1091,13 @@
       "name": "San’layn",
       "page": 33,
       "parentId": "race:nieumarli",
-      "text": "Krwawe Elfy, które wyruszyły na wojnę przeciwko Pladze na Northrend zostały pokonane. Król Lisz przeprowadzał na ciałach poległych mroczne eksperymenty. Udało mu się dzięki nim stworzyć idealnych żołnierzy.\nJęzyki: wspólny, thalassian\nPrzynależność: Neutralne lub Horda\nBONUSY DODATKOWE\n Istota jest Nieumarła i czerpie korzyści, z wyjątkiem.\nkonieczności żywienia się krwią, by podtrzymać swoją siłę.\n Otrzymuje: „Wyczucie Aury (1)”\n +3 AGY"
+      "text": "Krwawe Elfy, które wyruszyły na wojnę przeciwko Pladze na Northrend zostały pokonane. Król Lisz przeprowadzał na ciałach poległych mroczne eksperymenty. Udało mu się dzięki nim stworzyć idealnych żołnierzy.\n\n### BONUSY DODATKOWE\n\n- Istota jest Nieumarła i czerpie korzyści, z wyjątkiem. konieczności żywienia się krwią, by podtrzymać swoją siłę.",
+      "fields": {
+        "Języki": "wspólny, thalassian",
+        "Przynależność": "Neutralne lub Horda",
+        "Cechy rasowe": "+3 AGY",
+        "Otrzymuje": "„Wyczucie Aury (1)”"
+      }
     },
     {
       "id": "origin:nieumarli:porzuceni_mieszkancy_lordaeronu",
@@ -894,49 +1105,93 @@
       "name": "Porzuceni: Mieszkańcy Lordaeronu",
       "page": 33,
       "parentId": "race:nieumarli",
-      "text": "Porzuceni to grupa Nieumarłych, który uwolnili swoją wolę spod wpływu Króla Lisza podczas momentu jego słabości.\nWiększość Porzuconych to zamordowani mieszkańcy ludzkiego Królestwa Lordearon, lecz w ich szeregach znajdują się również Nieumarli przedstawiciele innych ras.\nW celu ochrony przed agresją Przymierza, Porzuceni zdecydowali się dołączyć do Hordy. Większość Porzuconych porzuca swoje dawne życie i szuka nowego celu. Większość odrzuca dawne wierzenia i oddaje cześć Mrocznej Pani.\nJęzyki: wspólny, ludzki, gutterspeak\nPrzynależność: Horda\nBONUSY DODATKOWE\n Istota jest Nieumarła. Zyskuje: „Zbieranie Informacji (1)”\n +3 STA"
+      "text": "Porzuceni to grupa Nieumarłych, który uwolnili swoją wolę spod wpływu Króla Lisza podczas momentu jego słabości. Większość Porzuconych to zamordowani mieszkańcy ludzkiego Królestwa Lordearon, lecz w ich szeregach znajdują się również Nieumarli przedstawiciele innych ras. W celu ochrony przed agresją Przymierza, Porzuceni zdecydowali się dołączyć do Hordy. Większość Porzuconych porzuca swoje dawne życie i szuka nowego celu. Większość odrzuca dawne wierzenia i oddaje cześć Mrocznej Pani.\n\n### BONUSY DODATKOWE\n\n- Istota jest Nieumarła. Zyskuje: „Zbieranie Informacji (1)”",
+      "fields": {
+        "Języki": "wspólny, ludzki, gutterspeak",
+        "Przynależność": "Horda",
+        "Cechy rasowe": "+3 STA"
+      }
     },
     {
       "id": "race:trolle_mrocznej_wloczni",
       "kind": "race",
       "name": "Trolle Mrocznej Włóczni",
       "page": 32,
-      "text": "BONUSY RASOWE\nRozmiar: średni [2,0-2,5 m]\nJęzyki: wspólny, zandali, orczy lub taur-ahe\nPrzynależność: Horda\nCechy rasowe: +2, AGY, +3 SPT\nZdolności rasowe:\n Otrzymuje: „Pływanie (1)” oraz „Żegluga & Nawigacja (1)”"
+      "text": "",
+      "fields": {
+        "Rozmiar": "średni [2,0-2,5 m]",
+        "Języki": "wspólny, zandali, orczy lub taur-ahe",
+        "Przynależność": "Horda",
+        "Cechy rasowe": "+2, AGY, +3 SPT",
+        "Otrzymuje": "„Pływanie (1)” oraz „Żegluga & Nawigacja (1)”"
+      }
     },
     {
       "id": "race:gobliny",
       "kind": "race",
       "name": "Gobliny",
       "page": 32,
-      "text": "Kult Pieniądza i Wybuchów\nMówi się, że Gobliny wyznają dwie religie – bezgraniczną miłość do bogactwa oraz irracjonalne zamiłowanie do eksperymentów. Technologia Goblinów jest wspaniała, jednak bardzo nieprzewidywalna (stąd też częste Boom!). Ich miłość do pieniędzy, technologii i materiałów wybuchowych czyni z nich niezwykle niebezpieczną rasę, zarówno dla wrogów, jak i dla sprzymierzeńców.\n\nBONUSY RASOWE\nRozmiar: mały [0,7-1,0 m]\nJęzyki: wspólny, gobliński, orczy lub zandali\nPrzynależność: Horda lub Neutralne\nCechy rasowe: +2 AGY, +3 INT\nZdolności rasowe:\nZdolności rasowe:"
+      "text": "### Kult Pieniądza i Wybuchów\n\nMówi się, że Gobliny wyznają dwie religie – bezgraniczną miłość do bogactwa oraz irracjonalne zamiłowanie do eksperymentów. Technologia Goblinów jest wspaniała, jednak bardzo nieprzewidywalna (stąd też częste Boom!). Ich miłość do pieniędzy, technologii i materiałów wybuchowych czyni z nich niezwykle niebezpieczną rasę, zarówno dla wrogów, jak i dla sprzymierzeńców.",
+      "fields": {
+        "Rozmiar": "mały [0,7-1,0 m]",
+        "Języki": "wspólny, gobliński, orczy lub zandali",
+        "Przynależność": "Horda lub Neutralne",
+        "Cechy rasowe": "+2 AGY, +3 INT"
+      }
     },
     {
       "id": "race:pandareni",
       "kind": "race",
       "name": "Pandareni",
       "page": 34,
-      "text": "Podróżnicy z Południa\nTajemniczy Pandareni stanowią bardzo nieuchwytną rasę, której członkowie rzadko opuszczają położony daleko na Południu ląd, zwany przez nich Pandarią. Pierwsze, co można zaobserwować u tych niedźwiedziopodobnych stworzeń, to miłość do natury, jedzenia oraz bardzo mocnych trunków. Większość Pandarenów jest bardzo związana z ziemią, na której się rodzą i dorastają. W nielicznych Pandarenach rodzi się jednak potrzeba przygody. Ci podróżnicy opuszczają swoje domy i płyną na północ, do innych krain, gdzie często służą pomocą i radą w zamian za trochę gorzałki i dobre historie.\n\nFilozofia pokoju ducha\nWiększość Pandarenów wystrzega się przemocy, uznając ją za poddawanie się swoim prymitywnym instynktom. Istnieje jednak specjalny zakon Mnichów-wojowników, którzy do perfekcji opanowali zarówno kontrolę nad własnymi emocjami, jak i tajemnicze sztuki walki. Zwą się oni Shado-Pan i stanowią obrońców swojego ludu przed wszelkimi zagrożeniami, zarówno fizycznymi, jak i tymi natury duchowej.\n\nBONUSY RASOWE\nRozmiar: średni [1,5-2,1 m]\nJęzyki: wspólny, pandareński\nPrzynależność: Przymierze lub Neutralne lub Horda\nCechy rasowe: +2 AGY, +3 STA\nZdolności rasowe:\n Otrzymuje: „Koncentracja (1)”"
+      "text": "### Podróżnicy z Południa\n\nTajemniczy Pandareni stanowią bardzo nieuchwytną rasę, której członkowie rzadko opuszczają położony daleko na Południu ląd, zwany przez nich Pandarią. Pierwsze, co można zaobserwować u tych niedźwiedziopodobnych stworzeń, to miłość do natury, jedzenia oraz bardzo mocnych trunków. Większość Pandarenów jest bardzo związana z ziemią, na której się rodzą i dorastają. W nielicznych Pandarenach rodzi się jednak potrzeba przygody. Ci podróżnicy opuszczają swoje domy i płyną na północ, do innych krain, gdzie często służą pomocą i radą w zamian za trochę gorzałki i dobre historie.\n\n### Filozofia pokoju ducha\n\nWiększość Pandarenów wystrzega się przemocy, uznając ją za poddawanie się swoim prymitywnym instynktom. Istnieje jednak specjalny zakon Mnichów-wojowników, którzy do perfekcji opanowali zarówno kontrolę nad własnymi emocjami, jak i tajemnicze sztuki walki. Zwą się oni Shado-Pan i stanowią obrońców swojego ludu przed wszelkimi zagrożeniami, zarówno fizycznymi, jak i tymi natury duchowej.",
+      "fields": {
+        "Rozmiar": "średni [1,5-2,1 m]",
+        "Języki": "wspólny, pandareński",
+        "Przynależność": "Przymierze lub Neutralne lub Horda",
+        "Cechy rasowe": "+2 AGY, +3 STA",
+        "Otrzymuje": "„Koncentracja (1)”"
+      }
     },
     {
       "id": "race:tuskarrowie",
       "kind": "race",
       "name": "Tuskarrowie",
       "page": 34,
-      "text": "Lud Morza\nW swoim ojczystym języku znani jako Kalu’ak, Tuskarrowie są rasą pokojowo nastawionych humanoidów. Ich rodzime ziemie mieszczą się na południowych brzegach Northrendu, jednak Tuskarrscy podróżnicy przeprawili się przez niemal wszystkie morza Azeroth.\n\nMistrzowie Łowów\nNa oceanach nie ma zwierzyny, której Tuskarr nie jest w stanie upolować. Walenie, kałamarnice, a nawet tajemnicze Lewiatany – nic nie jest poza ich zasięgiem.\n\nPlemiona, kły i latawce\nSpołeczność Tuskarrów dzieli się na plemiona. Mężowie tego ludu okazują przynależność do konkretnego z nich poprzez znaki wyryte na swoich majestatycznych kłach. Ci mieszkańcy północy wytworzyli swój własny system wierzeń i magii, który łączy w sobie elementy nauk Szamańskich z kultem Duchów i Bóstw Natury. W kontakcie z siłami przyrody zdają się im pomagać unikalne latawce, które oznaczone mistycznymi malowidłami, powiewają nad przybrzeżnymi wioskami.\n\nBONUSY RASOWE\nRozmiar: średni [1,6-2,0 m]\nJęzyki: wspólny, tuskarr\nPrzynależność: Neutralne\nCechy rasowe: +3 SPT, +5 STA, -3 AGY\nZdolności rasowe:\n Otrzymuje: „Pływanie (1)” oraz „Żegluga & Nawigacja (1)”"
+      "text": "### Lud Morza\n\nW swoim ojczystym języku znani jako Kalu’ak, Tuskarrowie są rasą pokojowo nastawionych humanoidów. Ich rodzime ziemie mieszczą się na południowych brzegach Northrendu, jednak Tuskarrscy podróżnicy przeprawili się przez niemal wszystkie morza Azeroth.\n\n### Mistrzowie Łowów\n\nNa oceanach nie ma zwierzyny, której Tuskarr nie jest w stanie upolować. Walenie, kałamarnice, a nawet tajemnicze Lewiatany – nic nie jest poza ich zasięgiem.\n\n### Plemiona, kły i latawce\n\nSpołeczność Tuskarrów dzieli się na plemiona. Mężowie tego ludu okazują przynależność do konkretnego z nich poprzez znaki wyryte na swoich majestatycznych kłach. Ci mieszkańcy północy wytworzyli swój własny system wierzeń i magii, który łączy w sobie elementy nauk Szamańskich z kultem Duchów i Bóstw Natury. W kontakcie z siłami przyrody zdają się im pomagać unikalne latawce, które oznaczone mistycznymi malowidłami, powiewają nad przybrzeżnymi wioskami.",
+      "fields": {
+        "Rozmiar": "średni [1,6-2,0 m]",
+        "Języki": "wspólny, tuskarr",
+        "Przynależność": "Neutralne",
+        "Cechy rasowe": "+3 SPT, +5 STA, -3 AGY",
+        "Otrzymuje": "„Pływanie (1)” oraz „Żegluga & Nawigacja (1)”"
+      }
     },
     {
       "id": "race:tortollanie",
       "kind": "race",
       "name": "Tortollanie",
       "page": 35,
-      "text": "Geneza\nTortollanie to rasa żółwiowych istot, które rozwinęły się w przepełnionych pierwotną mocą wodach Zandalaru. Część ich populacji pozostała na wyspie, wchodząc w dobre relację z trollami. Inni udali się wodami we wszystkie strony świata. Niektórzy dotarli do wybrzeży Kul Tiras, a nawet do Krateru Ungoro, gdzie również wytworzyli swoje społeczności. Tortollanie są rasą długowieczną, bez użycia magii osiągają wiek nawet 700 lat. Żyjąc, pragną uczynić świat lepszym poprzez przekazywanie opowieści i historii, a także promując wśród innych ras ideę edukacji najmłodszych.\n\nZwoje wiedzy i mocy\nStarożytni Tortollanie są w ciągłej pogoni za nową wiedzą. Podróżują po świecie, spisują historie na swoich zwojach i zdobywają magiczne artefakty. W dziedzinie Inskrypcji osiągnęli najwyższy poziom – ich dzieła są porównywalne z wytworami najwybitniejszych magów Azeroth.\n\nBONUSY RASOWE\nRozmiar: średni [1,6-2,0 m]\nJęzyki: wspólny, tortollański, zandali, ludzki lub taur-ahe\nPrzynależność: Neutralne\nCechy rasowe: +5 STA, +3 SPT, -3 AGY\nZdolności rasowe:"
+      "text": "### Geneza\n\nTortollanie to rasa żółwiowych istot, które rozwinęły się w przepełnionych pierwotną mocą wodach Zandalaru. Część ich populacji pozostała na wyspie, wchodząc w dobre relację z trollami. Inni udali się wodami we wszystkie strony świata. Niektórzy dotarli do wybrzeży Kul Tiras, a nawet do Krateru Ungoro, gdzie również wytworzyli swoje społeczności. Tortollanie są rasą długowieczną, bez użycia magii osiągają wiek nawet 700 lat. Żyjąc, pragną uczynić świat lepszym poprzez przekazywanie opowieści i historii, a także promując wśród innych ras ideę edukacji najmłodszych.\n\n### Zwoje wiedzy i mocy\n\nStarożytni Tortollanie są w ciągłej pogoni za nową wiedzą. Podróżują po świecie, spisują historie na swoich zwojach i zdobywają magiczne artefakty. W dziedzinie Inskrypcji osiągnęli najwyższy poziom – ich dzieła są porównywalne z wytworami najwybitniejszych magów Azeroth.",
+      "fields": {
+        "Rozmiar": "średni [1,6-2,0 m]",
+        "Języki": "wspólny, tortollański, zandali, ludzki lub taur-ahe",
+        "Przynależność": "Neutralne",
+        "Cechy rasowe": "+5 STA, +3 SPT, -3 AGY"
+      }
     },
     {
       "id": "race:sethrakowie",
       "kind": "race",
       "name": "Sethrakowie",
       "page": 35,
-      "text": "Dzieci Sethraliss\nSethrakowie są dziećmi Sethraliss, Wężowej Bogini Błyskawic. Zamieszkują krainę Vol’dun, która mieści się obecnie na wyspie Zandalar. Przez niezliczone tysiąclecia, Sethrakowie żyli w harmonii z Trollami Zandalari, które czciły ich matkę jako Loa.\n\nMythrax i Inwazja Aqirów\nArmie Sethraków stanęły u boku Zandalaru w starciu przeciwko Aqirom w wielkiej wojnie tysiąclecia temu. Podczas tej wojny, ku Vol’dun przybył straszliwy Mythrax. Nikt nie był w stanie zatrzymać jego zła i potęgi. Ostatecznie Sethraliss poświęciła się, wywołując wybuch, który zabić miał najeźdźcę. Mythrax przeżył, lecz padł nieprzytomny. Niezdolni do zadania ostatecznego ciosu, Sethrakowie uwięzili monstrum głęboko pod powierzchnią.\n\nPustkowia Voldun\nVoldun było niegdyś pięknym lasem – krainą pełną życia, dobrobytu. Po śmierci Sethraliss z przyczyn, których nikt nie może być pewny, klimat zaczął się zmieniać. Obecnie jest to gorące pustkowie, na którym przetrwanie stanowi dla nieprzystosowanych wielką sztukę. Trolle opuściły te ziemie, zamieszkując jedynie wybrzeża. Sethrakowie pozostali, zaczynając budować swoje własne Imperium.\n\nBONUSY RASOWE\nRozmiar: średni [1,7-2,3 m]\nJęzyki: wspólny, zandali\nPrzynależność: Neutralne\nCechy rasowe: +2 PER, +3 SPT\nZdolności rasowe:"
+      "text": "### Dzieci Sethraliss\n\nSethrakowie są dziećmi Sethraliss, Wężowej Bogini Błyskawic. Zamieszkują krainę Vol’dun, która mieści się obecnie na wyspie Zandalar. Przez niezliczone tysiąclecia, Sethrakowie żyli w harmonii z Trollami Zandalari, które czciły ich matkę jako Loa.\n\n### Mythrax i Inwazja Aqirów\n\nArmie Sethraków stanęły u boku Zandalaru w starciu przeciwko Aqirom w wielkiej wojnie tysiąclecia temu. Podczas tej wojny, ku Vol’dun przybył straszliwy Mythrax. Nikt nie był w stanie zatrzymać jego zła i potęgi. Ostatecznie Sethraliss poświęciła się, wywołując wybuch, który zabić miał najeźdźcę. Mythrax przeżył, lecz padł nieprzytomny. Niezdolni do zadania ostatecznego ciosu, Sethrakowie uwięzili monstrum głęboko pod powierzchnią.\n\n### Pustkowia Voldun\n\nVoldun było niegdyś pięknym lasem – krainą pełną życia, dobrobytu. Po śmierci Sethraliss z przyczyn, których nikt nie może być pewny, klimat zaczął się zmieniać. Obecnie jest to gorące pustkowie, na którym przetrwanie stanowi dla nieprzystosowanych wielką sztukę. Trolle opuściły te ziemie, zamieszkując jedynie wybrzeża. Sethrakowie pozostali, zaczynając budować swoje własne Imperium.",
+      "fields": {
+        "Rozmiar": "średni [1,7-2,3 m]",
+        "Języki": "wspólny, zandali",
+        "Przynależność": "Neutralne",
+        "Cechy rasowe": "+2 PER, +3 SPT"
+      }
     },
     {
       "id": "ability:trolle_mrocznej_wloczni:trollowa_regeneracja",

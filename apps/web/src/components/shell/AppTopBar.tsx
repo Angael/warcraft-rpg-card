@@ -1,13 +1,13 @@
 /**
- * Why: shared top bar for the pages around the character sheet (hub, wiki, tools, creation wizard):
- * home link, section nav (Karta postaci / Podręcznik / Narzędzia) and the quick-find trigger.
+ * Why: shared top bar for the pages around the character sheet (hub, wiki, creation wizard):
+ * home link, section nav (Karta postaci / Podręcznik) and the quick-find trigger.
  * Use in: PageShell. The sheet keeps its own tabs header (with its own quick-find trigger).
  * Keep out: handbook imports (this ships in the initial bundle).
  */
 import { useCharacterStore } from "@/store/characterStore";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
 import { useMediaQuery } from "@mantine/hooks";
-import { BookOpen, Calculator, Shield, UserRound } from "lucide-react";
+import { BookOpen, Shield, UserRound } from "lucide-react";
 import { NavLink } from "react-router";
 import classes from "./AppTopBar.module.css";
 
@@ -34,10 +34,6 @@ export function AppTopBar() {
         <NavLink to="/wiki" className={navClass}>
           <BookOpen size={15} />
           <span>Podręcznik</span>
-        </NavLink>
-        <NavLink to="/narzedzia" className={navClass}>
-          <Calculator size={15} />
-          <span>Narzędzia</span>
         </NavLink>
       </nav>
       <QuickFindTrigger

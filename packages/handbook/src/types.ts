@@ -78,6 +78,11 @@ export interface HandbookEntryBase {
    * entry, e.g. ["sklep", "cennik", "miecz"] on a weapon price table. Optional.
    */
   aliases?: string[];
+  /**
+   * Quest abilities/talents/path options ("Zadanie (!): … Nagroda (?): …"): verbatim task and reward,
+   * removed from `text` (which may then be empty).
+   */
+  quest?: { task: string; reward: string };
 }
 
 /** "Label: value" lines from an entry, verbatim (e.g. { "Typ": "natychmiastowe", "Zasięg": "10" }). */

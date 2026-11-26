@@ -29,7 +29,14 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Składniki: części (6 srebra) Czas budowy: 30 minut Waga: 0,25 j. Użycie i wystrzał: 0,5 tury Efekt: Oświetla obszar (5), odsłaniając wszystkie ukryte cele znajdujące się na nim. Zasięg: 10 j.",
       "category": "technologia",
-      "puCost": 0.5
+      "puCost": 0.5,
+      "fields": {
+        "Składniki": "części (6 srebra)",
+        "Czas budowy": "30 minut",
+        "Waga": "0,25 j. Użycie i wystrzał: 0,5 tury",
+        "Efekt": "Oświetla obszar (5), odsłaniając wszystkie ukryte cele znajdujące się na nim.",
+        "Zasięg": "10 j."
+      }
     },
     {
       "id": "recipe:granat",
@@ -39,7 +46,13 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Składniki: części (8 srebra) Czas budowy: 30 minut Waga: 0,5 j. za sztukę Użycie i rzut: 0,5 tury Efekt: Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3). Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych. Rzut: 96-100 powoduje wybuch w ręce",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Składniki": "części (8 srebra)",
+        "Czas budowy": "30 minut",
+        "Waga": "0,5 j. za sztukę Użycie i rzut: 0,5 tury",
+        "Efekt": "Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3). Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych. Rzut: 96-100 powoduje wybuch w ręce"
+      }
     },
     {
       "id": "ability:ksiega_technologii:znawca_metali",
@@ -60,7 +73,13 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Składniki: 3x miedź, części (1 złota) Czas budowy: 2 godziny Liczy się jako materiał wybuchowy Waga: 10 j. Obrażenia: 2d10+1/5 INT na obszarze (7) Wariant 1. (z lontem) Wymaga dodatkowo: lont Detonacja: 0,5 tury + 0,5 tury za 2 centymetry lontu Wariant 2. (czasowa) Wymaga dodatkowo: zapalnik czasowy [Projekt: Zegar] Detonacja: wedle ustawienia (maksymalnie do 24 godzin)",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Składniki": "3x miedź, części (1 złota)",
+        "Czas budowy": "2 godziny Liczy się jako materiał wybuchowy",
+        "Waga": "10 j.",
+        "Obrażenia": "2d10+1/5 INT na obszarze (7) Wariant 1. (z lontem) Wymaga dodatkowo: lont Detonacja: 0,5 tury + 0,5 tury za 2 centymetry lontu Wariant 2. (czasowa) Wymaga dodatkowo: zapalnik czasowy [Projekt: Zegar] Detonacja: wedle ustawienia (maksymalnie do 24 godzin)"
+      }
     },
     {
       "id": "recipe:mina_pelzajaca",
@@ -70,7 +89,16 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Składniki: 1x Granat, 2x żelazo Czas budowy: 45 minut Waga: 3 j. Życie: 12 [liczy się jako materiał wybuchowy, jak i konstrukt] Pancerz: 5 Obrażenia: 1d12+3, obszarowe (3) Zasięg ruchu: 4/-/Aktywacja: 0,5 tury (rzut 92-100 powoduje wybuch) Efekty: po aktywacji, Mina udaje się w tempie swojego Ruchu we wskazane miejsce w zasięgu 10 j. by się w nim zakopać. Zakopana mina nie może być celem akcji, oraz otrzymuje 50% obrażeń (przed redukcją przez Pancerz). Wykrycie jej wymaga testu na „Spostrzegawczość-20”. Gdy ktoś się zbliży na zasięg 4 j. do zakopanej miny, natychmiast wykopie się i zacznie wykonywać do niego akcje „Ruch”, dokonując ostatecznie wybuchu gdy do niego dojdzie. Mina zniszczona przed dotarciem do celu, wybucha w miejscu destrukcji. Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych.",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Składniki": "1x Granat, 2x żelazo",
+        "Czas budowy": "45 minut",
+        "Waga": "3 j.",
+        "Życie": "12 [liczy się jako materiał wybuchowy, jak i konstrukt]",
+        "Pancerz": "5",
+        "Obrażenia": "1d12+3, obszarowe (3) Zasięg ruchu: 4/-/",
+        "Aktywacja": "0,5 tury (rzut 92-100 powoduje wybuch) Efekty: po aktywacji, Mina udaje się w tempie swojego Ruchu we wskazane miejsce w zasięgu 10 j. by się w nim zakopać. Zakopana mina nie może być celem akcji, oraz otrzymuje 50% obrażeń (przed redukcją przez Pancerz). Wykrycie jej wymaga testu na „Spostrzegawczość-20”. Gdy ktoś się zbliży na zasięg 4 j. do zakopanej miny, natychmiast wykopie się i zacznie wykonywać do niego akcje „Ruch”, dokonując ostatecznie wybuchu gdy do niego dojdzie. Mina zniszczona przed dotarciem do celu, wybucha w miejscu destrukcji. Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych."
+      }
     },
     {
       "id": "recipe:zegar",
@@ -80,7 +108,12 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Składniki: części (20 srebra) Czas budowy: 10 minut Efekt: Pozwala odmierzać czas. Można ustawić w nim opcję budzika w przeciągu najbliższych 24 godzin [0,5 tury]. Można podłączyć go do generatora impulsu i dokonać detonacji Bomby Miedziowej lub innego ładunku [0,5 tury]. Możesz ustawić czas wybuchu na maksymalnie 24 godziny do przodu.",
       "category": "technologia",
-      "puCost": 0.5
+      "puCost": 0.5,
+      "fields": {
+        "Składniki": "części (20 srebra)",
+        "Czas budowy": "10 minut",
+        "Efekt": "Pozwala odmierzać czas. Można ustawić w nim opcję budzika w przeciągu najbliższych 24 godzin [0,5 tury]. Można podłączyć go do generatora impulsu i dokonać detonacji Bomby Miedziowej lub innego ładunku [0,5 tury]. Możesz ustawić czas wybuchu na maksymalnie 24 godziny do przodu."
+      }
     },
     {
       "id": "recipe:boom_bot",
@@ -90,7 +123,13 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Składniki: 1x Granat, 2x miedź Czas budowy: 30 minut Waga: 0,5 j. Użycie i rzut: 0,5 tury Efekt: Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3); chybienie podczas rzutu powoduje upadek Boom-bota na ziemie. Będzie on starał się podbiec do pierwotnego celu i się wysadzić, na co ma 50% szansy. Nie może zadawać obrażeń krytycznych. Rzut: 96-100 powoduje wybuch w ręce",
       "category": "technologia",
-      "puCost": 0.5
+      "puCost": 0.5,
+      "fields": {
+        "Składniki": "1x Granat, 2x miedź",
+        "Czas budowy": "30 minut",
+        "Waga": "0,5 j. Użycie i rzut: 0,5 tury",
+        "Efekt": "Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3); chybienie podczas rzutu powoduje upadek Boom-bota na ziemie. Będzie on starał się podbiec do pierwotnego celu i się wysadzić, na co ma 50% szansy. Nie może zadawać obrażeń krytycznych. Rzut: 96-100 powoduje wybuch w ręce"
+      }
     },
     {
       "id": "recipe:miotacz_mikstur_3000",
@@ -98,9 +137,17 @@
       "name": "MIOTACZ MIKSTUR 3000",
       "page": 463,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: zwyczajny Składniki: 5x żelazo, części (80 srebra), 1x Lisi kwiat, 1x Kryształ Magiczny Czas budowy: 4 godziny Waga: 4 j. Typ: broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale: Efekt: zamiast pociskami, broń ta miota cieczami. Została zaprojektowana do strzelania miksturami alchemicznymi, przenosząc ich efekty na odległości niemożliwe do osiągnięcia przy pomocy rzutu.\n- Zasięg broni to standardowy zasięg strzału. W przypadku fiolek o działaniu obszarowym, centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, oblane zostaje pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Miotacza Mikstur 3000 zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie zawartości jednej fiolki.\n- Załadowanie Miotacza Mikstur zajmuje 0,5 tury i jest zaliczane jako Inna akcja. Możesz załadować na raz od 1 do maksymalnie 3 mikstur. Przy strzale wybierasz, którą z załadowanych mikstur używasz do strzału.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub\nodbudowy. Tryb Niestandardowy: Inżynier może podpiąć Miotacz Mikstur do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
+      "text": "Klasa: zwyczajny Składniki: 5x żelazo, części (80 srebra), 1x Lisi kwiat, 1x Kryształ Magiczny Czas budowy: 4 godziny Waga: 4 j. Typ: broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale: Efekt: zamiast pociskami, broń ta miota cieczami. Została zaprojektowana do strzelania miksturami alchemicznymi, przenosząc ich efekty na odległości niemożliwe do osiągnięcia przy pomocy rzutu.\n- Zasięg broni to standardowy zasięg strzału. W przypadku fiolek o działaniu obszarowym, centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, oblane zostaje pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Miotacza Mikstur 3000 zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie zawartości jednej fiolki.\n- Załadowanie Miotacza Mikstur zajmuje 0,5 tury i jest zaliczane jako Inna akcja. Możesz załadować na raz od 1 do maksymalnie 3 mikstur. Przy strzale wybierasz, którą z załadowanych mikstur używasz do strzału.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy. Tryb Niestandardowy: Inżynier może podpiąć Miotacz Mikstur do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "zwyczajny",
+        "Składniki": "5x żelazo, części (80 srebra), 1x Lisi kwiat, 1x Kryształ Magiczny",
+        "Czas budowy": "4 godziny",
+        "Waga": "4 j.",
+        "Typ": "broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale:",
+        "Efekt": "zamiast pociskami, broń ta miota cieczami. Została zaprojektowana do strzelania miksturami alchemicznymi, przenosząc ich efekty na odległości niemożliwe do osiągnięcia przy pomocy rzutu.\n- Zasięg broni to standardowy zasięg strzału. W przypadku fiolek o działaniu obszarowym, centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, oblane zostaje pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Miotacza Mikstur 3000 zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie zawartości jednej fiolki.\n- Załadowanie Miotacza Mikstur zajmuje 0,5 tury i jest zaliczane jako Inna akcja. Możesz załadować na raz od 1 do maksymalnie 3 mikstur. Przy strzale wybierasz, którą z załadowanych mikstur używasz do strzału.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy. Tryb Niestandardowy: Inżynier może podpiąć Miotacz Mikstur do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane."
+      }
     },
     {
       "id": "recipe:strzelba_ognia",
@@ -110,7 +157,14 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Klasa: przedmiot magiczny Składniki: 4x żelazo, 4x miedź, części (1 złoto), 1x Pył Magiczny, 1x Królewski Mago-Kwiat Czas budowy: 3 godziny Waga: 2,5 j. Typ: broń zasięgowa dwuręczna, strzelba Obrażenia przy strzale: 1d10+3 Strzelba pobiera energię magiczną od rzucającego i zamienia ją w ogień. Każdy strzał podstawowy zużywa 1 Energii.",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "przedmiot magiczny",
+        "Składniki": "4x żelazo, 4x miedź, części (1 złoto), 1x Pył Magiczny, 1x Królewski Mago-Kwiat",
+        "Czas budowy": "3 godziny",
+        "Waga": "2,5 j.",
+        "Typ": "broń zasięgowa dwuręczna, strzelba Obrażenia przy strzale: 1d10+3 Strzelba pobiera energię magiczną od rzucającego i zamienia ją w ogień. Każdy strzał podstawowy zużywa 1 Energii."
+      }
     },
     {
       "id": "recipe:gogle_cud",
@@ -120,7 +174,13 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Klasa: przedmiot magiczny Składniki: 1x żelazo, 2x miedź, , części (10 srebra), 2x Pył Magiczny Czas budowy: 30 minut Waga: 0,5 j. Wzmocnione magicznie gogle pozwalają dostrzec ukryte elementy i ślady magii. Zwiększają szansę na „Spostrzegawczość” o 10, jak również na „Wyczucie Aury\n- 15”. Można ich używać przez maksymalnie 15 minut na 6 godzin, gdyż potem przyprawiają użytkownika o zawroty głowy i mdłości.",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "przedmiot magiczny",
+        "Składniki": "1x żelazo, 2x miedź, , części (10 srebra), 2x Pył Magiczny",
+        "Czas budowy": "30 minut",
+        "Waga": "0,5 j. Wzmocnione magicznie gogle pozwalają dostrzec ukryte elementy i ślady magii. Zwiększają szansę na „Spostrzegawczość” o 10, jak również na „Wyczucie Aury\n- 15”. Można ich używać przez maksymalnie 15 minut na 6 godzin, gdyż potem przyprawiają użytkownika o zawroty głowy i mdłości."
+      }
     },
     {
       "id": "recipe:granatnik_g08l1n",
@@ -128,9 +188,17 @@
       "name": "GRANATNIK G08L1N",
       "page": 464,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: zwyczajny Składniki: 5x żelazo, części (75 srebra), 2x Lisi kwiat, 2x Kryształ Magiczny Czas budowy: 3 godziny Waga: 4 j. Typ: broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale: Efekt: zamiast pociskami, broń ta miota granatami (zwyczajnymi lub Boom-botami).\n- Zasięg broni to standardowy zasięg strzału+2. Centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, granat upada na pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Granatnika zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie 1 granatu.\n- Załadowanie Granatnika zajmuje 0,5 tury i jest zaliczane jako akcja typu „Inne”. Możesz załadować na raz 1 granat.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub\nodbudowy. Tryb Niestandardowy: Inżynier może podpiąć Granatnik do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
+      "text": "Klasa: zwyczajny Składniki: 5x żelazo, części (75 srebra), 2x Lisi kwiat, 2x Kryształ Magiczny Czas budowy: 3 godziny Waga: 4 j. Typ: broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale: Efekt: zamiast pociskami, broń ta miota granatami (zwyczajnymi lub Boom-botami).\n- Zasięg broni to standardowy zasięg strzału+2. Centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, granat upada na pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Granatnika zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie 1 granatu.\n- Załadowanie Granatnika zajmuje 0,5 tury i jest zaliczane jako akcja typu „Inne”. Możesz załadować na raz 1 granat.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy. Tryb Niestandardowy: Inżynier może podpiąć Granatnik do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "zwyczajny",
+        "Składniki": "5x żelazo, części (75 srebra), 2x Lisi kwiat, 2x Kryształ Magiczny",
+        "Czas budowy": "3 godziny",
+        "Waga": "4 j.",
+        "Typ": "broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale:",
+        "Efekt": "zamiast pociskami, broń ta miota granatami (zwyczajnymi lub Boom-botami).\n- Zasięg broni to standardowy zasięg strzału+2. Centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, granat upada na pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Granatnika zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie 1 granatu.\n- Załadowanie Granatnika zajmuje 0,5 tury i jest zaliczane jako akcja typu „Inne”. Możesz załadować na raz 1 granat.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy. Tryb Niestandardowy: Inżynier może podpiąć Granatnik do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane."
+      }
     },
     {
       "id": "recipe:ostrze_lancuchowe",
@@ -140,7 +208,16 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Klasa: przedmiot magiczny Składniki: 3x żelazo, 4x miedź, części (1 złota, 20 srebra), 1x Magiczny Kryształ Czas budowy: 4 godziny Waga: 3 j. Typ: broń jednoręczna do walki w zwarciu Obrażenia: 1d6+3 Efekt: Wirujące ostrza broni pozwalają jej wygenerować siłę cięcia bez względu na siłę posiadacza. Aktywacja siły obrotowej ostrza wymaga użycia Magii - wtłoczenie 1 Energii jest akcją darmową i aktywuje ostrze na okres 3 tur. Uderzenie nieaktywnym ostrzem zadaje 1d4+1/20 STR obrażeń.",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "przedmiot magiczny",
+        "Składniki": "3x żelazo, 4x miedź, części (1 złota, 20 srebra), 1x Magiczny Kryształ",
+        "Czas budowy": "4 godziny",
+        "Waga": "3 j.",
+        "Typ": "broń jednoręczna do walki w zwarciu",
+        "Obrażenia": "1d6+3",
+        "Efekt": "Wirujące ostrza broni pozwalają jej wygenerować siłę cięcia bez względu na siłę posiadacza. Aktywacja siły obrotowej ostrza wymaga użycia Magii - wtłoczenie 1 Energii jest akcją darmową i aktywuje ostrze na okres 3 tur. Uderzenie nieaktywnym ostrzem zadaje 1d4+1/20 STR obrażeń."
+      }
     },
     {
       "id": "recipe:mega_goracy_pret",
@@ -150,7 +227,17 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Klasa: przedmiot magiczny / wierzchowiec Składniki: 12x żelazo, 14x miedź, , części (1 złota, 80 srebra), 2x Kryształ Magiczny Czas budowy: 12 godzin Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach. Życie: 60 Pancerz: 3 Waga: 80 j. Zasięg ruchów: 8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej.] Udźwig dodatkowy na sprzęt to 30 j. Kondycja: niewyczerpana",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "przedmiot magiczny / wierzchowiec",
+        "Składniki": "12x żelazo, 14x miedź, , części (1 złota, 80 srebra), 2x Kryształ Magiczny",
+        "Czas budowy": "12 godzin Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach.",
+        "Życie": "60",
+        "Pancerz": "3",
+        "Waga": "80 j.",
+        "Zasięg ruchów": "8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej.] Udźwig dodatkowy na sprzęt to 30 j.",
+        "Kondycja": "niewyczerpana"
+      }
     },
     {
       "id": "recipe:motorower",
@@ -160,7 +247,17 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Klasa: przedmiot magiczny / wierzchowiec Składniki: 4x żelazo, 6x miedź, części (80 srebra), 1x Kryształ Magiczny Czas budowy: 8 godzin Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może udźwignąć max. 2 istoty małe i średnie [o zbliżonej łącznej masie do 200 kg]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach. Życie: 40 Pancerz: 2 Waga: 20 j. Zasięg ruchów: 8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej.] Udźwig dodatkowy na sprzęt to 8 j. Kondycja: niewyczerpana",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "przedmiot magiczny / wierzchowiec",
+        "Składniki": "4x żelazo, 6x miedź, części (80 srebra), 1x Kryształ Magiczny",
+        "Czas budowy": "8 godzin Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może udźwignąć max. 2 istoty małe i średnie [o zbliżonej łącznej masie do 200 kg]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach.",
+        "Życie": "40",
+        "Pancerz": "2",
+        "Waga": "20 j.",
+        "Zasięg ruchów": "8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej.] Udźwig dodatkowy na sprzęt to 8 j.",
+        "Kondycja": "niewyczerpana"
+      }
     },
     {
       "id": "recipe:mechaniczna_reka",
@@ -170,7 +267,13 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Klasa: zwyczajny Składniki: 4x żelazo, 14x miedź, , części (80 srebra), 2x Pył Magiczny Czas budowy: 6 godzin Waga: 1 j. Mechaniczna ręka, którą można zastąpić utraconą kończynę. Zmniejsza szansę na sukces testów na sukces umiejętności podstawowych opartych na Zręczności (AGY) o 5. Kiedy twoje Życie ma spaść poniżej 0, zyskujesz Osłonę o wartości 2d6 (dodatkowa ręka zwiększa wartość o kolejne 2d6), która wchłonie obrażenia. Osłona trwa do końca kolejnej tury właściciela ręki. Jeśli zostanie zniszczona, ręka wymagać będzie naprawy [4 godziny i części o koszcie 30 srebra].",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "zwyczajny",
+        "Składniki": "4x żelazo, 14x miedź, , części (80 srebra), 2x Pył Magiczny",
+        "Czas budowy": "6 godzin",
+        "Waga": "1 j. Mechaniczna ręka, którą można zastąpić utraconą kończynę. Zmniejsza szansę na sukces testów na sukces umiejętności podstawowych opartych na Zręczności (AGY) o 5. Kiedy twoje Życie ma spaść poniżej 0, zyskujesz Osłonę o wartości 2d6 (dodatkowa ręka zwiększa wartość o kolejne 2d6), która wchłonie obrażenia. Osłona trwa do końca kolejnej tury właściciela ręki. Jeśli zostanie zniszczona, ręka wymagać będzie naprawy [4 godziny i części o koszcie 30 srebra]."
+      }
     },
     {
       "id": "recipe:rozkladana_barykada",
@@ -180,7 +283,15 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Klasa: przedmiot magiczny Składniki: 4x żelazo, części (30 srebra), 1x Pył Magiczny Czas budowy: 2 godziny Waga: 5 j. Typ: Inne Efekt: Metalowe pudełko zapakowane metalowymi płytami. Za 0,5 tury można postawić ją na polu obok postaci i włączyć, by pudełko otworzyło się i utworzyło z płyt metalową osłonę. Rozłożona Barykada zmniejsza szansę na trafienie celu schowanego za nią przy pomocy strzałów i pocisków, które są wystrzelone w strefie zasłoniętej barykadą [strefa ochrony to stożek z linią środkową jako półprostą biegnącą od postaci przechodząca przez barykadę, kąty między tą półprostą, a bokami stożka wynoszą 45 stopni], o 15. Barykada zajmuje pole, przez co nikt nie może na nie wejść dopóki nie zostanie ona zniszczona lub ponownie złożona. Barykada posiada 20 punktów Życia i 5 punktów Pancerza. Jeśli barykada zostanie zniszczona, wymaga naprawy o koszcie części 1 srebrna moneta za każdy nadliczbowy punkt obrażeń i 1 godziny czasu, potrzebnego na jej zaaplikowanie.",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "przedmiot magiczny",
+        "Składniki": "4x żelazo, części (30 srebra), 1x Pył Magiczny",
+        "Czas budowy": "2 godziny",
+        "Waga": "5 j.",
+        "Typ": "Inne",
+        "Efekt": "Metalowe pudełko zapakowane metalowymi płytami. Za 0,5 tury można postawić ją na polu obok postaci i włączyć, by pudełko otworzyło się i utworzyło z płyt metalową osłonę. Rozłożona Barykada zmniejsza szansę na trafienie celu schowanego za nią przy pomocy strzałów i pocisków, które są wystrzelone w strefie zasłoniętej barykadą [strefa ochrony to stożek z linią środkową jako półprostą biegnącą od postaci przechodząca przez barykadę, kąty między tą półprostą, a bokami stożka wynoszą 45 stopni], o 15. Barykada zajmuje pole, przez co nikt nie może na nie wejść dopóki nie zostanie ona zniszczona lub ponownie złożona. Barykada posiada 20 punktów Życia i 5 punktów Pancerza. Jeśli barykada zostanie zniszczona, wymaga naprawy o koszcie części 1 srebrna moneta za każdy nadliczbowy punkt obrażeń i 1 godziny czasu, potrzebnego na jej zaaplikowanie."
+      }
     },
     {
       "id": "recipe:modul_eureka",
@@ -190,7 +301,12 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Klasa: zwyczajny Składniki: 2x żelazo, 1x miedź, części (75 srebra) Waga: 0,5 j. Efekt (pasywny): Za każdym razem, gdy zdasz test na umiejętność podstawową, Wspomagacz Zwojów otrzymuje 1 ładunek. Uzupełnienie 1j. pyłu magicznego zapewnia 10 ładunków. Po 8 godzinach snu z nałożonym modułem, otrzymujesz 4 ładunki. Moduł ma pojemność 15 ładunków. Aby Moduł funkcjonował prawidłowo, musi zostać nałożony na głowę (jako część pancerza „głowa”, liczy się jako typ pancerza „płytowy”. Jeśli postać nie ma dostępu do tego typu pancerza, może go nosić zyskując karę -4 AGY). Może również być doczepiony do pancerza, co wymaga 1 sztuki żelaza oraz 15 minut czasu. Efekt (aktywny): Możesz zużyć 10 ładunków, by aktywować moduł, zapewniający bonus +15 do testów na Umiejętności Podstawowe, których bazą jest Inteligencja (INT). Bonus znika po 10 minutach.",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "zwyczajny",
+        "Składniki": "2x żelazo, 1x miedź, części (75 srebra)",
+        "Waga": "0,5 j. Efekt (pasywny): Za każdym razem, gdy zdasz test na umiejętność podstawową, Wspomagacz Zwojów otrzymuje 1 ładunek. Uzupełnienie 1j. pyłu magicznego zapewnia 10 ładunków. Po 8 godzinach snu z nałożonym modułem, otrzymujesz 4 ładunki. Moduł ma pojemność 15 ładunków. Aby Moduł funkcjonował prawidłowo, musi zostać nałożony na głowę (jako część pancerza „głowa”, liczy się jako typ pancerza „płytowy”. Jeśli postać nie ma dostępu do tego typu pancerza, może go nosić zyskując karę -4 AGY). Może również być doczepiony do pancerza, co wymaga 1 sztuki żelaza oraz 15 minut czasu. Efekt (aktywny): Możesz zużyć 10 ładunków, by aktywować moduł, zapewniający bonus +15 do testów na Umiejętności Podstawowe, których bazą jest Inteligencja (INT). Bonus znika po 10 minutach."
+      }
     },
     {
       "id": "recipe:rakietowe_buty",
@@ -201,7 +317,12 @@
       "text": "Klasa: przedmiot magiczny Składniki: 3x żelazo, 3x miedź, części (1 złota), 1x kryształ magiczny Waga: 0,5 j. Efekt (aktywny): Buty można aktywować (0,5 tury), aby wznosić się w powietrze. Postać może swobodnie przemieszczać się będąc w powietrzu (akcja „Ruch” o zasięgu 4). Będąc w powietrzu nie można wykonywać żadnych akcji ofensywnych. W pełni naładowane buty wystarczą na 30 minut lotu. Buty można naładować 1 kryształem magicznym (do pełna, 30 minut lotu), pyłem magicznym (1 pył zapewnia paliwa na 10 minut lotu) lub innym paliwem magicznym lub kopalnym, wedle uznania Mistrza Gry. Załadowanie dowolnego paliwa to akcja typu „Inne” trwająca 0,5 tury.",
       "category": "technologia",
       "puCost": 1,
-      "pageEnd": 468
+      "pageEnd": 468,
+      "fields": {
+        "Klasa": "przedmiot magiczny",
+        "Składniki": "3x żelazo, 3x miedź, części (1 złota), 1x kryształ magiczny",
+        "Waga": "0,5 j. Efekt (aktywny): Buty można aktywować (0,5 tury), aby wznosić się w powietrze. Postać może swobodnie przemieszczać się będąc w powietrzu (akcja „Ruch” o zasięgu 4). Będąc w powietrzu nie można wykonywać żadnych akcji ofensywnych. W pełni naładowane buty wystarczą na 30 minut lotu. Buty można naładować 1 kryształem magicznym (do pełna, 30 minut lotu), pyłem magicznym (1 pył zapewnia paliwa na 10 minut lotu) lub innym paliwem magicznym lub kopalnym, wedle uznania Mistrza Gry. Załadowanie dowolnego paliwa to akcja typu „Inne” trwająca 0,5 tury."
+      }
     },
     {
       "id": "recipe:tarcza_pola",
@@ -211,7 +332,17 @@
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Klasa: przedmiot magiczny Składniki: 3x żelazo, 1x miedź, części (1 złota), 2x pył magiczny Waga: 1,5 j. Efekt (pasywny):\n- Szansa na blok: 15%\n- Pochłanianie mocy - po udanym bloku, Tarcza emanuje pochłoniętą Energią, zapewniając 3/+1 osłony użytkownikowi oraz +1 Odporności na magię do końca kolejnej tury. Efekt (aktywny):\n- Pole Siłowe - możesz wytworzyć pole siłowe (pierścień 5x5, wycentrowany na użytkowniku), które będzie odpychać wszystkie istoty próbujące w nią wejść, jak i z niej wyjść. Istoty próbujące wejść lub wyjść z pola muszą zdać darmowy test na „Wytrzymałość – jeśli nie zdadzą, ich ruch zostaje przerwany. Pole utrzymuje się do końca kolejnej tury, lub do momentu zablokowania ruchów 3 istot – wówczas zostaje wyczerpane i zniszczone. Jeśli w momencie postawienia pola znajdują się tam istoty, wykonują one test od razu. Jeśli istota nie może zostać odepchnięta, otrzymuje 1d6+2 obrażeń prawdziwych. Można użyć raz na 10 tur. [Typ: inne, Szansa: pewne, Czas rzucania: 0,5 tury, Koszt: 4 Energii/Gniewu, Czas trwania: 2 tury]",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "przedmiot magiczny",
+        "Składniki": "3x żelazo, 1x miedź, części (1 złota), 2x pył magiczny",
+        "Waga": "1,5 j. Efekt (pasywny):\n- Szansa na blok: 15%\n- Pochłanianie mocy - po udanym bloku, Tarcza emanuje pochłoniętą Energią, zapewniając 3/+1 osłony użytkownikowi oraz +1 Odporności na magię do końca kolejnej tury. Efekt (aktywny):\n- Pole Siłowe - możesz wytworzyć pole siłowe (pierścień 5x5, wycentrowany na użytkowniku), które będzie odpychać wszystkie istoty próbujące w nią wejść, jak i z niej wyjść. Istoty próbujące wejść lub wyjść z pola muszą zdać darmowy test na „Wytrzymałość – jeśli nie zdadzą, ich ruch zostaje przerwany. Pole utrzymuje się do końca kolejnej tury, lub do momentu zablokowania ruchów 3 istot – wówczas zostaje wyczerpane i zniszczone. Jeśli w momencie postawienia pola znajdują się tam istoty, wykonują one test od razu. Jeśli istota nie może zostać odepchnięta, otrzymuje 1d6+2 obrażeń prawdziwych. Można użyć raz na 10 tur. [",
+        "Typ": "inne,",
+        "Szansa": "pewne,",
+        "Czas rzucania": "0,5 tury,",
+        "Koszt": "4 Energii/Gniewu,",
+        "Czas trwania": "2 tury]"
+      }
     },
     {
       "id": "recipe:ostateczny_gnomi_scyzoryk",
@@ -219,9 +350,14 @@
       "name": "OSTATECZNY GNOMI SCYZORYK",
       "page": 468,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "[1 PU] Klasa: zwyczajny Składniki: 4x żelazo, części (1 złota), 3x pył magiczny Waga: 0,3 j. Efekt (pasywny):\n- Klucz Łukowy – podczas korzystania ze scyzoryka, posiadasz bonus +20 do Majsterkowania.\n- Młotek Kowalski – zyskujesz możliwość wykonywania metalowych, niemagicznych przedmiotów użytkowych, takich jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut.\n- Zestaw Jubilerski – zyskujesz możliwość wytworzenia Kryształu Magicznego z 3 j. pyłu magicznego. Otrzymujesz również bonus +20 do Rękodzielnictwa w przypadku prac jubilerskich.\n- Drapaczka do pleców – podrap się tam, gdzie Gnom\nnie sięga! Efekt (aktywny):\n- Goblińskie kable rozruchowe – możesz za 0,5 tury (akcja „inne”) wytworzyć wyładowanie, które może uruchomić różne mechanizmy, ale również pobudzić nieprzytomnego towarzysza. Użycie na nieprzytomnym celu, ustawia jego Życie na 1. Jeśli cel nie zostanie uzdrowiony za wartość, jakiej brakowało mu do 1 punktu Życia w przeciągu kolejnych 3 tur, Życie celu zostaje ustawione na 0.\n- Żyromatyczny Mikroregulator – pozwala na zmianę rozmiaru metalowego przedmiotu o maksymalnej wadze 0,5 j. od połowy do dwukrotności pierwotnego rozmiaru.\n- Kręci-cosik - możesz za 0,5 tury (akcja „inne”) aktywować Kręci-cosik, który zacznie wydawać dźwięki, oraz wibrować w celu rozproszenia przeciwników. Po aktywacji, wszyscy przeciwnicy na obszarze rozbłysku otrzymują karę -5 do kolejnej akcji. Do tego, może służyć jako małe wiertło lub korkociąg.",
+      "text": "[1 PU]",
       "category": "technologia",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Klasa": "zwyczajny",
+        "Składniki": "4x żelazo, części (1 złota), 3x pył magiczny",
+        "Waga": "0,3 j. Efekt (pasywny):\n- Klucz Łukowy – podczas korzystania ze scyzoryka, posiadasz bonus +20 do Majsterkowania.\n- Młotek Kowalski – zyskujesz możliwość wykonywania metalowych, niemagicznych przedmiotów użytkowych, takich jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut.\n- Zestaw Jubilerski – zyskujesz możliwość wytworzenia Kryształu Magicznego z 3 j. pyłu magicznego. Otrzymujesz również bonus +20 do Rękodzielnictwa w przypadku prac jubilerskich.\n- Drapaczka do pleców – podrap się tam, gdzie Gnom nie sięga! Efekt (aktywny):\n- Goblińskie kable rozruchowe – możesz za 0,5 tury (akcja „inne”) wytworzyć wyładowanie, które może uruchomić różne mechanizmy, ale również pobudzić nieprzytomnego towarzysza. Użycie na nieprzytomnym celu, ustawia jego Życie na 1. Jeśli cel nie zostanie uzdrowiony za wartość, jakiej brakowało mu do 1 punktu Życia w przeciągu kolejnych 3 tur, Życie celu zostaje ustawione na 0.\n- Żyromatyczny Mikroregulator – pozwala na zmianę rozmiaru metalowego przedmiotu o maksymalnej wadze 0,5 j. od połowy do dwukrotności pierwotnego rozmiaru.\n- Kręci-cosik - możesz za 0,5 tury (akcja „inne”) aktywować Kręci-cosik, który zacznie wydawać dźwięki, oraz wibrować w celu rozproszenia przeciwników. Po aktywacji, wszyscy przeciwnicy na obszarze rozbłysku otrzymują karę -5 do kolejnej akcji. Do tego, może służyć jako małe wiertło lub korkociąg."
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:defensywne_nastawienie",
@@ -239,9 +375,15 @@
       "name": "Fala Pokoju",
       "page": 469,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Tarczownik uderza w swoją tarczę uwalniając potężną falę świetlistej energii, która odpycha przeciwników o 3j. i nakłada na nich klątwę \"Zakazu agresji\" na 2 tury. Cele mogą wykonać darmowy test na „Wytrzymałość”, by zniwelować odepchnięcie. [Odepchniecie działa na istoty bardzo duże [3x3] lub mniejsze, jak również na obiekty o masie do SPT x 10 kg.] Zakaz agresji: Wszystkie obrażenia zadawane przez postać zostają zmniejszone o 2 (nie kumuluje się). Typ: pocisk, stożek, klątwa Czas rzucania: 1 tura Koszt: 3 Energii Szansa: UM+15",
+      "text": "Tarczownik uderza w swoją tarczę uwalniając potężną falę świetlistej energii, która odpycha przeciwników o 3j. i nakłada na nich klątwę \"Zakazu agresji\" na 2 tury. Cele mogą wykonać darmowy test na „Wytrzymałość”, by zniwelować odepchnięcie. [Odepchniecie działa na istoty bardzo duże [3x3] lub mniejsze, jak również na obiekty o masie do SPT x 10 kg.] Zakaz agresji: Wszystkie obrażenia zadawane przez postać zostają zmniejszone o 2 (nie kumuluje się).",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk, stożek, klątwa",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii",
+        "Szansa": "UM+15"
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:niegodziwe_narzedzia_dwie_tarcze_sprawiedliwosci",
@@ -269,9 +411,15 @@
       "name": "Zakończenie konfliktu",
       "page": 469,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Tarczownik skupia się na konkretnym przeciwniku. Szansa na sparowanie ataków celu zwiększa się o 20 do kolejnej tury tarczownika. Udane sparowanie liczy się jako próba rozbrojenia przeciwnika. Dodatkowo, cel wykonuje darmowy test na „Wytrzymałość”. Jeśli go nie zda, zostanie odepchnięty o 1 j. do tyłu [o ile jest duży lub mniejszy]. Nie możesz wykonywać akcji ofensywnych wobec tego celu do końca swojej kolejnej tury. Można użyć tylko raz na jednym przeciwniku w ciągu walki. Można użyć maksymalnie raz na turę. Typ: wzmocnienie Koszt: 3 Energii Czas rzucania: darmowe Szansa: Pewne",
+      "text": "Tarczownik skupia się na konkretnym przeciwniku. Szansa na sparowanie ataków celu zwiększa się o 20 do kolejnej tury tarczownika. Udane sparowanie liczy się jako próba rozbrojenia przeciwnika. Dodatkowo, cel wykonuje darmowy test na „Wytrzymałość”. Jeśli go nie zda, zostanie odepchnięty o 1 j. do tyłu [o ile jest duży lub mniejszy]. Nie możesz wykonywać akcji ofensywnych wobec tego celu do końca swojej kolejnej tury. Można użyć tylko raz na jednym przeciwniku w ciągu walki. Można użyć maksymalnie raz na turę.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Koszt": "3 Energii",
+        "Czas rzucania": "darmowe",
+        "Szansa": "Pewne"
+      }
     },
     {
       "id": "abilitySchool:ksiega_tarczownika",
@@ -287,9 +435,16 @@
       "name": "Ognista tarcza",
       "page": 471,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Paladyn napełnia swoją tarczę energią sprawiając, że staje ona w płomieniach. Na koniec każdej tury postać może zadać 1 prawdziwych obrażeń celowi znajdującemu się w zwarciu. Typ: wzmocnienie Koszt: 3 Energii Czas rzucania: darmowe Czas trwania: 3 tury Szansa: UM+5",
+      "text": "Paladyn napełnia swoją tarczę energią sprawiając, że staje ona w płomieniach. Na koniec każdej tury postać może zadać 1 prawdziwych obrażeń celowi znajdującemu się w zwarciu.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Koszt": "3 Energii",
+        "Czas rzucania": "darmowe",
+        "Czas trwania": "3 tury",
+        "Szansa": "UM+5"
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:przeplyw_mocy",
@@ -307,9 +462,15 @@
       "name": "Ściana mocy",
       "page": 471,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Tarczownik stawia tarczę na ziemi, rozszerzając ja do rozmiarów 3x1 j. Ściana zatrzymuje wszystkie pociski, strzały i wybuchy z obu stron. Wojownik nie może się ruszać ani atakować w trakcie działania umiejętności. Umiejętność dezaktywuje się, jeżeli tarcza otrzyma więcej niż 2 x SPT obrażeń. Podtrzymywanie tarczy nie pobiera energii. Można użyć raz na 10 minut. Typ: Natychmiastowe, podtrzymywane (3) Koszt: 5 Energii Szansa: Pewne Czas rzucania: 1 Tura",
+      "text": "Tarczownik stawia tarczę na ziemi, rozszerzając ja do rozmiarów 3x1 j. Ściana zatrzymuje wszystkie pociski, strzały i wybuchy z obu stron. Wojownik nie może się ruszać ani atakować w trakcie działania umiejętności. Umiejętność dezaktywuje się, jeżeli tarcza otrzyma więcej niż 2 x SPT obrażeń. Podtrzymywanie tarczy nie pobiera energii. Można użyć raz na 10 minut.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "Natychmiastowe, podtrzymywane (3)",
+        "Koszt": "5 Energii",
+        "Szansa": "Pewne",
+        "Czas rzucania": "1 Tura"
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:sciezka_tarczy",
@@ -327,10 +488,17 @@
       "name": "Skrzydła sprawiedliwości",
       "page": 471,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Rozkładasz świetliste skrzydła i delikatnie unosisz się nad ziemię. Skrzydła rozciągają się na 2 j. z twojej prawej i lewej strony, przekierowując w Tarczownika wszystkie wrogie strzały i pociski przechodzące przez skrzydła. Obrażenia od przechwyconych strzałów i pocisków są zmniejszone o 1/20 CHA. Typ: Wzmocnienie Koszt: 5 Energii Czas rzucania: 0,5 tury Czas trwania: 2 tury Szansa: UM",
+      "text": "Rozkładasz świetliste skrzydła i delikatnie unosisz się nad ziemię. Skrzydła rozciągają się na 2 j. z twojej prawej i lewej strony, przekierowując w Tarczownika wszystkie wrogie strzały i pociski przechodzące przez skrzydła. Obrażenia od przechwyconych strzałów i pocisków są zmniejszone o 1/20 CHA.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "Wzmocnienie",
+        "Koszt": "5 Energii",
+        "Czas rzucania": "0,5 tury",
+        "Czas trwania": "2 tury",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:swietliste_polaczenie",
@@ -338,9 +506,16 @@
       "name": "Świetliste połączenie",
       "page": 471,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Łączysz się z sojusznikiem. Jeżeli otrzyma obrażenia [z rąk wroga], regenerujesz 1 Energii. Jeśli ty otrzymasz obrażenia [z rąk wroga], sojusznik ten zregeneruje 1 Energii. Połączenie zostanie zerwane, jeśli istoty nim objęte oddalą się o 12 j. od siebie. Typ: wzmocnienie, dotyk Zasięg (aktywacja): dotyk Zasięg (połączenia): 12 j. Czas rzucania: 1 tura Czas działania: 1 godzina Koszt: 4 Energii Szansa: UM+10",
+      "text": "Łączysz się z sojusznikiem. Jeżeli otrzyma obrażenia [z rąk wroga], regenerujesz 1 Energii. Jeśli ty otrzymasz obrażenia [z rąk wroga], sojusznik ten zregeneruje 1 Energii. Połączenie zostanie zerwane, jeśli istoty nim objęte oddalą się o 12 j. od siebie.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie, dotyk Zasięg (aktywacja): dotyk Zasięg (połączenia): 12 j.",
+        "Czas rzucania": "1 tura",
+        "Czas działania": "1 godzina",
+        "Koszt": "4 Energii",
+        "Szansa": "UM+10"
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:swietliste_przechwycenie",
@@ -348,9 +523,15 @@
       "name": "Świetliste przechwycenie",
       "page": 471,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Paladyn za pomocą świetlistej energii osłabia lub niszczy pocisk przelatujący w jego zasięgu. Obrażenia pocisku zmniejszają się o 1d6+1/10 CHA. Tarczownik nie może próbować osłabić i uniknąć tego samego pocisku. Przechwycenie następuje po „Uniku” pierwotnego celu, o ile jest on w zasięgu zdolności. Typ: reakcja Koszt: 3 Energii Zasięg: 1,5 j. Szansa: UM+5",
+      "text": "Paladyn za pomocą świetlistej energii osłabia lub niszczy pocisk przelatujący w jego zasięgu. Obrażenia pocisku zmniejszają się o 1d6+1/10 CHA. Tarczownik nie może próbować osłabić i uniknąć tego samego pocisku. Przechwycenie następuje po „Uniku” pierwotnego celu, o ile jest on w zasięgu zdolności.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "reakcja",
+        "Koszt": "3 Energii",
+        "Zasięg": "1,5 j.",
+        "Szansa": "UM+5"
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:krytyczna_obrona",
@@ -369,10 +550,17 @@
       "name": "Powidok potęgi",
       "page": 472,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Tarczownik tworzy magiczną replikę swojej tarczy o wymiarach 3x1. Replika samoistnie co turę porusza się\n- 2 j. w stronę w którą została użyta, zadając 1d8+1/10 SPT obrażeń wrogom przez których przenika. Nie można użyć w trakcie działania Ściany mocy. Typ: pocisk Zasięg: 12+1/10 PER Czas rzucania: 1 tura Koszt: 4 Energii Szansa: UM",
+      "text": "Tarczownik tworzy magiczną replikę swojej tarczy o wymiarach 3x1. Replika samoistnie co turę porusza się - 2 j. w stronę w którą została użyta, zadając 1d8+1/10 SPT obrażeń wrogom przez których przenika. Nie można użyć w trakcie działania Ściany mocy.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "pocisk",
+        "Zasięg": "12+1/10 PER",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Energii",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:przekazanie_ochrony",
@@ -380,10 +568,16 @@
       "name": "Przekazanie ochrony",
       "page": 472,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Tarcza rozpada się na drobne elementy, które otaczają twoje ciało zapewniając +2 pancerza oraz zamieniając twoje ręce w bronie jednoręczne zadające 1d6+1/10 SPT obrażeń. W tym stanie nie możesz blokować ani korzystać z innych zdolności. Typ: wzmocnienie, podtrzymywane (10) Czas rzucania: 0,5 tury Koszt: 3 Energii na turę Szansa: UM+10",
+      "text": "Tarcza rozpada się na drobne elementy, które otaczają twoje ciało zapewniając +2 pancerza oraz zamieniając twoje ręce w bronie jednoręczne zadające 1d6+1/10 SPT obrażeń. W tym stanie nie możesz blokować ani korzystać z innych zdolności.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "wzmocnienie, podtrzymywane (10)",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "3 Energii na turę",
+        "Szansa": "UM+10"
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:swiatlo_pokory",
@@ -391,9 +585,10 @@
       "name": "Światło Pokory",
       "page": 472,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "[Brak kosztu PU] Tarczownik uczy się skuteczniej bronić swoich sojuszników przed wrogimi atakami. Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d8+1/10 CHA. Awanse (4): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d10+1/10 CHA. Awanse (8): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d12+1/10 CHA.",
+      "text": "Tarczownik uczy się skuteczniej bronić swoich sojuszników przed wrogimi atakami. Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d8+1/10 CHA. Awanse (4): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d10+1/10 CHA. Awanse (8): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d12+1/10 CHA.",
       "circle": 3,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "puCost": 0
     },
     {
       "id": "ability:ksiega_tarczownika:w_miejscu_ucisnionych",
@@ -401,10 +596,17 @@
       "name": "W miejscu uciśnionych",
       "page": 472,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Poświata światłości otacza wybranego sojusznika i tarczownika. Do początku kolejnej tury tarczownika, wszystkie obrażenia, które ma otrzymać cel, przekierowywane są na Ciebie. Dodatkowo otrzymujesz na ten okres 1/20 CHA Odporności na Magię. Można użyć raz na 4 tury. Typ: wzmocnienie Zasięg: 7 Czas rzucania: 0,5 tury Koszt: 4 Energii Szansa: UM+10",
+      "text": "Poświata światłości otacza wybranego sojusznika i tarczownika. Do początku kolejnej tury tarczownika, wszystkie obrażenia, które ma otrzymać cel, przekierowywane są na Ciebie. Dodatkowo otrzymujesz na ten okres 1/20 CHA Odporności na Magię. Można użyć raz na 4 tury.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Zasięg": "7",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "4 Energii",
+        "Szansa": "UM+10"
+      }
     },
     {
       "id": "ability:ksiega_tarczownika:wigor_tarczownika",
@@ -456,15 +658,15 @@
       "name": "Grzmotnięcie",
       "page": 473,
       "parentId": "talentTier:paladyn:20_2",
-      "text": "Możesz wzmocnić swój kolejny atak, aby po trafieniu przeciwnika zmniejszył jego szanse na wszystkie akcje o 5 na 2 tury. [Typ: Wzmocnienie ataku, klątwa; Koszt: 3 Energii; Szansa: UM + 10, Czas rzucania: darmowe]",
+      "text": "Możesz wzmocnić swój kolejny atak, aby po trafieniu przeciwnika zmniejszył jego szanse na wszystkie akcje o 5 na 2 tury. [Typ: Wzmocnienie ataku, klątwa;",
       "classId": "class:paladyn",
       "level": 20,
       "activation": "aktywna",
       "fields": {
         "Typ": "Wzmocnienie ataku, klątwa",
-        "Koszt": "3 Energii",
-        "Szansa": "UM + 10",
-        "Czas rzucania": "darmowe"
+        "Koszt": "3 Energii;",
+        "Szansa": "UM + 10,",
+        "Czas rzucania": "darmowe]"
       }
     },
     {
@@ -580,7 +782,14 @@
       "parentId": "abilitySchool:ksiega_harpunnika",
       "text": "Harpunnik wykorzystuje swoją determinację, by zwiększyć obrażenia kolejnego ataku podstawowego jaki wyprowadzi z sukcesem we wroga. Koszt zdolności jest zależny od twojej klasy. Typ: wzmocnienie ataku Obrażenia: +1d4-1+1/20 PER Czas rzucania: darmowy Koszt: 3 Energii (Wojownik)/4 Energii (inna klasa) Szansa: pewne",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie ataku",
+        "Obrażenia": "+1d4-1+1/20 PER",
+        "Czas rzucania": "darmowy",
+        "Koszt": "3 Energii (Wojownik)/4 Energii (inna klasa)",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:ksiega_harpunnika:rzut_harpunem",
@@ -590,7 +799,12 @@
       "parentId": "abilitySchool:ksiega_harpunnika",
       "text": "Rzucasz swoim harpunem w cel. Zadajesz mu dotkliwe obrażenia przy trafieniu. Po trafieniu możesz zdecydować czy wyrywasz harpun z celu (zadaje dodatkowe obrażenia i wraca do twojej ręki), czy naprężasz łańcuch i ciągniesz przykuty cel w swoją stronę. Jeśli złapany cel chce wyrwać się z Harpuna, cel i postać wykonują test przeciwstawny na Siłę (d100+STR) – jeśli cel ma więcej stopni sukcesu, uwalnia się on z uścisku. Harpun pozostaje w celu do momentu wyrwania przez rzucającego lub do uwolnienia się przez cel. Cel nie może poruszać się w stronę przeciwną do rzucającego. Można wykonać akcje „przyciągania” 2 razy w ciągu tury. Akcja rzutu: Typ: strzał Obrażenia wstępne: równe obrażeniom Harpuna Czas rzucania: 0,5 tury Zasięg rzutu: 5+1/20 STR Koszt (baza): 1 Kondycji (wstępne) + 1 za każdy przeciwstawny rzut na utrzymanie celu Szansa na trafienie: 60+poziom Akcja wyrwania: Typ: Inne Obrażenia wyrwania: 1d4+1/20 STR [prawdziwe] Czas wyrywania: 0,5 tury Koszt (wyrwanie): 2 Gniewu, 1 Energii Szansa: 91% Akcja przyciągnięcia: Typ: Inne Zasięg przyciągnięcia: 1+1/20 STR Czas rzucania: 0,5 tury Koszt przyciągnięcia: brak Szansa: pewne",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "Inne Zasięg przyciągnięcia: 1+1/20 STR",
+        "Czas rzucania": "0,5 tury Koszt przyciągnięcia: brak",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "abilitySchool:ksiega_harpunnika",
@@ -605,13 +819,20 @@
       "name": "Duch Wielkiego Morza",
       "page": 475,
       "parentId": "abilitySchool:ksiega_harpunnika",
-      "text": "Trafienie krytyczne atakiem podstawowym lub trafienie w zakresie trafienia krytycznego „Rzutu Harpunem” („Akcja Rzut” i „Akcja wyrwania”) regenerują 1 punkt Energii harpunnika. Jeśli wartość Energii jest już maksymalna, zwiększona zostaje szansa na kolejny atak podstawowy o +5.\nDuch Zakazanych Mórz (pasywna) [!nie można wykupić, jeśli wykupiono „Duch Wielkiego Morza”!] [Wymagania: umiejętność podstawowa Żegluga & Nawigacja (3)”] Otrzymujesz dostęp do księgi Magii Uniwersalnej Maga i zyskujesz 2 PU do wykorzystania na zdolności zawarte w tej księdze. Jeśli posiadasz przynajmniej 33 punktów Szaleństwa, zyskujesz dostęp do I Kręgu Księgi Cieni Kapłana, jak również 1 PU do wykorzystania na zdolności z tej Księgi. Przy wyliczaniu szansy na sukces zdolności z tych ksiąg, UM są zwiększone o +20.\nFuria Pogromcy (aktywna) [Wymagania: zdolność „Heroiczny Rzut (aktywna)”; STR + AGY >/= 60] Możesz wejść w stan furii zrównoważonej z ekstremalną koncentracją. W czasie trwania efektu wyprowadzenie ataku podstawowego w cel duży lub większy z sukcesem (wykonano rzut na obrażenia) zwiększa obrażenia kolejnej zdolności o +1/20 STR + 1/20 PER (efekt nie kumuluje się). Efekt trwa 3 tury (wliczając turę rzucenia). Typ: wzmocnienie Czas rzucania: darmowy Koszt: 2 Energii, 2 Gniewu, 4 Kondycji Szansa: pewne\nHarpun i Tarcza (pasywna) [Wymagania: bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”]\nWykonanie z sukcesem ataku podstawowego (niezależnie od reakcji celu) zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” o +1/20 STR. Szansa na trafienie krytyczne wpływa na „Grzmotnięcie Tarczą” sprawiając jednak, że zamiast zadawać 150% obrażeń, przywraca Wojownikowi +1 Energii, jak również zwiększa wartość Pancerza Wojownika o +1 do początku kolejnej tury.",
+      "text": "Trafienie krytyczne atakiem podstawowym lub trafienie w zakresie trafienia krytycznego „Rzutu Harpunem” („Akcja Rzut” i „Akcja wyrwania”) regenerują 1 punkt Energii harpunnika. Jeśli wartość Energii jest już maksymalna, zwiększona zostaje szansa na kolejny atak podstawowy o +5. Duch Zakazanych Mórz (pasywna) [!nie można wykupić, jeśli wykupiono „Duch Wielkiego Morza”!] [Wymagania: umiejętność podstawowa Żegluga & Nawigacja (3)”] Otrzymujesz dostęp do księgi Magii Uniwersalnej Maga i zyskujesz 2 PU do wykorzystania na zdolności zawarte w tej księdze. Jeśli posiadasz przynajmniej 33 punktów Szaleństwa, zyskujesz dostęp do I Kręgu Księgi Cieni Kapłana, jak również 1 PU do wykorzystania na zdolności z tej Księgi. Przy wyliczaniu szansy na sukces zdolności z tych ksiąg, UM są zwiększone o +20. Furia Pogromcy (aktywna) [Wymagania: zdolność „Heroiczny Rzut (aktywna)”; STR + AGY >/= 60] Możesz wejść w stan furii zrównoważonej z ekstremalną koncentracją. W czasie trwania efektu wyprowadzenie ataku podstawowego w cel duży lub większy z sukcesem (wykonano rzut na obrażenia) zwiększa obrażenia kolejnej zdolności o +1/20 STR + 1/20 PER (efekt nie kumuluje się). Efekt trwa 3 tury (wliczając turę rzucenia).",
       "circle": 2,
       "activation": "pasywna",
       "requirements": [
         "!nie można wykupić, jeśli wykupiono „Duch Zakazanych Mórz”!",
         "umiejętność podstawowa Żegluga & Nawigacja (3)”"
-      ]
+      ],
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "darmowy",
+        "Koszt": "2 Energii, 2 Gniewu, 4 Kondycji",
+        "Szansa": "pewne Harpun i Tarcza (pasywna) [",
+        "Wymagania": "bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”] Wykonanie z sukcesem ataku podstawowego (niezależnie od reakcji celu) zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” o +1/20 STR. Szansa na trafienie krytyczne wpływa na „Grzmotnięcie Tarczą” sprawiając jednak, że zamiast zadawać 150% obrażeń, przywraca Wojownikowi +1 Energii, jak również zwiększa wartość Pancerza Wojownika o +1 do początku kolejnej tury."
+      }
     },
     {
       "id": "ability:ksiega_harpunnika:duch_zakazanych_morz",
@@ -633,9 +854,19 @@
       "name": "Furia Pogromcy",
       "page": 475,
       "parentId": "abilitySchool:ksiega_harpunnika",
-      "text": "[Wymagania: zdolność „Heroiczny Rzut (aktywna)”; STR + AGY >/= 60] Możesz wejść w stan furii zrównoważonej z ekstremalną koncentracją. W czasie trwania efektu wyprowadzenie ataku podstawowego w cel duży lub większy z sukcesem (wykonano rzut na obrażenia) zwiększa obrażenia kolejnej zdolności o +1/20 STR + 1/20 PER (efekt nie kumuluje się). Efekt trwa 3 tury (wliczając turę rzucenia). Typ: wzmocnienie Czas rzucania: darmowy Koszt: 2 Energii, 2 Gniewu, 4 Kondycji Szansa: pewne",
+      "text": "Możesz wejść w stan furii zrównoważonej z ekstremalną koncentracją. W czasie trwania efektu wyprowadzenie ataku podstawowego w cel duży lub większy z sukcesem (wykonano rzut na obrażenia) zwiększa obrażenia kolejnej zdolności o +1/20 STR + 1/20 PER (efekt nie kumuluje się). Efekt trwa 3 tury (wliczając turę rzucenia).",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "requirements": [
+        "zdolność „Heroiczny Rzut (aktywna)”",
+        "STR + AGY >/= 60"
+      ],
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "darmowy",
+        "Koszt": "2 Energii, 2 Gniewu, 4 Kondycji",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:ksiega_harpunnika:harpun_i_tarcza",
@@ -643,9 +874,12 @@
       "name": "Harpun i Tarcza",
       "page": 475,
       "parentId": "abilitySchool:ksiega_harpunnika",
-      "text": "[Wymagania: bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”] Wykonanie z sukcesem ataku podstawowego (niezależnie od reakcji celu) zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” o +1/20 STR. Szansa na trafienie krytyczne wpływa na „Grzmotnięcie Tarczą” sprawiając jednak, że zamiast zadawać 150% obrażeń, przywraca Wojownikowi +1 Energii, jak również zwiększa wartość Pancerza Wojownika o +1 do początku kolejnej tury.",
+      "text": "Wykonanie z sukcesem ataku podstawowego (niezależnie od reakcji celu) zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” o +1/20 STR. Szansa na trafienie krytyczne wpływa na „Grzmotnięcie Tarczą” sprawiając jednak, że zamiast zadawać 150% obrażeń, przywraca Wojownikowi +1 Energii, jak również zwiększa wartość Pancerza Wojownika o +1 do początku kolejnej tury.",
       "circle": 2,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"
+      ]
     },
     {
       "id": "ability:ksiega_harpunnika:mistrzowski_rzut",
@@ -653,9 +887,20 @@
       "name": "Mistrzowski Rzut",
       "page": 475,
       "parentId": "abilitySchool:ksiega_harpunnika",
-      "text": "[Wymagania: zdolność „Heroiczny Rzut; STR + AGY >/= 60]” Możesz zwiększyć obrażenia kolejnego „Heroicznego Rzutu” (wykonanego w tej lub kolejnej turze). Typ: wzmocnienie Obrażenia: +1d4-1+1/20 PER Czas rzucania: darmowy Koszt: 2 Energii Szansa: pewne",
+      "text": "” Możesz zwiększyć obrażenia kolejnego „Heroicznego Rzutu” (wykonanego w tej lub kolejnej turze).",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "requirements": [
+        "zdolność „Heroiczny Rzut",
+        "STR + AGY >/= 60"
+      ],
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Obrażenia": "+1d4-1+1/20 PER",
+        "Czas rzucania": "darmowy",
+        "Koszt": "2 Energii",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:ksiega_harpunnika:utrzymanie_stopy_na_pokladzie",
@@ -663,9 +908,15 @@
       "name": "Utrzymanie Stopy na Pokładzie",
       "page": 475,
       "parentId": "abilitySchool:ksiega_harpunnika",
-      "text": "Aktywna: Możesz wykonać darmowy test na „Wytrzymałość”, który sprawia, że trudniej przesunąć Cię z miejsca. Przeciwko kolejnej akcji lub efektowi, który ma Cię odrzucić (w tej lub kolejnej turze), wykonujesz 2 rzuty przeciwstawne i wybierasz korzystniejszą wartość, a jeśli akcja odrzucająca nie zakłada, że można oprzeć się jej efektowi, zyskujesz możliwość wykonania rzutu na „Wytrzymałość”-10 (bez dodatkowej kostki), by oprzeć się jej efektowi. Typ: wzmocnienie Czas rzucania: darmowy Koszt: 1 Energii Szansa: pewne Pasywna: Jeśli wróg odrzuca Cię o X jednostek, możesz wybrać, by być odrzuconym o 1d4-1 j. mniej. Efektu tego można użyć maksymalnie raz na turę.",
+      "text": "Aktywna: Możesz wykonać darmowy test na „Wytrzymałość”, który sprawia, że trudniej przesunąć Cię z miejsca. Przeciwko kolejnej akcji lub efektowi, który ma Cię odrzucić (w tej lub kolejnej turze), wykonujesz 2 rzuty przeciwstawne i wybierasz korzystniejszą wartość, a jeśli akcja odrzucająca nie zakłada, że można oprzeć się jej efektowi, zyskujesz możliwość wykonania rzutu na „Wytrzymałość”-10 (bez dodatkowej kostki), by oprzeć się jej efektowi.",
       "circle": 1,
-      "activation": "aktywna/pasywna"
+      "activation": "aktywna/pasywna",
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "darmowy",
+        "Koszt": "1 Energii",
+        "Szansa": "pewne Pasywna: Jeśli wróg odrzuca Cię o X jednostek, możesz wybrać, by być odrzuconym o 1d4-1 j. mniej. Efektu tego można użyć maksymalnie raz na turę."
+      }
     },
     {
       "id": "ability:ksiega_harpunnika:zasoby_morz",
@@ -683,9 +934,17 @@
       "name": "Natarcie",
       "page": 476,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "Zwadźca doskakuje do przodu, wykonując atak w jednego z przeciwników. Typ: uderzenie, translokacja Obrażenia: równe obrażeniom ataku podstawowego Czas rzucania: 0,5 tury Koszt: 2 Energii Zasięg: 2+1/20 AGY Szansa: WS + MBB",
+      "text": "Zwadźca doskakuje do przodu, wykonując atak w jednego z przeciwników.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "uderzenie, translokacja",
+        "Obrażenia": "równe obrażeniom ataku podstawowego",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii",
+        "Zasięg": "2+1/20 AGY",
+        "Szansa": "WS + MBB"
+      }
     },
     {
       "id": "ability:ksiega_pojedynkow:samodyscyplina",
@@ -693,9 +952,16 @@
       "name": "Samodyscyplina",
       "page": 476,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "Zwadźca koncentruje się na swojej sile przeżycia, aby odzyskać część sił witalnych. Typ: natychmiastowe Leczenie: 1d4+1/20 STA Czas rzucania: 0,5 tury Koszt: 2 Energii, 2 Gniewu Szansa: pewne",
+      "text": "Zwadźca koncentruje się na swojej sile przeżycia, aby odzyskać część sił witalnych.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Leczenie": "1d4+1/20 STA",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii, 2 Gniewu",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:ksiega_pojedynkow:temperament",
@@ -713,9 +979,16 @@
       "name": "Waleczność",
       "page": 476,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "Zwadźca wykorzystuje swoją determinację, by wyprowadzić szybki atak we wroga. Typ: uderzenie Obrażenia: 1d8+1/20 AGY Czas rzucania: darmowy Koszt: 3 Gniewu Szansa: WS + MBB + 10",
+      "text": "Zwadźca wykorzystuje swoją determinację, by wyprowadzić szybki atak we wroga.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "uderzenie",
+        "Obrażenia": "1d8+1/20 AGY",
+        "Czas rzucania": "darmowy",
+        "Koszt": "3 Gniewu",
+        "Szansa": "WS + MBB + 10"
+      }
     },
     {
       "id": "ability:ksiega_pojedynkow:walka_oburacz",
@@ -733,9 +1006,15 @@
       "name": "Wytrącenie z równowagi",
       "page": 476,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "Wzmacniasz twój kolejny atak podstawowy. Jeśli trafi cel (wykonano rzut na obrażenia), jego szansa na trafienie Łotra będzie obniżona o 10. Typ: wzmocnienie ataku Czas rzucania: darmowe Koszt: 2 Energii, 1 Gniewu Szansa: pewne",
+      "text": "Wzmacniasz twój kolejny atak podstawowy. Jeśli trafi cel (wykonano rzut na obrażenia), jego szansa na trafienie Łotra będzie obniżona o 10.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie ataku",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Energii, 1 Gniewu",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "abilitySchool:ksiega_pojedynkow",
@@ -750,10 +1029,13 @@
       "name": "Broń na każdą okazję",
       "page": 477,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "[Wymagania: umiejętności podstawowe „Atletyka (3)”, „Kuglarstwo (3)”] Liczne przygody nauczyły Cię, że różne bronie są dobre na różne okazje. Waga każdej broni znajdującej się na twoim wyposażeniu jest przez ciebie odczuwana jako jedynie połowa wartości realnej. Wymiana broni staje się akcją darmową, którą wykonać możesz maksymalnie raz na turę.",
+      "text": "Liczne przygody nauczyły Cię, że różne bronie są dobre na różne okazje. Waga każdej broni znajdującej się na twoim wyposażeniu jest przez ciebie odczuwana jako jedynie połowa wartości realnej. Wymiana broni staje się akcją darmową, którą wykonać możesz maksymalnie raz na turę.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1
+      "puCost": 1,
+      "requirements": [
+        "umiejętności podstawowe „Atletyka (3)”, „Kuglarstwo (3)”"
+      ]
     },
     {
       "id": "ability:ksiega_pojedynkow:cios_w_gardlo",
@@ -761,9 +1043,15 @@
       "name": "Cios w gardło",
       "page": 477,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "Twój kolejny atak podstawowy wyciszy trafiony cel, a w przypadku trafienia krytycznego dodatkowo nałoży on efekt Ogłuszenie (0). Po sukcesie tej zdolności nie może być ona użyta na celu ponownie przez 4 tury. Typ: wzmocnienie ataku, Wyciszenie (1), Ogłuszenie (0) Czas rzucania: 0,5 tury Koszt: 3 Energii/Gniewu Szansa: pewne",
+      "text": "Twój kolejny atak podstawowy wyciszy trafiony cel, a w przypadku trafienia krytycznego dodatkowo nałoży on efekt Ogłuszenie (0). Po sukcesie tej zdolności nie może być ona użyta na celu ponownie przez 4 tury.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie ataku, Wyciszenie (1), Ogłuszenie (0)",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "3 Energii/Gniewu",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:ksiega_pojedynkow:ekspercka_walka_oburacz",
@@ -771,10 +1059,13 @@
       "name": "Ekspercka Walka Oburącz",
       "page": 477,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "[Wymagania: zdolności „Walka oburącz”, „Kontratak”] Kiedy postać korzystająca z dwóch broni jednoręcznych do walki wręcz ma wyprowadzić Kontratak, może dopłacić dodatkowo 1 Kondycji i Gniewu, by móc również wykonać atak podstawowy bronią trzymaną w drugiej ręce. Ten dodatkowy atak jest objęty wszystkimi modyfikatorami standardowymi dla zdolności „Kontratak”. Efekt można aktywować nie częściej niż raz na turę.",
+      "text": "Kiedy postać korzystająca z dwóch broni jednoręcznych do walki wręcz ma wyprowadzić Kontratak, może dopłacić dodatkowo 1 Kondycji i Gniewu, by móc również wykonać atak podstawowy bronią trzymaną w drugiej ręce. Ten dodatkowy atak jest objęty wszystkimi modyfikatorami standardowymi dla zdolności „Kontratak”. Efekt można aktywować nie częściej niż raz na turę.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1
+      "puCost": 1,
+      "requirements": [
+        "zdolności „Walka oburącz”, „Kontratak”"
+      ]
     },
     {
       "id": "ability:ksiega_pojedynkow:pozycja_bojowa",
@@ -782,9 +1073,15 @@
       "name": "Pozycja Bojowa",
       "page": 477,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "Ataki podstawowe Łotra generują 1 punkt Gniewu więcej. Typ: stan Czas rzucania: 1 tura Koszt: brak Szansa: pewne",
+      "text": "Ataki podstawowe Łotra generują 1 punkt Gniewu więcej.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "stan",
+        "Czas rzucania": "1 tura",
+        "Koszt": "brak",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:ksiega_pojedynkow:pozycja_obronna",
@@ -792,9 +1089,15 @@
       "name": "Pozycja Obronna",
       "page": 477,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "Otrzymujesz dodatkową akcję reakcji na turę. Typ: stan Czas rzucania: 1 tura Koszt: brak Szansa: pewne",
+      "text": "Otrzymujesz dodatkową akcję reakcji na turę.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "stan",
+        "Czas rzucania": "1 tura",
+        "Koszt": "brak",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:ksiega_pojedynkow:rytm_walki",
@@ -802,10 +1105,16 @@
       "name": "Rytm Walki",
       "page": 477,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "Zwadźca wczuwa się w rytm walki, zdobywając na okres 3 tur [wliczając turę rzucania] bonusy: +5 szansy na trafienie ataku podstawowego, +3% szansy na trafienie krytyczne. Typ: wzmocnienie Czas rzucania: darmowe Czas trwania 3 tury Koszt: 4 Energii i 4 Gniewu Szansa: pewne",
+      "text": "Zwadźca wczuwa się w rytm walki, zdobywając na okres 3 tur [wliczając turę rzucania] bonusy: +5 szansy na trafienie ataku podstawowego, +3% szansy na trafienie krytyczne.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "wzmocnienie",
+        "Czas rzucania": "darmowe Czas trwania 3 tury",
+        "Koszt": "4 Energii i 4 Gniewu",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "ability:ksiega_pojedynkow:w_slaby_punkt",
@@ -813,9 +1122,17 @@
       "name": "W słaby punkt",
       "page": 477,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "[Wymagania: umiejętność podstawowa „Pierwsza pomoc & Medycyna (2)”] Łotr wyprowadza atak, aby zaatakować punkt witalny. Uderzenie to może zadać obrażenia krytyczne, które liczą się dla niego jako 200%. Przy zadaniu obrażeń, generuje 1 punkt Gniewu, a 2 punkty przy trafieniu krytycznym. Typ: uderzenie Obrażenia: 1d12 + 1/15 AGY Czas rzucania: 0,5 tury Koszt 3 Gniewu Szansa WS + MBB + 5",
+      "text": "Łotr wyprowadza atak, aby zaatakować punkt witalny. Uderzenie to może zadać obrażenia krytyczne, które liczą się dla niego jako 200%. Przy zadaniu obrażeń, generuje 1 punkt Gniewu, a 2 punkty przy trafieniu krytycznym.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "requirements": [
+        "umiejętność podstawowa „Pierwsza pomoc & Medycyna (2)”"
+      ],
+      "fields": {
+        "Typ": "uderzenie",
+        "Obrażenia": "1d12 + 1/15 AGY",
+        "Czas rzucania": "0,5 tury Koszt 3 Gniewu Szansa WS + MBB + 5"
+      }
     },
     {
       "id": "ability:ksiega_pojedynkow:finta",
@@ -823,10 +1140,13 @@
       "name": "Finta",
       "page": 478,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "[Wymagania: zdolność „Walka Oburącz” lub „Szybki Atak”] Postać może wybrać, by nie wyprowadzać dodatkowego ataku z „Walki Oburącz” lub „Szybkiego Ataku”, by zyskać do początku kolejnej tury bonus +1 do Pancerza, zapewnić sobie Ochronę (10), jak również zwiększyć szansę na sukces ataków okazji i ataków ze zdolności „Kontratak” o +5.",
+      "text": "Postać może wybrać, by nie wyprowadzać dodatkowego ataku z „Walki Oburącz” lub „Szybkiego Ataku”, by zyskać do początku kolejnej tury bonus +1 do Pancerza, zapewnić sobie Ochronę (10), jak również zwiększyć szansę na sukces ataków okazji i ataków ze zdolności „Kontratak” o +5.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1
+      "puCost": 1,
+      "requirements": [
+        "zdolność „Walka Oburącz” lub „Szybki Atak”"
+      ]
     },
     {
       "id": "ability:ksiega_pojedynkow:zamaszyste_uderzenie",
@@ -834,10 +1154,17 @@
       "name": "Zamaszyste Uderzenie",
       "page": 478,
       "parentId": "abilitySchool:ksiega_pojedynkow",
-      "text": "Zwadźca wyprowadza szeroki cios w przeciwnika i 2 wybranych wrogów, którzy znajdują się w zwarciu zarówno z celem, jak i samym Łotrem. Wykonuje osobny rzut na trafienie dla każdego z celów. Cel, który otrzyma obrażenia od tej zdolności, będzie doświadczał kary o wartości -15 do szansy na sukces ataków podstawowych i zdolności typu „uderzenie” wyprowadzanych w Zwadźcę. Typ: uderzenie Obrażenia: obrażenia ataku podstawowego Czas rzucania: 1 tura Koszt: 3 Energii Szansa: WS + MBB + 5",
+      "text": "Zwadźca wyprowadza szeroki cios w przeciwnika i 2 wybranych wrogów, którzy znajdują się w zwarciu zarówno z celem, jak i samym Łotrem. Wykonuje osobny rzut na trafienie dla każdego z celów. Cel, który otrzyma obrażenia od tej zdolności, będzie doświadczał kary o wartości -15 do szansy na sukces ataków podstawowych i zdolności typu „uderzenie” wyprowadzanych w Zwadźcę.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "uderzenie",
+        "Obrażenia": "obrażenia ataku podstawowego",
+        "Czas rzucania": "1 tura",
+        "Koszt": "3 Energii",
+        "Szansa": "WS + MBB + 5"
+      }
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:jezdziecka_koordynacja",
@@ -855,9 +1182,14 @@
       "name": "Kłus",
       "page": 479,
       "parentId": "abilitySchool:ksiega_manewrow_jezdzieckich",
-      "text": "Jeździec poświęca całą turę na wydawanie poleceń wierzchowcowi (zamiast połowy), aby zwiększyć zasięg jego ruchów o +1/+1/+3. Typ: inne Czas rzucania: 1 tura Szansa: Pewne",
+      "text": "Jeździec poświęca całą turę na wydawanie poleceń wierzchowcowi (zamiast połowy), aby zwiększyć zasięg jego ruchów o +1/+1/+3.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "inne",
+        "Czas rzucania": "1 tura",
+        "Szansa": "Pewne"
+      }
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:skok_przez_gnoma",
@@ -902,10 +1234,13 @@
       "name": "Cwał",
       "page": 480,
       "parentId": "abilitySchool:ksiega_manewrow_jezdzieckich",
-      "text": "[Wymagania: zdolność „Galop”] Zdolność „Galop” może kumulować się do 3 razy. Jeździec może wybrać, aby nie przyspieszać ponad zwykły galop. Bieg wierzchowca zużywa dodatkowy punkt kondycji za każdy poziom kumulacji powyżej 1.",
+      "text": "Zdolność „Galop” może kumulować się do 3 razy. Jeździec może wybrać, aby nie przyspieszać ponad zwykły galop. Bieg wierzchowca zużywa dodatkowy punkt kondycji za każdy poziom kumulacji powyżej 1.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 2
+      "puCost": 2,
+      "requirements": [
+        "zdolność „Galop”"
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:galop",
@@ -913,9 +1248,12 @@
       "name": "Galop",
       "page": 480,
       "parentId": "abilitySchool:ksiega_manewrow_jezdzieckich",
-      "text": "[Wymagania „Kłus”] Na końcu każdej tury w której wierzchowiec jest objęty zdolnością „Kłus”, zasięg jego ruchów zwiększa się o dodatkowe +1/+1/+2 a szansa na trafienie jego lub jeźdźca spada o 7. Efekt kończy się na początku tury, jeżeli jeździec nie użyje ponownie „Kłusu” (bonus nie kumuluje się).",
+      "text": "Na końcu każdej tury w której wierzchowiec jest objęty zdolnością „Kłus”, zasięg jego ruchów zwiększa się o dodatkowe +1/+1/+2 a szansa na trafienie jego lub jeźdźca spada o 7. Efekt kończy się na początku tury, jeżeli jeździec nie użyje ponownie „Kłusu” (bonus nie kumuluje się).",
       "circle": 2,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "„Kłus”"
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:jezdziecki_unik",
@@ -923,10 +1261,13 @@
       "name": "Jeździecki unik",
       "page": 480,
       "parentId": "abilitySchool:ksiega_manewrow_jezdzieckich",
-      "text": "[Wymagania: zdolność „Swoboda w siodle”] Kiedy jeździec jest celem akcji ofensywnej której da się uniknąć, może zdecydować by dosiadany wierzchowiec wykonał swoją reakcje. W przypadku powodzenia, razem przemieszczają się na sąsiednie pole a jeździec korzysta z efektów udanego uniku.",
+      "text": "Kiedy jeździec jest celem akcji ofensywnej której da się uniknąć, może zdecydować by dosiadany wierzchowiec wykonał swoją reakcje. W przypadku powodzenia, razem przemieszczają się na sąsiednie pole a jeździec korzysta z efektów udanego uniku.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 2
+      "puCost": 2,
+      "requirements": [
+        "zdolność „Swoboda w siodle”"
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:pelne_oddanie",
@@ -934,10 +1275,13 @@
       "name": "Pełne oddanie",
       "page": 480,
       "parentId": "abilitySchool:ksiega_manewrow_jezdzieckich",
-      "text": "[Wymagania: zdolność „Wierność”] Zwiększa bonus do odwagi zapewniany przez „Wierność” o dodatkowe 5. Panikujący wierzchowiec nie zrzuca już jeźdźca. Wciąż można dobrowolnie zeskoczyć z normalną karą.",
+      "text": "Zwiększa bonus do odwagi zapewniany przez „Wierność” o dodatkowe 5. Panikujący wierzchowiec nie zrzuca już jeźdźca. Wciąż można dobrowolnie zeskoczyć z normalną karą.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 2
+      "puCost": 2,
+      "requirements": [
+        "zdolność „Wierność”"
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:wiernosc",
@@ -945,9 +1289,12 @@
       "name": "Wierność",
       "page": 480,
       "parentId": "abilitySchool:ksiega_manewrow_jezdzieckich",
-      "text": "[Wymagania: zdolność „Zaufanie”] Zwiększa bonus do „Odwagi” zapewniany przez zdolność „Zaufanie” o dodatkowe 10. Całość bonusu otrzymuje również jeździec.",
+      "text": "Zwiększa bonus do „Odwagi” zapewniany przez zdolność „Zaufanie” o dodatkowe 10. Całość bonusu otrzymuje również jeździec.",
       "circle": 2,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "requirements": [
+        "zdolność „Zaufanie”"
+      ]
     },
     {
       "id": "supplement:dostep_do_kregu_iii_manewry_jezdzieckie",
@@ -963,9 +1310,16 @@
       "name": "Mentalne Wyzwolenie",
       "page": 481,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Usuwa 1 wybrany negatywny efekt ze sprzymierzonego celu. Jeśli był objęty efektem mentalnym (np. Strach, Prowokacja, Wyciszenie, inne do oceny Mistrza Gry), cel odzyskuje 1d4 Życia i Energii. Typ: natychmiastowe, oczyszczenie Czas rzucania: 0,5 tury Koszt: 2 Energii Zasięg: 10 Szansa: UM+10",
+      "text": "Usuwa 1 wybrany negatywny efekt ze sprzymierzonego celu. Jeśli był objęty efektem mentalnym (np. Strach, Prowokacja, Wyciszenie, inne do oceny Mistrza Gry), cel odzyskuje 1d4 Życia i Energii.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, oczyszczenie",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "2 Energii",
+        "Zasięg": "10",
+        "Szansa": "UM+10"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:natarcie_umyslu",
@@ -973,9 +1327,16 @@
       "name": "Natarcie Umysłu",
       "page": 481,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Gdy cel w zasięgu rzuca test na \"Koncentrację\", możesz zmniejszyć szansę na ten rzut o 10. Jeśli nie zda rzutu, otrzymuje dodatkowe obrażenia prawdziwe. Typ: reakcja, natychmiastowe, prawdziwe Obrażenia: 1d4+1/20 SPT Koszt: 2 Energii Zasięg: 10+1/10 INT Szansa: UM+10",
+      "text": "Gdy cel w zasięgu rzuca test na \"Koncentrację\", możesz zmniejszyć szansę na ten rzut o 10. Jeśli nie zda rzutu, otrzymuje dodatkowe obrażenia prawdziwe.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "reakcja, natychmiastowe, prawdziwe",
+        "Obrażenia": "1d4+1/20 SPT",
+        "Koszt": "2 Energii",
+        "Zasięg": "10+1/10 INT",
+        "Szansa": "UM+10"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:wsparcie_mentalne",
@@ -983,9 +1344,17 @@
       "name": "Wsparcie Mentalne",
       "page": 481,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Moc wchodzenia istotom do głowy może być użyta nie tylko do mieszania w umysłach wrogów, ale też by wzmacniać morale sojuszników. Cel otrzymuje +10 do wszystkich akcji i 1 Odporności na Magię do końca swojej kolejnej tury, jak również zyskuje Osłonę. Typ: wzmocnienie, osłona Wartość osłony: 1d4+1/20 INT Czas rzucania: 0,5 tury Koszt: 4 Energii Zasięg: 10 Szansa: UM",
+      "text": "Moc wchodzenia istotom do głowy może być użyta nie tylko do mieszania w umysłach wrogów, ale też by wzmacniać morale sojuszników. Cel otrzymuje +10 do wszystkich akcji i 1 Odporności na Magię do końca swojej kolejnej tury, jak również zyskuje Osłonę.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "wzmocnienie, osłona",
+        "Wartość osłony": "1d4+1/20 INT",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "4 Energii",
+        "Zasięg": "10",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:zamglenie_umyslu",
@@ -993,9 +1362,16 @@
       "name": "Zamglenie umysłu",
       "page": 481,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Umysł celu staje się ociężały, nie pozwalając mu na korzystanie w pełni ze zmysłów. Cel musi zdać darmowy test na \"Koncentrację\". Jeśli nie zda, przez 2 kolejne tury jego rzuty, które bazują na Inteligencji (w tym potencjalnie na Umiejętności Magiczne) wykonywane są 2 razy i wybierany jest gorszy wynik. Dodatkowo, każdorazowo jeśli chce spostrzec (a więc też obrać na cel) cokolwiek w odległości ponad 6j., musi zdać darmowy test na \"Spostrzegawczość\". Typ: natychmiastowe, klątwa (2) Czas rzucania: 1 tura Koszt: 5 Energii Zasięg: 10 Szansa: pewne",
+      "text": "Umysł celu staje się ociężały, nie pozwalając mu na korzystanie w pełni ze zmysłów. Cel musi zdać darmowy test na \"Koncentrację\". Jeśli nie zda, przez 2 kolejne tury jego rzuty, które bazują na Inteligencji (w tym potencjalnie na Umiejętności Magiczne) wykonywane są 2 razy i wybierany jest gorszy wynik. Dodatkowo, każdorazowo jeśli chce spostrzec (a więc też obrać na cel) cokolwiek w odległości ponad 6j., musi zdać darmowy test na \"Spostrzegawczość\".",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, klątwa (2)",
+        "Czas rzucania": "1 tura",
+        "Koszt": "5 Energii",
+        "Zasięg": "10",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "abilitySchool:ksiega_dominacji",
@@ -1030,9 +1406,17 @@
       "name": "Nadciągająca Zagłada",
       "page": 482,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Zsyłasz na wybraną istotę katastroficzne, przytłaczające wizje. Na początku swojej tury, otrzymuje 1+1/20 INT obrażeń prawdziwych. Ilość obrażeń zwiększa się o 1 z każdą kolejną instancją. Typ: natychmiastowe, obrażenia w czasie (4) Obrażenia: 1+1/20 INT Czas rzucania: 0,5 tury Koszt: 4 Energii Zasięg: 8+1/20 INT Szansa: UM+5",
+      "text": "Zsyłasz na wybraną istotę katastroficzne, przytłaczające wizje. Na początku swojej tury, otrzymuje 1+1/20 INT obrażeń prawdziwych. Ilość obrażeń zwiększa się o 1 z każdą kolejną instancją.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, obrażenia w czasie (4)",
+        "Obrażenia": "1+1/20 INT",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "4 Energii",
+        "Zasięg": "8+1/20 INT",
+        "Szansa": "UM+5"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:okropne_urojenie",
@@ -1040,9 +1424,17 @@
       "name": "Okropne Urojenie",
       "page": 482,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Zsyłasz na cel nadnaturalne urojenia - może zdawać mu się, że ma rój robaków pod skórą, czy że gałki oczne wypływają mu z oczodołów. Cel musi zdać darmowy test na \"Koncentrację\". Jeśli nie zda, otrzymuje obrażenia przebijające i 2 Szaleństwa. Typ: natychmiastowe Obrażenia: 1d8+1/10 SPT [Cień] Czas rzucania: 1 tura Zasięg: 10 Szansa: pewne Koszt: 3 Energii",
+      "text": "Zsyłasz na cel nadnaturalne urojenia - może zdawać mu się, że ma rój robaków pod skórą, czy że gałki oczne wypływają mu z oczodołów. Cel musi zdać darmowy test na \"Koncentrację\". Jeśli nie zda, otrzymuje obrażenia przebijające i 2 Szaleństwa.",
       "circle": 1,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Obrażenia": "1d8+1/10 SPT [Cień]",
+        "Czas rzucania": "1 tura",
+        "Zasięg": "10",
+        "Szansa": "pewne",
+        "Koszt": "3 Energii"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:psychiczny_atak",
@@ -1050,9 +1442,17 @@
       "name": "Psychiczny Atak",
       "page": 482,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Atakujesz cel czystą siłą twojego umysłu. Jednocześnie możesz objąć zdolnością do 1/10 INT celów w zasięgu, z dodatkowym kosztem Energii. Typ: pocisk Obrażenia: 1d8+1/10 SPT Czas rzucania: 1 tura Koszt: 2 Energii (za każdy cel) Zasięg: 7+1/10 INT Szansa: UM+5",
+      "text": "Atakujesz cel czystą siłą twojego umysłu. Jednocześnie możesz objąć zdolnością do 1/10 INT celów w zasięgu, z dodatkowym kosztem Energii.",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "pocisk",
+        "Obrażenia": "1d8+1/10 SPT",
+        "Czas rzucania": "1 tura",
+        "Koszt": "2 Energii (za każdy cel)",
+        "Zasięg": "7+1/10 INT",
+        "Szansa": "UM+5"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:smierc_ego",
@@ -1060,9 +1460,16 @@
       "name": "Śmierć Ego",
       "page": 482,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Wywołujesz u celu rozmycie siebie, w obliczach wielkości otaczającego świata. Wywołujesz u celu Średni test na Szaleństwo. Jeśli zda ten test, staje się odporny na Strach, Ogłuszenie, Prowokację i Wyciszenie, zwiększa zadawane obrażenia o 1 i zasięg ruchów o +1/+1/+2 na 2 kolejne tury. Pierwsze użycie na celu daje mu jednorazowo 1 maksymalnej Energii/Gniewu i 20 Doświadczenia. Jeśli cel nie zda testu, otrzymuje efekt \"Strachu\". Typ: natychmiastowe, wzmocnienie Czas rzucania: 1 tura Koszt: 2 Energii Zasięg: 10 Szansa: UM",
+      "text": "Wywołujesz u celu rozmycie siebie, w obliczach wielkości otaczającego świata. Wywołujesz u celu Średni test na Szaleństwo. Jeśli zda ten test, staje się odporny na Strach, Ogłuszenie, Prowokację i Wyciszenie, zwiększa zadawane obrażenia o 1 i zasięg ruchów o +1/+1/+2 na 2 kolejne tury. Pierwsze użycie na celu daje mu jednorazowo 1 maksymalnej Energii/Gniewu i 20 Doświadczenia. Jeśli cel nie zda testu, otrzymuje efekt \"Strachu\".",
       "circle": 2,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "fields": {
+        "Typ": "natychmiastowe, wzmocnienie",
+        "Czas rzucania": "1 tura",
+        "Koszt": "2 Energii",
+        "Zasięg": "10",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:halucynacja",
@@ -1070,12 +1477,16 @@
       "name": "Halucynacja",
       "page": 483,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Możesz wywołać halucynację u celu. Zobaczy, poczuje lub usłyszy pojedynczą rzecz, którą wymyślisz. Zdolność może zostać użyta z sukcesem, jednak nie gwarantuje to, że istota uwierzy w halucynację - zaklęcie to działa dużo skuteczniej na prostaczków (brana jest pod uwagę różnica INT rzucającego i celu, jak również poziom celu). Poniższa tabelka przedstawia zmienne i ich wpływ: INT (celu) INT(rzucającego)\nEfekt\nMaksymalne Życie (celu) poziom (rzucającego)\nEfekt\n≥2\nBrak modyfikatorów do rzutu na „Koncentrację”\n≥ 15\nCel rzuca na „Koncentrację” 2 razy i wybiera lepszy wynik > 0,5 i < 2\nCel zyskuje karę do rzutu na „Koncentrację” o wartości -10\n> 3 i < 15\nCel wykonuje pojedynczy rzut na „Koncentrację”\n≤ 0,5\nCel zyskuje karę do rzutu na „Koncentrację” o wartości -20\n≤3\nCel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik\nTyp: natychmiastowe Czas rzucania: 1 tura Koszt: 4 Energii Zasięg: 10+1/10 INT Szansa: UM",
+      "text": "Możesz wywołać halucynację u celu. Zobaczy, poczuje lub usłyszy pojedynczą rzecz, którą wymyślisz. Zdolność może zostać użyta z sukcesem, jednak nie gwarantuje to, że istota uwierzy w halucynację - zaklęcie to działa dużo skuteczniej na prostaczków (brana jest pod uwagę różnica INT rzucającego i celu, jak również poziom celu).",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "natychmiastowe Czas rzucania: 1 tura Koszt: 4 Energii Zasięg: 10+1/10 INT Szansa: UM"
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Energii",
+        "Zasięg": "10+1/10 INT",
+        "Szansa": "UM"
       }
     },
     {
@@ -1084,10 +1495,17 @@
       "name": "Manipulacja Podświadomością",
       "page": 483,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Możesz wybrać co cel zrobi za 0,5 tury w następnej turze. Aby się oprzeć, cel musi zdać darmowy test na \"Koncentrację\". Istnieje odpowiedni modyfikator, w zależności od celu wybranej przez Ciebie akcji. Można użyć raz na 10 tur na cel.\n- Akcja szkodzi wrogowi celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -20\n- Akcja jest neutralna dla celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -10\n- Akcja szkodzi celowi manipulacji lub jego sojusznikom – brak dodatkowego modyfikatora Zdolności można użyć niebitewnie, by podsunąć komuś myśl do rozważenia, będzie mu się wydawała jego myślą. Jeśli istota uznałaby myśl za zupełnie do niej nie pasującą, może zdawać się sceptyczna, lub aktywnie próbować wykryć ślady magiczne (o ile ma do tego zdolność), jak również zyskuje bonus +10 na rzut przeciw każdemu kolejnemu użyciu \"Manipulacji Podświadomością\" wykonanego na niej na najbliższe 24 godziny. Typ: natychmiastowe Czas rzucania: 1 tura Koszt: 4 Energii Zasięg: 8+1/10 INT Szansa: UM-5",
+      "text": "Możesz wybrać co cel zrobi za 0,5 tury w następnej turze. Aby się oprzeć, cel musi zdać darmowy test na \"Koncentrację\". Istnieje odpowiedni modyfikator, w zależności od celu wybranej przez Ciebie akcji. Można użyć raz na 10 tur na cel. - Akcja szkodzi wrogowi celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -20 - Akcja jest neutralna dla celu manipulacji – cel zyskuje karę do rzutu na „Koncentrację” o wartości -10 - Akcja szkodzi celowi manipulacji lub jego sojusznikom – brak dodatkowego modyfikatora Zdolności można użyć niebitewnie, by podsunąć komuś myśl do rozważenia, będzie mu się wydawała jego myślą. Jeśli istota uznałaby myśl za zupełnie do niej nie pasującą, może zdawać się sceptyczna, lub aktywnie próbować wykryć ślady magiczne (o ile ma do tego zdolność), jak również zyskuje bonus +10 na rzut przeciw każdemu kolejnemu użyciu \"Manipulacji Podświadomością\" wykonanego na niej na najbliższe 24 godziny.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Energii",
+        "Zasięg": "8+1/10 INT",
+        "Szansa": "UM-5"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:psychoza",
@@ -1095,10 +1513,17 @@
       "name": "Psychoza",
       "page": 483,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Wywołujesz szał i zamieszanie, zaburzając postrzeganie rzeczywistości. Cel musi zdać darmowy test na \"Koncentrację\". Jeśli nie zda, otrzymuje bonus +2 do zadawanych obrażeń do końca swojej kolejnej tury, ale wybiera cele swoich akcji losowo [rzut 1d(ilość możliwych celów akcji)]. Typ: natychmiastowe, wzmocnienie Czas rzucania: 1 tura Koszt: 4 Energii Zasięg: 10 Szansa: UM",
+      "text": "Wywołujesz szał i zamieszanie, zaburzając postrzeganie rzeczywistości. Cel musi zdać darmowy test na \"Koncentrację\". Jeśli nie zda, otrzymuje bonus +2 do zadawanych obrażeń do końca swojej kolejnej tury, ale wybiera cele swoich akcji losowo [rzut 1d(ilość możliwych celów akcji)].",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "natychmiastowe, wzmocnienie",
+        "Czas rzucania": "1 tura",
+        "Koszt": "4 Energii",
+        "Zasięg": "10",
+        "Szansa": "UM"
+      }
     },
     {
       "id": "table:halucynacja_modyfikatory",
@@ -1147,10 +1572,17 @@
       "name": "Fala Apatii",
       "page": 484,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Posyłasz na umysły wrogów niechęć i spadek motywacji. Cele muszą zdać darmowy test na \"Koncentrację\". Jeśli nie zdadzą, stają się odporni na wszystkie pozytywne efekty (jednocześnie zdejmując efekty ewentualnych efektów aktualnie posiadanych) oraz zadają obrażenia zmniejszone o 1. Typ: natychmiastowe, obszarowe (3), klątwa Czas rzucania: 0,5 tury Koszt: 5 Energii Zasięg: 10+1/20 INT Szansa: UM-5",
+      "text": "Posyłasz na umysły wrogów niechęć i spadek motywacji. Cele muszą zdać darmowy test na \"Koncentrację\". Jeśli nie zdadzą, stają się odporni na wszystkie pozytywne efekty (jednocześnie zdejmując efekty ewentualnych efektów aktualnie posiadanych) oraz zadają obrażenia zmniejszone o 1.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Typ": "natychmiastowe, obszarowe (3), klątwa",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "5 Energii",
+        "Zasięg": "10+1/20 INT",
+        "Szansa": "UM-5"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:lancuchy_woli",
@@ -1158,10 +1590,17 @@
       "name": "Łańcuchy Woli",
       "page": 484,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Pętasz przeciwnika łańcuchami przesyconymi nieczystą magią dominacji. Wróg zostaje Spętany na 2 swoje najbliższe tury. Przebicie łańcuchów jest wyjątkowo trudne – Spętanie przerywane jest dopiero po otrzymaniu 5 instancji obrażeń, zamiast 1. Podczas trwania spętania, szansa na „Koncentrację” i „Wytrzymałość” celu spadają o 10. Można użyć raz na godzinę. Typ: pocisk, spętanie, większa klątwa Czas rzucania: 0,5 tury Koszt: 5 Energii Zasięg: 6+1/10 INT Szansa: UM + 10",
+      "text": "Pętasz przeciwnika łańcuchami przesyconymi nieczystą magią dominacji. Wróg zostaje Spętany na 2 swoje najbliższe tury. Przebicie łańcuchów jest wyjątkowo trudne – Spętanie przerywane jest dopiero po otrzymaniu 5 instancji obrażeń, zamiast 1. Podczas trwania spętania, szansa na „Koncentrację” i „Wytrzymałość” celu spadają o 10. Można użyć raz na godzinę.",
       "circle": 3,
       "activation": "aktywna",
-      "puCost": 2
+      "puCost": 2,
+      "fields": {
+        "Typ": "pocisk, spętanie, większa klątwa",
+        "Czas rzucania": "0,5 tury",
+        "Koszt": "5 Energii",
+        "Zasięg": "6+1/10 INT",
+        "Szansa": "UM + 10"
+      }
     },
     {
       "id": "ability:ksiega_dominacji:umysl_szalenca",
@@ -1169,10 +1608,17 @@
       "name": "Umysł Szaleńca",
       "page": 484,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Pasywna: Na początku każdego dnia generujesz 1d4 Szaleństwa. Za każdym razem gdy generujesz Szaleństwo, generujesz go 1 więcej. Aktywna: Możesz przekazać wybranej istocie 1d4+1 twojego Szaleństwa, zadając mu jednocześnie obrażenia przebijające o tej wartości. Można użyć raz na cel na dzień. Typ: natychmiastowe Czas rzucania: darmowe Koszt: 2 Energii Zasięg: 5+1/10 INT Szansa: UM + 10",
+      "text": "Pasywna: Na początku każdego dnia generujesz 1d4 Szaleństwa. Za każdym razem gdy generujesz Szaleństwo, generujesz go 1 więcej. Aktywna: Możesz przekazać wybranej istocie 1d4+1 twojego Szaleństwa, zadając mu jednocześnie obrażenia przebijające o tej wartości. Można użyć raz na cel na dzień.",
       "circle": 3,
       "activation": "pasywna/aktywna",
-      "puCost": 1
+      "puCost": 1,
+      "fields": {
+        "Typ": "natychmiastowe",
+        "Czas rzucania": "darmowe",
+        "Koszt": "2 Energii",
+        "Zasięg": "5+1/10 INT",
+        "Szansa": "UM + 10"
+      }
     }
   ]
 }

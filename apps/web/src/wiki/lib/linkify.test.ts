@@ -1,7 +1,7 @@
 import type { HandbookChunk } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
 import { breadcrumb, buildIndex } from "./handbook";
-import { linkify, toBlocks } from "./linkify";
+import { linkify, splitBold, stripMarkup, toBlocks } from "./linkify";
 
 const chunk = {
   chunkId: "t",
@@ -129,8 +129,43 @@ describe("toBlocks", () => {
     ).toEqual([
       { type: "p", text: "Zasady:" },
       { type: "ul", items: ["pierwszy punkt który zawija się", "drugi"] },
-      { type: "p", text: "1. raz\n2. dwa" },
+      { type: "ol", items: ["raz", "dwa"], start: 1 },
     ]);
+  });
+
+  it("renders the FORMAT.md markup: sub-headings, lists, paragraphs", () => {
+    expect(
+      toBlocks(
+        "Wstęp akapitu.\n\n### Testy przeciwstawne\n\nDruga część.\n- a\n- b\n3. trzy\n4. cztery",
+      ),
+    ).toEqual([
+      { type: "p", text: "Wstęp akapitu." },
+      { type: "h", text: "Testy przeciwstawne" },
+      { type: "p", text: "Druga część." },
+      { type: "ul", items: ["a", "b"] },
+      { type: "ol", items: ["trzy", "cztery"], start: 3 },
+    ]);
+  });
+
+  it("treats PDF private-use bullet glyphs as list items", () => {
+    expect(toBlocks("\uF0B7 jeden\n\uF0A7 dwa")).toEqual([
+      { type: "ul", items: ["jeden", "dwa"] },
+    ]);
+  });
+});
+
+describe("splitBold / stripMarkup", () => {
+  it("splits bold terms", () => {
+    expect(splitBold("**Walka wręcz (WS)** odzwierciedla")).toEqual([
+      { text: "Walka wręcz (WS)", bold: true },
+      { text: " odzwierciedla" },
+    ]);
+    expect(splitBold("bez **zamknięcia")).toEqual([
+      { text: "bez **zamknięcia" },
+    ]);
+  });
+  it("strips markup", () => {
+    expect(stripMarkup("### Tytuł\n**A** b")).toBe("Tytuł\nA b");
   });
 });
 

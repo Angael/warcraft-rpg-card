@@ -1,17 +1,35 @@
 /**
  * Why: handbook entry rendering shared by wiki pages and quick-find previews: EntryLink (router link that the
- * HoverPreviewLayer picks up), RichText (paragraphs/lists with auto-linked names), StatCard ("rolls & math"
- * grid), ItemStats (price/weight/damage chips), EntryFacts (activation / Krąg / PU badges), CreatureBlock, TableView and EntryPreview.
+ * HoverPreviewLayer picks up), RichText (FORMAT.md markup: paragraphs, lists, sub-headings, **bold**, with
+ * auto-linked names), StatCard ("rolls & math" grid), ItemStats (price/weight/damage chips), EntryFacts
+ * (activation / Krąg / PU badges), Requirements, QuestCard, alchemy thumbnails and ingredient lists,
+ * CreatureBlock, TableView (+ notes callout, child tables) and EntryPreview.
  * Use in: wiki pages, QuickFindDialog, HoverPreviewLayer.
  * Keep out: data loading (use useHandbook) and page layout.
  */
 import { Badge, type MantineColor } from "@mantine/core";
 import type { HandbookEntry, LabeledFields } from "@wrpg/handbook";
-import { Coins, Shield, Swords, Weight } from "lucide-react";
-import { Fragment, type ReactNode, useMemo } from "react";
+import {
+  Coins,
+  Gift,
+  ScrollText,
+  Shield,
+  Swords,
+  TriangleAlert,
+  Weight,
+} from "lucide-react";
+import { Fragment, type ReactNode, useMemo, useState } from "react";
 import { Link } from "react-router";
 import {
+  alchemyKey,
+  entryImage,
+  imageForName,
+  parseIngredient,
+} from "../lib/alchemyImages";
+import {
   KEY_STATS,
+  type Quest,
+  abilityMeta,
   activationOf,
   bodyText,
   columnKinds,
@@ -19,7 +37,9 @@ import {
   creatureBody,
   creatureStats,
   orderedFields,
+  questOf,
   statFields,
+  tableNotes,
 } from "../lib/entryText";
 import {
   KIND_SINGULAR,
@@ -30,7 +50,7 @@ import {
   roman,
 } from "../lib/handbook";
 import { entryHref } from "../lib/kinds";
-import { linkify, toBlocks } from "../lib/linkify";
+import { linkify, splitBold, stripMarkup, toBlocks } from "../lib/linkify";
 import { useHandbook } from "../lib/loadHandbook";
 import s from "./Entry.module.css";
 
@@ -87,19 +107,55 @@ function Inline({
   links: boolean;
 }) {
   const hb = useHandbook();
-  if (!links) return <>{text}</>;
+  const linked = (t: string) =>
+    !links
+      ? t
+      : linkify(hb, t, refs, selfId).map((seg, i) =>
+          seg.id ? (
+            <EntryLink key={i} id={seg.id} noPreview={!previews}>
+              {seg.text}
+            </EntryLink>
+          ) : (
+            <Fragment key={i}>{seg.text}</Fragment>
+          ),
+        );
   return (
     <>
-      {linkify(hb, text, refs, selfId).map((seg, i) =>
-        seg.id ? (
-          <EntryLink key={i} id={seg.id} noPreview={!previews}>
-            {seg.text}
-          </EntryLink>
+      {splitBold(text).map((run, i) =>
+        run.bold ? (
+          <strong key={i} className={s.term}>
+            {linked(run.text)}
+          </strong>
         ) : (
-          <Fragment key={i}>{seg.text}</Fragment>
+          <Fragment key={i}>{linked(run.text)}</Fragment>
         ),
       )}
     </>
+  );
+}
+
+/** Inline text with **bold** and auto-links (for short strings: requirements, quest, cells). */
+export function InlineText({
+  text,
+  refs,
+  selfId,
+  previews = true,
+  links = true,
+}: {
+  text: string;
+  refs?: string[];
+  selfId?: string;
+  previews?: boolean;
+  links?: boolean;
+}) {
+  return (
+    <Inline
+      text={text}
+      refs={refs}
+      selfId={selfId}
+      previews={previews}
+      links={links}
+    />
   );
 }
 
@@ -140,6 +196,16 @@ export function RichText({
       {toBlocks(shown).map((b, i) =>
         b.type === "p" ? (
           <p key={i}>{inline(b.text)}</p>
+        ) : b.type === "h" ? (
+          <h3 key={i} className={s.subHeading}>
+            {inline(b.text)}
+          </h3>
+        ) : b.type === "ol" ? (
+          <ol key={i} start={b.start}>
+            {b.items.map((item, j) => (
+              <li key={j}>{inline(item)}</li>
+            ))}
+          </ol>
         ) : (
           <ul key={i}>
             {b.items.map((item, j) => (
@@ -215,7 +281,7 @@ function StatValue({ text }: { text: string }) {
 export function EntryFacts({ entry }: { entry: HandbookEntry }) {
   const act = activationOf(entry);
   const circle = entry.kind === "ability" ? entry.circle : undefined;
-  const pu = "puCost" in entry ? entry.puCost : undefined;
+  const pu = abilityMeta(entry).puCost;
   if (!act && !circle && pu === undefined) return null;
   return (
     <span className={s.facts}>
@@ -243,11 +309,179 @@ export function EntryFacts({ entry }: { entry: HandbookEntry }) {
         </Badge>
       ) : null}
       {pu !== undefined ? (
-        <Badge size="sm" radius="sm" variant="light" color="yellow">
-          {pu === 0 ? "bez PU" : `${pu} PU`}
+        <Badge size="sm" radius="sm" variant="light" color="yellow" tt="none">
+          {puLabel(pu)}
         </Badge>
       ) : null}
     </span>
+  );
+}
+
+export const puLabel = (pu: number) =>
+  pu === 0 ? "Brak kosztu PU" : `${String(pu).replace(".", ",")} PU`;
+
+/** Requirements / restrictions, auto-linked ("zdolność „Teleportacja”" → link). */
+export function Requirements({
+  entry,
+  compact,
+  links = true,
+}: {
+  entry: HandbookEntry;
+  compact?: boolean;
+  links?: boolean;
+}) {
+  const { requirements } = abilityMeta(entry);
+  if (!requirements.length) return null;
+  return (
+    <div className={cx(s.req, compact && s.reqCompact)}>
+      <span className={s.reqLabel}>
+        <TriangleAlert size={13} aria-hidden="true" />
+        Wymagania
+      </span>
+      <ul>
+        {requirements.map((x, i) => (
+          <li key={i}>
+            <InlineText
+              text={x}
+              refs={entry.refs}
+              selfId={entry.id}
+              links={links}
+              previews={!compact}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Quest ability: task (!) and reward (?) as one card. */
+export function QuestCard({
+  quest,
+  entry,
+  compact,
+  links = true,
+}: {
+  quest: Quest;
+  entry: HandbookEntry;
+  compact?: boolean;
+  links?: boolean;
+}) {
+  const part = (
+    mark: string,
+    label: string,
+    icon: ReactNode,
+    text: string,
+    cls: string,
+  ) => (
+    <div className={cx(s.questPart, cls)}>
+      <div className={s.questHead}>
+        <span className={s.questMark} aria-hidden="true">
+          {mark}
+        </span>
+        {icon}
+        {label}
+      </div>
+      <RichText
+        text={text}
+        refs={entry.refs}
+        selfId={entry.id}
+        links={links}
+        previews={!compact}
+        className={s.questText}
+      />
+    </div>
+  );
+  return (
+    <section
+      className={cx(s.quest, compact && s.questCompact)}
+      aria-label="Zadanie"
+    >
+      {part("!", "Zadanie", <ScrollText size={14} />, quest.task, s.questTask)}
+      {part("?", "Nagroda", <Gift size={14} />, quest.reward, s.questReward)}
+    </section>
+  );
+}
+
+/** Small square icon for an ingredient / recipe; hides itself when the file is missing. */
+export function AlchemyThumb({
+  src,
+  size = 32,
+  className,
+}: {
+  src?: string;
+  size?: number;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) return null;
+  return (
+    <img
+      src={src}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      className={cx(s.thumb, className)}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+export function EntryThumb({
+  entry,
+  size,
+  className,
+}: {
+  entry: HandbookEntry;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <AlchemyThumb src={entryImage(entry)} size={size} className={className} />
+  );
+}
+
+/** Recipe ingredients: thumbnail, quantity and a link to the ingredient entry when it exists. */
+export function IngredientList({
+  ingredients,
+  compact,
+}: {
+  ingredients: string[];
+  compact?: boolean;
+}) {
+  const hb = useHandbook();
+  const byKey = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const e of hb?.byKind.get("ingredient") ?? [])
+      map.set(alchemyKey(e.name), e.id);
+    return map;
+  }, [hb]);
+  return (
+    <ul className={cx(s.ingList, compact && s.ingListCompact)}>
+      {ingredients.map((raw, i) => {
+        const { qty, name } = parseIngredient(raw);
+        const id = byKey.get(alchemyKey(name));
+        return (
+          <li key={i}>
+            <span className={s.ingIcon}>
+              <AlchemyThumb src={imageForName(name)} size={compact ? 22 : 30} />
+            </span>
+            {qty !== undefined ? (
+              <span className={s.ingQty}>{qty}×</span>
+            ) : null}
+            {id ? (
+              <EntryLink id={id} noPreview={compact}>
+                {name}
+              </EntryLink>
+            ) : (
+              <span>{name}</span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -383,6 +617,13 @@ export function TableView({
       if (c.kind === "item") map.set(normalizeName(c.name), c.id);
     return map;
   }, [hb, tableId]);
+  const alchemyByName = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const k of ["ingredient", "recipe"] as const)
+      for (const e of hb?.byKind.get(k) ?? [])
+        map.set(alchemyKey(e.name), e.id);
+    return map;
+  }, [hb]);
   // Card-per-row on narrow containers only when there are enough columns to be worth it.
   const cards = !compact && columns.length >= 3;
   return (
@@ -404,7 +645,9 @@ export function TableView({
           {shown.map((r, i) => (
             <tr key={i}>
               {r.map((cell, j) => {
-                const itemId = itemByName.get(normalizeName(cell));
+                const alchemyId =
+                  j === 0 ? alchemyByName.get(alchemyKey(cell)) : undefined;
+                const itemId = itemByName.get(normalizeName(cell)) ?? alchemyId;
                 return (
                   <td
                     key={j}
@@ -413,7 +656,12 @@ export function TableView({
                     className={j === 0 ? s.firstCol : undefined}
                   >
                     {itemId ? (
-                      <EntryLink id={itemId}>{cell}</EntryLink>
+                      <span className={s.cellWithThumb}>
+                        {alchemyId ? (
+                          <AlchemyThumb src={imageForName(cell)} size={24} />
+                        ) : null}
+                        <EntryLink id={itemId}>{cell}</EntryLink>
+                      </span>
                     ) : cell ? (
                       <StatValue text={cell} />
                     ) : (
@@ -429,6 +677,89 @@ export function TableView({
       {maxRows && rows.length > maxRows ? (
         <div className={s.more}>… i {rows.length - maxRows} wierszy więcej</div>
       ) : null}
+    </div>
+  );
+}
+
+type TableEntry = Extract<HandbookEntry, { kind: "table" }>;
+
+/** Notes kept in a table's `text` (FORMAT cleanup applied); nothing when empty. */
+export function TableNotes({
+  entry,
+  compact,
+  links,
+}: {
+  entry: TableEntry;
+  compact?: boolean;
+  links?: boolean;
+}) {
+  const notes = tableNotes(entry);
+  if (!notes) return null;
+  return (
+    <aside className={cx(s.notes, compact && s.notesCompact)}>
+      <div className={s.notesLabel}>Uwagi</div>
+      <RichText
+        text={notes}
+        refs={entry.refs}
+        selfId={entry.id}
+        links={links}
+        previews={!compact}
+        maxChars={compact ? 400 : undefined}
+      />
+    </aside>
+  );
+}
+
+/** A table entry rendered as a block: table first, then its notes. */
+export function TableBlock({
+  entry,
+  compact,
+  links,
+  title,
+}: {
+  entry: TableEntry;
+  compact?: boolean;
+  links?: boolean;
+  /** Heading above the table (child tables inside a parent page). */
+  title?: ReactNode;
+}) {
+  return (
+    <section className={s.tableBlock} id={title ? entry.id : undefined}>
+      {title ? <h3 className={s.tableTitle}>{title}</h3> : null}
+      {entry.rows.length ? (
+        <TableView
+          columns={entry.columns}
+          rows={entry.rows}
+          maxRows={compact ? 10 : undefined}
+          tableId={entry.id}
+          compact={compact}
+        />
+      ) : null}
+      <TableNotes entry={entry} compact={compact} links={links} />
+    </section>
+  );
+}
+
+/** Tables whose parent is this entry (FORMAT.md moves inline tables into child `table` entries). */
+export function ChildTables({ entry }: { entry: HandbookEntry }) {
+  const hb = useHandbook();
+  const tables = (hb?.children.get(entry.id) ?? []).filter(
+    (c): c is TableEntry => c.kind === "table",
+  );
+  if (!tables.length) return null;
+  return (
+    <div className={s.childTables}>
+      {tables.map((t) => (
+        <TableBlock
+          key={t.id}
+          entry={t}
+          title={
+            <EntryLink id={t.id} noPreview>
+              {t.name}
+            </EntryLink>
+          }
+        />
+      ))}
     </div>
   );
 }
@@ -508,7 +839,11 @@ export function ItemStats({
   );
 }
 
-/** Requirements, stat card, creature block, ingredients, body and table: the full content of an entry. */
+/**
+ * Full content of an entry in one flow (previews, cards): requirements, stat card, item / creature blocks,
+ * recipe ingredients, quest card, body and table. Entry pages compose the same pieces into an infobox
+ * layout instead (WikiEntryPage).
+ */
 export function EntryContent({
   entry,
   compact,
@@ -528,15 +863,12 @@ export function EntryContent({
     entry.kind === "creature" || entry.kind === "item"
       ? undefined
       : fieldsOf(entry);
+  const quest = questOf(entry);
+  if (entry.kind === "table")
+    return <TableBlock entry={entry} compact={compact} links={links} />;
   return (
     <>
-      {entry.kind === "ability" && entry.requirements?.length ? (
-        <ul className={s.req}>
-          {entry.requirements.map((x, i) => (
-            <li key={i}>{x}</li>
-          ))}
-        </ul>
-      ) : null}
+      <Requirements entry={entry} compact={compact} links={links} />
       {fields ? <StatCard fields={fields} compact={compact} /> : null}
       {entry.kind === "item" ? (
         <ItemStats entry={entry} compact={compact} />
@@ -545,14 +877,15 @@ export function EntryContent({
         <CreatureBlock entry={entry} compact={compact} links={links} />
       ) : null}
       {entry.kind === "recipe" && entry.ingredients?.length ? (
-        <div className={s.ingredients}>
-          <span className={s.ingLabel}>Składniki</span>
-          {entry.ingredients.map((x, i) => (
-            <Badge key={i} size="sm" variant="light" color="grape" radius="sm">
-              {x}
-            </Badge>
-          ))}
-        </div>
+        <IngredientList ingredients={entry.ingredients} compact={compact} />
+      ) : null}
+      {quest ? (
+        <QuestCard
+          quest={quest}
+          entry={entry}
+          compact={compact}
+          links={links}
+        />
       ) : null}
       <EntryBody
         entry={entry}
@@ -561,15 +894,6 @@ export function EntryContent({
         links={links}
         className={bodyClassName}
       />
-      {entry.kind === "table" ? (
-        <TableView
-          columns={entry.columns}
-          rows={entry.rows}
-          maxRows={compact ? 10 : undefined}
-          tableId={entry.id}
-          compact={compact}
-        />
-      ) : null}
     </>
   );
 }
@@ -597,7 +921,10 @@ export function EntryPreview({
         <span className={s.grow} />
         <PageRef entry={entry} />
       </div>
-      <h3 className={s.previewName}>{title}</h3>
+      <h3 className={s.previewName}>
+        <EntryThumb entry={entry} size={28} />
+        {title}
+      </h3>
       {context ? <div className={s.context}>{context}</div> : null}
       <EntryContent
         entry={entry}
@@ -609,7 +936,7 @@ export function EntryPreview({
       {children.length ? (
         <ul className={s.previewChildren}>
           {children.map((c) => {
-            const body = bodyText(c);
+            const body = stripMarkup(bodyText(c));
             return (
               <li key={c.id}>
                 <strong>{c.name}</strong>

@@ -35,15 +35,36 @@
 .rich p:last-child {
   margin-bottom: 0;
 }
-.rich ul {
+.rich ul,
+.rich ol {
   margin: 0 0 0.6em;
-  padding-left: 1.2em;
+  padding-left: 1.3em;
 }
 .rich li {
-  margin: 0.15em 0;
+  margin: 0.2em 0;
+  padding-left: 0.15em;
 }
 .rich li::marker {
   color: var(--wk-gold);
+  font-weight: 700;
+}
+.rich > :last-child {
+  margin-bottom: 0;
+}
+.subHeading {
+  margin: 1.1em 0 0.35em;
+  font-size: 1.05em;
+  line-height: 1.3;
+  color: var(--wk-ink);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--wk-line);
+}
+.subHeading:first-child {
+  margin-top: 0;
+}
+.term {
+  color: var(--wk-ink);
+  font-weight: 700;
 }
 
 .preview {
@@ -59,6 +80,9 @@
   margin-bottom: 4px;
 }
 .previewName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 2px 0 0;
   font-size: 1.15rem;
   line-height: 1.25;
@@ -83,12 +107,205 @@
 
 /* Requirements / restrictions (warning rail). */
 .req {
-  margin: 0 0 10px;
-  padding: 6px 10px 6px 24px;
+  margin: 0 0 12px;
+  padding: 7px 12px 8px;
   border-left: 3px solid var(--wk-warn);
   background: rgba(194, 122, 16, 0.08);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 10px 10px 0;
+  font-size: 0.88rem;
+}
+.req ul {
+  margin: 3px 0 0;
+  padding-left: 1.15em;
+}
+.req li {
+  margin: 1px 0;
+}
+.req li::marker {
+  color: var(--wk-warn);
+}
+.reqLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a5a12;
+}
+.reqCompact {
+  margin-bottom: 8px;
+  padding: 4px 9px 5px;
+  font-size: 0.8rem;
+}
+
+/* Quest abilities: task (!) / reward (?). */
+.quest {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  margin: 0 0 14px;
+  border: 1px solid var(--wk-line-strong);
+  border-radius: var(--wk-radius);
+  overflow: hidden;
+  background: var(--wk-surface);
+  box-shadow: var(--wk-shadow);
+}
+.questPart {
+  padding: 10px 14px 12px;
+  min-width: 0;
+  box-shadow: 1px 0 0 var(--wk-line), 0 1px 0 var(--wk-line);
+}
+.questTask {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 146, 43, 0.14),
+    var(--wk-surface) 70%
+  );
+}
+.questReward {
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 184, 134, 0.12),
+    var(--wk-surface) 70%
+  );
+}
+.questHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+}
+.questMark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
   font-size: 0.85rem;
+  letter-spacing: 0;
+  color: #fff;
+  background: var(--mantine-color-orange-6);
+}
+.questReward .questMark {
+  background: var(--mantine-color-teal-6);
+}
+.questText {
+  font-size: 0.95rem;
+}
+.questCompact {
+  margin-bottom: 10px;
+  box-shadow: none;
+}
+.questCompact .questPart {
+  padding: 6px 10px 8px;
+}
+.questCompact .questText {
+  font-size: 0.86rem;
+}
+
+/* Alchemy thumbnails + recipe ingredient list. */
+.thumb {
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(111, 79, 52, 0.28);
+  background: #2b2116;
+  object-fit: cover;
+  vertical-align: middle;
+}
+.ingList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.ingList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  border: 1px solid var(--wk-line-strong);
+  border-radius: 10px;
+  background: var(--wk-surface);
+  font-weight: 600;
+  min-width: 0;
+}
+.ingIcon:empty {
+  display: none;
+}
+.ingIcon {
+  display: inline-flex;
+}
+.ingQty {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--wk-accent);
+}
+.ingListCompact {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.ingListCompact li {
+  padding: 2px 8px 2px 3px;
+  font-size: 0.84rem;
+}
+.cellWithThumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Table notes (callout under a table) and child tables inside a parent page. */
+.notes {
+  margin: 0 0 14px;
+  padding: 9px 14px 10px;
+  border: 1px solid rgba(194, 122, 16, 0.3);
+  border-left: 3px solid var(--wk-gold);
+  border-radius: 0 var(--wk-radius) var(--wk-radius) 0;
+  background: rgba(255, 244, 222, 0.7);
+}
+.notes .rich {
+  font-size: 0.9rem;
+  max-width: 85ch;
+}
+.notesLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a5a12;
+  margin-bottom: 3px;
+}
+.notesCompact {
+  padding: 5px 10px 6px;
+}
+.tableBlock {
+  scroll-margin-top: 90px;
+}
+.tableBlock > .tableWrap:first-child {
+  margin-top: 0;
+}
+.tableTitle {
+  margin: 18px 0 6px;
+  font-size: 1.05rem;
+}
+.tableTitle .link {
+  color: var(--wk-ink);
+  text-decoration: none;
+}
+.tableTitle .link:hover {
+  color: var(--wk-link);
+}
+.childTables {
+  margin-top: 8px;
 }
 
 .facts {
@@ -370,13 +587,6 @@
   border-top: 1px solid var(--wk-line);
 }
 
-.ingredients {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  align-items: center;
-  margin: 0 0 12px;
-}
 .ingLabel {
   font-size: 0.75rem;
   font-weight: 700;

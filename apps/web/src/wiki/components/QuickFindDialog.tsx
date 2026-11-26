@@ -6,7 +6,7 @@
  */
 import { Kbd, Loader } from "@mantine/core";
 import type { HandbookEntry } from "@wrpg/handbook";
-import { BookOpen, Calculator, Home, Search, UserRound } from "lucide-react";
+import { BookOpen, Home, Search, UserRound } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { type HandbookIndex, entryContext, entryTitle } from "../lib/handbook";
@@ -38,7 +38,7 @@ interface Command {
 const COMMANDS: Command[] = [
   {
     label: "Strona główna",
-    hint: "postacie, podręcznik, narzędzia",
+    hint: "postacie, podręcznik",
     href: "/",
     icon: <Home size={14} />,
   },
@@ -53,12 +53,6 @@ const COMMANDS: Command[] = [
     hint: "przeglądaj działy",
     href: "/wiki",
     icon: <BookOpen size={14} />,
-  },
-  {
-    label: "Narzędzia",
-    hint: "sumowanie, poziomy sukcesu",
-    href: "/narzedzia",
-    icon: <Calculator size={14} />,
   },
 ];
 

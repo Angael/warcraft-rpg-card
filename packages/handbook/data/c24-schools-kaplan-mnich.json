@@ -18,12 +18,12 @@
       "name": "Porażenie",
       "page": 292,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Porażasz przeciwnika mocą światłości. Zmniejsza szansę celu na sukces kolejnej akcji o 5. Typ: pocisk Obrażenia: 1d6+1/10 SPT [Moc Święta] Zasięg: 8+1/20 PER Koszt: 2 Energii Czas rzucania: 1 tura Szansa: UM + 10",
+      "text": "Porażasz przeciwnika mocą światłości. Zmniejsza szansę celu na sukces kolejnej akcji o 5.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d6+1/10 SPT [Moc Święta]",
+        "Obrażenia": "1d6+1/10 SPT [Moc Święta",
         "Zasięg": "8+1/20 PER",
         "Koszt": "2 Energii",
         "Czas rzucania": "1 tura",
@@ -36,7 +36,7 @@
       "name": "Skok Wiary",
       "page": 292,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Przyciągasz wybranego (chętnego) sojusznika do siebie. Zwiększasz pancerz celu na turę. Można użyć będąc powalonym, oraz można obraż za cel powalonego sojusznika. Typ: translokacja Pancerz: +1 Czas rzucania: 0,5 tury Koszt: 3 Energii Zasięg: 10+1/20 SPT Szansa: UM + 10",
+      "text": "Przyciągasz wybranego (chętnego) sojusznika do siebie. Zwiększasz pancerz celu na turę. Można użyć będąc powalonym, oraz można obraż za cel powalonego sojusznika.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -54,7 +54,7 @@
       "name": "Szybkie Uzdrowienie",
       "page": 292,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Leczysz wybranego sojusznika lub siebie Świętą Mocą. Typ: natychmiastowe Wartość leczenia: 1d6+1/20 CHA Czas rzucania: 0,5 tury Koszt: 3 Energii Zasięg: 8+1/20 PER Szansa: UM + 15",
+      "text": "Leczysz wybranego sojusznika lub siebie Świętą Mocą.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -72,7 +72,7 @@
       "name": "Uzdrowienie",
       "page": 292,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Leczysz wybranego sojusznika lub siebie Świętą Mocą. Typ: natychmiastowe Wartość leczenia: 1d10+1/10 CHA Czas rzucania: 1 tura Koszt: 2 Energii Zasięg: 6+1/20 PER Szansa: UM + 10",
+      "text": "Leczysz wybranego sojusznika lub siebie Świętą Mocą.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -90,7 +90,7 @@
       "name": "Oczyszczenie",
       "page": 293,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Usuwasz z wybranego sojusznika 1 wybrany negatywny efekt. Każde kolejne użycie zdolności w ciągu tury jest 2 razy droższe od poprzedniego. Typ: natychmiastowe, oczyszczenie Czas rzucania: darmowe Koszt: 1 Energii Zasięg: 8+1/20 SPT Szansa: UM + 15",
+      "text": "Usuwasz z wybranego sojusznika 1 wybrany negatywny efekt. Każde kolejne użycie zdolności w ciągu tury jest 2 razy droższe od poprzedniego.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -117,7 +117,7 @@
       "name": "Święte Słowo: Blask",
       "page": 293,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Otaczasz cel świętym blaskiem. Ilekroć cel staje się celem ataku lub strzału podstawowego, a także zdolności typu „Strzał” i „Uderzenie”, atakujący musi wykonać 2 rzuty i wybrać mniej korzystny. Typ: wzmocnienie Zasięg: 6 Koszt: 6 Energii Czas rzucania: 0,5 tury Czas działania: 5 tur Szansa: UM",
+      "text": "Otaczasz cel świętym blaskiem. Ilekroć cel staje się celem ataku lub strzału podstawowego, a także zdolności typu „Strzał” i „Uderzenie”, atakujący musi wykonać 2 rzuty i wybrać mniej korzystny.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -135,12 +135,12 @@
       "name": "Święte Słowo: Pocieszenie",
       "page": 293,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Wymawiasz słowa nadziei, które splatają się jako Światłość w twych dłoniach. Przy sukcesie zdolności, odzyskujesz 1d4 punktów Energii. Za każde 2 nadliczbowe stopnie sukcesu, wybierasz dodatkowy cel w zasięgu – jeśli będzie to wróg, wystrzelisz w niego pocisk zadający obrażenia i przywrócisz sobie dodatkowo 1 punkt Energi; jeśli natomiast celem będzie sojusznik (inny niż rzucający), zostanie on uleczony i odzyska 1 punkt Energii lub Kondycji. Zdolności można użyć raz na 4 tury. Nie można użyć, jeśli posiada się więcej niż 10 Punktów Szaleństwa. Typ: pocisk, przebijające Obrażenia: 1d6+1/20 CHA[Moc Święta] Uzdrowienie: 2d4+1/20 CHA Czas rzucania: 1 tura Koszt: 2 Energii, 1 Punkt Przygotowania Szansa: UM + 5",
+      "text": "Wymawiasz słowa nadziei, które splatają się jako Światłość w twych dłoniach. Przy sukcesie zdolności, odzyskujesz 1d4 punktów Energii. Za każde 2 nadliczbowe stopnie sukcesu, wybierasz dodatkowy cel w zasięgu – jeśli będzie to wróg, wystrzelisz w niego pocisk zadający obrażenia i przywrócisz sobie dodatkowo 1 punkt Energi; jeśli natomiast celem będzie sojusznik (inny niż rzucający), zostanie on uleczony i odzyska 1 punkt Energii lub Kondycji. Zdolności można użyć raz na 4 tury. Nie można użyć, jeśli posiada się więcej niż 10 Punktów Szaleństwa.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "pocisk, przebijające",
-        "Obrażenia": "1d6+1/20 CHA[Moc Święta]",
+        "Obrażenia": "1d6+1/20 CHA[Moc Święta] Uzdrowienie: 2d4+1/20 CHA",
         "Uzdrowienie": "2d4+1/20 CHA",
         "Czas rzucania": "1 tura",
         "Koszt": "2 Energii, 1 Punkt Przygotowania",
@@ -153,10 +153,11 @@
       "name": "Święte Słowo: Ukojenie",
       "page": 293,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "[Brak kosztu PU; Wymagania: SPT >= 40] Kiedy jeden z twoich sojuszników nie zda testu na Odwagę, Kapłan może uspokoić go swoją mocą. Typ: reakcja, natychmiastowe Koszt: 1 Energii Zasięg: 12 Szansa: UM + 10",
+      "text": "Kiedy jeden z twoich sojuszników nie zda testu na Odwagę, Kapłan może uspokoić go swoją mocą.",
       "activation": "aktywna",
       "circle": 1,
       "requirements": [
+        "SPT >= 40",
         "SPT >= 40"
       ],
       "fields": {
@@ -164,7 +165,8 @@
         "Koszt": "1 Energii",
         "Zasięg": "12",
         "Szansa": "UM + 10"
-      }
+      },
+      "puCost": 0
     },
     {
       "id": "ability:swiatlo_kaplana:swiete_slowo_umocnienie",
@@ -172,7 +174,7 @@
       "name": "Święte Słowo: Umocnienie",
       "page": 293,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Obdarza sojusznika mocą Światła. Na okres 1 tury zyskuje +5 szansy na sukces wszystkich akcji ofensywnych, a także zadaje obrażenia zwiększone o 1/20 CHA kapłana. Można użyć na celu nie częściej niż raz na 4 tury. Typ: wzmocnienie Czas rzucania: 0,5 tury Koszt: 5 Energii Zasięg: 12 Szansa: UM + 10",
+      "text": "Obdarza sojusznika mocą Światła. Na okres 1 tury zyskuje +5 szansy na sukces wszystkich akcji ofensywnych, a także zadaje obrażenia zwiększone o 1/20 CHA kapłana. Można użyć na celu nie częściej niż raz na 4 tury.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -189,7 +191,7 @@
       "name": "Świetlik",
       "page": 293,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Tworzysz kulę Światła, która oświetla obszar w zasięgu 3 j. a w zasięgu 6 j. stwarzając półmrok (w zupełnej ciemności). Świetlik zajmuje 1 j. nie blokując ruchu i może być przemieszczany (raz na turę, darmowa akcja). Typ: przywołanie Czas rzucania: 0,5 tury Koszt: 1 Energii Zasięg: 6+1/20 SPT Szansa: UM + 20",
+      "text": "Tworzysz kulę Światła, która oświetla obszar w zasięgu 3 j. a w zasięgu 6 j. stwarzając półmrok (w zupełnej ciemności). Świetlik zajmuje 1 j. nie blokując ruchu i może być przemieszczany (raz na turę, darmowa akcja).",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -228,7 +230,7 @@
       "name": "Desperacka Modlitwa",
       "page": 294,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Potężna zdolność lecząca, która natychmiastowo przywraca ogromne ilości Życia wybranej istocie. Można użyć raz na turę. Typ: natychmiastowe Wartość leczenia: 1d10+1/10 SPT Czas rzucania: darmowe Koszt: 3 Energii + 1 Punkt Przygotowania Zasięg: 8+1/20 PER Szansa: pewne",
+      "text": "Potężna zdolność lecząca, która natychmiastowo przywraca ogromne ilości Życia wybranej istocie. Można użyć raz na turę.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -246,7 +248,7 @@
       "name": "Halo",
       "page": 294,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Postać wyzwala w okręgu wokół siebie rozchodzącą się falę Światłości. Usuwa 1 wybrany negatywny efekty ze wszystkich wybranych celów w zasięgu i przywraca im punkty Życia. Typ: natychmiastowe, oczyszczenie Wartość leczenia: 1d8+1/20 CHA Czas rzucania: 0,5 tury Koszt: 6 Energii Zasięg: 8 Szansa: UM + 5",
+      "text": "Postać wyzwala w okręgu wokół siebie rozchodzącą się falę Światłości. Usuwa 1 wybrany negatywny efekty ze wszystkich wybranych celów w zasięgu i przywraca im punkty Życia.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -289,11 +291,11 @@
       "name": "Święta Nova",
       "page": 294,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Wywołujesz wybuch świętej energii wokół siebie, zadając obrażenia natychmiastowe i przebijające wrogom w zasięgu, a sojuszników lecząc za tę samą wartość. Jeśli masz objąć zdolnością 3 lub więcej istot, pierwsze użycie w turze jest akcją darmową. Typ: natychmiastowe, przebijające, rozbłysk Wartość obrażeń/leczenia: 1d4+1/20 SPT [Moc Święta] Czas rzucania: 0,5 tury Koszt: 4 Energii Szansa: UM",
+      "text": "Wywołujesz wybuch świętej energii wokół siebie, zadając obrażenia natychmiastowe i przebijające wrogom w zasięgu, a sojuszników lecząc za tę samą wartość. Jeśli masz objąć zdolnością 3 lub więcej istot, pierwsze użycie w turze jest akcją darmową.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "natychmiastowe, przebijające, rozbłysk",
+        "Typ": "natychmiastowe, przebijające, rozbłysk Wartość obrażeń/leczenia: 1d4+1/20 SPT [Moc Święta",
         "Wartość obrażeń/leczenia": "1d4+1/20 SPT [Moc Święta]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
@@ -306,14 +308,14 @@
       "name": "Święte Słowo: Nowina Uzdrowienia",
       "page": 294,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Nakładasz na cel efekt „Nowiny Uzdrowienia”. Kiedy następnym razem cel otrzyma obrażenia, efekt ten zniknie i uleczy cel, po czym następnie przeniesie się na 2 wybrane cele w określonym zasięgu (aktywacja efektu na dodatkowych celach nie powoduje dalszego przeniesienia na kolejnych sojuszników). Typ: wzmocnienie Wartość leczenia: 2d4+1/20 CHA Czas rzucania: 0,5 tury Koszt: 6 Energii Zasięg (użycia zdolności): 8+1/20 PER Zasięg (przeniesienia efektu): 1+1/20 SPT Szansa: UM - 10",
+      "text": "Nakładasz na cel efekt „Nowiny Uzdrowienia”. Kiedy następnym razem cel otrzyma obrażenia, efekt ten zniknie i uleczy cel, po czym następnie przeniesie się na 2 wybrane cele w określonym zasięgu (aktywacja efektu na dodatkowych celach nie powoduje dalszego przeniesienia na kolejnych sojuszników).",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "wzmocnienie",
         "Wartość leczenia": "2d4+1/20 CHA",
         "Czas rzucania": "0,5 tury",
-        "Koszt": "6 Energii",
+        "Koszt": "6 Energii Zasięg (użycia zdolności): 8+1/20 PER Zasięg (przeniesienia efektu): 1+1/20 SPT",
         "Zasięg (użycia zdolności)": "8+1/20 PER",
         "Zasięg (przeniesienia efektu)": "1+1/20 SPT",
         "Szansa": "UM - 10"
@@ -325,13 +327,13 @@
       "name": "Boska Gwiazda",
       "page": 295,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Wystrzeliwujesz w cel gwiazdę, która zadaje mu 1d10+1/10 SPT prawdziwych obrażeń (wróg, można unikać) albo przywraca mu tyle samo punktów Życia (sojusznik). Gwiazda uleczy wszystkich sojuszników w promieniu 3 j. od celu o d4+1/20 SPT Życia i zada tyle samo obrażeń prawdziwych wszystkim wrogom w tym promieniu (natychmiastowe) poza pierwotnym celem. Jeśli gwiazda zostanie uniknięta lub zablokowana, jej efekt obszarowy na promieniu pozostaje aktywny, a pierwotny cel też zostanie nim objęty. Typ: pocisk, natychmiastowe, prawdziwe Wartość leczenia: 1d10+1/10 SPT [Moc Święta] Czas rzucania: 1 tura Koszt: 5 Energii Zasięg: 8+1/20 PER Szansa: UM",
+      "text": "Wystrzeliwujesz w cel gwiazdę, która zadaje mu 1d10+1/10 SPT prawdziwych obrażeń (wróg, można unikać) albo przywraca mu tyle samo punktów Życia (sojusznik). Gwiazda uleczy wszystkich sojuszników w promieniu 3 j. od celu o d4+1/20 SPT Życia i zada tyle samo obrażeń prawdziwych wszystkim wrogom w tym promieniu (natychmiastowe) poza pierwotnym celem. Jeśli gwiazda zostanie uniknięta lub zablokowana, jej efekt obszarowy na promieniu pozostaje aktywny, a pierwotny cel też zostanie nim objęty.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
       "fields": {
         "Typ": "pocisk, natychmiastowe, prawdziwe",
-        "Wartość leczenia": "1d10+1/10 SPT [Moc Święta]",
+        "Wartość leczenia": "1d10+1/10 SPT [Moc Święta",
         "Czas rzucania": "1 tura",
         "Koszt": "5 Energii",
         "Zasięg": "8+1/20 PER",
@@ -344,10 +346,11 @@
       "name": "Oczyszczająca Światłość",
       "page": 295,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Oczyszczenie”, umiejętność „Koncentracja (3)”, poziom: 14] Przeprowadzasz rytuał zdejmujący potężne klątwy i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego. W czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę [rzut za każde 10 minut ukończonego rytuału]. Jeśli Kapłan wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy. Cel rytuału musi być chętny lub unieruchomiony, jak również musi być przytomny. Po zakończeniu obrzędu, Kapłan wie zazwyczaj czy udało mu się zdjąć klątwę. Typ: natychmiastowe, większe oczyszczenie Czas rzucania: 30 minut Koszt: 2 Punkty Przygotowania Zasięg: 2 j. Szansa: UM",
+      "text": "Przeprowadzasz rytuał zdejmujący potężne klątwy i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego. W czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę [rzut za każde 10 minut ukończonego rytuału]. Jeśli Kapłan wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy. Cel rytuału musi być chętny lub unieruchomiony, jak również musi być przytomny. Po zakończeniu obrzędu, Kapłan wie zazwyczaj czy udało mu się zdjąć klątwę.",
       "activation": "aktywna",
       "circle": 3,
       "requirements": [
+        "zdolność „Oczyszczenie”, umiejętność „Koncentracja (3)”, poziom: 14",
         "zdolność „Oczyszczenie”, umiejętność „Koncentracja (3)”, poziom: 14"
       ],
       "fields": {
@@ -356,7 +359,8 @@
         "Koszt": "2 Punkty Przygotowania",
         "Zasięg": "2 j.",
         "Szansa": "UM"
-      }
+      },
+      "puCost": 0
     },
     {
       "id": "ability:swiatlo_kaplana:swietlista_studnia",
@@ -364,7 +368,7 @@
       "name": "Świetlista Studnia",
       "page": 295,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Przywołujesz Świetlistą Studnię, która na początku każdej tury Kapłana będzie przywracać sojusznikowi w zasięgu część brakujących punktów Życia. Na raz można kontrolować nie więcej niż 1 Studnię. Typ: przywołanie Czas rzucania: 0,5 tury Czas przywołania: 3+1/20 SPT tur Koszt: 7 Energii Zasięg (użycia zdolności): 5 Zasięg (uzdrowienia): 8+1/20 PER Szansa: UM + 10",
+      "text": "Przywołujesz Świetlistą Studnię, która na początku każdej tury Kapłana będzie przywracać sojusznikowi w zasięgu część brakujących punktów Życia. Na raz można kontrolować nie więcej niż 1 Studnię.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -372,7 +376,7 @@
         "Typ": "przywołanie",
         "Czas rzucania": "0,5 tury",
         "Czas przywołania": "3+1/20 SPT tur",
-        "Koszt": "7 Energii",
+        "Koszt": "7 Energii Zasięg (użycia zdolności): 5 Zasięg (uzdrowienia): 8+1/20 PER",
         "Zasięg (użycia zdolności)": "5",
         "Zasięg (uzdrowienia)": "8+1/20 PER",
         "Szansa": "UM + 10"
@@ -384,7 +388,7 @@
       "name": "Wskrzeszenie",
       "page": 295,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "Modlisz się do Świętego Światła i do Jego nieskończonej Łaski. Zdolność ma 2 zastosowania:  Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna]. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, należy poświęcić Światłu 1 Kryształ Magiczny jako katalizator.  Uświęcenie – pieczętujesz światłem zwłoki zmarłej istoty [niezależnie od okresu jaki upłynął od jej śmierci]. Istota ta nie będzie mogła zostać ożywiona przez następny rok. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego. Typ: natychmiastowe, dotyk Czas rzucania: 10 minut / 3 tury Koszt: 8 Energii Szansa: pewne / 3x rzut na UM",
+      "text": "Modlisz się do Świętego Światła i do Jego nieskończonej Łaski. Zdolność ma 2 zastosowania:\n- Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna]. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, należy poświęcić Światłu 1 Kryształ Magiczny jako katalizator.\n- Uświęcenie – pieczętujesz światłem zwłoki zmarłej istoty [niezależnie od okresu jaki upłynął od jej śmierci]. Istota ta nie będzie mogła zostać ożywiona przez następny rok. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -401,18 +405,20 @@
       "name": "Prawdziwe Wskrzeszenie",
       "page": 296,
       "parentId": "abilitySchool:swiatlo_kaplana",
-      "text": "[Brak kosztu PU; Wymagania: zdolność „Wskrzszenie”; SPT >= 60; poziom 20] Akt ostatecznej łaski. Za wstawiennictwem nieskończonej Światłości Kapłan może być w stanie przywrócić do życia zmarłą istotę. Wskrzeszenie istot, które zmarły w odleglejszych czasach jest trudniejsze (wedle tabeli poniżej). Zdolność wymaga użycia jako katalizatora co najmniej 3 Kryształów Magicznych. Użycie przy przeprowadzaniu „Prawdziwego Wskrzeszenia” potężnych artefaktów, uzyskanie błogosławieństw istot poziomu boskiego lub przeprowadzenie rytu zaklęcia na przecięciu Lini Energetycznych Planety, zapewnia bonusy do szansy na jej sukces (ocenia Mistrz Gry). W przypadku niepowodzenia, zdolności nie można powtórzyć na tym samym celu w ciągu następnej doby, a wszystkie próby wykonane w ciągu tego samego roku na tym samym celu otrzymują karę -25 na sukces. Rzutu na szansę na sukces zdolności nie można przerzucić standardowo przy użyciu Punktu Przeznaczenia. Wykonanie przerzutu na sukces tej zdolności wymaga stałego zużycia Punkt Przeznaczenia (tak jak w przypadku akcji Trybu Heroicznego).\n\nCzas od zgonu wskrzeszanej istoty Kara do szansy na sukces zdolności do 1 tygodnia Bez dodatkowych modyfikatorów do 1 miesiąca -15 do 1 roku -30 do 100 lat -45 do 1000 lat -60 do 10 000 lat -75 powyżej 10 000 lat -90\n\nTyp: natychmiastowe, dotyk Czas rzucania: 10 minut Koszt: zmniejszenie maksymalnej Energii na następny dzień o 1/4 (może się kumulować) Szansa: UM – 10",
+      "text": "Akt ostatecznej łaski. Za wstawiennictwem nieskończonej Światłości Kapłan może być w stanie przywrócić do życia zmarłą istotę. Wskrzeszenie istot, które zmarły w odleglejszych czasach jest trudniejsze (wedle tabeli poniżej). Zdolność wymaga użycia jako katalizatora co najmniej 3 Kryształów Magicznych. Użycie przy przeprowadzaniu „Prawdziwego Wskrzeszenia” potężnych artefaktów, uzyskanie błogosławieństw istot poziomu boskiego lub przeprowadzenie rytu zaklęcia na przecięciu Lini Energetycznych Planety, zapewnia bonusy do szansy na jej sukces (ocenia Mistrz Gry). W przypadku niepowodzenia, zdolności nie można powtórzyć na tym samym celu w ciągu następnej doby, a wszystkie próby wykonane w ciągu tego samego roku na tym samym celu otrzymują karę -25 na sukces. Rzutu na szansę na sukces zdolności nie można przerzucić standardowo przy użyciu Punktu Przeznaczenia. Wykonanie przerzutu na sukces tej zdolności wymaga stałego zużycia Punkt Przeznaczenia (tak jak w przypadku akcji Trybu Heroicznego).\n\nCzas od zgonu wskrzeszanej istoty Kara do szansy na sukces zdolności do 1 tygodnia Bez dodatkowych modyfikatorów do 1 miesiąca -15 do 1 roku -30 do 100 lat -45 do 1000 lat -60 do 10 000 lat -75 powyżej 10 000 lat -90",
       "activation": "aktywna",
       "circle": 3,
       "requirements": [
-        "zdolność „Wskrzszenie”; SPT >= 60; poziom 20"
+        "zdolność „Wskrzszenie”; SPT >= 60; poziom 20",
+        "zdolność „Wskrzszenie”"
       ],
       "fields": {
         "Typ": "natychmiastowe, dotyk",
         "Czas rzucania": "10 minut",
         "Koszt": "zmniejszenie maksymalnej Energii na następny dzień o 1/4 (może się kumulować)",
         "Szansa": "UM – 10"
-      }
+      },
+      "puCost": 0
     },
     {
       "id": "abilitySchool:dyscyplina",
@@ -429,7 +435,7 @@
       "name": "Błogosławiona Gorliwość",
       "page": 297,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Skupiasz energię swojej wiary, by twoja następna zdolność, jaką użyjesz w tej turze miała czas rzucania skrócony o 0,5 tury, a jej zasięg użycia (o ile nie jest to zdolność typu „Uderzenie”) zostaje zwiększony o 3 j. Typ: wzmocnienie Czas rzucania: darmowe Koszt: 1 Energii + 1 Punkt Przygotowania Szansa: pewne",
+      "text": "Skupiasz energię swojej wiary, by twoja następna zdolność, jaką użyjesz w tej turze miała czas rzucania skrócony o 0,5 tury, a jej zasięg użycia (o ile nie jest to zdolność typu „Uderzenie”) zostaje zwiększony o 3 j.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -445,12 +451,14 @@
       "name": "Duchowe Przewodzenie",
       "page": 297,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "[Brak kosztu PU; Wymagania: CHA >= 30] Kiedy twój sojusznik wykonuje test na sukces umiejętności podstawowej, o której próbie podjęcia wiesz, możesz go dotknąć i pobłogosławić, zwiększając jego szansę na sukces o 10. Można użyć nie częściej niż raz na minutę.",
+      "text": "Kiedy twój sojusznik wykonuje test na sukces umiejętności podstawowej, o której próbie podjęcia wiesz, możesz go dotknąć i pobłogosławić, zwiększając jego szansę na sukces o 10. Można użyć nie częściej niż raz na minutę.",
       "activation": "aktywna",
       "circle": 1,
       "requirements": [
+        "CHA >= 30",
         "CHA >= 30"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:dyscyplina:krzyz_plomieni",
@@ -458,12 +466,12 @@
       "name": "Krzyż Płomieni",
       "page": 297,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Zadaje obrażenia na planie Krzyża o wymiarach 3x3. Kapłan przywraca sobie 1d(liczba zranionych wrogów) punktów Energii. Typ: natychmiastowe Obrażenia: 1d4+1/10 SPT [Moc Święta] Zasięg: 8 Koszt: 3 Energii Czas rzucania: 1 tura Szansa: UM",
+      "text": "Zadaje obrażenia na planie Krzyża o wymiarach 3x3. Kapłan przywraca sobie 1d(liczba zranionych wrogów) punktów Energii.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "natychmiastowe",
-        "Obrażenia": "1d4+1/10 SPT [Moc Święta]",
+        "Obrażenia": "1d4+1/10 SPT [Moc Święta",
         "Zasięg": "8",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 tura",
@@ -486,12 +494,12 @@
       "name": "Pokuta",
       "page": 297,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Kapłan skupia Siłę swojej Woli, zadając wrogowi obrażenia pociskiem Świętej Mocy. Możesz też użyć na sojuszniku, by przywrócić mu ilość Życia równą obrażeniom zdolności. Można użyć raz na 3 tury. Typ: pocisk, grad (3) Obrażenia: 1d6+1/20 SPT [Moc Święta] Zasięg: 8 Koszt: 3 Energii Czas rzucania: 1 Tura Szansa: UM + 5",
+      "text": "Kapłan skupia Siłę swojej Woli, zadając wrogowi obrażenia pociskiem Świętej Mocy. Możesz też użyć na sojuszniku, by przywrócić mu ilość Życia równą obrażeniom zdolności. Można użyć raz na 3 tury.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "pocisk, grad (3)",
-        "Obrażenia": "1d6+1/20 SPT [Moc Święta]",
+        "Obrażenia": "1d6+1/20 SPT [Moc Święta",
         "Zasięg": "8",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 Tura",
@@ -514,7 +522,7 @@
       "name": "Słowo Mocy: Tarcza",
       "page": 297,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Obejmujesz sojusznika Boską opieką. Zapewniasz mu osłonę, która pochłonie przychodzące obrażenia. Utrzymuje się przez 3 tury (licząc od kolejnej tury Kapłana, do końca ostatniej tury). Typ: natychmiastowe, osłona Wartość: 1d8+1+1/10 SPT Zasięg: 10 Koszt: 3 Energii Czas rzucania: 1 Tura Szansa: UM + 10",
+      "text": "Obejmujesz sojusznika Boską opieką. Zapewniasz mu osłonę, która pochłonie przychodzące obrażenia. Utrzymuje się przez 3 tury (licząc od kolejnej tury Kapłana, do końca ostatniej tury).",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -563,7 +571,7 @@
       "name": "Słowo Mocy: Bariera",
       "page": 298,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Otaczasz sojuszników na obszarze tarczą mocy, które zapewnia im osłonę. Osłona utrzymuje się 3 tury (licząc od kolejnej tury każdego celu, do końca ostatniej tury). Typ: natychmiastowe, obszarowe (5), osłona Wartość: 1d6+1+1/20 SPT Zasięg: 10 Koszt: 6 Energii Czas rzucania: 1 tura Szansa: UM",
+      "text": "Otaczasz sojuszników na obszarze tarczą mocy, które zapewnia im osłonę. Osłona utrzymuje się 3 tury (licząc od kolejnej tury każdego celu, do końca ostatniej tury).",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -582,7 +590,7 @@
       "name": "Słowo Mocy: Hart",
       "page": 298,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Zwiększasz maksymalne Życie wszystkich sojuszników na obszarze o 2+1/20 SPT na okres 10 minut. Typ: wzmocnienie, obszarowe (5) Zasięg: 10 Koszt: 4 Energii Czas rzucania: 1 tura Szansa: UM",
+      "text": "Zwiększasz maksymalne Życie wszystkich sojuszników na obszarze o 2+1/20 SPT na okres 10 minut.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -600,7 +608,7 @@
       "name": "Słowo Mocy: Nagana",
       "page": 298,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Wzmacniasz swoją kolejną „Pokutę” lub „Porażenie”. Zadadzą one dodatkowe obrażenia i przebiją cel, zadając obrażenia wrogowi znajdującemu się za nim. Można użyć raz na turę. Typ: wzmocnienie, przeszycie (1) Obrażenia dodatkowe: 1+1/20 SPT Czas rzucania: darmowe Koszt: 4 Energii (Pokuta) / 2 Energii (Porażenie) Szansa: UM + 10",
+      "text": "Wzmacniasz swoją kolejną „Pokutę” lub „Porażenie”. Zadadzą one dodatkowe obrażenia i przebiją cel, zadając obrażenia wrogowi znajdującemu się za nim. Można użyć raz na turę.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -628,7 +636,7 @@
       "name": "Większa Pokuta",
       "page": 298,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "[Brak kosztu PU] Obrażenia zdolności „Pokuta” rosną do 1d8+1/20 SPT. Awanse (6): Obrażenie zdolności „Pokuta” rosną do 1d10+1/20 SPT.",
+      "text": "Obrażenia zdolności „Pokuta” rosną do 1d8+1/20 SPT. Awanse (6): Obrażenie zdolności „Pokuta” rosną do 1d10+1/20 SPT.",
       "activation": "pasywna",
       "circle": 3,
       "requirements": [
@@ -636,7 +644,8 @@
       ],
       "fields": {
         "Awanse (6)": "Obrażenie zdolności „Pokuta” rosną do 1d10+1/20 SPT."
-      }
+      },
+      "puCost": 0
     },
     {
       "id": "ability:dyscyplina:zarzut",
@@ -644,12 +653,12 @@
       "name": "Zarzut",
       "page": 298,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Zadajesz wrogowi dotkliwe obrażenia i zmniejszasz Jego szanse na sukces wszystkich akcji w kolejnej turze o 15. Można użyć raz na 4 tury. Typ: natychmiastowe, klątwa (1) Obrażenia: 1d10+1/10 CHA [Moc Święta] Zasięg: 8 Koszt: 4 Energii Czas rzucania: 1 tura Szansa: UM + 10",
+      "text": "Zadajesz wrogowi dotkliwe obrażenia i zmniejszasz Jego szanse na sukces wszystkich akcji w kolejnej turze o 15. Można użyć raz na 4 tury.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "natychmiastowe, klątwa (1)",
-        "Obrażenia": "1d10+1/10 CHA [Moc Święta]",
+        "Obrażenia": "1d10+1/10 CHA [Moc Święta",
         "Zasięg": "8",
         "Koszt": "4 Energii",
         "Czas rzucania": "1 tura",
@@ -673,7 +682,7 @@
       "name": "Siła Ducha",
       "page": 299,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Zbierasz wokół sojusznika (lub siebie) moc magiczną, która na początku jego najbliższej tury uwolni się i odepchnie wszystkie pobliskie istoty [duże lub mniejsze] o 1d4+1/20 SPT jednostek od celu zdolności. Można użyć raz na 4 tury. Efekt tej zdolności nie generuje wobec odrzuconych celów ataków okazji. Typ: wzmocnienie Zasięg: 10 Koszt: 3 Energii Czas rzucania: 0,5 tury Szansa: UM + 10",
+      "text": "Zbierasz wokół sojusznika (lub siebie) moc magiczną, która na początku jego najbliższej tury uwolni się i odepchnie wszystkie pobliskie istoty [duże lub mniejsze] o 1d4+1/20 SPT jednostek od celu zdolności. Można użyć raz na 4 tury. Efekt tej zdolności nie generuje wobec odrzuconych celów ataków okazji.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 1,
@@ -691,7 +700,7 @@
       "name": "Słowo Mocy: Zapał",
       "page": 299,
       "parentId": "abilitySchool:dyscyplina",
-      "text": "Przepełniasz cel uświęconą motywacją, a jego ruchy zostają przyspieszone. Cel zyskuje na czas działania zdolności dodatkowe 0,5 tury na turę. Typ: wzmocnienie Zasięg: 6 Koszt: 6 Energii Czas rzucania: 1 tura Czas działania: 3 tury Szansa: UM",
+      "text": "Przepełniasz cel uświęconą motywacją, a jego ruchy zostają przyspieszone. Cel zyskuje na czas działania zdolności dodatkowe 0,5 tury na turę.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -719,7 +728,7 @@
       "name": "Cisza",
       "page": 300,
       "parentId": "abilitySchool:cien",
-      "text": "Wytwarzasz magiczną strefę, która pochłania wszelki dźwięk. Na początku każdej tury przebywania na obszarze zaklęcia, istoty będą musiały zdać darmowy test na koncentrację albo zostaną Wyciszone na 1 turę. Strefa utrzymuje się przez 10 tur (licząc od kolejnej tury Kapłana, do końca ostatniej tury). Typ: natychmiastowe, obszarowe (6), wyciszenie (1) Zasięg: 12+1/10 PER Koszt: 4 Energii Czas rzucania: 0,5 tury Szansa: UM + 10",
+      "text": "Wytwarzasz magiczną strefę, która pochłania wszelki dźwięk. Na początku każdej tury przebywania na obszarze zaklęcia, istoty będą musiały zdać darmowy test na koncentrację albo zostaną Wyciszone na 1 turę. Strefa utrzymuje się przez 10 tur (licząc od kolejnej tury Kapłana, do końca ostatniej tury).",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -736,7 +745,7 @@
       "name": "Kontrola Cieni",
       "page": 300,
       "parentId": "abilitySchool:cien",
-      "text": "Możesz kontrolować ruchy cieni na powierzchniach. Cienie będą uginać się do twojej woli przez czas rzucania zaklęcia. Możesz w dowolnym momencie przestać je kontrolować. Typ: natychmiastowe Zasięg: 12+1/20 PER Czas rzucania: 1 tura Koszt: wstrzymuje bazową regenerację Energii na okres kontroli Szansa: UM + 20",
+      "text": "Możesz kontrolować ruchy cieni na powierzchniach. Cienie będą uginać się do twojej woli przez czas rzucania zaklęcia. Możesz w dowolnym momencie przestać je kontrolować.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -753,12 +762,12 @@
       "name": "Uderzenie umysłu",
       "page": 300,
       "parentId": "abilitySchool:cien",
-      "text": "Kapłan atakuje umysł wroga. Cel musi wykonać darmowy test na „Koncentrację” – jeśli nie zda, obrażenia zdolności rosną do 150%. Nie działa przeciwko obiektom nieożywionym [w tym Konstruktom]. Obrażenia względem Nieumarłych są zmniejszone o połowę. Typ: natychmiastowe, przebijające Obrażenia: 1d6+1/15 SPT [Cień] Zasięg: 12+1/20 PER Koszt: 2 Energii Czas rzucania: 1 Tura Szansa: UM + 15",
+      "text": "Kapłan atakuje umysł wroga. Cel musi wykonać darmowy test na „Koncentrację” – jeśli nie zda, obrażenia zdolności rosną do 150%. Nie działa przeciwko obiektom nieożywionym [w tym Konstruktom]. Obrażenia względem Nieumarłych są zmniejszone o połowę.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "natychmiastowe, przebijające",
-        "Obrażenia": "1d6+1/15 SPT [Cień]",
+        "Obrażenia": "1d6+1/15 SPT [Cień",
         "Zasięg": "12+1/20 PER",
         "Koszt": "2 Energii",
         "Czas rzucania": "1 Tura",
@@ -771,13 +780,13 @@
       "name": "Uzdrowienie Cieni",
       "page": 300,
       "parentId": "abilitySchool:cien",
-      "text": "Koncentrujesz w celu Energię Cienia, która go leczy, lecz zadaje również prawdziwe obrażenia w czasie. Obrażenia w czasie mogą się kumulować. Typ: natychmiastowe, obrażenia w czasie (2), prawdziwe Wartość leczenia: 1d12-1+1/20 CHA Obrażenia: 2 [Cień; mogą się kumulować] Czas rzucania: 0,5 tury Koszt: 2 Energii Zasięg: 10+1/20 PER Szansa: UM + 10",
+      "text": "Koncentrujesz w celu Energię Cienia, która go leczy, lecz zadaje również prawdziwe obrażenia w czasie. Obrażenia w czasie mogą się kumulować.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "natychmiastowe, obrażenia w czasie (2), prawdziwe",
         "Wartość leczenia": "1d12-1+1/20 CHA",
-        "Obrażenia": "2 [Cień; mogą się kumulować]",
+        "Obrażenia": "2 [Cień; mogą się kumulować",
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii",
         "Zasięg": "10+1/20 PER",
@@ -790,10 +799,11 @@
       "name": "Wejrzenie w cienie",
       "page": 300,
       "parentId": "abilitySchool:cien",
-      "text": "[Brak kosztu PU; Wymagania: 5 PU wydane na zdolności z księgi Cienia] Kapłan pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa. Typ: wzmocnienie Zasięg: 15+1/20 PER Koszt: 1 Energii, wstrzymuje bazową regenerację Energii Czas rzucania: 0,5 tury Szansa: UM + 15",
+      "text": "Kapłan pozwala na dostosowanie oczu do widzenia w absolutnej ciemności. Przez kolejne 10 minut, cel może widzieć w ciemności tak samo dobrze jak za dnia. Możesz odwołać zdolność jako akcja darmowa.",
       "activation": "aktywna",
       "circle": 1,
       "requirements": [
+        "5 PU wydane na zdolności z księgi Cienia",
         "5 PU wydane na zdolności z księgi Cienia"
       ],
       "fields": {
@@ -802,7 +812,8 @@
         "Koszt": "1 Energii, wstrzymuje bazową regenerację Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM + 15"
-      }
+      },
+      "puCost": 0
     },
     {
       "id": "ability:cien:zanikanie",
@@ -810,7 +821,7 @@
       "name": "Zanikanie",
       "page": 300,
       "parentId": "abilitySchool:cien",
-      "text": "Otaczasz się mrokiem. Otrzymujesz +1 Pancerza do początku kolejnej tury. Na początku następnej tury wchodzisz w Ukrycie magiczne. Ukrycie to utrzymuje się maksymalnie przez 5 tur (30 sekund). Typ: wzmocnienie Czas rzucania: darmowe Koszt: 2 Energii Szansa: UM + 10",
+      "text": "Otaczasz się mrokiem. Otrzymujesz +1 Pancerza do początku kolejnej tury. Na początku następnej tury wchodzisz w Ukrycie magiczne. Ukrycie to utrzymuje się maksymalnie przez 5 tur (30 sekund).",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -826,7 +837,7 @@
       "name": "Kradzież Myśli",
       "page": 301,
       "parentId": "abilitySchool:cien",
-      "text": "Pozwala Ci wejść do umysłu istoty i odczytać jej myśli. Im więcej stopni sukcesu, tym głębsze myśli można odczytać. Jeśli cel spodziewa się ataku, może wykonać rzut przeciwstawny na „Koncentrację”+10 by oprzeć się zdolności – wówczas porównuje się stopnie sukcesu w rzucie na zdolność i Koncentracji celu. Po skutecznym użyciu, cel będzie czuł, że coś się dzieje i może wyczuć rzucającego „Wyczuciem Aury” lub innymi umiejętnościami czy zdolnościami. Typ: natychmiastowe Koszt: 1 Energii Czas rzucania: 0,5 tury Zasięg: 12+1/20 SPT Szansa: UM + 10",
+      "text": "Pozwala Ci wejść do umysłu istoty i odczytać jej myśli. Im więcej stopni sukcesu, tym głębsze myśli można odczytać. Jeśli cel spodziewa się ataku, może wykonać rzut przeciwstawny na „Koncentrację”+10 by oprzeć się zdolności – wówczas porównuje się stopnie sukcesu w rzucie na zdolność i Koncentracji celu. Po skutecznym użyciu, cel będzie czuł, że coś się dzieje i może wyczuć rzucającego „Wyczuciem Aury” lub innymi umiejętnościami czy zdolnościami.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -843,12 +854,12 @@
       "name": "Macki Pustki",
       "page": 301,
       "parentId": "abilitySchool:cien",
-      "text": "Przywołujesz z innego wymiaru macki, które wystrzeliwują i zadają wrogowi obrażenia prawdziwe i powodują jego spętanie. Po zakończeniu efektu spętania, Macki dalej pozostają na celu powodując jego spowolnienie. Jeśli cel zginie lub straci przytomność będąc pod wpływem spowolnienia lub spętania wywołanych tą zdolnością, Macka wystrzeli w wybrany cel w zasięgu. Jedna Macka może dokonać takiego przeskoku maksymalnie 4 razy. Typ: pocisk, prawdziwe, spętanie, spowolnienie (1,2), klątwa (2) Obrażenia: 1d6+1/20 CHA [Cień] Zasięg: 12+1/20 PER Koszt: 4 Energii Czas rzucania: 0,5 tury Szansa: UM + 10",
+      "text": "Przywołujesz z innego wymiaru macki, które wystrzeliwują i zadają wrogowi obrażenia prawdziwe i powodują jego spętanie. Po zakończeniu efektu spętania, Macki dalej pozostają na celu powodując jego spowolnienie. Jeśli cel zginie lub straci przytomność będąc pod wpływem spowolnienia lub spętania wywołanych tą zdolnością, Macka wystrzeli w wybrany cel w zasięgu. Jedna Macka może dokonać takiego przeskoku maksymalnie 4 razy.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "pocisk, prawdziwe, spętanie, spowolnienie (1,2), klątwa (2)",
-        "Obrażenia": "1d6+1/20 CHA [Cień]",
+        "Obrażenia": "1d6+1/20 CHA [Cień",
         "Zasięg": "12+1/20 PER",
         "Koszt": "4 Energii",
         "Czas rzucania": "0,5 tury",
@@ -861,7 +872,7 @@
       "name": "Mroczne Wizje",
       "page": 301,
       "parentId": "abilitySchool:cien",
-      "text": "Pozwala Ci zsyłać na umysł istoty straszne wizje. W zależności od ilości stopni sukcesu możesz częściowo kontrolować ich treść. Istota musi zdać test na Odwagę. Jeśli zawiedzie, przez kolejne 6+1d6 godzin będzie rozkojarzona (w walce jej szansa na sukces wszystkich akcji będzie obniżona o 5+1/20 INT). Jeśli Wizje były zesłane w czasie snu, będą się utrzymywały 2 razy dłużej. Kapłan musiał spojrzeć danej istocie w oczy (przynajmniej raz w przeciągu 7 dni), by móc zesłać na nią wizje. Koszt: wstrzymuje regenerację Energii na okres rzucania Czas rzucania: 30 minut Szansa: UM",
+      "text": "Pozwala Ci zsyłać na umysł istoty straszne wizje. W zależności od ilości stopni sukcesu możesz częściowo kontrolować ich treść. Istota musi zdać test na Odwagę. Jeśli zawiedzie, przez kolejne 6+1d6 godzin będzie rozkojarzona (w walce jej szansa na sukces wszystkich akcji będzie obniżona o 5+1/20 INT). Jeśli Wizje były zesłane w czasie snu, będą się utrzymywały 2 razy dłużej. Kapłan musiał spojrzeć danej istocie w oczy (przynajmniej raz w przeciągu 7 dni), by móc zesłać na nią wizje.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -876,7 +887,7 @@
       "name": "Objęcia Wampiryzmu",
       "page": 301,
       "parentId": "abilitySchool:cien",
-      "text": "Kolejna zdolność typu Pocisk lub Natychmiastowe, jaką spróbujesz rzucić, przywróci Ci punkty Życia o wartości 50% zadanych obrażeń [nie uwzględniając Pancerza czy Odporności na Magię]. Można użyć raz na turę. Typ: wzmocnienie Koszt: 3 Energii Czas rzucania: darmowe Szansa: UM + 10",
+      "text": "Kolejna zdolność typu Pocisk lub Natychmiastowe, jaką spróbujesz rzucić, przywróci Ci punkty Życia o wartości 50% zadanych obrażeń [nie uwzględniając Pancerza czy Odporności na Magię]. Można użyć raz na turę.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -892,12 +903,12 @@
       "name": "Pocisk Pustki",
       "page": 301,
       "parentId": "abilitySchool:cien",
-      "text": "Potężny pocisk negatywnej Energii, który niszczy materię celu. Typ: pocisk Obrażenia: 1d12 + 1/10 SPT [Cień] Zasięg: 12+1/20 PER Koszt: 3 Energii Czas rzucania: 1 Tura Szansa: UM + 7",
+      "text": "Potężny pocisk negatywnej Energii, który niszczy materię celu.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "pocisk",
-        "Obrażenia": "1d12 + 1/10 SPT [Cień]",
+        "Obrażenia": "1d12 + 1/10 SPT [Cień",
         "Zasięg": "12+1/20 PER",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 Tura",
@@ -910,12 +921,14 @@
       "name": "Sieć Myśli",
       "page": 301,
       "parentId": "abilitySchool:cien",
-      "text": "[Brak kosztu PU; Wymagania: umiejętność bitewna Wyczucie Aury (2), INT >= 20] Możesz stworzyć pomiędzy sobą i chętnymi istotami w promieniu do 3 j. połączenie umysłów. Dzięki niemu, możecie porozumiewać się myślami, bez użycia słów. Połączenie pozostaje aktywne do momentu, gdy Kapłan je zakończy lub aż minie 10 minut. W tym czasie, bazowa regeneracja Energii Kapłana zostaje wstrzymana. Połączenie zostaje zakłócone, jeśli między istotami jest warstwa 1 metra kamienia lub ponad 25 cm metalu, jak również jeśli osoba oddali się od innych członków sieci na dystans ponad 100 j. Połączenie nie musi być liczone w prostej linii – może zakręcać w drzwiach, oknach czy szczelinach.",
+      "text": "Możesz stworzyć pomiędzy sobą i chętnymi istotami w promieniu do 3 j. połączenie umysłów. Dzięki niemu, możecie porozumiewać się myślami, bez użycia słów. Połączenie pozostaje aktywne do momentu, gdy Kapłan je zakończy lub aż minie 10 minut. W tym czasie, bazowa regeneracja Energii Kapłana zostaje wstrzymana. Połączenie zostaje zakłócone, jeśli między istotami jest warstwa 1 metra kamienia lub ponad 25 cm metalu, jak również jeśli osoba oddali się od innych członków sieci na dystans ponad 100 j. Połączenie nie musi być liczone w prostej linii – może zakręcać w drzwiach, oknach czy szczelinach.",
       "activation": "pasywna",
       "circle": 1,
       "requirements": [
+        "umiejętność bitewna Wyczucie Aury (2), INT >= 20",
         "umiejętność bitewna Wyczucie Aury (2), INT >= 20"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:cien:cienisty_stwor",
@@ -923,7 +936,7 @@
       "name": "Cienisty Stwór",
       "page": 302,
       "parentId": "abilitySchool:cien",
-      "text": "Przywołujesz bestię z odmętów Pustki, która przez okres przywołania może atakować twoich wrogów. Można kontrolować maksymalnie 1 Stwora na raz. Typ: przywołanie Czas rzucania: 1 tura Czas przywołania: 3+1/20 SPT tur Koszt: 6 Energii Zasięg: 12 Szansa: UM + 10",
+      "text": "Przywołujesz bestię z odmętów Pustki, która przez okres przywołania może atakować twoich wrogów. Można kontrolować maksymalnie 1 Stwora na raz.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -941,7 +954,7 @@
       "name": "Krzyk Umysłów",
       "page": 302,
       "parentId": "abilitySchool:cien",
-      "text": "Wysyła pocisk psychicznej energii, który wywołuje u wszystkich wrogów wokół Kapłana test na Odwagę. Typ: natychmiastowe, rozbłysk, strach (0) Koszt: 3 Energii Czas rzucania: 0,5 tury Szansa: UM + 5",
+      "text": "Wysyła pocisk psychicznej energii, który wywołuje u wszystkich wrogów wokół Kapłana test na Odwagę.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -957,13 +970,13 @@
       "name": "Słowo Cienia: Ból",
       "page": 302,
       "parentId": "abilitySchool:cien",
-      "text": "Nakładasz na wroga klątwę, która zadaje mu na początku jego tury 3 punkty prawdziwych obrażeń i zmniejsza szansę na sukces pierwszej akcji w turze o 10. Otrzymuje 1 obrażeń więcej od wszystkich pozostałych akcji ofensywnych rzucającego. Można użyć obok innej akcji typu „Zdolność” w turze. Można użyć raz na 4 tury. Typ: natychmiastowe, klątwa (4), obrażenia w czasie (4), prawdziwe Obrażenia: 3 punkty prawdziwych obrażeń [Cień] Zasięg: 12+1/20 PER Koszt: 3 Energii Czas rzucania: 0,5 tury Szansa: UM + 10",
+      "text": "Nakładasz na wroga klątwę, która zadaje mu na początku jego tury 3 punkty prawdziwych obrażeń i zmniejsza szansę na sukces pierwszej akcji w turze o 10. Otrzymuje 1 obrażeń więcej od wszystkich pozostałych akcji ofensywnych rzucającego. Można użyć obok innej akcji typu „Zdolność” w turze. Można użyć raz na 4 tury.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
       "fields": {
         "Typ": "natychmiastowe, klątwa (4), obrażenia w czasie (4), prawdziwe",
-        "Obrażenia": "3 punkty prawdziwych obrażeń [Cień]",
+        "Obrażenia": "3 punkty prawdziwych obrażeń [Cień",
         "Zasięg": "12+1/20 PER",
         "Koszt": "3 Energii",
         "Czas rzucania": "0,5 tury",
@@ -987,12 +1000,12 @@
       "name": "Słowo Cienia: Śmierć",
       "page": 302,
       "parentId": "abilitySchool:cien",
-      "text": "Wyzwalasz wewnątrz istoty wybuch energii pustki, który razi zarówno jej ciało i duszę. Nie można użyć na istotach nieposiadających duszy czy jej odpowiednika. Jeśli cel straci przytomność w wyniku obrażeń tej zdolności, zdolność podwoi swoje obrażenia. Jeśli cel pozostaje przytomny po otrzymaniu obrażeń tej zdolności, Kapłan otrzyma równowartość tych obrażeń. Jeśli postać używająca zdolności ma mniej niż 50 Punktów Szaleństwa, zdolność wygeneruje jej 1d4+2 punktów Szaleństwa. Można użyć na celu maksymalnie raz na dzień. Typ: natychmiastowe, przebijające Obrażenia: 2d6+1/2 poziomu [Cień] Zasięg: 12+1/20 PER Koszt: 8 Energii, 1 Punkt Przygotowania Czas rzucania: 0,5 tury Szansa: UM",
+      "text": "Wyzwalasz wewnątrz istoty wybuch energii pustki, który razi zarówno jej ciało i duszę. Nie można użyć na istotach nieposiadających duszy czy jej odpowiednika. Jeśli cel straci przytomność w wyniku obrażeń tej zdolności, zdolność podwoi swoje obrażenia. Jeśli cel pozostaje przytomny po otrzymaniu obrażeń tej zdolności, Kapłan otrzyma równowartość tych obrażeń. Jeśli postać używająca zdolności ma mniej niż 50 Punktów Szaleństwa, zdolność wygeneruje jej 1d4+2 punktów Szaleństwa. Można użyć na celu maksymalnie raz na dzień.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "natychmiastowe, przebijające",
-        "Obrażenia": "2d6+1/2 poziomu [Cień]",
+        "Obrażenia": "2d6+1/2 poziomu [Cień",
         "Zasięg": "12+1/20 PER",
         "Koszt": "8 Energii, 1 Punkt Przygotowania",
         "Czas rzucania": "0,5 tury",
@@ -1005,7 +1018,7 @@
       "name": "Szaleństwo Cieni",
       "page": 302,
       "parentId": "abilitySchool:cien",
-      "text": "Atakujesz umysł wybranej istroty (musi być istotą obdarzoną wolą). Ty i cel wykonujecie przeciwstawny rzut na Ducha (SPT) - jeśli Kapłan osiągnie więcej stopni sukcesu, cel wykona atak lub strzał podstawowy (zależnie od dzierżonej przez siebie broni) w najbliższą istotę i straci 0,5 tury ze swojej najbliższej tury - jeśli cel zdolności sąsiaduje z więcej niż 1 istotą, o wyborze decyduje losowanie. Użycie na celu korzystającym z broni do walki wręcz bez innych istot w zasięgu broni skutkuje utratą 0,5 tury celu bez wykonania ataku. Można objąć jeden cel nie częściej niż raz na 4 tury. Typ: natychmiastowe Koszt: 4 Energii Czas rzucania: 0,5 tury Zasięg: 8+1/20 SPT Szansa: UM + 10",
+      "text": "Atakujesz umysł wybranej istroty (musi być istotą obdarzoną wolą). Ty i cel wykonujecie przeciwstawny rzut na Ducha (SPT) - jeśli Kapłan osiągnie więcej stopni sukcesu, cel wykona atak lub strzał podstawowy (zależnie od dzierżonej przez siebie broni) w najbliższą istotę i straci 0,5 tury ze swojej najbliższej tury - jeśli cel zdolności sąsiaduje z więcej niż 1 istotą, o wyborze decyduje losowanie. Użycie na celu korzystającym z broni do walki wręcz bez innych istot w zasięgu broni skutkuje utratą 0,5 tury celu bez wykonania ataku. Można objąć jeden cel nie częściej niż raz na 4 tury.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -1022,7 +1035,7 @@
       "name": "Bomba Umysłu",
       "page": 303,
       "parentId": "abilitySchool:cien",
-      "text": "Wystrzeliwujesz w istotę cienie, które oplątują się wokół niego. Po upływie 2 kolejnych tur celu, cienie wyzwolą się, wywołując u celu i wszystkich istot na obszarze rozbłysku wokół niego test na Ogłuszenie (10). Typ: pocisk, klątwa Koszt: 3 Energii Czas rzucania: 0,5 tury Zasięg: 10 Szansa: UM + 10",
+      "text": "Wystrzeliwujesz w istotę cienie, które oplątują się wokół niego. Po upływie 2 kolejnych tur celu, cienie wyzwolą się, wywołując u celu i wszystkich istot na obszarze rozbłysku wokół niego test na Ogłuszenie (10).",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -1040,7 +1053,7 @@
       "name": "Dyspersja",
       "page": 303,
       "parentId": "abilitySchool:cien",
-      "text": "Rozpraszasz swoją fizyczną postać. Przez tę i 2 kolejne tury otrzymujesz jedynie 25% obrażeń, ale nie możesz rzucać zdolności ani wykonywać jakichkolwiek akcji ofensywnych. W tym czasie, nie blokujesz przejścia przez pole, oraz jesteś w stanie przechodzić przez przestrzenie dwukrotnie mniejsze od twojej fizycznej postaci. Typ: natychmiastowe Koszt: 3 Energii Czas rzucania: darmowe Szansa: UM + 10",
+      "text": "Rozpraszasz swoją fizyczną postać. Przez tę i 2 kolejne tury otrzymujesz jedynie 25% obrażeń, ale nie możesz rzucać zdolności ani wykonywać jakichkolwiek akcji ofensywnych. W tym czasie, nie blokujesz przejścia przez pole, oraz jesteś w stanie przechodzić przez przestrzenie dwukrotnie mniejsze od twojej fizycznej postaci.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -1057,7 +1070,7 @@
       "name": "Forma Cienia",
       "page": 303,
       "parentId": "abilitySchool:cien",
-      "text": "Uczysz się jednoczyć z mocą cieni. Możesz wzmocnić się poprzez otoczenie swojego ciała mocą pustki. Wejście w formę zajmuje 0,5 tury i jest akcją typu „Inne”. Wyjście z formy zajmuje 1 turę i jest akcją typu „Inne”.  Forma Cienia (wykupienie): Możesz wejść w Formę Cienia [stan]. Kiedy się w niej znajdujesz, zyskujesz Ochronę (15), a wszystkie zadawane przez Ciebie obrażenia wzrastają o 1. Przebywanie w formie cienia wstrzymuje regenerację Energii na początku tury.  Ulepszone Zanikanie (3 Awanse): Będąc w „Formie Cieni” możesz podtrzymać „Zanikanie” bez potrzeby wychodzenia z magicznego ukrycia, jednak z normalnym kosztem Energii.  Konwersja Materii (6 Awansów): Zadanie obrażeń w „Formie Cienia” regeneruje Kapłanowi 1d4-1+1/25 Szaleństwa, punktów Życia. Może się aktywować maksymalnie raz na turę.  Aura Nieuchronnej Zagłady (9 Awansów): Odwaga wszystkich wrogów w promieniu 10+1/10 SPT j. od Kapłana w „Formie Cienia” spada o 10+1/8 CHA. Dodatkowo, wejście w „Formę Cienia” staje się akcją darmową, a wyjście z niej zajmuje jedynie 0,5 tury.  Forma Pustki (12 Awansów): Zwiększa bonus do obrażeń zapewniany przez „Formę Cieni” do +3, jednak na początku każdej tury tracisz dodatkowo 1 punkt Energii [jeśli nie masz punktów Energii, tracisz 1 punkt Życia]. Dodatkowo „Pocisk Pustki” rzucony w „Formie Pustki” może zadać teraz obrażenia na obszarze (3), a efekt Ochrony zostaje podniesiony do Ochrona (20).",
+      "text": "Uczysz się jednoczyć z mocą cieni. Możesz wzmocnić się poprzez otoczenie swojego ciała mocą pustki. Wejście w formę zajmuje 0,5 tury i jest akcją typu „Inne”. Wyjście z formy zajmuje 1 turę i jest akcją typu „Inne”.\n- Forma Cienia (wykupienie): Możesz wejść w Formę Cienia [stan]. Kiedy się w niej znajdujesz, zyskujesz Ochronę (15), a wszystkie zadawane przez Ciebie obrażenia wzrastają o 1. Przebywanie w formie cienia wstrzymuje regenerację Energii na początku tury.\n- Ulepszone Zanikanie (3 Awanse): Będąc w „Formie Cieni” możesz podtrzymać „Zanikanie” bez potrzeby wychodzenia z magicznego ukrycia, jednak z normalnym kosztem Energii.\n- Konwersja Materii (6 Awansów): Zadanie obrażeń w „Formie Cienia” regeneruje Kapłanowi 1d4-1+1/25 Szaleństwa, punktów Życia. Może się aktywować maksymalnie raz na turę.\n- Aura Nieuchronnej Zagłady (9 Awansów): Odwaga wszystkich wrogów w promieniu 10+1/10 SPT j. od Kapłana w „Formie Cienia” spada o 10+1/8 CHA. Dodatkowo, wejście w „Formę Cienia” staje się akcją darmową, a wyjście z niej zajmuje jedynie 0,5 tury.\n- Forma Pustki (12 Awansów): Zwiększa bonus do obrażeń zapewniany przez „Formę Cieni” do +3, jednak na początku każdej tury tracisz dodatkowo 1 punkt Energii [jeśli nie masz punktów Energii, tracisz 1 punkt Życia]. Dodatkowo „Pocisk Pustki” rzucony w „Formie Pustki” może zadać teraz obrażenia na obszarze (3), a efekt Ochrony zostaje podniesiony do Ochrona (20).",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 4
@@ -1079,7 +1092,7 @@
       "name": "Uderzenie Wizji",
       "page": 303,
       "parentId": "abilitySchool:cien",
-      "text": "Kiedy rzucasz „Uderzenie Umysłu”, możesz wybrać, by cel zdał darmowy test na „Koncentrację” z karą -10 na sukces. Jeśli cel nie zda tego testu, wybierasz efekt, jakie „Uderzenie Umysłu” wywrze na umysł celu:  Mroczki przed oczami – cienie zasłaniają pole widzenia celu. Zmniejsza szansę na sukces kolejnej reakcji celu o 15, jak również zmniejsza zasięg strzałów i zdolności celu o 1+1/10 INT jednostek [efekt nie kumuluje się].  Koszmary za plecami – istocie wydaje się, że tuż za jej plecami znajduje się nieznany mu koszmar. Musi wykonać test na Strach (10). Efekt działa raz na cel na 4 tury.  Zapadanie się – istota uważa, że grunt rozmywa się pod jego stopami. Zostaje spowolniony (2,1) [efekt nie kumuluje się].  Depresja – znacząco obniża nastrój istoty. Staje się nerwowa. Zmniejsza szansę na sukces umiejętności interpersonalnych celu o 10 na okres 1 godzinę [efekt nie kumuluje się]. Poza tymi efektami, zyskujesz większą kontrolę nad mocą psychiczną. Kostka obrażeń zdolności rośnie do d8 [z d6]. Alternatywnie, przy rzucaniu zdolności, możesz wybrać, by cel zdolności nie otrzymał od niej obrażeń, a jedynie mógł być ofiarą efektu „Uderzenia wizji”.",
+      "text": "Kiedy rzucasz „Uderzenie Umysłu”, możesz wybrać, by cel zdał darmowy test na „Koncentrację” z karą -10 na sukces. Jeśli cel nie zda tego testu, wybierasz efekt, jakie „Uderzenie Umysłu” wywrze na umysł celu:\n- Mroczki przed oczami – cienie zasłaniają pole widzenia celu. Zmniejsza szansę na sukces kolejnej reakcji celu o 15, jak również zmniejsza zasięg strzałów i zdolności celu o 1+1/10 INT jednostek [efekt nie kumuluje się].\n- Koszmary za plecami – istocie wydaje się, że tuż za jej plecami znajduje się nieznany mu koszmar. Musi wykonać test na Strach (10). Efekt działa raz na cel na 4 tury.\n- Zapadanie się – istota uważa, że grunt rozmywa się pod jego stopami. Zostaje spowolniony (2,1) [efekt nie kumuluje się].\n- Depresja – znacząco obniża nastrój istoty. Staje się nerwowa. Zmniejsza szansę na sukces umiejętności interpersonalnych celu o 10 na okres 1 godzinę [efekt nie kumuluje się]. Poza tymi efektami, zyskujesz większą kontrolę nad mocą psychiczną. Kostka obrażeń zdolności rośnie do d8 [z d6]. Alternatywnie, przy rzucaniu zdolności, możesz wybrać, by cel zdolności nie otrzymał od niej obrażeń, a jedynie mógł być ofiarą efektu „Uderzenia wizji”.",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 1
@@ -1217,13 +1230,15 @@
       "name": "Bariera Skupienia",
       "page": 304,
       "parentId": "talentTier:kaplan:20_2",
-      "text": "„Bariera Skupienia” (aktywna) – możesz użyć tej akcji, aby zablokować nadchodzący cios swoją mocą. Można blokować ataki, strzały i zdolności (poza natychmiastowymi) [Typ: reakcja, osłona; Osłona: 1d12+1/10 SPT. Koszt: 4 Energii. Szansa: UM-20]",
+      "text": "„Bariera Skupienia” (aktywna) – możesz użyć tej akcji, aby zablokować nadchodzący cios swoją mocą. Można blokować ataki, strzały i zdolności (poza natychmiastowymi)",
       "classId": "class:kaplan",
       "level": 20,
       "activation": "aktywna",
       "fields": {
         "Typ": "reakcja, osłona",
-        "Osłona": "1d12+1/10 SPT. Koszt: 4 Energii. Szansa: UM-20"
+        "Osłona": "1d12+1/10 SPT.",
+        "Koszt": "4 Energii.",
+        "Szansa": "UM-20"
       }
     },
     {
@@ -1243,10 +1258,14 @@
       "name": "Grom z jasnego nieba",
       "page": 304,
       "parentId": "talentTier:kaplan:20_2",
-      "text": "„Grom z jasnego nieba” (pasywna/zadanie) Zadanie (!): Zadaj 20 punktów obrażeń pojedynczym użyciem zdolności „Porażenie”. Nagroda (?): „Porażenie” zadaje teraz obrażenia prawdziwe. Zmniejsza czas rzucania „Porażenia” do 0,5 tury.",
+      "text": "",
       "classId": "class:kaplan",
       "level": 20,
-      "activation": "pasywna/zadanie"
+      "activation": "zadanie",
+      "quest": {
+        "task": "Zadaj 20 punktów obrażeń pojedynczym użyciem zdolności „Porażenie”.",
+        "reward": "„Porażenie” zadaje teraz obrażenia prawdziwe. Zmniejsza czas rzucania „Porażenia” do 0,5 tury."
+      }
     },
     {
       "id": "talent:kaplan:20:synergia_swiatla_i_mocy",
@@ -1298,13 +1317,15 @@
       "name": "Wielki Wybuch",
       "page": 304,
       "parentId": "talentTier:kaplan:25_2",
-      "text": "„Wielki Wybuch” (aktywna) – posyła na obszar zarówno Energie Mroku, jak i Światła, które w kontakcie tworzą eksplozję. Można użyć raz na 1+1/10 SPT razy dziennie. Liczy się jako zdolność zarówno z Ksiąg Światła, Dyscypliny, jak i Cienia. [typ: natychmiastowe, obszarowe(5), spowolnienie (1,2); Obrażenia: 1d12+1/10 SPT. koszt: 4 Energii. Czas rzucania: 1 tura. Szansa: pewne]",
+      "text": "„Wielki Wybuch” (aktywna) – posyła na obszar zarówno Energie Mroku, jak i Światła, które w kontakcie tworzą eksplozję. Można użyć raz na 1+1/10 SPT razy dziennie. Liczy się jako zdolność zarówno z Ksiąg Światła, Dyscypliny, jak i Cienia. [typ: natychmiastowe, obszarowe(5), spowolnienie (1,2);",
       "classId": "class:kaplan",
       "level": 25,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, obszarowe(5), spowolnienie (1,2)",
-        "Obrażenia": "1d12+1/10 SPT. koszt: 4 Energii. Czas rzucania: 1 tura. Szansa: pewne"
+        "Obrażenia": "1d12+1/10 SPT. koszt: 4 Energii.",
+        "Czas rzucania": "1 tura.",
+        "Szansa": "pewne"
       }
     },
     {
@@ -1366,7 +1387,7 @@
       "name": "Cios Ręki Włóczni",
       "page": 305,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Twój kolejny atak podstawowy wyciszy przeciwnika i zmniejsza szansę na sukces jego kolejnej akcji o 10. Wymaga posiadania przynajmniej jednej wolnej ręki. Można użyć raz na 3 tury. Typ: wzmocnienie ataku, wyciszenie (1) Czas rzucania: darmowe Koszt: 2 Energii Szansa: pewne",
+      "text": "Twój kolejny atak podstawowy wyciszy przeciwnika i zmniejsza szansę na sukces jego kolejnej akcji o 10. Wymaga posiadania przynajmniej jednej wolnej ręki. Można użyć raz na 3 tury.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -1382,12 +1403,12 @@
       "name": "Kopnięcie Wschodzącego Słońca",
       "page": 305,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Zadajesz dotkliwe obrażenia celowi silnym kopnięciem. Po wykonaniu ciosu z sukcesem (nawet jeśli nie zadał obrażeń, został zniweczony reakcją czy zablokowany), możesz odskoczyć o 3 jednostki w stronę przeciwną od zaatakowanego wroga nie generując przy tym ataków okazji. Typ: uderzenie, translokacja Obrażenia: 1d10+1+1/10 AGY [fizyczne] Czas rzucania: 1 Tura Koszt: 3 Energii Szansa: „Sztuki Walki” +10",
+      "text": "Zadajesz dotkliwe obrażenia celowi silnym kopnięciem. Po wykonaniu ciosu z sukcesem (nawet jeśli nie zadał obrażeń, został zniweczony reakcją czy zablokowany), możesz odskoczyć o 3 jednostki w stronę przeciwną od zaatakowanego wroga nie generując przy tym ataków okazji.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "uderzenie, translokacja",
-        "Obrażenia": "1d10+1+1/10 AGY [fizyczne]",
+        "Obrażenia": "1d10+1+1/10 AGY [fizyczne",
         "Czas rzucania": "1 Tura",
         "Koszt": "3 Energii",
         "Szansa": "„Sztuki Walki” +10"
@@ -1399,12 +1420,12 @@
       "name": "Ognista Pięść",
       "page": 305,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury. Trafienie wroga atakiem podstawowym [jeśli wykonano rzut na obrażenia] skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji reakcji celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje. Typ: uderzenie Obrażenia: 2d6+1/20 AGY+1/20 STR [fizyczne] Czas rzucania: 0,5 Tury Koszt: 2 Energii Szansa: „Sztuki Walki” +15",
+      "text": "Wyprowadzasz we wroga atak pięścią, który zadaje zwiększone obrażenia. Można użyć raz na 4 tury. Trafienie wroga atakiem podstawowym [jeśli wykonano rzut na obrażenia] skraca czas ten czas o 1 turę. Wymaga posiadania przynajmniej jednej wolnej ręki. W przypadku niepowodzenia rzutu na szansę lub sukcesie bloku lub akcji reakcji celu, typ akcji nieudanego ataku liczy się jako „Inne”, a limit użycia nie obowiązuje.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "uderzenie",
-        "Obrażenia": "2d6+1/20 AGY+1/20 STR [fizyczne]",
+        "Obrażenia": "2d6+1/20 AGY+1/20 STR [fizyczne",
         "Czas rzucania": "0,5 Tury",
         "Koszt": "2 Energii",
         "Szansa": "„Sztuki Walki” +15"
@@ -1416,7 +1437,7 @@
       "name": "Turlanie się",
       "page": 305,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Wykonujesz przekręcenie się i przemieszczasz się na niewielki dystans. Normalnie generuje ataki okazji. Można wykonać maksymalnie 3 razy na turę. Można wykonać będąc Powalonym, jednak za połowę zasięgu. Typ: translokacja Czas rzucania: darmowe Koszt: 1 Energii Zasięg: 1+1/20 AGY Szansa: pewne",
+      "text": "Wykonujesz przekręcenie się i przemieszczasz się na niewielki dystans. Normalnie generuje ataki okazji. Można wykonać maksymalnie 3 razy na turę. Można wykonać będąc Powalonym, jednak za połowę zasięgu.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -1433,12 +1454,12 @@
       "name": "Błyskające Ostrze",
       "page": 306,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Wzmacniasz swój kolejny atak podstawowy przy użyciu miecza, topora lub broni drzewcowej. Zada on dodatkowo 1/20 WS obrażeń. Jeśli trafi on krytycznie [nawet jeśli zostanie zniweczony reakcją lub blokiem], będziesz mógł wyprowadzić w cel 2 szybkie ataki podstawowe, jednak szansa na sukces każdego z nich będzie zmniejszona o 30. Można użyć raz na turę. Typ: wzmocnienie ataku Obrażenia: +1/20 WS [fizyczne] Czas rzucania: darmowe Koszt: 4 Energii Szansa: WS + MBB",
+      "text": "Wzmacniasz swój kolejny atak podstawowy przy użyciu miecza, topora lub broni drzewcowej. Zada on dodatkowo 1/20 WS obrażeń. Jeśli trafi on krytycznie [nawet jeśli zostanie zniweczony reakcją lub blokiem], będziesz mógł wyprowadzić w cel 2 szybkie ataki podstawowe, jednak szansa na sukces każdego z nich będzie zmniejszona o 30. Można użyć raz na turę.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "wzmocnienie ataku",
-        "Obrażenia": "+1/20 WS [fizyczne]",
+        "Obrażenia": "+1/20 WS [fizyczne",
         "Czas rzucania": "darmowe",
         "Koszt": "4 Energii",
         "Szansa": "WS + MBB"
@@ -1450,12 +1471,14 @@
       "name": "Chodzenie po powietrzu",
       "page": 306,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "[Brak kosztu PU; Wymagania: SPT + AGY >= 70] Akcja bieg pozwala Mnichowi przebiec po pionowej powierzchni. Zabiera jednak wtedy dodatkowy punkt Kondycji. Może zakończyć turę na pionowej powierzchni, jednak jeśli na początku kolejnej tury nie będzie kontynuował tej akcji, zacznie spadać z owej powierzchni.",
+      "text": "Akcja bieg pozwala Mnichowi przebiec po pionowej powierzchni. Zabiera jednak wtedy dodatkowy punkt Kondycji. Może zakończyć turę na pionowej powierzchni, jednak jeśli na początku kolejnej tury nie będzie kontynuował tej akcji, zacznie spadać z owej powierzchni.",
       "activation": "pasywna",
       "circle": 1,
       "requirements": [
+        "SPT + AGY >= 70",
         "SPT + AGY >= 70"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:chodzacy_po_wietrze:grad_piesci",
@@ -1463,12 +1486,12 @@
       "name": "Grad Pięści",
       "page": 306,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Wyprowadzasz we wroga serię ciosów. Wymaga posiadania przynajmniej jednej wolnej ręki. Każdy trafiony atak regeneruje 1 Energii. Można użyć maksymalnie raz na turę. Typ: uderzenie, grad (4) Obrażenia: 1d8 + 1/20 AGY + 1/20 STR [fizyczne] Czas rzucania: 0,5 tury Koszt: 6 Energii Szansa: „Sztuki Walki” + 5",
+      "text": "Wyprowadzasz we wroga serię ciosów. Wymaga posiadania przynajmniej jednej wolnej ręki. Każdy trafiony atak regeneruje 1 Energii. Można użyć maksymalnie raz na turę.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "uderzenie, grad (4)",
-        "Obrażenia": "1d8 + 1/20 AGY + 1/20 STR [fizyczne]",
+        "Obrażenia": "1d8 + 1/20 AGY + 1/20 STR [fizyczne",
         "Czas rzucania": "0,5 tury",
         "Koszt": "6 Energii",
         "Szansa": "„Sztuki Walki” + 5"
@@ -1480,12 +1503,12 @@
       "name": "Kopnięcia Obracającego się Żurawia",
       "page": 306,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Zadajesz obrażenia wszystkim wrogom wokół siebie. Typ: uderzenie, rozbłysk Obrażenia: 1d6 + 1/10 AGY [fizyczne] Czas rzucania: 0,5 Tury Koszt: 3 Energii Szansa: „Sztuki Walki” +10",
+      "text": "Zadajesz obrażenia wszystkim wrogom wokół siebie.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "uderzenie, rozbłysk",
-        "Obrażenia": "1d6 + 1/10 AGY [fizyczne]",
+        "Obrażenia": "1d6 + 1/10 AGY [fizyczne",
         "Czas rzucania": "0,5 Tury",
         "Koszt": "3 Energii",
         "Szansa": "„Sztuki Walki” +10"
@@ -1517,15 +1540,15 @@
       "name": "Statuetka Białego Tygrysa",
       "page": 306,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Przywołujesz statuetkę przepełnioną energią Ki. Na koniec tury, statuetka zadaje obrażenia natychmiastowe jednemu wybranemu celowi w zasięgu. Statuetka jest średnia i ma 8 życia. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju). Typ: przywołanie Czas rzucania: 0,5 tury Obrażenia: równe atakowi podstawowemu – 2 [fizyczne] Koszt: 4 Energii Zasięg: 10 j. Zasięg (efektu): 5j. Czas działania: 2 tury Szansa: pewne",
+      "text": "Przywołujesz statuetkę przepełnioną energią Ki. Na koniec tury, statuetka zadaje obrażenia natychmiastowe jednemu wybranemu celowi w zasięgu. Statuetka jest średnia i ma 8 życia. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju).",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "przywołanie",
         "Czas rzucania": "0,5 tury",
-        "Obrażenia": "równe atakowi podstawowemu – 2 [fizyczne]",
+        "Obrażenia": "równe atakowi podstawowemu – 2 [fizyczne",
         "Koszt": "4 Energii",
-        "Zasięg": "10 j.",
+        "Zasięg": "10 j. Zasięg (efektu): 5j.",
         "Zasięg (efektu)": "5j.",
         "Czas działania": "2 tury",
         "Szansa": "pewne"
@@ -1547,13 +1570,13 @@
       "name": "Kopnięcie jak Latający Smok",
       "page": 307,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Skaczesz z nogą wysuniętą do przodu, przemieszczając się na ogromny dystans i zadając obrażenia wszystkim po drodze. Jeśli zdolność ta trafi krytycznie, regeneruje 1 punkt Energii za każdy trafiony cel. Nie generuje Ataków Okazji. Zdolności można zarówno unikać jak i parować. Typ: translokacja, uderzenie, przeszycie Obrażenia: 1d10+1/20 AGY [fizyczne] Czas rzucania: 0,5 tury Koszt: 6 Energii Zasięg: 4+1/10 AGY Szansa: „Sztuki Walki”",
+      "text": "Skaczesz z nogą wysuniętą do przodu, przemieszczając się na ogromny dystans i zadając obrażenia wszystkim po drodze. Jeśli zdolność ta trafi krytycznie, regeneruje 1 punkt Energii za każdy trafiony cel. Nie generuje Ataków Okazji. Zdolności można zarówno unikać jak i parować.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
       "fields": {
         "Typ": "translokacja, uderzenie, przeszycie",
-        "Obrażenia": "1d10+1/20 AGY [fizyczne]",
+        "Obrażenia": "1d10+1/20 AGY [fizyczne",
         "Czas rzucania": "0,5 tury",
         "Koszt": "6 Energii",
         "Zasięg": "4+1/10 AGY",
@@ -1577,7 +1600,7 @@
       "name": "Połączenie Duszy",
       "page": 307,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "Twoja broń zyskuje połączenie z twoją duszą. W momencie wykupienia tej zdolności wybierz jedną z poniższych esencji, która przeniknie z twojego wnętrza i zasili broń. Dodatkowo możesz dematerializować i materializować swoją broń jako darmową akcję [raz na turę]. Możesz złączyć z duszą maksymalnie 3 bronie na raz. Połączenie broni z duszą wymaga medytacji i zajmuje co najmniej 30 minut. Jeśli nie korzystasz z żadnej broni, twoje nieuzbrojone ataki czerpią korzyści z wybranego efektu.  Cień: zwiększa szansę na sukces ataku podstawowego o 5. ataki podstawowe zmniejszają skuteczność leczenia otrzymywanego przez cel do końca kolejnej tury Mnicha o 2.  Ogień: pierwsze trafienie atakiem podstawowym w turze zada celowi obrażenia zwiększone o d4.  Woda: cel trafiony atakiem [wykonano rzut na obrażenia] zostaje spowolniony [2,1]. Dodatkowo, trafienia krytyczne twoich ataków podstawowych przywracają Ci 2 Energii.  Wiatr: akcja „Celowanie” staje się akcją darmową, którą można wykonać raz na turę. Trafienie krytyczne atakiem podstawowym sprawia, że możesz przemieścić się o 1+1/20 SPT j. w wybranym kierunku [generuje ataki okazji].  Ziemia: niweluje efekty „Pecha” przy rzutach 96-100. Wciąż liczą się jako niepowodzenie.  Błyskawica: trafienia krytyczne twoich ataków wywołują wiązkę błyskawic, która zada celowi 1d4+1 obrażeń przebijających [Błyskawica] i przeskoczy na maksymalnie 2 inne cele w zasięgu 3+1/20 SPT j. od celu ataku.  Światło: ataki podstawowe nakładają na swoje cele ładunek „Światła”. Póki znajduje się on na celu, szansa na sukces akcji ofensywnych twoich sojuszników [nie Mnicha] w ten cel wzrasta o 10. Kiedy istota otrzyma obrażenia od istoty innej niż Mnich, ładunek ulegnie detonacji i znika. Detonacja ładunku zadaje d4 prawdziwych obrażeń.",
+      "text": "Twoja broń zyskuje połączenie z twoją duszą. W momencie wykupienia tej zdolności wybierz jedną z poniższych esencji, która przeniknie z twojego wnętrza i zasili broń. Dodatkowo możesz dematerializować i materializować swoją broń jako darmową akcję [raz na turę]. Możesz złączyć z duszą maksymalnie 3 bronie na raz. Połączenie broni z duszą wymaga medytacji i zajmuje co najmniej 30 minut. Jeśli nie korzystasz z żadnej broni, twoje nieuzbrojone ataki czerpią korzyści z wybranego efektu.\n- Cień: zwiększa szansę na sukces ataku podstawowego o 5. ataki podstawowe zmniejszają skuteczność leczenia otrzymywanego przez cel do końca kolejnej tury Mnicha o 2.\n- Ogień: pierwsze trafienie atakiem podstawowym w turze zada celowi obrażenia zwiększone o d4.\n- Woda: cel trafiony atakiem [wykonano rzut na obrażenia] zostaje spowolniony [2,1]. Dodatkowo, trafienia krytyczne twoich ataków podstawowych przywracają Ci 2 Energii.\n- Wiatr: akcja „Celowanie” staje się akcją darmową, którą można wykonać raz na turę. Trafienie krytyczne atakiem podstawowym sprawia, że możesz przemieścić się o 1+1/20 SPT j. w wybranym kierunku [generuje ataki okazji].\n- Ziemia: niweluje efekty „Pecha” przy rzutach 96-100. Wciąż liczą się jako niepowodzenie.\n- Błyskawica: trafienia krytyczne twoich ataków wywołują wiązkę błyskawic, która zada celowi 1d4+1 obrażeń przebijających [Błyskawica] i przeskoczy na maksymalnie 2 inne cele w zasięgu 3+1/20 SPT j. od celu ataku.\n- Światło: ataki podstawowe nakładają na swoje cele ładunek „Światła”. Póki znajduje się on na celu, szansa na sukces akcji ofensywnych twoich sojuszników [nie Mnicha] w ten cel wzrasta o 10. Kiedy istota otrzyma obrażenia od istoty innej niż Mnich, ładunek ulegnie detonacji i znika. Detonacja ładunku zadaje d4 prawdziwych obrażeń.",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 3
@@ -1599,7 +1622,7 @@
       "name": "Złamanie Limitu: Prędkość",
       "page": 307,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "„Złamanie Limitu”!] Na 2 tury [wliczając obecną] zyskujesz możliwość powtarzania akcji tego samego typu. W tym czasie, możesz użyć jednej akcji „Ruch” na turę jako akcji darmowej. Można użyć raz na 4 tury. Typ: wzmocnienie Czas rzucania: darmowe Koszt: 4 Energii, 3 Kondycji Szansa: pewne",
+      "text": "„Złamanie Limitu”!] Na 2 tury [wliczając obecną] zyskujesz możliwość powtarzania akcji tego samego typu. W tym czasie, możesz użyć jednej akcji „Ruch” na turę jako akcji darmowej. Można użyć raz na 4 tury.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 3,
@@ -1616,7 +1639,7 @@
       "name": "Złamanie Limitu: Pięści Smoka",
       "page": 308,
       "parentId": "abilitySchool:chodzacy_po_wietrze",
-      "text": "„Złamanie Limitu”!] Na 3 tury [wliczając obecną] twoje zdolności wymagające wolnej ręki oraz ataki podstawowe zadają dodatkowo 1d6+1 obrażeń prawdziwych [Ogień] w stożku za celem (nie wliczając celu). Efekt może aktywować się raz na turę. Podczas trwania zdolności, trafienie krytyczne akcji ofensywnej podwaja te obrażenia i skraca czas odnowienia \"Ognistej Pięści\" o dodatkową turę. Można użyć raz na 10 tur. Typ: wzmocnienie, prawdziwe Czas rzucania: darmowe Koszt: 3 Energii, 2 kondycji Szansa: pewne",
+      "text": "„Złamanie Limitu”!] Na 3 tury [wliczając obecną] twoje zdolności wymagające wolnej ręki oraz ataki podstawowe zadają dodatkowo 1d6+1 obrażeń prawdziwych [Ogień] w stożku za celem (nie wliczając celu). Efekt może aktywować się raz na turę. Podczas trwania zdolności, trafienie krytyczne akcji ofensywnej podwaja te obrażenia i skraca czas odnowienia \"Ognistej Pięści\" o dodatkową turę. Można użyć raz na 10 tur.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -1642,7 +1665,7 @@
       "name": "Chmurka",
       "page": 309,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Przywołujesz Chmurkę, na której możesz przemieszczać się równolegle do podłoża lub powoli opadać. Niweluje ona obrażenia od upadku, jeśli jest użyta na czas. Można próbować użyć raz na turę. Można użyć będąc powalonym. Typ: przywołanie, translokacja Czas rzucania: darmowe Koszt: 1 Energii na turę użytkowania Szansa: UM + 10 Szansa: 91%",
+      "text": "Przywołujesz Chmurkę, na której możesz przemieszczać się równolegle do podłoża lub powoli opadać. Niweluje ona obrażenia od upadku, jeśli jest użyta na czas. Można próbować użyć raz na turę. Można użyć będąc powalonym.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -1658,7 +1681,7 @@
       "name": "Detoks",
       "page": 309,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Usuwa z sojusznika w zwarciu 1 wybrany negatywny efekt magiczny i przywraca mu część Życia. Typ: dotyk, oczyszczenie Wartość leczenia: 1d6+1/20 SPT Czas rzucania: 0,5 tury Koszt: 3 Energii Szansa: UM + 15",
+      "text": "Usuwa z sojusznika w zwarciu 1 wybrany negatywny efekt magiczny i przywraca mu część Życia.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -1675,7 +1698,7 @@
       "name": "Jedność z wiatrem",
       "page": 309,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Możesz kontrolować ruchy wiatru. Masz możliwość wytwarzania podmuchów, które mogą przewrócić przedmiot lub istotę o masie do SPT kilogramów lub porwać i ponieść w miejsce wybrane przez Mnicha przedmiot/istotę o masie do 1/4 SPT kilogramów. Istoty mogą wykonywać rzut na Wytrzymałość+15-SPT Mnicha, by oprzeć się Podmuchowi. Dodatkowo zdolności można użyć by osłabić podmuch naturalnego wiatru. Typ: natychmiastowe, powalenie Czas rzucania: 1 tura Koszt: 1 Energii Zasięg: 12+1/20 PER Szansa: UM+15",
+      "text": "Możesz kontrolować ruchy wiatru. Masz możliwość wytwarzania podmuchów, które mogą przewrócić przedmiot lub istotę o masie do SPT kilogramów lub porwać i ponieść w miejsce wybrane przez Mnicha przedmiot/istotę o masie do 1/4 SPT kilogramów. Istoty mogą wykonywać rzut na Wytrzymałość+15-SPT Mnicha, by oprzeć się Podmuchowi. Dodatkowo zdolności można użyć by osłabić podmuch naturalnego wiatru.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -1692,7 +1715,7 @@
       "name": "Mgła Wojny",
       "page": 309,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Tworzy mur mgły, który zapewnia Ukrycie magiczne istotom, o ile znajdują się w jej obszarze. Mgła utrzymuje się 3 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). Można użyć raz na 4 tury. Typ: natychmiastowe, obszarowe (4) Czas rzucania: 1 tura Zasięg: 8+1/20 PER Koszt: 4 Energii Szansa: UM + 5",
+      "text": "Tworzy mur mgły, który zapewnia Ukrycie magiczne istotom, o ile znajdują się w jej obszarze. Mgła utrzymuje się 3 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). Można użyć raz na 4 tury.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -1709,7 +1732,7 @@
       "name": "Odnawiająca Mgła",
       "page": 309,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Przywraca wszystkim sojusznikom na obszarze brakujące punkty Życia. Daje im 1 Punkt Pancerza na okres 1 tury [do początku kolejnej tury Mnicha]. Typ: natychmiastowe, obszarowe (3) Wartość leczenia: 1d6+1/20 SPT Czas rzucania: 0,5 tury Zasięg: 6+1/20 PER Koszt: 3 Energii Szansa: UM + 5",
+      "text": "Przywraca wszystkim sojusznikom na obszarze brakujące punkty Życia. Daje im 1 Punkt Pancerza na okres 1 tury [do początku kolejnej tury Mnicha].",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -1727,12 +1750,12 @@
       "name": "Pocisk Fali",
       "page": 309,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Wysyłasz we wroga w zasięgu pocisk energii z otaczającego Cię świata, która przenika obronę, zadając obrażenia prawdziwe. Typ: pocisk, prawdziwe Obrażenia: 1d4+1/20 SPT [Natura] Czas rzucania: 1 tura Koszt: 1 Energii Zasięg: 8+1/20 SPT Szansa: UM + 5",
+      "text": "Wysyłasz we wroga w zasięgu pocisk energii z otaczającego Cię świata, która przenika obronę, zadając obrażenia prawdziwe.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "pocisk, prawdziwe",
-        "Obrażenia": "1d4+1/20 SPT [Natura]",
+        "Obrażenia": "1d4+1/20 SPT [Natura",
         "Czas rzucania": "1 tura",
         "Koszt": "1 Energii",
         "Zasięg": "8+1/20 SPT",
@@ -1745,7 +1768,7 @@
       "name": "Ki otoczenia",
       "page": 310,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Skupiasz się na otaczającym Cię świecie, wykrywając Energii Ki wszystkich pobliskich istot. Twoja szansa na trafienie krytyczne wzrasta do końca kolejnej tury o 1/10 SPT. Dodatkowo może mieć dodatkowe właściwości:  Jeśli posiadasz „Wyczucie Aury (3)”: automatycznie wykrywa wszystkie istoty [włącznie z Ukrytymi] w promieniu 10+1/20 SPT jednostek [nie działa na Konstrukty, ale działa na Nieumarłych].  Jeśli posiadasz zdolność „Precyzja Cięcia”: automatycznie wykonujesz akcję „Celowanie” jako darmową. Typ: wzmocnienie Czas rzucania: 0,5 tury Koszt: 2 Energii Szansa: UM+10",
+      "text": "Skupiasz się na otaczającym Cię świecie, wykrywając Energii Ki wszystkich pobliskich istot. Twoja szansa na trafienie krytyczne wzrasta do końca kolejnej tury o 1/10 SPT. Dodatkowo może mieć dodatkowe właściwości:\n- Jeśli posiadasz „Wyczucie Aury (3)”: automatycznie wykrywa wszystkie istoty [włącznie z Ukrytymi] w promieniu 10+1/20 SPT jednostek [nie działa na Konstrukty, ale działa na Nieumarłych].\n- Jeśli posiadasz zdolność „Precyzja Cięcia”: automatycznie wykonujesz akcję „Celowanie” jako darmową.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -1771,19 +1794,21 @@
       "name": "Medytacja",
       "page": 310,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "[Brak kosztu PU; Wymagania: umiejętność bitewna „Koncentracja (1)”, SPT ≥ 30] Wyciszasz swoje myśli, oczyszczasz swój umysł. W zamian za godzinę czasu i przygotowanie, zmniejszasz swój poziom Szaleństwa. Można użyć alternatywnie w ciągu 15 minut, jednak wówczas szansa na sukces równa jest „Koncentracji” + 30. Typ: wzmocnienie Czas rzucania: 15 minut / 1 godzina Redukcja Szaleństwa: 1d4 Koszt: 2 Punkty Przygotowania Szansa: „Koncentracja” + 30 / pewne",
+      "text": "Wyciszasz swoje myśli, oczyszczasz swój umysł. W zamian za godzinę czasu i przygotowanie, zmniejszasz swój poziom Szaleństwa. Można użyć alternatywnie w ciągu 15 minut, jednak wówczas szansa na sukces równa jest „Koncentracji” + 30.",
       "activation": "aktywna",
       "circle": 1,
       "requirements": [
+        "umiejętność bitewna „Koncentracja (1)”, SPT ≥ 30",
         "umiejętność bitewna „Koncentracja (1)”, SPT ≥ 30"
       ],
       "fields": {
         "Typ": "wzmocnienie",
-        "Czas rzucania": "15 minut / 1 godzina",
+        "Czas rzucania": "15 minut / 1 godzina Redukcja Szaleństwa: 1d4",
         "Redukcja Szaleństwa": "1d4",
         "Koszt": "2 Punkty Przygotowania",
         "Szansa": "„Koncentracja” + 30 / pewne"
-      }
+      },
+      "puCost": 0
     },
     {
       "id": "ability:tkanie_mgiel:nauki_klasztorne",
@@ -1801,7 +1826,7 @@
       "name": "Pieśń Chi-Ji",
       "page": 310,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Przywołujesz świetlistą mgłę, która zdaje się być przesiąknięta słowami odległej pieśni. W trakcie każdej z kolejnych swoich tur, Mnich może przesunąć chmurę mgły o maksymalnie 3 j. (jako akcja darmowa, jednak o koszcie 1 punktu Energii). Chmura wpływa na istoty na swoim obszarze – na koniec każdej tury Mnicha, Jego sojusznicy na obszarze zyskują efekt „Pieśń Nadziei” na okres 3 kolejnych tur (celu), natomiast wrogowie wykonują darmowy test na Koncentrację – jeśli go nie zdadzą, zyskują efekt „Uspokajająca Pieśń” na 1 turę. Świetlista mgła utrzymuje się przez 3 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). „Pieśń Nadziei” – jeśli szansa na reakcję celu wynosi mniej niż 30+1/5 SPT (Mnicha) %, jest ona zrównywana z powyższą wartością. Na początku swojej tury cel zostaje uzdrowiony o 1d4 punktów Życia. „Uspokajająca Pieśń” – szansa na sukces akcji ofensywnych istoty spada o 10+1/5 SPT (Mnicha), a jej szansa na trafienie krytyczne o 4%. Typ: natychmiastowe, obszarowe (3) Czas rzucania: 0,5 tury Zasięg: 12+1/20 PER Koszt: 5 Energii Szansa: UM + 10",
+      "text": "Przywołujesz świetlistą mgłę, która zdaje się być przesiąknięta słowami odległej pieśni. W trakcie każdej z kolejnych swoich tur, Mnich może przesunąć chmurę mgły o maksymalnie 3 j. (jako akcja darmowa, jednak o koszcie 1 punktu Energii). Chmura wpływa na istoty na swoim obszarze – na koniec każdej tury Mnicha, Jego sojusznicy na obszarze zyskują efekt „Pieśń Nadziei” na okres 3 kolejnych tur (celu), natomiast wrogowie wykonują darmowy test na Koncentrację – jeśli go nie zdadzą, zyskują efekt „Uspokajająca Pieśń” na 1 turę. Świetlista mgła utrzymuje się przez 3 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). „Pieśń Nadziei” – jeśli szansa na reakcję celu wynosi mniej niż 30+1/5 SPT (Mnicha) %, jest ona zrównywana z powyższą wartością. Na początku swojej tury cel zostaje uzdrowiony o 1d4 punktów Życia. „Uspokajająca Pieśń” – szansa na sukces akcji ofensywnych istoty spada o 10+1/5 SPT (Mnicha), a jej szansa na trafienie krytyczne o 4%.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -1818,14 +1843,14 @@
       "name": "Statuetka Jadeitowego Smoka",
       "page": 310,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Przywołujesz statuetkę przepełnioną Energią Ki. Za każdym razem, gdy uleczysz statuetkę, uleczy ona wszystkich pobliskich sojuszników za taką samą wartość. Statuetka jest średnia i ma 8 Życia. Można kontrolować jednocześnie maksymalnie 1 statuetkę (dowolnego rodzaju). Typ: przywołanie Czas rzucania: 0,5 tury Koszt: 4 Energii Zasięg: 10 j. Zasięg leczenia (efekt): 5 Czas działania: 2 tury (od kolejnej tury Mnicha) Szansa: pewne",
+      "text": "Przywołujesz statuetkę przepełnioną Energią Ki. Za każdym razem, gdy uleczysz statuetkę, uleczy ona wszystkich pobliskich sojuszników za taką samą wartość. Statuetka jest średnia i ma 8 Życia. Można kontrolować jednocześnie maksymalnie 1 statuetkę (dowolnego rodzaju).",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "przywołanie",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
-        "Zasięg": "10 j.",
+        "Zasięg": "10 j. Zasięg leczenia (efekt): 5",
         "Zasięg leczenia (efekt)": "5",
         "Czas działania": "2 tury (od kolejnej tury Mnicha)",
         "Szansa": "pewne"
@@ -1837,7 +1862,7 @@
       "name": "Dłoń Nieba, Stopa Ziemi",
       "page": 311,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Otaczasz sojusznika mistyczną Energią. Jeżeli jego Życie spadnie do 0 w czasie działania zdolności (nawet jeśli obrażenia były ogromne i cel zginie), jego Życie zostanie ustawione na 1. Czas utrzymywania się efektu to 2 tury celu. Wrogowie wyczuwają ten efekt, jeśli mają „Wyczucie Aury (3)”. Typ: wzmocnienie Czas rzucania: 1 tura Koszt: 5 Energii Zasięg: 10+1/20 SPT Szansa: UM",
+      "text": "Otaczasz sojusznika mistyczną Energią. Jeżeli jego Życie spadnie do 0 w czasie działania zdolności (nawet jeśli obrażenia były ogromne i cel zginie), jego Życie zostanie ustawione na 1. Czas utrzymywania się efektu to 2 tury celu. Wrogowie wyczuwają ten efekt, jeśli mają „Wyczucie Aury (3)”.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -1855,7 +1880,7 @@
       "name": "Kokon życia",
       "page": 311,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Otaczasz sojusznika (nie siebie) warstwą Życiodajnej mgły, która chroni przed wszelką szkodą. Sojusznik nie może być celem akcji ofensywnych i objęty jest Osłoną o wartości 5 x SPT do zakończenia trwania zdolności. Postać ta nie może wykonywać żadnych akcji, jak również nie może zostać celem efektów akcji innych istot. Efekt trwa do początku kolejnej tury Mnicha. Po wyjściu z „Kokonu Życia” cel zostaje uleczony o połowę brakującego mu Życia. Wartość uzdrowienia nie może przekroczyć SPT rzucającego. Można użyć raz na 4 tury. Typ: pocisk, osłona Czas rzucania: 0,5 tury Koszt: 5 Energii Zasięg: 10 Szansa: UM",
+      "text": "Otaczasz sojusznika (nie siebie) warstwą Życiodajnej mgły, która chroni przed wszelką szkodą. Sojusznik nie może być celem akcji ofensywnych i objęty jest Osłoną o wartości 5 x SPT do zakończenia trwania zdolności. Postać ta nie może wykonywać żadnych akcji, jak również nie może zostać celem efektów akcji innych istot. Efekt trwa do początku kolejnej tury Mnicha. Po wyjściu z „Kokonu Życia” cel zostaje uleczony o połowę brakującego mu Życia. Wartość uzdrowienia nie może przekroczyć SPT rzucającego. Można użyć raz na 4 tury.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
@@ -1872,10 +1897,12 @@
       "name": "Lot wśród chmur",
       "page": 311,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "[Wymagania: umiejętności Jeździectwo (3), Sztuka Magiczna (3), zdolność „Chmurka”] Przy pomocy „Chmurki” możesz przemieszczać się w dowolnym kierunku.",
+      "text": "Przy pomocy „Chmurki” możesz przemieszczać się w dowolnym kierunku.",
       "activation": "pasywna",
       "circle": 3,
       "requirements": [
+        "umiejętności Jeździectwo (3), Sztuka Magiczna (3), zdolność „Chmurka”",
+        "umiejętności Jeździectwo (3), Sztuka Magiczna (3), zdolność „Chmurka”",
         "umiejętności Jeździectwo (3), Sztuka Magiczna (3), zdolność „Chmurka”"
       ]
     },
@@ -1885,7 +1912,7 @@
       "name": "Odpędzenie Szkody",
       "page": 311,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Otaczasz siebie i sojuszników na obszarze Mgłami, które zapewniają im Ochronę, która zmniejsza szansę wrogów na trafienie ich swoimi atakami, strzałami i pociskami. Efekt utrzymuje się przez 2 tury. Typ: wzmocnienie, ochrona (10+1/10 SPT), obszarowe (5) Koszt: 5 Energii Czas rzucania: 0,5 tury Zasięg: 7+1/20 PER Szansa: UM",
+      "text": "Otaczasz siebie i sojuszników na obszarze Mgłami, które zapewniają im Ochronę, która zmniejsza szansę wrogów na trafienie ich swoimi atakami, strzałami i pociskami. Efekt utrzymuje się przez 2 tury.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -1903,7 +1930,7 @@
       "name": "Odrodzenie Smoka, Przyczajone Szczęście",
       "page": 311,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "Bliskość z Chi Świata zbliża Cię do świata duchów. Zdolność ma 2 zastosowania:  Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, należy użyć 1 Kryształu Magicznego jako katalizatora.  Rytuał Większego Oczyszczenia – Mnich koncentruje otaczającą Energię Ki, by przywrócić wewnętrzną równowagę otaczajacego Świata. Mnich może objąć 1/15 SPT istot w zasięgu do 10 j. efektem większego oczyszczenia (można objąć siebie). Mnich wykonuje rzut UM z karą -10 przeciwko UM istoty, która nałożyła większą klatwę – jeśli osiągnie większą ilość stopni sukcesu, efekt większej klątwy zostaje oczyszczony. Istota może wybrać, by skupić swoje siły duchowe na mniejszej ilości celów – za każdy potencjalny cel, którego nie obejmuje, zyskuje bonus +10 wobec pozostałych celów tej zdolności. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego. Typ: natychmiastowe/przywołanie, dotyk Czas rzucania: 10 minut Koszt: 8 Energii Szansa: pewne",
+      "text": "Bliskość z Chi Świata zbliża Cię do świata duchów. Zdolność ma 2 zastosowania:\n- Przywrócenie – istota, która zmarła nie wcześniej niż 1 godzinę temu, ma możliwość powrotu do Życia [jeśli jej dusza jest do tego chętna] – musisz znajdować się przy ciele zmarłego. Istota powraca z 1 punktem Życia i ma karę -10 na sukces wszystkich akcji na okres kolejnej doby. Aby wykonać Przywrócenie, należy użyć 1 Kryształu Magicznego jako katalizatora.\n- Rytuał Większego Oczyszczenia – Mnich koncentruje otaczającą Energię Ki, by przywrócić wewnętrzną równowagę otaczajacego Świata. Mnich może objąć 1/15 SPT istot w zasięgu do 10 j. efektem większego oczyszczenia (można objąć siebie). Mnich wykonuje rzut UM z karą -10 przeciwko UM istoty, która nałożyła większą klatwę – jeśli osiągnie większą ilość stopni sukcesu, efekt większej klątwy zostaje oczyszczony. Istota może wybrać, by skupić swoje siły duchowe na mniejszej ilości celów – za każdy potencjalny cel, którego nie obejmuje, zyskuje bonus +10 wobec pozostałych celów tej zdolności. Użycie zdolności w ten sposób wymaga zużycia 1 Pyłu Magicznego.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -1931,7 +1958,7 @@
       "name": "Złamanie Limitu: Niebiańskie Mgły",
       "page": 312,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "„Złamanie Limitu”!] Na 3 tury [wliczając obecną] sprawiasz, że pierwsze użycie w turze jednej z następujących zdolności: „Odnawiająca Mgła”, „Detoks” „Pieśń Chi-Ji” lub „Odpędzenie Szkody”, będzie akcją darmową z kosztem Energii zredukowanym o 1 punkt. Można użyć raz na 10 tur. Typ: wzmocnienie Czas rzucania: darmowe Koszt: 2 Energii, 4 Kondycji Szansa: pewne",
+      "text": "„Złamanie Limitu”!] Na 3 tury [wliczając obecną] sprawiasz, że pierwsze użycie w turze jednej z następujących zdolności: „Odnawiająca Mgła”, „Detoks” „Pieśń Chi-Ji” lub „Odpędzenie Szkody”, będzie akcją darmową z kosztem Energii zredukowanym o 1 punkt. Można użyć raz na 10 tur.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -1948,18 +1975,20 @@
       "name": "Złamanie Limitu: Rzeźbiarz Mirażu",
       "page": 312,
       "parentId": "abilitySchool:tkanie_mgiel",
-      "text": "„Złamanie Limitu”!] [Wymagania: „Statuetka Jadeitowego Smoka”] Sprawiasz, że twoja kolejna „Statuetka Jadeitowego Smoka” posiadać będzie dodatkowo 12 Życia i 2 Pancerza, a jej użycie będzie akcją darmową. Jej zasięg leczenia, wartość leczenia oraz czas działania będą zwiększone o 2. Ponadto, tak wzmocniona Statuetka Jadeitowego Smoka nie będzie liczyć się do limitu przywołanych pozostałych statuetek. Można użyć raz na 4 tury. Typ: wzmocnienie Czas rzucania: darmowe Koszt: 2 Energii, 3 Kondycji Szansa: pewne",
+      "text": "„Złamanie Limitu”!]",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
       "requirements": [
+        "!nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”",
         "„Statuetka Jadeitowego Smoka”"
       ],
       "fields": {
         "Typ": "wzmocnienie",
         "Czas rzucania": "darmowe",
         "Koszt": "2 Energii, 3 Kondycji",
-        "Szansa": "pewne"
+        "Szansa": "pewne",
+        "Wymagania": "„Statuetka Jadeitowego Smoka”] Sprawiasz, że twoja kolejna „Statuetka Jadeitowego Smoka” posiadać będzie dodatkowo 12 Życia i 2 Pancerza, a jej użycie będzie akcją darmową. Jej zasięg leczenia, wartość leczenia oraz czas działania będą zwiększone o 2. Ponadto, tak wzmocniona Statuetka Jadeitowego Smoka nie będzie liczyć się do limitu przywołanych pozostałych statuetek. Można użyć raz na 4 tury."
       }
     },
     {
@@ -1977,13 +2006,13 @@
       "name": "Antałek",
       "page": 313,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "Pasywna: Na plecach możesz nosić Antałek wypełniony najwybitniejszymi trunkami. Zaczerpnięcie z Antałka jest możliwe nawet, jeśli ręce Mnicha są zajęte. Aktywna: Mnich pije ze swojego Antałka, zapewniając sobie osłonę. Co trzecie użycie tej zdolności w okresie krótszym niż 10 minut wywołuje test na „Mocną Głowę”. Osłona utrzymuje się przez 2 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). Ponowne użycie „Antałka” w tym okresie powoduje zastąpienie starej osłony nową. Typ: inne, osłona Wartość osłony: 2d4 + 1/15 STA Koszt: 1 Energii, 0,25 litra gorzałki Czas rzucania: 0,5 tury Szansa: pewne",
+      "text": "Pasywna: Na plecach możesz nosić Antałek wypełniony najwybitniejszymi trunkami. Zaczerpnięcie z Antałka jest możliwe nawet, jeśli ręce Mnicha są zajęte. Aktywna: Mnich pije ze swojego Antałka, zapewniając sobie osłonę. Co trzecie użycie tej zdolności w okresie krótszym niż 10 minut wywołuje test na „Mocną Głowę”. Osłona utrzymuje się przez 2 tury (licząc od kolejnej tury Mnicha, do końca ostatniej tury). Ponowne użycie „Antałka” w tym okresie powoduje zastąpienie starej osłony nową.",
       "activation": "pasywna/aktywna",
       "circle": 1,
       "fields": {
         "Pasywna": "Na plecach możesz nosić Antałek wypełniony najwybitniejszymi trunkami. Zaczerpnięcie z Antałka",
         "Aktywna": "Mnich pije ze swojego Antałka, zapewniając sobie osłonę. Co trzecie użycie tej zdolności w okresie",
-        "Typ": "inne, osłona",
+        "Typ": "inne, osłona Wartość osłony: 2d4 + 1/15 STA",
         "Wartość osłony": "2d4 + 1/15 STA",
         "Koszt": "1 Energii, 0,25 litra gorzałki",
         "Czas rzucania": "0,5 tury",
@@ -2006,12 +2035,12 @@
       "name": "Cios „Gasimy Światło”",
       "page": 313,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "Wzmacniasz siłę kolejnego ciosu swoją masą. Ma on szansę ogłuszyć cel. Wymaga korzystania z kostura, maczugi lub broni drzewcowej. Typ: uderzenie, ogłuszenie (0) Obrażenia: obrażenia broni + 1/20 STA [fizyczne] Czas rzucania: 0,5 Tury Koszt: 3 Energii Szansa: WS + MBB",
+      "text": "Wzmacniasz siłę kolejnego ciosu swoją masą. Ma on szansę ogłuszyć cel. Wymaga korzystania z kostura, maczugi lub broni drzewcowej.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
         "Typ": "uderzenie, ogłuszenie (0)",
-        "Obrażenia": "obrażenia broni + 1/20 STA [fizyczne]",
+        "Obrażenia": "obrażenia broni + 1/20 STA [fizyczne",
         "Czas rzucania": "0,5 Tury",
         "Koszt": "3 Energii",
         "Szansa": "WS + MBB"
@@ -2033,12 +2062,14 @@
       "name": "Mityczna głowa",
       "page": 313,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "[Brak kosztu PU; Wymagania: STA >= 40] Logiczne ilości trunku nie wpływają już negatywnie na Gorzelnika. Najpotężniejsze trunki natomiast lub absurdalna ilość słabszych, cały czas mogą wpływać na niego niekorzystnie, jednak wyniki rzutów na ich skutek są zmniejszone o 20. Od teraz, co czwarte (nie co trzecie) użycie „Antałka” w okresie 10 minut, powoduje test na „Mocną Głowę”.",
+      "text": "Logiczne ilości trunku nie wpływają już negatywnie na Gorzelnika. Najpotężniejsze trunki natomiast lub absurdalna ilość słabszych, cały czas mogą wpływać na niego niekorzystnie, jednak wyniki rzutów na ich skutek są zmniejszone o 20. Od teraz, co czwarte (nie co trzecie) użycie „Antałka” w okresie 10 minut, powoduje test na „Mocną Głowę”.",
       "activation": "pasywna",
       "circle": 1,
       "requirements": [
+        "STA >= 40",
         "STA >= 40"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:gorzelnik:nie_odplywamy",
@@ -2056,10 +2087,12 @@
       "name": "Ognisty Oddech",
       "page": 313,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "[Wymagania: zdolność „Antałek”] Wypijasz ognisty trunek, po czym zioniesz płomieniami we wrogów. Typ: pocisk, stożek Obrażenia: 1d6 + 1/20 STA [Ogień] (podwójne w przypadku celów spowolnionych gorzałką) Czas rzucania: 0,5 tury Koszt: 3 Energii, 0,15 litra gorzałki Szansa: UM + 10",
+      "text": "Wypijasz ognisty trunek, po czym zioniesz płomieniami we wrogów.",
       "activation": "aktywna",
       "circle": 1,
       "requirements": [
+        "zdolność „Antałek”",
+        "zdolność „Antałek”",
         "zdolność „Antałek”"
       ],
       "fields": {
@@ -2076,10 +2109,12 @@
       "name": "Oplucie Gorzałką",
       "page": 313,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "[Wymagania: zdolność „Antałek”] Pijesz część swojego trunku i opluwasz nim obszar. Oblani wrogowie są spowolnieni gorzałką na 2 tury. Typ: pocisk, obszarowe (3), spowolnienie (2,2) Czas rzucania: 0,5 tury Zasięg: 6 Koszt: 1 Energii, 0,2 litra gorzałki Szansa: UM + 15",
+      "text": "Pijesz część swojego trunku i opluwasz nim obszar. Oblani wrogowie są spowolnieni gorzałką na 2 tury.",
       "activation": "aktywna",
       "circle": 1,
       "requirements": [
+        "zdolność „Antałek”",
+        "zdolność „Antałek”",
         "zdolność „Antałek”"
       ],
       "fields": {
@@ -2106,12 +2141,14 @@
       "name": "Niekończący się Antałek",
       "page": 314,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "[Brak kosztu PU; Wymagania: SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”] W antałku Gorzelnika nigdy nie zabraknie dla niego trunku. Działa tylko, gdy pije się bezpośrednio z antałka, nie można przelewać ani magazynować alkoholu poza nim.",
+      "text": "W antałku Gorzelnika nigdy nie zabraknie dla niego trunku. Działa tylko, gdy pije się bezpośrednio z antałka, nie można przelewać ani magazynować alkoholu poza nim.",
       "activation": "pasywna",
       "circle": 3,
       "requirements": [
+        "SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”",
         "SPT >= 30, zdolność „Antałek”, umiejętność bitewna „Koncentracja (3)”"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:gorzelnik:obrot_na_druga_nozke",
@@ -2119,12 +2156,12 @@
       "name": "Obrót na drugą nóżkę",
       "page": 314,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "Uderza wszystkich pobliskich wrogów pociskami Energii, odsuwa ich od siebie o 1 jednostkę [jeśli rozmiar istot jest duży lub mniejszy]. Ma szansę na ogłuszenie celu. Typ: pocisk, rozbłysk, ogłuszenie (-10) Obrażenia: 1d4 + 1/10 STA [Natura] Koszt: 4 Energii Czas rzucania: 0,5 tury Szansa: UM + 10",
+      "text": "Uderza wszystkich pobliskich wrogów pociskami Energii, odsuwa ich od siebie o 1 jednostkę [jeśli rozmiar istot jest duży lub mniejszy]. Ma szansę na ogłuszenie celu.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "pocisk, rozbłysk, ogłuszenie (-10)",
-        "Obrażenia": "1d4 + 1/10 STA [Natura]",
+        "Obrażenia": "1d4 + 1/10 STA [Natura",
         "Koszt": "4 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM + 10"
@@ -2156,14 +2193,14 @@
       "name": "Statuetka Czarnego Wołu",
       "page": 314,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "Przywołujesz statuetkę przepełnioną energią Ki. Statuetka zwiększa pancerz sojuszników w zasięgu o 1 i oraz zapewnia +10 do „Wytrzymałości” i „Koncentracji”. Statuetka jest średnia, ma 10 Życia i 3 Pancerza. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju). Typ: przywołanie Czas rzucania: 0,5 tury Koszt: 4 Energii Zasięg: 10 j. Zasięg (efektu): 5 j. Czas działania: 2 tury Szansa: pewne",
+      "text": "Przywołujesz statuetkę przepełnioną energią Ki. Statuetka zwiększa pancerz sojuszników w zasięgu o 1 i oraz zapewnia +10 do „Wytrzymałości” i „Koncentracji”. Statuetka jest średnia, ma 10 Życia i 3 Pancerza. Można kontrolować jednocześnie maksymalnie jedną statuetkę (dowolnego rodzaju).",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
         "Typ": "przywołanie",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
-        "Zasięg": "10 j.",
+        "Zasięg": "10 j. Zasięg (efektu): 5 j.",
         "Zasięg (efektu)": "5 j.",
         "Czas działania": "2 tury",
         "Szansa": "pewne"
@@ -2186,14 +2223,16 @@
       "name": "Szybki Łyk",
       "page": 314,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "[Wymagania: zdolność „Antałek”] Zaczerpujesz pośpiesznie ze swojego Antałka. Zyskujesz niewielką osłonę do początku twojej kolejnej tury. Typ: wzmocnienie, osłona Wartość osłony: 1d4 + 1/20 STA Koszt: 1 Energii, 0,1 litra gorzałki, 1 kondycji Czas rzucania: darmowe Szansa: pewne",
+      "text": "Zaczerpujesz pośpiesznie ze swojego Antałka. Zyskujesz niewielką osłonę do początku twojej kolejnej tury.",
       "activation": "aktywna",
       "circle": 1,
       "requirements": [
+        "zdolność „Antałek”",
+        "zdolność „Antałek”",
         "zdolność „Antałek”"
       ],
       "fields": {
-        "Typ": "wzmocnienie, osłona",
+        "Typ": "wzmocnienie, osłona Wartość osłony: 1d4 + 1/20 STA",
         "Wartość osłony": "1d4 + 1/20 STA",
         "Koszt": "1 Energii, 0,1 litra gorzałki, 1 kondycji",
         "Czas rzucania": "darmowe",
@@ -2206,15 +2245,17 @@
       "name": "Trzep Przez Łeb!",
       "page": 314,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "[Wymagania: zdolność „Antałek”] Uderzasz wroga swoim antałkiem oraz oblewasz go swoim alkoholem, spowalniając go gorzałką. Obrażenia zwiększają się o +2 za każdy 1 litr alkoholu użytego z antałka w tej walce. [maksymalnie +6]. Typ: uderzenie, spowolnienie (2,2) Obrażenia: 1d6 + 1/20 STR + 1/20 STA [fizyczne] Koszt: 2 Energii, 0,15 litra gorzałki Czas rzucania: 0,5 tury Szansa: WS + MBB + 10",
+      "text": "Uderzasz wroga swoim antałkiem oraz oblewasz go swoim alkoholem, spowalniając go gorzałką. Obrażenia zwiększają się o +2 za każdy 1 litr alkoholu użytego z antałka w tej walce. [maksymalnie +6].",
       "activation": "aktywna",
       "circle": 2,
       "requirements": [
+        "zdolność „Antałek”",
+        "zdolność „Antałek”",
         "zdolność „Antałek”"
       ],
       "fields": {
         "Typ": "uderzenie, spowolnienie (2,2)",
-        "Obrażenia": "1d6 + 1/20 STR + 1/20 STA [fizyczne]",
+        "Obrażenia": "1d6 + 1/20 STR + 1/20 STA [fizyczne",
         "Koszt": "2 Energii, 0,15 litra gorzałki",
         "Czas rzucania": "0,5 tury",
         "Szansa": "WS + MBB + 10"
@@ -2237,12 +2278,14 @@
       "name": "Lotnik na podwójnym gazie",
       "page": 315,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "[Brak kosztu PU; Wymagania: STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”] Jeśli Mnich w ciągu ostatniej minuty był objęty osłoną wywołaną przez zdolności z księgi Gorzelnika, obrażenia od upadku zmniejszone są o połowę.",
+      "text": "Jeśli Mnich w ciągu ostatniej minuty był objęty osłoną wywołaną przez zdolności z księgi Gorzelnika, obrażenia od upadku zmniejszone są o połowę.",
       "activation": "pasywna",
       "circle": 3,
       "requirements": [
+        "STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”",
         "STA >= 40, zdolność „Antałek”, umiejętność bitewna „Wytrzymałość (2)”"
-      ]
+      ],
+      "puCost": 0
     },
     {
       "id": "ability:gorzelnik:napojenie",
@@ -2250,15 +2293,17 @@
       "name": "Napojenie",
       "page": 315,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "[Wymagania: zdolność „Antałek”] Unieruchamiasz przeciwnika i wlewasz w niego alkohol ze swojego antałka. Wybrany wróg musi wykonać test na „Mocną Głowę”. Kolejne użycia na tym samym celu powodują test na „Mocną Głowę” trudniejszy do zdania o 5, ale nie kumulują efektów – natomiast wyrzucenie efektu gorszego dla celu nadpisuje obecny. Jeśli wynik jest korzystniejszy dla celu, nic się nie dzieje. Cel musi być w stanie spożywać napoje, być istotą organiczną, oraz rozmiaru dużego lub mniejszego. Wróg zostaje spowolniony gorzałką. Typ: dotyk, spowolnienie [2,1] Czas rzucania: 1 tura Koszt: 2 Energii, 0,4 litra gorzałki Szansa: Sztuki Walki + 10",
+      "text": "Unieruchamiasz przeciwnika i wlewasz w niego alkohol ze swojego antałka. Wybrany wróg musi wykonać test na „Mocną Głowę”. Kolejne użycia na tym samym celu powodują test na „Mocną Głowę” trudniejszy do zdania o 5, ale nie kumulują efektów – natomiast wyrzucenie efektu gorszego dla celu nadpisuje obecny. Jeśli wynik jest korzystniejszy dla celu, nic się nie dzieje. Cel musi być w stanie spożywać napoje, być istotą organiczną, oraz rozmiaru dużego lub mniejszego. Wróg zostaje spowolniony gorzałką.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
       "requirements": [
+        "zdolność „Antałek”",
+        "zdolność „Antałek”",
         "zdolność „Antałek”"
       ],
       "fields": {
-        "Typ": "dotyk, spowolnienie [2,1]",
+        "Typ": "dotyk, spowolnienie [2,1",
         "Czas rzucania": "1 tura",
         "Koszt": "2 Energii, 0,4 litra gorzałki",
         "Szansa": "Sztuki Walki + 10"
@@ -2270,11 +2315,13 @@
       "name": "Uzdrawiający Eliksir",
       "page": 315,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "[Wymagania: zdolność „Antałek”] Użycie „Antałka” przywraca dodatkowo Mnichowi 1d4 punktów Życia. Dodatkowo zwiększa ono szansę na sukces kolejnej akcji ofensywnej Mnicha o 10 [bonus ten nie kumuluje się].",
+      "text": "Użycie „Antałka” przywraca dodatkowo Mnichowi 1d4 punktów Życia. Dodatkowo zwiększa ono szansę na sukces kolejnej akcji ofensywnej Mnicha o 10 [bonus ten nie kumuluje się].",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2,
       "requirements": [
+        "zdolność „Antałek”",
+        "zdolność „Antałek”",
         "zdolność „Antałek”"
       ]
     },
@@ -2284,18 +2331,20 @@
       "name": "Złamanie Limitu: Alkoholizm",
       "page": 315,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "„Złamanie Limitu”!] [Wymagania: zdolność „Antałek”] Na 3 tury [wliczając obecną] użycie „Antałka” staje się akcją darmową, która może być wykonana raz na turę, a generowana osłona wzrasta o 150%. Użycie „Antałka” w tym czasie zapewnia do początku następnej tury odporność na efekty kontroli tłumu. Można użyć raz na 10 tur. Typ: wzmocnienie Czas rzucania: darmowe Koszt: 3 Energii, 3 Kondycji Szansa: pewne",
+      "text": "„Złamanie Limitu”!]",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
       "requirements": [
+        "!nie można wykupić, jeśli wykupiono inną zdolność „Złamanie Limitu”",
         "zdolność „Antałek”"
       ],
       "fields": {
         "Typ": "wzmocnienie",
         "Czas rzucania": "darmowe",
         "Koszt": "3 Energii, 3 Kondycji",
-        "Szansa": "pewne"
+        "Szansa": "pewne",
+        "Wymagania": "zdolność „Antałek”] Na 3 tury [wliczając obecną] użycie „Antałka” staje się akcją darmową, która może być wykonana raz na turę, a generowana osłona wzrasta o 150%. Użycie „Antałka” w tym czasie zapewnia do początku następnej tury odporność na efekty kontroli tłumu. Można użyć raz na 10 tur."
       }
     },
     {
@@ -2304,7 +2353,7 @@
       "name": "Złamanie Limitu: Odległość",
       "page": 315,
       "parentId": "abilitySchool:gorzelnik",
-      "text": "„Złamanie Limitu”!] Na 3 tury [wliczając obecną] twoje ataki podstawowe mogą być wykonywane na dystans 8+1/20 SPT. Nie mogą być one parowane, a zamiast tego mogą być unikane. Szansa na sukces ataków podstawowych w tym okresie wzrasta o 10. Można użyć raz na 10 tur. Typ: wzmocnienie Czas rzucania: darmowe Koszt: 2 Energii, 2 Kondycji Szansa: pewne",
+      "text": "„Złamanie Limitu”!] Na 3 tury [wliczając obecną] twoje ataki podstawowe mogą być wykonywane na dystans 8+1/20 SPT. Nie mogą być one parowane, a zamiast tego mogą być unikane. Szansa na sukces ataków podstawowych w tym okresie wzrasta o 10. Można użyć raz na 10 tur.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
@@ -2415,7 +2464,7 @@
       "name": "Potężny Podmuch",
       "page": 316,
       "parentId": "talentTier:mnich:15",
-      "text": "„Potężny Podmuch” (aktywna) – wprawiasz powietrze w wybranym kierunku w stożku w ruch. Mnich wykonuje przeciwstawny rzut: UM+10 (mnicha) przeciwko Wytrzymałości (celów). Istoty zostają odepchnięte o 1 j. za każdy stopień przewagi Mnicha w teście. [Typ: natychmiastowe, stożek, Czas rzucania: 0,5 tury, Koszt: 4 Energii, Szansa: pewne]. Jeśli Mnich miał co najmniej 5 stopni przewagi w teście, zostanie on powalony. Jeśli cel zdolności podczas ruchu trafi na przeszkodę terenu, otrzymuje 1d4 obrażeń prawdziwych (a jeśli ponad to miałby zostać przewrócony, otrzymuje ogłuszenie).",
+      "text": "„Potężny Podmuch” (aktywna) – wprawiasz powietrze w wybranym kierunku w stożku w ruch. Mnich wykonuje przeciwstawny rzut: UM+10 (mnicha) przeciwko Wytrzymałości (celów). Istoty zostają odepchnięte o 1 j. za każdy stopień przewagi Mnicha w teście.",
       "classId": "class:mnich",
       "level": 15,
       "activation": "aktywna",
@@ -2423,7 +2472,7 @@
         "Typ": "natychmiastowe, stożek",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
-        "Szansa": "pewne"
+        "Szansa": "pewne]. Jeśli Mnich miał co najmniej 5 stopni przewagi w teście, zostanie on powalony. Jeśli cel zdolności podczas ruchu trafi na przeszkodę terenu, otrzymuje 1d4 obrażeń prawdziwych (a jeśli ponad to miałby zostać przewrócony, otrzymuje ogłuszenie)."
       }
     },
     {
@@ -2432,7 +2481,7 @@
       "name": "Transfer Chi",
       "page": 316,
       "parentId": "talentTier:mnich:15",
-      "text": "„Transfer Chi” (aktywna) – pozwala przekazać sojusznikowi 5 punktów swojej Energii [Typ: natychmiastowe, Czas rzucania: darmowa, Zasięg: 6, Szansa: pewne].",
+      "text": "„Transfer Chi” (aktywna) – pozwala przekazać sojusznikowi 5 punktów swojej Energii",
       "classId": "class:mnich",
       "level": 15,
       "activation": "aktywna",
@@ -2440,7 +2489,7 @@
         "Typ": "natychmiastowe",
         "Czas rzucania": "darmowa",
         "Zasięg": "6",
-        "Szansa": "pewne"
+        "Szansa": "pewne]."
       }
     },
     {
@@ -2482,7 +2531,7 @@
       "name": "Oddech Niebian",
       "page": 316,
       "parentId": "talentTier:mnich:25",
-      "text": "Oddech Niebian (aktywna) – postać wyprowadza w stożku podmuch energii Chi, która obejmie określone cele w swoim zasięgu wybranym z poniższych efektów:  Chi-Ji - rzucający i sojusznicy w stożku zostają uzdrowieni o 2d4+1/20 CHA, jak również otrzymują dodatkową akcję reakcji do końca następnej tury Mnicha;  Yu'lon - wrogowie w zasięgu otrzymują 2d4+1/20 SPT obrażeń przebijających [Magia Tajemna]. Istoty, które otrzymały obrażenia od zdolności otrzymują karę o wartości -2 do Odporności na Magię do końca następnej tury Mnicha;  Niuzao - rzucający i sojusznicy w stożku otrzymują Osłonę o wartości 4d4+1/15 STA, jak również bonus do obrażeń od następnej akcji „szarża” (wykonanej w czasie działania osłony) o wartości +1/20 STA (Mnicha) obrażeń [fizyczne] – tak wzmocniona akcja „szarża” może (przy woli szarżującego) odrzucić cel (duży lub mniejszy) o 1 j. Osłona i dodatkowe efekty utrzymują się 2 tury.  Xuen - sojusznicy w stożku zdolności mogą jako darmową reakcję wykonać akcję \"Ruch\", która nie generuje ataków okazji. Do końca następnej tury Mnicha sojusznicy Ci zyskują +30 do Odwagi, jak również +5% szansy na trafienie krytyczne. „Oddechu Niebian\" można użyć jako akcji darmowej typu natychmiastowe o szansie na sukces 91% i koszcie 4 Energii. Zdolności można użyć nie częściej niż raz na 4 tury.",
+      "text": "Oddech Niebian (aktywna) – postać wyprowadza w stożku podmuch energii Chi, która obejmie określone cele w swoim zasięgu wybranym z poniższych efektów:\n- Chi-Ji - rzucający i sojusznicy w stożku zostają uzdrowieni o 2d4+1/20 CHA, jak również otrzymują dodatkową akcję reakcji do końca następnej tury Mnicha;\n- Yu'lon - wrogowie w zasięgu otrzymują 2d4+1/20 SPT obrażeń przebijających [Magia Tajemna]. Istoty, które otrzymały obrażenia od zdolności otrzymują karę o wartości -2 do Odporności na Magię do końca następnej tury Mnicha;\n- Niuzao - rzucający i sojusznicy w stożku otrzymują Osłonę o wartości 4d4+1/15 STA, jak również bonus do obrażeń od następnej akcji „szarża” (wykonanej w czasie działania osłony) o wartości +1/20 STA (Mnicha) obrażeń [fizyczne] – tak wzmocniona akcja „szarża” może (przy woli szarżującego) odrzucić cel (duży lub mniejszy) o 1 j. Osłona i dodatkowe efekty utrzymują się 2 tury.\n- Xuen - sojusznicy w stożku zdolności mogą jako darmową reakcję wykonać akcję \"Ruch\", która nie generuje ataków okazji. Do końca następnej tury Mnicha sojusznicy Ci zyskują +30 do Odwagi, jak również +5% szansy na trafienie krytyczne. „Oddechu Niebian\" można użyć jako akcji darmowej typu natychmiastowe o szansie na sukces 91% i koszcie 4 Energii. Zdolności można użyć nie częściej niż raz na 4 tury.",
       "classId": "class:mnich",
       "level": 25,
       "activation": "aktywna"

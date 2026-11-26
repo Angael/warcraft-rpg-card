@@ -1,6 +1,6 @@
 /**
  * Why: app root: Mantine theme, router and the page frame. Routes: `/` hub, sheet tabs (/info, /battle,
- * /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create` wizard, `/narzedzia` tools,
+ * /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create` wizard,
  * `/wiki/*` handbook (lazy chunk). Quick find (Ctrl/Cmd+K) is mounted once for every route.
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
  */
@@ -26,21 +26,32 @@ import {
 } from "react-router";
 import classes from "./App.module.css";
 
-const WikiRoutes = lazy(() => import("@/wiki/WikiRoutes"));
+const loadWikiRoutes = () => import("@/wiki/WikiRoutes");
+const loadSheetView = () => import("@/components/shell/SheetView");
+const WikiRoutes = lazy(loadWikiRoutes);
 // Route-level code splitting: the hub must not wait for the sheet/wizard graph (ability catalogs, class
 // paths, starting data…), and the wizard/sheet show a loader instead of a blank page while their chunk loads.
 const SheetView = lazy(() =>
-  import("@/components/shell/SheetView").then((m) => ({
+  loadSheetView().then((m) => ({
     default: m.SheetView,
   })),
 );
+
+// Warm the two big route chunks once the first page is idle, so switching between "Karta postaci" and
+// "Podręcznik" does not flash the route loader (the module promise is cached by the bundler).
+if (typeof window !== "undefined") {
+  const idle =
+    window.requestIdleCallback ??
+    ((cb: () => void) => window.setTimeout(cb, 1500));
+  idle(() => {
+    loadSheetView().catch(() => {});
+    loadWikiRoutes().catch(() => {});
+  });
+}
 const CharacterCreationWizard = lazy(() =>
   import("@/components/CharacterCreationWizard").then((m) => ({
     default: m.CharacterCreationWizard,
   })),
-);
-const ToolsPage = lazy(() =>
-  import("@/pages/ToolsPage").then((m) => ({ default: m.ToolsPage })),
 );
 
 const theme = createTheme({
@@ -147,16 +158,6 @@ function AppFrame() {
                   }
                 >
                   <WizardRoute />
-                </Suspense>
-              </PageShell>
-            }
-          />
-          <Route
-            path="/narzedzia"
-            element={
-              <PageShell>
-                <Suspense fallback={<RouteFallback />}>
-                  <ToolsPage />
                 </Suspense>
               </PageShell>
             }

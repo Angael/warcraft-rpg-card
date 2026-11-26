@@ -16,7 +16,7 @@
       "kind": "table",
       "name": "Pancerz płytowy — wartości na element ekwipunku",
       "page": 487,
-      "text": "Pancerz płytowy\n\nWARTOŚCI PANCERZA NA ELEMENT EKWIPUNKU\nPancerz płytowy\nGłowa\nTułów\nRęce\nNogi\nSUMA\n\nZwyczajny\n1\n1,5\n1\n1\n4,5\n\nMagiczny\n1\n1,5\n1\n1\n4,5\n\nArtefakt\n1,25\n1,75\n1,25\n1,25\n5,5\n\nRelikwia\n1,5\n2\n1,5\n1,5\n6,5\n\nZwyczajny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nMagiczny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nArtefakt\n1\n1,5\n1\n1\n4,5\n\nRelikwia\n1,25\n1,75\n1,25\n1,25\n5,5\n\nZwyczajny\n0,5\n1\n0,5\n0,5\n2,5\n\nMagiczny\n0,5\n1\n0,5\n0,5\n2,5\n\nArtefakt\n0,75\n1,25\n0,75\n0,75\n3,5\n\nRelikwia\n1\n1,5\n1\n1\n4,5\n\nZwyczajny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nMagiczny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nArtefakt\n0,5\n1\n0,5\n0,5\n2,5\n\nRelikwia\n0,75\n1,25\n0,75\n0,75\n3,5\n\nTkanina\n1,5\n\nSkóra\n2,5\n\nPancerz lekki\n3,5\n\nPancerz płytowy\n4,5\n\nPancerz lekki\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz skórzany\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz z tkaniny\nGłowa\nTułów\nRęce\nNogi\nSUMA\nZbroje wierzchowców\nZestaw",
+      "text": "",
       "columns": [
         "Element",
         "Zwyczajny",
@@ -73,7 +73,7 @@
       "kind": "table",
       "name": "Pancerz lekki — wartości na element ekwipunku",
       "page": 487,
-      "text": "Pancerz lekki\n\nWARTOŚCI PANCERZA NA ELEMENT EKWIPUNKU\nPancerz płytowy\nGłowa\nTułów\nRęce\nNogi\nSUMA\n\nZwyczajny\n1\n1,5\n1\n1\n4,5\n\nMagiczny\n1\n1,5\n1\n1\n4,5\n\nArtefakt\n1,25\n1,75\n1,25\n1,25\n5,5\n\nRelikwia\n1,5\n2\n1,5\n1,5\n6,5\n\nZwyczajny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nMagiczny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nArtefakt\n1\n1,5\n1\n1\n4,5\n\nRelikwia\n1,25\n1,75\n1,25\n1,25\n5,5\n\nZwyczajny\n0,5\n1\n0,5\n0,5\n2,5\n\nMagiczny\n0,5\n1\n0,5\n0,5\n2,5\n\nArtefakt\n0,75\n1,25\n0,75\n0,75\n3,5\n\nRelikwia\n1\n1,5\n1\n1\n4,5\n\nZwyczajny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nMagiczny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nArtefakt\n0,5\n1\n0,5\n0,5\n2,5\n\nRelikwia\n0,75\n1,25\n0,75\n0,75\n3,5\n\nTkanina\n1,5\n\nSkóra\n2,5\n\nPancerz lekki\n3,5\n\nPancerz płytowy\n4,5\n\nPancerz lekki\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz skórzany\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz z tkaniny\nGłowa\nTułów\nRęce\nNogi\nSUMA\nZbroje wierzchowców\nZestaw",
+      "text": "",
       "columns": [
         "Element",
         "Zwyczajny",
@@ -130,7 +130,7 @@
       "kind": "table",
       "name": "Pancerz skórzany — wartości na element ekwipunku",
       "page": 487,
-      "text": "Pancerz skórzany\n\nWARTOŚCI PANCERZA NA ELEMENT EKWIPUNKU\nPancerz płytowy\nGłowa\nTułów\nRęce\nNogi\nSUMA\n\nZwyczajny\n1\n1,5\n1\n1\n4,5\n\nMagiczny\n1\n1,5\n1\n1\n4,5\n\nArtefakt\n1,25\n1,75\n1,25\n1,25\n5,5\n\nRelikwia\n1,5\n2\n1,5\n1,5\n6,5\n\nZwyczajny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nMagiczny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nArtefakt\n1\n1,5\n1\n1\n4,5\n\nRelikwia\n1,25\n1,75\n1,25\n1,25\n5,5\n\nZwyczajny\n0,5\n1\n0,5\n0,5\n2,5\n\nMagiczny\n0,5\n1\n0,5\n0,5\n2,5\n\nArtefakt\n0,75\n1,25\n0,75\n0,75\n3,5\n\nRelikwia\n1\n1,5\n1\n1\n4,5\n\nZwyczajny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nMagiczny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nArtefakt\n0,5\n1\n0,5\n0,5\n2,5\n\nRelikwia\n0,75\n1,25\n0,75\n0,75\n3,5\n\nTkanina\n1,5\n\nSkóra\n2,5\n\nPancerz lekki\n3,5\n\nPancerz płytowy\n4,5\n\nPancerz lekki\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz skórzany\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz z tkaniny\nGłowa\nTułów\nRęce\nNogi\nSUMA\nZbroje wierzchowców\nZestaw",
+      "text": "",
       "columns": [
         "Element",
         "Zwyczajny",
@@ -187,7 +187,7 @@
       "kind": "table",
       "name": "Pancerz z tkaniny — wartości na element ekwipunku",
       "page": 487,
-      "text": "Pancerz z tkaniny\n\nWARTOŚCI PANCERZA NA ELEMENT EKWIPUNKU\nPancerz płytowy\nGłowa\nTułów\nRęce\nNogi\nSUMA\n\nZwyczajny\n1\n1,5\n1\n1\n4,5\n\nMagiczny\n1\n1,5\n1\n1\n4,5\n\nArtefakt\n1,25\n1,75\n1,25\n1,25\n5,5\n\nRelikwia\n1,5\n2\n1,5\n1,5\n6,5\n\nZwyczajny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nMagiczny\n0,75\n1,25\n0,75\n0,75\n3,5\n\nArtefakt\n1\n1,5\n1\n1\n4,5\n\nRelikwia\n1,25\n1,75\n1,25\n1,25\n5,5\n\nZwyczajny\n0,5\n1\n0,5\n0,5\n2,5\n\nMagiczny\n0,5\n1\n0,5\n0,5\n2,5\n\nArtefakt\n0,75\n1,25\n0,75\n0,75\n3,5\n\nRelikwia\n1\n1,5\n1\n1\n4,5\n\nZwyczajny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nMagiczny\n0,25\n0,75\n0,25\n0,25\n1,5\n\nArtefakt\n0,5\n1\n0,5\n0,5\n2,5\n\nRelikwia\n0,75\n1,25\n0,75\n0,75\n3,5\n\nTkanina\n1,5\n\nSkóra\n2,5\n\nPancerz lekki\n3,5\n\nPancerz płytowy\n4,5\n\nPancerz lekki\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz skórzany\nGłowa\nTułów\nRęce\nNogi\nSUMA\nPancerz z tkaniny\nGłowa\nTułów\nRęce\nNogi\nSUMA\nZbroje wierzchowców\nZestaw",
+      "text": "",
       "columns": [
         "Element",
         "Zwyczajny",
@@ -244,7 +244,7 @@
       "kind": "table",
       "name": "Zbroje wierzchowców",
       "page": 487,
-      "text": "Zbroje wierzchowców\nZestaw",
+      "text": "",
       "columns": [
         "Zestaw",
         "Tkanina",
@@ -273,7 +273,7 @@
       "kind": "table",
       "name": "SUPLEMENT PRZEDMIOTÓW",
       "page": 488,
-      "text": "SUPLEMENT PRZEDMIOTÓW\nPoniższy suplement nie zawiera zbyt wielkiej ilości przedmiotów. W razie chęci kupna przedmiotu niezawartego w tym suplemencie, skonsultuj to z Mistrzem Gry.",
+      "text": "",
       "columns": [
         "Informacja",
         "Treść"
@@ -296,7 +296,7 @@
       "kind": "table",
       "name": "BRONIE JEDNORĘCZNE",
       "page": 488,
-      "text": "BRONIE JEDNORĘCZNE\nNazwa\nMiecz Jednoręczny\n\nObrażenia\nd6+1/20 STR\n\nTopór Jednoręczny\n\nd6+1/20 STR\n\nMłot jednoręczny / Maczuga jednoręczna\n\nd6+1/20 STR\n\nBroń Drzewcowa\nJednoręczna\n\nd6+1/20 STR\n\nSztylet\n\nd6+1/20 PER",
+      "text": "",
       "columns": [
         "Nazwa",
         "Obrażenia",
@@ -475,7 +475,7 @@
       "kind": "table",
       "name": "BRONIE DWURĘCZNA",
       "page": 488,
-      "text": "BRONIE DWURĘCZNA\nNazwa\nMiecz Dwuręczny\n\nObrażenia\nd10+1/10 STR\n\nTopór Dwuręczny\n\nd10+1/10 STR\n\nMłot Dwuręczny / Maczuga\nDwuręczna\n\nd10+1/10 STR\n\nBroń Drzewcowa\nDwuręczna\n\nd10+1/10 STR\n\nKostur\n\nd8+1/10 STR\n\nEfekty dodatkowe\nSukces „Parady” w zakresie 5+1/2 WS\nsprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +1 (kumuluje się do 2\nrazy).\nZadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS\nnakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 2 tury. [Nie kumuluje się].\nTrafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 2 punkty pancerza.\nWyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +1.\nPrzelicznik obrażeń wynosi 1/20 PER\n(zamiast 1/20 STR). Zmniejsza szansę na sukces testów na „Przeszukiwanie” w celu znalezienia tej broni (jeśli jest ukryta) o 25.\n\nCena\n30 srebra\n\nWaga:\n1 j.\n\n25 srebra\n\n1 j.\n\n20 srebra\n\n1,5 j.\n\n20 srebra\n\n1 j.\n\n15 srebra\n\n0,5 j.\n\nDodatkowe\nSukces „Parady” w zakresie 5+1/2 WS\nsprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +2 (Kumuluje się do 2\nrazy).\nZadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS\nnakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 3 tury. [Nie kumuluje się].\nTrafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 3 punkty pancerza.\nWyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +2.\nUM posiadacza zwiększa się o 5.\nMoże być trzymany w jednej ręce, ale zmniejsza to obrażenia ataku tej broni do 1d6+1/20 STR.\n\nCena\n45 srebra\n\nWaga:\n2 j.\n\n40 srebra\n\n2,5 j.\n\n35 srebra\n\n3 j.\n\n35 srebra\n\n2,5 j.\n\n15 srebra\n\n1,5 j.",
+      "text": "",
       "columns": [
         "Nazwa",
         "Obrażenia",
@@ -654,7 +654,7 @@
       "kind": "table",
       "name": "BRONIE MIOTANE (1)",
       "page": 489,
-      "text": "BRONIE MIOTANE (1)\nNazwa\nObrażenia\nEfekty dodatkowe\nCena\nWaga:\nOszczep/Harpun\nd8+1/20 STR 20% szansy na złamanie po strzale.\n15 srebra 1 j.\nTopór do miotania\nd6+1/20 STR 10% szansy na złamanie po strzale.\n10 srebra 0,4 j.\nSztylet do rzucania\nd6+1/20 PER 10% szansy na złamanie po strzale.\n8 srebra 0,25 j.\n1)Zasięg rzutu równy jest 5+1/20 STR jednostek. Można używać również jako broni do walki w zwarciu, lecz szansa na trafienie jest wtedy zmniejszona o 10.",
+      "text": "1) Zasięg rzutu równy jest 5+1/20 STR jednostek. Można używać również jako broni do walki w zwarciu, lecz szansa na trafienie jest wtedy zmniejszona o 10.",
       "columns": [
         "Nazwa",
         "Obrażenia",
@@ -771,7 +771,7 @@
       "kind": "table",
       "name": "BRONIE ZASIĘGOWA JEDNORĘCZNA (2)",
       "page": 489,
-      "text": "BRONIE ZASIĘGOWA JEDNORĘCZNA (2)\nNazwa\nObrażenia\nKusza jednoręczna\nd6+1/20 PER\n\nDodatkowe\nTrafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza celu.\nTrafienie strzałem podstawowym tą bronią w zakresie 5+1/2 BS, zabierze dodatkowo 1 jednostkę amunicji i zada obrażenia zwiększone o 1d4.\nSzansa na trafienie strzału podstawowego różdżką jest zwiększona o 1/5 twoich Umiejętności Magicznych (UM). Korzystać z różdżek mogą tylko istoty posiadające odpowiednią zdolność pasywną.\n\nCena\n20 srebra\n\nWaga:\n1 j.\n\n30 srebra\n\n1 j.\n\n50 srebra\n\n0,5 j.\n\nEfekty dodatkowe\nStrzał oddany z Ukrycia nie zawsze powoduje twoje wyjście z tego stanu.\nWykonujesz darmowy test: Ukrycie-10.\nJeśli go zdasz, pozostajesz w Ukryciu.\nKusza\nd8+1/10 PER Trafienie strzałem podstawowym tą bronią z 3 stopniami sukcesu zapewnia penetrację 2 punktów Pancerza celu.\nBroń palna dwuręczna\nd8+1/10 PER Trafienie strzałem podstawowym w zakresie 5+1/2 BS, zabierze dodatkowo 2 jednostki amunicji i zada obrażenia zwiększone o 1d6.\n2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.\n\nCena\n20 srebra\n\nWaga:\n1,5 j.\n\n30 srebra\n\n2 j.\n\n45 srebra\n\n2 j.\n\nCena\n10 miedziaków\n15 miedziaków\n20 miedziaków\n1 srebra\n\nWaga:\n0,02 j.\n0,02 j.\n0,02 j.\n0,1 j.\n\nBroń palna jednoręczna\n\nd6+1/20 PER\n\nRóżdżka\n\nd6+1/20 INT",
+      "text": "2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "columns": [
         "Nazwa",
         "Obrażenia",
@@ -888,7 +888,7 @@
       "kind": "table",
       "name": "BRONIE ZASIĘGOWA DWURĘCZNA (2)",
       "page": 489,
-      "text": "BRONIE ZASIĘGOWA DWURĘCZNA (2)\nNazwa\nObrażenia\nŁuk\nd8+1/10 PER",
+      "text": "",
       "columns": [
         "Nazwa",
         "Obrażenia",
@@ -1005,7 +1005,7 @@
       "kind": "table",
       "name": "AMUNICJA I INNE BITEWNE",
       "page": 489,
-      "text": "AMUNICJA I INNE BITEWNE\nNazwa\nStrzała\nBełt\nPocisk + Proch na 1 strzał\nGarota\n\nEfekty/dodatkowe\n30% szansy na złamanie po strzale 30% szansy na złamanie po strzale Nie do wielokrotnego użycia.\nPostać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” +\n10 przeciwko „Wytrzymałości” celu. Jeśli cel go nie zda, zostaje wyciszony na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości 20 do szansy na test.\n25% szansy na przerwanie po użyciu.",
+      "text": "",
       "columns": [
         "Nazwa",
         "Efekty dodatkowe",
@@ -1142,7 +1142,7 @@
       "kind": "table",
       "name": "PANCERZ PŁYTOWY",
       "page": 490,
-      "text": "PANCERZ PŁYTOWY\nNazwa\nGłowa\nTułów\nRęce\nNogi\n\nCena\n20 srebra\n30 srebra\n20 srebra\n20 srebra\n\nWaga\n0,7 j.\n2,8 j.\n2,1 j.\n1,4 j.",
+      "text": "",
       "columns": [
         "Nazwa",
         "Cena",
@@ -1270,7 +1270,7 @@
       "kind": "table",
       "name": "PANCERZ LEKKI",
       "page": 490,
-      "text": "PANCERZ LEKKI\nNazwa\nGłowa\nTułów\nRęce\nNogi\n\nCena\n15 srebra\n25 srebra\n15 srebra\n15 srebra\n\nWaga\n0,5 j.\n2 j.\n1,5 j.\n1 j.",
+      "text": "",
       "columns": [
         "Nazwa",
         "Cena",
@@ -1398,7 +1398,7 @@
       "kind": "table",
       "name": "PANCERZ SKÓRZANY",
       "page": 490,
-      "text": "PANCERZ SKÓRZANY\nNazwa\nGłowa\nTułów\nRęce\nNogi\n\nCena\n12 srebra\n20 srebra\n12 srebra\n12 srebra\n\nWaga\n0,3 j.\n1,2 j.\n0,9 j.\n0,6 j.",
+      "text": "",
       "columns": [
         "Nazwa",
         "Cena",
@@ -1526,7 +1526,7 @@
       "kind": "table",
       "name": "PANCERZ Z TKANINY",
       "page": 490,
-      "text": "PANCERZ Z TKANINY\nNazwa\nGłowa\nTułów\nRęce\nNogi\n\nCena\n8 srebra\n12 srebra\n8 srebra\n8 srebra\n\nWaga\n0,1 j.\n0,4 j.\n0,3 j.\n0,2 j.",
+      "text": "",
       "columns": [
         "Nazwa",
         "Cena",
@@ -1654,7 +1654,7 @@
       "kind": "table",
       "name": "ZBROJE DLA WIERZCHOWCÓW",
       "page": 490,
-      "text": "ZBROJE DLA WIERZCHOWCÓW\nNazwa\nCena\nWaga\nZbroja płytowa\n80 srebra\n7 j.\nZbroja lekka\n50 srebra\n5 j.\nZbroja skórzana\n35 srebra\n3 j.\nZbroja z tkaniny\n20 srebra\n1.5 j.\n3) Waga pancerzy noszonych w ekwipunku liczy się do Obciążenia, a podczas ich noszenia, nie dolicza się ich.\nsa",
+      "text": "3) Waga pancerzy noszonych w ekwipunku liczy się do Obciążenia, a podczas ich noszenia, nie dolicza się ich.",
       "columns": [
         "Nazwa",
         "Cena",
@@ -1782,7 +1782,7 @@
       "kind": "table",
       "name": "TARCZE (3)",
       "page": 490,
-      "text": "TARCZE (3)\nNazwa\nCena\nWaga\nTarcza Improwizowana\n5 srebra\n0,2 j.\n(10% na „Blok”)\nTarcza (15% na „Blok”)\n20 srebra\n0,4 j.\n3) Korzystanie z Tarczy możliwe jest tylko, jeśli postać posiada odpowiednią zdolność pasywną.",
+      "text": "3) Korzystanie z Tarczy możliwe jest tylko, jeśli postać posiada odpowiednią zdolność pasywną.",
       "columns": [
         "Nazwa",
         "Cena",
@@ -3756,7 +3756,7 @@
       "kind": "table",
       "name": "Ataki podstawowe i zdolności typu „Uderzenie”",
       "page": 494,
-      "text": "Ataki podstawowe i zdolności typu „Uderzenie”\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPostać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona.\nPostać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu.\nPostać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu zwiększone o 2. Musi wykonać darmowy test na „Wytrzymałość”, lub zostanie Ogłuszona na 1 turę.",
+      "text": "",
       "columns": [
         "Rzut",
         "Efekt"
@@ -3792,7 +3792,7 @@
       "kind": "table",
       "name": "Strzały podstawowe i zdolności typu „Strzał”",
       "page": 494,
-      "text": "Strzały podstawowe i zdolności typu „Strzał”\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPostać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona.\nPostać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela w swoją część ciała i sam otrzymuje obrażenia.\nPróbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela on sobie w nogę i sam otrzymuje obrażenia. Siła strzału powoduje, że broń uderza strzelającego w głowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę.",
+      "text": "",
       "columns": [
         "Rzut",
         "Efekt"
@@ -3828,7 +3828,7 @@
       "kind": "table",
       "name": "Zdolności typu „Pocisk”, „Natychmiastowe” i „Przywołanie”",
       "page": 494,
-      "text": "Zdolności typu „Pocisk”, „Natychmiastowe” i „Przywołanie”\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Postać otrzymuje również obrażenia prawdziwe o wartości 1d4+1 (związane z utratą kontroli nad niebezpieczną Energią).\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią).\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d8+2/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę.",
+      "text": "",
       "columns": [
         "Rzut",
         "Efekt"
@@ -3864,7 +3864,7 @@
       "kind": "table",
       "name": "Zdolności typu „Wzmocnienie”, „Wzmocnienie Ataku” i „Wzmocnienie Strzału”",
       "page": 494,
-      "text": "Zdolności typu „Wzmocnienie”, „Wzmocnienie Ataku” i „Wzmocnienie Strzału”\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności.\nBohater zużywa wszystkie punkty Energii. Szansa na jego kolejną akcję zmniejsza się o 20.\nBohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Szansa na jego kolejną akcję zmniejsza się o 20. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1. Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę.",
+      "text": "",
       "columns": [
         "Rzut",
         "Efekt"
@@ -3899,7 +3899,7 @@
       "kind": "table",
       "name": "Akcje reakcji",
       "page": 494,
-      "text": "Akcje reakcji\n92-95\n96-97\n98-99\n100\n\nPewne niepowodzenie. Brak dodatkowych negatywnych efektów.\nPewne niepowodzenie. Obrażenia od akcji wywołującej tę reakcję są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień].\nPewne niepowodzenie. Wszelkie obrażenia jakie postać otrzymuje do początku swojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień].\nPewne niepowodzenie. Obrażenia jakie otrzymujesz do początku twojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Musisz zdać darmowy test na „Koncentrację”/„Wytrzymałość” lub zostaniesz ogłuszony na 1 turę.",
+      "text": "",
       "columns": [
         "Rzut",
         "Efekt"
@@ -3934,7 +3934,7 @@
       "kind": "table",
       "name": "Tabele szaleństwa",
       "page": 495,
-      "text": "TABELE SZALEŃSTWA\nTYP TESTU\n\nSZANSA NA\nPUNKTY\nSZANSA NA\nPRZYKŁADY\nZDANIE TESTU SZALEŃSTWA\nRACJONALIZACJĘ SYTUACJI\nSZALEŃSTWA PRZY PORAŻCE\n\nTest łatwy\n(Mroczne Myśli)\n\nSPT + 15\n\n1d4\n\nINT-10\n\nTest średni\n(Trauma)\n\nSPT\n\n2d4\n\nINT\n\nTest trudny\n(Paszcza\nSzaleństwa!)\n\nSPT - 15\n\n3d4\n\nINT+10\n\nBycie świadkiem\nniewytłumaczalnej\nsytuacji;\nBycie ofiarą zdrady;\nUjrzenie mrocznych\nwizji;\nŚmierć członka\ndrużyny lub\nukochanej osoby;\nUjrzenie po raz\npierwszy\nPrzedwiecznej Istoty\nŚmierć wszystkich\npozostałych\nczłonków drużyny;\nWalka z istotą boską;\nStanie naprzeciwko\narmii Demonów",
+      "text": "",
       "columns": [
         "Typ testu",
         "Szansa na zdanie testu",
@@ -4488,7 +4488,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Niebojowy (Średni)",
       "page": 499,
-      "text": "Wierzchowiec Niebojowy (Średni)\n\nPrzykładowy wierzchowiec:\nOsiodłany Szczurek\n\nStandardowa cena: 75 srebrnych monet\nŻycie: 8\nAtak podstawowy: 1d4+1 [fizyczne], 30%\nZasięg ruchu: 5/-/12\nAkcje reakcji: 1\nSzansa na Unik: 40\nSzansa na Paradę: -Szansa na Wytrzymałość: 25\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 45\nOdwaga: 25%\nUdźwig: 5 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n Odskok: Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n20\n10\n16\n40\n14\n30\n16\n14\n22",
+      "text": "Wierzchowiec Niebojowy (Średni)\n\nPrzykładowy wierzchowiec:\nOsiodłany Szczurek\n\nStandardowa cena: 75 srebrnych monet\nŻycie: 8\nAtak podstawowy: 1d4+1 [fizyczne], 30%\nZasięg ruchu: 5/-/12\nAkcje reakcji: 1\nSzansa na Unik: 40\nSzansa na Paradę: -Szansa na Wytrzymałość: 25\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 45\nOdwaga: 25%\nUdźwig: 5 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n- Odskok: Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n20\n10\n16\n40\n14\n30\n16\n14\n22",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4496,7 +4496,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Bojowy (Średni)",
       "page": 499,
-      "text": "Wierzchowiec Bojowy (Średni)\n\nPrzykładowy wierzchowiec:\nDzik\n\nStandardowa cena: 3 srebrnych monet\nŻycie: 12\nAtak podstawowy: 1d4+2 [fizyczne], 45%\nZasięg ruchu: 5/7/12\nAkcje reakcji: 1\nSzansa na Unik: 45\nSzansa na Paradę: -Szansa na Wytrzymałość: 35\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 35\nOdwaga: 50%\nUdźwig: 4 j.\nNajcięższy pancerz: Lekki\nEfekty pasywne:\n Odskok: Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n28\n10\n20\n40\n18\n22\n16\n16\n18",
+      "text": "Wierzchowiec Bojowy (Średni)\n\nPrzykładowy wierzchowiec:\nDzik\n\nStandardowa cena: 3 srebrnych monet\nŻycie: 12\nAtak podstawowy: 1d4+2 [fizyczne], 45%\nZasięg ruchu: 5/7/12\nAkcje reakcji: 1\nSzansa na Unik: 45\nSzansa na Paradę: -Szansa na Wytrzymałość: 35\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 35\nOdwaga: 50%\nUdźwig: 4 j.\nNajcięższy pancerz: Lekki\nEfekty pasywne:\n- Odskok: Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n28\n10\n20\n40\n18\n22\n16\n16\n18",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4504,7 +4504,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Niebojowy (Duży)",
       "page": 500,
-      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1 złota moneta\nŻycie: 11\nAtak podstawowy: 1d6+1 [fizyczne], 30%\nZasięg ruchu: 5/-/12\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: -Szansa na Wytrzymałość: 25\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 45\nOdwaga: 30%\nUdźwig: 8 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n Odskok: Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\nWS\n20\n\nBS\n10\n\nSTR\n24\n\nAGY\n40\n\nSTA\n18",
+      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1 złota moneta\nŻycie: 11\nAtak podstawowy: 1d6+1 [fizyczne], 30%\nZasięg ruchu: 5/-/12\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: -Szansa na Wytrzymałość: 25\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 45\nOdwaga: 30%\nUdźwig: 8 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n- Odskok: Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\nWS\n20\n\nBS\n10\n\nSTR\n24\n\nAGY\n40\n\nSTA\n18",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4512,7 +4512,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Bojowy (Duży)",
       "page": 500,
-      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 4 złote monety\nŻycie: 15\nAtak podstawowy: 1d6+2 [fizyczne], 45%\nZasięg ruchu: 5/7/12\nAkcje reakcji: 1\nSzansa na Unik: 45\nSzansa na Paradę: -Szansa na Wytrzymałość: 35\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 35\nOdwaga: 50%\nUdźwig: 7 j.\nNajcięższy pancerz: Lekki\nEfekty pasywne:\n Odskok: Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n28\n40\n22\n\nPrzykładowy wierzchowiec:\nKoń podróżny\n\nPER\n30\n\nINT\n18\n\nSPT\n14\n\nCHA\n22\n\nPrzykładowy wierzchowiec\nKoń bitewny\n\nPER\n22\n\nINT\n18\n\nSPT\n16\n\nCHA\n18",
+      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 4 złote monety\nŻycie: 15\nAtak podstawowy: 1d6+2 [fizyczne], 45%\nZasięg ruchu: 5/7/12\nAkcje reakcji: 1\nSzansa na Unik: 45\nSzansa na Paradę: -Szansa na Wytrzymałość: 35\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 35\nOdwaga: 50%\nUdźwig: 7 j.\nNajcięższy pancerz: Lekki\nEfekty pasywne:\n- Odskok: Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n28\n40\n22\n\nPrzykładowy wierzchowiec:\nKoń podróżny\n\nPER\n30\n\nINT\n18\n\nSPT\n14\n\nCHA\n22\n\nPrzykładowy wierzchowiec\nKoń bitewny\n\nPER\n22\n\nINT\n18\n\nSPT\n16\n\nCHA\n18",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4520,7 +4520,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Niebojowy (Duży)",
       "page": 501,
-      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1,5 złotych monet\nŻycie: 14\nAtak podstawowy: 1d8+1 [fizyczne], 30%\nZasięg ruchu: 4/-/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 20\nSzansa na Wytrzymałość: 30\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 40\nOdwaga: 35%\nUdźwig: 12 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n Pociągowy: Może przekroczyć udźwig o max. 3\njednostki, jednak jego zasięgi ruchów zmniejszą się o 1 za każdą nadliczbową jednostkę.\nWS\n20\n\nBS\n10\n\nSTR\n32\n\nAGY\n40\n\nSTA\n28",
+      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1,5 złotych monet\nŻycie: 14\nAtak podstawowy: 1d8+1 [fizyczne], 30%\nZasięg ruchu: 4/-/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 20\nSzansa na Wytrzymałość: 30\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 40\nOdwaga: 35%\nUdźwig: 12 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n- Pociągowy: Może przekroczyć udźwig o max. 3\njednostki, jednak jego zasięgi ruchów zmniejszą się o 1 za każdą nadliczbową jednostkę.\nWS\n20\n\nBS\n10\n\nSTR\n32\n\nAGY\n40\n\nSTA\n28",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4528,7 +4528,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Bojowy (Duży)",
       "page": 501,
-      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 5 złotych monety\nŻycie: 18\nAtak podstawowy: 1d8+2 [fizyczne], 45%\nZasięg ruchu: 4/6/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 30\nOdwaga: 55%\nUdźwig: 11 j.\nNajcięższy pancerz: lekki\nEfekty pasywne:\n Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\n Pociągowy: Może przekroczyć udźwig o max. 3\njednostki, jednak jego prędkość zmniejsza się o 1\nza każdą nadliczbową jednostkę.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n40\n40\n32\n\nPrzykładowy wierzchowiec:\nKodo pakunkowy\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nRacicznik\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18",
+      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 5 złotych monety\nŻycie: 18\nAtak podstawowy: 1d8+2 [fizyczne], 45%\nZasięg ruchu: 4/6/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 30\nOdwaga: 55%\nUdźwig: 11 j.\nNajcięższy pancerz: lekki\nEfekty pasywne:\n- Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\n- Pociągowy: Może przekroczyć udźwig o max. 3\njednostki, jednak jego prędkość zmniejsza się o 1\nza każdą nadliczbową jednostkę.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n40\n40\n32\n\nPrzykładowy wierzchowiec:\nKodo pakunkowy\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nRacicznik\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4536,7 +4536,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Elitarny lekki (Średni)",
       "page": 502,
-      "text": "Wierzchowiec Elitarny lekki (Średni)\n\nPrzykładowy wierzchowiec:\nRaptor\n\nStandardowa cena: 6 złotych monet\nŻycie: 16\nAtak podstawowy: 1d6+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 35\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 45\nUdźwig: 5 j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n45\n\nBS\n10\n\nSTR\n30\n\nAGY\n40",
+      "text": "Wierzchowiec Elitarny lekki (Średni)\n\nPrzykładowy wierzchowiec:\nRaptor\n\nStandardowa cena: 6 złotych monet\nŻycie: 16\nAtak podstawowy: 1d6+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 35\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 45\nUdźwig: 5 j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n- Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n45\n\nBS\n10\n\nSTR\n30\n\nAGY\n40",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4544,7 +4544,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Elitarny ciężki (Średni)",
       "page": 502,
-      "text": "Wierzchowiec Elitarny ciężki (Średni)\n\nSTA\n27\n\nPER\n40\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nBaran bojowy\n\nStandardowa cena: 8 złotych monet\nŻycie: 24\nAtak podstawowy: 1d8+2 [fizyczne], 50%\nZasięg ruchu: 5/7/13\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55\nUdźwig: 7 j.\nNajcięższy pancerz: Płytowy\n\nEfekty pasywne:\n Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n40\n10\n35\n40\n30\n35\n22\n30\n18",
+      "text": "Wierzchowiec Elitarny ciężki (Średni)\n\nSTA\n27\n\nPER\n40\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nBaran bojowy\n\nStandardowa cena: 8 złotych monet\nŻycie: 24\nAtak podstawowy: 1d8+2 [fizyczne], 50%\nZasięg ruchu: 5/7/13\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55\nUdźwig: 7 j.\nNajcięższy pancerz: Płytowy\n\nEfekty pasywne:\n- Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n40\n10\n35\n40\n30\n35\n22\n30\n18",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4552,7 +4552,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Elitarny Lekki (Duży)",
       "page": 503,
-      "text": "Wierzchowiec Elitarny Lekki (Duży)\nStandardowa cena: 8 złotych monet\nŻycie: 22\nAtak podstawowy: 1d8+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 35\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 45%\nUdźwig: 7 j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n45\n10\n30\n40\n27",
+      "text": "Wierzchowiec Elitarny Lekki (Duży)\nStandardowa cena: 8 złotych monet\nŻycie: 22\nAtak podstawowy: 1d8+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 35\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 45%\nUdźwig: 7 j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n- Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n45\n10\n30\n40\n27",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4560,7 +4560,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Elitarny Ciężki (Duży)",
       "page": 503,
-      "text": "Wierzchowiec Elitarny Ciężki (Duży)\nStandardowa cena: 10 złotych monet\nŻycie: 30\nAtak podstawowy: 1d10+2 [fizyczne], 50%\nZasięg ruchu: 5/7/13\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55%\nUdźwig: 9j.\nNajcięższy pancerz: Płytowy\nEfekty pasywne:\n Waleczny: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n40\n\nBS\n10\n\nSTR\n35\n\nAGY\n40\n\nSTA\n32\n\nPrzykładowy wierzchowiec:\nPrzerośnięty wilk\n\nPER\n40\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nNiedźwiedź w goglach\n\nPER\n35\n\nINT\n22\n\nSPT\n30\n\nCHA\n18",
+      "text": "Wierzchowiec Elitarny Ciężki (Duży)\nStandardowa cena: 10 złotych monet\nŻycie: 30\nAtak podstawowy: 1d10+2 [fizyczne], 50%\nZasięg ruchu: 5/7/13\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55%\nUdźwig: 9j.\nNajcięższy pancerz: Płytowy\nEfekty pasywne:\n- Waleczny: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n40\n\nBS\n10\n\nSTR\n35\n\nAGY\n40\n\nSTA\n32\n\nPrzykładowy wierzchowiec:\nPrzerośnięty wilk\n\nPER\n40\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nNiedźwiedź w goglach\n\nPER\n35\n\nINT\n22\n\nSPT\n30\n\nCHA\n18",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4568,7 +4568,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Elitarny Lekki (Duży)",
       "page": 504,
-      "text": "Wierzchowiec Elitarny Lekki (Duży)\nStandardowa cena: 12 złotych monet\nŻycie: 28\nAtak podstawowy: 1d10+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55%\nUdźwig: 9j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n45\n\nBS\n10\n\nSTR\n40\n\nAGY\n40\n\nSTA\n35",
+      "text": "Wierzchowiec Elitarny Lekki (Duży)\nStandardowa cena: 12 złotych monet\nŻycie: 28\nAtak podstawowy: 1d10+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55%\nUdźwig: 9j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n- Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n45\n\nBS\n10\n\nSTR\n40\n\nAGY\n40\n\nSTA\n35",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4576,7 +4576,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Elitarny Ciężki (Duży)",
       "page": 504,
-      "text": "Wierzchowiec Elitarny Ciężki (Duży)\nStandardowa cena: 16 złotych monet\nŻycie: 36\nAtak podstawowy: 1d12+2 [fizyczne], 50%\nZasięg ruchu: 5/5/11\nAkcje reakcji: 1\nSzansa na Unik: 25\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 45\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 45\nOdwaga: 65%\nUdźwig: 11j.\nNajcięższy pancerz: Płytowy\nEfekty pasywne:\n Waleczny: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n40\n10\n45\n40\n40\n\nPrzykładowy wierzchowiec:\nGibki bazyliszek\n\nPER\n35\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nWyszkolony Elekk\n\nPER\n32\n\nINT\n22\n\nSPT\n30\n\nCHA\n18",
+      "text": "Wierzchowiec Elitarny Ciężki (Duży)\nStandardowa cena: 16 złotych monet\nŻycie: 36\nAtak podstawowy: 1d12+2 [fizyczne], 50%\nZasięg ruchu: 5/5/11\nAkcje reakcji: 1\nSzansa na Unik: 25\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 45\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 45\nOdwaga: 65%\nUdźwig: 11j.\nNajcięższy pancerz: Płytowy\nEfekty pasywne:\n- Waleczny: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n40\n10\n45\n40\n40\n\nPrzykładowy wierzchowiec:\nGibki bazyliszek\n\nPER\n35\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nWyszkolony Elekk\n\nPER\n32\n\nINT\n22\n\nSPT\n30\n\nCHA\n18",
       "group": "WIERZCHOWCE"
     },
     {

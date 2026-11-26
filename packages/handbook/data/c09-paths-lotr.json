@@ -858,7 +858,7 @@
       "name": "Rozstrzelanie",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:14",
-      "text": "wykonujesz ślizg na 4j. w prostej linii, nie generując ataków okazji. Na końcu ruchu możesz oddać 3 darmowe strzały podstawowe o maksymalnym zasięgu równym 2+1/20 PER i szansie na trafienie zmniejszonej o 30. [Typ: strzał, translokacja; Czas rzucania: 0,5 tury; Szansa: 91%; Koszt: 4 Energii, 6 ekscytacji [broń jednoręczna] | 6 Energii, 9 ekscytacji [broń dwuręczna]]",
+      "text": "wykonujesz ślizg na 4j. w prostej linii, nie generując ataków okazji. Na końcu ruchu możesz oddać 3 darmowe strzały podstawowe o maksymalnym zasięgu równym 2+1/20 PER i szansie na trafienie zmniejszonej o 30.",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 14,
       "fields": {
@@ -884,7 +884,7 @@
       "name": "Ostrzał na oślep",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:17",
-      "text": "zaczynasz chaotycznie strzelać przed siebie, trafiając wszystkie cele w stożku. Po sukcesie zdolności, można ją podtrzymać do 2 razy za pół kosztu ekscytacji oraz energii. [Typ: strzał, stożek, grad (3), podtrzymywane (2); Obrażenia: 1d8+1/20 PER, Czas rzucania: 1 tura; Szansa: BS+MBS+10; Koszt: 4 Energii, 6 Ekscytacji",
+      "text": "zaczynasz chaotycznie strzelać przed siebie, trafiając wszystkie cele w stożku. Po sukcesie zdolności, można ją podtrzymać do 2 razy za pół kosztu ekscytacji oraz energii.",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 17,
       "fields": {
@@ -932,14 +932,14 @@
       "name": "Taniec śmierci",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:22",
-      "text": "obracasz się oddając strzały podstawowe w każdego przeciwnika w zasięgu 4+1/20 PER. Jeżeli zadałeś obrażenia co najmniej 4 celom, możesz wykonać darmową akcję „Ruch” oraz podtrzymać umiejętność za pół kosztu Ekscytacji i Energii. [Typ: Strzał, podtrzymywane (2); Czas rzucania: 1 tura; Szansa: 91%; Koszt: 6 Energii, 9 ekscytacji (broń jednoręczna] | 9 Energii, 12 ekscytacji [broń dwuręczna])",
+      "text": "obracasz się oddając strzały podstawowe w każdego przeciwnika w zasięgu 4+1/20 PER. Jeżeli zadałeś obrażenia co najmniej 4 celom, możesz wykonać darmową akcję „Ruch” oraz podtrzymać umiejętność za pół kosztu Ekscytacji i Energii.  | 9 Energii, 12 ekscytacji [broń dwuręczna])",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 22,
       "fields": {
         "Typ": "Strzał, podtrzymywane (2)",
         "Czas rzucania": "1 tura",
         "Szansa": "91%",
-        "Koszt": "6 Energii, 9 ekscytacji (broń jednoręczna"
+        "Koszt": "6 Energii, 9 ekscytacji (broń jednoręczna] | 9 Energii, 12 ekscytacji [broń dwuręczna])"
       }
     },
     {
@@ -1263,7 +1263,10 @@
       "parentId": "pathLevel:lotr:przedsiebiorca:1",
       "text": "twoja firma staje się bardziej prosperująca i zaczyna zwracać na siebie uwagę inwestorów. Równie ważna co obroty, zaczyna stawać się twoja reputacja jako Przedsiębiorcy. Na start posiadasz ją na poziomie +10. Zasady korzystania z reputacji znajdują się w tabeli.",
       "classPathId": "classPath:lotr:przedsiebiorca",
-      "level": 1
+      "level": 1,
+      "refs": [
+        "table:reputacja_przedsiebiorcy"
+      ]
     },
     {
       "id": "pathOption:lotr:przedsiebiorca:1:4_pu_do_wydania_na_umiejetnosci_podstawowe",
@@ -1481,7 +1484,7 @@
       "name": "Dusza Wojownika",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:1",
-      "text": "Łotr traci dostęp do Księgi Zabójstwa, ale zyskuje dostęp do Księgi Pojedynków. Otrzymuje zdolność „Temperament” z tejże księgi. Na poziomie 10-tym możesz zamiast talentu wybrać, by móc wykupywać zdolności 3ciego Kręgu z tejże księgi, a szansa na sukces wszystkich zdolności z tej księgi wzrosła o 5.",
+      "text": "Łotr traci dostęp do Księgi Zabójstwa, ale zyskuje dostęp do Księgi Pojedynków. Otrzymuje zdolność „Temperament” z tejże księgi. Na poziomie 10-tym możesz zamiast talentu wybrać, by móc wykupywać zdolności 3-ciego Kręgu z tejże księgi, a szansa na sukces wszystkich zdolności z tej księgi wzrosła o 5.",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 1
     },
@@ -2112,7 +2115,14 @@
       "parentId": "pathLevel:lotr:szef_kuchni:1",
       "text": "otrzymujesz dostęp do Księgi Kucharskiej, zdolność „Podstawy Kuchni” z tejże Księgi oraz 2 wybrane przepisy 1-wszego Kręgu z tej Księgi.",
       "classPathId": "classPath:lotr:szef_kuchni",
-      "level": 1
+      "level": 1,
+      "refs": [
+        "table:przepisy_kucharskie_strona_432",
+        "table:przepisy_kucharskie_strona_433",
+        "table:przepisy_kucharskie_strona_434",
+        "table:przepisy_kucharskie_strona_435",
+        "table:przepisy_kucharskie_strona_436"
+      ]
     },
     {
       "id": "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni",
@@ -2183,7 +2193,14 @@
       "parentId": "pathLevel:lotr:szef_kuchni:8",
       "text": "efekty twoich przepisów z Księgi Kucharskiej są podwojone. Otrzymujesz 2 wybrane przepisy z tej Księgi.",
       "classPathId": "classPath:lotr:szef_kuchni",
-      "level": 8
+      "level": 8,
+      "refs": [
+        "table:przepisy_kucharskie_strona_432",
+        "table:przepisy_kucharskie_strona_433",
+        "table:przepisy_kucharskie_strona_434",
+        "table:przepisy_kucharskie_strona_435",
+        "table:przepisy_kucharskie_strona_436"
+      ]
     },
     {
       "id": "pathOption:lotr:szef_kuchni:8:ostroznosc",
@@ -2243,7 +2260,7 @@
       "name": "Garść Przypraw",
       "page": 100,
       "parentId": "pathLevel:lotr:szef_kuchni:16",
-      "text": "możesz cisnąć garścią przypraw, by szybko rozproszyć wroga. Nie otrzymujesz w tej turze od niego Ataków Okazji, oraz zmniejszasz jego szanse na akcje do początku twojej kolejnej tury o 10. Nie działa na cele bez oczu i Konstrukty. Można użyć raz na turę na cel. [typ: pocisk; Czas rzucania: darmowe; Koszt: 1x Przyprawa (dowolna), 1 Kondycji, Szansa: pewne]",
+      "text": "możesz cisnąć garścią przypraw, by szybko rozproszyć wroga. Nie otrzymujesz w tej turze od niego Ataków Okazji, oraz zmniejszasz jego szanse na akcje do początku twojej kolejnej tury o 10. Nie działa na cele bez oczu i Konstrukty. Można użyć raz na turę na cel.",
       "classPathId": "classPath:lotr:szef_kuchni",
       "level": 16,
       "fields": {
@@ -2259,7 +2276,7 @@
       "name": "Rozprysk Mąki",
       "page": 100,
       "parentId": "pathLevel:lotr:szef_kuchni:16",
-      "text": "możesz rozbić wór mąki wokół siebie, tworząc potężną chmurę blokującą widok. Po użyciu, liczysz się dla objętych celów jako będący w „Ukryciu” do końca swojej tury. Po wykonaniu akcji ofensywnej wobec celu, możesz rzucasz na „Ukrycie-25” by spróbować pozostać ukrytym. Można użyć raz na 4 tury. [typ: natychmiastowe, rozbłysk; Czas rzucania: darmowe, Koszt: 1x Mąka, 2 Energii, Szansa: „Ukrycie”+10]",
+      "text": "możesz rozbić wór mąki wokół siebie, tworząc potężną chmurę blokującą widok. Po użyciu, liczysz się dla objętych celów jako będący w „Ukryciu” do końca swojej tury. Po wykonaniu akcji ofensywnej wobec celu, możesz rzucasz na „Ukrycie-25” by spróbować pozostać ukrytym. Można użyć raz na 4 tury.",
       "classPathId": "classPath:lotr:szef_kuchni",
       "level": 16,
       "fields": {

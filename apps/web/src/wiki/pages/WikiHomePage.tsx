@@ -1,6 +1,6 @@
 /**
- * Why: wiki landing: big quick-find entry, one tile per entry kind with counts, and the class → path and
- * race → origin trees (the most common ways players browse the handbook).
+ * Why: wiki landing: big quick-find entry, one tile per entry kind with counts, and the class → path,
+ * race → origin and class → ability school trees (the most common ways players browse the handbook).
  * Use in: WikiRoutes (`/wiki`).
  */
 import { PanelCard } from "@/components/ui/PanelCard";
@@ -85,6 +85,43 @@ export function WikiHomePage() {
                   </ul>
                 </li>
               ))}
+            </ul>
+          </PanelCard>
+          <PanelCard padding="md" className={s.homeWide}>
+            <Title order={3} mb="sm">
+              Szkoły i księgi zdolności
+            </Title>
+            <ul className={s.tree}>
+              {(hb.byKind.get("class") ?? []).map((c) => {
+                const schools = (hb.byKind.get("abilitySchool") ?? []).filter(
+                  (x) => x.kind === "abilitySchool" && x.classId === c.id,
+                );
+                if (!schools.length) return null;
+                return (
+                  <li key={c.id}>
+                    <EntryLink id={c.id} />
+                    <ul>
+                      {schools.map((x) => (
+                        <li key={x.id}>
+                          <EntryLink id={x.id} />
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+              <li>
+                Księgi zaawansowane
+                <ul>
+                  {(hb.byKind.get("abilitySchool") ?? [])
+                    .filter((x) => x.kind === "abilitySchool" && !x.classId)
+                    .map((x) => (
+                      <li key={x.id}>
+                        <EntryLink id={x.id} />
+                      </li>
+                    ))}
+                </ul>
+              </li>
             </ul>
           </PanelCard>
         </div>

@@ -38,11 +38,13 @@ export function QuickSumHelper() {
   const hasSumExpression = selectedExpression.trim().length > 0;
   const sumError = hasSumExpression && !sumOutcome;
 
+  // Bail out when nothing changed: the autosize textarea fires `selectionchange` on every render, and a
+  // fresh object each time made an endless update loop that starved route transitions (sheet stuck loading).
   const updateSelectionRange = useCallback((textarea: HTMLTextAreaElement) => {
-    setSelectionRange({
-      start: textarea.selectionStart,
-      end: textarea.selectionEnd,
-    });
+    const { selectionStart: start, selectionEnd: end } = textarea;
+    setSelectionRange((prev) =>
+      prev.start === start && prev.end === end ? prev : { start, end },
+    );
   }, []);
 
   const insertOperator = useCallback(
@@ -68,7 +70,9 @@ export function QuickSumHelper() {
     const textarea = textareaRef.current;
     if (!textarea) return;
 
-    const syncSelectionRange = () => updateSelectionRange(textarea);
+    const syncSelectionRange = () => {
+      if (document.activeElement === textarea) updateSelectionRange(textarea);
+    };
 
     document.addEventListener("selectionchange", syncSelectionRange);
     return () => {

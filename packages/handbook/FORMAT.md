@@ -1,0 +1,48 @@
+# Handbook data format rules (v1.1)
+
+Contract between `data/*.json` and the web renderer (`apps/web/src/wiki`). Types: `src/types.ts`.
+Goal: everything a program could use (costs, requirements, quests, stats, tables, ingredients) lives in
+typed fields, and `text` is clean prose the renderer can format. Never translate, summarize or reword:
+content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source for tables).
+
+## `text` markup (the only markup allowed)
+- Paragraphs: separated by `\n\n`. No hard line wraps inside a paragraph or list item: a single `\n`
+  only appears between list items / list and paragraph. Re-join words hyphenated by line wraps.
+- Bulleted list: each item on its own line starting with `- `. PDF bullet glyphs (private-use chars
+  U+E000–U+F8FF, ``, ``, `•`) become `- `. No private-use characters anywhere.
+- Numbered list: `1. `, `2. `…
+- Inline sub-heading inside a long rule: its own paragraph `### Heading` (verbatim heading text).
+- Term definitions (e.g. stat descriptions): `**Walka wręcz (WS)** odzwierciedla…` — bold only the
+  defined term, one paragraph or list item per term.
+- No repeated entry name/heading at the start of `text`.
+- Missing characters from extraction (dropped letters, quotes „”, dashes –, `%`) must be restored from
+  the source page.
+
+## Tables
+- A table that appears inside an entry's `text` (columns separated by runs of spaces, or level/cost
+  grids) is moved into its own `kind: "table"` entry: id `table:<snake_slug>`, `parentId` = owning
+  entry, same `page`, real `columns`/`rows` (each row exactly `columns.length` cells, cell text on one
+  line). Remove it from the owner's `text` (the renderer shows child tables under the parent).
+- A table entry's `text` holds only notes that are not in `rows` (often `""`). Never a raw dump of
+  the table.
+
+## Abilities / talents / path options
+- Header brackets like `[2 PU; Wymagania: Poziom 5]`, `[Brak kosztu PU]`, `(1 PU)` →
+  `puCost` (number, `0` for "Brak kosztu PU") and `requirements` (verbatim strings without the
+  "Wymagania:" label, e.g. `"Poziom 5"`, `"zdolność „Teleportacja”"`), and are removed from `text`.
+- Stat lines / brackets (`Typ:`, `Koszt:`, `Czas rzucania:`, `Zasięg:`, `Szansa:`, `Czas trwania:`,
+  `Odnowienie:`, …) → `fields`, removed from `text`.
+- Quest abilities (`Zadanie (!): … Nagroda (?): …`) → `activation: "zadanie"`,
+  `quest: { task, reward }` (verbatim, without the labels), removed from `text`
+  (`text` may become `""` or keep remaining notes).
+- `refs`: ids of entries the text points to (e.g. Herbalizm → the ingredient table / ingredient
+  entries; "tworzenie mikstur z tabeli mikstur specyficznych" → that table / recipe entries).
+  Only existing ids.
+
+## Recipes / ingredients
+- `recipe.ingredients`: one string per ingredient `"<N>x <Name>"`; `puCost`, `category` filled;
+  `fields` for time/requirements/effect labels. `ingredient.fields` for rarity, price, where found.
+
+## Validation
+`node packages/handbook/scripts/validate.ts` must report 0 errors (it checks word coverage per page,
+so moved text must still exist somewhere in the entry's fields/rows/quest).

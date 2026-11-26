@@ -202,7 +202,7 @@
       "name": "Niebiańska Forma",
       "page": 101,
       "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:22",
-      "text": "możesz przybrać formę z czystego Światła [typ: stan; czas rzucania: 1 tura; koszt: 4 Energii, szansa: pewne]. Będąc w tej formie, twoje „Porażenie” oślepia cel, zmniejszając jego szansę na wszystkie akcje w kolejnej turze o 10. Co czwarta instancja uzdrowienia sojusznika regeneruje Ci 1d4 punkty Energii.",
+      "text": "możesz przybrać formę z czystego Światła. Będąc w tej formie, twoje „Porażenie” oślepia cel, zmniejszając jego szansę na wszystkie akcje w kolejnej turze o 10. Co czwarta instancja uzdrowienia sojusznika regeneruje Ci 1d4 punkty Energii.",
       "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
       "level": 22,
       "fields": {
@@ -399,7 +399,7 @@
       "name": "Wrota Ny’Alotha",
       "page": 102,
       "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:23",
-      "text": "otwierasz przejście [3x1 pola] do wymiaru przekraczającego możliwości pojmowania śmiertelników. Z tej niezbadanej przestrzeni nie ma powrotu.\n\nCzas rzucania: 3 tury\nSzansa: UM-15 (3x)\nKoszt: 3 Energii co turę przywoływania\nZasięg rzucania: 6 + 1/10 Szaleństwa [jednostek]\nWrota utrzymują się 9 tur i mają szansę (67%) na pochwycenie każdej pobliskiej istoty w zasięgu 15 jednostek (osobny rzut na każdy cel w zasięgu) Obcymi Mackami. Macka ma 10+1/10 STA Życia i będzie przyciągała pochwyconą istotę o 1d4+1 jednostek co turę do momentu jej uwolnienia lub zagłady w odmętach Śniącego Miasta.",
+      "text": "otwierasz przejście [3x1 pola] do wymiaru przekraczającego możliwości pojmowania śmiertelników. Z tej niezbadanej przestrzeni nie ma powrotu. Wrota utrzymują się 9 tur i mają szansę (67%) na pochwycenie każdej pobliskiej istoty w zasięgu 15 jednostek (osobny rzut na każdy cel w zasięgu) Obcymi Mackami. Macka ma 10+1/10 STA Życia i będzie przyciągała pochwyconą istotę o 1d4+1 jednostek co turę do momentu jej uwolnienia lub zagłady w odmętach Śniącego Miasta.",
       "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
       "level": 23,
       "fields": {
@@ -434,7 +434,7 @@
       "name": "Ścieżka Porządku",
       "page": 103,
       "parentId": "pathLevel:kaplan:kaplan_tytanow:1",
-      "text": "Kapłan traci dostęp do zdolności z Księgi Cienia. Zamiast tego zyskuje dostęp do 1wszego i 2-giegu Kręgu zdolności z Księgi Mocy Tajemnych Maga. Na poziomie 10 możesz wybrać talent „Specjalizacja w Magii Tajemnej” (z drzewka talentów Maga).",
+      "text": "Kapłan traci dostęp do zdolności z Księgi Cienia. Zamiast tego zyskuje dostęp do 1-wszego i 2-giegu Kręgu zdolności z Księgi Mocy Tajemnych Maga. Na poziomie 10 możesz wybrać talent „Specjalizacja w Magii Tajemnej” (z drzewka talentów Maga).",
       "classPathId": "classPath:kaplan:kaplan_tytanow",
       "level": 1
     },
@@ -484,7 +484,7 @@
       "name": "Wybuch Tajemnego Światła",
       "page": 103,
       "parentId": "pathLevel:kaplan:kaplan_tytanow:4",
-      "text": "łączysz Moce Tajemne i Światło. Zadaje obrażenia pojedynczemu celowi i wytwarza obok niego Anomalię. Kiedy ty lub sojusznik wejdziecie w nią (nie liczy się samo przebiegnięcie przez pole przez nią zajmowane), przywróci ona 1d4 Życia i Energii wbiegającemu i zniknie. [Typ: natychmiastowe; Obrażenia: 1d8+1/20INT+1/20SPT; Koszt: 2 Energii; Czas rzucania: 0,5 tury; Zasięg: 8+1/20 PER; Szansa: UM+10]. Można użyć raz na 4 tury.",
+      "text": "łączysz Moce Tajemne i Światło. Zadaje obrażenia pojedynczemu celowi i wytwarza obok niego Anomalię. Kiedy ty lub sojusznik wejdziecie w nią (nie liczy się samo przebiegnięcie przez pole przez nią zajmowane), przywróci ona 1d4 Życia i Energii wbiegającemu i zniknie. Można użyć raz na 4 tury.",
       "classPathId": "classPath:kaplan:kaplan_tytanow",
       "level": 4,
       "fields": {
@@ -739,7 +739,7 @@
       "name": "Ścieżka Bóstw Nieba",
       "page": 104,
       "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:8",
-      "text": "Kapłan zyskuje dostęp do 1. i 2. Kręgu zdolności Księgi Powietrza Szamana. Otrzymujesz za darmo 2 jego zdolności z jej 1. Kręgu. Zwiększa Ducha (SPT) o 3.",
+      "text": "Kapłan zyskuje dostęp do 1. i 2. Kręgu zdolności Księgi Powietrza Szamana.\nOtrzymujesz za darmo 2 jego zdolności z jej 1. Kręgu. Zwiększa Ducha (SPT) o 3.",
       "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
       "level": 8
     },
@@ -1029,9 +1029,12 @@
       "name": "Stado",
       "page": 106,
       "parentId": "pathLevel:kaplan:zawierzony_smokom:1",
-      "text": "wybierz Smocze Stado z tabeli, któremu służysz. Wpływa na Smocze Błogosławieństwa postaci i zdolności, jakie otrzymujesz przy dalszych awansach. Otrzymujesz 1 Smocze Błogosławieństwo Postaci teraz, jak również na poziomach 4-tym, 12tym, i 16-tym.",
+      "text": "wybierz Smocze Stado z tabeli, któremu służysz. Wpływa na Smocze Błogosławieństwa postaci i zdolności, jakie otrzymujesz przy dalszych awansach. Otrzymujesz 1 Smocze Błogosławieństwo Postaci teraz, jak również na poziomach 4-tym, 12-tym, i 16-tym.",
       "classPathId": "classPath:kaplan:zawierzony_smokom",
-      "level": 1
+      "level": 1,
+      "refs": [
+        "table:tabela_smoczych_blogoslawienstw"
+      ]
     },
     {
       "id": "pathOption:kaplan:zawierzony_smokom:1:smocze_skrzydla",
@@ -1059,7 +1062,7 @@
       "name": "„Porażenie”, „Pokuta” i „Uderzenie Umysłu”",
       "page": 106,
       "parentId": "pathLevel:kaplan:zawierzony_smokom:4",
-      "text": "„Porażenie”, „Pokuta” i „Uderzenie Umysłu” otrzymują Smocze Błogosławieństwo zdolności.",
+      "text": "otrzymują Smocze Błogosławieństwo zdolności.",
       "classPathId": "classPath:kaplan:zawierzony_smokom",
       "level": 4
     },
@@ -1069,7 +1072,7 @@
       "name": "Zionięcie",
       "page": 106,
       "parentId": "pathLevel:kaplan:zawierzony_smokom:4",
-      "text": "wywołujesz podmuch wzmocniony Smoczym Błogosławieństwem [Typ: pocisk, stożek; Czas rzucania: 1 tura; Koszt: 3 Energii; Obrażenia: 2d4+1/15 SPT]. Obrażenia zwiększają się o 1d4 na poziomach 10-tym i 20-tym.",
+      "text": "wywołujesz podmuch wzmocniony Smoczym Błogosławieństwem. Obrażenia zwiększają się o 1d4 na poziomach 10-tym i 20-tym.",
       "classPathId": "classPath:kaplan:zawierzony_smokom",
       "level": 4,
       "fields": {
@@ -1178,7 +1181,10 @@
       "parentId": "pathLevel:kaplan:zawierzony_smokom:16",
       "text": "dostajesz dostęp do rytuału twojego Smoczego Stada. Każdy kosztuje 2 Punkty przygotowania i 1 godzinę czasu.",
       "classPathId": "classPath:kaplan:zawierzony_smokom",
-      "level": 16
+      "level": 16,
+      "refs": [
+        "table:tabela_rytualow_aspektu"
+      ]
     },
     {
       "id": "pathLevel:kaplan:zawierzony_smokom:20",

@@ -160,9 +160,14 @@
       "name": "Loża Mrocznych Magów",
       "page": 150,
       "parentId": "pathLevel:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16",
-      "text": "jeśli w zasięgu do 10 j. są przynajmniej 2 sprzymierzone istoty ze Sztuką Magiczną (3), możecie poświęcić 1 h i 2 Punkty Przygotowania, by studiować razem sekrety magii i lepiej uzupełniać się, przy rzucaniu zaklęć. Efekt zapewnia członkom na stałe +1 INT (może kumulować się do +5), jak również zwiększa maksymalną Energię uczestników w następnym dniu o +3. Spotkanie Loży można wykonać maksymalnie raz dziennie.\nZadanie (!): Poprowadź łącznie 5 Spotkań Loży.\nNagroda (?): Jeśli jesteś przynajmniej 10 j. od innego członka loży, wasze UM rośnie o +10, a obrażenia waszych zdolności rosną o +1 [nie kumuluje się].",
+      "text": "jeśli w zasięgu do 10 j. są przynajmniej 2 sprzymierzone istoty ze Sztuką Magiczną (3), możecie poświęcić 1 h i 2 Punkty Przygotowania, by studiować razem sekrety magii i lepiej uzupełniać się, przy rzucaniu zaklęć. Efekt zapewnia członkom na stałe +1 INT (może kumulować się do +5), jak również zwiększa maksymalną Energię uczestników w następnym dniu o +3. Spotkanie Loży można wykonać maksymalnie raz dziennie.",
       "classPathId": "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
-      "level": 16
+      "level": 16,
+      "activation": "zadanie",
+      "quest": {
+        "task": "Poprowadź łącznie 5 Spotkań Loży.",
+        "reward": "Jeśli jesteś przynajmniej 10 j. od innego członka loży, wasze UM rośnie o +10, a obrażenia waszych zdolności rosną o +1 [nie kumuluje się]."
+      }
     },
     {
       "id": "pathLevel:czarnoksieznik:czarnoksieznik_czarnego_zniwa:21",
@@ -442,7 +447,7 @@
       "name": "Forma Demona",
       "page": 151,
       "parentId": "pathLevel:czarnoksieznik:lowca_demonow:22",
-      "text": "na 10 tur uwalniasz pełnię mocy swojego Demona. Twój Pancerz rośnie o 1, a koszt Energii twoich zdolności zmniejsza się o 1. Wejście w stan przywraca Ci 1+1/10 STA Życia. Zdolności można użyć raz na dzień. Możesz przebywać w tym stanie maksymalnie 1 minutę. [Typ: stan; Czas rzucania: darmowe; Koszt: 2 Kondycji, 2 Energii; Szansa: pewne]",
+      "text": "na 10 tur uwalniasz pełnię mocy swojego Demona. Twój Pancerz rośnie o 1, a koszt Energii twoich zdolności zmniejsza się o 1. Wejście w stan przywraca Ci 1+1/10 STA Życia. Zdolności można użyć raz na dzień. Możesz przebywać w tym stanie maksymalnie 1 minutę.",
       "classPathId": "classPath:czarnoksieznik:lowca_demonow",
       "level": 22,
       "fields": {
@@ -479,7 +484,10 @@
       "parentId": "pathLevel:czarnoksieznik:imp_onujacy_czarownik:1",
       "text": "Czarnoksiężnik otrzymuje Impa Chowańca (wybór z tabelki). Kiedy Imp ten jest przywołany, zmniejsza maksymalną Energię postaci o 1. Imp ten nie znika, kiedy Czarnoksiężnik traci przytomność czy usypia, lecz jedynie w przypadku śmierci swego Pana lub gdy sam zostaje odwołany [1 tura, akcja „Inne”]. Jeśli Imp polegnie w walce, można go przyzwać ponownie [tego samego Demona] rzucając czar przez okres 5 minut. Imp Chowaniec może oddalić się od Czarnoksiężnika na odległość do 1 kilometra.",
       "classPathId": "classPath:czarnoksieznik:imp_onujacy_czarownik",
-      "level": 1
+      "level": 1,
+      "refs": [
+        "table:tabela_demonicznego_towarzysza"
+      ]
     },
     {
       "id": "pathOption:czarnoksieznik:imp_onujacy_czarownik:1:opt_2",
@@ -929,7 +937,10 @@
       "parentId": "pathLevel:czarnoksieznik:nekrolita:17",
       "text": "korzystając z energii poległych sług możesz wzmacniać nowo przywołane istoty. Za każdym razem, gdy upada istota przywołana (ginie lub jej czas przywołania kończy się), zyskujesz 1 ładunek tej zdolności – możesz posiadać maksymalnie 10 ładunków Infuzji, które są tracone w tempie 1 na godzinę poza walką. Kiedy przywołujesz istotę, możesz wydać odpowiednią ilość ładunków (wedle tabeli), by przywoływana istota otrzymała wskazany bonus.",
       "classPathId": "classPath:czarnoksieznik:nekrolita",
-      "level": 17
+      "level": 17,
+      "refs": [
+        "table:tabela_infuzji_nekrolity"
+      ]
     },
     {
       "id": "pathOption:czarnoksieznik:nekrolita:17:spaczony_zniwiarz",
@@ -1534,7 +1545,7 @@
       "name": "Demoniczne Podszepty",
       "page": 158,
       "parentId": "pathLevel:czarnoksieznik:lamacz_umyslow:15",
-      "text": "otrzymujesz talent „Demoniczne Opętanie”. Możesz użyć go w walce, wywołując rzut na „Koncentrację”. Jeśli wróg nie zda, demon przejmie kontrolę nad wybranym wrogiem w walce na 0,5 tury, po czym opuści ciało. Można użyć raz na cel na godzinę. [typ: natychmiastowe, klątwa (1), koszt: 3 Energii, czas rzucania: 1 tura]",
+      "text": "otrzymujesz talent „Demoniczne Opętanie”. Możesz użyć go w walce, wywołując rzut na „Koncentrację”. Jeśli wróg nie zda, demon przejmie kontrolę nad wybranym wrogiem w walce na 0,5 tury, po czym opuści ciało. Można użyć raz na cel na godzinę.",
       "classPathId": "classPath:czarnoksieznik:lamacz_umyslow",
       "level": 15,
       "fields": {
@@ -1569,9 +1580,14 @@
       "name": "Mroczna Triada",
       "page": 158,
       "parentId": "pathLevel:czarnoksieznik:lamacz_umyslow:22",
-      "text": "Zadanie (!): Posiadaj co najmniej 99 Szaleństwa.\nNagroda (?): Twoja wypaczona moralność ułatwia magię opartą na manipulacji i krzywdzie. Otrzymujesz następujące efekty:\n- Psychopatia - Twoje Szaleństwo wynosi zawsze 99. Teraz zamiast generować Szaleństwo, odzyskujesz równowartość Życia.\n- Narcyzm – zwiększa efekty leczące obejmujące Ciebie o 1.\n- Makiawelizm – zmniejsza szansę na „Koncentrację” o 10 u wszystkich istot w zasięgu 15 j. od Czarnoksiężnika.",
+      "text": "",
       "classPathId": "classPath:czarnoksieznik:lamacz_umyslow",
-      "level": 22
+      "level": 22,
+      "activation": "zadanie",
+      "quest": {
+        "task": "Posiadaj co najmniej 99 Szaleństwa.",
+        "reward": "Twoja wypaczona moralność ułatwia magię opartą na manipulacji i krzywdzie. Otrzymujesz następujące efekty:\n- Psychopatia - Twoje Szaleństwo wynosi zawsze 99. Teraz zamiast generować Szaleństwo, odzyskujesz równowartość Życia.\n- Narcyzm – zwiększa efekty leczące obejmujące Ciebie o 1.\n- Makiawelizm – zmniejsza szansę na „Koncentrację” o 10 u wszystkich istot w zasięgu 15 j. od Czarnoksiężnika."
+      }
     },
     {
       "id": "classPath:czarnoksieznik:plugawiciel_krwi",
@@ -1713,7 +1729,10 @@
       "parentId": "pathLevel:czarnoksieznik:plugawiciel_krwi:12",
       "text": "możesz przeprowadzić rytuał pozbawiający chętnego, lub unieruchomionego demona jego przesyconej mocą Fel krwi. Zasady jej wykorzystania są spisane w tabeli.",
       "classPathId": "classPath:czarnoksieznik:plugawiciel_krwi",
-      "level": 12
+      "level": 12,
+      "refs": [
+        "table:tabela_demonicznej_krwi"
+      ]
     },
     {
       "id": "pathLevel:czarnoksieznik:plugawiciel_krwi:17",

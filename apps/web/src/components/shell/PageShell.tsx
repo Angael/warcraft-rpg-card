@@ -1,5 +1,5 @@
 /**
- * Why: frame for non-sheet pages (hub, wiki, tools, wizard): the shared top bar above the page content.
+ * Why: frame for non-sheet pages (hub, wiki, wizard): the shared top bar above the page content.
  * Use in: App routes.
  */
 import type { ReactNode } from "react";

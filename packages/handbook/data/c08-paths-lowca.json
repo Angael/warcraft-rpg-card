@@ -628,7 +628,7 @@
       "name": "Szybcy i krytyczni",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:22",
-      "text": "w pierwszych trzech (3) turach walki, szansa na trafienie krytyczne Twoja , jak również Zwierzęcego Towarzysza, rośnie o 5.",
+      "text": "w pierwszych trzech (3) turach walki, szansa na trafienie krytyczne Twoja, jak również Zwierzęcego Towarzysza, rośnie o 5.",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 22
     },
@@ -638,7 +638,7 @@
       "name": "Wezwanie Władcy",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:22",
-      "text": "wzywasz na pomoc w walce dzikie istoty. Na końcu następnej tury Łowcy na pole bitwy (10 j. od Łowcy) przybywa dwóch dodatkowych Zwierzęcych Towarzyszy (typów nieposiadanych przez Łowcę) [jednak z Życiem mniejszym o 3] . Istoty nie czerpią z wzmocnień zapewnianych przez zdolności pasywne ze Ścieżki, księgi „Władzy nad Zwierzętami” czy Talentów Łowcy. Istoty te pozostają do końca walki. Można użyć 2 razy dziennie (nie częściej niż raz na godzinę), jako pewnej akcji darmowej.",
+      "text": "wzywasz na pomoc w walce dzikie istoty. Na końcu następnej tury Łowcy na pole bitwy (10 j. od Łowcy) przybywa dwóch dodatkowych Zwierzęcych Towarzyszy (typów nieposiadanych przez Łowcę) [jednak z Życiem mniejszym o 3]. Istoty nie czerpią z wzmocnień zapewnianych przez zdolności pasywne ze Ścieżki, księgi „Władzy nad Zwierzętami” czy Talentów Łowcy. Istoty te pozostają do końca walki. Można użyć 2 razy dziennie (nie częściej niż raz na godzinę), jako pewnej akcji darmowej.",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 22
     },
@@ -1295,9 +1295,12 @@
       "name": "Gilotyna",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:22",
-      "text": "wyrzucasz w niebo masywne ostrze. Wybierasz obszar 2x1 j., na który ostrze to spadnie na początku twojej kolejnej tury. Użycie Gilotyny jest akcją typu „Inne” zajmującą 0,5 tury o szansie na sukces BS+MBB+10 i koszcie 4 punktów Energii. Przy trafieniu Gilotyna zadaje 2d8+1/10 STR obrażeń przebijających. [Wymaga: 1x Gilotyna]",
+      "text": "wyrzucasz w niebo masywne ostrze. Wybierasz obszar 2x1 j., na który ostrze to spadnie na początku twojej kolejnej tury. Użycie Gilotyny jest akcją typu „Inne” zajmującą 0,5 tury o szansie na sukces BS+MBB+10 i koszcie 4 punktów Energii. Przy trafieniu Gilotyna zadaje 2d8+1/10 STR obrażeń przebijających.",
       "classPathId": "classPath:lowca:lowca_glow",
-      "level": 22
+      "level": 22,
+      "fields": {
+        "Wymaga": "1x Gilotyna"
+      }
     },
     {
       "id": "pathOption:lowca:lowca_glow:22:opt_2",
@@ -1395,7 +1398,7 @@
       "name": "Chmara Kruków",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:4",
-      "text": "przywołujesz Chmarę Kruków, by rozdziobały twoich przeciwników. Utrzymują się one 10 minut i możesz utrzymać z nimi mentalną więź - widząc oczami wybranego z kruków. Na raz przywołana może być tylko jedna chmara. [Typ: przywołanie; Czas rzucania: 1 tura; Zasięg: 6+1/20 PER; Koszt: 4 Energii, 1 Punkt Przygotowania, Szansa: CHA+INT]",
+      "text": "przywołujesz Chmarę Kruków, by rozdziobały twoich przeciwników. Utrzymują się one 10 minut i możesz utrzymać z nimi mentalną więź - widząc oczami wybranego z kruków. Na raz przywołana może być tylko jedna chmara.",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 4,
       "fields": {
@@ -1423,7 +1426,7 @@
       "name": "Aspekt Piekłodzika",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:9",
-      "text": "twoje trafienia krytyczne ataku podstawowego [również zniweczone przez reakcje] stapiają duszę celu, zadając na początku jego tury 1d4+2 obrażeń przebijających [Fel] przez 2 kolejne tury. [typ: stan; czas rzucania: 1 tura; koszt: brak; szansa: pewne]",
+      "text": "twoje trafienia krytyczne ataku podstawowego [również zniweczone przez reakcje] stapiają duszę celu, zadając na początku jego tury 1d4+2 obrażeń przebijających [Fel] przez 2 kolejne tury.",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 9,
       "fields": {
@@ -1439,7 +1442,7 @@
       "name": "Aspekt Ogara Spaczenia",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:9",
-      "text": "zapewnia 2 Odporności na Magię tobie i towarzyszowi, a wasze skuteczne ataki i strzały podstawowe [wykonano rzut na obrażenia] spalają 1 Energii celu i zmniejszają szansę na sukces jego kolejnej zdolności o 5 [typ: stan; czas rzucania: 1 tura; koszt: brak; szansa: pewne]",
+      "text": "zapewnia 2 Odporności na Magię tobie i towarzyszowi, a wasze skuteczne ataki i strzały podstawowe [wykonano rzut na obrażenia] spalają 1 Energii celu i zmniejszają szansę na sukces jego kolejnej zdolności o 5",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 9,
       "fields": {
@@ -1455,7 +1458,7 @@
       "name": "Aspekt Bestii Spaczenia",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:9",
-      "text": "zwiększa obrażenia od zdolności typu “pocisk” o 1. Po wykonaniu takiej zdolności, kolejny atak/strzał podstawowy towarzysza zadaje dodatkowe 1 obrażeń. [typ: stan; czas rzucania: 1 tura; koszt: brak; szansa: pewne]",
+      "text": "zwiększa obrażenia od zdolności typu “pocisk” o 1. Po wykonaniu takiej zdolności, kolejny atak/strzał podstawowy towarzysza zadaje dodatkowe 1 obrażeń.",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 9,
       "fields": {
@@ -1512,7 +1515,7 @@
       "name": "Jazgot zniszczenia",
       "page": 87,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:16",
-      "text": "towarzysz wydaje ryk, przerażając wrogów. Można użyć raz na 4 tury. [Typ: natychmiastowe, rozbłysk, strach (20); Szansa: CHA+15; Czas rzucania: 0,5 tury towarzysza]",
+      "text": "towarzysz wydaje ryk, przerażając wrogów. Można użyć raz na 4 tury.",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 16,
       "fields": {
@@ -1547,7 +1550,7 @@
       "name": "Forma Demona",
       "page": 87,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:22",
-      "text": "na 10 tur uwalniasz pełnię mocy swojego Demona. Twój Pancerz rośnie o 1, a koszt Energii twoich zdolności zmniejsza się o 1. Wejście w stan przywraca Ci 1+1/20 STA Życia. Zdolności można użyć raz na dzień. (dzieli czas odnowienia ze „Zwierzęcą Formą Demona”) [Typ: wzmocnienie; Czas rzucania: darmowe; Koszt: 2 Kondycji, 2 Energii; Szansa: pewne]",
+      "text": "na 10 tur uwalniasz pełnię mocy swojego Demona. Twój Pancerz rośnie o 1, a koszt Energii twoich zdolności zmniejsza się o 1. Wejście w stan przywraca Ci 1+1/20 STA Życia. Zdolności można użyć raz na dzień. (dzieli czas odnowienia ze „Zwierzęcą Formą Demona”)",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 22,
       "fields": {
@@ -1563,7 +1566,7 @@
       "name": "Zwierzęca Forma Demona",
       "page": 87,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:22",
-      "text": "na 10 tur twój towarzysz uwalnia pełnię mocy swojego Demona. Zadawane przez niego obrażenia wzrastają o 1 oraz zasięg ruchów o +1/+2/+2. Podczas wejścia w stan otrzymuje 1d20 Osłony, która na początku jego kolejnej tury wybucha, zadając wszystkim istotom w zasięgu 3j. natychmiastowe obrażenia [Fel] równe pozostałej osłonie. (dzieli czas odnowienia z \"Formą Demona”). [Typ: wzmocnienie; Czas rzucania: darmowe; Koszt: 2 Kondycji (towarzysza), 2 Energii (łowcy); Szansa: pewne]",
+      "text": "na 10 tur twój towarzysz uwalnia pełnię mocy swojego Demona. Zadawane przez niego obrażenia wzrastają o 1 oraz zasięg ruchów o +1/+2/+2. Podczas wejścia w stan otrzymuje 1d20 Osłony, która na początku jego kolejnej tury wybucha, zadając wszystkim istotom w zasięgu 3j. natychmiastowe obrażenia [Fel] równe pozostałej osłonie. (dzieli czas odnowienia z \"Formą Demona”).",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 22,
       "fields": {

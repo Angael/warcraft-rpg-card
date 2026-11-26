@@ -78,6 +78,23 @@ describe("search", () => {
   it("highlights tokens in the original (accented) text", () => {
     expect(highlightRanges("Zręczność", "zrecz")).toEqual([[0, 5]]);
   });
+
+  it("highlights a short token as its own word, not inside a longer match", () => {
+    expect(highlightRanges("Burza z piorunami", "burza z piorunami")).toEqual([
+      [0, 5],
+      [6, 7],
+      [8, 17],
+    ]);
+  });
+
+  it("does not highlight short tokens mid-word", () => {
+    expect(highlightRanges("Deszcz i Pioruny", "burza z")).toEqual([]);
+    expect(highlightRanges("Furia Burzy", "burza z")).toEqual([]);
+  });
+
+  it("prefers word-start matches for longer tokens", () => {
+    expect(highlightRanges("Wichura burzowa", "burz")).toEqual([[8, 12]]);
+  });
 });
 
 describe("creature children", () => {

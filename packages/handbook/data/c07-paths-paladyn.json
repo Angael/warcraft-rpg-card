@@ -180,10 +180,14 @@
       "name": "Przysięga Srebrnej Dłoni",
       "page": 71,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:16",
-      "text": "Zadanie (!): Udaj się do Sanktuarium Nadziei Światła i złóż uroczyste śluby. Nagroda(?): Uzyskujesz dostęp do wszystkich zdolności 3 Kręgu Paladyna. Dodatkowo otrzymujesz 3 PU.",
+      "text": "",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 16,
-      "activation": "zadanie"
+      "activation": "zadanie",
+      "quest": {
+        "task": "Udaj się do Sanktuarium Nadziei Światła i złóż uroczyste śluby.",
+        "reward": "Uzyskujesz dostęp do wszystkich zdolności 3 Kręgu Paladyna. Dodatkowo otrzymujesz 3 PU."
+      }
     },
     {
       "id": "pathLevel:paladyn:rycerz_srebrnej_dloni:22",
@@ -212,10 +216,14 @@
       "name": "Poszukiwanie Srebrnej Dłoni",
       "page": 72,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:22",
-      "text": "Zadanie (!): Odnajdź Srebrną Dłoń Tyra. Nagroda(?): Wybierz 1 z poniższych mądrości:\n- Odwaga Tyra– nie utracisz przytomności poniżej 0 punktów Życia.\n- Poświęcenie Tyra – kiedy jeden z twoich sprzymierzeńców (w zasięgu do 5+1/20 SPT j.) otrzymuje obrażenia (po redukcji przez Pancerz), możesz je przekierować na siebie (jako obrażenia prawdziwe, darmowa reakcja raz na turę), jednak zmniejszone o 1 punkt;\n- Niezachwianie Tyra – automatycznie zdajesz wszystkie testy na Szaleństwo. Zwiększasz swojego Ducha (SPT) o 12.\n- Światło Tyra – co trzy ataki podstawowe, które nie zadały obrażeń krytycznych (cios musiał być wyprowadzony, ale nie być w zakresie trafienia krytycznego lub pozostał bez skutku przez akcje reakcji / blok przeciwnika), twój następny atak podstawowy zada 1+1/10 SPT dodatkowych obrażeń i przywróci Ci 2 punkt Energii [nawet jeśli chybisz]. Efekt może wystąpić nie częściej niż raz na 3 tury.",
+      "text": "",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 22,
-      "activation": "zadanie"
+      "activation": "zadanie",
+      "quest": {
+        "task": "Odnajdź Srebrną Dłoń Tyra.",
+        "reward": "Wybierz 1 z poniższych mądrości:\n- Odwaga Tyra– nie utracisz przytomności poniżej 0 punktów Życia.\n- Poświęcenie Tyra – kiedy jeden z twoich sprzymierzeńców (w zasięgu do 5+1/20 SPT j.) otrzymuje obrażenia (po redukcji przez Pancerz), możesz je przekierować na siebie (jako obrażenia prawdziwe, darmowa reakcja raz na turę), jednak zmniejszone o 1 punkt;\n- Niezachwianie Tyra – automatycznie zdajesz wszystkie testy na Szaleństwo. Zwiększasz swojego Ducha (SPT) o 12.\n- Światło Tyra – co trzy ataki podstawowe, które nie zadały obrażeń krytycznych (cios musiał być wyprowadzony, ale nie być w zakresie trafienia krytycznego lub pozostał bez skutku przez akcje reakcji / blok przeciwnika), twój następny atak podstawowy zada 1+1/10 SPT dodatkowych obrażeń i przywróci Ci 2 punkt Energii [nawet jeśli chybisz]. Efekt może wystąpić nie częściej niż raz na 3 tury."
+      }
     },
     {
       "id": "classPath:paladyn:lamacz_zaklec",
@@ -365,7 +373,7 @@
       "name": "Pocisk Spalenia Many",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:16",
-      "text": "możesz wysłać we wroga pocisk, który po trafieniu zada mu obrażenia prawdziwe o wartości 1d4+1/20 SPT i spali mu tyle samo Energii. [Typ: pocisk, prawdziwe, Obrażenia: 1d4+1/20 SPT, Koszt: 2 Energii, Czas rzucania: 0,5 tury, Zasięg: 8+1/20 PER, Szansa: UM+5]",
+      "text": "możesz wysłać we wroga pocisk, który po trafieniu zada mu obrażenia prawdziwe o wartości 1d4+1/20 SPT i spali mu tyle samo Energii.",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 16,
       "fields": {
@@ -1164,7 +1172,7 @@
       "name": "Pomniejsze Zionięcie",
       "page": 77,
       "parentId": "pathLevel:paladyn:smoczy_czempion:14",
-      "text": "wywołujesz podmuch mocy swojego Stada, który zadaje obrażenia wszystkim istotom na obszarze [Typ: pocisk, stożek; Czas rzucania: 0,5 tury; Koszt: 3 Energii; Obrażenia: 2d4+1/15 SPT]. Obrażenia zdolności zwiększają się o 1d4 na poziomie 21-wszym.",
+      "text": "wywołujesz podmuch mocy swojego Stada, który zadaje obrażenia wszystkim istotom na obszarze. Obrażenia zdolności zwiększają się o 1d4 na poziomie 21-wszym.",
       "classPathId": "classPath:paladyn:smoczy_czempion",
       "level": 14,
       "fields": {
@@ -1259,7 +1267,7 @@
       "name": "Godzina Śmierci",
       "page": 78,
       "parentId": "pathLevel:paladyn:rycerz_smierci:6",
-      "text": "tracisz jedną zdolność rasową (według tabeli), lecz zyskujesz w zamian zdolność:\n- „Nieumarły Rycerz” – postać nie żyje. Kiedy obliczasz wartość swojego maksymalnego Życia wybierasz korzystniejszy z poniższych wzorów i podstawiasz nim wartość STA we wzorze na Życie – 2/3 STA + 1/2 SPT lub 2/3 STA + 1/2 STR . Wartość punktów Życia przywracanych Rycerzowi Śmierci przez inne postacie jest obniżona o 1 punkt.",
+      "text": "tracisz jedną zdolność rasową (według tabeli), lecz zyskujesz w zamian zdolność:\n- „Nieumarły Rycerz” – postać nie żyje. Kiedy obliczasz wartość swojego maksymalnego Życia wybierasz korzystniejszy z poniższych wzorów i podstawiasz nim wartość STA we wzorze na Życie – 2/3 STA + 1/2 SPT lub 2/3 STA + 1/2 STR. Wartość punktów Życia przywracanych Rycerzowi Śmierci przez inne postacie jest obniżona o 1 punkt.",
       "classPathId": "classPath:paladyn:rycerz_smierci",
       "level": 6
     },
@@ -1351,7 +1359,7 @@
       "name": "Runa Upadłego Krzyżowca",
       "page": 78,
       "parentId": "pathLevel:paladyn:rycerz_smierci:16",
-      "text": "po rzuceniu z sukcesem „Ciosu Krzyżowca”, możesz zwiększyć wartość jego bonusu do obrażeń o 1 , jak również swoją Odporność na Magię o 1 (do początku następnej tury). Efekt nie kumuluje się. Można użyć 1/15 STR razy na godzinę.",
+      "text": "po rzuceniu z sukcesem „Ciosu Krzyżowca”, możesz zwiększyć wartość jego bonusu do obrażeń o 1, jak również swoją Odporność na Magię o 1 (do początku następnej tury). Efekt nie kumuluje się. Można użyć 1/15 STR razy na godzinę.",
       "classPathId": "classPath:paladyn:rycerz_smierci",
       "level": 16
     },
