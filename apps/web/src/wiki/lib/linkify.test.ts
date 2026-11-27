@@ -178,3 +178,20 @@ describe("breadcrumb", () => {
     ]);
   });
 });
+
+describe("manual [[label|id]] links", () => {
+  const index = buildIndex([chunk]);
+  it("links the label to the id, inflected or not", () => {
+    expect(linkify(index, "poza [[Gniewem|ability:gniew]] i reszta")).toEqual([
+      { text: "poza " },
+      { text: "Gniewem", id: "ability:gniew" },
+      { text: " i reszta" },
+    ]);
+  });
+  it("renders an unknown id as plain label", () => {
+    expect(linkify(index, "[[Coś|keyword:brak]]")).toEqual([{ text: "Coś" }]);
+  });
+  it("is stripped from plain text", () => {
+    expect(stripMarkup("a [[Gniewem|ability:gniew]] b")).toBe("a Gniewem b");
+  });
+});

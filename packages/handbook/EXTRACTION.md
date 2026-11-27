@@ -15,7 +15,8 @@ Read `types.ts` fully first. This is data entry: do not write or change any code
 2. **One entry per heading-level thing** (rule section, race, origin, path, path level, option, ability, talent, creature, table, item, recipe...).
 3. `text` = the entry's own body text. Do not repeat the heading line. Do not include text of child entries in the parent.
    Join lines broken by wrapping into normal sentences. Paragraphs: `"\n\n"`. List items: `"\n- item"`.
-4. Structured fields are **copies** of facts already in `text`, never the only place. If unsure about a field, leave it out.
+4. Put labeled facts in structured fields and keep prose in `text`. Store each fact once.
+   Follow `FORMAT.md` for markup and field placement.
 5. Skip only: page footers `Strona | N`, empty pages, and the legal notice header/footer.
 6. Pages: `page` = page where the heading is; `pageEnd` only when the entry continues to later pages.
 7. If something can't be placed, put it in `leftovers` with the page and a short reason. Better leftovers than lost text.
@@ -53,7 +54,7 @@ If two ids would collide inside your chunk, append `_2`, `_3`.
 
 ## Per-kind hints
 - **Path pages**: `classPath` entry (intro text, if any) → one `pathLevel` per "Poziom N:" (with `choose` from "Wybierz N z poniższych") → one `pathOption` per bullet/option. Granted (non-choice) lines are options too.
-- **Abilities**: heading like `Stan bitewny (aktywna) [2 PU]` → name `Stan bitewny`, activation `aktywna`, puCost 2. "[Brak kosztu PU ...]" → puCost 0 and the rest of the bracket into `requirements`. Circle from the latest `KRĄG I/II/III` header (1/2/3). Lines like `Typ: natychmiastowe`, `Zasięg: 10`, `Szansa: UM + 10` → `fields`, and keep them in `text` too.
+- **Abilities**: heading like `Stan bitewny (aktywna) [2 PU]` → name `Stan bitewny`, activation `aktywna`, puCost 2. "[Brak kosztu PU ...]" → puCost 0 and the rest of the bracket into `requirements`. Circle from the latest `KRĄG I/II/III` header (1/2/3). Lines like `Typ: natychmiastowe`, `Zasięg: 10`, `Szansa: UM + 10` → `fields`.
 - **Talents**: `TALENTY X` / `POZIOM 5` → one `talentTier`, numbered talents `1. „Name” (pasywna) – ...` → `talent` entries.
 - **Creatures**: stat lines (`Życie: 11 [istota średnia]`, WS, BS, Pancerz, ...) → `stats` (key = label, value = verbatim rest), size from the brackets, attacks/abilities → `actions`.
 - **Tables**: `columns` = header cells, `rows` = one array per row, every row same length (pad with ""). Use the `.layout.txt` file. Put any prose around the table in `text`.

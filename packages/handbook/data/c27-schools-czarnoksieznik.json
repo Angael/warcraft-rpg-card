@@ -26,7 +26,7 @@
         "INT >= 30"
       ],
       "fields": {
-        "Typ": "natychmiastowe",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
         "Koszt": "brak",
         "Czas rzucania": "1 tura",
         "Zasięg": "10",
@@ -39,11 +39,11 @@
       "name": "Inkantacja do Chaosu",
       "page": 354,
       "parentId": "abilitySchool:zniszczenie",
-      "text": "Składasz Energii Fel ofiarę ze swoich myśli. Zdolności tej można użyć w tej samej turze, co innej zdolności lub użyć jej dwukrotnie. Rzucasz na losy z 6 efektów (rzut 1d6):\n- 1. Zadaje wszystkim istotom (w zasięgu 10 j.) i Tobie 1 punkt obrażeń prawdziwych.\n- 2. Zwiększa obrażenia zadawane przez następny atak, strzał podstawowy lub pocisk Twój i twoich sojuszników (maksymalnie 1+1/20 INT istot, w zasięgu 10j. od rzucającego) o 3 w kolejnej turze.\n- 3. Przywraca 3 Energii.\n- 4. Przywołujesz 2 Impy na 2 najbliższych od ciebie wolnych polach.\n- 5. Nakładasz na siebie klątwę. Zadaje Ci ona 1 punkt prawdziwych obrażeń na początku każdej tury przez 4 kolejne tury. Dodatkowo przywracasz najbliższej, innej istocie 3 punkty Życia.\n- 6. Otrzymujesz 1d4 obrażeń prawdziwych, oraz 2d4/+1d4 punkty Osłony, utrzymującej się przez kolejne 2 tury.",
+      "text": "Składasz Energii Fel ofiarę ze swoich myśli. Zdolności tej można użyć w tej samej turze, co innej zdolności lub użyć jej dwukrotnie. Rzucasz na losy z 6 efektów (rzut 1d6):\n- 1. Zadaje wszystkim istotom (w zasięgu 10 j.) i Tobie 1 punkt obrażeń [[prawdziwych|keyword:prawdziwe]].\n- 2. Zwiększa obrażenia zadawane przez następny atak, [[strzał podstawowy|keyword:strzal_podstawowy]] lub [[pocisk|keyword:pocisk]] Twój i twoich sojuszników (maksymalnie 1+1/20 INT istot, w zasięgu 10j. od rzucającego) o 3 w kolejnej turze.\n- 3. Przywraca 3 Energii.\n- 4. Przywołujesz 2 Impy na 2 najbliższych od ciebie wolnych polach.\n- 5. Nakładasz na siebie klątwę. Zadaje Ci ona 1 punkt prawdziwych obrażeń na początku każdej tury przez 4 kolejne tury. Dodatkowo przywracasz najbliższej, innej istocie 3 punkty Życia.\n- 6. Otrzymujesz 1d4 obrażeń prawdziwych, oraz 2d4/+1d4 punkty Osłony, utrzymującej się przez kolejne 2 tury.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "natychmiastowe / wzmocnienie / natychmiastowe / przywołanie / klątwa / natychmiastowe, osłona",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]] / [[wzmocnienie|keyword:wzmocnienie]] / natychmiastowe / [[przywołanie|keyword:przywolanie]] / klątwa / natychmiastowe, [[osłona|keyword:oslona]]",
         "Koszt": "1 Energii",
         "Szansa": "UM + 20",
         "Czas rzucania": "0,5 tury"
@@ -55,11 +55,11 @@
       "name": "Pocisk Chaosu",
       "page": 355,
       "parentId": "abilitySchool:zniszczenie",
-      "text": "Potężny pocisk Energii Chaosu, który zadaje dotkliwe obrażenia. Zadajesz sobie obrażenia własne.",
+      "text": "Potężny [[pocisk|keyword:pocisk]] Energii Chaosu, który zadaje dotkliwe obrażenia. Zadajesz sobie obrażenia własne.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "pocisk",
+        "Typ": "[[pocisk|keyword:pocisk]]",
         "Obrażenia": "2d8+1+1/10 INT [Fel]",
         "Koszt": "4 Energii",
         "Czas rzucania": "1 tura",
@@ -78,7 +78,7 @@
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "natychmiastowe, stożek",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], stożek",
         "Obrażenia": "1d10+1/20 INT [Fel]",
         "Koszt": "4 Energii",
         "Czas rzucania": "0,5 tury",
@@ -91,7 +91,7 @@
       "name": "Fala Fel",
       "page": 355,
       "parentId": "abilitySchool:zniszczenie",
-      "text": "Jeśli rzut na „Stożek Płomieni Spaczenia” został rzucony w zakresie trafienia krytycznego, kolejny będzie liczył się jako akcja typu „Inne” i zada obrażenia przebijające. Efekt zanika po 1 minucie poza walką.",
+      "text": "Jeśli rzut na „Stożek Płomieni Spaczenia” został rzucony w zakresie trafienia krytycznego, kolejny będzie liczył się jako akcja typu „Inne” i zada obrażenia [[przebijające|keyword:przebijajace]]. Efekt zanika po 1 minucie poza walką.",
       "activation": "pasywna",
       "circle": 1
     },
@@ -101,11 +101,11 @@
       "name": "Zaczerpnięcie Życia",
       "page": 355,
       "parentId": "abilitySchool:zniszczenie",
-      "text": "Czarnoksiężnik karmi energię Fel swoją siłą życiową. Otrzymuje prawdziwe obrażenia i przywraca sobie Energię. Można użyć maksymalnie 2 razy na turę.",
+      "text": "Czarnoksiężnik karmi energię Fel swoją siłą życiową. Otrzymuje [[prawdziwe|keyword:prawdziwe]] obrażenia i przywraca sobie Energię. Można użyć maksymalnie 2 razy na turę.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "natychmiastowe",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
         "Przywrócona Energia": "1d4+1",
         "Koszt": "3 Życia",
         "Czas rzucania": "darmowe",
@@ -128,7 +128,7 @@
       "name": "Niestabilność Dusz",
       "page": 355,
       "parentId": "abilitySchool:zniszczenie",
-      "text": "Jeśli twoja akcja ofensywna pozbawia wroga przytomności, wróg ten otrzymuje dodatkowo 2d4 punktów Obrażeń prawdziwych [Fel]. Pozbawienie go przytomności (maksymalnie 1 raz na wroga na dzień) zwiększa obrażenia twojej następnej instancji obrażeń ze zdolności o 1+1/20 INT. Bonus do Obrażeń może kumulować się do maksymalnie 2 razy. Zabicie wroga zapewnia dodatkową kumulację bonusu, poza limitem dziennym.",
+      "text": "Jeśli twoja akcja ofensywna pozbawia wroga przytomności, wróg ten otrzymuje dodatkowo 2d4 punktów Obrażeń [[prawdziwych|keyword:prawdziwe]] [Fel]. Pozbawienie go przytomności (maksymalnie 1 raz na wroga na dzień) zwiększa obrażenia twojej następnej instancji obrażeń ze zdolności o 1+1/20 INT. Bonus do Obrażeń może kumulować się do maksymalnie 2 razy. Zabicie wroga zapewnia dodatkową kumulację bonusu, poza limitem dziennym.",
       "activation": "pasywna",
       "circle": 2
     },
@@ -142,7 +142,7 @@
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "natychmiastowe, rozbłysk",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], [[rozbłysk|keyword:rozblysk]]",
         "Obrażenia": "1d6+1/10 INT [Fel]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
@@ -159,7 +159,7 @@
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "translokacja",
+        "Typ": "[[translokacja|keyword:translokacja]]",
         "Zasięg": "4+1/20 INT j.",
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii",
@@ -176,7 +176,7 @@
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "dotyk, prawdziwe",
+        "Typ": "dotyk, [[prawdziwe|keyword:prawdziwe]]",
         "Obrażenia": "1d8+1+1/20 INT [Fel]",
         "Czas rzucania": "1 tura",
         "Koszt": "3 Energii",
@@ -194,7 +194,7 @@
       "circle": 3,
       "puCost": 2,
       "fields": {
-        "Typ": "pocisk, obszarowe (5)",
+        "Typ": "[[pocisk|keyword:pocisk]], obszarowe (5)",
         "Obrażenia": "1d6+1/10 INT [Fel]",
         "Czas rzucania": "1 Tura",
         "Koszt": "5 Energii",
@@ -208,7 +208,7 @@
       "name": "Wybuch duszy",
       "page": 356,
       "parentId": "abilitySchool:zniszczenie",
-      "text": "Kiedy zabijasz lub pozbawiasz przytomności wroga poprzez twoje zdolności, możesz wywołać jego wybuch. Cel [jeśli żyje] oraz istoty wokół niego [rozbłysk] otrzymują 1d8+1/10 INT obrażeń [Natychmiastowe, Fel].",
+      "text": "Kiedy zabijasz lub pozbawiasz przytomności wroga poprzez twoje zdolności, możesz wywołać jego wybuch. Cel [jeśli żyje] oraz istoty wokół niego [[rozbłysk|keyword:rozblysk]] otrzymują 1d8+1/10 INT obrażeń [[[Natychmiastowe|keyword:natychmiastowe]], Fel].",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2
@@ -230,12 +230,12 @@
       "name": "Ośmioramienna Gwiazda Chaosu",
       "page": 356,
       "parentId": "abilitySchool:zniszczenie",
-      "text": "Ostateczne zaklęcie Chaosu. Czarnoksiężnik wykrzywia granicę czasu i przestrzeni, pobierając z Wirującej Pustki gigantyczne ilości Energii, którą spuszcza na wrogów. Ilość Energii jest zbyt duża, by móc z pewnością określić efekt (rzut 1d8).\n- 1. Wybrany z pozostałych efektów.\n- 2. Płomienie z zewnątrz – zadaje 1d12+3+1/10 INT obrażeń. [Natychmiastowe, Fel]\n- 3. Pierścień Ognia – wytwarza krąg ognia (4x4), którego przekroczenie (oraz rozpoczęcie tury na polu zajętym przez pierścień) zadaje 1d10+1/10INT [Natychmiastowe, Fel] obrażeń. Czas działania ściany to 10 tur.\n- 4. Bicz Dusz – pocisk, który zadaje 1d12+1/10 INT [Fel] obrażeń. Jeśli istota traci przytomność w wyniku działania tej zdolności, zamiast tego umiera. Jeśli Bicz zabije cel, na stałe zwiększa Energię o 1 [kumuluje się maksymalnie 5 razy].\n- 5. Zdradziecki Chaos – ty i wszystkie cele w rozbłysku otrzymujecie 1d10+1/10 INT obrażeń [Natychmiastowe, Fel]\n- 6. Gniew Mrocznego Tytana – ostateczny wybuch Energii Fel. Zadaje 2d20+1/5 INT obrażeń [Natychmiastowe, Fel] na obszarze (10). Obszar zostaje skażony na wieki. Każdy kto rozpoczyna na nim turę otrzymuje 1 punkt prawdziwych obrażeń\n- 7. Ściana Ognia – wytwarza ścianę (6x1) z ognia, której przekroczenie (oraz rozpoczęcie tury na polu zajętej przez ścianę zadaje 1d10+1/10 INT [Fel] obrażeń natychmiastowych. Czas działania ściany to 10 tur.\n- 8. Portal do Pustki – na niebie otwierają się wrota do Wirującej Pustki. Losowe pomniejsze Demony (w liczbie 1d4+1 na turę, rodzaj demona określany rzutem 1d10 wg. Spisu w Istotach Przywołanych) wylewają się z nich przez 1d4+1/20 INT tur. Nie masz kontroli nad tymi Demonami.",
+      "text": "Ostateczne zaklęcie Chaosu. Czarnoksiężnik wykrzywia granicę czasu i przestrzeni, pobierając z Wirującej Pustki gigantyczne ilości Energii, którą spuszcza na wrogów. Ilość Energii jest zbyt duża, by móc z pewnością określić efekt (rzut 1d8).\n- 1. Wybrany z pozostałych efektów.\n- 2. Płomienie z zewnątrz – zadaje 1d12+3+1/10 INT obrażeń. [[[Natychmiastowe|keyword:natychmiastowe]], Fel]\n- 3. Pierścień Ognia – wytwarza krąg ognia (4x4), którego przekroczenie (oraz rozpoczęcie tury na polu zajętym przez pierścień) zadaje 1d10+1/10INT [Natychmiastowe, Fel] obrażeń. Czas działania ściany to 10 tur.\n- 4. Bicz Dusz – [[pocisk|keyword:pocisk]], który zadaje 1d12+1/10 INT [Fel] obrażeń. Jeśli istota traci przytomność w wyniku działania tej zdolności, zamiast tego umiera. Jeśli Bicz zabije cel, na stałe zwiększa Energię o 1 [kumuluje się maksymalnie 5 razy].\n- 5. Zdradziecki Chaos – ty i wszystkie cele w rozbłysku otrzymujecie 1d10+1/10 INT obrażeń [Natychmiastowe, Fel]\n- 6. Gniew Mrocznego Tytana – ostateczny wybuch Energii Fel. Zadaje 2d20+1/5 INT obrażeń [Natychmiastowe, Fel] na obszarze (10). Obszar zostaje skażony na wieki. Każdy kto rozpoczyna na nim turę otrzymuje 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń\n- 7. Ściana Ognia – wytwarza ścianę (6x1) z ognia, której przekroczenie (oraz rozpoczęcie tury na polu zajętej przez ścianę zadaje 1d10+1/10 INT [Fel] obrażeń natychmiastowych. Czas działania ściany to 10 tur.\n- 8. [[Portal|keyword:portal]] do Pustki – na niebie otwierają się wrota do Wirującej Pustki. Losowe pomniejsze Demony (w liczbie 1d4+1 na turę, rodzaj demona określany rzutem 1d10 wg. Spisu w Istotach Przywołanych) wylewają się z nich przez 1d4+1/20 INT tur. Nie masz kontroli nad tymi Demonami.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 3,
       "fields": {
-        "Typ": "? / natychmiastowe / natychmiastowe, pierścień (4) / pocisk / natychmiastowe / natychmiastowe / natychmiastowe / przywołanie",
+        "Typ": "? / [[natychmiastowe|keyword:natychmiastowe]] / natychmiastowe, pierścień (4) / [[pocisk|keyword:pocisk]] / natychmiastowe / natychmiastowe / natychmiastowe / [[przywołanie|keyword:przywolanie]]",
         "Czas rzucania": "2 tury",
         "Zasięg": "10+1/10 PER",
         "Koszt": "9 Energii",
@@ -259,15 +259,15 @@
       "name": "Mroczny Portal",
       "page": 357,
       "parentId": "abilitySchool:zniszczenie",
-      "text": "Potężne zaklęcie translokacji. Rzucający rozrywa strukturę rzeczywistości i otwiera portal do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Osoba przechodząca przez portal musi wykonać rzut na Koncentrację lub Wytrzymałość (wybór rzucającego). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście. Otwarty portal wstrzymuje bazową regenerację Energii. Portalu można użyć raz na dzień.",
+      "text": "Potężne zaklęcie translokacji. Rzucający rozrywa strukturę rzeczywistości i otwiera [[portal|keyword:portal]] do wybranej przez siebie, odwiedzonej już lokacji. Przez owe przejście może przejść każdy (działa w obie strony). Osoba przechodząca przez portal musi wykonać rzut na [[Koncentrację|skill:koncentracja]] lub [[Wytrzymałość|skill:wytrzymalosc]] (wybór rzucającego). Jeśli go nie zda, jest otumaniona od nadmiaru Energii Magicznej zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. W najbliższym okresie czasu osoba taka, będzie posiadała karę -10 do wszystkich testów. Czas efektu kumuluje się w przypadku kolejnych porażek w teście. Otwarty portal wstrzymuje bazową regenerację Energii. Portalu można użyć raz na dzień.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
       "fields": {
-        "Typ": "portal",
+        "Typ": "[[portal|keyword:portal]]",
         "Zasięg": "4+1/20 INT j.",
         "Czas rzucania": "3 tury",
-        "Koszt": "10 Energii (otwarcie) oraz 2 Energii za każdą istotę, która przemieszcza się przez Portal",
+        "Koszt": "10 Energii (otwarcie) oraz 2 Energii za każdą istotę, która przemieszcza się przez [[Portal|keyword:portal]]",
         "Szansa": "UM (3 rzuty – 1 na każdą turę rzucania)",
         "Dystans": "miejsce, które odwiedził już rzucający",
         "Długość efektu otępienia": "(1 x ilość stopni porażki) godzin"
@@ -291,11 +291,11 @@
       "name": "Wyssanie Życia",
       "page": 358,
       "parentId": "abilitySchool:cierpienie",
-      "text": "Wystrzeliwuje magiczny pocisk, który zadaje obrażenia przebijające i przekazuje połowę wartości skradzionego Życia rzucającemu. Wróg musi wykonać darmowy test na „Wytrzymałość” – jeśli nie zda, obrażenia zdolności rosną o +1d4.",
+      "text": "Wystrzeliwuje magiczny [[pocisk|keyword:pocisk]], który zadaje obrażenia [[przebijające|keyword:przebijajace]] i przekazuje połowę wartości skradzionego Życia rzucającemu. Wróg musi wykonać darmowy test na „Wytrzymałość” – jeśli nie zda, obrażenia zdolności rosną o +1d4.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "natychmiastowe, przebijające",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], [[przebijające|keyword:przebijajace]]",
         "Obrażenia": "1d6+1/20 INT [Cień]",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 tura",
@@ -319,11 +319,11 @@
       "name": "Agonia",
       "page": 358,
       "parentId": "abilitySchool:cierpienie",
-      "text": "Rzucasz klątwę na wroga, która sprawia, że otrzymuje prawdziwe obrażenia na początku 3 najbliższych tur.",
+      "text": "Rzucasz klątwę na wroga, która sprawia, że otrzymuje [[prawdziwe|keyword:prawdziwe]] obrażenia na początku 3 najbliższych tur.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "natychmiastowe, obrażenia w czasie (3), prawdziwe",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], obrażenia w czasie (3), [[prawdziwe|keyword:prawdziwe]]",
         "Obrażenia": "1d4+1/20 INT [Cień]",
         "Koszt": "3 Energii",
         "Czas rzucania": "0,5 tury",
@@ -337,11 +337,11 @@
       "name": "Pryzmat Spaczenia",
       "page": 358,
       "parentId": "abilitySchool:cierpienie",
-      "text": "Rzucasz na wroga klątwę. Kiedy otrzyma on obrażenia od zdolności Czarnoksiężnika, połowa ich wartości (przed redukcją przez pancerz) zostanie zadana celom w rozbłysku. Efekt nie szkodzi Demonom.",
+      "text": "Rzucasz na wroga klątwę. Kiedy otrzyma on obrażenia od zdolności Czarnoksiężnika, połowa ich wartości (przed redukcją przez [[pancerz|keyword:pancerz]]) zostanie zadana celom w rozbłysku. Efekt nie szkodzi Demonom.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "natychmiastowe, klątwa",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], klątwa",
         "Czas działania": "3 tury",
         "Koszt": "2 Energii",
         "Czas rzucania": "darmowe",
@@ -355,11 +355,11 @@
       "name": "Nawiedzenie",
       "page": 358,
       "parentId": "abilitySchool:cierpienie",
-      "text": "Wysyłasz pocisk mrocznych wizji, które wywołują u wroga test na Odwagę-10.",
+      "text": "Wysyłasz [[pocisk|keyword:pocisk]] mrocznych wizji, które wywołują u wroga test na Odwagę-10.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "natychmiastowe, strach (10)",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], strach (10)",
         "Koszt": "3 Energii",
         "Czas rzucania": "0,5 tury",
         "Zasięg": "6+1/20 INT",
@@ -416,7 +416,7 @@
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "natychmiastowe, klątwa",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], klątwa",
         "Koszt": "4 Energii",
         "Czas rzucania": "darmowe",
         "Szansa": "UM"
@@ -428,11 +428,11 @@
       "name": "Chmura Cierpienia",
       "page": 359,
       "parentId": "abilitySchool:cierpienie",
-      "text": "Wywołujesz na obszarze eksplozję mieszanki magii Fel i Pustki. Wszystkie istoty na obszarze otrzymują obrażenia przebijające i muszą wykonać darmowy test na „Koncentrację” (Koncentracja - 25). Jeśli go nie zdadzą, zostają objęci zdolnością „Agonia”.",
+      "text": "Wywołujesz na obszarze eksplozję mieszanki magii Fel i Pustki. Wszystkie istoty na obszarze otrzymują obrażenia [[przebijające|keyword:przebijajace]] i muszą wykonać darmowy test na „Koncentrację” ([[Koncentracja|skill:koncentracja]] - 25). Jeśli go nie zdadzą, zostają objęci zdolnością „Agonia”.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "natychmiastowe, obszarowe (5), przebijające",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], obszarowe (5), [[przebijające|keyword:przebijajace]]",
         "Obrażenia": "1d6+1/20 INT [Cień]",
         "Koszt": "5 Energii",
         "Czas rzucania": "1 tura",
@@ -463,7 +463,7 @@
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "wzmocnienie",
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]]",
         "Koszt": "1 Energii",
         "Czas rzucania": "darmowe",
         "Szansa": "pewne"
@@ -475,12 +475,12 @@
       "name": "Zepsuta Ścieżka",
       "page": 359,
       "parentId": "abilitySchool:cierpienie",
-      "text": "Wybierasz 3 punkty w zasięgu zdolności, które nie są zajmowane przez żadną istotę lub obiekt. Wytwarzasz na nich piętno widoczne tylko dla Ciebie. Kiedy jakaś istota wejdzie w jeden z punktów, wszystkie 3 punkty wybuchną energią zepsucia, stając się centrum obszaru (3). Wszystkie istoty na tych obszarach otrzymają obrażenia natychmiastowe przebijające, jak również zostaną objęte efektem obrażeń w czasie, który zadawać im będzie obrażenia przebijające przez 2 tury. Obrażenia różnych piętn nie kumulują się.",
+      "text": "Wybierasz 3 punkty w zasięgu zdolności, które nie są zajmowane przez żadną istotę lub obiekt. Wytwarzasz na nich piętno widoczne tylko dla Ciebie. Kiedy jakaś istota wejdzie w jeden z punktów, wszystkie 3 punkty wybuchną energią zepsucia, stając się centrum obszaru (3). Wszystkie istoty na tych obszarach otrzymają obrażenia [[natychmiastowe|keyword:natychmiastowe]] [[przebijające|keyword:przebijajace]], jak również zostaną objęte efektem obrażeń w czasie, który zadawać im będzie obrażenia przebijające przez 2 tury. Obrażenia różnych piętn nie kumulują się.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 2,
       "fields": {
-        "Typ": "natychmiastowe, pułapka, przebijające, obrażenia w czasie (2)",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], pułapka, [[przebijające|keyword:przebijajace]], obrażenia w czasie (2)",
         "Koszt": "5 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM+5",
@@ -528,7 +528,7 @@
       "circle": 3,
       "puCost": 3,
       "fields": {
-        "Typ": "pocisk",
+        "Typ": "[[pocisk|keyword:pocisk]]",
         "Obrażenia": "1d6+1/20 INT [Fel] (+1 jeśli cel jest objęty zdolnością „Agonia”)",
         "Czas rzucania": "0,5 tury",
         "Koszt": "1 Energii",
@@ -567,7 +567,7 @@
       "name": "Ziarno Zepsucia",
       "page": 360,
       "parentId": "abilitySchool:cierpienie",
-      "text": "Kiedy trafiasz przeciwnika akcją ofensywną, możesz przekląć go (do użycia raz na turę). Obejmujesz go efektem obrażeń w czasie (1), który zada 1 punkt obrażeń prawdziwych na początku jego tury. Pierwsza kolejna akcja celu (nie reakcja) będzie miała szansę na sukces zmniejszoną o 5.",
+      "text": "Kiedy trafiasz przeciwnika akcją ofensywną, możesz przekląć go (do użycia raz na turę). Obejmujesz go efektem obrażeń w czasie (1), który zada 1 punkt obrażeń [[prawdziwych|keyword:prawdziwe]] na początku jego tury. Pierwsza kolejna akcja celu (nie reakcja) będzie miała szansę na sukces zmniejszoną o 5.",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 1
@@ -578,7 +578,7 @@
       "name": "Aura Zepsucia",
       "page": 361,
       "parentId": "abilitySchool:cierpienie",
-      "text": "Każdy przeciwnik, który rozpoczyna turę na polach wokół Czarnoksiężnika, otrzymuje klątwę „Zepsucie” na okres 2 tur. „Zepsucie” zadaje obrażenia w czasie na początku tury objętego celu [1/20 INT, prawdziwe]. Kolejne nałożenie „Zepsucia” nie powoduje kumulacji efektu klątwy, a jedynie odświeżenie czasu jego trwania. Zdolność „Wyssanie Życia” nakłada na wroga ładunek „Zepsucia”.",
+      "text": "Każdy przeciwnik, który rozpoczyna turę na polach wokół Czarnoksiężnika, otrzymuje klątwę „Zepsucie” na okres 2 tur. „Zepsucie” zadaje obrażenia w czasie na początku tury objętego celu [1/20 INT, [[prawdziwe|keyword:prawdziwe]]]. Kolejne nałożenie „Zepsucia” nie powoduje kumulacji efektu klątwy, a jedynie odświeżenie czasu jego trwania. Zdolność „Wyssanie Życia” nakłada na wroga ładunek „Zepsucia”.",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2
@@ -594,7 +594,7 @@
       "circle": 3,
       "puCost": 3,
       "fields": {
-        "Typ": "natychmiastowe, klątwa",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], klątwa",
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowe",
         "Szansa": "UM"
@@ -615,11 +615,11 @@
       "name": "Demoniczny Pocisk",
       "page": 362,
       "parentId": "abilitySchool:demonologia",
-      "text": "Pocisk Demonicznej Energii, który zadaje dodatkowo 1d4 punkty obrażeń, za każde 2 demony, przez Ciebie kontrolowane.",
+      "text": "[[Pocisk|keyword:pocisk]] Demonicznej Energii, który zadaje dodatkowo 1d4 punkty obrażeń, za każde 2 demony, przez Ciebie kontrolowane.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "pocisk",
+        "Typ": "[[pocisk|keyword:pocisk]]",
         "Obrażenia": "1d4+1/20 INT [Fel]",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 tura",
@@ -633,11 +633,11 @@
       "name": "Przywołanie Impów",
       "page": 362,
       "parentId": "abilitySchool:demonologia",
-      "text": "Otwierasz portal do Wirującej Pustki i przywołujesz 1d4 Impów. Impy utrzymują się przez 2 tury. Po rzuceniu szansy na sukces możesz dopłacić 2 Energii i zużyć dodatkowe 0,5 tury, by przywołać o 2 Impów więcej.",
+      "text": "Otwierasz [[portal|keyword:portal]] do Wirującej Pustki i przywołujesz 1d4 Impów. Impy utrzymują się przez 2 tury. Po rzuceniu szansy na sukces możesz dopłacić 2 Energii i zużyć dodatkowe 0,5 tury, by przywołać o 2 Impów więcej.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "przywołanie",
+        "Typ": "[[przywołanie|keyword:przywolanie]]",
         "Koszt": "2 Energii",
         "Czas rzucania": "0,5 tury",
         "Zasięg": "4+1/20 INT",
@@ -654,7 +654,7 @@
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "przywołanie",
+        "Typ": "[[przywołanie|keyword:przywolanie]]",
         "Koszt": "2 Energii + 1 Energii na początku każdej tury",
         "Czas przywołania": "10 minut (60 tur)",
         "Czas rzucania": "1 tura",
@@ -667,11 +667,11 @@
       "name": "Ponury Pakt",
       "page": 362,
       "parentId": "abilitySchool:demonologia",
-      "text": "Odsyłasz przyjaznego Demona z powrotem do Wirującej Pustki. Otrzymujesz osłonę o wartości aktualnego życia Demona. Osłona utrzymuje się przez okres 5 tur (licząc od kolejnej tury czarnoksiężnika, do końca ostatniej tury). Demon nie mógł wykonać akcji w tej turze.",
+      "text": "Odsyłasz przyjaznego Demona z powrotem do Wirującej Pustki. Otrzymujesz [[osłonę|keyword:oslona]] o wartości aktualnego życia Demona. Osłona utrzymuje się przez okres 5 tur (licząc od kolejnej tury czarnoksiężnika, do końca ostatniej tury). Demon nie mógł wykonać akcji w tej turze.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "natychmiastowe, osłona",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], [[osłona|keyword:oslona]]",
         "Koszt": "2 Energii",
         "Zasięg": "6+1/20 INT",
         "Czas rzucania": "0,5 tury",
@@ -684,11 +684,11 @@
       "name": "Demoniczne Przejście",
       "page": 362,
       "parentId": "abilitySchool:demonologia",
-      "text": "Czarnoksiężnik otwiera portal do pobliskiego punktu. Przez owe przejście może przejść każdy (działa w obie strony). Użycie portalu w celu przejścia przez niego zajmuje 0,5 tury. Osoba przechodząca przez portal musi wykonać rzut na Koncentrację. Jeśli go nie zda, zostaje otumaniona od nadmiaru Energii Fel zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. Przez najbliższe 3 tury (począwszy od tej) jej szansa na sukces wszystkich akcji zostanie zmniejszona o 5. Portal utrzymuje się do końca walki. Może być otwarte na raz maksymalnie jedno Demoniczne Przejście.",
+      "text": "Czarnoksiężnik otwiera [[portal|keyword:portal]] do pobliskiego punktu. Przez owe przejście może przejść każdy (działa w obie strony). Użycie portalu w celu przejścia przez niego zajmuje 0,5 tury. Osoba przechodząca przez portal musi wykonać rzut na [[Koncentrację|skill:koncentracja]]. Jeśli go nie zda, zostaje otumaniona od nadmiaru Energii Fel zaklęcia i cierpi na objawy podobne do choroby lokomocyjnej. Przez najbliższe 3 tury (począwszy od tej) jej szansa na sukces wszystkich akcji zostanie zmniejszona o 5. [[Portal|keyword:portal]] utrzymuje się do końca walki. Może być otwarte na raz maksymalnie jedno Demoniczne Przejście.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "portal",
+        "Typ": "[[portal|keyword:portal]]",
         "Czas rzucania": "darmowa",
         "Koszt": "4 Energii",
         "Szansa": "UM",
@@ -706,7 +706,7 @@
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "wzmocnienie",
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]]",
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowa",
         "Szansa": "UM"
@@ -718,11 +718,11 @@
       "name": "Imp-lozja",
       "page": 363,
       "parentId": "abilitySchool:demonologia",
-      "text": "Ciskasz pocisk magicznej energii, który zadaje prawdziwe obrażenia. Przywołuje Impy w liczbie równej zadanym obrażeniom [nie więcej niż 4 Impy]. Impy utrzymują się przez 2 tury. Impy pojawiają się przy celu trafienia. Jeśli cel uniknie trafienia, następuje rzut na przywołanie samych Impów w odległości maksymalnego zasięgu zdolności.",
+      "text": "Ciskasz [[pocisk|keyword:pocisk]] magicznej energii, który zadaje [[prawdziwe|keyword:prawdziwe]] obrażenia. Przywołuje Impy w liczbie równej zadanym obrażeniom [nie więcej niż 4 Impy]. Impy utrzymują się przez 2 tury. Impy pojawiają się przy celu trafienia. Jeśli cel uniknie trafienia, następuje rzut na [[przywołanie|keyword:przywolanie]] samych Impów w odległości maksymalnego zasięgu zdolności.",
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "pocisk, prawdziwe, przywołanie",
+        "Typ": "[[pocisk|keyword:pocisk]], [[prawdziwe|keyword:prawdziwe]], [[przywołanie|keyword:przywolanie]]",
         "Obrażenia": "1d4+1/20 INT [Fel]",
         "Koszt": "4 Energii",
         "Czas rzucania": "1 tura",
@@ -743,7 +743,7 @@
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "przywołanie",
+        "Typ": "[[przywołanie|keyword:przywolanie]]",
         "Czas rzucania": "1 tura / 1 minuta",
         "Czas przywołania": "do odwołania (1 tura [Akcja typu „Inne”]) lub do snu / utraty przytomności",
         "Koszt": "zmniejsza maksymalną Energię na czas przywołania o 3",
@@ -761,7 +761,7 @@
       "activation": "aktywna",
       "circle": 2,
       "fields": {
-        "Typ": "przywołanie",
+        "Typ": "[[przywołanie|keyword:przywolanie]]",
         "Koszt": "zmniejsza maksymalną Energię na czas przywołania o 3",
         "Czas przywołania": "do odwołania (1 tura [Akcja typu „Inne”]) lub do snu / utraty przytomności",
         "Czas rzucania": "1 minuta",
@@ -779,7 +779,7 @@
       "circle": 2,
       "puCost": 0,
       "fields": {
-        "Typ": "natychmiastowe",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
         "Koszt": "2 Punkty Przygotowania, 15 Energii + brak regeneracji Energii w czasie komunikacji",
         "Czas rzucania": "30 minut",
         "Szansa": "pewne"
@@ -799,7 +799,7 @@
       "circle": 3,
       "puCost": 2,
       "fields": {
-        "Typ": "pocisk",
+        "Typ": "[[pocisk|keyword:pocisk]]",
         "Obrażenia": "1d8+1/10 INT [Fel]",
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowe",
@@ -813,12 +813,12 @@
       "name": "Przyzwanie Potężnego Infernala",
       "page": 364,
       "parentId": "abilitySchool:demonologia",
-      "text": "Na wybrany punkt spada z Niebios Potężny Infernal, zadając obrażenia obszarowe i mając szansę na ogłuszenie. Przywołuje Potężnego Infernala na okres 1d4+1/20 INT tur. Jest on pod twoją kontrolą. Można kontrolować jedynie jednego Potężnego Infernala na raz. Potem będzie ci towarzyszył, aż do powrotu do Wirującej Pustki.",
+      "text": "Na wybrany punkt spada z Niebios Potężny Infernal, zadając obrażenia obszarowe i mając szansę na [[ogłuszenie|keyword:ogluszenie_x]]. Przywołuje Potężnego Infernala na okres 1d4+1/20 INT tur. Jest on pod twoją kontrolą. Można kontrolować jedynie jednego Potężnego Infernala na raz. Potem będzie ci towarzyszył, aż do powrotu do Wirującej Pustki.",
       "activation": "aktywna",
       "circle": 3,
       "puCost": 3,
       "fields": {
-        "Typ": "przywołanie, pocisk, obszarowe (3), ogłuszenie (10)",
+        "Typ": "[[przywołanie|keyword:przywolanie]], [[pocisk|keyword:pocisk]], obszarowe (3), [[ogłuszenie|keyword:ogluszenie_x]] (10)",
         "Obrażenia": "1d10+2+1/10 INT [Fel]",
         "Koszt": "10 Energii",
         "Czas rzucania": "1 Tura",
@@ -837,7 +837,7 @@
       "circle": 3,
       "puCost": 2,
       "fields": {
-        "Typ": "przywołanie",
+        "Typ": "[[przywołanie|keyword:przywolanie]]",
         "Koszt": "5 Energii",
         "Czas rzucania": "darmowe",
         "Zasięg": "3+1/20 INT",
@@ -850,7 +850,7 @@
       "name": "Powóz Otchłani",
       "page": 364,
       "parentId": "abilitySchool:demonologia",
-      "text": "Kiedy używasz zdolności „Ponury Rumak”, możesz wybrać, by przywołać Mroczny Powóz z Otchłani, który zaprzęgnięty jest w Dwa Ponure Rumaki. Użycie zdolności w ten sposób zmniejsza maksymalną Energię na czas przywołania o 8. Powóz jest odsyłany razem z Demonami. Powóz Otchłani ma wymiary wewnętrzne 3 j. na 4 j. Ściana Powozu ma 3 punkty Pancerza i 15 punktów Życia. Czarnoksiężnik może powozić powozem w sposób standardowy, jednak może rozkazać Ponurym Rumakom, by zmierzały w określonym kierunku drogą mentalną [rozkaz zajmuje 1 turę i jest akcją pewną].",
+      "text": "Kiedy używasz zdolności „Ponury Rumak”, możesz wybrać, by przywołać Mroczny Powóz z Otchłani, który zaprzęgnięty jest w Dwa Ponure Rumaki. Użycie zdolności w ten sposób zmniejsza maksymalną Energię na czas przywołania o 8. Powóz jest odsyłany razem z Demonami. Powóz Otchłani ma wymiary wewnętrzne 3 j. na 4 j. Ściana Powozu ma 3 punkty [[Pancerza|keyword:pancerz]] i 15 punktów Życia. Czarnoksiężnik może powozić powozem w sposób standardowy, jednak może rozkazać Ponurym Rumakom, by zmierzały w określonym kierunku drogą mentalną [rozkaz zajmuje 1 turę i jest akcją pewną].",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 0,
@@ -869,7 +869,7 @@
       "circle": 3,
       "puCost": 3,
       "fields": {
-        "Typ": "przywołanie",
+        "Typ": "[[przywołanie|keyword:przywolanie]]",
         "Koszt": "15 Energii, 1 Kamień Życia",
         "Czas rzucania": "1 tura",
         "Zasięg": "3+1/20 INT",
@@ -885,7 +885,7 @@
       "name": "Imp-onujące Impy",
       "page": 365,
       "parentId": "abilitySchool:demonologia",
-      "text": "Zwiększa szansę na sukces strzału podstawowego przywołanych przez ciebie Żałosnych Impów o 5. Strzał Podstawowy Żałosnych Impów zadaje teraz 1d8+3 [zamiast 1d6+2]. Zwiększa Życie Żałosnych Impów o 2.",
+      "text": "Zwiększa szansę na sukces strzału podstawowego przywołanych przez ciebie Żałosnych Impów o 5. [[Strzał Podstawowy|keyword:strzal_podstawowy]] Żałosnych Impów zadaje teraz 1d8+3 [zamiast 1d6+2]. Zwiększa Życie Żałosnych Impów o 2.",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2,
@@ -913,7 +913,7 @@
       "name": "Mistrzostwo Przywołania Pomniejszego Demona",
       "page": 365,
       "parentId": "abilitySchool:demonologia",
-      "text": "Wiedza Czarnoksiężnika pozwala mu przywoływać Pomniejsze Demony z ich pełną siłą. Każdy ze standardowych Pomniejszych Demonów otrzymuje dodatkowe bonusy:\n- 1. Szef Impów – zwiększa Maksymalne Życie o +4, a jego Energię o +2. Szansa na sukces ataku i strzału podstawowego tego demona rośnie o +10, jeśli swoje bonusy zapewnia mu „Odwaga w liczbie”.\n- 2. Sukkub – zwiększa Maksymalne Życie o +4, zasięg ruchów o +1/+1/+3, jak również szansę na trafienie ataku podstawowego o +5. Zwiększa szansę na sukces „Uwiedzenia” do 70% (zamiast 55%).\n- 3. Strażnik Gniewu – zwiększa Maksymalne Życie o +7, Pancerz o +1, a szanse na sukces ataku podstawowego o +10. „Natarcie Legionu” pozwala na wyprowadzenie 3 darmowych ataków podstawowych (zamiast 2), a kara do obrażeń nakładana przez tą zdolność zmniejsza się do -1.\n- 4. Strażnik Spaczenia – zwiększa Maksymalne Życie o +8, Pancerz o +1, obrażenia ataku podstawowego o +2, a szansę na trafienie krytyczne o +6%. Trafienie ataku podstawowego w zakresie połowy wartości trafienia krytycznego zadaje 200% obrażeń (zamiast 150%).\n- 5. Ogar Spaczenia – zwiększa Maksymalne Życie o +6, Odporność na Magię o +2 a szansę na trafienie ataku podstawowego o +5. Szansa na sukces „Łowcy Magów” rośnie do 45% (zamiast 30%), a próg dodatkowych efektów wzrasta do 01-15 (zamiast 01-10). Po udanym pożarciu zaklęcia wroga, kolejny atak podstawowy Ogara Spaczenia (w tej lub kolejnej turze) może zadać swojemu celowi +1d4+1 punktów obrażeń [Fel].\n- 6. Wędrowiec Pustki – zwiększa Maksymalne Życie o +12, wartość bloku do 20% (zamiast 15%), jak również obrażenia ataku podstawowego do 1d6+2 (zamiast 1d4+1). Dodatkowo, wiedza na temat mieszkańców Wirującej Otchłani pozwala Czarnoksiężnikowi przywoływać jako swoje Pomniejsze Demony dodatkowe istoty, które poszerzają pulę wyboru. Przy losowaniu przyzwanego Pomniejszego Demona postać rzuca 1d10 i wybiera z całości puli:\n- 7. Biesun\n- 8. Mo’arg Inżynier\n- 9. Bestia Spaczenia\n- 10. Nietoperz Spaczenia",
+      "text": "Wiedza Czarnoksiężnika pozwala mu przywoływać Pomniejsze Demony z ich pełną siłą. Każdy ze standardowych Pomniejszych Demonów otrzymuje dodatkowe bonusy:\n- 1. Szef Impów – zwiększa Maksymalne Życie o +4, a jego Energię o +2. Szansa na sukces ataku i strzału podstawowego tego demona rośnie o +10, jeśli swoje bonusy zapewnia mu „Odwaga w liczbie”.\n- 2. Sukkub – zwiększa Maksymalne Życie o +4, zasięg ruchów o +1/+1/+3, jak również szansę na trafienie ataku podstawowego o +5. Zwiększa szansę na sukces „Uwiedzenia” do 70% (zamiast 55%).\n- 3. Strażnik Gniewu – zwiększa Maksymalne Życie o +7, [[Pancerz|keyword:pancerz]] o +1, a szanse na sukces ataku podstawowego o +10. „Natarcie Legionu” pozwala na wyprowadzenie 3 darmowych ataków podstawowych (zamiast 2), a kara do obrażeń nakładana przez tą zdolność zmniejsza się do -1.\n- 4. Strażnik Spaczenia – zwiększa Maksymalne Życie o +8, Pancerz o +1, obrażenia ataku podstawowego o +2, a szansę na trafienie krytyczne o +6%. Trafienie ataku podstawowego w zakresie połowy wartości trafienia krytycznego zadaje 200% obrażeń (zamiast 150%).\n- 5. Ogar Spaczenia – zwiększa Maksymalne Życie o +6, [[Odporność na Magię|keyword:odpornosc_na_magie]] o +2 a szansę na trafienie ataku podstawowego o +5. Szansa na sukces „Łowcy Magów” rośnie do 45% (zamiast 30%), a próg dodatkowych efektów wzrasta do 01-15 (zamiast 01-10). Po udanym pożarciu zaklęcia wroga, kolejny atak podstawowy Ogara Spaczenia (w tej lub kolejnej turze) może zadać swojemu celowi +1d4+1 punktów obrażeń [Fel].\n- 6. Wędrowiec Pustki – zwiększa Maksymalne Życie o +12, wartość bloku do 20% (zamiast 15%), jak również obrażenia ataku podstawowego do 1d6+2 (zamiast 1d4+1). Dodatkowo, wiedza na temat mieszkańców Wirującej Otchłani pozwala Czarnoksiężnikowi przywoływać jako swoje Pomniejsze Demony dodatkowe istoty, które poszerzają pulę wyboru. Przy losowaniu przyzwanego Pomniejszego Demona postać rzuca 1d10 i wybiera z całości puli:\n- 7. Biesun\n- 8. Mo’arg Inżynier\n- 9. Bestia Spaczenia\n- 10. Nietoperz Spaczenia",
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2,
@@ -944,7 +944,7 @@
       "activation": "zadanie",
       "quest": {
         "task": "Posiadaj wykupione zdolności „Przywołanie Impów”, „Demoniczna Siła” i „Imp-lozja”.",
-        "reward": "Możesz przywołać Żałosnego Impa, który będzie Ci towarzyszył do momentu twojego uśnięcia, utraty przytomności lub opuszczenia zasięgu 100 metrów od Czarnoksiężnika. Przywołanie tego Impa jest pewną akcją o czasie rzucania 1 tury. Przywołany Imp zmniejsza Maksymalną Energię Czarnoksiężnika o 1. Na poziomie 10-tym i 15-tym, zyskujesz możliwość przywołania dodatkowych Impów."
+        "reward": "Możesz przywołać Żałosnego Impa, który będzie Ci towarzyszył do momentu twojego uśnięcia, utraty przytomności lub opuszczenia zasięgu 100 metrów od Czarnoksiężnika. [[Przywołanie|keyword:przywolanie]] tego Impa jest pewną akcją o czasie rzucania 1 tury. Przywołany Imp zmniejsza Maksymalną Energię Czarnoksiężnika o 1. Na poziomie 10-tym i 15-tym, zyskujesz możliwość przywołania dodatkowych Impów."
       }
     },
     {
@@ -1054,7 +1054,7 @@
       "name": "Diabelski Krąg",
       "page": 366,
       "parentId": "talentTier:czarnoksieznik:15",
-      "text": "tworzysz magiczny Krąg, który będzie przywoływał na koniec każdej tury 1 Impa. Krąg jest aktywny od momentu przyzwania. Krąg utrzymuje się 6 tur. Przywołanie Kręgu jest pewną akcją o koszcie 4 Energii i czasie rzucania 0,5 tury [„Inne”]. Można użyć raz na godzinę.",
+      "text": "tworzysz magiczny Krąg, który będzie przywoływał na koniec każdej tury 1 Impa. Krąg jest aktywny od momentu przyzwania. Krąg utrzymuje się 6 tur. [[Przywołanie|keyword:przywolanie]] Kręgu jest pewną akcją o koszcie 4 Energii i czasie rzucania 0,5 tury [„Inne”]. Można użyć raz na godzinę.",
       "classId": "class:czarnoksieznik",
       "level": 15,
       "activation": "aktywna"
@@ -1065,7 +1065,7 @@
       "name": "Demoniczne Opętanie",
       "page": 366,
       "parentId": "talentTier:czarnoksieznik:15",
-      "text": "możesz przeprowadzić 10 minutowy rytuał na istocie żywej, unieruchomionej (na istocie żyjącej, rozumnej, posiadającej duszę). W jego trakcie składasz dusze owej istoty w ofierze Demonowi z Wirującej Otchłani. Demon ów zamieni się miejscem z duszą istoty, mogąc kontrolować jej ciało. Demon będzie posłuszny Czarnoksiężnikowi. Za każdą opętaną aktualnie istotę, maksymalna Energia Czarnoksiężnika spada o 2. Jeśli Czarnoksiężnik umrze, Demon musi wykonać rzut na Koncentrację (jeśli zda: uniezależnia się; jeśli zawiedzie: wraca do Wirującej Otchłani, a kontrolowane przez niego ciało pada martwe. Opętującym Demonem jest najczęściej Żałosny Imp, jednak możesz próbować zamknąć w ciele potężniejszą (i bardziej kompetentną) istotę – możesz zwiększyć wartość redukcji Maksymalnej Energii z tej zdolności do 4, by wybrać by istotę opętał jeden z Pomniejszych Demonów. Szansa na umiejętności podstawowe opętującego Demona są zwiększone o 30, zaś szansa na umiejętności bitewne i wszelkie akcje ofensywne są odpowiednie wartościom posiadanym przez poprzedniego właściciela ciała, jednak zmniejszone o -20. Na polecenie Czarnoksiężnika, w wybranym przez siebie momencie lub w przypadku śmierci naczynia, Demon może je opuścić, pojawiając się na wolnym polu przyległym. Osoby posiadające Wyczucie Aury (3) mogą próbować wykryć otaczające opętanego piętno energii Fel o ile mają ku temu powody (nie jest to test pasywny) – muszą wykonać test przeciwstawny wobec progu 40+1/2 poziomu (dla Żałosnego Impa) lub 50+poziom (dla Pomniejszego Demona).",
+      "text": "możesz przeprowadzić 10 minutowy rytuał na istocie żywej, unieruchomionej (na istocie żyjącej, rozumnej, posiadającej duszę). W jego trakcie składasz dusze owej istoty w ofierze Demonowi z Wirującej Otchłani. Demon ów zamieni się miejscem z duszą istoty, mogąc kontrolować jej ciało. Demon będzie posłuszny Czarnoksiężnikowi. Za każdą opętaną aktualnie istotę, maksymalna Energia Czarnoksiężnika spada o 2. Jeśli Czarnoksiężnik umrze, Demon musi wykonać rzut na [[Koncentrację|skill:koncentracja]] (jeśli zda: uniezależnia się; jeśli zawiedzie: wraca do Wirującej Otchłani, a kontrolowane przez niego ciało pada martwe. Opętującym Demonem jest najczęściej Żałosny Imp, jednak możesz próbować zamknąć w ciele potężniejszą (i bardziej kompetentną) istotę – możesz zwiększyć wartość redukcji Maksymalnej Energii z tej zdolności do 4, by wybrać by istotę opętał jeden z Pomniejszych Demonów. Szansa na umiejętności podstawowe opętującego Demona są zwiększone o 30, zaś szansa na umiejętności bitewne i wszelkie akcje ofensywne są odpowiednie wartościom posiadanym przez poprzedniego właściciela ciała, jednak zmniejszone o -20. Na polecenie Czarnoksiężnika, w wybranym przez siebie momencie lub w przypadku śmierci naczynia, Demon może je opuścić, pojawiając się na wolnym polu przyległym. Osoby posiadające [[Wyczucie Aury|skill:wyczucie_aury]] (3) mogą próbować wykryć otaczające opętanego piętno energii Fel o ile mają ku temu powody (nie jest to test pasywny) – muszą wykonać test przeciwstawny wobec progu 40+1/2 poziomu (dla Żałosnego Impa) lub 50+poziom (dla Pomniejszego Demona).",
       "classId": "class:czarnoksieznik",
       "level": 15,
       "activation": "aktywna"
@@ -1119,7 +1119,7 @@
       "name": "Pocisk Życia",
       "page": 367,
       "parentId": "talentTier:czarnoksieznik:20",
-      "text": "potężny pocisk Energii Fel, który zużywa Życie rzucającego jako paliwa.",
+      "text": "potężny [[pocisk|keyword:pocisk]] Energii Fel, który zużywa Życie rzucającego jako paliwa.",
       "classId": "class:czarnoksieznik",
       "level": 20,
       "activation": "aktywna",
@@ -1157,7 +1157,7 @@
       "name": "Demoniczne Wywyższenie",
       "page": 367,
       "parentId": "talentTier:czarnoksieznik:25",
-      "text": "dusza Czarnoksiężnika jest przesiąknięta Magią Fel dostatecznie, by wykrzywić jego formę i związać go z Otchłanią na wieki. Przestaje się ona starzeć, jak i nie czuje potrzeby snu. Maksymalne Życie postaci rośnie o +10. Odwaga postaci rośnie o +30, a szansa na Koncentrację i Wytrzymałość rosną o +10. .Postać liczy się od teraz jako Demon dla innych zdolności i efektów. Po śmierci ciała esencja postaci wraca do Wirującej Otchłani, gdzie reformuje się i może zostać ponownie sprowadzona, jednak postać nie może przez to zostać wskrzeszona (zarówno jako istota żywa, jak i nieumarła).",
+      "text": "dusza Czarnoksiężnika jest przesiąknięta Magią Fel dostatecznie, by wykrzywić jego formę i związać go z Otchłanią na wieki. Przestaje się ona starzeć, jak i nie czuje potrzeby snu. Maksymalne Życie postaci rośnie o +10. Odwaga postaci rośnie o +30, a szansa na [[Koncentrację|skill:koncentracja]] i [[Wytrzymałość|skill:wytrzymalosc]] rosną o +10. .Postać liczy się od teraz jako Demon dla innych zdolności i efektów. Po śmierci ciała esencja postaci wraca do Wirującej Otchłani, gdzie reformuje się i może zostać ponownie sprowadzona, jednak postać nie może przez to zostać wskrzeszona (zarówno jako istota żywa, jak i nieumarła).",
       "classId": "class:czarnoksieznik",
       "level": 25,
       "activation": "pasywna"
@@ -1168,7 +1168,7 @@
       "name": "Mistrz Magii Otchłani",
       "page": 367,
       "parentId": "talentTier:czarnoksieznik:25",
-      "text": "zmniejsza koszt Energii wszystkich zdolności” o 1. Zwiększa maksymalną Energię o 4. Jeśli poziom Życia po rzuceniu zdolności jest nadal większy niż 75% wartości maksymalnej, następna zdolność czarnoksiężnika (w tej lub następnej turze) rzucona z sukcesem, zada dodatkowo +1 obrażeń, lecz zada Czarnoksiężnikowi 1 punkt obrażeń prawdziwych.",
+      "text": "zmniejsza koszt Energii wszystkich zdolności” o 1. Zwiększa maksymalną Energię o 4. Jeśli poziom Życia po rzuceniu zdolności jest nadal większy niż 75% wartości maksymalnej, następna zdolność czarnoksiężnika (w tej lub następnej turze) rzucona z sukcesem, zada dodatkowo +1 obrażeń, lecz zada Czarnoksiężnikowi 1 punkt obrażeń [[prawdziwych|keyword:prawdziwe]].",
       "classId": "class:czarnoksieznik",
       "level": 25,
       "activation": "pasywna"

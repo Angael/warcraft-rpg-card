@@ -39,7 +39,7 @@
       "name": "Rewolwerowiec",
       "page": 90,
       "parentId": "pathLevel:lotr:zawodowiec:1",
-      "text": "łotr może używać 2 zasięgowych broni jednoręcznych. Przy strzale podstawowym jedną z nich może wyprowadzić również strzał drugą z broni (akcja darmowa). Darmowy strzał ma szansę na sukces zmniejszoną o 10, ale nie może zostać uniknięty ani zablokowany przy użyciu „bloku”. Może się aktywować raz na turę. Twoje zdolności typu „Wzmocnienie ataku” mogą zamiast tego wzmacniać twój najbliższy strzał.",
+      "text": "łotr może używać 2 zasięgowych broni jednoręcznych. Przy strzale podstawowym jedną z nich może wyprowadzić również [[strzał|keyword:strzal]] drugą z broni (akcja darmowa). Darmowy strzał ma szansę na sukces zmniejszoną o 10, ale nie może zostać uniknięty ani zablokowany przy użyciu „bloku”. Może się aktywować raz na turę. Twoje zdolności typu „Wzmocnienie ataku” mogą zamiast tego wzmacniać twój najbliższy strzał.",
       "classPathId": "classPath:lotr:zawodowiec",
       "level": 1
     },
@@ -49,7 +49,7 @@
       "name": "Siła strzału",
       "page": 90,
       "parentId": "pathLevel:lotr:zawodowiec:1",
-      "text": "jeśli korzystasz z dwuręcznej broni dystansowej, szansa na trafienie krytyczne twoich strzałów rośnie o 2. Trafienia krytyczne twoich strzałów powodują przesunięcie celu [średniego lub mniejszego] o 1d4 jednostek w tył. Twoje zdolności typu „Wzmocnienie ataku” mogą wzmocnić zamiast tego twój najbliższy strzał.",
+      "text": "jeśli korzystasz z dwuręcznej broni dystansowej, szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] twoich strzałów rośnie o 2. Trafienia krytyczne twoich strzałów powodują przesunięcie celu [średniego lub mniejszego] o 1d4 jednostek w tył. Twoje zdolności typu „Wzmocnienie ataku” mogą wzmocnić zamiast tego twój najbliższy [[strzał|keyword:strzal]].",
       "classPathId": "classPath:lotr:zawodowiec",
       "level": 1
     },
@@ -141,7 +141,7 @@
       "name": "Uderzenie Śmierci",
       "page": 90,
       "parentId": "pathLevel:lotr:zawodowiec:14",
-      "text": "możesz zużyć 1 Punkt Przygotowania, by zwiększyć obrażanie zadane przez atak lub strzał podstawowy o 1d6 [przed rzutem na obrażenia]. Można użyć maksymalnie raz na turę, jako darmowa akcja typu „Inne”.",
+      "text": "możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by zwiększyć obrażanie zadane przez atak lub [[strzał podstawowy|keyword:strzal_podstawowy]] o 1d6 [przed rzutem na obrażenia]. Można użyć maksymalnie raz na turę, jako darmowa akcja typu „Inne”.",
       "classPathId": "classPath:lotr:zawodowiec",
       "level": 14
     },
@@ -151,7 +151,7 @@
       "name": "Nie tak łatwo!",
       "page": 90,
       "parentId": "pathLevel:lotr:zawodowiec:14",
-      "text": "możesz użyć 1 Punkt Przygotowania, by móc wykonać dodatkową akcję reakcji w turze. Szansa na sukces tej akcji jest większa o 15. Można użyć jako darmowej reakcji, raz na turę.",
+      "text": "możesz użyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by móc wykonać dodatkową akcję [[reakcji|keyword:reakcja]] w turze. Szansa na sukces tej akcji jest większa o 15. Można użyć jako darmowej reakcji, raz na turę.",
       "classPathId": "classPath:lotr:zawodowiec",
       "level": 14
     },
@@ -171,7 +171,7 @@
       "name": "Perfekcyjna Metoda",
       "page": 90,
       "parentId": "pathLevel:lotr:zawodowiec:4",
-      "text": "jeśli wróg zniweczył twoje trafienie krytyczne [blokiem, paradą czy unikiem], możesz wykonać 1 darmowy atak lub strzał podstawowy w ten cel. Można użyć raz na turę.",
+      "text": "jeśli wróg zniweczył twoje [[trafienie krytyczne|keyword:trafienie_krytyczne]] [blokiem, paradą czy unikiem], możesz wykonać 1 darmowy atak lub [[strzał podstawowy|keyword:strzal_podstawowy]] w ten cel. Można użyć raz na turę.",
       "classPathId": "classPath:lotr:zawodowiec",
       "level": 4
     },
@@ -192,7 +192,7 @@
       "name": "Amunicja Cieni",
       "page": 90,
       "parentId": "pathLevel:lotr:zawodowiec:9",
-      "text": "po użyciu zdolności, twój kolejny strzał podstawowy może zadać magiczne obrażenia przebijające [Cień] i nie zużyć amunicji. Efekt można aktywować 5 razy na godzinę [broń dwuręczna] lub 8 razy [broń jednoręczna].",
+      "text": "po użyciu zdolności, twój kolejny [[strzał podstawowy|keyword:strzal_podstawowy]] może zadać magiczne obrażenia [[przebijające|keyword:przebijajace]] [Cień] i nie zużyć amunicji. Efekt można aktywować 5 razy na godzinę [broń dwuręczna] lub 8 razy [broń jednoręczna].",
       "classPathId": "classPath:lotr:zawodowiec",
       "level": 9
     },
@@ -202,7 +202,7 @@
       "name": "Kosa między żebra",
       "page": 90,
       "parentId": "pathLevel:lotr:zawodowiec:9",
-      "text": "kiedy wykonujesz pierwszy atak podstawowy po wyjściu z Ukrycia, rzucasz (na sukces) kostką 3 razy i wybierasz wynik.",
+      "text": "kiedy wykonujesz pierwszy [[atak podstawowy|keyword:atak_podstawowy]] po wyjściu z [[Ukrycia|skill:ukrycie]], rzucasz (na sukces) kostką 3 razy i wybierasz wynik.",
       "classPathId": "classPath:lotr:zawodowiec",
       "level": 9
     },
@@ -212,7 +212,7 @@
       "name": "Żniwiarz",
       "page": 90,
       "parentId": "pathLevel:lotr:zawodowiec:9",
-      "text": "kiedy wychodzisz z Ukrycia, możesz wywołać u wszystkich wrogich celów w zasięgu 7j. które nie są świadome twojej obecności, test na Strach (-10). Efekt może wystąpić maksymalnie raz na 10 minut.",
+      "text": "kiedy wychodzisz z [[Ukrycia|skill:ukrycie]], możesz wywołać u wszystkich wrogich celów w zasięgu 7j. które nie są świadome twojej obecności, test na [[Strach|keyword:strach_x]] (-10). Efekt może wystąpić maksymalnie raz na 10 minut.",
       "classPathId": "classPath:lotr:zawodowiec",
       "level": 9
     },
@@ -232,7 +232,7 @@
       "name": "Kontrakt",
       "page": 90,
       "parentId": "pathLevel:lotr:zawodowiec:18",
-      "text": "na początku walki możesz wybrać swój cel (jako akcja darmowa). Kiedy cel ten straci przytomność lub zginie, regenerujesz 50% swojej Maksymalnej Energii. Można użyć maksymalnie 3 razy na dzień. Możesz wybrać maksymalnie 1 cel na walkę.",
+      "text": "na początku walki możesz wybrać swój cel (jako akcja darmowa). Kiedy cel ten straci przytomność lub zginie, regenerujesz 50% swojej Maksymalnej [[Energii|keyword:energia]]. Można użyć maksymalnie 3 razy na dzień. Możesz wybrać maksymalnie 1 cel na walkę.",
       "classPathId": "classPath:lotr:zawodowiec",
       "level": 18
     },
@@ -262,7 +262,7 @@
       "name": "Spętanie",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:12",
-      "text": "wyprowadzenie ataku okazji w cel, który został przez Ciebie trafiony atakiem podstawowym w twojej ostatniej turze, jest reakcją darmową.",
+      "text": "wyprowadzenie ataku okazji w cel, który został przez Ciebie trafiony [[atakiem podstawowym|keyword:atak_podstawowy]] w twojej ostatniej turze, jest [[reakcją|keyword:reakcja]] darmową.",
       "classPathId": "classPath:lotr:msciciel",
       "level": 12
     },
@@ -282,7 +282,7 @@
       "name": "Uderzenie Cieni",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:1",
-      "text": "możesz dopłacić 2 punkty Energii, by akcje „Szarża” lub „Bieg” spowodowały teleportację na swoją pozycję [nie generując ataków okazji]. Musisz widzieć cel tych akcji.",
+      "text": "możesz dopłacić 2 [[punkty Energii|keyword:energia]], by akcje „Szarża” lub „Bieg” spowodowały teleportację na swoją pozycję [nie generując ataków okazji]. Musisz widzieć cel tych akcji.",
       "classPathId": "classPath:lotr:msciciel",
       "level": 1
     },
@@ -312,7 +312,7 @@
       "name": "Okaleczające Uderzenia",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:12",
-      "text": "ataki podstawowe nakładają na swój cel spowolnienie (1,1). Skuteczność spowolnienia może się kumulować, lecz nie czas.",
+      "text": "[[ataki podstawowe|keyword:atak_podstawowy]] nakładają na swój cel [[spowolnienie|keyword:spowolnienie_x_y]] (1,1). Skuteczność spowolnienia może się kumulować, lecz nie czas.",
       "classPathId": "classPath:lotr:msciciel",
       "level": 12
     },
@@ -322,7 +322,7 @@
       "name": "Ciągła Gotowość",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:12",
-      "text": "atak podstawowy „Kontrataku” zadaje obrażenia zwiększone o 1+1/15 PER.",
+      "text": "[[atak podstawowy|keyword:atak_podstawowy]] „Kontrataku” zadaje obrażenia zwiększone o 1+1/15 PER.",
       "classPathId": "classPath:lotr:msciciel",
       "level": 12
     },
@@ -343,7 +343,7 @@
       "name": "„Zemsta!”",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:17",
-      "text": "zranienie wroga trafieniem krytycznym przywraca Mścicielowi 2 punkty Życia.",
+      "text": "zranienie wroga trafieniem krytycznym przywraca Mścicielowi 2 punkty [[Życia|keyword:zycie]].",
       "classPathId": "classPath:lotr:msciciel",
       "level": 17
     },
@@ -353,7 +353,7 @@
       "name": "Mniejszy ból",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:17",
-      "text": "otrzymanie obrażeń zwiększa Pancerz Mściciela o 1 do początku jego kolejnej tury [nie kumuluje się].",
+      "text": "otrzymanie obrażeń zwiększa [[Pancerz|keyword:pancerz]] Mściciela o 1 do początku jego kolejnej tury [nie kumuluje się].",
       "classPathId": "classPath:lotr:msciciel",
       "level": 17
     },
@@ -363,7 +363,7 @@
       "name": "Ostrożność",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:17",
-      "text": "zwiększa szansę na sukces reakcji „Parada” i „Unik” o 5.",
+      "text": "zwiększa szansę na sukces [[reakcji|keyword:reakcja]] „Parada” i „Unik” o 5.",
       "classPathId": "classPath:lotr:msciciel",
       "level": 17
     },
@@ -384,7 +384,7 @@
       "name": "Awatar Zemsty",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:21",
-      "text": "na okres 3 tur przywołujesz swoją kopię. Rzucasz osobno na inicjatywę dla Awatara. Awatar dzieli z tobą Życie i Energię, ale może wykonywać wszystkie akcje co ty [z karą -30 do szans sukcesu] i reakcje [z karą -15]. Przywołanie to akcja o czasie rzucania 0,5 tury, którą można użyć raz na dzień. Awatar ma swoją pierwszą turę w kolejnej kolejce.",
+      "text": "na okres 3 tur przywołujesz swoją kopię. Rzucasz osobno na inicjatywę dla Awatara. Awatar dzieli z tobą [[Życie|keyword:zycie]] i [[Energię|keyword:energia]], ale może wykonywać wszystkie akcje co ty [z karą -30 do szans sukcesu] i reakcje [z karą -15]. [[Przywołanie|keyword:przywolanie]] to akcja o czasie rzucania 0,5 tury, którą można użyć raz na dzień. Awatar ma swoją pierwszą turę w kolejnej kolejce.",
       "classPathId": "classPath:lotr:msciciel",
       "level": 21
     },
@@ -405,7 +405,7 @@
       "name": "Obrońca Uciśnionych",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:3",
-      "text": "za każdym razem, kiedy sprzymierzeniec otrzymuje obrażenia (nie istota przywołana), regenerujesz 1 punkt Energii (maksymalnie 3+1/5 SPT Energii na 10 minut).",
+      "text": "za każdym razem, kiedy sprzymierzeniec otrzymuje obrażenia (nie istota przywołana), regenerujesz 1 [[punkt Energii|keyword:energia]] (maksymalnie 3+1/5 SPT Energii na 10 minut).",
       "classPathId": "classPath:lotr:msciciel",
       "level": 3
     },
@@ -415,7 +415,7 @@
       "name": "Prywatna Vendetta",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:3",
-      "text": "na początku walki (przed lub po rzucie na Inicjatywę) możesz zużyć 1 Punkt Przygotowania, by zwiększyć swoją Inicjatywę o 4 oraz szansę na trafienie kryt. o 3% (do końca walki).",
+      "text": "na początku walki (przed lub po rzucie na Inicjatywę) możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by zwiększyć swoją Inicjatywę o 4 oraz szansę na trafienie kryt. o 3% (do końca walki).",
       "classPathId": "classPath:lotr:msciciel",
       "level": 3
     },
@@ -435,7 +435,7 @@
       "name": "Wytrwałość w łowach",
       "page": 91,
       "parentId": "pathLevel:lotr:msciciel:3",
-      "text": "za każde 3% szansy na trafienie krytyczne, twoje Maksymalne Życie rośnie o 1 [wzrost w trakcie walki nie wpływa na wartość obecną]. Dodatkowo zwiększa PER o 4.",
+      "text": "za każde 3% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]], twoje Maksymalne [[Życie|keyword:zycie]] rośnie o 1 [wzrost w trakcie walki nie wpływa na wartość obecną]. Dodatkowo zwiększa PER o 4.",
       "classPathId": "classPath:lotr:msciciel",
       "level": 3
     },
@@ -544,7 +544,7 @@
       "name": "Zestaw Małego Alchemika",
       "page": 92,
       "parentId": "pathLevel:lotr:truciciel:4",
-      "text": "otrzymujesz dodatkową pulę Punktów Przygotowania o wartości 1+1/20 INT. Pula ta może być wykorzystana jedynie na wytwarzanie trucizn i w ramach „Herbalizmu”.",
+      "text": "otrzymujesz dodatkową pulę [[Punktów Przygotowania|keyword:punkty_przygotowania]] o wartości 1+1/20 INT. Pula ta może być wykorzystana jedynie na wytwarzanie trucizn i w ramach „Herbalizmu”.",
       "classPathId": "classPath:lotr:truciciel",
       "level": 4
     },
@@ -606,7 +606,7 @@
       "name": "Lepsze Trucizny",
       "page": 92,
       "parentId": "pathLevel:lotr:truciciel:13",
-      "text": "trucizny jakie wykonujesz są potężniejsze. Ich siła rośnie:\n- Przeciwkrzepliwa: obniża dodatkowo Odporność na Magię celu o 1/20 INT.\n- Dezorientacji: szansa na sukces akcji i reakcji celu jest obniżona o 5+1/10 INT (zamiast 5).\n- Martwicza: obrażenia rosną do 1+1/15 INT.\n- Niestabilnej Magii: jeśli cel otrzymał w czasie 1 tury 2 ataki/strzały podst. z broni wzmocnionej tą trucizną, cel otrzyma dodatkowo 1d4 obrażeń prawdziwych [Magia Tajemna].",
+      "text": "trucizny jakie wykonujesz są potężniejsze. Ich siła rośnie:\n- Przeciwkrzepliwa: obniża dodatkowo [[Odporność na Magię|keyword:odpornosc_na_magie]] celu o 1/20 INT.\n- Dezorientacji: szansa na sukces akcji i [[reakcji|keyword:reakcja]] celu jest obniżona o 5+1/10 INT (zamiast 5).\n- Martwicza: obrażenia rosną do 1+1/15 INT.\n- Niestabilnej Magii: jeśli cel otrzymał w czasie 1 tury 2 ataki/[[strzały|keyword:strzal]] podst. z broni wzmocnionej tą trucizną, cel otrzyma dodatkowo 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Magia Tajemna].",
       "classPathId": "classPath:lotr:truciciel",
       "level": 13
     },
@@ -636,7 +636,7 @@
       "name": "Zatruta Precyzja",
       "page": 92,
       "parentId": "pathLevel:lotr:truciciel:16",
-      "text": "ataki i strzały podstawowe, które objęte są efektem jednej z trucizn, zyskują +2% szansy na trafienie krytyczne.",
+      "text": "ataki i [[strzały podstawowe|keyword:strzal_podstawowy]], które objęte są efektem jednej z trucizn, zyskują +2% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]].",
       "classPathId": "classPath:lotr:truciciel",
       "level": 16
     },
@@ -687,7 +687,7 @@
       "name": "Przygotowany Truciciel",
       "page": 92,
       "parentId": "pathLevel:lotr:truciciel:21",
-      "text": "podwaja pulę Punktów Przygotowania zapewnianą przez „Zestaw Małego Alchemika”. Na początku walki możesz zużyć 1 punkt Przygotowania, by zatruć do 4 broni (swoich lub sojuszników w zasięgu do 10 j.) dowolnymi truciznami. Zdolność ta nie pobiera trucizn z twojego ekwipunku. Zdolności można użyć raz na dzień.",
+      "text": "podwaja pulę [[Punktów Przygotowania|keyword:punkty_przygotowania]] zapewnianą przez „Zestaw Małego Alchemika”. Na początku walki możesz zużyć 1 punkt Przygotowania, by zatruć do 4 broni (swoich lub sojuszników w zasięgu do 10 j.) dowolnymi truciznami. Zdolność ta nie pobiera trucizn z twojego ekwipunku. Zdolności można użyć raz na dzień.",
       "classPathId": "classPath:lotr:truciciel",
       "level": 21
     },
@@ -697,7 +697,7 @@
       "name": "Niesamowity Konsument",
       "page": 92,
       "parentId": "pathLevel:lotr:truciciel:21",
-      "text": "otrzymujesz talent „Częsty Konsument” (jeśli już go posiadasz, otrzymujesz zamiast tego +2 PU). Bonus 50% do skuteczności przywracania Życia i Energii obejmuje też każdą istotę, która pije stworzone przez Ciebie Mikstury.",
+      "text": "otrzymujesz talent „Częsty Konsument” (jeśli już go posiadasz, otrzymujesz zamiast tego +2 PU). Bonus 50% do skuteczności przywracania [[Życia|keyword:zycie]] i [[Energii|keyword:energia]] obejmuje też każdą istotę, która pije stworzone przez Ciebie Mikstury.",
       "classPathId": "classPath:lotr:truciciel",
       "level": 21
     },
@@ -726,7 +726,7 @@
       "name": "Podwójny ostrzał",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:1",
-      "text": "jeśli korzystasz z 2 broni zasięgowych jednoręcznych, po wykonaniu strzału podstawowego możesz natychmiast wykonać darmowy strzał drugą bronią. Jeśli znajdujesz się więcej niż 2+1/20 PER j. od przeciwnika, szansa na trafienie drugiego strzału jest zmniejszona o 30. Dodatkowy strzał może wystąpić 1 raz na turę.",
+      "text": "jeśli korzystasz z 2 broni zasięgowych jednoręcznych, po wykonaniu [[strzału podstawowego|keyword:strzal_podstawowy]] możesz natychmiast wykonać darmowy strzał drugą bronią. Jeśli znajdujesz się więcej niż 2+1/20 PER j. od przeciwnika, szansa na trafienie drugiego [[strzału|keyword:strzal]] jest zmniejszona o 30. Dodatkowy strzał może wystąpić 1 raz na turę.",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 1
     },
@@ -777,7 +777,7 @@
       "name": "Zwinny Krok",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:3",
-      "text": "jeżeli oba strzały „Podwójnego Ostrzału” trafiły w cel [wykonano rzut na obrażenia], możesz do końca tury wykonać darmową akcję „Ruch”.",
+      "text": "jeżeli oba [[strzały|keyword:strzal]] „Podwójnego Ostrzału” trafiły w cel [wykonano rzut na obrażenia], możesz do końca tury wykonać darmową akcję „Ruch”.",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 3
     },
@@ -787,7 +787,7 @@
       "name": "Motywacja",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:3",
-      "text": "jeżeli oba strzały „Podwójnego ostrzału” trafiły cel [wykonano rzut na obrażenia], regenerujesz 1/20 SPT Energii.",
+      "text": "jeżeli oba [[strzały|keyword:strzal]] „Podwójnego ostrzału” trafiły cel [wykonano rzut na obrażenia], regenerujesz 1/20 SPT [[Energii|keyword:energia]].",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 3
     },
@@ -808,7 +808,7 @@
       "name": "Prześlizg",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:7",
-      "text": "po udanym „Uniku” akcji „Szarża” wroga (której celem byłeś), możesz wykonać ślizg oddalając się do 3 j. Możesz w takim momencie wykonać (jako darmową reakcję) wycelowany w istotę, której „Szarży” uniknąłeś, niemożliwy do zniweczenia strzał podstawowy, z szansą na trafienie zmniejszoną o -20. Użycie kosztuje 1 kondycji.",
+      "text": "po udanym „Uniku” akcji „Szarża” wroga (której celem byłeś), możesz wykonać ślizg oddalając się do 3 j. Możesz w takim momencie wykonać (jako darmową [[reakcję|keyword:reakcja]]) wycelowany w istotę, której „Szarży” uniknąłeś, niemożliwy do zniweczenia [[strzał podstawowy|keyword:strzal_podstawowy]], z szansą na trafienie zmniejszoną o -20. Użycie kosztuje 1 [[kondycji|keyword:kondycja]].",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 7
     },
@@ -838,7 +838,7 @@
       "name": "Strzelecka satysfakcja",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:14",
-      "text": "twój każdy oddany strzał podstawowy generuje ładunek ekscytacji. Możesz mieć maksymalnie 5+1/5 PER ładunków na raz. Umiejętności zużywające Ekscytacje nie generują jej ładunków.",
+      "text": "twój każdy oddany [[strzał podstawowy|keyword:strzal_podstawowy]] generuje ładunek ekscytacji. Możesz mieć maksymalnie 5+1/5 PER ładunków na raz. Umiejętności zużywające Ekscytacje nie generują jej ładunków.",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 14
     },
@@ -858,7 +858,7 @@
       "name": "Rozstrzelanie",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:14",
-      "text": "wykonujesz ślizg na 4j. w prostej linii, nie generując ataków okazji. Na końcu ruchu możesz oddać 3 darmowe strzały podstawowe o maksymalnym zasięgu równym 2+1/20 PER i szansie na trafienie zmniejszonej o 30.",
+      "text": "wykonujesz ślizg na 4j. w prostej linii, nie generując ataków okazji. Na końcu [[ruchu|keyword:ruch]] możesz oddać 3 darmowe [[strzały podstawowe|keyword:strzal_podstawowy]] o maksymalnym zasięgu równym 2+1/20 PER i szansie na trafienie zmniejszonej o 30.",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 14,
       "fields": {
@@ -884,7 +884,7 @@
       "name": "Ostrzał na oślep",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:17",
-      "text": "zaczynasz chaotycznie strzelać przed siebie, trafiając wszystkie cele w stożku. Po sukcesie zdolności, można ją podtrzymać do 2 razy za pół kosztu ekscytacji oraz energii.",
+      "text": "zaczynasz chaotycznie strzelać przed siebie, trafiając wszystkie cele w stożku. Po sukcesie zdolności, można ją podtrzymać do 2 razy za pół kosztu ekscytacji oraz [[energii|keyword:energia]].",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 17,
       "fields": {
@@ -912,7 +912,7 @@
       "name": "Ciągły ostrzał",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:22",
-      "text": "jeśli oba strzały „Podwójnego strzału” trafiły w cel, możesz wykonać kolejny darmowy strzał podstawowy w ten sam cel, z szansą na trafienie zmniejszoną o 30.",
+      "text": "jeśli oba [[strzały|keyword:strzal]] „Podwójnego strzału” trafiły w cel, możesz wykonać kolejny darmowy [[strzał podstawowy|keyword:strzal_podstawowy]] w ten sam cel, z szansą na trafienie zmniejszoną o 30.",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 22
     },
@@ -922,7 +922,7 @@
       "name": "Dobry omen",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:22",
-      "text": "jeżeli twój pierwszy strzał podstawowy w turze zadał obrażenia, szansa na trafienie krytyczne twoich pozostałych strzałów podstawowych w tej turze zwiększa się o +6%.",
+      "text": "jeżeli twój pierwszy [[strzał podstawowy|keyword:strzal_podstawowy]] w turze zadał obrażenia, szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] twoich pozostałych strzałów podstawowych w tej turze zwiększa się o +6%.",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 22
     },
@@ -932,7 +932,7 @@
       "name": "Taniec śmierci",
       "page": 93,
       "parentId": "pathLevel:lotr:szybkostrzelny:22",
-      "text": "obracasz się oddając strzały podstawowe w każdego przeciwnika w zasięgu 4+1/20 PER. Jeżeli zadałeś obrażenia co najmniej 4 celom, możesz wykonać darmową akcję „Ruch” oraz podtrzymać umiejętność za pół kosztu Ekscytacji i Energii.",
+      "text": "obracasz się oddając [[strzały podstawowe|keyword:strzal_podstawowy]] w każdego przeciwnika w zasięgu 4+1/20 PER. Jeżeli zadałeś obrażenia co najmniej 4 celom, możesz wykonać darmową akcję „Ruch” oraz podtrzymać umiejętność za pół kosztu Ekscytacji i [[Energii|keyword:energia]].",
       "classPathId": "classPath:lotr:szybkostrzelny",
       "level": 22,
       "fields": {
@@ -968,7 +968,7 @@
       "name": "Sztuczki Kuglarza",
       "page": 94,
       "parentId": "pathLevel:lotr:blazen:1",
-      "text": "możesz użyć naszykowanych sztuczek, by zwiększyć swoje szanse w walce. Jako akcja darmowa, możesz sprawić, by na szansę kolejnej akcji ofensywnej jaką wykonasz w tej turze móc wykonać 2 rzuty na sukces i wybrać dowolny z nich, jako ten wiążący. Alternatywnie, kiedy możesz wykonać „Unik” lub „Paradę” możesz wybrać, by móc wykonać na tę reakcję 2 rzuty na jej sukces i wybrać korzystniejszy. Ilość możliwych użyć „Sztuczek Kuglarza” nie jest stała. Na początku każdego dnia wykonaj 5 razy rzut na „Kuglarstwo” – za każdy zdany rzut, zyskujesz 1 użycie tego efektu w obecnym dniu.",
+      "text": "możesz użyć naszykowanych sztuczek, by zwiększyć swoje szanse w walce. Jako akcja darmowa, możesz sprawić, by na szansę kolejnej akcji ofensywnej jaką wykonasz w tej turze móc wykonać 2 rzuty na sukces i wybrać dowolny z nich, jako ten wiążący. Alternatywnie, kiedy możesz wykonać „Unik” lub „Paradę” możesz wybrać, by móc wykonać na tę [[reakcję|keyword:reakcja]] 2 rzuty na jej sukces i wybrać korzystniejszy. Ilość możliwych użyć „Sztuczek Kuglarza” nie jest stała. Na początku każdego dnia wykonaj 5 razy rzut na „Kuglarstwo” – za każdy zdany rzut, zyskujesz 1 użycie tego efektu w obecnym dniu.",
       "classPathId": "classPath:lotr:blazen",
       "level": 1
     },
@@ -998,7 +998,7 @@
       "name": "Mistrzostwo Żonglowania",
       "page": 94,
       "parentId": "pathLevel:lotr:blazen:3",
-      "text": "szansa na sukces „Kuglarstwa” w celu żonglowania wzrasta o +10, a pewna porażka zachodzi dopiero na rzutach w przedziale 95-100. Możesz poświęcić 0,5 tury, by wyjąć ze swojego ekwipunku do 5 przedmiotów i zacząć nimi żonglować. W kolejnych turach możesz rzucić tymi przedmiotami, jako szansę na trafienie traktując szansę na „Kuglarstwo” – rzut taki jest akcją darmową, jaką możesz wykonać 2 razy w ciągu tury. Póki żonglujesz, szansa na sukces wszystkich innych akcji (nie licząc reakcji) spada o 25, a zasięg ruchów spada o -1/-2/-2 (jeśli przebywasz na monocyklu, kara do ruchu nie obowiązuje).",
+      "text": "szansa na sukces „Kuglarstwa” w celu żonglowania wzrasta o +10, a pewna porażka zachodzi dopiero na rzutach w przedziale 95-100. Możesz poświęcić 0,5 tury, by wyjąć ze swojego ekwipunku do 5 przedmiotów i zacząć nimi żonglować. W kolejnych turach możesz rzucić tymi przedmiotami, jako szansę na trafienie traktując szansę na „Kuglarstwo” – rzut taki jest akcją darmową, jaką możesz wykonać 2 razy w ciągu tury. Póki żonglujesz, szansa na sukces wszystkich innych akcji (nie licząc [[reakcji|keyword:reakcja]]) spada o 25, a zasięg ruchów spada o -1/-2/-2 (jeśli przebywasz na monocyklu, kara do [[ruchu|keyword:ruch]] nie obowiązuje).",
       "classPathId": "classPath:lotr:blazen",
       "level": 3
     },
@@ -1008,7 +1008,7 @@
       "name": "Jazda na Monocyklu",
       "page": 94,
       "parentId": "pathLevel:lotr:blazen:3",
-      "text": "za 0,5 tury możesz wsiąść na swój Monocykl i móc wykonać do końca obecnej tury darmową akcję „Ruch”. Bycie na monocyklu wiąże się też z koniecznością wykonania przynajmniej raz w turze akcji „Ruch” lub „Bieg” – jeśli warunek ten nie zostanie spełniony, Błazen spada ze swojego Monocyklu i zostaje powalony. Będąc na Monocyklu postać zyskuje liczne bonusy: +1/-/+3 do zasięgu ruchów, jej ruchy nie generują ataków okazji, regeneruje +1 Energii na koniec każdej tury, jak również zyskuje +25% szansy na „blok”. Jeśli nie masz monocyklu, znajdujesz jeden – szczęśliwy zbieg okoliczności!",
+      "text": "za 0,5 tury możesz wsiąść na swój Monocykl i móc wykonać do końca obecnej tury darmową akcję „Ruch”. Bycie na monocyklu wiąże się też z koniecznością wykonania przynajmniej raz w turze akcji „Ruch” lub „Bieg” – jeśli warunek ten nie zostanie spełniony, Błazen spada ze swojego Monocyklu i zostaje powalony. Będąc na Monocyklu postać zyskuje liczne bonusy: +1/-/+3 do zasięgu ruchów, jej ruchy nie generują ataków okazji, regeneruje +1 [[Energii|keyword:energia]] na koniec każdej tury, jak również zyskuje +25% szansy na „blok”. Jeśli nie masz monocyklu, znajdujesz jeden – szczęśliwy zbieg okoliczności!",
       "classPathId": "classPath:lotr:blazen",
       "level": 3
     },
@@ -1060,7 +1060,7 @@
       "name": "Wróżby pod Ciemnym Księżycem",
       "page": 95,
       "parentId": "pathLevel:lotr:blazen:3",
-      "text": "na początku sesji wykonaj 2 rzuty 1d100, a następnie wybierz jeden z nich. Wybrany rzut może odpowiadać akcji z przyszłości. Gdy istota którą widzisz wykonuje test, którego jesteś świadomy, możesz podmienić wynik rzutu z jedną z wyrzuconych przez Ciebie kości. Możesz zamienić rzuty swoje, sprzymierzeńca lub wroga. Podmiana następuje po ujawnieniu efektu rzutu [np. trafienie, trafienie krytyczne, niepowodzenie itp.]. Rzut sprzed zamiany uważany jest za alternatywną przyszłość, która się nie wydarzyła.",
+      "text": "na początku sesji wykonaj 2 rzuty 1d100, a następnie wybierz jeden z nich. Wybrany rzut może odpowiadać akcji z przyszłości. Gdy istota którą widzisz wykonuje test, którego jesteś świadomy, możesz podmienić wynik rzutu z jedną z wyrzuconych przez Ciebie kości. Możesz zamienić rzuty swoje, sprzymierzeńca lub wroga. Podmiana następuje po ujawnieniu efektu rzutu [np. trafienie, [[trafienie krytyczne|keyword:trafienie_krytyczne]], niepowodzenie itp.]. Rzut sprzed zamiany uważany jest za alternatywną przyszłość, która się nie wydarzyła.",
       "classPathId": "classPath:lotr:blazen",
       "level": 3
     },
@@ -1080,7 +1080,7 @@
       "name": "Zakręcone Koło Wrażeń",
       "page": 95,
       "parentId": "pathLevel:lotr:blazen:7",
-      "text": "na początku każdej sesji wykonaj rzut 1d6. Jeśli wyrzucony wynik jest parzysty, do końca sesji otrzymujesz 1 dodatkowy Punkt Przeznaczenia, którego nie można wykorzystać w ramach Trybu Heroicznego.",
+      "text": "na początku każdej sesji wykonaj rzut 1d6. Jeśli wyrzucony wynik jest parzysty, do końca sesji otrzymujesz 1 dodatkowy [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]], którego nie można wykorzystać w ramach Trybu Heroicznego.",
       "classPathId": "classPath:lotr:blazen",
       "level": 7
     },
@@ -1121,7 +1121,7 @@
       "name": "Śmiejące się Cienie [„Zabójca Cieni”]",
       "page": 95,
       "parentId": "pathLevel:lotr:blazen:10",
-      "text": "kiedy wykonujesz akcję ofensywną w zakresie trafienia krytycznego, same cienie zdają się śmiać z twojego oponenta. Cel tej akcji (niezależnie czy zniweczył ją reakcją czy nie) otrzymuje 1d4 punktów obrażeń prawdziwych i -15 na sukces kolejnej akcji ofensywnej (może się kumulować).",
+      "text": "kiedy wykonujesz akcję ofensywną w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]], same cienie zdają się śmiać z twojego oponenta. Cel tej akcji (niezależnie czy zniweczył ją [[reakcją|keyword:reakcja]] czy nie) otrzymuje 1d4 punktów obrażeń [[prawdziwych|keyword:prawdziwe]] i -15 na sukces kolejnej akcji ofensywnej (może się kumulować).",
       "classPathId": "classPath:lotr:blazen",
       "level": 10
     },
@@ -1131,7 +1131,7 @@
       "name": "Bonk! [„Największy Szermierz na całym Azeroth”]",
       "page": 95,
       "parentId": "pathLevel:lotr:blazen:10",
-      "text": "– cel trafiony przez ciebie atakiem podstawowym (wykonano rzut na obrażenia) zostaje spowolniony (1,1), a jego szansa na sukces akcji ofensywnych w kolejnej turze spada o 10 (nie kumuluje się).",
+      "text": "– cel trafiony przez ciebie [[atakiem podstawowym|keyword:atak_podstawowy]] (wykonano rzut na obrażenia) zostaje spowolniony (1,1), a jego szansa na sukces akcji ofensywnych w kolejnej turze spada o 10 (nie kumuluje się).",
       "classPathId": "classPath:lotr:blazen",
       "level": 10
     },
@@ -1161,7 +1161,7 @@
       "name": "Podła Obelga",
       "page": 95,
       "parentId": "pathLevel:lotr:blazen:14",
-      "text": "wykonaj rzut na „Odgrywanie & Występy” wobec jednego celu w zasięgu 8+1/10 CHA – jeśli zdasz, cel musi wykonać rzut na „Koncentrację”-5 x ilość twoich stopni sukcesu. Jeśli cel nie zda, otrzymuje 1d4+(1 x ilość stopni sukcesu) obrażeń prawdziwych i będzie wybierał Błazna za cel swoich akcji ofensywnych przez najbliższą turę. Czas rzucania to 0,5 tury, a koszt to 1 Energii.",
+      "text": "wykonaj rzut na „Odgrywanie & Występy” wobec jednego celu w zasięgu 8+1/10 CHA – jeśli zdasz, cel musi wykonać rzut na „Koncentrację”-5 x ilość twoich stopni sukcesu. Jeśli cel nie zda, otrzymuje 1d4+(1 x ilość stopni sukcesu) obrażeń [[prawdziwych|keyword:prawdziwe]] i będzie wybierał Błazna za cel swoich akcji ofensywnych przez najbliższą turę. Czas rzucania to 0,5 tury, a koszt to 1 [[Energii|keyword:energia]].",
       "classPathId": "classPath:lotr:blazen",
       "level": 14
     },
@@ -1202,7 +1202,7 @@
       "name": "Kuglarz doskonały",
       "page": 95,
       "parentId": "pathLevel:lotr:blazen:23",
-      "text": "kiedy korzystasz z „Sztuczek Kuglarza”, twoja szansa na trafienie krytyczne do końca obecnej tury rośnie o +10%. Jeśli korzystasz z 2 broni jednoręcznych, zyskujesz 1 dodatkowy rzut na „Sztuczki Kuglarza” na początek każdego dnia. Jeśli korzystasz z 1 broni dwuręcznej, raz na dzień możesz użyć „Sztuczek Kuglarza” by móc wykonać nadliczbową reakcję (również czerpiącą pozostałe bonusy „Sztuczek Kuglarza”).",
+      "text": "kiedy korzystasz z „Sztuczek Kuglarza”, twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] do końca obecnej tury rośnie o +10%. Jeśli korzystasz z 2 broni jednoręcznych, zyskujesz 1 dodatkowy rzut na „Sztuczki Kuglarza” na początek każdego dnia. Jeśli korzystasz z 1 broni dwuręcznej, raz na dzień możesz użyć „Sztuczek Kuglarza” by móc wykonać nadliczbową [[reakcję|keyword:reakcja]] (również czerpiącą pozostałe bonusy „Sztuczek Kuglarza”).",
       "classPathId": "classPath:lotr:blazen",
       "level": 23
     },
@@ -1284,7 +1284,7 @@
       "name": "Przyszłościowe Umiejętności",
       "page": 96,
       "parentId": "pathLevel:lotr:przedsiebiorca:1",
-      "text": "za każdą umiejętność podstawową podniesioną na poziom 3-ci, Przedsiębiorca zyskuje +2 INT i +1 CHA [maksymalnie +20 INT / +10 CHA]. Dodatkowo, kiedy posiądziesz co najmniej 7 umiejętności podstawowych na poziomie 3-cim, możesz wybrać by otrzymać +30 lub -30 Reputacji, jak również zyskujesz na stałe +1 Punkt Przygotowania.",
+      "text": "za każdą umiejętność podstawową podniesioną na poziom 3-ci, Przedsiębiorca zyskuje +2 INT i +1 CHA [maksymalnie +20 INT / +10 CHA]. Dodatkowo, kiedy posiądziesz co najmniej 7 umiejętności podstawowych na poziomie 3-cim, możesz wybrać by otrzymać +30 lub -30 Reputacji, jak również zyskujesz na stałe +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
       "classPathId": "classPath:lotr:przedsiebiorca",
       "level": 1
     },
@@ -1304,7 +1304,7 @@
       "name": "Znawca rynku",
       "page": 96,
       "parentId": "pathLevel:lotr:przedsiebiorca:3",
-      "text": "Przedsiębiorca widział w życiu już niejeden towar. Po ujrzeniu przedmiotu [jeśli jest to przedmiot magiczny, winien znać jego właściwości], może wykonać rzut na „Wiedzę o Świecie” + 15, by określić jego przybliżoną wartość rynkową.",
+      "text": "Przedsiębiorca widział w [[życiu|keyword:zycie]] już niejeden towar. Po ujrzeniu przedmiotu [jeśli jest to przedmiot magiczny, winien znać jego właściwości], może wykonać rzut na „Wiedzę o Świecie” + 15, by określić jego przybliżoną wartość rynkową.",
       "classPathId": "classPath:lotr:przedsiebiorca",
       "level": 3
     },
@@ -1314,7 +1314,7 @@
       "name": "Trzeci",
       "page": 96,
       "parentId": "pathLevel:lotr:przedsiebiorca:3",
-      "text": "zyskujesz dodatkowego Pracownika – Bohatera Niezależnego. Może on poświęcać swój Punkt Przygotowania, by wykonać akcję Obrotu Dodatkowego, lecz jego akcja wlicza się do limitu 1/10 INT akcji dodatkowych na dzień.",
+      "text": "zyskujesz dodatkowego Pracownika – Bohatera Niezależnego. Może on poświęcać swój [[Punkt Przygotowania|keyword:punkty_przygotowania]], by wykonać akcję Obrotu Dodatkowego, lecz jego akcja wlicza się do limitu 1/10 INT akcji dodatkowych na dzień.",
       "classPathId": "classPath:lotr:przedsiebiorca",
       "level": 3
     },
@@ -1364,7 +1364,7 @@
       "name": "Filia",
       "page": 96,
       "parentId": "pathLevel:lotr:przedsiebiorca:9",
-      "text": "masz możliwość budowy filii firmy w innym mieście. Koszt budowy filii to 40 srebra. Filia staje się aktywna po 5 dniach. Jest to mniejszy budynek, podległy pod główne Przedsiębiorstwo. Jego koszt utrzymania to 1 srebro dziennie. Nie generuje on dodatkowych zysków Obrotu podstawowego, lecz umożliwia Ci wykonywania w nim akcji Obrotu dodatkowego, jak również stanowi miejsce schronienia. Zyskujesz tam 1 Pracownika – Bohatera Niezależnego, który może wykonać za swój Punkt Przygotowania 1 akcję Obrotu dodatkowego. W Filii znajduje się 2 Ochroniarzy. Możesz używać z niej akcji: specjalnych. Na poziomie 15-tym i 20-tym zyskujesz możliwość otwarcia kolejnych Filii.",
+      "text": "masz możliwość budowy filii firmy w innym mieście. Koszt budowy filii to 40 srebra. Filia staje się aktywna po 5 dniach. Jest to mniejszy budynek, podległy pod główne Przedsiębiorstwo. Jego koszt utrzymania to 1 srebro dziennie. Nie generuje on dodatkowych zysków Obrotu podstawowego, lecz umożliwia Ci wykonywania w nim akcji Obrotu dodatkowego, jak również stanowi miejsce schronienia. Zyskujesz tam 1 Pracownika – Bohatera Niezależnego, który może wykonać za swój [[Punkt Przygotowania|keyword:punkty_przygotowania]] 1 akcję Obrotu dodatkowego. W Filii znajduje się 2 Ochroniarzy. Możesz używać z niej akcji: specjalnych. Na poziomie 15-tym i 20-tym zyskujesz możliwość otwarcia kolejnych Filii.",
       "classPathId": "classPath:lotr:przedsiebiorca",
       "level": 9
     },
@@ -1515,7 +1515,7 @@
       "name": "Braterskie zgranie",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:14",
-      "text": "jako akcja darmowa postać może wybrać jednego sprzymierzeńca. Jeśli w ciągu kolejki inicjatywy zarówno Ty, jak i sprzymierzeniec zadaliście obrażenia temu samemu wrogowi, na jej koniec wasza szansa na trafienie krytyczne wzrasta o 1%. Efekt ten może kumulować się do 10 razy i utrzymuje się do minuty poza walką. Dodatkowo, Zwadźca może jednorazowo w ciągu minuty wykonać w stronę swojego sprzymierzeńca darmową akcję „Ruch”.",
+      "text": "jako akcja darmowa postać może wybrać jednego sprzymierzeńca. Jeśli w ciągu kolejki inicjatywy zarówno Ty, jak i sprzymierzeniec zadaliście obrażenia temu samemu wrogowi, na jej koniec wasza szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wzrasta o 1%. Efekt ten może kumulować się do 10 razy i utrzymuje się do minuty poza walką. Dodatkowo, Zwadźca może jednorazowo w ciągu minuty wykonać w stronę swojego sprzymierzeńca darmową akcję „Ruch”.",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 14
     },
@@ -1525,7 +1525,7 @@
       "name": "Uczciwy Pojedynek",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:14",
-      "text": "jako akcja darmowa postać może wyzwać przeciwnika w zasięgu do 20 j. Zwadźca zyskuje +5 szansy na sukces ataku podstawowego, jak również +2% szansy na trafienie krytyczne przeciwko temu celowi. Efektu można użyć raz na minutę. Jeśli w zasięgu 3j. od wroga nie ma twoich sojuszników, bonusy te są podwajane, a ataki okazji wyprowadzane przez Ciebie zadają mu obrażenia zwiększone o 2.",
+      "text": "jako akcja darmowa postać może wyzwać przeciwnika w zasięgu do 20 j. Zwadźca zyskuje +5 szansy na sukces [[ataku podstawowego|keyword:atak_podstawowy]], jak również +2% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]] przeciwko temu celowi. Efektu można użyć raz na minutę. Jeśli w zasięgu 3j. od wroga nie ma twoich sojuszników, bonusy te są podwajane, a ataki okazji wyprowadzane przez Ciebie zadają mu obrażenia zwiększone o 2.",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 14
     },
@@ -1546,7 +1546,7 @@
       "name": "Garda",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:21",
-      "text": "wyprowadzenie ataku podstawowego w zakresie trafienia krytycznego (niezależnie od sukcesu reakcji celu) skraca czas użycia kolejnej „Akcji Defensywnej” o 0,5 tury (może się kumulować). „Akcja Defensywna” zapewnia również 15% szansy na „Blok” do początku kolejnej tury Zwadźcy.",
+      "text": "wyprowadzenie [[ataku podstawowego|keyword:atak_podstawowy]] w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]] (niezależnie od sukcesu [[reakcji|keyword:reakcja]] celu) skraca czas użycia kolejnej „Akcji Defensywnej” o 0,5 tury (może się kumulować). „Akcja Defensywna” zapewnia również 15% szansy na „Blok” do początku kolejnej tury Zwadźcy.",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 21
     },
@@ -1556,7 +1556,7 @@
       "name": "Idealna kontra",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:21",
-      "text": "możesz sprawić, by trafiony atak podstawowy wyprowadzony dzięki zdolności pasywnej „Kontratak” zadał 150% obrażeń. Efekt może wystąpić maksymalnie 2+1/10 AGY razy dziennie.",
+      "text": "możesz sprawić, by trafiony [[atak podstawowy|keyword:atak_podstawowy]] wyprowadzony dzięki zdolności pasywnej „Kontratak” zadał 150% obrażeń. Efekt może wystąpić maksymalnie 2+1/10 AGY razy dziennie.",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 21
     },
@@ -1577,7 +1577,7 @@
       "name": "Praca stóp",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:4",
-      "text": "jeżeli podczas swojej tury poruszysz się na odległość 2 jednostek lub więcej, zyskujesz Ochronę (10) do początku twojej kolejnej tury.",
+      "text": "jeżeli podczas swojej tury poruszysz się na odległość 2 jednostek lub więcej, zyskujesz [[Ochronę|keyword:ochrona_x]] (10) do początku twojej kolejnej tury.",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 4
     },
@@ -1587,7 +1587,7 @@
       "name": "Mistrz reakcji",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:4",
-      "text": "jeżeli w swojej turze dokonałeś nieudanej reakcji wobec akcji ofensywnej, możesz wybrać, aby otrzymać od tej akcji tylko połowę obrażeń [po redukcji przez Pancerz]. Można użyć 2 + 1/20 AGY razy dziennie.",
+      "text": "jeżeli w swojej turze dokonałeś nieudanej [[reakcji|keyword:reakcja]] wobec akcji ofensywnej, możesz wybrać, aby otrzymać od tej akcji tylko połowę obrażeń [po redukcji przez [[Pancerz|keyword:pancerz]]]. Można użyć 2 + 1/20 AGY razy dziennie.",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 4
     },
@@ -1608,7 +1608,7 @@
       "name": "Specjalizacja: Miecze",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:7",
-      "text": "efekt dodatkowy mieczy obejmuje 2 ataki podstawowe (zamiast 1).",
+      "text": "efekt dodatkowy mieczy obejmuje 2 [[ataki podstawowe|keyword:atak_podstawowy]] (zamiast 1).",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 7
     },
@@ -1618,7 +1618,7 @@
       "name": "Specjalizacja: Młoty",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:7",
-      "text": "atak podstawowy przy użyciu młota w zakresie 01-08, wywoła u trafionego celu rzut na Ogłuszenie (-10).",
+      "text": "[[atak podstawowy|keyword:atak_podstawowy]] przy użyciu młota w zakresie 01-08, wywoła u trafionego celu rzut na [[Ogłuszenie|keyword:ogluszenie_x]] (-10).",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 7
     },
@@ -1628,7 +1628,7 @@
       "name": "Specjalizacja: Topory",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:7",
-      "text": "trafienie atakiem podstawowym toporem w zakresie 5+1/2 WS, zwiększa szansę na kolejny atak podstawowy o 15.",
+      "text": "trafienie [[atakiem podstawowym|keyword:atak_podstawowy]] toporem w zakresie 5+1/2 WS, zwiększa szansę na kolejny atak podstawowy o 15.",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 7
     },
@@ -1638,7 +1638,7 @@
       "name": "Specjalizacja: Broń Drzewcowa",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:7",
-      "text": "twoje ataki podstawowe wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele oddalone o 1,5 j. (o ile pomiędzy tobą a celem nie znajduje się żadna przeszkoda lub istota).",
+      "text": "twoje [[ataki podstawowe|keyword:atak_podstawowy]] wyprowadzone przy pomocy broni drzewcowej mogą być wyprowadzane w cele oddalone o 1,5 j. (o ile pomiędzy tobą a celem nie znajduje się żadna przeszkoda lub istota).",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 7
     },
@@ -1667,7 +1667,7 @@
       "name": "Doświadczony Strzelec",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:1",
-      "text": "Komandos otrzymuje dostęp do Księgi Strzelectwa Łowcy. Na poziomie 10-tym możesz wybrać talent „Strzelec Wyborowy” z drzewka Łowcy, zamiast talentu Łotra. Twoje zdolności typu wzmocnienie ataku mogą wzmocnić zamiast tego twój najbliższy strzał. Otrzymujesz zdolność „Duchowy Strzał” z tejże księgi i 1 PU do wydania na zdolność z tejże księgi.",
+      "text": "Komandos otrzymuje dostęp do Księgi Strzelectwa Łowcy. Na poziomie 10-tym możesz wybrać talent „Strzelec Wyborowy” z drzewka Łowcy, zamiast talentu Łotra. Twoje zdolności typu [[wzmocnienie ataku|keyword:wzmocnienie_ataku_strzalu]] mogą wzmocnić zamiast tego twój najbliższy [[strzał|keyword:strzal]]. Otrzymujesz zdolność „Duchowy Strzał” z tejże księgi i 1 PU do wydania na zdolność z tejże księgi.",
       "classPathId": "classPath:lotr:komandos",
       "level": 1
     },
@@ -1677,7 +1677,7 @@
       "name": "Tajemna Strzała",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:1",
-      "text": "jeśli masz przynajmniej 40 Inteligencji, możesz wzmocnić obrażenia kolejnego strzału podstawowego o 1d4+1/20 INT [magia tajemna]. Jest to darmowa zdolność o pewnym sukcesie. Koszt to 3 Energii. Można wzmocnić jednokrotnie pojedynczy strzał.",
+      "text": "jeśli masz przynajmniej 40 Inteligencji, możesz wzmocnić obrażenia kolejnego [[strzału podstawowego|keyword:strzal_podstawowy]] o 1d4+1/20 INT [magia tajemna]. Jest to darmowa zdolność o pewnym sukcesie. Koszt to 3 [[Energii|keyword:energia]]. Można wzmocnić jednokrotnie pojedynczy [[strzał|keyword:strzal]].",
       "classPathId": "classPath:lotr:komandos",
       "level": 1
     },
@@ -1717,7 +1717,7 @@
       "name": "Tajemna Duchowa Strzała",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:3",
-      "text": "jeśli masz przynajmniej 40 Inteligencji, obrażenia twojej „Duchowej Strzały (aktywna)” są zwiększone o +2d4+1/20 INT. Trafienie krytyczne „Duchowego Strzału” zmniejsza koszt Energii użycia kolejnego „Duchowego Strzału” (w tej lub kolejnej turze) o 3.",
+      "text": "jeśli masz przynajmniej 40 Inteligencji, obrażenia twojej „Duchowej Strzały (aktywna)” są zwiększone o +2d4+1/20 INT. [[Trafienie krytyczne|keyword:trafienie_krytyczne]] „Duchowego Strzału” zmniejsza koszt [[Energii|keyword:energia]] użycia kolejnego „Duchowego Strzału” (w tej lub kolejnej turze) o 3.",
       "classPathId": "classPath:lotr:komandos",
       "level": 3
     },
@@ -1748,7 +1748,7 @@
       "name": "Mistrzostwo władania łukiem",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:8",
-      "text": "kiedy wykonujesz strzał łukiem z Ukrycia, obrażenia tego strzału rosną o +1d2. Zwiększa szansę na pozostanie w Ukryciu po oddaniu tego strzału o 1+1/10 INT.",
+      "text": "kiedy wykonujesz strzał łukiem z Ukrycia, obrażenia tego [[strzału|keyword:strzal]] rosną o +1d2. Zwiększa szansę na pozostanie w [[Ukryciu|skill:ukrycie]] po oddaniu tego strzału o 1+1/10 INT.",
       "classPathId": "classPath:lotr:komandos",
       "level": 8
     },
@@ -1758,7 +1758,7 @@
       "name": "Lodowe strzały",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:8",
-      "text": "strzały podstawowe Komandosa nakładają przy zadaniu obrażeń na cel spowolnienie [1,1]. Wartość spowolnienia może się kumulować, jednak nie jego czas. Dodatkowo zwiększa zasięg strzału podstawowego o 1.",
+      "text": "[[strzały|keyword:strzal]] podstawowe Komandosa nakładają przy zadaniu obrażeń na cel [[spowolnienie|keyword:spowolnienie_x_y]] [1,1]. Wartość spowolnienia może się kumulować, jednak nie jego czas. Dodatkowo zwiększa zasięg [[strzału podstawowego|keyword:strzal_podstawowy]] o 1.",
       "classPathId": "classPath:lotr:komandos",
       "level": 8
     },
@@ -1779,7 +1779,7 @@
       "name": "Widmowy Prześladowca",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:13",
-      "text": "otrzymujesz zdolność maga „Błysk”. Jeśli już wykupiłeś zdolność „Błysk”, użycie jej będzie sprawiało, że otrzymasz do początku swojej następnej tury 10% szansy na blok, a twój kolejny strzał podstawowy będzie niemożliwy do zablokowania czy uniknięcia.",
+      "text": "otrzymujesz zdolność maga „Błysk”. Jeśli już wykupiłeś zdolność „Błysk”, użycie jej będzie sprawiało, że otrzymasz do początku swojej następnej tury 10% szansy na blok, a twój kolejny [[strzał podstawowy|keyword:strzal_podstawowy]] będzie niemożliwy do zablokowania czy uniknięcia.",
       "classPathId": "classPath:lotr:komandos",
       "level": 13
     },
@@ -1789,7 +1789,7 @@
       "name": "Tajemny Celownik",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:13",
-      "text": "raz na turę możesz wykonać akcję Celowanie, jako akcję darmową. Celowanie zwiększa dodatkowo zasięg twojego kolejnego strzału podstawowego o 1/10 INT [bonus ten nie kumuluje się].",
+      "text": "raz na turę możesz wykonać akcję Celowanie, jako akcję darmową. Celowanie zwiększa dodatkowo zasięg twojego kolejnego [[strzału podstawowego|keyword:strzal_podstawowy]] o 1/10 INT [bonus ten nie kumuluje się].",
       "classPathId": "classPath:lotr:komandos",
       "level": 13
     },
@@ -1810,7 +1810,7 @@
       "name": "Pełna Skuteczność w walce w zwarciu",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:17",
-      "text": "zwiększa WS Komandosa o +10. Zwiększa obrażenia ataków podst. o 1/15 INT. Jeśli Łotr posiada broń do walki wręcz w swoim ekwipunku (np. przy pasie), nie otrzymuje kary do Parady za brak broni do walki wręcz w dłoni.",
+      "text": "zwiększa WS Komandosa o +10. Zwiększa obrażenia ataków podst. o 1/15 INT. Jeśli Łotr posiada broń do walki wręcz w swoim ekwipunku (np. przy pasie), nie otrzymuje kary do [[Parady|skill:parada]] za brak broni do walki wręcz w dłoni.",
       "classPathId": "classPath:lotr:komandos",
       "level": 17
     },
@@ -1820,7 +1820,7 @@
       "name": "Zapasy Mocy Tajemnej",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:17",
-      "text": "twoja maksymalna Energia rośnie o 1+1/15 INT.",
+      "text": "twoja maksymalna [[Energia|keyword:energia]] rośnie o 1+1/15 INT.",
       "classPathId": "classPath:lotr:komandos",
       "level": 17
     },
@@ -1830,7 +1830,7 @@
       "name": "Chromatyczny Kamuflaż",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:17",
-      "text": "kiedy jesteś w Ukryciu, otrzymujesz jedynie 50% obrażeń od zdolności obszarowych [odliczane przed Pancerzem].",
+      "text": "kiedy jesteś w [[Ukryciu|skill:ukrycie]], otrzymujesz jedynie 50% obrażeń od zdolności obszarowych [odliczane przed [[Pancerzem|keyword:pancerz]]].",
       "classPathId": "classPath:lotr:komandos",
       "level": 17
     },
@@ -1851,7 +1851,7 @@
       "name": "Mistyczna Strzała",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:22",
-      "text": "zwiększa Umiejętności Magiczne Łotra o +5. Raz na dzień możesz sprawić, że twój kolejny „Duchowy Strzał” trafi we wszystkich widocznych przez Ciebie wrogów w zasięgu tej zdolności [istoty te nadal mogą używać swoich reakcji wobec tej akcji ofensywnej].",
+      "text": "zwiększa Umiejętności Magiczne Łotra o +5. Raz na dzień możesz sprawić, że twój kolejny „Duchowy Strzał” trafi we wszystkich widocznych przez Ciebie wrogów w zasięgu tej zdolności [istoty te nadal mogą używać swoich [[reakcji|keyword:reakcja]] wobec tej akcji ofensywnej].",
       "classPathId": "classPath:lotr:komandos",
       "level": 22
     },
@@ -1861,7 +1861,7 @@
       "name": "Jak Duch",
       "page": 98,
       "parentId": "pathLevel:lotr:komandos:22",
-      "text": "jeśli Łotr zaczyna walkę przebywając w „Ukryciu”, zyskuje na jej czas +5 Szybkości. „Ukrycie” magiczne ze zdolności Komandosa zapewnia +2 Odporności na Magię, jak również zwiększa zasięgi ruchów o +1/+1/+3 (dopóki jest aktywne).",
+      "text": "jeśli Łotr zaczyna walkę przebywając w „Ukryciu”, zyskuje na jej czas +5 [[Szybkości|keyword:szybkosc]]. „Ukrycie” magiczne ze zdolności Komandosa zapewnia +2 [[Odporności na Magię|keyword:odpornosc_na_magie]], jak również zwiększa zasięgi ruchów o +1/+1/+3 (dopóki jest aktywne).",
       "classPathId": "classPath:lotr:komandos",
       "level": 22
     },
@@ -1931,7 +1931,7 @@
       "name": "Partyzantka",
       "page": 99,
       "parentId": "pathLevel:lotr:bukanier:3",
-      "text": "strzały podstawowe wzmocnione przez \"Cios i strzał\" zadają obrażenia wszystkim wrogom którzy sąsiadują zarówno z celem jak i z Bukanierem. Ataki podstawowe wzmocnione przez \"Cios i strzał\" są trudniejsze do sparowania o 5%.",
+      "text": "[[strzały podstawowe|keyword:strzal_podstawowy]] wzmocnione przez \"Cios i strzał\" zadają obrażenia wszystkim wrogom którzy sąsiadują zarówno z celem jak i z Bukanierem. [[Ataki podstawowe|keyword:atak_podstawowy]] wzmocnione przez \"Cios i strzał\" są trudniejsze do sparowania o 5%.",
       "classPathId": "classPath:lotr:bukanier",
       "level": 3
     },
@@ -1982,7 +1982,7 @@
       "name": "Mistrz abordażu",
       "page": 99,
       "parentId": "pathLevel:lotr:bukanier:9",
-      "text": "jeśli walczysz bronią jednoręczną, a w zasięgu 4j. znajduje się więcej niż 2 wrogów, otrzymujesz +5 do szans na wszystkie akcje i reakcje.",
+      "text": "jeśli walczysz bronią jednoręczną, a w zasięgu 4j. znajduje się więcej niż 2 wrogów, otrzymujesz +5 do szans na wszystkie akcje i [[reakcje|keyword:reakcja]].",
       "classPathId": "classPath:lotr:bukanier",
       "level": 9
     },
@@ -1992,7 +1992,7 @@
       "name": "Cień Mgły",
       "page": 99,
       "parentId": "pathLevel:lotr:bukanier:9",
-      "text": "przywraca dostęp do księgi Mistrzostwa Cieni łotra. Jeśli korzystasz z miecza, atak oddany z Ukrycia nie zawsze powoduje wyjścia z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w Ukryciu.",
+      "text": "przywraca dostęp do księgi Mistrzostwa Cieni łotra. Jeśli korzystasz z miecza, atak oddany z Ukrycia nie zawsze powoduje wyjścia z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w [[Ukryciu|skill:ukrycie]].",
       "classPathId": "classPath:lotr:bukanier",
       "level": 9
     },
@@ -2053,7 +2053,7 @@
       "name": "Zasięgowy Zapłon",
       "page": 99,
       "parentId": "pathLevel:lotr:bukanier:18",
-      "text": "możesz spowodować wybuch Beczki Prochu strzałem podstawowym z broni palnej. Taki wybuch jest gwałtowniejszy – zwiększa kość obrażeń wybuchu do 1d10.",
+      "text": "możesz spowodować wybuch Beczki Prochu [[strzałem podstawowym|keyword:strzal_podstawowy]] z broni palnej. Taki wybuch jest gwałtowniejszy – zwiększa kość obrażeń wybuchu do 1d10.",
       "classPathId": "classPath:lotr:bukanier",
       "level": 18
     },
@@ -2074,7 +2074,7 @@
       "name": "Uśmiech losu",
       "page": 99,
       "parentId": "pathLevel:lotr:bukanier:23",
-      "text": "jeśli wyrzucisz 11, 22, 33, 44, 55, 66, 77, 88, 99 na reakcji, liczy się ona jako sukces. Taki rzut przywraca również jeden zużyty Punkt Przeznaczenia na sesję.",
+      "text": "jeśli wyrzucisz 11, 22, 33, 44, 55, 66, 77, 88, 99 na [[reakcji|keyword:reakcja]], liczy się ona jako sukces. Taki rzut przywraca również jeden zużyty [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]] na sesję.",
       "classPathId": "classPath:lotr:bukanier",
       "level": 23
     },
@@ -2084,7 +2084,7 @@
       "name": "Postrach Mórz",
       "page": 99,
       "parentId": "pathLevel:lotr:bukanier:23",
-      "text": "za każdym razem gdy zadajesz obrażenia, otrzymujesz ładunek \"Postrachu\". Możesz użyć 15 ładunków, by jako akcja darmowa wywołać test na Strach (10) u istoty w zasięgu 12 j.",
+      "text": "za każdym razem gdy zadajesz obrażenia, otrzymujesz ładunek \"Postrachu\". Możesz użyć 15 ładunków, by jako akcja darmowa wywołać test na [[Strach|keyword:strach_x]] (10) u istoty w zasięgu 12 j.",
       "classPathId": "classPath:lotr:bukanier",
       "level": 23
     },
@@ -2117,11 +2117,7 @@
       "classPathId": "classPath:lotr:szef_kuchni",
       "level": 1,
       "refs": [
-        "table:przepisy_kucharskie_strona_432",
-        "table:przepisy_kucharskie_strona_433",
-        "table:przepisy_kucharskie_strona_434",
-        "table:przepisy_kucharskie_strona_435",
-        "table:przepisy_kucharskie_strona_436"
+        "table:przepisy_kucharskie"
       ]
     },
     {
@@ -2195,11 +2191,7 @@
       "classPathId": "classPath:lotr:szef_kuchni",
       "level": 8,
       "refs": [
-        "table:przepisy_kucharskie_strona_432",
-        "table:przepisy_kucharskie_strona_433",
-        "table:przepisy_kucharskie_strona_434",
-        "table:przepisy_kucharskie_strona_435",
-        "table:przepisy_kucharskie_strona_436"
+        "table:przepisy_kucharskie"
       ]
     },
     {
@@ -2208,7 +2200,7 @@
       "name": "Ostrożność",
       "page": 100,
       "parentId": "pathLevel:lotr:szef_kuchni:8",
-      "text": "podczas „Porcjowania Mięsa” zwierzęcia posiadającego swoją truciznę lub jad [do konsultacji z GM] wytwarzasz również darmowo 1 dawkę Trucizny [ze zdolności „Trucizny na bronie”]. Ataki i strzały z nałożoną taką trucizną zadają +1 obrażeń.",
+      "text": "podczas „Porcjowania Mięsa” zwierzęcia posiadającego swoją truciznę lub jad [do konsultacji z GM] wytwarzasz również darmowo 1 dawkę Trucizny [ze zdolności „Trucizny na bronie”]. Ataki i [[strzały|keyword:strzal]] z nałożoną taką trucizną zadają +1 obrażeń.",
       "classPathId": "classPath:lotr:szef_kuchni",
       "level": 8
     },
@@ -2229,7 +2221,7 @@
       "name": "Filetowanie",
       "page": 100,
       "parentId": "pathLevel:lotr:szef_kuchni:12",
-      "text": "zdolność „Wypatroszenie” w zakresie trafienia krytycznego zadaje dodatkowe +1/20 PER.",
+      "text": "zdolność „Wypatroszenie” w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]] zadaje dodatkowe +1/20 PER.",
       "classPathId": "classPath:lotr:szef_kuchni",
       "level": 12
     },
@@ -2239,7 +2231,7 @@
       "name": "Ciasna kuchnia",
       "page": 100,
       "parentId": "pathLevel:lotr:szef_kuchni:12",
-      "text": "strzały oddane w zwarciu posiadają +4% do szansy na trafienie krytyczne.",
+      "text": "[[strzały|keyword:strzal]] oddane w zwarciu posiadają +4% do szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]].",
       "classPathId": "classPath:lotr:szef_kuchni",
       "level": 12
     },
@@ -2323,7 +2315,7 @@
       "name": "Na ostrzu noża",
       "page": 100,
       "parentId": "pathLevel:lotr:szef_kuchni:19",
-      "text": "ataki podstawowe Noża zapewniają po 2 ładunki na potrzeby zdolności „Skrytobójca” i „Szybki Atak”.",
+      "text": "[[ataki podstawowe|keyword:atak_podstawowy]] Noża zapewniają po 2 ładunki na potrzeby zdolności „Skrytobójca” i „Szybki Atak”.",
       "classPathId": "classPath:lotr:szef_kuchni",
       "level": 19
     },
@@ -2333,7 +2325,7 @@
       "name": "Wypalenie zawodowe",
       "page": 100,
       "parentId": "pathLevel:lotr:szef_kuchni:19",
-      "text": "po udanym strzale w połowie zakresu trafienia krytycznego, możesz wykonać darmowy atak podstawowy „Nożem Szefa Kuchni” w tej turze.",
+      "text": "po udanym strzale w połowie zakresu [[trafienia krytycznego|keyword:trafienie_krytyczne]], możesz wykonać darmowy [[atak podstawowy|keyword:atak_podstawowy]] „Nożem Szefa Kuchni” w tej turze.",
       "classPathId": "classPath:lotr:szef_kuchni",
       "level": 19
     }

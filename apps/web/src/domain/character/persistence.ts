@@ -269,11 +269,40 @@ const normalizeGrantLedger = (ledger: unknown): GrantLedger => {
   };
 };
 
+// Madness used to be free text; it is a non-negative point count per the
+// handbook (p. 495). Leading number becomes the value, leftover prose is kept
+// in manias so no user text is lost.
+const migrateLegacyMadness = (
+  record: Record<string, unknown>,
+): { madness: number; manias: unknown } => {
+  const raw = record.madness;
+  if (typeof raw === "number" && Number.isFinite(raw)) {
+    return { madness: Math.max(0, Math.floor(raw)), manias: record.manias };
+  }
+  if (typeof raw !== "string" || !raw.trim()) {
+    return { madness: 0, manias: record.manias };
+  }
+  const text = raw.trim();
+  const match = text.match(/^\d+/);
+  const madness = match ? Number.parseInt(match[0], 10) : 0;
+  const leftover = match ? text.slice(match[0].length).trim() : text;
+  const manias = typeof record.manias === "string" ? record.manias : "";
+  return {
+    madness,
+    manias: leftover
+      ? [manias, `Szaleństwo (stary opis): ${leftover}`]
+          .filter(Boolean)
+          .join("\n")
+      : manias,
+  };
+};
+
 const migrateLegacyCharacterRecord = (
   record: Record<string, unknown>,
 ): Record<string, unknown> => {
   return {
     ...record,
+    ...migrateLegacyMadness(record),
     notes: normalizeCharacterNotes(record.notes),
     scratchNotes:
       typeof record.scratchNotes === "string" ? record.scratchNotes : "",

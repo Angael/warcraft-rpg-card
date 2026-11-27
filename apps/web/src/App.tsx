@@ -1,14 +1,15 @@
 /**
- * Why: app root: Mantine theme, router and the page frame. Routes: `/` hub, sheet tabs (/info, /battle,
- * /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create` wizard,
- * `/wiki/*` handbook (lazy chunk). Quick find (Ctrl/Cmd+K) is mounted once for every route.
+ * Why: app root: Mantine theme, router and the page frame. Routes: `/` character list + handbook entry,
+ * sheet tabs (/info, /battle, /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create`
+ * wizard, `/wiki/*` handbook (lazy chunk). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
+ * every route so they never remount between sections.
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
  */
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import { FloatingHelpers } from "@/components/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
-import { PageShell } from "@/components/shell/PageShell";
+import { AppTopBar } from "@/components/shell/AppTopBar";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
 import { HomePage } from "@/pages/HomePage";
 import { useCharacterStore } from "@/store/characterStore";
@@ -126,15 +127,9 @@ function AppFrame() {
   return (
     <div className={classes.pageBg} data-has-helpers={showHelpers}>
       <div className={classes.rootShell}>
+        <AppTopBar />
         <Routes>
-          <Route
-            path="/"
-            element={
-              <PageShell>
-                <HomePage />
-              </PageShell>
-            }
-          />
+          <Route path="/" element={<HomePage />} />
           {SHEET_PATHS.map((path) => (
             <Route
               key={path}
@@ -151,7 +146,7 @@ function AppFrame() {
           <Route
             path="/create"
             element={
-              <PageShell>
+              <main>
                 <Suspense
                   fallback={
                     <RouteFallback label="Wczytywanie kreatora postaci…" />
@@ -159,17 +154,17 @@ function AppFrame() {
                 >
                   <WizardRoute />
                 </Suspense>
-              </PageShell>
+              </main>
             }
           />
           <Route
             path="/wiki/*"
             element={
-              <PageShell>
+              <main>
                 <Suspense fallback={<RouteFallback />}>
                   <WikiRoutes />
                 </Suspense>
-              </PageShell>
+              </main>
             }
           />
           <Route path="*" element={<Navigate to="/" replace />} />

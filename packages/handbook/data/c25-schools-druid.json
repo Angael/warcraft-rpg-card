@@ -36,11 +36,11 @@
       "name": "Księżycowy Ogień",
       "page": 318,
       "parentId": "abilitySchool:rownowaga",
-      "text": "Promień Energii, który zadaje obrażenia przeciwnikom natury. Promień porusza się od góry, nie od rzucającego, a pochodzi z nieboskłonu, przez co utrudnione jest używanie zdolności w zamkniętych przestrzeniach – szansa na sukces zmniejszona o 10, a obrażenia o 1. Jeśli „Księżycowy Ogień” używany jest natomiast w nocy pod otwartym niebem, obrażenia rosną o 1, a szansa na sukces o 10. Typ; pocisk",
+      "text": "Promień Energii, który zadaje obrażenia przeciwnikom natury. Promień porusza się od góry, nie od rzucającego, a pochodzi z nieboskłonu, przez co utrudnione jest używanie zdolności w zamkniętych przestrzeniach – szansa na sukces zmniejszona o 10, a obrażenia o 1. Jeśli „Księżycowy Ogień” używany jest natomiast w nocy pod otwartym niebem, obrażenia rosną o 1, a szansa na sukces o 10. Typ; [[pocisk|keyword:pocisk]]",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "pocisk",
+        "Typ": "[[pocisk|keyword:pocisk]]",
         "Obrażenia": "1d6+1+1/20 SPT [Magia Tajemna]",
         "Koszt": "1 Energii",
         "Czas rzucania": "0,5 tury",
@@ -58,7 +58,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "pocisk, przebijające",
+        "Typ": "[[pocisk|keyword:pocisk]], [[przebijające|keyword:przebijajace]]",
         "Obrażenia": "1d4+1/15 SPT [Natura]",
         "Koszt": "2 Energii",
         "Czas rzucania": "0,5 tury",
@@ -111,7 +111,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
         "Czas rzucania": "darmowe",
         "Koszt": "1 punkt Przygotowania",
         "Szansa": "pewne"
@@ -123,11 +123,11 @@
       "name": "Filar słoneczny",
       "page": 319,
       "parentId": "abilitySchool:rownowaga",
-      "text": "Słońce spogląda na wybrany obszar, powodując u wszystkich na nich obecnych wrogów Wyciszenie. Sojusznicy przebywający na obszarze czują natomiast pobudzające działanie światła. Odzyskują 1d4 brakujących punktów życia, a szansa na sukces ich kolejnej akcji jest zwiększona o 5.",
+      "text": "Słońce spogląda na wybrany obszar, powodując u wszystkich na nich obecnych wrogów [[Wyciszenie|keyword:wyciszenie_x]]. Sojusznicy przebywający na obszarze czują natomiast pobudzające działanie światła. Odzyskują 1d4 brakujących punktów życia, a szansa na sukces ich kolejnej akcji jest zwiększona o 5.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe, wyciszenie (3), obszarowe (5)",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], [[wyciszenie|keyword:wyciszenie_x]] (3), obszarowe (5)",
         "Leczenie": "1d4",
         "Czas rzucania": "darmowe",
         "Koszt": "5 Energii",
@@ -141,11 +141,11 @@
       "name": "Gniew",
       "page": 319,
       "parentId": "abilitySchool:rownowaga",
-      "text": "Pocisk, który zadaje obrażenia celowi i daje najbliższemu sojusznikowi [w zasięgu do 3 j.] osłonę o wartości otrzymanych przez wroga obrażeń [przed redukcją przez pancerz]. Utrzymuje się ona przez 2 tury (licząc od kolejnej tury osłoniętego, do końca ostatniej tury). Cel, który posiada osłonę otrzymaną w wyniku sukcesu „Gniewu”, nie może być objęty kolejną osłoną.",
+      "text": "[[Pocisk|keyword:pocisk]], który zadaje obrażenia celowi i daje najbliższemu sojusznikowi [w zasięgu do 3 j.] [[osłonę|keyword:oslona]] o wartości otrzymanych przez wroga obrażeń [przed redukcją przez [[pancerz|keyword:pancerz]]]. Utrzymuje się ona przez 2 tury (licząc od kolejnej tury osłoniętego, do końca ostatniej tury). Cel, który posiada osłonę otrzymaną w wyniku sukcesu „Gniewu”, nie może być objęty kolejną [[osłoną|keyword:oslona]].",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "pocisk, osłona",
+        "Typ": "[[pocisk|keyword:pocisk]], [[osłona|keyword:oslona]]",
         "Obrażenia": "1d8+1/20 SPT [Natura]",
         "Koszt": "4 Energii",
         "Czas rzucania": "1 tura",
@@ -159,7 +159,7 @@
       "name": "Równowaga świata",
       "page": 319,
       "parentId": "abilitySchool:rownowaga",
-      "text": "Druid pojmuje doskonale, że ciała niebieskie dopełniają swoje funkcje i są od siebie nierozerwalne. Księżycowy ogień sprawia, że twój kolejny Słoneczny Blask wywrze swój efekt na dodatkową turę. Słoneczny Blask sprawia, że twój kolejny Księżycowy Ogień zignoruje 2 punkty Pancerza swojego celu.",
+      "text": "Druid pojmuje doskonale, że ciała niebieskie dopełniają swoje funkcje i są od siebie nierozerwalne. Księżycowy ogień sprawia, że twój kolejny Słoneczny Blask wywrze swój efekt na dodatkową turę. Słoneczny Blask sprawia, że twój kolejny Księżycowy Ogień zignoruje 2 punkty [[Pancerza|keyword:pancerz]] swojego celu.",
       "circle": 2,
       "activation": "pasywna"
     },
@@ -173,7 +173,7 @@
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "pocisk, obszarowe (6), efekt powtórny (1)",
+        "Typ": "[[pocisk|keyword:pocisk]], obszarowe (6), efekt powtórny (1)",
         "Obrażenia": "1d6+1+1/20 SPT [Magia Tajemna]",
         "Czas rzucania": "1 tura",
         "Koszt": "6 Energii",
@@ -209,12 +209,12 @@
       "name": "Furia Nocy",
       "page": 320,
       "parentId": "abilitySchool:rownowaga",
-      "text": "Z Księżyca spada filar płomieni. Tworzy na 5 tur strefę tajemnych wyładowań. Wszyscy, którzy rozpoczynają na niej turę, otrzymują obrażenia (prawdziwe) i zostają spowolnieni. Przy użyciu przed zachodem słońca, rzut na szansę odbywa się z karą -20. Można używać również w zamkniętych pomieszczeniach.",
+      "text": "Z Księżyca spada filar płomieni. Tworzy na 5 tur strefę tajemnych wyładowań. Wszyscy, którzy rozpoczynają na niej turę, otrzymują obrażenia ([[prawdziwe|keyword:prawdziwe]]) i zostają spowolnieni. Przy użyciu przed zachodem słońca, rzut na szansę odbywa się z karą -20. Można używać również w zamkniętych pomieszczeniach.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "natychmiastowe, obszarowe (5), prawdziwe, spowolnienie (2,2), efekt powtórny (4)",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], obszarowe (5), [[prawdziwe|keyword:prawdziwe]], spowolnienie (2,2), efekt powtórny (4)",
         "Obrażenia": "1d6+1/20 INT [Magia Tajemna]",
         "Czas rzucania": "1 tura",
         "Koszt": "8 Energii",
@@ -233,7 +233,7 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "translokacja/reakcja",
+        "Typ": "[[translokacja|keyword:translokacja]]/reakcja",
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowe / 1 akcja reakcji",
         "Szansa": "UM+5"
@@ -250,7 +250,7 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "natychmiastowe",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
         "Koszt": "5 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM"
@@ -267,7 +267,7 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "wzmocnienie, podtrzymywane (2)",
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]], podtrzymywane (2)",
         "Koszt": "5 Energii (aktywacja)/ 2 Energii (podtrzymywanie)",
         "Czas rzucania": "darmowe (aktywacja i podtrzymywanie)",
         "Czas trwania": "2 tury",
@@ -284,7 +284,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "transformacja",
+        "Typ": "[[transformacja|keyword:transformacja]]",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
         "Szansa": "pewne Życie: forma bazowa",
@@ -303,10 +303,10 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "transformacja",
+        "Typ": "[[transformacja|keyword:transformacja]]",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
-        "Szansa": "pewne Życie: forma bazowa + 2 Dodatkowy pancerz: +2",
+        "Szansa": "pewne Życie: forma bazowa + 2 Dodatkowy [[pancerz|keyword:pancerz]]: +2",
         "Życie": "forma bazowa + 2",
         "Dodatkowy pancerz": "+2",
         "Obrażenia": "1d6+1/15 STR [fizyczne]",
@@ -323,7 +323,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "transformacja",
+        "Typ": "[[transformacja|keyword:transformacja]]",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
         "Szansa": "pewne Życie: forma bazowa",
@@ -363,7 +363,7 @@
       "name": "Forma Jelenia",
       "page": 322,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Przemieniasz się w szybkiego Jelenia, który sprawnie przemieszcza się po polu walki, a jeszcze skuteczniej w czasie długich podróży. Powrót do postaci bazowej zabiera 0,5 tury.\n\nNie można używać zdolności. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Forma Jelenia (Podróżna) Udźwig jeźdźca | Zasięg Ruchów | Udźwig sprzętu </= średni | 5/8/13 | +4 j. Inne efekty „Potężna Szarża” (pasywna) – bonus obrażeń od Szarży wynosi 1d4+1/10 AGY (zamiast standardowego modyfikatora obrażeń) „Stały rozmiar” (pasywna) – istota liczy się jako duża (niezależnie od pierwotnego rozmiaru Druida). „Forma podróżna” (pasywna) – jeśli zasięgi ruchów postaci są równe lub większe zasięgom ruchów tej transformacji, podczas przemiany postać zyskuje zamiast ich bonus do zasięgów ruchu o wartości +1/+2/+4. Wszystkie juki i przedmioty znajdujące się na udźwigu Druida w tej formie spadają na ziemię, kiedy ten wychodzi z tej formy. Jeśli Druid wychodzi z tej formy, kiedy inna istota dosiada go, istota dosiadająca musi wykonać test na Akrobatykę – jeśli nie zda zostaje powalony na ziemię i otrzymuje 1d4 obrażeń prawdziwych.",
+      "text": "Przemieniasz się w szybkiego Jelenia, który sprawnie przemieszcza się po polu walki, a jeszcze skuteczniej w czasie długich podróży. Powrót do postaci bazowej zabiera 0,5 tury.\n\nNie można używać zdolności. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Forma Jelenia (Podróżna) Udźwig jeźdźca | Zasięg Ruchów | Udźwig sprzętu </= średni | 5/8/13 | +4 j. Inne efekty „Potężna Szarża” (pasywna) – bonus obrażeń od [[Szarży|rule:szarza]] wynosi 1d4+1/10 AGY (zamiast standardowego modyfikatora obrażeń) „Stały rozmiar” (pasywna) – istota liczy się jako duża (niezależnie od pierwotnego rozmiaru Druida). „Forma podróżna” (pasywna) – jeśli zasięgi ruchów postaci są równe lub większe zasięgom ruchów tej transformacji, podczas przemiany postać zyskuje zamiast ich bonus do zasięgów ruchu o wartości +1/+2/+4. Wszystkie juki i przedmioty znajdujące się na udźwigu Druida w tej formie spadają na ziemię, kiedy ten wychodzi z tej formy. Jeśli Druid wychodzi z tej formy, kiedy inna istota dosiada go, istota dosiadająca musi wykonać test na Akrobatykę – jeśli nie zda zostaje powalony na ziemię i otrzymuje 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]].",
       "circle": 1,
       "activation": "aktywna",
       "puCost": 0,
@@ -371,7 +371,7 @@
         "Wymagania: umiejętność podstawowa „Jeździectwo (1)”, STA >= 30"
       ],
       "fields": {
-        "Typ": "transformacja",
+        "Typ": "[[transformacja|keyword:transformacja]]",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
         "Szansa": "pewne",
@@ -388,7 +388,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "pocisk",
+        "Typ": "[[pocisk|keyword:pocisk]]",
         "Obrażenia": "równe atakowi podstawowemu [natura]",
         "Koszt": "3 Energii",
         "Czas rzucania": "0,5 tury",
@@ -402,11 +402,11 @@
       "name": "Pazur",
       "page": 322,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Zwiększasz wartość Pancerza oraz wzmacniasz kolejny atak podstawowy do końca swojej kolejnej tury. Zdolności można użyć tylko podczas przebywania w jednej ze Zwierzęcych Form.",
+      "text": "Zwiększasz wartość [[Pancerza|keyword:pancerz]] oraz wzmacniasz kolejny atak podstawowy do końca swojej kolejnej tury. Zdolności można użyć tylko podczas przebywania w jednej ze Zwierzęcych Form.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "wzmocnienie, wzmocnienie ataku Dodatkowe obrażenia: 1+1/20 AGY [fizyczne] Dodatkowy pancerz: 1+1/20 STA",
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]], wzmocnienie ataku Dodatkowe obrażenia: 1+1/20 AGY [fizyczne] Dodatkowy [[pancerz|keyword:pancerz]]: 1+1/20 STA",
         "Dodatkowe obrażenia": "1+1/20 AGY [fizyczne]",
         "Dodatkowy pancerz": "1+1/20 STA",
         "Koszt": "2 Energii",
@@ -424,10 +424,10 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "transformacja",
+        "Typ": "[[transformacja|keyword:transformacja]]",
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
-        "Szansa": "pewne Życie: forma bazowa Dodatkowy pancerz: +1",
+        "Szansa": "pewne Życie: forma bazowa Dodatkowy [[pancerz|keyword:pancerz]]: +1",
         "Życie": "forma bazowa",
         "Dodatkowy pancerz": "+1",
         "Obrażenia": "brak",
@@ -444,7 +444,7 @@
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe, okrzyk Bonus: 1+1/20 AGY",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], [[okrzyk|keyword:okrzyk]] Bonus: 1+1/20 AGY",
         "Bonus": "1+1/20 AGY",
         "Zasięg": "5+1/20 CHA",
         "Czas rzucania": "darmowe",
@@ -458,7 +458,7 @@
       "name": "Żelaznokora skóra",
       "page": 323,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Otrzymanie obrażeń (w formie Kota lub Niedźwiedzia) zwiększa wartość pancerza do początku kolejnej tury Druida o 1 [kumuluje się maksymalnie do 2].",
+      "text": "Otrzymanie obrażeń (w formie Kota lub Niedźwiedzia) zwiększa wartość [[pancerza|keyword:pancerz]] do początku kolejnej tury Druida o 1 [kumuluje się maksymalnie do 2].",
       "circle": 2,
       "activation": "pasywna"
     },
@@ -468,11 +468,11 @@
       "name": "Tarcza Żywej Kory",
       "page": 323,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Otaczasz się osłoną z żywej kory. Otrzymujesz osłonę utrzymującą się przez maksymalnie 2 kolejne tury. Zdolności tej można użyć w turze obok innej zdolności. Można użyć tylko w zwierzęcej formie.",
+      "text": "Otaczasz się [[osłoną|keyword:oslona]] z żywej kory. Otrzymujesz [[osłonę|keyword:oslona]] utrzymującą się przez maksymalnie 2 kolejne tury. Zdolności tej można użyć w turze obok innej zdolności. Można użyć tylko w zwierzęcej formie.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "wzmocnienie, osłona",
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]], [[osłona|keyword:oslona]]",
         "Osłona": "1d6+1/20 SPT",
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
@@ -489,7 +489,7 @@
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "wzmocnienie ataku",
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]] ataku",
         "Czas rzucania": "0,5 tury",
         "Koszt": "1 Energii",
         "Szansa": "pewne"
@@ -501,11 +501,11 @@
       "name": "Prowokujący Ryk",
       "page": 323,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Wydajesz z siebie okrzyk, który prowokuje wrogów wokół Ciebie.",
+      "text": "Wydajesz z siebie [[okrzyk|keyword:okrzyk]], który prowokuje wrogów wokół Ciebie.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe, okrzyk, prowokacja (2)",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], [[okrzyk|keyword:okrzyk]], prowokacja (2)",
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii",
         "Zasięg": "3+1/20 CHA",
@@ -518,7 +518,7 @@
       "name": "Jedność z naturą",
       "page": 323,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Zapewnia 1 punkt Odporności na Magię. Ataki podstawowe pod postacią Kota zadają teraz: obrażenia broni [bazowe] +1d4+1/10 AGY. Zwiększa bonus za pancerz z postaci Niedźwiedzia z 2 do 3, oraz bonus Życia do +5, a także obrażenia od ataku podstawowego do 1d10+1/10 STR. Awanse (3): postać może użyć zdolności „Zamaszysty Cios” jako akcji darmowej, jednak z kosztem zwiększonym do 2 punktów Energii i 1 punktu Kondycji.",
+      "text": "Zapewnia 1 punkt [[Odporności na Magię|keyword:odpornosc_na_magie]]. Ataki podstawowe pod postacią Kota zadają teraz: obrażenia broni [bazowe] +1d4+1/10 AGY. Zwiększa bonus za [[pancerz|keyword:pancerz]] z postaci Niedźwiedzia z 2 do 3, oraz bonus Życia do +5, a także obrażenia od ataku podstawowego do 1d10+1/10 STR. Awanse (3): postać może użyć zdolności „Zamaszysty Cios” jako akcji darmowej, jednak z kosztem zwiększonym do 2 punktów Energii i 1 punktu Kondycji.",
       "circle": 3,
       "activation": "pasywna",
       "puCost": 3
@@ -529,12 +529,12 @@
       "name": "Mocarne Uderzenie",
       "page": 324,
       "parentId": "abilitySchool:dzikosc",
-      "text": "Doskakujesz do wroga i wyprowadzasz w niego silne uderzenie, które zadaje mu dotkliwe obrażenia. Zdolność ta może zadawać obrażenia krytyczne, a szansa na nie jest zwiększona o +10%. W przypadku trafienia cel musi wykonać test na Ogłuszenie (10) – w przypadku porażki na zdanie tego testu [o ile jest duży lub mniejszy], zostaje on odrzucony o 1 j. do tyłu (+1 j. za każde 2 stopnie porażki na teście). Można użyć raz na 4 tury. Wymaga przebywania w formie Kota lub Niedźwiedzia.",
+      "text": "Doskakujesz do wroga i wyprowadzasz w niego silne uderzenie, które zadaje mu dotkliwe obrażenia. Zdolność ta może zadawać obrażenia krytyczne, a szansa na nie jest zwiększona o +10%. W przypadku trafienia cel musi wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (10) – w przypadku porażki na zdanie tego testu [o ile jest duży lub mniejszy], zostaje on odrzucony o 1 j. do tyłu (+1 j. za każde 2 stopnie porażki na teście). Można użyć raz na 4 tury. Wymaga przebywania w formie Kota lub Niedźwiedzia.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "uderzenie, ogłuszenie [1]",
+        "Typ": "uderzenie, [[ogłuszenie|keyword:ogluszenie_x]] [1]",
         "Obrażenia": "atak podstawowy + 1/15 STA [fizyczne]",
         "Koszt": "5 Energii Zasięg doskoku: 2+1/10 AGY",
         "Zasięg doskoku": "2+1/10 AGY",
@@ -564,7 +564,7 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "uderzenie, translokacja",
+        "Typ": "uderzenie, [[translokacja|keyword:translokacja]]",
         "Obrażenia": "atak podstawowy [fizyczne]",
         "Koszt": "5 Energii Zasięg skoku: 2+1/10 AGY (Forma Kota) lub 2+1/15 AGY (Forma Niedźwiedzia)",
         "Zasięg skoku": "2+1/10 AGY (Forma Kota) lub 2+1/15 AGY (Forma Niedźwiedzia)",
@@ -583,7 +583,7 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "wzmocnienie",
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]]",
         "Koszt": "6 Energii",
         "Czas rzucania": "darmowe",
         "Szansa": "UM"
@@ -614,7 +614,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
         "Leczenie": "1d8-1+1/10 SPT",
         "Czas rzucania": "1 tura",
         "Koszt": "4 Energii",
@@ -632,7 +632,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
         "Czas rzucania": "darmowe",
         "Wartość": "1d4 Energii",
         "Koszt": "1 Energii",
@@ -650,7 +650,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "dotyk, oczyszczenie",
+        "Typ": "dotyk, [[oczyszczenie|keyword:oczyszczenie]]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "1 Energii",
         "Szansa": "UM + 15"
@@ -683,7 +683,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe, przywołanie",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], [[przywołanie|keyword:przywolanie]]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
         "Zasięg": "10+1/20 SPT",
@@ -696,11 +696,11 @@
       "name": "Żywe korzenie",
       "page": 326,
       "parentId": "abilitySchool:odnowienie",
-      "text": "Przywołujesz korzenie, które zadają obrażenia prawdziwe i spowalniają wroga.",
+      "text": "Przywołujesz korzenie, które zadają obrażenia [[prawdziwe|keyword:prawdziwe]] i spowalniają wroga.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "pocisk, prawdziwe, spowolnienie (2,2)",
+        "Typ": "[[pocisk|keyword:pocisk]], [[prawdziwe|keyword:prawdziwe]], spowolnienie (2,2)",
         "Obrażenia": "1d6+1/20 SPT [Natura]",
         "Czas rzucania": "1 tura",
         "Koszt": "4 Energii",
@@ -718,7 +718,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe, spętanie",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], spętanie",
         "Czas rzucania": "0,5 tury",
         "Koszt": "1 Energii",
         "Zasięg": "10",
@@ -738,7 +738,7 @@
         "Wymagania: zdolność „Oplątujące korzenie”"
       ],
       "fields": {
-        "Typ": "natychmiastowe, obszarowe (3), spętanie",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], obszarowe (3), spętanie",
         "Czas rzucania": "1 tura",
         "Zasięg": "10",
         "Koszt": "4 Energii",
@@ -751,12 +751,12 @@
       "name": "Dar Dzikich Ostępów",
       "page": 326,
       "parentId": "abilitySchool:odnowienie",
-      "text": "Wzmacniasz wybranego sojusznika, zapewniając mu osłonę oraz zwiększając zadawane przez niego obrażenia od ataków podstawowych na okres 2 tur.",
+      "text": "Wzmacniasz wybranego sojusznika, zapewniając mu [[osłonę|keyword:oslona]] oraz zwiększając zadawane przez niego obrażenia od ataków podstawowych na okres 2 tur.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "wzmocnienie, osłona",
-        "Czas rzucania": "0,5 tury Wartość osłony: 1d6+1/10 SPT Zwiększenie obrażeń: 1+1/20 STA [fizyczne]",
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]], [[osłona|keyword:oslona]]",
+        "Czas rzucania": "0,5 tury Wartość [[osłony|keyword:oslona]]: 1d6+1/10 SPT Zwiększenie obrażeń: 1+1/20 STA [fizyczne]",
         "Wartość osłony": "1d6+1/10 SPT",
         "Zwiększenie obrażeń": "1+1/20 STA [fizyczne]",
         "Koszt": "4 Energii",
@@ -780,11 +780,11 @@
       "name": "Opieka Lasu",
       "page": 326,
       "parentId": "abilitySchool:odnowienie",
-      "text": "Akcja reakcji przeciwko potężnym zaklęciom wroga. Daje wszystkim sprzymierzeńcom w zasięgu dodatkowe punkty pancerza, które zredukują obrażenia od zaklęcia, przeciwko któremu użyta jest ta reakcja.",
+      "text": "Akcja reakcji przeciwko potężnym zaklęciom wroga. Daje wszystkim sprzymierzeńcom w zasięgu dodatkowe punkty [[pancerza|keyword:pancerz]], które zredukują obrażenia od zaklęcia, przeciwko któremu użyta jest ta reakcja.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "reakcja Wartość Pancerza: 2+1/20 SPT",
+        "Typ": "reakcja Wartość [[Pancerza|keyword:pancerz]]: 2+1/20 SPT",
         "Wartość Pancerza": "2+1/20 SPT",
         "Koszt": "4 Energii",
         "Zasięg": "10+1/20 SPT",
@@ -801,7 +801,7 @@
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe, oczyszczenie",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], [[oczyszczenie|keyword:oczyszczenie]]",
         "Czas rzucania": "1 tura",
         "Koszt": "2 Energii + 1 Punkt Przygotowania",
         "Zasięg": "3",
@@ -833,7 +833,7 @@
         "zdolność „Nasionka”"
       ],
       "fields": {
-        "Typ": "pocisk",
+        "Typ": "[[pocisk|keyword:pocisk]]",
         "Obrażenia": "1d10+1/10 SPT [Natura]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
@@ -863,7 +863,7 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "natychmiastowe, rozbłysk",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], [[rozbłysk|keyword:rozblysk]]",
         "Leczenie": "1d8+1/10 SPT",
         "Koszt": "6 Energii",
         "Czas rzucania": "0,5 tury",
@@ -876,12 +876,12 @@
       "name": "Nasionka",
       "page": 327,
       "parentId": "abilitySchool:odnowienie",
-      "text": "Druid rozkłada ręce i wypuszcza dookoła nasiona przepełnione mocą natury. Może rozdzielić je na cele w zasięgu – zarówno sojuszników, jak i wrogów [można użyć na sobie]. Na raz, nie możesz nałożyć na 1 cel więcej niż 5 Nasionek. Nasionka mogą zostać „oczyszczone” ze swojego celu. Jeśli na 1 celu znajdują się przynajmniej 3 Nasionka, 3 Nasionka zostają automatycznie zużyte, by wywołać 1 z poniższych efektów [wybiera Druid]:\n- Zrośnięcie Ran – przywraca istocie 1d4+1 Życia.\n- Wrośnięcie w Ciało – zadaje istocie 1d4+1 obrażeń prawdziwych.\n- Lotki – zwiększa zasięg ruchów celu do końca jej najbliższej tury o +1/+1/+2.\n- Zakorzenianie – wywołuje „Spętanie” celu na okres 1 tury.\n- Wyssanie Zła – wywołuje Oczyszczenie istoty z negatywnych efektów.",
+      "text": "Druid rozkłada ręce i wypuszcza dookoła nasiona przepełnione mocą natury. Może rozdzielić je na cele w zasięgu – zarówno sojuszników, jak i wrogów [można użyć na sobie]. Na raz, nie możesz nałożyć na 1 cel więcej niż 5 Nasionek. Nasionka mogą zostać „oczyszczone” ze swojego celu. Jeśli na 1 celu znajdują się przynajmniej 3 Nasionka, 3 Nasionka zostają automatycznie zużyte, by wywołać 1 z poniższych efektów [wybiera Druid]:\n- Zrośnięcie Ran – przywraca istocie 1d4+1 Życia.\n- Wrośnięcie w Ciało – zadaje istocie 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]].\n- Lotki – zwiększa zasięg ruchów celu do końca jej najbliższej tury o +1/+1/+2.\n- Zakorzenianie – wywołuje „Spętanie” celu na okres 1 tury.\n- Wyssanie Zła – wywołuje [[Oczyszczenie|keyword:oczyszczenie]] istoty z negatywnych efektów.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
       "fields": {
-        "Typ": "natychmiastowe Ilość Nasionek do rozdzielenia: 4+1/10 SPT",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]] Ilość Nasionek do rozdzielenia: 4+1/10 SPT",
         "Ilość Nasionek do rozdzielenia": "4+1/10 SPT",
         "Czas rzucania": "1 Tura",
         "Koszt": "3 Energii",
@@ -900,7 +900,7 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "natychmiastowe, pierścień (5)",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], pierścień (5)",
         "Wartość leczenia": "1d6+1/20 SPT",
         "Koszt": "5 Energii",
         "Zasięg": "10+1/20 PER",
@@ -920,7 +920,7 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "wzmocnienie",
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]]",
         "Czas rzucania": "darmowe",
         "Koszt": "4 Energii, 2 Kondycji, 1 Punkt Przygotowania",
         "Szansa": "pewne"
@@ -937,7 +937,7 @@
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "natychmiastowe, dotyk",
+        "Typ": "[[natychmiastowe|keyword:natychmiastowe]], dotyk",
         "Czas rzucania": "10 minut / 3 tury",
         "Koszt": "8 Energii",
         "Szansa": "pewne / 3x rzut na UM"
@@ -1006,7 +1006,7 @@
       "name": "Oczyszczające Wody",
       "page": 329,
       "parentId": "talentTier:druid:5",
-      "text": "Orzeźwienie powoduje na celu efekt oczyszczenie i przywrócenie mu 1d4 punktów Życia.",
+      "text": "Orzeźwienie powoduje na celu efekt [[oczyszczenie|keyword:oczyszczenie]] i przywrócenie mu 1d4 punktów Życia.",
       "classId": "class:druid",
       "level": 5,
       "activation": "pasywna"
@@ -1070,7 +1070,7 @@
       "name": "Kompost",
       "page": 329,
       "parentId": "talentTier:druid:15",
-      "text": "zadanie obrażeń wrogowi zwiększa skuteczność kolejnej zdolności leczącej o +3 lub +1 w przypadku efektów: obszarowe, pierścień, stożek, rozbłysk (efekt nie kumuluje się).",
+      "text": "zadanie obrażeń wrogowi zwiększa skuteczność kolejnej zdolności leczącej o +3 lub +1 w przypadku efektów: obszarowe, pierścień, stożek, [[rozbłysk|keyword:rozblysk]] (efekt nie kumuluje się).",
       "classId": "class:druid",
       "level": 15,
       "activation": "pasywna"
@@ -1130,7 +1130,7 @@
       "name": "Zwierzęca Dusza",
       "page": 329,
       "parentId": "talentTier:druid:20",
-      "text": "kiedy używasz zdolności typu transformacja, możesz użyć jej jako akcji darmowej – efekt ten może aktywować się nie częściej niż raz na 2 tury.",
+      "text": "kiedy używasz zdolności typu [[transformacja|keyword:transformacja]], możesz użyć jej jako akcji darmowej – efekt ten może aktywować się nie częściej niż raz na 2 tury.",
       "classId": "class:druid",
       "level": 20,
       "activation": "pasywna"

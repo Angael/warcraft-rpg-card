@@ -54,10 +54,10 @@ export function entryImage(e: HandbookEntry): string | undefined {
   return undefined;
 }
 
-/** "2x Sine Ziele" → { qty: 2, name: "Sine Ziele" }; no count → qty undefined. */
-export function parseIngredient(raw: string): { qty?: number; name: string } {
-  const m = /^\s*(\d+)\s*[x×]\s*(.+?)\s*$/i.exec(raw);
-  return m ? { qty: Number(m[1]), name: m[2]! } : { name: raw.trim() };
+/** Reads whole and fractional ingredient quantities from the handbook. */
+export function parseIngredient(raw: string): { qty?: string; name: string } {
+  const m = /^(?:(\d+)\s*[x×]\s*|(\d+\/\d+)\s+)(.+)$/i.exec(raw.trim());
+  return m ? { qty: m[1] ?? m[2], name: m[3]! } : { name: raw.trim() };
 }
 
 /** Any image by a free-text name (table cells): ingredient first, then recipe. */

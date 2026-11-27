@@ -1,3 +1,9 @@
+import { PanelCard } from "@/components/ui/PanelCard";
+import { Badge, Title } from "@mantine/core";
+import type { HandbookEntry } from "@wrpg/handbook";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { type ReactNode, useEffect, useMemo } from "react";
+import { Link, useLocation, useParams } from "react-router";
 /**
  * Why: single handbook entry page. Layout: a centered container with a header (breadcrumb, kind icon, title,
  * context) over a main column (text card, structured children, refs, prev/next) and an adjacent right column
@@ -10,12 +16,7 @@
  * Use in: WikiRoutes (`/wiki/wpis/:entryId`).
  * Keep out: generic entry renderers (components/Entry) and data loading.
  */
-import { PanelCard } from "@/components/ui/PanelCard";
-import { Badge, Title } from "@mantine/core";
-import type { HandbookEntry } from "@wrpg/handbook";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router";
+import { AREA_SHAPE_IDS, AreaShapeViz } from "../components/AreaShapeViz";
 import {
   ChildTables,
   CreatureBlock,
@@ -23,11 +24,11 @@ import {
   EntryFacts,
   EntryLink,
   EntryThumb,
-  IngredientList,
   InlineText,
   ItemStats,
   PageRef,
   QuestCard,
+  RecipeIngredients,
   Requirements,
   RichText,
   StatList,
@@ -43,15 +44,18 @@ import {
   abilityMeta,
   activationOf,
   questOf,
+  recipeIngredientLists,
   tableNotes,
 } from "../lib/entryText";
 import {
   type HandbookIndex,
   backrefs,
-  breadcrumb,
   childCounts,
+  crumbTrail,
   entryContext,
   entryTitle,
+  groupLabel,
+  groupOf,
   roman,
 } from "../lib/handbook";
 import {
@@ -88,15 +92,15 @@ function EntryCard({
     >
       <div className={s.cardHead}>
         <EntryThumb entry={entry} size={30} />
-        <EntryLink id={entry.id} className={s.childName} />
+        <EntryLink id={entry.id} className={s.childName} noPreview />
         <span className={s.grow} />
-        <EntryFacts entry={entry} />
+        <EntryFacts entry={entry} hideCircle />
       </div>
       <Requirements entry={entry} compact />
       {fields ? <StatList fields={fields} inline /> : null}
       {entry.kind === "item" ? <ItemStats entry={entry} compact /> : null}
-      {entry.kind === "recipe" && entry.ingredients?.length ? (
-        <IngredientList ingredients={entry.ingredients} compact />
+      {entry.kind === "recipe" ? (
+        <RecipeIngredients recipe={entry} compact />
       ) : null}
       {quest ? <QuestCard quest={quest} entry={entry} compact /> : null}
       <EntryBody
@@ -111,7 +115,7 @@ function EntryCard({
             <EntryLink key={r} id={r} className={s.chip} />
           ))}
           {refs.length > 6 ? (
-            <EntryLink id={entry.id} className={s.chip}>
+            <EntryLink id={entry.id} className={s.chip} noPreview>
               +{refs.length - 6}
             </EntryLink>
           ) : null}
@@ -406,6 +410,7 @@ function ChildSections({
       key: string;
       kind: HandbookEntry["kind"];
       title: string;
+      note?: string;
       list: HandbookEntry[];
     }> = [];
     const byKind = new Map<HandbookEntry["kind"], HandbookEntry[]>();
@@ -426,7 +431,22 @@ function ChildSections({
         circles.set(c, [...(circles.get(c) ?? []), a]);
       }
       if (kind !== "ability") {
-        out.push({ key: kind, kind, title: sectionTitle(entry, kind), list });
+        // Sub-headings (`group`, e.g. keyword categories) become their own sections, in reading order.
+        const groups = new Map<string, HandbookEntry[]>();
+        for (const c of list) {
+          const g = groupOf(c) ?? "";
+          groups.set(g, [...(groups.get(g) ?? []), c]);
+        }
+        for (const [group, items] of groups) {
+          const label = group ? groupLabel(group) : undefined;
+          out.push({
+            key: `${kind}-${group}`,
+            kind,
+            title: label?.title ?? sectionTitle(entry, kind),
+            note: label?.note,
+            list: items,
+          });
+        }
         continue;
       }
       for (const [circle, items] of [...circles].sort((a, b) => a[0] - b[0]))
@@ -442,7 +462,7 @@ function ChildSections({
 
   return (
     <>
-      {sections.map(({ key, kind, title, list }) => (
+      {sections.map(({ key, kind, title, note, list }) => (
         <section
           key={key}
           className={s.children}
@@ -452,6 +472,7 @@ function ChildSections({
             <KindIcon kind={kind} size={14} className={s.sectionIcon} />
             {title} <span className={s.aside}>{list.length}</span>
           </h2>
+          {note ? <p className={s.sectionNote}>{note}</p> : null}
           {kind === "origin" ? (
             <div className={s.originGrid}>
               {list.map((c) => (
@@ -505,7 +526,9 @@ function UsedInRecipes({
     return (hb.byKind.get("recipe") ?? []).filter(
       (r) =>
         r.kind === "recipe" &&
-        r.ingredients?.some((i) => alchemyKey(parseIngredient(i).name) === key),
+        recipeIngredientLists(r).some((list) =>
+          list.some((i) => alchemyKey(parseIngredient(i).name) === key),
+        ),
     );
   }, [hb, entry]);
   if (!recipes.length) return null;
@@ -630,7 +653,6 @@ function Infobox({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
 }
 
 /** Siblings shown before / after the current entry until "Pokaż wszystkie". */
-const SIBLING_WINDOW = 6;
 const REF_SIDE_LIMIT = 8;
 
 /**
@@ -680,23 +702,9 @@ function SideLinks({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
     entry.parentId
       ? (hb.children.get(entry.parentId) ?? [])
       : (hb.byKind.get(entry.kind) ?? []).filter((x) => !x.parentId)
-  ).filter((x) => x.kind === entry.kind);
-  const at = siblings.findIndex((x) => x.id === entry.id);
-  const [allSiblings, setAllSiblings] = useState(false);
-  const windowed = siblings.length > SIBLING_WINDOW * 2 + 1 && !allSiblings;
-  // Window of siblings around the current entry.
-  const from = Math.max(
-    0,
-    Math.min(at - SIBLING_WINDOW, siblings.length - (SIBLING_WINDOW * 2 + 1)),
-  );
-  const shownSiblings =
-    siblings.length <= 1
-      ? []
-      : windowed
-        ? siblings.slice(from, from + SIBLING_WINDOW * 2 + 1)
-        : siblings;
+  ).filter((x) => x.kind === entry.kind && groupOf(x) === groupOf(entry));
+  const shownSiblings = siblings.length <= 1 ? [] : siblings;
   const linkedHere = backrefs(hb, entry.id).slice(0, 60);
-  const parent = entry.parentId ? hb.byId.get(entry.parentId) : undefined;
   if (!refs.length && !shownSiblings.length && !linkedHere.length) return null;
   return (
     <div className={s.sideLinks}>
@@ -721,10 +729,7 @@ function SideLinks({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
       {shownSiblings.length ? (
         <PanelCard padding="md">
           <h3 className={s.asideTitle}>
-            W tej sekcji{" "}
-            <span className={s.aside}>
-              {siblings.length > SIBLING_WINDOW * 2 + 1 ? siblings.length : ""}
-            </span>
+            W tej sekcji <span className={s.aside}>{siblings.length}</span>
           </h3>
           <ul className={`${s.asideList} ${s.asideSiblings}`}>
             {shownSiblings.map((x) => (
@@ -740,24 +745,6 @@ function SideLinks({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
               </li>
             ))}
           </ul>
-          {windowed ? (
-            <button
-              type="button"
-              className={s.asideMore}
-              onClick={() => setAllSiblings(true)}
-            >
-              Pokaż wszystkie ({siblings.length})
-            </button>
-          ) : null}
-          {siblings.length <= SIBLING_WINDOW * 2 + 1 ? null : parent ? (
-            <EntryLink id={parent.id} className={s.asideMore}>
-              Wszystkie w „{entryTitle(hb, parent)}” →
-            </EntryLink>
-          ) : (
-            <Link to={kindHref(entry.kind)} className={s.asideMore}>
-              Wszystkie: {KIND_LABELS[entry.kind]} →
-            </Link>
-          )}
         </PanelCard>
       ) : null}
       {linkedHere.length ? (
@@ -825,6 +812,7 @@ export function WikiEntryPage() {
   if (!entry) return <WikiNotFound what={entryId} />;
 
   const context = entryContext(hb, entry);
+  const crumbs = crumbTrail(hb, entry, KIND_LABELS[entry.kind]);
   const quest = questOf(entry);
   const itemTable =
     entry.kind === "item" && entry.parentId
@@ -840,10 +828,12 @@ export function WikiEntryPage() {
       <header className={s.entryHead}>
         <Crumbs
           items={[
-            <Link key="kind" to={kindHref(entry.kind)}>
-              {KIND_LABELS[entry.kind]}
-            </Link>,
-            ...breadcrumb(hb, entry).map((c) => (
+            crumbs.showKind ? (
+              <Link key="kind" to={kindHref(entry.kind)}>
+                {KIND_LABELS[entry.kind]}
+              </Link>
+            ) : null,
+            ...crumbs.ancestors.map((c) => (
               <EntryLink key={c.id} id={c.id}>
                 {entryTitle(hb, c)}
               </EntryLink>
@@ -977,12 +967,15 @@ function EntryMainCard({
     ) : (
       <EntryBody entry={entry} className={s.entryText} />
     );
+  const hasIngredients =
+    entry.kind === "recipe" && recipeIngredientLists(entry).length > 0;
   const hasContent =
     quest ||
-    (entry.kind === "recipe" && entry.ingredients?.length) ||
+    hasIngredients ||
     entry.kind === "creature" ||
     (entry.kind === "skill" && entry.ranks?.length) ||
     hasChildTables ||
+    Boolean(AREA_SHAPE_IDS[entry.id]) ||
     (entry.kind === "table"
       ? Boolean(tableNotes(entry))
       : Boolean(entry.text?.trim()));
@@ -990,14 +983,17 @@ function EntryMainCard({
   return (
     <PanelCard padding="lg" className={s.entryCard}>
       {quest ? <QuestCard quest={quest} entry={entry} /> : null}
-      {entry.kind === "recipe" && entry.ingredients?.length ? (
+      {entry.kind === "recipe" && hasIngredients ? (
         <div className={s.block}>
           <h3 className={s.blockTitle}>Składniki</h3>
-          <IngredientList ingredients={entry.ingredients} />
+          <RecipeIngredients recipe={entry} />
         </div>
       ) : null}
       {entry.kind === "creature" ? <CreatureBlock entry={entry} /> : null}
       {body}
+      {AREA_SHAPE_IDS[entry.id] ? (
+        <AreaShapeViz key={entry.id} entryId={entry.id} />
+      ) : null}
       {entry.kind === "skill" && entry.ranks?.length ? (
         <div className={s.block}>
           <h3 className={s.blockTitle}>Rangi</h3>
@@ -1009,10 +1005,17 @@ function EntryMainCard({
                 radius="sm"
                 color="yellow"
                 variant="light"
+                className={s.rankBadge}
               >
                 {r.rank}
               </Badge>
-              <InlineText text={r.text} />
+              <div className={s.rankText}>
+                {r.text.split(/;\s+/).map((part, i) => (
+                  <div key={i}>
+                    <InlineText text={part} selfId={entry.id} />
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>

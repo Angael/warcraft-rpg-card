@@ -486,11 +486,7 @@
     "opancerzenie mounta",
     "ochrona wierzchowca"
   ],
-  "rule:suplement_wierzchowcow:slowa_kluczowe": [
-    "wierzchowiec",
-    "jeździec",
-    "zasady mountów"
-  ],
+  "keyword:wierzchowiec": ["wierzchowiec", "jeździec", "zasady mountów"],
   "rule:spadanie_z_wierzchowca": [
     "zrzucenie z siodła",
     "upadek z konia",
@@ -522,7 +518,7 @@
     "tworzenie mikstur",
     "crafting podstawowy"
   ],
-  "table:przepisy_kucharskie_strona_433": [
+  "table:przepisy_kucharskie": [
     "gotowanie",
     "receptury kuchni",
     "jedzenie rzemieślnicze"

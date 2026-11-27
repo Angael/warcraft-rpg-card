@@ -4,6 +4,7 @@
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
 - `packages/handbook` — handbook JSON (`data/`), types, validator (`node packages/handbook/scripts/validate.ts`).
 - Wiki code: `apps/web/src/wiki` (lazy chunk). Never import `wiki/lib/loadHandbook` or handbook data from eager sheet code.
+- Handbook text links: `[[visible text|kind:entry_id]]` for manual wiki links (inflections, unquoted terms); see `packages/handbook/FORMAT.md` › Entry links. Parser: `packages/handbook/src/links.ts`.
 - Routing: react-router in `apps/web/src/App.tsx`; sheet tabs in `components/shell/SheetView.tsx`.
 
 ## Non-obvious invariants (keep)

@@ -19,7 +19,7 @@ import {
   Weight,
 } from "lucide-react";
 import { Fragment, type ReactNode, useMemo, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import {
   alchemyKey,
   entryImage,
@@ -38,6 +38,7 @@ import {
   normActivation,
   orderedFields,
   questOf,
+  recipeIngredientLists,
   statFields,
   tableNotes,
 } from "../lib/entryText";
@@ -50,10 +51,11 @@ import {
   pageLabel,
   roman,
 } from "../lib/handbook";
-import { countLabel, entryHref } from "../lib/kinds";
+import { countLabel, entryHref, isSamePageHref } from "../lib/kinds";
 import { linkify, splitBold, stripMarkup, toBlocks } from "../lib/linkify";
 import { useHandbook } from "../lib/loadHandbook";
 import s from "./Entry.module.css";
+import { FormulaText } from "./FormulaText";
 import { KindIcon, kindGroup } from "./KindMarker";
 
 const cx = (...names: Array<string | false | undefined>) =>
@@ -71,11 +73,16 @@ export function EntryLink({
   noPreview?: boolean;
 }) {
   const hb = useHandbook();
+  const { pathname } = useLocation();
+  const href = entryHref(id);
   const label = children ?? hb?.byId.get(id)?.name ?? id;
+  // A link to the page already open is a no-op: render plain text, no link, no preview.
+  if (isSamePageHref(href, pathname))
+    return <span className={className}>{label}</span>;
   return (
     <Link
       className={cx(s.link, className)}
-      to={entryHref(id)}
+      to={href}
       data-entry-id={noPreview ? undefined : id}
     >
       {label}
@@ -110,17 +117,19 @@ function Inline({
 }) {
   const hb = useHandbook();
   const linked = (t: string) =>
-    !links
-      ? t
-      : linkify(hb, t, refs, selfId).map((seg, i) =>
-          seg.id ? (
-            <EntryLink key={i} id={seg.id} noPreview={!previews}>
-              {seg.text}
-            </EntryLink>
-          ) : (
-            <Fragment key={i}>{seg.text}</Fragment>
-          ),
-        );
+    !links ? (
+      <FormulaText text={t} />
+    ) : (
+      linkify(hb, t, refs, selfId).map((seg, i) =>
+        seg.id ? (
+          <EntryLink key={i} id={seg.id} noPreview={!previews}>
+            {seg.text}
+          </EntryLink>
+        ) : (
+          <FormulaText key={i} text={seg.text} />
+        ),
+      )
+    );
   return (
     <>
       {splitBold(text).map((run, i) =>
@@ -263,8 +272,12 @@ export function KindBadge({ entry }: { entry: HandbookEntry }) {
 
 const DICE = /\d+d\d+(?:\s*[+-]\s*\d+(?:\/\d+\s*[A-Z]{2,3})?)?/g;
 
-/** Value text with dice expressions emphasized. */
+/** Value text with character formulas resolved and dice expressions emphasized. */
 function StatValue({ text }: { text: string }) {
+  return <FormulaText text={text} standalone renderText={diceText} />;
+}
+
+function diceText(text: string): ReactNode {
   const out: ReactNode[] = [];
   let pos = 0;
   for (const m of text.matchAll(DICE)) {
@@ -297,9 +310,17 @@ export function ActivationBadge({ value }: { value: string }) {
 }
 
 /** Facts line for abilities/recipes/talents: activation, circle, PU cost. */
-export function EntryFacts({ entry }: { entry: HandbookEntry }) {
+export function EntryFacts({
+  entry,
+  hideCircle,
+}: {
+  entry: HandbookEntry;
+  /** Set where the list is already grouped by Krąg. */
+  hideCircle?: boolean;
+}) {
   const act = activationOf(entry);
-  const circle = entry.kind === "ability" ? entry.circle : undefined;
+  const circle =
+    entry.kind === "ability" && !hideCircle ? entry.circle : undefined;
   const pu = abilityMeta(entry).puCost;
   if (!act && !circle && pu === undefined) return null;
   return (
@@ -448,7 +469,7 @@ export function EntryThumb({
 }
 
 /** Recipe ingredients: thumbnail, quantity and a link to the ingredient entry when it exists. */
-export function IngredientList({
+function IngredientList({
   ingredients,
   compact,
 }: {
@@ -473,7 +494,9 @@ export function IngredientList({
               <AlchemyThumb src={imageForName(name)} size={compact ? 22 : 30} />
             </span>
             {qty !== undefined ? (
-              <span className={s.ingQty}>{qty}×</span>
+              <span className={s.ingQty}>
+                {qty.includes("/") ? qty : `${qty}×`}
+              </span>
             ) : null}
             {id ? (
               <EntryLink id={id} noPreview={compact}>
@@ -489,24 +512,41 @@ export function IngredientList({
   );
 }
 
-/** Stats shown as compact pills (short values only); the rest become label/value rows. */
-const PILL_STATS = new Set([
-  "Koszt",
-  "Szansa",
-  "Zasięg",
-  "Czas rzucania",
-  "Czas trwania",
-  "Odnowienie",
-  "Typ",
-]);
+/** Shared ingredient display for recipe pages, cards and previews. */
+export function RecipeIngredients({
+  recipe,
+  compact,
+}: {
+  recipe: Extract<HandbookEntry, { kind: "recipe" }>;
+  compact?: boolean;
+}) {
+  const lists = recipeIngredientLists(recipe);
+  if (lists.length <= 1) {
+    return lists[0] ? (
+      <IngredientList ingredients={lists[0]} compact={compact} />
+    ) : null;
+  }
+  return (
+    <div className={s.ingVariants}>
+      <p className={s.ingChoice}>Wybierz jeden zestaw składników</p>
+      {lists.map((ingredients, i) => (
+        <Fragment key={i}>
+          {i > 0 ? <div className={s.ingOr}>lub</div> : null}
+          <div className={s.ingVariant}>
+            <IngredientList ingredients={ingredients} compact={compact} />
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
 const ACCENT_STATS = new Set(["Obrażenia", "Leczenie"]);
-const PILL_MAX = 26;
-const INLINE_MAX = 44;
 
 /**
- * Stat block for abilities, race/origin/class fields, creature stats and item fields: calm label/value
- * rows, short key stats (Koszt, Szansa, Zasięg…) as pills, damage/healing with a subtle accent.
- * `inline` (cards, previews) renders every short field as a chip and only long values as rows.
+ * Stat block for abilities, race/origin/class fields, creature stats and item fields: a borderless
+ * two-column key/value table (no headers). Damage/healing rows get a subtle accent tint.
+ * `inline` (cards, previews) uses tighter spacing; narrow containers stack label above value.
  */
 export function StatList({
   fields,
@@ -521,52 +561,22 @@ export function StatList({
     ([, v]) => v?.trim(),
   );
   if (!all.length) return null;
-  const pills: Array<[string, string]> = [];
-  const rows: Array<[string, string]> = [];
-  for (const kv of all) {
-    const [k, v] = kv;
-    if (
-      inline
-        ? v.length <= INLINE_MAX
-        : PILL_STATS.has(k) && v.length <= PILL_MAX
-    )
-      pills.push(kv);
-    else rows.push(kv);
-  }
   return (
     <div className={cx(s.statList, inline && s.statListInline, className)}>
-      {pills.length ? (
-        <div className={s.pills}>
-          {pills.map(([k, v]) => (
-            <span
-              key={k}
-              className={s.pill}
-              data-tone={ACCENT_STATS.has(k) ? "accent" : undefined}
-            >
-              <span className={s.pillLabel}>{k}</span>
-              <span className={s.pillValue}>
-                <StatValue text={v} />
-              </span>
-            </span>
-          ))}
-        </div>
-      ) : null}
-      {rows.length ? (
-        <dl className={s.statRows}>
-          {rows.map(([k, v]) => (
-            <div
-              key={k}
-              className={s.statRow}
-              data-tone={ACCENT_STATS.has(k) ? "accent" : undefined}
-            >
-              <dt>{k}</dt>
-              <dd>
-                <StatValue text={v} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
+      <dl className={s.statRows}>
+        {all.map(([k, v]) => (
+          <div
+            key={k}
+            className={s.statRow}
+            data-tone={ACCENT_STATS.has(k) ? "accent" : undefined}
+          >
+            <dt>{k}</dt>
+            <dd>
+              <StatValue text={v} />
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -659,7 +669,12 @@ export function CreatureBlock({
               </div>
               {a.fields ? <StatList fields={a.fields} inline /> : null}
               {a.text ? (
-                <RichText text={a.text} refs={entry.refs} links={links} />
+                <RichText
+                  text={a.text}
+                  refs={entry.refs}
+                  selfId={entry.id}
+                  links={links}
+                />
               ) : null}
             </div>
           ))}
@@ -921,7 +936,12 @@ export function ItemStats({
             <div key={k} className={s.statRow} data-long>
               <dt>{k}</dt>
               <dd>
-                <RichText text={v} links={!compact} previews={!compact} />
+                <RichText
+                  text={v}
+                  selfId={entry.id}
+                  links={!compact}
+                  previews={!compact}
+                />
               </dd>
             </div>
           ))}
@@ -968,8 +988,8 @@ export function EntryContent({
       {entry.kind === "creature" ? (
         <CreatureBlock entry={entry} compact={compact} links={links} />
       ) : null}
-      {entry.kind === "recipe" && entry.ingredients?.length ? (
-        <IngredientList ingredients={entry.ingredients} compact={compact} />
+      {entry.kind === "recipe" ? (
+        <RecipeIngredients recipe={entry} compact={compact} />
       ) : null}
       {quest ? (
         <QuestCard
@@ -995,7 +1015,8 @@ export function hasOwnContent(entry: HandbookEntry): boolean {
   if (entry.kind === "table")
     return entry.rows.length > 0 || Boolean(tableNotes(entry));
   if (entry.kind === "creature") return true;
-  if (entry.kind === "recipe" && entry.ingredients?.length) return true;
+  if (entry.kind === "recipe" && recipeIngredientLists(entry).length)
+    return true;
   if (entry.kind === "item" && itemFacts(entry).chips.length) return true;
   return Boolean(fieldsOf(entry) || questOf(entry) || bodyText(entry));
 }

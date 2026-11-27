@@ -48,7 +48,7 @@
       "name": "Furia",
       "page": 192,
       "parentId": "creature:ofensywny_przywolany",
-      "text": "ataki podstawowe Towarzysza w zakresie połowy wartości trafienia krytycznego zadają 200% obrażeń (zamiast 150%).\nUmiejętności Podstawowe: Akrobatyka (1), Atletyka (1), Pływanie (2), Przeszukiwanie (2), Sztuka Przetrwania (2), Zastraszanie & Przesłuchiwanie (1)",
+      "text": "ataki podstawowe Towarzysza w zakresie połowy wartości trafienia krytycznego zadają 200% obrażeń (zamiast 150%).",
       "activation": "pasywna"
     },
     {
@@ -56,7 +56,7 @@
       "kind": "creature",
       "name": "Ofensywny",
       "page": 192,
-      "text": "",
+      "text": "Umiejętności Podstawowe: Akrobatyka (1), Atletyka (1), Pływanie (2), [[Przeszukiwanie|skill:przeszukiwanie]] (2), Sztuka Przetrwania (2), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] & Przesłuchiwanie (1)",
       "group": "Zwierzęcy Towarzysze",
       "stats": {
         "Życie": "10 + 1/10 CHA + 1/2 poziomu",
@@ -120,7 +120,7 @@
       "name": "Ryk",
       "page": 192,
       "parentId": "creature:defensyny_przywolany",
-      "text": "Towarzysz wydaje głośny ryk, wywołując Prowokację (3).\n.\nUmiejętności Podstawowe: Atletyka (2), Pływanie (1), Przeszukiwanie (1), Sztuka Przetrwania (2), Zastraszanie & Przesłuchiwanie (2)",
+      "text": "Towarzysz wydaje głośny ryk, wywołując Prowokację (3).",
       "activation": "aktywna",
       "fields": {
         "Typ": "Natychmiastowe, Rozbłysk, Prowokacja",
@@ -133,7 +133,7 @@
       "kind": "creature",
       "name": "Defensyny",
       "page": 192,
-      "text": "",
+      "text": "Umiejętności Podstawowe: Atletyka (2), Pływanie (1), [[Przeszukiwanie|skill:przeszukiwanie]] (1), Sztuka Przetrwania (2), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] & Przesłuchiwanie (2)",
       "group": "Zwierzęcy Towarzysze",
       "stats": {
         "Życie": "12 + 1/10 CHA + poziom",
@@ -206,10 +206,10 @@
       "name": "Zmiana Pozycji",
       "page": 193,
       "parentId": "creature:przebiegly_przywolany",
-      "text": "jako akcja darmowa, Towarzysz może sprawić, by jego kolejne użycie „Biegu” zabierało jedynie 0,5 tury\n.\nUmiejętności podstawowe: Akrobatyka (1), Blefowanie (1), Kuglarstwo (1), Odgrywanie & Występy (1), Pływanie (1), Przeszukiwanie (2), Sztuka Przetrwania (2)",
+      "text": "jako akcja darmowa, Towarzysz może sprawić, by jego kolejne użycie „Biegu” zabierało jedynie 0,5 tury.",
       "activation": "aktywna",
       "fields": {
-        "Koszt": "2 Kondycji",
+        "Koszt": "2 [[Kondycji|keyword:kondycja]]",
         "Szansa": "pewne"
       }
     },
@@ -218,7 +218,7 @@
       "kind": "creature",
       "name": "Przebiegły",
       "page": 193,
-      "text": "",
+      "text": "Umiejętności podstawowe: Akrobatyka (1), Blefowanie (1), Kuglarstwo (1), Odgrywanie & Występy (1), Pływanie (1), [[Przeszukiwanie|skill:przeszukiwanie]] (2), Sztuka Przetrwania (2)",
       "group": "Zwierzęcy Towarzysze",
       "stats": {
         "Życie": "8 + 1/15 CHA + 1/2 poziomu",
@@ -383,7 +383,7 @@
       "name": "Odporność na Spętanie i Ogłuszenie.",
       "page": 196,
       "parentId": "creature:zywiolak_powietrza_przywolany",
-      "text": "Odporność na Spętanie i Ogłuszenie."
+      "text": "Odporność na [[Spętanie|keyword:spetanie]] i [[Ogłuszenie|keyword:ogluszenie_x]]."
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_powietrza_wichura",
@@ -399,7 +399,7 @@
       "name": "Szansa na Blok: 20%",
       "page": 196,
       "parentId": "creature:zywiolak_powietrza_przywolany",
-      "text": "Szansa na Blok: 20%\nZdolności Aktywne:",
+      "text": "",
       "fields": {
         "Szansa na Blok": "20%"
       }
@@ -463,7 +463,7 @@
       "name": "Żywiołak Powietrza",
       "page": 196,
       "group": "Żywiołaki",
-      "text": "",
+      "text": "Przywoływany przez: Przywołanie Żywiołaka",
       "size": "średnia",
       "stats": {
         "Życie": "9",
@@ -499,7 +499,7 @@
       "name": "Odporność na Spowolnienie i Spętanie.",
       "page": 196,
       "parentId": "creature:zywiolak_wody_przywolany",
-      "text": "Odporność na Spowolnienie i Spętanie.\nZdolności Aktywne:"
+      "text": "Odporność na [[Spowolnienie|keyword:spowolnienie_x_y]] i [[Spętanie|keyword:spetanie]]."
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_wody_wodny_pocisk",
@@ -523,12 +523,12 @@
       "name": "Życiodajna Woda",
       "page": 196,
       "parentId": "creature:zywiolak_wody_przywolany",
-      "text": "przywraca sojusznikowi 1d4+3 punktów Życia. Można użyć raz na 2 tury.",
+      "text": "przywraca sojusznikowi 1d4+3 [[punktów Życia|keyword:zycie]]. Można użyć raz na 2 tury.",
       "fields": {
         "Szansa": "67%, typ: Natychmiastowe",
         "Typ": "Natychmiastowe",
-        "Czas rzucania": "1 tura, Koszt: 2 punkty Życia Żywiołaka, Zasięg: 6 j.",
-        "Koszt": "2 punkty Życia Żywiołaka",
+        "Czas rzucania": "1 tura, Koszt: 2 [[punkty Życia|keyword:zycie]] Żywiołaka, Zasięg: 6 j.",
+        "Koszt": "2 [[punkty Życia|keyword:zycie]] Żywiołaka",
         "Zasięg": "6 j."
       }
     },
@@ -577,7 +577,7 @@
       "name": "Żywiołak Wody",
       "page": 196,
       "group": "Żywiołaki",
-      "text": "",
+      "text": "Przywoływany przez: Przywołanie Żywiołaka",
       "size": "średnia",
       "stats": {
         "Życie": "11",
@@ -613,7 +613,7 @@
       "name": "Zapłon",
       "page": 197,
       "parentId": "creature:zywiolak_ognia_przywolany",
-      "text": "na koniec tury zadaje 1 punkt obrażeń prawdziwych wszystkim istotom w rozbłysku."
+      "text": "na koniec tury zadaje 1 punkt [[obrażeń prawdziwych|keyword:prawdziwe]] wszystkim istotom w rozbłysku."
     },
     {
       "id": "table:statystyki_zywiolak_ognia_przywolany",
@@ -767,7 +767,7 @@
       "name": "Istota posiada „Wyczucie Aury (1)” (35%)",
       "page": 198,
       "parentId": "creature:pomniejszy_zywiolak_powietrza_przywolany",
-      "text": "Istota posiada „Wyczucie Aury (1)” (35%)\nZdolności aktywne:"
+      "text": "Istota posiada „Wyczucie Aury (1)” (35%)"
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_powietrza_powietrzna_forma",
@@ -783,7 +783,7 @@
       "name": "Mini Podmuch",
       "page": 198,
       "parentId": "creature:pomniejszy_zywiolak_powietrza_przywolany",
-      "text": "Pomniejszy Duch Powietrza może wyprowadzić alternatywny strzał podstawowy, który zamiast zadawać obrażenia wywołuje odepchnięcie celu małego lub mniejszego o 1j. (darmowy test na Wytrzymałość)."
+      "text": "Pomniejszy Duch Powietrza może wyprowadzić alternatywny strzał podstawowy, który zamiast zadawać obrażenia wywołuje odepchnięcie celu małego lub mniejszego o 1j. (darmowy test na [[Wytrzymałość|skill:wytrzymalosc]])."
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_powietrza_ukrycie_w_otwartym_powietrzu",
@@ -884,7 +884,7 @@
       "name": "Ogniste Ukrycie",
       "page": 198,
       "parentId": "creature:pomniejszy_zywiolak_ognia_przywolany",
-      "text": "Jeśli znajduje się w źródle Ognia, jest niemożliwa do wykrycia źródłami niemagicznymi, a aurę jego wyczuć można tylko, jeśli posiada się Wyczucie Aury (3) [kara -20].\nZdolności aktywne:"
+      "text": "Jeśli znajduje się w źródle Ognia, jest niemożliwa do wykrycia źródłami niemagicznymi, a aurę jego wyczuć można tylko, jeśli posiada się Wyczucie Aury (3) [kara -20]."
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_ognia_ogniste_przejscie",
@@ -958,7 +958,7 @@
       "actions": [
         {
           "name": "Strzał podstawowy",
-          "text": "1 [ogień, przebijające] 40%"
+          "text": "1 [ogień, [[przebijające|keyword:przebijajace]]] 40%"
         }
       ]
     },
@@ -968,7 +968,7 @@
       "name": "Istota może używać „Wyczucia Aury” (20%)",
       "page": 199,
       "parentId": "creature:pomniejszy_zywiolak_ziemi_przywolany",
-      "text": "Istota może używać „Wyczucia Aury” (20%)\nZdolności aktywne:"
+      "text": "Istota może używać „Wyczucia Aury” (20%)"
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_ziemi_wyczucie_gruntu",
@@ -992,7 +992,7 @@
       "name": "Zagrzebanie",
       "page": 199,
       "parentId": "creature:pomniejszy_zywiolak_ziemi_przywolany",
-      "text": "Duszek może zagrzebać się pod powierzchnię. Jego zdolności percepcji spadają do zera, lecz zyskuje Osłonę o wartości +10 na koniec każdej swojej tury, a jego Pancerz rośnie o 5.\nWygrzebanie się zajmuje 0,5 tury. Szaman może zagrzebać Pomniejszego Ducha jako swoją reakcję."
+      "text": "Duszek może zagrzebać się pod powierzchnię. Jego zdolności percepcji spadają do zera, lecz zyskuje Osłonę o wartości +10 na koniec każdej swojej tury, a jego [[Pancerz|keyword:pancerz]] rośnie o 5.\n\nWygrzebanie się zajmuje 0,5 tury. Szaman może zagrzebać Pomniejszego Ducha jako swoją reakcję."
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_ziemi_kopanie",
@@ -1000,7 +1000,7 @@
       "name": "Kopanie",
       "page": 199,
       "parentId": "creature:pomniejszy_zywiolak_ziemi_przywolany",
-      "text": "kiedy Żywiołak jest zagrzebany, może przekopywać się przez kamienne lub ziemne podłoża. Przemieszcza się tak tempem 1 jednostki [metra] na minutę. Robiącego podkop Ducha można usłyszeć [test na Spostrzegawczość – 20]."
+      "text": "kiedy Żywiołak jest zagrzebany, może przekopywać się przez kamienne lub ziemne podłoża. Przemieszcza się tak tempem 1 jednostki [metra] na minutę. Robiącego podkop Ducha można usłyszeć [test na [[Spostrzegawczość|skill:spostrzegawczosc]] – 20]."
     },
     {
       "id": "table:statystyki_pomniejszy_zywiolak_ziemi_przywolany",
@@ -1076,7 +1076,7 @@
       "name": "Istota posiada „Wyczucie Aury (2)” (55%)",
       "page": 200,
       "parentId": "creature:pomniejszy_zywiolak_wody_przywolany",
-      "text": "Istota posiada „Wyczucie Aury (2)” (55%)\nZdolności aktywne:"
+      "text": "Istota posiada „Wyczucie Aury (2)” (55%)"
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_wody_kaluza",
@@ -1092,7 +1092,7 @@
       "name": "Zlanie z Wodą",
       "page": 200,
       "parentId": "creature:pomniejszy_zywiolak_wody_przywolany",
-      "text": "Będąc w zbiorniku wypełnionym wodą o pojemności równej/większej niż 1 litr, Duszek może stopić się z nią. Zyskuje bonusy z „Kałuży”, lecz nie jest ograniczany limitem czasu.\nMoże stać się niemożliwy do wykrycia metodami niemagicznymi, a do wykrycia jego aury duchowej wymagane jest „Wyczucie Aury (3)”."
+      "text": "Będąc w zbiorniku wypełnionym wodą o pojemności równej/większej niż 1 litr, Duszek może stopić się z nią. Zyskuje bonusy z „Kałuży”, lecz nie jest ograniczany limitem czasu.\n\nMoże stać się niemożliwy do wykrycia metodami niemagicznymi, a do wykrycia jego aury duchowej wymagane jest „Wyczucie Aury (3)”."
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_wody_pomniejsze_uzdrowienie",
@@ -1100,7 +1100,7 @@
       "name": "Pomniejsze Uzdrowienie",
       "page": 200,
       "parentId": "creature:pomniejszy_zywiolak_wody_przywolany",
-      "text": "Duszek może użyć części swojej mocy, by wspomóc sojusznika. Może uzdrowić istotę w zasięgu do 3 j. za 1 punkt Życia. Akcja ta ma szansę na sukces równą 50%, zajmuje 0,5 tury, ale nie może być użyte w jednej turze wraz ze strzałem podstawowym. Uzdrowiony sojusznik zyskuje bonus +5 do sukcesu kolejnej akcji lub reakcji, jakiej się podejmie."
+      "text": "Duszek może użyć części swojej mocy, by wspomóc sojusznika. Może uzdrowić istotę w zasięgu do 3 j. za 1 [[punkt Życia|keyword:zycie]]. Akcja ta ma szansę na sukces równą 50%, zajmuje 0,5 tury, ale nie może być użyte w jednej turze wraz ze strzałem podstawowym. Uzdrowiony sojusznik zyskuje bonus +5 do sukcesu kolejnej akcji lub reakcji, jakiej się podejmie."
     },
     {
       "id": "table:statystyki_pomniejszy_zywiolak_wody_przywolany",
@@ -1177,7 +1177,7 @@
       "name": "Aura Ognia",
       "page": 200,
       "parentId": "creature:feniks_przywolany",
-      "text": "póki jest aktywny, zwiększa obrażenia zadawane przez „Podpalenie” o 1.\nZdolności aktywne:"
+      "text": "póki jest aktywny, zwiększa obrażenia zadawane przez „Podpalenie” o 1."
     },
     {
       "id": "ability:istoty_przywolane:feniks_ognisty_oddech",
@@ -1276,7 +1276,7 @@
       "name": "Skuteczne Ataki podstawowe i zdolności istoty",
       "page": 201,
       "parentId": "creature:zywiolak_mrozu_przywolany",
-      "text": "Skuteczne Ataki podstawowe i zdolności istoty (zadano obrażenia) nakładają Spowolnienie [1,1] i generują Magowi 1 ładunek „Lodowych Sopli”.\nZdolności Aktywne:"
+      "text": "Skuteczne Ataki podstawowe i zdolności istoty (zadano obrażenia) nakładają [[Spowolnienie|keyword:spowolnienie_x_y]] [1,1] i generują Magowi 1 ładunek „Lodowych Sopli”."
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_mrozu_kula_lodu",
@@ -1340,7 +1340,7 @@
       "name": "Żywiołak Mrozu",
       "page": 201,
       "group": "Żywiołaki",
-      "text": "",
+      "text": "Przywoływany przez: Żywiołak Mrozu",
       "size": "duża",
       "stats": {
         "Życie": "22",
@@ -1377,7 +1377,7 @@
       "name": "Rozwój z Bagna",
       "page": 201,
       "parentId": "creature:zywiolak_moczarow_przywolany",
-      "text": "na poziomie 10-tym obrażenia ataku podstawowego rosną do 1d8+3, a na poziomie 17-tym do 1d10+4.\nNa poziomach 10-tym i 20-tym, wartość Pancerza Żywiołaka Moczarów wzrasta o +1."
+      "text": "na poziomie 10-tym obrażenia ataku podstawowego rosną do 1d8+3, a na poziomie 17-tym do 1d10+4.\n\nNa poziomach 10-tym i 20-tym, wartość [[Pancerza|keyword:pancerz]] Żywiołaka Moczarów wzrasta o +1."
     },
     {
       "id": "table:statystyki_zywiolak_moczarow_przywolany",
@@ -1424,7 +1424,7 @@
       "name": "Żywiołak Moczarów",
       "page": 201,
       "group": "Żywiołaki",
-      "text": "CHA\n10",
+      "text": "Przywoływany przez: Żywiołak Moczarów (Mieszkaniec Moczarów), Żywiołak Moczarów (Bagienny Pustelnik)",
       "size": "średnia",
       "stats": {
         "Życie": "4+1/2 poziomu + 1/5 STA(postaci)",
@@ -1439,7 +1439,8 @@
         "Koncentracja": "45",
         "Spostrzegawczość": "30",
         "Ukrycie": "40",
-        "Odwaga": "65"
+        "Odwaga": "65",
+        "CHA": "10"
       },
       "actions": [
         {
@@ -1454,7 +1455,7 @@
       "name": "Blask",
       "page": 202,
       "parentId": "creature:zywiolak_swiata_przywolany",
-      "text": "na koniec swojej tury przywraca wszystkim sojusznikom na obszarze rozbłysku 1d4 punktów Życia."
+      "text": "na koniec swojej tury przywraca wszystkim sojusznikom na obszarze rozbłysku 1d4 [[punktów Życia|keyword:zycie]]."
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_swiata_istota_posiada_atletyke_2_52_oraz_wyczucie",
@@ -1470,7 +1471,7 @@
       "name": "Wybuch Azerytu",
       "page": 202,
       "parentId": "creature:zywiolak_swiata_przywolany",
-      "text": "trafienie krytyczne istoty nie powoduje zadania 150% obrażeń. Zamiast tego (po udanym ataku podstawowym w zakresie trafienia krytycznego) może jako akcja darmowa wywołać wybuch Energii na obszarze [3] (akcja natychmiastowa, pewna, „Inne”, o zasięgu 6 j.), który zada wrogom na obszarze 1d4+1 obrażeń prawdziwych [Magia Tajemna] i przywróci sojusznikom na tym obszarze tyle samo Życia.",
+      "text": "trafienie krytyczne istoty nie powoduje zadania 150% obrażeń. Zamiast tego (po udanym ataku podstawowym w zakresie trafienia krytycznego) może jako akcja darmowa wywołać wybuch Energii na obszarze [3] (akcja natychmiastowa, pewna, „Inne”, o zasięgu 6 j.), który zada wrogom na obszarze 1d4+1 [[obrażeń prawdziwych|keyword:prawdziwe]] [Magia Tajemna] i przywróci sojusznikom na tym obszarze tyle samo Życia.",
       "activation": "pasywna"
     },
     {
@@ -1556,7 +1557,7 @@
       "name": "Byt Magiczny",
       "page": 202,
       "parentId": "creature:zywiolak_tajemny_przywolany",
-      "text": "Żywiołak posiada „Mistycyzm (2)” (42%) oraz „Wyczucie Aury” (3) (45%)\nZdolności aktywne:"
+      "text": "Żywiołak posiada „Mistycyzm (2)” (42%) oraz „Wyczucie Aury” (3) (45%)"
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_tajemny_przyciagajaca_osobliwosc",
@@ -1564,12 +1565,11 @@
       "name": "Przyciągająca Osobliwość",
       "page": 202,
       "parentId": "creature:zywiolak_tajemny_przywolany",
-      "text": "Żywiołak Tajemny przyciąga wybrany cel w zasięgu do 5 j. o 1d3+1\njednostki (istota musi być duża lub mniejsza). Jeśli po tej akcji istota znajdzie się na polu przyległym do Żywiołaka, będzie preferować go za cel swoich akcji ofensywnych do końca swojej najbliższej tury.\nZdolności tej można użyć jedynie raz na pojedyncze przywołanie Żywiołaka.",
+      "text": "Żywiołak Tajemny przyciąga wybrany cel w zasięgu do 5 j. o 1d3+1 jednostki (istota musi być duża lub mniejsza). Jeśli po tej akcji istota znajdzie się na polu przyległym do Żywiołaka, będzie preferować go za cel swoich akcji ofensywnych do końca swojej najbliższej tury.\n\nZdolności tej można użyć jedynie raz na pojedyncze przywołanie Żywiołaka.",
       "fields": {
-        "Typ": "„Inne”; Czas\nrzucania: 0,5 tury",
+        "Typ": "„Inne”",
         "Zasięg": "5j.",
         "Szansa": "pewne",
-        "typ": "„Inne”",
         "Czas rzucania": "0,5 tury"
       }
     },
@@ -1664,7 +1664,7 @@
       "name": "Istota posiada zasób Energii",
       "page": 203,
       "parentId": "creature:furiat_przywolany",
-      "text": "maksymalnie 6 punktów. Furiat regeneruje 1 punkt Energii za każdą minutę poza walką.\nZdolności aktywne:"
+      "text": "maksymalnie 6 punktów. Furiat regeneruje 1 [[punkt Energii|keyword:energia]] za każdą minutę poza walką."
     },
     {
       "id": "ability:istoty_przywolane:furiat_pocisk_gniewu",
@@ -1755,7 +1755,7 @@
       "name": "Energia",
       "page": 204,
       "parentId": "creature:zywiolak_pieniadza_przywolany",
-      "text": "istota posioada zasób Bogactwo (walkę zaczyna z 4+1/20 CHA kapłana punktów Bogactwa).\nZa każdym razem, kiedy postać wyprowadza atak podstawowy w zakresie trafienia krytycznego, generuje 1 punkt Bogactwa."
+      "text": "istota posioada zasób Bogactwo (walkę zaczyna z 4+1/20 CHA kapłana punktów Bogactwa).\n\nZa każdym razem, kiedy postać wyprowadza atak podstawowy w zakresie trafienia krytycznego, generuje 1 punkt Bogactwa."
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_pieniadza_potega_gotowki",
@@ -1763,7 +1763,7 @@
       "name": "Potęga gotówki",
       "page": 204,
       "parentId": "creature:zywiolak_pieniadza_przywolany",
-      "text": "Żywiołak Pieniądza zyskuje bonusy zależne od majęstności Kapłana Banku Światowego. Do działania efektu liczą się środki, które Kapłan posiada przy sobie, jak również wszelka gotówka znajdują się w sejfach, na lokatach czy w inny sposób łatwo dostępona. Środki w ramach nieruchomości, przedmiotów czy innych inwestycji długoterminowych nie liczą się do siły Żywiołaka.\nBonusy kumulują się:\n- więcej niż 1 złota: +10 Życia; +1 do liczby reakcji na turę.\n- więcej niż 10 złota: zwiększa obrażenia ataku podsatawowego o +1d4; a szansę na trafienie krytyczne Żywiołaka o +5%.\n- więcej niż 50 złota: +10 Życia; +1 Pancerza; +10 do Wytrzymałości; keidy wróg niweczy atak podstawowy Żywiołaka Pieniądza przy pomocy reakcji, nadal otrzymuje on 50% obrażeń od ataku.\n- więcej niż 250 złota: zwiększa zasięg ruchów o +1/+2/-; Żywiołak Pieniądza może powtarzać w ciągu tury akcje typu atak, jednak szansa na sukces każdego kolejnego ataku podstawowego jest zredukowana o -20, a jego szansa na trafienie krytyczne o -10%.\n- więcej niż 1000 złota: dopóki Żywiołak Pieniądza pozostaje przywołany, wszystkie zdolności leczące Kapłana przywracają o +1 punkt Życia więcej / generują o 1 więcej punkt Osłony, a Kapłan zyskuje +1 Odporności na Magię.\nZdolności aktywne:"
+      "text": "Żywiołak Pieniądza zyskuje bonusy zależne od majęstności Kapłana Banku Światowego. Do działania efektu liczą się środki, które Kapłan posiada przy sobie, jak również wszelka gotówka znajdują się w sejfach, na lokatach czy w inny sposób łatwo dostępona. Środki w ramach nieruchomości, przedmiotów czy innych inwestycji długoterminowych nie liczą się do siły Żywiołaka.\n\nBonusy kumulują się:\n- więcej niż 1 złota: +10 Życia; +1 do liczby reakcji na turę.\n- więcej niż 10 złota: zwiększa obrażenia ataku podsatawowego o +1d4; a szansę na trafienie krytyczne Żywiołaka o +5%.\n- więcej niż 50 złota: +10 Życia; +1 [[Pancerza|keyword:pancerz]]; +10 do Wytrzymałości; keidy wróg niweczy atak podstawowy Żywiołaka Pieniądza przy pomocy reakcji, nadal otrzymuje on 50% obrażeń od ataku.\n- więcej niż 250 złota: zwiększa zasięg ruchów o +1/+2/-; Żywiołak Pieniądza może powtarzać w ciągu tury akcje typu atak, jednak szansa na sukces każdego kolejnego ataku podstawowego jest zredukowana o -20, a jego szansa na trafienie krytyczne o -10%.\n- więcej niż 1000 złota: dopóki Żywiołak Pieniądza pozostaje przywołany, wszystkie zdolności leczące Kapłana przywracają o +1 [[punkt Życia|keyword:zycie]] więcej / generują o 1 więcej punkt Osłony, a Kapłan zyskuje +1 [[Odporności na Magię|keyword:odpornosc_na_magie]]."
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_pieniadza_pieniadz_czyni_cuda",
@@ -1771,7 +1771,7 @@
       "name": "Pieniądz czyni cuda",
       "page": 204,
       "parentId": "creature:zywiolak_pieniadza_przywolany",
-      "text": "kiedy Kapłan lub jego sprzymierzeniec ma wykonać przerzut (rzut na szansę) przy pomocy Punktu Przeznaczenia, Kapłan Banku Światowego może poświęcić 1 złotą monetę (jako darmowa reakcja), by postać wykonująca przerzutu rzuciła dodatkową kość 1d100 i wybrała korzystniejszy wynik. Można użyć nie częściej niż raz na turę."
+      "text": "kiedy Kapłan lub jego sprzymierzeniec ma wykonać przerzut (rzut na szansę) przy pomocy [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], Kapłan Banku Światowego może poświęcić 1 złotą monetę (jako darmowa reakcja), by postać wykonująca przerzutu rzuciła dodatkową kość 1d100 i wybrała korzystniejszy wynik. Można użyć nie częściej niż raz na turę."
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_pieniadza_deszcz_pieniedzy",
@@ -1779,7 +1779,7 @@
       "name": "Deszcz Pieniędzy",
       "page": 204,
       "parentId": "creature:zywiolak_pieniadza_przywolany",
-      "text": "Żywiołak koncentruje potęgę Banku Światowego, by spuścić na wrogów na obszarze deszcz pieniędzy, który zada im dotkliwe obrażenia prawdziwe.",
+      "text": "Żywiołak koncentruje potęgę Banku Światowego, by spuścić na wrogów na obszarze deszcz pieniędzy, który zada im dotkliwe [[obrażenia prawdziwe|keyword:prawdziwe]].",
       "fields": {
         "Typ": "pocisk, obszarowe (7), grad (4), prawdziwe",
         "Czas rzucania": "0,5 tury",
@@ -1864,7 +1864,7 @@
       "name": "Istota posiada zasób Energii",
       "page": 205,
       "parentId": "creature:grzybowy_olbrzym_przywolany",
-      "text": "maksymalnie 7 punktów.\nAktywacja efektu Magicznych Spor regeneruje 1 Energii Olbrzyma."
+      "text": "maksymalnie 7 punktów.\n\nAktywacja efektu Magicznych Spor regeneruje 1 Energii Olbrzyma."
     },
     {
       "id": "ability:istoty_przywolane:grzybowy_olbrzym_za_kazdym_razem_gdy_istota_w_zasiegu_10_j_straci",
@@ -1872,7 +1872,7 @@
       "name": "Za każdym razem gdy istota w zasięgu 10 j. straci",
       "page": 205,
       "parentId": "creature:grzybowy_olbrzym_przywolany",
-      "text": "Za każdym razem gdy istota w zasięgu 10 j. straci przytomność, odzyskuje 1 Życia. Śmierć istoty odzyskuje dodatkowo 1 Życia.\nZdolności aktywne:"
+      "text": "Za każdym razem gdy istota w zasięgu 10 j. straci przytomność, odzyskuje 1 Życia. Śmierć istoty odzyskuje dodatkowo 1 Życia."
     },
     {
       "id": "ability:istoty_przywolane:grzybowy_olbrzym_nova_rozkladu",
@@ -1880,7 +1880,7 @@
       "name": "Nova Rozkładu",
       "page": 205,
       "parentId": "creature:grzybowy_olbrzym_przywolany",
-      "text": "olbrzym powoduje momentalne gnicie istot organicznych wokół siebie, powodując obrażenia prawdziwe, oraz lecząc się z ich martwych tkanek. Przywraca Olbrzymowi Życie równe połowie zadanych obrażeń.",
+      "text": "olbrzym powoduje momentalne gnicie istot organicznych wokół siebie, powodując [[obrażenia prawdziwe|keyword:prawdziwe]], oraz lecząc się z ich martwych tkanek. Przywraca Olbrzymowi Życie równe połowie zadanych obrażeń.",
       "fields": {
         "Typ": "pocisk, rozbłysk, prawdziwe",
         "Obrażenia": "1d8+3",
@@ -1895,7 +1895,7 @@
       "name": "Cios Grzybowca",
       "page": 205,
       "parentId": "creature:grzybowy_olbrzym_przywolany",
-      "text": "Olbrzym może wzmocnić swój kolejny atak podstawowy, by wywołał on efekt rzutu grzybem (ze zdolności „Grzybobranie”, lub rozszerzonej o „Dobre Grzyby” lub „Niedobre Grzyby”).\nPodczas ataku, losujesz efekt którego grzyba uzyskasz (rzut 1d4/1d8)",
+      "text": "Olbrzym może wzmocnić swój kolejny atak podstawowy, by wywołał on efekt rzutu grzybem (ze zdolności „Grzybobranie”, lub rozszerzonej o „Dobre Grzyby” lub „Niedobre Grzyby”).\n\nPodczas ataku, losujesz efekt którego grzyba uzyskasz (rzut 1d4/1d8)",
       "fields": {
         "Typ": "wzmocnienie",
         "Czas rzucania": "0,5 tury",
@@ -2009,7 +2009,7 @@
       "name": "Esencja Odrodzenia",
       "page": 206,
       "parentId": "creature:duch_swietych_plomieni_przywolany",
-      "text": "kiedy wartość Życia Ducha Uświęconych Płomieni spada do 0, Duch gaśnie i znika z pola bitwy. Na początku kolejnej tury przywłującego Duch odradza się na swojej poprzedniej pozycji (lub najbliższej wolnej pozycji, jeśli poprzednia jest zajęta), a jego Życie jest ustawione na 16\npunktów. Efekt może aktywować się jedynie 1 raz na przywołanie istoty. Po akywacji Esencji Odrodzenia, Duch nie może już użyć podczas obecnego przywołania zdolności „Płomień Odrodzenia”.\nZdolności Aktywne:"
+      "text": "kiedy wartość Życia Ducha Uświęconych Płomieni spada do 0, Duch gaśnie i znika z pola bitwy. Na początku kolejnej tury przywłującego Duch odradza się na swojej poprzedniej pozycji (lub najbliższej wolnej pozycji, jeśli poprzednia jest zajęta), a jego Życie jest ustawione na 16 punktów. Efekt może aktywować się jedynie 1 raz na przywołanie istoty. Po akywacji Esencji Odrodzenia, Duch nie może już użyć podczas obecnego przywołania zdolności „Płomień Odrodzenia”."
     },
     {
       "id": "ability:istoty_przywolane:duch_swietych_plomieni_uzdrawiajacy_plomien",
@@ -2017,7 +2017,7 @@
       "name": "Uzdrawiający Płomień",
       "page": 206,
       "parentId": "creature:duch_swietych_plomieni_przywolany",
-      "text": "Duch Świętych Płomieni uzdrawia cel (nie siebie), przywracjąc mu 1d10+5 punktów Życia. Można użyć na Nieumarłym, by zamiast tego zadać mu obrażenia przebijające o takiej samej wartości.",
+      "text": "Duch Świętych Płomieni uzdrawia cel (nie siebie), przywracjąc mu 1d10+5 [[punktów Życia|keyword:zycie]]. Można użyć na Nieumarłym, by zamiast tego zadać mu [[obrażenia przebijające|keyword:przebijajace]] o takiej samej wartości.",
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk",
@@ -2129,7 +2129,7 @@
       "name": "Energia cukru",
       "page": 207,
       "parentId": "creature:zywiolak_slodyczy_przywolany",
-      "text": "Żywiołak posiada 5 Energii, lecz nie regeneruje jej na początku tury. Trafienia krytyczne żywiołaka przywracają mu 1 Energii.\nEfekty aktywne:"
+      "text": "Żywiołak posiada 5 Energii, lecz nie regeneruje jej na początku tury. Trafienia krytyczne żywiołaka przywracają mu 1 Energii."
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_slodyczy_haj_cukrowy",
@@ -2137,7 +2137,7 @@
       "name": "Haj Cukrowy",
       "page": 207,
       "parentId": "creature:zywiolak_slodyczy_przywolany",
-      "text": "zwiększa zasięg ruchów chętnego sojusznika o +2/+2/+5 i przywraca 1d4 Energii, jednak cel traci również 1d4+1 Kondycji. Jeśli nie mógłby stracić Kondycji, bonusy są przepołowione.",
+      "text": "zwiększa zasięg ruchów chętnego sojusznika o +2/+2/+5 i przywraca 1d4 Energii, jednak cel traci również 1d4+1 [[Kondycji|keyword:kondycja]]. Jeśli nie mógłby stracić Kondycji, bonusy są przepołowione.",
       "fields": {
         "Typ": "wzmocnienie",
         "Koszt": "2 Energii",
@@ -2152,7 +2152,7 @@
       "name": "Karmelowy Pancerz",
       "page": 207,
       "parentId": "creature:zywiolak_slodyczy_przywolany",
-      "text": "zwiększa Pancerz i Odporność na Magię sojusznika o 1 na 2 tury. Jeśli sojusznik objęty „Karmelowym Pancerzem” znajduje się w obszarze „Krzyża Płomieni”, efekt wydłuża się o 1 turę.",
+      "text": "zwiększa [[Pancerz|keyword:pancerz]] i [[Odporność na Magię|keyword:odpornosc_na_magie]] sojusznika o 1 na 2 tury. Jeśli sojusznik objęty „Karmelowym Pancerzem” znajduje się w obszarze „Krzyża Płomieni”, efekt wydłuża się o 1 turę.",
       "fields": {
         "Typ": "wzmocnienie",
         "Koszt": "3 Energii, 4 Życia",
@@ -2167,13 +2167,13 @@
       "name": "Lukrowany Strzał",
       "page": 207,
       "parentId": "creature:zywiolak_slodyczy_przywolany",
-      "text": "kolejny strzał podstawowy zada +1d4 Obrażeń i nałoży Spowolnienie (1,2).",
+      "text": "kolejny strzał podstawowy zada +1d4 Obrażeń i nałoży [[Spowolnienie|keyword:spowolnienie_x_y]] (1,2).",
       "fields": {
-        "Typ": "wzmocnienie strzału, spowolnienie (1,2)",
+        "Typ": "wzmocnienie strzału, [[spowolnienie|keyword:spowolnienie_x_y]] (1,2)",
         "Koszt": "1 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "pewne",
-        "typ": "wzmocnienie strzału, spowolnienie (1,2)"
+        "typ": "wzmocnienie strzału, [[spowolnienie|keyword:spowolnienie_x_y]] (1,2)"
       }
     },
     {

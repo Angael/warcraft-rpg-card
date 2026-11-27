@@ -5,7 +5,7 @@
  * Keep out: React and rendering.
  */
 import type { HandbookEntry } from "@wrpg/handbook";
-import { bodyText } from "./entryText";
+import { bodyText, recipeIngredientLists } from "./entryText";
 import type { HandbookIndex } from "./handbook";
 import { countLabel } from "./kinds";
 import { stripMarkup } from "./linkify";
@@ -45,10 +45,14 @@ export function entryMetaLine(
       return [e.size, e.stats?.Życie ? `Życie ${e.stats.Życie}` : ""]
         .filter(Boolean)
         .join(" · ");
-    case "recipe":
-      return [e.category, e.ingredients?.slice(0, 3).join(", ")]
-        .filter(Boolean)
-        .join(" · ");
+    case "recipe": {
+      const lists = recipeIngredientLists(e);
+      const ingredients =
+        lists.length > 1
+          ? `Warianty składników (${lists.length})`
+          : lists[0]?.slice(0, 3).join(", ");
+      return [e.category, ingredients].filter(Boolean).join(" · ");
+    }
     case "table":
       return e.rows.length
         ? `${e.rows.length} ${e.rows.length === 1 ? "wiersz" : "wierszy"} · ${e.columns.join(", ")}`

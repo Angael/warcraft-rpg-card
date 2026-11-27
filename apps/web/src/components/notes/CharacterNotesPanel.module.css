@@ -71,5 +71,5 @@
 }
 
 .anchor {
-  scroll-margin-top: 1rem;
+  scroll-margin-top: var(--app-sticky-top, 96px);
 }

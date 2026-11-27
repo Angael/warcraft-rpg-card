@@ -7,6 +7,7 @@
  */
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { linkTargets } from "../src/links.ts";
 import type { HandbookChunk, HandbookEntry } from "../src/types.ts";
 
 const COVERAGE_MIN = 0.9;
@@ -99,6 +100,9 @@ for (const { chunk, e } of allEntries) {
     (!Number.isInteger(e.pageEnd) || e.pageEnd < e.page)
   )
     errors.push(`${at}: bad pageEnd`);
+  // Manual `[[label|id]]` links anywhere in the entry must point at existing ids.
+  for (const id of linkTargets(JSON.stringify(e)))
+    if (!allIds.has(id)) errors.push(`${at}: link target ${id} not found`);
   if (e.parentId && !allIds.has(e.parentId))
     warnings.push(`${at}: parentId ${e.parentId} not found (yet)`);
   if (e.kind === "table") {
@@ -177,16 +181,43 @@ for (const { chunk, e } of allEntries) {
     errors.push(
       `${at}: table must have >= 2 columns and >= 1 row (split cells using the .layout.txt page)`,
     );
+  if (e.kind === "recipe" && e.ingredientVariants !== undefined) {
+    const variants = e.ingredientVariants;
+    if (
+      e.ingredients !== undefined ||
+      !Array.isArray(variants) ||
+      variants.length < 2 ||
+      variants.some(
+        (list) =>
+          !Array.isArray(list) ||
+          !list.length ||
+          list.some(
+            (ingredient) =>
+              typeof ingredient !== "string" || !ingredient.trim(),
+          ),
+      )
+    )
+      errors.push(
+        `${at}: ingredientVariants must contain at least two nonempty ingredient lists and replace ingredients`,
+      );
+  }
   if (
     !text.trim() &&
     kids === 0 &&
     !(e as { quest?: unknown }).quest &&
     !(e as { refs?: unknown[] }).refs?.length &&
     !(e as { actions?: unknown[] }).actions?.length &&
+    !(
+      "fields" in e &&
+      Object.entries(e.fields ?? {}).some(
+        ([label, value]) =>
+          label !== "Nazwa" && typeof value === "string" && value.trim(),
+      )
+    ) &&
     !["table", "pathLevel", "pathOption"].includes(e.kind)
   )
     errors.push(
-      `${at}: empty text and no children — its source text was put somewhere else; move it here`,
+      `${at}: no text, structured content or children — move its source content here`,
     );
 }
 
@@ -214,6 +245,13 @@ const entryContent = (e: HandbookEntry): string => {
     const arr = anyE[key] as string[] | undefined;
     if (Array.isArray(arr)) parts.push(...arr);
   }
+  if (e.kind === "recipe" && Array.isArray(e.ingredientVariants))
+    parts.push(
+      e.ingredientVariants
+        .filter(Array.isArray)
+        .map((list) => list.join(" "))
+        .join(" lub "),
+    );
   if (Array.isArray(anyE.rows))
     for (const r of anyE.rows as string[][]) parts.push(...r);
   if (Array.isArray(anyE.ranks))

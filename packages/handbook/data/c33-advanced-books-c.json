@@ -9,7 +9,7 @@
       "name": "Majster",
       "page": 461,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Umożliwia naprawę uszkodzonych mechanizmów (rzut na „Majsterkowanie”, które czerpie z INT (zamiast AGY) + odpowiedni modyfikator zależny od czasu i zaawansowania uszkodzonej maszynerii ).",
+      "text": "Umożliwia naprawę uszkodzonych mechanizmów (rzut na „Majsterkowanie”, które czerpie z INT (zamiast AGY) + odpowiedni modyfikator zależny od czasu i zaawansowania uszkodzonej maszynerii).",
       "circle": null,
       "activation": "pasywna",
       "puCost": 1
@@ -19,7 +19,7 @@
       "kind": "abilitySchool",
       "name": "Księga Technologii",
       "page": 461,
-      "text": "- Budowa każdego urządzenia wymaga określonej liczby standardowych części mechanicznych. Dla uproszczenia przy każdym projekcie podany zostanie koszt tych części.\n- Jeśli na budowę urządzeń przeznaczasz godzinę lub dłużej w ciągu 1 dnia, wymaga również dodatkowo poświęcenia 1 Punktu Przygotowania za każde 6 godzin pracy.\n- Rzut granatami odbywa się z użyciem testu 60 + poziom. Zasięg to 5+1/20 STR.\n- Przy niepowodzeniu na rzucanie, granat trafia o 1 j. bliżej Ciebie za każdy stopień porażki .\n- Niektóre Projekty liczą się jako „materiały wybuchowe” na potrzeby bonusów. Są to Projekty: Granat, Boombot, Mina Pełzająca, i Bomba Miedziowa.\n- UWAGA: Niektóre urządzenia mogą wybuchać!"
+      "text": "- Budowa każdego urządzenia wymaga określonej liczby standardowych części mechanicznych. Dla uproszczenia przy każdym projekcie podany zostanie koszt tych części.\n- Jeśli na budowę urządzeń przeznaczasz godzinę lub dłużej w ciągu 1 dnia, wymaga również dodatkowo poświęcenia 1 Punktu Przygotowania za każde 6 godzin pracy.\n- Rzut granatami odbywa się z użyciem testu 60 + poziom. Zasięg to 5+1/20 STR.\n- Przy niepowodzeniu na rzucanie, granat trafia o 1 j. bliżej Ciebie za każdy stopień porażki.\n- Niektóre Projekty liczą się jako „materiały wybuchowe” na potrzeby bonusów. Są to Projekty: Granat, Boombot, Mina Pełzająca, i Bomba Miedziowa.\n- UWAGA: Niektóre urządzenia mogą wybuchać!"
     },
     {
       "id": "recipe:flara",
@@ -27,14 +27,14 @@
       "name": "Flara",
       "page": 461,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Składniki: części (6 srebra) Czas budowy: 30 minut Waga: 0,25 j. Użycie i wystrzał: 0,5 tury Efekt: Oświetla obszar (5), odsłaniając wszystkie ukryte cele znajdujące się na nim. Zasięg: 10 j.",
+      "text": "Oświetla obszar (5), odsłaniając wszystkie ukryte cele znajdujące się na nim.",
       "category": "technologia",
       "puCost": 0.5,
       "fields": {
         "Składniki": "części (6 srebra)",
         "Czas budowy": "30 minut",
-        "Waga": "0,25 j. Użycie i wystrzał: 0,5 tury",
-        "Efekt": "Oświetla obszar (5), odsłaniając wszystkie ukryte cele znajdujące się na nim.",
+        "Waga": "0,25 j.",
+        "Użycie i wystrzał": "0,5 tury",
         "Zasięg": "10 j."
       }
     },
@@ -44,14 +44,15 @@
       "name": "Granat",
       "page": 461,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Składniki: części (8 srebra) Czas budowy: 30 minut Waga: 0,5 j. za sztukę Użycie i rzut: 0,5 tury Efekt: Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3). Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych. Rzut: 96-100 powoduje wybuch w ręce",
+      "text": "Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3). Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
         "Składniki": "części (8 srebra)",
         "Czas budowy": "30 minut",
-        "Waga": "0,5 j. za sztukę Użycie i rzut: 0,5 tury",
-        "Efekt": "Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3). Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych. Rzut: 96-100 powoduje wybuch w ręce"
+        "Waga": "0,5 j. za sztukę",
+        "Użycie i rzut": "0,5 tury",
+        "Rzut": "96-100 powoduje wybuch w ręce"
       }
     },
     {
@@ -60,7 +61,7 @@
       "name": "Znawca metali",
       "page": 462,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Umożliwia poszukiwanie metali (żelazo, miedź). Wykonujesz rzut na PER+20 lub STA+20 za każde 3 godzin poszukiwań i 1 Punkt Przygotowania. Za każdy stopień sukcesu znajdujesz jedną jednostkę miedzi, oraz dodatkowo 1 jednostkę żelaza za każde 2 osiągnięte stopnie sukcesu. Korzystanie z kopalni daje bonus +30 do tego testu.",
+      "text": "Umożliwia poszukiwanie metali (żelazo, miedź). Wykonujesz rzut na PER+20 lub STA+20 za każde 3 godzin poszukiwań i 1 Punkt Przygotowania. Za każdy stopień sukcesu znajdujesz jedną jednostkę miedzi, oraz dodatkowo 1 jednostkę żelaza za każde 2 osiągnięte stopnie sukcesu.\n\nKorzystanie z kopalni daje bonus +30 do tego testu.",
       "circle": null,
       "activation": "pasywna",
       "puCost": 1
@@ -71,14 +72,14 @@
       "name": "Bomba Miedziowa",
       "page": 462,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Składniki: 3x miedź, części (1 złota) Czas budowy: 2 godziny Liczy się jako materiał wybuchowy Waga: 10 j. Obrażenia: 2d10+1/5 INT na obszarze (7) Wariant 1. (z lontem) Wymaga dodatkowo: lont Detonacja: 0,5 tury + 0,5 tury za 2 centymetry lontu Wariant 2. (czasowa) Wymaga dodatkowo: zapalnik czasowy [Projekt: Zegar] Detonacja: wedle ustawienia (maksymalnie do 24 godzin)",
+      "text": "Liczy się jako materiał wybuchowy\n\n### Wariant 1. (z lontem)\n\n- Wymaga dodatkowo: lont\n- Detonacja: 0,5 tury + 0,5 tury za 2 centymetry lontu\n\n### Wariant 2. (czasowa)\n\n- Wymaga dodatkowo: zapalnik czasowy [Projekt: Zegar]\n- Detonacja: wedle ustawienia (maksymalnie do 24 godzin)",
       "category": "technologia",
       "puCost": 1,
       "fields": {
         "Składniki": "3x miedź, części (1 złota)",
-        "Czas budowy": "2 godziny Liczy się jako materiał wybuchowy",
+        "Czas budowy": "2 godziny",
         "Waga": "10 j.",
-        "Obrażenia": "2d10+1/5 INT na obszarze (7) Wariant 1. (z lontem) Wymaga dodatkowo: lont Detonacja: 0,5 tury + 0,5 tury za 2 centymetry lontu Wariant 2. (czasowa) Wymaga dodatkowo: zapalnik czasowy [Projekt: Zegar] Detonacja: wedle ustawienia (maksymalnie do 24 godzin)"
+        "Obrażenia": "2d10+1/5 INT na obszarze (7)"
       }
     },
     {
@@ -87,7 +88,7 @@
       "name": "Mina Pełzająca",
       "page": 462,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Składniki: 1x Granat, 2x żelazo Czas budowy: 45 minut Waga: 3 j. Życie: 12 [liczy się jako materiał wybuchowy, jak i konstrukt] Pancerz: 5 Obrażenia: 1d12+3, obszarowe (3) Zasięg ruchu: 4/-/Aktywacja: 0,5 tury (rzut 92-100 powoduje wybuch) Efekty: po aktywacji, Mina udaje się w tempie swojego Ruchu we wskazane miejsce w zasięgu 10 j. by się w nim zakopać. Zakopana mina nie może być celem akcji, oraz otrzymuje 50% obrażeń (przed redukcją przez Pancerz). Wykrycie jej wymaga testu na „Spostrzegawczość-20”. Gdy ktoś się zbliży na zasięg 4 j. do zakopanej miny, natychmiast wykopie się i zacznie wykonywać do niego akcje „Ruch”, dokonując ostatecznie wybuchu gdy do niego dojdzie. Mina zniszczona przed dotarciem do celu, wybucha w miejscu destrukcji. Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych.",
+      "text": "po aktywacji, Mina udaje się w tempie swojego Ruchu we wskazane miejsce w zasięgu 10 j. by się w nim zakopać. Zakopana mina nie może być celem akcji, oraz otrzymuje 50% obrażeń (przed redukcją przez Pancerz). Wykrycie jej wymaga testu na „Spostrzegawczość-20”. Gdy ktoś się zbliży na zasięg 4 j. do zakopanej miny, natychmiast wykopie się i zacznie wykonywać do niego akcje „Ruch”, dokonując ostatecznie wybuchu gdy do niego dojdzie. Mina zniszczona przed dotarciem do celu, wybucha w miejscu destrukcji. Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
@@ -96,8 +97,9 @@
         "Waga": "3 j.",
         "Życie": "12 [liczy się jako materiał wybuchowy, jak i konstrukt]",
         "Pancerz": "5",
-        "Obrażenia": "1d12+3, obszarowe (3) Zasięg ruchu: 4/-/",
-        "Aktywacja": "0,5 tury (rzut 92-100 powoduje wybuch) Efekty: po aktywacji, Mina udaje się w tempie swojego Ruchu we wskazane miejsce w zasięgu 10 j. by się w nim zakopać. Zakopana mina nie może być celem akcji, oraz otrzymuje 50% obrażeń (przed redukcją przez Pancerz). Wykrycie jej wymaga testu na „Spostrzegawczość-20”. Gdy ktoś się zbliży na zasięg 4 j. do zakopanej miny, natychmiast wykopie się i zacznie wykonywać do niego akcje „Ruch”, dokonując ostatecznie wybuchu gdy do niego dojdzie. Mina zniszczona przed dotarciem do celu, wybucha w miejscu destrukcji. Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych."
+        "Obrażenia": "1d12+3, obszarowe (3)",
+        "Aktywacja": "0,5 tury (rzut 92-100 powoduje wybuch)",
+        "Zasięg ruchu": "4/-/-"
       }
     },
     {
@@ -106,13 +108,12 @@
       "name": "Zegar",
       "page": 462,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Składniki: części (20 srebra) Czas budowy: 10 minut Efekt: Pozwala odmierzać czas. Można ustawić w nim opcję budzika w przeciągu najbliższych 24 godzin [0,5 tury]. Można podłączyć go do generatora impulsu i dokonać detonacji Bomby Miedziowej lub innego ładunku [0,5 tury]. Możesz ustawić czas wybuchu na maksymalnie 24 godziny do przodu.",
+      "text": "Pozwala odmierzać czas.\n\nMożna ustawić w nim opcję budzika w przeciągu najbliższych 24 godzin [0,5 tury].\n\nMożna podłączyć go do generatora impulsu i dokonać detonacji Bomby Miedziowej lub innego ładunku [0,5 tury]. Możesz ustawić czas wybuchu na maksymalnie 24 godziny do przodu.",
       "category": "technologia",
       "puCost": 0.5,
       "fields": {
         "Składniki": "części (20 srebra)",
-        "Czas budowy": "10 minut",
-        "Efekt": "Pozwala odmierzać czas. Można ustawić w nim opcję budzika w przeciągu najbliższych 24 godzin [0,5 tury]. Można podłączyć go do generatora impulsu i dokonać detonacji Bomby Miedziowej lub innego ładunku [0,5 tury]. Możesz ustawić czas wybuchu na maksymalnie 24 godziny do przodu."
+        "Czas budowy": "10 minut"
       }
     },
     {
@@ -121,14 +122,15 @@
       "name": "Boom-bot",
       "page": 463,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Składniki: 1x Granat, 2x miedź Czas budowy: 30 minut Waga: 0,5 j. Użycie i rzut: 0,5 tury Efekt: Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3); chybienie podczas rzutu powoduje upadek Boom-bota na ziemie. Będzie on starał się podbiec do pierwotnego celu i się wysadzić, na co ma 50% szansy. Nie może zadawać obrażeń krytycznych. Rzut: 96-100 powoduje wybuch w ręce",
+      "text": "Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3); chybienie podczas rzutu powoduje upadek Boom-bota na ziemie. Będzie on starał się podbiec do pierwotnego celu i się wysadzić, na co ma 50% szansy. Nie może zadawać obrażeń krytycznych.",
       "category": "technologia",
       "puCost": 0.5,
       "fields": {
         "Składniki": "1x Granat, 2x miedź",
         "Czas budowy": "30 minut",
-        "Waga": "0,5 j. Użycie i rzut: 0,5 tury",
-        "Efekt": "Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3); chybienie podczas rzutu powoduje upadek Boom-bota na ziemie. Będzie on starał się podbiec do pierwotnego celu i się wysadzić, na co ma 50% szansy. Nie może zadawać obrażeń krytycznych. Rzut: 96-100 powoduje wybuch w ręce"
+        "Waga": "0,5 j.",
+        "Użycie i rzut": "0,5 tury",
+        "Rzut": "96-100 powoduje wybuch w ręce"
       }
     },
     {
@@ -137,7 +139,7 @@
       "name": "Miotacz Mikstur 3000",
       "page": 463,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: zwyczajny Składniki: 5x żelazo, części (80 srebra), 1x Lisi kwiat, 1x Kryształ Magiczny Czas budowy: 4 godziny Waga: 4 j. Typ: broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale: Efekt: zamiast pociskami, broń ta miota cieczami. Została zaprojektowana do strzelania miksturami alchemicznymi, przenosząc ich efekty na odległości niemożliwe do osiągnięcia przy pomocy rzutu.\n- Zasięg broni to standardowy zasięg strzału. W przypadku fiolek o działaniu obszarowym, centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, oblane zostaje pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Miotacza Mikstur 3000 zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie zawartości jednej fiolki.\n- Załadowanie Miotacza Mikstur zajmuje 0,5 tury i jest zaliczane jako Inna akcja. Możesz załadować na raz od 1 do maksymalnie 3 mikstur. Przy strzale wybierasz, którą z załadowanych mikstur używasz do strzału.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy. Tryb Niestandardowy: Inżynier może podpiąć Miotacz Mikstur do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
+      "text": "zamiast pociskami, broń ta miota cieczami. Została zaprojektowana do strzelania miksturami alchemicznymi, przenosząc ich efekty na odległości niemożliwe do osiągnięcia przy pomocy rzutu.\n- Zasięg broni to standardowy zasięg strzału. W przypadku fiolek o działaniu obszarowym, centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, oblane zostaje pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Miotacza Mikstur 3000 zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie zawartości jednej fiolki.\n- Załadowanie Miotacza Mikstur zajmuje 0,5 tury i jest zaliczane jako Inna akcja. Możesz załadować na raz od 1 do maksymalnie 3 mikstur. Przy strzale wybierasz, którą z załadowanych mikstur używasz do strzału.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy.\n\n### Tryb Niestandardowy\n\nInżynier może podpiąć Miotacz Mikstur do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
@@ -145,8 +147,8 @@
         "Składniki": "5x żelazo, części (80 srebra), 1x Lisi kwiat, 1x Kryształ Magiczny",
         "Czas budowy": "4 godziny",
         "Waga": "4 j.",
-        "Typ": "broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale:",
-        "Efekt": "zamiast pociskami, broń ta miota cieczami. Została zaprojektowana do strzelania miksturami alchemicznymi, przenosząc ich efekty na odległości niemożliwe do osiągnięcia przy pomocy rzutu.\n- Zasięg broni to standardowy zasięg strzału. W przypadku fiolek o działaniu obszarowym, centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, oblane zostaje pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Miotacza Mikstur 3000 zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie zawartości jednej fiolki.\n- Załadowanie Miotacza Mikstur zajmuje 0,5 tury i jest zaliczane jako Inna akcja. Możesz załadować na raz od 1 do maksymalnie 3 mikstur. Przy strzale wybierasz, którą z załadowanych mikstur używasz do strzału.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy. Tryb Niestandardowy: Inżynier może podpiąć Miotacz Mikstur do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane."
+        "Typ": "broń zasięgowa dwuręczna, niestandardowa",
+        "Obrażenia przy strzale": "-"
       }
     },
     {
@@ -155,7 +157,7 @@
       "name": "Strzelba Ognia",
       "page": 463,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: przedmiot magiczny Składniki: 4x żelazo, 4x miedź, części (1 złoto), 1x Pył Magiczny, 1x Królewski Mago-Kwiat Czas budowy: 3 godziny Waga: 2,5 j. Typ: broń zasięgowa dwuręczna, strzelba Obrażenia przy strzale: 1d10+3 Strzelba pobiera energię magiczną od rzucającego i zamienia ją w ogień. Każdy strzał podstawowy zużywa 1 Energii.",
+      "text": "Strzelba pobiera energię magiczną od rzucającego i zamienia ją w ogień. Każdy strzał podstawowy zużywa 1 Energii.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
@@ -163,7 +165,8 @@
         "Składniki": "4x żelazo, 4x miedź, części (1 złoto), 1x Pył Magiczny, 1x Królewski Mago-Kwiat",
         "Czas budowy": "3 godziny",
         "Waga": "2,5 j.",
-        "Typ": "broń zasięgowa dwuręczna, strzelba Obrażenia przy strzale: 1d10+3 Strzelba pobiera energię magiczną od rzucającego i zamienia ją w ogień. Każdy strzał podstawowy zużywa 1 Energii."
+        "Typ": "broń zasięgowa dwuręczna, strzelba",
+        "Obrażenia przy strzale": "1d10+3"
       }
     },
     {
@@ -172,14 +175,14 @@
       "name": "Gogle Cud",
       "page": 464,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: przedmiot magiczny Składniki: 1x żelazo, 2x miedź, , części (10 srebra), 2x Pył Magiczny Czas budowy: 30 minut Waga: 0,5 j. Wzmocnione magicznie gogle pozwalają dostrzec ukryte elementy i ślady magii. Zwiększają szansę na „Spostrzegawczość” o 10, jak również na „Wyczucie Aury\n- 15”. Można ich używać przez maksymalnie 15 minut na 6 godzin, gdyż potem przyprawiają użytkownika o zawroty głowy i mdłości.",
+      "text": "Wzmocnione magicznie gogle pozwalają dostrzec ukryte elementy i ślady magii. Zwiększają szansę na „Spostrzegawczość” o 10, jak również na „Wyczucie Aury o 15”. Można ich używać przez maksymalnie 15 minut na 6 godzin, gdyż potem przyprawiają użytkownika o zawroty głowy i mdłości.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
         "Klasa": "przedmiot magiczny",
         "Składniki": "1x żelazo, 2x miedź, , części (10 srebra), 2x Pył Magiczny",
         "Czas budowy": "30 minut",
-        "Waga": "0,5 j. Wzmocnione magicznie gogle pozwalają dostrzec ukryte elementy i ślady magii. Zwiększają szansę na „Spostrzegawczość” o 10, jak również na „Wyczucie Aury\n- 15”. Można ich używać przez maksymalnie 15 minut na 6 godzin, gdyż potem przyprawiają użytkownika o zawroty głowy i mdłości."
+        "Waga": "0,5 j."
       }
     },
     {
@@ -188,7 +191,7 @@
       "name": "Granatnik G08L1N",
       "page": 464,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: zwyczajny Składniki: 5x żelazo, części (75 srebra), 2x Lisi kwiat, 2x Kryształ Magiczny Czas budowy: 3 godziny Waga: 4 j. Typ: broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale: Efekt: zamiast pociskami, broń ta miota granatami (zwyczajnymi lub Boom-botami).\n- Zasięg broni to standardowy zasięg strzału+2. Centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, granat upada na pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Granatnika zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie 1 granatu.\n- Załadowanie Granatnika zajmuje 0,5 tury i jest zaliczane jako akcja typu „Inne”. Możesz załadować na raz 1 granat.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy. Tryb Niestandardowy: Inżynier może podpiąć Granatnik do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
+      "text": "zamiast pociskami, broń ta miota granatami (zwyczajnymi lub Boom-botami).\n- Zasięg broni to standardowy zasięg strzału+2. Centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, granat upada na pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Granatnika zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie 1 granatu.\n- Załadowanie Granatnika zajmuje 0,5 tury i jest zaliczane jako akcja typu „Inne”. Możesz załadować na raz 1 granat.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy.\n\n### Tryb Niestandardowy\n\nInżynier może podpiąć Granatnik do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
@@ -196,8 +199,8 @@
         "Składniki": "5x żelazo, części (75 srebra), 2x Lisi kwiat, 2x Kryształ Magiczny",
         "Czas budowy": "3 godziny",
         "Waga": "4 j.",
-        "Typ": "broń zasięgowa dwuręczna, niestandardowa Obrażenia przy strzale:",
-        "Efekt": "zamiast pociskami, broń ta miota granatami (zwyczajnymi lub Boom-botami).\n- Zasięg broni to standardowy zasięg strzału+2. Centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, granat upada na pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Granatnika zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie 1 granatu.\n- Załadowanie Granatnika zajmuje 0,5 tury i jest zaliczane jako akcja typu „Inne”. Możesz załadować na raz 1 granat.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy. Tryb Niestandardowy: Inżynier może podpiąć Granatnik do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane."
+        "Typ": "broń zasięgowa dwuręczna, niestandardowa",
+        "Obrażenia przy strzale": "-"
       }
     },
     {
@@ -206,7 +209,7 @@
       "name": "Ostrze Łańcuchowe",
       "page": 464,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: przedmiot magiczny Składniki: 3x żelazo, 4x miedź, części (1 złota, 20 srebra), 1x Magiczny Kryształ Czas budowy: 4 godziny Waga: 3 j. Typ: broń jednoręczna do walki w zwarciu Obrażenia: 1d6+3 Efekt: Wirujące ostrza broni pozwalają jej wygenerować siłę cięcia bez względu na siłę posiadacza. Aktywacja siły obrotowej ostrza wymaga użycia Magii - wtłoczenie 1 Energii jest akcją darmową i aktywuje ostrze na okres 3 tur. Uderzenie nieaktywnym ostrzem zadaje 1d4+1/20 STR obrażeń.",
+      "text": "Wirujące ostrza broni pozwalają jej wygenerować siłę cięcia bez względu na siłę posiadacza. Aktywacja siły obrotowej ostrza wymaga użycia Magii - wtłoczenie 1 Energii jest akcją darmową i aktywuje ostrze na okres 3 tur. Uderzenie nieaktywnym ostrzem zadaje 1d4+1/20 STR obrażeń.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
@@ -215,8 +218,7 @@
         "Czas budowy": "4 godziny",
         "Waga": "3 j.",
         "Typ": "broń jednoręczna do walki w zwarciu",
-        "Obrażenia": "1d6+3",
-        "Efekt": "Wirujące ostrza broni pozwalają jej wygenerować siłę cięcia bez względu na siłę posiadacza. Aktywacja siły obrotowej ostrza wymaga użycia Magii - wtłoczenie 1 Energii jest akcją darmową i aktywuje ostrze na okres 3 tur. Uderzenie nieaktywnym ostrzem zadaje 1d4+1/20 STR obrażeń."
+        "Obrażenia": "1d6+3"
       }
     },
     {
@@ -225,18 +227,19 @@
       "name": "Mega Gorący Pręt",
       "page": 465,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: przedmiot magiczny / wierzchowiec Składniki: 12x żelazo, 14x miedź, , części (1 złota, 80 srebra), 2x Kryształ Magiczny Czas budowy: 12 godzin Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach. Życie: 60 Pancerz: 3 Waga: 80 j. Zasięg ruchów: 8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej.] Udźwig dodatkowy na sprzęt to 30 j. Kondycja: niewyczerpana",
+      "text": "Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
         "Klasa": "przedmiot magiczny / wierzchowiec",
         "Składniki": "12x żelazo, 14x miedź, , części (1 złota, 80 srebra), 2x Kryształ Magiczny",
-        "Czas budowy": "12 godzin Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach.",
+        "Czas budowy": "12 godzin",
         "Życie": "60",
         "Pancerz": "3",
         "Waga": "80 j.",
-        "Zasięg ruchów": "8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej.] Udźwig dodatkowy na sprzęt to 30 j.",
-        "Kondycja": "niewyczerpana"
+        "Zasięg ruchów": "8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch po prostej.]",
+        "Kondycja": "niewyczerpana",
+        "Udźwig dodatkowy na sprzęt": "30 j."
       }
     },
     {
@@ -245,18 +248,19 @@
       "name": "Motorower",
       "page": 465,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: przedmiot magiczny / wierzchowiec Składniki: 4x żelazo, 6x miedź, części (80 srebra), 1x Kryształ Magiczny Czas budowy: 8 godzin Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może udźwignąć max. 2 istoty małe i średnie [o zbliżonej łącznej masie do 200 kg]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach. Życie: 40 Pancerz: 2 Waga: 20 j. Zasięg ruchów: 8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej.] Udźwig dodatkowy na sprzęt to 8 j. Kondycja: niewyczerpana",
+      "text": "Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może udźwignąć max. 2 istoty małe i średnie [o zbliżonej łącznej masie do 200 kg]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
         "Klasa": "przedmiot magiczny / wierzchowiec",
         "Składniki": "4x żelazo, 6x miedź, części (80 srebra), 1x Kryształ Magiczny",
-        "Czas budowy": "8 godzin Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może udźwignąć max. 2 istoty małe i średnie [o zbliżonej łącznej masie do 200 kg]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach.",
+        "Czas budowy": "8 godzin",
         "Życie": "40",
         "Pancerz": "2",
         "Waga": "20 j.",
-        "Zasięg ruchów": "8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej.] Udźwig dodatkowy na sprzęt to 8 j.",
-        "Kondycja": "niewyczerpana"
+        "Zasięg ruchów": "8/-/24 [Bieg może być użyty, jeśli w poprzedniej turze cały czas wykonywano ruch w linii prostej.]",
+        "Kondycja": "niewyczerpana",
+        "Udźwig dodatkowy na sprzęt": "8 j."
       }
     },
     {
@@ -265,14 +269,14 @@
       "name": "Mechaniczna Ręka",
       "page": 466,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: zwyczajny Składniki: 4x żelazo, 14x miedź, , części (80 srebra), 2x Pył Magiczny Czas budowy: 6 godzin Waga: 1 j. Mechaniczna ręka, którą można zastąpić utraconą kończynę. Zmniejsza szansę na sukces testów na sukces umiejętności podstawowych opartych na Zręczności (AGY) o 5. Kiedy twoje Życie ma spaść poniżej 0, zyskujesz Osłonę o wartości 2d6 (dodatkowa ręka zwiększa wartość o kolejne 2d6), która wchłonie obrażenia. Osłona trwa do końca kolejnej tury właściciela ręki. Jeśli zostanie zniszczona, ręka wymagać będzie naprawy [4 godziny i części o koszcie 30 srebra].",
+      "text": "Mechaniczna ręka, którą można zastąpić utraconą kończynę. Zmniejsza szansę na sukces testów na sukces umiejętności podstawowych opartych na Zręczności (AGY) o 5. Kiedy twoje Życie ma spaść poniżej 0, zyskujesz Osłonę o wartości 2d6 (dodatkowa ręka zwiększa wartość o kolejne 2d6), która wchłonie obrażenia. [[Osłona|keyword:oslona]] trwa do końca kolejnej tury właściciela ręki. Jeśli zostanie zniszczona, ręka wymagać będzie naprawy [4 godziny i części o koszcie 30 srebra].",
       "category": "technologia",
       "puCost": 1,
       "fields": {
         "Klasa": "zwyczajny",
         "Składniki": "4x żelazo, 14x miedź, , części (80 srebra), 2x Pył Magiczny",
         "Czas budowy": "6 godzin",
-        "Waga": "1 j. Mechaniczna ręka, którą można zastąpić utraconą kończynę. Zmniejsza szansę na sukces testów na sukces umiejętności podstawowych opartych na Zręczności (AGY) o 5. Kiedy twoje Życie ma spaść poniżej 0, zyskujesz Osłonę o wartości 2d6 (dodatkowa ręka zwiększa wartość o kolejne 2d6), która wchłonie obrażenia. Osłona trwa do końca kolejnej tury właściciela ręki. Jeśli zostanie zniszczona, ręka wymagać będzie naprawy [4 godziny i części o koszcie 30 srebra]."
+        "Waga": "1 j."
       }
     },
     {
@@ -281,7 +285,7 @@
       "name": "Rozkładana Barykada",
       "page": 466,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: przedmiot magiczny Składniki: 4x żelazo, części (30 srebra), 1x Pył Magiczny Czas budowy: 2 godziny Waga: 5 j. Typ: Inne Efekt: Metalowe pudełko zapakowane metalowymi płytami. Za 0,5 tury można postawić ją na polu obok postaci i włączyć, by pudełko otworzyło się i utworzyło z płyt metalową osłonę. Rozłożona Barykada zmniejsza szansę na trafienie celu schowanego za nią przy pomocy strzałów i pocisków, które są wystrzelone w strefie zasłoniętej barykadą [strefa ochrony to stożek z linią środkową jako półprostą biegnącą od postaci przechodząca przez barykadę, kąty między tą półprostą, a bokami stożka wynoszą 45 stopni], o 15. Barykada zajmuje pole, przez co nikt nie może na nie wejść dopóki nie zostanie ona zniszczona lub ponownie złożona. Barykada posiada 20 punktów Życia i 5 punktów Pancerza. Jeśli barykada zostanie zniszczona, wymaga naprawy o koszcie części 1 srebrna moneta za każdy nadliczbowy punkt obrażeń i 1 godziny czasu, potrzebnego na jej zaaplikowanie.",
+      "text": "Metalowe pudełko zapakowane metalowymi płytami. Za 0,5 tury można postawić ją na polu obok postaci i włączyć, by pudełko otworzyło się i utworzyło z płyt metalową osłonę. Rozłożona Barykada zmniejsza szansę na trafienie celu schowanego za nią przy pomocy strzałów i pocisków, które są wystrzelone w strefie zasłoniętej barykadą [strefa ochrony to stożek z linią środkową jako półprostą biegnącą od postaci przechodząca przez barykadę, kąty między tą półprostą, a bokami stożka wynoszą 45 stopni], o 15.\n\nBarykada zajmuje pole, przez co nikt nie może na nie wejść dopóki nie zostanie ona zniszczona lub ponownie złożona.\n\nBarykada posiada 20 punktów Życia i 5 punktów Pancerza.\n\nJeśli barykada zostanie zniszczona, wymaga naprawy o koszcie części 1 srebrna moneta za każdy nadliczbowy punkt obrażeń i 1 godziny czasu, potrzebnego na jej zaaplikowanie.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
@@ -289,8 +293,7 @@
         "Składniki": "4x żelazo, części (30 srebra), 1x Pył Magiczny",
         "Czas budowy": "2 godziny",
         "Waga": "5 j.",
-        "Typ": "Inne",
-        "Efekt": "Metalowe pudełko zapakowane metalowymi płytami. Za 0,5 tury można postawić ją na polu obok postaci i włączyć, by pudełko otworzyło się i utworzyło z płyt metalową osłonę. Rozłożona Barykada zmniejsza szansę na trafienie celu schowanego za nią przy pomocy strzałów i pocisków, które są wystrzelone w strefie zasłoniętej barykadą [strefa ochrony to stożek z linią środkową jako półprostą biegnącą od postaci przechodząca przez barykadę, kąty między tą półprostą, a bokami stożka wynoszą 45 stopni], o 15. Barykada zajmuje pole, przez co nikt nie może na nie wejść dopóki nie zostanie ona zniszczona lub ponownie złożona. Barykada posiada 20 punktów Życia i 5 punktów Pancerza. Jeśli barykada zostanie zniszczona, wymaga naprawy o koszcie części 1 srebrna moneta za każdy nadliczbowy punkt obrażeń i 1 godziny czasu, potrzebnego na jej zaaplikowanie."
+        "Typ": "Inne"
       }
     },
     {
@@ -299,13 +302,13 @@
       "name": "Moduł Eureka",
       "page": 467,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: zwyczajny Składniki: 2x żelazo, 1x miedź, części (75 srebra) Waga: 0,5 j. Efekt (pasywny): Za każdym razem, gdy zdasz test na umiejętność podstawową, Wspomagacz Zwojów otrzymuje 1 ładunek. Uzupełnienie 1j. pyłu magicznego zapewnia 10 ładunków. Po 8 godzinach snu z nałożonym modułem, otrzymujesz 4 ładunki. Moduł ma pojemność 15 ładunków. Aby Moduł funkcjonował prawidłowo, musi zostać nałożony na głowę (jako część pancerza „głowa”, liczy się jako typ pancerza „płytowy”. Jeśli postać nie ma dostępu do tego typu pancerza, może go nosić zyskując karę -4 AGY). Może również być doczepiony do pancerza, co wymaga 1 sztuki żelaza oraz 15 minut czasu. Efekt (aktywny): Możesz zużyć 10 ładunków, by aktywować moduł, zapewniający bonus +15 do testów na Umiejętności Podstawowe, których bazą jest Inteligencja (INT). Bonus znika po 10 minutach.",
+      "text": "### Efekt (pasywny)\n\nZa każdym razem, gdy zdasz test na umiejętność podstawową, Wspomagacz Zwojów otrzymuje 1 ładunek. Uzupełnienie 1j. pyłu magicznego zapewnia 10 ładunków. Po 8 godzinach snu z nałożonym modułem, otrzymujesz 4 ładunki. Moduł ma pojemność 15 ładunków.\n\nAby Moduł funkcjonował prawidłowo, musi zostać nałożony na głowę (jako część pancerza „głowa”, liczy się jako typ pancerza „płytowy”. Jeśli postać nie ma dostępu do tego typu pancerza, może go nosić zyskując karę -4 AGY). Może również być doczepiony do pancerza, co wymaga 1 sztuki żelaza oraz 15 minut czasu.\n\n### Efekt (aktywny)\n\nMożesz zużyć 10 ładunków, by aktywować moduł, zapewniający bonus +15 do testów na Umiejętności Podstawowe, których bazą jest Inteligencja (INT). Bonus znika po 10 minutach.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
         "Klasa": "zwyczajny",
         "Składniki": "2x żelazo, 1x miedź, części (75 srebra)",
-        "Waga": "0,5 j. Efekt (pasywny): Za każdym razem, gdy zdasz test na umiejętność podstawową, Wspomagacz Zwojów otrzymuje 1 ładunek. Uzupełnienie 1j. pyłu magicznego zapewnia 10 ładunków. Po 8 godzinach snu z nałożonym modułem, otrzymujesz 4 ładunki. Moduł ma pojemność 15 ładunków. Aby Moduł funkcjonował prawidłowo, musi zostać nałożony na głowę (jako część pancerza „głowa”, liczy się jako typ pancerza „płytowy”. Jeśli postać nie ma dostępu do tego typu pancerza, może go nosić zyskując karę -4 AGY). Może również być doczepiony do pancerza, co wymaga 1 sztuki żelaza oraz 15 minut czasu. Efekt (aktywny): Możesz zużyć 10 ładunków, by aktywować moduł, zapewniający bonus +15 do testów na Umiejętności Podstawowe, których bazą jest Inteligencja (INT). Bonus znika po 10 minutach."
+        "Waga": "0,5 j."
       }
     },
     {
@@ -314,14 +317,14 @@
       "name": "Rakietowe Buty",
       "page": 467,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Klasa: przedmiot magiczny Składniki: 3x żelazo, 3x miedź, części (1 złota), 1x kryształ magiczny Waga: 0,5 j. Efekt (aktywny): Buty można aktywować (0,5 tury), aby wznosić się w powietrze. Postać może swobodnie przemieszczać się będąc w powietrzu (akcja „Ruch” o zasięgu 4). Będąc w powietrzu nie można wykonywać żadnych akcji ofensywnych. W pełni naładowane buty wystarczą na 30 minut lotu. Buty można naładować 1 kryształem magicznym (do pełna, 30 minut lotu), pyłem magicznym (1 pył zapewnia paliwa na 10 minut lotu) lub innym paliwem magicznym lub kopalnym, wedle uznania Mistrza Gry. Załadowanie dowolnego paliwa to akcja typu „Inne” trwająca 0,5 tury.",
+      "text": "Buty można aktywować (0,5 tury), aby wznosić się w powietrze. Postać może swobodnie przemieszczać się będąc w powietrzu (akcja „Ruch” o zasięgu 4). Będąc w powietrzu nie można wykonywać żadnych akcji ofensywnych. W pełni naładowane buty wystarczą na 30 minut lotu.\n\nButy można naładować 1 kryształem magicznym (do pełna, 30 minut lotu), pyłem magicznym (1 pył zapewnia paliwa na 10 minut lotu) lub innym paliwem magicznym lub kopalnym, wedle uznania Mistrza Gry. Załadowanie dowolnego paliwa to akcja typu „Inne” trwająca 0,5 tury.",
       "category": "technologia",
       "puCost": 1,
       "pageEnd": 468,
       "fields": {
         "Klasa": "przedmiot magiczny",
         "Składniki": "3x żelazo, 3x miedź, części (1 złota), 1x kryształ magiczny",
-        "Waga": "0,5 j. Efekt (aktywny): Buty można aktywować (0,5 tury), aby wznosić się w powietrze. Postać może swobodnie przemieszczać się będąc w powietrzu (akcja „Ruch” o zasięgu 4). Będąc w powietrzu nie można wykonywać żadnych akcji ofensywnych. W pełni naładowane buty wystarczą na 30 minut lotu. Buty można naładować 1 kryształem magicznym (do pełna, 30 minut lotu), pyłem magicznym (1 pył zapewnia paliwa na 10 minut lotu) lub innym paliwem magicznym lub kopalnym, wedle uznania Mistrza Gry. Załadowanie dowolnego paliwa to akcja typu „Inne” trwająca 0,5 tury."
+        "Waga": "0,5 j."
       }
     },
     {
@@ -330,7 +333,7 @@
       "name": "Tarcza Pola",
       "page": 467,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Pole Siłowe",
+      "text": "### Efekt (pasywny)\n\n- Pochłanianie mocy - po udanym bloku, Tarcza emanuje pochłoniętą Energią, zapewniając 3/+1 [[osłony|keyword:oslona]] użytkownikowi oraz +1 Odporności na magię do końca kolejnej tury.\n\n### Efekt (aktywny)\n\n- Pole Siłowe - możesz wytworzyć pole siłowe (pierścień 5x5, wycentrowany na użytkowniku), które będzie odpychać wszystkie istoty próbujące w nią wejść, jak i z niej wyjść. Istoty próbujące wejść lub wyjść z pola muszą zdać darmowy test na „Wytrzymałość – jeśli nie zdadzą, ich ruch zostaje przerwany. Pole utrzymuje się do końca kolejnej tury, lub do momentu zablokowania ruchów 3 istot – wówczas zostaje wyczerpane i zniszczone. Jeśli w momencie postawienia pola znajdują się tam istoty, wykonują one test od razu. Jeśli istota nie może zostać odepchnięta, otrzymuje 1d6+2 obrażeń [[prawdziwych|keyword:prawdziwe]]. Można użyć raz na 10 tur.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
@@ -342,8 +345,7 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii/Gniewu",
         "Czas trwania": "2 tury",
-        "Efekt (pasywny)": "- Szansa na blok: 15%\n- Pochłanianie mocy - po udanym bloku, Tarcza emanuje pochłoniętą Energią, zapewniając 3/+1 osłony użytkownikowi oraz +1 Odporności na magię do końca kolejnej tury.",
-        "Efekt (aktywny)": "- Pole Siłowe - możesz wytworzyć pole siłowe (pierścień 5x5, wycentrowany na użytkowniku), które będzie odpychać wszystkie istoty próbujące w nią wejść, jak i z niej wyjść. Istoty próbujące wejść lub wyjść z pola muszą zdać darmowy test na „Wytrzymałość – jeśli nie zdadzą, ich ruch zostaje przerwany. Pole utrzymuje się do końca kolejnej tury, lub do momentu zablokowania ruchów 3 istot – wówczas zostaje wyczerpane i zniszczone. Jeśli w momencie postawienia pola znajdują się tam istoty, wykonują one test od razu. Jeśli istota nie może zostać odepchnięta, otrzymuje 1d6+2 obrażeń prawdziwych. Można użyć raz na 10 tur."
+        "Szansa na blok": "15%"
       }
     },
     {
@@ -352,7 +354,7 @@
       "name": "Ostateczny Gnomi Scyzoryk",
       "page": 468,
       "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Efekt (pasywny):\n- Klucz Łukowy – podczas korzystania ze scyzoryka, posiadasz bonus +20 do Majsterkowania.\n- Młotek Kowalski – zyskujesz możliwość wykonywania metalowych, niemagicznych przedmiotów użytkowych, takich jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut.\n- Zestaw Jubilerski – zyskujesz możliwość wytworzenia Kryształu Magicznego z 3 j. pyłu magicznego. Otrzymujesz również bonus +20 do Rękodzielnictwa w przypadku prac jubilerskich.\n- Drapaczka do pleców – podrap się tam, gdzie Gnom nie sięga!\nEfekt (aktywny):\n- Goblińskie kable rozruchowe – możesz za 0,5 tury (akcja „inne”) wytworzyć wyładowanie, które może uruchomić różne mechanizmy, ale również pobudzić nieprzytomnego towarzysza. Użycie na nieprzytomnym celu, ustawia jego Życie na 1. Jeśli cel nie zostanie uzdrowiony za wartość, jakiej brakowało mu do 1 punktu Życia w przeciągu kolejnych 3 tur, Życie celu zostaje ustawione na 0.\n- Żyromatyczny Mikroregulator – pozwala na zmianę rozmiaru metalowego przedmiotu o maksymalnej wadze 0,5 j. od połowy do dwukrotności pierwotnego rozmiaru.\n- Kręci-cosik - możesz za 0,5 tury (akcja „inne”) aktywować Kręci-cosik, który zacznie wydawać dźwięki, oraz wibrować w celu rozproszenia przeciwników. Po aktywacji, wszyscy przeciwnicy na obszarze rozbłysku otrzymują karę -5 do kolejnej akcji. Do tego, może służyć jako małe wiertło lub korkociąg.",
+      "text": "### Efekt (pasywny)\n\n- Klucz Łukowy – podczas korzystania ze scyzoryka, posiadasz bonus +20 do Majsterkowania.\n- Młotek Kowalski – zyskujesz możliwość wykonywania metalowych, niemagicznych przedmiotów użytkowych, takich jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut.\n- Zestaw Jubilerski – zyskujesz możliwość wytworzenia Kryształu Magicznego z 3 j. pyłu magicznego. Otrzymujesz również bonus +20 do Rękodzielnictwa w przypadku prac jubilerskich.\n- Drapaczka do pleców – podrap się tam, gdzie Gnom nie sięga!\n\n### Efekt (aktywny)\n\n- Goblińskie kable rozruchowe – możesz za 0,5 tury (akcja „inne”) wytworzyć wyładowanie, które może uruchomić różne mechanizmy, ale również pobudzić nieprzytomnego towarzysza. Użycie na nieprzytomnym celu, ustawia jego Życie na 1. Jeśli cel nie zostanie uzdrowiony za wartość, jakiej brakowało mu do 1 punktu Życia w przeciągu kolejnych 3 tur, Życie celu zostaje ustawione na 0.\n- Żyromatyczny Mikroregulator – pozwala na zmianę rozmiaru metalowego przedmiotu o maksymalnej wadze 0,5 j. od połowy do dwukrotności pierwotnego rozmiaru.\n- Kręci-cosik - możesz za 0,5 tury (akcja „inne”) aktywować Kręci-cosik, który zacznie wydawać dźwięki, oraz wibrować w celu rozproszenia przeciwników. Po aktywacji, wszyscy przeciwnicy na obszarze rozbłysku otrzymują karę -5 do kolejnej akcji. Do tego, może służyć jako małe wiertło lub korkociąg.",
       "category": "technologia",
       "puCost": 1,
       "fields": {
@@ -393,7 +395,7 @@
       "name": "Niegodziwe narzędzia: Dwie tarcze sprawiedliwości",
       "page": 469,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń prawdziwych [Moc Święta] pod koniec jego tury. Tarcza podniesiona przez Tarczownika staje się bronią jednoręczną, która zadaje 1d4 + 1/20 SPT obrażeń. Możesz korzystać z dwóch tarcz, wówczas szansa na blok to średnia wartość bloku obu tarcz +5%. Przy trafionym ataku jedną z tarczy, możesz wykonać atak drugą z tarcz w ten sam cel.",
+      "text": "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta] pod koniec jego tury. Tarcza podniesiona przez Tarczownika staje się bronią jednoręczną, która zadaje 1d4 + 1/20 SPT obrażeń. Możesz korzystać z dwóch tarcz, wówczas szansa na blok to średnia wartość bloku obu tarcz +5%. Przy trafionym ataku jedną z tarczy, możesz wykonać atak drugą z tarcz w ten sam cel.",
       "circle": 1,
       "activation": "pasywna"
     },
@@ -403,7 +405,7 @@
       "name": "Niegodziwe narzędzia: Wielka Tarcza Opieki",
       "page": 469,
       "parentId": "abilitySchool:ksiega_tarczownika",
-      "text": "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń prawdziwych [Moc Święta] pod koniec jego tury. Jakakolwiek tarcza podniesiona przez Tarczownika zostaje świetliście rozszerzona, stając się bronią dwuręczną zadającą 1d6 + 1/20 SPT obrażeń. Szansa na paradę jest obliczana za pomocą średniej wartości Walki Wręcz (WS) i Ducha (SPT) [zamiast WS].",
+      "text": "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta] pod koniec jego tury. Jakakolwiek tarcza podniesiona przez Tarczownika zostaje świetliście rozszerzona, stając się bronią dwuręczną zadającą 1d6 + 1/20 SPT obrażeń. Szansa na paradę jest obliczana za pomocą średniej wartości Walki Wręcz (WS) i Ducha (SPT) [zamiast WS].",
       "circle": 1,
       "activation": "pasywna"
     },
@@ -782,7 +784,7 @@
       "name": "Poskromienie Wroga",
       "page": 474,
       "parentId": "abilitySchool:ksiega_harpunnika",
-      "text": "Harpunnik wykorzystuje swoją determinację, by zwiększyć obrażenia kolejnego ataku podstawowego jaki wyprowadzi z sukcesem we wroga. Koszt zdolności jest zależny od twojej klasy. Typ: wzmocnienie ataku Obrażenia: +1d4-1+1/20 PER Czas rzucania: darmowy Koszt: 3 Energii (Wojownik)/4 Energii (inna klasa) Szansa: pewne",
+      "text": "Harpunnik wykorzystuje swoją determinację, by zwiększyć obrażenia kolejnego ataku podstawowego jaki wyprowadzi z sukcesem we wroga. Koszt zdolności jest zależny od twojej klasy.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
@@ -799,13 +801,26 @@
       "name": "Rzut Harpunem",
       "page": 474,
       "parentId": "abilitySchool:ksiega_harpunnika",
-      "text": "Rzucasz swoim harpunem w cel. Zadajesz mu dotkliwe obrażenia przy trafieniu. Po trafieniu możesz zdecydować czy wyrywasz harpun z celu (zadaje dodatkowe obrażenia i wraca do twojej ręki), czy naprężasz łańcuch i ciągniesz przykuty cel w swoją stronę. Jeśli złapany cel chce wyrwać się z Harpuna, cel i postać wykonują test przeciwstawny na Siłę (d100+STR) – jeśli cel ma więcej stopni sukcesu, uwalnia się on z uścisku. Harpun pozostaje w celu do momentu wyrwania przez rzucającego lub do uwolnienia się przez cel. Cel nie może poruszać się w stronę przeciwną do rzucającego. Można wykonać akcje „przyciągania” 2 razy w ciągu tury. Akcja rzutu: Typ: strzał Obrażenia wstępne: równe obrażeniom Harpuna Czas rzucania: 0,5 tury Zasięg rzutu: 5+1/20 STR Koszt (baza): 1 Kondycji (wstępne) + 1 za każdy przeciwstawny rzut na utrzymanie celu Szansa na trafienie: 60+poziom Akcja wyrwania: Typ: Inne Obrażenia wyrwania: 1d4+1/20 STR [prawdziwe] Czas wyrywania: 0,5 tury Koszt (wyrwanie): 2 Gniewu, 1 Energii Szansa: 91% Akcja przyciągnięcia: Typ: Inne Zasięg przyciągnięcia: 1+1/20 STR Czas rzucania: 0,5 tury Koszt przyciągnięcia: brak Szansa: pewne",
+      "text": "Rzucasz swoim harpunem w cel. Zadajesz mu dotkliwe obrażenia przy trafieniu. Po trafieniu możesz zdecydować czy wyrywasz harpun z celu (zadaje dodatkowe obrażenia i wraca do twojej ręki), czy naprężasz łańcuch i ciągniesz przykuty cel w swoją stronę. Jeśli złapany cel chce wyrwać się z Harpuna, cel i postać wykonują test przeciwstawny na Siłę (d100+STR) – jeśli cel ma więcej stopni sukcesu, uwalnia się on z uścisku. Harpun pozostaje w celu do momentu wyrwania przez rzucającego lub do uwolnienia się przez cel. Cel nie może poruszać się w stronę przeciwną do rzucającego. Można wykonać akcje „przyciągania” 2 razy w ciągu tury.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "Inne Zasięg przyciągnięcia: 1+1/20 STR",
-        "Czas rzucania": "0,5 tury Koszt przyciągnięcia: brak",
-        "Szansa": "pewne"
+        "Typ (akcja rzutu)": "strzał",
+        "Obrażenia wstępne (akcja rzutu)": "równe obrażeniom Harpuna",
+        "Czas rzucania (akcja rzutu)": "0,5 tury",
+        "Zasięg rzutu (akcja rzutu)": "5+1/20 STR",
+        "Koszt (baza) (akcja rzutu)": "1 Kondycji (wstępne) + 1 za każdy przeciwstawny rzut na utrzymanie celu",
+        "Szansa na trafienie (akcja rzutu)": "60+poziom",
+        "Typ (akcja wyrwania)": "Inne",
+        "Obrażenia wyrwania (akcja wyrwania)": "1d4+1/20 STR [prawdziwe]",
+        "Czas wyrywania (akcja wyrwania)": "0,5 tury",
+        "Koszt (wyrwanie) (akcja wyrwania)": "2 Gniewu, 1 Energii",
+        "Szansa (akcja wyrwania)": "91%",
+        "Typ (akcja przyciągnięcia)": "Inne",
+        "Zasięg przyciągnięcia (akcja przyciągnięcia)": "1+1/20 STR",
+        "Czas rzucania (akcja przyciągnięcia)": "0,5 tury",
+        "Koszt przyciągnięcia (akcja przyciągnięcia)": "brak",
+        "Szansa (akcja przyciągnięcia)": "pewne"
       }
     },
     {
@@ -1351,7 +1366,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "wzmocnienie, osłona",
+        "Typ": "wzmocnienie, [[osłona|keyword:oslona]]",
         "Wartość osłony": "1d4+1/20 INT",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
@@ -1409,7 +1424,7 @@
       "name": "Nadciągająca Zagłada",
       "page": 482,
       "parentId": "abilitySchool:ksiega_dominacji",
-      "text": "Zsyłasz na wybraną istotę katastroficzne, przytłaczające wizje. Na początku swojej tury, otrzymuje 1+1/20 INT obrażeń prawdziwych. Ilość obrażeń zwiększa się o 1 z każdą kolejną instancją.",
+      "text": "Zsyłasz na wybraną istotę katastroficzne, przytłaczające wizje. Na początku swojej tury, otrzymuje 1+1/20 INT obrażeń [[prawdziwych|keyword:prawdziwe]]. Ilość obrażeń zwiększa się o 1 z każdą kolejną instancją.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {

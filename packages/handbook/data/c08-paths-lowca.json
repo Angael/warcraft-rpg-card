@@ -78,7 +78,7 @@
       "name": "+3 SPT, +1 Punkt Przeznaczenia",
       "page": 80,
       "parentId": "pathLevel:lowca:wybraniec_dzikich_ostepow:3",
-      "text": "+3 SPT, +1 Punkt Przeznaczenia",
+      "text": "+3 SPT, +1 [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]]",
       "classPathId": "classPath:lowca:wybraniec_dzikich_ostepow",
       "level": 3
     },
@@ -99,7 +99,7 @@
       "name": "Znaki na Niebie",
       "page": 80,
       "parentId": "pathLevel:lowca:wybraniec_dzikich_ostepow:6",
-      "text": "Twoja maksymalna Energia rośnie o 4, a szansa na sukces zdolności o 10.",
+      "text": "Twoja maksymalna [[Energia|keyword:energia]] rośnie o 4, a szansa na sukces zdolności o 10.",
       "classPathId": "classPath:lowca:wybraniec_dzikich_ostepow",
       "level": 6
     },
@@ -109,7 +109,7 @@
       "name": "Błogosławieństwo Bogini",
       "page": 80,
       "parentId": "pathLevel:lowca:wybraniec_dzikich_ostepow:6",
-      "text": "za każdy element pancerza typu „tkanina” na wyposażeniu otrzymujesz +1 STA i +1 SPT. Jeśli wszystkie elementy twojego pancerza są typu „tkanina”, twoje ataki i strzały podstawowe zadają dodatkowo +1/15 SPT obrażeń, a na początku każdej tury regenerujesz dodatkowy 1 punkt Energii.",
+      "text": "za każdy element [[pancerza|keyword:pancerz]] typu „tkanina” na wyposażeniu otrzymujesz +1 STA i +1 SPT. Jeśli wszystkie elementy twojego pancerza są typu „tkanina”, twoje ataki i [[strzały podstawowe|keyword:strzal_podstawowy]] zadają dodatkowo +1/15 SPT obrażeń, a na początku każdej tury regenerujesz dodatkowy 1 [[punkt Energii|keyword:energia]].",
       "classPathId": "classPath:lowca:wybraniec_dzikich_ostepow",
       "level": 6
     },
@@ -119,7 +119,7 @@
       "name": "Obrońca Natury",
       "page": 80,
       "parentId": "pathLevel:lowca:wybraniec_dzikich_ostepow:6",
-      "text": "zwiększa maksymalne Życie Twojego Towarzysza o 4+1/15 SPT, jak również zapewnia mu bonus +1 Odporności na Magię. Na poziomie 16-tym bonus do Odporności na Magię wzrasta do +2 (zamiast +1).",
+      "text": "zwiększa maksymalne [[Życie|keyword:zycie]] Towarzysza o 4+1/15 SPT, jak również zapewnia mu bonus +1 [[Odporności na Magię|keyword:odpornosc_na_magie]]. Na poziomie 16-tym bonus do Odporności na Magię wzrasta do +2 (zamiast +1).",
       "classPathId": "classPath:lowca:wybraniec_dzikich_ostepow",
       "level": 6
     },
@@ -150,7 +150,7 @@
       "name": "Księżycowe Strzały",
       "page": 80,
       "parentId": "pathLevel:lowca:wybraniec_dzikich_ostepow:11",
-      "text": "trafienie krytyczne strzału podstawowego daje możliwość rzucenia na cel „Księżycowego Ognia” jako darmowej akcji.",
+      "text": "[[trafienie krytyczne|keyword:trafienie_krytyczne]] [[strzału podstawowego|keyword:strzal_podstawowy]] daje możliwość rzucenia na cel „Księżycowego Ognia” jako darmowej akcji.",
       "classPathId": "classPath:lowca:wybraniec_dzikich_ostepow",
       "level": 11
     },
@@ -171,7 +171,7 @@
       "name": "Duch-Zwiadowca",
       "page": 80,
       "parentId": "pathLevel:lowca:wybraniec_dzikich_ostepow:16",
-      "text": "możesz przywołać Duchowego Zwiadowcę. Zdolność może być użyta nie częściej niż raz na godzinę. Jest to akcja typu przywołanie, o czasie rzucania 1 minuty, szansie pewnej. Duch utrzymuje się przez okres 10+1/2 SPT minut.",
+      "text": "możesz przywołać Duchowego Zwiadowcę. Zdolność może być użyta nie częściej niż raz na godzinę. Jest to akcja typu [[przywołanie|keyword:przywolanie]], o czasie rzucania 1 minuty, szansie pewnej. Duch utrzymuje się przez okres 10+1/2 SPT minut.",
       "classPathId": "classPath:lowca:wybraniec_dzikich_ostepow",
       "level": 16
     },
@@ -181,7 +181,7 @@
       "name": "Walący się Nieboskłon",
       "page": 80,
       "parentId": "pathLevel:lowca:wybraniec_dzikich_ostepow:16",
-      "text": "postać zyskuje zdolność „Spadające Gwiazdy” (jeśli ją posiada, refunduje 2 PU). Zdolność zyskuje słowo kluczowe „efekt powtórny (2)” [zamiast „ efekt powtóny (1)”], a jej obrażenia rosną o +1/20 PER. Jeśli twój Zwierzęcy Towarzysz znajduje się w obszarze „Spadających Gwiazd”, zyskuje bonus +1 do zadawanych obrażeń i regeneruje na koniec swojej tury 3+1/10 SPT punktów Życia.",
+      "text": "postać zyskuje zdolność „Spadające Gwiazdy” (jeśli ją posiada, refunduje 2 PU). Zdolność zyskuje słowo kluczowe „efekt powtórny (2)” [zamiast „ efekt powtóny (1)”], a jej obrażenia rosną o +1/20 PER. Jeśli twój Zwierzęcy Towarzysz znajduje się w obszarze „Spadających Gwiazd”, zyskuje bonus +1 do zadawanych obrażeń i regeneruje na koniec swojej tury 3+1/10 SPT punktów [[Życia|keyword:zycie]].",
       "classPathId": "classPath:lowca:wybraniec_dzikich_ostepow",
       "level": 16
     },
@@ -212,7 +212,7 @@
       "name": "Potęga Konstelacji",
       "page": 80,
       "parentId": "pathLevel:lowca:wybraniec_dzikich_ostepow:21",
-      "text": "szansa na trafienie krytyczne rośnie o 3 %. Twoje skuteczne ataki i strzały podstawowe [wykonano rzut na obrażenia] zapewniają Ci 1 ładunek Konstelacji. Możesz mieć maksymalnie 1+1/20 SPT ładunków. Kiedy wykonasz rzut na sukces zdolności w zakresie trafienia krytycznego, tracisz 1 ładunek, a zdolność ta zada obrażenia krytyczne. Jeśli była to zdolność lecząca, przywróci zamiast tego +1d4 punktów Życia. Ładunki utrzymują się do końca walki.",
+      "text": "szansa na trafienie krytyczne rośnie o 3 %. Twoje skuteczne ataki i [[strzały podstawowe|keyword:strzal_podstawowy]] [wykonano rzut na obrażenia] zapewniają Ci 1 ładunek Konstelacji. Możesz mieć maksymalnie 1+1/20 SPT ładunków. Kiedy wykonasz rzut na sukces zdolności w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]], tracisz 1 ładunek, a zdolność ta zada obrażenia krytyczne. Jeśli była to zdolność lecząca, przywróci zamiast tego +1d4 punktów [[Życia|keyword:zycie]]. Ładunki utrzymują się do końca walki.",
       "classPathId": "classPath:lowca:wybraniec_dzikich_ostepow",
       "level": 21
     },
@@ -352,7 +352,7 @@
       "name": "Pewna Ręka",
       "page": 81,
       "parentId": "pathLevel:lowca:lowca_grubego_zwierza:12",
-      "text": "maksymalnie 3 razy na dzień masz możliwość przerzucenia rzutu na atak lub strzał podstawowy, który jest wymierzony w cel duży lub większy [rzut na trafienie lub obrażenia]. Zwiększa szansę na trafienie krytyczne wobec celów dużych lub większych o 3%.",
+      "text": "maksymalnie 3 razy na dzień masz możliwość przerzucenia rzutu na atak lub [[strzał podstawowy|keyword:strzal_podstawowy]], który jest wymierzony w cel duży lub większy [rzut na trafienie lub obrażenia]. Zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wobec celów dużych lub większych o 3%.",
       "classPathId": "classPath:lowca:lowca_grubego_zwierza",
       "level": 12
     },
@@ -373,7 +373,7 @@
       "name": "Jak na strzelnicy",
       "page": 81,
       "parentId": "pathLevel:lowca:lowca_grubego_zwierza:16",
-      "text": "jeśli w promieniu 4 j. nie ma ani sojuszników ani wrogów, twoje strzały podstawowe z trzema (3) stopniami sukcesu odbijają się w innego (wybranego) wroga w promieniu 3 j. od pierwotnego celu [osobny rzut na trafienie drugiego celu].",
+      "text": "jeśli w promieniu 4 j. nie ma ani sojuszników ani wrogów, twoje [[strzały podstawowe|keyword:strzal_podstawowy]] z trzema (3) stopniami sukcesu odbijają się w innego (wybranego) wroga w promieniu 3 j. od pierwotnego celu [osobny rzut na trafienie drugiego celu].",
       "classPathId": "classPath:lowca:lowca_grubego_zwierza",
       "level": 16
     },
@@ -383,7 +383,7 @@
       "name": "Zabójcza Precyzja",
       "page": 81,
       "parentId": "pathLevel:lowca:lowca_grubego_zwierza:16",
-      "text": "ataki podstawowe zadają obrażenia zwiększone o 1/20 PER. Zwiększa bonus do trafienia krytycznego wobec dużych lub większych celów o dodatkowe 2%.",
+      "text": "[[ataki podstawowe|keyword:atak_podstawowy]] zadają obrażenia zwiększone o 1/20 PER. Zwiększa bonus do [[trafienia krytycznego|keyword:trafienie_krytyczne]] wobec dużych lub większych celów o dodatkowe 2%.",
       "classPathId": "classPath:lowca:lowca_grubego_zwierza",
       "level": 16
     },
@@ -393,7 +393,7 @@
       "name": "Pewne Oko",
       "page": 81,
       "parentId": "pathLevel:lowca:lowca_grubego_zwierza:16",
-      "text": "trafienie krytyczne strzału lub ataku podstawowego wyprowadzonego powoduje odnowienie 1 użycia „Pewnej Ręki”.",
+      "text": "[[trafienie krytyczne|keyword:trafienie_krytyczne]] [[strzału|keyword:strzal]] lub [[ataku podstawowego|keyword:atak_podstawowy]] wyprowadzonego powoduje odnowienie 1 użycia „Pewnej Ręki”.",
       "classPathId": "classPath:lowca:lowca_grubego_zwierza",
       "level": 16
     },
@@ -413,7 +413,7 @@
       "name": "Prosto w Czachę!",
       "page": 81,
       "parentId": "pathLevel:lowca:lowca_grubego_zwierza:22",
-      "text": "trafienia krytyczne twoich ataków i strzałów podstawowych wyprowadzonych z odległości nie większej niż 3+1/20 PER, zadają 200% obrażeń (zamiast 150%). Kiedy zadajesz obrażenia celowi bardzo dużemu lub większemu, wartość twoich obrażeń od ataków i strzałów podstawowych rośnie o 1.",
+      "text": "[[trafienia krytyczne|keyword:trafienie_krytyczne]] twoich ataków i strzałów podstawowych wyprowadzonych z odległości nie większej niż 3+1/20 PER, zadają 200% obrażeń (zamiast 150%). Kiedy zadajesz obrażenia celowi bardzo dużemu lub większemu, wartość twoich obrażeń od ataków i strzałów podstawowych rośnie o 1.",
       "classPathId": "classPath:lowca:lowca_grubego_zwierza",
       "level": 22
     },
@@ -514,7 +514,7 @@
       "name": "Adept jeździectwa",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:3",
-      "text": "zwiększa zasięg ruchu Towarzyszy o +1/+1/+2. Otrzymujesz dostęp do Księgi Manewrów Jeździeckich oraz umiejętność „Jeździectwo (1) i (2)”. Dodatkowo akcje ofensywne twoje i wierzchowca, nie wytrącają was już z równowagi, niwelując karę do waszych ataków w tej samej turze.",
+      "text": "zwiększa zasięg [[ruchu|keyword:ruch]] Towarzyszy o +1/+1/+2. Otrzymujesz dostęp do Księgi Manewrów Jeździeckich oraz umiejętność „Jeździectwo (1) i (2)”. Dodatkowo akcje ofensywne twoje i wierzchowca, nie wytrącają was już z równowagi, niwelując karę do waszych ataków w tej samej turze.",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 3
     },
@@ -535,7 +535,7 @@
       "name": "Zwierzęce Zmysły",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:7",
-      "text": "Zwierzęcy Towarzysz otrzymuje dodatkową akcję reakcji na turę. Zwiększa szansę na sukces akcji reakcji Towarzysza o 5.",
+      "text": "Zwierzęcy Towarzysz otrzymuje dodatkową akcję [[reakcji|keyword:reakcja]] na turę. Zwiększa szansę na sukces akcji reakcji Towarzysza o 5.",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 7
     },
@@ -545,7 +545,7 @@
       "name": "Dobrze wykarmiony",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:7",
-      "text": "Zwierzęcy Towarzysz zyskuje 1 z bonusów (zależnie od typu):\n- Ofensywny – odejście od wroga nie generuje już Ataków Okazji. Zwiększa obrażenia z akcji Szarża o 1, a szansę na jej sukces o dodatkowe 7.\n- Defensywny – zwiększa rozmiar do dużego. Życie zwiększa się jednak o +4 (zamiast +2). Zdolność „Ryk” zajmuje teraz 0,5 tury.\n- Przebiegły – strzały podstawowe istoty nakładają na wroga spowolnienie (1,1) [nie kumuluje się]. Znosi karę za strzał w zwarciu. Zwiększa zasięg strzału podstawowego Towarzysza o 2.",
+      "text": "Zwierzęcy Towarzysz zyskuje 1 z bonusów (zależnie od typu):\n- Ofensywny – odejście od wroga nie generuje już Ataków Okazji. Zwiększa obrażenia z akcji Szarża o 1, a szansę na jej sukces o dodatkowe 7.\n- Defensywny – zwiększa rozmiar do dużego. [[Życie|keyword:zycie]] zwiększa się jednak o +4 (zamiast +2). Zdolność „Ryk” zajmuje teraz 0,5 tury.\n- Przebiegły – [[strzały|keyword:strzal]] podstawowe istoty nakładają na wroga [[spowolnienie|keyword:spowolnienie_x_y]] (1,1) [nie kumuluje się]. Znosi karę za strzał w zwarciu. Zwiększa zasięg [[strzału podstawowego|keyword:strzal_podstawowy]] Towarzysza o 2.",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 7
     },
@@ -566,7 +566,7 @@
       "name": "Dotyk Przyjaciela",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:12",
-      "text": "zyskujesz zdolność leczenia swojego Towarzysza w walce. Jeśli znajdujesz się z nim w zwarciu, możesz użyć 0,5 tury, by przywrócić mu 1d6+1/20 CHA Życia. Akcja liczy się jako typ natychmiastowe i zużywa 3 punkty Energii. Dodatkowo otrzymujesz zdolność „Wylizanie Ran”.",
+      "text": "zyskujesz zdolność leczenia swojego Towarzysza w walce. Jeśli znajdujesz się z nim w zwarciu, możesz użyć 0,5 tury, by przywrócić mu 1d6+1/20 CHA [[Życia|keyword:zycie]]. Akcja liczy się jako typ natychmiastowe i zużywa 3 [[punkty Energii|keyword:energia]]. Dodatkowo otrzymujesz zdolność „Wylizanie Ran”.",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 12
     },
@@ -576,7 +576,7 @@
       "name": "Taktyka Walki Zaczepnej",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:12",
-      "text": "zadajesz dodatkowo 2 obrażeń więcej od ataku i strzału podstawowego przeciwko celom będącym pod wpływem spowolnienia, spętania, ogłuszenia lub strachu.",
+      "text": "zadajesz dodatkowo 2 obrażeń więcej od ataku i [[strzału podstawowego|keyword:strzal_podstawowy]] przeciwko celom będącym pod wpływem [[spowolnienia|keyword:spowolnienie_x_y]], [[spętania|keyword:spetanie]], [[ogłuszenia|keyword:ogluszenie_x]] lub [[strachu|keyword:strach_x]].",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 12
     },
@@ -597,7 +597,7 @@
       "name": "Padnij!",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:16",
-      "text": "kiedy masz otrzymać Atak, Strzał lub Pocisk, a Towarzysz znajduje się w odległości do 3 j. od Ciebie, może on zużyć swoją reakcję, by skoczyć [nie wywołując Ataków Okazji] na jedno z pól na trajektorii akcji ofensywnej [w przypadku Ataku, dowolne wolne pole przyległe zarówno do Ciebie i atakującego] i przyjąć obrażenia na siebie [przed redukcją przez pancerz].",
+      "text": "kiedy masz otrzymać Atak, [[Strzał|keyword:strzal]] lub Pocisk, a Towarzysz znajduje się w odległości do 3 j. od Ciebie, może on zużyć swoją [[reakcję|keyword:reakcja]], by skoczyć [nie wywołując Ataków Okazji] na jedno z pól na trajektorii akcji ofensywnej [w przypadku Ataku, dowolne wolne pole przyległe zarówno do Ciebie i atakującego] i przyjąć obrażenia na siebie [przed redukcją przez [[pancerz|keyword:pancerz]]].",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 16
     },
@@ -607,7 +607,7 @@
       "name": "Nie padaj!",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:16",
-      "text": "raz na godzinę, kiedy twój towarzysz ma spaść do poziomu poniżej 1 Życia [ale nie zginąć], możesz sprawić, by jego Życie zostało ustawione na 1d6.",
+      "text": "raz na godzinę, kiedy twój towarzysz ma spaść do poziomu poniżej 1 Życia [ale nie zginąć], możesz sprawić, by jego [[Życie|keyword:zycie]] zostało ustawione na 1d6.",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 16
     },
@@ -628,7 +628,7 @@
       "name": "Szybcy i krytyczni",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:22",
-      "text": "w pierwszych trzech (3) turach walki, szansa na trafienie krytyczne Twoja, jak również Zwierzęcego Towarzysza, rośnie o 5.",
+      "text": "w pierwszych trzech (3) turach walki, szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] Twoja, jak również Zwierzęcego Towarzysza, rośnie o 5.",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 22
     },
@@ -638,7 +638,7 @@
       "name": "Wezwanie Władcy",
       "page": 82,
       "parentId": "pathLevel:lowca:wladca_bestii:22",
-      "text": "wzywasz na pomoc w walce dzikie istoty. Na końcu następnej tury Łowcy na pole bitwy (10 j. od Łowcy) przybywa dwóch dodatkowych Zwierzęcych Towarzyszy (typów nieposiadanych przez Łowcę) [jednak z Życiem mniejszym o 3]. Istoty nie czerpią z wzmocnień zapewnianych przez zdolności pasywne ze Ścieżki, księgi „Władzy nad Zwierzętami” czy Talentów Łowcy. Istoty te pozostają do końca walki. Można użyć 2 razy dziennie (nie częściej niż raz na godzinę), jako pewnej akcji darmowej.",
+      "text": "wzywasz na pomoc w walce dzikie istoty. Na końcu następnej tury Łowcy na pole bitwy (10 j. od Łowcy) przybywa dwóch dodatkowych Zwierzęcych Towarzyszy (typów nieposiadanych przez Łowcę) [jednak z [[Życiem|keyword:zycie]] mniejszym o 3]. Istoty nie czerpią z wzmocnień zapewnianych przez zdolności pasywne ze Ścieżki, księgi „Władzy nad Zwierzętami” czy Talentów Łowcy. Istoty te pozostają do końca walki. Można użyć 2 razy dziennie (nie częściej niż raz na godzinę), jako pewnej akcji darmowej.",
       "classPathId": "classPath:lowca:wladca_bestii",
       "level": 22
     },
@@ -667,7 +667,7 @@
       "name": "Bliskozasięgowiec",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:1",
-      "text": "tracisz dostęp do Księgi Strzelectwa Łowcy, Otrzymujesz dostęp do 1wszego i 2-giego Kręgu Księgi Oręża Wojownika. Otrzymujesz zdolność „Triumf” z tej księgi, jak również zdolność „Gniew” z Księgi Furii Wojownika, nie tracisz jednak dostępu do Energii.",
+      "text": "tracisz dostęp do Księgi Strzelectwa Łowcy, Otrzymujesz dostęp do 1wszego i 2-giego Kręgu Księgi Oręża Wojownika. Otrzymujesz zdolność „Triumf” z tej księgi, jak również zdolność „Gniew” z Księgi Furii Wojownika, nie tracisz jednak dostępu do [[Energii|keyword:energia]].",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 1
     },
@@ -677,7 +677,7 @@
       "name": "Dosiadanie Przyjaciela",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:1",
-      "text": "zwiększa zasięg ruchu Towarzyszy o +1/+1/+2. Otrzymujesz dostęp do Księgi Manewrów Jeździeckich oraz umiejętność „Jeździectwo” (1) i (2). Szansa na trafienie towarzysza przez ataki i strzały wrogów jest zmniejszona a -15.",
+      "text": "zwiększa zasięg [[ruchu|keyword:ruch]] Towarzyszy o +1/+1/+2. Otrzymujesz dostęp do Księgi Manewrów Jeździeckich oraz umiejętność „Jeździectwo” (1) i (2). Szansa na trafienie towarzysza przez ataki i [[strzały|keyword:strzal]] wrogów jest zmniejszona a -15.",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 1
     },
@@ -707,7 +707,7 @@
       "name": "Kulbaka",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:3",
-      "text": "usuwa karę do szansy na Unik podczas dosiadania Towarzysza, a szanse na sukces reakcji Towarzysza zwiększają się o +5. Zwiększa Kondycję Towarzysza o 2.",
+      "text": "usuwa karę do szansy na [[Unik|skill:unik]] podczas dosiadania Towarzysza, a szanse na sukces [[reakcji|keyword:reakcja]] Towarzysza zwiększają się o +5. Zwiększa [[Kondycję|keyword:kondycja]] Towarzysza o 2.",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 3
     },
@@ -738,7 +738,7 @@
       "name": "Adept Broni Dwuręcznych",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:6",
-      "text": "jeśli korzystasz z broni dwuręcznej i dosiadasz wierzchowca, twój zasięg ataku podst. zwiększony jest o 1,5 j., a trafienia krytyczne zadają +1/20 STR obrażeń (mnoży się wraz z modyfikatorem).",
+      "text": "jeśli korzystasz z broni dwuręcznej i dosiadasz wierzchowca, twój zasięg ataku podst. zwiększony jest o 1,5 j., a [[trafienia krytyczne|keyword:trafienie_krytyczne]] zadają +1/20 STR obrażeń (mnoży się wraz z modyfikatorem).",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 6
     },
@@ -759,7 +759,7 @@
       "name": "Bolas",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:12",
-      "text": "raz na godzinę, jako darmową akcję typu strzał, możesz spowodować Spętanie przeciwnika w zasięgu do 6 j. Szansa akcji ofensywnych Jeźdźca, jak i Towarzysza wobec spętanych celów rosną o +10.",
+      "text": "raz na godzinę, jako darmową akcję typu [[strzał|keyword:strzal]], możesz spowodować Spętanie przeciwnika w zasięgu do 6 j. Szansa akcji ofensywnych Jeźdźca, jak i Towarzysza wobec [[spętanych|keyword:spetanie]] celów rosną o +10.",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 12
     },
@@ -769,7 +769,7 @@
       "name": "Przejmowanie Ciosu",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:12",
-      "text": "możesz przejąć obrażenia, które otrzymałby twój Towarzysz. Twój Towarzysz może przejąć obrażenia, które otrzymałby Jeździec. Każdy z tych efektów może aktywować się raz na godzinę. Wartości obrażeń liczą się przed redukcją przez Pancerz.",
+      "text": "możesz przejąć obrażenia, które otrzymałby twój Towarzysz. Twój Towarzysz może przejąć obrażenia, które otrzymałby Jeździec. Każdy z tych efektów może aktywować się raz na godzinę. Wartości obrażeń liczą się przed redukcją przez [[Pancerz|keyword:pancerz]].",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 12
     },
@@ -789,7 +789,7 @@
       "name": "Skok Gniewu",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:12",
-      "text": "raz na godzinę twój Towarzysz może wykonać skok lądując w maksymalnej odległości 4 j., zadając obrażenia natychmiastowe wrogom na obszarze rozbłysku wokół swojej nowej pozycji o wartości 1d8+1/20 CHA. Jest to pewna akcja typu translokacja, o czasie rzucania 1 tury i koszcie 3 Gniewu, która nie generuje ataków okazji.",
+      "text": "raz na godzinę twój Towarzysz może wykonać skok lądując w maksymalnej odległości 4 j., zadając obrażenia natychmiastowe wrogom na obszarze rozbłysku wokół swojej nowej pozycji o wartości 1d8+1/20 CHA. Jest to pewna akcja typu [[translokacja|keyword:translokacja]], o czasie rzucania 1 tury i koszcie 3 Gniewu, która nie generuje ataków okazji.",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 12
     },
@@ -810,7 +810,7 @@
       "name": "Jeździeckie Trafienia",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:17",
-      "text": "podczas „Szarży” lub „Biegu” Towarzysza, możesz wykonać jeden atak podstawowy w cel w zasięgu znajdujący się wzdłuż trasy tych akcji. Dodatkowo, tak wzmocniona „Szarża” lub „Bieg” nie wygeneruje ataków okazji. Efekt może się aktywować raz na godzinę.",
+      "text": "podczas „Szarży” lub „Biegu” Towarzysza, możesz wykonać jeden [[atak podstawowy|keyword:atak_podstawowy]] w cel w zasięgu znajdujący się wzdłuż trasy tych akcji. Dodatkowo, tak wzmocniona „Szarża” lub „Bieg” nie wygeneruje ataków okazji. Efekt może się aktywować raz na godzinę.",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 17
     },
@@ -841,7 +841,7 @@
       "name": "Grupowe Łowy",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:23",
-      "text": "kiedy dosiadasz Wierzchowca, „Okrzyk bitewny” zapewnia dodatkowo bonus do ruchu +1/+2/+3 na okres 1 tury.",
+      "text": "kiedy dosiadasz Wierzchowca, „Okrzyk bitewny” zapewnia dodatkowo bonus do [[ruchu|keyword:ruch]] +1/+2/+3 na okres 1 tury.",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 23
     },
@@ -851,7 +851,7 @@
       "name": "Nawałnica Grozy",
       "page": 83,
       "parentId": "pathLevel:lowca:jazda_partyzancka:23",
-      "text": "kiedy dosiadasz Wierzchowca, „Okrzyk bitewny” może wywołać u jednego celu w zasięgu test na Strach (10).",
+      "text": "kiedy dosiadasz Wierzchowca, „Okrzyk bitewny” może wywołać u jednego celu w zasięgu test na [[Strach|keyword:strach_x]] (10).",
       "classPathId": "classPath:lowca:jazda_partyzancka",
       "level": 23
     },
@@ -930,7 +930,7 @@
       "name": "Technologiczne Bronie",
       "page": 84,
       "parentId": "pathLevel:lowca:szalony_naukowiec:3",
-      "text": "możesz zmodyfikować posiadaną przez Ciebie broń, by jej przeliczniki obrażeń liczone były z INT, zamiast bazowej cechy. Koszt to 1 Punkt Przygotowania, 30 minut czasu i części mechanicznych warte 10 srebra. Tylko Szalony Naukowiec może korzystać z tej broni.",
+      "text": "możesz zmodyfikować posiadaną przez Ciebie broń, by jej przeliczniki obrażeń liczone były z INT, zamiast bazowej cechy. Koszt to 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], 30 minut czasu i części mechanicznych warte 10 srebra. Tylko Szalony Naukowiec może korzystać z tej broni.",
       "classPathId": "classPath:lowca:szalony_naukowiec",
       "level": 3
     },
@@ -940,7 +940,7 @@
       "name": "+1 Punkt Przygotowania",
       "page": 84,
       "parentId": "pathLevel:lowca:szalony_naukowiec:3",
-      "text": "+1 Punkt Przygotowania",
+      "text": "+1 [[Punkt Przygotowania|keyword:punkty_przygotowania]]",
       "classPathId": "classPath:lowca:szalony_naukowiec",
       "level": 3
     },
@@ -971,7 +971,7 @@
       "name": "Tasak oscylacyjny",
       "page": 84,
       "parentId": "pathLevel:lowca:szalony_naukowiec:8",
-      "text": "możesz zmodyfikować swoją broń do walki wręcz, by przechodziła przez wrogą ochronę. Możesz aktywować swoją broń (akcja darmowa), by zapewnić (w tej i 2 kolejnych turach) ignorowanie 2 Pancerza celu przez wyprowadzane w nią akcje typu „Atak”. Po użyciu modyfikację trzeba naładować i naprawić, co wymaga użycia 1 Punktu Przygotowania, składników o koszcie 3 srebra i 10 minut czasu.",
+      "text": "możesz zmodyfikować swoją broń do walki wręcz, by przechodziła przez wrogą [[ochronę|keyword:ochrona_x]]. Możesz aktywować swoją broń (akcja darmowa), by zapewnić (w tej i 2 kolejnych turach) ignorowanie 2 [[Pancerza|keyword:pancerz]] celu przez wyprowadzane w nią akcje typu „Atak”. Po użyciu modyfikację trzeba naładować i naprawić, co wymaga użycia 1 Punktu Przygotowania, składników o koszcie 3 srebra i 10 minut czasu.",
       "classPathId": "classPath:lowca:szalony_naukowiec",
       "level": 8
     },
@@ -992,7 +992,7 @@
       "name": "Eksperymenty biologiczne",
       "page": 84,
       "parentId": "pathLevel:lowca:szalony_naukowiec:14",
-      "text": "poznajesz wszystkie Ulepszenia typu Mutagen. Za każde znane Ci już Ulepszenie tego typu uzyskujesz 1 PU. Dodatkowo, możesz opracować specjalne mutageny, które będą działać na istoty humanoidalne. Za 1 Punkt Przygotowania i składniki warte 20 srebra, możesz przeprowadzić na chętnej lub unieruchomionej istocie rozumnej 20 minutową procedurę, która zapewni wybraną (przez Łowcę) mutację z tabeli (rzut na INT+20, jeśli nie zdasz: mutacja losowa zamiast wyboru).",
+      "text": "poznajesz wszystkie Ulepszenia typu Mutagen. Za każde znane Ci już Ulepszenie tego typu uzyskujesz 1 PU. Dodatkowo, możesz opracować specjalne mutageny, które będą działać na istoty humanoidalne. Za 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i składniki warte 20 srebra, możesz przeprowadzić na chętnej lub unieruchomionej istocie rozumnej 20 minutową procedurę, która zapewni wybraną (przez Łowcę) mutację z tabeli (rzut na INT+20, jeśli nie zdasz: mutacja losowa zamiast wyboru).",
       "classPathId": "classPath:lowca:szalony_naukowiec",
       "level": 14
     },
@@ -1012,7 +1012,7 @@
       "name": "Mechanika doskonała",
       "page": 84,
       "parentId": "pathLevel:lowca:szalony_naukowiec:14",
-      "text": "jeśli przynajmniej 4 z „Przełomowych Ulepszeń” na twoim Towarzyszu są możliwe do zdjęcia, Towarzysz zyskuje +1 Pancerza, +1 obrażeń ataku i strzału podst., a jego maksymalne Życie rośnie o +3.",
+      "text": "jeśli przynajmniej 4 z „Przełomowych Ulepszeń” na twoim Towarzyszu są możliwe do zdjęcia, Towarzysz zyskuje +1 [[Pancerza|keyword:pancerz]], +1 obrażeń ataku i [[strzału|keyword:strzal]] podst., a jego maksymalne [[Życie|keyword:zycie]] rośnie o +3.",
       "classPathId": "classPath:lowca:szalony_naukowiec",
       "level": 14
     },
@@ -1071,7 +1071,7 @@
       "name": "Zaciekłość",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:1",
-      "text": "otrzymujesz dostęp do zdolności Kręgu 1-wszego Wojownika. Otrzymujesz zdolność „Gniew” z Księgi Furii, nie tracisz jednak dostępu do Energii. Trafiony strzał podstawowy również generuje 1 punkt Gniewu. Możesz używać akcji „wzmocnienie ataku”, by wzmocnić swój kolejny strzał podstawowy wyprowadzany bronią miotaną.",
+      "text": "otrzymujesz dostęp do zdolności Kręgu 1-wszego Wojownika. Otrzymujesz zdolność „Gniew” z Księgi Furii, nie tracisz jednak dostępu do [[Energii|keyword:energia]]. Trafiony [[strzał podstawowy|keyword:strzal_podstawowy]] również generuje 1 punkt Gniewu. Możesz używać akcji „wzmocnienie ataku”, by wzmocnić swój kolejny [[strzał|keyword:strzal]] podstawowy wyprowadzany bronią miotaną.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 1
     },
@@ -1081,7 +1081,7 @@
       "name": "Elastyczna Taktyka",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:1",
-      "text": "zmiana broni jest akcją darmową, którą możesz wykonać maksymalnie trzy razy na turę. Kiedy wykonujesz w swojej turze strzał podstawowy bronią miotaną, możesz wykonać dodatkowy strzał jako akcję darmową.",
+      "text": "zmiana broni jest akcją darmową, którą możesz wykonać maksymalnie trzy razy na turę. Kiedy wykonujesz w swojej turze [[strzał podstawowy|keyword:strzal_podstawowy]] bronią miotaną, możesz wykonać dodatkowy [[strzał|keyword:strzal]] jako akcję darmową.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 1
     },
@@ -1132,7 +1132,7 @@
       "name": "Specjalizacja: Topory Miotane",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:3",
-      "text": "kiedy wykonujesz strzał podstawowy toporem, jego obrażenia penetrują dodatkowo 1 Pancerza.",
+      "text": "kiedy wykonujesz [[strzał podstawowy|keyword:strzal_podstawowy]] toporem, jego obrażenia penetrują dodatkowo 1 [[Pancerza|keyword:pancerz]].",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 3
     },
@@ -1142,7 +1142,7 @@
       "name": "Specjalizacja: Sztylety",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:3",
-      "text": "kiedy wykonujesz strzał podstawowy sztyletem, jego szansa na trafienie krytyczne jest większa o 5%.",
+      "text": "kiedy wykonujesz [[strzał podstawowy|keyword:strzal_podstawowy]] sztyletem, jego szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] jest większa o 5%.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 3
     },
@@ -1152,7 +1152,7 @@
       "name": "Specjalizacja: Oszczepy",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:3",
-      "text": "kiedy wykonujesz strzał podstawowy oszczepem, możesz zużyć 1 punkt Energii, by zwiększyć jego obrażenia o 1d4.",
+      "text": "kiedy wykonujesz [[strzał podstawowy|keyword:strzal_podstawowy]] oszczepem, możesz zużyć 1 [[punkt Energii|keyword:energia]], by zwiększyć jego obrażenia o 1d4.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 3
     },
@@ -1183,7 +1183,7 @@
       "name": "Mistrz Dwóch Broni",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:8",
-      "text": "jeśli korzystasz z dwóch broni jednoręcznych, możesz zwiększyć koszt „Ciosu Mangusty” o 2 Energii, by objął on ataki podstawowe obiema broniami.",
+      "text": "jeśli korzystasz z dwóch broni jednoręcznych, możesz zwiększyć koszt „Ciosu Mangusty” o 2 [[Energii|keyword:energia]], by objął on [[ataki podstawowe|keyword:atak_podstawowy]] obiema broniami.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 8
     },
@@ -1213,7 +1213,7 @@
       "name": "Zwinne Ruchy",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:8",
-      "text": "zmniejsza karę za strzał w zwarciu do -10.",
+      "text": "zmniejsza karę za [[strzał|keyword:strzal]] w zwarciu do -10.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 8
     },
@@ -1234,7 +1234,7 @@
       "name": "Gniewne Rzuty",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:13",
-      "text": "możesz wydać 2 punkt Gniewu, by zwiększyć obrażenia kolejnego strzału podstawowego przy pomocy broni miotanej o d6. Jest to pewna akcja darmowa, którą można wykonać raz na turę.",
+      "text": "możesz wydać 2 punkt Gniewu, by zwiększyć obrażenia kolejnego [[strzału podstawowego|keyword:strzal_podstawowy]] przy pomocy broni miotanej o d6. Jest to pewna akcja darmowa, którą można wykonać raz na turę.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 13
     },
@@ -1244,7 +1244,7 @@
       "name": "Prosto w pułapkę!",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:13",
-      "text": "kiedy wróg wejdzie w jedną z twoich pułapek i zostanie objęty jej efektem, możesz wykonać 1 atak lub strzał podstawowy (bronią miotaną) jako akcję darmową poza swoją turą. Dodatkowo umożliwia wymianę broni.",
+      "text": "kiedy wróg wejdzie w jedną z twoich pułapek i zostanie objęty jej efektem, możesz wykonać 1 atak lub [[strzał podstawowy|keyword:strzal_podstawowy]] (bronią miotaną) jako akcję darmową poza swoją turą. Dodatkowo umożliwia wymianę broni.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 13
     },
@@ -1265,7 +1265,7 @@
       "name": "Żyję Gniewem!",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:16",
-      "text": "otrzymujesz dostęp do 2-giego Kręgu Protekcji Wojownika. Otrzymujesz zdolność „Ostatni Bastion”. Jeśli twoje aktualne Życie wynosi mniej niż 1, wszystkie zadawane przez Ciebie obrażenia są zwiększone o 1. Zwiększa Próg Śmierci postaci o 5.",
+      "text": "otrzymujesz dostęp do 2-giego Kręgu Protekcji Wojownika. Otrzymujesz zdolność „Ostatni Bastion”. Jeśli twoje aktualne [[Życie|keyword:zycie]] wynosi mniej niż 1, wszystkie zadawane przez Ciebie obrażenia są zwiększone o 1. Zwiększa Próg Śmierci postaci o 5.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 16
     },
@@ -1275,7 +1275,7 @@
       "name": "Kat",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:16",
-      "text": "otrzymujesz dostęp do 2-giego Kręgu Oręża Wojownika. Otrzymujesz zdolność „Stan Bitewny”. Bonus do szansy na sukces reakcji, uderzeń i ataków podstawowych zapewniany przez ten stan wzrasta do +6 i zapewnia on również bonus do strzałów podstawowych bronią miotaną.",
+      "text": "otrzymujesz dostęp do 2-giego Kręgu Oręża Wojownika. Otrzymujesz zdolność „Stan Bitewny”. Bonus do szansy na sukces [[reakcji|keyword:reakcja]], uderzeń i ataków podstawowych zapewniany przez ten stan wzrasta do +6 i zapewnia on również bonus do strzałów podstawowych bronią miotaną.",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 16
     },
@@ -1295,7 +1295,7 @@
       "name": "Gilotyna",
       "page": 85,
       "parentId": "pathLevel:lowca:lowca_glow:22",
-      "text": "wyrzucasz w niebo masywne ostrze. Wybierasz obszar 2x1 j., na który ostrze to spadnie na początku twojej kolejnej tury. Użycie Gilotyny jest akcją typu „Inne” zajmującą 0,5 tury o szansie na sukces BS+MBB+10 i koszcie 4 punktów Energii. Przy trafieniu Gilotyna zadaje 2d8+1/10 STR obrażeń przebijających.",
+      "text": "wyrzucasz w niebo masywne ostrze. Wybierasz obszar 2x1 j., na który ostrze to spadnie na początku twojej kolejnej tury. Użycie Gilotyny jest akcją typu „Inne” zajmującą 0,5 tury o szansie na sukces BS+MBB+10 i koszcie 4 punktów [[Energii|keyword:energia]]. Przy trafieniu Gilotyna zadaje 2d8+1/10 STR obrażeń [[przebijających|keyword:przebijajace]].",
       "classPathId": "classPath:lowca:lowca_glow",
       "level": 22,
       "fields": {
@@ -1337,7 +1337,7 @@
       "name": "Łowy na demony",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:1",
-      "text": "Łowca zyskuje dostęp do Księgi Magii Chaosu, ale traci dostęp do pancerzy lekkich. Otrzymuje za darmo zdolność „Walka Oburącz” z tej księgi. Obejmuje ona również broń zasięgową, jednak darmowy strzał ma szansę na sukces zmniejszoną o 15. Kara niwelowana jest, gdy celem jest Demon.",
+      "text": "Łowca zyskuje dostęp do Księgi Magii Chaosu, ale traci dostęp do pancerzy lekkich. Otrzymuje za darmo zdolność „Walka Oburącz” z tej księgi. Obejmuje ona również broń zasięgową, jednak darmowy [[strzał|keyword:strzal]] ma szansę na sukces zmniejszoną o 15. Kara niwelowana jest, gdy celem jest Demon.",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 1
     },
@@ -1347,7 +1347,7 @@
       "name": "Spaczony towarzysz",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:1",
-      "text": "Zwierzęcy Towarzysz zyskuje demoniczne cechy pijąc krew demonów. Wybierz typ demona z tabeli, by towarzysz nabył jego cechy, zaczął liczyć się jako Demon, oraz stracił 4 maksymalnego Życia.",
+      "text": "Zwierzęcy Towarzysz zyskuje demoniczne cechy pijąc krew demonów. Wybierz typ demona z tabeli, by towarzysz nabył jego cechy, zaczął liczyć się jako Demon, oraz stracił 4 maksymalnego [[Życia|keyword:zycie]].",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 1
     },
@@ -1378,7 +1378,7 @@
       "name": "Strzały Wyrzeczeń",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:4",
-      "text": "otrzymujesz zdolność \"Ostrza Wyrzeczeń\". Dodatkowe obrażenia z \"Ostrzy Wyrzeczeń\" po użyciu zdolności obejmują również twój następny strzał podstawowy.",
+      "text": "otrzymujesz zdolność \"Ostrza Wyrzeczeń\". Dodatkowe obrażenia z \"Ostrzy Wyrzeczeń\" po użyciu zdolności obejmują również twój następny [[strzał podstawowy|keyword:strzal_podstawowy]].",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 4
     },
@@ -1426,7 +1426,7 @@
       "name": "Aspekt Piekłodzika",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:9",
-      "text": "twoje trafienia krytyczne ataku podstawowego [również zniweczone przez reakcje] stapiają duszę celu, zadając na początku jego tury 1d4+2 obrażeń przebijających [Fel] przez 2 kolejne tury.",
+      "text": "twoje [[trafienia krytyczne|keyword:trafienie_krytyczne]] [[ataku podstawowego|keyword:atak_podstawowy]] [również zniweczone przez [[reakcje|keyword:reakcja]]] stapiają duszę celu, zadając na początku jego tury 1d4+2 obrażeń [[przebijających|keyword:przebijajace]] [Fel] przez 2 kolejne tury.",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 9,
       "fields": {
@@ -1442,7 +1442,7 @@
       "name": "Aspekt Ogara Spaczenia",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:9",
-      "text": "zapewnia 2 Odporności na Magię tobie i towarzyszowi, a wasze skuteczne ataki i strzały podstawowe [wykonano rzut na obrażenia] spalają 1 Energii celu i zmniejszają szansę na sukces jego kolejnej zdolności o 5",
+      "text": "zapewnia 2 [[Odporności na Magię|keyword:odpornosc_na_magie]] tobie i towarzyszowi, a wasze skuteczne ataki i [[strzały podstawowe|keyword:strzal_podstawowy]] [wykonano rzut na obrażenia] spalają 1 [[Energii|keyword:energia]] celu i zmniejszają szansę na sukces jego kolejnej zdolności o 5",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 9,
       "fields": {
@@ -1458,7 +1458,7 @@
       "name": "Aspekt Bestii Spaczenia",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:9",
-      "text": "zwiększa obrażenia od zdolności typu “pocisk” o 1. Po wykonaniu takiej zdolności, kolejny atak/strzał podstawowy towarzysza zadaje dodatkowe 1 obrażeń.",
+      "text": "zwiększa obrażenia od zdolności typu “pocisk” o 1. Po wykonaniu takiej zdolności, kolejny atak/[[strzał podstawowy|keyword:strzal_podstawowy]] towarzysza zadaje dodatkowe 1 obrażeń.",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 9,
       "fields": {
@@ -1484,7 +1484,7 @@
       "name": "Demoniczne Oblicze",
       "page": 86,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:12",
-      "text": "siła demona w twoim wnętrzu zaczyna manifestować się w twoich cechach. z głowy wyrastają Ci rogi, kopyta zastępują stopy, a skrzydła wyrastają z twoim pleców. Możesz bezpiecznie szybować z wysokości, zasięg twoich skoków zwiększa się o 2, Kondycja o 1, oraz otrzymujesz bonus +10 do „Zastraszania i Przesłuchiwania”.",
+      "text": "siła demona w twoim wnętrzu zaczyna manifestować się w twoich cechach. z głowy wyrastają Ci rogi, kopyta zastępują stopy, a skrzydła wyrastają z twoim pleców. Możesz bezpiecznie szybować z wysokości, zasięg twoich skoków zwiększa się o 2, [[Kondycja|keyword:kondycja]] o 1, oraz otrzymujesz bonus +10 do „Zastraszania i Przesłuchiwania”.",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 12
     },
@@ -1530,7 +1530,7 @@
       "name": "Pieczęcie Łowne",
       "page": 87,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:16",
-      "text": "zyskujesz możliwość używania twoich pułapek w formie magicznej. Jest to zdolność natychmiastowa o zasięgu 8 j., nie wymagająca wcześniejszego przygotowania, kosztująca jednak 3 Energii. Tak postawiona pułapka pozostanie na polu do początku twojej następnej tury - wtedy samoistnie wybucha, obejmując swoim efektem obszar 3x3, wycentrowany na pułapce.",
+      "text": "zyskujesz możliwość używania twoich pułapek w formie magicznej. Jest to zdolność natychmiastowa o zasięgu 8 j., nie wymagająca wcześniejszego przygotowania, kosztująca jednak 3 [[Energii|keyword:energia]]. Tak postawiona pułapka pozostanie na polu do początku twojej następnej tury - wtedy samoistnie wybucha, obejmując swoim efektem obszar 3x3, wycentrowany na pułapce.",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 16
     },
@@ -1550,7 +1550,7 @@
       "name": "Forma Demona",
       "page": 87,
       "parentId": "pathLevel:lowca:demoniczny_tropiciel:22",
-      "text": "na 10 tur uwalniasz pełnię mocy swojego Demona. Twój Pancerz rośnie o 1, a koszt Energii twoich zdolności zmniejsza się o 1. Wejście w stan przywraca Ci 1+1/20 STA Życia. Zdolności można użyć raz na dzień. (dzieli czas odnowienia ze „Zwierzęcą Formą Demona”)",
+      "text": "na 10 tur uwalniasz pełnię mocy swojego Demona. Twój [[Pancerz|keyword:pancerz]] rośnie o 1, a koszt [[Energii|keyword:energia]] twoich zdolności zmniejsza się o 1. Wejście w stan przywraca Ci 1+1/20 STA [[Życia|keyword:zycie]]. Zdolności można użyć raz na dzień. (dzieli czas odnowienia ze „Zwierzęcą Formą Demona”)",
       "classPathId": "classPath:lowca:demoniczny_tropiciel",
       "level": 22,
       "fields": {
@@ -1601,7 +1601,7 @@
       "name": "Bicz tresera",
       "page": 88,
       "parentId": "pathLevel:lowca:treser_cyrkowy:1",
-      "text": "rozpoczynasz grę z Biczem Tresera [na potrzeby bonusów: przedmiot magiczny]. Jest on bronią jednoręczną, zadającą 1d6+1/20 CHA i mogącą wyprowadzać ataki na odległość 4 j., o ile między tobą i celem nie znajduje się żadna przeszkoda lub istota. Ataki biczem można używać w jednej turze obok innego ataku podstawowego. Jeśli zaatakujesz swojego towarzysza Biczem, poza obrażeniami, otrzyma on dodatkową turę po zakończeniu pierwszej (będzie mógł więc powtórzyć akcje, gdyż limit nie będzie obowiązywać). Bicz w ekwipunku [nawet jeśli nie jest noszony] zapewnia 3+1/4 poziomu PER.",
+      "text": "rozpoczynasz grę z Biczem Tresera [na potrzeby bonusów: przedmiot magiczny]. Jest on bronią jednoręczną, zadającą 1d6+1/20 CHA i mogącą wyprowadzać ataki na odległość 4 j., o ile między tobą i celem nie znajduje się żadna przeszkoda lub istota. Ataki biczem można używać w jednej turze obok innego [[ataku podstawowego|keyword:atak_podstawowy]]. Jeśli zaatakujesz swojego towarzysza Biczem, poza obrażeniami, otrzyma on dodatkową turę po zakończeniu pierwszej (będzie mógł więc powtórzyć akcje, gdyż limit nie będzie obowiązywać). Bicz w ekwipunku [nawet jeśli nie jest noszony] zapewnia 3+1/4 poziomu PER.",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 1
     },
@@ -1621,7 +1621,7 @@
       "name": "Akrobacje strzeleckie",
       "page": 88,
       "parentId": "pathLevel:lowca:treser_cyrkowy:3",
-      "text": "podczas strzału, możesz wykonać test na \"Akrobatykę\". Jeśli go zdasz, możesz przesunąć się o 1/20 AGY j., nie wywołując Ataku Okazji. Usuwa również karę do strzału podczas bycia Powalonym.",
+      "text": "podczas [[strzału|keyword:strzal]], możesz wykonać test na \"Akrobatykę\". Jeśli go zdasz, możesz przesunąć się o 1/20 AGY j., nie wywołując Ataku Okazji. Usuwa również karę do strzału podczas bycia Powalonym.",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 3
     },
@@ -1631,7 +1631,7 @@
       "name": "Gwiazda",
       "page": 88,
       "parentId": "pathLevel:lowca:treser_cyrkowy:3",
-      "text": "otrzymujesz zdolność \"Zaprzestanie Walki\". Możesz dopłacić 1 Kondycji, by szansa tej zdolności liczyła się z \"Akrobatyki\" zamiast \"Uniku\", nie była blokowana przez istoty duże lub mniejsze, oraz wyprowadzała w cele po drodze ataki podstawowe bez broni (1+1/20 STR).",
+      "text": "otrzymujesz zdolność \"Zaprzestanie Walki\". Możesz dopłacić 1 [[Kondycji|keyword:kondycja]], by szansa tej zdolności liczyła się z \"Akrobatyki\" zamiast \"Uniku\", nie była blokowana przez istoty duże lub mniejsze, oraz wyprowadzała w cele po drodze [[ataki podstawowe|keyword:atak_podstawowy]] bez broni (1+1/20 STR).",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 3
     },
@@ -1641,7 +1641,7 @@
       "name": "Trampolina",
       "page": 88,
       "parentId": "pathLevel:lowca:treser_cyrkowy:3",
-      "text": "umieszczasz na polu pułapkę [0,5 tury, pewna akcja typu \"pułapka\", zasięg 1,5 j.] która aktywuje się, powodując przerwanie ruchu i natychmiastowy skok w kierunku ruchu, o długości 4 j. i wysokości 3 j. po czym cel musi zdać darmowy test na \"Akrobatykę\", albo zostanie powalony. Będąc świadomym pułapki, można jej użyć do wykonania akcji Skok, o zasięgach zwiększonych o powyższe wartości. Rzut taką pułapką w pole zajęte przez istotę nie jest możliwy. Wykonanie trampoliny zajmuje 15 minut, a waży ona 0,5 j.",
+      "text": "umieszczasz na polu pułapkę [0,5 tury, pewna akcja typu \"pułapka\", zasięg 1,5 j.] która aktywuje się, powodując przerwanie [[ruchu|keyword:ruch]] i natychmiastowy skok w kierunku ruchu, o długości 4 j. i wysokości 3 j. po czym cel musi zdać darmowy test na \"Akrobatykę\", albo zostanie powalony. Będąc świadomym pułapki, można jej użyć do wykonania akcji Skok, o zasięgach zwiększonych o powyższe wartości. Rzut taką pułapką w pole zajęte przez istotę nie jest możliwy. Wykonanie trampoliny zajmuje 15 minut, a waży ona 0,5 j.",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 3
     },
@@ -1651,7 +1651,7 @@
       "name": "Mistrzostwo Żonglowania",
       "page": 88,
       "parentId": "pathLevel:lowca:treser_cyrkowy:3",
-      "text": "szansa na sukces „Kuglarstwa” w celu żonglowania wzrasta o +10, a pewna porażka zachodzi dopiero na rzutach w przedziale 95-100. Możesz poświęcić 0,5 tury, by wyjąć ze swojego ekwipunku do 5 przedmiotów i zacząć nimi żonglować. W kolejnych turach możesz rzucić tymi przedmiotami, jako szansę na trafienie traktując szansę na „Kuglarstwo” – rzut taki jest akcją darmową, jaką możesz wykonać 2 razy w ciągu tury. Póki żonglujesz, szansa na sukces wszystkich innych akcji (nie licząc reakcji) spada o 25, a zasięg ruchów spada o -1/-2/-2 (jeśli przebywasz na monocyklu, kara do ruchu nie obowiązuje).",
+      "text": "szansa na sukces „Kuglarstwa” w celu żonglowania wzrasta o +10, a pewna porażka zachodzi dopiero na rzutach w przedziale 95-100. Możesz poświęcić 0,5 tury, by wyjąć ze swojego ekwipunku do 5 przedmiotów i zacząć nimi żonglować. W kolejnych turach możesz rzucić tymi przedmiotami, jako szansę na trafienie traktując szansę na „Kuglarstwo” – rzut taki jest akcją darmową, jaką możesz wykonać 2 razy w ciągu tury. Póki żonglujesz, szansa na sukces wszystkich innych akcji (nie licząc [[reakcji|keyword:reakcja]]) spada o 25, a zasięg ruchów spada o -1/-2/-2 (jeśli przebywasz na monocyklu, kara do [[ruchu|keyword:ruch]] nie obowiązuje).",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 3
     },
@@ -1672,7 +1672,7 @@
       "name": "Skok przez ogniste koło",
       "page": 88,
       "parentId": "pathLevel:lowca:treser_cyrkowy:3",
-      "text": "możesz wykorzystać 0,5 tury swoje oraz 1 turę towarzysza, by rzucić płonącym kołem w przeciwnika, a towarzysz do niego doskoczył, wykonując Szarżę niemożliwą do zniweczenia reakcją, bez wywoływania Ataków Okazji oraz nie będąc blokowanym przez inne jednostki. Płonące koło wywołuje efekt zdolności \"Ogniokół\" z księgi Ognia Szamana nie wymagający podtrzymywania, zadając obrażenia 1d8+2. Jest to akcja \"inne\", o szansie równej \"Kuglarstwo\" + 10 i zasięgu równemu zasięgowi rzutu postaci. Niepowodzenie w użyciu zdolności nie wywołuje Ogniokołu, a Szarża Towarzysza dalej się odbywa, jednak można ją zniweczyć reakcją. Koło waży 0,1 j., oraz wymaga źródła zapłonu w ekwipunku. Jeśli nie masz koła, znajdujesz je – szczęśliwy zbieg okoliczności!",
+      "text": "możesz wykorzystać 0,5 tury swoje oraz 1 turę towarzysza, by rzucić płonącym kołem w przeciwnika, a towarzysz do niego doskoczył, wykonując Szarżę niemożliwą do zniweczenia [[reakcją|keyword:reakcja]], bez wywoływania Ataków Okazji oraz nie będąc blokowanym przez inne jednostki. Płonące koło wywołuje efekt zdolności \"Ogniokół\" z księgi Ognia Szamana nie wymagający podtrzymywania, zadając obrażenia 1d8+2. Jest to akcja \"inne\", o szansie równej \"Kuglarstwo\" + 10 i zasięgu równemu zasięgowi rzutu postaci. Niepowodzenie w użyciu zdolności nie wywołuje Ogniokołu, a Szarża Towarzysza dalej się odbywa, jednak można ją zniweczyć reakcją. Koło waży 0,1 j., oraz wymaga źródła zapłonu w ekwipunku. Jeśli nie masz koła, znajdujesz je – szczęśliwy zbieg okoliczności!",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 3
     },
@@ -1682,7 +1682,7 @@
       "name": "Zwierzak na piłce",
       "page": 89,
       "parentId": "pathLevel:lowca:treser_cyrkowy:3",
-      "text": "za 0,5 tury twój Towarzysz może wsiąść na piłkę i móc wykonać do końca obecnej tury darmową akcję „Ruch”. Bycie na piłce wiąże się też z koniecznością wykonania przynajmniej raz w turze akcji „Ruch” lub „Bieg” – jeśli warunek ten nie zostanie spełniony, Towarzysz spada i zostaje powalony. Będąc na piłce Towarzysz zyskuje liczne bonusy: +1/+3/+3 do zasięgu ruchów, jego ruchy nie generują Ataków okazji, +10 Odwagi, oraz może wykonać 1 darmową reakcję „Unik” raz na kolejkę inicjatywy. Wykonanie „Szarży” powoduje skok z piłki (piłka zostaje w miejscu gdzie przed Szarżą był Towarzysz). Jeśli nie masz piłki, znajdujesz jedną – szczęście Cię nie opuszcza!",
+      "text": "za 0,5 tury twój Towarzysz może wsiąść na piłkę i móc wykonać do końca obecnej tury darmową akcję „Ruch”. Bycie na piłce wiąże się też z koniecznością wykonania przynajmniej raz w turze akcji „Ruch” lub „Bieg” – jeśli warunek ten nie zostanie spełniony, Towarzysz spada i zostaje powalony. Będąc na piłce Towarzysz zyskuje liczne bonusy: +1/+3/+3 do zasięgu ruchów, jego ruchy nie generują Ataków okazji, +10 Odwagi, oraz może wykonać 1 darmową [[reakcję|keyword:reakcja]] „Unik” raz na kolejkę inicjatywy. Wykonanie „Szarży” powoduje skok z piłki (piłka zostaje w miejscu gdzie przed Szarżą był Towarzysz). Jeśli nie masz piłki, znajdujesz jedną – szczęście Cię nie opuszcza!",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 3
     },
@@ -1692,7 +1692,7 @@
       "name": "Sprawne Smaganie [“Mistrz Przetrwania”]",
       "page": 89,
       "parentId": "pathLevel:lowca:treser_cyrkowy:10",
-      "text": "na początku walki wyznaczasz cel. Po wyprowadzeniu w niego pierwszego strzału podstawowego w zakresie krytycznym, otrzymujesz 0,5 tury w tej turze. Możesz wybrać kolejny cel po aktywacji efektu, lub gdy cel zostanie nieprzytomny/martwy. Można wybrać maksymalnie 3+1/10 CHA celów dziennie.",
+      "text": "na początku walki wyznaczasz cel. Po wyprowadzeniu w niego pierwszego [[strzału podstawowego|keyword:strzal_podstawowy]] w zakresie krytycznym, otrzymujesz 0,5 tury w tej turze. Możesz wybrać kolejny cel po aktywacji efektu, lub gdy cel zostanie nieprzytomny/martwy. Można wybrać maksymalnie 3+1/10 CHA celów dziennie.",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 10
     },
@@ -1702,7 +1702,7 @@
       "name": "Zwierzę na pokaz [“Władca Bestii”]",
       "page": 89,
       "parentId": "pathLevel:lowca:treser_cyrkowy:10",
-      "text": "otrzymujesz +4 CHA. Wykonanie \"Triku\" lub \"Sztuczki\" przez Towarzysza powoduje utratę 1 reakcji w tej turze (lub kolejnej, jeśli istota nie ma reakcji) u wszystkich wrogów w zasięgu 1+1/20 CHA od towarzysza. Zmniejsza obrażenia od Bicza na Towarzyszu o 1/20 CHA.",
+      "text": "otrzymujesz +4 CHA. Wykonanie \"Triku\" lub \"Sztuczki\" przez Towarzysza powoduje utratę 1 [[reakcji|keyword:reakcja]] w tej turze (lub kolejnej, jeśli istota nie ma reakcji) u wszystkich wrogów w zasięgu 1+1/20 CHA od towarzysza. Zmniejsza obrażenia od Bicza na Towarzyszu o 1/20 CHA.",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 10
     },
@@ -1722,7 +1722,7 @@
       "name": "Zawinięcie",
       "page": 89,
       "parentId": "pathLevel:lowca:treser_cyrkowy:7",
-      "text": "sukces Parady podczas korzystania z Bicza umożliwia darmowe użycie akcji „Rozbrojenie”. Efekt może aktywować się raz na 4 tury, maksymalnie 1+1/20 CHA razy dziennie.",
+      "text": "sukces [[Parady|skill:parada]] podczas korzystania z Bicza umożliwia darmowe użycie akcji „Rozbrojenie”. Efekt może aktywować się raz na 4 tury, maksymalnie 1+1/20 CHA razy dziennie.",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 7
     },
@@ -1752,7 +1752,7 @@
       "name": "Jak w jabłko na głowie [“Strzelec Wyborowy”]",
       "page": 89,
       "parentId": "pathLevel:lowca:treser_cyrkowy:10",
-      "text": "na początku walki wyznaczasz cel. Po wyprowadzeniu w niego pierwszego strzału podstawowego w zakresie krytycznym, otrzymujesz 0,5 tury w tej turze. Możesz wybrać kolejny cel po aktywacji efektu, lub gdy cel zostanie nieprzytomny/martwy. Można wybrać maksymalnie 3+1/10 CHA celów dziennie.",
+      "text": "na początku walki wyznaczasz cel. Po wyprowadzeniu w niego pierwszego [[strzału podstawowego|keyword:strzal_podstawowy]] w zakresie krytycznym, otrzymujesz 0,5 tury w tej turze. Możesz wybrać kolejny cel po aktywacji efektu, lub gdy cel zostanie nieprzytomny/martwy. Można wybrać maksymalnie 3+1/10 CHA celów dziennie.",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 10
     },
@@ -1823,7 +1823,7 @@
       "name": "Przedstawienie musi trwać!",
       "page": 89,
       "parentId": "pathLevel:lowca:treser_cyrkowy:23",
-      "text": "jeśli miałbyś stracić przytomność [ale nie umrzeć], możesz zużyć 1 Punkt Przygotowania, by ustawić swoje Życie na 1.",
+      "text": "jeśli miałbyś stracić przytomność [ale nie umrzeć], możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by ustawić swoje [[Życie|keyword:zycie]] na 1.",
       "classPathId": "classPath:lowca:treser_cyrkowy",
       "level": 23
     },

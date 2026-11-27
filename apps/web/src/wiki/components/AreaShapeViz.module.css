@@ -1,0 +1,79 @@
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--wk-line);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 200px;
+  max-width: 260px;
+}
+
+.title {
+  font-weight: 700;
+  color: var(--wk-ink);
+}
+
+.note {
+  font-size: 0.82rem;
+  color: var(--wk-muted);
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--wk-ink-soft);
+}
+
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  vertical-align: -1px;
+  margin-right: 4px;
+}
+
+.grid {
+  --cell: clamp(14px, 4vw, 24px);
+  display: grid;
+  gap: 1px;
+  padding: 1px;
+  background: var(--wk-line);
+  border-radius: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  background: rgba(255, 250, 238, 0.9);
+}
+
+.hit,
+.hitSw {
+  background: rgba(196, 64, 40, 0.55);
+}
+
+.caster,
+.casterSw {
+  background: #2f5d8a;
+}
+
+.center {
+  box-shadow: inset 0 0 0 2px #2f5d8a;
+}
+
+.centerSw {
+  box-shadow: inset 0 0 0 2px #2f5d8a;
+}

@@ -124,7 +124,7 @@
       "kind": "table",
       "name": "Tabela Ukrycia",
       "page": 516,
-      "text": "Wykonywanie akcji reakcji względem akcji ofensywnych wyprowadzanych przez Ukryty dla Ciebie cel ma karę do sukcesu o wartości -20. Odległość 4 j. od istoty sprawia, że wykonać ona może darmowy rzut na Spostrzegawczość w celu wykrycia. Odległość 2 j. od istoty sprawia, że automatycznie zostajesz dla niej ujawniony (chyba, że między wami znajduje się przeszkoda). Ukrycie magiczne pozwala na negację efektów wykrycia (zarówno darmowego rzutu z 4 j. jak i automatycznego wykrycia z 2 j.).",
+      "text": "Wykonywanie akcji reakcji względem akcji ofensywnych wyprowadzanych przez Ukryty dla Ciebie cel ma karę do sukcesu o wartości -20. Odległość 4 j. od istoty sprawia, że wykonać ona może darmowy rzut na [[Spostrzegawczość|skill:spostrzegawczosc]] w celu wykrycia. Odległość 2 j. od istoty sprawia, że automatycznie zostajesz dla niej ujawniony (chyba, że między wami znajduje się przeszkoda). [[Ukrycie magiczne|skill:ukrycie]] pozwala na negację efektów wykrycia (zarówno darmowego rzutu z 4 j. jak i automatycznego wykrycia z 2 j.).",
       "columns": [
         "W ukryciu można",
         "Sytuacje, które spowodują wyjście z Ukrycia"
@@ -346,7 +346,7 @@
       "kind": "table",
       "name": "Tabela Widzenia w Ciemności",
       "page": 522,
-      "text": "Istoty nie widzące w ciemnościach, standardowo widzą na odległość do 5 j. w półmroku (zależnie od różnych czynników jak jasność księżyca czy świec). W całkowitej ciemności nie widzą nic. Obiekty w ciemnościach liczą się jak posiadające Ukrycie wobec obserwatora (i dopóki nie wyjdą z ciemności, pozostają w tym stanie).",
+      "text": "Istoty nie widzące w ciemnościach, standardowo widzą na odległość do 5 j. w półmroku (zależnie od różnych czynników jak jasność księżyca czy świec). W całkowitej ciemności nie widzą nic. Obiekty w ciemnościach liczą się jak posiadające [[Ukrycie|skill:ukrycie]] wobec obserwatora (i dopóki nie wyjdą z ciemności, pozostają w tym stanie).",
       "columns": [
         "Rasa",
         "Umiejętność widzenia w ciemności",
@@ -608,7 +608,7 @@
       "kind": "supplement",
       "name": "Forma Ognistej Wiwerny",
       "page": 524,
-      "text": "Życie: forma bazowa +4\nRuch: +1/+1/+3\nObrażenia (zwarcie): 1d10+1/15 AGY + 1/15 INT\nDodatkowy Pancerz: +3\nKoncentracja: +20%\nWytrzymałość: +10%\nUwaga: Można wykonywać jedynie zdolności typu Dzikość. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n- Istota bardzo duża [3x3 j.]\n- Odporność na: „Spętanie”\n- Aura gorąca – wszystkie istoty sprzymierzone z Druidem w promieniu do 2 j., zyskują odporność na spętanie.\n- Lot – poza walką, Druid w tej formie może swobodnie latać w przestworzach. W walce, istota nie generuje ataków okazji, kiedy opuszcza strefę kontroli wroga.\n- Wzmocnienie Płomieni – podnosi obrażenia zapewniane przez Płomienne Formy do 3 punktów."
+      "text": "Życie: forma bazowa +4\nRuch: +1/+1/+3\nObrażenia (zwarcie): 1d10+1/15 AGY + 1/15 INT\nDodatkowy Pancerz: +3\nKoncentracja: +20%\nWytrzymałość: +10%\nUwaga: Można wykonywać jedynie zdolności typu Dzikość. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n- Istota bardzo duża [3x3 j.]\n- Odporność na: „Spętanie”\n- Aura gorąca – wszystkie istoty sprzymierzone z Druidem w promieniu do 2 j., zyskują odporność na [[spętanie|keyword:spetanie]].\n- Lot – poza walką, Druid w tej formie może swobodnie latać w przestworzach. W walce, istota nie generuje ataków okazji, kiedy opuszcza strefę kontroli wroga.\n- Wzmocnienie Płomieni – podnosi obrażenia zapewniane przez Płomienne Formy do 3 punktów."
     },
     {
       "id": "supplement:forma_drzewca",
@@ -622,7 +622,7 @@
       "kind": "creature",
       "name": "Nowonarodzony Murlok",
       "page": 524,
-      "text": "Życie: 10 [istota mała]\nPancerz: 1\nZasięg Ruchu: 3/5/8 [bonus do obrażeń Szarży: +1]\nSzansa na kryt: 14%\nReakcje: Unik 32%, Parada 20%, Konc. 19%, Spost. 14%, Ukryc. 30%, Odwaga 32%\nUnik (1), Ukrycie (1), Pływanie (3)\n„Jak Murlok w wodzie” – Zwiększa zasięg ruchu w wodzie o +1/+1/+3. Murlok może swobodnie oddychać pod wodą, tak samo jak na lądzie.\nAtak podstawowy (szturchnięcie): 1d6+1 obrażeń (28%)\nStrzał podstawowy (rzut kamyczkiem): 1d4+1 obrażeń (28%)\n„Śluz” – kiedy Murlok otrzymuje obrażenia [nie w czasie], istoty wokół niego zostają spowolnione [1,1]. Efekt ten nie kumuluje się.\nCzarujące dziecko – kiedy Nowonarodzony Murlok znajduje się przy swoim rodzicu, kiedy ten wykonuje testy na „Blefowanie”, lub inny z sojuszników wykonuje test w obecności i nowonarodzonego i Murloka rodzica (Rodzic pomaga podczas rozmów), Nowonarodzony zapewnia bonus +10 do szansy na sukces tego rzutu.",
+      "text": "Życie: 10 [istota mała]\nPancerz: 1\nZasięg Ruchu: 3/5/8 [bonus do obrażeń [[Szarży|rule:szarza]]: +1]\nSzansa na kryt: 14%\nReakcje: Unik 32%, Parada 20%, Konc. 19%, Spost. 14%, Ukryc. 30%, Odwaga 32%\nUnik (1), Ukrycie (1), Pływanie (3)\n„Jak Murlok w wodzie” – Zwiększa zasięg ruchu w wodzie o +1/+1/+3. Murlok może swobodnie oddychać pod wodą, tak samo jak na lądzie.\nAtak podstawowy (szturchnięcie): 1d6+1 obrażeń (28%)\nStrzał podstawowy (rzut kamyczkiem): 1d4+1 obrażeń (28%)\n„Śluz” – kiedy Murlok otrzymuje obrażenia [nie w czasie], istoty wokół niego zostają [[spowolnione|keyword:spowolnienie_x_y]] [1,1]. Efekt ten nie kumuluje się.\nCzarujące dziecko – kiedy Nowonarodzony Murlok znajduje się przy swoim rodzicu, kiedy ten wykonuje testy na „Blefowanie”, lub inny z sojuszników wykonuje test w obecności i nowonarodzonego i Murloka rodzica (Rodzic pomaga podczas rozmów), Nowonarodzony zapewnia bonus +10 do szansy na sukces tego rzutu.",
       "stats": {
         "WS": "18",
         "BS": "18",
@@ -1004,7 +1004,7 @@
       "name": "Rozżarzone Kroki",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Buty przepełnione są mocą. Osoba nosząca buty staje się odporna na spowolnienie. Dodatkowo, buty posiadają 5 ładunków. Jako akcję darmową, noszący może zużyć 2 ładunki, by zdjąć z siebie efekty Spętania. Może również [akcja darmowa] zużyć 4 ładunki, by zdjąć z siebie i sojuszników w promieniu do 6 j. wszystkie efekty spowolnienia i spętania.",
+      "text": "Buty przepełnione są mocą. Osoba nosząca buty staje się odporna na [[spowolnienie|keyword:spowolnienie_x_y]]. Dodatkowo, buty posiadają 5 ładunków. Jako akcję darmową, noszący może zużyć 2 ładunki, by zdjąć z siebie efekty [[Spętania|keyword:spetanie]]. Może również [akcja darmowa] zużyć 4 ładunki, by zdjąć z siebie i sojuszników w promieniu do 6 j. wszystkie efekty spowolnienia i spętania.",
       "fields": {
         "Czas wykonania": "4 godziny",
         "Typ przedmiotu": "buty [pancerz lekki lub płytowy]"
@@ -1035,7 +1035,7 @@
       "name": "Modyfikacja: Topienie",
       "page": 527,
       "category": "wzmocnienie przedmiotu",
-      "text": "Broń nie wymaga amunicji do strzału. Zmniejsza zasięg broni o 6. Usuwa negatywny modyfikator ze strzałów w zwarciu. Przy kontakcie, pocisk magiczny rozpada się na chmurę rozżarzonej magii, która zadaje obrażenia celom za pierwotnym celem. Przy trafieniu, istoty znajdujące się na polach za celem [stożek o kącie przy istocie 90 stopni, zasięg 2 j.] otrzymają dodatkowo d4+1/20 SPT obrażeń prawdziwych.",
+      "text": "Broń nie wymaga amunicji do strzału. Zmniejsza zasięg broni o 6. Usuwa negatywny modyfikator ze strzałów w zwarciu. Przy kontakcie, pocisk magiczny rozpada się na chmurę rozżarzonej magii, która zadaje obrażenia celom za pierwotnym celem. Przy trafieniu, istoty znajdujące się na polach za celem [stożek o kącie przy istocie 90 stopni, zasięg 2 j.] otrzymają dodatkowo d4+1/20 SPT [[obrażeń prawdziwych|keyword:prawdziwe]].",
       "fields": {
         "Czas wykonania": "12 godzin",
         "Typ przedmiotu": "kusza, broń palna"
@@ -1097,7 +1097,7 @@
       "name": "Modyfikacja: Moździerz",
       "page": 528,
       "category": "wzmocnienie przedmiotu",
-      "text": "Zwiększa masę broni o 4 jednostki. Jeśli użytkownik ma mniej niż 30 STR, zyskuje karę [-10] na trafienie strzałów podstawowych wykonywanych tą bronią. Zwiększa zasięg broni o 3 j. Broni można używać na 2 sposoby: Bombardowanie: minimalny zasięg strzału to 5 jednostek. Jeśli strzał podstawowy nie został poprzedzony „celowaniem”, jego szansa na sukces jest zmniejszona o 20. Strzały podstawowe tej broni zadają obrażenia na obszarze 2x2 j. Jeśli pocisk trafił w cel, cel zostaje spowolniony [1,1]. Odrzucająca kula armatnia: maksymalny zasięg to 7 jednostek. Strzelasz pocisk w linii. Trafia on w pierwszy cel na linii – jeśli cel wykona „unik”, pocisk leci dalej. Szansa na trafienie tym strzałem jest zmniejszona o 10. Przy trafieniu, pocisk odrzuci dodatkowo cel o 1d3 jednostek. „Modyfikacja: Moździerz” może być nałożona jedynie na „Węglowego Smoka”, może być jednak nałożona na broń, która objęta jest już innym Wzmocnieniem Przedmiotu - w takim przypadku, nie wlicza się do limitu wzmocnień Kleryka.",
+      "text": "Zwiększa masę broni o 4 jednostki. Jeśli użytkownik ma mniej niż 30 STR, zyskuje karę [-10] na trafienie strzałów podstawowych wykonywanych tą bronią. Zwiększa zasięg broni o 3 j. Broni można używać na 2 sposoby: Bombardowanie: minimalny zasięg strzału to 5 jednostek. Jeśli strzał podstawowy nie został poprzedzony „celowaniem”, jego szansa na sukces jest zmniejszona o 20. Strzały podstawowe tej broni zadają obrażenia na obszarze 2x2 j. Jeśli pocisk trafił w cel, cel zostaje [[spowolniony|keyword:spowolnienie_x_y]] [1,1]. Odrzucająca kula armatnia: maksymalny zasięg to 7 jednostek. Strzelasz pocisk w linii. Trafia on w pierwszy cel na linii – jeśli cel wykona „unik”, pocisk leci dalej. Szansa na trafienie tym strzałem jest zmniejszona o 10. Przy trafieniu, pocisk odrzuci dodatkowo cel o 1d3 jednostek. „Modyfikacja: Moździerz” może być nałożona jedynie na „Węglowego Smoka”, może być jednak nałożona na broń, która objęta jest już innym Wzmocnieniem Przedmiotu - w takim przypadku, nie wlicza się do limitu wzmocnień Kleryka.",
       "fields": {
         "Czas wykonania": "36 godzin",
         "Typ przedmiotu": "broń palna"
@@ -1440,7 +1440,7 @@
       "kind": "supplement",
       "name": "Suplement Duchowych Manifestacji",
       "page": 511,
-      "text": "Manifestacja i Mnich mają wspólną Pulę Energii, Życia, Kondycji, Punktów Przygotowania i Punktów Przeznaczenia.\n\nKiedy Manifestacja otrzyma obrażenia, są one redukowane przez jej Pancerz i/lub Odporność na magię. Następnie są one przekazywane Mnichowi poprzez ich połączenie jako obrażenia prawdziwe (nie liczą się jako obrażenia własne).\n\nJeśli Manifestacja objęta jest osłoną, nie jest objęty nią Mnich. Jeśli Mnich objęty jest osłoną, przyjmie ona obrażenia przekazywane przez Manifestację.\n\nManifestacja nie może wejść w Ukrycie niemagiczne.\n\nEwentualne testy na umiejętności podstawowe są liczone z Ducha Mnicha + odpowiedni modyfikator.\n\nManifestacja nie może mówić.\n\nManifestacja może oddalić się od Mnicha na określony dystans (właściwy dla konkretnego typu Manifestacji). Jeśli dystans dzielący Mnicha od Manifestacji jest większy, Manifestacja znika.\n\nUtrata przytomności Mnicha powoduje dematerializację Manifestacji."
+      "text": "Manifestacja i Mnich mają wspólną Pulę Energii, Życia, Kondycji, Punktów Przygotowania i Punktów Przeznaczenia.\n\nKiedy Manifestacja otrzyma obrażenia, są one redukowane przez jej [[Pancerz|keyword:pancerz]] i/lub [[Odporność na magię|keyword:odpornosc_na_magie]]. Następnie są one przekazywane Mnichowi poprzez ich połączenie jako [[obrażenia prawdziwe|keyword:prawdziwe]] (nie liczą się jako obrażenia własne).\n\nJeśli Manifestacja objęta jest [[osłoną|keyword:oslona]], nie jest objęty nią Mnich. Jeśli Mnich objęty jest osłoną, przyjmie ona obrażenia przekazywane przez Manifestację.\n\nManifestacja nie może wejść w [[Ukrycie|skill:ukrycie]] niemagiczne.\n\nEwentualne testy na umiejętności podstawowe są liczone z Ducha Mnicha + odpowiedni modyfikator.\n\nManifestacja nie może mówić.\n\nManifestacja może oddalić się od Mnicha na określony dystans (właściwy dla konkretnego typu Manifestacji). Jeśli dystans dzielący Mnicha od Manifestacji jest większy, Manifestacja znika.\n\nUtrata przytomności Mnicha powoduje dematerializację Manifestacji."
     },
     {
       "id": "table:metamorfoz",
@@ -1755,7 +1755,7 @@
       "name": "Rzut Sadzonką",
       "page": 524,
       "parentId": "supplement:forma_drzewca",
-      "text": "silnie rzucasz we wroga małym sprzymierzeńcem lasów. Zdolność ta przywołuje nieaktywną Sadzonkę na dowolnym polu przyległym do wroga, nawet jeśli zostanie uniknięta lub zniweczona inną reakcją (np. blokiem). Możesz użyć w jednej turze obok zdolności „Sadzonki”.",
+      "text": "silnie rzucasz we wroga małym sprzymierzeńcem lasów. Zdolność ta przywołuje nieaktywną Sadzonkę na dowolnym polu przyległym do wroga, nawet jeśli zostanie uniknięta lub zniweczona inną reakcją (np. [[blokiem|ability:protekcja:blok_tarcza]]). Możesz użyć w jednej turze obok zdolności „Sadzonki”.",
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk",

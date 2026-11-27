@@ -56,27 +56,12 @@
       "pageEnd": 251
     },
     {
-      "id": "rule:slowa_kluczowe:drugorzedne_decydujace_o_obszarze_dzialania_zdolnosci",
-      "kind": "rule",
-      "name": "DRUGORZĘDNE (decydujące o obszarze działania zdolności)",
-      "page": 249,
-      "parentId": "rule:slowa_kluczowe",
-      "text": ""
-    },
-    {
-      "id": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
-      "kind": "rule",
-      "name": "GŁÓWNE (decydujące o rodzaju akcji)",
-      "page": 249,
-      "parentId": "rule:slowa_kluczowe",
-      "text": ""
-    },
-    {
       "id": "keyword:dotyk",
       "kind": "keyword",
       "name": "Dotyk",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Zdolność, której efekt aktywuje się przy kontakcie dłoni z celem. Można użyć umiejętności „Parada”, w celu blokady efektu."
     },
     {
@@ -84,7 +69,8 @@
       "kind": "keyword",
       "name": "Komenda",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Wydajesz rozkaz Towarzyszowi / istocie przywołanej. Jest to akcja typu Zdolność."
     },
     {
@@ -92,7 +78,8 @@
       "kind": "keyword",
       "name": "Natychmiastowe",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Zdolność, której efekt pojawia się natychmiast. Nie da się jej zniweczyć blokiem, nie można na nią oddziaływać reakcjami. Przy rzucaniu zdolności musisz widzieć cel."
     },
     {
@@ -100,7 +87,8 @@
       "kind": "keyword",
       "name": "Obszarowe (X)",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:drugorzedne_decydujace_o_obszarze_dzialania_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Drugorzędne (decydujące o obszarze działania zdolności)",
       "text": "Zdolność obszarowa. Zdolność, której efekt działa na wszystkie cele na obszarze (X na X j.). Zasięg tego typu zdolności liczy się do środkowego pola obszaru. Jeśli środkowych pól jest więcej niż jedno, gracz wybiera do którego z nich liczy zasięg. Zdolność aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności pokrywają się z polami zajmowanymi przez cel."
     },
     {
@@ -108,7 +96,8 @@
       "kind": "keyword",
       "name": "Pierścień (X)",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:drugorzedne_decydujace_o_obszarze_dzialania_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Drugorzędne (decydujące o obszarze działania zdolności)",
       "text": "Zdolność obszarowa. Zdolność, która ma efekt na obwodzie obszaru (X na X j.) z wyłączeniem środkowych pól. Zasięg tego typu zdolności liczy się do środkowego pola obszaru. Jeśli środkowych pól jest więcej niż jedno, gracz wybiera do którego z nich liczy zasięg. Zdolność aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności pokrywają się z polami zajmowanymi przez cel."
     },
     {
@@ -116,7 +105,8 @@
       "kind": "keyword",
       "name": "Pocisk",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Zdolność, która powoduje wystrzelenie pocisku magicznego o ustalonej trajektorii. Można go uniknąć lub zablokować. Przy rzucaniu zdolności musisz widzieć cel."
     },
     {
@@ -124,7 +114,8 @@
       "kind": "keyword",
       "name": "Portal",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Zdolność otwierający przejście, z którego skorzystać mogą wszyscy. Skorzystanie z portalu liczy się jako akcja „Ruch”."
     },
     {
@@ -132,7 +123,8 @@
       "kind": "keyword",
       "name": "Przemiana",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Zdolność, która powoduje przemianę postaci w inną istotę. Postać przemieniona nie może używać większości zdolności i umiejętności, z wyjątkiem wskazanych w opisie."
     },
     {
@@ -140,7 +132,8 @@
       "kind": "keyword",
       "name": "Przeszycie (X)",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:drugorzedne_decydujace_o_obszarze_dzialania_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Drugorzędne (decydujące o obszarze działania zdolności)",
       "text": "Zdolność obszarowa. Zdolność, której efekt działa na obszarze maksymalnie zbliżonym do linii prostej od źródła, na pierwszy cel zdolności i maksymalnie (X) celów, aż do końca zasięgu. Każdy z celów może wykonać akcję reakcji. Jeśli obok Przeszycia nie znajduje się żadna liczba (X), oznacza to, że zdolność przechodzi przez wszystkie cele w zasięgu bez ograniczeń."
     },
     {
@@ -148,7 +141,8 @@
       "kind": "keyword",
       "name": "Przywołanie",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Zdolność, która powoduje przywołanie istoty, która może być kontrolowana przez użytkownika. Przy rzucaniu zdolności musisz widzieć cel. Najczęściej wezwane istoty nie podejmują akcji w turze w której są przyzwane, chyba, że zaznaczono inaczej."
     },
     {
@@ -156,7 +150,8 @@
       "kind": "keyword",
       "name": "Pułapka",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Tworzy na niezajmowanym przez żadną istotę polu pułapkę. Kiedy jakaś istota wejdzie w nią, aktywuje się jej efekt. Każdy kto znajduje się w zasięgu 3 pól od pułapki ma szansę na jej wykrycie równą: Spostrzegawczość - 20."
     },
     {
@@ -164,7 +159,8 @@
       "kind": "keyword",
       "name": "Reakcja",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Można wykorzystać, kiedy jesteś atakowany. Liczy się jako akcja „Reakcja”."
     },
     {
@@ -172,7 +168,8 @@
       "kind": "keyword",
       "name": "Reaktywne",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Efekt następuje w momencie, kiedy zostajesz zaatakowany."
     },
     {
@@ -180,7 +177,8 @@
       "kind": "keyword",
       "name": "Rozbłysk",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:drugorzedne_decydujace_o_obszarze_dzialania_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Drugorzędne (decydujące o obszarze działania zdolności)",
       "text": "Zdolność obszarowa. Zdolność, której efekt wywiera efekt na wszystkie cele w bezpośrednim sąsiedztwie od użytkownika (1j. /1,5 j. po skosie od użytkownika)"
     },
     {
@@ -188,7 +186,8 @@
       "kind": "keyword",
       "name": "Stan",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Zdolność wzmacniająca postać. Działa tylko na rzucającego. Postać nie może być więcej niż w jednym stanie naraz."
     },
     {
@@ -196,7 +195,8 @@
       "kind": "keyword",
       "name": "Stożek",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:drugorzedne_decydujace_o_obszarze_dzialania_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Drugorzędne (decydujące o obszarze działania zdolności)",
       "text": "Zdolność obszarowa. Zdolność, która działa na obszarze stożka o bokach długości 4,5 j. (3 pola na ukos w prawą i lewą stronę) zaczynającego się na 1 polu przyległym do użytkownika, w wybranym przez użytkownika kierunku. Zdolność aby trafić cele większe niż rozmiaru dużego, muszą albo objąć co najmniej 1/3 obszaru jaki zajmuje cel, albo 2/3 pól obszaru zdolności pokrywają się z polami zajmowanymi przez cel."
     },
     {
@@ -204,7 +204,8 @@
       "kind": "keyword",
       "name": "Strzał",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Atak specjalny wykonany w walce zasięgowej. Liczy się jako „Strzał podstawowy”. Istnieje kara o wartości -20 do szansy na sukces za strzał w zwarciu."
     },
     {
@@ -212,7 +213,8 @@
       "kind": "keyword",
       "name": "Transformacja",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Zdolność, która powoduje przemianę postaci w inną istotę. Postać w większości przypadków może używać w tej formie umiejętności, jednak użycie zdolności jest ograniczone (możliwości wedle informacji zawartych w opisach poszególnych zdolności lub w opisie zdolności wywołującej transformację). Będąc objętą tranformacją, postać może użyć innej zdolności transformacji – powoduje to jednak zamianę efektów obecnej zdolności na inne, a nie ich kumulację. Kiedy postać umiera lub traci przytomność, zdolność typu tranformacja automatycznie się kończy i postać powraca do swojej pierwotnej formy."
     },
     {
@@ -220,7 +222,8 @@
       "kind": "keyword",
       "name": "Translokacja",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Efekt pozwalająca na zmianę własnego położenia. Liczy się jako akcja „Ruch”."
     },
     {
@@ -228,7 +231,8 @@
       "kind": "keyword",
       "name": "Uderzenie",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Atak specjalny wykonany w walce wręcz. Liczy się jako akcja „Atak”."
     },
     {
@@ -236,7 +240,8 @@
       "kind": "keyword",
       "name": "Wzmocnienie",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Główne (decydujące o rodzaju akcji)",
       "text": "Zdolność, której efekt obejmuje rzucającego lub inny cel."
     },
     {
@@ -244,23 +249,17 @@
       "kind": "keyword",
       "name": "Wzmocnienie ataku / strzału",
       "page": 249,
-      "parentId": "rule:slowa_kluczowe:glowne_decydujace_o_rodzaju_akcji",
-      "text": "Zdolność, której efekt wzmacnia kolejny atak w walce wręcz lub zasięgowej. Obrażenia od wzmocnionego ataku/strzału podstawowego liczą się jako magiczne, jeśli jest obok nich napisany typ obrażeń magicznych [np. Fel] – są wtedy redukowane przez Odporność na magię. Efekt może utrzymać się maksymalnie do końca kolejnej tury rzucającego."
-    },
-    {
-      "id": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "kind": "rule",
-      "name": "DODATKOWE (decydujące o dodatkowych efektach zdolności)",
-      "page": 250,
       "parentId": "rule:slowa_kluczowe",
-      "text": ""
+      "group": "Główne (decydujące o rodzaju akcji)",
+      "text": "Zdolność, której efekt wzmacnia kolejny atak w walce wręcz lub zasięgowej. Obrażenia od wzmocnionego ataku/strzału podstawowego liczą się jako magiczne, jeśli jest obok nich napisany typ obrażeń magicznych [np. Fel] – są wtedy redukowane przez Odporność na magię. Efekt może utrzymać się maksymalnie do końca kolejnej tury rzucającego."
     },
     {
       "id": "keyword:efekt_powtorny_x",
       "kind": "keyword",
       "name": "Efekt powtórny (X)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Po rzuceniu zdolności, efekt wystąpi również na początku X kolejnych tur rzucającego. Jeżeli jest to zdolność obszarowa, użycie zdolności na obszarze objętym efektem powtórnym tej samej zdolności, nie powoduje to wywołania dodatkowego efektu czy dodatkowych obrażeń. Jeżeli postać może zadać obrażenia krytyczne zdolnością, zamiast 150% obrażeń, przedłuża efekt powtórny o turę (do X+1)."
     },
     {
@@ -268,7 +267,8 @@
       "kind": "keyword",
       "name": "Klątwa (X)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Nakłada na wroga negatywny efekt, który wywołuje na nim efekt na X tur celu. Jeśli obok Klątwy nie znajduje się żadna liczba (X), oznacza to, że zdolność trwa do czasu jej oczyszczenia, lub mija samoistnie pod konkretnym warunkiem, zgodnie z opisem zdolności."
     },
     {
@@ -276,7 +276,8 @@
       "kind": "keyword",
       "name": "Obrażenia w czasie (X)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Zdolność zadaje obrażenia co turę przez X tur (na początku tury celu)."
     },
     {
@@ -284,15 +285,17 @@
       "kind": "keyword",
       "name": "Ogłuszenie (X)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "text": "Efekt kontroli tłumu. Cel musi wykonać rzut na umiejętność „Wytrzymałość” (z modyfikatorem X). Jeśli go nie zda, zostaje ogłuszony i traci 1 kolejną turę, oraz nie może wykonywać reakcji. Ogłuszona postać może poświęcić 0,5 tury aby próbować się ocucić – wykonuje test na „Wytrzymałość” (akcja typu „Inne”). Jeśli go zda, odzyskuje pozostałe 0,5 aktualnej tury. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)"
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
+      "text": "Efekt kontroli tłumu. Cel musi wykonać rzut na umiejętność „Wytrzymałość” (z modyfikatorem X). Jeśli go nie zda, zostaje [[ogłuszony|keyword:ogluszenie_x]] i traci 1 kolejną turę, oraz nie może wykonywać reakcji. Ogłuszona postać może poświęcić 0,5 tury aby próbować się ocucić – wykonuje test na „Wytrzymałość” (akcja typu „Inne”). Jeśli go zda, odzyskuje pozostałe 0,5 aktualnej tury. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)"
     },
     {
       "id": "keyword:okrzyk",
       "kind": "keyword",
       "name": "Okrzyk",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:drugorzedne_decydujace_o_obszarze_dzialania_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Drugorzędne (decydujące o obszarze działania zdolności)",
       "text": "Zdolność obszarowa. Działa na cele w określonym promieniu od użytkownika, o ile mogą słyszeć jego głos."
     },
     {
@@ -300,23 +303,26 @@
       "kind": "keyword",
       "name": "Podtrzymywane (X)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "text": "Zdolność może być podtrzymana. Jej efekt utrzymuje się przez X następnych tur, chyba, że zostanie przerwana. Kiedy postać traci przytomność lub zostaje objęta efektem ogłuszenia, wyciszenia, strachu lub uśpienia, przerywa podtrzymywanie zdolności. Podczas podtrzymywania zdolności postać zyskuje karę o wartości -10 do szans na reakcje „Unik” i „Parada”."
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
+      "text": "Zdolność może być podtrzymana. Jej efekt utrzymuje się przez X następnych tur, chyba, że zostanie przerwana. Kiedy postać traci przytomność lub zostaje objęta efektem [[ogłuszenia|keyword:ogluszenie_x]], [[wyciszenia|keyword:wyciszenie_x]], [[strachu|keyword:strach_x]] lub [[uśpienia|keyword:uspienie_x]], przerywa podtrzymywanie zdolności. Podczas podtrzymywania zdolności postać zyskuje karę o wartości -10 do szans na reakcje „Unik” i „Parada”."
     },
     {
       "id": "keyword:powalenie",
       "kind": "keyword",
       "name": "Powalenie",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "text": "Cel upada w niekontrolowany sposób. Jego zasięg akcji Ruch jest zmniejszony o połowę, nie może wykonywać „Szarży”, Biegu” ani zdolności typu „Translokacja”(o ile nie zaznaczono inaczej w opisie). Szansa na sukces wszystkich akcji, „Parady” oraz „Uniku” spada o 25 dopóki leży na ziemi. Powalona postać może poświęcić 0,5 tury aby wstać (akcja pewna). O ile istota nie opiera się, może również zostać podniesiona przez inną istotę za 0,5 tury istoty podnoszącej (Jeżeli podnoszący jest rozmiaru mniejszego niż podnoszony, musi wykonać test na „Atletykę”)"
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
+      "text": "Cel upada w niekontrolowany sposób. Jego zasięg akcji Ruch jest zmniejszony o połowę, nie może wykonywać „Szarży”, Biegu” ani zdolności typu „Translokacja”(o ile nie zaznaczono inaczej w opisie). Szansa na sukces wszystkich akcji, „Parady” oraz „Uniku” spada o 25 dopóki leży na ziemi. [[Powalona|keyword:powalenie]] postać może poświęcić 0,5 tury aby wstać (akcja pewna). O ile istota nie opiera się, może również zostać podniesiona przez inną istotę za 0,5 tury istoty podnoszącej (Jeżeli podnoszący jest rozmiaru mniejszego niż podnoszony, musi wykonać test na „Atletykę”)"
     },
     {
       "id": "keyword:prowokacja_x",
       "kind": "keyword",
       "name": "Prowokacja (X)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Efekt kontroli tłumu. Cel musi wykonać rzut na umiejętność „Koncentracja”. Jeśli go nie zda, zostaje sprowokowany na X tur. Jeżeli sprowokowany cel wykonuje akcję ofensywną, postać która wywołała efekt musi być jej celem. Jeżeli zdolność ofensywna jest obszarowa, osoba wywołująca test musi znajdować się w jej obszarze."
     },
     {
@@ -324,31 +330,35 @@
       "kind": "keyword",
       "name": "Spętanie",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "text": "Efekt kontroli tłumu. Uniemożliwia całkowicie ruch celom objętym efektem zdolności na 1 turę. Jeżeli Spętaniu towarzyszy Spowolnienie, efekt spowolnienia rozpoczyna się w momencie zakończenia efektu spętania. Otrzymanie obrażeń przerywa efekt (nie własne, nie w czasie). Spętana postać może poświęcić 0,5 tury aby próbować się uwolnić – wykonuje test na „Wytrzymałość” (akcja typu „Inne”). Jeśli go zda, odzyskuje pozostałe 0,5 aktualnej tury. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)"
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
+      "text": "Efekt kontroli tłumu. Uniemożliwia całkowicie ruch celom objętym efektem zdolności na 1 turę. Jeżeli [[Spętaniu|keyword:spetanie]] towarzyszy [[Spowolnienie|keyword:spowolnienie_x_y]], efekt spowolnienia rozpoczyna się w momencie zakończenia efektu spętania. Otrzymanie obrażeń przerywa efekt (nie własne, nie w czasie). Spętana postać może poświęcić 0,5 tury aby próbować się uwolnić – wykonuje test na „Wytrzymałość” (akcja typu „Inne”). Jeśli go zda, odzyskuje pozostałe 0,5 aktualnej tury. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)"
     },
     {
       "id": "keyword:spowolnienie_x_y",
       "kind": "keyword",
       "name": "Spowolnienie (X,Y)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "text": "Efekt kontroli tłumu. Zmniejsza zasięg ruchu istot objętych efektem o X, na okres Y tur. (np. zasięg wszystkich ruchów, tj. Ruchu, Szarży i Biegu, postaci z efektem spowolnienia [2,3] jest zmniejszony o 2 na 3 tury.)"
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
+      "text": "Efekt kontroli tłumu. Zmniejsza zasięg ruchu istot objętych efektem o X, na okres Y tur. (np. zasięg wszystkich ruchów, tj. Ruchu, Szarży i Biegu, postaci z efektem [[spowolnienia|keyword:spowolnienie_x_y]] [2,3] jest zmniejszony o 2 na 3 tury.)"
     },
     {
       "id": "keyword:strach_x",
       "kind": "keyword",
       "name": "Strach (X)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "text": "Efekt kontroli tłumu. Cel musi wykonać rzut na „Odwagę” (z modyfikatorem X). Jeśli go nie zda, będzie próbował oddalić się możliwie jak najdalej od obiektu strachu w bezpieczne miejsce i nie będzie w stanie wyprowadzać akcji ofensywnych w obiekt strachu. Na koniec każdej tury może spróbować zdać kolejny darmowy test na „Odwagę”. Jeśli go zda, odzyskuje pełną kontrolę nad swoimi akcjami. Jeśli go nie zda, otrzymuje kumulujący się bonus o wartości 10 do „Odwagi”, do czasu zdania testu. Otrzymanie obrażeń przerywa efekt (nie własne, nie w czasie)"
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
+      "text": "Efekt kontroli tłumu. Cel musi wykonać rzut na „Odwagę” (z modyfikatorem X). Jeśli go nie zda, będzie próbował oddalić się możliwie jak najdalej od obiektu [[strachu|keyword:strach_x]] w bezpieczne miejsce i nie będzie w stanie wyprowadzać akcji ofensywnych w obiekt strachu. Na koniec każdej tury może spróbować zdać kolejny darmowy test na „Odwagę”. Jeśli go zda, odzyskuje pełną kontrolę nad swoimi akcjami. Jeśli go nie zda, otrzymuje kumulujący się bonus o wartości 10 do „Odwagi”, do czasu zdania testu. Otrzymanie obrażeń przerywa efekt (nie własne, nie w czasie)"
     },
     {
       "id": "keyword:uspienie_x",
       "kind": "keyword",
       "name": "Uśpienie (X)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Efekt kontroli tłumu. Cel musi wykonać rzut na „Koncentrację” (z modyfikatorem X). Jeśli go nie zda, zasypia, tracąc turę. Na koniec każdej tury może spróbować zdać kolejny darmowy test na „Koncentrację”. Jeśli go zda, odzyskuje pełną kontrolę nad swoimi akcjami. Jeśli go nie zda, otrzymuje kumulujący się bonus o wartości 10 do „Koncentracji”, do czasu zdania testu. Otrzymanie obrażeń przerywa efekt (nie własne, nie w czasie)"
     },
     {
@@ -356,15 +366,17 @@
       "kind": "keyword",
       "name": "Wyciszenie (X)",
       "page": 250,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "text": "Efekt kontroli tłumu. Uniemożliwia celowi korzystanie ze zdolności aktywnych na okres X tur. Wyciszona postać może poświęcić 0,5 tury aby próbować się skupić – wykonuje test na „Koncentrację” (akcja typu „Inne”). Jeśli go zda, efekt kończy się. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)"
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
+      "text": "Efekt kontroli tłumu. Uniemożliwia celowi korzystanie ze zdolności aktywnych na okres X tur. [[Wyciszona|keyword:wyciszenie_x]] postać może poświęcić 0,5 tury aby próbować się skupić – wykonuje test na „Koncentrację” (akcja typu „Inne”). Jeśli go zda, efekt kończy się. Jeśli aktywne wyzwolenie z efektu się nie powiedzie, można powtórzyć test w celu uwolnienia się (nawet mimo zużycia sumarycznie 1 tury, można wówczas skorzystać z efektów o darmowym czasie rzucania)"
     },
     {
       "id": "keyword:awanse_x",
       "kind": "keyword",
       "name": "Awanse (X)",
       "page": 251,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Część zdolności ma wpisany pod sobą efekt „Awanse (X)”. Oznacza to, że zdolność otrzymuje dodatkowe efekty po X awansach na wyższy poziom postaci od czasu wykupienia zdolności."
     },
     {
@@ -372,7 +384,8 @@
       "kind": "keyword",
       "name": "Grad (X)",
       "page": 251,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Zdolność wykonuje X instancji. Jeżeli rzut się powiódł trafia 1 + dodatkowo 1 za każde 2 nadliczbowe stopnie sukcesu. Jeżeli postać może zadać obrażenia krytyczne zdolnością, zamiast 150% obrażeń, wykonuje dodatkową, nadliczbową instancję (do X+1). „Parada” lub „Unik” stosowane przeciw akcjom typu „Grad” chronią przed pierwszą instancją obrażeń przy sukcesie i przed każdą kolejną za 2 nadliczbowe stopnie sukcesu; odpowiednie pozostałe reakcje m.in. „Blok”, całkowicie negują wszystkie instancje „Gradu”."
     },
     {
@@ -380,7 +393,8 @@
       "kind": "keyword",
       "name": "Ochrona (X)",
       "page": 251,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Zmniejsza szansę wrogów na trafienie postaci objętej efektem atakami, strzałami i pociskami o X. Efekt nie wpływa na zdolności obszarowe. Ochrony z różnych źródeł mogą się kumulować do maksymalnej wartości 30."
     },
     {
@@ -388,23 +402,26 @@
       "kind": "keyword",
       "name": "Oczyszczenie",
       "page": 251,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "text": "Zdolność usuwa z celu magicznie wywołane efekty: obrażeń w czasie, klątw, strachu, wyciszenia, ogłuszenia, spowolnienia i spętania. Opis zdolności określa, czy zdejmuje ona tylko 1 z efektów obejmujących cel, czy wszystkie efekty jakimi cel jest objęty."
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
+      "text": "Zdolność usuwa z celu magicznie wywołane efekty: obrażeń w czasie, klątw, [[strachu|keyword:strach_x]], [[wyciszenia|keyword:wyciszenie_x]], [[ogłuszenia|keyword:ogluszenie_x]], [[spowolnienia|keyword:spowolnienie_x_y]] i [[spętania|keyword:spetanie]]. Opis zdolności określa, czy zdejmuje ona tylko 1 z efektów obejmujących cel, czy wszystkie efekty jakimi cel jest objęty."
     },
     {
       "id": "keyword:oslona",
       "kind": "keyword",
       "name": "Osłona",
       "page": 251,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
-      "text": "Zdolność daje dodatkowe, tymczasowe punkty Życia w postaci Osłony. Zatrzymuje ona obrażenia wszelkich typów (zwykłe, prawdziwe, przebijające), jednak nie obrażenia własne. Obrażenia zadawane Osłonie nie są redukowane przez Pancerz ani Odporność na magię. Obrażenia skierowane w cel z Osłoną, w pierwszej kolejności zmniejszają Osłonę, a po jej przebiciu, reszta obrażeń podlega redukcji przez pancerz czy odporność na magię. Osłony z różnych źródeł nie kumulują się, zamiast tego, zastępowane są wyższą wartością (chyba, że w opisie zaznaczono inaczej, np. osłona o wartości 4/+2 da postaci 4 osłony gdy nie jest objęta inną osłoną, lub doda +2 do wartości obecnej osłony)."
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
+      "text": "Zdolność daje dodatkowe, tymczasowe punkty Życia w postaci Osłony. Zatrzymuje ona obrażenia wszelkich typów (zwykłe, [[prawdziwe|keyword:prawdziwe]], [[przebijające|keyword:przebijajace]]), jednak nie obrażenia własne. Obrażenia zadawane Osłonie nie są redukowane przez Pancerz ani Odporność na magię. Obrażenia skierowane w cel z Osłoną, w pierwszej kolejności zmniejszają Osłonę, a po jej przebiciu, reszta obrażeń podlega redukcji przez pancerz czy odporność na magię. Osłony z różnych źródeł nie kumulują się, zamiast tego, zastępowane są wyższą wartością (chyba, że w opisie zaznaczono inaczej, np. osłona o wartości 4/+2 da postaci 4 osłony gdy nie jest objęta inną osłoną, lub doda +2 do wartości obecnej osłony)."
     },
     {
       "id": "keyword:prawdziwe",
       "kind": "keyword",
       "name": "Prawdziwe",
       "page": 251,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Obrażenia zdolności ignorują Pancerz i Odporność na magię celu. Osłony wciąż redukują te obrażenia."
     },
     {
@@ -412,7 +429,8 @@
       "kind": "keyword",
       "name": "Przebijające",
       "page": 251,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Obrażenia zdolności ignorują Pancerz, ale nie Odporność na Magię. Osłony wciąż redukują te obrażenia (przed redukcją przez Odporność na Magię)."
     },
     {
@@ -420,7 +438,8 @@
       "kind": "keyword",
       "name": "Większa Klątwa",
       "page": 251,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Potężna klątwa, która nie może być zdjęta przez zwykłe oczyszczenie."
     },
     {
@@ -428,7 +447,8 @@
       "kind": "keyword",
       "name": "Większe Oczyszczenie",
       "page": 251,
-      "parentId": "rule:slowa_kluczowe:dodatkowe_decydujace_o_dodatkowych_efektach_zdolnosci",
+      "parentId": "rule:slowa_kluczowe",
+      "group": "Dodatkowe (decydujące o dodatkowych efektach zdolności)",
       "text": "Zdolność może usunąć z celu efekt Większej Klątwy."
     },
     {
@@ -539,11 +559,11 @@
       "name": "Krwawy Szał",
       "page": 253,
       "parentId": "abilitySchool:furia",
-      "text": "Zadajesz sobie prawdziwe obrażenia. Generujesz 1d4 + 1/20 STR punktów Gniewu. Można użyć raz na turę.",
+      "text": "Zadajesz sobie [[prawdziwe|keyword:prawdziwe]] obrażenia. Generujesz 1d4 + 1/20 STR punktów Gniewu. Można użyć raz na turę.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe, prawdziwe",
+        "Typ": "natychmiastowe, [[prawdziwe|keyword:prawdziwe]]",
         "Czas rzucania": "darmowe",
         "Koszt": "4 punkty Życia",
         "Szansa": "75% (porażka zabiera cały koszt Życia)"
@@ -888,7 +908,7 @@
       "name": "Zabójczy Cios",
       "page": 256,
       "parentId": "abilitySchool:orez",
-      "text": "Ostateczny cios, który jest w stanie się przebić przez nawet najtwardszy pancerz. Twój kolejny atak podstawowy całkowicie pominie pancerz przeciwnika (zada obrażenia prawdziwe) oraz zada podwójne obrażenia osłonom. Zadanie przeciwnikowi obrażeń za pomocą zdolności „Heroiczny Cios” zmniejsza koszt użycia następnego „Zabójczego Ciosu” o 1 punkt Gniewu.",
+      "text": "Ostateczny cios, który jest w stanie się przebić przez nawet najtwardszy pancerz. Twój kolejny atak podstawowy całkowicie pominie pancerz przeciwnika (zada obrażenia [[prawdziwe|keyword:prawdziwe]]) oraz zada podwójne obrażenia osłonom. Zadanie przeciwnikowi obrażeń za pomocą zdolności „Heroiczny Cios” zmniejsza koszt użycia następnego „Zabójczego Ciosu” o 1 punkt Gniewu.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
@@ -1033,11 +1053,11 @@
       "name": "Walnięcie",
       "page": 258,
       "parentId": "abilitySchool:protekcja",
-      "text": "Twój kolejny atak podstawowy przy uderzeniu w cel spowoduje przerwanie jego efektów podtrzymywanych oraz rzucanie potężnych zdolności. Cel zostaje wyciszony na 1 turę. Można użyć nie częściej niż raz na 3 tury.",
+      "text": "Twój kolejny atak podstawowy przy uderzeniu w cel spowoduje przerwanie jego efektów podtrzymywanych oraz rzucanie potężnych zdolności. Cel zostaje [[wyciszony|keyword:wyciszenie_x]] na 1 turę. Można użyć nie częściej niż raz na 3 tury.",
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "wzmocnienie ataku, wyciszenie (1)",
+        "Typ": "wzmocnienie ataku, [[wyciszenie|keyword:wyciszenie_x]] (1)",
         "Koszt": "3 Gniewu",
         "Czas rzucania": "darmowe",
         "Szansa": "pewne"
@@ -1121,7 +1141,7 @@
       "name": "Nawałnica Grzmotu",
       "page": 259,
       "parentId": "abilitySchool:protekcja",
-      "text": "Zwiększa obrażenia „Uderzenia Grzmotu” o +1/5 poziomu. W momencie sukcesu rzutu na sukces zdolności (jednak przed rzutem na obrażenia) możesz dopłacić 1 punkt Gniewu i 1 Kondycji, by zdolność zadała obrażenia przebijające.",
+      "text": "Zwiększa obrażenia „Uderzenia Grzmotu” o +1/5 poziomu. W momencie sukcesu rzutu na sukces zdolności (jednak przed rzutem na obrażenia) możesz dopłacić 1 punkt Gniewu i 1 Kondycji, by zdolność zadała obrażenia [[przebijające|keyword:przebijajace]].",
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2
@@ -1294,7 +1314,7 @@
       "classId": "class:wojownik",
       "level": 15,
       "activation": "pasywna",
-      "text": "okrzyki bojowe Wojownika powodują Rozbłysk, który zadaje wszystkim wrogom na polach przyległych do Wojownika 1d4+1/20 CHA obrażeń prawdziwych."
+      "text": "okrzyki bojowe Wojownika powodują Rozbłysk, który zadaje wszystkim wrogom na polach przyległych do Wojownika 1d4+1/20 CHA obrażeń [[prawdziwych|keyword:prawdziwe]]."
     },
     {
       "id": "talent:wojownik:15:utrzymanie_pozycji",
@@ -1349,7 +1369,7 @@
       "classId": "class:wojownik",
       "level": 20,
       "activation": "aktywna",
-      "text": "uderzasz swojego wroga w głowę, zadając mu 1d12+1/10 STR. Zadanie obrażeń wrogowi przy pomocy tej zdolności generuje 6 punkty Gniewu. Można użyć raz na 4 tury. .",
+      "text": "uderzasz swojego wroga w głowę, zadając mu 1d12+1/10 STR. Zadanie obrażeń wrogowi przy pomocy tej zdolności generuje 6 punkty Gniewu. Można użyć raz na 4 tury.",
       "fields": {
         "Typ": "uderzenie",
         "Koszt": "brak",
@@ -1410,7 +1430,7 @@
       "classId": "class:wojownik",
       "level": 25,
       "activation": "aktywna",
-      "text": "możesz sprawić, by twoja kolejna akcja „szarża” była akcją darmową. Efekt odnawia się po 1 godzinie lub kiedy cel twojej ostatniej „szarży” stracił przytomność bądź umarł. Można aktywować raz na 2 tury.\n\nStrona | 260"
+      "text": "możesz sprawić, by twoja kolejna akcja „szarża” była akcją darmową. Efekt odnawia się po 1 godzinie lub kiedy cel twojej ostatniej „szarży” stracił przytomność bądź umarł. Można aktywować raz na 2 tury."
     },
     {
       "id": "talent:wojownik:5:bohaterski_wizerunek",
@@ -1443,7 +1463,7 @@
       "classId": "class:wojownik",
       "level": 5,
       "activation": "aktywna",
-      "text": "wojownik wywołuje test na Strach (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
+      "text": "wojownik wywołuje test na [[Strach|keyword:strach_x]] (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
       "fields": {
         "Szansa": "pewne"
       }
@@ -1457,7 +1477,7 @@
       "classId": "class:wojownik",
       "level": 5,
       "activation": "pasywna",
-      "text": "kiedy wykonujesz akcję „Szarża” w prostej linii do przeciwnika, możesz stratować dzielące was jednostki, zadając im przy tym 1d4 obrażeń prawdziwych (efekt liczy się jako pewne, darmowe uderzenie, które może być zniweczone reakcją, jednak nie można wyprowadzić wobec niego kontrataków i zdolności pokrewnych). Obrażenia efektu rosną o +1d4 na poziomach 10-tym, 15-tym i 20-tym."
+      "text": "kiedy wykonujesz akcję „Szarża” w prostej linii do przeciwnika, możesz stratować dzielące was jednostki, zadając im przy tym 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] (efekt liczy się jako pewne, darmowe uderzenie, które może być zniweczone reakcją, jednak nie można wyprowadzić wobec niego kontrataków i zdolności pokrewnych). Obrażenia efektu rosną o +1d4 na poziomach 10-tym, 15-tym i 20-tym."
     },
     {
       "id": "abilitySchool:swiatlo",
@@ -1589,7 +1609,7 @@
       "name": "Święta Ochrona",
       "page": 262,
       "parentId": "abilitySchool:swiatlo",
-      "text": "Otacza Cię niemal niezniszczalna osłona Świętej Światłości. Można użyć raz na godzinę. Otrzymujesz potężną osłonę, która utrzymuje się do początku twojej kolejnej tury (osłona nie może być przedłużona przez efekty przedmiotów czy innych zdolności). Wrogowie, którzy mimo tego chcieliby Cię zaatakować, muszą najpierw zdać darmowy test na Koncentrację z karą -20 – jeśli nie zda, nie może wybrać Cię za cel swoich akcji ofensywnych dopóki jesteś objęty osłoną z tej zdolności.",
+      "text": "Otacza Cię niemal niezniszczalna osłona Świętej Światłości. Można użyć raz na godzinę. Otrzymujesz potężną osłonę, która utrzymuje się do początku twojej kolejnej tury (osłona nie może być przedłużona przez efekty przedmiotów czy innych zdolności). Wrogowie, którzy mimo tego chcieliby Cię zaatakować, muszą najpierw zdać darmowy test na [[Koncentrację|skill:koncentracja]] z karą -20 – jeśli nie zda, nie może wybrać Cię za cel swoich akcji ofensywnych dopóki jesteś objęty osłoną z tej zdolności.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
@@ -1616,12 +1636,12 @@
       "name": "Święty Wstrząs",
       "page": 262,
       "parentId": "abilitySchool:swiatlo",
-      "text": "Szybko koncentrujesz moc Światłości. Możesz użyć by uzdrowić sojusznika lub zadać wybranemu wrogu obrażenia prawdziwe. Można użyć raz na turę. Wyrzucenie wartości krytycznej przy rzucie na sukces zdolności leczącej sprawia, że możesz rzucić jeden „Święty Wstrząs” bez kosztu Energii.",
+      "text": "Szybko koncentrujesz moc Światłości. Możesz użyć by uzdrowić sojusznika lub zadać wybranemu wrogu obrażenia [[prawdziwe|keyword:prawdziwe]]. Można użyć raz na turę. Wyrzucenie wartości krytycznej przy rzucie na sukces zdolności leczącej sprawia, że możesz rzucić jeden „Święty Wstrząs” bez kosztu Energii.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
       "fields": {
-        "Typ": "natychmiastowe, prawdziwe",
+        "Typ": "natychmiastowe, [[prawdziwe|keyword:prawdziwe]]",
         "Wartość leczenia / obrażeń": "1d4+1 [Moc Święta]",
         "Czas rzucania": "darmowe",
         "Koszt": "3 Energii",
@@ -1682,7 +1702,7 @@
       "name": "Oczyszczająca Łaska",
       "page": 263,
       "parentId": "abilitySchool:swiatlo",
-      "text": "Pasywna: zdolność „Oczyszczenie” zdejmuje teraz z celu do 2 wybranych negatywnych efektów magicznych. Aktywna: Przeprowadzasz rytuał zdejmujący potężne klątwy i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego. W czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę [rzut za każde 10 minut ukończonego rytuału]. Jeśli Paladyn wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy. Cel rytuału musi być chętny lub unieruchomiony, jak również musi być przytomny. Po zakończeniu obrzędu, Paladyn wie zazwyczaj czy udało mu się zdjąć klątwę.",
+      "text": "### Pasywna\n\nzdolność „Oczyszczenie” zdejmuje teraz z celu do 2 wybranych negatywnych efektów magicznych.\n\n### Aktywna\n\nPrzeprowadzasz rytuał zdejmujący potężne klątwy i mroczną magię z celu. Przeprowadzenie rytuału wymaga 2 jednostek Pyłu Magicznego. W czasie wykonywania obrzędu wykonujesz 3 rzuty przeciwstawne na UM z rzucającym klątwę [rzut za każde 10 minut ukończonego rytuału]. Jeśli Paladyn wygra 2 z tych rzutów, cel zostaje oczyszczony z większej klątwy. Cel rytuału musi być chętny lub unieruchomiony, jak również musi być przytomny. Po zakończeniu obrzędu, Paladyn wie zazwyczaj czy udało mu się zdjąć klątwę.",
       "circle": 3,
       "activation": "pasywna/aktywna",
       "puCost": 1,
@@ -1690,8 +1710,6 @@
         "zdolność „Oczyszczenie”, SPT >/= 40, poziom: 14"
       ],
       "fields": {
-        "Pasywna": "zdolność „Oczyszczenie” zdejmuje teraz z celu do 2 wybranych negatywnych efektów magicznych.",
-        "Aktywna": "Przeprowadzasz rytuał zdejmujący potężne klątwy i mroczną magię z celu. Przeprowadzenie rytuału",
         "Typ": "natychmiastowe, większe oczyszczenie",
         "Czas rzucania": "30 minut",
         "Koszt": "2 Punkty Przygotowania",
@@ -1740,14 +1758,10 @@
       "name": "Uświęcone Modlitwy",
       "page": 263,
       "parentId": "abilitySchool:swiatlo",
-      "text": "Skraca czas rzucania „Świętego Światła” do 0,5 tury i „Obdarowania Wiarą” do 1 tury. Awanse (5): Zwiększa wartość uzdrowienia z „Obdarowania Wiarą” do 1d12+2+1/10 CHA. Zwiększa zasięg „Świętego Światła” do 10+1/20 PER. Awanse (10): Zwiększa wartość uzdrowienia z „Obdarowania Wiarą” do 1d20+2+1/10 CHA. Zwiększa zasięg „Świętego Światła” do 12+1/20 PER.",
+      "text": "Skraca czas rzucania „Świętego Światła” do 0,5 tury i „Obdarowania Wiarą” do 1 tury.\n\n### Awanse (5)\n\nZwiększa wartość uzdrowienia z „Obdarowania Wiarą” do 1d12+2+1/10 CHA. Zwiększa zasięg „Świętego Światła” do 10+1/20 PER.\n\n### Awanse (10)\n\nZwiększa wartość uzdrowienia z „Obdarowania Wiarą” do 1d20+2+1/10 CHA. Zwiększa zasięg „Świętego Światła” do 12+1/20 PER.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 3,
-      "fields": {
-        "Awanse (5)": "Zwiększa wartość uzdrowienia z „Obdarowania Wiarą” do 1d12+2+1/10 CHA. Zwiększa zasięg",
-        "Awanse (10)": "Zwiększa wartość uzdrowienia z „Obdarowania Wiarą” do 1d20+2+1/10 CHA. Zwiększa zasięg"
-      }
+      "puCost": 3
     },
     {
       "id": "abilitySchool:ochrona",
@@ -1884,7 +1898,7 @@
       "name": "Błogosławieństwo Wolności",
       "page": 265,
       "parentId": "abilitySchool:ochrona",
-      "text": "Znosisz z wybranego celu [nie siebie] większość efektów kontroli tłumu [ogłuszenie, spowolnienie, strach, wyciszenie, spętanie]. Dodatkowo cel ten otrzymuje odporność na te efekty do końca kolejnej tury Paladyna. Jeśli zdjęto z powodzeniem choć jeden negatywny efekt, cel otrzymuje również +10 bonusu szansy na reakcje na ów okres, jak również zostaje uzdrowiony o 1d4+1/20 CHA punktów Życia.",
+      "text": "Znosisz z wybranego celu [nie siebie] większość efektów kontroli tłumu [[[ogłuszenie|keyword:ogluszenie_x]], [[spowolnienie|keyword:spowolnienie_x_y]], [[strach|keyword:strach_x]], [[wyciszenie|keyword:wyciszenie_x]], [[spętanie|keyword:spetanie]]]. Dodatkowo cel ten otrzymuje odporność na te efekty do końca kolejnej tury Paladyna. Jeśli zdjęto z powodzeniem choć jeden negatywny efekt, cel otrzymuje również +10 bonusu szansy na reakcje na ów okres, jak również zostaje uzdrowiony o 1d4+1/20 CHA punktów Życia.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
@@ -1911,11 +1925,11 @@
       "name": "Konsekracja",
       "page": 265,
       "parentId": "abilitySchool:ochrona",
-      "text": "Zadajesz prawdziwe obrażenia wszystkim wrogom na obszarze.",
+      "text": "Zadajesz [[prawdziwe|keyword:prawdziwe]] obrażenia wszystkim wrogom na obszarze.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "natychmiastowe, obszarowe (4), efekt powtórny (2), prawdziwe",
+        "Typ": "natychmiastowe, obszarowe (4), efekt powtórny (2), [[prawdziwe|keyword:prawdziwe]]",
         "Obrażenia": "1d4+1/20 SPT [Moc Święta]",
         "Czas rzucania": "1 tura",
         "Zasięg": "4+1/20 PER",
@@ -1929,14 +1943,14 @@
       "name": "Młot Prawości",
       "page": 265,
       "parentId": "abilitySchool:ochrona",
-      "text": "Wyprowadzasz we wroga uderzenie swoją bronią wzmocnioną Światłem. Zadaje celowi obrażenia. Jeśli cel otrzymał w przeciągu 2 ostatnich tur Paladyna obrażenia od Konsekracji, uderzenie to wyzwala dodatkową falę, która zadaje obrażenia prawdziwe [natychmiastowe] wszystkim celom w stożku (obejmującym cel uderzenia) i sprawia, że muszą zdać test na „Koncentrację” albo zostaną wyciszeni. Dla określenia typu wykonywanej akcji jest to „uderzenie”. Można użyć nie częściej niż raz na 3 tury.",
+      "text": "Wyprowadzasz we wroga uderzenie swoją bronią wzmocnioną Światłem. Zadaje celowi obrażenia. Jeśli cel otrzymał w przeciągu 2 ostatnich tur Paladyna obrażenia od Konsekracji, uderzenie to wyzwala dodatkową falę, która zadaje obrażenia [[prawdziwe|keyword:prawdziwe]] [natychmiastowe] wszystkim celom w stożku (obejmującym cel uderzenia) i sprawia, że muszą zdać test na „Koncentrację” albo zostaną wyciszeni. Dla określenia typu wykonywanej akcji jest to „uderzenie”. Można użyć nie częściej niż raz na 3 tury.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "uderzenie, natychmiastowe, stożek, prawdziwe, wyciszenie (1)",
+        "Typ": "uderzenie, natychmiastowe, stożek, [[prawdziwe|keyword:prawdziwe]], [[wyciszenie|keyword:wyciszenie_x]] (1)",
         "Obrażenia [uderzenie]": "1d8+1/15 CHA [fizyczne]",
-        "Obrażenia [stożek]": "1d6+1/20 SPT [prawdziwe] [Moc Święta]",
+        "Obrażenia [stożek]": "1d6+1/20 SPT [[[prawdziwe|keyword:prawdziwe]]] [Moc Święta]",
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
         "Szansa": "WS + MBB"
@@ -1990,7 +2004,7 @@
       "name": "Niezłamany Duch",
       "page": 266,
       "parentId": "abilitySchool:ochrona",
-      "text": "Święty wojownik całkowicie powierza swój los Światłości. Nie boi się już niczego. Automatycznie zdaje wszystkie testy na Strach. Dodatkowo kiedy twoje Życie ma spaść do 0 lub poniżej, przytomność tracisz dopiero na koniec twojej następnej tury (o ile nie zostałeś uzdrowiony). Efekt może się aktywować raz na godzinę.",
+      "text": "Święty wojownik całkowicie powierza swój los Światłości. Nie boi się już niczego. Automatycznie zdaje wszystkie testy na [[Strach|keyword:strach_x]]. Dodatkowo kiedy twoje Życie ma spaść do 0 lub poniżej, przytomność tracisz dopiero na koniec twojej następnej tury (o ile nie zostałeś uzdrowiony). Efekt może się aktywować raz na godzinę.",
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2
@@ -2001,7 +2015,7 @@
       "name": "Ochrona przed fałszywymi bogami",
       "page": 266,
       "parentId": "abilitySchool:ochrona",
-      "text": "Pasywna: Podnosi Odporność na Magię celu „Daru Królów” o 1. Aktywna: Daje Paladynowi oraz wszystkim wybranym celom na obszarze, znaczącą odporność na wrogie zaklęcia. Wartość Odporności na Magię zostaje zwiększona o 10+1/2 CHA do końca następnej tury Paladyna. Można użyć raz na godzinę.",
+      "text": "### Pasywna\n\nPodnosi Odporność na Magię celu „Daru Królów” o 1.\n\n### Aktywna\n\nDaje Paladynowi oraz wszystkim wybranym celom na obszarze, znaczącą odporność na wrogie zaklęcia. Wartość Odporności na Magię zostaje zwiększona o 10+1/2 CHA do końca następnej tury Paladyna. Można użyć raz na godzinę.",
       "circle": 3,
       "activation": "pasywna/aktywna",
       "puCost": 3,
@@ -2011,8 +2025,6 @@
         "STA + CHA >= 75"
       ],
       "fields": {
-        "Pasywna": "Podnosi Odporność na Magię celu „Daru Królów” o 1.",
-        "Aktywna": "Daje Paladynowi oraz wszystkim wybranym celom na obszarze, znaczącą odporność na wrogie",
         "Typ": "natychmiastowe, obszarowe (4)",
         "Czas rzucania": "0,5 tury",
         "Koszt": "5 Energii",
@@ -2048,18 +2060,13 @@
       "name": "Uświęcony Grunt",
       "page": 266,
       "parentId": "abilitySchool:ochrona",
-      "text": "Zdolność „Konsekracja” tworzy na swoim obszarze strefę uświęconego gruntu, która utrzymuje się przez 2 kolejne tury Paladyna. Kiedy Paladyn znajduje się w tej strefie, otrzymuje +1 Odporności na Magię i +3% szansy na „blok” (jeśli korzysta z tarczy). Obszar objęty „Konsekracją” liczy się jako trudny teren dla Demonów, Nieumarłych i Istot Pustki. Awanse (3): kiedy postać znajduje się na obszarze „Uświęconego Gruntu”, wykonany z sukcesem „blok” skraca czas następnego użycia (w tej lub następnej turze) „Niezachwianej Wiary”, „Ciosu Krzyżowca” lub „Świętego Światła” o 0,5 tury (efekt ten może aktywować się nie częściej niż raz na turę). Awanse (5): zwiększa obszar zdolności Konsekracja do obszarowe (5). Obszar objęty „Konsekracją” staje się dla Demonów, Nieumarłych i Istoty Pustki wyjątkowo trudnym terenem (ruch na dystansie 1 j. wymaga poświęcenia 3 j. ruchu). Awanse (7): pozostawiona na obszarze „Uświęconego Gruntu” święta energia wywołuje świetliste wyładowania. Na początku każdej tury, którą Paladyn rozpoczyna na obszarze „Uświęconego Gruntu”, może on wytworzyć 2 impulsy energii, które zadadzą 2 wybranym celom w obszarze 1d4+1 obrażeń prawdziwych [Moc Święta] – jeśli celem jest sojusznik (nie Nieumarły, nie Demon, nie Istota Pustki) może zostać zamiast tego uzdrowiona o tożsamą wartość.",
+      "text": "Zdolność „Konsekracja” tworzy na swoim obszarze strefę uświęconego gruntu, która utrzymuje się przez 2 kolejne tury Paladyna. Kiedy Paladyn znajduje się w tej strefie, otrzymuje +1 Odporności na Magię i +3% szansy na „blok” (jeśli korzysta z tarczy). Obszar objęty „Konsekracją” liczy się jako trudny teren dla Demonów, Nieumarłych i Istot Pustki.\n\n### Awanse (3)\n\nkiedy postać znajduje się na obszarze „Uświęconego Gruntu”, wykonany z sukcesem „blok” skraca czas następnego użycia (w tej lub następnej turze) „Niezachwianej Wiary”, „Ciosu Krzyżowca” lub „Świętego Światła” o 0,5 tury (efekt ten może aktywować się nie częściej niż raz na turę).\n\n### Awanse (5)\n\nzwiększa obszar zdolności Konsekracja do obszarowe (5). Obszar objęty „Konsekracją” staje się dla Demonów, Nieumarłych i Istoty Pustki wyjątkowo trudnym terenem (ruch na dystansie 1 j. wymaga poświęcenia 3 j. ruchu).\n\n### Awanse (7)\n\npozostawiona na obszarze „Uświęconego Gruntu” święta energia wywołuje świetliste wyładowania. Na początku każdej tury, którą Paladyn rozpoczyna na obszarze „Uświęconego Gruntu”, może on wytworzyć 2 impulsy energii, które zadadzą 2 wybranym celom w obszarze 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta] – jeśli celem jest sojusznik (nie Nieumarły, nie Demon, nie Istota Pustki) może zostać zamiast tego uzdrowiona o tożsamą wartość.",
       "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
       "requirements": [
         "„Konsekracja”, „Światło Mnie Broni!”"
-      ],
-      "fields": {
-        "Awanse (3)": "kiedy postać znajduje się na obszarze „Uświęconego Gruntu”, wykonany z sukcesem „blok” skraca",
-        "Awanse (5)": "zwiększa obszar zdolności Konsekracja do obszarowe (5). Obszar objęty „Konsekracją” staje się dla",
-        "Awanse (7)": "pozostawiona na obszarze „Uświęconego Gruntu” święta energia wywołuje świetliste wyładowania."
-      }
+      ]
     },
     {
       "id": "ability:ochrona:wieksza_modlitwa_obroncy",
@@ -2067,18 +2074,14 @@
       "name": "Większa Modlitwa Obrońcy",
       "page": 266,
       "parentId": "abilitySchool:ochrona",
-      "text": "Niezachwiana wola Paladyna czyni z niego doskonałego obrońcę i wzór wytrwałości, nawet w obliczu ran. Zmniejsza koszt „Modlitwy Obrońcy” do 4 punktów Energii. Awanse (4): Zwiększa wartość uzdrowienia z „Modlitwy Obrońcy” do 1d8+1/15 STA. Awanse (8): Zwiększa wartość uzdrowienia z „Modlitwy Obrońcy” do 1d10+1/15 STA.",
+      "text": "Niezachwiana wola Paladyna czyni z niego doskonałego obrońcę i wzór wytrwałości, nawet w obliczu ran. Zmniejsza koszt „Modlitwy Obrońcy” do 4 punktów Energii.\n\n### Awanse (4)\n\nZwiększa wartość uzdrowienia z „Modlitwy Obrońcy” do 1d8+1/15 STA.\n\n### Awanse (8)\n\nZwiększa wartość uzdrowienia z „Modlitwy Obrońcy” do 1d10+1/15 STA.",
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2,
       "requirements": [
         "„Modlitwa Obrońcy”",
-        "„Koncentracja (2)"
-      ],
-      "fields": {
-        "Awanse (4)": "Zwiększa wartość uzdrowienia z „Modlitwy Obrońcy” do 1d8+1/15 STA.",
-        "Awanse (8)": "Zwiększa wartość uzdrowienia z „Modlitwy Obrońcy” do 1d10+1/15 STA."
-      }
+        "„[[Koncentracja|skill:koncentracja]] (2)"
+      ]
     },
     {
       "id": "ability:ochrona:ulepszona_tarcza_swiatlosci",
@@ -2086,13 +2089,10 @@
       "name": "Ulepszona Tarcza Światłości",
       "page": 267,
       "parentId": "abilitySchool:ochrona",
-      "text": "Zwiększa obrażenia „Tarczy Światłości” o +1/20 CHA. „Tarcza Światłości” może odbić się w dodatkowy cel za każde 2 nadliczbowe stopnie sukcesu. Może się odbić się maksymalnie do dwóch dodatkowych celów. Tarcza nie może wielokrotnie uderzyć w ten sam cel. Awanse (4): raz na 8 tur możesz użyć „Tarczy Światłości” jako akcji darmowej. Każda wykonana z sukcesem w obszarze „Uświęconego Gruntu” reakcja „Parada”, „Wytrzymałość” lub „Blok” skraca ten czas o 1 turę.",
+      "text": "Zwiększa obrażenia „Tarczy Światłości” o +1/20 CHA. „Tarcza Światłości” może odbić się w dodatkowy cel za każde 2 nadliczbowe stopnie sukcesu. Może się odbić się maksymalnie do dwóch dodatkowych celów. Tarcza nie może wielokrotnie uderzyć w ten sam cel.\n\n### Awanse (4)\n\nraz na 8 tur możesz użyć „Tarczy Światłości” jako akcji darmowej. Każda wykonana z sukcesem w obszarze „Uświęconego Gruntu” reakcja „Parada”, „Wytrzymałość” lub „Blok” skraca ten czas o 1 turę.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 1,
-      "fields": {
-        "Awanse (4)": "raz na 8 tur możesz użyć „Tarczy Światłości” jako akcji darmowej. Każda wykonana z sukcesem w"
-      }
+      "puCost": 1
     },
     {
       "id": "abilitySchool:pomsta",
@@ -2125,7 +2125,7 @@
       "name": "Egzorcysta",
       "page": 268,
       "parentId": "abilitySchool:pomsta",
-      "text": "Możesz używać „Świętego Światła”, „Obdarowania Wiarą” oraz „Oczyszczenia”, by ranić przeciwników Światłości. Zadane obrażenia są równe wartości leczenia zdolności +2. Są to obrażenia przebijające typu [Moc Święta]. Można użyć w ten sposób przeciwko: Nieumarłym, Demonom, Istotom Pustki.",
+      "text": "Możesz używać „Świętego Światła”, „Obdarowania Wiarą” oraz „Oczyszczenia”, by ranić przeciwników Światłości. Zadane obrażenia są równe wartości leczenia zdolności +2. Są to obrażenia [[przebijające|keyword:przebijajace]] typu [Moc Święta]. Można użyć w ten sposób przeciwko: Nieumarłym, Demonom, Istotom Pustki.",
       "circle": 1,
       "activation": "pasywna"
     },
@@ -2153,7 +2153,7 @@
       "name": "Niebiański Cel",
       "page": 268,
       "parentId": "abilitySchool:pomsta",
-      "text": "Kiedy zdasz test na Odwagę, twój następny atak podstawowy zadaje dodatkowo 1d8 prawdziwych obrażeń.",
+      "text": "Kiedy zdasz test na Odwagę, twój następny atak podstawowy zadaje dodatkowo 1d8 [[prawdziwych|keyword:prawdziwe]] obrażeń.",
       "circle": 1,
       "activation": "pasywna"
     },
@@ -2167,7 +2167,7 @@
       "circle": 1,
       "activation": "aktywna",
       "fields": {
-        "Typ": "wzmocnienie ataku, strach (10)",
+        "Typ": "wzmocnienie ataku, [[strach|keyword:strach_x]] (10)",
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
         "Szansa": "pewne"
@@ -2227,10 +2227,7 @@
       "text": "Zyskujesz dodatkowy zasób: „Moc Pomsty”, który pozwala ci używać potężnych zdolności niniejszego Kręgu III. Za każdym razem kiedy twój Cios Krzyżowca trafi w cel [nie zostanie sparowany czy zablokowany], zyskujesz 1% szansy na trafienie krytyczne do końca walki [maksymalnie 4%] oraz 1 jednostkę „Mocy Pomsty”. Trafienie krytyczne ataku podstawowego wzmocnionego Ciosem Krzyżowca generuje dodatkowo 2 jednostki „Mocy Pomsty”. Jednostki „Mocy Pomsty” nie resetują się po walce.",
       "circle": 3,
       "activation": "pasywna",
-      "puCost": 3,
-      "fields": {
-        "Zyskujesz dodatkowy zasób": "„Moc Pomsty”, który pozwala ci używać potężnych zdolności niniejszego Kręgu III."
-      }
+      "puCost": 3
     },
     {
       "id": "ability:pomsta:nawalnica_swiatla",
@@ -2246,7 +2243,7 @@
         "zdolność „Moc Pomsty”"
       ],
       "fields": {
-        "Typ": "natychmiastowe, rozbłysk, ogłuszenie (20)",
+        "Typ": "natychmiastowe, rozbłysk, [[ogłuszenie|keyword:ogluszenie_x]] (20)",
         "Obrażenia": "1d12+2+1/10 SPT [Moc Święta]",
         "Czas rzucania": "1 tura",
         "Koszt": "6 Mocy Pomsty",
@@ -2259,12 +2256,12 @@
       "name": "Oko za oko",
       "page": 269,
       "parentId": "abilitySchool:pomsta",
-      "text": "Zadajesz wybranemu wrogowi obrażenia przebijające równe ilości punktów Życia zadanego Ci przez wrogów w ostatniej turze. Można użyć maksymalnie raz na 4 tury. Obrażenia te nie mogą być większe, niż wartość twojego Ducha (SPT).",
+      "text": "Zadajesz wybranemu wrogowi obrażenia [[przebijające|keyword:przebijajace]] równe ilości punktów Życia zadanego Ci przez wrogów w ostatniej turze. Można użyć maksymalnie raz na 4 tury. Obrażenia te nie mogą być większe, niż wartość twojego Ducha (SPT).",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
-        "Typ": "pocisk, przebijające",
+        "Typ": "pocisk, [[przebijające|keyword:przebijajace]]",
         "Czas rzucania": "1 tura",
         "Koszt": "4 Energii",
         "Zasięg": "3+1/20 PER",
@@ -2299,11 +2296,11 @@
       "name": "Pięść Sprawiedliwości",
       "page": 269,
       "parentId": "abilitySchool:pomsta",
-      "text": "Uderzasz we wroga mocą Sprawiedliwości. Może zostać ogłuszony na 1 turę. Można użyć raz na 5 tur.",
+      "text": "Uderzasz we wroga mocą Sprawiedliwości. Może zostać [[ogłuszony|keyword:ogluszenie_x]] na 1 turę. Można użyć raz na 5 tur.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
-        "Typ": "pocisk, ogłuszenie (20)",
+        "Typ": "pocisk, [[ogłuszenie|keyword:ogluszenie_x]] (20)",
         "Czas rzucania": "0,5 tury",
         "Zasięg": "4 +1/20 PER",
         "Koszt": "6 Energii",
@@ -2333,7 +2330,7 @@
       "name": "Wierzchowiec Krzyżowca",
       "page": 269,
       "parentId": "abilitySchool:pomsta",
-      "text": "Przywołujesz Niebiańskiego Wierzchowca, którego możesz dosiadać. Możesz sam odwołać Wierzchowca – jest to pewna akcja darmowa. Przywołując Wierzchowca można wybrać, aby natychmiast dosiąść Wierzchowca bez wykonywania testu na jeździectwo. Kiedy wierzchowiec zostanie zniszczony, nie można go przywołać do kolejnego wschodu Słońca. Wierzchowiec znika gdy Paladyn utraci przytomność, zaśnie lub zginie.",
+      "text": "Przywołujesz Niebiańskiego Wierzchowca, którego możesz dosiadać. Możesz sam odwołać Wierzchowca – jest to pewna akcja darmowa. Przywołując Wierzchowca można wybrać, aby natychmiast dosiąść Wierzchowca bez wykonywania testu na [[jeździectwo|skill:jezdziectwo]]. Kiedy wierzchowiec zostanie zniszczony, nie można go przywołać do kolejnego wschodu Słońca. Wierzchowiec znika gdy Paladyn utraci przytomność, zaśnie lub zginie.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
@@ -2360,7 +2357,7 @@
       "name": "Oręż Światłości",
       "page": 270,
       "parentId": "abilitySchool:pomsta",
-      "text": "Przyzywasz uświęconą broń, która służy Ci za osłonę. Jeśli do początku kolejnej tury osłona ta nie zostanie zniszczona, przemienia się ona w rząd broni, która zostaje wystrzelona w tej turze. Powstają 4 bronie, które liczą się jako pociski. Pociski wystrzeliwane są w tym samym czasie, jednak cele dla każdego z nich mogą być wybierane niezależnie. Zdolności można użyć raz na godzinę. Etap 1: Osłona Broni",
+      "text": "Przyzywasz uświęconą broń, która służy Ci za osłonę. Jeśli do początku kolejnej tury osłona ta nie zostanie zniszczona, przemienia się ona w rząd broni, która zostaje wystrzelona w tej turze. Powstają 4 bronie, które liczą się jako pociski. Pociski wystrzeliwane są w tym samym czasie, jednak cele dla każdego z nich mogą być wybierane niezależnie. Zdolności można użyć raz na godzinę.",
       "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
@@ -2526,7 +2523,7 @@
       "classId": "class:paladyn",
       "level": 20,
       "activation": "pasywna",
-      "text": "Cios Krzyżowca, Młot Osądu i Konsekracja powodują spowolnienie (2,1) i zadają 2 punkty obrażeń więcej (1 w przypadku korzystania z 2 broni jednoręcznych)."
+      "text": "Cios Krzyżowca, Młot Osądu i Konsekracja powodują [[spowolnienie|keyword:spowolnienie_x_y]] (2,1) i zadają 2 punkty obrażeń więcej (1 w przypadku korzystania z 2 broni jednoręcznych)."
     },
     {
       "id": "talent:paladyn:20:pieta",
@@ -2548,7 +2545,7 @@
       "classId": "class:paladyn",
       "level": 20,
       "activation": "pasywna",
-      "text": "jeśli „Pięść Sprawiedliwości” trafi cel, zmniejszy pancerz i odporność na magię celu o 2 na 2 tury oraz zada 2d4+2 obrażeń prawdziwych [Moc Święta]."
+      "text": "jeśli „Pięść Sprawiedliwości” trafi cel, zmniejszy pancerz i odporność na magię celu o 2 na 2 tury oraz zada 2d4+2 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta]."
     },
     {
       "id": "talent:paladyn:20:straznik_krolow",
@@ -2570,7 +2567,7 @@
       "classId": "class:paladyn",
       "level": 25,
       "activation": "pasywna",
-      "text": "trafienia krytyczne twoich zdolności leczących powodują, że poza głównym celem zaklęcia, uleczony zostanie również wybrany sojusznik w odległości do 5 j. od pierwotnego celu. Dodatkowo szansa na trafienie krytyczne rośnie o 2%. Strona | 271"
+      "text": "trafienia krytyczne twoich zdolności leczących powodują, że poza głównym celem zaklęcia, uleczony zostanie również wybrany sojusznik w odległości do 5 j. od pierwotnego celu. Dodatkowo szansa na trafienie krytyczne rośnie o 2%."
     },
     {
       "id": "talent:paladyn:25:laska_niebios",
@@ -2625,7 +2622,7 @@
       "classId": "class:paladyn",
       "level": 5,
       "activation": "aktywna",
-      "text": "oślepiasz wszystkie cele na obszarze (5). Wykonują one darmowy test na Koncentrację. Jeśli zawiodą, na okres kolejnej tury, ich szansa na sukces wszystkich akcji jest zmniejszona o 20.",
+      "text": "oślepiasz wszystkie cele na obszarze (5). Wykonują one darmowy test na [[Koncentrację|skill:koncentracja]]. Jeśli zawiodą, na okres kolejnej tury, ich szansa na sukces wszystkich akcji jest zmniejszona o 20.",
       "fields": {
         "Szansa": "UM+10",
         "Czas rzucania": "0,5 tury.",

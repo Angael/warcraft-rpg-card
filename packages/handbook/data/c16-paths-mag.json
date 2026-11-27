@@ -38,7 +38,7 @@
       "name": "Księga Zaklęć",
       "page": 160,
       "parentId": "pathLevel:mag:mag_dalaranu:1",
-      "text": "zaczynasz grę z Księgą, którą możesz używać trzymając w drugiej dłoni. Księga zapewnia 1+1/5 poziomu INT oraz CHA. Dodatkowo, daje Ci możliwość korzystania z wybranych zdolności aktywnych z ksiąg Maga, które zapisane są w księdze, bez potrzeby ich wykupywania. Zdolności z księgi mogą być warte 4+1/5 poziomu PU. Możesz zmienić zaklęcie zapisane w księdze za koszt 1 Punktu Przygotowania za każdy PU wartości zdolności.",
+      "text": "zaczynasz grę z Księgą, którą możesz używać trzymając w drugiej dłoni. Księga zapewnia 1+1/5 poziomu INT oraz CHA. Dodatkowo, daje Ci możliwość korzystania z wybranych zdolności aktywnych z ksiąg Maga, które zapisane są w księdze, bez potrzeby ich wykupywania. Zdolności z księgi mogą być warte 4+1/5 poziomu PU. Możesz zmienić zaklęcie zapisane w księdze za koszt 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]] za każdy PU wartości zdolności.",
       "classPathId": "classPath:mag:mag_dalaranu",
       "level": 1
     },
@@ -59,7 +59,7 @@
       "name": "Dekonstrukcja",
       "page": 160,
       "parentId": "pathLevel:mag:mag_dalaranu:11",
-      "text": "skraca czas rzucania Kuli Ognia, Lodowego Pocisku i Tajemnego Wybuchu do 0,5 tury. Możesz zużyć 1 Punkt Przygotowania, by skrócić czas rzucania dowolnej zdolności o 0,5 tury (można użyć raz na turę). Jeśli czas rzucania zostaje skrócony do 0, akcja liczy się jako darmowa i nie zużywa limitu akcji danego typu.",
+      "text": "skraca czas rzucania Kuli Ognia, Lodowego Pocisku i Tajemnego Wybuchu do 0,5 tury. Możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by skrócić czas rzucania dowolnej zdolności o 0,5 tury (można użyć raz na turę). Jeśli czas rzucania zostaje skrócony do 0, akcja liczy się jako darmowa i nie zużywa limitu akcji danego typu.",
       "classPathId": "classPath:mag:mag_dalaranu",
       "level": 11
     },
@@ -69,7 +69,7 @@
       "name": "Wirtuoz Magii",
       "page": 160,
       "parentId": "pathLevel:mag:mag_dalaranu:11",
-      "text": "zwiększa Odporność na Magię Maga o 1. Jeśli w promieniu 3 j. od Maga nie ma innej istoty [poza istotami przywołanymi przez Maga], może on użyć reakcji, by zmniejszyć obrażenia dowolnego ataku magicznego [typu: Pocisk lub Natychmiastowe] o 1d6+1/10 INT.",
+      "text": "zwiększa [[Odporność na Magię|keyword:odpornosc_na_magie]] Maga o 1. Jeśli w promieniu 3 j. od Maga nie ma innej istoty [poza istotami przywołanymi przez Maga], może on użyć reakcji, by zmniejszyć obrażenia dowolnego ataku magicznego [typu: Pocisk lub Natychmiastowe] o 1d6+1/10 INT.",
       "classPathId": "classPath:mag:mag_dalaranu",
       "level": 11
     },
@@ -100,7 +100,7 @@
       "name": "Magister Cytadeli",
       "page": 160,
       "parentId": "pathLevel:mag:mag_dalaranu:16",
-      "text": "podnosisz swój maksymalny poziom do 27, jak również podnosi twój Współczynnik Doświadczenia o 7%. Możesz poświęcić 2 Punkty Przygotowania i 4 godziny czasu, by wyedukować chętną istotę, co zwiększa trwale jej Współczynnik Doświadczenia o 5%. Efektu można użyć raz na danej istocie.",
+      "text": "podnosisz swój maksymalny poziom do 27, jak również podnosi twój Współczynnik Doświadczenia o 7%. Możesz poświęcić 2 [[Punkty Przygotowania|keyword:punkty_przygotowania]] i 4 godziny czasu, by wyedukować chętną istotę, co zwiększa trwale jej Współczynnik Doświadczenia o 5%. Efektu można użyć raz na danej istocie.",
       "classPathId": "classPath:mag:mag_dalaranu",
       "level": 16
     },
@@ -317,7 +317,7 @@
       "name": "Tarcza Many",
       "page": 161,
       "parentId": "pathLevel:mag:mag_starszej_drogi:17",
-      "text": "otrzymujesz zdolność „Osłonę Mocy Tajemnych” z księgi Mocy Tajemnych Maga (jeśli już ją posiadasz, odzyskujesz 2 PU). Możesz użyć jej na sobie. Przelicznik wchłoniętych obrażeń na koszt Energii maga wzrasta z 3 do 4.",
+      "text": "otrzymujesz zdolność „[[Osłonę|keyword:oslona]] Mocy Tajemnych” z księgi Mocy Tajemnych Maga (jeśli już ją posiadasz, odzyskujesz 2 PU). Możesz użyć jej na sobie. Przelicznik wchłoniętych obrażeń na koszt Energii maga wzrasta z 3 do 4.",
       "classPathId": "classPath:mag:mag_starszej_drogi",
       "level": 17
     },
@@ -327,7 +327,7 @@
       "name": "Pierścienie Mocy",
       "page": 161,
       "parentId": "pathLevel:mag:mag_starszej_drogi:17",
-      "text": "otaczają Cię magiczne znaki (liczba Punktów Przygotowania). Po zostaniu zaatakowanym (nawet jeśli atak nie trafił lub został zniwelowany reakcją), możesz aktywować pierścień (darmowa reakcja), by rzucić wybrane zaklęcie o czasie rzucania do 0,5 tury. Zdolność ta nie zużyje kosztu Energii, ale jej szansa na sukces jest zmniejszona o 15. Znaki odnawiają się wraz z Punktami Przygotowania.",
+      "text": "otaczają Cię magiczne znaki (liczba [[Punktów Przygotowania|keyword:punkty_przygotowania]]). Po zostaniu zaatakowanym (nawet jeśli atak nie trafił lub został zniwelowany reakcją), możesz aktywować pierścień (darmowa reakcja), by rzucić wybrane zaklęcie o czasie rzucania do 0,5 tury. Zdolność ta nie zużyje kosztu Energii, ale jej szansa na sukces jest zmniejszona o 15. Znaki odnawiają się wraz z Punktami Przygotowania.",
       "classPathId": "classPath:mag:mag_starszej_drogi",
       "level": 17
     },
@@ -364,7 +364,7 @@
       "name": "Mana w powietrzu",
       "page": 161,
       "parentId": "pathLevel:mag:mag_starszej_drogi:9",
-      "text": "kiedy używasz Punktu Przeznaczenia, koszt rzucenia twojej kolejnej zdolności zmniejsza się o 3 Energii. Wejście w Tryb Heroiczny przywraca całą Energię.",
+      "text": "kiedy używasz [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], koszt rzucenia twojej kolejnej zdolności zmniejsza się o 3 Energii. Wejście w Tryb Heroiczny przywraca całą Energię.",
       "classPathId": "classPath:mag:mag_starszej_drogi",
       "level": 9
     },
@@ -384,7 +384,7 @@
       "name": "Osobliwość [Magia Tajemna]",
       "page": 162,
       "parentId": "pathLevel:mag:mag_starszej_drogi:22",
-      "text": "zakrzywiasz materię rzeczywistości w swojej dłoni, a następnie wysyłasz tą anomalię w wybranym kierunku (w linii prostej). Osobliwość przebija się przez wszystkie cele w linii i zadaje im obrażenia prawdziwe. Mag może dokonać drugi rzut, który dokona detonacji Osobliwości w wybranym punkcie jej trasy [zadając obrażenia obszarowe (3)]. Jeśli Mag sam nie zdetonuje Osobliwości, wybuchnie ona na maksymalnym zasięgu zdolności. Energia wpływa też na Maga. Musi zdać darmowy test na Koncentrację – jeśli zawiedzie zostaje Ogłuszony. Typ: pocisk, prawdziwe, obszarowe (3) Czas rzucania: 1 tura Obrażenia: 1d12+1/10 INT (prawdziwe) [osobliwość], 1d20+1/20 INT [detonacja] Koszt: 12 Energii Zasięg: 20+1/5 INT Szansa: UM-15 (1. rzut na sukces, 2. na detonację)",
+      "text": "zakrzywiasz materię rzeczywistości w swojej dłoni, a następnie wysyłasz tą anomalię w wybranym kierunku (w linii prostej). Osobliwość przebija się przez wszystkie cele w linii i zadaje im obrażenia [[prawdziwe|keyword:prawdziwe]]. Mag może dokonać drugi rzut, który dokona detonacji Osobliwości w wybranym punkcie jej trasy [zadając obrażenia obszarowe (3)]. Jeśli Mag sam nie zdetonuje Osobliwości, wybuchnie ona na maksymalnym zasięgu zdolności. Energia wpływa też na Maga. Musi zdać darmowy test na Koncentrację – jeśli zawiedzie zostaje Ogłuszony. Typ: pocisk, prawdziwe, obszarowe (3) Czas rzucania: 1 tura Obrażenia: 1d12+1/10 INT (prawdziwe) [osobliwość], 1d20+1/20 INT [detonacja] Koszt: 12 Energii Zasięg: 20+1/5 INT Szansa: UM-15 (1. rzut na sukces, 2. na detonację)",
       "classPathId": "classPath:mag:mag_starszej_drogi",
       "level": 22
     },
@@ -404,7 +404,7 @@
       "name": "Fala Głębi [Mróz]",
       "page": 162,
       "parentId": "pathLevel:mag:mag_starszej_drogi:22",
-      "text": "przywołujesz falę z Wodnych Żywiołaków. Fala przesuwa się z prędkością do 3 jednostek na turę. Cel, który wejdzie w kontakt z falą otrzyma 1d20+1/10 INT obrażeń i zostanie spowolniony (1,1). Za początek każdej tury przebywania w obszarze fali, cel będzie musiał zdać test na Pływanie - 30 (za własne pół tury) – jeśli zawiedzie, otrzyma (1d4+liczba stopni porażki w teście) prawdziwych obrażeń. Typ: przywołanie (okres 4+1/10 INT tur) Wymiary Fali: 3 x 10+1/10 INT Czas rzucania: 2 tury Koszt: 15 Energii Zasięg: 3+1/10 INT j. (najkrótsza odległość) Szansa: UM-20 (2x)",
+      "text": "przywołujesz falę z Wodnych Żywiołaków. Fala przesuwa się z prędkością do 3 jednostek na turę. Cel, który wejdzie w kontakt z falą otrzyma 1d20+1/10 INT obrażeń i zostanie spowolniony (1,1). Za początek każdej tury przebywania w obszarze fali, cel będzie musiał zdać test na Pływanie - 30 (za własne pół tury) – jeśli zawiedzie, otrzyma (1d4+liczba stopni porażki w teście) [[prawdziwych|keyword:prawdziwe]] obrażeń. Typ: [[przywołanie|keyword:przywolanie]] (okres 4+1/10 INT tur) Wymiary Fali: 3 x 10+1/10 INT Czas rzucania: 2 tury Koszt: 15 Energii Zasięg: 3+1/10 INT j. (najkrótsza odległość) Szansa: UM-20 (2x)",
       "classPathId": "classPath:mag:mag_starszej_drogi",
       "level": 22
     },
@@ -473,7 +473,7 @@
       "name": "Ożywienie nieumarłego [ranga II]",
       "page": 163,
       "parentId": "pathLevel:mag:akolita_kultu_potepionych:13",
-      "text": "możesz od teraz kontrolować 2 Nieumarłych poziomu pospolitego zapewnianych przez Ożywienie nieumarłego. Dodatkowo, masz możliwość ożywienia istot nieumarłych poziomu awanturniczego, jednak w tym przypadku istota taka liczy się jako dwie istoty poziomu pospolitego, jeśli chodzi o limit kontroli. Przywołanie istoty poziomu awanturniczego wymaga 2 ciał [lub jednego rozmiaru dużego], jak również 2 Punktów Przygotowania.",
+      "text": "możesz od teraz kontrolować 2 Nieumarłych poziomu pospolitego zapewnianych przez Ożywienie nieumarłego. Dodatkowo, masz możliwość ożywienia istot nieumarłych poziomu awanturniczego, jednak w tym przypadku istota taka liczy się jako dwie istoty poziomu pospolitego, jeśli chodzi o limit kontroli. [[Przywołanie|keyword:przywolanie]] istoty poziomu awanturniczego wymaga 2 ciał [lub jednego rozmiaru dużego], jak również 2 [[Punktów Przygotowania|keyword:punkty_przygotowania]].",
       "classPathId": "classPath:mag:akolita_kultu_potepionych",
       "level": 13
     },
@@ -541,7 +541,7 @@
       "name": "Istota Nocy",
       "page": 163,
       "parentId": "pathLevel:mag:akolita_kultu_potepionych:4",
-      "text": "Nekromanta nie musi spać. Dodatkowo zapewnia +1 Punkt Przygotowania.",
+      "text": "Nekromanta nie musi spać. Dodatkowo zapewnia +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
       "classPathId": "classPath:mag:akolita_kultu_potepionych",
       "level": 4
     },
@@ -610,7 +610,7 @@
       "name": "Ożywienie nieumarłego [ranga III]",
       "page": 163,
       "parentId": "pathLevel:mag:akolita_kultu_potepionych:22",
-      "text": "możesz kontrolować 3 nieumarłych poziomu pospolitego. Zyskujesz również możliwość przywołania istot nieumarłych poziomu rycerskiego. Do ich utworzenia potrzebne są 6 pobliskich zwłok [zwłoki istoty dużej liczą się za 2 średnie lub mniejsze], jak również 3 Punkty Przygotowania. Istota taka liczy się za 3 istoty poziomu pospolitego.",
+      "text": "możesz kontrolować 3 nieumarłych poziomu pospolitego. Zyskujesz również możliwość [[przywołania|keyword:przywolanie]] istot nieumarłych poziomu rycerskiego. Do ich utworzenia potrzebne są 6 pobliskich zwłok [zwłoki istoty dużej liczą się za 2 średnie lub mniejsze], jak również 3 [[Punkty Przygotowania|keyword:punkty_przygotowania]]. Istota taka liczy się za 3 istoty poziomu pospolitego.",
       "classPathId": "classPath:mag:akolita_kultu_potepionych",
       "level": 22
     },
@@ -679,7 +679,7 @@
       "name": "Magia Zasilana Życiem",
       "page": 164,
       "parentId": "pathLevel:mag:spaczony_mag:4",
-      "text": "zwiększa twoje UM o wartość równą 10+1/5 STA. Kiedy chcesz rzucić zdolność możesz wybrać, by zadała ona dodatkowo +1/10 STA obrażeń (+1/20 STA w przypadku obrażeń w czasie, obszarowych, gradu), jednak zadała również tobie obrażenia o wartości 2 punktów życia (obrażenia własne prawdziwe otrzymywane niezależnie od wyniku testu na sukces zdolności). Koszt akcji to 1 punkt Kondycji.",
+      "text": "zwiększa twoje UM o wartość równą 10+1/5 STA. Kiedy chcesz rzucić zdolność możesz wybrać, by zadała ona dodatkowo +1/10 STA obrażeń (+1/20 STA w przypadku obrażeń w czasie, obszarowych, gradu), jednak zadała również tobie obrażenia o wartości 2 punktów życia (obrażenia własne [[prawdziwe|keyword:prawdziwe]] otrzymywane niezależnie od wyniku testu na sukces zdolności). Koszt akcji to 1 punkt Kondycji.",
       "classPathId": "classPath:mag:spaczony_mag",
       "level": 4
     },
@@ -710,7 +710,7 @@
       "name": "Spaczone Płomienie",
       "page": 164,
       "parentId": "pathLevel:mag:spaczony_mag:8",
-      "text": "jeśli 1 cel objęty jest zarówno efektem obrażeń w czasie z Księgi Ognia, jak również efektem negatywnym z księgi Cierpienia, na początek swojej tury będzie otrzymywał 1d4+1/20 INT obrażeń prawdziwych.",
+      "text": "jeśli 1 cel objęty jest zarówno efektem obrażeń w czasie z Księgi Ognia, jak również efektem negatywnym z księgi Cierpienia, na początek swojej tury będzie otrzymywał 1d4+1/20 INT obrażeń [[prawdziwych|keyword:prawdziwe]].",
       "classPathId": "classPath:mag:spaczony_mag",
       "level": 8
     },
@@ -741,7 +741,7 @@
       "name": "Płomień i Ból",
       "page": 164,
       "parentId": "pathLevel:mag:spaczony_mag:12",
-      "text": "możesz zużyć 1 Punkt Przygotowania by sprawić, że czas rzucania kolejnej zdolności typu „obrażenia w czasie” lub „klątwa” będzie skrócony o 0,5 tury. Otrzymujesz +1 Punkt Przygotowania.",
+      "text": "możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] by sprawić, że czas rzucania kolejnej zdolności typu „obrażenia w czasie” lub „klątwa” będzie skrócony o 0,5 tury. Otrzymujesz +1 Punkt Przygotowania.",
       "classPathId": "classPath:mag:spaczony_mag",
       "level": 12
     },
@@ -751,7 +751,7 @@
       "name": "Tarcza Życia",
       "page": 164,
       "parentId": "pathLevel:mag:spaczony_mag:12",
-      "text": "możesz zużyć 1 Punkt Przygotowania, by otrzymać Osłonę o mocy 2d6+1/20 STA, jednak otrzymać również 1d4 własnych obrażeń prawdziwych. Osłona otrzymuje się przez maksymalnie 4 godziny.",
+      "text": "możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by otrzymać [[Osłonę|keyword:oslona]] o mocy 2d6+1/20 STA, jednak otrzymać również 1d4 własnych obrażeń [[prawdziwych|keyword:prawdziwe]]. Osłona otrzymuje się przez maksymalnie 4 godziny.",
       "classPathId": "classPath:mag:spaczony_mag",
       "level": 12
     },
@@ -802,7 +802,7 @@
       "name": "Piromanta",
       "page": 164,
       "parentId": "pathLevel:mag:spaczony_mag:20",
-      "text": "za każdym razem kiedy wróg otrzymuje obrażenia w czasie (zadane przez jedną z twoich zdolności z księgi Ognia lub Cierpienia), otrzymujesz ładunek 1 ładunek „Piromanty”. Możesz mieć maksymalnie 10 ładunków. Tracisz 1 ładunek na koniec każdej tury, w której nie użyłeś żadnej zdolności ofensywnej. Jako akcję darmową możesz zużywać ładunki, by otrzymać wybrany z poniższych efektów:\n- Regenerujesz 1d4 Energii – koszt: 3 ładunki\n- Regenerujesz 2d4 Życia – koszt: 3 ładunki\n- Zwiększasz zasięg swoich ruchów do końca obecnej tury o +1/+2/+3 – koszt: 3 ładunki\n- Regenerujesz 1 Punkt Przygotowania – koszt: 8 ładunków",
+      "text": "za każdym razem kiedy wróg otrzymuje obrażenia w czasie (zadane przez jedną z twoich zdolności z księgi Ognia lub Cierpienia), otrzymujesz ładunek 1 ładunek „Piromanty”. Możesz mieć maksymalnie 10 ładunków. Tracisz 1 ładunek na koniec każdej tury, w której nie użyłeś żadnej zdolności ofensywnej. Jako akcję darmową możesz zużywać ładunki, by otrzymać wybrany z poniższych efektów:\n- Regenerujesz 1d4 Energii – koszt: 3 ładunki\n- Regenerujesz 2d4 Życia – koszt: 3 ładunki\n- Zwiększasz zasięg swoich ruchów do końca obecnej tury o +1/+2/+3 – koszt: 3 ładunki\n- Regenerujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] – koszt: 8 ładunków",
       "classPathId": "classPath:mag:spaczony_mag",
       "level": 20
     },
@@ -1184,7 +1184,7 @@
       "name": "Gotowe znaki",
       "page": 166,
       "parentId": "pathLevel:mag:magiczne_ostrze:12",
-      "text": "możesz zużyć 1 Punkt Przygotowania, by jako darmową akcję móc użyć jednego ze swoich Glifów [można użyć raz na 4 tury]. Zyskujesz również 1 Punkt Przygotowania.",
+      "text": "możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by jako darmową akcję móc użyć jednego ze swoich Glifów [można użyć raz na 4 tury]. Zyskujesz również 1 Punkt Przygotowania.",
       "classPathId": "classPath:mag:magiczne_ostrze",
       "level": 12
     },
@@ -1235,7 +1235,7 @@
       "name": "Wachlarz Mieczy",
       "page": 166,
       "parentId": "pathLevel:mag:magiczne_ostrze:22",
-      "text": "za 0,5 tury [akcja typu „Inne”] masz możliwość przywołania 6 mieczy z czystej magii, które tworzą wachlarz za twoimi plecami. Koszt tej akcji to 6 Energii. Miecze dają Ci 24% szansy na „blok”. Raz na turę, jako akcję darmową, możesz chwycić jedno z ostrzy w swoją wolną rękę i wykonać nią atak podstawowy. Obrażenia tego ataku to 1d8+ 1/20 INT + 1/20 AGY. Niezależnie czy atak zadał obrażenia czy nie, miecz znika po jego wyprowadzeniu, a szansa na „blok” tej zdolności zmniejsza się o 4%. Skuteczny „blok” również powoduje utratę 1 miecza i spadek szansy na blok o 4%. Wszystkie miecze znikają po upływie 10 tur. Można użyć raz na dzień.",
+      "text": "za 0,5 tury [akcja typu „Inne”] masz możliwość [[przywołania|keyword:przywolanie]] 6 mieczy z czystej magii, które tworzą wachlarz za twoimi plecami. Koszt tej akcji to 6 Energii. Miecze dają Ci 24% szansy na „blok”. Raz na turę, jako akcję darmową, możesz chwycić jedno z ostrzy w swoją wolną rękę i wykonać nią atak podstawowy. Obrażenia tego ataku to 1d8+ 1/20 INT + 1/20 AGY. Niezależnie czy atak zadał obrażenia czy nie, miecz znika po jego wyprowadzeniu, a szansa na „blok” tej zdolności zmniejsza się o 4%. Skuteczny „blok” również powoduje utratę 1 miecza i spadek szansy na blok o 4%. Wszystkie miecze znikają po upływie 10 tur. Można użyć raz na dzień.",
       "classPathId": "classPath:mag:magiczne_ostrze",
       "level": 22
     },
@@ -1275,7 +1275,7 @@
       "name": "Zielarz doskonały",
       "page": 167,
       "parentId": "pathLevel:mag:alchemik:12",
-      "text": "otrzymujesz za darmo zdolność „Ekspert Herbalizmu” z Księgi Tajemnic Alchemicznych. Skraca czas użycia „Herbalizmu” do 30 minut. Otrzymujesz dodatkowo 1 Punkt Przygotowania.",
+      "text": "otrzymujesz za darmo zdolność „Ekspert Herbalizmu” z Księgi Tajemnic Alchemicznych. Skraca czas użycia „Herbalizmu” do 30 minut. Otrzymujesz dodatkowo 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
       "classPathId": "classPath:mag:alchemik",
       "level": 12
     },
@@ -1527,7 +1527,7 @@
       "name": "Wynalazca",
       "page": 168,
       "parentId": "pathLevel:mag:technomag:1",
-      "text": "zyskujesz dostęp do projektów z Suplementu Magicznych Wynalazków. Wytworzenie każdego wynalazku zajmuje 6 godzin oraz kosztuje 1 Punkt Przygotowania. Zaczynasz grę z 1 wybranym wynalazkiem [z wynalazków tych może korzystać tylko Technomag].",
+      "text": "zyskujesz dostęp do projektów z Suplementu Magicznych Wynalazków. Wytworzenie każdego wynalazku zajmuje 6 godzin oraz kosztuje 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]]. Zaczynasz grę z 1 wybranym wynalazkiem [z wynalazków tych może korzystać tylko Technomag].",
       "classPathId": "classPath:mag:technomag",
       "level": 1
     },
@@ -1537,7 +1537,7 @@
       "name": "Podręczny warsztat",
       "page": 168,
       "parentId": "pathLevel:mag:technomag:1",
-      "text": "zwiększa maksymalne Obciążenie o 2 j. Otrzymujesz 1 Punkt Przygotowania oraz „Majsterkowanie (1 i 2)”.",
+      "text": "zwiększa maksymalne Obciążenie o 2 j. Otrzymujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] oraz „Majsterkowanie (1 i 2)”.",
       "classPathId": "classPath:mag:technomag",
       "level": 1
     },
@@ -1638,7 +1638,7 @@
       "name": "Cudo Techniki",
       "page": 168,
       "parentId": "pathLevel:mag:technomag:21",
-      "text": "możesz skonstruować Mecha, do którego jesteś w stanie wsiadać. Koszt to 15 żelaza, części o wartości 10 złota, 3 Kryształy Magiczne oraz 3 Punkty Przygotowania. Konstrukcja Mecha zajmuje 24h (można podzielić na max. 3 razy).",
+      "text": "możesz skonstruować Mecha, do którego jesteś w stanie wsiadać. Koszt to 15 żelaza, części o wartości 10 złota, 3 Kryształy Magiczne oraz 3 [[Punkty Przygotowania|keyword:punkty_przygotowania]]. Konstrukcja Mecha zajmuje 24h (można podzielić na max. 3 razy).",
       "classPathId": "classPath:mag:technomag",
       "level": 21
     },
@@ -1782,7 +1782,7 @@
       "name": "Telekinetyczny Rzut",
       "page": 169,
       "parentId": "pathLevel:mag:arkaniczny_animator:6",
-      "text": "magicznie rzucasz luźnym, lub ożywionym przez Ciebie przedmiotem w okolicy z ogromną prędkością. Przy trafieniu krytycznym luźnym przedmiotem, staje się ożywiony [na 4 tury, niezależnie od ograniczenia Ożywionych Przedmiotów]. Przy trafieniu krytycznym ożywionym przedmiotem, wywołuje Ogłuszenie (0) celu.",
+      "text": "magicznie rzucasz luźnym, lub ożywionym przez Ciebie przedmiotem w okolicy z ogromną prędkością. Przy trafieniu krytycznym luźnym przedmiotem, staje się ożywiony [na 4 tury, niezależnie od ograniczenia Ożywionych Przedmiotów]. Przy trafieniu krytycznym ożywionym przedmiotem, wywołuje [[Ogłuszenie (0)|keyword:ogluszenie_x]] celu.",
       "classPathId": "classPath:mag:arkaniczny_animator",
       "level": 6,
       "fields": {
@@ -1876,7 +1876,7 @@
       "name": "Zaklinanie Bojowe",
       "page": 170,
       "parentId": "pathLevel:mag:zaklinacz_bojowy:1",
-      "text": "na początku walki, możesz objąć elementy pancerza jednego sojusznika (nie siebie) jednym typem poznanego Zaklęcia z Księgi Zaklinania. Użycie Zaklęcia Kręgu II i III zawiera w sobie również ulepszenia wcześniejszych kręgów danego rodzaju. Zaklinanie Bojowe kosztuje 4 Energii i 1 Punkt Przygotowania, nie posiada standardowego kosztu, czasu nakładania ani wymagań, ale znika po minucie poza walką. Można użyć Zaklinania Bojowego na standardowo zaklętym ekwipunku bez utraty pierwotnych wzmocnień.",
+      "text": "na początku walki, możesz objąć elementy pancerza jednego sojusznika (nie siebie) jednym typem poznanego Zaklęcia z Księgi Zaklinania. Użycie Zaklęcia Kręgu II i III zawiera w sobie również ulepszenia wcześniejszych kręgów danego rodzaju. Zaklinanie Bojowe kosztuje 4 Energii i 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], nie posiada standardowego kosztu, czasu nakładania ani wymagań, ale znika po minucie poza walką. Można użyć Zaklinania Bojowego na standardowo zaklętym ekwipunku bez utraty pierwotnych wzmocnień.",
       "classPathId": "classPath:mag:zaklinacz_bojowy",
       "level": 1
     },
@@ -2103,7 +2103,7 @@
       "name": "Pieczęć Ognia",
       "page": 170,
       "parentId": "pathLevel:mag:zaklinacz_bojowy:9",
-      "text": "po użyciu zdolności z Księgi Ognia, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by zadać wszystkim wrogom w rozbłysku wokół celu twojego Zaklinania Bojowego 1d4+2 obrażeń natychmiastowych przebijających.",
+      "text": "po użyciu zdolności z Księgi Ognia, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by zadać wszystkim wrogom w rozbłysku wokół celu twojego Zaklinania Bojowego 1d4+2 obrażeń natychmiastowych [[przebijających|keyword:przebijajace]].",
       "classPathId": "classPath:mag:zaklinacz_bojowy",
       "level": 9
     },
@@ -2183,7 +2183,7 @@
       "name": "Tajemne Inferno",
       "page": 171,
       "parentId": "pathLevel:mag:piromanta:13",
-      "text": "przy trafieniu krytycznym „Tajemnym Wybuchem” lub „Tajemną Eksplozją” zmniejszasz Odporność Na Magię celu o 1/20 INT i podpalasz go, zadając 1+1/20 INT obrażeń prawdziwych na początku jego 2 kolejnych tur.",
+      "text": "przy trafieniu krytycznym „Tajemnym Wybuchem” lub „Tajemną Eksplozją” zmniejszasz [[Odporność Na Magię|keyword:odpornosc_na_magie]] celu o 1/20 INT i podpalasz go, zadając 1+1/20 INT obrażeń [[prawdziwych|keyword:prawdziwe]] na początku jego 2 kolejnych tur.",
       "classPathId": "classPath:mag:piromanta",
       "level": 13
     },
@@ -2296,7 +2296,7 @@
       "name": "Furia Żywiołu Ognia",
       "page": 171,
       "parentId": "pathLevel:mag:piromanta:22",
-      "text": "otrzymujesz talent „Wstrząs Lawy” z poziomu 5 Szamana. Koszt PU zdolności „Wulkan” zmniejszony jest o 1/15 INT, a Punkty Przygotowania postaci podczas rytuały mogą wynieść wartości ujemne – wówczas Piromanta w kolejnych dniach po wypoczynku, zamiast regenerować się do pełni zasobu, dodaje wartość maksymalnych Punktów przygotowania do obecnej wartości.",
+      "text": "otrzymujesz talent „Wstrząs Lawy” z poziomu 5 Szamana. Koszt PU zdolności „Wulkan” zmniejszony jest o 1/15 INT, a [[Punkty Przygotowania|keyword:punkty_przygotowania]] postaci podczas rytuały mogą wynieść wartości ujemne – wówczas Piromanta w kolejnych dniach po wypoczynku, zamiast regenerować się do pełni zasobu, dodaje wartość maksymalnych Punktów przygotowania do obecnej wartości.",
       "classPathId": "classPath:mag:piromanta",
       "level": 22
     },
@@ -2348,7 +2348,7 @@
       "name": "Skradziony czas",
       "page": 172,
       "parentId": "pathLevel:mag:wedrujacy_w_czasie:1",
-      "text": "otrzymujesz zasób Piasków Czasu (PC), który pozwala Ci używać zdolności zdobywanej w tej ścieżce. Możesz posiadać maksymalnie 4 PC. Generujesz 1 PC za każdym razem gdy użyjesz „Zaklęcia Spowalniającego” lub Punktu Przeznaczenia [Tryb Heroiczny zapewnia 2 PC]. Możesz użyć 4 PC, by kolejne użycie „Zaklęcia Spowalniającego” stało się akcją darmową.",
+      "text": "otrzymujesz zasób Piasków Czasu (PC), który pozwala Ci używać zdolności zdobywanej w tej ścieżce. Możesz posiadać maksymalnie 4 PC. Generujesz 1 PC za każdym razem gdy użyjesz „Zaklęcia Spowalniającego” lub [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] [Tryb Heroiczny zapewnia 2 PC]. Możesz użyć 4 PC, by kolejne użycie „Zaklęcia Spowalniającego” stało się akcją darmową.",
       "classPathId": "classPath:mag:wedrujacy_w_czasie",
       "level": 1
     },
@@ -2358,7 +2358,7 @@
       "name": "+5% współczynnik doświadczenia, +1 Punkt Przeznaczenia",
       "page": 172,
       "parentId": "pathLevel:mag:wedrujacy_w_czasie:1",
-      "text": "+5% współczynnik doświadczenia, +1 Punkt Przeznaczenia",
+      "text": "+5% współczynnik doświadczenia, +1 [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]]",
       "classPathId": "classPath:mag:wedrujacy_w_czasie",
       "level": 1
     },
@@ -2379,7 +2379,7 @@
       "name": "Wejrzenie w linie czasu",
       "page": 172,
       "parentId": "pathLevel:mag:wedrujacy_w_czasie:3",
-      "text": "możesz użyć 1 PC, by podczas użycia kolejnego Punktu Przeznaczenia rzucić 2 razy i móc wybrać wynik.",
+      "text": "możesz użyć 1 PC, by podczas użycia kolejnego [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] rzucić 2 razy i móc wybrać wynik.",
       "classPathId": "classPath:mag:wedrujacy_w_czasie",
       "level": 3
     },
@@ -2517,7 +2517,7 @@
       "name": "Ochrona przed paradoksem",
       "page": 172,
       "parentId": "pathLevel:mag:wedrujacy_w_czasie:22",
-      "text": "jeśli po użyciu Punktu Przeznaczenia nie osiągnąłeś sukcesu, możesz ponowić rzut. Efekt może aktywować się raz dziennie.",
+      "text": "jeśli po użyciu [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] nie osiągnąłeś sukcesu, możesz ponowić rzut. Efekt może aktywować się raz dziennie.",
       "classPathId": "classPath:mag:wedrujacy_w_czasie",
       "level": 22
     },

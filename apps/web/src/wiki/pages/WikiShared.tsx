@@ -46,7 +46,7 @@ export function Crumbs({ items }: { items: ReactNode[] }) {
   return (
     <nav className={s.crumbs} aria-label="Ścieżka">
       <Link to={WIKI_ROOT}>Podręcznik</Link>
-      {items.map((item, i) => (
+      {items.filter(Boolean).map((item, i) => (
         <Fragment key={i}>
           <ChevronRight size={12} className={s.crumbSep} aria-hidden="true" />
           {item}

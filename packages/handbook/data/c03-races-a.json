@@ -47,7 +47,7 @@
       "name": "Walka w Sztormach",
       "page": 21,
       "parentId": "origin:ludzie:krolestwo_kultiras",
-      "text": "na początku tury masz 25% szansy na zignorowanie wybranego efektu spowolnienia, spętania, wyciszenia i ogłuszenia jakim jesteś objęty."
+      "text": "na początku tury masz 25% szansy na zignorowanie wybranego efektu [[spowolnienia|keyword:spowolnienie_x_y]], [[spętania|keyword:spetanie]], [[wyciszenia|keyword:wyciszenie_x]] i [[ogłuszenia|keyword:ogluszenie_x]] jakim jesteś objęty."
     },
     {
       "id": "ability:ludzie_upadle_krolestwa:silni_duchem",
@@ -55,7 +55,7 @@
       "name": "Silni Duchem",
       "page": 21,
       "parentId": "origin:ludzie:upadle_krolestwa",
-      "text": "kiedy twoje Życie spadnie poniżej 1/3 wartości maksymalnej, otrzymujesz 1d6+2 Energii/ Gniewu, oraz +1 Odporności na Magię do końca walki. Może się aktywować raz na godzinę."
+      "text": "kiedy twoje [[Życie|keyword:zycie]] spadnie poniżej 1/3 wartości maksymalnej, otrzymujesz 1d6+2 Energii/ Gniewu, oraz +1 Odporności na Magię do końca walki. Może się aktywować raz na godzinę."
     },
     {
       "id": "ability:ludzie_upadle_krolestwa:zemsta",
@@ -136,7 +136,7 @@
       "name": "Tatuaże Burzy",
       "page": 22,
       "parentId": "origin:krasnoludy:klan_dzikiego_mlota",
-      "text": "kiedy posiadasz mniej niż 1/3 swojego maksymalnego Życia, twoja szansa na trafienie krytyczne rośnie o 4%, a zasięg ruchu o +1/+1/+2."
+      "text": "kiedy posiadasz mniej niż 1/3 swojego maksymalnego [[Życia|keyword:zycie]], twoja szansa na trafienie krytyczne rośnie o 4%, a zasięg ruchu o +1/+1/+2."
     },
     {
       "id": "ability:krasnoludy_klan_czarnorytnych:ognista_krew",
@@ -144,7 +144,7 @@
       "name": "Ognista Krew",
       "page": 22,
       "parentId": "origin:krasnoludy:klan_czarnorytnych",
-      "text": "zyskujesz możliwość oczyszczenia jednego z negatywnych efektów magicznych, którym jesteś objęty. Jeśli Ci się to uda, regenerujesz 3 punkty Życia. Jest to pewna akcja darmowa „Inne” o koszcie 3 punktów Energii / Gniewu. Można użyć raz na turę."
+      "text": "zyskujesz możliwość oczyszczenia jednego z negatywnych efektów magicznych, którym jesteś objęty. Jeśli Ci się to uda, regenerujesz 3 punkty [[Życia|keyword:zycie]]. Jest to pewna akcja darmowa „Inne” o koszcie 3 punktów Energii / Gniewu. Można użyć raz na turę."
     },
     {
       "id": "ability:krasnoludy_klan_miedziobrodych:forma_z_kamienia",
@@ -152,7 +152,7 @@
       "name": "Forma z kamienia",
       "page": 22,
       "parentId": "origin:krasnoludy:klan_miedziobrodych",
-      "text": "zwiększa Pancerz krasnoluda o 5. Działa do początku następnej tury krasnoluda. Aktywacja „Formy z kamienia” usuwa z krasnoluda 1 negatywny (wybrany) efekt. Można użyć raz na godzinę, jako darmowej akcji „Inne”.",
+      "text": "zwiększa [[Pancerz|keyword:pancerz]] krasnoluda o 5. Działa do początku następnej tury krasnoluda. Aktywacja „Formy z kamienia” usuwa z krasnoluda 1 negatywny (wybrany) efekt. Można użyć raz na godzinę, jako darmowej akcji „Inne”.",
       "activation": "aktywna"
     },
     {
@@ -246,7 +246,7 @@
     {
       "id": "origin:gnomy:gnomy_gnomeregan",
       "kind": "origin",
-      "name": "Gnomy Gnomeregan[u]",
+      "name": "Gnomy Gnomereganu",
       "page": 23,
       "parentId": "race:gnomy",
       "text": "Pierwsze Gnomy zawędrowały w Góry Khaz Modan, gdzie założyli miasto Gnomeregan i zostały sojusznikami Krasnoludów. W trakcie Drugiej Wojny, Gnomy wstąpiły do przymierza, któremu zapewniały wsparcie ich wysokiej technologii oraz siły przemysłowej. Na skutek niedawnej inwazji Troggów i radiacji, populacja Gnomów znacząco się skurczyła – szacuje się, że nawet o 80%.",
@@ -259,7 +259,7 @@
     {
       "id": "origin:gnomy:gnomy_mechagon",
       "kind": "origin",
-      "name": "Gnomy Mechagon[u]",
+      "name": "Gnomy Mechagonu",
       "page": 23,
       "parentId": "race:gnomy",
       "text": "Część Gnomów wyruszyła w przeszłości z bezpiecznego Gnomereganu. Kierowali się na Zachód, gdzie na samotnej wyspie odnaleźli starożytny kompleks Tytanów. Uczynili z niego swój nowy dom, który nazwali Mechagonem. Poprzez wszczepianie mechanicznych implantów, Gnomy te starają się ograniczyć skutki Klątwy Ciała.",
@@ -337,7 +337,7 @@
     {
       "id": "origin:krolestwo_gilneas:worgeni",
       "kind": "origin",
-      "name": "Worgen[i]",
+      "name": "Worgeni",
       "page": 24,
       "parentId": "race:krolestwo_gilneas",
       "text": "Dotknięci Klątwą Wilka obywatele Gilneas uczą się kontrolować swoje zwierzęce instynkty. To co wydało się z początku koszmarem na jawie, rozpoczęło rodzić owoce. Worgeni poprzysięgli przekuć tę klątwę w swoją siłę. Wielu zaciągnęło się do armii Przymierza, inni podróżują po świecie jako poszukiwacze przygód. Każdy chce odnaleźć swoje miejsce w wielkim świecie.",
@@ -372,7 +372,7 @@
       "name": "Gniew Naaru",
       "page": 25,
       "parentId": "origin:draenei:armia_swiatlosci",
-      "text": "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych obrażeń przebijających. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
+      "text": "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych obrażeń [[przebijających|keyword:przebijajace]]. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
       "activation": "aktywna"
     },
     {
@@ -390,7 +390,7 @@
       "name": "Dar Naaru",
       "page": 25,
       "parentId": "origin:draenei:draenei_z_exodaru",
-      "text": "przywraca celowi w zasięgu 10 j. 1d6+2 Życia. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
+      "text": "przywraca celowi w zasięgu 10 j. 1d6+2 [[Życia|keyword:zycie]]. Można użyć trzy razy na dzień, raz na dwie tury, jako darmowej, pewnej akcji „Inne”.",
       "activation": "aktywna"
     },
     {
@@ -553,7 +553,7 @@
       "name": "Światło Studni",
       "page": 27,
       "parentId": "origin:wysokie_elfy:krwawe_elfy_laska_slonca",
-      "text": "przywracasz sobie i wybranemu celowi 1d4+1 Życia. Regenerujesz tyle samo Energii. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek."
+      "text": "przywracasz sobie i wybranemu celowi 1d4+1 [[Życia|keyword:zycie]]. Regenerujesz tyle samo Energii. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek."
     },
     {
       "id": "ability:wysokie_elfy_wysokie_elfy_srebrne_przymierze:tajemna_czystosc",
@@ -581,7 +581,7 @@
       "name": "Pakt Upadku",
       "page": 27,
       "parentId": "origin:wysokie_elfy:krwawe_elfy_pakt_upadku",
-      "text": "Krwawy elf kradnie celowi część siły życiowej. Zadaje celowi 1d6+2 prawdziwych obrażeń i przywraca sobie Energię o tej samej wartości. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 j."
+      "text": "Krwawy elf kradnie celowi część siły życiowej. Zadaje celowi 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i przywraca sobie Energię o tej samej wartości. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 j."
     },
     {
       "id": "origin:wysokie_elfy:krwawe_elfy_laska_slonca",
@@ -725,7 +725,7 @@
       "name": "Duch Eche’ro",
       "page": 29,
       "parentId": "origin:taureni:taureni_wysokogorscy",
-      "text": "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3 i otrzymać dodatkowo Osłonę o wartości 3 punkty Życia do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”."
+      "text": "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3 i otrzymać dodatkowo Osłonę o wartości 3 punkty [[Życia|keyword:zycie]] do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”."
     },
     {
       "id": "ability:taureni_klan_krwawego_kopyta:krzepa",
@@ -733,7 +733,7 @@
       "name": "Krzepa",
       "page": 29,
       "parentId": "origin:taureni:klan_krwawego_kopyta",
-      "text": "obrażenia krytyczne zadawane przez postać zostają zwiększone o 1+1/20 STR [nie mnożące się]. Zdolności leczące w zakresie wartości krytycznych przywracają dodatkowo 1+1/20 SPT Życia swojemu celowi."
+      "text": "obrażenia krytyczne zadawane przez postać zostają zwiększone o 1+1/20 STR [nie mnożące się]. Zdolności leczące w zakresie wartości krytycznych przywracają dodatkowo 1+1/20 SPT [[Życia|keyword:zycie]] swojemu celowi."
     },
     {
       "id": "ability:taureni_taunka:rozgrzanie",
@@ -741,7 +741,7 @@
       "name": "Rozgrzanie",
       "page": 29,
       "parentId": "origin:taureni:taunka",
-      "text": "jeśli w przeciągu tury wydałeś przynajmniej 3 punkty Energii / Gniewu, zyskujesz 1 Odporności na Magię do początku kolejnej tury i regenerujesz 1 punkt Życia. Może wystąpić raz na turę."
+      "text": "jeśli w przeciągu tury wydałeś przynajmniej 3 punkty Energii / Gniewu, zyskujesz 1 Odporności na Magię do początku kolejnej tury i regenerujesz 1 punkt [[Życia|keyword:zycie]]. Może wystąpić raz na turę."
     },
     {
       "id": "origin:taureni:taureni_wysokogorscy",
@@ -773,7 +773,7 @@
       "name": "Klan Krwawego Kopyta",
       "page": 29,
       "parentId": "race:taureni",
-      "text": "Taureni z Klanu Krwawego Kopyta przeżyli w swojej historii wiele trudności i nieszczęść. Przez inwazje dzikich Centaurów zostali wypchnięci z żyznych pól krainy Mulgore i byli zmuszeni błąkać się po Pustkowiach w poszukiwaniu zasobów potrzebnych do przeżycia. Sytuacja odmieniła się, kiedy do Kalimdoru przybyła Horda pod wodzą Thralla. Orkowie pomogli Taurenom odbić swoją ojczyznę. Okazało się, że oba ludy łączy cześć oddawana przodkom i duchom natury, jak również honor i zaciekłość wykazywana w walce. Taureni dołączyli do Hordy, razem z Orkami i Trollami Mrocznej Włóczni stanowią jeden z jej głównych filarów.\n\n- +3 Życia",
+      "text": "Taureni z Klanu Krwawego Kopyta przeżyli w swojej historii wiele trudności i nieszczęść. Przez inwazje dzikich Centaurów zostali wypchnięci z żyznych pól krainy Mulgore i byli zmuszeni błąkać się po Pustkowiach w poszukiwaniu zasobów potrzebnych do przeżycia. Sytuacja odmieniła się, kiedy do Kalimdoru przybyła Horda pod wodzą Thralla. Orkowie pomogli Taurenom odbić swoją ojczyznę. Okazało się, że oba ludy łączy cześć oddawana przodkom i duchom natury, jak również honor i zaciekłość wykazywana w walce. Taureni dołączyli do Hordy, razem z Orkami i Trollami Mrocznej Włóczni stanowią jeden z jej głównych filarów.\n\n- +3 [[Życia|keyword:zycie]]",
       "fields": {
         "Przynależność": "Horda",
         "Cechy rasowe": "+2 SPT"
@@ -887,7 +887,7 @@
       "name": "Trollowa regeneracja",
       "page": 31,
       "parentId": "race:plemiona_trolli",
-      "text": "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punkty Życia (1d2-1 jeśli troll jest nieprzytomny)."
+      "text": "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punkty [[Życia|keyword:zycie]] (1d2-1 jeśli troll jest nieprzytomny)."
     },
     {
       "id": "ability:plemiona_trolli_trolle_drakkari:upor_polnocy",
@@ -895,7 +895,7 @@
       "name": "Upór Północy",
       "page": 31,
       "parentId": "origin:plemiona_trolli:trolle_drakkari",
-      "text": "kiedy obecna wartość Życia Trolla spadnie do 1/3 wartości maksymalnej, jego generacja Energii / Gniewu na początku tury wzrasta o 1."
+      "text": "kiedy obecna wartość [[Życia|keyword:zycie]] Trolla spadnie do 1/3 wartości maksymalnej, jego generacja Energii / Gniewu na początku tury wzrasta o 1."
     },
     {
       "id": "ability:plemiona_trolli_trolle_amani:pomscic_zul_jina",
@@ -1018,7 +1018,7 @@
       "name": "Wola Nieumarłego",
       "page": 33,
       "parentId": "race:nieumarli",
-      "text": "kiedy Nieumarły używa Punktu\n\n### Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4\n\nbrakujących punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu."
+      "text": "kiedy Nieumarły używa Punktu\n\n### Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4\n\nbrakujących punktów [[Życia|keyword:zycie]]. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu."
     },
     {
       "id": "ability:nieumarli:przegnily_umysl",
@@ -1034,7 +1034,7 @@
       "name": "Krzyk Banshee",
       "page": 33,
       "parentId": "origin:nieumarli:porzuceni_umarle_elfy",
-      "text": "wydajesz przeraźliwy krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymają 1d4 prawdziwych obrażeń, a ich szansa na sukces kolejnej akcji spadnie o 15. Można wykonać raz na godzinę, jako darmową, pewną akcję.",
+      "text": "wydajesz przeraźliwy krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymają 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń, a ich szansa na sukces kolejnej akcji spadnie o 15. Można wykonać raz na godzinę, jako darmową, pewną akcję.",
       "fields": {
         "Typ": "Inne",
         "typ": "Inne"
@@ -1054,7 +1054,7 @@
       "name": "Nieczysta Regeneracja",
       "page": 33,
       "parentId": "origin:nieumarli:san_layn",
-      "text": "kiedy wartość Życia istoty spadnie poniżej 1/3 maksymalnej wartości, na początku czterech kolejnych tur przywróci sobie 1d4 punktów Życia. Może się aktywować raz na godzinę."
+      "text": "kiedy wartość [[Życia|keyword:zycie]] istoty spadnie poniżej 1/3 maksymalnej wartości, na początku czterech kolejnych tur przywróci sobie 1d4 punktów Życia. Może się aktywować raz na godzinę."
     },
     {
       "id": "origin:nieumarli:porzuceni_umarle_elfy",
@@ -1183,7 +1183,7 @@
       "name": "Trollowa regeneracja",
       "page": 32,
       "parentId": "race:trolle_mrocznej_wloczni",
-      "text": "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punkty Życia (1d2-1 jeśli troll jest nieprzytomny)."
+      "text": "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punkty [[Życia|keyword:zycie]] (1d2-1 jeśli troll jest nieprzytomny)."
     },
     {
       "id": "ability:trolle_mrocznej_wloczni:patroni_lowcow_cieni",
@@ -1191,7 +1191,7 @@
       "name": "Patroni Łowców Cieni",
       "page": 32,
       "parentId": "race:trolle_mrocznej_wloczni",
-      "text": "wybierz Loa, którego czcisz, a otrzymasz Jego błogosławieństwo:\n- Legba, Loa Szybkości – możesz (jako akcja darmowa) dać sobie 0,5 tury w obecnej turze i przywrócić sobie 1d4+1 Życia. Efektu można użyć raz na godzinę.\n- Lukou, Pani Uzdrowienia – raz na 4 tury możesz przywrócić wybranemu sojusznikowi w zasięgu 10 j. d6+1 punkty Życia. Akcja ta zajmuje 0,5 tury i jest uznawana za akcje „Inną”. Szansa na sukces pewna.\n- Ogoun, Bóg Wojny – kiedy otrzymujesz obrażenia, twoja szansa na sukces kolejnego ataku lub strzału podstawowego rośnie o 5 oraz sprawiasz, że zada on dodatkowo 1 punkt obrażeń. Nie kumuluje się.\n- Bwonsamdi, Loa Śmierci – kiedy otrzymujesz obrażenia i masz z tego powodu stracić przytomność, otrzymujesz dodatkową pełną turę (można użyć raz na godzinę). Tracisz przytomność dopiero, jeśli na jej koniec twoje Życie nadal pozostaje ujemne."
+      "text": "wybierz Loa, którego czcisz, a otrzymasz Jego błogosławieństwo:\n- Legba, Loa Szybkości – możesz (jako akcja darmowa) dać sobie 0,5 tury w obecnej turze i przywrócić sobie 1d4+1 [[Życia|keyword:zycie]]. Efektu można użyć raz na godzinę.\n- Lukou, Pani Uzdrowienia – raz na 4 tury możesz przywrócić wybranemu sojusznikowi w zasięgu 10 j. d6+1 punkty Życia. Akcja ta zajmuje 0,5 tury i jest uznawana za akcje „Inną”. Szansa na sukces pewna.\n- Ogoun, Bóg Wojny – kiedy otrzymujesz obrażenia, twoja szansa na sukces kolejnego ataku lub strzału podstawowego rośnie o 5 oraz sprawiasz, że zada on dodatkowo 1 punkt obrażeń. Nie kumuluje się.\n- Bwonsamdi, Loa Śmierci – kiedy otrzymujesz obrażenia i masz z tego powodu stracić przytomność, otrzymujesz dodatkową pełną turę (można użyć raz na godzinę). Tracisz przytomność dopiero, jeśli na jej koniec twoje Życie nadal pozostaje ujemne."
     },
     {
       "id": "ability:gobliny:czas_to_pieniadz",
@@ -1271,7 +1271,7 @@
       "name": "Pancerna Skorupa",
       "page": 35,
       "parentId": "race:tortollanie",
-      "text": "otrzymanie obrażeń (z rąk wroga) daje ładunek „Utwardzenia”. Po zebraniu 6 ładunków, możesz je zużyć, by zwiększyć swój Pancerz o 1 do początku swojej następnej tury. Ładunki resetują się po 10-minutowym okresie bez walki."
+      "text": "otrzymanie obrażeń (z rąk wroga) daje ładunek „Utwardzenia”. Po zebraniu 6 ładunków, możesz je zużyć, by zwiększyć swój [[Pancerz|keyword:pancerz]] o 1 do początku swojej następnej tury. Ładunki resetują się po 10-minutowym okresie bez walki."
     },
     {
       "id": "ability:tortollanie:mistrzowie_zwojow",
@@ -1303,7 +1303,7 @@
       "name": "Toksyna",
       "page": 35,
       "parentId": "race:sethrakowie",
-      "text": "trafienia krytyczne zatruwają wroga. Będzie on otrzymywał na początku swojej tury 1 punkt prawdziwych obrażeń przez okres 4 tur. Kolejne trafienia krytyczne odświeżają ten efekt."
+      "text": "trafienia krytyczne zatruwają wroga. Będzie on otrzymywał na początku swojej tury 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń przez okres 4 tur. Kolejne trafienia krytyczne odświeżają ten efekt."
     }
   ],
   "leftovers": [

@@ -18,7 +18,7 @@
   }
   .finder {
     position: sticky;
-    top: 12px;
+    top: var(--app-sticky-top, 96px);
     max-height: calc(100dvh - 24px);
     display: flex;
     flex-direction: column;
@@ -31,7 +31,7 @@
   }
   .detail {
     position: sticky;
-    top: 12px;
+    top: var(--app-sticky-top, 96px);
   }
 }
 .finder {

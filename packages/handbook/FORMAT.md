@@ -26,6 +26,12 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
 - A table entry's `text` holds only notes that are not in `rows` (often `""`). Never a raw dump of
   the table.
 
+## Grouping
+- `parentId` points at the real handbook section that defines the entry (e.g. keywords → `rule:cechy_i_statystyki`,
+  `rule:slowa_kluczowe`). A sub-heading without text of its own is not an entry: put it in `group` on the
+  children (`"Główne (decydujące o rodzaju akcji)"`; the part in parentheses renders as a description).
+- Don't create an entry that only repeats its parent (same name and text); fold its fields into the parent.
+
 ## Abilities / talents / path options
 - Header brackets like `[2 PU; Wymagania: Poziom 5]`, `[Brak kosztu PU]`, `(1 PU)` →
   `puCost` (number, `0` for "Brak kosztu PU") and `requirements` (verbatim strings without the
@@ -39,9 +45,19 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
   entries; "tworzenie mikstur z tabeli mikstur specyficznych" → that table / recipe entries).
   Only existing ids.
 
+## Entry links in text
+The wiki auto-links a name in „quotes” that exactly matches an entry, plus the first mention of each
+`refs` id. Anything else (inflected forms, unquoted words, a different target) needs manual markup:
+`[[visible text|kind:entry_id]]`, e.g. `poza [[przebijającymi|keyword:przebijajace]]`,
+`„[[Atak|keyword:atak_podstawowy]]”`. Allowed in any string (text, fields, rows, quest). The visible text
+stays verbatim from the PDF (no `[`, `]`, `|`); the id must exist (the validator errors otherwise).
+Manual links win over auto-links; search and previews see only the visible text (`stripLinks`).
+
 ## Recipes / ingredients
-- `recipe.ingredients`: one string per ingredient `"<N>x <Name>"`; `puCost`, `category` filled;
+- `recipe.ingredients`: one string per ingredient, for example `"<N>x <Name>"` or `"1/2 Butelki Destylatu"`; `puCost`, `category` filled;
   `fields` for time/requirements/effect labels. `ingredient.fields` for rarity, price, where found.
+- For alternative recipes use `recipe.ingredientVariants` in place of `recipe.ingredients`.
+  Each inner list contains the full set required for one variant, including any shared ingredients.
 
 ## Validation
 `node packages/handbook/scripts/validate.ts` must report 0 errors (it checks word coverage per page,

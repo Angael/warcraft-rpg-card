@@ -1,10 +1,16 @@
 /**
- * Why: turn handbook rules text into blocks and segments with entry links (quoted names that match a
- * linkable entry, plus first mentions of the entry's own `refs`); pure so it is unit-testable.
+ * Why: turn handbook rules text into blocks and segments with entry links — manual `[[label|id]]` markup
+ * (wins), quoted names that match a linkable entry, plus first mentions of the entry's own `refs`; pure so
+ * it is unit-testable.
  * Use in: wiki RichText rendering (pages, previews, quick find).
  * Keep out: React and data loading.
  */
-import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
+import {
+  type EntryKind,
+  type HandbookEntry,
+  LINK_MARKUP,
+  stripLinks,
+} from "@wrpg/handbook";
 import { type HandbookIndex, normalizeName } from "./handbook";
 
 export type Segment = { text: string; id?: string };
@@ -45,7 +51,40 @@ export function resolveName(
   return best;
 }
 
+/**
+ * Manual `[[label|id]]` links (packages/handbook/FORMAT.md) become fixed segments; the text between them
+ * is auto-linked. Unknown ids render as plain label.
+ */
 export function linkify(
+  index: HandbookIndex | undefined,
+  text: string,
+  refs?: string[],
+  selfId?: string,
+): Segment[] {
+  if (!text) return [{ text }];
+  if (!text.includes("[[")) return autoLink(index, text, refs, selfId);
+  const out: Segment[] = [];
+  const manual = new Set<string>();
+  for (const m of text.matchAll(LINK_MARKUP)) manual.add(m[2]!);
+  const rest = refs?.filter((r) => !manual.has(r));
+  let pos = 0;
+  for (const m of text.matchAll(LINK_MARKUP)) {
+    if (m.index > pos)
+      out.push(...autoLink(index, text.slice(pos, m.index), rest, selfId));
+    const id = m[2]!;
+    out.push(
+      index?.byId.has(id) && id !== selfId
+        ? { text: m[1]!, id }
+        : { text: m[1]! },
+    );
+    pos = m.index + m[0].length;
+  }
+  if (pos < text.length)
+    out.push(...autoLink(index, text.slice(pos), rest, selfId));
+  return out;
+}
+
+function autoLink(
   index: HandbookIndex | undefined,
   text: string,
   refs?: string[],
@@ -209,5 +248,7 @@ export function splitBold(text: string): Emphasis[] {
 
 /** Plain text without markup (for snippets, search previews and length checks). */
 export function stripMarkup(text: string): string {
-  return text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^\s*#{2,4}\s+/gm, "");
+  return stripLinks(text)
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/^\s*#{2,4}\s+/gm, "");
 }

@@ -6,7 +6,15 @@
  * Use in: wiki entry renderers and quick-find previews.
  * Keep out: rules logic and DOM code.
  */
-import type { HandbookEntry, LabeledFields } from "@wrpg/handbook";
+import type { HandbookEntry, LabeledFields, RecipeEntry } from "@wrpg/handbook";
+
+/** Each list is a complete set of ingredients for one way to make the recipe. */
+export function recipeIngredientLists(recipe: RecipeEntry): string[][] {
+  return (
+    recipe.ingredientVariants ??
+    (recipe.ingredients?.length ? [recipe.ingredients] : [])
+  );
+}
 
 /** Labels of ability-like stat lines, in display order. */
 export const STAT_ORDER = [
@@ -147,10 +155,16 @@ export function abilityMeta(e: HandbookEntry): AbilityMeta {
     typedPu === undefined || !typedReq?.length
       ? parseHeader(e.text ?? "")
       : undefined;
-  return {
-    puCost: typedPu ?? parsed?.puCost,
-    requirements: typedReq?.length ? typedReq : (parsed?.requirements ?? []),
-  };
+  let puCost = typedPu ?? parsed?.puCost;
+  const requirements: string[] = [];
+  // PU cost is shown as a badge; drop requirement lines that only restate it.
+  for (const r of typedReq?.length ? typedReq : (parsed?.requirements ?? [])) {
+    const t = r.trim().replace(/\.$/, "");
+    if (/^brak kosztu pu$/i.test(t)) puCost ??= 0;
+    else if (/^\d+(?:[.,]\d+)?\s*PU$/i.test(t)) puCost ??= num(t);
+    else requirements.push(r);
+  }
+  return { puCost, requirements };
 }
 
 export interface Quest {

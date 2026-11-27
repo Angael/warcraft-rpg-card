@@ -1,0 +1,84 @@
+.roster {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2d2418;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.fetching {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  font-size: 0.85rem;
+  color: var(--wk-muted);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 32px 16px;
+  text-align: center;
+  border: 1px dashed rgba(145, 83, 28, 0.3);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.emptyIcon {
+  color: var(--mantine-color-orange-7);
+  margin-bottom: 6px;
+}
+
+.signIn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px dashed rgba(145, 83, 28, 0.3);
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(93, 60, 25, 0.85);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.signIn:hover {
+  border-color: var(--mantine-color-orange-5);
+  background: rgba(255, 146, 43, 0.06);
+}
+
+.signIn > span {
+  flex: 1;
+}
+
+.signInArrow {
+  flex-shrink: 0;
+  color: var(--mantine-color-orange-7);
+}

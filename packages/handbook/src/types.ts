@@ -98,6 +98,11 @@ export type LabeledFields = Record<string, string>;
 
 export interface RuleEntry extends HandbookEntryBase {
   kind: "rule" | "keyword" | "supplement";
+  /**
+   * Sub-heading inside the parent section, e.g. "Główne (decydujące o rodzaju akcji)" for ability keywords.
+   * Use this instead of an empty grouping entry; "(…)" is shown as the group's description.
+   */
+  group?: string;
 }
 
 export interface RaceEntry extends HandbookEntryBase {
@@ -213,6 +218,8 @@ export interface RecipeEntry extends HandbookEntryBase {
   category?: string;
   /** Ingredients verbatim, e.g. ["1x Płatki Marzeń", "2x Sine Ziele"]. */
   ingredients?: string[];
+  /** Alternative complete ingredient lists. Use instead of ingredients when any one list suffices. */
+  ingredientVariants?: string[][];
   fields?: LabeledFields;
 }
 

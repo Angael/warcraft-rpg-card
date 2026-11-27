@@ -1,13 +1,13 @@
 /**
  * Why: in-house handbook search: Polish diacritics-insensitive, token AND matching, ranked by where tokens hit
- * (exact name > name prefix > word prefix > name substring > body text); ~4.5k entries scan in a few ms.
+ * (exact name > name prefix > word prefix > name substring > body text and ability school stats).
  * Container kinds (pathLevel/talentTier) only surface when nothing else matches; duplicates are collapsed.
  * Hidden aliases (`entry.aliases` + packages/handbook/search-aliases.json) score just below real name-word
  * hits; they are only matched, never displayed or highlighted.
  * Use in: quick find dialog, wiki kind filter.
  * Keep out: React and data loading.
  */
-import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
+import { type EntryKind, type HandbookEntry, stripLinks } from "@wrpg/handbook";
 import { normalizeName } from "./handbook";
 
 export interface SearchDoc {
@@ -67,6 +67,17 @@ const splitWords = (s: string) => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 /** Extra aliases per entry id (search-aliases.json), merged with `entry.aliases`. */
 export type AliasMap = ReadonlyMap<string, readonly string[]>;
 
+function searchableText(entry: HandbookEntry): string {
+  const fields =
+    entry.kind === "ability" && entry.parentId?.startsWith("abilitySchool:")
+      ? entry.fields
+      : undefined;
+  const stats = Object.entries(fields ?? {}).map(
+    ([label, value]) => `${label}: ${value}`,
+  );
+  return normalize(stripLinks([entry.text, ...stats].join(" ")));
+}
+
 export function buildSearchDocs(
   entries: HandbookEntry[],
   extraAliases?: AliasMap,
@@ -89,7 +100,7 @@ export function buildSearchDocs(
         words: splitWords(name),
         aliases,
         aliasWords: [...new Set(aliases.flatMap(splitWords))],
-        text: normalize(entry.text),
+        text: searchableText(entry),
       };
     });
 }
@@ -156,7 +167,7 @@ export function search(
   const seen = new Map<string, SearchHit>();
   const out: SearchHit[] = [];
   for (const h of pool) {
-    const text = normalize(h.entry.text);
+    const text = searchableText(h.entry);
     const key =
       text.length >= 40
         ? `t|${h.entry.kind}|${text}`

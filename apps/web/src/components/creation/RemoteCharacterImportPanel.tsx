@@ -1,4 +1,4 @@
-import { CharacterRow } from "@/components/CharacterSelectTile";
+import { CharacterRow } from "@/components/characters/CharacterRow";
 import {
   type CharacterMeta,
   readCharacterMetasForUser,

@@ -100,7 +100,7 @@
       "name": "Dar Lunozwierza",
       "page": 127,
       "parentId": "pathLevel:druid:nauki_cenariusa:7",
-      "text": "twoje Maksymalne Życie rośnie o 1+1/15 SPT. Kiedy przemieniasz się w formę Niedźwiedzia, możesz użyć 1 Punkt Przygotowania, by przemienić się w Lunozwierza. Posiada on bonusy do statystyk z formy Niedźwiedzia, może jednak używać zdolności z innych Ksiąg niż Dzikość, a zasięg tych zdolności rośnie o 2 j.",
+      "text": "twoje Maksymalne Życie rośnie o 1+1/15 SPT. Kiedy przemieniasz się w formę Niedźwiedzia, możesz użyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by przemienić się w Lunozwierza. Posiada on bonusy do statystyk z formy Niedźwiedzia, może jednak używać zdolności z innych Ksiąg niż Dzikość, a zasięg tych zdolności rośnie o 2 j.",
       "classPathId": "classPath:druid:nauki_cenariusa",
       "level": 7
     },
@@ -204,7 +204,7 @@
       "name": "Cyklon",
       "page": 127,
       "parentId": "pathLevel:druid:nauki_cenariusa:21",
-      "text": "przyzywasz na lokalizację potężną Trąbę Powietrzną (2x2 pola). Przesuwa się powoli, zadając przylegającym do siebie celom obrażenia\nEfekty:\n- Wiatry – na koniec tury ma 91% szansy na zadanie w rozbłysku 1d8+1/20 SPT przebijających, natychmiastowych obrażeń.",
+      "text": "przyzywasz na lokalizację potężną Trąbę Powietrzną (2x2 pola). Przesuwa się powoli, zadając przylegającym do siebie celom obrażenia [przebijające] na koniec każdej swojej tury. Jeśli cel jest średni lub mniejszy, trąba odrzuca go o 1d4+1 j. Nie można jej zniszczyć, można za to odczarować. Utrzymuje się 3+1/20 INT tur.\n\n### Efekty\n\n- Wiatry – na koniec tury ma 91% szansy na zadanie w [[rozbłysku|keyword:rozblysk]] 1d8+1/20 SPT [[przebijających|keyword:przebijajace]], natychmiastowych obrażeń.",
       "classPathId": "classPath:druid:nauki_cenariusa",
       "level": 21,
       "fields": {
@@ -272,7 +272,7 @@
       "name": "Prastare Formy",
       "page": 128,
       "parentId": "pathLevel:druid:dinomanta:2",
-      "text": "twoje formy zmieniają się:\n- Forma Raptora (zamiast Formy Kota) – możesz podnieść obrażenia od Szarży o +1d6+1, zwiększając też koszt tej akcji o 2 Kondycji.\n- Forma Ankylodona (zamiast Formy Niedźwiedzia) – otrzymanie obrażeń zmniejsza wszystkie kolejne obrażenia, jakie otrzymasz do początku twojej najbliższej tury o 1. Zdolność może redukować obrażenia prawdziwe i przebijające. Nie kumuluje się.\n- Forma Młockadona (zamiast Formy Morsa) – w formie Młockadona możesz atakować wrogów: obrażenia równe 1d8+1/10 STA.\n- Forma Pterrodaxa (zamiast Formy Wrony) – jeśli przez 2 tury lotu nie wykonałeś skrętów lub zmiany wysokości, kontynuacja lotu zużywa tylko połowę kosztu punktów Kondycji. Zwiększa szansę na Unik w tej formie o 10.\n- Forma Złorożca (zamiast Formy Jelenia) – bonus do obrażeń Szarży zwiększa się do 1d6+1/10 AGY, a bonus do Udźwigu zwiększa się do +6 j.",
+      "text": "twoje formy zmieniają się:\n- Forma Raptora (zamiast Formy Kota) – możesz podnieść obrażenia od Szarży o +1d6+1, zwiększając też koszt tej akcji o 2 Kondycji.\n- Forma Ankylodona (zamiast Formy Niedźwiedzia) – otrzymanie obrażeń zmniejsza wszystkie kolejne obrażenia, jakie otrzymasz do początku twojej najbliższej tury o 1. Zdolność może redukować obrażenia [[prawdziwe|keyword:prawdziwe]] i [[przebijające|keyword:przebijajace]]. Nie kumuluje się.\n- Forma Młockadona (zamiast Formy Morsa) – w formie Młockadona możesz atakować wrogów: obrażenia równe 1d8+1/10 STA.\n- Forma Pterrodaxa (zamiast Formy Wrony) – jeśli przez 2 tury lotu nie wykonałeś skrętów lub zmiany wysokości, kontynuacja lotu zużywa tylko połowę kosztu punktów Kondycji. Zwiększa szansę na Unik w tej formie o 10.\n- Forma Złorożca (zamiast Formy Jelenia) – bonus do obrażeń Szarży zwiększa się do 1d6+1/10 AGY, a bonus do Udźwigu zwiększa się do +6 j.",
       "classPathId": "classPath:druid:dinomanta",
       "level": 2
     },
@@ -292,7 +292,7 @@
       "name": "Dzikie Ścieżki",
       "page": 128,
       "parentId": "pathLevel:druid:dinomanta:8",
-      "text": "wybierasz 1 ze swoich form. Za każdym razem, kiedy w nią wejdziesz lub z niej wyjdziesz, otrzymasz dodatkową akcję reakcji do końca twojej następnej tury, jak również 2d4+4 punktów Osłony do początku następnej tury.",
+      "text": "wybierasz 1 ze swoich form. Za każdym razem, kiedy w nią wejdziesz lub z niej wyjdziesz, otrzymasz dodatkową akcję reakcji do końca twojej następnej tury, jak również 2d4+4 punktów [[Osłony|keyword:oslona]] do początku następnej tury.",
       "classPathId": "classPath:druid:dinomanta",
       "level": 8
     },
@@ -333,7 +333,7 @@
       "name": "Dar Gonka",
       "page": 128,
       "parentId": "pathLevel:druid:dinomanta:14",
-      "text": "na początku walki regenerujesz 1 Punkt Przeznaczenia. [1 raz na godzinę].",
+      "text": "na początku walki regenerujesz 1 [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]]. [1 raz na godzinę].",
       "classPathId": "classPath:druid:dinomanta",
       "level": 14
     },
@@ -458,7 +458,7 @@
       "name": "Tarcza cierni",
       "page": 129,
       "parentId": "pathLevel:druid:mowca_lasu:4",
-      "text": "Osłona zapewniana przez „Gniew” obejmuje dodatkowo do 3 twoich Sadzonek lub Drzewców w zasięgu. Jeśli osłona zapewniana przez „Gniew” zostanie zniszczona przez wroga, wystrzeliwuje pocisk zadający 1d4+1 obrażeń prawdziwych najbliższemu wrogowi (do 3 j.).",
+      "text": "[[Osłona|keyword:oslona]] zapewniana przez „Gniew” obejmuje dodatkowo do 3 twoich Sadzonek lub Drzewców w zasięgu. Jeśli osłona zapewniana przez „Gniew” zostanie zniszczona przez wroga, wystrzeliwuje pocisk zadający 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]] najbliższemu wrogowi (do 3 j.).",
       "classPathId": "classPath:druid:mowca_lasu",
       "level": 4
     },
@@ -468,7 +468,7 @@
       "name": "Kora z Żelaza",
       "page": 129,
       "parentId": "pathLevel:druid:mowca_lasu:4",
-      "text": "zyskujesz zdolności „Żelaznokora Skóra” z księgi Dzikości. Obejmuje ona formę Drzewca. Zwiększa ona wraz z pancerzem również Odporność na Magię, o tę samą wartość.",
+      "text": "zyskujesz zdolności „Żelaznokora Skóra” z księgi Dzikości. Obejmuje ona formę Drzewca. Zwiększa ona wraz z pancerzem również [[Odporność na Magię|keyword:odpornosc_na_magie]], o tę samą wartość.",
       "classPathId": "classPath:druid:mowca_lasu",
       "level": 4
     },
@@ -590,7 +590,7 @@
       "name": "Rozsiewanie",
       "page": 129,
       "parentId": "pathLevel:druid:mowca_lasu:19",
-      "text": "otrzymujesz zdolność „Nasionka”. „Rzut Sadzonką”, ataki podstawowe Sadzonek i Drzewców nakładają na cel ładunek „Nasionek”. Ataki podstawowe Druida nakładają 2 ładunki „Nasionek” przy zadaniu obrażeń celowi (wykonano rzut na obrażenia). Raz na 4 tury, jako akcje darmową, możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by nałożyć po 4 ładunki „Nasionek” na wszystkie istoty na obszarze rozbłysku wokół niej.",
+      "text": "otrzymujesz zdolność „Nasionka”. „Rzut Sadzonką”, ataki podstawowe Sadzonek i Drzewców nakładają na cel ładunek „Nasionek”. Ataki podstawowe Druida nakładają 2 ładunki „Nasionek” przy zadaniu obrażeń celowi (wykonano rzut na obrażenia). Raz na 4 tury, jako akcje darmową, możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by nałożyć po 4 ładunki „Nasionek” na wszystkie istoty na obszarze [[rozbłysku|keyword:rozblysk]] wokół niej.",
       "classPathId": "classPath:druid:mowca_lasu",
       "level": 19
     },
@@ -610,7 +610,7 @@
       "name": "Forma Pradrzewca",
       "page": 129,
       "parentId": "pathLevel:druid:mowca_lasu:19",
-      "text": "w formie Drzewca przyjmujesz rozmiar duży, zwiększa bonus do Życia do +12, a zasięg ruchów wynosi stałe, niemodyfikowalne 2/4/6. Obrażenia zwiększają się do 1d8+1/15 SPT, a „Drewniany Młot” sprawia, że atak nim wzmocniony w zakresie trafienia krytycznego powoduje Ogłuszenie (0). Ponadto, raz na 4 tury (jako akcja darmowa) możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by odzyskać 2d4+1/10 STA Życia.",
+      "text": "w formie Drzewca przyjmujesz rozmiar duży, zwiększa bonus do Życia do +12, a zasięg ruchów wynosi stałe, niemodyfikowalne 2/4/6. Obrażenia zwiększają się do 1d8+1/15 SPT, a „Drewniany Młot” sprawia, że atak nim wzmocniony w zakresie trafienia krytycznego powoduje [[Ogłuszenie|keyword:ogluszenie_x]] (0). Ponadto, raz na 4 tury (jako akcja darmowa) możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by odzyskać 2d4+1/10 STA Życia.",
       "classPathId": "classPath:druid:mowca_lasu",
       "level": 19
     },
@@ -699,7 +699,7 @@
       "name": "Bagienne Zasoby",
       "page": 130,
       "parentId": "pathLevel:druid:mieszkaniec_moczarow:4",
-      "text": "zyskujesz dodatkową pulę Punktów Przygotowania o wartości twojego poziomu umiejętności „Sztuka Przetrwania”. Pula ta może zostać wykorzystana jedynie na zdolności z Księgi Moczarów.",
+      "text": "zyskujesz dodatkową pulę [[Punktów Przygotowania|keyword:punkty_przygotowania]] o wartości twojego poziomu umiejętności „Sztuka Przetrwania”. Pula ta może zostać wykorzystana jedynie na zdolności z Księgi Moczarów.",
       "classPathId": "classPath:druid:mieszkaniec_moczarow",
       "level": 4
     },
@@ -792,7 +792,7 @@
       "name": "Mulista Esencja",
       "page": 130,
       "parentId": "pathLevel:druid:mieszkaniec_moczarow:17",
-      "text": "twój Żywiołak Moczarów ma możliwość raz na godzinę (jako akcję pewną o czasie rzucania 0,5 tury) wywołać na obszarze (5) w zasięgu do 10 j. wybuch energii moczarów. Wrogie istoty otrzymują 1d6+2 natychmiastowych obrażeń prawdziwych [Natura], a sojusznicy zostają uzdrowieni za taką samą wartość. Na obszarze zdolności wytwarza się wilgotny, mulisty teren, który sprawia, że każda istota, która na niego wchodzi lub zaczyna na nim turę otrzymuje spowolnienie (2,1), ale regeneruje też dodatkowo +1 Energii na początku każdej tury [efekt spowolnienia nie obejmuje Żywiołaka ani samego Druida]. Teren utrzymuje się 10 minut.",
+      "text": "twój Żywiołak Moczarów ma możliwość raz na godzinę (jako akcję pewną o czasie rzucania 0,5 tury) wywołać na obszarze (5) w zasięgu do 10 j. wybuch energii moczarów. Wrogie istoty otrzymują 1d6+2 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [Natura], a sojusznicy zostają uzdrowieni za taką samą wartość. Na obszarze zdolności wytwarza się wilgotny, mulisty teren, który sprawia, że każda istota, która na niego wchodzi lub zaczyna na nim turę otrzymuje [[spowolnienie|keyword:spowolnienie_x_y]] (2,1), ale regeneruje też dodatkowo +1 Energii na początku każdej tury [efekt spowolnienia nie obejmuje Żywiołaka ani samego Druida]. Teren utrzymuje się 10 minut.",
       "classPathId": "classPath:druid:mieszkaniec_moczarow",
       "level": 17
     },
@@ -861,7 +861,7 @@
       "name": "Grzyby zawsze gotowe",
       "page": 131,
       "parentId": "pathLevel:druid:grzybomanta:1",
-      "text": "zwiększa pulę Punktów Przygotowania o 1+1/5 poziomu.",
+      "text": "zwiększa pulę [[Punktów Przygotowania|keyword:punkty_przygotowania]] o 1+1/5 poziomu.",
       "classPathId": "classPath:druid:grzybomanta",
       "level": 1
     },
@@ -891,7 +891,7 @@
       "name": "Magiczne Spory",
       "page": 131,
       "parentId": "pathLevel:druid:grzybomanta:4",
-      "text": "kiedy Grzybomanta używa swojej magii, może wytworzyć przepełnione mocą zarodniki. Po użyciu zdolności, może wybrać by zużyć dodatkowo 1 Energii, by zapewnić istocie w zasięgu do 4+1/10 SPT j. +5% szansy na sukces jej następnej zdolności (nie pewnej), jak również Osłonę o wartości 1d4 punktów Życia (wartość osłony rośnie o dodatkowe 1d4 na poziomach 11-tym i 18-tym). Efekt utrzymuje się 2 tury celu. Efektu można użyć na sobie. Nie kumuluje się.",
+      "text": "kiedy Grzybomanta używa swojej magii, może wytworzyć przepełnione mocą zarodniki. Po użyciu zdolności, może wybrać by zużyć dodatkowo 1 Energii, by zapewnić istocie w zasięgu do 4+1/10 SPT j. +5% szansy na sukces jej następnej zdolności (nie pewnej), jak również [[Osłonę|keyword:oslona]] o wartości 1d4 punktów Życia (wartość osłony rośnie o dodatkowe 1d4 na poziomach 11-tym i 18-tym). Efekt utrzymuje się 2 tury celu. Efektu można użyć na sobie. Nie kumuluje się.",
       "classPathId": "classPath:druid:grzybomanta",
       "level": 4
     },
@@ -942,7 +942,7 @@
       "name": "Agresywne Grzyby",
       "page": 131,
       "parentId": "pathLevel:druid:grzybomanta:8",
-      "text": "możesz wybrać, by to twój wróg stał się celem „Magicznych Spor”. W tym wariancie efekt zada obrażenia przebijające równe wartości osłony, a bonus do szansy na sukces zdolności zamienia się w karę na sukces pierwszej akcji ofensywnej o wartości -15. Tego efektu można użyć maksymalnie raz na cel na godzinę, a jego koszt Energii jest zwiększony do 2 punktów.",
+      "text": "możesz wybrać, by to twój wróg stał się celem „Magicznych Spor”. W tym wariancie efekt zada obrażenia [[przebijające|keyword:przebijajace]] równe wartości [[osłony|keyword:oslona]], a bonus do szansy na sukces zdolności zamienia się w karę na sukces pierwszej akcji ofensywnej o wartości -15. Tego efektu można użyć maksymalnie raz na cel na godzinę, a jego koszt Energii jest zwiększony do 2 punktów.",
       "classPathId": "classPath:druid:grzybomanta",
       "level": 8
     },
@@ -1034,7 +1034,7 @@
       "name": "Arcygrzybnia",
       "page": 131,
       "parentId": "pathLevel:druid:grzybomanta:21",
-      "text": "zwiększa STA postaci o +4 i jego Odporność na Magię o +2. Jeśli wartość Życia postaci jest równa lub mniejsza 0 przez dwie tury pod rząd, Grzyby porastają postać i ustawiają jej aktualne Życie na 5+1/5 SPT . Jeśli postać była martwa podczas aktywacji efektu, wraca do życia. Efekt może aktywować się raz na dzień.",
+      "text": "zwiększa STA postaci o +4 i jego [[Odporność na Magię|keyword:odpornosc_na_magie]] o +2. Jeśli wartość Życia postaci jest równa lub mniejsza 0 przez dwie tury pod rząd, Grzyby porastają postać i ustawiają jej aktualne Życie na 5+1/5 SPT . Jeśli postać była martwa podczas aktywacji efektu, wraca do życia. Efekt może aktywować się raz na dzień.",
       "classPathId": "classPath:druid:grzybomanta",
       "level": 21
     },
@@ -1096,7 +1096,7 @@
       "name": "+3 STA, +1 Odporności na Magię",
       "page": 132,
       "parentId": "pathLevel:druid:druid_koszmaru:1",
-      "text": "+3 STA, +1 Odporności na Magię",
+      "text": "+3 STA, +1 [[Odporności na Magię|keyword:odpornosc_na_magie]]",
       "classPathId": "classPath:druid:druid_koszmaru",
       "level": 1
     },
@@ -1189,7 +1189,7 @@
       "name": "Ciało Koszmarów",
       "page": 132,
       "parentId": "pathLevel:druid:druid_koszmaru:15",
-      "text": "ciało Druida może stać się amalgamatem posiadanych form, co pozwala mu korzystać z części ich bonusów w bazowej formie. Możesz korzystać z 1 bonusu na raz [wymaga posiadania danej formy jako wykupionej].\n- Forma Niedźwiedzia: +4 Życia, +1 Pancerza\n- Forma Kota: obrażenia ataków podstawowych rosną o +1/20 AGY, +5 szansy na „Unik”\n- Forma Morsa: +6 Życia, +2/+3/+5 do ruchu w wodzie, -1/-2/-3 do ruchu na lądzie\n- Forma Wrony: zwiększa UM o 5, a obrażenia zdolności o 1. Zwiększa zasięg skoków (w dal o 3, a wzwyż o 2).\n- Forma Jelenia: +1/+2/+3 do ruchów (na lądzie), zwiększa obrażenia szarży o 1d4\nAktywacja „Ciała Koszmarów” jest akcją darmową o koszcie 1 Punku Przygotowania i trwa do godziny. Użycie zwierzęcej formy przerywa bonus (poza wejściem w formę odpowiadającą bonusowi – wtedy po wyjściu z niej, bonus pozostaje). Podczas gdy bonus jest aktywny, postać zyskuje +10 do testów na „Zastraszanie & Przesłuchiwanie”. Zapewnia postaci +1 Punkt Przygotowania.",
+      "text": "ciało Druida może stać się amalgamatem posiadanych form, co pozwala mu korzystać z części ich bonusów w bazowej formie. Możesz korzystać z 1 bonusu na raz [wymaga posiadania danej formy jako wykupionej].\n- Forma Niedźwiedzia: +4 Życia, +1 Pancerza\n- Forma Kota: obrażenia ataków podstawowych rosną o +1/20 AGY, +5 szansy na „Unik”\n- Forma Morsa: +6 Życia, +2/+3/+5 do ruchu w wodzie, -1/-2/-3 do ruchu na lądzie\n- Forma Wrony: zwiększa UM o 5, a obrażenia zdolności o 1. Zwiększa zasięg skoków (w dal o 3, a wzwyż o 2).\n- Forma Jelenia: +1/+2/+3 do ruchów (na lądzie), zwiększa obrażenia szarży o 1d4\n\nAktywacja „Ciała Koszmarów” jest akcją darmową o koszcie 1 Punku Przygotowania i trwa do godziny. Użycie zwierzęcej formy przerywa bonus (poza wejściem w formę odpowiadającą bonusowi – wtedy po wyjściu z niej, bonus pozostaje). Podczas gdy bonus jest aktywny, postać zyskuje +10 do testów na „Zastraszanie & Przesłuchiwanie”. Zapewnia postaci +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
       "classPathId": "classPath:druid:druid_koszmaru",
       "level": 15
     },
@@ -1199,7 +1199,7 @@
       "name": "Oszalały Drzewiec",
       "page": 132,
       "parentId": "pathLevel:druid:druid_koszmaru:15",
-      "text": "otrzymujesz talent „Drzewiec”. Jeśli dodatkowo wybierasz ten talent, twoje Drzewce zostają wzmocnione: ich czas przywołania rośnie o 2 tury; zasięg szarży rośnie o 2, a jej obrażenia o 1d4; a trafienia w zakresie 01-10 wywołują Spętanie celu przy zadaniu obrażeń.",
+      "text": "otrzymujesz talent „Drzewiec”. Jeśli dodatkowo wybierasz ten talent, twoje Drzewce zostają wzmocnione: ich czas przywołania rośnie o 2 tury; zasięg szarży rośnie o 2, a jej obrażenia o 1d4; a trafienia w zakresie 01-10 wywołują [[Spętanie|keyword:spetanie]] celu przy zadaniu obrażeń.",
       "classPathId": "classPath:druid:druid_koszmaru",
       "level": 15
     },
@@ -1219,7 +1219,7 @@
       "name": "Oko Koszmaru",
       "page": 132,
       "parentId": "pathLevel:druid:druid_koszmaru:18",
-      "text": "jeśli posiadasz ponad 90 punktów Szaleństwa, możesz wywołać u wszystkich istot w promieniu 10+1/20 SPT test na Strach (10). Można użyć 2 razy na dzień, jako darmowej akcji. Dodatkowo twoja Energia rośnie o 1/25 Szaleństwa.",
+      "text": "jeśli posiadasz ponad 90 punktów Szaleństwa, możesz wywołać u wszystkich istot w promieniu 10+1/20 SPT test na [[Strach|keyword:strach_x]] (10). Można użyć 2 razy na dzień, jako darmowej akcji. Dodatkowo twoja Energia rośnie o 1/25 Szaleństwa.",
       "classPathId": "classPath:druid:druid_koszmaru",
       "level": 18
     },
@@ -1229,7 +1229,7 @@
       "name": "Skraj Poczytalności",
       "page": 132,
       "parentId": "pathLevel:druid:druid_koszmaru:18",
-      "text": "kiedy poziom Szaleństwa osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może zwiększyć się powyżej tego poziomu. Zamiast tego, za każdym razem, kiedy masz otrzymać punkty Szaleństwa, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt prawdziwych obrażeń za każdy nadliczbowy punkt Szaleństwa. Jeśli nie zdasz natomiast tego testu, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się].",
+      "text": "kiedy poziom Szaleństwa osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może zwiększyć się powyżej tego poziomu. Zamiast tego, za każdym razem, kiedy masz otrzymać punkty Szaleństwa, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń za każdy nadliczbowy punkt Szaleństwa. Jeśli nie zdasz natomiast tego testu, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się].",
       "classPathId": "classPath:druid:druid_koszmaru",
       "level": 18
     },
@@ -1268,7 +1268,7 @@
       "name": "Płomienne Formy",
       "page": 133,
       "parentId": "pathLevel:druid:druid_plomieni:1",
-      "text": "kiedy przebywasz w zwierzęcej formie, zadajesz wszystkich istotom wokół siebie 1 punkt prawdziwych obrażeń na koniec każdej twojej tury.",
+      "text": "kiedy przebywasz w zwierzęcej formie, zadajesz wszystkich istotom wokół siebie 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń na koniec każdej twojej tury.",
       "classPathId": "classPath:druid:druid_plomieni",
       "level": 1
     },
@@ -1299,7 +1299,7 @@
       "name": "Tygiel Płomieni",
       "page": 133,
       "parentId": "pathLevel:druid:druid_plomieni:3",
-      "text": "zwiększa UM Druida o 1/3 INT. Zyskujesz odporność na spowolnienie.",
+      "text": "zwiększa UM Druida o 1/3 INT. Zyskujesz odporność na [[spowolnienie|keyword:spowolnienie_x_y]].",
       "classPathId": "classPath:druid:druid_plomieni",
       "level": 3
     },
@@ -1309,7 +1309,7 @@
       "name": "Chroniąca Aura",
       "page": 133,
       "parentId": "pathLevel:druid:druid_plomieni:3",
-      "text": "będąc w zwierzęcej formie, na początku każdej tury otrzymujesz osłonę o wartości 1+1/20 INT punktów. Osłona utrzymuje się do początku kolejnej tury.",
+      "text": "będąc w zwierzęcej formie, na początku każdej tury otrzymujesz [[osłonę|keyword:oslona]] o wartości 1+1/20 INT punktów. Osłona utrzymuje się do początku kolejnej tury.",
       "classPathId": "classPath:druid:druid_plomieni",
       "level": 3
     },
@@ -1381,7 +1381,7 @@
       "name": "Lot Feniksa",
       "page": 133,
       "parentId": "pathLevel:druid:druid_plomieni:13",
-      "text": "wyskakujesz wysoko i opadasz w wybrane miejsce, zadając wszystkim w rozbłysku wokół ciebie 1d4+1/20 INT natychmiastowych obrażeń prawdziwych. By można było użyć akcji, wymagana jest niezajęta przestrzeń przynajmniej 4 m wzwyż.",
+      "text": "wyskakujesz wysoko i opadasz w wybrane miejsce, zadając wszystkim w [[rozbłysku|keyword:rozblysk]] wokół ciebie 1d4+1/20 INT natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]]. By można było użyć akcji, wymagana jest niezajęta przestrzeń przynajmniej 4 m wzwyż.",
       "classPathId": "classPath:druid:druid_plomieni",
       "level": 13,
       "fields": {
@@ -1506,7 +1506,7 @@
       "name": "Materia międzygwiezdna",
       "page": 134,
       "parentId": "pathLevel:druid:adept_astromancji:1",
-      "text": "gdy podczas walki użyjesz zdolności aktywnej z Księgi Równowagi, Mocy Tajemnych Maga lub pod koniec tury będąc w formie zwierzęcej, otrzymujesz 1 ładunek Gwiezdnego Pyłu (GP). Możesz posiadać maksymalnie 5+1/5 poziomu GP na raz. GP znika po 10 minutach bez walki. Możesz je wykorzystać na następujące sposoby (akcja darmowa typu „Inne”, raz na turę):\n- Twoja kolejna zdolność lecząca przywróci dodatkowe 1d4+1 Życia – 2 GP\n- Kolejny „Księżycowy Ogień”, „Słoneczny Blask” lub atak podstawowy zada obrażenia prawdziwe – 2 GP\n- Przywracasz sobie 1d4+1 Życia – 2 GP\n- Odzyskujesz Punkt Przeznaczenia – 4 GP.",
+      "text": "gdy podczas walki użyjesz zdolności aktywnej z Księgi Równowagi, Mocy Tajemnych Maga lub pod koniec tury będąc w formie zwierzęcej, otrzymujesz 1 ładunek Gwiezdnego Pyłu (GP). Możesz posiadać maksymalnie 5+1/5 poziomu GP na raz. GP znika po 10 minutach bez walki. Możesz je wykorzystać na następujące sposoby (akcja darmowa typu „Inne”, raz na turę):\n- Twoja kolejna zdolność lecząca przywróci dodatkowe 1d4+1 Życia – 2 GP\n- Kolejny „Księżycowy Ogień”, „Słoneczny Blask” lub atak podstawowy zada obrażenia [[prawdziwe|keyword:prawdziwe]] – 2 GP\n- Przywracasz sobie 1d4+1 Życia – 2 GP\n- Odzyskujesz [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]] – 4 GP.",
       "classPathId": "classPath:druid:adept_astromancji",
       "level": 1
     },
@@ -1655,7 +1655,7 @@
       "name": "Wyładowanie",
       "page": 134,
       "parentId": "pathLevel:druid:adept_astromancji:15",
-      "text": "możesz zużyć wszystkie posiadane GP, by za każdy z nich na obszarze rozbłysku zadać 1d4-1 obrażeń [Magia Tajemna] i przywrócić tyle samo Życia sojusznikom. Efekt liczy się jako zdolność natychmiastowa typu „Inne” i zajmuje 0,5 tury.",
+      "text": "możesz zużyć wszystkie posiadane GP, by za każdy z nich na obszarze [[rozbłysku|keyword:rozblysk]] zadać 1d4-1 obrażeń [Magia Tajemna] i przywrócić tyle samo Życia sojusznikom. Efekt liczy się jako zdolność natychmiastowa typu „Inne” i zajmuje 0,5 tury.",
       "classPathId": "classPath:druid:adept_astromancji",
       "level": 15
     },
@@ -1686,7 +1686,7 @@
       "name": "Wybraniec Sklepienia Niebieskiego",
       "page": 134,
       "parentId": "pathLevel:druid:adept_astromancji:21",
-      "text": "święte moce Bliźniaczych Księżyców, Słońca i Gwiazd są zawsze przy Tobie. Na początku każdej tury walki, rzuć 1d4 aby określić które z nich będzie Cię wspierać:\n- Gwiazdy – „Księżycowy Ogień”, „Spadające Gwiazdy” i „Furia Nocy” generują w tej turze 3 GP. Obrażenia tych zdolności są zwiększone o 1d4.\n- Słońce – „Słoneczny Blask” oraz „Gniew” są w tej turze akcjami darmowymi, których można użyć raz na turę.\n- Niebieskie Dziecko – żądne przygody dziecko daje ci odporność na efekty kontroli tłumu do twojej następnej tury oraz pozwala użyć darmowej 1 akcji typu „Ruch” w tej turze.\n- Elune, Biała Pani – księżyc otacza Cię swoją opieką. Otrzymujesz osłonę o wartości 2d4. Jeśli już posiadałeś osłonę, dodajesz tę wartość do pierwotnej osłony.",
+      "text": "święte moce Bliźniaczych Księżyców, Słońca i Gwiazd są zawsze przy Tobie. Na początku każdej tury walki, rzuć 1d4 aby określić które z nich będzie Cię wspierać:\n- Gwiazdy – „Księżycowy Ogień”, „Spadające Gwiazdy” i „Furia Nocy” generują w tej turze 3 GP. Obrażenia tych zdolności są zwiększone o 1d4.\n- Słońce – „Słoneczny Blask” oraz „Gniew” są w tej turze akcjami darmowymi, których można użyć raz na turę.\n- Niebieskie Dziecko – żądne przygody dziecko daje ci odporność na efekty kontroli tłumu do twojej następnej tury oraz pozwala użyć darmowej 1 akcji typu „Ruch” w tej turze.\n- Elune, Biała Pani – księżyc otacza Cię swoją opieką. Otrzymujesz [[osłonę|keyword:oslona]] o wartości 2d4. Jeśli już posiadałeś osłonę, dodajesz tę wartość do pierwotnej osłony.",
       "classPathId": "classPath:druid:adept_astromancji",
       "level": 21
     },
@@ -1715,7 +1715,7 @@
       "name": "Wężowe Formy",
       "page": 135,
       "parentId": "pathLevel:druid:druid_kla:1",
-      "text": "„Forma Kota” zmienia się w Formę Kobry. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu). \"Forma Niedźwiedzia\" zmienia się w \"Formę Żmiji\", zwiększając szansę na Unik o 5 i zapewniając Ochronę (10). Każda z form zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu \"Strzał Kobry\" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).",
+      "text": "„Forma Kota” zmienia się w Formę Kobry. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń (utrzymuje się przez 2 kolejne tury celu). \"Forma Niedźwiedzia\" zmienia się w \"Formę Żmiji\", zwiększając szansę na Unik o 5 i zapewniając Ochronę (10). Każda z form zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu \"Strzał Kobry\" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).",
       "classPathId": "classPath:druid:druid_kla",
       "level": 1
     },
@@ -1756,7 +1756,7 @@
       "name": "Plączące węże",
       "page": 135,
       "parentId": "pathLevel:druid:druid_kla:4",
-      "text": "zdolności „Żywe Korzenie”, „Oplątujące Korzenie” i „Strefa Korzeni” oplątują wrogów wężami zamiast korzeni, nakładając Jad Węża przy trafieniu. Obrażenia te nie powodują przerwania Spętania.",
+      "text": "zdolności „Żywe Korzenie”, „Oplątujące Korzenie” i „Strefa Korzeni” oplątują wrogów wężami zamiast korzeni, nakładając Jad Węża przy trafieniu. Obrażenia te nie powodują przerwania [[Spętania|keyword:spetanie]].",
       "classPathId": "classPath:druid:druid_kla",
       "level": 4
     },
@@ -1804,7 +1804,7 @@
       "name": "Dusiciel",
       "page": 135,
       "parentId": "pathLevel:druid:druid_kla:9",
-      "text": "gdy znajdujesz się w Formie Kobry lub Żmiji, po skutecznym ataku możesz wykonać darmowy rzut na „Sztuki Walki”, by owinąć się wokół swojej ofiary, powodując Spętanie jej oraz siebie (do czasu wyswobodzenia się ofiary, lub gdy puścisz ją za 0,5 tury). Zadanie obrażeń nie przerywa tego Spętania.",
+      "text": "gdy znajdujesz się w Formie Kobry lub Żmiji, po skutecznym ataku możesz wykonać darmowy rzut na „Sztuki Walki”, by owinąć się wokół swojej ofiary, powodując [[Spętanie|keyword:spetanie]] jej oraz siebie (do czasu wyswobodzenia się ofiary, lub gdy puścisz ją za 0,5 tury). Zadanie obrażeń nie przerywa tego Spętania.",
       "classPathId": "classPath:druid:druid_kla",
       "level": 9
     },
@@ -1856,7 +1856,7 @@
       "name": "Paraliż",
       "page": 135,
       "parentId": "pathLevel:druid:druid_kla:17",
-      "text": "zadanie obrażeń zdolnością z księgi Wiatru Szamana istocie objętą Jadem Węża przedłuży czas działania Jadu o 1 turę oraz nałoży Spętanie.",
+      "text": "zadanie obrażeń zdolnością z księgi Wiatru Szamana istocie objętą Jadem Węża przedłuży czas działania Jadu o 1 turę oraz nałoży [[Spętanie|keyword:spetanie]].",
       "classPathId": "classPath:druid:druid_kla",
       "level": 17
     },
@@ -1887,7 +1887,7 @@
       "name": "Objęcia Koszmaru",
       "page": 135,
       "parentId": "pathLevel:druid:druid_kla:22",
-      "text": "wyzwalasz potężną Energię wypaczonego Szmaragdowego Koszmaru, wykrzywiając okoliczną naturę i mutując zwierzęta. Obejmujesz Uśpieniem (10) wszystkie istoty w zasięgu 10 j., nie licząc siebie i twoich istot przywołanych. Istoty śniące otrzymują 1d8+2 prawdziwych obrażeń i 1 Szaleństwa na początku swojej tury. Można użyć raz na dzień.",
+      "text": "wyzwalasz potężną Energię wypaczonego Szmaragdowego Koszmaru, wykrzywiając okoliczną naturę i mutując zwierzęta. Obejmujesz Uśpieniem (10) wszystkie istoty w zasięgu 10 j., nie licząc siebie i twoich istot przywołanych. Istoty śniące otrzymują 1d8+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i 1 Szaleństwa na początku swojej tury. Można użyć raz na dzień.",
       "classPathId": "classPath:druid:druid_kla",
       "level": 22,
       "fields": {
@@ -1938,7 +1938,7 @@
       "name": "Znamię Sargerasa",
       "page": 136,
       "parentId": "pathLevel:druid:kaznodzieja_xaviusa:1",
-      "text": "tracisz dostęp do zdolności z Księgi Równowagi Druida. Zdolności leczące z Księgi Odnowienia zamiast uzdrawiać, zadają obrażenia, a użycia niebitewne zdolności z tej księgi przynoszą odwrotny skutek. Za każdym razem gdy użyjesz Punktu Przeznaczenia, otrzymujesz 1 Szaleństwa. Otrzymujesz dostęp do księgi Demonologii Czarnoksiężnika. Otrzymujesz 2 PU do wydania na zdolności z tej księgi.",
+      "text": "tracisz dostęp do zdolności z Księgi Równowagi Druida. Zdolności leczące z Księgi Odnowienia zamiast uzdrawiać, zadają obrażenia, a użycia niebitewne zdolności z tej księgi przynoszą odwrotny skutek. Za każdym razem gdy użyjesz [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], otrzymujesz 1 Szaleństwa. Otrzymujesz dostęp do księgi Demonologii Czarnoksiężnika. Otrzymujesz 2 PU do wydania na zdolności z tej księgi.",
       "classPathId": "classPath:druid:kaznodzieja_xaviusa",
       "level": 1
     },
@@ -1979,7 +1979,7 @@
       "name": "Nieczysty dotyk",
       "page": 136,
       "parentId": "pathLevel:druid:kaznodzieja_xaviusa:4",
-      "text": "otrzymujesz zdolność „Dotyk Natury”. Możesz objąć wrogów twoimi efektami Oczyszczenia, by usunąć pozytywne efekty zamiast negatywnych.",
+      "text": "otrzymujesz zdolność „Dotyk Natury”. Możesz objąć wrogów twoimi efektami [[Oczyszczenia|keyword:oczyszczenie]], by usunąć pozytywne efekty zamiast negatywnych.",
       "classPathId": "classPath:druid:kaznodzieja_xaviusa",
       "level": 4
     },
@@ -2019,7 +2019,7 @@
       "name": "Klątwa Satyra",
       "page": 136,
       "parentId": "pathLevel:druid:kaznodzieja_xaviusa:7",
-      "text": "twoje nauki u Xaviusa bądź jego naśladownictwo, wykrzywiają twój wizerunek według wizji Sargerasa. Zmieniasz się w Satyra – tracisz zdolność rasową [według tabeli, pozostajesz jednak żywy i stajesz się Demonem]. Zyskujesz +2 Kondycji, +10 do „Zastraszania & Przesłuchiwania” i 1 Punkt Przeznaczenia. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY + 1/50 Szaleństwa. Możesz przeprowadzić 6 godzinny rytuał na unieruchomionej, przytomnej istocie rozumnej, który zmieni ją w Satyra i zapewni efekty „Klątwy Satyra”.",
+      "text": "twoje nauki u Xaviusa bądź jego naśladownictwo, wykrzywiają twój wizerunek według wizji Sargerasa. Zmieniasz się w Satyra – tracisz zdolność rasową [według tabeli, pozostajesz jednak żywy i stajesz się Demonem]. Zyskujesz +2 Kondycji, +10 do „Zastraszania & Przesłuchiwania” i 1 [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]]. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY + 1/50 Szaleństwa. Możesz przeprowadzić 6 godzinny rytuał na unieruchomionej, przytomnej istocie rozumnej, który zmieni ją w Satyra i zapewni efekty „Klątwy Satyra”.",
       "classPathId": "classPath:druid:kaznodzieja_xaviusa",
       "level": 7
     },
@@ -2111,7 +2111,7 @@
       "name": "Szczyt zła",
       "page": 136,
       "parentId": "pathLevel:druid:kaznodzieja_xaviusa:22",
-      "text": "podnosi Próg Obłędu o 25. Na początku dnia możesz zmniejszyć swoją Energię lub Kondycję do końca dnia i za każdy zmniejszony punkt zmniejszyć Szaleństwo o 1. Otrzymujesz poniższy efekt w zależności od wybranego bonusu na poziomie 11-tym:\n- „Sługa Legionu” – otrzymujesz talenty Czarnoksiężnika: „Inwazja”, „Demoniczne Wyniesienie”, „Demoniczne Opętanie” oraz zdolność „Mroczny Portal”.\n- „Sługa Pustki” – otrzymujesz 2 wybrane efekty Ewolucji. „Macki Pustki” mogą przeskoczyć do 10 tur po ich użyciu [mimo zakończenia działania spętania i spowolnienia]. Po przeskoku Macki, możesz przywołać Cienistego Stwora [jeśli go nie kontrolujesz] lub Żałosnego Impa.",
+      "text": "podnosi Próg Obłędu o 25. Na początku dnia możesz zmniejszyć swoją Energię lub Kondycję do końca dnia i za każdy zmniejszony punkt zmniejszyć Szaleństwo o 1. Otrzymujesz poniższy efekt w zależności od wybranego bonusu na poziomie 11-tym:\n- „Sługa Legionu” – otrzymujesz talenty Czarnoksiężnika: „Inwazja”, „Demoniczne Wyniesienie”, „Demoniczne Opętanie” oraz zdolność „Mroczny Portal”.\n- „Sługa Pustki” – otrzymujesz 2 wybrane efekty Ewolucji. „Macki Pustki” mogą przeskoczyć do 10 tur po ich użyciu [mimo zakończenia działania [[spętania|keyword:spetanie]] i [[spowolnienia|keyword:spowolnienie_x_y]]]. Po przeskoku Macki, możesz przywołać Cienistego Stwora [jeśli go nie kontrolujesz] lub Żałosnego Impa.",
       "classPathId": "classPath:druid:kaznodzieja_xaviusa",
       "level": 22
     }

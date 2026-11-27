@@ -86,7 +86,7 @@
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces; +2 Maksymalnego Obciążenia; +1 Kondycji, Zmienia przelicznik do bonusu obrażeń z „Szarży” do +1/10 AGY (z +1/20 AGY)."
+          "text": "+ 5 szansy na sukces; +2 Maksymalnego Obciążenia; +1 [[Kondycji|keyword:kondycja]], Zmienia przelicznik do bonusu obrażeń z „Szarży” do +1/10 AGY (z +1/20 AGY)."
         }
       ]
     },
@@ -115,7 +115,7 @@
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Szczęście Oszusta (pasywna)” – możesz przerzucić efekt rzutu na „Blefowanie” bez korzystania z Punktu Przeznaczenia. Efektu można użyć raz na dzień."
+          "text": "+ 5 szansy na sukces; „Szczęście Oszusta (pasywna)” – możesz przerzucić efekt rzutu na „Blefowanie” bez korzystania z [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]]. Efektu można użyć raz na dzień."
         },
         {
           "rank": 5,
@@ -280,7 +280,7 @@
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Doskonały aktor (pasywna)” – możesz przerzucić efekt rzutu na „Odgrywanie & Występy” bez korzystania z Punktu Przeznaczenia. Efektu można użyć raz na dzień."
+          "text": "+ 5 szansy na sukces; „Doskonały aktor (pasywna)” – możesz przerzucić efekt rzutu na „Odgrywanie & Występy” bez korzystania z [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]]. Efektu można użyć raz na dzień."
         },
         {
           "rank": 5,
@@ -317,7 +317,7 @@
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Mistrz Włamania (pasywna)” – przed próbą otwarcia zamka możesz wydać 1 Punkt Przygotowania, by spróbować otworzyć zamek (niezależnie od jego skomplikowania) w ciągu 1 tury. Ta zdolność pasywna nie wpływa na szanse na sukces otwarcia zamka. Jeśli nie uda Ci się otworzyć zamka w ciągu 1 tury, możesz podjąć kolejną próbę otwarcia, jednak nie możesz użyć już efektu tej zdolności przeciwko temu zamkowi."
+          "text": "+ 5 szansy na sukces, „Mistrz Włamania (pasywna)” – przed próbą otwarcia zamka możesz wydać 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by spróbować otworzyć zamek (niezależnie od jego skomplikowania) w ciągu 1 tury. Ta zdolność pasywna nie wpływa na szanse na sukces otwarcia zamka. Jeśli nie uda Ci się otworzyć zamka w ciągu 1 tury, możesz podjąć kolejną próbę otwarcia, jednak nie możesz użyć już efektu tej zdolności przeciwko temu zamkowi."
         }
       ]
     },
@@ -326,7 +326,7 @@
       "kind": "skill",
       "name": "Pierwsza Pomoc & Medycyna",
       "page": 185,
-      "text": "Przyjaciel krwawi? Uzdrowiciel nieprzytomny? Umiejętność ta pozwala opatrywać rany, jak również odzwierciedla twoją wiedzę z zakresu medycyny: m.in. o chorobach, lekarstwach. Umiejętności tej możesz użyć aktywnie w celach leczniczych na poniższe sposoby:\n- Zabezpieczenie Rany (1 tura) – przy sukcesie rzutu na tą umiejętność, przywracasz celowi 1d4 brakujących punktów życia. Po sukcesie, nie możesz znowu użyć na tym samym celu dopiero następnego dnia.\n- Leczenie Ran (10 minut) – przy sukcesie rzutu na tą umiejętność, przywracasz celowi 2d4+4 brakujących punktów życia, jak również +1d4 za każdy nadliczbowy stopień sukcesu. Przy niepowodzeniu w rzucie na tą zdolność, przywracasz sojusznikowi 1d4 punktów życia, wartość ta jednak jest zmniejszana o 1 za każdy stopień porażki (przy dostatecznej ilości stopniu porażki, postać używająca umiejętności może niechcący zranić jeszcze bardziej rannego sojusznika). Umiejętności „Leczenie Ran” można spróbować użyć na celu jedynie raz na dzień.",
+      "text": "Przyjaciel krwawi? Uzdrowiciel nieprzytomny? Umiejętność ta pozwala opatrywać rany, jak również odzwierciedla twoją wiedzę z zakresu medycyny: m.in. o chorobach, lekarstwach. Umiejętności tej możesz użyć aktywnie w celach leczniczych na poniższe sposoby:\n- Zabezpieczenie Rany (1 tura) – przy sukcesie rzutu na tą umiejętność, przywracasz celowi 1d4 [[brakujących punktów życia|keyword:zycie]]. Po sukcesie, nie możesz znowu użyć na tym samym celu dopiero następnego dnia.\n- Leczenie Ran (10 minut) – przy sukcesie rzutu na tą umiejętność, przywracasz celowi 2d4+4 brakujących punktów życia, jak również +1d4 za każdy nadliczbowy stopień sukcesu. Przy niepowodzeniu w rzucie na tą zdolność, przywracasz sojusznikowi 1d4 punktów życia, wartość ta jednak jest zmniejszana o 1 za każdy stopień porażki (przy dostatecznej ilości stopniu porażki, postać używająca umiejętności może niechcący zranić jeszcze bardziej rannego sojusznika). Umiejętności „Leczenie Ran” można spróbować użyć na celu jedynie raz na dzień.",
       "category": "basic",
       "characteristics": [
         "INT"
@@ -383,7 +383,7 @@
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, +3 Kondycji „Lepsza Termoregulacja (aktywna)” – przywracasz sobie 2d4 brakujących punktów Życia. Jest to akcja pewna, darmowa o koszcie 4 punktów Kondycji, którą wykonać można maksymalnie raz na turę. Kiedy postać topi się, zanurza się o 1 + liczba stopni porażki w rzucie na pływanie jednostek (metrów) pod powierzchnię cieczy i otrzymuje 1d4 + liczba stopni porażki w rzucie na pływanie obrażeń (prawdziwych). Obrażenia te otrzymuje na koniec każdej tury, aż do czasu gdy wynurzy się na powierzchnię wody."
+          "text": "+ 5 szansy na sukces, +3 [[Kondycji|keyword:kondycja]] „Lepsza Termoregulacja (aktywna)” – przywracasz sobie 2d4 [[brakujących punktów Życia|keyword:zycie]]. Jest to akcja pewna, darmowa o koszcie 4 punktów Kondycji, którą wykonać można maksymalnie raz na turę. Kiedy postać topi się, zanurza się o 1 + liczba stopni porażki w rzucie na pływanie jednostek (metrów) pod powierzchnię cieczy i otrzymuje 1d4 + liczba stopni porażki w rzucie na pływanie obrażeń ([[prawdziwych|keyword:prawdziwe]]). Obrażenia te otrzymuje na koniec każdej tury, aż do czasu gdy wynurzy się na powierzchnię wody."
         }
       ]
     },
@@ -516,7 +516,7 @@
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Mistrz Przetrwania we wszelkim terenie (aktywna)” – do końca tury Bohater staje się niewrażliwy na spowolnienie (jeśli jest objęty efektem spowolnienia, zostaje on z niego zdjęty). Może poruszać się po Trudnym Terenie (wymagających poświęcenia 2 jednostek ruchu za przejście 1 jednostki dystansu) bez kar. Efekt to akcja darmowa, której można użyć raz na godzinę."
+          "text": "+ 5 szansy na sukces, „Mistrz Przetrwania we wszelkim terenie (aktywna)” – do końca tury Bohater staje się niewrażliwy na [[spowolnienie|keyword:spowolnienie_x_y]] (jeśli jest objęty efektem spowolnienia, zostaje on z niego zdjęty). Może poruszać się po [[Trudnym Terenie|keyword:trudny_teren]] (wymagających poświęcenia 2 jednostek ruchu za przejście 1 jednostki dystansu) bez kar. Efekt to akcja darmowa, której można użyć raz na godzinę."
         }
       ]
     },
@@ -545,7 +545,7 @@
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Ochrona Pieniądza (pasywna)” – twoje przywiązanie do pieniądza jest niezłomne. Raz dziennie możesz użyć szansy na sukces „Targowania” przy rzucie na Koncentrację. Efektu można użyć raz na dzień."
+          "text": "+ 5 szansy na sukces; „Ochrona Pieniądza (pasywna)” – twoje przywiązanie do pieniądza jest niezłomne. Raz dziennie możesz użyć szansy na sukces „Targowania” przy rzucie na [[Koncentrację|skill:koncentracja]]. Efektu można użyć raz na dzień."
         },
         {
           "rank": 5,
@@ -592,7 +592,7 @@
       "kind": "skill",
       "name": "Zastraszanie & Przesłuchiwanie",
       "page": 188,
-      "text": "Umiejętność wzbudzania strachu w innych, jak również wydobywania z nich informacji: czy to za pomocą gróźb czy też tortur. Zastraszanie wroga można osiągnąć na różne sposoby – przy szansie na sukces tej umiejętności podstawowej, można korzystać z Charyzmy (CHA) lub Siły (STR).",
+      "text": "Umiejętność wzbudzania [[strachu|keyword:strach_x]] w innych, jak również wydobywania z nich informacji: czy to za pomocą gróźb czy też tortur. Zastraszanie wroga można osiągnąć na różne sposoby – przy szansie na sukces tej umiejętności podstawowej, można korzystać z Charyzmy (CHA) lub Siły (STR).",
       "category": "basic",
       "characteristics": [
         "CHA",
@@ -617,7 +617,7 @@
         },
         {
           "rank": 5,
-          "text": "+ 5 szansy na sukces, „Moc Strachu (pasywna)” – cel „Zastraszania Bojowego” otrzymuje karę do tego testu na Odwagę o wartości -10. Jeśli osiągnie 3 lub więcej stopni porażki, zostaje na niego nałożone spowolnienie (2,1)."
+          "text": "+ 5 szansy na sukces, „Moc Strachu (pasywna)” – cel „Zastraszania Bojowego” otrzymuje karę do tego testu na Odwagę o wartości -10. Jeśli osiągnie 3 lub więcej stopni porażki, zostaje na niego nałożone [[spowolnienie|keyword:spowolnienie_x_y]] (2,1)."
         }
       ]
     },
@@ -680,7 +680,7 @@
         },
         {
           "rank": 4,
-          "text": "+ 5 szansy na sukces; „Dusza Żeglarza (pasywna)” – zyskujesz 1 dodatkowy Punkt Przeznaczenia, którego możesz jednak używać płynąc na pokładzie okrętu. Tego Punktu Przeznaczenia nie można poświęcić na użycie „Trybu Heroicznego”."
+          "text": "+ 5 szansy na sukces; „Dusza Żeglarza (pasywna)” – zyskujesz 1 dodatkowy Punkt Przeznaczenia, którego możesz jednak używać płynąc na pokładzie okrętu. Tego [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] nie można poświęcić na użycie „Trybu Heroicznego”."
         },
         {
           "rank": 5,
@@ -836,7 +836,7 @@
         },
         {
           "rank": 3,
-          "text": "zwiększa Pancerz o 1."
+          "text": "zwiększa [[Pancerz|keyword:pancerz]] o 1."
         }
       ]
     },
@@ -845,7 +845,7 @@
       "kind": "skill",
       "name": "Ukrycie",
       "page": 190,
-      "text": "Umiejętność zniknięcia w cieniach, znikając z pola widzenia wrogów. Nie możesz zniknąć na otwartej przestrzeni bez użycia magii. Odległość 4 j. od istoty sprawia, że wykonać ona może darmowy rzut na Spostrzegawczość w celu wykrycia. Odległość 2 j. od istoty sprawia, że automatycznie zostajesz dla niej ujawniony (chyba, że między wami znajduje się przeszkoda). Ukrycie magiczne pozwala na negację efektów wykrycia (zarówno darmowego rzutu z 4 j. jak i automatycznego wykrycia z 2 j.). W ukryciu wykonywać można czynności zgodnie z tabelą.",
+      "text": "Umiejętność zniknięcia w cieniach, znikając z pola widzenia wrogów. Nie możesz zniknąć na otwartej przestrzeni bez użycia magii. Odległość 4 j. od istoty sprawia, że wykonać ona może darmowy rzut na [[Spostrzegawczość|skill:spostrzegawczosc]] w celu wykrycia. Odległość 2 j. od istoty sprawia, że automatycznie zostajesz dla niej ujawniony (chyba, że między wami znajduje się przeszkoda). Ukrycie magiczne pozwala na negację efektów wykrycia (zarówno darmowego rzutu z 4 j. jak i automatycznego wykrycia z 2 j.). W ukryciu wykonywać można czynności zgodnie z tabelą.",
       "category": "battle",
       "characteristics": [
         "AGY"
@@ -870,7 +870,7 @@
       "kind": "skill",
       "name": "Sztuki Walki",
       "page": 190,
-      "text": "Pozwalana na wykonywanie chwytów przy pomocy gołych rąk. Sztuki walki obejmują chwyty standardowe (wymienione i opisane poniżej), jak również niestandardowe, które pozostają do oceny Mistrza Gry. Efekty wykonywane z rzutu na „Sztuki Walki” można parować (liczy się jako akcja typu „Atak”.)\n- Pozycja Żurawia (0,5 tury) – wykonaj rzut na „Sztuki Walki”. Jeśli osiągniesz sukces, wchodzisz w „Akcję Defensywną”. Szansa na sukces tej akcji jest zmniejszona o 5 jeżeli korzystasz z pancerza lekkiego lub 10 jeżeli korzystasz z pancerza płytowego. Nie można użyć, jeśli korzystasz z „Tarczy”.\n- Pchnięcie Bitewne (0,5 tury) – wykonujesz rzut na „Sztuki Walki” + 10 w celu przesunięcia celu [rozmiaru twojego lub o 1 większego] znajdującego się na przyległym polu o 1/20 STR j. w stronę przeciwną od siebie. Jeśli uzyskasz sukces, wykonujesz wraz z celem przeciwstawny rzut na „Atletykę”, lecz ty korzystasz z bonusu o wartości równej 5 x ilość stopni sukcesu na rzucie na „Sztuki Walki” inicjalizującym tą akcję – jeśli osiągniesz więcej stopni sukcesów, cel zostaje przesunięty.\n- Przekierowanie siły (0,5 tury) – skupiasz się na wybranym oponencie. Jeśli wykona w Ciebie akcję „Szarża”, możesz (przed inną wybraną standardową reakcją) wykonać rzut na „Sztuki Walki” (jako darmową reakcję, raz na turę) – jeśli zdasz, obrażenia szarży jakie zada Ci wróg przy trafieniu zostają zredukowane o 1d4+1 + ilość stopni sukcesu, a wróg otrzyma tyle samo punktów obrażeń (prawdziwe).",
+      "text": "Pozwalana na wykonywanie chwytów przy pomocy gołych rąk. Sztuki walki obejmują chwyty standardowe (wymienione i opisane poniżej), jak również niestandardowe, które pozostają do oceny Mistrza Gry. Efekty wykonywane z rzutu na „Sztuki Walki” można parować (liczy się jako akcja typu „Atak”.)\n- Pozycja Żurawia (0,5 tury) – wykonaj rzut na „Sztuki Walki”. Jeśli osiągniesz sukces, wchodzisz w „Akcję Defensywną”. Szansa na sukces tej akcji jest zmniejszona o 5 jeżeli korzystasz z [[pancerza|keyword:pancerz]] lekkiego lub 10 jeżeli korzystasz z pancerza płytowego. Nie można użyć, jeśli korzystasz z „Tarczy”.\n- Pchnięcie Bitewne (0,5 tury) – wykonujesz rzut na „Sztuki Walki” + 10 w celu przesunięcia celu [rozmiaru twojego lub o 1 większego] znajdującego się na przyległym polu o 1/20 STR j. w stronę przeciwną od siebie. Jeśli uzyskasz sukces, wykonujesz wraz z celem przeciwstawny rzut na „Atletykę”, lecz ty korzystasz z bonusu o wartości równej 5 x ilość stopni sukcesu na rzucie na „Sztuki Walki” inicjalizującym tą akcję – jeśli osiągniesz więcej stopni sukcesów, cel zostaje przesunięty.\n- Przekierowanie siły (0,5 tury) – skupiasz się na wybranym oponencie. Jeśli wykona w Ciebie akcję „Szarża”, możesz (przed inną wybraną standardową reakcją) wykonać rzut na „Sztuki Walki” (jako darmową reakcję, raz na turę) – jeśli zdasz, obrażenia szarży jakie zada Ci wróg przy trafieniu zostają zredukowane o 1d4+1 + ilość stopni sukcesu, a wróg otrzyma tyle samo punktów obrażeń (prawdziwe).",
       "category": "battle",
       "characteristics": [
         "WS"

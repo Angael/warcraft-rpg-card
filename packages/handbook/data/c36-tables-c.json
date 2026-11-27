@@ -17,7 +17,7 @@
       "rows": [
         [
           "Forma Wilka",
-          "Bonus podstawowy: Jeśli dana zdolność ma zaznaczone w opisie, że można użyć jej w Formie Kota lub Niedźwiedzia, można użyć jej również w Formie Wilka. Usuwa koszt Energii zdolności „Duch Wilka”. Bonus zależny od Żywiołu: - Powietrze – zwiększa zasięgi ruchów swoje i sojuszników w promieniu do 3 j. o +1/+1/+2. Będąc w Formie Wilka, postać może używać zdolności typu pocisk z Księgi Powietrza, jednak z karą -20 do szans na sukces. Co trzecie trafienie ataku podst. (niezależnie sukcesu od reakcji celu) skraca czas użycia kolejnej zdolności typu pocisk z Księgi Powietrza o -0,5 tury (może się kumulować). - Ogień – zwiększa obrażenia ataku podstawowego do 1d10+1/20 STR+1/15 SPT. Zwiększa obrażenia ataków i strzałów podstawowych sojuszników w promieniu 3 j. o +1. - Ziemia – zwiększa Pancerz o +1. Co drugie trafienie ataku podstawowego (niezależnie od zniweczenia go przez cel) skraca czas odnowienia odpowiedniego talentu „Wstrząs” o 1 turę. „Wstrząsy” mogą być używane podczas przebywania w tej Formie. - Woda - wrogie istoty, które zaczynają turę w promieniu 3 j. od tej postaci, otrzymują spowolnienie (1,2). Atak podst. w zakresie trafienia krytycznego nakłada na cel efekt spętania."
+          "Bonus podstawowy: Jeśli dana zdolność ma zaznaczone w opisie, że można użyć jej w Formie Kota lub Niedźwiedzia, można użyć jej również w Formie Wilka. Usuwa koszt Energii zdolności „Duch Wilka”. Bonus zależny od Żywiołu: - Powietrze – zwiększa zasięgi ruchów swoje i sojuszników w promieniu do 3 j. o +1/+1/+2. Będąc w Formie Wilka, postać może używać zdolności typu pocisk z Księgi Powietrza, jednak z karą -20 do szans na sukces. Co trzecie trafienie ataku podst. (niezależnie sukcesu od reakcji celu) skraca czas użycia kolejnej zdolności typu pocisk z Księgi Powietrza o -0,5 tury (może się kumulować). - Ogień – zwiększa obrażenia ataku podstawowego do 1d10+1/20 STR+1/15 SPT. Zwiększa obrażenia ataków i strzałów podstawowych sojuszników w promieniu 3 j. o +1. - Ziemia – zwiększa Pancerz o +1. Co drugie trafienie ataku podstawowego (niezależnie od zniweczenia go przez cel) skraca czas odnowienia odpowiedniego talentu „Wstrząs” o 1 turę. „Wstrząsy” mogą być używane podczas przebywania w tej Formie. - Woda - wrogie istoty, które zaczynają turę w promieniu 3 j. od tej postaci, otrzymują [[spowolnienie|keyword:spowolnienie_x_y]] (1,2). Atak podst. w zakresie trafienia krytycznego nakłada na cel efekt [[spętania|keyword:spetanie]]."
         ],
         [
           "Forma Kota",
@@ -29,15 +29,15 @@
         ],
         [
           "Forma Jelenia",
-          "Bonus podstawowy: Podczas długich podróży (nie w walce) postać w tej formie jest w stanie wejść w harmonię z otaczającymi ją duchami żywiołów. Tempo podróży poza walką wzrasta o +25%. Szansa na trafienie krytyczne akcji „szarża” wzrasta o +5%. Bonus zależny od Żywiołu: - Powietrze – postać może użyć akcji „Bieg” za 0,5 tury – efekt może nastąpić nie częściej niż raz na 3 tury. Po wykonaniu akcji „Bieg” postać regeneruje 1 punkt Energii, a wartość jej Ochrony wzrasta o +10 do początku kolejnej tury. - Ogień – na początku każdej swojej tury postać zadaje wrogom na obszarze rozbłysku wokół siebie obrażenia natychmiastowe (prawdziwe) o wartości 1+1/20 SPT [Ogień]. - Ziemia – zwiększa bonus od Pancerza zapewniany przez tą formę o +1. Kiedy postać przebywa w tej formie, wartość wszystkich Osłon jakie otrzymuje wzrasta o +2. - Woda - na początku każdej tury w tej formie postać generuje 1d4-1 punktów Życia (jeśli wartość punktów Życia jest pełna, generuje zamiast tego punkty Energii). Postać może wybrać, by zamienić bonus modyfikatora do obrażeń tej formy na +1+1/20 SPT (zamiast +1/15 STR) – jeśli postać posiada zdolność pasywną „Jedność z naturą”, wartość ta wzrasta do +1+1/15 SPT (zamiast +1/10 STR). Postać może oddychać pod wodą. Bonus zależny od Żywiołu: - Powietrze – zwiększa zasięg ruchów postaci do 6/10/14. Jeśli postać posiada wykupioną (za stałe PU) zdolność „Chodzenie po wietrze”, może jej używać przebywając w tej formie z kosztem 1 Energii na turę. - Ogień – po trafieniu celu „szarżą” postać zyskuje możliwość wyjścia (jako akcja darmowa o koszcie 4 punktów Energii) z tej Zwierzęcej Formy, zadając przy tym wszystkim celom na obszarze rozbłysku wokół siebie natychmiastowe obrażenia przebijające o wartości 1d6+1/20 SPT. - Ziemia – zmniejsza zasięg ruchów do 4/7/11. Ataki podstawowe w tej formie zadają od teraz obrażenia równe 1d8+1/15 STA (zamiast 1d6+1/20 STA). Forma zapewnia również bonus +2 Pancerza. Jeśli zdolność może być użyta w Formie Kota lub Niedźwiedzia, może być użyta także w tej formie. - Woda - forma zapewnia dodatkowo 2 punkty Odporności na Magię. Przebywając w tej formie postać może przemieszczać się po powierzchni wody jakby była stałą powierzchnią. Postać może oddychać pod wodą."
+          "Bonus podstawowy: Podczas długich podróży (nie w walce) postać w tej formie jest w stanie wejść w harmonię z otaczającymi ją duchami żywiołów. Tempo podróży poza walką wzrasta o +25%. Szansa na trafienie krytyczne akcji „szarża” wzrasta o +5%. Bonus zależny od Żywiołu: - Powietrze – postać może użyć akcji „Bieg” za 0,5 tury – efekt może nastąpić nie częściej niż raz na 3 tury. Po wykonaniu akcji „Bieg” postać regeneruje 1 punkt Energii, a wartość jej Ochrony wzrasta o +10 do początku kolejnej tury. - Ogień – na początku każdej swojej tury postać zadaje wrogom na obszarze rozbłysku wokół siebie obrażenia natychmiastowe ([[prawdziwe|keyword:prawdziwe]]) o wartości 1+1/20 SPT [Ogień]. - Ziemia – zwiększa bonus od Pancerza zapewniany przez tą formę o +1. Kiedy postać przebywa w tej formie, wartość wszystkich Osłon jakie otrzymuje wzrasta o +2. - Woda - na początku każdej tury w tej formie postać generuje 1d4-1 punktów Życia (jeśli wartość punktów Życia jest pełna, generuje zamiast tego punkty Energii). Postać może wybrać, by zamienić bonus modyfikatora do obrażeń tej formy na +1+1/20 SPT (zamiast +1/15 STR) – jeśli postać posiada zdolność pasywną „Jedność z naturą”, wartość ta wzrasta do +1+1/15 SPT (zamiast +1/10 STR). Postać może oddychać pod wodą. Bonus zależny od Żywiołu: - Powietrze – zwiększa zasięg ruchów postaci do 6/10/14. Jeśli postać posiada wykupioną (za stałe PU) zdolność „Chodzenie po wietrze”, może jej używać przebywając w tej formie z kosztem 1 Energii na turę. - Ogień – po trafieniu celu „szarżą” postać zyskuje możliwość wyjścia (jako akcja darmowa o koszcie 4 punktów Energii) z tej Zwierzęcej Formy, zadając przy tym wszystkim celom na obszarze rozbłysku wokół siebie natychmiastowe [[obrażenia przebijające|keyword:przebijajace]] o wartości 1d6+1/20 SPT. - Ziemia – zmniejsza zasięg ruchów do 4/7/11. Ataki podstawowe w tej formie zadają od teraz obrażenia równe 1d8+1/15 STA (zamiast 1d6+1/20 STA). Forma zapewnia również bonus +2 Pancerza. Jeśli zdolność może być użyta w Formie Kota lub Niedźwiedzia, może być użyta także w tej formie. - Woda - forma zapewnia dodatkowo 2 punkty Odporności na Magię. Przebywając w tej formie postać może przemieszczać się po powierzchni wody jakby była stałą powierzchnią. Postać może oddychać pod wodą."
         ],
         [
           "Forma Wrony",
-          "Bonus podstawowy: Szansa na Ukrycie postaci w tej formie rośnie o +1/5 SPT."
+          "Bonus podstawowy: Szansa na [[Ukrycie|skill:ukrycie]] postaci w tej formie rośnie o +1/5 SPT."
         ],
         [
           "Forma Morsa",
-          "Bonus podstawowy: Forma zyskuje dodatkowo szansę na Blok o wartości 10+1/10 SPT %. Bonus zależny od Żywiołu: - Powietrze – zwiększa bonusy do zasięgów ruchu w czasie lotu do +1/-/+4. Przebywając w tej formie postać może zaczerpnąć moc z otaczającej energii żywiołu powietrza, by przywrócić sobie punkty Energii i Kondycji o wartości 1+1/15 SPT (efekt to akcja darmowa, można użyć w czasie lotu, może wystąpić nie częściej niż raz na dzień). - Ogień – zmniejsza szansę na Ukrycie w tej formie o -20 (o ile postać nie znajduję się w pożarze lub innym miejscu silnej aktywności żywiołu Ognia). Postać zyskuje możliwość nagłego przyspieszenia – może jako akcja darmowa dopłacić 2 punkty Energii, by kolejna akcja „bieg” wykonana w czasie lotu kosztowała wymagała jedynie 0,5 tury. Efekt może nastąpić maksymalnie 1/20 SPT razy na godzinę. - Ziemia – przebywając w tej formie, postać może rozpędzić się i zamiast spokojnego lądowania uderzyć w ziemię z impetem. Postać lądując zadaje obrażenia – obszarowe (3) – o wartości 1d10+1/15 STA, jak również ma szanse nałożyć Ogłuszenie (-20). Takie lądowanie liczy się jako zmodyfikowana szarża, a więc wymaga 1 tury, może być parowane lub unikane, ma ograniczony nią zasięg, jest jednak akcją pewną. Postać może wybrać, by jako część tej akcji, powrócić do swojej pierwotnej formy lub pozostać w Formie Wrony. - Woda - kiedy postać leci podczas deszczu, znacznego zachmurzenia lub gęstej mgły, jej szansa na Ukrycie rośnie o dodatkowe +15. Forma Wrony zapewnia dodatkowo 3 Odporności na Magię. Postać może oddychać pod wodą. Bonus zależny od Żywiołu: - Powietrze – postać posiada pewien elektryczny ładunek, który może wyzwolić. Jako akcję pewną o czasie rzucania 0,5 tury, może zadać na obszarze rozbłysku wokół siebie obrażenia natychmiastowe o wartości 1d8+1/15 SPT. Efekt może nastąpić raz na 4 tury. Jeśli postać znajduje się w środowisku wodnym, obrażenia stają się przebijające, obszar działania zwiększa się do 3 j. wokół postaci, a cele muszą wykonać test na Ogłuszenie (-10). - Ogień – zwiększa Odporność na Magię o +1. Postać może pływać w zbiornikach lawy tak, jakby były one wodą. - Ziemia – zwiększa Pancerz postaci o +1. Postać zyskuje możliwość przekopywania się i wytwarzanie odpowiednich dla siebie wielkości tuneli w stałym podłożu – zyskuje możliwość kopania z prędkością od 1/-/- (w przypadku litej skały i innych powierzchni twardych) do 3/-/- (w przypadku podłoży bardziej miękkich, m.in. gleba). - Woda – kiedy postać przemieszcza się pod wodą, zyskuje dodatkową reakcję na turę. Postać może zapewniać istotom w zasięgu 5 j. bonus do prędkości pływania o wartości +1/+1/+2, jak również sprawić, że będą mogły one wstrzymać oddech na minutę dłużej."
+          "Bonus podstawowy: Forma zyskuje dodatkowo szansę na Blok o wartości 10+1/10 SPT %. Bonus zależny od Żywiołu: - Powietrze – zwiększa bonusy do zasięgów ruchu w czasie lotu do +1/-/+4. Przebywając w tej formie postać może zaczerpnąć moc z otaczającej energii żywiołu powietrza, by przywrócić sobie punkty Energii i Kondycji o wartości 1+1/15 SPT (efekt to akcja darmowa, można użyć w czasie lotu, może wystąpić nie częściej niż raz na dzień). - Ogień – zmniejsza szansę na [[Ukrycie|skill:ukrycie]] w tej formie o -20 (o ile postać nie znajduję się w pożarze lub innym miejscu silnej aktywności żywiołu Ognia). Postać zyskuje możliwość nagłego przyspieszenia – może jako akcja darmowa dopłacić 2 punkty Energii, by kolejna akcja „bieg” wykonana w czasie lotu kosztowała wymagała jedynie 0,5 tury. Efekt może nastąpić maksymalnie 1/20 SPT razy na godzinę. - Ziemia – przebywając w tej formie, postać może rozpędzić się i zamiast spokojnego lądowania uderzyć w ziemię z impetem. Postać lądując zadaje obrażenia – obszarowe (3) – o wartości 1d10+1/15 STA, jak również ma szanse nałożyć [[Ogłuszenie|keyword:ogluszenie_x]] (-20). Takie lądowanie liczy się jako zmodyfikowana szarża, a więc wymaga 1 tury, może być parowane lub unikane, ma ograniczony nią zasięg, jest jednak akcją pewną. Postać może wybrać, by jako część tej akcji, powrócić do swojej pierwotnej formy lub pozostać w Formie Wrony. - Woda - kiedy postać leci podczas deszczu, znacznego zachmurzenia lub gęstej mgły, jej szansa na [[Ukrycie|skill:ukrycie]] rośnie o dodatkowe +15. Forma Wrony zapewnia dodatkowo 3 Odporności na Magię. Postać może oddychać pod wodą. Bonus zależny od Żywiołu: - Powietrze – postać posiada pewien elektryczny ładunek, który może wyzwolić. Jako akcję pewną o czasie rzucania 0,5 tury, może zadać na obszarze rozbłysku wokół siebie obrażenia natychmiastowe o wartości 1d8+1/15 SPT. Efekt może nastąpić raz na 4 tury. Jeśli postać znajduje się w środowisku wodnym, obrażenia stają się [[przebijające|keyword:przebijajace]], obszar działania zwiększa się do 3 j. wokół postaci, a cele muszą wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (-10). - Ogień – zwiększa Odporność na Magię o +1. Postać może pływać w zbiornikach lawy tak, jakby były one wodą. - Ziemia – zwiększa Pancerz postaci o +1. Postać zyskuje możliwość przekopywania się i wytwarzanie odpowiednich dla siebie wielkości tuneli w stałym podłożu – zyskuje możliwość kopania z prędkością od 1/-/- (w przypadku litej skały i innych powierzchni twardych) do 3/-/- (w przypadku podłoży bardziej miękkich, m.in. gleba). - Woda – kiedy postać przemieszcza się pod wodą, zyskuje dodatkową reakcję na turę. Postać może zapewniać istotom w zasięgu 5 j. bonus do prędkości [[pływania|skill:plywanie]] o wartości +1/+1/+2, jak również sprawić, że będą mogły one wstrzymać oddech na minutę dłużej."
         ]
       ],
       "aliases": [
@@ -104,7 +104,7 @@
       "kind": "supplement",
       "name": "Suplement przedsiębiorcy",
       "page": 534,
-      "text": "SUPLEMENT PRZEDSIĘBIORCY\nPRZEDSIĘBIORSTWO\nNiewielka firma – może być to sklepik, niewielkie przedsiębiorstwo budowlane, tawerna czy też jedno z wielu innych możliwości.\nPrzedsiębiorstwo posiada dwóch stałych pracowników – 2 postacie niezależne [niebitewne], które pracują dla Bohatera gracza. Mogą być to jego znajomi z dotychczasowego życia, członkowie rodziny lub też niemal obcy ludzie. Każdy z nich posiada 1 Punkt Przygotowania, który przeznacza dziennie na czynności związane z zarządzaniem przedsiębiorstwem. Jeśli któregoś z nich nie ma w pracy, możesz poświęcić swój 1 Punkt Przygotowania, by nadzorować pracę Przedsiębiorstwa osobiście – w innym przypadku, przedsiębiorstwo będzie generowało dzienną stratę o wartości 1d4 srebrnych monet. Gdy nikt nie zarządza przedsiębiorstwem danego dnia, dzienna strata wynosi 2d4 oraz akcje zarobkowe są zawieszone.\nDodatkowo, w Przedsiębiorstwie stacjonuje 1+1/10 poziomu Ochroniarzy. Ci Bohaterowie Niezależni stacjonują w budynku Przedsiębiorstwa i bronią go przed zagrożeniami – takimi jak niepokorni „klienci”, złodzieje czy ataki sił przeciwnych ich pracodawcy. W razie śmierci jednego z nich, Przedsiębiorca musi wydać 25 sztuk srebra na zatrudnienie nowego Ochroniarza.\nSTATYSTYKI PRZEDSIĘBIORSTWA\nKoszt utrzymania przedsiębiorstwa [dziennie z puli w Skarbcu]: 4 srebra\nSkarbiec (pojemność): do (10+poziom) x 50 srebra\nAkcje zarobkowe:\n- Obrót podstawowy – 1d8 srebra dziennie. Rośnie do 2d8 na poziomie 10 Przedsiębiorcy i do 3d8 na poziomie 20-tym Przedsiębiorcy.\n- Obrót dodatkowy [za działania Przedsiębiorcy] – przedsiębiorca może poświęcić 1 godzinę czasu i 1\nPunkt Przygotowania, by polepszyć prosperowania swojej działalności. Otrzymuje za tę akcję 1d4\nsrebrnych monet. Cyfra ta zwiększa się na poziomie 10 Łotra do 1d6, a na 20 do 1d8. Przedsiębiorca musi znajdować się w tym czasie w budynku swojej Firmy lub jednej z Filii.\n- Nieuczciwe Podejście [za działania Przedsiębiorcy] – Przedsiębiorca może wykorzystać swoje doświadczenie, by wykołować mniej zorientowanych w działaniu rynku czy też zdesperowanych.\nPoświęca 2 Punkty Przygotowania, 1 godzinę czasu, a jego reputacja spada o 10. W zamian, Przedsiębiorca otrzymuje zyski o wartości 10d8 srebrnych monet. Tym sposobem łatwo narobić sobie wrogów!\n\nSPECJALNOŚCI PRZEDSIĘBIORSTWA\nWybierz 1 z poniższych:\n- Branża Alchemiczna – zmniejsza koszt zakupu mikstur alchemicznych i ziół o 15%.\n- Branża Zbrojeniowa – zmniejsza koszt zakupu broni i pancerzy niemagicznych o 15%. Zwiększa koszt sprzedaży broni i pancerzy niemagicznych o 5% [np.: z 50% do 55% wartości].\n- Branża transportowa – możesz wypożyczyć jeden z wozów swojego przedsiębiorstwa, obniżasz jednak zarobki generowane przez obrót podstawowy o połowę na czas jego nieobecności w Przedsiębiorstwie.\nDodatkowo, dzięki koneksjom w światku karawan i przewoźników, automatycznie zdajesz testy na „Targowanie” w celu obniżenia kosztu przewozu o 15%.\n- Branża Zaklinaczy – Przedsiębiorca otrzymuje dostęp do Księgi Zaklinania. Zmniejsza koszt zakupu Pyłu Magicznego i Kryształów Magicznych o 10%.\n- Branża spożywcza – zapewnia 5 darmowych porcji prowiantu dziennie. Zmniejsza cenę zakupu produktów spożywczych o 25%."
+      "text": "SUPLEMENT PRZEDSIĘBIORCY\nPRZEDSIĘBIORSTWO\nNiewielka firma – może być to sklepik, niewielkie przedsiębiorstwo budowlane, tawerna czy też jedno z wielu innych możliwości.\nPrzedsiębiorstwo posiada dwóch stałych pracowników – 2 postacie niezależne [niebitewne], które pracują dla Bohatera gracza. Mogą być to jego znajomi z dotychczasowego życia, członkowie rodziny lub też niemal obcy ludzie. Każdy z nich posiada 1 Punkt Przygotowania, który przeznacza dziennie na czynności związane z zarządzaniem przedsiębiorstwem. Jeśli któregoś z nich nie ma w pracy, możesz poświęcić swój 1 Punkt Przygotowania, by nadzorować pracę Przedsiębiorstwa osobiście – w innym przypadku, przedsiębiorstwo będzie generowało dzienną stratę o wartości 1d4 srebrnych monet. Gdy nikt nie zarządza przedsiębiorstwem danego dnia, dzienna strata wynosi 2d4 oraz akcje zarobkowe są zawieszone.\nDodatkowo, w Przedsiębiorstwie stacjonuje 1+1/10 poziomu Ochroniarzy. Ci Bohaterowie Niezależni stacjonują w budynku Przedsiębiorstwa i bronią go przed zagrożeniami – takimi jak niepokorni „klienci”, złodzieje czy ataki sił przeciwnych ich pracodawcy. W razie śmierci jednego z nich, Przedsiębiorca musi wydać 25 sztuk srebra na zatrudnienie nowego Ochroniarza.\nSTATYSTYKI PRZEDSIĘBIORSTWA\nKoszt utrzymania przedsiębiorstwa [dziennie z puli w Skarbcu]: 4 srebra\nSkarbiec (pojemność): do (10+poziom) x 50 srebra\nAkcje zarobkowe:\n- Obrót podstawowy – 1d8 srebra dziennie. Rośnie do 2d8 na poziomie 10 Przedsiębiorcy i do 3d8 na poziomie 20-tym Przedsiębiorcy.\n- Obrót dodatkowy [za działania Przedsiębiorcy] – przedsiębiorca może poświęcić 1 godzinę czasu i 1 Punkt Przygotowania, by polepszyć prosperowania swojej działalności. Otrzymuje za tę akcję 1d4 srebrnych monet. Cyfra ta zwiększa się na poziomie 10 Łotra do 1d6, a na 20 do 1d8. Przedsiębiorca musi znajdować się w tym czasie w budynku swojej Firmy lub jednej z Filii.\n- Nieuczciwe Podejście [za działania Przedsiębiorcy] – Przedsiębiorca może wykorzystać swoje doświadczenie, by wykołować mniej zorientowanych w działaniu rynku czy też zdesperowanych.\nPoświęca 2 Punkty Przygotowania, 1 godzinę czasu, a jego reputacja spada o 10. W zamian, Przedsiębiorca otrzymuje zyski o wartości 10d8 srebrnych monet. Tym sposobem łatwo narobić sobie wrogów!\n\nSPECJALNOŚCI PRZEDSIĘBIORSTWA\nWybierz 1 z poniższych:\n- Branża Alchemiczna – zmniejsza koszt zakupu mikstur alchemicznych i ziół o 15%.\n- Branża Zbrojeniowa – zmniejsza koszt zakupu broni i pancerzy niemagicznych o 15%. Zwiększa koszt sprzedaży broni i pancerzy niemagicznych o 5% [np.: z 50% do 55% wartości].\n- Branża transportowa – możesz wypożyczyć jeden z wozów swojego przedsiębiorstwa, obniżasz jednak zarobki generowane przez obrót podstawowy o połowę na czas jego nieobecności w Przedsiębiorstwie.\nDodatkowo, dzięki koneksjom w światku karawan i przewoźników, automatycznie zdajesz testy na „Targowanie” w celu obniżenia kosztu przewozu o 15%.\n- Branża Zaklinaczy – Przedsiębiorca otrzymuje dostęp do Księgi Zaklinania. Zmniejsza koszt zakupu Pyłu Magicznego i Kryształów Magicznych o 10%.\n- Branża spożywcza – zapewnia 5 darmowych porcji prowiantu dziennie. Zmniejsza cenę zakupu produktów spożywczych o 25%."
     },
     {
       "id": "supplement:suplement_przedsiebiorcy_akcje",
@@ -171,11 +171,11 @@
         ],
         [
           "Między 13 a 19",
-          "„Ekskomunika (aktywna)” – postać wybiera za cel istotę w zasięgu do 10+1/10 SPT jednostek. Względem bonusów dla zdolności i efektów Fanatyka (i potencjalnie jego istot przywołanych), istota ta może liczyć się jako „Istota Pustki”, „Nieumarły”, jak również „Demon”. Jeśli Fanatyk posiada „Mistrzostwo Broni Białej (3)”, jego akcje ofensywne penetrować będą 1 punkt Pancerza celu „Ekskomuniki”. Jeśli Fanatyk posiada „Sztukę Magiczną (3)”, jego akcje ofensywne ignorować będą 1 punkt Odporności na Magię celu „Ekskomuniki”. Użycie „Ekskomuniki” jest pewną akcją darmową, którą można wykonać maksymalnie 1 raz na dzień [Typ: natychmiastowe, większa klątwa]. Za cel można wybrać jedynie istotę, wobec której Fanatyk ma całkowite przeświadczenie, że jej dusza jest niemożliwa do nawrócenia na słuszną ścieżkę i zasługuje na nieodwołalne potępienie."
+          "„Ekskomunika (aktywna)” – postać wybiera za cel istotę w zasięgu do 10+1/10 SPT jednostek. Względem bonusów dla zdolności i efektów Fanatyka (i potencjalnie jego istot przywołanych), istota ta może liczyć się jako „Istota Pustki”, „Nieumarły”, jak również „Demon”. Jeśli Fanatyk posiada „Mistrzostwo Broni Białej (3)”, jego akcje ofensywne penetrować będą 1 punkt Pancerza celu „Ekskomuniki”. Jeśli Fanatyk posiada „Sztukę Magiczną (3)”, jego akcje ofensywne ignorować będą 1 punkt Odporności na Magię celu „Ekskomuniki”. Użycie „Ekskomuniki” jest pewną akcją darmową, którą można wykonać maksymalnie 1 raz na dzień [Typ: natychmiastowe, większa [[klątwa|keyword:klatwa_x]]]. Za cel można wybrać jedynie istotę, wobec której Fanatyk ma całkowite przeświadczenie, że jej dusza jest niemożliwa do nawrócenia na słuszną ścieżkę i zasługuje na nieodwołalne potępienie."
         ],
         [
           "20 i powyżej",
-          "„Wzór Wszystkich Cnót (pasywna)” – postać zyskuje +2 do wszystkich Cech. Fanatyk nie może otrzymać kolejnych punktów Szaleństwa i automatycznie zdaje wszystkie testy na Odwagę. Jeśli postać i tak miałaby automatycznie zdawać testy na Odwagę, zyskuje ona 2 dodatkowe efekty: - ilekroć postać ma się stać celem testu na Odwagę wywołanego akcją wroga, istota wywołująca test otrzymuje 1d6+1/15 SPT natychmiastowych obrażeń prawdziwych [Ogień]; - jeśli wróg wywołujący efekt strachu posiadałby efekt pozwalający na pominięcie odporności na Strach, Fanatyk ignoruje ten efekt i dalej zdaje automatycznie."
+          "„Wzór Wszystkich Cnót (pasywna)” – postać zyskuje +2 do wszystkich Cech. Fanatyk nie może otrzymać kolejnych punktów Szaleństwa i automatycznie zdaje wszystkie testy na Odwagę. Jeśli postać i tak miałaby automatycznie zdawać testy na Odwagę, zyskuje ona 2 dodatkowe efekty: - ilekroć postać ma się stać celem testu na Odwagę wywołanego akcją wroga, istota wywołująca test otrzymuje 1d6+1/15 SPT natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [Ogień]; - jeśli wróg wywołujący efekt [[strachu|keyword:strach_x]] posiadałby efekt pozwalający na pominięcie odporności na [[Strach|keyword:strach_x]], Fanatyk ignoruje ten efekt i dalej zdaje automatycznie."
         ]
       ],
       "aliases": [
@@ -197,14 +197,14 @@
       "kind": "supplement",
       "name": "Suplement istoty czworonożnej i pełzającej",
       "page": 542,
-      "text": "SUPLEMENT ISTOTY CZWORONOŻNEJ\n- Ze względu na swoją budowę ciała, wspinaczka jest trudniejsza. Podczas korzystania z drabiny czy liny, musisz wykonać rzut na „Atletykę” z odpowiednim modyfikatorem według zaleceń Mistrza Gry. Kiedy korzystasz ze schodów, twoja prędkość ruchu jest równa jedynie połowie normalnej prędkości [zaokrąglane w górę].\n- Ze względu na 4 kończyny dolne, istota może nosić jedynie specjalnie zmodyfikowane przedmioty na części ciała – nogi. Modyfikacja winna być przeprowadzona przez odpowiedniego do typu pancerza rzemieślnika, a jej koszt to przeważnie około 10 srebra. Modyfikacje niektórych przedmiotów [np.\nreliktów] może wymagać znacznie większych nakładów finansowych.\n- Ze względu na dodatkowe kończyny, istota łatwiej może przenosić na sobie przedmioty. Maksymalne Obciążenie rośnie o 3 jednostki.\n- Budowa ciała istoty powoduje, że wolniej męczy ją ruch. Zwiększa Kondycję istoty o 2.\n\nSUPLEMENT ISTOTY PEŁZAJĄCEJ\n- Ze względu na brak kończyn dolnych, istota nie może nosić typowego przedmiotu na część ciała – nogi.\nElement pancerza przeznaczony na tułów (napierśnik) zapewnia Pancerz równy wartości typowej dla siebie + wartość elementu na nogi tego samego rodzaju.\n- Istnieje możliwość modyfikacji elementu pancerza na nogi, by postać mogła czerpać z niego efekty (bonus do Cech i zdolności pasywne i aktywne). Taka modyfikacja w specjalny pas wymaga eksperta w rzemiośle i kosztuje zazwyczaj powyżej kilkudziesięciu srebrnych monet (ocenia Mistrz Gry), a przedmiot taki przestaje liczyć się jako odpowiedni dla siebie typ pancerza (np. tkanina czy skóra). Element nie zapewnia żadnego bonusu do pancerza i jest praktycznie niemożliwym przywrócenie go do stanu sprzed modyfikacji.\n- Ze względu na swoją budowę ciała, postać jest odporna na spętanie przez większość efektów (jedyne wyjątki mogą stanowić wyjątkowe efekty wskazane przez Mistrza Gry), a siła efektów spowolnienia, którymi jest objęta jest zmniejszona o 1 (X-1,Y).\n- Specyficzny układ ruchu utrudnia wykonywanie skoków, zmniejszając ich zasięg o -1.\n- Budowa ciała utrudnia optymalne rozmieszczenie pakunków, co zmniejsza Maksymalne Obciążenie postaci o -2 jednostki.\n- Ze względu na cichy charakter ruchu, postać zyskuje bonus +10 do testów na Ukrycie w celu skradania się."
+      "text": "SUPLEMENT ISTOTY CZWORONOŻNEJ\n- Ze względu na swoją budowę ciała, wspinaczka jest trudniejsza. Podczas korzystania z drabiny czy liny, musisz wykonać rzut na „[[Atletykę|skill:atletyka]]” z odpowiednim modyfikatorem według zaleceń Mistrza Gry. Kiedy korzystasz ze schodów, twoja prędkość ruchu jest równa jedynie połowie normalnej prędkości [zaokrąglane w górę].\n- Ze względu na 4 kończyny dolne, istota może nosić jedynie specjalnie zmodyfikowane przedmioty na części ciała – nogi. Modyfikacja winna być przeprowadzona przez odpowiedniego do typu pancerza rzemieślnika, a jej koszt to przeważnie około 10 srebra. Modyfikacje niektórych przedmiotów [np. reliktów] może wymagać znacznie większych nakładów finansowych.\n- Ze względu na dodatkowe kończyny, istota łatwiej może przenosić na sobie przedmioty. Maksymalne Obciążenie rośnie o 3 jednostki.\n- Budowa ciała istoty powoduje, że wolniej męczy ją ruch. Zwiększa Kondycję istoty o 2.\n\nSUPLEMENT ISTOTY PEŁZAJĄCEJ\n- Ze względu na brak kończyn dolnych, istota nie może nosić typowego przedmiotu na część ciała – nogi.\nElement pancerza przeznaczony na tułów (napierśnik) zapewnia Pancerz równy wartości typowej dla siebie + wartość elementu na nogi tego samego rodzaju.\n- Istnieje możliwość modyfikacji elementu pancerza na nogi, by postać mogła czerpać z niego efekty (bonus do Cech i zdolności pasywne i aktywne). Taka modyfikacja w specjalny pas wymaga eksperta w rzemiośle i kosztuje zazwyczaj powyżej kilkudziesięciu srebrnych monet (ocenia Mistrz Gry), a przedmiot taki przestaje liczyć się jako odpowiedni dla siebie typ pancerza (np. tkanina czy skóra). Element nie zapewnia żadnego bonusu do pancerza i jest praktycznie niemożliwym przywrócenie go do stanu sprzed modyfikacji.\n- Ze względu na swoją budowę ciała, postać jest odporna na [[spętanie|keyword:spetanie]] przez większość efektów (jedyne wyjątki mogą stanowić wyjątkowe efekty wskazane przez Mistrza Gry), a siła efektów [[spowolnienia|keyword:spowolnienie_x_y]], którymi jest objęta jest zmniejszona o 1 (X-1,Y).\n- Specyficzny układ ruchu utrudnia wykonywanie skoków, zmniejszając ich zasięg o -1.\n- Budowa ciała utrudnia optymalne rozmieszczenie pakunków, co zmniejsza Maksymalne Obciążenie postaci o -2 jednostki.\n- Ze względu na cichy charakter ruchu, postać zyskuje bonus +10 do testów na [[Ukrycie|skill:ukrycie]] w celu skradania się."
     },
     {
       "id": "supplement:suplement_czarodziela",
       "kind": "supplement",
       "name": "Suplement czarodzieła",
       "page": 543,
-      "text": "SUPLEMENT CZARODZIEŁA\nCzarodzieła to efekt kultury przepełnionej magią i doskonałym rzemiosłem, która rozwija się nieprzerwanie od tysiącleci. Na początku walki postać mająca dostęp do owego suplementu, może wybrać jedno z poniższych Czarodzieł, a jego efekt aktywuje się we wskazanej obok turze i będzie działał wyłącznie w owej turze (chyba, że inaczej zaznaczono w opisie).\n\nCzarodzieła i ich efekty:\nMały Amulet Trójzębu\nPierwsze trzy rzuty na obrażenia w tej turze są zwiększone o +1 [Natura].\nMedalik Głębin\nNa początku tury, wartość twojego Maksymalnego Życia zwiększa się o +2+1/5 poziomu. Efekt utrzymuje się do końca walki i nie kumuluje się. Jeśli przy aktywacji efektu postać jest ranna, dodatkowo przywraca sobie 1d4+1\npunktów Życia.\nPosążek Elektrycznego Węgorza\nNa początku tury zadaj natychmiastowo dowolnemu celowi w zasięgu 10 j.\n7+1/5 poziomu punktów obrażeń prawdziwych [Błyskawica].\nBłyszczący Diadem\nNa początku tury zostajesz uzdrowiony o 10+1/5 poziomu punktów Życia.\nOtrzymujesz dodatkowo osłonę o wartości dwukrotności nadmiarowi leczenia z tego efektu, która utrzymuje się przez 2 tury. (licząc od kolejnej tury nagi, do końca ostatniej tury).\nPełnia Czarodzieła\nNa początku każdej tury (wliczając obecną) wykonaj rzut i wylosuj jedno spośród powyższych Czarodzieł (1d4).\n\nTura działania Czarodzieła 1\n2\n\n3\n4\n\n5"
+      "text": "SUPLEMENT CZARODZIEŁA\nCzarodzieła to efekt kultury przepełnionej magią i doskonałym rzemiosłem, która rozwija się nieprzerwanie od tysiącleci. Na początku walki postać mająca dostęp do owego suplementu, może wybrać jedno z poniższych Czarodzieł, a jego efekt aktywuje się we wskazanej obok turze i będzie działał wyłącznie w owej turze (chyba, że inaczej zaznaczono w opisie).\n\nCzarodzieła i ich efekty:\nMały Amulet Trójzębu\nPierwsze trzy rzuty na obrażenia w tej turze są zwiększone o +1 [Natura].\nMedalik Głębin\nNa początku tury, wartość twojego Maksymalnego Życia zwiększa się o +2+1/5 poziomu. Efekt utrzymuje się do końca walki i nie kumuluje się. Jeśli przy aktywacji efektu postać jest ranna, dodatkowo przywraca sobie 1d4+1 punktów Życia.\nPosążek Elektrycznego Węgorza\nNa początku tury zadaj natychmiastowo dowolnemu celowi w zasięgu 10 j. 7+1/5 poziomu punktów obrażeń [[prawdziwych|keyword:prawdziwe]] [Błyskawica].\nBłyszczący Diadem\nNa początku tury zostajesz uzdrowiony o 10+1/5 poziomu punktów Życia.\nOtrzymujesz dodatkowo osłonę o wartości dwukrotności nadmiarowi leczenia z tego efektu, która utrzymuje się przez 2 tury. (licząc od kolejnej tury nagi, do końca ostatniej tury).\nPełnia Czarodzieła\nNa początku każdej tury (wliczając obecną) wykonaj rzut i wylosuj jedno spośród powyższych Czarodzieł (1d4).\n\nTura działania Czarodzieła 1\n2\n\n3\n4\n\n5"
     },
     {
       "id": "supplement:suplement_smoczych_stad_blogoslawienstwa_i_rytualy",
@@ -255,11 +255,11 @@
         ],
         [
           "21-30",
-          "Otrzymujesz 1d4 natychmiastowych obrażeń prawdziwych."
+          "Otrzymujesz 1d4 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]]."
         ],
         [
           "31-40",
-          "Otrzymujesz 2d4 natychmiastowych obrażeń prawdziwych."
+          "Otrzymujesz 2d4 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]]."
         ],
         [
           "41-50",
@@ -267,11 +267,11 @@
         ],
         [
           "51-60",
-          "Otrzymujesz 1d4-1 punktów obrażeń prawdziwych na turę przez 5 tur lub do „Oczyszczenia”."
+          "Otrzymujesz 1d4-1 punktów obrażeń [[prawdziwych|keyword:prawdziwe]] na turę przez 5 tur lub do „Oczyszczenia”."
         ],
         [
           "61-70",
-          "Zostajesz całkowicie wyciszony na okres 1 minuty. Nie może być „oczyszczone” ani zdjęte „Koncentracją”."
+          "Zostajesz całkowicie wyciszony na okres 1 minuty. Nie może być „oczyszczone” ani zdjęte „[[Koncentracją|skill:koncentracja]]”."
         ],
         [
           "71-80",
@@ -343,12 +343,12 @@
         [
           "Wędrowiec Pustki",
           "3",
-          "Demon zyskuje Ochronę (20), jak również pełną odporność na Ogłuszenie i Spętanie."
+          "Demon zyskuje Ochronę (20), jak również pełną odporność na [[Ogłuszenie|keyword:ogluszenie_x]] i [[Spętanie|keyword:spetanie]]."
         ],
         [
           "Potężny Infernal",
           "8",
-          "„Przyzwanie Potężnego Infernala” nie wywoła u trafionych wrogów testu na Ogłuszenie, ale zamiast tego zdolność uleczy Czarnoksiężnika o 50% zadanych obrażeń."
+          "„Przyzwanie Potężnego Infernala” nie wywoła u trafionych wrogów testu na [[Ogłuszenie|keyword:ogluszenie_x]], ale zamiast tego zdolność uleczy Czarnoksiężnika o 50% zadanych obrażeń."
         ]
       ],
       "aliases": [
@@ -383,7 +383,7 @@
         ],
         [
           "Drastyczna",
-          "Drastyczna – zmiana typu przedmiotu (pancerza płytowego na tkaninę, miecza na włócznię, kija na broń palną itd.), całkowite ukrycie całego elementu ekwipunku"
+          "Drastyczna – zmiana typu przedmiotu (pancerza płytowego na tkaninę, miecza na włócznię, kija na broń palną itd.), całkowite [[ukrycie|skill:ukrycie]] całego elementu ekwipunku"
         ]
       ],
       "aliases": [
@@ -411,7 +411,7 @@
         ],
         [
           "Sukkub",
-          "Zwierzęcy towarzysz może z pomocą niegodziwej magii i naturalnych feromonów uwodzić inne zwierzęta oraz demony. Wybrany cel w zasięgu zostaje uwiedziony i musi podążać w stronę towarzysza. Efekt trwa aż do niego dotrze, do otrzymania przez niego obrażeń lub do upłynięcia 1 minuty. Cel, który podąża za towarzyszem otrzymuje na początku każdej swojej tury Spowolnienie (1,1). Cel może używać swoich reakcji, by raz na turę spróbować wyrwać się spod wpływu przez test na „Koncentrację”. Użyte na istotach innych niż zwierzęta i demony, nakłada jedynie Spowolnienie [2,1]. [Typ: natychmiastowe; Szansa: 55%; Czas rzucania: 0,5 tury; Zasięg: 10 j.]."
+          "Zwierzęcy towarzysz może z pomocą niegodziwej magii i naturalnych feromonów uwodzić inne zwierzęta oraz demony. Wybrany cel w zasięgu zostaje uwiedziony i musi podążać w stronę towarzysza. Efekt trwa aż do niego dotrze, do otrzymania przez niego obrażeń lub do upłynięcia 1 minuty. Cel, który podąża za towarzyszem otrzymuje na początku każdej swojej tury [[Spowolnienie|keyword:spowolnienie_x_y]] (1,1). Cel może używać swoich reakcji, by raz na turę spróbować wyrwać się spod wpływu przez test na „[[Koncentrację|skill:koncentracja]]”. Użyte na istotach innych niż zwierzęta i demony, nakłada jedynie [[Spowolnienie|keyword:spowolnienie_x_y]] [2,1]. [Typ: natychmiastowe; Szansa: 55%; Czas rzucania: 0,5 tury; Zasięg: 10 j.]."
         ],
         [
           "Strażnik Gniewu",
@@ -431,7 +431,7 @@
         ],
         [
           "Biesun",
-          "Istota może przemieszczać się po niemal pionowych powierzchniach (o ile nie są one całkowicie gładkie).W czasie wspinaczki szanse na akcje ofensywne spadają o -20. Zakończenie tury na takiej powierzchni kosztuje 1 Kondycji – jeśli towarzysz nie ma Kondycji, zaczyna spadać. Kiedy życie towarzysza spada do zera, z jego ciała wydobywa się fala kwasu i niestabilnej magii, które go wypełniają. Zadaje on wszystkim istotom na obszarze rozbłysku natychmiastowo 3d4+2 punkty obrażeń przebijających [Fel]. Efekt może aktywować się raz na dzień."
+          "Istota może przemieszczać się po niemal pionowych powierzchniach (o ile nie są one całkowicie gładkie).W czasie wspinaczki szanse na akcje ofensywne spadają o -20. Zakończenie tury na takiej powierzchni kosztuje 1 Kondycji – jeśli towarzysz nie ma Kondycji, zaczyna spadać. Kiedy życie towarzysza spada do zera, z jego ciała wydobywa się fala kwasu i niestabilnej magii, które go wypełniają. Zadaje on wszystkim istotom na obszarze rozbłysku natychmiastowo 3d4+2 punkty obrażeń [[przebijających|keyword:przebijajace]] [Fel]. Efekt może aktywować się raz na dzień."
         ],
         [
           "Mo’Arg Inżynier",
@@ -459,7 +459,7 @@
       "kind": "table",
       "name": "Tabela demonicznej krwi",
       "page": 552,
-      "text": "Krew Demonów wypełniona jest potężną magią Fel. Skaża swoją mocą wszystko - od ujścia wód, sprawiając, że jest ona niezdatna do picia, gleby z którą ma kontakt, wyjaławiając ją, czy mutując i zabijąc zwierzęta które mają z nią styczność. Szczegóły i zakres jej działania, zależą czynników takich jak obecność innej silnej magii w okolicy, siły demona z którego uzyskana jest krew i wielu innych - stąd nietypowe wykorzystania demonicznej krwi wymagają uzgodnienia efektu z Mistrzem Gry.\n\nJej spożywanie wzmaga niszczycielski potencjał w istotach oraz wielką żądzę krwi, jednak kosztem ich klarowności myślenia oraz często moralności. Skóra zażywającego może zmienić kolor, mogą pojawić się deformacje ciała jak kolce, długie zęby, czy nadnaturalny przerost mięśni. W skrajnych przypadkach, użytkownik może sam zmienić się w demona i stracić nad sobą panowanie. Dodatkowo, picie krwi demona może uzależnić - zarówno psychicznie, jak i fizycznie. Nie powstrzymało to jednak wielu śmiałków, lub zdesperowanych osobników, od wypicia krwi, by pozwolić im rozszarpać swoich wrogów na kawałki.\n\nPrzykładowe efekty działania krwi w zależności od mocy demona podane są w poniższej tabeli. Przy spożyciu, istota wykonuje darmowy rzut na „Wytrzymałość” lub „Koncentrację” z odpowiednim modyfikatorem, by ocenić czy nastąpi uzależnienie. Krew 3 pierwszych kręgów demonów wywołuje Łatwy Test na Szaleństwo, każdy kolejny wywołuje Trudny test na Szaleństwo. Po uzależnieniu, nie spożycie krwi demona w przeciągu 12 h powoduje efekty odstawienne - zmniejszenie szans wszystkich akcji o 5 na kolejne 24 h. Każda kolejna przyjęta dawka zwiększa czas trwania efektów odstawiennych o 1d12 h.",
+      "text": "Krew Demonów wypełniona jest potężną magią Fel. Skaża swoją mocą wszystko - od ujścia wód, sprawiając, że jest ona niezdatna do picia, gleby z którą ma kontakt, wyjaławiając ją, czy mutując i zabijąc zwierzęta które mają z nią styczność. Szczegóły i zakres jej działania, zależą czynników takich jak obecność innej silnej magii w okolicy, siły demona z którego uzyskana jest krew i wielu innych - stąd nietypowe wykorzystania demonicznej krwi wymagają uzgodnienia efektu z Mistrzem Gry.\n\nJej spożywanie wzmaga niszczycielski potencjał w istotach oraz wielką żądzę krwi, jednak kosztem ich klarowności myślenia oraz często moralności. Skóra zażywającego może zmienić kolor, mogą pojawić się deformacje ciała jak kolce, długie zęby, czy nadnaturalny przerost mięśni. W skrajnych przypadkach, użytkownik może sam zmienić się w demona i stracić nad sobą panowanie. Dodatkowo, picie krwi demona może uzależnić - zarówno psychicznie, jak i fizycznie. Nie powstrzymało to jednak wielu śmiałków, lub zdesperowanych osobników, od wypicia krwi, by pozwolić im rozszarpać swoich wrogów na kawałki.\n\nPrzykładowe efekty działania krwi w zależności od mocy demona podane są w poniższej tabeli. Przy spożyciu, istota wykonuje darmowy rzut na „Wytrzymałość” lub „[[Koncentrację|skill:koncentracja]]” z odpowiednim modyfikatorem, by ocenić czy nastąpi uzależnienie. Krew 3 pierwszych kręgów demonów wywołuje Łatwy Test na Szaleństwo, każdy kolejny wywołuje Trudny test na Szaleństwo. Po uzależnieniu, nie spożycie krwi demona w przeciągu 12 h powoduje efekty odstawienne - zmniejszenie szans wszystkich akcji o 5 na kolejne 24 h. Każda kolejna przyjęta dawka zwiększa czas trwania efektów odstawiennych o 1d12 h.",
       "columns": [
         "Rodzaj Demona",
         "Przykładowy efekt skażenia terenu",
@@ -515,7 +515,7 @@
       "kind": "table",
       "name": "Tabela kontroli umysłu",
       "page": 553,
-      "text": "Kontrola umysłu istoty rozumnej jest niesamowicie delikatną sztuką prawdziwych ekspertów magii umysłu.\nKoszta i trudność w utrzymaniu zaklęcia będą różnić się w zależności od potęgi samej istoty.\nPo wykonaniu rytuału, istota rzuca Rzut Obronny według tabeli i ocenia się skuteczność rytuału. Umysł będzie walczył z obcymi myślami i opiniami – raz na godzinę odbywa się kolejny Rzut Obronny, który jeśli zostanie zdany, przerywa kontrolę. Kolejne nie zdane Rzuty Obronne nie zmieniają efektu rytuału – efekt uzyskany przy pierwszym rzucie pozostaje ten sam, aż do zupełnego przerwania kontroli.\n\nEfekt pierwotny:\n1-2 Stopnie porażki – Istota ma do ciebie pozytywne nastawienie. Traktuje Cię jak osobę godną zaufania, kogoś, komu warto pomóc, jednak będzie działał zgodnie ze swoim sumieniem. Zdecydowanie odrzuci skrajne sugestie i może kwestionować te kłócące się z jej przemyśleniami.\n\n3-5 Stopnie porażki – Istota staje się bardzo przychylna do twoich sugestii. Nie masz pełnej kontroli nad jej akcjami, jednak traktuje Cię jak bliskiego przyjaciela czy członka rodziny. Będzie próbował Cię bronić i działać na twoją korzyść, jednak może odrzucić skrajne sugestie.\n\n5< Stopnie porażki – Istota staje ci się absolutnie posłuszna. Staje się twoim sługą i bezwarunkowo słucha twoich rozkazów, wykonując je najlepiej wedle swoich możliwości.",
+      "text": "Kontrola umysłu istoty rozumnej jest niesamowicie delikatną sztuką [[prawdziwych|keyword:prawdziwe]] ekspertów magii umysłu.\nKoszta i trudność w utrzymaniu zaklęcia będą różnić się w zależności od potęgi samej istoty.\nPo wykonaniu rytuału, istota rzuca Rzut Obronny według tabeli i ocenia się skuteczność rytuału. Umysł będzie walczył z obcymi myślami i opiniami – raz na godzinę odbywa się kolejny Rzut Obronny, który jeśli zostanie zdany, przerywa kontrolę. Kolejne nie zdane Rzuty Obronne nie zmieniają efektu rytuału – efekt uzyskany przy pierwszym rzucie pozostaje ten sam, aż do zupełnego przerwania kontroli.\n\nEfekt pierwotny:\n1-2 Stopnie porażki – Istota ma do ciebie pozytywne nastawienie. Traktuje Cię jak osobę godną zaufania, kogoś, komu warto pomóc, jednak będzie działał zgodnie ze swoim sumieniem. Zdecydowanie odrzuci skrajne sugestie i może kwestionować te kłócące się z jej przemyśleniami.\n\n3-5 Stopnie porażki – Istota staje się bardzo przychylna do twoich sugestii. Nie masz pełnej kontroli nad jej akcjami, jednak traktuje Cię jak bliskiego przyjaciela czy członka rodziny. Będzie próbował Cię bronić i działać na twoją korzyść, jednak może odrzucić skrajne sugestie.\n\n5< Stopnie porażki – Istota staje ci się absolutnie posłuszna. Staje się twoim sługą i bezwarunkowo słucha twoich rozkazów, wykonując je najlepiej wedle swoich możliwości.",
       "columns": [
         "Przybliżona Siła istoty",
         "Rzuty Obronne Istoty",
@@ -578,19 +578,19 @@
           "Możesz zmniejszyć lub zwiększyć rozmiar istoty [max 1 raz na istotę]. W przypadku zmniejszenia istoty, bonus do Życia z racji rozmiaru nie ulega zmniejszeniu, podlega jednak zwiększeniu przy zwiększeniu rozmiaru."
         ],
         [
-          "1 Maksymalnego Życia (możliwe do oczyszczenia jako Większa Klątwa)",
+          "1 Maksymalnego Życia (możliwe do oczyszczenia jako Większa [[Klątwa|keyword:klatwa_x]])",
           "30 minut",
           "Możesz zmienić wygląd istoty – np. włosy na ciele, ich kolor, kolor skóry, kształt twarzy. W zależności od drastyczności zmian w wyglądanie, otrzymujesz bonus od +5 do +30 w testach na rozpoznanie twojej osoby."
         ],
         [
           "2 Maksymalnego Życia lub Energii istoty",
           "1 godzina",
-          "Tworzysz istocie dodatkową, funkcjonującą kończynę, lub zregenerować brakującą. Posiadanie dodatkowej kończyny zapewnia +10 do Atletyki i Kuglarstwa."
+          "Tworzysz istocie dodatkową, funkcjonującą kończynę, lub zregenerować brakującą. Posiadanie dodatkowej kończyny zapewnia +10 do [[Atletyki|skill:atletyka]] i Kuglarstwa."
         ],
         [
           "1 Maksymalnego Życia lub Energii istoty",
           "1 godzina",
-          "Ciało istoty zaczynają pokrywać kolczaste wypustki kostne – gdy otrzyma ona obrażenia wręcz, atakujący otrzymuje 1 obrażeń prawdziwych."
+          "Ciało istoty zaczynają pokrywać kolczaste wypustki kostne – gdy otrzyma ona obrażenia wręcz, atakujący otrzymuje 1 obrażeń [[prawdziwych|keyword:prawdziwe]]."
         ],
         [
           "1 Maksymalnego Życia lub Energii istoty za każde 4 wymagane PE",
@@ -600,7 +600,7 @@
         [
           "1 Maksymalnego Życia lub Energii istoty",
           "1 godzina",
-          "Możesz zmodyfikować oczy istoty, by zyskał możliwość widzenia w całkowitej ciemności w promieniu 15 j. (lub wydłużył o tyle obecne widzenie w ciemności. Zapewnia również bonus +10 do Spostrzegawczości i +2 Szybkości."
+          "Możesz zmodyfikować oczy istoty, by zyskał możliwość widzenia w całkowitej ciemności w promieniu 15 j. (lub wydłużył o tyle obecne widzenie w ciemności. Zapewnia również bonus +10 do [[Spostrzegawczości|skill:spostrzegawczosc]] i +2 Szybkości."
         ],
         [
           "2 Maksymalnego Życia lub Energii istoty",
@@ -654,14 +654,14 @@
           "Zamiast odbierać turę, możesz użyć byście ty i sojusznicy w zasięgu 7 j. mogli wykonać darmową akcję „Ruch”."
         ],
         [
-          "Prawdziwe Spowolnienie",
+          "[[Prawdziwe|keyword:prawdziwe]] [[Spowolnienie|keyword:spowolnienie_x_y]]",
           "1 PC",
           "Dodatkowo zmniejszasz zasięg ruchów celu w najbliższej turze o -1/-2/-3."
         ],
         [
           "Pętla czasowa",
           "2 PC",
-          "Zamiast odbierać turę, wywołujesz test na „Koncentrację”. Przy porażce, cel ponawia wszystkie akcje, jakie wykonał w ostatniej turze (o ile nie ograniczają go czasy odnowienia)."
+          "Zamiast odbierać turę, wywołujesz test na „[[Koncentrację|skill:koncentracja]]”. Przy porażce, cel ponawia wszystkie akcje, jakie wykonał w ostatniej turze (o ile nie ograniczają go czasy odnowienia)."
         ],
         [
           "Kradzież czasu",
@@ -697,7 +697,7 @@
         [
           "Święto Miłogrodu",
           "pierwsza niedziela po 21 marca",
-          "Święto Miłogrodu (Noblegarden) W momencie aktywacji „Błogosławieństwa Uczty”, Mistrz Gry (potajemnie) rozmieszcza w obszarze 8x8 wycentrowanym na kapłanie 5 jajek (determinowane dwukrotnym rzutem 1d8, pierwszy będący szerokością od lewej do prawej na jakiej zostanie umieszczone jajko, a drugi wysokością.) Są one pułapką, która po przejściu przez pole zadaje (wrogom) 2d8+1/5 STA natychmiastowych obrażeń prawdziwych, lub uzdrawia sojusznika za tę wartość."
+          "Święto Miłogrodu (Noblegarden) W momencie aktywacji „Błogosławieństwa Uczty”, Mistrz Gry (potajemnie) rozmieszcza w obszarze 8x8 wycentrowanym na kapłanie 5 jajek (determinowane dwukrotnym rzutem 1d8, pierwszy będący szerokością od lewej do prawej na jakiej zostanie umieszczone jajko, a drugi wysokością.) Są one pułapką, która po przejściu przez pole zadaje (wrogom) 2d8+1/5 STA natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]], lub uzdrawia sojusznika za tę wartość."
         ],
         [
           "Festiwal Letniego Przesilenia",
@@ -722,7 +722,7 @@
         [
           "Zimowa Uczta",
           "15 grudnia – 30 grudnia",
-          "Zimowa Uczta (Feast of Winterveil) Efekt „Błogosławieństwa Uczty” jest podwojony. Wszystkie postacie objęte tym efektem muszą jednak w przeciągu 2 tur obdarować dowolną istotę dowolnym przedmiotem z ekwipunku [0,5 tury, zasięg: dotyk], albo otrzymają 2d4+1/5 poziomu Obrażeń [prawdziwych] i stracą tyle samo Kondycji. Istota obdarowana zyskuje +0,5 tury w kolejnej turze i nie może zostać obdarowana ponownie do końca dnia."
+          "Zimowa Uczta (Feast of Winterveil) Efekt „Błogosławieństwa Uczty” jest podwojony. Wszystkie postacie objęte tym efektem muszą jednak w przeciągu 2 tur obdarować dowolną istotę dowolnym przedmiotem z ekwipunku [0,5 tury, zasięg: dotyk], albo otrzymają 2d4+1/5 poziomu Obrażeń [[[prawdziwych|keyword:prawdziwe]]] i stracą tyle samo Kondycji. Istota obdarowana zyskuje +0,5 tury w kolejnej turze i nie może zostać obdarowana ponownie do końca dnia."
         ]
       ],
       "aliases": [
@@ -887,7 +887,7 @@
         [
           "Zielone",
           "+2 SPT",
-          "Zdolność nakłada Spowolnienie (2,1). Użycie zdolności przywraca 1 wybranemu sojusznikowi znajdującemu się w zasięgu do 3 j. od celu 1 punkt Energii."
+          "Zdolność nakłada [[Spowolnienie|keyword:spowolnienie_x_y]] (2,1). Użycie zdolności przywraca 1 wybranemu sojusznikowi znajdującemu się w zasięgu do 3 j. od celu 1 punkt Energii."
         ],
         [
           "Brązowe",
@@ -978,7 +978,7 @@
         ],
         [
           "4",
-          "Odczuwasz, jakby cała siła odpłynęła z twojego ciała. Przewracasz się i nie możesz wykonywać żadnych akcji. Na początek każdej tury wykonaj test na „Koncentrację” z karą -10 na sukces – jeśli zdasz, przełamujesz paraliż i możesz normalnie wykonywać akcję. Okazuje się wtedy jednak, ze porażenie nie przeminęło całkowicie, a ty otrzymujesz na stałe karę -3 do Zręczności (AGY). Efekt jest usuwany przez wszelkie formy „Wskrzeszenia”."
+          "Odczuwasz, jakby cała siła odpłynęła z twojego ciała. Przewracasz się i nie możesz wykonywać żadnych akcji. Na początek każdej tury wykonaj test na „[[Koncentrację|skill:koncentracja]]” z karą -10 na sukces – jeśli zdasz, przełamujesz paraliż i możesz normalnie wykonywać akcję. Okazuje się wtedy jednak, ze porażenie nie przeminęło całkowicie, a ty otrzymujesz na stałe karę -3 do Zręczności (AGY). Efekt jest usuwany przez wszelkie formy „Wskrzeszenia”."
         ],
         [
           "5",
@@ -1022,7 +1022,7 @@
         ],
         [
           "-35 - 0",
-          "Szumowina – ludzie wiedzą, że przedsiębiorca nie jest osobą, której można ufać. Mogą mieć negatywne nastawienie do jego osoby. Niektórzy, mogą czuć wobec niego strach. +5% szansy na sukces umiejętności „Zastraszanie”. Każda udana akcja „Nielegalne Pieniądze” zapewnia +15 srebra. Zmniejsza próg powodzenia tej akcji do 45%."
+          "Szumowina – ludzie wiedzą, że przedsiębiorca nie jest osobą, której można ufać. Mogą mieć negatywne nastawienie do jego osoby. Niektórzy, mogą czuć wobec niego [[strach|keyword:strach_x]]. +5% szansy na sukces umiejętności „Zastraszanie”. Każda udana akcja „Nielegalne Pieniądze” zapewnia +15 srebra. Zmniejsza próg powodzenia tej akcji do 45%."
         ],
         [
           "-49 - -34",
@@ -1048,7 +1048,7 @@
       "name": "Ochroniarz",
       "page": 535,
       "parentId": "supplement:suplement_przedsiebiorcy_akcje",
-      "text": "Spostrzegawczość (1), Parada (1), Przeszukiwanie (1) [32%]",
+      "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Parada|skill:parada]] (1), Przeszukiwanie (1) [32%]",
       "size": "średnia",
       "stats": {
         "Życie": "17",
@@ -1141,28 +1141,17 @@
       "name": "Miotacz Trucizny Śmierci",
       "page": 537,
       "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu miotacz. Miotacz nakłada natychmiastowo na wszystkie istoty na obszarze stożka klątwę, która zadaje istotom na początku ich 2 kolejnych tur 1d4+1/20 INT obrażeń prawdziwych. Można użyć raz na godzinę.",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu miotacz. Miotacz nakłada natychmiastowo na wszystkie istoty na obszarze stożka [[klątwę|keyword:klatwa_x]], która zadaje istotom na początku ich 2 kolejnych tur 1d4+1/20 INT obrażeń [[prawdziwych|keyword:prawdziwe]]. Można użyć raz na godzinę.",
       "category": "ulepszenie",
       "fields": {
         "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
-        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.",
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
       },
       "ingredients": [
         "składniki metalowe"
       ]
-    },
-    {
-      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_miotacz_trucizny_smierci:miotacz_trucizny_smierci",
-      "kind": "ability",
-      "name": "Miotacz Trucizny Śmierci",
-      "page": 537,
-      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:miotacz_trucizny_smierci",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu miotacz. Miotacz nakłada natychmiastowo na wszystkie istoty na obszarze stożka klątwę, która zadaje istotom na początku ich 2 kolejnych tur 1d4+1/20 INT obrażeń prawdziwych. Można użyć raz na godzinę.",
-      "activation": "aktywna",
-      "fields": {
-        "Typ": "„Inne”",
-        "Odnowienie": "godzinę"
-      }
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:dramatyczne_operacje_na_ukadzie_nerwowym",
@@ -1170,7 +1159,7 @@
       "name": "Dramatyczne Operacje Na Układzie Nerwowym",
       "page": 537,
       "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-      "text": "Operacja Łowcy sprawia, że Towarzysz staje się pozbawiony wszelkich wyższych funkcji umysłowych. Zwiększa szansę na sukces jego akcji ofensywnych o 10, lecz zmniejsza szansę na sukces jego akcji reakcji o 5. Dodatkowo staje się całkowicie odporny na efekty strachu.",
+      "text": "Operacja Łowcy sprawia, że Towarzysz staje się pozbawiony wszelkich wyższych funkcji umysłowych. Zwiększa szansę na sukces jego akcji ofensywnych o 10, lecz zmniejsza szansę na sukces jego akcji reakcji o 5. Dodatkowo staje się całkowicie odporny na efekty [[strachu|keyword:strach_x]].",
       "category": "ulepszenie",
       "fields": {
         "Efekt": "Operacja Łowcy sprawia, że Towarzysz staje się pozbawiony wszelkich wyższych funkcji umysłowych. Zwiększa szansę na sukces jego akcji ofensywnych o 10, lecz zmniejsza szansę na sukces jego akcji reakcji o 5. Dodatkowo staje się całkowicie odporny na efekty strachu.",
@@ -1184,28 +1173,17 @@
       "name": "Generator Wyładowania Zniszczenia",
       "page": 537,
       "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator elektryczny. Generator wywołuje natychmiastowo na obszarze rozbłysku wokół Towarzysza wyładowanie elektryczne, które zadaje wszystkim istotom 2d4+4 obrażeń prawdziwych, jednak prąd rani też Towarzysza, zadając mu 1d4+2 obrażenia prawdziwe. Można użyć raz na godzinę.",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator elektryczny. Generator wywołuje natychmiastowo na obszarze rozbłysku wokół Towarzysza wyładowanie elektryczne, które zadaje wszystkim istotom 2d4+4 obrażeń prawdziwych, jednak prąd rani też Towarzysza, zadając mu 1d4+2 [[obrażenia prawdziwe|keyword:prawdziwe]]. Można użyć raz na godzinę.",
       "category": "ulepszenie",
       "fields": {
         "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
-        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.",
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
       },
       "ingredients": [
         "składniki metalowe"
       ]
-    },
-    {
-      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_generator_wyadowania_zniszczenia:generator_wyadowania_zniszczenia",
-      "kind": "ability",
-      "name": "Generator Wyładowania Zniszczenia",
-      "page": 537,
-      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:generator_wyadowania_zniszczenia",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator elektryczny. Generator wywołuje natychmiastowo na obszarze rozbłysku wokół Towarzysza wyładowanie elektryczne, które zadaje wszystkim istotom 2d4+4 obrażeń prawdziwych, jednak prąd rani też Towarzysza, zadając mu 1d4+2 obrażenia prawdziwe. Można użyć raz na godzinę.",
-      "activation": "aktywna",
-      "fields": {
-        "Typ": "„Inne”",
-        "Odnowienie": "godzinę"
-      }
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:antyorganiczna_bomba_unicestwienia_i_latajacych_flakow",
@@ -1213,27 +1191,16 @@
       "name": "Antyorganiczna Bomba Unicestwienia I Latających Flaków",
       "page": 537,
       "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowaną w Towarzyszu bombę. Bomba eksploduje, zadając Towarzyszowi 4d6+6 obrażeń prawdziwych i 3d6+4 obrażeń natychmiastowych wszystkim celom na obszarze (5) ze środkiem w punkcie Towarzysza. Po aktywacji Ulepszenie znika i trzeba je wykonać od nowa.",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowaną w Towarzyszu bombę. Bomba eksploduje, zadając Towarzyszowi 4d6+6 obrażeń [[prawdziwych|keyword:prawdziwe]] i 3d6+4 obrażeń natychmiastowych wszystkim celom na obszarze (5) ze środkiem w punkcie Towarzysza. Po aktywacji Ulepszenie znika i trzeba je wykonać od nowa.",
       "category": "ulepszenie",
       "fields": {
         "Wytworzenie": "składniki metalowe o koszcie 25 srebra, 1 Punkt Przygotowania, 1 godzina",
-        "Zaaplikowanie": "nałożenie zajmuje 10 minut. Można zdjąć z Towarzysza."
+        "Zaaplikowanie": "nałożenie zajmuje 10 minut. Można zdjąć z Towarzysza.",
+        "Typ": "„Inne”"
       },
       "ingredients": [
         "składniki metalowe"
       ]
-    },
-    {
-      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_antyorganiczna_bomba_unicestwienia_i_latajacych_flakow:antyorganiczna_bomba_unicestwienia_i_latajacych_flakow",
-      "kind": "ability",
-      "name": "Antyorganiczna Bomba Unicestwienia I Latających Flaków",
-      "page": 537,
-      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:antyorganiczna_bomba_unicestwienia_i_latajacych_flakow",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowaną w Towarzyszu bombę. Bomba eksploduje, zadając Towarzyszowi 4d6+6 obrażeń prawdziwych i 3d6+4 obrażeń natychmiastowych wszystkim celom na obszarze (5) ze środkiem w punkcie Towarzysza. Po aktywacji Ulepszenie znika i trzeba je wykonać od nowa.",
-      "activation": "aktywna",
-      "fields": {
-        "Typ": "„Inne”"
-      }
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:mega_osona_chroniaca_przed_zagada",
@@ -1245,24 +1212,13 @@
       "category": "ulepszenie",
       "fields": {
         "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
-        "Zaaplikowanie": "nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza."
+        "Zaaplikowanie": "nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza.",
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
       },
       "ingredients": [
         "składniki metalowe"
       ]
-    },
-    {
-      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_mega_osona_chroniaca_przed_zagada:mega_osona_chroniaca_przed_zagada",
-      "kind": "ability",
-      "name": "Mega Osłona Chroniąca Przed Zagładą",
-      "page": 537,
-      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:mega_osona_chroniaca_przed_zagada",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu generator osłony. Towarzysz zyskuje osłonę o wartości 2d6+1/10 INT Życia, która utrzymuje się przez 3 tury Łowcy. (licząc od kolejnej tury łowcy, do końca ostatniej tury). Można użyć raz na godzinę.",
-      "activation": "aktywna",
-      "fields": {
-        "Typ": "„Inne”",
-        "Odnowienie": "godzinę"
-      }
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:turbo_silnik_ostatecznej_predkosci",
@@ -1274,24 +1230,13 @@
       "category": "ulepszenie",
       "fields": {
         "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
-        "Zaaplikowanie": "nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza."
+        "Zaaplikowanie": "nałożenie zajmuje 5 minut. Można zdjąć z Towarzysza.",
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
       },
       "ingredients": [
         "składniki metalowe"
       ]
-    },
-    {
-      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_turbo_silnik_ostatecznej_predkosci:turbo_silnik_ostatecznej_predkosci",
-      "kind": "ability",
-      "name": "Turbo Silnik Ostatecznej Prędkości",
-      "page": 537,
-      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:turbo_silnik_ostatecznej_predkosci",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu silnik. W tej turze, Towarzysz może użyć jako akcji darmowej 1 akcji „Bieg” lub „Szarża”. Akcja „Bieg” zapewniana przez to Ulepszenie nie generuje ataków okazji, a akcja „Szarża” zapewnia dodatkowo +1d4 bonusu do obrażeń przy trafieniu. Można użyć raz na godzinę.",
-      "activation": "aktywna",
-      "fields": {
-        "Typ": "„Inne”",
-        "Odnowienie": "godzinę"
-      }
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:pene_opancerzenie_ciezkiego_metalu",
@@ -1316,27 +1261,16 @@
       "name": "Dozownik Niestabilnych I Bardzo Niebezpiecznych Stymulantów",
       "page": 537,
       "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu dozownik. Towarzysz może w tej turze powtarzać akcje jednego typu i otrzymuje +10% szansy na trafienie krytyczne. Towarzysz otrzymuje na klątwę, która zadaje mu na koniec tej i kolejnej tury 1d4+1 obrażeń prawdziwych.",
+      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu dozownik. Towarzysz może w tej turze powtarzać akcje jednego typu i otrzymuje +10% szansy na trafienie krytyczne. Towarzysz otrzymuje na [[klątwę|keyword:klatwa_x]], która zadaje mu na koniec tej i kolejnej tury 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]].",
       "category": "ulepszenie",
       "fields": {
         "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
-        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza. Strona | 537"
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.",
+        "Typ": "„Inne”"
       },
       "ingredients": [
         "składniki metalowe"
       ]
-    },
-    {
-      "id": "ability:suplement_szalonego_naukowca_przelomowe_ulepszenia_dozownik_niestabilnych_i_bardzo_niebezpiecznych_stymulantow:dozownik_niestabilnych_i_bardzo_niebezpiecznych_stymulantow",
-      "kind": "ability",
-      "name": "Dozownik Niestabilnych I Bardzo Niebezpiecznych Stymulantów",
-      "page": 537,
-      "parentId": "recipe:suplement_szalonego_naukowca_przelomowe_ulepszenia:dozownik_niestabilnych_i_bardzo_niebezpiecznych_stymulantow",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu dozownik. Towarzysz może w tej turze powtarzać akcje jednego typu i otrzymuje +10% szansy na trafienie krytyczne. Towarzysz otrzymuje na klątwę, która zadaje mu na koniec tej i kolejnej tury 1d4+1 obrażeń prawdziwych.",
-      "activation": "aktywna",
-      "fields": {
-        "Typ": "„Inne”"
-      }
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:mutagen_odrazajace_macki",
@@ -1421,24 +1355,13 @@
       "category": "ulepszenie",
       "fields": {
         "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
-        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.",
+        "Typu": "„Inne”",
+        "Odnowienie": "godzinę"
       },
       "ingredients": [
         "składniki metalowe"
       ]
-    },
-    {
-      "id": "ability:suplement_szalonego_naukowca_ciag_dalszy_celownik_ostatecznego_trafiania_mocarnego_celowania:celownik_ostatecznego_trafiania_mocarnego_celowania",
-      "kind": "ability",
-      "name": "Celownik Ostatecznego Trafiania, Mocarnego Celowania",
-      "page": 539,
-      "parentId": "recipe:suplement_szalonego_naukowca_ciag_dalszy:celownik_ostatecznego_trafiania_mocarnego_celowania",
-      "text": "Łowca może ustawić jako akcję darmową  istotę (w zasięgu maksymalnie 10 j. od Łowcy) za preferowany cel akcji ofensywnych swojego Towarzysza. Przez najbliższe 3 tury Towarzysz może używać raz na turę „Celowania” jako akcji darmowej, która może objąć również atak podst., a wartość bonusu z Celowania rośnie do +10+1/10 INT Łowcy. Można użyć raz na godzinę.",
-      "activation": "aktywna",
-      "fields": {
-        "Typu": "„Inne”",
-        "Odnowienie": "godzinę"
-      }
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:ognista_boom_zuka",
@@ -1450,24 +1373,13 @@
       "category": "ulepszenie",
       "fields": {
         "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
-        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.",
+        "Typ": "„Inne”",
+        "Odnowienie": "godzinę"
       },
       "ingredients": [
         "składniki metalowe"
       ]
-    },
-    {
-      "id": "ability:suplement_szalonego_naukowca_ciag_dalszy_ognista_boom_zuka:ognista_boom_zuka",
-      "kind": "ability",
-      "name": "Ognista Boom-Zuka",
-      "page": 539,
-      "parentId": "recipe:suplement_szalonego_naukowca_ciag_dalszy:ognista_boom_zuka",
-      "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu system specjalnych pocisków. Zasięg systemu (względem Towarzysza) wynosi 10+1/10 INT j., a maksymalny zasięg między Towarzyszem na Łowcą nie może być większy niż 10 j. Wykonaj 3 rzuty na sukces wystrzelenia każdego z pocisków – szansa na sukces równa 60+poziom (Łowcy). Pociski mogą być wystrzelone w jeden lub w różne cele w zasięgu. Każdy pocisk zadaje 1d8+1/15 INT punktów obrażeń magicznych [Ogień]. Można użyć raz na godzinę.",
-      "activation": "aktywna",
-      "fields": {
-        "Typ": "„Inne”",
-        "Odnowienie": "godzinę"
-      }
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:mutagen_obslizge_cielsko",
@@ -1475,7 +1387,7 @@
       "name": "Mutagen: Obślizgłe Cielsko",
       "page": 539,
       "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
-      "text": "po zaaplikowaniu mutagenu, ciało Towarzysza zaczyna wydzielać gęsty śluz. Każda istota, która wchodzi na obszar rozbłysku wokół Towarzysza, otrzymuje spowolnienie (1,1). Dodatkowo, bariera śluzowa chroni częściowo Towarzysza przed efektami magii, zwiększając Odporność na Magię o 1.",
+      "text": "po zaaplikowaniu mutagenu, ciało Towarzysza zaczyna wydzielać gęsty śluz. Każda istota, która wchodzi na obszar rozbłysku wokół Towarzysza, otrzymuje [[spowolnienie|keyword:spowolnienie_x_y]] (1,1). Dodatkowo, bariera śluzowa chroni częściowo Towarzysza przed efektami magii, zwiększając Odporność na Magię o 1.",
       "category": "ulepszenie",
       "fields": {
         "Efekt": "po zaaplikowaniu mutagenu, ciało Towarzysza zaczyna wydzielać gęsty śluz. Każda istota, która wchodzi na obszar rozbłysku wokół Towarzysza, otrzymuje spowolnienie (1,1). Dodatkowo, bariera śluzowa chroni częściowo Towarzysza przed efektami magii, zwiększając Odporność na Magię o 1.",
@@ -1493,23 +1405,12 @@
       "category": "ulepszenie",
       "fields": {
         "Wytworzenie": "składniki metalowe o koszcie 20 srebra, 1 Punkt Przygotowania, 1 godzina",
-        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza.",
+        "Typ": "„Inne”"
       },
       "ingredients": [
         "składniki metalowe"
       ]
-    },
-    {
-      "id": "ability:suplement_szalonego_naukowca_ciag_dalszy_matryca_giga_wzmocnienia_sojusznikow:matryca_giga_wzmocnienia_sojusznikow",
-      "kind": "ability",
-      "name": "Matryca Giga Wzmocnienia Sojuszników",
-      "page": 539,
-      "parentId": "recipe:suplement_szalonego_naukowca_ciag_dalszy:matryca_giga_wzmocnienia_sojusznikow",
-      "text": "Łowca może użyć swoje 0,5 tury , by włączyć specjalny generator zamontowany na Towarzyszy. Wszystkie przyjazne Łowcy istoty (poza Towarzyszem, jednak Łowca się wlicza) w zasięgu 10 j. od Towarzysza otrzymują bonus od szansy na sukces akcji ofensywnych o wartości +10. Dodatkowo, rzuty w zakresie krytycznych porażek sojuszników dalej pozostają porażką, jednak nie niosą za sobą dodatkowych negatywnych efektów z tabeli. Efekt utrzymuje się do końca kolejnej tury Łowcy.",
-      "activation": "aktywna",
-      "fields": {
-        "Typ": "„Inne”"
-      }
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:operacja_implantacja_kolca_jadowego",
@@ -1517,13 +1418,16 @@
       "name": "Operacja - Implantacja Kolca Jadowego",
       "page": 539,
       "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
-      "text": "Towarzysz ma możliwość za 0,5 tury użyć doczepionego kolca, by zadać 1d4+1 obrażeń prawdziwych i nałożyć klątwę, zadającą 1 obrażeń prawdziwych na początku kolejnych 2 tur celu. Jeśli towarzysz wyprowadził atak podstawowy lub paradę w zakresie 01-15, kolejne użycie jest akcją darmową.",
+      "text": "Towarzysz ma możliwość za 0,5 tury użyć doczepionego kolca, by zadać 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]] i nałożyć [[klątwę|keyword:klatwa_x]], zadającą 1 obrażeń [[prawdziwych|keyword:prawdziwe]] na początku kolejnych 2 tur celu. Jeśli towarzysz wyprowadził atak podstawowy lub [[paradę|skill:parada]] w zakresie 01-15, kolejne użycie jest akcją darmową.",
       "category": "ulepszenie",
       "fields": {
         "Efekt": "Towarzysz ma możliwość za 0,5 tury użyć doczepionego kolca, by zadać 1d4+1 obrażeń prawdziwych i nałożyć klątwę, zadającą 1 obrażeń prawdziwych na początku kolejnych 2 tur celu. Jeśli towarzysz wyprowadził atak podstawowy lub paradę w zakresie 01-15, kolejne użycie jest akcją darmową.",
         "Wytworzenie": "składniki o koszcie 15 srebra, 2 Punkty Przygotowania, 1 godzina",
         "Zaaplikowanie": "tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
-      }
+      },
+      "ingredients": [
+        "składniki o koszcie 15 srebra"
+      ]
     },
     {
       "id": "recipe:suplement_szalonego_naukowca_ciag_dalszy:wzmocnienie_doczepiany_ogon",
@@ -1531,12 +1435,12 @@
       "name": "Wzmocnienie - Doczepiany Ogon",
       "page": 539,
       "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
-      "text": "Możesz doczepić towarzyszowi dodatkowy ogon. Gdy go posiada, otrzymuje dodatkową reakcję na turę, +5 szansy na Paradę oraz -5 szansy na Unik. Towarzysz może również odrzucić ogon w miejscu gdzie się aktualnie znajduje, by nie wywoływać ataków okazji w tej turze.",
+      "text": "Możesz doczepić towarzyszowi dodatkowy ogon. Gdy go posiada, otrzymuje dodatkową reakcję na turę, +5 szansy na [[Paradę|skill:parada]] oraz -5 szansy na [[Unik|skill:unik]]. Towarzysz może również odrzucić ogon w miejscu gdzie się aktualnie znajduje, by nie wywoływać ataków okazji w tej turze.",
       "category": "ulepszenie",
       "fields": {
         "Efekt": "Możesz doczepić towarzyszowi dodatkowy ogon. Gdy go posiada, otrzymuje dodatkową reakcję na turę, +5 szansy na Paradę oraz -5 szansy na Unik. Towarzysz może również odrzucić ogon w miejscu gdzie się aktualnie znajduje, by nie wywoływać ataków okazji w tej turze.",
         "Wytworzenie": "składniki metalowe o koszcie 10 srebra, 1 Punkt Przygotowania, 1 godzina czasu",
-        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza. Strona | 539"
+        "Zaaplikowanie": "nałożenie zajmuje 2 minuty. Można zdjąć z Towarzysza."
       },
       "ingredients": [
         "składniki metalowe"
@@ -1622,7 +1526,7 @@
         "Klasa": "artefakt",
         "Waga": "4 j.",
         "Efekt (pasywny)": "Podwaja generację Energii ze źródeł innych niż naturalna regeneracja Energii. Zwiększa UM o 5. Premia do UM zwiększa się o +1 do końca trwania walki, gdy wydasz kumulatywnie 10 Energii na inne akcje w walce (kumuluje się do 5 razy). Przy 5 ładunkach, naturalna regeneracja Energii zostaje podwojona. Ładunki znikają po minucie bez używania Energii.",
-        "Efekt (aktywny)": "Możesz aktywować Kwantową Relokalizację – dowolnie zamienić miejscami wszystkie istoty w zasięgu 6 j. Efektowi można się oprzeć, zdając darmowy test na „Koncentrację” (Typ: inne, Czas rzucania: 1 tura, Szansa: pewne, Koszt: 2 energii za każdą zamienioną miejscami parę istot). Można użyć raz na 10 tur. Strona | 547"
+        "Efekt (aktywny)": "Możesz aktywować Kwantową Relokalizację – dowolnie zamienić miejscami wszystkie istoty w zasięgu 6 j. Efektowi można się oprzeć, zdając darmowy test na „Koncentrację” (Typ: inne, Czas rzucania: 1 tura, Szansa: pewne, Koszt: 2 energii za każdą zamienioną miejscami parę istot). Można użyć raz na 10 tur."
       },
       "ingredients": [
         "4x żelazo",
@@ -1636,7 +1540,7 @@
       "name": "Kwantowa Relokalizacja",
       "page": 547,
       "parentId": "recipe:suplement_magicznych_wynalazkow:arkano_amplifikator_m4n4",
-      "text": "Możesz aktywować Kwantową Relokalizację – dowolnie zamienić miejscami wszystkie istoty w zasięgu 6 j. Efektowi można się oprzeć, zdając darmowy test na „Koncentrację” (Typ: inne, Czas rzucania: 1 tura, Szansa: pewne, Koszt: 2 energii za każdą zamienioną miejscami parę istot). Można użyć raz na 10 tur. Strona | 547",
+      "text": "Możesz aktywować Kwantową Relokalizację – dowolnie zamienić miejscami wszystkie istoty w zasięgu 6 j. Efektowi można się oprzeć, zdając darmowy test na „[[Koncentrację|skill:koncentracja]]” (Typ: inne, Czas rzucania: 1 tura, Szansa: pewne, Koszt: 2 energii za każdą zamienioną miejscami parę istot). Można użyć raz na 10 tur.",
       "activation": "aktywna",
       "fields": {
         "Odnowienie": "10 tur"

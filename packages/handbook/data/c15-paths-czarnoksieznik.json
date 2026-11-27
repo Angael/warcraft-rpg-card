@@ -68,7 +68,7 @@
       "name": "Magia Rytualna",
       "page": 150,
       "parentId": "pathLevel:czarnoksieznik:czarnoksieznik_czarnego_zniwa:5",
-      "text": "zyskujesz dostęp do specjalnych zaklęć Magii Rytualnej. Przygotowanie Rytuału wymaga 1 Punktu Przygotowania oraz 30 minut. Przygotowane rytuały mogą być użyte przez Czarnoksiężnika przez dobę [wyjątkiem jest „Rytuał Kręgu Magicznego”, który można aktywować w przeciągu tygodnia].",
+      "text": "zyskujesz dostęp do specjalnych zaklęć Magii Rytualnej. Przygotowanie Rytuału wymaga 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]] oraz 30 minut. Przygotowane rytuały mogą być użyte przez Czarnoksiężnika przez dobę [wyjątkiem jest „Rytuał Kręgu Magicznego”, który można aktywować w przeciągu tygodnia].",
       "classPathId": "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
       "level": 5
     },
@@ -78,7 +78,7 @@
       "name": "+1 Punkt Przygotowania, +2 STA",
       "page": 150,
       "parentId": "pathLevel:czarnoksieznik:czarnoksieznik_czarnego_zniwa:5",
-      "text": "+1 Punkt Przygotowania, +2 STA",
+      "text": "+1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], +2 STA",
       "classPathId": "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
       "level": 5
     },
@@ -109,7 +109,7 @@
       "name": "Lepsze Rytuały",
       "page": 150,
       "parentId": "pathLevel:czarnoksieznik:czarnoksieznik_czarnego_zniwa:12",
-      "text": "skraca czas przygotowania Rytuałów do 10 minut. Zapewnia +1/20 INT Punktów Przygotowania.",
+      "text": "skraca czas przygotowania Rytuałów do 10 minut. Zapewnia +1/20 INT [[Punktów Przygotowania|keyword:punkty_przygotowania]].",
       "classPathId": "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
       "level": 12
     },
@@ -150,7 +150,7 @@
       "name": "Oszukiwanie Śmierci",
       "page": 150,
       "parentId": "pathLevel:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16",
-      "text": "Z „Rytuału Reanimacji” mogą korzystać osoby inne niż Czarnoksiężnik. Pierwszy „Rytuał Reanimacji” wykonany w ciągu dnia nie zabiera Punktu Przygotowania. Zwiększa wartość uzdrawiania tego rytuału o 1d6+3.",
+      "text": "Z „Rytuału Reanimacji” mogą korzystać osoby inne niż Czarnoksiężnik. Pierwszy „Rytuał Reanimacji” wykonany w ciągu dnia nie zabiera [[Punktu Przygotowania|keyword:punkty_przygotowania]]. Zwiększa wartość uzdrawiania tego rytuału o 1d6+3.",
       "classPathId": "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
       "level": 16
     },
@@ -160,7 +160,7 @@
       "name": "Loża Mrocznych Magów",
       "page": 150,
       "parentId": "pathLevel:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16",
-      "text": "jeśli w zasięgu do 10 j. są przynajmniej 2 sprzymierzone istoty ze Sztuką Magiczną (3), możecie poświęcić 1 h i 2 Punkty Przygotowania, by studiować razem sekrety magii i lepiej uzupełniać się, przy rzucaniu zaklęć. Efekt zapewnia członkom na stałe +1 INT (może kumulować się do +5), jak również zwiększa maksymalną Energię uczestników w następnym dniu o +3. Spotkanie Loży można wykonać maksymalnie raz dziennie.",
+      "text": "jeśli w zasięgu do 10 j. są przynajmniej 2 sprzymierzone istoty ze Sztuką Magiczną (3), możecie poświęcić 1 h i 2 [[Punkty Przygotowania|keyword:punkty_przygotowania]], by studiować razem sekrety magii i lepiej uzupełniać się, przy rzucaniu zaklęć. Efekt zapewnia członkom na stałe +1 INT (może kumulować się do +5), jak również zwiększa maksymalną Energię uczestników w następnym dniu o +3. Spotkanie Loży można wykonać maksymalnie raz dziennie.",
       "classPathId": "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
       "level": 16,
       "activation": "zadanie",
@@ -206,7 +206,7 @@
       "name": "Perfekcyjne Przygotowanie",
       "page": 150,
       "parentId": "pathLevel:czarnoksieznik:czarnoksieznik_czarnego_zniwa:21",
-      "text": "podnosi Charyzmę (CHA) o +5. Zapewnia +1 Punkt Przygotowania.",
+      "text": "podnosi Charyzmę (CHA) o +5. Zapewnia +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
       "classPathId": "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
       "level": 21
     },
@@ -216,7 +216,7 @@
       "name": "Plan awaryjny",
       "page": 150,
       "parentId": "pathLevel:czarnoksieznik:czarnoksieznik_czarnego_zniwa:21",
-      "text": "możesz zużyć 1 Punkt Przygotowania (jako akcję darmową), by przenieść się na wybraną niezajętą pozycję w odległości do 8 j. Akcja nie generuje ataków okazji.",
+      "text": "możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] (jako akcję darmową), by przenieść się na wybraną niezajętą pozycję w odległości do 8 j. Akcja nie generuje ataków okazji.",
       "classPathId": "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
       "level": 21
     },
@@ -265,7 +265,7 @@
       "name": "Zwinny Myśliwy",
       "page": 151,
       "parentId": "pathLevel:czarnoksieznik:lowca_demonow:1",
-      "text": "zwiększa zasięg ruchów o +0/+1/+2. Przy wykonaniu akcji „Bieg”, postać otrzymuje do początku swojej następnej tury Ochronę (10).",
+      "text": "zwiększa zasięg ruchów o +0/+1/+2. Przy wykonaniu akcji „Bieg”, postać otrzymuje do początku swojej następnej tury [[Ochronę (10)|keyword:ochrona_x]].",
       "classPathId": "classPath:czarnoksieznik:lowca_demonow",
       "level": 1
     },
@@ -336,7 +336,7 @@
       "name": "Łowca Czarnoksiężników",
       "page": 151,
       "parentId": "pathLevel:czarnoksieznik:lowca_demonow:8",
-      "text": "zwiększa Odporność na Magię o 2. Twoje ataki podstawowe niszczą 1 punkt Energii trafionego celu.",
+      "text": "zwiększa [[Odporność na Magię|keyword:odpornosc_na_magie]] o 2. Twoje ataki podstawowe niszczą 1 punkt Energii trafionego celu.",
       "classPathId": "classPath:czarnoksieznik:lowca_demonow",
       "level": 8
     },
@@ -376,7 +376,7 @@
       "name": "Rogi",
       "page": 151,
       "parentId": "pathLevel:czarnoksieznik:lowca_demonow:12",
-      "text": "na twojej głowie rośnie para rogów. Twoja szansa na „Zastraszanie & Przesłuchiwanie” rośnie o +10, a pierwszy przerzut tej umiejętności podczas dnia nie wymaga użycia Punktu Przeznaczenia.",
+      "text": "na twojej głowie rośnie para rogów. Twoja szansa na „Zastraszanie & Przesłuchiwanie” rośnie o +10, a pierwszy przerzut tej umiejętności podczas dnia nie wymaga użycia [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]].",
       "classPathId": "classPath:czarnoksieznik:lowca_demonow",
       "level": 12
     },
@@ -407,7 +407,7 @@
       "name": "Cienisty całun",
       "page": 151,
       "parentId": "pathLevel:czarnoksieznik:lowca_demonow:17",
-      "text": "otrzymujesz szansę na „Blok” równą 5 + 1/10 STA + 1/10 AGY. Zniweczenie obrażeń za pomocą „bloku” przywraca 1d4 punktów Życia [jeśli postać nie jest ranna, może zyskać ona zamiast tego osłonę o tej samej wartości lub +1 do obrażeń następnego ataku podstawowego – oba efekty utrzymują się maksymalnie 2 tury].",
+      "text": "otrzymujesz szansę na „Blok” równą 5 + 1/10 STA + 1/10 AGY. Zniweczenie obrażeń za pomocą „bloku” przywraca 1d4 punktów Życia [jeśli postać nie jest ranna, może zyskać ona zamiast tego [[osłonę|keyword:oslona]] o tej samej wartości lub +1 do obrażeń następnego ataku podstawowego – oba efekty utrzymują się maksymalnie 2 tury].",
       "classPathId": "classPath:czarnoksieznik:lowca_demonow",
       "level": 17
     },
@@ -417,7 +417,7 @@
       "name": "Władza nad swoim przeznaczeniem",
       "page": 151,
       "parentId": "pathLevel:czarnoksieznik:lowca_demonow:17",
-      "text": "kiedy postać chce użyć akcji trybu Heroicznego, wykonuje rzut d100 (tego rzutu nie można przerzucić). Przy wartościach nieparzystych, Punkt Przeznaczenia nie jest niszczony (nie możesz ponownie go jednak wykorzystać do końca sesji). Jeśli wszystkie twoje Punkty Przeznaczenia są zniszczone, na początku kolejnej sesji regenerujesz 1 z nich.",
+      "text": "kiedy postać chce użyć akcji trybu Heroicznego, wykonuje rzut d100 (tego rzutu nie można przerzucić). Przy wartościach nieparzystych, [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]] nie jest niszczony (nie możesz ponownie go jednak wykorzystać do końca sesji). Jeśli wszystkie twoje Punkty Przeznaczenia są zniszczone, na początku kolejnej sesji regenerujesz 1 z nich.",
       "classPathId": "classPath:czarnoksieznik:lowca_demonow",
       "level": 17
     },
@@ -616,7 +616,7 @@
       "name": "Imp-onująca Zamiana",
       "page": 152,
       "parentId": "pathLevel:czarnoksieznik:imp_onujacy_czarownik:21",
-      "text": "kiedy masz przywołać Żałosnego Impa, możesz wybrać, by spróbować wezwać na jego miejsce innego przedstawiciela Impiego Rodzaju. Wykonujesz rzut d100 – w zależności od wyniku, masz szansę, by pojawił się potężniejszy Imp:\n- 01-06: Imp-ulsywna Matka\n- 07-12: Imp-erator\n- 13-40: Szef Impów\n- 41-70: Imp Kawalerzysta\n- 71-100: Żałosny Imp\nCzas przywołania tego Impa jest równy czasowi przywołania Żałosnego Impa, który miał się pojawić. Efektu możesz użyć jako akcji darmowej raz na 4 tury.",
+      "text": "kiedy masz przywołać Żałosnego Impa, możesz wybrać, by spróbować wezwać na jego miejsce innego przedstawiciela Impiego Rodzaju. Wykonujesz rzut d100 – w zależności od wyniku, masz szansę, by pojawił się potężniejszy Imp:\n- 01-06: Imp-ulsywna Matka\n- 07-12: Imp-erator\n- 13-40: Szef Impów\n- 41-70: Imp Kawalerzysta\n- 71-100: Żałosny Imp\n\nCzas [[przywołania|keyword:przywolanie]] tego Impa jest równy czasowi przywołania Żałosnego Impa, który miał się pojawić. Efektu możesz użyć jako akcji darmowej raz na 4 tury.",
       "classPathId": "classPath:czarnoksieznik:imp_onujacy_czarownik",
       "level": 21
     },
@@ -675,7 +675,7 @@
       "name": "Rytuał Ofiarny",
       "page": 153,
       "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:5",
-      "text": "możesz złożyć Legionowi w ofierze rozumną istotę żywą. Istota musi być przytomna w czasie rytuału. Przeprowadzenie rytuału kosztuje 1 Punkt Przygotowania i wymaga 15 minut, na końcu których [po uprzednich modłach i inkantacjach] zabijasz cel. W zamian otrzymujesz efekt:\n„Dar Legionu” – zwiększa wszystkie Cechy Czarnoksiężnika o +5 na kolejną dobę.",
+      "text": "możesz złożyć Legionowi w ofierze rozumną istotę żywą. Istota musi być przytomna w czasie rytuału. Przeprowadzenie rytuału kosztuje 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i wymaga 15 minut, na końcu których [po uprzednich modłach i inkantacjach] zabijasz cel. W zamian otrzymujesz efekt:\n\n„Dar Legionu” – zwiększa wszystkie Cechy Czarnoksiężnika o +5 na kolejną dobę.",
       "classPathId": "classPath:czarnoksieznik:sluzebnik_legionu",
       "level": 5
     },
@@ -726,7 +726,7 @@
       "name": "Drżyj przed mym Legionem!",
       "page": 153,
       "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:21",
-      "text": "jeśli na koniec tury władasz 6 demonami lub więcej, wszyscy wrogowie w promieniu 10 j. muszą wykonać test na Strach (10). Jeśli zawiodą, szansa na sukces wszystkich ich akcji zmniejszy się o 20 na 3 tury. Efekt nie kumuluje się.",
+      "text": "jeśli na koniec tury władasz 6 demonami lub więcej, wszyscy wrogowie w promieniu 10 j. muszą wykonać test na [[Strach (10)|keyword:strach_x]]. Jeśli zawiodą, szansa na sukces wszystkich ich akcji zmniejszy się o 20 na 3 tury. Efekt nie kumuluje się.",
       "classPathId": "classPath:czarnoksieznik:sluzebnik_legionu",
       "level": 21
     },
@@ -859,7 +859,7 @@
       "name": "Pożywka z dusz",
       "page": 154,
       "parentId": "pathLevel:czarnoksieznik:nekrolita:8",
-      "text": "za każdym razem, gdy upada przyjazna istota nieumarła (zostaje zniszczona lub kończy się jej czas przywołania), Nekrolita może przekierować jej esencję do wybranego przez siebie Demona. Demon ten otrzyma w swojej najbliższej turze bonus +1 do obrażeń, +5 do szansy na sukces akcji ofensywnych, jak również będzie mógł wykonać jedną darmową akcję „Ruch”. Ten efekt nie kumuluje się.",
+      "text": "za każdym razem, gdy upada przyjazna istota nieumarła (zostaje zniszczona lub kończy się jej czas [[przywołania|keyword:przywolanie]]), Nekrolita może przekierować jej esencję do wybranego przez siebie Demona. Demon ten otrzyma w swojej najbliższej turze bonus +1 do obrażeń, +5 do szansy na sukces akcji ofensywnych, jak również będzie mógł wykonać jedną darmową akcję „Ruch”. Ten efekt nie kumuluje się.",
       "classPathId": "classPath:czarnoksieznik:nekrolita",
       "level": 8
     },
@@ -890,7 +890,7 @@
       "name": "Runy z Argus [Rycerz Zagłady]",
       "page": 154,
       "parentId": "pathLevel:czarnoksieznik:nekrolita:13",
-      "text": "możesz wybrać 1 dodatkowy talent poziomu 5-tego. Jeśli posiadasz talent „Władca Śmierci”, zyskujesz zdolności „Cios Krzyżowca”, „Święte Porażenie” i „Konsekracja” z księgi Pomsty Paladyna. Możesz zyskać te bonusy do zdolności Rycerza Śmierci, które pochodzą z wyboru Mocy Nieczystej. Jeśli posiadasz inny talent poziomu 10., a w ciągu tury zużyłeś przynajmniej 2 punkty Mocy Runicznej, na jej koniec możesz jako akcja natychmiastowa (darmowa) zadać celowi w zasięgu 10 j. 1d6+1 punktów obrażeń prawdziwych lub przywrócić dwukrotność tej wartości punktów Życia jednej ze swoich istot przywołanych.",
+      "text": "możesz wybrać 1 dodatkowy talent poziomu 5-tego. Jeśli posiadasz talent „Władca Śmierci”, zyskujesz zdolności „Cios Krzyżowca”, „Święte Porażenie” i „Konsekracja” z księgi Pomsty Paladyna. Możesz zyskać te bonusy do zdolności Rycerza Śmierci, które pochodzą z wyboru Mocy Nieczystej. Jeśli posiadasz inny talent poziomu 10., a w ciągu tury zużyłeś przynajmniej 2 punkty Mocy Runicznej, na jej koniec możesz jako akcja natychmiastowa (darmowa) zadać celowi w zasięgu 10 j. 1d6+1 punktów obrażeń [[prawdziwych|keyword:prawdziwe]] lub przywrócić dwukrotność tej wartości punktów Życia jednej ze swoich istot przywołanych.",
       "classPathId": "classPath:czarnoksieznik:nekrolita",
       "level": 13
     },
@@ -924,7 +924,7 @@
       "page": 154,
       "pageEnd": 155,
       "parentId": "pathLevel:czarnoksieznik:nekrolita:17",
-      "text": "postać może wygenerować sobie 4 punkty Szaleństwa, by jako akcja darmowa uzyskać 1 punkt Mocy Runicznej lub 2 Fragmenty Duszy. Zwiększa zasięg zdolności Nekrolity o 1/25 Szaleństwa. Jeśli postać posiada 90 Szaleństwa lub więcej, zyskuje dodatkowo 2 punkty Odporności na Magię.",
+      "text": "postać może wygenerować sobie 4 punkty [[Szaleństwa|keyword:szalenstwo]], by jako akcja darmowa uzyskać 1 punkt Mocy Runicznej lub 2 Fragmenty Duszy. Zwiększa zasięg zdolności Nekrolity o 1/25 Szaleństwa. Jeśli postać posiada 90 Szaleństwa lub więcej, zyskuje dodatkowo 2 punkty Odporności na Magię.",
       "classPathId": "classPath:czarnoksieznik:nekrolita",
       "level": 17
     },
@@ -935,7 +935,7 @@
       "page": 154,
       "pageEnd": 155,
       "parentId": "pathLevel:czarnoksieznik:nekrolita:17",
-      "text": "korzystając z energii poległych sług możesz wzmacniać nowo przywołane istoty. Za każdym razem, gdy upada istota przywołana (ginie lub jej czas przywołania kończy się), zyskujesz 1 ładunek tej zdolności – możesz posiadać maksymalnie 10 ładunków Infuzji, które są tracone w tempie 1 na godzinę poza walką. Kiedy przywołujesz istotę, możesz wydać odpowiednią ilość ładunków (wedle tabeli), by przywoływana istota otrzymała wskazany bonus.",
+      "text": "korzystając z energii poległych sług możesz wzmacniać nowo przywołane istoty. Za każdym razem, gdy upada istota przywołana (ginie lub jej czas [[przywołania|keyword:przywolanie]] kończy się), zyskujesz 1 ładunek tej zdolności – możesz posiadać maksymalnie 10 ładunków Infuzji, które są tracone w tempie 1 na godzinę poza walką. Kiedy przywołujesz istotę, możesz wydać odpowiednią ilość ładunków (wedle tabeli), by przywoływana istota otrzymała wskazany bonus.",
       "classPathId": "classPath:czarnoksieznik:nekrolita",
       "level": 17,
       "refs": [
@@ -1091,7 +1091,7 @@
       "name": "Jeden świadek, żaden świadek",
       "page": 156,
       "parentId": "pathLevel:czarnoksieznik:prawnik_z_piekla_rodem:7",
-      "text": "jeśli w zasięgu 7 j. od Prawnika znajduje się maksymalnie 1 przeciwnik, możesz jako darmową akcję o koszcie 2 Energii zadać mu 1d4+1/20 PER obrażeń prawdziwych. Można użyć maksymalnie raz na turę.",
+      "text": "jeśli w zasięgu 7 j. od Prawnika znajduje się maksymalnie 1 przeciwnik, możesz jako darmową akcję o koszcie 2 Energii zadać mu 1d4+1/20 PER obrażeń [[prawdziwych|keyword:prawdziwe]]. Można użyć maksymalnie raz na turę.",
       "classPathId": "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
       "level": 7
     },
@@ -1132,7 +1132,7 @@
       "name": "Cieniste umowy",
       "page": 156,
       "parentId": "pathLevel:czarnoksieznik:prawnik_z_piekla_rodem:13",
-      "text": "możesz używać „Ponurego Paktu” nawet jeśli demon wykonywał akcje w tej turze. Użycie „Ponurego Paktu” daje również połowę wartości osłony wszystkim istotom, które objęte są dowolnym paktem z Czarnoksiężnikiem.",
+      "text": "możesz używać „Ponurego Paktu” nawet jeśli demon wykonywał akcje w tej turze. Użycie „Ponurego Paktu” daje również połowę wartości [[osłony|keyword:oslona]] wszystkim istotom, które objęte są dowolnym paktem z Czarnoksiężnikiem.",
       "classPathId": "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
       "level": 13
     },
@@ -1251,7 +1251,7 @@
       "name": "Niespętany Wędrowiec",
       "page": 157,
       "parentId": "pathLevel:czarnoksieznik:czarownik_pustki:1",
-      "text": "Czarownik otrzymuje zdolność „Przywołanie Pomniejszego Demona”. Zdolność ta zawsze przyzwie Wędrowca Pustki. Zwiększa szansę na blok tej istoty o dodatkowe 5.",
+      "text": "Czarownik otrzymuje zdolność „[[Przywołanie|keyword:przywolanie]] Pomniejszego Demona”. Zdolność ta zawsze przyzwie Wędrowca Pustki. Zwiększa szansę na blok tej istoty o dodatkowe 5.",
       "classPathId": "classPath:czarnoksieznik:czarownik_pustki",
       "level": 1
     },
@@ -1281,7 +1281,7 @@
       "name": "Energia z pustki",
       "page": 157,
       "parentId": "pathLevel:czarnoksieznik:czarownik_pustki:4",
-      "text": "możesz używać zdolności bez kosztu Energii. Zamiast tego generujesz ilość punktów Szaleństwa o wartości kosztu Energii zdolności.",
+      "text": "możesz używać zdolności bez kosztu Energii. Zamiast tego generujesz ilość punktów [[Szaleństwa|keyword:szalenstwo]] o wartości kosztu Energii zdolności.",
       "classPathId": "classPath:czarnoksieznik:czarownik_pustki",
       "level": 4
     },
@@ -1291,7 +1291,7 @@
       "name": "Szaleństwo Duchów",
       "page": 157,
       "parentId": "pathLevel:czarnoksieznik:czarownik_pustki:4",
-      "text": "zwiększa Życie twoich istot przywołanych się o 1/20 twojego Szaleństwa. Zwiększa szansę na atak Wędrowca Pustki o 10.",
+      "text": "zwiększa Życie twoich istot przywołanych się o 1/20 twojego [[Szaleństwa|keyword:szalenstwo]]. Zwiększa szansę na atak Wędrowca Pustki o 10.",
       "classPathId": "classPath:czarnoksieznik:czarownik_pustki",
       "level": 4
     },
@@ -1322,7 +1322,7 @@
       "name": "Zaczerpnięcie Obłędu",
       "page": 157,
       "parentId": "pathLevel:czarnoksieznik:czarownik_pustki:10",
-      "text": "zdolność „Zaczerpnięcie Życia” przywraca dodatkową Energię o wartości 1/25 twojego Szaleństwa.",
+      "text": "zdolność „Zaczerpnięcie Życia” przywraca dodatkową Energię o wartości 1/25 twojego [[Szaleństwa|keyword:szalenstwo]].",
       "classPathId": "classPath:czarnoksieznik:czarownik_pustki",
       "level": 10
     },
@@ -1332,7 +1332,7 @@
       "name": "Władca Pustki",
       "page": 157,
       "parentId": "pathLevel:czarnoksieznik:czarownik_pustki:10",
-      "text": "pasywnie zwiększa szansę na sukces ataków Pomiotów Pustki o 5. Raz na godzinę możesz wzmocnić swojego Wędrowca Pustki. Urośnie on do dużego rozmiaru, obrażenia ataku podstawowego wzrosną o 2, a jego życie wzrośnie o 5. Będzie zadawał wszystkim istotom wokół siebie 1 punkt prawdziwych obrażeń i uzdrawiał się za wartość zadanych obrażeń. Szansa na sukces akcji wszystkich Pomiotów Pustki w promieniu 5 j. od Władcy Pustki wzrośnie o 5. Przemiana jest akcją darmową o pewnym sukcesie i trwa 10 tur.",
+      "text": "pasywnie zwiększa szansę na sukces ataków Pomiotów Pustki o 5. Raz na godzinę możesz wzmocnić swojego Wędrowca Pustki. Urośnie on do dużego rozmiaru, obrażenia ataku podstawowego wzrosną o 2, a jego życie wzrośnie o 5. Będzie zadawał wszystkim istotom wokół siebie 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń i uzdrawiał się za wartość zadanych obrażeń. Szansa na sukces akcji wszystkich Pomiotów Pustki w promieniu 5 j. od Władcy Pustki wzrośnie o 5. [[Przemiana|keyword:przemiana]] jest akcją darmową o pewnym sukcesie i trwa 10 tur.",
       "classPathId": "classPath:czarnoksieznik:czarownik_pustki",
       "level": 10
     },
@@ -1352,7 +1352,7 @@
       "name": "Skraj Poczytalności",
       "page": 157,
       "parentId": "pathLevel:czarnoksieznik:czarownik_pustki:14",
-      "text": "kiedy poziom Szaleństwa osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może zwiększyć się powyżej tego poziomu. Zamiast tego, za każdym razem, kiedy masz otrzymać kolejne punkty Szaleństwa, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt prawdziwych obrażeń za każdy nadliczbowy punkt Szaleństwa. Jeśli nie zdasz natomiast tego testu, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się].",
+      "text": "kiedy poziom [[Szaleństwa|keyword:szalenstwo]] osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może zwiększyć się powyżej tego poziomu. Zamiast tego, za każdym razem, kiedy masz otrzymać kolejne punkty Szaleństwa, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń za każdy nadliczbowy punkt Szaleństwa. Jeśli nie zdasz natomiast tego testu, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się].",
       "classPathId": "classPath:czarnoksieznik:czarownik_pustki",
       "level": 14
     },
@@ -1362,7 +1362,7 @@
       "name": "Wzmocnienie Pustki",
       "page": 157,
       "parentId": "pathLevel:czarnoksieznik:czarownik_pustki:14",
-      "text": "obrażenia Wędrowca Pustki wzrastają o 1/20 twojego Szaleństwa. Obrażenia Pomiotów Pustki wzrastają o 1/33 twojego szaleństwa.",
+      "text": "obrażenia Wędrowca Pustki wzrastają o 1/20 twojego [[Szaleństwa|keyword:szalenstwo]]. Obrażenia Pomiotów Pustki wzrastają o 1/33 twojego szaleństwa.",
       "classPathId": "classPath:czarnoksieznik:czarownik_pustki",
       "level": 14
     },
@@ -1383,7 +1383,7 @@
       "name": "Koszmary z Pustki",
       "page": 157,
       "parentId": "pathLevel:czarnoksieznik:czarownik_pustki:18",
-      "text": "wydłuża czas przywołania Pomiotów Pustki o 1 turę. Raz na dzień zyskujesz możliwość przywołania potężnego Ogara Pustki. Jest to pewna akcja o czasie rzucania 1 tury. Utrzymuje się maksymalnie 10 tur.",
+      "text": "wydłuża czas [[przywołania|keyword:przywolanie]] Pomiotów Pustki o 1 turę. Raz na dzień zyskujesz możliwość przywołania potężnego Ogara Pustki. Jest to pewna akcja o czasie rzucania 1 tury. Utrzymuje się maksymalnie 10 tur.",
       "classPathId": "classPath:czarnoksieznik:czarownik_pustki",
       "level": 18
     },
@@ -1452,7 +1452,7 @@
       "name": "Ekstrakcja Pamięci",
       "page": 158,
       "parentId": "pathLevel:czarnoksieznik:lamacz_umyslow:4",
-      "text": "otrzymujesz zdolność „Kamień Duszy”. Użycie tej zdolności powoduje wchłonięcie wspomnień istoty, leczy o 1/20 INT celu więcej i generuje 1d4 Szaleństwa.",
+      "text": "otrzymujesz zdolność „Kamień Duszy”. Użycie tej zdolności powoduje wchłonięcie wspomnień istoty, leczy o 1/20 INT celu więcej i generuje 1d4 [[Szaleństwa|keyword:szalenstwo]].",
       "classPathId": "classPath:czarnoksieznik:lamacz_umyslow",
       "level": 4
     },
@@ -1514,7 +1514,7 @@
       "name": "Krytyczne Szaleństwo",
       "page": 158,
       "parentId": "pathLevel:czarnoksieznik:lamacz_umyslow:12",
-      "text": "otrzymujesz zdolności „Kryzys Egzystencjalny” i „Krytyk Wewnętrzny”. „Kryzys Egzystencjalny” działa teraz również na obrażenia typu „Fel”, a „Krytyk Wewnętrzny” aktywuje się przy rzucie na zdolności zadające obrażenia własne. Zwiększa szansę na trafienie krytyczne o 1/20 Szaleństwa.",
+      "text": "otrzymujesz zdolności „Kryzys Egzystencjalny” i „Krytyk Wewnętrzny”. „Kryzys Egzystencjalny” działa teraz również na obrażenia typu „Fel”, a „Krytyk Wewnętrzny” aktywuje się przy rzucie na zdolności zadające obrażenia własne. Zwiększa szansę na trafienie krytyczne o 1/20 [[Szaleństwa|keyword:szalenstwo]].",
       "classPathId": "classPath:czarnoksieznik:lamacz_umyslow",
       "level": 12
     },
@@ -1524,7 +1524,7 @@
       "name": "Wypaczenie Mentalne",
       "page": 158,
       "parentId": "pathLevel:czarnoksieznik:lamacz_umyslow:12",
-      "text": "przedłużasz wszystkie nałożone przez Ciebie efekty negatywne o 1 turę. Można użyć raz na turę. Koszt to 3 Energii, 1 Punkt Przygotowania i generacja 1d4 Szaleństwa.",
+      "text": "przedłużasz wszystkie nałożone przez Ciebie efekty negatywne o 1 turę. Można użyć raz na turę. Koszt to 3 Energii, 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i generacja 1d4 [[Szaleństwa|keyword:szalenstwo]].",
       "classPathId": "classPath:czarnoksieznik:lamacz_umyslow",
       "level": 12
     },
@@ -1560,7 +1560,7 @@
       "name": "Chaos i Panika",
       "page": 158,
       "parentId": "pathLevel:czarnoksieznik:lamacz_umyslow:15",
-      "text": "utrata przytomności wroga z rąk Czarnoksiężnika wywołuje rzut na Strach (-10) u wrogów w zasięgu 6 j. od upadającego. Efekt może aktywować się raz na godzinę. Śmierć dowolnego wroga resetuje efekt i generuje 1d4 Szaleństwa.",
+      "text": "utrata przytomności wroga z rąk Czarnoksiężnika wywołuje rzut na Strach (-10) u wrogów w zasięgu 6 j. od upadającego. Efekt może aktywować się raz na godzinę. Śmierć dowolnego wroga resetuje efekt i generuje 1d4 [[Szaleństwa|keyword:szalenstwo]].",
       "classPathId": "classPath:czarnoksieznik:lamacz_umyslow",
       "level": 15
     },
@@ -1624,7 +1624,7 @@
       "name": "Zasilenie Życiem",
       "page": 159,
       "parentId": "pathLevel:czarnoksieznik:plugawiciel_krwi:1",
-      "text": "za każdym razem gdy zadajesz obrażenia własne lub płacisz Życiem za zdolność, zyskujesz ładunek Zasilenia. Możesz posiadać maksymalnie 10 ładunków. Utrzymują się przez godzinę. Możesz użyć ładunków [akcja darmowa] by wywołać jeden z poniższych efektów:\n- Zwiększasz swój zasięg ruchów o +1/+2/+3 do końca swojej tury – koszt: 2 ładunki\n- Kolejna istota przywołana przez Ciebie zyskuje +(3+1/5 poziomu) Życia – koszt: 3 ładunki\n- Twoja kolejna zdolność przywróci ci 50% zadanych obrażeń – koszt: 5 ładunków\n- Zadajesz wszystkim istotom w zasięgu 6j. 1d10 obrażeń prawdziwych – koszt: 7 ładunków\n- Do początku kolejnej tury, wszystkie rzuty kością wykonujesz 2 razy i wybierasz lepszy wynik – koszt: 10 ładunków",
+      "text": "za każdym razem gdy zadajesz obrażenia własne lub płacisz Życiem za zdolność, zyskujesz ładunek Zasilenia. Możesz posiadać maksymalnie 10 ładunków. Utrzymują się przez godzinę. Możesz użyć ładunków [akcja darmowa] by wywołać jeden z poniższych efektów:\n- Zwiększasz swój zasięg ruchów o +1/+2/+3 do końca swojej tury – koszt: 2 ładunki\n- Kolejna istota przywołana przez Ciebie zyskuje +(3+1/5 poziomu) Życia – koszt: 3 ładunki\n- Twoja kolejna zdolność przywróci ci 50% zadanych obrażeń – koszt: 5 ładunków\n- Zadajesz wszystkim istotom w zasięgu 6j. 1d10 obrażeń [[prawdziwych|keyword:prawdziwe]] – koszt: 7 ładunków\n- Do początku kolejnej tury, wszystkie rzuty kością wykonujesz 2 razy i wybierasz lepszy wynik – koszt: 10 ładunków",
       "classPathId": "classPath:czarnoksieznik:plugawiciel_krwi",
       "level": 1
     },
@@ -1634,7 +1634,7 @@
       "name": "-4 SPT, -2 STA, +10 Szaleństwa",
       "page": 159,
       "parentId": "pathLevel:czarnoksieznik:plugawiciel_krwi:1",
-      "text": "-4 SPT, -2 STA, +10 Szaleństwa",
+      "text": "-4 SPT, -2 STA, +10 [[Szaleństwa|keyword:szalenstwo]]",
       "classPathId": "classPath:czarnoksieznik:plugawiciel_krwi",
       "level": 1
     },
@@ -1665,7 +1665,7 @@
       "name": "Demony z krwi",
       "page": 159,
       "parentId": "pathLevel:czarnoksieznik:plugawiciel_krwi:3",
-      "text": "po zadaniu obrażeń w czasie, w zasięgu 3j. od celu możesz przywołać Żałosnego Impa. Efekt może wystąpić (1+1/33 Szaleństwa) razy na turę.",
+      "text": "po zadaniu obrażeń w czasie, w zasięgu 3j. od celu możesz przywołać Żałosnego Impa. Efekt może wystąpić (1+1/33 [[Szaleństwa|keyword:szalenstwo]]) razy na turę.",
       "classPathId": "classPath:czarnoksieznik:plugawiciel_krwi",
       "level": 3
     },
@@ -1686,7 +1686,7 @@
       "name": "Rozbryzg",
       "page": 159,
       "parentId": "pathLevel:czarnoksieznik:plugawiciel_krwi:9",
-      "text": "gdy unieprzytomnisz wroga [istotę organiczną], którego zraniłeś w walce zdolnością z Księgi Krwi, możesz spowodować wybuch jego tkanek, zadając mu 2d4+1/5 INT obrażeń prawdziwych, oraz połowę obrażeń na obszarze rozbłysku wokół celu. Rozbryzg można aktywować raz na turę, maksymalnie 1/10 Szaleństwa razy na dobę.",
+      "text": "gdy unieprzytomnisz wroga [istotę organiczną], którego zraniłeś w walce zdolnością z Księgi Krwi, możesz spowodować wybuch jego tkanek, zadając mu 2d4+1/5 INT obrażeń [[prawdziwych|keyword:prawdziwe]], oraz połowę obrażeń na obszarze rozbłysku wokół celu. Rozbryzg można aktywować raz na turę, maksymalnie 1/10 [[Szaleństwa|keyword:szalenstwo]] razy na dobę.",
       "classPathId": "classPath:czarnoksieznik:plugawiciel_krwi",
       "level": 9
     },
@@ -1717,7 +1717,7 @@
       "name": "Kula Krwi",
       "page": 159,
       "parentId": "pathLevel:czarnoksieznik:plugawiciel_krwi:12",
-      "text": "masz możliwość przeprowadzenia rytuału, który wyssie z istoty krew i zmagazynuje ją w postaci kuli, lewitującej w odległości do 2 j. od postaci i podążającej za jej wolą. Cel musi mieć rozmiar średni lub duży i być żywy [nie Nieumarły, Konstrukt, Demon lub byt Pustki]. Przeprowadzenie rytuału zajmuje 10 minut i ma pewny sukces. Kula znika, kiedy stracisz przytomność, uśniesz lub po upływie 24 godzin. Kula ma 7+poziom postaci punktów Życia. Istota objęta rytuałem otrzymuje obrażenia prawdziwe o wartości Życia Kuli. Możesz kontrolować jedynie 1 kulę na raz. Kula nie może zostać uleczona. Jako akcję [Inną] zajmującą 0,5 tury o pewnym sukcesie, możesz wyssać z Kuli 1d8+1/20 SPT Życia i zadać tyle samo obrażeń natychmiastowych, przebijających istocie w zasięgu 10 j. od postaci. Kula znika po wyczerpaniu zapasów zmagazynowanej krwi.",
+      "text": "masz możliwość przeprowadzenia rytuału, który wyssie z istoty krew i zmagazynuje ją w postaci kuli, lewitującej w odległości do 2 j. od postaci i podążającej za jej wolą. Cel musi mieć rozmiar średni lub duży i być żywy [nie Nieumarły, Konstrukt, Demon lub byt Pustki]. Przeprowadzenie rytuału zajmuje 10 minut i ma pewny sukces. Kula znika, kiedy stracisz przytomność, uśniesz lub po upływie 24 godzin. Kula ma 7+poziom postaci punktów Życia. Istota objęta rytuałem otrzymuje obrażenia [[prawdziwe|keyword:prawdziwe]] o wartości Życia Kuli. Możesz kontrolować jedynie 1 kulę na raz. Kula nie może zostać uleczona. Jako akcję [Inną] zajmującą 0,5 tury o pewnym sukcesie, możesz wyssać z Kuli 1d8+1/20 SPT Życia i zadać tyle samo obrażeń natychmiastowych, [[przebijających|keyword:przebijajace]] istocie w zasięgu 10 j. od postaci. Kula znika po wyczerpaniu zapasów zmagazynowanej krwi.",
       "classPathId": "classPath:czarnoksieznik:plugawiciel_krwi",
       "level": 12
     },
@@ -1750,7 +1750,7 @@
       "name": "Wypalenie krwi",
       "page": 159,
       "parentId": "pathLevel:czarnoksieznik:plugawiciel_krwi:17",
-      "text": "zadanie w jednej turze obrażeń atakiem podstawowym lub zdolnością z Księgi Krwi, a następnie z Księgi Zniszczenia, powoduje dodatkowe 1/20 INT prawdziwych obrażeń.",
+      "text": "zadanie w jednej turze obrażeń atakiem podstawowym lub zdolnością z Księgi Krwi, a następnie z Księgi Zniszczenia, powoduje dodatkowe 1/20 INT [[prawdziwych|keyword:prawdziwe]] obrażeń.",
       "classPathId": "classPath:czarnoksieznik:plugawiciel_krwi",
       "level": 17
     },
@@ -1780,7 +1780,7 @@
       "name": "Potęga Archimonda",
       "page": 153,
       "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:16",
-      "text": "zwiększasz obrażenia zadawane przez wybrany cel o 1/20 INT [Czarnoksiężnika] na okres 3 tur. Po upływie czasu, cel otrzymuje 1d6+2 prawdziwych obrażeń. Można użyć raz na godzinę jako darmowej akcji.\n+3 INT, +3 STA",
+      "text": "zwiększasz obrażenia zadawane przez wybrany cel o 1/20 INT [Czarnoksiężnika] na okres 3 tur. Po upływie czasu, cel otrzymuje 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń. Można użyć raz na godzinę jako darmowej akcji.\n\n+3 INT, +3 STA",
       "classPathId": "classPath:czarnoksieznik:sluzebnik_legionu",
       "level": 16
     },
@@ -1790,7 +1790,7 @@
       "name": "Przewrotność Kil’jaedena",
       "page": 153,
       "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:16",
-      "text": "możesz dokonać przerzutu jednego ze swoich rzutów za koszt 1d6+1 Szaleństwa. Efekt można użyć 2 razy na dzień. Jeśli nie możesz już otrzymać Szaleństwa, otrzymujesz tę samą wartość obrażeń prawdziwych.\nMetoda w Szaleństwie – twoje Szaleństwo nie może przekroczyć 99 punktów. Za każde 33 punktów Szaleństwa zyskujesz 1 Punkt Przygotowania i +2 Energii.\n+2 INT, +4 CHA",
+      "text": "możesz dokonać przerzutu jednego ze swoich rzutów za koszt 1d6+1 [[Szaleństwa|keyword:szalenstwo]]. Efekt można użyć 2 razy na dzień. Jeśli nie możesz już otrzymać Szaleństwa, otrzymujesz tę samą wartość obrażeń [[prawdziwych|keyword:prawdziwe]].\n\nMetoda w Szaleństwie – twoje Szaleństwo nie może przekroczyć 99 punktów. Za każde 33 punktów Szaleństwa zyskujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i +2 Energii.\n\n+2 INT, +4 CHA",
       "classPathId": "classPath:czarnoksieznik:sluzebnik_legionu",
       "level": 16
     },

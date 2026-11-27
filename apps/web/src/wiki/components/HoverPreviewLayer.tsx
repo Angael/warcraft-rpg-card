@@ -68,6 +68,8 @@ export function HoverPreviewLayer() {
         const id = link.dataset.entryId;
         // Only open for the link that is still under the pointer (not one scrolled under it meanwhile).
         if (!id || !link.isConnected || !link.matches(":hover")) return;
+        // A link to the page already open (self-reference) previews nothing new.
+        if (link.pathname === window.location.pathname) return;
         setAnchor((cur) =>
           cur?.link === link && cur.id === id ? cur : { id, link },
         );

@@ -7,6 +7,13 @@
 .link:hover {
   text-decoration-style: solid;
 }
+/* Dotted underline signals a hover preview; links without one stay plain until hovered. */
+.link:not([data-entry-id]) {
+  text-decoration-line: none;
+}
+.link:not([data-entry-id]):hover {
+  text-decoration-line: underline;
+}
 
 .page {
   font-size: 0.75rem;
@@ -285,13 +292,37 @@
   color: var(--wk-accent);
 }
 .ingListCompact {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
   gap: 4px;
   margin-bottom: 10px;
 }
 .ingListCompact li {
   padding: 2px 8px 2px 3px;
   font-size: 0.84rem;
+}
+.ingVariants {
+  margin-bottom: 14px;
+}
+.ingChoice {
+  margin: 0 0 8px;
+  color: var(--wk-muted);
+  font-size: 0.85rem;
+}
+.ingVariant {
+  padding: 6px;
+  border: 1px solid var(--wk-line-strong);
+  border-left: 3px solid var(--wk-gold);
+  border-radius: var(--wk-radius);
+}
+.ingVariant .ingList {
+  margin-bottom: 0;
+}
+.ingOr {
+  width: max-content;
+  margin: 2px 12px;
+  color: var(--wk-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 .cellWithThumb {
   display: inline-flex;
@@ -323,7 +354,7 @@
   padding: 5px 10px 6px;
 }
 .tableBlock {
-  scroll-margin-top: 90px;
+  scroll-margin-top: var(--app-sticky-top, 96px);
 }
 .tableBlock > .tableWrap:first-child {
   margin-top: 0;
@@ -413,50 +444,87 @@
 .statListInline .pillLabel {
   font-size: 0.72rem;
 }
+.statList {
+  container-type: inline-size;
+}
 .statRows {
   margin: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: fit-content(42%) minmax(0, 1fr);
+  border: 1px solid var(--wk-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  overflow: hidden;
 }
 .statRow {
   display: grid;
-  grid-template-columns: minmax(84px, 32%) minmax(0, 1fr);
-  gap: 12px;
-  padding: 6px 0;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  font-size: 0.88rem;
+  line-height: 1.4;
   border-top: 1px solid var(--wk-line);
-  font-size: 0.9rem;
-  line-height: 1.45;
 }
 .statRow:first-child {
   border-top: 0;
-  padding-top: 0;
 }
-.statRow:last-child {
-  padding-bottom: 0;
-}
-.statRow dt {
-  font-size: 0.8rem;
-  color: var(--wk-muted);
-  padding-top: 1px;
-}
+.statRow dt,
 .statRow dd {
   margin: 0;
-  color: var(--wk-ink);
+  padding: 6px 12px;
+  min-width: 0;
   overflow-wrap: anywhere;
 }
-.statRow[data-tone="accent"] dd {
+.statRow dt {
+  font-size: 0.78rem;
+  color: var(--wk-muted);
+  padding-top: 7px;
+  padding-right: 8px;
+  background: rgba(0, 0, 0, 0.025);
+  border-right: 1px solid var(--wk-line);
+}
+.statRow dd {
   font-weight: 600;
+  color: var(--wk-ink);
+  font-variant-numeric: tabular-nums;
+}
+.statRow[data-tone="accent"] {
+  background: rgba(255, 146, 43, 0.08);
 }
 .statRow[data-long] {
   grid-template-columns: minmax(0, 1fr);
-  gap: 2px;
+}
+.statRow[data-long] dt {
+  border-right: 0;
+  padding-bottom: 0;
+  background: none;
+}
+.statRow[data-long] dd {
+  font-weight: 400;
 }
 .statRow[data-long] .rich {
   font-size: 0.9rem;
 }
 .statListInline .statRow {
-  padding: 4px 0;
   font-size: 0.84rem;
+}
+.statListInline .statRow dt,
+.statListInline .statRow dd {
+  padding: 4px 10px;
+}
+.statListInline .statRow dt {
+  padding-top: 5px;
+  font-size: 0.74rem;
+}
+/* Very narrow containers: stack label above value. */
+@container (max-width: 220px) {
+  .statRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .statRow dt {
+    border-right: 0;
+    padding-bottom: 0;
+    background: none;
+  }
 }
 
 /* Creatures. */
@@ -690,15 +758,13 @@
   margin-bottom: 6px;
 }
 
-/* Creature stat lines: two balanced columns in the main card. */
-.creature:not(.creatureCompact) > .statList .statRows {
-  display: block;
-  columns: 2 240px;
-  column-gap: 32px;
-}
-.creature:not(.creatureCompact) > .statList .statRow {
-  break-inside: avoid;
-  padding: 5px 0;
-  border-top: 0;
-  border-bottom: 1px solid var(--wk-line);
+/* Formula resolved for the selected character. */
+.formula {
+  font-weight: 700;
+  color: var(--wk-accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
 }

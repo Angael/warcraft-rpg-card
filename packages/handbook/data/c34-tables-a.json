@@ -364,7 +364,7 @@
         "Cena": "30 srebra",
         "Waga": "1 j."
       },
-      "text": "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +1 (kumuluje się do 2 razy).",
+      "text": "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony [[atak podstawowy|keyword:atak_podstawowy]] zada obrażenia zwiększone o +1 (kumuluje się do 2 razy).",
       "aliases": [
         "miecz jednoręczny",
         "broń jednoręczna",
@@ -388,7 +388,7 @@
         "Cena": "25 srebra",
         "Waga": "1 j."
       },
-      "text": "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 2 tury. [Nie kumuluje się].",
+      "text": "Zadanie obrażeń przy pomocy [[ataku podstawowego|keyword:atak_podstawowy]] w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty [[prawdziwych obrażeń|keyword:prawdziwe]] na turę, przez 2 tury. [Nie kumuluje się].",
       "aliases": [
         "topór jednoręczny",
         "broń jednoręczna",
@@ -412,7 +412,7 @@
         "Cena": "20 srebra",
         "Waga": "1,5 j."
       },
-      "text": "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 2 punkty pancerza.",
+      "text": "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 2 punkty [[pancerza|keyword:pancerz]].",
       "aliases": [
         "młot jednoręczny / maczuga jednoręczna",
         "broń jednoręczna",
@@ -436,7 +436,7 @@
         "Cena": "20 srebra",
         "Waga": "1 j."
       },
-      "text": "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +1.",
+      "text": "Wyprowadzenie ataku [[reakcji|keyword:reakcja]] w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +1.",
       "aliases": [
         "broń drzewcowa jednoręczna",
         "broń jednoręczna",
@@ -543,7 +543,7 @@
         "Cena": "45 srebra",
         "Waga": "2 j."
       },
-      "text": "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony atak podstawowy zada obrażenia zwiększone o +2 (Kumuluje się do 2 razy).",
+      "text": "Sukces „Parady” w zakresie 5+1/2 WS sprawia, że twój kolejny wyprowadzony [[atak podstawowy|keyword:atak_podstawowy]] zada obrażenia zwiększone o +2 (Kumuluje się do 2 razy).",
       "aliases": [
         "miecz dwuręczny",
         "broń dwuręczna",
@@ -567,7 +567,7 @@
         "Cena": "40 srebra",
         "Waga": "2,5 j."
       },
-      "text": "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 3 tury. [Nie kumuluje się].",
+      "text": "Zadanie obrażeń przy pomocy [[ataku podstawowego|keyword:atak_podstawowy]] w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty [[prawdziwych obrażeń|keyword:prawdziwe]] na turę, przez 3 tury. [Nie kumuluje się].",
       "aliases": [
         "topór dwuręczny",
         "broń dwuręczna",
@@ -591,7 +591,7 @@
         "Cena": "35 srebra",
         "Waga": "3 j."
       },
-      "text": "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 3 punkty pancerza.",
+      "text": "Trafienie przeciwknika atakiem w zakresie 5+1/2 WS sprawia, że obrażenia tego ataku zignorują 3 punkty [[pancerza|keyword:pancerz]].",
       "aliases": [
         "młot dwuręczny / maczuga dwuręczna",
         "broń dwuręczna",
@@ -615,7 +615,7 @@
         "Cena": "35 srebra",
         "Waga": "2,5 j."
       },
-      "text": "Wyprowadzenie ataku reakcji w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +2.",
+      "text": "Wyprowadzenie ataku [[reakcji|keyword:reakcja]] w zakresie 5+1/2 WS powoduje refundację reakcji, jak również zwiększa obrażenia takiego ataku o +2.",
       "aliases": [
         "broń drzewcowa dwuręczna",
         "broń dwuręczna",
@@ -942,7 +942,7 @@
         "Cena": "20 srebra",
         "Waga": "1,5 j."
       },
-      "text": "Strzał oddany z Ukrycia nie zawsze powoduje twoje wyjście z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w Ukryciu.",
+      "text": "Strzał oddany z [[Ukrycia|skill:ukrycie]] nie zawsze powoduje twoje wyjście z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w Ukryciu.",
       "aliases": [
         "łuk",
         "broń zasięgowa dwuręczna",
@@ -1127,7 +1127,7 @@
         "Cena": "1 srebra",
         "Waga": "0,1 j."
       },
-      "text": "Postać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” + 10 przeciwko „Wytrzymałości” celu. Jeśli cel go nie zda, zostaje wyciszony na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości -20 do szansy na test. 25% szansy na przerwanie po użyciu.",
+      "text": "Postać posiadająca garotę (trzymaną w obu rękach) może wykonać test na „Sztuki Walki” + 10 przeciwko „Wytrzymałości” celu. Jeśli cel go nie zda, zostaje [[wyciszony|keyword:wyciszenie_x]] na 1 turę i otrzymuje 1 obrażeń prawdziwych. Jeśli postać używa garoty nie będąc w ukryciu, otrzymuje karę o wartości -20 do szansy na test. 25% szansy na przerwanie po użyciu.",
       "aliases": [
         "garota",
         "amunicja",
@@ -1189,7 +1189,7 @@
         "Cena": "20 srebra",
         "Waga": "0,7 j."
       },
-      "text": "Cena: 20 srebra; Waga: 0,7 j.",
+      "text": "",
       "aliases": [
         "głowa",
         "pancerz płytowy",
@@ -1211,7 +1211,7 @@
         "Cena": "30 srebra",
         "Waga": "2,8 j."
       },
-      "text": "Cena: 30 srebra; Waga: 2,8 j.",
+      "text": "",
       "aliases": [
         "tułów",
         "pancerz płytowy",
@@ -1233,7 +1233,7 @@
         "Cena": "20 srebra",
         "Waga": "2,1 j."
       },
-      "text": "Cena: 20 srebra; Waga: 2,1 j.",
+      "text": "",
       "aliases": [
         "ręce",
         "pancerz płytowy",
@@ -1255,7 +1255,7 @@
         "Cena": "20 srebra",
         "Waga": "1,4 j."
       },
-      "text": "Cena: 20 srebra; Waga: 1,4 j.",
+      "text": "",
       "aliases": [
         "nogi",
         "pancerz płytowy",
@@ -1317,7 +1317,7 @@
         "Cena": "15 srebra",
         "Waga": "0,5 j."
       },
-      "text": "Cena: 15 srebra; Waga: 0,5 j.",
+      "text": "",
       "aliases": [
         "głowa",
         "pancerz lekki",
@@ -1339,7 +1339,7 @@
         "Cena": "25 srebra",
         "Waga": "2 j."
       },
-      "text": "Cena: 25 srebra; Waga: 2 j.",
+      "text": "",
       "aliases": [
         "tułów",
         "pancerz lekki",
@@ -1361,7 +1361,7 @@
         "Cena": "15 srebra",
         "Waga": "1,5 j."
       },
-      "text": "Cena: 15 srebra; Waga: 1,5 j.",
+      "text": "",
       "aliases": [
         "ręce",
         "pancerz lekki",
@@ -1383,7 +1383,7 @@
         "Cena": "15 srebra",
         "Waga": "1 j."
       },
-      "text": "Cena: 15 srebra; Waga: 1 j.",
+      "text": "",
       "aliases": [
         "nogi",
         "pancerz lekki",
@@ -1445,7 +1445,7 @@
         "Cena": "12 srebra",
         "Waga": "0,3 j."
       },
-      "text": "Cena: 12 srebra; Waga: 0,3 j.",
+      "text": "",
       "aliases": [
         "głowa",
         "pancerz skórzany",
@@ -1467,7 +1467,7 @@
         "Cena": "20 srebra",
         "Waga": "1,2 j."
       },
-      "text": "Cena: 20 srebra; Waga: 1,2 j.",
+      "text": "",
       "aliases": [
         "tułów",
         "pancerz skórzany",
@@ -1489,7 +1489,7 @@
         "Cena": "12 srebra",
         "Waga": "0,9 j."
       },
-      "text": "Cena: 12 srebra; Waga: 0,9 j.",
+      "text": "",
       "aliases": [
         "ręce",
         "pancerz skórzany",
@@ -1511,7 +1511,7 @@
         "Cena": "12 srebra",
         "Waga": "0,6 j."
       },
-      "text": "Cena: 12 srebra; Waga: 0,6 j.",
+      "text": "",
       "aliases": [
         "nogi",
         "pancerz skórzany",
@@ -1573,7 +1573,7 @@
         "Cena": "8 srebra",
         "Waga": "0,1 j."
       },
-      "text": "Cena: 8 srebra; Waga: 0,1 j.",
+      "text": "",
       "aliases": [
         "głowa",
         "pancerz z tkaniny",
@@ -1595,7 +1595,7 @@
         "Cena": "12 srebra",
         "Waga": "0,4 j."
       },
-      "text": "Cena: 12 srebra; Waga: 0,4 j.",
+      "text": "",
       "aliases": [
         "tułów",
         "pancerz z tkaniny",
@@ -1617,7 +1617,7 @@
         "Cena": "8 srebra",
         "Waga": "0,3 j."
       },
-      "text": "Cena: 8 srebra; Waga: 0,3 j.",
+      "text": "",
       "aliases": [
         "ręce",
         "pancerz z tkaniny",
@@ -1639,7 +1639,7 @@
         "Cena": "8 srebra",
         "Waga": "0,2 j."
       },
-      "text": "Cena: 8 srebra; Waga: 0,2 j.",
+      "text": "",
       "aliases": [
         "nogi",
         "pancerz z tkaniny",
@@ -1701,7 +1701,7 @@
         "Cena": "80 srebra",
         "Waga": "7 j."
       },
-      "text": "Cena: 80 srebra; Waga: 7 j.",
+      "text": "",
       "aliases": [
         "zbroja płytowa",
         "zbroja wierzchowca",
@@ -1723,7 +1723,7 @@
         "Cena": "50 srebra",
         "Waga": "5 j."
       },
-      "text": "Cena: 50 srebra; Waga: 5 j.",
+      "text": "",
       "aliases": [
         "zbroja lekka",
         "zbroja wierzchowca",
@@ -1745,7 +1745,7 @@
         "Cena": "35 srebra",
         "Waga": "3 j."
       },
-      "text": "Cena: 35 srebra; Waga: 3 j.",
+      "text": "",
       "aliases": [
         "zbroja skórzana",
         "zbroja wierzchowca",
@@ -1767,7 +1767,7 @@
         "Cena": "20 srebra",
         "Waga": "1.5 j."
       },
-      "text": "Cena: 20 srebra; Waga: 1.5 j.",
+      "text": "",
       "aliases": [
         "zbroja z tkaniny",
         "zbroja wierzchowca",
@@ -1819,7 +1819,7 @@
         "Cena": "5 srebra",
         "Waga": "0,2 j."
       },
-      "text": "Cena: 5 srebra; Waga: 0,2 j.",
+      "text": "",
       "aliases": [
         "tarcza improwizowana (10% na „blok”)",
         "tarcza",
@@ -1841,7 +1841,7 @@
         "Cena": "20 srebra",
         "Waga": "0,4 j."
       },
-      "text": "Cena: 20 srebra; Waga: 0,4 j.",
+      "text": "",
       "aliases": [
         "tarcza (15% na „blok”)",
         "tarcza",
@@ -2932,7 +2932,7 @@
         "Cena": "50 miedziaków",
         "Waga": "0,02 j."
       },
-      "text": "Cena: 50 miedziaków; Waga: 0,02 j.",
+      "text": "",
       "aliases": [
         "1x żółty proch",
         "materiał",
@@ -2954,7 +2954,7 @@
         "Cena": "20 srebra",
         "Waga": "0,02 j."
       },
-      "text": "Cena: 20 srebra; Waga: 0,02 j.",
+      "text": "",
       "aliases": [
         "1x pył magiczny",
         "materiał",
@@ -2976,7 +2976,7 @@
         "Cena": "3 złota",
         "Waga": "0,5 j."
       },
-      "text": "Cena: 3 złota; Waga: 0,5 j.",
+      "text": "",
       "aliases": [
         "1x kryształ magiczny",
         "materiał",
@@ -2998,7 +2998,7 @@
         "Cena": "100 złota",
         "Waga": "1 j."
       },
-      "text": "Cena: 100 złota; Waga: 1 j.",
+      "text": "",
       "aliases": [
         "1x serce magii",
         "materiał",
@@ -3020,7 +3020,7 @@
         "Cena": "10 srebra",
         "Waga": "0,25 j."
       },
-      "text": "Cena: 10 srebra; Waga: 0,25 j.",
+      "text": "",
       "aliases": [
         "1x miedź",
         "materiał",
@@ -3042,7 +3042,7 @@
         "Cena": "25 srebra",
         "Waga": "0,25 j."
       },
-      "text": "Cena: 25 srebra; Waga: 0,25 j.",
+      "text": "",
       "aliases": [
         "1x żelazo",
         "materiał",
@@ -3064,7 +3064,7 @@
         "Cena": "8 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 8 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x korzeń ziemny",
         "materiał",
@@ -3086,7 +3086,7 @@
         "Cena": "12 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 12 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x zioło pokoju",
         "materiał",
@@ -3108,7 +3108,7 @@
         "Cena": "10 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 10 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x korzeń życiodajny",
         "materiał",
@@ -3130,7 +3130,7 @@
         "Cena": "8 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 8 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x dusichwast",
         "materiał",
@@ -3152,7 +3152,7 @@
         "Cena": "12 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 12 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x róg wrzośca",
         "materiał",
@@ -3174,7 +3174,7 @@
         "Cena": "15 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 15 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x sine ziele",
         "materiał",
@@ -3196,7 +3196,7 @@
         "Cena": "25 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 25 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x królewski mago-kwiat",
         "materiał",
@@ -3218,7 +3218,7 @@
         "Cena": "30 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 30 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x dziki żelazno-kwiat",
         "materiał",
@@ -3240,7 +3240,7 @@
         "Cena": "25 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 25 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x płatki marzeń",
         "materiał",
@@ -3262,7 +3262,7 @@
         "Cena": "35 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 35 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x felwzrost",
         "materiał",
@@ -3284,7 +3284,7 @@
         "Cena": "45 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 45 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x krew królów",
         "materiał",
@@ -3306,7 +3306,7 @@
         "Cena": "50 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 50 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x słoneczna trawa",
         "materiał",
@@ -3328,7 +3328,7 @@
         "Cena": "45 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 45 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x lisi kwiat",
         "materiał",
@@ -3350,7 +3350,7 @@
         "Cena": "55 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 55 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x złoty kolec",
         "materiał",
@@ -3372,7 +3372,7 @@
         "Cena": "30 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 30 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x czubek lodowy",
         "materiał",
@@ -3394,7 +3394,7 @@
         "Cena": "30 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 30 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x ognik kwiecisty",
         "materiał",
@@ -3416,7 +3416,7 @@
         "Cena": "30 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 30 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x fioletowy lotos",
         "materiał",
@@ -3438,7 +3438,7 @@
         "Cena": "25 srebra",
         "Waga": "0,05 j."
       },
-      "text": "Cena: 25 srebra; Waga: 0,05 j.",
+      "text": "",
       "aliases": [
         "1x duchowy grzyb",
         "materiał",
@@ -4358,25 +4358,26 @@
       ]
     },
     {
-      "id": "rule:suplement_wierzchowcow:slowa_kluczowe",
-      "kind": "rule",
-      "name": "Słowa kluczowe",
+      "id": "keyword:wierzchowiec",
+      "kind": "keyword",
+      "name": "Wierzchowiec",
       "page": 497,
-      "text": "Słowa kluczowe\nWierzchowiec\nWierzchowcem może zostać każda chętna istota o rozmiarze większym od jeźdźca. Wyjątkiem są postacie rozmiaru dużego, które mogą dosiadać duże wierzchowce. Warunkiem skutecznego dosiadania jakiejkolwiek istoty, jest posiadanie wykupionej umiejętności „Jeździectwo (1)”. Jeździec zawsze ma pełną kontrolę nad wierzchowcem i dzieli z nim inicjatywę, chyba że inaczej uzna mistrz gry. Wierzchowcem nie może zostać postać kontrolowana przez innego gracza."
+      "group": "Suplement wierzchowców – słowa kluczowe",
+      "text": "Wierzchowcem może zostać każda chętna istota o rozmiarze większym od jeźdźca. Wyjątkiem są postacie rozmiaru dużego, które mogą dosiadać duże wierzchowce. Warunkiem skutecznego dosiadania jakiejkolwiek istoty, jest posiadanie wykupionej umiejętności „Jeździectwo (1)”. Jeździec zawsze ma pełną kontrolę nad wierzchowcem i dzieli z nim inicjatywę, chyba że inaczej uzna mistrz gry. Wierzchowcem nie może zostać postać kontrolowana przez innego gracza."
     },
     {
       "id": "rule:spadanie_z_wierzchowca",
       "kind": "rule",
       "name": "Spadanie z wierzchowca",
       "page": 497,
-      "text": "Spadanie z wierzchowca\nWiele czynników może doprowadzić do sytuacji w której postać spada z wierzchowca. W takim momencie bohater może wykonać darmowy test na „Jeździectwo”. Sukces testu pozwala bezpiecznie wylądować na ziemi, na wybranym przez siebie polu obok wierzchowca (generuje ataki okazji). W\nprzypadku porażki lub niewykonania testu, jeździec spada obok konia w kierunku determinowanym przez rozpatrzenie rzutu kością d12, zgodnie z tarczą zegara (generuje ataki okazji). Upadek dodatkowo skutkuje otrzymaniem 1d4+1 obrażeń prawdziwych oraz powaleniem postaci."
+      "text": "Spadanie z wierzchowca\nWiele czynników może doprowadzić do sytuacji w której postać spada z wierzchowca. W takim momencie bohater może wykonać darmowy test na „Jeździectwo”. Sukces testu pozwala bezpiecznie wylądować na ziemi, na wybranym przez siebie polu obok wierzchowca (generuje ataki okazji). W przypadku porażki lub niewykonania testu, jeździec spada obok konia w kierunku determinowanym przez rozpatrzenie rzutu kością d12, zgodnie z tarczą zegara (generuje ataki okazji). Upadek dodatkowo skutkuje otrzymaniem 1d4+1 [[obrażeń prawdziwych|keyword:prawdziwe]] oraz powaleniem postaci."
     },
     {
       "id": "rule:panika",
       "kind": "rule",
       "name": "Panika",
       "page": 497,
-      "text": "Panika\nWierzchowiec na skutek niepowodzenia w teście na Odwagę, może zacząć uciekać w panice (Efekt:\n„Strach”). Przerażony wierzchowiec zaczyna uciekać natychmiast kiedy nadchodzi jego inicjatywa, nawet jeżeli dzieli ją z ujeżdżającą go postiacią. Jeździec spada z wierzchowca w momencie, kiedy przerażony wierzchowiec podejmuje pierwszy ruch. Szansa na bezpieczne lądowanie w takiej sytaucji, jest zmniejszona o 10."
+      "text": "Panika\nWierzchowiec na skutek niepowodzenia w teście na [[Odwagę|keyword:odwaga]], może zacząć uciekać w panice (Efekt:\n„Strach”). Przerażony wierzchowiec zaczyna uciekać natychmiast kiedy nadchodzi jego inicjatywa, nawet jeżeli dzieli ją z ujeżdżającą go postiacią. Jeździec spada z wierzchowca w momencie, kiedy przerażony wierzchowiec podejmuje pierwszy ruch. Szansa na bezpieczne lądowanie w takiej sytaucji, jest zmniejszona o 10."
     },
     {
       "id": "rule:wchodzenie_i_schodzenie_z_wierzchowca",
@@ -4425,7 +4426,7 @@
       "kind": "rule",
       "name": "Wierzchowiec otrzymuje obrażenia",
       "page": 498,
-      "text": "Wierzchowiec otrzymuje obrażenia\nZa każdym razem, kiedy wierzchowiec otrzymuje obrażenia, musi zdać test na Odwagę lub wpaść w panikę. Utrata przytomnności lub śmierć wierzchowca skutkuje spadnięciem jeźdźca, a test na bezpieczne lądowanie jest trudniejszy o 20."
+      "text": "Wierzchowiec otrzymuje obrażenia\nZa każdym razem, kiedy wierzchowiec otrzymuje obrażenia, musi zdać test na [[Odwagę|keyword:odwaga]] lub wpaść w panikę. Utrata przytomnności lub śmierć wierzchowca skutkuje spadnięciem jeźdźca, a test na bezpieczne lądowanie jest trudniejszy o 20."
     },
     {
       "id": "rule:przesuniecie_jezdzca_lub_wierzchowca",
@@ -4520,7 +4521,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Niebojowy (Duży)",
       "page": 501,
-      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1,5 złotych monet\nŻycie: 14\nAtak podstawowy: 1d8+1 [fizyczne], 30%\nZasięg ruchu: 4/-/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 20\nSzansa na Wytrzymałość: 30\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 40\nOdwaga: 35%\nUdźwig: 12 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n- Pociągowy: Może przekroczyć udźwig o max. 3\njednostki, jednak jego zasięgi ruchów zmniejszą się o 1 za każdą nadliczbową jednostkę.\nWS\n20\n\nBS\n10\n\nSTR\n32\n\nAGY\n40\n\nSTA\n28",
+      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1,5 złotych monet\nŻycie: 14\nAtak podstawowy: 1d8+1 [fizyczne], 30%\nZasięg ruchu: 4/-/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 20\nSzansa na Wytrzymałość: 30\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 40\nOdwaga: 35%\nUdźwig: 12 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n- Pociągowy: Może przekroczyć udźwig o max. 3 jednostki, jednak jego zasięgi ruchów zmniejszą się o 1 za każdą nadliczbową jednostkę.\nWS\n20\n\nBS\n10\n\nSTR\n32\n\nAGY\n40\n\nSTA\n28",
       "group": "WIERZCHOWCE"
     },
     {
@@ -4528,7 +4529,7 @@
       "kind": "creature",
       "name": "Wierzchowiec Bojowy (Duży)",
       "page": 501,
-      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 5 złotych monety\nŻycie: 18\nAtak podstawowy: 1d8+2 [fizyczne], 45%\nZasięg ruchu: 4/6/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 30\nOdwaga: 55%\nUdźwig: 11 j.\nNajcięższy pancerz: lekki\nEfekty pasywne:\n- Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\n- Pociągowy: Może przekroczyć udźwig o max. 3\njednostki, jednak jego prędkość zmniejsza się o 1\nza każdą nadliczbową jednostkę.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n40\n40\n32\n\nPrzykładowy wierzchowiec:\nKodo pakunkowy\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nRacicznik\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18",
+      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 5 złotych monety\nŻycie: 18\nAtak podstawowy: 1d8+2 [fizyczne], 45%\nZasięg ruchu: 4/6/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 30\nOdwaga: 55%\nUdźwig: 11 j.\nNajcięższy pancerz: lekki\nEfekty pasywne:\n- Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\n- Pociągowy: Może przekroczyć udźwig o max. 3 jednostki, jednak jego prędkość zmniejsza się o 1 za każdą nadliczbową jednostkę.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n40\n40\n32\n\nPrzykładowy wierzchowiec:\nKodo pakunkowy\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nRacicznik\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18",
       "group": "WIERZCHOWCE"
     },
     {

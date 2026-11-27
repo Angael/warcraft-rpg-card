@@ -153,3 +153,16 @@ export const plural = (n: number, forms: [string, string, string]) =>
 /** "12 poziomów", "1 pochodzenie", "3 zdolności". */
 export const countLabel = (kind: EntryKind, n: number) =>
   plural(n, KIND_FORMS[kind]);
+
+/** True when `href` (from entryHref) leads to the page at `pathname` with no in-page anchor, i.e. a no-op link. */
+export function isSamePageHref(href: string, pathname: string): boolean {
+  if (href.includes("#")) return false;
+  const dec = (p: string) => {
+    try {
+      return decodeURIComponent(p);
+    } catch {
+      return p;
+    }
+  };
+  return dec(href) === dec(pathname);
+}

@@ -1,18 +1,33 @@
 /**
  * Why: global quick find shell: Ctrl/Cmd+K (and "/") hotkey, the modal frame, and trigger buttons for the
- * sheet header / hub / wiki bar. The dialog body (search + handbook data) is lazy-loaded on first open.
+ * sheet header / hub / wiki bar. The search input lives here (eager, outside Suspense) so keystrokes typed right
+ * after Ctrl+K are never lost; the results body (search + handbook data) is lazy-loaded on first open.
+ * On phones the dialog is full screen and behaves like a route: it pushes a history entry, so the browser back
+ * button closes it, and shows an X instead of the Esc hint.
  * Use in: App (QuickFindHost once), chrome components (QuickFindTrigger).
  * Keep out: handbook imports. This file ships in the initial bundle.
  */
 import { Kbd, Loader, Modal, UnstyledButton } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { Search } from "lucide-react";
-import { Suspense, lazy, useEffect } from "react";
+import { Search, X } from "lucide-react";
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { useLocation } from "react-router";
 import { prefetchQuickFind, useQuickFindStore } from "../lib/quickFindStore";
 import s from "./QuickFind.module.css";
 
 const QuickFindDialog = lazy(() => import("./QuickFindDialog"));
+
+/** Keyboard handler the lazy results body registers for ↑/↓/Enter on the eager input. */
+export type QuickFindKeyHandler = (
+  event: React.KeyboardEvent<HTMLInputElement>,
+) => void;
 
 const isTypingTarget = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
@@ -46,6 +61,27 @@ export function QuickFindHost() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Phones: opening pushes a same-URL history entry (router state copied so react-router's index stays valid);
+  // back pops it and closes, while closing any other way pops our entry if it is still on top.
+  const pushedRef = useRef(false);
+  useEffect(() => {
+    if (!opened || !isMobile) return;
+    window.history.pushState({ ...window.history.state, quickFind: true }, "");
+    pushedRef.current = true;
+    const onPop = () => {
+      pushedRef.current = false;
+      close();
+    };
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      if (pushedRef.current && window.history.state?.quickFind) {
+        pushedRef.current = false;
+        window.history.back();
+      }
+    };
+  }, [opened, isMobile, close]);
+
   // Following a result (or any link) closes the dialog.
   // biome-ignore lint/correctness/useExhaustiveDependencies: location change is the trigger
   useEffect(() => {
@@ -66,6 +102,71 @@ export function QuickFindHost() {
       overlayProps={{ backgroundOpacity: 0.35, blur: 3 }}
       aria-label="Szukaj w podręczniku"
     >
+      {opened ? (
+        <QuickFindPanel
+          initialQuery={initialQuery}
+          onClose={close}
+          touch={Boolean(isMobile)}
+        />
+      ) : null}
+    </Modal>
+  );
+}
+
+function QuickFindPanel({
+  initialQuery,
+  onClose,
+  touch,
+}: {
+  initialQuery: string;
+  onClose: () => void;
+  touch: boolean;
+}) {
+  const [query, setQuery] = useState(initialQuery);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const keyHandlerRef = useRef<QuickFindKeyHandler | null>(null);
+
+  // Focus synchronously on mount so the first keystrokes after Ctrl+K land in the input.
+  useLayoutEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    input.focus();
+    const end = input.value.length;
+    input.setSelectionRange(end, end);
+  }, []);
+
+  return (
+    <div className={s.root}>
+      <div className={s.searchRow}>
+        <Search size={20} className={s.glyph} aria-hidden="true" />
+        <input
+          ref={inputRef}
+          data-autofocus
+          className={s.input}
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="quick-find-list"
+          aria-autocomplete="list"
+          placeholder="Szukaj zdolności, zasad, ras, tabel…"
+          value={query}
+          onChange={(e) => setQuery(e.currentTarget.value)}
+          onKeyDown={(e) => keyHandlerRef.current?.(e)}
+        />
+        {touch ? (
+          <button
+            type="button"
+            className={s.close}
+            onClick={onClose}
+            aria-label="Zamknij wyszukiwarkę"
+          >
+            <X size={20} />
+          </button>
+        ) : (
+          <button type="button" className={s.esc} onClick={onClose}>
+            Esc
+          </button>
+        )}
+      </div>
       <Suspense
         fallback={
           <div className={s.loading}>
@@ -73,11 +174,14 @@ export function QuickFindHost() {
           </div>
         }
       >
-        {opened ? (
-          <QuickFindDialog initialQuery={initialQuery} onClose={close} />
-        ) : null}
+        <QuickFindDialog
+          query={query}
+          inputRef={inputRef}
+          keyHandlerRef={keyHandlerRef}
+          onClose={onClose}
+        />
       </Suspense>
-    </Modal>
+    </div>
   );
 }
 
@@ -85,7 +189,7 @@ const isMac =
   typeof navigator !== "undefined" &&
   /Mac|iPhone|iPad/.test(navigator.platform);
 
-/** Input-looking button that opens quick find. `compact` shows only the icon + short label. */
+/** Input-looking button that opens quick find. `compact` renders an icon-only button. */
 export function QuickFindTrigger({
   compact,
   label = "Szukaj w podręczniku…",
@@ -107,7 +211,7 @@ export function QuickFindTrigger({
       aria-label="Szukaj w podręczniku (Ctrl+K)"
     >
       <Search size={16} className={s.triggerIcon} />
-      <span className={s.triggerLabel}>{compact ? "Szukaj" : label}</span>
+      {compact ? null : <span className={s.triggerLabel}>{label}</span>}
       {compact ? null : (
         <span className={s.triggerKbd}>
           <Kbd size="xs">{isMac ? "⌘" : "Ctrl"}</Kbd>

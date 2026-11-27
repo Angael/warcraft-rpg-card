@@ -85,6 +85,45 @@ export function breadcrumb(
   return out;
 }
 
+/**
+ * Breadcrumb ancestors with repeated labels removed: when a crumb has the same label as the one before it
+ * (kind "Słowa kluczowe" → section "Słowa kluczowe"), only the more specific one stays. `showKind` is false
+ * when the first ancestor repeats the kind label.
+ */
+export function crumbTrail(
+  index: HandbookIndex,
+  entry: HandbookEntry,
+  kindLabel: string,
+): { showKind: boolean; ancestors: HandbookEntry[] } {
+  const ancestors = breadcrumb(index, entry);
+  const label = (e: HandbookEntry) => normalizeName(entryTitle(index, e));
+  const kept = ancestors.filter(
+    (a, i) =>
+      i === ancestors.length - 1 || label(a) !== label(ancestors[i + 1]!),
+  );
+  const showKind = !kept[0] || label(kept[0]) !== normalizeName(kindLabel);
+  return { showKind, ancestors: kept };
+}
+
+/** Raw `group` sub-heading of an entry (keywords, creatures), if any. */
+export function groupOf(e: HandbookEntry): string | undefined {
+  return "group" in e && e.group ? e.group : undefined;
+}
+
+/**
+ * Display form of a `group` value: ALL-CAPS headings in sentence case, "Title (description)" split so the
+ * description can render muted. "GŁÓWNE (decydujące o rodzaju akcji)" → { title: "Główne", note: "decydujące…" }.
+ */
+export function groupLabel(group: string): { title: string; note?: string } {
+  const caps =
+    group === group.toLocaleUpperCase("pl") && /\p{L}{2}/u.test(group);
+  const text = caps
+    ? group.charAt(0) + group.slice(1).toLocaleLowerCase("pl")
+    : group;
+  const m = /^(.+?)\s*\(([^()]+)\)$/.exec(text);
+  return m ? { title: m[1]!, note: m[2]! } : { title: text };
+}
+
 /** Entries whose `refs` mention this id ("linked here"). Computed lazily and cached. */
 let backrefCache:
   | { index: HandbookIndex; map: Map<string, HandbookEntry[]> }
@@ -157,8 +196,15 @@ export function entryContext(
       if (get(e.parentId)) parts.push(get(e.parentId)!.name);
       break;
     case "creature":
-      if (e.group) parts.push(e.group);
+      if (e.group) parts.push(groupLabel(e.group).title);
       break;
+    case "keyword": {
+      const group = groupOf(e);
+      parts.push(
+        group ? groupLabel(group).title : (get(e.parentId)?.name ?? ""),
+      );
+      break;
+    }
     default:
       if (get(e.parentId)) parts.push(get(e.parentId)!.name);
   }

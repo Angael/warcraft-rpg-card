@@ -28,7 +28,7 @@
       "name": "Wojownik Sprawiedliwości",
       "page": 71,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:1",
-      "text": "obrażenia ataków podstawowych wymierzane wobec Nieumarłych, Demonów i Istot Pustki są zwiększone o 1/10 SPT. Dodatkowo, jeśli w czasie sesji zadałeś ostateczny cios przynajmniej jednemu z przeciwników któregoś z tych typów, otrzymujesz dodatkowo 20 Punktów Doświadczenia na jej koniec.",
+      "text": "obrażenia [[ataków podstawowych|keyword:atak_podstawowy]] wymierzane wobec Nieumarłych, Demonów i Istot Pustki są zwiększone o 1/10 SPT. Dodatkowo, jeśli w czasie sesji zadałeś ostateczny cios przynajmniej jednemu z przeciwników któregoś z tych typów, otrzymujesz dodatkowo 20 Punktów Doświadczenia na jej koniec.",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 1
     },
@@ -38,7 +38,7 @@
       "name": "Spowiednik",
       "page": 71,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:1",
-      "text": "Paladyn może uwalniać siebie lub innych od ciężaru spoczywającego na duszy. Za 10 Punktów Doświadczenia (spowiadanego) może obniżyć jego Szaleństwo o 4+1d4.",
+      "text": "Paladyn może uwalniać siebie lub innych od ciężaru spoczywającego na duszy. Za 10 Punktów Doświadczenia (spowiadanego) może obniżyć jego [[Szaleństwo|keyword:szalenstwo]] o 4+1d4.",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 1
     },
@@ -89,7 +89,7 @@
       "name": "Aura Czystości",
       "page": 71,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:4",
-      "text": "Szansa na sukces akcji ofensywnych każdego towarzysza Paladyna, który nie posiada punktów Szaleństwa, rośnie o 5.",
+      "text": "Szansa na sukces akcji ofensywnych każdego towarzysza Paladyna, który nie posiada punktów [[Szaleństwa|keyword:szalenstwo]], rośnie o 5.",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 4
     },
@@ -109,7 +109,7 @@
       "name": "Przyjaciel w Wierze",
       "page": 71,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:7",
-      "text": "kiedy jeden z twoich Sojuszników ma otrzymać punkty Szaleństwa, możesz obniżyć ilość otrzymanych przez niego punktów Szaleństwa o 1d4. Jest to darmowa reakcja, którą możesz wykonać raz na turę.",
+      "text": "kiedy jeden z twoich Sojuszników ma otrzymać punkty [[Szaleństwa|keyword:szalenstwo]], możesz obniżyć ilość otrzymanych przez niego punktów Szaleństwa o 1d4. Jest to darmowa reakcja, którą możesz wykonać raz na turę.",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 7
     },
@@ -140,7 +140,7 @@
       "name": "Wzór Cnót",
       "page": 71,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:11",
-      "text": "jeśli Paladyn nie posiada żadnych punktów Szaleństwa, szansa na sukces jego akcji wzrasta o 5, a jego szansa na trafienie krytyczne rośnie o 2%.",
+      "text": "jeśli Paladyn nie posiada żadnych punktów [[Szaleństwa|keyword:szalenstwo]], szansa na sukces jego akcji wzrasta o 5, a jego szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o 2%.",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 11
     },
@@ -150,7 +150,7 @@
       "name": "Ciężar Sprawiedliwości",
       "page": 71,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:11",
-      "text": "zmniejsza Pancerz o 1. Możesz używać jednocześnie broni dwuręcznej i tarczy. Trafienie wroga atakiem podstawowym lub szarżą (nawet jeśli atak został zniweczony reakcją), zwiększa twoją szansę na blok o 7 do początku twojej następnej tury.",
+      "text": "zmniejsza [[Pancerz|keyword:pancerz]] o 1. Możesz używać jednocześnie broni dwuręcznej i tarczy. Trafienie wroga [[atakiem podstawowym|keyword:atak_podstawowy]] lub szarżą (nawet jeśli atak został zniweczony reakcją), zwiększa twoją szansę na blok o 7 do początku twojej następnej tury.",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 11
     },
@@ -160,7 +160,7 @@
       "name": "Sprawiedliwość i Pomsta",
       "page": 71,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:11",
-      "text": "kiedy w promieniu 10j. umiera lub wygnany zostaje Nieumarły, Demon lub Istota Pustki, Paladyn regeneruje 1 punkt Energii. Szansa na trafienie krytyczne wobec powyższych typów istot rośnie o 5%.",
+      "text": "kiedy w promieniu 10j. umiera lub wygnany zostaje Nieumarły, Demon lub Istota Pustki, Paladyn regeneruje 1 punkt [[Energii|keyword:energia]]. Szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wobec powyższych typów istot rośnie o 5%.",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 11
     },
@@ -206,7 +206,7 @@
       "name": "Boska Zemsta",
       "page": 72,
       "parentId": "pathLevel:paladyn:rycerz_srebrnej_dloni:22",
-      "text": "zwiększa obrażenia zadawane przez twoje ataki podstawowe o 1. Szansa na sukces akcji przeciwko wszystkim Nieumarłym, Demonom i Istotom Pustki rośnie o 7. Kiedy zadajesz atak podstawowy Nieumarłemu, Istocie Pustki lub Demonowi, twoje rzuty na szansę o wartościach: 11, 22, 33, 44, 55, 66, 77 i 88 powodują możliwość zadania kolejnego ataku podstawowego jako akcji darmowej.",
+      "text": "zwiększa obrażenia zadawane przez twoje [[ataki podstawowe|keyword:atak_podstawowy]] o 1. Szansa na sukces akcji przeciwko wszystkim Nieumarłym, Demonom i Istotom Pustki rośnie o 7. Kiedy zadajesz atak podstawowy Nieumarłemu, Istocie Pustki lub Demonowi, twoje rzuty na szansę o wartościach: 11, 22, 33, 44, 55, 66, 77 i 88 powodują możliwość zadania kolejnego ataku podstawowego jako akcji darmowej.",
       "classPathId": "classPath:paladyn:rycerz_srebrnej_dloni",
       "level": 22
     },
@@ -260,7 +260,7 @@
       "name": "Spalanie Energii",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:1",
-      "text": "twoje ataki podstawowe niszczą 2 punkty Energii trafionemu celowi.",
+      "text": "twoje [[ataki podstawowe|keyword:atak_podstawowy]] niszczą 2 punkty [[Energii|keyword:energia]] trafionemu celowi.",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 1
     },
@@ -270,7 +270,7 @@
       "name": "Ochrona od Magii",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:1",
-      "text": "możesz zwiększyć Odporność na Magię celu w zasięgu do 8+1/10 SPT j. o wartość równą 1d4-1+1/15 INT. Efekt działa do początku kolejnej tury Paladyna. Czas rzucania tej akcji to 0,5 tury, jej koszt to 2 Energii, a szansa na sukces wynosi UM+10. Można użyć na sobie.",
+      "text": "możesz zwiększyć [[Odporność na Magię|keyword:odpornosc_na_magie]] celu w zasięgu do 8+1/10 SPT j. o wartość równą 1d4-1+1/15 INT. Efekt działa do początku kolejnej tury Paladyna. Czas rzucania tej akcji to 0,5 tury, jej koszt to 2 [[Energii|keyword:energia]], a szansa na sukces wynosi UM+10. Można użyć na sobie.",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 1
     },
@@ -301,7 +301,7 @@
       "name": "Rozproszenie Magii",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:4",
-      "text": "otrzymujesz zdolność „Oczyszczenie”. Umożliwia użycie zdolności na wrogu, co powoduje zadanie mu obrażeń prawdziwych o wartości uzdrowienia, jak również może (ocenia Mistrz Gry) powodować usunięcie z celu 1 pozytywnego efektu magicznego.",
+      "text": "otrzymujesz zdolność „Oczyszczenie”. Umożliwia użycie zdolności na wrogu, co powoduje zadanie mu [[obrażeń prawdziwych|keyword:prawdziwe]] o wartości uzdrowienia, jak również może (ocenia Mistrz Gry) powodować usunięcie z celu 1 pozytywnego efektu magicznego.",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 4
     },
@@ -342,7 +342,7 @@
       "name": "Tarcza Światła",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:9",
-      "text": "jeśli używasz tarczy, twoja szansa na blok rośnie o 1+1/15 INT. Zmniejsza koszt użycia „Ochrony od Magii” o 1 Energii.",
+      "text": "jeśli używasz tarczy, twoja szansa na blok rośnie o 1+1/15 INT. Zmniejsza koszt użycia „Ochrony od Magii” o 1 [[Energii|keyword:energia]].",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 9
     },
@@ -373,7 +373,7 @@
       "name": "Pocisk Spalenia Many",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:16",
-      "text": "możesz wysłać we wroga pocisk, który po trafieniu zada mu obrażenia prawdziwe o wartości 1d4+1/20 SPT i spali mu tyle samo Energii.",
+      "text": "możesz wysłać we wroga [[pocisk|keyword:pocisk]], który po trafieniu zada mu [[obrażenia prawdziwe|keyword:prawdziwe]] o wartości 1d4+1/20 SPT i spali mu tyle samo [[Energii|keyword:energia]].",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 16,
       "fields": {
@@ -391,7 +391,7 @@
       "name": "Błyskawiczna Ochrona przed Magią",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:16",
-      "text": "zwiększa Inteligencję (INT) Łamacza Zaklęć o 4. Kiedy twój atak podstawowy zada obrażenia wrogowi, możesz użyć jednorazowo „Ochrony od Magii” jako akcji darmowej.",
+      "text": "zwiększa Inteligencję (INT) Łamacza Zaklęć o 4. Kiedy twój [[atak podstawowy|keyword:atak_podstawowy]] zada obrażenia wrogowi, możesz użyć jednorazowo „Ochrony od Magii” jako akcji darmowej.",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 16
     },
@@ -412,7 +412,7 @@
       "name": "Nieprzenikniona Ochrona",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:22",
-      "text": "Łamacz Zaklęć zyskuje na stałe 1 punkt Odporności na Magię. Kiedy cel objęty „Ochroną od Magii” otrzymuje obrażenia prawdziwe od zdolności, liczą się one dla niego jako obrażenia przebijające.",
+      "text": "Łamacz Zaklęć zyskuje na stałe 1 punkt Odporności na Magię. Kiedy cel objęty „Ochroną od Magii” otrzymuje [[obrażenia prawdziwe|keyword:prawdziwe]] od zdolności, liczą się one dla niego jako [[obrażenia przebijające|keyword:przebijajace]].",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 22
     },
@@ -422,7 +422,7 @@
       "name": "Łamiąca Pieczęć",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:22",
-      "text": "gdy widoczny przez ciebie wróg w zasięgu 10+1/10 PER j. używa zdolności, której szansa na sukces liczona jest z UM, możesz jako reakcja próbować stłamsić magię w jego rękach, wykonując test przeciwstawny – twoje UM+30, przeciwko jego UM. W przypadku twojej przewagi stopni sukcesu, wróg zużywa całe zasoby oraz czas rzucania, jednak bez żadnego efektu. Jeśli osiągnąłeś przynajmniej 5 stopni sukcesu w tym teście, refundujesz reakcję, a cel otrzyma karę do UM o wysokości -20 na 3 tury. Reakcji można użyć raz na 5 tur, kosztem 4 Energii.",
+      "text": "gdy widoczny przez ciebie wróg w zasięgu 10+1/10 PER j. używa zdolności, której szansa na sukces liczona jest z UM, możesz jako reakcja próbować stłamsić magię w jego rękach, wykonując test przeciwstawny – twoje UM+30, przeciwko jego UM. W przypadku twojej przewagi stopni sukcesu, wróg zużywa całe zasoby oraz czas rzucania, jednak bez żadnego efektu. Jeśli osiągnąłeś przynajmniej 5 stopni sukcesu w tym teście, refundujesz reakcję, a cel otrzyma karę do UM o wysokości -20 na 3 tury. Reakcji można użyć raz na 5 tur, kosztem 4 [[Energii|keyword:energia]].",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 22
     },
@@ -432,7 +432,7 @@
       "name": "Kat Magów",
       "page": 73,
       "parentId": "pathLevel:paladyn:lamacz_zaklec:22",
-      "text": "atak podstawowy, który zadał obrażenia wrogowi (cel otrzymał przynajmniej 1 punkt obrażeń), wywołuje u niego rzut na „Koncentrację” - przy porażce, cel zostaje wyciszony na 1 turę. Jeśli atak wzmocniony był „Zakłócającym Ciosem”, szansa na sukces zdania tego testu na „Koncentrację” spada o 20 (cel nie wykonuje jednak osobnego rzutu dyktowanego „Zakłócającym Ciosem”).",
+      "text": "[[atak podstawowy|keyword:atak_podstawowy]], który zadał obrażenia wrogowi (cel otrzymał przynajmniej 1 punkt obrażeń), wywołuje u niego rzut na „Koncentrację” - przy porażce, cel zostaje wyciszony na 1 turę. Jeśli atak wzmocniony był „Zakłócającym Ciosem”, szansa na sukces zdania tego testu na „Koncentrację” spada o 20 (cel nie wykonuje jednak osobnego rzutu dyktowanego „Zakłócającym Ciosem”).",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
       "level": 22
     },
@@ -512,7 +512,7 @@
       "name": "Wewnętrzny Ogień",
       "page": 74,
       "parentId": "pathLevel:paladyn:kleryk_kuzni:4",
-      "text": "możesz wykorzystać pokłady swojej wewnętrznej siły, by przywrócić sobie część utraconej żywotności. Raz na godzinę, możesz jako darmową akcję przywrócić sobie 1d6+1/5 poziomu Życia.",
+      "text": "możesz wykorzystać pokłady swojej wewnętrznej siły, by przywrócić sobie część utraconej żywotności. Raz na godzinę, możesz jako darmową akcję przywrócić sobie 1d6+1/5 poziomu [[Życia|keyword:zycie]].",
       "classPathId": "classPath:paladyn:kleryk_kuzni",
       "level": 4
     },
@@ -553,7 +553,7 @@
       "name": "Święty Kuźni",
       "page": 74,
       "parentId": "pathLevel:paladyn:kleryk_kuzni:9",
-      "text": "jeśli trafiłeś atakiem lub strzałem podstawowym wroga, możesz rzucić na sojusznika [nie siebie] zdolność o czasie rzucania 1 tury jako akcję darmową. Może wystąpić raz na turę.",
+      "text": "jeśli trafiłeś atakiem lub [[strzałem podstawowym|keyword:strzal_podstawowy]] wroga, możesz rzucić na sojusznika [nie siebie] zdolność o czasie rzucania 1 tury jako akcję darmową. Może wystąpić raz na turę.",
       "classPathId": "classPath:paladyn:kleryk_kuzni",
       "level": 9
     },
@@ -563,7 +563,7 @@
       "name": "Roztapiające ataki",
       "page": 74,
       "parentId": "pathLevel:paladyn:kleryk_kuzni:9",
-      "text": "trafienia krytyczne ataków i strzałów podstawowych Kleryka zadają obrażenia prawdziwe. Zwiększa szansę na trafienie krytyczne Kleryka o 3%.",
+      "text": "[[trafienia krytyczne|keyword:trafienie_krytyczne]] ataków i strzałów podstawowych Kleryka zadają [[obrażenia prawdziwe|keyword:prawdziwe]]. Zwiększa szansę na trafienie krytyczne Kleryka o 3%.",
       "classPathId": "classPath:paladyn:kleryk_kuzni",
       "level": 9
     },
@@ -594,7 +594,7 @@
       "name": "Cierpliwość i Skupienie",
       "page": 74,
       "parentId": "pathLevel:paladyn:kleryk_kuzni:13",
-      "text": "kiedy zdajesz z sukcesem test na „Koncentrację”, regenerujesz 3 punkty Życia i 2 punkty Energii.",
+      "text": "kiedy zdajesz z sukcesem test na „Koncentrację”, regenerujesz 3 punkty [[Życia|keyword:zycie]] i 2 punkty [[Energii|keyword:energia]].",
       "classPathId": "classPath:paladyn:kleryk_kuzni",
       "level": 13
     },
@@ -685,7 +685,7 @@
       "name": "Dzielna Dusza",
       "page": 75,
       "parentId": "pathLevel:paladyn:sloncowierca:6",
-      "text": "zwiększa Odwagę Paladyna o 20. Zwiększasz odwagę sprzymierzeńców w promieniu 5+1/20 SPT j. o 5+1/20 SPT.",
+      "text": "zwiększa [[Odwagę|keyword:odwaga]] Paladyna o 20. Zwiększasz odwagę sprzymierzeńców w promieniu 5+1/20 SPT j. o 5+1/20 SPT.",
       "classPathId": "classPath:paladyn:sloncowierca",
       "level": 6
     },
@@ -695,7 +695,7 @@
       "name": "Świetliste Kodo",
       "page": 75,
       "parentId": "pathLevel:paladyn:sloncowierca:6",
-      "text": "zwiększa bonus do zasięgu zapewniany przez „Wierzchowca Krzyżowca” o +1/+2/+3. W czasie, kiedy przebywasz na wierzchowcu, twój Pancerz jest większy o 1.",
+      "text": "zwiększa bonus do zasięgu zapewniany przez „Wierzchowca Krzyżowca” o +1/+2/+3. W czasie, kiedy przebywasz na wierzchowcu, twój [[Pancerz|keyword:pancerz]] jest większy o 1.",
       "classPathId": "classPath:paladyn:sloncowierca",
       "level": 6
     },
@@ -716,7 +716,7 @@
       "name": "Obrońca Ludu",
       "page": 75,
       "parentId": "pathLevel:paladyn:sloncowierca:11",
-      "text": "kiedy zdolność „Obrońca Uciśnionych” jest aktywna, wszystkie zdolności leczące wyprowadzane na Ciebie zwiększą też dodatkowo twój Pancerz o 1 na okres 1 tury [nie kumuluje się]. Dodatkowo wydłuża czas działania „Obrońcy Uciśnionych” o 1 turę.",
+      "text": "kiedy zdolność „Obrońca Uciśnionych” jest aktywna, wszystkie zdolności leczące wyprowadzane na Ciebie zwiększą też dodatkowo twój [[Pancerz|keyword:pancerz]] o 1 na okres 1 tury [nie kumuluje się]. Dodatkowo wydłuża czas działania „Obrońcy Uciśnionych” o 1 turę.",
       "classPathId": "classPath:paladyn:sloncowierca",
       "level": 11
     },
@@ -756,7 +756,7 @@
       "name": "Słoneczny Wojownik",
       "page": 75,
       "parentId": "pathLevel:paladyn:sloncowierca:16",
-      "text": "kiedy Słońce spogląda na Ciebie z Niebios, twoja szansa na sukces wszystkich akcji rośnie o 6, a szansa na trafienie krytyczne wzrasta o 3%.",
+      "text": "kiedy Słońce spogląda na Ciebie z Niebios, twoja szansa na sukces wszystkich akcji rośnie o 6, a szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wzrasta o 3%.",
       "classPathId": "classPath:paladyn:sloncowierca",
       "level": 16
     },
@@ -787,7 +787,7 @@
       "name": "Strażnik Dnia",
       "page": 75,
       "parentId": "pathLevel:paladyn:sloncowierca:21",
-      "text": "kiedy stoisz w świetle dnia, twój Pancerz rośnie o 1, a obrażenia zadawane przez twoje zdolności rosną o 1/20 SPT.",
+      "text": "kiedy stoisz w świetle dnia, twój [[Pancerz|keyword:pancerz]] rośnie o 1, a obrażenia zadawane przez twoje zdolności rosną o 1/20 SPT.",
       "classPathId": "classPath:paladyn:sloncowierca",
       "level": 21
     },
@@ -797,7 +797,7 @@
       "name": "Słoneczny Ruch",
       "page": 75,
       "parentId": "pathLevel:paladyn:sloncowierca:21",
-      "text": "jeśli w turze przemieściłeś się o przynajmniej 6 j., na jej koniec, twoja szansa na trafienie krytyczne rośnie o 2%. Może się kumulować maksymalnie do 8%, na czas pojedynczej walki. Zwiększa Percepcję (PER) o 5.",
+      "text": "jeśli w turze przemieściłeś się o przynajmniej 6 j., na jej koniec, twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o 2%. Może się kumulować maksymalnie do 8%, na czas pojedynczej walki. Zwiększa Percepcję (PER) o 5.",
       "classPathId": "classPath:paladyn:sloncowierca",
       "level": 21
     },
@@ -827,7 +827,7 @@
       "name": "„Dar Naaru”",
       "page": 76,
       "parentId": "pathLevel:paladyn:obronca:1",
-      "text": "przywraca celowi w zasięgu 10 j. 1d6+2 Życia. Można użyć trzy razy na dzień, raz na 2 tury, jako darmowej, pewnej akcji „Inne”.",
+      "text": "przywraca celowi w zasięgu 10 j. 1d6+2 [[Życia|keyword:zycie]]. Można użyć trzy razy na dzień, raz na 2 tury, jako darmowej, pewnej akcji „Inne”.",
       "classPathId": "classPath:paladyn:obronca",
       "level": 1
     },
@@ -837,7 +837,7 @@
       "name": "„Gniew Naaru”",
       "page": 76,
       "parentId": "pathLevel:paladyn:obronca:1",
-      "text": "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych obrażeń przebijających. Można użyć trzy razy na dzień, raz na 2 tury, jako darmowej, pewnej akcji „Inne”.",
+      "text": "zadajesz celowi w zasięgu 10 j. 1d6+2 punktów natychmiastowych [[obrażeń przebijających|keyword:przebijajace]]. Można użyć trzy razy na dzień, raz na 2 tury, jako darmowej, pewnej akcji „Inne”.",
       "classPathId": "classPath:paladyn:obronca",
       "level": 1
     },
@@ -857,7 +857,7 @@
       "name": "Rycerz Naaru",
       "page": 76,
       "parentId": "pathLevel:paladyn:obronca:3",
-      "text": "po użyciu bonusu z 1-wszego poziomu ścieżki, wartość twojego Pancerza, obrażenia jakie zadajesz, jak również wartość leczenia jakie wyprowadzasz rosną o 1 do początku twojej najbliższej tury.",
+      "text": "po użyciu bonusu z 1-wszego poziomu ścieżki, wartość twojego [[Pancerza|keyword:pancerz]], obrażenia jakie zadajesz, jak również wartość leczenia jakie wyprowadzasz rosną o 1 do początku twojej najbliższej tury.",
       "classPathId": "classPath:paladyn:obronca",
       "level": 3
     },
@@ -898,7 +898,7 @@
       "name": "Światłość Moc okazała",
       "page": 76,
       "parentId": "pathLevel:paladyn:obronca:7",
-      "text": "użycie bonusu 1-wszego poziomu ścieżki, inspiruje twoich sojuszników. Ich pierwsza akcja ofensywna / leczenie w ich najbliższej turze zada lub przywróci o 1 punkt Życia więcej. Wartość dodatkowego uzdrowienia / obrażeń wzrasta o 2 na poziomie 14-tym.",
+      "text": "użycie bonusu 1-wszego poziomu ścieżki, inspiruje twoich sojuszników. Ich pierwsza akcja ofensywna / leczenie w ich najbliższej turze zada lub przywróci o 1 punkt [[Życia|keyword:zycie]] więcej. Wartość dodatkowego uzdrowienia / obrażeń wzrasta o 2 na poziomie 14-tym.",
       "classPathId": "classPath:paladyn:obronca",
       "level": 7
     },
@@ -908,7 +908,7 @@
       "name": "Prowadzące Światło",
       "page": 76,
       "parentId": "pathLevel:paladyn:obronca:7",
-      "text": "po użyciu bonusu 1-wszego poziomu, twoja szansa na sukces akcji ofensywnych i zdolności leczących rośnie o 10 do początku twojej najbliższej tury. Począwszy od poziomu 14-tego zapewnia również dodatkowe 2% szansy na trafienie krytyczne i szansa na sukces reakcji rośnie o 4.",
+      "text": "po użyciu bonusu 1-wszego poziomu, twoja szansa na sukces akcji ofensywnych i zdolności leczących rośnie o 10 do początku twojej najbliższej tury. Począwszy od poziomu 14-tego zapewnia również dodatkowe 2% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]] i szansa na sukces reakcji rośnie o 4.",
       "classPathId": "classPath:paladyn:obronca",
       "level": 7
     },
@@ -999,7 +999,7 @@
       "name": "Opieka Naaru",
       "page": 76,
       "parentId": "pathLevel:paladyn:obronca:22",
-      "text": "kiedy wartość Życia Paladyna spadnie poniżej 0, na koniec aktualnej kolejki inicjatywy pojawia się eteryczna forma Naaru i uzdrawia postać, ustawiając wartość jej życia na 10+1/10 SPT. Jeśli Paladyn jest martwy, zostaje wskrzeszony, a wartość Życia ustawiona jak wyżej. Czas odnowienia efektu zależy od Mistrza Gry i nie informuje on gracza o jego wyniku.",
+      "text": "kiedy wartość [[Życia|keyword:zycie]] Paladyna spadnie poniżej 0, na koniec aktualnej kolejki inicjatywy pojawia się eteryczna forma Naaru i uzdrawia postać, ustawiając wartość jej życia na 10+1/10 SPT. Jeśli Paladyn jest martwy, zostaje wskrzeszony, a wartość Życia ustawiona jak wyżej. Czas odnowienia efektu zależy od Mistrza Gry i nie informuje on gracza o jego wyniku.",
       "classPathId": "classPath:paladyn:obronca",
       "level": 22
     },
@@ -1059,7 +1059,7 @@
       "name": "Dziedzictwo Porządku",
       "page": 77,
       "parentId": "pathLevel:paladyn:smoczy_czempion:4",
-      "text": "zwiększa „Koncentrację”, Odwagę i Umiejętności Magiczne postaci o 5.",
+      "text": "zwiększa „Koncentrację”, [[Odwagę|keyword:odwaga]] i Umiejętności Magiczne postaci o 5.",
       "classPathId": "classPath:paladyn:smoczy_czempion",
       "level": 4
     },
@@ -1069,7 +1069,7 @@
       "name": "+2 Energii",
       "page": 77,
       "parentId": "pathLevel:paladyn:smoczy_czempion:4",
-      "text": "+2 Energii",
+      "text": "+2 [[Energii|keyword:energia]]",
       "classPathId": "classPath:paladyn:smoczy_czempion",
       "level": 4
     },
@@ -1090,7 +1090,7 @@
       "name": "Opiekun leża",
       "page": 77,
       "parentId": "pathLevel:paladyn:smoczy_czempion:7",
-      "text": "po użyciu z sukcesem akcji typu Zdolność, postać może dopłacić 2 punkty Kondycji, by uzyskać w tej turze dodatkowe 0,5 tury do zużycia na akcję typu Atak. „Cios Krzyżowca” liczyć się może jako akcja typu Inne.",
+      "text": "po użyciu z sukcesem akcji typu Zdolność, postać może dopłacić 2 punkty [[Kondycji|keyword:kondycja]], by uzyskać w tej turze dodatkowe 0,5 tury do zużycia na akcję typu Atak. „Cios Krzyżowca” liczyć się może jako akcja typu Inne.",
       "classPathId": "classPath:paladyn:smoczy_czempion",
       "level": 7
     },
@@ -1100,7 +1100,7 @@
       "name": "Łuskowana Egida",
       "page": 77,
       "parentId": "pathLevel:paladyn:smoczy_czempion:7",
-      "text": "sukces „Parady”, „bloku” lub „Wytrzymałości” zwiększa do końca najbliższej tury postaci jej Pancerz o 1 – kolejne aktywacje efektu w czasie tury nie zapewniają dodatkowego Pancerza, a zamiast tego zwiększają Odporność na Magię o 1 na ten sam okres czasu.",
+      "text": "sukces „Parady”, „bloku” lub „Wytrzymałości” zwiększa do końca najbliższej tury postaci jej [[Pancerz|keyword:pancerz]] o 1 – kolejne aktywacje efektu w czasie tury nie zapewniają dodatkowego Pancerza, a zamiast tego zwiększają [[Odporność na Magię|keyword:odpornosc_na_magie]] o 1 na ten sam okres czasu.",
       "classPathId": "classPath:paladyn:smoczy_czempion",
       "level": 7
     },
@@ -1141,7 +1141,7 @@
       "name": "Miecz Smoczych Rodów [„Cel Życia: Pomsta”]",
       "page": 77,
       "parentId": "pathLevel:paladyn:smoczy_czempion:10",
-      "text": "naliczanie bonusu do szansy na trafienie krytyczne z „Mocy Pomsty” zwiększa się do 2% za każde trafienie. Dodatkowo zwiększa limit tego efektu do maksymalnie 8%.",
+      "text": "naliczanie bonusu do szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]] z „Mocy Pomsty” zwiększa się do 2% za każde trafienie. Dodatkowo zwiększa limit tego efektu do maksymalnie 8%.",
       "classPathId": "classPath:paladyn:smoczy_czempion",
       "level": 10
     },
@@ -1162,7 +1162,7 @@
       "name": "Świadectwa zeszłych wojen",
       "page": 77,
       "parentId": "pathLevel:paladyn:smoczy_czempion:14",
-      "text": "zwiększa szansę na sukces ataku podstawowego 5, jak również trafienia krytyczne o 3% w walce przeciwko Żywiołakom, Smokom i Demonom.",
+      "text": "zwiększa szansę na sukces [[ataku podstawowego|keyword:atak_podstawowy]] 5, jak również [[trafienia krytyczne|keyword:trafienie_krytyczne]] o 3% w walce przeciwko Żywiołakom, Smokom i Demonom.",
       "classPathId": "classPath:paladyn:smoczy_czempion",
       "level": 14
     },
@@ -1198,7 +1198,7 @@
       "name": "Smocze Ołtarze",
       "page": 77,
       "parentId": "pathLevel:paladyn:smoczy_czempion:19",
-      "text": "odnajdź i złóż swoją przysięgę przed Aspektem lub innym odpowiednio potężnym smokiem (ocenia Mistrz Gry), by zwiększyć maksymalną Energię i Kondycję o 3, jak również uzyskać jeden z dwóch poniższych bonusów:\n- Zasłużony Sługa – twoja bliskość do smoczego rodzaju upodobania do niego twoje ciało. Otrzymujesz bonusy rasowe oraz upodabniasz się do jednej wybranej rasy Smoczych Służebników. Jeżeli już nim byłeś, otrzymujesz 3 PU oraz zwiększasz 2 wybrane cechy o 3.\n- Czempion Porozumienia – spływa na Ciebie część mocy wszystkich Aspektów. Zyskujesz 1 Smocze Błogosławieństwo postaci z każdego ze Smoczych Stad. Kiedy ma aktywować się efekt „Uderzenia Aspektu”, możesz wybrać by aktywować efekt innego Stada niż twoje główne (można aktywować efekt każdego z dodatkowych stad maksymalnie po 1 raz dziennie).",
+      "text": "odnajdź i złóż swoją przysięgę przed Aspektem lub innym odpowiednio potężnym smokiem (ocenia Mistrz Gry), by zwiększyć maksymalną [[Energię|keyword:energia]] i [[Kondycję|keyword:kondycja]] o 3, jak również uzyskać jeden z dwóch poniższych bonusów:\n- Zasłużony Sługa – twoja bliskość do smoczego rodzaju upodobania do niego twoje ciało. Otrzymujesz bonusy rasowe oraz upodabniasz się do jednej wybranej rasy Smoczych Służebników. Jeżeli już nim byłeś, otrzymujesz 3 PU oraz zwiększasz 2 wybrane cechy o 3.\n- Czempion Porozumienia – spływa na Ciebie część mocy wszystkich Aspektów. Zyskujesz 1 Smocze Błogosławieństwo postaci z każdego ze Smoczych Stad. Kiedy ma aktywować się efekt „Uderzenia Aspektu”, możesz wybrać by aktywować efekt innego Stada niż twoje główne (można aktywować efekt każdego z dodatkowych stad maksymalnie po 1 raz dziennie).",
       "classPathId": "classPath:paladyn:smoczy_czempion",
       "level": 19
     },
@@ -1267,7 +1267,7 @@
       "name": "Godzina Śmierci",
       "page": 78,
       "parentId": "pathLevel:paladyn:rycerz_smierci:6",
-      "text": "tracisz jedną zdolność rasową (według tabeli), lecz zyskujesz w zamian zdolność:\n- „Nieumarły Rycerz” – postać nie żyje. Kiedy obliczasz wartość swojego maksymalnego Życia wybierasz korzystniejszy z poniższych wzorów i podstawiasz nim wartość STA we wzorze na Życie – 2/3 STA + 1/2 SPT lub 2/3 STA + 1/2 STR. Wartość punktów Życia przywracanych Rycerzowi Śmierci przez inne postacie jest obniżona o 1 punkt.",
+      "text": "tracisz jedną zdolność rasową (według tabeli), lecz zyskujesz w zamian zdolność:\n- „Nieumarły Rycerz” – postać nie żyje. Kiedy obliczasz wartość swojego maksymalnego [[Życia|keyword:zycie]] wybierasz korzystniejszy z poniższych wzorów i podstawiasz nim wartość STA we wzorze na Życie – 2/3 STA + 1/2 SPT lub 2/3 STA + 1/2 STR. Wartość punktów Życia przywracanych Rycerzowi Śmierci przez inne postacie jest obniżona o 1 punkt.",
       "classPathId": "classPath:paladyn:rycerz_smierci",
       "level": 6
     },
@@ -1277,7 +1277,7 @@
       "name": "Spaczony Umysł",
       "page": 78,
       "parentId": "pathLevel:paladyn:rycerz_smierci:6",
-      "text": "twoje punkty Szaleństwa zostają ustawione na 33. Za każdym razem, kiedy wykonujesz od teraz test na Szaleństwo, rzucasz dodatkową kością (d100) i wybierasz korzystniejszy dla siebie wynik.",
+      "text": "twoje punkty [[Szaleństwa|keyword:szalenstwo]] zostają ustawione na 33. Za każdym razem, kiedy wykonujesz od teraz test na Szaleństwo, rzucasz dodatkową kością (d100) i wybierasz korzystniejszy dla siebie wynik.",
       "classPathId": "classPath:paladyn:rycerz_smierci",
       "level": 6
     },
@@ -1308,7 +1308,7 @@
       "name": "Moc Krwi",
       "page": 78,
       "parentId": "pathLevel:paladyn:rycerz_smierci:11",
-      "text": "zadanie wrogowi obrażeń atakiem podstawowym przywraca Ci 2 punkty Życia (efekt aktywuje się maksymalnie raz na turę). Zwiększa szansę na trafienie krytyczne o 4%.",
+      "text": "zadanie wrogowi obrażeń [[atakiem podstawowym|keyword:atak_podstawowy]] przywraca Ci 2 punkty [[Życia|keyword:zycie]] (efekt aktywuje się maksymalnie raz na turę). Zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] o 4%.",
       "classPathId": "classPath:paladyn:rycerz_smierci",
       "level": 11
     },
@@ -1349,7 +1349,7 @@
       "name": "Runa Popielnego Lodowca",
       "page": 78,
       "parentId": "pathLevel:paladyn:rycerz_smierci:16",
-      "text": "możesz zużyć 1 punkt Energii, by móc wykonać nadliczbową akcję reakcji. Można użyć 1/20 STA razy na godzinę.",
+      "text": "możesz zużyć 1 punkt [[Energii|keyword:energia]], by móc wykonać nadliczbową [[akcję reakcji|keyword:reakcja]]. Można użyć 1/20 STA razy na godzinę.",
       "classPathId": "classPath:paladyn:rycerz_smierci",
       "level": 16
     },
@@ -1359,7 +1359,7 @@
       "name": "Runa Upadłego Krzyżowca",
       "page": 78,
       "parentId": "pathLevel:paladyn:rycerz_smierci:16",
-      "text": "po rzuceniu z sukcesem „Ciosu Krzyżowca”, możesz zwiększyć wartość jego bonusu do obrażeń o 1, jak również swoją Odporność na Magię o 1 (do początku następnej tury). Efekt nie kumuluje się. Można użyć 1/15 STR razy na godzinę.",
+      "text": "po rzuceniu z sukcesem „Ciosu Krzyżowca”, możesz zwiększyć wartość jego bonusu do obrażeń o 1, jak również swoją [[Odporność na Magię|keyword:odpornosc_na_magie]] o 1 (do początku następnej tury). Efekt nie kumuluje się. Można użyć 1/15 STR razy na godzinę.",
       "classPathId": "classPath:paladyn:rycerz_smierci",
       "level": 16
     },
@@ -1369,7 +1369,7 @@
       "name": "Runa Antymagiczna",
       "page": 78,
       "parentId": "pathLevel:paladyn:rycerz_smierci:16",
-      "text": "kiedy istota w zasięgu do 10 j. rzuci zdolność „natychmiastową” lub „pocisk”, możesz zmienić jej cel na siebie (stać się centrum obszaru dla zdolności obszarowych). Można użyć 1/15 SPT razy na godzinę.",
+      "text": "kiedy istota w zasięgu do 10 j. rzuci zdolność „natychmiastową” lub „pocisk”, możesz zmienić jej cel na siebie (stać się centrum obszaru dla zdolności [[obszarowych|keyword:obszarowe_x]]). Można użyć 1/15 SPT razy na godzinę.",
       "classPathId": "classPath:paladyn:rycerz_smierci",
       "level": 16
     },
@@ -1400,7 +1400,7 @@
       "name": "Obieg Mocy",
       "page": 78,
       "parentId": "pathLevel:paladyn:rycerz_smierci:22",
-      "text": "kiedy otrzymujesz obrażenia z ręki wroga, generujesz 1 punkt Energii Runicznej (maksymalnie do 2 razy na turę). Zwiększa obrażenia ataków podstawowych o 1.",
+      "text": "kiedy otrzymujesz obrażenia z ręki wroga, generujesz 1 punkt [[Energii|keyword:energia]] Runicznej (maksymalnie do 2 razy na turę). Zwiększa obrażenia [[ataków podstawowych|keyword:atak_podstawowy]] o 1.",
       "classPathId": "classPath:paladyn:rycerz_smierci",
       "level": 22
     },
@@ -1439,7 +1439,7 @@
       "name": "Dotyk światła",
       "page": 79,
       "parentId": "pathLevel:paladyn:tarczownik:1",
-      "text": "zasięg wszystkich zdolności z Księgi Światła zmniejsza się do „dotyk”, a ich koszt spada o 1 punkt Energii.",
+      "text": "zasięg wszystkich zdolności z Księgi Światła zmniejsza się do „dotyk”, a ich koszt spada o 1 punkt [[Energii|keyword:energia]].",
       "classPathId": "classPath:paladyn:tarczownik",
       "level": 1
     },
@@ -1480,7 +1480,7 @@
       "name": "+1 PU, +10 Odwagi",
       "page": 79,
       "parentId": "pathLevel:paladyn:tarczownik:6",
-      "text": "+1 PU, +10 Odwagi",
+      "text": "+1 PU, +10 [[Odwagi|keyword:odwaga]]",
       "classPathId": "classPath:paladyn:tarczownik",
       "level": 6
     },
@@ -1511,7 +1511,7 @@
       "name": "Zakaz agresji",
       "page": 79,
       "parentId": "pathLevel:paladyn:tarczownik:11",
-      "text": "zwiększa liczbę akcji reakcji otrzymanych za akcję defensywną o 1, ale po użyciu jej nie możesz wykonywać w najbliższej turze akcji ofensywnych. Permanentnie uniemożliwia wykonywanie ataków okazji.",
+      "text": "zwiększa liczbę [[akcji reakcji|keyword:reakcja]] otrzymanych za akcję defensywną o 1, ale po użyciu jej nie możesz wykonywać w najbliższej turze akcji ofensywnych. Permanentnie uniemożliwia wykonywanie ataków okazji.",
       "classPathId": "classPath:paladyn:tarczownik",
       "level": 11
     },
@@ -1531,7 +1531,7 @@
       "name": "Inspirująca Osłona",
       "page": 79,
       "parentId": "pathLevel:paladyn:tarczownik:11",
-      "text": "sukces „bloku” zwiększa szansę na sukces kolejnego ataku podstawowego o 15, a obrażenia jakie zada o 1/15 WS.",
+      "text": "sukces „bloku” zwiększa szansę na sukces kolejnego [[ataku podstawowego|keyword:atak_podstawowy]] o 15, a obrażenia jakie zada o 1/15 WS.",
       "classPathId": "classPath:paladyn:tarczownik",
       "level": 11
     },
@@ -1552,7 +1552,7 @@
       "name": "Piękna walka",
       "page": 79,
       "parentId": "pathLevel:paladyn:tarczownik:17",
-      "text": "zwiększa szansę na zdanie testów na Odwagę wszystkich towarzyszy w zasięgu 10 j. o 30. Efekt działa tylko, jeśli Paladyn jest związany z przeciwnikiem w zwarciu.",
+      "text": "zwiększa szansę na zdanie testów na [[Odwagę|keyword:odwaga]] wszystkich towarzyszy w zasięgu 10 j. o 30. Efekt działa tylko, jeśli Paladyn jest związany z przeciwnikiem w zwarciu.",
       "classPathId": "classPath:paladyn:tarczownik",
       "level": 17
     },
@@ -1562,7 +1562,7 @@
       "name": "Mobilna forteca",
       "page": 79,
       "parentId": "pathLevel:paladyn:tarczownik:17",
-      "text": "jeżeli ruszyłeś się o co najmniej 6 j., twój Pancerz wzrasta o 1 do początku twojej następnej tury.",
+      "text": "jeżeli ruszyłeś się o co najmniej 6 j., twój [[Pancerz|keyword:pancerz]] wzrasta o 1 do początku twojej następnej tury.",
       "classPathId": "classPath:paladyn:tarczownik",
       "level": 17
     },
@@ -1583,7 +1583,7 @@
       "name": "Nieugięta wola",
       "page": 79,
       "parentId": "pathLevel:paladyn:tarczownik:23",
-      "text": "Paladyn staje się odporny na Strach. Dystans o jaki Tarczownik zostaje przemieszczony przez wrogów zmniejsza się o połowę.",
+      "text": "Paladyn staje się odporny na [[Strach|keyword:strach_x]]. Dystans o jaki Tarczownik zostaje przemieszczony przez wrogów zmniejsza się o połowę.",
       "classPathId": "classPath:paladyn:tarczownik",
       "level": 23
     },
@@ -1593,7 +1593,7 @@
       "name": "Taran Tarczy",
       "page": 79,
       "parentId": "pathLevel:paladyn:tarczownik:23",
-      "text": "jeśli szarża Tarczownika trafi w przeciwnika, szansa na trafienie w owego przeciwnika przez Ciebie i twoich sojuszników wzrasta o 15 do początku twojej kolejnej tury.",
+      "text": "jeśli [[szarża|keyword:ruch_szarza_bieg]] Tarczownika trafi w przeciwnika, szansa na trafienie w owego przeciwnika przez Ciebie i twoich sojuszników wzrasta o 15 do początku twojej kolejnej tury.",
       "classPathId": "classPath:paladyn:tarczownik",
       "level": 23
     }

@@ -43,7 +43,7 @@
       "kind": "rule",
       "name": "4. Istoty Kręgu Bohaterskiego",
       "page": 557,
-      "text": "Krąg ten obejmuje istoty o poziomie zbliżonym do Bohatera w okolicach poziomu 15-tego. Sam oczywiście może stanowić znaczące wyzwanie dla niskopoziomowych postaci. Stworzenia na tym poziomie są stosunkowo rzadko spotykane, stanowiąc poważne kłopoty dla zawodowych żołnierzy. Do starcia z nimi potrzeba prawdziwych Bohaterów."
+      "text": "Krąg ten obejmuje istoty o poziomie zbliżonym do Bohatera w okolicach poziomu 15-tego. Sam oczywiście może stanowić znaczące wyzwanie dla niskopoziomowych postaci. Stworzenia na tym poziomie są stosunkowo rzadko spotykane, stanowiąc poważne kłopoty dla zawodowych żołnierzy. Do starcia z nimi potrzeba [[prawdziwych|keyword:prawdziwe]] Bohaterów."
     },
     {
       "id": "rule:bestie_epickie",
@@ -80,7 +80,7 @@
       "page": 558,
       "group": "1. Bestie poziomu pospolitego",
       "size": "średnia",
-      "text": "Sztuka Przetrwania (3) [40%], Spostrzegawczość (1), Ukrycie [1], Pływanie (1) [30%]",
+      "text": "Sztuka Przetrwania (3) [40%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] [1], [[Pływanie|skill:plywanie]] (1) [30%]",
       "stats": {
         "WS": "22",
         "STR": "20",
@@ -123,7 +123,7 @@
       "page": 559,
       "group": "1. Bestie poziomu pospolitego",
       "size": "mała",
-      "text": "Sztuka Przetrwania (2) [34%], Spostrzegawczość (1), Ukrycie [1]\nLot – Kruk może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Kruk może wykonywać reakcje w czasie lotu – szansa na sukces Parady i Uniku w jego trakcie rośnie o 5.",
+      "text": "Sztuka Przetrwania (2) [34%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] [1]\nLot – Kruk może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Kruk może wykonywać reakcje w czasie lotu – szansa na sukces [[Parady|skill:parada]] i [[Uniku|skill:unik]] w jego trakcie rośnie o 5.",
       "stats": {
         "WS": "20",
         "BS": "15",
@@ -163,7 +163,7 @@
       "page": 559,
       "group": "1. Bestie poziomu pospolitego",
       "size": "średnia",
-      "text": "Sztuka Przetrwania (1) [35%], Spostrzegawczość (1), Koncentracja (1), Pływanie (1) [35%]",
+      "text": "Sztuka Przetrwania (1) [35%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Koncentracja|skill:koncentracja]] (1), [[Pływanie|skill:plywanie]] (1) [35%]",
       "stats": {
         "WS": "26",
         "STR": "30",
@@ -191,7 +191,7 @@
       "actions": [
         {
           "name": "Masywny (pasywna)",
-          "text": "wykonując akcję „Szarża”, Mastiff ma +7% szansy na trafienie krytyczne. Trafienie krytyczne Szarży wywołuje u celu test na Ogłuszenie (-10)."
+          "text": "wykonując akcję „Szarża”, Mastiff ma +7% szansy na trafienie krytyczne. Trafienie krytyczne Szarży wywołuje u celu test na [[Ogłuszenie|keyword:ogluszenie_x]] (-10)."
         },
         {
           "name": "Atak podstawowy (szczęka)",
@@ -206,7 +206,7 @@
       "page": 559,
       "group": "1. Bestie poziomu pospolitego",
       "size": "średnia",
-      "text": "Sztuka Przetrwania (3) [40%], Ukrycie [1], Pływanie (1) [30%], Parada (1)",
+      "text": "Sztuka Przetrwania (3) [40%], [[Ukrycie|skill:ukrycie]] [1], [[Pływanie|skill:plywanie]] (1) [30%], [[Parada|skill:parada]] (1)",
       "stats": {
         "WS": "26",
         "STR": "20",
@@ -249,7 +249,7 @@
       "page": 560,
       "group": "2. Bestie poziomu awanturniczego",
       "size": "średnia",
-      "text": "Sztuka Przetrwania (3) [50%], Parada (1), Ukrycie (2)",
+      "text": "Sztuka Przetrwania (3) [50%], [[Parada|skill:parada]] (1), [[Ukrycie|skill:ukrycie]] (2)",
       "stats": {
         "WS": "30",
         "STR": "20",
@@ -320,7 +320,7 @@
         },
         {
           "name": "Zabójca (pasywna)",
-          "text": "akcja ofensywna wykonana z ukrycia zada pewne trafienie krytyczne."
+          "text": "akcja ofensywna wykonana z [[ukrycia|skill:ukrycie]] zada pewne trafienie krytyczne."
         },
         {
           "name": "Stworzenie Nocne (pasywna)",
@@ -333,14 +333,14 @@
       "kind": "rule",
       "name": "Rozdział Ii: Nieumarli",
       "page": 564,
-      "text": "Ożywione przez magie szczątki istot żywych od tysiącleci są znane na całym Azeroth, jednak dopiero po powstaniu Plagi stały się znaczącym zagrożeniem. Zwłoki ożywiane być mogą przez Nekromantów, moce Demoniczne czy starożytne klątwy.\n\nNiektórzy Nieumarli posiadają wolną wolę, jednak znacząca większość jest poddana woli swego stwórcy."
+      "text": "Ożywione przez magie szczątki istot żywych od tysiącleci są znane na całym Azeroth, jednak dopiero po powstaniu Plagi stały się znaczącym zagrożeniem. Zwłoki ożywiane być mogą przez Nekromantów, moce Demoniczne czy starożytne [[klątwy|keyword:klatwa_x]].\n\nNiektórzy Nieumarli posiadają wolną wolę, jednak znacząca większość jest poddana woli swego stwórcy."
     },
     {
       "id": "rule:zdolnosci_nieumarlych",
       "kind": "rule",
       "name": "Zdolności należne wszystkim Nieumarłym potworom",
       "page": 564,
-      "text": "Odporność na Strach – istota nie umarła nie posiada Odwagi. Jest zamiast tego całkowicie odporna na efekty typu „Strach”.\n\nOdporność na Zmęczenie – Nieumarli nie posiadają Kondycji. Nie mogą wykonywać akcji „Bieg”, a ich akcja „Szarża” może być użyta nie częściej niż raz na 2 tury.\n\nUmarli – istota Nieumarła nie traci przytomności przy osiągnięciu 0 punktów Życia, a zamiast tego rozpada się.\n\nIstota nie musi spać, jeść ani oddychać."
+      "text": "Odporność na [[Strach|keyword:strach_x]] – istota nie umarła nie posiada Odwagi. Jest zamiast tego całkowicie odporna na efekty typu „Strach”.\n\nOdporność na Zmęczenie – Nieumarli nie posiadają Kondycji. Nie mogą wykonywać akcji „Bieg”, a ich akcja „Szarża” może być użyta nie częściej niż raz na 2 tury.\n\nUmarli – istota Nieumarła nie traci przytomności przy osiągnięciu 0 punktów Życia, a zamiast tego rozpada się.\n\nIstota nie musi spać, jeść ani oddychać."
     },
     {
       "id": "creature:cien",
@@ -349,7 +349,7 @@
       "page": 565,
       "group": "1. Nieumarli poziomu pospolitego",
       "size": "średnia",
-      "text": "Sztuka Przetrwania (2) [34%], Spostrzegawczość (1), Ukrycie [3], Wyczucie Aury (1) [32%]\nNiewidzialność – Cień może stać się magicznie niewidzialny. Akcja ta zajmuje 0,5 tury [musi wykonać rzut na Ukrycie + 10], Oczy Pana Umarłych – istota, która przywołała Cienia może połączyć się z jego jaźnią. Widzi ona jego oczami i może wykonywać nim ruchy. Połączenie może być utrzymane na odległość do 10 kilometrów. Kiedy Nekromanta kieruje bezpośrednio Cieniem, nie może robić innych czynności. Cień rozumie proste polecenia, a jeśli natrafi na swój cel, może sam telepatycznie informować mistrza.",
+      "text": "Sztuka Przetrwania (2) [34%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] [3], Wyczucie Aury (1) [32%]\nNiewidzialność – Cień może stać się magicznie niewidzialny. Akcja ta zajmuje 0,5 tury [musi wykonać rzut na [[Ukrycie|skill:ukrycie]] + 10], Oczy Pana Umarłych – istota, która przywołała Cienia może połączyć się z jego jaźnią. Widzi ona jego oczami i może wykonywać nim ruchy. Połączenie może być utrzymane na odległość do 10 kilometrów. Kiedy Nekromanta kieruje bezpośrednio Cieniem, nie może robić innych czynności. Cień rozumie proste polecenia, a jeśli natrafi na swój cel, może sam telepatycznie informować mistrza.",
       "stats": {
         "WS": "20",
         "BS": "15",
@@ -378,7 +378,7 @@
       "actions": [
         {
           "name": "Atak podstawowy (niematerialny dotyk)",
-          "text": "1d4 obrażeń przebijających (30%)"
+          "text": "1d4 obrażeń [[przebijających|keyword:przebijajace]] (30%)"
         }
       ]
     },
@@ -389,7 +389,7 @@
       "page": 565,
       "group": "1. Nieumarli poziomu pospolitego",
       "size": "średnia",
-      "text": "Sztuka Przetrwania (1) [30%], Spostrzegawczość (1), Parada (1), Pływanie (1) [34%], Atletyka & Akrobatyka (1) [38%/40%]",
+      "text": "Sztuka Przetrwania (1) [30%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Parada|skill:parada]] (1), [[Pływanie|skill:plywanie]] (1) [34%], [[Atletyka|skill:atletyka]] & Akrobatyka (1) [38%/40%]",
       "stats": {
         "WS": "30",
         "STR": "28",
@@ -436,7 +436,7 @@
       "page": 566,
       "group": "1. Nieumarli poziomu pospolitego",
       "size": "średnia",
-      "text": "Sztuka Przetrwania (1) [30%], Spostrzegawczość (1), Pływanie (1) [34%], Atletyka & Akrobatyka (1) [30%/50%], Ukrycie (1), Unik (1)",
+      "text": "Sztuka Przetrwania (1) [30%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Pływanie|skill:plywanie]] (1) [34%], [[Atletyka|skill:atletyka]] & Akrobatyka (1) [30%/50%], [[Ukrycie|skill:ukrycie]] (1), [[Unik|skill:unik]] (1)",
       "stats": {
         "WS": "30",
         "STR": "20",
@@ -483,7 +483,7 @@
       "page": 566,
       "group": "1. Nieumarli poziomu pospolitego",
       "size": "średnia",
-      "text": "Atletyka & Akrobatyka (1) [30%/50%], Koncentracja (2)",
+      "text": "[[Atletyka|skill:atletyka]] & Akrobatyka (1) [30%/50%], [[Koncentracja|skill:koncentracja]] (2)",
       "stats": {
         "WS": "30",
         "STR": "32",
@@ -562,7 +562,7 @@
         },
         {
           "name": "Nosiciel Plagi (pasywne)",
-          "text": "trafienie krytyczne zadaje dodatkowo celowi 1d4 obrażeń prawdziwych [Cień]. W momencie śmierci, istota uwalnia chmurę toksyn – wszystkie istoty na obszarze rozbłysku otrzymują 2d4 prawdziwych obrażeń natychmiastowych."
+          "text": "trafienie krytyczne zadaje dodatkowo celowi 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Cień]. W momencie śmierci, istota uwalnia chmurę toksyn – wszystkie istoty na obszarze rozbłysku otrzymują 2d4 [[prawdziwych|keyword:prawdziwe]] obrażeń natychmiastowych."
         },
         {
           "name": "Sterta Kości (pasywna)",
@@ -610,11 +610,11 @@
         },
         {
           "name": "Strzał podstawowy (kościany pocisk)",
-          "text": "1d6+2 obrażeń (50%, zasięg 10 j.). Ten strzał zadaje Kościanemu Golemowi 1 punkt obrażeń prawdziwych."
+          "text": "1d6+2 obrażeń (50%, zasięg 10 j.). Ten strzał zadaje Kościanemu Golemowi 1 punkt obrażeń [[prawdziwych|keyword:prawdziwe]]."
         },
         {
           "name": "Tornado Kości (aktywna)",
-          "text": "Kościany Golem może zadać sobie 4 punkty obrazeń prawdziwych i stworzyć z części kości wir wokół siebie. Każda istota na obszarze rozbłysku wokół Golema otrzymuje 1d4+1 obrażeń prawdziwych na koniec tury Golema, a Golem zyskuje 15% szansy na blok. Tornado utrzumuje się przez 3 tury i przemieszcza się wraz z Golemem. Można użyć raz na 10 tur.",
+          "text": "Kościany Golem może zadać sobie 4 punkty obrazeń [[prawdziwych|keyword:prawdziwe]] i stworzyć z części kości wir wokół siebie. Każda istota na obszarze rozbłysku wokół Golema otrzymuje 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]] na koniec tury Golema, a Golem zyskuje 15% szansy na blok. Tornado utrzumuje się przez 3 tury i przemieszcza się wraz z Golemem. Można użyć raz na 10 tur.",
           "fields": {
             "Szansa": "pewne, Czas rzucania: 0,5 tury"
           }
@@ -628,7 +628,7 @@
       "page": 568,
       "group": "2. Nieumarli poziomu awanturniczego",
       "size": "średnia",
-      "text": "Wyczucie Aury (1) [45%], Unik (1), Spostrzegawczość (1), Ukrycie (2), Koncentracja (2)\nOdporność na: Spowolnienie, Spętanie\nEteryczny – istota może przenikać przez ściany. Będąc w nich, nie widzi co jest po przeciwnej stronie i nie może wykonywać żadnych innych akcji. Istota nie może zakończyć tury w ścianie [otrzymuje 1d4 obrażeń prawdziwych].\nPocisk Śmierci (pocisk) – potężny pocisk energii śmierci, który wyrywa Życie z celu. Zadaje 1d10+3 obrażeń przy trafieniu. .\n- -10 na sukces akcji ofensywnych i umiejętności podstawowych\n- -2 do pierwszych obrażeń, jakie istota zada w ciągu swojej tury „Klątwą” objęty może być na raz maksymalnie jeden cel. Klątwa utrzymuje się maksymalnie 10 tur, jednak kolejne akcje ofensywne w ten sam cel mogą ją przedłużyć.",
+      "text": "Wyczucie Aury (1) [45%], [[Unik|skill:unik]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] (2), [[Koncentracja|skill:koncentracja]] (2)\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]\nEteryczny – istota może przenikać przez ściany. Będąc w nich, nie widzi co jest po przeciwnej stronie i nie może wykonywać żadnych innych akcji. Istota nie może zakończyć tury w ścianie [otrzymuje 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]]].",
       "stats": {
         "WS": "30",
         "STR": "10",
@@ -656,18 +656,24 @@
       "actions": [
         {
           "name": "Atak podstawowy (dotyk śmierci)",
-          "text": "1d6 obrażeń przebijających (40%)"
+          "text": "1d6 obrażeń [[przebijających|keyword:przebijajace]] (40%)"
+        },
+        {
+          "name": "Pocisk Śmierci (pocisk)",
+          "text": "potężny pocisk energii śmierci, który wyrywa Życie z celu. Zadaje 1d10+3 obrażeń przy trafieniu.",
+          "fields": {
+            "Szansa na sukces": "65%",
+            "Czas rzucania": "0,5 tury",
+            "Zasięg": "10 j."
+          }
         },
         {
           "name": "Klątwa (aktywna)",
-          "text": "kiedy Banshee trafia Atakiem podstawowym lub Pociskiem Śmierci cel i zadaje mu obrażenia [odbył się rzut na obrażenia, bez znaczenia czy przebił on wartość pancerz i odporności na magię], może rzucić na ten cel „Klątwę” (akcja darmowa, pewna). Cel zyskuje następujące kary:"
+          "text": "kiedy Banshee trafia Atakiem podstawowym lub Pociskiem Śmierci cel i zadaje mu obrażenia [odbył się rzut na obrażenia, bez znaczenia czy przebił on wartość pancerz i odporności na magię], może rzucić na ten cel „[[Klątwę|keyword:klatwa_x]]” (akcja darmowa, pewna). Cel zyskuje następujące kary:\n- -10 na sukces akcji ofensywnych i umiejętności podstawowych\n- -2 do pierwszych obrażeń, jakie istota zada w ciągu swojej tury\n\n„[[Klątwą|keyword:klatwa_x]]” objęty może być na raz maksymalnie jeden cel. [[Klątwa|keyword:klatwa_x]] utrzymuje się maksymalnie 10 tur, jednak kolejne akcje ofensywne w ten sam cel mogą ją przedłużyć."
         },
         {
           "name": "Krzyk Banshee (aktywna)",
-          "text": "Banshee wydaje przeraźliwy Krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymują 1d4 obrażeń prawdziwych (natychmiastowych), a ich szansa na sukces kolejnej akcji spada o 15. Można użyć raz na godzinę, jako darmową, pewną akcję [Inne].",
-          "fields": {
-            "Szansa na sukces": "65%, Czas rzucania: 0,5 tury, Zasięg: 10 j"
-          }
+          "text": "Banshee wydaje przeraźliwy Krzyk. Wszyscy wrogowie w promieniu 10 j. otrzymują 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] (natychmiastowych), a ich szansa na sukces kolejnej akcji spada o 15. Można użyć raz na godzinę, jako darmową, pewną akcję [Inne]."
         }
       ]
     },
@@ -678,7 +684,7 @@
       "page": 568,
       "group": "3. Nieumarli poziomu rycerskiego",
       "size": "bardzo duża",
-      "text": "Odporność na: Spowolnienie, Ogłuszenie",
+      "text": "[[Parada|skill:parada]] (2), [[Koncentracja|skill:koncentracja]] (2), [[Spostrzegawczość|skill:spostrzegawczosc]] (1)\n\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Ogłuszenie|keyword:ogluszenie_x]]",
       "stats": {
         "WS": "37",
         "BS": "30",
@@ -697,7 +703,7 @@
         "Szansa na trafienie krytyczne": "14%",
         "Akcje reakcji": "1x",
         "Unik": "22%",
-        "Parada": "(2), Koncentracja (2), Spostrzegawczość (1)",
+        "Parada": "52%",
         "Koncentracja": "60%",
         "Wytrzymałość": "38%",
         "Spostrzegawczość": "38%",
@@ -715,20 +721,23 @@
         },
         {
           "name": "Rwiemy i rąbiemy! (pasywna)",
-          "text": "po wykonaniu ataku podstawowego jedną z broni, Abominacja może wyprowadzić atak drugą ze swoich broni jako akcję darmową. Efekt może wystąpić raz na turę. Cele trafione przez którąś z broni Abominacji otrzymują spowolnienie (1,1), którego efekty nie kumulują się."
+          "text": "po wykonaniu ataku podstawowego jedną z broni, Abominacja może wyprowadzić atak drugą ze swoich broni jako akcję darmową. Efekt może wystąpić raz na turę. Cele trafione przez którąś z broni Abominacji otrzymują [[spowolnienie|keyword:spowolnienie_x_y]] (1,1), którego efekty nie kumulują się."
         },
         {
-          "name": "Hak (strzał) – Abominacja ciska we wskazaną istotę swój potężny hak. Jeśli istota zostaje trafiona, otrzymuje obrażenia o wartości 1d10+5. Cel musi wykonać test na „Atletykę” z karą na sukces o wartości -10 – jeśli nie zda, Abominacja przyciąga istotę o 2d4 j. w swoją stronę. Akcję tą można wykonać raz na 3 tury. [Czas rzucania",
-          "text": "0,5 tury;",
+          "name": "Hak (strzał)",
+          "text": "Abominacja ciska we wskazaną istotę swój potężny hak. Jeśli istota zostaje trafiona, otrzymuje obrażenia o wartości 1d10+5. Cel musi wykonać test na „[[Atletykę|skill:atletyka]]” z karą na sukces o wartości -10 – jeśli nie zda, Abominacja przyciąga istotę o 2d4 j. w swoją stronę. Akcję tą można wykonać raz na 3 tury.",
           "fields": {
+            "Czas rzucania": "0,5 tury",
             "Koszt": "brak",
-            "Szansa": "60%, Zasięg: od 3 do 10 j."
+            "Szansa": "60%",
+            "Zasięg": "od 3 do 10 j."
           }
         },
         {
-          "name": "Pochłonięcie (pocisk) – Abominacja może spróbować pochwycić istotę średnią lub mniejszą przy pomocy swoich jelit i zamknąć ją w klatce ze swoich żeber i mięsa. Można użyć na istocie w zasięgu do 3 j. od Abominacji. Będąc w brzuchu Abominacji, istota pochwycona może próbować uwolnić się z więzów jelit rzucając test na Atletykę (z karą -10) za swoje 0,5 tury. Kiedy istota jest pochwycona przez jelita, nie może wykonywać innych akcji poza mówieniem. [Czas rzucania",
-          "text": "1 tura; . Abominacja może użyć tej zdolności nie cześciej niż raz na godzinę (licząc od momentu uwolnienia pochwyconej istoty). Abominacja może wypluć pochwyconą istotą [0,5 tury, „Inne”, pewne]. Istota w środku abominacji nie może być w czasie walki celem akcji.",
+          "name": "Pochłonięcie (pocisk)",
+          "text": "Abominacja może spróbować pochwycić istotę średnią lub mniejszą przy pomocy swoich jelit i zamknąć ją w klatce ze swoich żeber i mięsa. Można użyć na istocie w zasięgu do 3 j. od Abominacji. Będąc w brzuchu Abominacji, istota pochwycona może próbować uwolnić się z więzów jelit rzucając test na [[Atletykę|skill:atletyka]] (z karą -10) za swoje 0,5 tury. Kiedy istota jest pochwycona przez jelita, nie może wykonywać innych akcji poza mówieniem. Abominacja może użyć tej zdolności nie cześciej niż raz na godzinę (licząc od momentu uwolnienia pochwyconej istoty). Abominacja może wypluć pochwyconą istotą [0,5 tury, „Inne”, pewne]. Istota w środku abominacji nie może być w czasie walki celem akcji.",
           "fields": {
+            "Czas rzucania": "1 tura",
             "Szansa": "80%",
             "Koszt": "brak"
           }
@@ -742,7 +751,7 @@
       "page": 569,
       "group": "3. Nieumarli poziomu rycerskiego",
       "size": "bardzo duża",
-      "text": "Odporność na: Spowolnienie, Spętanie\n- Pasywna: każdy atak podstawowy Mięsnego Olbrzyma, który zadał obrażenia (wykonany był rzut na wartość obrażeń), przywraca tej istocie 3 brakujące punkty Życia. By efekt zadziałał, cel musi mieć żywe ciało (nie może być istotą przywołaną, Żywiołakiem, innym Nieumarłym, czy Konstruktem.\n- Aktywna: Mięsny Olbrzym może pożreć ciało martwej istoty. Leczy się w zależności od rozmiaru istoty:\n- istota mała lub mniejsza: 1d4 Życia\n- istota średnia: 2d4 Życia\n- istota duża lub większa 3d4 Życia\nAkcja ta jest pewna, zajmuje 0,5 tury i liczy się jako inne. Jeśli istota wykonała w ciągu tej tury atak podstawowy w tą istotę, może użyć tej akcji jako akcji darmowej.",
+      "text": "Odporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]\n- Pasywna: każdy atak podstawowy Mięsnego Olbrzyma, który zadał obrażenia (wykonany był rzut na wartość obrażeń), przywraca tej istocie 3 brakujące punkty Życia. By efekt zadziałał, cel musi mieć żywe ciało (nie może być istotą przywołaną, Żywiołakiem, innym Nieumarłym, czy Konstruktem.\n- Aktywna: Mięsny Olbrzym może pożreć ciało martwej istoty. Leczy się w zależności od rozmiaru istoty:\n- istota mała lub mniejsza: 1d4 Życia\n- istota średnia: 2d4 Życia\n- istota duża lub większa 3d4 Życia\nAkcja ta jest pewna, zajmuje 0,5 tury i liczy się jako inne. Jeśli istota wykonała w ciągu tej tury atak podstawowy w tą istotę, może użyć tej akcji jako akcji darmowej.",
       "stats": {
         "WS": "42",
         "STR": "53",
@@ -793,7 +802,7 @@
       "page": 569,
       "group": "3. Nieumarli poziomu rycerskiego",
       "size": "duża",
-      "text": "Atletyka & Akrobatyka (1) [46%/48], Unik (1), Parada (1), Spostrzegawczość (1), Koncentracja (1)\nOdporność na: Wyciszenie\nIstota może powtarzać akcje jednego typu w czasie swojej tury",
+      "text": "[[Atletyka|skill:atletyka]] & Akrobatyka (1) [46%/48], [[Unik|skill:unik]] (1), [[Parada|skill:parada]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Koncentracja|skill:koncentracja]] (1)\nOdporność na: [[Wyciszenie|keyword:wyciszenie_x]]\nIstota może powtarzać akcje jednego typu w czasie swojej tury",
       "stats": {
         "WS": "34",
         "STR": "36",
@@ -821,7 +830,7 @@
       "actions": [
         {
           "name": "Atak podstawowy (Łapa)",
-          "text": "1d10+3 obrażeń przebijających (64%)"
+          "text": "1d10+3 obrażeń [[przebijających|keyword:przebijajace]] (64%)"
         },
         {
           "name": "Trzaskające Dusze Wyładowania (pasywna)",
@@ -836,7 +845,7 @@
         },
         {
           "name": "Uciekające napięcie (pasywna)",
-          "text": "kiedy maksymalne Życie Strzygi jest poniżej 1/3 wartości maksymalnej, na początku każdej tury Strzyga zadaje 1d4 obrażeń prawdziwych losowej istocie w promieniu do 1,5 j."
+          "text": "kiedy maksymalne Życie Strzygi jest poniżej 1/3 wartości maksymalnej, na początku każdej tury Strzyga zadaje 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] losowej istocie w promieniu do 1,5 j."
         }
       ]
     },
@@ -899,7 +908,7 @@
         },
         {
           "name": "Wybuch Azerytu",
-          "text": "trafienie krytyczne istoty nie powoduje zadania 150% obrażeń. Zamiast tego (po udanym ataku podstawowym w zakresie trafienia krytycznego) może jako akcja darmowa wywołać wybuch Energii na obszarze [3] (natychmiastowe, pewna, „Inne”, o zasięgu 6 j.), który zada wrogom na obszarze 1d4+1 obrażeń prawdziwych [Magia Tajemna] i przywróci sojusznikom na tym obszarze tyle samo Życia.",
+          "text": "trafienie krytyczne istoty nie powoduje zadania 150% obrażeń. Zamiast tego (po udanym ataku podstawowym w zakresie trafienia krytycznego) może jako akcja darmowa wywołać wybuch Energii na obszarze [3] (natychmiastowe, pewna, „Inne”, o zasięgu 6 j.), który zada wrogom na obszarze 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]] [Magia Tajemna] i przywróci sojusznikom na tym obszarze tyle samo Życia.",
           "activation": "pasywna"
         }
       ]
@@ -966,7 +975,7 @@
       "kind": "rule",
       "name": "Zdolności należne wszystkim Konstruktom",
       "page": 572,
-      "text": "Odporność na Strach – Konstrukt nie posiada Odwagi. Jest zamiast tego całkowicie odporny na efekty typu „Strach”.\n\nOdporność na Zmęczenie – Konstrukty nie posiadają Kondycji. Mogą standardowo wykonywać akcje „Bieg” i „Szarża” bez jej kosztu (o ile je posiadają).\n\nMechanizm nieożywiony – większość zdolności i akcji leczących nie jest w stanie przywrócić brakujących punktów Życia Konstruktom (chyba, że zaznaczono inaczej w opisie danej akcji lub danego Konstruktu). Kiedy życie Konstruktu osiągnięciu 0 punktów, ulega on dezaktywacji – nie może wykonywać żadnych akcji do momentu swojej naprawy.\n\nIstota nie musi spać, jeść ani oddychać.\n\nWszystkie totemy, Mechanizmy: Stacje i statuetki Mnicha liczą się jako Konstrukty."
+      "text": "Odporność na [[Strach|keyword:strach_x]] – Konstrukt nie posiada Odwagi. Jest zamiast tego całkowicie odporny na efekty typu „Strach”.\n\nOdporność na Zmęczenie – Konstrukty nie posiadają Kondycji. Mogą standardowo wykonywać akcje „Bieg” i „Szarża” bez jej kosztu (o ile je posiadają).\n\nMechanizm nieożywiony – większość zdolności i akcji leczących nie jest w stanie przywrócić brakujących punktów Życia Konstruktom (chyba, że zaznaczono inaczej w opisie danej akcji lub danego Konstruktu). Kiedy życie Konstruktu osiągnięciu 0 punktów, ulega on dezaktywacji – nie może wykonywać żadnych akcji do momentu swojej naprawy.\n\nIstota nie musi spać, jeść ani oddychać.\n\nWszystkie totemy, Mechanizmy: Stacje i statuetki Mnicha liczą się jako Konstrukty."
     },
     {
       "id": "creature:wielki_malpiszon",
@@ -975,7 +984,7 @@
       "page": 561,
       "group": "3. Bestie poziomu rycerskiego",
       "size": "średnia",
-      "text": "Sztuka Przetrwania (2) [60%], Atletyka & Akrobatyka (2) [60%|50%], Parada (1), Spostrzegawczość (1), Pływanie (1)\nMoże powtarzać akcje",
+      "text": "Sztuka Przetrwania (2) [60%], [[Atletyka|skill:atletyka]] & Akrobatyka (2) [60%|50%], [[Parada|skill:parada]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Pływanie|skill:plywanie]] (1)\nMoże powtarzać akcje",
       "stats": {
         "WS": "35",
         "BS": "15",
@@ -1004,7 +1013,7 @@
       "actions": [
         {
           "name": "Mistrz Wspinaczki (pasywna)",
-          "text": "Małpiszon może wyśmienicie się wspinać. Wszystkie rzuty na „Atletykę i Akrobatykę” związane ze wspinaczką wykonuje 2 razy i wybiera lepszy wynik."
+          "text": "Małpiszon może wyśmienicie się wspinać. Wszystkie rzuty na „[[Atletykę|skill:atletyka]] i Akrobatykę” związane ze wspinaczką wykonuje 2 razy i wybiera lepszy wynik."
         },
         {
           "name": "Atak podstawowy (uderzenie)",
@@ -1019,7 +1028,7 @@
       "page": 561,
       "group": "3. Bestie poziomu rycerskiego",
       "size": "duża",
-      "text": "!Wykonując akcję ataku podstawowego, w ramach 0,5 tury, wykonuje atak mniejszym i większym szczypcem [w ten sam lub w osobne cele]!\nOdporność na Strach",
+      "text": "!Wykonując akcję ataku podstawowego, w ramach 0,5 tury, wykonuje atak mniejszym i większym szczypcem [w ten sam lub w osobne cele]!\nOdporność na [[Strach|keyword:strach_x]]",
       "stats": {
         "WS": "30",
         "STR": "60",
@@ -1051,7 +1060,7 @@
         },
         {
           "name": "Atak podstawowy (większe szczypce)",
-          "text": "2d6+6 obrażeń (50%), trafiony cel musi zdać test na Ogłuszenie (-10)"
+          "text": "2d6+6 obrażeń (50%), trafiony cel musi zdać test na [[Ogłuszenie|keyword:ogluszenie_x]] (-10)"
         }
       ]
     },
@@ -1090,15 +1099,15 @@
       "actions": [
         {
           "name": "Atak podstawowy (szczęka)",
-          "text": "2d6+5 (30%). W przypadku trafienia krytycznego cel musi wykonać test na Ogłuszenie (10). Jeśli cel zostanie ogłuszony, Krokoliszek może wybrać, by pochwycić szczękami cel – liczy się jako „spętanie” możliwe do przerwania przez test na „Atletykę” celu przeciwko „Koncentracji” Krokoliszka [test zajmuje 0,5 tury i jest akcją typu „Inne”]. Krokoliszek sam może wybrać, by puścić cel [akcja darmowa]. Kiedy krokoliszek ma pochwycony szczękami cel, nie może wykonywać żadnych innych akcji poza ruchem [test przeciwstawny na „Siłę [STR]” z pochwyconym celem] i „Wirem Śmierci”."
+          "text": "2d6+5 (30%). W przypadku trafienia krytycznego cel musi wykonać test na [[Ogłuszenie|keyword:ogluszenie_x]] (10). Jeśli cel zostanie ogłuszony, Krokoliszek może wybrać, by pochwycić szczękami cel – liczy się jako „spętanie” możliwe do przerwania przez test na „[[Atletykę|skill:atletyka]]” celu przeciwko „[[Koncentracji|skill:koncentracja]]” Krokoliszka [test zajmuje 0,5 tury i jest akcją typu „Inne”]. Krokoliszek sam może wybrać, by puścić cel [akcja darmowa]. Kiedy krokoliszek ma pochwycony szczękami cel, nie może wykonywać żadnych innych akcji poza ruchem [test przeciwstawny na „Siłę [STR]” z pochwyconym celem] i „Wirem Śmierci”."
         },
         {
           "name": "Stworzenie Wodno-Lądowe (pasywna)",
-          "text": "będąc w środowisku wodnym, Krokoliszek zyskuje +40% szansy na trafienie atakiem podstawowym, jak również +14% szansy na trafienie krytyczne. Dodatkowo, jego szansa na Ukrycie rośnie wtedy o 30%, a szansa na „Unik” o 20%."
+          "text": "będąc w środowisku wodnym, Krokoliszek zyskuje +40% szansy na trafienie atakiem podstawowym, jak również +14% szansy na trafienie krytyczne. Dodatkowo, jego szansa na [[Ukrycie|skill:ukrycie]] rośnie wtedy o 30%, a szansa na „Unik” o 20%."
         },
         {
           "name": "Wir Śmierci (aktywna)",
-          "text": "jeśli wróg jest pochwycony przez atak podstawowy Krokoliszka, Krokoliszek może poświęcić 0,5 tury, na wyprowadzenie tego uderzenia. Bestia zaczyna obracać się wokół własnej osi, zadając celowi 3d4 natychmiastowych obrażeń prawdziwych. Akcję tą można powtarzać wielokrotnie w czasie tury. Akcja ta może być wykonana jedynie przez Krokoliszka, który przynajmniej w połowie znajduje się w wodzie."
+          "text": "jeśli wróg jest pochwycony przez atak podstawowy Krokoliszka, Krokoliszek może poświęcić 0,5 tury, na wyprowadzenie tego uderzenia. Bestia zaczyna obracać się wokół własnej osi, zadając celowi 3d4 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]]. Akcję tą można powtarzać wielokrotnie w czasie tury. Akcja ta może być wykonana jedynie przez Krokoliszka, który przynajmniej w połowie znajduje się w wodzie."
         }
       ]
     },
@@ -1109,7 +1118,7 @@
       "page": 562,
       "group": "4. Bestie poziomu bohaterskiego",
       "size": "średnia",
-      "text": "!Wykonując akcję ataku podstawowego, w ramach 0,5 tury Królowa wykonuje 2 ataki odnóżami i 1 atak żadłem [cele mogą być wspólne lub osobne dla każdego z tych ataków]. W przypadku akcji „Szarża”, Królowa wykonuje 2 ataki odnóżami w ten sam cel [każdy zyskuje bonus z Szarży]!\nLot – Królowa Szmaragdowego Roju może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Owad może wykonywać reakcje w czasie lotu – szansa na sukces Parady i Uniku w jego trakcie rośnie o 5.",
+      "text": "!Wykonując akcję ataku podstawowego, w ramach 0,5 tury Królowa wykonuje 2 ataki odnóżami i 1 atak żadłem [cele mogą być wspólne lub osobne dla każdego z tych ataków]. W przypadku akcji „Szarża”, Królowa wykonuje 2 ataki odnóżami w ten sam cel [każdy zyskuje bonus z Szarży]!\nLot – Królowa Szmaragdowego Roju może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Owad może wykonywać reakcje w czasie lotu – szansa na sukces [[Parady|skill:parada]] i [[Uniku|skill:unik]] w jego trakcie rośnie o 5.",
       "stats": {
         "WS": "45",
         "STR": "30",
@@ -1141,7 +1150,7 @@
         },
         {
           "name": "Atak podstawowy (żądło)",
-          "text": "1d6+3 obrażeń (65%), jeśli atak przebije pancerz celu, otrzyma ona dodatkowo 1d4 obrażeń prawdziwych i wywoła test na Ogłuszenie (10)"
+          "text": "1d6+3 obrażeń (65%), jeśli atak przebije pancerz celu, otrzyma ona dodatkowo 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] i wywoła test na [[Ogłuszenie|keyword:ogluszenie_x]] (10)"
         },
         {
           "name": "Feromony (pasywna)",
@@ -1156,7 +1165,7 @@
       "page": 563,
       "group": "5. Bestie poziomu epickiego",
       "size": "bardzo duża",
-      "text": "Kwaśna Krew: kiedy otrzymuje obrażenia, ma 20% szansy na zadanie losowemu przyległemu wrogowi 1d4 prawdziwych obrażeń [rośnie o +10 za każdy przyległy cel].",
+      "text": "Kwaśna Krew: kiedy otrzymuje obrażenia, ma 20% szansy na zadanie losowemu przyległemu wrogowi 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń [rośnie o +10 za każdy przyległy cel].",
       "stats": {
         "WS": "55",
         "STR": "120",
@@ -1184,7 +1193,7 @@
       "actions": [
         {
           "name": "„Co trzy głowy …” (pasywna)",
-          "text": "kiedy Hydra wykonuje rzut na Spostrzegawczość, rzuca 3 razy i wybiera najlepszy wynik."
+          "text": "kiedy Hydra wykonuje rzut na [[Spostrzegawczość|skill:spostrzegawczosc]], rzuca 3 razy i wybiera najlepszy wynik."
         },
         {
           "name": "Hydra (pasywna)",
@@ -1231,15 +1240,15 @@
       "actions": [
         {
           "name": "Szczytowy Drapieżnik (pasywna)",
-          "text": "ta istota nie zna strachu [odporna na „Strach”]. Zmniejsza Odwagę wszystkich istot w promieniu 30 jednostek o 20. Wszystkie bestie, które widzą Diabłozaura, muszą wykonać test na Strach (0)."
+          "text": "ta istota nie zna [[strachu|keyword:strach_x]] [odporna na „Strach”]. Zmniejsza Odwagę wszystkich istot w promieniu 30 jednostek o 20. Wszystkie bestie, które widzą Diabłozaura, muszą wykonać test na [[Strach|keyword:strach_x]] (0)."
         },
         {
           "name": "Ataki podstawowy (Paszcza)",
-          "text": "2d8+10 obrażenia (90%). Szczęka Diabłozaura jest tak masywna, że szansa na „Paradę” jego ataków jest zmniejszona o 20."
+          "text": "2d8+10 obrażenia (90%). Szczęka Diabłozaura jest tak masywna, że szansa na „[[Paradę|skill:parada]]” jego ataków jest zmniejszona o 20."
         },
         {
           "name": "Ryk Króla Bestii",
-          "text": "wszystkie istoty w promieniu 30 jednostek muszą wykonać test na „Strach (0)”. Jest to akcja darmowa, która Diabłozaur może wykonać raz na 4 tury."
+          "text": "wszystkie istoty w promieniu 30 jednostek muszą wykonać test na „[[Strach|keyword:strach_x]] (0)”. Jest to akcja darmowa, która Diabłozaur może wykonać raz na 4 tury."
         },
         {
           "name": "Szał (pasywna)",

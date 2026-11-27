@@ -150,7 +150,7 @@
       "name": "Kooperacja",
       "page": 117,
       "parentId": "pathLevel:mnich:droga_duszy:11",
-      "text": "jeśli ty i Manifestacja znajdujecie się w odległości do 3 j., szansa na sukces wszystkich waszych akcji rośnie o 5. Jeśli zarówno Mnich, jak i Manifestacja zranili w turze ten sam cel, na koniec tury cel ten otrzymuje 1d4+1 prawdziwych obrażeń natychmiastowych.",
+      "text": "jeśli ty i Manifestacja znajdujecie się w odległości do 3 j., szansa na sukces wszystkich waszych akcji rośnie o 5. Jeśli zarówno Mnich, jak i Manifestacja zranili w turze ten sam cel, na koniec tury cel ten otrzymuje 1d4+1 [[prawdziwych|keyword:prawdziwe]] obrażeń natychmiastowych.",
       "classPathId": "classPath:mnich:droga_duszy",
       "level": 11
     },
@@ -320,7 +320,7 @@
       "name": "Lustrzane Odbicia",
       "page": 118,
       "parentId": "pathLevel:mnich:droga_ostrza:15",
-      "text": "Przemieszczasz się o 2j. (nie generuje ataków okazji) tworząc w nowej lokacji 3 Lustrzane Odbicia swojej postaci, w promieniu 2j. od siebie. Powidoki są dla wrogów niemożliwe do odróżnienia i poruszają się w tym samym czasie co mnich, sojusznicy są jednak w stanie rozpoznać właściwą wersję. Odbicia zawsze pozostają w zasięgu 2j. od ciebie, odwzorowując akcje i obierając te same cele ataków. Wróg jest w stanie wykryć, która wersja jest prawdziwa, o ile ma „Wyczucie Aury (3)” i zda test z modyfikatorem -10 (automatyczny). Odbicia utrzymują się przez okres 3 tur (począwszy od tury kolejnej). Można użyć raz na 5 tur.",
+      "text": "Przemieszczasz się o 2j. (nie generuje ataków okazji) tworząc w nowej lokacji 3 Lustrzane Odbicia swojej postaci, w promieniu 2j. od siebie. Powidoki są dla wrogów niemożliwe do odróżnienia i poruszają się w tym samym czasie co mnich, sojusznicy są jednak w stanie rozpoznać właściwą wersję. Odbicia zawsze pozostają w zasięgu 2j. od ciebie, odwzorowując akcje i obierając te same cele ataków. Wróg jest w stanie wykryć, która wersja jest [[prawdziwa|keyword:prawdziwe]], o ile ma „Wyczucie Aury (3)” i zda test z modyfikatorem -10 (automatyczny). Odbicia utrzymują się przez okres 3 tur (począwszy od tury kolejnej). Można użyć raz na 5 tur.",
       "classPathId": "classPath:mnich:droga_ostrza",
       "level": 15,
       "fields": {
@@ -367,7 +367,7 @@
       "name": "Przedłużenie istnienia",
       "page": 118,
       "parentId": "pathLevel:mnich:droga_ostrza:22",
-      "text": "łączysz swoją duszę ze swoją bronią. Stanowi ona teraz przedłużenie twojej istoty. Kiedy trafisz krytycznie swoim atakiem podstawowym, możesz [za koszt 2 punktu Energii] wysłać w ten cel Falę Energii Duchowej. Fala ta zadaje 1d6+1/15 SPT obrażeń przebijających celowi i wszystkim wrogom w linii za nim [zasięg do 10 j.]. Można wysłać maksymalnie 1 Falę na turę.",
+      "text": "łączysz swoją duszę ze swoją bronią. Stanowi ona teraz przedłużenie twojej istoty. Kiedy trafisz krytycznie swoim atakiem podstawowym, możesz [za koszt 2 punktu Energii] wysłać w ten cel Falę Energii Duchowej. Fala ta zadaje 1d6+1/15 SPT obrażeń [[przebijających|keyword:przebijajace]] celowi i wszystkim wrogom w linii za nim [zasięg do 10 j.]. Można wysłać maksymalnie 1 Falę na turę.",
       "classPathId": "classPath:mnich:droga_ostrza",
       "level": 22
     },
@@ -437,7 +437,7 @@
       "name": "Pustelnik",
       "page": 119,
       "parentId": "pathLevel:mnich:droga_rownowagi:1",
-      "text": "Otrzymujesz umiejętność „Sztuka Przetrwania (1)”. Podnosi Żywotność (STA) o 5.",
+      "text": "Otrzymujesz umiejętność „[[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1)”. Podnosi Żywotność (STA) o 5.",
       "classPathId": "classPath:mnich:droga_rownowagi",
       "level": 1
     },
@@ -792,7 +792,7 @@
       "name": "Przyczajony Tygrys",
       "page": 120,
       "parentId": "pathLevel:mnich:droga_cieni:7",
-      "text": "kiedy rozpoczynasz turę w ukryciu, zyskujesz bonus na sukces wszystkich akcji o wartości +5 do końca tury, a wszystkie obrażenia zadawane w tej turze rosną o 1.",
+      "text": "kiedy rozpoczynasz turę w [[ukryciu|skill:ukrycie]], zyskujesz bonus na sukces wszystkich akcji o wartości +5 do końca tury, a wszystkie obrażenia zadawane w tej turze rosną o 1.",
       "classPathId": "classPath:mnich:droga_cieni",
       "level": 7
     },
@@ -822,7 +822,7 @@
       "name": "Ruch Cieni",
       "page": 120,
       "parentId": "pathLevel:mnich:droga_cieni:11",
-      "text": "zwiększa zasięg ruchów o +1/+1/+3. Możesz użyć 1 Punktu Przygotowania, by sprawić, że twój kolejny trafiony atak podstawowy lub strzał podstawowy zadał obrażenia przebijające, jak również zyskać dodatkową 1 reakcję do początku kolejnej tury.",
+      "text": "zwiększa zasięg ruchów o +1/+1/+3. Możesz użyć 1 Punktu Przygotowania, by sprawić, że twój kolejny trafiony atak podstawowy lub strzał podstawowy zadał obrażenia [[przebijające|keyword:przebijajace]], jak również zyskać dodatkową 1 reakcję do początku kolejnej tury.",
       "classPathId": "classPath:mnich:droga_cieni",
       "level": 11
     },
@@ -863,7 +863,7 @@
       "name": "Skoczek",
       "page": 120,
       "parentId": "pathLevel:mnich:droga_cieni:16",
-      "text": "zyskujesz bonus do rzutów na „Akrobatykę” o wartości +10. Jeśli w czasie akcji „Szarża” przemieściłeś się przynajmniej 4 jednostki w linii prostej, zadaje ona dodatkowo 1d4+1 natychmiastowych obrażeń prawdziwych [nie mnożą się przy trafieniu krytycznym].",
+      "text": "zyskujesz bonus do rzutów na „Akrobatykę” o wartości +10. Jeśli w czasie akcji „Szarża” przemieściłeś się przynajmniej 4 jednostki w linii prostej, zadaje ona dodatkowo 1d4+1 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [nie mnożą się przy trafieniu krytycznym].",
       "classPathId": "classPath:mnich:droga_cieni",
       "level": 16
     },
@@ -883,7 +883,7 @@
       "name": "Jedność z Cieniami",
       "page": 120,
       "parentId": "pathLevel:mnich:droga_cieni:21",
-      "text": "zwiększa szansę na sukces „Ukrycia” o 10. Jeśli posiadasz „Ukrycie (3)”, szansa na wykrycie Cię przy pomocy „Wyczucia Aury” spada do -50 [zamiast -20]. Wróg, który aktywnie próbuje Cię dostrzec „Spostrzegawczością”, otrzymuje karę o wartości -20.",
+      "text": "zwiększa szansę na sukces „[[Ukrycia|skill:ukrycie]]” o 10. Jeśli posiadasz „Ukrycie (3)”, szansa na wykrycie Cię przy pomocy „Wyczucia Aury” spada do -50 [zamiast -20]. Wróg, który aktywnie próbuje Cię dostrzec „Spostrzegawczością”, otrzymuje karę o wartości -20.",
       "classPathId": "classPath:mnich:droga_cieni",
       "level": 21
     },
@@ -1043,7 +1043,7 @@
       "name": "Dotyk Niebios",
       "page": 121,
       "parentId": "pathLevel:mnich:droga_niebian:14",
-      "text": "pierwszy atak podstawowy wyprowadzony przez Mnicha po wejściu w jeden ze stanów (w tej lub kolejnej turze) wywoła dodatkowy efekt, zależny od stanu: o Oddech Węża – niezależnie czy atak został zniweczony czy nie, po jego ukończeniu Mnich zadaje celowi dodatkowo 1d4 punkty obrażeń prawdziwych i przywraca sobie tyle samo Energii. Efekt liczy się jako zdolność natychmiastowa. o Skrzydło Żurawia – niezależnie czy atak został zniweczony czy nie, po jego ukończeniu Mnich wyzwala falę światła, która na rozbłysku wokół Mnicha zadaje 1d6+1 obrażeń przebijających wrogom i przywraca tyle samo punktów Życia sojusznikom. Efekt liczy się jako zdolność natychmiastowa. o Pazur Tygrysa – atak podstawowy wzmocniony tym efektem ma +10% szansy na trafienie krytyczne. Jeśli zada obrażenia, Mnich może wykonać następną akcję „Ruch” w tej turze jako akcję darmową. o Wola Wołu – niezależnie czy atak został zniweczony czy nie, po jego ukończeniu Mnich zostaje objęty efektem wzmocnienia, który utrzymuje się maksymalnie do końca kolejnej tury Mnicha – jeśli w jego czasie Mnich otrzyma obrażenia, efekt zniknie i przywróci mu 1d8+2 punktów Życia.",
+      "text": "pierwszy atak podstawowy wyprowadzony przez Mnicha po wejściu w jeden ze stanów (w tej lub kolejnej turze) wywoła dodatkowy efekt, zależny od stanu: o Oddech Węża – niezależnie czy atak został zniweczony czy nie, po jego ukończeniu Mnich zadaje celowi dodatkowo 1d4 punkty obrażeń [[prawdziwych|keyword:prawdziwe]] i przywraca sobie tyle samo Energii. Efekt liczy się jako zdolność natychmiastowa. o Skrzydło Żurawia – niezależnie czy atak został zniweczony czy nie, po jego ukończeniu Mnich wyzwala falę światła, która na rozbłysku wokół Mnicha zadaje 1d6+1 obrażeń [[przebijających|keyword:przebijajace]] wrogom i przywraca tyle samo punktów Życia sojusznikom. Efekt liczy się jako zdolność natychmiastowa. o Pazur Tygrysa – atak podstawowy wzmocniony tym efektem ma +10% szansy na trafienie krytyczne. Jeśli zada obrażenia, Mnich może wykonać następną akcję „Ruch” w tej turze jako akcję darmową. o Wola Wołu – niezależnie czy atak został zniweczony czy nie, po jego ukończeniu Mnich zostaje objęty efektem wzmocnienia, który utrzymuje się maksymalnie do końca kolejnej tury Mnicha – jeśli w jego czasie Mnich otrzyma obrażenia, efekt zniknie i przywróci mu 1d8+2 punktów Życia.",
       "classPathId": "classPath:mnich:droga_niebian",
       "level": 14
     },
@@ -1255,7 +1255,7 @@
       "name": "Wewnętrzny Smok",
       "page": 122,
       "parentId": "pathLevel:mnich:droga_piesci:21",
-      "text": "posyłasz w wybranym kierunku pocisk swojej wewnętrznej Energii. Zadaje on wszystkim wrogom w linii (o szerokości 3 j. i długości 10 jednostek) obrażenia przebijające o wysokości 1d8+1/15 SPT oraz przywraca wszystkim sojusznikom w tym obszarze 1d8+1/15 SPT punktów Życia. Można użyć raz na godzinę. Akcja zajmuje 1 turę, a jej sukces jest pewny. Koszt zdolności równy 3 punkty Energii.",
+      "text": "posyłasz w wybranym kierunku pocisk swojej wewnętrznej Energii. Zadaje on wszystkim wrogom w linii (o szerokości 3 j. i długości 10 jednostek) obrażenia [[przebijające|keyword:przebijajace]] o wysokości 1d8+1/15 SPT oraz przywraca wszystkim sojusznikom w tym obszarze 1d8+1/15 SPT punktów Życia. Można użyć raz na godzinę. Akcja zajmuje 1 turę, a jej sukces jest pewny. Koszt zdolności równy 3 punkty Energii.",
       "classPathId": "classPath:mnich:droga_piesci",
       "level": 21
     },
@@ -1306,7 +1306,7 @@
       "name": "Obrońca Świata",
       "page": 122,
       "parentId": "pathLevel:mnich:droga_piesci:8",
-      "text": "kiedy otrzymujesz Osłonę, regenerujesz 1 punkt Energii. Może się aktywować raz na turę.",
+      "text": "kiedy otrzymujesz [[Osłonę|keyword:oslona]], regenerujesz 1 punkt Energii. Może się aktywować raz na turę.",
       "classPathId": "classPath:mnich:droga_piesci",
       "level": 8
     },
@@ -1335,7 +1335,7 @@
       "name": "Znawca roślin",
       "page": 123,
       "parentId": "pathLevel:mnich:droga_ziol:1",
-      "text": "otrzymujesz umiejętność „Pierwsza pomoc & Medycyna (2)” oraz „Sztuka Przetrwania (1)”. Otrzymujesz dostęp do Księgi Tajemnic Alchemicznych, zdolność pasywną „Herbalizm” jak i 4 PU do wydania na zawartość tejże księgi. Wszystkie przeliczniki w tej księdze liczone są z SPT zamiast INT.",
+      "text": "otrzymujesz umiejętność „Pierwsza pomoc & Medycyna (2)” oraz „[[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1)”. Otrzymujesz dostęp do Księgi Tajemnic Alchemicznych, zdolność pasywną „Herbalizm” jak i 4 PU do wydania na zawartość tejże księgi. Wszystkie przeliczniki w tej księdze liczone są z SPT zamiast INT.",
       "classPathId": "classPath:mnich:droga_ziol",
       "level": 1
     },
@@ -1436,7 +1436,7 @@
       "name": "Herbatka z prądem",
       "page": 123,
       "parentId": "pathLevel:mnich:droga_ziol:13",
-      "text": "zawartość antałka może być równoważną mieszanką gorzałki i herbaty – przygotowaną z jednego dowolnego zioła i wrzącej wody. Wówczas „Antałek” oraz „Szybki Łyk” zapewniają +2 Osłony, zdolności spowalniające gorzałką zadają dodatkowo 1d4+1 obrażeń prawdziwych, a „Ognisty oddech” zadaje obrażenia prawdziwe. Testy na „Mocną głowę” z użyciem mieszanki są łatwiejsze do zdania o 20.",
+      "text": "zawartość antałka może być równoważną mieszanką gorzałki i herbaty – przygotowaną z jednego dowolnego zioła i wrzącej wody. Wówczas „Antałek” oraz „Szybki Łyk” zapewniają +2 [[Osłony|keyword:oslona]], zdolności spowalniające gorzałką zadają dodatkowo 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]], a „Ognisty oddech” zadaje obrażenia prawdziwe. Testy na „Mocną głowę” z użyciem mieszanki są łatwiejsze do zdania o 20.",
       "classPathId": "classPath:mnich:droga_ziol",
       "level": 13
     },
@@ -1466,7 +1466,7 @@
       "name": "Efektywny odpoczynek",
       "page": 123,
       "parentId": "pathLevel:mnich:droga_ziol:19",
-      "text": "zdolność „Medytacja” zajmuje teraz 30 minut, usuwa dodatkowe 1d4 szaleństwa i liczy się jako 3 godziny snu.",
+      "text": "zdolność „Medytacja” zajmuje teraz 30 minut, usuwa dodatkowe 1d4 [[szaleństwa|keyword:szalenstwo]] i liczy się jako 3 godziny snu.",
       "classPathId": "classPath:mnich:droga_ziol",
       "level": 19
     },
@@ -1546,7 +1546,7 @@
       "name": "Przytroczony antałek",
       "page": 124,
       "parentId": "pathLevel:mnich:droga_pokoju:8",
-      "text": "możesz przywiązać swój antałek do broni drzewcowej, by spowalniała gorzałką (1,1). Jeśli „Pacyfizm” jest aktywny, trafienie krytyczne „Niegroźnym pchnięciem” zapewnia 1d4+2/ +3 Osłony oraz kolejną, dodatkową reakcję do początku kolejnej tury.",
+      "text": "możesz przywiązać swój antałek do broni drzewcowej, by spowalniała gorzałką (1,1). Jeśli „Pacyfizm” jest aktywny, trafienie krytyczne „Niegroźnym pchnięciem” zapewnia 1d4+2/ +3 [[Osłony|keyword:oslona]] oraz kolejną, dodatkową reakcję do początku kolejnej tury.",
       "classPathId": "classPath:mnich:droga_pokoju",
       "level": 8
     },
@@ -1768,7 +1768,7 @@
       "name": "Burza, Ziemia i Ogień",
       "page": 125,
       "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:1",
-      "text": "możesz podzielić się na 3 części – esencję Burzy, Ziemi i Ognia, które będą liczyć się jako osobne istoty, według spisanych zasad. Podczas użycia zdolności, wybierz jedną z esencji, która będzię główną. Esencje poboczne są twoimi kopiami poza posiadaniem: 10 Życia, 4 Energii i brakiem Pancerza. Życie i Energia esencji wzrastają z poziomem. Obrażenia, leczenie i osłony wszystkich Esencji są zmniejszone o połowę. Rozdzielenie trwa maksymalnie 10 tur. Esencja główna może wchłonąć esencje poboczne [0,5 tury, pewne] i się scalić.",
+      "text": "możesz podzielić się na 3 części – esencję Burzy, Ziemi i Ognia, które będą liczyć się jako osobne istoty, według spisanych zasad. Podczas użycia zdolności, wybierz jedną z esencji, która będzię główną. Esencje poboczne są twoimi kopiami poza posiadaniem: 10 Życia, 4 Energii i brakiem Pancerza. Życie i Energia esencji wzrastają z poziomem. Obrażenia, leczenie i [[osłony|keyword:oslona]] wszystkich Esencji są zmniejszone o połowę. Rozdzielenie trwa maksymalnie 10 tur. Esencja główna może wchłonąć esencje poboczne [0,5 tury, pewne] i się scalić.",
       "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
       "level": 1,
       "fields": {
@@ -1957,7 +1957,7 @@
       "name": "Jedność z ziemią",
       "page": 125,
       "parentId": "pathLevel:mnich:droga_burzy_ziemi_i_ognia:17",
-      "text": "otrzymanie Osłony powoduje poniższe efekty, w zależności od środowiska w jakim się znajdujesz (lub jakie jest najbliższe): o Las/teren trawiasty – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Życia. o Góry – Osłona zwiększa się o 1d4. o Woda – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Energii. Powyższe efekty są podwojone na Esencji Ziemi.",
+      "text": "otrzymanie [[Osłony|keyword:oslona]] powoduje poniższe efekty, w zależności od środowiska w jakim się znajdujesz (lub jakie jest najbliższe): o Las/teren trawiasty – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Życia. o Góry – Osłona zwiększa się o 1d4. o Woda – jeśli Osłona utrzyma się do kolejnego początku twojej tury, przywracasz 1d4 Energii. Powyższe efekty są podwojone na Esencji Ziemi.",
       "classPathId": "classPath:mnich:droga_burzy_ziemi_i_ognia",
       "level": 17
     },
@@ -2088,7 +2088,7 @@
       "name": "Płonące statuetki",
       "page": 126,
       "parentId": "pathLevel:mnich:droga_plomienia:17",
-      "text": "„Statuetki” przywołane przez zdolności Mnicha zadają wrogom w swoim zasięgu na koniec tury 1d4 obrażeń natychmiastowych przebijających [Ogień]. Zadanie obrażeń wręcz statuetce i aktywacja jej efektu wywołuje ponowne zadanie tych obrażeń.",
+      "text": "„Statuetki” przywołane przez zdolności Mnicha zadają wrogom w swoim zasięgu na koniec tury 1d4 obrażeń natychmiastowych [[przebijających|keyword:przebijajace]] [Ogień]. Zadanie obrażeń wręcz statuetce i aktywacja jej efektu wywołuje ponowne zadanie tych obrażeń.",
       "classPathId": "classPath:mnich:droga_plomienia",
       "level": 17
     },

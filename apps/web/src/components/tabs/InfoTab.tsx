@@ -1,12 +1,11 @@
 import { ExperiencePanel } from "@/components/ExperiencePanel";
 import { UiTile } from "@/components/UiTile";
+import { MadnessInput } from "@/components/info/MadnessInput";
 import { ProfileDetailsTile } from "@/components/info/ProfileDetailsTile";
 import { CharacterNotesPanel } from "@/components/notes/CharacterNotesPanel";
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { getClassPathNameById } from "@/lib/classPathCatalog";
-import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getRaceOriginsById } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -60,7 +59,7 @@ export function InfoTab() {
   const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
   const path = getClassPathNameById(pathId) ?? "";
 
-  const hasMadnessContent = Boolean(madness || phobias || manias);
+  const hasMadnessContent = Boolean(madness > 0 || phobias || manias);
   const characterImageInitial = name.trim().charAt(0).toUpperCase() || "?";
 
   const openCharacterImageModal = () => {
@@ -263,28 +262,14 @@ export function InfoTab() {
       <ExperiencePanel />
 
       <UiTile
-        title="Obłęd"
+        title="Szaleństwo i Obłęd"
         titleIcon={<Sparkles size={18} />}
         defaultExpanded={hasMadnessContent}
       >
         <Stack gap="md">
-          <TextInput
-            label={
-              <BetterTooltip
-                label={GAME_TOOLTIPS.szalenstwo}
-                multiline
-                maw={460}
-              >
-                <Text span style={{ cursor: "help" }}>
-                  Szaleństwo
-                </Text>
-              </BetterTooltip>
-            }
-            placeholder="Krótki opis szaleństwa"
+          <MadnessInput
             value={madness}
-            onChange={(e) =>
-              updateBasicInfo({ madness: e.currentTarget.value })
-            }
+            onChange={(next) => updateBasicInfo({ madness: next })}
           />
           <Grid>
             <Grid.Col span={{ base: 12, md: 6 }}>

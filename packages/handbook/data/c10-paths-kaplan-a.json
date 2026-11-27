@@ -38,7 +38,7 @@
       "name": "Spowiednik",
       "page": 101,
       "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:1",
-      "text": "Kapłan może uwalniać siebie lub innych od ciężaru spoczywającego na duszy. Za 10 punktów Doświadczenia (spowiadanego) może obniżyć Szaleństwo spowiadanego o 4+1d4.",
+      "text": "Kapłan może uwalniać siebie lub innych od ciężaru spoczywającego na duszy. Za 10 punktów Doświadczenia (spowiadanego) może obniżyć [[Szaleństwo|keyword:szalenstwo]] spowiadanego o 4+1d4.",
       "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
       "level": 1
     },
@@ -109,7 +109,7 @@
       "name": "Odrzucenie Mroku",
       "page": 101,
       "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:7",
-      "text": "za każdym razem, gdy otrzymujesz punkty Szaleństwa, otrzymujesz ich o 1 mniej [nie mniej niż 1]. Uniemożliwia Ci korzystanie ze zdolności Księgi Cienia. Wszystkie PU wykorzystanie na zdolności z tej księgi zostają zwrócone. Możesz wzmocnić swoje zdolności ofensywne. Za nadliczbową jednostkę (1) Energii możesz wzmocnić obrażenia zadawane przez tą zdolność o 1d4 [maksymalnie do 2 jednostek nadliczbowej Energii na użycie]. Decyzja o wzmocnieniu przed rzutem na obrażenia.",
+      "text": "za każdym razem, gdy otrzymujesz punkty [[Szaleństwa|keyword:szalenstwo]], otrzymujesz ich o 1 mniej [nie mniej niż 1]. Uniemożliwia Ci korzystanie ze zdolności Księgi Cienia. Wszystkie PU wykorzystanie na zdolności z tej księgi zostają zwrócone. Możesz wzmocnić swoje zdolności ofensywne. Za nadliczbową jednostkę (1) Energii możesz wzmocnić obrażenia zadawane przez tą zdolność o 1d4 [maksymalnie do 2 jednostek nadliczbowej Energii na użycie]. Decyzja o wzmocnieniu przed rzutem na obrażenia.",
       "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
       "level": 7
     },
@@ -171,7 +171,7 @@
       "name": "Święty Ogień",
       "page": 101,
       "parentId": "pathLevel:kaplan:wyznawca_swietego_swiatla:16",
-      "text": "otaczasz się aurą Świętego Ognia. Na koniec tury wyzwalasz rozbłysk, który zadaje 1 punkt prawdziwych obrażeń wrogom i przywraca Ci 1 punkt Energii, jeśli zranił przynajmniej 1 cel.",
+      "text": "otaczasz się aurą Świętego Ognia. Na koniec tury wyzwalasz rozbłysk, który zadaje 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń wrogom i przywraca Ci 1 punkt Energii, jeśli zranił przynajmniej 1 cel.",
       "classPathId": "classPath:kaplan:wyznawca_swietego_swiatla",
       "level": 16
     },
@@ -237,7 +237,7 @@
       "name": "Droga Obłędu",
       "page": 102,
       "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:1",
-      "text": "za każdym razem, gdy otrzymujesz punkty Szaleństwa, otrzymujesz dodatkowo 15 punktów doświadczenia [do 45 punktów na sesję]. „Uderzenie Umysłu” i „Macki Pustki” zadają obrażenia zwiększone o 1/50 twoich punktów Szaleństwa. „Pocisk Pustki” zadaje obrażenia zwiększone o 1/25 twoich punktów Szaleństwa.",
+      "text": "za każdym razem, gdy otrzymujesz punkty [[Szaleństwa|keyword:szalenstwo]], otrzymujesz dodatkowo 15 punktów doświadczenia [do 45 punktów na sesję]. „Uderzenie Umysłu” i „Macki Pustki” zadają obrażenia zwiększone o 1/50 twoich punktów Szaleństwa. „Pocisk Pustki” zadaje obrażenia zwiększone o 1/25 twoich punktów Szaleństwa.",
       "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
       "level": 1
     },
@@ -257,7 +257,7 @@
       "name": "Akolita Nowego Świata",
       "page": 102,
       "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:3",
-      "text": "jeśli masz przynajmniej 33 punkty Szaleństwa, przy użyciu Punktu Przeznaczenia w celu przerzucenia rzutu, rzucasz 2 razy i wybierasz korzystniejszy wynik.",
+      "text": "jeśli masz przynajmniej 33 punkty [[Szaleństwa|keyword:szalenstwo]], przy użyciu Punktu Przeznaczenia w celu przerzucenia rzutu, rzucasz 2 razy i wybierasz korzystniejszy wynik.",
       "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
       "level": 3
     },
@@ -267,7 +267,7 @@
       "name": "Pierwsze Wizje",
       "page": 102,
       "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:3",
-      "text": "+5 SPT, +3 Szaleństwa",
+      "text": "+5 SPT, +3 [[Szaleństwa|keyword:szalenstwo]]",
       "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
       "level": 3
     },
@@ -288,7 +288,7 @@
       "name": "Powierzchnia świeci jasno, skrywając cienie",
       "page": 102,
       "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:7",
-      "text": "jeśli masz przynajmniej 50 punktów Szaleństwa, twoje zdolności leczące wyprowadzone w zakresie trafienia krytycznego przywrócą 150% Życia. Po osiągnięciu poziomu 16-tego tracisz dostęp do zdolności z księgi Światła Kapłana. PU użyte do wykupienia zdolności z tejże Księgi zostaną zrefundowane. „Uderzenie Umysłu” i „Pocisk Pustki” wyrzucone w zakresie trafienia krytycznego wywołają test na „Ogłuszenie (0)”.",
+      "text": "jeśli masz przynajmniej 50 punktów [[Szaleństwa|keyword:szalenstwo]], twoje zdolności leczące wyprowadzone w zakresie trafienia krytycznego przywrócą 150% Życia. Po osiągnięciu poziomu 16-tego tracisz dostęp do zdolności z księgi Światła Kapłana. PU użyte do wykupienia zdolności z tejże Księgi zostaną zrefundowane. „Uderzenie Umysłu” i „Pocisk Pustki” wyrzucone w zakresie trafienia krytycznego wywołają test na „Ogłuszenie (0)”.",
       "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
       "level": 7
     },
@@ -298,7 +298,7 @@
       "name": "Szepty Cieni",
       "page": 102,
       "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:7",
-      "text": "będąc w Ukryciu wywołanym przez „Zanikanie”, na koniec każdej tury możesz zregenerować 1d4 punktów Życia i Energii, ale musisz wykonać Łatwy Test na Szaleństwo.",
+      "text": "będąc w [[Ukryciu|skill:ukrycie]] wywołanym przez „Zanikanie”, na koniec każdej tury możesz zregenerować 1d4 punktów Życia i Energii, ale musisz wykonać Łatwy Test na [[Szaleństwo|keyword:szalenstwo]].",
       "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
       "level": 7
     },
@@ -369,7 +369,7 @@
       "name": "Skraj Poczytalności",
       "page": 102,
       "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:16",
-      "text": "kiedy poziom Szaleństwa osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może się już zwiększyć. Zamiast tego, gdy masz otrzymać kolejne punkty, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt prawdziwych obrażeń za każdy punkt Szaleństwa. Jeśli nie zdasz, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się].",
+      "text": "kiedy poziom [[Szaleństwa|keyword:szalenstwo]] osiągnie Próg Obłędu, nie zyskujesz już efektu „Obłęd”. Twoje Szaleństwo nie może się już zwiększyć. Zamiast tego, gdy masz otrzymać kolejne punkty, wykonujesz Trudny Test na Szaleństwo. Jeśli go zdasz, otrzymasz 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń za każdy punkt Szaleństwa. Jeśli nie zdasz, szansa na sukces wszystkich akcji do końca dnia spada o 5 [kumuluje się].",
       "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
       "level": 16
     },
@@ -379,7 +379,7 @@
       "name": "Erupcja Pustki",
       "page": 102,
       "parentId": "pathLevel:kaplan:kultysta_przedwiecznych_bogow:16",
-      "text": "jeśli masz co najmniej 100 punktów Szaleństwa, możesz obniżyć szanse na sukces „Uderzenia Umysłu” i „Pocisku Pustki” o 15, by stały się one zdolnościami Natychmiastowymi .",
+      "text": "jeśli masz co najmniej 100 punktów [[Szaleństwa|keyword:szalenstwo]], możesz obniżyć szanse na sukces „Uderzenia Umysłu” i „Pocisku Pustki” o 15, by stały się one zdolnościami Natychmiastowymi .",
       "classPathId": "classPath:kaplan:kultysta_przedwiecznych_bogow",
       "level": 16
     },
@@ -739,7 +739,7 @@
       "name": "Ścieżka Bóstw Nieba",
       "page": 104,
       "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:8",
-      "text": "Kapłan zyskuje dostęp do 1. i 2. Kręgu zdolności Księgi Powietrza Szamana.\nOtrzymujesz za darmo 2 jego zdolności z jej 1. Kręgu. Zwiększa Ducha (SPT) o 3.",
+      "text": "Kapłan zyskuje dostęp do 1. i 2. Kręgu zdolności Księgi Powietrza Szamana. Otrzymujesz za darmo 2 jego zdolności z jej 1. Kręgu. Zwiększa Ducha (SPT) o 3.",
       "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
       "level": 8
     },
@@ -898,7 +898,7 @@
       "name": "Kradzież Życia",
       "page": 105,
       "parentId": "pathLevel:kaplan:krwawy_apostol:4",
-      "text": "zadanie obrażeń zdolnościami z Księgi Krwi może przywrócić Kapłanowi punkty Życia o wartości 20% zadanych obrażeń. Efekt może aktywować się maksymalnie raz na turę. Nadmiar leczenia przekształcany jest w osłonę, która utrzymuje się do początku kolejnej tury.",
+      "text": "zadanie obrażeń zdolnościami z Księgi Krwi może przywrócić Kapłanowi punkty Życia o wartości 20% zadanych obrażeń. Efekt może aktywować się maksymalnie raz na turę. Nadmiar leczenia przekształcany jest w [[osłonę|keyword:oslona]], która utrzymuje się do początku kolejnej tury.",
       "classPathId": "classPath:kaplan:krwawy_apostol",
       "level": 4
     },
@@ -929,7 +929,7 @@
       "name": "Wampiryzm",
       "page": 105,
       "parentId": "pathLevel:kaplan:krwawy_apostol:8",
-      "text": "raz na godzinę możesz wyssać energię życiową z istoty w zasięgu do 5 jednostek. Jest to darmowa, pewna akcja typu natychmiastowe. Zadaje 1d4+2 obrażeń prawdziwych i przywraca tę samą ilość Życia rzucającemu.",
+      "text": "raz na godzinę możesz wyssać energię życiową z istoty w zasięgu do 5 jednostek. Jest to darmowa, pewna akcja typu natychmiastowe. Zadaje 1d4+2 obrażeń [[prawdziwych|keyword:prawdziwe]] i przywraca tę samą ilość Życia rzucającemu.",
       "classPathId": "classPath:kaplan:krwawy_apostol",
       "level": 8
     },
@@ -939,7 +939,7 @@
       "name": "Skażona Krew",
       "page": 105,
       "parentId": "pathLevel:kaplan:krwawy_apostol:8",
-      "text": "istoty zranione przez zdolność „Pocisk Krwi” lub „Nova Krwi” otrzymują klątwę. Klątwa ta zadaje im 1 punkt obrażeń prawdziwych na początku ich kolejnych 2 tur. Nie kumuluje się.",
+      "text": "istoty zranione przez zdolność „Pocisk Krwi” lub „Nova Krwi” otrzymują klątwę. Klątwa ta zadaje im 1 punkt obrażeń [[prawdziwych|keyword:prawdziwe]] na początku ich kolejnych 2 tur. Nie kumuluje się.",
       "classPathId": "classPath:kaplan:krwawy_apostol",
       "level": 8
     },
@@ -960,7 +960,7 @@
       "name": "Kula Krwi",
       "page": 105,
       "parentId": "pathLevel:kaplan:krwawy_apostol:12",
-      "text": "masz możliwość przeprowadzenia rytuału, który wyssie z istoty krew i zmagazynuje ją w postaci kuli, lewitującej w odległości do 2 j. od Kapłana i podążającej za jego wolą. Istota musi mieć rozmiar średni lub duży i być żywa [nie Nieumarły, Konstrukt, Demon lub byt Pustki]. Przeprowadzenie rytuału zajmuje 10 minut i ma pewny sukces. Kula znika, kiedy Kapłan straci przytomność, uśnie lub po upływie 24 godzin. Kula ma 7+poziom Kapłana punktów Życia. Istota objęta rytuałem otrzymuje obrażenia prawdziwe o wartości Życia Kuli. Możesz kontrolować jedynie 1 kulę na raz. Kula nie może zostać uleczona. Jako akcję [Inną] zajmującą 0,5 tury o pewnym sukcesie, możesz wyssać z Kuli d8+1/20 SPT Życia i przywrócić je sojusznikowi w zasięgu 10 j od Kapłana. Kula znika po wyczerpaniu zapasów zmagazynowanej krwi.",
+      "text": "masz możliwość przeprowadzenia rytuału, który wyssie z istoty krew i zmagazynuje ją w postaci kuli, lewitującej w odległości do 2 j. od Kapłana i podążającej za jego wolą. Istota musi mieć rozmiar średni lub duży i być żywa [nie Nieumarły, Konstrukt, Demon lub byt Pustki]. Przeprowadzenie rytuału zajmuje 10 minut i ma pewny sukces. Kula znika, kiedy Kapłan straci przytomność, uśnie lub po upływie 24 godzin. Kula ma 7+poziom Kapłana punktów Życia. Istota objęta rytuałem otrzymuje obrażenia [[prawdziwe|keyword:prawdziwe]] o wartości Życia Kuli. Możesz kontrolować jedynie 1 kulę na raz. Kula nie może zostać uleczona. Jako akcję [Inną] zajmującą 0,5 tury o pewnym sukcesie, możesz wyssać z Kuli d8+1/20 SPT Życia i przywrócić je sojusznikowi w zasięgu 10 j od Kapłana. Kula znika po wyczerpaniu zapasów zmagazynowanej krwi.",
       "classPathId": "classPath:kaplan:krwawy_apostol",
       "level": 12
     },
@@ -1000,7 +1000,7 @@
       "name": "Krwawy Księżyc",
       "page": 105,
       "parentId": "pathLevel:kaplan:krwawy_apostol:21",
-      "text": "na niebie dominować zaczyna ogromny Krwawy Księżyc [niezależnie od pory dnia]. Na 5 kolejnych tur, koszt Energii wszystkich twoich zdolności zostaje zmniejszony o połowę. Zdolności z Księgi Krwi zadają w tym okresie obrażenia przebijające [o ile nie zadają już obrażeń przebijających lub prawdziwych]. Użycie „Krwawego Księżyca” jest akcją natychmiastową o pewnym sukcesie. Koszt wynosi 10 punktów Życia, czas rzucania to 1 tura. Można użyć raz na godzinę.",
+      "text": "na niebie dominować zaczyna ogromny Krwawy Księżyc [niezależnie od pory dnia]. Na 5 kolejnych tur, koszt Energii wszystkich twoich zdolności zostaje zmniejszony o połowę. Zdolności z Księgi Krwi zadają w tym okresie obrażenia [[przebijające|keyword:przebijajace]] [o ile nie zadają już obrażeń przebijających lub prawdziwych]. Użycie „Krwawego Księżyca” jest akcją natychmiastową o pewnym sukcesie. Koszt wynosi 10 punktów Życia, czas rzucania to 1 tura. Można użyć raz na godzinę.",
       "classPathId": "classPath:kaplan:krwawy_apostol",
       "level": 21
     },
@@ -1159,7 +1159,7 @@
       "name": "Otrzymujesz bonus zależny od posiadanego Smoczego Stada",
       "page": 106,
       "parentId": "pathLevel:kaplan:zawierzony_smokom:12",
-      "text": "Otrzymujesz bonus zależny od posiadanego Smoczego Stada:\n- Czerwone – użycie zdolności leczącej lub zapewniającej osłonę, zwiększa obrażenia następnej zdolności wzmocnionej Smoczym Błogosławieństwem o 1 [nie kumuluje się]\n- Zielone – otrzymujesz dostęp do Księgi Odnowienia Druida oraz zdolność „Orzeźwienie” z tej księgi. Po użyciu „Orzeźwienia”, kolejna zdolność ze Smoczym Błogosławieństwem może chwilowo uśpić przeciwnika – wywołać test na Uśpienie (-10).\n- Brązowe – otrzymujesz +4 PU oraz „Zaklęcie Spowalniające” (z księgi Mocy Tajemnej Maga) objęte Smoczym Błogosławieństwem zdolności.\n- Niebieskie – otrzymujesz dostęp do Księgi Magii Uniwersalnej Maga oraz 4 PU do wydania na zdolności z tejże księgi. Jeśli posiadasz przynajmniej 40 INT, otrzymujesz dostęp do Kręgu 1. wszystkich Ksiąg Maga.\n- Czarne – otrzymujesz dostęp do pancerzy skórzanych i lekkich. Użycie na sobie zdolności leczącej lub zapewniającej osłonę aktywuje efekt Smoczego Błogosławieństwa na obszarze rozbłysku.",
+      "text": "Otrzymujesz bonus zależny od posiadanego Smoczego Stada:\n- Czerwone – użycie zdolności leczącej lub zapewniającej [[osłonę|keyword:oslona]], zwiększa obrażenia następnej zdolności wzmocnionej Smoczym Błogosławieństwem o 1 [nie kumuluje się]\n- Zielone – otrzymujesz dostęp do Księgi Odnowienia Druida oraz zdolność „Orzeźwienie” z tej księgi. Po użyciu „Orzeźwienia”, kolejna zdolność ze Smoczym Błogosławieństwem może chwilowo uśpić przeciwnika – wywołać test na Uśpienie (-10).\n- Brązowe – otrzymujesz +4 PU oraz „Zaklęcie Spowalniające” (z księgi Mocy Tajemnej Maga) objęte Smoczym Błogosławieństwem zdolności.\n- Niebieskie – otrzymujesz dostęp do Księgi Magii Uniwersalnej Maga oraz 4 PU do wydania na zdolności z tejże księgi. Jeśli posiadasz przynajmniej 40 INT, otrzymujesz dostęp do Kręgu 1. wszystkich Ksiąg Maga.\n- Czarne – otrzymujesz dostęp do pancerzy skórzanych i lekkich. Użycie na sobie zdolności leczącej lub zapewniającej osłonę aktywuje efekt Smoczego Błogosławieństwa na obszarze rozbłysku.",
       "classPathId": "classPath:kaplan:zawierzony_smokom",
       "level": 12
     },
@@ -1312,7 +1312,7 @@
       "name": "Opończa Cieni",
       "page": 107,
       "parentId": "pathLevel:kaplan:lowca_cieni:7",
-      "text": "Ukrycie zapewniane przez zdolność „Zanikanie” utrzymuje się przez 10 minut. Jeśli posiadasz „Ukrycie (3)”, otrzymujesz bonus +10 do szansy na pozostanie w Ukryciu po strzale z łuku, a strzały wykonane z Ukrycia mają +2% szansy na trafienie krytyczne.",
+      "text": "[[Ukrycie|skill:ukrycie]] zapewniane przez zdolność „Zanikanie” utrzymuje się przez 10 minut. Jeśli posiadasz „Ukrycie (3)”, otrzymujesz bonus +10 do szansy na pozostanie w Ukryciu po strzale z łuku, a strzały wykonane z Ukrycia mają +2% szansy na trafienie krytyczne.",
       "classPathId": "classPath:kaplan:lowca_cieni",
       "level": 7
     },
@@ -1534,7 +1534,7 @@
       "name": "Skupienie na Wizji",
       "page": 108,
       "parentId": "pathLevel:kaplan:prorok:13",
-      "text": "akcja „Skupienie” zajmuje teraz jedynie 0,5 tury. Dodatkowo zapewnia ona zwiększenie wartości obrażeń, leczenia lub osłony będących efektem najbliższej rzuconej z sukcesem zdolności Proroka (w tej lub kolejnej turze) o 1d4.",
+      "text": "akcja „Skupienie” zajmuje teraz jedynie 0,5 tury. Dodatkowo zapewnia ona zwiększenie wartości obrażeń, leczenia lub [[osłony|keyword:oslona]] będących efektem najbliższej rzuconej z sukcesem zdolności Proroka (w tej lub kolejnej turze) o 1d4.",
       "classPathId": "classPath:kaplan:prorok",
       "level": 13
     },

@@ -2,11 +2,12 @@
  * Why: the character sheet (sidebar + tabs) behind the routes /info, /battle, /stats, /class, /equipment,
  * /abilities, /alchemy (and legacy /skills). Moved out of App.tsx when routing switched to react-router;
  * the URL is now the single source of truth for the active tab.
+ * Tab navigation itself lives in the app-wide AppTopBar (NavLinks). On tablets/phones the sidebar is portaled
+ * into the AppTopBar drawer (`uiStore.drawerSlot`) under the character chip.
  * Use in: App sheet routes only. Enforces the wizard gate: without a created character it redirects to /create.
- * Keep out: hub / wiki chrome and the creation wizard itself.
+ * Keep out: top bar / wiki chrome and the creation wizard itself.
  */
 import { AppSidebar } from "@/components/AppSidebar";
-import { useResetCharacter } from "@/components/shell/ResetCharacterModal";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { AlchemyTab } from "@/components/tabs/AlchemyTab";
 import { BattleTab } from "@/components/tabs/BattleTab";
@@ -17,21 +18,12 @@ import { StatsTab } from "@/components/tabs/StatsTab";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { NOTES_PANEL_ANCHOR_ID } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
-import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import {
-  ActionIcon,
-  Burger,
-  Button,
-  Divider,
-  Drawer,
-  Stack,
-  Tabs,
-  Text,
-} from "@mantine/core";
+import { useUiStore } from "@/store/uiStore";
+import { Stack } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { BookOpen, House } from "lucide-react";
-import { useEffect, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router";
+import { useEffect } from "react";
+import { createPortal } from "react-dom";
+import { Navigate, useLocation, useNavigate } from "react-router";
 import classes from "../../App.module.css";
 import { TAB_TO_PATH } from "./sheetPaths";
 
@@ -48,18 +40,17 @@ export function SheetView() {
   const hasAlchemyAccess = useCharacterStore((state) =>
     hasAlchemySchoolAccess(state.character),
   );
-  const [importError, setImportError] = useState<string | null>(null);
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const setMobileSidebarOpen = useUiStore((state) => state.setSheetDrawerOpen);
+  const drawerSlot = useUiStore((state) => state.drawerSlot);
   const isMobile = useMediaQuery("(max-width: 992px)");
-  // Below this width the full search box would squeeze the tabs; show the icon-only trigger.
-  const compactSearch = useMediaQuery("(max-width: 1280px)");
-  const { requestReset, modal: resetModal } = useResetCharacter();
 
   const activeTab: TabKey = PATH_TO_TAB[location.pathname] ?? "info";
 
+  // Tabs are plain links now; start every tab at the top like the old in-page tab switch did.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: tab change is the trigger
   useEffect(() => {
-    if (!isMobile) setMobileSidebarOpen(false);
-  }, [isMobile]);
+    window.scrollTo({ top: 0 });
+  }, [activeTab]);
 
   if (!isCreated) return <Navigate to="/create" replace />;
   if (location.pathname === "/skills") return <Navigate to="/info" replace />;
@@ -68,11 +59,6 @@ export function SheetView() {
 
   const setActiveTab = (tab: TabKey) => {
     if (TAB_TO_PATH[tab] !== location.pathname) navigate(TAB_TO_PATH[tab]);
-  };
-
-  const handleTabChange = (value: string | null) => {
-    setActiveTab((value as TabKey) || "info");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleOpenNotes = () => {
@@ -86,9 +72,6 @@ export function SheetView() {
     }, 0);
   };
 
-  const tabsValue: Exclude<TabKey, "battle"> | null =
-    activeTab === "battle" ? null : activeTab;
-
   return (
     <>
       <div className={classes.shellGrid}>
@@ -97,73 +80,10 @@ export function SheetView() {
             activeTab={activeTab}
             onOpenBattle={() => setActiveTab("battle")}
             onOpenNotes={handleOpenNotes}
-            onOpenReset={requestReset}
-            onImportError={setImportError}
           />
         )}
 
         <main className={classes.mainColumn}>
-          {importError && (
-            <Text c="red" size="sm" mt="xs">
-              {importError}
-            </Text>
-          )}
-
-          <div className={classes.tabsShell}>
-            <div className={classes.tabsHeader}>
-              {isMobile ? (
-                <Burger
-                  opened={mobileSidebarOpen}
-                  onClick={() => setMobileSidebarOpen((opened) => !opened)}
-                  aria-label="Otwórz panel boczny"
-                  className={classes.mobileSidebarBurger}
-                />
-              ) : (
-                <ActionIcon
-                  component={Link}
-                  to="/"
-                  variant="subtle"
-                  color="dark"
-                  size="lg"
-                  radius="md"
-                  aria-label="Strona główna"
-                  title="Strona główna"
-                  className={classes.homeButton}
-                >
-                  <House size={18} />
-                </ActionIcon>
-              )}
-              <Tabs
-                variant="pills"
-                value={tabsValue}
-                onChange={handleTabChange}
-                className={classes.tabsNav}
-                classNames={{
-                  list: classes.tabsList,
-                  tab: classes.tabsTab,
-                }}
-              >
-                <Tabs.List grow={!isMobile}>
-                  <Tabs.Tab value="info">Informacje</Tabs.Tab>
-                  <Tabs.Tab value="combat">Statystyki</Tabs.Tab>
-                  <Tabs.Tab value="class">Klasa</Tabs.Tab>
-                  <Tabs.Tab value="equipment">Ekwipunek</Tabs.Tab>
-                  <Tabs.Tab value="abilities">Zdolności</Tabs.Tab>
-                  {hasAlchemyAccess ? (
-                    <Tabs.Tab value="alchemy">Alchemia</Tabs.Tab>
-                  ) : null}
-                </Tabs.List>
-              </Tabs>
-              <QuickFindTrigger
-                compact={Boolean(compactSearch)}
-                label="Szukaj…"
-                className={classes.sheetSearch}
-              />
-            </div>
-          </div>
-
-          <Divider my="sm" />
-
           <Stack>
             {activeTab === "info" && <InfoTab />}
             {activeTab === "battle" && <BattleTab />}
@@ -176,51 +96,20 @@ export function SheetView() {
         </main>
       </div>
 
-      <Drawer
-        opened={Boolean(isMobile && mobileSidebarOpen)}
-        onClose={() => setMobileSidebarOpen(false)}
-        title="Panel postaci"
-        position="left"
-        size="min(92vw, 420px)"
-        padding="md"
-      >
-        <div className={classes.drawerNav}>
-          <Button
-            component={Link}
-            to="/"
-            variant="light"
-            size="compact-sm"
-            leftSection={<House size={14} />}
-          >
-            Start
-          </Button>
-          <Button
-            component={Link}
-            to="/wiki"
-            variant="light"
-            size="compact-sm"
-            leftSection={<BookOpen size={14} />}
-          >
-            Podręcznik
-          </Button>
-        </div>
-        <AppSidebar
-          activeTab={activeTab}
-          onOpenBattle={() => {
-            setActiveTab("battle");
-            setMobileSidebarOpen(false);
-          }}
-          onOpenNotes={handleOpenNotes}
-          onOpenReset={(skipConfirm) => {
-            requestReset(skipConfirm);
-            setMobileSidebarOpen(false);
-          }}
-          onImportError={setImportError}
-          showAllOnCompact
-        />
-      </Drawer>
-
-      {resetModal}
+      {isMobile && drawerSlot
+        ? createPortal(
+            <AppSidebar
+              activeTab={activeTab}
+              onOpenBattle={() => {
+                setActiveTab("battle");
+                setMobileSidebarOpen(false);
+              }}
+              onOpenNotes={handleOpenNotes}
+              showAllOnCompact
+            />,
+            drawerSlot,
+          )
+        : null}
     </>
   );
 }

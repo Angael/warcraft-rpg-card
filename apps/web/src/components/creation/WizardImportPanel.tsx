@@ -1,6 +1,6 @@
 import { analytics } from "@/analytics";
-import { CharacterRow } from "@/components/CharacterSelectTile";
 import { UiTile } from "@/components/UiTile";
+import { CharacterRow } from "@/components/characters/CharacterRow";
 import { RemoteCharacterImportPanel } from "@/components/creation/RemoteCharacterImportPanel";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";

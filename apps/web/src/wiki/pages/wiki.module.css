@@ -168,7 +168,7 @@
 }
 .kindToolbar {
   position: sticky;
-  top: 8px;
+  top: var(--app-sticky-top, 96px);
   z-index: 5;
   margin: 0 0 16px;
 }
@@ -210,6 +210,32 @@
   margin-left: 8px;
   font-size: 0.8rem;
   font-weight: 500;
+  color: var(--wk-muted);
+}
+.subgroupTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin: 12px 0 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+}
+.groupTitle + .subgroupTitle {
+  margin-top: 4px;
+}
+.subgroupNote {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.groupNote {
+  margin: -2px 0 6px;
+  font-size: 0.8rem;
+  line-height: 1.35;
   color: var(--wk-muted);
 }
 .groupTitle {
@@ -474,23 +500,6 @@
   padding-left: 8px;
   border-left: 3px solid var(--ka, var(--wk-gold));
 }
-.asideMore {
-  display: block;
-  margin-top: 6px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  text-align: left;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--wk-link);
-  text-decoration: none;
-  cursor: pointer;
-}
-.asideMore:hover {
-  text-decoration: underline;
-}
 @media (min-width: 700px) and (max-width: 1099px) {
   .sideLinks {
     display: grid;
@@ -518,6 +527,17 @@
   align-items: baseline;
   margin-bottom: 6px;
 }
+.rankBadge {
+  flex-shrink: 0;
+  min-width: 22px;
+}
+.rankText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
 /* Child sections. */
 .children {
@@ -529,6 +549,14 @@
   gap: 10px;
   margin: 0 0 12px;
   font-size: 1.25rem;
+}
+.sectionNote {
+  margin: -6px 0 12px;
+  font-size: 0.88rem;
+  color: var(--wk-muted);
+}
+.sectionNote::first-letter {
+  text-transform: uppercase;
 }
 .sectionTitle .aside {
   font-size: 0.8rem;
@@ -561,7 +589,7 @@
   );
   border-left: 3px solid var(--ka-line, var(--wk-line));
   box-shadow: 0 6px 16px rgba(70, 53, 20, 0.05);
-  scroll-margin-top: 90px;
+  scroll-margin-top: var(--app-sticky-top, 96px);
   transition: box-shadow 0.3s;
 }
 .cardHead {
@@ -681,7 +709,7 @@
       rgba(255, 248, 236, 0.96)
     );
   box-shadow: 0 8px 20px rgba(70, 53, 20, 0.07);
-  scroll-margin-top: 90px;
+  scroll-margin-top: var(--app-sticky-top, 96px);
 }
 .originCard > * {
   margin-bottom: 0 !important;
@@ -754,7 +782,7 @@
     rgba(255, 248, 236, 0.92)
   );
   box-shadow: 0 4px 12px rgba(70, 53, 20, 0.05);
-  scroll-margin-top: 90px;
+  scroll-margin-top: var(--app-sticky-top, 96px);
   transition: border-color 120ms ease, background 120ms ease;
 }
 .identityRow:hover {
@@ -852,7 +880,7 @@
   border: 1px solid rgba(111, 79, 52, 0.16);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.7);
-  scroll-margin-top: 90px;
+  scroll-margin-top: var(--app-sticky-top, 96px);
 }
 .tierLevel {
   display: flex;
@@ -882,7 +910,7 @@
   border-left: 3px solid var(--ka, var(--wk-gold));
   border-radius: 16px;
   background: rgba(255, 250, 241, 0.6);
-  scroll-margin-top: 90px;
+  scroll-margin-top: var(--app-sticky-top, 96px);
   transition: box-shadow 0.3s;
 }
 .levelHead {

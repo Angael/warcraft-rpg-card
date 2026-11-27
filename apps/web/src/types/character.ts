@@ -137,7 +137,8 @@ export interface Character {
   faithOrPatron: string;
   affiliation: string;
   profession: string;
-  madness: string;
+  /** Punkty Szaleństwa (podręcznik s. 495): liczba ≥ 0, bez górnego limitu. */
+  madness: number;
   phobias: string;
   manias: string;
 
@@ -216,7 +217,7 @@ export const validateCharacter = (data: unknown): data is Character => {
       typeof char.faithOrPatron === "string" &&
       typeof char.affiliation === "string" &&
       typeof char.profession === "string" &&
-      typeof char.madness === "string" &&
+      typeof char.madness === "number" &&
       typeof char.phobias === "string" &&
       typeof char.manias === "string" &&
       typeof char.scratchNotes === "string" &&
@@ -258,7 +259,7 @@ export const createDefaultCharacter = (): Character => ({
   faithOrPatron: "",
   affiliation: "",
   profession: "",
-  madness: "",
+  madness: 0,
   phobias: "",
   manias: "",
 

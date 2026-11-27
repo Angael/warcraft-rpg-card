@@ -57,6 +57,24 @@ describe("search", () => {
     ]);
   });
 
+  it("finds school abilities by structured stats and distinguishes different stats", () => {
+    const ability = {
+      kind: "ability",
+      name: "Pocisk",
+      text: "Wystrzeliwujesz we wroga pocisk z magicznej energii.",
+      page: 1,
+      parentId: "abilitySchool:test",
+    } as const;
+    const d = buildSearchDocs([
+      { ...ability, id: "ability:a", fields: { Obrażenia: "1d10 [Krew]" } },
+      { ...ability, id: "ability:b", fields: { Obrażenia: "1d10 [Lód]" } },
+    ]);
+    expect(search(d, "pocisk obrazenia krew").map((h) => h.entry.id)).toEqual([
+      "ability:a",
+    ]);
+    expect(search(d, "pocisk")).toHaveLength(2);
+  });
+
   it("dedupes identical options and demotes generic numeric names", () => {
     const d = buildSearchDocs([
       e("pathOption:a", "pathOption", "+2 STR, +2 CHA", "+2 STR, +2 CHA"),

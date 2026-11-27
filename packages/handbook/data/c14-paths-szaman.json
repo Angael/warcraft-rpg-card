@@ -160,7 +160,7 @@
       "name": "Reinkarnacja",
       "page": 137,
       "parentId": "pathLevel:szaman:szaman_bitewny:18",
-      "text": "kiedy tracisz przytomność, możesz użyć 1 Punktu Przeznaczenia by móc powrócić z 1d8+1/10 STA Życia. Jest to akcja darmowa.",
+      "text": "kiedy tracisz przytomność, możesz użyć 1 [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] by móc powrócić z 1d8+1/10 STA Życia. Jest to akcja darmowa.",
       "classPathId": "classPath:szaman:szaman_bitewny",
       "level": 18
     },
@@ -170,7 +170,7 @@
       "name": "Przeładowana ofensywa",
       "page": 137,
       "parentId": "pathLevel:szaman:szaman_bitewny:18",
-      "text": "pierwsza zdolność ofensywna lub atak podstawowy, który zada obrażenia w turze, zada dodatkowo 1d4 obrażeń prawdziwych celowi [nie mnoży się w przypadku trafień krytycznych]. Jeśli zdolność zadała obrażenia więcej niż 1 celowi, Szaman wybiera, który cel otrzyma obrażenia.",
+      "text": "pierwsza zdolność ofensywna lub atak podstawowy, który zada obrażenia w turze, zada dodatkowo 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] celowi [nie mnoży się w przypadku trafień krytycznych]. Jeśli zdolność zadała obrażenia więcej niż 1 celowi, Szaman wybiera, który cel otrzyma obrażenia.",
       "classPathId": "classPath:szaman:szaman_bitewny",
       "level": 18
     },
@@ -209,7 +209,7 @@
       "name": "Świadek Przeznaczenia",
       "page": 138,
       "parentId": "pathLevel:szaman:prorok:1",
-      "text": "kiedy osiągniesz 40 SPT, zyskujesz 1 dodatkowy Punkt Przeznaczenia.",
+      "text": "kiedy osiągniesz 40 SPT, zyskujesz 1 dodatkowy [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]].",
       "classPathId": "classPath:szaman:prorok",
       "level": 1
     },
@@ -352,7 +352,7 @@
       "name": "Ten, który zmienia teraźniejszość",
       "page": 138,
       "parentId": "pathLevel:szaman:prorok:19",
-      "text": "ilekroć używasz Punktu Przeznaczenia, by przerzucić szansę na sukces jednej z akcji, rzut odbywa się 2 razy i wybierany jest korzystniejszy wynik.",
+      "text": "ilekroć używasz [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], by przerzucić szansę na sukces jednej z akcji, rzut odbywa się 2 razy i wybierany jest korzystniejszy wynik.",
       "classPathId": "classPath:szaman:prorok",
       "level": 19
     },
@@ -362,7 +362,7 @@
       "name": "Ten, który odmienia kolej rzeczy",
       "page": 138,
       "parentId": "pathLevel:szaman:prorok:19",
-      "text": "możesz użyć swojego Punktu Przeznaczenia, by móc przerzucić rzut sojuszniczego celu [nie musi być chętny]. Jest to darmowa reakcja, którą możesz użyć raz na turę. Dodatkowo, zyskujesz 1 dodatkowy Punkt Przeznaczenia.",
+      "text": "możesz użyć swojego [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], by móc przerzucić rzut sojuszniczego celu [nie musi być chętny]. Jest to darmowa reakcja, którą możesz użyć raz na turę. Dodatkowo, zyskujesz 1 dodatkowy Punkt Przeznaczenia.",
       "classPathId": "classPath:szaman:prorok",
       "level": 19
     },
@@ -372,7 +372,7 @@
       "name": "Ten, który łamie przeznaczenie",
       "page": 138,
       "parentId": "pathLevel:szaman:prorok:19",
-      "text": "raz na dzień, możesz zużyć 2 Punkty Przeznaczenia, by użyć akcji „Trybu Heroicznego” bez niszczenia swojego Punktu Przeznaczenia.",
+      "text": "raz na dzień, możesz zużyć 2 [[Punkty Przeznaczenia|keyword:punkty_przeznaczenia]], by użyć akcji „Trybu Heroicznego” bez niszczenia swojego Punktu Przeznaczenia.",
       "classPathId": "classPath:szaman:prorok",
       "level": 19
     },
@@ -487,7 +487,7 @@
       "name": "Widzący",
       "page": 139,
       "parentId": "pathLevel:szaman:elementalista_kregu_ziemi:9",
-      "text": "otrzymujesz 1 Punkt Przeznaczenia. Użycie Punktu Przeznaczenia zapewnia 1d4+2/+2 Osłony i odnawia 1 Energii.",
+      "text": "otrzymujesz 1 [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]]. Użycie Punktu Przeznaczenia zapewnia 1d4+2/+2 [[Osłony|keyword:oslona]] i odnawia 1 Energii.",
       "classPathId": "classPath:szaman:elementalista_kregu_ziemi",
       "level": 9
     },
@@ -497,7 +497,7 @@
       "name": "Sługa Sił Natury",
       "page": 139,
       "parentId": "pathLevel:szaman:elementalista_kregu_ziemi:9",
-      "text": "po użyciu zdolności z każdej Księgi żywiołów (Powietrze, Woda, Ogień, Ziemia, o czasie rzucania co najmniej 0,5 tury), wrogowie w zasięgu 7j. od szamana otrzymują 1d4+1 obrażeń prawdziwych natychmiastowych, a sojusznicy zostają uzdrowieni o tę wartość.",
+      "text": "po użyciu zdolności z każdej Księgi żywiołów (Powietrze, Woda, Ogień, Ziemia, o czasie rzucania co najmniej 0,5 tury), wrogowie w zasięgu 7j. od szamana otrzymują 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]] natychmiastowych, a sojusznicy zostają uzdrowieni o tę wartość.",
       "classPathId": "classPath:szaman:elementalista_kregu_ziemi",
       "level": 9
     },
@@ -538,7 +538,7 @@
       "name": "Opanowane Żywiołaki",
       "page": 139,
       "parentId": "pathLevel:szaman:elementalista_kregu_ziemi:13",
-      "text": "twoje Żywiołaki stają się odporne na Strach, Spętanie, Ogłuszenie i Spowolnienie. Otrzymują również +1 Odporności na Magię.",
+      "text": "twoje Żywiołaki stają się odporne na [[Strach|keyword:strach_x]], [[Spętanie|keyword:spetanie]], [[Ogłuszenie|keyword:ogluszenie_x]] i [[Spowolnienie|keyword:spowolnienie_x_y]]. Otrzymują również +1 [[Odporności na Magię|keyword:odpornosc_na_magie]].",
       "classPathId": "classPath:szaman:elementalista_kregu_ziemi",
       "level": 13
     },
@@ -584,7 +584,7 @@
       "name": "Natchnienie Żywiołu",
       "page": 139,
       "parentId": "pathLevel:szaman:elementalista_kregu_ziemi:19",
-      "text": "ilekroć użyjesz zdolności z Księgi żywiołów [o czasie rzucania co najmniej 0,5 tury] po raz pierwszy w walce, kolejny atak zostaje wzmocniony. Różne wzmocnienia kumulują się.\n- Powietrze – staje się trudniejszy do zniweczenia reakcją o 15 i może zostać wyprowadzony z odległości 2,5 j.\n- Ogień – zada dodatkowe 1d4 obrażeń. Jeśli rzucisz maksymalną wartość na dowolnej kości obrażeń, możesz dorzucić dodatkową, taką samą kość [raz na daną kość].\n- Woda – uzdrowi Cię za 1/4 zadanych obrażeń.\n- Ziemia – atak zada połowę obrażeń wrogom w rozbłysku wokół celu.",
+      "text": "ilekroć użyjesz zdolności z Księgi żywiołów [o czasie rzucania co najmniej 0,5 tury] po raz pierwszy w walce, kolejny atak zostaje wzmocniony. Różne wzmocnienia kumulują się.\n- Powietrze – staje się trudniejszy do zniweczenia reakcją o 15 i może zostać wyprowadzony z odległości 2,5 j.\n- Ogień – zada dodatkowe 1d4 obrażeń. Jeśli rzucisz maksymalną wartość na dowolnej kości obrażeń, możesz dorzucić dodatkową, taką samą kość [raz na daną kość].\n- Woda – uzdrowi Cię za 1/4 zadanych obrażeń.\n- Ziemia – atak zada połowę obrażeń wrogom w [[rozbłysku|keyword:rozblysk]] wokół celu.",
       "classPathId": "classPath:szaman:elementalista_kregu_ziemi",
       "level": 19
     },
@@ -659,7 +659,7 @@
       "name": "Mistrz Ewolucji",
       "page": 140,
       "parentId": "pathLevel:szaman:mroczny_szaman:1",
-      "text": "na początku sesji otrzymujesz 1 Punkt Ewolucji [PE]. Za każdy nie wykorzystany w czasie sesji Punkt Przeznaczenia, Szaman otrzymuje na koniec sesji 1 dodatkowy PE. Limit PE to 25 punktów. Możesz zużyć zdobyte punkty PE, by wykupić „Ewolucję” z tabelki (dla siebie lub dla innego wybranego celu w zasięgu 10 jednostek). Możesz też zużyć 6 PE by wylosować Ewolucję z tej samej tabelki dla wskazanego celu. Używanie punktów ewolucji to akcja bez kosztu energii, pewna, a czasie rzucania 1 tury. Musisz widzieć cel rzucania. Efekt Ewolucji może zostać oczyszczony przez efekty większego oczyszczenia.",
+      "text": "na początku sesji otrzymujesz 1 Punkt Ewolucji [PE]. Za każdy nie wykorzystany w czasie sesji [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]], Szaman otrzymuje na koniec sesji 1 dodatkowy PE. Limit PE to 25 punktów. Możesz zużyć zdobyte punkty PE, by wykupić „Ewolucję” z tabelki (dla siebie lub dla innego wybranego celu w zasięgu 10 jednostek). Możesz też zużyć 6 PE by wylosować Ewolucję z tej samej tabelki dla wskazanego celu. Używanie punktów ewolucji to akcja bez kosztu energii, pewna, a czasie rzucania 1 tury. Musisz widzieć cel rzucania. Efekt Ewolucji może zostać oczyszczony przez efekty większego [[oczyszczenia|keyword:oczyszczenie]].",
       "classPathId": "classPath:szaman:mroczny_szaman",
       "level": 1,
       "refs": [
@@ -672,7 +672,7 @@
       "name": "Groteskowa Persona",
       "page": 140,
       "parentId": "pathLevel:szaman:mroczny_szaman:7",
-      "text": "jeśli Charyzma postaci jest mniejsza niż 10, postać zyskuje +1 Punkt Przygotowania i +1 PE na koniec każdej sesji. Kiedy obejmujesz cel „Licznymi Mackami”, możesz zapewnić mu +2 STA i do innej (wybranej) Cechy.",
+      "text": "jeśli Charyzma postaci jest mniejsza niż 10, postać zyskuje +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i +1 PE na koniec każdej sesji. Kiedy obejmujesz cel „Licznymi Mackami”, możesz zapewnić mu +2 STA i do innej (wybranej) Cechy.",
       "classPathId": "classPath:szaman:mroczny_szaman",
       "level": 7
     },
@@ -794,7 +794,7 @@
       "name": "Nova Pustki i Zepsucia –wywołujesz wybuch",
       "page": 140,
       "parentId": "pathLevel:szaman:mroczny_szaman:19",
-      "text": "Nova Pustki i Zepsucia –wywołujesz wybuch negatywnych energii, który obejmuje wszystkie cele na obszarze (9, 18 lub 27) w zasięgu do 10+1/5 INT j. Nova zadaje natychmiastowo obrażenia o wartości 1/15 INT(1d4+1) obrażeń prawdziwych [Cień], jak również nakłada klątwę, która zadaje na początku każdej tury celu dodatkowe 1d4+1 obrażeń prawdziwych [Śmierć] – klątwa utrzymuje się do 10 tur. Istoty, które otrzymały od zdolności co najmniej 30 punktów obrażeń, zostają objęte losową Mutacją [jeśli istota jest śmiertelna – ostateczną decyzję co do statusu podejmuje Mistrz Gry]. W chwili przemiany istota musi zdać test na Odwagę – jeśli nie zda, zostaje Ogłuszona na 1d4 tur, jak również spowolnienie (2,10)",
+      "text": "Nova Pustki i Zepsucia –wywołujesz wybuch negatywnych energii, który obejmuje wszystkie cele na obszarze (9, 18 lub 27) w zasięgu do 10+1/5 INT j. Nova zadaje natychmiastowo obrażenia o wartości 1/15 INT(1d4+1) obrażeń [[prawdziwych|keyword:prawdziwe]] [Cień], jak również nakłada [[klątwę|keyword:klatwa_x]], która zadaje na początku każdej tury celu dodatkowe 1d4+1 obrażeń prawdziwych [Śmierć] – klątwa utrzymuje się do 10 tur. Istoty, które otrzymały od zdolności co najmniej 30 punktów obrażeń, zostają objęte losową Mutacją [jeśli istota jest śmiertelna – ostateczną decyzję co do statusu podejmuje Mistrz Gry]. W chwili przemiany istota musi zdać test na Odwagę – jeśli nie zda, zostaje Ogłuszona na 1d4 tur, jak również [[spowolnienie|keyword:spowolnienie_x_y]] (2,10)",
       "classPathId": "classPath:szaman:mroczny_szaman",
       "level": 19,
       "fields": {
@@ -858,7 +858,7 @@
       "name": "Leśne Przywołańce",
       "page": 141,
       "parentId": "pathLevel:szaman:wiedzma:3",
-      "text": "każda istota przyzwana przez Wiedźmę otrzymuje +1 Odporności na Magię, +5 szansy na sukces akcji ofensywnych i zadaje +1 obrażeń.",
+      "text": "każda istota przyzwana przez Wiedźmę otrzymuje +1 [[Odporności na Magię|keyword:odpornosc_na_magie]], +5 szansy na sukces akcji ofensywnych i zadaje +1 obrażeń.",
       "classPathId": "classPath:szaman:wiedzma",
       "level": 3
     },
@@ -889,7 +889,7 @@
       "name": "Soki Wrogów",
       "page": 141,
       "parentId": "pathLevel:szaman:wiedzma:8",
-      "text": "możesz uwarzyć dawkę eliksiru z pozostałości pokonanego wroga. Za 1 Punkt Przygotowania i 15 minut wytwarzasz miksturę, która daje na 1 dobę bonus równy 1/10 najwyższej Cechy przeciwnika. Wypicie innego eliksiru z tej zdolności usuwa efekty poprzedniego. Z jednego wroga może powstać więcej niż 1 Eliksir. Eliksir jest stabilny przez 3 dni, potem ulega zniszczeniu.",
+      "text": "możesz uwarzyć dawkę eliksiru z pozostałości pokonanego wroga. Za 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i 15 minut wytwarzasz miksturę, która daje na 1 dobę bonus równy 1/10 najwyższej Cechy przeciwnika. Wypicie innego eliksiru z tej zdolności usuwa efekty poprzedniego. Z jednego wroga może powstać więcej niż 1 Eliksir. Eliksir jest stabilny przez 3 dni, potem ulega zniszczeniu.",
       "classPathId": "classPath:szaman:wiedzma",
       "level": 8
     },
@@ -899,7 +899,7 @@
       "name": "Soki Przyjaciela",
       "page": 141,
       "parentId": "pathLevel:szaman:wiedzma:8",
-      "text": "możesz uwarzyć dawkę eliksiru z krwi sojusznika, którą możesz wypić jedynie ty. Za 1 Punkt Przygotowania i 15 minut wytwarzasz miksturę, która na 1 dobę zmniejsza Maksymalne Życie sojusznika o 1d4, ale w zamian otrzymujesz 1 z jego zdolności rasowych. Można użyć raz na dobę. Eliksir jest stabilny przez 1 dobę.",
+      "text": "możesz uwarzyć dawkę eliksiru z krwi sojusznika, którą możesz wypić jedynie ty. Za 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i 15 minut wytwarzasz miksturę, która na 1 dobę zmniejsza Maksymalne Życie sojusznika o 1d4, ale w zamian otrzymujesz 1 z jego zdolności rasowych. Można użyć raz na dobę. Eliksir jest stabilny przez 1 dobę.",
       "classPathId": "classPath:szaman:wiedzma",
       "level": 8
     },
@@ -909,7 +909,7 @@
       "name": "Kocioł Kolizyjny",
       "page": 141,
       "parentId": "pathLevel:szaman:wiedzma:8",
-      "text": "posyłasz Zaklęty Kocioł w linii (zasięg do 5 j.). Kocioł uderza w pierwszy cel, zadaje mu 3d4+6 obrażeń fizycznych i wywołuje test na Ogłuszenie (10). Kocioł otrzymuje przy zderzeniu 1d4+1 obrażeń prawdziwych. Jest to akcja pewna typu („Inne”), o czasie rzucania: 0,5 tury. Można jej użyć raz na 4 tury.",
+      "text": "posyłasz Zaklęty Kocioł w linii (zasięg do 5 j.). Kocioł uderza w pierwszy cel, zadaje mu 3d4+6 obrażeń fizycznych i wywołuje test na [[Ogłuszenie|keyword:ogluszenie_x]] (10). Kocioł otrzymuje przy zderzeniu 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]]. Jest to akcja pewna typu („Inne”), o czasie rzucania: 0,5 tury. Można jej użyć raz na 4 tury.",
       "classPathId": "classPath:szaman:wiedzma",
       "level": 8
     },
@@ -939,7 +939,7 @@
       "name": "Dziki Kocioł",
       "page": 141,
       "parentId": "pathLevel:szaman:wiedzma:14",
-      "text": "jako akcję darmową możesz przelać wiele mocy w swój Kocioł. Kocioł wystrzeli w 3 wybranych wrogów w zasięgu do 10 j. od siebie pociski zadające 1d4+1 obrażeń przebijających [Natura], jak również przyzwie na polach w promieniu do 3 j. 2 Żałosne Impy. Efektu można użyć 3 razy dziennie, maksymalnie 1 raz na turę.",
+      "text": "jako akcję darmową możesz przelać wiele mocy w swój Kocioł. Kocioł wystrzeli w 3 wybranych wrogów w zasięgu do 10 j. od siebie pociski zadające 1d4+1 obrażeń [[przebijających|keyword:przebijajace]] [Natura], jak również przyzwie na polach w promieniu do 3 j. 2 Żałosne Impy. Efektu można użyć 3 razy dziennie, maksymalnie 1 raz na turę.",
       "classPathId": "classPath:szaman:wiedzma",
       "level": 14
     },
@@ -959,7 +959,7 @@
       "name": "Rytuał Plag",
       "page": 141,
       "parentId": "pathLevel:szaman:wiedzma:19",
-      "text": "możesz przeprowadzić 4 godzinny rytuał o koszcie 6 Punktów Przygotowania. Przed jego rozpoczęciem, wybierz jeden z jego możliwych efektów:\n- Klątwa Choroby – istota zapada na ciężką chorobę. Każdej Północy jej maksymalne Życie spada o 3, a kiedy sięgnie 0 istota umiera. Dodatkowo, począwszy od momentu w którym istota straciła w ten sposób co najmniej 15 Maksymalnych Punktów Życia, szansę na sukces jej wszystkich akcji spadają o 20. Klątwę można oczyścić tylko przy użyciu Serca Magii jako źródła mocy, które pochłonie rytuał oczyszczający (lub innego Reliktu lub miejsca wielkiej Mocy). By rzucić zaklęcie, musiałeś widzieć istotę w ciągu ostatniej doby.\n- Spaczenie Ziemi – ziemie w promieniu do 5 kilometrów od miejsca rzucania Rytuału stają się jałowe. Roślinność staje się trująca, a zwierzęta wrogie wszelkiemu innemu życiu. Efekt narasta stopniowo, a pełną siłę osiąga po miesiącu. Po tym czasie Rytuał można powtórzyć, by zwiększyć promień Klątwy o kolejne 5 km. Ziemia pozostaje przeklęta na wieki, chyba że wszelkie życie na jej obszarze zostanie wytępione.\n- Rytuał Życia – rytualnie składasz w ofierze Humanoida. Ty lub inna istota przez Ciebie wybrana (obecna w miejscu rytuału) staje się biologicznie młodsza o 10 lat (o ile zabijany Humanoida nie był w wieku podeszłym).",
+      "text": "możesz przeprowadzić 4 godzinny rytuał o koszcie 6 [[Punktów Przygotowania|keyword:punkty_przygotowania]]. Przed jego rozpoczęciem, wybierz jeden z jego możliwych efektów:\n- [[Klątwa|keyword:klatwa_x]] Choroby – istota zapada na ciężką chorobę. Każdej Północy jej maksymalne Życie spada o 3, a kiedy sięgnie 0 istota umiera. Dodatkowo, począwszy od momentu w którym istota straciła w ten sposób co najmniej 15 Maksymalnych Punktów Życia, szansę na sukces jej wszystkich akcji spadają o 20. Klątwę można oczyścić tylko przy użyciu Serca Magii jako źródła mocy, które pochłonie rytuał oczyszczający (lub innego Reliktu lub miejsca wielkiej Mocy). By rzucić zaklęcie, musiałeś widzieć istotę w ciągu ostatniej doby.\n- Spaczenie Ziemi – ziemie w promieniu do 5 kilometrów od miejsca rzucania Rytuału stają się jałowe. Roślinność staje się trująca, a zwierzęta wrogie wszelkiemu innemu życiu. Efekt narasta stopniowo, a pełną siłę osiąga po miesiącu. Po tym czasie Rytuał można powtórzyć, by zwiększyć promień Klątwy o kolejne 5 km. Ziemia pozostaje przeklęta na wieki, chyba że wszelkie życie na jej obszarze zostanie wytępione.\n- Rytuał Życia – rytualnie składasz w ofierze Humanoida. Ty lub inna istota przez Ciebie wybrana (obecna w miejscu rytuału) staje się biologicznie młodsza o 10 lat (o ile zabijany Humanoida nie był w wieku podeszłym).",
       "classPathId": "classPath:szaman:wiedzma",
       "level": 19
     },
@@ -1028,7 +1028,7 @@
       "name": "Duchy Dzikich Ostępów",
       "page": 142,
       "parentId": "pathLevel:szaman:stroz_duchow_dziczy:4",
-      "text": "Zwierzęce Formy w które wchodzi Szaman zyskują specjalne dla siebie bonusy (tabela). Po osiągnięciu poziomu 10-tego, postać może zyskać przy wejściu w jedną ze Zwierzęcych Form jeden z bonusów (zależnie od wybranych talentów poziomu 10-tego) – koszt pozyskania bonusu to 1 Punkt Przygotowania.",
+      "text": "Zwierzęce Formy w które wchodzi Szaman zyskują specjalne dla siebie bonusy (tabela). Po osiągnięciu poziomu 10-tego, postać może zyskać przy wejściu w jedną ze Zwierzęcych Form jeden z bonusów (zależnie od wybranych talentów poziomu 10-tego) – koszt pozyskania bonusu to 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
       "classPathId": "classPath:szaman:stroz_duchow_dziczy",
       "level": 4,
       "refs": [
@@ -1041,7 +1041,7 @@
       "name": "+1 Punkt Przygotowania",
       "page": 142,
       "parentId": "pathLevel:szaman:stroz_duchow_dziczy:4",
-      "text": "+1 Punkt Przygotowania",
+      "text": "+1 [[Punkt Przygotowania|keyword:punkty_przygotowania]]",
       "classPathId": "classPath:szaman:stroz_duchow_dziczy",
       "level": 4
     },
@@ -1072,7 +1072,7 @@
       "name": "Pieśń Duchów",
       "page": 142,
       "parentId": "pathLevel:szaman:stroz_duchow_dziczy:7",
-      "text": "postać zyskuje zdolność „Pieśń Żywiołów” z Księgi Harmonii Żywiołów. Postać zyskuje dodatkowo +1 Punkt Przygotowania.",
+      "text": "postać zyskuje zdolność „Pieśń Żywiołów” z Księgi Harmonii Żywiołów. Postać zyskuje dodatkowo +1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].",
       "classPathId": "classPath:szaman:stroz_duchow_dziczy",
       "level": 7
     },
@@ -1113,7 +1113,7 @@
       "name": "Ryty Dzikich Duchów",
       "page": 142,
       "parentId": "pathLevel:szaman:stroz_duchow_dziczy:13",
-      "text": "postać zyskuje pulę Punktów Przygotowania o wartości 1+1/20 SPT. Punkty z tej puli mogą być wykorzystywane jedynie dla pozyskiwania bonusów żywiołów przy wchodzeniu w Zwierzęce Formy.",
+      "text": "postać zyskuje pulę [[Punktów Przygotowania|keyword:punkty_przygotowania]] o wartości 1+1/20 SPT. Punkty z tej puli mogą być wykorzystywane jedynie dla pozyskiwania bonusów żywiołów przy wchodzeniu w Zwierzęce Formy.",
       "classPathId": "classPath:szaman:stroz_duchow_dziczy",
       "level": 13
     },
@@ -1174,7 +1174,7 @@
       "name": "Harmoniczne Duchy",
       "page": 142,
       "parentId": "pathLevel:szaman:stroz_duchow_dziczy:22",
-      "text": "jeśli postać posiada więcej niż jeden talent 10-tego poziomu Szamana, zyskuje ona możliwość połączenia tych mocy. Kiedy postać wchodzi w jedną ze swoich Zwierzęcych Form, może wybrać by zapłacić sumarycznie 2 Punkty Przygotowania (zamiast 1 Punktu), by wybrać bonusy zapewniane przez 2 różne żywioły.",
+      "text": "jeśli postać posiada więcej niż jeden talent 10-tego poziomu Szamana, zyskuje ona możliwość połączenia tych mocy. Kiedy postać wchodzi w jedną ze swoich Zwierzęcych Form, może wybrać by zapłacić sumarycznie 2 [[Punkty Przygotowania|keyword:punkty_przygotowania]] (zamiast 1 Punktu), by wybrać bonusy zapewniane przez 2 różne żywioły.",
       "classPathId": "classPath:szaman:stroz_duchow_dziczy",
       "level": 22
     },
@@ -1273,7 +1273,7 @@
       "name": "+1 Odporności na Magię",
       "page": 143,
       "parentId": "pathLevel:szaman:medrzec_glebin:4",
-      "text": "+1 Odporności na Magię",
+      "text": "+1 [[Odporności na Magię|keyword:odpornosc_na_magie]]",
       "classPathId": "classPath:szaman:medrzec_glebin",
       "level": 4
     },
@@ -1323,7 +1323,7 @@
       "name": "Rytuał Błogosławieństwa Wód",
       "page": 143,
       "parentId": "pathLevel:szaman:medrzec_glebin:19",
-      "text": "możesz przeprowadzić 4 godzinny rytuał o koszcie 6 Punktów Przygotowania. Przed jego rozpoczęciem, wybierz jeden z jego możliwych efektów:\n- Rytuał Dobrych Rejsów – zwiększa szybkość danego statku o 25% na kolejny miesiąc. Zmniejsza szansę na wystąpienie niebezpiecznego „losowego spotkania” na morzu dwukrotnie.\n- Uświęcenie wód – uświęca wodę w wybranych zbiornikach w promieniu do 20 jednostek [metrów]. Uświęcona woda powoduje uleczenie tego, kto ją wypije o 3d4 Życia [za 250 ml, 0,5 tury]. Nieumarli, którzy wejdą w kontakt z tą wodą, otrzymają 3d4 obrażeń prawdziwych. Woda pozostaje uświęcona przez tydzień.\n- Namaszczenie – błogosławisz 250 ml wody. Ten, kto ją wypije zostaje uzdrowiony ze wszystkich chorób, odzyska 100% swoich punktów Życia i zostanie oczyszczona ze wszystkich negatywnych efektów. Jeśli zostanie wlana do ust istoty, która zmarła do 3 dni temu [do 7, jeśli ciało było chłodzone lub objęte modlitwami], istota ta będzie mogła powrócić do ciała i zostać wskrzeszona.",
+      "text": "możesz przeprowadzić 4 godzinny rytuał o koszcie 6 [[Punktów Przygotowania|keyword:punkty_przygotowania]]. Przed jego rozpoczęciem, wybierz jeden z jego możliwych efektów:\n- Rytuał Dobrych Rejsów – zwiększa szybkość danego statku o 25% na kolejny miesiąc. Zmniejsza szansę na wystąpienie niebezpiecznego „losowego spotkania” na morzu dwukrotnie.\n- Uświęcenie wód – uświęca wodę w wybranych zbiornikach w promieniu do 20 jednostek [metrów]. Uświęcona woda powoduje uleczenie tego, kto ją wypije o 3d4 Życia [za 250 ml, 0,5 tury]. Nieumarli, którzy wejdą w kontakt z tą wodą, otrzymają 3d4 obrażeń [[prawdziwych|keyword:prawdziwe]]. Woda pozostaje uświęcona przez tydzień.\n- Namaszczenie – błogosławisz 250 ml wody. Ten, kto ją wypije zostaje uzdrowiony ze wszystkich chorób, odzyska 100% swoich punktów Życia i zostanie oczyszczona ze wszystkich negatywnych efektów. Jeśli zostanie wlana do ust istoty, która zmarła do 3 dni temu [do 7, jeśli ciało było chłodzone lub objęte modlitwami], istota ta będzie mogła powrócić do ciała i zostać wskrzeszona.",
       "classPathId": "classPath:szaman:medrzec_glebin",
       "level": 19
     },
@@ -1384,7 +1384,7 @@
       "name": "Dziedzictwo Cho’Galla",
       "page": 144,
       "parentId": "pathLevel:szaman:kultysta_mlota_zmierzchu:14",
-      "text": "zapewnia +5 WS. Po sukcesie ataku podstawowego (wykonano rzut na obrażenia), twoja następna zdolność w tej turze zyskuje bonus +2 do obrażeń / uzdrowienia / osłony (+1 jeśli grad lub obszarowe).",
+      "text": "zapewnia +5 WS. Po sukcesie ataku podstawowego (wykonano rzut na obrażenia), twoja następna zdolność w tej turze zyskuje bonus +2 do obrażeń / uzdrowienia / [[osłony|keyword:oslona]] (+1 jeśli grad lub obszarowe).",
       "classPathId": "classPath:szaman:kultysta_mlota_zmierzchu",
       "level": 14
     },
@@ -1414,7 +1414,7 @@
       "name": "Dziedzictwo Benedictusa",
       "page": 144,
       "parentId": "pathLevel:szaman:kultysta_mlota_zmierzchu:14",
-      "text": "postać zyskuje +3 CHA za każdy posiadany poziom „Ukrycia”, jak również +1 do Energii za każdy posiadany poziom „Blefowania”. Jeśli postać ma przynajmniej 40 CHA, zyskuje +1 Odporności na Magię.",
+      "text": "postać zyskuje +3 CHA za każdy posiadany poziom „Ukrycia”, jak również +1 do Energii za każdy posiadany poziom „Blefowania”. Jeśli postać ma przynajmniej 40 CHA, zyskuje +1 [[Odporności na Magię|keyword:odpornosc_na_magie]].",
       "classPathId": "classPath:szaman:kultysta_mlota_zmierzchu",
       "level": 14
     },
@@ -1434,7 +1434,7 @@
       "name": "Moc Elementium",
       "page": 144,
       "parentId": "pathLevel:szaman:kultysta_mlota_zmierzchu:14",
-      "text": "Szaman ma możliwość nasycenia pancerza lub broni do walki wręcz mocą żywiołów. Proces zajmuje 30 minut i wymaga 1 Punktu Przygotowania. Daje elementowi pancerza +0,25 Pancerza, a w przypadku broni zwiększa jej obrażenia o +1, ale zmniejsza szansę na trafienie\n- -5. Kultysta może mieć wzmocnionych na raz do 1/10 SPT przedmiotów. Zdjęcie wzmocnienia trwa 10 minut i nie wymaga obecności przedmiotu.",
+      "text": "Szaman ma możliwość nasycenia pancerza lub broni do walki wręcz mocą żywiołów. Proces zajmuje 30 minut i wymaga 1 [[Punktu Przygotowania|keyword:punkty_przygotowania]]. Daje elementowi pancerza +0,25 Pancerza, a w przypadku broni zwiększa jej obrażenia o +1, ale zmniejsza szansę na trafienie\n- -5. Kultysta może mieć wzmocnionych na raz do 1/10 SPT przedmiotów. Zdjęcie wzmocnienia trwa 10 minut i nie wymaga obecności przedmiotu.",
       "classPathId": "classPath:szaman:kultysta_mlota_zmierzchu",
       "level": 14
     },
@@ -1454,7 +1454,7 @@
       "name": "Bastion Szaleństwa",
       "page": 144,
       "parentId": "pathLevel:szaman:kultysta_mlota_zmierzchu:4",
-      "text": "Maksymalne Życie Kultysty rośnie o +2 za każde 15 posiadanych przez niego Punktów Szaleństwa. Jeśli punkty Szaleństwa osiągną wartość 80, postać zyskuje +1 Odporności na Magię.",
+      "text": "Maksymalne Życie Kultysty rośnie o +2 za każde 15 posiadanych przez niego Punktów Szaleństwa. Jeśli punkty Szaleństwa osiągną wartość 80, postać zyskuje +1 [[Odporności na Magię|keyword:odpornosc_na_magie]].",
       "classPathId": "classPath:szaman:kultysta_mlota_zmierzchu",
       "level": 4
     },
@@ -1475,7 +1475,7 @@
       "name": "Moc Niszczyciela",
       "page": 144,
       "parentId": "pathLevel:szaman:kultysta_mlota_zmierzchu:9",
-      "text": "obrażenia od zdolności w przedziale trafienia krytycznego stają się obrażeniami prawdziwymi. Jeśli postać zadaje obrażenia prawdziwe, ich wartość rośnie o +1/5 poziomu postaci. Zwiększa szansę na trafienie krytyczne o +2%.",
+      "text": "obrażenia od zdolności w przedziale trafienia krytycznego stają się obrażeniami [[prawdziwymi|keyword:prawdziwe]]. Jeśli postać zadaje obrażenia prawdziwe, ich wartość rośnie o +1/5 poziomu postaci. Zwiększa szansę na trafienie krytyczne o +2%.",
       "classPathId": "classPath:szaman:kultysta_mlota_zmierzchu",
       "level": 9
     },
@@ -1565,7 +1565,7 @@
       "name": "Duchowy Wir",
       "page": 145,
       "parentId": "pathLevel:szaman:mowca_duchow:1",
-      "text": "Szaman posiada do 10 ładunków Wiru Duchów [WD]. Symbolizują jego wyjątkową bliskość z Duchami Żywiołów. O świcie każdego dnia Szaman regeneruje 2d4 WD. Możesz przeznaczać swoje WD na poniższe czynności:\n- Kiedy rzucisz z sukcesem zdolność leczącą, możesz zwiększyć wartość życia jakie przywróci o d4 [przed rzutem na wartość leczenia] – 2 WD - Kiedy rzucisz z sukcesem zdolność zadającą obrażenia, możesz zwiększyć wartość obrażeń jakie zada o d4 [przed rzutem na wartość obrażeń, kiedy wiesz, że zdolność sięgnęła celu] – 2 WD - Możesz wykonać dodatkowy darmowy atak lub strzał podstawowy [max. 1x na turę] – 4 WD - Regenerujesz 1 Punkt Przeznaczenia – 3 WD - Kiedy otrzymujesz obrażenia, możesz zmniejszyć ich wartość o 2d6+2 – 4 WD",
+      "text": "Szaman posiada do 10 ładunków Wiru Duchów [WD]. Symbolizują jego wyjątkową bliskość z Duchami Żywiołów. O świcie każdego dnia Szaman regeneruje 2d4 WD. Możesz przeznaczać swoje WD na poniższe czynności:\n- Kiedy rzucisz z sukcesem zdolność leczącą, możesz zwiększyć wartość życia jakie przywróci o d4 [przed rzutem na wartość leczenia] – 2 WD - Kiedy rzucisz z sukcesem zdolność zadającą obrażenia, możesz zwiększyć wartość obrażeń jakie zada o d4 [przed rzutem na wartość obrażeń, kiedy wiesz, że zdolność sięgnęła celu] – 2 WD - Możesz wykonać dodatkowy darmowy atak lub strzał podstawowy [max. 1x na turę] – 4 WD - Regenerujesz 1 [[Punkt Przeznaczenia|keyword:punkty_przeznaczenia]] – 3 WD - Kiedy otrzymujesz obrażenia, możesz zmniejszyć ich wartość o 2d6+2 – 4 WD",
       "classPathId": "classPath:szaman:mowca_duchow",
       "level": 1
     },
@@ -1626,7 +1626,7 @@
       "name": "Rytualista",
       "page": 145,
       "parentId": "pathLevel:szaman:mowca_duchow:8",
-      "text": "zyskujesz zdolność pasywną „Zasoby Rytualne”. O świecie każdego dnia generujesz 1 Punkt Przygotowania w Puli Rytualnej.",
+      "text": "zyskujesz zdolność pasywną „Zasoby Rytualne”. O świecie każdego dnia generujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] w Puli Rytualnej.",
       "classPathId": "classPath:szaman:mowca_duchow",
       "level": 8
     },
@@ -1636,7 +1636,7 @@
       "name": "Wierzchowiec Duchów",
       "page": 145,
       "parentId": "pathLevel:szaman:mowca_duchow:8",
-      "text": "możesz przeprowadzić Rytuał o czasie trwania 6 godzin i wymagający 4 Punktów Przygotowania, by zwiększyć Pancerz Wierzchowca o +3, jego maksymalne Życie o 5. Podczas twojej tury, wierzchowiec może wykonać jako darmową akcję 1 atak podstawowy w cel znajdujący się w zwarciu, o szansie równej 55%, o obrażeniach 1d4+1. Dodatkowo, szansa na reakcje wierzchowca rośnie o 5. Tylko jeden wierzchowiec może być na raz wzmocniony.",
+      "text": "możesz przeprowadzić Rytuał o czasie trwania 6 godzin i wymagający 4 [[Punktów Przygotowania|keyword:punkty_przygotowania]], by zwiększyć Pancerz Wierzchowca o +3, jego maksymalne Życie o 5. Podczas twojej tury, wierzchowiec może wykonać jako darmową akcję 1 atak podstawowy w cel znajdujący się w zwarciu, o szansie równej 55%, o obrażeniach 1d4+1. Dodatkowo, szansa na reakcje wierzchowca rośnie o 5. Tylko jeden wierzchowiec może być na raz wzmocniony.",
       "classPathId": "classPath:szaman:mowca_duchow",
       "level": 8
     },
@@ -1666,7 +1666,7 @@
       "name": "Szybsze Rytuały",
       "page": 145,
       "parentId": "pathLevel:szaman:mowca_duchow:12",
-      "text": "skraca czas rzucania zdolności wykorzystujących Punkty Przygotowania z Puli Rytualnej o połowę, jak również obniża koszt tych zdolności o 1 Punkt przygotowania.",
+      "text": "skraca czas rzucania zdolności wykorzystujących [[Punkty Przygotowania|keyword:punkty_przygotowania]] z Puli Rytualnej o połowę, jak również obniża koszt tych zdolności o 1 Punkt przygotowania.",
       "classPathId": "classPath:szaman:mowca_duchow",
       "level": 12
     },
@@ -1717,7 +1717,7 @@
       "name": "Harmonia Drewna i Magii",
       "page": 145,
       "parentId": "pathLevel:szaman:mowca_duchow:18",
-      "text": "możesz zużyć 1 Punkt Przygotowania, by wydłużyć czas działania twoich przywołanych totemów o 1 turę. Jest to pewna akcja darmowa [można użyć raz na godzinę].",
+      "text": "możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by wydłużyć czas działania twoich przywołanych totemów o 1 turę. Jest to pewna akcja darmowa [można użyć raz na godzinę].",
       "classPathId": "classPath:szaman:mowca_duchow",
       "level": 18
     },
@@ -1727,7 +1727,7 @@
       "name": "Totemiczne obrzędy",
       "page": 145,
       "parentId": "pathLevel:szaman:mowca_duchow:18",
-      "text": "jeśli kontrolujesz 3 totemy (lub więcej), możesz zużyć 1 Punkt Przygotowania, by aktywować efekt każdego z nich [maks. 1x/turę].",
+      "text": "jeśli kontrolujesz 3 totemy (lub więcej), możesz zużyć 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], by aktywować efekt każdego z nich [maks. 1x/turę].",
       "classPathId": "classPath:szaman:mowca_duchow",
       "level": 18
     },
@@ -1766,7 +1766,7 @@
       "name": "Zaklinanie Bojowe",
       "page": 146,
       "parentId": "pathLevel:szaman:zaklinacz_bojowy:1",
-      "text": "na początku walki, możesz objąć elementy pancerza jednego sojusznika (nie siebie) jednym typem poznanego Zaklęcia z Księgi Zaklinania. Użycie Zaklęcia Kręgu II i III zawiera w sobie również ulepszenia wcześniejszych kręgów danego rodzaju. Zaklinanie Bojowe kosztuje 4 Energii i 1 Punkt Przygotowania, nie posiada standardowego kosztu, czasu nakładania ani wymagań, ale znika po minucie poza walką. Można użyć Zaklinania Bojowego na standardowo zaklętym ekwipunku bez utraty pierwotnych wzmocnień.",
+      "text": "na początku walki, możesz objąć elementy pancerza jednego sojusznika (nie siebie) jednym typem poznanego Zaklęcia z Księgi Zaklinania. Użycie Zaklęcia Kręgu II i III zawiera w sobie również ulepszenia wcześniejszych kręgów danego rodzaju. Zaklinanie Bojowe kosztuje 4 Energii i 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]], nie posiada standardowego kosztu, czasu nakładania ani wymagań, ale znika po minucie poza walką. Można użyć Zaklinania Bojowego na standardowo zaklętym ekwipunku bez utraty pierwotnych wzmocnień.",
       "classPathId": "classPath:szaman:zaklinacz_bojowy",
       "level": 1
     },
@@ -1827,7 +1827,7 @@
       "name": "Splot Ducha",
       "page": 146,
       "parentId": "pathLevel:szaman:zaklinacz_bojowy:4",
-      "text": "na początku każdej swojej tury, możesz zmniejszyć swoje szanse na sukces akcji\n- -30, aby cel twojego Zaklinania Bojowego otrzymał bonus +10 do sukcesu akcji, +3% szansy na trafienie krytyczne, oraz 2d4/+1d4 Osłony do końca kolejnej tury Szamana.",
+      "text": "na początku każdej swojej tury, możesz zmniejszyć swoje szanse na sukces akcji\n- -30, aby cel twojego Zaklinania Bojowego otrzymał bonus +10 do sukcesu akcji, +3% szansy na trafienie krytyczne, oraz 2d4/+1d4 [[Osłony|keyword:oslona]] do końca kolejnej tury Szamana.",
       "classPathId": "classPath:szaman:zaklinacz_bojowy",
       "level": 4
     },
@@ -1848,7 +1848,7 @@
       "name": "Pieczęć Ognia",
       "page": 146,
       "parentId": "pathLevel:szaman:zaklinacz_bojowy:9",
-      "text": "po użyciu zdolności z Księgi Ognia, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by zadać wszystkim wrogom w rozbłysku wokół celu twojego Zaklinania Bojowego 1d4+2 obrażeń natychmiastowych przebijających.",
+      "text": "po użyciu zdolności z Księgi Ognia, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by zadać wszystkim wrogom w [[rozbłysku|keyword:rozblysk]] wokół celu twojego Zaklinania Bojowego 1d4+2 obrażeń natychmiastowych [[przebijających|keyword:przebijajace]].",
       "classPathId": "classPath:szaman:zaklinacz_bojowy",
       "level": 9
     },
@@ -1878,7 +1878,7 @@
       "name": "Pieczęć Ziemi",
       "page": 146,
       "parentId": "pathLevel:szaman:zaklinacz_bojowy:9",
-      "text": "po użyciu zdolności z Księgi Ziemi, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by zwiększyć Pancerz celu Zaklinania Bojowego o 1d4 oraz zapewnić mu dwa razy tyle Osłony. Oba efekty trwają do końca jego następnej tury.",
+      "text": "po użyciu zdolności z Księgi Ziemi, otrzymujesz ładunek Pieczęci. Możesz zużyć 5 Pieczęci jako akcja darmowa, by zwiększyć Pancerz celu Zaklinania Bojowego o 1d4 oraz zapewnić mu dwa razy tyle [[Osłony|keyword:oslona]]. Oba efekty trwają do końca jego następnej tury.",
       "classPathId": "classPath:szaman:zaklinacz_bojowy",
       "level": 9
     },
@@ -2165,7 +2165,7 @@
       "name": "Ale bagienna ta istota!",
       "page": 147,
       "parentId": "pathLevel:szaman:bagienny_pustelnik:13",
-      "text": "otrzymujesz 1 bonus poziomu 9 ścieżki, który nie został wybrany. Zwiększa Życie Żywiołaka Moczarów o +9, a jego Odporność na Magię o +2.",
+      "text": "otrzymujesz 1 bonus poziomu 9 ścieżki, który nie został wybrany. Zwiększa Życie Żywiołaka Moczarów o +9, a jego [[Odporność na Magię|keyword:odpornosc_na_magie]] o +2.",
       "classPathId": "classPath:szaman:bagienny_pustelnik",
       "level": 13
     },
@@ -2186,7 +2186,7 @@
       "name": "Totem z błotem",
       "page": 147,
       "parentId": "pathLevel:szaman:bagienny_pustelnik:17",
-      "text": "po zniszczeniu/zużyciu dowolnego totemu, wybucha on magicznym błotem. Wrogie istoty w zasięgu 3 j. od totemu otrzymują 1d4+2 obrażeń przebijających i zostają Spowolnione [2,1], a sojusznicy zostają uzdrowieni oraz otrzymują Osłonę, za tę samą wartość.",
+      "text": "po zniszczeniu/zużyciu dowolnego totemu, wybucha on magicznym błotem. Wrogie istoty w zasięgu 3 j. od totemu otrzymują 1d4+2 obrażeń [[przebijających|keyword:przebijajace]] i zostają [[Spowolnione|keyword:spowolnienie_x_y]] [2,1], a sojusznicy zostają uzdrowieni oraz otrzymują [[Osłonę|keyword:oslona]], za tę samą wartość.",
       "classPathId": "classPath:szaman:bagienny_pustelnik",
       "level": 17
     },
@@ -2196,7 +2196,7 @@
       "name": "To moje bagno!",
       "page": 147,
       "parentId": "pathLevel:szaman:bagienny_pustelnik:17",
-      "text": "sprawiasz, że obszar 7 j. wokół Ciebie staje się Trudnym Terenem, na którym sojusznicy posiadają +2 Pancerza. Efekt trwa 2 tury. Koszt tej zdolności zmniejsza się o 1 za każdą spowolnioną przez Ciebie istotę w ciągu ostatniej minuty.",
+      "text": "sprawiasz, że obszar 7 j. wokół Ciebie staje się [[Trudnym Terenem|keyword:trudny_teren]], na którym sojusznicy posiadają +2 Pancerza. Efekt trwa 2 tury. Koszt tej zdolności zmniejsza się o 1 za każdą [[spowolnioną|keyword:spowolnienie_x_y]] przez Ciebie istotę w ciągu ostatniej minuty.",
       "classPathId": "classPath:szaman:bagienny_pustelnik",
       "level": 17,
       "fields": {
@@ -2222,7 +2222,7 @@
       "name": "Nasycone trzęsawisko",
       "page": 147,
       "parentId": "pathLevel:szaman:bagienny_pustelnik:22",
-      "text": "po użyciu zdolności aktywnej o czasie rzucania ponad 0,5 tury, Żywiołak Moczarów zostaje objęty efektami zależnymi od Księgi użytej zdolności:\n- Harmonia Żywiołów: wybierasz jeden z poniższych efektów.\n- Wiatr: może wykonać 1 darmową akcję „Ruch”\n- Woda: przywraca sobie 1d6+1 Życia\n- Ziemia: otrzymuje 2 Pancerza do początku kolejnej tury\n- Moczary: kolejny atak podstawowy zada dodatkowe 1d4+1 obrażeń i nałoży Spowolnienie [1,1]",
+      "text": "po użyciu zdolności aktywnej o czasie rzucania ponad 0,5 tury, Żywiołak Moczarów zostaje objęty efektami zależnymi od Księgi użytej zdolności:\n- Harmonia Żywiołów: wybierasz jeden z poniższych efektów.\n- Wiatr: może wykonać 1 darmową akcję „Ruch”\n- Woda: przywraca sobie 1d6+1 Życia\n- Ziemia: otrzymuje 2 Pancerza do początku kolejnej tury\n- Moczary: kolejny atak podstawowy zada dodatkowe 1d4+1 obrażeń i nałoży [[Spowolnienie|keyword:spowolnienie_x_y]] [1,1]",
       "classPathId": "classPath:szaman:bagienny_pustelnik",
       "level": 22
     },
@@ -2252,7 +2252,7 @@
       "name": "Lukratywny Kontrakt",
       "page": 148,
       "parentId": "pathLevel:szaman:goblinska_szkola_szamanizmu:1",
-      "text": "postać włada mocami żywiołów dzięki kontraktom jakie zawiera z potężnymi żywiołakami. Możesz wykonać „Rytuał Komunikacji” by połączyć się ze swoim mocodawcą w dowolnym miejscu, bez wykorzystania Punktów Przygotowania, o czasie rzucania jedynie 1 minuty.",
+      "text": "postać włada mocami żywiołów dzięki kontraktom jakie zawiera z potężnymi żywiołakami. Możesz wykonać „Rytuał Komunikacji” by połączyć się ze swoim mocodawcą w dowolnym miejscu, bez wykorzystania [[Punktów Przygotowania|keyword:punkty_przygotowania]], o czasie rzucania jedynie 1 minuty.",
       "classPathId": "classPath:szaman:goblinska_szkola_szamanizmu",
       "level": 1
     },
@@ -2302,7 +2302,7 @@
       "name": "Totem wydobycia ropy [Mistrzostwo Żywiołu: Ziemia]",
       "page": 148,
       "parentId": "pathLevel:szaman:goblinska_szkola_szamanizmu:10",
-      "text": "aktywacja „Totemu Ziemnochwytnego”, poza nałożeniem spowolnienia, powoduje wylanie ropy w obszarze rozbłysku – każda istota która przez nią przejdzie otrzyma spowolnienie totemu. Ropa utrzymuje się na ziemi przez 2 tury, a następnie znika, choć może zostać odnowiona. Jeśli istoty spowolnione tym totemem otrzymają obrażenia od Ognia lub materiału wybuchowego, otrzymują dodatkowo 1d4 obrażeń prawdziwych, a spowolnienie zostaje oczyszczone.",
+      "text": "aktywacja „Totemu Ziemnochwytnego”, poza nałożeniem [[spowolnienia|keyword:spowolnienie_x_y]], powoduje wylanie ropy w obszarze [[rozbłysku|keyword:rozblysk]] – każda istota która przez nią przejdzie otrzyma spowolnienie totemu. Ropa utrzymuje się na ziemi przez 2 tury, a następnie znika, choć może zostać odnowiona. Jeśli istoty spowolnione tym totemem otrzymają obrażenia od Ognia lub materiału wybuchowego, otrzymują dodatkowo 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]], a spowolnienie zostaje oczyszczone.",
       "classPathId": "classPath:szaman:goblinska_szkola_szamanizmu",
       "level": 10
     },
@@ -2363,7 +2363,7 @@
       "name": "Totem pieca hutniczego [Mistrzostwo Żywiołu: Ogień]",
       "page": 148,
       "parentId": "pathLevel:szaman:goblinska_szkola_szamanizmu:10",
-      "text": "„Totem Ognistego Języka” na koniec tury zadaje 1 obrażeń przebijających [Ogień] na obszarze rozbłysku. Jeśli jesteś w zasięgu 3 j. od totemu w trakcie jego aktywacji, możesz wydać 1 Złomu by spowodować ponowną próbę aktywacji.",
+      "text": "„Totem Ognistego Języka” na koniec tury zadaje 1 obrażeń [[przebijających|keyword:przebijajace]] [Ogień] na obszarze [[rozbłysku|keyword:rozblysk]]. Jeśli jesteś w zasięgu 3 j. od totemu w trakcie jego aktywacji, możesz wydać 1 Złomu by spowodować ponowną próbę aktywacji.",
       "classPathId": "classPath:szaman:goblinska_szkola_szamanizmu",
       "level": 10
     },
@@ -2415,7 +2415,7 @@
       "name": "Układ Scalonych Żywiołów",
       "page": 149,
       "parentId": "pathLevel:szaman:goblinska_szkola_szamanizmu:16",
-      "text": "możesz natychmiast wyzerować Czas Odnowienia zdolności „Pocisk Żywiołów”, kosztem 1 Złomu za każdą pozostałą turę odnowienia, oraz dodatkowo 1 Punkt Przygotowania. Dodatkowo, akcja ta zwiększa zasięg kolejnego „Pocisku Żywiołów” o 1 za każdy wydany punkt Złomu. Jest to pewna akcja darmowa.",
+      "text": "możesz natychmiast wyzerować Czas Odnowienia zdolności „Pocisk Żywiołów”, kosztem 1 Złomu za każdą pozostałą turę odnowienia, oraz dodatkowo 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]]. Dodatkowo, akcja ta zwiększa zasięg kolejnego „Pocisku Żywiołów” o 1 za każdy wydany punkt Złomu. Jest to pewna akcja darmowa.",
       "classPathId": "classPath:szaman:goblinska_szkola_szamanizmu",
       "level": 16
     },
