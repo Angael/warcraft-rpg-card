@@ -136,7 +136,7 @@ export function AlchemyInventoryList() {
 
   return (
     <Stack gap="xs">
-      <Text size="xs" c="muted" fw={700} tt="uppercase">
+      <Text size="xs" color="muted" weight="bold" uppercase>
         Alchemia w ekwipunku
       </Text>
       <div className={classes.list}>

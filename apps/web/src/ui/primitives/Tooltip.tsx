@@ -249,7 +249,7 @@ export function Tooltip({
               style={{
                 ...transition,
                 maxWidth: `min(${maxW}px, calc(100vw - 16px))`,
-                width: compact ? "max-content" : maxW,
+                width: "max-content",
               }}
             >
               <div className={s.scroll} style={{ maxHeight: maxH }}>

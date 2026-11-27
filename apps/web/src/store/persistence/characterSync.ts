@@ -53,10 +53,56 @@ const settleSaveStatus = () => {
   setTimeout(() => setUiSaveStatus("idle"), 1500);
 };
 
+/** localStorage key holding the last opened cloud character per user, restored after a page refresh. */
+const LAST_CLOUD_CHARACTER_KEY = "wow-rpg-last-cloud-character";
+
+/** Remember (or forget, for an uncreated character) which cloud character the signed-in user has open. */
+const trackActiveCloudCharacter = (character: Character) => {
+  const uid = auth?.currentUser?.uid;
+  if (!isFirebaseConfigured || !uid) return;
+  try {
+    if (character.isCreated) {
+      const slug = nameToSlug(character.name || "unnamed");
+      globalThis.localStorage?.setItem(
+        LAST_CLOUD_CHARACTER_KEY,
+        JSON.stringify({ uid, slug }),
+      );
+    } else {
+      globalThis.localStorage?.removeItem(LAST_CLOUD_CHARACTER_KEY);
+    }
+  } catch {
+    // Storage unavailable: restore after refresh simply won't happen.
+  }
+};
+
+/** Slug of the cloud character last opened by `uid`, if any. */
+export const readLastCloudCharacterSlug = (uid: string): string | null => {
+  try {
+    const raw = globalThis.localStorage?.getItem(LAST_CLOUD_CHARACTER_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { uid?: unknown; slug?: unknown };
+    return parsed.uid === uid && typeof parsed.slug === "string"
+      ? parsed.slug
+      : null;
+  } catch {
+    return null;
+  }
+};
+
+export const forgetLastCloudCharacter = () => {
+  try {
+    globalThis.localStorage?.removeItem(LAST_CLOUD_CHARACTER_KEY);
+  } catch {
+    // ignore
+  }
+};
+
 const saveToFirestore = (character: Character): void => {
-  if (!isFirebaseConfigured || firestoreLoadInProgress) return;
+  if (!isFirebaseConfigured) return;
   const uid = auth?.currentUser?.uid;
   if (!uid) return;
+  trackActiveCloudCharacter(character);
+  if (firestoreLoadInProgress) return;
   const slug = nameToSlug(character.name || "unnamed");
   void saveCharacter(
     uid,
@@ -100,6 +146,7 @@ export const syncCharacterImmediately = (
   options?: { syncFirestore?: boolean },
 ) => {
   setUiSaveStatus("saving");
+  trackActiveCloudCharacter(character);
   if (options?.syncFirestore) {
     saveToFirestore(character);
     return;

@@ -79,7 +79,7 @@ export function CharacterNotesPanel() {
           </Badge>
 
           {filteredNotes.length === 0 ? (
-            <Text size="sm" c="muted">
+            <Text size="sm" color="muted">
               Brak notatek pasujących do wyszukiwania.
             </Text>
           ) : (
@@ -111,14 +111,18 @@ export function CharacterNotesPanel() {
                     <Text className={classes.noteTitle} lineClamp={2}>
                       {note.title || "Bez tytułu"}
                     </Text>
-                    <Text size="sm" c="muted" className={classes.noteContent}>
+                    <Text
+                      size="sm"
+                      color="muted"
+                      className={classes.noteContent}
+                    >
                       {getNoteExcerpt(note.content, 230) ||
                         "Brak treści notatki."}
                     </Text>
                     <Text
                       size="xs"
-                      c="muted"
-                      fw={600}
+                      color="muted"
+                      weight="semibold"
                       className={classes.noteDate}
                     >
                       {formatNoteCreatedAt(note.createdAt)}

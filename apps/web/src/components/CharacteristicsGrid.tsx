@@ -142,7 +142,7 @@ export function CharacteristicsGrid() {
         legendColumnWidth="96px"
         minTableWidth="410px"
       />
-      <Text size="xs" c="muted">
+      <Text size="xs" color="muted">
         Rozwój cech (progi): {characteristicCostCaption}. Maksymalnie 20.
       </Text>
     </Stack>

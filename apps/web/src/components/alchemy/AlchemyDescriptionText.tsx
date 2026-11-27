@@ -1,4 +1,4 @@
-import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
+import { FormulaText } from "@/components/shared/FormulaText";
 import { Stack, Text } from "@/ui";
 
 interface AlchemyDescriptionTextProps {
@@ -18,7 +18,7 @@ export function AlchemyDescriptionText({
     <Stack gap={6}>
       {lines.map((line, index) => (
         <Text key={`${index}-${line}`} size="sm" className={className}>
-          {shortcutAware ? <ShortcutAwareText text={line} /> : line}
+          {shortcutAware ? <FormulaText text={line} /> : line}
         </Text>
       ))}
     </Stack>

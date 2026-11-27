@@ -53,7 +53,8 @@ const TEXT: [string, string][] = [
 ];
 const BG: [string, string][] = [
   ["--bg-panel", "Card surface=panel, tiles"],
-  ["--bg-inset", "nested blocks inside a panel"],
+  ["--bg-inset", "recessed blocks inside a panel (Card surface=inset)"],
+  ["--bg-inset-2", "an inset nested inside an inset (applied automatically)"],
   ["--bg-float", "tooltips, menus, popovers"],
   ["--bg-field", "inputs"],
   ["--bg-hover", "row / item hover"],
@@ -213,7 +214,7 @@ export const Accent: StoryObj<{ hue: (typeof ACCENTS)[number] }> = {
           linkiem do wiki
         </a>{" "}
         i akcentem{" "}
-        <Text span c="accent" fw={700}>
+        <Text as="span" color="accent" weight="bold">
           +3 do obrony
         </Text>
         .

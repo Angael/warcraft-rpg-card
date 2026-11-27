@@ -11,8 +11,14 @@ import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   fetchCharactersForUser,
+  loadCharacter,
   useFirestoreCharacterListStore,
 } from "@/store/firestoreCharacterRepository";
+import {
+  forgetLastCloudCharacter,
+  readLastCloudCharacterSlug,
+  setFirestoreLoadInProgress,
+} from "@/store/persistence/characterSync";
 import {
   type User,
   signOut as firebaseSignOut,
@@ -23,7 +29,10 @@ import { create } from "zustand";
 
 interface AuthState {
   user: User | null;
-  /** True while the initial auth state is being resolved. */
+  /**
+   * True while the initial auth state is being resolved, and after sign-in while the last opened cloud
+   * character is being restored (so sheet routes wait instead of bouncing to the wizard).
+   */
   isAuthLoading: boolean;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -38,6 +47,7 @@ export const useAuthStore = create<AuthState>(() => ({
   },
   signOut: async () => {
     if (!auth) return;
+    forgetLastCloudCharacter();
     await firebaseSignOut(auth);
     useFirestoreCharacterListStore.getState().clearCharacters();
   },
@@ -49,10 +59,35 @@ if (auth) {
     if (!user) {
       useFirestoreCharacterListStore.getState().clearCharacters();
       useCharacterStore.setState({ character: loadCharacterFromStorage() });
-    } else {
-      useCharacterStore.setState({ character: createDefaultLoadedCharacter() });
-      void fetchCharactersForUser(user.uid);
+      useAuthStore.setState({ user, isAuthLoading: false });
+      return;
     }
-    useAuthStore.setState({ user, isAuthLoading: false });
+    useCharacterStore.setState({ character: createDefaultLoadedCharacter() });
+    useAuthStore.setState({ user, isAuthLoading: true });
+    void fetchCharactersForUser(user.uid);
+    void restoreLastCloudCharacter(user.uid).finally(() => {
+      if (useAuthStore.getState().user?.uid === user.uid) {
+        useAuthStore.setState({ isAuthLoading: false });
+      }
+    });
   });
+}
+
+/** Reopen the cloud character the user had open before a refresh; forget it if it can't be loaded. */
+async function restoreLastCloudCharacter(uid: string): Promise<void> {
+  const slug = readLastCloudCharacterSlug(uid);
+  if (!slug) return;
+  setFirestoreLoadInProgress(true);
+  try {
+    const raw = await loadCharacter(uid, slug);
+    if (auth?.currentUser?.uid !== uid) return;
+    const ok =
+      raw !== null &&
+      useCharacterStore.getState().importJSON(JSON.stringify(raw)).success;
+    if (!ok) forgetLastCloudCharacter();
+  } catch {
+    forgetLastCloudCharacter();
+  } finally {
+    setFirestoreLoadInProgress(false);
+  }
 }

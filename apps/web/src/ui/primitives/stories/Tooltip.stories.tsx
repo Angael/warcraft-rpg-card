@@ -79,10 +79,10 @@ export const RichPreview: Story = {
     maxHeight: 280,
     content: (
       <Stack gap="xs">
-        <Text size="xs" tt="uppercase" fw={700} c="muted">
+        <Text size="xs" uppercase weight="bold" color="muted">
           Rasa
         </Text>
-        <Text fw={700} size="lg">
+        <Text weight="bold" size="lg">
           Krasnolud
         </Text>
         {Array.from({ length: 6 }, (_, i) => (

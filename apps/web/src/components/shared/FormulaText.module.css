@@ -1,0 +1,98 @@
+.formula {
+  font-weight: 700;
+  color: var(--accent-8);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 160px;
+  font-size: var(--fs-sm);
+}
+
+/* What is being explained: a labelled, quoted formula, visually distinct from the rows. */
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.source {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg-inset);
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* sign | term | value; the wide gap before the value column keeps numbers easy to scan. */
+.rows {
+  display: grid;
+  grid-template-columns: 1ch 1fr auto;
+  column-gap: 8px;
+  row-gap: 4px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.sign {
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.what {
+  color: var(--text-secondary);
+}
+
+.fraction,
+.base {
+  color: var(--text-faint);
+}
+
+.base::before {
+  content: "(";
+}
+
+.base::after {
+  content: ")";
+}
+
+.value {
+  padding-left: 24px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.divider {
+  grid-column: 1 / -1;
+  margin: 2px 0;
+  border-top: 1px solid var(--border);
+}
+
+.total {
+  grid-column: 2 / -1;
+  text-align: right;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--accent-8);
+  white-space: nowrap;
+}

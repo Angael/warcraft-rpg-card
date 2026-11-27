@@ -1,36 +1,28 @@
 /**
- * Why: layout primitives (Box, Stack, Group, SimpleGrid, Divider) replacing Mantine's. Familiar names (gap, justify,
- * align, wrap, grow) on the token spacing scale; output is a plain div with a
- * CSS-module class and token-based inline vars, no runtime theme.
+ * Why: layout primitives (Box, Stack, Group, SimpleGrid, Divider) replacing Mantine's. Each takes only its layout
+ * props (gap, align, justify, wrap, grow, cols) on the token spacing scale, plus normal HTML attributes. No style
+ * shorthands: width, position, max-width… go in `style` or a CSS-module class.
  * Use in: any component that needs vertical/horizontal flow. Visual styling belongs in Card/Text/CSS modules.
  */
 import type { CSSProperties, ElementType, HTMLAttributes, Ref } from "react";
 import s from "./Layout.module.css";
-import {
-  type Spacing,
-  type StyleProps,
-  cx,
-  extractStyleProps,
-  spacing,
-} from "./styleProps";
+import { type Spacing, cx, spacing } from "./styleProps";
 
-export type BoxProps = StyleProps &
-  Omit<HTMLAttributes<HTMLElement>, "color"> & {
-    component?: ElementType;
-    ref?: Ref<HTMLElement>;
-    // Element-specific attributes for when `component` changes the tag. No open index signature on
-    // purpose: unknown props (e.g. leftover Mantine `mt`) must fail typecheck, not leak into the DOM.
-    htmlFor?: string;
-    href?: string;
-    to?: string;
-    target?: string;
-    rel?: string;
-    type?: string;
-  };
+export type BoxProps = Omit<HTMLAttributes<HTMLElement>, "color"> & {
+  component?: ElementType;
+  ref?: Ref<HTMLElement>;
+  // Element-specific attributes for when `component` changes the tag. No open index signature on
+  // purpose: unknown props (e.g. leftover Mantine `mt`) must fail typecheck, not leak into the DOM.
+  htmlFor?: string;
+  href?: string;
+  to?: string;
+  target?: string;
+  rel?: string;
+  type?: string;
+};
 
-export function Box({ component: C = "div", style, ...props }: BoxProps) {
-  const [sp, rest] = extractStyleProps(props);
-  return <C {...rest} style={{ ...sp, ...(style as CSSProperties) }} />;
+export function Box({ component: C = "div", ...props }: BoxProps) {
+  return <C {...props} />;
 }
 
 type Align = CSSProperties["alignItems"];
@@ -102,6 +94,8 @@ export type SimpleGridProps = BoxProps & {
   cols?: number;
   /** Minimum column width; switches to auto-fill columns (responsive without breakpoints). */
   minColWidth?: number | string;
+  /** With `minColWidth`: collapse empty tracks so items stretch to fill the row (auto-fit instead of auto-fill). */
+  fill?: boolean;
   spacing?: Spacing;
   verticalSpacing?: Spacing;
 };
@@ -109,6 +103,7 @@ export type SimpleGridProps = BoxProps & {
 export function SimpleGrid({
   cols = 1,
   minColWidth,
+  fill = false,
   spacing: gap = "md",
   verticalSpacing,
   className,
@@ -123,7 +118,7 @@ export function SimpleGrid({
       className={cx(s.grid, className)}
       style={{
         gridTemplateColumns: min
-          ? `repeat(auto-fill, minmax(min(${min}, 100%), 1fr))`
+          ? `repeat(${fill ? "auto-fit" : "auto-fill"}, minmax(min(${min}, 100%), 1fr))`
           : `repeat(${cols}, minmax(0, 1fr))`,
         columnGap: spacing(gap),
         rowGap: spacing(verticalSpacing ?? gap),

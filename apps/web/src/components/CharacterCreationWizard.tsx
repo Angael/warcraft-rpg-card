@@ -273,7 +273,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   };
 
   return (
-    <Stack style={{ marginInline: "auto" }} gap="lg" maw={860}>
+    <Stack gap="lg" style={{ maxWidth: 860, marginInline: "auto" }}>
       <UiTile collapsible={false}>
         <WizardStepContent
           active={active}

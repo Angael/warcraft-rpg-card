@@ -14,19 +14,19 @@ const Block = ({ label }: { label: string }) => (
 export const StackAndGroup: Story = {
   render: () => (
     <Stack gap="lg">
-      <Text fw={700}>Stack gap="sm"</Text>
+      <Text weight="bold">Stack gap="sm"</Text>
       <Stack gap="sm">
         <Block label="A" />
         <Block label="B" />
         <Block label="C" />
       </Stack>
       <Divider />
-      <Text fw={700}>Group justify="space-between"</Text>
+      <Text weight="bold">Group justify="space-between"</Text>
       <Group justify="space-between">
         <Block label="Left" />
         <Block label="Right" />
       </Group>
-      <Text fw={700}>Group grow</Text>
+      <Text weight="bold">Group grow</Text>
       <Group grow gap="xs">
         <Block label="1" />
         <Block label="2" />

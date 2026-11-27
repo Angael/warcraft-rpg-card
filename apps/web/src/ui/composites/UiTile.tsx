@@ -54,7 +54,7 @@ export function UiTile({
         {titleAddon}
       </div>
       {description ? (
-        <Text size="sm" c="muted">
+        <Text size="sm" color="muted">
           {description}
         </Text>
       ) : null}

@@ -20,7 +20,7 @@ export function WikiLoading() {
 export function HandbookLoadError() {
   return (
     <div className={s.loading}>
-      <Text c="danger">Nie udało się wczytać podręcznika.</Text>
+      <Text color="danger">Nie udało się wczytać podręcznika.</Text>
       <Button size="xs" variant="light" onClick={retryHandbook}>
         Spróbuj ponownie
       </Button>

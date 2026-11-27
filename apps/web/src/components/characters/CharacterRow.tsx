@@ -81,7 +81,7 @@ export function CharacterRow({
         </Avatar>
         <span className={classes.text}>
           <span className={classes.nameLine}>
-            <Text component="span" fw={700} size="sm" truncate>
+            <Text as="span" weight="bold" size="sm" truncate>
               {name || "Nowy Bohater"}
             </Text>
             {isCurrent ? (
@@ -91,12 +91,12 @@ export function CharacterRow({
             ) : null}
           </span>
           {subtitle ? (
-            <Text component="span" size="xs" c="muted" truncate>
+            <Text as="span" size="xs" color="muted" truncate>
               {subtitle}
             </Text>
           ) : null}
           {savedAt ? (
-            <Text component="span" size="xs" className={classes.date}>
+            <Text as="span" size="xs" className={classes.date}>
               {formatDate(savedAt)}
             </Text>
           ) : null}

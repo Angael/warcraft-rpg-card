@@ -107,14 +107,26 @@ const renderEffectPreview = (
     <Stack gap={1}>
       {levels.map(({ level, levelBonus, levelEffect, unlocked }) => {
         return (
-          <Text key={`${reference.key}-preview-${level}`} size="xs" lh={1.2}>
-            <Text span fw={700} c={unlocked ? "secondary" : "muted"}>
+          <Text
+            key={`${reference.key}-preview-${level}`}
+            size="xs"
+            style={{ lineHeight: 1.2 }}
+          >
+            <Text
+              as="span"
+              weight="bold"
+              color={unlocked ? "secondary" : "muted"}
+            >
               Poziom {level}:
             </Text>
             {showUnlearnedEffects ? (
               <>
                 {" "}
-                <Text span c={unlocked ? "secondary" : "faint"} size="xs">
+                <Text
+                  as="span"
+                  color={unlocked ? "secondary" : "faint"}
+                  size="xs"
+                >
                   +{levelBonus} szansy
                 </Text>
               </>
@@ -122,7 +134,7 @@ const renderEffectPreview = (
             {levelEffect ? (
               <>
                 {showUnlearnedEffects ? " • " : " "}
-                <Text span c={unlocked ? "muted" : "faint"} size="xs">
+                <Text as="span" color={unlocked ? "muted" : "faint"} size="xs">
                   {levelEffect}
                 </Text>
               </>
@@ -340,7 +352,7 @@ export const SkillsTable = memo(function SkillsTable({
             minTableWidth="620px"
             legendColumnWidth="190px"
           />
-          <Text size="xs" c="muted">
+          <Text size="xs" color="muted">
             {formatRankCostsCaption(
               BATTLE_SKILL_RANK_COSTS,
               "Każda ranga umiejętności bitewnej",
@@ -358,7 +370,7 @@ export const SkillsTable = memo(function SkillsTable({
             minTableWidth="620px"
             legendColumnWidth="190px"
           />
-          <Text size="xs" c="muted">
+          <Text size="xs" color="muted">
             {formatRankCostsCaption(
               BASIC_SKILL_RANK_COSTS,
               "Każda ranga umiejętności podstawowej",
@@ -369,7 +381,7 @@ export const SkillsTable = memo(function SkillsTable({
 
       {showAdvanced ? (
         <Stack gap={6}>
-          <Text size="xs" c="muted">
+          <Text size="xs" color="muted">
             Bonus = ranga × 10.
           </Text>
           <LegendInputGrid
@@ -379,7 +391,7 @@ export const SkillsTable = memo(function SkillsTable({
             minTableWidth="500px"
             legendColumnWidth="190px"
           />
-          <Text size="xs" c="muted">
+          <Text size="xs" color="muted">
             {formatRankCostsCaption(
               ADVANCED_SKILL_RANK_COSTS,
               "Każda ranga umiejętności zaawansowanej",

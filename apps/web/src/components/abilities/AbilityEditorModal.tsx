@@ -296,7 +296,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
 
         {editingIndex === null && createFlowStep === "form" ? (
           <Group justify="space-between">
-            <Text size="sm" c="muted">
+            <Text size="sm" color="muted">
               Dopasuj parametry zdolności przed dodaniem.
             </Text>
             <Button variant="subtle" onClick={() => setCreateFlowStep("book")}>

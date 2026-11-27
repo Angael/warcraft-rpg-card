@@ -66,15 +66,15 @@ export function SuccessLevelsHelper() {
       >
         {outcome ? (
           <Group justify="space-between" gap="xs" wrap="wrap">
-            <Text size="sm" c="muted">
+            <Text size="sm" color="muted">
               Wynik
             </Text>
-            <Text fw={800} size="sm">
+            <Text weight="black" size="sm">
               {outcome.label}: {outcome.degrees}
             </Text>
           </Group>
         ) : (
-          <Text size="sm" c="muted">
+          <Text size="sm" color="muted">
             Uzupelnij oba pola liczbami.
           </Text>
         )}

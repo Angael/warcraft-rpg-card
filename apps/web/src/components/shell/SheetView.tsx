@@ -4,7 +4,8 @@
  * the URL is now the single source of truth for the active tab.
  * Tab navigation itself lives in the app-wide AppTopBar (NavLinks). On tablets/phones the sidebar is portaled
  * into the AppTopBar drawer (`uiStore.drawerSlot`) under the character chip.
- * Use in: App sheet routes only. Enforces the wizard gate: without a created character it redirects to /create.
+ * Use in: App sheet routes only. Waits for auth + cloud character restore, then gates: without a created
+ * character it redirects to `/` (signed in) or /create (local).
  * Keep out: top bar / wiki chrome and the creation wizard itself.
  */
 import { AppSidebar } from "@/components/AppSidebar";
@@ -19,7 +20,8 @@ import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { NOTES_PANEL_ANCHOR_ID } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
-import { Stack } from "@/ui";
+import { useAuthStore } from "@/store/useAuthStore";
+import { EmberwakeLoader, Stack } from "@/ui";
 import { useMediaQuery } from "@mantine/hooks";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -37,6 +39,8 @@ export function SheetView() {
   const location = useLocation();
   const navigate = useNavigate();
   const isCreated = useCharacterStore((state) => state.character.isCreated);
+  const isAuthLoading = useAuthStore((state) => state.isAuthLoading);
+  const isLoggedIn = useAuthStore((state) => Boolean(state.user));
   const hasAlchemyAccess = useCharacterStore((state) =>
     hasAlchemySchoolAccess(state.character),
   );
@@ -52,7 +56,10 @@ export function SheetView() {
     window.scrollTo({ top: 0 });
   }, [activeTab]);
 
-  if (!isCreated) return <Navigate to="/create" replace />;
+  // After a refresh, wait for sign-in + restoring the last cloud character before gating.
+  if (isAuthLoading) return <EmberwakeLoader label="Wczytywanie postaci…" />;
+  // Signed in but no character could be restored: go to the character list, not the wizard.
+  if (!isCreated) return <Navigate to={isLoggedIn ? "/" : "/create"} replace />;
   if (location.pathname === "/skills") return <Navigate to="/info" replace />;
   if (activeTab === "alchemy" && !hasAlchemyAccess)
     return <Navigate to={TAB_TO_PATH.abilities} replace />;

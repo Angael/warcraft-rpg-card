@@ -66,7 +66,7 @@ export const EmptyAbilitiesState = memo(function EmptyAbilitiesState() {
   return (
     <Card surface="inset" padding="lg">
       <Stack align="center" gap="sm">
-        <Text size="sm" c="muted" ta="center">
+        <Text size="sm" color="muted" align="center">
           Brak zdolności. Możesz je dodać ręcznie albo zainicjalizować zdolności
           rasowe i pochodzenia.
         </Text>

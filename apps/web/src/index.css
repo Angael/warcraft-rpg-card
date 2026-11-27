@@ -1,3 +1,6 @@
+/* Cascade layers: Mantine (being phased out) < @/ui primitives < unlayered app CSS, so a component's own
+ * className always wins over primitive defaults, and primitives always win over Mantine's global resets. */
+@layer mantine, ui;
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap");
 @import "./ui/tokens.css";
 
@@ -9,6 +12,9 @@ body {
   margin: 0;
   font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  color: var(--text);
   font-feature-settings: "ss01", "cv10";
   background: radial-gradient(
       circle at 12% 4%,

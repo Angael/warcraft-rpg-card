@@ -31,7 +31,7 @@ export function AuthButton() {
               )
             }
           >
-            <Text size="sm" truncate maw={120}>
+            <Text size="sm" truncate style={{ maxWidth: 120 }}>
               {user.displayName ?? user.email ?? "Konto"}
             </Text>
           </Button>
@@ -43,11 +43,11 @@ export function AuthButton() {
                 <Avatar src={user.photoURL} size={24} radius="xl" />
               )}
               <div>
-                <Text size="sm" fw={600} lineClamp={1}>
+                <Text size="sm" weight="semibold" lineClamp={1}>
                   {user.displayName ?? "Użytkownik"}
                 </Text>
                 {user.email && (
-                  <Text size="xs" c="muted" lineClamp={1}>
+                  <Text size="xs" color="muted" lineClamp={1}>
                     {user.email}
                   </Text>
                 )}

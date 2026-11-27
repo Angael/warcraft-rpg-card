@@ -171,17 +171,17 @@ export function BattleTab() {
                   gap="xs"
                   wrap="nowrap"
                 >
-                  <Text fw={700} size="sm">
+                  <Text weight="bold" size="sm">
                     {entry.name}
                   </Text>
-                  <Text fw={700} size="sm" className={classes.skillChance}>
+                  <Text weight="bold" size="sm" className={classes.skillChance}>
                     {`${entry.value}%`}
                   </Text>
                 </Group>
                 {entry.unlockedEffects.length > 0 && (
                   <Stack gap="xs">
                     {entry.unlockedEffects.map((effect) => (
-                      <Text key={effect} size="xs" c="muted" lineClamp={3}>
+                      <Text key={effect} size="xs" color="muted" lineClamp={3}>
                         {effect}
                       </Text>
                     ))}
@@ -301,7 +301,7 @@ export function BattleTab() {
                     />
                   </ScrollArea>
                 ) : (
-                  <Text size="sm" c="muted">
+                  <Text size="sm" color="muted">
                     Nie masz jeszcze zdolności w tej postaci.
                   </Text>
                 )}

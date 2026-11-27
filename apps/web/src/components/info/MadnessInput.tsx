@@ -38,7 +38,7 @@ export function MadnessInput({ value, onChange }: MadnessInputProps) {
         <NumberInput
           label={
             <Tooltip label={GAME_TOOLTIPS.szalenstwo} width={460}>
-              <Text span style={{ cursor: "help" }}>
+              <Text as="span" style={{ cursor: "help" }}>
                 Szaleństwo
               </Text>
             </Tooltip>
@@ -69,17 +69,17 @@ export function MadnessInput({ value, onChange }: MadnessInputProps) {
       </Group>
 
       <Box
-        pos="relative"
-        h={8}
         style={{
+          position: "relative",
+          height: 8,
           borderRadius: 4,
           background: "var(--border-strong)",
         }}
       >
         <Box
-          h="100%"
-          w={`${fill}%`}
           style={{
+            height: "100%",
+            width: `${fill}%`,
             borderRadius: 4,
             background: `var(--tone-${tone})`,
             transition: "width 150ms ease",
@@ -88,24 +88,26 @@ export function MadnessInput({ value, onChange }: MadnessInputProps) {
         {MILESTONES.slice(0, 2).map((m) => (
           <Box
             key={m.value}
-            pos="absolute"
-            top={-2}
-            left={`${m.value}%`}
-            w={2}
-            h={12}
-            style={{ background: "var(--text-muted)" }}
+            style={{
+              position: "absolute",
+              top: -2,
+              left: `${m.value}%`,
+              width: 2,
+              height: 12,
+              background: "var(--text-muted)",
+            }}
           />
         ))}
       </Box>
-      <Box pos="relative" h={16}>
+      <Box style={{ position: "relative", height: 16 }}>
         {MILESTONES.map((m) => (
           <Text
             key={m.value}
             size="xs"
-            c={value >= m.value ? tone : "muted"}
-            pos="absolute"
-            left={`${m.value}%`}
+            color={value >= m.value ? tone : "muted"}
             style={{
+              position: "absolute",
+              left: `${m.value}%`,
               transform:
                 m.value === BASE_INSANITY_THRESHOLD
                   ? "translateX(-100%)"

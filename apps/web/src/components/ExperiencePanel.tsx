@@ -210,14 +210,14 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
 
           <Group justify="space-between" align="center">
             <Group gap="xs">
-              <Text fw={700}>Poziom {experience.level}</Text>
-              <Text size="sm" c="muted">
+              <Text weight="bold">Poziom {experience.level}</Text>
+              <Text size="sm" color="muted">
                 &middot; Wsp.:{" "}
                 <Tooltip
                   label={GAME_TOOLTIPS.wspolczynnikDoswiadczenia}
                   width={460}
                 >
-                  <Text span style={{ cursor: "help" }}>
+                  <Text as="span" style={{ cursor: "help" }}>
                     {expCoefficient}%
                   </Text>
                 </Tooltip>
@@ -235,10 +235,10 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
 
           <div>
             <Group justify="space-between" className="mb-1">
-              <Text size="xs" c="muted">
+              <Text size="xs" color="muted">
                 Do poziomu {experience.level + 1}
               </Text>
-              <Text size="xs" c="muted">
+              <Text size="xs" color="muted">
                 {Number(experience.currentXP.toFixed(2))} / {nextLevelXP} PD
               </Text>
             </Group>
@@ -307,7 +307,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
             }
           />
           <Group justify="space-between">
-            <Text size="sm" c="muted">
+            <Text size="sm" color="muted">
               Po mnożniku: {addModalEffectiveXP} PD
             </Text>
             {addModalLevelsGained > 0 ? (
@@ -318,7 +318,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
             ) : null}
           </Group>
           {addRawXPDraft > 0 ? (
-            <Text size="xs" c="muted">
+            <Text size="xs" color="muted">
               Po dodaniu: poziom {addModalProjected.newLevel},{" "}
               {addModalProjected.remainingXP} PD
             </Text>

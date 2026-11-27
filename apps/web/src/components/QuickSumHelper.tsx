@@ -103,7 +103,7 @@ export function QuickSumHelper() {
         />
 
         <div className={classes.quickSumResult}>
-          <Text fw={900} className={classes.quickSumResultValue}>
+          <Text weight="black" className={classes.quickSumResultValue}>
             = {sumOutcome ? Math.round(sumOutcome.total) : "-"}
           </Text>
         </div>

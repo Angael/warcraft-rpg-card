@@ -129,7 +129,8 @@
     rgba(255, 255, 255, 0.7),
     rgba(255, 248, 236, 0.93)
   );
-  --bg-inset: rgba(255, 252, 245, 0.6);
+  --bg-inset: rgba(139, 101, 52, 0.055); /* recessed block inside a panel */
+  --bg-inset-2: rgba(255, 253, 248, 0.88); /* raised sheet inside an inset */
   --bg-float: linear-gradient(165deg, #fffdf8, #fff6e8);
   --bg-field: #fffdf8;
   --bg-hover: rgba(111, 79, 52, 0.06);

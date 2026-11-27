@@ -12,28 +12,71 @@ import {
 const meta = {
   title: "Primitives/Text",
   component: Text,
-  args: { children: "Atak bronią dystansową", size: "md" },
+  args: { children: "Atak bronią dystansową" },
+  argTypes: {
+    as: { control: "inline-radio", options: ["p", "span", "div", "label"] },
+    size: { control: "inline-radio", options: ["xs", "sm", "md", "lg", "xl"] },
+    weight: {
+      control: "inline-radio",
+      options: ["regular", "medium", "semibold", "bold", "black"],
+    },
+    color: {
+      control: "select",
+      options: ["default", "secondary", "muted", "faint", "link", ...TONES],
+    },
+    align: { control: "inline-radio", options: ["left", "center", "right"] },
+  },
 } satisfies Meta<typeof Text>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Leave a prop out and it is inherited from the parent, like plain CSS. */
 export const Playground: Story = {};
+
+/**
+ * Inheritance: set size/colour once on the outer Text; inner runs only say what is different.
+ * A bare `<Text as="span">` always matches the sentence around it.
+ */
+export const Inheritance: Story = {
+  render: () => (
+    <Stack gap="md" style={{ maxWidth: 520 }}>
+      <Text size="xs" color="muted">
+        <Text as="span" weight="bold" color="secondary">
+          Poziom 2:
+        </Text>{" "}
+        Sprawny Pływak (pasywna) — na początku tury test Pływania może
+        przywrócić standardowy zasięg Ruchu.
+      </Text>
+      <Text size="sm">
+        Obrażenia: 1d8 +{" "}
+        <Text as="span" weight="bold" color="info">
+          1/20 STR
+        </Text>
+        , szansa:{" "}
+        <Text as="span" weight="bold" color="magic">
+          WS + MBB
+        </Text>{" "}
+        + 10
+      </Text>
+    </Stack>
+  ),
+};
 
 export const Variants: Story = {
   render: () => (
-    <Stack gap="sm" maw={520}>
+    <Stack gap="sm" style={{ maxWidth: 520 }}>
       <Title order={1}>Title 1</Title>
       <Title order={2}>Title 2</Title>
       <Title order={3}>Title 3 — tile headers</Title>
       <Title order={4}>Title 4</Title>
-      <Text>Body md</Text>
-      <Text size="sm" c="muted">
+      <Text size="md">Body md</Text>
+      <Text size="sm" color="muted">
         Muted sm — helper text
       </Text>
-      <Text size="xs" tt="uppercase" fw={700} c="secondary">
+      <Text size="xs" uppercase weight="bold" color="secondary">
         Uppercase label
       </Text>
-      <Text size="sm" c="danger" fw={600}>
+      <Text size="sm" color="danger" weight="semibold">
         Error / overspent
       </Text>
       <Text lineClamp={2} size="sm">
@@ -41,7 +84,7 @@ export const Variants: Story = {
         zdolności lub zbroi, którą przyodziewa bohater. Zmniejsza obrażenia od
         większości obrażeń (poza przebijającymi i prawdziwymi).
       </Text>
-      <Text truncate size="sm" maw={220}>
+      <Text truncate size="sm" style={{ maxWidth: 220 }}>
         Truncate: bardzo długa nazwa przedmiotu która się nie zmieści
       </Text>
     </Stack>
@@ -50,20 +93,20 @@ export const Variants: Story = {
 
 const INK: TextColor[] = ["default", "secondary", "muted", "faint", "link"];
 
-/** `c` takes semantic colours only: ink levels for hierarchy, tones for meaning. */
+/** `color` takes semantic colours only: ink levels for hierarchy, tones for meaning. */
 export const Colors: Story = {
   render: () => (
     <Stack gap="md">
       <Group gap="lg">
         {INK.map((c) => (
-          <Text key={c} c={c} fw={600}>
+          <Text key={c} color={c} weight="semibold">
             {c}
           </Text>
         ))}
       </Group>
       <Group gap="lg">
         {TONES.map((c) => (
-          <Text key={c} c={c} fw={600}>
+          <Text key={c} color={c} weight="semibold">
             {c}
           </Text>
         ))}

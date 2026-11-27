@@ -53,13 +53,13 @@ export function AlchemyBrewDialog({
       size="lg"
       title={
         <Group gap="xs">
-          <Text fw={800}>{recipe.name}</Text>
+          <Text weight="black">{recipe.name}</Text>
         </Group>
       }
     >
       <Stack gap="sm">
         <Stack gap={6}>
-          <Text size="xs" fw={700} tt="uppercase" c="muted">
+          <Text size="xs" weight="bold" uppercase color="muted">
             Wymagane składniki
           </Text>
           {recipe.ingredients.map((ingredient) => {
@@ -78,7 +78,7 @@ export function AlchemyBrewDialog({
               <Text
                 key={`${recipe.id}-${ingredient.ingredientId}`}
                 size="sm"
-                c={isEnough ? "success" : "danger"}
+                color={isEnough ? "success" : "danger"}
               >
                 {required}x {ingredientLabel} (masz: {available})
               </Text>
@@ -113,7 +113,7 @@ export function AlchemyBrewDialog({
         {feedback ? (
           <Text
             size="sm"
-            c={feedback.includes("powodzeniem") ? "success" : "danger"}
+            color={feedback.includes("powodzeniem") ? "success" : "danger"}
           >
             {feedback}
           </Text>

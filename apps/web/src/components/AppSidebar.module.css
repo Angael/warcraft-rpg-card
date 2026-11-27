@@ -18,12 +18,15 @@
   scrollbar-color: rgba(145, 83, 28, 0.2) transparent;
   margin-left: -24px;
   margin-right: -8px;
+  /* Room for the battle button's glow/hover lift, which overflow would clip */
+  margin-top: -8px;
 }
 
 .scrollContent {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding-top: 8px;
   padding-left: 24px;
   padding-right: 12px;
   padding-bottom: 24px;
@@ -68,6 +71,8 @@
 
 .battleButton:hover {
   transform: translateY(-1px);
+  background-position: 100% 50%;
+  color: #4a2212;
   box-shadow: 0 8px 20px rgba(170, 77, 27, 0.2);
   border-color: rgba(170, 77, 27, 0.5);
 }
@@ -145,11 +150,13 @@
 
   .scrollArea {
     overflow: visible;
+    margin-top: 0;
     margin-left: 0;
     margin-right: 0;
   }
 
   .scrollContent {
+    padding-top: 0;
     padding-left: 0;
     padding-right: 0;
     padding-bottom: 0;

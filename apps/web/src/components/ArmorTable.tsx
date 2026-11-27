@@ -36,7 +36,7 @@ export const ArmorTable = memo(function ArmorTable() {
   return (
     <Stack gap="xs">
       <Group justify="space-between">
-        <Text size="sm" fw={600}>
+        <Text size="sm" weight="semibold">
           Sloty pancerza
         </Text>
         <Badge variant="light" tone="info" size="lg">
@@ -61,7 +61,7 @@ export const ArmorTable = memo(function ArmorTable() {
               return (
                 <Table.Tr key={slot}>
                   <Table.Td>
-                    <Text size="sm" fw={600}>
+                    <Text size="sm" weight="semibold">
                       {slot}
                     </Text>
                   </Table.Td>

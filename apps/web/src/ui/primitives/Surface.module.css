@@ -1,284 +1,293 @@
-/* ---------- Card ---------- */
-.card {
-  position: relative;
-  color: var(--text);
-  border-radius: var(--r-card);
-  border: 1px solid var(--border);
-  min-width: 0;
-}
-.panel {
-  background: var(--bg-panel);
-  box-shadow: var(--shadow-card);
-}
-.inset {
-  border-radius: var(--r-md);
-  background: var(--bg-inset);
-}
-.float {
-  border-radius: var(--r-lg);
-  border-color: var(--border-strong);
-  background: var(--bg-float);
-  box-shadow: var(--shadow-float);
-}
-.borderless {
-  border-color: transparent;
-}
-.interactive {
-  cursor: pointer;
-  transition: border-color var(--dur-fast), box-shadow var(--dur-fast),
-    transform var(--dur-fast) var(--ease-out);
-}
-.interactive:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-1px);
-}
-
-/* ---------- Shared tone variants (Badge, Button, IconButton) ---------- */
-.badge,
-.button {
-  --tone: var(--tone-accent);
-}
-.v-filled {
-  background: var(--tone);
-  color: var(--text-on-tone);
-  border: 1px solid transparent;
-}
-.v-light {
-  background: color-mix(in srgb, var(--tone) 12%, transparent);
-  color: color-mix(in srgb, var(--tone) 80%, #000);
-  border: 1px solid transparent;
-}
-.v-outline {
-  background: transparent;
-  color: color-mix(in srgb, var(--tone) 85%, #000);
-  border: 1px solid var(--tone);
-}
-.v-subtle {
-  background: transparent;
-  color: color-mix(in srgb, var(--tone) 80%, #000);
-  border: 1px solid transparent;
-}
-.v-default {
-  background: var(--bg-field);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-}
-.v-dot {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-}
-.v-dot::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--tone);
-}
-
-.section {
-  display: inline-flex;
-  align-items: center;
-}
-.label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ---------- Badge ---------- */
-.badge {
-  width: fit-content;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  max-width: 100%;
-  border-radius: var(--r-pill);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1;
-  white-space: nowrap;
-}
-.normalCase {
-  text-transform: none;
-  letter-spacing: 0;
-}
-.badge-xs {
-  height: 16px;
-  padding: 0 6px;
-  font-size: 9px;
-}
-.badge-sm {
-  height: 18px;
-  padding: 0 8px;
-  font-size: 10px;
-}
-.badge-md {
-  height: 20px;
-  padding: 0 10px;
-  font-size: 11px;
-}
-.badge-lg {
-  height: 26px;
-  padding: 0 12px;
-  font-size: 13px;
-}
-.badge-xl {
-  height: 32px;
-  padding: 0 16px;
-  font-size: 15px;
-}
-
-/* ---------- Button ---------- */
-.button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: var(--r-md);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  text-decoration: none;
-  user-select: none;
-  transition: background var(--dur-fast), filter var(--dur-fast), transform 80ms;
-}
-.button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-.button:active:not(:disabled) {
-  transform: translateY(1px);
-}
-.button.v-filled:hover:not(:disabled) {
-  filter: brightness(0.94);
-}
-.button.v-light:hover:not(:disabled),
-.button.v-subtle:hover:not(:disabled),
-.button.v-outline:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--tone) 18%, transparent);
-}
-.button.v-default:hover:not(:disabled) {
-  background: var(--bg-hover);
-}
-.button:disabled,
-.button[aria-disabled="true"] {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-.button[data-loading] > :not(.spinner) {
-  visibility: hidden;
-}
-.fullWidth {
-  width: 100%;
-}
-
-.btn-xs {
-  height: 30px;
-  padding: 0 14px;
-  font-size: var(--fs-xs);
-}
-.btn-sm {
-  height: 36px;
-  padding: 0 18px;
-  font-size: var(--fs-sm);
-}
-.btn-md {
-  height: 42px;
-  padding: 0 22px;
-  font-size: var(--fs-md);
-}
-.btn-lg {
-  height: 50px;
-  padding: 0 26px;
-  font-size: var(--fs-lg);
-}
-.btn-xl {
-  height: 60px;
-  padding: 0 32px;
-  font-size: var(--fs-xl);
-}
-.btn-compact-xs {
-  height: 22px;
-  padding: 0 7px;
-  font-size: var(--fs-xs);
-}
-.btn-compact-sm {
-  height: 26px;
-  padding: 0 8px;
-  font-size: var(--fs-sm);
-}
-.btn-compact-md {
-  height: 30px;
-  padding: 0 10px;
-  font-size: var(--fs-md);
-}
-.btn-compact-lg,
-.btn-compact-xl {
-  height: 34px;
-  padding: 0 12px;
-  font-size: var(--fs-lg);
-}
-
-.spinner {
-  position: absolute;
-  width: 1em;
-  height: 1em;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: spin 700ms linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+/* In @layer ui (order declared in index.css: mantine < ui < unlayered app CSS): any app className beats these. */
+@layer ui {
+  /* ---------- Card ---------- */
+  .card {
+    position: relative;
+    color: var(--text);
+    border-radius: var(--r-card);
+    border: 1px solid var(--border);
+    padding: var(--card-padding);
+    min-width: 0;
   }
-}
+  .panel {
+    background: var(--bg-panel);
+    box-shadow: var(--shadow-card);
+  }
+  .inset {
+    border-radius: var(--r-md);
+    background: var(--bg-inset);
+  }
+  /* An inset inside an inset steps one level further so nesting stays readable. */
+  .inset .inset {
+    background: var(--bg-inset-2);
+  }
+  .float {
+    border-radius: var(--r-lg);
+    border-color: var(--border-strong);
+    background: var(--bg-float);
+    box-shadow: var(--shadow-float);
+  }
+  .borderless {
+    border-color: transparent;
+  }
+  .interactive {
+    cursor: pointer;
+    transition: border-color var(--dur-fast), box-shadow var(--dur-fast),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  .interactive:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
 
-/* ---------- IconButton ---------- */
-.icon {
-  padding: 0;
-  gap: 0;
-}
-.icon-xs {
-  width: 18px;
-  height: 18px;
-}
-.icon-sm {
-  width: 22px;
-  height: 22px;
-}
-.icon-md {
-  width: 28px;
-  height: 28px;
-}
-.icon-lg {
-  width: 34px;
-  height: 34px;
-}
-.icon-xl {
-  width: 44px;
-  height: 44px;
-}
+  /* ---------- Shared tone variants (Badge, Button, IconButton) ---------- */
+  .badge,
+  .button {
+    --tone: var(--tone-accent);
+  }
+  .v-filled {
+    background: var(--tone);
+    color: var(--text-on-tone);
+    border: 1px solid transparent;
+  }
+  .v-light {
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+    color: color-mix(in srgb, var(--tone) 80%, #000);
+    border: 1px solid transparent;
+  }
+  .v-outline {
+    background: transparent;
+    color: color-mix(in srgb, var(--tone) 85%, #000);
+    border: 1px solid var(--tone);
+  }
+  .v-subtle {
+    background: transparent;
+    color: color-mix(in srgb, var(--tone) 80%, #000);
+    border: 1px solid transparent;
+  }
+  .v-default {
+    background: var(--bg-field);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+  .v-dot {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+  .v-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tone);
+  }
 
-/* ---------- PlainButton ---------- */
-.plain {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: inherit;
-  cursor: pointer;
-}
-.plain:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-.plain:disabled {
-  cursor: not-allowed;
+  .section {
+    display: inline-flex;
+    align-items: center;
+  }
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---------- Badge ---------- */
+  .badge {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    border-radius: var(--r-pill);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .normalCase {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .badge-xs {
+    height: 16px;
+    padding: 0 6px;
+    font-size: 9px;
+  }
+  .badge-sm {
+    height: 18px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+  .badge-md {
+    height: 20px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  .badge-lg {
+    height: 26px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .badge-xl {
+    height: 32px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+
+  /* ---------- Button ---------- */
+  .button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--r-md);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+    transition: background var(--dur-fast), filter var(--dur-fast), transform
+      80ms;
+  }
+  .button:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .button.v-filled:hover:not(:disabled) {
+    filter: brightness(0.94);
+  }
+  .button.v-light:hover:not(:disabled),
+  .button.v-subtle:hover:not(:disabled),
+  .button.v-outline:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--tone) 18%, transparent);
+  }
+  .button.v-default:hover:not(:disabled) {
+    background: var(--bg-hover);
+  }
+  .button:disabled,
+  .button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .button[data-loading] > :not(.spinner) {
+    visibility: hidden;
+  }
+  .fullWidth {
+    width: 100%;
+  }
+
+  .btn-xs {
+    height: 30px;
+    padding: 0 14px;
+    font-size: var(--fs-xs);
+  }
+  .btn-sm {
+    height: 36px;
+    padding: 0 18px;
+    font-size: var(--fs-sm);
+  }
+  .btn-md {
+    height: 42px;
+    padding: 0 22px;
+    font-size: var(--fs-md);
+  }
+  .btn-lg {
+    height: 50px;
+    padding: 0 26px;
+    font-size: var(--fs-lg);
+  }
+  .btn-xl {
+    height: 60px;
+    padding: 0 32px;
+    font-size: var(--fs-xl);
+  }
+  .btn-compact-xs {
+    height: 22px;
+    padding: 0 7px;
+    font-size: var(--fs-xs);
+  }
+  .btn-compact-sm {
+    height: 26px;
+    padding: 0 8px;
+    font-size: var(--fs-sm);
+  }
+  .btn-compact-md {
+    height: 30px;
+    padding: 0 10px;
+    font-size: var(--fs-md);
+  }
+  .btn-compact-lg,
+  .btn-compact-xl {
+    height: 34px;
+    padding: 0 12px;
+    font-size: var(--fs-lg);
+  }
+
+  .spinner {
+    position: absolute;
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 700ms linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ---------- IconButton ---------- */
+  .icon {
+    padding: 0;
+    gap: 0;
+  }
+  .icon-xs {
+    width: 18px;
+    height: 18px;
+  }
+  .icon-sm {
+    width: 22px;
+    height: 22px;
+  }
+  .icon-md {
+    width: 28px;
+    height: 28px;
+  }
+  .icon-lg {
+    width: 34px;
+    height: 34px;
+  }
+  .icon-xl {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* ---------- PlainButton ---------- */
+  .plain {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+  }
+  .plain:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .plain:disabled {
+    cursor: not-allowed;
+  }
 }

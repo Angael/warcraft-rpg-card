@@ -77,9 +77,9 @@ export const AbilityHoverCard = ({
     >
       <Text
         size="xs"
-        c="muted"
-        td="underline"
+        color="muted"
         style={{
+          textDecoration: "underline",
           marginRight: "auto",
           cursor: "help",
           textDecorationStyle: "dotted",
@@ -121,11 +121,11 @@ export const EffectsList = ({
 
   return (
     <Stack gap={2}>
-      <Text size="xs" fw={600}>
+      <Text size="xs" weight="semibold">
         Efekty:
       </Text>
       {optionEffects.map((effect) => (
-        <Text key={`${keyPrefix}-${effect}`} size="xs" c="muted">
+        <Text key={`${keyPrefix}-${effect}`} size="xs" color="muted">
           • {effect}
         </Text>
       ))}

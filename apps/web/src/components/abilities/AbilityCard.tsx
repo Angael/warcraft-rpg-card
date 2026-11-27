@@ -1,5 +1,5 @@
 import { AbilityNote } from "@/components/abilities/AbilityNote";
-import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
+import { FormulaText } from "@/components/shared/FormulaText";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, IconButton, Stack, Text, Tooltip, UiTile } from "@/ui";
@@ -65,7 +65,7 @@ export function AbilityCard({
       >
         <Stack gap={4}>
           <Group gap={6} wrap="wrap">
-            <Text fw={700}>{ability.name || "Nowa zdolność"}</Text>
+            <Text weight="bold">{ability.name || "Nowa zdolność"}</Text>
             <Badge
               variant="light"
               tone={ability.isPassive ? "magic" : "accent"}
@@ -113,11 +113,11 @@ export function AbilityCard({
 
       <Text
         size={isBattleVariant ? "xs" : "sm"}
-        c={isBattleVariant ? "secondary" : undefined}
+        color={isBattleVariant ? "secondary" : undefined}
         style={{ whiteSpace: "pre-wrap" }}
       >
         {ability.description ? (
-          <ShortcutAwareText text={ability.description} />
+          <FormulaText text={ability.description} />
         ) : (
           "Brak opisu."
         )}

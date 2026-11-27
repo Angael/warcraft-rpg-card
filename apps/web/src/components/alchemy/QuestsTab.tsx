@@ -23,8 +23,8 @@ export function QuestsTab() {
           <div key={quest.id} className={classes.questCard}>
             <Group justify="space-between" align="start" wrap="wrap">
               <Stack gap={2}>
-                <Text fw={700}>{quest.name}</Text>
-                <Text size="xs" c="muted">
+                <Text weight="bold">{quest.name}</Text>
+                <Text size="xs" color="muted">
                   {quest.requirementText}
                 </Text>
                 <Text size="sm">Nagroda: {quest.rewardText}</Text>

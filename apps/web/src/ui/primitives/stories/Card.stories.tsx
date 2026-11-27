@@ -17,7 +17,7 @@ export const Surfaces: Story = {
               <Title order={4}>{surface}</Title>
               <Badge size="sm">surface</Badge>
             </Group>
-            <Text size="sm" c="muted">
+            <Text size="sm" color="muted">
               Surface for{" "}
               {surface === "panel"
                 ? "sheet tiles"
@@ -30,8 +30,8 @@ export const Surfaces: Story = {
         </Card>
       ))}
       <Card interactive>
-        <Text fw={700}>interactive</Text>
-        <Text size="sm" c="muted">
+        <Text weight="bold">interactive</Text>
+        <Text size="sm" color="muted">
           Hover lift for clickable cards.
         </Text>
       </Card>

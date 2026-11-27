@@ -50,7 +50,7 @@ export const Matrix: Story = {
     <Stack gap="sm">
       {TONES.map((t) => (
         <Group key={t} gap="xs">
-          <Text size="xs" w={64} c="muted">
+          <Text size="xs" color="muted" style={{ width: 64 }}>
             {t}
           </Text>
           {VARIANTS.map((v) => (
@@ -116,7 +116,7 @@ export const IconButtons: Story = {
         <IconButton aria-label="Zamknij" tooltip={null}>
           <X size={16} />
         </IconButton>
-        <Text size="xs" c="muted">
+        <Text size="xs" color="muted">
           rich tooltip · explicit opt-out (null)
         </Text>
       </Group>
@@ -165,10 +165,10 @@ export const Plain: Story = {
         border: "1px dashed var(--border-strong)",
       }}
     >
-      <Text size="sm" fw={600}>
+      <Text size="sm" weight="semibold">
         Notatka z 27.11
       </Text>
-      <Text size="xs" c="muted">
+      <Text size="xs" color="muted">
         Kliknij, aby otworzyć
       </Text>
     </PlainButton>

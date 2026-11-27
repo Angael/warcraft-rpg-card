@@ -1,4 +1,4 @@
-import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
+import { FormulaText } from "@/components/shared/FormulaText";
 import {
   calculateShotRange,
   calculateThrowRange,
@@ -116,11 +116,11 @@ export const WeaponsTable = memo(function WeaponsTable() {
             >
               <Group justify="space-between" align="flex-start">
                 <Group gap={8} align="center">
-                  <Text fw={700} size="md">
+                  <Text weight="bold" size="md">
                     {weapon.name.trim() || "Nowa broń"}
                   </Text>
                   {weapon.count !== 1 ? (
-                    <Text size="sm" c="muted" fw={700}>
+                    <Text size="sm" color="muted" weight="bold">
                       (x{weapon.count})
                     </Text>
                   ) : null}
@@ -159,30 +159,30 @@ export const WeaponsTable = memo(function WeaponsTable() {
                   <Stack style={{ marginTop: 6 }} gap={2}>
                     {hasHitBadge ? (
                       <Group justify="space-between" gap="md">
-                        <Text size="sm" c="secondary" fw={600}>
+                        <Text size="sm" color="secondary" weight="semibold">
                           Trafienie
                         </Text>
-                        <Text size="sm" fw={700}>
+                        <Text size="sm" weight="bold">
                           {hitChance}%
                         </Text>
                       </Group>
                     ) : null}
                     {weapon.type === "thrown" ? (
                       <Group justify="space-between" gap="md">
-                        <Text size="sm" c="secondary" fw={600}>
+                        <Text size="sm" color="secondary" weight="semibold">
                           Zasięg rzutu
                         </Text>
-                        <Text size="sm" fw={700}>
+                        <Text size="sm" weight="bold">
                           {calculateThrowRange(str).toFixed(1)}j
                         </Text>
                       </Group>
                     ) : null}
                     {weapon.type === "ranged" ? (
                       <Group justify="space-between" gap="md">
-                        <Text size="sm" c="secondary" fw={600}>
+                        <Text size="sm" color="secondary" weight="semibold">
                           Zasięg strzału
                         </Text>
-                        <Text size="sm" fw={700}>
+                        <Text size="sm" weight="bold">
                           {calculateShotRange(per).toFixed(1)}j
                         </Text>
                       </Group>
@@ -193,20 +193,20 @@ export const WeaponsTable = memo(function WeaponsTable() {
                         gap="md"
                         align="flex-start"
                       >
-                        <Text size="sm" c="secondary" fw={600}>
+                        <Text size="sm" color="secondary" weight="semibold">
                           Obrażenia
                         </Text>
                         <Text
                           size="sm"
-                          fw={700}
-                          ta="right"
-                          maw={220}
+                          weight="bold"
+                          align="right"
                           style={{
+                            maxWidth: 220,
                             whiteSpace: "normal",
                             lineHeight: 1.2,
                           }}
                         >
-                          <ShortcutAwareText text={weapon.damage.trim()} />
+                          <FormulaText text={weapon.damage.trim()} standalone />
                         </Text>
                       </Group>
                     ) : null}
@@ -217,7 +217,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
               <Divider style={{ marginBlock: "var(--sp-xs)" }} />
 
               <Stack gap={6}>
-                <Text size="sm" c="secondary" fw={500}>
+                <Text size="sm" color="secondary" weight="medium">
                   Typ:{" "}
                   {weapon.type === "melee"
                     ? "Wręcz"
@@ -229,18 +229,20 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 </Text>
                 <Text
                   size="md"
-                  display="block"
-                  style={{ whiteSpace: "pre-wrap" }}
-                  c="secondary"
-                  lh={1.35}
+                  color="secondary"
+                  style={{
+                    display: "block",
+                    lineHeight: 1.35,
+                    whiteSpace: "pre-wrap",
+                  }}
                 >
                   {weapon.notes.trim() ? (
-                    <ShortcutAwareText text={weapon.notes.trim()} />
+                    <FormulaText text={weapon.notes.trim()} />
                   ) : (
                     "Brak opisu."
                   )}
                 </Text>
-                <Text size="xs" c="muted" ta="right">
+                <Text size="xs" color="muted" align="right">
                   Waga: {weapon.weight.toFixed(1)}j
                 </Text>
               </Stack>

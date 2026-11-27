@@ -45,7 +45,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
         <Group justify="space-between" align="center">
           <Tooltip label={tooltip} width={420}>
             <Text
-              fw={700}
+              weight="bold"
               size="sm"
               style={{
                 cursor: "help",
@@ -59,17 +59,16 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
 
         <Group align="flex-end" gap={10}>
           <Text
-            size="1.7rem"
-            fw={800}
-            lh={1}
-            c={overspent ? "danger" : "default"}
+            weight="black"
+            color={overspent ? "danger" : "default"}
+            style={{ fontSize: "1.7rem", lineHeight: 1 }}
           >
             {remaining}
           </Text>
-          <Text style={{ paddingBottom: 5 }} size="sm" c="muted">
+          <Text size="sm" color="muted" style={{ paddingBottom: 5 }}>
             pozostało
           </Text>
-          <Text style={{ paddingBottom: 6 }} size="xs" c="muted">
+          <Text size="xs" color="muted" style={{ paddingBottom: 6 }}>
             pula: {total}
           </Text>
         </Group>
@@ -81,7 +80,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
           color={overspent ? "red" : "blue"}
         />
 
-        <Text size="xs" c="muted">
+        <Text size="xs" color="muted">
           wydano: {spent}
         </Text>
       </Stack>
@@ -179,7 +178,11 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
         </Group>
       ) : null}
 
-      <SimpleGrid minColWidth={show === "all" ? 260 : undefined} spacing="md">
+      <SimpleGrid
+        minColWidth={show === "all" ? 260 : undefined}
+        fill
+        spacing="md"
+      >
         {showPU ? (
           <PoolCard
             label="PU ogólne"
@@ -205,7 +208,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
           <Grid gutter="md">
             <Grid.Col span={{ base: 12, md: 6 }}>
               <Stack gap="sm">
-                <Text fw={700} size="sm">
+                <Text weight="bold" size="sm">
                   Co zużywa PU
                 </Text>
 
@@ -213,7 +216,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                 positiveSkillCosts.length === 0 &&
                 paidAbilities.length === 0 &&
                 paidAlchemyRecipes.length === 0 ? (
-                  <Text size="sm" c="muted">
+                  <Text size="sm" color="muted">
                     Brak wydanych punktów.
                   </Text>
                 ) : null}
@@ -288,14 +291,14 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
 
             <Grid.Col span={{ base: 12, md: 6 }}>
               <Stack gap="sm">
-                <Text fw={700} size="sm">
+                <Text weight="bold" size="sm">
                   Co jest darmowe
                 </Text>
 
                 {freeSkills.length === 0 &&
                 freeAbilities.length === 0 &&
                 freeAlchemyRecipes.length === 0 ? (
-                  <Text size="sm" c="muted">
+                  <Text size="sm" color="muted">
                     Brak darmowych elementów.
                   </Text>
                 ) : null}

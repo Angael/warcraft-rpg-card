@@ -1,4 +1,4 @@
-import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
+import { FormulaText } from "@/components/shared/FormulaText";
 import { getMissingPathDecisionsUpToLevel } from "@/lib/classPathDecisions";
 import { getClassTalentDefinitions } from "@/lib/classTalentData";
 import {
@@ -97,7 +97,7 @@ export const TalentsTable = memo(function TalentsTable() {
 
   if (definitions.length === 0) {
     return (
-      <Text size="sm" c="muted">
+      <Text size="sm" color="muted">
         Brak zdefiniowanych talentów dla tej klasy.
       </Text>
     );
@@ -105,11 +105,11 @@ export const TalentsTable = memo(function TalentsTable() {
 
   return (
     <Stack gap="sm">
-      <Text size="sm" c="muted">
+      <Text size="sm" color="muted">
         Talenty: 1 wybór na każdy próg 5 poziomów (od poziomu 5 do 25).
       </Text>
       {unlockedTiers.length === 0 ? (
-        <Text size="sm" c="muted">
+        <Text size="sm" color="muted">
           Na obecnym poziomie brak dostępnych talentów.
         </Text>
       ) : null}
@@ -126,8 +126,8 @@ export const TalentsTable = memo(function TalentsTable() {
               <Grid.Col key={tier} span={{ base: 12, md: 6 }}>
                 <Card surface="inset" padding="md">
                   <Stack gap="sm">
-                    <Text fw={700}>Talent {tier} lvl</Text>
-                    <Text size="sm" c="muted">
+                    <Text weight="bold">Talent {tier} lvl</Text>
+                    <Text size="sm" color="muted">
                       Brak danych talentów dla tego progu.
                     </Text>
                   </Stack>
@@ -154,7 +154,7 @@ export const TalentsTable = memo(function TalentsTable() {
                 <Stack gap="sm">
                   <Group justify="space-between" align="flex-start">
                     <Stack gap={2}>
-                      <Text fw={700}>Talent {tier} lvl</Text>
+                      <Text weight="bold">Talent {tier} lvl</Text>
                       <Badge
                         size="sm"
                         variant="light"
@@ -177,7 +177,7 @@ export const TalentsTable = memo(function TalentsTable() {
                   {option ? (
                     <Stack gap={6}>
                       <Group gap={6}>
-                        <Text fw={600}>{option.title}</Text>
+                        <Text weight="semibold">{option.title}</Text>
                         <Badge
                           size="xs"
                           variant="outline"
@@ -188,14 +188,14 @@ export const TalentsTable = memo(function TalentsTable() {
                       </Group>
                       <Text
                         size="sm"
-                        c="muted"
+                        color="muted"
                         style={{ whiteSpace: "pre-wrap" }}
                       >
-                        <ShortcutAwareText text={option.description} />
+                        <FormulaText text={option.description} />
                       </Text>
                     </Stack>
                   ) : (
-                    <Text size="sm" c="muted">
+                    <Text size="sm" color="muted">
                       Nie wybrano jeszcze talentu.
                     </Text>
                   )}
@@ -218,7 +218,7 @@ export const TalentsTable = memo(function TalentsTable() {
       >
         {modalState ? (
           <Stack gap="md">
-            <Text size="sm" c="muted">
+            <Text size="sm" color="muted">
               {
                 getClassTalentDefinitions(modalState.decision.classId).find(
                   (entry) => entry.tier === modalState.decision.tier,
@@ -249,10 +249,10 @@ export const TalentsTable = memo(function TalentsTable() {
                       </Group>
                       <Text
                         size="sm"
-                        c="muted"
+                        color="muted"
                         style={{ whiteSpace: "pre-wrap" }}
                       >
-                        <ShortcutAwareText text={option.description} />
+                        <FormulaText text={option.description} />
                       </Text>
                     </Stack>
                   </Card>

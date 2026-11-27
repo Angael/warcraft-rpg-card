@@ -21,7 +21,7 @@ export function HerbalismHelperPanel() {
     <Stack gap="md" className={classes.root}>
       <div className={classes.hero}>
         <Stack gap={4}>
-          <Text fw={800} className={classes.heroTitle}>
+          <Text weight="black" className={classes.heroTitle}>
             Alchemia
           </Text>
           <Text size="sm" className={classes.heroSubtitle}>
@@ -32,7 +32,7 @@ export function HerbalismHelperPanel() {
 
         <div className={classes.prepInputWrap}>
           <Group gap={6} align="center" wrap="nowrap">
-            <Text size="xs" fw={700} tt="uppercase" c="muted">
+            <Text size="xs" weight="bold" uppercase color="muted">
               Punkty Przygotowania zużyte na Herbalizm
             </Text>
             <Tooltip

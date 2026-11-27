@@ -60,7 +60,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
     >
       <Stack gap="xs">
         <Group gap="sm" wrap="nowrap" justify="space-between">
-          <Text size="sm" c="muted" style={{ whiteSpace: "nowrap" }}>
+          <Text size="sm" color="muted" style={{ whiteSpace: "nowrap" }}>
             Bazowe Umiejętności Magiczne
           </Text>
           <Badge
@@ -77,7 +77,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
           <Tooltip label={`Ranga SM: ${smRank} × 10`}>
             <Text
               size="sm"
-              c="muted"
+              color="muted"
               style={{ whiteSpace: "nowrap", cursor: "help" }}
             >
               Sztuka Magiczna
@@ -94,7 +94,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
         </Group>
 
         <Group gap="sm" wrap="nowrap" justify="space-between">
-          <Text size="sm" c="muted" style={{ whiteSpace: "nowrap" }}>
+          <Text size="sm" color="muted" style={{ whiteSpace: "nowrap" }}>
             Bonus z ekwipunku
           </Text>
           <NumberInput
@@ -125,19 +125,19 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
             <Tooltip label={GAME_TOOLTIPS.um} width={300}>
               <Text
                 size="sm"
-                fw={700}
+                weight="bold"
                 style={{ whiteSpace: "nowrap", cursor: "help" }}
               >
                 Umiejętności Magiczne
               </Text>
             </Tooltip>
-            <Text fw={800} style={{ minWidth: 80 }}>
+            <Text weight="black" style={{ minWidth: 80 }}>
               {umValue.toFixed(1)}%
             </Text>
           </Group>
         </div>
 
-        <Text size="xs" c="muted" lh={1.3}>
+        <Text size="xs" color="muted" style={{ lineHeight: 1.3 }}>
           BUM: {bumFormula}
         </Text>
       </Stack>

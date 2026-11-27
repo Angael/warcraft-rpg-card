@@ -39,15 +39,15 @@ export const BonusSection = ({
   return (
     <Card surface="inset" padding="sm">
       <Stack gap={6}>
-        <Text size="sm" fw={600}>
+        <Text size="sm" weight="semibold">
           {label}
         </Text>
         <Stack gap={2}>
-          <Text size="xs" fw={600}>
+          <Text size="xs" weight="semibold">
             Efekty:
           </Text>
           {effects.map((effect) => (
-            <Text key={`${label}-effect-${effect}`} size="xs" c="muted">
+            <Text key={`${label}-effect-${effect}`} size="xs" color="muted">
               • {effect}
             </Text>
           ))}

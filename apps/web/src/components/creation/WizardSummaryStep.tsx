@@ -33,7 +33,7 @@ function BonusPreview({
 
   return (
     <Card surface="inset" padding="sm">
-      <Text style={{ marginBottom: 4 }} size="sm" fw={600}>
+      <Text size="sm" weight="semibold" style={{ marginBottom: 4 }}>
         {label}
       </Text>
       {Object.keys(stats).length > 0 ? (
@@ -126,7 +126,7 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
 }: WizardSummaryStepProps) {
   return (
     <Stack gap="md">
-      <Text fw={700} size="lg" ta="center">
+      <Text weight="bold" size="lg" align="center">
         Podsumowanie
       </Text>
       <TextInput
@@ -138,45 +138,45 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
       <Card surface="inset" padding="md">
         <Stack gap="xs">
           <Group>
-            <Text size="sm" fw={600} w={100}>
+            <Text size="sm" weight="semibold" style={{ width: 100 }}>
               Imię:
             </Text>
             <Text size="sm">{characterName.trim() || "Nowy Bohater"}</Text>
           </Group>
           <Group>
-            <Text size="sm" fw={600} w={100}>
+            <Text size="sm" weight="semibold" style={{ width: 100 }}>
               Rasa:
             </Text>
             <Text size="sm">{selectedRaceName || "—"}</Text>
           </Group>
           {selectedOrigin ? (
             <Group>
-              <Text size="sm" fw={600} w={100}>
+              <Text size="sm" weight="semibold" style={{ width: 100 }}>
                 Pochodzenie:
               </Text>
               <Text size="sm">{selectedOriginName}</Text>
             </Group>
           ) : null}
           <Group>
-            <Text size="sm" fw={600} w={100}>
+            <Text size="sm" weight="semibold" style={{ width: 100 }}>
               Klasa:
             </Text>
             <Text size="sm">{selectedClassName || "—"}</Text>
           </Group>
           {selectedPath ? (
             <Group>
-              <Text size="sm" fw={600} w={100}>
+              <Text size="sm" weight="semibold" style={{ width: 100 }}>
                 Ścieżka:
               </Text>
               <Text size="sm">{selectedPathName}</Text>
             </Group>
           ) : null}
-          <Text style={{ marginTop: 6 }} size="sm" fw={600}>
+          <Text size="sm" weight="semibold" style={{ marginTop: 6 }}>
             Bazowe Cechy:
           </Text>
           {CHARACTERISTICS.map((characteristic) => (
             <Group key={`summary-${characteristic}`}>
-              <Text size="sm" fw={600} w={100}>
+              <Text size="sm" weight="semibold" style={{ width: 100 }}>
                 {characteristic}:
               </Text>
               <Text size="sm">

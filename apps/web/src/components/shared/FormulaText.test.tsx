@@ -1,0 +1,34 @@
+import { resolveFormulas } from "@/lib/formula";
+/** Covers FormulaText rendering: resolved numbers replace formulas, plain text without a character. */
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { FormulaBreakdown, FormulaText } from "./FormulaText";
+
+const values = { STR: 52, SPT: 45 };
+const text = (html: string) => html.replace(/<[^>]+>/g, "");
+
+describe("FormulaText", () => {
+  it("replaces formulas with the character's numbers", () => {
+    const html = renderToStaticMarkup(
+      <FormulaText
+        text="Pancerz: 1/20 STR, obrażenia 1d8+1/10 SPT"
+        values={values}
+      />,
+    );
+    expect(text(html)).toBe("Pancerz: 2, obrażenia 1d8 + 4");
+  });
+  it("renders the raw text without character values", () => {
+    const html = renderToStaticMarkup(
+      <FormulaText text="Pancerz: 1/20 STR" values={null} />,
+    );
+    expect(html).toBe("Pancerz: 1/20 STR");
+  });
+  it("breaks a formula into labelled rows", () => {
+    const seg = resolveFormulas("1d8 + 1/20 STR", values, true)[0]!;
+    if (seg.type !== "formula") throw new Error("expected formula");
+    const html = text(renderToStaticMarkup(<FormulaBreakdown segment={seg} />));
+    expect(html).toContain("Rzut kością1d8");
+    expect(html).toContain("1/20 × Siła 522");
+    expect(html).toContain("=1d8 + 2");
+  });
+});

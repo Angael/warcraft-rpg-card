@@ -37,10 +37,10 @@ const AbilityListInner = memo(function AbilityListInner({
   if (groups.every((group) => group.items.length === 0)) {
     return (
       <Text
-        style={{ paddingBlock: "var(--sp-md)" }}
         size="sm"
-        c="muted"
-        ta="center"
+        color="muted"
+        align="center"
+        style={{ paddingBlock: "var(--sp-md)" }}
       >
         {emptyMessage}
       </Text>
@@ -55,11 +55,11 @@ const AbilityListInner = memo(function AbilityListInner({
           <Stack key={group.key} gap="xs">
             {group.label ? (
               <Text
-                fw={700}
+                weight="bold"
                 size={isBattleMode ? "sm" : "lg"}
-                c="muted"
-                ta={isBattleMode ? "left" : "center"}
-                tt="uppercase"
+                color="muted"
+                align={isBattleMode ? "left" : "center"}
+                uppercase
                 style={{
                   marginTop: isBattleMode ? 0 : "var(--sp-md)",
                   letterSpacing: "0.05em",

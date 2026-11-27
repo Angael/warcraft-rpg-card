@@ -138,7 +138,7 @@ export function AppSidebar({
               }
             >
               {latestNotes.length === 0 ? (
-                <Text c="muted" size="sm">
+                <Text color="muted" size="sm">
                   Brak notatek.
                 </Text>
               ) : (
@@ -151,10 +151,10 @@ export function AppSidebar({
                       onClick={() => openNoteEditor(note.id)}
                     >
                       <Stack gap={2} style={{ minWidth: 0 }}>
-                        <Text fw={700} size="sm" lineClamp={1}>
+                        <Text weight="bold" size="sm" lineClamp={1}>
                           {note.title || "Bez tytułu"}
                         </Text>
-                        <Text c="muted" size="xs" lineClamp={2}>
+                        <Text color="muted" size="xs" lineClamp={2}>
                           {getNoteExcerpt(note.content, 78) ||
                             "Brak treści notatki."}
                         </Text>

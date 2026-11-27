@@ -74,7 +74,7 @@ export function Card({
         interactive && s.interactive,
         className,
       )}
-      style={{ padding: spacing(padding), ...style }}
+      style={{ "--card-padding": spacing(padding), ...style } as CSSProperties}
     />
   );
 }

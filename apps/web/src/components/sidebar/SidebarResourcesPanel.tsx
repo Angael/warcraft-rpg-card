@@ -50,9 +50,9 @@ function SidebarResourceSlider({
         <Tooltip label={tooltip} width={460}>
           <Text
             size="xs"
-            fw={700}
-            tt="uppercase"
-            c="muted"
+            weight="bold"
+            uppercase
+            color="muted"
             style={{ cursor: "help" }}
           >
             {label}
@@ -215,10 +215,10 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         <Group justify="space-between" align="center">
           <Group gap={6} align="center">
             <Text
-              fw={800}
+              weight="black"
               size="sm"
-              tt="uppercase"
-              c="muted"
+              uppercase
+              color="muted"
               className={classes.headerTitle}
             >
               Zasoby
@@ -288,7 +288,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         {otherConfigured ? (
           <Box>
             <Group style={{ marginBottom: 6 }} justify="space-between">
-              <Text size="xs" fw={700} tt="uppercase" c="muted">
+              <Text size="xs" weight="bold" uppercase color="muted">
                 {other.name}
               </Text>
               <Badge variant="light" tone="magic" size="sm">
@@ -318,11 +318,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               label={
                 <Tooltip label={GAME_TOOLTIPS.punktyPrzygotowania} width={460}>
                   <Text
-                    span
+                    as="span"
                     size="xs"
-                    fw={700}
-                    tt="uppercase"
-                    c="muted"
+                    weight="bold"
+                    uppercase
+                    color="muted"
                     style={{ cursor: "help" }}
                   >
                     Przygotowanie
@@ -350,11 +350,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                     width={460}
                   >
                     <Text
-                      span
+                      as="span"
                       size="xs"
-                      fw={700}
-                      tt="uppercase"
-                      c="muted"
+                      weight="bold"
+                      uppercase
+                      color="muted"
                       style={{ cursor: "help" }}
                     >
                       Przeznaczenie
@@ -392,11 +392,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                     width={460}
                   >
                     <Text
-                      span
+                      as="span"
                       size="xs"
-                      fw={700}
-                      tt="uppercase"
-                      c="muted"
+                      weight="bold"
+                      uppercase
+                      color="muted"
                       style={{ cursor: "help" }}
                     >
                       Przygotowanie (Alchemia)

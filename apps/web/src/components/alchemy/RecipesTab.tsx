@@ -96,7 +96,7 @@ export function RecipesTab() {
           <div className={classes.groupTitleWrap}>
             <Stack gap={2} align="center">
               <Text className={classes.groupTitle}>{group.title}</Text>
-              <Text size="xs" c="muted">
+              <Text size="xs" color="muted">
                 Darmowe receptury z grantów: {freeSlots[group.circle]}
               </Text>
             </Stack>

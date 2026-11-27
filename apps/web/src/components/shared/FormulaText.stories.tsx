@@ -1,0 +1,66 @@
+import { resolveFormulas } from "@/lib/formula";
+import { Stack, Text } from "@/ui";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { FormulaBreakdown, FormulaText } from "./FormulaText";
+
+const values = {
+  STR: 52,
+  AGY: 38,
+  INT: 31,
+  SPT: 45,
+  CHA: 40,
+  PER: 38,
+  SM: 10,
+  UM: 42.5,
+};
+
+const meta = {
+  title: "Composites/FormulaText",
+  component: FormulaText,
+  args: {
+    text: "Zadaje 1d8+1/20 SPT obrażeń [Moc Święta]. Zasięg: 5+1/20 SPT m. Wartość pancerza: 1/20 CHA.",
+    values,
+  },
+  parameters: { layout: "padded" },
+} satisfies Meta<typeof FormulaText>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** Hover an orange number to see the calculation. */
+export const Prose: Story = {};
+
+export const Standalone: Story = {
+  args: { text: "UM + 10", standalone: true },
+};
+
+export const WithoutCharacter: Story = {
+  args: { values: null },
+};
+
+const breakdown = (t: string) => {
+  const seg = resolveFormulas(t, values, true).find(
+    (x) => x.type === "formula",
+  );
+  return seg?.type === "formula" ? <FormulaBreakdown segment={seg} /> : null;
+};
+
+/** Tooltip bodies, rendered inline. */
+export const Breakdowns: Story = {
+  render: () => (
+    <Stack gap="lg" style={{ maxWidth: 280 }}>
+      {[
+        "1/20 STR",
+        "1d8 + 1/10 INT + 2",
+        "UM - 5",
+        "1d6+1/15 SPT-1/20 AGY",
+      ].map((t) => (
+        <Stack key={t} gap="xs">
+          <Text size="sm" color="muted">
+            {t}
+          </Text>
+          {breakdown(t)}
+        </Stack>
+      ))}
+    </Stack>
+  ),
+};

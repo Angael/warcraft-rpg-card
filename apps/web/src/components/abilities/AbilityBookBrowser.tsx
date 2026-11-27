@@ -1,4 +1,4 @@
-import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
+import { FormulaText } from "@/components/shared/FormulaText";
 import { getAbilityIdentityKey } from "@/domain/abilities/editor";
 import { Badge, Card, IconButton, Stack, Text } from "@/ui";
 import { ScrollArea, Switch, Tabs, TextInput } from "@mantine/core";
@@ -63,10 +63,10 @@ const AbilityBookItem = memo(function AbilityBookItem({
       }}
     >
       <Stack gap={6}>
-        <Text fw={700}>{candidate.name}</Text>
+        <Text weight="bold">{candidate.name}</Text>
         <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
           {candidate.description ? (
-            <ShortcutAwareText text={candidate.description} />
+            <FormulaText text={candidate.description} />
           ) : (
             "Brak opisu."
           )}
@@ -108,7 +108,7 @@ const AbilityCircleBlock = memo(function AbilityCircleBlock({
 }) {
   return (
     <Stack gap="xs">
-      <Text size="sm" fw={600} c="muted">
+      <Text size="sm" weight="semibold" color="muted">
         {circleGroup.circle}
       </Text>
       {circleGroup.candidates.map((candidate, index) => {
@@ -211,7 +211,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
   return (
     <Card surface="inset" padding="sm">
       <Stack gap="sm">
-        <Text fw={600}>Księga zdolności</Text>
+        <Text weight="semibold">Księga zdolności</Text>
         <TextInput
           placeholder="Szukaj zdolności..."
           autoComplete="one-time-code"
@@ -238,7 +238,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
           }
         />
         {raceBookLabelVisible && selectedOriginMissing ? (
-          <Text size="xs" c="muted">
+          <Text size="xs" color="muted">
             Brak wybranego pochodzenia w `/info`, więc lista zawiera zdolności
             wszystkich pochodzeń tej rasy.
           </Text>
@@ -247,7 +247,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
           {isBookSearchActive ? (
             <Stack style={{ paddingTop: "var(--sp-xs)" }} gap="sm">
               {flatBookSearchCandidates.length === 0 ? (
-                <Text size="sm" c="muted">
+                <Text size="sm" color="muted">
                   Brak zdolności pasujących do wyszukania.
                 </Text>
               ) : (
@@ -290,7 +290,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
               <Tabs.Panel value="race" pt="sm">
                 <Stack gap="md">
                   {raceBookCircles.length === 0 ? (
-                    <Text size="sm" c="muted">
+                    <Text size="sm" color="muted">
                       Nie znaleziono zdolności rasowych dla wybranych filtrów.
                     </Text>
                   ) : (
@@ -314,7 +314,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
                   <Stack gap="md">
                     {(classBookCirclesBySchool[schoolName] ?? []).length ===
                     0 ? (
-                      <Text size="sm" c="muted">
+                      <Text size="sm" color="muted">
                         Brak zdolności w tej szkole dla wybranych filtrów.
                       </Text>
                     ) : (

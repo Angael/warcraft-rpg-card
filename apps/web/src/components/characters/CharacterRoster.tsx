@@ -211,8 +211,8 @@ export function CharacterRoster() {
       ) : (
         <div className={`${classes.empty} ${classes.reveal}`}>
           <UserRound size={28} className={classes.emptyIcon} />
-          <Text fw={700}>Nie masz jeszcze żadnej postaci</Text>
-          <Text size="sm" c="muted">
+          <Text weight="bold">Nie masz jeszcze żadnej postaci</Text>
+          <Text size="sm" color="muted">
             Stwórz nową w kreatorze albo zaimportuj plik JSON.
           </Text>
           <Button
@@ -241,7 +241,7 @@ export function CharacterRoster() {
       ) : null}
 
       {error ? (
-        <Text c="danger" size="sm">
+        <Text color="danger" size="sm">
           {error}
         </Text>
       ) : null}
@@ -264,7 +264,7 @@ export function CharacterRoster() {
         <Stack gap="md">
           <Text size="sm">
             W chmurze istnieje już postać o nazwie{" "}
-            <Text component="span" fw={700}>
+            <Text as="span" weight="bold">
               {pendingImport?.name}
             </Text>
             . Import może ją nadpisać po automatycznym zapisie. Kontynuować?
@@ -297,7 +297,7 @@ export function CharacterRoster() {
         <Stack gap="md">
           <Text size="sm">
             Czy na pewno chcesz usunąć postać{" "}
-            <Text component="span" fw={700}>
+            <Text as="span" weight="bold">
               {deleteConfirm?.name}
             </Text>{" "}
             z chmury? Tej operacji nie można cofnąć.

@@ -190,18 +190,18 @@ export function InfoTab() {
             <Stack gap="md">
               <Grid gutter="xs">
                 <Grid.Col span={{ base: 12, md: 8 }}>
-                  <Text c="muted" size="xs" tt="uppercase" fw={600}>
+                  <Text color="muted" size="xs" uppercase weight="semibold">
                     Imię postaci
                   </Text>
-                  <Text size="xl" fw={700} lh={1.15}>
+                  <Text size="xl" weight="bold" style={{ lineHeight: 1.15 }}>
                     {name || "—"}
                   </Text>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, md: 4 }}>
-                  <Text c="muted" size="xs" tt="uppercase" fw={600}>
+                  <Text color="muted" size="xs" uppercase weight="semibold">
                     Płeć
                   </Text>
-                  <Text size="lg" fw={600}>
+                  <Text size="lg" weight="semibold">
                     {physicalAttributes.gender || "—"}
                   </Text>
                 </Grid.Col>
@@ -210,64 +210,64 @@ export function InfoTab() {
               <Grid>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
                   <Text
-                    style={{ marginBottom: 6 }}
-                    c="muted"
+                    color="muted"
                     size="xs"
-                    fw={600}
-                    tt="uppercase"
+                    weight="semibold"
+                    uppercase
+                    style={{ marginBottom: 6 }}
                   >
                     Rasa
                   </Text>
                   <Box className={classes.infoValueBox}>
-                    <Text fw={600} fz="sm">
+                    <Text weight="semibold" size="sm">
                       {race || "—"}
                     </Text>
                   </Box>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
                   <Text
-                    style={{ marginBottom: 6 }}
-                    c="muted"
+                    color="muted"
                     size="xs"
-                    fw={600}
-                    tt="uppercase"
+                    weight="semibold"
+                    uppercase
+                    style={{ marginBottom: 6 }}
                   >
                     Pochodzenie
                   </Text>
                   <Box className={classes.infoValueBox}>
-                    <Text fw={600} fz="sm">
+                    <Text weight="semibold" size="sm">
                       {origin || "—"}
                     </Text>
                   </Box>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
                   <Text
-                    style={{ marginBottom: 6 }}
-                    c="muted"
+                    color="muted"
                     size="xs"
-                    fw={600}
-                    tt="uppercase"
+                    weight="semibold"
+                    uppercase
+                    style={{ marginBottom: 6 }}
                   >
                     Klasa
                   </Text>
                   <Box className={classes.infoValueBox}>
-                    <Text fw={600} fz="sm">
+                    <Text weight="semibold" size="sm">
                       {characterClass || "—"}
                     </Text>
                   </Box>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
                   <Text
-                    style={{ marginBottom: 6 }}
-                    c="muted"
+                    color="muted"
                     size="xs"
-                    fw={600}
-                    tt="uppercase"
+                    weight="semibold"
+                    uppercase
+                    style={{ marginBottom: 6 }}
                   >
                     Ścieżka
                   </Text>
                   <Box className={classes.infoValueBox}>
-                    <Text fw={600} fz="sm">
+                    <Text weight="semibold" size="sm">
                       {path || "—"}
                     </Text>
                   </Box>

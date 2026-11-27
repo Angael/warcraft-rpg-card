@@ -1,4 +1,4 @@
-import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
+import { FormulaText } from "@/components/shared/FormulaText";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
 import { Button, Group, IconButton, Stack, Text } from "@/ui";
@@ -130,11 +130,11 @@ export function WeaponLoadoutPanel({
                 <WeaponTypeIcon weapon={weapon} />
               </span>
               <div>
-                <Text fw={800} size="lg" lh={1.1}>
+                <Text weight="black" size="lg" style={{ lineHeight: 1.1 }}>
                   {weapon.name.trim() || "Nowa broń"}
                   {weapon.count !== 1 ? ` (x${weapon.count})` : ""}
                 </Text>
-                <Text size="sm" c="muted">
+                <Text size="sm" color="muted">
                   {weaponTypeLabel(weapon)}
                 </Text>
               </div>
@@ -165,19 +165,20 @@ export function WeaponLoadoutPanel({
               {weapon.damage.trim() ? (
                 <Text
                   size="sm"
-                  c="secondary"
+                  color="secondary"
                   style={{ whiteSpace: "pre-wrap" }}
                 >
-                  Obrażenia: <ShortcutAwareText text={weapon.damage.trim()} />
+                  Obrażenia:{" "}
+                  <FormulaText text={weapon.damage.trim()} standalone />
                 </Text>
               ) : null}
               {weapon.notes.trim() ? (
                 <Text
                   size="sm"
-                  c="secondary"
+                  color="secondary"
                   style={{ whiteSpace: "pre-wrap" }}
                 >
-                  <ShortcutAwareText text={weapon.notes.trim()} />
+                  <FormulaText text={weapon.notes.trim()} />
                 </Text>
               ) : null}
             </Stack>
@@ -190,7 +191,7 @@ export function WeaponLoadoutPanel({
           ) : null}
         </div>
       ) : (
-        <Text size="sm" c="muted">
+        <Text size="sm" color="muted">
           Nie masz dodanej broni.
         </Text>
       )}

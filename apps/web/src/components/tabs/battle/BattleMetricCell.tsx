@@ -49,7 +49,7 @@ export const BattleMetricCell = memo(function BattleMetricCell({
             {label}
           </Text>
         )}
-        <Text fw={800} className={classes.metricValue}>
+        <Text weight="black" className={classes.metricValue}>
           {value}
         </Text>
       </div>

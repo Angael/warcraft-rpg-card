@@ -146,10 +146,10 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         <EmptyAbilitiesState />
       ) : filtered.length === 0 ? (
         <Text
-          style={{ paddingBlock: "var(--sp-md)" }}
           size="sm"
-          c="muted"
-          ta="center"
+          color="muted"
+          align="center"
+          style={{ paddingBlock: "var(--sp-md)" }}
         >
           Brak zdolności pasujących do filtrów.
         </Text>

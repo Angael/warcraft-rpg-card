@@ -9,10 +9,10 @@ interface MetricLaneProps {
 export function MetricLane({ label, value }: MetricLaneProps) {
   return (
     <div className={classes.lane}>
-      <Text size="xs" c="muted" tt="uppercase" fw={700}>
+      <Text size="xs" color="muted" uppercase weight="bold">
         {label}
       </Text>
-      <Text fw={800}>{value}</Text>
+      <Text weight="black">{value}</Text>
     </div>
   );
 }

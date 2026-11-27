@@ -122,7 +122,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
           <Stack gap="sm">
             <Group gap="xs">
               <ScrollText size={16} />
-              <Text fw={700}>Lore</Text>
+              <Text weight="bold">Lore</Text>
             </Group>
             <Grid gutter="sm">
               <Grid.Col span={{ base: 12, md: 4 }}>
@@ -159,7 +159,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
           <Stack gap="sm">
             <Group gap="xs">
               <UserRound size={16} />
-              <Text fw={700}>Cechy fizyczne</Text>
+              <Text weight="bold">Cechy fizyczne</Text>
             </Group>
             <Grid gutter="sm">
               <Grid.Col span={{ base: 6, md: 3 }}>
@@ -226,10 +226,10 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
           </IconButton>
         }
       >
-        <SimpleGrid minColWidth={320} spacing="md">
+        <SimpleGrid minColWidth={320} fill spacing="md">
           {loreFields.length > 0 ? (
             <Stack gap={6} className={classes.sectionCard}>
-              <Text size="xs" c="muted" className={classes.sectionTitle}>
+              <Text size="xs" color="muted" className={classes.sectionTitle}>
                 Lore
               </Text>
               {loreFields.map((field) => (
@@ -238,7 +238,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
                   size="sm"
                   className={classes.contentText}
                 >
-                  <Text span c="muted" fw={700}>
+                  <Text as="span" color="muted" weight="bold">
                     {field.label}:{" "}
                   </Text>
                   {field.value}
@@ -249,7 +249,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
 
           {physicalFields.length > 0 ? (
             <Stack gap={6} className={classes.sectionCard}>
-              <Text size="xs" c="muted" className={classes.sectionTitle}>
+              <Text size="xs" color="muted" className={classes.sectionTitle}>
                 Cechy fizyczne
               </Text>
               {physicalFields.map((field) => (
@@ -258,7 +258,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
                   size="sm"
                   className={classes.contentText}
                 >
-                  <Text span c="muted" fw={700}>
+                  <Text as="span" color="muted" weight="bold">
                     {field.label}:{" "}
                   </Text>
                   {field.value}

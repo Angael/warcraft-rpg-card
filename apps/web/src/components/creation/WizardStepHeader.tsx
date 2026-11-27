@@ -26,10 +26,10 @@ export const WizardStepHeader = memo(function WizardStepHeader({
         <Text className={classes.stepLabel}>
           Krok {active + 1} z {WIZARD_STEP_META.length}
         </Text>
-        <Text fw={700} size="lg">
+        <Text weight="bold" size="lg">
           {WIZARD_STEP_META[active].title}
         </Text>
-        <Text size="sm" c="muted">
+        <Text size="sm" color="muted">
           {WIZARD_STEP_META[active].description}
         </Text>
       </Box>

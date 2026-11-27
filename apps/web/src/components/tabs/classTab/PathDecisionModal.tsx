@@ -56,7 +56,7 @@ export const PathDecisionModal = ({
           <Badge variant="light">Poziom {activeDecision.level}</Badge>
           <Badge variant="outline">{pathName}</Badge>
         </Group>
-        <Text size="sm" fw={600}>
+        <Text size="sm" weight="semibold">
           {prompt}
         </Text>
 
@@ -73,7 +73,7 @@ export const PathDecisionModal = ({
                   label={
                     <Stack gap={4}>
                       <Group justify="space-between" align="center">
-                        <Text size="sm" fw={600}>
+                        <Text size="sm" weight="semibold">
                           {option.title}
                         </Text>
                         <OptionBadges option={option} />
@@ -103,7 +103,7 @@ export const PathDecisionModal = ({
                   label={
                     <Stack gap={4}>
                       <Group justify="space-between" align="center">
-                        <Text size="sm" fw={600}>
+                        <Text size="sm" weight="semibold">
                           {option.title}
                         </Text>
                         <OptionBadges option={option} />
@@ -129,7 +129,7 @@ export const PathDecisionModal = ({
               padding="sm"
             >
               <Stack gap="xs">
-                <Text size="sm" fw={600}>
+                <Text size="sm" weight="semibold">
                   Parametry: {option.title}
                 </Text>
                 {option.parameters.map((parameter) => (
@@ -159,7 +159,7 @@ export const PathDecisionModal = ({
           );
         })}
 
-        <Text size="xs" c="muted">
+        <Text size="xs" color="muted">
           Wymagany wybór: {activeDecision.chooseCount}
         </Text>
         <Group justify="flex-end">

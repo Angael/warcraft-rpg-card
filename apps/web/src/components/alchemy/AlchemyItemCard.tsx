@@ -64,7 +64,7 @@ export function AlchemyItemCard({
           </div>
 
           <Stack gap={4} className={classes.alchemyItemHeaderMain}>
-            <Text fw={800} className={classes.inlineCountTitle}>
+            <Text weight="black" className={classes.inlineCountTitle}>
               {name}
               {headerBadge}
             </Text>

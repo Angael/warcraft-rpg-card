@@ -87,7 +87,7 @@ export const ResolvedDecisionCard = ({
               >
                 <Stack gap={4}>
                   <Group justify="space-between" align="center">
-                    <Text size="sm" fw={600}>
+                    <Text size="sm" weight="semibold">
                       {sourceOption?.title ?? option.optionId}
                     </Text>
                     {sourceOption ? (

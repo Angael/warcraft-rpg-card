@@ -130,9 +130,9 @@ export function EquipmentTab() {
               collapsible={false}
             >
               <Stack gap="xs">
-                <Text size="sm" c="muted">
+                <Text size="sm" color="muted">
                   <Tooltip label={GAME_TOOLTIPS.obciazenie} width={460}>
-                    <Text span style={{ cursor: "help" }}>
+                    <Text as="span" style={{ cursor: "help" }}>
                       Obciążenie
                     </Text>
                   </Tooltip>
@@ -141,7 +141,7 @@ export function EquipmentTab() {
                 <Badge size="lg" variant="light" tone="info">
                   {currentLoad.toFixed(1)} / {maxLoad.toFixed(1)} j
                 </Badge>
-                <Text size="xs" c="muted">
+                <Text size="xs" color="muted">
                   Z notatek: {notesLoad.toFixed(1)}j, z broni:{" "}
                   {weaponsLoad.toFixed(1)}j
                 </Text>

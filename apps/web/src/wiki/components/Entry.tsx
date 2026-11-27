@@ -1,3 +1,4 @@
+import { FormulaText } from "@/components/shared/FormulaText";
 /**
  * Why: handbook entry rendering shared by wiki pages and quick-find previews: EntryLink (router link that the
  * HoverPreviewLayer picks up), RichText (FORMAT.md markup: paragraphs, lists, sub-headings, **bold**, with
@@ -59,7 +60,6 @@ import { countLabel, entryHref, isSamePageHref } from "../lib/kinds";
 import { linkify, splitBold, stripMarkup, toBlocks } from "../lib/linkify";
 import { useHandbook } from "../lib/loadHandbook";
 import s from "./Entry.module.css";
-import { FormulaText } from "./FormulaText";
 import { KindIcon, kindGroup } from "./KindMarker";
 
 const cx = (...names: Array<string | false | undefined>) =>
