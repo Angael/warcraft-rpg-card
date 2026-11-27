@@ -6,6 +6,7 @@
  * Keep out: the sheet chrome (top bar character menu lives in components/shell).
  */
 import { analytics } from "@/analytics";
+import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
 import { useResetCharacter } from "@/components/shell/ResetCharacterModal";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
@@ -18,7 +19,7 @@ import {
 } from "@/store/firestoreCharacterRepository";
 import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Button, Group, Loader, Modal, Stack, Text } from "@mantine/core";
+import { Button, Group, Modal, Stack, Text } from "@mantine/core";
 import { Cloud, LogIn, Plus, Upload, UserRound } from "lucide-react";
 import { type ChangeEvent, useRef, useState } from "react";
 import { useNavigate } from "react-router";
@@ -142,6 +143,7 @@ export function CharacterRoster() {
   };
 
   const hasAny = character.isCreated || others.length > 0;
+  const isFetchingCloud = isLoggedIn && isFetching && others.length === 0;
 
   return (
     <section className={classes.roster} aria-labelledby="roster-title">
@@ -196,13 +198,8 @@ export function CharacterRoster() {
               onDelete={() => setDeleteConfirm(meta)}
             />
           ))}
-          {isLoggedIn && isFetching && others.length === 0 ? (
-            <div className={classes.fetching}>
-              <Loader size="xs" color="orange" /> Wczytywanie zapisów z chmury…
-            </div>
-          ) : null}
         </div>
-      ) : (
+      ) : !isFetchingCloud ? (
         <div className={classes.empty}>
           <UserRound size={28} className={classes.emptyIcon} />
           <Text fw={700}>Nie masz jeszcze żadnej postaci</Text>
@@ -213,7 +210,11 @@ export function CharacterRoster() {
             Stwórz postać
           </Button>
         </div>
-      )}
+      ) : null}
+
+      {isFetchingCloud ? (
+        <EmberwakeLoader compact label="Wczytywanie zapisów z chmury…" />
+      ) : null}
 
       {isFirebaseConfigured && !user && !isAuthLoading ? (
         <button

@@ -1,0 +1,8 @@
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #faf3e6, transparent 60%),
+    linear-gradient(140deg, #f0ede6, #ebe4d6 48%, #d8e1d8);
+  font-family: system-ui, sans-serif;
+}

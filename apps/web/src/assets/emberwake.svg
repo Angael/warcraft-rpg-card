@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Emberwake</title>
+  <style>
+    .halo { opacity: .7; }
+    .spark { opacity: .78; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .halo { animation: breathe 4.6s ease-in-out infinite; }
+      .sheen { animation: sweep 4.6s ease-in-out infinite; }
+      .spark { animation: rise var(--duration) var(--phase) linear infinite; }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: .54; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes sweep {
+      0%, 18% { transform: translateX(0); }
+      65%, 100% { transform: translateX(340px); }
+    }
+
+    @keyframes rise {
+      0% { opacity: 0; transform: translateY(12px); }
+      34% { opacity: .95; }
+      100% { opacity: 0; transform: translateY(-20px); }
+    }
+  </style>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#ff8b49" stop-opacity=".52" />
+      <stop offset=".65" stop-color="#ff8b49" stop-opacity=".16" />
+      <stop offset="1" stop-color="#ff8b49" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="enamel" cx=".42" cy=".32" r=".74">
+      <stop stop-color="#255f8d" />
+      <stop offset=".56" stop-color="#123e69" />
+      <stop offset="1" stop-color="#14172c" />
+    </radialGradient>
+    <linearGradient id="rim" x1="0" x2=".72" y1="0" y2="1">
+      <stop stop-color="#fff1b3" />
+      <stop offset=".24" stop-color="#d39840" />
+      <stop offset=".42" stop-color="#744217" />
+      <stop offset=".57" stop-color="#eab64e" />
+      <stop offset=".73" stop-color="#ffdfa0" />
+      <stop offset="1" stop-color="#80501c" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2=".18" y1="0" y2="1">
+      <stop stop-color="#fff6cb" />
+      <stop offset=".23" stop-color="#f5ca69" />
+      <stop offset=".54" stop-color="#dea04a" />
+      <stop offset=".57" stop-color="#ab621d" />
+      <stop offset="1" stop-color="#f0b950" />
+    </linearGradient>
+    <linearGradient id="ray" x1="0" x2="0" y1="1" y2="0">
+      <stop stop-color="#fff0b1" stop-opacity=".9" />
+      <stop offset=".48" stop-color="#ff8b49" stop-opacity=".35" />
+      <stop offset="1" stop-color="#ff8b49" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="shine">
+      <stop stop-color="#fff0b1" stop-opacity="0" />
+      <stop offset=".52" stop-color="#fff0b1" stop-opacity=".9" />
+      <stop offset="1" stop-color="#fff0b1" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="letter">
+      <path d="M106 139h56l-11 14 19 74 19-52-10-22-12-14h55l-9 14 22 74 17-74-10-14h52l-15 16-34 114h-24l-23-66-25 66h-23l-32-113z" />
+    </clipPath>
+  </defs>
+
+  <circle
+    class="halo"
+    cx="200"
+    cy="200"
+    r="198"
+    fill="url(#halo)"
+  />
+  <g transform="rotate(-32 200 200)" fill="url(#ray)" opacity=".42">
+    <path d="M200 222 73 0h48z" transform="rotate(-66 200 200)" />
+    <path d="M200 219 160 0h76z" />
+    <path d="M200 222 268 0h40z" transform="rotate(49 200 200)" />
+  </g>
+  <g fill="none" stroke="#ff8b49">
+    <circle
+      cx="200"
+      cy="200"
+      r="152"
+      stroke-opacity=".22"
+      stroke-dasharray="1 6"
+    />
+    <circle
+      cx="200"
+      cy="200"
+      r="161"
+      stroke-opacity=".52"
+      stroke-dasharray="34 176 20 276"
+    />
+    <path
+      d="m200 29 4 10-4 6-4-6zm171 171-10 4-6-4 6-4zM200 371l-4-10 4-6 4 6zM29 200l10-4 6 4-6 4z"
+      fill="#ff8b49"
+      stroke="none"
+    />
+  </g>
+
+  <circle cx="200" cy="207" r="134" fill="#050914" opacity=".8" />
+  <circle
+    cx="200"
+    cy="200"
+    r="134"
+    fill="#24150c"
+    stroke="#100d12"
+    stroke-width="3"
+  />
+  <circle cx="200" cy="200" r="131" fill="url(#rim)" />
+  <circle
+    cx="200"
+    cy="200"
+    r="127"
+    fill="none"
+    stroke="#ffebac"
+    stroke-opacity=".72"
+  />
+  <circle
+    cx="200"
+    cy="200"
+    r="117"
+    fill="#3e2417"
+    stroke="#311a09"
+    stroke-width="2"
+  />
+  <circle
+    cx="200"
+    cy="200"
+    r="114"
+    fill="url(#enamel)"
+    stroke="#edbb62"
+    stroke-width="1.5"
+  />
+
+  <g fill="none" stroke="#ff8b49">
+    <circle cx="200" cy="200" r="108" stroke-opacity=".48" />
+    <circle
+      cx="200"
+      cy="200"
+      r="100"
+      stroke-opacity=".25"
+      stroke-dasharray="1 4"
+    />
+    <path d="M200 99l101 101-101 101L99 200z" stroke-opacity=".24" />
+    <path
+      d="M200 105v21m0 148v21M105 200h16m158 0h16"
+      stroke-opacity=".65"
+    />
+  </g>
+  <g fill="url(#gold)" stroke="#583617" stroke-width="1.5">
+    <path d="m200 60 11 11-11 13-11-13zm0 256 11 13-11 11-11-11zM60 200l11-11 13 11-13 11zm256 0 13-11 11 11-11 11z" />
+    <circle cx="109" cy="109" r="3.5" />
+    <circle cx="291" cy="109" r="3.5" />
+    <circle cx="109" cy="291" r="3.5" />
+    <circle cx="291" cy="291" r="3.5" />
+  </g>
+
+  <path
+    d="M106 139h56l-11 14 19 74 19-52-10-22-12-14h55l-9 14 22 74 17-74-10-14h52l-15 16-34 114h-24l-23-66-25 66h-23l-32-113z"
+    transform="translate(0 7)"
+    fill="#030913"
+    stroke="#030913"
+    stroke-width="7"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M106 139h56l-11 14 19 74 19-52-10-22-12-14h55l-9 14 22 74 17-74-10-14h52l-15 16-34 114h-24l-23-66-25 66h-23l-32-113z"
+    fill="url(#gold)"
+    stroke="#522c13"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M111 141h46m14 0h47m27 0h44m-167 16 31 108h17m23-88-24 66m31-40 23 64h20m16-115-24 92"
+    fill="none"
+    stroke="#fff2b7"
+    stroke-width="1.4"
+    stroke-linejoin="round"
+    stroke-opacity=".8"
+  />
+  <g clip-path="url(#letter)">
+    <path
+      class="sheen"
+      d="M17 131h65l-51 148h-65z"
+      fill="url(#shine)"
+    />
+  </g>
+
+  <g fill="#ffe2a0" stroke="#aa5121" stroke-width="1.2">
+    <path class="spark" style="--duration: 4.3s; --phase: -1.1s" d="M111 86l3 14 14 3-14 3-3 14-3-14-14-3 14-3z" />
+    <path class="spark" style="--duration: 5.1s; --phase: -3.2s" d="M293 273l2 11 11 2-11 2-2 11-2-11-11-2 11-2z" />
+    <circle class="spark" style="--duration: 3.2s; --phase: -1.9s" cx="343" cy="148" r="4" />
+    <circle class="spark" style="--duration: 4.8s; --phase: -3.7s" cx="70" cy="266" r="3.6" />
+    <circle class="spark" style="--duration: 3.9s; --phase: -.5s" cx="249" cy="56" r="3" />
+    <circle class="spark" style="--duration: 4.4s; --phase: -2.4s" cx="156" cy="352" r="4" />
+    <circle class="spark" style="--duration: 3.6s; --phase: -2.8s" cx="323" cy="95" r="2.8" />
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+.loader {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 264px;
+  padding: 24px 16px;
+  color: #6f4f34;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.loader img {
+  display: block;
+  width: 144px;
+  height: auto;
+}
+
+.loader[data-compact="true"] {
+  min-height: 144px;
+  padding: 12px 16px;
+}
+
+.loader[data-compact="true"] img {
+  width: 88px;
+}

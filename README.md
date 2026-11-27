@@ -23,6 +23,13 @@ pnpm install
 pnpm dev
 ```
 
+## Storybook
+
+With Node 22.12 or newer, run `pnpm storybook` to open the local workshop on port 6006.
+The Emberwake story shows the animated Warcraft crest used for app loading states.
+`pnpm build-storybook` exports a static preview to `apps/storybook/dist`.
+The Dokploy Docker build excludes the Storybook workspace.
+
 ## Useful commands
 
 ```bash

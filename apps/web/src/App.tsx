@@ -8,13 +8,14 @@
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import { FloatingHelpers } from "@/components/FloatingHelpers";
+import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
 import { HomePage } from "@/pages/HomePage";
 import { useCharacterStore } from "@/store/characterStore";
 import { QuickFindHost } from "@/wiki/components/QuickFind";
-import { Loader, MantineProvider, createTheme } from "@mantine/core";
+import { MantineProvider, createTheme } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import { Suspense, lazy, useState } from "react";
 import {
@@ -107,17 +108,6 @@ function WizardRoute() {
   );
 }
 
-function RouteFallback({ label }: { label?: string }) {
-  return (
-    <div className={classes.routeFallback}>
-      <Loader size="sm" color="orange" />
-      {label ? (
-        <span className={classes.routeFallbackLabel}>{label}</span>
-      ) : null}
-    </div>
-  );
-}
-
 function AppFrame() {
   const location = useLocation();
   const isCreated = useCharacterStore((state) => state.character.isCreated);
@@ -136,7 +126,7 @@ function AppFrame() {
               path={path}
               element={
                 <Suspense
-                  fallback={<RouteFallback label="Wczytywanie karty…" />}
+                  fallback={<EmberwakeLoader label="Wczytywanie karty…" />}
                 >
                   <SheetView />
                 </Suspense>
@@ -149,7 +139,7 @@ function AppFrame() {
               <main>
                 <Suspense
                   fallback={
-                    <RouteFallback label="Wczytywanie kreatora postaci…" />
+                    <EmberwakeLoader label="Wczytywanie kreatora postaci…" />
                   }
                 >
                   <WizardRoute />
@@ -161,7 +151,11 @@ function AppFrame() {
             path="/wiki/*"
             element={
               <main>
-                <Suspense fallback={<RouteFallback />}>
+                <Suspense
+                  fallback={
+                    <EmberwakeLoader label="Wczytywanie podręcznika…" />
+                  }
+                >
                   <WikiRoutes />
                 </Suspense>
               </main>

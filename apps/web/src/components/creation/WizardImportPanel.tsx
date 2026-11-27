@@ -2,6 +2,7 @@ import { analytics } from "@/analytics";
 import { UiTile } from "@/components/UiTile";
 import { CharacterRow } from "@/components/characters/CharacterRow";
 import { RemoteCharacterImportPanel } from "@/components/creation/RemoteCharacterImportPanel";
+import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -191,9 +192,7 @@ export const WizardImportPanel = memo(function WizardImportPanel({
                 Zaloguj się przez Google, aby zobaczyć zapisane postacie.
               </Text>
             ) : isCloudListLoading ? (
-              <Text c="dimmed" size="sm">
-                Ładowanie postaci...
-              </Text>
+              <EmberwakeLoader compact label="Wczytywanie zapisów z chmury…" />
             ) : cloudChars.length === 0 ? (
               <Text c="dimmed" size="sm">
                 Brak zapisanych postaci w chmurze.

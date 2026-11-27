@@ -5,9 +5,26 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>warcraft-rpg-card</title>
+    <style>
+      .startup-loader {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        background: linear-gradient(140deg, #f0ede6, #ebe4d6 48%, #d8e1d8);
+        color: #6f4f34;
+        font: 0.9rem system-ui, sans-serif;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"><p style="font-family:sans-serif;color:#6f4f34;text-align:center;padding:60px 16px">Wczytywanie…</p></div>
+    <div id="root">
+      <output class="startup-loader" lang="pl">
+        <img src="/src/assets/emberwake.svg" alt="" width="144" height="144" />
+        <span>Wczytywanie…</span>
+      </output>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

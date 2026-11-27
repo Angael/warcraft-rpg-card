@@ -2,7 +2,8 @@
  * Why: small building blocks shared by wiki pages: loading state, not-found state and breadcrumbs.
  * Use in: wiki pages only.
  */
-import { Button, Loader, Text } from "@mantine/core";
+import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
+import { Button, Text } from "@mantine/core";
 import { ChevronRight } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -13,12 +14,7 @@ import s from "./wiki.module.css";
 export function WikiLoading() {
   const error = useHandbookError();
   if (error) return <HandbookLoadError />;
-  return (
-    <div className={s.loading}>
-      <Loader size="sm" color="orange" />
-      <Text c="dimmed">Wczytywanie podręcznika…</Text>
-    </div>
-  );
+  return <EmberwakeLoader label="Wczytywanie podręcznika…" />;
 }
 
 /** Shown when the handbook chunks failed to download; offers a retry. */

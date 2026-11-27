@@ -8,6 +8,8 @@
     "dev": "pnpm --filter @wrpg/web dev",
     "build": "pnpm --filter @wrpg/web build",
     "preview": "pnpm --filter @wrpg/web preview",
+    "storybook": "pnpm --filter @wrpg/storybook dev",
+    "build-storybook": "pnpm --filter @wrpg/storybook build",
     "test": "pnpm -r --if-present test",
     "lint": "biome lint .",
     "lint:fix": "biome check . --write --unsafe && pnpm -r --if-present typecheck",

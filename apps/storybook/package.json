@@ -1,0 +1,20 @@
+{
+  "name": "@wrpg/storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev --host 127.0.0.1 --port 6006 --disable-telemetry",
+    "build": "storybook build --output-dir dist --disable-telemetry",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "11.0.0-rc.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "storybook": "11.0.0-rc.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.0"
+  }
+}
