@@ -1,8 +1,9 @@
 /**
  * Why: the one top bar for every route (character list, sheet, wiki, wizard), mounted once in App so it never
- * remounts between sections. Left: the active character (CharacterChip). Middle: sheet tabs + handbook link.
- * Right: quick find (icon button; labelled on wide screens). Always a single row: on tablets/phones the chip
- * moves into a left drawer opened by a burger, where SheetView also portals its sidebar (`uiStore.drawerSlot`).
+ * remounts between sections. Left: Home (`/`, the character list) + the active character. Middle: sheet tabs +
+ * handbook link. Right: quick find (icon button; labelled on wide screens). Always a single row, Home always
+ * visible. Desktop: the character is a dropdown (CharacterSwitcher). Tablets/phones: the character avatar opens
+ * a left drawer with the same actions, where SheetView also portals its sidebar (`uiStore.drawerSlot`).
  * Also publishes `--app-sticky-top` (bar bottom edge + its margin) so sticky elements sit right under it
  * without shifting when they start sticking.
  * Use in: App only.
@@ -13,13 +14,17 @@ import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import { Burger, Drawer } from "@mantine/core";
+import { Drawer } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { BookOpen } from "lucide-react";
+import { BookOpen, House } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router";
 import classes from "./AppTopBar.module.css";
-import { CharacterChip } from "./CharacterChip";
+import {
+  CharacterAvatarButton,
+  CharacterDrawerPanel,
+  CharacterSwitcher,
+} from "./CharacterChip";
 
 const SHEET_TABS = [
   { path: TAB_TO_PATH.info, label: "Informacje" },
@@ -86,19 +91,31 @@ export function AppTopBar() {
   return (
     <>
       <header ref={ref} className={classes.bar}>
-        {isMobile ? (
-          <Burger
-            size="sm"
-            opened={drawerOpen}
-            onClick={() => setDrawerOpen(!drawerOpen)}
-            aria-label="Postać i panel"
-            className={classes.burger}
-          />
-        ) : (
-          <div className={classes.lead}>
-            <CharacterChip />
-          </div>
-        )}
+        <div className={classes.lead}>
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              [
+                classes.navLink,
+                classes.homeLink,
+                isActive ? classes.navLinkActive : "",
+              ].join(" ")
+            }
+            aria-label="Postacie"
+            title="Postacie"
+          >
+            <House size={17} />
+          </NavLink>
+          {isMobile ? (
+            <CharacterAvatarButton
+              opened={drawerOpen}
+              onToggle={() => setDrawerOpen(!drawerOpen)}
+            />
+          ) : (
+            <CharacterSwitcher />
+          )}
+        </div>
 
         <nav className={classes.nav} aria-label="Nawigacja">
           {isCreated
@@ -130,9 +147,7 @@ export function AppTopBar() {
         size="min(92vw, 420px)"
         padding="md"
       >
-        <div className={classes.drawerChip}>
-          <CharacterChip onNavigate={() => setDrawerOpen(false)} />
-        </div>
+        <CharacterDrawerPanel onNavigate={() => setDrawerOpen(false)} />
         {onSheet ? <div ref={setDrawerSlot} /> : null}
       </Drawer>
     </>

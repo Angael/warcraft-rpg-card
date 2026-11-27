@@ -54,19 +54,20 @@
 
 .kindGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 8px;
   margin: 6px 0 22px;
 }
 .kindCard {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 12px 14px;
-  border: 1px solid rgba(111, 79, 52, 0.18);
-  border-left: 3px solid var(--mantine-color-orange-5);
-  border-radius: 14px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid rgba(111, 79, 52, 0.16);
+  border-radius: 12px;
   background: linear-gradient(
     165deg,
     rgba(255, 255, 255, 0.7),
@@ -75,19 +76,36 @@
   color: var(--wk-ink);
   text-decoration: none;
   box-shadow: 0 6px 16px rgba(70, 53, 20, 0.06);
-  transition: transform 120ms ease, border-color 120ms ease;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms
+    ease;
 }
 .kindCard:hover {
   transform: translateY(-2px);
-  border-color: var(--mantine-color-orange-5);
+  border-color: rgba(253, 126, 20, 0.45);
+  box-shadow: 0 8px 20px rgba(253, 126, 20, 0.12);
 }
 .kindName {
+  min-width: 0;
   font-weight: 700;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .kindCount {
-  font-size: 0.8rem;
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(111, 79, 52, 0.08);
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--wk-muted);
   font-variant-numeric: tabular-nums;
+  transition: background 120ms ease, color 120ms ease;
+}
+.kindCard:hover .kindCount {
+  background: rgba(253, 126, 20, 0.14);
+  color: #c2560a;
 }
 
 .twoCol {
@@ -580,14 +598,14 @@
   flex-direction: column;
   min-width: 0;
   padding: 12px 14px;
-  border: 1px solid rgba(111, 79, 52, 0.16);
+  border: 1px solid
+    color-mix(in srgb, var(--ka-line, rgba(111, 79, 52, 0.16)) 70%, transparent);
   border-radius: 14px;
   background: linear-gradient(
     165deg,
     rgba(255, 255, 255, 0.78),
     rgba(255, 248, 236, 0.95)
   );
-  border-left: 3px solid var(--ka-line, var(--wk-line));
   box-shadow: 0 6px 16px rgba(70, 53, 20, 0.05);
   scroll-margin-top: var(--app-sticky-top, 96px);
   transition: box-shadow 0.3s;
@@ -743,8 +761,12 @@
   padding: 8px 10px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.7);
-  border: 1px solid var(--wk-line);
-  border-left: 3px solid rgba(28, 126, 214, 0.45);
+  border: 1px solid rgba(28, 126, 214, 0.22);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(231, 245, 255, 0.7)
+  );
 }
 .bonusHead {
   display: flex;
@@ -773,8 +795,12 @@
   align-items: center;
   gap: 14px;
   padding: 12px 10px 12px 14px;
-  border: 1px solid rgba(111, 79, 52, 0.16);
-  border-left: 3px solid var(--ka);
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--ka, rgba(111, 79, 52, 0.4)) 30%,
+      rgba(111, 79, 52, 0.12)
+    );
   border-radius: 14px;
   background: linear-gradient(
     100deg,
@@ -906,10 +932,14 @@
 .level {
   margin: 0 0 16px;
   padding: 12px 14px 14px;
-  border: 1px solid rgba(111, 79, 52, 0.16);
-  border-left: 3px solid var(--ka, var(--wk-gold));
+  border: 1px solid
+    color-mix(in srgb, var(--ka, var(--wk-gold)) 28%, rgba(111, 79, 52, 0.12));
   border-radius: 16px;
-  background: rgba(255, 250, 241, 0.6);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ka, var(--wk-gold)) 7%, rgba(255, 250, 241, 0.7)),
+    rgba(255, 250, 241, 0.6) 64px
+  );
   scroll-margin-top: var(--app-sticky-top, 96px);
   transition: box-shadow 0.3s;
 }

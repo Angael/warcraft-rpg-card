@@ -1,6 +1,6 @@
 /*
- * One row always: [character | nav | search] on desktop, [burger | nav | search] at ≤992px (the chip moves
- * into the drawer). The first desktop column matches the sheet sidebar width so the nav pills line up with
+ * One row always: [home + character | nav | search]. At ≤992px the character collapses to its avatar (opens the
+ * drawer) and the lead column shrinks to fit. The first desktop column matches the sheet sidebar width so the nav pills line up with
  * the sheet's main column (bar padding 8px + 322px + 16px gap = 330px sidebar + 16px grid gap).
  * `top` equals the page padding (`--page-pad`, set on .pageBg) so the bar never moves when it starts sticking.
  */
@@ -27,87 +27,92 @@
   align-items: center;
   gap: 4px;
   min-width: 0;
+  height: 100%;
+  padding-right: 8px;
+  border-right: 1px solid rgba(111, 79, 52, 0.14);
 }
 
-/* ---------- character chip ---------- */
-
-.chip {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  flex: 1;
-  height: 46px;
-  border-radius: 12px;
-  border: 1px solid rgba(145, 83, 28, 0.2);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 209, 112, 0.14),
-    rgba(247, 128, 55, 0.06)
-  );
-  color: #2d2418;
-  text-decoration: none;
-  transition: border-color 120ms ease, background-color 120ms ease;
+.homeLink {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
 }
 
-.chip:hover {
-  border-color: rgba(145, 83, 28, 0.4);
-}
+/* ---------- character switcher (desktop) ---------- */
 
-.chipEmpty {
-  border-style: dashed;
-  background: transparent;
-}
-
-.chipMain {
+.switcher {
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 100%;
-  padding: 0 6px;
-  color: inherit;
-  text-decoration: none;
-  border-radius: 12px 0 0 12px;
+  height: 44px;
+  padding: 0 10px 0 6px;
+  border-radius: 10px;
+  color: #2d2418;
+  transition: background-color 120ms ease;
 }
 
-.chipMain {
-  border: 0;
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+.switcher:hover,
+.switcher[aria-expanded="true"],
+.avatarButton:hover,
+.avatarButton[aria-expanded="true"] {
+  background: rgba(255, 146, 43, 0.1);
 }
 
-.chipMain:hover {
-  background: rgba(255, 146, 43, 0.08);
+.switcherChevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: rgba(120, 66, 26, 0.7);
+  transition: transform 150ms ease;
 }
 
-.chipAvatarWrap {
+.switcher[aria-expanded="true"] .switcherChevron,
+.avatarButton[aria-expanded="true"] .switcherChevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- character avatar button (tablets/phones) ---------- */
+
+.avatarButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 4px 0 5px;
+  border-radius: 10px;
+  transition: background-color 120ms ease;
+}
+
+/* ---------- shared identity bits ---------- */
+
+.avatarWrap {
   position: relative;
   flex-shrink: 0;
   display: inline-flex;
 }
 
-.chipAvatarEmpty {
-  width: 34px;
-  height: 34px;
+.avatarEmpty {
   flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: rgba(255, 146, 43, 0.12);
+  border: 1px dashed rgba(145, 83, 28, 0.35);
+  background: rgba(255, 146, 43, 0.08);
   color: var(--mantine-color-orange-7);
 }
 
-.chipText {
+.identityText {
   display: flex;
   flex-direction: column;
   min-width: 0;
   line-height: 1.2;
+  text-align: left;
 }
 
-.chipName {
+.identityName {
   font-weight: 700;
   font-size: 0.92rem;
   overflow: hidden;
@@ -115,44 +120,12 @@
   white-space: nowrap;
 }
 
-.chipSub {
+.identitySub {
   font-size: 0.75rem;
   color: var(--wk-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.chipMenuBtn {
-  flex-shrink: 0;
-  height: 100%;
-  width: 32px;
-  display: grid;
-  place-items: center;
-  border-left: 1px solid rgba(145, 83, 28, 0.14);
-  border-radius: 0 12px 12px 0;
-  color: rgba(120, 66, 26, 0.8);
-}
-
-.chip {
-  cursor: pointer;
-}
-
-.chip:hover .chipMenuBtn,
-.chip[aria-expanded="true"] .chipMenuBtn {
-  background: rgba(255, 146, 43, 0.1);
-}
-
-.chip[aria-expanded="true"] {
-  border-color: rgba(145, 83, 28, 0.4);
-}
-
-.chevronOpen {
-  transform: rotate(180deg);
-}
-
-.chipMenuBtn svg {
-  transition: transform 150ms ease;
 }
 
 .cloudBadge {
@@ -166,45 +139,6 @@
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 0 1px rgba(73, 61, 41, 0.18);
-}
-
-.menuAccount {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.menuCharLabel {
-  min-width: 0;
-  overflow: hidden;
-}
-
-.menuCharName,
-.menuCharSub {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.menuCharName {
-  font-weight: 600;
-}
-
-.menuCharSub {
-  font-size: 11px;
-  color: var(--mantine-color-dimmed);
-}
-
-.drawerChip {
-  margin-bottom: 16px;
-}
-
-.drawerChip .chip {
-  height: 52px;
 }
 
 .saveDot {
@@ -227,6 +161,152 @@
   50% {
     opacity: 1;
   }
+}
+
+/* ---------- dropdown: same surface as the bar, drops just under its edge ---------- */
+
+.menuDropdown {
+  --mantine-color-text: #4a3b29;
+  min-width: 260px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(73, 61, 41, 0.18);
+  background: rgba(255, 253, 247, 0.97);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 40px rgba(70, 53, 20, 0.16);
+}
+
+.menuItem {
+  min-height: 38px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.menuItemLabel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.menuItem[data-hovered] {
+  background: rgba(255, 146, 43, 0.1);
+}
+
+.menuLabel,
+.drawerLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+}
+
+.menuDivider {
+  border-color: rgba(111, 79, 52, 0.14);
+}
+
+.menuAccount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.menuCharLabel {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.menuCharName,
+.menuCharSub {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menuCharSub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--wk-muted);
+}
+
+/* ---------- drawer panel (tablets/phones) ---------- */
+
+.drawerPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 4px 12px;
+  color: #2d2418;
+}
+
+.drawerHead .identityName {
+  font-size: 1.02rem;
+}
+
+.drawerList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(111, 79, 52, 0.14);
+}
+
+.drawerLabel {
+  padding: 4px 10px 2px;
+}
+
+.drawerItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  color: #4a3b29;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color 120ms ease;
+}
+
+.drawerItem:hover {
+  background: rgba(255, 146, 43, 0.1);
+}
+
+.drawerItem:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.drawerItem[data-danger] {
+  color: var(--mantine-color-red-7);
+}
+
+.drawerItemIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  width: 22px;
+  justify-content: center;
+}
+
+.drawerItemLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
 }
 
 /* ---------- nav ---------- */
@@ -289,10 +369,6 @@
   justify-content: center;
 }
 
-.burger {
-  flex-shrink: 0;
-}
-
 @media (max-width: 1280px) {
   .navLink {
     padding: 0 10px;
@@ -313,10 +389,21 @@
     border-radius: 14px;
   }
 
+  .lead {
+    gap: 2px;
+    padding-right: 6px;
+  }
+
   .navLink {
     height: 34px;
     padding: 0 10px;
     font-size: 0.86rem;
+  }
+
+  .homeLink {
+    width: 38px;
+    height: 38px;
+    padding: 0;
   }
 
   .searchIcon {

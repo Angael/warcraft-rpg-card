@@ -1,10 +1,12 @@
 /**
- * Why: the active character, always visible (desktop top bar; the drawer on tablets/phones). The whole chip
- * is one control: a menu dropping straight below it (home, sheet, export, Google account). Off the sheet the
- * chip body jumps to the sheet instead; the chevron always opens the menu.
- * Other cloud characters (if any) are listed in the menu for one-click switching; none → no section.
+ * Why: the active character control in the top bar. One behaviour per breakpoint, never a mix:
+ * - desktop: `CharacterSwitcher`, a flat bar item (avatar + name + chevron) that always opens a dropdown;
+ * - tablets/phones: `CharacterAvatarButton` in the bar opens the app drawer, whose top is `CharacterDrawerPanel`
+ *   (same actions as the dropdown, as a list) with the sheet sidebar portaled under it.
+ * Both render the same actions from `useCharacterMenu` (sheet, export, switch to another cloud character,
+ * Google account). Home (`/`) is NOT in here: it is a link of its own in the bar.
  * A Google badge on the avatar marks a character that is saved in the signed-in user's cloud.
- * Use in: AppTopBar (bar + drawer) only.
+ * Use in: AppTopBar only.
  * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
  */
 import { analytics } from "@/analytics";
@@ -22,18 +24,18 @@ import {
 import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Avatar, Loader, Menu } from "@mantine/core";
+import { Avatar, Loader, Menu, UnstyledButton } from "@mantine/core";
 import {
   ChevronDown,
   Download,
-  House,
   LogIn,
   LogOut,
+  Plus,
   ScrollText,
   UserRound,
 } from "lucide-react";
-import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { type ReactNode, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import classes from "./AppTopBar.module.css";
 
 function GoogleIcon({ size = 14 }: { size?: number }) {
@@ -59,10 +61,18 @@ function GoogleIcon({ size = 14 }: { size?: number }) {
   );
 }
 
-export function CharacterChip({ onNavigate }: { onNavigate?: () => void }) {
+type MenuAction = {
+  key: string;
+  label: string;
+  icon: ReactNode;
+  onSelect: () => void;
+  danger?: boolean;
+};
+
+/** Everything both the dropdown and the drawer list need; `onNavigate` closes the host (drawer). */
+function useCharacterMenu(onNavigate?: () => void) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [menuOpen, setMenuOpen] = useState(false);
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const name = useCharacterStore((state) => state.character.name);
   const raceId = useCharacterStore((state) => state.character.raceId);
@@ -71,21 +81,29 @@ export function CharacterChip({ onNavigate }: { onNavigate?: () => void }) {
     (state) => state.character.characterImageUrl,
   );
   const exportJSON = useCharacterStore((state) => state.exportJSON);
+  const importJSON = useCharacterStore((state) => state.importJSON);
   const saveStatus = useUiStore((state) => state.saveStatus);
   const user = useAuthStore((state) => state.user);
   const signIn = useAuthStore((state) => state.signInWithGoogle);
   const signOut = useAuthStore((state) => state.signOut);
-  const importJSON = useCharacterStore((state) => state.importJSON);
   const cloudChars = useFirestoreCharacterListStore(
     (state) => state.characters,
   );
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
+
   const currentSlug = nameToSlug(name || "unnamed");
   const inCloud =
     Boolean(user) && cloudChars.some((meta) => meta.slug === currentSlug);
   const otherChars = user
     ? cloudChars.filter((meta) => !isCreated || meta.slug !== currentSlug)
     : [];
+  const onSheet = isCreated && SHEET_PATHS.includes(location.pathname);
+  const inWizard = location.pathname === "/create";
+
+  const go = (path: string) => {
+    onNavigate?.();
+    navigate(path);
+  };
 
   const switchTo = async (meta: CharacterMeta) => {
     if (!user || loadingSlug) return;
@@ -104,184 +122,231 @@ export function CharacterChip({ onNavigate }: { onNavigate?: () => void }) {
     }
   };
 
-  const onSheet = isCreated && SHEET_PATHS.includes(location.pathname);
-  const go = (path: string) => {
-    setMenuOpen(false);
-    onNavigate?.();
-    navigate(path);
-  };
+  const actions: MenuAction[] = [];
+  if (isCreated && !onSheet) {
+    actions.push({
+      key: "sheet",
+      label: "Karta postaci",
+      icon: <ScrollText size={15} />,
+      onSelect: () => go("/info"),
+    });
+  }
+  if (isCreated) {
+    actions.push({
+      key: "export",
+      label: "Eksportuj do JSON",
+      icon: <Download size={15} />,
+      onSelect: () => {
+        analytics.track("character_exported");
+        downloadCharacterJson(exportJSON(), name);
+      },
+    });
+  }
+  if (!isCreated && !inWizard) {
+    actions.push({
+      key: "create",
+      label: "Stwórz postać",
+      icon: <Plus size={15} />,
+      onSelect: () => go("/create"),
+    });
+  }
 
   const displayName = isCreated ? name || "Nowy Bohater" : "";
-  const subtitle = isCreated ? characterSubtitle(raceId, classId) : "";
-  const inWizard = location.pathname === "/create";
+  return {
+    isCreated,
+    title: isCreated
+      ? displayName
+      : inWizard
+        ? "Tworzenie postaci"
+        : "Brak postaci",
+    subtitle: isCreated
+      ? characterSubtitle(raceId, classId)
+      : inWizard
+        ? "Kreator w toku"
+        : "Wybierz lub stwórz",
+    initial: (displayName.trim().charAt(0) || "?").toUpperCase(),
+    imageUrl,
+    saving: saveStatus === "saving",
+    inCloud,
+    actions,
+    otherChars,
+    loadingSlug,
+    switchTo,
+    user,
+    signIn,
+    signOut,
+  };
+}
 
-  const body = isCreated ? (
-    <>
-      <span className={classes.chipAvatarWrap}>
-        <Avatar
-          src={imageUrl || undefined}
-          size={34}
-          radius="md"
-          color="orange"
-        >
-          {(displayName.trim().charAt(0) || "?").toUpperCase()}
-        </Avatar>
-        {saveStatus === "saving" ? (
-          <span className={classes.saveDot} aria-label="Zapisywanie…" />
-        ) : inCloud ? (
-          <span
-            className={classes.cloudBadge}
-            title="Zapisana w chmurze Google"
-          >
-            <GoogleIcon size={10} />
-          </span>
-        ) : null}
+type CharacterMenuModel = ReturnType<typeof useCharacterMenu>;
+
+function CharacterAvatar({
+  model,
+  size,
+}: {
+  model: CharacterMenuModel;
+  size: number;
+}) {
+  if (!model.isCreated) {
+    return (
+      <span
+        className={classes.avatarEmpty}
+        style={{ width: size, height: size }}
+      >
+        <UserRound size={Math.round(size * 0.5)} />
       </span>
-      <span className={classes.chipText}>
-        <span className={classes.chipName}>{displayName}</span>
-        {subtitle ? <span className={classes.chipSub}>{subtitle}</span> : null}
-      </span>
-    </>
-  ) : (
-    <>
-      <span className={classes.chipAvatarEmpty}>
-        <UserRound size={16} />
-      </span>
-      <span className={classes.chipText}>
-        <span className={classes.chipName}>
-          {inWizard ? "Tworzenie postaci" : "Brak postaci"}
+    );
+  }
+  return (
+    <span className={classes.avatarWrap}>
+      <Avatar
+        src={model.imageUrl || undefined}
+        size={size}
+        radius="md"
+        color="orange"
+      >
+        {model.initial}
+      </Avatar>
+      {model.saving ? (
+        <span className={classes.saveDot} aria-label="Zapisywanie…" />
+      ) : model.inCloud ? (
+        <span className={classes.cloudBadge} title="Zapisana w chmurze Google">
+          <GoogleIcon size={10} />
         </span>
-        <span className={classes.chipSub}>
-          {inWizard ? "Wróć do listy postaci" : "Wybierz lub stwórz"}
-        </span>
-      </span>
-    </>
+      ) : null}
+    </span>
   );
+}
+
+function CharacterIdentity({ model }: { model: CharacterMenuModel }) {
+  return (
+    <span className={classes.identityText}>
+      <span className={classes.identityName}>{model.title}</span>
+      <span className={classes.identitySub}>{model.subtitle}</span>
+    </span>
+  );
+}
+
+function OtherCharLeading({
+  meta,
+  loading,
+}: {
+  meta: CharacterMeta;
+  loading: boolean;
+}) {
+  return loading ? (
+    <Loader size={14} />
+  ) : (
+    <Avatar
+      src={meta.characterImageUrl || undefined}
+      size={22}
+      radius="sm"
+      color="orange"
+    >
+      {(meta.name.trim().charAt(0) || "?").toUpperCase()}
+    </Avatar>
+  );
+}
+
+function OtherCharLabel({ meta }: { meta: CharacterMeta }) {
+  return (
+    <span className={classes.menuCharLabel}>
+      <span className={classes.menuCharName}>
+        {meta.name || "Nowy Bohater"}
+      </span>
+      <span className={classes.menuCharSub}>
+        {characterSubtitle(meta.raceId, meta.classId)}
+      </span>
+    </span>
+  );
+}
+
+/** Desktop: flat bar item that always opens the character dropdown. */
+export function CharacterSwitcher() {
+  const [opened, setOpened] = useState(false);
+  const model = useCharacterMenu(() => setOpened(false));
+  const hasAccount = isFirebaseConfigured;
 
   return (
     <Menu
-      opened={menuOpen}
-      onChange={setMenuOpen}
+      opened={opened}
+      onChange={setOpened}
       position="bottom-start"
       width="target"
-      offset={6}
-      shadow="md"
+      offset={14}
       radius="md"
+      classNames={{
+        dropdown: classes.menuDropdown,
+        item: classes.menuItem,
+        itemLabel: classes.menuItemLabel,
+        label: classes.menuLabel,
+        divider: classes.menuDivider,
+      }}
     >
       <Menu.Target>
-        <div
-          className={[classes.chip, isCreated ? "" : classes.chipEmpty].join(
-            " ",
-          )}
-        >
-          {isCreated && !onSheet ? (
-            <Link
-              to="/info"
-              className={classes.chipMain}
-              title="Otwórz kartę postaci"
-              onClick={(event) => {
-                event.stopPropagation();
-                onNavigate?.();
-              }}
-            >
-              {body}
-            </Link>
-          ) : (
-            <button
-              type="button"
-              className={classes.chipMain}
-              aria-label="Menu postaci"
-            >
-              {body}
-            </button>
-          )}
-          <span className={classes.chipMenuBtn} aria-hidden>
-            <ChevronDown
-              size={16}
-              className={menuOpen ? classes.chevronOpen : undefined}
-            />
-          </span>
-        </div>
+        <UnstyledButton className={classes.switcher} aria-label="Menu postaci">
+          <CharacterAvatar model={model} size={32} />
+          <CharacterIdentity model={model} />
+          <ChevronDown size={16} className={classes.switcherChevron} />
+        </UnstyledButton>
       </Menu.Target>
       <Menu.Dropdown>
-        <Menu.Item leftSection={<House size={14} />} onClick={() => go("/")}>
-          Strona główna i postacie
-        </Menu.Item>
-        {isCreated && !onSheet ? (
+        {model.actions.map((action) => (
           <Menu.Item
-            leftSection={<ScrollText size={14} />}
-            onClick={() => go("/info")}
+            key={action.key}
+            leftSection={action.icon}
+            onClick={action.onSelect}
           >
-            Karta postaci
+            {action.label}
           </Menu.Item>
-        ) : null}
-        {isCreated ? (
-          <Menu.Item
-            leftSection={<Download size={14} />}
-            onClick={() => {
-              analytics.track("character_exported");
-              downloadCharacterJson(exportJSON(), name);
-            }}
-          >
-            Eksportuj do JSON
-          </Menu.Item>
-        ) : null}
-        {otherChars.length > 0 ? (
+        ))}
+        {model.otherChars.length > 0 ? (
           <>
-            <Menu.Divider />
+            {model.actions.length > 0 ? <Menu.Divider /> : null}
             <Menu.Label>Zmień postać</Menu.Label>
-            {otherChars.map((meta) => (
+            {model.otherChars.map((meta) => (
               <Menu.Item
                 key={meta.slug}
                 closeMenuOnClick={false}
-                classNames={{ itemLabel: classes.menuCharLabel }}
                 title={meta.name}
-                disabled={loadingSlug !== null}
+                disabled={model.loadingSlug !== null}
                 leftSection={
-                  loadingSlug === meta.slug ? (
-                    <Loader size={14} />
-                  ) : (
-                    <Avatar
-                      src={meta.characterImageUrl || undefined}
-                      size={22}
-                      radius="sm"
-                      color="orange"
-                    >
-                      {(meta.name.trim().charAt(0) || "?").toUpperCase()}
-                    </Avatar>
-                  )
+                  <OtherCharLeading
+                    meta={meta}
+                    loading={model.loadingSlug === meta.slug}
+                  />
                 }
-                onClick={() => void switchTo(meta)}
+                onClick={() => void model.switchTo(meta)}
               >
-                <span className={classes.menuCharName}>
-                  {meta.name || "Nowy Bohater"}
-                </span>
-                <span className={classes.menuCharSub}>
-                  {characterSubtitle(meta.raceId, meta.classId)}
-                </span>
+                <OtherCharLabel meta={meta} />
               </Menu.Item>
             ))}
           </>
         ) : null}
-        {isFirebaseConfigured ? (
+        {hasAccount ? (
           <>
-            <Menu.Divider />
-            {user ? (
+            {model.actions.length > 0 || model.otherChars.length > 0 ? (
+              <Menu.Divider />
+            ) : null}
+            {model.user ? (
               <>
                 <Menu.Label className={classes.menuAccount}>
                   <GoogleIcon size={12} />
-                  <span>{user.email ?? user.displayName}</span>
+                  <span>{model.user.email ?? model.user.displayName}</span>
                 </Menu.Label>
                 <Menu.Item
                   color="red"
-                  leftSection={<LogOut size={14} />}
-                  onClick={signOut}
+                  leftSection={<LogOut size={15} />}
+                  onClick={model.signOut}
                 >
                   Wyloguj się
                 </Menu.Item>
               </>
             ) : (
-              <Menu.Item leftSection={<LogIn size={14} />} onClick={signIn}>
+              <Menu.Item
+                leftSection={<LogIn size={15} />}
+                onClick={model.signIn}
+              >
                 Zaloguj przez Google
               </Menu.Item>
             )}
@@ -289,5 +354,126 @@ export function CharacterChip({ onNavigate }: { onNavigate?: () => void }) {
         ) : null}
       </Menu.Dropdown>
     </Menu>
+  );
+}
+
+/** Tablets/phones: avatar in the bar; always opens the app drawer. */
+export function CharacterAvatarButton({
+  opened,
+  onToggle,
+}: {
+  opened: boolean;
+  onToggle: () => void;
+}) {
+  const model = useCharacterMenu();
+  return (
+    <UnstyledButton
+      className={classes.avatarButton}
+      onClick={onToggle}
+      aria-label="Postać i panel"
+      aria-expanded={opened}
+    >
+      <CharacterAvatar model={model} size={30} />
+      <ChevronDown size={14} className={classes.switcherChevron} />
+    </UnstyledButton>
+  );
+}
+
+function DrawerItem({
+  icon,
+  children,
+  onClick,
+  danger,
+  disabled,
+}: {
+  icon: ReactNode;
+  children: ReactNode;
+  onClick: () => void;
+  danger?: boolean;
+  disabled?: boolean;
+}) {
+  return (
+    <UnstyledButton
+      className={classes.drawerItem}
+      data-danger={danger || undefined}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <span className={classes.drawerItemIcon}>{icon}</span>
+      <span className={classes.drawerItemLabel}>{children}</span>
+    </UnstyledButton>
+  );
+}
+
+/** Tablets/phones: top of the app drawer (identity + the same actions as the desktop dropdown). */
+export function CharacterDrawerPanel({
+  onNavigate,
+}: { onNavigate: () => void }) {
+  const model = useCharacterMenu(onNavigate);
+  return (
+    <div className={classes.drawerPanel}>
+      <div className={classes.drawerHead}>
+        <CharacterAvatar model={model} size={44} />
+        <CharacterIdentity model={model} />
+      </div>
+      {model.actions.length > 0 ? (
+        <div className={classes.drawerList}>
+          {model.actions.map((action) => (
+            <DrawerItem
+              key={action.key}
+              icon={action.icon}
+              onClick={action.onSelect}
+            >
+              {action.label}
+            </DrawerItem>
+          ))}
+        </div>
+      ) : null}
+      {model.otherChars.length > 0 ? (
+        <div className={classes.drawerList}>
+          <div className={classes.drawerLabel}>Zmień postać</div>
+          {model.otherChars.map((meta) => (
+            <DrawerItem
+              key={meta.slug}
+              disabled={model.loadingSlug !== null}
+              icon={
+                <OtherCharLeading
+                  meta={meta}
+                  loading={model.loadingSlug === meta.slug}
+                />
+              }
+              onClick={() => void model.switchTo(meta)}
+            >
+              <OtherCharLabel meta={meta} />
+            </DrawerItem>
+          ))}
+        </div>
+      ) : null}
+      {isFirebaseConfigured ? (
+        <div className={classes.drawerList}>
+          {model.user ? (
+            <>
+              <div
+                className={[classes.drawerLabel, classes.menuAccount].join(" ")}
+              >
+                <GoogleIcon size={12} />
+                <span>{model.user.email ?? model.user.displayName}</span>
+              </div>
+              <DrawerItem
+                danger
+                icon={<LogOut size={15} />}
+                onClick={model.signOut}
+              >
+                Wyloguj się
+              </DrawerItem>
+            </>
+          ) : (
+            <DrawerItem icon={<LogIn size={15} />} onClick={model.signIn}>
+              Zaloguj przez Google
+            </DrawerItem>
+          )}
+        </div>
+      ) : null}
+    </div>
   );
 }

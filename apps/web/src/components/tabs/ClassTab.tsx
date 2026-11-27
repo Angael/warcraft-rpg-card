@@ -40,14 +40,16 @@ import type {
   PendingPathDecision,
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Badge, Grid, Stack, Text } from "@mantine/core";
+import { Badge, Grid, Stack, Text, Tooltip } from "@mantine/core";
 import {
   ArrowBigRightDash,
+  CircleHelp,
   GitBranchPlus,
   Sparkles,
   Sword,
 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
+import classes from "./ClassTab.module.css";
 
 interface ModalState {
   decision: PendingPathDecision;
@@ -73,9 +75,6 @@ export function ClassTab() {
     getRaceOriginsById(character.raceId).find(
       (origin) => origin.id === character.originId,
     )?.name ?? "";
-  const classPathTitle = [characterClass.trim(), characterPath.trim()]
-    .filter(Boolean)
-    .join(" - ");
 
   const pathDefinition = useMemo(
     () => getClassPathDefinition(character.classId, character.pathId),
@@ -394,90 +393,133 @@ export function ClassTab() {
 
   return (
     <Stack gap="lg">
+      <header className={classes.hero}>
+        <div className={classes.heroMain}>
+          <span className={classes.heroIcon}>
+            <Sword size={24} />
+          </span>
+          <div>
+            <div className={classes.heroEyebrow}>Klasa i ścieżka</div>
+            <h2 className={classes.heroTitle}>
+              {characterClass || "Klasa"}
+              {characterPath ? (
+                <>
+                  {" · "}
+                  <span className={classes.heroPath}>{characterPath}</span>
+                </>
+              ) : null}
+            </h2>
+          </div>
+        </div>
+        <div className={classes.heroMeta}>
+          {characterRace ? (
+            <span className={classes.chip}>
+              <span className={classes.chipLabel}>Rasa</span>
+              <span className={classes.chipValue}>{characterRace}</span>
+            </span>
+          ) : null}
+          {characterOrigin ? (
+            <span className={classes.chip}>
+              <span className={classes.chipLabel}>Pochodzenie</span>
+              <span className={classes.chipValue}>{characterOrigin}</span>
+            </span>
+          ) : null}
+          <span className={classes.chip}>
+            <span className={classes.chipLabel}>Poziom</span>
+            <span className={classes.chipValue}>
+              {character.experience.level}
+            </span>
+          </span>
+          <Tooltip
+            multiline
+            w={260}
+            withArrow
+            label="Dodatkowe Punkty Umiejętności (PU) od klasy, które można wydać wyłącznie na umiejętności podstawowe. Rozdysponujesz je w zakładce Umiejętności."
+          >
+            <span className={`${classes.chip} ${classes.chipHelp}`}>
+              <span className={classes.chipLabel}>Darmowe PU</span>
+              <span className={classes.chipValue}>
+                {classChoices.freePUBasic}
+              </span>
+              <CircleHelp size={12} className={classes.chipHelpIcon} />
+            </span>
+          </Tooltip>
+        </div>
+      </header>
+
       <UiTile
-        title={classPathTitle || "Klasa - Ścieżka"}
-        titleIcon={<Sword size={18} />}
+        title="Statystyki startowe"
+        titleIcon={<ArrowBigRightDash size={18} />}
         collapsible={false}
       >
-        <Stack gap="md">
-          <UiTile
-            title="Statystyki startowe"
-            titleIcon={<ArrowBigRightDash size={18} />}
-            collapsible={false}
-          >
-            <Stack gap="sm">
-              <Grid gutter="sm">
-                {startingBonusSections.map((section) => {
-                  const mdSpan =
-                    startingBonusSections.length === 3
-                      ? 4
-                      : startingBonusSections.length === 2
-                        ? 6
-                        : 12;
+        <Stack gap="sm">
+          <Grid gutter="sm">
+            {startingBonusSections.map((section) => {
+              const mdSpan =
+                startingBonusSections.length === 3
+                  ? 4
+                  : startingBonusSections.length === 2
+                    ? 6
+                    : 12;
 
-                  return (
-                    <Grid.Col key={section.key} span={{ base: 12, md: mdSpan }}>
-                      {section.content}
-                    </Grid.Col>
-                  );
-                })}
-              </Grid>
-              <Text size="sm">
-                Darmowe PU podstawowe: {classChoices.freePUBasic}
-              </Text>
-            </Stack>
-          </UiTile>
+              return (
+                <Grid.Col key={section.key} span={{ base: 12, md: mdSpan }}>
+                  {section.content}
+                </Grid.Col>
+              );
+            })}
+          </Grid>
+        </Stack>
+      </UiTile>
 
-          <UiTile
-            title="Decyzje ścieżki"
-            titleIcon={<GitBranchPlus size={18} />}
-            rightSection={
-              character.pendingPathDecisions.length > 0 ? (
-                <Badge color="yellow" variant="light">
-                  Nierozstrzygnięte: {character.pendingPathDecisions.length}
-                </Badge>
-              ) : (
-                <Badge color="teal" variant="light">
-                  Wszystkie decyzje uzupełnione
-                </Badge>
-              )
-            }
-            collapsible={false}
-          >
-            <Stack gap="sm">
-              {!pathDefinition ? (
-                <Text size="sm" c="dimmed">
-                  Brak definicji ścieżki dla tej klasy.
-                </Text>
-              ) : availableDecisionDefs.length === 0 ? (
-                <Text size="sm" c="dimmed">
-                  Na obecnym poziomie nie ma jeszcze decyzji ścieżki.
-                </Text>
-              ) : (
-                availableDecisionDefs.map((decision) => {
-                  const decisionId = buildPathDecisionId(
-                    pathDefinition.pathId,
-                    decision.level,
-                  );
-                  const record = historyByDecisionId.get(decisionId) ?? null;
-                  const pending = toPendingDecision(decision.level);
+      <UiTile
+        title="Decyzje ścieżki"
+        titleIcon={<GitBranchPlus size={18} />}
+        rightSection={
+          character.pendingPathDecisions.length > 0 ? (
+            <Badge color="yellow" variant="light">
+              Nierozstrzygnięte: {character.pendingPathDecisions.length}
+            </Badge>
+          ) : (
+            <Badge color="teal" variant="light">
+              Wszystkie decyzje uzupełnione
+            </Badge>
+          )
+        }
+        collapsible={false}
+      >
+        <Stack gap="sm">
+          {!pathDefinition ? (
+            <Text size="sm" c="dimmed">
+              Brak definicji ścieżki dla tej klasy.
+            </Text>
+          ) : availableDecisionDefs.length === 0 ? (
+            <Text size="sm" c="dimmed">
+              Na obecnym poziomie nie ma jeszcze decyzji ścieżki.
+            </Text>
+          ) : (
+            availableDecisionDefs.map((decision) => {
+              const decisionId = buildPathDecisionId(
+                pathDefinition.pathId,
+                decision.level,
+              );
+              const record = historyByDecisionId.get(decisionId) ?? null;
+              const pending = toPendingDecision(decision.level);
 
-                  return (
-                    <ResolvedDecisionCard
-                      key={decisionId}
-                      decision={decision}
-                      record={record}
-                      pending={pending}
-                      pathName={characterPath}
-                      onEdit={openDecisionModal}
-                      onDelete={deleteDecision}
-                      onMake={(p) => openDecisionModal(p, null)}
-                    />
-                  );
-                })
-              )}
-            </Stack>
-          </UiTile>
+              return (
+                <ResolvedDecisionCard
+                  key={decisionId}
+                  decision={decision}
+                  record={record}
+                  pending={pending}
+                  pathName={characterPath}
+                  onEdit={openDecisionModal}
+                  onDelete={deleteDecision}
+                  onMake={(p) => openDecisionModal(p, null)}
+                />
+              );
+            })
+          )}
         </Stack>
       </UiTile>
 
