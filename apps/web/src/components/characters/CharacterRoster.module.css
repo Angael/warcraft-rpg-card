@@ -73,3 +73,47 @@
   flex-shrink: 0;
   color: var(--mantine-color-orange-7);
 }
+
+/* Placeholder rows while auth + cloud list resolve; sized like a CharacterRow. */
+.skeleton {
+  height: 64px;
+  border-radius: 12px;
+  border: 1px solid rgba(145, 83, 28, 0.12);
+  background: linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.55) 50%,
+      rgba(255, 255, 255, 0) 70%
+    )
+    0 0 / 300% 100%, rgba(255, 255, 255, 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: skeleton-shine 1.4s ease-in-out infinite;
+  }
+
+  .reveal {
+    animation: reveal 220ms ease-out both;
+  }
+}
+
+@keyframes skeleton-shine {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 0 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

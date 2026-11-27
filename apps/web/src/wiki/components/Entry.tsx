@@ -8,7 +8,11 @@
  * Keep out: data loading (use useHandbook) and page layout.
  */
 import { Badge, type MantineColor } from "@mantine/core";
-import type { HandbookEntry, LabeledFields } from "@wrpg/handbook";
+import {
+  type HandbookEntry,
+  type LabeledFields,
+  stripLinks,
+} from "@wrpg/handbook";
 import {
   Coins,
   Gift,
@@ -102,6 +106,13 @@ export function PageRef({
   );
 }
 
+/** `text.slice(0, max)`, backed off so it never ends inside `[[text|kind:id]]` link markup. */
+function cutOutsideLink(text: string, max: number): string {
+  const head = text.slice(0, max);
+  const open = head.lastIndexOf("[[");
+  return open > head.lastIndexOf("]]") ? head.slice(0, open) : head;
+}
+
 function Inline({
   text,
   refs,
@@ -118,7 +129,7 @@ function Inline({
   const hb = useHandbook();
   const linked = (t: string) =>
     !links ? (
-      <FormulaText text={t} />
+      <FormulaText text={stripLinks(t)} />
     ) : (
       linkify(hb, t, refs, selfId).map((seg, i) =>
         seg.id ? (
@@ -191,7 +202,7 @@ export function RichText({
 }) {
   const shown =
     maxChars && text.length > maxChars
-      ? `${text.slice(0, maxChars).trimEnd()}…`
+      ? `${cutOutsideLink(text, maxChars).trimEnd()}…`
       : text;
   const inline = (t: string) => (
     <Inline
@@ -1083,12 +1094,39 @@ export function EntryPreview({
         <ul className={s.previewChildren}>
           {list.slice(0, PREVIEW_CHILDREN).map((c) => {
             const body = detailed ? stripMarkup(bodyText(c)) : "";
+            // Own children drop the "<parent> · " prefix: the header already names the parent.
+            const full = hb ? entryTitle(hb, c) : c.name;
+            const label = full.startsWith(`${title} · `)
+              ? full.slice(title.length + 3)
+              : full;
+            // A path level has no text of its own; sum it up by its options.
+            const grand =
+              detailed || c.kind !== "pathLevel"
+                ? []
+                : (hb?.children.get(c.id) ?? []).filter(
+                    (g) => g.kind !== "table",
+                  );
+            const choose = "choose" in c ? c.choose : undefined;
             return (
-              <li key={c.id}>
-                <strong>{hb ? entryTitle(hb, c) : c.name}</strong>
-                {body
-                  ? ` — ${body.slice(0, 110)}${body.length > 110 ? "…" : ""}`
-                  : ""}
+              <li
+                key={c.id}
+                className={grand.length ? s.previewRow : undefined}
+              >
+                <strong>{label}</strong>
+                {grand.length ? (
+                  <span>
+                    {choose ? (
+                      <span className={s.previewChoose}>
+                        wybierz {choose}:{" "}
+                      </span>
+                    ) : null}
+                    {grand.map((g) => g.name).join(" / ")}
+                  </span>
+                ) : body ? (
+                  ` — ${body.slice(0, 110)}${body.length > 110 ? "…" : ""}`
+                ) : (
+                  ""
+                )}
               </li>
             );
           })}

@@ -1,4 +1,5 @@
 import { PanelCard } from "@/components/ui/PanelCard";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { Badge, Title } from "@mantine/core";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -781,6 +782,7 @@ export function WikiEntryPage() {
       : location.hash
         ? decodeURIComponent(location.hash.slice(1))
         : "";
+  useDocumentTitle(entry?.name ?? "Podręcznik");
 
   useEffect(() => {
     if (!entry) return;

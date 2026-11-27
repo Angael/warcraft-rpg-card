@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/png" sizes="40x40" href="/warcraft-favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>warcraft-rpg-card</title>
+    <title>Warcraft RPG</title>
     <style>
       .startup-loader {
         position: fixed;
@@ -13,8 +13,37 @@
         justify-items: center;
         align-content: center;
         background: linear-gradient(140deg, #f0ede6, #ebe4d6 48%, #d8e1d8);
-        color: #6f4f34;
-        font: 0.9rem system-ui, sans-serif;
+        text-align: center;
+      }
+      .startup-loader img { display: block; width: 144px; height: 144px; }
+      /* Keep in sync with .label in EmberwakeLoader.module.css. */
+      .startup-loader span {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 2px;
+        font: 600 0.78rem Georgia, "Times New Roman", serif;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        background: linear-gradient(100deg, #7a4a20 40%, #f0a24a 50%, #7a4a20 60%) 0 0 / 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .startup-loader span::before,
+      .startup-loader span::after {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #d9933f);
+      }
+      .startup-loader span::after { transform: scaleX(-1); }
+      @media (prefers-reduced-motion: no-preference) {
+        .startup-loader span { animation: label-shine 1.1s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+      }
+      @keyframes label-shine {
+        from { background-position: 100% 0; }
+        70%, to { background-position: 0 0; }
       }
     </style>
   </head>

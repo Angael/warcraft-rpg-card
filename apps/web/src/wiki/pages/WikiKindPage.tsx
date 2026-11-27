@@ -6,6 +6,7 @@
  * page never blocks the click. Items get their own finder (WikiItemsPage).
  * Use in: WikiRoutes (`/wiki/:kindSlug`).
  */
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { TextInput, Title } from "@mantine/core";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { Search } from "lucide-react";
@@ -99,6 +100,7 @@ export function WikiKindPage() {
   const hb = useHandbook();
   const [filter, setFilter] = useState("");
   const deferredFilter = useDeferredValue(filter.trim());
+  useDocumentTitle(kind ? KIND_LABELS[kind] : "Podręcznik");
 
   const all = useMemo(
     () => (hb && kind ? (hb.byKind.get(kind) ?? []) : []),

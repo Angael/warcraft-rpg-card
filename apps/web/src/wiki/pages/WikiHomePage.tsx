@@ -1,9 +1,10 @@
+import { PanelCard } from "@/components/ui/PanelCard";
 /**
  * Why: wiki landing: big quick-find entry, one tile per entry kind with counts, and the class → path,
  * race → origin and class → ability school trees (the most common ways players browse the handbook).
  * Use in: WikiRoutes (`/wiki`).
  */
-import { PanelCard } from "@/components/ui/PanelCard";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { Title } from "@mantine/core";
 import { Link } from "react-router";
 import { EntryLink } from "../components/Entry";
@@ -14,6 +15,7 @@ import { WikiLoading } from "./WikiShared";
 import s from "./wiki.module.css";
 
 export function WikiHomePage() {
+  useDocumentTitle("Podręcznik");
   const hb = useHandbook();
   return (
     <div className={s.page}>

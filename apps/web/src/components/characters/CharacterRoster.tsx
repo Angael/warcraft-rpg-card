@@ -6,7 +6,6 @@
  * Keep out: the sheet chrome (top bar character menu lives in components/shell).
  */
 import { analytics } from "@/analytics";
-import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
 import { useResetCharacter } from "@/components/shell/ResetCharacterModal";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
@@ -37,8 +36,8 @@ export function CharacterRoster() {
   const cloudChars = useFirestoreCharacterListStore(
     (state) => state.characters,
   );
-  const isFetching = useFirestoreCharacterListStore(
-    (state) => state.isFetching,
+  const lastFetchedUid = useFirestoreCharacterListStore(
+    (state) => state.lastFetchedUid,
   );
 
   const [error, setError] = useState<string | null>(null);
@@ -143,7 +142,11 @@ export function CharacterRoster() {
   };
 
   const hasAny = character.isCreated || others.length > 0;
-  const isFetchingCloud = isLoggedIn && isFetching && others.length === 0;
+  // One settled state instead of empty → cloud loader → list: hold a skeleton until auth resolves and,
+  // when signed in, the first cloud listing for this user has landed.
+  const isResolving =
+    isFirebaseConfigured &&
+    (isAuthLoading || (Boolean(user) && lastFetchedUid !== user?.uid));
 
   return (
     <section className={classes.roster} aria-labelledby="roster-title">
@@ -170,8 +173,13 @@ export function CharacterRoster() {
         </Group>
       </header>
 
-      {hasAny ? (
-        <div className={classes.grid}>
+      {isResolving ? (
+        <div className={classes.grid} aria-busy="true">
+          <div className={classes.skeleton} />
+          <div className={classes.skeleton} />
+        </div>
+      ) : hasAny ? (
+        <div className={`${classes.grid} ${classes.reveal}`}>
           {character.isCreated ? (
             <CharacterRow
               name={character.name}
@@ -199,8 +207,8 @@ export function CharacterRoster() {
             />
           ))}
         </div>
-      ) : !isFetchingCloud ? (
-        <div className={classes.empty}>
+      ) : (
+        <div className={`${classes.empty} ${classes.reveal}`}>
           <UserRound size={28} className={classes.emptyIcon} />
           <Text fw={700}>Nie masz jeszcze żadnej postaci</Text>
           <Text size="sm" c="dimmed">
@@ -210,16 +218,12 @@ export function CharacterRoster() {
             Stwórz postać
           </Button>
         </div>
-      ) : null}
-
-      {isFetchingCloud ? (
-        <EmberwakeLoader compact label="Wczytywanie zapisów z chmury…" />
-      ) : null}
+      )}
 
       {isFirebaseConfigured && !user && !isAuthLoading ? (
         <button
           type="button"
-          className={classes.signIn}
+          className={`${classes.signIn} ${classes.reveal}`}
           onClick={signInWithGoogle}
         >
           <Cloud size={16} />

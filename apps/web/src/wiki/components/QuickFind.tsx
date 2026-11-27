@@ -3,13 +3,15 @@
  * sheet header / hub / wiki bar. The search input lives here (eager, outside Suspense) so keystrokes typed right
  * after Ctrl+K are never lost; the results body (search + handbook data) is lazy-loaded on first open.
  * On phones the dialog is full screen and behaves like a route: it pushes a history entry, so the browser back
- * button closes it, and shows an X instead of the Esc hint.
+ * button closes it, and shows an X instead of the Esc hint. With an empty query, page nav chips sit under the input
+ * (they are never search results).
  * Use in: App (QuickFindHost once), chrome components (QuickFindTrigger).
  * Keep out: handbook imports. This file ships in the initial bundle.
  */
-import { Kbd, Loader, Modal, UnstyledButton } from "@mantine/core";
+import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
+import { Kbd, Modal, UnstyledButton } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { Search, X } from "lucide-react";
+import { BookOpen, Home, Search, UserRound, X } from "lucide-react";
 import {
   Suspense,
   lazy,
@@ -18,9 +20,15 @@ import {
   useRef,
   useState,
 } from "react";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { prefetchQuickFind, useQuickFindStore } from "../lib/quickFindStore";
 import s from "./QuickFind.module.css";
+
+const NAV_CHIPS = [
+  { label: "Strona główna", href: "/", icon: Home },
+  { label: "Karta postaci", href: "/info", icon: UserRound },
+  { label: "Podręcznik", href: "/wiki", icon: BookOpen },
+];
 
 const QuickFindDialog = lazy(() => import("./QuickFindDialog"));
 
@@ -167,12 +175,18 @@ function QuickFindPanel({
           </button>
         )}
       </div>
+      {query.trim() ? null : (
+        <nav className={s.chips} aria-label="Przejdź do">
+          {NAV_CHIPS.map(({ label, href, icon: Icon }) => (
+            <Link key={href} to={href} className={s.chip} onClick={onClose}>
+              <Icon size={15} aria-hidden="true" />
+              {label}
+            </Link>
+          ))}
+        </nav>
+      )}
       <Suspense
-        fallback={
-          <div className={s.loading}>
-            <Loader size="sm" color="orange" /> Wczytywanie wyszukiwarki…
-          </div>
-        }
+        fallback={<EmberwakeLoader label="Wczytywanie wyszukiwarki…" compact />}
       >
         <QuickFindDialog
           query={query}

@@ -53,6 +53,13 @@ export function buildIndex(
       if (e.parentId) push(children, e.parentId, e);
     }
   }
+  // Source order follows the page layout, which can put e.g. "Poziom 8" after "Poziom 22"; leveled siblings sort by level.
+  for (const list of children.values())
+    if (list.every((c) => "level" in c && typeof c.level === "number"))
+      list.sort(
+        (a, b) =>
+          (a as { level: number }).level - (b as { level: number }).level,
+      );
   const aliases = new Map<string, string[]>();
   for (const [id, list] of Object.entries(aliasFile ?? {}))
     if (Array.isArray(list))

@@ -1,6 +1,5 @@
 import { analytics } from "@/analytics";
 import { UiTile } from "@/components/UiTile";
-import { WizardImportPanel } from "@/components/creation/WizardImportPanel";
 import { WizardStepContent } from "@/components/creation/WizardStepContent";
 import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import {
@@ -48,14 +47,10 @@ import { memo, useCallback, useMemo, useState } from "react";
 
 interface CharacterCreationWizardProps {
   onComplete: () => void;
-  importError?: string | null;
-  onImportError?: (message: string | null) => void;
 }
 
 export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   onComplete,
-  importError,
-  onImportError,
 }: CharacterCreationWizardProps) {
   const [active, setActive] = useState(0);
   const isDevMode = import.meta.env.DEV;
@@ -280,12 +275,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 
   return (
     <Stack gap="lg" maw={860} mx="auto">
-      <WizardImportPanel
-        onComplete={onComplete}
-        importError={importError}
-        onImportError={onImportError}
-      />
-
       <UiTile collapsible={false}>
         <WizardStepContent
           active={active}

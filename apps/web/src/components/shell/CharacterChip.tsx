@@ -2,6 +2,7 @@
  * Why: the active character, always visible (desktop top bar; the drawer on tablets/phones). The whole chip
  * is one control: a menu dropping straight below it (home, sheet, export, Google account). Off the sheet the
  * chip body jumps to the sheet instead; the chevron always opens the menu.
+ * Other cloud characters (if any) are listed in the menu for one-click switching; none → no section.
  * A Google badge on the avatar marks a character that is saved in the signed-in user's cloud.
  * Use in: AppTopBar (bar + drawer) only.
  * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
@@ -13,12 +14,15 @@ import { SHEET_PATHS } from "@/components/shell/sheetPaths";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
 import {
+  type CharacterMeta,
+  loadCharacter,
   nameToSlug,
   useFirestoreCharacterListStore,
 } from "@/store/firestoreCharacterRepository";
+import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Avatar, Menu } from "@mantine/core";
+import { Avatar, Loader, Menu } from "@mantine/core";
 import {
   ChevronDown,
   Download,
@@ -71,13 +75,34 @@ export function CharacterChip({ onNavigate }: { onNavigate?: () => void }) {
   const user = useAuthStore((state) => state.user);
   const signIn = useAuthStore((state) => state.signInWithGoogle);
   const signOut = useAuthStore((state) => state.signOut);
-  const inCloud = useFirestoreCharacterListStore(
-    (state) =>
-      Boolean(user) &&
-      state.characters.some(
-        (meta) => meta.slug === nameToSlug(name || "unnamed"),
-      ),
+  const importJSON = useCharacterStore((state) => state.importJSON);
+  const cloudChars = useFirestoreCharacterListStore(
+    (state) => state.characters,
   );
+  const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
+  const currentSlug = nameToSlug(name || "unnamed");
+  const inCloud =
+    Boolean(user) && cloudChars.some((meta) => meta.slug === currentSlug);
+  const otherChars = user
+    ? cloudChars.filter((meta) => !isCreated || meta.slug !== currentSlug)
+    : [];
+
+  const switchTo = async (meta: CharacterMeta) => {
+    if (!user || loadingSlug) return;
+    setLoadingSlug(meta.slug);
+    setFirestoreLoadInProgress(true);
+    try {
+      const raw = await loadCharacter(user.uid, meta.slug);
+      if (!raw || !importJSON(JSON.stringify(raw)).success) return;
+      analytics.track("character_loaded", { source: "cloud" });
+      go("/info");
+    } catch {
+      // Network failure: stay on the current character; the `/` page shows detailed errors.
+    } finally {
+      setFirestoreLoadInProgress(false);
+      setLoadingSlug(null);
+    }
+  };
 
   const onSheet = isCreated && SHEET_PATHS.includes(location.pathname);
   const go = (path: string) => {
@@ -200,6 +225,43 @@ export function CharacterChip({ onNavigate }: { onNavigate?: () => void }) {
           >
             Eksportuj do JSON
           </Menu.Item>
+        ) : null}
+        {otherChars.length > 0 ? (
+          <>
+            <Menu.Divider />
+            <Menu.Label>Zmień postać</Menu.Label>
+            {otherChars.map((meta) => (
+              <Menu.Item
+                key={meta.slug}
+                closeMenuOnClick={false}
+                classNames={{ itemLabel: classes.menuCharLabel }}
+                title={meta.name}
+                disabled={loadingSlug !== null}
+                leftSection={
+                  loadingSlug === meta.slug ? (
+                    <Loader size={14} />
+                  ) : (
+                    <Avatar
+                      src={meta.characterImageUrl || undefined}
+                      size={22}
+                      radius="sm"
+                      color="orange"
+                    >
+                      {(meta.name.trim().charAt(0) || "?").toUpperCase()}
+                    </Avatar>
+                  )
+                }
+                onClick={() => void switchTo(meta)}
+              >
+                <span className={classes.menuCharName}>
+                  {meta.name || "Nowy Bohater"}
+                </span>
+                <span className={classes.menuCharSub}>
+                  {characterSubtitle(meta.raceId, meta.classId)}
+                </span>
+              </Menu.Item>
+            ))}
+          </>
         ) : null}
         {isFirebaseConfigured ? (
           <>

@@ -149,6 +149,19 @@
 .previewMore {
   color: var(--wk-muted);
 }
+.previewChildren li.previewRow {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 0;
+}
+.previewRow + .previewRow {
+  border-top: 1px dashed var(--wk-line);
+}
+.previewChoose {
+  color: var(--wk-muted);
+  font-size: 0.78rem;
+}
 
 /* Requirements / restrictions (warning rail). */
 .req {

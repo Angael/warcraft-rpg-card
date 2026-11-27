@@ -12,12 +12,13 @@ import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { HomePage } from "@/pages/HomePage";
 import { useCharacterStore } from "@/store/characterStore";
 import { QuickFindHost } from "@/wiki/components/QuickFind";
 import { MantineProvider, createTheme } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -98,21 +99,29 @@ const theme = createTheme({
 
 function WizardRoute() {
   const navigate = useNavigate();
-  const [importError, setImportError] = useState<string | null>(null);
-  return (
-    <CharacterCreationWizard
-      importError={importError}
-      onImportError={setImportError}
-      onComplete={() => navigate("/info")}
-    />
-  );
+  return <CharacterCreationWizard onComplete={() => navigate("/info")} />;
 }
+
+/** Tab titles for non-wiki routes (wiki pages set their own). */
+const ROUTE_TITLES: Record<string, string> = {
+  "/info": "Informacje",
+  "/skills": "Informacje",
+  "/battle": "Walka",
+  "/stats": "Statystyki",
+  "/class": "Klasa",
+  "/equipment": "Ekwipunek",
+  "/abilities": "Zdolności",
+  "/alchemy": "Alchemia",
+  "/create": "Kreator postaci",
+};
 
 function AppFrame() {
   const location = useLocation();
   const isCreated = useCharacterStore((state) => state.character.isCreated);
   const isSheetRoute = SHEET_PATHS.includes(location.pathname);
   const showHelpers = isSheetRoute && isCreated;
+  const isWikiRoute = location.pathname.startsWith("/wiki");
+  useDocumentTitle(ROUTE_TITLES[location.pathname], !isWikiRoute);
 
   return (
     <div className={classes.pageBg} data-has-helpers={showHelpers}>

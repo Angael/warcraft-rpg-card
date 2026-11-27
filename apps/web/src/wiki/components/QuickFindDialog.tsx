@@ -1,12 +1,20 @@
 /**
  * Why: body of the quick-find dialog: ARIA combobox over the whole handbook with v2 ranking (lib/search),
- * fixed-width kind markers, context subtitles, ↑/↓/Enter keyboard navigation and a live preview pane. Lazy chunk: loaded on first open.
+ * fixed-width kind markers, context subtitles + text snippets, ↑/↓/Enter keyboard navigation and a live preview pane.
+ * Empty query lists recently opened entries. Lazy chunk: loaded on first open.
  * Use in: QuickFindPanel only (it owns the eager input and passes the query + a key-handler slot here).
- * Keep out: modal frame / hotkeys / the input itself (QuickFind.tsx) and page navigation chrome.
+ * Keep out: modal frame / hotkeys / the input itself / page nav chips (QuickFind.tsx).
  */
-import { Kbd, Loader } from "@mantine/core";
+import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
 import type { HandbookEntry } from "@wrpg/handbook";
-import { BookOpen, Home, UserRound } from "lucide-react";
+import {
+  Fish,
+  Ghost,
+  Hammer,
+  type LucideIcon,
+  Telescope,
+  Wrench,
+} from "lucide-react";
 import {
   type ReactNode,
   type RefObject,
@@ -16,8 +24,10 @@ import {
   useState,
 } from "react";
 import { useNavigate } from "react-router";
+import { bodyText } from "../lib/entryText";
 import { type HandbookIndex, entryContext, entryTitle } from "../lib/handbook";
 import { KIND_SINGULAR, entryHref } from "../lib/kinds";
+import { stripMarkup } from "../lib/linkify";
 import {
   retryHandbook,
   useHandbook,
@@ -36,35 +46,49 @@ import { KindMarker } from "./KindMarker";
 import type { QuickFindKeyHandler } from "./QuickFind";
 import s from "./QuickFindDialog.module.css";
 
-interface Command {
-  label: string;
-  hint: string;
-  href: string;
-  icon: ReactNode;
-}
+const MAX_RECENT = 5;
 
-const COMMANDS: Command[] = [
+/** Placeholder quips for the empty preview pane; one is picked per open. */
+const IDLE_QUIPS: Array<{ icon: LucideIcon; title: string; text: string }> = [
   {
-    label: "Strona główna",
-    hint: "postacie, podręcznik",
-    href: "/",
-    icon: <Home size={14} />,
+    icon: Fish,
+    title: "Mrglglgl!",
+    text: "Murloki zjadły podgląd. Wpisz coś, zanim wrócą po dokładkę.",
   },
   {
-    label: "Karta postaci",
-    hint: "aktywna postać",
-    href: "/info",
-    icon: <UserRound size={14} />,
+    icon: Ghost,
+    title: "Tu straszy pustka",
+    text: "Duch bibliotekarza Karazhanu czeka, aż czegoś poszukasz.",
   },
   {
-    label: "Podręcznik",
-    hint: "przeglądaj działy",
-    href: "/wiki",
-    icon: <BookOpen size={14} />,
+    icon: Hammer,
+    title: "Robota skończona!",
+    text: "…tyle że jeszcze nic nie zaczęto. Wpisz zdolność, rasę albo tabelę.",
+  },
+  {
+    icon: Wrench,
+    title: "Gnomy kalibrują podgląd",
+    text: "Szansa wybuchu: tylko 12%. Wpisz coś, żeby przetestować.",
+  },
+];
+const NO_HIT_QUIPS: Array<{ icon: LucideIcon; title: string; text: string }> = [
+  {
+    icon: Telescope,
+    title: "Nic na horyzoncie",
+    text: "Nawet gobliński wykrywacz skarbów milczy. Spróbuj innej nazwy.",
+  },
+  {
+    icon: Fish,
+    title: "Mrgl… mrgl?",
+    text: "Murloki przeczesały całe wybrzeże i nic. Może literówka?",
   },
 ];
 
-type Item = { kind: "cmd"; cmd: Command } | { kind: "entry"; hit: SearchHit };
+/** First sentence-ish of the entry's own text, for the row meta line. */
+function snippet(entry: HandbookEntry): string {
+  const t = stripMarkup(bodyText(entry)).replace(/\s+/g, " ").trim();
+  return t.length > 120 ? `${t.slice(0, 119).trimEnd()}…` : t;
+}
 
 let docsCache: { index: HandbookIndex; docs: SearchDoc[] } | undefined;
 function docsFor(index: HandbookIndex): SearchDoc[] {
@@ -129,32 +153,18 @@ export default function QuickFindDialog({
     setActive(0);
   }
 
-  const items = useMemo<Item[]>(() => {
+  const [quip] = useState(() => Math.random());
+
+  const items = useMemo<SearchHit[]>(() => {
+    if (!hb) return [];
     const q = query.trim();
-    if (!q) {
-      const recent: Item[] = hb
-        ? readRecentEntries()
-            .map((r) => hb.byId.get(r.id))
-            .filter((e): e is HandbookEntry => Boolean(e))
-            .slice(0, 6)
-            .map((entry) => ({ kind: "entry", hit: { entry, score: 0 } }))
-        : [];
-      return [
-        ...recent,
-        ...COMMANDS.map((cmd) => ({ kind: "cmd" as const, cmd })),
-      ];
-    }
-    const lower = q.toLocaleLowerCase("pl");
-    const cmds: Item[] = COMMANDS.filter((c) =>
-      c.label.toLocaleLowerCase("pl").startsWith(lower),
-    ).map((cmd) => ({ kind: "cmd", cmd }));
-    const hits: Item[] = hb
-      ? search(docsFor(hb), q, { limit: 40 }).map((hit) => ({
-          kind: "entry",
-          hit,
-        }))
-      : [];
-    return [...hits, ...cmds];
+    if (!q)
+      return readRecentEntries()
+        .map((r) => hb.byId.get(r.id))
+        .filter((e): e is HandbookEntry => Boolean(e))
+        .slice(0, MAX_RECENT)
+        .map((entry) => ({ entry, score: 0 }));
+    return search(docsFor(hb), q, { limit: 40 });
   }, [hb, query]);
 
   const activeIndex = Math.min(active, Math.max(items.length - 1, 0));
@@ -166,12 +176,10 @@ export default function QuickFindDialog({
       ?.scrollIntoView({ block: "nearest" });
   }, [activeIndex]);
 
-  const go = (item: Item | undefined) => {
+  const go = (item: SearchHit | undefined) => {
     if (!item) return;
     onClose();
-    navigate(
-      item.kind === "cmd" ? item.cmd.href : entryHref(item.hit.entry.id),
-    );
+    navigate(entryHref(item.entry.id));
   };
 
   // The input lives in the eager shell; wire ↑/↓/Enter and the active descendant into it.
@@ -202,7 +210,9 @@ export default function QuickFindDialog({
   );
 
   const hasQuery = query.trim().length > 0;
-  const showRecentLabel = !hasQuery && items.some((i) => i.kind === "entry");
+  const showRecentLabel = !hasQuery && items.length > 0;
+  const quips = hasQuery ? NO_HIT_QUIPS : IDLE_QUIPS;
+  const q = quips[Math.floor(quip * quips.length)]!;
 
   return (
     <div className={s.body}>
@@ -221,8 +231,8 @@ export default function QuickFindDialog({
           </li>
         ) : null}
         {!hb && !loadError ? (
-          <li className={s.note}>
-            <Loader size="xs" color="orange" /> Wczytywanie podręcznika…
+          <li>
+            <EmberwakeLoader label="Wczytywanie podręcznika…" compact />
           </li>
         ) : null}
         {showRecentLabel ? (
@@ -230,18 +240,9 @@ export default function QuickFindDialog({
         ) : null}
         {items.map((item, i) => {
           const isActive = i === activeIndex;
-          const showCmdLabel =
-            !hasQuery && item.kind === "cmd" && items[i - 1]?.kind !== "cmd";
+          const text = snippet(item.entry);
           return (
-            <li
-              key={
-                item.kind === "cmd" ? `cmd-${item.cmd.href}` : item.hit.entry.id
-              }
-              role="presentation"
-            >
-              {showCmdLabel ? (
-                <div className={s.groupLabel}>Przejdź do</div>
-              ) : null}
+            <li key={item.entry.id} role="presentation">
               {/* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard is handled by the combobox input (aria-activedescendant) */}
               <div
                 id={`qf-${i}`}
@@ -253,53 +254,35 @@ export default function QuickFindDialog({
                 onPointerMove={() => setActive(i)}
                 onClick={() => go(item)}
               >
-                {item.kind === "cmd" ? (
-                  <>
-                    <span className={s.cmdMarker}>
-                      <span className={s.cmdIcon}>{item.cmd.icon}</span>
-                    </span>
-                    <span className={s.name}>{item.cmd.label}</span>
-                    <span className={s.meta}>{item.cmd.hint}</span>
-                  </>
-                ) : (
-                  <>
-                    <KindMarker kind={item.hit.entry.kind} />
-                    <span
-                      className={s.name}
-                      title={KIND_SINGULAR[item.hit.entry.kind]}
-                    >
-                      <Highlighted
-                        text={
-                          hb
-                            ? shortTitle(hb, item.hit.entry)
-                            : item.hit.entry.name
-                        }
-                        query={query}
-                      />
-                    </span>
-                    <span className={s.meta}>
-                      {hb ? subtitle(hb, item.hit) : ""}
-                    </span>
-                  </>
-                )}
+                <KindMarker kind={item.entry.kind} />
+                <span className={s.name} title={KIND_SINGULAR[item.entry.kind]}>
+                  <Highlighted
+                    text={hb ? shortTitle(hb, item.entry) : item.entry.name}
+                    query={query}
+                  />
+                </span>
+                <span className={s.meta}>
+                  {hb ? subtitle(hb, item) : ""}
+                  {text ? <span className={s.snippet}> — {text}</span> : null}
+                </span>
               </div>
             </li>
           );
         })}
-        {hb && hasQuery && !items.some((i) => i.kind === "entry") ? (
+        {hb && hasQuery && items.length === 0 ? (
           <li className={s.note}>Brak wyników dla „{query.trim()}”.</li>
         ) : null}
       </ul>
       <aside className={s.previewPane} aria-live="polite">
-        {activeItem?.kind === "entry" ? (
-          <EntryPreview entry={activeItem.hit.entry} />
-        ) : (
-          <p className={s.hint}>
-            <Kbd size="xs">↑</Kbd> <Kbd size="xs">↓</Kbd> wybór ·{" "}
-            <Kbd size="xs">Enter</Kbd> otwórz · <Kbd size="xs">Ctrl</Kbd>+
-            <Kbd size="xs">K</Kbd> lub <Kbd size="xs">/</Kbd> w dowolnym miejscu
-          </p>
-        )}
+        {activeItem ? (
+          <EntryPreview entry={activeItem.entry} />
+        ) : hb ? (
+          <div className={s.empty}>
+            <q.icon size={44} strokeWidth={1.4} className={s.emptyIcon} />
+            <p className={s.emptyTitle}>{q.title}</p>
+            <p className={s.emptyText}>{q.text}</p>
+          </div>
+        ) : null}
       </aside>
     </div>
   );

@@ -54,8 +54,6 @@
 }
 
 .chipEmpty {
-  gap: 10px;
-  padding: 0 10px 0 6px;
   border-style: dashed;
   background: transparent;
 }
@@ -177,6 +175,28 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.menuCharLabel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.menuCharName,
+.menuCharSub {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menuCharName {
+  font-weight: 600;
+}
+
+.menuCharSub {
+  font-size: 11px;
+  color: var(--mantine-color-dimmed);
 }
 
 .drawerChip {

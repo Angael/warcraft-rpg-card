@@ -9,7 +9,7 @@ export function EmberwakeLoader({
   return (
     <output className={classes.loader} data-compact={compact}>
       <img src={emberwake} alt="" width="144" height="144" />
-      <span>{label}</span>
+      <span className={classes.label}>{label}</span>
     </output>
   );
 }
