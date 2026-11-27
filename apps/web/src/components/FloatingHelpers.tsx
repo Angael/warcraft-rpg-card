@@ -3,7 +3,8 @@
  * Use from: top-level app shell when `character.isCreated` is true.
  * Keep out: character persistence, tab navigation, and large feature-specific tools.
  */
-import { Accordion, Button, Paper } from "@mantine/core";
+import { Button, Card } from "@/ui";
+import { Accordion } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
 import classes from "./FloatingHelpers.module.css";
 import { QuickSumHelper } from "./QuickSumHelper";
@@ -72,13 +73,7 @@ export function FloatingHelpers() {
         onMouseEnter={openHoverPanel}
         onMouseLeave={closeHoverPanel}
       >
-        <Paper
-          withBorder
-          shadow="xl"
-          radius="xl"
-          p="md"
-          className={classes.panel}
-        >
+        <Card surface="inset" padding="md" className={classes.panel}>
           <Accordion
             variant="separated"
             radius="lg"
@@ -106,12 +101,11 @@ export function FloatingHelpers() {
               </Accordion.Panel>
             </Accordion.Item>
           </Accordion>
-        </Paper>
+        </Card>
       </div>
 
       <Button
         className={classes.fab}
-        radius="xl"
         size="md"
         onMouseEnter={openHoverPanel}
         onMouseLeave={closeHoverPanel}

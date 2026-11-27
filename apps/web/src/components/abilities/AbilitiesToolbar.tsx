@@ -1,5 +1,6 @@
-import { Group } from "@/ui";
-import { Button, CloseButton, Paper, TextInput } from "@mantine/core";
+import { Button, Card, Group, IconButton } from "@/ui";
+import { TextInput } from "@mantine/core";
+import { X } from "lucide-react";
 import { memo } from "react";
 
 interface AbilitiesToolbarProps {
@@ -14,7 +15,7 @@ export const AbilitiesToolbar = memo(function AbilitiesToolbar({
   onOpenCreate,
 }: AbilitiesToolbarProps) {
   return (
-    <Paper withBorder p="sm">
+    <Card surface="inset" padding="sm">
       <Group gap="sm" wrap="wrap">
         <TextInput
           style={{ flex: 1, minWidth: 260 }}
@@ -25,15 +26,18 @@ export const AbilitiesToolbar = memo(function AbilitiesToolbar({
           onChange={(event) => onQueryChange(event.currentTarget.value)}
           rightSection={
             query ? (
-              <CloseButton
-                aria-label="Wyczyść wyszukiwanie"
+              <IconButton
+                tooltip="Wyczyść wyszukiwanie"
+                size="sm"
                 onClick={() => onQueryChange("")}
-              />
+              >
+                <X size={14} />
+              </IconButton>
             ) : null
           }
         />
         <Button onClick={onOpenCreate}>Dodaj</Button>
       </Group>
-    </Paper>
+    </Card>
   );
 });

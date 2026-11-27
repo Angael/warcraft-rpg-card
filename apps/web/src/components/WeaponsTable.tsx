@@ -7,16 +7,21 @@ import {
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
-import { Divider, Group, Stack, Text } from "@/ui";
 import {
-  ActionIcon,
   Button,
   Card,
+  Divider,
+  Group,
+  IconButton,
+  SimpleGrid,
+  Stack,
+  Text,
+} from "@/ui";
+import {
   Menu,
   Modal,
   NumberInput,
   Select,
-  SimpleGrid,
   TextInput,
   Textarea,
 } from "@mantine/core";
@@ -84,7 +89,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
   return (
     <Stack gap="md">
       <SimpleGrid
-        cols={{ base: 1, xs: 2, lg: 3 }}
+        minColWidth={300}
         spacing="md"
         style={{ alignItems: "flex-start" }}
       >
@@ -101,10 +106,9 @@ export const WeaponsTable = memo(function WeaponsTable() {
           const hasDamageBadge = weapon.damage.trim() !== "";
           return (
             <Card
+              surface="inset"
               key={index}
-              withBorder
               padding="md"
-              radius="md"
               style={{
                 background:
                   "linear-gradient(160deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))",
@@ -124,13 +128,13 @@ export const WeaponsTable = memo(function WeaponsTable() {
 
                 <Menu position="bottom-end" shadow="md" width={170}>
                   <Menu.Target>
-                    <ActionIcon
+                    <IconButton
                       variant="subtle"
-                      color="gray"
-                      aria-label="Opcje broni"
+                      tone="neutral"
+                      tooltip="Opcje broni"
                     >
                       <MoreVertical size={16} />
-                    </ActionIcon>
+                    </IconButton>
                   </Menu.Target>
                   <Menu.Dropdown>
                     <Menu.Item

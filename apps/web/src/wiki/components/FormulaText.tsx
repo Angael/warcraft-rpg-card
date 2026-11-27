@@ -7,12 +7,12 @@ import {
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS, isClassId } from "@/types/enums";
+import { Tooltip } from "@/ui";
 /**
  * Why: show handbook formulas resolved for the selected character while browsing the wiki.
  * Use in: wiki text and stat values. Renders plain text unchanged when no created character is active.
  * Keep out: formula parsing (see `lib/charFormula`).
  */
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { Fragment, type ReactNode, useMemo } from "react";
 import { type FormulaValues, resolveFormulas } from "../lib/charFormula";
 import s from "./Entry.module.css";
@@ -73,9 +73,8 @@ export function FormulaText({
         seg.type === "text" ? (
           <Fragment key={i}>{renderText(seg.text)}</Fragment>
         ) : (
-          <BetterTooltip
+          <Tooltip
             key={i}
-            multiline
             label={
               <>
                 <div>{seg.text}</div>
@@ -86,7 +85,7 @@ export function FormulaText({
             }
           >
             <span className={s.formula}>{seg.result}</span>
-          </BetterTooltip>
+          </Tooltip>
         ),
       )}
     </>

@@ -4,6 +4,8 @@
  * tone token (accent, danger, …), so every tone works in every variant without per-colour CSS.
  * Actions take no style shorthands (no m/mt/w/c…): place them with the parent's `gap`, style them with
  * `variant`/`tone`/`size`, and reach for `className` only for real one-offs.
+ * PlainButton is the escape hatch for custom clickable areas (rows, chips, avatar triggers): a native button
+ * with the browser chrome reset and a focus ring, styled entirely by the caller's className.
  * Use in: anything clickable or framed. Overlays (Tooltip, Dialog, Menu) live in their own files.
  */
 import type {
@@ -37,6 +39,7 @@ type ActionAttrs = Omit<
   to?: string;
   target?: string;
   rel?: string;
+  download?: string | boolean;
   ref?: Ref<HTMLElement>;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
@@ -83,6 +86,8 @@ export type BadgeProps = {
   variant?: Variant | "dot";
   size?: Size;
   leftSection?: ReactNode;
+  /** Small caps label by default; `false` for sentence-case content (names, numbers with units). */
+  uppercase?: boolean;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -93,13 +98,20 @@ export function Badge({
   variant = "light",
   size = "md",
   leftSection,
+  uppercase = true,
   className,
   style,
   children,
 }: BadgeProps) {
   return (
     <span
-      className={cx(s.badge, s[`v-${variant}`], s[`badge-${size}`], className)}
+      className={cx(
+        s.badge,
+        s[`v-${variant}`],
+        s[`badge-${size}`],
+        !uppercase && s.normalCase,
+        className,
+      )}
       style={toneStyle(tone, style)}
     >
       {leftSection ? <span className={s.section}>{leftSection}</span> : null}
@@ -227,4 +239,23 @@ export function IconButton({
       {button}
     </Tooltip>
   );
+}
+
+/* ---------- PlainButton ---------- */
+
+export type PlainButtonProps = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "type"
+> & {
+  type?: "button" | "submit" | "reset";
+  ref?: Ref<HTMLButtonElement>;
+};
+
+/** A native `<button>` with no visual styling of its own (reset + focus ring). Style it via `className`. */
+export function PlainButton({
+  type = "button",
+  className,
+  ...props
+}: PlainButtonProps) {
+  return <button type={type} {...props} className={cx(s.plain, className)} />;
 }

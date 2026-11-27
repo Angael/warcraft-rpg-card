@@ -2,7 +2,7 @@
 /**
  * Why: keeps src/ui a real design system: domain-free, Mantine-free and colouring only through
  * semantic tokens, so it can be themed (accent swap) and lifted out without dragging the app along.
- * Use in: CI (vitest). Exceptions: ui/legacy (Mantine wrappers being removed), tokens.css and the
+ * Use in: CI (vitest). Exceptions: tokens.css and the
  * Foundations/Tokens story (they are where the palette is defined and shown).
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -24,8 +24,7 @@ const files = walk(UI_DIR)
   .map((p) => ({
     path: relative(process.cwd(), p),
     src: readFileSync(p, "utf8"),
-  }))
-  .filter((f) => !f.path.startsWith("src/ui/legacy/"));
+  }));
 
 const FORBIDDEN_IMPORT =
   /from\s+"(@mantine\/[^"]+|@\/(?:store|lib|data|wiki|components|pages|hooks)(?:\/[^"]*)?)"/;

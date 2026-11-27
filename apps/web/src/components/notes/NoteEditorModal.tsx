@@ -3,8 +3,8 @@ import { sortNotesByCreatedDate } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
 import { createCharacterNote } from "@/types/character";
-import { Group, Stack } from "@/ui";
-import { Button, Modal, TextInput, Textarea } from "@mantine/core";
+import { Button, Group, Stack } from "@/ui";
+import { Modal, TextInput, Textarea } from "@mantine/core";
 import debounce from "debounce";
 import { memo, useMemo, useRef } from "react";
 

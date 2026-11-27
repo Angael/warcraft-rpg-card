@@ -75,6 +75,11 @@
 }
 
 .metricIcon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
   border: 1px solid rgba(94, 58, 33, 0.18);
   color: rgba(87, 49, 20, 0.88);
   flex-shrink: 0;

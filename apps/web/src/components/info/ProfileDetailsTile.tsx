@@ -1,13 +1,18 @@
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Stack, Text, UiTile } from "@/ui";
 import {
-  ActionIcon,
   Button,
+  Group,
+  IconButton,
+  SimpleGrid,
+  Stack,
+  Text,
+  UiTile,
+} from "@/ui";
+import {
   Grid,
   Modal,
   NumberInput,
   Select,
-  SimpleGrid,
   TextInput,
   Textarea,
 } from "@mantine/core";
@@ -211,17 +216,17 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
         titleIcon={<ScrollText size={18} />}
         defaultExpanded={hasContent}
         rightSection={
-          <ActionIcon
+          <IconButton
             variant="subtle"
-            color="gray"
-            aria-label="Edytuj lore i cechy fizyczne"
+            tone="neutral"
+            tooltip="Edytuj lore i cechy fizyczne"
             onClick={openEditModal}
           >
             <Edit3 size={16} />
-          </ActionIcon>
+          </IconButton>
         }
       >
-        <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md">
+        <SimpleGrid minColWidth={320} spacing="md">
           {loreFields.length > 0 ? (
             <Stack gap={6} className={classes.sectionCard}>
               <Text size="xs" c="muted" className={classes.sectionTitle}>

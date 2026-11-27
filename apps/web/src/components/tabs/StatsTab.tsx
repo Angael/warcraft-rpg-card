@@ -6,8 +6,8 @@ import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { RangeStatsTile } from "@/components/stats/RangeStatsTile";
 import { getMaxRankForLevel } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, UiTile } from "@/ui";
-import { Badge, Button, Grid, Switch } from "@mantine/core";
+import { Badge, Button, Stack, UiTile } from "@/ui";
+import { Grid, Switch } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   BookOpenCheck,
@@ -76,7 +76,7 @@ export function StatsTab() {
               title="Umiejętności bitewne"
               titleIcon={<Sword size={18} />}
               titleAddon={
-                <Badge variant="light" color="gray" size="sm">
+                <Badge variant="light" tone="neutral" size="sm">
                   maks. ranga: {battleMax}
                 </Badge>
               }
@@ -103,7 +103,7 @@ export function StatsTab() {
               title="Umiejętności podstawowe"
               titleIcon={<ScrollText size={18} />}
               titleAddon={
-                <Badge variant="light" color="gray" size="sm">
+                <Badge variant="light" tone="neutral" size="sm">
                   maks. ranga: {basicMax}
                 </Badge>
               }
@@ -130,7 +130,7 @@ export function StatsTab() {
               title="Umiejętności zaawansowane"
               titleIcon={<WandSparkles size={18} />}
               titleAddon={
-                <Badge variant="light" color="gray" size="sm">
+                <Badge variant="light" tone="neutral" size="sm">
                   maks. ranga: {advancedMax}
                 </Badge>
               }

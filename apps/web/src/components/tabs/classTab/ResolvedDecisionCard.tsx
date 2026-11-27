@@ -7,8 +7,7 @@ import type {
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
-import { Group, Stack, Text } from "@/ui";
-import { Badge, Button, Card } from "@mantine/core";
+import { Badge, Button, Card, Group, Stack, Text } from "@/ui";
 
 interface ResolvedDecisionCardProps {
   decision: ClassPathDecisionDefinition;
@@ -29,7 +28,7 @@ export const ResolvedDecisionCard = ({
   onDelete,
   onMake,
 }: ResolvedDecisionCardProps) => (
-  <Card withBorder p="sm">
+  <Card surface="inset" padding="sm">
     <Stack gap="sm">
       <Group justify="space-between" align="center">
         <Group gap={8}>
@@ -50,7 +49,7 @@ export const ResolvedDecisionCard = ({
             </Button>
             <Button
               size="xs"
-              color="red"
+              tone="danger"
               variant="light"
               onClick={() => onDelete(record)}
             >
@@ -82,9 +81,9 @@ export const ResolvedDecisionCard = ({
 
             return (
               <Card
+                surface="inset"
                 key={`${record.decisionId}-${option.optionId}`}
-                withBorder
-                p="xs"
+                padding="xs"
               >
                 <Stack gap={4}>
                   <Group justify="space-between" align="center">

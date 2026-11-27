@@ -1,6 +1,5 @@
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { Card, Title } from "@/ui";
-import { Badge } from "@mantine/core";
+import { Badge, Card, Title } from "@/ui";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useMemo } from "react";
@@ -339,17 +338,11 @@ function PathLevels({ hb, path }: { hb: HandbookIndex; path: HandbookEntry }) {
             <span className={s.levelNum}>{lvl.level}</span>
             <h3>{lvl.name}</h3>
             {lvl.choose ? (
-              <Badge tt="none" size="sm" radius="sm" color="orange">
+              <Badge uppercase={false} size="sm" tone="accent" variant="filled">
                 Wybierz {lvl.choose}
               </Badge>
             ) : (
-              <Badge
-                tt="none"
-                size="sm"
-                radius="sm"
-                variant="light"
-                color="teal"
-              >
+              <Badge uppercase={false} size="sm" variant="light" tone="success">
                 Otrzymujesz
               </Badge>
             )}
@@ -579,25 +572,18 @@ function Infobox({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
         <div className={s.infoChips}>
           <EntryFacts entry={entry} />
           {category ? (
-            <Badge
-              tt="none"
-              size="sm"
-              radius="sm"
-              variant="light"
-              color="grape"
-            >
+            <Badge uppercase={false} size="sm" variant="light" tone="magic">
               {category}
             </Badge>
           ) : null}
           {entry.kind === "skill"
             ? entry.characteristics.map((c) => (
                 <Badge
-                  tt="none"
+                  uppercase={false}
                   key={c}
                   size="sm"
-                  radius="sm"
                   variant="outline"
-                  color="dark"
+                  tone="neutral"
                 >
                   {c}
                 </Badge>
@@ -643,7 +629,13 @@ function Infobox({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
       {entry.tags?.length ? (
         <div className={s.chips}>
           {entry.tags.map((t) => (
-            <Badge tt="none" key={t} size="xs" variant="light" color="gray">
+            <Badge
+              uppercase={false}
+              key={t}
+              size="xs"
+              variant="light"
+              tone="neutral"
+            >
               #{t}
             </Badge>
           ))}
@@ -1002,10 +994,9 @@ function EntryMainCard({
           {entry.ranks.map((r) => (
             <div key={r.rank} className={s.rank}>
               <Badge
-                tt="none"
+                uppercase={false}
                 size="sm"
-                radius="sm"
-                color="yellow"
+                tone="warning"
                 variant="light"
                 className={s.rankBadge}
               >

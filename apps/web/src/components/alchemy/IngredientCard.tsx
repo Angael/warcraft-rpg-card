@@ -1,9 +1,7 @@
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
-import { Text } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
-import { ActionIcon } from "@mantine/core";
+import { IconButton, Text, Tooltip } from "@/ui";
 import { Minus, Plus } from "lucide-react";
 import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
 import { AlchemyItemCard } from "./AlchemyItemCard";
@@ -28,41 +26,37 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
       imageSrc={ingredient.imageSrc}
       scaleImage
       commonness={
-        <BetterTooltip multiline maw={360} label={GAME_TOOLTIPS.pospolitosc}>
+        <Tooltip width={360} label={GAME_TOOLTIPS.pospolitosc}>
           <Text className={classes.commonnessPill}>
             Pospolitość: {ingredient.commonness}
           </Text>
-        </BetterTooltip>
+        </Tooltip>
       }
       stockCount={`x${stock}`}
       hasStock={hasStock}
       stockActions={
         <>
-          <BetterTooltip label="Dodaj 1 składnik.">
-            <ActionIcon
-              variant="light"
-              color="teal"
-              size="lg"
-              radius="md"
-              aria-label={`Dodaj 1 składnik: ${ingredient.name}`}
-              onClick={() => setIngredientStock(ingredient.id, stock + 1)}
-            >
-              <Plus size={18} />
-            </ActionIcon>
-          </BetterTooltip>
-          <BetterTooltip label="Odejmij 1 składnik.">
-            <ActionIcon
-              variant="light"
-              color="orange"
-              size="lg"
-              radius="md"
-              disabled={!hasStock}
-              aria-label={`Odejmij 1 składnik: ${ingredient.name}`}
-              onClick={() => setIngredientStock(ingredient.id, stock - 1)}
-            >
-              <Minus size={18} />
-            </ActionIcon>
-          </BetterTooltip>
+          <IconButton
+            variant="light"
+            tone="success"
+            size="lg"
+            aria-label={`Dodaj 1 składnik: ${ingredient.name}`}
+            onClick={() => setIngredientStock(ingredient.id, stock + 1)}
+            tooltip="Dodaj 1 składnik."
+          >
+            <Plus size={18} />
+          </IconButton>
+          <IconButton
+            variant="light"
+            tone="accent"
+            size="lg"
+            disabled={!hasStock}
+            aria-label={`Odejmij 1 składnik: ${ingredient.name}`}
+            onClick={() => setIngredientStock(ingredient.id, stock - 1)}
+            tooltip="Odejmij 1 składnik."
+          >
+            <Minus size={18} />
+          </IconButton>
         </>
       }
     >

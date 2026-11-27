@@ -7,8 +7,8 @@ import type {
   AlchemyIngredientDefinition,
   AlchemyRecipeDefinition,
 } from "@/types/alchemy";
-import { Group, Stack, Text } from "@/ui";
-import { ActionIcon, Image } from "@mantine/core";
+import { Group, IconButton, Stack, Text } from "@/ui";
+import { Image } from "@mantine/core";
 import { Minus, Plus } from "lucide-react";
 import { memo, useMemo, useState } from "react";
 import classes from "./AlchemyInventoryList.module.css";
@@ -148,24 +148,24 @@ export function AlchemyInventoryList() {
               {entry.name}
             </Text>
             <Group className={classes.actions} wrap="nowrap">
-              <ActionIcon
+              <IconButton
                 size="xs"
                 variant="light"
-                color="green"
-                aria-label={`Dodaj ${entry.name}`}
+                tone="success"
+                tooltip={`Dodaj ${entry.name}`}
                 onClick={() => updateEntryCount(entry, entry.count + 1)}
               >
                 <Plus size={12} />
-              </ActionIcon>
-              <ActionIcon
+              </IconButton>
+              <IconButton
                 size="xs"
                 variant="light"
-                color="red"
-                aria-label={`Usuń ${entry.name}`}
+                tone="danger"
+                tooltip={`Usuń ${entry.name}`}
                 onClick={() => updateEntryCount(entry, entry.count - 1)}
               >
                 <Minus size={12} />
-              </ActionIcon>
+              </IconButton>
             </Group>
           </div>
         ))}

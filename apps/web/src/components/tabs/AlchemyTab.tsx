@@ -2,8 +2,7 @@ import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { HerbalismHelperPanel } from "@/components/alchemy/HerbalismHelperPanel";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, TileValuePill, UiTile } from "@/ui";
-import { Button } from "@mantine/core";
+import { Button, Stack, TileValuePill, UiTile } from "@/ui";
 import { FlaskConical } from "lucide-react";
 import { useMemo, useState } from "react";
 

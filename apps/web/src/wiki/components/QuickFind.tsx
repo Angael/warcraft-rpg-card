@@ -8,8 +8,8 @@
  * Use in: App (QuickFindHost once), chrome components (QuickFindTrigger).
  * Keep out: handbook imports. This file ships in the initial bundle.
  */
-import { EmberwakeLoader } from "@/ui";
-import { Kbd, Modal, UnstyledButton } from "@mantine/core";
+import { EmberwakeLoader, Kbd, PlainButton } from "@/ui";
+import { Modal } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { BookOpen, Home, Search, UserRound, X } from "lucide-react";
 import {
@@ -215,7 +215,7 @@ export function QuickFindTrigger({
 }) {
   const open = useQuickFindStore((state) => state.open);
   return (
-    <UnstyledButton
+    <PlainButton
       className={[s.trigger, compact ? s.triggerCompact : "", className ?? ""]
         .filter(Boolean)
         .join(" ")}
@@ -228,10 +228,10 @@ export function QuickFindTrigger({
       {compact ? null : <span className={s.triggerLabel}>{label}</span>}
       {compact ? null : (
         <span className={s.triggerKbd}>
-          <Kbd size="xs">{isMac ? "⌘" : "Ctrl"}</Kbd>
-          <Kbd size="xs">K</Kbd>
+          <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
+          <Kbd>K</Kbd>
         </span>
       )}
-    </UnstyledButton>
+    </PlainButton>
   );
 }

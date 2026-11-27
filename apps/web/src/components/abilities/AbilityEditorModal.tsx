@@ -20,15 +20,8 @@ import {
 } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import { CLASS_ID, isAbilitySchoolId } from "@/types/enums";
-import { Group, Stack, Text } from "@/ui";
-import {
-  Button,
-  Modal,
-  NumberInput,
-  Switch,
-  TextInput,
-  Textarea,
-} from "@mantine/core";
+import { Button, Group, Stack, Text } from "@/ui";
+import { Modal, NumberInput, Switch, TextInput, Textarea } from "@mantine/core";
 import { memo, useEffect, useMemo, useState } from "react";
 
 type CreateFlowStep = "book" | "form";
@@ -386,7 +379,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
             isDraftModifiedFromCatalog(draft) ? (
               <Button
                 variant="subtle"
-                color="orange"
+                tone="accent"
                 onClick={() =>
                   setDraft(
                     toAbilityDraft({

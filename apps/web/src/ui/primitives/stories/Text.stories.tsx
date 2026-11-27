@@ -1,5 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Group, Stack, TONES, Text, type TextColor, Title } from "../index";
+import {
+  Group,
+  Kbd,
+  Stack,
+  TONES,
+  Text,
+  type TextColor,
+  Title,
+} from "../index";
 
 const meta = {
   title: "Primitives/Text",
@@ -61,5 +69,14 @@ export const Colors: Story = {
         ))}
       </Group>
     </Stack>
+  ),
+};
+
+export const Keys: Story = {
+  render: () => (
+    <Group gap={4}>
+      <Kbd>Ctrl</Kbd>
+      <Kbd>K</Kbd>
+    </Group>
   ),
 };

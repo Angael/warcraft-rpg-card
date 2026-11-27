@@ -65,3 +65,8 @@ export function Title({ order = 1, className, ...props }: TitleProps) {
     />
   );
 }
+
+/** A keyboard key cap (`<kbd>`), e.g. for shortcut hints. */
+export function Kbd({ className, ...props }: Omit<BoxProps, "component">) {
+  return <Box component="kbd" {...props} className={cx(s.kbd, className)} />;
+}

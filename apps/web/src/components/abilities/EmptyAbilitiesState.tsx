@@ -5,8 +5,7 @@ import {
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, Text } from "@/ui";
-import { Button, Paper } from "@mantine/core";
+import { Button, Card, Stack, Text } from "@/ui";
 import { memo, useMemo } from "react";
 
 export const EmptyAbilitiesState = memo(function EmptyAbilitiesState() {
@@ -65,7 +64,7 @@ export const EmptyAbilitiesState = memo(function EmptyAbilitiesState() {
   };
 
   return (
-    <Paper withBorder p="lg">
+    <Card surface="inset" padding="lg">
       <Stack align="center" gap="sm">
         <Text size="sm" c="muted" ta="center">
           Brak zdolności. Możesz je dodać ręcznie albo zainicjalizować zdolności
@@ -75,6 +74,6 @@ export const EmptyAbilitiesState = memo(function EmptyAbilitiesState() {
           Zainicjalizuj zdolności rasowe
         </Button>
       </Stack>
-    </Paper>
+    </Card>
   );
 });

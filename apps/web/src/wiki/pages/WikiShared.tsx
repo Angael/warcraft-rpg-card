@@ -2,8 +2,7 @@
  * Why: small building blocks shared by wiki pages: loading state, not-found state and breadcrumbs.
  * Use in: wiki pages only.
  */
-import { EmberwakeLoader, Text } from "@/ui";
-import { Button } from "@mantine/core";
+import { Button, EmberwakeLoader, Text } from "@/ui";
 import { ChevronRight } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router";

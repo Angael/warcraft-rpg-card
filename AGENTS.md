@@ -19,6 +19,7 @@
 - Primitives are not a Mantine clone: no margin/padding shorthand props (space with parent `gap`, Card `padding`, or CSS); actions (`Button`, `IconButton`, `Badge`) take no style shorthands; colour via `tone`/`c` semantic names.
 - `IconButton` requires `tooltip` (a string also becomes its aria-label); pass `tooltip={null}` + `aria-label` only when the icon is self-evident.
 - Tooltips: only `Tooltip` from `@/ui` (no Mantine Tooltip/HoverCard, no native `title=` hints).
+- Custom clickable areas (rows, chips, avatar triggers): `PlainButton` (reset native button), not Mantine `UnstyledButton`.
 - Every new, reworked or redesigned component gets a story (`*.stories.tsx` next to it; `pnpm storybook`). Groups: `Foundations`, `Primitives`, `Overlays`, `Composites`.
 
 ## Canonical sources

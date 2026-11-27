@@ -100,6 +100,10 @@
   line-height: 1;
   white-space: nowrap;
 }
+.normalCase {
+  text-transform: none;
+  letter-spacing: 0;
+}
 .badge-xs {
   height: 16px;
   padding: 0 6px;
@@ -259,4 +263,22 @@
 .icon-xl {
   width: 44px;
   height: 44px;
+}
+
+/* ---------- PlainButton ---------- */
+.plain {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.plain:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.plain:disabled {
+  cursor: not-allowed;
 }

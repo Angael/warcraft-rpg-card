@@ -5,17 +5,17 @@ import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTIC_NAMES } from "@/types/enums";
-import { Group, Stack, Text } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import {
   Badge,
   Button,
-  Collapse,
-  Grid,
-  Paper,
-  Progress,
+  Card,
+  Group,
   SimpleGrid,
-} from "@mantine/core";
+  Stack,
+  Text,
+  Tooltip,
+} from "@/ui";
+import { Collapse, Grid, Progress } from "@mantine/core";
 import { memo, useMemo, useState } from "react";
 
 type PoolCardProps = {
@@ -32,10 +32,9 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
   const overspent = remaining < 0;
 
   return (
-    <Paper
-      p="md"
-      radius="md"
-      withBorder
+    <Card
+      surface="inset"
+      padding="md"
       style={{
         background:
           "linear-gradient(130deg, rgba(255,255,255,0.95), rgba(248,250,252,0.95) 45%, rgba(241,245,249,0.85))",
@@ -44,7 +43,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
     >
       <Stack gap={6}>
         <Group justify="space-between" align="center">
-          <BetterTooltip label={tooltip} multiline maw={420}>
+          <Tooltip label={tooltip} width={420}>
             <Text
               fw={700}
               size="sm"
@@ -55,7 +54,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
             >
               {label}
             </Text>
-          </BetterTooltip>
+          </Tooltip>
         </Group>
 
         <Group align="flex-end" gap={10}>
@@ -86,7 +85,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
           wydano: {spent}
         </Text>
       </Stack>
-    </Paper>
+    </Card>
   );
 }
 
@@ -180,7 +179,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
         </Group>
       ) : null}
 
-      <SimpleGrid cols={{ base: 1, sm: show === "all" ? 2 : 1 }} spacing="md">
+      <SimpleGrid minColWidth={show === "all" ? 260 : undefined} spacing="md">
         {showPU ? (
           <PoolCard
             label="PU ogólne"
@@ -231,7 +230,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                       ] ?? entry.characteristicKey}{" "}
                       (Rozwój: {entry.development})
                     </Text>
-                    <Badge variant="light" color="blue">
+                    <Badge variant="light" tone="info">
                       PU: {entry.paidCost}
                     </Badge>
                   </Group>
@@ -254,7 +253,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                       <Text size="sm">
                         Umiejętność: {name} ({entry.rank})
                       </Text>
-                      <Badge variant="light" color="blue">
+                      <Badge variant="light" tone="info">
                         {poolText}
                       </Badge>
                     </Group>
@@ -267,7 +266,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                     justify="space-between"
                   >
                     <Text size="sm">Zdolność: {entry.name}</Text>
-                    <Badge variant="light" color="indigo">
+                    <Badge variant="light" tone="info">
                       PU: {entry.paidCost}
                     </Badge>
                   </Group>
@@ -279,7 +278,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                     justify="space-between"
                   >
                     <Text size="sm">Receptura: {entry.name}</Text>
-                    <Badge variant="light" color="orange">
+                    <Badge variant="light" tone="accent">
                       PU: {entry.paidCost}
                     </Badge>
                   </Group>
@@ -313,7 +312,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                       <Text size="sm">
                         Umiejętność: {name} ({entry.rank})
                       </Text>
-                      <Badge variant="light" color="teal">
+                      <Badge variant="light" tone="success">
                         grant
                       </Badge>
                     </Group>
@@ -326,7 +325,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                     justify="space-between"
                   >
                     <Text size="sm">Zdolność: {entry.name}</Text>
-                    <Badge variant="light" color="teal">
+                    <Badge variant="light" tone="success">
                       grant
                     </Badge>
                   </Group>
@@ -338,7 +337,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                     justify="space-between"
                   >
                     <Text size="sm">Receptura: {entry.name}</Text>
-                    <Badge variant="light" color="teal">
+                    <Badge variant="light" tone="success">
                       0 PU
                     </Badge>
                   </Group>

@@ -7,9 +7,8 @@ import {
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Stack, Text, UiTile } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
-import { Badge, Button, Grid, Modal, NumberInput } from "@mantine/core";
+import { Badge, Button, Group, Stack, Text, Tooltip, UiTile } from "@/ui";
+import { Grid, Modal, NumberInput } from "@mantine/core";
 import { Backpack, Coins, Shield, Sword, Weight } from "lucide-react";
 import { useState } from "react";
 
@@ -132,18 +131,14 @@ export function EquipmentTab() {
             >
               <Stack gap="xs">
                 <Text size="sm" c="muted">
-                  <BetterTooltip
-                    label={GAME_TOOLTIPS.obciazenie}
-                    multiline
-                    maw={460}
-                  >
+                  <Tooltip label={GAME_TOOLTIPS.obciazenie} width={460}>
                     <Text span style={{ cursor: "help" }}>
                       Obciążenie
                     </Text>
-                  </BetterTooltip>
+                  </Tooltip>
                   : 1/5 STR + 1/10 STA + 1 (mały) / 3 (średni) / 5 (duży)
                 </Text>
-                <Badge size="lg" variant="light" color="blue">
+                <Badge size="lg" variant="light" tone="info">
                   {currentLoad.toFixed(1)} / {maxLoad.toFixed(1)} j
                 </Badge>
                 <Text size="xs" c="muted">

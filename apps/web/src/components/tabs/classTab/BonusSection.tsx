@@ -4,8 +4,7 @@ import {
 } from "@/components/tabs/classTab/OptionEffects";
 import type { SkillGrant } from "@/data/starting/classStartingData";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
-import { Stack, Text } from "@/ui";
-import { Card } from "@mantine/core";
+import { Card, Stack, Text } from "@/ui";
 
 export interface AbilityPreview {
   id?: string;
@@ -38,7 +37,7 @@ export const BonusSection = ({
   }
 
   return (
-    <Card withBorder p="sm">
+    <Card surface="inset" padding="sm">
       <Stack gap={6}>
         <Text size="sm" fw={600}>
           {label}

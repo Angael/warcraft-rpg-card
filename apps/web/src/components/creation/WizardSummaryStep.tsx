@@ -12,8 +12,8 @@ import { statLabel } from "@/domain/character/creation";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Characteristic } from "@/types/enums";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Group, Stack, Text } from "@/ui";
-import { Badge, Paper, TextInput } from "@mantine/core";
+import { Badge, Card, Group, Stack, Text } from "@/ui";
+import { TextInput } from "@mantine/core";
 import { memo } from "react";
 
 function BonusPreview({
@@ -32,7 +32,7 @@ function BonusPreview({
   if (!hasContent) return null;
 
   return (
-    <Paper p="sm" withBorder>
+    <Card surface="inset" padding="sm">
       <Text style={{ marginBottom: 4 }} size="sm" fw={600}>
         {label}
       </Text>
@@ -43,7 +43,7 @@ function BonusPreview({
             return (
               <Badge
                 key={stat}
-                color={val > 0 ? "blue" : "red"}
+                tone={val > 0 ? "info" : "danger"}
                 variant="light"
                 size="sm"
               >
@@ -58,7 +58,7 @@ function BonusPreview({
           {skills.map((sg) => (
             <Badge
               key={`${sg.skillKey}:${sg.rank}`}
-              color="teal"
+              tone="success"
               variant="light"
               size="sm"
             >
@@ -70,13 +70,13 @@ function BonusPreview({
       {abilities.length > 0 ? (
         <Group gap={6}>
           {abilities.map((a) => (
-            <Badge key={a.name} color="grape" variant="light" size="sm">
+            <Badge key={a.name} tone="magic" variant="light" size="sm">
               {a.name} ({a.isPassive ? "pasywna" : "aktywna"})
             </Badge>
           ))}
         </Group>
       ) : null}
-    </Paper>
+    </Card>
   );
 }
 
@@ -135,7 +135,7 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
         value={characterName}
         onChange={(e) => setCharacterName(e.currentTarget.value)}
       />
-      <Paper p="md" withBorder>
+      <Card surface="inset" padding="md">
         <Stack gap="xs">
           <Group>
             <Text size="sm" fw={600} w={100}>
@@ -185,7 +185,7 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
             </Group>
           ))}
         </Stack>
-      </Paper>
+      </Card>
 
       {raceData ? (
         <BonusPreview

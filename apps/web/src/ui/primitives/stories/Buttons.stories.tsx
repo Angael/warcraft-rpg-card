@@ -1,6 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
-import { Badge, Button, Group, IconButton, Stack, TONES, Text } from "../index";
+import {
+  Badge,
+  Button,
+  Group,
+  IconButton,
+  PlainButton,
+  Stack,
+  TONES,
+  Text,
+} from "../index";
 
 const VARIANTS = ["filled", "light", "outline", "subtle", "default"] as const;
 
@@ -134,6 +143,34 @@ export const Badges: Story = {
           </Badge>
         ))}
       </Group>
+      <Group gap="xs">
+        <Badge uppercase={false} tone="info">
+          Zdolność
+        </Badge>
+        <Badge uppercase={false} variant="outline" tone="neutral">
+          2k6+3
+        </Badge>
+      </Group>
     </Stack>
+  ),
+};
+
+/** No chrome of its own: for custom clickable areas (rows, chips, avatar triggers) styled by `className`. */
+export const Plain: Story = {
+  render: () => (
+    <PlainButton
+      style={{
+        padding: "8px 12px",
+        borderRadius: 12,
+        border: "1px dashed var(--border-strong)",
+      }}
+    >
+      <Text size="sm" fw={600}>
+        Notatka z 27.11
+      </Text>
+      <Text size="xs" c="muted">
+        Kliknij, aby otworzyć
+      </Text>
+    </PlainButton>
   ),
 };

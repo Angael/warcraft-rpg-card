@@ -18,8 +18,8 @@ import {
 } from "@/store/firestoreCharacterRepository";
 import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Group, Stack, Text } from "@/ui";
-import { Button, Modal } from "@mantine/core";
+import { Button, Group, Stack, Text } from "@/ui";
+import { Modal } from "@mantine/core";
 import { Cloud, LogIn, Plus, Upload, UserRound } from "lucide-react";
 import { type ChangeEvent, useRef, useState } from "react";
 import { useNavigate } from "react-router";
@@ -215,7 +215,11 @@ export function CharacterRoster() {
           <Text size="sm" c="muted">
             Stwórz nową w kreatorze albo zaimportuj plik JSON.
           </Text>
-          <Button mt="xs" leftSection={<Plus size={16} />} onClick={handleNew}>
+          <Button
+            style={{ marginTop: "var(--sp-xs)" }}
+            leftSection={<Plus size={16} />}
+            onClick={handleNew}
+          >
             Stwórz postać
           </Button>
         </div>
@@ -270,7 +274,7 @@ export function CharacterRoster() {
               Anuluj
             </Button>
             <Button
-              color="red"
+              tone="danger"
               onClick={() => {
                 const json = pendingImport?.json;
                 setPendingImport(null);
@@ -303,7 +307,7 @@ export function CharacterRoster() {
               Anuluj
             </Button>
             <Button
-              color="red"
+              tone="danger"
               loading={deleting}
               onClick={() => void handleDelete()}
             >

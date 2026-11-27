@@ -14,8 +14,7 @@ import { useCharacterStore } from "@/store/characterStore";
  * Use in: battle tab quick-reference where attack mode rules should stay visible even without a weapon selected.
  * Keep out: per-weapon descriptions, inventory editing, and equipment management.
  */
-import { Stack, Text, UiTile } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
+import { Stack, Text, Tooltip, UiTile } from "@/ui";
 import { SegmentedControl } from "@mantine/core";
 import { Sword } from "lucide-react";
 import { useState } from "react";
@@ -85,14 +84,13 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
             return <div key={`${title}-${row.label}`}>{content}</div>;
 
           return (
-            <BetterTooltip
+            <Tooltip
               key={`${title}-${row.label}`}
               label={row.tooltip}
-              multiline
-              maw={420}
+              width={420}
             >
               {content}
-            </BetterTooltip>
+            </Tooltip>
           );
         })}
       </div>

@@ -1,14 +1,3 @@
-/**
- * Why: the active character control in the top bar. One behaviour per breakpoint, never a mix:
- * - desktop: `CharacterSwitcher`, a flat bar item (avatar + name + chevron) that always opens a dropdown;
- * - tablets/phones: `CharacterAvatarButton` in the bar opens the app drawer, whose top is `CharacterDrawerPanel`
- *   (same actions as the dropdown, as a list) with the sheet sidebar portaled under it.
- * Both render the same actions from `useCharacterMenu` (sheet, export, switch to another cloud character,
- * Google account). Home (`/`) is NOT in here: it is a link of its own in the bar.
- * A Google badge on the avatar marks a character that is saved in the signed-in user's cloud.
- * Use in: AppTopBar only.
- * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
- */
 import { analytics } from "@/analytics";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
 import { downloadCharacterJson } from "@/components/characters/characterFile";
@@ -24,7 +13,19 @@ import {
 import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Avatar, Loader, Menu, UnstyledButton } from "@mantine/core";
+/**
+ * Why: the active character control in the top bar. One behaviour per breakpoint, never a mix:
+ * - desktop: `CharacterSwitcher`, a flat bar item (avatar + name + chevron) that always opens a dropdown;
+ * - tablets/phones: `CharacterAvatarButton` in the bar opens the app drawer, whose top is `CharacterDrawerPanel`
+ *   (same actions as the dropdown, as a list) with the sheet sidebar portaled under it.
+ * Both render the same actions from `useCharacterMenu` (sheet, export, switch to another cloud character,
+ * Google account). Home (`/`) is NOT in here: it is a link of its own in the bar.
+ * A Google badge on the avatar marks a character that is saved in the signed-in user's cloud.
+ * Use in: AppTopBar only.
+ * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
+ */
+import { PlainButton } from "@/ui";
+import { Avatar, Loader, Menu } from "@mantine/core";
 import {
   ChevronDown,
   Download,
@@ -284,11 +285,11 @@ export function CharacterSwitcher() {
       }}
     >
       <Menu.Target>
-        <UnstyledButton className={classes.switcher} aria-label="Menu postaci">
+        <PlainButton className={classes.switcher} aria-label="Menu postaci">
           <CharacterAvatar model={model} size={32} />
           <CharacterIdentity model={model} />
           <ChevronDown size={16} className={classes.switcherChevron} />
-        </UnstyledButton>
+        </PlainButton>
       </Menu.Target>
       <Menu.Dropdown>
         {model.actions.map((action) => (
@@ -367,7 +368,7 @@ export function CharacterAvatarButton({
 }) {
   const model = useCharacterMenu();
   return (
-    <UnstyledButton
+    <PlainButton
       className={classes.avatarButton}
       onClick={onToggle}
       aria-label="Postać i panel"
@@ -375,7 +376,7 @@ export function CharacterAvatarButton({
     >
       <CharacterAvatar model={model} size={30} />
       <ChevronDown size={14} className={classes.switcherChevron} />
-    </UnstyledButton>
+    </PlainButton>
   );
 }
 
@@ -393,7 +394,7 @@ function DrawerItem({
   disabled?: boolean;
 }) {
   return (
-    <UnstyledButton
+    <PlainButton
       className={classes.drawerItem}
       data-danger={danger || undefined}
       disabled={disabled}
@@ -401,7 +402,7 @@ function DrawerItem({
     >
       <span className={classes.drawerItemIcon}>{icon}</span>
       <span className={classes.drawerItemLabel}>{children}</span>
-    </UnstyledButton>
+    </PlainButton>
   );
 }
 

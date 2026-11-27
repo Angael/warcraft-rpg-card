@@ -1,20 +1,13 @@
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
-import { Text } from "@/ui";
+import { Badge, IconButton, PlainButton, Text } from "@/ui";
 /**
  * Why: one visual row for a character (avatar, name, race · class, last save) shared by the character
  * list on `/` and the cloud pickers in the creation wizard.
  * Use in: CharacterRoster, WizardImportPanel, RemoteCharacterImportPanel.
  * Keep out: loading/import logic; callers pass `onSelect` / `onDelete`.
  */
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
-import {
-  ActionIcon,
-  Avatar,
-  Badge,
-  Loader,
-  UnstyledButton,
-} from "@mantine/core";
+import { Avatar, Loader } from "@mantine/core";
 import { Trash2 } from "lucide-react";
 import classes from "./CharacterRow.module.css";
 
@@ -73,7 +66,7 @@ export function CharacterRow({
         .filter(Boolean)
         .join(" ")}
     >
-      <UnstyledButton
+      <PlainButton
         className={classes.main}
         onClick={onSelect}
         disabled={isLoading || disabled}
@@ -92,7 +85,7 @@ export function CharacterRow({
               {name || "Nowy Bohater"}
             </Text>
             {isCurrent ? (
-              <Badge size="xs" variant="light" color="orange">
+              <Badge size="xs" variant="light" tone="accent">
                 aktywna
               </Badge>
             ) : null}
@@ -109,20 +102,19 @@ export function CharacterRow({
           ) : null}
         </span>
         {isLoading ? <Loader size="xs" color="orange" /> : null}
-      </UnstyledButton>
+      </PlainButton>
       {onDelete && !isLoading ? (
-        <BetterTooltip label="Usuń z chmury">
-          <ActionIcon
-            size="sm"
-            variant="subtle"
-            color="red"
-            className={classes.delete}
-            onClick={onDelete}
-            aria-label={`Usuń ${name}`}
-          >
-            <Trash2 size={14} />
-          </ActionIcon>
-        </BetterTooltip>
+        <IconButton
+          size="sm"
+          variant="subtle"
+          tone="danger"
+          className={classes.delete}
+          onClick={onDelete}
+          aria-label={`Usuń ${name}`}
+          tooltip="Usuń z chmury"
+        >
+          <Trash2 size={14} />
+        </IconButton>
       ) : null}
     </div>
   );

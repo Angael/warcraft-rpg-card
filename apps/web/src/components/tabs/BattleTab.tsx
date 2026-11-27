@@ -18,19 +18,14 @@ import {
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Group, Stack, Text, UiTile } from "@/ui";
-import {
-  CloseButton,
-  Grid,
-  ScrollArea,
-  TextInput,
-  Textarea,
-} from "@mantine/core";
+import { Group, IconButton, Stack, Text, UiTile } from "@/ui";
+import { Grid, ScrollArea, TextInput, Textarea } from "@mantine/core";
 import {
   Backpack,
   BookOpenText,
   Target,
   WandSparkles,
+  X,
   Zap,
 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
@@ -287,10 +282,13 @@ export function BattleTab() {
                   }
                   rightSection={
                     abilityQuery ? (
-                      <CloseButton
-                        aria-label="Wyczyść wyszukiwanie"
+                      <IconButton
+                        tooltip="Wyczyść wyszukiwanie"
+                        size="sm"
                         onClick={() => setAbilityQuery("")}
-                      />
+                      >
+                        <X size={14} />
+                      </IconButton>
                     ) : null
                   }
                 />

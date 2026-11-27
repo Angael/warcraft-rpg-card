@@ -6,8 +6,8 @@
  */
 import { analytics } from "@/analytics";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Text } from "@/ui";
-import { Button, Modal } from "@mantine/core";
+import { Button, Group, Text } from "@/ui";
+import { Modal } from "@mantine/core";
 import { useState } from "react";
 
 export function useResetCharacter(onAfterReset?: () => void) {
@@ -44,7 +44,7 @@ export function useResetCharacter(onAfterReset?: () => void) {
         <Button variant="default" onClick={() => setOpened(false)}>
           Anuluj
         </Button>
-        <Button color="red" onClick={doReset}>
+        <Button tone="danger" onClick={doReset}>
           Resetuj
         </Button>
       </Group>

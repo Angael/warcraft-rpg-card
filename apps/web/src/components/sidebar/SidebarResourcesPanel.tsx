@@ -1,12 +1,18 @@
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import { Box, Group, Stack, Text } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import {
-  ActionIcon,
   Badge,
+  Box,
   Button,
+  Group,
+  IconButton,
+  Stack,
+  Text,
+  type Tone,
+  Tooltip,
+} from "@/ui";
+import {
   Grid,
   Modal,
   NumberInput,
@@ -23,7 +29,7 @@ interface SidebarResourceSliderProps {
   tooltip: string;
   value: number;
   max: number;
-  color: string;
+  tone: Tone;
   onChange: (value: number) => void;
 }
 
@@ -32,7 +38,7 @@ function SidebarResourceSlider({
   tooltip,
   value,
   max,
-  color,
+  tone,
   onChange,
 }: SidebarResourceSliderProps) {
   const safeMax = Math.max(1, Math.floor(max));
@@ -41,7 +47,7 @@ function SidebarResourceSlider({
   return (
     <Box>
       <Group style={{ marginBottom: 6 }} justify="space-between">
-        <BetterTooltip label={tooltip} multiline maw={460}>
+        <Tooltip label={tooltip} width={460}>
           <Text
             size="xs"
             fw={700}
@@ -51,14 +57,14 @@ function SidebarResourceSlider({
           >
             {label}
           </Text>
-        </BetterTooltip>
-        <Badge variant="light" color={color} size="sm">
+        </Tooltip>
+        <Badge variant="light" tone={tone} size="sm">
           {safeValue}/{safeMax}
         </Badge>
       </Group>
       <Slider
         size="sm"
-        color={color}
+        color={`var(--tone-${tone})`}
         min={0}
         max={safeMax}
         value={safeValue}
@@ -217,14 +223,14 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             >
               Zasoby
             </Text>
-            <ActionIcon
+            <IconButton
               size="sm"
               variant="subtle"
-              aria-label="Edytuj maksymalne wartości zasobów"
+              tooltip="Edytuj maksymalne wartości zasobów"
               onClick={openEditModal}
             >
               <Pencil size={14} />
-            </ActionIcon>
+            </IconButton>
           </Group>
           <Button
             size="compact-xs"
@@ -241,7 +247,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           tooltip={GAME_TOOLTIPS.zycie}
           value={health.current}
           max={health.max}
-          color="red"
+          tone="danger"
           onChange={(value) => updateResource("health", { current: value })}
         />
         {health.current <= 0 ? (
@@ -266,7 +272,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           tooltip={energyTooltip}
           value={energy.current}
           max={energy.max}
-          color="blue"
+          tone="info"
           onChange={(value) => updateResource("energy", { current: value })}
         />
 
@@ -275,7 +281,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           tooltip={GAME_TOOLTIPS.kondycja}
           value={stamina.current}
           max={stamina.max}
-          color="yellow"
+          tone="warning"
           onChange={(value) => updateResource("stamina", { current: value })}
         />
 
@@ -285,14 +291,14 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               <Text size="xs" fw={700} tt="uppercase" c="muted">
                 {other.name}
               </Text>
-              <Badge variant="light" color="grape" size="sm">
+              <Badge variant="light" tone="magic" size="sm">
                 {Math.max(0, Math.floor(other.current))}/
                 {Math.max(1, Math.floor(other.max))}
               </Badge>
             </Group>
             <Slider
               size="sm"
-              color="grape"
+              color="var(--tone-magic)"
               min={0}
               max={Math.max(1, Math.floor(other.max))}
               value={Math.min(
@@ -310,11 +316,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <NumberInput
               size="xs"
               label={
-                <BetterTooltip
-                  label={GAME_TOOLTIPS.punktyPrzygotowania}
-                  multiline
-                  maw={460}
-                >
+                <Tooltip label={GAME_TOOLTIPS.punktyPrzygotowania} width={460}>
                   <Text
                     span
                     size="xs"
@@ -325,7 +327,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                   >
                     Przygotowanie
                   </Text>
-                </BetterTooltip>
+                </Tooltip>
               }
               value={preparationPoints}
               min={0}
@@ -343,10 +345,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               size="xs"
               label={
                 <Group gap={4} wrap="nowrap" align="center">
-                  <BetterTooltip
+                  <Tooltip
                     label={GAME_TOOLTIPS.punktyPrzeznaczenia}
-                    multiline
-                    maw={460}
+                    width={460}
                   >
                     <Text
                       span
@@ -358,17 +359,16 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                     >
                       Przeznaczenie
                     </Text>
-                  </BetterTooltip>
-                  <BetterTooltip label="Edytuj maksymalną wartość Przeznaczenia">
-                    <ActionIcon
-                      size="xs"
-                      variant="subtle"
-                      aria-label="Edytuj maksymalne Przeznaczenie"
-                      onClick={openEditModal}
-                    >
-                      <Pencil size={12} />
-                    </ActionIcon>
-                  </BetterTooltip>
+                  </Tooltip>
+                  <IconButton
+                    size="xs"
+                    variant="subtle"
+                    aria-label="Edytuj maksymalne Przeznaczenie"
+                    onClick={openEditModal}
+                    tooltip="Edytuj maksymalną wartość Przeznaczenia"
+                  >
+                    <Pencil size={12} />
+                  </IconButton>
                 </Group>
               }
               value={destinyPoints}
@@ -387,10 +387,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               <NumberInput
                 size="xs"
                 label={
-                  <BetterTooltip
+                  <Tooltip
                     label={GAME_TOOLTIPS.punktyPrzygotowaniaAlchemia}
-                    multiline
-                    maw={460}
+                    width={460}
                   >
                     <Text
                       span
@@ -402,7 +401,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                     >
                       Przygotowanie (Alchemia)
                     </Text>
-                  </BetterTooltip>
+                  </Tooltip>
                 }
                 value={alchemyPreparationPoints}
                 min={0}

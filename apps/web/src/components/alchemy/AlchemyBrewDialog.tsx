@@ -3,8 +3,8 @@ import {
   ALCHEMY_RECIPES_BY_ID,
 } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Stack, Text } from "@/ui";
-import { Button, Modal, NumberInput } from "@mantine/core";
+import { Button, Group, Stack, Text } from "@/ui";
+import { Modal, NumberInput } from "@mantine/core";
 import { useEffect, useMemo, useState } from "react";
 
 interface AlchemyBrewDialogProps {

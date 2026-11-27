@@ -16,8 +16,7 @@ import {
   type Characteristic,
   isClassId,
 } from "@/types/enums";
-import { Text, type Tone } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
+import { Text, type Tone, Tooltip } from "@/ui";
 import { memo } from "react";
 
 interface ShortcutAwareTextProps {
@@ -91,7 +90,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
         : (segment.numerator / denominator) * details.value;
       const floored = Math.floor(rawValue);
       return (
-        <BetterTooltip
+        <Tooltip
           key={`fraction-${segment.token}-${index}`}
           label={
             isInvalidFraction
@@ -107,7 +106,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
           >
             {segment.value}
           </Text>
-        </BetterTooltip>
+        </Tooltip>
       );
     }
 
@@ -115,7 +114,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
     const details = getTokenDetails(token);
     if (token === "UM") {
       return (
-        <BetterTooltip
+        <Tooltip
           key={`${token}-${index}`}
           label={`${details.label}: ${details.value.toFixed(1)}%`}
         >
@@ -127,7 +126,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
           >
             {token}
           </Text>
-        </BetterTooltip>
+        </Tooltip>
       );
     }
     if (isAdvancedShortcutToken(token)) {
@@ -136,10 +135,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
       const rank = getSkillRankByName(skills, skillName);
       const bonus = reference ? getSkillBonusForRank(reference, rank) : 0;
       return (
-        <BetterTooltip
-          key={`${token}-${index}`}
-          label={`${skillName}: ${bonus}`}
-        >
+        <Tooltip key={`${token}-${index}`} label={`${skillName}: ${bonus}`}>
           <Text
             span
             fw={700}
@@ -148,13 +144,13 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
           >
             {token}
           </Text>
-        </BetterTooltip>
+        </Tooltip>
       );
     }
 
     const characteristic = token as Characteristic;
     return (
-      <BetterTooltip
+      <Tooltip
         key={`${characteristic}-${index}`}
         label={`${details.label}: ${details.value}`}
       >
@@ -166,7 +162,7 @@ export const ShortcutAwareText = memo(function ShortcutAwareText({
         >
           {characteristic}
         </Text>
-      </BetterTooltip>
+      </Tooltip>
     );
   });
 });

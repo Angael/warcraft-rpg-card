@@ -1,7 +1,6 @@
 import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Stack, Text } from "@/ui";
-import { Badge, Button } from "@mantine/core";
+import { Badge, Button, Group, Stack, Text } from "@/ui";
 import classes from "./HerbalismHelperPanel.module.css";
 
 const QUESTS = Object.values(ALCHEMY_QUESTS_BY_ID);
@@ -33,7 +32,7 @@ export function QuestsTab() {
               <Button
                 size="xs"
                 variant={completed ? "filled" : "default"}
-                color={completed ? "teal" : "gray"}
+                tone={completed ? "success" : "neutral"}
                 onClick={() => setQuestCompleted(quest.id, !completed)}
               >
                 {completed ? "Ukończone" : "Oznacz jako ukończone"}
@@ -41,7 +40,7 @@ export function QuestsTab() {
             </Group>
 
             {isUnlockedPerk ? (
-              <Badge size="sm" color="teal" variant="light">
+              <Badge size="sm" tone="success" variant="light">
                 Perk aktywny
               </Badge>
             ) : null}

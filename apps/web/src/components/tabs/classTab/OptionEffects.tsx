@@ -3,8 +3,7 @@ import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { PathDecisionOption } from "@/types/classProgression";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
-import { Group, Stack, Text } from "@/ui";
-import { Badge, HoverCard } from "@mantine/core";
+import { Badge, Group, Stack, Text, Tooltip } from "@/ui";
 
 export const statLabel = (stat: string, bonus: number): string => {
   const sign = bonus >= 0 ? "+" : "";
@@ -61,41 +60,34 @@ export const AbilityHoverCard = ({
   const description = catalogEntry?.description ?? "";
 
   return (
-    <HoverCard width={360} shadow="md">
-      <HoverCard.Target>
-        <Text
+    <Tooltip
+      size="md"
+      kicker="Zdolność"
+      title={ability.name}
+      aside={
+        <Badge
           size="xs"
-          c="muted"
-          td="underline"
-          style={{
-            marginRight: "auto",
-            cursor: "help",
-            textDecorationStyle: "dotted",
-          }}
+          variant="light"
+          tone={ability.isPassive ? "info" : "success"}
         >
-          • Zdolność: {ability.name}
-        </Text>
-      </HoverCard.Target>
-      <HoverCard.Dropdown>
-        <Stack gap={4}>
-          <Group gap={6}>
-            <Text size="sm" fw={700}>
-              {ability.name}
-            </Text>
-            <Badge
-              size="xs"
-              variant="light"
-              color={ability.isPassive ? "blue" : "teal"}
-            >
-              {ability.isPassive ? "Pasywna" : "Aktywna"}
-            </Badge>
-          </Group>
-          <Text size="xs" style={{ whiteSpace: "pre-wrap" }}>
-            {description || "Brak opisu."}
-          </Text>
-        </Stack>
-      </HoverCard.Dropdown>
-    </HoverCard>
+          {ability.isPassive ? "Pasywna" : "Aktywna"}
+        </Badge>
+      }
+      label={description || "Brak opisu."}
+    >
+      <Text
+        size="xs"
+        c="muted"
+        td="underline"
+        style={{
+          marginRight: "auto",
+          cursor: "help",
+          textDecorationStyle: "dotted",
+        }}
+      >
+        • Zdolność: {ability.name}
+      </Text>
+    </Tooltip>
   );
 };
 
@@ -107,7 +99,7 @@ export const OptionBadges = ({ option }: { option: PathDecisionOption }) => {
   return (
     <Group gap={6}>
       {hasAbilityGrant ? (
-        <Badge size="xs" color="blue" variant="light">
+        <Badge size="xs" tone="info" variant="light">
           Zdolność
         </Badge>
       ) : null}

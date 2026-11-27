@@ -39,8 +39,8 @@ import type {
   PendingPathDecision,
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Stack, Text, Tooltip, UiTile } from "@/ui";
-import { Badge, Grid } from "@mantine/core";
+import { Badge, Stack, Text, Tooltip, UiTile } from "@/ui";
+import { Grid } from "@mantine/core";
 import {
   ArrowBigRightDash,
   CircleHelp,
@@ -475,11 +475,11 @@ export function ClassTab() {
         titleIcon={<GitBranchPlus size={18} />}
         rightSection={
           character.pendingPathDecisions.length > 0 ? (
-            <Badge color="yellow" variant="light">
+            <Badge tone="warning" variant="light">
               Nierozstrzygnięte: {character.pendingPathDecisions.length}
             </Badge>
           ) : (
-            <Badge color="teal" variant="light">
+            <Badge tone="success" variant="light">
               Wszystkie decyzje uzupełnione
             </Badge>
           )

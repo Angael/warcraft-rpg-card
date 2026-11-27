@@ -15,16 +15,8 @@ import {
   pruneTalentDecisionsAboveLevel,
 } from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Stack, Text, UiTile } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
-import {
-  Alert,
-  Badge,
-  Button,
-  Modal,
-  NumberInput,
-  Progress,
-} from "@mantine/core";
+import { Badge, Button, Group, Stack, Text, Tooltip, UiTile } from "@/ui";
+import { Alert, Modal, NumberInput, Progress } from "@mantine/core";
 import { Hourglass } from "lucide-react";
 import { memo, useState } from "react";
 
@@ -221,15 +213,14 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
               <Text fw={700}>Poziom {experience.level}</Text>
               <Text size="sm" c="muted">
                 &middot; Wsp.:{" "}
-                <BetterTooltip
+                <Tooltip
                   label={GAME_TOOLTIPS.wspolczynnikDoswiadczenia}
-                  multiline
-                  maw={460}
+                  width={460}
                 >
                   <Text span style={{ cursor: "help" }}>
                     {expCoefficient}%
                   </Text>
-                </BetterTooltip>
+                </Tooltip>
               </Text>
             </Group>
             <Group gap="xs">
@@ -320,7 +311,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
               Po mnożniku: {addModalEffectiveXP} PD
             </Text>
             {addModalLevelsGained > 0 ? (
-              <Badge variant="filled" color="green">
+              <Badge variant="filled" tone="success">
                 +{addModalLevelsGained} poziom
                 {addModalLevelsGained === 1 ? "" : "y"}
               </Badge>

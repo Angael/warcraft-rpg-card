@@ -1,10 +1,10 @@
-import { Group, Text } from "@/ui";
+import { Card, Group, Text } from "@/ui";
 /**
  * Why: keep the success-level calculator isolated from the floating panel shell.
  * Use from: FloatingHelpers accordion content.
  * Keep out: panel visibility and unrelated helper utilities.
  */
-import { NumberInput, Paper } from "@mantine/core";
+import { NumberInput } from "@mantine/core";
 import { useState } from "react";
 import classes from "./FloatingHelpers.module.css";
 
@@ -58,7 +58,12 @@ export function SuccessLevelsHelper() {
         />
       </Group>
 
-      <Paper radius="md" px="sm" py={8} className={classes.result}>
+      <Card
+        surface="inset"
+        padding="8px var(--sp-sm)"
+        className={classes.result}
+        withBorder={false}
+      >
         {outcome ? (
           <Group justify="space-between" gap="xs" wrap="wrap">
             <Text size="sm" c="muted">
@@ -73,7 +78,7 @@ export function SuccessLevelsHelper() {
             Uzupelnij oba pola liczbami.
           </Text>
         )}
-      </Paper>
+      </Card>
     </div>
   );
 }

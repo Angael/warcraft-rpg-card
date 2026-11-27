@@ -20,9 +20,8 @@ import {
   CHARACTERISTIC_NAMES,
   type ClassPathId,
 } from "@/types/enums";
-import { Box, Group, Stack, Text } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
-import { Alert, Badge, Button, Paper, Radio, Select } from "@mantine/core";
+import { Badge, Box, Button, Card, Group, Stack, Text, Tooltip } from "@/ui";
+import { Alert, Radio, Select } from "@mantine/core";
 import { memo } from "react";
 import { WizardStepHeader } from "./WizardStepHeader";
 import { WizardSummaryStep } from "./WizardSummaryStep";
@@ -55,7 +54,7 @@ function BonusPreview({
   if (!hasContent) return null;
 
   return (
-    <Paper p="sm" withBorder>
+    <Card surface="inset" padding="sm">
       <Text style={{ marginBottom: 4 }} size="sm" fw={600}>
         {label}
       </Text>
@@ -66,7 +65,7 @@ function BonusPreview({
             return (
               <Badge
                 key={stat}
-                color={val > 0 ? "blue" : "red"}
+                tone={val > 0 ? "info" : "danger"}
                 variant="light"
                 size="sm"
               >
@@ -81,7 +80,7 @@ function BonusPreview({
           {skills.map((sg) => (
             <Badge
               key={`${sg.skillKey}:${sg.rank}`}
-              color="teal"
+              tone="success"
               variant="light"
               size="sm"
             >
@@ -93,13 +92,13 @@ function BonusPreview({
       {abilities.length > 0 ? (
         <Group gap={6}>
           {abilities.map((a) => (
-            <Badge key={a.name} color="grape" variant="light" size="sm">
+            <Badge key={a.name} tone="magic" variant="light" size="sm">
               {a.name} ({a.isPassive ? "pasywna" : "aktywna"})
             </Badge>
           ))}
         </Group>
       ) : null}
-    </Paper>
+    </Card>
   );
 }
 
@@ -418,39 +417,39 @@ export const WizardStepContent = memo(function WizardStepContent({
                 }))}
               />
               {classStartingData.choiceStats ? (
-                <Paper p="sm" withBorder>
+                <Card surface="inset" padding="sm">
                   <ClassStatChoice
                     choiceStats={classStartingData.choiceStats}
                     chosenStat={chosenStat}
                     setChosenStat={setChosenStat}
                   />
-                </Paper>
+                </Card>
               ) : null}
               {classStarterAbilities.choiceGroup.length > 0 ? (
-                <Paper p="sm" withBorder>
+                <Card surface="inset" padding="sm">
                   <ClassAbilityChoice
                     choiceGroup={classStarterAbilities.choiceGroup}
                     chosenAbilityId={chosenAbilityId}
                     setChosenAbilityId={setChosenAbilityId}
                   />
-                </Paper>
+                </Card>
               ) : null}
               {classStartingData.advancedSkillChoice ? (
-                <Paper p="sm" withBorder>
+                <Card surface="inset" padding="sm">
                   <ClassAdvancedSkillChoice
                     advancedSkillChoice={classStartingData.advancedSkillChoice}
                     advancedChoiceIdx={advancedChoiceIdx}
                     setAdvancedChoiceIdx={setAdvancedChoiceIdx}
                   />
-                </Paper>
+                </Card>
               ) : null}
               {classStartingData.freePUBasic > 0 ? (
-                <Paper p="sm" withBorder>
+                <Card surface="inset" padding="sm">
                   <Group gap="xs">
                     <Text size="sm" fw={500}>
                       Darmowe PU na umiejętności podstawowe:
                     </Text>
-                    <Badge color="blue" size="lg">
+                    <Badge tone="info" variant="filled" size="lg">
                       +{classStartingData.freePUBasic} PU
                     </Badge>
                   </Group>
@@ -458,7 +457,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                     Wydaj je ręcznie w zakładce Umiejętności po utworzeniu
                     postaci.
                   </Text>
-                </Paper>
+                </Card>
               ) : null}
             </>
           ) : null}
@@ -495,7 +494,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                   poziomie 1.
                 </Text>
               ) : level1PathDecision ? (
-                <Paper p="sm" withBorder>
+                <Card surface="inset" padding="sm">
                   <Stack gap="xs">
                     <Text size="sm" fw={600}>
                       {hasChoiceAtLevel1
@@ -515,7 +514,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                       ))}
                     </Stack>
                   </Stack>
-                </Paper>
+                </Card>
               ) : (
                 <Text size="xs" c="muted">
                   Ta ścieżka nie ma osobnych bonusów lub wyborów na poziomie 1.
@@ -549,19 +548,18 @@ export const WizardStepContent = memo(function WizardStepContent({
           </Text>
           <Text fw={600}>14, 16, 18, 18, 20, 20, 22, 22, 24</Text>
 
-          <Paper p="sm" withBorder>
+          <Card surface="inset" padding="sm">
             <Stack gap="xs">
               {CHARACTERISTICS.map((characteristic) => (
                 <Group key={characteristic} justify="space-between" grow>
-                  <BetterTooltip
+                  <Tooltip
                     label={CHARACTERISTIC_TOOLTIPS[characteristic]}
-                    multiline
-                    maw={460}
+                    width={460}
                   >
                     <Text size="sm" fw={500} style={{ cursor: "help" }}>
                       {characteristic} ({CHARACTERISTIC_NAMES[characteristic]})
                     </Text>
-                  </BetterTooltip>
+                  </Tooltip>
                   <Select
                     placeholder="Wybierz"
                     data={getBaseValueOptions(characteristic)}
@@ -580,7 +578,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                 </Group>
               ))}
             </Stack>
-          </Paper>
+          </Card>
         </Stack>
       ) : null}
 
@@ -616,7 +614,7 @@ export const WizardStepContent = memo(function WizardStepContent({
             Dalej
           </Button>
         ) : (
-          <Button onClick={handleCreate} color="green" size="md">
+          <Button onClick={handleCreate} tone="success" size="md">
             Utwórz postać
           </Button>
         )}

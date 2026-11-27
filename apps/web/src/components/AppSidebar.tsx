@@ -12,9 +12,7 @@ import { createCharacterNote } from "@/types/character";
  * Character identity, switching and account actions live in the top bar chip and on `/`.
  * Use in: SheetView.
  */
-import { Stack, Text, UiTile } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
-import { ActionIcon, Button, UnstyledButton } from "@mantine/core";
+import { Button, IconButton, PlainButton, Stack, Text, UiTile } from "@/ui";
 import { Flame, NotebookText, Pencil, Swords } from "lucide-react";
 import { useMemo } from "react";
 import classes from "./AppSidebar.module.css";
@@ -127,17 +125,16 @@ export function AppSidebar({
               titleIcon={<NotebookText size={16} />}
               titleProps={{ order: 4 }}
               rightSection={
-                <BetterTooltip label="Notatka na dziś">
-                  <ActionIcon
-                    size="sm"
-                    variant="subtle"
-                    color="orange"
-                    aria-label="Utwórz lub otwórz dzisiejszą notatkę"
-                    onClick={handleOpenTodayNote}
-                  >
-                    <Pencil size={14} />
-                  </ActionIcon>
-                </BetterTooltip>
+                <IconButton
+                  size="sm"
+                  variant="subtle"
+                  tone="accent"
+                  aria-label="Utwórz lub otwórz dzisiejszą notatkę"
+                  onClick={handleOpenTodayNote}
+                  tooltip="Notatka na dziś"
+                >
+                  <Pencil size={14} />
+                </IconButton>
               }
             >
               {latestNotes.length === 0 ? (
@@ -147,7 +144,7 @@ export function AppSidebar({
               ) : (
                 <Stack gap={8}>
                   {latestNotes.map((note) => (
-                    <UnstyledButton
+                    <PlainButton
                       key={note.id}
                       className={classes.noteChip}
                       type="button"
@@ -162,7 +159,7 @@ export function AppSidebar({
                             "Brak treści notatki."}
                         </Text>
                       </Stack>
-                    </UnstyledButton>
+                    </PlainButton>
                   ))}
                 </Stack>
               )}

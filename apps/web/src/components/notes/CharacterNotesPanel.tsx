@@ -7,15 +7,17 @@ import {
 } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
-import { Stack, Text, UiTile } from "@/ui";
 import {
-  ActionIcon,
   Badge,
   Button,
   Card,
+  IconButton,
   SimpleGrid,
-  TextInput,
-} from "@mantine/core";
+  Stack,
+  Text,
+  UiTile,
+} from "@/ui";
+import { TextInput } from "@mantine/core";
 import { Plus, ScrollText, Search, Trash2 } from "lucide-react";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./CharacterNotesPanel.module.css";
@@ -82,21 +84,21 @@ export function CharacterNotesPanel() {
             </Text>
           ) : (
             <SimpleGrid
-              cols={{ base: 1, sm: 2, xl: 3 }}
+              minColWidth={280}
               spacing="md"
               className={classes.notesGrid}
             >
               {filteredNotes.map((note) => (
                 <Card
+                  surface="inset"
                   key={note.id}
-                  withBorder
                   className={classes.noteCard}
                   onClick={() => openNoteEditor(note.id)}
                 >
-                  <ActionIcon
+                  <IconButton
                     variant="subtle"
-                    color="red"
-                    aria-label="Usuń notatkę"
+                    tone="danger"
+                    tooltip="Usuń notatkę"
                     className={classes.deleteButton}
                     onClick={(event) => {
                       event.stopPropagation();
@@ -104,7 +106,7 @@ export function CharacterNotesPanel() {
                     }}
                   >
                     <Trash2 size={15} />
-                  </ActionIcon>
+                  </IconButton>
                   <Stack gap="sm" className={classes.noteSurface}>
                     <Text className={classes.noteTitle} lineClamp={2}>
                       {note.title || "Bez tytułu"}

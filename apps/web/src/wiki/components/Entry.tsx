@@ -7,7 +7,7 @@
  * Use in: wiki pages, QuickFindDialog, HoverPreviewLayer.
  * Keep out: data loading (use useHandbook) and page layout.
  */
-import { Badge, type MantineColor } from "@mantine/core";
+import { Badge, type Tone } from "@/ui";
 import {
   type HandbookEntry,
   type LabeledFields,
@@ -248,32 +248,31 @@ export function fieldsOf(e: HandbookEntry): LabeledFields | undefined {
   return undefined;
 }
 
-const KIND_COLOR: Partial<Record<HandbookEntry["kind"], MantineColor>> = {
-  ability: "blue",
-  talent: "indigo",
-  pathOption: "indigo",
-  keyword: "yellow",
-  rule: "yellow",
-  skill: "teal",
-  creature: "red",
-  recipe: "grape",
-  ingredient: "grape",
-  item: "cyan",
-  race: "orange",
-  origin: "orange",
-  class: "orange",
-  classPath: "orange",
-  table: "gray",
+const KIND_COLOR: Partial<Record<HandbookEntry["kind"], Tone>> = {
+  ability: "info",
+  talent: "info",
+  pathOption: "info",
+  keyword: "warning",
+  rule: "warning",
+  skill: "success",
+  creature: "danger",
+  recipe: "magic",
+  ingredient: "magic",
+  item: "info",
+  race: "accent",
+  origin: "accent",
+  class: "accent",
+  classPath: "accent",
+  table: "neutral",
 };
 
 export function KindBadge({ entry }: { entry: HandbookEntry }) {
   return (
     <Badge
-      tt="none"
+      uppercase={false}
       size="sm"
       variant="light"
-      radius="sm"
-      color={KIND_COLOR[entry.kind] ?? "gray"}
+      tone={KIND_COLOR[entry.kind] ?? "neutral"}
       className={s.kindBadge}
     >
       {KIND_SINGULAR[entry.kind]}
@@ -310,10 +309,11 @@ export function ActivationBadge({ value }: { value: string }) {
   return (
     <Badge
       size="sm"
-      radius="sm"
       variant={active ? "filled" : "light"}
-      color={active ? "orange" : value.startsWith("pasyw") ? "teal" : "gray"}
-      tt="none"
+      tone={
+        active ? "accent" : value.startsWith("pasyw") ? "success" : "neutral"
+      }
+      uppercase={false}
     >
       {value}
     </Badge>
@@ -340,12 +340,12 @@ export function EntryFacts({
         <ActivationBadge key={a} value={a} />
       ))}
       {circle ? (
-        <Badge size="sm" radius="sm" variant="outline" color="dark" tt="none">
+        <Badge size="sm" variant="outline" tone="neutral" uppercase={false}>
           Krąg {roman(circle)}
         </Badge>
       ) : null}
       {pu !== undefined ? (
-        <Badge size="sm" radius="sm" variant="light" color="yellow" tt="none">
+        <Badge size="sm" variant="light" tone="warning" uppercase={false}>
           {puLabel(pu)}
         </Badge>
       ) : null}

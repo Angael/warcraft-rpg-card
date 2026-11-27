@@ -7,16 +7,17 @@ import { RACE_NAME } from "@/data/races";
 import { getClassPathNameById } from "@/lib/classPathCatalog";
 import { getRaceOriginsById } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
-import { Box, Group, Stack, Text, UiTile } from "@/ui";
 import {
-  ActionIcon,
+  Box,
   Button,
-  Grid,
-  Modal,
-  TextInput,
-  Textarea,
-  UnstyledButton,
-} from "@mantine/core";
+  Group,
+  IconButton,
+  PlainButton,
+  Stack,
+  Text,
+  UiTile,
+} from "@/ui";
+import { Grid, Modal, TextInput, Textarea } from "@mantine/core";
 import { Edit3, Sparkles, UserRound } from "lucide-react";
 import { useState } from "react";
 import classes from "./InfoTab.module.css";
@@ -145,7 +146,7 @@ export function InfoTab() {
 
       <Grid gutter="md" align="start">
         <Grid.Col span={{ base: 12, sm: 4, md: 3, lg: 2 }}>
-          <UnstyledButton
+          <PlainButton
             type="button"
             onClick={openCharacterImageModal}
             className={classes.characterImageButton}
@@ -166,7 +167,7 @@ export function InfoTab() {
                 </span>
               </div>
             )}
-          </UnstyledButton>
+          </PlainButton>
         </Grid.Col>
 
         <Grid.Col span={{ base: 12, sm: 8, md: 9, lg: 10 }}>
@@ -175,14 +176,14 @@ export function InfoTab() {
             titleIcon={<UserRound size={18} />}
             collapsible={false}
             rightSection={
-              <ActionIcon
+              <IconButton
                 variant="subtle"
-                color="gray"
-                aria-label="Edytuj podstawowe informacje"
+                tone="neutral"
+                tooltip="Edytuj podstawowe informacje"
                 onClick={openIdentityModal}
               >
                 <Edit3 size={16} />
-              </ActionIcon>
+              </IconButton>
             }
             style={{ width: "100%" }}
           >

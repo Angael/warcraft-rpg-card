@@ -1,7 +1,7 @@
 import { useCharacterStore } from "@/store/characterStore";
 import type { ArmorPiece } from "@/types/schemas";
-import { Group, Stack, Text } from "@/ui";
-import { Badge, NumberInput, Table, TextInput } from "@mantine/core";
+import { Badge, Group, Stack, Text } from "@/ui";
+import { NumberInput, Table, TextInput } from "@mantine/core";
 import { memo, useEffect } from "react";
 
 const ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;
@@ -39,7 +39,7 @@ export const ArmorTable = memo(function ArmorTable() {
         <Text size="sm" fw={600}>
           Sloty pancerza
         </Text>
-        <Badge variant="light" color="blue" size="lg">
+        <Badge variant="light" tone="info" size="lg">
           Suma: {totalArmor}
         </Badge>
       </Group>

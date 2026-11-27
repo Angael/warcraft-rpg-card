@@ -14,8 +14,8 @@ import type {
   TalentDecisionRecord,
   TalentTier,
 } from "@/types/talentProgression";
-import { Group, Stack, Text } from "@/ui";
-import { Badge, Button, Card, Grid, Modal, Radio } from "@mantine/core";
+import { Badge, Button, Card, Group, Stack, Text } from "@/ui";
+import { Grid, Modal, Radio } from "@mantine/core";
 import { memo, useMemo, useState } from "react";
 
 const TALENT_LEVELS: readonly TalentTier[] = [5, 10, 15, 20, 25];
@@ -124,7 +124,7 @@ export const TalentsTable = memo(function TalentsTable() {
           if (!definition) {
             return (
               <Grid.Col key={tier} span={{ base: 12, md: 6 }}>
-                <Card withBorder padding="md">
+                <Card surface="inset" padding="md">
                   <Stack gap="sm">
                     <Text fw={700}>Talent {tier} lvl</Text>
                     <Text size="sm" c="muted">
@@ -150,7 +150,7 @@ export const TalentsTable = memo(function TalentsTable() {
 
           return (
             <Grid.Col key={tier} span={{ base: 12, md: 6 }}>
-              <Card withBorder padding="md">
+              <Card surface="inset" padding="md">
                 <Stack gap="sm">
                   <Group justify="space-between" align="flex-start">
                     <Stack gap={2}>
@@ -158,7 +158,7 @@ export const TalentsTable = memo(function TalentsTable() {
                       <Badge
                         size="sm"
                         variant="light"
-                        color={existingRecord ? "teal" : "yellow"}
+                        tone={existingRecord ? "success" : "warning"}
                       >
                         {existingRecord ? "Wybrano" : "Do wyboru"}
                       </Badge>
@@ -181,7 +181,7 @@ export const TalentsTable = memo(function TalentsTable() {
                         <Badge
                           size="xs"
                           variant="outline"
-                          color={option.isPassive ? "blue" : "teal"}
+                          tone={option.isPassive ? "info" : "success"}
                         >
                           {option.isPassive ? "Pasywna" : "Aktywna"}
                         </Badge>
@@ -231,7 +231,7 @@ export const TalentsTable = memo(function TalentsTable() {
             >
               <Stack gap="sm">
                 {modalState.decision.options.map((option) => (
-                  <Card key={option.optionId} withBorder padding="sm">
+                  <Card surface="inset" key={option.optionId} padding="sm">
                     <Stack gap={6}>
                       <Group justify="space-between" align="flex-start">
                         <Radio
@@ -242,7 +242,7 @@ export const TalentsTable = memo(function TalentsTable() {
                         <Badge
                           size="xs"
                           variant="outline"
-                          color={option.isPassive ? "blue" : "teal"}
+                          tone={option.isPassive ? "info" : "success"}
                         >
                           {option.isPassive ? "Pasywna" : "Aktywna"}
                         </Badge>

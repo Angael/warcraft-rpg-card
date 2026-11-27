@@ -1,8 +1,6 @@
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
-import { Group } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
-import { ActionIcon, Badge, Button } from "@mantine/core";
+import { Badge, Button, Group, IconButton, Tooltip } from "@/ui";
 import { BookCheck, BookX, Minus, Plus } from "lucide-react";
 import { useMemo } from "react";
 import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
@@ -42,7 +40,7 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
           <Badge
             size="sm"
             variant="light"
-            color="orange"
+            tone="accent"
             className={classes.inlinePuBadge}
           >
             {recipe.puCost} PU
@@ -52,25 +50,21 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
       headerAction={
         !isAlwaysKnown ? (
           <Group gap={6} align="end">
-            <BetterTooltip
-              events={{ hover: true, focus: true, touch: true }}
-              label={
+            <IconButton
+              variant={isKnown ? "filled" : "default"}
+              tone={isKnown ? "success" : "neutral"}
+              aria-label={
+                isKnown ? "Oznacz jako nieznaną" : "Oznacz jako znaną"
+              }
+              onClick={() => setRecipeKnown(recipe.id, !isKnown)}
+              tooltip={
                 isKnown
                   ? "Kliknij, aby oznaczyć jako nieznaną."
                   : "Kliknij, aby oznaczyć jako znaną."
               }
             >
-              <ActionIcon
-                variant={isKnown ? "filled" : "default"}
-                color={isKnown ? "teal" : "gray"}
-                aria-label={
-                  isKnown ? "Oznacz jako nieznaną" : "Oznacz jako znaną"
-                }
-                onClick={() => setRecipeKnown(recipe.id, !isKnown)}
-              >
-                {isKnown ? <BookCheck size={16} /> : <BookX size={16} />}
-              </ActionIcon>
-            </BetterTooltip>
+              {isKnown ? <BookCheck size={16} /> : <BookX size={16} />}
+            </IconButton>
           </Group>
         ) : null
       }
@@ -78,37 +72,33 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
       hasStock={hasPotionStock}
       stockActions={
         <>
-          <BetterTooltip label="Dodaj 1 miksturę do ekwipunku.">
-            <ActionIcon
-              variant="light"
-              color="teal"
-              size="lg"
-              radius="md"
-              aria-label={`Dodaj 1 miksturę: ${recipe.name}`}
-              onClick={() => setPotionStock(recipe.id, craftedCount + 1)}
-            >
-              <Plus size={18} />
-            </ActionIcon>
-          </BetterTooltip>
-          <BetterTooltip label="Odejmij 1 miksturę.">
-            <ActionIcon
-              variant="light"
-              color="orange"
-              size="lg"
-              radius="md"
-              disabled={!hasPotionStock}
-              aria-label={`Odejmij 1 miksturę: ${recipe.name}`}
-              onClick={() => setPotionStock(recipe.id, craftedCount - 1)}
-            >
-              <Minus size={18} />
-            </ActionIcon>
-          </BetterTooltip>
+          <IconButton
+            variant="light"
+            tone="success"
+            size="lg"
+            aria-label={`Dodaj 1 miksturę: ${recipe.name}`}
+            onClick={() => setPotionStock(recipe.id, craftedCount + 1)}
+            tooltip="Dodaj 1 miksturę do ekwipunku."
+          >
+            <Plus size={18} />
+          </IconButton>
+          <IconButton
+            variant="light"
+            tone="accent"
+            size="lg"
+            disabled={!hasPotionStock}
+            aria-label={`Odejmij 1 miksturę: ${recipe.name}`}
+            onClick={() => setPotionStock(recipe.id, craftedCount - 1)}
+            tooltip="Odejmij 1 miksturę."
+          >
+            <Minus size={18} />
+          </IconButton>
           {isKnown ? (
-            <BetterTooltip label="Otwórz okno warzenia. Tam ustawisz ilość, zobaczysz wymagane składniki i wykonasz warzenie.">
+            <Tooltip label="Otwórz okno warzenia. Tam ustawisz ilość, zobaczysz wymagane składniki i wykonasz warzenie.">
               <Button size="xs" onClick={() => onOpenBrew(recipe.id)}>
                 Uwarz
               </Button>
-            </BetterTooltip>
+            </Tooltip>
           ) : null}
         </>
       }

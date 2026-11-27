@@ -2,9 +2,7 @@ import { AbilityNote } from "@/components/abilities/AbilityNote";
 import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, Stack, Text, UiTile } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
-import { ActionIcon, Badge } from "@mantine/core";
+import { Badge, Group, IconButton, Stack, Text, Tooltip, UiTile } from "@/ui";
 import { Edit3, Pencil, Trash2 } from "lucide-react";
 import { startTransition, useCallback } from "react";
 
@@ -70,7 +68,7 @@ export function AbilityCard({
             <Text fw={700}>{ability.name || "Nowa zdolność"}</Text>
             <Badge
               variant="light"
-              color={ability.isPassive ? "grape" : "orange"}
+              tone={ability.isPassive ? "magic" : "accent"}
               size={isBattleVariant ? "sm" : "md"}
             >
               {ability.isPassive ? "Pasywna" : "Aktywna"}
@@ -78,37 +76,37 @@ export function AbilityCard({
             {ability.puCost ? (
               <Badge
                 variant="outline"
-                color={isBattleVariant ? "orange" : "blue"}
+                tone={isBattleVariant ? "accent" : "info"}
               >
                 {ability.puCost} PU
               </Badge>
             ) : null}
             {isModifiedOrCustom ? (
-              <BetterTooltip label={customTooltipLabel}>
+              <Tooltip label={customTooltipLabel}>
                 <Pencil size={14} />
-              </BetterTooltip>
+              </Tooltip>
             ) : null}
           </Group>
         </Stack>
         {showActions ? (
           <Group gap={4}>
             {onEdit ? (
-              <ActionIcon
+              <IconButton
                 variant="subtle"
-                aria-label="Edytuj zdolność"
+                tooltip="Edytuj zdolność"
                 onClick={handleEdit}
               >
                 <Edit3 size={16} />
-              </ActionIcon>
+              </IconButton>
             ) : null}
-            <ActionIcon
+            <IconButton
               variant="subtle"
-              color="red"
-              aria-label="Usuń zdolność"
+              tone="danger"
+              tooltip="Usuń zdolność"
               onClick={handleDelete}
             >
               <Trash2 size={16} />
-            </ActionIcon>
+            </IconButton>
           </Group>
         ) : null}
       </Group>

@@ -1,15 +1,8 @@
 import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
 import { getAbilityIdentityKey } from "@/domain/abilities/editor";
-import { Stack, Text } from "@/ui";
-import {
-  Badge,
-  CloseButton,
-  Paper,
-  ScrollArea,
-  Switch,
-  Tabs,
-  TextInput,
-} from "@mantine/core";
+import { Badge, Card, IconButton, Stack, Text } from "@/ui";
+import { ScrollArea, Switch, Tabs, TextInput } from "@mantine/core";
+import { X } from "lucide-react";
 import { memo } from "react";
 
 export interface AbilityBookCandidate {
@@ -45,9 +38,9 @@ const AbilityBookItem = memo(function AbilityBookItem({
   onSelect: () => void;
 }) {
   return (
-    <Paper
-      withBorder
-      p="md"
+    <Card
+      surface="inset"
+      padding="md"
       style={{
         opacity: isAlreadyAdded ? 0.45 : 1,
         cursor: isAlreadyAdded ? "not-allowed" : "pointer",
@@ -79,19 +72,22 @@ const AbilityBookItem = memo(function AbilityBookItem({
           )}
         </Text>
         <Stack gap={6}>
-          <Badge variant="light" color={candidate.isPassive ? "blue" : "teal"}>
+          <Badge
+            variant="light"
+            tone={candidate.isPassive ? "info" : "success"}
+          >
             {candidate.isPassive ? "Pasywna" : "Aktywna"}
           </Badge>
           <Badge variant="outline">{candidate.puCost ?? 0} PU</Badge>
           <Badge variant="light">{candidate.sourceLabel}</Badge>
           {isAlreadyAdded ? (
-            <Badge variant="filled" color="gray">
+            <Badge variant="filled" tone="neutral">
               Już dodana
             </Badge>
           ) : null}
         </Stack>
       </Stack>
-    </Paper>
+    </Card>
   );
 });
 
@@ -213,7 +209,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
   ) as Record<string, AbilityCircleGroup[]>;
 
   return (
-    <Paper withBorder p="sm">
+    <Card surface="inset" padding="sm">
       <Stack gap="sm">
         <Text fw={600}>Księga zdolności</Text>
         <TextInput
@@ -224,10 +220,13 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
           onChange={(event) => setBookQuery(event.currentTarget.value)}
           rightSection={
             bookQuery ? (
-              <CloseButton
-                aria-label="Wyczyść wyszukiwanie"
+              <IconButton
+                tooltip="Wyczyść wyszukiwanie"
+                size="sm"
                 onClick={() => setBookQuery("")}
-              />
+              >
+                <X size={14} />
+              </IconButton>
             ) : null
           }
         />
@@ -340,6 +339,6 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
           )}
         </ScrollArea>
       </Stack>
-    </Paper>
+    </Card>
   );
 });

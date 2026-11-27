@@ -7,16 +7,8 @@ import type {
   PendingPathDecision,
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Group, Stack, Text } from "@/ui";
-import {
-  Badge,
-  Button,
-  Card,
-  Checkbox,
-  Modal,
-  Radio,
-  Select,
-} from "@mantine/core";
+import { Badge, Button, Card, Group, Stack, Text } from "@/ui";
+import { Checkbox, Modal, Radio, Select } from "@mantine/core";
 
 interface PathDecisionModalProps {
   opened: boolean;
@@ -131,7 +123,11 @@ export const PathDecisionModal = ({
         {selectedOptions.map((option) => {
           if (!option.parameters || option.parameters.length === 0) return null;
           return (
-            <Card key={`params-${option.optionId}`} withBorder p="sm">
+            <Card
+              surface="inset"
+              key={`params-${option.optionId}`}
+              padding="sm"
+            >
               <Stack gap="xs">
                 <Text size="sm" fw={600}>
                   Parametry: {option.title}

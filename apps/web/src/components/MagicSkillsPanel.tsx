@@ -7,9 +7,16 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { isClassId } from "@/types/enums";
-import { Group, Stack, Text, TileValuePill, UiTile } from "@/ui";
-import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
-import { Badge, NumberInput } from "@mantine/core";
+import {
+  Badge,
+  Group,
+  Stack,
+  Text,
+  TileValuePill,
+  Tooltip,
+  UiTile,
+} from "@/ui";
+import { NumberInput } from "@mantine/core";
 import { WandSparkles } from "lucide-react";
 import { memo } from "react";
 
@@ -58,7 +65,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
           </Text>
           <Badge
             variant="light"
-            color="gray"
+            tone="neutral"
             size="lg"
             style={{ minWidth: 72 }}
           >
@@ -67,7 +74,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
         </Group>
 
         <Group gap="sm" wrap="nowrap" justify="space-between">
-          <BetterTooltip label={`Ranga SM: ${smRank} × 10`}>
+          <Tooltip label={`Ranga SM: ${smRank} × 10`}>
             <Text
               size="sm"
               c="muted"
@@ -75,10 +82,10 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
             >
               Sztuka Magiczna
             </Text>
-          </BetterTooltip>
+          </Tooltip>
           <Badge
             variant="light"
-            color="gray"
+            tone="neutral"
             size="lg"
             style={{ minWidth: 72 }}
           >
@@ -115,7 +122,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
           }}
         >
           <Group gap="sm" wrap="nowrap" justify="space-between">
-            <BetterTooltip label={GAME_TOOLTIPS.um} multiline maw={300}>
+            <Tooltip label={GAME_TOOLTIPS.um} width={300}>
               <Text
                 size="sm"
                 fw={700}
@@ -123,7 +130,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
               >
                 Umiejętności Magiczne
               </Text>
-            </BetterTooltip>
+            </Tooltip>
             <Text fw={800} style={{ minWidth: 80 }}>
               {umValue.toFixed(1)}%
             </Text>

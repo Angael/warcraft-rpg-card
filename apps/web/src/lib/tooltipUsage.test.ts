@@ -8,10 +8,6 @@ const SRC_DIR = join(process.cwd(), "src");
 // Mantine Tooltip/HoverCard are being phased out; hints use `Tooltip` from @/ui.
 const FORBIDDEN_IMPORT =
   /import\s*(?:type\s*)?\{[^}]*\b(?:Tooltip|HoverCard)\b[^}]*\}\s*from\s*"@mantine\/core"/;
-const ALLOWED = new Set([
-  "src/ui/legacy/BetterTooltip.tsx",
-  "src/components/tabs/classTab/OptionEffects.tsx",
-]);
 
 const collectSourceFiles = (dir: string): string[] => {
   const entries = readdirSync(dir).sort();
@@ -34,13 +30,11 @@ const collectSourceFiles = (dir: string): string[] => {
   return files;
 };
 
-describe("BetterTooltip usage guard", () => {
+describe("Tooltip usage guard", () => {
   it("rejects new Mantine Tooltip/HoverCard imports", () => {
     const failures = collectSourceFiles(SRC_DIR)
-      .filter(
-        (absolutePath) =>
-          !ALLOWED.has(relative(process.cwd(), absolutePath)) &&
-          FORBIDDEN_IMPORT.test(readFileSync(absolutePath, "utf8")),
+      .filter((absolutePath) =>
+        FORBIDDEN_IMPORT.test(readFileSync(absolutePath, "utf8")),
       )
       .map(
         (absolutePath) =>

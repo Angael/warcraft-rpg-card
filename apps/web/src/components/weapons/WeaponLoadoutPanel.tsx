@@ -1,16 +1,8 @@
 import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
-import { Group, Stack, Text } from "@/ui";
-import {
-  ActionIcon,
-  Button,
-  Modal,
-  NumberInput,
-  Select,
-  TextInput,
-  Textarea,
-} from "@mantine/core";
+import { Button, Group, IconButton, Stack, Text } from "@/ui";
+import { Modal, NumberInput, Select, TextInput, Textarea } from "@mantine/core";
 import {
   Bomb,
   BowArrow,
@@ -111,7 +103,7 @@ export function WeaponLoadoutPanel({
               key={`${entry.name}-${index}`}
               size="compact-sm"
               variant={index === activeWeaponIndex ? "filled" : "light"}
-              color={index === activeWeaponIndex ? "orange" : "gray"}
+              tone={index === activeWeaponIndex ? "accent" : "neutral"}
               onClick={() => setActiveWeaponIndex(index)}
             >
               {entry.name.trim() || `Broń ${index + 1}`}
@@ -150,21 +142,21 @@ export function WeaponLoadoutPanel({
 
             {!readOnly ? (
               <Group gap={4}>
-                <ActionIcon
+                <IconButton
                   variant="subtle"
-                  aria-label="Edytuj broń"
+                  tooltip="Edytuj broń"
                   onClick={() => openEditModal(activeWeaponIndex)}
                 >
                   <Pencil size={16} />
-                </ActionIcon>
-                <ActionIcon
+                </IconButton>
+                <IconButton
                   variant="subtle"
-                  color="red"
-                  aria-label="Usuń broń"
+                  tone="danger"
+                  tooltip="Usuń broń"
                   onClick={removeActiveWeapon}
                 >
                   <Trash2 size={16} />
-                </ActionIcon>
+                </IconButton>
               </Group>
             ) : null}
           </Group>
