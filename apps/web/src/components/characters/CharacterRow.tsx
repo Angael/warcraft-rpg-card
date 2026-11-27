@@ -5,6 +5,7 @@
  * Keep out: loading/import logic; callers pass `onSelect` / `onDelete`.
  */
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Text } from "@/components/ui/primitives";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import {
@@ -12,7 +13,6 @@ import {
   Avatar,
   Badge,
   Loader,
-  Text,
   UnstyledButton,
 } from "@mantine/core";
 import { Trash2 } from "lucide-react";

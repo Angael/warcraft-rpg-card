@@ -12,6 +12,12 @@
 - Race/origin/class/path immutable after creation; change requires reset/new character.
 - Existing localStorage chars migrated with `isCreated: true`.
 
+## UI (Mantine phase-out)
+- No new code can use Mantine; it's being phased out. Use `src/components/ui/primitives` (import from `@/components/ui/primitives`) and tokens in `src/styles/tokens.css`.
+- Touching a file that uses Mantine: prefer migrating what you touch to primitives.
+- Every new, reworked or redesigned component gets a story (`*.stories.tsx` next to it; Storybook: `pnpm storybook`). Story groups: `Foundations`, `Primitives`, `Overlays`, `Composites`, `Compare`.
+- Tooltips: only `Tooltip` from primitives (no Mantine Tooltip/HoverCard, no native `title=` hints).
+
 ## Canonical sources
 - Class paths: `src/data/paths/classPathData.ts`.
 - Grant ledger types: `src/types/grants/unified.ts`.

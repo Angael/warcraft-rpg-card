@@ -7,7 +7,8 @@
  * Keep out: generic kind browsing (WikiKindPage) and entry rendering (components/Entry).
  */
 import { PanelCard } from "@/components/ui/PanelCard";
-import { TextInput, Title } from "@mantine/core";
+import { Title } from "@/components/ui/primitives";
+import { TextInput } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { ArrowRight, Search } from "lucide-react";

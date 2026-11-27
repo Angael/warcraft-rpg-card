@@ -1,0 +1,56 @@
+.text {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: inherit;
+  overflow-wrap: break-word;
+}
+
+.inherit {
+  font: inherit;
+  line-height: inherit;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.2;
+}
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+}
+.h4 {
+  font-size: var(--fs-h4);
+  line-height: 1.35;
+}
+.h5 {
+  font-size: var(--fs-h5);
+  line-height: 1.4;
+}
+.h6 {
+  font-size: var(--fs-h6);
+  line-height: 1.45;
+}

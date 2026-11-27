@@ -1,5 +1,5 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { Stack, Text } from "@mantine/core";
+import { Stack, Text } from "@/components/ui/primitives";
 
 interface AlchemyDescriptionTextProps {
   text: string;

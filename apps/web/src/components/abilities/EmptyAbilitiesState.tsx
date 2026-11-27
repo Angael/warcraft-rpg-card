@@ -1,3 +1,4 @@
+import { Stack, Text } from "@/components/ui/primitives";
 import {
   getAbilityIdentityKey,
   toStoredAbility,
@@ -5,7 +6,7 @@ import {
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
-import { Button, Paper, Stack, Text } from "@mantine/core";
+import { Button, Paper } from "@mantine/core";
 import { memo, useMemo } from "react";
 
 export const EmptyAbilitiesState = memo(function EmptyAbilitiesState() {

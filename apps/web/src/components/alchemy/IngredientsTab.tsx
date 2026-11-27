@@ -1,8 +1,9 @@
 import { IngredientCard } from "@/components/alchemy/IngredientCard";
+import { Group, Stack } from "@/components/ui/primitives";
 import { ALCHEMY_INGREDIENTS } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
-import { Group, SegmentedControl, Stack, TextInput } from "@mantine/core";
+import { SegmentedControl, TextInput } from "@mantine/core";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 

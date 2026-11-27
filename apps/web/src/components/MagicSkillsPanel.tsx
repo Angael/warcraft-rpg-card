@@ -1,6 +1,7 @@
 import { UiTile } from "@/components/UiTile";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { TileValuePill } from "@/components/ui/TileValuePill";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import {
   CLASS_BUM_FORMULA_BY_CLASS_ID,
   calculateClassBUM,
@@ -10,7 +11,7 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { isClassId } from "@/types/enums";
-import { Badge, Group, NumberInput, Stack, Text } from "@mantine/core";
+import { Badge, NumberInput } from "@mantine/core";
 import { WandSparkles } from "lucide-react";
 import { memo } from "react";
 

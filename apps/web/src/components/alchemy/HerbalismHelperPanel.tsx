@@ -2,10 +2,11 @@ import { IngredientsTab } from "@/components/alchemy/IngredientsTab";
 import { QuestsTab } from "@/components/alchemy/QuestsTab";
 import { RecipesTab } from "@/components/alchemy/RecipesTab";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { hasFieldExperience } from "@/lib/alchemy/access";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, NumberInput, Stack, Tabs, Text } from "@mantine/core";
+import { NumberInput, Tabs } from "@mantine/core";
 import { FlaskConical, Info, Leaf, ScrollText } from "lucide-react";
 import classes from "./HerbalismHelperPanel.module.css";
 

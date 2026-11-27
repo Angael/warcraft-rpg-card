@@ -1,9 +1,10 @@
+import { Group, Text } from "@/components/ui/primitives";
 /**
  * Why: keep the success-level calculator isolated from the floating panel shell.
  * Use from: FloatingHelpers accordion content.
  * Keep out: panel visibility and unrelated helper utilities.
  */
-import { Group, NumberInput, Paper, Text } from "@mantine/core";
+import { NumberInput, Paper } from "@mantine/core";
 import { useState } from "react";
 import classes from "./FloatingHelpers.module.css";
 

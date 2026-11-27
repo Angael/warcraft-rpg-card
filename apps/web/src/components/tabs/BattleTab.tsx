@@ -8,6 +8,7 @@ import { AttackTile } from "@/components/stats/AttackTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { calculateSkillChance } from "@/lib/calculations";
@@ -22,10 +23,7 @@ import { CHARACTERISTICS } from "@/types/enums";
 import {
   CloseButton,
   Grid,
-  Group,
   ScrollArea,
-  Stack,
-  Text,
   TextInput,
   Textarea,
 } from "@mantine/core";

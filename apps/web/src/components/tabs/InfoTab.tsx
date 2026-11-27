@@ -3,6 +3,7 @@ import { UiTile } from "@/components/UiTile";
 import { MadnessInput } from "@/components/info/MadnessInput";
 import { ProfileDetailsTile } from "@/components/info/ProfileDetailsTile";
 import { CharacterNotesPanel } from "@/components/notes/CharacterNotesPanel";
+import { Box, Group, Stack, Text } from "@/components/ui/primitives";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { getClassPathNameById } from "@/lib/classPathCatalog";
@@ -10,13 +11,9 @@ import { getRaceOriginsById } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,
-  Box,
   Button,
   Grid,
-  Group,
   Modal,
-  Stack,
-  Text,
   TextInput,
   Textarea,
   UnstyledButton,

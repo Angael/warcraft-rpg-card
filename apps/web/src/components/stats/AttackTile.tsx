@@ -6,6 +6,7 @@
 import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Stack, Text } from "@/components/ui/primitives";
 import {
   calculateCriticalHitChance,
   calculateShotRange,
@@ -16,7 +17,7 @@ import {
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { SegmentedControl, Stack, Text } from "@mantine/core";
+import { SegmentedControl } from "@mantine/core";
 import { Sword } from "lucide-react";
 import { useState } from "react";
 

@@ -1,9 +1,10 @@
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { PathDecisionOption } from "@/types/classProgression";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
-import { Badge, Group, HoverCard, Stack, Text } from "@mantine/core";
+import { Badge, HoverCard } from "@mantine/core";
 
 export const statLabel = (stat: string, bonus: number): string => {
   const sign = bonus >= 0 ? "+" : "";

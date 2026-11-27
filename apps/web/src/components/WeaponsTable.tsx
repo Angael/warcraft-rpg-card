@@ -1,4 +1,5 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
+import { Divider, Group, Stack, Text } from "@/components/ui/primitives";
 import {
   calculateShotRange,
   calculateThrowRange,
@@ -11,15 +12,11 @@ import {
   ActionIcon,
   Button,
   Card,
-  Divider,
-  Group,
   Menu,
   Modal,
   NumberInput,
   Select,
   SimpleGrid,
-  Stack,
-  Text,
   TextInput,
   Textarea,
 } from "@mantine/core";

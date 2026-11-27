@@ -2,6 +2,7 @@ import { ArmorTable } from "@/components/ArmorTable";
 import { ItemsTable } from "@/components/ItemsTable";
 import { UiTile } from "@/components/UiTile";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import {
   calculateEncumbrance,
@@ -9,16 +10,7 @@ import {
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import {
-  Badge,
-  Button,
-  Grid,
-  Group,
-  Modal,
-  NumberInput,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { Badge, Button, Grid, Modal, NumberInput } from "@mantine/core";
 import { Backpack, Coins, Shield, Sword, Weight } from "lucide-react";
 import { useState } from "react";
 

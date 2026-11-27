@@ -3,7 +3,8 @@
  * Use in: wiki pages only.
  */
 import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
-import { Button, Text } from "@mantine/core";
+import { Text } from "@/components/ui/primitives";
+import { Button } from "@mantine/core";
 import { ChevronRight } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router";

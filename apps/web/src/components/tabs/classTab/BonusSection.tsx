@@ -2,9 +2,10 @@ import {
   AbilityHoverCard,
   statLabel,
 } from "@/components/tabs/classTab/OptionEffects";
+import { Stack, Text } from "@/components/ui/primitives";
 import type { SkillGrant } from "@/data/starting/classStartingData";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
-import { Card, Stack, Text } from "@mantine/core";
+import { Card } from "@mantine/core";
 
 export interface AbilityPreview {
   id?: string;

@@ -1,3 +1,4 @@
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
@@ -7,7 +8,7 @@ import type {
   AlchemyIngredientDefinition,
   AlchemyRecipeDefinition,
 } from "@/types/alchemy";
-import { ActionIcon, Group, Image, Stack, Text } from "@mantine/core";
+import { ActionIcon, Image } from "@mantine/core";
 import { Minus, Plus } from "lucide-react";
 import { memo, useMemo, useState } from "react";
 import classes from "./AlchemyInventoryList.module.css";
@@ -143,7 +144,7 @@ export function AlchemyInventoryList() {
           <div key={`${entry.kind}:${entry.id}`} className={classes.row}>
             <Text className={classes.count}>x{entry.count}</Text>
             <InventoryIcon name={entry.name} imageSrc={entry.imageSrc} />
-            <Text className={classes.name} truncate="end">
+            <Text className={classes.name} truncate>
               {entry.name}
             </Text>
             <Group className={classes.actions} wrap="nowrap">

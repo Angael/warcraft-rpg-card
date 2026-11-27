@@ -1,6 +1,6 @@
 /**
- * Why: one place for browser tab titles. `undefined` → bare "Warcraft RPG" (index), otherwise
- * "<page> - Warcraft RPG". Use in route-level components (AppFrame for sheet routes, wiki pages).
+ * Why: one place for browser tab titles: `undefined` → "Warcraft RPG", otherwise "<page> - Warcraft RPG".
+ * Use in: route-level components (AppFrame for sheet routes, wiki pages).
  */
 import { useEffect } from "react";
 

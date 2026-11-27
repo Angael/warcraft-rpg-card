@@ -1,4 +1,5 @@
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Text } from "@/components/ui/primitives";
 import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import {
   ADVANCED_SHORTCUT_NAMES,
@@ -17,7 +18,6 @@ import {
   type Characteristic,
   isClassId,
 } from "@/types/enums";
-import { Text } from "@mantine/core";
 import { memo } from "react";
 
 interface ShortcutAwareTextProps {

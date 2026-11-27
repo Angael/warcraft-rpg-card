@@ -1,6 +1,7 @@
 import { PanelCard } from "@/components/ui/PanelCard";
+import { Title } from "@/components/ui/primitives";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { Badge, Title } from "@mantine/core";
+import { Badge } from "@mantine/core";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useMemo } from "react";

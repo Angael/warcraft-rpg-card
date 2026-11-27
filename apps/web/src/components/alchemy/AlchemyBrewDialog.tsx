@@ -1,9 +1,10 @@
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
 } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
-import { Button, Group, Modal, NumberInput, Stack, Text } from "@mantine/core";
+import { Button, Modal, NumberInput } from "@mantine/core";
 import { useEffect, useMemo, useState } from "react";
 
 interface AlchemyBrewDialogProps {

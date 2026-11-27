@@ -3,6 +3,7 @@ import {
   type LegendGridRow,
   LegendInputGrid,
 } from "@/components/ui/LegendInputGrid";
+import { Stack, Text } from "@/components/ui/primitives";
 import { calculateSkillChance } from "@/lib/calculations";
 import {
   ADVANCED_SKILL_RANK_COSTS,
@@ -19,7 +20,6 @@ import {
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, Text } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { memo } from "react";
 

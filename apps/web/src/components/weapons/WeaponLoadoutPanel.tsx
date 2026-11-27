@@ -1,15 +1,13 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
 import {
   ActionIcon,
   Button,
-  Group,
   Modal,
   NumberInput,
   Select,
-  Stack,
-  Text,
   TextInput,
   Textarea,
 } from "@mantine/core";

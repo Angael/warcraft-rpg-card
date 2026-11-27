@@ -2,9 +2,10 @@ import { UiTile } from "@/components/UiTile";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
-import { ActionIcon, Badge, Group, Stack, Text } from "@mantine/core";
+import { ActionIcon, Badge } from "@mantine/core";
 import { Edit3, Pencil, Trash2 } from "lucide-react";
 import { startTransition, useCallback } from "react";
 

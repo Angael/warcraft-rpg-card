@@ -1,8 +1,9 @@
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Text } from "@/components/ui/primitives";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
-import { ActionIcon, Text } from "@mantine/core";
+import { ActionIcon } from "@mantine/core";
 import { Minus, Plus } from "lucide-react";
 import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
 import { AlchemyItemCard } from "./AlchemyItemCard";

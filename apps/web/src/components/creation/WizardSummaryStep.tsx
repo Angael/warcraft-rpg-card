@@ -1,3 +1,4 @@
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import type {
   RaceAbilityBook,
   RaceAbilityBookEntry,
@@ -12,7 +13,7 @@ import { statLabel } from "@/domain/character/creation";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Characteristic } from "@/types/enums";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Badge, Group, Paper, Stack, Text, TextInput } from "@mantine/core";
+import { Badge, Paper, TextInput } from "@mantine/core";
 import { memo } from "react";
 
 function BonusPreview({

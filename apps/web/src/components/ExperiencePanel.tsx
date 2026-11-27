@@ -1,6 +1,7 @@
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { UiTile } from "@/components/UiTile";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import {
   applyExperienceCoefficient,
   calculateExperienceCoefficient,
@@ -21,12 +22,9 @@ import {
   Alert,
   Badge,
   Button,
-  Group,
   Modal,
   NumberInput,
   Progress,
-  Stack,
-  Text,
 } from "@mantine/core";
 import { Hourglass } from "lucide-react";
 import { memo, useState } from "react";

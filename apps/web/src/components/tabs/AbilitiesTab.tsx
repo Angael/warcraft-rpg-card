@@ -3,9 +3,10 @@ import { MagicSkillsPanel } from "@/components/MagicSkillsPanel";
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { UiTile } from "@/components/UiTile";
 import { TileValuePill } from "@/components/ui/TileValuePill";
+import { Stack } from "@/components/ui/primitives";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
-import { Button, Stack } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { BookOpenCheck, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 

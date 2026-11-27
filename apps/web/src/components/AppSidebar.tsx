@@ -6,6 +6,7 @@
 import { UiTile } from "@/components/UiTile";
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Stack, Text } from "@/components/ui/primitives";
 import {
   NOTES_PANEL_ANCHOR_ID,
   getNoteExcerpt,
@@ -14,7 +15,7 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
 import { createCharacterNote } from "@/types/character";
-import { ActionIcon, Button, Stack, Text, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Button, UnstyledButton } from "@mantine/core";
 import { Flame, NotebookText, Pencil, Swords } from "lucide-react";
 import { useMemo } from "react";
 import classes from "./AppSidebar.module.css";

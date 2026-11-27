@@ -2,12 +2,13 @@ import {
   EffectsList,
   OptionBadges,
 } from "@/components/tabs/classTab/OptionEffects";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import type { ClassPathDecisionDefinition } from "@/data/paths/types";
 import type {
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
-import { Badge, Button, Card, Group, Stack, Text } from "@mantine/core";
+import { Badge, Button, Card } from "@mantine/core";
 
 interface ResolvedDecisionCardProps {
   decision: ClassPathDecisionDefinition;

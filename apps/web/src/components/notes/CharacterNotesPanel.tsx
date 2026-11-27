@@ -1,4 +1,5 @@
 import { UiTile } from "@/components/UiTile";
+import { Stack, Text } from "@/components/ui/primitives";
 import {
   NOTES_PANEL_ANCHOR_ID,
   filterNotes,
@@ -14,8 +15,6 @@ import {
   Button,
   Card,
   SimpleGrid,
-  Stack,
-  Text,
   TextInput,
 } from "@mantine/core";
 import { Plus, ScrollText, Search, Trash2 } from "lucide-react";

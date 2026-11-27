@@ -5,8 +5,8 @@
  */
 import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
+import { Stack, Text } from "@/components/ui/primitives";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { Stack, Text } from "@mantine/core";
 import { Hand, ShieldPlus, Sparkles } from "lucide-react";
 
 const OTHER_ACTIONS = [

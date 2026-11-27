@@ -1,9 +1,10 @@
+import { Group, Text } from "@/components/ui/primitives";
 /**
  * Why: keep quick arithmetic parsing and display local to the sum helper.
  * Use from: FloatingHelpers accordion content.
  * Keep out: parentheses, decimals, multiplication, division, percentages, and panel shell behavior.
  */
-import { Button, Group, Text, Textarea } from "@mantine/core";
+import { Button, Textarea } from "@mantine/core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import classes from "./FloatingHelpers.module.css";
 

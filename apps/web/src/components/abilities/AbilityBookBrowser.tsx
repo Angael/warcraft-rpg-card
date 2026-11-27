@@ -1,14 +1,13 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
+import { Stack, Text } from "@/components/ui/primitives";
 import { getAbilityIdentityKey } from "@/domain/abilities/editor";
 import {
   Badge,
   CloseButton,
   Paper,
   ScrollArea,
-  Stack,
   Switch,
   Tabs,
-  Text,
   TextInput,
 } from "@mantine/core";
 import { memo } from "react";

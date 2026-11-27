@@ -1,11 +1,11 @@
 import { PanelCard } from "@/components/ui/PanelCard";
+import { Title } from "@/components/ui/primitives";
 /**
  * Why: wiki landing: big quick-find entry, one tile per entry kind with counts, and the class → path,
  * race → origin and class → ability school trees (the most common ways players browse the handbook).
  * Use in: WikiRoutes (`/wiki`).
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { Title } from "@mantine/core";
 import { Link } from "react-router";
 import { EntryLink } from "../components/Entry";
 import { QuickFindTrigger } from "../components/QuickFind";

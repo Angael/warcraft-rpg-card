@@ -1,16 +1,14 @@
 import { UiTile } from "@/components/UiTile";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,
   Button,
   Grid,
-  Group,
   Modal,
   NumberInput,
   Select,
   SimpleGrid,
-  Stack,
-  Text,
   TextInput,
   Textarea,
 } from "@mantine/core";

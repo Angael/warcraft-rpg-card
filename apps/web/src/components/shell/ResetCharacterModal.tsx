@@ -5,8 +5,9 @@
  * Keep out: wizard logic.
  */
 import { analytics } from "@/analytics";
+import { Group, Text } from "@/components/ui/primitives";
 import { useCharacterStore } from "@/store/characterStore";
-import { Button, Group, Modal, Text } from "@mantine/core";
+import { Button, Modal } from "@mantine/core";
 import { useState } from "react";
 
 export function useResetCharacter(onAfterReset?: () => void) {

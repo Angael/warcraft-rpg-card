@@ -1,6 +1,7 @@
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Button, Group, Stack, Text } from "@mantine/core";
+import { Badge, Button } from "@mantine/core";
 import classes from "./HerbalismHelperPanel.module.css";
 
 const QUESTS = Object.values(ALCHEMY_QUESTS_BY_ID);

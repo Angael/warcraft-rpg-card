@@ -1,6 +1,7 @@
+import { Group, Text } from "@/components/ui/primitives";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Avatar, Button, Group, Loader, Menu, Text } from "@mantine/core";
+import { Avatar, Button, Loader, Menu } from "@mantine/core";
 import { LogIn, LogOut, User } from "lucide-react";
 
 export function AuthButton() {

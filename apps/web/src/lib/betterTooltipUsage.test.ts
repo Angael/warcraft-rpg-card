@@ -5,7 +5,13 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const SRC_DIR = join(process.cwd(), "src");
-const FORBIDDEN_TOOLTIP_TAG = `<${"Tooltip"}`;
+// Mantine Tooltip/HoverCard are being phased out; hints use `Tooltip` from @/components/ui/primitives.
+const FORBIDDEN_IMPORT =
+  /import\s*(?:type\s*)?\{[^}]*\b(?:Tooltip|HoverCard)\b[^}]*\}\s*from\s*"@mantine\/core"/;
+const ALLOWED = new Set([
+  "src/components/ui/BetterTooltip.tsx",
+  "src/components/tabs/classTab/OptionEffects.tsx",
+]);
 
 const collectSourceFiles = (dir: string): string[] => {
   const entries = readdirSync(dir).sort();
@@ -29,14 +35,16 @@ const collectSourceFiles = (dir: string): string[] => {
 };
 
 describe("BetterTooltip usage guard", () => {
-  it("rejects direct Tooltip JSX usage in source files", () => {
+  it("rejects new Mantine Tooltip/HoverCard imports", () => {
     const failures = collectSourceFiles(SRC_DIR)
-      .filter((absolutePath) =>
-        readFileSync(absolutePath, "utf8").includes(FORBIDDEN_TOOLTIP_TAG),
+      .filter(
+        (absolutePath) =>
+          !ALLOWED.has(relative(process.cwd(), absolutePath)) &&
+          FORBIDDEN_IMPORT.test(readFileSync(absolutePath, "utf8")),
       )
       .map(
         (absolutePath) =>
-          `${relative(process.cwd(), absolutePath)}: use BetterTooltip instead of Tooltip`,
+          `${relative(process.cwd(), absolutePath)}: use Tooltip from @/components/ui/primitives (no Mantine Tooltip/HoverCard)`,
       );
 
     expect(failures).toEqual([]);

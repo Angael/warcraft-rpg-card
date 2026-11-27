@@ -5,6 +5,7 @@ import {
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
 import { EmptyAbilitiesState } from "@/components/abilities/EmptyAbilitiesState";
+import { Stack, Text } from "@/components/ui/primitives";
 import {
   getNonStandardAbilityParts,
   isModifiedOrCustomAbility,
@@ -15,7 +16,6 @@ import {
   resolveAbility,
 } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, Text } from "@mantine/core";
 import { memo, useMemo, useState } from "react";
 
 const SOURCE_CATEGORY_ORDER: SourceCategory[] = [

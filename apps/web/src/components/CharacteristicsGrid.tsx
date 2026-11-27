@@ -3,11 +3,11 @@ import {
   type LegendGridRow,
   LegendInputGrid,
 } from "@/components/ui/LegendInputGrid";
+import { Stack, Text } from "@/components/ui/primitives";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
-import { Stack, Text } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 
 const COLUMNS: LegendGridColumn[] = [

@@ -1,14 +1,7 @@
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { useCharacterStore } from "@/store/characterStore";
 import type { ArmorPiece } from "@/types/schemas";
-import {
-  Badge,
-  Group,
-  NumberInput,
-  Stack,
-  Table,
-  Text,
-  TextInput,
-} from "@mantine/core";
+import { Badge, NumberInput, Table, TextInput } from "@mantine/core";
 import { memo, useEffect } from "react";
 
 const ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;

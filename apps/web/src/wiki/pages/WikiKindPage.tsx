@@ -1,3 +1,4 @@
+import { Title } from "@/components/ui/primitives";
 /**
  * Why: browse one entry kind (e.g. /wiki/zdolnosci), grouped by parent (school, class, race…) and, inside it,
  * by the entries' `group` sub-heading (keyword categories, creature sections), with an
@@ -7,7 +8,7 @@
  * Use in: WikiRoutes (`/wiki/:kindSlug`).
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { TextInput, Title } from "@mantine/core";
+import { TextInput } from "@mantine/core";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { Search } from "lucide-react";
 import {

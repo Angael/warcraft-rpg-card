@@ -2,6 +2,7 @@ import {
   EffectsList,
   OptionBadges,
 } from "@/components/tabs/classTab/OptionEffects";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import type {
   PathDecisionOption,
   PendingPathDecision,
@@ -12,12 +13,9 @@ import {
   Button,
   Card,
   Checkbox,
-  Group,
   Modal,
   Radio,
   Select,
-  Stack,
-  Text,
 } from "@mantine/core";
 
 interface PathDecisionModalProps {

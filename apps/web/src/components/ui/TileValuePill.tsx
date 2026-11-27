@@ -1,4 +1,4 @@
-import { Text } from "@mantine/core";
+import { Text } from "@/components/ui/primitives";
 import type { ReactNode } from "react";
 import classes from "./TileValuePill.module.css";
 

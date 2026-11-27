@@ -1,4 +1,5 @@
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Box, Group, Stack, Text } from "@/components/ui/primitives";
 import {
   type RaceAbilityBook,
   type RaceAbilityBookEntry,
@@ -21,18 +22,7 @@ import {
   CHARACTERISTIC_NAMES,
   type ClassPathId,
 } from "@/types/enums";
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Group,
-  Paper,
-  Radio,
-  Select,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { Alert, Badge, Button, Paper, Radio, Select } from "@mantine/core";
 import { memo } from "react";
 import { WizardStepHeader } from "./WizardStepHeader";
 import { WizardSummaryStep } from "./WizardSummaryStep";

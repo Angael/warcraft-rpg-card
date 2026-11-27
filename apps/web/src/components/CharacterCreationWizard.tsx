@@ -1,6 +1,7 @@
 import { analytics } from "@/analytics";
 import { UiTile } from "@/components/UiTile";
 import { WizardStepContent } from "@/components/creation/WizardStepContent";
+import { Stack } from "@/components/ui/primitives";
 import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import {
   getOriginStartingData,
@@ -42,7 +43,6 @@ import {
   isClassPathId,
   isRaceId,
 } from "@/types/enums";
-import { Stack } from "@mantine/core";
 import { memo, useCallback, useMemo, useState } from "react";
 
 interface CharacterCreationWizardProps {

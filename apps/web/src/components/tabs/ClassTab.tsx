@@ -6,6 +6,8 @@ import {
 } from "@/components/tabs/classTab/BonusSection";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { ResolvedDecisionCard } from "@/components/tabs/classTab/ResolvedDecisionCard";
+import { Stack, Text } from "@/components/ui/primitives";
+import { Tooltip } from "@/components/ui/primitives";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import type { SkillGrant } from "@/data/starting/classStartingData";
@@ -40,7 +42,7 @@ import type {
   PendingPathDecision,
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Badge, Grid, Stack, Text, Tooltip } from "@mantine/core";
+import { Badge, Grid } from "@mantine/core";
 import {
   ArrowBigRightDash,
   CircleHelp,
@@ -431,9 +433,7 @@ export function ClassTab() {
             </span>
           </span>
           <Tooltip
-            multiline
-            w={260}
-            withArrow
+            size="sm"
             label="Dodatkowe Punkty Umiejętności (PU) od klasy, które można wydać wyłącznie na umiejętności podstawowe. Rozdysponujesz je w zakładce Umiejętności."
           >
             <span className={`${classes.chip} ${classes.chipHelp}`}>

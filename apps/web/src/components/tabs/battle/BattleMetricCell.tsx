@@ -1,5 +1,6 @@
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Text, ThemeIcon } from "@mantine/core";
+import { Text } from "@/components/ui/primitives";
+import { ThemeIcon } from "@mantine/core";
 import { type ReactNode, memo } from "react";
 import classes from "../BattleTab.module.css";
 

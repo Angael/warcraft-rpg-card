@@ -1,13 +1,11 @@
 import { PanelCard } from "@/components/ui/PanelCard";
 import {
-  type CardProps,
-  Collapse,
   Group,
   Text,
   Title,
   type TitleProps,
-  UnstyledButton,
-} from "@mantine/core";
+} from "@/components/ui/primitives";
+import { type CardProps, Collapse, UnstyledButton } from "@mantine/core";
 import { ChevronDown } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import classes from "./UiTile.module.css";

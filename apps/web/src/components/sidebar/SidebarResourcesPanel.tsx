@@ -1,20 +1,17 @@
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Box, Group, Stack, Text } from "@/components/ui/primitives";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   ActionIcon,
   Badge,
-  Box,
   Button,
   Grid,
-  Group,
   Modal,
   NumberInput,
   Slider,
-  Stack,
   Switch,
-  Text,
   TextInput,
 } from "@mantine/core";
 import { Pencil, RotateCcw } from "lucide-react";

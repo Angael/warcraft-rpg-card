@@ -1,4 +1,4 @@
-import { Box, Group, Text } from "@mantine/core";
+import { Box, Group, Text } from "@/components/ui/primitives";
 import { memo } from "react";
 import classes from "../CharacterCreationWizard.module.css";
 

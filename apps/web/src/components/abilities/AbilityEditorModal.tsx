@@ -2,6 +2,7 @@ import {
   AbilityBookBrowser,
   type AbilityBookCandidate,
 } from "@/components/abilities/AbilityBookBrowser";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { CLASS_NAME } from "@/data/classes";
 import {
   type AbilityDraft,
@@ -22,12 +23,9 @@ import { useCharacterStore } from "@/store/characterStore";
 import { CLASS_ID, isAbilitySchoolId } from "@/types/enums";
 import {
   Button,
-  Group,
   Modal,
   NumberInput,
-  Stack,
   Switch,
-  Text,
   TextInput,
   Textarea,
 } from "@mantine/core";

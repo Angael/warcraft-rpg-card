@@ -1,4 +1,5 @@
-import { Button, CloseButton, Group, Paper, TextInput } from "@mantine/core";
+import { Group } from "@/components/ui/primitives";
+import { Button, CloseButton, Paper, TextInput } from "@mantine/core";
 import { memo } from "react";
 
 interface AbilitiesToolbarProps {

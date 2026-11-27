@@ -1,4 +1,5 @@
 import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { getMissingPathDecisionsUpToLevel } from "@/lib/classPathDecisions";
 import { getClassTalentDefinitions } from "@/lib/classTalentData";
 import {
@@ -14,17 +15,7 @@ import type {
   TalentDecisionRecord,
   TalentTier,
 } from "@/types/talentProgression";
-import {
-  Badge,
-  Button,
-  Card,
-  Grid,
-  Group,
-  Modal,
-  Radio,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { Badge, Button, Card, Grid, Modal, Radio } from "@mantine/core";
 import { memo, useMemo, useState } from "react";
 
 const TALENT_LEVELS: readonly TalentTier[] = [5, 10, 15, 20, 25];

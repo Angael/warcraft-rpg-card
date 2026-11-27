@@ -3,8 +3,9 @@
 // plus an extra d100 on madness tests per full 50 points. Display-only hints;
 // no rules are enforced here.
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Box, Group, Stack, Text } from "@/components/ui/primitives";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { Badge, Box, Group, NumberInput, Stack, Text } from "@mantine/core";
+import { Badge, NumberInput } from "@mantine/core";
 
 const BASE_INSANITY_THRESHOLD = 100;
 

@@ -5,9 +5,10 @@ import { UiTile } from "@/components/UiTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { RangeStatsTile } from "@/components/stats/RangeStatsTile";
+import { Stack } from "@/components/ui/primitives";
 import { getMaxRankForLevel } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Button, Grid, Stack, Switch } from "@mantine/core";
+import { Badge, Button, Grid, Switch } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   BookOpenCheck,

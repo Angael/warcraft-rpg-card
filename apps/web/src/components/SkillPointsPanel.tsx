@@ -1,4 +1,5 @@
 import { BetterTooltip } from "@/components/ui/BetterTooltip";
+import { Group, Stack, Text } from "@/components/ui/primitives";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -11,12 +12,9 @@ import {
   Button,
   Collapse,
   Grid,
-  Group,
   Paper,
   Progress,
   SimpleGrid,
-  Stack,
-  Text,
 } from "@mantine/core";
 import { memo, useMemo, useState } from "react";
 

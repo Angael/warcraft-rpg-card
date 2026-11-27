@@ -1,6 +1,7 @@
 import { AbilityCard } from "@/components/abilities/AbilityCard";
+import { Stack, Text } from "@/components/ui/primitives";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
-import { Grid, ScrollArea, Stack, Text } from "@mantine/core";
+import { Grid, ScrollArea } from "@mantine/core";
 import { memo } from "react";
 
 export interface AbilityListItem {
