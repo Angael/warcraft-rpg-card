@@ -1,10 +1,9 @@
-import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
-import { Stack } from "@/components/ui/primitives";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
+import { Stack, UiTile } from "@/ui";
 import { Grid } from "@mantine/core";
 import { Crosshair, Hand, Target } from "lucide-react";
 

@@ -1,8 +1,8 @@
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Box, Group, Stack, Text } from "@/components/ui/primitives";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
+import { Box, Group, Stack, Text } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import {
   ActionIcon,
   Badge,
@@ -40,13 +40,13 @@ function SidebarResourceSlider({
 
   return (
     <Box>
-      <Group justify="space-between" mb={6}>
+      <Group style={{ marginBottom: 6 }} justify="space-between">
         <BetterTooltip label={tooltip} multiline maw={460}>
           <Text
             size="xs"
             fw={700}
             tt="uppercase"
-            c="dimmed"
+            c="muted"
             style={{ cursor: "help" }}
           >
             {label}
@@ -212,7 +212,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
               fw={800}
               size="sm"
               tt="uppercase"
-              c="dimmed"
+              c="muted"
               className={classes.headerTitle}
             >
               Zasoby
@@ -281,8 +281,8 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
 
         {otherConfigured ? (
           <Box>
-            <Group justify="space-between" mb={6}>
-              <Text size="xs" fw={700} tt="uppercase" c="dimmed">
+            <Group style={{ marginBottom: 6 }} justify="space-between">
+              <Text size="xs" fw={700} tt="uppercase" c="muted">
                 {other.name}
               </Text>
               <Badge variant="light" color="grape" size="sm">
@@ -320,7 +320,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                     size="xs"
                     fw={700}
                     tt="uppercase"
-                    c="dimmed"
+                    c="muted"
                     style={{ cursor: "help" }}
                   >
                     Przygotowanie
@@ -353,7 +353,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                       size="xs"
                       fw={700}
                       tt="uppercase"
-                      c="dimmed"
+                      c="muted"
                       style={{ cursor: "help" }}
                     >
                       Przeznaczenie
@@ -397,7 +397,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
                       size="xs"
                       fw={700}
                       tt="uppercase"
-                      c="dimmed"
+                      c="muted"
                       style={{ cursor: "help" }}
                     >
                       Przygotowanie (Alchemia)

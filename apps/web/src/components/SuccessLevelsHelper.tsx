@@ -1,4 +1,4 @@
-import { Group, Text } from "@/components/ui/primitives";
+import { Group, Text } from "@/ui";
 /**
  * Why: keep the success-level calculator isolated from the floating panel shell.
  * Use from: FloatingHelpers accordion content.
@@ -61,7 +61,7 @@ export function SuccessLevelsHelper() {
       <Paper radius="md" px="sm" py={8} className={classes.result}>
         {outcome ? (
           <Group justify="space-between" gap="xs" wrap="wrap">
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="muted">
               Wynik
             </Text>
             <Text fw={800} size="sm">
@@ -69,7 +69,7 @@ export function SuccessLevelsHelper() {
             </Text>
           </Group>
         ) : (
-          <Text size="sm" c="dimmed">
+          <Text size="sm" c="muted">
             Uzupelnij oba pola liczbami.
           </Text>
         )}

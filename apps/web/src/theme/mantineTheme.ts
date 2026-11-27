@@ -1,6 +1,6 @@
 /**
  * Why: legacy Mantine theme, shared by App and Storybook while Mantine is phased out.
- * Do not extend: new styling goes in src/styles/tokens.css and src/components/ui/primitives.
+ * Do not extend: new styling goes in src/ui (tokens.css, primitives).
  */
 import { createTheme } from "@mantine/core";
 

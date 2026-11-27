@@ -1,12 +1,11 @@
+import battleClasses from "@/components/tabs/BattleTab.module.css";
+import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 /**
  * Why: keep the most common non-attack battle actions visible next to other combat quick references.
  * Use in: battle-focused layouts that need fast reminders for utility and tempo actions.
  * Keep out: class abilities, item-specific rules, and full combat procedure explanations.
  */
-import { UiTile } from "@/components/UiTile";
-import battleClasses from "@/components/tabs/BattleTab.module.css";
-import { Stack, Text } from "@/components/ui/primitives";
-import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { Stack, Text, UiTile } from "@/ui";
 import { Hand, ShieldPlus, Sparkles } from "lucide-react";
 
 const OTHER_ACTIONS = [

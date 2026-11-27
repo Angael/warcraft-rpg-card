@@ -2,7 +2,6 @@ import {
   AbilityBookBrowser,
   type AbilityBookCandidate,
 } from "@/components/abilities/AbilityBookBrowser";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { CLASS_NAME } from "@/data/classes";
 import {
   type AbilityDraft,
@@ -21,6 +20,7 @@ import {
 } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import { CLASS_ID, isAbilitySchoolId } from "@/types/enums";
+import { Group, Stack, Text } from "@/ui";
 import {
   Button,
   Modal,
@@ -303,7 +303,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
 
         {editingIndex === null && createFlowStep === "form" ? (
           <Group justify="space-between">
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="muted">
               Dopasuj parametry zdolności przed dodaniem.
             </Text>
             <Button variant="subtle" onClick={() => setCreateFlowStep("book")}>

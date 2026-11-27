@@ -1,4 +1,3 @@
-import { UiTile } from "@/components/UiTile";
 import {
   AbilityList,
   type AbilityListGroup,
@@ -8,7 +7,6 @@ import { AttackTile } from "@/components/stats/AttackTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { calculateSkillChance } from "@/lib/calculations";
@@ -20,6 +18,7 @@ import {
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS } from "@/types/enums";
+import { Group, Stack, Text, UiTile } from "@/ui";
 import {
   CloseButton,
   Grid,
@@ -187,7 +186,7 @@ export function BattleTab() {
                 {entry.unlockedEffects.length > 0 && (
                   <Stack gap="xs">
                     {entry.unlockedEffects.map((effect) => (
-                      <Text key={effect} size="xs" c="dimmed" lineClamp={3}>
+                      <Text key={effect} size="xs" c="muted" lineClamp={3}>
                         {effect}
                       </Text>
                     ))}
@@ -304,7 +303,7 @@ export function BattleTab() {
                     />
                   </ScrollArea>
                 ) : (
-                  <Text size="sm" c="dimmed">
+                  <Text size="sm" c="muted">
                     Nie masz jeszcze zdolności w tej postaci.
                   </Text>
                 )}

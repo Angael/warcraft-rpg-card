@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap");
-@import "./styles/tokens.css";
+@import "./ui/tokens.css";
 
 * {
   box-sizing: border-box;
@@ -29,23 +29,23 @@ body {
   min-height: 100vh;
 }
 
-/* Wiki / handbook tokens: same warm parchment palette as the sheet (PanelCard, tabs shell). */
+/* Wiki / handbook tokens: aliases of the semantic tokens in ui/tokens.css (prefer those in new code). */
 :root {
-  --wk-ink: #2d2418;
-  --wk-ink-soft: #3f3426;
-  --wk-muted: rgba(93, 74, 45, 0.72);
-  --wk-line: rgba(111, 79, 52, 0.16);
-  --wk-line-strong: rgba(111, 79, 52, 0.3);
+  --wk-ink: var(--text);
+  --wk-ink-soft: var(--text-secondary);
+  --wk-muted: var(--text-faint);
+  --wk-line: var(--border);
+  --wk-line-strong: var(--border-strong);
   --wk-surface: rgba(255, 252, 245, 0.96);
   --wk-surface-2: #f7f0e3;
-  --wk-gold: var(--mantine-color-orange-5);
-  --wk-gold-soft: rgba(255, 146, 43, 0.14);
-  --wk-accent: var(--mantine-color-orange-8);
-  --wk-link: #a04a10;
+  --wk-gold: var(--accent-5);
+  --wk-gold-soft: color-mix(in srgb, var(--accent-5) 14%, transparent);
+  --wk-accent: var(--accent-8);
+  --wk-link: var(--text-link);
   --wk-ok: #2f7d4f;
   --wk-warn: #c27a10;
   --wk-radius: 12px;
-  --wk-shadow: 0 12px 26px rgba(70, 53, 20, 0.08);
+  --wk-shadow: var(--shadow-card);
   --wk-container: 1320px;
 }
 

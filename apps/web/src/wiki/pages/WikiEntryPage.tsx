@@ -1,6 +1,5 @@
-import { PanelCard } from "@/components/ui/PanelCard";
-import { Title } from "@/components/ui/primitives";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
+import { Card, Title } from "@/ui";
 import { Badge } from "@mantine/core";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -570,7 +569,7 @@ function Infobox({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
   const counts = childCounts(hb, entry.id).filter(([k]) => k !== "pathLevel");
   const levels = entry.kind === "classPath" ? levelsOf(hb, entry.id) : [];
   return (
-    <PanelCard padding="md" className={s.infobox}>
+    <Card padding="md" className={s.infobox}>
       {image ? (
         <div className={s.infoImage}>
           <EntryThumb entry={entry} size={72} />
@@ -650,7 +649,7 @@ function Infobox({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
           ))}
         </div>
       ) : null}
-    </PanelCard>
+    </Card>
   );
 }
 
@@ -711,7 +710,7 @@ function SideLinks({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
   return (
     <div className={s.sideLinks}>
       {refs.length ? (
-        <PanelCard padding="md">
+        <Card padding="md">
           <h3 className={s.asideTitle}>Powiązane</h3>
           <ul className={s.asideList}>
             {refs.map((r) => {
@@ -726,10 +725,10 @@ function SideLinks({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
               );
             })}
           </ul>
-        </PanelCard>
+        </Card>
       ) : null}
       {shownSiblings.length ? (
-        <PanelCard padding="md">
+        <Card padding="md">
           <h3 className={s.asideTitle}>
             W tej sekcji <span className={s.aside}>{siblings.length}</span>
           </h3>
@@ -747,10 +746,10 @@ function SideLinks({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
               </li>
             ))}
           </ul>
-        </PanelCard>
+        </Card>
       ) : null}
       {linkedHere.length ? (
-        <PanelCard padding="md">
+        <Card padding="md">
           <h3 className={s.asideTitle}>
             Wspomniane w <span className={s.aside}>{linkedHere.length}</span>
           </h3>
@@ -761,7 +760,7 @@ function SideLinks({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
               </li>
             ))}
           </ul>
-        </PanelCard>
+        </Card>
       ) : null}
     </div>
   );
@@ -984,7 +983,7 @@ function EntryMainCard({
       : Boolean(entry.text?.trim()));
   if (!hasContent) return null;
   return (
-    <PanelCard padding="lg" className={s.entryCard}>
+    <Card padding="lg" className={s.entryCard}>
       {quest ? <QuestCard quest={quest} entry={entry} /> : null}
       {entry.kind === "recipe" && hasIngredients ? (
         <div className={s.block}>
@@ -1024,6 +1023,6 @@ function EntryMainCard({
         </div>
       ) : null}
       <ChildTables entry={entry} />
-    </PanelCard>
+    </Card>
   );
 }

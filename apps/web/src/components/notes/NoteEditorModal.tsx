@@ -1,9 +1,9 @@
 import { analytics } from "@/analytics";
-import { Group, Stack } from "@/components/ui/primitives";
 import { sortNotesByCreatedDate } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
 import { createCharacterNote } from "@/types/character";
+import { Group, Stack } from "@/ui";
 import { Button, Modal, TextInput, Textarea } from "@mantine/core";
 import debounce from "debounce";
 import { memo, useMemo, useRef } from "react";

@@ -1,6 +1,6 @@
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { useCharacterStore } from "@/store/characterStore";
 import type { ArmorPiece } from "@/types/schemas";
+import { Group, Stack, Text } from "@/ui";
 import { Badge, NumberInput, Table, TextInput } from "@mantine/core";
 import { memo, useEffect } from "react";
 

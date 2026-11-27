@@ -1,6 +1,5 @@
-import { UiTile } from "@/components/UiTile";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { useCharacterStore } from "@/store/characterStore";
+import { Group, Stack, Text, UiTile } from "@/ui";
 import {
   ActionIcon,
   Button,
@@ -225,7 +224,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
         <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md">
           {loreFields.length > 0 ? (
             <Stack gap={6} className={classes.sectionCard}>
-              <Text size="xs" c="dimmed" className={classes.sectionTitle}>
+              <Text size="xs" c="muted" className={classes.sectionTitle}>
                 Lore
               </Text>
               {loreFields.map((field) => (
@@ -234,7 +233,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
                   size="sm"
                   className={classes.contentText}
                 >
-                  <Text span c="dimmed" fw={700}>
+                  <Text span c="muted" fw={700}>
                     {field.label}:{" "}
                   </Text>
                   {field.value}
@@ -245,7 +244,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
 
           {physicalFields.length > 0 ? (
             <Stack gap={6} className={classes.sectionCard}>
-              <Text size="xs" c="dimmed" className={classes.sectionTitle}>
+              <Text size="xs" c="muted" className={classes.sectionTitle}>
                 Cechy fizyczne
               </Text>
               {physicalFields.map((field) => (
@@ -254,7 +253,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
                   size="sm"
                   className={classes.contentText}
                 >
-                  <Text span c="dimmed" fw={700}>
+                  <Text span c="muted" fw={700}>
                     {field.label}:{" "}
                   </Text>
                   {field.value}

@@ -6,14 +6,7 @@ const preview: Preview = {
     layout: "padded",
     options: {
       storySort: {
-        order: [
-          "Foundations",
-          "Primitives",
-          "Overlays",
-          "Composites",
-          "Compare",
-          "Warcraft",
-        ],
+        order: ["Foundations", "Primitives", "Overlays", "Composites"],
       },
     },
   },

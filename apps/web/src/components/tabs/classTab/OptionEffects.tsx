@@ -1,9 +1,9 @@
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { PathDecisionOption } from "@/types/classProgression";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
+import { Group, Stack, Text } from "@/ui";
 import { Badge, HoverCard } from "@mantine/core";
 
 export const statLabel = (stat: string, bonus: number): string => {
@@ -65,10 +65,13 @@ export const AbilityHoverCard = ({
       <HoverCard.Target>
         <Text
           size="xs"
-          c="dimmed"
+          c="muted"
           td="underline"
-          style={{ cursor: "help", textDecorationStyle: "dotted" }}
-          mr="auto"
+          style={{
+            marginRight: "auto",
+            cursor: "help",
+            textDecorationStyle: "dotted",
+          }}
         >
           • Zdolność: {ability.name}
         </Text>
@@ -130,7 +133,7 @@ export const EffectsList = ({
         Efekty:
       </Text>
       {optionEffects.map((effect) => (
-        <Text key={`${keyPrefix}-${effect}`} size="xs" c="dimmed">
+        <Text key={`${keyPrefix}-${effect}`} size="xs" c="muted">
           • {effect}
         </Text>
       ))}

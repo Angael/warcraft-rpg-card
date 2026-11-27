@@ -1,9 +1,9 @@
 import { AlchemyBrewDialog } from "@/components/alchemy/AlchemyBrewDialog";
 import { RecipeCard } from "@/components/alchemy/RecipeCard";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { ALCHEMY_RECIPES } from "@/data/alchemy";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
 import { useCharacterStore } from "@/store/characterStore";
+import { Group, Stack, Text } from "@/ui";
 import { SegmentedControl, TextInput } from "@mantine/core";
 import { useMemo, useState, useTransition } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
@@ -96,7 +96,7 @@ export function RecipesTab() {
           <div className={classes.groupTitleWrap}>
             <Stack gap={2} align="center">
               <Text className={classes.groupTitle}>{group.title}</Text>
-              <Text size="xs" c="dimmed">
+              <Text size="xs" c="muted">
                 Darmowe receptury z grantów: {freeSlots[group.circle]}
               </Text>
             </Stack>

@@ -1,13 +1,13 @@
+import { CLASS_NAME } from "@/data/classes";
+import { RACE_NAME } from "@/data/races";
+import { Text } from "@/ui";
 /**
  * Why: one visual row for a character (avatar, name, race · class, last save) shared by the character
  * list on `/` and the cloud pickers in the creation wizard.
  * Use in: CharacterRoster, WizardImportPanel, RemoteCharacterImportPanel.
  * Keep out: loading/import logic; callers pass `onSelect` / `onDelete`.
  */
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Text } from "@/components/ui/primitives";
-import { CLASS_NAME } from "@/data/classes";
-import { RACE_NAME } from "@/data/races";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import {
   ActionIcon,
   Avatar,
@@ -98,7 +98,7 @@ export function CharacterRow({
             ) : null}
           </span>
           {subtitle ? (
-            <Text component="span" size="xs" c="dimmed" truncate>
+            <Text component="span" size="xs" c="muted" truncate>
               {subtitle}
             </Text>
           ) : null}

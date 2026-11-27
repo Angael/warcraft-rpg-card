@@ -1,5 +1,3 @@
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Box, Group, Stack, Text } from "@/components/ui/primitives";
 import {
   type RaceAbilityBook,
   type RaceAbilityBookEntry,
@@ -22,6 +20,8 @@ import {
   CHARACTERISTIC_NAMES,
   type ClassPathId,
 } from "@/types/enums";
+import { Box, Group, Stack, Text } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { Alert, Badge, Button, Paper, Radio, Select } from "@mantine/core";
 import { memo } from "react";
 import { WizardStepHeader } from "./WizardStepHeader";
@@ -56,11 +56,11 @@ function BonusPreview({
 
   return (
     <Paper p="sm" withBorder>
-      <Text size="sm" fw={600} mb={4}>
+      <Text style={{ marginBottom: 4 }} size="sm" fw={600}>
         {label}
       </Text>
       {Object.keys(stats).length > 0 ? (
-        <Group gap={6} mb={4}>
+        <Group style={{ marginBottom: 4 }} gap={6}>
           {Object.entries(stats).map(([stat, bonus]) => {
             const val = bonus ?? 0;
             return (
@@ -77,7 +77,7 @@ function BonusPreview({
         </Group>
       ) : null}
       {skills.length > 0 ? (
-        <Group gap={6} mb={4}>
+        <Group style={{ marginBottom: 4 }} gap={6}>
           {skills.map((sg) => (
             <Badge
               key={`${sg.skillKey}:${sg.rank}`}
@@ -114,7 +114,7 @@ function ClassStatChoice({
 }) {
   return (
     <Box>
-      <Text size="sm" fw={500} mb={4}>
+      <Text style={{ marginBottom: 4 }} size="sm" fw={500}>
         Wybierz cechę (+{choiceStats.bonus}):
       </Text>
       <Radio.Group value={chosenStat} onChange={setChosenStat}>
@@ -144,7 +144,7 @@ function ClassAbilityChoice({
   if (choiceGroup.length === 0) return null;
   return (
     <Box>
-      <Text size="sm" fw={500} mb={4}>
+      <Text style={{ marginBottom: 4 }} size="sm" fw={500}>
         Wybierz zdolność:
       </Text>
       <Radio.Group value={chosenAbilityId} onChange={setChosenAbilityId}>
@@ -173,7 +173,7 @@ function ClassAdvancedSkillChoice({
 }) {
   return (
     <Box>
-      <Text size="sm" fw={500} mb={4}>
+      <Text style={{ marginBottom: 4 }} size="sm" fw={500}>
         Wybierz zestaw umiejętności zaawansowanych:
       </Text>
       <Radio.Group
@@ -366,7 +366,11 @@ export const WizardStepContent = memo(function WizardStepContent({
               ) : null}
             </>
           ) : (
-            <Text c="dimmed" ta="center" py="xl">
+            <Text
+              style={{ paddingBlock: "var(--sp-xl)" }}
+              c="muted"
+              ta="center"
+            >
               Wybrana rasa nie posiada wariantów pochodzenia. Przejdź dalej.
             </Text>
           )}
@@ -450,7 +454,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                       +{classStartingData.freePUBasic} PU
                     </Badge>
                   </Group>
-                  <Text size="xs" c="dimmed" mt={4}>
+                  <Text style={{ marginTop: 4 }} size="xs" c="muted">
                     Wydaj je ręcznie w zakładce Umiejętności po utworzeniu
                     postaci.
                   </Text>
@@ -486,7 +490,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                 </Alert>
               ) : null}
               {!selectedPath.trim() ? (
-                <Text size="xs" c="dimmed">
+                <Text size="xs" c="muted">
                   Wybierz ścieżkę, aby zobaczyć informacje o bonusach na
                   poziomie 1.
                 </Text>
@@ -505,7 +509,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                     </Text>
                     <Stack gap={6}>
                       {level1PathDecision.options.map((option) => (
-                        <Text key={option.optionId} size="xs" c="dimmed">
+                        <Text key={option.optionId} size="xs" c="muted">
                           • {option.title}
                         </Text>
                       ))}
@@ -513,20 +517,24 @@ export const WizardStepContent = memo(function WizardStepContent({
                   </Stack>
                 </Paper>
               ) : (
-                <Text size="xs" c="dimmed">
+                <Text size="xs" c="muted">
                   Ta ścieżka nie ma osobnych bonusów lub wyborów na poziomie 1.
                   Zapiszemy sam wybór ścieżki.
                 </Text>
               )}
             </>
           ) : (
-            <Text c="dimmed" ta="center" py="xl">
+            <Text
+              style={{ paddingBlock: "var(--sp-xl)" }}
+              c="muted"
+              ta="center"
+            >
               {selectedClass
                 ? "Brak ścieżek dla wybranej klasy."
                 : "Najpierw wybierz klasę."}
             </Text>
           )}
-          <Text size="xs" c="dimmed">
+          <Text size="xs" c="muted">
             Wybór ścieżki jest wymagany podczas tworzenia postaci.
           </Text>
         </Stack>
@@ -599,7 +607,7 @@ export const WizardStepContent = memo(function WizardStepContent({
         />
       ) : null}
 
-      <Group justify="space-between" mt="sm">
+      <Group style={{ marginTop: "var(--sp-sm)" }} justify="space-between">
         <Button variant="default" onClick={prevStep} disabled={active === 0}>
           Wstecz
         </Button>

@@ -1,5 +1,3 @@
-import { UiTile } from "@/components/UiTile";
-import { Stack, Text } from "@/components/ui/primitives";
 import {
   NOTES_PANEL_ANCHOR_ID,
   filterNotes,
@@ -9,6 +7,7 @@ import {
 } from "@/lib/notes";
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
+import { Stack, Text, UiTile } from "@/ui";
 import {
   ActionIcon,
   Badge,
@@ -78,7 +77,7 @@ export function CharacterNotesPanel() {
           </Badge>
 
           {filteredNotes.length === 0 ? (
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="muted">
               Brak notatek pasujących do wyszukiwania.
             </Text>
           ) : (
@@ -110,13 +109,13 @@ export function CharacterNotesPanel() {
                     <Text className={classes.noteTitle} lineClamp={2}>
                       {note.title || "Bez tytułu"}
                     </Text>
-                    <Text size="sm" c="dimmed" className={classes.noteContent}>
+                    <Text size="sm" c="muted" className={classes.noteContent}>
                       {getNoteExcerpt(note.content, 230) ||
                         "Brak treści notatki."}
                     </Text>
                     <Text
                       size="xs"
-                      c="dimmed"
+                      c="muted"
                       fw={600}
                       className={classes.noteDate}
                     >

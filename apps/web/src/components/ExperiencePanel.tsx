@@ -1,7 +1,4 @@
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
-import { UiTile } from "@/components/UiTile";
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import {
   applyExperienceCoefficient,
   calculateExperienceCoefficient,
@@ -18,6 +15,8 @@ import {
   pruneTalentDecisionsAboveLevel,
 } from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
+import { Group, Stack, Text, UiTile } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import {
   Alert,
   Badge,
@@ -220,7 +219,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
           <Group justify="space-between" align="center">
             <Group gap="xs">
               <Text fw={700}>Poziom {experience.level}</Text>
-              <Text size="sm" c="dimmed">
+              <Text size="sm" c="muted">
                 &middot; Wsp.:{" "}
                 <BetterTooltip
                   label={GAME_TOOLTIPS.wspolczynnikDoswiadczenia}
@@ -245,10 +244,10 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
 
           <div>
             <Group justify="space-between" className="mb-1">
-              <Text size="xs" c="dimmed">
+              <Text size="xs" c="muted">
                 Do poziomu {experience.level + 1}
               </Text>
-              <Text size="xs" c="dimmed">
+              <Text size="xs" c="muted">
                 {Number(experience.currentXP.toFixed(2))} / {nextLevelXP} PD
               </Text>
             </Group>
@@ -317,7 +316,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
             }
           />
           <Group justify="space-between">
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="muted">
               Po mnożniku: {addModalEffectiveXP} PD
             </Text>
             {addModalLevelsGained > 0 ? (
@@ -328,7 +327,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
             ) : null}
           </Group>
           {addRawXPDraft > 0 ? (
-            <Text size="xs" c="dimmed">
+            <Text size="xs" c="muted">
               Po dodaniu: poziom {addModalProjected.newLevel},{" "}
               {addModalProjected.remainingXP} PD
             </Text>

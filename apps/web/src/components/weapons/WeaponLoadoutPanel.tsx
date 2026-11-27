@@ -1,7 +1,7 @@
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { Group, Stack, Text } from "@/components/ui/primitives";
+import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
+import { Group, Stack, Text } from "@/ui";
 import {
   ActionIcon,
   Button,
@@ -142,7 +142,7 @@ export function WeaponLoadoutPanel({
                   {weapon.name.trim() || "Nowa broń"}
                   {weapon.count !== 1 ? ` (x${weapon.count})` : ""}
                 </Text>
-                <Text size="sm" c="dimmed">
+                <Text size="sm" c="muted">
                   {weaponTypeLabel(weapon)}
                 </Text>
               </div>
@@ -171,12 +171,20 @@ export function WeaponLoadoutPanel({
           {weapon.damage.trim() || weapon.notes.trim() ? (
             <Stack gap={6}>
               {weapon.damage.trim() ? (
-                <Text size="sm" c="gray.8" style={{ whiteSpace: "pre-wrap" }}>
+                <Text
+                  size="sm"
+                  c="secondary"
+                  style={{ whiteSpace: "pre-wrap" }}
+                >
                   Obrażenia: <ShortcutAwareText text={weapon.damage.trim()} />
                 </Text>
               ) : null}
               {weapon.notes.trim() ? (
-                <Text size="sm" c="gray.7" style={{ whiteSpace: "pre-wrap" }}>
+                <Text
+                  size="sm"
+                  c="secondary"
+                  style={{ whiteSpace: "pre-wrap" }}
+                >
                   <ShortcutAwareText text={weapon.notes.trim()} />
                 </Text>
               ) : null}
@@ -190,7 +198,7 @@ export function WeaponLoadoutPanel({
           ) : null}
         </div>
       ) : (
-        <Text size="sm" c="dimmed">
+        <Text size="sm" c="muted">
           Nie masz dodanej broni.
         </Text>
       )}

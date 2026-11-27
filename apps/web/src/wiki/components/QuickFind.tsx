@@ -8,7 +8,7 @@
  * Use in: App (QuickFindHost once), chrome components (QuickFindTrigger).
  * Keep out: handbook imports. This file ships in the initial bundle.
  */
-import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
+import { EmberwakeLoader } from "@/ui";
 import { Kbd, Modal, UnstyledButton } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { BookOpen, Home, Search, UserRound, X } from "lucide-react";

@@ -5,7 +5,7 @@
  * Use in: QuickFindPanel only (it owns the eager input and passes the query + a key-handler slot here).
  * Keep out: modal frame / hotkeys / the input itself / page nav chips (QuickFind.tsx).
  */
-import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
+import { EmberwakeLoader } from "@/ui";
 import type { HandbookEntry } from "@wrpg/handbook";
 import {
   Fish,

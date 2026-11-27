@@ -6,8 +6,7 @@
  * Use in: WikiKindPage for kind "item".
  * Keep out: generic kind browsing (WikiKindPage) and entry rendering (components/Entry).
  */
-import { PanelCard } from "@/components/ui/PanelCard";
-import { Title } from "@/components/ui/primitives";
+import { Card, Title } from "@/ui";
 import { TextInput } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import type { HandbookEntry } from "@wrpg/handbook";
@@ -201,7 +200,7 @@ export function WikiItemsPage({ hb }: { hb: HandbookIndex }) {
         {wide ? (
           <div className={s.detail}>
             {selected ? (
-              <PanelCard padding="lg">
+              <Card padding="lg">
                 <div className={s.detailHead}>
                   <span className={s.detailCat}>{categoryOf(selected)}</span>
                   <span className={s.grow} />
@@ -221,7 +220,7 @@ export function WikiItemsPage({ hb }: { hb: HandbookIndex }) {
                 <Link to={entryHref(selected.id)} className={s.open}>
                   Otwórz stronę przedmiotu <ArrowRight size={14} />
                 </Link>
-              </PanelCard>
+              </Card>
             ) : (
               <div className={s.empty}>Wybierz przedmiot z listy.</div>
             )}

@@ -1,4 +1,4 @@
-import { Group, Stack, Text } from "@/components/ui/primitives";
+import { Group, Stack, Text } from "@/ui";
 import { Image } from "@mantine/core";
 import { type ReactNode, useState } from "react";
 import classes from "./HerbalismHelperPanel.module.css";

@@ -1,4 +1,3 @@
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import type {
   RaceAbilityBook,
   RaceAbilityBookEntry,
@@ -13,6 +12,7 @@ import { statLabel } from "@/domain/character/creation";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Characteristic } from "@/types/enums";
 import { CHARACTERISTICS } from "@/types/enums";
+import { Group, Stack, Text } from "@/ui";
 import { Badge, Paper, TextInput } from "@mantine/core";
 import { memo } from "react";
 
@@ -33,11 +33,11 @@ function BonusPreview({
 
   return (
     <Paper p="sm" withBorder>
-      <Text size="sm" fw={600} mb={4}>
+      <Text style={{ marginBottom: 4 }} size="sm" fw={600}>
         {label}
       </Text>
       {Object.keys(stats).length > 0 ? (
-        <Group gap={6} mb={4}>
+        <Group style={{ marginBottom: 4 }} gap={6}>
           {Object.entries(stats).map(([stat, bonus]) => {
             const val = bonus ?? 0;
             return (
@@ -54,7 +54,7 @@ function BonusPreview({
         </Group>
       ) : null}
       {skills.length > 0 ? (
-        <Group gap={6} mb={4}>
+        <Group style={{ marginBottom: 4 }} gap={6}>
           {skills.map((sg) => (
             <Badge
               key={`${sg.skillKey}:${sg.rank}`}
@@ -171,7 +171,7 @@ export const WizardSummaryStep = memo(function WizardSummaryStep({
               <Text size="sm">{selectedPathName}</Text>
             </Group>
           ) : null}
-          <Text size="sm" fw={600} mt={6}>
+          <Text style={{ marginTop: 6 }} size="sm" fw={600}>
             Bazowe Cechy:
           </Text>
           {CHARACTERISTICS.map((characteristic) => (

@@ -1,0 +1,41 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.group {
+  display: flex;
+  flex-direction: row;
+}
+
+.grow > * {
+  flex-grow: 1;
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  width: 100%;
+}
+
+.dividerLabeled {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.dividerLabeled::before,
+.dividerLabeled::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}

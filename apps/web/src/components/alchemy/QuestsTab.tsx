@@ -1,6 +1,6 @@
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
+import { Group, Stack, Text } from "@/ui";
 import { Badge, Button } from "@mantine/core";
 import classes from "./HerbalismHelperPanel.module.css";
 
@@ -25,7 +25,7 @@ export function QuestsTab() {
             <Group justify="space-between" align="start" wrap="wrap">
               <Stack gap={2}>
                 <Text fw={700}>{quest.name}</Text>
-                <Text size="xs" c="dimmed">
+                <Text size="xs" c="muted">
                   {quest.requirementText}
                 </Text>
                 <Text size="sm">Nagroda: {quest.rewardText}</Text>

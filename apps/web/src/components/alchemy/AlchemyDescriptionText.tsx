@@ -1,5 +1,5 @@
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { Stack, Text } from "@/components/ui/primitives";
+import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
+import { Stack, Text } from "@/ui";
 
 interface AlchemyDescriptionTextProps {
   text: string;

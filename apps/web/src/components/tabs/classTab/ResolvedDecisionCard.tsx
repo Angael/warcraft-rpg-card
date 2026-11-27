@@ -2,12 +2,12 @@ import {
   EffectsList,
   OptionBadges,
 } from "@/components/tabs/classTab/OptionEffects";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import type { ClassPathDecisionDefinition } from "@/data/paths/types";
 import type {
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
+import { Group, Stack, Text } from "@/ui";
 import { Badge, Button, Card } from "@mantine/core";
 
 interface ResolvedDecisionCardProps {
@@ -63,7 +63,7 @@ export const ResolvedDecisionCard = ({
       <Text size="sm">{decision.prompt}</Text>
 
       {!record ? (
-        <Group justify="center" py="sm">
+        <Group style={{ paddingBlock: "var(--sp-sm)" }} justify="center">
           <Button
             onClick={() => {
               if (!pending) return;

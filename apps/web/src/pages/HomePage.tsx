@@ -1,3 +1,4 @@
+import { CharacterRoster } from "@/components/characters/CharacterRoster";
 /**
  * Why: the page at `/`: every character the player has, listed at once (one click = make active and open the
  * sheet), plus a compact way into the handbook (sections, recently opened entries). Searching is done from the
@@ -5,8 +6,7 @@
  * Use in: App route `/`.
  * Keep out: handbook data imports (this page must stay in the light initial bundle).
  */
-import { CharacterRoster } from "@/components/characters/CharacterRoster";
-import { PanelCard } from "@/components/ui/PanelCard";
+import { Card } from "@/ui";
 import {
   BROWSE_KINDS,
   KIND_LABELS,
@@ -63,12 +63,12 @@ function HandbookPanel() {
 export function HomePage() {
   return (
     <main className={classes.columns}>
-      <PanelCard padding="lg">
+      <Card padding="lg">
         <CharacterRoster />
-      </PanelCard>
-      <PanelCard padding="lg">
+      </Card>
+      <Card padding="lg">
         <HandbookPanel />
-      </PanelCard>
+      </Card>
     </main>
   );
 }

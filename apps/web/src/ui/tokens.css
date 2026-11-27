@@ -1,0 +1,211 @@
+/*
+ * Design tokens, in three layers. Components read ONLY layer 3 (semantic) plus the scales
+ * (type, spacing, radius, elevation, motion, layers). Showcase: Storybook › Foundations/Tokens.
+ *
+ *   1. Palette  (--palette-<hue>-<0..9>)   raw colours. Never referenced by components.
+ *   2. Accent   (--accent-<0..9>)          the theme hue, pointed at one palette scale. A future user theme
+ *                                          (orange / blue / green / purple) only re-points these ten vars on
+ *                                          an element carrying `data-accent` (html for the app, any subtree
+ *                                          for previews); accent-derived tokens re-resolve there.
+ *   3. Semantic (--text-*, --bg-*, --border*, --tone-*)  what a colour MEANS; this is the API.
+ *
+ * Tones are the only colours a component may be "coloured" with (Button/Badge/IconButton `tone`, Text `c`):
+ *   accent · neutral · success · warning · danger · info · magic
+ * Soft/strong variants are derived in component CSS with color-mix(), so a tone is a single value.
+ */
+:root {
+  /* ---------- 1. Palette (Mantine-compatible open-color scales) ---------- */
+  --palette-gray-0: #f8f9fa;
+  --palette-gray-1: #f1f3f5;
+  --palette-gray-2: #e9ecef;
+  --palette-gray-3: #dee2e6;
+  --palette-gray-4: #ced4da;
+  --palette-gray-5: #adb5bd;
+  --palette-gray-6: #868e96;
+  --palette-gray-7: #495057;
+  --palette-gray-8: #343a40;
+  --palette-gray-9: #212529;
+
+  --palette-orange-0: #fff4e6;
+  --palette-orange-1: #ffe8cc;
+  --palette-orange-2: #ffd8a8;
+  --palette-orange-3: #ffc078;
+  --palette-orange-4: #ffa94d;
+  --palette-orange-5: #ff922b;
+  --palette-orange-6: #fd7e14;
+  --palette-orange-7: #f76707;
+  --palette-orange-8: #e8590c;
+  --palette-orange-9: #d9480f;
+
+  --palette-red-0: #fff5f5;
+  --palette-red-1: #ffe3e3;
+  --palette-red-2: #ffc9c9;
+  --palette-red-3: #ffa8a8;
+  --palette-red-4: #ff8787;
+  --palette-red-5: #ff6b6b;
+  --palette-red-6: #fa5252;
+  --palette-red-7: #f03e3e;
+  --palette-red-8: #e03131;
+  --palette-red-9: #c92a2a;
+
+  --palette-yellow-0: #fff9db;
+  --palette-yellow-1: #fff3bf;
+  --palette-yellow-2: #ffec99;
+  --palette-yellow-3: #ffe066;
+  --palette-yellow-4: #ffd43b;
+  --palette-yellow-5: #fcc419;
+  --palette-yellow-6: #fab005;
+  --palette-yellow-7: #f59f00;
+  --palette-yellow-8: #f08c00;
+  --palette-yellow-9: #e67700;
+
+  --palette-green-0: #ebfbee;
+  --palette-green-1: #d3f9d8;
+  --palette-green-2: #b2f2bb;
+  --palette-green-3: #8ce99a;
+  --palette-green-4: #69db7c;
+  --palette-green-5: #51cf66;
+  --palette-green-6: #40c057;
+  --palette-green-7: #37b24d;
+  --palette-green-8: #2f9e44;
+  --palette-green-9: #2b8a3e;
+
+  --palette-teal-0: #e6fcf5;
+  --palette-teal-1: #c3fae8;
+  --palette-teal-2: #96f2d7;
+  --palette-teal-3: #63e6be;
+  --palette-teal-4: #38d9a9;
+  --palette-teal-5: #20c997;
+  --palette-teal-6: #12b886;
+  --palette-teal-7: #0ca678;
+  --palette-teal-8: #099268;
+  --palette-teal-9: #087f5b;
+
+  --palette-blue-0: #e7f5ff;
+  --palette-blue-1: #d0ebff;
+  --palette-blue-2: #a5d8ff;
+  --palette-blue-3: #74c0fc;
+  --palette-blue-4: #4dabf7;
+  --palette-blue-5: #339af0;
+  --palette-blue-6: #228be6;
+  --palette-blue-7: #1c7ed6;
+  --palette-blue-8: #1971c2;
+  --palette-blue-9: #1864ab;
+
+  --palette-grape-0: #f8f0fc;
+  --palette-grape-1: #f3d9fa;
+  --palette-grape-2: #eebefa;
+  --palette-grape-3: #e599f7;
+  --palette-grape-4: #da77f2;
+  --palette-grape-5: #cc5de8;
+  --palette-grape-6: #be4bdb;
+  --palette-grape-7: #ae3ec9;
+  --palette-grape-8: #9c36b5;
+  --palette-grape-9: #862e9c;
+
+  /* ---------- 2. Accent (theme hue) ---------- */
+  --accent-0: var(--palette-orange-0);
+  --accent-1: var(--palette-orange-1);
+  --accent-2: var(--palette-orange-2);
+  --accent-3: var(--palette-orange-3);
+  --accent-4: var(--palette-orange-4);
+  --accent-5: var(--palette-orange-5);
+  --accent-6: var(--palette-orange-6);
+  --accent-7: var(--palette-orange-7);
+  --accent-8: var(--palette-orange-8);
+  --accent-9: var(--palette-orange-9);
+
+  /* ---------- 3. Semantic ---------- */
+  /* Text (warm ink on parchment) */
+  --text: #2d2418;
+  --text-secondary: #3f3426;
+  --text-muted: #6f6656;
+  --text-faint: rgba(93, 74, 45, 0.72);
+  --text-on-tone: #fff;
+
+  /* Backgrounds (may be gradients: use with `background`, not `background-color`) */
+  --bg-panel: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 248, 236, 0.93)
+  );
+  --bg-inset: rgba(255, 252, 245, 0.6);
+  --bg-float: linear-gradient(165deg, #fffdf8, #fff6e8);
+  --bg-field: #fffdf8;
+  --bg-hover: rgba(111, 79, 52, 0.06);
+  --bg-solid: #fffaf0; /* flat fallback of the float/panel gradients (arrows, sticky headers) */
+
+  /* Lines */
+  --border: rgba(111, 79, 52, 0.16);
+  --border-strong: rgba(111, 79, 52, 0.3);
+
+  /* Tones */
+  --tone-neutral: var(--palette-gray-7);
+  --tone-success: var(--palette-green-8);
+  --tone-warning: color-mix(in srgb, var(--palette-yellow-5) 70%, #4d3b00);
+  --tone-danger: var(--palette-red-8);
+  --tone-info: var(--palette-blue-7);
+  --tone-magic: var(--palette-grape-7);
+
+  /* ---------- Scales ---------- */
+  /* Type */
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --lh-xs: 1.4;
+  --lh-sm: 1.45;
+  --lh-md: 1.55;
+  --lh-lg: 1.6;
+  --lh-xl: 1.65;
+  --fs-h1: 2rem;
+  --fs-h2: 1.6rem;
+  --fs-h3: 1.2rem;
+  --fs-h4: 1.05rem;
+  --fs-h5: 0.95rem;
+  --fs-h6: 0.85rem;
+
+  /* Spacing */
+  --sp-xs: 0.625rem;
+  --sp-sm: 0.75rem;
+  --sp-md: 1rem;
+  --sp-lg: 1.25rem;
+  --sp-xl: 2rem;
+
+  /* Radius */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 16px;
+  --r-xl: 32px;
+  --r-card: 18px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 3px rgba(52, 38, 16, 0.12);
+  --shadow-card: 0 12px 26px rgba(70, 53, 20, 0.08);
+  --shadow-float: 0 22px 48px rgba(52, 38, 16, 0.22), 0 2px 6px
+    rgba(52, 38, 16, 0.08);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-med: 200ms;
+
+  /* Layers */
+  --z-float: 300;
+  --z-overlay: 400;
+}
+
+/* Accent-derived semantic tokens. Declared on every [data-accent] element too, because a custom property
+ * that references another one is resolved where it is declared: re-pointing --accent-* below :root only
+ * takes effect if these are re-declared at that element. */
+:root,
+[data-accent] {
+  --tone-accent: var(--accent-6);
+  --text-link: color-mix(in srgb, var(--accent-9) 70%, #3a1a00);
+  --focus-ring: var(--accent-6);
+}

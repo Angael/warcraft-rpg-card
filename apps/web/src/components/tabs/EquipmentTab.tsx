@@ -1,8 +1,5 @@
 import { ArmorTable } from "@/components/ArmorTable";
 import { ItemsTable } from "@/components/ItemsTable";
-import { UiTile } from "@/components/UiTile";
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import {
   calculateEncumbrance,
@@ -10,6 +7,8 @@ import {
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
+import { Group, Stack, Text, UiTile } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { Badge, Button, Grid, Modal, NumberInput } from "@mantine/core";
 import { Backpack, Coins, Shield, Sword, Weight } from "lucide-react";
 import { useState } from "react";
@@ -132,7 +131,7 @@ export function EquipmentTab() {
               collapsible={false}
             >
               <Stack gap="xs">
-                <Text size="sm" c="dimmed">
+                <Text size="sm" c="muted">
                   <BetterTooltip
                     label={GAME_TOOLTIPS.obciazenie}
                     multiline
@@ -147,7 +146,7 @@ export function EquipmentTab() {
                 <Badge size="lg" variant="light" color="blue">
                   {currentLoad.toFixed(1)} / {maxLoad.toFixed(1)} j
                 </Badge>
-                <Text size="xs" c="dimmed">
+                <Text size="xs" c="muted">
                   Z notatek: {notesLoad.toFixed(1)}j, z broni:{" "}
                   {weaponsLoad.toFixed(1)}j
                 </Text>

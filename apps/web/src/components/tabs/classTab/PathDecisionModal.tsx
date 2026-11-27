@@ -2,12 +2,12 @@ import {
   EffectsList,
   OptionBadges,
 } from "@/components/tabs/classTab/OptionEffects";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import type {
   PathDecisionOption,
   PendingPathDecision,
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
+import { Group, Stack, Text } from "@/ui";
 import {
   Badge,
   Button,
@@ -163,7 +163,7 @@ export const PathDecisionModal = ({
           );
         })}
 
-        <Text size="xs" c="dimmed">
+        <Text size="xs" c="muted">
           Wymagany wybór: {activeDecision.chooseCount}
         </Text>
         <Group justify="flex-end">

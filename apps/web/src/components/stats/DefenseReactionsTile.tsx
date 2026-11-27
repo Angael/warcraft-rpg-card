@@ -1,7 +1,5 @@
-import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
-import { Stack } from "@/components/ui/primitives";
 import {
   calculateCourage,
   calculateSkillChance,
@@ -14,6 +12,7 @@ import {
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { Stack, UiTile } from "@/ui";
 import { Grid } from "@mantine/core";
 import { Brain, Flame, Heart, Shield, Sword, Wind, Zap } from "lucide-react";
 

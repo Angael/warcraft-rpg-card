@@ -1,9 +1,8 @@
-import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
-import { Stack } from "@/components/ui/primitives";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
+import { Stack, UiTile } from "@/ui";
 import { Grid } from "@mantine/core";
 import { Activity, ArrowRight, Footprints, Move } from "lucide-react";
 

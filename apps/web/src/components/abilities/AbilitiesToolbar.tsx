@@ -1,4 +1,4 @@
-import { Group } from "@/components/ui/primitives";
+import { Group } from "@/ui";
 import { Button, CloseButton, Paper, TextInput } from "@mantine/core";
 import { memo } from "react";
 

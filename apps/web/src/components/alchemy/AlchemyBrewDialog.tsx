@@ -1,9 +1,9 @@
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
 } from "@/data/alchemy";
 import { useCharacterStore } from "@/store/characterStore";
+import { Group, Stack, Text } from "@/ui";
 import { Button, Modal, NumberInput } from "@mantine/core";
 import { useEffect, useMemo, useState } from "react";
 
@@ -59,7 +59,7 @@ export function AlchemyBrewDialog({
     >
       <Stack gap="sm">
         <Stack gap={6}>
-          <Text size="xs" fw={700} tt="uppercase" c="dimmed">
+          <Text size="xs" fw={700} tt="uppercase" c="muted">
             Wymagane składniki
           </Text>
           {recipe.ingredients.map((ingredient) => {
@@ -78,7 +78,7 @@ export function AlchemyBrewDialog({
               <Text
                 key={`${recipe.id}-${ingredient.ingredientId}`}
                 size="sm"
-                c={isEnough ? "teal" : "red"}
+                c={isEnough ? "success" : "danger"}
               >
                 {required}x {ingredientLabel} (masz: {available})
               </Text>
@@ -111,7 +111,10 @@ export function AlchemyBrewDialog({
         </Group>
 
         {feedback ? (
-          <Text size="sm" c={feedback.includes("powodzeniem") ? "teal" : "red"}>
+          <Text
+            size="sm"
+            c={feedback.includes("powodzeniem") ? "success" : "danger"}
+          >
             {feedback}
           </Text>
         ) : null}

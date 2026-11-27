@@ -1,14 +1,13 @@
 import { ExperiencePanel } from "@/components/ExperiencePanel";
-import { UiTile } from "@/components/UiTile";
 import { MadnessInput } from "@/components/info/MadnessInput";
 import { ProfileDetailsTile } from "@/components/info/ProfileDetailsTile";
 import { CharacterNotesPanel } from "@/components/notes/CharacterNotesPanel";
-import { Box, Group, Stack, Text } from "@/components/ui/primitives";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import { getClassPathNameById } from "@/lib/classPathCatalog";
 import { getRaceOriginsById } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
+import { Box, Group, Stack, Text, UiTile } from "@/ui";
 import {
   ActionIcon,
   Button,
@@ -190,7 +189,7 @@ export function InfoTab() {
             <Stack gap="md">
               <Grid gutter="xs">
                 <Grid.Col span={{ base: 12, md: 8 }}>
-                  <Text c="dimmed" size="xs" tt="uppercase" fw={600}>
+                  <Text c="muted" size="xs" tt="uppercase" fw={600}>
                     Imię postaci
                   </Text>
                   <Text size="xl" fw={700} lh={1.15}>
@@ -198,7 +197,7 @@ export function InfoTab() {
                   </Text>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, md: 4 }}>
-                  <Text c="dimmed" size="xs" tt="uppercase" fw={600}>
+                  <Text c="muted" size="xs" tt="uppercase" fw={600}>
                     Płeć
                   </Text>
                   <Text size="lg" fw={600}>
@@ -209,7 +208,13 @@ export function InfoTab() {
 
               <Grid>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
+                  <Text
+                    style={{ marginBottom: 6 }}
+                    c="muted"
+                    size="xs"
+                    fw={600}
+                    tt="uppercase"
+                  >
                     Rasa
                   </Text>
                   <Box className={classes.infoValueBox}>
@@ -219,7 +224,13 @@ export function InfoTab() {
                   </Box>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
+                  <Text
+                    style={{ marginBottom: 6 }}
+                    c="muted"
+                    size="xs"
+                    fw={600}
+                    tt="uppercase"
+                  >
                     Pochodzenie
                   </Text>
                   <Box className={classes.infoValueBox}>
@@ -229,7 +240,13 @@ export function InfoTab() {
                   </Box>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
+                  <Text
+                    style={{ marginBottom: 6 }}
+                    c="muted"
+                    size="xs"
+                    fw={600}
+                    tt="uppercase"
+                  >
                     Klasa
                   </Text>
                   <Box className={classes.infoValueBox}>
@@ -239,7 +256,13 @@ export function InfoTab() {
                   </Box>
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text c="dimmed" size="xs" fw={600} tt="uppercase" mb={6}>
+                  <Text
+                    style={{ marginBottom: 6 }}
+                    c="muted"
+                    size="xs"
+                    fw={600}
+                    tt="uppercase"
+                  >
                     Ścieżka
                   </Text>
                   <Box className={classes.infoValueBox}>

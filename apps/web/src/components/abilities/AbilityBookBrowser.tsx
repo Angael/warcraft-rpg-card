@@ -1,6 +1,6 @@
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { Stack, Text } from "@/components/ui/primitives";
+import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
 import { getAbilityIdentityKey } from "@/domain/abilities/editor";
+import { Stack, Text } from "@/ui";
 import {
   Badge,
   CloseButton,
@@ -112,7 +112,7 @@ const AbilityCircleBlock = memo(function AbilityCircleBlock({
 }) {
   return (
     <Stack gap="xs">
-      <Text size="sm" fw={600} c="dimmed">
+      <Text size="sm" fw={600} c="muted">
         {circleGroup.circle}
       </Text>
       {circleGroup.candidates.map((candidate, index) => {
@@ -239,16 +239,16 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
           }
         />
         {raceBookLabelVisible && selectedOriginMissing ? (
-          <Text size="xs" c="dimmed">
+          <Text size="xs" c="muted">
             Brak wybranego pochodzenia w `/info`, więc lista zawiera zdolności
             wszystkich pochodzeń tej rasy.
           </Text>
         ) : null}
         <ScrollArea h={520} type="always" offsetScrollbars>
           {isBookSearchActive ? (
-            <Stack gap="sm" pt="xs">
+            <Stack style={{ paddingTop: "var(--sp-xs)" }} gap="sm">
               {flatBookSearchCandidates.length === 0 ? (
-                <Text size="sm" c="dimmed">
+                <Text size="sm" c="muted">
                   Brak zdolności pasujących do wyszukania.
                 </Text>
               ) : (
@@ -291,7 +291,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
               <Tabs.Panel value="race" pt="sm">
                 <Stack gap="md">
                   {raceBookCircles.length === 0 ? (
-                    <Text size="sm" c="dimmed">
+                    <Text size="sm" c="muted">
                       Nie znaleziono zdolności rasowych dla wybranych filtrów.
                     </Text>
                   ) : (
@@ -315,7 +315,7 @@ export const AbilityBookBrowser = memo(function AbilityBookBrowser({
                   <Stack gap="md">
                     {(classBookCirclesBySchool[schoolName] ?? []).length ===
                     0 ? (
-                      <Text size="sm" c="dimmed">
+                      <Text size="sm" c="muted">
                         Brak zdolności w tej szkole dla wybranych filtrów.
                       </Text>
                     ) : (

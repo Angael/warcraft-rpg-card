@@ -1,12 +1,4 @@
-/**
- * Why: centralize battle attack math and universal attack reminders outside the weapon loadout tile.
- * Use in: battle tab quick-reference where attack mode rules should stay visible even without a weapon selected.
- * Keep out: per-weapon descriptions, inventory editing, and equipment management.
- */
-import { UiTile } from "@/components/UiTile";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Stack, Text } from "@/components/ui/primitives";
 import {
   calculateCriticalHitChance,
   calculateShotRange,
@@ -17,6 +9,13 @@ import {
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+/**
+ * Why: centralize battle attack math and universal attack reminders outside the weapon loadout tile.
+ * Use in: battle tab quick-reference where attack mode rules should stay visible even without a weapon selected.
+ * Keep out: per-weapon descriptions, inventory editing, and equipment management.
+ */
+import { Stack, Text, UiTile } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { SegmentedControl } from "@mantine/core";
 import { Sword } from "lucide-react";
 import { useState } from "react";

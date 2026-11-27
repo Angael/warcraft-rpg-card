@@ -1,4 +1,4 @@
-import { Box, Group, Text } from "@/components/ui/primitives";
+import { Box, Group, Text } from "@/ui";
 import { memo } from "react";
 import classes from "../CharacterCreationWizard.module.css";
 
@@ -29,7 +29,7 @@ export const WizardStepHeader = memo(function WizardStepHeader({
         <Text fw={700} size="lg">
           {WIZARD_STEP_META[active].title}
         </Text>
-        <Text size="sm" c="dimmed">
+        <Text size="sm" c="muted">
           {WIZARD_STEP_META[active].description}
         </Text>
       </Box>

@@ -1,6 +1,6 @@
 import { AbilityCard } from "@/components/abilities/AbilityCard";
-import { Stack, Text } from "@/components/ui/primitives";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
+import { Stack, Text } from "@/ui";
 import { Grid, ScrollArea } from "@mantine/core";
 import { memo } from "react";
 
@@ -36,7 +36,12 @@ const AbilityListInner = memo(function AbilityListInner({
 
   if (groups.every((group) => group.items.length === 0)) {
     return (
-      <Text size="sm" c="dimmed" ta="center" py="md">
+      <Text
+        style={{ paddingBlock: "var(--sp-md)" }}
+        size="sm"
+        c="muted"
+        ta="center"
+      >
         {emptyMessage}
       </Text>
     );
@@ -52,11 +57,13 @@ const AbilityListInner = memo(function AbilityListInner({
               <Text
                 fw={700}
                 size={isBattleMode ? "sm" : "lg"}
-                c="dimmed"
+                c="muted"
                 ta={isBattleMode ? "left" : "center"}
-                mt={isBattleMode ? 0 : "md"}
                 tt="uppercase"
-                style={{ letterSpacing: "0.05em" }}
+                style={{
+                  marginTop: isBattleMode ? 0 : "var(--sp-md)",
+                  letterSpacing: "0.05em",
+                }}
               >
                 {group.label}
               </Text>

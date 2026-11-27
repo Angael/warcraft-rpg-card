@@ -8,7 +8,6 @@
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import { FloatingHelpers } from "@/components/FloatingHelpers";
-import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
@@ -16,6 +15,7 @@ import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { HomePage } from "@/pages/HomePage";
 import { useCharacterStore } from "@/store/characterStore";
 import { theme } from "@/theme/mantineTheme";
+import { EmberwakeLoader } from "@/ui";
 import { QuickFindHost } from "@/wiki/components/QuickFind";
 import { MantineProvider } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";

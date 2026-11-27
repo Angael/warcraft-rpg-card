@@ -1,4 +1,4 @@
-import { Group, Text } from "@/components/ui/primitives";
+import { Group, Text } from "@/ui";
 /**
  * Why: keep quick arithmetic parsing and display local to the sum helper.
  * Use from: FloatingHelpers accordion content.

@@ -1,4 +1,3 @@
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
@@ -8,6 +7,7 @@ import type {
   AlchemyIngredientDefinition,
   AlchemyRecipeDefinition,
 } from "@/types/alchemy";
+import { Group, Stack, Text } from "@/ui";
 import { ActionIcon, Image } from "@mantine/core";
 import { Minus, Plus } from "lucide-react";
 import { memo, useMemo, useState } from "react";
@@ -136,7 +136,7 @@ export function AlchemyInventoryList() {
 
   return (
     <Stack gap="xs">
-      <Text size="xs" c="dimmed" fw={700} tt="uppercase">
+      <Text size="xs" c="muted" fw={700} tt="uppercase">
         Alchemia w ekwipunku
       </Text>
       <div className={classes.list}>

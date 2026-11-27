@@ -1,12 +1,4 @@
-/**
- * Why: the sheet's left column (drawer on phones): battle mode toggle, resources, latest notes, PDF link.
- * Character identity, switching and account actions live in the top bar chip and on `/`.
- * Use in: SheetView.
- */
-import { UiTile } from "@/components/UiTile";
 import { SidebarResourcesPanel } from "@/components/sidebar/SidebarResourcesPanel";
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Stack, Text } from "@/components/ui/primitives";
 import {
   NOTES_PANEL_ANCHOR_ID,
   getNoteExcerpt,
@@ -15,6 +7,13 @@ import {
 import { useCharacterStore } from "@/store/characterStore";
 import { useNoteEditorModalStore } from "@/store/noteEditorModalStore";
 import { createCharacterNote } from "@/types/character";
+/**
+ * Why: the sheet's left column (drawer on phones): battle mode toggle, resources, latest notes, PDF link.
+ * Character identity, switching and account actions live in the top bar chip and on `/`.
+ * Use in: SheetView.
+ */
+import { Stack, Text, UiTile } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { ActionIcon, Button, UnstyledButton } from "@mantine/core";
 import { Flame, NotebookText, Pencil, Swords } from "lucide-react";
 import { useMemo } from "react";
@@ -85,7 +84,7 @@ export function AppSidebar({
     <aside className={sidebarColumnClass}>
       <div className={classes.scrollArea}>
         <div className={classes.scrollContent}>
-          <Stack gap={12} mt={0}>
+          <Stack gap={12}>
             <div className={classes.hideOnCompact}>
               <Button
                 className={battleButtonClass}
@@ -142,7 +141,7 @@ export function AppSidebar({
               }
             >
               {latestNotes.length === 0 ? (
-                <Text c="dimmed" size="sm">
+                <Text c="muted" size="sm">
                   Brak notatek.
                 </Text>
               ) : (
@@ -158,7 +157,7 @@ export function AppSidebar({
                         <Text fw={700} size="sm" lineClamp={1}>
                           {note.title || "Bez tytułu"}
                         </Text>
-                        <Text c="dimmed" size="xs" lineClamp={2}>
+                        <Text c="muted" size="xs" lineClamp={2}>
                           {getNoteExcerpt(note.content, 78) ||
                             "Brak treści notatki."}
                         </Text>

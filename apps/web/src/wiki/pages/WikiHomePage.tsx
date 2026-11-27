@@ -1,11 +1,10 @@
-import { PanelCard } from "@/components/ui/PanelCard";
-import { Title } from "@/components/ui/primitives";
 /**
  * Why: wiki landing: big quick-find entry, one tile per entry kind with counts, and the class → path,
  * race → origin and class → ability school trees (the most common ways players browse the handbook).
  * Use in: WikiRoutes (`/wiki`).
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
+import { Card, Title } from "@/ui";
 import { Link } from "react-router";
 import { EntryLink } from "../components/Entry";
 import { QuickFindTrigger } from "../components/QuickFind";
@@ -47,8 +46,8 @@ export function WikiHomePage() {
         <WikiLoading />
       ) : (
         <div className={s.twoCol}>
-          <PanelCard padding="md">
-            <Title order={3} mb="sm">
+          <Card padding="md">
+            <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
               Klasy i ścieżki
             </Title>
             <ul className={s.tree}>
@@ -67,9 +66,9 @@ export function WikiHomePage() {
                 </li>
               ))}
             </ul>
-          </PanelCard>
-          <PanelCard padding="md">
-            <Title order={3} mb="sm">
+          </Card>
+          <Card padding="md">
+            <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
               Rasy i pochodzenia
             </Title>
             <ul className={s.tree}>
@@ -88,9 +87,9 @@ export function WikiHomePage() {
                 </li>
               ))}
             </ul>
-          </PanelCard>
-          <PanelCard padding="md" className={s.homeWide}>
-            <Title order={3} mb="sm">
+          </Card>
+          <Card padding="md" className={s.homeWide}>
+            <Title style={{ marginBottom: "var(--sp-sm)" }} order={3}>
               Szkoły i księgi zdolności
             </Title>
             <ul className={s.tree}>
@@ -125,7 +124,7 @@ export function WikiHomePage() {
                 </ul>
               </li>
             </ul>
-          </PanelCard>
+          </Card>
         </div>
       )}
     </div>

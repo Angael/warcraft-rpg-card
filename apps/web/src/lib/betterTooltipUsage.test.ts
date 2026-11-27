@@ -5,11 +5,11 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const SRC_DIR = join(process.cwd(), "src");
-// Mantine Tooltip/HoverCard are being phased out; hints use `Tooltip` from @/components/ui/primitives.
+// Mantine Tooltip/HoverCard are being phased out; hints use `Tooltip` from @/ui.
 const FORBIDDEN_IMPORT =
   /import\s*(?:type\s*)?\{[^}]*\b(?:Tooltip|HoverCard)\b[^}]*\}\s*from\s*"@mantine\/core"/;
 const ALLOWED = new Set([
-  "src/components/ui/BetterTooltip.tsx",
+  "src/ui/legacy/BetterTooltip.tsx",
   "src/components/tabs/classTab/OptionEffects.tsx",
 ]);
 
@@ -44,7 +44,7 @@ describe("BetterTooltip usage guard", () => {
       )
       .map(
         (absolutePath) =>
-          `${relative(process.cwd(), absolutePath)}: use Tooltip from @/components/ui/primitives (no Mantine Tooltip/HoverCard)`,
+          `${relative(process.cwd(), absolutePath)}: use Tooltip from @/ui (no Mantine Tooltip/HoverCard)`,
       );
 
     expect(failures).toEqual([]);

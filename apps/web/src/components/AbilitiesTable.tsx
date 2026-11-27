@@ -5,7 +5,6 @@ import {
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
 import { EmptyAbilitiesState } from "@/components/abilities/EmptyAbilitiesState";
-import { Stack, Text } from "@/components/ui/primitives";
 import {
   getNonStandardAbilityParts,
   isModifiedOrCustomAbility,
@@ -16,6 +15,7 @@ import {
   resolveAbility,
 } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
+import { Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
 
 const SOURCE_CATEGORY_ORDER: SourceCategory[] = [
@@ -145,7 +145,12 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
       {abilities.length === 0 ? (
         <EmptyAbilitiesState />
       ) : filtered.length === 0 ? (
-        <Text size="sm" c="dimmed" ta="center" py="md">
+        <Text
+          style={{ paddingBlock: "var(--sp-md)" }}
+          size="sm"
+          c="muted"
+          ta="center"
+        >
           Brak zdolności pasujących do filtrów.
         </Text>
       ) : null}

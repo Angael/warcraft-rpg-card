@@ -1,6 +1,6 @@
-import { Group, Text } from "@/components/ui/primitives";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { useAuthStore } from "@/store/useAuthStore";
+import { Group, Text } from "@/ui";
 import { Avatar, Button, Loader, Menu } from "@mantine/core";
 import { LogIn, LogOut, User } from "lucide-react";
 
@@ -47,7 +47,7 @@ export function AuthButton() {
                   {user.displayName ?? "Użytkownik"}
                 </Text>
                 {user.email && (
-                  <Text size="xs" c="dimmed" lineClamp={1}>
+                  <Text size="xs" c="muted" lineClamp={1}>
                     {user.email}
                   </Text>
                 )}

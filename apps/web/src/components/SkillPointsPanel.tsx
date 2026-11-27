@@ -1,5 +1,3 @@
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -7,6 +5,8 @@ import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTIC_NAMES } from "@/types/enums";
+import { Group, Stack, Text } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import {
   Badge,
   Button,
@@ -63,14 +63,14 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
             size="1.7rem"
             fw={800}
             lh={1}
-            c={overspent ? "red.7" : "dark.8"}
+            c={overspent ? "danger" : "default"}
           >
             {remaining}
           </Text>
-          <Text size="sm" c="dimmed" pb={5}>
+          <Text style={{ paddingBottom: 5 }} size="sm" c="muted">
             pozostało
           </Text>
-          <Text size="xs" c="dimmed" pb={6}>
+          <Text style={{ paddingBottom: 6 }} size="xs" c="muted">
             pula: {total}
           </Text>
         </Group>
@@ -82,7 +82,7 @@ function PoolCard({ label, tooltip, total, spent, accent }: PoolCardProps) {
           color={overspent ? "red" : "blue"}
         />
 
-        <Text size="xs" c="dimmed">
+        <Text size="xs" c="muted">
           wydano: {spent}
         </Text>
       </Stack>
@@ -214,7 +214,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                 positiveSkillCosts.length === 0 &&
                 paidAbilities.length === 0 &&
                 paidAlchemyRecipes.length === 0 ? (
-                  <Text size="sm" c="dimmed">
+                  <Text size="sm" c="muted">
                     Brak wydanych punktów.
                   </Text>
                 ) : null}
@@ -296,7 +296,7 @@ export const SkillPointsPanel = memo(function SkillPointsPanel({
                 {freeSkills.length === 0 &&
                 freeAbilities.length === 0 &&
                 freeAlchemyRecipes.length === 0 ? (
-                  <Text size="sm" c="dimmed">
+                  <Text size="sm" c="muted">
                     Brak darmowych elementów.
                   </Text>
                 ) : null}

@@ -1,7 +1,7 @@
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Group } from "@/components/ui/primitives";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
+import { Group } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { ActionIcon, Badge, Button } from "@mantine/core";
 import { BookCheck, BookX, Minus, Plus } from "lucide-react";
 import { useMemo } from "react";

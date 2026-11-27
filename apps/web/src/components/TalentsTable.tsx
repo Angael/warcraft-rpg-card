@@ -1,5 +1,4 @@
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { Group, Stack, Text } from "@/components/ui/primitives";
+import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
 import { getMissingPathDecisionsUpToLevel } from "@/lib/classPathDecisions";
 import { getClassTalentDefinitions } from "@/lib/classTalentData";
 import {
@@ -15,6 +14,7 @@ import type {
   TalentDecisionRecord,
   TalentTier,
 } from "@/types/talentProgression";
+import { Group, Stack, Text } from "@/ui";
 import { Badge, Button, Card, Grid, Modal, Radio } from "@mantine/core";
 import { memo, useMemo, useState } from "react";
 
@@ -97,7 +97,7 @@ export const TalentsTable = memo(function TalentsTable() {
 
   if (definitions.length === 0) {
     return (
-      <Text size="sm" c="dimmed">
+      <Text size="sm" c="muted">
         Brak zdefiniowanych talentów dla tej klasy.
       </Text>
     );
@@ -105,11 +105,11 @@ export const TalentsTable = memo(function TalentsTable() {
 
   return (
     <Stack gap="sm">
-      <Text size="sm" c="dimmed">
+      <Text size="sm" c="muted">
         Talenty: 1 wybór na każdy próg 5 poziomów (od poziomu 5 do 25).
       </Text>
       {unlockedTiers.length === 0 ? (
-        <Text size="sm" c="dimmed">
+        <Text size="sm" c="muted">
           Na obecnym poziomie brak dostępnych talentów.
         </Text>
       ) : null}
@@ -127,7 +127,7 @@ export const TalentsTable = memo(function TalentsTable() {
                 <Card withBorder padding="md">
                   <Stack gap="sm">
                     <Text fw={700}>Talent {tier} lvl</Text>
-                    <Text size="sm" c="dimmed">
+                    <Text size="sm" c="muted">
                       Brak danych talentów dla tego progu.
                     </Text>
                   </Stack>
@@ -188,14 +188,14 @@ export const TalentsTable = memo(function TalentsTable() {
                       </Group>
                       <Text
                         size="sm"
-                        c="dimmed"
+                        c="muted"
                         style={{ whiteSpace: "pre-wrap" }}
                       >
                         <ShortcutAwareText text={option.description} />
                       </Text>
                     </Stack>
                   ) : (
-                    <Text size="sm" c="dimmed">
+                    <Text size="sm" c="muted">
                       Nie wybrano jeszcze talentu.
                     </Text>
                   )}
@@ -218,7 +218,7 @@ export const TalentsTable = memo(function TalentsTable() {
       >
         {modalState ? (
           <Stack gap="md">
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="muted">
               {
                 getClassTalentDefinitions(modalState.decision.classId).find(
                   (entry) => entry.tier === modalState.decision.tier,
@@ -249,7 +249,7 @@ export const TalentsTable = memo(function TalentsTable() {
                       </Group>
                       <Text
                         size="sm"
-                        c="dimmed"
+                        c="muted"
                         style={{ whiteSpace: "pre-wrap" }}
                       >
                         <ShortcutAwareText text={option.description} />

@@ -5,8 +5,8 @@
  * Keep out: wizard logic.
  */
 import { analytics } from "@/analytics";
-import { Group, Text } from "@/components/ui/primitives";
 import { useCharacterStore } from "@/store/characterStore";
+import { Group, Text } from "@/ui";
 import { Button, Modal } from "@mantine/core";
 import { useState } from "react";
 

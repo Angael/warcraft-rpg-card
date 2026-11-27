@@ -1,9 +1,3 @@
-import {
-  type LegendGridColumn,
-  type LegendGridRow,
-  LegendInputGrid,
-} from "@/components/ui/LegendInputGrid";
-import { Stack, Text } from "@/components/ui/primitives";
 import { calculateSkillChance } from "@/lib/calculations";
 import {
   ADVANCED_SKILL_RANK_COSTS,
@@ -20,6 +14,13 @@ import {
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import {
+  type LegendGridColumn,
+  type LegendGridRow,
+  LegendInputGrid,
+  Stack,
+  Text,
+} from "@/ui";
 import { useMediaQuery } from "@mantine/hooks";
 import { memo } from "react";
 
@@ -107,13 +108,13 @@ const renderEffectPreview = (
       {levels.map(({ level, levelBonus, levelEffect, unlocked }) => {
         return (
           <Text key={`${reference.key}-preview-${level}`} size="xs" lh={1.2}>
-            <Text span fw={700} c={unlocked ? "gray.8" : "gray.6"}>
+            <Text span fw={700} c={unlocked ? "secondary" : "muted"}>
               Poziom {level}:
             </Text>
             {showUnlearnedEffects ? (
               <>
                 {" "}
-                <Text span c={unlocked ? "gray.7" : "gray.5"} size="xs">
+                <Text span c={unlocked ? "secondary" : "faint"} size="xs">
                   +{levelBonus} szansy
                 </Text>
               </>
@@ -121,7 +122,7 @@ const renderEffectPreview = (
             {levelEffect ? (
               <>
                 {showUnlearnedEffects ? " • " : " "}
-                <Text span c={unlocked ? "gray.6" : "gray.5"} size="xs">
+                <Text span c={unlocked ? "muted" : "faint"} size="xs">
                   {levelEffect}
                 </Text>
               </>
@@ -339,7 +340,7 @@ export const SkillsTable = memo(function SkillsTable({
             minTableWidth="620px"
             legendColumnWidth="190px"
           />
-          <Text size="xs" c="dimmed">
+          <Text size="xs" c="muted">
             {formatRankCostsCaption(
               BATTLE_SKILL_RANK_COSTS,
               "Każda ranga umiejętności bitewnej",
@@ -357,7 +358,7 @@ export const SkillsTable = memo(function SkillsTable({
             minTableWidth="620px"
             legendColumnWidth="190px"
           />
-          <Text size="xs" c="dimmed">
+          <Text size="xs" c="muted">
             {formatRankCostsCaption(
               BASIC_SKILL_RANK_COSTS,
               "Każda ranga umiejętności podstawowej",
@@ -368,7 +369,7 @@ export const SkillsTable = memo(function SkillsTable({
 
       {showAdvanced ? (
         <Stack gap={6}>
-          <Text size="xs" c="dimmed">
+          <Text size="xs" c="muted">
             Bonus = ranga × 10.
           </Text>
           <LegendInputGrid
@@ -378,7 +379,7 @@ export const SkillsTable = memo(function SkillsTable({
             minTableWidth="500px"
             legendColumnWidth="190px"
           />
-          <Text size="xs" c="dimmed">
+          <Text size="xs" c="muted">
             {formatRankCostsCaption(
               ADVANCED_SKILL_RANK_COSTS,
               "Każda ranga umiejętności zaawansowanej",

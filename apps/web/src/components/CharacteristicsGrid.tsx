@@ -1,13 +1,14 @@
-import {
-  type LegendGridColumn,
-  type LegendGridRow,
-  LegendInputGrid,
-} from "@/components/ui/LegendInputGrid";
-import { Stack, Text } from "@/components/ui/primitives";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
+import {
+  type LegendGridColumn,
+  type LegendGridRow,
+  LegendInputGrid,
+  Stack,
+  Text,
+} from "@/ui";
 import { useMediaQuery } from "@mantine/hooks";
 
 const COLUMNS: LegendGridColumn[] = [
@@ -141,7 +142,7 @@ export function CharacteristicsGrid() {
         legendColumnWidth="96px"
         minTableWidth="410px"
       />
-      <Text size="xs" c="dimmed">
+      <Text size="xs" c="muted">
         Rozwój cech (progi): {characteristicCostCaption}. Maksymalnie 20.
       </Text>
     </Stack>

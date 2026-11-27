@@ -6,10 +6,10 @@
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import "@/index.css";
-import { theme } from "@/theme/mantineTheme";
 import { MantineProvider } from "@mantine/core";
 import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
+import { theme } from "../theme/mantineTheme";
 
 export function StoryProviders({ children }: { children: ReactNode }) {
   return (

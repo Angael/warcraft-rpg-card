@@ -12,11 +12,14 @@
 - Race/origin/class/path immutable after creation; change requires reset/new character.
 - Existing localStorage chars migrated with `isCreated: true`.
 
-## UI (Mantine phase-out)
-- No new code can use Mantine; it's being phased out. Use `src/components/ui/primitives` (import from `@/components/ui/primitives`) and tokens in `src/styles/tokens.css`.
-- Touching a file that uses Mantine: prefer migrating what you touch to primitives.
-- Every new, reworked or redesigned component gets a story (`*.stories.tsx` next to it; Storybook: `pnpm storybook`). Story groups: `Foundations`, `Primitives`, `Overlays`, `Composites`, `Compare`.
-- Tooltips: only `Tooltip` from primitives (no Mantine Tooltip/HoverCard, no native `title=` hints).
+## UI (design system, Mantine phase-out)
+- No new code can use Mantine; it's being phased out. Touching a file that uses Mantine: prefer migrating what you touch.
+- Reusable UI lives in `src/ui` and is imported from `@/ui`: `ui/primitives` (Box/Stack/Group/Text/Button/IconButton/Badge/Card/Tooltip…), `ui/composites` (UiTile, LegendInputGrid…), `ui/tokens.css`. `src/ui` stays domain-free (no `@/store`, `@/lib`, `@/data`, `@/wiki`, `@/components`, Mantine); domain-aware shared pieces go in `src/components/shared`. Enforced by `src/ui/uiBoundary.test.ts`.
+- Colours are semantic only: `--text-*`, `--bg-*`, `--border*`, `--tone-{accent,neutral,success,warning,danger,info,magic}`. Never `--palette-*` or hex in components; the accent is `--accent-0..9` (future user theme). Showcase: Storybook › Foundations/Tokens.
+- Primitives are not a Mantine clone: no margin/padding shorthand props (space with parent `gap`, Card `padding`, or CSS); actions (`Button`, `IconButton`, `Badge`) take no style shorthands; colour via `tone`/`c` semantic names.
+- `IconButton` requires `tooltip` (a string also becomes its aria-label); pass `tooltip={null}` + `aria-label` only when the icon is self-evident.
+- Tooltips: only `Tooltip` from `@/ui` (no Mantine Tooltip/HoverCard, no native `title=` hints).
+- Every new, reworked or redesigned component gets a story (`*.stories.tsx` next to it; `pnpm storybook`). Groups: `Foundations`, `Primitives`, `Overlays`, `Composites`.
 
 ## Canonical sources
 - Class paths: `src/data/paths/classPathData.ts`.

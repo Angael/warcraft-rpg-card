@@ -1,7 +1,5 @@
 import { analytics } from "@/analytics";
-import { UiTile } from "@/components/UiTile";
 import { WizardStepContent } from "@/components/creation/WizardStepContent";
-import { Stack } from "@/components/ui/primitives";
 import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import {
   getOriginStartingData,
@@ -43,6 +41,7 @@ import {
   isClassPathId,
   isRaceId,
 } from "@/types/enums";
+import { Stack, UiTile } from "@/ui";
 import { memo, useCallback, useMemo, useState } from "react";
 
 interface CharacterCreationWizardProps {
@@ -274,7 +273,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   };
 
   return (
-    <Stack gap="lg" maw={860} mx="auto">
+    <Stack style={{ marginInline: "auto" }} gap="lg" maw={860}>
       <UiTile collapsible={false}>
         <WizardStepContent
           active={active}

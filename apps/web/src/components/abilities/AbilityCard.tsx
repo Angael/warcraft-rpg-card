@@ -1,10 +1,9 @@
-import { UiTile } from "@/components/UiTile";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { Group, Stack, Text } from "@/components/ui/primitives";
+import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
+import { Group, Stack, Text, UiTile } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { ActionIcon, Badge } from "@mantine/core";
 import { Edit3, Pencil, Trash2 } from "lucide-react";
 import { startTransition, useCallback } from "react";
@@ -61,7 +60,11 @@ export function AbilityCard({
 
   return (
     <UiTile collapsible={false}>
-      <Group justify="space-between" align="flex-start" mb="xs">
+      <Group
+        style={{ marginBottom: "var(--sp-xs)" }}
+        justify="space-between"
+        align="flex-start"
+      >
         <Stack gap={4}>
           <Group gap={6} wrap="wrap">
             <Text fw={700}>{ability.name || "Nowa zdolność"}</Text>
@@ -112,7 +115,7 @@ export function AbilityCard({
 
       <Text
         size={isBattleVariant ? "xs" : "sm"}
-        c={isBattleVariant ? "gray.7" : undefined}
+        c={isBattleVariant ? "secondary" : undefined}
         style={{ whiteSpace: "pre-wrap" }}
       >
         {ability.description ? (

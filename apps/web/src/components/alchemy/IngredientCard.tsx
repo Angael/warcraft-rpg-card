@@ -1,8 +1,8 @@
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { Text } from "@/components/ui/primitives";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
+import { Text } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { ActionIcon } from "@mantine/core";
 import { Minus, Plus } from "lucide-react";
 import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
@@ -76,7 +76,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
 
         {ingredient.whereToFind && (
           <div className={classes.ingredientMetaBox}>
-            <Text size="xs" fw={700} tt="uppercase" c="dimmed">
+            <Text size="xs" fw={700} tt="uppercase" c="muted">
               Gdzie szukać
             </Text>
             <Text size="sm" className={classes.metaValue}>
@@ -87,7 +87,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
 
         {ingredient.harvestChecks?.length ? (
           <div className={classes.ingredientMetaBox}>
-            <Text size="xs" fw={700} tt="uppercase" c="dimmed">
+            <Text size="xs" fw={700} tt="uppercase" c="muted">
               Wymagania
             </Text>
             <Text size="sm" className={classes.metaValueAlert}>

@@ -7,7 +7,6 @@
  */
 import { analytics } from "@/analytics";
 import { useResetCharacter } from "@/components/shell/ResetCharacterModal";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -19,6 +18,7 @@ import {
 } from "@/store/firestoreCharacterRepository";
 import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
+import { Group, Stack, Text } from "@/ui";
 import { Button, Modal } from "@mantine/core";
 import { Cloud, LogIn, Plus, Upload, UserRound } from "lucide-react";
 import { type ChangeEvent, useRef, useState } from "react";
@@ -212,7 +212,7 @@ export function CharacterRoster() {
         <div className={`${classes.empty} ${classes.reveal}`}>
           <UserRound size={28} className={classes.emptyIcon} />
           <Text fw={700}>Nie masz jeszcze żadnej postaci</Text>
-          <Text size="sm" c="dimmed">
+          <Text size="sm" c="muted">
             Stwórz nową w kreatorze albo zaimportuj plik JSON.
           </Text>
           <Button mt="xs" leftSection={<Plus size={16} />} onClick={handleNew}>
@@ -237,7 +237,7 @@ export function CharacterRoster() {
       ) : null}
 
       {error ? (
-        <Text c="red" size="sm">
+        <Text c="danger" size="sm">
           {error}
         </Text>
       ) : null}

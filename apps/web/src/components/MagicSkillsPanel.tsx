@@ -1,7 +1,3 @@
-import { UiTile } from "@/components/UiTile";
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
-import { TileValuePill } from "@/components/ui/TileValuePill";
-import { Group, Stack, Text } from "@/components/ui/primitives";
 import {
   CLASS_BUM_FORMULA_BY_CLASS_ID,
   calculateClassBUM,
@@ -11,6 +7,8 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { isClassId } from "@/types/enums";
+import { Group, Stack, Text, TileValuePill, UiTile } from "@/ui";
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { Badge, NumberInput } from "@mantine/core";
 import { WandSparkles } from "lucide-react";
 import { memo } from "react";
@@ -55,7 +53,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
     >
       <Stack gap="xs">
         <Group gap="sm" wrap="nowrap" justify="space-between">
-          <Text size="sm" c="dimmed" style={{ whiteSpace: "nowrap" }}>
+          <Text size="sm" c="muted" style={{ whiteSpace: "nowrap" }}>
             Bazowe Umiejętności Magiczne
           </Text>
           <Badge
@@ -72,7 +70,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
           <BetterTooltip label={`Ranga SM: ${smRank} × 10`}>
             <Text
               size="sm"
-              c="dimmed"
+              c="muted"
               style={{ whiteSpace: "nowrap", cursor: "help" }}
             >
               Sztuka Magiczna
@@ -89,7 +87,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
         </Group>
 
         <Group gap="sm" wrap="nowrap" justify="space-between">
-          <Text size="sm" c="dimmed" style={{ whiteSpace: "nowrap" }}>
+          <Text size="sm" c="muted" style={{ whiteSpace: "nowrap" }}>
             Bonus z ekwipunku
           </Text>
           <NumberInput
@@ -132,7 +130,7 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
           </Group>
         </div>
 
-        <Text size="xs" c="dimmed" lh={1.3}>
+        <Text size="xs" c="muted" lh={1.3}>
           BUM: {bumFormula}
         </Text>
       </Stack>

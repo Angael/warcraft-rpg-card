@@ -1,13 +1,10 @@
 import { TalentsTable } from "@/components/TalentsTable";
-import { UiTile } from "@/components/UiTile";
 import {
   type AbilityPreview,
   BonusSection,
 } from "@/components/tabs/classTab/BonusSection";
 import { PathDecisionModal } from "@/components/tabs/classTab/PathDecisionModal";
 import { ResolvedDecisionCard } from "@/components/tabs/classTab/ResolvedDecisionCard";
-import { Stack, Text } from "@/components/ui/primitives";
-import { Tooltip } from "@/components/ui/primitives";
 import { CLASS_NAME } from "@/data/classes";
 import { RACE_NAME } from "@/data/races";
 import type { SkillGrant } from "@/data/starting/classStartingData";
@@ -42,6 +39,7 @@ import type {
   PendingPathDecision,
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
+import { Stack, Text, Tooltip, UiTile } from "@/ui";
 import { Badge, Grid } from "@mantine/core";
 import {
   ArrowBigRightDash,
@@ -490,11 +488,11 @@ export function ClassTab() {
       >
         <Stack gap="sm">
           {!pathDefinition ? (
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="muted">
               Brak definicji ścieżki dla tej klasy.
             </Text>
           ) : availableDecisionDefs.length === 0 ? (
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="muted">
               Na obecnym poziomie nie ma jeszcze decyzji ścieżki.
             </Text>
           ) : (

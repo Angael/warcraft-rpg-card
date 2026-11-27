@@ -1,9 +1,3 @@
-/**
- * Why: show handbook formulas resolved for the selected character while browsing the wiki.
- * Use in: wiki text and stat values. Renders plain text unchanged when no created character is active.
- * Keep out: formula parsing (see `lib/charFormula`).
- */
-import { BetterTooltip } from "@/components/ui/BetterTooltip";
 import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import { ADVANCED_SHORTCUT_NAMES } from "@/lib/shortcutText";
 import {
@@ -13,6 +7,12 @@ import {
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS, isClassId } from "@/types/enums";
+/**
+ * Why: show handbook formulas resolved for the selected character while browsing the wiki.
+ * Use in: wiki text and stat values. Renders plain text unchanged when no created character is active.
+ * Keep out: formula parsing (see `lib/charFormula`).
+ */
+import { BetterTooltip } from "@/ui/legacy/BetterTooltip";
 import { Fragment, type ReactNode, useMemo } from "react";
 import { type FormulaValues, resolveFormulas } from "../lib/charFormula";
 import s from "./Entry.module.css";

@@ -1,4 +1,3 @@
-import { Stack, Text } from "@/components/ui/primitives";
 import {
   getAbilityIdentityKey,
   toStoredAbility,
@@ -6,6 +5,7 @@ import {
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
+import { Stack, Text } from "@/ui";
 import { Button, Paper } from "@mantine/core";
 import { memo, useMemo } from "react";
 
@@ -67,7 +67,7 @@ export const EmptyAbilitiesState = memo(function EmptyAbilitiesState() {
   return (
     <Paper withBorder p="lg">
       <Stack align="center" gap="sm">
-        <Text size="sm" c="dimmed" ta="center">
+        <Text size="sm" c="muted" ta="center">
           Brak zdolności. Możesz je dodać ręcznie albo zainicjalizować zdolności
           rasowe i pochodzenia.
         </Text>

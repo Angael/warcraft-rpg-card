@@ -1,5 +1,4 @@
-import { ShortcutAwareText } from "@/components/ui/ShortcutAwareText";
-import { Divider, Group, Stack, Text } from "@/components/ui/primitives";
+import { ShortcutAwareText } from "@/components/shared/ShortcutAwareText";
 import {
   calculateShotRange,
   calculateThrowRange,
@@ -8,6 +7,7 @@ import {
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
+import { Divider, Group, Stack, Text } from "@/ui";
 import {
   ActionIcon,
   Button,
@@ -116,7 +116,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                     {weapon.name.trim() || "Nowa broń"}
                   </Text>
                   {weapon.count !== 1 ? (
-                    <Text size="sm" c="dimmed" fw={700}>
+                    <Text size="sm" c="muted" fw={700}>
                       (x{weapon.count})
                     </Text>
                   ) : null}
@@ -152,10 +152,10 @@ export const WeaponsTable = memo(function WeaponsTable() {
 
               <div>
                 {hasHitBadge || hasDamageBadge ? (
-                  <Stack gap={2} mt={6}>
+                  <Stack style={{ marginTop: 6 }} gap={2}>
                     {hasHitBadge ? (
                       <Group justify="space-between" gap="md">
-                        <Text size="sm" c="gray.7" fw={600}>
+                        <Text size="sm" c="secondary" fw={600}>
                           Trafienie
                         </Text>
                         <Text size="sm" fw={700}>
@@ -165,7 +165,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                     ) : null}
                     {weapon.type === "thrown" ? (
                       <Group justify="space-between" gap="md">
-                        <Text size="sm" c="gray.7" fw={600}>
+                        <Text size="sm" c="secondary" fw={600}>
                           Zasięg rzutu
                         </Text>
                         <Text size="sm" fw={700}>
@@ -175,7 +175,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                     ) : null}
                     {weapon.type === "ranged" ? (
                       <Group justify="space-between" gap="md">
-                        <Text size="sm" c="gray.7" fw={600}>
+                        <Text size="sm" c="secondary" fw={600}>
                           Zasięg strzału
                         </Text>
                         <Text size="sm" fw={700}>
@@ -189,7 +189,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                         gap="md"
                         align="flex-start"
                       >
-                        <Text size="sm" c="gray.7" fw={600}>
+                        <Text size="sm" c="secondary" fw={600}>
                           Obrażenia
                         </Text>
                         <Text
@@ -210,10 +210,10 @@ export const WeaponsTable = memo(function WeaponsTable() {
                 ) : null}
               </div>
 
-              <Divider my="xs" />
+              <Divider style={{ marginBlock: "var(--sp-xs)" }} />
 
               <Stack gap={6}>
-                <Text size="sm" c="gray.8" fw={500}>
+                <Text size="sm" c="secondary" fw={500}>
                   Typ:{" "}
                   {weapon.type === "melee"
                     ? "Wręcz"
@@ -227,7 +227,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                   size="md"
                   display="block"
                   style={{ whiteSpace: "pre-wrap" }}
-                  c="gray.8"
+                  c="secondary"
                   lh={1.35}
                 >
                   {weapon.notes.trim() ? (
@@ -236,7 +236,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
                     "Brak opisu."
                   )}
                 </Text>
-                <Text size="xs" c="gray.6" ta="right">
+                <Text size="xs" c="muted" ta="right">
                   Waga: {weapon.weight.toFixed(1)}j
                 </Text>
               </Stack>

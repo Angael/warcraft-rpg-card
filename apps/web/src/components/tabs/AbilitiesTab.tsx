@@ -1,11 +1,9 @@
 import { AbilitiesTable } from "@/components/AbilitiesTable";
 import { MagicSkillsPanel } from "@/components/MagicSkillsPanel";
 import { SkillPointsPanel } from "@/components/SkillPointsPanel";
-import { UiTile } from "@/components/UiTile";
-import { TileValuePill } from "@/components/ui/TileValuePill";
-import { Stack } from "@/components/ui/primitives";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
+import { Stack, TileValuePill, UiTile } from "@/ui";
 import { Button } from "@mantine/core";
 import { BookOpenCheck, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";

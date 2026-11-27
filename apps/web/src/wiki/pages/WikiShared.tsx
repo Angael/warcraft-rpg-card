@@ -2,8 +2,7 @@
  * Why: small building blocks shared by wiki pages: loading state, not-found state and breadcrumbs.
  * Use in: wiki pages only.
  */
-import { EmberwakeLoader } from "@/components/loading/EmberwakeLoader";
-import { Text } from "@/components/ui/primitives";
+import { EmberwakeLoader, Text } from "@/ui";
 import { Button } from "@mantine/core";
 import { ChevronRight } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
@@ -22,7 +21,7 @@ export function WikiLoading() {
 export function HandbookLoadError() {
   return (
     <div className={s.loading}>
-      <Text c="red">Nie udało się wczytać podręcznika.</Text>
+      <Text c="danger">Nie udało się wczytać podręcznika.</Text>
       <Button size="xs" variant="light" onClick={retryHandbook}>
         Spróbuj ponownie
       </Button>
