@@ -2,19 +2,17 @@
   --dock-tone: var(--tone-accent);
   position: relative;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  min-height: 56px;
-  padding: 6px 18px 6px 7px;
-  border-radius: var(--r-pill);
+  max-width: calc(100vw - 96px);
+  padding: 8px 12px 8px 8px;
+  border-radius: 22px;
   background: color-mix(in srgb, var(--dock-tone) 12%, var(--bg-solid));
   box-shadow: inset 0 0 0 1.5px
     color-mix(in srgb, var(--dock-tone) 55%, transparent), var(--shadow-float);
   color: var(--text);
   text-align: left;
   white-space: nowrap;
-  transition: background-color var(--dur-fast) ease, transform var(--dur-fast)
-    ease;
   animation: dockIn var(--dur-med) var(--ease-out);
 }
 
@@ -33,19 +31,6 @@
   --dock-tone: var(--tone-danger);
 }
 
-.dock:hover {
-  background: color-mix(in srgb, var(--dock-tone) 20%, var(--bg-solid));
-}
-
-.dock:active {
-  transform: translateY(1px);
-}
-
-.dock:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 .iconWrap {
   flex: none;
   display: grid;
@@ -60,8 +45,69 @@
 .body {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 6px;
   min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-right: 6px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--dock-tone) 10%, var(--bg-solid));
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--dock-tone) 35%, transparent);
+  transition: background-color var(--dur-fast) ease;
+}
+
+.link:hover {
+  background: color-mix(in srgb, var(--dock-tone) 24%, var(--bg-solid));
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.linkActive {
+  background: var(--dock-tone);
+  color: var(--bg-solid);
+  box-shadow: none;
+}
+
+.linkActive:hover {
+  background: var(--dock-tone);
+}
+
+/* "A choice waits here" dot on the Klasa link. */
+.flag {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dock-tone);
+}
+
+.linkActive .flag {
+  background: var(--bg-solid);
 }
 
 .label {

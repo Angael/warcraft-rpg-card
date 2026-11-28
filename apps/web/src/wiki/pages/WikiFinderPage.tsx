@@ -4,7 +4,8 @@
  * filters and group-by (kindFinders.ts), grouped results that keep their groups while searching (best hit first).
  * Desktop keeps the selected entry open beside the list (`?id=`, follows ↑/↓) as the full entry (EntryPane):
  * this is the main way to read these kinds there, entry pages redirect here. Phones open the entry page.
- * Search, filters and grouping live in the URL so Back and shared links keep them.
+ * Search, filters and grouping live in the URL so Back and shared links keep them. Every URL update runs in a
+ * transition (the Finder does it for the query), so typing, ↑/↓ and filter changes never wait on the re-render.
  * Use in: WikiKindPage, for kinds listed in KIND_FINDERS (mount with `key={kind}`).
  * Keep out: per-kind filter/grouping definitions (kindFinders.ts), entry rendering (components/Entry).
  */
@@ -20,7 +21,7 @@ import {
 } from "@/ui";
 import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
 import { ListTree } from "lucide-react";
-import { useDeferredValue, useEffect, useMemo } from "react";
+import { useEffect, useMemo, useTransition } from "react";
 import {
   Link,
   Navigate,
@@ -66,7 +67,8 @@ export function WikiFinderPage({
   const { hash } = useLocation();
   const wide = useMediaQuery(FINDER_MIN_WIDTH);
   const q = params.get("q") ?? "";
-  const deferredQ = useDeferredValue(q.trim());
+  const searchQ = q.trim();
+  const [pending, startTransition] = useTransition();
   const selectedId = params.get("id") ?? "";
 
   const groupingOptions = useMemo(
@@ -92,16 +94,18 @@ export function WikiFinderPage({
   );
 
   const setParam = (patch: Record<string, string | undefined>) =>
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        for (const [k, v] of Object.entries(patch)) {
-          if (v) next.set(k, v);
-          else next.delete(k);
-        }
-        return next;
-      },
-      { replace: true, preventScrollReset: true },
+    startTransition(() =>
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          for (const [k, v] of Object.entries(patch)) {
+            if (v) next.set(k, v);
+            else next.delete(k);
+          }
+          return next;
+        },
+        { replace: true, preventScrollReset: true },
+      ),
     );
 
   const all = useMemo(() => hb.byKind.get(kind) ?? [], [hb, kind]);
@@ -143,15 +147,15 @@ export function WikiFinderPage({
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `active` is captured through activeKey
   const visible = useMemo(() => {
-    const base = deferredQ
-      ? search(docs, deferredQ, { limit: all.length }).map((h) => h.entry)
+    const base = searchQ
+      ? search(docs, searchQ, { limit: all.length }).map((h) => h.entry)
       : all;
     return base.filter((e) =>
       active.every(
         (a, i) => !a.set || filterValues[i]!.get(e.id)?.includes(a.value),
       ),
     );
-  }, [all, docs, deferredQ, activeKey, filterValues]);
+  }, [all, docs, searchQ, activeKey, filterValues]);
 
   // Map insertion order = first appearance, so with a query the group holding the best hit comes first.
   const groups = useMemo<FinderGroup<HandbookEntry>[]>(() => {
@@ -164,7 +168,7 @@ export function WikiFinderPage({
       else map.set(k, [e]);
     }
     const keys = [...map.keys()];
-    if (grouping.sort && !deferredQ)
+    if (grouping.sort && !searchQ)
       keys.sort((a, b) => grouping.sort!(a, b, hb));
     return keys.map((key) => {
       const items = map.get(key)!;
@@ -184,7 +188,7 @@ export function WikiFinderPage({
         items,
       };
     });
-  }, [visible, grouping, hb, deferredQ]);
+  }, [visible, grouping, hb, searchQ]);
 
   const fromUrlRaw = selectedId ? hb.byId.get(selectedId) : undefined;
   const fromUrl = fromUrlRaw?.kind === kind ? fromUrlRaw : undefined;
@@ -247,6 +251,7 @@ export function WikiFinderPage({
         }
         query={q}
         onQueryChange={(value) => setParam({ q: value, id: undefined })}
+        pending={pending}
         searchLabel={`Szukaj: ${label.toLocaleLowerCase("pl")}`}
         placeholder={config.placeholder}
         filters={
@@ -300,7 +305,7 @@ export function WikiFinderPage({
             leading={
               entryImage(e) ? <EntryThumb entry={e} size={22} /> : undefined
             }
-            title={<Highlighted text={entryTitle(hb, e)} query={deferredQ} />}
+            title={<Highlighted text={entryTitle(hb, e)} query={searchQ} />}
             meta={config.meta(e, hb, grouping?.value ?? "")}
           />
         )}

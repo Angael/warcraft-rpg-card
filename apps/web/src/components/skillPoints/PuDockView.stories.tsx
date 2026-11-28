@@ -5,7 +5,7 @@ import { PuDockView } from "./PuDockView";
 const meta = {
   title: "Composites/PuDock",
   component: PuDockView,
-  args: { general: 4, basic: 2, onOpen: () => {} },
+  args: { general: 4, basic: 2 },
 } satisfies Meta<typeof PuDockView>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -13,6 +13,7 @@ type Story = StoryObj<typeof meta>;
 export const Unspent: Story = {};
 export const GeneralOnly: Story = { args: { general: 3, basic: 0 } };
 export const BasicOnly: Story = { args: { general: 0, basic: 5 } };
+export const WithClassChoice: Story = { args: { pendingClassChoices: 2 } };
 export const Overspent: Story = { args: { general: -2, basic: 1 } };
 
 /** Settled pools render nothing: no PU chrome while browsing day to day. */

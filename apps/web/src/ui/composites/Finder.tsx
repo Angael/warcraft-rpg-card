@@ -6,6 +6,9 @@
  * Grouping, filtering and searching stay with the caller; the Finder only renders what it is given.
  * Long lists render their first rows at once and the rest in a transition right after mount, so opening a page
  * with ~1000 rows never blocks the click (remount with a `key` to restart that per list).
+ * Typing stays fluid: the input keeps its own draft (urgent) and hands it to `onQueryChange` in a transition, so
+ * a caller that stores the query in the URL (router updates are transitions) never drops fast keystrokes; the
+ * list dims while a newer query/filter is still rendering (`pending`).
  * Use in: list/finder pages. Rows are `FinderRow` (render it as a router Link via `component`).
  * Keep out: data, search ranking, routing, media queries (pass `detail` only when the screen is wide).
  */
@@ -21,6 +24,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useTransition,
 } from "react";
 import {
   IconButton,
@@ -61,8 +65,12 @@ export type FinderProps<T> = {
   count?: ReactNode;
   /** Leading icon of the title. */
   icon?: ReactNode;
+  /** Committed query (e.g. from the URL); the input shows its own draft ahead of it while typing. */
   query: string;
+  /** Called in a transition with every edit of the search box. */
   onQueryChange: (query: string) => void;
+  /** The caller is rendering a newer result (e.g. a filter change in its own transition): dims the list. */
+  pending?: boolean;
   searchLabel: string;
   placeholder?: string;
   /** Filter controls under the search box (Selects, toggles). */
@@ -94,6 +102,7 @@ export function Finder<T>({
   icon,
   query,
   onQueryChange,
+  pending,
   searchLabel,
   placeholder,
   filters,
@@ -113,6 +122,26 @@ export function Finder<T>({
   const inputRef = useRef<HTMLInputElement>(null);
   const [focused, setFocused] = useState(false);
   const [activeKey, setActiveKey] = useState<string | undefined>(selectedKey);
+
+  // The input's own value: updated urgently on every keystroke, pushed to the caller in a transition.
+  const [draft, setDraft] = useState(query);
+  const [sent, setSent] = useState(query);
+  const [seenQuery, setSeenQuery] = useState(query);
+  const [queryPending, startQueryTransition] = useTransition();
+  // The committed query changed from outside (Back, a link): adopt it. Our own edits arriving late are ignored,
+  // so a slow commit never overwrites what was typed after it.
+  if (query !== seenQuery) {
+    setSeenQuery(query);
+    if (query !== sent) {
+      setSent(query);
+      setDraft(query);
+    }
+  }
+  const changeQuery = (value: string) => {
+    setDraft(value);
+    setSent(value);
+    startQueryTransition(() => onQueryChange(value));
+  };
 
   const [full, setFull] = useState(false);
   useEffect(() => {
@@ -158,9 +187,9 @@ export function Finder<T>({
     } else if (e.key === "Enter" && activeIndex >= 0) {
       e.preventDefault();
       onActivate?.(flat[activeIndex]!);
-    } else if (e.key === "Escape" && query) {
+    } else if (e.key === "Escape" && draft) {
       e.preventDefault();
-      onQueryChange("");
+      changeQuery("");
     }
   };
 
@@ -177,6 +206,7 @@ export function Finder<T>({
         aria-label={searchLabel}
         className={s.list}
         data-focused={focused || undefined}
+        data-pending={pending || queryPending || undefined}
       >
         {groups.map((g) => {
           if (!g.items.length || (!full && index >= FIRST_ROWS)) return null;
@@ -257,14 +287,14 @@ export function Finder<T>({
           placeholder={placeholder}
           leftSection={<Search size={16} />}
           rightSection={
-            query ? (
+            draft ? (
               <IconButton
                 size="sm"
                 variant="subtle"
                 tone="neutral"
                 tooltip="Wyczyść"
                 onClick={() => {
-                  onQueryChange("");
+                  changeQuery("");
                   inputRef.current?.focus();
                 }}
               >
@@ -272,8 +302,8 @@ export function Finder<T>({
               </IconButton>
             ) : undefined
           }
-          value={query}
-          onChange={(e) => onQueryChange(e.currentTarget.value)}
+          value={draft}
+          onChange={(e) => changeQuery(e.currentTarget.value)}
           onKeyDown={onKeyDown}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
