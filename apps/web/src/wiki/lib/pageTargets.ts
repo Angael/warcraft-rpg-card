@@ -1,4 +1,5 @@
 import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
+import { typoMatch } from "@/lib/fuzzy";
 /**
  * Why: quick find only indexes handbook entries, so section names ("przedmioty", "istoty") and app pages
  * ("karta", "ekwipunek") never matched. This is a small list of navigation targets (wiki section lists, wiki home,
@@ -138,14 +139,21 @@ const words = (s: string) =>
     .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
 
-/** Every query token must prefix a word of the label or one alias; label hits rank above alias hits. */
+/**
+ * Every query token must prefix a word of the label or one alias (or match one with a typo, ranked lower);
+ * label hits rank above alias hits.
+ */
 function score(target: PageTarget, tokens: string[]): number {
   const fields = [target.label, ...target.aliases].map(words);
   let best = 0;
   fields.forEach((ws, i) => {
-    if (!tokens.every((t) => ws.some((w) => w.startsWith(t)))) return;
+    const prefix = tokens.every((t) => ws.some((w) => w.startsWith(t)));
+    const typo =
+      !prefix &&
+      tokens.every((t) => ws.some((w) => w.startsWith(t) || typoMatch(t, w)));
+    if (!prefix && !typo) return;
     const exact = tokens.every((t) => ws.includes(t));
-    const s = (exact ? 100 : 50) - (i === 0 ? 0 : 10);
+    const s = (exact ? 100 : prefix ? 50 : 30) - (i === 0 ? 0 : 10);
     best = Math.max(best, s);
   });
   return best;

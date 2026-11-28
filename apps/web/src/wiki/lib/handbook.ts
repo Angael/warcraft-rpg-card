@@ -4,6 +4,7 @@
  * Use in: wiki pages, quick find, linkify; data loading lives in loadHandbook.ts.
  * Keep out: data imports (keeps this testable) and rules logic.
  */
+import { foldText } from "@/lib/fuzzy";
 import type { EntryKind, HandbookChunk, HandbookEntry } from "@wrpg/handbook";
 
 export {
@@ -23,15 +24,8 @@ export interface HandbookIndex {
   aliases: Map<string, string[]>;
 }
 
-export function normalizeName(s: string): string {
-  return s
-    .toLocaleLowerCase("pl")
-    .replace(/ł/g, "l")
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[„”"'’]/g, "")
-    .trim();
-}
+/** Folding shared with every app search box (lib/fuzzy). */
+export const normalizeName = foldText;
 
 export function buildIndex(
   chunks: HandbookChunk[],

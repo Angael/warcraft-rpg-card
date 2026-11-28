@@ -10,6 +10,7 @@ import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { calculateSkillChance } from "@/lib/calculations";
+import { fuzzySearch } from "@/lib/fuzzy";
 import {
   SKILL_REFERENCES,
   clampSkillRank,
@@ -70,20 +71,14 @@ export function BattleTab() {
   }, [character.abilities.abilities]);
 
   const filteredBattleAbilityGroups = useMemo(() => {
-    const needle = abilityQuery.trim().toLowerCase();
-    if (!needle) return battleAbilityGroups;
+    if (!abilityQuery.trim()) return battleAbilityGroups;
     return battleAbilityGroups.map((group) => ({
       ...group,
-      items: group.items.filter((item) => {
-        const name = item.ability.name.toLowerCase();
-        const description = item.ability.description.toLowerCase();
-        const helperNote = item.ability.helperNote?.toLowerCase() ?? "";
-        return (
-          name.includes(needle) ||
-          description.includes(needle) ||
-          helperNote.includes(needle)
-        );
-      }),
+      items: fuzzySearch(group.items, abilityQuery, ({ ability }) => [
+        ability.name,
+        ability.description,
+        ability.helperNote,
+      ]),
     }));
   }, [battleAbilityGroups, abilityQuery]);
 

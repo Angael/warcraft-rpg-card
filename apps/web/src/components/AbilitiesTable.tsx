@@ -14,6 +14,7 @@ import {
   type SourceCategory,
   resolveAbility,
 } from "@/lib/abilityCatalog";
+import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
 import { Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
@@ -51,27 +52,22 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   );
 
   const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return resolvedAbilities
-      .map((ability, index) => ({ ability, index }))
-      .filter(({ ability }) => {
-        if (!needle) return true;
-        return (
-          ability.name.toLowerCase().includes(needle) ||
-          ability.description.toLowerCase().includes(needle)
-        );
-      })
-      .sort((a, b) => {
-        if (a.ability.isPassive !== b.ability.isPassive) {
-          return a.ability.isPassive ? -1 : 1;
-        }
-        if (a.ability.puCost !== b.ability.puCost) {
-          return a.ability.puCost - b.ability.puCost;
-        }
-        return a.ability.name.localeCompare(b.ability.name, "pl", {
-          sensitivity: "base",
-        });
+    return fuzzySearch(
+      resolvedAbilities.map((ability, index) => ({ ability, index })),
+      query,
+      ({ ability }) => [ability.name, ability.description],
+      { keepOrder: true },
+    ).sort((a, b) => {
+      if (a.ability.isPassive !== b.ability.isPassive) {
+        return a.ability.isPassive ? -1 : 1;
+      }
+      if (a.ability.puCost !== b.ability.puCost) {
+        return a.ability.puCost - b.ability.puCost;
+      }
+      return a.ability.name.localeCompare(b.ability.name, "pl", {
+        sensitivity: "base",
       });
+    });
   }, [resolvedAbilities, query]);
 
   const groupedAbilities = useMemo<AbilityListGroup[]>(() => {

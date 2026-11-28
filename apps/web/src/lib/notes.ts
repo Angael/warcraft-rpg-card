@@ -4,6 +4,7 @@
  * Keep out: modal state and persistence writes.
  */
 import type { CharacterNote } from "@/types/character";
+import { fuzzySearch } from "./fuzzy";
 
 export const NOTES_PANEL_ANCHOR_ID = "notatki";
 
@@ -19,13 +20,9 @@ export const filterNotes = (
   notes: CharacterNote[],
   query: string,
 ): CharacterNote[] => {
-  const normalizedQuery = query.trim().toLocaleLowerCase("pl-PL");
-  if (!normalizedQuery) return notes;
-
-  return notes.filter((note) => {
-    const title = note.title.toLocaleLowerCase("pl-PL");
-    const content = note.content.toLocaleLowerCase("pl-PL");
-    return title.includes(normalizedQuery) || content.includes(normalizedQuery);
+  // Keeps the caller's (date) order; fuzzy on titles, literal on content.
+  return fuzzySearch(notes, query, (note) => [note.title, note.content], {
+    keepOrder: true,
   });
 };
 

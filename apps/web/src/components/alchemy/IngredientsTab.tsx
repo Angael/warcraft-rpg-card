@@ -1,5 +1,6 @@
 import { IngredientCard } from "@/components/alchemy/IngredientCard";
 import { ALCHEMY_INGREDIENTS } from "@/data/alchemy";
+import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
 import { Group, Stack } from "@/ui";
@@ -22,17 +23,18 @@ export function IngredientsTab() {
   const [, startSearchTransition] = useTransition();
 
   const filteredIngredients = useMemo(() => {
-    const query = ingredientQuery.trim().toLocaleLowerCase("pl-PL");
-    return INGREDIENTS.filter((ingredient) => {
-      const stock = ingredientStockById[ingredient.id] ?? 0;
-      if (ingredientVisibility === "owned" && stock <= 0) return false;
-      if (!query) return true;
-      const whereToFind = Array.isArray(ingredient.whereToFind)
+    const visible = INGREDIENTS.filter(
+      (ingredient) =>
+        ingredientVisibility !== "owned" ||
+        (ingredientStockById[ingredient.id] ?? 0) > 0,
+    );
+    return fuzzySearch(visible, ingredientQuery, (ingredient) => [
+      ingredient.name,
+      ingredient.sourceExcerpt,
+      Array.isArray(ingredient.whereToFind)
         ? ingredient.whereToFind.join(" ")
-        : "";
-      const source = `${ingredient.name} ${ingredient.sourceExcerpt} ${whereToFind}`;
-      return source.toLocaleLowerCase("pl-PL").includes(query);
-    });
+        : "",
+    ]);
   }, [ingredientQuery, ingredientStockById, ingredientVisibility]);
 
   return (

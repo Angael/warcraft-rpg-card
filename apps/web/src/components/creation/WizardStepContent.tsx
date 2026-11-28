@@ -12,6 +12,7 @@ import type {
 } from "@/data/starting/classStartingData";
 import type { RaceEntry } from "@/data/starting/raceStartingData";
 import { statLabel } from "@/domain/character/creation";
+import { fuzzyComboboxFilter } from "@/lib/fuzzy";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Characteristic, ClassId, RaceId } from "@/types/enums";
@@ -309,6 +310,7 @@ export const WizardStepContent = memo(function WizardStepContent({
             value={selectedRace}
             onChange={(value) => handleRaceChange(value ?? "")}
             searchable
+            filter={fuzzyComboboxFilter}
             clearable={false}
           />
           {showUntestedRaceAlert ? (
@@ -350,6 +352,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                 value={selectedOrigin}
                 onChange={(value) => setSelectedOrigin(value ?? "")}
                 searchable
+                filter={fuzzyComboboxFilter}
                 clearable
               />
               {originData ? (
@@ -389,6 +392,7 @@ export const WizardStepContent = memo(function WizardStepContent({
             value={selectedClass}
             onChange={(value) => handleClassChange(value ?? "")}
             searchable
+            filter={fuzzyComboboxFilter}
             clearable={false}
           />
           {showUntestedClassAlert ? (
@@ -476,6 +480,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                 value={selectedPath}
                 onChange={(value) => setSelectedPath(value ?? "")}
                 searchable
+                filter={fuzzyComboboxFilter}
                 clearable={false}
               />
               {showUntestedPathAlert ? (

@@ -13,6 +13,7 @@ import {
 } from "@/domain/abilities/editor";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getClassAbilityBook } from "@/lib/classAbilityBook";
+import { fuzzySearch } from "@/lib/fuzzy";
 import {
   getRaceAbilityBook,
   getRaceOriginById,
@@ -25,6 +26,14 @@ import { Modal, NumberInput, Switch, TextInput, Textarea } from "@mantine/core";
 import { memo, useEffect, useMemo, useState } from "react";
 
 type CreateFlowStep = "book" | "form";
+
+const bookCandidateFields = (
+  candidate: AbilityBookCandidate,
+): [string, ...Array<string | null>] => [
+  candidate.name,
+  candidate.school,
+  candidate.description,
+];
 
 interface AbilityEditorModalProps {
   opened: boolean;
@@ -163,26 +172,23 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
     [abilities],
   );
 
-  const normalizedBookQuery = bookQuery.trim().toLowerCase();
+  const normalizedBookQuery = bookQuery.trim();
   const isBookSearchActive = normalizedBookQuery.length > 0;
 
   const filteredBookCandidates = useMemo(
     () =>
-      allBookCandidates.filter((candidate) => {
-        const queryOk =
-          !normalizedBookQuery ||
-          candidate.name.toLowerCase().includes(normalizedBookQuery) ||
-          candidate.description.toLowerCase().includes(normalizedBookQuery) ||
-          (candidate.school?.toLowerCase().includes(normalizedBookQuery) ??
-            false);
-        const hideAddedOk =
-          !hideAddedBookAbilities ||
-          !addedAbilityIdentitySet.has(
-            getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
-          );
-
-        return queryOk && hideAddedOk;
-      }),
+      fuzzySearch(
+        allBookCandidates.filter(
+          (candidate) =>
+            !hideAddedBookAbilities ||
+            !addedAbilityIdentitySet.has(
+              getAbilityIdentityKey(candidate.id ?? undefined, candidate.name),
+            ),
+        ),
+        normalizedBookQuery,
+        bookCandidateFields,
+        { keepOrder: true },
+      ),
     [
       addedAbilityIdentitySet,
       allBookCandidates,
@@ -191,18 +197,25 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
     ],
   );
 
+  // Searching lists the best hits first; otherwise race abilities, then schools, then names.
   const flatBookSearchCandidates = useMemo(
     () =>
-      [...filteredBookCandidates].sort((a, b) => {
-        if (a.sourceType !== b.sourceType) {
-          return a.sourceType === "race" ? -1 : 1;
-        }
-        if ((a.school ?? "") !== (b.school ?? "")) {
-          return (a.school ?? "").localeCompare(b.school ?? "", "pl");
-        }
-        return a.name.localeCompare(b.name, "pl");
-      }),
-    [filteredBookCandidates],
+      isBookSearchActive
+        ? fuzzySearch(
+            filteredBookCandidates,
+            normalizedBookQuery,
+            bookCandidateFields,
+          )
+        : [...filteredBookCandidates].sort((a, b) => {
+            if (a.sourceType !== b.sourceType) {
+              return a.sourceType === "race" ? -1 : 1;
+            }
+            if ((a.school ?? "") !== (b.school ?? "")) {
+              return (a.school ?? "").localeCompare(b.school ?? "", "pl");
+            }
+            return a.name.localeCompare(b.name, "pl");
+          }),
+    [filteredBookCandidates, isBookSearchActive, normalizedBookQuery],
   );
 
   const filteredRaceBookCandidates = useMemo(

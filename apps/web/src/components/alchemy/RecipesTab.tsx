@@ -2,6 +2,7 @@ import { AlchemyBrewDialog } from "@/components/alchemy/AlchemyBrewDialog";
 import { RecipeCard } from "@/components/alchemy/RecipeCard";
 import { ALCHEMY_RECIPES } from "@/data/alchemy";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
+import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
 import { Group, Stack, Text } from "@/ui";
 import { SegmentedControl, TextInput } from "@mantine/core";
@@ -31,17 +32,17 @@ export function RecipesTab() {
   const [, startSearchTransition] = useTransition();
 
   const filteredRecipes = useMemo(() => {
-    const query = recipeQuery.trim().toLocaleLowerCase("pl-PL");
-    return RECIPES.filter((recipe) => {
+    const visible = RECIPES.filter((recipe) => {
       const isKnown = knownRecipeIds.includes(recipe.id);
       const isOwned = (brewedPotionStockByRecipeId[recipe.id] ?? 0) > 0;
       if (recipeVisibility === "known" && !isKnown) return false;
       if (recipeVisibility === "owned" && !isOwned) return false;
-
-      if (!query) return true;
-      const source = `${recipe.name} ${recipe.effect}`;
-      return source.toLocaleLowerCase("pl-PL").includes(query);
+      return true;
     });
+    return fuzzySearch(visible, recipeQuery, (recipe) => [
+      recipe.name,
+      recipe.effect,
+    ]);
   }, [
     brewedPotionStockByRecipeId,
     knownRecipeIds,

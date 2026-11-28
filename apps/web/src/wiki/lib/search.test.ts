@@ -107,7 +107,8 @@ describe("search", () => {
 
   it("does not highlight short tokens mid-word", () => {
     expect(highlightRanges("Deszcz i Pioruny", "burza z")).toEqual([]);
-    expect(highlightRanges("Furia Burzy", "burza z")).toEqual([]);
+    // "burza" ≈ "Burzy" is a typo-level (inflection) word match; "z" still never lights up mid-word.
+    expect(highlightRanges("Furia Burzy", "burza z")).toEqual([[6, 11]]);
   });
 
   it("prefers word-start matches for longer tokens", () => {
@@ -147,8 +148,10 @@ describe("aliases", () => {
   );
 
   it("matches entry.aliases and the alias file", () => {
+    // Exact alias first; "przedmiot" (one letter off) follows as a fuzzy hit.
     expect(search(d, "przedmioty").map((h) => h.entry.id)).toEqual([
       "table:bronie",
+      "item:miecz",
     ]);
     expect(
       search(d, "przedm")
@@ -166,5 +169,19 @@ describe("aliases", () => {
 
   it("never highlights alias text in the shown name", () => {
     expect(highlightRanges("Bronie jednoręczne", "sklep")).toEqual([]);
+  });
+});
+
+describe("fuzzy tiers", () => {
+  it("finds names with typos and initials, below literal hits", () => {
+    expect(search(docs, "heroicny cois")[0]?.entry.id).toBe(
+      "ability:heroiczny_cios",
+    );
+    expect(search(docs, "hc")[0]?.entry.id).toBe("ability:heroiczny_cios");
+    expect(search(docs, "zrecznsoc")[0]?.entry.id).toBe("rule:zrecznosc");
+  });
+
+  it("highlights a typo-matched word", () => {
+    expect(highlightRanges("Heroiczny Cios", "heroicny")).toEqual([[0, 9]]);
   });
 });
