@@ -39,6 +39,7 @@ import {
   TableView,
   fieldsOf,
   hasOwnContent,
+  recipeIngredientsTitle,
 } from "../components/Entry";
 import { KindIcon, kindGroup } from "../components/KindMarker";
 import { alchemyKey, entryImage, parseIngredient } from "../lib/alchemyImages";
@@ -103,15 +104,15 @@ function EntryCard({
       <Requirements entry={entry} compact />
       {fields ? <StatList fields={fields} inline /> : null}
       {entry.kind === "item" ? <ItemStats entry={entry} compact /> : null}
-      {entry.kind === "recipe" ? (
-        <RecipeIngredients recipe={entry} compact />
-      ) : null}
       {quest ? <QuestCard quest={quest} entry={entry} compact /> : null}
       <EntryBody
         entry={entry}
         maxChars={full ? undefined : maxChars}
         className={s.childText}
       />
+      {entry.kind === "recipe" ? (
+        <RecipeIngredients recipe={entry} compact />
+      ) : null}
       {refs.length ? (
         <div className={s.cardRefs}>
           <span className={s.cardRefsLabel}>Powiązane</span>
@@ -890,7 +891,7 @@ export function WikiEntryPage() {
                   {" · "}
                   <Link
                     className={s.itemCategory}
-                    to={`${kindHref("item")}?kat=${encodeURIComponent(entry.category)}`}
+                    to={`${kindHref("item")}?q=${encodeURIComponent(entry.category)}`}
                   >
                     {entry.category}
                   </Link>
@@ -1083,14 +1084,14 @@ function EntryMainCard({
   return (
     <Card padding="lg" className={s.entryCard}>
       {quest ? <QuestCard quest={quest} entry={entry} /> : null}
+      {entry.kind === "creature" ? <CreatureBlock entry={entry} /> : null}
+      {body}
       {entry.kind === "recipe" && hasIngredients ? (
         <div className={s.block}>
-          <h3 className={s.blockTitle}>Składniki</h3>
+          <h3 className={s.blockTitle}>{recipeIngredientsTitle(entry)}</h3>
           <RecipeIngredients recipe={entry} />
         </div>
       ) : null}
-      {entry.kind === "creature" ? <CreatureBlock entry={entry} /> : null}
-      {body}
       {AREA_SHAPE_IDS[entry.id] ? (
         <AreaShapeViz key={entry.id} entryId={entry.id} />
       ) : null}

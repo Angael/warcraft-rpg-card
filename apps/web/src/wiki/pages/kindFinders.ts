@@ -1,8 +1,5 @@
 /**
- * Why: per-kind setup of the wiki finder pages (WikiFinderPage): which select filters a kind offers, how its list
- * can be grouped and what the muted second line of a row says. Kinds without a config keep the plain grouped
- * list (WikiKindPage): classes (11, cards read better), skills, ingredients, supplements (short lists), rules
- * (prose read in chapter order) and tables (too wide for a side pane).
+ * Why: per-kind setup of the wiki finder pages (WikiFinderPage): a fixed, sensible list order for each kind (outer groups, sub-groups, item order) and the muted second line of a row; no user-facing filter/sort controls, search narrows the list. Kinds without a config keep the plain grouped list (WikiKindPage): classes, skills, ingredients, supplements, rules and tables.
  * Use in: WikiKindPage (does this kind have a finder?) and WikiFinderPage (rendering it).
  * Keep out: React and rendering; search ranking (lib/search).
  */
@@ -11,7 +8,6 @@ import { itemMetaLine } from "../components/Entry";
 import { entryMetaLine } from "../lib/entryMeta";
 import {
   type HandbookIndex,
-  entryContext,
   entryTitle,
   groupLabel,
   groupOf,
@@ -27,18 +23,6 @@ export function finderHref(kind: EntryKind, id: string, anchor = ""): string {
   return `${kindHref(kind)}?id=${encodeURIComponent(id)}${anchor ? `#${anchor}` : ""}`;
 }
 
-/** A select filter backed by a URL param. An entry may carry several values (e.g. "Horda lub Neutralne"). */
-export interface FinderFilterDef {
-  /** URL search param, e.g. "klasa". */
-  param: string;
-  /** Shown inside the select, before the value. */
-  label: string;
-  valuesOf: (e: HandbookEntry, hb: HandbookIndex) => string[];
-  labelOf?: (value: string, hb: HandbookIndex) => string;
-  /** Option order; default: first appearance in book order. */
-  sort?: (a: string, b: string, hb: HandbookIndex) => number;
-}
-
 export interface FinderGroupHead {
   title: string;
   note?: string;
@@ -46,13 +30,11 @@ export interface FinderGroupHead {
   linkId?: string;
 }
 
-export interface FinderGroupingDef {
-  /** `?grupuj=` value; the first grouping is the default and stays out of the URL. */
-  value: string;
-  label: string;
+/** One grouping level. Keys only need to be unique inside the parent group. */
+export interface FinderLevelDef {
   keyOf: (e: HandbookEntry, hb: HandbookIndex) => string;
   headOf: (key: string, hb: HandbookIndex) => FinderGroupHead;
-  /** Group order without a query; default: first appearance (book order). Searching keeps best hit first. */
+  /** Group order without a query; default: first appearance (book order). Searching puts the best hit first. */
   sort?: (a: string, b: string, hb: HandbookIndex) => number;
   /** Link target derived from the group's entries when the key alone can't name one. */
   linkOfItems?: (items: HandbookEntry[]) => string | undefined;
@@ -60,21 +42,17 @@ export interface FinderGroupingDef {
 
 export interface KindFinderConfig {
   placeholder: string;
-  filters: FinderFilterDef[];
-  /** Empty: a flat list. Otherwise "Bez grupowania" is appended as the last option. */
-  groupings: FinderGroupingDef[];
-  /** Row second line. `grouping` is the active grouping value ("" = none). */
-  meta: (
-    e: HandbookEntry,
-    hb: HandbookIndex,
-    grouping: string,
-  ) => string | undefined;
+  /** Fixed grouping, outermost first: none (flat list), one level, or groups with sub-groups. */
+  levels: [] | [FinderLevelDef] | [FinderLevelDef, FinderLevelDef];
+  /** Item order inside the innermost group without a query; default: by name. */
+  sortItems?: (a: HandbookEntry, b: HandbookEntry, hb: HandbookIndex) => number;
+  /** Row second line; leave out what the group headers already say. */
+  meta: (e: HandbookEntry, hb: HandbookIndex) => string | undefined;
 }
 
-export const NO_GROUPING = "brak";
+export const byName = (a: HandbookEntry, b: HandbookEntry) =>
+  a.name.localeCompare(b.name, "pl");
 
-const nameOf = (hb: HandbookIndex, id: string | undefined) =>
-  (id && hb.byId.get(id)?.name) || "Inne";
 const parentHead = (key: string, hb: HandbookIndex): FinderGroupHead => {
   const p = key ? hb.byId.get(key) : undefined;
   return p ? { title: entryTitle(hb, p), linkId: p.id } : { title: "Inne" };
@@ -104,34 +82,38 @@ function classLabel(hb: HandbookIndex, id: string): string {
 const classIdOf = (e: HandbookEntry) =>
   "classId" in e && e.classId ? e.classId : "";
 const ADVANCED = "zaawansowane";
-const classFilter = (
-  valuesOf: (e: HandbookEntry) => string = classIdOf,
-): FinderFilterDef => ({
-  param: "klasa",
-  label: "Klasa",
-  valuesOf: (e) => [valuesOf(e) || ADVANCED],
-  labelOf: (v, hb) =>
-    v === ADVANCED ? "Księgi zaawansowane" : classLabel(hb, v),
-});
-const classGrouping = (
-  valuesOf: (e: HandbookEntry) => string = classIdOf,
-): FinderGroupingDef => ({
-  value: "klasa",
-  label: "Klasa",
-  keyOf: (e) => valuesOf(e) || ADVANCED,
+
+/** Book order of the core classes; ids without a class entry (advanced books) after them, by name. */
+function byClass(a: string, b: string, hb: HandbookIndex): number {
+  const classes = hb.byKind.get("class") ?? [];
+  const rank = (id: string) => {
+    const i = classes.findIndex((c) => c.id === id);
+    return i < 0 ? classes.length + (id === ADVANCED ? 1 : 0) : i;
+  };
+  return (
+    rank(a) - rank(b) ||
+    classLabel(hb, a).localeCompare(classLabel(hb, b), "pl")
+  );
+}
+const classLevel = (
+  keyOf: (e: HandbookEntry, hb: HandbookIndex) => string = classIdOf,
+): FinderLevelDef => ({
+  keyOf: (e, hb) => keyOf(e, hb) || ADVANCED,
   headOf: (k, hb) =>
     k === ADVANCED
       ? { title: "Księgi zaawansowane" }
       : { title: classLabel(hb, k), linkId: hb.byId.has(k) ? k : undefined },
+  sort: byClass,
 });
-const parentGrouping = (value: string, label: string): FinderGroupingDef => ({
-  value,
-  label,
+const parentLevel = (sort?: FinderLevelDef["sort"]): FinderLevelDef => ({
   keyOf: (e) => e.parentId ?? "",
   headOf: parentHead,
+  sort,
 });
+const byParentName = (a: string, b: string, hb: HandbookIndex) =>
+  parentHead(a, hb).title.localeCompare(parentHead(b, hb).title, "pl");
 
-/* ---------- abilities ---------- */
+/* ---------- abilities: source › school/race/creature › circle, name ---------- */
 
 /** Where an ability comes from: its class (via school), "advanced books", or race/origin/creature/other. */
 function abilitySource(e: HandbookEntry, hb: HandbookIndex): string {
@@ -152,151 +134,88 @@ const SOURCE_LABELS: Record<string, string> = {
   creature: "Istoty",
   inne: "Inne",
 };
-/** Class schools first (the bulk), then advanced books, races, origins, creatures, the rest; book order inside. */
-const SOURCE_RANK = (source: string) =>
-  source.startsWith("class:")
-    ? 0
-    : [ADVANCED, "race", "origin", "creature"].indexOf(source) + 1 || 5;
-const bySource = (a: string, b: string) => SOURCE_RANK(a) - SOURCE_RANK(b);
+/** Classes (book order) first, then advanced books, races, origins, creatures, the rest. */
+const SOURCE_TAIL = [ADVANCED, "race", "origin", "creature", "inne"];
+const bySource = (a: string, b: string, hb: HandbookIndex) => {
+  const ta = SOURCE_TAIL.indexOf(a);
+  const tb = SOURCE_TAIL.indexOf(b);
+  if (ta < 0 && tb < 0) return byClass(a, b, hb);
+  return ta - tb;
+};
 const circleOf = (e: HandbookEntry) =>
   e.kind === "ability" && e.circle ? String(e.circle) : "";
-const activationsOf = (e: HandbookEntry) => {
-  const a = "activation" in e ? e.activation : undefined;
-  return a ? a.split("/").map((x) => x.trim()) : [];
-};
 const puOf = (e: HandbookEntry) =>
   e.puCost === undefined ? undefined : `${e.puCost} PU`;
 
 const ability: KindFinderConfig = {
   placeholder: "Szukaj: kula ognia, leczenie, szarża…",
-  filters: [
+  levels: [
     {
-      param: "zrodlo",
-      label: "Źródło",
-      valuesOf: (e, hb) => [abilitySource(e, hb)],
-      labelOf: (v, hb) => SOURCE_LABELS[v] ?? nameOf(hb, v),
+      keyOf: abilitySource,
+      headOf: (k, hb) =>
+        SOURCE_LABELS[k]
+          ? { title: SOURCE_LABELS[k] }
+          : {
+              title: classLabel(hb, k),
+              linkId: hb.byId.has(k) ? k : undefined,
+            },
       sort: bySource,
     },
-    {
-      param: "krag",
-      label: "Krąg",
-      valuesOf: (e) => [circleOf(e)],
-      labelOf: (v) => (v ? `Krąg ${roman(Number(v))}` : "Bez kręgu"),
-      sort: byNumber,
-    },
-    {
-      param: "akt",
-      label: "Aktywacja",
-      valuesOf: (e) => activationsOf(e),
-    },
+    // Schools in book order; races, origins and creatures by name.
+    parentLevel((a, b, hb) => {
+      const school = (id: string) => hb.byId.get(id)?.kind === "abilitySchool";
+      return school(a) && school(b) ? 0 : byParentName(a, b, hb);
+    }),
   ],
-  groupings: [
-    {
-      ...parentGrouping("szkola", "Szkoła"),
-      // "Wojownik · Furia": school names repeat across classes ("Oręż"…).
-      headOf: (k, hb) => {
-        const head = parentHead(k, hb);
-        const p = hb.byId.get(k);
-        const cls =
-          p?.kind === "abilitySchool" && p.classId
-            ? hb.byId.get(p.classId)?.name
-            : undefined;
-        return cls ? { ...head, title: `${cls} · ${head.title}` } : head;
-      },
-      // Rank a group by its source (the parent's own source: school → class, race, origin…).
-      sort: (a, b, hb) => {
-        const src = (id: string) => {
-          const p = hb.byId.get(id);
-          if (p?.kind === "abilitySchool") return p.classId || ADVANCED;
-          return p?.kind ?? "inne";
-        };
-        return bySource(src(a), src(b));
-      },
-    },
-    {
-      value: "krag",
-      label: "Krąg",
-      keyOf: (e) => circleOf(e),
-      headOf: (k) => ({ title: k ? `Krąg ${roman(Number(k))}` : "Bez kręgu" }),
-      sort: byNumber,
-    },
-  ],
-  meta: (e, hb, grouping) => {
-    const act = "activation" in e ? e.activation : undefined;
+  sortItems: (a, b) => byNumber(circleOf(a), circleOf(b)) || byName(a, b),
+  meta: (e) => {
     const circle = circleOf(e);
-    return grouping === "szkola"
-      ? join(act, circle && `Krąg ${roman(Number(circle))}`, puOf(e))
-      : join(entryContext(hb, e), act, puOf(e));
+    return join(
+      "activation" in e ? e.activation : undefined,
+      circle && `Krąg ${roman(Number(circle))}`,
+      puOf(e),
+    );
   },
 };
 
-/* ---------- talents ---------- */
+/** The parent (table, tier…) a group's entries all come from, if exactly one. */
+const singleParent = (items: HandbookEntry[]) => {
+  const ids = new Set(items.map((e) => e.parentId));
+  const [only] = ids;
+  return ids.size === 1 ? only : undefined;
+};
+
+/* ---------- talents: class › tier level, name ---------- */
 
 const levelOf = (e: HandbookEntry) =>
   "level" in e && typeof e.level === "number" ? String(e.level) : "";
 
 const talent: KindFinderConfig = {
   placeholder: "Szukaj talentu…",
-  filters: [
-    classFilter(),
+  levels: [
+    classLevel(),
+    // By level, not tier entry: some classes have a second tier set per level (…:5 and …:5_2).
     {
-      param: "poziom",
-      label: "Poziom",
-      valuesOf: (e) => [levelOf(e)],
-      labelOf: (v) => (v ? `Poziom ${v}` : "Inne"),
-      sort: byNumber,
-    },
-  ],
-  groupings: [
-    {
-      ...parentGrouping("prog", "Klasa i poziom"),
-      // Tiers without a class entry title as just "Talenty, poziom 5": name the class from the tier.
-      headOf: (k, hb) => {
-        const head = parentHead(k, hb);
-        const tier = hb.byId.get(k);
-        return tier && !head.title.includes(" · ")
-          ? {
-              ...head,
-              title: `${classLabel(hb, classIdOf(tier))} · ${head.title}`,
-            }
-          : head;
+      keyOf: (e, hb) => {
+        const tier = e.parentId ? hb.byId.get(e.parentId) : undefined;
+        return (tier && levelOf(tier)) || levelOf(e);
       },
-    },
-    {
-      value: "poziom",
-      label: "Poziom",
-      keyOf: levelOf,
       headOf: (k) => ({ title: k ? `Poziom ${k}` : "Inne" }),
       sort: byNumber,
+      linkOfItems: singleParent,
     },
   ],
-  meta: (e, hb, grouping) => {
-    const act = "activation" in e ? e.activation : undefined;
-    return grouping === "prog"
-      ? join(act, puOf(e))
-      : join(classLabel(hb, classIdOf(e)), act, puOf(e));
-  },
+  meta: (e) => join("activation" in e ? e.activation : undefined, puOf(e)),
 };
 
-/* ---------- creatures, keywords: `group` sections ---------- */
+/* ---------- creatures, keywords: book sections, name ---------- */
 
 const sectionOf = (e: HandbookEntry) => groupOf(e) ?? "";
-const sectionTitle = (k: string) => (k ? groupLabel(k).title : "Inne");
 
 const creature: KindFinderConfig = {
   placeholder: "Szukaj istoty: wilk, imp, golem…",
-  filters: [
+  levels: [
     {
-      param: "sekcja",
-      label: "Sekcja",
-      valuesOf: (e) => [sectionOf(e)],
-      labelOf: sectionTitle,
-    },
-  ],
-  groupings: [
-    {
-      value: "sekcja",
-      label: "Sekcja",
       keyOf: sectionOf,
       headOf: (k) => (k ? groupLabel(k) : { title: "Inne" }),
     },
@@ -315,84 +234,37 @@ const keywordHead = (k: string, hb: HandbookIndex): FinderGroupHead => {
 
 const keyword: KindFinderConfig = {
   placeholder: "Szukaj słowa kluczowego…",
-  filters: [
-    {
-      param: "sekcja",
-      label: "Sekcja",
-      valuesOf: (e) => [keywordSection(e)],
-      labelOf: (v, hb) => keywordHead(v, hb).title,
-    },
-  ],
-  groupings: [
-    {
-      value: "sekcja",
-      label: "Sekcja",
-      keyOf: keywordSection,
-      headOf: keywordHead,
-    },
-  ],
+  levels: [{ keyOf: keywordSection, headOf: keywordHead }],
   meta: (e, hb) => entryMetaLine(e, hb),
 };
 
 /* ---------- races, origins, paths, schools ---------- */
 
-/** "Horda lub Neutralne", "Neutralne, Przymierze" → ["Horda", "Neutralne"]… */
-const factionsOf = (e: HandbookEntry) => {
-  const raw = "fields" in e ? e.fields?.Przynależność : undefined;
-  if (!raw?.trim()) return ["nieokreślona"];
-  return raw
-    .split(/,|\blub\b/)
-    .map((x) => x.trim())
-    .filter(Boolean)
-    .map((x) => x.charAt(0).toLocaleUpperCase("pl") + x.slice(1));
-};
-
 const race: KindFinderConfig = {
   placeholder: "Szukaj rasy: krasnolud, troll…",
-  filters: [
-    {
-      param: "frakcja",
-      label: "Przynależność",
-      valuesOf: factionsOf,
-      labelOf: (v) => (v === "nieokreślona" ? "Nieokreślona" : v),
-    },
-  ],
-  groupings: [],
+  levels: [],
   meta: (e, hb) => entryMetaLine(e, hb),
 };
 
 const origin: KindFinderConfig = {
   placeholder: "Szukaj pochodzenia…",
-  filters: [
-    {
-      param: "rasa",
-      label: "Rasa",
-      valuesOf: (e) => [e.parentId ?? ""],
-      labelOf: (v, hb) => nameOf(hb, v),
-    },
-  ],
-  groupings: [parentGrouping("rasa", "Rasa")],
+  levels: [parentLevel(byParentName)],
   meta: (e, hb) => entryMetaLine(e, hb),
 };
 
 const classPath: KindFinderConfig = {
   placeholder: "Szukaj ścieżki…",
-  filters: [classFilter()],
-  groupings: [classGrouping()],
-  meta: (e, hb, grouping) =>
-    grouping === "klasa"
-      ? entryMetaLine(e, hb)
-      : join(classLabel(hb, classIdOf(e)), entryMetaLine(e, hb)),
+  levels: [classLevel()],
+  meta: (e, hb) => entryMetaLine(e, hb),
 };
 
 const abilitySchool: KindFinderConfig = {
   placeholder: "Szukaj szkoły lub księgi…",
-  filters: [classFilter()],
-  groupings: [classGrouping()],
+  levels: [classLevel()],
   meta: (e, hb) => entryMetaLine(e, hb),
 };
 
-/* ---------- recipes, items ---------- */
+/* ---------- recipes, items: category (book order), name ---------- */
 
 const categoryOf = (e: HandbookEntry) =>
   ("category" in e && typeof e.category === "string" && e.category.trim()) ||
@@ -400,57 +272,26 @@ const categoryOf = (e: HandbookEntry) =>
 
 const recipe: KindFinderConfig = {
   placeholder: "Szukaj receptury: mikstura, gulasz…",
-  filters: [
-    { param: "kat", label: "Kategoria", valuesOf: (e) => [categoryOf(e)] },
-  ],
-  groupings: [
-    {
-      value: "kategoria",
-      label: "Kategoria",
-      keyOf: categoryOf,
-      headOf: (k) => ({ title: k }),
-    },
-    parentGrouping("zrodlo", "Źródło"),
-  ],
-  meta: (e, hb, grouping) => {
+  levels: [{ keyOf: categoryOf, headOf: (k) => ({ title: k }) }],
+  meta: (e, hb) => {
     const line = entryMetaLine(e, hb);
-    // The recipe line starts with the category; drop it when the group header already says it.
-    return grouping === "kategoria" && line?.startsWith(categoryOf(e))
+    // The recipe line starts with the category, which the group header already says.
+    return line?.startsWith(categoryOf(e))
       ? line.slice(categoryOf(e).length).replace(/^ · /, "") || undefined
       : line;
   },
 };
 
-/** The table a category's items all come from, if exactly one. */
-const singleParent = (items: HandbookEntry[]) => {
-  const ids = new Set(items.map((e) => e.parentId));
-  const [only] = ids;
-  return ids.size === 1 ? only : undefined;
-};
-
 const item: KindFinderConfig = {
   placeholder: "Szukaj: miecz, pancerz, racje…",
-  filters: [
-    { param: "kat", label: "Kategoria", valuesOf: (e) => [categoryOf(e)] },
-  ],
-  groupings: [
+  levels: [
     {
-      value: "kategoria",
-      label: "Kategoria",
       keyOf: categoryOf,
       headOf: (k) => ({ title: k }),
       linkOfItems: singleParent,
     },
-    {
-      value: "tabela",
-      label: "Tabela",
-      keyOf: (e) => e.parentId ?? "",
-      headOf: (k, hb) => (k ? parentHead(k, hb) : { title: "Poza tabelami" }),
-    },
   ],
-  meta: (e, _hb, grouping) =>
-    (e.kind === "item" ? itemMetaLine(e) : undefined) ||
-    (grouping !== "kategoria" ? categoryOf(e) : undefined),
+  meta: (e) => (e.kind === "item" ? itemMetaLine(e) : undefined),
 };
 
 export const KIND_FINDERS: Partial<Record<EntryKind, KindFinderConfig>> = {

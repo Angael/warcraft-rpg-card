@@ -1,27 +1,28 @@
 /**
  * Why: `/wiki/<kind>` as a finder (list + detail) for kinds with lots of loosely related entries (abilities,
- * talents, creatures, items, races…), on the shared `Finder` shell: search with ↑/↓ virtual focus, per-kind select
- * filters and group-by (kindFinders.ts), grouped results that keep their groups while searching (best hit first).
- * Desktop keeps the selected entry open beside the list (`?id=`, follows ↑/↓) as the full entry (EntryPane):
- * this is the main way to read these kinds there, entry pages redirect here. Phones open the entry page.
- * Search, filters and grouping live in the URL so Back and shared links keep them. Every URL update runs in a
- * transition (the Finder does it for the query), so typing, ↑/↓ and filter changes never wait on the re-render.
+ * talents, creatures, items, races…), on the shared `Finder` shell: search with ↑/↓ virtual focus over a list with a
+ * fixed per-kind order (groups › sub-groups › items, kindFinders.ts); no filter/sort controls: search narrows it,
+ * and also matches group headers and row meta ("wojownik", "krąg iii"). Groups stay while searching, best hit first.
+ * Desktop keeps the selected entry open beside the list as the full entry (EntryPane): the main way to read these
+ * kinds there, entry pages redirect here. ↑/↓, clicks and Enter only select (no navigation): the row highlight is
+ * instant, the pane renders deferred (held keys skip the entries in between), `?id=` follows once the keys rest.
+ * Phones open the entry page (tap or Enter). Query and selection live in the URL so Back and shared links keep them.
  * Use in: WikiKindPage, for kinds listed in KIND_FINDERS (mount with `key={kind}`).
- * Keep out: per-kind filter/grouping definitions (kindFinders.ts), entry rendering (components/Entry).
+ * Keep out: per-kind order and grouping definitions (kindFinders.ts), entry rendering (components/Entry).
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import {
-  EmptyState,
-  Finder,
-  type FinderGroup,
-  FinderRow,
-  Select,
-  type SelectOption,
-} from "@/ui";
+import { EmptyState, Finder, type FinderGroup, FinderRow } from "@/ui";
 import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
-import { ListTree } from "lucide-react";
-import { useEffect, useMemo, useTransition } from "react";
+import {
+  startTransition,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 import {
   Link,
   Navigate,
@@ -36,20 +37,23 @@ import { entryImage } from "../lib/alchemyImages";
 import { type HandbookIndex, entryTitle } from "../lib/handbook";
 import { KIND_LABELS, entryHref } from "../lib/kinds";
 import { recordRecentEntry } from "../lib/recentEntries";
-import { buildSearchDocs, search } from "../lib/search";
+import { buildSearchDocs, normalize, search } from "../lib/search";
 import { EntryPane } from "./WikiEntryPage";
 import { Crumbs } from "./WikiShared";
 import {
   FINDER_MIN_WIDTH,
-  type FinderGroupingDef,
+  type FinderLevelDef,
   type KindFinderConfig,
-  NO_GROUPING,
+  byName,
+  finderHref,
 } from "./kindFinders";
 import w from "./wiki.module.css";
 import s from "./wikiFinder.module.css";
 
 /** An entry counts as "visited" (recents) once it stays selected this long, so ↑/↓ doesn't flood the list. */
 const RECENT_AFTER_MS = 1200;
+/** The URL follows the selection once ↑/↓ rests this long: held keys don't churn the router/history. */
+const URL_AFTER_MS = 250;
 
 const entryKey = (e: HandbookEntry) => e.id;
 
@@ -68,33 +72,30 @@ export function WikiFinderPage({
   const wide = useMediaQuery(FINDER_MIN_WIDTH);
   const q = params.get("q") ?? "";
   const searchQ = q.trim();
-  const [pending, startTransition] = useTransition();
-  const selectedId = params.get("id") ?? "";
+  const [pending, startQueryTransition] = useTransition();
+  const urlId = params.get("id") ?? "";
 
-  const groupingOptions = useMemo(
-    () =>
-      config.groupings.length
-        ? [
-            ...config.groupings.map((g) => ({
-              value: g.value,
-              label: g.label,
-            })),
-            { value: NO_GROUPING, label: "Bez grupowania" },
-          ]
-        : [],
-    [config],
-  );
-  const rawGrouping = params.get("grupuj");
-  const groupingValue =
-    groupingOptions.find((g) => g.value === rawGrouping)?.value ??
-    groupingOptions[0]?.value ??
-    NO_GROUPING;
-  const grouping: FinderGroupingDef | undefined = config.groupings.find(
-    (g) => g.value === groupingValue,
-  );
+  // Selection runs ahead of the URL: the list highlight is urgent, the pane follows deferred (held ↑/↓ skip the
+  // panes in between) and the URL catches up when the keys rest. An `?id=` arriving from outside (Back, a link)
+  // is adopted; our own late writes are not, so they never pull the selection back.
+  const [pickedId, setPickedId] = useState(urlId);
+  const [seenUrlId, setSeenUrlId] = useState(urlId);
+  const sentId = useRef(urlId);
+  if (urlId !== seenUrlId) {
+    setSeenUrlId(urlId);
+    if (urlId !== sentId.current) {
+      sentId.current = urlId;
+      setPickedId(urlId);
+    }
+  }
+  const urlTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(urlTimer.current), []);
 
-  const setParam = (patch: Record<string, string | undefined>) =>
-    startTransition(() =>
+  const setParam = (
+    patch: Record<string, string | undefined>,
+    start: (fn: () => void) => void = startQueryTransition,
+  ) =>
+    start(() =>
       setParams(
         (prev) => {
           const next = new URLSearchParams(prev);
@@ -109,96 +110,98 @@ export function WikiFinderPage({
     );
 
   const all = useMemo(() => hb.byKind.get(kind) ?? [], [hb, kind]);
-  const docs = useMemo(() => buildSearchDocs(all, hb.aliases), [all, hb]);
-
-  // Values per entry for each filter, computed once per kind.
-  const filterValues = useMemo(
+  // Search also sees each entry's group headers and meta line, standing in for filters ("kapłan", "krąg ii").
+  const docs = useMemo(
     () =>
-      config.filters.map(
-        (f) => new Map(all.map((e) => [e.id, f.valuesOf(e, hb)])),
-      ),
-    [all, config, hb],
-  );
-  const filterOptions = useMemo<SelectOption[][]>(
-    () =>
-      config.filters.map((f, i) => {
-        const counts = new Map<string, number>();
-        for (const vs of filterValues[i]!.values())
-          for (const v of vs) counts.set(v, (counts.get(v) ?? 0) + 1);
-        const values = [...counts.keys()];
-        if (f.sort) values.sort((a, b) => f.sort!(a, b, hb));
-        return [
-          { value: "", label: "Wszystkie" },
-          ...values.map((v) => ({
-            value: v || "-",
-            label: f.labelOf ? f.labelOf(v, hb) : v,
-            count: counts.get(v),
-          })),
-        ];
+      buildSearchDocs(all, hb.aliases).map((d) => {
+        const context = [
+          ...config.levels.map((l) => l.headOf(l.keyOf(d.entry, hb), hb).title),
+          config.meta(d.entry, hb),
+        ].join(" ");
+        return { ...d, text: `${d.text} ${normalize(context)}` };
       }),
-    [config, filterValues, hb],
+    [all, hb, config],
   );
-  // "-" stands for the empty value in the URL (e.g. "Bez kręgu").
-  const active = config.filters.map((f) => {
-    const raw = params.get(f.param) ?? "";
-    return raw === "-" ? { set: true, value: "" } : { set: !!raw, value: raw };
-  });
-  const activeKey = active.map((a) => `${a.set}:${a.value}`).join("|");
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `active` is captured through activeKey
+  const bookIndex = useMemo(() => new Map(all.map((e, i) => [e.id, i])), [all]);
   const visible = useMemo(() => {
-    const base = searchQ
-      ? search(docs, searchQ, { limit: all.length }).map((h) => h.entry)
-      : all;
-    return base.filter((e) =>
-      active.every(
-        (a, i) => !a.set || filterValues[i]!.get(e.id)?.includes(a.value),
-      ),
-    );
-  }, [all, docs, searchQ, activeKey, filterValues]);
+    if (searchQ)
+      return search(docs, searchQ, { limit: all.length }).map((h) => h.entry);
+    const sortItems = config.sortItems ?? byName;
+    return [...all].sort((x, y) => sortItems(x, y, hb));
+  }, [all, docs, searchQ, config, hb]);
 
-  // Map insertion order = first appearance, so with a query the group holding the best hit comes first.
   const groups = useMemo<FinderGroup<HandbookEntry>[]>(() => {
-    if (!grouping) return [{ key: "all", items: visible }];
-    const map = new Map<string, HandbookEntry[]>();
-    for (const e of visible) {
-      const k = grouping.keyOf(e, hb);
-      const list = map.get(k);
-      if (list) list.push(e);
-      else map.set(k, [e]);
-    }
-    const keys = [...map.keys()];
-    if (grouping.sort && !searchQ)
-      keys.sort((a, b) => grouping.sort!(a, b, hb));
-    return keys.map((key) => {
-      const items = map.get(key)!;
-      const head = grouping.headOf(key, hb);
-      const linkId = head.linkId ?? grouping.linkOfItems?.(items);
+    const [outer, inner] = config.levels;
+    if (!outer) return [{ key: "all", items: visible }];
+    const head = (
+      level: FinderLevelDef,
+      key: string,
+      items: HandbookEntry[],
+    ) => {
+      const h = level.headOf(key, hb);
+      const linkId = h.linkId ?? level.linkOfItems?.(items);
       return {
-        key: `g:${key}`,
         title: linkId ? (
           <EntryLink id={linkId} className={s.groupLink}>
-            {head.title}
+            {h.title}
           </EntryLink>
         ) : (
-          head.title
+          h.title
         ),
-        note: head.note,
+        note: h.note,
         aside: items.length,
-        items,
       };
-    });
-  }, [visible, grouping, hb, searchQ]);
+    };
+    const out: FinderGroup<HandbookEntry>[] = [];
+    for (const [key, items] of bucket(
+      visible,
+      outer,
+      hb,
+      searchQ ? undefined : bookIndex,
+    )) {
+      if (!inner) {
+        out.push({ key: `g:${key}`, items, ...head(outer, key, items) });
+        continue;
+      }
+      out.push({ key: `g:${key}`, items: [], ...head(outer, key, items) });
+      for (const [sub, subItems] of bucket(
+        items,
+        inner,
+        hb,
+        searchQ ? undefined : bookIndex,
+      ))
+        out.push({
+          key: `g:${key}:${sub}`,
+          level: 2,
+          items: subItems,
+          ...head(inner, sub, subItems),
+        });
+    }
+    return out;
+  }, [visible, config, hb, searchQ, bookIndex]);
 
-  const fromUrlRaw = selectedId ? hb.byId.get(selectedId) : undefined;
-  const fromUrl = fromUrlRaw?.kind === kind ? fromUrlRaw : undefined;
-  const selected = fromUrl ?? (wide ? groups[0]?.items[0] : undefined);
+  const pickRaw = pickedId ? hb.byId.get(pickedId) : undefined;
+  const picked = pickRaw?.kind === kind ? pickRaw : undefined;
+  const selected =
+    picked ?? (wide ? groups.find((g) => g.items.length)?.items[0] : undefined);
+  const shown = useDeferredValue(wide ? selected : undefined);
   const label = KIND_LABELS[kind];
-  useDocumentTitle(wide && fromUrl ? fromUrl.name : label);
+  useDocumentTitle(wide && picked && shown ? shown.name : label);
+
+  const select = (e: HandbookEntry) => {
+    setPickedId(e.id);
+    window.clearTimeout(urlTimer.current);
+    urlTimer.current = window.setTimeout(() => {
+      sentId.current = e.id;
+      // Its own (unwatched) transition: the list must not dim as "pending" for a selection.
+      setParam({ id: e.id }, startTransition);
+    }, URL_AFTER_MS);
+  };
 
   // New entry in the pane: back to its top (or to the #anchor, e.g. a path level), and count it as visited.
   const anchor = hash ? decodeURIComponent(hash.slice(1)) : "";
-  const shownId = wide ? selected?.id : undefined;
+  const shownId = shown?.id;
   useEffect(() => {
     if (!shownId) return;
     const frame = requestAnimationFrame(() => {
@@ -214,28 +217,25 @@ export function WikiFinderPage({
     return () => cancelAnimationFrame(frame);
   }, [shownId, anchor]);
   useEffect(() => {
-    if (!fromUrl || !wide) return;
+    if (!picked || !wide) return;
     const t = window.setTimeout(
       () =>
         recordRecentEntry({
-          id: fromUrl.id,
-          name: fromUrl.name,
-          kind: fromUrl.kind,
+          id: picked.id,
+          name: picked.name,
+          kind: picked.kind,
         }),
       RECENT_AFTER_MS,
     );
     return () => window.clearTimeout(t);
-  }, [fromUrl, wide]);
+  }, [picked, wide]);
 
   // A desktop link (`?id=`) opened on a phone: show the entry page.
-  if (!wide && fromUrl) return <Navigate replace to={entryHref(fromUrl.id)} />;
+  if (!wide && picked) return <Navigate replace to={entryHref(picked.id)} />;
 
-  const rowHref = (e: HandbookEntry) => {
-    if (!wide) return entryHref(e.id);
-    const next = new URLSearchParams(params);
-    next.set("id", e.id);
-    return `?${next.toString()}`;
-  };
+  // Desktop rows are links only for Ctrl/middle-click (new tab); a plain click selects in place.
+  const rowHref = (e: HandbookEntry) =>
+    wide ? finderHref(kind, e.id) : entryHref(e.id);
 
   return (
     <div className={s.page} data-kind-group={kindGroup(kind)}>
@@ -250,48 +250,20 @@ export function WikiFinderPage({
             : `${visible.length} z ${all.length}`
         }
         query={q}
-        onQueryChange={(value) => setParam({ q: value, id: undefined })}
+        onQueryChange={(value) => {
+          window.clearTimeout(urlTimer.current);
+          sentId.current = "";
+          setPickedId("");
+          setParam({ q: value, id: undefined });
+        }}
         pending={pending}
         searchLabel={`Szukaj: ${label.toLocaleLowerCase("pl")}`}
         placeholder={config.placeholder}
-        filters={
-          config.filters.length || groupingOptions.length ? (
-            <>
-              {config.filters.map((f, i) => (
-                <Select
-                  key={f.param}
-                  aria-label={f.label}
-                  leftSection={`${f.label}:`}
-                  size="sm"
-                  options={filterOptions[i]!}
-                  value={params.get(f.param) ?? ""}
-                  active={active[i]!.set}
-                  onChange={(v) => setParam({ [f.param]: v, id: undefined })}
-                />
-              ))}
-              {groupingOptions.length ? (
-                <Select
-                  aria-label="Grupuj"
-                  leftSection={<ListTree size={14} />}
-                  size="sm"
-                  options={groupingOptions}
-                  value={groupingValue}
-                  onChange={(v) =>
-                    setParam({
-                      grupuj: v === groupingOptions[0]!.value ? undefined : v,
-                    })
-                  }
-                />
-              ) : null}
-            </>
-          ) : undefined
-        }
         groups={groups}
         getKey={entryKey}
         selectedKey={wide ? selected?.id : undefined}
-        onActiveChange={(e) => {
-          if (wide) setParam({ id: e.id });
-        }}
+        onActiveChange={wide ? select : undefined}
+        selectInPlace={wide}
         onActivate={(e) => navigate(entryHref(e.id))}
         empty={<EmptyState size="sm">Brak wpisów.</EmptyState>}
         renderItem={(e, option) => (
@@ -299,20 +271,18 @@ export function WikiFinderPage({
             {...option}
             component={Link}
             to={rowHref(e)}
-            replace={wide}
-            preventScrollReset
             aria-current={wide && selected?.id === e.id ? "page" : undefined}
             leading={
               entryImage(e) ? <EntryThumb entry={e} size={22} /> : undefined
             }
             title={<Highlighted text={entryTitle(hb, e)} query={searchQ} />}
-            meta={config.meta(e, hb, grouping?.value ?? "")}
+            meta={config.meta(e, hb)}
           />
         )}
         detail={
           wide ? (
-            selected ? (
-              <EntryPane key={selected.id} entry={selected} hb={hb} />
+            shown ? (
+              <EntryPane key={shown.id} entry={shown} hb={hb} />
             ) : (
               <EmptyState>Wybierz wpis z listy.</EmptyState>
             )
@@ -320,5 +290,37 @@ export function WikiFinderPage({
         }
       />
     </div>
+  );
+}
+
+/**
+ * Split `items` by a level's key, keeping item order. With a query (`bookIndex` unset) groups keep first-appearance
+ * order, so the group holding the best hit comes first; without one they follow the level's `sort`, ties and
+ * the default falling back to book order (the group's earliest entry in the handbook).
+ */
+function bucket(
+  items: HandbookEntry[],
+  level: FinderLevelDef,
+  hb: HandbookIndex,
+  bookIndex: Map<string, number> | undefined,
+): [string, HandbookEntry[]][] {
+  const map = new Map<string, HandbookEntry[]>();
+  for (const e of items) {
+    const k = level.keyOf(e, hb);
+    const list = map.get(k);
+    if (list) list.push(e);
+    else map.set(k, [e]);
+  }
+  const out = [...map];
+  if (!bookIndex) return out;
+  const first = new Map(
+    out.map(([k, list]) => [
+      k,
+      Math.min(...list.map((e) => bookIndex.get(e.id) ?? 0)),
+    ]),
+  );
+  return out.sort(
+    ([a], [b]) =>
+      (level.sort?.(a, b, hb) ?? 0) || first.get(a)! - first.get(b)!,
   );
 }

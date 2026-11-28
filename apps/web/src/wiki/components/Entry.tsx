@@ -523,7 +523,17 @@ function IngredientList({
   );
 }
 
-/** Shared ingredient display for recipe pages, cards and previews. */
+/** Section title for a recipe's ingredients: one list → "Składniki", alternative sets → "Receptury". */
+export function recipeIngredientsTitle(
+  recipe: Extract<HandbookEntry, { kind: "recipe" }>,
+) {
+  return recipeIngredientLists(recipe).length > 1 ? "Receptury" : "Składniki";
+}
+
+/**
+ * Shared ingredient display for recipe pages, cards and previews. Alternative ingredient sets render
+ * as plain rows; joined by a small "lub" (the full page titles them via `recipeIngredientsTitle`).
+ */
 export function RecipeIngredients({
   recipe,
   compact,
@@ -539,13 +549,10 @@ export function RecipeIngredients({
   }
   return (
     <div className={s.ingVariants}>
-      <p className={s.ingChoice}>Wybierz jeden zestaw składników</p>
       {lists.map((ingredients, i) => (
         <Fragment key={i}>
           {i > 0 ? <div className={s.ingOr}>lub</div> : null}
-          <div className={s.ingVariant}>
-            <IngredientList ingredients={ingredients} compact={compact} />
-          </div>
+          <IngredientList ingredients={ingredients} compact={compact} />
         </Fragment>
       ))}
     </div>
@@ -1009,9 +1016,6 @@ export function EntryContent({
       {entry.kind === "creature" ? (
         <CreatureBlock entry={entry} compact={compact} links={links} />
       ) : null}
-      {entry.kind === "recipe" ? (
-        <RecipeIngredients recipe={entry} compact={compact} />
-      ) : null}
       {quest ? (
         <QuestCard
           quest={quest}
@@ -1027,6 +1031,9 @@ export function EntryContent({
         links={links}
         className={bodyClassName}
       />
+      {entry.kind === "recipe" ? (
+        <RecipeIngredients recipe={entry} compact={compact} />
+      ) : null}
     </>
   );
 }
