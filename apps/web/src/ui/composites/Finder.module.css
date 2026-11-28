@@ -54,6 +54,11 @@
   .split .group + .group .groupHead {
     border-top: 1px solid var(--border);
   }
+  /* Sub-heads stick right under their parent's head (one head row: padding + one xs line + border). */
+  .split .sub .groupHead {
+    top: var(--finder-head-h);
+    z-index: 0;
+  }
   .split .groupNote {
     margin-inline: 14px;
   }
@@ -120,6 +125,9 @@
 .group {
   min-width: 0;
 }
+.list {
+  --finder-head-h: calc(var(--fs-xs) * 1.5 + 10px);
+}
 .groupHead {
   display: flex;
   align-items: baseline;
@@ -127,6 +135,7 @@
   padding: 5px 10px 4px;
   border-bottom: 1px solid var(--border);
   font-size: var(--fs-xs);
+  line-height: 1.5;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--text-muted);

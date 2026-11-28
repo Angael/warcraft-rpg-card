@@ -3,7 +3,10 @@
  * paths…): a title with a count, a search box, filter controls, a grouped result list and, on wide screens, a
  * detail pane beside it. The search box is an ARIA combobox: ↑/↓ (PageUp/PageDown jump) move a virtual focus
  * through the options (aria-activedescendant, real focus stays in the input), Enter activates, Esc clears.
- * Grouping, filtering and searching stay with the caller; the Finder only renders what it is given.
+ * Grouping, filtering and searching stay with the caller; the Finder only renders what it is given. A level-1 group
+ * with no items of its own is a heading for the level-2 groups after it (shown only while one of them has items).
+ * Master-detail pages pass `selectInPlace`: ↑/↓, Enter and a plain click only select (→ `onActiveChange`, no
+ * navigation, focus stays in the search box); Ctrl/middle-click still follow the row's link (new tab).
  * Long lists render their first rows at once and the rest in a transition right after mount, so opening a page
  * with ~1000 rows never blocks the click (remount with a `key` to restart that per list).
  * Typing stays fluid: the input keeps its own draft (urgent) and hands it to `onQueryChange` in a transition, so
@@ -17,6 +20,7 @@ import {
   type CSSProperties,
   type ElementType,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
   startTransition,
   useEffect,
@@ -57,6 +61,8 @@ export type FinderOptionProps = {
   "data-active"?: true;
   "data-selected"?: true;
   onPointerMove: () => void;
+  onMouseDown?: (e: MouseEvent) => void;
+  onClick?: (e: MouseEvent) => void;
 };
 
 export type FinderProps<T> = {
@@ -80,10 +86,12 @@ export type FinderProps<T> = {
   renderItem: (item: T, option: FinderOptionProps) => ReactNode;
   /** The item shown as current (detail pane, URL). Gets the "selected" look and is where the focus starts. */
   selectedKey?: string;
-  /** Enter on the active option. */
+  /** Enter on the active option (not called with `selectInPlace`). */
   onActivate?: (item: T) => void;
-  /** The virtual focus moved by keyboard; master-detail pages select here so the pane follows ↑/↓. */
+  /** The virtual focus moved (keyboard, or a click/Enter with `selectInPlace`); master-detail pages select here. */
   onActiveChange?: (item: T) => void;
+  /** Master-detail: plain clicks and Enter select the option (→ `onActiveChange`) instead of opening it. */
+  selectInPlace?: boolean;
   /** Wide-screen detail pane; the list becomes a sticky sidebar beside it. */
   detail?: ReactNode;
   /** Replaces the default "Brak wyników." block. */
@@ -112,6 +120,7 @@ export function Finder<T>({
   selectedKey,
   onActivate,
   onActiveChange,
+  selectInPlace,
   detail,
   empty,
   className,
@@ -173,6 +182,8 @@ export function Finder<T>({
     document.getElementById(optionId(i))?.scrollIntoView({ block: "nearest" });
     onActiveChange?.(item);
   };
+  const plainClick = (e: MouseEvent) =>
+    e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const step: Record<string, number> = {
@@ -186,7 +197,8 @@ export function Finder<T>({
       move(activeIndex < 0 ? 0 : activeIndex + step[e.key]!);
     } else if (e.key === "Enter" && activeIndex >= 0) {
       e.preventDefault();
-      onActivate?.(flat[activeIndex]!);
+      if (selectInPlace) move(activeIndex);
+      else onActivate?.(flat[activeIndex]!);
     } else if (e.key === "Escape" && draft) {
       e.preventDefault();
       changeQuery("");
@@ -208,48 +220,70 @@ export function Finder<T>({
         data-focused={focused || undefined}
         data-pending={pending || queryPending || undefined}
       >
-        {groups.map((g) => {
-          if (!g.items.length || (!full && index >= FIRST_ROWS)) return null;
-          const headId = `${baseId}-g-${g.key}`;
-          return (
-            <div
-              key={g.key}
-              // biome-ignore lint/a11y/useSemanticElements: option group inside a listbox
-              role="group"
-              aria-labelledby={g.title ? headId : undefined}
-              className={cx(s.group, g.level === 2 && s.sub)}
-            >
-              {g.title ? (
-                <div className={s.groupHead} role="presentation">
-                  <span id={headId} className={s.groupTitle}>
-                    {g.title}
-                  </span>
-                  {g.aside ? (
-                    <span className={s.groupAside}>{g.aside}</span>
-                  ) : null}
-                </div>
-              ) : null}
-              {g.note ? <p className={s.groupNote}>{g.note}</p> : null}
-              {g.items.map((item) => {
-                const i = index++;
-                const key = getKey(item);
-                const active = i === activeIndex;
-                return (
-                  <div key={key} role="presentation" className={s.slot}>
-                    {renderItem(item, {
-                      id: optionId(i),
-                      role: "option",
-                      "aria-selected": active,
-                      "data-active": active || undefined,
-                      "data-selected": key === selectedKey || undefined,
-                      onPointerMove: () => {
-                        if (i !== activeIndex) setActiveKey(key);
-                      },
-                    })}
+        {sections(groups).map(({ group: g, subs }) => {
+          const renderGroup = (
+            g: FinderGroup<T>,
+            children?: ReactNode,
+          ): ReactNode => {
+            if (!full && index >= FIRST_ROWS) return null;
+            const headId = `${baseId}-g-${g.key}`;
+            return (
+              <div
+                key={g.key}
+                // biome-ignore lint/a11y/useSemanticElements: option group inside a listbox
+                role="group"
+                aria-labelledby={g.title ? headId : undefined}
+                className={cx(s.group, g.level === 2 && s.sub)}
+              >
+                {g.title ? (
+                  <div className={s.groupHead} role="presentation">
+                    <span id={headId} className={s.groupTitle}>
+                      {g.title}
+                    </span>
+                    {g.aside ? (
+                      <span className={s.groupAside}>{g.aside}</span>
+                    ) : null}
                   </div>
-                );
-              })}
-            </div>
+                ) : null}
+                {g.note ? <p className={s.groupNote}>{g.note}</p> : null}
+                {g.items.map((item) => {
+                  const i = index++;
+                  const key = getKey(item);
+                  const active = i === activeIndex;
+                  return (
+                    <div key={key} role="presentation" className={s.slot}>
+                      {renderItem(item, {
+                        id: optionId(i),
+                        role: "option",
+                        "aria-selected": active,
+                        "data-active": active || undefined,
+                        "data-selected": key === selectedKey || undefined,
+                        onPointerMove: () => {
+                          if (i !== activeIndex) setActiveKey(key);
+                        },
+                        ...(selectInPlace && {
+                          // Keep focus (and the search box's ↑/↓) where it is; no navigation, no remount.
+                          onMouseDown: (e: MouseEvent) => {
+                            if (plainClick(e)) e.preventDefault();
+                          },
+                          onClick: (e: MouseEvent) => {
+                            if (!plainClick(e)) return;
+                            e.preventDefault();
+                            move(i);
+                          },
+                        }),
+                      })}
+                    </div>
+                  );
+                })}
+                {children}
+              </div>
+            );
+          };
+          // Level-2 groups render inside their level-1 group, so its sticky head stays above theirs.
+          return renderGroup(
+            g,
+            subs.length ? subs.map((sub) => renderGroup(sub)) : undefined,
           );
         })}
       </div>
@@ -314,6 +348,23 @@ export function Finder<T>({
       {detail !== undefined ? <div className={s.detail}>{detail}</div> : null}
     </div>
   );
+}
+
+/** Level-1 groups with the non-empty level-2 groups after them; empty groups (and empty headings) dropped. */
+function sections<T>(
+  groups: FinderGroup<T>[],
+): { group: FinderGroup<T>; subs: FinderGroup<T>[] }[] {
+  const out: { group: FinderGroup<T>; subs: FinderGroup<T>[] }[] = [];
+  let parent: { group: FinderGroup<T>; subs: FinderGroup<T>[] } | undefined;
+  for (const g of groups) {
+    if (g.level === 2 && parent) {
+      if (g.items.length) parent.subs.push(g);
+      continue;
+    }
+    parent = { group: g, subs: [] };
+    out.push(parent);
+  }
+  return out.filter((x) => x.group.items.length || x.subs.length);
 }
 
 /* ---------- FinderRow ---------- */
