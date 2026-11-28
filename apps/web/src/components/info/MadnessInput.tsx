@@ -1,10 +1,14 @@
+/**
+ * Why: Szaleństwo points with handbook milestones (p. 495): Mania at 33, 2 Manie / choroba psychiczna at 66,
+ * Próg Obłędu at 100 (base), plus an extra d100 on madness tests per full 50 points. Display-only hints; no rules
+ * are enforced here.
+ * Use in: the "Szaleństwo i Obłęd" tile: `MadnessField` (compact stepper) sits in the tile header so the value is
+ * editable while collapsed, `MadnessMeter` (bar + milestones + penalties) in the body.
+ */
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { Badge, Box, Group, Stack, Text, Tooltip } from "@/ui";
-// Number input for Szaleństwo points with handbook milestones (p. 495):
-// Mania at 33, 2 Manie / choroba psychiczna at 66, Próg Obłędu at 100 (base),
-// plus an extra d100 on madness tests per full 50 points. Display-only hints;
-// no rules are enforced here.
-import { NumberInput } from "@mantine/core";
+import { Badge, IconButton, Text, Tooltip } from "@/ui";
+import { Minus, Plus } from "lucide-react";
+import s from "./MadnessInput.module.css";
 
 const BASE_INSANITY_THRESHOLD = 100;
 
@@ -14,47 +18,98 @@ const MILESTONES = [
   { value: BASE_INSANITY_THRESHOLD, label: "Próg Obłędu" },
 ] as const;
 
-interface MadnessInputProps {
+type MadnessTone = "success" | "warning" | "accent" | "danger";
+
+function madnessTone(value: number): MadnessTone {
+  if (value >= BASE_INSANITY_THRESHOLD) return "danger";
+  if (value >= 66) return "accent";
+  if (value >= 33) return "warning";
+  return "success";
+}
+
+const clampPoints = (next: number) => Math.max(0, Math.floor(next || 0));
+
+interface MadnessProps {
   value: number;
   onChange: (value: number) => void;
 }
 
-export function MadnessInput({ value, onChange }: MadnessInputProps) {
+/** − [value] + stepper for the tile header. */
+export function MadnessField({ value, onChange }: MadnessProps) {
+  return (
+    <div className={s.field} data-tone={madnessTone(value)}>
+      <IconButton
+        variant="subtle"
+        tone="neutral"
+        size="sm"
+        tooltip="−1 Szaleństwa"
+        disabled={value <= 0}
+        onClick={() => onChange(clampPoints(value - 1))}
+      >
+        <Minus size={14} />
+      </IconButton>
+      <Tooltip label={GAME_TOOLTIPS.szalenstwo} width={460}>
+        <input
+          className={s.input}
+          type="number"
+          inputMode="numeric"
+          min={0}
+          step={1}
+          aria-label="Szaleństwo"
+          value={value}
+          onChange={(e) => onChange(clampPoints(Number(e.currentTarget.value)))}
+          onFocus={(e) => e.currentTarget.select()}
+        />
+      </Tooltip>
+      <IconButton
+        variant="subtle"
+        tone="neutral"
+        size="sm"
+        tooltip="+1 Szaleństwa"
+        onClick={() => onChange(clampPoints(value + 1))}
+      >
+        <Plus size={14} />
+      </IconButton>
+    </div>
+  );
+}
+
+/** Milestone bar plus the active penalties (Obłęd, extra d100). */
+export function MadnessMeter({ value }: Pick<MadnessProps, "value">) {
   const extraDice = Math.floor(value / 50);
   const overThreshold = value - BASE_INSANITY_THRESHOLD;
   const fill = Math.min(value / BASE_INSANITY_THRESHOLD, 1) * 100;
-  const tone =
-    value >= BASE_INSANITY_THRESHOLD
-      ? "danger"
-      : value >= 66
-        ? "accent"
-        : value >= 33
-          ? "warning"
-          : "success";
+  const tone = madnessTone(value);
 
   return (
-    <Stack gap={6}>
-      <Group align="flex-end" gap="md" wrap="nowrap">
-        <NumberInput
-          label={
-            <Tooltip label={GAME_TOOLTIPS.szalenstwo} width={460}>
-              <Text as="span" style={{ cursor: "help" }}>
-                Szaleństwo
-              </Text>
-            </Tooltip>
-          }
-          value={value}
-          min={0}
-          step={1}
-          allowDecimal={false}
-          allowNegative={false}
-          clampBehavior="strict"
-          w={140}
-          onChange={(next) =>
-            onChange(Math.max(0, Math.floor(Number(next) || 0)))
-          }
-        />
-        <Group style={{ paddingBottom: 6 }} gap={6} wrap="wrap">
+    <div className={s.meter} data-tone={tone}>
+      <div className={s.bar}>
+        <div className={s.barFill} style={{ width: `${fill}%` }} />
+        {MILESTONES.slice(0, 2).map((m) => (
+          <div
+            key={m.value}
+            className={s.tick}
+            style={{ left: `${m.value}%` }}
+          />
+        ))}
+      </div>
+      <div className={s.labels}>
+        {MILESTONES.map((m) => (
+          <Text
+            key={m.value}
+            as="span"
+            size="xs"
+            color={value >= m.value ? tone : "muted"}
+            className={s.label}
+            data-end={m.value === BASE_INSANITY_THRESHOLD || undefined}
+            style={{ left: `${m.value}%` }}
+          >
+            {m.value} · {m.label}
+          </Text>
+        ))}
+      </div>
+      {overThreshold >= 0 || extraDice > 0 ? (
+        <div className={s.badges}>
           {overThreshold >= 0 ? (
             <Badge tone="danger" variant="light">
               Obłęd: −{5 + overThreshold}% do akcji
@@ -65,60 +120,8 @@ export function MadnessInput({ value, onChange }: MadnessInputProps) {
               +{extraDice}× d100 w teście
             </Badge>
           ) : null}
-        </Group>
-      </Group>
-
-      <Box
-        style={{
-          position: "relative",
-          height: 8,
-          borderRadius: 4,
-          background: "var(--border-strong)",
-        }}
-      >
-        <Box
-          style={{
-            height: "100%",
-            width: `${fill}%`,
-            borderRadius: 4,
-            background: `var(--tone-${tone})`,
-            transition: "width 150ms ease",
-          }}
-        />
-        {MILESTONES.slice(0, 2).map((m) => (
-          <Box
-            key={m.value}
-            style={{
-              position: "absolute",
-              top: -2,
-              left: `${m.value}%`,
-              width: 2,
-              height: 12,
-              background: "var(--text-muted)",
-            }}
-          />
-        ))}
-      </Box>
-      <Box style={{ position: "relative", height: 16 }}>
-        {MILESTONES.map((m) => (
-          <Text
-            key={m.value}
-            size="xs"
-            color={value >= m.value ? tone : "muted"}
-            style={{
-              position: "absolute",
-              left: `${m.value}%`,
-              transform:
-                m.value === BASE_INSANITY_THRESHOLD
-                  ? "translateX(-100%)"
-                  : "translateX(-50%)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {m.value} · {m.label}
-          </Text>
-        ))}
-      </Box>
-    </Stack>
+        </div>
+      ) : null}
+    </div>
   );
 }

@@ -14,7 +14,7 @@ import { useCharacterStore } from "@/store/characterStore";
  * Use in: battle tab quick-reference where attack mode rules should stay visible even without a weapon selected.
  * Keep out: per-weapon descriptions, inventory editing, and equipment management.
  */
-import { Stack, Text, Tooltip, UiTile } from "@/ui";
+import { Stack, Stat, Text, Tooltip, UiTile } from "@/ui";
 import { SegmentedControl } from "@mantine/core";
 import { Sword } from "lucide-react";
 import { useState } from "react";
@@ -333,17 +333,14 @@ export function AttackTile() {
 
             <div className={battleClasses.attackScaleGrid}>
               {TARGET_SIZE_MODIFIERS.map((modifier) => (
-                <div
+                <Stat
                   key={modifier.label}
-                  className={battleClasses.attackScaleChip}
-                >
-                  <Text className={battleClasses.attackScaleValue}>
-                    {modifier.value}
-                  </Text>
-                  <Text className={battleClasses.attackScaleLabel}>
-                    {modifier.label}
-                  </Text>
-                </div>
+                  className={battleClasses.attackScaleCell}
+                  layout="center"
+                  size="sm"
+                  label={modifier.label}
+                  value={modifier.value}
+                />
               ))}
             </div>
           </div>

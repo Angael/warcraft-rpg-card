@@ -2,13 +2,15 @@
  * Why: the character sheet (sidebar + tabs) behind the routes /info, /battle, /stats, /class, /equipment,
  * /abilities, /alchemy (and legacy /skills). Moved out of App.tsx when routing switched to react-router;
  * the URL is now the single source of truth for the active tab.
- * Tab navigation itself lives in the app-wide AppTopBar (NavLinks). On tablets/phones the sidebar is portaled
- * into the AppTopBar drawer (`uiStore.drawerSlot`) under the character chip.
+ * Tab navigation itself lives in the app-wide AppTopBar (NavLinks; a bottom tab bar on tablets/phones). On
+ * tablets/phones the sidebar is a bottom sheet, opened from the top bar's ResourceStrip (`uiStore.sidebarSheetOpen`).
+ * Unspent/overspent PU float in PuDock (bottom-left) instead of a tile on every tab.
  * Use in: App sheet routes only. Waits for auth + cloud character restore, then gates: without a created
  * character it redirects to `/` (signed in) or /create (local).
  * Keep out: top bar / wiki chrome and the creation wizard itself.
  */
 import { AppSidebar } from "@/components/AppSidebar";
+import { PuDock } from "@/components/skillPoints/PuDock";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { AlchemyTab } from "@/components/tabs/AlchemyTab";
 import { BattleTab } from "@/components/tabs/BattleTab";
@@ -18,13 +20,12 @@ import { InfoTab } from "@/components/tabs/InfoTab";
 import { StatsTab } from "@/components/tabs/StatsTab";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
 import { NOTES_PANEL_ANCHOR_ID } from "@/lib/notes";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
-import { EmberwakeLoader, Stack } from "@/ui";
-import { useMediaQuery } from "@mantine/hooks";
+import { EmberwakeLoader, Sheet, Stack } from "@/ui";
 import { useEffect } from "react";
-import { createPortal } from "react-dom";
 import { Navigate, useLocation, useNavigate } from "react-router";
 import classes from "../../App.module.css";
 import { TAB_TO_PATH } from "./sheetPaths";
@@ -44,8 +45,8 @@ export function SheetView() {
   const hasAlchemyAccess = useCharacterStore((state) =>
     hasAlchemySchoolAccess(state.character),
   );
-  const setMobileSidebarOpen = useUiStore((state) => state.setSheetDrawerOpen);
-  const drawerSlot = useUiStore((state) => state.drawerSlot);
+  const sidebarSheetOpen = useUiStore((state) => state.sidebarSheetOpen);
+  const setMobileSidebarOpen = useUiStore((state) => state.setSidebarSheetOpen);
   const isMobile = useMediaQuery("(max-width: 992px)");
 
   const activeTab: TabKey = PATH_TO_TAB[location.pathname] ?? "info";
@@ -103,20 +104,25 @@ export function SheetView() {
         </main>
       </div>
 
-      {isMobile && drawerSlot
-        ? createPortal(
-            <AppSidebar
-              activeTab={activeTab}
-              onOpenBattle={() => {
-                setActiveTab("battle");
-                setMobileSidebarOpen(false);
-              }}
-              onOpenNotes={handleOpenNotes}
-              showAllOnCompact
-            />,
-            drawerSlot,
-          )
-        : null}
+      <PuDock />
+
+      {isMobile ? (
+        <Sheet
+          opened={sidebarSheetOpen}
+          onClose={() => setMobileSidebarOpen(false)}
+          title="Zasoby i notatki"
+        >
+          <AppSidebar
+            activeTab={activeTab}
+            onOpenBattle={() => {
+              setActiveTab("battle");
+              setMobileSidebarOpen(false);
+            }}
+            onOpenNotes={handleOpenNotes}
+            showAllOnCompact
+          />
+        </Sheet>
+      ) : null}
     </>
   );
 }

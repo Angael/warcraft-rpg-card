@@ -5,15 +5,14 @@
   flex-wrap: wrap;
   gap: 12px 20px;
   padding: 16px 20px;
-  border-radius: 18px;
-  border: 1px solid rgba(111, 79, 52, 0.22);
+  border-radius: var(--r-card);
+  border: 1px solid var(--border);
   background: radial-gradient(
       circle at 12% 0%,
-      rgba(255, 238, 202, 0.55),
+      color-mix(in srgb, var(--accent-1) 55%, transparent),
       transparent 60%
-    ),
-    linear-gradient(135deg, rgba(255, 244, 224, 0.95), rgba(244, 216, 176, 0.8));
-  box-shadow: 0 12px 26px rgba(70, 53, 20, 0.08);
+    ), var(--bg-panel);
+  box-shadow: var(--shadow-card);
 }
 
 .heroMain {
@@ -23,71 +22,13 @@
   min-width: 0;
 }
 
-.heroIcon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  color: #fff7e6;
-  background: linear-gradient(145deg, #d07131 0%, #6c2a15 100%);
-  box-shadow: 0 6px 14px rgba(108, 42, 21, 0.28);
-}
-
-.heroEyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(97, 54, 26, 0.7);
-}
-
 .heroTitle {
   margin: 0;
   font-size: clamp(1.25rem, 3vw, 1.6rem);
   line-height: 1.2;
-  color: #3d2210;
+  color: var(--text);
 }
 
 .heroPath {
-  color: #9a4a1c;
-}
-
-.heroMeta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  border: 1px solid rgba(145, 102, 52, 0.25);
-  background: rgba(255, 250, 240, 0.8);
-  color: #4a2a14;
-}
-
-.chipLabel {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: rgba(97, 54, 26, 0.65);
-}
-
-.chipValue {
-  font-weight: 700;
-}
-
-.chipHelp {
-  cursor: help;
-  align-items: center;
-}
-
-.chipHelpIcon {
-  color: rgba(97, 54, 26, 0.55);
+  color: var(--text-link);
 }

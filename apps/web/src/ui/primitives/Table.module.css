@@ -1,0 +1,135 @@
+@layer ui {
+  .root {
+    container-type: inline-size;
+    min-width: 0;
+  }
+  .wrap {
+    overflow: auto;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .framed {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    background: var(--bg-inset-2);
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 7px 10px;
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    background: color-mix(in srgb, var(--accent-2) 38%, var(--bg-solid));
+    border-bottom: 2px solid var(--border-strong);
+  }
+  .table td {
+    padding: 5px 10px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  .table tr:last-child td {
+    border-bottom: 0;
+  }
+  .compact th {
+    padding: 5px 8px;
+  }
+  .compact td {
+    padding: 3px 8px;
+    vertical-align: middle;
+  }
+  .table [data-align="end"] {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .table [data-align="center"] {
+    text-align: center;
+  }
+  .striped tbody tr:nth-child(even) td {
+    background: var(--bg-inset);
+  }
+  .hover tbody tr:hover td {
+    background: color-mix(in srgb, var(--accent-5) 9%, transparent);
+  }
+
+  .footer {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Narrow frames: one card per row, each cell labelled with its column. */
+  @container (max-width: 560px) {
+    .stack .wrap {
+      overflow: visible;
+      max-height: none !important;
+      border: 0;
+      background: transparent;
+    }
+    .stack .table,
+    .stack tbody,
+    .stack tr,
+    .stack td {
+      display: block;
+      width: auto;
+    }
+    .stack thead {
+      display: none;
+    }
+    .stack tr {
+      margin-bottom: 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      background: var(--bg-inset-2);
+      overflow: hidden;
+    }
+    .stack tbody tr td {
+      background: transparent !important;
+    }
+    .stack td {
+      display: flex;
+      gap: 10px;
+      padding: 4px 10px;
+      min-width: 0;
+      text-align: left !important;
+      white-space: normal !important;
+    }
+    .stack td::before {
+      content: attr(data-label);
+      flex: 0 0 34%;
+      padding-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text-faint);
+    }
+    .stack td[data-primary] {
+      display: block;
+      padding: 7px 10px;
+      font-size: var(--fs-md);
+      background: color-mix(in srgb, var(--accent-5) 10%, transparent) !important;
+      border-bottom: 1px solid var(--border);
+    }
+    .stack td[data-primary]::before {
+      display: none;
+    }
+    .stack .footer {
+      border-top: 0;
+    }
+  }
+}

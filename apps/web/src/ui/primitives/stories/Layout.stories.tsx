@@ -39,7 +39,7 @@ export const StackAndGroup: Story = {
 
 export const ResponsiveGrid: Story = {
   render: () => (
-    <SimpleGrid minColWidth={160} spacing="sm">
+    <SimpleGrid minColWidth={160} keepEmptyColumns spacing="sm">
       {Array.from({ length: 8 }, (_, i) => (
         <Block key={i} label={`Item ${i + 1}`} />
       ))}

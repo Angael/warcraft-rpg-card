@@ -135,6 +135,7 @@
   --bg-field: #fffdf8;
   --bg-hover: rgba(111, 79, 52, 0.06);
   --bg-solid: #fffaf0; /* flat fallback of the float/panel gradients (arrows, sticky headers) */
+  --bg-backdrop: rgba(45, 36, 24, 0.38); /* dim behind sheets/modals */
 
   /* Lines */
   --border: rgba(111, 79, 52, 0.16);
@@ -197,6 +198,7 @@
   --dur-med: 200ms;
 
   /* Layers */
+  --z-sheet: 190; /* bottom sheets: under Mantine modals (200) until those are migrated */
   --z-float: 300;
   --z-overlay: 400;
 }

@@ -18,7 +18,7 @@ import {
 } from "@/store/firestoreCharacterRepository";
 import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Button, Group, Stack, Text } from "@/ui";
+import { Button, EmptyState, Group, Stack, Text } from "@/ui";
 import { Modal } from "@mantine/core";
 import { Cloud, LogIn, Plus, Upload, UserRound } from "lucide-react";
 import { type ChangeEvent, useRef, useState } from "react";
@@ -209,20 +209,19 @@ export function CharacterRoster() {
           ))}
         </div>
       ) : (
-        <div className={`${classes.empty} ${classes.reveal}`}>
-          <UserRound size={28} className={classes.emptyIcon} />
-          <Text weight="bold">Nie masz jeszcze żadnej postaci</Text>
-          <Text size="sm" color="muted">
-            Stwórz nową w kreatorze albo zaimportuj plik JSON.
-          </Text>
-          <Button
-            style={{ marginTop: "var(--sp-xs)" }}
-            leftSection={<Plus size={16} />}
-            onClick={handleNew}
-          >
-            Stwórz postać
-          </Button>
-        </div>
+        <EmptyState
+          framed
+          className={classes.reveal}
+          icon={<UserRound size={28} />}
+          title="Nie masz jeszcze żadnej postaci"
+          action={
+            <Button leftSection={<Plus size={16} />} onClick={handleNew}>
+              Stwórz postać
+            </Button>
+          }
+        >
+          Stwórz nową w kreatorze albo zaimportuj plik JSON.
+        </EmptyState>
       )}
 
       {isFirebaseConfigured && !user && !isAuthLoading ? (

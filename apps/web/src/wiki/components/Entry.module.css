@@ -22,10 +22,6 @@
   white-space: nowrap;
 }
 
-.grow {
-  flex: 1;
-}
-
 .kindBadge {
   text-transform: none;
 }
@@ -129,11 +125,6 @@
   font-weight: 600;
   color: var(--ka);
   background: var(--ka-bg);
-}
-.context {
-  font-size: 0.82rem;
-  color: var(--wk-muted);
-  margin: 2px 0 8px;
 }
 .previewChildren {
   margin: 0;
@@ -410,52 +401,6 @@
   gap: 6px;
   margin-bottom: 10px;
 }
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.pill {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  max-width: 100%;
-  padding: 3px 10px 4px;
-  border: 1px solid var(--wk-line);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.72);
-  font-size: 0.88rem;
-  line-height: 1.35;
-}
-.pillLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.76rem;
-  color: var(--wk-muted);
-  white-space: nowrap;
-}
-.pillValue {
-  font-weight: 600;
-  color: var(--wk-ink);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-.pill[data-tone="accent"] {
-  border-color: rgba(232, 89, 12, 0.24);
-  background: rgba(255, 146, 43, 0.08);
-}
-.pill[data-tone="gold"] {
-  border-color: rgba(194, 122, 16, 0.3);
-  background: rgba(250, 176, 5, 0.1);
-}
-.statListInline .pill {
-  padding: 1px 8px 2px;
-  font-size: 0.82rem;
-}
-.statListInline .pillLabel {
-  font-size: 0.72rem;
-}
 .statList {
   container-type: inline-size;
 }
@@ -605,64 +550,11 @@
 
 /* Tables. */
 .tableWrap {
-  container-type: inline-size;
-  overflow-x: auto;
   margin: 14px 0;
-  border: 1px solid var(--wk-line-strong);
-  border-radius: var(--wk-radius);
-  background: var(--wk-surface);
-  box-shadow: var(--wk-shadow);
-  -webkit-overflow-scrolling: touch;
 }
-/* Long tables scroll inside the frame so the header can stay visible. */
-.tableTall {
-  max-height: min(75vh, 720px);
-  overflow-y: auto;
-}
-.table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 0.88rem;
-  line-height: 1.4;
-  font-variant-numeric: tabular-nums;
-}
-.table th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  text-align: left;
-  padding: 7px 10px;
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.01em;
-  color: #61361a;
-  background: #f6e3c9;
-  border-bottom: 2px solid var(--wk-line-strong);
-  white-space: nowrap;
-}
-.table td {
-  padding: 5px 10px;
-  border-bottom: 1px solid var(--wk-line);
-  vertical-align: top;
-}
-.table th[data-col="num"],
-.table td[data-col="num"] {
-  text-align: right;
-  white-space: nowrap;
-}
-.table td[data-col="long"] {
+.tableWrap td[data-col="long"] {
   min-width: 260px;
   color: var(--wk-ink-soft);
-}
-.table tbody tr:nth-child(even) td {
-  background: rgba(247, 240, 227, 0.8);
-}
-.table tbody tr:hover td {
-  background: rgba(255, 146, 43, 0.09);
-}
-.table tr:last-child td {
-  border-bottom: 0;
 }
 .firstCol {
   font-weight: 700;
@@ -674,85 +566,6 @@
 }
 .emptyCell {
   color: var(--wk-muted);
-}
-
-/* Narrow frames: one card per row, each cell labelled with its column. */
-@container (max-width: 560px) {
-  .tableWrap[data-cards] {
-    overflow: visible;
-    max-height: none;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-  }
-  [data-cards] .table,
-  [data-cards] .table tbody,
-  [data-cards] .table tr,
-  [data-cards] .table td {
-    display: block;
-    width: auto;
-  }
-  [data-cards] .table thead {
-    display: none;
-  }
-  [data-cards] .table tr {
-    margin-bottom: 8px;
-    border: 1px solid var(--wk-line-strong);
-    border-radius: var(--wk-radius);
-    background: var(--wk-surface);
-    overflow: hidden;
-  }
-  [data-cards] .table tbody tr:nth-child(even) td,
-  [data-cards] .table tbody tr:hover td {
-    background: transparent;
-  }
-  [data-cards] .table td {
-    display: flex;
-    gap: 10px;
-    padding: 4px 10px;
-    min-width: 0;
-    text-align: left;
-    white-space: normal;
-  }
-  [data-cards] .table td::before {
-    content: attr(data-label);
-    flex: 0 0 34%;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--wk-muted);
-    padding-top: 2px;
-  }
-  [data-cards] .table td[data-col="num"] {
-    text-align: left;
-  }
-  [data-cards] .table td.firstCol {
-    display: block;
-    padding: 7px 10px;
-    font-size: 1rem;
-    background: rgba(255, 146, 43, 0.1) !important;
-    border-bottom: 1px solid var(--wk-line);
-  }
-  [data-cards] .table td.firstCol::before {
-    display: none;
-  }
-  [data-cards] .table td:last-child {
-    border-bottom: 0;
-  }
-}
-.more {
-  padding: 5px 10px;
-  font-size: 0.8rem;
-  color: var(--wk-muted);
-  border-top: 1px solid var(--wk-line);
-}
-
-.ingLabel {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--wk-muted);
-  margin-right: 4px;
 }
 
 .sectionLabel {

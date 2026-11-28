@@ -1,9 +1,6 @@
-import battleClasses from "@/components/tabs/BattleTab.module.css";
-import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, UiTile } from "@/ui";
-import { Grid } from "@mantine/core";
+import { SimpleGrid, Stack, Stat, UiTile } from "@/ui";
 import { Activity, ArrowRight, Footprints, Move } from "lucide-react";
 
 export function MovementStatsTile() {
@@ -16,38 +13,29 @@ export function MovementStatsTile() {
       collapsible={false}
     >
       <Stack gap="md">
-        <Grid gutter="sm">
-          <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
-            <BattleMetricCell
-              label="Ruch"
-              value={`${character.combatStats.movement.toFixed(1)} j`}
-              icon={<Move size={16} />}
-              tone="movement"
-              surfaceClassName={battleClasses.laneCell}
-              tooltip={GAME_TOOLTIPS.ruch}
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
-            <BattleMetricCell
-              label="Szarża"
-              value={`${character.combatStats.charge.toFixed(1)} j`}
-              icon={<ArrowRight size={16} />}
-              tone="movement"
-              surfaceClassName={battleClasses.laneCell}
-              tooltip={GAME_TOOLTIPS.szarza}
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
-            <BattleMetricCell
-              label="Bieg"
-              value={`${character.combatStats.run.toFixed(1)} j`}
-              icon={<Activity size={16} />}
-              tone="movement"
-              surfaceClassName={battleClasses.laneCell}
-              tooltip={GAME_TOOLTIPS.bieg}
-            />
-          </Grid.Col>
-        </Grid>
+        <SimpleGrid minColWidth={190} spacing="sm">
+          <Stat
+            label="Ruch"
+            value={`${character.combatStats.movement.toFixed(1)} j`}
+            icon={<Move size={16} />}
+            tone="success"
+            hint={GAME_TOOLTIPS.ruch}
+          />
+          <Stat
+            label="Szarża"
+            value={`${character.combatStats.charge.toFixed(1)} j`}
+            icon={<ArrowRight size={16} />}
+            tone="success"
+            hint={GAME_TOOLTIPS.szarza}
+          />
+          <Stat
+            label="Bieg"
+            value={`${character.combatStats.run.toFixed(1)} j`}
+            icon={<Activity size={16} />}
+            tone="success"
+            hint={GAME_TOOLTIPS.bieg}
+          />
+        </SimpleGrid>
       </Stack>
     </UiTile>
   );

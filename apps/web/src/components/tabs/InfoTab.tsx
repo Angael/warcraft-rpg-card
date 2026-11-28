@@ -1,5 +1,5 @@
 import { ExperiencePanel } from "@/components/ExperiencePanel";
-import { MadnessInput } from "@/components/info/MadnessInput";
+import { MadnessField, MadnessMeter } from "@/components/info/MadnessInput";
 import { ProfileDetailsTile } from "@/components/info/ProfileDetailsTile";
 import { CharacterNotesPanel } from "@/components/notes/CharacterNotesPanel";
 import { CLASS_NAME } from "@/data/classes";
@@ -8,16 +8,16 @@ import { getClassPathNameById } from "@/lib/classPathCatalog";
 import { getRaceOriginsById } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
 import {
-  Box,
   Button,
   Group,
   IconButton,
   PlainButton,
+  SimpleGrid,
   Stack,
-  Text,
+  Textarea,
   UiTile,
 } from "@/ui";
-import { Grid, Modal, TextInput, Textarea } from "@mantine/core";
+import { Modal, TextInput } from "@mantine/core";
 import { Edit3, Sparkles, UserRound } from "lucide-react";
 import { useState } from "react";
 import classes from "./InfoTab.module.css";
@@ -55,6 +55,14 @@ export function InfoTab() {
     "";
   const characterClass = CLASS_NAME[classId as keyof typeof CLASS_NAME] ?? "";
   const path = getClassPathNameById(pathId) ?? "";
+
+  const identityFacts: [string, string][] = [
+    ["Rasa", race],
+    ["Pochodzenie", origin],
+    ["Klasa", characterClass],
+    ["Ścieżka", path],
+    ["Płeć", physicalAttributes.gender],
+  ];
 
   const hasMadnessContent = Boolean(madness > 0 || phobias || manias);
   const characterImageInitial = name.trim().charAt(0).toUpperCase() || "?";
@@ -144,184 +152,109 @@ export function InfoTab() {
         </Stack>
       </Modal>
 
-      <Grid gutter="md" align="start">
-        <Grid.Col span={{ base: 12, sm: 4, md: 3, lg: 2 }}>
-          <PlainButton
-            type="button"
-            onClick={openCharacterImageModal}
-            className={classes.characterImageButton}
-          >
-            {characterImageUrl ? (
+      <div className={classes.top}>
+        <PlainButton
+          type="button"
+          onClick={openCharacterImageModal}
+          className={classes.characterImageButton}
+          aria-label="Zmień obraz postaci"
+        >
+          {characterImageUrl ? (
+            <>
+              <img
+                src={characterImageUrl}
+                alt=""
+                aria-hidden="true"
+                className={classes.characterImageBackdrop}
+              />
               <img
                 src={characterImageUrl}
                 alt={name || "Obraz postaci"}
                 className={classes.characterImage}
               />
-            ) : (
-              <div className={classes.characterPlaceholder}>
-                <span className={classes.placeholderRune} aria-hidden="true">
-                  ⚔
-                </span>
-                <span className={classes.placeholderInitial}>
-                  {characterImageInitial}
-                </span>
+            </>
+          ) : (
+            <div className={classes.characterPlaceholder}>
+              <span className={classes.placeholderRune} aria-hidden="true">
+                ⚔
+              </span>
+              <span className={classes.placeholderInitial}>
+                {characterImageInitial}
+              </span>
+            </div>
+          )}
+        </PlainButton>
+
+        <UiTile
+          title={name || "Bez imienia"}
+          titleIcon={<UserRound size={18} />}
+          collapsible={false}
+          className={classes.identity}
+          rightSection={
+            <IconButton
+              variant="subtle"
+              tone="neutral"
+              tooltip="Edytuj imię i płeć"
+              onClick={openIdentityModal}
+            >
+              <Edit3 size={16} />
+            </IconButton>
+          }
+        >
+          <dl className={classes.facts}>
+            {identityFacts.map(([label, value]) => (
+              <div key={label} className={classes.factRow}>
+                <dt>{label}</dt>
+                <dd>{value || "—"}</dd>
               </div>
-            )}
-          </PlainButton>
-        </Grid.Col>
+            ))}
+          </dl>
+        </UiTile>
 
-        <Grid.Col span={{ base: 12, sm: 8, md: 9, lg: 10 }}>
-          <UiTile
-            title="Podstawowe informacje"
-            titleIcon={<UserRound size={18} />}
-            collapsible={false}
-            rightSection={
-              <IconButton
-                variant="subtle"
-                tone="neutral"
-                tooltip="Edytuj podstawowe informacje"
-                onClick={openIdentityModal}
-              >
-                <Edit3 size={16} />
-              </IconButton>
-            }
-            style={{ width: "100%" }}
-          >
-            <Stack gap="md">
-              <Grid gutter="xs">
-                <Grid.Col span={{ base: 12, md: 8 }}>
-                  <Text color="muted" size="xs" uppercase weight="semibold">
-                    Imię postaci
-                  </Text>
-                  <Text size="xl" weight="bold" style={{ lineHeight: 1.15 }}>
-                    {name || "—"}
-                  </Text>
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 4 }}>
-                  <Text color="muted" size="xs" uppercase weight="semibold">
-                    Płeć
-                  </Text>
-                  <Text size="lg" weight="semibold">
-                    {physicalAttributes.gender || "—"}
-                  </Text>
-                </Grid.Col>
-              </Grid>
-
-              <Grid>
-                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text
-                    color="muted"
-                    size="xs"
-                    weight="semibold"
-                    uppercase
-                    style={{ marginBottom: 6 }}
-                  >
-                    Rasa
-                  </Text>
-                  <Box className={classes.infoValueBox}>
-                    <Text weight="semibold" size="sm">
-                      {race || "—"}
-                    </Text>
-                  </Box>
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text
-                    color="muted"
-                    size="xs"
-                    weight="semibold"
-                    uppercase
-                    style={{ marginBottom: 6 }}
-                  >
-                    Pochodzenie
-                  </Text>
-                  <Box className={classes.infoValueBox}>
-                    <Text weight="semibold" size="sm">
-                      {origin || "—"}
-                    </Text>
-                  </Box>
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text
-                    color="muted"
-                    size="xs"
-                    weight="semibold"
-                    uppercase
-                    style={{ marginBottom: 6 }}
-                  >
-                    Klasa
-                  </Text>
-                  <Box className={classes.infoValueBox}>
-                    <Text weight="semibold" size="sm">
-                      {characterClass || "—"}
-                    </Text>
-                  </Box>
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, sm: 6, lg: 3 }}>
-                  <Text
-                    color="muted"
-                    size="xs"
-                    weight="semibold"
-                    uppercase
-                    style={{ marginBottom: 6 }}
-                  >
-                    Ścieżka
-                  </Text>
-                  <Box className={classes.infoValueBox}>
-                    <Text weight="semibold" size="sm">
-                      {path || "—"}
-                    </Text>
-                  </Box>
-                </Grid.Col>
-              </Grid>
-            </Stack>
-          </UiTile>
-        </Grid.Col>
-      </Grid>
-
-      <ProfileDetailsTile />
-
-      <ExperiencePanel />
+        <div className={classes.experience}>
+          <ExperiencePanel />
+        </div>
+      </div>
 
       <UiTile
         title="Szaleństwo i Obłęd"
         titleIcon={<Sparkles size={18} />}
         defaultExpanded={hasMadnessContent}
-      >
-        <Stack gap="md">
-          <MadnessInput
+        rightSection={
+          <MadnessField
             value={madness}
             onChange={(next) => updateBasicInfo({ madness: next })}
           />
-          <Grid>
-            <Grid.Col span={{ base: 12, md: 6 }}>
-              <Textarea
-                label="Fobie"
-                placeholder="Opisz fobie postaci..."
-                minRows={5}
-                autosize
-                value={phobias}
-                onChange={(e) =>
-                  updateBasicInfo({ phobias: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, md: 6 }}>
-              <Textarea
-                label="Manie"
-                placeholder="Opisz manie postaci..."
-                minRows={5}
-                autosize
-                value={manias}
-                onChange={(e) =>
-                  updateBasicInfo({ manias: e.currentTarget.value })
-                }
-              />
-            </Grid.Col>
-          </Grid>
+        }
+      >
+        <Stack gap="md">
+          <MadnessMeter value={madness} />
+          <SimpleGrid minColWidth={240}>
+            <Textarea
+              label="Fobie"
+              placeholder="Opisz fobie postaci..."
+              minRows={2}
+              value={phobias}
+              onChange={(e) =>
+                updateBasicInfo({ phobias: e.currentTarget.value })
+              }
+            />
+            <Textarea
+              label="Manie"
+              placeholder="Opisz manie postaci..."
+              minRows={2}
+              value={manias}
+              onChange={(e) =>
+                updateBasicInfo({ manias: e.currentTarget.value })
+              }
+            />
+          </SimpleGrid>
         </Stack>
       </UiTile>
 
       <CharacterNotesPanel />
+
+      <ProfileDetailsTile />
     </Stack>
   );
 }

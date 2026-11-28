@@ -2,7 +2,7 @@
  * Why: small building blocks shared by wiki pages: loading state, not-found state and breadcrumbs.
  * Use in: wiki pages only.
  */
-import { Button, EmberwakeLoader, Text } from "@/ui";
+import { Button, EmberwakeLoader, EmptyState, Text } from "@/ui";
 import { ChevronRight } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -30,10 +30,9 @@ export function HandbookLoadError() {
 
 export function WikiNotFound({ what }: { what: string }) {
   return (
-    <div className={s.empty}>
-      Nie znaleziono: <code>{what}</code>.{" "}
-      <Link to={WIKI_ROOT}>Wróć do podręcznika</Link>.
-    </div>
+    <EmptyState title="Nie znaleziono">
+      <code>{what}</code> · <Link to={WIKI_ROOT}>Wróć do podręcznika</Link>
+    </EmptyState>
   );
 }
 

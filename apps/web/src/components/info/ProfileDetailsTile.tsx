@@ -1,13 +1,5 @@
 import { useCharacterStore } from "@/store/characterStore";
-import {
-  Button,
-  Group,
-  IconButton,
-  SimpleGrid,
-  Stack,
-  Text,
-  UiTile,
-} from "@/ui";
+import { Button, Group, IconButton, Stack, Text, UiTile } from "@/ui";
 import {
   Grid,
   Modal,
@@ -50,25 +42,11 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
     physicalAttributes.appearance,
   );
 
-  const hasContent = Boolean(
-    faithOrPatron ||
-      affiliation ||
-      profession ||
-      background ||
-      physicalAttributes.age ||
-      physicalAttributes.height ||
-      physicalAttributes.weight ||
-      physicalAttributes.appearance,
-  );
+  const filled = (fields: { label: string; value: string }[]) =>
+    fields.filter((field) => field.value.trim().length > 0);
 
-  const loreFields = [
-    { label: "Wiara / Patron", value: faithOrPatron },
-    { label: "Przynależność", value: affiliation },
-    { label: "Zawód", value: profession },
-    { label: "Tło", value: background },
-  ].filter((field) => field.value.trim().length > 0);
-
-  const physicalFields = [
+  // One-liners go in a dense multi-column list; free-text fields get full width.
+  const shortFacts = filled([
     {
       label: "Wiek",
       value: physicalAttributes.age > 0 ? String(physicalAttributes.age) : "",
@@ -76,8 +54,14 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
     { label: "Wzrost", value: physicalAttributes.height },
     { label: "Waga", value: physicalAttributes.weight },
     { label: "Rozmiar", value: physicalAttributes.size },
+    { label: "Wiara / Patron", value: faithOrPatron },
+    { label: "Przynależność", value: affiliation },
+    { label: "Zawód", value: profession },
+  ]);
+  const longFacts = filled([
     { label: "Wygląd", value: physicalAttributes.appearance },
-  ].filter((field) => field.value.trim().length > 0);
+    { label: "Tło", value: background },
+  ]);
 
   const openEditModal = () => {
     setFaithOrPatronDraft(faithOrPatron);
@@ -214,7 +198,7 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
       <UiTile
         title="Lore i Cechy Fizyczne"
         titleIcon={<ScrollText size={18} />}
-        defaultExpanded={hasContent}
+        defaultExpanded={false}
         rightSection={
           <IconButton
             variant="subtle"
@@ -226,47 +210,34 @@ export const ProfileDetailsTile = memo(function ProfileDetailsTile() {
           </IconButton>
         }
       >
-        <SimpleGrid minColWidth={320} fill spacing="md">
-          {loreFields.length > 0 ? (
-            <Stack gap={6} className={classes.sectionCard}>
-              <Text size="xs" color="muted" className={classes.sectionTitle}>
-                Lore
-              </Text>
-              {loreFields.map((field) => (
-                <Text
-                  key={field.label}
-                  size="sm"
-                  className={classes.contentText}
-                >
-                  <Text as="span" color="muted" weight="bold">
-                    {field.label}:{" "}
-                  </Text>
+        {shortFacts.length === 0 && longFacts.length === 0 ? (
+          <Text size="sm" color="muted">
+            Brak opisu. Uzupełnij go ołówkiem w nagłówku.
+          </Text>
+        ) : (
+          <Stack gap="sm">
+            {shortFacts.length > 0 ? (
+              <dl className={classes.facts}>
+                {shortFacts.map((field) => (
+                  <div key={field.label} className={classes.fact}>
+                    <dt>{field.label}</dt>
+                    <dd>{field.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            {longFacts.map((field) => (
+              <div key={field.label} className={classes.longFact}>
+                <Text size="xs" weight="bold" uppercase color="muted">
+                  {field.label}
+                </Text>
+                <Text size="sm" className={classes.longText}>
                   {field.value}
                 </Text>
-              ))}
-            </Stack>
-          ) : null}
-
-          {physicalFields.length > 0 ? (
-            <Stack gap={6} className={classes.sectionCard}>
-              <Text size="xs" color="muted" className={classes.sectionTitle}>
-                Cechy fizyczne
-              </Text>
-              {physicalFields.map((field) => (
-                <Text
-                  key={field.label}
-                  size="sm"
-                  className={classes.contentText}
-                >
-                  <Text as="span" color="muted" weight="bold">
-                    {field.label}:{" "}
-                  </Text>
-                  {field.value}
-                </Text>
-              ))}
-            </Stack>
-          ) : null}
-        </SimpleGrid>
+              </div>
+            ))}
+          </Stack>
+        )}
       </UiTile>
     </>
   );

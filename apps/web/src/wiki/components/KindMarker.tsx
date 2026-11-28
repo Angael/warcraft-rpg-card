@@ -6,6 +6,7 @@
  */
 import type { EntryKind } from "@wrpg/handbook";
 import {
+  AppWindow,
   BookPlus,
   Bookmark,
   Compass,
@@ -105,6 +106,25 @@ export function KindMarker({ kind }: { kind: EntryKind }) {
       </span>
       <span className={s.label} aria-hidden="true">
         {meta?.short ?? KIND_SINGULAR[kind]}
+      </span>
+    </span>
+  );
+}
+
+/** Same footprint as KindMarker, for quick-find app page rows (sheet tabs, home, creator). */
+export function PageMarker() {
+  return (
+    <span
+      className={s.marker}
+      data-group="misc"
+      title="Strona"
+      aria-label="Strona"
+    >
+      <span className={s.icon} aria-hidden="true">
+        <AppWindow size={14} strokeWidth={2.2} />
+      </span>
+      <span className={s.label} aria-hidden="true">
+        Strona
       </span>
     </span>
   );

@@ -1,5 +1,3 @@
-import battleClasses from "@/components/tabs/BattleTab.module.css";
-import { BattleMetricCell } from "@/components/tabs/battle/BattleMetricCell";
 import {
   calculateCourage,
   calculateSkillChance,
@@ -12,8 +10,7 @@ import {
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { Stack, UiTile } from "@/ui";
-import { Grid } from "@mantine/core";
+import { SimpleGrid, Stack, Stat, UiTile } from "@/ui";
 import { Brain, Flame, Heart, Shield, Sword, Wind, Zap } from "lucide-react";
 
 export function DefenseReactionsTile() {
@@ -57,81 +54,60 @@ export function DefenseReactionsTile() {
       collapsible={false}
     >
       <Stack gap="md">
-        <Grid gutter="sm">
-          <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
-            <BattleMetricCell
-              label="Pancerz"
-              value={totalArmor}
-              icon={<Shield size={16} />}
-              tone="defense"
-              surfaceClassName={battleClasses.combatSummaryItem}
-              tooltip={GAME_TOOLTIPS.pancerz}
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
-            <BattleMetricCell
-              label="Szybkość"
-              value={Math.floor(calculateSpeed(agy))}
-              icon={<Zap size={16} />}
-              tone="defense"
-              surfaceClassName={battleClasses.combatSummaryItem}
-              tooltip={GAME_TOOLTIPS.szybkosc}
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
-            <BattleMetricCell
-              label="Odwaga"
-              value={Math.floor(courage)}
-              icon={<Flame size={16} />}
-              tone="defense"
-              surfaceClassName={battleClasses.combatSummaryItem}
-              tooltip={GAME_TOOLTIPS.odwagaRownanie}
-            />
-          </Grid.Col>
-        </Grid>
+        <SimpleGrid minColWidth={190} spacing="sm">
+          <Stat
+            label="Pancerz"
+            value={totalArmor}
+            icon={<Shield size={16} />}
+            tone="warning"
+            hint={GAME_TOOLTIPS.pancerz}
+          />
+          <Stat
+            label="Szybkość"
+            value={Math.floor(calculateSpeed(agy))}
+            icon={<Zap size={16} />}
+            tone="warning"
+            hint={GAME_TOOLTIPS.szybkosc}
+          />
+          <Stat
+            label="Odwaga"
+            value={Math.floor(courage)}
+            icon={<Flame size={16} />}
+            tone="warning"
+            hint={GAME_TOOLTIPS.odwagaRownanie}
+          />
+        </SimpleGrid>
 
-        <Grid gutter="sm">
-          <Grid.Col span={{ base: 12, sm: 6 }}>
-            <BattleMetricCell
-              label="Parada"
-              value={`${Math.floor(parry)}%`}
-              icon={<Sword size={16} />}
-              tone="defense"
-              surfaceClassName={battleClasses.chip}
-              tooltip={GAME_TOOLTIPS.parada}
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6 }}>
-            <BattleMetricCell
-              label="Unik"
-              value={`${Math.floor(dodge)}%`}
-              icon={<Wind size={16} />}
-              tone="defense"
-              surfaceClassName={battleClasses.chip}
-              tooltip={GAME_TOOLTIPS.unik}
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6 }}>
-            <BattleMetricCell
-              label="Koncentracja"
-              value={`${Math.floor(concentration)}%`}
-              icon={<Brain size={16} />}
-              tone="defense"
-              surfaceClassName={battleClasses.chip}
-              tooltip={GAME_TOOLTIPS.koncentracja}
-            />
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6 }}>
-            <BattleMetricCell
-              label="Wytrzymałość"
-              value={`${Math.floor(endurance)}%`}
-              icon={<Heart size={16} />}
-              tone="defense"
-              surfaceClassName={battleClasses.chip}
-              tooltip={GAME_TOOLTIPS.wytrzymalosc}
-            />
-          </Grid.Col>
-        </Grid>
+        <SimpleGrid minColWidth={190} spacing="sm">
+          <Stat
+            label="Parada"
+            value={`${Math.floor(parry)}%`}
+            icon={<Sword size={16} />}
+            tone="warning"
+            hint={GAME_TOOLTIPS.parada}
+          />
+          <Stat
+            label="Unik"
+            value={`${Math.floor(dodge)}%`}
+            icon={<Wind size={16} />}
+            tone="warning"
+            hint={GAME_TOOLTIPS.unik}
+          />
+          <Stat
+            label="Koncentracja"
+            value={`${Math.floor(concentration)}%`}
+            icon={<Brain size={16} />}
+            tone="warning"
+            hint={GAME_TOOLTIPS.koncentracja}
+          />
+          <Stat
+            label="Wytrzymałość"
+            value={`${Math.floor(endurance)}%`}
+            icon={<Heart size={16} />}
+            tone="warning"
+            hint={GAME_TOOLTIPS.wytrzymalosc}
+          />
+        </SimpleGrid>
       </Stack>
     </UiTile>
   );

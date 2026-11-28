@@ -7,15 +7,7 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { isClassId } from "@/types/enums";
-import {
-  Badge,
-  Group,
-  Stack,
-  Text,
-  TileValuePill,
-  Tooltip,
-  UiTile,
-} from "@/ui";
+import { Badge, Chip, Group, Stack, Text, Tooltip, UiTile } from "@/ui";
 import { NumberInput } from "@mantine/core";
 import { WandSparkles } from "lucide-react";
 import { memo } from "react";
@@ -55,7 +47,9 @@ export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
       titleIcon={<WandSparkles size={18} />}
       defaultExpanded={false}
       rightSection={
-        <TileValuePill label="UM" value={`${umValue.toFixed(1)}%`} />
+        <Chip size="lg" label="UM">
+          {`${umValue.toFixed(1)}%`}
+        </Chip>
       }
     >
       <Stack gap="xs">

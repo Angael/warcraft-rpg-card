@@ -85,7 +85,11 @@ function AppFrame() {
   useDocumentTitle(ROUTE_TITLES[location.pathname], !isWikiRoute);
 
   return (
-    <div className={classes.pageBg} data-has-helpers={showHelpers}>
+    <div
+      className={classes.pageBg}
+      data-has-helpers={showHelpers}
+      data-has-tabbar={isCreated && location.pathname !== "/create"}
+    >
       <div className={classes.rootShell}>
         <AppTopBar />
         <Routes>

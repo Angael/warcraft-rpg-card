@@ -90,6 +90,7 @@ export const WeaponsTable = memo(function WeaponsTable() {
     <Stack gap="md">
       <SimpleGrid
         minColWidth={300}
+        keepEmptyColumns
         spacing="md"
         style={{ alignItems: "flex-start" }}
       >

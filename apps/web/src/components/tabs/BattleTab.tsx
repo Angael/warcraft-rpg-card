@@ -18,7 +18,7 @@ import {
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Group, IconButton, Stack, Text, UiTile } from "@/ui";
+import { Group, IconButton, SimpleGrid, Stack, Stat, Text, UiTile } from "@/ui";
 import { Grid, ScrollArea, TextInput, Textarea } from "@mantine/core";
 import {
   Backpack,
@@ -223,20 +223,17 @@ export function BattleTab() {
               collapsible={false}
             >
               <Stack gap="md">
-                <Grid columns={10} gutter="sm">
+                <SimpleGrid minColWidth={120} spacing="sm">
                   {CHARACTERISTICS.map((characteristic) => (
-                    <Grid.Col key={characteristic} span={{ base: 5, md: 2 }}>
-                      <div className={classes.characteristicQuickCard}>
-                        <Text className={classes.characteristicQuickKey}>
-                          {characteristic}
-                        </Text>
-                        <Text className={classes.characteristicQuickValue}>
-                          {Math.round(getCharacteristicTotal(characteristic))}
-                        </Text>
-                      </div>
-                    </Grid.Col>
+                    <Stat
+                      key={characteristic}
+                      layout="split"
+                      size="lg"
+                      label={characteristic}
+                      value={Math.round(getCharacteristicTotal(characteristic))}
+                    />
                   ))}
-                </Grid>
+                </SimpleGrid>
               </Stack>
             </UiTile>
 
@@ -270,9 +267,9 @@ export function BattleTab() {
               titleIcon={<WandSparkles size={18} />}
               collapsible={false}
               className={classes.abilitiesTile}
-            >
-              <Stack gap="md">
+              rightSection={
                 <TextInput
+                  className={classes.abilitySearch}
                   placeholder="Szukaj zdolności..."
                   autoComplete="one-time-code"
                   name="battle-ability-search"
@@ -292,7 +289,9 @@ export function BattleTab() {
                     ) : null
                   }
                 />
-
+              }
+            >
+              <Stack gap="md">
                 {character.abilities.abilities.length > 0 ? (
                   <ScrollArea h={560} type="always" offsetScrollbars>
                     <AbilityList

@@ -55,6 +55,13 @@
   flex-shrink: 0;
 }
 
+/* Touch devices have no Ctrl/⌘+K: don't advertise it. */
+@media (pointer: coarse) {
+  .triggerKbd {
+    display: none;
+  }
+}
+
 .root {
   display: flex;
   flex-direction: column;
@@ -82,32 +89,6 @@
   padding: 10px 14px;
   border-bottom: 1px solid var(--wk-line);
   background: rgba(255, 255, 255, 0.35);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border: 1px solid var(--wk-line-strong);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--wk-ink);
-  font-size: 0.86rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 120ms ease, background 120ms ease;
-}
-
-.chip svg {
-  color: var(--mantine-color-orange-7);
-}
-
-.chip:hover,
-.chip:focus-visible {
-  border-color: var(--mantine-color-orange-5);
-  background: rgba(255, 146, 43, 0.1);
-  outline: none;
 }
 
 .glyph {

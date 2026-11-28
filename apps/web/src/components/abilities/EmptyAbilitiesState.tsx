@@ -5,7 +5,8 @@ import {
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
-import { Button, Card, Stack, Text } from "@/ui";
+import { Button, EmptyState } from "@/ui";
+import { Sparkles } from "lucide-react";
 import { memo, useMemo } from "react";
 
 export const EmptyAbilitiesState = memo(function EmptyAbilitiesState() {
@@ -64,16 +65,18 @@ export const EmptyAbilitiesState = memo(function EmptyAbilitiesState() {
   };
 
   return (
-    <Card surface="inset" padding="lg">
-      <Stack align="center" gap="sm">
-        <Text size="sm" color="muted" align="center">
-          Brak zdolności. Możesz je dodać ręcznie albo zainicjalizować zdolności
-          rasowe i pochodzenia.
-        </Text>
+    <EmptyState
+      framed
+      icon={<Sparkles size={28} />}
+      title="Brak zdolności"
+      action={
         <Button onClick={initializeRaceAbilities}>
           Zainicjalizuj zdolności rasowe
         </Button>
-      </Stack>
-    </Card>
+      }
+    >
+      Możesz je dodać ręcznie albo zainicjalizować zdolności rasowe i
+      pochodzenia.
+    </EmptyState>
   );
 });

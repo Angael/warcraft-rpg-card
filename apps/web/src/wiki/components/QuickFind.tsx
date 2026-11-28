@@ -8,7 +8,7 @@
  * Use in: App (QuickFindHost once), chrome components (QuickFindTrigger).
  * Keep out: handbook imports. This file ships in the initial bundle.
  */
-import { EmberwakeLoader, Kbd, PlainButton } from "@/ui";
+import { Chip, EmberwakeLoader, Kbd, PlainButton } from "@/ui";
 import { Modal } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { BookOpen, Home, Search, UserRound, X } from "lucide-react";
@@ -178,10 +178,16 @@ function QuickFindPanel({
       {query.trim() ? null : (
         <nav className={s.chips} aria-label="Przejdź do">
           {NAV_CHIPS.map(({ label, href, icon: Icon }) => (
-            <Link key={href} to={href} className={s.chip} onClick={onClose}>
-              <Icon size={15} aria-hidden="true" />
+            <Chip
+              key={href}
+              component={Link}
+              to={href}
+              size="lg"
+              onClick={onClose}
+              leftSection={<Icon size={15} aria-hidden="true" />}
+            >
               {label}
-            </Link>
+            </Chip>
           ))}
         </nav>
       )}

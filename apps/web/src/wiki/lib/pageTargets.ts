@@ -1,0 +1,163 @@
+import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
+/**
+ * Why: quick find only indexes handbook entries, so section names ("przedmioty", "istoty") and app pages
+ * ("karta", "ekwipunek") never matched. This is a small list of navigation targets (wiki section lists, wiki home,
+ * sheet tabs, home, character creator) with hidden synonyms, matched by word prefix.
+ * Use in: quick find dialog ("Strony" group above entry hits).
+ * Keep out: React, handbook data, entry ranking (lib/search).
+ */
+import type { EntryKind } from "@wrpg/handbook";
+import { BROWSE_KINDS, KIND_LABELS, WIKI_ROOT, kindHref } from "./kinds";
+import { normalize } from "./search";
+
+export interface PageTarget {
+  id: string;
+  label: string;
+  href: string;
+  /** Wiki section kind (drives the marker); app pages have none. */
+  kind?: EntryKind;
+  hint: string;
+  /** Hidden synonyms, matched like the label but never displayed. */
+  aliases: string[];
+}
+
+const KIND_ALIASES: Partial<Record<EntryKind, string[]>> = {
+  item: [
+    "przedmiot",
+    "ekwipunek",
+    "sprzęt",
+    "broń",
+    "bronie",
+    "zbroje",
+    "pancerze",
+    "wyposażenie",
+    "lista przedmiotów",
+  ],
+  creature: [
+    "potwory",
+    "bestiariusz",
+    "stwory",
+    "wrogowie",
+    "przeciwnicy",
+    "npc",
+  ],
+  ability: ["czary", "zaklęcia", "magia", "moce", "umiejki"],
+  abilitySchool: ["szkoły magii", "księgi", "szkoły zdolności"],
+  talent: ["talent"],
+  recipe: [
+    "receptura",
+    "przepisy",
+    "mikstury",
+    "eliksiry",
+    "alchemia",
+    "gotowanie",
+  ],
+  ingredient: ["składnik", "zioła", "reagenty", "alchemia"],
+  race: ["rasa", "lud", "narody"],
+  origin: ["pochodzenie", "tło", "historia postaci"],
+  class: ["klasa", "profesje"],
+  classPath: ["ścieżka", "ścieżki klasowe", "specjalizacje"],
+  skill: ["umiejętność", "skille"],
+  rule: ["zasada", "reguły", "mechanika"],
+  keyword: ["słowo kluczowe", "terminy", "pojęcia", "słownik", "glosariusz"],
+  table: ["tabela"],
+  supplement: ["dodatek", "rozszerzenia"],
+};
+
+const APP_PAGES: Omit<PageTarget, "id">[] = [
+  {
+    label: "Strona główna",
+    href: "/",
+    hint: "Start, lista postaci",
+    aliases: ["home", "start", "postacie", "lista postaci"],
+  },
+  {
+    label: "Podręcznik",
+    href: WIKI_ROOT,
+    hint: "Wszystkie działy podręcznika",
+    aliases: ["wiki", "handbook", "księga zasad"],
+  },
+  {
+    label: "Karta postaci — Informacje",
+    href: TAB_TO_PATH.info,
+    hint: "Karta postaci",
+    aliases: ["karta", "postać", "profil", "info", "umiejętności postaci"],
+  },
+  {
+    label: "Karta postaci — Walka",
+    href: TAB_TO_PATH.battle,
+    hint: "Karta postaci",
+    aliases: ["walka", "bitwa", "atak", "obrona"],
+  },
+  {
+    label: "Karta postaci — Statystyki",
+    href: TAB_TO_PATH.combat,
+    hint: "Karta postaci",
+    aliases: ["statystyki", "cechy", "staty"],
+  },
+  {
+    label: "Karta postaci — Klasa",
+    href: TAB_TO_PATH.class,
+    hint: "Karta postaci",
+    aliases: ["klasa", "ścieżka", "awans"],
+  },
+  {
+    label: "Karta postaci — Ekwipunek",
+    href: TAB_TO_PATH.equipment,
+    hint: "Karta postaci",
+    aliases: ["ekwipunek", "przedmioty", "plecak", "eq", "broń", "zbroja"],
+  },
+  {
+    label: "Karta postaci — Zdolności",
+    href: TAB_TO_PATH.abilities,
+    hint: "Karta postaci",
+    aliases: ["zdolności", "czary", "zaklęcia"],
+  },
+  {
+    label: "Kreator postaci",
+    href: "/create",
+    hint: "Nowa postać",
+    aliases: ["nowa postać", "stwórz postać", "kreator", "tworzenie postaci"],
+  },
+];
+
+export const PAGE_TARGETS: PageTarget[] = [
+  ...BROWSE_KINDS.map((kind) => ({
+    id: `page:kind:${kind}`,
+    label: KIND_LABELS[kind],
+    href: kindHref(kind),
+    kind,
+    hint: "Dział podręcznika",
+    aliases: KIND_ALIASES[kind] ?? [],
+  })),
+  ...APP_PAGES.map((p) => ({ ...p, id: `page:${p.href}` })),
+];
+
+const words = (s: string) =>
+  normalize(s)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+
+/** Every query token must prefix a word of the label or one alias; label hits rank above alias hits. */
+function score(target: PageTarget, tokens: string[]): number {
+  const fields = [target.label, ...target.aliases].map(words);
+  let best = 0;
+  fields.forEach((ws, i) => {
+    if (!tokens.every((t) => ws.some((w) => w.startsWith(t)))) return;
+    const exact = tokens.every((t) => ws.includes(t));
+    const s = (exact ? 100 : 50) - (i === 0 ? 0 : 10);
+    best = Math.max(best, s);
+  });
+  return best;
+}
+
+/** Page targets for a query (needs 3+ letters in total, so "k" alone doesn't list every page). */
+export function searchPages(query: string, limit = 3): PageTarget[] {
+  const tokens = words(query);
+  if (!tokens.length || tokens.join("").length < 3) return [];
+  return PAGE_TARGETS.map((t) => ({ t, s: score(t, tokens) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, limit)
+    .map((x) => x.t);
+}

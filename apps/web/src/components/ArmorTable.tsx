@@ -1,7 +1,7 @@
 import { useCharacterStore } from "@/store/characterStore";
 import type { ArmorPiece } from "@/types/schemas";
-import { Badge, Group, Stack, Text } from "@/ui";
-import { NumberInput, Table, TextInput } from "@mantine/core";
+import { Badge, Group, Stack, Table, Text } from "@/ui";
+import { NumberInput, TextInput } from "@mantine/core";
 import { memo, useEffect } from "react";
 
 const ARMOR_SLOTS = ["Głowa", "Tułów", "Ręce", "Nogi"] as const;
@@ -44,62 +44,59 @@ export const ArmorTable = memo(function ArmorTable() {
         </Badge>
       </Group>
 
-      <div style={{ overflowX: "auto" }}>
-        <Table withTableBorder withColumnBorders striped={false}>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th w={120}>Slot</Table.Th>
-              <Table.Th>Nazwa</Table.Th>
-              <Table.Th w={120}>Pancerz</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {ARMOR_SLOTS.map((slot) => {
-              const index = armor.findIndex((piece) => piece.slot === slot);
-              const piece =
-                index !== -1 ? armor[index] : createArmorPiece(slot);
-              return (
-                <Table.Tr key={slot}>
-                  <Table.Td>
-                    <Text size="sm" weight="semibold">
-                      {slot}
-                    </Text>
-                  </Table.Td>
-                  <Table.Td>
-                    <TextInput
-                      size="xs"
-                      placeholder="Nazwa zbroi"
-                      value={piece.name}
-                      onChange={(event) =>
-                        index !== -1 &&
-                        updateArmor(index, {
-                          ...piece,
-                          name: event.currentTarget.value,
-                        })
-                      }
-                    />
-                  </Table.Td>
-                  <Table.Td>
-                    <NumberInput
-                      size="xs"
-                      min={0}
-                      hideControls
-                      value={piece.armorValue}
-                      onChange={(value) =>
-                        index !== -1 &&
-                        updateArmor(index, {
-                          ...piece,
-                          armorValue: Math.max(0, Number(value) || 0),
-                        })
-                      }
-                    />
-                  </Table.Td>
-                </Table.Tr>
-              );
-            })}
-          </Table.Tbody>
-        </Table>
-      </div>
+      <Table density="compact" striped={false}>
+        <thead>
+          <tr>
+            <th style={{ width: 120 }}>Slot</th>
+            <th>Nazwa</th>
+            <th style={{ width: 120 }}>Pancerz</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ARMOR_SLOTS.map((slot) => {
+            const index = armor.findIndex((piece) => piece.slot === slot);
+            const piece = index !== -1 ? armor[index] : createArmorPiece(slot);
+            return (
+              <tr key={slot}>
+                <td>
+                  <Text size="sm" weight="semibold">
+                    {slot}
+                  </Text>
+                </td>
+                <td>
+                  <TextInput
+                    size="xs"
+                    placeholder="Nazwa zbroi"
+                    value={piece.name}
+                    onChange={(event) =>
+                      index !== -1 &&
+                      updateArmor(index, {
+                        ...piece,
+                        name: event.currentTarget.value,
+                      })
+                    }
+                  />
+                </td>
+                <td>
+                  <NumberInput
+                    size="xs"
+                    min={0}
+                    hideControls
+                    value={piece.armorValue}
+                    onChange={(value) =>
+                      index !== -1 &&
+                      updateArmor(index, {
+                        ...piece,
+                        armorValue: Math.max(0, Number(value) || 0),
+                      })
+                    }
+                  />
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </Table>
     </Stack>
   );
 });

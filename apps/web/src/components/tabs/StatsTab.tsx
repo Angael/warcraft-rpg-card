@@ -1,25 +1,17 @@
 import { CharacteristicsGrid } from "@/components/CharacteristicsGrid";
-import { SkillPointsPanel } from "@/components/SkillPointsPanel";
 import { SkillsTable } from "@/components/SkillsTable";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { RangeStatsTile } from "@/components/stats/RangeStatsTile";
 import { getMaxRankForLevel } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Button, Stack, UiTile } from "@/ui";
+import { Badge, Stack, UiTile } from "@/ui";
 import { Grid, Switch } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import {
-  BookOpenCheck,
-  ScrollText,
-  Sword,
-  Target,
-  WandSparkles,
-} from "lucide-react";
+import { ScrollText, Sword, Target, WandSparkles } from "lucide-react";
 import { useState } from "react";
 
 export function StatsTab() {
-  const [skillPointsDetailsOpen, setSkillPointsDetailsOpen] = useState(false);
   const [showBattleUnlearned, setShowBattleUnlearned] = useState(false);
   const [showBasicUnlearned, setShowBasicUnlearned] = useState(false);
 
@@ -32,27 +24,6 @@ export function StatsTab() {
 
   return (
     <Stack gap="lg">
-      <UiTile
-        title="Punkty umiejętności"
-        titleIcon={<BookOpenCheck size={18} />}
-        collapsible={false}
-        rightSection={
-          <Button
-            variant="light"
-            size="xs"
-            onClick={() => setSkillPointsDetailsOpen((open) => !open)}
-          >
-            {skillPointsDetailsOpen ? "Ukryj szczegóły" : "Pokaż szczegóły"}
-          </Button>
-        }
-      >
-        <SkillPointsPanel
-          detailsOpen={skillPointsDetailsOpen}
-          onToggleDetails={() => setSkillPointsDetailsOpen((open) => !open)}
-          showDetailsToggle={false}
-        />
-      </UiTile>
-
       <Grid>
         <Grid.Col span={{ base: 12, xl: 5 }}>
           <Stack gap="lg">

@@ -9,7 +9,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Surfaces: Story = {
   render: () => (
-    <SimpleGrid minColWidth={240}>
+    <SimpleGrid minColWidth={240} keepEmptyColumns>
       {(["panel", "inset", "float"] as const).map((surface) => (
         <Card key={surface} surface={surface}>
           <Stack gap="xs">

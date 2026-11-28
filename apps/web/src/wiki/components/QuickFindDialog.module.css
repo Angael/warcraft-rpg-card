@@ -86,33 +86,7 @@
 }
 
 .empty {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 6px;
   height: 100%;
-  padding: 24px;
-  text-align: center;
-  color: var(--wk-muted);
-}
-
-.emptyIcon {
-  color: var(--mantine-color-orange-4);
-  margin-bottom: 6px;
-}
-
-.emptyTitle {
-  margin: 0;
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--wk-ink-soft);
-}
-
-.emptyText {
-  margin: 0;
-  max-width: 26ch;
-  font-size: 0.85rem;
-  line-height: 1.45;
 }
 
 @media (max-width: 700px) {

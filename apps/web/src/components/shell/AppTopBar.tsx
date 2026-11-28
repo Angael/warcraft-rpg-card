@@ -2,8 +2,11 @@
  * Why: the one top bar for every route (character list, sheet, wiki, wizard), mounted once in App so it never
  * remounts between sections. Left: Home (`/`, the character list) + the active character. Middle: sheet tabs +
  * handbook link. Right: quick find (icon button; labelled on wide screens). Always a single row, Home always
- * visible. Desktop: the character is a dropdown (CharacterSwitcher). Tablets/phones: the character avatar opens
- * a left drawer with the same actions, where SheetView also portals its sidebar (`uiStore.drawerSlot`).
+ * visible. The character is always a dropdown (CharacterSwitcher): its actions (export, switch, account) are
+ * rare, so they stay one tap away and never take over the screen.
+ * Tablets/phones (≤992px): the sheet tabs move to a bottom tab bar (SheetTabBar), shown on every route once a
+ * character exists (wiki, `/` too) so the sheet is always one tap away, like the desktop top-bar tabs. On the
+ * sheet itself the bar also gains a second row, the ResourceStrip (health/energy/stamina; tap opens the sidebar bottom sheet in SheetView).
  * Also publishes `--app-sticky-top` (bar bottom edge + its margin) so sticky elements sit right under it
  * without shifting when they start sticking.
  * Use in: App only.
@@ -11,23 +14,20 @@
  */
 import { SHEET_PATHS, TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { hasAlchemySchoolAccess } from "@/lib/alchemy/access";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import { Drawer } from "@mantine/core";
-import { useMediaQuery } from "@mantine/hooks";
 import { BookOpen, House } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router";
 import classes from "./AppTopBar.module.css";
-import {
-  CharacterAvatarButton,
-  CharacterDrawerPanel,
-  CharacterSwitcher,
-} from "./CharacterChip";
+import { CharacterSwitcher } from "./CharacterChip";
+import { ResourceStrip } from "./ResourceStrip";
+import { SheetTabBar } from "./SheetTabBar";
 
 const SHEET_TABS = [
-  { path: TAB_TO_PATH.info, label: "Informacje" },
+  { path: TAB_TO_PATH.info, label: "Informacje", short: "Info" },
   { path: TAB_TO_PATH.combat, label: "Statystyki" },
   { path: TAB_TO_PATH.class, label: "Klasa" },
   { path: TAB_TO_PATH.equipment, label: "Ekwipunek" },
@@ -69,21 +69,20 @@ export function AppTopBar() {
   const hasAlchemy = useCharacterStore((state) =>
     hasAlchemySchoolAccess(state.character),
   );
-  const drawerOpen = useUiStore((state) => state.sheetDrawerOpen);
-  const setDrawerOpen = useUiStore((state) => state.setSheetDrawerOpen);
-  const setDrawerSlot = useUiStore((state) => state.setDrawerSlot);
+  const setSheetOpen = useUiStore((state) => state.setSidebarSheetOpen);
   const isMobile = useMediaQuery("(max-width: 992px)");
   const wideSearch = useMediaQuery("(min-width: 1440px)");
   const ref = useRef<HTMLElement>(null);
   useStickyOffset(ref);
 
-  // Any navigation (tab link, chip menu, search result) or growing past tablet width closes the drawer.
+  // Any navigation (tab link, chip menu, search result) or growing past tablet width closes the bottom sheet.
   // biome-ignore lint/correctness/useExhaustiveDependencies: location/viewport change is the trigger
   useEffect(() => {
-    setDrawerOpen(false);
-  }, [location.pathname, isMobile, setDrawerOpen]);
+    setSheetOpen(false);
+  }, [location.pathname, isMobile, setSheetOpen]);
 
   const onSheet = isCreated && SHEET_PATHS.includes(location.pathname);
+  const showTabBar = isCreated && location.pathname !== "/create";
   const tabs = hasAlchemy
     ? [...SHEET_TABS, { path: TAB_TO_PATH.alchemy, label: "Alchemia" }]
     : SHEET_TABS;
@@ -107,28 +106,23 @@ export function AppTopBar() {
           >
             <House size={17} />
           </NavLink>
-          {isMobile ? (
-            <CharacterAvatarButton
-              opened={drawerOpen}
-              onToggle={() => setDrawerOpen(!drawerOpen)}
-            />
-          ) : (
-            <CharacterSwitcher />
-          )}
+          <CharacterSwitcher />
         </div>
 
         <nav className={classes.nav} aria-label="Nawigacja">
-          {isCreated
+          {isCreated && !isMobile
             ? tabs.map((tab) => (
                 <NavLink key={tab.path} to={tab.path} className={navClass}>
                   {tab.label}
                 </NavLink>
               ))
             : null}
-          {isCreated ? <span className={classes.navSep} aria-hidden /> : null}
-          <NavLink to="/wiki" className={navClass}>
+          {isCreated && !isMobile ? (
+            <span className={classes.navSep} aria-hidden />
+          ) : null}
+          <NavLink to="/wiki" className={navClass} aria-label="Podręcznik">
             <BookOpen size={15} />
-            <span>Podręcznik</span>
+            <span className={classes.wikiLabel}>Podręcznik</span>
           </NavLink>
         </nav>
 
@@ -137,19 +131,22 @@ export function AppTopBar() {
           label="Szukaj…"
           className={wideSearch ? classes.search : classes.searchIcon}
         />
+
+        {isMobile ? (
+          <div
+            className={classes.stripCollapse}
+            data-open={onSheet}
+            inert={!onSheet}
+            aria-hidden={!onSheet}
+          >
+            <div className={classes.stripCollapseInner}>
+              <ResourceStrip />
+            </div>
+          </div>
+        ) : null}
       </header>
 
-      <Drawer
-        opened={Boolean(isMobile && drawerOpen)}
-        onClose={() => setDrawerOpen(false)}
-        withCloseButton={false}
-        position="left"
-        size="min(92vw, 420px)"
-        padding="md"
-      >
-        <CharacterDrawerPanel onNavigate={() => setDrawerOpen(false)} />
-        {onSheet ? <div ref={setDrawerSlot} /> : null}
-      </Drawer>
+      {isMobile && showTabBar ? <SheetTabBar tabs={tabs} /> : null}
     </>
   );
 }

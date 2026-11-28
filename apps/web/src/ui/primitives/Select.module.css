@@ -1,0 +1,96 @@
+@layer ui {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  /* The wrapper is the visible field; the native select fills it transparently. */
+  .wrap {
+    --se-h: 2.5rem;
+    --se-pad: 0.75rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: var(--se-h);
+    box-sizing: border-box;
+    font-size: var(--fs-sm);
+    color: var(--text);
+    background: var(--bg-field);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow
+      var(--dur-fast) var(--ease-out), background var(--dur-fast)
+      var(--ease-out);
+  }
+  .size-sm {
+    --se-h: 2.125rem;
+    --se-pad: 0.625rem;
+  }
+  .wrap:hover {
+    border-color: color-mix(
+      in srgb,
+      var(--focus-ring) 40%,
+      var(--border-strong)
+    );
+  }
+  .wrap:has(.field:focus-visible) {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent);
+  }
+  .active {
+    border-color: color-mix(in srgb, var(--tone-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--tone-accent) 8%, var(--bg-field));
+  }
+  .prefix {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    padding-left: var(--se-pad);
+    color: var(--text-muted);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .field {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 calc(var(--se-pad) + 18px) 0 var(--se-pad);
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+    appearance: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  .prefix + .field {
+    padding-left: 0.35em;
+  }
+  .field:focus-visible {
+    outline: none;
+  }
+  .field:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .field option,
+  .field optgroup {
+    color: var(--text);
+    background: var(--bg-solid);
+  }
+  .chevron {
+    position: absolute;
+    right: var(--se-pad);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+}

@@ -1,4 +1,10 @@
-import { SkillPointsPanel } from "@/components/SkillPointsPanel";
+/**
+ * Why: connects the Experience tile (ExperienceSummary, a pure view) to the store, and owns its modals:
+ * set level/XP, add session XP, PU breakdown (PuBreakdownDialog, shared with the floating PuDock).
+ * Use in: the Info tab. XP maths lives in @/lib/calculations, PU pools in @/lib/puSpending.
+ */
+import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
+import { PuBreakdownDialog } from "@/components/skillPoints/PuBreakdownDialog";
 import {
   applyExperienceCoefficient,
   calculateExperienceCoefficient,
@@ -10,14 +16,14 @@ import {
   prunePathDecisionsAboveLevel,
 } from "@/lib/classPathDecisions";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { calculatePuPools } from "@/lib/puSpending";
 import {
   getMissingTalentDecisionsUpToLevel,
   pruneTalentDecisionsAboveLevel,
 } from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Button, Group, Stack, Text, Tooltip, UiTile } from "@/ui";
-import { Alert, Modal, NumberInput, Progress } from "@mantine/core";
-import { Hourglass } from "lucide-react";
+import { Badge, Button, Group, Stack, Text, Tooltip } from "@/ui";
+import { Modal, NumberInput } from "@mantine/core";
 import { memo, useState } from "react";
 
 export const ExperiencePanel = memo(function ExperiencePanel() {
@@ -139,124 +145,32 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
   );
   const addModalLevelsGained = addModalProjected.newLevel - experience.level;
 
+  const puPools = calculatePuPools(character);
+
   return (
     <>
-      <UiTile
-        title="Doświadczenie"
-        titleIcon={<Hourglass size={18} />}
-        collapsible={false}
-        rightSection={
-          <Button
-            variant="light"
-            size="xs"
-            onClick={() => setIsSkillDetailsOpen((open) => !open)}
-          >
-            {isSkillDetailsOpen ? "Ukryj szczegóły" : "Pokaż szczegóły"}
-          </Button>
-        }
-      >
-        <Stack gap="sm">
-          {character.pendingPathDecisions.length > 0 ? (
-            <Alert
-              color="yellow"
-              variant="light"
-              title="Bonusy ze ścieżki klasowej"
-            >
-              <Stack gap={6}>
-                <Text size="sm">
-                  Masz {character.pendingPathDecisions.length} bonus(y) ze
-                  ścieżki klasowej do wyboru. Decyzje podejmiesz w zakładce
-                  Klasa.
-                </Text>
-                <Group>
-                  <Button
-                    size="compact-sm"
-                    variant="light"
-                    onClick={() => {
-                      window.history.pushState(null, "", "/class");
-                      window.dispatchEvent(new PopStateEvent("popstate"));
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                  >
-                    Otwórz zakładkę Klasa
-                  </Button>
-                </Group>
-              </Stack>
-            </Alert>
-          ) : null}
-          {character.pendingTalentDecisions.length > 0 ? (
-            <Alert color="yellow" variant="light" title="Talenty do wyboru">
-              <Stack gap={6}>
-                <Text size="sm">
-                  Masz {character.pendingTalentDecisions.length} talent(y) do
-                  wyboru. Decyzje podejmiesz w zakładce Klasa.
-                </Text>
-                <Group>
-                  <Button
-                    size="compact-sm"
-                    variant="light"
-                    onClick={() => {
-                      window.history.pushState(null, "", "/class");
-                      window.dispatchEvent(new PopStateEvent("popstate"));
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                  >
-                    Otwórz zakładkę Klasa
-                  </Button>
-                </Group>
-              </Stack>
-            </Alert>
-          ) : null}
+      <ExperienceSummary
+        level={experience.level}
+        currentXP={experience.currentXP}
+        nextLevelXP={nextLevelXP}
+        generalPu={puPools.general.remaining}
+        basicPu={puPools.basic.remaining}
+        pendingPathDecisions={character.pendingPathDecisions.length}
+        pendingTalentDecisions={character.pendingTalentDecisions.length}
+        onSetExperience={openSetModal}
+        onAddExperience={openAddModal}
+        onOpenPuDetails={() => setIsSkillDetailsOpen(true)}
+        onOpenClassTab={() => {
+          window.history.pushState(null, "", "/class");
+          window.dispatchEvent(new PopStateEvent("popstate"));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+      />
 
-          <Group justify="space-between" align="center">
-            <Group gap="xs">
-              <Text weight="bold">Poziom {experience.level}</Text>
-              <Text size="sm" color="muted">
-                &middot; Wsp.:{" "}
-                <Tooltip
-                  label={GAME_TOOLTIPS.wspolczynnikDoswiadczenia}
-                  width={460}
-                >
-                  <Text as="span" style={{ cursor: "help" }}>
-                    {expCoefficient}%
-                  </Text>
-                </Tooltip>
-              </Text>
-            </Group>
-            <Group gap="xs">
-              <Button size="xs" variant="default" onClick={openSetModal}>
-                Ustaw
-              </Button>
-              <Button size="xs" onClick={openAddModal}>
-                Dodaj PD
-              </Button>
-            </Group>
-          </Group>
-
-          <div>
-            <Group justify="space-between" className="mb-1">
-              <Text size="xs" color="muted">
-                Do poziomu {experience.level + 1}
-              </Text>
-              <Text size="xs" color="muted">
-                {Number(experience.currentXP.toFixed(2))} / {nextLevelXP} PD
-              </Text>
-            </Group>
-            <Progress
-              value={Math.min(100, (experience.currentXP / nextLevelXP) * 100)}
-              size="md"
-              radius="md"
-              color="blue"
-            />
-          </div>
-
-          <SkillPointsPanel
-            detailsOpen={isSkillDetailsOpen}
-            onToggleDetails={() => setIsSkillDetailsOpen((open) => !open)}
-            showDetailsToggle={false}
-          />
-        </Stack>
-      </UiTile>
+      <PuBreakdownDialog
+        opened={isSkillDetailsOpen}
+        onClose={() => setIsSkillDetailsOpen(false)}
+      />
 
       <Modal
         opened={isSetModalOpen}
@@ -308,7 +222,16 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
           />
           <Group justify="space-between">
             <Text size="sm" color="muted">
-              Po mnożniku: {addModalEffectiveXP} PD
+              Po mnożniku{" "}
+              <Tooltip
+                label={GAME_TOOLTIPS.wspolczynnikDoswiadczenia}
+                width={460}
+              >
+                <Text as="span" tabIndex={0} style={{ cursor: "help" }}>
+                  ({expCoefficient}%)
+                </Text>
+              </Tooltip>
+              : {addModalEffectiveXP} PD
             </Text>
             {addModalLevelsGained > 0 ? (
               <Badge variant="filled" tone="success">

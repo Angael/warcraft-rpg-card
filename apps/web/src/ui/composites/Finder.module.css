@@ -1,0 +1,214 @@
+.root {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-lg);
+}
+.finder {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+/* Master-detail: the finder is a sticky, recessed sidebar with its own scrolling list; rows and group heads
+   run edge to edge. The well is opaque (inset tint over the solid surface) so sticky heads can match it. */
+@media (min-width: 1024px) {
+  .split {
+    --finder-well: linear-gradient(var(--bg-inset), var(--bg-inset)),
+      var(--bg-solid);
+    grid-template-columns: 25rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .split .finder {
+    position: sticky;
+    top: var(--app-sticky-top, 96px);
+    max-height: calc(100dvh - var(--app-sticky-top, 96px) - 12px);
+    overflow: hidden;
+    gap: 10px;
+    padding-top: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    background: var(--finder-well);
+  }
+  .split .head,
+  .split .search,
+  .split .filters {
+    margin: 0 14px;
+  }
+  .split .list {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 0;
+    padding-bottom: 0;
+    border-top: 1px solid var(--border);
+  }
+  .split .groupHead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-inline: 14px;
+    background: var(--finder-well);
+  }
+  .split .group + .group .groupHead {
+    border-top: 1px solid var(--border);
+  }
+  .split .groupNote {
+    margin-inline: 14px;
+  }
+  .split .row {
+    padding-inline: 14px;
+  }
+  .split .slot {
+    scroll-margin-top: 2.25rem;
+  }
+  .detail {
+    position: sticky;
+    top: var(--app-sticky-top, 96px);
+    min-width: 0;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.icon {
+  display: inline-flex;
+  color: var(--tone-accent);
+}
+.title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.count {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+}
+.filters > * {
+  flex: 1 1 10rem;
+}
+/* The first filter is usually the long one (category). */
+.filters > :first-child {
+  flex: 2 1 13rem;
+}
+
+.list {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  padding-bottom: 4px;
+}
+.group {
+  min-width: 0;
+}
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 10px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+.groupTitle {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+.groupAside {
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sub .groupHead {
+  border-bottom-style: dashed;
+  padding-left: 18px;
+}
+.sub .groupTitle {
+  text-transform: none;
+}
+.groupNote {
+  margin: 4px 10px 2px;
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+.slot {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 10px;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.row:hover {
+  background: var(--bg-hover);
+}
+/* Selection is a flat fill, virtual focus an inset outline; both square so rows read as one list. */
+.row[data-selected],
+.row[data-selected]:hover {
+  background: color-mix(in srgb, var(--tone-accent) 16%, transparent);
+}
+.list[data-focused] .row[data-active] {
+  outline: 2px solid color-mix(in srgb, var(--focus-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+.rowLeading,
+.rowTrailing {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+.rowTrailing {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+.rowText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.rowTitle,
+.rowMeta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rowTitle {
+  font-weight: 600;
+}
+.rowMeta {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rowTitle mark {
+  background: transparent;
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

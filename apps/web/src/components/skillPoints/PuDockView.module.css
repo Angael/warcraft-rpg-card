@@ -1,0 +1,143 @@
+.dock {
+  --dock-tone: var(--tone-accent);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 6px 18px 6px 7px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--dock-tone) 12%, var(--bg-solid));
+  box-shadow: inset 0 0 0 1.5px
+    color-mix(in srgb, var(--dock-tone) 55%, transparent), var(--shadow-float);
+  color: var(--text);
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, transform var(--dur-fast)
+    ease;
+  animation: dockIn var(--dur-med) var(--ease-out);
+}
+
+/* Soft pulsing halo: draws the eye without moving the content. */
+.dock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--dock-tone) 45%, transparent);
+  animation: dockPulse 2.4s ease-out 0.6s infinite;
+}
+
+.dock[data-tone="danger"] {
+  --dock-tone: var(--tone-danger);
+}
+
+.dock:hover {
+  background: color-mix(in srgb, var(--dock-tone) 20%, var(--bg-solid));
+}
+
+.dock:active {
+  transform: translateY(1px);
+}
+
+.dock:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.iconWrap {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--dock-tone);
+  color: var(--bg-solid);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.labelShort {
+  display: none;
+}
+
+/* Narrow phones: keep clear of the Helpery FAB on the right. */
+@media (max-width: 420px) {
+  .labelLong {
+    display: none;
+  }
+  .labelShort {
+    display: inline;
+  }
+}
+
+.values {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.part {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.sep {
+  align-self: center;
+  width: 1px;
+  height: 16px;
+  margin-right: 4px;
+  background: color-mix(in srgb, var(--dock-tone) 35%, transparent);
+}
+
+.value {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--dock-tone);
+}
+
+.unit {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+@keyframes dockIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes dockPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--dock-tone) 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dock::after {
+    animation: none;
+  }
+}

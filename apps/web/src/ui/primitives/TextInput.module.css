@@ -1,0 +1,95 @@
+@layer ui {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .description {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+  .wrap {
+    --ti-h: 2.5rem;
+    --ti-pad: 0.75rem;
+    --ti-section: 2.25rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .size-sm {
+    --ti-h: 2.125rem;
+    --ti-pad: 0.625rem;
+    --ti-section: 2rem;
+  }
+  .field {
+    width: 100%;
+    min-width: 0;
+    height: var(--ti-h);
+    box-sizing: border-box;
+    padding: 0 var(--ti-pad);
+    font: inherit;
+    font-size: var(--fs-sm);
+    color: var(--text);
+    background: var(--bg-field);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow
+      var(--dur-fast) var(--ease-out);
+  }
+  .size-md .field {
+    font-size: var(--fs-md);
+  }
+  .hasLeft .field {
+    padding-left: var(--ti-section);
+  }
+  .hasRight .field {
+    padding-right: var(--ti-section);
+  }
+  .field::placeholder {
+    color: var(--text-faint);
+  }
+  .field:hover {
+    border-color: color-mix(
+      in srgb,
+      var(--focus-ring) 40%,
+      var(--border-strong)
+    );
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent);
+  }
+  .field:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  /* The search clear (×) is replaced by our own right section where needed. */
+  .field::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+  .section {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--ti-section);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+  }
+  .left {
+    left: 0;
+    pointer-events: none;
+  }
+  .right {
+    right: 0;
+  }
+}

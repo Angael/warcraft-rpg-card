@@ -161,10 +161,14 @@ export function entryTitle(index: HandbookIndex, e: HandbookEntry): string {
   return e.name;
 }
 
-/** Short "where does this belong" line: class/path/school/level, for search results and previews. */
+/**
+ * Short "where does this belong" line: class/path/school/level, for search results and previews.
+ * `omit`: titles already shown elsewhere (e.g. the breadcrumb), dropped from the line.
+ */
 export function entryContext(
   index: HandbookIndex,
   e: HandbookEntry,
+  omit: readonly string[] = [],
 ): string | undefined {
   const get = (id?: string) => (id ? index.byId.get(id) : undefined);
   const parts: string[] = [];
@@ -215,7 +219,8 @@ export function entryContext(
     default:
       if (get(e.parentId)) parts.push(get(e.parentId)!.name);
   }
-  const out = parts.filter(Boolean).join(" · ");
+  const skip = new Set(omit.map(normalizeName));
+  const out = parts.filter((p) => p && !skip.has(normalizeName(p))).join(" · ");
   return out || undefined;
 }
 

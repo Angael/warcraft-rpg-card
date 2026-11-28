@@ -1,0 +1,51 @@
+---
+name: mantine-to-primitive
+description: Use when replacing Mantine components (@mantine/core) with @/ui primitives in apps/web, or touching a file that still imports Mantine. Holds the component mapping and the lessons learned from past migration mistakes. Expand it whenever a migration goes wrong.
+---
+
+# Mantine → `@/ui` primitives
+
+A living playbook. Mantine is being phased out (see AGENTS.md › UI). Swapping a component is a
+**behaviour translation**, not a rename: Mantine props often carry layout or UX semantics the new
+primitive expresses differently, or not at all.
+
+## Workflow
+
+1. **Before editing**, write down what the Mantine version *does*: layout at each breakpoint, sizing,
+   autosize, clamping, keyboard behaviour, a11y (label wiring, aria). Screenshot it if it's visual.
+2. **Read the target primitive's source** (`apps/web/src/ui/primitives/*.tsx`): props, defaults and doc
+   comments. Never assume a prop means what the Mantine prop of the same name meant.
+3. Migrate. If no primitive exists, add one in `src/ui/primitives` (domain-free, tokens only, story
+   required). Don't hand-roll it inside the feature.
+4. **Verify visually** at ~1400px and ~400px and compare against step 1. Typecheck is not verification.
+5. If anything surprised you, **add a lesson below** (and, when possible, fix the primitive so the
+   mistake can't happen again: a safe default beats a documented gotcha).
+
+## Mapping
+
+| Mantine | `@/ui` | Notes |
+|---|---|---|
+| `Grid` + `Grid.Col span={{ base: 12, md: 6 }}` | `SimpleGrid minColWidth={…}` | Stretches to share the row by default. Pick `minColWidth` ≈ the width below which items should stack. |
+| `Grid.Col` with fixed spans like `{ md: 8 }` + `{ md: 4 }` | CSS-module grid (`grid-template-columns: 2fr 1fr` + media query) | `SimpleGrid` only does equal columns. |
+| `SimpleGrid cols={n}` | `SimpleGrid cols={n}` | Fixed columns, no responsiveness. |
+| `Textarea autosize minRows maxRows` | `Textarea minRows maxRows` | Auto-grows via CSS `field-sizing: content`; no `autosize` prop needed. |
+| `Button`, `Badge`, `ActionIcon`, `Paper`, `Card`, `CloseButton`, `UnstyledButton`, `ThemeIcon`, `Kbd` | `Button`, `Badge`, `IconButton`, `Card`, `Card`, `IconButton`, `PlainButton`, `IconMark`, `Kbd` | `IconButton` requires `tooltip`. |
+| `Tooltip`, `HoverCard`, native `title=` | `Tooltip` from `@/ui` | |
+| `Progress` | `Progress` | Pass `aria-label`. |
+| `Modal centered` | `Dialog` (desktop) / `Sheet` (touch) | Same API (`opened`, `onClose`, `title`); `Dialog` `size` sm/md/lg. Switch by `useMediaQuery("(max-width: 992px)")` from `@/lib/useMediaQuery`, see `PuBreakdownDialog`. |
+| `w`, `maw`, `p`, `m`, `c`, `fw`… shorthands | `style` / CSS-module class / parent `gap` / `Text` props | Primitives have no style shorthands by design. |
+
+Not yet migrated (no primitive yet): `NumberInput` (and `Modal`s that need it). When you build one,
+add it to this table.
+
+## Lessons learned
+
+Each entry: what went wrong → why → the rule now.
+
+### 2026-11-28 · Two textareas only used half the tile
+- **What:** `Grid.Col span={{ base: 12, md: 6 }}` ×2 became `SimpleGrid minColWidth={280}`. In a ~1300px
+  tile the fields took 2 of 4 columns, leaving the right half empty.
+- **Why:** `SimpleGrid` used `auto-fill`, which keeps empty column tracks. The opt-in to stretch
+  existed but wasn't read, and the result was never looked at.
+- **Now:** `SimpleGrid` stretches (`auto-fit`) by default; galleries that want fixed card widths opt in
+  with `keepEmptyColumns`. Always render the result at wide width with the *real* item count.

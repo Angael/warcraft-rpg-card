@@ -1,0 +1,90 @@
+/* Header stepper: − [value] + in one inset capsule, tinted by the current madness tone. */
+.field {
+  --madness-tone: var(--tone-success);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--r-pill);
+  background: var(--bg-field);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.field:focus-within {
+  box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px
+    color-mix(in srgb, var(--focus-ring) 22%, transparent);
+}
+:is(.field, .meter)[data-tone="warning"] {
+  --madness-tone: var(--tone-warning);
+}
+:is(.field, .meter)[data-tone="accent"] {
+  --madness-tone: var(--tone-accent);
+}
+:is(.field, .meter)[data-tone="danger"] {
+  --madness-tone: var(--tone-danger);
+}
+.input {
+  width: 3.2ch;
+  min-width: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-md);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--madness-tone);
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.input:focus {
+  outline: none;
+}
+
+/* Body meter: bar with milestone ticks, labels under them, penalties below. */
+.meter {
+  --madness-tone: var(--tone-success);
+  display: grid;
+  gap: 6px;
+}
+.bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border-strong);
+}
+.barFill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--madness-tone);
+  transition: width var(--dur-fast) ease;
+}
+.tick {
+  position: absolute;
+  top: -2px;
+  width: 2px;
+  height: 12px;
+  background: var(--text-muted);
+}
+.labels {
+  position: relative;
+  height: 16px;
+}
+.label {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.label[data-end] {
+  transform: translateX(-100%);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

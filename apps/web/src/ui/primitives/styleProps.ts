@@ -5,6 +5,8 @@
  * only (`color="muted"`, `tone="danger"`), never palette hues.
  * Use in: the primitives themselves; app code imports the types/values from `@/ui`.
  */
+import type { ComponentPropsWithoutRef, ElementType } from "react";
+
 export type SpacingKey = "xs" | "sm" | "md" | "lg" | "xl";
 export type Spacing = SpacingKey | number | string;
 
@@ -58,3 +60,12 @@ export const color = (v: TextColor | undefined): string | undefined => {
 
 export const cx = (...names: (string | false | null | undefined)[]) =>
   names.filter(Boolean).join(" ") || undefined;
+
+/**
+ * Props of a component that renders as `component` (default element given by the caller): its own props win,
+ * the rest are the target element's/component's props. Lets `<Chip component={Link} to="…">` typecheck.
+ */
+export type PolymorphicProps<C extends ElementType, Own> = Own &
+  Omit<ComponentPropsWithoutRef<C>, keyof Own | "component"> & {
+    component?: C;
+  };

@@ -5,9 +5,10 @@
  * Use in: QuickFindPanel only (it owns the eager input and passes the query + a key-handler slot here).
  * Keep out: modal frame / hotkeys / the input itself / page nav chips (QuickFind.tsx).
  */
-import { EmberwakeLoader } from "@/ui";
+import { EmberwakeLoader, EmptyState } from "@/ui";
 import type { HandbookEntry } from "@wrpg/handbook";
 import {
+  ArrowRight,
   Fish,
   Ghost,
   Hammer,
@@ -15,14 +16,7 @@ import {
   Telescope,
   Wrench,
 } from "lucide-react";
-import {
-  type ReactNode,
-  type RefObject,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { bodyText } from "../lib/entryText";
 import { type HandbookIndex, entryContext, entryTitle } from "../lib/handbook";
@@ -33,16 +27,17 @@ import {
   useHandbook,
   useHandbookError,
 } from "../lib/loadHandbook";
+import { type PageTarget, searchPages } from "../lib/pageTargets";
 import { readRecentEntries } from "../lib/recentEntries";
 import {
   type SearchDoc,
   type SearchHit,
   buildSearchDocs,
-  highlightRanges,
   search,
 } from "../lib/search";
 import { EntryPreview } from "./Entry";
-import { KindMarker } from "./KindMarker";
+import { Highlighted } from "./Highlighted";
+import { KindMarker, PageMarker } from "./KindMarker";
 import type { QuickFindKeyHandler } from "./QuickFind";
 import s from "./QuickFindDialog.module.css";
 
@@ -95,19 +90,6 @@ function docsFor(index: HandbookIndex): SearchDoc[] {
   if (docsCache?.index !== index)
     docsCache = { index, docs: buildSearchDocs(index.entries, index.aliases) };
   return docsCache.docs;
-}
-
-function Highlighted({ text, query }: { text: string; query: string }) {
-  const out: ReactNode[] = [];
-  let pos = 0;
-  for (const [a, b] of highlightRanges(text, query)) {
-    if (a < pos) continue;
-    if (a > pos) out.push(text.slice(pos, a));
-    out.push(<mark key={a}>{text.slice(a, b)}</mark>);
-    pos = b;
-  }
-  out.push(text.slice(pos));
-  return <>{out}</>;
 }
 
 const MAX_TITLE = 64;
@@ -167,8 +149,13 @@ export default function QuickFindDialog({
     return search(docsFor(hb), q, { limit: 40 });
   }, [hb, query]);
 
-  const activeIndex = Math.min(active, Math.max(items.length - 1, 0));
-  const activeItem = items[activeIndex];
+  // Section/app pages ("Przedmioty", "Karta postaci — Ekwipunek") sit above entry hits; they need no handbook.
+  const pages = useMemo(() => searchPages(query), [query]);
+  const total = pages.length + items.length;
+  const activeIndex = Math.min(active, Math.max(total - 1, 0));
+  const activePage: PageTarget | undefined = pages[activeIndex];
+  const activeItem: SearchHit | undefined =
+    activeIndex >= pages.length ? items[activeIndex - pages.length] : undefined;
 
   useEffect(() => {
     listRef.current
@@ -176,10 +163,13 @@ export default function QuickFindDialog({
       ?.scrollIntoView({ block: "nearest" });
   }, [activeIndex]);
 
-  const go = (item: SearchHit | undefined) => {
-    if (!item) return;
+  const go = () => {
+    const href = activePage
+      ? activePage.href
+      : activeItem && entryHref(activeItem.entry.id);
+    if (!href) return;
     onClose();
-    navigate(entryHref(item.entry.id));
+    navigate(href);
   };
 
   // The input lives in the eager shell; wire ↑/↓/Enter and the active descendant into it.
@@ -187,18 +177,17 @@ export default function QuickFindDialog({
     keyHandlerRef.current = (e) => {
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        if (items.length > 0)
-          setActive(Math.min(activeIndex + 1, items.length - 1));
+        if (total > 0) setActive(Math.min(activeIndex + 1, total - 1));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setActive(Math.max(activeIndex - 1, 0));
       } else if (e.key === "Enter") {
         e.preventDefault();
-        go(activeItem);
+        go();
       }
     };
     const input = inputRef.current;
-    if (activeItem)
+    if (activePage || activeItem)
       input?.setAttribute("aria-activedescendant", `qf-${activeIndex}`);
     else input?.removeAttribute("aria-activedescendant");
   });
@@ -238,7 +227,38 @@ export default function QuickFindDialog({
         {showRecentLabel ? (
           <li className={s.groupLabel}>Ostatnio otwierane</li>
         ) : null}
-        {items.map((item, i) => {
+        {pages.length > 0 ? <li className={s.groupLabel}>Strony</li> : null}
+        {pages.map((page, i) => (
+          <li key={page.id} role="presentation">
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard is handled by the combobox input (aria-activedescendant) */}
+            <div
+              id={`qf-${i}`}
+              // biome-ignore lint/a11y/useSemanticElements: listbox option inside an ARIA combobox, not a <select>
+              role="option"
+              tabIndex={-1}
+              aria-selected={i === activeIndex}
+              className={[s.item, i === activeIndex ? s.itemActive : ""].join(
+                " ",
+              )}
+              onPointerMove={() => setActive(i)}
+              onClick={() => {
+                onClose();
+                navigate(page.href);
+              }}
+            >
+              {page.kind ? <KindMarker kind={page.kind} /> : <PageMarker />}
+              <span className={s.name}>
+                <Highlighted text={page.label} query={query} />
+              </span>
+              <span className={s.meta}>{page.hint}</span>
+            </div>
+          </li>
+        ))}
+        {pages.length > 0 && items.length > 0 ? (
+          <li className={s.groupLabel}>Wpisy</li>
+        ) : null}
+        {items.map((item, j) => {
+          const i = j + pages.length;
           const isActive = i === activeIndex;
           const text = snippet(item.entry);
           return (
@@ -252,7 +272,10 @@ export default function QuickFindDialog({
                 aria-selected={isActive}
                 className={[s.item, isActive ? s.itemActive : ""].join(" ")}
                 onPointerMove={() => setActive(i)}
-                onClick={() => go(item)}
+                onClick={() => {
+                  onClose();
+                  navigate(entryHref(item.entry.id));
+                }}
               >
                 <KindMarker kind={item.entry.kind} />
                 <span className={s.name} title={KIND_SINGULAR[item.entry.kind]}>
@@ -269,19 +292,29 @@ export default function QuickFindDialog({
             </li>
           );
         })}
-        {hb && hasQuery && items.length === 0 ? (
+        {hb && hasQuery && total === 0 ? (
           <li className={s.note}>Brak wyników dla „{query.trim()}”.</li>
         ) : null}
       </ul>
       <aside className={s.previewPane} aria-live="polite">
-        {activeItem ? (
+        {activePage ? (
+          <EmptyState
+            className={s.empty}
+            icon={<ArrowRight size={44} strokeWidth={1.4} />}
+            title={activePage.label}
+          >
+            {activePage.hint} — Enter, aby przejść.
+          </EmptyState>
+        ) : activeItem ? (
           <EntryPreview entry={activeItem.entry} />
         ) : hb ? (
-          <div className={s.empty}>
-            <q.icon size={44} strokeWidth={1.4} className={s.emptyIcon} />
-            <p className={s.emptyTitle}>{q.title}</p>
-            <p className={s.emptyText}>{q.text}</p>
-          </div>
+          <EmptyState
+            className={s.empty}
+            icon={<q.icon size={44} strokeWidth={1.4} />}
+            title={q.title}
+          >
+            {q.text}
+          </EmptyState>
         ) : null}
       </aside>
     </div>

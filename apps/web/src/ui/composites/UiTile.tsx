@@ -1,6 +1,7 @@
 /**
  * Why: the standard sheet section: a parchment Card with an optional icon + title + description header,
  * a right-side action slot, and an optional collapse (CSS grid-rows animation, no JS measuring).
+ * Narrow-aware: give the tile `container: tile / inline-size` (via className) to hide the title icon under 380px.
  * Use in: top-level sections of sheet tabs and the sidebar. Nested blocks inside a tile use Card surface="inset".
  */
 import { ChevronDown } from "lucide-react";

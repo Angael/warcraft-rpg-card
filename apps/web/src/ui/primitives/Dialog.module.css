@@ -1,0 +1,81 @@
+/* Centered dialog. Shares --z-sheet with Sheet so Mantine modals opened from inside still stack on top. */
+.overlay {
+  z-index: var(--z-sheet);
+  display: grid;
+  place-items: center;
+  padding: var(--sp-lg);
+  background: var(--bg-backdrop);
+  animation: dialogFade var(--dur-med) var(--ease-out);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: min(86dvh, 900px);
+  border-radius: var(--r-card);
+  border: 1px solid var(--border);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-float);
+  animation: dialogIn var(--dur-med) var(--ease-out);
+  outline: none;
+}
+
+.size-sm {
+  max-width: 440px;
+}
+.size-md {
+  max-width: 640px;
+}
+.size-lg {
+  max-width: 880px;
+}
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px var(--sp-lg);
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-lg);
+}
+
+@keyframes dialogIn {
+  from {
+    transform: translateY(8px) scale(0.98);
+    opacity: 0.4;
+  }
+}
+
+@keyframes dialogFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .dialog {
+    animation: none;
+  }
+}

@@ -4,9 +4,10 @@
  * Use in: WikiRoutes (`/wiki`).
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { Card, Title } from "@/ui";
+import { ActionCard, Card, Chip, Title } from "@/ui";
 import { Link } from "react-router";
 import { EntryLink } from "../components/Entry";
+import { KindIcon } from "../components/KindMarker";
 import { QuickFindTrigger } from "../components/QuickFind";
 import { BROWSE_KINDS, KIND_LABELS, kindHref } from "../lib/kinds";
 import { useHandbook } from "../lib/loadHandbook";
@@ -33,12 +34,16 @@ export function WikiHomePage() {
 
       <section className={s.kindGrid} aria-label="Działy">
         {BROWSE_KINDS.map((k) => (
-          <Link key={k} className={s.kindCard} to={kindHref(k)}>
-            <span className={s.kindName}>{KIND_LABELS[k]}</span>
-            <span className={s.kindCount}>
-              {hb ? (hb.byKind.get(k)?.length ?? 0) : ""}
-            </span>
-          </Link>
+          <ActionCard
+            key={k}
+            component={Link}
+            to={kindHref(k)}
+            leading={<KindIcon kind={k} size={15} />}
+            title={KIND_LABELS[k]}
+            trailing={
+              hb ? <Chip size="sm">{hb.byKind.get(k)?.length ?? 0}</Chip> : null
+            }
+          />
         ))}
       </section>
 

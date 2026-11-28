@@ -22,12 +22,6 @@
   padding: 60px 16px;
 }
 
-.empty {
-  padding: 32px 16px;
-  text-align: center;
-  color: var(--wk-muted);
-}
-
 .overline {
   font-size: 0.78rem;
   letter-spacing: 0.01em;
@@ -45,6 +39,7 @@
   color: var(--wk-muted);
 }
 .heroSearch {
+  width: 100%;
   margin-top: 14px;
   height: 48px;
   font-size: 1.02rem;
@@ -58,54 +53,6 @@
   grid-auto-rows: 1fr;
   gap: 8px;
   margin: 6px 0 22px;
-}
-.kindCard {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 52px;
-  padding: 10px 12px 10px 16px;
-  border: 1px solid rgba(111, 79, 52, 0.16);
-  border-radius: 12px;
-  background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.7),
-    rgba(255, 248, 236, 0.93)
-  );
-  color: var(--wk-ink);
-  text-decoration: none;
-  box-shadow: 0 6px 16px rgba(70, 53, 20, 0.06);
-  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms
-    ease;
-}
-.kindCard:hover {
-  transform: translateY(-2px);
-  border-color: rgba(253, 126, 20, 0.45);
-  box-shadow: 0 8px 20px rgba(253, 126, 20, 0.12);
-}
-.kindName {
-  min-width: 0;
-  font-weight: 700;
-  line-height: 1.2;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.kindCount {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(111, 79, 52, 0.08);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--wk-muted);
-  font-variant-numeric: tabular-nums;
-  transition: background 120ms ease, color 120ms ease;
-}
-.kindCard:hover .kindCount {
-  background: rgba(253, 126, 20, 0.14);
-  color: #c2560a;
 }
 
 .twoCol {
@@ -431,11 +378,6 @@
   margin: 0;
   line-height: 1.15;
 }
-.context {
-  margin-top: 2px;
-  color: var(--wk-muted);
-  font-weight: 500;
-}
 .blockTitle,
 .sectionLabel {
   margin: 0 0 8px;
@@ -645,65 +587,12 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   gap: 6px;
 }
-.linkTile {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border: 1px solid rgba(111, 79, 52, 0.18);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.7);
-  text-decoration: none;
-  min-width: 0;
-}
-.linkTile:hover {
-  border-color: var(--mantine-color-orange-5);
-}
 
 /* Ref cards (table-of-contents entries, long ref lists). */
 .refGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   gap: 10px;
-}
-.refCard {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid rgba(111, 79, 52, 0.16);
-  border-radius: 14px;
-  background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.8),
-    rgba(255, 248, 236, 0.95)
-  );
-  box-shadow: 0 4px 12px rgba(70, 53, 20, 0.05);
-  text-decoration: none !important;
-  color: var(--wk-ink) !important;
-  transition: border-color 120ms ease, transform 120ms ease;
-}
-.refCard:hover {
-  border-color: var(--wk-gold);
-  transform: translateY(-1px);
-}
-.refText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.refName {
-  font-weight: 700;
-  line-height: 1.3;
-}
-.refMeta {
-  font-size: 0.78rem;
-  font-weight: 400;
-  color: var(--wk-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Race origins: identity cards with bonus chips and nested abilities. */
@@ -975,23 +864,6 @@
   flex-wrap: wrap;
   gap: 5px;
 }
-.chip {
-  display: inline-block;
-  padding: 1px 10px;
-  border: 1px solid var(--wk-line-strong);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
-  font-size: 0.84rem;
-  text-decoration: none;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.chip:hover {
-  border-color: var(--mantine-color-orange-5);
-  background: rgba(255, 146, 43, 0.12);
-}
 
 /* Prev / next: two cards aligned with the main column. */
 .prevNext {
@@ -1050,15 +922,6 @@
 .asideList li {
   padding: 2px 0;
 }
-
-.itemHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  margin: 4px 0 2px;
-  font-size: 0.85rem;
-}
 .itemCategory {
   padding: 1px 9px;
   border-radius: 999px;
@@ -1072,4 +935,57 @@
 }
 .itemTable {
   font-size: 0.85rem;
+}
+
+/* Entry as the finder's detail pane: one raised sheet; inner cards flatten into its sections. */
+.pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 28px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-card);
+}
+.paneHead {
+  min-width: 0;
+}
+.paneParent {
+  font-size: var(--fs-sm);
+}
+.pane .infobox,
+.pane .entryCard {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.pane .infobox:not(:has(> :not(.infoMeta))) .infoMeta {
+  padding-top: 0;
+  border-top: 0;
+}
+.pane .sideLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.pane .sideLinks > * {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.pane .children {
+  margin: 0;
+}
+.paneRef {
+  align-self: flex-start;
+  flex: none;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }

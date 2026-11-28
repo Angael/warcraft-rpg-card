@@ -1,9 +1,10 @@
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { Badge, Card, Title } from "@/ui";
+import { useMediaQuery } from "@/lib/useMediaQuery";
+import { ActionCard, Badge, Card, Chip, ChipGroup, Title } from "@/ui";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useMemo } from "react";
-import { Link, useLocation, useParams } from "react-router";
+import { Link, Navigate, useLocation, useParams } from "react-router";
 /**
  * Why: single handbook entry page. Layout: a centered container with a header (breadcrumb, kind icon, title,
  * context) over a main column (text card, structured children, refs, prev/next) and an adjacent right column
@@ -13,7 +14,9 @@ import { Link, useLocation, useParams } from "react-router";
  * race abilities, class paths / ability schools / talent tiers as identity rows, ability cards elsewhere.
  * Entries without text but with `refs` (table-of-contents rules) show the refs as kind-marked cards.
  * pathLevel ids render as their path page anchored at the level.
- * Use in: WikiRoutes (`/wiki/wpis/:entryId`).
+ * On desktop, kinds with a finder (KIND_FINDERS) redirect to it: the list stays beside the entry, which renders
+ * there as `EntryPane` (same pieces, one column, no siblings / prev-next since the list already shows them).
+ * Use in: WikiRoutes (`/wiki/wpis/:entryId`); EntryPane in WikiFinderPage.
  * Keep out: generic entry renderers (components/Entry) and data loading.
  */
 import { AREA_SHAPE_IDS, AreaShapeViz } from "../components/AreaShapeViz";
@@ -68,6 +71,7 @@ import {
 import { useHandbook } from "../lib/loadHandbook";
 import { recordRecentEntry } from "../lib/recentEntries";
 import { Crumbs, WikiLoading, WikiNotFound } from "./WikiShared";
+import { FINDER_MIN_WIDTH, KIND_FINDERS, finderHref } from "./kindFinders";
 import s from "./wiki.module.css";
 
 /** Card for an ability / talent / path option / recipe / ingredient inside a parent page. */
@@ -112,12 +116,12 @@ function EntryCard({
         <div className={s.cardRefs}>
           <span className={s.cardRefsLabel}>Powiązane</span>
           {refs.slice(0, 6).map((r) => (
-            <EntryLink key={r} id={r} className={s.chip} />
+            <Chip key={r} component={EntryLink} id={r} size="sm" />
           ))}
           {refs.length > 6 ? (
-            <EntryLink id={entry.id} className={s.chip} noPreview>
+            <Chip component={EntryLink} id={entry.id} size="sm" noPreview>
               +{refs.length - 6}
-            </EntryLink>
+            </Chip>
           ) : null}
         </div>
       ) : null}
@@ -313,11 +317,11 @@ function TierRow({ hb, tier }: { hb: HandbookIndex; tier: HandbookEntry }) {
         <span>Poziom</span>
         <strong>{level}</strong>
       </Link>
-      <div className={s.chips}>
+      <ChipGroup>
         {talents.map((t) => (
-          <EntryLink key={t.id} id={t.id} className={s.chip} />
+          <Chip key={t.id} component={EntryLink} id={t.id} size="sm" />
         ))}
-      </div>
+      </ChipGroup>
     </div>
   );
 }
@@ -533,10 +537,14 @@ function UsedInRecipes({
       </h2>
       <div className={s.linkGrid}>
         {recipes.map((r) => (
-          <EntryLink key={r.id} id={r.id} className={s.linkTile}>
-            <EntryThumb entry={r} size={26} />
-            <span>{r.name}</span>
-          </EntryLink>
+          <ActionCard
+            key={r.id}
+            component={EntryLink}
+            id={r.id}
+            size="sm"
+            leading={<EntryThumb entry={r} size={26} />}
+            title={r.name}
+          />
         ))}
       </div>
     </section>
@@ -544,13 +552,23 @@ function UsedInRecipes({
 }
 
 /** Right-column facts: image, chips, requirements, stat list, item stats, meta. */
-function Infobox({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
+function Infobox({
+  hb,
+  entry,
+  inPane,
+}: {
+  hb: HandbookIndex;
+  entry: HandbookEntry;
+  /** The pane header already links the parent. */
+  inPane?: boolean;
+}) {
   const fields =
     entry.kind === "creature" || entry.kind === "item"
       ? undefined
       : fieldsOf(entry);
-  const parent = entry.parentId ? hb.byId.get(entry.parentId) : undefined;
-  const image = entryImage(entry);
+  const parent =
+    entry.parentId && !inPane ? hb.byId.get(entry.parentId) : undefined;
+  const image = inPane ? undefined : entryImage(entry);
   const category =
     entry.kind === "recipe" || entry.kind === "item"
       ? entry.category
@@ -621,10 +639,14 @@ function Infobox({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
             <dd>{entry.rows.length}</dd>
           </>
         ) : null}
-        <dt>Źródło</dt>
-        <dd>
-          <PageRef entry={entry} />
-        </dd>
+        {inPane ? null : (
+          <>
+            <dt>Źródło</dt>
+            <dd>
+              <PageRef entry={entry} />
+            </dd>
+          </>
+        )}
       </dl>
       {entry.tags?.length ? (
         <div className={s.chips}>
@@ -666,17 +688,20 @@ function RefGrid({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
         {refs.map((e) => {
           const meta = entryMetaLine(e, hb) ?? entryContext(hb, e);
           return (
-            <EntryLink key={e.id} id={e.id} className={s.refCard}>
-              {entryImage(e) ? (
-                <EntryThumb entry={e} size={30} />
-              ) : (
-                <KindIcon kind={e.kind} size={15} />
-              )}
-              <span className={s.refText}>
-                <span className={s.refName}>{entryTitle(hb, e)}</span>
-                {meta ? <span className={s.refMeta}>{meta}</span> : null}
-              </span>
-            </EntryLink>
+            <ActionCard
+              key={e.id}
+              component={EntryLink}
+              id={e.id}
+              leading={
+                entryImage(e) ? (
+                  <EntryThumb entry={e} size={30} />
+                ) : (
+                  <KindIcon kind={e.kind} size={15} />
+                )
+              }
+              title={entryTitle(hb, e)}
+              description={meta}
+            />
           );
         })}
       </div>
@@ -685,7 +710,15 @@ function RefGrid({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
 }
 
 /** "Powiązane" refs, "W tej sekcji" siblings and "Wspomniane w" back-references. */
-function SideLinks({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
+function SideLinks({
+  hb,
+  entry,
+  withSiblings = true,
+}: {
+  hb: HandbookIndex;
+  entry: HandbookEntry;
+  withSiblings?: boolean;
+}) {
   const allRefs = (entry.refs ?? []).filter((r) => hb.byId.has(r));
   // Long ref lists and table-of-contents entries render as a grid in the main column (RefGrid) instead.
   const refs =
@@ -696,7 +729,7 @@ function SideLinks({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
       ? (hb.children.get(entry.parentId) ?? [])
       : (hb.byKind.get(entry.kind) ?? []).filter((x) => !x.parentId)
   ).filter((x) => x.kind === entry.kind && groupOf(x) === groupOf(entry));
-  const shownSiblings = siblings.length <= 1 ? [] : siblings;
+  const shownSiblings = !withSiblings || siblings.length <= 1 ? [] : siblings;
   const linkedHere = backrefs(hb, entry.id).slice(0, 60);
   if (!refs.length && !shownSiblings.length && !linkedHere.length) return null;
   return (
@@ -762,6 +795,7 @@ export function WikiEntryPage() {
   const { entryId = "" } = useParams();
   const location = useLocation();
   const hb = useHandbook();
+  const wide = useMediaQuery(FINDER_MIN_WIDTH);
   const requested = hb?.byId.get(entryId);
   /** pathLevel → its path page (anchored at the level). */
   const entry =
@@ -774,10 +808,11 @@ export function WikiEntryPage() {
       : location.hash
         ? decodeURIComponent(location.hash.slice(1))
         : "";
-  useDocumentTitle(entry?.name ?? "Podręcznik");
+  const toFinder = wide && entry && KIND_FINDERS[entry.kind];
+  useDocumentTitle(entry?.name ?? "Podręcznik", !toFinder);
 
   useEffect(() => {
-    if (!entry) return;
+    if (!entry || toFinder) return;
     recordRecentEntry({ id: entry.id, name: entry.name, kind: entry.kind });
     if (!anchor) {
       window.scrollTo({ top: 0 });
@@ -791,7 +826,7 @@ export function WikiEntryPage() {
       window.setTimeout(() => el.classList.remove(s.flash), 1600);
     });
     return () => cancelAnimationFrame(frame);
-  }, [entry, anchor]);
+  }, [entry, anchor, toFinder]);
 
   const siblings = useMemo(() => {
     if (!hb || !entry) return {};
@@ -804,9 +839,16 @@ export function WikiEntryPage() {
 
   if (!hb) return <WikiLoading />;
   if (!entry) return <WikiNotFound what={entryId} />;
+  if (toFinder)
+    return <Navigate replace to={finderHref(entry.kind, entry.id, anchor)} />;
 
-  const context = entryContext(hb, entry);
   const crumbs = crumbTrail(hb, entry, KIND_LABELS[entry.kind]);
+  // Eyebrow repeats nothing the breadcrumb already says.
+  const context = entryContext(
+    hb,
+    entry,
+    crumbs.ancestors.map((c) => entryTitle(hb, c)),
+  );
   const quest = questOf(entry);
   const itemTable =
     entry.kind === "item" && entry.parentId
@@ -939,6 +981,70 @@ export function WikiEntryPage() {
       <aside className={s.entrySide}>
         <SideLinks hb={hb} entry={entry} />
       </aside>
+    </article>
+  );
+}
+
+/**
+ * The entry as the detail pane of a kind finder: header, facts, text, children and refs in one column.
+ * No "W tej sekcji" or prev/next: the finder list beside it already is that.
+ */
+export function EntryPane({
+  hb,
+  entry,
+}: {
+  hb: HandbookIndex;
+  entry: HandbookEntry;
+}) {
+  const parent = entry.parentId ? hb.byId.get(entry.parentId) : undefined;
+  const context = entryContext(
+    hb,
+    entry,
+    parent ? [entryTitle(hb, parent)] : [],
+  );
+  return (
+    <article
+      className={s.pane}
+      data-kind={entry.kind}
+      data-kind-group={kindGroup(entry.kind)}
+    >
+      <header className={s.paneHead}>
+        <div className={s.titleRow}>
+          {entryImage(entry) ? (
+            <EntryThumb entry={entry} size={48} className={s.titleThumb} />
+          ) : (
+            <KindIcon kind={entry.kind} size={22} className={s.titleIcon} />
+          )}
+          <div className={s.grow}>
+            <div className={s.titleKind}>
+              {KIND_SINGULAR[entry.kind]}
+              {context ? (
+                <span className={s.titleContext}> · {context}</span>
+              ) : null}
+            </div>
+            <Title order={2} className={s.entryTitle}>
+              {entryTitle(hb, entry)}
+            </Title>
+            {parent ? (
+              <EntryLink id={parent.id} className={s.paneParent}>
+                {entryTitle(hb, parent)}
+              </EntryLink>
+            ) : null}
+          </div>
+          <span className={s.paneRef}>
+            <PageRef entry={entry} />
+          </span>
+        </div>
+      </header>
+      <Infobox hb={hb} entry={entry} inPane />
+      <EntryMainCard entry={entry} quest={questOf(entry)} />
+      {entry.kind === "classPath" ? <PathLevels hb={hb} path={entry} /> : null}
+      <ChildSections hb={hb} entry={entry} />
+      <RefGrid hb={hb} entry={entry} />
+      {entry.kind === "ingredient" ? (
+        <UsedInRecipes hb={hb} entry={entry} />
+      ) : null}
+      <SideLinks hb={hb} entry={entry} withSiblings={false} />
     </article>
   );
 }

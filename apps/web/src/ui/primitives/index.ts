@@ -2,5 +2,19 @@ export * from "./Layout";
 export * from "./Text";
 export * from "./Surface";
 export * from "./Tooltip";
+export * from "./Sheet";
+export * from "./Dialog";
+export * from "./IconMark";
+export * from "./Chip";
+export * from "./Table";
+export * from "./Progress";
+export * from "./Textarea";
 export { TONES, color, cx, spacing } from "./styleProps";
-export type { Spacing, TextColor, Tone } from "./styleProps";
+export type {
+  PolymorphicProps,
+  Spacing,
+  TextColor,
+  Tone,
+} from "./styleProps";
+export * from "./TextInput";
+export * from "./Select";

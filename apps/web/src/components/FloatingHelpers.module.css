@@ -92,3 +92,24 @@
     max-height: min(400px, 50dvh);
   }
 }
+
+/* Tablets/phones on the sheet: sit above the bottom tab bar (SheetTabBar). */
+@media (max-width: 992px) {
+  .root {
+    bottom: calc(
+      var(--sheet-tabbar-h, 60px) +
+      env(safe-area-inset-bottom) +
+      10px
+    );
+  }
+}
+
+@media (max-width: 640px) {
+  .root {
+    bottom: calc(
+      var(--sheet-tabbar-h, 60px) +
+      env(safe-area-inset-bottom) +
+      8px
+    );
+  }
+}

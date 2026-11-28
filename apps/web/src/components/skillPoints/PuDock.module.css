@@ -1,0 +1,31 @@
+/* Bottom-left corner of the page frame (App.module.css .rootShell: max 1840px, centered, --page-pad gutter).
+ * `100%` of a fixed box is the viewport without the scrollbar, so this lines up with the sidebar's left edge. */
+.anchor {
+  position: fixed;
+  z-index: 110;
+  left: calc(max(0px, (100% - 1840px) / 2) + var(--page-pad, 16px));
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+}
+
+/* Tablets/phones: above the bottom tab bar, level with the Helpery FAB (FloatingHelpers.module.css). */
+@media (max-width: 992px) {
+  .anchor {
+    left: max(12px, calc(env(safe-area-inset-left) + 8px));
+    bottom: calc(
+      var(--sheet-tabbar-h, 60px) +
+      env(safe-area-inset-bottom) +
+      10px
+    );
+  }
+}
+
+@media (max-width: 640px) {
+  .anchor {
+    left: max(8px, calc(env(safe-area-inset-left) + 8px));
+    bottom: calc(
+      var(--sheet-tabbar-h, 60px) +
+      env(safe-area-inset-bottom) +
+      8px
+    );
+  }
+}

@@ -1,0 +1,27 @@
+.root {
+  text-align: center;
+  min-width: 0;
+}
+.md {
+  padding: 32px 16px;
+}
+.sm {
+  padding: 16px 12px;
+}
+.framed {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-inset-2);
+}
+.icon {
+  display: inline-flex;
+  margin-bottom: 4px;
+  color: color-mix(in srgb, var(--tone-accent) 80%, transparent);
+}
+.title,
+.text {
+  max-width: 42ch;
+}
+.action {
+  margin-top: var(--sp-xs);
+}

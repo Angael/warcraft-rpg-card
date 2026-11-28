@@ -15,21 +15,13 @@ const state = {
   getCharacteristicTotal: () => 10,
   replaceCharacter: vi.fn(),
 };
-const progress = vi.fn();
 
 vi.mock("@/store/characterStore", () => ({
   useCharacterStore: (selector: (value: typeof state) => unknown) =>
     selector(state),
 }));
-vi.mock("@/components/SkillPointsPanel", () => ({
-  SkillPointsPanel: () => null,
-}));
-vi.mock("@mantine/core", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@mantine/core")>()),
-  Progress: ({ value }: { value: number }) => {
-    progress(value);
-    return null;
-  },
+vi.mock("@/components/skillPoints/PuBreakdownDialog", () => ({
+  PuBreakdownDialog: () => null,
 }));
 
 function renderPanel() {
@@ -57,7 +49,9 @@ describe("current XP display", () => {
     [0.1 + 0.2, "0.3"],
   ])("renders %s as %s without trailing zeroes", (xp, expected) => {
     state.character.experience.currentXP = xp;
-    expect(renderPanel()).toContain(`>${expected} / 75 PD<`);
+    expect(renderPanel()).toMatch(
+      new RegExp(`>${expected.replace(".", "\\.")}<span[^>]*> / 75 PD</span>`),
+    );
   });
 
   it("preserves full precision for storage, progress and level-up calculations", () => {
@@ -65,11 +59,12 @@ describe("current XP display", () => {
     state.character.experience.currentXP = xp;
     const before = JSON.stringify(state.character);
 
-    expect(renderPanel()).toContain(">75 / 75 PD<");
+    const markup = renderPanel();
+    expect(markup).toMatch(/>75<span[^>]*> \/ 75 PD<\/span>/);
     expect(state.character.experience.currentXP).toBe(xp);
     expect(JSON.stringify(state.character)).toBe(before);
     expect(state.replaceCharacter).not.toHaveBeenCalled();
-    expect(progress).toHaveBeenCalledWith((xp / 75) * 100);
+    expect(markup).toContain(`stroke-dasharray="${(xp / 75) * 100} 100"`);
     expect(
       calculateLevelUps(1, state.character.experience.currentXP, 0),
     ).toEqual({

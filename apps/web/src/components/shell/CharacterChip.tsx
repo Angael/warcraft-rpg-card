@@ -14,12 +14,10 @@ import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
 /**
- * Why: the active character control in the top bar. One behaviour per breakpoint, never a mix:
- * - desktop: `CharacterSwitcher`, a flat bar item (avatar + name + chevron) that always opens a dropdown;
- * - tablets/phones: `CharacterAvatarButton` in the bar opens the app drawer, whose top is `CharacterDrawerPanel`
- *   (same actions as the dropdown, as a list) with the sheet sidebar portaled under it.
- * Both render the same actions from `useCharacterMenu` (sheet, export, switch to another cloud character,
- * Google account). Home (`/`) is NOT in here: it is a link of its own in the bar.
+ * Why: the active character control in the top bar: `CharacterSwitcher`, a flat bar item (avatar + name +
+ * chevron) that opens a small dropdown on every screen size (sheet, export, switch to another cloud character,
+ * Google account). These are rare actions, so phones get the same dropdown, not a drawer.
+ * Home (`/`) is NOT in here: it is a link of its own in the bar.
  * A Google badge on the avatar marks a character that is saved in the signed-in user's cloud.
  * Use in: AppTopBar only.
  * Keep out: handbook imports (initial bundle) and the full character list (that is the `/` page).
@@ -70,7 +68,7 @@ type MenuAction = {
   danger?: boolean;
 };
 
-/** Everything both the dropdown and the drawer list need; `onNavigate` closes the host (drawer). */
+/** Everything the dropdown needs; `onNavigate` closes it. */
 function useCharacterMenu(onNavigate?: () => void) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -262,7 +260,7 @@ function OtherCharLabel({ meta }: { meta: CharacterMeta }) {
   );
 }
 
-/** Desktop: flat bar item that always opens the character dropdown. */
+/** Flat bar item that always opens the character dropdown. */
 export function CharacterSwitcher() {
   const [opened, setOpened] = useState(false);
   const model = useCharacterMenu(() => setOpened(false));
@@ -355,126 +353,5 @@ export function CharacterSwitcher() {
         ) : null}
       </Menu.Dropdown>
     </Menu>
-  );
-}
-
-/** Tablets/phones: avatar in the bar; always opens the app drawer. */
-export function CharacterAvatarButton({
-  opened,
-  onToggle,
-}: {
-  opened: boolean;
-  onToggle: () => void;
-}) {
-  const model = useCharacterMenu();
-  return (
-    <PlainButton
-      className={classes.avatarButton}
-      onClick={onToggle}
-      aria-label="Postać i panel"
-      aria-expanded={opened}
-    >
-      <CharacterAvatar model={model} size={30} />
-      <ChevronDown size={14} className={classes.switcherChevron} />
-    </PlainButton>
-  );
-}
-
-function DrawerItem({
-  icon,
-  children,
-  onClick,
-  danger,
-  disabled,
-}: {
-  icon: ReactNode;
-  children: ReactNode;
-  onClick: () => void;
-  danger?: boolean;
-  disabled?: boolean;
-}) {
-  return (
-    <PlainButton
-      className={classes.drawerItem}
-      data-danger={danger || undefined}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      <span className={classes.drawerItemIcon}>{icon}</span>
-      <span className={classes.drawerItemLabel}>{children}</span>
-    </PlainButton>
-  );
-}
-
-/** Tablets/phones: top of the app drawer (identity + the same actions as the desktop dropdown). */
-export function CharacterDrawerPanel({
-  onNavigate,
-}: { onNavigate: () => void }) {
-  const model = useCharacterMenu(onNavigate);
-  return (
-    <div className={classes.drawerPanel}>
-      <div className={classes.drawerHead}>
-        <CharacterAvatar model={model} size={44} />
-        <CharacterIdentity model={model} />
-      </div>
-      {model.actions.length > 0 ? (
-        <div className={classes.drawerList}>
-          {model.actions.map((action) => (
-            <DrawerItem
-              key={action.key}
-              icon={action.icon}
-              onClick={action.onSelect}
-            >
-              {action.label}
-            </DrawerItem>
-          ))}
-        </div>
-      ) : null}
-      {model.otherChars.length > 0 ? (
-        <div className={classes.drawerList}>
-          <div className={classes.drawerLabel}>Zmień postać</div>
-          {model.otherChars.map((meta) => (
-            <DrawerItem
-              key={meta.slug}
-              disabled={model.loadingSlug !== null}
-              icon={
-                <OtherCharLeading
-                  meta={meta}
-                  loading={model.loadingSlug === meta.slug}
-                />
-              }
-              onClick={() => void model.switchTo(meta)}
-            >
-              <OtherCharLabel meta={meta} />
-            </DrawerItem>
-          ))}
-        </div>
-      ) : null}
-      {isFirebaseConfigured ? (
-        <div className={classes.drawerList}>
-          {model.user ? (
-            <>
-              <div
-                className={[classes.drawerLabel, classes.menuAccount].join(" ")}
-              >
-                <GoogleIcon size={12} />
-                <span>{model.user.email ?? model.user.displayName}</span>
-              </div>
-              <DrawerItem
-                danger
-                icon={<LogOut size={15} />}
-                onClick={model.signOut}
-              >
-                Wyloguj się
-              </DrawerItem>
-            </>
-          ) : (
-            <DrawerItem icon={<LogIn size={15} />} onClick={model.signIn}>
-              Zaloguj przez Google
-            </DrawerItem>
-          )}
-        </div>
-      ) : null}
-    </div>
   );
 }

@@ -85,6 +85,7 @@ export function CharacterNotesPanel() {
           ) : (
             <SimpleGrid
               minColWidth={280}
+              keepEmptyColumns
               spacing="md"
               className={classes.notesGrid}
             >

@@ -1,0 +1,13 @@
+.page {
+  min-width: 0;
+  max-width: var(--wk-container);
+  margin: 0 auto;
+}
+.groupLink {
+  color: inherit;
+  text-decoration: none;
+}
+.groupLink:hover {
+  color: var(--text-link);
+  text-decoration: underline;
+}

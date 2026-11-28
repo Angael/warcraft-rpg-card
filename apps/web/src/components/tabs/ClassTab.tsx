@@ -39,7 +39,16 @@ import type {
   PendingPathDecision,
 } from "@/types/classProgression";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Badge, Stack, Text, Tooltip, UiTile } from "@/ui";
+import {
+  Badge,
+  Chip,
+  ChipGroup,
+  IconMark,
+  Stack,
+  Text,
+  Tooltip,
+  UiTile,
+} from "@/ui";
 import { Grid } from "@mantine/core";
 import {
   ArrowBigRightDash,
@@ -395,11 +404,13 @@ export function ClassTab() {
     <Stack gap="lg">
       <header className={classes.hero}>
         <div className={classes.heroMain}>
-          <span className={classes.heroIcon}>
+          <IconMark tone="accent" variant="filled" size="xl">
             <Sword size={24} />
-          </span>
+          </IconMark>
           <div>
-            <div className={classes.heroEyebrow}>Klasa i ścieżka</div>
+            <Text size="xs" weight="bold" uppercase color="muted">
+              Klasa i ścieżka
+            </Text>
             <h2 className={classes.heroTitle}>
               {characterClass || "Klasa"}
               {characterPath ? (
@@ -411,38 +422,26 @@ export function ClassTab() {
             </h2>
           </div>
         </div>
-        <div className={classes.heroMeta}>
-          {characterRace ? (
-            <span className={classes.chip}>
-              <span className={classes.chipLabel}>Rasa</span>
-              <span className={classes.chipValue}>{characterRace}</span>
-            </span>
-          ) : null}
+        <ChipGroup>
+          {characterRace ? <Chip label="Rasa">{characterRace}</Chip> : null}
           {characterOrigin ? (
-            <span className={classes.chip}>
-              <span className={classes.chipLabel}>Pochodzenie</span>
-              <span className={classes.chipValue}>{characterOrigin}</span>
-            </span>
+            <Chip label="Pochodzenie">{characterOrigin}</Chip>
           ) : null}
-          <span className={classes.chip}>
-            <span className={classes.chipLabel}>Poziom</span>
-            <span className={classes.chipValue}>
-              {character.experience.level}
-            </span>
-          </span>
+          <Chip label="Poziom">{character.experience.level}</Chip>
           <Tooltip
             size="sm"
             label="Dodatkowe Punkty Umiejętności (PU) od klasy, które można wydać wyłącznie na umiejętności podstawowe. Rozdysponujesz je w zakładce Umiejętności."
           >
-            <span className={`${classes.chip} ${classes.chipHelp}`}>
-              <span className={classes.chipLabel}>Darmowe PU</span>
-              <span className={classes.chipValue}>
-                {classChoices.freePUBasic}
-              </span>
-              <CircleHelp size={12} className={classes.chipHelpIcon} />
-            </span>
+            <Chip
+              label="Darmowe PU"
+              tabIndex={0}
+              style={{ cursor: "help" }}
+              rightSection={<CircleHelp size={12} />}
+            >
+              {classChoices.freePUBasic}
+            </Chip>
           </Tooltip>
-        </div>
+        </ChipGroup>
       </header>
 
       <UiTile

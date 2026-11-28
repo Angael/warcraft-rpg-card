@@ -92,10 +92,16 @@ export function Group({
 
 export type SimpleGridProps = BoxProps & {
   cols?: number;
-  /** Minimum column width; switches to auto-fill columns (responsive without breakpoints). */
+  /**
+   * Minimum column width; switches to responsive columns (no breakpoints). By default items stretch to
+   * share the whole row (`auto-fit`), so 2 fields in a wide tile are 50/50, never 2 of 4 columns.
+   */
   minColWidth?: number | string;
-  /** With `minColWidth`: collapse empty tracks so items stretch to fill the row (auto-fit instead of auto-fill). */
-  fill?: boolean;
+  /**
+   * Gallery mode, with `minColWidth`: keep empty column tracks (`auto-fill`) so a row with few items
+   * keeps the same card width as a full row instead of stretching. Only for open-ended lists of cards.
+   */
+  keepEmptyColumns?: boolean;
   spacing?: Spacing;
   verticalSpacing?: Spacing;
 };
@@ -103,7 +109,7 @@ export type SimpleGridProps = BoxProps & {
 export function SimpleGrid({
   cols = 1,
   minColWidth,
-  fill = false,
+  keepEmptyColumns = false,
   spacing: gap = "md",
   verticalSpacing,
   className,
@@ -118,7 +124,7 @@ export function SimpleGrid({
       className={cx(s.grid, className)}
       style={{
         gridTemplateColumns: min
-          ? `repeat(${fill ? "auto-fit" : "auto-fill"}, minmax(min(${min}, 100%), 1fr))`
+          ? `repeat(${keepEmptyColumns ? "auto-fill" : "auto-fit"}, minmax(min(${min}, 100%), 1fr))`
           : `repeat(${cols}, minmax(0, 1fr))`,
         columnGap: spacing(gap),
         rowGap: spacing(verticalSpacing ?? gap),

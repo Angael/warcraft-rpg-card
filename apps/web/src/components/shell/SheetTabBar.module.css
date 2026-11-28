@@ -1,0 +1,75 @@
+/* Height is mirrored in App.module.css (page bottom padding) and FloatingHelpers.module.css (FAB offset)
+ * via --sheet-tabbar-h, set here on :root so all three agree. */
+:root {
+  --sheet-tabbar-h: 60px;
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  height: calc(var(--sheet-tabbar-h) + env(safe-area-inset-bottom));
+  padding: 6px max(6px, env(safe-area-inset-left)) env(safe-area-inset-bottom)
+    max(6px, env(safe-area-inset-right));
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-solid) 94%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 -8px 24px rgba(70, 53, 20, 0.08);
+}
+
+.tab {
+  flex: 1 1 0;
+  max-width: 120px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur-fast) ease;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  transition: background-color var(--dur-fast) ease;
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tabActive,
+.tabActive:hover {
+  color: var(--tone-accent);
+}
+
+.tabActive .icon {
+  background: color-mix(in srgb, var(--tone-accent) 15%, transparent);
+}
+
+.tabActive .label {
+  font-weight: 700;
+}

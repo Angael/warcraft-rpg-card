@@ -8,7 +8,7 @@ import {
   type AlchemyRecipePuEntry,
   calculateAlchemyRecipePuSpending,
 } from "@/lib/alchemy/freeRecipes";
-import { calculateTotalBasicPU } from "@/lib/calculations";
+import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
@@ -232,6 +232,37 @@ export const calculateComputedPUSpending = (
         .filter((entry) => entry.paidCost > 0 || entry.bought || entry.granted)
         .sort((a, b) => a.name.localeCompare(b.name, "pl-PL")),
       alchemyRecipes: alchemyRecipeSpending.entries,
+    },
+  };
+};
+
+export interface PuPool {
+  total: number;
+  spent: number;
+  remaining: number;
+}
+
+/** General + basic PU pools (total, spent, remaining) for the character's current level. */
+export const calculatePuPools = (
+  character: Character,
+): { general: PuPool; basic: PuPool } => {
+  const spending = calculateComputedPUSpending(character);
+  const generalTotal = calculateTotalPU(character.experience.level);
+  const basicTotal = calculateTotalBasicPU(
+    character.experience.level,
+    (getClassStartingData(character.classId)?.freePUBasic ?? 0) +
+      (character.talentPointBonuses.freeBasicPu ?? 0),
+  );
+  return {
+    general: {
+      total: generalTotal,
+      spent: spending.totalSpentPU,
+      remaining: generalTotal - spending.totalSpentPU,
+    },
+    basic: {
+      total: basicTotal,
+      spent: spending.spentBasicPU,
+      remaining: basicTotal - spending.spentBasicPU,
     },
   };
 };

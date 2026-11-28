@@ -42,13 +42,22 @@
 .headerMain {
   display: grid;
   gap: 2px;
+  min-width: 0;
 }
 
 .titleLine {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   min-height: 24px;
+}
+/* Long titles never push the right-side actions: they end with an ellipsis. */
+.titleLine > :is(h1, h2, h3, h4, h5, h6) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .titleIcon {
@@ -88,4 +97,12 @@
 
 .body {
   margin-top: 12px;
+}
+
+/* Opt-in width adaptivity: a tile whose className sets `container: tile / inline-size` drops the decorative
+ * title icon when narrow, leaving room for its header actions. */
+@container tile (max-width: 380px) {
+  .titleIcon {
+    display: none;
+  }
 }

@@ -2,13 +2,13 @@
  * Why: browse one entry kind (e.g. /wiki/zdolnosci), grouped by parent (school, class, race…) and, inside it,
  * by the entries' `group` sub-heading (keyword categories, creature sections), with an
  * in-page filter using the same ranking as quick find and a meta line per row (alchemy rows get their icon).
- * Big kinds (≈2000 abilities) render the first groups at once and the rest in a transition, so opening the
- * page never blocks the click. Items get their own finder (WikiItemsPage).
+ * Kinds with lots of loosely related entries (abilities, talents, creatures, items, races…) get the list + detail
+ * finder instead (WikiFinderPage, configured in kindFinders.ts); this plain list stays for the rest (rules,
+ * tables, classes, skills…), where reading in book order matters more than filtering.
  * Use in: WikiRoutes (`/wiki/:kindSlug`).
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { Title } from "@/ui";
-import { TextInput } from "@mantine/core";
+import { EmptyState, TextInput, Title } from "@/ui";
 import type { HandbookEntry } from "@wrpg/handbook";
 import { Search } from "lucide-react";
 import {
@@ -37,8 +37,9 @@ import {
 import { KIND_LABELS, kindFromSlug } from "../lib/kinds";
 import { useHandbook } from "../lib/loadHandbook";
 import { buildSearchDocs, search } from "../lib/search";
-import { WikiItemsPage } from "./WikiItemsPage";
+import { WikiFinderPage } from "./WikiFinderPage";
 import { Crumbs, WikiLoading, WikiNotFound } from "./WikiShared";
+import { KIND_FINDERS } from "./kindFinders";
 import s from "./wiki.module.css";
 
 /** Groups rendered in the first pass; the rest follow in a transition. */
@@ -101,7 +102,11 @@ export function WikiKindPage() {
   const hb = useHandbook();
   const [filter, setFilter] = useState("");
   const deferredFilter = useDeferredValue(filter.trim());
-  useDocumentTitle(kind ? KIND_LABELS[kind] : "Podręcznik");
+  // Finder kinds set their own title (the open entry).
+  useDocumentTitle(
+    kind ? KIND_LABELS[kind] : "Podręcznik",
+    !(kind && KIND_FINDERS[kind]),
+  );
 
   const all = useMemo(
     () => (hb && kind ? (hb.byKind.get(kind) ?? []) : []),
@@ -142,7 +147,9 @@ export function WikiKindPage() {
 
   if (!kind) return <WikiNotFound what={kindSlug ?? ""} />;
   if (!hb) return <WikiLoading />;
-  if (kind === "item") return <WikiItemsPage hb={hb} />;
+  const finder = KIND_FINDERS[kind];
+  if (finder)
+    return <WikiFinderPage key={kind} kind={kind} hb={hb} config={finder} />;
 
   const flat = groups.length === 1 && !groups[0]?.parent && !groups[0]?.title;
   return (
@@ -163,8 +170,6 @@ export function WikiKindPage() {
         <TextInput
           className={s.kindFilter}
           type="search"
-          size="md"
-          radius="md"
           placeholder={`Filtruj: ${KIND_LABELS[kind].toLocaleLowerCase("pl")}…`}
           aria-label="Filtruj wpisy"
           leftSection={<Search size={16} />}
@@ -173,7 +178,7 @@ export function WikiKindPage() {
         />
       </div>
       {visible.length === 0 ? (
-        <div className={s.empty}>Brak wpisów.</div>
+        <EmptyState>Brak wpisów.</EmptyState>
       ) : (
         <div className={s.groups} data-flat={flat || undefined}>
           {shownGroups.map((g, gi) => (

@@ -1,6 +1,7 @@
 /*
- * One row always: [home + character | nav | search]. At ≤992px the character collapses to its avatar (opens the
- * drawer) and the lead column shrinks to fit. The first desktop column matches the sheet sidebar width so the nav pills line up with
+ * Desktop: one row [home + character | nav | search]. At ≤992px the sheet tabs leave for the bottom tab bar, so the
+ * row becomes [home + character (fills) | handbook | search] and, on the sheet, a second row holds the
+ * ResourceStrip. The first desktop column matches the sheet sidebar width so the nav pills line up with
  * the sheet's main column (bar padding 8px + 322px + 16px gap = 330px sidebar + 16px grid gap).
  * `top` equals the page padding (`--page-pad`, set on .pageBg) so the bar never moves when it starts sticking.
  */
@@ -55,9 +56,7 @@
 }
 
 .switcher:hover,
-.switcher[aria-expanded="true"],
-.avatarButton:hover,
-.avatarButton[aria-expanded="true"] {
+.switcher[aria-expanded="true"] {
   background: rgba(255, 146, 43, 0.1);
 }
 
@@ -68,22 +67,8 @@
   transition: transform 150ms ease;
 }
 
-.switcher[aria-expanded="true"] .switcherChevron,
-.avatarButton[aria-expanded="true"] .switcherChevron {
+.switcher[aria-expanded="true"] .switcherChevron {
   transform: rotate(180deg);
-}
-
-/* ---------- character avatar button (tablets/phones) ---------- */
-
-.avatarButton {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 40px;
-  padding: 0 4px 0 5px;
-  border-radius: 10px;
-  transition: background-color 120ms ease;
 }
 
 /* ---------- shared identity bits ---------- */
@@ -192,8 +177,7 @@
   background: rgba(255, 146, 43, 0.1);
 }
 
-.menuLabel,
-.drawerLabel {
+.menuLabel {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -234,79 +218,6 @@
   font-size: 11px;
   font-weight: 500;
   color: var(--wk-muted);
-}
-
-/* ---------- drawer panel (tablets/phones) ---------- */
-
-.drawerPanel {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 16px;
-}
-
-.drawerHead {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 4px 12px;
-  color: #2d2418;
-}
-
-.drawerHead .identityName {
-  font-size: 1.02rem;
-}
-
-.drawerList {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(111, 79, 52, 0.14);
-}
-
-.drawerLabel {
-  padding: 4px 10px 2px;
-}
-
-.drawerItem {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 42px;
-  padding: 4px 10px;
-  border-radius: 10px;
-  color: #4a3b29;
-  font-weight: 600;
-  font-size: 0.92rem;
-  transition: background-color 120ms ease;
-}
-
-.drawerItem:hover {
-  background: rgba(255, 146, 43, 0.1);
-}
-
-.drawerItem:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.drawerItem[data-danger] {
-  color: var(--mantine-color-red-7);
-}
-
-.drawerItemIcon {
-  flex-shrink: 0;
-  display: inline-flex;
-  width: 22px;
-  justify-content: center;
-}
-
-.drawerItemLabel {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-align: left;
 }
 
 /* ---------- nav ---------- */
@@ -383,15 +294,22 @@
 
 @media (max-width: 992px) {
   .bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    column-gap: 8px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 4px;
     padding: 6px;
     border-radius: 14px;
   }
 
   .lead {
     gap: 2px;
-    padding-right: 6px;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .switcher {
+    flex: 0 1 auto;
+    height: 40px;
+    max-width: 100%;
   }
 
   .navLink {
@@ -409,5 +327,46 @@
   .searchIcon {
     width: 38px;
     height: 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wikiLabel {
+    display: none;
+  }
+
+  .nav .navLink {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* ---------- resource strip row: collapses smoothly when leaving/entering the sheet ---------- */
+
+.stripCollapse {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: grid-template-rows var(--dur-med) var(--ease-out), opacity
+    var(--dur-med) ease, transform var(--dur-med) var(--ease-out);
+}
+
+.stripCollapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: none;
+}
+
+.stripCollapseInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripCollapse {
+    transition: none;
   }
 }

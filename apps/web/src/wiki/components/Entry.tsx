@@ -8,7 +8,7 @@ import { FormulaText } from "@/components/shared/FormulaText";
  * Use in: wiki pages, QuickFindDialog, HoverPreviewLayer.
  * Keep out: data loading (use useHandbook) and page layout.
  */
-import { Badge, type Tone } from "@/ui";
+import { Badge, Chip, ChipGroup, Table, type Tone } from "@/ui";
 import {
   type HandbookEntry,
   type LabeledFields,
@@ -729,57 +729,64 @@ export function TableView({
   // Card-per-row on narrow containers only when there are enough columns to be worth it.
   const cards = !compact && columns.length >= 3;
   return (
-    <div
-      className={cx(s.tableWrap, rows.length > 14 && s.tableTall)}
-      data-cards={cards || undefined}
+    <Table
+      wrapperClassName={s.tableWrap}
+      maxHeight={rows.length > 14 ? "min(75vh, 720px)" : undefined}
+      stackOnNarrow={cards}
+      footer={
+        maxRows && rows.length > maxRows
+          ? `… i ${rows.length - maxRows} wierszy więcej`
+          : undefined
+      }
     >
-      <table className={s.table}>
-        <thead>
-          <tr>
-            {columns.map((c, i) => (
-              <th key={i} data-col={kinds[i]}>
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {shown.map((r, i) => (
-            <tr key={i}>
-              {r.map((cell, j) => {
-                const alchemyId =
-                  j === 0 ? alchemyByName.get(alchemyKey(cell)) : undefined;
-                const itemId = itemByName.get(normalizeName(cell)) ?? alchemyId;
-                return (
-                  <td
-                    key={j}
-                    data-col={kinds[j]}
-                    data-label={columns[j] ?? ""}
-                    className={j === 0 ? s.firstCol : undefined}
-                  >
-                    {itemId ? (
-                      <span className={s.cellWithThumb}>
-                        {alchemyId ? (
-                          <AlchemyThumb src={imageForName(cell)} size={24} />
-                        ) : null}
-                        <EntryLink id={itemId}>{cell}</EntryLink>
-                      </span>
-                    ) : cell ? (
-                      <StatValue text={cell} />
-                    ) : (
-                      <span className={s.emptyCell}>—</span>
-                    )}
-                  </td>
-                );
-              })}
-            </tr>
+      <thead>
+        <tr>
+          {columns.map((c, i) => (
+            <th
+              key={i}
+              data-col={kinds[i]}
+              data-align={kinds[i] === "num" ? "end" : undefined}
+            >
+              {c}
+            </th>
           ))}
-        </tbody>
-      </table>
-      {maxRows && rows.length > maxRows ? (
-        <div className={s.more}>… i {rows.length - maxRows} wierszy więcej</div>
-      ) : null}
-    </div>
+        </tr>
+      </thead>
+      <tbody>
+        {shown.map((r, i) => (
+          <tr key={i}>
+            {r.map((cell, j) => {
+              const alchemyId =
+                j === 0 ? alchemyByName.get(alchemyKey(cell)) : undefined;
+              const itemId = itemByName.get(normalizeName(cell)) ?? alchemyId;
+              return (
+                <td
+                  key={j}
+                  data-col={kinds[j]}
+                  data-align={kinds[j] === "num" ? "end" : undefined}
+                  data-label={columns[j] ?? ""}
+                  data-primary={j === 0 || undefined}
+                  className={j === 0 ? s.firstCol : undefined}
+                >
+                  {itemId ? (
+                    <span className={s.cellWithThumb}>
+                      {alchemyId ? (
+                        <AlchemyThumb src={imageForName(cell)} size={24} />
+                      ) : null}
+                      <EntryLink id={itemId}>{cell}</EntryLink>
+                    </span>
+                  ) : cell ? (
+                    <StatValue text={cell} />
+                  ) : (
+                    <span className={s.emptyCell}>—</span>
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </Table>
   );
 }
 
@@ -884,7 +891,10 @@ export function itemFacts(entry: ItemEntry): {
 } {
   const chips: Array<[string, string]> = [];
   const long: Array<[string, string]> = [];
-  const text = normalizeName(entry.text ?? "");
+  // Compare against the visible text: `[[ataku podstawowego|ability:x]]` → "ataku podstawowego".
+  const text = normalizeName(
+    (entry.text ?? "").replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, "$1"),
+  );
   for (const [k, v] of Object.entries(entry.fields ?? {})) {
     const value = v.trim();
     if (!value || k === "Nazwa") continue;
@@ -914,32 +924,32 @@ export function ItemStats({
   return (
     <div className={cx(s.statList, compact && s.statListInline)}>
       {chips.length ? (
-        <div className={s.pills}>
+        <ChipGroup>
           {chips.map(([k, v]) => {
             const key = normalizeName(k);
             return (
-              <span
+              <Chip
                 key={k}
-                className={s.pill}
-                data-tone={
+                size={compact ? "md" : "lg"}
+                tone={
                   key === "cena"
-                    ? "gold"
+                    ? "warning"
                     : key === "obrazenia"
                       ? "accent"
                       : undefined
                 }
+                label={
+                  <>
+                    {ITEM_ICONS[key] ?? null}
+                    {k}
+                  </>
+                }
               >
-                <span className={s.pillLabel}>
-                  {ITEM_ICONS[key] ?? null}
-                  {k}
-                </span>
-                <span className={s.pillValue}>
-                  <StatValue text={v} />
-                </span>
-              </span>
+                <StatValue text={v} />
+              </Chip>
             );
           })}
-        </div>
+        </ChipGroup>
       ) : null}
       {long.length ? (
         <dl className={s.statRows}>
