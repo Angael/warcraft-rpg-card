@@ -1,5 +1,6 @@
 import { SCHOOL_PRAWA_MIKSTUR } from "@/data/abilities/classes/schools/prawa_mikstur";
 import { SCHOOL_ZABOJSTWO } from "@/data/abilities/classes/schools/zabojstwo";
+import { LOTR_TALENT_ABILITIES } from "@/data/abilities/classes/talents/lotr";
 import { PATH_TRUCICIEL_ABILITIES } from "@/data/abilities/paths/lotr/truciciel";
 import type { ClassPathDefinition } from "@/data/paths/types";
 import { ABILITY_SCHOOL_ID, CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
@@ -91,6 +92,11 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           optionId: "truciciel-prawdziwy-alchemik",
           title: "Prawdziwy Alchemik",
           grants: {
+            // PDF p.91: Circle III of the Alchemy book + 3 PU for its content.
+            abilitySchoolCircleUnlocks: [
+              { schoolId: ABILITY_SCHOOL_ID.prawa_mikstur, circle: 3 },
+            ],
+            pointsBonuses: { alchemyRecipePu: 3 },
             abilities: [PATH_TRUCICIEL_ABILITIES.prawdziwy_alchemik],
           },
         },
@@ -156,6 +162,10 @@ export const PATH_LOTR_TRUCICIEL: ClassPathDefinition = {
           title: "Niesamowity Konsument",
           grants: {
             abilities: [PATH_TRUCICIEL_ABILITIES.niesamowity_konsument],
+            abilityOrDuplicatePu: {
+              ability: LOTR_TALENT_ABILITIES.czesty_konsument,
+              generalPu: 2,
+            },
           },
         },
       ],

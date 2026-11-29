@@ -728,7 +728,10 @@
       "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:21",
       "text": "jeśli na koniec tury władasz 6 demonami lub więcej, wszyscy wrogowie w promieniu 10 j. muszą wykonać test na [[Strach (10)|keyword:strach_x]]. Jeśli zawiodą, szansa na sukces wszystkich ich akcji zmniejszy się o 20 na 3 tury. Efekt nie kumuluje się.",
       "classPathId": "classPath:czarnoksieznik:sluzebnik_legionu",
-      "level": 21
+      "level": 21,
+      "requirements": [
+        "podścieżka „[[Potęga Archimonda|pathOption:czarnoksieznik:sluzebnik_legionu:16:potega_archimonda]]”"
+      ]
     },
     {
       "id": "pathOption:czarnoksieznik:sluzebnik_legionu:21:opt_2",
@@ -738,7 +741,10 @@
       "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:21",
       "text": "+1 Odporności na Magię",
       "classPathId": "classPath:czarnoksieznik:sluzebnik_legionu",
-      "level": 21
+      "level": 21,
+      "requirements": [
+        "podścieżka „[[Potęga Archimonda|pathOption:czarnoksieznik:sluzebnik_legionu:16:potega_archimonda]]”"
+      ]
     },
     {
       "id": "classPath:czarnoksieznik:nekrolita",
@@ -1780,7 +1786,7 @@
       "name": "Potęga Archimonda",
       "page": 153,
       "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:16",
-      "text": "zwiększasz obrażenia zadawane przez wybrany cel o 1/20 INT [Czarnoksiężnika] na okres 3 tur. Po upływie czasu, cel otrzymuje 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń. Można użyć raz na godzinę jako darmowej akcji.\n\n+3 INT, +3 STA",
+      "text": "Wszechogarniająca Moc – zwiększasz obrażenia zadawane przez wybrany cel o 1/20 INT [Czarnoksiężnika] na okres 3 tur. Po upływie czasu, cel otrzymuje 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń. Można użyć raz na godzinę jako darmowej akcji.\n\n+3 INT, +3 STA",
       "classPathId": "classPath:czarnoksieznik:sluzebnik_legionu",
       "level": 16
     },
@@ -1790,7 +1796,7 @@
       "name": "Przewrotność Kil’jaedena",
       "page": 153,
       "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:16",
-      "text": "możesz dokonać przerzutu jednego ze swoich rzutów za koszt 1d6+1 [[Szaleństwa|keyword:szalenstwo]]. Efekt można użyć 2 razy na dzień. Jeśli nie możesz już otrzymać Szaleństwa, otrzymujesz tę samą wartość obrażeń [[prawdziwych|keyword:prawdziwe]].\n\nMetoda w Szaleństwie – twoje Szaleństwo nie może przekroczyć 99 punktów. Za każde 33 punktów Szaleństwa zyskujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i +2 Energii.\n\n+2 INT, +4 CHA",
+      "text": "Mroczne Knowania – możesz dokonać przerzutu jednego ze swoich rzutów za koszt 1d6+1 [[Szaleństwa|keyword:szalenstwo]]. Efekt można użyć 2 razy na dzień. Jeśli nie możesz już otrzymać Szaleństwa, otrzymujesz tę samą wartość obrażeń [[prawdziwych|keyword:prawdziwe]].\n\nMetoda w Szaleństwie – twoje Szaleństwo nie może przekroczyć 99 punktów. Za każde 33 punktów Szaleństwa zyskujesz 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i +2 Energii.\n\n+2 INT, +4 CHA",
       "classPathId": "classPath:czarnoksieznik:sluzebnik_legionu",
       "level": 16
     },
@@ -1801,7 +1807,11 @@
       "text": "zyskujesz dostęp do wszystkich zdolności 3. Kręgu Czarnoksiężnika. Dodatkowo otrzymujesz 3 PU.",
       "page": 153,
       "level": 21,
-      "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:21"
+      "parentId": "pathLevel:czarnoksieznik:sluzebnik_legionu:21",
+      "requirements": [
+        "podścieżka „[[Przewrotność Kil’jaedena|pathOption:czarnoksieznik:sluzebnik_legionu:16:przewrotnosc_kil_jaedena]]”"
+      ],
+      "classPathId": "classPath:czarnoksieznik:sluzebnik_legionu"
     }
   ]
 }

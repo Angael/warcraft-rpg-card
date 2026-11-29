@@ -6,6 +6,7 @@ import {
   applyDerivedFields,
   withAlwaysKnownAlchemyRecipeIds,
 } from "@/domain/character/persistence";
+import { canLearnAlchemyRecipe } from "@/lib/alchemy/access";
 import type { Character } from "@/types/character";
 import type { Item } from "@/types/schemas";
 import { produce } from "immer";
@@ -59,6 +60,13 @@ export const setAlchemyRecipeKnown = (
   const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
   if (!recipe) return character;
   if (!known && recipe.puCost === 0) return character;
+  if (
+    known &&
+    !character.alchemy.knownRecipeIds.includes(recipeId) &&
+    !canLearnAlchemyRecipe(character, recipeId)
+  ) {
+    return character;
+  }
 
   const previous = character.alchemy.knownRecipeIds;
   const knownRecipeIds = withAlwaysKnownAlchemyRecipeIds(

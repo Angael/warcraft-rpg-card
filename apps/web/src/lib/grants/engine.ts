@@ -57,6 +57,8 @@ const POINTS_BONUS_KEYS = [
   "triumfBaseline",
   "preparationPoints",
   "freeBasicPu",
+  "generalPu",
+  "alchemyRecipePu",
 ] as const;
 type PointsBonusKey = (typeof POINTS_BONUS_KEYS)[number];
 const ALCHEMY_RECIPE_CIRCLES: UnifiedAlchemyRecipeCircle[] = [0, 1, 2, 3];

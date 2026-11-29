@@ -153,6 +153,8 @@ export interface AbilitySchoolEntry extends HandbookEntryBase {
   kind: "abilitySchool";
   /** Owning class id if the school belongs to a class section, else omit (advanced books). */
   classId?: string;
+  /** Book notes printed under a "KRĄG N" header (unlock rules etc.), keyed by circle number. */
+  circleNotes?: Partial<Record<"1" | "2" | "3", string>>;
 }
 
 export interface AbilityEntry extends HandbookEntryBase {

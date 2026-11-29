@@ -2,6 +2,11 @@ import { analytics } from "@/analytics";
 import { WizardStepContent } from "@/components/creation/WizardStepContent";
 import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import {
+  CLASS_STARTER_KITS,
+  type StarterKitSelections,
+  getInitialStarterKitSelections,
+} from "@/data/starting/classStarterKits";
+import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
@@ -69,6 +74,14 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const [chosenStat, setChosenStat] = useState("");
   const [chosenAbilityId, setChosenAbilityId] = useState("");
   const [advancedChoiceIdx, setAdvancedChoiceIdx] = useState(0);
+  const [includeStarterKit, setIncludeStarterKit] = useState(true);
+  const [starterKitSelections, setStarterKitSelections] =
+    useState<StarterKitSelections>({});
+  const setStarterKitSelection = useCallback(
+    (choiceId: string, optionId: string) =>
+      setStarterKitSelections((prev) => ({ ...prev, [choiceId]: optionId })),
+    [],
+  );
   // Step 4: Path
   const [selectedPath, setSelectedPath] = useState("");
 
@@ -140,7 +153,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     () =>
       getClassPathIdsForClass(selectedClass).map((classPathId) => ({
         value: classPathId,
-        label: CLASS_PATH_NAME[classPathId],
+        label: getClassPathDefinition(selectedClass, classPathId)
+          ? CLASS_PATH_NAME[classPathId]
+          : `${CLASS_PATH_NAME[classPathId]} (ręcznie)`,
       })),
     [selectedClass],
   );
@@ -166,6 +181,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     () => getClassPathDefinition(selectedClass, selectedPath),
     [selectedClass, selectedPath],
   );
+  const isSelectedPathManual =
+    selectedPath.trim() !== "" && !selectedPathDefinition;
   const hasChoiceAtLevel1 = useMemo(
     () =>
       Boolean(
@@ -183,6 +200,11 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     const abilities = getClassStarterAbilities(value);
     setChosenAbilityId(abilities.choiceGroup[0]?.id ?? "");
     setAdvancedChoiceIdx(0);
+    setStarterKitSelections(
+      getInitialStarterKitSelections(
+        isClassId(value) ? CLASS_STARTER_KITS[value] : null,
+      ),
+    );
     setSelectedPath("");
   }, []);
 
@@ -260,6 +282,11 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       classStartingData,
       classStarterAbilities,
       level1PathDecision,
+      starterKit:
+        includeStarterKit && selectedClass
+          ? CLASS_STARTER_KITS[selectedClass]
+          : null,
+      starterKitSelections,
     });
 
     // Commit to store
@@ -294,6 +321,10 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           setChosenAbilityId={setChosenAbilityId}
           advancedChoiceIdx={advancedChoiceIdx}
           setAdvancedChoiceIdx={setAdvancedChoiceIdx}
+          includeStarterKit={includeStarterKit}
+          setIncludeStarterKit={setIncludeStarterKit}
+          starterKitSelections={starterKitSelections}
+          setStarterKitSelection={setStarterKitSelection}
           handleRaceChange={handleRaceChange}
           handleClassChange={handleClassChange}
           setSelectedOrigin={setSelectedOrigin}
@@ -314,6 +345,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           showUntestedRaceAlert={showUntestedRaceAlert}
           showUntestedClassAlert={showUntestedClassAlert}
           showUntestedPathAlert={showUntestedPathAlert}
+          isSelectedPathManual={isSelectedPathManual}
           canGoNext={canGoNext}
           prevStep={prevStep}
           nextStep={nextStep}

@@ -346,6 +346,7 @@
       "kind": "table",
       "name": "Tabela Widzenia w Ciemności",
       "page": 522,
+      "pageEnd": 523,
       "text": "Istoty nie widzące w ciemnościach, standardowo widzą na odległość do 5 j. w półmroku (zależnie od różnych czynników jak jasność księżyca czy świec). W całkowitej ciemności nie widzą nic. Obiekty w ciemnościach liczą się jak posiadające [[Ukrycie|skill:ukrycie]] wobec obserwatora (i dopóki nie wyjdą z ciemności, pozostają w tym stanie).",
       "columns": [
         "Rasa",
@@ -1691,41 +1692,6 @@
         "tabela",
         "zasady",
         "efekty"
-      ]
-    },
-    {
-      "id": "table:widzenia_w_ciemnosci_dalszy_ciag",
-      "kind": "table",
-      "name": "Tabela Widzenia w Ciemności",
-      "page": 523,
-      "text": "",
-      "columns": [
-        "Rasa",
-        "Umiejętność widzenia w ciemności",
-        "Zasięg widzenia"
-      ],
-      "rows": [
-        [
-          "Vulpera",
-          "Pólmrok",
-          "10 j."
-        ],
-        [
-          "Zarodnikowce",
-          "Całkowita Ciemność",
-          "10 j."
-        ],
-        [
-          "Niffen",
-          "Brak (opierają się za to na wstrząsach gruntu i węchu)",
-          "20 j."
-        ]
-      ],
-      "aliases": [
-        "ciemność",
-        "noc",
-        "wzrok",
-        "widzenie"
       ]
     },
     {

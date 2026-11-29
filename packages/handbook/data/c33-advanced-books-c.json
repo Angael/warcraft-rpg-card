@@ -10,7 +10,6 @@
       "page": 461,
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Umożliwia naprawę uszkodzonych mechanizmów (rzut na „Majsterkowanie”, które czerpie z INT (zamiast AGY) + odpowiedni modyfikator zależny od czasu i zaawansowania uszkodzonej maszynerii).",
-      "circle": null,
       "activation": "pasywna",
       "puCost": 1
     },
@@ -62,7 +61,6 @@
       "page": 462,
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Umożliwia poszukiwanie metali (żelazo, miedź). Wykonujesz rzut na PER+20 lub STA+20 za każde 3 godzin poszukiwań i 1 Punkt Przygotowania. Za każdy stopień sukcesu znajdujesz jedną jednostkę miedzi, oraz dodatkowo 1 jednostkę żelaza za każde 2 osiągnięte stopnie sukcesu.\n\nKorzystanie z kopalni daje bonus +30 do tego testu.",
-      "circle": null,
       "activation": "pasywna",
       "puCost": 1
     },

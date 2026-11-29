@@ -19,7 +19,7 @@ Koszt: 1 Energii
 Zasięg: 10
 Szansa: pewna`,
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     pocisk_blyskawic: {
@@ -279,7 +279,7 @@ Szansa: pewne`,
       description: `Jeśli korzystasz z dwóch broni jednoręcznych, możesz kierować moc żywiołu z subtelnością niemożliwą do osiągnięcia użytkownikom broni dwuręcznej . Zadanie obrażeń wrogowi przy pomocy ataku podstawowego bronią jednoręczną [wykonany był rzut na obrażenia] generuje ładunek „Natarcia Burzy”. Kiedy masz 3 ładunki, twój kolejny atak podstawowy bronią jednoręczną który zada obrażenia, zużyje automatycznie wszystkie ładunki i sprawi, że obrażenia te będą przebijające [Błyskawica] zwiększone o 1d4-1 punktów. Atak, który zużywa zebrane ładunki „Natarcia Burzy”, sam nie generuje ładunku. Ładunki są tracone, jeśli w ciągu 30 sekund nie wykonałeś ataku podstawowego bronią jednoręczną.
 Awanse (5): Zadanie obrażeń przy użyciu ataku podstawowego bronią jednoręczną [wykonano rzut na obrażenia] skraca o 0,5 tury czas rzucania najbliższej zdolności (rzuconej w tej lub następnej turze) z Księgi Powietrza Szamana o czasie rzucania 1 tury`,
       isPassive: true,
-      puCost: 2,
+      puCost: 1,
       krag: 3,
     },
     prowadzace_wiatry: {

@@ -65,3 +65,52 @@ describe("groupLabel", () => {
 it("keyword context is its group", () => {
   expect(entryContext(index, index.byId.get("keyword:dotyk")!)).toBe("Główne");
 });
+
+describe("retired entry ids", () => {
+  it("resolve to the entry that absorbed them without duplicating it", () => {
+    const idx = buildIndex([
+      {
+        chunkId: "x",
+        pageStart: 522,
+        pageEnd: 523,
+        entries: [
+          e({
+            id: "table:widzenia_w_ciemnosci",
+            kind: "table",
+            name: "Tabela Widzenia w Ciemności",
+            page: 522,
+            pageEnd: 523,
+          }),
+        ],
+      },
+    ]);
+    expect(idx.byId.get("table:widzenia_w_ciemnosci_dalszy_ciag")?.id).toBe(
+      "table:widzenia_w_ciemnosci",
+    );
+    expect(idx.entries).toHaveLength(1);
+  });
+});
+
+it("legacy entry ids resolve to the moved entry", async () => {
+  const { readFileSync } = await import("node:fs");
+  const chunk = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../../../../packages/handbook/data/c04-races-b.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const index = buildIndex([chunk]);
+  const zandalari = index.byId.get("race:trolle_zandalari");
+  expect(zandalari?.kind).toBe("race");
+  expect(zandalari?.parentId).toBeUndefined();
+  expect(index.byId.get("origin:plemiona_trolli:trolle_zandalari")).toBe(
+    zandalari,
+  );
+  expect(index.entries.filter((e) => e === zandalari)).toHaveLength(1);
+  expect(
+    index.children.get("race:trolle_zandalari")?.map((c) => c.id),
+  ).toContain("ability:plemiona_trolli_trolle_zandalari:kraina_bogow");
+});

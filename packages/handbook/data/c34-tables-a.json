@@ -825,7 +825,7 @@
         "Cena": "20 srebra",
         "Waga": "1 j."
       },
-      "text": "Trafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza celu.",
+      "text": "Trafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza celu.\n\n2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "aliases": [
         "kusza jednoręczna",
         "broń zasięgowa dwuręczna",
@@ -849,7 +849,7 @@
         "Cena": "30 srebra",
         "Waga": "1 j."
       },
-      "text": "Trafienie strzałem podstawowym tą bronią w zakresie 5+1/2 BS, zabierze dodatkowo 1 jednostkę amunicji i zada obrażenia zwiększone o 1d4.",
+      "text": "Trafienie strzałem podstawowym tą bronią w zakresie 5+1/2 BS, zabierze dodatkowo 1 jednostkę amunicji i zada obrażenia zwiększone o 1d4.\n\n2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "aliases": [
         "broń palna jednoręczna",
         "broń zasięgowa dwuręczna",
@@ -873,7 +873,7 @@
         "Cena": "50 srebra",
         "Waga": "0,5 j."
       },
-      "text": "Szansa na trafienie strzału podstawowego różdżką jest zwiększona o 1/5 twoich Umiejętności Magicznych (UM). Korzystać z różdżek mogą tylko istoty posiadające odpowiednią zdolność pasywną.",
+      "text": "Szansa na trafienie strzału podstawowego różdżką jest zwiększona o 1/5 twoich Umiejętności Magicznych (UM). Korzystać z różdżek mogą tylko istoty posiadające odpowiednią zdolność pasywną.\n\n2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "aliases": [
         "różdżka",
         "broń zasięgowa dwuręczna",
@@ -888,7 +888,7 @@
       "kind": "table",
       "name": "Bronie Zasięgowa Dwuręczna (2)",
       "page": 489,
-      "text": "",
+      "text": "2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "columns": [
         "Nazwa",
         "Obrażenia",
@@ -942,7 +942,7 @@
         "Cena": "20 srebra",
         "Waga": "1,5 j."
       },
-      "text": "Strzał oddany z [[Ukrycia|skill:ukrycie]] nie zawsze powoduje twoje wyjście z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w Ukryciu.",
+      "text": "Strzał oddany z [[Ukrycia|skill:ukrycie]] nie zawsze powoduje twoje wyjście z tego stanu. Wykonujesz darmowy test: Ukrycie-10. Jeśli go zdasz, pozostajesz w Ukryciu.\n\n2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "aliases": [
         "łuk",
         "broń zasięgowa dwuręczna",
@@ -966,7 +966,7 @@
         "Cena": "30 srebra",
         "Waga": "2 j."
       },
-      "text": "Trafienie strzałem podstawowym tą bronią z 3 stopniami sukcesu zapewnia penetrację 2 punktów Pancerza celu.",
+      "text": "Trafienie strzałem podstawowym tą bronią z 3 stopniami sukcesu zapewnia penetrację 2 punktów Pancerza celu.\n\n2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "aliases": [
         "kusza",
         "broń zasięgowa dwuręczna",
@@ -990,7 +990,7 @@
         "Cena": "45 srebra",
         "Waga": "2 j."
       },
-      "text": "Trafienie strzałem podstawowym w zakresie 5+1/2 BS, zabierze dodatkowo 2 jednostki amunicji i zada obrażenia zwiększone o 1d6.",
+      "text": "Trafienie strzałem podstawowym w zakresie 5+1/2 BS, zabierze dodatkowo 2 jednostki amunicji i zada obrażenia zwiększone o 1d6.\n\n2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "aliases": [
         "broń palna dwuręczna",
         "broń zasięgowa dwuręczna",
@@ -2077,7 +2077,7 @@
       "id": "item:antalek_gorzelnika",
       "kind": "item",
       "name": "Antałek Gorzelnika",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2099,7 +2099,7 @@
       "id": "item:1_litr_sikacza_do_antalka",
       "kind": "item",
       "name": "1 litr „sikacza” do Antałka",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2121,7 +2121,7 @@
       "id": "item:luneta",
       "kind": "item",
       "name": "Luneta",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2143,7 +2143,7 @@
       "id": "item:bandaze",
       "kind": "item",
       "name": "Bandaże",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2165,7 +2165,7 @@
       "id": "item:wytrych",
       "kind": "item",
       "name": "Wytrych",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2187,7 +2187,7 @@
       "id": "item:zestaw_do_makijazu",
       "kind": "item",
       "name": "Zestaw do makijażu",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2209,7 +2209,7 @@
       "id": "item:zestaw_wspinaczkowy",
       "kind": "item",
       "name": "Zestaw wspinaczkowy",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2231,7 +2231,7 @@
       "id": "item:zestaw_do_pisania",
       "kind": "item",
       "name": "Zestaw do pisania",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2253,7 +2253,7 @@
       "id": "item:spiwor",
       "kind": "item",
       "name": "Śpiwór",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2275,7 +2275,7 @@
       "id": "item:namiot",
       "kind": "item",
       "name": "Namiot",
-      "page": 490,
+      "page": 491,
       "parentId": "table:artykuly_niebitewne",
       "category": "ekwipunek",
       "fields": {
@@ -2530,7 +2530,7 @@
       "id": "item:ser",
       "kind": "item",
       "name": "Ser",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2553,7 +2553,7 @@
       "id": "item:miod",
       "kind": "item",
       "name": "Miód",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2576,7 +2576,7 @@
       "id": "item:warzywa_owoce",
       "kind": "item",
       "name": "Warzywa/Owoce",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2599,7 +2599,7 @@
       "id": "item:czekolada",
       "kind": "item",
       "name": "Czekolada",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2622,7 +2622,7 @@
       "id": "item:1_porcja_surowego_miesa",
       "kind": "item",
       "name": "1 porcja surowego mięsa",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2645,7 +2645,7 @@
       "id": "item:porcja_pokarmu_dla_zwierzecego_towarzysza",
       "kind": "item",
       "name": "Porcja pokarmu dla Zwierzęcego Towarzysza",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2668,7 +2668,7 @@
       "id": "item:butelka_piwa",
       "kind": "item",
       "name": "Butelka piwa",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2691,7 +2691,7 @@
       "id": "item:butelka_wina",
       "kind": "item",
       "name": "Butelka wina",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2714,7 +2714,7 @@
       "id": "item:butelka_destylatu",
       "kind": "item",
       "name": "Butelka destylatu",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2737,7 +2737,7 @@
       "id": "item:antalek_gorzelnika_2",
       "kind": "item",
       "name": "Antałek Gorzelnika",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -2760,7 +2760,7 @@
       "id": "item:1_litr_sikacza_do_antalka_2",
       "kind": "item",
       "name": "1 litr „sikacza” do Antałka",
-      "page": 491,
+      "page": 492,
       "parentId": "table:artykuly_spozywcze",
       "category": "żywność",
       "fields": {
@@ -3232,7 +3232,7 @@
       "id": "item:1x_platki_marzen",
       "kind": "item",
       "name": "1x Płatki Marzeń",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3254,7 +3254,7 @@
       "id": "item:1x_felwzrost",
       "kind": "item",
       "name": "1x Felwzrost",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3276,7 +3276,7 @@
       "id": "item:1x_krew_krolow",
       "kind": "item",
       "name": "1x Krew Królów",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3298,7 +3298,7 @@
       "id": "item:1x_sloneczna_trawa",
       "kind": "item",
       "name": "1x Słoneczna Trawa",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3320,7 +3320,7 @@
       "id": "item:1x_lisi_kwiat",
       "kind": "item",
       "name": "1x Lisi Kwiat",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3342,7 +3342,7 @@
       "id": "item:1x_zloty_kolec",
       "kind": "item",
       "name": "1x Złoty Kolec",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3364,7 +3364,7 @@
       "id": "item:1x_czubek_lodowy",
       "kind": "item",
       "name": "1x Czubek Lodowy",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3386,7 +3386,7 @@
       "id": "item:1x_ognik_kwiecisty",
       "kind": "item",
       "name": "1x Ognik Kwiecisty",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3408,7 +3408,7 @@
       "id": "item:1x_fioletowy_lotos",
       "kind": "item",
       "name": "1x Fioletowy Lotos",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3430,7 +3430,7 @@
       "id": "item:1x_duchowy_grzyb",
       "kind": "item",
       "name": "1x Duchowy Grzyb",
-      "page": 492,
+      "page": 493,
       "parentId": "table:materialy",
       "category": "materiał",
       "fields": {
@@ -3764,19 +3764,19 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Postać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona. Postać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu. Postać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu zwiększone o 2. Musi wykonać darmowy test na „Wytrzymałość”, lub zostanie Ogłuszona na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."
         ],
         [
           "96-97",
-          ""
+          "Postać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona."
         ],
         [
           "98-99",
-          ""
+          "Postać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu."
         ],
         [
           "100",
-          ""
+          "Postać sama rani się swoją bronią. Zadaje ona sobie obrażenia od swojego ciosu zwiększone o 2. Musi wykonać darmowy test na „Wytrzymałość”, lub zostanie Ogłuszona na 1 turę."
         ]
       ],
       "aliases": [
@@ -3800,19 +3800,19 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Postać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela w swoją część ciała i sam otrzymuje obrażenia. Próbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela on sobie w nogę i sam otrzymuje obrażenia. Siła strzału powoduje, że broń uderza strzelającego w głowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."
         ],
         [
           "96-97",
-          ""
+          "Postać upuszcza broń. Podniesienie jej zajmuje 0,5 tury. Jeśli postać nie posiada broni, zostaje Powalona."
         ],
         [
           "98-99",
-          ""
+          "Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela w swoją część ciała i sam otrzymuje obrażenia."
         ],
         [
           "100",
-          ""
+          "Próbując użyć broni, Bohater traci kontrolę nad siłą strzału. Postać strzela w najbliższego od pierwotnego celu strzału sojusznika. Jeśli w zasięgu strzału Bohatera nie ma żadnych sojuszników, przyjmujemy, że strzela on sobie w nogę i sam otrzymuje obrażenia. Siła strzału powoduje, że broń uderza strzelającego w głowę. Musi zdać darmowy test na „Wytrzymałość” lub zostanie Ogłuszony na 1 turę."
         ]
       ],
       "aliases": [
@@ -3836,19 +3836,19 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Postać otrzymuje również obrażenia prawdziwe o wartości 1d4+1 (związane z utratą kontroli nad niebezpieczną Energią). Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d8+2/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."
         ],
         [
           "96-97",
-          ""
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Postać otrzymuje również obrażenia prawdziwe o wartości 1d4+1 (związane z utratą kontroli nad niebezpieczną Energią)."
         ],
         [
           "98-99",
-          ""
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią)."
         ],
         [
           "100",
-          ""
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater otrzymuje obrażenia prawdziwe o wartości 1d8+2/5 poziomu (związane z utratą kontroli nad niebezpieczną Energią). Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
         ]
       ],
       "aliases": [
@@ -3872,19 +3872,19 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Bohater zużywa wszystkie punkty Energii. Szansa na jego kolejną akcję zmniejsza się o 20. Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Szansa na jego kolejną akcję zmniejsza się o 20. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1. Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."
         ],
         [
           "96-97",
-          ""
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności."
         ],
         [
           "98-99",
-          ""
+          "Bohater zużywa wszystkie punkty Energii. Szansa na jego kolejną akcję zmniejsza się o 20."
         ],
         [
           "100",
-          ""
+          "Bohater zużywa wszystkie punkty Energii, których wymaga użycie zdolności. Szansa na jego kolejną akcję zmniejsza się o 20. Bohater otrzymuje obrażenia prawdziwe o wartości 1d6+1. Musi zdać darmowy test na „Koncentrację” lub zostanie ogłuszony na 1 turę."
         ]
       ],
       "aliases": [
@@ -3907,19 +3907,19 @@
       "rows": [
         [
           "92-95",
-          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów. Pewne niepowodzenie. Obrażenia od akcji wywołującej tę reakcję są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Pewne niepowodzenie. Wszelkie obrażenia jakie postać otrzymuje do początku swojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Pewne niepowodzenie. Obrażenia jakie otrzymujesz do początku twojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Musisz zdać darmowy test na „Koncentrację”/„Wytrzymałość” lub zostaniesz ogłuszony na 1 turę."
+          "Pewne niepowodzenie. Brak dodatkowych negatywnych efektów."
         ],
         [
           "96-97",
-          ""
+          "Pewne niepowodzenie. Obrażenia od akcji wywołującej tę reakcję są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]."
         ],
         [
           "98-99",
-          ""
+          "Pewne niepowodzenie. Wszelkie obrażenia jakie postać otrzymuje do początku swojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]."
         ],
         [
           "100",
-          ""
+          "Pewne niepowodzenie. Obrażenia jakie otrzymujesz do początku twojej następnej tury są zwiększone do 150% [może się kumulować z obrażeniami krytycznymi trafień]. Musisz zdać darmowy test na „Koncentrację”/„Wytrzymałość” lub zostaniesz ogłuszony na 1 turę."
         ]
       ],
       "aliases": [

@@ -63,6 +63,9 @@ export interface UnifiedPointsBonuses {
   triumfBaseline?: number;
   preparationPoints?: number;
   freeBasicPu?: number;
+  generalPu?: number;
+  // PU usable only for Alchemy book (prawa_mikstur) recipes.
+  alchemyRecipePu?: number;
 }
 
 export interface UnifiedResourceMaxBonuses {
@@ -119,7 +122,11 @@ export interface GrantLedger {
   >;
   armorBonuses: SourceValueMap;
   pointsBonuses: SourceNumericLedger<
-    "triumfBaseline" | "preparationPoints" | "freeBasicPu"
+    | "triumfBaseline"
+    | "preparationPoints"
+    | "freeBasicPu"
+    | "generalPu"
+    | "alchemyRecipePu"
   >;
   // Why: abilities can be both bought and granted by multiple sources; this
   // tracks ownership to preserve/refund correctly on source changes.

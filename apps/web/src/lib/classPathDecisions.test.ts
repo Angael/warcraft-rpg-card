@@ -1,9 +1,17 @@
 import { SCHOOL_OREZ } from "@/data/abilities/classes/schools/orez";
 import { SCHOOL_PRAWA_MIKSTUR } from "@/data/abilities/classes/schools/prawa_mikstur";
 import { SCHOOL_ZABOJSTWO } from "@/data/abilities/classes/schools/zabojstwo";
+import { LOTR_TALENT_ABILITIES } from "@/data/abilities/classes/talents/lotr";
+import { PATH_TRUCICIEL_ABILITIES } from "@/data/abilities/paths/lotr/truciciel";
 import { PATH_GLADIATOR_ABILITIES } from "@/data/abilities/paths/wojownik/gladiator";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getClassAbilityBook } from "@/lib/classAbilityBook";
+import { calculatePuPools } from "@/lib/puSpending";
+import {
+  applyTalentDecisionSelection,
+  getTalentDecisionForTier,
+} from "@/lib/talentDecisions";
+import type { Character } from "@/types/character";
 import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import { ABILITY_SCHOOL_ID, CLASS_PATH_ID } from "@/types/enums";
@@ -45,6 +53,68 @@ const createDecision = (
 };
 
 describe("classPathDecisions", () => {
+  const trucicielL21Base = (): Character => ({
+    ...createDefaultCharacter(),
+    classId: CLASS_ID.lotr,
+    pathId: CLASS_PATH_ID.lotr_truciciel,
+    experience: { ...createDefaultCharacter().experience, level: 21 },
+  });
+  const konsumentId = LOTR_TALENT_ABILITIES.czesty_konsument.id;
+  const pickKonsument = (character: Character) =>
+    applyPathDecisionSelection(
+      character,
+      createDecision(CLASS_ID.lotr, CLASS_PATH_ID.lotr_truciciel, 21),
+      ["truciciel-niesamowity-konsument"],
+    );
+
+  it("Truciciel L21 Niesamowity Konsument grants Częsty Konsument when not owned", () => {
+    const updated = pickKonsument(trucicielL21Base());
+    const ids = updated.abilities.abilities.map((entry) => entry.abilityId);
+    expect(ids).toContain(konsumentId);
+    expect(ids).toContain(PATH_TRUCICIEL_ABILITIES.niesamowity_konsument.id);
+    expect(calculatePuPools(updated).general.total).toBe(
+      calculatePuPools(trucicielL21Base()).general.total,
+    );
+  });
+
+  it("Truciciel L21 Niesamowity Konsument gives +2 PU when talent already owned, and rolls back", () => {
+    const base = trucicielL21Base();
+    const withTalent = applyTalentDecisionSelection(
+      base,
+      {
+        decisionId: `${CLASS_ID.lotr}::talent::5`,
+        classId: CLASS_ID.lotr,
+        tier: 5,
+        chooseCount: 1,
+        options: getTalentDecisionForTier(CLASS_ID.lotr, 5)?.options ?? [],
+      },
+      "czesty_konsument",
+    );
+    expect(
+      withTalent.grantLedger.abilityOwnershipById[konsumentId],
+    ).toBeTruthy();
+    const updated = pickKonsument(withTalent);
+    expect(calculatePuPools(updated).general.total).toBe(
+      calculatePuPools(withTalent).general.total + 2,
+    );
+    expect(calculatePuPools(updated).basic.total).toBe(
+      calculatePuPools(withTalent).basic.total,
+    );
+    expect(
+      updated.grantLedger.abilityOwnershipById[konsumentId]?.grantedBySourceIds,
+    ).toHaveLength(1);
+
+    const record = updated.pathDecisionHistory.at(-1);
+    if (!record) throw new Error("missing record");
+    const rolledBack = rollbackPathDecisionRecord(updated, record);
+    expect(calculatePuPools(rolledBack).general.total).toBe(
+      calculatePuPools(withTalent).general.total,
+    );
+    expect(
+      rolledBack.grantLedger.abilityOwnershipById[konsumentId],
+    ).toBeTruthy();
+  });
+
   it("applies selector-based and direct bonuses for Gladiator level 11", () => {
     const base = {
       ...createDefaultCharacter(),

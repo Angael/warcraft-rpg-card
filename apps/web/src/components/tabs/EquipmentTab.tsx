@@ -1,6 +1,7 @@
 import { ArmorTable } from "@/components/ArmorTable";
 import { ItemsTable } from "@/components/ItemsTable";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
+import { calculateAlchemyStockWeight } from "@/lib/alchemy/engine";
 import {
   calculateEncumbrance,
   sumInventoryWeightsFromNotes,
@@ -20,6 +21,7 @@ export function EquipmentTab() {
     (state) => state.character.equipment.inventoryNotes,
   );
   const weapons = useCharacterStore((state) => state.character.weapons);
+  const alchemy = useCharacterStore((state) => state.character.alchemy);
   const size = useCharacterStore(
     (state) => state.character.physicalAttributes.size,
   );
@@ -42,7 +44,9 @@ export function EquipmentTab() {
       weapons.reduce((sum, weapon) => sum + weapon.weight * weapon.count, 0) *
         10,
     ) / 10;
-  const currentLoad = Math.round((notesLoad + weaponsLoad) * 10) / 10;
+  const alchemyLoad = calculateAlchemyStockWeight(alchemy);
+  const currentLoad =
+    Math.round((notesLoad + weaponsLoad + alchemyLoad) * 10) / 10;
 
   const openCurrencyModal = () => {
     setAddedGold(0);

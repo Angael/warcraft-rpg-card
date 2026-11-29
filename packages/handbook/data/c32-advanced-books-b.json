@@ -74,7 +74,7 @@
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "większa klątwa, [[osłona|keyword:oslona]]",
+        "Typ": "większa klątwa, osłona",
         "Koszt": "2 SP",
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
@@ -87,7 +87,7 @@
       "name": "Umowa: Obietnica Mniejszej Ochrony",
       "page": 438,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „Mniejsze Nieczyste Uzdrowienie”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.",
+      "text": "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „[[Mniejsze Nieczyste Uzdrowienie|ability:ksiega_paktow:umowa_obietnica_mniejszej_ochrony_2]]”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -101,10 +101,10 @@
     {
       "id": "ability:ksiega_paktow:umowa_obietnica_mniejszej_ochrony_2",
       "kind": "ability",
-      "name": "Umowa: Obietnica Mniejszej Ochrony",
+      "name": "Mniejsze Nieczyste Uzdrowienie",
       "page": 438,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym „Umowa: Obietnica Mniejszej Ochrony (aktywna)”.",
+      "text": "Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym „[[Umowa: Obietnica Mniejszej Ochrony|ability:ksiega_paktow:umowa_obietnica_mniejszej_ochrony]]”.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
@@ -210,6 +210,7 @@
       "text": "Istota która podpisała Umowę dzięki mocy Pracodawcy nagina prawa życia i śmierci. Istota po zawarciu paktu pada nieprzytomna dopiero posiadając –(1/2 poziomu) punktów Życia. Istota przestaje się starzeć i nie może umrzeć z przyczyn naturalnych. Umiera dopiero od obrażeń równych dwukrotności swojego maksymalnego Życia.",
       "activation": "aktywna",
       "circle": 3,
+      "puCost": 2,
       "fields": {
         "Typ": "większa klątwa",
         "Koszt": "8 SP, 4 maksymalnego zdrowia Prawnika bądź życie innej, inteligentnej osoby posiadającej duszę",
@@ -227,6 +228,7 @@
       "text": "Istota która podpisała Umowę otrzymuje szansę, że los uśmiechnie się do niej bardziej niż zwykle. Kiedy wykonasz rzut na sukces, możesz wybrać by obniżyć wartość rzutu o 10. Efekt może wywołać trafienie krytyczne; może zanegować efekty krytycznej porażki. Efektu można użyć maksymalnie 3 razy, maksymalnie w ciągu kolejnych 24 godzin.",
       "activation": "aktywna",
       "circle": 3,
+      "puCost": 1,
       "fields": {
         "Typ": "większa klątwa",
         "Koszt": "3 SP",
@@ -241,9 +243,10 @@
       "name": "Umowa: Obietnica Ochrony",
       "page": 440,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „Mniejsze Nieczyste Uzdrowienie” (patrz „Umowa: Mniejsza Obietnica Ochrony), lub „Nieczyste Uzdrowienie”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.",
+      "text": "Istota podpisuje Umowę, na mocy której Prawnik zobowiązuje się bronić jej i zaleczać jej rany. W czasie trwania Umowy, Czarnoksiężnik może rzucać na tą istotę „[[Mniejsze Nieczyste Uzdrowienie|ability:ksiega_paktow:umowa_obietnica_mniejszej_ochrony_2]]”, lub „[[Nieczyste Uzdrowienie|ability:ksiega_paktow:umowa_obietnica_ochrony_2]]”. Czarnoksiężnik zobowiązuje się utrzymywać się wartość Życia swego interesanta na jak najwyższym poziomie i postępować najlepiej jak potrafi, by ten uniknął śmierci.",
       "activation": "aktywna",
       "circle": 3,
+      "puCost": 1,
       "fields": {
         "Typ": "większa klątwa",
         "Koszt": "3 SP",
@@ -255,10 +258,10 @@
     {
       "id": "ability:ksiega_paktow:umowa_obietnica_ochrony_2",
       "kind": "ability",
-      "name": "Umowa: Obietnica Ochrony",
+      "name": "Nieczyste Uzdrowienie",
       "page": 440,
       "parentId": "abilitySchool:ksiega_paktow",
-      "text": "Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym „Umowa: Obietnica Ochrony (aktywna)”.",
+      "text": "Uzdrawiasz cel w zasięgu korzystając ze swojej Energii i siły życiowej. Można użyć jedynie na celu objętym „[[Umowa: Obietnica Ochrony|ability:ksiega_paktow:umowa_obietnica_ochrony]]”.",
       "activation": "aktywna",
       "circle": 3,
       "fields": {
@@ -279,6 +282,7 @@
       "text": "Istota która podpisała Umowę staje się awatarem Pracodawcy. Wszystkie obrażenia zadawane przez istotę wzrastają o 1, jej maksymalna Energia wzrasta o 5, szansa na trafienie krytyczne wzrasta o 2, a szansa na trafienie istot przywołanych przez istotę podpisującą umowę o 5. Może otrzymać dodatkowe cechy i elementy wyglądu, zależnie od Patrona. Po upływie 24 godzin, Patron opuszcza ciało istoty, żywiąc się na stałe Życiem istoty.",
       "activation": "aktywna",
       "circle": 3,
+      "puCost": 1,
       "fields": {
         "Typ": "większa klątwa",
         "Koszt": "5 SP, 2 maksymalnego Życia istoty (po 24 godzinach)",
@@ -300,7 +304,7 @@
       "name": "Wywyższenie Konstelara",
       "page": 441,
       "parentId": "abilitySchool:ksiega_kosmosu",
-      "text": "Twoje ciało staje się złożone jedynie z Mocy Tajemnej. Od tej pory nie masz wartości Punktów Życia; za każdym razem, kiedy otrzymujesz obrażenia, zmniejszają one twoją wartość Punktów Energii. Zyskujesz nowy wzór na Energię, który równy jest: 𝐩𝐨𝐳𝐢𝐨𝐦 𝐱 (𝐒𝐏𝐓+𝐒𝐓𝐀) 1/5 STA + 1/5 SPT + + 10 (mały) lub 12 (średni) lub 14 (duży). 𝟐𝟎 Wszystkie zdolności i efekty, które przywracają punkty Życia, zamiast tego przywracają Ci Energię, jednak jedynie 50% wartości (jeśli efekt przywróciłby Ci 12 Życia, przywróci zamiast tego 6 Energii, minimum 1). Nie musisz (i nie możesz) jeść, pić, spać ani oddychać. Ilekroć umrzesz na Planie Rzeczywistym, twoja esencja wraca do Wymiaru Porządku, skąd może zostać przywołana (1 Punkt Przygotowania, 30 minut czasu) przez Przyjazną Ci postać z Sztuką Magiczną na poziomie 3 (możesz odmówić przywołania). Masz możliwość iluzorycznego zachowania swojej pierwotnej formy organicznej – wejście lub wyjście z formy organicznej zajmuje 0,5 tury. Będąc w formie organicznej, szanse wszystkich akcji oraz reakcji są zmniejszone o 10. Iluzję wyczuć mogą jedynie istoty posiadające „Wyczucie Aury (3)”, zdając specjalny rzut przeciwstawny przeciw Ukryciu + 20 postaci konstelara.",
+      "text": "Twoje ciało staje się złożone jedynie z Mocy Tajemnej. Od tej pory nie masz wartości Punktów Życia; za każdym razem, kiedy otrzymujesz obrażenia, zmniejszają one twoją wartość Punktów Energii. Zyskujesz nowy wzór na Energię, który równy jest: 1/5 STA + 1/5 SPT + (poziom x (SPT + STA)) / 20 + 10 (mały) lub 12 (średni) lub 14 (duży). Wszystkie zdolności i efekty, które przywracają punkty Życia, zamiast tego przywracają Ci Energię, jednak jedynie 50% wartości (jeśli efekt przywróciłby Ci 12 Życia, przywróci zamiast tego 6 Energii, minimum 1). Nie musisz (i nie możesz) jeść, pić, spać ani oddychać. Ilekroć umrzesz na Planie Rzeczywistym, twoja esencja wraca do Wymiaru Porządku, skąd może zostać przywołana (1 Punkt Przygotowania, 30 minut czasu) przez Przyjazną Ci postać z Sztuką Magiczną na poziomie 3 (możesz odmówić przywołania). Masz możliwość iluzorycznego zachowania swojej pierwotnej formy organicznej – wejście lub wyjście z formy organicznej zajmuje 0,5 tury. Będąc w formie organicznej, szanse wszystkich akcji oraz reakcji są zmniejszone o 10. Iluzję wyczuć mogą jedynie istoty posiadające „Wyczucie Aury (3)”, zdając specjalny rzut przeciwstawny przeciw Ukryciu + 20 postaci konstelara.",
       "activation": "pasywna",
       "circle": 1
     },
@@ -416,7 +420,7 @@
       "text": "Zbierasz energię kosmosu, by imitować wybuch gwiazdy. Zdolność po użyciu posiada 3 etapy: po użyciu, zadajesz natychmiastowe obrażenia prawdziwe na obszarze rozbłysku. Następnie, do swojej kolejnej tury pokrywasz się oślepiającym światłem dającym Ochronę (10). Na początku kolejnej tury, znikasz, niczym upadła gwiazda – możesz wykonać darmowy test na „Ukrycie”, nawet na otwartym terenie (Ukrycie magiczne, trwa maksymalnie 5 tur/30 sekund).",
       "activation": "aktywna",
       "circle": 3,
-      "puCost": 1,
+      "puCost": 3,
       "fields": {
         "Typ": "natychmiastowe, rozbłysk, ochrona (10)",
         "Obrażenia": "1d8+1/10 INT [Magia Tajemna]",
@@ -425,7 +429,7 @@
         "Szansa": "UM-5"
       },
       "requirements": [
-        "jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o"
+        "jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU"
       ]
     },
     {
@@ -1727,6 +1731,7 @@
       "name": "Witalność Moczarów",
       "page": 445,
       "parentId": "abilitySchool:ksiega_moczarow",
+      "circle": 1,
       "text": "### Pasywna\nkiedy używasz Punktu Przeznaczenia, by przerzucić wynik testu na „Wytrzymałość”, wykonujesz 2 rzuty i wybierasz korzystniejszy wynik.\n\n### Aktywna\nWzywasz moc Moczarów i otaczasz się osłoną, która utrzymuje się przez maksymalnie 3 tury. (licząc od kolejnej tury rzucającego, do końca ostatniej tury).",
       "activation": "pasywna/aktywna",
       "fields": {
@@ -1743,6 +1748,7 @@
       "name": "Większy, bo na bagiennym nawozie",
       "page": 447,
       "parentId": "abilitySchool:ksiega_moczarow",
+      "circle": 2,
       "text": "### Pasywna\nŻywiołak Moczarów staje się istotą dużą. Jego maksymalne Życie wzrasta o +5.\n\n### Aktywna\nPrzywracasz Życie swojemu Żywiołakowi Moczarów. Liczy się jako akcja typu „Inne” względem użycia akcji w turze (dla tabeli Pecha nadal liczy się jako natychmiastowe). Liczy się jako akcja darmowa, jeśli zarówno wartość Życia Żywiołaka jak i Twoja są obecnie poniżej 1/2 wartości maksymalnej.",
       "activation": "pasywna/aktywna",
       "requirements": [

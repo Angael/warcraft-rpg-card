@@ -453,6 +453,10 @@ function ChildSections({
           key: `ability-${circle}`,
           kind,
           title: circle ? `Krąg ${roman(circle)}` : sectionTitle(entry, kind),
+          note:
+            entry.kind === "abilitySchool" && circle
+              ? entry.circleNotes?.[String(circle) as "1" | "2" | "3"]
+              : undefined,
           list: items,
         });
     }

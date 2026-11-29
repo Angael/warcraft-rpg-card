@@ -106,6 +106,7 @@ export const buildUnifiedEffectsFromOptionGrants = (
   character: Character,
   grants: UnifiedOptionGrantInput,
   selectedParameters: Record<string, string> = {},
+  keepOverlappingSkillGrants = false,
 ): UnifiedGrantEffects => {
   const effects: UnifiedGrantEffects = {
     statBonuses: {},
@@ -141,7 +142,11 @@ export const buildUnifiedEffectsFromOptionGrants = (
     if (!reference) continue;
     const normalizedRank = clampSkillRank(reference, grant.rank);
     const previousRank = character.skills[skillKey]?.rank ?? 0;
-    if (normalizedRank <= previousRank) continue;
+    if (
+      normalizedRank <= 0 ||
+      (!keepOverlappingSkillGrants && normalizedRank <= previousRank)
+    )
+      continue;
     effects.skillRanks?.push({
       skillKey,
       rank: normalizedRank,

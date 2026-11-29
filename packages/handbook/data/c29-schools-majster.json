@@ -10,7 +10,10 @@
       "page": 384,
       "parentId": "class:majster",
       "text": "",
-      "classId": "class:majster"
+      "classId": "class:majster",
+      "circleNotes": {
+        "3": "Dostęp do zdolności tego kręgu nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne dla każdego Majstra po osiągnięciu poziomu 15-tego."
+      }
     },
     {
       "id": "ability:inzynieria_ogolna:zawodowy_inzynier",
@@ -58,8 +61,8 @@
       "name": "Naprawa Metalu",
       "page": 385,
       "parentId": "abilitySchool:inzynieria_ogolna",
-      "text": "Majster przeprowadza szybką konserwację i [[wzmocnienie|keyword:wzmocnienie]] metalowych i technologicznych elementów celu. Na 1+1/20 INT tur pancerz celu wzrasta o +1. Aby użyć na postaci, musi ona mieć elementy metalowe lub przynajmniej 1 element pancerza lekkiego/płytowego. Jeśli cel jest konstruktem, pojazdem lub konstrukcją, zostaje ona dodatkowo uzdrowiona o 2d4+1/15 INT.\n\nKRĄG II",
-      "circle": 3,
+      "text": "Majster przeprowadza szybką konserwację i [[wzmocnienie|keyword:wzmocnienie]] metalowych i technologicznych elementów celu. Na 1+1/20 INT tur pancerz celu wzrasta o +1. Aby użyć na postaci, musi ona mieć elementy metalowe lub przynajmniej 1 element pancerza lekkiego/płytowego. Jeśli cel jest konstruktem, pojazdem lub konstrukcją, zostaje ona dodatkowo uzdrowiona o 2d4+1/15 INT.",
+      "circle": 1,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe",
@@ -76,7 +79,7 @@
       "page": 385,
       "parentId": "abilitySchool:inzynieria_ogolna",
       "text": "Po zakończonej walce postać ma możliwość przeszukać pole bitwy w poszukiwaniu pozostałości po użytym przez siebie sprzęcie. Postać musi poświęcić na powyższe czynności przynajmniej 5 minut. Za każdy użyty przez siebie w czasie walki przedmiot zużywalny z Księgi Technologii postać wykonuje rzut d100 – jeśli wyrzuci wartość w zakresie 5+1/20 INT, generuje ona 1 punkt Złomu.",
-      "circle": 3,
+      "circle": 2,
       "activation": "pasywna",
       "requirements": [
         "umiejętność Przeszukiwanie (3); INT>/= 40"
@@ -89,12 +92,9 @@
       "name": "Mecha-Zwierzak",
       "page": 385,
       "parentId": "abilitySchool:inzynieria_ogolna",
-      "text": "Postać tworzy małego, robotycznego towarzysza, którym możesz sterować i wydawać mu polecenia. Może samodzielnie chodzić i pływać, ale nie latać. Mecha-Zwierzak ma 15 punktów Życia, 3 punkty Pancerza i ma rozmiar „mały”. Zwierzak ma możliwość podstawowego zrozumienia komend, ale nie jest w stanie mówić – może jedynie potwierdzać, lub zaprzeczać na zadane pytania. Niepowodzenie w rzucie tworzy Mechazwierzaka, jednak ma on wbudowaną wadę sprzętową (ocenia Mistrz Gry). Mecha-zwierzak dezaktywuje się po 24 godzinach, chyba, że zostanie zasilony – kosztem 1 Złomu i 5 minut czasu.\n\nKRĄG III",
-      "circle": 3,
+      "text": "Postać tworzy małego, robotycznego towarzysza, którym możesz sterować i wydawać mu polecenia. Może samodzielnie chodzić i pływać, ale nie latać. Mecha-Zwierzak ma 15 punktów Życia, 3 punkty Pancerza i ma rozmiar „mały”. Zwierzak ma możliwość podstawowego zrozumienia komend, ale nie jest w stanie mówić – może jedynie potwierdzać, lub zaprzeczać na zadane pytania. Niepowodzenie w rzucie tworzy Mechazwierzaka, jednak ma on wbudowaną wadę sprzętową (ocenia Mistrz Gry). Mecha-zwierzak dezaktywuje się po 24 godzinach, chyba, że zostanie zasilony – kosztem 1 Złomu i 5 minut czasu.",
+      "circle": 2,
       "activation": "aktywna",
-      "requirements": [
-        "dostęp do zdolności tego kręgu nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one\ndostępne dla każdego Majstra po osiągnięciu poziomu 15-tego"
-      ],
       "fields": {
         "Typ": "przywołanie",
         "Czas rzucania": "60-1/2 INT minut",
@@ -820,7 +820,7 @@
       "page": 395,
       "parentId": "abilitySchool:fortyfikacja",
       "text": "Postać wyprowadza dokładne [[uderzenie|keyword:uderzenie]] we wroga w zwarciu. Obrażenia zdolności rosną o +1 za każdy nadliczbowy stopień sukcesu osiągnięty w rzucie na szansę zdolności.",
-      "circle": 2,
+      "circle": 1,
       "activation": "aktywna",
       "fields": {
         "Typ": "uderzenie",
@@ -837,7 +837,7 @@
       "page": 395,
       "parentId": "abilitySchool:fortyfikacja",
       "text": "Umożliwia postaci prawidłowe korzystanie z tarczy.",
-      "circle": 2,
+      "circle": 1,
       "activation": "pasywna"
     },
     {
@@ -847,7 +847,7 @@
       "page": 395,
       "parentId": "abilitySchool:fortyfikacja",
       "text": "Postać otacza się aurą technologicznego pola, które sprawia, że wrogowie będą preferować ją za cel swoich ataków. Każda istota w zasięgu w momencie użycia zostaje sprowokowana. Efekt aktywuje się dodatkowo na początku kolejnej tury Majstra.",
-      "circle": 2,
+      "circle": 1,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, prowokacja (1), efekt powtórny (1)",
@@ -864,7 +864,7 @@
       "page": 395,
       "parentId": "abilitySchool:fortyfikacja",
       "text": "Postać rozstawia maszynę, która wzmacnia możliwości defensywne sojuszników w zasięgu (włączając Majstra). Mechanizm ma 20 punktów Życia, 4 punkty Pancerza i ma rozmiar „średni”. Po upływie czasu działania Mechanizmu kończy się zasilanie efektu stacji (mechanizm przestaje działać), jednak samo urządzenie pozostaje na polu bitwy. Jeśli w ciągu walki mechanizm nie został zniszczony, Majster odzyskuje 1 punkt Złomu.",
-      "circle": 2,
+      "circle": 1,
       "activation": "aktywna",
       "fields": {
         "Typ": "przywołanie",
@@ -885,7 +885,7 @@
       "page": 395,
       "parentId": "abilitySchool:fortyfikacja",
       "text": "„Projekt: Rozkładana Barykada” tworzony przez Majstra wymaga kosztu części zredukowanego do 5 srebra (zamiast 30 srebra). Czas budowy Rozkładanej Barykady zostaje skrócony do 1 godziny, a czas naprawy do 30 minut. Waga Rozkładanej Barykady stworzonej przez Majstra jest zredukowana o -2 j..\n\nKRĄG II",
-      "circle": 2,
+      "circle": 1,
       "activation": "pasywna"
     },
     {
@@ -908,7 +908,7 @@
       "page": 396,
       "parentId": "abilitySchool:fortyfikacja",
       "text": "Mechanizmy z Ksiąg Majstra zyskują dodatkowo +5 punktów Życia. Kiedy Mechanizm ma otrzymać obrażenia od akcji ofensywnej, która ma objąć więcej niż 1 cel, Majster może wykonać jako darmowa reakcja o koszcie 1 Energii rzut na „Majsterkowanie” z karą -10 – jeśli Majster osiągnie sukces, Mechanizm otrzymuje tylko połowę obrażeń od akcji ofensywnej. Efekt darmowej reakcji może się aktywować nie częściej niż raz na turę na każdy z aktywnych Mechanizmów.",
-      "circle": 3,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -918,7 +918,7 @@
       "page": 396,
       "parentId": "abilitySchool:fortyfikacja",
       "text": "Kiedy sprzymierzona postać znajdująca się na polu przyległym do Rozkładanej Barykady wykonuje „Unik” przeciwko akcji typu „strzał” lub „pocisk”, może wybrać by zamiast przemieścić się na inne pole, móc pozostać na zajmowanym polu. Postać znajdująca się w strefie ochrony Rozkładanej Barykady może wybrać, by użyć „Uniku” jako darmowej reakcji, jednak szansa na sukces takiego użycia „Uniku” jest zredukowany o -20 (jednak nie więcej niż do połowy standardowej szansy na sukces tej reakcji).",
-      "circle": 3,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -928,7 +928,7 @@
       "page": 396,
       "parentId": "abilitySchool:fortyfikacja",
       "text": "Ataki podstawowe wyprowadzone przy użyciu broni dwuręcznej do walki w zwarciu zadają od teraz obrażenia równe 1d12+1/10 STR. Kiedy postać trafia [[atakiem podstawowym|keyword:atak_podstawowy]] lub „Ciosem Technicznym” z wykorzystaniem broni dwuręcznej (wykonano rzut na obrażenia), może wydać 2 punkty Energii, by skrócić czas rzucania kolejnej zdolności typu pocisk lub [[natychmiastowe|keyword:natychmiastowe]] o 0,5 tury.",
-      "circle": 3,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -938,7 +938,7 @@
       "page": 396,
       "parentId": "abilitySchool:fortyfikacja",
       "text": "Kiedy Majster znajduje się na polu przyległym do Rozkładanej Barykady, zasięg jego strzału podstawowego i zdolności typu „strzał” i „pocisk” wzrasta o +1, a ich obrażenia o +1. Kiedy postać wykonuje akcję „Celowanie” na polu przyległym do „Rozkładanej Barykady” może zapłacić 1 punkt Kondycji, by wykonać ją jako akcję darmową, która zwiększa dodatkowo szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] kolejnego strzału podstawowego o +2 %.\n\nKRĄG III",
-      "circle": 3,
+      "circle": 2,
       "activation": "pasywna"
     },
     {

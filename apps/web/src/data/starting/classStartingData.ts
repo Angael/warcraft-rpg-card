@@ -285,4 +285,32 @@ export const CLASS_STARTING_DATA: Record<ClassId, ClassStartingData> = {
       ],
     },
   },
+  [CLASS_ID.majster]: {
+    // Cechy: +3 AGY, +3 INT (10.1.0, s. 56)
+    stats: { AGY: 3, INT: 3 },
+    basicSkills: [
+      { skillKey: "majsterkowanie", rank: 2 },
+      { skillKey: "wiedza-o-swiecie", rank: 1 },
+    ],
+    freePUBasic: 3,
+    combatSkills: [
+      { skillKey: "wytrzymalosc", rank: 1 },
+      { skillKey: "koncentracja", rank: 1 },
+    ],
+    advancedSkills: [
+      { skillKey: "mbb", rank: 1 },
+      { skillKey: "mbs", rank: 1 },
+    ],
+    startingAbilities: {
+      alwaysGranted: [
+        "school:inzynieria_ogolna:zawodowy_inzynier",
+        "school:inzynieria_ogolna:zlom",
+        "school:ksiega_technologii:majster",
+      ],
+      choiceGroup: [
+        "school:rozbiorka:genialny_strzal",
+        "school:fortyfikacja:cios_techniczny",
+      ],
+    },
+  },
 };

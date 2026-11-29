@@ -27,6 +27,15 @@ export interface HandbookIndex {
 /** Folding shared with every app search box (lib/fuzzy). */
 export const normalizeName = foldText;
 
+/**
+ * Retired IDs point to the entry that now holds their content. Old deep links,
+ * saved recents and text links resolve through byId.
+ */
+export const RETIRED_ENTRY_IDS: Readonly<Record<string, string>> = {
+  "table:widzenia_w_ciemnosci_dalszy_ciag": "table:widzenia_w_ciemnosci",
+  "origin:plemiona_trolli:trolle_zandalari": "race:trolle_zandalari",
+};
+
 export function buildIndex(
   chunks: HandbookChunk[],
   aliasFile?: Record<string, string[]>,
@@ -46,6 +55,10 @@ export function buildIndex(
       push(byName, normalizeName(e.name), e);
       if (e.parentId) push(children, e.parentId, e);
     }
+  }
+  for (const [oldId, newId] of Object.entries(RETIRED_ENTRY_IDS)) {
+    const target = byId.get(newId);
+    if (target && !byId.has(oldId)) byId.set(oldId, target);
   }
   // Source order follows the page layout, which can put e.g. "Poziom 8" after "Poziom 22"; leveled siblings sort by level.
   for (const list of children.values())

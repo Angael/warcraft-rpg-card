@@ -36,4 +36,24 @@ describe("getClassStarterAbilities", () => {
       school: ABILITY_SCHOOLS_BY_ID[ABILITY_SCHOOL_ID.furia].name,
     });
   });
+
+  it("resolves every Majster starter from the class book (10.1.0, s. 56)", () => {
+    const starter = getClassStarterAbilities(CLASS_ID.majster);
+    const bookIds = new Set(
+      getClassAbilityBook(CLASS_ID.majster).map((entry) => entry.id),
+    );
+
+    expect(starter.alwaysGranted.map((entry) => entry.id)).toEqual([
+      "school:inzynieria_ogolna:zawodowy_inzynier",
+      "school:inzynieria_ogolna:zlom",
+      "school:ksiega_technologii:majster",
+    ]);
+    expect(starter.choiceGroup.map((entry) => entry.id)).toEqual([
+      "school:rozbiorka:genialny_strzal",
+      "school:fortyfikacja:cios_techniczny",
+    ]);
+    for (const entry of [...starter.alwaysGranted, ...starter.choiceGroup]) {
+      expect(bookIds.has(entry.id)).toBe(true);
+    }
+  });
 });

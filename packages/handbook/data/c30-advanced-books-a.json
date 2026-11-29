@@ -136,7 +136,7 @@
       "page": 401,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Wysyłasz we wroga pocisk Energii, która zadaje mu obrażenia [[prawdziwe|keyword:prawdziwe]] i przywraca Ci ilość punktów Życia równą zadanym obrażeniom.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, prawdziwe",
@@ -154,7 +154,7 @@
       "page": 401,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Wzmacniasz swój kolejny [[atak podstawowy|keyword:atak_podstawowy]] mrocznymi mocami. Trafienie tym ciosem sprawia, że przywracasz sobie 2 punkty Życia i Energii. Szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] tego ciosu jest zwiększona o 15%. Jeśli cios trafi krytycznie, otrzymasz dodatkowo Osłonę o wartości 1/15 SPT + 1/15 STA do początku swojej następnej tury (jeśli objęty już jesteś osłoną, zwiększy się ona o tę wartość). Można użyć maksymalnie raz na turę.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "wzmocnienie ataku, osłona",
@@ -170,7 +170,7 @@
       "page": 401,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Próbujesz przyciągnąć do siebie cel (duży lub mniejszy) wbrew jego woli. Wykonujesz przeciwstawny rzut na szansę zdolności przeciw „Wytrzymałości” celu. Za każdy stopień przewagi w teście, przyciągasz przeciwnika o 1j. w twoją stronę.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe",
@@ -187,7 +187,7 @@
       "page": 401,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Otaczasz się lodowatą wichurą. Wszystkie istoty na sąsiednich polach otrzymują na początku swojej tury obrażenia [[przebijające|keyword:przebijajace]]. Jeśli otrzyma jednorazowo 4 lub więcej obrażeń od tej zdolności, jego szansa na sukces kolejnej akcji spada o 10. Utrzymuje się maksymalnie 3 tury (licząc od kolejnej tury rycerza, do końca ostatniej tury).",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, podtrzymywane (3), przebijające",
@@ -204,7 +204,7 @@
       "page": 402,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Postać wyprowadza bezwzględny cios w walce wręcz, który jest niemożliwy do zniweczenia blokiem czy reakcją. Każdy trafiony atak podstawowy (wykonano rzut na obrażenia) zwiększa szansę na sukces najbliższego użycia tej zdolności o +5, jak również zmniejsza koszt jej Energii o 1 (bonusy mijają po 1 minucie bez wyprowadzenia [[ataku podstawowego|keyword:atak_podstawowy]]).",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "uderzenie",
@@ -221,7 +221,7 @@
       "page": 402,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Kiedy twoje życie spadnie poniżej 25% wartości maksymalnej, otrzymujesz Tarczę Antymagiczna. Tarcza może pochłonąć wszystkie obrażenia magiczne (łącznie z [[prawdziwymi|keyword:prawdziwe]]) do wartości 10+1/5 SPT, jak również chroni przed efektami kontroli tłumu. Utrzymuje się do początku następnej tury Rycerza Śmierci. Może aktywować się raz na godzinę.",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -231,7 +231,7 @@
       "page": 402,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Modyfikator obrażeń twoich ataków bronią jednoręczną do walki wręcz korzystającej z Siły rośnie do +1/15 STR [zamiast być równy +1/20 STR]. Jeśli korzystasz z dwóch broni jednoręcznych, możesz zwiększyć koszt Ciosu Krzyżowca o 2 Energii, by ten objął swoim efektem ataki obiema z broni.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
       "requirements": [
@@ -245,7 +245,7 @@
       "page": 402,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Twój „Cios Krzyżowca” otrzymuje jeden z bonusów [zależny od bonusu ze ścieżki poziomu 11-tego]: Moc Krwi – „Cios w Serce”: Jeśli atak wzmocniony „Ciosem Krzyżowca” trafi cel [nie zostanie sparowany lub zablokowany], Rycerz Śmierci regeneruje 1 punkt Życia (2 punkty Życia w przypadku broni dwuręcznej). [[Trafienie krytyczne|keyword:trafienie_krytyczne]] [[atakiem podstawowym|keyword:atak_podstawowy]] wzmocnionym „Ciosem Krzyżowca” przywraca dodatkowo 1 punkt Życia. Moc Mrozu – „Mroźny Cios”: Usuwa koszt Energii „Ciosu Krzyżowca”. Jeśli cel trafiony „Ciosem Krzyżowca” opuści twoją strefę kontroli, możesz wyprowadzić w niego atak okazji bez kosztu reakcji. Jeśli cel zostanie trafiony tym atakiem okazji, zatrzyma się, a jego prędkość ruchów do początku jego następnej tury zostanie ustawiona na 0 (o ile jest duży lub mniejszy). Moc Nieczysta – „Cios Plagi”: [[Cios Krzyżowca|ability:pomsta:cios_krzyzowca]] staje się akcją darmową, której użycia można podjąć jedynie raz na turę, a szansa na sukces zdolności jest mniejsza o 10. Zmniejsza bonus do obrażeń zapewniany przez „Cios Krzyżowca” o 1. Trafiony atak wzmocniony „Ciosem Krzyżowca” przywraca Rycerzowi Śmierci 1 punkt Energii.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 1
     },
@@ -256,7 +256,7 @@
       "page": 402,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Pasywna: Zwiększa maksymalną ilość Mocy Runicznej o 4. Za każdym razem, kiedy w promieniu 10 j. ginie istota (posiadająca duszę), generujesz dodatkowy punkt (1) Energii Runicznej. Aktywna: Chwytasz duszę wroga który stracił przytomność jednak nadal żyje, zadając jej dotkliwe obrażenia [[przebijające|keyword:przebijajace]]. Można użyć 1 raz na cel na dzień.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna/aktywna",
       "puCost": 2,
       "fields": {
@@ -275,7 +275,7 @@
       "page": 402,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Zdolność „Konsekracja” otrzymuje jeden z bonusów [zależny od bonusu ze ścieżki poziomu 11-tego]: Moc Krwi – „Zagotowanie Krwi”: zdolność „Konsekracja” nie jest już zdolnością działającą na obszar (4), a zamiast tego jest zdolnością typu [[rozbłysk|keyword:rozblysk]] (która działa jednak jedynie na wybrane przez Rycerza Śmierci cele). Czas rzucania „Konsekracji” zostaje skrócony do 0,5 tury, a jej koszt zmniejszony o 1 Energii za każdy trafiony cel. Każda istota trafiona „Konsekracją” zwiększa obrażenia kolejnego trafionego [[ataku podstawowego|keyword:atak_podstawowy]] o +1 (efekt kumuluje się do maksymalnie +5 i utrzymuje się do 1 minuty). Moc Nieczysta – „Śmierć i Rozkład”: zwiększa obszar „Konsekracji” do obszarowe (7). Wszystkie cele, które otrzymały obrażenia od zdolności otrzymują na początku 3 swoich kolejnych tur 1/15 SPT punktów obrażeń [[prawdziwych|keyword:prawdziwe]] (kolejne nałożenia efektu odświeżają czas działania, wartość obrażeń natomiast nie kumuluje się). Zmniejsza koszt Energii „Konsekracji” o 2 punkty.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 1
     },
@@ -286,7 +286,7 @@
       "page": 403,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Trafienie pojedynczego wroga przy pomocy [[ataku podstawowego|keyword:atak_podstawowy]] dwa razy w przeciągu tury (wykonane zostały rzuty na obrażenia), powoduje generację 1 ładunku „Lodowych Sopli”.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
       "requirements": [
@@ -300,7 +300,7 @@
       "page": 403,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Wrogowie, którzy sąsiadują z Rycerzem Śmierci, mają swój Pancerz zredukowany o 1. Sojusznicy, którzy sąsiadują z Rycerzem Śmierci, regenerują pasywnie 1 punkt Życia na początku swojej tury. Efekt działa dopóki Rycerz Śmierci jest przytomny.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 2
     },
@@ -311,7 +311,7 @@
       "page": 404,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Zdolność „Święte [[Porażenie|ability:swiatlo_kaplana:porazenie]]” otrzymuje jeden z bonusów [zależny od bonusu ze ścieżki poziomu 11-tego]: Moc Mrozu – „Ugryzienie Zimy”: zdolność „Święte Porażenie” zadaje obrażenia zwiększone o 1/15 INT, ale koszt jej użycia wzrasta o 1 Energii. Jeśli cel zdolności jest [[spowolniony|keyword:spowolnienie_x_y]], zdolność ma 40% szansy na zadanie 150% obrażeń i wygenerowanie dodatkowego ładunku „Lodowych Sopli” (rzut na sukces zdolności w zakresie od 01 do 40). Zdolności można użyć z sukcesem nie częściej niż raz na 3 tury. Moc Nieczysta – „Fala Zarazy”: wartość Pancerza celu trafionego przez „Święte Porażenie” (wykonany rzut na obrażenia) zostaje zmniejszona o 1 do początku kolejnej tury Rycerza Śmierci [redukcja Pancerza nalicza się po otrzymaniu obrażeń, więc nie obejmuje jeszcze obrażeń od tej zdolności). Na początku swojej kolejnej tury cel trafiony przez „Święte Porażenie” otrzyma 1d4+1/10 poziomu obrażeń [[prawdziwych|keyword:prawdziwe]]. Zdolności można użyć z sukcesem nie częściej niż raz na 3 tury.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 2
     },
@@ -322,7 +322,7 @@
       "page": 404,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Zdolność „Unicestwienie” otrzymuje jeden z bonusów [zależny od bonusu ze ścieżki poziomu 11-tego]: Moc Krwi – „Rzeźnia”: jeśli cel został trafiony „Unicestwieniem” (wykonano rzut na obrażenia), Rycerz Śmierci odzyskuje 1d6 punktów Życia (wartość z kości z rzutu na obrażenia zdolności). Moc Mrozu – „Okrutny Mróz”: „Unicestwienie” może zostać jako akcja darmowa wzmocnione zdolnością „Cios Krzyżowca” . Cel trafiony „Unicestwieniem” (wykonano rzut na obrażenia) zostaje [[spowolniony|keyword:spowolnienie_x_y]] (2,1).",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 1
     },
@@ -333,7 +333,7 @@
       "page": 404,
       "parentId": "abilitySchool:czarna_ksiega_smierci",
       "text": "Otacza Cię przeraźliwe Zimno. Na okres działania zdolności zamrażasz całą wodę w promieniu 3 jednostek od siebie. W przypadku zamrażania powierzchni większych akwenów, grubość pokrywy lodowej wynosi 1 metr.",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
       "fields": {
@@ -489,7 +489,7 @@
       "page": 407,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Wystrzeliwujesz we wroga pocisk z energii dusz. Można użyć raz na 3 tur.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk",
@@ -507,7 +507,7 @@
       "page": 407,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Wykorzystujesz swoje moce, by powstrzymać Duszę istoty od opuszczenia ciała. Życie istoty może spaść do wartości ujemnych (przekraczając nawet próg śmierci). Istota traci przytomność lub umiera w takich sytuacjach dopiero, gdy Nekromanta przestanie podtrzymywać tę zdolność [przerwie lub zawiedzie w teście na szanse].",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe",
@@ -524,7 +524,7 @@
       "page": 407,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Przywoływani przez Ciebie nieumarli stają się potężniejsi. Otrzymują +1 punkt Pancerza, a ich Życie i Energia rosną o 1/20 INT.",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -534,7 +534,7 @@
       "page": 408,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Jeśli jesteś w posiadaniu co najmniej 6 fragmentów Dusz, na koniec tury przywracasz sobie 1 punkt Życia lub Energii [Nekromanta sam wybiera].",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -544,7 +544,7 @@
       "page": 408,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Otacza Cię mroczna moc nekromancji. Wszystkie istoty w promieniu 10 j. od Ciebie muszą wykonać darmowy test na „Koncentrację”. Jeśli nie zdadzą, otrzymują obrażenia o wartości 1d8+1/10 SPT, jeśli zdadzą natomiast, obrażenia te są zmniejszone o połowę. Istoty nieprzytomne automatycznie nie zdają tego testu i otrzymują od tej zdolności 300% obrażeń. Zdolność można użyć raz na 4 tury w razie sukcesu lub za 2 tury w razie porażki. Zdolność nie zadaje obrażeń Nieumarłym, zaś Demony, Istoty Pustki i [[Konstrukty|rule:istoty_przywolane:spis_konstrukty]] automatycznie zdają test na „Koncentrację”.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe",
@@ -562,7 +562,7 @@
       "page": 408,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Mistrz Nekromancji może wytworzyć obiekt, który ochroni go przed wizją niechybnego zgonu. W momencie śmierci Nekromanty, zostanie od wskrzeszony jako potężny Lisz. Pojawi się w miejscu pozostawienia przez siebie Filakterium. Filakterium jest powiązane z duszą Nekromanty, aktywuje się niezależnie od dystansu dzielącego postać od obiektu, o ile oboje przebywają w tym samym wymiarze lub dusza Nekromanty nie zostanie pochwycona. Wykonanie Filakterium wymaga drogocennych składników: 2x Serce Magii/6x Magiczny Kryształ, przetopionego czystego złota (o wartości 25 złotych monet). Filakterium rozładowuje się przy aktywacji [można je doładować wykorzystując [[1x Serce Magii|item:1x_serce_magii]]/2x Magiczny Kryształ]. Obiekt ten waży 10 jednostek. Po wskrzeszeniu się przy pomocy Filakterium (po raz pierwszy), dotyka cię efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność pasywną [jeśli już umarłeś, tracisz zdolność „Nieumarły” i zyskujesz poniższą zdolność]: \n- „Lisz” – postać Lisza to jedynie szkielet, a więc nie posiada Żywotności (STA). Wszystkie testy i współczynniki, których składową jest Żywotność, opierają się zamiast tego na średniej wartości Charyzmy i Ducha (1/2 CHA + 1/2 SPT). Nie musi jeść, pić, spać, czy też oddychać, a spożywanie pokarmów nie przynosi żadnych korzyści. Zmniejsza zasięg Ruchu, Szarży i Biegu o 1. Jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, obrażenia zadawane przez twoje [[Istoty Przywołane|rule:istoty_przywolane]] rosną o 1. Dodatkowo, im dłużej jesteś Liszem, tym większą moc zyskujesz, Zyskujesz dodatkowe bonusy co kilka poziomów względem zyskania zdolności [„Awanse” na kolejne poziomy]. \n- Przyzwyczajenie do ruchu eterycznego (2 Awanse): usuwa karę do zasięgów Ruchu, Szarży i Biegu zapewniają przez zdolność „Lisz”. \n- Generał Umarłych (4 Awanse): jeśli kontrolujesz co najmniej 6 Fragmentów Dusz, zwiększa zasięg ruchów wszystkich twoich istot przywołanych o +1/+1/+3. \n- Arcylisz (6 Awansów): otrzymujesz jednorazowo +5 do dwóch wybranych Cech. Otrzymujesz jednorazowo +2 PU. Otrzymujesz dodatkowy bonus zależny od twojej klasy: - „Mistrz Potępionych” (Mag) – Ty, jak również wszystkie istoty przez Ciebie przywołane otrzymują +1 Odporności na Magię. Otrzymujesz zdolność „Sieć Myśli” oraz możliwość wyboru 2 innych zdolności 1-wszego poziomu z Księgi Cienia Kapłana. Możesz stale łączyć się w „Sieci Myśli” ze swoim Panem, niezależnie od odległości was dzielącej. - „Prawda Boga Śmierci” (Kapłan) – zdolności z Księgi Cieni Kapłana powodują wytworzenie 1 dodatkowego „Fragmentu Duszy”, jeśli zadały obrażenia przynajmniej 1 celowi. - „Tarcza Splugawionych Dusz” (Szaman) – jeśli użyjesz na sobie „Tarczy Dusz”, jej efekt nie kończy się, dopóki nie utracisz przytomności lub sam jej nie wyłączysz (0,5 tury, pewne). - „Wysłannik Krainy Cieni” (Druid) – wszyscy wrogowie w promieniu 25 j. mają szansę na sukces reakcji oraz Odwagę zmniejszone o 10. - „Herald Rozkładu” ([[Czarnoksiężnik|class:czarnoksieznik]]) – zwiększa obrażenia i bonus do obrażeń „Niestabilności Dusz” odpowiednio do 4d4 oraz 3+1/20 INT. „Wir Krainy Cieni”może zostać teraz użyty raz na 3 tury, a w przypadku porażki można użyć w kolejnej turze.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 3
     },
@@ -573,7 +573,7 @@
       "page": 409,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Możesz stale kontrolować dodatkowo 3 [[Ożywione Zwłoki|creature:ozywione_zwloki]] swoją „Mroczną Sztuką Kontroli Zmarłych (pasywna)”. Jeśli posiadasz „Armia Szkieletów”, jeden Szkielet z tej puli może być „Rozrywaczem” lub „Magiem”.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 3
     },
@@ -584,7 +584,7 @@
       "page": 409,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Opanowujesz do Perfekcji sztukę animacji ciał. Więzisz pierwotną Duszę użytkownika z powrotem w jego Ciele. Można dopłacić 1 jednostkę Pyłu Magicznego i zamknąć Dusze poległej istoty w innym ciele. Po wskrzeszeniu celu przy pomocy tej zdolności, dotyka go efekt z tabeli, lecz zyskuje zamiast tego poniższą zdolność (chyba, że posiada już zdolność „Wola Nieumarłego”, „Lisz” lub „Nieumarły Rycerz”): \n- „Wola Nieumarłego” – kiedy Nieumarły używa Punktu Przeznaczenia, przywraca sobie (1+1/5 poziomu) d4 brakujących Punktów Życia. Jeśli postać wykonuje przerzut wyniku testu na „Koncentrację” i nie zda, wynik liczy się jako jeden stopień sukcesu.",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
       "fields": {
@@ -601,7 +601,7 @@
       "page": 409,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Kiedy przywołujesz [[Ożywione Zwłoki|creature:ozywione_zwloki]], możesz (za dopłatą 1 punktu Energii za sztukę) wybrać jeden z dwóch zaawansowanych wariantów: [[Szkielet Rozrywacz|creature:szkielet_rozrywacz]] lub [[Szkielet Mag|creature:szkielet_mag]]. Wśród Ożywionych Zwłok zapewnianych przez „Mroczną Sztukę Kontroli Zmarłych (pasywna)”, może być obecnych 1/10 poziomu tych zaawansowanych wariantów.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 2
     },
@@ -612,7 +612,7 @@
       "page": 409,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Kiedy przywołujesz [[Ożywione Zwłoki|creature:ozywione_zwloki]], możesz (za dopłatą 1 punktu Energii) przywołać dodatkowo Ożywioną Rękę, która będzie twoim wiernym przywołańcem rozmiaru małego. Ożywiona Ręka nie wlicza się do limitu „Ożywienia Zwłok”, jednak można posiadać przywołaną jedynie 1 rękę na raz. Ręka utrzymuje się do czasu jej zniszczenia, lub utraty przytomności/śmierci przywołującego.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 0,
       "requirements": [
@@ -626,7 +626,7 @@
       "page": 409,
       "parentId": "abilitySchool:zakazana_ksiega_nekromancji",
       "text": "Przelewasz magię w okoliczne szczątki zwierzęcia tworząc Kościanego Wierzchowca, które może być twoim Wierzchowcem (o ile spełnia wymagania). Jego wzrok jest twoim wzrokiem. Rumak nie pozwala innym istotom, by go ujeżdżały, chyba, że Nekromanta wydał mu inne polecenie. Typ rumaka to Elitarny Bojowy, wielkości odpowiadającej zwierzęciu za życia. Jego [[Kondycja|keyword:kondycja]] jest nieskończona, Odwaga pewna, a wszystkie statystyki podstawowe oraz szanse są zwiększone o 5. Gdy Rumak zostaje zniszczony, maksymalna Energia wraca do normy, jednak obecna Energia nie zmienia się.",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
       "fields": {
@@ -729,7 +729,7 @@
       "page": 411,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Bonus ataku do broni dwuręcznych zmienia się na 1/10 STA, a jednoręcznych na 1/20 AGY (zamiast poprzedniego modyfikatora do obrażeń z cechy). Rzucenie zdolności sprawia, że twój kolejny skuteczny [[atak podstawowy|keyword:atak_podstawowy]] (zadano obrażenia) zada dodatkowo 1d4-1+1/20 INT obrażeń [nie kumuluje się].",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -739,7 +739,7 @@
       "page": 411,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Podczas wykonywania „Szarży”, masz możliwość użyć jednej zdolności (o czasie rzucania 0,5 tury) jako akcji darmowej z podwojonym kosztem Energii. Szansa na sukces tej zdolności, spada o 20.",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -749,7 +749,7 @@
       "page": 411,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Osłabiasz wroga swoją magią. W najbliższej turze, wszystkie jego obrażenia będą zmniejszone o 1+1/5 poziomu. Można objąć jeden cel nie częściej niż raz na 4 tury.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe",
@@ -766,7 +766,7 @@
       "page": 411,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Łowca Demonów zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego: \n- [[Mistrzostwo Zniszczenia|talent:czarnoksieznik:10:mistrzostwo_zniszczenia]] – zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] postaci o 3%, a jej Inteligencję (INT) o +4. Kiedy użyjesz z sukcesem zdolność typu „Pocisk” lub „Natychmiastowe” możesz dopłacić 2 punkty Energii i 1 Kondycji, by zwiększyć jej obrażenia o 1d4. \n- [[Mistrzostwo Cierpienia|talent:czarnoksieznik:10:mistrzostwo_cierpienia]] – zwiększa maksymalne Życie postaci o 10. Cele objęte twoją „Agonią” lub\n\n„Zepsuciem” zadają Ci obrażenia zmniejszone o 1 punkt (ze wszystkich źródeł) [jeśli cel jest objęty obydwoma efektami, wartość otrzymywanych obrażeń jest zmniejszona o 2]. \n- [[Postrach Wirującej Otchłani|talent:lowca_demonow:10:postrach_wirujacej_otchlani]] – zwiększa Walkę Wręcz (WS) postaci o +3, a jej [[Umiejętności Magiczne (UM)|keyword:umiejetnosci_magiczne]] o +5. Na początku walki możesz wydać 3 punkty Energii, by zwiększyć swoją [[Szybkość|keyword:szybkosc]] na czas jej trwania o +4. \n- [[Strzelec wyborowy|talent:lowca:10:strzelec_wyborowy]] – zwiększa Strzelectwo (BS) postaci o 4. Trafienie krytyczne strzału podstawowego skraca czas użycia kolejnej akcji „Celowanie” o 0,5 tury [skrócenie czasu użycia kumuluje się]. \n- [[Mistrz Przetrwania|talent:lowca:10:mistrz_przetrwania]] – zwiększa Zręczność (AGY) postaci o 3. [[Utrata przytomności|rule:utrata_przytomnosci]] lub śmierć celu twojego [[ataku podstawowego|keyword:atak_podstawowy]] w twojej turze pozwala wykonać natychmiastową, darmową akcję „Szarża” w cel w zasięgu, o koszcie Kondycji zwiększonym o 3. \n- [[Władca Bestii|talent:lowca:10:wladca_bestii]] – zwiększa maksymalne Życie zwierzęcego towarzysza o 5. Po akcji „Szarża” lub „Bieg”, towarzysz otrzymuje dodatkową reakcję do wykorzystania do swojej następnej tury.",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna",
       "requirements": [
         "poziom 10"
@@ -779,7 +779,7 @@
       "page": 411,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "„Forma Demona” zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego: \n- [[Mistrzostwo Zniszczenia|talent:czarnoksieznik:10:mistrzostwo_zniszczenia]] – kiedy znajdujesz się w „Formie Demona”, obrażenia wszystkich twoich zdolności rosną o +2, a twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o +2%. \n- [[Mistrzostwo Cierpienia|talent:czarnoksieznik:10:mistrzostwo_cierpienia]] – „Forma Demona” zapewnia +1d4 Pancerza (zamiast +1), a koszt Kondycji wejścia w nią zostaje usunięty. \n- [[Postrach Wirującej Otchłani|talent:lowca_demonow:10:postrach_wirujacej_otchlani]] – kiedy znajdujesz się w „Formie Demona” wykonanie akcji „Ruch”, „Szarża” lub „Bieg” zapewnia dodatkową reakcję do początku następnej tury. \n- [[Strzelec wyborowy|talent:lowca:10:strzelec_wyborowy]] – kiedy znajdujesz się w „Formie Demona”, zasięg i obrażenia twojego strzału podstawowego wzrastają o 2. \n- [[Mistrz Przetrwania|talent:lowca:10:mistrz_przetrwania]] – kiedy znajdujesz się w „Formie Demona” i używasz dwóch broni jednoręcznych, użycie „Ciosu Mangusty” nakłada [[wzmocnienie|keyword:wzmocnienie]] jednocześnie na obie bronie. Jeśli używasz broni dwuręcznej, zwiększa bonus do obrażeń „Ciosu Mangusty” do +1/8 AGY. \n- [[Władca Bestii|talent:lowca:10:wladca_bestii]] – kiedy twój towarzysz znajduje się w „Zwierzęcej Formie Demona”, zyskuje 2 Pancerza, a jego zasięg ruchów zwiększa się o +1/+2/+2.",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna",
       "puCost": 0,
       "requirements": [
@@ -793,7 +793,7 @@
       "page": 412,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Wystrzeliwujesz promień Fel, który zadaje obrażenia wszystkim w linii. W pierwszej turze zbierasz w sobie Energię, natomiast w kolejnych turach zadajesz wszystkim celom w ustalonej przez Ciebie wcześniej linii dotkliwe obrażenia. Istoty duże i większe, przez które promień przechodzi na wylot otrzymują 150% obrażeń. Przemieszczenie się przerywa efekt podtrzymania.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, przeszycie, podtrzymywane (2)",
@@ -811,7 +811,7 @@
       "page": 412,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Zbierasz wokół siebie Energię Fel, która zwiększa twój Pancerz o 1 do początku następnej tury. Na początku twojej następnej tury Upadła Magia uwalnia się i zadaje obrażenia wszystkim istotom wokół ciebie.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "wzmocnienie, natychmiastowe, rozbłysk",
@@ -828,7 +828,7 @@
       "page": 412,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Kiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat. Awanse (5): Zyskujesz dodatkowy Punkt Przeznaczenia.",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna",
       "requirements": [
         "poziom 7"
@@ -841,7 +841,7 @@
       "page": 412,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "W twojej Piersi płonie ogień Fel. Za każdym razem, kiedy otrzymujesz obrażenia, żywi się on twoim Życiem. Jeśli w ciągu walki utraciłeś 20 punktów Życia, wyzwalasz wokół siebie wybuch, który zadaje 1d6 [[prawdziwych|keyword:prawdziwe]] obrażeń wszystkim sąsiadom ([[rozbłysk|keyword:rozblysk]]) i regenerujesz 1d4-1 punktów Energii. Efekt może aktywować się wielokrotnie w ciągu walki.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 2
     },
@@ -852,7 +852,7 @@
       "page": 412,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Kolejna akcja „Bieg” (w tej turze) wymaga jedynie 0,5 tury. Można użyć raz na turę. Kolejny [[atak podstawowy|keyword:atak_podstawowy]] po wykonaniu tej akcji „Bieg” zyskuje bonusy jednakowe, jak te zapewniane przez Szarżę.",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
       "fields": {
@@ -869,7 +869,7 @@
       "page": 412,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Wystrzeliwujesz w cel serię pocisków z energii Fel. Jeśli co najmniej 3 z nich zadadzą obrażenia celowi (wykonano rzut na obrażenia), możesz wyprowadzić w ten cel darmowy atak podstawowy (w tej lub następnej turze). Za każdym razem, kiedy zadajesz obrażenia [[atakiem podstawowym|keyword:atak_podstawowy]] (wykonano rzut na obrażenia), zmniejsza koszt Energii kolejnego „Ostrzału Spaczonej Magii” o 1 (efekt resetuje się po minucie poza walką).",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
@@ -888,7 +888,7 @@
       "page": 413,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Skaczesz pomiędzy celami będącymi w zasięgu, wykonując w każdego z nich ataki podstawowe (osobny rzut na trafienie za każdy atak). Można zaatakować w ten sposób maksymalnie 1+1/10 AGY celów. Nie można skoczyć ponownie do tego samego celu podczas jednego użycia. Skoki nie generują ataków okazji. Zasięg skoku liczy się do celu najbliższego ataku (pierwszy atak od siebie, kolejne od poprzedniego celu). Można doskakiwać do celów obok których nie ma wolnego pola, o ile pozostaje nad nim przestrzeń, zdolna pomieścić użytkownika. Ostatni cel zdolności musi mieć obok siebie wolne pole.",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
@@ -907,7 +907,7 @@
       "page": 413,
       "parentId": "abilitySchool:ksiega_magii_chaosu",
       "text": "Pasywna: zwiększa zasięg „Skoku w dal” o 1/15 AGY, a „Skoku wzwyż” o 1/20 AGY. Aktywna: Postać skacze, po czym spada na ziemię w innym miejscu, zadając obrażenia wszystkim celom na obszarze rozbłysku w miejscu lądowania (można uniknąć). Demoniczny Skok nie generuje ataków okazji.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna/aktywna",
       "puCost": 1,
       "requirements": [
@@ -1017,7 +1017,7 @@
       "page": 416,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Możesz wytworzyć na dowolnej powierzchni odbijającej światło Krwawe Zwierciadło. By to uczynić musisz pozostawić na wybranej powierzchni (z intencją) kroplę swojej krwi i w myślach wypowiedzieć modlitwę. W momencie wytworzenia, Zwierciadło jest nieaktywne. Jeśli posiadasz dwa zwierciadła, możesz je aktywować. Kiedy zwierciadła są aktywne, łączy je portal. Można obserwować otoczenie za bliźniaczym zwierciadłem (wydaje się jakby widok był delikatnie zamglony), jak również przejść w całości lub częścią ciała (np. wystawić rękę). Średnica Zwierciadła musi pozwalać na wykonanie określonego ruchu przez jego obręb. Niemożliwym jest wysłanie przez zwierciadło zdolności natychmiastowych lub pocisk, lecz uderzenia czy strzały mogą przeniknąć przez powierzchnię Zwierciadła. Nie można mieć wytworzonych więcej niż 2 Zwierciadeł na raz. Aktywowane zwierciadło utrzymuje się przez minutę, lecz można je zamknąć wcześniej darmową akcją. Raz aktywowane zwierciadła zużywają się i trzeba je wytworzyć na nowo.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ (wytworzenie zwierciadła)": "natychmiastowe, dotyk",
@@ -1039,7 +1039,7 @@
       "page": 416,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Wypuszczasz na obszar zatrutą krew. Wszystkie istoty na obszarze zostają zatrute i będą otrzymywać [[obrażenia w czasie|keyword:obrazenia_w_czasie_x]] na początku swoich tur.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, obszarowe (5), obrażenia w czasie (3), prawdziwe",
@@ -1057,7 +1057,7 @@
       "page": 416,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Zsyłasz na istotę żywą [nie: Konstrukt, Nieumarły, Demon, Istota Pustki] straszliwą chorobę. Na początku każdego dnia, Maksymalne Życie celu będzie się zmniejszało o 3. Kiedy ktoś chce oczyścić cel ze zdolności, musi wykonać przeciwstawny rzut na UM. Istota z większą liczbą stopni sukcesu wygrywa, a w przypadku wygranej Kapłana Krwi, wszystkie kolejne próby oczyszczenia choroby do końca dnia będą skutkowały otwarciem dodatkowych ran i zadaniem przeklętej istocie 2 punktów obrażeń [[prawdziwych|keyword:prawdziwe]]. Rzucanie tej zdolności na cel wymaga wpatrywania się w niego przez przynajmniej minutę. Nie wymaga się żadnych gestów albo słów.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "natychmiastowe, klątwa",
@@ -1074,7 +1074,7 @@
       "page": 417,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Możesz używać w ciągu tury wielokrotnie akcji typu zdolność.",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -1084,7 +1084,7 @@
       "page": 417,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Jeśli kończysz turę z Życiem poniżej połowy Maksymalnej wartości, regenerujesz 1 punkt Życia.",
-      "circle": 1,
+      "circle": 2,
       "activation": "pasywna"
     },
     {
@@ -1094,7 +1094,7 @@
       "page": 417,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Posyłasz strumień swojej skoncentrowanej Krwi, która zadaje obrażenia przebijając wrogów w linii.",
-      "circle": 1,
+      "circle": 2,
       "activation": "aktywna",
       "fields": {
         "Typ": "pocisk, przeszycie (5)",
@@ -1112,7 +1112,7 @@
       "page": 417,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Jeśli nosisz pełen ekwipunek pancerza lekkiego, twoje ataki podstawowe zadają obrażenia z modyfikatora z Ducha (SPT zamiast STR czy PER). Dodatkowo w zależności od rodzaju broni, zyskujesz określone bonusy: o Sztylet – trafione ataki podstawowe nakładają na swój cel klątwę, która zadaje celowi na początku jego tury 2 punkty [[prawdziwych|keyword:prawdziwe]] obrażeń [efekt nie kumuluje się]. o Maczuga – jeśli trafisz atakiem z 4 stopniami sukcesu, atak zada obrażenia magiczne [[przebijające|keyword:przebijajace]]. o Miecz – sukces akcji „Parada” regeneruje Ci 1 punkt Życia. o Topór – możesz zużyć 2 punkty Życia [w kiedy cel został trafiony i nie zniweczył ataku reakcją czy blokiem], by zwiększyć obrażenia ataku o 1d6.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 2
     },
@@ -1123,7 +1123,7 @@
       "page": 417,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Wytwarzasz 3 Upiorne Maski. Możesz użyć 0,5 tury ze swojej tury, by wydać polecenie wszystkim kontrolowanym Maskom [Maski wymagają stymulacji poleceniem co turę, inaczej pozostają nieaktywne]. Zdolności można użyć raz na 5 tur. Przywołane Maski utrzymują się przez 3 tury. Maski nie mogą oddalić się od Ciebie na więcej niż 8+1/20 CHA jednostek – jeśli Ty oddalisz się od nich, w swojej turze będą próbowały najpierw zbliżyć się na wymaganą odległość.",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 3,
       "fields": {
@@ -1141,7 +1141,7 @@
       "page": 417,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Wybierasz cel. Na początku swojej tury będzie on otrzymywał 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń. Efekt utrzymuje się przez 10 tur. Kiedy istota zakażona otrzyma obrażenia inną zdolnością z Księgi Krwi, przeniesie ten efekt na wszystkie istoty na obszarze rozbłysku wokół siebie. Istoty te zostają zainfekowane na 10 tur. Rzucający Kapłan jest odporny na zainfekowanie tą zdolnością.",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
@@ -1160,7 +1160,7 @@
       "page": 417,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Kiedy otrzymujesz obrażenia, możesz przemienić się w kałużę krwi. Obrażenia, które aktywowały zdolność są zmniejszone o 50% [po redukcji przez pancerz]. Po aktywacji, jesteś w formie płynnej, w której możesz pozostać przez maksymalnie 2 kolejne tury [wyjście automatyczne na początku tury 3 od wejścia] lub wyjść w dowolnym momencie w swojej turze jako akcje darmową. Będąc w formie kałuży, nie możesz komunikować się, atakować, strzelać, używać umiejętności ani zdolności. Nie możesz zostać też wybrany jako cel ataków, strzałów i zdolności, a obrażenia od ofensywnych akcji obszarowych zostają zmniejszone o 50%. W tej formie nie zajmujesz pola, jednak żeby wyjść z tej formy musisz znajdować się na polach niezajmowanych. Jeśli efekt kończy się na polach okupowanych przez inne istoty/obiekty, Kapłan otrzymuje 2d6+4 obrażeń [[prawdziwych|keyword:prawdziwe]] i pojawia się w najbliższej wolnej przestrzeni. Zdolność ta może się aktywować nie częściej niż raz na godzinę, maksymalnie 3 razy na dzień.",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 1
     },
@@ -1171,7 +1171,7 @@
       "page": 418,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Kiedy w promieniu do 7+1/20 CHA istota ginie lub traci przytomność, twoja Kula Krwi regeneruje sobie 6 punktów Życia (o ile jest przywołana).",
-      "circle": 1,
+      "circle": 3,
       "activation": "pasywna",
       "puCost": 1
     },
@@ -1182,7 +1182,7 @@
       "page": 418,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Możesz wskrzesić martwą istotę – niezależnie od czasu jaki minął od jej śmierci. Do wskrzeszenia potrzebne są pozostałości ciała. Istota powraca do świata żywych mając 25% swojego maksymalnego Życia. Otrzymuje ona 1d6 Szaleństwa i efekt „Skażony”. Efekt ten można usunąć jedynie zdolnością [[Wskrzeszenie|ability:swiatlo_kaplana:wskrzeszenie]] – jeśli cel umarł „niedawno”, wtedy powraca do życia, jeśli zaś Wskrzeszenie użyte zostanie na stare zwłoki, ożywieniec zostaje zniszczony i nie może zostać ożywiony tą zdolnością przez kolejny dzień. \n- „Skażony” – na koniec każdej tury, otrzymuje 1d4-1 punkty obrażeń [[prawdziwych|keyword:prawdziwe]] [nie otrzymuje ich, kiedy jest obejmowany rytuałem zdolności „Wskrzeszenie”. Szansa na sukces wszystkich zdolności jest zmniejszona o 10. Kiedy życie istoty spada do 0, umiera ona zamiast zostać nieprzytomna.",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
@@ -1199,7 +1199,7 @@
       "page": 418,
       "parentId": "abilitySchool:ksiega_krwi",
       "text": "Możesz wytworzyć laleczkę-podobiznę danej istoty, która będzie z nią pewien sposób związana magicznie. Potrzebne składniki do jej wytworzenia są warte 5 srebra, lecz poza nimi potrzeba również kropli krwi wskazanej istoty. Wytworzenie laleczki zajmuje 10 minut. Przy wytworzeniu Fetysza, rzuć 2d100 i zapisz wyniki. Kiedy istota, której krew zawiera laleczka, zdaje test [wykonuje rzut d100], możesz [po zobaczeniu wyniku jej rzutu] podjąć decyzję o zamianie go na jedną z dwóch wartości wyrzuconych przy tworzeniu Fetysza – jest to twoja reakcja. Po użyciu Fetysza w ten sposób, laleczka zaczyna spalać się w niewielkim, czerwonym magicznym płomieniu – zostaje zniszczona. Możesz mieć wytworzony na raz maksymalnie 1 Krwawy Fetysz.",
-      "circle": 1,
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
       "fields": {

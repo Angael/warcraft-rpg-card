@@ -49,7 +49,7 @@ Zasięg: 6+1/20 PER
 Czas rzucania: 1 tura
 Szansa: UM + 5`,
       isPassive: false,
-      puCost: 0,
+      puCost: 1,
       krag: 1,
     },
     znikniecie: {
@@ -104,7 +104,7 @@ Na koniec każdej tury, w której udało Ci się użyć zdolności aktywnej oraz
       description: `[!nie można wykupić, jeśli wykupiono „Zabójcza Kombinacja”!]
 Co trzecia użyta przez Ciebie zdolność z kosztem Energii (w ciągu maksymalnie minuty), ma ten koszt obniżony o 3 punkty.`,
       isPassive: true,
-      puCost: 0,
+      puCost: 2,
       krag: 2,
     },
     szybki_i_ciemny: {

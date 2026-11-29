@@ -288,7 +288,7 @@
       "page": 560,
       "group": "2. Bestie poziomu awanturniczego",
       "size": "duża",
-      "text": "",
+      "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (2), [[Ukrycie|skill:ukrycie]] (2), [[Unik|skill:unik]] (2), [[Pływanie|skill:plywanie]] (2) [65%], Sztuka Przetrwania (3), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (3) [35%|50%]",
       "stats": {
         "WS": "30",
         "STR": "15",
@@ -309,9 +309,9 @@
         "Parada": "31%",
         "Koncentracja": "57%",
         "Wytrzymałość": "57%",
+        "Spostrzegawczość": "50%",
         "Ukrycie": "45%",
-        "Odwaga": "55%",
-        "Umiejętności": "(2), Ukrycie (2), Unik (2), Pływanie (2) [65%], Sztuka Przetrwania (3), Atletyka & Akrobatyka (3) [35%|50%]"
+        "Odwaga": "55%"
       },
       "actions": [
         {
@@ -530,7 +530,7 @@
       "page": 567,
       "group": "2. Nieumarli poziomu awanturniczego",
       "size": "duża",
-      "text": "",
+      "text": "[[Parada|skill:parada]] (1), [[Unik|skill:unik]] (1), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (2) [52%/50%], [[Koncentracja|skill:koncentracja]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1)",
       "stats": {
         "WS": "35",
         "STR": "32",
@@ -548,7 +548,7 @@
         "Szansa na trafienie krytyczne": "20%",
         "Akcje reakcji": "2x",
         "Unik": "38%",
-        "Parada": "(1), Unik (1), Atletyka & Akrobatyka (2) [52%/50%], Koncentracja (1), Spostrzegawczość (1)",
+        "Parada": "41%",
         "Koncentracja": "38%",
         "Wytrzymałość": "52%",
         "Spostrzegawczość": "30%",
@@ -577,7 +577,7 @@
       "page": 567,
       "group": "2. Nieumarli poziomu awanturniczego",
       "size": "średnia",
-      "text": "Istota może powtarzać akcje tego samego typu w ciągu swojej tury.",
+      "text": "[[Parada|skill:parada]] (1), [[Koncentracja|skill:koncentracja]] (2), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (1) [38%/41%]\nIstota może powtarzać akcje tego samego typu w ciągu swojej tury.",
       "stats": {
         "WS": "35",
         "BS": "30",
@@ -596,7 +596,7 @@
         "Szansa na trafienie krytyczne": "15%",
         "Akcje reakcji": "1x",
         "Unik": "28%",
-        "Parada": "(1), Koncentracja (2), Atletyka & Akrobatyka (1) [38%/41%]",
+        "Parada": "41%",
         "Koncentracja": "46%",
         "Wytrzymałość": "49%",
         "Spostrzegawczość": "22%",
@@ -751,7 +751,7 @@
       "page": 569,
       "group": "3. Nieumarli poziomu rycerskiego",
       "size": "bardzo duża",
-      "text": "Odporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]\n- Pasywna: każdy atak podstawowy Mięsnego Olbrzyma, który zadał obrażenia (wykonany był rzut na wartość obrażeń), przywraca tej istocie 3 brakujące punkty Życia. By efekt zadziałał, cel musi mieć żywe ciało (nie może być istotą przywołaną, Żywiołakiem, innym Nieumarłym, czy Konstruktem.\n- Aktywna: Mięsny Olbrzym może pożreć ciało martwej istoty. Leczy się w zależności od rozmiaru istoty:\n- istota mała lub mniejsza: 1d4 Życia\n- istota średnia: 2d4 Życia\n- istota duża lub większa 3d4 Życia\nAkcja ta jest pewna, zajmuje 0,5 tury i liczy się jako inne. Jeśli istota wykonała w ciągu tej tury atak podstawowy w tą istotę, może użyć tej akcji jako akcji darmowej.",
+      "text": "[[Parada|skill:parada]] (1), [[Koncentracja|skill:koncentracja]] (2), Sztuka Przetrwania (1) [64%]\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]\n- Pasywna: każdy atak podstawowy Mięsnego Olbrzyma, który zadał obrażenia (wykonany był rzut na wartość obrażeń), przywraca tej istocie 3 brakujące punkty Życia. By efekt zadziałał, cel musi mieć żywe ciało (nie może być istotą przywołaną, Żywiołakiem, innym Nieumarłym, czy Konstruktem.\n- Aktywna: Mięsny Olbrzym może pożreć ciało martwej istoty. Leczy się w zależności od rozmiaru istoty:\n- istota mała lub mniejsza: 1d4 Życia\n- istota średnia: 2d4 Życia\n- istota duża lub większa 3d4 Życia\nAkcja ta jest pewna, zajmuje 0,5 tury i liczy się jako inne. Jeśli istota wykonała w ciągu tej tury atak podstawowy w tą istotę, może użyć tej akcji jako akcji darmowej.",
       "stats": {
         "WS": "42",
         "STR": "53",
@@ -769,7 +769,7 @@
         "Szansa na trafienie krytyczne": "12%",
         "Akcje reakcji": "1x",
         "Unik": "23%",
-        "Parada": "(1), Koncentracja (2), Sztuka Przetrwania (1) [64%]",
+        "Parada": "45%",
         "Koncentracja": "62%",
         "Wytrzymałość": "80%",
         "Spostrzegawczość": "24%",
@@ -870,7 +870,7 @@
       "page": 571,
       "group": "2. Żywiołaki poziomu awanturniczego",
       "size": "duża",
-      "text": "",
+      "text": "[[Parada|skill:parada]] (1), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (2) [52%/34%], [[Koncentracja|skill:koncentracja]] (2), [[Wyczucie Aury|skill:wyczucie_aury]] (2) [55%]",
       "stats": {
         "WS": "35",
         "STR": "42",
@@ -920,7 +920,7 @@
       "page": 571,
       "group": "2. Żywiołaki poziomu awanturniczego",
       "size": "średnia",
-      "text": "",
+      "text": "[[Parada|skill:parada]] (1), [[Unik|skill:unik]] (1), [[Koncentracja|skill:koncentracja]] (1), [[Mistycyzm|skill:mistycyzm]] (2) [42%], [[Wyczucie Aury|skill:wyczucie_aury]] (3) [45%]",
       "stats": {
         "WS": "30",
         "STR": "32",
@@ -938,7 +938,7 @@
         "Szansa na trafienie krytyczne": "18%",
         "Akcje reakcji": "1x",
         "Unik": "39%",
-        "Parada": "(1), Unik (1), Koncentracja (1), Mistycyzm (2) [42%], Wyczucie Aury (3) [45%]",
+        "Parada": "38%",
         "Koncentracja": "39%",
         "Wytrzymałość": "46%",
         "Spostrzegawczość": "40%",
@@ -1028,7 +1028,7 @@
       "page": 561,
       "group": "3. Bestie poziomu rycerskiego",
       "size": "duża",
-      "text": "!Wykonując akcję ataku podstawowego, w ramach 0,5 tury, wykonuje atak mniejszym i większym szczypcem [w ten sam lub w osobne cele]!\nOdporność na [[Strach|keyword:strach_x]]",
+      "text": "[[Parada|skill:parada]] (1)\n!Wykonując akcję ataku podstawowego, w ramach 0,5 tury, wykonuje atak mniejszym i większym szczypcem [w ten sam lub w osobne cele]!\nOdporność na [[Strach|keyword:strach_x]]",
       "stats": {
         "WS": "30",
         "STR": "60",
@@ -1046,7 +1046,7 @@
         "Szansa na trafienie krytyczne": "13%",
         "Akcje reakcji": "1x",
         "Unik": "19%",
-        "Parada": "(1)",
+        "Parada": "38%",
         "Koncentracja": "34%",
         "Wytrzymałość": "55%",
         "Spostrzegawczość": "35%",
@@ -1071,7 +1071,7 @@
       "page": 562,
       "group": "3. Bestie poziomu rycerskiego",
       "size": "duża",
-      "text": "",
+      "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (2), [[Ukrycie|skill:ukrycie]] (2), [[Koncentracja|skill:koncentracja]] (1), [[Pływanie|skill:plywanie]] (3) [65%], Sztuka Przetrwania (3)",
       "stats": {
         "WS": "30",
         "STR": "50",
@@ -1092,7 +1092,7 @@
         "Parada": "31%",
         "Koncentracja": "50%",
         "Wytrzymałość": "60%",
-        "Spostrzegawczość": "(2), Ukrycie (2), Koncentracja (1), Pływanie (3) [65%], Sztuka Przetrwania (3)",
+        "Spostrzegawczość": "50%",
         "Ukrycie": "45%",
         "Odwaga": "55%"
       },
@@ -1118,7 +1118,7 @@
       "page": 562,
       "group": "4. Bestie poziomu bohaterskiego",
       "size": "średnia",
-      "text": "!Wykonując akcję ataku podstawowego, w ramach 0,5 tury Królowa wykonuje 2 ataki odnóżami i 1 atak żadłem [cele mogą być wspólne lub osobne dla każdego z tych ataków]. W przypadku akcji „Szarża”, Królowa wykonuje 2 ataki odnóżami w ten sam cel [każdy zyskuje bonus z Szarży]!\nLot – Królowa Szmaragdowego Roju może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Owad może wykonywać reakcje w czasie lotu – szansa na sukces [[Parady|skill:parada]] i [[Uniku|skill:unik]] w jego trakcie rośnie o 5.",
+      "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] (1), [[Koncentracja|skill:koncentracja]] (2)\n!Wykonując akcję ataku podstawowego, w ramach 0,5 tury Królowa wykonuje 2 ataki odnóżami i 1 atak żadłem [cele mogą być wspólne lub osobne dla każdego z tych ataków]. W przypadku akcji „Szarża”, Królowa wykonuje 2 ataki odnóżami w ten sam cel [każdy zyskuje bonus z Szarży]!\nLot – Królowa Szmaragdowego Roju może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Owad może wykonywać reakcje w czasie lotu – szansa na sukces [[Parady|skill:parada]] i [[Uniku|skill:unik]] w jego trakcie rośnie o 5.",
       "stats": {
         "WS": "45",
         "STR": "30",
@@ -1139,7 +1139,7 @@
         "Parada": "37%",
         "Koncentracja": "55%",
         "Wytrzymałość": "70%",
-        "Spostrzegawczość": "(1), Ukrycie (1), Koncentracja (2)",
+        "Spostrzegawczość": "50%",
         "Ukrycie": "45%",
         "Odwaga": "55%"
       },
@@ -1165,7 +1165,7 @@
       "page": 563,
       "group": "5. Bestie poziomu epickiego",
       "size": "bardzo duża",
-      "text": "Kwaśna Krew: kiedy otrzymuje obrażenia, ma 20% szansy na zadanie losowemu przyległemu wrogowi 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń [rośnie o +10 za każdy przyległy cel].",
+      "text": "[[Parada|skill:parada]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Koncentracja|skill:koncentracja]] (2), [[Pływanie|skill:plywanie]] (3)\nKwaśna Krew: kiedy otrzymuje obrażenia, ma 20% szansy na zadanie losowemu przyległemu wrogowi 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń [rośnie o +10 za każdy przyległy cel].",
       "stats": {
         "WS": "55",
         "STR": "120",
@@ -1183,7 +1183,7 @@
         "Szansa na trafienie krytyczne": "17%",
         "Akcje reakcji": "1x",
         "Unik": "28%",
-        "Parada": "(1), Spostrzegawczość (1), Koncentracja (2), Pływanie (3)",
+        "Parada": "53%",
         "Koncentracja": "81%",
         "Wytrzymałość": "85%",
         "Spostrzegawczość": "35%",
@@ -1212,7 +1212,7 @@
       "page": 563,
       "group": "5. Bestie poziomu epickiego",
       "size": "bardzo duża",
-      "text": "",
+      "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (2), [[Koncentracja|skill:koncentracja]] (2), [[Pływanie|skill:plywanie]] (2), Sztuka Przetrwania (3) [100%]",
       "stats": {
         "WS": "60",
         "STR": "100",
@@ -1233,7 +1233,7 @@
         "Parada": "56%",
         "Koncentracja": "75%",
         "Wytrzymałość": "80%",
-        "Spostrzegawczość": "(2), Koncentracja (2), Pływanie (2), Sztuka Przetrwania (3) [100%]",
+        "Spostrzegawczość": "60%",
         "Ukrycie": "40%",
         "Odwaga": "-"
       },

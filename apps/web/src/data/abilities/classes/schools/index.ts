@@ -7,9 +7,11 @@ import { SCHOOL_CZARNA_KSIEGA_SMIERCI } from "./czarna_ksiega_smierci";
 import { SCHOOL_DEMONOLOGIA } from "./demonologia";
 import { SCHOOL_DYSCYPLINA } from "./dyscyplina";
 import { SCHOOL_DZIKOSC } from "./dzikosc";
+import { SCHOOL_FORTYFIKACJA } from "./fortyfikacja";
 import { SCHOOL_FURIA } from "./furia";
 import { SCHOOL_GORZELNIK } from "./gorzelnik";
 import { SCHOOL_HARMONIA_ZYWIOLOW } from "./harmonia_zywiolow";
+import { SCHOOL_INZYNIERIA_OGOLNA } from "./inzynieria_ogolna";
 import { SCHOOL_KSIEGA_DOMINACJI } from "./ksiega_dominacji";
 import { SCHOOL_KSIEGA_HARPUNNIKA } from "./ksiega_harpunnika";
 import { SCHOOL_KSIEGA_KOSMOSU } from "./ksiega_kosmosu";
@@ -40,6 +42,7 @@ import { SCHOOL_PRAWA_MIKSTUR } from "./prawa_mikstur";
 import { SCHOOL_PROTEKCJA } from "./protekcja";
 import { SCHOOL_PRZETRWANIE } from "./przetrwanie";
 import { SCHOOL_ROWNOWAGA } from "./rownowaga";
+import { SCHOOL_ROZBIORKA } from "./rozbiorka";
 import { SCHOOL_STRZELECTWO } from "./strzelectwo";
 import { SCHOOL_SWIATLO } from "./swiatlo";
 import { SCHOOL_TKANIE_MGIEL } from "./tkanie_mgiel";
@@ -47,6 +50,7 @@ import { SCHOOL_WALKA } from "./walka";
 import { SCHOOL_WIELKA_KSIEGA_GRZYBOW } from "./wielka_ksiega_grzybow";
 import { SCHOOL_WLADZA_NAD_ZWIERZETAMI } from "./wladza_nad_zwierzetami";
 import { SCHOOL_WODA } from "./woda";
+import { SCHOOL_WSPARCIE } from "./wsparcie";
 import { SCHOOL_WZMOCNIENIA_PRZEDMIOTOW_KLERYKA_KUZNI } from "./wzmocnienia_przedmiotow_kleryka_kuzni";
 import { SCHOOL_ZABOJSTWO } from "./zabojstwo";
 import { SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI } from "./zakazana_ksiega_nekromancji";
@@ -104,6 +108,10 @@ export { SCHOOL_WZMOCNIENIA_PRZEDMIOTOW_KLERYKA_KUZNI } from "./wzmocnienia_prze
 export { SCHOOL_ZABOJSTWO } from "./zabojstwo";
 export { SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI } from "./zakazana_ksiega_nekromancji";
 export { SCHOOL_ZIEMIA } from "./ziemia";
+export { SCHOOL_FORTYFIKACJA } from "./fortyfikacja";
+export { SCHOOL_INZYNIERIA_OGOLNA } from "./inzynieria_ogolna";
+export { SCHOOL_ROZBIORKA } from "./rozbiorka";
+export { SCHOOL_WSPARCIE } from "./wsparcie";
 export { SCHOOL_ZNISZCZENIE } from "./zniszczenie";
 
 export const ABILITY_SCHOOLS_BY_ID: Record<
@@ -165,4 +173,8 @@ export const ABILITY_SCHOOLS_BY_ID: Record<
     SCHOOL_ZAKAZANA_KSIEGA_NEKROMANCJI,
   [ABILITY_SCHOOL_ID.ziemia]: SCHOOL_ZIEMIA,
   [ABILITY_SCHOOL_ID.zniszczenie]: SCHOOL_ZNISZCZENIE,
+  [ABILITY_SCHOOL_ID.wsparcie]: SCHOOL_WSPARCIE,
+  [ABILITY_SCHOOL_ID.rozbiorka]: SCHOOL_ROZBIORKA,
+  [ABILITY_SCHOOL_ID.inzynieria_ogolna]: SCHOOL_INZYNIERIA_OGOLNA,
+  [ABILITY_SCHOOL_ID.fortyfikacja]: SCHOOL_FORTYFIKACJA,
 };

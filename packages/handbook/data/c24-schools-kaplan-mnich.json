@@ -1888,6 +1888,7 @@
       "text": "Przy pomocy „Chmurki” możesz przemieszczać się w dowolnym kierunku.",
       "activation": "pasywna",
       "circle": 3,
+      "puCost": 0,
       "requirements": [
         "umiejętności Jeździectwo (3), Sztuka Magiczna (3), zdolność „Chmurka”"
       ]

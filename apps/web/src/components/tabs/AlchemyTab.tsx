@@ -1,14 +1,18 @@
+/**
+ * Why: show the brewing tools and the general and restricted PU spent on recipes.
+ * Use in: the character sheet's alchemy tab.
+ */
 import { HerbalismHelperPanel } from "@/components/alchemy/HerbalismHelperPanel";
-import { calculateComputedPUSpending } from "@/lib/puSpending";
+import { calculateAlchemyRecipePuSpending } from "@/lib/alchemy/freeRecipes";
 import { useCharacterStore } from "@/store/characterStore";
-import { Chip, Stack, UiTile } from "@/ui";
+import { Chip, Group, Stack, UiTile } from "@/ui";
 import { FlaskConical } from "lucide-react";
 import { useMemo } from "react";
 
 export function AlchemyTab() {
   const character = useCharacterStore((state) => state.character);
-  const alchemyPuUsed = useMemo(
-    () => calculateComputedPUSpending(character).breakdown.alchemyRecipes,
+  const { totalSpentPU, restrictedPU } = useMemo(
+    () => calculateAlchemyRecipePuSpending(character),
     [character],
   );
 
@@ -22,11 +26,20 @@ export function AlchemyTab() {
         collapsible={false}
         rightSection={
           <Chip size="lg" label="Wykorzystane PU">
-            {alchemyPuUsed}
+            {totalSpentPU}
           </Chip>
         }
       >
-        <HerbalismHelperPanel />
+        <Stack gap="md">
+          {restrictedPU.total > 0 ? (
+            <Group>
+              <Chip size="lg" label="PU alchemii">
+                {restrictedPU.spent}/{restrictedPU.total}
+              </Chip>
+            </Group>
+          ) : null}
+          <HerbalismHelperPanel />
+        </Stack>
       </UiTile>
     </Stack>
   );

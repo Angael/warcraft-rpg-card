@@ -57,30 +57,21 @@ export const CLASS_ABILITY_SCHOOL_IDS_BY_CLASS: Record<
     ABILITY_SCHOOL_ID.cierpienie,
     ABILITY_SCHOOL_ID.demonologia,
   ],
+  // PDF pp.369-383: Mage base books. Advanced books (p.399) need an explicit
+  // unlock (path/skill/talent) recorded in the grant ledger.
   [CLASS_ID.mag]: [
     ABILITY_SCHOOL_ID.magia_uniwersalna,
     ABILITY_SCHOOL_ID.ksiega_ognia,
     ABILITY_SCHOOL_ID.ksiega_mrozu,
     ABILITY_SCHOOL_ID.ksiega_mocy_tajemnych,
-    ABILITY_SCHOOL_ID.czarna_ksiega_smierci,
-    ABILITY_SCHOOL_ID.zakazana_ksiega_nekromancji,
-    ABILITY_SCHOOL_ID.ksiega_magii_chaosu,
-    ABILITY_SCHOOL_ID.ksiega_krwi,
-    ABILITY_SCHOOL_ID.prawa_mikstur,
-    ABILITY_SCHOOL_ID.prawa_inskrypcji,
-    ABILITY_SCHOOL_ID.ksiega_paktow,
-    ABILITY_SCHOOL_ID.ksiega_kosmosu,
-    ABILITY_SCHOOL_ID.ksiega_moczarow,
-    ABILITY_SCHOOL_ID.wielka_ksiega_grzybow,
-    ABILITY_SCHOOL_ID.poziom_20,
-    ABILITY_SCHOOL_ID.ksiega_zmierzchu,
-    ABILITY_SCHOOL_ID.ksiega_zaklinania,
+  ],
+  // Inżynieria Ogólna first: it holds the always-granted starters. "Zawodowy
+  // Inżynier" grants Księga Technologii access in the source text.
+  [CLASS_ID.majster]: [
+    ABILITY_SCHOOL_ID.inzynieria_ogolna,
+    ABILITY_SCHOOL_ID.rozbiorka,
+    ABILITY_SCHOOL_ID.wsparcie,
+    ABILITY_SCHOOL_ID.fortyfikacja,
     ABILITY_SCHOOL_ID.ksiega_technologii,
-    ABILITY_SCHOOL_ID.ksiega_tarczownika,
-    ABILITY_SCHOOL_ID.ksiega_harpunnika,
-    ABILITY_SCHOOL_ID.ksiega_pojedynkow,
-    ABILITY_SCHOOL_ID.ksiega_manewrow_jezdzieckich,
-    ABILITY_SCHOOL_ID.ksiega_dominacji,
-    ABILITY_SCHOOL_ID.wzmocnienia_przedmiotow_kleryka_kuzni,
   ],
 };

@@ -1,3 +1,7 @@
+/**
+ * Why: expose active character data and actions to the sheet.
+ * Use in: components that read or update the active character.
+ */
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
 import {
   addAbility as addAbilityMutation,
@@ -36,6 +40,7 @@ import {
   CHARACTER_STORAGE_KEY,
   applyDerivedFields,
   createDefaultLoadedCharacter,
+  getMinGrantedSkillRank,
   normalizeAndReconcileCharacter,
   parseStoredCharacter,
   serializeCharacterForExport,
@@ -43,17 +48,18 @@ import {
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import {
   calculateCharge,
-  calculateInitiative,
   calculateMaxEnergy,
   calculateMaxHealth,
   calculateMaxStamina,
   calculateMovement,
   calculateRun,
   calculateSkillChance,
+  calculateSpeed,
   calculateTotalArmor,
   getCharacteristicTotal,
 } from "@/lib/calculations";
 import {
+  getSkillBonusForRank,
   getSkillRankByKey,
   getSkillReferenceByKey,
 } from "@/lib/skillReferenceData";
@@ -89,6 +95,12 @@ import { immer } from "zustand/middleware/immer";
 const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
 };
+
+const getEffectiveSkillRank = (character: Character, key: string): number =>
+  Math.max(
+    getSkillRankByKey(character.skills, key),
+    getMinGrantedSkillRank(character.grantLedger, key),
+  );
 
 interface CharacterState {
   character: Character;
@@ -140,6 +152,7 @@ interface CharacterState {
   updateWeapon: (index: number, weapon: Weapon) => void;
   removeWeapon: (index: number) => void;
   getTotalArmor: () => number;
+  getSpeed: () => number;
   getInitiative: () => number;
 
   // Skills
@@ -367,14 +380,21 @@ export const useCharacterStore = create<CharacterState>()(
             equipmentArmor,
             character.combatStats.armorBonus,
             character.combatStats.armorBonusFromTalents,
+            getEffectiveSkillRank(character, "wytrzymalosc"),
           );
         },
 
-        getInitiative: () => {
+        getSpeed: () => {
           const { character } = get();
           const agy = getCharacteristicTotal(character.characteristics, "AGY");
-          return calculateInitiative(agy, character.combatStats.initiative);
+          return calculateSpeed(
+            agy,
+            getEffectiveSkillRank(character, "spostrzegawczosc"),
+          );
         },
+
+        getInitiative: () =>
+          get().getSpeed() + get().character.combatStats.initiative,
       };
 
       const skillActions = {
@@ -392,8 +412,10 @@ export const useCharacterStore = create<CharacterState>()(
             character.characteristics,
             reference.characteristics[0],
           );
-          const rank = getSkillRankByKey(character.skills, key);
-          const bonus = reference.bonusByRank[rank] ?? 0;
+          const bonus = getSkillBonusForRank(
+            reference,
+            getEffectiveSkillRank(character, key),
+          );
           const hiddenBonus = character.skillChanceBonusesByKey[key] ?? 0;
           return calculateSkillChance(
             charValue,

@@ -56,7 +56,7 @@ Szansa: pewne`,
       name: "Umowa: Nieczysta Tarcza",
       description: `Istota która podpisała Umowę otrzymuje ochronę od najcięższych ran. Kiedy życie istoty spada do 1/3 Maksymalnych punktów Życia lub poniżej, automatycznie aktywuje się Osłona o wartości 10 punktów Życia. Efekt może aktywować się raz. Umowa działa przez 24 godziny.
 
-Typ: większa klątwa
+Typ: większa klątwa, osłona
 Koszt: 2 SP
 Czas rzucania: darmowe
 Czas działania: 24 godziny
@@ -113,8 +113,8 @@ Czas rzucania: darmowe
 Czas działania: 24 godziny
 Szansa: pewne`,
       isPassive: false,
-      puCost: 1,
-      krag: 1,
+      puCost: 2,
+      krag: 2,
     },
     umowa_nieskrepowanie: {
       id: "school:ksiega_paktow:umowa_nieskrepowanie",
@@ -127,8 +127,8 @@ Czas rzucania: darmowe
 Czas działania: 24 godziny
 Szansa: pewne`,
       isPassive: false,
-      puCost: 1,
-      krag: 1,
+      puCost: 2,
+      krag: 2,
     },
     umowa_ochrona_osobista: {
       id: "school:ksiega_paktow:umowa_ochrona_osobista",
@@ -141,8 +141,8 @@ Czas rzucania: darmowe
 Czas działania: 24 godziny
 Szansa: pewne`,
       isPassive: false,
-      puCost: 1,
-      krag: 1,
+      puCost: 2,
+      krag: 2,
     },
     umowa_nieodparty_czar: {
       id: "school:ksiega_paktow:umowa_nieodparty_czar",
@@ -155,8 +155,8 @@ Czas rzucania: darmowe
 Czas działania: 24 godziny
 Szansa: pewne`,
       isPassive: false,
-      puCost: 1,
-      krag: 1,
+      puCost: 2,
+      krag: 2,
     },
   },
 } satisfies AbilitySchoolDefinition;

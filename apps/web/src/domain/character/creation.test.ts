@@ -1,4 +1,9 @@
 import {
+  CLASS_STARTER_KITS,
+  getInitialStarterKitSelections,
+  resolveStarterKitItems,
+} from "@/data/starting/classStarterKits";
+import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
@@ -65,13 +70,14 @@ describe("character creation helpers", () => {
     expect(options.some((option) => option.value === "18")).toBe(true);
   });
 
-  it("maps skill grants to skill keys and skips weaker duplicates", () => {
+  it("keeps overlapping grants for starting PU refunds", () => {
     const mapped = mapSkillRanks({ parada: { rank: 1 } }, [
       { skillKey: "parada", rank: 1 },
       { skillKey: "sztuki-walki", rank: 2 },
     ]);
 
     expect(mapped).toEqual([
+      { skillKey: "parada", rank: 1, previousRank: 1 },
       { skillKey: "sztuki-walki", rank: 2, previousRank: 0 },
     ]);
   });
@@ -108,6 +114,8 @@ describe("character creation helpers", () => {
       classStartingData: getClassStartingData(classId),
       classStarterAbilities: getClassStarterAbilities(classId),
       level1PathDecision: getPathDecisionForLevel(classId, pathId, 1),
+      starterKit: null,
+      starterKitSelections: {},
     });
 
     expect(character.isCreated).toBe(true);
@@ -120,6 +128,33 @@ describe("character creation helpers", () => {
       ),
     ).toBe(true);
     expect(character.skills.atletyka.rank).toBe(2);
+    expect(character.physicalAttributes.size).toBe("Średni");
+  });
+
+  it("initializes size from race and origin exceptions", () => {
+    const raceId = RACE_ID.aqir;
+    const originId = ORIGIN_ID.aqir__nerubianie;
+    const classId = CLASS_ID.wojownik;
+    const character = createCharacterFromWizardInput({
+      characterName: "Anub",
+      selectedRace: raceId,
+      originId,
+      selectedClass: classId,
+      selectedPath: "",
+      selectedPathDefinitionPathId: "",
+      baseCharacteristics: createInitialBaseCharacteristics(true),
+      chosenStat: "STA",
+      chosenAbilityId: "",
+      advancedChoiceIdx: 0,
+      raceData: getRaceStartingData(raceId),
+      raceAbilityBook: getRaceAbilityBook(raceId),
+      originData: getOriginStartingData(raceId, originId),
+      originAbilities: [],
+      classStartingData: getClassStartingData(classId),
+      classStarterAbilities: getClassStarterAbilities(classId),
+      level1PathDecision: null,
+    });
+    expect(character.physicalAttributes.size).toBe("Duży");
   });
 
   it("uses class starter ability ids for pick-one grants", () => {
@@ -147,6 +182,8 @@ describe("character creation helpers", () => {
       classStartingData: getClassStartingData(classId),
       classStarterAbilities: getClassStarterAbilities(classId),
       level1PathDecision: null,
+      starterKit: null,
+      starterKitSelections: {},
     });
 
     expect(character.classCreationChoices.chosenAbility).toBe("Cios Krzyżowca");
@@ -155,5 +192,81 @@ describe("character creation helpers", () => {
         (ability) => ability.abilityId === chosenAbilityId,
       ),
     ).toBe(true);
+  });
+
+  it("puts the handbook kit into the sheet's weapon, armor and notes fields", () => {
+    const raceId = RACE_ID.ludzie;
+    const originId = ORIGIN_ID.ludzie__krolestwo_stormwind;
+    const classId = CLASS_ID.wojownik;
+    const kit = CLASS_STARTER_KITS[classId];
+
+    const character = createCharacterFromWizardInput({
+      characterName: "Varian",
+      selectedRace: raceId,
+      originId,
+      selectedClass: classId,
+      selectedPath: "",
+      selectedPathDefinitionPathId: "",
+      baseCharacteristics: createInitialBaseCharacteristics(true),
+      chosenStat: "STA",
+      chosenAbilityId: "",
+      advancedChoiceIdx: 0,
+      raceData: getRaceStartingData(raceId),
+      raceAbilityBook: getRaceAbilityBook(raceId),
+      originData: getOriginStartingData(raceId, originId),
+      originAbilities: [],
+      classStartingData: getClassStartingData(classId),
+      classStarterAbilities: getClassStarterAbilities(classId),
+      level1PathDecision: null,
+      starterKit: kit,
+      starterKitSelections: {
+        bron: "topor_tarcza",
+        bron_miotana: "oszczepy",
+      },
+    });
+
+    expect(character.weapons.map((weapon) => weapon.name)).toEqual([
+      "Topór jednoręczny",
+      "Tarcza",
+      "Oszczep",
+    ]);
+    expect(character.weapons[2]).toMatchObject({
+      type: "thrown",
+      count: 3,
+      weight: 1,
+    });
+    expect(character.equipment.armor).toEqual([
+      expect.objectContaining({
+        name: "Kolczuga",
+        slot: "Tułów",
+        armorValue: 1.25,
+      }),
+    ]);
+    expect(character.equipment.inventoryNotes).toBe(
+      "Prowiant na 5 dni · 0.5 j.",
+    );
+  });
+});
+
+describe("class starter kits", () => {
+  it("defines unique choice/option ids and a non-empty kit for every class", () => {
+    for (const kit of Object.values(CLASS_STARTER_KITS)) {
+      expect(kit.items.length).toBeGreaterThan(0);
+      const choiceIds = kit.choices.map((c) => c.choiceId);
+      expect(new Set(choiceIds).size).toBe(choiceIds.length);
+      for (const choice of kit.choices) {
+        const optionIds = choice.options.map((o) => o.optionId);
+        expect(optionIds.length).toBeGreaterThan(1);
+        expect(new Set(optionIds).size).toBe(optionIds.length);
+      }
+      const initial = getInitialStarterKitSelections(kit);
+      expect(resolveStarterKitItems(kit, initial).length).toBe(
+        kit.items.length +
+          kit.choices.reduce(
+            (n, c) => n + (c.options[0]?.items.length ?? 0),
+            0,
+          ),
+      );
+    }
   });
 });

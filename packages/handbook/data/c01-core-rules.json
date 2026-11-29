@@ -250,8 +250,7 @@
       "page": 13,
       "text": "Gracz może natrafić na warunki ograniczonej widoczności z powodu braku dostatecznego oświetlenia. Efekty te, oraz jak różne rasy radzą sobie w takich warunkach zawarte są w Tabeli Widzenia W Ciemności.",
       "refs": [
-        "table:widzenia_w_ciemnosci",
-        "table:widzenia_w_ciemnosci_dalszy_ciag"
+        "table:widzenia_w_ciemnosci"
       ]
     },
     {
@@ -311,7 +310,14 @@
       "name": "Pech",
       "page": 11,
       "parentId": "rule:mechaniki_gry",
-      "text": "Rzut w zakresie 92-100 zawsze kończy się porażką. To po prostu Pech. Przy wartościach powyżej 96 następują dodatkowo negatywne efekty z Tabeli Pecha. Akcje typu „Inne” oraz niektóre wyklaryfikowane akcje, jak „Blok”, pomimo rzutu w tym zakresie, nie powodują efektów z Tabeli Pecha."
+      "text": "Rzut w zakresie 92-100 zawsze kończy się porażką. To po prostu Pech. Przy wartościach powyżej 96 następują dodatkowo negatywne efekty z Tabeli Pecha. Akcje typu „Inne” oraz niektóre wyklaryfikowane akcje, jak „Blok”, pomimo rzutu w tym zakresie, nie powodują efektów z Tabeli Pecha.",
+      "refs": [
+        "table:ataki_podstawowe_i_zdolnosci_typu_uderzenie",
+        "table:strzaly_podstawowe_i_zdolnosci_typu_strzal",
+        "table:zdolnosci_typu_pocisk_natychmiastowe_i_przywolanie",
+        "table:zdolnosci_typu_wzmocnienie_wzmocnienie_ataku_i_wzmocnienie_strzalu",
+        "table:akcje_reakcji"
+      ]
     },
     {
       "id": "keyword:czekanie",

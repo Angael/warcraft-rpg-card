@@ -11,4 +11,5 @@ export const CLASS_NAME: Record<ClassId, string> = {
   [CLASS_ID.szaman]: "Szaman",
   [CLASS_ID.czarnoksieznik]: "Czarnoksiężnik",
   [CLASS_ID.mag]: "Mag",
+  [CLASS_ID.majster]: "Majster",
 };

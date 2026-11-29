@@ -2,7 +2,9 @@ import type { ClassAbilityDefinition } from "@/data/abilities/classes/classAbili
 import type { PathAbilityDefinition } from "@/data/abilities/paths";
 import type { AbilitySchoolId, Characteristic } from "@/types/enums";
 import type {
+  UnifiedAbilitySchoolCircleUnlockGrant,
   UnifiedAlchemyFreeRecipeSlotGrant,
+  UnifiedPointsBonuses,
   UnifiedResourceMaxBonuses,
   UnifiedSelectableStatGrant,
   UnifiedSkillRankInput,
@@ -17,8 +19,14 @@ export interface PathDecisionOptionGrant {
   skillRanks?: UnifiedSkillRankInput[];
   abilities?: Array<ClassAbilityDefinition | PathAbilityDefinition>;
   abilitySchoolUnlocks?: AbilitySchoolId[];
+  abilitySchoolCircleUnlocks?: UnifiedAbilitySchoolCircleUnlockGrant[];
   alchemyFreeRecipeSlots?: UnifiedAlchemyFreeRecipeSlotGrant[];
   resourceMaxBonuses?: UnifiedResourceMaxBonuses;
+  pointsBonuses?: UnifiedPointsBonuses;
+  abilityOrDuplicatePu?: {
+    ability: ClassAbilityDefinition | PathAbilityDefinition;
+    generalPu: number;
+  };
 }
 
 export interface PathDecisionParameter {

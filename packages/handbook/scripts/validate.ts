@@ -1,7 +1,8 @@
 /**
  * Validates extracted handbook chunks (packages/handbook/data/*.json).
- * Checks: JSON shape per kind, id format/uniqueness, parent links, page ranges,
- * and per-page text coverage against the source handbook (lossless extraction).
+ * Checks: JSON shape per kind, id format/uniqueness, references (parent/class/path/refs/links),
+ * page ranges, per-page text coverage against the source handbook (lossless extraction) and
+ * per-entry source alignment (entry text must come from its own pages). Rules: ./entry-checks.ts.
  * Usage: node packages/handbook/scripts/validate.ts [chunkId ...]
  *   exit 1 on errors. Coverage below threshold is reported as an error per page.
  */
@@ -9,6 +10,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { linkTargets } from "../src/links.ts";
 import type { HandbookChunk, HandbookEntry } from "../src/types.ts";
+import { ALIGN_MIN, alignment, entryIssues, words } from "./entry-checks.ts";
 
 const COVERAGE_MIN = 0.9;
 /** Legal notice pages, intentionally not extracted. */
@@ -21,13 +23,6 @@ const pages = readFileSync(
   path.join(root, "apps/web/public/warcraft-rpg-10.1.0.txt"),
   "utf8",
 ).split("\f");
-const words = (s: string): string[] =>
-  s
-    .toLowerCase()
-    .replace(/strona\s*\|\s*\d+/g, " ")
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((w) => w.length >= 3);
-
 const KINDS = new Set([
   "rule",
   "keyword",
@@ -83,6 +78,12 @@ for (const file of files) {
   }
 }
 
+const byId = new Map(allEntries.map(({ e }) => [e.id, e]));
+const chunkRange = new Map(
+  chunks.map((c) => [c.chunkId, [c.pageStart, c.pageEnd]]),
+);
+let alignChecked = 0;
+let alignSkipped = 0;
 for (const { chunk, e } of allEntries) {
   if (only.size && !only.has(chunk)) continue;
   const at = `${chunk}: ${e.id ?? "<no id>"}`;
@@ -103,18 +104,35 @@ for (const { chunk, e } of allEntries) {
   // Manual `[[label|id]]` links anywhere in the entry must point at existing ids.
   for (const id of linkTargets(JSON.stringify(e)))
     if (!allIds.has(id)) errors.push(`${at}: link target ${id} not found`);
-  if (e.parentId && !allIds.has(e.parentId))
-    warnings.push(`${at}: parentId ${e.parentId} not found (yet)`);
+  for (const msg of entryIssues(e, byId)) errors.push(`${at}: ${msg}`);
+  const al = alignment(e, pages);
+  if (al) {
+    alignChecked++;
+    if (al.ratio < ALIGN_MIN)
+      warnings.push(
+        `${at}: only ${(al.ratio * 100).toFixed(0)}% of ${al.size} text words occur on its cited pages — possible extraction or page mismatch. Missing e.g.: ${al.missing.slice(0, 8).join(", ")}`,
+      );
+  } else alignSkipped++;
+  const range = chunkRange.get(chunk);
+  if (range && (e.page < range[0] || (e.pageEnd ?? e.page) > range[1]))
+    errors.push(
+      `${at}: pages ${e.page}-${e.pageEnd ?? e.page} outside chunk range ${range[0]}-${range[1]}`,
+    );
   if (e.kind === "table") {
     if (!Array.isArray(e.columns) || !Array.isArray(e.rows))
       errors.push(`${at}: table needs columns and rows`);
-    else
+    else {
+      if (!e.columns.every((column) => typeof column === "string"))
+        errors.push(`${at}: table headings must be strings`);
       e.rows.forEach((r, i) => {
         if (!Array.isArray(r) || r.length !== e.columns.length)
           errors.push(
             `${at}: row ${i} has ${r?.length} cells, expected ${e.columns.length}`,
           );
+        else if (!r.every((cell) => typeof cell === "string"))
+          errors.push(`${at}: row ${i} cells must be strings`);
       });
+    }
   }
   if (
     (e.kind === "pathLevel" ||
@@ -232,7 +250,7 @@ const nameById = new Map(allEntries.map(({ e }) => [e.id, e.name]));
 const entryContent = (e: HandbookEntry): string => {
   const parts: string[] = [e.name, e.text];
   const anyE = e as unknown as Record<string, unknown>;
-  for (const key of ["fields", "stats"]) {
+  for (const key of ["fields", "stats", "circleNotes"]) {
     const f = anyE[key] as Record<string, string> | undefined;
     if (f) for (const [k, v] of Object.entries(f)) parts.push(k, v);
   }
@@ -253,9 +271,11 @@ const entryContent = (e: HandbookEntry): string => {
         .join(" lub "),
     );
   if (Array.isArray(anyE.rows))
-    for (const r of anyE.rows as string[][]) parts.push(...r);
+    for (const r of anyE.rows) {
+      if (Array.isArray(r)) parts.push(...r);
+    }
   if (Array.isArray(anyE.ranks))
-    for (const r of anyE.ranks as { text: string }[]) parts.push(r.text);
+    for (const r of anyE.ranks as { text: string }[]) parts.push(r?.text);
   if (Array.isArray(anyE.actions))
     for (const a of anyE.actions as {
       name: string;
@@ -263,6 +283,7 @@ const entryContent = (e: HandbookEntry): string => {
       activation?: string;
       fields?: Record<string, string>;
     }[]) {
+      if (!a) continue;
       parts.push(a.name, a.text, a.activation ?? "");
       for (const [k, v] of Object.entries(a.fields ?? {})) parts.push(k, v);
     }
@@ -273,12 +294,19 @@ const entryContent = (e: HandbookEntry): string => {
   const quest = anyE.quest as { task: string; reward: string } | undefined;
   if (quest) parts.push(quest.task, quest.reward);
   // Index entries (empty text + refs) list the referenced entries by name.
-  if (!e.text.trim() && Array.isArray(anyE.refs))
+  if (typeof e.text === "string" && !e.text.trim() && Array.isArray(anyE.refs))
     for (const id of anyE.refs as string[]) parts.push(nameById.get(id) ?? "");
   return parts.join(" ");
 };
 for (const { e } of allEntries) {
   const end = e.pageEnd ?? e.page;
+  if (
+    !Number.isInteger(e.page) ||
+    !Number.isInteger(end) ||
+    e.page < 1 ||
+    end > pages.length
+  )
+    continue;
   const content = entryContent(e);
   for (let p = e.page; p <= end; p++) addContent(p, content);
 }
@@ -303,9 +331,22 @@ for (const c of chunks) {
   }
 }
 
+// Honest totals: pages the coverage check could not or did not look at.
+const sourcePages = pages.filter((p) => words(p).length).length;
+const inChunk = new Set<number>();
+for (const c of chunks)
+  for (let p = c.pageStart; p <= c.pageEnd; p++) inChunk.add(p);
+const unchunked = pages
+  .map((p, i) => i + 1)
+  .filter(
+    (n) => words(pages[n - 1]!).length && !inChunk.has(n) && !SKIP_PAGES.has(n),
+  );
+if (!only.size && unchunked.length)
+  errors.push(`source pages with text but no chunk: ${unchunked.join(", ")}`);
+
 for (const w of warnings) console.warn(`warn  ${w}`);
 for (const e of errors) console.error(`error ${e}`);
 console.log(
-  `${chunks.length} chunks, ${allEntries.length} entries, ${checkedPages} pages checked, ${errors.length} errors, ${warnings.length} warnings`,
+  `${chunks.length} chunks, ${allEntries.length} entries, ${checkedPages}/${sourcePages} source pages coverage-checked (${SKIP_PAGES.size} legal pages skipped), ${alignChecked} entries alignment-checked (${alignSkipped} too short or invalid), ${errors.length} errors, ${warnings.length} warnings`,
 );
 process.exit(errors.length ? 1 : 0);

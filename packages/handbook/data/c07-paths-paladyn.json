@@ -1112,8 +1112,7 @@
       "parentId": "classPath:paladyn:smoczy_czempion",
       "text": "Otrzymujesz 1 z poniższych [w zależności od wybranego talentu specjalizacji poziomu 10-tego]:",
       "classPathId": "classPath:paladyn:smoczy_czempion",
-      "level": 10,
-      "choose": 1
+      "level": 10
     },
     {
       "id": "pathOption:paladyn:smoczy_czempion:10:straznicy_zycia_cel_zycia_swiatlo",

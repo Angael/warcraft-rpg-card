@@ -209,7 +209,7 @@ Typ: translokacja
 Czas rzucania: 0,5 tury (Towarzysza), darmowe (Łowcy)
 Koszt: darmowe
 Szansa: CHA+30`,
-      isPassive: false,
+      isPassive: true,
       puCost: 0,
       krag: 3,
     },

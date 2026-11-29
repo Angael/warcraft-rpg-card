@@ -23,6 +23,7 @@ import {
 import type { Character } from "@/types/character";
 import type {
   PathDecisionOption,
+  PathDecisionOptionGrant,
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
@@ -92,16 +93,44 @@ const hasPendingDecisionForLevel = (
 ): boolean =>
   pending.some((entry) => entry.pathId === pathId && entry.level === level);
 
+// Why: ownership is checked before this decision's own source is applied, so
+// a talent picked earlier yields the fallback instead of a duplicate grant.
+const resolveConditionalGrants = (
+  character: Character,
+  grants: PathDecisionOptionGrant | undefined,
+): PathDecisionOptionGrant | undefined => {
+  if (!grants?.abilityOrDuplicatePu) return grants;
+  const { abilityOrDuplicatePu, ...rest } = grants;
+  const owned = character.abilities.abilities.some(
+    (entry) => entry.abilityId === abilityOrDuplicatePu.ability.id,
+  );
+  if (owned) {
+    return {
+      ...rest,
+      pointsBonuses: {
+        ...rest.pointsBonuses,
+        generalPu:
+          (rest.pointsBonuses?.generalPu ?? 0) + abilityOrDuplicatePu.generalPu,
+      },
+    };
+  }
+  return {
+    ...rest,
+    abilities: [...(rest.abilities ?? []), abilityOrDuplicatePu.ability],
+  };
+};
+
 const applyResolvedGrants = (
   character: Character,
   grantedById: string,
   option: PathDecisionOption,
   selectedParameters: Record<string, string>,
+  isStartingDecision: boolean,
 ): {
   character: Character;
   effects: UnifiedGrantEffects;
 } => {
-  const grants = option.grants;
+  const grants = resolveConditionalGrants(character, option.grants);
   if (!grants) {
     return {
       character,
@@ -113,6 +142,7 @@ const applyResolvedGrants = (
     character,
     grants,
     selectedParameters,
+    isStartingDecision,
   );
 
   return {
@@ -215,6 +245,7 @@ export const applyPathDecisionSelection = (
       grantedById,
       option,
       selectedParameters,
+      decision.level === 1,
     );
     next = after;
     aggregateEffects = mergeUnifiedGrantEffects(aggregateEffects, effects);

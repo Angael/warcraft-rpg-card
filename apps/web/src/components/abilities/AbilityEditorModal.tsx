@@ -1,3 +1,7 @@
+/**
+ * Why: add catalog or custom abilities and edit stored ability overrides.
+ * Use in: the character sheet's ability manager.
+ */
 import {
   AbilityBookBrowser,
   type AbilityBookCandidate,
@@ -13,6 +17,7 @@ import {
 } from "@/domain/abilities/editor";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getClassAbilityBook } from "@/lib/classAbilityBook";
+import { canAddClassBookAbility } from "@/lib/classAbilityEligibility";
 import { fuzzySearch } from "@/lib/fuzzy";
 import {
   getRaceAbilityBook,
@@ -20,7 +25,6 @@ import {
   getRaceOrigins,
 } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
-import { CLASS_ID, isAbilitySchoolId } from "@/types/enums";
 import { Button, Group, Stack, Text } from "@/ui";
 import { Modal, NumberInput, Switch, TextInput, Textarea } from "@mantine/core";
 import { memo, useEffect, useMemo, useState } from "react";
@@ -54,6 +58,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   const raceId = useCharacterStore((state) => state.character.raceId);
   const originId = useCharacterStore((state) => state.character.originId);
   const classId = useCharacterStore((state) => state.character.classId);
+  const level = useCharacterStore((state) => state.character.experience.level);
   const unlockedClassAbilitySchools = useCharacterStore(
     (state) => state.character.abilities.unlockedClassAbilitySchools,
   );
@@ -94,23 +99,18 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
     [classId, unlockedClassAbilitySchools],
   );
 
-  const classBookFilteredByCircle = useMemo(() => {
-    const isTalentGatedClass =
-      classId === CLASS_ID.wojownik ||
-      classId === CLASS_ID.lotr ||
-      classId === CLASS_ID.druid;
-
-    if (!isTalentGatedClass) return classBook;
-
-    return classBook.filter((entry) => {
-      if (!entry.krag || entry.krag <= 2) return true;
-      const parts = entry.id.split(":");
-      const schoolId = parts[1];
-      if (!schoolId || !isAbilitySchoolId(schoolId)) return true;
-      const unlockedCircle = unlockedClassAbilityCircles[schoolId] ?? 0;
-      return unlockedCircle >= entry.krag;
-    });
-  }, [classBook, classId, unlockedClassAbilityCircles]);
+  const classBookFilteredByCircle = useMemo(
+    () =>
+      classBook.filter((entry) =>
+        canAddClassBookAbility(
+          entry,
+          classId,
+          level,
+          unlockedClassAbilityCircles,
+        ),
+      ),
+    [classBook, classId, level, unlockedClassAbilityCircles],
+  );
 
   const selectedOrigin = useMemo(() => {
     if (!raceBook || !originId) return null;

@@ -9,7 +9,7 @@ export const SCHOOL_KSIEGA_KOSMOSU = {
       id: "school:ksiega_kosmosu:wywyzszenie_konstelara",
       name: "Wywyższenie Konstelara",
       description:
-        "Twoje ciało staje się złożone jedynie z Mocy Tajemnej. Od tej pory nie masz wartości Punktów Życia; za każdym razem, kiedy otrzymujesz obrażenia, zmniejszają one twoją wartość Punktów Energii. Zyskujesz nowy wzór na Energię, który równy jest: 𝐩𝐨𝐳𝐢𝐨𝐦 𝐱 (𝐒𝐏𝐓+𝐒𝐓𝐀) 1/5 STA + 1/5 SPT + + 10 (mały) lub 12 (średni) lub 14 (duży). 𝟐𝟎 Wszystkie zdolności i efekty, które przywracają punkty Życia, zamiast tego przywracają Ci Energię, jednak jedynie 50% wartości (jeśli efekt przywróciłby Ci 12 Życia, przywróci zamiast tego 6 Energii, minimum 1). Nie musisz (i nie możesz) jeść, pić, spać ani oddychać. Ilekroć umrzesz na Planie Rzeczywistym, twoja esencja wraca do Wymiaru Porządku, skąd może zostać przywołana (1 Punkt Przygotowania, 30 minut czasu) przez Przyjazną Ci postać z Sztuką Magiczną na poziomie 3 (możesz odmówić przywołania). Masz możliwość iluzorycznego zachowania swojej pierwotnej formy organicznej – wejście lub wyjście z formy organicznej zajmuje 0,5 tury. Będąc w formie organicznej, szanse wszystkich akcji oraz reakcji są zmniejszone o 10. Iluzję wyczuć mogą jedynie istoty posiadające „Wyczucie Aury (3)”, zdając specjalny rzut przeciwstawny przeciw Ukryciu + 20 postaci konstelara.",
+        "Twoje ciało staje się złożone jedynie z Mocy Tajemnej. Od tej pory nie masz wartości Punktów Życia; za każdym razem, kiedy otrzymujesz obrażenia, zmniejszają one twoją wartość Punktów Energii. Zyskujesz nowy wzór na Energię, który równy jest: 1/5 STA + 1/5 SPT + (poziom x (SPT + STA)) / 20 + 10 (mały) lub 12 (średni) lub 14 (duży). Wszystkie zdolności i efekty, które przywracają punkty Życia, zamiast tego przywracają Ci Energię, jednak jedynie 50% wartości (jeśli efekt przywróciłby Ci 12 Życia, przywróci zamiast tego 6 Energii, minimum 1). Nie musisz (i nie możesz) jeść, pić, spać ani oddychać. Ilekroć umrzesz na Planie Rzeczywistym, twoja esencja wraca do Wymiaru Porządku, skąd może zostać przywołana (1 Punkt Przygotowania, 30 minut czasu) przez Przyjazną Ci postać z Sztuką Magiczną na poziomie 3 (możesz odmówić przywołania). Masz możliwość iluzorycznego zachowania swojej pierwotnej formy organicznej – wejście lub wyjście z formy organicznej zajmuje 0,5 tury. Będąc w formie organicznej, szanse wszystkich akcji oraz reakcji są zmniejszone o 10. Iluzję wyczuć mogą jedynie istoty posiadające „Wyczucie Aury (3)”, zdając specjalny rzut przeciwstawny przeciw Ukryciu + 20 postaci konstelara.",
       isPassive: true,
       puCost: 1,
       krag: 1,
@@ -44,7 +44,7 @@ Koszt: 2 KM, 4 Energii
 Szansa: pewne`,
       isPassive: false,
       puCost: 2,
-      krag: 2,
+      krag: 3,
     },
     kolapsar: {
       id: "school:ksiega_kosmosu:kolapsar",
@@ -58,7 +58,7 @@ Koszt: 1 KM
 Szansa: pewne`,
       isPassive: false,
       puCost: 1,
-      krag: 2,
+      krag: 3,
     },
     manipulacja_energia_prozni: {
       id: "school:ksiega_kosmosu:manipulacja_energia_prozni",
@@ -72,7 +72,7 @@ Koszt: 2 KM, 6 Energii
 Szansa: UM`,
       isPassive: false,
       puCost: 2,
-      krag: 2,
+      krag: 3,
     },
     supernowa: {
       id: "school:ksiega_kosmosu:supernowa",
@@ -86,7 +86,7 @@ Koszt: 1 KM, 4 Energii
 Szansa: UM-5`,
       isPassive: false,
       puCost: 3,
-      krag: 2,
+      krag: 3,
     },
   },
 } satisfies AbilitySchoolDefinition;

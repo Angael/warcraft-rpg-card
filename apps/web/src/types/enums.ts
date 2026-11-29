@@ -76,6 +76,7 @@ export const CLASSES = [
   "Druid",
   "Łowca Demonów", // Demon Hunter
   "Rycerz Śmierci", // Death Knight
+  "Majster", // Tinker
 ] as const;
 
 export type Class = (typeof CLASSES)[number];
@@ -91,6 +92,7 @@ export const CLASS_ID = {
   szaman: "szaman",
   czarnoksieznik: "czarnoksieznik",
   mag: "mag",
+  majster: "majster",
 } as const;
 
 export type ClassId = (typeof CLASS_ID)[keyof typeof CLASS_ID];
@@ -185,6 +187,15 @@ export const CLASS_PATH_ID = {
   mag_technomag: "mag_technomag",
   mag_arkaniczny_animator: "mag_arkaniczny_animator",
   mag_zaklinacz_bojowy: "mag_zaklinacz_bojowy",
+  majster_gnomia_inzynieria: "majster_gnomia_inzynieria",
+  majster_goblinska_inzynieria: "majster_goblinska_inzynieria",
+  majster_krasnoludzka_inzynieria: "majster_krasnoludzka_inzynieria",
+  majster_inzynieria_draenei: "majster_inzynieria_draenei",
+  majster_inzynieria_plagi: "majster_inzynieria_plagi",
+  majster_inzynieria_plonacego_legionu: "majster_inzynieria_plonacego_legionu",
+  majster_tytaniczna_inzynieria: "majster_tytaniczna_inzynieria",
+  majster_inzynieria_mogu: "majster_inzynieria_mogu",
+  majster_inzynieria_saperska: "majster_inzynieria_saperska",
 } as const;
 
 export type ClassPathId = (typeof CLASS_PATH_ID)[keyof typeof CLASS_PATH_ID];
@@ -295,6 +306,10 @@ export const ABILITY_SCHOOL_ID = {
   zakazana_ksiega_nekromancji: "zakazana_ksiega_nekromancji",
   ziemia: "ziemia",
   zniszczenie: "zniszczenie",
+  fortyfikacja: "fortyfikacja",
+  inzynieria_ogolna: "inzynieria_ogolna",
+  rozbiorka: "rozbiorka",
+  wsparcie: "wsparcie",
 } as const;
 
 export type AbilitySchoolId =

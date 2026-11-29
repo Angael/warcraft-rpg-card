@@ -1,7 +1,5 @@
 /**
- * Why: Mantine's useMediaQuery reports `undefined`/false on the first render and only corrects itself in an
- * effect, so layout that depends on it (mobile tab bar, resource strip) flickers off on every remount.
- * This reads matchMedia synchronously via useSyncExternalStore, so the first render is already correct.
+ * Why: Mantine's useMediaQuery is wrong on first render, so viewport-driven layout flickers; this reads matchMedia synchronously via useSyncExternalStore.
  * Use in: any component choosing layout by viewport. Prefer CSS media queries when markup can stay the same.
  */
 import { useCallback, useSyncExternalStore } from "react";

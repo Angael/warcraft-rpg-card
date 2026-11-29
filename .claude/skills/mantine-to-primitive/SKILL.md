@@ -42,6 +42,10 @@ add it to this table.
 
 Each entry: what went wrong → why → the rule now.
 
+### 2026-11-29 · Class warning lost contrast in dark mode
+- Mantine's dark `Alert` rendered pale text over a light tinted panel in the wizard.
+- Use the wizard's inset `Card` with semantic `Text` for a static warning, and preserve its alert role.
+
 ### 2026-11-28 · Two textareas only used half the tile
 - **What:** `Grid.Col span={{ base: 12, md: 6 }}` ×2 became `SimpleGrid minColWidth={280}`. In a ~1300px
   tile the fields took 2 of 4 columns, leaving the right half empty.

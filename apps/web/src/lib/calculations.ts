@@ -38,6 +38,7 @@ export const CLASS_BUM_FORMULA_BY_CLASS_ID: Record<ClassId, string> = {
   [CLASS_ID.szaman]: "1/2 x (SPT + INT)",
   [CLASS_ID.czarnoksieznik]: "1/2 x (SPT + INT)",
   [CLASS_ID.mag]: "1/2 x (SPT + INT)",
+  [CLASS_ID.majster]: "1/2 x (SPT + INT)",
 };
 
 export const calculateClassBUM = (
@@ -114,10 +115,10 @@ export const calculateMaxStamina = (sta: number): number => {
 
 /**
  * Calculate speed (Szybkość)
- * Formula: 1/5 AGY
+ * Formula: 1/5 AGY, plus 3 at Spostrzegawczość rank 3 (PDF p. 189)
  */
-export const calculateSpeed = (agy: number): number => {
-  return floor1(agy / 5);
+export const calculateSpeed = (agy: number, awarenessRank = 0): number => {
+  return floor1(agy / 5 + (awarenessRank >= 3 ? 3 : 0));
 };
 
 /**
@@ -147,7 +148,7 @@ export const calculateRun = (agy: number): number => {
 /**
  * Calculate skill chance (Szansa na sukces)
  * Formula:
- * - Umiejętności bitewne: 3/5 Cechy + 10 + modyfikator
+ * - Umiejętności bitewne: 1/2 Cechy + 10 + modyfikator (PDF p.15)
  * - Umiejętności podstawowe: 1/2 Cechy + 15 + modyfikator
  */
 export const calculateSkillChance = (
@@ -156,31 +157,27 @@ export const calculateSkillChance = (
   skillModifier: number,
 ): number => {
   if (isBattleSkill) {
-    return floor1((3 * characteristicValue) / 5 + 10 + skillModifier);
+    return floor1(characteristicValue / 2 + 10 + skillModifier);
   }
   return floor1(characteristicValue / 2 + 15 + skillModifier);
 };
 
 /**
  * Calculate displayed armor value (Pancerz)
- * Formula: equipment armor + additional armor bonuses + talent armor bonuses.
- * Displayed value is rounded down.
+ * Includes +1 at Wytrzymałość rank 3 (PDF p. 190). Displayed value is rounded down.
  */
 export const calculateTotalArmor = (
   equipmentArmor: number,
   armorBonus: number,
   armorBonusFromTalents: number,
+  enduranceRank = 0,
 ): number => {
-  return Math.floor(equipmentArmor + armorBonus + armorBonusFromTalents);
-};
-
-/**
- * Calculate initiative modifier
- * Formula: Based on AGY and other bonuses
- */
-export const calculateInitiative = (agy: number, bonus: number = 0): number => {
-  const agyModifier = (agy - 10) / 2;
-  return floor1(agyModifier + bonus);
+  return Math.floor(
+    equipmentArmor +
+      armorBonus +
+      armorBonusFromTalents +
+      (enduranceRank >= 3 ? 1 : 0),
+  );
 };
 
 /**

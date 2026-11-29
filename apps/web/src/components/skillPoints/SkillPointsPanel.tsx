@@ -82,12 +82,19 @@ export function SkillPointsPanel() {
           cost: `${entry.paidCost} PU`,
         })),
       ...details.alchemyRecipes
-        .filter((entry) => entry.paidCost > 0)
+        .filter((entry) => entry.paidCost > 0 || entry.restrictedCost > 0)
         .map((entry) => ({
           key: `recipe-${entry.recipeId}`,
           kind: "Receptura",
           name: entry.name,
-          cost: `${entry.paidCost} PU`,
+          cost: [
+            entry.restrictedCost > 0
+              ? `${entry.restrictedCost} PU alchemii`
+              : null,
+            entry.paidCost > 0 ? `${entry.paidCost} PU` : null,
+          ]
+            .filter(Boolean)
+            .join(" + "),
           tone: "accent" as const,
         })),
     ];

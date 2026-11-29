@@ -112,7 +112,7 @@ Inne efekty:
 Wszystkie juki i przedmioty znajdujące się na udźwigu Druida w tej formie spadają na ziemię, kiedy ten wychodzi z tej formy.
 Jeśli Druid wychodzi z tej formy, kiedy inna istota dosiada go, istota dosiadająca musi wykonać test na Akrobatykę – jeśli nie zda zostaje powalony na ziemię i otrzymuje 1d4 obrażeń prawdziwych.`,
       isPassive: false,
-      puCost: 1,
+      puCost: 0,
       krag: 1,
     },
     dzikosc: {

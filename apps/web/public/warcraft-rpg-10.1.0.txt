@@ -260,7 +260,7 @@ Strona | 7
 Akcja „Atak podstawowy” zajmuje 0,5 tury i powoduje wyprowadzania standardowego ataku w walce wręcz.
 Jego szansa na sukces to WS + MBB. Zadaje on obrażenia od broni (szczegóły w Suplemencie Przedmiotów).
 Atak podstawowy bez broni zadaje obrażenia równe 1+1/20 STR.
-Atak podstawowy bronią improwizowaną zadaje obrażenia równe 1d6-1+1/20 STR [broń jednoręczna], lub 1d102+1/10 STR [broń dwuręczna]. Szansa na trafienie ataku wyprowadzonego bronią improwizowaną jest
+Atak podstawowy bronią improwizowaną zadaje obrażenia równe 1d6-1+1/20 STR [broń jednoręczna], lub 1d10-2+1/10 STR [broń dwuręczna]. Szansa na trafienie ataku wyprowadzonego bronią improwizowaną jest
 zmniejszona o 10.
 
 Strzał Podstawowy
@@ -615,18 +615,10 @@ Każda klasa posiada ścieżki, które zapewniają postaci liczne bonusy i stano
 ze ścieżkami.
 
 KROK PIĄTY: USTALANIE STATYSTYK
-poziom x STA
-
-Życie: 1/5 STA +
-+ 8 (mały*) lub 10 (średni*) lub 12 (duży*)
-20
+Życie: 1/5 STA + (poziom x STA)/20 + 8 (mały*) lub 10 (średni*) lub 12 (duży*)
 Trafienie Krytyczne: 10+1/5 PER %
 Obrażenia Krytyczne: 150% obrażeń (x1,5)
-poziom x SPT
-
-Energia: 1/5 SPT +
-+4
-50
+Energia: 1/5 SPT + (poziom x SPT)/50 +4
 Bazowe Umiejętności Magiczne (BUM): zależne od klasy (tabelka)
 Umiejętności Magiczne (UM): BUM + Sztuka Magiczna (SM) + dodatkowe modyfikatory (np. korzystanie z
 Kostura)
@@ -29022,10 +29014,7 @@ Wywyższenie Konstelara (pasywna)
 Twoje ciało staje się złożone jedynie z Mocy Tajemnej. Od tej pory nie masz wartości Punktów Życia; za
 każdym razem, kiedy otrzymujesz obrażenia, zmniejszają one twoją wartość Punktów Energii. Zyskujesz nowy
 wzór na Energię, który równy jest:
-𝐩𝐨𝐳𝐢𝐨𝐦 𝐱 (𝐒𝐏𝐓+𝐒𝐓𝐀)
-1/5 STA + 1/5 SPT +
-+ 10 (mały) lub 12 (średni) lub 14 (duży).
-𝟐𝟎
+1/5 STA + 1/5 SPT + (poziom x (SPT + STA)) / 20 + 10 (mały) lub 12 (średni) lub 14 (duży).
 Wszystkie zdolności i efekty, które przywracają punkty Życia, zamiast tego przywracają Ci Energię, jednak
 jedynie 50% wartości (jeśli efekt przywróciłby Ci 12 Życia, przywróci zamiast tego 6 Energii, minimum 1). Nie
 musisz (i nie możesz) jeść, pić, spać ani oddychać. Ilekroć umrzesz na Planie Rzeczywistym, twoja esencja

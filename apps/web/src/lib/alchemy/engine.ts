@@ -67,3 +67,26 @@ export const validateBrewIngredients = (
     missing,
   };
 };
+
+/**
+ * Carried weight of structured alchemy stock (PDF: potions 0,25 j. unless noted,
+ * gathered plants 0,05 j.). Reads the stock maps (source of truth), not the
+ * mirrored `equipment.items` entries, so nothing is counted twice.
+ */
+export const calculateAlchemyStockWeight = (
+  alchemy: Pick<
+    CharacterAlchemyState,
+    "ingredientStockById" | "brewedPotionStockByRecipeId"
+  >,
+): number => {
+  let total = 0;
+  for (const [id, qty] of Object.entries(alchemy.ingredientStockById ?? {})) {
+    total += getIngredientWeight(id) * normalizeStockValue(qty);
+  }
+  for (const [id, qty] of Object.entries(
+    alchemy.brewedPotionStockByRecipeId ?? {},
+  )) {
+    total += getPotionWeight(id) * normalizeStockValue(qty);
+  }
+  return Math.round(total * 100) / 100;
+};

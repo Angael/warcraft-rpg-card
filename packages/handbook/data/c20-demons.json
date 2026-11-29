@@ -217,13 +217,11 @@
         },
         {
           "name": "Atak podstawowy",
-          "text": "1d6+1 [fizyczne], 15%",
-          "activation": null
+          "text": "1d6+1 [fizyczne], 15%"
         },
         {
           "name": "Strzał podstawowy",
-          "text": "1d8+3 [Fel], 33%",
-          "activation": null
+          "text": "1d8+3 [Fel], 33%"
         },
         {
           "name": "Władca Żałosnych",

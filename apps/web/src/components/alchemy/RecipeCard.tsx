@@ -1,3 +1,8 @@
+/**
+ * Why: display a recipe and expose the character's learning and stock actions.
+ * Use in: the recipe list in the character sheet's alchemy tab.
+ */
+import { canLearnAlchemyRecipe } from "@/lib/alchemy/access";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import { Badge, Button, Group, IconButton, Tooltip } from "@/ui";
@@ -24,6 +29,9 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
   const hasPotionStock = craftedCount > 0;
   const isKnown = alchemy.knownRecipeIds.includes(recipe.id);
   const isAlwaysKnown = recipe.puCost === 0;
+  const isLocked = useCharacterStore(
+    (state) => !isKnown && !canLearnAlchemyRecipe(state.character, recipe.id),
+  );
   const recipeIconSrc = useMemo(() => {
     if (recipe.imageSrc) return recipe.imageSrc;
     const [, , suffix = ""] = recipe.id.split(":");
@@ -56,11 +64,14 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
               aria-label={
                 isKnown ? "Oznacz jako nieznaną" : "Oznacz jako znaną"
               }
+              disabled={isLocked}
               onClick={() => setRecipeKnown(recipe.id, !isKnown)}
               tooltip={
-                isKnown
-                  ? "Kliknij, aby oznaczyć jako nieznaną."
-                  : "Kliknij, aby oznaczyć jako znaną."
+                isLocked
+                  ? `Brak dostępu do ${recipe.circle}. Kręgu Księgi Tajemnic Alchemicznych.`
+                  : isKnown
+                    ? "Kliknij, aby oznaczyć jako nieznaną."
+                    : "Kliknij, aby oznaczyć jako znaną."
               }
             >
               {isKnown ? <BookCheck size={16} /> : <BookX size={16} />}

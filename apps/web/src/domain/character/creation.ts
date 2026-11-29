@@ -3,6 +3,12 @@ import type {
   RaceAbilityBookEntry,
 } from "@/data/abilities/races/types";
 import type { ClassPathDecisionDefinition } from "@/data/paths/types";
+import { getStartingSize } from "@/data/races";
+import {
+  type ClassStarterKit,
+  type StarterKitSelections,
+  resolveStarterKitItems,
+} from "@/data/starting/classStarterKits";
 import type {
   ClassStarterAbilities,
   ClassStartingData,
@@ -33,6 +39,7 @@ import {
   type ClassPathId,
   RACE_ID,
   type RaceId,
+  isOriginId,
 } from "@/types/enums";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
 
@@ -121,7 +128,7 @@ export const mapSkillRanks = (
       if (!reference) return null;
       const rank = clampSkillRank(reference, entry.rank);
       const previousRank = characterSkills[reference.key]?.rank ?? 0;
-      if (rank <= previousRank) return null;
+      if (rank <= 0) return null;
       return { skillKey: reference.key, rank, previousRank };
     })
     .filter(
@@ -149,6 +156,9 @@ interface CreateCharacterFromWizardInput {
   classStartingData: ClassStartingData | null;
   classStarterAbilities: ClassStarterAbilities;
   level1PathDecision: ClassPathDecisionDefinition | null;
+  /** Null: player skips the handbook kit (campaign-adjusted equipment). */
+  starterKit?: ClassStarterKit | null;
+  starterKitSelections?: StarterKitSelections;
 }
 
 const applyCreationEffects = (
@@ -204,6 +214,15 @@ export const createCharacterFromWizardInput = (
     classId: input.selectedClass,
     classPathId: input.selectedPathDefinitionPathId,
     pathId: input.selectedPath,
+    physicalAttributes: input.selectedRace
+      ? {
+          ...character.physicalAttributes,
+          size: getStartingSize(
+            input.selectedRace,
+            isOriginId(input.originId) ? input.originId : null,
+          ),
+        }
+      : character.physicalAttributes,
     resources: {
       ...character.resources,
       energyName: getDefaultEnergyResourceNameForClass(input.selectedClass),
@@ -302,6 +321,36 @@ export const createCharacterFromWizardInput = (
       effects,
       `class:${input.selectedClass}`,
     );
+  }
+
+  if (input.starterKit) {
+    const kitItems = resolveStarterKitItems(
+      input.starterKit,
+      input.starterKitSelections ?? {},
+    );
+    const kitNotes = kitItems
+      .filter(({ weapon, armor }) => !weapon && !armor)
+      .map(({ name, quantity, weight, description }) =>
+        [
+          quantity > 1 ? `${quantity}× ${name}` : name,
+          description,
+          weight > 0 ? `${Number((quantity * weight).toFixed(2))} j.` : "",
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      )
+      .join("\n");
+    character = {
+      ...character,
+      weapons: kitItems.flatMap(({ weapon }) =>
+        weapon ? [{ ...weapon }] : [],
+      ),
+      equipment: {
+        ...character.equipment,
+        armor: kitItems.flatMap(({ armor }) => (armor ? [{ ...armor }] : [])),
+        inventoryNotes: kitNotes,
+      },
+    };
   }
 
   if (input.level1PathDecision) {

@@ -2499,6 +2499,7 @@
       "page": 148,
       "level": 7,
       "parentId": "pathLevel:szaman:goblinska_szkola_szamanizmu:7",
+      "classPathId": "classPath:szaman:goblinska_szkola_szamanizmu",
       "fields": {
         "Typ": "przywołanie",
         "Koszt": "3 Energii, 1 Złomu",

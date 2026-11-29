@@ -1,5 +1,5 @@
 /**
- * Why: calculate free and paid alchemy recipe spending from the grant ledger.
+ * Why: calculate free and paid alchemy recipe spending from the grant ledger; restricted alchemy PU (pointsBonuses.alchemyRecipePu) pays before general PU.
  * Use in: PU spending summaries and alchemy progression displays.
  * Keep out: brewing execution and UI-only formatting.
  */
@@ -59,17 +59,26 @@ export const getAppliedFreeRecipeIds = (character: Character): string[] => {
   return applied;
 };
 
+export const getAlchemyRestrictedPu = (character: Character): number =>
+  Object.values(
+    character.grantLedger.pointsBonuses.alchemyRecipePu ?? {},
+  ).reduce((sum, amount) => sum + Math.max(0, Math.floor(amount)), 0);
+
 export interface AlchemyRecipePuEntry {
   recipeId: string;
   name: string;
   circle: AlchemyRecipeCircle;
   puCost: number;
   paidCost: number;
+  restrictedCost: number;
   isFree: boolean;
 }
 
 export interface AlchemyRecipePuSpending {
+  /** General PU spent on recipes (after the restricted alchemy pool). */
   totalSpentPU: number;
+  /** Restricted alchemy-only PU granted and how much of it is used. */
+  restrictedPU: { total: number; spent: number };
   entries: AlchemyRecipePuEntry[];
 }
 
@@ -88,6 +97,7 @@ export const calculateAlchemyRecipePuSpending = (
         circle: recipe.circle,
         puCost: recipe.puCost,
         paidCost: isFree ? 0 : recipe.puCost,
+        restrictedCost: 0,
         isFree,
       } satisfies AlchemyRecipePuEntry;
     })
@@ -97,8 +107,19 @@ export const calculateAlchemyRecipePuSpending = (
       return a.name.localeCompare(b.name, "pl-PL");
     });
 
+  const restrictedTotal = getAlchemyRestrictedPu(character);
+  let available = restrictedTotal;
+  for (const entry of entries) {
+    entry.restrictedCost = Math.min(entry.paidCost, available);
+    entry.paidCost -= entry.restrictedCost;
+    available -= entry.restrictedCost;
+  }
   return {
     totalSpentPU: entries.reduce((sum, entry) => sum + entry.paidCost, 0),
+    restrictedPU: {
+      total: restrictedTotal,
+      spent: restrictedTotal - available,
+    },
     entries,
   };
 };

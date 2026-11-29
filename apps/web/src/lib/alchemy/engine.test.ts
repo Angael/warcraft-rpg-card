@@ -1,6 +1,7 @@
+import { ALCHEMY_INGREDIENTS, ALCHEMY_RECIPES } from "@/data/alchemy";
 import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
 import { describe, expect, it } from "vitest";
-import { validateBrewIngredients } from "./engine";
+import { calculateAlchemyStockWeight, validateBrewIngredients } from "./engine";
 
 describe("alchemy engine", () => {
   it("validates missing ingredients for brew", () => {
@@ -37,5 +38,12 @@ describe("alchemy engine", () => {
 
     expect(result.ok).toBe(true);
     expect(result.missing).toHaveLength(0);
+  });
+
+  it("weighs structured stock: potions 0.25 j., plants 0.05 j.", () => {
+    const state = createDefaultCharacterAlchemyState();
+    state.ingredientStockById[Object.values(ALCHEMY_INGREDIENTS)[0].id] = 10;
+    state.brewedPotionStockByRecipeId[Object.values(ALCHEMY_RECIPES)[0].id] = 3;
+    expect(calculateAlchemyStockWeight(state)).toBe(1.25);
   });
 });

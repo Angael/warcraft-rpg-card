@@ -488,7 +488,9 @@ export function ClassTab() {
         <Stack gap="sm">
           {!pathDefinition ? (
             <Text size="sm" color="muted">
-              Brak definicji ścieżki dla tej klasy.
+              Ta ścieżka nie ma jeszcze danych progresji w aplikacji — żadne jej
+              decyzje ani bonusy nie są przyznawane automatycznie. Prowadź ją
+              ręcznie według podręcznika.
             </Text>
           ) : availableDecisionDefs.length === 0 ? (
             <Text size="sm" color="muted">

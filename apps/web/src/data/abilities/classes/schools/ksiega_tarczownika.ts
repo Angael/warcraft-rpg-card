@@ -164,7 +164,7 @@ Szansa: UM`,
       description:
         "[brak kosztu PU] Tarczownik uczy się skuteczniej bronić swoich sojuszników przed wrogimi atakami. Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d8+1/10 CHA. Awanse (4): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d10+1/10 CHA. Awanse (8): Zwiększa wartość redukcji obrażeń „Świetlistego Przechwycenia” do 1d12+1/10 CHA.",
       isPassive: true,
-      puCost: 3,
+      puCost: 0,
       krag: 3,
     },
     przekazanie_ochrony: {

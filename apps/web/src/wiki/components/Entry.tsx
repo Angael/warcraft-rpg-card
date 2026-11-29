@@ -1,4 +1,3 @@
-import { FormulaText } from "@/components/shared/FormulaText";
 /**
  * Why: handbook entry rendering shared by wiki pages and quick-find previews: EntryLink (router link that the
  * HoverPreviewLayer picks up), RichText (FORMAT.md markup: paragraphs, lists, sub-headings, **bold**, with
@@ -8,6 +7,7 @@ import { FormulaText } from "@/components/shared/FormulaText";
  * Use in: wiki pages, QuickFindDialog, HoverPreviewLayer.
  * Keep out: data loading (use useHandbook) and page layout.
  */
+import { FormulaText } from "@/components/shared/FormulaText";
 import { Badge, Chip, ChipGroup, Table, type Tone } from "@/ui";
 import {
   type HandbookEntry,
@@ -708,6 +708,7 @@ export function TableView({
   maxRows,
   tableId,
   compact,
+  links = true,
 }: {
   columns: string[];
   rows: string[][];
@@ -715,6 +716,7 @@ export function TableView({
   /** Table entry id: cells naming one of its `item` children link to that item. */
   tableId?: string;
   compact?: boolean;
+  links?: boolean;
 }) {
   const hb = useHandbook();
   const shown = maxRows ? rows.slice(0, maxRows) : rows;
@@ -783,7 +785,16 @@ export function TableView({
                       <EntryLink id={itemId}>{cell}</EntryLink>
                     </span>
                   ) : cell ? (
-                    <StatValue text={cell} />
+                    cell.includes("[[") ? (
+                      <InlineText
+                        text={cell}
+                        selfId={tableId}
+                        previews={!compact}
+                        links={links}
+                      />
+                    ) : (
+                      <StatValue text={cell} />
+                    )
                   ) : (
                     <span className={s.emptyCell}>—</span>
                   )}
@@ -849,6 +860,7 @@ export function TableBlock({
           maxRows={compact ? 10 : undefined}
           tableId={entry.id}
           compact={compact}
+          links={links}
         />
       ) : null}
       <TableNotes entry={entry} compact={compact} links={links} />

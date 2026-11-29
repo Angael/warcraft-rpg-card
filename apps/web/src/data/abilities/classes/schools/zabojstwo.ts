@@ -176,7 +176,7 @@ Koszt: 2 Energii
 Zasięg: 3+1/20 AGY
 Szansa: WS + MBB + 5`,
       isPassive: false,
-      puCost: 0,
+      puCost: 1,
       krag: 1,
     },
     matactwo: {

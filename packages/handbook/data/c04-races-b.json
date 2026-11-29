@@ -4,11 +4,10 @@
   "pageEnd": 50,
   "entries": [
     {
-      "id": "origin:plemiona_trolli:trolle_zandalari",
-      "kind": "origin",
+      "id": "race:trolle_zandalari",
+      "kind": "race",
       "name": "Trolle Zandalari",
       "page": 36,
-      "parentId": "race:plemiona_trolli",
       "text": "### Kraina Bogów\n\nZandalari są niezwykle potężnym podgatunkiem Trolli. Byli pierwszym plemieniem, jakie osiedliło się w Górach Zandalaru, które są domem dla licznych Loa – bóstw czczonych przez Trolle. Stworzyli oni najstarszą rodzimą dla Azeroth cywilizację, która wkrótce przerodziła się w wielkie Imperium. Ośrodek ich mocy znajduje się w Złotym Mieście Zuldazar.\n\n### Miasto Złota\n\nUlice Zuldazaru są ponoć wybrukowane złotem. Zandalar jest jednak skąpany w magicznych mgłach, które chronią go przed światem zewnętrznym. Daremne starania awanturników, którzy szukali krainy płynącej złotem, sprowadziły na większość z nich jedynie tułaczkę i śmierć na otwartym oceanie.",
       "fields": {
         "Rozmiar": "średni [2,2-2,7 m]",
@@ -22,7 +21,7 @@
       "kind": "ability",
       "name": "Trollowa regeneracja",
       "page": 36,
-      "parentId": "origin:plemiona_trolli:trolle_zandalari",
+      "parentId": "race:trolle_zandalari",
       "text": "jeśli troll jest ranny, a nie otrzymał obrażeń w ciągu tej i ostatniej tury, na końcu tury przywraca sobie 1d4-1 punktów [[Życia|keyword:zycie]] (1d2-1 jeśli troll jest nieprzytomny)."
     },
     {
@@ -30,7 +29,7 @@
       "kind": "ability",
       "name": "Kraina Bogów",
       "page": 36,
-      "parentId": "origin:plemiona_trolli:trolle_zandalari",
+      "parentId": "race:trolle_zandalari",
       "text": "otrzymujesz „Mistycyzm (1)”. Wybierz Loa, którego czcisz, a otrzymasz Jego błogosławieństwo:\n- Rezan, Loa Królów – otrzymujesz 1 dodatkowy Punkt Przeznaczenia. Kiedy używasz Punktu Przeznaczenia w celu przerzutu, rzucasz 2 razy i wybierasz wynik.\n- Gonk, Władca Łowów – zwiększa zasięg ruchów twojej postaci o +1/+1/+2. Zaczynasz z umiejętnością „Sztuka Przetrwania (1)”.\n- Pa’ku, Mistrzyni Wiatrów – zwiększa szansę na sukces „Uniku” i „Parady” o 5.\n- Bwonsamdi, Loa Śmierci – kiedy otrzymujesz obrażenia i masz z tego powodu stracić przytomność, otrzymujesz dodatkową 1 turę (można użyć raz na godzinę). Zdolność nie aktywuje się, jeśli otrzymane obrażenia są wystarczające do zabicia postaci. Tracisz przytomność dopiero, jeśli na jej koniec twoje [[Życie|keyword:zycie]] nadal pozostaje ujemne.\n- Torga, Mądry Loa Żółwi –zyskujesz 3 PU do wykorzystania na zdolności aktywne. Otrzymujesz „Koncentrację (1)”.\n- Krag’wa, Pan Żab – kiedy twoja Energia spadnie poniżej 1/3 wartości maksymalnej, możesz przywrócić sobie 1/3 swojej maksymalnej Energii [efekt można aktywować raz na godzinę i jest to pewna akcja darmowa].\n- Akunda, Loa Nowego Początku – otrzymujesz 2 PU na um. podst., 2 PU na um. bitewne i 2 PU na um. zaawansowane. Twoje nowe imię brzmi „Akunda”.\n- Jani, Władca Śmieci – rzut 99-100 liczy się jak krytyczny sukces. Jeśli poszukujesz przedmiotu o wartości poniżej 10 srebra, masz szansę znaleźć go – rzut to SPT+10-wartość w srebrze [można użyć raz na dzień, a akcja zajmuje 1 minutę]. Znalezionego przedmiotu nie można sprzedać, trzeba zaś wyrzucić w okresie do 5 dni od znalezienia."
     },
     {

@@ -1657,6 +1657,7 @@
       "page": 430,
       "parentId": "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
       "text": "Umożliwia zapisanie na zwoju zdolności Kręgu II (typu Wzmocnienie, Pocisk, Natychmiastowe, Translokacja). Każdy może użyć zdolności za połowę jej kosztu energii. Sukces zdolności równy jest (Umiejętności Magicznych osoby używającej zwoju -10). Rzucenie zaklęcia ze zwoju zajmuje 0,5 tury + czas rzucania zaklęcia oraz liczy się jako typ akcji \"użycie przedmiotu\".",
+      "circle": 2,
       "activation": "aktywna",
       "puCost": 2,
       "requirements": [
@@ -1673,6 +1674,7 @@
       "page": 430,
       "parentId": "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
       "text": "Umożliwia naniesienie ulepszenia z Zaklinania na zwój. Jeśli ulepszenie powoduje wygenerowanie losowych statystyk, odkryją się one na zwoju. Przeniesienie ulepszenia ze zwoju na fragment ekwipunku zajmuje 30 minut i jest akcją pewną. Ulepszenie można przenieść jedynie na przedmiot zwykły lub magiczny.",
+      "circle": 2,
       "activation": "aktywna",
       "puCost": 1,
       "fields": {
@@ -1686,6 +1688,7 @@
       "page": 430,
       "parentId": "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
       "text": "Po użyciu zwój zaczyna unosić się w pobliżu posiadacza, tworząc Osłonę. Zwój działa przez 10 tur lub do wyczerpania wartości [[osłony|keyword:oslona]]. Każdą osobę może chronić jednocześnie tylko 1 zwój osłony magicznej.",
+      "circle": 2,
       "activation": "aktywna",
       "puCost": 1,
       "fields": {
@@ -1702,6 +1705,7 @@
       "page": 430,
       "parentId": "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
       "text": "Umożliwia zapisanie na zwoju zdolności Kręgu III (typu Wzmocnienie, Pocisk, Natychmiastowe, Translokacja). Każdy może użyć zdolności za połowę jej kosztu energii (nie mniej niż 1). Sukces zdolności równy jest (Umiejętności Magicznych osoby używającej zwoju – 20). Rzucenie zaklęcia ze zwoju zajmuje 1 turę + czas rzucania zaklęcia oraz liczy się jako typ akcji \"użycie przedmiotu\".",
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 1,
       "requirements": [
@@ -1718,6 +1722,7 @@
       "page": 430,
       "parentId": "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
       "text": "Zwój można zakląć dowolnym zaklęciem pierwszego kręgu, typu natychmiastowe lub pocisk. Zaklęty zwój ochrony lokacji można przyłożyć do płaskiej powierzchni i aktywować. Jest to pewna akcja typu \"inne\" zajmująca 2 tury. Po aktywacji zwój zamienia się w Aktywny zaklęty zwój.",
+      "circle": 3,
       "activation": "aktywna",
       "puCost": 2,
       "fields": {
@@ -1727,10 +1732,25 @@
     {
       "id": "ability:ksiega_inskrypcji:zwoj_teleportacji",
       "kind": "ability",
-      "name": "Zwój teleportacji:",
+      "name": "Zwój teleportacji",
       "page": 430,
       "parentId": "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
-      "text": "Sporządzony zwój pozwala przeprowadzić uproszczoną wersję umiejętności otwierania portalu, poprawne aktywowanie zwoju wymaga Sztuki magicznej (1). Użycie trwa 60 sekund po których aktywuje się umiejętność „Portal” z Księgi Mocy Tajemnych maga. Aby aktywować portal drugiego lub wyższego stopnia, zwój musi zostać dodatkowo doładowany materiałami magicznymi, zgodnymi z opisem zaklęcia. Otwarty portal zawsze posiada 20 energii.\n\n„Tajemnica Dalaranu” (Zadanie)",
+      "text": "Sporządzony zwój pozwala przeprowadzić uproszczoną wersję umiejętności otwierania portalu, poprawne aktywowanie zwoju wymaga Sztuki magicznej (1). Użycie trwa 60 sekund po których aktywuje się umiejętność „Portal” z Księgi Mocy Tajemnych maga. Aby aktywować portal drugiego lub wyższego stopnia, zwój musi zostać dodatkowo doładowany materiałami magicznymi, zgodnymi z opisem zaklęcia. Otwarty portal zawsze posiada 20 energii.",
+      "circle": 3,
+      "activation": "aktywna",
+      "puCost": 2,
+      "fields": {
+        "Składniki": "Arkusz, 3x pył magiczny"
+      }
+    },
+    {
+      "id": "ability:ksiega_inskrypcji:tajemnica_dalaranu",
+      "kind": "ability",
+      "name": "Tajemnica Dalaranu",
+      "page": 430,
+      "parentId": "abilitySchool:ksiega_inskrypcji_kregi_ii_iii",
+      "text": "",
+      "circle": 3,
       "activation": "zadanie",
       "puCost": 0,
       "quest": {
@@ -1740,9 +1760,9 @@
       "requirements": [
         "zdolność „Zwój teleportacji”, poziom >=20"
       ],
-      "fields": {
-        "Składniki": "Arkusz, 3x pył magiczny"
-      }
+      "refs": [
+        "ability:ksiega_inskrypcji:zwoj_teleportacji"
+      ]
     },
     {
       "id": "recipe:gotowanie_chleb",

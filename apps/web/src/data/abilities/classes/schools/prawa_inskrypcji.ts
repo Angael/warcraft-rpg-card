@@ -91,11 +91,20 @@ Czas rzucania: 1 tura`,
     },
     zwoj_teleportacji: {
       id: "school:prawa_inskrypcji:zwoj_teleportacji",
-      name: "Zwój teleportacji:",
+      name: "Zwój teleportacji",
       description:
-        "Składniki: Arkusz, 3x pył magiczny Sporządzony zwój pozwala przeprowadzić uproszczoną wersję umiejętności otwierania portalu, poprawne aktywowanie zwoju wymaga Sztuki magicznej (1). Użycie trwa 60 sekund po których aktywuje się umiejętność „Portal” z Księgi Mocy Tajemnych maga. Aby aktywować portal drugiego lub wyższego stopnia, zwój musi zostać dodatkowo doładowany materiałami magicznymi, zgodnymi z opisem zaklęcia. Otwarty portal zawsze posiada 20 energii. „Tajemnica Dalaranu” (Zadanie) [brak kosztu PU] [Wymagania: zwój teleportacji, poziom >=20] Zadanie (!): Stwórz 10 Zwojów Teleportacji o zasięgu globalnym. Nagroda (?): Możesz tworzyć zwoje teleportacji na zasadach zdolności „Wrota Międzywymiarowe” z Księgi Mocy Tajemnych maga. Portale otwarte za pomocą twoich zwojów teleportacji posiadają od teraz 30 energii.",
+        "Składniki: Arkusz, 3x pył magiczny Sporządzony zwój pozwala przeprowadzić uproszczoną wersję umiejętności otwierania portalu, poprawne aktywowanie zwoju wymaga Sztuki magicznej (1). Użycie trwa 60 sekund po których aktywuje się umiejętność „Portal” z Księgi Mocy Tajemnych maga. Aby aktywować portal drugiego lub wyższego stopnia, zwój musi zostać dodatkowo doładowany materiałami magicznymi, zgodnymi z opisem zaklęcia. Otwarty portal zawsze posiada 20 energii.",
       isPassive: false,
       puCost: 2,
+      krag: 3,
+    },
+    tajemnica_dalaranu: {
+      id: "school:prawa_inskrypcji:tajemnica_dalaranu",
+      name: "Tajemnica Dalaranu (Zadanie)",
+      description:
+        "[Wymagania: zdolność „Zwój teleportacji”, poziom >=20] Zadanie (!): Stwórz 10 Zwojów Teleportacji o zasięgu globalnym. Nagroda (?): Możesz tworzyć zwoje teleportacji na zasadach zdolności „Wrota Międzywymiarowe” z Księgi Mocy Tajemnych maga. Portale otwarte za pomocą twoich zwojów teleportacji posiadają od teraz 30 energii.",
+      isPassive: true,
+      puCost: 0,
       krag: 3,
     },
   },

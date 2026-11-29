@@ -92,6 +92,16 @@ export const CLASS_PATH_NAME: Record<ClassPathId, string> = {
   [CLASS_PATH_ID.mag_technomag]: "Technomag",
   [CLASS_PATH_ID.mag_arkaniczny_animator]: "Arkaniczny Animator",
   [CLASS_PATH_ID.mag_zaklinacz_bojowy]: "Zaklinacz Bojowy",
+  [CLASS_PATH_ID.majster_gnomia_inzynieria]: "Gnomia Inżynieria",
+  [CLASS_PATH_ID.majster_goblinska_inzynieria]: "Goblińska Inżynieria",
+  [CLASS_PATH_ID.majster_krasnoludzka_inzynieria]: "Krasnoludzka Inżynieria",
+  [CLASS_PATH_ID.majster_inzynieria_draenei]: "Inżynieria Draenei",
+  [CLASS_PATH_ID.majster_inzynieria_plagi]: "Inżynieria Plagi",
+  [CLASS_PATH_ID.majster_inzynieria_plonacego_legionu]:
+    "Inżynieria Płonącego Legionu",
+  [CLASS_PATH_ID.majster_tytaniczna_inzynieria]: "Tytaniczna Inżynieria",
+  [CLASS_PATH_ID.majster_inzynieria_mogu]: "Inżynieria Mogu",
+  [CLASS_PATH_ID.majster_inzynieria_saperska]: "Inżynieria Saperska",
 };
 
 export const CLASS_PATH_IDS_BY_CLASS: Record<ClassId, readonly ClassPathId[]> =
@@ -202,6 +212,17 @@ export const CLASS_PATH_IDS_BY_CLASS: Record<ClassId, readonly ClassPathId[]> =
       CLASS_PATH_ID.mag_technomag,
       CLASS_PATH_ID.mag_arkaniczny_animator,
       CLASS_PATH_ID.mag_zaklinacz_bojowy,
+    ],
+    [CLASS_ID.majster]: [
+      CLASS_PATH_ID.majster_gnomia_inzynieria,
+      CLASS_PATH_ID.majster_goblinska_inzynieria,
+      CLASS_PATH_ID.majster_krasnoludzka_inzynieria,
+      CLASS_PATH_ID.majster_inzynieria_draenei,
+      CLASS_PATH_ID.majster_inzynieria_plagi,
+      CLASS_PATH_ID.majster_inzynieria_plonacego_legionu,
+      CLASS_PATH_ID.majster_tytaniczna_inzynieria,
+      CLASS_PATH_ID.majster_inzynieria_mogu,
+      CLASS_PATH_ID.majster_inzynieria_saperska,
     ],
   };
 

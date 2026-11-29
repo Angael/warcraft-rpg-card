@@ -11,6 +11,7 @@ import {
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
+import { calculateStartingDuplicateRefundPU } from "@/lib/startingDuplicateRefunds";
 import type { Character } from "@/types/character";
 
 // Why: keep PU spending derived from canonical character state so refunds from
@@ -193,7 +194,9 @@ export const calculateComputedPUSpending = (
     getClassStartingData(character.classId)?.freePUBasic ?? 0;
   const totalBasicPU = calculateTotalBasicPU(
     character.experience.level,
-    classFreeBasicPU + (character.talentPointBonuses.freeBasicPu ?? 0),
+    classFreeBasicPU +
+      (character.talentPointBonuses.freeBasicPu ?? 0) +
+      calculateStartingDuplicateRefundPU(character).basic,
   );
   const alchemyRecipeSpending = calculateAlchemyRecipePuSpending(character);
   // Why: basic-skill upgrades have a dedicated pool; general PU should only
@@ -247,11 +250,21 @@ export const calculatePuPools = (
   character: Character,
 ): { general: PuPool; basic: PuPool } => {
   const spending = calculateComputedPUSpending(character);
-  const generalTotal = calculateTotalPU(character.experience.level);
+  // Why: duplicate starting skills (race vs class) refund PU — basic into the
+  // basic pool, battle/advanced into general PU (handbook creation step 3).
+  const duplicateRefund = calculateStartingDuplicateRefundPU(character);
+  const grantedGeneralPU = Object.values(
+    character.grantLedger.pointsBonuses.generalPu ?? {},
+  ).reduce((sum, amount) => sum + amount, 0);
+  const generalTotal =
+    calculateTotalPU(character.experience.level) +
+    duplicateRefund.general +
+    grantedGeneralPU;
   const basicTotal = calculateTotalBasicPU(
     character.experience.level,
     (getClassStartingData(character.classId)?.freePUBasic ?? 0) +
-      (character.talentPointBonuses.freeBasicPu ?? 0),
+      (character.talentPointBonuses.freeBasicPu ?? 0) +
+      duplicateRefund.basic,
   );
   return {
     general: {

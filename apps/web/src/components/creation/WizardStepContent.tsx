@@ -5,6 +5,10 @@ import {
 import { CLASS_NAME } from "@/data/classes";
 import type { ClassPathDecisionDefinition } from "@/data/paths/types";
 import { RACE_NAME } from "@/data/races";
+import {
+  CLASS_STARTER_KITS,
+  type StarterKitSelections,
+} from "@/data/starting/classStarterKits";
 import type {
   ClassStarterAbilities,
   ClassStartingData,
@@ -24,6 +28,7 @@ import {
 import { Badge, Box, Button, Card, Group, Stack, Text, Tooltip } from "@/ui";
 import { Alert, Radio, Select } from "@mantine/core";
 import { memo } from "react";
+import { StarterKitChoice } from "./StarterKitChoice";
 import { WizardStepHeader } from "./WizardStepHeader";
 import { WizardSummaryStep } from "./WizardSummaryStep";
 
@@ -215,6 +220,10 @@ interface WizardStepContentProps {
   setChosenAbilityId: (value: string) => void;
   advancedChoiceIdx: number;
   setAdvancedChoiceIdx: (value: number) => void;
+  includeStarterKit: boolean;
+  setIncludeStarterKit: (value: boolean) => void;
+  starterKitSelections: StarterKitSelections;
+  setStarterKitSelection: (choiceId: string, optionId: string) => void;
   handleRaceChange: (value: string) => void;
   handleClassChange: (value: string) => void;
   setSelectedOrigin: (value: string) => void;
@@ -243,6 +252,7 @@ interface WizardStepContentProps {
   showUntestedRaceAlert: boolean;
   showUntestedClassAlert: boolean;
   showUntestedPathAlert: boolean;
+  isSelectedPathManual: boolean;
   canGoNext: (step: number) => boolean;
   prevStep: () => void;
   nextStep: () => void;
@@ -268,6 +278,10 @@ export const WizardStepContent = memo(function WizardStepContent({
   setChosenAbilityId,
   advancedChoiceIdx,
   setAdvancedChoiceIdx,
+  includeStarterKit,
+  setIncludeStarterKit,
+  starterKitSelections,
+  setStarterKitSelection,
   handleRaceChange,
   handleClassChange,
   setSelectedOrigin,
@@ -288,6 +302,7 @@ export const WizardStepContent = memo(function WizardStepContent({
   showUntestedRaceAlert,
   showUntestedClassAlert,
   showUntestedPathAlert,
+  isSelectedPathManual,
   canGoNext,
   prevStep,
   nextStep,
@@ -396,14 +411,17 @@ export const WizardStepContent = memo(function WizardStepContent({
             clearable={false}
           />
           {showUntestedClassAlert ? (
-            <Alert
-              variant="light"
-              color="red"
-              title="Uwaga: klasa w trakcie testów"
-            >
-              Ta klasa nie jest jeszcze w pełni przetestowana. Przetestowane
-              klasy: Druid, Wojownik, Łotr.
-            </Alert>
+            <Card surface="inset" padding="md" role="alert">
+              <Stack gap="xs">
+                <Text size="sm" weight="semibold" color="danger">
+                  Uwaga: klasa w trakcie testów
+                </Text>
+                <Text size="sm" color="muted">
+                  Ta klasa nie jest jeszcze w pełni przetestowana. Przetestowane
+                  klasy: Druid, Wojownik, Łotr.
+                </Text>
+              </Stack>
+            </Card>
           ) : null}
           {classStartingData ? (
             <>
@@ -447,6 +465,17 @@ export const WizardStepContent = memo(function WizardStepContent({
                   />
                 </Card>
               ) : null}
+              {selectedClass ? (
+                <Card surface="inset" padding="sm">
+                  <StarterKitChoice
+                    kit={CLASS_STARTER_KITS[selectedClass]}
+                    included={includeStarterKit}
+                    setIncluded={setIncludeStarterKit}
+                    selections={starterKitSelections}
+                    setSelection={setStarterKitSelection}
+                  />
+                </Card>
+              ) : null}
               {classStartingData.freePUBasic > 0 ? (
                 <Card surface="inset" padding="sm">
                   <Group gap="xs">
@@ -483,7 +512,19 @@ export const WizardStepContent = memo(function WizardStepContent({
                 filter={fuzzyComboboxFilter}
                 clearable={false}
               />
-              {showUntestedPathAlert ? (
+              {isSelectedPathManual ? (
+                <Card surface="inset" padding="md">
+                  <Stack gap="xs">
+                    <Text size="sm" weight="semibold">
+                      Ścieżka prowadzona ręcznie
+                    </Text>
+                    <Text size="sm" color="muted">
+                      Po utworzeniu postaci dodawaj bonusy i zdolności tej
+                      ścieżki ręcznie według podręcznika.
+                    </Text>
+                  </Stack>
+                </Card>
+              ) : showUntestedPathAlert ? (
                 <Alert
                   variant="light"
                   color="red"
@@ -493,7 +534,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                   Przetestowane ścieżki: Druid Kła, Gladiator, Truciciel.
                 </Alert>
               ) : null}
-              {!selectedPath.trim() ? (
+              {isSelectedPathManual ? null : !selectedPath.trim() ? (
                 <Text size="xs" color="muted">
                   Wybierz ścieżkę, aby zobaczyć informacje o bonusach na
                   poziomie 1.
