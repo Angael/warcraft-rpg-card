@@ -11,7 +11,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/magia_uniwersalna.avif",
-          "page": 369
+          "page": 369,
+          "width": 250,
+          "height": 250
         }
       ],
       "text": "",

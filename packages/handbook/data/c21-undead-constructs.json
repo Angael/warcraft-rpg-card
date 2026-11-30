@@ -11,7 +11,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/ozywione_zwloki.avif",
-          "page": 225
+          "page": 225,
+          "width": 390,
+          "height": 433
         }
       ],
       "group": "Nieumarli",
@@ -61,7 +63,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/szkielet_rozrywacz.avif",
-          "page": 225
+          "page": 225,
+          "width": 466,
+          "height": 532
         }
       ],
       "group": "Nieumarli",
@@ -121,7 +125,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/szkielet_mag.avif",
-          "page": 226
+          "page": 226,
+          "width": 448,
+          "height": 427
         }
       ],
       "group": "Nieumarli",
@@ -205,7 +211,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/ozywiona_reka.avif",
-          "page": 226
+          "page": 226,
+          "width": 458,
+          "height": 362
         }
       ],
       "group": "Nieumarli",
@@ -259,7 +267,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/wierny_zmarly.avif",
-          "page": 227
+          "page": 227,
+          "width": 537,
+          "height": 522
         }
       ],
       "group": "Nieumarli",
@@ -343,7 +353,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/upiorna_maska.avif",
-          "page": 227
+          "page": 227,
+          "width": 509,
+          "height": 412
         }
       ],
       "group": "Nieumarli",
@@ -400,7 +412,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/mikro_mumia.avif",
-          "page": 228
+          "page": 228,
+          "width": 492,
+          "height": 680
         }
       ],
       "group": "Nieumarli",
@@ -452,7 +466,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/czcigodna_mumia.avif",
-          "page": 228
+          "page": 228,
+          "width": 485,
+          "height": 598
         }
       ],
       "group": "Nieumarli",
@@ -508,7 +524,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/kosciany_wierzchowiec.avif",
-          "page": 229
+          "page": 229,
+          "width": 524,
+          "height": 767
         }
       ],
       "group": "Nieumarli",
@@ -558,7 +576,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/swietlista_studnia.avif",
-          "page": 230
+          "page": 230,
+          "width": 529,
+          "height": 457
         }
       ],
       "group": "Konstrukty",
@@ -597,7 +617,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/totemiczny_golem.avif",
-          "page": 230
+          "page": 230,
+          "width": 542,
+          "height": 630
         }
       ],
       "group": "Konstrukty",
@@ -650,7 +672,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/golem_kuzni.avif",
-          "page": 231
+          "page": 231,
+          "width": 576,
+          "height": 574
         }
       ],
       "group": "Konstrukty",
@@ -715,7 +739,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/tytaniczny_konstrukt.avif",
-          "page": 231
+          "page": 231,
+          "width": 497,
+          "height": 661
         }
       ],
       "group": "Konstrukty",
@@ -785,7 +811,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/tytaniczny_kolos.avif",
-          "page": 232
+          "page": 232,
+          "width": 531,
+          "height": 723
         }
       ],
       "group": "Konstrukty",
@@ -861,7 +889,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/mech_sterowany.avif",
-          "page": 233
+          "page": 233,
+          "width": 508,
+          "height": 596
         }
       ],
       "group": "Konstrukty",
@@ -934,7 +964,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/ozywiona_zbroja.avif",
-          "page": 234
+          "page": 234,
+          "width": 435,
+          "height": 580
         }
       ],
       "group": "Konstrukty",
@@ -1007,7 +1039,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/mecha_zwierzak.avif",
-          "page": 235
+          "page": 235,
+          "width": 501,
+          "height": 461
         }
       ],
       "group": "Konstrukty",
@@ -1066,7 +1100,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zyrokopter.avif",
-          "page": 236
+          "page": 236,
+          "width": 458,
+          "height": 433
         }
       ],
       "group": "Konstrukty",
@@ -1113,7 +1149,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/czolg_parowy.avif",
-          "page": 236
+          "page": 236,
+          "width": 451,
+          "height": 451
         }
       ],
       "group": "Konstrukty",
@@ -1165,7 +1203,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/woz_z_miesem.avif",
-          "page": 237
+          "page": 237,
+          "width": 482,
+          "height": 458
         }
       ],
       "group": "Konstrukty",
@@ -1216,7 +1256,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/grabiezca_spaczenia.avif",
-          "page": 238
+          "page": 238,
+          "width": 496,
+          "height": 782
         }
       ],
       "group": "Konstrukty",
@@ -1304,7 +1346,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/krwawy_golem.avif",
-          "page": 239
+          "page": 239,
+          "width": 568,
+          "height": 705
         }
       ],
       "group": "Konstrukty",
@@ -1373,7 +1417,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/cienisty_stwor.avif",
-          "page": 240
+          "page": 240,
+          "width": 511,
+          "height": 444
         }
       ],
       "group": "Pozostałe",
@@ -1420,7 +1466,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/niebianski_wierzchowiec.avif",
-          "page": 240
+          "page": 240,
+          "width": 575,
+          "height": 681
         }
       ],
       "group": "Pozostałe",
@@ -1461,7 +1509,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/straznik_krolow.avif",
-          "page": 241
+          "page": 241,
+          "width": 517,
+          "height": 514
         }
       ],
       "group": "Pozostałe",
@@ -1535,7 +1585,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/sadzonka.avif",
-          "page": 241
+          "page": 241,
+          "width": 456,
+          "height": 559
         }
       ],
       "group": "Pozostałe",
@@ -1592,7 +1644,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/drzewiec.avif",
-          "page": 242
+          "page": 242,
+          "width": 456,
+          "height": 514
         }
       ],
       "group": "Pozostałe",
@@ -1649,7 +1703,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/aberracja.avif",
-          "page": 242
+          "page": 242,
+          "width": 509,
+          "height": 607
         }
       ],
       "group": "Pozostałe",
@@ -1700,7 +1756,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/koszmarny_szlam.avif",
-          "page": 243
+          "page": 243,
+          "width": 567,
+          "height": 580
         }
       ],
       "group": "Pozostałe",
@@ -1753,7 +1811,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/chmara_krukow.avif",
-          "page": 243
+          "page": 243,
+          "width": 553,
+          "height": 413
         }
       ],
       "group": "Pozostałe",
@@ -1805,7 +1865,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/aktywny_zaklety_zwoj.avif",
-          "page": 244
+          "page": 244,
+          "width": 506,
+          "height": 561
         }
       ],
       "group": "Pozostałe",
@@ -1853,7 +1915,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/belkoczaca_ksiega.avif",
-          "page": 244
+          "page": 244,
+          "width": 493,
+          "height": 658
         }
       ],
       "group": "Pozostałe",
@@ -1946,7 +2010,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/roj_szaranczy.avif",
-          "page": 245
+          "page": 245,
+          "width": 526,
+          "height": 522
         }
       ],
       "group": "Pozostałe",
@@ -1997,7 +2063,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/ogromna_zaba.avif",
-          "page": 245
+          "page": 245,
+          "width": 443,
+          "height": 549
         }
       ],
       "group": "Pozostałe",
@@ -2058,7 +2126,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/podniebny_waz.avif",
-          "page": 246
+          "page": 246,
+          "width": 525,
+          "height": 438
         }
       ],
       "group": "Pozostałe",
@@ -2143,7 +2213,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/dyniatko.avif",
-          "page": 247
+          "page": 247,
+          "width": 457,
+          "height": 559
         }
       ],
       "group": "Pozostałe",
@@ -2205,7 +2277,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/duchowy_zwiadowca.avif",
-          "page": 247
+          "page": 247,
+          "width": 515,
+          "height": 763
         }
       ],
       "group": "Pozostałe",

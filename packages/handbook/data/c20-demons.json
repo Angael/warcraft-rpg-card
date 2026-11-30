@@ -11,7 +11,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zalosny_imp.avif",
-          "page": 208
+          "page": 208,
+          "width": 515,
+          "height": 553
         }
       ],
       "text": "",
@@ -75,7 +77,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/imp_kawalerzysta.avif",
-          "page": 208
+          "page": 208,
+          "width": 468,
+          "height": 547
         }
       ],
       "text": "",
@@ -135,7 +139,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/grell.avif",
-          "page": 209
+          "page": 209,
+          "width": 518,
+          "height": 501
         }
       ],
       "text": "",
@@ -202,7 +208,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/szef_impow.avif",
-          "page": 209
+          "page": 209,
+          "width": 563,
+          "height": 603
         }
       ],
       "text": "",
@@ -306,7 +314,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/sukkub.avif",
-          "page": 210
+          "page": 210,
+          "width": 519,
+          "height": 596
         }
       ],
       "text": "- Może zaatakować wroga oddalonego o 1,5 j. swoimi atakami podstawowymi, o ile nic nie znajduje się pomiędzy celem a Sukkubem.\n- Aura Pożądania - Szansa na „Dyplomację & Przekonywanie” Sukkuba lub Czarnoksiężnika, który kontroluje Sukkuba obecnego w trakcie rozmowy, wobec celu czującego pożądanie jest większa o +10.\n- Rzut na trafienie ataku podstawowego w zakresie 01-10 ma szansę na [[Ogłuszenie|keyword:ogluszenie_x]] (0)\n- Istota posiada +20 bonusu do [[Akrobatyki|skill:akrobatyka]] (40%) i do [[Kuglarstwa|skill:kuglarstwo]] (40%).",
@@ -358,7 +368,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/straznik_gniewu.avif",
-          "page": 210
+          "page": 210,
+          "width": 572,
+          "height": 494
         }
       ],
       "text": "- Istota posiada +15 bonusu do [[Atletyki|skill:atletyka]] (48%) i [[Akrobatyki|skill:akrobatyka]] (45%).",
@@ -415,7 +427,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/straznik_spaczenia.avif",
-          "page": 211
+          "page": 211,
+          "width": 601,
+          "height": 532
         }
       ],
       "text": "- Trafienie w zakresie 01-10 daje Strażnikowi Fel +20 na sukces kolejnego ataku podst.\n- Istota posiada +20 bonusu do [[Atletyki|skill:atletyka]] (55%).",
@@ -464,7 +478,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/ogar_spaczenia.avif",
-          "page": 211
+          "page": 211,
+          "width": 513,
+          "height": 652
         }
       ],
       "text": "- Ataki podstawowe niszczą 1 [[punkt Energii|keyword:energia]] trafionego celu.\n- Szansa na tropienie przy użyciu „Sztuki Przetrwania”: +20 (50%). Rośnie o dodatkowe +20 (70%) w przypadku tropienia istot przywołanych i użytkowników magii (Umiejętności Magiczne celu większe lub równe 50)\n- Szansa na Ukrycie rośnie o +7 (50%), jeśli Demon jest przyzwany od co najmniej 1 godziny.",
@@ -513,7 +529,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/wedrowiec_pustki.avif",
-          "page": 212
+          "page": 212,
+          "width": 551,
+          "height": 533
         }
       ],
       "text": "- Szansa na Blok: 15%\n- Istota może przemieszczać się po powierzchni cieczy jak np. woda, jak również groźnych substancji jak lawa, bez szkody dla siebie.",
@@ -561,7 +579,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/biesun.avif",
-          "page": 212
+          "page": 212,
+          "width": 553,
+          "height": 607
         }
       ],
       "text": "- Istota może przemieszczać się po niemal pionowych powierzchniach (o ile nie są one całkowicie gładkie) tak, jakby stanowiły one poziomą powierzchnię. W czasie wspinaczki, zasięg ruchów Biesuna wynosi 4/-/-, a szanse na akcje ofensywne spadają o -20.\n- Istota posiada +30 bonusu do [[Akrobatyki|skill:akrobatyka]] (84%)",
@@ -610,7 +630,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/mo_arg_inzynier.avif",
-          "page": 213
+          "page": 213,
+          "width": 554,
+          "height": 645
         }
       ],
       "text": "- Istota posiada +30 bonusu do [[Majsterkowania|skill:majsterkowanie]] (60%). Jeśli test dotyczy inżynierii Legionu, postać może wykonać przerzut bez użycia [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]] swego Czarnoksiężnika (nie częściej niż raz na dzień).\nW czasie stawiania Barykad, [[Spostrzegawczość|skill:spostrzegawczosc]] Mo’arga Inżyniera spada o -20.",
@@ -680,7 +702,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/bestia_spaczenia.avif",
-          "page": 214
+          "page": 214,
+          "width": 568,
+          "height": 711
         }
       ],
       "text": "Jeśli Bestia Spaczenia jest przywołana, kiedy walka się rozpoczyna, w jej pierwszej turze zyskuje dodatkowo 0,5 tury.",
@@ -737,7 +761,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/nietoperz_spaczenia.avif",
-          "page": 215
+          "page": 215,
+          "width": 502,
+          "height": 596
         }
       ],
       "text": "- Istota potrafi latać. Zasięg lotu jest tożsamy z zasięgiem ruchu. Nietoperza Spaczenia można dosiadać, o ile posiadasz umiejętność podstawową „Jeździectwo (5)”. Ani nietoperz, ani jeździec nie mogą wykonywać akcji ofensywnych w czasie lotu.\n- Posiada +30 bonusu do Wyczucia Aury. (50%)\n- Wzrok drapieżnika - Istota widzi w zakresie światła nieosiągalnym dla ras Azeroth. Jeśli wykonuje rzut na „Spostrzegawczość” bazujący na wzroku, raz na dzień możesz wykonać przerzut testu bez użycia [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]].\n- Wampirzy Lot - ruch akcji „Szarża” oraz „Bieg” nie jest blokowany przez istoty duże lub mniejsze na drodze, oraz nie wywołuje ataków okazji u istot po drodze (jeśli Nietoperz sąsiadował z istotą w momencie wykonywania akcji, ta istota może wykonywać atak okazji). Udana Szarża [wykonany został rzut na obrażenia] przywraca Nietoperzowi 2 [[punkty Życia|keyword:zycie]].",
@@ -791,7 +817,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/imp_ulsywna_matka.avif",
-          "page": 216
+          "page": 216,
+          "width": 449,
+          "height": 550
         }
       ],
       "text": "- Ta istota jest Impem!\n- Istota lewituje 20 cm nad powierzchnią gruntu. Może lewitować nad wodą, kwasem czy magmą.\n- Zwiększa Życie wszystkich Impów w promieniu 5j. o +3.\nPobiera 1 Energii od Czarnoksiężnika. Imp utrzymuje się 2 kolejne tury. Można użyć raz na turę.",
@@ -850,7 +878,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/inkwizytor_legionu.avif",
-          "page": 216
+          "page": 216,
+          "width": 446,
+          "height": 648
         }
       ],
       "text": "- Istota lewituje do 20 cm nad powierzchnią gruntu. Może lewitować nad wodą, kwasem czy magmą.\n- Istota jest ślepa, jednak świetnie wyczuwa Aurę. Może wykonywać rzut na „Wyczucie Aury (3)” o szansie na sukces równej 75%. Sukces pozwala określić lokację każdej istoty w zasięgu 10 j. Raz wykryta istota jest widziana przez Inkwizytora przez 5 tur.",
@@ -909,7 +939,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/mroczny_patrzacy.avif",
-          "page": 217
+          "page": 217,
+          "width": 521,
+          "height": 599
         }
       ],
       "text": "- Istota lewituje do 50 cm nad powierzchnią gruntu.\nMoże lewitować nad wodą, kwasem czy magmą.\n- Warta - Na okres 1 dnia, Czarnoksiężnik może związać Mrocznego Patrzącego z lokacją w której się obecnie znajduje. Demon będzie patrolował obszar w promieniu do 25 jednostek od miejsca związania i atakował wszystkie istoty żywe [poza wskazanymi przez Czarnoksiężnika]. Koszt związania to 1 Kryształ Magiczny. Związanie można przedłużać używają 1 Pyłu Magicznego dziennie.",
@@ -964,7 +996,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/imp_erator.avif",
-          "page": 217
+          "page": 217,
+          "width": 473,
+          "height": 520
         }
       ],
       "text": "- Ta istota jest Impem!\n- Rzut 01-03 przy szansie na ataku podstawowego powoduje przedłużenie czasu przywołania Imp-eratora o 1 turę.",
@@ -1006,7 +1040,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/straznik_zaglady.avif",
-          "page": 218
+          "page": 218,
+          "width": 552,
+          "height": 604
         }
       ],
       "text": "",
@@ -1071,7 +1107,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/imp_magik.avif",
-          "page": 219
+          "page": 219,
+          "width": 473,
+          "height": 596
         }
       ],
       "text": "- Ta istota jest Impem!\n- Istota posiada 5 Energii. Regeneruje ją dopiero po 10 minutach odpoczynku.\n- Istota posiada Mistycyzm (2), więc jego szansa na sukces tej umiejętności podstawowej to 50%.\n- UM Impa są równe 45%.",
@@ -1123,7 +1161,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/imp_zlomiarz.avif",
-          "page": 219
+          "page": 219,
+          "width": 422,
+          "height": 450
         }
       ],
       "text": "- Ta istota jest Impem!\n- Szansa na „Atletykę” i „Majsterkowanie”: +10\nEfektu tego można użyć raz na godzinę.",
@@ -1174,7 +1214,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/podstepny_diabelek.avif",
-          "page": 220
+          "page": 220,
+          "width": 450,
+          "height": 566
         }
       ],
       "text": "- Ta istota jest Impem!\n- Istota posiada 2 punkty [[Odporności na Magię|keyword:odpornosc_na_magie]].\n- Szansa na „Przeszukiwanie”: +10\nUżycie zdolności zajmuje 0,5 tury. Zdolności tej można użyć raz na dzień.",
@@ -1229,7 +1271,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/imp_biurkowy.avif",
-          "page": 220
+          "page": 220,
+          "width": 443,
+          "height": 489
         }
       ],
       "text": "- Ta istota jest Impem!\nAtaki wycelowane w jego Pana nie zadają mu obrażeń. Jeśli znajduje się w obszarze działania zdolności obszarowej, Imp może uniknąć obrażeń, jeśli zużyje 1 [[punkt Energii|keyword:energia]] Czarnoksiężnika.",
@@ -1287,7 +1331,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/ponury_rumak.avif",
-          "page": 221
+          "page": 221,
+          "width": 526,
+          "height": 578
         }
       ],
       "text": "Udźwig: 7 j.",
@@ -1337,7 +1383,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/pomiot_pustki.avif",
-          "page": 221
+          "page": 221,
+          "width": 300,
+          "height": 421
         }
       ],
       "text": "- Rzut 01-03 przy ataku podstawowym lub Szarży powoduje przedłużenie czasu przywołania Pomiotu o 1 turę.\n- Pomiot zadaje [[obrażenia przebijające|keyword:przebijajace]].\n- Kiedy Pomiot rani wroga, przywraca 1 [[punkt Życia|keyword:zycie]] Wędrowcowi Pustki.",
@@ -1379,7 +1427,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/ogar_pustki.avif",
-          "page": 222
+          "page": 222,
+          "width": 600,
+          "height": 715
         }
       ],
       "text": "- Istota jest odporna na „Wyciszenie”.\nMożna użyć raz na turę. Jeden cel nie może być objęty częściej niż raz na godzinę.",
@@ -1444,7 +1494,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/oko_kilrogga.avif",
-          "page": 222
+          "page": 222,
+          "width": 523,
+          "height": 460
         }
       ],
       "text": "Ruch: 4/-/-\n- Oko może wejść w Magiczne Ukrycie. Na potrzeby przeciwstawnych testów na wykrywanie, jej Ukrycie wynosi: 25+INT Czarnoksiężnika.\n- Oko może lewitować do 20 cm nad ziemią.\n- Oko może swobodnie przemieszczać się po pionowych powierzchniach.\n- Przy przeciwstawnym rzucie na wykrycie Ukrytych celów, oko rzuca dwukrotnie i wybiera lepszy wynik.\nPercepcja Oka jest równa Percepcji Czarnoksiężnika",
@@ -1472,7 +1524,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/potezny_infernal.avif",
-          "page": 223
+          "page": 223,
+          "width": 525,
+          "height": 500
         }
       ],
       "text": "",
@@ -1523,7 +1577,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/piekielny_krag.avif",
-          "page": 223
+          "page": 223,
+          "width": 531,
+          "height": 432
         }
       ],
       "text": "",
@@ -1570,7 +1626,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/ur_zul.avif",
-          "page": 224
+          "page": 224,
+          "width": 563,
+          "height": 721
         }
       ],
       "text": "- Demoniczna Abominacja - ta istota liczy się zarówno jako „Demon”, jak i „Nieumarły”.\n- Istota nie regeneruje Energii na początku tury.\n- Istota jest odporna na „Spętanie” i „Ogłuszenie”.",

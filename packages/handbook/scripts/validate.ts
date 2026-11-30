@@ -194,6 +194,11 @@ for (const { chunk, e } of allEntries) {
           image.page > pages.length
         )
           errors.push(`${at}: invalid PDF page for illustration ${image.src}`);
+        if (
+          !(Number.isInteger(image.width) && image.width > 0) ||
+          !(Number.isInteger(image.height) && image.height > 0)
+        )
+          errors.push(`${at}: illustration ${image.src} needs width/height`);
       }
     }
   }

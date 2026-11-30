@@ -20,6 +20,9 @@ export interface HandbookImage {
   src: `/wiki/images/${string}.avif`;
   /** 1-based PDF page containing the illustration. */
   page: Page;
+  /** Intrinsic pixel size, so pages can reserve space before the file loads. */
+  width: number;
+  height: number;
 }
 
 export type EntryKind =

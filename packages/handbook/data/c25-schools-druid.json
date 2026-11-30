@@ -11,7 +11,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/rownowaga.avif",
-          "page": 318
+          "page": 318,
+          "width": 320,
+          "height": 312
         }
       ],
       "parentId": "class:druid",
@@ -371,7 +373,9 @@
       "images": [
         {
           "src": "/wiki/images/ability/dzikosc_forma_jelenia.avif",
-          "page": 322
+          "page": 322,
+          "width": 488,
+          "height": 488
         }
       ],
       "parentId": "abilitySchool:dzikosc",

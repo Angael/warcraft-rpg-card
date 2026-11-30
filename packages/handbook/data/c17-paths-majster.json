@@ -11,11 +11,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/majster_gnomia_inzynieria.avif",
-          "page": 173
+          "page": 173,
+          "width": 603,
+          "height": 354
         },
         {
           "src": "/wiki/images/classPath/majster_gnomia_inzynieria_02.avif",
-          "page": 173
+          "page": 173,
+          "width": 553,
+          "height": 663
         }
       ],
       "parentId": "class:majster",
@@ -227,11 +231,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/majster_goblinska_inzynieria.avif",
-          "page": 174
+          "page": 174,
+          "width": 606,
+          "height": 728
         },
         {
           "src": "/wiki/images/classPath/majster_goblinska_inzynieria_02.avif",
-          "page": 174
+          "page": 174,
+          "width": 562,
+          "height": 512
         }
       ],
       "parentId": "class:majster",
@@ -432,15 +440,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/majster_krasnoludzka_inzynieria.avif",
-          "page": 175
+          "page": 175,
+          "width": 580,
+          "height": 651
         },
         {
           "src": "/wiki/images/classPath/majster_krasnoludzka_inzynieria_02.avif",
-          "page": 175
+          "page": 175,
+          "width": 563,
+          "height": 432
         },
         {
           "src": "/wiki/images/classPath/majster_krasnoludzka_inzynieria_03.avif",
-          "page": 175
+          "page": 175,
+          "width": 551,
+          "height": 659
         }
       ],
       "parentId": "class:majster",
@@ -651,11 +665,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/majster_inzynieria_draenei.avif",
-          "page": 176
+          "page": 176,
+          "width": 543,
+          "height": 580
         },
         {
           "src": "/wiki/images/classPath/majster_inzynieria_draenei_02.avif",
-          "page": 176
+          "page": 176,
+          "width": 546,
+          "height": 615
         }
       ],
       "parentId": "class:majster",
@@ -870,11 +888,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/majster_inzynieria_plagi.avif",
-          "page": 177
+          "page": 177,
+          "width": 582,
+          "height": 397
         },
         {
           "src": "/wiki/images/classPath/majster_inzynieria_plagi_02.avif",
-          "page": 177
+          "page": 177,
+          "width": 569,
+          "height": 723
         }
       ],
       "parentId": "class:majster",
@@ -1123,15 +1145,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/majster_inzynieria_plonacego_legionu.avif",
-          "page": 178
+          "page": 178,
+          "width": 568,
+          "height": 456
         },
         {
           "src": "/wiki/images/classPath/majster_inzynieria_plonacego_legionu_02.avif",
-          "page": 178
+          "page": 178,
+          "width": 613,
+          "height": 354
         },
         {
           "src": "/wiki/images/classPath/majster_inzynieria_plonacego_legionu_03.avif",
-          "page": 178
+          "page": 178,
+          "width": 598,
+          "height": 440
         }
       ],
       "parentId": "class:majster",
@@ -1324,11 +1352,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/majster_tytaniczna_inzynieria.avif",
-          "page": 179
+          "page": 179,
+          "width": 604,
+          "height": 390
         },
         {
           "src": "/wiki/images/classPath/majster_tytaniczna_inzynieria_02.avif",
-          "page": 179
+          "page": 179,
+          "width": 627,
+          "height": 555
         }
       ],
       "parentId": "class:majster",
@@ -1529,15 +1561,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/majster_inzynieria_mogu.avif",
-          "page": 180
+          "page": 180,
+          "width": 540,
+          "height": 368
         },
         {
           "src": "/wiki/images/classPath/majster_inzynieria_mogu_02.avif",
-          "page": 180
+          "page": 180,
+          "width": 593,
+          "height": 666
         },
         {
           "src": "/wiki/images/classPath/majster_inzynieria_mogu_03.avif",
-          "page": 180
+          "page": 180,
+          "width": 542,
+          "height": 613
         }
       ],
       "parentId": "class:majster",
@@ -1740,15 +1778,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/majster_inzynieria_saperska.avif",
-          "page": 181
+          "page": 181,
+          "width": 569,
+          "height": 629
         },
         {
           "src": "/wiki/images/classPath/majster_inzynieria_saperska_02.avif",
-          "page": 181
+          "page": 181,
+          "width": 530,
+          "height": 663
         },
         {
           "src": "/wiki/images/classPath/majster_inzynieria_saperska_03.avif",
-          "page": 181
+          "page": 181,
+          "width": 617,
+          "height": 352
         }
       ],
       "parentId": "class:majster",

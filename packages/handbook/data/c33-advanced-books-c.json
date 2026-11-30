@@ -21,7 +21,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_technologii.avif",
-          "page": 461
+          "page": 461,
+          "width": 428,
+          "height": 428
         }
       ],
       "text": "- Budowa każdego urządzenia wymaga określonej liczby standardowych części mechanicznych. Dla uproszczenia przy każdym projekcie podany zostanie koszt tych części.\n- Jeśli na budowę urządzeń przeznaczasz godzinę lub dłużej w ciągu 1 dnia, wymaga również dodatkowo poświęcenia 1 Punktu Przygotowania za każde 6 godzin pracy.\n- Rzut granatami odbywa się z użyciem testu 60 + poziom. Zasięg to 5+1/20 STR.\n- Przy niepowodzeniu na rzucanie, granat trafia o 1 j. bliżej Ciebie za każdy stopień porażki.\n- Niektóre Projekty liczą się jako „materiały wybuchowe” na potrzeby bonusów. Są to Projekty: Granat, Boombot, Mina Pełzająca, i Bomba Miedziowa.\n- UWAGA: Niektóre urządzenia mogą wybuchać!"
@@ -34,7 +36,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/flara.avif",
-          "page": 461
+          "page": 461,
+          "width": 544,
+          "height": 306
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -57,7 +61,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/granat.avif",
-          "page": 461
+          "page": 461,
+          "width": 527,
+          "height": 335
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -90,7 +96,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/bomba_miedziowa.avif",
-          "page": 462
+          "page": 462,
+          "width": 407,
+          "height": 409
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -112,7 +120,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/mina_pelzajaca.avif",
-          "page": 462
+          "page": 462,
+          "width": 590,
+          "height": 532
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -138,7 +148,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/zegar.avif",
-          "page": 462
+          "page": 462,
+          "width": 415,
+          "height": 371
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -158,7 +170,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/boom_bot.avif",
-          "page": 463
+          "page": 463,
+          "width": 381,
+          "height": 351
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -181,7 +195,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/miotacz_mikstur_3000.avif",
-          "page": 463
+          "page": 463,
+          "width": 496,
+          "height": 383
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -205,7 +221,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/strzelba_ognia.avif",
-          "page": 463
+          "page": 463,
+          "width": 446,
+          "height": 326
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -229,7 +247,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/gogle_cud.avif",
-          "page": 464
+          "page": 464,
+          "width": 559,
+          "height": 500
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -251,7 +271,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/granatnik_g08l1n.avif",
-          "page": 464
+          "page": 464,
+          "width": 339,
+          "height": 279
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -275,7 +297,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/ostrze_lancuchowe.avif",
-          "page": 464
+          "page": 464,
+          "width": 935,
+          "height": 246
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -299,7 +323,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/mega_goracy_pret.avif",
-          "page": 465
+          "page": 465,
+          "width": 626,
+          "height": 460
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -326,7 +352,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/motorower.avif",
-          "page": 465
+          "page": 465,
+          "width": 500,
+          "height": 500
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -353,7 +381,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/mechaniczna_reka.avif",
-          "page": 466
+          "page": 466,
+          "width": 517,
+          "height": 384
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -375,7 +405,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/rozkladana_barykada.avif",
-          "page": 466
+          "page": 466,
+          "width": 529,
+          "height": 350
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -398,7 +430,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/modul_eureka.avif",
-          "page": 467
+          "page": 467,
+          "width": 473,
+          "height": 422
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -424,7 +458,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/rakietowe_buty.avif",
-          "page": 467
+          "page": 467,
+          "width": 404,
+          "height": 510
         }
       ],
       "fields": {
@@ -441,7 +477,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/tarcza_pola.avif",
-          "page": 467
+          "page": 467,
+          "width": 437,
+          "height": 536
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -468,7 +506,9 @@
       "images": [
         {
           "src": "/wiki/images/recipe/ostateczny_gnomi_scyzoryk.avif",
-          "page": 468
+          "page": 468,
+          "width": 492,
+          "height": 542
         }
       ],
       "parentId": "abilitySchool:ksiega_technologii",
@@ -551,11 +591,15 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_tarczownika.avif",
-          "page": 469
+          "page": 469,
+          "width": 512,
+          "height": 512
         },
         {
           "src": "/wiki/images/abilitySchool/ksiega_tarczownika_02.avif",
-          "page": 473
+          "page": 473,
+          "width": 1178,
+          "height": 897
         }
       ],
       "text": "TALENTY TARCZOWNIKA",
@@ -959,7 +1003,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_harpunnika.avif",
-          "page": 474
+          "page": 474,
+          "width": 483,
+          "height": 427
         }
       ],
       "text": ""
@@ -1029,7 +1075,9 @@
       "text": "Wykonanie z sukcesem ataku podstawowego (niezależnie od reakcji celu) zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” o +1/20 STR. Szansa na trafienie krytyczne wpływa na „Grzmotnięcie Tarczą” sprawiając jednak, że zamiast zadawać 150% obrażeń, przywraca Wojownikowi +1 Energii, jak również zwiększa wartość Pancerza Wojownika o +1 do początku kolejnej tury.",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": ["bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"]
+      "requirements": [
+        "bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"
+      ]
     },
     {
       "id": "ability:ksiega_harpunnika:mistrzowski_rzut",
@@ -1040,7 +1088,10 @@
       "text": "” Możesz zwiększyć obrażenia kolejnego „Heroicznego Rzutu” (wykonanego w tej lub kolejnej turze).",
       "circle": 1,
       "activation": "aktywna",
-      "requirements": ["zdolność „Heroiczny Rzut", "STR + AGY >/= 60"],
+      "requirements": [
+        "zdolność „Heroiczny Rzut",
+        "STR + AGY >/= 60"
+      ],
       "fields": {
         "Typ": "wzmocnienie",
         "Obrażenia": "+1d4-1+1/20 PER",
@@ -1171,7 +1222,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_pojedynkow.avif",
-          "page": 476
+          "page": 476,
+          "width": 337,
+          "height": 351
         }
       ],
       "text": ""
@@ -1216,7 +1269,9 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
-      "requirements": ["zdolności „Walka oburącz”, „Kontratak”"]
+      "requirements": [
+        "zdolności „Walka oburącz”, „Kontratak”"
+      ]
     },
     {
       "id": "ability:ksiega_pojedynkow:pozycja_bojowa",
@@ -1295,7 +1350,9 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
-      "requirements": ["zdolność „Walka Oburącz” lub „Szybki Atak”"]
+      "requirements": [
+        "zdolność „Walka Oburącz” lub „Szybki Atak”"
+      ]
     },
     {
       "id": "ability:ksiega_pojedynkow:zamaszyste_uderzenie",
@@ -1383,7 +1440,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_manewrow_jezdzieckich.avif",
-          "page": 479
+          "page": 479,
+          "width": 422,
+          "height": 422
         }
       ]
     },
@@ -1397,7 +1456,9 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2,
-      "requirements": ["zdolność „Galop”"]
+      "requirements": [
+        "zdolność „Galop”"
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:galop",
@@ -1408,7 +1469,9 @@
       "text": "Na końcu każdej tury w której wierzchowiec jest objęty zdolnością „Kłus”, zasięg jego ruchów zwiększa się o dodatkowe +1/+1/+2 a szansa na trafienie jego lub jeźdźca spada o 7. Efekt kończy się na początku tury, jeżeli jeździec nie użyje ponownie „Kłusu” (bonus nie kumuluje się).",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": ["„Kłus”"]
+      "requirements": [
+        "„Kłus”"
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:jezdziecki_unik",
@@ -1420,7 +1483,9 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2,
-      "requirements": ["zdolność „Swoboda w siodle”"]
+      "requirements": [
+        "zdolność „Swoboda w siodle”"
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:pelne_oddanie",
@@ -1432,7 +1497,9 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2,
-      "requirements": ["zdolność „Wierność”"]
+      "requirements": [
+        "zdolność „Wierność”"
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:wiernosc",
@@ -1443,7 +1510,9 @@
       "text": "Zwiększa bonus do „Odwagi” zapewniany przez zdolność „Zaufanie” o dodatkowe 10. Całość bonusu otrzymuje również jeździec.",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": ["zdolność „Zaufanie”"]
+      "requirements": [
+        "zdolność „Zaufanie”"
+      ]
     },
     {
       "id": "supplement:dostep_do_kregu_iii_manewry_jezdzieckie",
@@ -1530,7 +1599,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_dominacji.avif",
-          "page": 481
+          "page": 481,
+          "width": 514,
+          "height": 424
         }
       ],
       "text": ""
@@ -1713,7 +1784,13 @@
           "Cel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik"
         ]
       ],
-      "aliases": ["halucynacja", "modyfikatory", "tabela", "zasady", "efekty"]
+      "aliases": [
+        "halucynacja",
+        "modyfikatory",
+        "tabela",
+        "zasady",
+        "efekty"
+      ]
     },
     {
       "id": "ability:ksiega_dominacji:fala_apatii",

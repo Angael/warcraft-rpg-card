@@ -11,15 +11,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_szaman_bitewny.avif",
-          "page": 137
+          "page": 137,
+          "width": 621,
+          "height": 571
         },
         {
           "src": "/wiki/images/classPath/szaman_szaman_bitewny_02.avif",
-          "page": 137
+          "page": 137,
+          "width": 578,
+          "height": 414
         },
         {
           "src": "/wiki/images/classPath/szaman_szaman_bitewny_03.avif",
-          "page": 137
+          "page": 137,
+          "width": 517,
+          "height": 537
         }
       ],
       "parentId": "class:szaman",
@@ -196,15 +202,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_prorok.avif",
-          "page": 138
+          "page": 138,
+          "width": 594,
+          "height": 390
         },
         {
           "src": "/wiki/images/classPath/szaman_prorok_02.avif",
-          "page": 138
+          "page": 138,
+          "width": 530,
+          "height": 381
         },
         {
           "src": "/wiki/images/classPath/szaman_prorok_03.avif",
-          "page": 138
+          "page": 138,
+          "width": 586,
+          "height": 755
         }
       ],
       "parentId": "class:szaman",
@@ -422,15 +434,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_elementalista_kregu_ziemi.avif",
-          "page": 139
+          "page": 139,
+          "width": 564,
+          "height": 411
         },
         {
           "src": "/wiki/images/classPath/szaman_elementalista_kregu_ziemi_02.avif",
-          "page": 139
+          "page": 139,
+          "width": 521,
+          "height": 381
         },
         {
           "src": "/wiki/images/classPath/szaman_elementalista_kregu_ziemi_03.avif",
-          "page": 139
+          "page": 139,
+          "width": 586,
+          "height": 550
         }
       ],
       "parentId": "class:szaman",
@@ -674,11 +692,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_mroczny_szaman.avif",
-          "page": 140
+          "page": 140,
+          "width": 588,
+          "height": 619
         },
         {
           "src": "/wiki/images/classPath/szaman_mroczny_szaman_02.avif",
-          "page": 140
+          "page": 140,
+          "width": 551,
+          "height": 617
         }
       ],
       "parentId": "class:szaman",
@@ -863,11 +885,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_wiedzma.avif",
-          "page": 141
+          "page": 141,
+          "width": 542,
+          "height": 438
         },
         {
           "src": "/wiki/images/classPath/szaman_wiedzma_02.avif",
-          "page": 141
+          "page": 141,
+          "width": 566,
+          "height": 659
         }
       ],
       "parentId": "class:szaman",
@@ -1033,11 +1059,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_stroz_duchow_dziczy.avif",
-          "page": 142
+          "page": 142,
+          "width": 551,
+          "height": 686
         },
         {
           "src": "/wiki/images/classPath/szaman_stroz_duchow_dziczy_02.avif",
-          "page": 142
+          "page": 142,
+          "width": 613,
+          "height": 442
         }
       ],
       "parentId": "class:szaman",
@@ -1268,15 +1298,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_medrzec_glebin.avif",
-          "page": 143
+          "page": 143,
+          "width": 566,
+          "height": 668
         },
         {
           "src": "/wiki/images/classPath/szaman_medrzec_glebin_02.avif",
-          "page": 143
+          "page": 143,
+          "width": 575,
+          "height": 426
         },
         {
           "src": "/wiki/images/classPath/szaman_medrzec_glebin_03.avif",
-          "page": 143
+          "page": 143,
+          "width": 636,
+          "height": 405
         }
       ],
       "parentId": "class:szaman",
@@ -1452,11 +1488,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_kultysta_mlota_zmierzchu.avif",
-          "page": 144
+          "page": 144,
+          "width": 590,
+          "height": 669
         },
         {
           "src": "/wiki/images/classPath/szaman_kultysta_mlota_zmierzchu_02.avif",
-          "page": 144
+          "page": 144,
+          "width": 609,
+          "height": 475
         }
       ],
       "parentId": "class:szaman",
@@ -1634,15 +1674,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_mowca_duchow.avif",
-          "page": 145
+          "page": 145,
+          "width": 585,
+          "height": 405
         },
         {
           "src": "/wiki/images/classPath/szaman_mowca_duchow_02.avif",
-          "page": 145
+          "page": 145,
+          "width": 600,
+          "height": 403
         },
         {
           "src": "/wiki/images/classPath/szaman_mowca_duchow_03.avif",
-          "page": 145
+          "page": 145,
+          "width": 584,
+          "height": 607
         }
       ],
       "parentId": "class:szaman",
@@ -1859,11 +1905,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_zaklinacz_bojowy.avif",
-          "page": 146
+          "page": 146,
+          "width": 478,
+          "height": 387
         },
         {
           "src": "/wiki/images/classPath/szaman_zaklinacz_bojowy_02.avif",
-          "page": 146
+          "page": 146,
+          "width": 524,
+          "height": 369
         }
       ],
       "parentId": "class:szaman",
@@ -2135,11 +2185,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_bagienny_pustelnik.avif",
-          "page": 147
+          "page": 147,
+          "width": 459,
+          "height": 548
         },
         {
           "src": "/wiki/images/classPath/szaman_bagienny_pustelnik_02.avif",
-          "page": 147
+          "page": 147,
+          "width": 539,
+          "height": 608
         }
       ],
       "parentId": "class:szaman",
@@ -2364,19 +2418,27 @@
       "images": [
         {
           "src": "/wiki/images/classPath/szaman_goblinska_szkola_szamanizmu.avif",
-          "page": 148
+          "page": 148,
+          "width": 578,
+          "height": 664
         },
         {
           "src": "/wiki/images/classPath/szaman_goblinska_szkola_szamanizmu_02.avif",
-          "page": 148
+          "page": 148,
+          "width": 608,
+          "height": 503
         },
         {
           "src": "/wiki/images/classPath/szaman_goblinska_szkola_szamanizmu_03.avif",
-          "page": 149
+          "page": 149,
+          "width": 610,
+          "height": 863
         },
         {
           "src": "/wiki/images/classPath/szaman_goblinska_szkola_szamanizmu_04.avif",
-          "page": 149
+          "page": 149,
+          "width": 1032,
+          "height": 747
         }
       ],
       "parentId": "class:szaman",

@@ -11,11 +11,15 @@
       "images": [
         {
           "src": "/wiki/images/race/trolle_zandalari.avif",
-          "page": 36
+          "page": 36,
+          "width": 585,
+          "height": 721
         },
         {
           "src": "/wiki/images/race/trolle_zandalari_02.avif",
-          "page": 36
+          "page": 36,
+          "width": 1261,
+          "height": 610
         }
       ],
       "text": "### Kraina Bogów\n\nZandalari są niezwykle potężnym podgatunkiem Trolli. Byli pierwszym plemieniem, jakie osiedliło się w Górach Zandalaru, które są domem dla licznych Loa – bóstw czczonych przez Trolle. Stworzyli oni najstarszą rodzimą dla Azeroth cywilizację, która wkrótce przerodziła się w wielkie Imperium. Ośrodek ich mocy znajduje się w Złotym Mieście Zuldazar.\n\n### Miasto Złota\n\nUlice Zuldazaru są ponoć wybrukowane złotem. Zandalar jest jednak skąpany w magicznych mgłach, które chronią go przed światem zewnętrznym. Daremne starania awanturników, którzy szukali krainy płynącej złotem, sprowadziły na większość z nich jedynie tułaczkę i śmierć na otwartym oceanie.",
@@ -50,7 +54,9 @@
       "images": [
         {
           "src": "/wiki/images/race/arakkoa.avif",
-          "page": 37
+          "page": 37,
+          "width": 1243,
+          "height": 595
         }
       ],
       "text": "### Dzieci Rakshar\n\nArakkoa to rasa inteligentnych i przenikliwych ptasich stworzeń. Dom swój mają na odległym Draenorze, który w ich języku nazywa się Rakshar („Słoneczny Kamień”). Niegdyś stworzyli w tym świecie potężne Imperium, które dominowało z wysokich iglic swoich miast i patrzyło z pogardą na inne rasy, takie jak Ogry czy Orkowie.\n\n### Klątwa i Rozłam\n\nSpołeczeństwo Arakkoa rozdarło się, kiedy na część z nich spadła niemożliwa do oczyszczenia klątwa Sethe. Dotknięci klątwą zostali okrzyknięci potwornościami. Rozpoczęły się prześladowania, a Przeklęci musieli ratować się ucieczką i schronieniem w cieniach.",
@@ -84,7 +90,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/arakkoa_wysocy_arakkoa.avif",
-          "page": 37
+          "page": 37,
+          "width": 592,
+          "height": 684
         }
       ],
       "parentId": "race:arakkoa",
@@ -132,11 +140,15 @@
       "images": [
         {
           "src": "/wiki/images/origin/aqir_mantydzi.avif",
-          "page": 38
+          "page": 38,
+          "width": 575,
+          "height": 575
         },
         {
           "src": "/wiki/images/race/aqir.avif",
-          "page": 38
+          "page": 38,
+          "width": 1266,
+          "height": 338
         }
       ],
       "text": "### Dzieci Przedwiecznych Bogów\n\nAqir to zdecydowanie jedna z najstarszych ras zamieszkujących Azeroth. Zostali stworzeni przez samych Przedwiecznych Bogów jeszcze za czasów Czarnego Imperium. Niegdyś występowali niemal na całym świecie, jednak w wyniku wielu konfliktów i pojawiania się nowych ras, rasa ta została rozdzielona.",
@@ -170,7 +182,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/aqir_nerubianie.avif",
-          "page": 38
+          "page": 38,
+          "width": 609,
+          "height": 707
         }
       ],
       "parentId": "race:aqir",
@@ -197,7 +211,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/aqir_mantydzi.avif",
-          "page": 38
+          "page": 38,
+          "width": 575,
+          "height": 575
         }
       ],
       "parentId": "race:aqir",
@@ -224,7 +240,9 @@
       "images": [
         {
           "src": "/wiki/images/race/mogu.avif",
-          "page": 39
+          "page": 39,
+          "width": 602,
+          "height": 632
         }
       ],
       "text": "### Wojownicy i Władcy\n\nLud Mogu pochodzi od kamiennych konstruktów stworzonych przez Tytanów, by strzec Azeroth przed zagrożeniami. Z biegiem tysiącleci kamienne ciała przemieniły się w mięso i kości, nieśmiertelność minęła, a pamięć o stwórcach przepadła. W Mogu pozostała jednak potrzeba do walki – stali się ludem wojowników, którzy walczyli z początku między sobą, a potem, po zjednoczeniu przez Króla Grzmotu, ruszyli do podboju Świata. Z początku Mogu przejęli większą część południa planety, jednak z biegiem stuleci ich Imperium podupadało, aż w końcu musieli zadowolić się stałą domeną w środkowej część Pandarii.\n\n### Mistrzowie Niewolników\n\nGospodarka Mogu opierała się na zniewalaniu podbitych ludów. Za pomocą tysięcy niewolników, inżynierowie Mogu stworzyli wielkie konstrukcje: mury, pałace, fortece. Ich rozmach równał się z włościami Nocnych Elfów czy Krasnoludów. Ostatecznie jednak, ich niewielkie już Imperium upadło niemal całkowicie pod naporem buntów tychże niewolników.",
@@ -260,7 +278,9 @@
       "images": [
         {
           "src": "/wiki/images/race/tolvir.avif",
-          "page": 39
+          "page": 39,
+          "width": 592,
+          "height": 747
         }
       ],
       "text": "### Słudzy Tytanicznego Opiekuna\n\nKamienni Tol’virowie powstali w Kuźni Woli jako jedna z ras służących tytanom. Ruszyli z opiekunem Ra na południe z zadaniem strzeżenia Kuźni Stworzenia, gdzie z biegiem lat, zaadaptowali się do pustynnych warunków i stworzyli swoją własną kulturę. Część Tol’virów z upływem mileniów dotknięta została klątwą ciała. Dlatego też, Tol’viry z klanu Neferset sprzymierzyły się ze Śmiercioskrzydłym, który obiecał przywrócić ich kamienne ciała. W odpowiedzi, organiczny klan Ramkahen rozgromił ich za zbrodnie przeciw tytanom. Chociaż Opiekun Ra zapadł w głęboki stupor, pozostają mu wierni, czekając na jego powrót. Czczą słońce, przewodzeni przez kolejne generacje faraonów i kapłanów słońca, zwalczając przeciwników sił porządku.",
@@ -319,11 +339,15 @@
       "images": [
         {
           "src": "/wiki/images/race/murloki.avif",
-          "page": 40
+          "page": 40,
+          "width": 572,
+          "height": 373
         },
         {
           "src": "/wiki/images/race/murloki_02.avif",
-          "page": 40
+          "page": 40,
+          "width": 1128,
+          "height": 477
         }
       ],
       "text": "### Władcy Wszystkich Mórz i Sadzawek\n\nMurloki to rasa dwunożnych istot wodno-lądowych, które spotkać można praktycznie wszędzie, gdzie jest woda. Zamieszkują głębiny oceanów, jak również wybrzeża, mokradła, okolice rzek i jezior. Mówi się, że Murloki zamieszkiwały Azeroth na długo przed pojawieniem się Trolli. Są uważane przez większość ras za głupie, lecz przepełnia je pewna ukryta na pozór bystrość.\n\n### Murloki w Swoim Środowisku\n\nMurloki żyją w bardzo gęsto zaludnionych wioskach. Ich cykl reprodukcyjny jest dość szybki, dzięki czemu mimo znacznej śmiertelności [ze strony drapieżników, jak i poszukiwaczy przygód i wściekłych chłopów], są w stanie dominować w wodnych ekosystemach. Mimo, że dźwięki wydawane przez Murloki przypominają nieartykułowalne odgłosy, w rzeczywistości rasa ta porozumiewa się w Nerglish, czyli „niższym” językiem mórz i oceanów.",
@@ -367,7 +391,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/nagi_syrena.avif",
-          "page": 41
+          "page": 41,
+          "width": 561,
+          "height": 631
         }
       ],
       "text": "### Imperium Głębin\n\nTajemnicze Nagi to potężna rasa, której Imperium dominuje nad głębinami niemal wszystkich mórz i oceanów. Ci Mistrzowie we władaniu magią podporządkowali sobie wiele innych podwodnych ras, umacniając ciągle swoje wpływy. Wedle legend, są to potomkowie starożytnych Elfów Wysokiego Rodu, które zostały pochłonięte przed dziesięcioma tysiącami lat przez głębiny. Wszystkie Nagi czczą Królową Azsharę (jedną z najpotężniejszych użytkowniczek magii w historii) za swoją boginię, stawiając ku jej chwale świątynie i kaplice, które znaleźć można wzdłuż mórz i wybrzeży całego Azeroth.Tajemnicze Pakty Plotki o układach Nag z mrocznymi siłami krążą wśród ludności niemal całego świata. Żeglarze opowiadają o bluźnierczych rytuałach, których echa rzekomo odpijają się cicho wśród bezmiaru wód podczas długich rejsów. Plotki potwierdzają zapiski o udziale Nag w wielu dziwnych wydarzeniach w historii – począwszy od Inwazji Legionu, poprzez udział w próbie wywołania Godziny Zmierzchu.",
@@ -401,7 +427,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/nagi_syrena.avif",
-          "page": 41
+          "page": 41,
+          "width": 561,
+          "height": 631
         }
       ],
       "parentId": "race:nagi",
@@ -444,7 +472,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/nagi_myrmidon.avif",
-          "page": 41
+          "page": 41,
+          "width": 571,
+          "height": 649
         }
       ],
       "parentId": "race:nagi",
@@ -479,7 +509,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/jinyu_jinyu_z_pearlfin.avif",
-          "page": 42
+          "page": 42,
+          "width": 562,
+          "height": 694
         }
       ],
       "text": "### Lud Magicznych Wód\n\nJinyu to rasa wywodząca się z Murloków, których ciała i umysły ewoluowały dzięki magicznym wodom w sadzawkach Doliny Wiecznego Rozkwitu na Pandarii. Pokojowe Jinyu czczą Niebian – duchy dzikich bogów strzegące Pandarii. W zamian za trybut, Niebianie jeszcze głębiej rozwinęli ich siły duchowe i inteligencję, błogosławiąc ich.\n\n### Ciężar Wojen\n\nImperium Jinyu było rozległe w okresie przed Rozbiciem świata. Gdy Lei Shen, legendarny cesarz Mogu, zaatakował ten pokojowy lud, bronili się dzielnie przez 40 dni i nocy, by ostatecznie ulec i zostać niewolnikami na wiele lat, wraz z Pandarenami i innymi cywilizacjami Pandarii.",
@@ -514,7 +546,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/jinyu_ankoanie.avif",
-          "page": 42
+          "page": 42,
+          "width": 625,
+          "height": 579
         }
       ],
       "parentId": "race:jinyu",
@@ -556,7 +590,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/jinyu_jinyu_z_pearlfin.avif",
-          "page": 42
+          "page": 42,
+          "width": 562,
+          "height": 694
         }
       ],
       "parentId": "race:jinyu",
@@ -590,7 +626,9 @@
       "images": [
         {
           "src": "/wiki/images/race/hozeni.avif",
-          "page": 43
+          "page": 43,
+          "width": 604,
+          "height": 698
         }
       ],
       "text": "### Prości Mieszkańcy Lasów\n\nHozeni to lud podobny do małp, dysponujący jednak większą od nich inteligencją. Rasa ta zamieszkuje Pandarię, z głównymi siedzibami obecnymi w Jadeitowym Lesie na wschodzie kontynentu, jednak osady Hozenów można spotkać na wielu wyspach Wielkiego Morza. Przedstawiciele tej rasy słyną z „niedojrzałego” zachowania, płatania dowcipów i wprowadzania zamętu, jednak też z poszukiwania radości w życiu. Przedstawiciele innych ras, którzy napotkali Hozenów opisują ich jako „Grupę 14-latków biegających i bawiących się w lasach”.\n\nHozeni byli niegdyś jedną z ras podporządkowanych przez straszliwych i brutalnych Mogu. Zbuntowali się oni jednak razem z Pandarenami i uwolnili się z niewoli rasy olbrzymów. Hozeni bardzo cenią sobie swobodę, jednak podchodzą z ciekawością do wszelkich obcych.",
@@ -633,7 +671,9 @@
       "images": [
         {
           "src": "/wiki/images/race/saurokowie.avif",
-          "page": 43
+          "page": 43,
+          "width": 601,
+          "height": 792
         }
       ],
       "text": "### Stworzeni do Walki\n\nLud jaszczuroludzi zwanych Saurokami, według legend Pandarii, powstał w wyniku eksperymentów Mogu, którzy stworzyć chcieli rasę sług urodzonych do walki za ich imperium. W ten sposób stworzyli sobie krwiożerczych wrogów – z czasem, rebelianci Sauroków atakowali Mogu, żyjąc ze wszystkiego co zrabują. Obecnie prowadzą podobny, łupieżczy styl życia. Kierowani swoimi morderczymi instynktami i nienasyconym głodem atakują wszystkie ludy Pandarii, zorganizowani w kryjące się po gęstwinach bandy. Ich pierwotny głód mięsa i walki nie pozwala im zorganizować się w złożone społeczeństwo, ale pojedyncze grupy potrafią zorganizować ataki poza Pandarię – najsłynniejsza, poprowadzona przez Vordrakę Koszmar Głębokich Mórz, obrała za cel Wędrującą Wyspę pandarenów.",
@@ -669,7 +709,9 @@
       "images": [
         {
           "src": "/wiki/images/race/grummle.avif",
-          "page": 44
+          "page": 44,
+          "width": 612,
+          "height": 505
         }
       ],
       "text": "### Górscy Handlarze\n\nGrummle to przyjazna rasa handlarzy, która krąży po ścieżkach wysokich gór. Nie posiadają swoich ziem czy polityki – są nomadycznym ludem, który skupia się na handlu. Służą oni również pomocą pokojowym ludom Pandarii, obierając rolę przewodników górskich lub tragarzy. Wspaniale odnajdują się w tym fachu, ponieważ są w stanie dźwigać na swoich barkach ciężary wielokrotnie cięższe od nich samych – najczęściej w formie wysokich plecaków i skrzyń związanych ze sobą zwanych „Grummloplecakami”. Ważnymi towarzyszami Grummli są włochate jaki, które pomagają im przenosić najcięższe ładunki.\n\nGrummle są niezwykle przesądne i wierzą w siłę tzw. „Farcików” – miejsc, drobnych przedmiotów, lub nawet konkretnych istot, które mają przynosić im szczęście. Większość Grummli ma wiele takich Farcików przy sobie. Mają one zwykle charakterystyczny zapach, które Grummle wyczuwają swoim czułym zmysłem węchu.",
@@ -720,7 +762,9 @@
       "images": [
         {
           "src": "/wiki/images/race/furbolgi.avif",
-          "page": 44
+          "page": 44,
+          "width": 537,
+          "height": 629
         }
       ],
       "text": "### Lud Lasów\n\nFurbolgi to dzieci Dzikich Bogów – Ursoca i Ursola. Żyją w plemionach, które upodobały sobie życie w wydrążonych przez nich pniach drzew i wielkich jaskiniach pod nimi. Ich społeczeństwo dzieli się na dwie główne kasty, z których każda wyznaje nauki jednego z dwóch boskich braci jako te, którymi kierować chce się w życiu. Wyznawcy Ursola to druidzi, szamani i mędrcy – dbają o naturę wokół, zwolennicy nauk Ursoca natomiast trenują fizycznie, by zostać wojownikami, myśliwymi i budowniczymi. Niezależnie od kasty, Furbolgi kochają oba swoje bóstwa, jako swoich przodków i obrońców. Furbolgi żyjące licznie w puszczach północnego Kalimdoru są od wieków sojusznikami Nocnych Elfów, jednak mają też przyjazne stosunki z Taurenami. Ich lud znaleźć można też w puszczy Ferelas, jak również na wschodnim Northrend.",
@@ -763,7 +807,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/smoczy_sluzebnicy_smocze_pomioty.avif",
-          "page": 45
+          "page": 45,
+          "width": 587,
+          "height": 605
         }
       ],
       "text": "### Tajemnicza Geneza\n\nPowstanie ras służebnych smoków jest owiane mrokami historii. Według niektórych teorii smoki kontrolowały ewolucję pomniejszych istot i nakierowały ją za pomocą magii ku powstaniu owych gatunków. Inne teorie twierdzą, że przedstawicielami tych ras stają się śmiertelni, którzy wiernie służyli Smoczym Bogom. Niektóre teorie głoszą nawet, że niezależnie od rasy każdy może zamienić się w smoczą hybrydę, jeśli przez długi czas przebywa blisko smoków. Odpowiedź na to pytanie znają pewnie tylko najstarsze Smoki i być może sami przedstawiciele tych ras.",
@@ -798,7 +844,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/smoczy_sluzebnicy_drakonidzi.avif",
-          "page": 45
+          "page": 45,
+          "width": 617,
+          "height": 493
         }
       ],
       "parentId": "race:smoczy_sluzebnicy",
@@ -823,7 +871,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/smoczy_sluzebnicy_dracthyr.avif",
-          "page": 45
+          "page": 45,
+          "width": 554,
+          "height": 603
         }
       ],
       "parentId": "race:smoczy_sluzebnicy",
@@ -849,7 +899,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/smoczy_sluzebnicy_smocze_pomioty.avif",
-          "page": 45
+          "page": 45,
+          "width": 587,
+          "height": 605
         }
       ],
       "parentId": "race:smoczy_sluzebnicy",
@@ -883,7 +935,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/vrykule_nadmorskie_klany.avif",
-          "page": 46
+          "page": 46,
+          "width": 600,
+          "height": 586
         }
       ],
       "text": "### Olbrzymy z Północy\n\nVrykule to rasa przerażających pół-olbrzymów wywodząca się z terytoriów niegościnnej Północnej Grani. Ich tajemniczą, wojowniczą kulturę przenika dążenie do śmierci w boju, by zasłużyć na trafienie do Sal Męstwa. Wiele Klanów lubuje się w tresurze straszliwych proto-smoków.",
@@ -910,7 +964,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/vrykule_klany_burzowych_szczytow.avif",
-          "page": 46
+          "page": 46,
+          "width": 557,
+          "height": 514
         }
       ],
       "parentId": "race:vrykule",
@@ -936,7 +992,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/vrykule_ymirjar.avif",
-          "page": 46
+          "page": 46,
+          "width": 557,
+          "height": 539
         }
       ],
       "parentId": "race:vrykule",
@@ -969,7 +1027,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/vrykule_nadmorskie_klany.avif",
-          "page": 46
+          "page": 46,
+          "width": 600,
+          "height": 586
         }
       ],
       "parentId": "race:vrykule",
@@ -995,7 +1055,9 @@
       "images": [
         {
           "src": "/wiki/images/race/centaury.avif",
-          "page": 47
+          "page": 47,
+          "width": 623,
+          "height": 528
         }
       ],
       "text": "### Koczowniczy Łupieżcy\n\nPustkowia i stepy środkowego Kalimdoru są domem dla przerażających Centaurów – koczowniczego ludu najeźdźców. Centaury cenią sobie siłę i przebiegłość. Eksploatują tereny ze zwierzyny, napadają obecne tam ludy, a następnie podążają dalej swoją trasą grabieży. Wojna jest powołaniem Centaurów – prowadzą ciągłe walki z Taurenami, Kolcobestiami, Harpiami czy nawet innymi klanami własnego ludu. Konflikty i ciągłe walki panują nieraz nawet w obrębie jednego klanu, dlatego Khanowie [liderzy Klanu] otaczają się gronem zaufanych i silnych wojowników, którzy poprzez przemoc i strach umacniają autorytet Khana. Wierzenie tego ludu mogą różnić się znacząco w zależności od klanu. Wiele z nich wyznaje pokrętne, pełne przemocy formy szamanizmu, lecz powszechny jest także kult mrocznych mocy – spaczonych Żywiołaków, a nawet Demonów czy dziwnych istot drzemiących we wnętrzu ziemi.",
@@ -1054,7 +1116,9 @@
       "images": [
         {
           "src": "/wiki/images/race/kolcobestie.avif",
-          "page": 47
+          "page": 47,
+          "width": 573,
+          "height": 630
         }
       ],
       "text": "### Dzieci Agamaggana\n\nKolcobestie są rasą bardzo wytrwałą. Jako śmiertelni potomkowie Dzikiego Boga Agamaggana, Kolcobestie nieraz stawiały czoła Centaurom i Taurenom w walce o dominację nad Pustkowiami środkowego Kalimdoru. Mimo braku siły czy szybkości odpowiedniej dla swoich oponentów, Kolcobestie nadrabiały to niezłamaną wolą przeżycia i łatwością dostosowania się do trudnych warunków środowiska. Kultura tego ludu jest surowa, nieraz uważana przez inne ludy za prymitywną, jednak Kolcobestie są dumne ze swojego dziedzictwa. Ich osiedla znajdują się pośród wielkich krzewów cierniowych, które [jak wierzą Kolcobestie] wyrosły z krwi ich Boga, by dawać jego dzieciom schronienie przed wszelkimi zagrożeniami.",
@@ -1098,7 +1162,9 @@
       "images": [
         {
           "src": "/wiki/images/race/gnolle.avif",
-          "page": 48
+          "page": 48,
+          "width": 598,
+          "height": 761
         }
       ],
       "text": "### Dzicy Łupieżcy\n\nGnolle są rasą dziką, brutalną i drapieżną. Ich plemiona skupiają się wokół najsilniejszych osobników i rządzone są twardą ręką. Gnolle prowadzą w większości koczownicy tryb życia – przemierzają obrzeża ziem ras osiadłych [i bardziej cywilizowanych], grabiąc je, plądrując i mordując pomniejsze grupy oporu. Kiedy przeciwnicy zbierają wobec nich większe siły, Gnolle najczęściej uciekają przez niedostępne dzicze. Czasami zdarza się, że jeden Gnoll, będzie tak silny i charyzmatyczny, że zjednoczy ze sobą wiele pomniejszych plemion. Gnoll taki zostaje obwołany „królem” i ma do swojej dyspozycji armię spragnionych walki grabieżców.",
@@ -1141,7 +1207,9 @@
       "images": [
         {
           "src": "/wiki/images/race/koboldy.avif",
-          "page": 48
+          "page": 48,
+          "width": 594,
+          "height": 465
         }
       ],
       "text": "### Mieszkańcy Podziemi\n\nKoboldy to pospolita rasa, którą spotkać można na niemal każdym lądzie Azeroth. Zamieszkują jaskinie, czasem całe ich sieci, tworząc przy tym podziemnie „królestwa”. Czasami, Większość Koboldów lęka się powierzchni i jej mieszkańców, dlatego nawet jeśli muszą opuścić podziemne domeny, rzadko zapuszczają się daleko od wejścia do nich. Są natomiast terytorialne, więc gdy inne rasy drążą w skałach swoje korytarze i kopalnie, mogą stać się one celem ataku masy podobnych do szczurów istot.\n\nKoboldy lękają się Ciemności. Cześć oddają Świecuni, która chroni ich od mroku podziemia. Świecunia towarzyszy każdemu Koboldowi, gdyż Ci dzierżą je na swoich głowach.",
@@ -1177,7 +1245,9 @@
       "images": [
         {
           "src": "/wiki/images/race/eteryczni.avif",
-          "page": 49
+          "page": 49,
+          "width": 557,
+          "height": 457
         }
       ],
       "text": "### Zgubieni przez Pustkę\n\nTajemniczy, inteligentni Eteryczni są rzadko występującymi na Azeroth zbiegami ze swojej rodzimej planety K’aresh, która została zniszczona przez Władcę Pustki – Dimensiusa Pochłaniającego. Otworzył on niezliczone portale wokół planety, rozdzierając ją magią tajemną i pustką. Śmiertelnicy z K’aresh postawili barierę, która ochroniła ich przed śmiercią, jednak obdarła ich z ciała. Energia która przepełniła ich ciało, stała się ich siłą, zwiększając ich możliwości magiczne i inteligencję, niemal pozwalając na pokonanie Władcy. Owinęli się magicznymi więzami, umożliwiając życie jako istoty z energii. Z biegiem lat zmuszeni zostali do opuszczenia swojej planety, stając się krążącymi po galaktykach nomadami. Wykorzystając swoją zaawansowaną technologię i znajomość magii z dalekich zakątków kosmosu, stali się doskonałymi handlarzami.\n\n### Większością Eterycznych Rządzą Książęta Nexusa z\n\nKonsorcjum – galaktycznej gildii kupieckiej. Eteryczny mają bardzo luźną moralność - dołączą się do dowolnej frakcji, o ile sprzyja to interesom ich gildii lub ich samym.",
@@ -1221,7 +1291,9 @@
       "images": [
         {
           "src": "/wiki/images/race/vulpera.avif",
-          "page": 49
+          "page": 49,
+          "width": 595,
+          "height": 648
         }
       ],
       "text": "### Mieszkańcy Piasków\n\nVulpera zamieszkiwali piaski Vol’dun przez pokolenia. Znani jako lud handlarzy i podróżników, Vulpera opanowali sztukę przetrwania w niegościnnym klimacie do granic możliwości. Przez setki lat koegzystowały w pokoju wraz ze współzamieszkującymi krainę Sethrakami, jednak imperialistyczne zapędy ich nowych przywódców sprawiły, że postanowili zniewolić lud lisków i wykorzystywać ich jako swoich niewolników. Vulpery o pasywnej naturze i braku scentralizowanego państwa, nie były w stanie obronić się przed agresorami."
@@ -1273,7 +1345,9 @@
       "images": [
         {
           "src": "/wiki/images/race/zarodnikowce.avif",
-          "page": 50
+          "page": 50,
+          "width": 601,
+          "height": 743
         }
       ],
       "text": "### Potomkowie Botaana\n\nZarodnikowce to dość prymitywna i łagodna rasa, posługująca się niespotykanym językiem, wywodząca się z Draenoru. Po zniszczeniu wielkiego Botaana, powstało wiele ras świadomych istot zbudowanych z roślin i grzybów. Młode zarodnikowców wyłaniają się z worków zarodnikowych, których największe zgromadzenie znajduje się w Bagnach Zangarmarsh, w Dolinie Rodnej. Ich stolica, Sporeggar, jest nieustannie zagrożona ze strony innych, agresywniejszych potomków Botaana lub w ostatnich latach ze strony nag Illidana. Ich przyjazne usposobienie pozwoliło im zyskać regularną pomoc od awanturników, którzy zapuścili się w odległe regiony strzaskanego Draenoru. Aktualnie, Zarodnikowce oferują pomocne mikstury, grzyby i inne przedmioty w zamian za pomoc w obranianiu ich stolicy, jak i w jej rozbudowie.",
@@ -1317,7 +1391,9 @@
       "images": [
         {
           "src": "/wiki/images/race/niffeni.avif",
-          "page": 50
+          "page": 50,
+          "width": 609,
+          "height": 511
         }
       ],
       "text": "### Mieszkańcy Podziemi\n\nNiffeni to rasa spotykana niemal wyłącznie w sieciach podziemnych jaskiń głęboko pod powierzchnią Azeroth. Jako istoty podziemne mają one skrajnie słaby zmysł wzroku – rekompensują to jednak doskonałym węchem i możliwością wykrywania drgań twardych powierzchni. Ich wielkie szpony nie są szczególnie użyteczne jako broń w walce, jednak pozwalają na doskonałe kopanie – zarówno przez podłoża ziemiste, jak i litą skałę.\n\nNiffeni nie mają wielkiej miłości do złota czy innych surowców uważanych na powierzchni za szlachetne – ich skarbami są za to substancje o wyjątkowo silnych zapachach, które nazywają Smrodkami.",

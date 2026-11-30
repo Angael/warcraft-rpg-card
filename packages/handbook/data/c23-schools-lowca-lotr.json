@@ -11,7 +11,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/strzelectwo.avif",
-          "page": 272
+          "page": 272,
+          "width": 250,
+          "height": 263
         }
       ],
       "parentId": "class:lowca",
@@ -820,7 +822,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/zabojstwo.avif",
-          "page": 282
+          "page": 282,
+          "width": 250,
+          "height": 224
         }
       ],
       "parentId": "class:lotr",

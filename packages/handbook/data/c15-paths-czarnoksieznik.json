@@ -11,11 +11,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/czarnoksieznik_czarnoksieznik_czarnego_zniwa.avif",
-          "page": 150
+          "page": 150,
+          "width": 498,
+          "height": 621
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_czarnoksieznik_czarnego_zniwa_02.avif",
-          "page": 150
+          "page": 150,
+          "width": 583,
+          "height": 440
         }
       ],
       "parentId": "class:czarnoksieznik",
@@ -248,19 +252,27 @@
       "images": [
         {
           "src": "/wiki/images/classPath/czarnoksieznik_lowca_demonow.avif",
-          "page": 151
+          "page": 151,
+          "width": 611,
+          "height": 479
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_lowca_demonow_02.avif",
-          "page": 151
+          "page": 151,
+          "width": 609,
+          "height": 408
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_lowca_demonow_03.avif",
-          "page": 151
+          "page": 151,
+          "width": 512,
+          "height": 512
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_lowca_demonow_04.avif",
-          "page": 414
+          "page": 414,
+          "width": 959,
+          "height": 605
         }
       ],
       "parentId": "class:czarnoksieznik",
@@ -493,15 +505,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/czarnoksieznik_imp_onujacy_czarownik.avif",
-          "page": 152
+          "page": 152,
+          "width": 508,
+          "height": 598
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_imp_onujacy_czarownik_02.avif",
-          "page": 152
+          "page": 152,
+          "width": 545,
+          "height": 579
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_imp_onujacy_czarownik_03.avif",
-          "page": 152
+          "page": 152,
+          "width": 940,
+          "height": 354
         }
       ],
       "parentId": "class:czarnoksieznik",
@@ -670,15 +688,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/czarnoksieznik_sluzebnik_legionu.avif",
-          "page": 153
+          "page": 153,
+          "width": 607,
+          "height": 410
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_sluzebnik_legionu_02.avif",
-          "page": 153
+          "page": 153,
+          "width": 570,
+          "height": 406
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_sluzebnik_legionu_03.avif",
-          "page": 153
+          "page": 153,
+          "width": 1161,
+          "height": 391
         }
       ],
       "parentId": "class:czarnoksieznik",
@@ -810,19 +834,27 @@
       "images": [
         {
           "src": "/wiki/images/classPath/czarnoksieznik_nekrolita.avif",
-          "page": 154
+          "page": 154,
+          "width": 612,
+          "height": 547
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_nekrolita_02.avif",
-          "page": 154
+          "page": 154,
+          "width": 595,
+          "height": 468
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_nekrolita_03.avif",
-          "page": 155
+          "page": 155,
+          "width": 576,
+          "height": 613
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_nekrolita_04.avif",
-          "page": 155
+          "page": 155,
+          "width": 1261,
+          "height": 815
         }
       ],
       "parentId": "class:czarnoksieznik",
@@ -1062,11 +1094,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/czarnoksieznik_prawnik_z_piekla_rodem.avif",
-          "page": 156
+          "page": 156,
+          "width": 531,
+          "height": 652
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_prawnik_z_piekla_rodem_02.avif",
-          "page": 156
+          "page": 156,
+          "width": 515,
+          "height": 529
         }
       ],
       "parentId": "class:czarnoksieznik",
@@ -1294,15 +1330,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/czarnoksieznik_czarownik_pustki.avif",
-          "page": 157
+          "page": 157,
+          "width": 476,
+          "height": 445
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_czarownik_pustki_02.avif",
-          "page": 157
+          "page": 157,
+          "width": 508,
+          "height": 455
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_czarownik_pustki_03.avif",
-          "page": 157
+          "page": 157,
+          "width": 576,
+          "height": 598
         }
       ],
       "parentId": "class:czarnoksieznik",
@@ -1509,15 +1551,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/czarnoksieznik_lamacz_umyslow.avif",
-          "page": 158
+          "page": 158,
+          "width": 551,
+          "height": 554
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_lamacz_umyslow_02.avif",
-          "page": 158
+          "page": 158,
+          "width": 529,
+          "height": 569
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_lamacz_umyslow_03.avif",
-          "page": 158
+          "page": 158,
+          "width": 597,
+          "height": 460
         }
       ],
       "parentId": "class:czarnoksieznik",
@@ -1715,11 +1763,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/czarnoksieznik_plugawiciel_krwi.avif",
-          "page": 159
+          "page": 159,
+          "width": 493,
+          "height": 545
         },
         {
           "src": "/wiki/images/classPath/czarnoksieznik_plugawiciel_krwi_02.avif",
-          "page": 159
+          "page": 159,
+          "width": 499,
+          "height": 428
         }
       ],
       "parentId": "class:czarnoksieznik",

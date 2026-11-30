@@ -11,11 +11,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/kaplan_straznik_umarlych.avif",
-          "page": 109
+          "page": 109,
+          "width": 530,
+          "height": 694
         },
         {
           "src": "/wiki/images/classPath/kaplan_straznik_umarlych_02.avif",
-          "page": 109
+          "page": 109,
+          "width": 590,
+          "height": 505
         }
       ],
       "parentId": "class:kaplan",
@@ -221,19 +225,27 @@
       "images": [
         {
           "src": "/wiki/images/classPath/kaplan_dziedzic_starozytnych.avif",
-          "page": 110
+          "page": 110,
+          "width": 616,
+          "height": 892
         },
         {
           "src": "/wiki/images/classPath/kaplan_dziedzic_starozytnych_02.avif",
-          "page": 110
+          "page": 110,
+          "width": 585,
+          "height": 509
         },
         {
           "src": "/wiki/images/classPath/kaplan_dziedzic_starozytnych_03.avif",
-          "page": 111
+          "page": 111,
+          "width": 586,
+          "height": 465
         },
         {
           "src": "/wiki/images/classPath/kaplan_dziedzic_starozytnych_04.avif",
-          "page": 111
+          "page": 111,
+          "width": 603,
+          "height": 832
         }
       ],
       "parentId": "class:kaplan",
@@ -452,15 +464,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/kaplan_mentalista.avif",
-          "page": 112
+          "page": 112,
+          "width": 631,
+          "height": 841
         },
         {
           "src": "/wiki/images/classPath/kaplan_mentalista_02.avif",
-          "page": 112
+          "page": 112,
+          "width": 596,
+          "height": 421
         },
         {
           "src": "/wiki/images/classPath/kaplan_mentalista_03.avif",
-          "page": 112
+          "page": 112,
+          "width": 609,
+          "height": 426
         }
       ],
       "parentId": "class:kaplan",
@@ -665,11 +683,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/kaplan_kaplan_banku_swiatowego.avif",
-          "page": 113
+          "page": 113,
+          "width": 469,
+          "height": 469
         },
         {
           "src": "/wiki/images/classPath/kaplan_kaplan_banku_swiatowego_02.avif",
-          "page": 113
+          "page": 113,
+          "width": 523,
+          "height": 534
         }
       ],
       "parentId": "class:kaplan",
@@ -872,23 +894,33 @@
       "images": [
         {
           "src": "/wiki/images/classPath/kaplan_opiekun_swietych_plomieni.avif",
-          "page": 114
+          "page": 114,
+          "width": 572,
+          "height": 691
         },
         {
           "src": "/wiki/images/classPath/kaplan_opiekun_swietych_plomieni_02.avif",
-          "page": 114
+          "page": 114,
+          "width": 541,
+          "height": 623
         },
         {
           "src": "/wiki/images/classPath/kaplan_opiekun_swietych_plomieni_03.avif",
-          "page": 115
+          "page": 115,
+          "width": 613,
+          "height": 584
         },
         {
           "src": "/wiki/images/classPath/kaplan_opiekun_swietych_plomieni_04.avif",
-          "page": 115
+          "page": 115,
+          "width": 608,
+          "height": 433
         },
         {
           "src": "/wiki/images/classPath/kaplan_opiekun_swietych_plomieni_05.avif",
-          "page": 115
+          "page": 115,
+          "width": 1250,
+          "height": 563
         }
       ],
       "parentId": "class:kaplan",
@@ -1148,11 +1180,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/kaplan_kaplan_uczty.avif",
-          "page": 116
+          "page": 116,
+          "width": 612,
+          "height": 771
         },
         {
           "src": "/wiki/images/classPath/kaplan_kaplan_uczty_02.avif",
-          "page": 116
+          "page": 116,
+          "width": 568,
+          "height": 646
         }
       ],
       "parentId": "class:kaplan",

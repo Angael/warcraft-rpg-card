@@ -11,27 +11,39 @@
       "images": [
         {
           "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni.avif",
-          "page": 71
+          "page": 71,
+          "width": 218,
+          "height": 354
         },
         {
           "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_02.avif",
-          "page": 71
+          "page": 71,
+          "width": 333,
+          "height": 435
         },
         {
           "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_03.avif",
-          "page": 71
+          "page": 71,
+          "width": 567,
+          "height": 436
         },
         {
           "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_04.avif",
-          "page": 71
+          "page": 71,
+          "width": 585,
+          "height": 428
         },
         {
           "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_05.avif",
-          "page": 72
+          "page": 72,
+          "width": 600,
+          "height": 1153
         },
         {
           "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_06.avif",
-          "page": 72
+          "page": 72,
+          "width": 1335,
+          "height": 707
         }
       ],
       "parentId": "class:paladyn",
@@ -259,11 +271,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/paladyn_lamacz_zaklec.avif",
-          "page": 73
+          "page": 73,
+          "width": 601,
+          "height": 533
         },
         {
           "src": "/wiki/images/classPath/paladyn_lamacz_zaklec_02.avif",
-          "page": 73
+          "page": 73,
+          "width": 607,
+          "height": 602
         }
       ],
       "parentId": "class:paladyn",
@@ -480,15 +496,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/paladyn_kleryk_kuzni.avif",
-          "page": 74
+          "page": 74,
+          "width": 590,
+          "height": 476
         },
         {
           "src": "/wiki/images/classPath/paladyn_kleryk_kuzni_02.avif",
-          "page": 74
+          "page": 74,
+          "width": 533,
+          "height": 624
         },
         {
           "src": "/wiki/images/classPath/paladyn_kleryk_kuzni_03.avif",
-          "page": 74
+          "page": 74,
+          "width": 442,
+          "height": 507
         }
       ],
       "parentId": "class:paladyn",
@@ -687,19 +709,27 @@
       "images": [
         {
           "src": "/wiki/images/classPath/paladyn_sloncowierca.avif",
-          "page": 75
+          "page": 75,
+          "width": 535,
+          "height": 484
         },
         {
           "src": "/wiki/images/classPath/paladyn_sloncowierca_02.avif",
-          "page": 75
+          "page": 75,
+          "width": 539,
+          "height": 397
         },
         {
           "src": "/wiki/images/classPath/paladyn_sloncowierca_03.avif",
-          "page": 75
+          "page": 75,
+          "width": 528,
+          "height": 520
         },
         {
           "src": "/wiki/images/classPath/paladyn_sloncowierca_04.avif",
-          "page": 75
+          "page": 75,
+          "width": 1259,
+          "height": 448
         }
       ],
       "parentId": "class:paladyn",
@@ -877,11 +907,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/paladyn_obronca.avif",
-          "page": 76
+          "page": 76,
+          "width": 582,
+          "height": 734
         },
         {
           "src": "/wiki/images/classPath/paladyn_obronca_02.avif",
-          "page": 76
+          "page": 76,
+          "width": 566,
+          "height": 524
         }
       ],
       "parentId": "class:paladyn",
@@ -1089,11 +1123,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/paladyn_smoczy_czempion.avif",
-          "page": 77
+          "page": 77,
+          "width": 587,
+          "height": 436
         },
         {
           "src": "/wiki/images/classPath/paladyn_smoczy_czempion_02.avif",
-          "page": 77
+          "page": 77,
+          "width": 1002,
+          "height": 392
         }
       ],
       "parentId": "class:paladyn",
@@ -1297,15 +1335,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/paladyn_rycerz_smierci.avif",
-          "page": 78
+          "page": 78,
+          "width": 587,
+          "height": 546
         },
         {
           "src": "/wiki/images/classPath/paladyn_rycerz_smierci_02.avif",
-          "page": 78
+          "page": 78,
+          "width": 581,
+          "height": 515
         },
         {
           "src": "/wiki/images/classPath/paladyn_rycerz_smierci_03.avif",
-          "page": 405
+          "page": 405,
+          "width": 1087,
+          "height": 811
         }
       ],
       "parentId": "class:paladyn",
@@ -1513,15 +1557,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/paladyn_tarczownik.avif",
-          "page": 79
+          "page": 79,
+          "width": 564,
+          "height": 739
         },
         {
           "src": "/wiki/images/classPath/paladyn_tarczownik_02.avif",
-          "page": 79
+          "page": 79,
+          "width": 593,
+          "height": 498
         },
         {
           "src": "/wiki/images/classPath/paladyn_tarczownik_03.avif",
-          "page": 79
+          "page": 79,
+          "width": 603,
+          "height": 730
         }
       ],
       "parentId": "class:paladyn",

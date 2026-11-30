@@ -899,7 +899,9 @@
       "images": [
         {
           "src": "/wiki/images/skill/mistrzostwo_broni_bialej.avif",
-          "page": 191
+          "page": 191,
+          "width": 791,
+          "height": 404
         }
       ],
       "text": "Doświadczenie, jakie postać ma w dziedzinie walki bronią w zwarciu. Dodajemy ją jako wartość do cechy Walka wręcz (WS) przy wykonywaniu ataku podstawowego, szarży oraz niektórych zdolności.",
@@ -930,7 +932,9 @@
       "images": [
         {
           "src": "/wiki/images/skill/mistrzostwo_broni_strzeleckiej.avif",
-          "page": 191
+          "page": 191,
+          "width": 749,
+          "height": 419
         }
       ],
       "text": "Doświadczenie, jakie postać ma w dziedzinie walki bronią zasięgową – nie ważne czy jest to łuk, strzelba czy różdżka. Dodajemy ją jako wartość do cechy Strzelectwo (BS) przy wykonywaniu strzału podstawowego oraz zdolności związanych z bronią zasięgową.",
@@ -961,7 +965,9 @@
       "images": [
         {
           "src": "/wiki/images/skill/sztuka_magiczna.avif",
-          "page": 191
+          "page": 191,
+          "width": 745,
+          "height": 440
         }
       ],
       "text": "Doświadczenie, jakie postać ma w dziedzinie władania magią. Jest doliczana do Bazowych Umiejętności Magicznych przy obliczaniu wartości Umiejętności magicznych (UM) postaci.",

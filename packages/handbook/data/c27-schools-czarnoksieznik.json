@@ -11,7 +11,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/zniszczenie.avif",
-          "page": 354
+          "page": 354,
+          "width": 250,
+          "height": 222
         }
       ],
       "parentId": "class:czarnoksieznik",

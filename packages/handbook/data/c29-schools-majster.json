@@ -11,7 +11,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/inzynieria_ogolna.avif",
-          "page": 384
+          "page": 384,
+          "width": 280,
+          "height": 311
         }
       ],
       "parentId": "class:majster",

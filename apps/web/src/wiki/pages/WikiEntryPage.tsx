@@ -41,6 +41,7 @@ import {
   hasOwnContent,
   recipeIngredientsTitle,
 } from "../components/Entry";
+import { EntryIllustrations } from "../components/EntryIllustrations";
 import { KindIcon, kindGroup } from "../components/KindMarker";
 import { alchemyKey, entryImage, parseIngredient } from "../lib/alchemyImages";
 import { entryMetaLine, snippet } from "../lib/entryMeta";
@@ -587,7 +588,13 @@ function Infobox({
   const levels = entry.kind === "classPath" ? levelsOf(hb, entry.id) : [];
   return (
     <Card padding="md" className={s.infobox}>
-      {image ? (
+      {entry.images?.length ? (
+        <EntryIllustrations
+          images={entry.images}
+          name={entryTitle(hb, entry)}
+          compact={inPane}
+        />
+      ) : image ? (
         <div className={s.infoImage}>
           <EntryThumb entry={entry} size={72} />
         </div>
@@ -988,6 +995,12 @@ export function WikiEntryPage() {
       </div>
 
       <aside className={s.entrySide}>
+        {entry.kind === "table" && entry.images?.length ? (
+          <EntryIllustrations
+            images={entry.images}
+            name={entryTitle(hb, entry)}
+          />
+        ) : null}
         <SideLinks hb={hb} entry={entry} />
       </aside>
     </article>
@@ -1047,13 +1060,22 @@ export function EntryPane({
       </header>
       {entry.kind === "table" ? (
         // Like the entry page: the table itself instead of an infobox (its row count is in the finder row).
-        entry.rows.length ? (
-          <TableView
-            columns={entry.columns}
-            rows={entry.rows}
-            tableId={entry.id}
-          />
-        ) : null
+        <>
+          {entry.images?.length ? (
+            <EntryIllustrations
+              images={entry.images}
+              name={entryTitle(hb, entry)}
+              compact
+            />
+          ) : null}
+          {entry.rows.length ? (
+            <TableView
+              columns={entry.columns}
+              rows={entry.rows}
+              tableId={entry.id}
+            />
+          ) : null}
+        </>
       ) : (
         <Infobox hb={hb} entry={entry} inPane />
       )}

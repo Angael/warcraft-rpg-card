@@ -11,7 +11,9 @@
       "images": [
         {
           "src": "/wiki/images/supplement/ksiegi_zaawansowane.avif",
-          "page": 399
+          "page": 399,
+          "width": 1107,
+          "height": 1333
         }
       ],
       "text": "Dostęp do poniższych ksiąg jest bazowo ograniczony dla większości klas – należy go najpierw otrzymać z konkretnego bonusu (np. ze ścieżki bądź z rozwiniętej Umiejętności Podstawowej).\n\nCzarna Księga Śmierci Księga Magii Chaosu Księga Tajemnic Alchemicznych Księga Kucharska Księga Kosmosu Wielka Księga Grzybów Księga Zaklinania Księga Tarczownika Księga Pojedynków Księga Dominacji Zakazana Księga Nekromancji Księga Krwi Księga Inskrypcji Księga Paktów Księga Moczarów Księga Zmierzchu Księga Technologii Księga Harpunnika Księga Manewrów Jeździeckich"
@@ -24,7 +26,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/czarna_ksiega_smierci.avif",
-          "page": 400
+          "page": 400,
+          "width": 320,
+          "height": 276
         }
       ],
       "text": ""
@@ -79,7 +83,9 @@
       "circle": 1,
       "activation": "aktywna",
       "puCost": 0,
-      "requirements": ["poziom 7"],
+      "requirements": [
+        "poziom 7"
+      ],
       "fields": {
         "Typ": "wzmocnienie",
         "Koszt": "1 Energii, wstrzymuje bazową regenerację Energii",
@@ -125,7 +131,9 @@
       "circle": 1,
       "activation": "pasywna",
       "puCost": 0,
-      "requirements": ["poziom 5, zdolność „Ożywienie zwłok (aktywna)”"]
+      "requirements": [
+        "poziom 5, zdolność „Ożywienie zwłok (aktywna)”"
+      ]
     },
     {
       "id": "ability:czarna_ksiega_smierci:walka_oburacz",
@@ -242,7 +250,9 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
-      "requirements": ["zdolność „Walka oburącz”; STR >= 35"]
+      "requirements": [
+        "zdolność „Walka oburącz”; STR >= 35"
+      ]
     },
     {
       "id": "ability:czarna_ksiega_smierci:cios_rycerza_smierci",
@@ -363,11 +373,15 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/zakazana_ksiega_nekromancji.avif",
-          "page": 406
+          "page": 406,
+          "width": 364,
+          "height": 367
         },
         {
           "src": "/wiki/images/abilitySchool/zakazana_ksiega_nekromancji_02.avif",
-          "page": 409
+          "page": 409,
+          "width": 611,
+          "height": 496
         }
       ]
     },
@@ -391,7 +405,9 @@
       "circle": 1,
       "activation": "aktywna",
       "puCost": 0,
-      "requirements": [">45 SPT"],
+      "requirements": [
+        ">45 SPT"
+      ],
       "fields": {
         "Typ": "wzmocnienie",
         "Zasięg": "15+1/20 PER",
@@ -465,7 +481,9 @@
       "circle": 1,
       "activation": "pasywna",
       "puCost": 0,
-      "requirements": ["poziom 5, „Ożywienie zwłok (aktywna)”"]
+      "requirements": [
+        "poziom 5, „Ożywienie zwłok (aktywna)”"
+      ]
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:studnia_dusz",
@@ -631,7 +649,9 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 0,
-      "requirements": ["„Ożywienie zwłok (aktywna)”"]
+      "requirements": [
+        "„Ożywienie zwłok (aktywna)”"
+      ]
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:kosciany_wierzchowiec",
@@ -659,7 +679,9 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_magii_chaosu.avif",
-          "page": 410
+          "page": 410,
+          "width": 521,
+          "height": 530
         }
       ],
       "text": ""
@@ -788,7 +810,9 @@
       "text": "Łowca Demonów zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego: \n- [[Mistrzostwo Zniszczenia|talent:czarnoksieznik:10:mistrzostwo_zniszczenia]] – zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] postaci o 3%, a jej Inteligencję (INT) o +4. Kiedy użyjesz z sukcesem zdolność typu „Pocisk” lub „Natychmiastowe” możesz dopłacić 2 punkty Energii i 1 Kondycji, by zwiększyć jej obrażenia o 1d4. \n- [[Mistrzostwo Cierpienia|talent:czarnoksieznik:10:mistrzostwo_cierpienia]] – zwiększa maksymalne Życie postaci o 10. Cele objęte twoją „Agonią” lub\n\n„Zepsuciem” zadają Ci obrażenia zmniejszone o 1 punkt (ze wszystkich źródeł) [jeśli cel jest objęty obydwoma efektami, wartość otrzymywanych obrażeń jest zmniejszona o 2]. \n- [[Postrach Wirującej Otchłani|talent:lowca_demonow:10:postrach_wirujacej_otchlani]] – zwiększa Walkę Wręcz (WS) postaci o +3, a jej [[Umiejętności Magiczne (UM)|keyword:umiejetnosci_magiczne]] o +5. Na początku walki możesz wydać 3 punkty Energii, by zwiększyć swoją [[Szybkość|keyword:szybkosc]] na czas jej trwania o +4. \n- [[Strzelec wyborowy|talent:lowca:10:strzelec_wyborowy]] – zwiększa Strzelectwo (BS) postaci o 4. Trafienie krytyczne strzału podstawowego skraca czas użycia kolejnej akcji „Celowanie” o 0,5 tury [skrócenie czasu użycia kumuluje się]. \n- [[Mistrz Przetrwania|talent:lowca:10:mistrz_przetrwania]] – zwiększa Zręczność (AGY) postaci o 3. [[Utrata przytomności|rule:utrata_przytomnosci]] lub śmierć celu twojego [[ataku podstawowego|keyword:atak_podstawowy]] w twojej turze pozwala wykonać natychmiastową, darmową akcję „Szarża” w cel w zasięgu, o koszcie Kondycji zwiększonym o 3. \n- [[Władca Bestii|talent:lowca:10:wladca_bestii]] – zwiększa maksymalne Życie zwierzęcego towarzysza o 5. Po akcji „Szarża” lub „Bieg”, towarzysz otrzymuje dodatkową reakcję do wykorzystania do swojej następnej tury.",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": ["poziom 10"]
+      "requirements": [
+        "poziom 10"
+      ]
     },
     {
       "id": "ability:ksiega_magii_chaosu:esencja_demona",
@@ -800,7 +824,9 @@
       "circle": 2,
       "activation": "pasywna",
       "puCost": 0,
-      "requirements": ["poziom 22, „Mrok z Wnętrza”"]
+      "requirements": [
+        "poziom 22, „Mrok z Wnętrza”"
+      ]
     },
     {
       "id": "ability:ksiega_magii_chaosu:promien_zaglady",
@@ -846,7 +872,9 @@
       "text": "Kiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat. Awanse (5): Zyskujesz dodatkowy Punkt Przeznaczenia.",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": ["poziom 7"]
+      "requirements": [
+        "poziom 7"
+      ]
     },
     {
       "id": "ability:ksiega_magii_chaosu:serce_demona",
@@ -944,11 +972,15 @@
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_krwi.avif",
-          "page": 415
+          "page": 415,
+          "width": 280,
+          "height": 260
         },
         {
           "src": "/wiki/images/abilitySchool/ksiega_krwi_02.avif",
-          "page": 419
+          "page": 419,
+          "width": 1108,
+          "height": 646
         }
       ],
       "text": ""

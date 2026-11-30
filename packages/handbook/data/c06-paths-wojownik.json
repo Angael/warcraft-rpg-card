@@ -11,15 +11,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_rycerz.avif",
-          "page": 58
+          "page": 58,
+          "width": 535,
+          "height": 579
         },
         {
           "src": "/wiki/images/classPath/wojownik_rycerz_02.avif",
-          "page": 58
+          "page": 58,
+          "width": 606,
+          "height": 359
         },
         {
           "src": "/wiki/images/classPath/wojownik_rycerz_03.avif",
-          "page": 58
+          "page": 58,
+          "width": 518,
+          "height": 588
         }
       ],
       "parentId": "class:wojownik",
@@ -218,15 +224,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_gladiator.avif",
-          "page": 59
+          "page": 59,
+          "width": 540,
+          "height": 648
         },
         {
           "src": "/wiki/images/classPath/wojownik_gladiator_02.avif",
-          "page": 59
+          "page": 59,
+          "width": 449,
+          "height": 521
         },
         {
           "src": "/wiki/images/classPath/wojownik_gladiator_03.avif",
-          "page": 59
+          "page": 59,
+          "width": 519,
+          "height": 551
         }
       ],
       "parentId": "class:wojownik",
@@ -496,15 +508,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_berserker.avif",
-          "page": 60
+          "page": 60,
+          "width": 557,
+          "height": 526
         },
         {
           "src": "/wiki/images/classPath/wojownik_berserker_02.avif",
-          "page": 60
+          "page": 60,
+          "width": 533,
+          "height": 536
         },
         {
           "src": "/wiki/images/classPath/wojownik_berserker_03.avif",
-          "page": 60
+          "page": 60,
+          "width": 540,
+          "height": 454
         }
       ],
       "parentId": "class:wojownik",
@@ -744,11 +762,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_pogromca.avif",
-          "page": 61
+          "page": 61,
+          "width": 500,
+          "height": 592
         },
         {
           "src": "/wiki/images/classPath/wojownik_pogromca_02.avif",
-          "page": 61
+          "page": 61,
+          "width": 569,
+          "height": 617
         }
       ],
       "parentId": "class:wojownik",
@@ -974,11 +996,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_wojownik_zywiolow.avif",
-          "page": 62
+          "page": 62,
+          "width": 580,
+          "height": 650
         },
         {
           "src": "/wiki/images/classPath/wojownik_wojownik_zywiolow_02.avif",
-          "page": 62
+          "page": 62,
+          "width": 568,
+          "height": 706
         }
       ],
       "parentId": "class:wojownik",
@@ -1124,11 +1150,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_karczemny_awanturnik.avif",
-          "page": 63
+          "page": 63,
+          "width": 584,
+          "height": 769
         },
         {
           "src": "/wiki/images/classPath/wojownik_karczemny_awanturnik_02.avif",
-          "page": 63
+          "page": 63,
+          "width": 610,
+          "height": 426
         }
       ],
       "parentId": "class:wojownik",
@@ -1325,19 +1355,27 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_kowal_wojenny.avif",
-          "page": 64
+          "page": 64,
+          "width": 593,
+          "height": 557
         },
         {
           "src": "/wiki/images/classPath/wojownik_kowal_wojenny_02.avif",
-          "page": 64
+          "page": 64,
+          "width": 552,
+          "height": 510
         },
         {
           "src": "/wiki/images/classPath/wojownik_kowal_wojenny_03.avif",
-          "page": 65
+          "page": 65,
+          "width": 498,
+          "height": 462
         },
         {
           "src": "/wiki/images/classPath/wojownik_kowal_wojenny_04.avif",
-          "page": 65
+          "page": 65,
+          "width": 1141,
+          "height": 639
         }
       ],
       "parentId": "class:wojownik",
@@ -1617,11 +1655,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_dziki_barbarzynca.avif",
-          "page": 66
+          "page": 66,
+          "width": 523,
+          "height": 547
         },
         {
           "src": "/wiki/images/classPath/wojownik_dziki_barbarzynca_02.avif",
-          "page": 66
+          "page": 66,
+          "width": 614,
+          "height": 702
         }
       ],
       "parentId": "class:wojownik",
@@ -1846,15 +1888,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_zolnierz_upadlych.avif",
-          "page": 67
+          "page": 67,
+          "width": 553,
+          "height": 428
         },
         {
           "src": "/wiki/images/classPath/wojownik_zolnierz_upadlych_02.avif",
-          "page": 67
+          "page": 67,
+          "width": 615,
+          "height": 415
         },
         {
           "src": "/wiki/images/classPath/wojownik_zolnierz_upadlych_03.avif",
-          "page": 67
+          "page": 67,
+          "width": 612,
+          "height": 522
         }
       ],
       "parentId": "class:wojownik",
@@ -2072,11 +2120,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_piesniarz_bitewny.avif",
-          "page": 68
+          "page": 68,
+          "width": 584,
+          "height": 539
         },
         {
           "src": "/wiki/images/classPath/wojownik_piesniarz_bitewny_02.avif",
-          "page": 68
+          "page": 68,
+          "width": 618,
+          "height": 804
         }
       ],
       "parentId": "class:wojownik",
@@ -2327,11 +2379,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_zwojownik.avif",
-          "page": 69
+          "page": 69,
+          "width": 547,
+          "height": 677
         },
         {
           "src": "/wiki/images/classPath/wojownik_zwojownik_02.avif",
-          "page": 69
+          "page": 69,
+          "width": 519,
+          "height": 697
         }
       ],
       "parentId": "class:wojownik",
@@ -2568,11 +2624,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/wojownik_technologiczna_piechota.avif",
-          "page": 70
+          "page": 70,
+          "width": 555,
+          "height": 578
         },
         {
           "src": "/wiki/images/classPath/wojownik_technologiczna_piechota_02.avif",
-          "page": 70
+          "page": 70,
+          "width": 571,
+          "height": 679
         }
       ],
       "parentId": "class:wojownik",

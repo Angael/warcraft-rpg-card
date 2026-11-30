@@ -60,7 +60,9 @@
       "images": [
         {
           "src": "/wiki/images/race/ludzie.avif",
-          "page": 21
+          "page": 21,
+          "width": 584,
+          "height": 730
         }
       ],
       "text": "Ludzie są jedną z najmłodszych ras zamieszkujących Azeroth, jednak w niedługim czasie stali się też jedną z najbardziej liczebnych. Mimo krótszej długości życia niż większość innych ras, udało im się zbudować siedem potężnych państw (Stormwind, Lordaeron, Stromgard, Gilneas, Alterac, Kul’Tiras i Dalaran) i zdominować Wschodnie Królestwa. W ostatnich dziesięcioleciach wiele z tych królestw napotkał jednak koniec: czy to z winy straszliwych najeźdźców czy zdrady i intryg. Obecnie, jedynie Stormwind, Kul’Tiras i Dalaran zachowały część swojej dawnej potęgi.\n\n### Kościół Świętego Światła\nLudzie czczą Świętą Światłość – siłę dobra i szlachetności, która przepływa przez cały świat. Jej wyznawcy pragną stworzyć świat pełen honoru i sprawiedliwości. Kapłani są przewodnikami i wsparciem dla swoich społeczności. Legendy głoszą, że starożytna mądrość została przekazana Ludziom przez Tytana Tyra, najszlachetniejszego ze wszystkich bogów.",
@@ -128,7 +130,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/ludzie_krolestwo_stormwind.avif",
-          "page": 21
+          "page": 21,
+          "width": 578,
+          "height": 475
         }
       ],
       "parentId": "race:ludzie",
@@ -170,7 +174,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/krasnoludy_klan_miedziobrodych.avif",
-          "page": 22
+          "page": 22,
+          "width": 567,
+          "height": 571
         }
       ],
       "text": "### Dzieci Tytanów\nSami Tytani stworzyli Krasnoludy, by Ci pomagali im kształtować wczesny Świat. Początkowo byli stworzeniami ze skały i metalu, lecz po tysiącleciach ich skóra stała się delikatna, a ich władza nad ziemią przeminęła. Krasnoludy to potężna, dumna rasa, która włada znaczną częścią powierzchni Wschodnich Królestw. Rzadko opuszcza ona swoje fortece, lecz gdy bitwa wzywa, podnoszą się by bronić swoich przyjaciół i sojuszników z niezrównaną odwagą i męstwem.\n\n### Trzy Klany\nSpołeczność Krasnoludów dzieli się na trzy główne klany: Miedziobrodych, Czarnorytnych i Dzikie Młoty. Różnią się one kulturą, tradycjami czy wierzeniami. Niegdyś były w stanie ciągłych konfliktów, obecnie jednak są rządzone wspólnie przez Radę Trzech Młotów.",
@@ -230,7 +236,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/krasnoludy_klan_dzikiego_mlota.avif",
-          "page": 22
+          "page": 22,
+          "width": 592,
+          "height": 502
         }
       ],
       "parentId": "race:krasnoludy",
@@ -248,7 +256,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/krasnoludy_klan_czarnorytnych.avif",
-          "page": 22
+          "page": 22,
+          "width": 517,
+          "height": 555
         }
       ],
       "parentId": "race:krasnoludy",
@@ -266,7 +276,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/krasnoludy_klan_miedziobrodych.avif",
-          "page": 22
+          "page": 22,
+          "width": 567,
+          "height": 571
         }
       ],
       "parentId": "race:krasnoludy",
@@ -284,7 +296,9 @@
       "images": [
         {
           "src": "/wiki/images/race/gnomy.avif",
-          "page": 23
+          "page": 23,
+          "width": 597,
+          "height": 737
         }
       ],
       "text": "### Dzieci Tytanów\nGnomy zostały stworzone przez wszechmocnych Tytanów, by sprawować pieczę nad ich placówkami. Były istotami z metalu i magii tajemnej. Na skutek tajemniczej Klątwy Ciała stały się jednak śmiertelne (podobnie jak ich krewniacy – Krasnoludy).\n\n### Kult Postępu\nGnomy to rasa drobnych i wysoce inteligentnych istot, znanych ze swojego mistrzostwa w dziedzinie technologii. Są stworzeniami ciekawskimi. Kiedy jednego z nich zafascynuje jakaś tajemnica, będzie dążyć z całych sił, by ją rozwikłać. Wierzą, że życie jest kontrolowane przez cudowne prawa wszechświata, którym podlegają wszystkie istoty. Powyższe cechy świetnie predysponują ich rodzaj do poznawania tajników Magii. Każdy Gnom nienawidzi natomiast, gdy przedstawiciele innych ras oceniają go inaczej, ze względu na ich niski wzrost.\n\n### Cuda Technologiczne\nTechnologia Gnomów uchodzi za najbardziej zaawansowaną na Azeroth. Są w stanie tworzyć potężne machiny wojenne, pojazdy, jak również urządzenia zamieniające obiekty testowe w kurczaki. Od wieków otwarcie rywalizują na polu technologicznym z chciwymi i nieprzewidywalnymi Goblinami.",
@@ -355,7 +369,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/gnomy_gnomy_mechagon.avif",
-          "page": 23
+          "page": 23,
+          "width": 545,
+          "height": 552
         }
       ],
       "parentId": "race:gnomy",
@@ -374,7 +390,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/krolestwo_gilneas_worgeni.avif",
-          "page": 24
+          "page": 24,
+          "width": 585,
+          "height": 770
         }
       ],
       "text": "### Królestwo za Murem\nPodczas gdy reszta Wschodnich Królestw zmagała się z kryzysami Trzeciej Wojny, Królestwo Gilneas postanowiło osłonić się przed zmartwieniami budując ogromny mur. Państwo zerwało kontakty z zewnętrznym światem i rozpoczęło politykę izolacyjną.\n\n### Klątwa Wilka\nW ciągu ostatnich lat, na granicach Gilneas zaczęły pojawiać się dziwne, podobne do wilków humanoidalne istoty. Nie wiadomo dokładnie skąd pochodziły – niektórzy twierdzą, że były efektem eksperymentów\n\n### Magów Królewskich, Mającym na Celu Powstrzymanie\n\nNieumarłych, inni mówią, że to starożytne potwory stworzone przez magię starszą niż ludzkość. Pewnym jest natomiast, że ugryzienie przez taką istotę nakłada na nieszczęsną ofiarę klątwę. Po kilku dniach gorączki i omamów, człowiek przemienia się w potwora.\n\n### Inwazja Porzuconych\nZ kryzysu wewnętrznego wywołanego pojawieniem się Worgenów skorzystali Porzuceni. Wypowiedzieli ukrytemu za murem Królestwu otwartą wojnę, której Gilneas nie mógł wygrać. Większość populacji udała się na tułaczkę po wielkim, nieznanym świecie.",
@@ -433,7 +451,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/krolestwo_gilneas_ludzie_z_gilneas.avif",
-          "page": 24
+          "page": 24,
+          "width": 607,
+          "height": 718
         }
       ],
       "parentId": "race:krolestwo_gilneas",
@@ -451,7 +471,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/krolestwo_gilneas_worgeni.avif",
-          "page": 24
+          "page": 24,
+          "width": 585,
+          "height": 770
         }
       ],
       "parentId": "race:krolestwo_gilneas",
@@ -469,7 +491,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/draenei_draenei_z_exodaru.avif",
-          "page": 25
+          "page": 25,
+          "width": 599,
+          "height": 380
         }
       ],
       "text": "### Eredarowie & Argus\nEredarowie są starożytną rasą, która zrodziła się na odległej planecie o nazwie Argus. Przez tysiące lat, ich cywilizacja rozwijała się w pokoju i dobrobycie. Opanowali oni niemal do perfekcji tajniki magii i wszelkiego rzemiosła. Rządzeni byli przez trójkę najmądrzejszych Eredarów: Velena, Archimonda i Kil’Jaedena, którzy tworzyli Triumwirat. Ich dobrobyt miał być wkrótce jednak zakłócony – ich moc została bowiem dostrzeżona przez samego Sargerasa, Upadłego Tytana i stwórcę Legionu.\n\n### Sargeras & Wygnani\nSargeras ukazał się przywódcom Eredarów. Proponował im moc, wiedzę i dostatek, jakiego nie mogli sobie wyobrazić. Archimond i Kil’Jaeden zostali uwiedzeni przez obietnice boskiej istoty i jej chwałę – zamierzali postępować zgodnie z wszystkimi jej poleceniami. Velen jako jedyny miał wątpliwości. Podczas gdy medytował, objawiło mu się Naaru, istota stworzona z czystego Światła. Ostrzegła przywódcę o złych zamiarach Sargerasa i umożliwiła mu ucieczkę z rąk Tytana. Ona i jej podobne byty, miały przybyć na Argus w okrętach z magii i kryształu, by zabrać w gwiazdy tych, którzy oprą się pokusom. Velen i Ci, którzy mu zaufali, udali się na banicję i przyjęli miano Draenei, co oznacza „Wygnani”.",
@@ -522,7 +546,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/draenei_draenei_z_exodaru.avif",
-          "page": 25
+          "page": 25,
+          "width": 599,
+          "height": 380
         }
       ],
       "parentId": "race:draenei",
@@ -541,7 +567,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/draenei_armia_swiatlosci.avif",
-          "page": 25
+          "page": 25,
+          "width": 607,
+          "height": 385
         }
       ],
       "parentId": "race:draenei",
@@ -560,7 +588,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/draenei_zlamani.avif",
-          "page": 25
+          "page": 25,
+          "width": 596,
+          "height": 477
         }
       ],
       "parentId": "race:draenei",
@@ -579,7 +609,9 @@
       "images": [
         {
           "src": "/wiki/images/race/nocne_elfy.avif",
-          "page": 26
+          "page": 26,
+          "width": 582,
+          "height": 742
         }
       ],
       "text": "### Świt Imperium\nElfy to starożytna rasa, która rozwinęła się nad brzegami Studni Wieczności. Ich Imperium, które poczęło rozwijać się około 12 000 lat temu zdominowało świat, dzięki mistrzostwu we władaniu magią tajemną. Pokonując stare Imperia Trolli i zapędzając je w najbardziej niedostępne lasy i góry, Imperium Dzieci Gwiazd zdobyło kontrolę niemal nad całym Azeroth.\n\n### Legion i Wielkie Rozdarcie\nPotęga Elfów i ich zaklęć nie uszła uwadze istot z innych planów egzystencji. Demony z Wirującej Otchłani wysłały do Królowej Elfów Azshary swoich posłańców, obiecując wielką moc i spełnienie wszelkich jej marzeń, jeśli ta pomoże przywołać na Azeroth ich armie. Azshara w swojej pysze zgodziła się na układ. Tak rozpoczęła się pierwsza inwazja Legionu na Azeroth. Walki trwały latami, Imperium drżało, miliony umierało. Ostatecznie plany Legionu zostały powstrzymane, lecz odbyło się to wielkim kosztem – Studnia Wieczności eksplodowała, powodując największy kataklizm jaki widział świat. Wielki kontynent rozpadł się, tworząc mapę świata jaką znamy dzisiaj. Pozbawione źródła siły, mniej liczne i wyczerpane wojną, państwo Elfów nigdy nie wróciło już do pełni swojej siły. Wyczekują oni jednak ciągle powrotu Legionu, by być gotowi stanąć z nim do walki i ponownie ocalić Azeroth.",
@@ -658,7 +690,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/nocne_elfy_wysoko_urodzeni.avif",
-          "page": 26
+          "page": 26,
+          "width": 605,
+          "height": 499
         }
       ],
       "parentId": "race:nocne_elfy",
@@ -677,7 +711,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/wysokie_elfy_wysokie_elfy_srebrne_przymierze.avif",
-          "page": 27
+          "page": 27,
+          "width": 531,
+          "height": 415
         }
       ],
       "text": "### Założenie Quel’thalas\n\nPo zakończonej Wojnie Starożytnych, społeczność Elfów w Kalimdorze odrzuciła użytkowanie mocy tajemnej. Wysokie Elfy są potomkami Wysoko Urodzonych (najwyższej kasty upadłego Imperium Kaldorei), którzy wyruszyli za Ocean, by zbudować własne królestwo i w spokoju kontynuować zgłębianie tajników magii. Porzucili kult księżyca i nocną aktywność, na zawsze wiążąc się ze Słońcem.\n\n### Wojny z Imperium Amani\n\nZiemie, na których osiadły Elfy, nie były niezamieszkałe. Piękne, mistyczne lasy stanowiły dom dla Trolli Amani – dumnego plemienia wojowników. Elfy toczyły z Trollami wojny przez tysiąclecia, wzmagając obustronną nienawiść.\n\n### Zniszczenie Studni Słońca\n\nStudnia Słońca zaopatrywała populację Elfów w energię magiczną. To starożytne miejsce mocy zostało zniszczone podczas niedawnej inwazji Plagi. Wiele Elfów zginęło w tamtych dniach. Rozbite społeczeństwo, bez źródła mocy, rozpadło się na dwie główne frakcje. Większa z nich przyjęła miano Krwawych Elfów i odwróciła się od Przymierza, które odmówiło im pomocy w potrzebie.",
@@ -728,7 +764,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/wysokie_elfy_krwawe_elfy_pakt_upadku.avif",
-          "page": 27
+          "page": 27,
+          "width": 576,
+          "height": 538
         }
       ],
       "parentId": "race:wysokie_elfy",
@@ -754,7 +792,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/wysokie_elfy_krwawe_elfy_laska_slonca.avif",
-          "page": 27
+          "page": 27,
+          "width": 598,
+          "height": 449
         }
       ],
       "parentId": "race:wysokie_elfy",
@@ -772,7 +812,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/wysokie_elfy_wysokie_elfy_srebrne_przymierze.avif",
-          "page": 27
+          "page": 27,
+          "width": 531,
+          "height": 415
         }
       ],
       "parentId": "race:wysokie_elfy",
@@ -790,7 +832,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/orkowie_orkowie_hordy.avif",
-          "page": 28
+          "page": 28,
+          "width": 858,
+          "height": 854
         }
       ],
       "text": "### Plemiona Draenoru\n\nOrkowie wywodzą się ze świata o nazwie Draenor. Tworzyli społeczeństwo pełne szacunku do duchów natury i przodków, które podzielone było na liczne klany.\n\n### Pakt Mannorotha\n\nDraenor został odnaleziony przez siły Legionu. Demony oszukały orkowych liderów, obiecując im siłę i dostatek dla wszystkich plemion. Większość Orków wypiła krew potężnego Mannorotha, poddając się mu tym samym nieświadomie w niewolę. W zamian za siłę, stali się pionkami w planach Władców Legionu.\n\n### Niewola i Wojny\n\n### Armia Zniewolonych Orków Wyruszyła przez Mroczny\n\nPortal do obcego świata. Rozpoczęła się wielka inwazja. To właśnie by ją powstrzymać, zawarte zostało Przymierze.\n\n- +12 Odwagi",
@@ -840,7 +884,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/orkowie_orkowie_maghar.avif",
-          "page": 28
+          "page": 28,
+          "width": 550,
+          "height": 521
         }
       ],
       "parentId": "race:orkowie",
@@ -859,7 +905,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/orkowie_spaczeni_orkowie.avif",
-          "page": 28
+          "page": 28,
+          "width": 590,
+          "height": 493
         }
       ],
       "parentId": "race:orkowie",
@@ -878,7 +926,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/orkowie_orkowie_hordy.avif",
-          "page": 28
+          "page": 28,
+          "width": 858,
+          "height": 854
         }
       ],
       "parentId": "race:orkowie",
@@ -897,7 +947,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/taureni_klan_krwawego_kopyta.avif",
-          "page": 29
+          "page": 29,
+          "width": 604,
+          "height": 548
         }
       ],
       "text": "### Koczowniczy Taureni\n\nTaureni są starożytnym, koczowniczym ludem. Niektóre taureńskie przekazy ustne zdają się opowiadać jeszcze o czasach Czarnego Imperium. Przez tysiąclecia Taureni przemierzali wielkie połacie Kalimdoru.\n\n### Wierzenia\n\nWszystkich Taurenów łączy szacunek do przodków i duchów natury. Ich miasta nie próbują nigdy zastąpić naturalnego środowiska, a raczej stopić się z nim. Stawiają swoje zabudowania na majestatycznych płaskowyżach, w bliskości pięknych klifów czy wodospadów. Dodatkowo, wielu Taurenów wyznaje nauki druidów.",
@@ -956,7 +1008,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/taureni_taureni_wysokogorscy.avif",
-          "page": 29
+          "page": 29,
+          "width": 587,
+          "height": 392
         }
       ],
       "parentId": "race:taureni",
@@ -974,7 +1028,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/taureni_taunka.avif",
-          "page": 29
+          "page": 29,
+          "width": 555,
+          "height": 540
         }
       ],
       "parentId": "race:taureni",
@@ -992,7 +1048,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/taureni_klan_krwawego_kopyta.avif",
-          "page": 29
+          "page": 29,
+          "width": 604,
+          "height": 548
         }
       ],
       "parentId": "race:taureni",
@@ -1010,7 +1068,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/ogry_ogry_wojownicy.avif",
-          "page": 30
+          "page": 30,
+          "width": 600,
+          "height": 548
         }
       ],
       "text": "### Imperium Gorian\n\nOgry pochodzą ze świata o nazwie Draenor. Jeśli wierzyć starożytnym legendom Orków, Ogry stworzyły tam kiedyś podobno działające sprawnie Imperium. Państwo miało mieć zapędy ekspansywne i parać się handlem i wyzyskiem niewolników. Nawet jeśli owo straszliwe państwo kiedyś istniało, na szczęście przepadło w odmętach historii.\n\n### Przybycie na Azeroth\n\nPrymitywne Ogry zostały podporządkowane przez powstającą Orkową Hordę. Plugawa armia wyruszyła przez Mroczny Portal i zaatakowała Azeroth. Orkowie przegrali wojnę, a Ogry rozeszły się po odludnych miejscach. Obecnie Ogry można spotkać w niemal każdym zakątku Draenoru i Azeroth. Niektóre klany na powrót dołączyły w szeregi Hordy.",
@@ -1069,7 +1129,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/ogry_ogrzy_magowie.avif",
-          "page": 30
+          "page": 30,
+          "width": 606,
+          "height": 494
         }
       ],
       "parentId": "race:ogry",
@@ -1087,7 +1149,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/ogry_mok_nathal.avif",
-          "page": 30
+          "page": 30,
+          "width": 568,
+          "height": 600
         }
       ],
       "parentId": "race:ogry",
@@ -1105,7 +1169,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/ogry_ogry_wojownicy.avif",
-          "page": 30
+          "page": 30,
+          "width": 600,
+          "height": 548
         }
       ],
       "parentId": "race:ogry",
@@ -1123,7 +1189,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/plemiona_trolli_trolle_amani.avif",
-          "page": 31
+          "page": 31,
+          "width": 539,
+          "height": 528
         }
       ],
       "text": "### Prawowici Władcy Świata\n\nTrolle to starożytna rasa, która zamieszkuje niemal wszystkie rejony Azeroth. Od lodowych pustkowi, przez bujne dżungle, po rozpalone pustynie, ich narody zdominowały każdy ekosystem. Niegdyś Imperium Trolli rządziło niemal całym Światem – być może nadchodzi czas, by odzyskali swoje prawowite dziedzictwo.",
@@ -1207,7 +1275,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/plemiona_trolli_trolle_drakkari.avif",
-          "page": 31
+          "page": 31,
+          "width": 558,
+          "height": 468
         }
       ],
       "parentId": "race:plemiona_trolli",
@@ -1225,7 +1295,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/plemiona_trolli_trolle_amani.avif",
-          "page": 31
+          "page": 31,
+          "width": 539,
+          "height": 528
         }
       ],
       "parentId": "race:plemiona_trolli",
@@ -1255,7 +1327,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/plemiona_trolli_trolle_farraki.avif",
-          "page": 31
+          "page": 31,
+          "width": 542,
+          "height": 332
         }
       ],
       "parentId": "race:plemiona_trolli",
@@ -1281,7 +1355,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/nieumarli_porzuceni_mieszkancy_lordaeronu.avif",
-          "page": 33
+          "page": 33,
+          "width": 553,
+          "height": 644
         }
       ],
       "text": "### Klątwa Nieumarłych\n\nWiększość Nieumarłych jest pozbawionymi rozumu, pustymi skorupami powołanymi do życia przez mroczną magię, straszliwe czyny lub wciąż żywe emocje. Część umarłych zachowała jednak swoją wolę i wspomnienia.",
@@ -1341,7 +1417,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/nieumarli_porzuceni_umarle_elfy.avif",
-          "page": 33
+          "page": 33,
+          "width": 607,
+          "height": 468
         }
       ],
       "parentId": "race:nieumarli",
@@ -1360,7 +1438,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/nieumarli_san_layn.avif",
-          "page": 33
+          "page": 33,
+          "width": 583,
+          "height": 452
         }
       ],
       "parentId": "race:nieumarli",
@@ -1380,7 +1460,9 @@
       "images": [
         {
           "src": "/wiki/images/origin/nieumarli_porzuceni_mieszkancy_lordaeronu.avif",
-          "page": 33
+          "page": 33,
+          "width": 553,
+          "height": 644
         }
       ],
       "parentId": "race:nieumarli",
@@ -1399,7 +1481,9 @@
       "images": [
         {
           "src": "/wiki/images/race/trolle_mrocznej_wloczni.avif",
-          "page": 32
+          "page": 32,
+          "width": 598,
+          "height": 634
         }
       ],
       "text": "Plemię Mrocznej Włóczni wyruszyło z dżungli Wschodnich Królestw w ucieczce przed agresją innych plemion, które popadały we wpływy Hakkara, Loa Krwi. Zbudowały okręty i wyruszyły na Zachód przez Ocean. Podczas pobytu na wyspie niedaleko Maelstromu, Trolle zostały zaatakowane przez Murloki pod wodzą Morskiej Wiedźmy. Pomoc uzyskały od podróżujących do Kalimdoru Orków pod przywództwem wodza Thralla. Trolle pamiętają o pomocy w trudnych czasach – zostały zaufanymi sojusznikami Orków i dołączyły do „Nowej Hordy”.",
@@ -1419,7 +1503,9 @@
       "images": [
         {
           "src": "/wiki/images/race/gobliny.avif",
-          "page": 32
+          "page": 32,
+          "width": 598,
+          "height": 753
         }
       ],
       "text": "### Kult Pieniądza i Wybuchów\n\nMówi się, że Gobliny wyznają dwie religie – bezgraniczną miłość do bogactwa oraz irracjonalne zamiłowanie do eksperymentów. Technologia Goblinów jest wspaniała, jednak bardzo nieprzewidywalna (stąd też częste Boom!). Ich miłość do pieniędzy, technologii i materiałów wybuchowych czyni z nich niezwykle niebezpieczną rasę, zarówno dla wrogów, jak i dla sprzymierzeńców.",
@@ -1438,7 +1524,9 @@
       "images": [
         {
           "src": "/wiki/images/race/pandareni.avif",
-          "page": 34
+          "page": 34,
+          "width": 595,
+          "height": 716
         }
       ],
       "text": "### Podróżnicy z Południa\n\nTajemniczy Pandareni stanowią bardzo nieuchwytną rasę, której członkowie rzadko opuszczają położony daleko na Południu ląd, zwany przez nich Pandarią. Pierwsze, co można zaobserwować u tych niedźwiedziopodobnych stworzeń, to miłość do natury, jedzenia oraz bardzo mocnych trunków. Większość Pandarenów jest bardzo związana z ziemią, na której się rodzą i dorastają. W nielicznych Pandarenach rodzi się jednak potrzeba przygody. Ci podróżnicy opuszczają swoje domy i płyną na północ, do innych krain, gdzie często służą pomocą i radą w zamian za trochę gorzałki i dobre historie.\n\n### Filozofia Pokoju Ducha\n\nWiększość Pandarenów wystrzega się przemocy, uznając ją za poddawanie się swoim prymitywnym instynktom. Istnieje jednak specjalny zakon Mnichów-wojowników, którzy do perfekcji opanowali zarówno kontrolę nad własnymi emocjami, jak i tajemnicze sztuki walki. Zwą się oni Shado-Pan i stanowią obrońców swojego ludu przed wszelkimi zagrożeniami, zarówno fizycznymi, jak i tymi natury duchowej.",
@@ -1458,7 +1546,9 @@
       "images": [
         {
           "src": "/wiki/images/race/tuskarrowie.avif",
-          "page": 34
+          "page": 34,
+          "width": 592,
+          "height": 682
         }
       ],
       "text": "### Lud Morza\n\nW swoim ojczystym języku znani jako Kalu’ak, Tuskarrowie są rasą pokojowo nastawionych humanoidów. Ich rodzime ziemie mieszczą się na południowych brzegach Northrendu, jednak Tuskarrscy podróżnicy przeprawili się przez niemal wszystkie morza Azeroth.\n\n### Mistrzowie Łowów\n\nNa oceanach nie ma zwierzyny, której Tuskarr nie jest w stanie upolować. Walenie, kałamarnice, a nawet tajemnicze Lewiatany – nic nie jest poza ich zasięgiem.\n\n### Plemiona, Kły i Latawce\n\nSpołeczność Tuskarrów dzieli się na plemiona. Mężowie tego ludu okazują przynależność do konkretnego z nich poprzez znaki wyryte na swoich majestatycznych kłach. Ci mieszkańcy północy wytworzyli swój własny system wierzeń i magii, który łączy w sobie elementy nauk Szamańskich z kultem Duchów i Bóstw Natury. W kontakcie z siłami przyrody zdają się im pomagać unikalne latawce, które oznaczone mistycznymi malowidłami, powiewają nad przybrzeżnymi wioskami.",
@@ -1478,7 +1568,9 @@
       "images": [
         {
           "src": "/wiki/images/race/tortollanie.avif",
-          "page": 35
+          "page": 35,
+          "width": 552,
+          "height": 723
         }
       ],
       "text": "### Geneza\n\nTortollanie to rasa żółwiowych istot, które rozwinęły się w przepełnionych pierwotną mocą wodach Zandalaru. Część ich populacji pozostała na wyspie, wchodząc w dobre relację z trollami. Inni udali się wodami we wszystkie strony świata. Niektórzy dotarli do wybrzeży Kul Tiras, a nawet do Krateru Ungoro, gdzie również wytworzyli swoje społeczności. Tortollanie są rasą długowieczną, bez użycia magii osiągają wiek nawet 700 lat. Żyjąc, pragną uczynić świat lepszym poprzez przekazywanie opowieści i historii, a także promując wśród innych ras ideę edukacji najmłodszych.\n\n### Zwoje Wiedzy i Mocy\n\nStarożytni Tortollanie są w ciągłej pogoni za nową wiedzą. Podróżują po świecie, spisują historie na swoich zwojach i zdobywają magiczne artefakty. W dziedzinie Inskrypcji osiągnęli najwyższy poziom – ich dzieła są porównywalne z wytworami najwybitniejszych magów Azeroth.",
@@ -1497,7 +1589,9 @@
       "images": [
         {
           "src": "/wiki/images/race/sethrakowie.avif",
-          "page": 35
+          "page": 35,
+          "width": 580,
+          "height": 610
         }
       ],
       "text": "### Dzieci Sethraliss\n\nSethrakowie są dziećmi Sethraliss, Wężowej Bogini Błyskawic. Zamieszkują krainę Vol’dun, która mieści się obecnie na wyspie Zandalar. Przez niezliczone tysiąclecia, Sethrakowie żyli w harmonii z Trollami Zandalari, które czciły ich matkę jako Loa.\n\n### Mythrax i Inwazja Aqirów\n\nArmie Sethraków stanęły u boku Zandalaru w starciu przeciwko Aqirom w wielkiej wojnie tysiąclecia temu. Podczas tej wojny, ku Vol’dun przybył straszliwy Mythrax. Nikt nie był w stanie zatrzymać jego zła i potęgi. Ostatecznie Sethraliss poświęciła się, wywołując wybuch, który zabić miał najeźdźcę. Mythrax przeżył, lecz padł nieprzytomny. Niezdolni do zadania ostatecznego ciosu, Sethrakowie uwięzili monstrum głęboko pod powierzchnią.\n\n### Pustkowia Voldun\n\nVoldun było niegdyś pięknym lasem – krainą pełną życia, dobrobytu. Po śmierci Sethraliss z przyczyn, których nikt nie może być pewny, klimat zaczął się zmieniać. Obecnie jest to gorące pustkowie, na którym przetrwanie stanowi dla nieprzystosowanych wielką sztukę. Trolle opuściły te ziemie, zamieszkując jedynie wybrzeża. Sethrakowie pozostali, zaczynając budować swoje własne Imperium.",

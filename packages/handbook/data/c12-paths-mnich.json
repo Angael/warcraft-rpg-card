@@ -11,11 +11,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_duszy.avif",
-          "page": 117
+          "page": 117,
+          "width": 592,
+          "height": 614
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_duszy_02.avif",
-          "page": 117
+          "page": 117,
+          "width": 516,
+          "height": 537
         }
       ],
       "parentId": "class:mnich",
@@ -232,15 +236,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_ostrza.avif",
-          "page": 118
+          "page": 118,
+          "width": 599,
+          "height": 663
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_ostrza_02.avif",
-          "page": 118
+          "page": 118,
+          "width": 520,
+          "height": 442
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_ostrza_03.avif",
-          "page": 118
+          "page": 118,
+          "width": 552,
+          "height": 449
         }
       ],
       "parentId": "class:mnich",
@@ -444,11 +454,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_rownowagi.avif",
-          "page": 119
+          "page": 119,
+          "width": 579,
+          "height": 454
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_rownowagi_02.avif",
-          "page": 119
+          "page": 119,
+          "width": 532,
+          "height": 540
         }
       ],
       "parentId": "class:mnich",
@@ -727,15 +741,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_cieni.avif",
-          "page": 120
+          "page": 120,
+          "width": 198,
+          "height": 200
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_cieni_02.avif",
-          "page": 120
+          "page": 120,
+          "width": 557,
+          "height": 322
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_cieni_03.avif",
-          "page": 120
+          "page": 120,
+          "width": 589,
+          "height": 721
         }
       ],
       "parentId": "class:mnich",
@@ -953,11 +973,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_niebian.avif",
-          "page": 121
+          "page": 121,
+          "width": 608,
+          "height": 462
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_niebian_02.avif",
-          "page": 121
+          "page": 121,
+          "width": 471,
+          "height": 448
         }
       ],
       "parentId": "class:mnich",
@@ -1154,15 +1178,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_piesci.avif",
-          "page": 122
+          "page": 122,
+          "width": 546,
+          "height": 577
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_piesci_02.avif",
-          "page": 122
+          "page": 122,
+          "width": 526,
+          "height": 437
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_piesci_03.avif",
-          "page": 122
+          "page": 122,
+          "width": 523,
+          "height": 512
         }
       ],
       "parentId": "class:mnich",
@@ -1390,11 +1420,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_ziol.avif",
-          "page": 123
+          "page": 123,
+          "width": 559,
+          "height": 397
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_ziol_02.avif",
-          "page": 123
+          "page": 123,
+          "width": 563,
+          "height": 642
         }
       ],
       "parentId": "class:mnich",
@@ -1611,11 +1645,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_pokoju.avif",
-          "page": 124
+          "page": 124,
+          "width": 584,
+          "height": 468
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_pokoju_02.avif",
-          "page": 124
+          "page": 124,
+          "width": 565,
+          "height": 520
         }
       ],
       "parentId": "class:mnich",
@@ -1833,11 +1871,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_burzy_ziemi_i_ognia.avif",
-          "page": 125
+          "page": 125,
+          "width": 604,
+          "height": 520
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_burzy_ziemi_i_ognia_02.avif",
-          "page": 125
+          "page": 125,
+          "width": 604,
+          "height": 375
         }
       ],
       "parentId": "class:mnich",
@@ -2112,11 +2154,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/mnich_droga_plomienia.avif",
-          "page": 126
+          "page": 126,
+          "width": 600,
+          "height": 511
         },
         {
           "src": "/wiki/images/classPath/mnich_droga_plomienia_02.avif",
-          "page": 126
+          "page": 126,
+          "width": 605,
+          "height": 503
         }
       ],
       "parentId": "class:mnich",

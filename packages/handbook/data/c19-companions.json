@@ -20,7 +20,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/ofensywny_przywolany.avif",
-          "page": 192
+          "page": 192,
+          "width": 591,
+          "height": 544
         }
       ],
       "text": "Umiejętności Podstawowe: Akrobatyka (1), Atletyka (1), Pływanie (2), [[Przeszukiwanie|skill:przeszukiwanie]] (2), Sztuka Przetrwania (2), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] & Przesłuchiwanie (1)",
@@ -73,7 +75,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/defensyny_przywolany.avif",
-          "page": 192
+          "page": 192,
+          "width": 599,
+          "height": 621
         }
       ],
       "text": "Umiejętności Podstawowe: Atletyka (2), Pływanie (1), [[Przeszukiwanie|skill:przeszukiwanie]] (1), Sztuka Przetrwania (2), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] & Przesłuchiwanie (2)",
@@ -134,7 +138,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/przebiegly_przywolany.avif",
-          "page": 193
+          "page": 193,
+          "width": 584,
+          "height": 695
         }
       ],
       "text": "Umiejętności podstawowe: Akrobatyka (1), Blefowanie (1), Kuglarstwo (1), Odgrywanie & Występy (1), Pływanie (1), [[Przeszukiwanie|skill:przeszukiwanie]] (2), Sztuka Przetrwania (2)",
@@ -176,7 +182,9 @@
       "images": [
         {
           "src": "/wiki/images/rule/istoty_przywolane.avif",
-          "page": 195
+          "page": 195,
+          "width": 1295,
+          "height": 922
         }
       ],
       "text": "Istoty przywołane są najczęściej wynikiem użycia zdolności. Pełnią wolę swojego Pana, jednak w niektórych okolicznościach mogą się wyrwać Jego kontroli.\nJeśli istota została przywołana w czasie walki, może podejmować akcje dopiero turę po ich przywołaniu (chyba, że w opisie efektu przywołującego napisano inaczej). Czas ich przywołania zależy od opisu zdolności. Magiczne przywołanie wymaga siły mentalnej, dlatego w momencie utraty przez Przywoływacza świadomości, najczęściej byty z innych planów egzystencji (jak Żywiołaki czy Demony) lub zasilane magią Przywoływacza przepadają (chyba, że w opisie efektu przywołującego napisano inaczej)."
@@ -341,7 +349,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_powietrza_przywolany.avif",
-          "page": 196
+          "page": 196,
+          "width": 514,
+          "height": 542
         }
       ],
       "group": "Żywiołaki",
@@ -421,7 +431,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_wody_przywolany.avif",
-          "page": 196
+          "page": 196,
+          "width": 512,
+          "height": 518
         }
       ],
       "group": "Żywiołaki",
@@ -490,7 +502,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_ognia_przywolany.avif",
-          "page": 197
+          "page": 197,
+          "width": 525,
+          "height": 621
         }
       ],
       "group": "Żywiołaki",
@@ -545,7 +559,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_ziemi_przywolany.avif",
-          "page": 197
+          "page": 197,
+          "width": 522,
+          "height": 624
         }
       ],
       "group": "Żywiołaki",
@@ -612,7 +628,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/pomniejszy_zywiolak_powietrza_przywolany.avif",
-          "page": 198
+          "page": 198,
+          "width": 466,
+          "height": 487
         }
       ],
       "group": "Żywiołaki",
@@ -686,7 +704,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/pomniejszy_zywiolak_ognia_przywolany.avif",
-          "page": 198
+          "page": 198,
+          "width": 504,
+          "height": 523
         }
       ],
       "group": "Żywiołaki",
@@ -767,7 +787,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/pomniejszy_zywiolak_ziemi_przywolany.avif",
-          "page": 199
+          "page": 199,
+          "width": 400,
+          "height": 532
         }
       ],
       "group": "Żywiołaki",
@@ -840,7 +862,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/pomniejszy_zywiolak_wody_przywolany.avif",
-          "page": 200
+          "page": 200,
+          "width": 475,
+          "height": 495
         }
       ],
       "group": "Żywiołaki",
@@ -913,7 +937,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/feniks_przywolany.avif",
-          "page": 200
+          "page": 200,
+          "width": 523,
+          "height": 615
         }
       ],
       "group": "Żywiołaki",
@@ -974,7 +1000,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_mrozu_przywolany.avif",
-          "page": 201
+          "page": 201,
+          "width": 549,
+          "height": 437
         }
       ],
       "group": "Żywiołaki",
@@ -1036,7 +1064,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_moczarow_przywolany.avif",
-          "page": 201
+          "page": 201,
+          "width": 427,
+          "height": 587
         }
       ],
       "group": "Żywiołaki",
@@ -1103,7 +1133,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_swiata_przywolany.avif",
-          "page": 202
+          "page": 202,
+          "width": 483,
+          "height": 559
         }
       ],
       "group": "Żywiołaki",
@@ -1183,7 +1215,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_tajemny_przywolany.avif",
-          "page": 202
+          "page": 202,
+          "width": 480,
+          "height": 547
         }
       ],
       "group": "Żywiołaki",
@@ -1251,7 +1285,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/furiat_przywolany.avif",
-          "page": 203
+          "page": 203,
+          "width": 527,
+          "height": 559
         }
       ],
       "group": "Żywiołaki",
@@ -1346,7 +1382,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_pieniadza_przywolany.avif",
-          "page": 204
+          "page": 204,
+          "width": 481,
+          "height": 608
         }
       ],
       "group": "Żywiołaki",
@@ -1419,7 +1457,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/grzybowy_olbrzym_przywolany.avif",
-          "page": 205
+          "page": 205,
+          "width": 498,
+          "height": 556
         }
       ],
       "group": "Żywiołaki",
@@ -1513,7 +1553,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/duch_swietych_plomieni_przywolany.avif",
-          "page": 206
+          "page": 206,
+          "width": 547,
+          "height": 380
         }
       ],
       "group": "Żywiołaki",
@@ -1642,7 +1684,9 @@
       "images": [
         {
           "src": "/wiki/images/creature/zywiolak_slodyczy_przywolany.avif",
-          "page": 207
+          "page": 207,
+          "width": 431,
+          "height": 560
         }
       ],
       "group": "Żywiołaki",

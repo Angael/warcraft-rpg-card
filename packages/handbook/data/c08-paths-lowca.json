@@ -11,11 +11,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lowca_wybraniec_dzikich_ostepow.avif",
-          "page": 80
+          "page": 80,
+          "width": 604,
+          "height": 487
         },
         {
           "src": "/wiki/images/classPath/lowca_wybraniec_dzikich_ostepow_02.avif",
-          "page": 80
+          "page": 80,
+          "width": 506,
+          "height": 509
         }
       ],
       "parentId": "class:lowca",
@@ -244,15 +248,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lowca_lowca_grubego_zwierza.avif",
-          "page": 81
+          "page": 81,
+          "width": 563,
+          "height": 542
         },
         {
           "src": "/wiki/images/classPath/lowca_lowca_grubego_zwierza_02.avif",
-          "page": 81
+          "page": 81,
+          "width": 606,
+          "height": 525
         },
         {
           "src": "/wiki/images/classPath/lowca_lowca_grubego_zwierza_03.avif",
-          "page": 81
+          "page": 81,
+          "width": 1072,
+          "height": 447
         }
       ],
       "parentId": "class:lowca",
@@ -459,11 +469,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lowca_wladca_bestii.avif",
-          "page": 82
+          "page": 82,
+          "width": 550,
+          "height": 576
         },
         {
           "src": "/wiki/images/classPath/lowca_wladca_bestii_02.avif",
-          "page": 82
+          "page": 82,
+          "width": 591,
+          "height": 572
         }
       ],
       "parentId": "class:lowca",
@@ -684,11 +698,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lowca_jazda_partyzancka.avif",
-          "page": 83
+          "page": 83,
+          "width": 603,
+          "height": 529
         },
         {
           "src": "/wiki/images/classPath/lowca_jazda_partyzancka_02.avif",
-          "page": 83
+          "page": 83,
+          "width": 608,
+          "height": 512
         }
       ],
       "parentId": "class:lowca",
@@ -907,15 +925,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lowca_szalony_naukowiec.avif",
-          "page": 84
+          "page": 84,
+          "width": 605,
+          "height": 461
         },
         {
           "src": "/wiki/images/classPath/lowca_szalony_naukowiec_02.avif",
-          "page": 84
+          "page": 84,
+          "width": 576,
+          "height": 461
         },
         {
           "src": "/wiki/images/classPath/lowca_szalony_naukowiec_03.avif",
-          "page": 84
+          "page": 84,
+          "width": 602,
+          "height": 611
         }
       ],
       "parentId": "class:lowca",
@@ -1102,11 +1126,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lowca_lowca_glow.avif",
-          "page": 85
+          "page": 85,
+          "width": 589,
+          "height": 523
         },
         {
           "src": "/wiki/images/classPath/lowca_lowca_glow_02.avif",
-          "page": 85
+          "page": 85,
+          "width": 576,
+          "height": 528
         }
       ],
       "parentId": "class:lowca",
@@ -1388,27 +1416,39 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lowca_demoniczny_tropiciel.avif",
-          "page": 86
+          "page": 86,
+          "width": 589,
+          "height": 718
         },
         {
           "src": "/wiki/images/classPath/lowca_demoniczny_tropiciel_02.avif",
-          "page": 86
+          "page": 86,
+          "width": 503,
+          "height": 507
         },
         {
           "src": "/wiki/images/classPath/lowca_demoniczny_tropiciel_03.avif",
-          "page": 86
+          "page": 86,
+          "width": 518,
+          "height": 518
         },
         {
           "src": "/wiki/images/classPath/lowca_demoniczny_tropiciel_04.avif",
-          "page": 87
+          "page": 87,
+          "width": 560,
+          "height": 455
         },
         {
           "src": "/wiki/images/classPath/lowca_demoniczny_tropiciel_05.avif",
-          "page": 87
+          "page": 87,
+          "width": 501,
+          "height": 452
         },
         {
           "src": "/wiki/images/classPath/lowca_demoniczny_tropiciel_06.avif",
-          "page": 87
+          "page": 87,
+          "width": 1335,
+          "height": 825
         }
       ],
       "parentId": "class:lowca",
@@ -1678,23 +1718,33 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lowca_treser_cyrkowy.avif",
-          "page": 88
+          "page": 88,
+          "width": 540,
+          "height": 655
         },
         {
           "src": "/wiki/images/classPath/lowca_treser_cyrkowy_02.avif",
-          "page": 88
+          "page": 88,
+          "width": 574,
+          "height": 718
         },
         {
           "src": "/wiki/images/classPath/lowca_treser_cyrkowy_03.avif",
-          "page": 89
+          "page": 89,
+          "width": 531,
+          "height": 556
         },
         {
           "src": "/wiki/images/classPath/lowca_treser_cyrkowy_04.avif",
-          "page": 89
+          "page": 89,
+          "width": 548,
+          "height": 427
         },
         {
           "src": "/wiki/images/classPath/lowca_treser_cyrkowy_05.avif",
-          "page": 89
+          "page": 89,
+          "width": 1170,
+          "height": 380
         }
       ],
       "parentId": "class:lowca",

@@ -11,15 +11,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_zawodowiec.avif",
-          "page": 90
+          "page": 90,
+          "width": 491,
+          "height": 540
         },
         {
           "src": "/wiki/images/classPath/lotr_zawodowiec_02.avif",
-          "page": 90
+          "page": 90,
+          "width": 517,
+          "height": 572
         },
         {
           "src": "/wiki/images/classPath/lotr_zawodowiec_03.avif",
-          "page": 90
+          "page": 90,
+          "width": 561,
+          "height": 456
         }
       ],
       "parentId": "class:lotr",
@@ -258,15 +264,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_msciciel.avif",
-          "page": 91
+          "page": 91,
+          "width": 494,
+          "height": 571
         },
         {
           "src": "/wiki/images/classPath/lotr_msciciel_02.avif",
-          "page": 91
+          "page": 91,
+          "width": 577,
+          "height": 487
         },
         {
           "src": "/wiki/images/classPath/lotr_msciciel_03.avif",
-          "page": 91
+          "page": 91,
+          "width": 561,
+          "height": 720
         }
       ],
       "parentId": "class:lotr",
@@ -505,15 +517,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_truciciel.avif",
-          "page": 92
+          "page": 92,
+          "width": 525,
+          "height": 535
         },
         {
           "src": "/wiki/images/classPath/lotr_truciciel_02.avif",
-          "page": 92
+          "page": 92,
+          "width": 545,
+          "height": 408
         },
         {
           "src": "/wiki/images/classPath/lotr_truciciel_03.avif",
-          "page": 92
+          "page": 92,
+          "width": 578,
+          "height": 587
         }
       ],
       "parentId": "class:lotr",
@@ -751,11 +769,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_szybkostrzelny.avif",
-          "page": 93
+          "page": 93,
+          "width": 599,
+          "height": 493
         },
         {
           "src": "/wiki/images/classPath/lotr_szybkostrzelny_02.avif",
-          "page": 93
+          "page": 93,
+          "width": 587,
+          "height": 695
         }
       ],
       "parentId": "class:lotr",
@@ -1002,15 +1024,21 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_blazen.avif",
-          "page": 94
+          "page": 94,
+          "width": 535,
+          "height": 675
         },
         {
           "src": "/wiki/images/classPath/lotr_blazen_02.avif",
-          "page": 94
+          "page": 94,
+          "width": 605,
+          "height": 810
         },
         {
           "src": "/wiki/images/classPath/lotr_blazen_03.avif",
-          "page": 95
+          "page": 95,
+          "width": 1261,
+          "height": 713
         }
       ],
       "parentId": "class:lotr",
@@ -1290,11 +1318,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_przedsiebiorca.avif",
-          "page": 96
+          "page": 96,
+          "width": 594,
+          "height": 354
         },
         {
           "src": "/wiki/images/classPath/lotr_przedsiebiorca_02.avif",
-          "page": 96
+          "page": 96,
+          "width": 608,
+          "height": 364
         }
       ],
       "parentId": "class:lotr",
@@ -1543,11 +1575,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_zwadzca.avif",
-          "page": 97
+          "page": 97,
+          "width": 534,
+          "height": 700
         },
         {
           "src": "/wiki/images/classPath/lotr_zwadzca_02.avif",
-          "page": 97
+          "page": 97,
+          "width": 604,
+          "height": 765
         }
       ],
       "parentId": "class:lotr",
@@ -1736,11 +1772,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_komandos.avif",
-          "page": 98
+          "page": 98,
+          "width": 563,
+          "height": 578
         },
         {
           "src": "/wiki/images/classPath/lotr_komandos_02.avif",
-          "page": 98
+          "page": 98,
+          "width": 555,
+          "height": 655
         }
       ],
       "parentId": "class:lotr",
@@ -1969,11 +2009,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_bukanier.avif",
-          "page": 99
+          "page": 99,
+          "width": 555,
+          "height": 489
         },
         {
           "src": "/wiki/images/classPath/lotr_bukanier_02.avif",
-          "page": 99
+          "page": 99,
+          "width": 563,
+          "height": 680
         }
       ],
       "parentId": "class:lotr",
@@ -2202,11 +2246,15 @@
       "images": [
         {
           "src": "/wiki/images/classPath/lotr_szef_kuchni.avif",
-          "page": 100
+          "page": 100,
+          "width": 541,
+          "height": 716
         },
         {
           "src": "/wiki/images/classPath/lotr_szef_kuchni_02.avif",
-          "page": 100
+          "page": 100,
+          "width": 599,
+          "height": 783
         }
       ],
       "parentId": "class:lotr",
