@@ -508,7 +508,7 @@
         }
       ],
       "group": "Żywiołaki",
-      "text": "34\nPER\n25\nINT\n20\nSPT\n26\nCHA\n18\nSTA\n59\nPER\n20\nINT\n20\nSPT\n26\nCHA\n18",
+      "text": "",
       "size": "średnia",
       "stats": {
         "WS": "30",
@@ -725,7 +725,7 @@
         "Życie": "3",
         "Zasięg strzału": "8 j.",
         "Odporność na magię": "5",
-        "Zasięg ruchu": "4/-/",
+        "Zasięg ruchu": "4/-/-",
         "Akcja reakcji": "1",
         "Unik": "55",
         "Parada": "30",
@@ -884,7 +884,7 @@
         "Zasięg strzalu": "8j.",
         "Pancerz": "2",
         "Odporność na magię": "4",
-        "Zasięg ruchu": "3/-/",
+        "Zasięg ruchu": "3/-/-",
         "Akcja reakcji": "1",
         "Unik": "45",
         "Parada": "15",
@@ -943,7 +943,7 @@
         }
       ],
       "group": "Żywiołaki",
-      "text": "30\nINT\n40\nSPT\n35\nCHA\n25",
+      "text": "",
       "size": "duża",
       "stats": {
         "WS": "35",
@@ -1291,7 +1291,7 @@
         }
       ],
       "group": "Żywiołaki",
-      "text": "32\nSTA\n42\nPER\n20\nINT\n22\nSPT\n42\nCHA\n26",
+      "text": "",
       "size": "duża",
       "stats": {
         "WS": "45",
