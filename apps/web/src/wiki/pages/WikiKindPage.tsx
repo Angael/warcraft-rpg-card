@@ -2,9 +2,9 @@
  * Why: browse one entry kind (e.g. /wiki/zdolnosci), grouped by parent (school, class, race…) and, inside it,
  * by the entries' `group` sub-heading (keyword categories, creature sections), with an
  * in-page filter using the same ranking as quick find and a meta line per row (alchemy rows get their icon).
- * Kinds with lots of loosely related entries (abilities, talents, creatures, items, races, tables…) get the list +
- * detail finder instead (WikiFinderPage, configured in kindFinders.ts); this plain list stays for the rest (rules,
- * classes, skills…), where reading in book order matters more than filtering.
+ * Every kind on the wiki home (all of BROWSE_KINDS) is a list + detail finder instead (WikiFinderPage, configured
+ * in kindFinders.ts); this plain list only serves the helper kinds reachable by URL alone (path levels, path
+ * options, talent tiers), whose entries mostly open inside their path or class anyway.
  * Use in: WikiRoutes (`/wiki/:kindSlug`).
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";

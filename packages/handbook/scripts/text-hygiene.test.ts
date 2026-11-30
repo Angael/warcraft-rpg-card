@@ -35,6 +35,9 @@ type Rule =
   | "unbalanced-field"
   | "all-caps-name"
   | "bracketed-name-letter"
+  | "footnote-marker"
+  | "name-whitespace"
+  | "unbalanced-name"
   | "hard-wrap"
   | "punctuation-gap"
   | "page-footer"
@@ -127,6 +130,26 @@ function violations(e: HandbookEntry): Rule[] {
   ];
   const fieldValues = fieldMaps.flatMap((map) => Object.values(map ?? {}));
   if (/\p{L}\[\p{Ll}\]/u.test(e.name)) out.push("bracketed-name-letter");
+  // PDF footnotes come in pairs: a "(3)" marker on a table title or row name and a
+  // "3) …" note under the table. Either half left in the data is an artifact: the
+  // note is plain table prose, and a row-scoped note belongs on that row's item.
+  if (
+    /\s\(\d+\)$/.test(e.name) ||
+    (e.kind === "item" && /\s\(\d+\)$/.test(fields?.Nazwa ?? "")) ||
+    (e.kind === "table" && /(?:^|\n)\d+\)\s*\p{Lu}/u.test(text))
+  )
+    out.push("footnote-marker");
+  // Leading/trailing/double spaces usually mean extraction dropped a word.
+  if (/^\s|\s$|\s{2}/.test(e.name)) out.push("name-whitespace");
+  {
+    const n = (re: RegExp) => (e.name.match(re) ?? []).length;
+    if (
+      n(/[„“]/g) !== n(/”/g) ||
+      n(/\[/g) !== n(/\]/g) ||
+      n(/\(/g) !== n(/\)/g)
+    )
+      out.push("unbalanced-name");
+  }
   if (PROSE_KINDS.has(e.kind) && hasHardWrap(text)) out.push("hard-wrap");
   if ([...texts, ...fieldValues].some((t) => /\s+[)\]]/.test(t)))
     out.push("punctuation-gap");
@@ -207,6 +230,27 @@ test("shouted words in names are reported, abbreviations are not", () => {
   assert.ok(named("Cechy — OFENSYWNY").includes("all-caps-name"));
   assert.ok(named("ROZDZIAŁ II: Żywiołaki").includes("all-caps-name"));
   assert.ok(!named("Bonus do STR i AGY").includes("all-caps-name"));
+  assert.ok(named("Tarcze (3)").includes("footnote-marker"));
+  assert.ok(
+    violations({
+      id: "table:x",
+      kind: "table",
+      name: "Tarcze",
+      page: 1,
+      text: "3) Korzystanie z Tarczy możliwe jest tylko…",
+      columns: ["a"],
+      rows: [],
+    } as HandbookEntry).includes("footnote-marker"),
+  );
+  assert.ok(!named("Kręgi (I–III)").includes("footnote-marker"));
+  assert.ok(named(" w cieniach").includes("name-whitespace"));
+  assert.ok(named("Długim marszem  jest").includes("name-whitespace"));
+  assert.ok(
+    named("Upór [Specjalizacja: Protekcja”]").includes("unbalanced-name"),
+  );
+  assert.ok(
+    !named("Upór [„Specjalizacja: Protekcja”]").includes("unbalanced-name"),
+  );
 });
 
 test("requirements have no duplicate lines", () => {

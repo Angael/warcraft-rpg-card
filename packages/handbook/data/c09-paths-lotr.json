@@ -2019,10 +2019,10 @@
     {
       "id": "pathOption:lotr:bukanier:13:1_poziom_umiejetnosci_podstawowej_zegluga",
       "kind": "pathOption",
-      "name": "+1 poziom umiejętności podstawowej „Żegluga &",
+      "name": "+1 poziom umiejętności podstawowej „Żegluga & Nawigacja”",
       "page": 99,
       "parentId": "pathLevel:lotr:bukanier:13",
-      "text": "Nawigacja”, +3 PER",
+      "text": "+3 PER",
       "classPathId": "classPath:lotr:bukanier",
       "level": 13
     },
