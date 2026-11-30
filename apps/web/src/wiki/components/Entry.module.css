@@ -265,6 +265,12 @@
   object-fit: cover;
   vertical-align: middle;
 }
+/* Handbook art cropped to an avatar: keep heads in frame. */
+.portrait {
+  object-position: 50% 18%;
+  background: var(--bg-inset);
+  border-color: var(--border);
+}
 .ingList {
   list-style: none;
   display: grid;

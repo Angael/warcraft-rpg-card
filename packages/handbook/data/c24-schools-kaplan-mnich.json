@@ -8,6 +8,14 @@
       "kind": "abilitySchool",
       "name": "Światło",
       "page": 292,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/swiatlo_kaplana.avif",
+          "page": 292,
+          "width": 400,
+          "height": 333
+        }
+      ],
       "parentId": "class:kaplan",
       "text": "",
       "classId": "class:kaplan"
@@ -1367,6 +1375,14 @@
       "kind": "abilitySchool",
       "name": "Chodzący po Wietrze",
       "page": 305,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/chodzacy_po_wietrze.avif",
+          "page": 305,
+          "width": 250,
+          "height": 254
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"

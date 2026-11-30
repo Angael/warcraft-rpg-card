@@ -28,6 +28,7 @@ import { Link, useLocation } from "react-router";
 import {
   alchemyKey,
   entryImage,
+  entryThumbSrc,
   imageForName,
   parseIngredient,
 } from "../lib/alchemyImages";
@@ -475,7 +476,11 @@ export function EntryThumb({
   className?: string;
 }) {
   return (
-    <AlchemyThumb src={entryImage(entry)} size={size} className={className} />
+    <AlchemyThumb
+      src={entryThumbSrc(entry)}
+      size={size}
+      className={cx(!entryImage(entry) && s.portrait, className)}
+    />
   );
 }
 

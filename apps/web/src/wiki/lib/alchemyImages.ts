@@ -54,6 +54,24 @@ export function entryImage(e: HandbookEntry): string | undefined {
   return undefined;
 }
 
+/** Kinds whose handbook illustration doubles as a list avatar (a portrait of the subject). */
+const PORTRAIT_KINDS = new Set<HandbookEntry["kind"]>([
+  "race",
+  "origin",
+  "class",
+  "classPath",
+  "creature",
+  "abilitySchool",
+]);
+
+/** List/link thumbnail: the alchemy icon, else the first handbook portrait for subject kinds. */
+export function entryThumbSrc(e: HandbookEntry): string | undefined {
+  return (
+    entryImage(e) ??
+    (PORTRAIT_KINDS.has(e.kind) ? e.images?.[0]?.src : undefined)
+  );
+}
+
 /** Reads whole and fractional ingredient quantities from the handbook. */
 export function parseIngredient(raw: string): { qty?: string; name: string } {
   const m = /^(?:(\d+)\s*[x×]\s*|(\d+\/\d+)\s+)(.+)$/i.exec(raw.trim());

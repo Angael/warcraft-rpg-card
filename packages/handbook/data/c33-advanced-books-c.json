@@ -18,6 +18,14 @@
       "kind": "abilitySchool",
       "name": "Księga Technologii",
       "page": 461,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_technologii.avif",
+          "page": 461,
+          "width": 428,
+          "height": 428
+        }
+      ],
       "text": "- Budowa każdego urządzenia wymaga określonej liczby standardowych części mechanicznych. Dla uproszczenia przy każdym projekcie podany zostanie koszt tych części.\n- Jeśli na budowę urządzeń przeznaczasz godzinę lub dłużej w ciągu 1 dnia, wymaga również dodatkowo poświęcenia 1 Punktu Przygotowania za każde 6 godzin pracy.\n- Rzut granatami odbywa się z użyciem testu 60 + poziom. Zasięg to 5+1/20 STR.\n- Przy niepowodzeniu na rzucanie, granat trafia o 1 j. bliżej Ciebie za każdy stopień porażki.\n- Niektóre Projekty liczą się jako „materiały wybuchowe” na potrzeby bonusów. Są to Projekty: Granat, Boombot, Mina Pełzająca, i Bomba Miedziowa.\n- UWAGA: Niektóre urządzenia mogą wybuchać!"
     },
     {
@@ -25,6 +33,14 @@
       "kind": "recipe",
       "name": "Flara",
       "page": 461,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/flara.avif",
+          "page": 461,
+          "width": 544,
+          "height": 306
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Oświetla obszar (5), odsłaniając wszystkie ukryte cele znajdujące się na nim.",
       "category": "technologia",
@@ -42,6 +58,14 @@
       "kind": "recipe",
       "name": "Granat",
       "page": 461,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/granat.avif",
+          "page": 461,
+          "width": 527,
+          "height": 335
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3). Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych.",
       "category": "technologia",
@@ -69,6 +93,14 @@
       "kind": "recipe",
       "name": "Bomba Miedziowa",
       "page": 462,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/bomba_miedziowa.avif",
+          "page": 462,
+          "width": 407,
+          "height": 409
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Liczy się jako materiał wybuchowy\n\n### Wariant 1. (z lontem)\n\n- Wymaga dodatkowo: lont\n- Detonacja: 0,5 tury + 0,5 tury za 2 centymetry lontu\n\n### Wariant 2. (czasowa)\n\n- Wymaga dodatkowo: zapalnik czasowy [Projekt: Zegar]\n- Detonacja: wedle ustawienia (maksymalnie do 24 godzin)",
       "category": "technologia",
@@ -85,6 +117,14 @@
       "kind": "recipe",
       "name": "Mina Pełzająca",
       "page": 462,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/mina_pelzajaca.avif",
+          "page": 462,
+          "width": 590,
+          "height": 532
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "po aktywacji, Mina udaje się w tempie swojego Ruchu we wskazane miejsce w zasięgu 10 j. by się w nim zakopać. Zakopana mina nie może być celem akcji, oraz otrzymuje 50% obrażeń (przed redukcją przez Pancerz). Wykrycie jej wymaga testu na „Spostrzegawczość-20”. Gdy ktoś się zbliży na zasięg 4 j. do zakopanej miny, natychmiast wykopie się i zacznie wykonywać do niego akcje „Ruch”, dokonując ostatecznie wybuchu gdy do niego dojdzie. Mina zniszczona przed dotarciem do celu, wybucha w miejscu destrukcji. Można unikać, by otrzymać połowę obrażeń. Nie zadaje obrażeń krytycznych.",
       "category": "technologia",
@@ -105,6 +145,14 @@
       "kind": "recipe",
       "name": "Zegar",
       "page": 462,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/zegar.avif",
+          "page": 462,
+          "width": 415,
+          "height": 371
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Pozwala odmierzać czas.\n\nMożna ustawić w nim opcję budzika w przeciągu najbliższych 24 godzin [0,5 tury].\n\nMożna podłączyć go do generatora impulsu i dokonać detonacji Bomby Miedziowej lub innego ładunku [0,5 tury]. Możesz ustawić czas wybuchu na maksymalnie 24 godziny do przodu.",
       "category": "technologia",
@@ -119,6 +167,14 @@
       "kind": "recipe",
       "name": "Boom-bot",
       "page": 463,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/boom_bot.avif",
+          "page": 463,
+          "width": 381,
+          "height": 351
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Materiał wybuchowy. Zadaje obrażenia o wartości 1d10+2 na obszarze (3); chybienie podczas rzutu powoduje upadek Boom-bota na ziemie. Będzie on starał się podbiec do pierwotnego celu i się wysadzić, na co ma 50% szansy. Nie może zadawać obrażeń krytycznych.",
       "category": "technologia",
@@ -136,6 +192,14 @@
       "kind": "recipe",
       "name": "Miotacz Mikstur 3000",
       "page": 463,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/miotacz_mikstur_3000.avif",
+          "page": 463,
+          "width": 496,
+          "height": 383
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "zamiast pociskami, broń ta miota cieczami. Została zaprojektowana do strzelania miksturami alchemicznymi, przenosząc ich efekty na odległości niemożliwe do osiągnięcia przy pomocy rzutu.\n- Zasięg broni to standardowy zasięg strzału. W przypadku fiolek o działaniu obszarowym, centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, oblane zostaje pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Miotacza Mikstur 3000 zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie zawartości jednej fiolki.\n- Załadowanie Miotacza Mikstur zajmuje 0,5 tury i jest zaliczane jako Inna akcja. Możesz załadować na raz od 1 do maksymalnie 3 mikstur. Przy strzale wybierasz, którą z załadowanych mikstur używasz do strzału.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy.\n\n### Tryb Niestandardowy\n\nInżynier może podpiąć Miotacz Mikstur do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
       "category": "technologia",
@@ -154,6 +218,14 @@
       "kind": "recipe",
       "name": "Strzelba Ognia",
       "page": 463,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/strzelba_ognia.avif",
+          "page": 463,
+          "width": 446,
+          "height": 326
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Strzelba pobiera energię magiczną od rzucającego i zamienia ją w ogień. Każdy strzał podstawowy zużywa 1 Energii.",
       "category": "technologia",
@@ -172,6 +244,14 @@
       "kind": "recipe",
       "name": "Gogle Cud",
       "page": 464,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gogle_cud.avif",
+          "page": 464,
+          "width": 559,
+          "height": 500
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Wzmocnione magicznie gogle pozwalają dostrzec ukryte elementy i ślady magii. Zwiększają szansę na „Spostrzegawczość” o 10, jak również na „Wyczucie Aury o 15”. Można ich używać przez maksymalnie 15 minut na 6 godzin, gdyż potem przyprawiają użytkownika o zawroty głowy i mdłości.",
       "category": "technologia",
@@ -188,6 +268,14 @@
       "kind": "recipe",
       "name": "Granatnik G08L1N",
       "page": 464,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/granatnik_g08l1n.avif",
+          "page": 464,
+          "width": 339,
+          "height": 279
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "zamiast pociskami, broń ta miota granatami (zwyczajnymi lub Boom-botami).\n- Zasięg broni to standardowy zasięg strzału+2. Centrum obszaru musi znajdować się w zasięgu.\n- Szansa na trafienie to BS + MBS. W przypadku niepowodzenia, granat upada na pole o 1 j. bliżej Ciebie względem pierwotnego celu za każdy stopień porażki.\n- Strzał z Granatnika zajmuje 0,5 tury i jest akcją typu strzał.\n- Pojedynczy strzał powoduje wystrzelenie 1 granatu.\n- Załadowanie Granatnika zajmuje 0,5 tury i jest zaliczane jako akcja typu „Inne”. Możesz załadować na raz 1 granat.\n- Rzut o wartości 100 podczas strzału powoduje zniszczenie broni i potrzebę jej naprawy lub odbudowy.\n\n### Tryb Niestandardowy\n\nInżynier może podpiąć Granatnik do standardowej broni zasięgowej dwuręcznej (strzelby lub kuszy). Masa ich się kumuluje, ale dzięki temu mogą być na raz trzymane.",
       "category": "technologia",
@@ -206,6 +294,14 @@
       "kind": "recipe",
       "name": "Ostrze Łańcuchowe",
       "page": 464,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/ostrze_lancuchowe.avif",
+          "page": 464,
+          "width": 935,
+          "height": 246
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Wirujące ostrza broni pozwalają jej wygenerować siłę cięcia bez względu na siłę posiadacza. Aktywacja siły obrotowej ostrza wymaga użycia Magii - wtłoczenie 1 Energii jest akcją darmową i aktywuje ostrze na okres 3 tur. Uderzenie nieaktywnym ostrzem zadaje 1d4+1/20 STR obrażeń.",
       "category": "technologia",
@@ -224,6 +320,14 @@
       "kind": "recipe",
       "name": "Mega Gorący Pręt",
       "page": 465,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/mega_goracy_pret.avif",
+          "page": 465,
+          "width": 626,
+          "height": 460
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może pomieścić 4 istoty średnie [istoty małe liczą się jako 0,5 średniej, duże jako 2 średnie]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach.",
       "category": "technologia",
@@ -245,6 +349,14 @@
       "kind": "recipe",
       "name": "Motorower",
       "page": 465,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/motorower.avif",
+          "page": 465,
+          "width": 500,
+          "height": 500
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Wierzchowiec zasilany magią i produkujący potworne zanieczyszczenia atmosfery. Może udźwignąć max. 2 istoty małe i średnie [o zbliżonej łącznej masie do 200 kg]. Jako pojazd mechaniczny, nie może wykonywać żadnych reakcji. Nie może również wykonywać żadnych samodzielnych akcji i jest odporny na strach.",
       "category": "technologia",
@@ -266,6 +378,14 @@
       "kind": "recipe",
       "name": "Mechaniczna Ręka",
       "page": 466,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/mechaniczna_reka.avif",
+          "page": 466,
+          "width": 517,
+          "height": 384
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Mechaniczna ręka, którą można zastąpić utraconą kończynę. Zmniejsza szansę na sukces testów na sukces umiejętności podstawowych opartych na Zręczności (AGY) o 5. Kiedy twoje Życie ma spaść poniżej 0, zyskujesz Osłonę o wartości 2d6 (dodatkowa ręka zwiększa wartość o kolejne 2d6), która wchłonie obrażenia. [[Osłona|keyword:oslona]] trwa do końca kolejnej tury właściciela ręki. Jeśli zostanie zniszczona, ręka wymagać będzie naprawy [4 godziny i części o koszcie 30 srebra].",
       "category": "technologia",
@@ -282,6 +402,14 @@
       "kind": "recipe",
       "name": "Rozkładana Barykada",
       "page": 466,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/rozkladana_barykada.avif",
+          "page": 466,
+          "width": 529,
+          "height": 350
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "Metalowe pudełko zapakowane metalowymi płytami. Za 0,5 tury można postawić ją na polu obok postaci i włączyć, by pudełko otworzyło się i utworzyło z płyt metalową osłonę. Rozłożona Barykada zmniejsza szansę na trafienie celu schowanego za nią przy pomocy strzałów i pocisków, które są wystrzelone w strefie zasłoniętej barykadą [strefa ochrony to stożek z linią środkową jako półprostą biegnącą od postaci przechodząca przez barykadę, kąty między tą półprostą, a bokami stożka wynoszą 45 stopni], o 15.\n\nBarykada zajmuje pole, przez co nikt nie może na nie wejść dopóki nie zostanie ona zniszczona lub ponownie złożona.\n\nBarykada posiada 20 punktów Życia i 5 punktów Pancerza.\n\nJeśli barykada zostanie zniszczona, wymaga naprawy o koszcie części 1 srebrna moneta za każdy nadliczbowy punkt obrażeń i 1 godziny czasu, potrzebnego na jej zaaplikowanie.",
       "category": "technologia",
@@ -299,6 +427,14 @@
       "kind": "recipe",
       "name": "Moduł Eureka",
       "page": 467,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/modul_eureka.avif",
+          "page": 467,
+          "width": 473,
+          "height": 422
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "### Efekt (pasywny)\n\nZa każdym razem, gdy zdasz test na umiejętność podstawową, Wspomagacz Zwojów otrzymuje 1 ładunek. Uzupełnienie 1j. pyłu magicznego zapewnia 10 ładunków. Po 8 godzinach snu z nałożonym modułem, otrzymujesz 4 ładunki. Moduł ma pojemność 15 ładunków.\n\nAby Moduł funkcjonował prawidłowo, musi zostać nałożony na głowę (jako część pancerza „głowa”, liczy się jako typ pancerza „płytowy”. Jeśli postać nie ma dostępu do tego typu pancerza, może go nosić zyskując karę -4 AGY). Może również być doczepiony do pancerza, co wymaga 1 sztuki żelaza oraz 15 minut czasu.\n\n### Efekt (aktywny)\n\nMożesz zużyć 10 ładunków, by aktywować moduł, zapewniający bonus +15 do testów na Umiejętności Podstawowe, których bazą jest Inteligencja (INT). Bonus znika po 10 minutach.",
       "category": "technologia",
@@ -319,6 +455,14 @@
       "category": "technologia",
       "puCost": 1,
       "pageEnd": 468,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/rakietowe_buty.avif",
+          "page": 467,
+          "width": 404,
+          "height": 510
+        }
+      ],
       "fields": {
         "Klasa": "przedmiot magiczny",
         "Składniki": "3x żelazo, 3x miedź, części (1 złota), 1x kryształ magiczny",
@@ -330,6 +474,14 @@
       "kind": "recipe",
       "name": "Tarcza Pola",
       "page": 467,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/tarcza_pola.avif",
+          "page": 467,
+          "width": 437,
+          "height": 536
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "### Efekt (pasywny)\n\n- Pochłanianie mocy - po udanym bloku, Tarcza emanuje pochłoniętą Energią, zapewniając 3/+1 [[osłony|keyword:oslona]] użytkownikowi oraz +1 Odporności na magię do końca kolejnej tury.\n\n### Efekt (aktywny)\n\n- Pole Siłowe - możesz wytworzyć pole siłowe (pierścień 5x5, wycentrowany na użytkowniku), które będzie odpychać wszystkie istoty próbujące w nią wejść, jak i z niej wyjść. Istoty próbujące wejść lub wyjść z pola muszą zdać darmowy test na „Wytrzymałość – jeśli nie zdadzą, ich ruch zostaje przerwany. Pole utrzymuje się do końca kolejnej tury, lub do momentu zablokowania ruchów 3 istot – wówczas zostaje wyczerpane i zniszczone. Jeśli w momencie postawienia pola znajdują się tam istoty, wykonują one test od razu. Jeśli istota nie może zostać odepchnięta, otrzymuje 1d6+2 obrażeń [[prawdziwych|keyword:prawdziwe]]. Można użyć raz na 10 tur.",
       "category": "technologia",
@@ -351,6 +503,14 @@
       "kind": "recipe",
       "name": "Ostateczny Gnomi Scyzoryk",
       "page": 468,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/ostateczny_gnomi_scyzoryk.avif",
+          "page": 468,
+          "width": 492,
+          "height": 542
+        }
+      ],
       "parentId": "abilitySchool:ksiega_technologii",
       "text": "### Efekt (pasywny)\n\n- Klucz Łukowy – podczas korzystania ze scyzoryka, posiadasz bonus +20 do Majsterkowania.\n- Młotek Kowalski – zyskujesz możliwość wykonywania metalowych, niemagicznych przedmiotów użytkowych, takich jak łomy, podkowy, wiaderka itp. Wykonanie takich przedmiotów zajmuje około 30 minut.\n- Zestaw Jubilerski – zyskujesz możliwość wytworzenia Kryształu Magicznego z 3 j. pyłu magicznego. Otrzymujesz również bonus +20 do Rękodzielnictwa w przypadku prac jubilerskich.\n- Drapaczka do pleców – podrap się tam, gdzie Gnom nie sięga!\n\n### Efekt (aktywny)\n\n- Goblińskie kable rozruchowe – możesz za 0,5 tury (akcja „inne”) wytworzyć wyładowanie, które może uruchomić różne mechanizmy, ale również pobudzić nieprzytomnego towarzysza. Użycie na nieprzytomnym celu, ustawia jego Życie na 1. Jeśli cel nie zostanie uzdrowiony za wartość, jakiej brakowało mu do 1 punktu Życia w przeciągu kolejnych 3 tur, Życie celu zostaje ustawione na 0.\n- Żyromatyczny Mikroregulator – pozwala na zmianę rozmiaru metalowego przedmiotu o maksymalnej wadze 0,5 j. od połowy do dwukrotności pierwotnego rozmiaru.\n- Kręci-cosik - możesz za 0,5 tury (akcja „inne”) aktywować Kręci-cosik, który zacznie wydawać dźwięki, oraz wibrować w celu rozproszenia przeciwników. Po aktywacji, wszyscy przeciwnicy na obszarze rozbłysku otrzymują karę -5 do kolejnej akcji. Do tego, może służyć jako małe wiertło lub korkociąg.",
       "category": "technologia",
@@ -428,6 +588,20 @@
       "kind": "abilitySchool",
       "name": "Księga Tarczownika",
       "page": 469,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_tarczownika.avif",
+          "page": 469,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_tarczownika_02.avif",
+          "page": 473,
+          "width": 1178,
+          "height": 897
+        }
+      ],
       "text": "TALENTY TARCZOWNIKA",
       "classId": "class:paladyn"
     },
@@ -826,6 +1000,14 @@
       "kind": "abilitySchool",
       "name": "Księga Harpunnika",
       "page": 474,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_harpunnika.avif",
+          "page": 474,
+          "width": 483,
+          "height": 427
+        }
+      ],
       "text": ""
     },
     {
@@ -1037,6 +1219,14 @@
       "kind": "abilitySchool",
       "name": "Księga Pojedynków",
       "page": 476,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_pojedynkow.avif",
+          "page": 476,
+          "width": 337,
+          "height": 351
+        }
+      ],
       "text": ""
     },
     {
@@ -1246,7 +1436,15 @@
       "circleNotes": {
         "3": "Dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego."
       },
-      "pageEnd": 480
+      "pageEnd": 480,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_manewrow_jezdzieckich.avif",
+          "page": 479,
+          "width": 422,
+          "height": 422
+        }
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:cwal",
@@ -1398,6 +1596,14 @@
       "kind": "abilitySchool",
       "name": "Księga Dominacji",
       "page": 481,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_dominacji.avif",
+          "page": 481,
+          "width": 514,
+          "height": 424
+        }
+      ],
       "text": ""
     },
     {

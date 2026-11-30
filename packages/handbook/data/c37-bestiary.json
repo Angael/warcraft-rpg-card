@@ -71,6 +71,14 @@
       "kind": "rule",
       "name": "Rozdział I: Bestie",
       "page": 558,
+      "images": [
+        {
+          "src": "/wiki/images/rule/rozdzial_i_bestie.avif",
+          "page": 558,
+          "width": 1261,
+          "height": 944
+        }
+      ],
       "text": "Szeroko rozumiane bestie to jeden z najbardziej rozpowszechnionych rodzajów istot jakie spotkać można na Azeroth. Dzikie zwierzęta zamieszkują praktycznie każdy z możliwych ekosystemów. Stanowią nieraz symbol danej cech człowieka, tak jak np. lew odzwierciedla odwagę, osioł upór, czy sowa mądrość.\n\nNiektóre kultury oddają cześć poszczególnym gatunkom.\n\nDruidzi posiadają zdolność przemiany w niektóre gatunki."
     },
     {
@@ -78,6 +86,14 @@
       "kind": "creature",
       "name": "Wilk",
       "page": 558,
+      "images": [
+        {
+          "src": "/wiki/images/creature/wilk.avif",
+          "page": 558,
+          "width": 482,
+          "height": 482
+        }
+      ],
       "group": "1. Bestie poziomu pospolitego",
       "size": "średnia",
       "text": "Sztuka Przetrwania (3) [40%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] [1], [[Pływanie|skill:plywanie]] (1) [30%]",
@@ -122,6 +138,14 @@
       "kind": "creature",
       "name": "Kruk",
       "page": 559,
+      "images": [
+        {
+          "src": "/wiki/images/creature/kruk.avif",
+          "page": 559,
+          "width": 475,
+          "height": 443
+        }
+      ],
       "group": "1. Bestie poziomu pospolitego",
       "size": "mała",
       "text": "Sztuka Przetrwania (2) [34%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] [1]\nLot – Kruk może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Kruk może wykonywać reakcje w czasie lotu – szansa na sukces [[Parady|skill:parada]] i [[Uniku|skill:unik]] w jego trakcie rośnie o 5.",
@@ -162,6 +186,14 @@
       "kind": "creature",
       "name": "Mastiff",
       "page": 559,
+      "images": [
+        {
+          "src": "/wiki/images/creature/mastiff.avif",
+          "page": 559,
+          "width": 442,
+          "height": 481
+        }
+      ],
       "group": "1. Bestie poziomu pospolitego",
       "size": "średnia",
       "text": "Sztuka Przetrwania (1) [35%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Koncentracja|skill:koncentracja]] (1), [[Pływanie|skill:plywanie]] (1) [35%]",
@@ -206,6 +238,14 @@
       "kind": "creature",
       "name": "Hiena",
       "page": 559,
+      "images": [
+        {
+          "src": "/wiki/images/creature/hiena.avif",
+          "page": 559,
+          "width": 478,
+          "height": 498
+        }
+      ],
       "group": "1. Bestie poziomu pospolitego",
       "size": "średnia",
       "text": "Sztuka Przetrwania (3) [40%], [[Ukrycie|skill:ukrycie]] [1], [[Pływanie|skill:plywanie]] (1) [30%], [[Parada|skill:parada]] (1)",
@@ -250,6 +290,14 @@
       "kind": "creature",
       "name": "Wojownik Szmaragdowego Roju",
       "page": 560,
+      "images": [
+        {
+          "src": "/wiki/images/creature/wojownik_szmaragdowego_roju.avif",
+          "page": 560,
+          "width": 489,
+          "height": 469
+        }
+      ],
       "group": "2. Bestie poziomu awanturniczego",
       "size": "średnia",
       "text": "Sztuka Przetrwania (3) [50%], [[Parada|skill:parada]] (1), [[Ukrycie|skill:ukrycie]] (2)",
@@ -289,6 +337,14 @@
       "kind": "creature",
       "name": "Nocna Pantera",
       "page": 560,
+      "images": [
+        {
+          "src": "/wiki/images/creature/nocna_pantera.avif",
+          "page": 560,
+          "width": 481,
+          "height": 459
+        }
+      ],
       "group": "2. Bestie poziomu awanturniczego",
       "size": "duża",
       "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (2), [[Ukrycie|skill:ukrycie]] (2), [[Unik|skill:unik]] (2), [[Pływanie|skill:plywanie]] (2) [65%], Sztuka Przetrwania (3), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (3) [35%|50%]",
@@ -338,6 +394,14 @@
       "kind": "rule",
       "name": "Rozdział Ii: Nieumarli",
       "page": 564,
+      "images": [
+        {
+          "src": "/wiki/images/rule/rozdzial_ii_nieumarli.avif",
+          "page": 564,
+          "width": 1264,
+          "height": 1056
+        }
+      ],
       "text": "Ożywione przez magie szczątki istot żywych od tysiącleci są znane na całym Azeroth, jednak dopiero po powstaniu Plagi stały się znaczącym zagrożeniem. Zwłoki ożywiane być mogą przez Nekromantów, moce Demoniczne czy starożytne [[klątwy|keyword:klatwa_x]].\n\nNiektórzy Nieumarli posiadają wolną wolę, jednak znacząca większość jest poddana woli swego stwórcy."
     },
     {
@@ -352,6 +416,14 @@
       "kind": "creature",
       "name": "Cień",
       "page": 565,
+      "images": [
+        {
+          "src": "/wiki/images/creature/cien.avif",
+          "page": 565,
+          "width": 469,
+          "height": 477
+        }
+      ],
       "group": "1. Nieumarli poziomu pospolitego",
       "size": "średnia",
       "text": "Sztuka Przetrwania (2) [34%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] [3], Wyczucie Aury (1) [32%]\nNiewidzialność – Cień może stać się magicznie niewidzialny. Akcja ta zajmuje 0,5 tury [musi wykonać rzut na [[Ukrycie|skill:ukrycie]] + 10], Oczy Pana Umarłych – istota, która przywołała Cienia może połączyć się z jego jaźnią. Widzi ona jego oczami i może wykonywać nim ruchy. Połączenie może być utrzymane na odległość do 10 kilometrów. Kiedy Nekromanta kieruje bezpośrednio Cieniem, nie może robić innych czynności. Cień rozumie proste polecenia, a jeśli natrafi na swój cel, może sam telepatycznie informować mistrza.",
@@ -392,6 +464,14 @@
       "kind": "creature",
       "name": "Ghoul",
       "page": 565,
+      "images": [
+        {
+          "src": "/wiki/images/creature/ghoul.avif",
+          "page": 565,
+          "width": 480,
+          "height": 637
+        }
+      ],
       "group": "1. Nieumarli poziomu pospolitego",
       "size": "średnia",
       "text": "Sztuka Przetrwania (1) [30%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Parada|skill:parada]] (1), [[Pływanie|skill:plywanie]] (1) [34%], [[Atletyka|skill:atletyka]] & Akrobatyka (1) [38%/40%]",
@@ -441,6 +521,14 @@
       "kind": "creature",
       "name": "Fantom",
       "page": 566,
+      "images": [
+        {
+          "src": "/wiki/images/creature/fantom.avif",
+          "page": 566,
+          "width": 479,
+          "height": 602
+        }
+      ],
       "group": "1. Nieumarli poziomu pospolitego",
       "size": "średnia",
       "text": "Sztuka Przetrwania (1) [30%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Pływanie|skill:plywanie]] (1) [34%], [[Atletyka|skill:atletyka]] & Akrobatyka (1) [30%/50%], [[Ukrycie|skill:ukrycie]] (1), [[Unik|skill:unik]] (1)",
@@ -490,6 +578,14 @@
       "kind": "creature",
       "name": "Zombie",
       "page": 566,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zombie.avif",
+          "page": 566,
+          "width": 490,
+          "height": 595
+        }
+      ],
       "group": "1. Nieumarli poziomu pospolitego",
       "size": "średnia",
       "text": "[[Atletyka|skill:atletyka]] & Akrobatyka (1) [30%/50%], [[Koncentracja|skill:koncentracja]] (2)",
@@ -538,6 +634,14 @@
       "kind": "creature",
       "name": "Dzierżyciel Plagi",
       "page": 567,
+      "images": [
+        {
+          "src": "/wiki/images/creature/dzierzyciel_plagi.avif",
+          "page": 567,
+          "width": 499,
+          "height": 594
+        }
+      ],
       "group": "2. Nieumarli poziomu awanturniczego",
       "size": "duża",
       "text": "[[Parada|skill:parada]] (1), [[Unik|skill:unik]] (1), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (2) [52%/50%], [[Koncentracja|skill:koncentracja]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1)",
@@ -586,6 +690,14 @@
       "kind": "creature",
       "name": "Kościany Golem",
       "page": 567,
+      "images": [
+        {
+          "src": "/wiki/images/creature/kosciany_golem.avif",
+          "page": 567,
+          "width": 469,
+          "height": 626
+        }
+      ],
       "group": "2. Nieumarli poziomu awanturniczego",
       "size": "średnia",
       "text": "[[Parada|skill:parada]] (1), [[Koncentracja|skill:koncentracja]] (2), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (1) [38%/41%]\nIstota może powtarzać akcje tego samego typu w ciągu swojej tury.",
@@ -638,6 +750,14 @@
       "kind": "creature",
       "name": "Banshee",
       "page": 568,
+      "images": [
+        {
+          "src": "/wiki/images/creature/banshee.avif",
+          "page": 568,
+          "width": 485,
+          "height": 514
+        }
+      ],
       "group": "2. Nieumarli poziomu awanturniczego",
       "size": "średnia",
       "text": "Wyczucie Aury (1) [45%], [[Unik|skill:unik]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] (2), [[Koncentracja|skill:koncentracja]] (2)\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]\nEteryczny – istota może przenikać przez ściany. Będąc w nich, nie widzi co jest po przeciwnej stronie i nie może wykonywać żadnych innych akcji. Istota nie może zakończyć tury w ścianie [otrzymuje 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]]].",
@@ -696,6 +816,14 @@
       "kind": "creature",
       "name": "Abominacja",
       "page": 568,
+      "images": [
+        {
+          "src": "/wiki/images/creature/abominacja.avif",
+          "page": 568,
+          "width": 476,
+          "height": 415
+        }
+      ],
       "group": "3. Nieumarli poziomu rycerskiego",
       "size": "bardzo duża",
       "text": "[[Parada|skill:parada]] (2), [[Koncentracja|skill:koncentracja]] (2), [[Spostrzegawczość|skill:spostrzegawczosc]] (1)\n\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Ogłuszenie|keyword:ogluszenie_x]]",
@@ -764,6 +892,14 @@
       "kind": "creature",
       "name": "Mięsny Olbrzym",
       "page": 569,
+      "images": [
+        {
+          "src": "/wiki/images/creature/miesny_olbrzym.avif",
+          "page": 569,
+          "width": 490,
+          "height": 509
+        }
+      ],
       "group": "3. Nieumarli poziomu rycerskiego",
       "size": "bardzo duża",
       "text": "[[Parada|skill:parada]] (1), [[Koncentracja|skill:koncentracja]] (2), Sztuka Przetrwania (1) [64%]\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]\n- Pasywna: każdy atak podstawowy Mięsnego Olbrzyma, który zadał obrażenia (wykonany był rzut na wartość obrażeń), przywraca tej istocie 3 brakujące punkty Życia. By efekt zadziałał, cel musi mieć żywe ciało (nie może być istotą przywołaną, Żywiołakiem, innym Nieumarłym, czy Konstruktem.\n- Aktywna: Mięsny Olbrzym może pożreć ciało martwej istoty. Leczy się w zależności od rozmiaru istoty:\n- istota mała lub mniejsza: 1d4 Życia\n- istota średnia: 2d4 Życia\n- istota duża lub większa 3d4 Życia\nAkcja ta jest pewna, zajmuje 0,5 tury i liczy się jako inne. Jeśli istota wykonała w ciągu tej tury atak podstawowy w tą istotę, może użyć tej akcji jako akcji darmowej.",
@@ -817,6 +953,14 @@
       "kind": "creature",
       "name": "Strzyga",
       "page": 569,
+      "images": [
+        {
+          "src": "/wiki/images/creature/strzyga.avif",
+          "page": 569,
+          "width": 511,
+          "height": 496
+        }
+      ],
       "group": "3. Nieumarli poziomu rycerskiego",
       "size": "duża",
       "text": "[[Atletyka|skill:atletyka]] & Akrobatyka (1) [46%/48], [[Unik|skill:unik]] (1), [[Parada|skill:parada]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Koncentracja|skill:koncentracja]] (1)\nOdporność na: [[Wyciszenie|keyword:wyciszenie_x]]\nIstota może powtarzać akcje jednego typu w czasie swojej tury",
@@ -876,6 +1020,14 @@
       "kind": "rule",
       "name": "Rozdział II: Żywiołaki",
       "page": 570,
+      "images": [
+        {
+          "src": "/wiki/images/rule/rozdzial_ii_zywiolaki.avif",
+          "page": 570,
+          "width": 1136,
+          "height": 1420
+        }
+      ],
       "text": "Żywiołaki to pradawne Duchy Żywiołów, które uzyskały fizyczne formy. Na Azeroth, Żywiołaki zostały przykute do Wymiaru Żywiołów przez Tytanów. Kiedy przywołany Żywiołak umiera w świecie fizycznym, jego Duch wraca do odpowiedniego mu Wymiaru Żywiołów.\n\nNajpotężniejsze Żywiołaki to Władcy Żywiołów, którzy władają pomniejszymi Żywiołakami od czasów, gdy Azeroth dopiero powstawało."
     },
     {
@@ -890,6 +1042,14 @@
       "kind": "creature",
       "name": "Żywiołak Świata",
       "page": 571,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_swiata_2.avif",
+          "page": 571,
+          "width": 491,
+          "height": 641
+        }
+      ],
       "group": "2. Żywiołaki poziomu awanturniczego",
       "size": "duża",
       "text": "[[Parada|skill:parada]] (1), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (2) [52%/34%], [[Koncentracja|skill:koncentracja]] (2), [[Wyczucie Aury|skill:wyczucie_aury]] (2) [55%]",
@@ -940,6 +1100,14 @@
       "kind": "creature",
       "name": "Żywiołak Tajemny",
       "page": 571,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_tajemny_2.avif",
+          "page": 571,
+          "width": 480,
+          "height": 606
+        }
+      ],
       "group": "2. Żywiołaki poziomu awanturniczego",
       "size": "średnia",
       "text": "[[Parada|skill:parada]] (1), [[Unik|skill:unik]] (1), [[Koncentracja|skill:koncentracja]] (1), [[Mistycyzm|skill:mistycyzm]] (2) [42%], [[Wyczucie Aury|skill:wyczucie_aury]] (3) [45%]",
@@ -990,6 +1158,14 @@
       "kind": "rule",
       "name": "Rozdział Iv: Konstrukty",
       "page": 572,
+      "images": [
+        {
+          "src": "/wiki/images/rule/rozdzial_iv_konstrukty.avif",
+          "page": 572,
+          "width": 1166,
+          "height": 1033
+        }
+      ],
       "text": "Od drewnianych totemów, przez kamienne statuy i golemy, kończąc na skomplikowanych samodzielnych jednostkach mechanicznych – świat Azeroth jest pełen konstruktów nieożywionych, które stanowią zarówno starożytną przeszłość, jak i świetlaną, technologiczną przyszłość. Konstrukty, jako istoty lub przedmioty nieorganiczne, posiadają specyficzne właściwości i nie interagują tak samo ze zdolnościami leczącymi jak większość istot."
     },
     {
@@ -1004,6 +1180,14 @@
       "kind": "creature",
       "name": "Wielki Małpiszon",
       "page": 561,
+      "images": [
+        {
+          "src": "/wiki/images/creature/wielki_malpiszon.avif",
+          "page": 561,
+          "width": 498,
+          "height": 532
+        }
+      ],
       "group": "3. Bestie poziomu rycerskiego",
       "size": "średnia",
       "text": "Sztuka Przetrwania (2) [60%], [[Atletyka|skill:atletyka]] & Akrobatyka (2) [60%|50%], [[Parada|skill:parada]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Pływanie|skill:plywanie]] (1)\nMoże powtarzać akcje",
@@ -1049,6 +1233,14 @@
       "kind": "creature",
       "name": "Olbrzymi Krab Lądowy",
       "page": 561,
+      "images": [
+        {
+          "src": "/wiki/images/creature/olbrzymi_krab_ladowy.avif",
+          "page": 561,
+          "width": 464,
+          "height": 492
+        }
+      ],
       "group": "3. Bestie poziomu rycerskiego",
       "size": "duża",
       "text": "[[Parada|skill:parada]] (1)\n!Wykonując akcję ataku podstawowego, w ramach 0,5 tury, wykonuje atak mniejszym i większym szczypcem [w ten sam lub w osobne cele]!\nOdporność na [[Strach|keyword:strach_x]]",
@@ -1092,6 +1284,14 @@
       "kind": "creature",
       "name": "Krokoliszek",
       "page": 562,
+      "images": [
+        {
+          "src": "/wiki/images/creature/krokoliszek.avif",
+          "page": 562,
+          "width": 478,
+          "height": 584
+        }
+      ],
       "group": "3. Bestie poziomu rycerskiego",
       "size": "duża",
       "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (2), [[Ukrycie|skill:ukrycie]] (2), [[Koncentracja|skill:koncentracja]] (1), [[Pływanie|skill:plywanie]] (3) [65%], Sztuka Przetrwania (3)",
@@ -1141,6 +1341,14 @@
       "kind": "creature",
       "name": "Królowa Szmaragdowego Roju",
       "page": 562,
+      "images": [
+        {
+          "src": "/wiki/images/creature/krolowa_szmaragdowego_roju.avif",
+          "page": 562,
+          "width": 477,
+          "height": 569
+        }
+      ],
       "group": "4. Bestie poziomu bohaterskiego",
       "size": "średnia",
       "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] (1), [[Koncentracja|skill:koncentracja]] (2)\n!Wykonując akcję ataku podstawowego, w ramach 0,5 tury Królowa wykonuje 2 ataki odnóżami i 1 atak żadłem [cele mogą być wspólne lub osobne dla każdego z tych ataków]. W przypadku akcji „Szarża”, Królowa wykonuje 2 ataki odnóżami w ten sam cel [każdy zyskuje bonus z Szarży]!\nLot – Królowa Szmaragdowego Roju może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Owad może wykonywać reakcje w czasie lotu – szansa na sukces [[Parady|skill:parada]] i [[Uniku|skill:unik]] w jego trakcie rośnie o 5.",
@@ -1189,6 +1397,14 @@
       "kind": "creature",
       "name": "Starożytna Hydra",
       "page": 563,
+      "images": [
+        {
+          "src": "/wiki/images/creature/starozytna_hydra.avif",
+          "page": 563,
+          "width": 490,
+          "height": 599
+        }
+      ],
       "group": "5. Bestie poziomu epickiego",
       "size": "bardzo duża",
       "text": "[[Parada|skill:parada]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Koncentracja|skill:koncentracja]] (2), [[Pływanie|skill:plywanie]] (3)\nKwaśna Krew: kiedy otrzymuje obrażenia, ma 20% szansy na zadanie losowemu przyległemu wrogowi 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń [rośnie o +10 za każdy przyległy cel].",
@@ -1238,6 +1454,14 @@
       "kind": "creature",
       "name": "Dorosły Diabłozaur",
       "page": 563,
+      "images": [
+        {
+          "src": "/wiki/images/creature/dorosly_diablozaur.avif",
+          "page": 563,
+          "width": 499,
+          "height": 621
+        }
+      ],
       "group": "5. Bestie poziomu epickiego",
       "size": "bardzo duża",
       "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (2), [[Koncentracja|skill:koncentracja]] (2), [[Pływanie|skill:plywanie]] (2), Sztuka Przetrwania (3) [100%]",

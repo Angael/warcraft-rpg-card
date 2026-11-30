@@ -72,6 +72,14 @@ Manual links win over auto-links; search and previews see only the visible text 
 - For alternative recipes use `recipe.ingredientVariants` in place of `recipe.ingredients`.
   Each inner list contains the full set required for one variant, including any shared ingredients.
 
+## Illustrations
+
+An entry can have an optional `images` array with one `{ "src": "/wiki/images/<kind>/<slug>.avif",
+"page": 21 }` object per illustration, in PDF reading order. `page` records the illustration's
+1-based PDF page, which can differ from the entry's first page. Store the files under
+`apps/web/public/wiki/images`. Assign artwork to the existing entry it illustrates and omit
+decorative headings, repeated symbols, and artwork for material outside the wiki.
+
 ## Validation
 `node packages/handbook/scripts/validate.ts` must report 0 errors (it checks word coverage per page,
 so moved text must still exist somewhere in the entry's fields/rows/quest).

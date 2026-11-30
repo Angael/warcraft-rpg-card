@@ -33,7 +33,7 @@ import {
 import { EntryLink, EntryThumb } from "../components/Entry";
 import { Highlighted } from "../components/Highlighted";
 import { KindIcon, kindGroup } from "../components/KindMarker";
-import { entryImage } from "../lib/alchemyImages";
+import { entryThumbSrc } from "../lib/alchemyImages";
 import { type HandbookIndex, entryTitle } from "../lib/handbook";
 import { KIND_LABELS, entryHref } from "../lib/kinds";
 import { recordRecentEntry } from "../lib/recentEntries";
@@ -273,7 +273,7 @@ export function WikiFinderPage({
             to={rowHref(e)}
             aria-current={wide && selected?.id === e.id ? "page" : undefined}
             leading={
-              entryImage(e) ? <EntryThumb entry={e} size={22} /> : undefined
+              entryThumbSrc(e) ? <EntryThumb entry={e} size={22} /> : undefined
             }
             title={<Highlighted text={entryTitle(hb, e)} query={searchQ} />}
             meta={config.meta(e, hb)}

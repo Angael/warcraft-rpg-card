@@ -8,6 +8,14 @@
       "kind": "rule",
       "name": "Zasady podstawowe",
       "page": 3,
+      "images": [
+        {
+          "src": "/wiki/images/rule/zasady_podstawowe.avif",
+          "page": 3,
+          "width": 1260,
+          "height": 905
+        }
+      ],
       "text": "Zasada 1. Mistrz Gry ma zawsze rację [Chyba, że jej nie ma, wtedy go zapytaj]. Zasada 2. Nie przekrzykujemy się na sesjach, zwłaszcza tych przez serwer na Discordzie. To niemiłe. Zasada 3. W trakcie walki, w interesie gracza jest przypomnieć Mistrzowi Gry jaki efekt dokładnie ma dana zdolność, by nie zaistniały nieporozumienia. [Może nie za każdym użyciem w walce, ale wiadomo – GM też człowiek, zapomnieć może]."
     },
     {
@@ -161,6 +169,14 @@
       "kind": "rule",
       "name": "Mechaniki gry",
       "page": 7,
+      "images": [
+        {
+          "src": "/wiki/images/rule/mechaniki_gry.avif",
+          "page": 7,
+          "width": 953,
+          "height": 448
+        }
+      ],
       "text": "Walka rozpoczyna się od ustalenia Inicjatywy (rzut d20 + „Szybkość” postaci). Istoty o największej inicjatywie mają swoją kolejkę przed postaciami o niższej wartości inicjatywy. Każda czynność, którą może wykonać postać ma przypisany typ akcji oraz zajmuje określoną ilość czasu w turze. Każdy ma do dyspozycji 1 turę (zakłada się, że trwa ona ok. 6 sekund), a po jej wykonaniu przychodzi tura kolejnej istoty z kolejki Inicjatywy. Istota nie może wykonać dwóch akcji tego samego typu w czasie jednej tury, z wyjątkiem akcji typu „Ruch” i „Inne”, którą można wykonać nieograniczoną ilość razy, o ile jest to możliwe w danej sytuacji. Akcje darmowe nie liczą się do tego limitu [chyba, że zaznaczono inaczej w opisie].\n\nTypy akcji to:\n\n### Akcje typy „Atak”:\n- Atak podstawowy\n- Szarża\n- Umiejętność bitewna „Sztuki Walki”\n- Zdolności typu „Uderzenie”\n\n### Akcje typu „Strzał”:\n- Strzał podstawowy\n- Zdolności typu „Strzał”\n\n### Akcje typu „Reakcja”:\n- Główne reakcje: Umiejętności „Unik”, „Parada” „Wytrzymałość”, „Koncentracja” (patrz: „Umiejętności bitewne”)\n- Atak okazji\n- Zdolności typu „Reakcja”\n- Blok\n\n### Akcje typu „Użycie zdolności”:\n- Większość zdolności (poza: „uderzenie”, „strzał” lub jeśli zdolność ma zaznaczone inaczej w opisie)\n\n### Akcje typu „Ruch”:\n- Ruch\n- Bieg\n- Zdolności typu „Translokacja”\n- Skok\n\n### Akcje typu „Inne”\n- Użycie Umiejętności Podstawowej lub Bitewnej, nie będącej reakcją\n- Celowanie\n- Skupienie\n- Akcja defensywna\n- Rozbrojenie\n- Użycie Przedmiotu\n- Dobranie/zmiana broni"
     },
     {
@@ -233,6 +249,14 @@
       "kind": "keyword",
       "name": "Tryb Heroiczny",
       "page": 14,
+      "images": [
+        {
+          "src": "/wiki/images/keyword/tryb_heroiczny.avif",
+          "page": 14,
+          "width": 1295,
+          "height": 931
+        }
+      ],
       "parentId": "rule:mechaniki_gry",
       "text": "Walka z potężnym wrogiem? Starcie z obiektem swojej nienawiści? Stawianie ostatniej linii oporu? Jeśli myślisz, że wszelka nadzieja stracona, mylisz się – nie tak łatwo pokonać prawdziwego Bohatera! W dowolnym momencie walki, gracz może zniszczyć 1 Punkt Przeznaczenia, by nagiąć prawa świata ku swojej korzyści. Punkt nie odnowi się na początku kolejnej sesji, jest tracony bezpowrotnie. W pierwszej kolejności, wykorzystywane są „puste” Punkty Przeznaczenia (to jest użyte już w tej sesji). Oto akcje, dla których można użyć Trybu Heroicznego:\n- Otrzymanie nadliczbowej tury – obowiązuje po zakończeniu tury postaci, podczas której użycie Trybu Heroicznego zostało zadeklarowane. Możliwe zadeklarowanie podczas swojej tury – wtedy postać wykonuje 2 tury pod rząd.\n- Zapewnieniu sukcesu akcji – jeśli jest to akcja ofensywna, staje się niemożliwa do uniknięcia / zablokowania przy użyciu „Parady” lub „bloku”. Sukces akcji jest uznawany jako krytyczny.\n- Przywrócenie połowy maksymalnej wartości Życia – możliwe nawet, jeśli postać jest nieprzytomna.\n- Anulowanie otrzymanych obrażeń – należy określić od razu po zakończeniu tury istoty, która zadała obrażenia.\n- Zwiększenie zadanych obrażeń do 150% - mnoży się z wartością trafienia krytycznego, jeśli takie miało miejsce, jak również innymi modyfikatorami.\n\nTryb Heroiczny nie może być wykorzystany w walce przeciwko innemu graczowi (chyba, że ze względu na szczególne okoliczności Mistrz Gry zezwoli na to). Możliwe jest wykorzystanie wielu akcji Trybu Heroicznego na raz / pod rząd."
     },

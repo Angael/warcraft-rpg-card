@@ -15,6 +15,14 @@
       "kind": "class",
       "name": "Wojownik",
       "page": 51,
+      "images": [
+        {
+          "src": "/wiki/images/class/wojownik.avif",
+          "page": 51,
+          "width": 609,
+          "height": 442
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- miecz dwuręczny lub topór jednoręczny + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 3x Oszczep lub 5x Topór do rzucania\n- prowiant na 5 dni\n\nZdolności:\n- „Gniew” (pasywna)\n- „Heroiczny Cios” (aktywna)\n- „Triumf” (pasywna)\n\nUmiejętności podstawowe: [[Atletyka|skill:atletyka]] (1 i 2), [[Zastraszanie & Przesłuchiwanie|skill:zastraszanie_przesluchiwanie]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Parada|skill:parada]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Sztuki Walki|skill:sztuki_walki]] (1)\n\nUmiejętności zaawansowane:\n\n[[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1 i 2)",
       "fields": {
         "Dostępny typ pancerza": "tkanina, skóra, lekki i płytowy",
@@ -26,6 +34,14 @@
       "kind": "class",
       "name": "Paladyn",
       "page": 51,
+      "images": [
+        {
+          "src": "/wiki/images/class/paladyn.avif",
+          "page": 51,
+          "width": 604,
+          "height": 496
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- miecz dwuręczny lub maczuga jednoręczna + tarcza (15% blok)\n- kolczuga [lekki pancerz, tułów]\n- 5x Bandaż\n- prowiant na 4 dni\n\nZdolności:\n- „Święte Światło” (aktywna) lub „Cios Krzyżowca” (aktywna)\n\nUmiejętności podstawowe: [[Przekonywanie & Dyplomacja|skill:przekonywanie_dyplomacja]] (1), [[Jeździectwo|skill:jezdziectwo]] (1), [[Pierwsza Pomoc & Medycyna|skill:pierwsza_pomoc_medycyna]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Wyczucie Aury|skill:wyczucie_aury]] (1), [[Parada|skill:parada]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1), [[Sztuka Magiczna|skill:sztuka_magiczna]] (1)",
       "fields": {
         "Dostępny typ pancerza": "tkanina, skóra, lekki i płytowy",
@@ -37,6 +53,14 @@
       "kind": "class",
       "name": "Łowca",
       "page": 52,
+      "images": [
+        {
+          "src": "/wiki/images/class/lowca.avif",
+          "page": 52,
+          "width": 595,
+          "height": 417
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- Dzida dwuręczna lub łuk + 40 strzał\n- 1x Lina (20 metrów)\n- 5x Pochodnia\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nZdolności:\n- „Duchowy Strzał” (aktywna) lub „Cios Mangusty” (aktywna)\n- „Zwierzęcy Towarzysz” (pasywna)\n\nUmiejętności podstawowe: [[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1 i 2), [[Akrobatyka|skill:akrobatyka]] (1), [[Pierwsza Pomoc|skill:pierwsza_pomoc_medycyna]] (1), [[Pływanie|skill:plywanie]] (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\n[[Unik|skill:unik]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1 i 2) lub [[Mistrzostwo Broni Strzeleckiej|skill:mistrzostwo_broni_strzeleckiej]] (1 i 2)",
       "fields": {
         "Dostępny typ pancerza": "tkanina, skóra, lekki",
@@ -48,6 +72,14 @@
       "kind": "class",
       "name": "Łotr",
       "page": 52,
+      "images": [
+        {
+          "src": "/wiki/images/class/lotr.avif",
+          "page": 52,
+          "width": 571,
+          "height": 464
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- 2x sztylet lub miecz dwuręczny lub sztylet + kusza jednoręczna + 30 bełtów\n- 1x Wytrych\n- 1x Lina (20 metrów)\n- prowiant na 4 dni\n\nZdolności:\n- brak\n\nUmiejętności podstawowe: [[Przeszukiwanie|skill:przeszukiwanie]] (1), [[Otwieranie Zamków|skill:otwieranie_zamkow]] (1), [[Kuglarstwo|skill:kuglarstwo]] (1), +5 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Ukrycie|skill:ukrycie]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Unik|skill:unik]] (1), [[Parada|skill:parada]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1) lub [[Mistrzostwo Broni Strzeleckiej|skill:mistrzostwo_broni_strzeleckiej]] (1) lub [[Sztuka Magiczna|skill:sztuka_magiczna]] (1)",
       "fields": {
         "Dostępny typ pancerza": "tkanina, skóra",
@@ -59,6 +91,14 @@
       "kind": "class",
       "name": "Kapłan",
       "page": 53,
+      "images": [
+        {
+          "src": "/wiki/images/class/kaplan.avif",
+          "page": 53,
+          "width": 612,
+          "height": 459
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- Kostur\n- Święty wisiorek [naszyjnik] (+3 losowa cecha, 0,25 j.)\n- 4x Pochodnia\n- prowiant na 4 dni\n\nZdolności:\n- „Uzdrowienie” (aktywna) lub „Uderzenie Umysłu” (aktywna)\n- „Słowo Mocy: Tarcza” (aktywna)\n\nUmiejętności podstawowe: [[Przekonywanie & Dyplomacja|skill:przekonywanie_dyplomacja]] (1), [[Mistycyzm|skill:mistycyzm]] (1), [[Pierwsza Pomoc & Medycyna|skill:pierwsza_pomoc_medycyna]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\n[[Wyczucie Aury|skill:wyczucie_aury]] (1), [[Koncentracja|skill:koncentracja]] (1)\n\nUmiejętności zaawansowane:\n\n[[Sztuka Magiczna|skill:sztuka_magiczna]] (1 i 2)",
       "fields": {
         "Dostępny typ pancerza": "tkanina",
@@ -70,6 +110,14 @@
       "kind": "class",
       "name": "Mnich",
       "page": 53,
+      "images": [
+        {
+          "src": "/wiki/images/class/mnich.avif",
+          "page": 53,
+          "width": 589,
+          "height": 487
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- Broń drzewcowa dwuręczna\n- napierśnik [skóra, tułów]\n- nogawice [skóra, nogi]\n- 1x Krzesiwo\n- prowiant na 5 dni\n\nZdolności:\n- „Cios „Gasimy Światło”” (aktywna) lub „Detoks” (aktywna) lub „Ognista Pięść” (aktywna)\n\nUmiejętności podstawowe: [[Atletyka|skill:atletyka]] (1), [[Pierwsza Pomoc & Medycyna|skill:pierwsza_pomoc_medycyna]] (1), [[Akrobatyka|skill:akrobatyka]] (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Wyczucie Aury|skill:wyczucie_aury]] (1), [[Koncentracja|skill:koncentracja]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Sztuki Walki|skill:sztuki_walki]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1), [[Sztuka Magiczna|skill:sztuka_magiczna]] (1)",
       "fields": {
         "Dostępny typ pancerza": "tkanina, skóra",
@@ -81,6 +129,14 @@
       "kind": "class",
       "name": "Druid",
       "page": 54,
+      "images": [
+        {
+          "src": "/wiki/images/class/druid.avif",
+          "page": 54,
+          "width": 589,
+          "height": 436
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- Kostur\n- Znak lasu [talizman] (+2 losowej statystyki, +2 losowej statystyki, 0,25 j.)\n- 1x Krzesiwo\n- prowiant na 6 dni\n\nZdolności:\n- „Orzeźwienie” (aktywna)\n\nUmiejętności podstawowe: [[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\n[[Ukrycie|skill:ukrycie]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Unik|skill:unik]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1), [[Sztuka Magiczna|skill:sztuka_magiczna]] (1)",
       "fields": {
         "Dostępny typ pancerza": "tkanina, skóra",
@@ -92,6 +148,14 @@
       "kind": "class",
       "name": "Szaman",
       "page": 54,
+      "images": [
+        {
+          "src": "/wiki/images/class/szaman.avif",
+          "page": 54,
+          "width": 572,
+          "height": 443
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- Maczuga dwuręczna lub Topór jednoręczny + Talizman wody [talizman] (+1 Energii, 0,25 j.),\n- Napierśnik [lekki, tułów]\n- prowiant na 5 dni\n\nZdolności:\n- „Pocisk Błyskawic” (aktywna)\n- „Moc Duchów” (pasywna)\n\nUmiejętności podstawowe: [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), [[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1), [[Mistycyzm|skill:mistycyzm]] (1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Unik|skill:unik]] (1), [[Parada|skill:parada]] (1), [[Wyczucie Aury|skill:wyczucie_aury]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1), [[Sztuka Magiczna|skill:sztuka_magiczna]] (1)",
       "fields": {
         "Dostępny typ pancerza": "tkanina, skóra, lekki",
@@ -103,6 +167,14 @@
       "kind": "class",
       "name": "Czarnoksiężnik",
       "page": 55,
+      "images": [
+        {
+          "src": "/wiki/images/class/czarnoksieznik.avif",
+          "page": 55,
+          "width": 615,
+          "height": 499
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- Kostur\n- Serce Impa [talizman] (+2 Życia, +2 losowej statystyki, 0,25 j.)\n- Fiolka z krwią Eredara [zużywalne, 0,25 j.] (zwiększa szansę na sukces twoich zdolności o 20 i ich obrażenia o 2 na 5 tur)\n- prowiant na 4 dni\n\nZdolności:\n- „Pocisk Chaosu” (aktywna) lub „Demoniczny Pocisk” (aktywna)\n\nUmiejętności podstawowe: [[Mistycyzm|skill:mistycyzm]] (1), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), [[Blefowanie|skill:blefowanie]](1), +3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne: [[Wyczucie Aury|skill:wyczucie_aury]] (1), [[Wytrzymałość|skill:wytrzymalosc]] (1), [[Ukrycie|skill:ukrycie]] (1)\n\nUmiejętności zaawansowane:\n\n[[Sztuka Magiczna|skill:sztuka_magiczna]] (1 i 2)",
       "fields": {
         "Dostępny typ pancerza": "tkanina",
@@ -114,6 +186,14 @@
       "kind": "class",
       "name": "Mag",
       "page": 55,
+      "images": [
+        {
+          "src": "/wiki/images/class/mag.avif",
+          "page": 55,
+          "width": 626,
+          "height": 416
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- Kostur\n- 1x Mniejsza Mikstura Energii (0,25 j.)\n- Szata [tkanina, tułów]\n- prowiant na 4 dni\n\nZdolności:\n- „Kula Ognia” (aktywna) lub „Lodowy Pocisk” (aktywna)\n- „Błysk” (aktywna)\n\nUmiejętności podstawowe: [[Mistycyzm|skill:mistycyzm]] (1), [[Przekonywanie & Dyplomacja|skill:przekonywanie_dyplomacja]] (1), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), [[Zbieranie Informacji|skill:zbieranie_informacji]] (1), +2 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\n[[Wyczucie Aury|skill:wyczucie_aury]] (1), [[Koncentracja|skill:koncentracja]] (1)\n\nUmiejętności zaawansowane:\n\n[[Sztuka Magiczna|skill:sztuka_magiczna]] (1 i 2)",
       "fields": {
         "Dostępny typ pancerza": "tkanina",
@@ -125,6 +205,14 @@
       "kind": "class",
       "name": "Majster",
       "page": 56,
+      "images": [
+        {
+          "src": "/wiki/images/class/majster.avif",
+          "page": 56,
+          "width": 598,
+          "height": 472
+        }
+      ],
       "text": "Ekwipunek początkowy:\n- Młot dwuręczny lub broń palna dwuręczna + 30 pocisków wraz z prochem\n- Skórzana Kurtka [skóra, tułów]\n- 8 j. Żótego Prochu\n- Części o wartości 50 srebra\n- prowiant na 4 dni\n\nZdolności:\n- „Zawodowy Inżynier” (pasywna)\n- „Złom” (pasywna/aktywna)\n- „Genialny Strzał” (aktywna) lub „Cios Techniczny” (aktywna)\n\nUmiejętności podstawowe: [[Majsterkowanie|skill:majsterkowanie]] (1 i 2), [[Wiedza o Świecie|skill:wiedza_o_swiecie]] (1), + 3 PU na wybrane umiejętności podstawowe\n\nUmiejętności bitewne:\n\n[[Wytrzymałość|skill:wytrzymalosc]] (1), [[Koncentracja|skill:koncentracja]] (1)\n\nUmiejętności zaawansowane: [[Mistrzostwo Broni Białej|skill:mistrzostwo_broni_bialej]] (1), [[Mistrzostwo Broni Strzeleckiej|skill:mistrzostwo_broni_strzeleckiej]] (1)",
       "fields": {
         "Dostępny typ pancerza": "tkanina, skóra",
@@ -136,6 +224,14 @@
       "kind": "rule",
       "name": "Ścieżki klasowe",
       "page": 57,
+      "images": [
+        {
+          "src": "/wiki/images/rule/sciezki_klasowe.avif",
+          "page": 57,
+          "width": 1260,
+          "height": 1614
+        }
+      ],
       "text": "Wojownik, Paladyn, Łowca, Łotr, Kapłan, Mnich, Druid, Szaman, Czarnoksiężnik, Mag, Majster"
     }
   ]

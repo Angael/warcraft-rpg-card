@@ -8,6 +8,14 @@
       "kind": "supplement",
       "name": "Księgi zaawansowane",
       "page": 399,
+      "images": [
+        {
+          "src": "/wiki/images/supplement/ksiegi_zaawansowane.avif",
+          "page": 399,
+          "width": 1107,
+          "height": 1333
+        }
+      ],
       "text": "Dostęp do poniższych ksiąg jest bazowo ograniczony dla większości klas – należy go najpierw otrzymać z konkretnego bonusu (np. ze ścieżki bądź z rozwiniętej Umiejętności Podstawowej).\n\nCzarna Księga Śmierci Księga Magii Chaosu Księga Tajemnic Alchemicznych Księga Kucharska Księga Kosmosu Wielka Księga Grzybów Księga Zaklinania Księga Tarczownika Księga Pojedynków Księga Dominacji Zakazana Księga Nekromancji Księga Krwi Księga Inskrypcji Księga Paktów Księga Moczarów Księga Zmierzchu Księga Technologii Księga Harpunnika Księga Manewrów Jeździeckich"
     },
     {
@@ -15,6 +23,14 @@
       "kind": "abilitySchool",
       "name": "Czarna Księga Śmierci",
       "page": 400,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/czarna_ksiega_smierci.avif",
+          "page": 400,
+          "width": 320,
+          "height": 276
+        }
+      ],
       "text": ""
     },
     {
@@ -353,7 +369,21 @@
       "circleNotes": {
         "3": "Wykupienie zdolności tego Kręgu nie wymaga posiadania specjalnego Talentu, lecz postać musi znajdować się na poziomie 12 lub wyżej. Bohater otrzymuje dodatkowo 4+1d6 punktów Szaleństwa za każdym razem, gdy wykupuje jedną ze zdolności tego Kręgu za PU."
       },
-      "pageEnd": 408
+      "pageEnd": 408,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/zakazana_ksiega_nekromancji.avif",
+          "page": 406,
+          "width": 364,
+          "height": 367
+        },
+        {
+          "src": "/wiki/images/abilitySchool/zakazana_ksiega_nekromancji_02.avif",
+          "page": 409,
+          "width": 611,
+          "height": 496
+        }
+      ]
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz",
@@ -646,6 +676,14 @@
       "kind": "abilitySchool",
       "name": "Księga Magii Chaosu",
       "page": 410,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_magii_chaosu.avif",
+          "page": 410,
+          "width": 521,
+          "height": 530
+        }
+      ],
       "text": ""
     },
     {
@@ -931,6 +969,20 @@
       "kind": "abilitySchool",
       "name": "Księga Krwi",
       "page": 415,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_krwi.avif",
+          "page": 415,
+          "width": 280,
+          "height": 260
+        },
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_krwi_02.avif",
+          "page": 419,
+          "width": 1108,
+          "height": 646
+        }
+      ],
       "text": ""
     },
     {

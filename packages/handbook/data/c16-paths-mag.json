@@ -8,6 +8,20 @@
       "kind": "classPath",
       "name": "Mag Dalaranu",
       "page": 160,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_mag_dalaranu.avif",
+          "page": 160,
+          "width": 317,
+          "height": 428
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_dalaranu_02.avif",
+          "page": 160,
+          "width": 535,
+          "height": 691
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -206,6 +220,44 @@
       "kind": "classPath",
       "name": "Mag Starszej Drogi",
       "page": 161,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi.avif",
+          "page": 161,
+          "width": 498,
+          "height": 557
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_02.avif",
+          "page": 161,
+          "width": 514,
+          "height": 674
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_03.avif",
+          "page": 161,
+          "width": 1258,
+          "height": 360
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_04.avif",
+          "page": 162,
+          "width": 546,
+          "height": 579
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_05.avif",
+          "page": 162,
+          "width": 576,
+          "height": 474
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_06.avif",
+          "page": 162,
+          "width": 1259,
+          "height": 591
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -413,6 +465,20 @@
       "kind": "classPath",
       "name": "Akolita Kultu Potępionych",
       "page": 163,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_akolita_kultu_potepionych.avif",
+          "page": 163,
+          "width": 256,
+          "height": 256
+        },
+        {
+          "src": "/wiki/images/classPath/mag_akolita_kultu_potepionych_02.avif",
+          "page": 163,
+          "width": 551,
+          "height": 667
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -619,6 +685,20 @@
       "kind": "classPath",
       "name": "Spaczony Mag",
       "page": 164,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_spaczony_mag.avif",
+          "page": 164,
+          "width": 559,
+          "height": 457
+        },
+        {
+          "src": "/wiki/images/classPath/mag_spaczony_mag_02.avif",
+          "page": 164,
+          "width": 567,
+          "height": 699
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -821,6 +901,20 @@
       "kind": "classPath",
       "name": "Dziedzic Tytanów",
       "page": 165,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_dziedzic_tytanow.avif",
+          "page": 165,
+          "width": 577,
+          "height": 608
+        },
+        {
+          "src": "/wiki/images/classPath/mag_dziedzic_tytanow_02.avif",
+          "page": 165,
+          "width": 590,
+          "height": 690
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1062,6 +1156,20 @@
       "kind": "classPath",
       "name": "Magiczne Ostrze",
       "page": 166,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_magiczne_ostrze.avif",
+          "page": 166,
+          "width": 557,
+          "height": 666
+        },
+        {
+          "src": "/wiki/images/classPath/mag_magiczne_ostrze_02.avif",
+          "page": 166,
+          "width": 575,
+          "height": 688
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1254,6 +1362,20 @@
       "kind": "classPath",
       "name": "Alchemik",
       "page": 167,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_alchemik.avif",
+          "page": 167,
+          "width": 610,
+          "height": 381
+        },
+        {
+          "src": "/wiki/images/classPath/mag_alchemik_02.avif",
+          "page": 167,
+          "width": 602,
+          "height": 469
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1497,6 +1619,26 @@
       "kind": "classPath",
       "name": "Technomag",
       "page": 168,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_technomag.avif",
+          "page": 168,
+          "width": 606,
+          "height": 369
+        },
+        {
+          "src": "/wiki/images/classPath/mag_technomag_02.avif",
+          "page": 168,
+          "width": 602,
+          "height": 415
+        },
+        {
+          "src": "/wiki/images/classPath/mag_technomag_03.avif",
+          "page": 168,
+          "width": 605,
+          "height": 451
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1698,6 +1840,26 @@
       "kind": "classPath",
       "name": "Arkaniczny Animator",
       "page": 169,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_arkaniczny_animator.avif",
+          "page": 169,
+          "width": 608,
+          "height": 517
+        },
+        {
+          "src": "/wiki/images/classPath/mag_arkaniczny_animator_02.avif",
+          "page": 169,
+          "width": 592,
+          "height": 623
+        },
+        {
+          "src": "/wiki/images/classPath/mag_arkaniczny_animator_03.avif",
+          "page": 169,
+          "width": 524,
+          "height": 499
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1856,6 +2018,20 @@
       "kind": "classPath",
       "name": "Zaklinacz Bojowy",
       "page": 170,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_zaklinacz_bojowy.avif",
+          "page": 170,
+          "width": 610,
+          "height": 506
+        },
+        {
+          "src": "/wiki/images/classPath/mag_zaklinacz_bojowy_02.avif",
+          "page": 170,
+          "width": 515,
+          "height": 447
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -2112,6 +2288,20 @@
       "kind": "classPath",
       "name": "Piromanta",
       "page": 171,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_piromanta.avif",
+          "page": 171,
+          "width": 483,
+          "height": 566
+        },
+        {
+          "src": "/wiki/images/classPath/mag_piromanta_02.avif",
+          "page": 171,
+          "width": 571,
+          "height": 740
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -2315,6 +2505,26 @@
       "kind": "classPath",
       "name": "Wędrujący w czasie",
       "page": 172,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_wedrujacy_w_czasie.avif",
+          "page": 172,
+          "width": 504,
+          "height": 484
+        },
+        {
+          "src": "/wiki/images/classPath/mag_wedrujacy_w_czasie_02.avif",
+          "page": 172,
+          "width": 551,
+          "height": 423
+        },
+        {
+          "src": "/wiki/images/classPath/mag_wedrujacy_w_czasie_03.avif",
+          "page": 172,
+          "width": 1179,
+          "height": 375
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
