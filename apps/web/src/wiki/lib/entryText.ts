@@ -6,7 +6,12 @@
  * Use in: wiki entry renderers and quick-find previews.
  * Keep out: rules logic and DOM code.
  */
-import type { HandbookEntry, LabeledFields, RecipeEntry } from "@wrpg/handbook";
+import {
+  type HandbookEntry,
+  type LabeledFields,
+  type RecipeEntry,
+  stripLinks,
+} from "@wrpg/handbook";
 
 /** Each list is a complete set of ingredients for one way to make the recipe. */
 export function recipeIngredientLists(recipe: RecipeEntry): string[][] {
@@ -247,11 +252,14 @@ export function bodyText(e: HandbookEntry): string {
   return capitalizeFirst(t.replace(/\n{3,}/g, "\n\n").trim());
 }
 
-/** "BRONIE DWURĘCZNE\n…" — the heading repeated as the first line of old-format text. */
+/**
+ * "BRONIE DWURĘCZNE\n…" — the heading repeated as the first line of old-format text. Also a one-line
+ * path option whose text is its name plus wiki links ("+2 [[Energii|keyword:energia]]").
+ */
 function dropLeadingName(t: string, name: string): string {
   const nl = t.search(/\n/);
   const first = nl < 0 ? t : t.slice(0, nl);
-  return fold(first.replace(/^#+\s*/, "")) === fold(name)
+  return fold(stripLinks(first).replace(/^#+\s*/, "")) === fold(name)
     ? t.slice(first.length)
     : t;
 }

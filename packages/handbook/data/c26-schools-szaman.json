@@ -173,7 +173,7 @@
       "name": "Zły urok",
       "page": 331,
       "parentId": "abilitySchool:harmonia_zywiolow",
-      "text": "Zamienia cel w żabę o rozmiarze odpowiadającym przemienionej istocie. Przemieniony cel może się jedynie przemieszczać z prędkością [2/-/5]. Może używać reakcji, jednak ma szansę na ich sukces zmniejszoną o 20. Nie może wykonywać akcji ofensywnych, używać zdolności czy mówić. Może wykonywać interakcje z przedmiotami, o ile nie wymagają one chwytnych dłoni. Otrzymanie obrażeń przez cel zniesie efekt przemiany. W momencie rzucenia zdolności i na koniec każdej swojej tury, cel wykonuje rzut na „Koncentrację”. Jeśli powiedzie, efekty zaklęcia zostają zniesione. Zaklęcie to działa dużo skutecznej na prostaczków (brana jest pod uwagę różnica INT rzucającego i celu, jak również poziom celu). Poniższa tabelka przedstawia zmienne i ich wpływ: INT (celu) INT(rzucającego)\n\nEfekt\n\nMaksymalne Życie (celu) poziom (rzucającego)\n\nEfekt\n\n≥2\n\nBrak modyfikatorów do rzutu na „Koncentrację”\n\n≥ 15\n\nCel rzuca na „Koncentrację” 2 razy i wybiera lepszy wynik\n\n> 0,5 i < 2\n\nCel zyskuje karę do rzutu na „Koncentrację” o wartości -10\n\n> 3 i < 15\n\nCel wykonuje pojedynczy rzut na „Koncentrację”\n\n≤ 0,5\n\nCel zyskuje karę do rzutu na „Koncentrację” o wartości -20\n\n≤3\n\nCel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik\n\nJeśli zdolność użyta została poza walką na celu niespodziewającym się tego, cel wykonuje jedynie rzut wstępny na „Koncentrację”, a następnie powtarza rzut jedynie co minutę (zamiast co turę). Przez cel niespodziewający się rozumiemy taki, który nie ma obecnie powodów do niepokoju o swój dobrostan –przykładowo będzie to strażnik stojący spokojnie na nocnej warcie, ale nie gwardzista wyczekujący intruzów w czasie oblężenia.",
+      "text": "Zamienia cel w żabę o rozmiarze odpowiadającym przemienionej istocie. Przemieniony cel może się jedynie przemieszczać z prędkością [2/-/5]. Może używać reakcji, jednak ma szansę na ich sukces zmniejszoną o 20. Nie może wykonywać akcji ofensywnych, używać zdolności czy mówić. Może wykonywać interakcje z przedmiotami, o ile nie wymagają one chwytnych dłoni. Otrzymanie obrażeń przez cel zniesie efekt przemiany. W momencie rzucenia zdolności i na koniec każdej swojej tury, cel wykonuje rzut na „Koncentrację”. Jeśli powiedzie, efekty zaklęcia zostają zniesione. Zaklęcie to działa dużo skutecznej na prostaczków (brana jest pod uwagę różnica INT rzucającego i celu, jak również poziom celu). Poniższa tabelka przedstawia zmienne i ich wpływ:\n\nJeśli zdolność użyta została poza walką na celu niespodziewającym się tego, cel wykonuje jedynie rzut wstępny na „Koncentrację”, a następnie powtarza rzut jedynie co minutę (zamiast co turę). Przez cel niespodziewający się rozumiemy taki, który nie ma obecnie powodów do niepokoju o swój dobrostan –przykładowo będzie to strażnik stojący spokojnie na nocnej warcie, ale nie gwardzista wyczekujący intruzów w czasie oblężenia.",
       "circle": 2,
       "activation": "aktywna",
       "fields": {
@@ -184,6 +184,58 @@
         "Czas działania": "2+1/10 INT minut",
         "Szansa": "UM"
       }
+    },
+    {
+      "id": "table:zly_urok_int",
+      "kind": "table",
+      "name": "Zły urok – INT (celu) / INT (rzucającego)",
+      "page": 331,
+      "parentId": "ability:harmonia_zywiolow:zly_urok",
+      "text": "",
+      "columns": [
+        "INT (celu) / INT(rzucającego)",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "≥2",
+          "Brak modyfikatorów do rzutu na „Koncentrację”"
+        ],
+        [
+          "> 0,5 i < 2",
+          "Cel zyskuje karę do rzutu na „Koncentrację” o wartości -10"
+        ],
+        [
+          "≤ 0,5",
+          "Cel zyskuje karę do rzutu na „Koncentrację” o wartości -20"
+        ]
+      ]
+    },
+    {
+      "id": "table:zly_urok_zycie",
+      "kind": "table",
+      "name": "Zły urok – Maksymalne Życie (celu) / poziom (rzucającego)",
+      "page": 331,
+      "parentId": "ability:harmonia_zywiolow:zly_urok",
+      "text": "",
+      "columns": [
+        "Maksymalne Życie (celu) / poziom (rzucającego)",
+        "Efekt"
+      ],
+      "rows": [
+        [
+          "≥ 15",
+          "Cel rzuca na „Koncentrację” 2 razy i wybiera lepszy wynik"
+        ],
+        [
+          "> 3 i < 15",
+          "Cel wykonuje pojedynczy rzut na „Koncentrację”"
+        ],
+        [
+          "≤3",
+          "Cel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik"
+        ]
+      ]
     },
     {
       "id": "ability:harmonia_zywiolow:pierwotne_wyladowanie",

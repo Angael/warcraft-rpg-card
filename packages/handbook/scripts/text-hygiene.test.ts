@@ -48,7 +48,8 @@ type Rule =
   | "stat-block-leak"
   | "creature-stats-in-text"
   | "incomplete-core-stats"
-  | "truncated-range";
+  | "truncated-range"
+  | "detached-list-markers";
 
 const EXCEPTIONS: Partial<Record<string, Partial<Record<Rule, string>>>> = {
   "recipe:suplement_magicznych_wynalazkow:arkano_amplifikator_m4n4": {
@@ -220,6 +221,9 @@ function violations(e: HandbookEntry): Rule[] {
   }
   if (e.kind === "race" && !text.trim()) out.push("empty-race");
   if (texts.some(hasStatBlockLeak)) out.push("stat-block-leak");
+  // "…efektów: 1.\n\n2. 3. 4. 5.\n\nOpis…": list numbers extracted apart from their items.
+  if (texts.some((t) => /(?:^|\n)(?:\d+\.[ \t]*){2,}(?:\n|$)/.test(t)))
+    out.push("detached-list-markers");
   if (e.kind === "creature") {
     if (CREATURE_STAT_LINE.test(text)) out.push("creature-stats-in-text");
     const core = CORE_STATS.filter((k) => e.stats?.[k] !== undefined);
@@ -312,6 +316,16 @@ test("stat table leftovers and creature stat blocks in text are reported", () =>
   assert.ok(
     !creature("- Cecha za 1d4 obrażeń.\n- Ma +10 do INT.").includes(
       "stat-block-leak",
+    ),
+  );
+  assert.ok(
+    creature("Wybierz: 1.\n\n2. 3. 4.\n\nOpis.").includes(
+      "detached-list-markers",
+    ),
+  );
+  assert.ok(
+    !creature("Wybierz:\n1. Pierwsza.\n2. Druga.").includes(
+      "detached-list-markers",
     ),
   );
   assert.ok(
