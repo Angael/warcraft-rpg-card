@@ -265,8 +265,13 @@
   flex-shrink: 0;
   width: 1px;
   height: 20px;
-  margin: 0 6px;
+  /* auto pushes separator + handbook link to the right edge when the row has room; collapses to 0 when the tabs fill it. */
+  margin: 0 6px 0 auto;
   background: rgba(111, 79, 52, 0.22);
+}
+
+.nav > .navLink:only-child {
+  margin-left: auto;
 }
 
 .search {
