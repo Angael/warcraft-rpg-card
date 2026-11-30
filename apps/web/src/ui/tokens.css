@@ -136,6 +136,7 @@
   --bg-hover: rgba(111, 79, 52, 0.06);
   --bg-solid: #fffaf0; /* flat fallback of the float/panel gradients (arrows, sticky headers) */
   --bg-backdrop: rgba(45, 36, 24, 0.38); /* dim behind sheets/modals */
+  --bg-lightbox: rgba(20, 14, 8, 0.9); /* near-black behind enlarged pictures */
 
   /* Lines */
   --border: rgba(111, 79, 52, 0.16);

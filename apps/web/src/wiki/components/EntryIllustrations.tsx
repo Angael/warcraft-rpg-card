@@ -1,133 +1,119 @@
-import { Dialog, IconButton, PlainButton } from "@/ui";
 /**
- * Why: shows the artwork extracted from the source handbook (`entry.images`) as a framed plate:
- * one large illustration, a thumbnail strip when the entry has several, and a full-size lightbox.
- * Use in: wiki entry page infobox, finder detail pane, table pages. Lists use `EntryThumb` instead.
+ * Why: shows the artwork extracted from the source handbook (`entry.images`): every illustration at once as
+ * a justified mosaic (natural aspect ratios, full width), opening a full-screen lightbox on click.
+ * A lone, non-panoramic illustration is instead the entry's header portrait (`EntryPortrait`).
+ * Use in: wiki entry page and finder pane (band under the header / header portrait), table side column.
+ * Lists use `EntryThumb` instead.
  * Keep out: alchemy icons (`alchemyImages.ts`) — those are sheet assets, not handbook art.
  */
+import { ImageMosaic, Lightbox, PlainButton, cx } from "@/ui";
 import type { HandbookImage } from "@wrpg/handbook";
-import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Maximize2 } from "lucide-react";
+import { useState } from "react";
 import s from "./EntryIllustrations.module.css";
+
+/** Row heights per placement: a hero band under the title, a pane, or a narrow side column. */
+const SIZES = {
+  band: { minHeight: 170, maxHeight: 260 },
+  pane: { minHeight: 150, maxHeight: 210 },
+  aside: { minHeight: 110, maxHeight: 360 },
+} as const;
+
+/**
+ * The lone, non-panoramic illustration that becomes the header portrait beside the title; undefined when
+ * the entry has several images or a wide banner (those get the full-width band instead).
+ */
+export function portraitImage(
+  images: readonly HandbookImage[] | undefined,
+): HandbookImage | undefined {
+  const only = images?.length === 1 ? images[0] : undefined;
+  return only && only.width / only.height < 1.6 ? only : undefined;
+}
 
 export function EntryIllustrations({
   images,
   name,
-  compact,
+  placement = "band",
   className,
 }: {
   images: readonly HandbookImage[];
   /** Entry title: alt text and lightbox title. */
   name: string;
-  /** Lower plate (finder pane, narrow contexts). */
-  compact?: boolean;
+  placement?: keyof typeof SIZES;
   className?: string;
 }) {
-  const [index, setIndex] = useState(0);
-  const [open, setOpen] = useState(false);
-  // A new entry (same component instance under a route change) starts at its first image.
-  const first = images[0]?.src;
-  useEffect(() => {
-    if (first) setIndex(0);
-  }, [first]);
-  // Arrow keys page through the lightbox, mirroring its prev/next buttons.
-  useEffect(() => {
-    if (!open || images.length < 2) return;
-    const onKey = (e: KeyboardEvent) => {
-      const d = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
-      if (d) setIndex((i) => (i + d + images.length) % images.length);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, images.length]);
-  const current = images[Math.min(index, images.length - 1)];
-  if (!current) return null;
-  const many = images.length > 1;
-  const alt = (i: number) => (many ? `${name} — ilustracja ${i + 1}` : name);
-  const step = (d: number) =>
-    setIndex((i) => (i + d + images.length) % images.length);
-
+  const [open, setOpen] = useState<number | null>(null);
+  if (!images.length) return null;
+  const items = lightboxItems(images, name);
   return (
-    <figure
-      className={[s.figure, compact && s.compact, className]
-        .filter(Boolean)
-        .join(" ")}
-    >
+    <>
+      <ImageMosaic
+        images={items}
+        onOpen={setOpen}
+        openLabel={(img) => `Powiększ: ${img.alt}`}
+        className={className}
+        {...SIZES[placement]}
+      />
+      <Lightbox
+        images={items}
+        index={open ?? 0}
+        onIndexChange={setOpen}
+        opened={open !== null}
+        onClose={() => setOpen(null)}
+        title={name}
+      />
+    </>
+  );
+}
+
+function lightboxItems(images: readonly HandbookImage[], name: string) {
+  const many = images.length > 1;
+  return images.map((img, i) => ({
+    ...img,
+    alt: many ? `${name} — ilustracja ${i + 1}` : name,
+    caption: `Podręcznik, s. ${img.page}`,
+  }));
+}
+
+/** The entry's only illustration, large, in place of the kind icon in the title row; opens the lightbox. */
+export function EntryPortrait({
+  image,
+  name,
+  className,
+}: {
+  image: HandbookImage;
+  name: string;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const items = lightboxItems([image], name);
+  return (
+    <>
       <PlainButton
-        className={s.plate}
+        className={cx(s.portrait, className)}
+        style={{ aspectRatio: `${image.width} / ${image.height}` }}
         onClick={() => setOpen(true)}
-        aria-label={`Powiększ: ${alt(index)}`}
+        aria-label={`Powiększ: ${name}`}
       >
         <img
-          key={current.src}
-          src={current.src}
-          width={current.width}
-          height={current.height}
-          alt={alt(index)}
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt=""
           decoding="async"
-          className={s.image}
         />
         <span className={s.zoom} aria-hidden>
-          <Maximize2 size={14} />
+          <Maximize2 size={13} />
         </span>
       </PlainButton>
-      {many ? (
-        <fieldset className={s.strip} aria-label="Ilustracje">
-          {images.map((img, i) => (
-            <PlainButton
-              key={img.src}
-              className={s.thumb}
-              aria-pressed={i === index}
-              aria-label={alt(i)}
-              onClick={() => setIndex(i)}
-            >
-              <img src={img.src} alt="" loading="lazy" decoding="async" />
-            </PlainButton>
-          ))}
-        </fieldset>
-      ) : null}
-      <figcaption className={s.caption}>
-        {many ? (
-          <span>
-            {index + 1} / {images.length}
-          </span>
-        ) : null}
-        <span>Podręcznik, s. {current.page}</span>
-      </figcaption>
-      <Dialog
+      <Lightbox
+        images={items}
+        index={0}
+        onIndexChange={() => {}}
         opened={open}
         onClose={() => setOpen(false)}
         title={name}
-        size="lg"
-        headerAside={
-          many ? (
-            <span className={s.counter}>
-              {index + 1} / {images.length}
-            </span>
-          ) : null
-        }
-      >
-        <div className={s.lightbox}>
-          {many ? (
-            <IconButton tooltip="Poprzednia" onClick={() => step(-1)}>
-              <ChevronLeft size={20} />
-            </IconButton>
-          ) : null}
-          <img
-            key={current.src}
-            src={current.src}
-            width={current.width}
-            height={current.height}
-            alt={alt(index)}
-            className={s.full}
-          />
-          {many ? (
-            <IconButton tooltip="Następna" onClick={() => step(1)}>
-              <ChevronRight size={20} />
-            </IconButton>
-          ) : null}
-        </div>
-      </Dialog>
-    </figure>
+      />
+    </>
   );
 }

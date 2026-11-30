@@ -41,7 +41,11 @@ import {
   hasOwnContent,
   recipeIngredientsTitle,
 } from "../components/Entry";
-import { EntryIllustrations } from "../components/EntryIllustrations";
+import {
+  EntryIllustrations,
+  EntryPortrait,
+  portraitImage,
+} from "../components/EntryIllustrations";
 import { KindIcon, kindGroup } from "../components/KindMarker";
 import { alchemyKey, entryImage, parseIngredient } from "../lib/alchemyImages";
 import { entryMetaLine, snippet } from "../lib/entryMeta";
@@ -588,13 +592,7 @@ function Infobox({
   const levels = entry.kind === "classPath" ? levelsOf(hb, entry.id) : [];
   return (
     <Card padding="md" className={s.infobox}>
-      {entry.images?.length ? (
-        <EntryIllustrations
-          images={entry.images}
-          name={entryTitle(hb, entry)}
-          compact={inPane}
-        />
-      ) : image ? (
+      {image ? (
         <div className={s.infoImage}>
           <EntryThumb entry={entry} size={72} />
         </div>
@@ -863,6 +861,9 @@ export function WikiEntryPage() {
     crumbs.ancestors.map((c) => entryTitle(hb, c)),
   );
   const quest = questOf(entry);
+  // Tables keep their art in the side column.
+  const portrait =
+    entry.kind === "table" ? undefined : portraitImage(entry.images);
   const itemTable =
     entry.kind === "item" && entry.parentId
       ? hb.byId.get(entry.parentId)
@@ -890,7 +891,13 @@ export function WikiEntryPage() {
           ]}
         />
         <div className={s.titleRow}>
-          {entryImage(entry) ? (
+          {portrait ? (
+            <EntryPortrait
+              key={entry.id}
+              image={portrait}
+              name={entryTitle(hb, entry)}
+            />
+          ) : entryImage(entry) ? (
             <EntryThumb entry={entry} size={48} className={s.titleThumb} />
           ) : (
             <KindIcon kind={entry.kind} size={22} className={s.titleIcon} />
@@ -936,6 +943,13 @@ export function WikiEntryPage() {
             ) : null}
           </div>
         </div>
+        {entry.kind !== "table" && entry.images?.length && !portrait ? (
+          <EntryIllustrations
+            images={entry.images}
+            name={entryTitle(hb, entry)}
+            className={s.headArt}
+          />
+        ) : null}
       </header>
 
       {entry.kind === "table" && entry.rows.length ? (
@@ -999,6 +1013,7 @@ export function WikiEntryPage() {
           <EntryIllustrations
             images={entry.images}
             name={entryTitle(hb, entry)}
+            placement="aside"
           />
         ) : null}
         <SideLinks hb={hb} entry={entry} />
@@ -1024,6 +1039,7 @@ export function EntryPane({
     entry,
     parent ? [entryTitle(hb, parent)] : [],
   );
+  const portrait = portraitImage(entry.images);
   return (
     <article
       className={s.pane}
@@ -1032,7 +1048,13 @@ export function EntryPane({
     >
       <header className={s.paneHead}>
         <div className={s.titleRow}>
-          {entryImage(entry) ? (
+          {portrait ? (
+            <EntryPortrait
+              key={entry.id}
+              image={portrait}
+              name={entryTitle(hb, entry)}
+            />
+          ) : entryImage(entry) ? (
             <EntryThumb entry={entry} size={48} className={s.titleThumb} />
           ) : (
             <KindIcon kind={entry.kind} size={22} className={s.titleIcon} />
@@ -1058,24 +1080,23 @@ export function EntryPane({
           </span>
         </div>
       </header>
+      {entry.images?.length && !portrait ? (
+        <EntryIllustrations
+          key={entry.id}
+          images={entry.images}
+          name={entryTitle(hb, entry)}
+          placement="pane"
+        />
+      ) : null}
       {entry.kind === "table" ? (
         // Like the entry page: the table itself instead of an infobox (its row count is in the finder row).
-        <>
-          {entry.images?.length ? (
-            <EntryIllustrations
-              images={entry.images}
-              name={entryTitle(hb, entry)}
-              compact
-            />
-          ) : null}
-          {entry.rows.length ? (
-            <TableView
-              columns={entry.columns}
-              rows={entry.rows}
-              tableId={entry.id}
-            />
-          ) : null}
-        </>
+        entry.rows.length ? (
+          <TableView
+            columns={entry.columns}
+            rows={entry.rows}
+            tableId={entry.id}
+          />
+        ) : null
       ) : (
         <Infobox hb={hb} entry={entry} inPane />
       )}

@@ -267,6 +267,10 @@
   grid-area: head;
   min-width: 0;
 }
+/* Handbook art band under the title (several illustrations or a panorama). */
+.headArt {
+  margin-top: 18px;
+}
 .entryWide {
   grid-area: wide;
   min-width: 0;

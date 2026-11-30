@@ -13,3 +13,5 @@ export * from "./composites/Finder";
 export * from "./composites/LegendInputGrid";
 export * from "./composites/Stat";
 export * from "./composites/UiTile";
+export * from "./composites/ImageMosaic";
+export * from "./composites/Lightbox";
