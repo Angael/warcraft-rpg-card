@@ -99,6 +99,7 @@
       "text": "Sztuka Przetrwania (3) [40%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] [1], [[Pływanie|skill:plywanie]] (1) [30%]",
       "stats": {
         "WS": "22",
+        "BS": "-",
         "STR": "20",
         "AGY": "30",
         "STA": "20",
@@ -199,6 +200,7 @@
       "text": "Sztuka Przetrwania (1) [35%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Koncentracja|skill:koncentracja]] (1), [[Pływanie|skill:plywanie]] (1) [35%]",
       "stats": {
         "WS": "26",
+        "BS": "-",
         "STR": "30",
         "AGY": "25",
         "STA": "25",
@@ -251,6 +253,7 @@
       "text": "Sztuka Przetrwania (3) [40%], [[Ukrycie|skill:ukrycie]] [1], [[Pływanie|skill:plywanie]] (1) [30%], [[Parada|skill:parada]] (1)",
       "stats": {
         "WS": "26",
+        "BS": "-",
         "STR": "20",
         "AGY": "25",
         "STA": "25",
@@ -303,6 +306,7 @@
       "text": "Sztuka Przetrwania (3) [50%], [[Parada|skill:parada]] (1), [[Ukrycie|skill:ukrycie]] (2)",
       "stats": {
         "WS": "30",
+        "BS": "-",
         "STR": "20",
         "AGY": "30",
         "STA": "30",
@@ -350,6 +354,7 @@
       "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (2), [[Ukrycie|skill:ukrycie]] (2), [[Unik|skill:unik]] (2), [[Pływanie|skill:plywanie]] (2) [65%], Sztuka Przetrwania (3), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (3) [35%|50%]",
       "stats": {
         "WS": "30",
+        "BS": "-",
         "STR": "15",
         "AGY": "30",
         "STA": "25",
@@ -477,6 +482,7 @@
       "text": "Sztuka Przetrwania (1) [30%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Parada|skill:parada]] (1), [[Pływanie|skill:plywanie]] (1) [34%], [[Atletyka|skill:atletyka]] & Akrobatyka (1) [38%/40%]",
       "stats": {
         "WS": "30",
+        "BS": "-",
         "STR": "28",
         "AGY": "30",
         "STA": "24",
@@ -534,6 +540,7 @@
       "text": "Sztuka Przetrwania (1) [30%], [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Pływanie|skill:plywanie]] (1) [34%], [[Atletyka|skill:atletyka]] & Akrobatyka (1) [30%/50%], [[Ukrycie|skill:ukrycie]] (1), [[Unik|skill:unik]] (1)",
       "stats": {
         "WS": "30",
+        "BS": "-",
         "STR": "20",
         "AGY": "40",
         "STA": "20",
@@ -591,6 +598,7 @@
       "text": "[[Atletyka|skill:atletyka]] & Akrobatyka (1) [30%/50%], [[Koncentracja|skill:koncentracja]] (2)",
       "stats": {
         "WS": "30",
+        "BS": "-",
         "STR": "32",
         "AGY": "14",
         "STA": "32",
@@ -647,6 +655,7 @@
       "text": "[[Parada|skill:parada]] (1), [[Unik|skill:unik]] (1), [[Atletyka|skill:atletyka]] & [[Akrobatyka|skill:akrobatyka]] (2) [52%/50%], [[Koncentracja|skill:koncentracja]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1)",
       "stats": {
         "WS": "35",
+        "BS": "-",
         "STR": "32",
         "AGY": "30",
         "STA": "30",
@@ -763,6 +772,7 @@
       "text": "Wyczucie Aury (1) [45%], [[Unik|skill:unik]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] (2), [[Koncentracja|skill:koncentracja]] (2)\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]\nEteryczny – istota może przenikać przez ściany. Będąc w nich, nie widzi co jest po przeciwnej stronie i nie może wykonywać żadnych innych akcji. Istota nie może zakończyć tury w ścianie [otrzymuje 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]]].",
       "stats": {
         "WS": "30",
+        "BS": "-",
         "STR": "10",
         "AGY": "34",
         "STA": "22",
@@ -905,6 +915,7 @@
       "text": "[[Parada|skill:parada]] (1), [[Koncentracja|skill:koncentracja]] (2), Sztuka Przetrwania (1) [64%]\nOdporność na: [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]]\n- Pasywna: każdy atak podstawowy Mięsnego Olbrzyma, który zadał obrażenia (wykonany był rzut na wartość obrażeń), przywraca tej istocie 3 brakujące punkty Życia. By efekt zadziałał, cel musi mieć żywe ciało (nie może być istotą przywołaną, Żywiołakiem, innym Nieumarłym, czy Konstruktem.\n- Aktywna: Mięsny Olbrzym może pożreć ciało martwej istoty. Leczy się w zależności od rozmiaru istoty:\n- istota mała lub mniejsza: 1d4 Życia\n- istota średnia: 2d4 Życia\n- istota duża lub większa 3d4 Życia\nAkcja ta jest pewna, zajmuje 0,5 tury i liczy się jako inne. Jeśli istota wykonała w ciągu tej tury atak podstawowy w tą istotę, może użyć tej akcji jako akcji darmowej.",
       "stats": {
         "WS": "42",
+        "BS": "-",
         "STR": "53",
         "AGY": "22",
         "STA": "54",
@@ -966,6 +977,7 @@
       "text": "[[Atletyka|skill:atletyka]] & Akrobatyka (1) [46%/48], [[Unik|skill:unik]] (1), [[Parada|skill:parada]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Koncentracja|skill:koncentracja]] (1)\nOdporność na: [[Wyciszenie|keyword:wyciszenie_x]]\nIstota może powtarzać akcje jednego typu w czasie swojej tury",
       "stats": {
         "WS": "34",
+        "BS": "-",
         "STR": "36",
         "AGY": "38",
         "STA": "38",
@@ -1246,6 +1258,7 @@
       "text": "[[Parada|skill:parada]] (1)\n!Wykonując akcję ataku podstawowego, w ramach 0,5 tury, wykonuje atak mniejszym i większym szczypcem [w ten sam lub w osobne cele]!\nOdporność na [[Strach|keyword:strach_x]]",
       "stats": {
         "WS": "30",
+        "BS": "-",
         "STR": "60",
         "AGY": "15",
         "STA": "40",
@@ -1297,6 +1310,7 @@
       "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (2), [[Ukrycie|skill:ukrycie]] (2), [[Koncentracja|skill:koncentracja]] (1), [[Pływanie|skill:plywanie]] (3) [65%], Sztuka Przetrwania (3)",
       "stats": {
         "WS": "30",
+        "BS": "-",
         "STR": "50",
         "AGY": "15",
         "STA": "45",
@@ -1354,6 +1368,7 @@
       "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Ukrycie|skill:ukrycie]] (1), [[Koncentracja|skill:koncentracja]] (2)\n!Wykonując akcję ataku podstawowego, w ramach 0,5 tury Królowa wykonuje 2 ataki odnóżami i 1 atak żadłem [cele mogą być wspólne lub osobne dla każdego z tych ataków]. W przypadku akcji „Szarża”, Królowa wykonuje 2 ataki odnóżami w ten sam cel [każdy zyskuje bonus z Szarży]!\nLot – Królowa Szmaragdowego Roju może latać. By wznieść się w powietrze, musi poświęcić 0,5 tury [wzlatuje na wysokość 2 metrów]. Akcja ta może generować ataki okazji. Owad może wykonywać reakcje w czasie lotu – szansa na sukces [[Parady|skill:parada]] i [[Uniku|skill:unik]] w jego trakcie rośnie o 5.",
       "stats": {
         "WS": "45",
+        "BS": "-",
         "STR": "30",
         "AGY": "35",
         "STA": "50",
@@ -1410,6 +1425,7 @@
       "text": "[[Parada|skill:parada]] (1), [[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Koncentracja|skill:koncentracja]] (2), [[Pływanie|skill:plywanie]] (3)\nKwaśna Krew: kiedy otrzymuje obrażenia, ma 20% szansy na zadanie losowemu przyległemu wrogowi 1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń [rośnie o +10 za każdy przyległy cel].",
       "stats": {
         "WS": "55",
+        "BS": "-",
         "STR": "120",
         "AGY": "30",
         "STA": "85",
@@ -1467,6 +1483,7 @@
       "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (2), [[Koncentracja|skill:koncentracja]] (2), [[Pływanie|skill:plywanie]] (2), Sztuka Przetrwania (3) [100%]",
       "stats": {
         "WS": "60",
+        "BS": "-",
         "STR": "100",
         "AGY": "40",
         "STA": "75",

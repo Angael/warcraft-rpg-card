@@ -374,7 +374,7 @@
         "Życie": "10",
         "Pancerz": "3",
         "Odporność na magię": "2",
-        "Zasięg ruchu": "3/-/",
+        "Zasięg ruchu": "3/-/-",
         "Akcja reakcji": "1",
         "Unik": "45",
         "Parada": "20",
@@ -418,7 +418,7 @@
         }
       ],
       "group": "Nieumarli",
-      "text": "Jest to akcja pewna.\nWS\nBS\nSTR\nAGY\nSTA\n33\n10\n14\n22\n33\nPrzywołane przez: Zmumifikowani Strażnicy (Dziedzic Starożytnych)\nPER\n22\nINT\n12\nSPT\n32\nCHA\n12",
+      "text": "",
       "size": "mała",
       "stats": {
         "WS": "33",
@@ -433,7 +433,7 @@
         "Życie": "12",
         "Pancerz": "1",
         "Odporność na magię": "2",
-        "Zasięg ruchu": "3/-/",
+        "Zasięg ruchu": "3/-/-",
         "Akcje reakcji": "1",
         "Unik": "33",
         "Parada": "33",
@@ -441,7 +441,8 @@
         "Koncentracja": "42",
         "Spostrzegawczość": "15",
         "Ukrycie": "33",
-        "Odwaga": "pewne"
+        "Odwaga": "pewne",
+        "Przywołane przez": "Zmumifikowani Strażnicy (Dziedzic Starożytnych)"
       },
       "actions": [
         {
@@ -454,7 +455,7 @@
         },
         {
           "name": "Błogosławieństwo Starożytnych",
-          "text": "za 0,5 tury (akcja typu natychmiastowe) istota może wzmocnić wybranego sojusznika, zapewniając mu +1 do wszystkich zadanych obrażeń do końca jego najbliżej tury (nie kumuluje się)."
+          "text": "za 0,5 tury (akcja typu natychmiastowe) istota może wzmocnić wybranego sojusznika, zapewniając mu +1 do wszystkich zadanych obrażeń do końca jego najbliżej tury (nie kumuluje się). Jest to akcja pewna."
         }
       ]
     },
@@ -472,7 +473,7 @@
         }
       ],
       "group": "Nieumarli",
-      "text": "WS\nBS\nSTR\nAGY\nSTA\n50\n32\n46\n45\n56\nPrzywołane przez: Zmumifikowani Strażnicy (Dziedzic Starożytnych)\nPER\n35\nINT\n16\nSPT\n50\nCHA\n27",
+      "text": "",
       "size": "duża",
       "stats": {
         "WS": "50",
@@ -487,7 +488,7 @@
         "Życie": "32",
         "Pancerz": "1",
         "Odporność na magię": "2",
-        "Zasięg ruchu": "5/-/",
+        "Zasięg ruchu": "5/-/-",
         "Akcje reakcji": "2",
         "Unik": "57",
         "Parada": "60",
@@ -495,7 +496,8 @@
         "Koncentracja": "60",
         "Spostrzegawczość": "47",
         "Ukrycie": "47",
-        "Odwaga": "pewne"
+        "Odwaga": "pewne",
+        "Przywołane przez": "Zmumifikowani Strażnicy (Dziedzic Starożytnych)"
       },
       "actions": [
         {
@@ -530,7 +532,7 @@
         }
       ],
       "group": "Nieumarli",
-      "text": "Udźwig: odp. typowi wierzch. -1 j.\nWS\nBS\nSTR\nAGY\nSTA\nX+5\nX+5\nX+5\nX+5\nX+5\nPrzywołane przez: Kościany Wierzchowiec PER\nX+5\nINT\nX+5\nSPT\nX+5\nCHA\nX+5",
+      "text": "",
       "stats": {
         "Życie": "25",
         "Zasięg ruchu": "odp. typowi wierzch.",
@@ -551,7 +553,9 @@
         "PER": "X+5",
         "INT": "X+5",
         "SPT": "X+5",
-        "CHA": "X+5"
+        "CHA": "X+5",
+        "Udźwig": "odp. typowi wierzch. -1 j.",
+        "Przywołane przez": "Kościany Wierzchowiec"
       },
       "actions": [
         {
@@ -623,7 +627,7 @@
         }
       ],
       "group": "Konstrukty",
-      "text": "- Kiedy ataki podstawowe tej istoty zostaną zniweczone przy pomocy „Parady” lub „Bloku”, cel i tak otrzymuje połowę wartości obrażeń.\n- Golem posiada efekty wszystkich Totemów, z których został stworzony.\nWS\nBS\nSTR\nAGY\n40\n30\n60\n20\nSTA\n80\nPER\n40\nINT\n16\nSPT\n60\nCHA\n16",
+      "text": "- Kiedy ataki podstawowe tej istoty zostaną zniweczone przy pomocy „Parady” lub „Bloku”, cel i tak otrzymuje połowę wartości obrażeń.\n- Golem posiada efekty wszystkich Totemów, z których został stworzony.",
       "size": "bardzo\nduża",
       "stats": {
         "WS": "40",
@@ -1045,7 +1049,7 @@
         }
       ],
       "group": "Konstrukty",
-      "text": "- Istota nie posiada Kondycji. Może wykonać akcję „Szarża” i „Bieg” nie częściej niż raz na 2 tury.\nWS\nBS\nSTR\n20\n12\n30\nSTA\n25\nPER\n30\nINT\n10\nSPT\n10\nCHA\n10",
+      "text": "- Istota nie posiada Kondycji. Może wykonać akcję „Szarża” i „Bieg” nie częściej niż raz na 2 tury.",
       "size": "mały",
       "stats": {
         "WS": "20",
@@ -1423,7 +1427,7 @@
         }
       ],
       "group": "Pozostałe",
-      "text": "WS\nBS\nSTR\n40\n10\n20\n34\nSTA\n15\nPER\n15\nINT\n20\nSPT\n67\nCHA\n10\nPER\n33\nINT\n18\nSPT\n33\nCHA\n18",
+      "text": "",
       "size": "średnia",
       "stats": {
         "WS": "40",
@@ -1472,7 +1476,7 @@
         }
       ],
       "group": "Pozostałe",
-      "text": "Udźwig: 9 j.\n- Ta istota jest o 1 rozmiar większa od Paladyna.\n- Odskok: Wierzchowiec może używać [[uniku|skill:unik]] przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n- Świetlisty pęd: Pierwszy atak podstawowy Paladyna po akcji bieg wierzchowca, zada dodatkowo 1/20 SPT (jeźdźca) obrażeń.\nWS\nBS\nSTR\nAGY\n25\n15\n26\n40\n25",
+      "text": "- Ta istota jest o 1 rozmiar większa od Paladyna.\n- Odskok: Wierzchowiec może używać [[uniku|skill:unik]] przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n- Świetlisty pęd: Pierwszy atak podstawowy Paladyna po akcji bieg wierzchowca, zada dodatkowo 1/20 SPT (jeźdźca) obrażeń.",
       "stats": {
         "WS": "25",
         "BS": "15",
@@ -1492,7 +1496,8 @@
         "Koncentracja": "45",
         "Spostrzegawczość": "35",
         "Ukrycie": "15",
-        "Odwaga": "pewne"
+        "Odwaga": "pewne",
+        "Udźwig": "9 j."
       },
       "actions": [
         {
@@ -1724,7 +1729,7 @@
         "Życie": "10",
         "Pancerz": "1",
         "Odporność na magię": "2",
-        "Zasięg ruchu": "4/-/",
+        "Zasięg ruchu": "4/-/-",
         "Akcja reakcji": "1",
         "Unik": "45",
         "Parada": "20",
@@ -1762,7 +1767,7 @@
         }
       ],
       "group": "Pozostałe",
-      "text": "- Istota jest odporna na [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]], [[Wyciszenie|keyword:wyciszenie_x]], Odrzucenie i [[Powalenie|keyword:powalenie]]\n- Ataki podstawowe wykonane przeciwko celom żyjącym [wykonano rzut na obrażenia] przywracają istocie 1d4+1 punktów Życia.\nWS\nBS\nSTR\nAGY\nSTA\n30\n20\n50\n20\n80\nPER\n40\nINT\n12\nSPT\n12\nCHA\n12",
+      "text": "- Istota jest odporna na [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]], [[Wyciszenie|keyword:wyciszenie_x]], Odrzucenie i [[Powalenie|keyword:powalenie]]\n- Ataki podstawowe wykonane przeciwko celom żyjącym [wykonano rzut na obrażenia] przywracają istocie 1d4+1 punktów Życia.",
       "size": "duża",
       "stats": {
         "WS": "30",
@@ -1778,7 +1783,7 @@
         "Szansa na trafienie krytyczne": "20%",
         "Pancerz": "2",
         "Odporność na magię": "4",
-        "Zasięg ruchu": "4/-/",
+        "Zasięg ruchu": "4/-/-",
         "Akcje reakcji": "2",
         "Unik": "45",
         "Parada": "30",
@@ -1817,7 +1822,7 @@
         }
       ],
       "group": "Pozostałe",
-      "text": "WS\nBS\nSTR\nAGY\nSTA\n30\n10\n35\n25\nPER\n40\nINT\n15\nSPT\n10\nCHA\n5",
+      "text": "",
       "size": "średnia",
       "stats": {
         "WS": "30",
@@ -1832,7 +1837,7 @@
         "Szansa na trafienie krytyczne": "10%",
         "Pancerz": "0",
         "Odporność na magię": "1",
-        "Zasięg ruchu": "4/-/",
+        "Zasięg ruchu": "4/-/-",
         "Akcje reakcji": "1",
         "Unik": "40",
         "Wytrzymałość": "20",
@@ -1879,7 +1884,7 @@
         "SPT": "10",
         "Życie": "7",
         "Pancerz": "0",
-        "Zasięg ruchu": "-/-/",
+        "Zasięg ruchu": "-/-/-",
         "Akcje reakcji": "0",
         "Strzał podstawowy": "Odpowiadający zapisanemu zaklęciu, 50%",
         "Przywoływany przez": "Zwój Ochrony Lokacji",
@@ -1930,7 +1935,7 @@
         "SPT": "15",
         "Życie": "28",
         "Pancerz": "2",
-        "Zasięg ruchu": "3/-/",
+        "Zasięg ruchu": "3/-/-",
         "Akcje reakcji": "0",
         "Strzał podstawowy": "Odpowiadający zapisanym zaklęciom, 70%",
         "Przywoływany przez": "Bełkoczące Księgi (Arkaniczny Animator)",
@@ -2016,7 +2021,7 @@
         }
       ],
       "group": "Pozostałe",
-      "text": "PER\n14\nINT\n6\nSPT\n6\nCHA\n6",
+      "text": "",
       "size": "średnia",
       "stats": {
         "WS": "35",
@@ -2029,7 +2034,7 @@
         "Życie": "12+1/2 poziomu",
         "Szansa na trafienie krytyczne": "10%",
         "Pancerz": "1",
-        "Zasięg ruchu": "4/-/",
+        "Zasięg ruchu": "4/-/-",
         "Akcje reakcji": "2",
         "Unik": "45",
         "Wytrzymałość": "25",
@@ -2069,7 +2074,7 @@
         }
       ],
       "group": "Pozostałe",
-      "text": "STA\n30\nPER\n16\nINT\n6\nSPT\n6\nCHA\n6",
+      "text": "",
       "size": "średnia",
       "stats": {
         "WS": "35",

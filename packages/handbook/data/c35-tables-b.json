@@ -120,7 +120,22 @@
           "height": 564
         }
       ],
-      "text": "Szansa na trafienie (atak podstawowy): SPT + MBB\nObrażenia (atak podstawowy): 1d6+1/20 SPT\nPancerz: 3\nUM: równe UM Mnicha\nAkcja reakcji: 2\nZasięg ruchu: 3/5/8\nZasięg Szarży: 5\nZasięg Biegu: 8\nUnik: 15 + modyfikator umiejętności\nParada: 30 + modyfikator umiejętności\nWytrzymałość: 35 + modyfikator umiejętności\nKoncentracja: 30 + modyfikator umiejętności\nSpostrzegawczość: 15 + modyfikator Umiejętności\nEfekty pasywne i aktywne: Obrażenia „Szarży” zmieniają się na 1d12+1/10 SPT. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Paladyna\n3: Zwiększa Odwagę Mnicha o 10.\n5: 2 wybrane zdolności 1-wszego Kręgu Paladyna, +1 Energii\n7: Świetlista Ochrona (aktywna): Jeśli sojusznik w promieniu do 4j. od Manifestacji zostaje objęta celem pocisku lub strzału, Manifestacja może przekierować na siebie atak. Akcji tej można użyć raz na turę. Nie zużywa puli akcji reakcji Manfestacji.\n9: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n11: Wybierz 1 z poniższych: Determinacja (pasywna): kiedy Manifestacja otrzymuje obrażenia, Mnich regeneruje 1 punkt Życia i Energii. Efekt może aktywować się maksymalnie 2 razy na turę. Płaszcz Światłości (pasywna): Manifestacja i wszyscy sojusznicy w promieniu do 4j. od Manifestacji otrzymują tylko połowę obrażeń od zdolności obszarowych. [obrażenia odliczane już po redukcji przez Pancerz i Odproność na Magię].\n13: 2 wybrane zdolności 2-giego Kręgu Paladyna\n15: Wybierz 1 z poniższych: Taran Światłości (pasywna): obrażenia Szarży rosną o kolejne 1d10 obrażeń, ale koszt Kondycji tej akcji rośnie o 1. Opoka Światła (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur Pancerz Mnicha rośnie o wartość Pancerza Manifestacji, a obrażenia od ataków podst. Mnicha rosną o 1d4+1/20 SPT. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n19: 2 wybrane zdolności 1-wszego Kręgu Paladyna, 2 wybrane zdolności 2-giego Kręgu Paladyna\n21: +1 Odporności na Magię\n23: Wybierz 1 z poniższych: Światło Serca (pasywna): zwiększa skuteczność zdolności leczących wyprowadzanych przez Manifestację. Wartość przywracanych przez nie punktów Życia rośnie o 2, a szansa na ich sukces rośnie o 10. Stożek Oczyszczenia (aktywna): wystrzeliwujesz promień światła, które zadaje wszystkim wrogom w stożku d10+1/15 SPT obrażeń przebijających. Sojusznicy w stożku zostają oczyszczeni ze wszystkich neagtywnych efektów, którymi są objęci. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +1 Pancerza (Manifestacji), +2 Życia Mnicha"
+      "text": "Efekty pasywne i aktywne: Obrażenia „Szarży” zmieniają się na 1d12+1/10 SPT. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Paladyna\n3: Zwiększa Odwagę Mnicha o 10.\n5: 2 wybrane zdolności 1-wszego Kręgu Paladyna, +1 Energii\n7: Świetlista Ochrona (aktywna): Jeśli sojusznik w promieniu do 4j. od Manifestacji zostaje objęta celem pocisku lub strzału, Manifestacja może przekierować na siebie atak. Akcji tej można użyć raz na turę. Nie zużywa puli akcji reakcji Manfestacji.\n9: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n11: Wybierz 1 z poniższych: Determinacja (pasywna): kiedy Manifestacja otrzymuje obrażenia, Mnich regeneruje 1 punkt Życia i Energii. Efekt może aktywować się maksymalnie 2 razy na turę. Płaszcz Światłości (pasywna): Manifestacja i wszyscy sojusznicy w promieniu do 4j. od Manifestacji otrzymują tylko połowę obrażeń od zdolności obszarowych. [obrażenia odliczane już po redukcji przez Pancerz i Odproność na Magię].\n13: 2 wybrane zdolności 2-giego Kręgu Paladyna\n15: Wybierz 1 z poniższych: Taran Światłości (pasywna): obrażenia Szarży rosną o kolejne 1d10 obrażeń, ale koszt Kondycji tej akcji rośnie o 1. Opoka Światła (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur Pancerz Mnicha rośnie o wartość Pancerza Manifestacji, a obrażenia od ataków podst. Mnicha rosną o 1d4+1/20 SPT. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n19: 2 wybrane zdolności 1-wszego Kręgu Paladyna, 2 wybrane zdolności 2-giego Kręgu Paladyna\n21: +1 Odporności na Magię\n23: Wybierz 1 z poniższych: Światło Serca (pasywna): zwiększa skuteczność zdolności leczących wyprowadzanych przez Manifestację. Wartość przywracanych przez nie punktów Życia rośnie o 2, a szansa na ich sukces rośnie o 10. Stożek Oczyszczenia (aktywna): wystrzeliwujesz promień światła, które zadaje wszystkim wrogom w stożku d10+1/15 SPT obrażeń przebijających. Sojusznicy w stożku zostają oczyszczeni ze wszystkich neagtywnych efektów, którymi są objęci. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +1 Pancerza (Manifestacji), +2 Życia Mnicha",
+      "stats": {
+        "Szansa na trafienie (atak podstawowy)": "SPT + MBB",
+        "Obrażenia (atak podstawowy)": "1d6+1/20 SPT",
+        "Pancerz": "3",
+        "UM": "równe UM Mnicha",
+        "Akcja reakcji": "2",
+        "Zasięg ruchu": "3/5/8",
+        "Zasięg Szarży": "5",
+        "Zasięg Biegu": "8",
+        "Unik": "15 + modyfikator umiejętności",
+        "Parada": "30 + modyfikator umiejętności",
+        "Wytrzymałość": "35 + modyfikator umiejętności",
+        "Koncentracja": "30 + modyfikator umiejętności",
+        "Spostrzegawczość": "15 + modyfikator Umiejętności"
+      }
     },
     {
       "id": "creature:duchowy_drapieznik",
@@ -135,7 +150,20 @@
           "height": 495
         }
       ],
-      "text": "Szansa na trafienie (atak podstawowy): SPT + MBB\nObrażenia (atak podstawowy): 1d8+1/15 SPT\nPancerz: 2\nUM: równe UM Mnicha\nAkcja reakcji: 2\nZasięg ruchu: 3/5/8 [bonus do obrażeń szarży: +1/20 SPT]\nUnik: 30 + modyfikator umiejętności\nParada: 30 + modyfikator umiejętności\nWytrzymałość: 25 + modyfikator umiejętności\nKoncentracja: 20 + modyfikator umiejętności\nSpostrzegawczość: 25 + modyfikator Umiejętności\nEfekty pasywne i aktywne: Manifestacja może oddalić się maksymalnie 7+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 1 zdolność 1-wszego Kręgu Szamana, 1 zdolność 1-wszego Kręgu Paladyna\n3: Maskowanie (aktywna) – jeśli w promieniu 4 j. od Manifestacji nie ma żadnego wroga, może ona wejść [za koszt 1 Punktu Energii] w magiczne Ukrycie. Istoty z „Wykryciem Aury (3)” automatycznie wykrywają zamaskowaną Manifestację. Jest to akcja darmowa.\n5: 1 wybrana zdolność 1-wszego Kręgu Paladyna, 1 wybrana zdolność 2-giego Kręgu Szamana, 1 wybrana darmowa (nie wymagająca kosztu PU) zdolność z Księgi Szamana (musisz spełniać wymagania)\n7: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n9: Jeśli Manifestacja trafiła atakiem podstawowym w swojej turze (nawet jeśli został on zniweczony „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 15.\n11: Wybierz 1 z poniższych: Tarcza Błyskawic (aktywna): Manifestacja otacza się osłoną o wartości 1d6+1/10 SPT do końca kolejnej tury Mnicha. W momencie zniszczenia lub upłynięcia czasu działania tarcza uwalnia z siebie rozbłysk mocy błyskawic – natychmiastowe obrażenia prawdziwe o wartości 1d6. Można użyć raz na godzinę jako darmowej akcji pewnej o koszcie 3 Energii. Prędkość Błyskawicy (aktywna): kolejna „Szarża” Manifestacji spowoduje teleportację do celu i będzie niemożliwa do „Uniknięcia” lub „Parady”. Koszt Energii tej akcji wynosi 3, a szansa na sukces jest pewna (jednak nadal odbywa się rzut na sukces szarży). Jest to akcja darmowa.\n13: 1 wybrana zdolności 2-giego Kręgu Paladyna, 1 wybrana zdolności 2-giego Kręgu Szamana\n15: Aura Męstwa (pasywna): wszyscy sojusznicy w promieniu 4 j. od Manifestacji, jak również sama Manifestacją, stają się odporni na efekty Strachu.\n17: Jeśli Manifestacja trafiła w swojej turze dwoma atakami podstawowymi (nawet jeśli zostały one zniweczone „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 30.\n19: Wybierz 1 z poniższych: +1 Odporności na magię; Opoka Błyskawic (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur obrażenia twoich ataków podstawowych rosną o 1d6+1/20 SPT. Dodatkowo w tym czasie stajesz się odporny na efekty kontroli tłumu. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n21: +1 Pancerza (Manifestacji), +1 Życia Mnicha\n23: Wybierz 1 z poniższych: Manifestacja otrzymuje zdolność „Zamieć” Maga – modyfikator obrażeń zdolności zmienia się z Inteligencji (INT) na Ducha (SPT); Manifestacja otrzymuje zdolność „Grad Pięści” Mnicha\n25: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n\n* Kiedy Manifestacja może wybrać zdolności Szamana, nie może wybierać zdolności z Księgi Harmonii, a jedynie 4 Ksiąg Żywiołów: Powietrza, Wody, Ognia lub Ziemi."
+      "text": "Efekty pasywne i aktywne: Manifestacja może oddalić się maksymalnie 7+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 1 zdolność 1-wszego Kręgu Szamana, 1 zdolność 1-wszego Kręgu Paladyna\n3: Maskowanie (aktywna) – jeśli w promieniu 4 j. od Manifestacji nie ma żadnego wroga, może ona wejść [za koszt 1 Punktu Energii] w magiczne Ukrycie. Istoty z „Wykryciem Aury (3)” automatycznie wykrywają zamaskowaną Manifestację. Jest to akcja darmowa.\n5: 1 wybrana zdolność 1-wszego Kręgu Paladyna, 1 wybrana zdolność 2-giego Kręgu Szamana, 1 wybrana darmowa (nie wymagająca kosztu PU) zdolność z Księgi Szamana (musisz spełniać wymagania)\n7: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n9: Jeśli Manifestacja trafiła atakiem podstawowym w swojej turze (nawet jeśli został on zniweczony „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 15.\n11: Wybierz 1 z poniższych: Tarcza Błyskawic (aktywna): Manifestacja otacza się osłoną o wartości 1d6+1/10 SPT do końca kolejnej tury Mnicha. W momencie zniszczenia lub upłynięcia czasu działania tarcza uwalnia z siebie rozbłysk mocy błyskawic – natychmiastowe obrażenia prawdziwe o wartości 1d6. Można użyć raz na godzinę jako darmowej akcji pewnej o koszcie 3 Energii. Prędkość Błyskawicy (aktywna): kolejna „Szarża” Manifestacji spowoduje teleportację do celu i będzie niemożliwa do „Uniknięcia” lub „Parady”. Koszt Energii tej akcji wynosi 3, a szansa na sukces jest pewna (jednak nadal odbywa się rzut na sukces szarży). Jest to akcja darmowa.\n13: 1 wybrana zdolności 2-giego Kręgu Paladyna, 1 wybrana zdolności 2-giego Kręgu Szamana\n15: Aura Męstwa (pasywna): wszyscy sojusznicy w promieniu 4 j. od Manifestacji, jak również sama Manifestacją, stają się odporni na efekty Strachu.\n17: Jeśli Manifestacja trafiła w swojej turze dwoma atakami podstawowymi (nawet jeśli zostały one zniweczone „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 30.\n19: Wybierz 1 z poniższych: +1 Odporności na magię; Opoka Błyskawic (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur obrażenia twoich ataków podstawowych rosną o 1d6+1/20 SPT. Dodatkowo w tym czasie stajesz się odporny na efekty kontroli tłumu. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n21: +1 Pancerza (Manifestacji), +1 Życia Mnicha\n23: Wybierz 1 z poniższych: Manifestacja otrzymuje zdolność „Zamieć” Maga – modyfikator obrażeń zdolności zmienia się z Inteligencji (INT) na Ducha (SPT); Manifestacja otrzymuje zdolność „Grad Pięści” Mnicha\n25: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n\n* Kiedy Manifestacja może wybrać zdolności Szamana, nie może wybierać zdolności z Księgi Harmonii, a jedynie 4 Ksiąg Żywiołów: Powietrza, Wody, Ognia lub Ziemi.",
+      "stats": {
+        "Szansa na trafienie (atak podstawowy)": "SPT + MBB",
+        "Obrażenia (atak podstawowy)": "1d8+1/15 SPT",
+        "Pancerz": "2",
+        "UM": "równe UM Mnicha",
+        "Akcja reakcji": "2",
+        "Zasięg ruchu": "3/5/8 [bonus do obrażeń szarży: +1/20 SPT]",
+        "Unik": "30 + modyfikator umiejętności",
+        "Parada": "30 + modyfikator umiejętności",
+        "Wytrzymałość": "25 + modyfikator umiejętności",
+        "Koncentracja": "20 + modyfikator umiejętności",
+        "Spostrzegawczość": "25 + modyfikator Umiejętności"
+      }
     },
     {
       "id": "creature:duchowy_smok",
@@ -150,7 +178,20 @@
           "height": 600
         }
       ],
-      "text": "Szansa na trafienie (atak podstawowy): SPT + MBB - 10\nObrażenia (atak podstawowy): 1d6+1/20 SPT\nPancerz: 2\nUM: równe UM Mnicha + 10\nAkcja reakcji: 2\nZasięg ruchu: 2/-/7 [nie może szarżować]\nUnik: 30 + modyfikator umiejętności\nParada: 15 + modyfikator umiejętności\nWytrzymałość: 15 + modyfikator umiejętności\nKoncentracja: 20 + modyfikator umiejętności\nSpostrzegawczość: 25 + modyfikator Umiejętności\nEfekty pasywne i aktywne: Przeliczniki obrażeń zdolności wymagające Inteligencji nie korzystają ze statystyki Mnicha, a Duchowego Smoka. Bazowa Inteligencja Manifestacji wynosi 30. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Maga\n3: +2 Energii Mnicha, +1 Życia Mnicha\n5: 2 wybrane zdolności 1-wszego Kręgu Maga, +1 Energii\n7: Aura Ochrony przed Magią (pasywna): wszyscy sojusznicy w promieniu do 4 j. od Manifestacji zyskują +1 Odporności na magię. Efekt obejmuje również Manifestację.\n9: +10 Inteligencji (Manifestacji), +2 Energii Mnicha\n11: Wybierz 1 z poniższych: Wzmocnione Pociski (aktywna) – gdy rzuciłeś z sukcesem Lodowy Pocisk lub Kulę Ognia, możesz dopłacić 1 Energii, by zwiększyć zadane obrażenia o 1d4. Decyzja podejmowana przed akcjami reakcji celu. Aura Chłodu (pasywna): wszyscy wrogowie w promieniu do 4j. od Manifestacji otrzymują spowolnienie [1,1] w momencie wejścia w aurę, a także na początku każdej tury rozpoczętej w jej obszarze.\n13: 2 wybrane zdolności 2-giego Kręgu Maga\n15: Wybierz 1 z poniższych: Eteryczny Byt (pasywna): kiedy Manifestacja wykonuje akcję „Unik” rzucasz dwie kostki i wybierasz korzystniejszy wynik. Opoka Jadeitowego Płomienia (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur regeneracja Energii Mnicha na początku tury jest zwiększona o 2. Wszystkie wrogie istoty na obszarze rozbłysku wokół Ciebie muszą zdać darmowy test na „Unik” – jeśli nie zdadzą, otrzymają 1d4 prawdziwych obrażeń. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +10 Inteligencji (Manifestacji), +1 Pancerza (Manifestacji)\n19: 1 wybrana zdolność 1-wszego Kręgu Maga, 1 wybrana zdolność 2-giego Kręgu Maga\n21: Jeśli Manifestacja zada 1 zdolnością więcej niż 15 obrażeń, regenerujesz 2 punkty Energii.\n23: Wybierz 1 z poniższych: Mądrość Smoka (pasywna): Manifestacja i Mnich stają się permamentnie odporni na efekt „Wyciszenie”. Oddech Smoka (aktywna): wystrzeliwujesz promień magii, które zadaje wszystkim wrogom w stożku 1d10+5 obrażeń prawdziwych i odrzuca ich o 1d4+1 jednostek do tyłu względem Manifestacji. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +10 Inteligencji (Manifestacji), +2 Energii Mnicha"
+      "text": "Efekty pasywne i aktywne: Przeliczniki obrażeń zdolności wymagające Inteligencji nie korzystają ze statystyki Mnicha, a Duchowego Smoka. Bazowa Inteligencja Manifestacji wynosi 30. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Maga\n3: +2 Energii Mnicha, +1 Życia Mnicha\n5: 2 wybrane zdolności 1-wszego Kręgu Maga, +1 Energii\n7: Aura Ochrony przed Magią (pasywna): wszyscy sojusznicy w promieniu do 4 j. od Manifestacji zyskują +1 Odporności na magię. Efekt obejmuje również Manifestację.\n9: +10 Inteligencji (Manifestacji), +2 Energii Mnicha\n11: Wybierz 1 z poniższych: Wzmocnione Pociski (aktywna) – gdy rzuciłeś z sukcesem Lodowy Pocisk lub Kulę Ognia, możesz dopłacić 1 Energii, by zwiększyć zadane obrażenia o 1d4. Decyzja podejmowana przed akcjami reakcji celu. Aura Chłodu (pasywna): wszyscy wrogowie w promieniu do 4j. od Manifestacji otrzymują spowolnienie [1,1] w momencie wejścia w aurę, a także na początku każdej tury rozpoczętej w jej obszarze.\n13: 2 wybrane zdolności 2-giego Kręgu Maga\n15: Wybierz 1 z poniższych: Eteryczny Byt (pasywna): kiedy Manifestacja wykonuje akcję „Unik” rzucasz dwie kostki i wybierasz korzystniejszy wynik. Opoka Jadeitowego Płomienia (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur regeneracja Energii Mnicha na początku tury jest zwiększona o 2. Wszystkie wrogie istoty na obszarze rozbłysku wokół Ciebie muszą zdać darmowy test na „Unik” – jeśli nie zdadzą, otrzymają 1d4 prawdziwych obrażeń. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +10 Inteligencji (Manifestacji), +1 Pancerza (Manifestacji)\n19: 1 wybrana zdolność 1-wszego Kręgu Maga, 1 wybrana zdolność 2-giego Kręgu Maga\n21: Jeśli Manifestacja zada 1 zdolnością więcej niż 15 obrażeń, regenerujesz 2 punkty Energii.\n23: Wybierz 1 z poniższych: Mądrość Smoka (pasywna): Manifestacja i Mnich stają się permamentnie odporni na efekt „Wyciszenie”. Oddech Smoka (aktywna): wystrzeliwujesz promień magii, które zadaje wszystkim wrogom w stożku 1d10+5 obrażeń prawdziwych i odrzuca ich o 1d4+1 jednostek do tyłu względem Manifestacji. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +10 Inteligencji (Manifestacji), +2 Energii Mnicha",
+      "stats": {
+        "Szansa na trafienie (atak podstawowy)": "SPT + MBB - 10",
+        "Obrażenia (atak podstawowy)": "1d6+1/20 SPT",
+        "Pancerz": "2",
+        "UM": "równe UM Mnicha + 10",
+        "Akcja reakcji": "2",
+        "Zasięg ruchu": "2/-/7 [nie może szarżować]",
+        "Unik": "30 + modyfikator umiejętności",
+        "Parada": "15 + modyfikator umiejętności",
+        "Wytrzymałość": "15 + modyfikator umiejętności",
+        "Koncentracja": "20 + modyfikator umiejętności",
+        "Spostrzegawczość": "25 + modyfikator Umiejętności"
+      }
     },
     {
       "id": "supplement:esencji_burzy_ognia_i_ziemi",
@@ -719,7 +760,7 @@
           "height": 407
         }
       ],
-      "text": "Życie: 10 [istota mała]\nPancerz: 1\nZasięg Ruchu: 3/5/8 [bonus do obrażeń [[Szarży|rule:szarza]]: +1]\nSzansa na kryt: 14%\nReakcje: Unik 32%, Parada 20%, Konc. 19%, Spost. 14%, Ukryc. 30%, Odwaga 32%\nUnik (1), Ukrycie (1), Pływanie (3)\n„Jak Murlok w wodzie” – Zwiększa zasięg ruchu w wodzie o +1/+1/+3. Murlok może swobodnie oddychać pod wodą, tak samo jak na lądzie.\nAtak podstawowy (szturchnięcie): 1d6+1 obrażeń (28%)\nStrzał podstawowy (rzut kamyczkiem): 1d4+1 obrażeń (28%)\n„Śluz” – kiedy Murlok otrzymuje obrażenia [nie w czasie], istoty wokół niego zostają [[spowolnione|keyword:spowolnienie_x_y]] [1,1]. Efekt ten nie kumuluje się.\nCzarujące dziecko – kiedy Nowonarodzony Murlok znajduje się przy swoim rodzicu, kiedy ten wykonuje testy na „Blefowanie”, lub inny z sojuszników wykonuje test w obecności i nowonarodzonego i Murloka rodzica (Rodzic pomaga podczas rozmów), Nowonarodzony zapewnia bonus +10 do szansy na sukces tego rzutu.",
+      "text": "Unik (1), Ukrycie (1), Pływanie (3)",
       "stats": {
         "WS": "18",
         "BS": "18",
@@ -729,9 +770,42 @@
         "PER": "14",
         "INT": "10",
         "SPT": "14",
-        "CHA": "10"
+        "CHA": "10",
+        "Życie": "10",
+        "Pancerz": "1",
+        "Zasięg ruchu": "3/5/8 [bonus do obrażeń [[Szarży|rule:szarza]]: +1]",
+        "Szansa na trafienie krytyczne": "14%",
+        "Akcje reakcji": "1x",
+        "Unik": "32%",
+        "Parada": "20%",
+        "Koncentracja": "19%",
+        "Spostrzegawczość": "14%",
+        "Ukrycie": "30%",
+        "Odwaga": "32%"
       },
-      "size": "mała"
+      "size": "mała",
+      "actions": [
+        {
+          "name": "Jak Murlok w wodzie",
+          "text": "Zwiększa zasięg ruchu w wodzie o +1/+1/+3. Murlok może swobodnie oddychać pod wodą, tak samo jak na lądzie."
+        },
+        {
+          "name": "Atak podstawowy (szturchnięcie)",
+          "text": "1d6+1 obrażeń (28%)"
+        },
+        {
+          "name": "Strzał podstawowy (rzut kamyczkiem)",
+          "text": "1d4+1 obrażeń (28%)"
+        },
+        {
+          "name": "Śluz",
+          "text": "kiedy Murlok otrzymuje obrażenia [nie w czasie], istoty wokół niego zostają [[spowolnione|keyword:spowolnienie_x_y]] [1,1]. Efekt ten nie kumuluje się."
+        },
+        {
+          "name": "Czarujące dziecko",
+          "text": "kiedy Nowonarodzony Murlok znajduje się przy swoim rodzicu, kiedy ten wykonuje testy na „Blefowanie”, lub inny z sojuszników wykonuje test w obecności i nowonarodzonego i Murloka rodzica (Rodzic pomaga podczas rozmów), Nowonarodzony zapewnia bonus +10 do szansy na sukces tego rzutu."
+        }
+      ]
     },
     {
       "id": "table:broni_kleryka_kuzni",

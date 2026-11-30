@@ -4505,8 +4505,48 @@
           "height": 361
         }
       ],
-      "text": "Wierzchowiec Niebojowy (Średni)\n\nPrzykładowy wierzchowiec:\nOsiodłany Szczurek\n\nStandardowa cena: 75 srebrnych monet\nŻycie: 8\nAtak podstawowy: 1d4+1 [fizyczne], 30%\nZasięg ruchu: 5/-/12\nAkcje reakcji: 1\nSzansa na Unik: 40\nSzansa na Paradę: -Szansa na Wytrzymałość: 25\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 45\nOdwaga: 25%\nUdźwig: 5 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n- Odskok: Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n20\n10\n16\n40\n14\n30\n16\n14\n22",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "20",
+        "BS": "10",
+        "STR": "16",
+        "AGY": "40",
+        "STA": "14",
+        "PER": "30",
+        "INT": "16",
+        "SPT": "14",
+        "CHA": "22",
+        "Przykładowy wierzchowiec": "Osiodłany Szczurek",
+        "Standardowa cena": "75 srebrnych monet",
+        "Życie": "8",
+        "Zasięg ruchu": "5/-/12",
+        "Akcje reakcji": "1",
+        "Szansa na Unik": "40",
+        "Szansa na Paradę": "-",
+        "Szansa na Wytrzymałość": "25",
+        "Szansa na Koncentrację": "25",
+        "Szansa na Spostrzegawczość": "45",
+        "Odwaga": "25%",
+        "Udźwig": "5 j.",
+        "Najcięższy pancerz": "Tkanina"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d4+1 [fizyczne], 30%"
+        },
+        {
+          "name": "Odskok",
+          "text": "Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Defensywny",
+          "text": "Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_bojowy_sredni",
@@ -4521,8 +4561,48 @@
           "height": 441
         }
       ],
-      "text": "Wierzchowiec Bojowy (Średni)\n\nPrzykładowy wierzchowiec:\nDzik\n\nStandardowa cena: 3 srebrnych monet\nŻycie: 12\nAtak podstawowy: 1d4+2 [fizyczne], 45%\nZasięg ruchu: 5/7/12\nAkcje reakcji: 1\nSzansa na Unik: 45\nSzansa na Paradę: -Szansa na Wytrzymałość: 35\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 35\nOdwaga: 50%\nUdźwig: 4 j.\nNajcięższy pancerz: Lekki\nEfekty pasywne:\n- Odskok: Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n28\n10\n20\n40\n18\n22\n16\n16\n18",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "28",
+        "BS": "10",
+        "STR": "20",
+        "AGY": "40",
+        "STA": "18",
+        "PER": "22",
+        "INT": "16",
+        "SPT": "16",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Dzik",
+        "Standardowa cena": "3 srebrnych monet",
+        "Życie": "12",
+        "Zasięg ruchu": "5/7/12",
+        "Akcje reakcji": "1",
+        "Szansa na Unik": "45",
+        "Szansa na Paradę": "-",
+        "Szansa na Wytrzymałość": "35",
+        "Szansa na Koncentrację": "25",
+        "Szansa na Spostrzegawczość": "35",
+        "Odwaga": "50%",
+        "Udźwig": "4 j.",
+        "Najcięższy pancerz": "Lekki"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d4+2 [fizyczne], 45%"
+        },
+        {
+          "name": "Odskok",
+          "text": "Wierzchowiec może używać reakcji „Unik” przeciwko akcjom typu „Atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Niezłamany",
+          "text": "Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_niebojowy_duzy",
@@ -4537,8 +4617,48 @@
           "height": 593
         }
       ],
-      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1 złota moneta\nŻycie: 11\nAtak podstawowy: 1d6+1 [fizyczne], 30%\nZasięg ruchu: 5/-/12\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: -Szansa na Wytrzymałość: 25\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 45\nOdwaga: 30%\nUdźwig: 8 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n- Odskok: Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\nWS\n20\n\nBS\n10\n\nSTR\n24\n\nAGY\n40\n\nSTA\n18",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "20",
+        "BS": "10",
+        "STR": "24",
+        "AGY": "40",
+        "STA": "18",
+        "PER": "30",
+        "INT": "18",
+        "SPT": "14",
+        "CHA": "22",
+        "Przykładowy wierzchowiec": "Koń podróżny",
+        "Standardowa cena": "1 złota moneta",
+        "Życie": "11",
+        "Zasięg ruchu": "5/-/12",
+        "Akcje reakcji": "1",
+        "Szansa na Unik": "35",
+        "Szansa na Paradę": "-",
+        "Szansa na Wytrzymałość": "25",
+        "Szansa na Koncentrację": "25",
+        "Szansa na Spostrzegawczość": "45",
+        "Odwaga": "30%",
+        "Udźwig": "8 j.",
+        "Najcięższy pancerz": "Tkanina"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d6+1 [fizyczne], 30%"
+        },
+        {
+          "name": "Odskok",
+          "text": "Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Defensywny",
+          "text": "Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_bojowy_duzy",
@@ -4553,8 +4673,48 @@
           "height": 596
         }
       ],
-      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 4 złote monety\nŻycie: 15\nAtak podstawowy: 1d6+2 [fizyczne], 45%\nZasięg ruchu: 5/7/12\nAkcje reakcji: 1\nSzansa na Unik: 45\nSzansa na Paradę: -Szansa na Wytrzymałość: 35\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 35\nOdwaga: 50%\nUdźwig: 7 j.\nNajcięższy pancerz: Lekki\nEfekty pasywne:\n- Odskok: Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n28\n40\n22\n\nPrzykładowy wierzchowiec:\nKoń podróżny\n\nPER\n30\n\nINT\n18\n\nSPT\n14\n\nCHA\n22\n\nPrzykładowy wierzchowiec\nKoń bitewny\n\nPER\n22\n\nINT\n18\n\nSPT\n16\n\nCHA\n18",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "28",
+        "BS": "10",
+        "STR": "28",
+        "AGY": "40",
+        "STA": "22",
+        "PER": "22",
+        "INT": "18",
+        "SPT": "16",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Koń bitewny",
+        "Standardowa cena": "4 złote monety",
+        "Życie": "15",
+        "Zasięg ruchu": "5/7/12",
+        "Akcje reakcji": "1",
+        "Szansa na Unik": "45",
+        "Szansa na Paradę": "-",
+        "Szansa na Wytrzymałość": "35",
+        "Szansa na Koncentrację": "25",
+        "Szansa na Spostrzegawczość": "35",
+        "Odwaga": "50%",
+        "Udźwig": "7 j.",
+        "Najcięższy pancerz": "Lekki"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d6+2 [fizyczne], 45%"
+        },
+        {
+          "name": "Odskok",
+          "text": "Wierzchowiec może używać reakcji „unik” przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Niezłamany",
+          "text": "Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_niebojowy_duzy_2",
@@ -4569,8 +4729,48 @@
           "height": 600
         }
       ],
-      "text": "Wierzchowiec Niebojowy (Duży)\nStandardowa cena: 1,5 złotych monet\nŻycie: 14\nAtak podstawowy: 1d8+1 [fizyczne], 30%\nZasięg ruchu: 4/-/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 20\nSzansa na Wytrzymałość: 30\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 40\nOdwaga: 35%\nUdźwig: 12 j.\nNajcięższy pancerz: Tkanina\nEfekty pasywne:\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n- Pociągowy: Może przekroczyć udźwig o max. 3 jednostki, jednak jego zasięgi ruchów zmniejszą się o 1 za każdą nadliczbową jednostkę.\nWS\n20\n\nBS\n10\n\nSTR\n32\n\nAGY\n40\n\nSTA\n28",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "20",
+        "BS": "10",
+        "STR": "32",
+        "AGY": "40",
+        "STA": "28",
+        "PER": "22",
+        "INT": "16",
+        "SPT": "16",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Kodo pakunkowy",
+        "Standardowa cena": "1,5 złotych monet",
+        "Życie": "14",
+        "Zasięg ruchu": "4/-/10",
+        "Akcje reakcji": "1",
+        "Szansa na Unik": "20",
+        "Szansa na Paradę": "20",
+        "Szansa na Wytrzymałość": "30",
+        "Szansa na Koncentrację": "25",
+        "Szansa na Spostrzegawczość": "40",
+        "Odwaga": "35%",
+        "Udźwig": "12 j.",
+        "Najcięższy pancerz": "Tkanina"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d8+1 [fizyczne], 30%"
+        },
+        {
+          "name": "Defensywny",
+          "text": "Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Pociągowy",
+          "text": "Może przekroczyć udźwig o max. 3 jednostki, jednak jego zasięgi ruchów zmniejszą się o 1 za każdą nadliczbową jednostkę.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_bojowy_duzy_2",
@@ -4585,8 +4785,48 @@
           "height": 619
         }
       ],
-      "text": "Wierzchowiec Bojowy (Duży)\nStandardowa cena: 5 złotych monety\nŻycie: 18\nAtak podstawowy: 1d8+2 [fizyczne], 45%\nZasięg ruchu: 4/6/10\nAkcje reakcji: 1\nSzansa na Unik: 20\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 25\nSzansa na Spostrzegawczość: 30\nOdwaga: 55%\nUdźwig: 11 j.\nNajcięższy pancerz: lekki\nEfekty pasywne:\n- Niezłamany: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.\n- Pociągowy: Może przekroczyć udźwig o max. 3 jednostki, jednak jego prędkość zmniejsza się o 1 za każdą nadliczbową jednostkę.\nWS\nBS\nSTR\nAGY\nSTA\n28\n10\n40\n40\n32\n\nPrzykładowy wierzchowiec:\nKodo pakunkowy\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nRacicznik\n\nPER\n22\n\nINT\n16\n\nSPT\n16\n\nCHA\n18",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "28",
+        "BS": "10",
+        "STR": "40",
+        "AGY": "40",
+        "STA": "32",
+        "PER": "22",
+        "INT": "16",
+        "SPT": "16",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Racicznik",
+        "Standardowa cena": "5 złotych monety",
+        "Życie": "18",
+        "Zasięg ruchu": "4/6/10",
+        "Akcje reakcji": "1",
+        "Szansa na Unik": "20",
+        "Szansa na Paradę": "40",
+        "Szansa na Wytrzymałość": "40",
+        "Szansa na Koncentrację": "25",
+        "Szansa na Spostrzegawczość": "30",
+        "Odwaga": "55%",
+        "Udźwig": "11 j.",
+        "Najcięższy pancerz": "lekki"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d8+2 [fizyczne], 45%"
+        },
+        {
+          "name": "Niezłamany",
+          "text": "Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/3 swojej maksymalnej wartości.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Pociągowy",
+          "text": "Może przekroczyć udźwig o max. 3 jednostki, jednak jego prędkość zmniejsza się o 1 za każdą nadliczbową jednostkę.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_elitarny_lekki_sredni",
@@ -4601,8 +4841,43 @@
           "height": 483
         }
       ],
-      "text": "Wierzchowiec Elitarny lekki (Średni)\n\nPrzykładowy wierzchowiec:\nRaptor\n\nStandardowa cena: 6 złotych monet\nŻycie: 16\nAtak podstawowy: 1d6+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 35\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 45\nUdźwig: 5 j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n- Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n45\n\nBS\n10\n\nSTR\n30\n\nAGY\n40",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "45",
+        "BS": "10",
+        "STR": "30",
+        "AGY": "40",
+        "STA": "27",
+        "PER": "40",
+        "INT": "22",
+        "SPT": "30",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Raptor",
+        "Standardowa cena": "6 złotych monet",
+        "Życie": "16",
+        "Zasięg ruchu": "6/8/14",
+        "Akcje reakcji": "2",
+        "Szansa na Unik": "45",
+        "Szansa na Paradę": "25",
+        "Szansa na Wytrzymałość": "35",
+        "Szansa na Koncentrację": "35",
+        "Szansa na Spostrzegawczość": "50",
+        "Odwaga": "45",
+        "Udźwig": "5 j.",
+        "Najcięższy pancerz": "Skórzany"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d6+3 [fizyczne], 60%"
+        },
+        {
+          "name": "Waleczny",
+          "text": "Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_elitarny_ciezki_sredni",
@@ -4617,8 +4892,43 @@
           "height": 521
         }
       ],
-      "text": "Wierzchowiec Elitarny ciężki (Średni)\n\nSTA\n27\n\nPER\n40\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nBaran bojowy\n\nStandardowa cena: 8 złotych monet\nŻycie: 24\nAtak podstawowy: 1d8+2 [fizyczne], 50%\nZasięg ruchu: 5/7/13\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55\nUdźwig: 7 j.\nNajcięższy pancerz: Płytowy\n\nEfekty pasywne:\n- Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\nPER\nINT\nSPT\nCHA\n40\n10\n35\n40\n30\n35\n22\n30\n18",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "40",
+        "BS": "10",
+        "STR": "35",
+        "AGY": "40",
+        "STA": "30",
+        "PER": "35",
+        "INT": "22",
+        "SPT": "30",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Baran bojowy",
+        "Standardowa cena": "8 złotych monet",
+        "Życie": "24",
+        "Zasięg ruchu": "5/7/13",
+        "Akcje reakcji": "1",
+        "Szansa na Unik": "35",
+        "Szansa na Paradę": "40",
+        "Szansa na Wytrzymałość": "40",
+        "Szansa na Koncentrację": "35",
+        "Szansa na Spostrzegawczość": "50",
+        "Odwaga": "55",
+        "Udźwig": "7 j.",
+        "Najcięższy pancerz": "Płytowy"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d8+2 [fizyczne], 50%"
+        },
+        {
+          "name": "Waleczny",
+          "text": "Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_elitarny_lekki_duzy",
@@ -4633,8 +4943,43 @@
           "height": 557
         }
       ],
-      "text": "Wierzchowiec Elitarny Lekki (Duży)\nStandardowa cena: 8 złotych monet\nŻycie: 22\nAtak podstawowy: 1d8+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 35\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 45%\nUdźwig: 7 j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n- Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n45\n10\n30\n40\n27",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "45",
+        "BS": "10",
+        "STR": "30",
+        "AGY": "40",
+        "STA": "27",
+        "PER": "40",
+        "INT": "22",
+        "SPT": "30",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Przerośnięty wilk",
+        "Standardowa cena": "8 złotych monet",
+        "Życie": "22",
+        "Zasięg ruchu": "6/8/14",
+        "Akcje reakcji": "2",
+        "Szansa na Unik": "45",
+        "Szansa na Paradę": "25",
+        "Szansa na Wytrzymałość": "35",
+        "Szansa na Koncentrację": "35",
+        "Szansa na Spostrzegawczość": "50",
+        "Odwaga": "45%",
+        "Udźwig": "7 j.",
+        "Najcięższy pancerz": "Skórzany"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d8+3 [fizyczne], 60%"
+        },
+        {
+          "name": "Waleczny",
+          "text": "Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_elitarny_ciezki_duzy",
@@ -4649,8 +4994,43 @@
           "height": 596
         }
       ],
-      "text": "Wierzchowiec Elitarny Ciężki (Duży)\nStandardowa cena: 10 złotych monet\nŻycie: 30\nAtak podstawowy: 1d10+2 [fizyczne], 50%\nZasięg ruchu: 5/7/13\nAkcje reakcji: 1\nSzansa na Unik: 35\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55%\nUdźwig: 9j.\nNajcięższy pancerz: Płytowy\nEfekty pasywne:\n- Waleczny: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n40\n\nBS\n10\n\nSTR\n35\n\nAGY\n40\n\nSTA\n32\n\nPrzykładowy wierzchowiec:\nPrzerośnięty wilk\n\nPER\n40\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nNiedźwiedź w goglach\n\nPER\n35\n\nINT\n22\n\nSPT\n30\n\nCHA\n18",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "40",
+        "BS": "10",
+        "STR": "35",
+        "AGY": "40",
+        "STA": "32",
+        "PER": "35",
+        "INT": "22",
+        "SPT": "30",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Niedźwiedź w goglach",
+        "Standardowa cena": "10 złotych monet",
+        "Życie": "30",
+        "Zasięg ruchu": "5/7/13",
+        "Akcje reakcji": "1",
+        "Szansa na Unik": "35",
+        "Szansa na Paradę": "40",
+        "Szansa na Wytrzymałość": "40",
+        "Szansa na Koncentrację": "35",
+        "Szansa na Spostrzegawczość": "50",
+        "Odwaga": "55%",
+        "Udźwig": "9j.",
+        "Najcięższy pancerz": "Płytowy"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d10+2 [fizyczne], 50%"
+        },
+        {
+          "name": "Waleczny",
+          "text": "Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_elitarny_lekki_duzy_2",
@@ -4665,8 +5045,43 @@
           "height": 613
         }
       ],
-      "text": "Wierzchowiec Elitarny Lekki (Duży)\nStandardowa cena: 12 złotych monet\nŻycie: 28\nAtak podstawowy: 1d10+3 [fizyczne], 60%\nZasięg ruchu: 6/8/14\nAkcje reakcji: 2\nSzansa na Unik: 45\nSzansa na Paradę: 25\nSzansa na Wytrzymałość: 40\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 50\nOdwaga: 55%\nUdźwig: 9j.\nNajcięższy pancerz: Skórzany\nEfekty pasywne:\n- Waleczny: Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\n45\n\nBS\n10\n\nSTR\n40\n\nAGY\n40\n\nSTA\n35",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "45",
+        "BS": "10",
+        "STR": "40",
+        "AGY": "40",
+        "STA": "35",
+        "PER": "35",
+        "INT": "22",
+        "SPT": "30",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Gibki bazyliszek",
+        "Standardowa cena": "12 złotych monet",
+        "Życie": "28",
+        "Zasięg ruchu": "6/8/14",
+        "Akcje reakcji": "2",
+        "Szansa na Unik": "45",
+        "Szansa na Paradę": "25",
+        "Szansa na Wytrzymałość": "40",
+        "Szansa na Koncentrację": "35",
+        "Szansa na Spostrzegawczość": "50",
+        "Odwaga": "55%",
+        "Udźwig": "9j.",
+        "Najcięższy pancerz": "Skórzany"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d10+3 [fizyczne], 60%"
+        },
+        {
+          "name": "Waleczny",
+          "text": "Wykonuje test na Odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "creature:wierzchowiec_elitarny_ciezki_duzy_2",
@@ -4681,8 +5096,43 @@
           "height": 595
         }
       ],
-      "text": "Wierzchowiec Elitarny Ciężki (Duży)\nStandardowa cena: 16 złotych monet\nŻycie: 36\nAtak podstawowy: 1d12+2 [fizyczne], 50%\nZasięg ruchu: 5/5/11\nAkcje reakcji: 1\nSzansa na Unik: 25\nSzansa na Paradę: 40\nSzansa na Wytrzymałość: 45\nSzansa na Koncentrację: 35\nSzansa na Spostrzegawczość: 45\nOdwaga: 65%\nUdźwig: 11j.\nNajcięższy pancerz: Płytowy\nEfekty pasywne:\n- Waleczny: Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.\nWS\nBS\nSTR\nAGY\nSTA\n40\n10\n45\n40\n40\n\nPrzykładowy wierzchowiec:\nGibki bazyliszek\n\nPER\n35\n\nINT\n22\n\nSPT\n30\n\nCHA\n18\n\nPrzykładowy wierzchowiec:\nWyszkolony Elekk\n\nPER\n32\n\nINT\n22\n\nSPT\n30\n\nCHA\n18",
-      "group": "WIERZCHOWCE"
+      "text": "",
+      "group": "WIERZCHOWCE",
+      "stats": {
+        "WS": "40",
+        "BS": "10",
+        "STR": "45",
+        "AGY": "40",
+        "STA": "40",
+        "PER": "32",
+        "INT": "22",
+        "SPT": "30",
+        "CHA": "18",
+        "Przykładowy wierzchowiec": "Wyszkolony Elekk",
+        "Standardowa cena": "16 złotych monet",
+        "Życie": "36",
+        "Zasięg ruchu": "5/5/11",
+        "Akcje reakcji": "1",
+        "Szansa na Unik": "25",
+        "Szansa na Paradę": "40",
+        "Szansa na Wytrzymałość": "45",
+        "Szansa na Koncentrację": "35",
+        "Szansa na Spostrzegawczość": "45",
+        "Odwaga": "65%",
+        "Udźwig": "11j.",
+        "Najcięższy pancerz": "Płytowy"
+      },
+      "actions": [
+        {
+          "name": "Atak podstawowy",
+          "text": "1d12+2 [fizyczne], 50%"
+        },
+        {
+          "name": "Waleczny",
+          "text": "Wykonuje test na odwagę po otrzymaniu obrażeń, tylko jeżeli jego życie spadło poniżej 1/4 swojej maksymalnej wartości.",
+          "activation": "pasywna"
+        }
+      ]
     },
     {
       "id": "table:tabela_magii_entropii",

@@ -44,7 +44,12 @@ type Rule =
   | "duplicated-field"
   | "merged-recipe-fields"
   | "inline-race-ability"
-  | "empty-race";
+  | "empty-race"
+  | "stat-block-leak"
+  | "creature-stats-in-text"
+  | "incomplete-core-stats"
+  | "truncated-range"
+  | "detached-list-markers";
 
 const EXCEPTIONS: Partial<Record<string, Partial<Record<Rule, string>>>> = {
   "recipe:suplement_magicznych_wynalazkow:arkano_amplifikator_m4n4": {
@@ -66,6 +71,36 @@ const TEXT_RULES: [Rule, RegExp][] = [
   ["empty-heading", /(?:^|\n)###[^\n]*\s*$/],
   ["private-use-char", /[\uE000-\uF8FF]/],
 ];
+const CORE_STATS = [
+  "WS",
+  "BS",
+  "STR",
+  "AGY",
+  "STA",
+  "PER",
+  "INT",
+  "SPT",
+  "CHA",
+];
+/** A stat-table cell on its own line: a characteristic name or a bare value ("34", "X+5", "-"). */
+const STAT_CELL_LINE = new RegExp(`^(?:${CORE_STATS.join("|")}|[\\dX+\\-–]+)$`);
+/** Stat-block lines that belong in a creature's `stats`/`actions`, not its `text`. */
+const CREATURE_STAT_LINE =
+  /(?:^|\n)(?:Życie|Pancerz|Zasięg ruchu|Akcj[ae] reakcji|Atak podstawowy|Szansa na trafienie[^:\n]*|Standardowa cena):/iu;
+
+/**
+ * PDF stat tables (WS…CHA grids) extracted cell by cell leave runs of lines like
+ * "PER\n25\nINT\n20". One lone characteristic name, or three bare values, is a leak.
+ */
+function hasStatBlockLeak(text: string): boolean {
+  const cells = text
+    .split("\n")
+    .filter((line) => STAT_CELL_LINE.test(line.trim()));
+  return (
+    cells.some((line) => CORE_STATS.includes(line.trim())) || cells.length >= 3
+  );
+}
+
 const ABBR = /^(?:STR|AGY|INT|SPT|STA|PER|CHA|WS|UM|PU|[IVXL]+)$/;
 const RECIPE_FIELD_LABEL =
   /\b(?:Aktywacja|Czas budowy|Czas przygotowania|Czas rzucania|Efekty?(?: \((?:pasywny|aktywny)\))?|Klasa|Koszt|Obrażenia(?: przy strzale)?|Rzut|Składniki|Szansa|Typ|Użycie i (?:rzut|wystrzał)|Waga|Zasięg(?: ruchu| ruchów)?)\s*:/u;
@@ -185,6 +220,18 @@ function violations(e: HandbookEntry): Rule[] {
       out.push("inline-race-ability");
   }
   if (e.kind === "race" && !text.trim()) out.push("empty-race");
+  if (texts.some(hasStatBlockLeak)) out.push("stat-block-leak");
+  // "…efektów: 1.\n\n2. 3. 4. 5.\n\nOpis…": list numbers extracted apart from their items.
+  if (texts.some((t) => /(?:^|\n)(?:\d+\.[ \t]*){2,}(?:\n|$)/.test(t)))
+    out.push("detached-list-markers");
+  if (e.kind === "creature") {
+    if (CREATURE_STAT_LINE.test(text)) out.push("creature-stats-in-text");
+    const core = CORE_STATS.filter((k) => e.stats?.[k] !== undefined);
+    if (core.length && core.length < CORE_STATS.length)
+      out.push("incomplete-core-stats");
+  }
+  // "Zasięg ruchu: 4/-/" lost its final "-" in extraction.
+  if (fieldValues.some((v) => /\/\s*$/.test(v))) out.push("truncated-range");
   return out;
 }
 
@@ -250,6 +297,50 @@ test("shouted words in names are reported, abbreviations are not", () => {
   );
   assert.ok(
     !named("Upór [„Specjalizacja: Protekcja”]").includes("unbalanced-name"),
+  );
+});
+
+test("stat table leftovers and creature stat blocks in text are reported", () => {
+  const creature = (text: string, stats: Record<string, string> = {}) =>
+    violations({
+      id: "creature:x",
+      kind: "creature",
+      name: "X",
+      page: 1,
+      text,
+      stats,
+    } as HandbookEntry);
+  assert.ok(creature("34\nPER\n25\nINT\n20").includes("stat-block-leak"));
+  assert.ok(creature("WS\nBS\nSTR\nAGY").includes("stat-block-leak"));
+  assert.ok(creature("Opis.\nX+5\nX+5\nX+5").includes("stat-block-leak"));
+  assert.ok(
+    !creature("- Cecha za 1d4 obrażeń.\n- Ma +10 do INT.").includes(
+      "stat-block-leak",
+    ),
+  );
+  assert.ok(
+    creature("Wybierz: 1.\n\n2. 3. 4.\n\nOpis.").includes(
+      "detached-list-markers",
+    ),
+  );
+  assert.ok(
+    !creature("Wybierz:\n1. Pierwsza.\n2. Druga.").includes(
+      "detached-list-markers",
+    ),
+  );
+  assert.ok(
+    creature("Życie: 8\nAtak podstawowy: 1d4").includes(
+      "creature-stats-in-text",
+    ),
+  );
+  assert.ok(
+    creature("", { WS: "22", STR: "20" }).includes("incomplete-core-stats"),
+  );
+  assert.ok(
+    creature("", { "Zasięg ruchu": "4/-/" }).includes("truncated-range"),
+  );
+  assert.ok(
+    !creature("", { "Zasięg ruchu": "4/-/-" }).includes("truncated-range"),
   );
 });
 

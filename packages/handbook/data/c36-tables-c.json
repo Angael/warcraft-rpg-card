@@ -214,7 +214,47 @@
           "height": 830
         }
       ],
-      "text": "SUPLEMENT CZARODZIEŁA\nCzarodzieła to efekt kultury przepełnionej magią i doskonałym rzemiosłem, która rozwija się nieprzerwanie od tysiącleci. Na początku walki postać mająca dostęp do owego suplementu, może wybrać jedno z poniższych Czarodzieł, a jego efekt aktywuje się we wskazanej obok turze i będzie działał wyłącznie w owej turze (chyba, że inaczej zaznaczono w opisie).\n\nCzarodzieła i ich efekty:\nMały Amulet Trójzębu\nPierwsze trzy rzuty na obrażenia w tej turze są zwiększone o +1 [Natura].\nMedalik Głębin\nNa początku tury, wartość twojego Maksymalnego Życia zwiększa się o +2+1/5 poziomu. Efekt utrzymuje się do końca walki i nie kumuluje się. Jeśli przy aktywacji efektu postać jest ranna, dodatkowo przywraca sobie 1d4+1 punktów Życia.\nPosążek Elektrycznego Węgorza\nNa początku tury zadaj natychmiastowo dowolnemu celowi w zasięgu 10 j. 7+1/5 poziomu punktów obrażeń [[prawdziwych|keyword:prawdziwe]] [Błyskawica].\nBłyszczący Diadem\nNa początku tury zostajesz uzdrowiony o 10+1/5 poziomu punktów Życia.\nOtrzymujesz dodatkowo osłonę o wartości dwukrotności nadmiarowi leczenia z tego efektu, która utrzymuje się przez 2 tury. (licząc od kolejnej tury nagi, do końca ostatniej tury).\nPełnia Czarodzieła\nNa początku każdej tury (wliczając obecną) wykonaj rzut i wylosuj jedno spośród powyższych Czarodzieł (1d4).\n\nTura działania Czarodzieła 1\n2\n\n3\n4\n\n5"
+      "text": "SUPLEMENT CZARODZIEŁA\nCzarodzieła to efekt kultury przepełnionej magią i doskonałym rzemiosłem, która rozwija się nieprzerwanie od tysiącleci. Na początku walki postać mająca dostęp do owego suplementu, może wybrać jedno z poniższych Czarodzieł, a jego efekt aktywuje się we wskazanej obok turze i będzie działał wyłącznie w owej turze (chyba, że inaczej zaznaczono w opisie)."
+    },
+    {
+      "id": "table:czarodziela",
+      "kind": "table",
+      "name": "Czarodzieła i ich efekty",
+      "page": 543,
+      "parentId": "supplement:suplement_czarodziela",
+      "text": "",
+      "columns": [
+        "Czarodzieło",
+        "Efekt",
+        "Tura działania Czarodzieła"
+      ],
+      "rows": [
+        [
+          "Mały Amulet Trójzębu",
+          "Pierwsze trzy rzuty na obrażenia w tej turze są zwiększone o +1 [Natura].",
+          "1"
+        ],
+        [
+          "Medalik Głębin",
+          "Na początku tury, wartość twojego Maksymalnego Życia zwiększa się o +2+1/5 poziomu. Efekt utrzymuje się do końca walki i nie kumuluje się. Jeśli przy aktywacji efektu postać jest ranna, dodatkowo przywraca sobie 1d4+1 punktów Życia.",
+          "2"
+        ],
+        [
+          "Posążek Elektrycznego Węgorza",
+          "Na początku tury zadaj natychmiastowo dowolnemu celowi w zasięgu 10 j. 7+1/5 poziomu punktów obrażeń [[prawdziwych|keyword:prawdziwe]] [Błyskawica].",
+          "3"
+        ],
+        [
+          "Błyszczący Diadem",
+          "Na początku tury zostajesz uzdrowiony o 10+1/5 poziomu punktów Życia. Otrzymujesz dodatkowo osłonę o wartości dwukrotności nadmiarowi leczenia z tego efektu, która utrzymuje się przez 2 tury. (licząc od kolejnej tury nagi, do końca ostatniej tury).",
+          "4"
+        ],
+        [
+          "Pełnia Czarodzieła",
+          "Na początku każdej tury (wliczając obecną) wykonaj rzut i wylosuj jedno spośród powyższych Czarodzieł (1d4).",
+          "5"
+        ]
+      ]
     },
     {
       "id": "supplement:suplement_smoczych_stad_blogoslawienstwa_i_rytualy",

@@ -92,6 +92,17 @@ describe("entryText", () => {
     });
   });
 
+  it("drops text that only repeats the name with wiki links", () => {
+    const e = {
+      id: "pathOption:x",
+      kind: "pathOption",
+      name: "+2 Energii",
+      page: 1,
+      text: "+2 [[Energii|keyword:energia]]",
+    } as HandbookEntry;
+    expect(bodyText(e)).toBe("");
+  });
+
   it("keeps lines whose value differs from the field, and repeated labels", () => {
     const e = {
       ...ability,
