@@ -106,11 +106,35 @@ export const calculateMaxEnergy = (spt: number, level: number): number => {
 };
 
 /**
- * Calculate maximum stamina (Wytrzymałość)
- * Formula: 2 + 1/5 STA
+ * Derived-stat bonuses from the Atletyka skill (PDF p. 182). Ranks are
+ * cumulative: rank 4 gives +1 load / +1 throw range, rank 5 adds +2 load,
+ * +1 Kondycja and changes the charge damage bonus to 1/10 AGY.
  */
-export const calculateMaxStamina = (sta: number): number => {
-  return Math.floor(2 + sta / 5);
+export const getAthleticsBonuses = (rank: number) => ({
+  maxLoad: (rank >= 4 ? 1 : 0) + (rank >= 5 ? 2 : 0),
+  throwRange: rank >= 4 ? 1 : 0,
+  maxStamina: rank >= 5 ? 1 : 0,
+  chargeDamageDivisor: rank >= 5 ? 10 : 20,
+});
+
+/**
+ * Calculate maximum stamina (Kondycja)
+ * Formula: 2 + 1/5 STA (+1 at Atletyka rank 5)
+ */
+export const calculateMaxStamina = (sta: number, athleticsRank = 0): number => {
+  return (
+    Math.floor(2 + sta / 5) + getAthleticsBonuses(athleticsRank).maxStamina
+  );
+};
+
+/**
+ * Charge damage bonus: 1/20 AGY, or 1/10 AGY at Atletyka rank 5.
+ */
+export const calculateChargeDamageBonus = (
+  agy: number,
+  athleticsRank = 0,
+): number => {
+  return floor1(agy / getAthleticsBonuses(athleticsRank).chargeDamageDivisor);
 };
 
 /**
@@ -206,10 +230,10 @@ export const calculateShotRange = (per: number): number => {
 
 /**
  * Calculate throw range (Zasięg rzutu)
- * Formula: 5 + 1/20 STR
+ * Formula: 5 + 1/20 STR (+1 at Atletyka rank 4+)
  */
-export const calculateThrowRange = (str: number): number => {
-  return floor1(5 + str / 20);
+export const calculateThrowRange = (str: number, athleticsRank = 0): number => {
+  return floor1(5 + str / 20 + getAthleticsBonuses(athleticsRank).throwRange);
 };
 
 /**
@@ -291,15 +315,18 @@ export const calculateWeaponHitCalculation = (
 
 /**
  * Calculate encumbrance capacity (Obciążenie)
- * Formula: 1/5 STR + 1/10 STA + size bonus
+ * Formula: 1/5 STR + 1/10 STA + size bonus (+ Atletyka rank 4/5 bonus)
  */
 export const calculateEncumbrance = (
   str: number,
   sta: number,
   size: Size,
+  athleticsRank = 0,
 ): number => {
   const sizeBonus = size === "Mały" ? 1 : size === "Średni" ? 3 : 5;
-  return floor1(str / 5 + sta / 10 + sizeBonus);
+  return floor1(
+    str / 5 + sta / 10 + sizeBonus + getAthleticsBonuses(athleticsRank).maxLoad,
+  );
 };
 
 /**

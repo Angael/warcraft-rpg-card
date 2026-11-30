@@ -416,17 +416,17 @@
       "kind": "recipe",
       "name": "Rakietowe Buty",
       "page": 467,
+      "parentId": "abilitySchool:ksiega_technologii",
+      "text": "Buty można aktywować (0,5 tury), aby wznosić się w powietrze. Postać może swobodnie przemieszczać się będąc w powietrzu (akcja „Ruch” o zasięgu 4). Będąc w powietrzu nie można wykonywać żadnych akcji ofensywnych. W pełni naładowane buty wystarczą na 30 minut lotu.\n\nButy można naładować 1 kryształem magicznym (do pełna, 30 minut lotu), pyłem magicznym (1 pył zapewnia paliwa na 10 minut lotu) lub innym paliwem magicznym lub kopalnym, wedle uznania Mistrza Gry. Załadowanie dowolnego paliwa to akcja typu „Inne” trwająca 0,5 tury.",
+      "category": "technologia",
+      "puCost": 1,
+      "pageEnd": 468,
       "images": [
         {
           "src": "/wiki/images/recipe/rakietowe_buty.avif",
           "page": 467
         }
       ],
-      "parentId": "abilitySchool:ksiega_technologii",
-      "text": "Buty można aktywować (0,5 tury), aby wznosić się w powietrze. Postać może swobodnie przemieszczać się będąc w powietrzu (akcja „Ruch” o zasięgu 4). Będąc w powietrzu nie można wykonywać żadnych akcji ofensywnych. W pełni naładowane buty wystarczą na 30 minut lotu.\n\nButy można naładować 1 kryształem magicznym (do pełna, 30 minut lotu), pyłem magicznym (1 pył zapewnia paliwa na 10 minut lotu) lub innym paliwem magicznym lub kopalnym, wedle uznania Mistrza Gry. Załadowanie dowolnego paliwa to akcja typu „Inne” trwająca 0,5 tury.",
-      "category": "technologia",
-      "puCost": 1,
-      "pageEnd": 468,
       "fields": {
         "Klasa": "przedmiot magiczny",
         "Składniki": "3x żelazo, 3x miedź, części (1 złota), 1x kryształ magiczny",
@@ -861,7 +861,7 @@
       "kind": "talentTier",
       "name": "Poziom 10",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 10
@@ -871,7 +871,7 @@
       "kind": "talentTier",
       "name": "Poziom 15",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 15
@@ -881,7 +881,7 @@
       "kind": "talentTier",
       "name": "Poziom 20",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 20
@@ -891,7 +891,7 @@
       "kind": "talentTier",
       "name": "Poziom 25",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 25
@@ -901,7 +901,7 @@
       "kind": "talentTier",
       "name": "Poziom 5",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 5
@@ -1029,9 +1029,7 @@
       "text": "Wykonanie z sukcesem ataku podstawowego (niezależnie od reakcji celu) zwiększa obrażenia kolejnego „Grzmotnięcia Tarczą” o +1/20 STR. Szansa na trafienie krytyczne wpływa na „Grzmotnięcie Tarczą” sprawiając jednak, że zamiast zadawać 150% obrażeń, przywraca Wojownikowi +1 Energii, jak również zwiększa wartość Pancerza Wojownika o +1 do początku kolejnej tury.",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": [
-        "bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"
-      ]
+      "requirements": ["bonus „Upór Pogromcy”, zdolność „Podstawy Obrony”"]
     },
     {
       "id": "ability:ksiega_harpunnika:mistrzowski_rzut",
@@ -1042,10 +1040,7 @@
       "text": "” Możesz zwiększyć obrażenia kolejnego „Heroicznego Rzutu” (wykonanego w tej lub kolejnej turze).",
       "circle": 1,
       "activation": "aktywna",
-      "requirements": [
-        "zdolność „Heroiczny Rzut",
-        "STR + AGY >/= 60"
-      ],
+      "requirements": ["zdolność „Heroiczny Rzut", "STR + AGY >/= 60"],
       "fields": {
         "Typ": "wzmocnienie",
         "Obrażenia": "+1d4-1+1/20 PER",
@@ -1221,9 +1216,7 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
-      "requirements": [
-        "zdolności „Walka oburącz”, „Kontratak”"
-      ]
+      "requirements": ["zdolności „Walka oburącz”, „Kontratak”"]
     },
     {
       "id": "ability:ksiega_pojedynkow:pozycja_bojowa",
@@ -1302,9 +1295,7 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
-      "requirements": [
-        "zdolność „Walka Oburącz” lub „Szybki Atak”"
-      ]
+      "requirements": ["zdolność „Walka Oburącz” lub „Szybki Atak”"]
     },
     {
       "id": "ability:ksiega_pojedynkow:zamaszyste_uderzenie",
@@ -1384,13 +1375,17 @@
       "kind": "abilitySchool",
       "name": "Księga Manewrów Jeździeckich",
       "page": 479,
+      "text": "- Zasady ujeżdżania oraz tabele z cechami i statystykami wierzchowców znajdują się w Suplemencie wierzchowców.",
+      "circleNotes": {
+        "3": "Dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego."
+      },
+      "pageEnd": 480,
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_manewrow_jezdzieckich.avif",
           "page": 479
         }
-      ],
-      "text": "- Zasady ujeżdżania oraz tabele z cechami i statystykami wierzchowców znajdują się w Suplemencie wierzchowców. [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego] KRĄG III dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego"
+      ]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:cwal",
@@ -1402,9 +1397,7 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2,
-      "requirements": [
-        "zdolność „Galop”"
-      ]
+      "requirements": ["zdolność „Galop”"]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:galop",
@@ -1415,9 +1408,7 @@
       "text": "Na końcu każdej tury w której wierzchowiec jest objęty zdolnością „Kłus”, zasięg jego ruchów zwiększa się o dodatkowe +1/+1/+2 a szansa na trafienie jego lub jeźdźca spada o 7. Efekt kończy się na początku tury, jeżeli jeździec nie użyje ponownie „Kłusu” (bonus nie kumuluje się).",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": [
-        "„Kłus”"
-      ]
+      "requirements": ["„Kłus”"]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:jezdziecki_unik",
@@ -1429,9 +1420,7 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2,
-      "requirements": [
-        "zdolność „Swoboda w siodle”"
-      ]
+      "requirements": ["zdolność „Swoboda w siodle”"]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:pelne_oddanie",
@@ -1443,9 +1432,7 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 2,
-      "requirements": [
-        "zdolność „Wierność”"
-      ]
+      "requirements": ["zdolność „Wierność”"]
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:wiernosc",
@@ -1456,9 +1443,7 @@
       "text": "Zwiększa bonus do „Odwagi” zapewniany przez zdolność „Zaufanie” o dodatkowe 10. Całość bonusu otrzymuje również jeździec.",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": [
-        "zdolność „Zaufanie”"
-      ]
+      "requirements": ["zdolność „Zaufanie”"]
     },
     {
       "id": "supplement:dostep_do_kregu_iii_manewry_jezdzieckie",
@@ -1728,13 +1713,7 @@
           "Cel rzuca na „Koncentrację” 2 razy i wybiera gorszy wynik"
         ]
       ],
-      "aliases": [
-        "halucynacja",
-        "modyfikatory",
-        "tabela",
-        "zasady",
-        "efekty"
-      ]
+      "aliases": ["halucynacja", "modyfikatory", "tabela", "zasady", "efekty"]
     },
     {
       "id": "ability:ksiega_dominacji:fala_apatii",

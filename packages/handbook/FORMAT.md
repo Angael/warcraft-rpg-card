@@ -25,6 +25,10 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
   line). Remove it from the owner's `text` (the renderer shows child tables under the parent).
 - A table entry's `text` holds only notes that are not in `rows` (often `""`). Never a raw dump of
   the table.
+- Not a table: a creature's WS…CHA characteristics row is part of its stat block → keys in the
+  creature's `stats` (`struct-statblock-table`).
+- A table or section that continues across a page break ("ciąg dalszy", "(cd.)") is one entry: append
+  the rows / reparent the children to the first part (`struct-continuation`).
 
 ## Grouping
 - `parentId` points at the real handbook section that defines the entry (e.g. keywords → `rule:cechy_i_statystyki`,
@@ -44,6 +48,15 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
 - `refs`: ids of entries the text points to (e.g. Herbalizm → the ingredient table / ingredient
   entries; "tworzenie mikstur z tabeli mikstur specyficznych" → that table / recipe entries).
   Only existing ids.
+- `name` is the handbook heading only. "Nazwa – opis" → `name: "Nazwa"`, description in `text`
+  (`struct-name-description`); `(aktywna)`/`(pasywna)` after a name → `activation`
+  (`struct-activation-in-name`).
+- Unnamed traits (bullets under "Efekty pasywne:" etc.) are never named after their own first words:
+  on creatures they are `actions` with `name: "Cecha"`; unnamed path options use the whole sentence
+  as `name` (`struct-truncated-name`). A sentence wrapped across a PDF line must not be cut into
+  name + text (`struct-split-sentence`, checked against the source page).
+- Tiers/sections of a path or advanced book hang under that path, not next to the class's own
+  same-named ones (`struct-sibling-duplicate`).
 
 ## Entry links in text
 The wiki auto-links a name in „quotes” that exactly matches an entry, plus the first mention of each

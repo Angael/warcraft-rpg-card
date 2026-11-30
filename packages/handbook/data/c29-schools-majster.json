@@ -19,7 +19,8 @@
       "classId": "class:majster",
       "circleNotes": {
         "3": "Dostęp do zdolności tego kręgu nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne dla każdego Majstra po osiągnięciu poziomu 15-tego."
-      }
+      },
+      "pageEnd": 385
     },
     {
       "id": "ability:inzynieria_ogolna:zawodowy_inzynier",
@@ -1292,13 +1293,6 @@
         "Koszt": "4 Energii, 1 Złomu",
         "Szansa": "Majsterkowanie + 15"
       }
-    }
-  ],
-  "leftovers": [
-    {
-      "page": 385,
-      "text": "[dostęp do zdolności tego kręgu nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne dla każdego Majstra po osiągnięciu poziomu 15-tego]",
-      "reason": "Uwaga wprowadzająca do Kręgu III; nie jest treścią pojedynczej zdolności."
     }
   ]
 }

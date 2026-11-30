@@ -543,10 +543,10 @@
     {
       "id": "pathOption:lotr:truciciel:1:otrzymujesz_zdolnosc_trucizny_na_bronie_z",
       "kind": "pathOption",
-      "name": "Otrzymujesz zdolność „Trucizny na Bronie” z",
+      "name": "Otrzymujesz zdolność „Trucizny na Bronie” z księgi Zabójstwa Łotra.",
       "page": 92,
       "parentId": "pathLevel:lotr:truciciel:1",
-      "text": "księgi Zabójstwa Łotra.",
+      "text": "Otrzymujesz zdolność „Trucizny na Bronie” z księgi Zabójstwa Łotra.",
       "classPathId": "classPath:lotr:truciciel",
       "level": 1
     },
@@ -705,10 +705,10 @@
     {
       "id": "pathOption:lotr:truciciel:16:1_wybrana_mikstura_trzeciego_poziomu_nawet",
       "kind": "pathOption",
-      "name": "+1 wybrana mikstura trzeciego poziomu (nawet",
+      "name": "+1 wybrana mikstura trzeciego poziomu (nawet jeśli nie wybrano „Prawdziwy Alchemik”)",
       "page": 92,
       "parentId": "pathLevel:lotr:truciciel:16",
-      "text": "jeśli nie wybrano „Prawdziwy Alchemik”)",
+      "text": "+1 wybrana mikstura trzeciego poziomu (nawet jeśli nie wybrano „Prawdziwy Alchemik”)",
       "classPathId": "classPath:lotr:truciciel",
       "level": 16
     },
@@ -1347,10 +1347,10 @@
     {
       "id": "pathOption:lotr:przedsiebiorca:1:4_pu_do_wydania_na_umiejetnosci_podstawowe",
       "kind": "pathOption",
-      "name": "+4 PU do wydania na Umiejętności podstawowe",
+      "name": "+4 PU do wydania na Umiejętności podstawowe poziomu 1-wszego i 2-giego",
       "page": 96,
       "parentId": "pathLevel:lotr:przedsiebiorca:1",
-      "text": "poziomu 1-wszego i 2-giego",
+      "text": "+4 PU do wydania na Umiejętności podstawowe poziomu 1-wszego i 2-giego",
       "classPathId": "classPath:lotr:przedsiebiorca",
       "level": 1
     },
@@ -1518,10 +1518,10 @@
     {
       "id": "pathOption:lotr:przedsiebiorca:17:cwany_osobnik_jesli_twoja_reputacja_jest_na",
       "kind": "pathOption",
-      "name": "Cwany Osobnik –jeśli twoja reputacja jest na",
+      "name": "Cwany Osobnik",
       "page": 96,
       "parentId": "pathLevel:lotr:przedsiebiorca:17",
-      "text": "poziomie „Szary Przedsiębiorca” lub niższa, zyskujesz dostęp do zdolności z Księgi Mistrzostwa Cieni [Krąg 1-]. Zyskujesz 2 PU do wydania na zdolności z tej Księgi.",
+      "text": "Jeśli twoja reputacja jest na poziomie „Szary Przedsiębiorca” lub niższa, zyskujesz dostęp do zdolności z Księgi Mistrzostwa Cieni [Krąg 1-]. Zyskujesz 2 PU do wydania na zdolności z tej Księgi.",
       "classPathId": "classPath:lotr:przedsiebiorca",
       "level": 17
     },
@@ -1577,10 +1577,10 @@
     {
       "id": "pathOption:lotr:zwadzca:1:mistrzostwo_broni_bialej_mbb_lotra_podnosi_sie",
       "kind": "pathOption",
-      "name": "Mistrzostwo Broni Białej (MBB) Łotra podnosi się",
+      "name": "Mistrzostwo Broni Białej (MBB) Łotra podnosi się na poziom wyższy, nawet jeśli nie spełnia wymagań poziomu.",
       "page": 97,
       "parentId": "pathLevel:lotr:zwadzca:1",
-      "text": "na poziom wyższy, nawet jeśli nie spełnia wymagań poziomu.",
+      "text": "Mistrzostwo Broni Białej (MBB) Łotra podnosi się na poziom wyższy, nawet jeśli nie spełnia wymagań poziomu.",
       "classPathId": "classPath:lotr:zwadzca",
       "level": 1
     },
@@ -2125,10 +2125,10 @@
     {
       "id": "pathOption:lotr:bukanier:13:1_poziom_umiejetnosci_podstawowej_zegluga",
       "kind": "pathOption",
-      "name": "+1 poziom umiejętności podstawowej „Żegluga &",
+      "name": "+1 poziom umiejętności podstawowej „Żegluga & Nawigacja”",
       "page": 99,
       "parentId": "pathLevel:lotr:bukanier:13",
-      "text": "Nawigacja”, +3 PER",
+      "text": "+3 PER",
       "classPathId": "classPath:lotr:bukanier",
       "level": 13
     },

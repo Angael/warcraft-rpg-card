@@ -1,7 +1,11 @@
 import { createDefaultCharacter } from "@/types/character";
 import { ORIGIN_ID, RACE_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
-import { parseStoredCharacter, toPersistedCharacter } from "./persistence";
+import {
+  applyDerivedFields,
+  parseStoredCharacter,
+  toPersistedCharacter,
+} from "./persistence";
 
 describe("character persistence boundary", () => {
   it("loads a persisted envelope", () => {
@@ -48,5 +52,24 @@ describe("character persistence boundary", () => {
     const loaded = parseStoredCharacter(legacy);
 
     expect(loaded?.originId).toBe(ORIGIN_ID.ludzie__krolestwo_stormwind);
+  });
+
+  it("applies Atletyka 5 Kondycja once, on top of manual bonuses", () => {
+    const character = createDefaultCharacter();
+    character.characteristics.STA.base = 20;
+    character.skills.atletyka = { rank: 5 };
+    character.resources.maxStaminaBonus = 2;
+
+    const derived = applyDerivedFields(character);
+    expect(derived.resources.stamina.max).toBe(9);
+
+    const reloaded = parseStoredCharacter(toPersistedCharacter(derived));
+    expect(reloaded?.resources.stamina.max).toBe(9);
+    expect(
+      applyDerivedFields(applyDerivedFields(derived)).resources.stamina.max,
+    ).toBe(9);
+
+    derived.skills.atletyka = { rank: 4 };
+    expect(applyDerivedFields(derived).resources.stamina.max).toBe(8);
   });
 });

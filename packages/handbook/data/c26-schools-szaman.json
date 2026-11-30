@@ -16,7 +16,11 @@
       ],
       "parentId": "class:szaman",
       "text": "",
-      "classId": "class:szaman"
+      "classId": "class:szaman",
+      "circleNotes": {
+        "3": "Dostęp do zdolności tego kręgu nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne dla każdego Szamana po osiągnięciu poziomu 15-tego."
+      },
+      "pageEnd": 332
     },
     {
       "id": "abilitySchool:powietrze",
@@ -138,7 +142,8 @@
       "parentId": "abilitySchool:harmonia_zywiolow",
       "text": "Masz możliwość przesunięcia jednego ze swoich Punktów Przygotowania do Puli Rytualnej. Można użyć raz na dzień. Wymaga to skupienia się i poświęcenia na tą czynność 30 minut [spędzonych na medytacji]. Po osiągnięciu poziomu 20, zyskujesz możliwość używania tej zdolności maksymalnie 2 razy na dzień.\n\n### Pula Rytualna\n\nspecjalne Punkty Przygotowania, które nie resetują się na początku każdego dnia. Można posiadać maksymalnie 15 Punktów Przygotowania w tej Puli. Punkty z tej puli nie mogą być używane do zasilenia zdolności o czasie rzucania krótszym niż 30 minut.",
       "circle": 1,
-      "activation": "pasywna"
+      "activation": "pasywna",
+      "pageEnd": 331
     },
     {
       "id": "ability:harmonia_zywiolow:moc_i_sila",

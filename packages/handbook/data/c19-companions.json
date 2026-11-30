@@ -4,45 +4,6 @@
   "pageEnd": 207,
   "entries": [
     {
-      "id": "table:statystyki_ofensywny_przywolany",
-      "kind": "table",
-      "name": "Cechy — OFENSYWNY",
-      "page": 192,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "20 + 1/3 CHA",
-          "1/3 CHA - 10",
-          "10 + 1/3 CHA",
-          "15 + 1/3 CHA",
-          "10 + 1/3 CHA",
-          "15 + 1/3 CHA",
-          "1/3 CHA -5",
-          "1/3 CHA -5",
-          "1/3 CHA"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "ofensywny",
-        "przywolany",
-        "tabela",
-        "zasady"
-      ],
-      "parentId": "creature:ofensywny_przywolany"
-    },
-    {
       "id": "ability:istoty_przywolane:ofensywny_furia",
       "kind": "ability",
       "name": "Furia",
@@ -65,6 +26,15 @@
       "text": "Umiejętności Podstawowe: Akrobatyka (1), Atletyka (1), Pływanie (2), [[Przeszukiwanie|skill:przeszukiwanie]] (2), Sztuka Przetrwania (2), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] & Przesłuchiwanie (1)",
       "group": "Zwierzęcy Towarzysze",
       "stats": {
+        "WS": "20 + 1/3 CHA",
+        "BS": "1/3 CHA - 10",
+        "STR": "10 + 1/3 CHA",
+        "AGY": "15 + 1/3 CHA",
+        "STA": "10 + 1/3 CHA",
+        "PER": "15 + 1/3 CHA",
+        "INT": "1/3 CHA -5",
+        "SPT": "1/3 CHA -5",
+        "CHA": "1/3 CHA",
         "Życie": "10 + 1/10 CHA + 1/2 poziomu",
         "Pancerz": "2",
         "Obrażenia": "1d10+1/10 CHA",
@@ -80,45 +50,6 @@
         "Szansa na Ukrycie": "20 + 1/2 CHA"
       },
       "actions": []
-    },
-    {
-      "id": "table:statystyki_defensyny_przywolany",
-      "kind": "table",
-      "name": "Cechy — DEFENSYNY",
-      "page": 192,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "10 + 1/3 CHA",
-          "1/3 CHA - 15",
-          "15 + 1/3 CHA",
-          "5 + 1/3 CHA",
-          "20 + 1/3 CHA",
-          "5 + 1/3 CHA",
-          "1/3 CHA -5",
-          "1/3 CHA -5",
-          "1/3 CHA"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "defensyny",
-        "przywolany",
-        "tabela",
-        "zasady"
-      ],
-      "parentId": "creature:defensyny_przywolany"
     },
     {
       "id": "ability:istoty_przywolane:defensyny_ryk",
@@ -137,7 +68,7 @@
     {
       "id": "creature:defensyny_przywolany",
       "kind": "creature",
-      "name": "Defensyny",
+      "name": "Defensywny",
       "page": 192,
       "images": [
         {
@@ -148,6 +79,15 @@
       "text": "Umiejętności Podstawowe: Atletyka (2), Pływanie (1), [[Przeszukiwanie|skill:przeszukiwanie]] (1), Sztuka Przetrwania (2), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] & Przesłuchiwanie (2)",
       "group": "Zwierzęcy Towarzysze",
       "stats": {
+        "WS": "10 + 1/3 CHA",
+        "BS": "1/3 CHA - 15",
+        "STR": "15 + 1/3 CHA",
+        "AGY": "5 + 1/3 CHA",
+        "STA": "20 + 1/3 CHA",
+        "PER": "5 + 1/3 CHA",
+        "INT": "1/3 CHA -5",
+        "SPT": "1/3 CHA -5",
+        "CHA": "1/3 CHA",
         "Życie": "12 + 1/10 CHA + poziom",
         "Pancerz": "2",
         "Obrażenia": "1d8+1/15 CHA",
@@ -163,45 +103,6 @@
         "Szansa na Ukrycie": "5 + 1/2 CHA"
       },
       "actions": []
-    },
-    {
-      "id": "table:statystyki_przebiegly_przywolany",
-      "kind": "table",
-      "name": "Cechy — PRZEBIEGŁY",
-      "page": 193,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "1/3 CHA",
-          "15 + 1/3 CHA",
-          "5 + 1/3 CHA",
-          "25 + 1/3 CHA",
-          "5 + 1/3 CHA",
-          "25 + 1/3 CHA",
-          "1/3 CHA -5",
-          "1/3 CHA -5",
-          "1/3 CHA"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "przebiegly",
-        "przywolany",
-        "tabela",
-        "zasady"
-      ],
-      "parentId": "creature:przebiegly_przywolany"
     },
     {
       "id": "ability:istoty_przywolane:przebiegly_trujace_ataki",
@@ -239,6 +140,15 @@
       "text": "Umiejętności podstawowe: Akrobatyka (1), Blefowanie (1), Kuglarstwo (1), Odgrywanie & Występy (1), Pływanie (1), [[Przeszukiwanie|skill:przeszukiwanie]] (2), Sztuka Przetrwania (2)",
       "group": "Zwierzęcy Towarzysze",
       "stats": {
+        "WS": "1/3 CHA",
+        "BS": "15 + 1/3 CHA",
+        "STR": "5 + 1/3 CHA",
+        "AGY": "25 + 1/3 CHA",
+        "STA": "5 + 1/3 CHA",
+        "PER": "25 + 1/3 CHA",
+        "INT": "1/3 CHA -5",
+        "SPT": "1/3 CHA -5",
+        "CHA": "1/3 CHA",
         "Życie": "8 + 1/15 CHA + 1/2 poziomu",
         "Pancerz": "1",
         "Obrażenia": "1d8+1/10 CHA",
@@ -402,31 +312,12 @@
       ]
     },
     {
-      "id": "ability:istoty_przywolane:zywiolak_powietrza_odpornosc_na_spetanie_i_ogluszenie",
-      "kind": "ability",
-      "name": "Odporność na Spętanie i Ogłuszenie.",
-      "page": 196,
-      "parentId": "creature:zywiolak_powietrza_przywolany",
-      "text": "Odporność na [[Spętanie|keyword:spetanie]] i [[Ogłuszenie|keyword:ogluszenie_x]]."
-    },
-    {
       "id": "ability:istoty_przywolane:zywiolak_powietrza_wichura",
       "kind": "ability",
       "name": "Wichura",
       "page": 196,
       "parentId": "creature:zywiolak_powietrza_przywolany",
       "text": "Może wykonać w swojej turze wiele akcji tego samego typu."
-    },
-    {
-      "id": "ability:istoty_przywolane:zywiolak_powietrza_szansa_na_blok_20",
-      "kind": "ability",
-      "name": "Szansa na Blok: 20%",
-      "page": 196,
-      "parentId": "creature:zywiolak_powietrza_przywolany",
-      "text": "",
-      "fields": {
-        "Szansa na Blok": "20%"
-      }
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_powietrza_tornado",
@@ -443,45 +334,6 @@
       }
     },
     {
-      "id": "table:statystyki_zywiolak_powietrza_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK POWIETRZA",
-      "page": 196,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "35",
-          "15",
-          "24",
-          "34",
-          "34",
-          "25",
-          "20",
-          "43",
-          "18"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "powietrza",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_powietrza_przywolany"
-    },
-    {
       "id": "creature:zywiolak_powietrza_przywolany",
       "kind": "creature",
       "name": "Żywiołak Powietrza",
@@ -496,6 +348,15 @@
       "text": "Przywoływany przez: Przywołanie Żywiołaka",
       "size": "średnia",
       "stats": {
+        "WS": "35",
+        "BS": "15",
+        "STR": "24",
+        "AGY": "34",
+        "STA": "34",
+        "PER": "25",
+        "INT": "20",
+        "SPT": "43",
+        "CHA": "18",
         "Życie": "9",
         "Pancerz": "1",
         "Zasięg ruchu": "4/6/10 [bonus do obrażeń Szarży: +2]",
@@ -506,30 +367,20 @@
         "Koncentracja": "45",
         "Spostrzegawczość": "35",
         "Ukrycie": "20",
-        "Odwaga": "50"
+        "Odwaga": "50",
+        "Szansa na Blok": "20%"
       },
       "actions": [
         {
           "name": "Atak podstawowy",
           "text": "1d6+1 [fizyczne], 55%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Odporność na [[Spętanie|keyword:spetanie]] i [[Ogłuszenie|keyword:ogluszenie_x]].",
+          "activation": "pasywna"
         }
       ]
-    },
-    {
-      "id": "ability:istoty_przywolane:zywiolak_wody_ataki_okazji_zadaja_1_obrazen_i_maja_20_szansy_na",
-      "kind": "ability",
-      "name": "Ataki okazji zadają +1 obrażeń i mają +20% szansy na",
-      "page": 196,
-      "parentId": "creature:zywiolak_wody_przywolany",
-      "text": "Ataki okazji zadają +1 obrażeń i mają +20% szansy na sukces."
-    },
-    {
-      "id": "ability:istoty_przywolane:zywiolak_wody_odpornosc_na_spowolnienie_i_spetanie",
-      "kind": "ability",
-      "name": "Odporność na Spowolnienie i Spętanie.",
-      "page": 196,
-      "parentId": "creature:zywiolak_wody_przywolany",
-      "text": "Odporność na [[Spowolnienie|keyword:spowolnienie_x_y]] i [[Spętanie|keyword:spetanie]]."
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_wody_wodny_pocisk",
@@ -563,45 +414,6 @@
       }
     },
     {
-      "id": "table:statystyki_zywiolak_wody_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK WODY",
-      "page": 196,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "15",
-          "12",
-          "28",
-          "14",
-          "40",
-          "20",
-          "20",
-          "60",
-          "16"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "wody",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_wody_przywolany"
-    },
-    {
       "id": "creature:zywiolak_wody_przywolany",
       "kind": "creature",
       "name": "Żywiołak Wody",
@@ -616,6 +428,15 @@
       "text": "Przywoływany przez: Przywołanie Żywiołaka",
       "size": "średnia",
       "stats": {
+        "WS": "15",
+        "BS": "12",
+        "STR": "28",
+        "AGY": "14",
+        "STA": "40",
+        "PER": "20",
+        "INT": "20",
+        "SPT": "60",
+        "CHA": "16",
         "Życie": "11",
         "Odporność na magię": "1",
         "Zasięg ruchu": "3/5/- [bonus do obrażeń Szarży: +1]",
@@ -632,6 +453,16 @@
         {
           "name": "Atak podstawowy",
           "text": "1d6+2 [fizyczne], 25%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Ataki okazji zadają +1 obrażeń i mają +20% szansy na sukces.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Cecha",
+          "text": "Odporność na [[Spowolnienie|keyword:spowolnienie_x_y]] i [[Spętanie|keyword:spetanie]].",
+          "activation": "pasywna"
         }
       ]
     },
@@ -652,45 +483,6 @@
       "text": "na koniec tury zadaje 1 punkt [[obrażeń prawdziwych|keyword:prawdziwe]] wszystkim istotom w rozbłysku."
     },
     {
-      "id": "table:statystyki_zywiolak_ognia_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK OGNIA",
-      "page": 197,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "30",
-          "12",
-          "24",
-          "34",
-          "34",
-          "25",
-          "20",
-          "26",
-          "18"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "ognia",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_ognia_przywolany"
-    },
-    {
       "id": "creature:zywiolak_ognia_przywolany",
       "kind": "creature",
       "name": "Żywiołak Ognia",
@@ -705,6 +497,15 @@
       "text": "34\nPER\n25\nINT\n20\nSPT\n26\nCHA\n18\nSTA\n59\nPER\n20\nINT\n20\nSPT\n26\nCHA\n18",
       "size": "średnia",
       "stats": {
+        "WS": "30",
+        "BS": "12",
+        "STR": "24",
+        "AGY": "34",
+        "STA": "34",
+        "PER": "25",
+        "INT": "20",
+        "SPT": "26",
+        "CHA": "18",
         "Życie": "11",
         "Zasięg strzału": "8j.",
         "Zasięg ruchu": "3/5/- [bonus do obrażeń Szarży: +2]",
@@ -737,45 +538,6 @@
       "text": "Na początku tury wywołuje Prowokację (1)."
     },
     {
-      "id": "table:statystyki_zywiolak_ziemi_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK ZIEMI",
-      "page": 197,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "30",
-          "20",
-          "40",
-          "16",
-          "59",
-          "20",
-          "20",
-          "26",
-          "18"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "ziemi",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_ziemi_przywolany"
-    },
-    {
       "id": "creature:zywiolak_ziemi_przywolany",
       "kind": "creature",
       "name": "Żywiołak Ziemi",
@@ -790,6 +552,15 @@
       "text": "",
       "size": "duża",
       "stats": {
+        "WS": "30",
+        "BS": "20",
+        "STR": "40",
+        "AGY": "16",
+        "STA": "59",
+        "PER": "20",
+        "INT": "20",
+        "SPT": "26",
+        "CHA": "18",
         "Życie": "17",
         "Pancerz": "4",
         "Akcje reakcji": "2",
@@ -808,14 +579,6 @@
           "text": "1d8+2 [fizyczne] 40%"
         }
       ]
-    },
-    {
-      "id": "ability:istoty_przywolane:pomniejszy_zywiolak_powietrza_istota_posiada_wyczucie_aury_1_35",
-      "kind": "ability",
-      "name": "Istota posiada „Wyczucie Aury (1)” (35%)",
-      "page": 198,
-      "parentId": "creature:pomniejszy_zywiolak_powietrza_przywolany",
-      "text": "Istota posiada „Wyczucie Aury (1)” (35%)"
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_powietrza_powietrzna_forma",
@@ -842,45 +605,6 @@
       "text": "Kiedy Duch jest w „Powietrznej Formie” szansa na „Ukrycie” wzrasta do 70% i wymaga „Wyczucia Aury (2)” do wykrycia obecności „nietypowej energii żywiołu Powietrza”, a „Wyczucia Aury (3)” do konkretnego zlokalizowania istoty."
     },
     {
-      "id": "table:statystyki_pomniejszy_zywiolak_powietrza_przywolany",
-      "kind": "table",
-      "name": "Cechy — POMNIEJSZY ŻYWIOŁAK POWIETRZA",
-      "page": 198,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "17",
-          "8",
-          "12",
-          "18",
-          "17",
-          "13",
-          "10",
-          "22",
-          "9"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "pomniejszy",
-        "zywiolak",
-        "powietrza",
-        "przywolany"
-      ],
-      "parentId": "creature:pomniejszy_zywiolak_powietrza_przywolany"
-    },
-    {
       "id": "creature:pomniejszy_zywiolak_powietrza_przywolany",
       "kind": "creature",
       "name": "Pomniejszy Żywiołak Powietrza",
@@ -895,6 +619,15 @@
       "text": "",
       "size": "malutka: -15 do szansy na trafienie",
       "stats": {
+        "WS": "17",
+        "BS": "8",
+        "STR": "12",
+        "AGY": "18",
+        "STA": "17",
+        "PER": "13",
+        "INT": "10",
+        "SPT": "22",
+        "CHA": "9",
         "Życie": "2",
         "Zasięg strzału": "10 j.",
         "Pancerz": "1",
@@ -913,16 +646,13 @@
         {
           "name": "Strzał podstawowy",
           "text": "1d4-1 [Błyskawica] 50%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Istota posiada „Wyczucie Aury (1)” (35%)",
+          "activation": "pasywna"
         }
       ]
-    },
-    {
-      "id": "ability:istoty_przywolane:pomniejszy_zywiolak_ognia_istota_posiada_wyczucie_aury_1_40",
-      "kind": "ability",
-      "name": "Istota posiada „Wyczucie Aury (1)” (40%)",
-      "page": 198,
-      "parentId": "creature:pomniejszy_zywiolak_ognia_przywolany",
-      "text": "Istota posiada „Wyczucie Aury (1)” (40%)"
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_ognia_ognik",
@@ -949,45 +679,6 @@
       "text": "duszek może przenieść się poprzez Krainę Ognia do źródła Ognia niemagicznego znajdującego się w zasięgu 20 j. [metrów]. Zajmuje to 0,5 tury i jest pewne."
     },
     {
-      "id": "table:statystyki_pomniejszy_zywiolak_ognia_przywolany",
-      "kind": "table",
-      "name": "Cechy — POMNIEJSZY ŻYWIOŁAK OGNIA",
-      "page": 198,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "15",
-          "6",
-          "12",
-          "17",
-          "17",
-          "13",
-          "10",
-          "13",
-          "9"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "pomniejszy",
-        "zywiolak",
-        "ognia",
-        "przywolany"
-      ],
-      "parentId": "creature:pomniejszy_zywiolak_ognia_przywolany"
-    },
-    {
       "id": "creature:pomniejszy_zywiolak_ognia_przywolany",
       "kind": "creature",
       "name": "Pomniejszy Żywiołak Ognia",
@@ -1002,6 +693,15 @@
       "text": "",
       "size": "malutka: -15 do szansy na trafienie",
       "stats": {
+        "WS": "15",
+        "BS": "6",
+        "STR": "12",
+        "AGY": "17",
+        "STA": "17",
+        "PER": "13",
+        "INT": "10",
+        "SPT": "13",
+        "CHA": "9",
         "Życie": "3",
         "Zasięg strzału": "8 j.",
         "Odporność na magię": "5",
@@ -1019,16 +719,13 @@
         {
           "name": "Strzał podstawowy",
           "text": "1 [ogień, [[przebijające|keyword:przebijajace]]] 40%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Istota posiada „Wyczucie Aury (1)” (40%)",
+          "activation": "pasywna"
         }
       ]
-    },
-    {
-      "id": "ability:istoty_przywolane:pomniejszy_zywiolak_ziemi_istota_moze_uzywac_wyczucia_aury_20",
-      "kind": "ability",
-      "name": "Istota może używać „Wyczucia Aury” (20%)",
-      "page": 199,
-      "parentId": "creature:pomniejszy_zywiolak_ziemi_przywolany",
-      "text": "Istota może używać „Wyczucia Aury” (20%)"
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_ziemi_wyczucie_gruntu",
@@ -1063,45 +760,6 @@
       "text": "kiedy Żywiołak jest zagrzebany, może przekopywać się przez kamienne lub ziemne podłoża. Przemieszcza się tak tempem 1 jednostki [metra] na minutę. Robiącego podkop Ducha można usłyszeć [test na [[Spostrzegawczość|skill:spostrzegawczosc]] – 20]."
     },
     {
-      "id": "table:statystyki_pomniejszy_zywiolak_ziemi_przywolany",
-      "kind": "table",
-      "name": "Cechy — POMNIEJSZY ŻYWIOŁAK ZIEMI",
-      "page": 199,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "15",
-          "10",
-          "20",
-          "8",
-          "30",
-          "10",
-          "10",
-          "13",
-          "9"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "pomniejszy",
-        "zywiolak",
-        "ziemi",
-        "przywolany"
-      ],
-      "parentId": "creature:pomniejszy_zywiolak_ziemi_przywolany"
-    },
-    {
       "id": "creature:pomniejszy_zywiolak_ziemi_przywolany",
       "kind": "creature",
       "name": "Pomniejszy Żywiołak Ziemi",
@@ -1116,6 +774,15 @@
       "text": "",
       "size": "malutka: -15 do szansy na trafienie",
       "stats": {
+        "WS": "15",
+        "BS": "10",
+        "STR": "20",
+        "AGY": "8",
+        "STA": "30",
+        "PER": "10",
+        "INT": "10",
+        "SPT": "13",
+        "CHA": "9",
         "Życie": "6",
         "Pancerz": "3",
         "Odporność na magię": "3",
@@ -1133,16 +800,13 @@
         {
           "name": "Atak podstawowy",
           "text": "1d3+1 [fizyczne] 40%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Istota może używać „Wyczucia Aury” (20%)",
+          "activation": "pasywna"
         }
       ]
-    },
-    {
-      "id": "ability:istoty_przywolane:pomniejszy_zywiolak_wody_istota_posiada_wyczucie_aury_2_55",
-      "kind": "ability",
-      "name": "Istota posiada „Wyczucie Aury (2)” (55%)",
-      "page": 200,
-      "parentId": "creature:pomniejszy_zywiolak_wody_przywolany",
-      "text": "Istota posiada „Wyczucie Aury (2)” (55%)"
     },
     {
       "id": "ability:istoty_przywolane:pomniejszy_zywiolak_wody_kaluza",
@@ -1169,45 +833,6 @@
       "text": "Duszek może użyć części swojej mocy, by wspomóc sojusznika. Może uzdrowić istotę w zasięgu do 3 j. za 1 [[punkt Życia|keyword:zycie]]. Akcja ta ma szansę na sukces równą 50%, zajmuje 0,5 tury, ale nie może być użyte w jednej turze wraz ze strzałem podstawowym. Uzdrowiony sojusznik zyskuje bonus +5 do sukcesu kolejnej akcji lub reakcji, jakiej się podejmie."
     },
     {
-      "id": "table:statystyki_pomniejszy_zywiolak_wody_przywolany",
-      "kind": "table",
-      "name": "Cechy — POMNIEJSZY ŻYWIOŁAK WODY",
-      "page": 200,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "8",
-          "6",
-          "14",
-          "7",
-          "20",
-          "10",
-          "10",
-          "30",
-          "8"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "pomniejszy",
-        "zywiolak",
-        "wody",
-        "przywolany"
-      ],
-      "parentId": "creature:pomniejszy_zywiolak_wody_przywolany"
-    },
-    {
       "id": "creature:pomniejszy_zywiolak_wody_przywolany",
       "kind": "creature",
       "name": "Pomniejszy Żywiołak Wody",
@@ -1222,6 +847,15 @@
       "text": "",
       "size": "malutka: -15 do szansy na trafienie",
       "stats": {
+        "WS": "8",
+        "BS": "6",
+        "STR": "14",
+        "AGY": "7",
+        "STA": "20",
+        "PER": "10",
+        "INT": "10",
+        "SPT": "30",
+        "CHA": "8",
         "Życie": "5",
         "Zasięg strzalu": "8j.",
         "Pancerz": "2",
@@ -1240,6 +874,11 @@
         {
           "name": "Strzał podstawowy",
           "text": "1d3 [Natura] 30%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Istota posiada „Wyczucie Aury (2)” (55%)",
+          "activation": "pasywna"
         }
       ]
     },
@@ -1267,45 +906,6 @@
       }
     },
     {
-      "id": "table:statystyki_feniks_przywolany",
-      "kind": "table",
-      "name": "Cechy — FENIKS",
-      "page": 200,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "35",
-          "15",
-          "20",
-          "35",
-          "35",
-          "30",
-          "40",
-          "35",
-          "25"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "feniks",
-        "przywolany",
-        "tabela",
-        "zasady"
-      ],
-      "parentId": "creature:feniks_przywolany"
-    },
-    {
       "id": "creature:feniks_przywolany",
       "kind": "creature",
       "name": "Feniks",
@@ -1320,6 +920,15 @@
       "text": "30\nINT\n40\nSPT\n35\nCHA\n25",
       "size": "duża",
       "stats": {
+        "WS": "35",
+        "BS": "15",
+        "STR": "20",
+        "AGY": "35",
+        "STA": "35",
+        "PER": "30",
+        "INT": "40",
+        "SPT": "35",
+        "CHA": "25",
         "Życie": "18",
         "Pancerz": "0",
         "Odporność na magię": "3",
@@ -1341,22 +950,6 @@
       ]
     },
     {
-      "id": "ability:istoty_przywolane:zywiolak_mrozu_odpornosc_na_spowolnienie_i_spetanie",
-      "kind": "ability",
-      "name": "Odporność na „Spowolnienie” i „Spętanie”.",
-      "page": 201,
-      "parentId": "creature:zywiolak_mrozu_przywolany",
-      "text": "Odporność na „Spowolnienie” i „Spętanie”."
-    },
-    {
-      "id": "ability:istoty_przywolane:zywiolak_mrozu_skuteczne_ataki_podstawowe_i_zdolnosci_istoty",
-      "kind": "ability",
-      "name": "Skuteczne Ataki podstawowe i zdolności istoty",
-      "page": 201,
-      "parentId": "creature:zywiolak_mrozu_przywolany",
-      "text": "Skuteczne Ataki podstawowe i zdolności istoty (zadano obrażenia) nakładają [[Spowolnienie|keyword:spowolnienie_x_y]] [1,1] i generują Magowi 1 ładunek „Lodowych Sopli”."
-    },
-    {
       "id": "ability:istoty_przywolane:zywiolak_mrozu_kula_lodu",
       "kind": "ability",
       "name": "Kula lodu",
@@ -1374,45 +967,6 @@
       }
     },
     {
-      "id": "table:statystyki_zywiolak_mrozu_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK MROZU",
-      "page": 201,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "30",
-          "12",
-          "32",
-          "20",
-          "50",
-          "20",
-          "30",
-          "50",
-          "16"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "mrozu",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_mrozu_przywolany"
-    },
-    {
       "id": "creature:zywiolak_mrozu_przywolany",
       "kind": "creature",
       "name": "Żywiołak Mrozu",
@@ -1427,6 +981,15 @@
       "text": "Przywoływany przez: Żywiołak Mrozu",
       "size": "duża",
       "stats": {
+        "WS": "30",
+        "BS": "12",
+        "STR": "32",
+        "AGY": "20",
+        "STA": "50",
+        "PER": "20",
+        "INT": "30",
+        "SPT": "50",
+        "CHA": "16",
         "Życie": "22",
         "Pancerz": "2",
         "Odporność na magię": "1",
@@ -1444,16 +1007,18 @@
         {
           "name": "Atak podstawowy",
           "text": "1d8+3 [fizyczne], 45%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Odporność na „Spowolnienie” i „Spętanie”.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Cecha",
+          "text": "Skuteczne Ataki podstawowe i zdolności istoty (zadano obrażenia) nakładają [[Spowolnienie|keyword:spowolnienie_x_y]] [1,1] i generują Magowi 1 ładunek „Lodowych Sopli”.",
+          "activation": "pasywna"
         }
       ]
-    },
-    {
-      "id": "ability:istoty_przywolane:zywiolak_moczarow_zywiolak_posiada_plywanie_4_75_i_atletyke_1_40",
-      "kind": "ability",
-      "name": "Żywiołak posiada „Pływanie (4)” (75%) i „Atletykę (1)” (40%)",
-      "page": 201,
-      "parentId": "creature:zywiolak_moczarow_przywolany",
-      "text": "Żywiołak posiada „Pływanie (4)” (75%) i „Atletykę (1)” (40%)"
     },
     {
       "id": "ability:istoty_przywolane:zywiolak_moczarow_rozwoj_z_bagna",
@@ -1462,45 +1027,6 @@
       "page": 201,
       "parentId": "creature:zywiolak_moczarow_przywolany",
       "text": "na poziomie 10-tym obrażenia ataku podstawowego rosną do 1d8+3, a na poziomie 17-tym do 1d10+4.\n\nNa poziomach 10-tym i 20-tym, wartość [[Pancerza|keyword:pancerz]] Żywiołaka Moczarów wzrasta o +1."
-    },
-    {
-      "id": "table:statystyki_zywiolak_moczarow_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK MOCZARÓW",
-      "page": 201,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "20+poziom",
-          "-",
-          "30",
-          "20",
-          "40",
-          "30",
-          "15",
-          "30",
-          "10"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "moczarow",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_moczarow_przywolany"
     },
     {
       "id": "creature:zywiolak_moczarow_przywolany",
@@ -1517,6 +1043,15 @@
       "text": "Przywoływany przez: Żywiołak Moczarów (Mieszkaniec Moczarów), Żywiołak Moczarów (Bagienny Pustelnik)",
       "size": "średnia",
       "stats": {
+        "WS": "20+poziom",
+        "BS": "-",
+        "STR": "30",
+        "AGY": "20",
+        "STA": "40",
+        "PER": "30",
+        "INT": "15",
+        "SPT": "30",
+        "CHA": "10",
         "Życie": "4+1/2 poziomu + 1/5 STA(postaci)",
         "Szansa na trafienie krytyczne": "10+1/2 poziomu %",
         "Pancerz": "2",
@@ -1529,13 +1064,17 @@
         "Koncentracja": "45",
         "Spostrzegawczość": "30",
         "Ukrycie": "40",
-        "Odwaga": "65",
-        "CHA": "10"
+        "Odwaga": "65"
       },
       "actions": [
         {
           "name": "Atak podstawowy",
           "text": "1d6+2 [fizyczne] (WS+10 %)"
+        },
+        {
+          "name": "Cecha",
+          "text": "Żywiołak posiada „Pływanie (4)” (75%) i „Atletykę (1)” (40%)",
+          "activation": "pasywna"
         }
       ]
     },
@@ -1548,14 +1087,6 @@
       "text": "na koniec swojej tury przywraca wszystkim sojusznikom na obszarze rozbłysku 1d4 [[punktów Życia|keyword:zycie]]."
     },
     {
-      "id": "ability:istoty_przywolane:zywiolak_swiata_istota_posiada_atletyke_2_52_oraz_wyczucie",
-      "kind": "ability",
-      "name": "Istota posiada „Atletykę (2)” (52%), oraz „Wyczucie",
-      "page": 202,
-      "parentId": "creature:zywiolak_swiata_przywolany",
-      "text": "Istota posiada „Atletykę (2)” (52%), oraz „Wyczucie Aury (2)” (55%)"
-    },
-    {
       "id": "ability:istoty_przywolane:zywiolak_swiata_wybuch_azerytu",
       "kind": "ability",
       "name": "Wybuch Azerytu",
@@ -1563,45 +1094,6 @@
       "parentId": "creature:zywiolak_swiata_przywolany",
       "text": "trafienie krytyczne istoty nie powoduje zadania 150% obrażeń. Zamiast tego (po udanym ataku podstawowym w zakresie trafienia krytycznego) może jako akcja darmowa wywołać wybuch Energii na obszarze [3] (akcja natychmiastowa, pewna, „Inne”, o zasięgu 6 j.), który zada wrogom na obszarze 1d4+1 [[obrażeń prawdziwych|keyword:prawdziwe]] [Magia Tajemna] i przywróci sojusznikom na tym obszarze tyle samo Życia.",
       "activation": "pasywna"
-    },
-    {
-      "id": "table:statystyki_zywiolak_swiata_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK ŚWIATA",
-      "page": 202,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "35",
-          "14",
-          "42",
-          "25",
-          "35",
-          "32",
-          "20",
-          "35",
-          "20"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "swiata",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_swiata_przywolany"
     },
     {
       "id": "creature:zywiolak_swiata_przywolany",
@@ -1618,6 +1110,15 @@
       "text": "",
       "size": "duża",
       "stats": {
+        "WS": "35",
+        "BS": "14",
+        "STR": "42",
+        "AGY": "25",
+        "STA": "35",
+        "PER": "32",
+        "INT": "20",
+        "SPT": "35",
+        "CHA": "20",
         "Życie": "26",
         "Szansa na trafienie krytyczne": "20%",
         "Pancerz": "3",
@@ -1636,6 +1137,11 @@
         {
           "name": "Atak podstawowy",
           "text": "1d8+4 [fizyczne] 65%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Istota posiada „Atletykę (2)” (52%), oraz „Wyczucie Aury (2)” (55%)",
+          "activation": "pasywna"
         }
       ]
     },
@@ -1670,45 +1176,6 @@
       }
     },
     {
-      "id": "table:statystyki_zywiolak_tajemny_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK TAJEMNY",
-      "page": 202,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "30",
-          "14",
-          "32",
-          "32",
-          "32",
-          "40",
-          "22",
-          "25",
-          "16"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "tajemny",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_tajemny_przywolany"
-    },
-    {
       "id": "creature:zywiolak_tajemny_przywolany",
       "kind": "creature",
       "name": "Żywiołak Tajemny",
@@ -1723,6 +1190,15 @@
       "text": "",
       "size": "średnia",
       "stats": {
+        "WS": "30",
+        "BS": "14",
+        "STR": "32",
+        "AGY": "32",
+        "STA": "32",
+        "PER": "40",
+        "INT": "22",
+        "SPT": "25",
+        "CHA": "16",
         "Życie": "25",
         "Szansa na trafienie krytyczne": "18%",
         "Pancerz": "1",
@@ -1753,22 +1229,6 @@
       "text": "Żywiołak nie jest związany z osobą, która go przywołała. Jego wierność spoczywa we Władcy Żywiołu i innych potężnych istotach swojego żywiołu. Jeśli furiat ma wykonać test przeciwko zdolności przejmującej nad nim kontrolę, rzuca kością dwukrotnie i wybiera lepszy wynik."
     },
     {
-      "id": "ability:istoty_przywolane:furiat_istota_posiada_odpornosc_na_efekty_spetania_i_wyciszenia",
-      "kind": "ability",
-      "name": "Istota posiada odporność na efekty Spętania i Wyciszenia.",
-      "page": 203,
-      "parentId": "creature:furiat_przywolany",
-      "text": "Istota posiada odporność na efekty Spętania i Wyciszenia."
-    },
-    {
-      "id": "ability:istoty_przywolane:furiat_istota_posiada_zasob_energii",
-      "kind": "ability",
-      "name": "Istota posiada zasób Energii",
-      "page": 203,
-      "parentId": "creature:furiat_przywolany",
-      "text": "maksymalnie 6 punktów. Furiat regeneruje 1 [[punkt Energii|keyword:energia]] za każdą minutę poza walką."
-    },
-    {
       "id": "ability:istoty_przywolane:furiat_pocisk_gniewu",
       "kind": "ability",
       "name": "Pocisk Gniewu",
@@ -1782,45 +1242,6 @@
         "Zasięg": "10",
         "Szansa": "70%"
       }
-    },
-    {
-      "id": "table:statystyki_furiat_przywolany",
-      "kind": "table",
-      "name": "Cechy — FURIAT",
-      "page": 203,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "45",
-          "26",
-          "44",
-          "32",
-          "42",
-          "20",
-          "22",
-          "42",
-          "26"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "furiat",
-        "przywolany",
-        "tabela",
-        "zasady"
-      ],
-      "parentId": "creature:furiat_przywolany"
     },
     {
       "id": "creature:furiat_przywolany",
@@ -1837,6 +1258,15 @@
       "text": "32\nSTA\n42\nPER\n20\nINT\n22\nSPT\n42\nCHA\n26",
       "size": "duża",
       "stats": {
+        "WS": "45",
+        "BS": "26",
+        "STR": "44",
+        "AGY": "32",
+        "STA": "42",
+        "PER": "20",
+        "INT": "22",
+        "SPT": "42",
+        "CHA": "26",
         "Życie": "30",
         "Pancerz": "2",
         "Odporność na magię": "2",
@@ -1854,6 +1284,16 @@
         {
           "name": "Atak podstawowy",
           "text": "2d6+4 [fizyczne] 65%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Istota posiada odporność na efekty Spętania i Wyciszenia.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Cecha",
+          "text": "Istota posiada zasób Energii – maksymalnie 6 punktów. Furiat regeneruje 1 [[punkt Energii|keyword:energia]] za każdą minutę poza walką.",
+          "activation": "pasywna"
         }
       ]
     },
@@ -1899,45 +1339,6 @@
       }
     },
     {
-      "id": "table:statystyki_zywiolak_pieniadza_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK PIENIĄDZA",
-      "page": 204,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "35",
-          "14",
-          "42",
-          "25",
-          "35",
-          "32",
-          "20",
-          "35",
-          "20"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "pieniadza",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_pieniadza_przywolany"
-    },
-    {
       "id": "creature:zywiolak_pieniadza_przywolany",
       "kind": "creature",
       "name": "Żywiołak Pieniądza",
@@ -1951,6 +1352,15 @@
       "group": "Żywiołaki",
       "text": "",
       "stats": {
+        "WS": "35",
+        "BS": "14",
+        "STR": "42",
+        "AGY": "25",
+        "STA": "35",
+        "PER": "32",
+        "INT": "20",
+        "SPT": "35",
+        "CHA": "20",
         "Życie": "25+1/2 CHA [rozmiar duży lub średni – wybór w momencie przywołania]",
         "Szansa na trafienie krytyczne": "10+1/10 CHA %",
         "Pancerz": "4",
@@ -1971,22 +1381,6 @@
           "text": "2d4-1+1/15 CHA [fizyczne], 75%"
         }
       ]
-    },
-    {
-      "id": "ability:istoty_przywolane:grzybowy_olbrzym_istota_posiada_zasob_energii",
-      "kind": "ability",
-      "name": "Istota posiada zasób Energii",
-      "page": 205,
-      "parentId": "creature:grzybowy_olbrzym_przywolany",
-      "text": "maksymalnie 7 punktów.\n\nAktywacja efektu Magicznych Spor regeneruje 1 Energii Olbrzyma."
-    },
-    {
-      "id": "ability:istoty_przywolane:grzybowy_olbrzym_za_kazdym_razem_gdy_istota_w_zasiegu_10_j_straci",
-      "kind": "ability",
-      "name": "Za każdym razem gdy istota w zasięgu 10 j. straci",
-      "page": 205,
-      "parentId": "creature:grzybowy_olbrzym_przywolany",
-      "text": "Za każdym razem gdy istota w zasięgu 10 j. straci przytomność, odzyskuje 1 Życia. Śmierć istoty odzyskuje dodatkowo 1 Życia."
     },
     {
       "id": "ability:istoty_przywolane:grzybowy_olbrzym_nova_rozkladu",
@@ -2018,45 +1412,6 @@
       }
     },
     {
-      "id": "table:statystyki_grzybowy_olbrzym_przywolany",
-      "kind": "table",
-      "name": "Cechy — GRZYBOWY OLBRZYM",
-      "page": 205,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "60",
-          "15",
-          "60",
-          "20",
-          "65",
-          "25",
-          "20",
-          "40",
-          "15"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "grzybowy",
-        "olbrzym",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:grzybowy_olbrzym_przywolany"
-    },
-    {
       "id": "creature:grzybowy_olbrzym_przywolany",
       "kind": "creature",
       "name": "Grzybowy Olbrzym",
@@ -2071,6 +1426,15 @@
       "text": "",
       "size": "bardzo duża",
       "stats": {
+        "WS": "60",
+        "BS": "15",
+        "STR": "60",
+        "AGY": "20",
+        "STA": "65",
+        "PER": "25",
+        "INT": "20",
+        "SPT": "40",
+        "CHA": "15",
         "Życie": "60",
         "Pancerz": "1",
         "Odporność na magię": "4",
@@ -2088,40 +1452,18 @@
         {
           "name": "Atak podstawowy",
           "text": "1d12+2 [fizyczne] 70%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Istota posiada zasób Energii – maksymalnie 7 punktów.\n\nAktywacja efektu Magicznych Spor regeneruje 1 Energii Olbrzyma.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Cecha",
+          "text": "Za każdym razem gdy istota w zasięgu 10 j. straci przytomność, odzyskuje 1 Życia. Śmierć istoty odzyskuje dodatkowo 1 Życia.",
+          "activation": "pasywna"
         }
       ]
-    },
-    {
-      "id": "ability:istoty_przywolane:duch_swietych_plomieni_odpornosc_na_spowolnienie_spetanie_wyciszenie_uspienie",
-      "kind": "ability",
-      "name": "Odporność na „Spowolnienie”, „Spętanie”, „Wyciszenie”, „Uśpienie”.",
-      "page": 206,
-      "parentId": "creature:duch_swietych_plomieni_przywolany",
-      "text": "Odporność na „Spowolnienie”, „Spętanie”, „Wyciszenie”, „Uśpienie”."
-    },
-    {
-      "id": "ability:istoty_przywolane:duch_swietych_plomieni_ataki_podstawowe_tej_istoty_zadaja_nieumarlym_demonom_i_istotom_pustki_1d4_obrazen",
-      "kind": "ability",
-      "name": "Ataki podstawowe tej istoty zadają Nieumarłym, Demonom i Istotom Pustki +1d4 obrażeń.",
-      "page": 206,
-      "parentId": "creature:duch_swietych_plomieni_przywolany",
-      "text": "Ataki podstawowe tej istoty zadają Nieumarłym, Demonom i Istotom Pustki +1d4 obrażeń."
-    },
-    {
-      "id": "ability:istoty_przywolane:duch_swietych_plomieni_strzaly_podstawowe_tej_isto_ty_zadaja_nieumarlym_demon_i_istotom_pustki_1_punkt_obrazen",
-      "kind": "ability",
-      "name": "Strzały podstawowe tej isto ty zadają Nieumarłym, Demon i Istotom Pustki +1 punkt obrażeń.",
-      "page": 206,
-      "parentId": "creature:duch_swietych_plomieni_przywolany",
-      "text": "Strzały podstawowe tej isto ty zadają Nieumarłym, Demon i Istotom Pustki +1 punkt obrażeń."
-    },
-    {
-      "id": "ability:istoty_przywolane:duch_swietych_plomieni_duch_swietych_plomieni_moze_dzialac_od_razu_w_turze_w_ktorej_pojawil_sie_na_polu_bitwy",
-      "kind": "ability",
-      "name": "Duch Świętych Płomieni może działać od razu w turze w której pojawił się na polu bitwy.",
-      "page": 206,
-      "parentId": "creature:duch_swietych_plomieni_przywolany",
-      "text": "Duch Świętych Płomieni może działać od razu w turze w której pojawił się na polu bitwy."
     },
     {
       "id": "ability:istoty_przywolane:duch_swietych_plomieni_esencja_odrodzenia",
@@ -2164,45 +1506,6 @@
       }
     },
     {
-      "id": "table:statystyki_duch_swietych_plomieni_przywolany",
-      "kind": "table",
-      "name": "Cechy — DUCH ŚWIĘTYCH PŁOMIENI",
-      "page": 206,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "35",
-          "15",
-          "20",
-          "35",
-          "45",
-          "30",
-          "40",
-          "60",
-          "50"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "duch",
-        "swietych",
-        "plomieni",
-        "przywolany"
-      ],
-      "parentId": "creature:duch_swietych_plomieni_przywolany"
-    },
-    {
       "id": "creature:duch_swietych_plomieni_przywolany",
       "kind": "creature",
       "name": "Duch Świętych Płomieni",
@@ -2217,6 +1520,15 @@
       "text": "",
       "size": "duża",
       "stats": {
+        "WS": "35",
+        "BS": "15",
+        "STR": "20",
+        "AGY": "35",
+        "STA": "45",
+        "PER": "30",
+        "INT": "40",
+        "SPT": "60",
+        "CHA": "50",
         "Życie": "48",
         "Pancerz": "0",
         "Odporność na magię": "3",
@@ -2238,6 +1550,26 @@
         {
           "name": "Strzał podstawowy",
           "text": "1d6+2 [Ogień], 55%"
+        },
+        {
+          "name": "Cecha",
+          "text": "Odporność na „Spowolnienie”, „Spętanie”, „Wyciszenie”, „Uśpienie”.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Cecha",
+          "text": "Ataki podstawowe tej istoty zadają Nieumarłym, Demonom i Istotom Pustki +1d4 obrażeń.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Cecha",
+          "text": "Strzały podstawowe tej isto ty zadają Nieumarłym, Demon i Istotom Pustki +1 punkt obrażeń.",
+          "activation": "pasywna"
+        },
+        {
+          "name": "Cecha",
+          "text": "Duch Świętych Płomieni może działać od razu w turze w której pojawił się na polu bitwy.",
+          "activation": "pasywna"
         }
       ]
     },
@@ -2303,45 +1635,6 @@
       }
     },
     {
-      "id": "table:statystyki_zywiolak_slodyczy_przywolany",
-      "kind": "table",
-      "name": "Cechy — ŻYWIOŁAK SŁODYCZY",
-      "page": 207,
-      "text": "",
-      "columns": [
-        "WS",
-        "BS",
-        "STR",
-        "AGY",
-        "STA",
-        "PER",
-        "INT",
-        "SPT",
-        "CHA"
-      ],
-      "rows": [
-        [
-          "30",
-          "15",
-          "30",
-          "20",
-          "35",
-          "20",
-          "10",
-          "25",
-          "10"
-        ]
-      ],
-      "aliases": [
-        "statystyki",
-        "zywiolak",
-        "slodyczy",
-        "przywolany",
-        "tabela"
-      ],
-      "parentId": "creature:zywiolak_slodyczy_przywolany"
-    },
-    {
       "id": "creature:zywiolak_slodyczy_przywolany",
       "kind": "creature",
       "name": "Żywiołak Słodyczy",
@@ -2356,6 +1649,15 @@
       "text": "",
       "size": "średnia",
       "stats": {
+        "WS": "30",
+        "BS": "15",
+        "STR": "30",
+        "AGY": "20",
+        "STA": "35",
+        "PER": "20",
+        "INT": "10",
+        "SPT": "25",
+        "CHA": "10",
         "Życie": "25",
         "Szansa na trafienie krytyczne": "14%",
         "Pancerz": "2",

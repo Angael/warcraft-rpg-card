@@ -121,7 +121,7 @@
           "activation": "pasywna"
         },
         {
-          "name": "Imp utrzymuje się",
+          "name": "Cecha",
           "text": "Imp utrzymuje się 2 tury. Rzut 01-03 przy szansie na ataku podstawowego powoduje przedłużenie czasu przywołania Impa Kawalerzysty o 1 turę.",
           "activation": "pasywna"
         }
@@ -178,17 +178,17 @@
           "text": "1d4+2 [Ogień], 10%"
         },
         {
-          "name": "Ta istota nie jest Impem",
+          "name": "Cecha",
           "text": "Ta istota nie jest Impem, lecz liczy się jako Imp!",
           "activation": "pasywna"
         },
         {
-          "name": "Grell utrzymuje się",
+          "name": "Cecha",
           "text": "Grell utrzymuje się 2 tury. Rzut 01-03 przy szansie na akcję ofensywną powoduje przedłużenie czasu przywołania Impa o 1 turę.",
           "activation": "pasywna"
         },
         {
-          "name": "Brak kary",
+          "name": "Cecha",
           "text": "Brak kary za strzał w zwarciu.",
           "activation": "pasywna"
         }
@@ -253,7 +253,7 @@
           "activation": "pasywna"
         },
         {
-          "name": "Brak kary",
+          "name": "Cecha",
           "text": "Brak kary za strzał w zwarciu.",
           "activation": "pasywna"
         },
@@ -450,8 +450,9 @@
           "text": "1d10+3 [fizyczne], 44%"
         },
         {
-          "name": "Wytrzymanie Bólu (aktywna)",
-          "text": "kiedy wartość Życia Strażnika Spaczenia znajduje się poniżej 1/3 wartości maksymalnej, może on sprawić, by wszystkie obrażenia jakie on otrzymuje, były zredukowane do 50% wartości (po redukcji przez [[Pancerz|keyword:pancerz]]) – efekt trwa do początku najbliższej tury Strażnika Spaczenia, a jego aktywacja jest akcją darmową/darmową reakcją, o pewnej szansie, która może wystąpić raz na godzinę."
+          "name": "Wytrzymanie Bólu",
+          "text": "kiedy wartość Życia Strażnika Spaczenia znajduje się poniżej 1/3 wartości maksymalnej, może on sprawić, by wszystkie obrażenia jakie on otrzymuje, były zredukowane do 50% wartości (po redukcji przez [[Pancerz|keyword:pancerz]]) – efekt trwa do początku najbliższej tury Strażnika Spaczenia, a jego aktywacja jest akcją darmową/darmową reakcją, o pewnej szansie, która może wystąpić raz na godzinę.",
+          "activation": "aktywna"
         }
       ]
     },
@@ -498,8 +499,9 @@
           "text": "1d8+3 [fizyczne], 55%"
         },
         {
-          "name": "Łowca Magów (aktywna)",
-          "text": "kiedy staje się celem zaklęcia, znajduje się na trajektorii pocisku lub na polu przyległym do istoty rzucającej zaklęcie, ma 30% szansy na jego pożarcie i zniwelowanie. Jest to akcja reakcji. Pożarcie zaklęcia przywraca Ogarowi Fel 2d4+2 punkty brakującego życia. Można użyć przeciwko zaklęciom natychmiastowym. Rzut w przedziale 01-10 powoduje refundację reakcji i możliwość odbicia • zaklęcia w rzucającego (zamiast zjedzenia)."
+          "name": "Łowca Magów",
+          "text": "kiedy staje się celem zaklęcia, znajduje się na trajektorii pocisku lub na polu przyległym do istoty rzucającej zaklęcie, ma 30% szansy na jego pożarcie i zniwelowanie. Jest to akcja reakcji. Pożarcie zaklęcia przywraca Ogarowi Fel 2d4+2 punkty brakującego życia. Można użyć przeciwko zaklęciom natychmiastowym. Rzut w przedziale 01-10 powoduje refundację reakcji i możliwość odbicia zaklęcia w rzucającego (zamiast zjedzenia).",
+          "activation": "aktywna"
         }
       ]
     },
@@ -1544,17 +1546,17 @@
       },
       "actions": [
         {
-          "name": "Na koniec każdej tury",
+          "name": "Cecha",
           "text": "Na koniec każdej tury przywołuje na przyległym polu 1 Żałosnego Impa.",
           "activation": "pasywna"
         },
         {
-          "name": "Kiedy Imp w promieniu",
+          "name": "Cecha",
           "text": "Kiedy Imp w promieniu do 5+1/10 INT j. od Kręgu zabije wroga lub spowoduje utratę jego przytomności, czas przywołania Kręgu przedłuża się o 1 turę [może wystąpić maksymalnie raz za wroga].",
           "activation": "pasywna"
         },
         {
-          "name": "Nie wykonuje testów",
+          "name": "Cecha",
           "text": "Nie wykonuje testów na „Unik” i „Paradę”. Automatycznie zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość”.",
           "activation": "pasywna"
         }

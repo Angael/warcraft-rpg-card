@@ -4,7 +4,10 @@ import {
   calculateThrowRange,
   calculateWeaponHitCalculation,
 } from "@/lib/calculations";
-import { getSkillRankByName } from "@/lib/skillReferenceData";
+import {
+  getSkillRankByKey,
+  getSkillRankByName,
+} from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Weapon } from "@/types/schemas";
 import {
@@ -174,7 +177,11 @@ export const WeaponsTable = memo(function WeaponsTable() {
                           Zasięg rzutu
                         </Text>
                         <Text size="sm" weight="bold">
-                          {calculateThrowRange(str).toFixed(1)}j
+                          {calculateThrowRange(
+                            str,
+                            getSkillRankByKey(skills, "atletyka"),
+                          ).toFixed(1)}
+                          j
                         </Text>
                       </Group>
                     ) : null}

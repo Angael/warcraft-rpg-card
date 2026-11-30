@@ -341,8 +341,10 @@ export const useCharacterStore = create<CharacterState>()(
                 stamina: {
                   ...character.resources.stamina,
                   max: normalizeResourceValue(
-                    calculateMaxStamina(sta) +
-                      (character.resources.maxStaminaBonus ?? 0),
+                    calculateMaxStamina(
+                      sta,
+                      getEffectiveSkillRank(character, "atletyka"),
+                    ) + (character.resources.maxStaminaBonus ?? 0),
                   ),
                 },
               },
@@ -399,7 +401,7 @@ export const useCharacterStore = create<CharacterState>()(
 
       const skillActions = {
         setSkillRank: (key: string, rank: number) =>
-          updateCharacter((character) =>
+          updateDerivedCharacter((character) =>
             setSkillRankMutation(character, key, rank),
           ),
 

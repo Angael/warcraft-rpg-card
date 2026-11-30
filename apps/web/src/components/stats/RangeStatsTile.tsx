@@ -1,5 +1,6 @@
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { SimpleGrid, Stack, Stat, UiTile } from "@/ui";
 import { Crosshair, Hand, Target } from "lucide-react";
@@ -11,6 +12,9 @@ export function RangeStatsTile() {
 
   const per = getCharacteristicTotal("PER");
   const str = getCharacteristicTotal("STR");
+  const athleticsRank = useCharacterStore((state) =>
+    getSkillRankByKey(state.character.skills, "atletyka"),
+  );
 
   return (
     <UiTile
@@ -29,7 +33,7 @@ export function RangeStatsTile() {
           />
           <Stat
             label="Rzut"
-            value={`${calculateThrowRange(str).toFixed(1)} j`}
+            value={`${calculateThrowRange(str, athleticsRank).toFixed(1)} j`}
             icon={<Hand size={16} />}
             tone="info"
             hint={GAME_TOOLTIPS.zasiegRzutu}

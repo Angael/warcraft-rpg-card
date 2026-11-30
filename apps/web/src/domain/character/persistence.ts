@@ -464,7 +464,8 @@ export const applyDerivedFields = (character: Character): Character => {
     calculateMaxEnergy(spt, level) + (character.resources.maxEnergyBonus ?? 0),
   );
   const normalizedStaminaMax = normalizeResourceValue(
-    calculateMaxStamina(sta) + (character.resources.maxStaminaBonus ?? 0),
+    calculateMaxStamina(sta, normalizedSkills.atletyka?.rank ?? 0) +
+      (character.resources.maxStaminaBonus ?? 0),
   );
 
   return {

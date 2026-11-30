@@ -658,9 +658,9 @@
     {
       "id": "table:bronie_miotane_1",
       "kind": "table",
-      "name": "Bronie Miotane (1)",
+      "name": "Bronie Miotane",
       "page": 489,
-      "text": "1) Zasięg rzutu równy jest 5+1/20 STR jednostek. Można używać również jako broni do walki w zwarciu, lecz szansa na trafienie jest wtedy zmniejszona o 10.",
+      "text": "Zasięg rzutu równy jest 5+1/20 STR jednostek. Można używać również jako broni do walki w zwarciu, lecz szansa na trafienie jest wtedy zmniejszona o 10.",
       "columns": [
         "Nazwa",
         "Obrażenia",
@@ -775,9 +775,9 @@
     {
       "id": "table:bronie_zasiegowa_jednoreczna_2",
       "kind": "table",
-      "name": "Bronie Zasięgowa Jednoręczna (2)",
+      "name": "Bronie Zasięgowa Jednoręczna",
       "page": 489,
-      "text": "2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
+      "text": "Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "columns": [
         "Nazwa",
         "Obrażenia",
@@ -892,9 +892,9 @@
     {
       "id": "table:bronie_zasiegowa_dwureczna_2",
       "kind": "table",
-      "name": "Bronie Zasięgowa Dwuręczna (2)",
+      "name": "Bronie Zasięgowa Dwuręczna",
       "page": 489,
-      "text": "2) Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
+      "text": "Kara za strzał w zwarciu wynosi -20 do szansy na trafienie.",
       "columns": [
         "Nazwa",
         "Obrażenia",
@@ -1660,7 +1660,7 @@
       "kind": "table",
       "name": "Zbroje dla Wierzchowców",
       "page": 490,
-      "text": "3) Waga pancerzy noszonych w ekwipunku liczy się do Obciążenia, a podczas ich noszenia, nie dolicza się ich.",
+      "text": "Waga pancerzy noszonych w ekwipunku liczy się do Obciążenia, a podczas ich noszenia, nie dolicza się ich.",
       "columns": [
         "Nazwa",
         "Cena",
@@ -1786,9 +1786,9 @@
     {
       "id": "table:tarcze_3",
       "kind": "table",
-      "name": "Tarcze (3)",
+      "name": "Tarcze",
       "page": 490,
-      "text": "3) Korzystanie z Tarczy możliwe jest tylko, jeśli postać posiada odpowiednią zdolność pasywną.",
+      "text": "Korzystanie z Tarczy możliwe jest tylko, jeśli postać posiada odpowiednią zdolność pasywną.",
       "columns": [
         "Nazwa",
         "Cena",
@@ -3459,7 +3459,7 @@
       "kind": "table",
       "name": "Urządzenia Technologiczne",
       "page": 493,
-      "text": "4)Zasięg rzutu równy jest 5+1/20 STR jednostek. Szansa na trafienie to 60+poziom rzucającego",
+      "text": "Granat: zasięg rzutu równy jest 5+1/20 STR jednostek. Szansa na trafienie to 60+poziom rzucającego.",
       "columns": [
         "Nazwa",
         "Opis",
@@ -3468,7 +3468,7 @@
       ],
       "rows": [
         [
-          "Granat (4)",
+          "Granat",
           "d8+3 obrażeń przy trafieniu",
           "12 srebra",
           "0,25 j."
@@ -3502,17 +3502,17 @@
     {
       "id": "item:granat_4",
       "kind": "item",
-      "name": "Granat (4)",
+      "name": "Granat",
       "page": 493,
       "parentId": "table:urzadzenia_technologiczne",
       "category": "urządzenie",
       "fields": {
-        "Nazwa": "Granat (4)",
+        "Nazwa": "Granat",
         "Opis": "d8+3 obrażeń przy trafieniu",
         "Cena": "12 srebra",
         "Waga": "0,25 j."
       },
-      "text": "d8+3 obrażeń przy trafieniu",
+      "text": "d8+3 obrażeń przy trafieniu. Zasięg rzutu równy jest 5+1/20 STR jednostek. Szansa na trafienie to 60+poziom rzucającego.",
       "aliases": [
         "granat (4)",
         "urządzenie",
@@ -3594,7 +3594,7 @@
     {
       "id": "table:gadzety_gadzetonu_dodatek",
       "kind": "table",
-      "name": "GADŻETY GADŻETONU [Dodatek]",
+      "name": "Gadżety Gadżetonu [Dodatek]",
       "page": 493,
       "text": "",
       "columns": [

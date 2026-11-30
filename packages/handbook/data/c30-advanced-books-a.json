@@ -79,9 +79,7 @@
       "circle": 1,
       "activation": "aktywna",
       "puCost": 0,
-      "requirements": [
-        "poziom 7"
-      ],
+      "requirements": ["poziom 7"],
       "fields": {
         "Typ": "wzmocnienie",
         "Koszt": "1 Energii, wstrzymuje bazową regenerację Energii",
@@ -127,9 +125,7 @@
       "circle": 1,
       "activation": "pasywna",
       "puCost": 0,
-      "requirements": [
-        "poziom 5, zdolność „Ożywienie zwłok (aktywna)”"
-      ]
+      "requirements": ["poziom 5, zdolność „Ożywienie zwłok (aktywna)”"]
     },
     {
       "id": "ability:czarna_ksiega_smierci:walka_oburacz",
@@ -246,9 +242,7 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 1,
-      "requirements": [
-        "zdolność „Walka oburącz”; STR >= 35"
-      ]
+      "requirements": ["zdolność „Walka oburącz”; STR >= 35"]
     },
     {
       "id": "ability:czarna_ksiega_smierci:cios_rycerza_smierci",
@@ -361,6 +355,11 @@
       "kind": "abilitySchool",
       "name": "Zakazana Księga Nekromancji",
       "page": 406,
+      "text": "",
+      "circleNotes": {
+        "3": "Wykupienie zdolności tego Kręgu nie wymaga posiadania specjalnego Talentu, lecz postać musi znajdować się na poziomie 12 lub wyżej. Bohater otrzymuje dodatkowo 4+1d6 punktów Szaleństwa za każdym razem, gdy wykupuje jedną ze zdolności tego Kręgu za PU."
+      },
+      "pageEnd": 408,
       "images": [
         {
           "src": "/wiki/images/abilitySchool/zakazana_ksiega_nekromancji.avif",
@@ -370,8 +369,7 @@
           "src": "/wiki/images/abilitySchool/zakazana_ksiega_nekromancji_02.avif",
           "page": 409
         }
-      ],
-      "text": ""
+      ]
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz",
@@ -393,9 +391,7 @@
       "circle": 1,
       "activation": "aktywna",
       "puCost": 0,
-      "requirements": [
-        ">45 SPT"
-      ],
+      "requirements": [">45 SPT"],
       "fields": {
         "Typ": "wzmocnienie",
         "Zasięg": "15+1/20 PER",
@@ -469,9 +465,7 @@
       "circle": 1,
       "activation": "pasywna",
       "puCost": 0,
-      "requirements": [
-        "poziom 5, „Ożywienie zwłok (aktywna)”"
-      ]
+      "requirements": ["poziom 5, „Ożywienie zwłok (aktywna)”"]
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:studnia_dusz",
@@ -637,9 +631,7 @@
       "circle": 3,
       "activation": "pasywna",
       "puCost": 0,
-      "requirements": [
-        "„Ożywienie zwłok (aktywna)”"
-      ]
+      "requirements": ["„Ożywienie zwłok (aktywna)”"]
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:kosciany_wierzchowiec",
@@ -796,9 +788,7 @@
       "text": "Łowca Demonów zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego: \n- [[Mistrzostwo Zniszczenia|talent:czarnoksieznik:10:mistrzostwo_zniszczenia]] – zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] postaci o 3%, a jej Inteligencję (INT) o +4. Kiedy użyjesz z sukcesem zdolność typu „Pocisk” lub „Natychmiastowe” możesz dopłacić 2 punkty Energii i 1 Kondycji, by zwiększyć jej obrażenia o 1d4. \n- [[Mistrzostwo Cierpienia|talent:czarnoksieznik:10:mistrzostwo_cierpienia]] – zwiększa maksymalne Życie postaci o 10. Cele objęte twoją „Agonią” lub\n\n„Zepsuciem” zadają Ci obrażenia zmniejszone o 1 punkt (ze wszystkich źródeł) [jeśli cel jest objęty obydwoma efektami, wartość otrzymywanych obrażeń jest zmniejszona o 2]. \n- [[Postrach Wirującej Otchłani|talent:lowca_demonow:10:postrach_wirujacej_otchlani]] – zwiększa Walkę Wręcz (WS) postaci o +3, a jej [[Umiejętności Magiczne (UM)|keyword:umiejetnosci_magiczne]] o +5. Na początku walki możesz wydać 3 punkty Energii, by zwiększyć swoją [[Szybkość|keyword:szybkosc]] na czas jej trwania o +4. \n- [[Strzelec wyborowy|talent:lowca:10:strzelec_wyborowy]] – zwiększa Strzelectwo (BS) postaci o 4. Trafienie krytyczne strzału podstawowego skraca czas użycia kolejnej akcji „Celowanie” o 0,5 tury [skrócenie czasu użycia kumuluje się]. \n- [[Mistrz Przetrwania|talent:lowca:10:mistrz_przetrwania]] – zwiększa Zręczność (AGY) postaci o 3. [[Utrata przytomności|rule:utrata_przytomnosci]] lub śmierć celu twojego [[ataku podstawowego|keyword:atak_podstawowy]] w twojej turze pozwala wykonać natychmiastową, darmową akcję „Szarża” w cel w zasięgu, o koszcie Kondycji zwiększonym o 3. \n- [[Władca Bestii|talent:lowca:10:wladca_bestii]] – zwiększa maksymalne Życie zwierzęcego towarzysza o 5. Po akcji „Szarża” lub „Bieg”, towarzysz otrzymuje dodatkową reakcję do wykorzystania do swojej następnej tury.",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": [
-        "poziom 10"
-      ]
+      "requirements": ["poziom 10"]
     },
     {
       "id": "ability:ksiega_magii_chaosu:esencja_demona",
@@ -810,9 +800,7 @@
       "circle": 2,
       "activation": "pasywna",
       "puCost": 0,
-      "requirements": [
-        "poziom 22, „Mrok z Wnętrza”"
-      ]
+      "requirements": ["poziom 22, „Mrok z Wnętrza”"]
     },
     {
       "id": "ability:ksiega_magii_chaosu:promien_zaglady",
@@ -858,9 +846,7 @@
       "text": "Kiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat. Awanse (5): Zyskujesz dodatkowy Punkt Przeznaczenia.",
       "circle": 2,
       "activation": "pasywna",
-      "requirements": [
-        "poziom 7"
-      ]
+      "requirements": ["poziom 7"]
     },
     {
       "id": "ability:ksiega_magii_chaosu:serce_demona",

@@ -4,6 +4,55 @@
   "pageEnd": 35,
   "entries": [
     {
+      "id": "rule:rasy_grywalne",
+      "kind": "rule",
+      "name": "Rasy grywalne",
+      "page": 20,
+      "text": "",
+      "refs": [
+        "race:ludzie",
+        "race:krasnoludy",
+        "race:gnomy",
+        "race:krolestwo_gilneas",
+        "race:draenei",
+        "race:nocne_elfy",
+        "race:wysokie_elfy",
+        "race:orkowie",
+        "race:taureni",
+        "race:ogry",
+        "race:plemiona_trolli",
+        "race:trolle_mrocznej_wloczni",
+        "race:gobliny",
+        "race:nieumarli",
+        "race:pandareni",
+        "race:tuskarrowie",
+        "race:tortollanie",
+        "race:sethrakowie",
+        "race:trolle_zandalari",
+        "race:arakkoa",
+        "race:aqir",
+        "race:mogu",
+        "race:tolvir",
+        "race:murloki",
+        "race:nagi",
+        "race:jinyu",
+        "race:hozeni",
+        "race:saurokowie",
+        "race:grummle",
+        "race:furbolgi",
+        "race:smoczy_sluzebnicy",
+        "race:vrykule",
+        "race:centaury",
+        "race:kolcobestie",
+        "race:gnolle",
+        "race:koboldy",
+        "race:eteryczni",
+        "race:vulpera",
+        "race:zarodnikowce",
+        "race:niffeni"
+      ]
+    },
+    {
       "id": "race:ludzie",
       "kind": "race",
       "name": "Ludzie",
@@ -1587,13 +1636,6 @@
       "page": 35,
       "parentId": "race:sethrakowie",
       "text": "trafienia krytyczne zatruwają wroga. Będzie on otrzymywał na początku swojej tury 1 punkt [[prawdziwych|keyword:prawdziwe]] obrażeń przez okres 4 tur. Kolejne trafienia krytyczne odświeżają ten efekt."
-    }
-  ],
-  "leftovers": [
-    {
-      "page": 20,
-      "text": "RASY GRYWALNE\nLudzie\nKrasnoludy\nGnomy\nKrólestwo Gilneas\nDraenei\nNocne Elfy\nWysokie Elfy\nOrkowie\nTaureni\nOgry\nPlemiona Trolli\nPlemię Mrocznej Włóczni\nGobliny\nNieumarli\nPandareni\nTuskarrowie\nTortollanie\nSethrakowie\nTrolle Zandalari\nArakkoa\n\nAqir\nMogu\nTol’vir\nMurloki\nNagi\nJinyu\nHozeni\nSaurokowie\nGrummle\nFurbolgi\nSmoczy Służebnicy\nVrykule\nCentaury\nKolcobestie\nGnolle\nKoboldy\nEteryczni\nVulpera\nZarodnikowce\nNiffeni\n\nStrona | 20",
-      "reason": "Pełny zapis strony zachowany; układ tekstu z nagłówkami pochodzenia wymaga przypisania do właściwych wpisów."
     }
   ]
 }

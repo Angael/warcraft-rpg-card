@@ -1,7 +1,9 @@
 /**
- * Why: per-entry shape, reference and source-alignment checks for handbook chunks, kept pure so
- * validate.ts (CLI) and entry-checks.test.ts (fixtures + real-data regression) share one rule set.
- * Use in: packages/handbook/scripts only. Keep out: file IO, page coverage, granularity heuristics.
+ * Why: per-entry shape, reference, extraction-structure (struct-*) and source-alignment checks for
+ * handbook chunks, kept pure so validate.ts (CLI) and entry-checks.test.ts (fixtures + real-data
+ * regression) share one rule set.
+ * Use in: packages/handbook/scripts only. Keep out: file IO, page coverage, text hygiene (see
+ * text-hygiene.test.ts).
  */
 import { stripLinks } from "../src/links.ts";
 import type { HandbookEntry } from "../src/types.ts";
@@ -138,6 +140,8 @@ export function entryIssues(e: HandbookEntry, byId: Index): string[] {
       );
   };
 
+  out.push(...structureIssues(e, parent));
+
   switch (e.kind) {
     case "classPath":
       classRef(true);
@@ -226,6 +230,138 @@ export function entryIssues(e: HandbookEntry, byId: Index): string[] {
   return out;
 }
 
+const CORE_STATS = new Set([
+  "WS",
+  "BS",
+  "STR",
+  "AGY",
+  "STA",
+  "PER",
+  "INT",
+  "SPT",
+  "CHA",
+]);
+const CONTINUATION = /ci[aą]g dalszy|dalszy ci[aą]g|\(cd\.?\)/i;
+const ACTIVATION_SUFFIX = /\((?:aktywna|pasywna|zadanie)\)\s*$/;
+
+/**
+ * Name cut off mid-sentence: the text repeats the name and goes straight on with the same sentence
+ * ("Grell utrzymuje się" + " 2 tury…"). Unnamed traits must use a generic name ("Cecha") instead.
+ */
+export function truncatedName(name: string, text: string): boolean {
+  const plain = stripLinks(text);
+  if (name.trim().split(/\s+/).length < 2 || !plain.startsWith(name))
+    return false;
+  return /^[ ,]+[\p{Ll}\d„]/u.test(plain.slice(name.length));
+}
+
+/** "Heading – opis…" pasted whole into a name: the description belongs in `text`. */
+const nameWithDescription = (name: string) =>
+  /\s[–—]\s*\p{Ll}/u.test(name) ||
+  (name.length > 50 && /\S\s*-\s+\p{Ll}\p{L}*\s+\p{L}/u.test(name));
+
+/**
+ * Extraction-structure problems: fragments of one handbook element split into separate entries or
+ * pasted into the wrong field. These shipped as confusing wiki pages (a creature's WS–CHA row as a
+ * standalone "table", "ciąg dalszy" halves, trait sentences as ability names).
+ */
+function structureIssues(
+  e: HandbookEntry,
+  parent: HandbookEntry | undefined,
+): string[] {
+  const out: string[] = [];
+  if (e.kind === "table") {
+    const core = (e.columns ?? []).filter((c) => CORE_STATS.has(c.trim()));
+    if (parent?.kind === "creature" || core.length >= 6)
+      out.push(
+        "struct-statblock-table: characteristics row of a stat block — put WS…CHA into the creature's stats",
+      );
+  }
+  if (CONTINUATION.test(e.name))
+    out.push(
+      `struct-continuation: "${e.name}" continues another entry across a page break — merge it into that entry`,
+    );
+  const named: Array<{ name: string; text: string; where: string }> = [];
+  if (["ability", "talent", "pathOption"].includes(e.kind))
+    named.push({ name: e.name, text: e.text ?? "", where: "name" });
+  if (e.kind === "creature")
+    for (const a of e.actions ?? [])
+      named.push({ name: a.name, text: a.text, where: `action "${a.name}"` });
+  for (const n of named) {
+    if (n.where !== "name" && ACTIVATION_SUFFIX.test(n.name))
+      out.push(
+        `struct-activation-in-name: ${n.where} — move "(aktywna/pasywna)" into activation`,
+      );
+    if (truncatedName(n.name, n.text))
+      out.push(
+        `struct-truncated-name: ${n.where} is the start of its own sentence — unnamed traits use "Cecha" (creatures) or the full sentence (path options)`,
+      );
+    if (nameWithDescription(n.name))
+      out.push(
+        `struct-name-description: ${n.where} holds "Name – description" — keep only the name`,
+      );
+  }
+  return out;
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * One sentence split between `name` and `text` at a PDF line break ("…Trucizny na Bronie” z" +
+ * "księgi Zabójstwa Łotra."). A real "Name – opis" has a dash between them in the source; a split
+ * sentence runs straight on. Needs the source pages, so validate.ts calls it, not entryIssues.
+ */
+export function splitSentenceNames(
+  e: HandbookEntry,
+  pages: readonly string[],
+): string[] {
+  const items: Array<{ name: string; text: string; where: string }> = [];
+  if (["ability", "talent", "pathOption"].includes(e.kind))
+    items.push({ name: e.name, text: e.text ?? "", where: "name" });
+  if (e.kind === "creature")
+    for (const a of e.actions ?? [])
+      items.push({ name: a.name, text: a.text, where: `action "${a.name}"` });
+  const candidates = items.filter(
+    (x) => x.name.length >= 4 && /^\p{Ll}/u.test(stripLinks(x.text)),
+  );
+  if (!candidates.length) return [];
+  const src = pages
+    .slice(e.page - 1, e.pageEnd ?? e.page)
+    .join(" ")
+    .replace(/\s+/g, " ");
+  return candidates
+    .filter((x) => {
+      const head = stripLinks(x.text).split(/\s+/).slice(0, 3).join(" ");
+      return new RegExp(
+        `${escapeRe(x.name.replace(/\s+/g, " "))} ${escapeRe(head)}`,
+      ).test(src);
+    })
+    .map(
+      (x) =>
+        `struct-split-sentence: ${x.where} and text are one source sentence cut at a line break — rejoin them`,
+    );
+}
+
+/**
+ * Siblings of one kind sharing a name under one parent (e.g. a path's talent tiers hung under the
+ * class next to the class's own "Poziom 5"). The wiki shows them as indistinguishable duplicates.
+ */
+export function siblingDuplicates(entries: Iterable<HandbookEntry>): string[] {
+  const seen = new Map<string, string>();
+  const out: string[] = [];
+  for (const e of entries) {
+    if (!e.parentId) continue;
+    const key = `${e.kind}|${e.parentId}|${e.name.trim().toLocaleLowerCase("pl")}`;
+    const first = seen.get(key);
+    if (first)
+      out.push(
+        `${e.id}: struct-sibling-duplicate: same ${e.kind} name "${e.name}" as ${first} under ${e.parentId}`,
+      );
+    else seen.set(key, e.id);
+  }
+  return out;
+}
+
 /** Entries with fewer distinct words are too short for a meaningful alignment ratio. */
 export const ALIGN_MIN_WORDS = 8;
 /** Share of an entry's own text words that must appear on its claimed source pages. */
@@ -258,4 +394,47 @@ export function alignment(
     for (const w of words(pages[p - 1] ?? "")) src.add(w);
   const missing = [...own].filter((w) => !src.has(w));
   return { ratio: 1 - missing.length / own.size, size: own.size, missing };
+}
+
+/**
+ * Numeric tokens of a string ("1x" → "1", "0,5" → "0.5"), footers removed. `words()` drops tokens
+ * under 3 chars, so word coverage can't see lost costs or table cells like "1x Magiczny Pył".
+ */
+export const numberTokens = (s: string): string[] =>
+  (s.replace(/strona\s*\|\s*\d+/gi, " ").match(/\d+(?:[.,]\d+)?/g) ?? []).map(
+    (n) => n.replace(",", "."),
+  );
+
+/**
+ * True when prose ends inside an unclosed `[...]` (manual `[[links]]` ignored) — the signature of
+ * a note cut mid-sentence, e.g. "KRĄG III [dostęp … a zamiast tego są one".
+ */
+export function endsInsideBracket(text: string): boolean {
+  const plain = text.replace(/\[\[[^\]]*\]\]/g, "");
+  return plain.lastIndexOf("[") > plain.lastIndexOf("]");
+}
+
+/**
+ * Known false-positive wiki links: the label matches a rules term, but the source uses the plain
+ * word. Each pattern matches the raw link with its context; add an entry (with a reason) whenever a
+ * review finds a new one, instead of trying to infer semantics automatically.
+ */
+export const MISLEADING_LINKS: { pattern: RegExp; reason: string }[] = [
+  {
+    pattern: /\[\[[^\]|]*\|keyword:prawdziwe\]\]\s+ekspert/iu,
+    reason: "„prawdziwych ekspertów” is an ordinary adjective, not true damage",
+  },
+  {
+    pattern: /całkowite\s+\[\[[^\]|]*\|skill:ukrycie\]\]\s+całego/iu,
+    reason:
+      "transmogrification hides an equipment item cosmetically, not the Ukrycie skill",
+  },
+];
+
+/** Messages for links in `e` that match MISLEADING_LINKS. */
+export function misleadingLinks(e: HandbookEntry): string[] {
+  const raw = JSON.stringify(e);
+  return MISLEADING_LINKS.filter(({ pattern }) => pattern.test(raw)).map(
+    ({ reason }) => `misleading link: ${reason}`,
+  );
 }

@@ -68,6 +68,7 @@ import {
   countLabel,
   entryHref,
   kindHref,
+  plural,
 } from "../lib/kinds";
 import { useHandbook } from "../lib/loadHandbook";
 import { recordRecentEntry } from "../lib/recentEntries";
@@ -917,8 +918,11 @@ export function WikiEntryPage() {
                 <PageRef entry={entry} />
                 {entry.rows.length ? (
                   <span>
-                    {entry.rows.length}{" "}
-                    {entry.rows.length === 1 ? "wiersz" : "wierszy"}
+                    {plural(entry.rows.length, [
+                      "wiersz",
+                      "wiersze",
+                      "wierszy",
+                    ])}
                   </span>
                 ) : null}
               </div>
@@ -1041,7 +1045,18 @@ export function EntryPane({
           </span>
         </div>
       </header>
-      <Infobox hb={hb} entry={entry} inPane />
+      {entry.kind === "table" ? (
+        // Like the entry page: the table itself instead of an infobox (its row count is in the finder row).
+        entry.rows.length ? (
+          <TableView
+            columns={entry.columns}
+            rows={entry.rows}
+            tableId={entry.id}
+          />
+        ) : null
+      ) : (
+        <Infobox hb={hb} entry={entry} inPane />
+      )}
       <EntryMainCard entry={entry} quest={questOf(entry)} />
       {entry.kind === "classPath" ? <PathLevels hb={hb} path={entry} /> : null}
       <ChildSections hb={hb} entry={entry} />

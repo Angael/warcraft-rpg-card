@@ -808,7 +808,7 @@
     {
       "id": "pathOption:wojownik:pogromca:10:upor_pogromcy_specjalizacja_protekcja",
       "kind": "pathOption",
-      "name": "Upór Pogromcy [Specjalizacja: Protekcja”]",
+      "name": "Upór Pogromcy [„Specjalizacja: Protekcja”]",
       "page": 61,
       "parentId": "pathLevel:wojownik:pogromca:10",
       "text": "zwiększa [[Odporność na Magię|keyword:odpornosc_na_magie]] o 2. Zwiększa [[Kondycję|keyword:kondycja]] o 3.",
@@ -1592,7 +1592,7 @@
     {
       "id": "pathOption:wojownik:kowal_wojenny:23:mistrzowskie_hartowanie_wymaga_oleje_na_bronie",
       "kind": "pathOption",
-      "name": "Mistrzowskie hartowanie (Wymaga: „Oleje na bronie)",
+      "name": "Mistrzowskie hartowanie (Wymaga: „Oleje na bronie”)",
       "page": 65,
       "parentId": "pathLevel:wojownik:kowal_wojenny:23",
       "text": "Kowal wojenny otrzymuje dostaje dostęp do 3-ciego kręgu księgi Tajemnic Alchemicznych. Podczas użycia „Ostrzenia i przygotowania broni” może nałożyć na oręż jedną z trucizn zapewnianych przez zdolność „Trucizny na bronie” z Księgi Zabójstwa łotra. Nałożenie trucizny nie zajmuje dodatkowego czasu, jednak zachowuje koszt Punktów Przygotowania. Nałożona trucizna będzie utrzymywać się przez 24 godziny.",

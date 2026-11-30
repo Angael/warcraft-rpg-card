@@ -8,13 +8,17 @@
       "kind": "abilitySchool",
       "name": "Księga Paktów",
       "page": 437,
+      "text": "- Moc umów Prawnika pochodzi od jego Patrona, zwanego dalej Pracodawcą.\n- Pracodawca ma wgląd do dokumentacji podpisywanej w jego imieniu przez Prawnika.\n- Część zdolności z tej Księgi, ma wpisane w nazwę słowo „Umowa” i tak będą nazywane w opisach\n\nniektórych zdolności i bonusów ze ścieżki.\n- Umowy mogą być podpisywane z każdą istotą posiadającą duszę. Postanowienia Umowy są niezwykle\n\ntrudne do złamania. Umowy Kręgu 1-wszego i 2-giego liczą się jako większe klątwy. Umowy Kręgu 3ciego również są zaliczane do tej kategorii, jednak ich złamanie wymaga od oczyszczającego posiadania Serca Magii.\n- Osoba podpisująca Umowę zobowiązuje się zapłacić Pracodawcy Prawnika. W przypadku Umów Kręgu 1-wszego i 2-giego, jest to najczęściej zobowiązanie/przysługa – może być ona sprecyzowana w momencie podpisania Umowy lub nieokreślona (wtedy istota musi zobowiązuje się ją wykonać w czasie i w formie, jaką zaproponuje w przyszłości Prawnik lub jego Pracodawca). W zapiskach mogą być przedstawione ramy takiej nieokreślonej umowy – np. że nie będzie wymagała od osoby podpisującej samobójstwa czy popełnienia morderstwa. Warunek umowy musi być z korzyścią dla Pracodawcy lub z korzyścią dla Prawnika, ale bez potencjalnych strat dla Pracodawcy.\n- W przypadku Umów Kręgu 3-ciego, ceną może być Dusza osoby, artefakt lub inne dobra wartościowe dla Prawnika i Pracodawcy.\n- Prawnik może podpisać umowę „sam ze sobą” (ostatecznie i tak jest tylko pośrednikiem). Umowa taka nie wymaga od niego zapłaty o ile działa w najlepszym interesie Pracodawcy.",
+      "circleNotes": {
+        "3": "Dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne dla każdego Szamana po osiągnięciu poziomu 10-tego."
+      },
+      "pageEnd": 439,
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_paktow.avif",
           "page": 437
         }
-      ],
-      "text": "- Moc umów Prawnika pochodzi od jego Patrona, zwanego dalej Pracodawcą.\n- Pracodawca ma wgląd do dokumentacji podpisywanej w jego imieniu przez Prawnika.\n- Część zdolności z tej Księgi, ma wpisane w nazwę słowo „Umowa” i tak będą nazywane w opisach\n\nniektórych zdolności i bonusów ze ścieżki.\n- Umowy mogą być podpisywane z każdą istotą posiadającą duszę. Postanowienia Umowy są niezwykle\n\ntrudne do złamania. Umowy Kręgu 1-wszego i 2-giego liczą się jako większe klątwy. Umowy Kręgu 3ciego również są zaliczane do tej kategorii, jednak ich złamanie wymaga od oczyszczającego posiadania Serca Magii.\n- Osoba podpisująca Umowę zobowiązuje się zapłacić Pracodawcy Prawnika. W przypadku Umów Kręgu 1-wszego i 2-giego, jest to najczęściej zobowiązanie/przysługa – może być ona sprecyzowana w momencie podpisania Umowy lub nieokreślona (wtedy istota musi zobowiązuje się ją wykonać w czasie i w formie, jaką zaproponuje w przyszłości Prawnik lub jego Pracodawca). W zapiskach mogą być przedstawione ramy takiej nieokreślonej umowy – np. że nie będzie wymagała od osoby podpisującej samobójstwa czy popełnienia morderstwa. Warunek umowy musi być z korzyścią dla Pracodawcy lub z korzyścią dla Prawnika, ale bez potencjalnych strat dla Pracodawcy.\n- W przypadku Umów Kręgu 3-ciego, ceną może być Dusza osoby, artefakt lub inne dobra wartościowe dla Prawnika i Pracodawcy.\n- Prawnik może podpisać umowę „sam ze sobą” (ostatecznie i tak jest tylko pośrednikiem). Umowa taka nie wymaga od niego zapłaty o ile działa w najlepszym interesie Pracodawcy."
+      ]
     },
     {
       "id": "ability:ksiega_paktow:duchowe_transakcje",
@@ -302,13 +306,17 @@
       "kind": "abilitySchool",
       "name": "Księga Kosmosu",
       "page": 441,
+      "text": "",
+      "pageEnd": 442,
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_kosmosu.avif",
           "page": 441
         }
       ],
-      "text": "KRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
+      "circleNotes": {
+        "3": "Dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 20-tego."
+      }
     },
     {
       "id": "ability:ksiega_kosmosu:wywyzszenie_konstelara",
@@ -329,9 +337,7 @@
       "text": "Twoja „Teleportacja” i „Portal” mogą prowadzić do dowolnego znanego Ci miejsca w Stworzeniu. Niezależnie od dystansu, koszt użycia „Portalu” i wymagany przez niego test na „Koncentrację” lub „Wytrzymałość” odpowiadają Stopniowi 1. tej zdolności. Jeśli chcesz objąć tymi zdolnościami inną planetę lub inny wymiar, czas rzucania tych zdolności wydłuża się o minutę.",
       "activation": "pasywna",
       "circle": 1,
-      "requirements": [
-        "INT >/= 60"
-      ],
+      "requirements": ["INT >/= 60"],
       "puCost": 0
     },
     {
@@ -411,10 +417,7 @@
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2,
-      "requirements": [
-        "INT >/= 55",
-        "„Błysk (aktywna)”"
-      ],
+      "requirements": ["INT >/= 55", "„Błysk (aktywna)”"],
       "fields": {
         "Typ": "natychmiastowe, reakcja",
         "Wartość redukcji": "2d4+1/20 INT",
@@ -553,9 +556,7 @@
       "text": "Przemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu. Krokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.\n\nUwaga:\n- Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Dodatkowe zdolności:\n- Wielkie szczęki – szansa na trafienie atakiem podstawowym szczękami jest zmniejszona o 30. Szansa na sukces zdolności „Dzikość”, jeśli ma ona skorzystać z kości obrażeń ataku szczękami jest zmniejszona o 40. Kary te zostają zmniejszone o połowę, jeśli te akcje są wyprowadzane z wody i zniesione całkowicie, jeśli dodatkową są wyprowadzane z Ukrycia.\n- Długi Ogon – atak podstawowy ogonem może być wyprowadzany w cele oddalone nawet o 2,5 j., jeśli w linii ataku nie znajduje się inna istota lub przeszkoda.\n- Wir Śmierci – kiedy Krokoliszek trafił wroga atakiem podstawowym szczękami (wykonano rzut na obrażenia) może wybrać by zacząć obracać się wokół swojej osi, dotkliwie raniąc wroga. Podjęcie akcji jest darmowe i zabiera 3 punkty Kondycji. Wykonaj z wrogiem test przeciwstawny na Wytrzymałość – jeśli wygrasz, zadajesz wrogowi 3d4 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]]. Jeśli znajdujesz się na lądzie dłużej niż od początku obecnej tury, obrażenia są zmniejszone o 1d4.\n\nDodatkowe zdolności:\n- Wielkie szczęki – szansa na trafienie atakiem podstawowym szczękami jest zmniejszona o 30. Szansa na sukces zdolności „Dzikość”, jeśli ma ona skorzystać z kości obrażeń ataku szczękami jest zmniejszona o 40. Kary te zostają zmniejszone o połowę, jeśli te akcje są wyprowadzane z wody i zniesione całkowicie, jeśli dodatkową są wyprowadzane z Ukrycia.\n- Długi Ogon – atak podstawowy ogonem może być wyprowadzany w cele oddalone nawet o 2,5 j., jeśli w linii ataku nie znajduje się inna istota lub przeszkoda.\n- Wir Śmierci – kiedy Krokoliszek trafił wroga atakiem podstawowym szczękami (wykonano rzut na obrażenia) może wybrać by zacząć obracać się wokół swojej osi, dotkliwie raniąc wroga. Podjęcie akcji jest darmowe i zabiera 3 punkty Kondycji. Wykonaj z wrogiem test przeciwstawny na Wytrzymałość – jeśli wygrasz, zadajesz wrogowi 3d4 natychmiastowych obrażeń prawdziwych. Jeśli znajdujesz się na lądzie dłużej niż od początku obecnej tury, obrażenia są zmniejszone o 1d4.",
       "activation": "aktywna",
       "circle": 1,
-      "requirements": [
-        "umiejętność podstawowa „Pływanie (3)”"
-      ],
+      "requirements": ["umiejętność podstawowa „Pływanie (3)”"],
       "fields": {
         "Typ": "transformacja",
         "Czas rzucania": "1 tura",
@@ -622,9 +623,7 @@
       "text": "Uwalniasz ze swojej dłoni falę bagiennych toksyn, które zadają obrażenia przebijające wszystkim istotom w stożku. Trafieni wrogowie muszą zdać test na Wytrzymałość – jeśli nie zdadzą, otrzymują karę -20 na sukces kolejnej akcji ofensywnej (w swojej najbliższej turze), a jeśli nie zdadzą z co najmniej 4 stopniami porażki, tracą 0,5 tury ze swojej najbliższej tury (zamiast kary do szans).",
       "activation": "aktywna",
       "circle": 2,
-      "requirements": [
-        "bonus „Bagienny Osiłek”, STA >/= 40"
-      ],
+      "requirements": ["bonus „Bagienny Osiłek”, STA >/= 40"],
       "fields": {
         "Typ": "natychmiastowe, stożek, przebijające",
         "Obrażenia": "1d6+1/20 STA + 1/15 SPT [Natura]",
@@ -790,9 +789,7 @@
       "text": "Kiedy używasz zdolności „Grzybica Stóp”, możesz dopłacić 1 Punkt Przygotowania, by cel musiał wykonać test na Wytrzymałość – dodatkowe efekty zdolności zależą od wyniku testu:\n- Cel zdaje z > niż 4 stopniami sukcesu: brak dodatkowych efektów\n- Cel zdaje z ≤ 3 stopniami sukcesu: spowolnienie utrzymuje się przez minutę. Może zostać oczyszczone.\n- Cel nie zdaje testu: spowolnienie utrzymuje się bez określonego końca. Efekty oczyszczenia zmniejszają siłę spowolnienia o 1, lecz mogą zadziałać maksymalnie raz na dzień. Większe oczyszczenie usuwa efekt.",
       "activation": "pasywna",
       "circle": 1,
-      "requirements": [
-        "zdolność „Grzybica Stóp”, poziom 12"
-      ]
+      "requirements": ["zdolność „Grzybica Stóp”, poziom 12"]
     },
     {
       "id": "ability:wielka_ksiega_grzybow:talent_do_grzybow",
@@ -813,10 +810,7 @@
       "text": "Na ciele grzybomanty rosną liczne grzyby, które może zebrać. Na początku każdego dnia pojawia się na nim grzyb, który może zerwać. Wykonujesz rzut (1d4) by określić, który z listy grzybów z „Grzybobrania” urósł tego dnia. Możesz go zebrać bez kosztu Punktu Przygotowania. Rosnące Grzyby czerpią siłę z zasobów Grzybomanty, przez co jego Maksymalna Energia spada o 1.\n\n### Awanse (3)\n\nNa Druidzie rośnie więcej grzybów. Rzuć dodatkową kostką 1d4, by określić jaki inny grzyb z „Grzybobrania” rośnie dziś na Druidzie. Maksymalna Energia Grzybomanty spada ponownie o 1.\n\n### Awanse (5)\n\nNa Druidzie rośnie więcej grzybów. Rzuć dodatkową kostką 1d4, by określić jaki inny grzyb z „Grzybobrania” rośnie dziś na Druidzie. Jeśli masz wykupione „Dobre Grzyby” lub „Niedobre grzyby”, zamiast tego rzuć 1d4 i zbierz grzyba z listy odpowiedniej zdolności. Maksymalna Energia Grzybomanty spada o 1.",
       "activation": "pasywna",
       "circle": 2,
-      "requirements": [
-        "zdolność „Grzybobranie”",
-        "poziom 8"
-      ]
+      "requirements": ["zdolność „Grzybobranie”", "poziom 8"]
     },
     {
       "id": "ability:wielka_ksiega_grzybow:grzybowa_nova",
@@ -862,9 +856,7 @@
       "text": "Grzybomanta zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:\n- Druid Pazura – kiedy przebywasz w jednej ze „Zwierzęcych Form”, wszystkie istoty na obszarze rozbłysku wokół Ciebie otrzymując karę -10 do szansy na „Koncentrację” i „Umiejętności Magiczne” (efekt ten jest podwajany, jeśli dana istota zadała Ci obrażenia w czasie swojej poprzedniej tury).\n- Wielki Uzdrowiciel – gdy leczysz sojusznika objetego „Magicznymi Sporami”, możesz zdecydować zdjąć z niego ten efekt aby zwiększyć wartość uzdrowienia o 1d4+wartość [[osłony|keyword:oslona]].\n- Mędrzec Grzybni – gdy rzucasz na efekt grzyba, którego możesz znaleźć „Grzybobraniem”, rzucasz dwukrotnie i wybierasz wynik. Alternatywnie, postać może nie wybierać talentu poziomu 10-tego. W takim przypadku zyskuje ona poniższy efekt:\n- Saprotrof – postać zyskuje dostęp do Zakazanej Księgi Nekromancji. Zyskujesz zdolności: „Kolekcjoner\n\nDusz” i „Ożywienie Zwłok” z tejże księgi. Kiedy obejmujesz sprzymierzoną istotę efektem „Magicznych Spor”, możesz objąć dodatkowo do 1/20 SPT przywołanych istot sprzymierzonych Osłoną z tego efektu.",
       "activation": "pasywna",
       "circle": 2,
-      "requirements": [
-        "poziom 10"
-      ],
+      "requirements": ["poziom 10"],
       "puCost": 0
     },
     {
@@ -877,9 +869,7 @@
       "activation": "pasywna",
       "circle": 3,
       "puCost": 2,
-      "requirements": [
-        "zdolność „Grzybobranie”"
-      ],
+      "requirements": ["zdolność „Grzybobranie”"],
       "fields": {
         "Lista grzybów": ""
       }
@@ -918,9 +908,7 @@
       "text": "Kiedy używasz zdolności „Grzybiczy Los”, otrzymujesz 2 różne efekty (wykonaj rzut 2d4). Jeśli wylosujesz ten sam efekt podczas pojedynczego użycia, efekty nie kumulują się.",
       "activation": "pasywna",
       "circle": 3,
-      "requirements": [
-        "zdolność „Grzybiczy Los”"
-      ],
+      "requirements": ["zdolność „Grzybiczy Los”"],
       "puCost": 0
     },
     {
@@ -987,13 +975,17 @@
       "kind": "abilitySchool",
       "name": "Księga Zmierzchu",
       "page": 454,
+      "text": "",
+      "circleNotes": {
+        "3": "Dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne dla każdego Szamana po osiągnięciu poziomu 15-tego."
+      },
+      "pageEnd": 456,
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_zmierzchu.avif",
           "page": 454
         }
-      ],
-      "text": "KRĄG III [dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
+      ]
     },
     {
       "id": "ability:ksiega_zmierzchu:dziedzictwo_czarnego_imperium",
@@ -1021,9 +1013,7 @@
         "Szansa": "pewne"
       },
       "puCost": 0,
-      "requirements": [
-        "SPT >= 40"
-      ]
+      "requirements": ["SPT >= 40"]
     },
     {
       "id": "ability:ksiega_zmierzchu:nagiecie_woli_zywiolow",
@@ -1171,13 +1161,17 @@
       "kind": "abilitySchool",
       "name": "Księga Zaklinania",
       "page": 457,
+      "text": "- Zaklęcie przedmiotu wymaga 0,5 godziny pracy. Szansa na sukces tej akcji jest pewna.\n- Zaklęcie danego kręgu powoduje, że przedmiot zaczyna liczyć się jako przedmiot konkretnej rzadkości\n\n(o ile nie posiada większej): Kręgu I – przedmiot magiczny, Kręgu II – artefakt, Kręgu III – relikt.\n- Niektóre zaklęcia ograniczone są do konkretnego rodzaju przedmiotu, wskazanego w nazwie. Jeśli w\n\nnazwie Zaklęcia nie pojawia się nazwa konkretnego ekwipunku, można użyć go na dowolnym elemencie ekwipunku.\n- Jeden element ekwipunku może dzierżyć na sobie tylko 1 rodzaj wzmocnienia z „Księgi Zaklinania” oraz jego ulepszenia w kolejnych kręgach (bonusy wówczas kumulują się). Rzucenie innego rodzaju zaklęcia na ten sam fragment ekwipunku powoduje zniszczenie poprzedniego wzmocnienia bez rekompensaty składników potrzebnych do jego rzucenia. Wyjątkiem są Nad-zaklęcia, które nie powodują usunięcia poprzedniego wzmocnienia.\n- Kiedy zaklęcie ma zwiększyć statystykę, nie może zwiększyć WS czy BS (chyba, że w opisie zaznaczono inaczej).\n- Jeśli zaklęcie zwiększa losową statystykę, wykonujesz rzut 1d9 (z WS i BS, gdzie 1 to WS a 9 to CHA; według kolejności na karcie postaci) lub 1d7 (bez WS i BS, gdzie 1 to STR a 7 to CHA).",
+      "circleNotes": {
+        "3": "Dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego."
+      },
+      "pageEnd": 458,
       "images": [
         {
           "src": "/wiki/images/abilitySchool/ksiega_zaklinania.avif",
           "page": 457
         }
-      ],
-      "text": "- Zaklęcie przedmiotu wymaga 0,5 godziny pracy. Szansa na sukces tej akcji jest pewna.\n- Zaklęcie danego kręgu powoduje, że przedmiot zaczyna liczyć się jako przedmiot konkretnej rzadkości\n\n(o ile nie posiada większej): Kręgu I – przedmiot magiczny, Kręgu II – artefakt, Kręgu III – relikt.\n- Niektóre zaklęcia ograniczone są do konkretnego rodzaju przedmiotu, wskazanego w nazwie. Jeśli w\n\nnazwie Zaklęcia nie pojawia się nazwa konkretnego ekwipunku, można użyć go na dowolnym elemencie ekwipunku.\n- Jeden element ekwipunku może dzierżyć na sobie tylko 1 rodzaj wzmocnienia z „Księgi Zaklinania” oraz jego ulepszenia w kolejnych kręgach (bonusy wówczas kumulują się). Rzucenie innego rodzaju zaklęcia na ten sam fragment ekwipunku powoduje zniszczenie poprzedniego wzmocnienia bez rekompensaty składników potrzebnych do jego rzucenia. Wyjątkiem są Nad-zaklęcia, które nie powodują usunięcia poprzedniego wzmocnienia.\n- Kiedy zaklęcie ma zwiększyć statystykę, nie może zwiększyć WS czy BS (chyba, że w opisie zaznaczono inaczej).\n- Jeśli zaklęcie zwiększa losową statystykę, wykonujesz rzut 1d9 (z WS i BS, gdzie 1 to WS a 9 to CHA; według kolejności na karcie postaci) lub 1d7 (bez WS i BS, gdzie 1 to STR a 7 to CHA).\n\nKRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego]"
+      ]
     },
     {
       "id": "ability:ksiega_zaklinania:magia_plynaca_przez_palce",
@@ -1188,9 +1182,7 @@
       "text": "Zaklinacz ma do czynienia z wieloma komponentami oraz magią z przeróżnych źródeł o zmiennej mocy. Samo nauczenie się korzystania z takich zasobów sprawia, że umysł i umiejętności manipulacji magią Zaklinacza rosną wraz z doświadczeniem w swoim fachu.",
       "activation": "zadanie",
       "circle": 1,
-      "requirements": [
-        "umiejętność podstawowa: „Mistycyzm (2)”"
-      ],
+      "requirements": ["umiejętność podstawowa: „Mistycyzm (2)”"],
       "puCost": 0
     },
     {
@@ -1244,9 +1236,7 @@
       "text": "",
       "activation": "zadanie",
       "circle": 1,
-      "requirements": [
-        "Poziom 15"
-      ],
+      "requirements": ["Poziom 15"],
       "quest": {
         "task": "Wydaj 10 PU na zdolności z księgi Zaklinania.",
         "reward": "Przy rzucie na „Mistycyzm” rzucasz dwukrotnie i wybierasz lepszy wynik. +1 Odporności na Magię"
@@ -1273,9 +1263,7 @@
       "fields": {
         "Koszt": "3x Magiczny Pył;"
       },
-      "ingredients": [
-        "3x Magiczny Pył"
-      ]
+      "ingredients": ["3x Magiczny Pył"]
     },
     {
       "id": "recipe:zaklecie_sila_ziemi",
@@ -1288,10 +1276,7 @@
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Korzeń Ziemny"
       },
-      "ingredients": [
-        "3x Magiczny Pył",
-        "1x Korzeń Ziemny"
-      ]
+      "ingredients": ["3x Magiczny Pył", "1x Korzeń Ziemny"]
     },
     {
       "id": "recipe:zaklecie_ziolowa_sila",
@@ -1321,10 +1306,7 @@
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Ziele Pokoju"
       },
-      "ingredients": [
-        "3x Magiczny Pył",
-        "1x Ziele Pokoju"
-      ]
+      "ingredients": ["3x Magiczny Pył", "1x Ziele Pokoju"]
     },
     {
       "id": "recipe:zaklecie_peleryny_ukrycie",
@@ -1337,10 +1319,7 @@
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Korzeń Ziemny"
       },
-      "ingredients": [
-        "3x Magiczny Pył",
-        "1x Korzeń Ziemny"
-      ]
+      "ingredients": ["3x Magiczny Pył", "1x Korzeń Ziemny"]
     },
     {
       "id": "recipe:zaklecie_pancerza_wytrzymalosc_kypari",
@@ -1353,10 +1332,7 @@
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Kryształ Kypari [70 srebra]"
       },
-      "ingredients": [
-        "3x Magiczny Pył",
-        "1x Kryształ Kypari [70 srebra]"
-      ]
+      "ingredients": ["3x Magiczny Pył", "1x Kryształ Kypari [70 srebra]"]
     },
     {
       "id": "recipe:zaklecie_broni_przyplyw_mocy",
@@ -1369,10 +1345,7 @@
       "fields": {
         "Koszt": "3x Magiczny Pył, 1x Felwzrost"
       },
-      "ingredients": [
-        "3x Magiczny Pył",
-        "1x Felwzrost"
-      ]
+      "ingredients": ["3x Magiczny Pył", "1x Felwzrost"]
     },
     {
       "id": "recipe:zaklecie_dalszy_rozwoj",
@@ -1386,10 +1359,7 @@
         "Wymagania przedmiotu": "„Zaklęcie: Rozwój”;",
         "Koszt": "2x Magiczny Kryształ, 2x Magiczny Pył;"
       },
-      "ingredients": [
-        "2x Magiczny Kryształ",
-        "2x Magiczny Pył"
-      ]
+      "ingredients": ["2x Magiczny Kryształ", "2x Magiczny Pył"]
     },
     {
       "id": "recipe:zaklecie_moc_ziemi",
@@ -1457,10 +1427,7 @@
       "fields": {
         "Koszt": "2x Magiczny Kryształ, 1x Róg Wrzośca"
       },
-      "ingredients": [
-        "2x Magiczny Kryształ",
-        "1x Róg Wrzośca"
-      ]
+      "ingredients": ["2x Magiczny Kryształ", "1x Róg Wrzośca"]
     },
     {
       "id": "ability:ksiega_zaklinania:istota_wszechrzeczy",
@@ -1504,13 +1471,8 @@
       "fields": {
         "Koszt": "3x Magiczny Kryształ; 1x magiczny pył"
       },
-      "ingredients": [
-        "3x Magiczny Kryształ",
-        "1x magiczny pył"
-      ],
-      "requirements": [
-        "„Zaklęcie pancerza: Dalszy Rozwój”"
-      ]
+      "ingredients": ["3x Magiczny Kryształ", "1x magiczny pył"],
+      "requirements": ["„Zaklęcie pancerza: Dalszy Rozwój”"]
     },
     {
       "id": "recipe:zaklecie_wszechpotega_ziemi",
@@ -1583,11 +1545,7 @@
       "fields": {
         "Koszt": "1x Serce Magii, 2x Azeryt, 2x Złoty Kolec"
       },
-      "ingredients": [
-        "1x Serce Magii",
-        "2x Azeryt",
-        "2x Złoty Kolec"
-      ]
+      "ingredients": ["1x Serce Magii", "2x Azeryt", "2x Złoty Kolec"]
     },
     {
       "id": "recipe:nad_zaklecie_rozerwanie_mocy_fel",
@@ -1637,11 +1595,7 @@
       "page": 444,
       "parentId": "abilitySchool:ksiega_moczarow",
       "text": "",
-      "columns": [
-        "Rodzaj Totemu",
-        "Bonus Druida",
-        "Bonus Szamana"
-      ],
+      "columns": ["Rodzaj Totemu", "Bonus Druida", "Bonus Szamana"],
       "rows": [
         [
           "Totem niedźwiedzia",
@@ -1679,13 +1633,7 @@
           "Umożliwia przemianę w „Formę Krokoliszka”. Znosi wszystkie kary dostępne w tej formie."
         ]
       ],
-      "aliases": [
-        "totemy",
-        "duchow",
-        "natury",
-        "tabela",
-        "zasady"
-      ]
+      "aliases": ["totemy", "duchow", "natury", "tabela", "zasady"]
     },
     {
       "id": "talent:druid:grzybomanta:5:obslizgly_jak_maslak",
@@ -1799,9 +1747,7 @@
       "circle": 2,
       "text": "### Pasywna\nŻywiołak Moczarów staje się istotą dużą. Jego maksymalne Życie wzrasta o +5.\n\n### Aktywna\nPrzywracasz Życie swojemu Żywiołakowi Moczarów. Liczy się jako akcja typu „Inne” względem użycia akcji w turze (dla tabeli Pecha nadal liczy się jako natychmiastowe). Liczy się jako akcja darmowa, jeśli zarówno wartość Życia Żywiołaka jak i Twoja są obecnie poniżej 1/2 wartości maksymalnej.",
       "activation": "pasywna/aktywna",
-      "requirements": [
-        "bonus „Bagienny Osiłek”, STA >/= 40"
-      ],
+      "requirements": ["bonus „Bagienny Osiłek”, STA >/= 40"],
       "fields": {
         "Typ": "natychmiastowe",
         "Wartość leczenia": "1d6+1",

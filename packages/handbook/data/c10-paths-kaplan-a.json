@@ -1135,10 +1135,10 @@
     {
       "id": "pathOption:kaplan:zawierzony_smokom:4:opt_1",
       "kind": "pathOption",
-      "name": "„Porażenie”, „Pokuta” i „Uderzenie Umysłu”",
+      "name": "„Porażenie”, „Pokuta” i „Uderzenie Umysłu” otrzymują Smocze Błogosławieństwo zdolności.",
       "page": 106,
       "parentId": "pathLevel:kaplan:zawierzony_smokom:4",
-      "text": "otrzymują Smocze Błogosławieństwo zdolności.",
+      "text": "„Porażenie”, „Pokuta” i „Uderzenie Umysłu” otrzymują Smocze Błogosławieństwo zdolności.",
       "classPathId": "classPath:kaplan:zawierzony_smokom",
       "level": 4
     },
@@ -1222,7 +1222,7 @@
     {
       "id": "pathOption:kaplan:zawierzony_smokom:12:opt_1",
       "kind": "pathOption",
-      "name": "„Pocisk Pustki”, „Zarzut”, „Krzyż Płomieni” oraz „Święta Nova”",
+      "name": "„Pocisk Pustki”, „Zarzut”, „Krzyż Płomieni” oraz „Święta Nova” otrzymują Smocze Błogosławieństwo zdolności.",
       "page": 106,
       "parentId": "pathLevel:kaplan:zawierzony_smokom:12",
       "text": "„Pocisk Pustki”, „Zarzut”, „Krzyż Płomieni” oraz „Święta Nova” otrzymują Smocze Błogosławieństwo zdolności.",

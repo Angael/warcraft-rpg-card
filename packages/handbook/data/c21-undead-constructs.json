@@ -125,7 +125,7 @@
         }
       ],
       "group": "Nieumarli",
-      "text": "- Szansa na Blok: 15%\n\nEnergii.",
+      "text": "- Szansa na Blok: 15%",
       "size": "średnia",
       "stats": {
         "WS": "30",
@@ -165,12 +165,20 @@
             "Typ": "pocisk, [[spowolnienie|keyword:spowolnienie_x_y]] (1,1)",
             "Czas rzucania": "1 tura",
             "Koszt": "1 Energii",
-            "Zasięg": "8 j."
+            "Zasięg": "8 j.",
+            "Szansa": "55%"
           }
         },
         {
           "name": "Zbezczeszczona Posługa",
-          "text": "Szkielet Mag może przywrócić [jedynie] przywołującemu 1d4+1 Życia i"
+          "text": "Szkielet Mag może przywrócić [jedynie] przywołującemu 1d4+1 Życia i Energii.",
+          "fields": {
+            "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
+            "Czas rzucania": "1 tura",
+            "Koszt": "3 Energii",
+            "Zasięg": "8 j.",
+            "Szansa": "pewne"
+          }
         },
         {
           "name": "Aura Posłuszeństwa",
@@ -781,7 +789,7 @@
         }
       ],
       "group": "Konstrukty",
-      "text": "- Odporność na [[Spętanie|keyword:spetanie]], [[Spowolnienie|keyword:spowolnienie_x_y]], [[Uśpienie|keyword:uspienie_x]], [[Wyciszenie|keyword:wyciszenie_x]] i [[Ogłuszenie|keyword:ogluszenie_x]]\n- Tarcza Stwórców - Kolos otacza się osłoną z magii tajemnej, której wartość wynosi 10d4 punktów.\nEfektu można użyć raz na dzień.\nWS\nBS\nSTR\nAGY\nSTA\n45\n36\n68\n32\n90\nPER\n50\nINT\n40\nSPT\n80\nCHA\n50",
+      "text": "- Odporność na [[Spętanie|keyword:spetanie]], [[Spowolnienie|keyword:spowolnienie_x_y]], [[Uśpienie|keyword:uspienie_x]], [[Wyciszenie|keyword:wyciszenie_x]] i [[Ogłuszenie|keyword:ogluszenie_x]]",
       "size": "ogromna (4x4 j.)",
       "stats": {
         "WS": "45",
@@ -825,13 +833,22 @@
           "text": "istotę można leczyć zdolnościami tak jak istotę organiczną."
         },
         {
+          "name": "Tarcza Stwórców",
+          "text": "Kolos otacza się osłoną z magii tajemnej, której wartość wynosi 10d4 punktów. Efektu można użyć raz na dzień.",
+          "fields": {
+            "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
+            "Czas rzucania": "0,5 tury",
+            "Szansa": "pewne"
+          }
+        },
+        {
           "name": "Promień Dekonstrukcji",
           "text": "Kolos wystrzeliwuje z dłoni promień Energii, który zadaje obrażenia o wartości 3d4+3 [Magia Tajemna] celowi w zasięgu. Zdolność może zadawać obrażenia krytyczne.",
           "fields": {
-            "Typ": "natychmiastowe",
+            "Typ": "pocisk",
             "Czas rzucania": "0,5 tury",
             "Zasięg": "15",
-            "Szansa": "pewne"
+            "Szansa": "70%"
           }
         }
       ]
@@ -921,7 +938,7 @@
         }
       ],
       "group": "Konstrukty",
-      "text": "Bonusy do Cech sumują się również z bazowymi Cechami Ożywionej Zbroi w celu wyliczania szansy na ewentualne umiejętności podstawowe – Zbroja może wykonywać jedynie umiejętności podstawowe opierające się na STR, AGY i STA.\nZdolności aktywne (Maga):\nPyłu Magicznego.",
+      "text": "",
       "size": "średni",
       "stats": {
         "WS": "35",
@@ -974,11 +991,11 @@
         },
         {
           "name": "Magia ożywionego pancerza",
-          "text": "zbroja może czerpać korzyści z efektów pasywnych zapewnianych przez poszczególne elementy pancerza (głowa, tułów, ręce, nogi), jak również do tych z używanej przez nią broni i/lub tarczy. Zbroja czerpie również bonusy z zapewnianych przez nie Cech – za każde 5 punktów zapewniane przez ekwipunek, zyskuje następujący bonus:"
+          "text": "zbroja może czerpać korzyści z efektów pasywnych zapewnianych przez poszczególne elementy pancerza (głowa, tułów, ręce, nogi), jak również do tych z używanej przez nią broni i/lub tarczy. Zbroja czerpie również bonusy z zapewnianych przez nie Cech – za każde 5 punktów zapewniane przez ekwipunek, zyskuje następujący bonus:\n- STR - +1 Życia, +1 Kondycji, +1 do szansy na „Paradę”.\n- AGY - +2 do szansy na „Unik” i „Paradę”, +3 do szansy na „Ukrycie”;\n- STA - +0,5 Pancerza;\n- INT - +4 szansy na sukces ataku podstawowego;\n- SPT - +3 Życia;\n- PER - +2% szansy na trafienie krytyczne, +3 do szansy na „Spostrzegawczość”;\n- CHA - +3 szansy na „Wytrzymałość” i „Koncentrację”.\nBonusy do Cech sumują się również z bazowymi Cechami Ożywionej Zbroi w celu wyliczania szansy na ewentualne umiejętności podstawowe – Zbroja może wykonywać jedynie umiejętności podstawowe opierające się na STR, AGY i STA."
         },
         {
           "name": "Ożywienie Zbroi",
-          "text": "ożywienie Zbroi wymaga 4 elementów Pancerza (głowa, tułów, ręce, nogi), jak również 1 Kryształu Magicznego, 1 godziny czasu i 4 maksymalnej Energii Maga (Energia wraca do normy gdy Zbroja ginie). Wymiana pojedynczego elementu pancerza na inny lub ponowne ożywienie wcześniej zniszczonej Ożywionej Zbroi (spadek Życia zbroi do <=0) wymaga jedynie 10 minut i 1 j."
+          "text": "ożywienie Zbroi wymaga 4 elementów Pancerza (głowa, tułów, ręce, nogi), jak również 1 Kryształu Magicznego, 1 godziny czasu i 4 maksymalnej Energii Maga (Energia wraca do normy gdy Zbroja ginie). Wymiana pojedynczego elementu pancerza na inny lub ponowne ożywienie wcześniej zniszczonej Ożywionej Zbroi (spadek Życia zbroi do <=0) wymaga jedynie 10 minut i 1 j. Pyłu Magicznego."
         }
       ]
     },

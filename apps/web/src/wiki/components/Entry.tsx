@@ -656,7 +656,13 @@ export function CreatureBlock({
   return (
     <div className={cx(s.creature, compact && s.creatureCompact)}>
       {stats.core.length ? (
-        <div className={s.coreStats}>
+        <div
+          className={cx(
+            s.coreStats,
+            stats.core.some(([, v]) => !/^[\d\s+-]*$/.test(v)) &&
+              s.coreStatsFormula,
+          )}
+        >
           {stats.core.map(([k, v]) => (
             <div key={k}>
               <span>{k}</span>
