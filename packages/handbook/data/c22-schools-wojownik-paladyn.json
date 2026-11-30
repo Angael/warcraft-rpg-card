@@ -464,14 +464,6 @@
       "kind": "abilitySchool",
       "name": "Furia",
       "page": 252,
-      "images": [
-        {
-          "src": "/wiki/images/abilitySchool/furia.avif",
-          "page": 252,
-          "width": 325,
-          "height": 342
-        }
-      ],
       "classId": "class:wojownik",
       "text": ""
     },
@@ -1500,14 +1492,6 @@
       "kind": "abilitySchool",
       "name": "Światło",
       "page": 261,
-      "images": [
-        {
-          "src": "/wiki/images/abilitySchool/swiatlo.avif",
-          "page": 261,
-          "width": 250,
-          "height": 250
-        }
-      ],
       "classId": "class:paladyn",
       "text": ""
     },

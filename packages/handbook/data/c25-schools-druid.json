@@ -8,14 +8,6 @@
       "kind": "abilitySchool",
       "name": "Równowaga",
       "page": 318,
-      "images": [
-        {
-          "src": "/wiki/images/abilitySchool/rownowaga.avif",
-          "page": 318,
-          "width": 320,
-          "height": 312
-        }
-      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"

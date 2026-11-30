@@ -128,6 +128,11 @@ export interface ClassEntry extends HandbookEntryBase {
   kind: "class";
   /** e.g. { "Dostępny typ pancerza": "tkanina, skóra" , "Zasób": "Gniew" } */
   fields?: LabeledFields;
+  /**
+   * Class crest printed under the class heading that opens its ability-school chapter: it stands for the
+   * whole group of the class's schools, not for the first school after it. Not part of `images`.
+   */
+  emblem?: HandbookImage;
 }
 
 export interface ClassPathEntry extends HandbookEntryBase {

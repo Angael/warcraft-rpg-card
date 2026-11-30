@@ -149,6 +149,15 @@ export function WikiFinderPage({
         ) : (
           h.title
         ),
+        leading: h.emblem ? (
+          <img
+            src={h.emblem.src}
+            width={h.emblem.width}
+            height={h.emblem.height}
+            alt=""
+            decoding="async"
+          />
+        ) : undefined,
         note: h.note,
         aside: items.length,
       };
@@ -187,6 +196,7 @@ export function WikiFinderPage({
     picked ?? (wide ? groups.find((g) => g.items.length)?.items[0] : undefined);
   const shown = useDeferredValue(wide ? selected : undefined);
   const label = KIND_LABELS[kind];
+  const view = config.view ?? "list";
   useDocumentTitle(wide && picked && shown ? shown.name : label);
 
   const select = (e: HandbookEntry) => {
@@ -266,15 +276,17 @@ export function WikiFinderPage({
         selectInPlace={wide}
         onActivate={(e) => navigate(entryHref(e.id))}
         empty={<EmptyState size="sm">Brak wpisów.</EmptyState>}
+        layout={view === "gallery" ? "gallery" : "list"}
         renderItem={(e, option) => (
           <FinderRow
             {...option}
             component={Link}
             to={rowHref(e)}
-            aria-current={wide && selected?.id === e.id ? "page" : undefined}
-            leading={
-              entryThumbSrc(e) ? <EntryThumb entry={e} size={22} /> : undefined
+            variant={
+              view === "gallery" ? "card" : view === "media" ? "media" : "row"
             }
+            aria-current={wide && selected?.id === e.id ? "page" : undefined}
+            leading={rowPicture(e, kind, view)}
             title={<Highlighted text={entryTitle(hb, e)} query={searchQ} />}
             meta={config.meta(e, hb)}
           />
@@ -290,6 +302,32 @@ export function WikiFinderPage({
         }
       />
     </div>
+  );
+}
+
+/**
+ * A row's picture for the kind's view: the small thumb in lists, the bare picture (sized by the Finder) in media
+ * rows and cards, the kind icon standing in where an entry has none (so media rows and cards stay aligned).
+ */
+function rowPicture(
+  e: HandbookEntry,
+  kind: EntryKind,
+  view: NonNullable<KindFinderConfig["view"]>,
+) {
+  const src = entryThumbSrc(e);
+  if (view === "list")
+    return src ? <EntryThumb entry={e} size={22} /> : undefined;
+  if (!src) return <KindIcon kind={kind} size={view === "gallery" ? 36 : 20} />;
+  const art = e.images?.[0];
+  return (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      width={art?.src === src ? art.width : undefined}
+      height={art?.src === src ? art.height : undefined}
+    />
   );
 }
 

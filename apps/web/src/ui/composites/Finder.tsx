@@ -12,6 +12,9 @@
  * Typing stays fluid: the input keeps its own draft (urgent) and hands it to `onQueryChange` in a transition, so
  * a caller that stores the query in the URL (router updates are transitions) never drops fast keystrokes; the
  * list dims while a newer query/filter is still rendering (`pending`).
+ * Layouts: `list` (default) stacks rows; `gallery` lays each group's items out as a grid of picture cards
+ * (`FinderRow variant="card"`) for kinds whose art is the point (races, classes, creatures). In a gallery ↑/↓ move
+ * to the card visually above/below and ←/→ step through cards once the caret sits at that end of the search text.
  * Use in: list/finder pages. Rows are `FinderRow` (render it as a router Link via `component`).
  * Keep out: data, search ranking, routing, media queries (pass `detail` only when the screen is wide).
  */
@@ -44,6 +47,8 @@ export type FinderGroup<T> = {
   key: string;
   /** Header text; groups without a title render their items with no header. */
   title?: ReactNode;
+  /** Small emblem before the title (an image or icon), fitted to the one-line header height. */
+  leading?: ReactNode;
   /** Right side of the header (count, link to a table…). */
   aside?: ReactNode;
   /** Small line under the header. */
@@ -92,6 +97,8 @@ export type FinderProps<T> = {
   onActiveChange?: (item: T) => void;
   /** Master-detail: plain clicks and Enter select the option (→ `onActiveChange`) instead of opening it. */
   selectInPlace?: boolean;
+  /** `gallery`: each group's items form a grid of picture cards (render rows with `variant="card"`). */
+  layout?: "list" | "gallery";
   /** Wide-screen detail pane; the list becomes a sticky sidebar beside it. */
   detail?: ReactNode;
   /** Replaces the default "Brak wyników." block. */
@@ -121,6 +128,7 @@ export function Finder<T>({
   onActivate,
   onActiveChange,
   selectInPlace,
+  layout = "list",
   detail,
   empty,
   className,
@@ -182,6 +190,25 @@ export function Finder<T>({
     document.getElementById(optionId(i))?.scrollIntoView({ block: "nearest" });
     onActiveChange?.(item);
   };
+  const gallery = layout === "gallery";
+  /** Gallery ↑/↓: the card in the nearest row above/below, closest horizontally to the active one. */
+  const verticalNeighbour = (dir: 1 | -1): number | undefined => {
+    const from = document.getElementById(optionId(activeIndex));
+    if (!from) return undefined;
+    const r = from.getBoundingClientRect();
+    const mid = r.left + r.width / 2;
+    let best: { i: number; dy: number; dx: number } | undefined;
+    for (let i = 0; i < flat.length; i++) {
+      const b = document.getElementById(optionId(i))?.getBoundingClientRect();
+      if (!b) continue;
+      const dy = dir > 0 ? b.top - r.bottom : r.top - b.bottom;
+      if (dy < -1) continue;
+      const dx = Math.abs(b.left + b.width / 2 - mid);
+      if (!best || dy < best.dy - 1 || (dy <= best.dy + 1 && dx < best.dx))
+        best = { i, dy, dx };
+    }
+    return best?.i;
+  };
   const plainClick = (e: MouseEvent) =>
     e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
@@ -192,7 +219,26 @@ export function Finder<T>({
       PageDown: PAGE,
       PageUp: -PAGE,
     };
-    if (e.key in step) {
+    const input = e.currentTarget;
+    const caretAt = (pos: number) =>
+      input.selectionStart === pos && input.selectionEnd === pos;
+    if (
+      gallery &&
+      activeIndex >= 0 &&
+      (e.key === "ArrowDown" || e.key === "ArrowUp")
+    ) {
+      e.preventDefault();
+      const to = verticalNeighbour(e.key === "ArrowDown" ? 1 : -1);
+      if (to !== undefined) move(to);
+    } else if (
+      gallery &&
+      activeIndex >= 0 &&
+      ((e.key === "ArrowRight" && caretAt(input.value.length)) ||
+        (e.key === "ArrowLeft" && caretAt(0)))
+    ) {
+      e.preventDefault();
+      move(activeIndex + (e.key === "ArrowRight" ? 1 : -1));
+    } else if (e.key in step) {
       e.preventDefault();
       move(activeIndex < 0 ? 0 : activeIndex + step[e.key]!);
     } else if (e.key === "Enter" && activeIndex >= 0) {
@@ -206,6 +252,14 @@ export function Finder<T>({
   };
 
   let index = 0;
+  const wrapItems = (rows: ReactNode[]) =>
+    gallery && rows.length ? (
+      <div role="presentation" className={s.grid}>
+        {rows}
+      </div>
+    ) : (
+      rows
+    );
   const list =
     flat.length === 0 ? (
       (empty ?? <EmptyState size="sm">Brak wyników.</EmptyState>)
@@ -217,6 +271,7 @@ export function Finder<T>({
         tabIndex={-1}
         aria-label={searchLabel}
         className={s.list}
+        data-layout={layout}
         data-focused={focused || undefined}
         data-pending={pending || queryPending || undefined}
       >
@@ -237,6 +292,11 @@ export function Finder<T>({
               >
                 {g.title ? (
                   <div className={s.groupHead} role="presentation">
+                    {g.leading ? (
+                      <span className={s.groupLeading} aria-hidden>
+                        {g.leading}
+                      </span>
+                    ) : null}
                     <span id={headId} className={s.groupTitle}>
                       {g.title}
                     </span>
@@ -246,36 +306,38 @@ export function Finder<T>({
                   </div>
                 ) : null}
                 {g.note ? <p className={s.groupNote}>{g.note}</p> : null}
-                {g.items.map((item) => {
-                  const i = index++;
-                  const key = getKey(item);
-                  const active = i === activeIndex;
-                  return (
-                    <div key={key} role="presentation" className={s.slot}>
-                      {renderItem(item, {
-                        id: optionId(i),
-                        role: "option",
-                        "aria-selected": active,
-                        "data-active": active || undefined,
-                        "data-selected": key === selectedKey || undefined,
-                        onPointerMove: () => {
-                          if (i !== activeIndex) setActiveKey(key);
-                        },
-                        ...(selectInPlace && {
-                          // Keep focus (and the search box's ↑/↓) where it is; no navigation, no remount.
-                          onMouseDown: (e: MouseEvent) => {
-                            if (plainClick(e)) e.preventDefault();
+                {wrapItems(
+                  g.items.map((item) => {
+                    const i = index++;
+                    const key = getKey(item);
+                    const active = i === activeIndex;
+                    return (
+                      <div key={key} role="presentation" className={s.slot}>
+                        {renderItem(item, {
+                          id: optionId(i),
+                          role: "option",
+                          "aria-selected": active,
+                          "data-active": active || undefined,
+                          "data-selected": key === selectedKey || undefined,
+                          onPointerMove: () => {
+                            if (i !== activeIndex) setActiveKey(key);
                           },
-                          onClick: (e: MouseEvent) => {
-                            if (!plainClick(e)) return;
-                            e.preventDefault();
-                            move(i);
-                          },
-                        }),
-                      })}
-                    </div>
-                  );
-                })}
+                          ...(selectInPlace && {
+                            // Keep focus (and the search box's ↑/↓) where it is; no navigation, no remount.
+                            onMouseDown: (e: MouseEvent) => {
+                              if (plainClick(e)) e.preventDefault();
+                            },
+                            onClick: (e: MouseEvent) => {
+                              if (!plainClick(e)) return;
+                              e.preventDefault();
+                              move(i);
+                            },
+                          }),
+                        })}
+                      </div>
+                    );
+                  }),
+                )}
                 {children}
               </div>
             );
@@ -370,6 +432,13 @@ function sections<T>(
 /* ---------- FinderRow ---------- */
 
 type FinderRowOwnProps = {
+  /**
+   * `row` (default): one compact line pair with a small icon. `media`: a taller row with a 44px picture
+   * (pass the bare <img> or an icon as `leading`) and a two-line meta. `card`: a picture card for
+   * `layout="gallery"`; `leading` (an <img>) fills it, title and meta sit on a scrim at the bottom, an icon
+   * `leading` is centred as a placeholder.
+   */
+  variant?: "row" | "media" | "card";
   /** Main line (name). */
   title: ReactNode;
   /** Muted second line (facts, category). */
@@ -390,6 +459,7 @@ export type FinderRowProps<C extends ElementType = "div"> = PolymorphicProps<
 /** One option row. Spread the Finder's option props onto it; pass `component={Link}` + `to` for real links. */
 export function FinderRow<C extends ElementType = "div">({
   component,
+  variant = "row",
   title,
   meta,
   leading,
@@ -398,8 +468,24 @@ export function FinderRow<C extends ElementType = "div">({
   ...props
 }: FinderRowProps<C>) {
   const C: ElementType = component ?? "div";
+  if (variant === "card")
+    return (
+      <C {...props} className={cx(s.card, className)}>
+        <span className={s.cardArt} aria-hidden>
+          {leading}
+        </span>
+        <span className={s.cardText}>
+          <span className={s.cardTitle}>{title}</span>
+          {meta ? <span className={s.cardMeta}>{meta}</span> : null}
+        </span>
+        {trailing ? <span className={s.cardTrailing}>{trailing}</span> : null}
+      </C>
+    );
   return (
-    <C {...props} className={cx(s.row, className)}>
+    <C
+      {...props}
+      className={cx(s.row, variant === "media" && s.media, className)}
+    >
       {leading ? <span className={s.rowLeading}>{leading}</span> : null}
       <span className={s.rowText}>
         <span className={s.rowTitle}>{title}</span>

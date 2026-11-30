@@ -103,9 +103,22 @@ export function WikiHomePage() {
                   (x) => x.kind === "abilitySchool" && x.classId === c.id,
                 );
                 if (!schools.length) return null;
+                const emblem = c.kind === "class" ? c.emblem : undefined;
                 return (
                   <li key={c.id}>
-                    <EntryLink id={c.id} />
+                    <span className={s.treeHead}>
+                      {emblem ? (
+                        <img
+                          className={s.treeEmblem}
+                          src={emblem.src}
+                          width={emblem.width}
+                          height={emblem.height}
+                          alt=""
+                          decoding="async"
+                        />
+                      ) : null}
+                      <EntryLink id={c.id} />
+                    </span>
                     <ul>
                       {schools.map((x) => (
                         <li key={x.id}>

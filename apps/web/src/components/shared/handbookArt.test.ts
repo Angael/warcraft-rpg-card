@@ -1,0 +1,52 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { CLASS_PATH_ID } from "@/types/enums";
+import { describe, expect, it } from "vitest";
+import {
+  CLASS_IDS,
+  HERO_ART,
+  INGREDIENT_ICONS,
+  RACE_ART,
+  SECTION_ART,
+  classArt,
+  classEmblem,
+  pathArt,
+} from "./handbookArt";
+
+const publicDir = path.resolve(import.meta.dirname, "../../../public");
+const dataDir = path.resolve(
+  import.meta.dirname,
+  "../../../../../packages/handbook/data",
+);
+const missing = (srcs: string[]) =>
+  srcs.filter((src) => !existsSync(path.join(publicDir, src)));
+
+describe("home page art", () => {
+  it("points every picture at a file in public/", () => {
+    expect(
+      missing([
+        ...CLASS_IDS.flatMap((id) => [classArt(id), classEmblem(id)]),
+        ...Object.values(CLASS_PATH_ID).map(pathArt),
+        ...Object.values(RACE_ART).map((r) => r.src),
+        ...HERO_ART,
+        ...Object.values(SECTION_ART),
+        ...INGREDIENT_ICONS,
+      ]),
+    ).toEqual([]);
+  });
+
+  it("links races and classes to existing handbook entries", () => {
+    const ids = new Set<string>();
+    for (const file of readdirSync(dataDir).filter((f) =>
+      f.endsWith(".json"),
+    )) {
+      const chunk = JSON.parse(readFileSync(path.join(dataDir, file), "utf8"));
+      for (const entry of chunk.entries ?? chunk) ids.add(entry.id);
+    }
+    const wanted = [
+      ...Object.values(RACE_ART).map((r) => r.entryId),
+      ...CLASS_IDS.map((id) => `class:${id}`),
+    ];
+    expect(wanted.filter((id) => !ids.has(id))).toEqual([]);
+  });
+});

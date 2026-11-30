@@ -1,7 +1,7 @@
 /* Cascade layers: Mantine (being phased out) < @/ui primitives < unlayered app CSS, so a component's own
  * className always wins over primitive defaults, and primitives always win over Mantine's global resets. */
 @layer mantine, ui;
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Space+Grotesk:wght@400;500;700;800&display=swap");
 @import "./ui/tokens.css";
 
 * {

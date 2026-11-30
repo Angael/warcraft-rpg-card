@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ListTree, Package } from "lucide-react";
+import { ListTree, Package, Shield, Sword, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
   Card,
@@ -206,7 +206,7 @@ export const ListOnly: Story = {
   },
 };
 
-/** Two-level grouping: level-2 groups render as dashed sub-headings. */
+/** Two-level grouping: level-2 groups render as dashed sub-headings; `leading` puts an emblem before a title. */
 export const NestedGroups: Story = {
   args: {} as never,
   render: () => {
@@ -216,7 +216,13 @@ export const NestedGroups: Story = {
       (i) => i.category === "pancerz" || i.category === "tarcza",
     );
     const groups: FinderGroup<Item>[] = [
-      { key: "w", title: "Broń", aside: weapons.length, items: [] },
+      {
+        key: "w",
+        title: "Broń",
+        leading: <Sword />,
+        aside: weapons.length,
+        items: [],
+      },
       ...["broń jednoręczna", "broń dwuręczna", "broń zasięgowa"].map((c) => ({
         key: c,
         title: c,
@@ -228,6 +234,7 @@ export const NestedGroups: Story = {
       {
         key: "a",
         title: "Pancerze i tarcze",
+        leading: <Shield />,
         note: "KP z pancerza i tarczy sumuje się.",
         items: armor.filter((i) => fold(i.name).includes(fold(query))),
       },
@@ -243,6 +250,106 @@ export const NestedGroups: Story = {
           getKey={(i) => i.id}
           renderItem={(i, option) => (
             <FinderRow {...option} title={i.name} meta={i.meta} />
+          )}
+        />
+      </div>
+    );
+  },
+};
+
+type Race = { id: string; name: string; meta: string; src?: string };
+const RACES: Race[] = [
+  ["aqir", "Aqir", "Neutralne"],
+  ["arakkoa", "Arakkoa", "Neutralne"],
+  ["centaury", "Centaury", "Neutralne · duży [2,0-2,6 m]"],
+  ["eteryczni", "Eteryczni", "Neutralne · średni [1,9-2,8 m]"],
+  ["furbolgi", "Furbolgi", "Neutralne, Przymierze · duży [2,3-3,0 m]"],
+  ["gnolle", "Gnolle", "Neutralne · średni [1,4-1,7 m]"],
+  ["gnomy", "Gnomy", "mały [0,7-0,9 m]"],
+  ["", "Bez ilustracji", "placeholder z ikoną"],
+].map(([id, name, meta], i) => ({
+  id: id || `none-${i}`,
+  name: name!,
+  meta: meta!,
+  src: id ? `/wiki/images/race/${id}.avif` : undefined,
+}));
+
+function useRaces() {
+  const [query, setQuery] = useState("");
+  const [selectedId, setSelectedId] = useState(RACES[0]!.id);
+  const items = RACES.filter((r) => fold(r.name).includes(fold(query.trim())));
+  return { query, setQuery, selectedId, setSelectedId, items };
+}
+const picture = (r: Race, iconSize: number) =>
+  r.src ? (
+    <img src={r.src} alt="" loading="lazy" decoding="async" />
+  ) : (
+    <Users size={iconSize} />
+  );
+
+/**
+ * `layout="gallery"` + `variant="card"`: for kinds whose art is the point (races, classes, creatures).
+ * ↑/↓ move to the card above/below, ←/→ step through cards when the caret is at that end of the search text.
+ */
+export const Gallery: Story = {
+  args: {} as never,
+  render: () => {
+    const d = useRaces();
+    return (
+      <div style={{ maxWidth: 420 }}>
+        <Finder
+          title="Rasy"
+          icon={<Users size={20} />}
+          layout="gallery"
+          query={d.query}
+          onQueryChange={d.setQuery}
+          searchLabel="Szukaj rasy"
+          placeholder="Szukaj rasy…"
+          groups={[{ key: "all", items: d.items }]}
+          getKey={(r) => r.id}
+          selectedKey={d.selectedId}
+          onActiveChange={(r) => d.setSelectedId(r.id)}
+          selectInPlace
+          renderItem={(r, option) => (
+            <FinderRow
+              {...option}
+              variant="card"
+              leading={picture(r, 36)}
+              title={r.name}
+              meta={r.meta}
+            />
+          )}
+        />
+      </div>
+    );
+  },
+};
+
+/** `variant="media"`: a 44px picture and a two-line meta, for kinds where most entries have one (origins). */
+export const MediaRows: Story = {
+  args: {} as never,
+  render: () => {
+    const d = useRaces();
+    return (
+      <div style={{ maxWidth: 420 }}>
+        <Finder
+          title="Pochodzenia"
+          query={d.query}
+          onQueryChange={d.setQuery}
+          searchLabel="Szukaj"
+          groups={[{ key: "all", title: "Rasy", items: d.items }]}
+          getKey={(r) => r.id}
+          selectedKey={d.selectedId}
+          onActiveChange={(r) => d.setSelectedId(r.id)}
+          selectInPlace
+          renderItem={(r, option) => (
+            <FinderRow
+              {...option}
+              variant="media"
+              leading={picture(r, 20)}
+              title={r.name}
+              meta={`${r.meta}. Dłuższy opis pochodzenia zawija się do dwóch linii i kończy wielokropkiem, gdy jest za długi.`}
+            />
           )}
         />
       </div>

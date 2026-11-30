@@ -8,14 +8,6 @@
       "kind": "abilitySchool",
       "name": "Inżynieria Ogólna",
       "page": 384,
-      "images": [
-        {
-          "src": "/wiki/images/abilitySchool/inzynieria_ogolna.avif",
-          "page": 384,
-          "width": 280,
-          "height": 311
-        }
-      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster",

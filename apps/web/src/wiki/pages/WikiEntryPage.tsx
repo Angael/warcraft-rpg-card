@@ -66,6 +66,7 @@ import {
   groupLabel,
   groupOf,
   roman,
+  schoolEmblem,
 } from "../lib/handbook";
 import {
   KIND_LABELS,
@@ -315,6 +316,46 @@ function SchoolRow({
   );
 }
 
+/**
+ * The class's schools as one strip under a class school's title: the handbook prints them as one chapter under
+ * the class crest, so every school shows its siblings (current one filled) next to that crest.
+ */
+function SchoolSiblings({
+  hb,
+  entry,
+}: { hb: HandbookIndex; entry: HandbookEntry }) {
+  if (entry.kind !== "abilitySchool" || !entry.classId) return null;
+  const schools = (hb.byKind.get("abilitySchool") ?? []).filter(
+    (c) => c.kind === "abilitySchool" && c.classId === entry.classId,
+  );
+  if (schools.length < 2) return null;
+  return (
+    <nav className={s.schoolSiblings} aria-label="Szkoły tej klasy">
+      <ChipGroup>
+        {schools.map((c) =>
+          c.id === entry.id ? (
+            <Chip key={c.id} size="sm" active aria-current="page">
+              {c.name}
+            </Chip>
+          ) : (
+            <Chip key={c.id} component={EntryLink} id={c.id} size="sm" />
+          ),
+        )}
+      </ChipGroup>
+    </nav>
+  );
+}
+
+/** The header portrait: the entry's lone illustration, else (class schools) its class crest. */
+function headPortrait(hb: HandbookIndex, entry: HandbookEntry) {
+  const own = portraitImage(entry.images);
+  if (own) return { image: own, name: entryTitle(hb, entry) };
+  const emblem = schoolEmblem(hb, entry);
+  return emblem
+    ? { image: emblem.image, name: `Herb klasy: ${emblem.cls.name}` }
+    : undefined;
+}
+
 function TierRow({ hb, tier }: { hb: HandbookIndex; tier: HandbookEntry }) {
   const talents = hb.children.get(tier.id) ?? [];
   const level = tier.kind === "talentTier" ? tier.level : 0;
@@ -419,7 +460,17 @@ function ChildSections({
       list: HandbookEntry[];
     }> = [];
     const byKind = new Map<HandbookEntry["kind"], HandbookEntry[]>();
-    for (const c of hb.children.get(entry.id) ?? []) {
+    // Class schools point at their class by `classId`, not `parentId`: list them as children here.
+    const schools =
+      entry.kind === "class"
+        ? (hb.byKind.get("abilitySchool") ?? []).filter(
+            (x) =>
+              x.kind === "abilitySchool" &&
+              x.classId === entry.id &&
+              x.parentId !== entry.id,
+          )
+        : [];
+    for (const c of [...(hb.children.get(entry.id) ?? []), ...schools]) {
       if (c.kind === "table" || c.kind === "pathLevel") continue;
       // A table's items are already linked from its rows.
       if (entry.kind === "table" && c.kind === "item") continue;
@@ -478,7 +529,21 @@ function ChildSections({
           data-kind-group={kindGroup(kind)}
         >
           <h2 className={s.sectionTitle}>
-            <KindIcon kind={kind} size={14} className={s.sectionIcon} />
+            {kind === "abilitySchool" &&
+            entry.kind === "class" &&
+            entry.emblem ? (
+              // The crest that opens this class's school chapter in the handbook.
+              <img
+                className={s.sectionEmblem}
+                src={entry.emblem.src}
+                width={entry.emblem.width}
+                height={entry.emblem.height}
+                alt=""
+                decoding="async"
+              />
+            ) : (
+              <KindIcon kind={kind} size={14} className={s.sectionIcon} />
+            )}
             {title} <span className={s.aside}>{list.length}</span>
           </h2>
           {note ? <p className={s.sectionNote}>{note}</p> : null}
@@ -862,8 +927,7 @@ export function WikiEntryPage() {
   );
   const quest = questOf(entry);
   // Tables keep their art in the side column.
-  const portrait =
-    entry.kind === "table" ? undefined : portraitImage(entry.images);
+  const portrait = entry.kind === "table" ? undefined : headPortrait(hb, entry);
   const itemTable =
     entry.kind === "item" && entry.parentId
       ? hb.byId.get(entry.parentId)
@@ -894,8 +958,8 @@ export function WikiEntryPage() {
           {portrait ? (
             <EntryPortrait
               key={entry.id}
-              image={portrait}
-              name={entryTitle(hb, entry)}
+              image={portrait.image}
+              name={portrait.name}
             />
           ) : entryImage(entry) ? (
             <EntryThumb entry={entry} size={48} className={s.titleThumb} />
@@ -922,6 +986,7 @@ export function WikiEntryPage() {
             <Title order={1} className={s.entryTitle}>
               {entryTitle(hb, entry)}
             </Title>
+            <SchoolSiblings hb={hb} entry={entry} />
             {itemTable ? (
               <EntryLink id={itemTable.id} className={s.itemTable}>
                 ← {entryTitle(hb, itemTable)}
@@ -1039,7 +1104,7 @@ export function EntryPane({
     entry,
     parent ? [entryTitle(hb, parent)] : [],
   );
-  const portrait = portraitImage(entry.images);
+  const portrait = headPortrait(hb, entry);
   return (
     <article
       className={s.pane}
@@ -1051,8 +1116,8 @@ export function EntryPane({
           {portrait ? (
             <EntryPortrait
               key={entry.id}
-              image={portrait}
-              name={entryTitle(hb, entry)}
+              image={portrait.image}
+              name={portrait.name}
             />
           ) : entryImage(entry) ? (
             <EntryThumb entry={entry} size={48} className={s.titleThumb} />
@@ -1074,6 +1139,7 @@ export function EntryPane({
                 {entryTitle(hb, parent)}
               </EntryLink>
             ) : null}
+            <SchoolSiblings hb={hb} entry={entry} />
           </div>
           <span className={s.paneRef}>
             <PageRef entry={entry} />

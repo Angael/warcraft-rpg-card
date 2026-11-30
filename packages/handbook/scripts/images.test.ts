@@ -1,6 +1,6 @@
 /**
  * Every extracted handbook illustration in apps/web/public/wiki/images must be referenced by
- * at least one entry's `images`, and every reference must point at an existing file — no orphans.
+ * at least one entry's `images` (or a class `emblem`), and every reference must point at an existing file — no orphans.
  */
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -25,7 +25,10 @@ const refs: string[] = readdirSync(dataDir)
     const chunk = JSON.parse(
       readFileSync(path.join(dataDir, f), "utf8"),
     ) as HandbookChunk;
-    return chunk.entries.flatMap((e) => (e.images ?? []).map((i) => i.src));
+    return chunk.entries.flatMap((e) => [
+      ...(e.images ?? []).map((i) => i.src),
+      ...(e.kind === "class" && e.emblem ? [e.emblem.src] : []),
+    ]);
   });
 
 test("every extracted illustration is used by a handbook entry", () => {

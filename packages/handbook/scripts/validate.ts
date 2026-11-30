@@ -13,7 +13,11 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { linkTargets } from "../src/links.ts";
-import type { HandbookChunk, HandbookEntry } from "../src/types.ts";
+import type {
+  HandbookChunk,
+  HandbookEntry,
+  HandbookImage,
+} from "../src/types.ts";
 import {
   ALIGN_MIN,
   alignment,
@@ -169,39 +173,40 @@ for (const { chunk, e } of allEntries) {
   for (const id of linkTargets(JSON.stringify(e)))
     if (!allIds.has(id)) errors.push(`${at}: link target ${id} not found`);
   for (const msg of entryIssues(e, byId)) errors.push(`${at}: ${msg}`);
-  if (e.images !== undefined) {
-    if (!Array.isArray(e.images) || e.images.length === 0) {
-      errors.push(`${at}: images must be a non-empty array`);
-    } else {
-      const seen = new Set<string>();
-      for (const image of e.images) {
-        if (typeof image?.src !== "string" || !IMAGE_SRC.test(image.src)) {
-          errors.push(`${at}: invalid illustration path`);
-          continue;
-        }
-        if (seen.has(image.src))
-          errors.push(`${at}: duplicate illustration ${image.src}`);
-        seen.add(image.src);
-        if (
-          !statSync(path.join(publicDir, image.src), {
-            throwIfNoEntry: false,
-          })?.isFile()
-        )
-          errors.push(`${at}: illustration ${image.src} not found`);
-        if (
-          !Number.isInteger(image.page) ||
-          image.page < 1 ||
-          image.page > pages.length
-        )
-          errors.push(`${at}: invalid PDF page for illustration ${image.src}`);
-        if (
-          !(Number.isInteger(image.width) && image.width > 0) ||
-          !(Number.isInteger(image.height) && image.height > 0)
-        )
-          errors.push(`${at}: illustration ${image.src} needs width/height`);
-      }
+  const seen = new Set<string>();
+  const checkImage = (image: HandbookImage | undefined) => {
+    if (typeof image?.src !== "string" || !IMAGE_SRC.test(image.src)) {
+      errors.push(`${at}: invalid illustration path`);
+      return;
     }
+    if (seen.has(image.src))
+      errors.push(`${at}: duplicate illustration ${image.src}`);
+    seen.add(image.src);
+    if (
+      !statSync(path.join(publicDir, image.src), {
+        throwIfNoEntry: false,
+      })?.isFile()
+    )
+      errors.push(`${at}: illustration ${image.src} not found`);
+    if (
+      !Number.isInteger(image.page) ||
+      image.page < 1 ||
+      image.page > pages.length
+    )
+      errors.push(`${at}: invalid PDF page for illustration ${image.src}`);
+    if (
+      !(Number.isInteger(image.width) && image.width > 0) ||
+      !(Number.isInteger(image.height) && image.height > 0)
+    )
+      errors.push(`${at}: illustration ${image.src} needs width/height`);
+  };
+  if (e.images !== undefined) {
+    if (!Array.isArray(e.images) || e.images.length === 0)
+      errors.push(`${at}: images must be a non-empty array`);
+    else for (const image of e.images) checkImage(image);
   }
+  // Class crest printed before the class's ability-school chapter.
+  if (e.kind === "class" && e.emblem !== undefined) checkImage(e.emblem);
   for (const msg of misleadingLinks(e)) errors.push(`${at}: ${msg}`);
   for (const [where, t] of [
     ["text", e.text],
