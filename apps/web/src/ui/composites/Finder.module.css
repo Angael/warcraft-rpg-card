@@ -39,6 +39,7 @@
   .split .list {
     min-height: 0;
     overflow-y: auto;
+    scrollbar-gutter: stable;
     overscroll-behavior: contain;
     gap: 0;
     padding-bottom: 0;
@@ -145,6 +146,20 @@
   min-width: 0;
   text-transform: uppercase;
 }
+/* Overhangs the head's padding so an emblem never changes the head height (sticky sub-heads rely on it). */
+.groupLeading {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  width: 22px;
+  height: 22px;
+  margin-block: -4px;
+}
+.groupLeading > :where(img, svg) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .groupAside {
   font-weight: 600;
   letter-spacing: 0;
@@ -226,4 +241,191 @@
   color: var(--text-link);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* ---------- media rows: a real picture beside the name ---------- */
+
+.media {
+  gap: 12px;
+  padding-block: 7px;
+}
+.media .rowLeading {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  color: var(--text-faint);
+  box-shadow: var(--shadow-sm);
+}
+.media .rowLeading > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.media .rowText {
+  gap: 2px;
+}
+.media .rowMeta {
+  white-space: normal;
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 1.35;
+}
+
+/* ---------- gallery: picture cards in a grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 10px;
+  padding: 10px 0 6px;
+}
+.grid > .slot {
+  padding-top: 0;
+}
+@media (min-width: 1024px) {
+  .split .grid {
+    padding: 12px 14px 14px;
+  }
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 4 / 5;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg-art);
+  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--border-on-art);
+  color: var(--text-on-art);
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow var(--dur-med) var(--ease-out), transform
+    var(--dur-med) var(--ease-out);
+}
+.cardArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 22%;
+  color: var(--text-on-art-muted);
+  /* Placeholder glow when the leading is an icon; the picture covers it. */
+  background: radial-gradient(
+    circle at 50% 38%,
+    color-mix(in srgb, var(--tone-accent) 32%, transparent),
+    transparent 70%
+  );
+}
+.cardArt > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transition: transform 420ms var(--ease-out), filter 420ms var(--ease-out);
+}
+/* Scrim: the bottom third darkens so the name stays legible on any artwork. */
+.cardArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--bg-art-scrim) 0%,
+    color-mix(in srgb, var(--bg-art) 55%, transparent) 30%,
+    transparent 58%
+  );
+}
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 11px 10px;
+}
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px var(--bg-art);
+}
+.cardMeta {
+  text-wrap: pretty;
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  color: var(--text-on-art-muted);
+  font-variant-numeric: tabular-nums;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.cardTrailing {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--bg-art-scrim);
+  color: var(--text-on-art-muted);
+  font-size: var(--fs-xs);
+}
+.card mark {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-4);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card), inset 0 0 0 1px var(--border-on-art);
+  }
+  .card:hover .cardArt > img {
+    transform: scale(1.05);
+    filter: brightness(1.08) saturate(1.05);
+  }
+}
+.card[data-selected],
+.card[data-selected]:hover {
+  box-shadow: 0 0 0 2px var(--tone-accent), 0 6px 18px
+    color-mix(in srgb, var(--tone-accent) 35%, transparent);
+}
+.card[data-selected] .cardTitle {
+  color: color-mix(in srgb, var(--accent-2) 70%, var(--text-on-art));
+}
+.list[data-focused] .card[data-active] {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardArt > img {
+    transition: none;
+  }
+  .card:hover,
+  .card:hover .cardArt > img {
+    transform: none;
+  }
 }

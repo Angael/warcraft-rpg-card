@@ -5,7 +5,13 @@
  * Keep out: data imports (keeps this testable) and rules logic.
  */
 import { foldText } from "@/lib/fuzzy";
-import type { EntryKind, HandbookChunk, HandbookEntry } from "@wrpg/handbook";
+import type {
+  ClassEntry,
+  EntryKind,
+  HandbookChunk,
+  HandbookEntry,
+  HandbookImage,
+} from "@wrpg/handbook";
 
 export {
   BROWSE_KINDS,
@@ -22,6 +28,35 @@ export interface HandbookIndex {
   byName: Map<string, HandbookEntry[]>;
   /** Hidden search synonyms by entry id (search-aliases.json); merged with `entry.aliases` by search. */
   aliases: Map<string, string[]>;
+}
+
+/** A class's crest and the class it belongs to. */
+export interface ClassEmblem {
+  image: HandbookImage;
+  cls: ClassEntry;
+}
+
+/** The crest of a class, by class id (undefined for ids without a class entry or crest). */
+export function classEmblem(
+  hb: HandbookIndex,
+  classId: string | undefined,
+): ClassEmblem | undefined {
+  const cls = classId ? hb.byId.get(classId) : undefined;
+  return cls?.kind === "class" && cls.emblem
+    ? { image: cls.emblem, cls }
+    : undefined;
+}
+
+/**
+ * The crest standing for a class-bound school: the handbook prints it once before the class's whole school
+ * chapter. Schools with art of their own (advanced books, e.g. Księga Tarczownika) keep theirs: undefined.
+ */
+export function schoolEmblem(
+  hb: HandbookIndex,
+  e: HandbookEntry,
+): ClassEmblem | undefined {
+  if (e.kind !== "abilitySchool" || e.images?.length) return undefined;
+  return classEmblem(hb, e.classId);
 }
 
 /** Folding shared with every app search box (lib/fuzzy). */

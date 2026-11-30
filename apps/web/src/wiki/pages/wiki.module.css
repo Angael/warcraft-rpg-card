@@ -81,6 +81,17 @@
   margin-bottom: 10px;
   font-weight: 700;
 }
+.treeHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.treeEmblem {
+  width: 22px;
+  height: 22px;
+  margin-block: -3px;
+  object-fit: contain;
+}
 .tree ul {
   list-style: none;
   margin: 2px 0 0;
@@ -537,6 +548,14 @@
   height: 28px;
   border-radius: 8px;
 }
+/* A class crest in place of the icon: larger, overhanging the line so the heading keeps its rhythm. */
+.sectionEmblem {
+  width: 44px;
+  height: 44px;
+  margin-block: -8px;
+  object-fit: contain;
+  filter: drop-shadow(var(--shadow-sm));
+}
 .childGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -942,6 +961,9 @@
 }
 .itemTable {
   font-size: 0.85rem;
+}
+.schoolSiblings {
+  margin-top: 8px;
 }
 
 /* Entry as the finder's detail pane: one raised sheet; inner cards flatten into its sections. */

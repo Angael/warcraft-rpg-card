@@ -1,0 +1,199 @@
+.card {
+  position: relative;
+  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-med) var(--ease-out), box-shadow
+    var(--dur-med) var(--ease-out), border-color var(--dur-med) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-float);
+}
+
+.card[data-current] {
+  border-color: color-mix(in srgb, var(--accent-6) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-6) 35%, transparent),
+    var(--shadow-card);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 104px auto;
+  width: 100%;
+  border-radius: inherit;
+  text-align: left;
+}
+
+.main:disabled {
+  cursor: progress;
+}
+
+.banner {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent-8) 60%, var(--bg-art)),
+    var(--bg-art)
+  );
+}
+
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--bg-art) 55%, transparent),
+    transparent 70%
+  );
+}
+
+.bannerImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 600ms var(--ease-out);
+}
+
+.card:hover .bannerImg {
+  transform: scale(1.06);
+}
+
+.crest {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 4px 6px rgba(23, 17, 11, 0.6));
+}
+
+.portrait {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 80px;
+  margin: 0 0 12px 12px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid var(--bg-solid);
+  background: color-mix(in srgb, var(--accent-7) 30%, var(--bg-art));
+  box-shadow: var(--shadow-card);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--text-on-art);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.body {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 8px 38px 12px 12px;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+}
+
+.name {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.date {
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--bg-solid) 60%, transparent);
+  color: var(--tone-accent);
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Bottom-right on the light card body, not on the art, where a field-coloured hover reads as a dark smudge. */
+.delete {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.card:hover .delete,
+.delete:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .delete {
+    opacity: 1;
+  }
+}

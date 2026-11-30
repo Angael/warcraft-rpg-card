@@ -2,12 +2,13 @@
  * Why: the character list on `/`: every character the player has (the active local one plus cloud saves)
  * shown at once. Clicking a row makes it the active character and opens its sheet; the same panel creates,
  * imports and deletes characters and offers Google sign-in for cloud saves.
- * Use in: HomePage.
+ * Use in: HomePage. Cards are CharacterCard; confirms are Dialog (desktop) / Sheet (touch).
  * Keep out: the sheet chrome (top bar character menu lives in components/shell).
  */
 import { analytics } from "@/analytics";
 import { useResetCharacter } from "@/components/shell/ResetCharacterModal";
 import { isFirebaseConfigured } from "@/lib/firebase";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
@@ -18,14 +19,46 @@ import {
 } from "@/store/firestoreCharacterRepository";
 import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Button, EmptyState, Group, Stack, Text } from "@/ui";
-import { Modal } from "@mantine/core";
+import {
+  Button,
+  Dialog,
+  EmptyState,
+  Group,
+  PlainButton,
+  Sheet,
+  Stack,
+  Text,
+} from "@/ui";
 import { Cloud, LogIn, Plus, Upload, UserRound } from "lucide-react";
-import { type ChangeEvent, useRef, useState } from "react";
+import { type ChangeEvent, type ReactNode, useRef, useState } from "react";
 import { useNavigate } from "react-router";
+import { CharacterCard } from "./CharacterCard";
 import classes from "./CharacterRoster.module.css";
-import { CharacterRow } from "./CharacterRow";
 import { peekCharacterName, readTextFile } from "./characterFile";
+
+/** Small confirm dialog: centered on desktop, bottom sheet on touch layouts. */
+function ConfirmDialog({
+  opened,
+  onClose,
+  title,
+  children,
+}: {
+  opened: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+}) {
+  const isMobile = useMediaQuery("(max-width: 992px)");
+  return isMobile ? (
+    <Sheet opened={opened} onClose={onClose} title={title}>
+      {children}
+    </Sheet>
+  ) : (
+    <Dialog opened={opened} onClose={onClose} title={title} size="sm">
+      {children}
+    </Dialog>
+  );
+}
 
 export function CharacterRoster() {
   const navigate = useNavigate();
@@ -85,7 +118,8 @@ export function CharacterRoster() {
         return;
       }
       analytics.track("character_loaded", { source: "cloud" });
-      openSheet();
+      // Choosing makes it the active character (hero banner); the sheet opens from there.
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setError("Nie udało się wczytać postaci z chmury. Sprawdź połączenie.");
     } finally {
@@ -155,23 +189,14 @@ export function CharacterRoster() {
         <h2 id="roster-title" className={classes.title}>
           Twoje postacie
         </h2>
-        <Group gap={6} wrap="nowrap">
-          <Button
-            variant="default"
-            size="compact-md"
-            leftSection={<Upload size={14} />}
-            onClick={() => importInputRef.current?.click()}
-          >
-            Import
-          </Button>
-          <Button
-            size="compact-md"
-            leftSection={<Plus size={14} />}
-            onClick={handleNew}
-          >
-            Nowa postać
-          </Button>
-        </Group>
+        <Button
+          variant="default"
+          size="compact-md"
+          leftSection={<Upload size={14} />}
+          onClick={() => importInputRef.current?.click()}
+        >
+          Import
+        </Button>
       </header>
 
       {isResolving ? (
@@ -182,7 +207,7 @@ export function CharacterRoster() {
       ) : hasAny ? (
         <div className={`${classes.grid} ${classes.reveal}`}>
           {character.isCreated ? (
-            <CharacterRow
+            <CharacterCard
               name={character.name}
               raceId={character.raceId}
               classId={character.classId}
@@ -194,7 +219,7 @@ export function CharacterRoster() {
             />
           ) : null}
           {others.map((meta) => (
-            <CharacterRow
+            <CharacterCard
               key={meta.slug}
               name={meta.name}
               raceId={meta.raceId}
@@ -207,20 +232,31 @@ export function CharacterRoster() {
               onDelete={() => setDeleteConfirm(meta)}
             />
           ))}
+          <PlainButton
+            className={classes.newCard}
+            onClick={handleNew}
+            disabled={isBusy}
+          >
+            <span className={classes.newIcon} aria-hidden="true">
+              <Plus size={22} />
+            </span>
+            <span className={classes.newLabel}>Nowa postać</span>
+            <span className={classes.newHint}>Otwórz kreator postaci</span>
+          </PlainButton>
         </div>
       ) : (
         <EmptyState
           framed
           className={classes.reveal}
           icon={<UserRound size={28} />}
-          title="Nie masz jeszcze żadnej postaci"
+          title="Twoja drużyna jest pusta"
           action={
             <Button leftSection={<Plus size={16} />} onClick={handleNew}>
               Stwórz postać
             </Button>
           }
         >
-          Stwórz nową w kreatorze albo zaimportuj plik JSON.
+          Stwórz bohatera w kreatorze albo zaimportuj plik JSON.
         </EmptyState>
       )}
 
@@ -253,12 +289,10 @@ export function CharacterRoster() {
         onChange={(e) => void handleImportChange(e)}
       />
 
-      <Modal
+      <ConfirmDialog
         opened={pendingImport !== null}
         onClose={() => setPendingImport(null)}
         title="Nadpisać postać w chmurze?"
-        size="sm"
-        centered
       >
         <Stack gap="md">
           <Text size="sm">
@@ -284,14 +318,12 @@ export function CharacterRoster() {
             </Button>
           </Group>
         </Stack>
-      </Modal>
+      </ConfirmDialog>
 
-      <Modal
+      <ConfirmDialog
         opened={deleteConfirm !== null}
         onClose={() => setDeleteConfirm(null)}
         title="Usuń postać z chmury"
-        size="sm"
-        centered
       >
         <Stack gap="md">
           <Text size="sm">
@@ -314,7 +346,7 @@ export function CharacterRoster() {
             </Button>
           </Group>
         </Stack>
-      </Modal>
+      </ConfirmDialog>
 
       {resetModal}
     </section>

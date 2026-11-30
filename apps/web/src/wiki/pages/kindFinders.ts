@@ -4,12 +4,13 @@
  * Keep out: React and rendering; search ranking (lib/search).
  */
 import { foldText } from "@/lib/fuzzy";
-import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
+import type { EntryKind, HandbookEntry, HandbookImage } from "@wrpg/handbook";
 import { itemMetaLine } from "../components/Entry";
 import { entryMetaLine, snippet } from "../lib/entryMeta";
 import {
   type HandbookIndex,
   backrefs,
+  classEmblem,
   entryTitle,
   groupLabel,
   groupOf,
@@ -30,6 +31,8 @@ export interface FinderGroupHead {
   note?: string;
   /** Entry the group stands for (school, race, table…): linked from the group header. */
   linkId?: string;
+  /** Crest shown before the title (class groups). */
+  emblem?: HandbookImage;
 }
 
 /** One grouping level. Keys only need to be unique inside the parent group. */
@@ -44,6 +47,12 @@ export interface FinderLevelDef {
 
 export interface KindFinderConfig {
   placeholder: string;
+  /**
+   * How much room the picture gets: `list` (default; kinds with no or few pictures: a small icon at most),
+   * `media` (most entries have one and it helps tell them apart: 44px thumbnails), `gallery` (every entry has a
+   * portrait and the art is the point: a grid of picture cards).
+   */
+  view?: "list" | "media" | "gallery";
   /** Fixed grouping, outermost first: none (flat list), one level, or groups with sub-groups. */
   levels: [] | [FinderLevelDef] | [FinderLevelDef, FinderLevelDef];
   /** Item order inside the innermost group without a query; default: by name. */
@@ -81,6 +90,13 @@ function classLabel(hb: HandbookIndex, id: string): string {
   return words.charAt(0).toLocaleUpperCase("pl") + words.slice(1);
 }
 
+/** Group header for a class key: its name, a link to it and its crest. */
+const classHead = (hb: HandbookIndex, id: string): FinderGroupHead => ({
+  title: classLabel(hb, id),
+  linkId: hb.byId.has(id) ? id : undefined,
+  emblem: classEmblem(hb, id)?.image,
+});
+
 const classIdOf = (e: HandbookEntry) =>
   "classId" in e && e.classId ? e.classId : "";
 const ADVANCED = "zaawansowane";
@@ -102,9 +118,7 @@ const classLevel = (
 ): FinderLevelDef => ({
   keyOf: (e, hb) => keyOf(e, hb) || ADVANCED,
   headOf: (k, hb) =>
-    k === ADVANCED
-      ? { title: "Księgi zaawansowane" }
-      : { title: classLabel(hb, k), linkId: hb.byId.has(k) ? k : undefined },
+    k === ADVANCED ? { title: "Księgi zaawansowane" } : classHead(hb, k),
   sort: byClass,
 });
 const parentLevel = (sort?: FinderLevelDef["sort"]): FinderLevelDef => ({
@@ -155,12 +169,7 @@ const ability: KindFinderConfig = {
     {
       keyOf: abilitySource,
       headOf: (k, hb) =>
-        SOURCE_LABELS[k]
-          ? { title: SOURCE_LABELS[k] }
-          : {
-              title: classLabel(hb, k),
-              linkId: hb.byId.has(k) ? k : undefined,
-            },
+        SOURCE_LABELS[k] ? { title: SOURCE_LABELS[k] } : classHead(hb, k),
       sort: bySource,
     },
     // Schools in book order; races, origins and creatures by name.
@@ -216,6 +225,7 @@ const sectionOf = (e: HandbookEntry) => groupOf(e) ?? "";
 
 const creature: KindFinderConfig = {
   placeholder: "Szukaj istoty: wilk, imp, golem…",
+  view: "gallery",
   levels: [
     {
       keyOf: sectionOf,
@@ -244,18 +254,21 @@ const keyword: KindFinderConfig = {
 
 const race: KindFinderConfig = {
   placeholder: "Szukaj rasy: krasnolud, troll…",
+  view: "gallery",
   levels: [],
   meta: (e, hb) => entryMetaLine(e, hb),
 };
 
 const origin: KindFinderConfig = {
   placeholder: "Szukaj pochodzenia…",
+  view: "media",
   levels: [parentLevel(byParentName)],
   meta: (e, hb) => entryMetaLine(e, hb),
 };
 
 const classPath: KindFinderConfig = {
   placeholder: "Szukaj ścieżki…",
+  view: "gallery",
   levels: [classLevel()],
   meta: (e, hb) => entryMetaLine(e, hb),
 };
@@ -263,6 +276,11 @@ const classPath: KindFinderConfig = {
 const abilitySchool: KindFinderConfig = {
   placeholder: "Szukaj szkoły lub księgi…",
   levels: [classLevel()],
+  // Book order: a class's schools read as its handbook chapter (core school first), advanced books as printed.
+  sortItems: (a, b, hb) => {
+    const list = hb.byKind.get("abilitySchool") ?? [];
+    return list.indexOf(a) - list.indexOf(b);
+  },
   meta: (e, hb) => entryMetaLine(e, hb),
 };
 
@@ -534,6 +552,7 @@ const field = (e: HandbookEntry, key: string) =>
 
 const klass: KindFinderConfig = {
   placeholder: "Szukaj klasy: wojownik, mag…",
+  view: "gallery",
   levels: [],
   sortItems: byPage,
   meta: (e, hb) =>
@@ -568,6 +587,7 @@ const skill: KindFinderConfig = {
 
 const ingredient: KindFinderConfig = {
   placeholder: "Szukaj składnika: lotos, korzeń…",
+  view: "media",
   levels: [parentLevel()],
   // Book order runs from common to rare.
   sortItems: byPage,

@@ -8,14 +8,6 @@
       "kind": "abilitySchool",
       "name": "Magia Uniwersalna",
       "page": 369,
-      "images": [
-        {
-          "src": "/wiki/images/abilitySchool/magia_uniwersalna.avif",
-          "page": 369,
-          "width": 250,
-          "height": 250
-        }
-      ],
       "text": "",
       "classId": "class:mag"
     },
