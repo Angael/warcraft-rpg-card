@@ -39,6 +39,7 @@
   .split .list {
     min-height: 0;
     overflow-y: auto;
+    scrollbar-gutter: stable;
     overscroll-behavior: contain;
     gap: 0;
     padding-bottom: 0;
