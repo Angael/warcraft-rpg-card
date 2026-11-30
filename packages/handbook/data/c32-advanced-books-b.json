@@ -8,6 +8,12 @@
       "kind": "abilitySchool",
       "name": "Księga Paktów",
       "page": 437,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_paktow.avif",
+          "page": 437
+        }
+      ],
       "text": "- Moc umów Prawnika pochodzi od jego Patrona, zwanego dalej Pracodawcą.\n- Pracodawca ma wgląd do dokumentacji podpisywanej w jego imieniu przez Prawnika.\n- Część zdolności z tej Księgi, ma wpisane w nazwę słowo „Umowa” i tak będą nazywane w opisach\n\nniektórych zdolności i bonusów ze ścieżki.\n- Umowy mogą być podpisywane z każdą istotą posiadającą duszę. Postanowienia Umowy są niezwykle\n\ntrudne do złamania. Umowy Kręgu 1-wszego i 2-giego liczą się jako większe klątwy. Umowy Kręgu 3ciego również są zaliczane do tej kategorii, jednak ich złamanie wymaga od oczyszczającego posiadania Serca Magii.\n- Osoba podpisująca Umowę zobowiązuje się zapłacić Pracodawcy Prawnika. W przypadku Umów Kręgu 1-wszego i 2-giego, jest to najczęściej zobowiązanie/przysługa – może być ona sprecyzowana w momencie podpisania Umowy lub nieokreślona (wtedy istota musi zobowiązuje się ją wykonać w czasie i w formie, jaką zaproponuje w przyszłości Prawnik lub jego Pracodawca). W zapiskach mogą być przedstawione ramy takiej nieokreślonej umowy – np. że nie będzie wymagała od osoby podpisującej samobójstwa czy popełnienia morderstwa. Warunek umowy musi być z korzyścią dla Pracodawcy lub z korzyścią dla Prawnika, ale bez potencjalnych strat dla Pracodawcy.\n- W przypadku Umów Kręgu 3-ciego, ceną może być Dusza osoby, artefakt lub inne dobra wartościowe dla Prawnika i Pracodawcy.\n- Prawnik może podpisać umowę „sam ze sobą” (ostatecznie i tak jest tylko pośrednikiem). Umowa taka nie wymaga od niego zapłaty o ile działa w najlepszym interesie Pracodawcy."
     },
     {
@@ -296,6 +302,12 @@
       "kind": "abilitySchool",
       "name": "Księga Kosmosu",
       "page": 441,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_kosmosu.avif",
+          "page": 441
+        }
+      ],
       "text": "KRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
     },
     {
@@ -437,6 +449,12 @@
       "kind": "abilitySchool",
       "name": "Księga Moczarów",
       "page": 444,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_moczarow.avif",
+          "page": 444
+        }
+      ],
       "text": ""
     },
     {
@@ -472,6 +490,12 @@
       "kind": "ability",
       "name": "Forma Żaby",
       "page": 445,
+      "images": [
+        {
+          "src": "/wiki/images/ability/ksiega_moczarow_forma_zaby.avif",
+          "page": 445
+        }
+      ],
       "parentId": "abilitySchool:ksiega_moczarow",
       "text": "Przemienia postać w ogromną żabę, która jest wytrzymała i doskonale nadaje się do walki z przeciwnikami małymi i mniejszymi. Żaba jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.\n\nUwaga:\n- Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Dodatkowe zdolności:\n- Połknięcie – po trafieniu atakiem podst. w istotę małą lub mniejszą możesz spróbować połknąć cel – cel wykonuje darmowy test na „Wytrzymałość”, jeśli nie zdaje, zostaje zjedzony. Na raz możesz mieć zjedzony maksymalnie 1 cel mały (istoty bardzo małe liczą się jako 1/3 istoty małej). Połknięta istota otrzymuje na koniec każdej tury żaby 2d4 obrażeń [[prawdziwych|keyword:prawdziwe]]. Połknięta istota może w czasie swojej tury wykonać test przeciwstawny (swoja Atletyka przeciw Wytrzymałości żaby), by wydostać się z jej żołądka. Test może być wykonany raz na turę, lecz zajmuje jedynie 0,5 tury (nie można wykonywać innych akcji niż próba wydostania się).\n- Długi Język – żaba może wykonać atak podst. swoim językiem, co zmniejsza obrażenia o 1, jednak daje atakowi podst. zasięg równy 6 j.\n- Małe jest smaczne – zwiększa obrażenia ataku podstawowego względem małych i bardzo małych istot o 1d4.\n- Zdrowe Odżywanie – jeśli zmniejszysz punkty życia istoty małej lub mniejszej do 0 lub mniej atakiem podst. (możesz automatycznie połknąć cel) lub „połknięciem”, istota umiera i zostaje przez ciebie strawiona, co przywraca Ci 2d4+2 punktów Życia.\n\nDodatkowe zdolności:\n- Połknięcie – po trafieniu atakiem podst. w istotę małą lub mniejszą możesz spróbować połknąć cel – cel wykonuje darmowy test na „Wytrzymałość”, jeśli nie zdaje, zostaje zjedzony. Na raz możesz mieć zjedzony maksymalnie 1 cel mały (istoty bardzo małe liczą się jako 1/3 istoty małej). Połknięta istota otrzymuje na koniec każdej tury żaby 2d4 obrażeń prawdziwych. Połknięta istota może w czasie swojej tury wykonać test przeciwstawny (swoja Atletyka przeciw Wytrzymałości żaby), by wydostać się z jej żołądka. Test może być wykonany raz na turę, lecz zajmuje jedynie 0,5 tury (nie można wykonywać innych akcji niż próba wydostania się).\n- Długi Język – żaba może wykonać atak podst. swoim językiem, co zmniejsza obrażenia o 1, jednak daje atakowi podst. zasięg równy 6 j.\n- Małe jest smaczne – zwiększa obrażenia ataku podstawowego względem małych i bardzo małych istot o 1d4.\n- Zdrowe Odżywanie – jeśli zmniejszysz punkty życia istoty małej lub mniejszej do 0 lub mniej atakiem podst. (możesz automatycznie połknąć cel) lub „połknięciem”, istota umiera i zostaje przez ciebie strawiona, co przywraca Ci 2d4+2 punktów Życia.",
       "activation": "aktywna",
@@ -519,6 +543,12 @@
       "kind": "ability",
       "name": "Forma Krokoliszka",
       "page": 446,
+      "images": [
+        {
+          "src": "/wiki/images/ability/ksiega_moczarow_forma_krokoliszka.avif",
+          "page": 446
+        }
+      ],
       "parentId": "abilitySchool:ksiega_moczarow",
       "text": "Przemienia postać w przerażającego krokoliszka, który specjalizuje się w walce w wodzie i na wybrzeżu. Krokoliszek jest istotą dużą. Powrót do postaci bazowej zabiera 1 turę.\n\nUwaga:\n- Można wykonywać jedynie zdolności z księgi „Dzikości”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku. Dodatkowe zdolności:\n- Wielkie szczęki – szansa na trafienie atakiem podstawowym szczękami jest zmniejszona o 30. Szansa na sukces zdolności „Dzikość”, jeśli ma ona skorzystać z kości obrażeń ataku szczękami jest zmniejszona o 40. Kary te zostają zmniejszone o połowę, jeśli te akcje są wyprowadzane z wody i zniesione całkowicie, jeśli dodatkową są wyprowadzane z Ukrycia.\n- Długi Ogon – atak podstawowy ogonem może być wyprowadzany w cele oddalone nawet o 2,5 j., jeśli w linii ataku nie znajduje się inna istota lub przeszkoda.\n- Wir Śmierci – kiedy Krokoliszek trafił wroga atakiem podstawowym szczękami (wykonano rzut na obrażenia) może wybrać by zacząć obracać się wokół swojej osi, dotkliwie raniąc wroga. Podjęcie akcji jest darmowe i zabiera 3 punkty Kondycji. Wykonaj z wrogiem test przeciwstawny na Wytrzymałość – jeśli wygrasz, zadajesz wrogowi 3d4 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]]. Jeśli znajdujesz się na lądzie dłużej niż od początku obecnej tury, obrażenia są zmniejszone o 1d4.\n\nDodatkowe zdolności:\n- Wielkie szczęki – szansa na trafienie atakiem podstawowym szczękami jest zmniejszona o 30. Szansa na sukces zdolności „Dzikość”, jeśli ma ona skorzystać z kości obrażeń ataku szczękami jest zmniejszona o 40. Kary te zostają zmniejszone o połowę, jeśli te akcje są wyprowadzane z wody i zniesione całkowicie, jeśli dodatkową są wyprowadzane z Ukrycia.\n- Długi Ogon – atak podstawowy ogonem może być wyprowadzany w cele oddalone nawet o 2,5 j., jeśli w linii ataku nie znajduje się inna istota lub przeszkoda.\n- Wir Śmierci – kiedy Krokoliszek trafił wroga atakiem podstawowym szczękami (wykonano rzut na obrażenia) może wybrać by zacząć obracać się wokół swojej osi, dotkliwie raniąc wroga. Podjęcie akcji jest darmowe i zabiera 3 punkty Kondycji. Wykonaj z wrogiem test przeciwstawny na Wytrzymałość – jeśli wygrasz, zadajesz wrogowi 3d4 natychmiastowych obrażeń prawdziwych. Jeśli znajdujesz się na lądzie dłużej niż od początku obecnej tury, obrażenia są zmniejszone o 1d4.",
       "activation": "aktywna",
@@ -658,6 +688,12 @@
       "kind": "abilitySchool",
       "name": "Wielka Księga Grzybów",
       "page": 449,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/wielka_ksiega_grzybow.avif",
+          "page": 449
+        }
+      ],
       "text": ""
     },
     {
@@ -951,6 +987,12 @@
       "kind": "abilitySchool",
       "name": "Księga Zmierzchu",
       "page": 454,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_zmierzchu.avif",
+          "page": 454
+        }
+      ],
       "text": "KRĄG III [dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
     },
     {
@@ -1129,6 +1171,12 @@
       "kind": "abilitySchool",
       "name": "Księga Zaklinania",
       "page": 457,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_zaklinania.avif",
+          "page": 457
+        }
+      ],
       "text": "- Zaklęcie przedmiotu wymaga 0,5 godziny pracy. Szansa na sukces tej akcji jest pewna.\n- Zaklęcie danego kręgu powoduje, że przedmiot zaczyna liczyć się jako przedmiot konkretnej rzadkości\n\n(o ile nie posiada większej): Kręgu I – przedmiot magiczny, Kręgu II – artefakt, Kręgu III – relikt.\n- Niektóre zaklęcia ograniczone są do konkretnego rodzaju przedmiotu, wskazanego w nazwie. Jeśli w\n\nnazwie Zaklęcia nie pojawia się nazwa konkretnego ekwipunku, można użyć go na dowolnym elemencie ekwipunku.\n- Jeden element ekwipunku może dzierżyć na sobie tylko 1 rodzaj wzmocnienia z „Księgi Zaklinania” oraz jego ulepszenia w kolejnych kręgach (bonusy wówczas kumulują się). Rzucenie innego rodzaju zaklęcia na ten sam fragment ekwipunku powoduje zniszczenie poprzedniego wzmocnienia bez rekompensaty składników potrzebnych do jego rzucenia. Wyjątkiem są Nad-zaklęcia, które nie powodują usunięcia poprzedniego wzmocnienia.\n- Kiedy zaklęcie ma zwiększyć statystykę, nie może zwiększyć WS czy BS (chyba, że w opisie zaznaczono inaczej).\n- Jeśli zaklęcie zwiększa losową statystykę, wykonujesz rzut 1d9 (z WS i BS, gdzie 1 to WS a 9 to CHA; według kolejności na karcie postaci) lub 1d7 (bez WS i BS, gdzie 1 to STR a 7 to CHA).\n\nKRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego]"
     },
     {

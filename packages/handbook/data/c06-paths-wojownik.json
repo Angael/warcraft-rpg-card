@@ -8,6 +8,20 @@
       "kind": "classPath",
       "name": "Rycerz",
       "page": 58,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_rycerz.avif",
+          "page": 58
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_rycerz_02.avif",
+          "page": 58
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_rycerz_03.avif",
+          "page": 58
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -201,6 +215,20 @@
       "kind": "classPath",
       "name": "Gladiator",
       "page": 59,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_gladiator.avif",
+          "page": 59
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_gladiator_02.avif",
+          "page": 59
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_gladiator_03.avif",
+          "page": 59
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -465,6 +493,20 @@
       "kind": "classPath",
       "name": "Berserker",
       "page": 60,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_berserker.avif",
+          "page": 60
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_berserker_02.avif",
+          "page": 60
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_berserker_03.avif",
+          "page": 60
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -699,6 +741,16 @@
       "kind": "classPath",
       "name": "Pogromca",
       "page": 61,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_pogromca.avif",
+          "page": 61
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_pogromca_02.avif",
+          "page": 61
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -919,6 +971,16 @@
       "kind": "classPath",
       "name": "Wojownik Żywiołów",
       "page": 62,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_wojownik_zywiolow.avif",
+          "page": 62
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_wojownik_zywiolow_02.avif",
+          "page": 62
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -1059,6 +1121,16 @@
       "kind": "classPath",
       "name": "Karczemny Awanturnik",
       "page": 63,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_karczemny_awanturnik.avif",
+          "page": 63
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_karczemny_awanturnik_02.avif",
+          "page": 63
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -1250,6 +1322,24 @@
       "kind": "classPath",
       "name": "Kowal Wojenny",
       "page": 64,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_kowal_wojenny.avif",
+          "page": 64
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_kowal_wojenny_02.avif",
+          "page": 64
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_kowal_wojenny_03.avif",
+          "page": 65
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_kowal_wojenny_04.avif",
+          "page": 65
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik",
@@ -1524,6 +1614,16 @@
       "kind": "classPath",
       "name": "Dziki Barbarzyńca",
       "page": 66,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_dziki_barbarzynca.avif",
+          "page": 66
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_dziki_barbarzynca_02.avif",
+          "page": 66
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -1743,6 +1843,20 @@
       "kind": "classPath",
       "name": "Żołnierz Upadłych",
       "page": 67,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_zolnierz_upadlych.avif",
+          "page": 67
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_zolnierz_upadlych_02.avif",
+          "page": 67
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_zolnierz_upadlych_03.avif",
+          "page": 67
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -1955,6 +2069,16 @@
       "kind": "classPath",
       "name": "Pieśniarz Bitewny",
       "page": 68,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_piesniarz_bitewny.avif",
+          "page": 68
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_piesniarz_bitewny_02.avif",
+          "page": 68
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -2200,6 +2324,16 @@
       "kind": "classPath",
       "name": "Zwojownik",
       "page": 69,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_zwojownik.avif",
+          "page": 69
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_zwojownik_02.avif",
+          "page": 69
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"
@@ -2431,6 +2565,16 @@
       "kind": "classPath",
       "name": "Technologiczna Piechota",
       "page": 70,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/wojownik_technologiczna_piechota.avif",
+          "page": 70
+        },
+        {
+          "src": "/wiki/images/classPath/wojownik_technologiczna_piechota_02.avif",
+          "page": 70
+        }
+      ],
       "parentId": "class:wojownik",
       "text": "",
       "classId": "class:wojownik"

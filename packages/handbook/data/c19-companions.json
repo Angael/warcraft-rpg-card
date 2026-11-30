@@ -56,6 +56,12 @@
       "kind": "creature",
       "name": "Ofensywny",
       "page": 192,
+      "images": [
+        {
+          "src": "/wiki/images/creature/ofensywny_przywolany.avif",
+          "page": 192
+        }
+      ],
       "text": "Umiejętności Podstawowe: Akrobatyka (1), Atletyka (1), Pływanie (2), [[Przeszukiwanie|skill:przeszukiwanie]] (2), Sztuka Przetrwania (2), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] & Przesłuchiwanie (1)",
       "group": "Zwierzęcy Towarzysze",
       "stats": {
@@ -133,6 +139,12 @@
       "kind": "creature",
       "name": "Defensyny",
       "page": 192,
+      "images": [
+        {
+          "src": "/wiki/images/creature/defensyny_przywolany.avif",
+          "page": 192
+        }
+      ],
       "text": "Umiejętności Podstawowe: Atletyka (2), Pływanie (1), [[Przeszukiwanie|skill:przeszukiwanie]] (1), Sztuka Przetrwania (2), [[Zastraszanie|skill:zastraszanie_przesluchiwanie]] & Przesłuchiwanie (2)",
       "group": "Zwierzęcy Towarzysze",
       "stats": {
@@ -218,6 +230,12 @@
       "kind": "creature",
       "name": "Przebiegły",
       "page": 193,
+      "images": [
+        {
+          "src": "/wiki/images/creature/przebiegly_przywolany.avif",
+          "page": 193
+        }
+      ],
       "text": "Umiejętności podstawowe: Akrobatyka (1), Blefowanie (1), Kuglarstwo (1), Odgrywanie & Występy (1), Pływanie (1), [[Przeszukiwanie|skill:przeszukiwanie]] (2), Sztuka Przetrwania (2)",
       "group": "Zwierzęcy Towarzysze",
       "stats": {
@@ -245,6 +263,12 @@
       "name": "Istoty przywołane",
       "page": 194,
       "pageEnd": 194,
+      "images": [
+        {
+          "src": "/wiki/images/rule/istoty_przywolane.avif",
+          "page": 195
+        }
+      ],
       "text": "Istoty przywołane są najczęściej wynikiem użycia zdolności. Pełnią wolę swojego Pana, jednak w niektórych okolicznościach mogą się wyrwać Jego kontroli.\nJeśli istota została przywołana w czasie walki, może podejmować akcje dopiero turę po ich przywołaniu (chyba, że w opisie efektu przywołującego napisano inaczej). Czas ich przywołania zależy od opisu zdolności. Magiczne przywołanie wymaga siły mentalnej, dlatego w momencie utraty przez Przywoływacza świadomości, najczęściej byty z innych planów egzystencji (jak Żywiołaki czy Demony) lub zasilane magią Przywoływacza przepadają (chyba, że w opisie efektu przywołującego napisano inaczej)."
     },
     {
@@ -462,6 +486,12 @@
       "kind": "creature",
       "name": "Żywiołak Powietrza",
       "page": 196,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_powietrza_przywolany.avif",
+          "page": 196
+        }
+      ],
       "group": "Żywiołaki",
       "text": "Przywoływany przez: Przywołanie Żywiołaka",
       "size": "średnia",
@@ -576,6 +606,12 @@
       "kind": "creature",
       "name": "Żywiołak Wody",
       "page": 196,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_wody_przywolany.avif",
+          "page": 196
+        }
+      ],
       "group": "Żywiołaki",
       "text": "Przywoływany przez: Przywołanie Żywiołaka",
       "size": "średnia",
@@ -659,6 +695,12 @@
       "kind": "creature",
       "name": "Żywiołak Ognia",
       "page": 197,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_ognia_przywolany.avif",
+          "page": 197
+        }
+      ],
       "group": "Żywiołaki",
       "text": "34\nPER\n25\nINT\n20\nSPT\n26\nCHA\n18\nSTA\n59\nPER\n20\nINT\n20\nSPT\n26\nCHA\n18",
       "size": "średnia",
@@ -738,6 +780,12 @@
       "kind": "creature",
       "name": "Żywiołak Ziemi",
       "page": 197,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_ziemi_przywolany.avif",
+          "page": 197
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "duża",
@@ -837,6 +885,12 @@
       "kind": "creature",
       "name": "Pomniejszy Żywiołak Powietrza",
       "page": 198,
+      "images": [
+        {
+          "src": "/wiki/images/creature/pomniejszy_zywiolak_powietrza_przywolany.avif",
+          "page": 198
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "malutka: -15 do szansy na trafienie",
@@ -938,6 +992,12 @@
       "kind": "creature",
       "name": "Pomniejszy Żywiołak Ognia",
       "page": 198,
+      "images": [
+        {
+          "src": "/wiki/images/creature/pomniejszy_zywiolak_ognia_przywolany.avif",
+          "page": 198
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "malutka: -15 do szansy na trafienie",
@@ -1046,6 +1106,12 @@
       "kind": "creature",
       "name": "Pomniejszy Żywiołak Ziemi",
       "page": 199,
+      "images": [
+        {
+          "src": "/wiki/images/creature/pomniejszy_zywiolak_ziemi_przywolany.avif",
+          "page": 199
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "malutka: -15 do szansy na trafienie",
@@ -1146,6 +1212,12 @@
       "kind": "creature",
       "name": "Pomniejszy Żywiołak Wody",
       "page": 200,
+      "images": [
+        {
+          "src": "/wiki/images/creature/pomniejszy_zywiolak_wody_przywolany.avif",
+          "page": 200
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "malutka: -15 do szansy na trafienie",
@@ -1238,6 +1310,12 @@
       "kind": "creature",
       "name": "Feniks",
       "page": 200,
+      "images": [
+        {
+          "src": "/wiki/images/creature/feniks_przywolany.avif",
+          "page": 200
+        }
+      ],
       "group": "Żywiołaki",
       "text": "30\nINT\n40\nSPT\n35\nCHA\n25",
       "size": "duża",
@@ -1339,6 +1417,12 @@
       "kind": "creature",
       "name": "Żywiołak Mrozu",
       "page": 201,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_mrozu_przywolany.avif",
+          "page": 201
+        }
+      ],
       "group": "Żywiołaki",
       "text": "Przywoływany przez: Żywiołak Mrozu",
       "size": "duża",
@@ -1423,6 +1507,12 @@
       "kind": "creature",
       "name": "Żywiołak Moczarów",
       "page": 201,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_moczarow_przywolany.avif",
+          "page": 201
+        }
+      ],
       "group": "Żywiołaki",
       "text": "Przywoływany przez: Żywiołak Moczarów (Mieszkaniec Moczarów), Żywiołak Moczarów (Bagienny Pustelnik)",
       "size": "średnia",
@@ -1518,6 +1608,12 @@
       "kind": "creature",
       "name": "Żywiołak Świata",
       "page": 202,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_swiata_przywolany.avif",
+          "page": 202
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "duża",
@@ -1617,6 +1713,12 @@
       "kind": "creature",
       "name": "Żywiołak Tajemny",
       "page": 202,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_tajemny_przywolany.avif",
+          "page": 202
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "średnia",
@@ -1725,6 +1827,12 @@
       "kind": "creature",
       "name": "Furiat",
       "page": 203,
+      "images": [
+        {
+          "src": "/wiki/images/creature/furiat_przywolany.avif",
+          "page": 203
+        }
+      ],
       "group": "Żywiołaki",
       "text": "32\nSTA\n42\nPER\n20\nINT\n22\nSPT\n42\nCHA\n26",
       "size": "duża",
@@ -1834,6 +1942,12 @@
       "kind": "creature",
       "name": "Żywiołak Pieniądza",
       "page": 204,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_pieniadza_przywolany.avif",
+          "page": 204
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "stats": {
@@ -1947,6 +2061,12 @@
       "kind": "creature",
       "name": "Grzybowy Olbrzym",
       "page": 205,
+      "images": [
+        {
+          "src": "/wiki/images/creature/grzybowy_olbrzym_przywolany.avif",
+          "page": 205
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "bardzo duża",
@@ -2087,6 +2207,12 @@
       "kind": "creature",
       "name": "Duch Świętych Płomieni",
       "page": 206,
+      "images": [
+        {
+          "src": "/wiki/images/creature/duch_swietych_plomieni_przywolany.avif",
+          "page": 206
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "duża",
@@ -2220,6 +2346,12 @@
       "kind": "creature",
       "name": "Żywiołak Słodyczy",
       "page": 207,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zywiolak_slodyczy_przywolany.avif",
+          "page": 207
+        }
+      ],
       "group": "Żywiołaki",
       "text": "",
       "size": "średnia",

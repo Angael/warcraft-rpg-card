@@ -8,6 +8,20 @@
       "kind": "classPath",
       "name": "Nauki Cenariusa",
       "page": 127,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_nauki_cenariusa.avif",
+          "page": 127
+        },
+        {
+          "src": "/wiki/images/classPath/druid_nauki_cenariusa_02.avif",
+          "page": 127
+        },
+        {
+          "src": "/wiki/images/classPath/druid_nauki_cenariusa_03.avif",
+          "page": 127
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"
@@ -221,6 +235,28 @@
       "kind": "classPath",
       "name": "Dinomanta",
       "page": 128,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_dinomanta.avif",
+          "page": 128
+        },
+        {
+          "src": "/wiki/images/classPath/druid_dinomanta_02.avif",
+          "page": 128
+        },
+        {
+          "src": "/wiki/images/classPath/druid_dinomanta_03.avif",
+          "page": 128
+        },
+        {
+          "src": "/wiki/images/classPath/druid_dinomanta_04.avif",
+          "page": 128
+        },
+        {
+          "src": "/wiki/images/classPath/druid_dinomanta_05.avif",
+          "page": 128
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"
@@ -381,6 +417,12 @@
       "kind": "classPath",
       "name": "Mówca Lasu",
       "page": 129,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_mowca_lasu.avif",
+          "page": 129
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"
@@ -618,6 +660,16 @@
       "kind": "classPath",
       "name": "Mieszkaniec Moczarów",
       "page": 130,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_mieszkaniec_moczarow.avif",
+          "page": 130
+        },
+        {
+          "src": "/wiki/images/classPath/druid_mieszkaniec_moczarow_02.avif",
+          "page": 130
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"
@@ -830,6 +882,16 @@
       "kind": "classPath",
       "name": "Grzybomanta",
       "page": 131,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_grzybomanta.avif",
+          "page": 131
+        },
+        {
+          "src": "/wiki/images/classPath/druid_grzybomanta_02.avif",
+          "page": 131
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"
@@ -1042,6 +1104,16 @@
       "kind": "classPath",
       "name": "Druid Koszmaru",
       "page": 132,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_druid_koszmaru.avif",
+          "page": 132
+        },
+        {
+          "src": "/wiki/images/classPath/druid_druid_koszmaru_02.avif",
+          "page": 132
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"
@@ -1237,6 +1309,16 @@
       "kind": "classPath",
       "name": "Druid Płomieni",
       "page": 133,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_druid_plomieni.avif",
+          "page": 133
+        },
+        {
+          "src": "/wiki/images/classPath/druid_druid_plomieni_02.avif",
+          "page": 133
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"
@@ -1475,6 +1557,16 @@
       "kind": "classPath",
       "name": "Adept Astromancji",
       "page": 134,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_adept_astromancji.avif",
+          "page": 134
+        },
+        {
+          "src": "/wiki/images/classPath/druid_adept_astromancji_02.avif",
+          "page": 134
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"
@@ -1694,6 +1786,16 @@
       "kind": "classPath",
       "name": "Druid Kła",
       "page": 135,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_druid_kla.avif",
+          "page": 135
+        },
+        {
+          "src": "/wiki/images/classPath/druid_druid_kla_02.avif",
+          "page": 135
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"
@@ -1917,6 +2019,16 @@
       "kind": "classPath",
       "name": "Kaznodzieja Xaviusa",
       "page": 136,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/druid_kaznodzieja_xaviusa.avif",
+          "page": 136
+        },
+        {
+          "src": "/wiki/images/classPath/druid_kaznodzieja_xaviusa_02.avif",
+          "page": 136
+        }
+      ],
       "parentId": "class:druid",
       "text": "",
       "classId": "class:druid"

@@ -8,6 +8,12 @@
       "kind": "rule",
       "name": "Zasady wykupywania zdolności",
       "page": 248,
+      "images": [
+        {
+          "src": "/wiki/images/rule/zasady_wykupywania_zdolnosci.avif",
+          "page": 248
+        }
+      ],
       "text": "Każda klasa ma unikalny zestaw zdolności. Można wykupywać tylko zdolności swojej klasy (o ile nie zaznaczono inaczej). Zdolności można wykupywać tylko w przerwach między sesjami. Zabronione jest wykupywanie w czasie sesji, a zwłaszcza w czasie walki. Zdolności są wykupywane za Punkty Umiejętności. Koszt zdolności jest uzależniony od jej kręgu. Ponadto zdolności mogą mieć wymagania, które musisz spełnić, zanim je wykupisz. Niektóre zdolności nie kosztują PU mimo znajdowania się na konkretnym kręgu, wówczas jest to wspomniane. Wykupienie zdolności z Kręgu III ksiąg zdolności zwykle wymaga dedykowanego talentu (choć są odstępstwa od tej reguły, jak np. Księga Harmonii Żywiołów szamana, wówczas jest to zaznaczone). Jeśli postać traci dostęp do Księgi, nie może wybrać talentu zapewniającego dostęp do Kręgu III tej księgi."
     },
     {
@@ -456,6 +462,12 @@
       "kind": "abilitySchool",
       "name": "Furia",
       "page": 252,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/furia.avif",
+          "page": 252
+        }
+      ],
       "classId": "class:wojownik",
       "text": ""
     },
@@ -1484,6 +1496,12 @@
       "kind": "abilitySchool",
       "name": "Światło",
       "page": 261,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/swiatlo.avif",
+          "page": 261
+        }
+      ],
       "classId": "class:paladyn",
       "text": ""
     },

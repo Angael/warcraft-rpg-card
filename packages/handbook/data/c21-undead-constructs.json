@@ -8,6 +8,12 @@
       "kind": "creature",
       "name": "Ożywione Zwłoki",
       "page": 225,
+      "images": [
+        {
+          "src": "/wiki/images/creature/ozywione_zwloki.avif",
+          "page": 225
+        }
+      ],
       "group": "Nieumarli",
       "text": "",
       "size": "średnia",
@@ -52,6 +58,12 @@
       "kind": "creature",
       "name": "Szkielet Rozrywacz",
       "page": 225,
+      "images": [
+        {
+          "src": "/wiki/images/creature/szkielet_rozrywacz.avif",
+          "page": 225
+        }
+      ],
       "group": "Nieumarli",
       "text": "",
       "size": "średnia",
@@ -106,6 +118,12 @@
       "kind": "creature",
       "name": "Szkielet Mag",
       "page": 226,
+      "images": [
+        {
+          "src": "/wiki/images/creature/szkielet_mag.avif",
+          "page": 226
+        }
+      ],
       "group": "Nieumarli",
       "text": "- Szansa na Blok: 15%\n\nEnergii.",
       "size": "średnia",
@@ -176,6 +194,12 @@
       "kind": "creature",
       "name": "Ożywiona Ręka",
       "page": 226,
+      "images": [
+        {
+          "src": "/wiki/images/creature/ozywiona_reka.avif",
+          "page": 226
+        }
+      ],
       "group": "Nieumarli",
       "text": "- Przywołujący może wydawać mentalne polecenia dłoni, o ile znajduje się ona w zasięgu 1/20 INT km.\nJeśli ręka oddali się na większą odległość, będzie wykonywać ostatnie wydane polecenia.",
       "size": "mała",
@@ -224,6 +248,12 @@
       "kind": "creature",
       "name": "Wierny Zmarły",
       "page": 227,
+      "images": [
+        {
+          "src": "/wiki/images/creature/wierny_zmarly.avif",
+          "page": 227
+        }
+      ],
       "group": "Nieumarli",
       "text": "",
       "size": "średnia",
@@ -302,6 +332,12 @@
       "kind": "creature",
       "name": "Upiorna Maska",
       "page": 227,
+      "images": [
+        {
+          "src": "/wiki/images/creature/upiorna_maska.avif",
+          "page": 227
+        }
+      ],
       "group": "Nieumarli",
       "text": "",
       "size": "mała",
@@ -353,6 +389,12 @@
       "kind": "creature",
       "name": "Mikro-Mumia",
       "page": 228,
+      "images": [
+        {
+          "src": "/wiki/images/creature/mikro_mumia.avif",
+          "page": 228
+        }
+      ],
       "group": "Nieumarli",
       "text": "Jest to akcja pewna.\nWS\nBS\nSTR\nAGY\nSTA\n33\n10\n14\n22\n33\nPrzywołane przez: Zmumifikowani Strażnicy (Dziedzic Starożytnych)\nPER\n22\nINT\n12\nSPT\n32\nCHA\n12",
       "size": "mała",
@@ -399,6 +441,12 @@
       "kind": "creature",
       "name": "Czcigodna Mumia",
       "page": 228,
+      "images": [
+        {
+          "src": "/wiki/images/creature/czcigodna_mumia.avif",
+          "page": 228
+        }
+      ],
       "group": "Nieumarli",
       "text": "WS\nBS\nSTR\nAGY\nSTA\n50\n32\n46\n45\n56\nPrzywołane przez: Zmumifikowani Strażnicy (Dziedzic Starożytnych)\nPER\n35\nINT\n16\nSPT\n50\nCHA\n27",
       "size": "duża",
@@ -449,6 +497,12 @@
       "kind": "creature",
       "name": "Kościany Wierzchowiec",
       "page": 229,
+      "images": [
+        {
+          "src": "/wiki/images/creature/kosciany_wierzchowiec.avif",
+          "page": 229
+        }
+      ],
       "group": "Nieumarli",
       "text": "Udźwig: odp. typowi wierzch. -1 j.\nWS\nBS\nSTR\nAGY\nSTA\nX+5\nX+5\nX+5\nX+5\nX+5\nPrzywołane przez: Kościany Wierzchowiec PER\nX+5\nINT\nX+5\nSPT\nX+5\nCHA\nX+5",
       "stats": {
@@ -493,6 +547,12 @@
       "kind": "creature",
       "name": "Świetlista Studnia",
       "page": 230,
+      "images": [
+        {
+          "src": "/wiki/images/creature/swietlista_studnia.avif",
+          "page": 230
+        }
+      ],
       "group": "Konstrukty",
       "text": "- Nie wykonuje testów na „Unik” i „Paradę”. Automatycznie zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość”.",
       "size": "mały",
@@ -526,6 +586,12 @@
       "kind": "creature",
       "name": "Totemiczny Golem",
       "page": 230,
+      "images": [
+        {
+          "src": "/wiki/images/creature/totemiczny_golem.avif",
+          "page": 230
+        }
+      ],
       "group": "Konstrukty",
       "text": "- Kiedy ataki podstawowe tej istoty zostaną zniweczone przy pomocy „Parady” lub „Bloku”, cel i tak otrzymuje połowę wartości obrażeń.\n- Golem posiada efekty wszystkich Totemów, z których został stworzony.\nWS\nBS\nSTR\nAGY\n40\n30\n60\n20\nSTA\n80\nPER\n40\nINT\n16\nSPT\n60\nCHA\n16",
       "size": "bardzo\nduża",
@@ -573,6 +639,12 @@
       "kind": "creature",
       "name": "Golem Kuźni",
       "page": 231,
+      "images": [
+        {
+          "src": "/wiki/images/creature/golem_kuzni.avif",
+          "page": 231
+        }
+      ],
       "group": "Konstrukty",
       "text": "",
       "size": "średnia",
@@ -632,6 +704,12 @@
       "kind": "creature",
       "name": "Tytaniczny Konstrukt",
       "page": 231,
+      "images": [
+        {
+          "src": "/wiki/images/creature/tytaniczny_konstrukt.avif",
+          "page": 231
+        }
+      ],
       "group": "Konstrukty",
       "text": "",
       "size": "średnia",
@@ -696,6 +774,12 @@
       "kind": "creature",
       "name": "Tytaniczny Kolos",
       "page": 232,
+      "images": [
+        {
+          "src": "/wiki/images/creature/tytaniczny_kolos.avif",
+          "page": 232
+        }
+      ],
       "group": "Konstrukty",
       "text": "- Odporność na [[Spętanie|keyword:spetanie]], [[Spowolnienie|keyword:spowolnienie_x_y]], [[Uśpienie|keyword:uspienie_x]], [[Wyciszenie|keyword:wyciszenie_x]] i [[Ogłuszenie|keyword:ogluszenie_x]]\n- Tarcza Stwórców - Kolos otacza się osłoną z magii tajemnej, której wartość wynosi 10d4 punktów.\nEfektu można użyć raz na dzień.\nWS\nBS\nSTR\nAGY\nSTA\n45\n36\n68\n32\n90\nPER\n50\nINT\n40\nSPT\n80\nCHA\n50",
       "size": "ogromna (4x4 j.)",
@@ -757,6 +841,12 @@
       "kind": "creature",
       "name": "Mech Sterowany",
       "page": 233,
+      "images": [
+        {
+          "src": "/wiki/images/creature/mech_sterowany.avif",
+          "page": 233
+        }
+      ],
       "group": "Konstrukty",
       "text": "- Odporność na [[Spętanie|keyword:spetanie]] i [[Spowolnienie|keyword:spowolnienie_x_y]].\n- Pełny bak - Istota nie posiada Kondycji. Może wykonać jednak akcję „Szarża” oraz „Bieg” nie częściej niż raz na 2 tury.\nPrzeróbka już istniejącego Mecha wymaga 1 Kryształu Magicznego, 3h czasu, oraz zużywa 3x Żelaza (zwiększenie)/dostarcza 2x Żelaza (zmniejszenie).\nZdolności aktywne (można korzystać wyłącznie podczas pilotowania!):",
       "size": "duża",
@@ -824,6 +914,12 @@
       "kind": "creature",
       "name": "Ożywiona Zbroja",
       "page": 234,
+      "images": [
+        {
+          "src": "/wiki/images/creature/ozywiona_zbroja.avif",
+          "page": 234
+        }
+      ],
       "group": "Konstrukty",
       "text": "Bonusy do Cech sumują się również z bazowymi Cechami Ożywionej Zbroi w celu wyliczania szansy na ewentualne umiejętności podstawowe – Zbroja może wykonywać jedynie umiejętności podstawowe opierające się na STR, AGY i STA.\nZdolności aktywne (Maga):\nPyłu Magicznego.",
       "size": "średni",
@@ -891,6 +987,12 @@
       "kind": "creature",
       "name": "Mecha-Zwierzak",
       "page": 235,
+      "images": [
+        {
+          "src": "/wiki/images/creature/mecha_zwierzak.avif",
+          "page": 235
+        }
+      ],
       "group": "Konstrukty",
       "text": "- Istota nie posiada Kondycji. Może wykonać akcję „Szarża” i „Bieg” nie częściej niż raz na 2 tury.\nWS\nBS\nSTR\n20\n12\n30\nSTA\n25\nPER\n30\nINT\n10\nSPT\n10\nCHA\n10",
       "size": "mały",
@@ -944,6 +1046,12 @@
       "kind": "creature",
       "name": "Żyrokopter",
       "page": 236,
+      "images": [
+        {
+          "src": "/wiki/images/creature/zyrokopter.avif",
+          "page": 236
+        }
+      ],
       "group": "Konstrukty",
       "text": "- Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.\nWypuszczenie 1 przedmiotu z luku jest akcją typu „inne”, o koszcie rzucania 0,5 tury Żyrokoptera, z szansą „Majsterkowanie+20” pilota, do użycia 1 raz na turę.",
       "size": "duży",
@@ -985,6 +1093,12 @@
       "kind": "creature",
       "name": "Czołg Parowy",
       "page": 236,
+      "images": [
+        {
+          "src": "/wiki/images/creature/czolg_parowy.avif",
+          "page": 236
+        }
+      ],
       "group": "Konstrukty",
       "text": "- Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.\nCzołg nie wykonuje ataków podstawowych poza „Szarżą”, która po zdaniu testu zadaje 2d6+2 obrażeń [[prawdziwych|keyword:prawdziwe]]. Istoty duże lub mniejsze mogą wyłącznie wykonać „Unik” by zniweczyć taką szarżę.\nNiepowodzenie w teście przy obu akcjach powoduje zamiast wybranej akcji, dwukrotną akcję „Ruch”.",
       "size": "bardzo duży",
@@ -1031,6 +1145,12 @@
       "kind": "creature",
       "name": "Wóz Z Mięsem",
       "page": 237,
+      "images": [
+        {
+          "src": "/wiki/images/creature/woz_z_miesem.avif",
+          "page": 237
+        }
+      ],
       "group": "Konstrukty",
       "text": "- Nie wykonuje testów na „Unik” i „Paradę”. Zdaje testy na „Odwagę”, „Koncentrację” i „Wytrzymałość” automatycznie. Nie posiada Kondycji.",
       "size": "duży",
@@ -1076,6 +1196,12 @@
       "kind": "creature",
       "name": "Grabieżca Spaczenia",
       "page": 238,
+      "images": [
+        {
+          "src": "/wiki/images/creature/grabiezca_spaczenia.avif",
+          "page": 238
+        }
+      ],
       "group": "Konstrukty",
       "text": "",
       "size": "ogromny (4x4 j.)",
@@ -1158,6 +1284,12 @@
       "kind": "creature",
       "name": "Krwawy Golem",
       "page": 239,
+      "images": [
+        {
+          "src": "/wiki/images/creature/krwawy_golem.avif",
+          "page": 239
+        }
+      ],
       "group": "Konstrukty",
       "text": "- Odporność na [[Spętanie|keyword:spetanie]]. [[Spowolnienie|keyword:spowolnienie_x_y]] i [[Uśpienie|keyword:uspienie_x]].\nMoże wykonywać akcję „Szarża” i „Bieg” kosztem 3 Życia.\nJeśli golem zostanie dezaktywowany, Kula znika.\nŻycia (golema);",
       "size": "duża",
@@ -1221,6 +1353,12 @@
       "kind": "creature",
       "name": "Cienisty Stwór",
       "page": 240,
+      "images": [
+        {
+          "src": "/wiki/images/creature/cienisty_stwor.avif",
+          "page": 240
+        }
+      ],
       "group": "Pozostałe",
       "text": "WS\nBS\nSTR\n40\n10\n20\n34\nSTA\n15\nPER\n15\nINT\n20\nSPT\n67\nCHA\n10\nPER\n33\nINT\n18\nSPT\n33\nCHA\n18",
       "size": "średnia",
@@ -1262,6 +1400,12 @@
       "kind": "creature",
       "name": "Niebiański Wierzchowiec",
       "page": 240,
+      "images": [
+        {
+          "src": "/wiki/images/creature/niebianski_wierzchowiec.avif",
+          "page": 240
+        }
+      ],
       "group": "Pozostałe",
       "text": "Udźwig: 9 j.\n- Ta istota jest o 1 rozmiar większa od Paladyna.\n- Odskok: Wierzchowiec może używać [[uniku|skill:unik]] przeciwko akcjom typu „atak”. Szansa na sukces tak użytego uniku zmniejsza się o 20.\n- Defensywny: Nie może wykonywać ataku podstawowego w tej samej turze co jeździec.\n- Świetlisty pęd: Pierwszy atak podstawowy Paladyna po akcji bieg wierzchowca, zada dodatkowo 1/20 SPT (jeźdźca) obrażeń.\nWS\nBS\nSTR\nAGY\n25\n15\n26\n40\n25",
       "stats": {
@@ -1297,6 +1441,12 @@
       "kind": "creature",
       "name": "Strażnik Królów",
       "page": 241,
+      "images": [
+        {
+          "src": "/wiki/images/creature/straznik_krolow.avif",
+          "page": 241
+        }
+      ],
       "group": "Pozostałe",
       "text": "",
       "size": "duża",
@@ -1365,6 +1515,12 @@
       "kind": "creature",
       "name": "Sadzonka",
       "page": 241,
+      "images": [
+        {
+          "src": "/wiki/images/creature/sadzonka.avif",
+          "page": 241
+        }
+      ],
       "group": "Pozostałe",
       "text": "",
       "size": "mała",
@@ -1416,6 +1572,12 @@
       "kind": "creature",
       "name": "Drzewiec",
       "page": 242,
+      "images": [
+        {
+          "src": "/wiki/images/creature/drzewiec.avif",
+          "page": 242
+        }
+      ],
       "group": "Pozostałe",
       "text": "",
       "size": "średnia",
@@ -1467,6 +1629,12 @@
       "kind": "creature",
       "name": "Aberracja",
       "page": 242,
+      "images": [
+        {
+          "src": "/wiki/images/creature/aberracja.avif",
+          "page": 242
+        }
+      ],
       "group": "Pozostałe",
       "text": "",
       "size": "średnia",
@@ -1512,6 +1680,12 @@
       "kind": "creature",
       "name": "Koszmarny Szlam",
       "page": 243,
+      "images": [
+        {
+          "src": "/wiki/images/creature/koszmarny_szlam.avif",
+          "page": 243
+        }
+      ],
       "group": "Pozostałe",
       "text": "- Istota jest odporna na [[Spowolnienie|keyword:spowolnienie_x_y]], [[Spętanie|keyword:spetanie]], [[Wyciszenie|keyword:wyciszenie_x]], Odrzucenie i [[Powalenie|keyword:powalenie]]\n- Ataki podstawowe wykonane przeciwko celom żyjącym [wykonano rzut na obrażenia] przywracają istocie 1d4+1 punktów Życia.\nWS\nBS\nSTR\nAGY\nSTA\n30\n20\n50\n20\n80\nPER\n40\nINT\n12\nSPT\n12\nCHA\n12",
       "size": "duża",
@@ -1559,6 +1733,12 @@
       "kind": "creature",
       "name": "Chmara Kruków",
       "page": 243,
+      "images": [
+        {
+          "src": "/wiki/images/creature/chmara_krukow.avif",
+          "page": 243
+        }
+      ],
       "group": "Pozostałe",
       "text": "WS\nBS\nSTR\nAGY\nSTA\n30\n10\n35\n25\nPER\n40\nINT\n15\nSPT\n10\nCHA\n5",
       "size": "średnia",
@@ -1605,6 +1785,12 @@
       "kind": "creature",
       "name": "Aktywny Zaklęty Zwój",
       "page": 244,
+      "images": [
+        {
+          "src": "/wiki/images/creature/aktywny_zaklety_zwoj.avif",
+          "page": 244
+        }
+      ],
       "group": "Pozostałe",
       "text": "",
       "size": "mała",
@@ -1647,6 +1833,12 @@
       "kind": "creature",
       "name": "Bełkocząca Księga",
       "page": 244,
+      "images": [
+        {
+          "src": "/wiki/images/creature/belkoczaca_ksiega.avif",
+          "page": 244
+        }
+      ],
       "group": "Pozostałe",
       "text": "",
       "size": "mała",
@@ -1734,6 +1926,12 @@
       "kind": "creature",
       "name": "Rój Szarańczy",
       "page": 245,
+      "images": [
+        {
+          "src": "/wiki/images/creature/roj_szaranczy.avif",
+          "page": 245
+        }
+      ],
       "group": "Pozostałe",
       "text": "PER\n14\nINT\n6\nSPT\n6\nCHA\n6",
       "size": "średnia",
@@ -1779,6 +1977,12 @@
       "kind": "creature",
       "name": "Ogromna Żaba",
       "page": 245,
+      "images": [
+        {
+          "src": "/wiki/images/creature/ogromna_zaba.avif",
+          "page": 245
+        }
+      ],
       "group": "Pozostałe",
       "text": "STA\n30\nPER\n16\nINT\n6\nSPT\n6\nCHA\n6",
       "size": "średnia",
@@ -1834,6 +2038,12 @@
       "kind": "creature",
       "name": "Podniebny Wąż",
       "page": 246,
+      "images": [
+        {
+          "src": "/wiki/images/creature/podniebny_waz.avif",
+          "page": 246
+        }
+      ],
       "group": "Pozostałe",
       "text": "",
       "size": "ogromna",
@@ -1913,6 +2123,12 @@
       "kind": "creature",
       "name": "Dyniątko",
       "page": 247,
+      "images": [
+        {
+          "src": "/wiki/images/creature/dyniatko.avif",
+          "page": 247
+        }
+      ],
       "group": "Pozostałe",
       "text": "",
       "size": "mała",
@@ -1969,6 +2185,12 @@
       "kind": "creature",
       "name": "Duchowy Zwiadowca",
       "page": 247,
+      "images": [
+        {
+          "src": "/wiki/images/creature/duchowy_zwiadowca.avif",
+          "page": 247
+        }
+      ],
       "group": "Pozostałe",
       "text": "",
       "size": "mała",

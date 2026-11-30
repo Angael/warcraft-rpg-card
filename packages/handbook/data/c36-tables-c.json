@@ -9,6 +9,12 @@
       "name": "Tabela duchowych zwierzęcych form",
       "page": 531,
       "pageEnd": 532,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_duchowych_zwierzecych_form.avif",
+          "page": 532
+        }
+      ],
       "text": "",
       "columns": [
         "Rodzaj Formy",
@@ -204,6 +210,12 @@
       "kind": "supplement",
       "name": "Suplement czarodzieła",
       "page": 543,
+      "images": [
+        {
+          "src": "/wiki/images/supplement/suplement_czarodziela.avif",
+          "page": 543
+        }
+      ],
       "text": "SUPLEMENT CZARODZIEŁA\nCzarodzieła to efekt kultury przepełnionej magią i doskonałym rzemiosłem, która rozwija się nieprzerwanie od tysiącleci. Na początku walki postać mająca dostęp do owego suplementu, może wybrać jedno z poniższych Czarodzieł, a jego efekt aktywuje się we wskazanej obok turze i będzie działał wyłącznie w owej turze (chyba, że inaczej zaznaczono w opisie).\n\nCzarodzieła i ich efekty:\nMały Amulet Trójzębu\nPierwsze trzy rzuty na obrażenia w tej turze są zwiększone o +1 [Natura].\nMedalik Głębin\nNa początku tury, wartość twojego Maksymalnego Życia zwiększa się o +2+1/5 poziomu. Efekt utrzymuje się do końca walki i nie kumuluje się. Jeśli przy aktywacji efektu postać jest ranna, dodatkowo przywraca sobie 1d4+1 punktów Życia.\nPosążek Elektrycznego Węgorza\nNa początku tury zadaj natychmiastowo dowolnemu celowi w zasięgu 10 j. 7+1/5 poziomu punktów obrażeń [[prawdziwych|keyword:prawdziwe]] [Błyskawica].\nBłyszczący Diadem\nNa początku tury zostajesz uzdrowiony o 10+1/5 poziomu punktów Życia.\nOtrzymujesz dodatkowo osłonę o wartości dwukrotności nadmiarowi leczenia z tego efektu, która utrzymuje się przez 2 tury. (licząc od kolejnej tury nagi, do końca ostatniej tury).\nPełnia Czarodzieła\nNa początku każdej tury (wliczając obecną) wykonaj rzut i wylosuj jedno spośród powyższych Czarodzieł (1d4).\n\nTura działania Czarodzieła 1\n2\n\n3\n4\n\n5"
     },
     {
@@ -218,6 +230,12 @@
       "kind": "supplement",
       "name": "Suplement smoczych stad – uderzenie aspektu",
       "page": 545,
+      "images": [
+        {
+          "src": "/wiki/images/supplement/suplement_smoczych_stad_uderzenie_aspektu.avif",
+          "page": 545
+        }
+      ],
       "text": "Stado\n\nUderzenie Aspektu\n\nCzerwone\n\nKiedy postać użyje z sukcesem zdolności aktywującej (w przypadku wzmocnienia ataku/zdolności ofensywnej – zada obrażenia), może dopłacić 1 punkt Energii, by przywrócić najbliższemu rannemu sojusznikowi (w zasięg do maksymalnie 4+1/20 CHA j.; nie sobie) punkty życia o wartości 1d4-1+1/20 CHA – wartość ta rośnie o dodatkowe 1d4 na poziomie 13tym.\nZwiększa szansę na sukces zdolności mogących aktywować „Uderzenie Aspektu” o +10. Rzut na sukces takiej zdolności w zakresie trafienia krytycznego postaci, wywołuje przywołanie ducha natury ze Szmaragdowego Snu, w zasięgu do 5 jednostek od Paladyna. W momencie przyzywania, wykonaj rzut d100 – wartość decyduje o tym, jaki duch natury się pojawi: 01-40\n– Drzewiec, 41-60 – 2 Sadzonki (przebudzone), 61-100 – Sadzonka (przebudzona).\nPrzywołana istota będzie pomagała Czempionowi w walce, utrzymując się przez 3 tury paladyna (licząc od przyszłej tury). Istoty nie mogą wykonywać akcji w turze, w trakcie której zostały przywołane.\nKiedy postać użyje z sukcesem zdolności aktywującej (w przypadku wzmocnienia ataku/zdolności ofensywnej – zada obrażenia), zostaje chwilowo otoczona eteryczną osłoną z piasków czasu – przy otrzymaniu obrażeń w okresie do początku swojej najbliższej tury, może jako darmową reakcję użyć mocy czasu, by cofnąć swoje ciało do czasu sprzed otrzymania rany, uzdrawiając postać o maksymalną wartość 5+poziom+1/5 CHA. Nadmiar leczenia jest przekształcany w osłonę, która utrzymuje się 2 tury (licząc od kolejnej tury paladyna, do końca ostatniej tury). Efekt może nastąpić raz na 12 godzin, jednak możliwość aktywacji każdego kolejnego „Uderzenia Aspektu” skraca czas oczekiwania o 1 godzinę.\nOtrzymujesz dostęp do 1-wszego kręgu Księgi Mrozu Maga. Jeśli posiadasz co najmniej 35 INT i Sztukę Magiczną (3), otrzymujesz również dostęp do pierwszego kręgu Księgi Mocy Tajemnej Maga. Nie możesz wykupować zdolności z tych Ksiąg za PU – zamiast tego znasz ilość zaklęć równą 1/5 INT - 3 (jeśli INT postaci spada, postać nie może używać ostatnio poznanej zdolności, jednak gdy jej INT wzrośnie ponownie, odblokuje uprzednio wybraną zdolność).\nAkcje wzmocnione zdolnością aktywującą mają +1/10 INT % szansy na trafienie krytyczne. Kiedy postać zada trafienie krytyczne atakiem podstawowym zdolnością aktywującą (wykonano rzut na obrażenia lub spełniony został efekt odpowiadający), może użyć Glifu. Postać zna 3 Glify.\nKiedy postać awansuje na kolejny poziom, może wymienić jeden ze znanych sobie Glifów.\nKiedy postać użyje z sukcesem zdolności aktywującej (w przypadku wzmocnienia ataku/zdolności ofensywnej – zada obrażenia), może objąć mocą dwie wybrane istoty w zasięgu do 2+1/20 STA j. (można wybrać siebie). Jeśli wybrana istota jest sojusznikiem, energia ziemi nasyca jej pancerz i zapewnia +1 Pancerza na okres 2 tur. Jeśli cel jest zaś wrogiem, efekt zmniejsza jego Pancerz o 1 na okres 2 tur. Zwiększenie/zmniejszenie pancerza nie kumuluje się.\n\nZielone\n\nBrązowe\n\nNiebieskie\n\nCzarne"
     },
     {
@@ -225,6 +243,12 @@
       "kind": "supplement",
       "name": "Suplement zaklętego kotła",
       "page": 546,
+      "images": [
+        {
+          "src": "/wiki/images/supplement/suplement_zakletego_kotla.avif",
+          "page": 546
+        }
+      ],
       "text": "SUPLEMENT ZAKLĘTEGO KOTŁA\n- Kocioł liczy się jako obiekt średni, ma 5 punktów Pancerza, 20+poziom punktów Życia oraz waży 5 j.\n- Magia Kotła znika, gdy osiągnie 0 Punktów Życia.\n- Kocioł zostaje całkowicie rozbity przy -15 punktach Życia.\n- Możesz używać swoich mocy, by Kocioł lewitował w odległości do 8 j. od Ciebie (do 15 cm nad poziomem podłoża). Ruch Kotłem o maksymalnie 5 j. to akcja darmowa („Inne”), do użytku raz na turę.\n- Nie możesz korzystać z puli „Mocy Żywiołów”, jeśli w promieniu 3 j. nie masz sprawnego Zaklętego Kotła.\n- Kocioł zwiększa PU z puli „Mocy Duchów” o +2, jak również pozwala na wybieranie do tej puli zdolności aktywnych poziomu 1-wszego z ksiąg: Demonologii i Cierpienia Czarnoksiężnika, Magii Tajemnej Maga, Dzikości i Odnowienia Druida.\n- Naprawienie uszkodzonego Kotła zajmuje 15 minut i nie wymaga zasobów.\n- Jeśli kocioł zostanie całkowicie zniszczony, musisz poświęcić 1 Punkt Przygotowania i 1 godzinę, by zakląć inny metalowy kocioł."
     },
     {
@@ -363,6 +387,12 @@
       "kind": "table",
       "name": "Tabela transmogryfikacji",
       "page": 550,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_transmogryfikacji.avif",
+          "page": 550
+        }
+      ],
       "text": "Transmogryfikacja zmienia właściwości przedmiotu dotyczące wyglądu przedmiotu – jednak funkcjonuje on tak samo. Patyk wyglądający jak miecz nie będzie ostry i nie będzie w stanie zadawać większych obrażeń, a ciężki pancerz zmieniony w zwiewną szatę nie będzie mógł być noszony przez przeciętnego Maga – traktować je można jako będące pod silną iluzją pod względem wyglądu oraz dotyku, jednak nawet tak silna magia ma swoje ograniczenia. Wyczuć ją mogą jedynie istoty posiadające co najmniej Wyczucie Aury (3), zdając specjalny rzut przeciwstawny z modyfikatorem -20. Transmogryfikacja jednego przedmiotu zajmuje 30 minut.\nOdczarowanie Transmogryfikacji do stanu pierwotnego odbywa się bez kosztu i trwa 15 minut.",
       "columns": [
         "Pozycja",
@@ -636,6 +666,12 @@
       "kind": "table",
       "name": "Tabela chronomancji",
       "page": 555,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_chronomancji.avif",
+          "page": 555
+        }
+      ],
       "text": "Poniższa tabela listuje alternatywne sposoby użycia zdolności „Zaklęcie Spowalniające” z Księgi Mocy Tajemnych Maga. Wszystkie użycia dzielą ze sobą wspólny czas odnowienia (chyba, że napisane jest inaczej).",
       "columns": [
         "Nazwa",
@@ -682,6 +718,12 @@
       "kind": "table",
       "name": "Tabela świątecznych uczt",
       "page": 556,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_swiatecznych_uczt.avif",
+          "page": 556
+        }
+      ],
       "text": "",
       "columns": [
         "Święto",
@@ -1047,6 +1089,12 @@
       "kind": "creature",
       "name": "Ochroniarz",
       "page": 535,
+      "images": [
+        {
+          "src": "/wiki/images/creature/suplement_przedsiebiorcy_akcje_ochroniarz.avif",
+          "page": 535
+        }
+      ],
       "parentId": "supplement:suplement_przedsiebiorcy_akcje",
       "text": "[[Spostrzegawczość|skill:spostrzegawczosc]] (1), [[Parada|skill:parada]] (1), Przeszukiwanie (1) [32%]",
       "size": "średnia",
@@ -1451,6 +1499,12 @@
       "kind": "recipe",
       "name": "Super Chłodziwo Fr33Z",
       "page": 547,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/suplement_magicznych_wynalazkow_super_chodziwo_fr33z.avif",
+          "page": 547
+        }
+      ],
       "parentId": "supplement:suplement_magicznych_wynalazkow",
       "text": "",
       "category": "artefakt",
@@ -1481,6 +1535,12 @@
       "kind": "recipe",
       "name": "Generator Płomieni Fl4M3",
       "page": 547,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/suplement_magicznych_wynalazkow_generator_pomieni_fl4m3.avif",
+          "page": 547
+        }
+      ],
       "parentId": "supplement:suplement_magicznych_wynalazkow",
       "text": "",
       "category": "artefakt",
@@ -1519,6 +1579,12 @@
       "kind": "recipe",
       "name": "Arkano-Amplifikator M4N4",
       "page": 547,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/suplement_magicznych_wynalazkow_arkano_amplifikator_m4n4.avif",
+          "page": 547
+        }
+      ],
       "parentId": "supplement:suplement_magicznych_wynalazkow",
       "text": "",
       "category": "artefakt",

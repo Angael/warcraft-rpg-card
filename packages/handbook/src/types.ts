@@ -14,6 +14,14 @@
 /** Page number in the PDF (1-based, as printed "Strona | N"). */
 export type Page = number;
 
+/** An illustration extracted from a source handbook page. */
+export interface HandbookImage {
+  /** Root-relative public asset URL. */
+  src: `/wiki/images/${string}.avif`;
+  /** 1-based PDF page containing the illustration. */
+  page: Page;
+}
+
 export type EntryKind =
   /** Prose rule section/subsection (core rules, mechanics, creation, development, sleep, heroic mode...). */
   | "rule"
@@ -61,6 +69,8 @@ export interface HandbookEntryBase {
   page: Page;
   /** Last page if the entry spans pages; omit when same as `page`. */
   pageEnd?: Page;
+  /** Illustrations belonging to this entry, in source order. */
+  images?: HandbookImage[];
   /** Parent entry id (hierarchy). */
   parentId?: string;
   /**

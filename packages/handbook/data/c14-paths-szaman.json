@@ -8,6 +8,20 @@
       "kind": "classPath",
       "name": "Szaman Bitewny",
       "page": 137,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_szaman_bitewny.avif",
+          "page": 137
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_szaman_bitewny_02.avif",
+          "page": 137
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_szaman_bitewny_03.avif",
+          "page": 137
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -179,6 +193,20 @@
       "kind": "classPath",
       "name": "Prorok",
       "page": 138,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_prorok.avif",
+          "page": 138
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_prorok_02.avif",
+          "page": 138
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_prorok_03.avif",
+          "page": 138
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -391,6 +419,20 @@
       "kind": "classPath",
       "name": "Elementalista Kręgu Ziemi",
       "page": 139,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_elementalista_kregu_ziemi.avif",
+          "page": 139
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_elementalista_kregu_ziemi_02.avif",
+          "page": 139
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_elementalista_kregu_ziemi_03.avif",
+          "page": 139
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -629,6 +671,16 @@
       "kind": "classPath",
       "name": "Mroczny Szaman",
       "page": 140,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_mroczny_szaman.avif",
+          "page": 140
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_mroczny_szaman_02.avif",
+          "page": 140
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -808,6 +860,16 @@
       "kind": "classPath",
       "name": "Wiedźma",
       "page": 141,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_wiedzma.avif",
+          "page": 141
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_wiedzma_02.avif",
+          "page": 141
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -968,6 +1030,16 @@
       "kind": "classPath",
       "name": "Stróż Duchów Dziczy",
       "page": 142,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_stroz_duchow_dziczy.avif",
+          "page": 142
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_stroz_duchow_dziczy_02.avif",
+          "page": 142
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -1193,6 +1265,20 @@
       "kind": "classPath",
       "name": "Mędrzec Głębin",
       "page": 143,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_medrzec_glebin.avif",
+          "page": 143
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_medrzec_glebin_02.avif",
+          "page": 143
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_medrzec_glebin_03.avif",
+          "page": 143
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -1363,6 +1449,16 @@
       "kind": "classPath",
       "name": "Kultysta Młota Zmierzchu",
       "page": 144,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_kultysta_mlota_zmierzchu.avif",
+          "page": 144
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_kultysta_mlota_zmierzchu_02.avif",
+          "page": 144
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -1535,6 +1631,20 @@
       "kind": "classPath",
       "name": "Mówca Duchów",
       "page": 145,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_mowca_duchow.avif",
+          "page": 145
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_mowca_duchow_02.avif",
+          "page": 145
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_mowca_duchow_03.avif",
+          "page": 145
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -1746,6 +1856,16 @@
       "kind": "classPath",
       "name": "Zaklinacz Bojowy",
       "page": 146,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_zaklinacz_bojowy.avif",
+          "page": 146
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_zaklinacz_bojowy_02.avif",
+          "page": 146
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -2012,6 +2132,16 @@
       "kind": "classPath",
       "name": "Bagienny Pustelnik",
       "page": 147,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_bagienny_pustelnik.avif",
+          "page": 147
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_bagienny_pustelnik_02.avif",
+          "page": 147
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"
@@ -2231,6 +2361,24 @@
       "kind": "classPath",
       "name": "Goblińska Szkoła Szamanizmu",
       "page": 148,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/szaman_goblinska_szkola_szamanizmu.avif",
+          "page": 148
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_goblinska_szkola_szamanizmu_02.avif",
+          "page": 148
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_goblinska_szkola_szamanizmu_03.avif",
+          "page": 149
+        },
+        {
+          "src": "/wiki/images/classPath/szaman_goblinska_szkola_szamanizmu_04.avif",
+          "page": 149
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman",

@@ -8,6 +8,20 @@
       "kind": "classPath",
       "name": "Zawodowiec",
       "page": 90,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_zawodowiec.avif",
+          "page": 90
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_zawodowiec_02.avif",
+          "page": 90
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_zawodowiec_03.avif",
+          "page": 90
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"
@@ -241,6 +255,20 @@
       "kind": "classPath",
       "name": "Mściciel",
       "page": 91,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_msciciel.avif",
+          "page": 91
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_msciciel_02.avif",
+          "page": 91
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_msciciel_03.avif",
+          "page": 91
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"
@@ -474,6 +502,20 @@
       "kind": "classPath",
       "name": "Truciciel",
       "page": 92,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_truciciel.avif",
+          "page": 92
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_truciciel_02.avif",
+          "page": 92
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_truciciel_03.avif",
+          "page": 92
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"
@@ -706,6 +748,16 @@
       "kind": "classPath",
       "name": "Szybkostrzelny",
       "page": 93,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_szybkostrzelny.avif",
+          "page": 93
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_szybkostrzelny_02.avif",
+          "page": 93
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"
@@ -947,6 +999,20 @@
       "kind": "classPath",
       "name": "Błazen",
       "page": 94,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_blazen.avif",
+          "page": 94
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_blazen_02.avif",
+          "page": 94
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_blazen_03.avif",
+          "page": 95
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr",
@@ -1221,6 +1287,16 @@
       "kind": "classPath",
       "name": "Przedsiębiorca",
       "page": 96,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_przedsiebiorca.avif",
+          "page": 96
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_przedsiebiorca_02.avif",
+          "page": 96
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"
@@ -1464,6 +1540,16 @@
       "kind": "classPath",
       "name": "Zwadźca",
       "page": 97,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_zwadzca.avif",
+          "page": 97
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_zwadzca_02.avif",
+          "page": 97
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"
@@ -1647,6 +1733,16 @@
       "kind": "classPath",
       "name": "Komandos",
       "page": 98,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_komandos.avif",
+          "page": 98
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_komandos_02.avif",
+          "page": 98
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"
@@ -1870,6 +1966,16 @@
       "kind": "classPath",
       "name": "Bukanier",
       "page": 99,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_bukanier.avif",
+          "page": 99
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_bukanier_02.avif",
+          "page": 99
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"
@@ -2093,6 +2199,16 @@
       "kind": "classPath",
       "name": "Szef Kuchni",
       "page": 100,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/lotr_szef_kuchni.avif",
+          "page": 100
+        },
+        {
+          "src": "/wiki/images/classPath/lotr_szef_kuchni_02.avif",
+          "page": 100
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"

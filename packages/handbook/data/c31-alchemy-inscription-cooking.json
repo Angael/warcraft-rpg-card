@@ -15,6 +15,12 @@
       "kind": "abilitySchool",
       "name": "Księga Tajemnic Alchemicznych — Krąg I",
       "page": 421,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_tajemnic_alchemicznych_krag_i.avif",
+          "page": 420
+        }
+      ],
       "text": "KRĄG I"
     },
     {
@@ -22,6 +28,12 @@
       "kind": "abilitySchool",
       "name": "Księga Inskrypcji — Krąg I",
       "page": 429,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_inskrypcji_krag_i.avif",
+          "page": 429
+        }
+      ],
       "text": "KSIĘGA INSKRYPCJI PRAWA INSKRYPCJI\n\n- Sporządzenie zwoju wymaga 0,5 h wolnego czasu, w warunkach pozwalających na swobodne pisanie.\n\n- Aby zapisać zaklęcie, skryba musi je znać i być w stanie go użyć. Do zapisania zaklęcia innej osoby, potrzebna jest ich bliska kooperacja przez całą długość pisania.\n\n- Zapisać można każde zaklęcie typu pocisk, natychmiastowe lub wzmocnienie.\n\n- Zwoje po użyciu zostają doszczętnie zniszczone, chyba że wyspecyfikowano inaczej.\n\n- Aby zapisać jakikolwiek zwój, trzeba posiadać podstawowe materiały takie jak atrament, pióro i pergamin lub inny materiał do pisania (standardowe koszty dostępne w Suplemencie Przedmiotów).\n\n- Użycie zwoju liczy się jako \"Użycie przedmiotu\" (akcja typu „Inne”).\n\nKRĄG I"
     },
     {
@@ -335,6 +347,12 @@
       "kind": "ingredient",
       "name": "Korzeń Ziemny",
       "page": 426,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/korzen_ziemny.avif",
+          "page": 426
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Pospolite zioło, które rośnie na terenach górskich i wyżynnych. Przez mało ciekawy wygląd oraz małe wymagania jakości gleby, przez większość uważany za zwykły chwast.",
       "fields": {
@@ -347,6 +365,12 @@
       "kind": "ingredient",
       "name": "Zioło pokoju",
       "page": 426,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/ziolo_pokoju.avif",
+          "page": 426
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Zioło, które znaleźć można na rozległych łąkach z dala od cywilizacji. Zbierane jest częściej ze względów estetycznych, niż swoich właściwości.",
       "fields": {
@@ -359,6 +383,12 @@
       "kind": "ingredient",
       "name": "Korzeń Życiodajny",
       "page": 426,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/korzen_zyciodajny.avif",
+          "page": 426
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Pospolite lecznicze zioło, które rośnie w pobliżu rzek i jezior. Jeden z podstawowych składników niemal każdej mikstury leczniczej.",
       "fields": {
@@ -371,6 +401,12 @@
       "kind": "ingredient",
       "name": "Dusichwast",
       "page": 426,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/dusichwast.avif",
+          "page": 426
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Popularny wodorost rosnący wewnątrz oraz na obrzeżach zbiorników wodnych. Cieszy się złą sławą wśród rybaków i wędkarzy, zaplątując się w haczyki.",
       "fields": {
@@ -383,6 +419,12 @@
       "kind": "ingredient",
       "name": "Róg Wrzośca",
       "page": 426,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/rog_wrzosca.avif",
+          "page": 426
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Korzeń rośliny rosnącej w pobliżu drzew na większości świata. Z powodu obfitego rozkwitu w pobliżu wiosek Kolcobestii, wiele osób błędnie twierdzi, iż to ich kolce są nasionami tej rośliny.",
       "fields": {
@@ -395,6 +437,12 @@
       "kind": "ingredient",
       "name": "Sine Ziele",
       "page": 426,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/sine_ziele.avif",
+          "page": 426
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Zioło o nieprzyjemnym zapachu oraz małych walorach wizualnych. Znane jest w rośnięcia w kuriozalny sposób, przez który jest trudniejsze do spostrzeżenia dla wysokich osób. Prawdopodobnie jest to wywołane przez ewolucję na terenach zamieszkiwanych przez trolle Zandalaru.",
       "fields": {
@@ -407,6 +455,12 @@
       "kind": "ingredient",
       "name": "Królewski Mago-kwiat",
       "page": 426,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/krolewski_mago_kwiat.avif",
+          "page": 426
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Stosunkowo rzadki kwiat, który zawiera w sobie Energię Tajemną. Można go spotkać praktycznie w każdym ekosystemie, dzięki czemu stał się podstawą receptur na wiele z magicznych mikstur.",
       "fields": {
@@ -419,6 +473,12 @@
       "kind": "ingredient",
       "name": "Dziki Żelazno-kwiat",
       "page": 426,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/dziki_zelazno_kwiat.avif",
+          "page": 426
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Pnącze spotykane najczęściej na zboczach gór i pagórków. Znane z dodawania sił po spożyciu, jest poszukiwane przez nawet najmniej zaawansowane rasy. Z tego powodu, przeważnie trzeba wspinać się po stromych zboczach aby zerwać chociaż listek.",
       "fields": {
@@ -431,6 +491,12 @@
       "kind": "ingredient",
       "name": "Płatki Marzeń",
       "page": 427,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/platki_marzen.avif",
+          "page": 427
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Kiedyś możliwe do zdobycia jedynie poprzez zabijanie groźnych roślinnych bestii, z czasem rozsiały się na wielu kontynentach Azeroth. Wciąż przesiąknięte dziką mocą starożytnych istot, są składnikiem wielu potężnych mikstur.",
       "fields": {
@@ -443,6 +509,12 @@
       "kind": "ingredient",
       "name": "Felwzrost",
       "page": 427,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/felwzrost.avif",
+          "page": 427
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Rzadka roślina, która rośnie na terenach skażonych demoniczną Energią Fel oraz w miejscach, gdzie życie straciło wiele osób. Jest cenna dzięki ogromnym (oraz nieprzewidywalnym) pokładom energii Fel.",
       "fields": {
@@ -455,6 +527,12 @@
       "kind": "ingredient",
       "name": "Krew Królów",
       "page": 427,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/krew_krolow.avif",
+          "page": 427
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Rzadka roślina rosnąca na spokojnych terenach, daleko od cywilizacji. Legendy głoszą, że czasami spontanicznie wyrasta na grobach szlachetnych mężów.",
       "fields": {
@@ -467,6 +545,12 @@
       "kind": "ingredient",
       "name": "Słoneczna Trawa",
       "page": 427,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/sloneczna_trawa.avif",
+          "page": 427
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Silnie nasycona roślina rosnąca na otwartych przestrzeniach, w pobliżu miejsc, gdzie wyzwolono duże ilości magii lub ogólnej okolicy żył magii. Dla przeciętnej osoby jest niemal niemożliwa do odróżnienia od zwykłej, pożółkniętej trawy.",
       "fields": {
@@ -479,6 +563,12 @@
       "kind": "ingredient",
       "name": "Lisi Kwiat",
       "page": 427,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/lisi_kwiat.avif",
+          "page": 427
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Niepozorna roślina przepełniona dużą ilością Energii natury. Naturalnie rośnie niemal wyłącznie na dużych wyspach o ciepłym klimacie, jednak przez mnogość swoich zastosowań, jest regularnie transportowany między kontynentami, w trakcie czego gubi nasiona.",
       "fields": {
@@ -491,6 +581,12 @@
       "kind": "ingredient",
       "name": "Złoty Kolec",
       "page": 427,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/zloty_kolec.avif",
+          "page": 427
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Kolczasta roślina o perfekcyjnie złocistym kolorze. Jest tępiona przez większość cywilizacji gdyż jej kolce są zdolne do wstrzykiwania jadu niefortunnym osobom, które się na nią natkną. Przy jej zrywaniu potrzeba wyjątkowej precyzji, gdyż ukłucie nie tylko sprawia ogromny ból, ale również marnuje jad dla którego jest zbierana.",
       "fields": {
@@ -503,6 +599,12 @@
       "kind": "ingredient",
       "name": "Czarny Lotos",
       "page": 427,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/czarny_lotos.avif",
+          "page": 427
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Jedna z najrzadszych roślin na Azeroth. Znalezienie jej poza świetną ekspertyzą wymaga dużej ilości szczęścia. Będąc owiana licznymi legendami, jest zbyt rzadka aby określić które z nich są prawdziwe.\n\n*Czarny Lotos jest zawsze otoczony innymi roślinami, kiedy znajdziesz go w trakcie poszukiwań, możesz wybrać aby użyć tego samego wyniku rzutu na pomyślność poszukiwań aby zebrać dodatkowy gatunek roślin.",
       "fields": {
@@ -515,6 +617,12 @@
       "kind": "ingredient",
       "name": "Czubek Lodowy",
       "page": 428,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/czubek_lodowy.avif",
+          "page": 428
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Roślina rosnąca w śniegu, jedynie tam gdzie nie roztapia się przez cały rok. Według plotek wnętrze jej kwiatów chłodzi powietrze dookoła nawet dobę po zerwaniu.",
       "fields": {
@@ -527,6 +635,12 @@
       "kind": "ingredient",
       "name": "Ognik Kwiecisty",
       "page": 428,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/ognik_kwiecisty.avif",
+          "page": 428
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Roślina rosnąca wyłącznie na pustyniach, najłatwiejsza do znalezienia w nocy, dzięki delikatnemu połyskowi jaki roślina emituje w zupełnej ciemności. Delikatny blask przeważnie opisywany jest jako podobny do rozgrzanego metalu.",
       "fields": {
@@ -539,6 +653,12 @@
       "kind": "ingredient",
       "name": "Fioletowy Lotos",
       "page": 428,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/fioletowy_lotos.avif",
+          "page": 428
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Bardzo rzadka, silnie magiczna roślina. Najczęściej spotykana w pobliżu starożytnych miejsc zamieszkiwania elfów, tytanów lub trolli w lesie Felwood. Wyrasta na skutek mutacji naturalnego lotosu pod wpływem energii Fel.",
       "fields": {
@@ -551,6 +671,12 @@
       "kind": "ingredient",
       "name": "Duchowy Grzyb",
       "page": 428,
+      "images": [
+        {
+          "src": "/wiki/images/ingredient/duchowy_grzyb.avif",
+          "page": 428
+        }
+      ],
       "parentId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
       "text": "Grzyb rosnący wyłącznie pod ziemią, łatwy do odnalezienia dzięki faktowi, że świeci własnym światłem. Przez swój wygląd, wiąże się z nim wiele legend, lecz prawdopodobnie to zwykły grzyb.",
       "fields": {
@@ -1769,6 +1895,12 @@
       "kind": "recipe",
       "name": "Chleb",
       "page": 432,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_chleb.avif",
+          "page": 432
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Nie traci przydatności do spożycia. Stanowi składnik do bardziej skomplikowanych przepisów.",
       "category": "gotowanie",
@@ -1790,6 +1922,12 @@
       "kind": "recipe",
       "name": "Ser",
       "page": 432,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_ser.avif",
+          "page": 432
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Nie traci przydatności do spożycia. Stanowi składnik do bardziej skomplikowanych przepisów.",
       "category": "gotowanie",
@@ -1811,6 +1949,12 @@
       "kind": "recipe",
       "name": "Czekolada",
       "page": 433,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_czekolada.avif",
+          "page": 433
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Nie traci przydatności do spożycia. Stanowi składnik do bardziej skomplikowanych przepisów.",
       "category": "gotowanie",
@@ -1834,6 +1978,12 @@
       "kind": "recipe",
       "name": "Zapiekane Mięsiwo",
       "page": 433,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_zapiekane_miesiwo.avif",
+          "page": 433
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Przydatność do spożycia wynosi tydzień. Stanowi składnik do bardziej skomplikowanych przepisów.",
       "category": "gotowanie",
@@ -1856,6 +2006,12 @@
       "kind": "recipe",
       "name": "Żeberka z Szaszłykiem",
       "page": 433,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_zeberka_z_szasz_ykiem.avif",
+          "page": 433
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "+1 do STR/STA. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -1878,6 +2034,12 @@
       "kind": "recipe",
       "name": "Aromatyczna Potrawka",
       "page": 433,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_aromatyczna_potrawka.avif",
+          "page": 433
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "+1 do SPT/PER/AGY. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -1902,6 +2064,12 @@
       "kind": "recipe",
       "name": "Ciasto z Owocami",
       "page": 433,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_ciasto_z_owocami.avif",
+          "page": 433
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "+1 do CHA/INT. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -1926,6 +2094,12 @@
       "kind": "recipe",
       "name": "Lekkostrawna Sałatka",
       "page": 433,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_lekkostrawna_sa_atka.avif",
+          "page": 433
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "+1 do AGY/Maksymalnego Życia. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -1948,6 +2122,12 @@
       "kind": "recipe",
       "name": "Wykwintny, dojrzewający ser",
       "page": 433,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_wykwintny_dojrzewajacy_ser.avif",
+          "page": 433
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Nie traci przydatności do spożycia. Zapewnia 1% Współczynnika Doświadczenia na koniec obecnej sesji [zwiększa się o 1% za każdy miesiąc starzenia sera, max. 12%]",
       "category": "gotowanie",
@@ -1970,6 +2150,12 @@
       "kind": "recipe",
       "name": "Batonik",
       "page": 434,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_batonik.avif",
+          "page": 434
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Nie traci przydatności do spożycia. Jeśli twoja Kondycja spadnie do 0, zapewnia +1 Kondycji. Może aktywować się do 3 razy. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -1994,6 +2180,12 @@
       "kind": "recipe",
       "name": "Ragna-sos",
       "page": 434,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_ragna_sos.avif",
+          "page": 434
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Nie traci przydatności do spożycia. Pierwsza po spożyciu użyta zdolność typu „Okrzyk” wywołuje falę ognia, zadając 1 prawdziwych obrażeń wrogom w zasięgu 2 j. Po aktywacji, przez następną turę nie możesz korzystać ze zdolności „Okrzyk”. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2018,6 +2210,12 @@
       "kind": "recipe",
       "name": "Magiczny Lukier",
       "page": 434,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_magiczny_lukier.avif",
+          "page": 434
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Nie traci przydatności do spożycia. Pierwsza po spożyciu użyta zdolność typu „Translokacja” zapewnia Ochronę (5) na 2 tury. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2040,6 +2238,12 @@
       "kind": "recipe",
       "name": "Owocowy Aromat",
       "page": 434,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_owocowy_aromat.avif",
+          "page": 434
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Nie traci przydatności do spożycia. Pierwsza po spożyciu użyta zdolność typu „Transformacja” lub „Przemiana” rzucona w zakresie 92-95 może liczyć się jako sukces, a 96-100 ignoruje efekty z Tabeli Pecha. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2078,6 +2282,12 @@
       "kind": "recipe",
       "name": "Zupa Rybna a’la Mogu",
       "page": 434,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_zupa_rybna_a_la_mogu.avif",
+          "page": 434
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "+1 do dwóch wybranych Cech, -1 CHA. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2101,6 +2311,12 @@
       "kind": "recipe",
       "name": "Zupa Grzybowa z Zangarmarsh",
       "page": 435,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_zupa_grzybowa_z_zangarmarsh.avif",
+          "page": 435
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "+5 do Wyczucia Aury. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2124,6 +2340,12 @@
       "kind": "recipe",
       "name": "Fel-tastyczna Kanapka",
       "page": 435,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_fel_tastyczna_kanapka.avif",
+          "page": 435
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Zwiększa pierwsze zadawane obrażenia od [Fel] w każdej turze o 1. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2148,6 +2370,12 @@
       "kind": "recipe",
       "name": "S-Tyr-nik",
       "page": 435,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_s_tyr_nik.avif",
+          "page": 435
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Zwiększa pierwsze zadawane obrażenia od [Moc Święta] w każdej turze o 1. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2172,6 +2400,12 @@
       "kind": "recipe",
       "name": "Smażona (nie podejrzana) Macka",
       "page": 435,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_smazona_nie_podejrzana_macka.avif",
+          "page": 435
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Zwiększa pierwsze zadawane obrażenia od [Cień] w każdej turze o 1. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2196,6 +2430,12 @@
       "kind": "recipe",
       "name": "Napar z Owoców Many",
       "page": 435,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_napar_z_owocow_many.avif",
+          "page": 435
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Zwiększa pierwsze zadawane obrażenia od [Magia Tajemna] w każdej turze o 1. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2219,6 +2459,12 @@
       "kind": "recipe",
       "name": "Rybne Ciastka w Ziołach",
       "page": 435,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_rybne_ciastka_w_zio_ach.avif",
+          "page": 435
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Zwiększa pierwsze zadawane obrażenia od [Natura] w każdej turze o 1. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2243,6 +2489,12 @@
       "kind": "recipe",
       "name": "Krwawa Polewka na Kościach",
       "page": 435,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_krwawa_polewka_na_kosciach.avif",
+          "page": 435
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Zwiększa pierwsze zadawane obrażenia od [Śmierć] albo [Krew] w każdej turze o 1. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2268,6 +2520,12 @@
       "kind": "recipe",
       "name": "Piorunujący Napitek",
       "page": 436,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_piorunujacy_napitek.avif",
+          "page": 436
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Nie traci przydatności do spożycia, lecz powoduje rzut na Mocną Głowę. Zwiększa pierwsze zadawane obrażenia od [Błyskawica] w każdej turze o 1. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2293,6 +2551,12 @@
       "kind": "recipe",
       "name": "Filet na Ostro",
       "page": 436,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_filet_na_ostro.avif",
+          "page": 436
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Zwiększa pierwsze zadawane obrażenia od [Ogień] w każdej turze o 1. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2318,6 +2582,12 @@
       "kind": "recipe",
       "name": "Nadziewane Pierożki po pandareńsku",
       "page": 436,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_nadziewane_pierozki_po_pandarensku.avif",
+          "page": 436
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Po zjedzeniu, wykonujesz test na „Wytrzymałość”. Jeśli go zdasz, otrzymujesz bonus +3 do wszystkich akcji. Jeśli nie zdasz, zyskujesz karę -3 do wszystkich akcji. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2342,6 +2612,12 @@
       "kind": "recipe",
       "name": "Makaron Taunka po gadżetońsku",
       "page": 436,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_makaron_taunka_po_gadzetonsku.avif",
+          "page": 436
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Rozpoczynasz walkę posiadając 2 [[Osłony|keyword:oslona]]. Jeśli korzystasz z Tarczy, zapewnia +1% Bloku. Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2367,6 +2643,12 @@
       "kind": "recipe",
       "name": "Pyszny Czekoladowy Tort",
       "page": 436,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_pyszny_czekoladowy_tort.avif",
+          "page": 436
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "+1 generacji Energii/Gniewu w pierwszych 3 turach walki (w których brakuje ci danego zasobu). Efekt trwa do końca dnia.",
       "category": "gotowanie",
@@ -2391,6 +2673,12 @@
       "kind": "recipe",
       "name": "Fala-Fel",
       "page": 436,
+      "images": [
+        {
+          "src": "/wiki/images/recipe/gotowanie_fala_fel.avif",
+          "page": 436
+        }
+      ],
       "parentId": "table:przepisy_kucharskie",
       "text": "Po spożyciu, możesz jednokrotnie użyć zdolności „Stożek Płomieni Spaczenia” z księgi Zniszczenia Czarnoksiężnika (objętej efektem pasywnym zdolności „Fala Fel”).",
       "category": "gotowanie",
@@ -2415,6 +2703,12 @@
       "kind": "abilitySchool",
       "name": "Księga Kucharska",
       "page": 432,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_kucharska.avif",
+          "page": 431
+        }
+      ],
       "text": "KRĄG I"
     },
     {

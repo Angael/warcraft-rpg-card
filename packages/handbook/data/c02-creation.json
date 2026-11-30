@@ -444,6 +444,12 @@
       "kind": "rule",
       "name": "Pomocnik awansowania",
       "page": 19,
+      "images": [
+        {
+          "src": "/wiki/images/rule/pomocnik_awansowania.avif",
+          "page": 19
+        }
+      ],
       "text": "Udało się! GM dał dużo expa! Awansowanie na wyższy poziom to ekscytująca, wyczekana chwila. Aby jednak niczego nie zapomnieć w gąszczu podręcznika, wszystkie najważniejsze informacje są zebrane poniżej.\n\nAwansując pamiętaj o:\n- +2 PU do wydania (co poziom, do wydania dowolnie, patrz strona powyżej)\n- +1 PU do wydania (co poziom, wyłącznie na Umiejętności Podstawowe)\n- +2 PU do wydania (na poziomie 10, jednorazowo, do wydania dowolnie)\n- Sprawdzeniu, czy przysługuje ci kolejny bonus ze ścieżki klasowej (poziomy zależne od ścieżki) – pamiętaj, że jeśli otrzymasz zdolność, którą już wykupiłeś/posiadałeś, odzyskujesz równowartość PU do wydania dowolnie, patrz przypis w Kroku Trzecim „Tworzenia Postaci”\n- Wybraniu 1 talentu (na poziomach 5, 10, 15, 20, 25, znajdziesz je za Zdolnościami twojej klasy w rozdziale 7)\n- Bonusach rasowych (rasy które zyskują bonusy na konkretnych poziomach to: Gnomy: Gnomy Gnomereganu, Nocne elfy, Wysokie elfy, Taureni, Gobliny, Tuskarrowie, Aqir: Mantydzi, Murloki, Nagi: Myrmidon)\n- Efektach z przelicznikiem z poziomu (znajdziesz je wszędzie, od rasy, zdolności, talentów aż po bonusy w ścieżkach. W większości przypadków będzie to 1/5 poziomu, np. zdolność „Skarbnica Wiary” kapłana, talent „Bohaterski wizerunek” wojownika lub „Święty wojownik” – bonus z poziomu 4 ścieżki wojownika „Rycerz”.)\n- Zdolnościach z dopiskiem „Awanse (X)” (niektóre zdolności po X awansach od ich zakupienia stają się silniejsze)\n- Sprawdzeniu, czy możesz wykupić kolejną rangę Umiejętności Podstawowej (poziom 8/12/16 odpowiednio na rangę 3/4/5), Umiejętności Zaawansowanej (poziom 5 na rangę 3), Umiejętności Bitewnej (poziom 8 na rangę 3).\n- Innych niestandardowych efektach wzrastających z poziomem (jak np. „Zionięcie” ze ścieżki kapłana „Zawierzonego Smokom”, czy „Magiczne Spory” ze ścieżki druida „Grzybomanty”)\n- Sprawdzeniu dostępności niektórych Kręgów zdolności (np. Krąg III Harmonii Żywiołów Szamana, Krąg III Inżynierii Ogólnej Majstra, niektóre Kręgi II i III Ksiąg klas zaawansowanych)"
     }
   ]

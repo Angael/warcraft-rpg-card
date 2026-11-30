@@ -8,6 +8,12 @@
       "kind": "abilitySchool",
       "name": "Zniszczenie",
       "page": 354,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/zniszczenie.avif",
+          "page": 354
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"

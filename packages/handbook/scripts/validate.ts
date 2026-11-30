@@ -1,12 +1,12 @@
 /**
  * Validates extracted handbook chunks (packages/handbook/data/*.json).
- * Checks: JSON shape per kind, id format/uniqueness, references (parent/class/path/refs/links),
+ * Checks: JSON shape per kind, id format/uniqueness, references (including public illustrations),
  * page ranges, per-page text coverage against the source handbook (lossless extraction) and
  * per-entry source alignment (entry text must come from its own pages). Rules: ./entry-checks.ts.
  * Usage: node packages/handbook/scripts/validate.ts [chunkId ...]
  *   exit 1 on errors. Coverage below threshold is reported as an error per page.
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { linkTargets } from "../src/links.ts";
 import type { HandbookChunk, HandbookEntry } from "../src/types.ts";
@@ -17,12 +17,16 @@ const COVERAGE_MIN = 0.9;
 const SKIP_PAGES = new Set([1, 573]);
 const pkg = path.resolve(import.meta.dirname, "..");
 const root = path.resolve(pkg, "../..");
+const publicDir = path.join(root, "apps/web/public");
 const only = new Set(process.argv.slice(2));
 
 const pages = readFileSync(
-  path.join(root, "apps/web/public/warcraft-rpg-10.1.0.txt"),
+  path.join(publicDir, "warcraft-rpg-10.1.0.txt"),
   "utf8",
-).split("\f");
+)
+  .trimEnd()
+  .split("\f");
+const IMAGE_SRC = /^\/wiki\/images\/[a-zA-Z]+\/[a-z0-9_]+\.avif$/;
 const KINDS = new Set([
   "rule",
   "keyword",
@@ -105,6 +109,34 @@ for (const { chunk, e } of allEntries) {
   for (const id of linkTargets(JSON.stringify(e)))
     if (!allIds.has(id)) errors.push(`${at}: link target ${id} not found`);
   for (const msg of entryIssues(e, byId)) errors.push(`${at}: ${msg}`);
+  if (e.images !== undefined) {
+    if (!Array.isArray(e.images) || e.images.length === 0) {
+      errors.push(`${at}: images must be a non-empty array`);
+    } else {
+      const seen = new Set<string>();
+      for (const image of e.images) {
+        if (typeof image?.src !== "string" || !IMAGE_SRC.test(image.src)) {
+          errors.push(`${at}: invalid illustration path`);
+          continue;
+        }
+        if (seen.has(image.src))
+          errors.push(`${at}: duplicate illustration ${image.src}`);
+        seen.add(image.src);
+        if (
+          !statSync(path.join(publicDir, image.src), {
+            throwIfNoEntry: false,
+          })?.isFile()
+        )
+          errors.push(`${at}: illustration ${image.src} not found`);
+        if (
+          !Number.isInteger(image.page) ||
+          image.page < 1 ||
+          image.page > pages.length
+        )
+          errors.push(`${at}: invalid PDF page for illustration ${image.src}`);
+      }
+    }
+  }
   const al = alignment(e, pages);
   if (al) {
     alignChecked++;

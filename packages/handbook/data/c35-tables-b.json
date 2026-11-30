@@ -8,6 +8,12 @@
       "kind": "table",
       "name": "Tabela Ewolucji",
       "page": 506,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_ewolucji.avif",
+          "page": 506
+        }
+      ],
       "text": "",
       "columns": [
         "NR",
@@ -89,6 +95,12 @@
       "kind": "rule",
       "name": "Zasady ogólne Ewolucji",
       "page": 507,
+      "images": [
+        {
+          "src": "/wiki/images/rule/ewolucja_zasady_ogolne.avif",
+          "page": 507
+        }
+      ],
       "text": "Za każdym razem, kiedy istota poddawana jest Ewolucji, musi wykonać Trudny Test na Szaleństwo.\n- Istotę można „bezpiecznie” poddać Ewolucji 3 razy. Każda kolejna zmiana doprowadzi do spadku Maksymalnego Życia o 4.\n- Jeśli przy losowaniu efektu z tej tabeli, wyrzucisz drugi raz ten sam efekt, powtórz rzut [efekty te się nie kumulują]."
     },
     {
@@ -96,6 +108,12 @@
       "kind": "creature",
       "name": "Duchowy Obrońca",
       "page": 512,
+      "images": [
+        {
+          "src": "/wiki/images/creature/duchowy_obronca.avif",
+          "page": 512
+        }
+      ],
       "text": "Szansa na trafienie (atak podstawowy): SPT + MBB\nObrażenia (atak podstawowy): 1d6+1/20 SPT\nPancerz: 3\nUM: równe UM Mnicha\nAkcja reakcji: 2\nZasięg ruchu: 3/5/8\nZasięg Szarży: 5\nZasięg Biegu: 8\nUnik: 15 + modyfikator umiejętności\nParada: 30 + modyfikator umiejętności\nWytrzymałość: 35 + modyfikator umiejętności\nKoncentracja: 30 + modyfikator umiejętności\nSpostrzegawczość: 15 + modyfikator Umiejętności\nEfekty pasywne i aktywne: Obrażenia „Szarży” zmieniają się na 1d12+1/10 SPT. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Paladyna\n3: Zwiększa Odwagę Mnicha o 10.\n5: 2 wybrane zdolności 1-wszego Kręgu Paladyna, +1 Energii\n7: Świetlista Ochrona (aktywna): Jeśli sojusznik w promieniu do 4j. od Manifestacji zostaje objęta celem pocisku lub strzału, Manifestacja może przekierować na siebie atak. Akcji tej można użyć raz na turę. Nie zużywa puli akcji reakcji Manfestacji.\n9: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n11: Wybierz 1 z poniższych: Determinacja (pasywna): kiedy Manifestacja otrzymuje obrażenia, Mnich regeneruje 1 punkt Życia i Energii. Efekt może aktywować się maksymalnie 2 razy na turę. Płaszcz Światłości (pasywna): Manifestacja i wszyscy sojusznicy w promieniu do 4j. od Manifestacji otrzymują tylko połowę obrażeń od zdolności obszarowych. [obrażenia odliczane już po redukcji przez Pancerz i Odproność na Magię].\n13: 2 wybrane zdolności 2-giego Kręgu Paladyna\n15: Wybierz 1 z poniższych: Taran Światłości (pasywna): obrażenia Szarży rosną o kolejne 1d10 obrażeń, ale koszt Kondycji tej akcji rośnie o 1. Opoka Światła (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur Pancerz Mnicha rośnie o wartość Pancerza Manifestacji, a obrażenia od ataków podst. Mnicha rosną o 1d4+1/20 SPT. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +1 Pancerza (Manifestacji), +2 Życia Mnicha\n19: 2 wybrane zdolności 1-wszego Kręgu Paladyna, 2 wybrane zdolności 2-giego Kręgu Paladyna\n21: +1 Odporności na Magię\n23: Wybierz 1 z poniższych: Światło Serca (pasywna): zwiększa skuteczność zdolności leczących wyprowadzanych przez Manifestację. Wartość przywracanych przez nie punktów Życia rośnie o 2, a szansa na ich sukces rośnie o 10. Stożek Oczyszczenia (aktywna): wystrzeliwujesz promień światła, które zadaje wszystkim wrogom w stożku d10+1/15 SPT obrażeń przebijających. Sojusznicy w stożku zostają oczyszczeni ze wszystkich neagtywnych efektów, którymi są objęci. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +1 Pancerza (Manifestacji), +2 Życia Mnicha"
     },
     {
@@ -103,6 +121,12 @@
       "kind": "creature",
       "name": "Duchowy Drapieżnik",
       "page": 513,
+      "images": [
+        {
+          "src": "/wiki/images/creature/duchowy_drapieznik.avif",
+          "page": 513
+        }
+      ],
       "text": "Szansa na trafienie (atak podstawowy): SPT + MBB\nObrażenia (atak podstawowy): 1d8+1/15 SPT\nPancerz: 2\nUM: równe UM Mnicha\nAkcja reakcji: 2\nZasięg ruchu: 3/5/8 [bonus do obrażeń szarży: +1/20 SPT]\nUnik: 30 + modyfikator umiejętności\nParada: 30 + modyfikator umiejętności\nWytrzymałość: 25 + modyfikator umiejętności\nKoncentracja: 20 + modyfikator umiejętności\nSpostrzegawczość: 25 + modyfikator Umiejętności\nEfekty pasywne i aktywne: Manifestacja może oddalić się maksymalnie 7+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 1 zdolność 1-wszego Kręgu Szamana, 1 zdolność 1-wszego Kręgu Paladyna\n3: Maskowanie (aktywna) – jeśli w promieniu 4 j. od Manifestacji nie ma żadnego wroga, może ona wejść [za koszt 1 Punktu Energii] w magiczne Ukrycie. Istoty z „Wykryciem Aury (3)” automatycznie wykrywają zamaskowaną Manifestację. Jest to akcja darmowa.\n5: 1 wybrana zdolność 1-wszego Kręgu Paladyna, 1 wybrana zdolność 2-giego Kręgu Szamana, 1 wybrana darmowa (nie wymagająca kosztu PU) zdolność z Księgi Szamana (musisz spełniać wymagania)\n7: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n9: Jeśli Manifestacja trafiła atakiem podstawowym w swojej turze (nawet jeśli został on zniweczony „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 15.\n11: Wybierz 1 z poniższych: Tarcza Błyskawic (aktywna): Manifestacja otacza się osłoną o wartości 1d6+1/10 SPT do końca kolejnej tury Mnicha. W momencie zniszczenia lub upłynięcia czasu działania tarcza uwalnia z siebie rozbłysk mocy błyskawic – natychmiastowe obrażenia prawdziwe o wartości 1d6. Można użyć raz na godzinę jako darmowej akcji pewnej o koszcie 3 Energii. Prędkość Błyskawicy (aktywna): kolejna „Szarża” Manifestacji spowoduje teleportację do celu i będzie niemożliwa do „Uniknięcia” lub „Parady”. Koszt Energii tej akcji wynosi 3, a szansa na sukces jest pewna (jednak nadal odbywa się rzut na sukces szarży). Jest to akcja darmowa.\n13: 1 wybrana zdolności 2-giego Kręgu Paladyna, 1 wybrana zdolności 2-giego Kręgu Szamana\n15: Aura Męstwa (pasywna): wszyscy sojusznicy w promieniu 4 j. od Manifestacji, jak również sama Manifestacją, stają się odporni na efekty Strachu.\n17: Jeśli Manifestacja trafiła w swojej turze dwoma atakami podstawowymi (nawet jeśli zostały one zniweczone „Paradą” lub „blokiem”), może wyprowadzić ona za darmo 1 dodatkowy atak podstawowy w ten sam cel, lecz z szansą na trafienie zmniejszoną o 30.\n19: Wybierz 1 z poniższych: +1 Odporności na magię; Opoka Błyskawic (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur obrażenia twoich ataków podstawowych rosną o 1d6+1/20 SPT. Dodatkowo w tym czasie stajesz się odporny na efekty kontroli tłumu. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n21: +1 Pancerza (Manifestacji), +1 Życia Mnicha\n23: Wybierz 1 z poniższych: Manifestacja otrzymuje zdolność „Zamieć” Maga – modyfikator obrażeń zdolności zmienia się z Inteligencji (INT) na Ducha (SPT); Manifestacja otrzymuje zdolność „Grad Pięści” Mnicha\n25: +2% szansy na trafienie krytyczne Mnicha, +1 Życia Mnicha\n\n* Kiedy Manifestacja może wybrać zdolności Szamana, nie może wybierać zdolności z Księgi Harmonii, a jedynie 4 Ksiąg Żywiołów: Powietrza, Wody, Ognia lub Ziemi."
     },
     {
@@ -110,6 +134,12 @@
       "kind": "creature",
       "name": "Duchowy Smok",
       "page": 514,
+      "images": [
+        {
+          "src": "/wiki/images/creature/duchowy_smok.avif",
+          "page": 514
+        }
+      ],
       "text": "Szansa na trafienie (atak podstawowy): SPT + MBB - 10\nObrażenia (atak podstawowy): 1d6+1/20 SPT\nPancerz: 2\nUM: równe UM Mnicha + 10\nAkcja reakcji: 2\nZasięg ruchu: 2/-/7 [nie może szarżować]\nUnik: 30 + modyfikator umiejętności\nParada: 15 + modyfikator umiejętności\nWytrzymałość: 15 + modyfikator umiejętności\nKoncentracja: 20 + modyfikator umiejętności\nSpostrzegawczość: 25 + modyfikator Umiejętności\nEfekty pasywne i aktywne: Przeliczniki obrażeń zdolności wymagające Inteligencji nie korzystają ze statystyki Mnicha, a Duchowego Smoka. Bazowa Inteligencja Manifestacji wynosi 30. Manifestacja może oddalić się maksymalnie 5+1/5 SPT jednostek od Mnicha.\nPoziom / Otrzymywane bonusy:\n1: 2 wybrane zdolności 1-wszego Kręgu Maga\n3: +2 Energii Mnicha, +1 Życia Mnicha\n5: 2 wybrane zdolności 1-wszego Kręgu Maga, +1 Energii\n7: Aura Ochrony przed Magią (pasywna): wszyscy sojusznicy w promieniu do 4 j. od Manifestacji zyskują +1 Odporności na magię. Efekt obejmuje również Manifestację.\n9: +10 Inteligencji (Manifestacji), +2 Energii Mnicha\n11: Wybierz 1 z poniższych: Wzmocnione Pociski (aktywna) – gdy rzuciłeś z sukcesem Lodowy Pocisk lub Kulę Ognia, możesz dopłacić 1 Energii, by zwiększyć zadane obrażenia o 1d4. Decyzja podejmowana przed akcjami reakcji celu. Aura Chłodu (pasywna): wszyscy wrogowie w promieniu do 4j. od Manifestacji otrzymują spowolnienie [1,1] w momencie wejścia w aurę, a także na początku każdej tury rozpoczętej w jej obszarze.\n13: 2 wybrane zdolności 2-giego Kręgu Maga\n15: Wybierz 1 z poniższych: Eteryczny Byt (pasywna): kiedy Manifestacja wykonuje akcję „Unik” rzucasz dwie kostki i wybierasz korzystniejszy wynik. Opoka Jadeitowego Płomienia (aktywna): odwołujesz swoją Manifestację. Na okres do 5 tur regeneracja Energii Mnicha na początku tury jest zwiększona o 2. Wszystkie wrogie istoty na obszarze rozbłysku wokół Ciebie muszą zdać darmowy test na „Unik” – jeśli nie zdadzą, otrzymają 1d4 prawdziwych obrażeń. Ponowne przywołanie Manifestacji przerywa ten efekt. Można użyć raz na godzinę, jako darmowej akcji.\n17: +10 Inteligencji (Manifestacji), +1 Pancerza (Manifestacji)\n19: 1 wybrana zdolność 1-wszego Kręgu Maga, 1 wybrana zdolność 2-giego Kręgu Maga\n21: Jeśli Manifestacja zada 1 zdolnością więcej niż 15 obrażeń, regenerujesz 2 punkty Energii.\n23: Wybierz 1 z poniższych: Mądrość Smoka (pasywna): Manifestacja i Mnich stają się permamentnie odporni na efekt „Wyciszenie”. Oddech Smoka (aktywna): wystrzeliwujesz promień magii, które zadaje wszystkim wrogom w stożku 1d10+5 obrażeń prawdziwych i odrzuca ich o 1d4+1 jednostek do tyłu względem Manifestacji. Akcja zajmuje 1 turę. Szansa na jej sukces wynosi 91%. Można użyć raz na 10 tur.\n25: +10 Inteligencji (Manifestacji), +2 Energii Mnicha"
     },
     {
@@ -117,6 +147,12 @@
       "kind": "supplement",
       "name": "Suplement Esencji Burzy, Ognia i Ziemi",
       "page": 515,
+      "images": [
+        {
+          "src": "/wiki/images/supplement/esencji_burzy_ognia_i_ziemi.avif",
+          "page": 515
+        }
+      ],
       "text": "Postać rozdziela się na 3 odrębne istoty – esencję Burzy, Ognia i Ziemi. Każda esencja liczy się jak oddzielna postać, korzystająca z szans, ekwipunku i bonusów dostępnych dla niepodzielonej postaci [a nie wyłącznie dla „esencji”]. Oznacza to, że czasy odnowienia zdolności poszczególnych esencji nie są dzielone, można obrać 3 esencje jako 3 osobne cele zdolności, każda z esencji atakuje czy rusza się niezależnie według swoich możliwości – wszystkimi jednak kieruje jeden, ten sam gracz.\n\nPodczas użycia zdolności „Burza, Ogień i Ziemia”, postać wybiera, która z esencji będzie esencją główną, a które 2 będą poboczną. Esencja główna pozostaje w miejscu postaci, poboczne pojawiają się w zasięgu 3 j. od niej, w wybranym przez Ciebie miejscu.\n\nNiektóre bonusy ze ścieżki dotyczą konkretnej esencji, wówczas zarówno niepodzielona postać jak i pozostałe esencje z niej nie korzystają.\n\nEsencja główna korzysta ze wszystkich Cech, bonusów i zdolności postaci. Jedyną różnicą, jest to, że wszelkie obrażenia, osłony oraz leczenie jakie wykona, zmniejszone są do połowy.\n\nEsencje poboczne posiadają bazowo 10 Życia, 4 Energii i nie mają Pancerza. Mogą wykonywać dowolne akcje m. in. ruch, atak strzał czy rzut, z wyjątkiem zdolności – dana esencja może korzystać wyłącznie ze zdolności odpowiadającej mu księgi Szamana (Burza – księga Powietrza, Ogień – księga Ognia, Ziemia – księga Ziemi). Życie i Energia podnoszą się odpowiednio o +5 i +2 co 5-ty poziom [5, 10, 15, 20, 25].\n\nUtrata przytomności dowolnej esencji nie wpływa w żaden sposób na inne esencje. Esencje poboczne jednak znikają, a ciało esencji głównej pozostaje na polu bitwy. Śmierć esencji głownej powoduje śmierć postaci.\n\nCzasy odnowienia zdolności zyskiwanych z magicznego ekwipunku są dzielone – nie jest możliwe wykorzystać zdolności aktywnej z broni 3 razy, na każdej z esencji, ale bonusy bierne obejmują wszystkie esencje. Każda esencja liczy się jako nosząca pełen ekwipunek postaci – jej wizerunek, zmieniony nieco dopasowując się do żywiołu, widnieje na każdej z esencji.\n\nEsencje poboczne nie mogą oddalić się od głównej na dystans większy niż 20 j. Jeśli dystans ten jest większy, esencja poboczna znika.\n\nJeśli obie esencje poboczne znikną lub zostaną zniszczone, postać wraca do normalnej postaci (kara do obrażeń, leczenia i osłon znika)."
     },
     {
@@ -124,6 +160,12 @@
       "kind": "table",
       "name": "Tabela Ukrycia",
       "page": 516,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_ukrycia.avif",
+          "page": 516
+        }
+      ],
       "text": "Wykonywanie akcji reakcji względem akcji ofensywnych wyprowadzanych przez Ukryty dla Ciebie cel ma karę do sukcesu o wartości -20. Odległość 4 j. od istoty sprawia, że wykonać ona może darmowy rzut na [[Spostrzegawczość|skill:spostrzegawczosc]] w celu wykrycia. Odległość 2 j. od istoty sprawia, że automatycznie zostajesz dla niej ujawniony (chyba, że między wami znajduje się przeszkoda). [[Ukrycie magiczne|skill:ukrycie]] pozwala na negację efektów wykrycia (zarówno darmowego rzutu z 4 j. jak i automatycznego wykrycia z 2 j.).",
       "columns": [
         "W ukryciu można",
@@ -179,6 +221,12 @@
       "kind": "table",
       "name": "Tabela Mocnej Głowy",
       "page": 517,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_mocnej_glowy.avif",
+          "page": 517
+        }
+      ],
       "text": "Kiedy gracz wykonuje test na skutki upicia alkoholem, wykonuje poniższy test: 1d100 – STA +/- modyfikator od Mistrza Gry, a następnie sprawdza skutki alkoholu w tabeli.",
       "columns": [
         "Wartość",
@@ -298,6 +346,12 @@
       "kind": "table",
       "name": "Tabela Darów Tytanów",
       "page": 519,
+      "images": [
+        {
+          "src": "/wiki/images/table/dary_tytanow.avif",
+          "page": 519
+        }
+      ],
       "text": "",
       "columns": [
         "Tytan",
@@ -347,6 +401,12 @@
       "name": "Tabela Widzenia w Ciemności",
       "page": 522,
       "pageEnd": 523,
+      "images": [
+        {
+          "src": "/wiki/images/table/widzenia_w_ciemnosci.avif",
+          "page": 523
+        }
+      ],
       "text": "Istoty nie widzące w ciemnościach, standardowo widzą na odległość do 5 j. w półmroku (zależnie od różnych czynników jak jasność księżyca czy świec). W całkowitej ciemności nie widzą nic. Obiekty w ciemnościach liczą się jak posiadające [[Ukrycie|skill:ukrycie]] wobec obserwatora (i dopóki nie wyjdą z ciemności, pozostają w tym stanie).",
       "columns": [
         "Rasa",
@@ -609,6 +669,12 @@
       "kind": "supplement",
       "name": "Forma Ognistej Wiwerny",
       "page": 524,
+      "images": [
+        {
+          "src": "/wiki/images/supplement/forma_ognistej_wiwerny.avif",
+          "page": 524
+        }
+      ],
       "text": "Życie: forma bazowa +4\nRuch: +1/+1/+3\nObrażenia (zwarcie): 1d10+1/15 AGY + 1/15 INT\nDodatkowy Pancerz: +3\nKoncentracja: +20%\nWytrzymałość: +10%\nUwaga: Można wykonywać jedynie zdolności typu Dzikość. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.\nDodatkowe zdolności:\n- Istota bardzo duża [3x3 j.]\n- Odporność na: „Spętanie”\n- Aura gorąca – wszystkie istoty sprzymierzone z Druidem w promieniu do 2 j., zyskują odporność na [[spętanie|keyword:spetanie]].\n- Lot – poza walką, Druid w tej formie może swobodnie latać w przestworzach. W walce, istota nie generuje ataków okazji, kiedy opuszcza strefę kontroli wroga.\n- Wzmocnienie Płomieni – podnosi obrażenia zapewniane przez Płomienne Formy do 3 punktów."
     },
     {
@@ -623,6 +689,12 @@
       "kind": "creature",
       "name": "Nowonarodzony Murlok",
       "page": 524,
+      "images": [
+        {
+          "src": "/wiki/images/creature/nowonarodzony_murlok.avif",
+          "page": 524
+        }
+      ],
       "text": "Życie: 10 [istota mała]\nPancerz: 1\nZasięg Ruchu: 3/5/8 [bonus do obrażeń [[Szarży|rule:szarza]]: +1]\nSzansa na kryt: 14%\nReakcje: Unik 32%, Parada 20%, Konc. 19%, Spost. 14%, Ukryc. 30%, Odwaga 32%\nUnik (1), Ukrycie (1), Pływanie (3)\n„Jak Murlok w wodzie” – Zwiększa zasięg ruchu w wodzie o +1/+1/+3. Murlok może swobodnie oddychać pod wodą, tak samo jak na lądzie.\nAtak podstawowy (szturchnięcie): 1d6+1 obrażeń (28%)\nStrzał podstawowy (rzut kamyczkiem): 1d4+1 obrażeń (28%)\n„Śluz” – kiedy Murlok otrzymuje obrażenia [nie w czasie], istoty wokół niego zostają [[spowolnione|keyword:spowolnienie_x_y]] [1,1]. Efekt ten nie kumuluje się.\nCzarujące dziecko – kiedy Nowonarodzony Murlok znajduje się przy swoim rodzicu, kiedy ten wykonuje testy na „Blefowanie”, lub inny z sojuszników wykonuje test w obecności i nowonarodzonego i Murloka rodzica (Rodzic pomaga podczas rozmów), Nowonarodzony zapewnia bonus +10 do szansy na sukces tego rzutu.",
       "stats": {
         "WS": "18",
@@ -693,6 +765,12 @@
       "kind": "table",
       "name": "Tabela Wzmocnień",
       "page": 525,
+      "images": [
+        {
+          "src": "/wiki/images/table/wzmocnienia_kleryka_kuzni.avif",
+          "page": 528
+        }
+      ],
       "text": "",
       "columns": [
         "Poziom",
@@ -1127,6 +1205,12 @@
       "kind": "table",
       "name": "Glify",
       "page": 529,
+      "images": [
+        {
+          "src": "/wiki/images/table/glify_magicznego_ostrza.avif",
+          "page": 529
+        }
+      ],
       "text": "SUPLEMENT MAGICZNEGO OSTRZA",
       "columns": [
         "Nazwa",
@@ -1178,6 +1262,12 @@
       "kind": "table",
       "name": "Tabela Inflacji",
       "page": 530,
+      "images": [
+        {
+          "src": "/wiki/images/table/inflacji.avif",
+          "page": 530
+        }
+      ],
       "text": "Wartość wygenerowanyc monet.",
       "columns": [
         "Poziom postaci",
@@ -1277,6 +1367,12 @@
       "kind": "table",
       "name": "Tabela Siedmiu Głów",
       "page": 508,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_siedmiu_glow.avif",
+          "page": 508
+        }
+      ],
       "columns": [
         "RZUT",
         "EFEKT"
@@ -1325,6 +1421,12 @@
       "kind": "table",
       "name": "Tabela Wszechogarniającej Mocy",
       "page": 509,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_wszechogarniajacej_mocy.avif",
+          "page": 509
+        }
+      ],
       "columns": [
         "RZUT",
         "EFEKT"
@@ -1385,6 +1487,12 @@
       "kind": "table",
       "name": "Tabela Magii Rytualnej",
       "page": 510,
+      "images": [
+        {
+          "src": "/wiki/images/table/tabela_magii_rytualnej.avif",
+          "page": 510
+        }
+      ],
       "columns": [
         "Nazwa Rytuału",
         "Opis"
@@ -1441,6 +1549,12 @@
       "kind": "supplement",
       "name": "Suplement Duchowych Manifestacji",
       "page": 511,
+      "images": [
+        {
+          "src": "/wiki/images/supplement/duchowych_manifestacji.avif",
+          "page": 511
+        }
+      ],
       "text": "Manifestacja i Mnich mają wspólną Pulę Energii, Życia, Kondycji, Punktów Przygotowania i Punktów Przeznaczenia.\n\nKiedy Manifestacja otrzyma obrażenia, są one redukowane przez jej [[Pancerz|keyword:pancerz]] i/lub [[Odporność na magię|keyword:odpornosc_na_magie]]. Następnie są one przekazywane Mnichowi poprzez ich połączenie jako [[obrażenia prawdziwe|keyword:prawdziwe]] (nie liczą się jako obrażenia własne).\n\nJeśli Manifestacja objęta jest [[osłoną|keyword:oslona]], nie jest objęty nią Mnich. Jeśli Mnich objęty jest osłoną, przyjmie ona obrażenia przekazywane przez Manifestację.\n\nManifestacja nie może wejść w [[Ukrycie|skill:ukrycie]] niemagiczne.\n\nEwentualne testy na umiejętności podstawowe są liczone z Ducha Mnicha + odpowiedni modyfikator.\n\nManifestacja nie może mówić.\n\nManifestacja może oddalić się od Mnicha na określony dystans (właściwy dla konkretnego typu Manifestacji). Jeśli dystans dzielący Mnicha od Manifestacji jest większy, Manifestacja znika.\n\nUtrata przytomności Mnicha powoduje dematerializację Manifestacji."
     },
     {
@@ -1448,6 +1562,12 @@
       "kind": "table",
       "name": "Tabela Metamorfoz",
       "page": 520,
+      "images": [
+        {
+          "src": "/wiki/images/table/metamorfoz.avif",
+          "page": 520
+        }
+      ],
       "columns": [
         "Metamorfoza",
         "Efekt"
@@ -1706,6 +1826,12 @@
       "kind": "creature",
       "name": "Forma Drzewca",
       "page": 524,
+      "images": [
+        {
+          "src": "/wiki/images/creature/forma_drzewca_forma_drzewca.avif",
+          "page": 524
+        }
+      ],
       "parentId": "supplement:forma_drzewca",
       "text": "Uwaga: Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
       "stats": {

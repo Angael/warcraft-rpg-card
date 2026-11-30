@@ -8,6 +8,12 @@
       "kind": "abilitySchool",
       "name": "Strzelectwo",
       "page": 272,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/strzelectwo.avif",
+          "page": 272
+        }
+      ],
       "parentId": "class:lowca",
       "text": "",
       "classId": "class:lowca"
@@ -811,6 +817,12 @@
       "kind": "abilitySchool",
       "name": "Zabójstwo",
       "page": 282,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/zabojstwo.avif",
+          "page": 282
+        }
+      ],
       "parentId": "class:lotr",
       "text": "",
       "classId": "class:lotr"

@@ -8,6 +8,16 @@
       "kind": "classPath",
       "name": "Gnomia Inżynieria",
       "page": 173,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/majster_gnomia_inzynieria.avif",
+          "page": 173
+        },
+        {
+          "src": "/wiki/images/classPath/majster_gnomia_inzynieria_02.avif",
+          "page": 173
+        }
+      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster"
@@ -214,6 +224,16 @@
       "kind": "classPath",
       "name": "Goblińska Inżynieria",
       "page": 174,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/majster_goblinska_inzynieria.avif",
+          "page": 174
+        },
+        {
+          "src": "/wiki/images/classPath/majster_goblinska_inzynieria_02.avif",
+          "page": 174
+        }
+      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster"
@@ -409,6 +429,20 @@
       "kind": "classPath",
       "name": "Krasnoludzka Inżynieria",
       "page": 175,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/majster_krasnoludzka_inzynieria.avif",
+          "page": 175
+        },
+        {
+          "src": "/wiki/images/classPath/majster_krasnoludzka_inzynieria_02.avif",
+          "page": 175
+        },
+        {
+          "src": "/wiki/images/classPath/majster_krasnoludzka_inzynieria_03.avif",
+          "page": 175
+        }
+      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster"
@@ -614,6 +648,16 @@
       "kind": "classPath",
       "name": "Inżynieria Draenei",
       "page": 176,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_draenei.avif",
+          "page": 176
+        },
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_draenei_02.avif",
+          "page": 176
+        }
+      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster"
@@ -823,6 +867,16 @@
       "kind": "classPath",
       "name": "Inżynieria Plagi",
       "page": 177,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_plagi.avif",
+          "page": 177
+        },
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_plagi_02.avif",
+          "page": 177
+        }
+      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster"
@@ -1066,6 +1120,20 @@
       "kind": "classPath",
       "name": "Inżynieria Płonącego Legionu",
       "page": 178,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_plonacego_legionu.avif",
+          "page": 178
+        },
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_plonacego_legionu_02.avif",
+          "page": 178
+        },
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_plonacego_legionu_03.avif",
+          "page": 178
+        }
+      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster"
@@ -1253,6 +1321,16 @@
       "kind": "classPath",
       "name": "Tytaniczna Inżynieria",
       "page": 179,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/majster_tytaniczna_inzynieria.avif",
+          "page": 179
+        },
+        {
+          "src": "/wiki/images/classPath/majster_tytaniczna_inzynieria_02.avif",
+          "page": 179
+        }
+      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster"
@@ -1448,6 +1526,20 @@
       "kind": "classPath",
       "name": "Inżynieria Mogu",
       "page": 180,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_mogu.avif",
+          "page": 180
+        },
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_mogu_02.avif",
+          "page": 180
+        },
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_mogu_03.avif",
+          "page": 180
+        }
+      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster"
@@ -1645,6 +1737,20 @@
       "kind": "classPath",
       "name": "Inżynieria Saperska",
       "page": 181,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_saperska.avif",
+          "page": 181
+        },
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_saperska_02.avif",
+          "page": 181
+        },
+        {
+          "src": "/wiki/images/classPath/majster_inzynieria_saperska_03.avif",
+          "page": 181
+        }
+      ],
       "parentId": "class:majster",
       "text": "",
       "classId": "class:majster"

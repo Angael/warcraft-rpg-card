@@ -8,6 +8,16 @@
       "kind": "classPath",
       "name": "Mag Dalaranu",
       "page": 160,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_mag_dalaranu.avif",
+          "page": 160
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_dalaranu_02.avif",
+          "page": 160
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -206,6 +216,32 @@
       "kind": "classPath",
       "name": "Mag Starszej Drogi",
       "page": 161,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi.avif",
+          "page": 161
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_02.avif",
+          "page": 161
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_03.avif",
+          "page": 161
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_04.avif",
+          "page": 162
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_05.avif",
+          "page": 162
+        },
+        {
+          "src": "/wiki/images/classPath/mag_mag_starszej_drogi_06.avif",
+          "page": 162
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -413,6 +449,16 @@
       "kind": "classPath",
       "name": "Akolita Kultu Potępionych",
       "page": 163,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_akolita_kultu_potepionych.avif",
+          "page": 163
+        },
+        {
+          "src": "/wiki/images/classPath/mag_akolita_kultu_potepionych_02.avif",
+          "page": 163
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -619,6 +665,16 @@
       "kind": "classPath",
       "name": "Spaczony Mag",
       "page": 164,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_spaczony_mag.avif",
+          "page": 164
+        },
+        {
+          "src": "/wiki/images/classPath/mag_spaczony_mag_02.avif",
+          "page": 164
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -821,6 +877,16 @@
       "kind": "classPath",
       "name": "Dziedzic Tytanów",
       "page": 165,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_dziedzic_tytanow.avif",
+          "page": 165
+        },
+        {
+          "src": "/wiki/images/classPath/mag_dziedzic_tytanow_02.avif",
+          "page": 165
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1062,6 +1128,16 @@
       "kind": "classPath",
       "name": "Magiczne Ostrze",
       "page": 166,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_magiczne_ostrze.avif",
+          "page": 166
+        },
+        {
+          "src": "/wiki/images/classPath/mag_magiczne_ostrze_02.avif",
+          "page": 166
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1254,6 +1330,16 @@
       "kind": "classPath",
       "name": "Alchemik",
       "page": 167,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_alchemik.avif",
+          "page": 167
+        },
+        {
+          "src": "/wiki/images/classPath/mag_alchemik_02.avif",
+          "page": 167
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1497,6 +1583,20 @@
       "kind": "classPath",
       "name": "Technomag",
       "page": 168,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_technomag.avif",
+          "page": 168
+        },
+        {
+          "src": "/wiki/images/classPath/mag_technomag_02.avif",
+          "page": 168
+        },
+        {
+          "src": "/wiki/images/classPath/mag_technomag_03.avif",
+          "page": 168
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1698,6 +1798,20 @@
       "kind": "classPath",
       "name": "Arkaniczny Animator",
       "page": 169,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_arkaniczny_animator.avif",
+          "page": 169
+        },
+        {
+          "src": "/wiki/images/classPath/mag_arkaniczny_animator_02.avif",
+          "page": 169
+        },
+        {
+          "src": "/wiki/images/classPath/mag_arkaniczny_animator_03.avif",
+          "page": 169
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -1856,6 +1970,16 @@
       "kind": "classPath",
       "name": "Zaklinacz Bojowy",
       "page": 170,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_zaklinacz_bojowy.avif",
+          "page": 170
+        },
+        {
+          "src": "/wiki/images/classPath/mag_zaklinacz_bojowy_02.avif",
+          "page": 170
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -2112,6 +2236,16 @@
       "kind": "classPath",
       "name": "Piromanta",
       "page": 171,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_piromanta.avif",
+          "page": 171
+        },
+        {
+          "src": "/wiki/images/classPath/mag_piromanta_02.avif",
+          "page": 171
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"
@@ -2315,6 +2449,20 @@
       "kind": "classPath",
       "name": "Wędrujący w czasie",
       "page": 172,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mag_wedrujacy_w_czasie.avif",
+          "page": 172
+        },
+        {
+          "src": "/wiki/images/classPath/mag_wedrujacy_w_czasie_02.avif",
+          "page": 172
+        },
+        {
+          "src": "/wiki/images/classPath/mag_wedrujacy_w_czasie_03.avif",
+          "page": 172
+        }
+      ],
       "parentId": "class:mag",
       "text": "",
       "classId": "class:mag"

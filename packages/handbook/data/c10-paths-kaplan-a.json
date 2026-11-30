@@ -8,6 +8,20 @@
       "kind": "classPath",
       "name": "Wyznawca Świętego Światła",
       "page": 101,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/kaplan_wyznawca_swietego_swiatla.avif",
+          "page": 101
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_wyznawca_swietego_swiatla_02.avif",
+          "page": 101
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_wyznawca_swietego_swiatla_03.avif",
+          "page": 101
+        }
+      ],
       "parentId": "class:kaplan",
       "text": "",
       "classId": "class:kaplan"
@@ -217,6 +231,20 @@
       "kind": "classPath",
       "name": "Kultysta Przedwiecznych Bogów",
       "page": 102,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/kaplan_kultysta_przedwiecznych_bogow.avif",
+          "page": 102
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_kultysta_przedwiecznych_bogow_02.avif",
+          "page": 102
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_kultysta_przedwiecznych_bogow_03.avif",
+          "page": 102
+        }
+      ],
       "parentId": "class:kaplan",
       "text": "",
       "classId": "class:kaplan"
@@ -414,6 +442,16 @@
       "kind": "classPath",
       "name": "Kapłan Tytanów",
       "page": 103,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/kaplan_kaplan_tytanow.avif",
+          "page": 103
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_kaplan_tytanow_02.avif",
+          "page": 103
+        }
+      ],
       "parentId": "class:kaplan",
       "text": "",
       "classId": "class:kaplan"
@@ -648,6 +686,20 @@
       "kind": "classPath",
       "name": "Kapłan Dzikich Bogów",
       "page": 104,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/kaplan_kaplan_dzikich_bogow.avif",
+          "page": 104
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_kaplan_dzikich_bogow_02.avif",
+          "page": 104
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_kaplan_dzikich_bogow_03.avif",
+          "page": 104
+        }
+      ],
       "parentId": "class:kaplan",
       "text": "",
       "classId": "class:kaplan"
@@ -838,6 +890,20 @@
       "kind": "classPath",
       "name": "Krwawy Apostoł",
       "page": 105,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/kaplan_krwawy_apostol.avif",
+          "page": 105
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_krwawy_apostol_02.avif",
+          "page": 105
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_krwawy_apostol_03.avif",
+          "page": 105
+        }
+      ],
       "parentId": "class:kaplan",
       "text": "",
       "classId": "class:kaplan"
@@ -1009,6 +1075,16 @@
       "kind": "classPath",
       "name": "Zawierzony Smokom",
       "page": 106,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/kaplan_zawierzony_smokom.avif",
+          "page": 106
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_zawierzony_smokom_02.avif",
+          "page": 106
+        }
+      ],
       "parentId": "class:kaplan",
       "text": "",
       "classId": "class:kaplan"
@@ -1221,6 +1297,16 @@
       "kind": "classPath",
       "name": "Łowca Cieni",
       "page": 107,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/kaplan_lowca_cieni.avif",
+          "page": 107
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_lowca_cieni_02.avif",
+          "page": 107
+        }
+      ],
       "parentId": "class:kaplan",
       "text": "",
       "classId": "class:kaplan"
@@ -1402,6 +1488,16 @@
       "kind": "classPath",
       "name": "Prorok",
       "page": 108,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/kaplan_prorok.avif",
+          "page": 108
+        },
+        {
+          "src": "/wiki/images/classPath/kaplan_prorok_02.avif",
+          "page": 108
+        }
+      ],
       "parentId": "class:kaplan",
       "text": "",
       "classId": "class:kaplan"

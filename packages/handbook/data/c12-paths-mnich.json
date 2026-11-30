@@ -8,6 +8,16 @@
       "kind": "classPath",
       "name": "Droga Duszy",
       "page": 117,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_duszy.avif",
+          "page": 117
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_duszy_02.avif",
+          "page": 117
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"
@@ -219,6 +229,20 @@
       "kind": "classPath",
       "name": "Droga Ostrza",
       "page": 118,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_ostrza.avif",
+          "page": 118
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_ostrza_02.avif",
+          "page": 118
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_ostrza_03.avif",
+          "page": 118
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"
@@ -417,6 +441,16 @@
       "kind": "classPath",
       "name": "Droga Równowagi",
       "page": 119,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_rownowagi.avif",
+          "page": 119
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_rownowagi_02.avif",
+          "page": 119
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"
@@ -690,6 +724,20 @@
       "kind": "classPath",
       "name": "Droga Cieni",
       "page": 120,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_cieni.avif",
+          "page": 120
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_cieni_02.avif",
+          "page": 120
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_cieni_03.avif",
+          "page": 120
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"
@@ -902,6 +950,16 @@
       "kind": "classPath",
       "name": "Droga Niebian",
       "page": 121,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_niebian.avif",
+          "page": 121
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_niebian_02.avif",
+          "page": 121
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"
@@ -1093,6 +1151,20 @@
       "kind": "classPath",
       "name": "Droga Pięści",
       "page": 122,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_piesci.avif",
+          "page": 122
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_piesci_02.avif",
+          "page": 122
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_piesci_03.avif",
+          "page": 122
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"
@@ -1315,6 +1387,16 @@
       "kind": "classPath",
       "name": "Droga Ziół",
       "page": 123,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_ziol.avif",
+          "page": 123
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_ziol_02.avif",
+          "page": 123
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"
@@ -1526,6 +1608,16 @@
       "kind": "classPath",
       "name": "Droga Pokoju",
       "page": 124,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_pokoju.avif",
+          "page": 124
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_pokoju_02.avif",
+          "page": 124
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"
@@ -1738,6 +1830,16 @@
       "kind": "classPath",
       "name": "Droga Burzy, Ziemi i Ognia",
       "page": 125,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_burzy_ziemi_i_ognia.avif",
+          "page": 125
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_burzy_ziemi_i_ognia_02.avif",
+          "page": 125
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"
@@ -2007,6 +2109,16 @@
       "kind": "classPath",
       "name": "Droga Płomienia",
       "page": 126,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/mnich_droga_plomienia.avif",
+          "page": 126
+        },
+        {
+          "src": "/wiki/images/classPath/mnich_droga_plomienia_02.avif",
+          "page": 126
+        }
+      ],
       "parentId": "class:mnich",
       "text": "",
       "classId": "class:mnich"

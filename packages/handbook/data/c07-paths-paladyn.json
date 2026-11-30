@@ -8,6 +8,32 @@
       "kind": "classPath",
       "name": "Rycerz Srebrnej Dłoni",
       "page": 71,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni.avif",
+          "page": 71
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_02.avif",
+          "page": 71
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_03.avif",
+          "page": 71
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_04.avif",
+          "page": 71
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_05.avif",
+          "page": 72
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_rycerz_srebrnej_dloni_06.avif",
+          "page": 72
+        }
+      ],
       "parentId": "class:paladyn",
       "text": "",
       "classId": "class:paladyn"
@@ -230,6 +256,16 @@
       "kind": "classPath",
       "name": "Łamacz Zaklęć",
       "page": 73,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/paladyn_lamacz_zaklec.avif",
+          "page": 73
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_lamacz_zaklec_02.avif",
+          "page": 73
+        }
+      ],
       "parentId": "class:paladyn",
       "text": "",
       "classId": "class:paladyn"
@@ -441,6 +477,20 @@
       "kind": "classPath",
       "name": "Kleryk Kuźni",
       "page": 74,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/paladyn_kleryk_kuzni.avif",
+          "page": 74
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_kleryk_kuzni_02.avif",
+          "page": 74
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_kleryk_kuzni_03.avif",
+          "page": 74
+        }
+      ],
       "parentId": "class:paladyn",
       "text": "",
       "classId": "class:paladyn"
@@ -634,6 +684,24 @@
       "kind": "classPath",
       "name": "Słońcowierca",
       "page": 75,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/paladyn_sloncowierca.avif",
+          "page": 75
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_sloncowierca_02.avif",
+          "page": 75
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_sloncowierca_03.avif",
+          "page": 75
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_sloncowierca_04.avif",
+          "page": 75
+        }
+      ],
       "parentId": "class:paladyn",
       "text": "",
       "classId": "class:paladyn"
@@ -806,6 +874,16 @@
       "kind": "classPath",
       "name": "Obrońca",
       "page": 76,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/paladyn_obronca.avif",
+          "page": 76
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_obronca_02.avif",
+          "page": 76
+        }
+      ],
       "parentId": "class:paladyn",
       "text": "",
       "classId": "class:paladyn"
@@ -1008,6 +1086,16 @@
       "kind": "classPath",
       "name": "Smoczy Czempion",
       "page": 77,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/paladyn_smoczy_czempion.avif",
+          "page": 77
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_smoczy_czempion_02.avif",
+          "page": 77
+        }
+      ],
       "parentId": "class:paladyn",
       "text": "",
       "classId": "class:paladyn"
@@ -1206,6 +1294,20 @@
       "kind": "classPath",
       "name": "Rycerz Śmierci",
       "page": 78,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/paladyn_rycerz_smierci.avif",
+          "page": 78
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_rycerz_smierci_02.avif",
+          "page": 78
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_rycerz_smierci_03.avif",
+          "page": 405
+        }
+      ],
       "parentId": "class:paladyn",
       "text": "Rycerz Śmierci to upadły Paladyn, który porzuca łaskę Światłości i wkracza na drogę mroku. Ścieżkę Rycerza Śmierci można wybrać przy tworzeniu postaci (wtedy postać zaczyna od razu na poziomie trzecim). Dodatkowo istnieje możliwość by Paladyn podążający inną ścieżką sprzedał swoją Duszę jakiejś potężnej istocie związanej ze Śmiercią (np. by ta wybawiła go od niechybnej zagłady z rąk wrogów). W takim przypadku, wszystkie bonusy zapewniane przez poprzednią Ścieżkę Paladyna znikają i otrzymuje nowe premie ze Ścieżki poniżej.",
       "classId": "class:paladyn"
@@ -1408,6 +1510,20 @@
       "kind": "classPath",
       "name": "Tarczownik",
       "page": 79,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/paladyn_tarczownik.avif",
+          "page": 79
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_tarczownik_02.avif",
+          "page": 79
+        },
+        {
+          "src": "/wiki/images/classPath/paladyn_tarczownik_03.avif",
+          "page": 79
+        }
+      ],
       "parentId": "class:paladyn",
       "text": "",
       "classId": "class:paladyn"

@@ -8,6 +8,12 @@
       "kind": "abilitySchool",
       "name": "Harmonia Żywiołów",
       "page": 330,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/harmonia_zywiolow.avif",
+          "page": 330
+        }
+      ],
       "parentId": "class:szaman",
       "text": "",
       "classId": "class:szaman"

@@ -8,6 +8,16 @@
       "kind": "classPath",
       "name": "Czarnoksiężnik Czarnego Żniwa",
       "page": 150,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_czarnoksieznik_czarnego_zniwa.avif",
+          "page": 150
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_czarnoksieznik_czarnego_zniwa_02.avif",
+          "page": 150
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"
@@ -235,6 +245,24 @@
       "kind": "classPath",
       "name": "Łowca Demonów",
       "page": 151,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_lowca_demonow.avif",
+          "page": 151
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_lowca_demonow_02.avif",
+          "page": 151
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_lowca_demonow_03.avif",
+          "page": 151
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_lowca_demonow_04.avif",
+          "page": 414
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"
@@ -462,6 +490,20 @@
       "kind": "classPath",
       "name": "Imp-onujący Czarownik",
       "page": 152,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_imp_onujacy_czarownik.avif",
+          "page": 152
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_imp_onujacy_czarownik_02.avif",
+          "page": 152
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_imp_onujacy_czarownik_03.avif",
+          "page": 152
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"
@@ -625,6 +667,20 @@
       "kind": "classPath",
       "name": "Służebnik Legionu",
       "page": 153,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_sluzebnik_legionu.avif",
+          "page": 153
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_sluzebnik_legionu_02.avif",
+          "page": 153
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_sluzebnik_legionu_03.avif",
+          "page": 153
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"
@@ -751,6 +807,24 @@
       "kind": "classPath",
       "name": "Nekrolita",
       "page": 154,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_nekrolita.avif",
+          "page": 154
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_nekrolita_02.avif",
+          "page": 154
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_nekrolita_03.avif",
+          "page": 155
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_nekrolita_04.avif",
+          "page": 155
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"
@@ -985,6 +1059,16 @@
       "kind": "classPath",
       "name": "Prawnik z Piekła Rodem",
       "page": 156,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_prawnik_z_piekla_rodem.avif",
+          "page": 156
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_prawnik_z_piekla_rodem_02.avif",
+          "page": 156
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"
@@ -1207,6 +1291,20 @@
       "kind": "classPath",
       "name": "Czarownik Pustki",
       "page": 157,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_czarownik_pustki.avif",
+          "page": 157
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_czarownik_pustki_02.avif",
+          "page": 157
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_czarownik_pustki_03.avif",
+          "page": 157
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"
@@ -1408,6 +1506,20 @@
       "kind": "classPath",
       "name": "Łamacz Umysłów",
       "page": 158,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_lamacz_umyslow.avif",
+          "page": 158
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_lamacz_umyslow_02.avif",
+          "page": 158
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_lamacz_umyslow_03.avif",
+          "page": 158
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"
@@ -1600,6 +1712,16 @@
       "kind": "classPath",
       "name": "Plugawiciel Krwi",
       "page": 159,
+      "images": [
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_plugawiciel_krwi.avif",
+          "page": 159
+        },
+        {
+          "src": "/wiki/images/classPath/czarnoksieznik_plugawiciel_krwi_02.avif",
+          "page": 159
+        }
+      ],
       "parentId": "class:czarnoksieznik",
       "text": "",
       "classId": "class:czarnoksieznik"

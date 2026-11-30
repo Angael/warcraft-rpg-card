@@ -8,6 +8,12 @@
       "kind": "supplement",
       "name": "Księgi zaawansowane",
       "page": 399,
+      "images": [
+        {
+          "src": "/wiki/images/supplement/ksiegi_zaawansowane.avif",
+          "page": 399
+        }
+      ],
       "text": "Dostęp do poniższych ksiąg jest bazowo ograniczony dla większości klas – należy go najpierw otrzymać z konkretnego bonusu (np. ze ścieżki bądź z rozwiniętej Umiejętności Podstawowej).\n\nCzarna Księga Śmierci Księga Magii Chaosu Księga Tajemnic Alchemicznych Księga Kucharska Księga Kosmosu Wielka Księga Grzybów Księga Zaklinania Księga Tarczownika Księga Pojedynków Księga Dominacji Zakazana Księga Nekromancji Księga Krwi Księga Inskrypcji Księga Paktów Księga Moczarów Księga Zmierzchu Księga Technologii Księga Harpunnika Księga Manewrów Jeździeckich"
     },
     {
@@ -15,6 +21,12 @@
       "kind": "abilitySchool",
       "name": "Czarna Księga Śmierci",
       "page": 400,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/czarna_ksiega_smierci.avif",
+          "page": 400
+        }
+      ],
       "text": ""
     },
     {
@@ -349,6 +361,16 @@
       "kind": "abilitySchool",
       "name": "Zakazana Księga Nekromancji",
       "page": 406,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/zakazana_ksiega_nekromancji.avif",
+          "page": 406
+        },
+        {
+          "src": "/wiki/images/abilitySchool/zakazana_ksiega_nekromancji_02.avif",
+          "page": 409
+        }
+      ],
       "text": ""
     },
     {
@@ -642,6 +664,12 @@
       "kind": "abilitySchool",
       "name": "Księga Magii Chaosu",
       "page": 410,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_magii_chaosu.avif",
+          "page": 410
+        }
+      ],
       "text": ""
     },
     {
@@ -927,6 +955,16 @@
       "kind": "abilitySchool",
       "name": "Księga Krwi",
       "page": 415,
+      "images": [
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_krwi.avif",
+          "page": 415
+        },
+        {
+          "src": "/wiki/images/abilitySchool/ksiega_krwi_02.avif",
+          "page": 419
+        }
+      ],
       "text": ""
     },
     {
