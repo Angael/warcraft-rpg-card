@@ -1,5 +1,6 @@
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import {
+  calculateChargeDamageBonus,
   calculateCriticalHitChance,
   calculateShotRange,
   calculateThrownWeaponRange,
@@ -7,7 +8,10 @@ import {
   getCriticalDamageMultiplier,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { getSkillRankByName } from "@/lib/skillReferenceData";
+import {
+  getSkillRankByKey,
+  getSkillRankByName,
+} from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 /**
  * Why: centralize battle attack math and universal attack reminders outside the weapon loadout tile.
@@ -46,8 +50,6 @@ const TARGET_SIZE_MODIFIERS = [
   { label: "Duży", value: "+5" },
   { label: "Bardzo duży", value: "+10" },
 ] as const;
-
-const floorTenths = (value: number): number => Math.floor(value * 10) / 10;
 
 const formatMetric = (value: number): string =>
   Number.isInteger(value) ? String(value) : value.toFixed(1);
@@ -153,7 +155,10 @@ export function AttackTile() {
   );
 
   const improvisedHitChance = Math.floor(ws + mbbRank * 10 - 10);
-  const chargeDamageBonus = floorTenths(agy / 20);
+  const chargeDamageBonus = calculateChargeDamageBonus(
+    agy,
+    getSkillRankByKey(character.skills, "atletyka"),
+  );
   const shotRange = calculateShotRange(per);
   const throwRange = calculateThrownWeaponRange(str);
   const criticalHitChance = calculateCriticalHitChance(per);

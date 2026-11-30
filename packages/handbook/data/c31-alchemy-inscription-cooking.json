@@ -29,7 +29,10 @@
       "kind": "abilitySchool",
       "name": "Księga Inskrypcji — Kręgi II–III",
       "page": 430,
-      "text": "KRĄG II\n\n### Krąg III\n\n[dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego]"
+      "text": "",
+      "circleNotes": {
+        "3": "Dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego."
+      }
     },
     {
       "id": "rule:zasady_ogolne_ksiega_kucharska",
@@ -86,6 +89,10 @@
         "składniki",
         "przyprawy",
         "potrawy"
+      ],
+      "puCost": 0,
+      "requirements": [
+        "zdolność „[[Podstawy Kuchni|ability:ksiega_kucharska:podstawy_kuchni]]”"
       ]
     },
     {

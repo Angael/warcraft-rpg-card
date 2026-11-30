@@ -5,10 +5,20 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import type { HandbookEntry } from "../src/types.ts";
-import { alignment, entryIssues } from "./entry-checks.ts";
+import {
+  alignment,
+  endsInsideBracket,
+  entryIssues,
+  misleadingLinks,
+  numberTokens,
+  siblingDuplicates,
+  splitSentenceNames,
+} from "./entry-checks.ts";
 
 const E = (x: Record<string, unknown>) =>
   ({ name: "X", page: 1, text: "", ...x }) as unknown as HandbookEntry;
@@ -231,6 +241,128 @@ test("alignment flags text that is not on the claimed page", () => {
   );
 });
 
+test("structure: stat-block fragments and continuation halves", () => {
+  const creature = E({ id: "creature:a", kind: "creature" });
+  const statRow = E({
+    id: "table:cechy_a",
+    kind: "table",
+    parentId: "creature:a",
+    columns: ["WS", "BS", "STR", "AGY", "STA", "PER", "INT", "SPT", "CHA"],
+    rows: [["20 + 1/3 CHA", "1", "2", "3", "4", "5", "6", "7", "8"]],
+  });
+  assert.deepEqual(
+    entryIssues(statRow, idx([creature, statRow])).map((m) =>
+      m.slice(0, m.indexOf(":")),
+    ),
+    ["struct-statblock-table"],
+  );
+  assert.deepEqual(
+    rules(
+      E({
+        id: "table:x",
+        kind: "table",
+        name: "Tabela ulepszeń – ciąg dalszy",
+        columns: ["L.p.", "Ulepszenie"],
+        rows: [["10", "a"]],
+      }),
+    ),
+    ["struct-continuation"],
+  );
+  assert.deepEqual(
+    rules(
+      E({
+        id: "table:y",
+        kind: "table",
+        name: "Bronie",
+        columns: ["Nazwa", "Obrażenia"],
+        rows: [["Miecz", "1d8"]],
+      }),
+    ),
+    [],
+  );
+});
+
+test("structure: names that are activation markers, sentence starts or descriptions", () => {
+  const creature = (name: string, text: string, activation?: string) =>
+    rules(
+      E({
+        id: "creature:b",
+        kind: "creature",
+        actions: [{ name, text, ...(activation ? { activation } : {}) }],
+      }),
+    );
+  assert.deepEqual(creature("Masywny (pasywna)", "opis."), [
+    "struct-activation-in-name",
+  ]);
+  assert.deepEqual(creature("Masywny", "opis.", "pasywna"), []);
+  assert.deepEqual(
+    creature("Grell utrzymuje się", "Grell utrzymuje się 2 tury."),
+    ["struct-truncated-name"],
+  );
+  assert.deepEqual(creature("Cecha", "Grell utrzymuje się 2 tury."), []);
+  // A one-word name the text opens with is a real name ("Pirowybuch to najpotężniejszy…").
+  assert.deepEqual(
+    rules(
+      E({
+        id: "ability:p",
+        kind: "ability",
+        name: "Pirowybuch",
+        text: "Pirowybuch to najpotężniejszy pocisk.",
+      }),
+    ),
+    [],
+  );
+  assert.deepEqual(
+    rules(
+      E({
+        id: "pathOption:z",
+        kind: "pathOption",
+        name: "Nova Pustki i Zepsucia –wywołujesz wybuch",
+        text: "x",
+      }),
+    ).filter((r) => r.startsWith("struct")),
+    ["struct-name-description"],
+  );
+});
+
+test("structure: sentence split between name and text at a line break", () => {
+  const pages = [
+    "Otrzymujesz zdolność „Trucizny na Bronie” z\nksięgi Zabójstwa Łotra. Cwany Osobnik – jeśli twoja reputacja",
+  ];
+  const opt = (name: string, text: string) =>
+    splitSentenceNames(
+      E({ id: "pathOption:t", kind: "pathOption", name, text }),
+      pages,
+    );
+  assert.equal(
+    opt(
+      "Otrzymujesz zdolność „Trucizny na Bronie” z",
+      "księgi Zabójstwa Łotra.",
+    ).length,
+    1,
+  );
+  assert.deepEqual(opt("Cwany Osobnik", "jeśli twoja reputacja"), []);
+});
+
+test("structure: same-named siblings under one parent", () => {
+  const tier = (id: string, parentId: string) =>
+    E({ id, kind: "talentTier", name: "Poziom 5", parentId });
+  assert.equal(
+    siblingDuplicates([
+      tier("talentTier:paladyn:5", "class:paladyn"),
+      tier("talentTier:paladyn:5_2", "class:paladyn"),
+    ]).length,
+    1,
+  );
+  assert.deepEqual(
+    siblingDuplicates([
+      tier("talentTier:paladyn:5", "class:paladyn"),
+      tier("talentTier:paladyn:5_2", "classPath:paladyn:tarczownik"),
+    ]),
+    [],
+  );
+});
+
 test("real handbook data has no validation errors", () => {
   const r = spawnSync(
     process.execPath,
@@ -246,4 +378,137 @@ test("real handbook data has no validation errors", () => {
       .slice(0, 20)
       .join("\n"),
   );
+});
+
+test("endsInsideBracket flags notes cut mid-bracket, ignoring [[links]]", () => {
+  assert.ok(
+    endsInsideBracket(
+      "KRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu, a zamiast tego są one",
+    ),
+  );
+  assert.ok(
+    !endsInsideBracket(
+      "zadaje 1d4 [Ogień] obrażeń [[prawdziwych|keyword:prawdziwe]]",
+    ),
+  );
+});
+
+test("numberTokens keeps short numbers word coverage drops", () => {
+  assert.deepEqual(numberTokens("1x Magiczny Pył, 0,5 tury Strona | 550"), [
+    "1",
+    "0.5",
+  ]);
+});
+
+test("misleadingLinks flags known plain-word links", () => {
+  assert.equal(
+    misleadingLinks(
+      E({
+        id: "table:x",
+        kind: "table",
+        text: "sztuka [[prawdziwych|keyword:prawdziwe]] ekspertów",
+      }),
+    ).length,
+    1,
+  );
+  assert.equal(
+    misleadingLinks(
+      E({
+        id: "table:x",
+        kind: "table",
+        text: "1d4 [[prawdziwych|keyword:prawdziwe]] obrażeń",
+      }),
+    ).length,
+    0,
+  );
+});
+
+/** Runs validate.ts against a throwaway source text and data dir. */
+function runFixture(source: string | null, chunk?: object) {
+  const dir = mkdtempSync(path.join(tmpdir(), "handbook-validate-"));
+  const data = path.join(dir, "data");
+  spawnSync("mkdir", [data]);
+  if (chunk) writeFileSync(path.join(data, "c01.json"), JSON.stringify(chunk));
+  const src = path.join(dir, "source.txt");
+  if (source !== null) writeFileSync(src, source);
+  return spawnSync(
+    process.execPath,
+    [path.join(import.meta.dirname, "validate.ts")],
+    {
+      encoding: "utf8",
+      env: { ...process.env, HANDBOOK_SOURCE: src, HANDBOOK_DATA: data },
+    },
+  );
+}
+
+const fixtureChunk = (entries: object[], leftovers?: object[]) => ({
+  chunkId: "c01",
+  pageStart: 2,
+  pageEnd: 2,
+  entries,
+  ...(leftovers ? { leftovers } : {}),
+});
+const PAGE2 =
+  "pierwsza strona\fTabela kosztów przemiany wygląd przedmiotu koloru zmiana kształtu ostrza poświaty 3x Magiczny Pył";
+const fullEntry = {
+  id: "rule:przemiana",
+  kind: "rule",
+  name: "Tabela kosztów",
+  page: 2,
+  text: "przemiany wygląd przedmiotu koloru zmiana kształtu ostrza poświaty 3x Magiczny Pył",
+};
+
+test("validator fails clearly on a missing or empty source", () => {
+  const missing = runFixture(null, fixtureChunk([fullEntry]));
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /source handbook text not found/);
+  const empty = runFixture("", fixtureChunk([fullEntry]));
+  assert.equal(empty.status, 1);
+  assert.match(empty.stderr, /source handbook text is empty/);
+});
+
+test("validator passes a faithful fixture", () => {
+  const r = runFixture(PAGE2, fixtureChunk([fullEntry]));
+  assert.equal(r.status, 0, r.stderr);
+  assert.doesNotMatch(r.stderr, /warn/);
+});
+
+test("leftovers do not count toward page coverage", () => {
+  const r = runFixture(
+    PAGE2,
+    fixtureChunk(
+      [{ ...fullEntry, text: "przemiany" }],
+      [{ page: 2, text: fullEntry.text, reason: "test" }],
+    ),
+  );
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /page 2 coverage/);
+  assert.match(r.stderr, /unpublished leftover on page 2/);
+});
+
+test("validator warns when a number (table cell) is lost", () => {
+  const r = runFixture(
+    PAGE2,
+    fixtureChunk([{ ...fullEntry, text: fullEntry.text.replace("3x ", "") }]),
+  );
+  assert.match(r.stderr, /page 2 numbers missing from published content: 3/);
+});
+
+test("validator warns on truncated circle notes", () => {
+  const r = runFixture(
+    PAGE2,
+    fixtureChunk([
+      fullEntry,
+      {
+        id: "abilitySchool:x",
+        kind: "abilitySchool",
+        name: "Tabela",
+        page: 2,
+        text: "",
+        circleNotes: { "3": "[przemiany wygląd przedmiotu" },
+        refs: ["rule:przemiana"],
+      },
+    ]),
+  );
+  assert.match(r.stderr, /circleNotes\.3 ends inside an unclosed/);
 });

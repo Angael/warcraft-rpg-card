@@ -7,6 +7,7 @@ import {
   sumInventoryWeightsFromNotes,
 } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
+import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Button, Group, Stack, Text, Tooltip, UiTile } from "@/ui";
 import { Grid, Modal, NumberInput } from "@mantine/core";
@@ -28,6 +29,9 @@ export function EquipmentTab() {
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
+  const athleticsRank = useCharacterStore((state) =>
+    getSkillRankByKey(state.character.skills, "atletyka"),
+  );
   const updateCurrency = useCharacterStore((state) => state.updateCurrency);
   const [isCurrencyModalOpen, setIsCurrencyModalOpen] = useState(false);
   const [addedGold, setAddedGold] = useState(0);
@@ -37,7 +41,7 @@ export function EquipmentTab() {
   const sta = getCharacteristicTotal("STA");
   const normalizedSize =
     size === "Mały" || size === "Średni" || size === "Duży" ? size : "Średni";
-  const maxLoad = calculateEncumbrance(str, sta, normalizedSize);
+  const maxLoad = calculateEncumbrance(str, sta, normalizedSize, athleticsRank);
   const notesLoad = sumInventoryWeightsFromNotes(inventoryNotes);
   const weaponsLoad =
     Math.round(

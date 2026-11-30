@@ -154,10 +154,8 @@ function violations(e: HandbookEntry): Rule[] {
     }
   }
   const words = (e.name.match(/[\p{L}]+/gu) ?? []).filter((w) => !ABBR.test(w));
-  if (
-    words.some((w) => w.length >= 4) &&
-    words.every((w) => w === w.toUpperCase())
-  )
+  // Any shouted word, not only fully shouted names: "Cechy — OFENSYWNY", "ROZDZIAŁ II: Żywiołaki".
+  if (words.some((w) => w.length >= 4 && w === w.toUpperCase()))
     out.push("all-caps-name");
   if (e.kind === "race" || e.kind === "origin") {
     if (/Zdolności rasowe|(?:^|\n)- „[^”]+”(?: \([a-z]+\))? –/.test(text))
@@ -193,6 +191,22 @@ test("entry text and fields follow FORMAT.md", () => {
     0,
     `${problems.length} problems:\n${problems.slice(0, 200).join("\n")}`,
   );
+});
+
+test("shouted words in names are reported, abbreviations are not", () => {
+  const named = (name: string) =>
+    violations({
+      id: "table:x",
+      kind: "table",
+      name,
+      page: 1,
+      text: "",
+      columns: ["a", "b"],
+      rows: [],
+    } as HandbookEntry);
+  assert.ok(named("Cechy — OFENSYWNY").includes("all-caps-name"));
+  assert.ok(named("ROZDZIAŁ II: Żywiołaki").includes("all-caps-name"));
+  assert.ok(!named("Bonus do STR i AGY").includes("all-caps-name"));
 });
 
 test("requirements have no duplicate lines", () => {

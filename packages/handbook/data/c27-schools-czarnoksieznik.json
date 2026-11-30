@@ -372,15 +372,19 @@
       "name": "Kamień Życia",
       "page": 358,
       "parentId": "abilitySchool:cierpienie",
-      "text": "Zamykasz energię życiową istoty w postaci kryształu, kosztem jej życia. Można go użyć w celu przywrócenia sobie punktów Życia. Wymaga przeprowadzenia rytuału na istocie rozumnej posiadającej duszę. Nie można mieć przy sobie więcej niż 1+1/10 Poziomu kamieni Życia naraz. Kamień Życia waży 0,05 j. Wytworzenie:",
+      "text": "Zamykasz energię życiową istoty w postaci kryształu, kosztem jej życia. Można go użyć w celu przywrócenia sobie punktów Życia. Wymaga przeprowadzenia rytuału na istocie rozumnej posiadającej duszę. Nie można mieć przy sobie więcej niż 1+1/10 Poziomu kamieni Życia naraz. Kamień Życia waży 0,05 j.",
       "activation": "aktywna",
       "circle": 1,
       "fields": {
-        "Typ": "użycie przedmiotu [inne]",
-        "Koszt": "1 Kamień Życia",
-        "Czas rzucania": "0,5 tury",
-        "Wartość leczenia": "1d4+1/10 SPT poświęconej istoty",
-        "Szansa": "pewne"
+        "Typ (Wytworzenie)": "[[natychmiastowe|keyword:natychmiastowe]]",
+        "Koszt (Wytworzenie)": "zatrzymuje bazową regenerację Energii.",
+        "Czas rzucania (Wytworzenie)": "60 - 1/5 INT minut",
+        "Wymaga (Wytworzenie)": "unieruchomionego, bezbronnego celu posiadającego duszę",
+        "Typ (Użycie)": "użycie przedmiotu [inne]",
+        "Wartość leczenia (Użycie)": "1d4+1/10 SPT poświęconej istoty",
+        "Koszt (Użycie)": "1 Kamień Życia",
+        "Czas rzucania (Użycie)": "0,5 tury",
+        "Szansa (Użycie)": "pewne"
       }
     },
     {

@@ -1,19 +1,21 @@
 /**
- * Why: per-kind setup of the wiki finder pages (WikiFinderPage): a fixed, sensible list order for each kind (outer groups, sub-groups, item order) and the muted second line of a row; no user-facing filter/sort controls, search narrows the list. Kinds without a config keep the plain grouped list (WikiKindPage): classes, skills, ingredients, supplements, rules and tables.
+ * Why: per-kind setup of the wiki finder pages (WikiFinderPage): a fixed, sensible list order for each kind (outer groups, sub-groups, item order) and the muted second line of a row; no user-facing filter/sort controls, search narrows the list. Kinds without a config keep the plain grouped list (WikiKindPage): classes, skills, ingredients, supplements and rules.
  * Use in: WikiKindPage (does this kind have a finder?) and WikiFinderPage (rendering it).
  * Keep out: React and rendering; search ranking (lib/search).
  */
+import { foldText } from "@/lib/fuzzy";
 import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
 import { itemMetaLine } from "../components/Entry";
 import { entryMetaLine } from "../lib/entryMeta";
 import {
   type HandbookIndex,
+  backrefs,
   entryTitle,
   groupLabel,
   groupOf,
   roman,
 } from "../lib/handbook";
-import { kindHref } from "../lib/kinds";
+import { kindHref, plural } from "../lib/kinds";
 
 /** From this width finder kinds show list + entry side by side, and entry pages redirect there. */
 export const FINDER_MIN_WIDTH = "(min-width: 1024px)";
@@ -294,6 +296,115 @@ const item: KindFinderConfig = {
   meta: (e) => (e.kind === "item" ? itemMetaLine(e) : undefined),
 };
 
+/* ---------- tables: book section, book order ---------- */
+
+/**
+ * Parentless tables by book page: chapter 9 "Tabele Dodatkowe" opens with the item supplement, the Pech and
+ * Szaleństwo tables; everything after them is one table per path/ability. Pages follow the handbook version
+ * (10.1.0); a table outside every range lands in "Tabele dodatkowe".
+ */
+const TABLE_PAGE_SECTIONS: Array<{
+  from: number;
+  to: number;
+  key: string;
+  head: FinderGroupHead;
+}> = [
+  {
+    from: 432,
+    to: 432,
+    key: "kuchnia",
+    head: {
+      title: "Księga kucharska",
+      linkId: "rule:zasady_ogolne_ksiega_kucharska",
+    },
+  },
+  {
+    from: 487,
+    to: 493,
+    key: "ekwipunek",
+    head: { title: "Ekwipunek", note: "suplement przedmiotów" },
+  },
+  {
+    from: 494,
+    to: 494,
+    key: "pech",
+    head: { title: "Pech", linkId: "keyword:pech" },
+  },
+  {
+    from: 495,
+    to: 496,
+    key: "szalenstwo",
+    head: { title: "Szaleństwo", linkId: "keyword:szalenstwo" },
+  },
+];
+const TABLE_PARENT_SECTIONS: Partial<Record<EntryKind, string>> = {
+  rule: "zasady",
+  skill: "zasady",
+  ability: "zdolnosci",
+  talent: "zdolnosci",
+  abilitySchool: "zdolnosci",
+  supplement: "dodatki",
+};
+const TABLE_SECTION_HEADS: Record<string, FinderGroupHead> = {
+  zasady: { title: "Zasady i rozwój postaci" },
+  zdolnosci: { title: "Zdolności i talenty" },
+  dodatki: { title: "Dodatki" },
+  inne: { title: "Tabele dodatkowe", note: "ścieżki, zdolności i zasady" },
+  ...Object.fromEntries(TABLE_PAGE_SECTIONS.map((s) => [s.key, s.head])),
+};
+
+function tableSection(e: HandbookEntry, hb: HandbookIndex): string {
+  const parent = e.parentId ? hb.byId.get(e.parentId) : undefined;
+  if (parent) return TABLE_PARENT_SECTIONS[parent.kind] ?? "inne";
+  return (
+    TABLE_PAGE_SECTIONS.find((s) => e.page >= s.from && e.page <= s.to)?.key ??
+    "inne"
+  );
+}
+
+/**
+ * What a table belongs to: its parent, else (for the catch-all section) the path option / ability / rule that
+ * links it. Left out when it only repeats the table's name; equipment tables don't name the odd linking option.
+ */
+function tableOwner(e: HandbookEntry, hb: HandbookIndex): string | undefined {
+  const owner =
+    (e.parentId ? hb.byId.get(e.parentId) : undefined) ??
+    (tableSection(e, hb) === "inne"
+      ? backrefs(hb, e.id).find((r) =>
+          ["pathOption", "ability", "talent", "rule"].includes(r.kind),
+        )
+      : undefined);
+  if (!owner) return undefined;
+  const label =
+    owner.kind === "pathOption"
+      ? [hb.byId.get(owner.classPathId)?.name, owner.name]
+          .filter(Boolean)
+          .join(": ")
+      : entryTitle(hb, owner);
+  return foldText(label) === foldText(e.name) ? undefined : label;
+}
+
+const ROW_FORMS: [string, string, string] = ["wiersz", "wiersze", "wierszy"];
+
+const table: KindFinderConfig = {
+  placeholder: "Szukaj tabeli: pancerz, szaleństwo, ewolucja…",
+  levels: [
+    {
+      keyOf: tableSection,
+      headOf: (k) => TABLE_SECTION_HEADS[k] ?? { title: "Inne" },
+    },
+  ],
+  // Book order: tables read as a chapter (weapons before armour, one path's tables together).
+  sortItems: (a, b) => a.page - b.page,
+  meta: (e, hb) =>
+    join(
+      tableOwner(e, hb),
+      e.kind === "table" &&
+        e.rows.length > 0 &&
+        plural(e.rows.length, ROW_FORMS),
+    ),
+};
+
 export const KIND_FINDERS: Partial<Record<EntryKind, KindFinderConfig>> = {
   ability,
   talent,
@@ -305,4 +416,5 @@ export const KIND_FINDERS: Partial<Record<EntryKind, KindFinderConfig>> = {
   abilitySchool,
   recipe,
   item,
+  table,
 };

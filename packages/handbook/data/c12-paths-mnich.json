@@ -717,10 +717,10 @@
     {
       "id": "pathOption:mnich:droga_cieni:1:opt_2",
       "kind": "pathOption",
-      "name": "Morderczy Trening– jeśli suma twojej Zręczności (AGY) i Żywotności (STA) wynosi co najmniej 70, możesz wykonywać w ciągu tury wiele akcji tego samego typu.",
+      "name": "Morderczy Trening",
       "page": 120,
       "parentId": "pathLevel:mnich:droga_cieni:1",
-      "text": "Morderczy Trening– jeśli suma twojej Zręczności (AGY) i Żywotności (STA) wynosi co najmniej 70, możesz wykonywać w ciągu tury wiele akcji tego samego typu.",
+      "text": "Jeśli suma twojej Zręczności (AGY) i Żywotności (STA) wynosi co najmniej 70, możesz wykonywać w ciągu tury wiele akcji tego samego typu.",
       "classPathId": "classPath:mnich:droga_cieni",
       "level": 1
     },
@@ -799,10 +799,10 @@
     {
       "id": "pathOption:mnich:droga_cieni:7:opt_3",
       "kind": "pathOption",
-      "name": "Mistrzostwo w zabijaniu - otrzymujesz dostęp do zdolności 1-wszego Kręgu z Księgi Zabójstwa Łotra. Otrzymujesz 2 PU do wydania na zdolności z tej Księgi.",
+      "name": "Mistrzostwo w zabijaniu",
       "page": 120,
       "parentId": "pathLevel:mnich:droga_cieni:7",
-      "text": "Mistrzostwo w zabijaniu - otrzymujesz dostęp do zdolności 1-wszego Kręgu z Księgi Zabójstwa Łotra. Otrzymujesz 2 PU do wydania na zdolności z tej Księgi.",
+      "text": "Otrzymujesz dostęp do zdolności 1-wszego Kręgu z Księgi Zabójstwa Łotra. Otrzymujesz 2 PU do wydania na zdolności z tej Księgi.",
       "classPathId": "classPath:mnich:droga_cieni",
       "level": 7
     },
@@ -1293,10 +1293,10 @@
     {
       "id": "pathOption:mnich:droga_piesci:8:opt_3",
       "kind": "pathOption",
-      "name": "Doskonałe Skupienie - jeśli od końca poprzedniej tury nie otrzymałeś obrażeń, możesz użyć akcji „Skupienie” jako akcji darmowej [raz na turę].",
+      "name": "Doskonałe Skupienie",
       "page": 122,
       "parentId": "pathLevel:mnich:droga_piesci:8",
-      "text": "Doskonałe Skupienie - jeśli od końca poprzedniej tury nie otrzymałeś obrażeń, możesz użyć akcji „Skupienie” jako akcji darmowej [raz na turę].",
+      "text": "Jeśli od końca poprzedniej tury nie otrzymałeś obrażeń, możesz użyć akcji „Skupienie” jako akcji darmowej [raz na turę].",
       "classPathId": "classPath:mnich:droga_piesci",
       "level": 8
     },

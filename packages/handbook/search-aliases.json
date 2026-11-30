@@ -541,21 +541,6 @@
     "widzenie nocne",
     "wzrok przy braku światła"
   ],
-  "table:statystyki_ofensywny_przywolany": [
-    "atak przywołańca",
-    "staty ofensywne",
-    "siła przywołanej istoty"
-  ],
-  "table:statystyki_defensyny_przywolany": [
-    "obrona przywołańca",
-    "pancerz istoty",
-    "wytrzymałość przywołanego"
-  ],
-  "table:statystyki_przebiegly_przywolany": [
-    "statystyki sprytne",
-    "parametry przebiegłego sojusznika",
-    "przywołanie użytkowe"
-  ],
   "table:ataki_podstawowe_i_zdolnosci_typu_uderzenie": [
     "walka",
     "combat",

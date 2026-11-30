@@ -8,7 +8,11 @@
       "kind": "abilitySchool",
       "name": "Księga Paktów",
       "page": 437,
-      "text": "- Moc umów Prawnika pochodzi od jego Patrona, zwanego dalej Pracodawcą.\n- Pracodawca ma wgląd do dokumentacji podpisywanej w jego imieniu przez Prawnika.\n- Część zdolności z tej Księgi, ma wpisane w nazwę słowo „Umowa” i tak będą nazywane w opisach\n\nniektórych zdolności i bonusów ze ścieżki.\n- Umowy mogą być podpisywane z każdą istotą posiadającą duszę. Postanowienia Umowy są niezwykle\n\ntrudne do złamania. Umowy Kręgu 1-wszego i 2-giego liczą się jako większe klątwy. Umowy Kręgu 3ciego również są zaliczane do tej kategorii, jednak ich złamanie wymaga od oczyszczającego posiadania Serca Magii.\n- Osoba podpisująca Umowę zobowiązuje się zapłacić Pracodawcy Prawnika. W przypadku Umów Kręgu 1-wszego i 2-giego, jest to najczęściej zobowiązanie/przysługa – może być ona sprecyzowana w momencie podpisania Umowy lub nieokreślona (wtedy istota musi zobowiązuje się ją wykonać w czasie i w formie, jaką zaproponuje w przyszłości Prawnik lub jego Pracodawca). W zapiskach mogą być przedstawione ramy takiej nieokreślonej umowy – np. że nie będzie wymagała od osoby podpisującej samobójstwa czy popełnienia morderstwa. Warunek umowy musi być z korzyścią dla Pracodawcy lub z korzyścią dla Prawnika, ale bez potencjalnych strat dla Pracodawcy.\n- W przypadku Umów Kręgu 3-ciego, ceną może być Dusza osoby, artefakt lub inne dobra wartościowe dla Prawnika i Pracodawcy.\n- Prawnik może podpisać umowę „sam ze sobą” (ostatecznie i tak jest tylko pośrednikiem). Umowa taka nie wymaga od niego zapłaty o ile działa w najlepszym interesie Pracodawcy."
+      "text": "- Moc umów Prawnika pochodzi od jego Patrona, zwanego dalej Pracodawcą.\n- Pracodawca ma wgląd do dokumentacji podpisywanej w jego imieniu przez Prawnika.\n- Część zdolności z tej Księgi, ma wpisane w nazwę słowo „Umowa” i tak będą nazywane w opisach\n\nniektórych zdolności i bonusów ze ścieżki.\n- Umowy mogą być podpisywane z każdą istotą posiadającą duszę. Postanowienia Umowy są niezwykle\n\ntrudne do złamania. Umowy Kręgu 1-wszego i 2-giego liczą się jako większe klątwy. Umowy Kręgu 3ciego również są zaliczane do tej kategorii, jednak ich złamanie wymaga od oczyszczającego posiadania Serca Magii.\n- Osoba podpisująca Umowę zobowiązuje się zapłacić Pracodawcy Prawnika. W przypadku Umów Kręgu 1-wszego i 2-giego, jest to najczęściej zobowiązanie/przysługa – może być ona sprecyzowana w momencie podpisania Umowy lub nieokreślona (wtedy istota musi zobowiązuje się ją wykonać w czasie i w formie, jaką zaproponuje w przyszłości Prawnik lub jego Pracodawca). W zapiskach mogą być przedstawione ramy takiej nieokreślonej umowy – np. że nie będzie wymagała od osoby podpisującej samobójstwa czy popełnienia morderstwa. Warunek umowy musi być z korzyścią dla Pracodawcy lub z korzyścią dla Prawnika, ale bez potencjalnych strat dla Pracodawcy.\n- W przypadku Umów Kręgu 3-ciego, ceną może być Dusza osoby, artefakt lub inne dobra wartościowe dla Prawnika i Pracodawcy.\n- Prawnik może podpisać umowę „sam ze sobą” (ostatecznie i tak jest tylko pośrednikiem). Umowa taka nie wymaga od niego zapłaty o ile działa w najlepszym interesie Pracodawcy.",
+      "circleNotes": {
+        "3": "Dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne dla każdego Szamana po osiągnięciu poziomu 10-tego."
+      },
+      "pageEnd": 439
     },
     {
       "id": "ability:ksiega_paktow:duchowe_transakcje",
@@ -296,7 +300,11 @@
       "kind": "abilitySchool",
       "name": "Księga Kosmosu",
       "page": 441,
-      "text": "KRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
+      "text": "",
+      "pageEnd": 442,
+      "circleNotes": {
+        "3": "Dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 20-tego."
+      }
     },
     {
       "id": "ability:ksiega_kosmosu:wywyzszenie_konstelara",
@@ -951,7 +959,11 @@
       "kind": "abilitySchool",
       "name": "Księga Zmierzchu",
       "page": 454,
-      "text": "KRĄG III [dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one"
+      "text": "",
+      "circleNotes": {
+        "3": "Dostęp do tej zdolności tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne dla każdego Szamana po osiągnięciu poziomu 15-tego."
+      },
+      "pageEnd": 456
     },
     {
       "id": "ability:ksiega_zmierzchu:dziedzictwo_czarnego_imperium",
@@ -1129,7 +1141,11 @@
       "kind": "abilitySchool",
       "name": "Księga Zaklinania",
       "page": 457,
-      "text": "- Zaklęcie przedmiotu wymaga 0,5 godziny pracy. Szansa na sukces tej akcji jest pewna.\n- Zaklęcie danego kręgu powoduje, że przedmiot zaczyna liczyć się jako przedmiot konkretnej rzadkości\n\n(o ile nie posiada większej): Kręgu I – przedmiot magiczny, Kręgu II – artefakt, Kręgu III – relikt.\n- Niektóre zaklęcia ograniczone są do konkretnego rodzaju przedmiotu, wskazanego w nazwie. Jeśli w\n\nnazwie Zaklęcia nie pojawia się nazwa konkretnego ekwipunku, można użyć go na dowolnym elemencie ekwipunku.\n- Jeden element ekwipunku może dzierżyć na sobie tylko 1 rodzaj wzmocnienia z „Księgi Zaklinania” oraz jego ulepszenia w kolejnych kręgach (bonusy wówczas kumulują się). Rzucenie innego rodzaju zaklęcia na ten sam fragment ekwipunku powoduje zniszczenie poprzedniego wzmocnienia bez rekompensaty składników potrzebnych do jego rzucenia. Wyjątkiem są Nad-zaklęcia, które nie powodują usunięcia poprzedniego wzmocnienia.\n- Kiedy zaklęcie ma zwiększyć statystykę, nie może zwiększyć WS czy BS (chyba, że w opisie zaznaczono inaczej).\n- Jeśli zaklęcie zwiększa losową statystykę, wykonujesz rzut 1d9 (z WS i BS, gdzie 1 to WS a 9 to CHA; według kolejności na karcie postaci) lub 1d7 (bez WS i BS, gdzie 1 to STR a 7 to CHA).\n\nKRĄG III [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego]"
+      "text": "- Zaklęcie przedmiotu wymaga 0,5 godziny pracy. Szansa na sukces tej akcji jest pewna.\n- Zaklęcie danego kręgu powoduje, że przedmiot zaczyna liczyć się jako przedmiot konkretnej rzadkości\n\n(o ile nie posiada większej): Kręgu I – przedmiot magiczny, Kręgu II – artefakt, Kręgu III – relikt.\n- Niektóre zaklęcia ograniczone są do konkretnego rodzaju przedmiotu, wskazanego w nazwie. Jeśli w\n\nnazwie Zaklęcia nie pojawia się nazwa konkretnego ekwipunku, można użyć go na dowolnym elemencie ekwipunku.\n- Jeden element ekwipunku może dzierżyć na sobie tylko 1 rodzaj wzmocnienia z „Księgi Zaklinania” oraz jego ulepszenia w kolejnych kręgach (bonusy wówczas kumulują się). Rzucenie innego rodzaju zaklęcia na ten sam fragment ekwipunku powoduje zniszczenie poprzedniego wzmocnienia bez rekompensaty składników potrzebnych do jego rzucenia. Wyjątkiem są Nad-zaklęcia, które nie powodują usunięcia poprzedniego wzmocnienia.\n- Kiedy zaklęcie ma zwiększyć statystykę, nie może zwiększyć WS czy BS (chyba, że w opisie zaznaczono inaczej).\n- Jeśli zaklęcie zwiększa losową statystykę, wykonujesz rzut 1d9 (z WS i BS, gdzie 1 to WS a 9 to CHA; według kolejności na karcie postaci) lub 1d7 (bez WS i BS, gdzie 1 to STR a 7 to CHA).",
+      "circleNotes": {
+        "3": "Dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 15-tego."
+      },
+      "pageEnd": 458
     },
     {
       "id": "ability:ksiega_zaklinania:magia_plynaca_przez_palce",

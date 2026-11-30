@@ -1170,11 +1170,18 @@
         "Typ": "portal",
         "Dystans": "miejsce, które odwiedził już Mag (dokładny zasięg zależny od „stopnia”)",
         "Czas rzucania": "1 minuta",
-        "Zasięg": "globalny",
+        "Zasięg": "5+1/20 INT",
         "Długość efektu otępienia": "(1 x ilość stopni porażki) godzin",
-        "Szansa": "pewne Stopień 1.",
-        "Koszt": "10 Energii + 1 Kryształ Magiczny (otwarcie) oraz 3 Energii za każdą istotę przechodzącą przez Portal",
-        "Modyfikator do testu na Koncentrację": "-15"
+        "Szansa": "pewne",
+        "Zasięg (Stopień 1)": "do 2 + 1/5 INT km",
+        "Koszt (Stopień 1)": "4 Energii (otwarcie) oraz 1 Energii za każdą istotę, która przemieszcza się przez Portal",
+        "Modyfikator do testu na Koncentrację (Stopień 1)": "+15",
+        "Zasięg (Stopień 2)": "do 10 + 3 x INT km",
+        "Koszt (Stopień 2)": "7 Energii + 1 Pył Magiczny (otwarcie) oraz 2 Energii za każdą istotę przechodzącą przez Portal",
+        "Modyfikator do testu na Koncentrację (Stopień 2)": "+0",
+        "Zasięg (Stopień 3)": "globalny",
+        "Koszt (Stopień 3)": "10 Energii + 1 Kryształ Magiczny (otwarcie) oraz 3 Energii za każdą istotę przechodzącą przez Portal",
+        "Modyfikator do testu na Koncentrację (Stopień 3)": "-15"
       }
     },
     {

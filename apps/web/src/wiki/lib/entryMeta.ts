@@ -7,7 +7,7 @@
 import type { HandbookEntry } from "@wrpg/handbook";
 import { bodyText, recipeIngredientLists } from "./entryText";
 import type { HandbookIndex } from "./handbook";
-import { countLabel } from "./kinds";
+import { countLabel, plural } from "./kinds";
 import { stripMarkup } from "./linkify";
 
 const SNIPPET_KINDS = new Set<HandbookEntry["kind"]>([
@@ -55,7 +55,7 @@ export function entryMetaLine(
     }
     case "table":
       return e.rows.length
-        ? `${e.rows.length} ${e.rows.length === 1 ? "wiersz" : "wierszy"} · ${e.columns.join(", ")}`
+        ? `${plural(e.rows.length, ["wiersz", "wiersze", "wierszy"])} · ${e.columns.join(", ")}`
         : undefined;
     case "classPath":
     case "abilitySchool":

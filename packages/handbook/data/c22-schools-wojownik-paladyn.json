@@ -2366,14 +2366,18 @@
       ],
       "fields": {
         "Etap 1": "Osłona Broni",
-        "Typ": "pocisk",
-        "Osłona": "(1/10 SPT)d4 + 8",
-        "Czas rzucania": "0,5 tury",
-        "Koszt": "brak",
-        "Szansa": "UM [4 rzuty – każdy osobny na trafienie dla poszczególnych pocisków]",
+        "Typ (Etap 1)": "wzmocnienie, osłona",
+        "Osłona (Etap 1)": "(1/10 SPT)d4 + 8",
+        "Czas rzucania (Etap 1)": "0,5 tury",
+        "Koszt (Etap 1)": "3 Mocy Pomsty, 6 Energii, 2 Kondycji",
+        "Szansa (Etap 1)": "pewne",
         "Etap 2": "Ostrzał",
-        "Obrażenia": "d8+1/20 SPT [za 1 pocisk] [Moc Święta]",
-        "Zasięg": "4+1/10 PER"
+        "Typ (Etap 2)": "pocisk",
+        "Obrażenia (Etap 2)": "d8+1/20 SPT [za 1 pocisk] [Moc Święta]",
+        "Czas rzucania (Etap 2)": "0,5 tury",
+        "Zasięg (Etap 2)": "4+1/10 PER",
+        "Koszt (Etap 2)": "brak",
+        "Szansa (Etap 2)": "UM [4 rzuty – każdy osobny na trafienie dla poszczególnych pocisków]"
       }
     },
     {
@@ -2590,6 +2594,23 @@
       "level": 25,
       "activation": "aktywna",
       "text": "obrażenia zadane przez Ciebie w tej turze leczą wszystkich sojuszników w zasięgu do 10 j. (wartość przed redukcją przez pancerz). Jest to darmowa akcja. Można użyć raz na dzień."
+    },
+    {
+      "id": "talent:paladyn:25:inspirujace_modly",
+      "kind": "talent",
+      "name": "Inspirujące Modły",
+      "page": 271,
+      "parentId": "talentTier:paladyn:25",
+      "classId": "class:paladyn",
+      "level": 25,
+      "activation": "aktywna",
+      "text": "zwiększasz obrażenia sojuszników w promieniu 7 j. Pierwsza akcja ofensywna, jaką dany sojusznik zada obrażenia (wykonano rzut na obrażenia) w swojej najbliższej turze, zwiększy te obrażenia zwiększone o +5 [W przypadku zdolności „grad”, obrażenia dodawane są tylko przy pierwszej instancji. W przypadku zdolności obejmujących więcej niż 1 cel, wartość bonusu wynosi +3]. Można użyć raz na godzinę.",
+      "fields": {
+        "Typ": "[[wzmocnienie|keyword:wzmocnienie]]",
+        "Czas rzucania": "1 tura",
+        "Koszt": "1 Punkt Przygotowania",
+        "Szansa": "pewne"
+      }
     },
     {
       "id": "talent:paladyn:5:boski_obronca",

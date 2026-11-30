@@ -5,24 +5,86 @@
  * per-entry source alignment (entry text must come from its own pages). Rules: ./entry-checks.ts.
  * Usage: node packages/handbook/scripts/validate.ts [chunkId ...]
  *   exit 1 on errors. Coverage below threshold is reported as an error per page.
+ *   HANDBOOK_SOURCE / HANDBOOK_DATA override the source text and data dir (fixtures only).
+ * Limits: word/number coverage is a set comparison — it proves words exist somewhere on the page,
+ * not their order, cell association or that the rule reads correctly. Warnings are a review queue.
+ * `leftovers` are not published in the wiki, so they never count toward coverage.
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { linkTargets } from "../src/links.ts";
 import type { HandbookChunk, HandbookEntry } from "../src/types.ts";
-import { ALIGN_MIN, alignment, entryIssues, words } from "./entry-checks.ts";
+import {
+  ALIGN_MIN,
+  alignment,
+  endsInsideBracket,
+  entryIssues,
+  misleadingLinks,
+  numberTokens,
+  siblingDuplicates,
+  splitSentenceNames,
+  words,
+} from "./entry-checks.ts";
 
 const COVERAGE_MIN = 0.9;
 /** Legal notice pages, intentionally not extracted. */
 const SKIP_PAGES = new Set([1, 573]);
+/**
+ * Reviewed number-coverage gaps (page → numbers): navigation or ordinal numbers with no rules
+ * meaning. Add only after checking the PDF; anything else missing stays a warning.
+ */
+const REVIEWED_NUMBER_GAPS: Record<
+  number,
+  { numbers: string[] | "all"; reason: string }
+> = {
+  194: { numbers: "all", reason: "summons table of contents numbering" },
+  195: { numbers: "all", reason: "summons table of contents numbering" },
+  309: {
+    numbers: ["10"],
+    reason:
+      "source lists „Szansa: UM + 10” and „Szansa: 91%” for Chmurka; data keeps 91% — unresolved source ambiguity",
+  },
+  317: { numbers: ["4"], reason: "talent list ordinal „4.”" },
+  505: {
+    numbers: ["99100"],
+    reason: "PDF text layer glues the 99-100 table range",
+  },
+  537: {
+    numbers: ["7", "8", "9"],
+    reason: "L.p. ordinals of mad-scientist upgrades (stored as recipes)",
+  },
+  538: {
+    numbers: ["11", "12", "13", "14"],
+    reason: "L.p. ordinals of mad-scientist upgrades (stored as recipes)",
+  },
+  539: {
+    numbers: ["16", "17", "18", "19"],
+    reason: "L.p. ordinals of mad-scientist upgrades (stored as recipes)",
+  },
+};
+/** Entries whose source text itself leaves a "[" unclosed (checked against the PDF). */
+const SOURCE_UNCLOSED_BRACKETS = new Set([
+  "ability:ziemia:rozzarzone_skaly", // PDF: "[raz na turę}"
+  "ability:czarna_ksiega_smierci:mroczne_porazenie", // PDF: "[redukcja … obrażeń od tej zdolności)"
+  "ability:ksiega_krwi:krwawe_ozywienie", // PDF: "[nie otrzymuje ich …" never closed
+]);
 const pkg = path.resolve(import.meta.dirname, "..");
 const root = path.resolve(pkg, "../..");
 const only = new Set(process.argv.slice(2));
 
-const pages = readFileSync(
-  path.join(root, "apps/web/public/warcraft-rpg-10.1.0.txt"),
-  "utf8",
-).split("\f");
+const sourcePath =
+  process.env.HANDBOOK_SOURCE ??
+  path.join(root, "apps/web/public/warcraft-rpg-10.1.0.txt");
+const dataDir = process.env.HANDBOOK_DATA ?? path.join(pkg, "data");
+if (!existsSync(sourcePath)) {
+  console.error(`error source handbook text not found: ${sourcePath}`);
+  process.exit(1);
+}
+const pages = readFileSync(sourcePath, "utf8").split("\f");
+if (!pages.some((p) => words(p).length)) {
+  console.error(`error source handbook text is empty: ${sourcePath}`);
+  process.exit(1);
+}
 const KINDS = new Set([
   "rule",
   "keyword",
@@ -51,13 +113,13 @@ const allIds = new Map<string, string>();
 const allEntries: { chunk: string; e: HandbookEntry }[] = [];
 const chunks: HandbookChunk[] = [];
 
-const files = readdirSync(path.join(pkg, "data"))
+const files = readdirSync(dataDir)
   .filter((f) => f.endsWith(".json"))
   .sort();
 for (const file of files) {
   let chunk: HandbookChunk;
   try {
-    chunk = JSON.parse(readFileSync(path.join(pkg, "data", file), "utf8"));
+    chunk = JSON.parse(readFileSync(path.join(dataDir, file), "utf8"));
   } catch (err) {
     const mine = !only.size || only.has(file.replace(/\.json$/, ""));
     (mine ? errors : warnings).push(
@@ -105,6 +167,22 @@ for (const { chunk, e } of allEntries) {
   for (const id of linkTargets(JSON.stringify(e)))
     if (!allIds.has(id)) errors.push(`${at}: link target ${id} not found`);
   for (const msg of entryIssues(e, byId)) errors.push(`${at}: ${msg}`);
+  for (const msg of misleadingLinks(e)) errors.push(`${at}: ${msg}`);
+  for (const [where, t] of [
+    ["text", e.text],
+    ...Object.entries(
+      (e as { circleNotes?: Record<string, string> }).circleNotes ?? {},
+    ).map(([c, v]) => [`circleNotes.${c}`, v]),
+  ] as [string, unknown][])
+    if (
+      typeof t === "string" &&
+      endsInsideBracket(t) &&
+      !SOURCE_UNCLOSED_BRACKETS.has(e.id)
+    )
+      warnings.push(
+        `${at}: ${where} ends inside an unclosed "[" — truncated note?`,
+      );
+  for (const msg of splitSentenceNames(e, pages)) errors.push(`${at}: ${msg}`);
   const al = alignment(e, pages);
   if (al) {
     alignChecked++;
@@ -150,6 +228,9 @@ for (const { chunk, e } of allEntries) {
   if ("puCost" in e && e.puCost !== undefined && typeof e.puCost !== "number")
     errors.push(`${at}: puCost must be a number`);
 }
+
+for (const msg of siblingDuplicates(allEntries.map(({ e }) => e)))
+  errors.push(msg);
 
 // Granularity: catch "page dump" extractions that pass coverage but don't split entries.
 const childCount = new Map<string, number>();
@@ -241,10 +322,14 @@ for (const { chunk, e } of allEntries) {
 
 // Coverage: words of each source page must appear in the extracted content of entries touching that page.
 const contentByPage = new Map<number, Set<string>>();
+const numbersByPage = new Map<number, Set<string>>();
 const addContent = (page: number, s: string) => {
   const set = contentByPage.get(page) ?? new Set<string>();
   for (const w of words(s)) set.add(w);
   contentByPage.set(page, set);
+  const nums = numbersByPage.get(page) ?? new Set<string>();
+  for (const n of numberTokens(s)) nums.add(n);
+  numbersByPage.set(page, nums);
 };
 const nameById = new Map(allEntries.map(({ e }) => [e.id, e.name]));
 const entryContent = (e: HandbookEntry): string => {
@@ -275,7 +360,9 @@ const entryContent = (e: HandbookEntry): string => {
       if (Array.isArray(r)) parts.push(...r);
     }
   if (Array.isArray(anyE.ranks))
-    for (const r of anyE.ranks as { text: string }[]) parts.push(r?.text);
+    for (const r of anyE.ranks as { rank?: number; text: string }[])
+      parts.push(String(r?.rank ?? ""), r?.text);
+  if (typeof anyE.level === "number") parts.push(String(anyE.level));
   if (Array.isArray(anyE.actions))
     for (const a of anyE.actions as {
       name: string;
@@ -310,8 +397,15 @@ for (const { e } of allEntries) {
   const content = entryContent(e);
   for (let p = e.page; p <= end; p++) addContent(p, content);
 }
-for (const c of chunks)
-  for (const l of c.leftovers ?? []) addContent(l.page, l.text);
+// Leftovers are extracted but invisible in the wiki: list them for review, never count them.
+for (const c of chunks) {
+  if (only.size && !only.has(c.chunkId)) continue;
+  for (const l of c.leftovers ?? [])
+    if (!SKIP_PAGES.has(l.page))
+      warnings.push(
+        `${c.chunkId}: unpublished leftover on page ${l.page} (${l.reason}) — move it into an entry or confirm it is not content`,
+      );
+}
 
 let checkedPages = 0;
 for (const c of chunks) {
@@ -328,6 +422,17 @@ for (const c of chunks) {
       errors.push(
         `${c.chunkId}: page ${p} coverage ${(cov * 100).toFixed(0)}% < ${COVERAGE_MIN * 100}% — missing e.g.: ${missing.slice(0, 15).join(", ")}`,
       );
+    const haveNums = numbersByPage.get(p) ?? new Set<string>();
+    const lostNums = [...new Set(numberTokens(pages[p - 1] ?? ""))].filter(
+      (n) =>
+        !haveNums.has(n) &&
+        REVIEWED_NUMBER_GAPS[p]?.numbers !== "all" &&
+        !REVIEWED_NUMBER_GAPS[p]?.numbers.includes(n),
+    );
+    if (lostNums.length)
+      warnings.push(
+        `${c.chunkId}: page ${p} numbers missing from published content: ${lostNums.slice(0, 12).join(", ")}`,
+      );
   }
 }
 
@@ -341,6 +446,8 @@ const unchunked = pages
   .filter(
     (n) => words(pages[n - 1]!).length && !inChunk.has(n) && !SKIP_PAGES.has(n),
   );
+if (!checkedPages)
+  errors.push("no source pages were coverage-checked — wrong source or data?");
 if (!only.size && unchunked.length)
   errors.push(`source pages with text but no chunk: ${unchunked.join(", ")}`);
 

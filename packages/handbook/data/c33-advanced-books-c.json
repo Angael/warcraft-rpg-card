@@ -731,7 +731,7 @@
       "kind": "talentTier",
       "name": "Poziom 10",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 10
@@ -741,7 +741,7 @@
       "kind": "talentTier",
       "name": "Poziom 15",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 15
@@ -751,7 +751,7 @@
       "kind": "talentTier",
       "name": "Poziom 20",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 20
@@ -761,7 +761,7 @@
       "kind": "talentTier",
       "name": "Poziom 25",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 25
@@ -771,7 +771,7 @@
       "kind": "talentTier",
       "name": "Poziom 5",
       "page": 473,
-      "parentId": "class:paladyn",
+      "parentId": "classPath:paladyn:tarczownik",
       "text": "",
       "classId": "class:paladyn",
       "level": 5
@@ -1242,7 +1242,11 @@
       "kind": "abilitySchool",
       "name": "Księga Manewrów Jeździeckich",
       "page": 479,
-      "text": "- Zasady ujeżdżania oraz tabele z cechami i statystykami wierzchowców znajdują się w Suplemencie wierzchowców. [dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego] KRĄG III dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego"
+      "text": "- Zasady ujeżdżania oraz tabele z cechami i statystykami wierzchowców znajdują się w Suplemencie wierzchowców.",
+      "circleNotes": {
+        "3": "Dostęp do zdolności z tej księgi nie wymaga wyboru talentu na poziomie 10-tym, a zamiast tego są one dostępne po osiągnięciu poziomu 10-tego."
+      },
+      "pageEnd": 480
     },
     {
       "id": "ability:ksiega_manewrow_jezdzieckich:cwal",

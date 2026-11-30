@@ -125,14 +125,8 @@
       "kind": "supplement",
       "name": "Suplement szalonego naukowca – przełomowe ulepszenia",
       "page": 537,
-      "text": ""
-    },
-    {
-      "id": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
-      "kind": "supplement",
-      "name": "Suplement szalonego naukowca – ciąg dalszy",
-      "page": 539,
-      "text": ""
+      "text": "",
+      "pageEnd": 539
     },
     {
       "id": "table:tabela_fanatyzmu",
@@ -365,25 +359,25 @@
       "page": 550,
       "text": "Transmogryfikacja zmienia właściwości przedmiotu dotyczące wyglądu przedmiotu – jednak funkcjonuje on tak samo. Patyk wyglądający jak miecz nie będzie ostry i nie będzie w stanie zadawać większych obrażeń, a ciężki pancerz zmieniony w zwiewną szatę nie będzie mógł być noszony przez przeciętnego Maga – traktować je można jako będące pod silną iluzją pod względem wyglądu oraz dotyku, jednak nawet tak silna magia ma swoje ograniczenia. Wyczuć ją mogą jedynie istoty posiadające co najmniej Wyczucie Aury (3), zdając specjalny rzut przeciwstawny z modyfikatorem -20. Transmogryfikacja jednego przedmiotu zajmuje 30 minut.\nOdczarowanie Transmogryfikacji do stanu pierwotnego odbywa się bez kosztu i trwa 15 minut.",
       "columns": [
-        "Pozycja",
-        "Treść"
+        "Koszt Przemiany",
+        "Rodzaj zmiany"
       ],
       "rows": [
         [
-          "Niewielka",
+          "1x Magiczny Pył",
           "Niewielka – na przykład zmiana koloru, subtelne zmiany kształtu rzędu delikatne zakrzywienie ostrza, dodanie delikatnej poświaty"
         ],
         [
-          "Średnia",
+          "3x Magiczny Pył",
           "Średnia – na przykład dodanie skomplikowanych wzorów, dodanie lub zmiana elementów w około ~50% powierzchni przedmiotu, większa zmiana kształtu bez dużych zmian właściwości przedmiotu (z miecza na szablę, z długiej zbroi za pas na napierśnik o tym samym wyglądzie),"
         ],
         [
-          "Duża",
+          "1x Magiczny Kryształ",
           "Duża – na przykład zupełna zmiana wyglądu przedmiotu na inny przedmiot tego typu, dodanie wielu nieistniejących wcześniej elementów"
         ],
         [
-          "Drastyczna",
-          "Drastyczna – zmiana typu przedmiotu (pancerza płytowego na tkaninę, miecza na włócznię, kija na broń palną itd.), całkowite [[ukrycie|skill:ukrycie]] całego elementu ekwipunku"
+          "1x Magiczny Kryształ, 2x Magiczny Pył",
+          "Drastyczna – zmiana typu przedmiotu (pancerza płytowego na tkaninę, miecza na włócznię, kija na broń palną itd.), całkowite ukrycie całego elementu ekwipunku"
         ]
       ],
       "aliases": [
@@ -515,7 +509,7 @@
       "kind": "table",
       "name": "Tabela kontroli umysłu",
       "page": 553,
-      "text": "Kontrola umysłu istoty rozumnej jest niesamowicie delikatną sztuką [[prawdziwych|keyword:prawdziwe]] ekspertów magii umysłu.\nKoszta i trudność w utrzymaniu zaklęcia będą różnić się w zależności od potęgi samej istoty.\nPo wykonaniu rytuału, istota rzuca Rzut Obronny według tabeli i ocenia się skuteczność rytuału. Umysł będzie walczył z obcymi myślami i opiniami – raz na godzinę odbywa się kolejny Rzut Obronny, który jeśli zostanie zdany, przerywa kontrolę. Kolejne nie zdane Rzuty Obronne nie zmieniają efektu rytuału – efekt uzyskany przy pierwszym rzucie pozostaje ten sam, aż do zupełnego przerwania kontroli.\n\nEfekt pierwotny:\n1-2 Stopnie porażki – Istota ma do ciebie pozytywne nastawienie. Traktuje Cię jak osobę godną zaufania, kogoś, komu warto pomóc, jednak będzie działał zgodnie ze swoim sumieniem. Zdecydowanie odrzuci skrajne sugestie i może kwestionować te kłócące się z jej przemyśleniami.\n\n3-5 Stopnie porażki – Istota staje się bardzo przychylna do twoich sugestii. Nie masz pełnej kontroli nad jej akcjami, jednak traktuje Cię jak bliskiego przyjaciela czy członka rodziny. Będzie próbował Cię bronić i działać na twoją korzyść, jednak może odrzucić skrajne sugestie.\n\n5< Stopnie porażki – Istota staje ci się absolutnie posłuszna. Staje się twoim sługą i bezwarunkowo słucha twoich rozkazów, wykonując je najlepiej wedle swoich możliwości.",
+      "text": "Kontrola umysłu istoty rozumnej jest niesamowicie delikatną sztuką prawdziwych ekspertów magii umysłu.\nKoszta i trudność w utrzymaniu zaklęcia będą różnić się w zależności od potęgi samej istoty.\nPo wykonaniu rytuału, istota rzuca Rzut Obronny według tabeli i ocenia się skuteczność rytuału. Umysł będzie walczył z obcymi myślami i opiniami – raz na godzinę odbywa się kolejny Rzut Obronny, który jeśli zostanie zdany, przerywa kontrolę. Kolejne nie zdane Rzuty Obronne nie zmieniają efektu rytuału – efekt uzyskany przy pierwszym rzucie pozostaje ten sam, aż do zupełnego przerwania kontroli.\n\nEfekt pierwotny:\n1-2 Stopnie porażki – Istota ma do ciebie pozytywne nastawienie. Traktuje Cię jak osobę godną zaufania, kogoś, komu warto pomóc, jednak będzie działał zgodnie ze swoim sumieniem. Zdecydowanie odrzuci skrajne sugestie i może kwestionować te kłócące się z jej przemyśleniami.\n\n3-5 Stopnie porażki – Istota staje się bardzo przychylna do twoich sugestii. Nie masz pełnej kontroli nad jej akcjami, jednak traktuje Cię jak bliskiego przyjaciela czy członka rodziny. Będzie próbował Cię bronić i działać na twoją korzyść, jednak może odrzucić skrajne sugestie.\n\n5< Stopnie porażki – Istota staje ci się absolutnie posłuszna. Staje się twoim sługą i bezwarunkowo słucha twoich rozkazów, wykonując je najlepiej wedle swoich możliwości.",
       "columns": [
         "Przybliżona Siła istoty",
         "Rzuty Obronne Istoty",
@@ -734,47 +728,6 @@
       ]
     },
     {
-      "id": "table:przelomowe_ulepszenia_ciag_dalszy",
-      "kind": "table",
-      "name": "Tabela przełomowych ulepszeń – ciąg dalszy",
-      "page": 538,
-      "text": "",
-      "columns": [
-        "L.p.",
-        "Przełomowe ulepszenie"
-      ],
-      "rows": [
-        [
-          "10",
-          "Mutagen: Odrażające Macki Efekt: kiedy zaaplikowano, z tkanek Towarzysza zaczynają wyrastać liczne macki. Zmniejsza Maksymalne Życie Towarzysza o 4. Raz na turę Towarzysz może wykonać darmowy atak podstawowy swoimi mackami, które mają szanse na sukces zmniejszoną o 10, zasięgiem 3 j. [o ile nic nie stoi na drodze między Towarzyszem na celem], z obrażeniami równymi 1d6+2. Kiedy Towarzysz jest obok Łowcy, Łowca zyskuje +5+1/10 INT bonusu do testów na „Zastraszanie”. Wytworzenie: 2 Punkty Przygotowania, 1 godzina – przeprowadzenie zabiegu na Towarzyszu Zaaplikowanie: tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
-        ],
-        [
-          "11",
-          "Mutagen: Przerost taki, że aż skóra pęka Efekt: kiedy zaaplikowano, ciało Towarzysza zaczyna nienaturalnie rosnąć. Zwiększa rozmiar twojego Towarzysza do „duży”, co zwiększa jego Maksymalne Życie o 1+1/10 INT Łowcy. W związku tym, że pokrycie ciała Towarzysza nie rozrasta się jednak w odpowiednim tempie do przerostu innych tkanek, zmniejsza Pancerz Towarzysza o 1. Tego Mutagenu możesz użyć na Towarzyszu dodatkowo 1 raz [liczy się jakby Towarzysz objęty był 2 osobnymi Przełomowymi Ulepszeniami], co podwaja zapewniany bonus do Życia [sumarycznie 2+1/5 INT], zwiększa rozmiar do „Bardzo duży”, zwiększa zasięg ataków podstawowych o 1,5 j., a strzałów podstawowych o +2 j., jednak zmniejsza dodatkowo zasięg ruchów Towarzysza o -1/-1/-1. Wytworzenie: 2 Punkty Przygotowania, 1 godziny – przeprowadzenie zabiegu na Towarzyszu Zaaplikowanie: tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
-        ],
-        [
-          "12",
-          "Operacja – Hybrydyzacja Efekt: Łowca przeprowadza operację, w wyniku której doszywa do ciała Towarzysza fragmenty innych zwierząt. Możesz wybrać jeden z typów Towarzysza (nie typ, którego okazem jest twój Towarzysz), a Towarzysz otrzyma bonusy:  Typ ofensywny: twój Towarzysz otrzymuje zdolność „Furia (pasywna)” Towarzysza typu ofensywnego. Liczy się ona zarówno do ataków, jak i strzałów podstawowych. Zwiększa maksymalne Życie Towarzysza o +2, jak również jego Kondycję o +1.  Typ defensywny: twój Towarzysz otrzymuje zdolność „Ryk (aktywna)” Towarzysza typu defensywnego. Zwiększa maksymalne Życie Towarzysza o +4.  Typ przebiegły: twój Towarzysz otrzymuje zdolność „Trujące ataki (pasywna)” Towarzysza typu przebiegłego. Zwiększa zasięg ruchów Towarzysza o +1/+1/+3. Dodatkowo, nadliczbowe części ciała pozwalają na atakowanie większej liczby celów: kiedy Towarzysz wykonuje atak podst. w cel, może wykonać dodatkowy (darmowy) atak podst. w inny cel w swoim zasięgu, który znajduje się nie dalej niż 1,5 j. od pierwotnego celu, jednak z karą -20 na sukces. Jeśli Towarzysz wykonuje strzał podstawowy w inny cel, może wykonać jako akcję darmową kolejny strzał podstawowy w inny cel w zasięgu, będący nie dalej niż 2,5 j. od celu pierwotnego, jednak z karą -30 na sukces. Masz możliwość przeprowadzenia „Operacji – Hybrydyzacji” dodatkowy raz, by zapewnić mu dodatkowe części ciała z brakującego mu jeszcze typu. Otrzymujesz ten bonus, jednak nie zyskujesz możliwości wykonywania dodatkowych ataków lub strzałów. Przeprowadzenie „Operacji Hybrydyzacji” dodatkowy raz liczy się jako 1 Przełomowe Ulepszenie, nie jako 2 jak pierwotne przeprowadzenie. Wytworzenie: 2 Punkty Przygotowania, 3 godziny – przeprowadzenie operacji na Towarzyszu Zaaplikowanie: tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza. Operacja jest na tyle skomplikowana, że liczy się Towarzyszowi, jako zaaplikowanie aż dwóch „Przełomowych Ulepszeń” [jeśli została przeprowadzona dwukrotnie, liczy się sumarycznie jako 3 „Przełomowe Ulepszenia”]."
-        ],
-        [
-          "13",
-          "Mutagen: Zombestia Efekt: zaaplikowanie tego mutagenu wprowadza towarzysza w stan nie-śmierci. Dla wyczucia aury i innych efektów liczy się jako Nieumarły. Zwiększa Maksymalne Życie Towarzysza o +3. Towarzysz umiera, kiedy jego życie spadnie do 0. Możesz poświęcić 1 Punkt Przygotowania, by wskrzesić Zombestię (szansa: pewne; czas rzucania: 1 minuta). Dodatkowo, neoromantyczne energie Zombestii sprawiają, że wartość leczenia otrzymywana przez cele ataków i strzałów Zombestii jest zmniejszona o -2 (efekt utrzymuje się do początku kolejnej tury Zombestii). Wytworzenie: 2 Punkty Przygotowania, 1 godziny – przeprowadzenie zabiegu na Towarzyszu Zaaplikowanie: tożsame z wytworzeniem. Nie można usunąć efektu z Towarzysza"
-        ],
-        [
-          "14",
-          "Mutagen: Podatność Tkanek Efekt: po zaaplikowaniu, tkanki Towarzysza stają się niezwykle łatwe do modyfikacji. Zmniejsza maksymalne Życie Towarzysza o 2. Zwiększa limit „Przełomowych Ulepszeń”, jakimi objąć można Towarzysza o 3."
-        ]
-      ],
-      "pageEnd": 539,
-      "aliases": [
-        "ulepszenia",
-        "towarzysz",
-        "mutageny",
-        "modyfikacje",
-        "łowca"
-      ]
-    },
-    {
       "id": "table:tabela_nadania_swiadomosci",
       "kind": "table",
       "name": "Tabela nadania świadomości",
@@ -958,7 +911,7 @@
       "kind": "table",
       "name": "Tabela skutków niepożądanych przy rzucie 1d6",
       "page": 548,
-      "text": "Tabela skutków niepożądanych przy wyniku 91-100 w tabeli efektów niepożądanych.",
+      "text": "Rzut 1d6 na efekt z tabeli poniżej.",
       "columns": [
         "Wartość",
         "Efekt"
@@ -1277,7 +1230,7 @@
       "kind": "recipe",
       "name": "Mutagen: Odrażające Macki",
       "page": 538,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "kiedy zaaplikowano, z tkanek Towarzysza zaczynają wyrastać liczne macki. Zmniejsza Maksymalne Życie Towarzysza o 4. Raz na turę Towarzysz może wykonać darmowy atak podstawowy swoimi mackami, które mają szanse na sukces zmniejszoną o 10, zasięgiem 3 j. [o ile nic nie stoi na drodze między Towarzyszem na celem], z obrażeniami równymi 1d6+2. Kiedy Towarzysz jest obok Łowcy, Łowca zyskuje +5+1/10 INT bonusu do testów na „Zastraszanie”.",
       "category": "ulepszenie",
       "fields": {
@@ -1291,7 +1244,7 @@
       "kind": "recipe",
       "name": "Mutagen: Przerost Taki, Że Aż Skóra Pęka",
       "page": 538,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "kiedy zaaplikowano, ciało Towarzysza zaczyna nienaturalnie rosnąć. Zwiększa rozmiar twojego Towarzysza do „duży”, co zwiększa jego Maksymalne Życie o 1+1/10 INT Łowcy. W związku tym, że pokrycie ciała Towarzysza nie rozrasta się jednak w odpowiednim tempie do przerostu innych tkanek, zmniejsza Pancerz Towarzysza o 1. Tego Mutagenu możesz użyć na Towarzyszu dodatkowo 1 raz [liczy się jakby Towarzysz objęty był 2 osobnymi Przełomowymi Ulepszeniami], co podwaja zapewniany bonus do Życia [sumarycznie 2+1/5 INT], zwiększa rozmiar do „Bardzo duży”, zwiększa zasięg ataków podstawowych o 1,5 j., a strzałów podstawowych o +2 j., jednak zmniejsza dodatkowo zasięg ruchów Towarzysza o -1/-1/-1.",
       "category": "ulepszenie",
       "fields": {
@@ -1305,7 +1258,7 @@
       "kind": "recipe",
       "name": "Operacja – Hybrydyzacja",
       "page": 538,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "Łowca przeprowadza operację, w wyniku której doszywa do ciała Towarzysza fragmenty innych zwierząt. Możesz wybrać jeden z typów Towarzysza (nie typ, którego okazem jest twój Towarzysz), a Towarzysz otrzyma bonusy: -  Typ ofensywny: twój Towarzysz otrzymuje zdolność „Furia” Towarzysza typu ofensywnego. Liczy się ona zarówno do ataków, jak i strzałów podstawowych. Zwiększa maksymalne Życie Towarzysza o +2, jak również jego Kondycję o +1. -  Typ defensywny: twój Towarzysz otrzymuje zdolność „Ryk” Towarzysza typu defensywnego. Zwiększa maksymalne Życie Towarzysza o +4. -  Typ przebiegły: twój Towarzysz otrzymuje zdolność „Trujące ataki” Towarzysza typu przebiegłego. Zwiększa zasięg ruchów Towarzysza o +1/+1/+3. Dodatkowo, nadliczbowe części ciała pozwalają na atakowanie większej liczby celów: kiedy Towarzysz wykonuje atak podst. w cel, może wykonać dodatkowy (darmowy) atak podst. w inny cel w swoim zasięgu, który znajduje się nie dalej niż 1,5 j. od pierwotnego celu, jednak z karą -20 na sukces. Jeśli Towarzysz wykonuje strzał podstawowy w inny cel, może wykonać jako akcję darmową kolejny strzał podstawowy w inny cel w zasięgu, będący nie dalej niż 2,5 j. od celu pierwotnego, jednak z karą -30 na sukces. Masz możliwość przeprowadzenia „Operacji – Hybrydyzacji” dodatkowy raz, by zapewnić mu dodatkowe części ciała z brakującego mu jeszcze typu. Otrzymujesz ten bonus, jednak nie zyskujesz możliwości wykonywania dodatkowych ataków lub strzałów. Przeprowadzenie „Operacji Hybrydyzacji” dodatkowy raz liczy się jako 1 Przełomowe Ulepszenie, nie jako 2 jak pierwotne przeprowadzenie.",
       "category": "ulepszenie",
       "fields": {
@@ -1320,7 +1273,7 @@
       "kind": "recipe",
       "name": "Mutagen: Zombestia",
       "page": 538,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "zaaplikowanie tego mutagenu wprowadza towarzysza w stan nie-śmierci. Dla wyczucia aury i innych efektów liczy się jako Nieumarły. Zwiększa Maksymalne Życie Towarzysza o +3. Towarzysz umiera, kiedy jego życie spadnie do 0. Możesz poświęcić 1 Punkt Przygotowania, by wskrzesić Zombestię . Dodatkowo, neoromantyczne energie Zombestii sprawiają, że wartość leczenia otrzymywana przez cele ataków i strzałów Zombestii jest zmniejszona o -2 (efekt utrzymuje się do początku kolejnej tury Zombestii).",
       "category": "ulepszenie",
       "fields": {
@@ -1336,7 +1289,7 @@
       "kind": "recipe",
       "name": "Mutagen: Podatność Tkanek",
       "page": 538,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "po zaaplikowaniu, tkanki Towarzysza stają się niezwykle łatwe do modyfikacji. Zmniejsza maksymalne Życie Towarzysza o 2. Zwiększa limit „Przełomowych Ulepszeń”, jakimi objąć można Towarzysza o 3.",
       "category": "ulepszenie",
       "fields": {
@@ -1350,7 +1303,7 @@
       "kind": "recipe",
       "name": "Celownik Ostatecznego Trafiania, Mocarnego Celowania",
       "page": 539,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "Łowca może ustawić jako akcję darmową  istotę (w zasięgu maksymalnie 10 j. od Łowcy) za preferowany cel akcji ofensywnych swojego Towarzysza. Przez najbliższe 3 tury Towarzysz może używać raz na turę „Celowania” jako akcji darmowej, która może objąć również atak podst., a wartość bonusu z Celowania rośnie do +10+1/10 INT Łowcy. Można użyć raz na godzinę.",
       "category": "ulepszenie",
       "fields": {
@@ -1368,7 +1321,7 @@
       "kind": "recipe",
       "name": "Ognista Boom-Zuka",
       "page": 539,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "Łowca może użyć swoje 0,5 tury , by aktywować zamontowany na Towarzyszu system specjalnych pocisków. Zasięg systemu (względem Towarzysza) wynosi 10+1/10 INT j., a maksymalny zasięg między Towarzyszem na Łowcą nie może być większy niż 10 j. Wykonaj 3 rzuty na sukces wystrzelenia każdego z pocisków – szansa na sukces równa 60+poziom (Łowcy). Pociski mogą być wystrzelone w jeden lub w różne cele w zasięgu. Każdy pocisk zadaje 1d8+1/15 INT punktów obrażeń magicznych [Ogień]. Można użyć raz na godzinę.",
       "category": "ulepszenie",
       "fields": {
@@ -1386,7 +1339,7 @@
       "kind": "recipe",
       "name": "Mutagen: Obślizgłe Cielsko",
       "page": 539,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "po zaaplikowaniu mutagenu, ciało Towarzysza zaczyna wydzielać gęsty śluz. Każda istota, która wchodzi na obszar rozbłysku wokół Towarzysza, otrzymuje [[spowolnienie|keyword:spowolnienie_x_y]] (1,1). Dodatkowo, bariera śluzowa chroni częściowo Towarzysza przed efektami magii, zwiększając Odporność na Magię o 1.",
       "category": "ulepszenie",
       "fields": {
@@ -1400,7 +1353,7 @@
       "kind": "recipe",
       "name": "Matryca Giga Wzmocnienia Sojuszników",
       "page": 539,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "Łowca może użyć swoje 0,5 tury , by włączyć specjalny generator zamontowany na Towarzyszy. Wszystkie przyjazne Łowcy istoty (poza Towarzyszem, jednak Łowca się wlicza) w zasięgu 10 j. od Towarzysza otrzymują bonus od szansy na sukces akcji ofensywnych o wartości +10. Dodatkowo, rzuty w zakresie krytycznych porażek sojuszników dalej pozostają porażką, jednak nie niosą za sobą dodatkowych negatywnych efektów z tabeli. Efekt utrzymuje się do końca kolejnej tury Łowcy.",
       "category": "ulepszenie",
       "fields": {
@@ -1417,7 +1370,7 @@
       "kind": "recipe",
       "name": "Operacja - Implantacja Kolca Jadowego",
       "page": 539,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "Towarzysz ma możliwość za 0,5 tury użyć doczepionego kolca, by zadać 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]] i nałożyć [[klątwę|keyword:klatwa_x]], zadającą 1 obrażeń [[prawdziwych|keyword:prawdziwe]] na początku kolejnych 2 tur celu. Jeśli towarzysz wyprowadził atak podstawowy lub [[paradę|skill:parada]] w zakresie 01-15, kolejne użycie jest akcją darmową.",
       "category": "ulepszenie",
       "fields": {
@@ -1434,7 +1387,7 @@
       "kind": "recipe",
       "name": "Wzmocnienie - Doczepiany Ogon",
       "page": 539,
-      "parentId": "supplement:suplement_szalonego_naukowca_ciag_dalszy",
+      "parentId": "supplement:suplement_szalonego_naukowca_przelomowe_ulepszenia",
       "text": "Możesz doczepić towarzyszowi dodatkowy ogon. Gdy go posiada, otrzymuje dodatkową reakcję na turę, +5 szansy na [[Paradę|skill:parada]] oraz -5 szansy na [[Unik|skill:unik]]. Towarzysz może również odrzucić ogon w miejscu gdzie się aktualnie znajduje, by nie wywoływać ataków okazji w tej turze.",
       "category": "ulepszenie",
       "fields": {

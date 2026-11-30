@@ -1,8 +1,12 @@
 import {
   CLASS_BUM_FORMULA_BY_CLASS_ID,
+  calculateChargeDamageBonus,
   calculateClassBUM,
+  calculateEncumbrance,
+  calculateMaxStamina,
   calculateSkillChance,
   calculateSpeed,
+  calculateThrowRange,
   calculateTotalArmor,
 } from "@/lib/calculations";
 import { CLASS_ID } from "@/types/enums";
@@ -49,5 +53,29 @@ describe("skill chance (PDF p.15)", () => {
   it("basic skills use 15 + 1/2 characteristic + modifier", () => {
     expect(calculateSkillChance(40, false, 0)).toBe(35);
     expect(calculateSkillChance(45, false, 2)).toBe(39.5);
+  });
+});
+
+describe("Atletyka derived bonuses (PDF p. 182)", () => {
+  it("adds max load at rank 4 (+1) and rank 5 (+1 +2)", () => {
+    expect(calculateEncumbrance(30, 20, "Średni", 3)).toBe(11);
+    expect(calculateEncumbrance(30, 20, "Średni", 4)).toBe(12);
+    expect(calculateEncumbrance(30, 20, "Średni", 5)).toBe(14);
+  });
+
+  it("adds +1 throw range from rank 4", () => {
+    expect(calculateThrowRange(30, 3)).toBe(6.5);
+    expect(calculateThrowRange(30, 4)).toBe(7.5);
+    expect(calculateThrowRange(30, 5)).toBe(7.5);
+  });
+
+  it("adds +1 max Kondycja at rank 5", () => {
+    expect(calculateMaxStamina(20, 4)).toBe(6);
+    expect(calculateMaxStamina(20, 5)).toBe(7);
+  });
+
+  it("switches charge damage to 1/10 AGY at rank 5", () => {
+    expect(calculateChargeDamageBonus(20, 4)).toBe(1);
+    expect(calculateChargeDamageBonus(20, 5)).toBe(2);
   });
 });

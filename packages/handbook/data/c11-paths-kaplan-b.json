@@ -9,7 +9,7 @@
       "name": "Strażnik Umarłych",
       "page": 109,
       "parentId": "class:kaplan",
-      "text": "",
+      "text": "Dusze przychodzące na pomoc za pomocą „Armii Umarłych” mogą mieć różne pochodzenie, np.: zmarli przodkowie, czy ofiary wroga z którym herosi się mierzą. Mogą być to również polegli Bohaterowie Graczy lub Postacie Niezależne, które mimo swego upadku, przybywają by wspomóc dawnych towarzyszy w trudnej godzinie. Zaleca się, by w takim przypadku Mistrz Gry modyfikował cechy i zdolności Wiernego Zmarłego, by ten odpowiadał bardziej swojej żywej wersji, zachowując jednak podobny poziom mocy, co standardowy duch.",
       "classId": "class:kaplan"
     },
     {
@@ -1303,13 +1303,6 @@
       "text": "po rytualnym uzyskaniu „Błogosławieństwa Uczty”, efekty przepisu jaki spożyłeś stają się Aurą, obejmującą wszystkich sojuszników w zasięgu 20 j. oraz efekty twoich przepisów potrajają się.",
       "classPathId": "classPath:kaplan:kaplan_uczty",
       "level": 20
-    }
-  ],
-  "leftovers": [
-    {
-      "page": 109,
-      "text": "Dusze przychodzące na pomoc za pomocą „Armii Umarłych” mogą mieć różne pochodzenie, np.: zmarli przodkowie, czy ofiary wroga z którym herosi się mierzą. Mogą być to również polegli Bohaterowie Graczy lub Postacie Niezależne, które mimo swego upadku, przybywają by wspomóc dawnych towarzyszy w trudnej godzinie. Zaleca się, by w takim przypadku Mistrz Gry modyfikował cechy i zdolności Wiernego Zmarłego, by ten odpowiadał bardziej swojej żywej wersji, zachowując jednak podobny poziom mocy, co standardowy duch.",
-      "reason": "Prose is outside a level heading and not an option."
     }
   ]
 }

@@ -349,7 +349,11 @@
       "kind": "abilitySchool",
       "name": "Zakazana Księga Nekromancji",
       "page": 406,
-      "text": ""
+      "text": "",
+      "circleNotes": {
+        "3": "Wykupienie zdolności tego Kręgu nie wymaga posiadania specjalnego Talentu, lecz postać musi znajdować się na poziomie 12 lub wyżej. Bohater otrzymuje dodatkowo 4+1d6 punktów Szaleństwa za każdym razem, gdy wykupuje jedną ze zdolności tego Kręgu za PU."
+      },
+      "pageEnd": 408
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz",
