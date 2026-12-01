@@ -1,6 +1,6 @@
 # Bare-Min Agent Notes
 
-Current major effort: #35 (derive the character at runtime, save only player choices); keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
+Current major effort: #35 (derive the character at runtime, save only player choices; new engine in `src/domain/engine`, shadow mode only for now); keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
 
 ## Layout (pnpm workspace)
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.

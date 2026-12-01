@@ -103,7 +103,7 @@ const compactEffects = (effects: UnifiedGrantEffects): UnifiedGrantEffects => {
 // Why: path and talent decisions build the same UnifiedGrantEffects structure;
 // this avoids drift between two independent grant builders.
 export const buildUnifiedEffectsFromOptionGrants = (
-  character: Character,
+  character: Pick<Character, "skills">,
   grants: UnifiedOptionGrantInput,
   selectedParameters: Record<string, string> = {},
   keepOverlappingSkillGrants = false,

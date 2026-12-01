@@ -10,6 +10,20 @@ type Events = {
   character_reset: undefined;
   character_deleted: undefined;
   note_saved: { is_new: boolean };
+  /** #35 shadow mode: the new derive() disagrees with the old code. */
+  engine_shadow_mismatch: EngineShadowContext & {
+    area: string;
+    id: string;
+    old: string;
+    new: string;
+  };
+};
+
+type EngineShadowContext = {
+  schema_version: number;
+  class: string;
+  path: string;
+  level: number;
 };
 
 export const analytics = createAnalytics<Events>({

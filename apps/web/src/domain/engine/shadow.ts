@@ -1,0 +1,297 @@
+/**
+ * Why: shadow mode for #35. Runs derive() next to the old code and lists every
+ * value where they disagree, so the new engine can be proven on real sessions
+ * before it drives the UI.
+ * Use in: ./shadowReporter.ts (analytics) and tests. Old values are read from
+ * a character that went through the v1 load path (normalise + reconcile).
+ * Keep out: sending events, UI, and any write back to the character.
+ */
+import { getMinGrantedSkillRank } from "@/domain/character/persistence";
+import {
+  calculateSkillChance,
+  getCharacteristicTotal,
+} from "@/lib/calculations";
+import {
+  SKILL_REFERENCES,
+  getSkillBonusForRank,
+  getSkillRankByKey,
+} from "@/lib/skillReferenceData";
+import type { Character } from "@/types/character";
+import { CHARACTERISTICS, isAbilitySchoolId } from "@/types/enums";
+import type { SourceValueMap } from "@/types/grants/unified";
+import { type AlchemyCircleKey, type DerivedCharacter, derive } from "./derive";
+import { mapV1Id } from "./idMap/idMap";
+import { inputsFromV1Character } from "./inputs";
+
+export type ShadowArea =
+  | "characteristic_bonus"
+  | "characteristic_total"
+  | "skill_granted_rank"
+  | "skill_rank"
+  | "skill_chance_bonus"
+  | "skill_chance"
+  | "resource_max"
+  | "resource_bonus"
+  | "armor_bonus"
+  | "points"
+  | "ability_grant"
+  | "school_unlock"
+  | "school_circle"
+  | "alchemy_free_slots"
+  | "movement"
+  | "unresolved_choice"
+  | "id_map";
+
+export interface ShadowMismatch {
+  area: ShadowArea;
+  /** Stat, skill key, resource, or handbook id (v1 id when unmapped). */
+  id: string;
+  old: string;
+  new: string;
+}
+
+const sum = (map: SourceValueMap | undefined) =>
+  Object.values(map ?? {}).reduce((total, value) => total + value, 0);
+const sortedList = (values: Iterable<string>) => [...values].sort().join(",");
+
+export interface ShadowResult {
+  derived: DerivedCharacter;
+  mismatches: ShadowMismatch[];
+}
+
+export const compareWithLegacy = (legacy: Character): ShadowResult => {
+  const { inputs, unresolved: unreadable } = inputsFromV1Character(legacy);
+  const derived = derive(inputs);
+  const ledger = legacy.grantLedger;
+  const mismatches: ShadowMismatch[] = [];
+  const check = (
+    area: ShadowArea,
+    id: string,
+    oldValue: number | string,
+    newValue: number | string,
+  ) => {
+    if (oldValue === newValue) return;
+    mismatches.push({ area, id, old: String(oldValue), new: String(newValue) });
+  };
+
+  for (const stat of CHARACTERISTICS) {
+    const next = derived.characteristics[stat];
+    check(
+      "characteristic_bonus",
+      stat,
+      legacy.characteristics[stat].bonus,
+      next.grants.total,
+    );
+    check(
+      "characteristic_total",
+      stat,
+      getCharacteristicTotal(legacy.characteristics, stat),
+      next.total,
+    );
+  }
+
+  // Mirrors the skill rank/chance logic of the sheet, battle view and store.
+  for (const reference of SKILL_REFERENCES) {
+    const next = derived.skills[reference.key];
+    const grantedRank = getMinGrantedSkillRank(ledger, reference.key);
+    const rank = Math.max(
+      getSkillRankByKey(legacy.skills, reference.key),
+      grantedRank,
+    );
+    const chanceBonus = legacy.skillChanceBonusesByKey[reference.key] ?? 0;
+    check("skill_granted_rank", reference.key, grantedRank, next.grantedRank);
+    check("skill_rank", reference.key, rank, next.rank);
+    check(
+      "skill_chance_bonus",
+      reference.key,
+      chanceBonus,
+      next.chanceBonus.total,
+    );
+    const bonus = getSkillBonusForRank(reference, rank) + chanceBonus;
+    reference.characteristics.forEach((stat, index) => {
+      check(
+        "skill_chance",
+        `${reference.key}:${stat}`,
+        calculateSkillChance(
+          getCharacteristicTotal(legacy.characteristics, stat),
+          reference.category === "battle",
+          bonus,
+        ),
+        next.chances[index],
+      );
+    });
+  }
+
+  const { resources } = legacy;
+  check(
+    "resource_max",
+    "health",
+    resources.health.max,
+    derived.resources.health.max,
+  );
+  check(
+    "resource_max",
+    "energy",
+    resources.energy.max,
+    derived.resources.energy.max,
+  );
+  check(
+    "resource_max",
+    "stamina",
+    resources.stamina.max,
+    derived.resources.stamina.max,
+  );
+  check(
+    "resource_max",
+    "preparationPoints",
+    resources.maxPreparationPoints,
+    derived.resources.preparationPoints.max,
+  );
+  // The stored bonus also holds hand edits of the maximum (sidebar editor);
+  // those show up here until they become modifiers.
+  check(
+    "resource_bonus",
+    "health",
+    resources.maxHealthBonus,
+    derived.resources.health.bonus.total,
+  );
+  check(
+    "resource_bonus",
+    "energy",
+    resources.maxEnergyBonus,
+    derived.resources.energy.bonus.total,
+  );
+  check(
+    "resource_bonus",
+    "stamina",
+    resources.maxStaminaBonus,
+    derived.resources.stamina.bonus.total,
+  );
+
+  check(
+    "armor_bonus",
+    "talents",
+    legacy.combatStats.armorBonusFromTalents,
+    derived.armorBonus.total,
+  );
+  check(
+    "points",
+    "triumfBaseline",
+    legacy.talentPointBonuses.triumfBaseline,
+    derived.points.triumfBaseline.total,
+  );
+  check(
+    "points",
+    "freeBasicPu",
+    legacy.talentPointBonuses.freeBasicPu,
+    derived.points.freeBasicPu.total,
+  );
+  check(
+    "points",
+    "generalPu",
+    sum(ledger.pointsBonuses.generalPu),
+    derived.points.generalPu.total,
+  );
+  check(
+    "points",
+    "alchemyRecipePu",
+    sum(ledger.pointsBonuses.alchemyRecipePu),
+    derived.points.alchemyRecipePu.total,
+  );
+
+  // Abilities are compared by handbook id: the old side goes through the map.
+  const legacyGranted = new Map<string, string[]>();
+  for (const ability of legacy.abilities.abilities) {
+    if (!ability.abilityId) continue;
+    const handbookId = mapV1Id("abilities", ability.abilityId);
+    if (!handbookId) {
+      check("id_map", ability.abilityId, "v1", "unmapped");
+    }
+    const grantedBy = ability.grantedBySourceIds ?? [];
+    if (grantedBy.length === 0) continue;
+    // v1 has duplicate ids for some handbook entries; merge like derive() does.
+    const key = handbookId ?? `v1:${ability.abilityId}`;
+    const merged = legacyGranted.get(key) ?? [];
+    for (const sourceId of grantedBy) {
+      if (!merged.includes(sourceId)) merged.push(sourceId);
+    }
+    legacyGranted.set(key, merged);
+  }
+  const derivedGranted = Object.entries(derived.abilities).filter(
+    ([, ability]) => ability.grantedBy.length > 0,
+  );
+  for (const [id, ability] of derivedGranted) {
+    check(
+      "ability_grant",
+      id,
+      sortedList(legacyGranted.get(id) ?? []),
+      sortedList(ability.grantedBy),
+    );
+  }
+  for (const [id, grantedBy] of legacyGranted) {
+    if (derived.abilities[id]?.grantedBy.length) continue;
+    check("ability_grant", id, sortedList(grantedBy), "");
+  }
+
+  const schools = new Set([
+    ...legacy.abilities.unlockedClassAbilitySchools,
+    ...Object.keys(derived.unlockedSchools),
+  ]);
+  for (const schoolId of schools) {
+    check(
+      "school_unlock",
+      mapV1Id("schools", schoolId) ?? schoolId,
+      legacy.abilities.unlockedClassAbilitySchools.includes(
+        schoolId as (typeof legacy.abilities.unlockedClassAbilitySchools)[number],
+      )
+        ? "unlocked"
+        : "",
+      isAbilitySchoolId(schoolId) && derived.unlockedSchools[schoolId]?.length
+        ? "unlocked"
+        : "",
+    );
+  }
+  const circleSchools = new Set([
+    ...Object.keys(legacy.abilities.unlockedClassAbilityCircles),
+    ...Object.keys(derived.schoolCircles),
+  ]);
+  for (const schoolId of circleSchools) {
+    check(
+      "school_circle",
+      mapV1Id("schools", schoolId) ?? schoolId,
+      legacy.abilities.unlockedClassAbilityCircles[
+        schoolId as keyof typeof legacy.abilities.unlockedClassAbilityCircles
+      ] ?? 0,
+      (isAbilitySchoolId(schoolId) && derived.schoolCircles[schoolId]?.total) ||
+        0,
+    );
+  }
+  for (const circle of ["0", "1", "2", "3"] as AlchemyCircleKey[]) {
+    check(
+      "alchemy_free_slots",
+      circle,
+      sum(
+        ledger.alchemyFreeRecipeSlotsByCircle[
+          Number(circle) as keyof typeof ledger.alchemyFreeRecipeSlotsByCircle
+        ],
+      ),
+      derived.alchemyFreeRecipeSlots[circle]?.total ?? 0,
+    );
+  }
+
+  const { combatStats } = legacy;
+  check(
+    "movement",
+    "movement",
+    combatStats.movement,
+    derived.movement.movement,
+  );
+  check("movement", "charge", combatStats.charge, derived.movement.charge);
+  check("movement", "run", combatStats.run, derived.movement.run);
+
+  for (const choice of [...unreadable, ...derived.unresolvedChoices]) {
+    check("unresolved_choice", choice, "", "missing rule data");
+  }
+
+  return { derived, mismatches };
+};
