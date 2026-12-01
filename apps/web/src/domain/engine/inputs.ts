@@ -4,10 +4,13 @@
  * anything up by a display name or label.
  * `inputsFromV1Character` is the only place that reads a v1 character: it takes
  * the choices, translates v1's label-keyed creation picks to ids, and ignores
- * everything v1 stores as a result (ledger, `bonus`, maxima, granted flags).
+ * everything v1 stores as a result (`bonus`, maxima, granted flags). The
+ * ledger is read only to split v1 skill ranks and resource bonuses into
+ * bought levels and hand-edit modifiers.
  * Use in: derive() callers, the shadow comparison, the future save migrator.
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
+import { getMinGrantedSkillRank } from "@/domain/character/persistence";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
@@ -32,9 +35,40 @@ export interface EngineCharacteristicInput {
   base: number;
   /** XP development bought by the player. */
   development: number;
-  /** Typed in by the player (v1 has no item modifiers yet). */
-  equipment: number;
-  temporary: number;
+}
+
+/** What a modifier changes. Only additive amounts; nothing is overridden. */
+export type ModifierTarget =
+  | { kind: "skill"; skillKey: SkillKey; aspect: "rank" | "chance" }
+  | { kind: "characteristic"; stat: Characteristic }
+  | {
+      kind: "resourceMax";
+      resource:
+        | "health"
+        | "energy"
+        | "stamina"
+        | "preparationPoints"
+        | "destinyPoints";
+    }
+  | { kind: "armor" }
+  | { kind: "damage" }
+  | { kind: "um" };
+
+/**
+ * A manual edit (#35 decision 1): an additive amount on one target, with
+ * where it came from. Temporary ones are cleared by the player (buffs).
+ */
+export interface EngineModifier {
+  id: string;
+  target: ModifierTarget;
+  amount: number;
+  /** Where it comes from ("equipment", "gm", "v1:hand-edit"…). */
+  source: string;
+  /** What the sheet shows next to the amount. */
+  label: string;
+  temporary: boolean;
+  /** Given by the GM for free (no PU, no item). */
+  freeFromGm: boolean;
 }
 
 export interface EnginePathDecisionInput {
@@ -77,10 +111,11 @@ export interface EngineInputs {
   /** Abilities the player bought with PU (v1 ids). */
   boughtAbilityIds: string[];
   /**
-   * v1 skill ranks. v1 mixes bought and granted ranks in one number, so until
-   * the skills slice stores bought levels this is used as a floor only.
+   * Skill rank levels bought with PU (#35 decision 2), e.g. `{ atletyka: [2, 3] }`.
+   * A level a grant also covers is refunded, not lost.
    */
-  legacySkillRanks: Record<SkillKey, number>;
+  boughtSkillLevels: Record<SkillKey, number[]>;
+  modifiers: EngineModifier[];
 }
 
 export interface V1InputsResult {
@@ -99,6 +134,77 @@ const v1SkillPackageLabel = (skills: { skillKey: string; rank: number }[]) =>
   skills
     .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
     .join(", ");
+
+const sumValues = (values: Record<string, number> | undefined) =>
+  Object.values(values ?? {}).reduce((total, value) => total + value, 0);
+
+// v1 stores one rank per skill. Levels above the highest grant are the ones the
+// player added; v1 cannot tell PU purchases from hand edits, so all count as
+// bought (v1 charges PU for them too).
+const v1BoughtSkillLevels = (character: Character) => {
+  const bought: Record<SkillKey, number[]> = {};
+  for (const [key, progress] of Object.entries(character.skills)) {
+    const rank = Math.max(0, Math.floor(progress?.rank ?? 0));
+    const granted = getMinGrantedSkillRank(character.grantLedger, key);
+    if (rank <= granted) continue;
+    bought[key] = Array.from(
+      { length: rank - granted },
+      (_, index) => granted + index + 1,
+    );
+  }
+  return bought;
+};
+
+// v1 characteristic equipment/temporary fields and the hand-edited part of the
+// resource maxima (stored bonus minus what grants give) become modifiers.
+const v1Modifiers = (character: Character): EngineModifier[] => {
+  const modifiers: EngineModifier[] = [];
+  for (const stat of CHARACTERISTICS) {
+    const { equipment, temporary } = character.characteristics[stat];
+    if (equipment) {
+      modifiers.push({
+        id: `v1:equipment:${stat}`,
+        target: { kind: "characteristic", stat },
+        amount: equipment,
+        source: "equipment",
+        label: "Ekwipunek",
+        temporary: false,
+        freeFromGm: false,
+      });
+    }
+    if (temporary) {
+      modifiers.push({
+        id: `v1:temporary:${stat}`,
+        target: { kind: "characteristic", stat },
+        amount: temporary,
+        source: "temporary",
+        label: "Tymczasowe",
+        temporary: true,
+        freeFromGm: false,
+      });
+    }
+  }
+  const { resources, grantLedger } = character;
+  const handEdits = [
+    ["health", resources.maxHealthBonus],
+    ["energy", resources.maxEnergyBonus],
+    ["stamina", resources.maxStaminaBonus],
+  ] as const;
+  for (const [resource, stored] of handEdits) {
+    const amount = stored - sumValues(grantLedger.resourceMaxBonuses[resource]);
+    if (!amount) continue;
+    modifiers.push({
+      id: `v1:hand-edit:${resource}`,
+      target: { kind: "resourceMax", resource },
+      amount,
+      source: "v1:hand-edit",
+      label: "Ręczna zmiana",
+      temporary: false,
+      freeFromGm: false,
+    });
+  }
+  return modifiers;
+};
 
 /** Reads the choices of a v1 character. Throws only when race or class is not a known id. */
 export const inputsFromV1Character = (character: Character): V1InputsResult => {
@@ -186,15 +292,7 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     characteristics: Object.fromEntries(
       CHARACTERISTICS.map((stat) => {
         const value = character.characteristics[stat];
-        return [
-          stat,
-          {
-            base: value.base,
-            development: value.development,
-            equipment: value.equipment,
-            temporary: value.temporary,
-          },
-        ];
+        return [stat, { base: value.base, development: value.development }];
       }),
     ) as Record<Characteristic, EngineCharacteristicInput>,
     creation: {
@@ -211,12 +309,8 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     boughtAbilityIds: character.abilities.abilities
       .filter((ability) => ability.bought && ability.abilityId)
       .map((ability) => ability.abilityId as string),
-    legacySkillRanks: Object.fromEntries(
-      Object.entries(character.skills).map(([key, progress]) => [
-        key,
-        Math.max(0, Math.floor(progress?.rank ?? 0)),
-      ]),
-    ),
+    boughtSkillLevels: v1BoughtSkillLevels(character),
+    modifiers: v1Modifiers(character),
   };
   return { inputs, unresolved };
 };

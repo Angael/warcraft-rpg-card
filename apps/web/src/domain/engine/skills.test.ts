@@ -1,0 +1,187 @@
+import {
+  calculateSkillChance,
+  getCharacteristicTotal,
+} from "@/lib/calculations";
+import {
+  SKILL_REFERENCES,
+  getSkillBonusForRank,
+  getSkillRankByKey,
+} from "@/lib/skillReferenceData";
+import { describe, expect, it } from "vitest";
+import dalinar from "../character/__fixtures__/v1-saves/dalinar.json";
+import sali from "../character/__fixtures__/v1-saves/sali.json";
+import zhaara from "../character/__fixtures__/v1-saves/zhaara.json";
+import {
+  getMinGrantedSkillRank,
+  parseStoredCharacter,
+} from "../character/persistence";
+import { derive } from "./derive";
+import { type EngineModifier, inputsFromV1Character } from "./inputs";
+import { type SkillsInputs, deriveSkills } from "./skills";
+
+const STAT = 40;
+
+const skillsInputs = (overrides: Partial<SkillsInputs> = {}): SkillsInputs => ({
+  grants: {},
+  chanceGrants: {},
+  boughtLevels: {},
+  modifiers: [],
+  characteristicTotal: () => STAT,
+  ...overrides,
+});
+
+const rankModifier = (
+  skillKey: string,
+  amount: number,
+  temporary: boolean,
+): EngineModifier => ({
+  id: `test:${skillKey}`,
+  target: { kind: "skill", skillKey, aspect: "rank" },
+  amount,
+  source: "gm",
+  label: "Test",
+  temporary,
+  freeFromGm: true,
+});
+
+const load = (save: unknown) => {
+  const character = parseStoredCharacter(save);
+  if (!character) throw new Error("fixture failed to load");
+  return character;
+};
+
+describe("deriveSkills (#35 skills slice)", () => {
+  it("follows a grant change", () => {
+    const one = deriveSkills(
+      skillsInputs({ grants: { parada: [{ sourceId: "a", amount: 1 }] } }),
+    ).parada;
+    const two = deriveSkills(
+      skillsInputs({
+        grants: {
+          parada: [
+            { sourceId: "a", amount: 1 },
+            { sourceId: "b", amount: 2 },
+          ],
+        },
+      }),
+    ).parada;
+    expect(one.rank).toBe(1);
+    expect(two.rank).toBe(2);
+    expect(two.grantedBy.map((part) => part.sourceId)).toEqual(["a", "b"]);
+  });
+
+  it("uses the handbook chance formula (battle 10 + 1/2 stat, others 15 + 1/2 stat)", () => {
+    const skills = deriveSkills(skillsInputs());
+    expect(skills.parada.chances).toEqual([10 + STAT / 2]);
+    expect(skills.atletyka.chances).toEqual([15 + STAT / 2]);
+  });
+
+  it("refunds a level bought before a grant covers it", () => {
+    const before = deriveSkills(
+      skillsInputs({ boughtLevels: { parada: [1, 2] } }),
+    ).parada;
+    expect(before.rank).toBe(2);
+    expect(before.puSpent).toBe(1 + 2);
+    expect(before.nextLevelCost).toBe(3);
+
+    const granted = deriveSkills(
+      skillsInputs({
+        boughtLevels: { parada: [1, 2] },
+        grants: { parada: [{ sourceId: "talent", amount: 1 }] },
+      }),
+    ).parada;
+    expect(granted.rank).toBe(2);
+    expect(granted.refunds).toEqual([{ level: 1, pu: 1 }]);
+    expect(granted.puSpent).toBe(2);
+  });
+
+  it("keeps bought levels when a grant is removed", () => {
+    const withGrant = deriveSkills(
+      skillsInputs({
+        boughtLevels: { parada: [3] },
+        grants: { parada: [{ sourceId: "path", amount: 2 }] },
+      }),
+    ).parada;
+    expect(withGrant.rank).toBe(3);
+    const withoutGrant = deriveSkills(
+      skillsInputs({ boughtLevels: { parada: [3] } }),
+    ).parada;
+    // Level 3 alone has no levels 1-2 under it.
+    expect(withoutGrant.rank).toBe(0);
+    expect(withoutGrant.boughtLevels).toEqual([3]);
+    expect(withoutGrant.nextLevelCost).toBe(1);
+  });
+
+  it("adds a temporary rank bonus on top, without changing the PU price", () => {
+    const skill = deriveSkills(
+      skillsInputs({
+        grants: { parada: [{ sourceId: "race", amount: 1 }] },
+        modifiers: [rankModifier("parada", 1, true)],
+      }),
+    ).parada;
+    expect(skill.baseRank).toBe(1);
+    expect(skill.rank).toBe(2);
+    expect(skill.rankModifiers.parts).toEqual([
+      { sourceId: "modifier:test:parada", amount: 1 },
+    ]);
+    expect(skill.nextLevelCost).toBe(2);
+  });
+});
+
+describe("skills inside derive (#35 skills slice)", () => {
+  it("raises max stamina at Athletics rank 5", () => {
+    const { inputs } = inputsFromV1Character(load(dalinar));
+    const without = { ...inputs, boughtSkillLevels: {} };
+    const rank5 = {
+      ...inputs,
+      boughtSkillLevels: { atletyka: [1, 2, 3, 4, 5] },
+    };
+    expect(derive(without).skills.atletyka.rank).toBeLessThan(5);
+    expect(derive(rank5).skills.atletyka.rank).toBe(5);
+    expect(derive(rank5).resources.stamina.max).toBe(
+      derive(without).resources.stamina.max + 1,
+    );
+  });
+
+  it("reads Sali's hand-edited max energy as a modifier", () => {
+    const { inputs } = inputsFromV1Character(load(sali));
+    expect(inputs.modifiers).toContainEqual(
+      expect.objectContaining({
+        target: { kind: "resourceMax", resource: "energy" },
+        amount: 1,
+      }),
+    );
+  });
+
+  // Same values the golden test (v1Saves.golden.test.ts) snapshots.
+  for (const [name, save] of Object.entries({ dalinar, sali, zhaara })) {
+    it(`derives ${name}'s skills like the golden snapshot`, () => {
+      const character = load(save);
+      const derived = derive(inputsFromV1Character(character).inputs);
+      for (const reference of SKILL_REFERENCES) {
+        const rank = Math.max(
+          getSkillRankByKey(character.skills, reference.key),
+          getMinGrantedSkillRank(character.grantLedger, reference.key),
+        );
+        const bonus =
+          getSkillBonusForRank(reference, rank) +
+          (character.skillChanceBonusesByKey[reference.key] ?? 0);
+        const skill = derived.skills[reference.key];
+        expect([reference.key, skill.rank, skill.bonus, skill.chances]).toEqual(
+          [
+            reference.key,
+            rank,
+            bonus,
+            reference.characteristics.map((stat) =>
+              calculateSkillChance(
+                getCharacteristicTotal(character.characteristics, stat),
+                reference.category === "battle",
+                bonus,
+              ),
+            ),
+          ],
+        );
+      }
+    });
+  }
+});

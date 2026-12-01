@@ -7,6 +7,8 @@
  * Inputs are ids only (./inputs.ts); nothing here matches by display name.
  * Abilities are keyed by handbook id, so two v1 ids for the same handbook
  * entry merge into one ability instead of overwriting each other.
+ * Skills are calculated in ./skills.ts; modifiers (manual edits) are added
+ * on top of grants, never as overrides.
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
@@ -23,7 +25,6 @@ import {
   calculateMovement,
   calculatePreparationPoints,
   calculateRun,
-  calculateSkillChance,
 } from "@/lib/calculations";
 import {
   buildPathDecisionSourceId,
@@ -39,10 +40,6 @@ import {
   buildUnifiedEffectsFromOptionGrants,
 } from "@/lib/grants/effectsBuilder";
 import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
-import {
-  SKILL_REFERENCES,
-  getSkillBonusForRank,
-} from "@/lib/skillReferenceData";
 import type { PathDecisionOptionGrant } from "@/types/classProgression";
 import {
   type AbilitySchoolId,
@@ -57,7 +54,10 @@ import type {
 } from "@/types/grants/unified";
 import type { TalentTier } from "@/types/talentProgression";
 import { mapV1Id } from "./idMap/idMap";
-import type { EngineInputs } from "./inputs";
+import type { EngineInputs, EngineModifier } from "./inputs";
+import { type DerivedSkill, deriveSkills } from "./skills";
+
+export type { DerivedSkill } from "./skills";
 
 export interface Contribution {
   sourceId: string;
@@ -77,21 +77,11 @@ export interface DerivedCharacteristic {
   base: number;
   grants: Breakdown;
   development: number;
-  equipment: number;
-  temporary: number;
+  /** Permanent characteristic modifiers (equipment, GM gifts…). */
+  equipment: Breakdown;
+  /** Temporary characteristic modifiers. */
+  temporary: Breakdown;
   total: number;
-}
-
-export interface DerivedSkill {
-  /** Highest rank any source grants. */
-  grantedRank: number;
-  grantedBy: Contribution[];
-  rank: number;
-  chanceBonus: Breakdown;
-  /** Rank bonus + chance bonus, as the sheet shows it. */
-  bonus: number;
-  /** One chance per characteristic the skill tests. */
-  chances: number[];
 }
 
 export interface DerivedAbility {
@@ -500,59 +490,69 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     }
   }
 
+  const modifierPart = (modifier: EngineModifier) => ({
+    sourceId: `modifier:${modifier.id}`,
+    amount: modifier.amount,
+  });
+  const statModifiers = (stat: Characteristic, temporary: boolean) => {
+    const breakdown = emptyBreakdown();
+    for (const modifier of inputs.modifiers) {
+      if (
+        modifier.target.kind === "characteristic" &&
+        modifier.target.stat === stat &&
+        modifier.temporary === temporary
+      ) {
+        breakdown.parts.push(modifierPart(modifier));
+        breakdown.total += modifier.amount;
+      }
+    }
+    return breakdown;
+  };
+  for (const modifier of inputs.modifiers) {
+    const { target } = modifier;
+    if (target.kind === "resourceMax") {
+      const breakdown = breakdownMap(resourceBonus, target.resource);
+      breakdown.parts.push(modifierPart(modifier));
+      breakdown.total += modifier.amount;
+    } else if (target.kind === "armor") {
+      armorBonus.parts.push(modifierPart(modifier));
+      armorBonus.total += modifier.amount;
+    }
+    // damage and um targets are typed only until the combat slice.
+  }
+
   const characteristics = Object.fromEntries(
     CHARACTERISTICS.map((stat) => {
       const input = inputs.characteristics[stat];
       const grants = statGrants[stat];
+      const equipment = statModifiers(stat, false);
+      const temporary = statModifiers(stat, true);
       return [
         stat,
         {
           ...input,
           grants,
+          equipment,
+          temporary,
           total:
             input.base +
             grants.total +
             input.development +
-            input.equipment +
-            input.temporary,
+            equipment.total +
+            temporary.total,
         },
       ];
     }),
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
-  const skills = Object.fromEntries(
-    SKILL_REFERENCES.map((reference) => {
-      const grantedBy = skillGrants[reference.key] ?? [];
-      const grantedRank = grantedBy.reduce(
-        (max, part) => Math.max(max, part.amount),
-        0,
-      );
-      const rank = Math.max(
-        grantedRank,
-        inputs.legacySkillRanks[reference.key] ?? 0,
-      );
-      const chanceBonus = skillChance[reference.key] ?? emptyBreakdown();
-      const bonus = getSkillBonusForRank(reference, rank) + chanceBonus.total;
-      return [
-        reference.key,
-        {
-          grantedRank,
-          grantedBy,
-          rank,
-          chanceBonus,
-          bonus,
-          chances: reference.characteristics.map((stat) =>
-            calculateSkillChance(
-              total(stat),
-              reference.category === "battle",
-              bonus,
-            ),
-          ),
-        },
-      ];
-    }),
-  ) as Record<SkillKey, DerivedSkill>;
+  const skills: Record<SkillKey, DerivedSkill> = deriveSkills({
+    grants: skillGrants,
+    chanceGrants: skillChance,
+    boughtLevels: inputs.boughtSkillLevels,
+    modifiers: inputs.modifiers,
+    characteristicTotal: total,
+  });
 
   const resource = (key: ResourceBonusKey) =>
     resourceBonus[key] ?? emptyBreakdown();
