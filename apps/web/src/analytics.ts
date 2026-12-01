@@ -17,8 +17,6 @@ type Events = {
     old: string;
     new: string;
   };
-  /** #35 shadow mode: derive() threw. */
-  engine_shadow_error: EngineShadowContext & { message: string };
 };
 
 type EngineShadowContext = {

@@ -353,4 +353,18 @@ describe("engine shadow reporter", () => {
     createShadowReporter(track).report(createDefaultCharacter());
     expect(track).not.toHaveBeenCalled();
   });
+
+  it("reports a derive() throw through captureError, not track", () => {
+    const track = vi.fn();
+    const captureError = vi.fn();
+    const character = structuredClone(load(dalinar));
+    // @ts-expect-error: a broken save must not break the sheet
+    character.characteristics = undefined;
+    createShadowReporter(track, captureError).report(character);
+    expect(track).not.toHaveBeenCalled();
+    expect(captureError).toHaveBeenCalledWith(
+      expect.any(Error),
+      expect.objectContaining({ source: "engine_shadow", schema_version: 1 }),
+    );
+  });
 });

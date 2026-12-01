@@ -2,6 +2,7 @@
  * Why: send shadow-mode mismatches (#35) to the owner's analytics so the new
  * engine is checked against real sessions. Each distinct mismatch is sent once
  * per page session, with a cap, so autosave-driven reruns cannot flood events.
+ * A derive() throw goes through captureError (stack, grouping, breadcrumbs).
  * Use in: the lazy store hook (src/store/engineShadow.ts) and tests.
  * Keep out: comparison logic (./shadow.ts). Never send names or free text.
  */
@@ -13,6 +14,7 @@ import { compareWithLegacy } from "./shadow";
 export const MAX_SHADOW_EVENTS_PER_SESSION = 40;
 
 type Track = typeof analytics.track;
+type CaptureError = typeof analytics.captureError;
 
 export interface ShadowReporter {
   report: (character: Character) => void;
@@ -22,9 +24,9 @@ const clip = (value: string) => value.slice(0, 120);
 
 export const createShadowReporter = (
   track: Track = analytics.track,
+  captureError: CaptureError = analytics.captureError,
 ): ShadowReporter => {
   const sent = new Set<string>();
-  let errorSent = false;
 
   return {
     report: (character) => {
@@ -39,12 +41,8 @@ export const createShadowReporter = (
       try {
         mismatches = compareWithLegacy(character).mismatches;
       } catch (error) {
-        if (errorSent) return;
-        errorSent = true;
-        track("engine_shadow_error", {
-          ...context,
-          message: clip(error instanceof Error ? error.message : String(error)),
-        });
+        // minalytics dedupes repeats of the same error per page.
+        captureError(error, { source: "engine_shadow", ...context });
         return;
       }
       for (const mismatch of mismatches) {
