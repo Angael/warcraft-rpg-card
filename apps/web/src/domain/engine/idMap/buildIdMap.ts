@@ -2,6 +2,10 @@
  * Why: build the v1 → handbook id map by matching every v1 persisted id to a
  * handbook entry by name/slug inside the right parent (ported from the v2
  * prototype's scripts/build-id-map.ts, adapted to main's handbook data).
+ * Matching never leaves the parent: an id whose parent (race, origin, school,
+ * path) is unmapped, or whose name is not in that parent, is reported as
+ * unmatched and must be curated or explained in ./curated.ts. A wrong match
+ * would silently move a player's ability to another book in the migrator.
  * Use in: idMap.test.ts only. It regenerates `idMap.generated.json` and fails
  * when the checked-in file is stale (`pnpm vitest -u` rewrites it).
  * Keep out: runtime code. The app reads the generated file through ./idMap.
@@ -21,7 +25,11 @@ import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { CLASS_ID, ORIGIN_ID, RACE_ID } from "@/types/enums";
 import { slugify } from "@wrpg/handbook";
-import { CURATED, CURATED_PATH_OPTIONS } from "./curated";
+import {
+  CURATED,
+  CURATED_PATH_OPTIONS,
+  FALLBACK_ABILITY_PARENTS,
+} from "./curated";
 
 /** The handbook entry fields the matcher reads. */
 export interface IdMapHandbookEntry {
@@ -81,14 +89,12 @@ export const buildIdMap = (handbook: IdMapHandbookEntry[]): BuiltIdMap => {
   const pathOptions: Record<string, string[]> = { ...CURATED_PATH_OPTIONS };
   const unmatched: string[] = [];
 
-  const pick = (
-    category: IdMapCategory,
-    v1Id: string,
+  // One unique hit by name, then by id slug, then by name prefix; else undefined.
+  const match = (
     candidates: IdMapHandbookEntry[],
     name: string,
     fallbackSlug?: string,
   ): string | undefined => {
-    if (map[category][v1Id]) return map[category][v1Id];
     const key = nameKey(name);
     let hit = candidates.filter((entry) => nameKey(entry.name) === key);
     if (hit.length !== 1 && fallbackSlug) {
@@ -101,9 +107,27 @@ export const buildIdMap = (handbook: IdMapHandbookEntry[]): BuiltIdMap => {
           key.startsWith(nameKey(entry.name)),
       );
     }
-    if (hit.length === 1) {
-      map[category][v1Id] = hit[0].id;
-      return hit[0].id;
+    return hit.length === 1 ? hit[0].id : undefined;
+  };
+
+  // Tiers are tried in order; a later tier is only used when an earlier one has no unique hit.
+  const pick = (
+    category: IdMapCategory,
+    v1Id: string,
+    candidates: IdMapHandbookEntry[] | IdMapHandbookEntry[][],
+    name: string,
+    fallbackSlug?: string,
+  ): string | undefined => {
+    if (map[category][v1Id]) return map[category][v1Id];
+    const tiers = Array.isArray(candidates[0])
+      ? (candidates as IdMapHandbookEntry[][])
+      : [candidates as IdMapHandbookEntry[]];
+    for (const tier of tiers) {
+      const id = match(tier, name, fallbackSlug);
+      if (id) {
+        map[category][v1Id] = id;
+        return id;
+      }
     }
     unmatched.push(`${category}:${v1Id}`);
     return undefined;
@@ -174,50 +198,56 @@ export const buildIdMap = (handbook: IdMapHandbookEntry[]): BuiltIdMap => {
 
   // --- abilities ---
   const allAbilities = kind("ability");
+  const abilitiesOf = (parentId: string | undefined): IdMapHandbookEntry[] =>
+    parentId
+      ? allAbilities.filter((ability) => ability.parentId === parentId)
+      : [];
+  // Abilities of every origin of a race: v1 race books file some origin
+  // abilities under the race, a pseudo origin, or a sibling origin.
+  const raceOriginAbilities = (raceHb: string | undefined) => {
+    if (!raceHb) return [];
+    const origins = new Set(
+      kind("origin")
+        .filter((origin) => origin.parentId === raceHb)
+        .map((origin) => origin.id),
+    );
+    return allAbilities.filter(
+      (ability) => ability.parentId && origins.has(ability.parentId),
+    );
+  };
   for (const [abilityId, entry] of Object.entries(ABILITY_REGISTRY_BY_ID)) {
     const parts = abilityId.split(":");
     const tail = parts[parts.length - 1];
-    let candidates: IdMapHandbookEntry[] = [];
+    const v1Parent = parts.slice(0, -1).join(":");
+    const tiers: IdMapHandbookEntry[][] = [];
     if (parts[0] === "school") {
-      const schoolHb = map.schools[parts[1]];
-      candidates = schoolHb
-        ? allAbilities.filter((ability) => ability.parentId === schoolHb)
-        : [];
+      tiers.push(abilitiesOf(map.schools[parts[1]]));
     } else if (parts[0] === "race") {
       const raceHb = map.races[parts[1]];
-      candidates = allAbilities.filter(
-        (ability) => ability.parentId === raceHb,
-      );
+      tiers.push(abilitiesOf(raceHb), raceOriginAbilities(raceHb));
     } else if (parts[0] === "origin") {
-      const originHb = map.origins[`${parts[1]}__${parts[2]}`];
       const raceHb = map.races[parts[1]];
-      // Race books put race-wide extras under pseudo origins; the handbook
-      // keeps those under the race itself.
-      candidates = allAbilities.filter(
-        (ability) =>
-          (originHb && ability.parentId === originHb) ||
-          (!originHb && ability.parentId === raceHb),
+      // Pseudo origins (race-wide extras) map to the race itself.
+      tiers.push(
+        abilitiesOf(map.origins[`${parts[1]}__${parts[2]}`] ?? raceHb),
+        [...abilitiesOf(raceHb), ...raceOriginAbilities(raceHb)],
       );
     } else if (parts[0] === "path") {
       const pathHb = map.classPaths[`${parts[1]}_${parts[2]}`];
-      candidates = kind("pathOption").filter(
-        (option) => option.classPathId === pathHb,
+      tiers.push(
+        pathHb
+          ? kind("pathOption").filter((option) => option.classPathId === pathHb)
+          : [],
       );
     } else if (parts[0] === "class" && parts[1] === "talent") {
-      candidates = kind("talent").filter(
-        (talent) => talent.classId === `class:${parts[2]}`,
+      tiers.push(
+        kind("talent").filter(
+          (talent) => talent.classId === `class:${parts[2]}`,
+        ),
       );
     }
-    if (map.abilities[abilityId]) continue;
-    if (pick("abilities", abilityId, candidates, entry.name, tail)) continue;
-    // Fallback: a unique ability with the same name anywhere in the handbook.
-    const global = allAbilities.filter(
-      (ability) => nameKey(ability.name) === nameKey(entry.name),
-    );
-    if (global.length === 1) {
-      unmatched.pop();
-      map.abilities[abilityId] = global[0].id;
-    }
+    tiers.push(...(FALLBACK_ABILITY_PARENTS[v1Parent] ?? []).map(abilitiesOf));
+    pick("abilities", abilityId, tiers, entry.name, tail);
   }
 
   // --- path levels & options ---

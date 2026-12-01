@@ -9,7 +9,7 @@ import {
   buildIdMap,
   renderGeneratedIdMap,
 } from "./buildIdMap";
-import { UNMAPPED } from "./curated";
+import { ALLOWED_ALIASES, UNMAPPED } from "./curated";
 import { mapV1Id } from "./idMap";
 
 const HANDBOOK_DIR = path.resolve(
@@ -46,6 +46,29 @@ describe("v1 → handbook id map (#35)", () => {
       (entry) => !built.unmatched.includes(entry),
     );
     expect(stale).toEqual([]);
+  });
+
+  // Per category: a v1 talent option and its talent ability are meant to
+  // share one handbook entry.
+  it("maps two v1 ids of a category to one handbook id only when ALLOWED_ALIASES says so", () => {
+    const byTarget = new Map<string, string[]>();
+    for (const [category, entries] of Object.entries(built.map)) {
+      for (const [v1Id, target] of Object.entries(entries)) {
+        const key = `${category}:${target}`;
+        byTarget.set(key, [...(byTarget.get(key) ?? []), v1Id]);
+      }
+    }
+    const shared = [...byTarget].filter(([, v1Ids]) => v1Ids.length > 1);
+    expect(
+      shared.filter(
+        ([key]) => !ALLOWED_ALIASES[key.slice(key.indexOf(":") + 1)],
+      ),
+    ).toEqual([]);
+    expect(
+      Object.keys(ALLOWED_ALIASES).filter(
+        (target) => (byTarget.get(`abilities:${target}`)?.length ?? 0) < 2,
+      ),
+    ).toEqual([]);
   });
 
   it("points only at handbook entries that exist", () => {

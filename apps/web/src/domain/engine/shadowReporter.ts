@@ -31,11 +31,12 @@ export const createShadowReporter = (
   return {
     report: (character) => {
       if (!character.isCreated) return;
+      // Optional reads: a broken save must still reach captureError below.
       const context = {
         schema_version: character.schemaVersion,
         class: character.classId,
         path: character.pathId,
-        level: character.experience.level,
+        level: character.experience?.level,
       };
       let mismatches: ReturnType<typeof compareWithLegacy>["mismatches"];
       try {

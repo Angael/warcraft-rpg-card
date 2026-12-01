@@ -4,6 +4,9 @@
  * alchemy quests) and calculates the sheet with a per-source breakdown, so
  * nothing computed has to be stored in the save.
  * Use in: shadow mode (./shadow.ts) today; the sheet once each area is proven.
+ * Inputs are ids only (./inputs.ts); nothing here matches by display name.
+ * Abilities are keyed by handbook id, so two v1 ids for the same handbook
+ * entry merge into one ability instead of overwriting each other.
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
@@ -39,11 +42,15 @@ import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import {
   SKILL_REFERENCES,
   getSkillBonusForRank,
-  getSkillNameByKey,
 } from "@/lib/skillReferenceData";
 import type { PathDecisionOptionGrant } from "@/types/classProgression";
-import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
+import {
+  type AbilitySchoolId,
+  CHARACTERISTICS,
+  type Characteristic,
+} from "@/types/enums";
 import type {
+  SkillKey,
   UnifiedGrantEffects,
   UnifiedPointsBonuses,
   UnifiedResourceMaxBonuses,
@@ -90,14 +97,17 @@ export interface DerivedSkill {
 export interface DerivedAbility {
   /** Handbook id; undefined when the v1 id has no handbook counterpart. */
   handbookId?: string;
-  v1Id: string;
+  /** Every v1 id that names this ability (v1 has duplicates of some entries). */
+  v1Ids: string[];
   grantedBy: string[];
   bought: boolean;
 }
 
+export type AlchemyCircleKey = "0" | "1" | "2" | "3";
+
 export interface DerivedCharacter {
   characteristics: Record<Characteristic, DerivedCharacteristic>;
-  skills: Record<string, DerivedSkill>;
+  skills: Record<SkillKey, DerivedSkill>;
   resources: {
     health: { max: number; bonus: Breakdown };
     energy: { max: number; bonus: Breakdown };
@@ -109,16 +119,21 @@ export interface DerivedCharacter {
   points: Record<PointsBonusKey, Breakdown>;
   /** Keyed by handbook id (or `v1:<id>` when unmapped). */
   abilities: Record<string, DerivedAbility>;
-  unlockedSchools: Record<string, string[]>;
-  schoolCircles: Record<string, Breakdown>;
-  alchemyFreeRecipeSlots: Record<string, Breakdown>;
+  unlockedSchools: Partial<Record<AbilitySchoolId, string[]>>;
+  schoolCircles: Partial<Record<AbilitySchoolId, Breakdown>>;
+  alchemyFreeRecipeSlots: Partial<Record<AlchemyCircleKey, Breakdown>>;
   movement: { movement: number; charge: number; run: number };
   /** Choices that point at rule data that no longer exists ("<source>:<optionId>"). */
   unresolvedChoices: string[];
 }
 
-interface GrantSource {
+export interface GrantSource {
+  /** What the breakdown shows ("+2 from <sourceId>"); options of one path level share it. */
   sourceId: string;
+  /** Unique per picked option, so siblings at one path level count as other sources. */
+  key: string;
+  /** When the source was gained: 0 creation, then character level; quests last. */
+  order: number;
   effects: UnifiedGrantEffects;
 }
 
@@ -137,26 +152,34 @@ const toEffects = (
     true,
   );
 
-const skillPackageLabel = (skills: { skillKey: string; rank: number }[]) =>
-  skills
-    .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
-    .join(", ");
+const CREATION_ORDER = 0;
+// v1 does not record when a quest was finished; treat quests as the latest source.
+const QUEST_ORDER = Number.POSITIVE_INFINITY;
 
-const creationSources = (inputs: EngineInputs): GrantSource[] => {
+const sameSkillSet = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((key) => b.includes(key));
+
+const creationSources = (
+  inputs: EngineInputs,
+  unresolved: string[],
+): GrantSource[] => {
   const sources: GrantSource[] = [];
+  const creation = (sourceId: string, effects: UnifiedGrantEffects) =>
+    sources.push({ sourceId, key: sourceId, order: CREATION_ORDER, effects });
+
   const race = getRaceStartingData(inputs.raceId);
   const raceBook = getRaceAbilityBook(inputs.raceId);
   if (race) {
-    sources.push({
-      sourceId: `race:${inputs.raceId}`,
-      effects: toEffects({
+    creation(
+      `race:${inputs.raceId}`,
+      toEffects({
         statBonuses: race.base.stats,
         skillRanks: race.base.skills,
         abilities: (raceBook?.baseAbilities ?? []).flatMap((ability) =>
           ability.id ? [{ id: ability.id }] : [],
         ),
       }),
-    });
+    );
   }
 
   const origin = inputs.originId
@@ -166,58 +189,74 @@ const creationSources = (inputs: EngineInputs): GrantSource[] => {
     const originAbilities =
       raceBook?.origins.find((entry) => entry.originId === inputs.originId)
         ?.abilities ?? [];
-    sources.push({
-      sourceId: `origin:${inputs.originId}`,
-      effects: toEffects({
+    creation(
+      `origin:${inputs.originId}`,
+      toEffects({
         statBonuses: origin.stats,
         skillRanks: origin.skills,
         abilities: originAbilities.flatMap((ability) =>
           ability.id ? [{ id: ability.id }] : [],
         ),
       }),
-    });
+    );
   }
 
   const classData = getClassStartingData(inputs.classId);
   if (classData) {
+    const sourceId = `class:${inputs.classId}`;
     const stats: Partial<Record<string, number>> = { ...classData.stats };
-    const { chosenStat, chosenAbilityName, advancedSkillPackageLabel } =
+    const { chosenStat, chosenAbilityId, advancedSkillPackage } =
       inputs.creation;
     if (chosenStat && classData.choiceStats) {
       stats[chosenStat] =
         (stats[chosenStat] ?? 0) + classData.choiceStats.bonus;
     }
-    const advancedPackage = classData.advancedSkillChoice?.options.find(
-      (option) => skillPackageLabel(option) === advancedSkillPackageLabel,
-    );
-    const starterAbilities = getClassStarterAbilities(inputs.classId);
-    const chosenAbility = chosenAbilityName
-      ? starterAbilities.choiceGroup.find(
-          (ability) => ability.name === chosenAbilityName,
+    const advancedSkills = advancedSkillPackage
+      ? classData.advancedSkillChoice?.options.find((option) =>
+          sameSkillSet(
+            option.map((grant) => grant.skillKey),
+            advancedSkillPackage,
+          ),
         )
       : undefined;
-    sources.push({
-      sourceId: `class:${inputs.classId}`,
-      effects: toEffects({
+    if (advancedSkillPackage && !advancedSkills) {
+      unresolved.push(
+        `${sourceId}:advancedSkillPackage:${advancedSkillPackage.join("+")}`,
+      );
+    }
+    const starterAbilities = getClassStarterAbilities(inputs.classId);
+    const chosenAbility = chosenAbilityId
+      ? starterAbilities.choiceGroup.find(
+          (ability) => ability.id === chosenAbilityId,
+        )
+      : undefined;
+    if (chosenAbilityId && !chosenAbility) {
+      unresolved.push(`${sourceId}:chosenAbility:${chosenAbilityId}`);
+    }
+    creation(
+      sourceId,
+      toEffects({
         statBonuses: stats,
         skillRanks: [
           ...classData.basicSkills,
           ...classData.combatSkills,
           ...classData.advancedSkills,
-          ...(advancedPackage ?? []),
+          ...(advancedSkills ?? []),
         ],
         abilities: [
           ...starterAbilities.alwaysGranted,
           ...(chosenAbility ? [chosenAbility] : []),
         ].map((ability) => ({ id: ability.id })),
       }),
-    });
+    );
   }
   return sources;
 };
 
-interface PendingConditional {
+export interface PendingConditional {
   sourceId: string;
+  key: string;
+  order: number;
   abilityId: string;
   generalPu: number;
 }
@@ -251,15 +290,20 @@ const decisionSources = (
       }
       const { abilityOrDuplicatePu, ...grants }: PathDecisionOptionGrant =
         option.grants ?? {};
+      const key = `${sourceId}:${picked.optionId}`;
       if (abilityOrDuplicatePu) {
         conditionals.push({
           sourceId,
+          key,
+          order: decision.level,
           abilityId: abilityOrDuplicatePu.ability.id,
           generalPu: abilityOrDuplicatePu.generalPu,
         });
       }
       sources.push({
         sourceId,
+        key,
+        order: decision.level,
         effects: toEffects(grants, picked.selectedParameters),
       });
     }
@@ -276,41 +320,71 @@ const decisionSources = (
       unresolved.push(`${sourceId}:${decision.optionId}`);
       continue;
     }
-    sources.push({ sourceId, effects: toEffects(option.grants ?? {}) });
+    sources.push({
+      sourceId,
+      key: sourceId,
+      order: decision.tier,
+      effects: toEffects(option.grants ?? {}),
+    });
   }
 
   for (const questId of inputs.completedAlchemyQuestIds) {
-    const effects = ALCHEMY_QUESTS_BY_ID[questId]?.reward?.grantEffects;
-    if (effects) sources.push({ sourceId: questId, effects });
+    const quest = ALCHEMY_QUESTS_BY_ID[questId];
+    if (!quest) {
+      unresolved.push(`alchemyQuest:${questId}`);
+      continue;
+    }
+    const effects = quest.reward?.grantEffects;
+    if (effects) {
+      sources.push({
+        sourceId: questId,
+        key: questId,
+        order: QUEST_ORDER,
+        effects,
+      });
+    }
   }
 
   return { sources, conditionals };
 };
 
-// Why: "ability or PU if you already own it" checks ownership by every other
-// source and by purchases, matching how v1 reconciles a save on load.
-const resolveConditionals = (
+// Why: "ability, or PU if you already own it" is judged at the moment the
+// option is picked, like v1 does when it applies a decision: the ability is
+// owned when it was bought, or granted by any other option gained at the same
+// level or earlier, including an earlier conditional that already granted it.
+// Conditionals resolve one at a time in pick order, so two of them for the same
+// ability give the ability once and PU once.
+/** Exported for derive.test.ts. */
+export const resolveConditionals = (
   sources: GrantSource[],
   conditionals: PendingConditional[],
   boughtAbilityIds: ReadonlySet<string>,
-): GrantSource[] =>
-  conditionals.map(({ sourceId, abilityId, generalPu }) => {
+): GrantSource[] => {
+  const resolved: GrantSource[] = [];
+  const grants = (source: GrantSource, abilityId: string) =>
+    source.effects.abilities?.some(
+      (ability) => ability.abilityId === abilityId,
+    );
+  for (const { sourceId, key, order, abilityId, generalPu } of conditionals) {
     const owned =
       boughtAbilityIds.has(abilityId) ||
-      sources.some(
+      [...sources, ...resolved].some(
         (source) =>
-          source.sourceId !== sourceId &&
-          source.effects.abilities?.some(
-            (ability) => ability.abilityId === abilityId,
-          ),
+          source.key !== key &&
+          source.order <= order &&
+          grants(source, abilityId),
       );
-    return {
+    resolved.push({
       sourceId,
+      key,
+      order,
       effects: owned
         ? { pointsBonuses: { generalPu } }
         : { abilities: [{ abilityId }] },
-    };
-  });
+    });
+  }
+  return resolved;
+};
 
 const emptyBreakdown = (): Breakdown => ({ total: 0, parts: [] });
 
@@ -342,7 +416,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     inputs,
     unresolvedChoices,
   );
-  const unconditional = [...creationSources(inputs), ...decisionGrants];
+  const unconditional = [
+    ...creationSources(inputs, unresolvedChoices),
+    ...decisionGrants,
+  ];
   const bought = new Set(inputs.boughtAbilityIds);
   const sources = [
     ...unconditional,
@@ -352,15 +429,15 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const statGrants = Object.fromEntries(
     CHARACTERISTICS.map((stat) => [stat, emptyBreakdown()]),
   ) as Record<Characteristic, Breakdown>;
-  const skillGrants: Record<string, Contribution[]> = {};
-  const skillChance: Record<string, Breakdown> = {};
+  const skillGrants: Record<SkillKey, Contribution[]> = {};
+  const skillChance: Record<SkillKey, Breakdown> = {};
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
   const abilityGrants = new Map<string, string[]>();
-  const unlockedSchools: Record<string, string[]> = {};
-  const schoolCircles: Record<string, Breakdown> = {};
-  const alchemyFreeRecipeSlots: Record<string, Breakdown> = {};
+  const unlockedSchools: DerivedCharacter["unlockedSchools"] = {};
+  const schoolCircles: DerivedCharacter["schoolCircles"] = {};
+  const alchemyFreeRecipeSlots: DerivedCharacter["alchemyFreeRecipeSlots"] = {};
 
   for (const { sourceId, effects } of sources) {
     for (const [stat, amount] of Object.entries(effects.statBonuses ?? {})) {
@@ -413,7 +490,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     }
     for (const { circle, count } of effects.alchemyFreeRecipeSlots ?? []) {
       addPart(
-        breakdownMap(alchemyFreeRecipeSlots, String(circle)),
+        breakdownMap(
+          alchemyFreeRecipeSlots,
+          String(circle) as AlchemyCircleKey,
+        ),
         sourceId,
         count,
       );
@@ -472,7 +552,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         },
       ];
     }),
-  ) as Record<string, DerivedSkill>;
+  ) as Record<SkillKey, DerivedSkill>;
 
   const resource = (key: ResourceBonusKey) =>
     resourceBonus[key] ?? emptyBreakdown();
@@ -483,12 +563,15 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const abilities: Record<string, DerivedAbility> = {};
   for (const v1Id of new Set([...abilityGrants.keys(), ...bought])) {
     const handbookId = mapV1Id("abilities", v1Id);
-    abilities[handbookId ?? `v1:${v1Id}`] = {
-      handbookId,
-      v1Id,
-      grantedBy: abilityGrants.get(v1Id) ?? [],
-      bought: bought.has(v1Id),
-    };
+    const key = handbookId ?? `v1:${v1Id}`;
+    abilities[key] ??= { handbookId, v1Ids: [], grantedBy: [], bought: false };
+    const ability = abilities[key];
+    ability.v1Ids.push(v1Id);
+    for (const sourceId of abilityGrants.get(v1Id) ?? []) {
+      if (!ability.grantedBy.includes(sourceId))
+        ability.grantedBy.push(sourceId);
+    }
+    ability.bought ||= bought.has(v1Id);
   }
 
   return {

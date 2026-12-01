@@ -17,9 +17,9 @@ import {
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
-import { CHARACTERISTICS } from "@/types/enums";
+import { CHARACTERISTICS, isAbilitySchoolId } from "@/types/enums";
 import type { SourceValueMap } from "@/types/grants/unified";
-import { type DerivedCharacter, derive } from "./derive";
+import { type AlchemyCircleKey, type DerivedCharacter, derive } from "./derive";
 import { mapV1Id } from "./idMap/idMap";
 import { inputsFromV1Character } from "./inputs";
 
@@ -60,7 +60,8 @@ export interface ShadowResult {
 }
 
 export const compareWithLegacy = (legacy: Character): ShadowResult => {
-  const derived = derive(inputsFromV1Character(legacy));
+  const { inputs, unresolved: unreadable } = inputsFromV1Character(legacy);
+  const derived = derive(inputs);
   const ledger = legacy.grantLedger;
   const mismatches: ShadowMismatch[] = [];
   const check = (
@@ -208,7 +209,13 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
     }
     const grantedBy = ability.grantedBySourceIds ?? [];
     if (grantedBy.length === 0) continue;
-    legacyGranted.set(handbookId ?? `v1:${ability.abilityId}`, grantedBy);
+    // v1 has duplicate ids for some handbook entries; merge like derive() does.
+    const key = handbookId ?? `v1:${ability.abilityId}`;
+    const merged = legacyGranted.get(key) ?? [];
+    for (const sourceId of grantedBy) {
+      if (!merged.includes(sourceId)) merged.push(sourceId);
+    }
+    legacyGranted.set(key, merged);
   }
   const derivedGranted = Object.entries(derived.abilities).filter(
     ([, ability]) => ability.grantedBy.length > 0,
@@ -239,7 +246,9 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
       )
         ? "unlocked"
         : "",
-      derived.unlockedSchools[schoolId]?.length ? "unlocked" : "",
+      isAbilitySchoolId(schoolId) && derived.unlockedSchools[schoolId]?.length
+        ? "unlocked"
+        : "",
     );
   }
   const circleSchools = new Set([
@@ -253,10 +262,11 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
       legacy.abilities.unlockedClassAbilityCircles[
         schoolId as keyof typeof legacy.abilities.unlockedClassAbilityCircles
       ] ?? 0,
-      derived.schoolCircles[schoolId]?.total ?? 0,
+      (isAbilitySchoolId(schoolId) && derived.schoolCircles[schoolId]?.total) ||
+        0,
     );
   }
-  for (const circle of ["0", "1", "2", "3"]) {
+  for (const circle of ["0", "1", "2", "3"] as AlchemyCircleKey[]) {
     check(
       "alchemy_free_slots",
       circle,
@@ -279,7 +289,7 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
   check("movement", "charge", combatStats.charge, derived.movement.charge);
   check("movement", "run", combatStats.run, derived.movement.run);
 
-  for (const choice of derived.unresolvedChoices) {
+  for (const choice of [...unreadable, ...derived.unresolvedChoices]) {
     check("unresolved_choice", choice, "", "missing rule data");
   }
 

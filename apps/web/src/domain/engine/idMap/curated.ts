@@ -29,6 +29,15 @@ export const CURATED: Partial<Record<IdMapCategory, Record<string, string>>> = {
   },
   abilities: {
     "school:swiatlo:swiatlo_swietlik": "ability:swiatlo_kaplana:swietlik",
+    // v1 Światło holds the paladin list, then the priest list; the second
+    // copies of these names are the priest entries.
+    "school:swiatlo:oczyszczenie_2": "ability:swiatlo_kaplana:oczyszczenie",
+    // v1 priest "Zbawienie" is an older text of the priest's Wskrzeszenie
+    // (same two uses, same catalysts).
+    "school:swiatlo:zbawienie_2": "ability:swiatlo_kaplana:wskrzeszenie",
+    // Renamed in 10.1.0; same text (the handbook book has no "Zamaszysty Cios").
+    "school:ksiega_pojedynkow:ksiega_pojedynkow_zamaszysty_cios":
+      "ability:ksiega_pojedynkow:zamaszyste_uderzenie",
     "school:protekcja:ulepszony_stan_defensywny":
       "ability:protekcja:ulepszony_stan_obronny",
     "school:wielka_ksiega_grzybow:zgrzybialy_druid":
@@ -61,6 +70,40 @@ export const CURATED: Partial<Record<IdMapCategory, Record<string, string>>> = {
   ingredients: {
     "ingredient:dziki_zelaznokwiat": "ingredient:dziki_zelazno_kwiat",
   },
+};
+
+/**
+ * Extra handbook parents to search, in order, when a v1 ability is not found
+ * under its own parent. Keyed by the v1 id prefix ("school:<id>", "race:<id>").
+ * The generator never matches outside the own parent and these lists.
+ */
+export const FALLBACK_ABILITY_PARENTS: Record<string, string[]> = {
+  // v1 bundles books the handbook splits.
+  "school:swiatlo": ["abilitySchool:swiatlo_kaplana"],
+  "school:prawa_inskrypcji": ["abilitySchool:ksiega_inskrypcji_kregi_ii_iii"],
+  "school:mistrzostwo_cieni": [
+    "abilitySchool:walka",
+    "abilitySchool:zabojstwo",
+  ],
+  "school:furia": ["abilitySchool:orez"],
+  // v1 race books that reuse another race's abilities (v1 data, kept as is:
+  // the ability is the same handbook entry whichever race lists it).
+  "race:furbolgi": ["race:hozeni"],
+  "race:koboldy": ["race:gnolle"],
+  "race:kolcobestie": ["race:centaury"],
+  "race:plemie_mrocznej_wloczni": ["race:gobliny"],
+  "race:tol_vir": ["race:mogu"],
+  "race:tuskarrowie": ["race:pandareni"],
+};
+
+/**
+ * Handbook ability ids that more than one v1 ability id maps to, on purpose (v1 lists the same
+ * entry twice). Any other collision fails idMap.test.ts, because derive() and
+ * the migrator would merge two different v1 abilities into one.
+ */
+export const ALLOWED_ALIASES: Record<string, string> = {
+  "ability:nagi_syrena:wezowe_cialo":
+    "v1 Naga 'Origin 1' placeholder repeats the Syrena abilities",
 };
 
 /** v1 path options ("<v1PathId>/<optionId>") the generator cannot match. */
@@ -100,8 +143,4 @@ export const UNMAPPED: Record<string, string> = {
     "v1 placeholder entry ('Nazwa: Zaklinanie')",
   "abilities:school:wladza_nad_zwierzetami:oswojenie":
     "not an ability in handbook 10.1.0 Władza nad Zwierzętami",
-  "abilities:origin:nieumarli:san_layn:determinacja":
-    "handbook gives Determinacja to Porzuceni: Mieszkańcy Lordaeronu, not San'layn (v1 data error)",
-  "abilities:race:kolcobestie:istota_czteronozna":
-    "not in the handbook 10.1.0 Kolcobestie entry",
 };

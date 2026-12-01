@@ -197,7 +197,7 @@ describe("engine shadow mode (#35)", () => {
       { sourceId: "wojownik_wojownik_gladiator_1", amount: 2 },
     ]);
     expect(derived.abilities["talent:wojownik:5:krzykacz"]).toMatchObject({
-      v1Id: "class:talent:wojownik:krzykacz",
+      v1Ids: ["class:talent:wojownik:krzykacz"],
       grantedBy: ["wojownik::talent::5"],
     });
   });
@@ -305,6 +305,17 @@ describe("engine shadow mode (#35)", () => {
     });
   });
 
+  it("reports a v1 starter pick that no longer exists", () => {
+    const character = structuredClone(load(dalinar));
+    character.classCreationChoices.chosenAbility = "Removed ability";
+    expect(compareWithLegacy(character).mismatches).toContainEqual({
+      area: "unresolved_choice",
+      id: "chosenAbility:Removed ability",
+      old: "",
+      new: "missing rule data",
+    });
+  });
+
   it("flags a hand-edited characteristic bonus", () => {
     const character = structuredClone(load(zhaara));
     character.characteristics.STR.bonus += 2;
@@ -352,6 +363,19 @@ describe("engine shadow reporter", () => {
     const track = vi.fn();
     createShadowReporter(track).report(createDefaultCharacter());
     expect(track).not.toHaveBeenCalled();
+  });
+
+  it("reports a save without experience through captureError", () => {
+    const track = vi.fn();
+    const captureError = vi.fn();
+    const character = structuredClone(load(dalinar));
+    // @ts-expect-error: a broken save must still be reported
+    character.experience = undefined;
+    createShadowReporter(track, captureError).report(character);
+    expect(captureError).toHaveBeenCalledWith(
+      expect.any(Error),
+      expect.objectContaining({ source: "engine_shadow", level: undefined }),
+    );
   });
 
   it("reports a derive() throw through captureError, not track", () => {
