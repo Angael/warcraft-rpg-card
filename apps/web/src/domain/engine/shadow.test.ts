@@ -60,12 +60,8 @@ const load = (save: unknown): Character => {
  */
 const KNOWN_FIXTURE_MISMATCHES: Record<string, ShadowMismatch[]> = {
   dalinar: [],
-  // Sali's max energy was raised by hand in the sidebar editor (stored as
-  // maxEnergyBonus). It becomes a GM modifier in the migrator (#35 decision 1).
-  sali: [
-    { area: "resource_max", id: "energy", old: "15", new: "14" },
-    { area: "resource_bonus", id: "energy", old: "1", new: "0" },
-  ],
+  // Sali's hand-edited max energy is now read as a modifier (#35 decision 1).
+  sali: [],
   zhaara: [],
 };
 
@@ -332,10 +328,11 @@ describe("engine shadow reporter", () => {
   it("sends each mismatch once per session with reproduction context", () => {
     const track = vi.fn();
     const reporter = createShadowReporter(track);
-    const character = load(sali);
+    const character = structuredClone(load(sali));
+    character.resources.energy.max = 99;
     reporter.report(character);
     reporter.report(character);
-    expect(track).toHaveBeenCalledTimes(2);
+    expect(track).toHaveBeenCalledTimes(1);
     expect(track).toHaveBeenCalledWith("engine_shadow_mismatch", {
       schema_version: 1,
       class: "druid",
@@ -343,8 +340,8 @@ describe("engine shadow reporter", () => {
       level: 10,
       area: "resource_max",
       id: "energy",
-      old: "15",
-      new: "14",
+      old: "99",
+      new: "15",
     });
   });
 
