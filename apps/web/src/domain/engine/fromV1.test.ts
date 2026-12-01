@@ -1,5 +1,6 @@
 import { setSkillRank } from "@/domain/character/mutations";
 import { parseStoredCharacter } from "@/domain/character/persistence";
+import { getCharacteristicTotal } from "@/lib/calculations";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { type Character, createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
@@ -103,5 +104,24 @@ describe("v1 hand-edited bonuses", () => {
     expect(after.skills.unik.chanceBonus.total).toBe(
       before.skills.unik.chanceBonus.total,
     );
+  });
+});
+
+describe("v1 ledger stat and chance grants (stop-gap until grants are rebuilt)", () => {
+  it("matches main when ledger grants differ from rule data, and shadow still reports it", () => {
+    const character = load((c) => {
+      // An old save whose class stat and chance grants differ from rule data.
+      c.grantLedger.statBonuses.STR = { "class:wojownik": 7 };
+      c.characteristics.STR.bonus = 7;
+      c.grantLedger.skillChanceBonusesByKey.unik = { "class:wojownik": 4 };
+      c.skillChanceBonusesByKey.unik = 4;
+    });
+    const derived = deriveFromV1(character);
+    expect(derived.characteristics.STR.total).toBe(
+      getCharacteristicTotal(character.characteristics, "STR"),
+    );
+    expect(derived.skills.unik.chanceBonus.total).toBe(4);
+    const shadow = compareWithLegacy(character).mismatches;
+    expect(shadow.some((m) => m.id === "STR")).toBe(true);
   });
 });

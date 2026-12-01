@@ -30,7 +30,7 @@ import {
   isOriginId,
   isRaceId,
 } from "@/types/enums";
-import type { SkillKey } from "@/types/grants/unified";
+import type { GrantLedger, SkillKey } from "@/types/grants/unified";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -118,13 +118,17 @@ export interface EngineInputs {
   boughtSkillLevels: Record<SkillKey, number[]>;
   modifiers: EngineModifier[];
   /**
-   * v1 STOP-GAP (#35): the v1 ledger's skill rank grants, `{ skillKey: { sourceId: rank } }`.
-   * When set, derive() uses these instead of the rule-data skill grants, so the
-   * sheet and PU spending keep main's grant baseline (old saves, hand edits).
-   * Remove when the "Grants rebuilt from choices" step does skills; shadow
-   * mode derives without it to keep reporting rule-data vs ledger differences.
+   * v1 STOP-GAP (#35): the v1 ledger's skill rank, characteristic and skill
+   * chance grants, keyed by source. When set, derive() uses these instead of
+   * the rule-data grants for those areas, so the sheet and PU spending keep
+   * main's grant baseline (old saves, hand edits). Remove each part when the
+   * "Grants rebuilt from choices" step does its area; shadow mode derives
+   * without it to keep reporting rule-data vs ledger differences.
    */
-  v1SkillRankGrants?: Record<SkillKey, Record<string, number>>;
+  v1LedgerGrants?: Pick<
+    GrantLedger,
+    "skillRankGrantsByKey" | "statBonuses" | "skillChanceBonusesByKey"
+  >;
 }
 
 export interface V1InputsResult {
@@ -353,10 +357,12 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
       .map((ability) => ability.abilityId as string),
     boughtSkillLevels: v1BoughtSkillLevels(character),
     modifiers: v1Modifiers(character),
-    // v1 stop-gap: the ledger is the skill-grant truth until grants are rebuilt.
-    v1SkillRankGrants: structuredClone(
-      character.grantLedger.skillRankGrantsByKey,
-    ),
+    // v1 stop-gap: the ledger is the grant truth until grants are rebuilt.
+    v1LedgerGrants: structuredClone({
+      skillRankGrantsByKey: character.grantLedger.skillRankGrantsByKey,
+      statBonuses: character.grantLedger.statBonuses,
+      skillChanceBonusesByKey: character.grantLedger.skillChanceBonusesByKey,
+    }),
   };
   return { inputs, unresolved };
 };

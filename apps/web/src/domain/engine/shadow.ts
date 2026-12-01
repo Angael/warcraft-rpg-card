@@ -61,8 +61,8 @@ export interface ShadowResult {
 
 export const compareWithLegacy = (legacy: Character): ShadowResult => {
   const { inputs, unresolved: unreadable } = inputsFromV1Character(legacy);
-  // Without the v1 ledger skill grants, so rule-data vs ledger gaps still show.
-  const derived = derive({ ...inputs, v1SkillRankGrants: undefined });
+  // Without the v1 ledger grants, so rule-data vs ledger gaps still show.
+  const derived = derive({ ...inputs, v1LedgerGrants: undefined });
   const ledger = legacy.grantLedger;
   const mismatches: ShadowMismatch[] = [];
   const check = (
