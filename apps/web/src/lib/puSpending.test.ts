@@ -1,14 +1,18 @@
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
-import { calculateComputedPUSpending } from "./puSpending";
+import {
+  calculateComputedPUSpending,
+  calculateSkillRefunds,
+} from "./puSpending";
 
 describe("calculateComputedPUSpending", () => {
   it("calculates characteristic, skill and ability spending breakdown", () => {
     const character = createDefaultCharacter();
     character.characteristics.STR.development = 10; // 1 + 2 PU
-    character.skills.parada = { rank: 3 }; // battle: 1 + 2 + 3
+    // Skills the default Wojownik gets no class grant for.
+    character.skills.unik = { rank: 3 }; // battle: 1 + 2 + 3
     character.skills.akrobatyka = { rank: 4 }; // basic: 1 + 1 + 1 + 1
-    character.skills.mbb = { rank: 2 }; // advanced: 2 + 2
+    character.skills.mbs = { rank: 2 }; // advanced: 2 + 2
     character.abilities.abilities = [
       {
         abilityId: "custom:test",
@@ -51,13 +55,28 @@ describe("calculateComputedPUSpending", () => {
     const character = createDefaultCharacter();
     character.skills.parada = { rank: 3 }; // battle total 6
     character.grantLedger.skillRankGrantsByKey = {
-      parada: { "class:wojownik": 2 }, // grant covers 1+2=3
+      parada: { "class:wojownik": 1 }, // Wojownik's grant covers level 1
     };
 
     const result = calculateComputedPUSpending(character);
 
-    expect(result.breakdown.battleSkills).toBe(3);
-    expect(result.totalSpentPU).toBe(3);
+    expect(result.breakdown.battleSkills).toBe(5);
+    expect(result.totalSpentPU).toBe(5);
+    expect(calculateSkillRefunds(character)).toEqual([]);
+  });
+
+  it("refunds a bought level a grant now covers", () => {
+    const character = createDefaultCharacter();
+    // Ledger without the class grant: v1 reads levels 1–3 as bought, the
+    // engine sees Wojownik's grant to 1 and gives level 1 back.
+    character.skills.parada = { rank: 3 };
+
+    expect(calculateComputedPUSpending(character).breakdown.battleSkills).toBe(
+      5,
+    );
+    expect(calculateSkillRefunds(character)).toEqual([
+      { skillKey: "parada", level: 1, pu: 1, reason: "covered" },
+    ]);
   });
 
   it("keeps PU at zero for a fresh granted-only Wojownik/Gladiator profile", () => {
@@ -177,7 +196,7 @@ describe("calculateComputedPUSpending", () => {
   it("spills basic skill spending into general PU only after basic pool is exhausted", () => {
     const character = createDefaultCharacter();
     character.skills.akrobatyka = { rank: 4 }; // basic cost 4
-    character.skills.parada = { rank: 1 }; // battle cost 1
+    character.skills.unik = { rank: 1 }; // battle cost 1
 
     const spending = calculateComputedPUSpending(character);
 

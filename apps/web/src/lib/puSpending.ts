@@ -3,6 +3,7 @@
  * Use in: skill point and progression summary UI.
  * Keep out: component rendering and store mutation logic.
  */
+import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import {
   type AlchemyRecipePuEntry,
@@ -10,26 +11,19 @@ import {
 } from "@/lib/alchemy/freeRecipes";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
 import { getClassStartingData } from "@/lib/classStartingData";
-import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
+import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { calculateStartingDuplicateRefundPU } from "@/lib/startingDuplicateRefunds";
 import type { Character } from "@/types/character";
 
 // Why: keep PU spending derived from canonical character state so refunds from
 // grant ownership changes are automatic and cannot drift from manual input.
 export const CHARACTERISTIC_UPGRADE_COSTS = [1, 2, 3, 4] as const;
-export const BATTLE_SKILL_RANK_COSTS = [1, 2, 3] as const;
-export const BASIC_SKILL_RANK_COSTS = [1, 1, 1, 1, 1] as const;
-export const ADVANCED_SKILL_RANK_COSTS = [2, 2, 2] as const;
-
-const sumCostsUpToRank = (
-  rank: number,
-  rankCosts: readonly number[],
-): number => {
-  const normalizedRank = Math.max(0, Math.floor(rank));
-  return rankCosts
-    .slice(0, normalizedRank)
-    .reduce((total, cost) => total + cost, 0);
-};
+// Skill rank prices live with the engine's skills calculation (no import cycle).
+export {
+  ADVANCED_SKILL_RANK_COSTS,
+  BASIC_SKILL_RANK_COSTS,
+  BATTLE_SKILL_RANK_COSTS,
+} from "@/domain/engine/skills";
 
 const getCharacteristicDevelopmentCost = (development: number): number => {
   const normalizedDevelopment = Math.max(0, Math.floor(development));
@@ -76,17 +70,6 @@ export interface ComputedPUSpending {
   };
 }
 
-const getMaxGrantedSkillRank = (
-  character: Character,
-  skillKey: string,
-): number => {
-  const grantsBySource = character.grantLedger.skillRankGrantsByKey[skillKey];
-  return Object.values(grantsBySource ?? {}).reduce(
-    (max, value) => Math.max(max, Math.max(0, Math.floor(value))),
-    0,
-  );
-};
-
 export const calculateComputedPUSpending = (
   character: Character,
 ): ComputedPUSpending => {
@@ -112,66 +95,24 @@ export const calculateComputedPUSpending = (
   let advancedSkills = 0;
   const skillDetails: ComputedPUSpending["details"]["skills"] = [];
 
-  for (const [skillKey, progress] of Object.entries(character.skills)) {
-    const reference = getSkillReferenceByKey(skillKey);
-    if (!reference) continue;
-
-    const rank = Math.max(0, Math.floor(progress?.rank ?? 0));
-    const grantedRank = Math.min(
-      rank,
-      getMaxGrantedSkillRank(character, skillKey),
-    );
-    const category = reference.category;
-
-    if (category === "battle") {
-      const paidCost = Math.max(
-        0,
-        sumCostsUpToRank(rank, BATTLE_SKILL_RANK_COSTS) -
-          sumCostsUpToRank(grantedRank, BATTLE_SKILL_RANK_COSTS),
-      );
-      battleSkills += paidCost;
-      skillDetails.push({
-        skillKey,
-        category,
-        rank,
-        grantedRank,
-        paidCost,
-      });
-      continue;
-    }
-
-    if (category === "basic") {
-      const paidCost = Math.max(
-        0,
-        sumCostsUpToRank(rank, BASIC_SKILL_RANK_COSTS) -
-          sumCostsUpToRank(grantedRank, BASIC_SKILL_RANK_COSTS),
-      );
-      basicSkills += paidCost;
-      skillDetails.push({
-        skillKey,
-        category,
-        rank,
-        grantedRank,
-        paidCost,
-      });
-      continue;
-    }
-
-    const paidCost = Math.max(
-      0,
-      sumCostsUpToRank(rank, ADVANCED_SKILL_RANK_COSTS) -
-        sumCostsUpToRank(grantedRank, ADVANCED_SKILL_RANK_COSTS),
-    );
-    advancedSkills += paidCost;
+  // Skill rank, grants and PU paid come from the engine; levels a grant covers
+  // or that are stranded above a gap are refunded (not in paidCost).
+  const derivedSkills = deriveFromV1(character).skills;
+  for (const reference of SKILL_REFERENCES) {
+    const skill = derivedSkills[reference.key];
+    if (!skill) continue;
+    const paidCost = skill.puSpent;
+    if (reference.category === "battle") battleSkills += paidCost;
+    else if (reference.category === "basic") basicSkills += paidCost;
+    else advancedSkills += paidCost;
     skillDetails.push({
-      skillKey,
-      category,
-      rank,
-      grantedRank,
+      skillKey: reference.key,
+      category: reference.category,
+      rank: skill.baseRank,
+      grantedRank: Math.min(skill.baseRank, skill.grantedRank),
       paidCost,
     });
   }
-
   const abilityDetails: ComputedPUSpending["details"]["abilities"] = [];
   const abilities = (character.abilities?.abilities ?? []).reduce(
     (total, ability, index) => {
@@ -279,3 +220,19 @@ export const calculatePuPools = (
     },
   };
 };
+
+export interface SkillRefund {
+  skillKey: string;
+  level: number;
+  pu: number;
+  reason: "covered" | "stranded";
+}
+
+/**
+ * Skill PU the engine gives back: bought levels a grant now covers or that are
+ * stranded above a gap. Already left out of calculateComputedPUSpending.
+ */
+export const calculateSkillRefunds = (character: Character): SkillRefund[] =>
+  Object.entries(deriveFromV1(character).skills).flatMap(([skillKey, skill]) =>
+    skill.refunds.map((refund) => ({ skillKey, ...refund })),
+  );
