@@ -546,8 +546,22 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
+  // v1 stop-gap (#35): ledger skill grants replace rule-data ones when given.
+  const v1Grants = inputs.v1SkillRankGrants;
   const skills: Record<SkillKey, DerivedSkill> = deriveSkills({
-    grants: skillGrants,
+    grants: v1Grants
+      ? Object.fromEntries(
+          Object.entries(v1Grants).map(([key, bySource]) => [
+            key,
+            Object.entries(bySource)
+              .map(([sourceId, amount]) => ({
+                sourceId,
+                amount: floorNonNegative(amount),
+              }))
+              .filter((part) => part.amount > 0),
+          ]),
+        )
+      : skillGrants,
     chanceGrants: skillChance,
     boughtLevels: inputs.boughtSkillLevels,
     modifiers: inputs.modifiers,
