@@ -350,7 +350,7 @@ describe("engine shadow reporter", () => {
     const reporter = createShadowReporter(track);
     const character = structuredClone(load(dalinar));
     for (let bonus = 1; bonus <= MAX_SHADOW_EVENTS_PER_SESSION; bonus += 1) {
-      character.characteristics.WS.bonus = bonus;
+      character.characteristics.WS.bonus = 100 + bonus; // never equal to the grant, so every save differs
       reporter.report(structuredClone(character));
     }
     expect(track).toHaveBeenCalledTimes(MAX_SHADOW_EVENTS_PER_SESSION);

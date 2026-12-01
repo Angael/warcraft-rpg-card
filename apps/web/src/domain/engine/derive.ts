@@ -521,6 +521,28 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     // damage and um targets are typed only until the combat slice.
   }
 
+  // v1 stop-gap (#35): ledger stat and chance grants replace rule-data ones.
+  const v1Ledger = inputs.v1LedgerGrants;
+  if (v1Ledger) {
+    for (const stat of CHARACTERISTICS) {
+      statGrants[stat] = emptyBreakdown();
+      for (const [sourceId, amount] of Object.entries(
+        v1Ledger.statBonuses[stat] ?? {},
+      )) {
+        addPart(statGrants[stat], sourceId, amount ?? 0);
+      }
+    }
+    for (const key of Object.keys(skillChance)) delete skillChance[key];
+    for (const [key, bySource] of Object.entries(
+      v1Ledger.skillChanceBonusesByKey,
+    )) {
+      skillChance[key] = emptyBreakdown();
+      for (const [sourceId, amount] of Object.entries(bySource ?? {})) {
+        addPart(skillChance[key], sourceId, amount ?? 0);
+      }
+    }
+  }
+
   const characteristics = Object.fromEntries(
     CHARACTERISTICS.map((stat) => {
       const input = inputs.characteristics[stat];
@@ -546,8 +568,22 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
+  // v1 stop-gap (#35): ledger skill grants replace rule-data ones when given.
+  const v1Grants = v1Ledger?.skillRankGrantsByKey;
   const skills: Record<SkillKey, DerivedSkill> = deriveSkills({
-    grants: skillGrants,
+    grants: v1Grants
+      ? Object.fromEntries(
+          Object.entries(v1Grants).map(([key, bySource]) => [
+            key,
+            Object.entries(bySource)
+              .map(([sourceId, amount]) => ({
+                sourceId,
+                amount: floorNonNegative(amount),
+              }))
+              .filter((part) => part.amount > 0),
+          ]),
+        )
+      : skillGrants,
     chanceGrants: skillChance,
     boughtLevels: inputs.boughtSkillLevels,
     modifiers: inputs.modifiers,

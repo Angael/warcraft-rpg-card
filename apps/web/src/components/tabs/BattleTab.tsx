@@ -8,18 +8,27 @@ import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
 import { MovementStatsTile } from "@/components/stats/MovementStatsTile";
 import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
+import type { DerivedSkill } from "@/domain/engine/derive";
+import { formatParts } from "@/domain/engine/fromV1";
 import { resolveAbility } from "@/lib/abilityCatalog";
-import { calculateSkillChance } from "@/lib/calculations";
 import { fuzzySearch } from "@/lib/fuzzy";
 import {
   SKILL_REFERENCES,
-  clampSkillRank,
   getSkillBonusForRank,
-  getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { CHARACTERISTICS } from "@/types/enums";
-import { Group, IconButton, SimpleGrid, Stack, Stat, Text, UiTile } from "@/ui";
+import {
+  Group,
+  IconButton,
+  SimpleGrid,
+  Stack,
+  Stat,
+  Text,
+  Tooltip,
+  UiTile,
+} from "@/ui";
 import { Grid, ScrollArea, TextInput, Textarea } from "@mantine/core";
 import {
   Backpack,
@@ -29,7 +38,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { MagicSkillsPanel } from "../MagicSkillsPanel";
 import classes from "./BattleTab.module.css";
 
@@ -38,13 +47,6 @@ export function BattleTab() {
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
-  const skillRankGrantsByKey = useCharacterStore(
-    (state) => state.character.grantLedger.skillRankGrantsByKey,
-  );
-  const skillChanceBonusesByKey = useCharacterStore(
-    (state) => state.character.skillChanceBonusesByKey,
-  );
-  const skills = useCharacterStore((state) => state.character.skills);
   const inventoryNotes = useCharacterStore(
     (state) => state.character.equipment.inventoryNotes,
   );
@@ -82,67 +84,49 @@ export function BattleTab() {
     }));
   }, [battleAbilityGroups, abilityQuery]);
 
-  const getGrantedRank = useCallback(
-    (skillKey: string): number => {
-      const grantsBySource = skillRankGrantsByKey[skillKey] ?? {};
-      return Object.values(grantsBySource).reduce(
-        (max, value) => Math.max(max, Math.max(0, Math.floor(value))),
-        0,
-      );
-    },
-    [skillRankGrantsByKey],
-  );
+  const derived = useDerivedCharacter();
 
   const skillSummaryByCategory = useMemo(() => {
     const mapCategory = (
       category: (typeof SKILL_REFERENCES)[number]["category"],
-    ) => {
-      return SKILL_REFERENCES.filter(
-        (entry) => entry.category === category,
-      ).map((reference) => {
-        const rank = clampSkillRank(
-          reference,
-          getSkillRankByKey(skills, reference.key),
-        );
-        const grantedRank = getGrantedRank(reference.key);
-        const effectiveRank = Math.max(rank, grantedRank);
-        const rankBonus = getSkillBonusForRank(reference, effectiveRank);
-        const hiddenBonus = skillChanceBonusesByKey[reference.key] ?? 0;
-        const bonus = rankBonus + hiddenBonus;
-
-        const value =
-          reference.category === "advanced"
-            ? String(bonus)
-            : reference.characteristics
-                .map((characteristic) =>
-                  calculateSkillChance(
-                    getCharacteristicTotal(characteristic),
-                    reference.category === "battle",
-                    bonus,
-                  ).toFixed(1),
-                )
-                .join(" / ");
-
-        const unlockedEffects = (reference.effectByRank ?? [])
-          .slice(0, effectiveRank)
-          .map((effect) => effect.trim())
-          .filter(Boolean);
-
-        return {
-          key: reference.key,
-          name: reference.name,
-          value,
-          unlockedEffects,
-        };
-      });
-    };
+    ) =>
+      SKILL_REFERENCES.filter((entry) => entry.category === category).map(
+        (reference) => {
+          const skill = derived.skills[reference.key] as DerivedSkill;
+          const value =
+            reference.category === "advanced"
+              ? String(skill.bonus)
+              : skill.chances.map((chance) => chance.toFixed(1)).join(" / ");
+          const breakdown = [
+            `Ranga ${skill.rank}: +${getSkillBonusForRank(reference, skill.rank)}`,
+            ...formatParts(skill.grantedBy, derived.modifierLabels).map(
+              (line) => `  grant ${line}`,
+            ),
+            ...formatParts(
+              [...skill.rankModifiers.parts, ...skill.chanceBonus.parts],
+              derived.modifierLabels,
+            ),
+          ].join("\n");
+          const unlockedEffects = (reference.effectByRank ?? [])
+            .slice(0, skill.rank)
+            .map((effect) => effect.trim())
+            .filter(Boolean);
+          return {
+            key: reference.key,
+            name: reference.name,
+            value,
+            breakdown,
+            unlockedEffects,
+          };
+        },
+      );
 
     return {
       battle: mapCategory("battle"),
       basic: mapCategory("basic"),
       advanced: mapCategory("advanced"),
     };
-  }, [skills, getCharacteristicTotal, getGrantedRank, skillChanceBonusesByKey]);
+  }, [derived]);
 
   const renderSkillSummaryGroup = (
     title: string,
@@ -150,6 +134,7 @@ export function BattleTab() {
       key: string;
       name: string;
       value: string;
+      breakdown: string;
       unlockedEffects: string[];
     }>,
   ) => {
@@ -169,9 +154,16 @@ export function BattleTab() {
                   <Text weight="bold" size="sm">
                     {entry.name}
                   </Text>
-                  <Text weight="bold" size="sm" className={classes.skillChance}>
-                    {`${entry.value}%`}
-                  </Text>
+                  <Tooltip size="md" label={entry.breakdown}>
+                    <Text
+                      as="span"
+                      weight="bold"
+                      size="sm"
+                      className={classes.skillChance}
+                    >
+                      {`${entry.value}%`}
+                    </Text>
+                  </Tooltip>
                 </Group>
                 {entry.unlockedEffects.length > 0 && (
                   <Stack gap="xs">

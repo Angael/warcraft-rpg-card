@@ -4,9 +4,10 @@
  * anything up by a display name or label.
  * `inputsFromV1Character` is the only place that reads a v1 character: it takes
  * the choices, translates v1's label-keyed creation picks to ids, and ignores
- * everything v1 stores as a result (`bonus`, maxima, granted flags). The
- * ledger is read only to split v1 skill ranks and resource bonuses into
- * bought levels and hand-edit modifiers.
+ * everything v1 stores as a result (maxima, granted flags). The ledger is
+ * read to split v1 skill ranks, characteristic/chance/resource bonuses into
+ * bought levels and hand-edit modifiers, and (v1 stop-gap, until skill grants
+ * are rebuilt from choices) passed through as the skill rank grants.
  * Use in: derive() callers, the shadow comparison, the future save migrator.
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
@@ -29,7 +30,7 @@ import {
   isOriginId,
   isRaceId,
 } from "@/types/enums";
-import type { SkillKey } from "@/types/grants/unified";
+import type { GrantLedger, SkillKey } from "@/types/grants/unified";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -116,6 +117,18 @@ export interface EngineInputs {
    */
   boughtSkillLevels: Record<SkillKey, number[]>;
   modifiers: EngineModifier[];
+  /**
+   * v1 STOP-GAP (#35): the v1 ledger's skill rank, characteristic and skill
+   * chance grants, keyed by source. When set, derive() uses these instead of
+   * the rule-data grants for those areas, so the sheet and PU spending keep
+   * main's grant baseline (old saves, hand edits). Remove each part when the
+   * "Grants rebuilt from choices" step does its area; shadow mode derives
+   * without it to keep reporting rule-data vs ledger differences.
+   */
+  v1LedgerGrants?: Pick<
+    GrantLedger,
+    "skillRankGrantsByKey" | "statBonuses" | "skillChanceBonusesByKey"
+  >;
 }
 
 export interface V1InputsResult {
@@ -185,6 +198,39 @@ const v1Modifiers = (character: Character): EngineModifier[] => {
     }
   }
   const { resources, grantLedger } = character;
+  // Hand-edited characteristic bonus: stored bonus minus ledger stat grants.
+  for (const stat of CHARACTERISTICS) {
+    const amount =
+      character.characteristics[stat].bonus -
+      sumValues(grantLedger.statBonuses[stat]);
+    if (!amount) continue;
+    modifiers.push({
+      id: `v1:hand-edit:${stat}`,
+      target: { kind: "characteristic", stat },
+      amount,
+      source: "v1:hand-edit",
+      label: "Ręczna zmiana",
+      temporary: false,
+      freeFromGm: false,
+    });
+  }
+  // Hand-edited skill chance bonus: stored minus ledger chance grants.
+  for (const [skillKey, stored] of Object.entries(
+    character.skillChanceBonusesByKey,
+  )) {
+    const amount =
+      (stored ?? 0) - sumValues(grantLedger.skillChanceBonusesByKey[skillKey]);
+    if (!amount) continue;
+    modifiers.push({
+      id: `v1:hand-edit:chance:${skillKey}`,
+      target: { kind: "skill", skillKey, aspect: "chance" },
+      amount,
+      source: "v1:hand-edit",
+      label: "Ręczna zmiana",
+      temporary: false,
+      freeFromGm: false,
+    });
+  }
   const handEdits = [
     ["health", resources.maxHealthBonus],
     ["energy", resources.maxEnergyBonus],
@@ -311,6 +357,12 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
       .map((ability) => ability.abilityId as string),
     boughtSkillLevels: v1BoughtSkillLevels(character),
     modifiers: v1Modifiers(character),
+    // v1 stop-gap: the ledger is the grant truth until grants are rebuilt.
+    v1LedgerGrants: structuredClone({
+      skillRankGrantsByKey: character.grantLedger.skillRankGrantsByKey,
+      statBonuses: character.grantLedger.statBonuses,
+      skillChanceBonusesByKey: character.grantLedger.skillChanceBonusesByKey,
+    }),
   };
   return { inputs, unresolved };
 };

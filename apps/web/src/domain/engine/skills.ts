@@ -5,16 +5,11 @@
  * level and the PU refund for bought levels that no longer count: covered by
  * a grant, or stranded above a gap (e.g. the grant under them was removed).
  * Stranded levels stay stored and count again once the gap is filled.
- * Use in: derive() (and through it shadow mode); the sheet, battle view and PU
- * spending switch to it in skills slice 2/2.
+ * Use in: derive() (and through it shadow mode). The sheet, battle view and PU
+ * spending read it through ./fromV1.ts (deriveFromV1 / useDerivedCharacter).
  * Keep out: collecting grants (derive.ts), reading v1 saves (inputs.ts), UI.
  */
 import { calculateSkillChance } from "@/lib/calculations";
-import {
-  ADVANCED_SKILL_RANK_COSTS,
-  BASIC_SKILL_RANK_COSTS,
-  BATTLE_SKILL_RANK_COSTS,
-} from "@/lib/puSpending";
 import {
   SKILL_REFERENCES,
   type SkillCategory,
@@ -72,6 +67,10 @@ export interface SkillsInputs {
   level: number;
   characteristicTotal: (stat: Characteristic) => number;
 }
+
+export const BATTLE_SKILL_RANK_COSTS = [1, 2, 3] as const;
+export const BASIC_SKILL_RANK_COSTS = [1, 1, 1, 1, 1] as const;
+export const ADVANCED_SKILL_RANK_COSTS = [2, 2, 2] as const;
 
 export const SKILL_RANK_COSTS: Record<SkillCategory, readonly number[]> = {
   battle: BATTLE_SKILL_RANK_COSTS,
