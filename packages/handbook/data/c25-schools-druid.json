@@ -46,6 +46,20 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "10",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -64,6 +78,20 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "10",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -115,6 +143,17 @@
         "Czas rzucania": "darmowe",
         "Koszt": "1 punkt Przygotowania",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -133,6 +172,20 @@
         "Koszt": "5 Energii",
         "Zasięg": "10",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -151,6 +204,20 @@
         "Czas rzucania": "1 tura",
         "Zasięg": "10",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -179,6 +246,20 @@
         "Koszt": "6 Energii",
         "Zasięg": "10",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -220,6 +301,20 @@
         "Koszt": "8 Energii",
         "Zasięg": "15",
         "Szansa": "UM - 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 8
+          }
+        ],
+        "range": {
+          "base": 15
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -237,6 +332,14 @@
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowe / 1 akcja reakcji",
         "Szansa": "UM+5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ]
       }
     },
     {
@@ -254,6 +357,17 @@
         "Koszt": "5 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -272,6 +386,12 @@
         "Czas rzucania": "darmowe (aktywacja i podtrzymywanie)",
         "Czas trwania": "2 tury",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cooldown": {
+          "every": 5,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -291,6 +411,12 @@
         "Życie": "forma bazowa",
         "Obrażenia": "1d10+1/15 AGY [fizyczne]",
         "Zasięg ruchów": "+0/+0/+1"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -311,6 +437,12 @@
         "Dodatkowy pancerz": "+2",
         "Obrażenia": "1d6+1/15 STR [fizyczne]",
         "Zasięg ruchów": "-1/+1/+1"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -330,6 +462,12 @@
         "Życie": "forma bazowa",
         "Obrażenia": "1d4+1/20 AGY",
         "Zasięg ruchów": "-/-/+1 (w powietrzu) / -1/-/- (na lądzie)"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -384,6 +522,12 @@
         "Koszt": "brak",
         "Szansa": "pewne",
         "Obrażenia": "1d6+1/20 STA [fizyczne]"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -402,6 +546,20 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "3",
         "Szansa": "WS + MBB"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -420,6 +578,17 @@
         "Koszt": "2 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "WS + MBB + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -440,6 +609,12 @@
         "Dodatkowy pancerz": "+1",
         "Obrażenia": "brak",
         "Zasięg ruchów": "+2/+3/+5 (w wodzie) / -1/-2/-3 (na lądzie)"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -458,6 +633,29 @@
         "Czas rzucania": "darmowe",
         "Koszt": "5 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 5,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -485,6 +683,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
         "Szansa": "UM+15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -501,6 +710,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "1 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -518,6 +738,25 @@
         "Koszt": "2 Energii",
         "Zasięg": "3+1/20 CHA",
         "Szansa": "CHA+25"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 3,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -548,6 +787,15 @@
         "Zasięg doskoku": "2+1/10 AGY",
         "Czas rzucania": "0,5 tury",
         "Szansa": "WS + MBB - 10"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 0.5
+        },
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -578,6 +826,11 @@
         "Zasięg skoku": "2+1/10 AGY (Forma Kota) lub 2+1/15 AGY (Forma Niedźwiedzia)",
         "Czas rzucania": "1 tura",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -595,6 +848,17 @@
         "Koszt": "6 Energii",
         "Czas rzucania": "darmowe",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -628,6 +892,20 @@
         "Koszt": "4 Energii",
         "Zasięg": "10",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -646,6 +924,24 @@
         "Koszt": "1 Energii",
         "Zasięg": "10",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -662,6 +958,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "1 Energii",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -679,6 +986,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "1 Energii",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -696,6 +1014,25 @@
         "Koszt": "3 Energii",
         "Zasięg": "10+1/20 SPT",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -714,6 +1051,20 @@
         "Koszt": "4 Energii",
         "Zasięg": "10",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -731,6 +1082,20 @@
         "Koszt": "1 Energii",
         "Zasięg": "10",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -751,6 +1116,20 @@
         "Zasięg": "10",
         "Koszt": "4 Energii",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -770,6 +1149,17 @@
         "Koszt": "4 Energii",
         "Zasięg": "10",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10
+        }
       }
     },
     {
@@ -797,6 +1187,22 @@
         "Koszt": "4 Energii",
         "Zasięg": "10+1/20 SPT",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        }
       }
     },
     {
@@ -814,6 +1220,24 @@
         "Koszt": "2 Energii + 1 Punkt Przygotowania",
         "Zasięg": "3",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -847,6 +1271,20 @@
         "Koszt": "3 Energii",
         "Zasięg": "10",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -876,6 +1314,17 @@
         "Koszt": "6 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM - 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -895,6 +1344,20 @@
         "Koszt": "3 Energii",
         "Zasięg": "15",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 15
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -915,6 +1378,25 @@
         "Czas rzucania": "1 tura",
         "Czas działania": "2 tury",
         "Szansa": "UM - 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -932,6 +1414,25 @@
         "Czas rzucania": "darmowe",
         "Koszt": "4 Energii, 2 Kondycji, 1 Punkt Przygotowania",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          },
+          {
+            "resource": "stamina",
+            "amount": 2
+          },
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -949,6 +1450,14 @@
         "Czas rzucania": "10 minut / 3 tury",
         "Koszt": "8 Energii",
         "Szansa": "pewne / 3x rzut na UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 8
+          }
+        ]
       }
     },
     {
@@ -963,7 +1472,8 @@
       "puCost": 1,
       "requirements": [
         "zdolność „Omen Przejrzystości”, poziom: 14"
-      ]
+      ],
+      "minLevel": 14
     },
     {
       "id": "talentTier:druid:5",
@@ -1109,6 +1619,20 @@
         "Koszt": "4 Energii",
         "Zasięg": "10",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {

@@ -495,6 +495,25 @@
         "Czas rzucania": "darmowe",
         "Koszt": "2 Kondycji, 2 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "stamina",
+            "amount": 2
+          },
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
+        }
       }
     },
     {
@@ -952,7 +971,13 @@
       "parentId": "pathLevel:czarnoksieznik:nekrolita:8",
       "text": "Nekrolita może zużyć 1 punkt Mocy Runicznej albo 2 Fragmenty Duszy, by jako akcja darmowa zwiększyć do końca tury szansę na sukces akcji ofensywnych wszystkich swoich istot przywołanych o +5, jak również przywrócić im sumarycznie 1/5 poziomu (d4+1) punktów Życia (Czarnoksiężnik dzieli pulę w dowolny wybrany przez siebie sposób). Można użyć raz na turę.",
       "classPathId": "classPath:czarnoksieznik:nekrolita",
-      "level": 8
+      "level": 8,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathOption:czarnoksieznik:nekrolita:8:nekrotyczna_agonia",
@@ -1188,7 +1213,13 @@
       "parentId": "pathLevel:czarnoksieznik:prawnik_z_piekla_rodem:4",
       "text": "kiedy wróg (widziany przez Prawnika, w zasięgu do 10 j.) odnosi porażkę na rzucie na sukces zdolności (o którym Prawnik wiedział), może nałożyć na niego karę, którą otrzymałby w razie rzutu o wartości 99. Efektu można użyć raz na godzinę.",
       "classPathId": "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
-      "level": 4
+      "level": 4,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "pathLevel:czarnoksieznik:prawnik_z_piekla_rodem:7",
@@ -1310,7 +1341,13 @@
       "parentId": "pathLevel:czarnoksieznik:prawnik_z_piekla_rodem:21",
       "text": "gdy w zasięgu do 10 j. istota traci przytomność, możesz jako reakcję zadać jej 1d10+4 punktów obrażeń, lub uleczyć za tę wartość. Efektu można użyć raz na godzinę.",
       "classPathId": "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
-      "level": 21
+      "level": 21,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:21:periculum_es_emptoris",
@@ -1692,7 +1729,13 @@
       "parentId": "pathLevel:czarnoksieznik:lamacz_umyslow:12",
       "text": "przedłużasz wszystkie nałożone przez Ciebie efekty negatywne o 1 turę. Można użyć raz na turę. Koszt to 3 Energii, 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]] i generacja 1d4 [[Szaleństwa|keyword:szalenstwo]].",
       "classPathId": "classPath:czarnoksieznik:lamacz_umyslow",
-      "level": 12
+      "level": 12,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathLevel:czarnoksieznik:lamacz_umyslow:15",
@@ -1718,6 +1761,17 @@
         "Typ": "natychmiastowe, klątwa (1)",
         "Koszt": "3 Energii",
         "Czas rzucania": "1 tura"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {

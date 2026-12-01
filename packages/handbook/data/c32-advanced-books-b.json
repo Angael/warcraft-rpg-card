@@ -57,6 +57,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -74,6 +79,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -91,6 +101,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -108,6 +123,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -126,6 +146,29 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "10+1/20 INT",
         "Szansa": "91%"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "health",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -143,6 +186,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -160,6 +208,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -177,6 +230,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -194,6 +252,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -211,6 +274,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -229,6 +297,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "nieokreślone",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -247,6 +320,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -265,6 +343,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -283,6 +366,26 @@
         "Czas działania": "24 godziny",
         "Zasięg": "10+1/20 INT",
         "Szansa": "91%"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          },
+          {
+            "resource": "health",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        }
       }
     },
     {
@@ -301,6 +404,11 @@
         "Czas rzucania": "darmowe",
         "Czas działania": "24 godziny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -372,6 +480,11 @@
         "Czas działania": "1 godzina",
         "Koszt": "2 KM, 4 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -393,6 +506,11 @@
         "Czas rzucania": "darmowa",
         "Koszt": "1 KM",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -411,6 +529,11 @@
         "Czas działania": "1 minuta",
         "Koszt": "2 KM, 6 Energii",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -454,7 +577,12 @@
       },
       "requirements": [
         "jeśli wykupiono „Tajemną Eksplozję (aktywna)” koszt wykupienia zdolności jest obniżony o 1 PU"
-      ]
+      ],
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "abilitySchool:ksiega_moczarow",
@@ -497,6 +625,25 @@
         "Koszt": "2 Energii",
         "Zasięg": "8+1/20 SPT",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -525,6 +672,12 @@
         "Ruch": "-1/-1/-1",
         "Obrażenia (paszcza)": "1d6 + 1 + 1/20 STR",
         "Bonus do „Wytrzymałości”": "+10"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -552,6 +705,25 @@
         "Koszt": "1 Energii",
         "Zasięg": "8+1/20 SPT",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -585,6 +757,12 @@
         "Atak podstawowy (cios ogonem)": "1d8+1/10 STR",
         "Bonus do „Wytrzymałości”": "+10",
         "Bonus do „Uniku”": "-10 (tylko na lądzie) / +5 (w wodzie)"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -601,6 +779,12 @@
         "Czas rzucania": "darmowe",
         "Koszt": "brak",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -629,6 +813,25 @@
         "Koszt": "8 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM – 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 8
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -649,6 +852,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "8 Energii",
         "Szansa": "UM - 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 8
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -666,6 +880,21 @@
         "Czas rzucania": "darmowe",
         "Koszt": "3 Energii, 1 Punkt Przygotowania",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          },
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -731,6 +960,12 @@
         "Koszt": "brak",
         "Szansa": "91%",
         "Lista grzybów": ""
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "minutes": 30
+        }
       }
     },
     {
@@ -748,6 +983,20 @@
         "Koszt": "5 Energii",
         "Zasięg": "3",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -766,6 +1015,25 @@
         "Koszt": "3 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -782,6 +1050,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "1 Energii",
         "Szansa": "UM + 20"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -799,6 +1078,25 @@
         "Koszt": "4 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -812,7 +1110,8 @@
       "circle": 1,
       "requirements": [
         "zdolność „Grzybica Stóp”, poziom 12"
-      ]
+      ],
+      "minLevel": 12
     },
     {
       "id": "ability:wielka_ksiega_grzybow:talent_do_grzybow",
@@ -836,7 +1135,8 @@
       "requirements": [
         "zdolność „Grzybobranie”",
         "poziom 8"
-      ]
+      ],
+      "minLevel": 8
     },
     {
       "id": "ability:wielka_ksiega_grzybow:grzybowa_nova",
@@ -853,6 +1153,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "6 Energii",
         "Szansa": "UM – 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -871,6 +1182,25 @@
         "Koszt": "4 Energii",
         "Zasięg": "6+1/20 PER",
         "Szansa": "UM - 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -885,6 +1215,7 @@
       "requirements": [
         "poziom 10"
       ],
+      "minLevel": 10,
       "puCost": 0
     },
     {
@@ -960,6 +1291,22 @@
         "Koszt": "10 Energii",
         "Zasięg": "8+1/20 PER",
         "Szansa": "UM - 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        }
       }
     },
     {
@@ -1049,7 +1396,18 @@
       "puCost": 0,
       "requirements": [
         "SPT >= 40"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "minutes": 30
+        }
+      }
     },
     {
       "id": "ability:ksiega_zmierzchu:nagiecie_woli_zywiolow",
@@ -1069,7 +1427,12 @@
       "puCost": 0,
       "requirements": [
         "umiejętność podstawowa „Zastraszanie & Przesłuchiwanie (3)”"
-      ]
+      ],
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
+      }
     },
     {
       "id": "ability:ksiega_zmierzchu:zaklinanie",
@@ -1105,6 +1468,11 @@
         "Czas rzucania": "darmowe",
         "Koszt": "1 Punkt Przygotowania, +2 Szaleństwa",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1133,6 +1501,25 @@
         "Czas rzucania": "1 tura",
         "Zasięg": "3+1/20 INT",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 3,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1149,6 +1536,11 @@
         "Czas rzucania": "30 minut",
         "Koszt": "ustawia Energię na 50% wartości maksymalnej na cały czas rzucania, 2 Punkty Przygotowania",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "minutes": 30
+        }
       }
     },
     {
@@ -1179,6 +1571,17 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "5+1/20 STR + 1/20 SPT",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1279,6 +1682,7 @@
       "requirements": [
         "Poziom 15"
       ],
+      "minLevel": 15,
       "quest": {
         "task": "Wydaj 10 PU na zdolności z księgi Zaklinania.",
         "reward": "Przy rzucie na „Mistycyzm” rzucasz dwukrotnie i wybierasz lepszy wynik. +1 Odporności na Magię"
@@ -1803,6 +2207,20 @@
         "Koszt": "7 Energii",
         "Zasięg": "5",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 7
+          }
+        ],
+        "range": {
+          "base": 5
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1820,6 +2238,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1841,6 +2270,25 @@
         "Koszt": "1 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM - 20"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     }
   ]

@@ -615,6 +615,17 @@
         "Typ": "inne",
         "Koszt": "4 Energii",
         "Czas rzucania": "0,5 tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -682,6 +693,21 @@
         "Czas rzucania": "1 tura",
         "Koszt": "10 Energii",
         "Szansa": "UM-10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
       }
     },
     {
@@ -875,6 +901,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "10 Energii",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -999,7 +1036,13 @@
       "parentId": "pathLevel:szaman:wiedzma:8",
       "text": "posyłasz Zaklęty Kocioł w linii (zasięg do 5 j.). Kocioł uderza w pierwszy cel, zadaje mu 3d4+6 obrażeń fizycznych i wywołuje test na [[Ogłuszenie|keyword:ogluszenie_x]] (10). Kocioł otrzymuje przy zderzeniu 1d4+1 obrażeń [[prawdziwych|keyword:prawdziwe]]. Jest to akcja pewna typu („Inne”), o czasie rzucania: 0,5 tury. Można jej użyć raz na 4 tury.",
       "classPathId": "classPath:szaman:wiedzma",
-      "level": 8
+      "level": 8,
+      "mechanics": {
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathOption:szaman:wiedzma:8:tele_kotlacja",
@@ -2388,6 +2431,17 @@
         "Koszt": "12 Energii",
         "Szansa": "UM-5",
         "Czas rzucania": "darmowe"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 12
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -2718,6 +2772,24 @@
         "Zasięg": "3 j.",
         "Szansa (aktywacja efektu)": "67%",
         "Czas trwania": "4 tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          },
+          {
+            "resource": "scrap",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     }
   ]

@@ -1711,6 +1711,7 @@
       "requirements": [
         "Poziom 15"
       ],
+      "minLevel": 15,
       "quest": {
         "task": "Zużyj 80 Punktów Przygotowania w ramach „Herbalizmu”.",
         "reward": "Kiedy wykonujesz rzut na pomyślność Poszukiwań z „Herbalizmu” wykonujesz 2 rzuty i wybierasz lepszy wynik, +3 PER"
@@ -1731,6 +1732,7 @@
       "requirements": [
         "Poziom 5"
       ],
+      "minLevel": 5,
       "refs": [
         "recipe:mikstura_prawdziwego_spokoju",
         "recipe:mikstura_wewnetrznej_spojnosci",
@@ -1871,6 +1873,11 @@
         "Wartość osłony": "2d6+3",
         "Czas rzucania": "1 tura",
         "Składniki": "Arkusz, 2x pył magiczny"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1935,6 +1942,7 @@
       "requirements": [
         "zdolność „Zwój teleportacji”, poziom >=20"
       ],
+      "minLevel": 20,
       "refs": [
         "ability:ksiega_inskrypcji:zwoj_teleportacji"
       ]

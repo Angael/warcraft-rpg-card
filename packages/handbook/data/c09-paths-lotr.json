@@ -193,7 +193,13 @@
       "parentId": "pathLevel:lotr:zawodowiec:4",
       "text": "jeśli wróg zniweczył twoje [[trafienie krytyczne|keyword:trafienie_krytyczne]] [blokiem, paradą czy unikiem], możesz wykonać 1 darmowy atak lub [[strzał podstawowy|keyword:strzal_podstawowy]] w ten cel. Można użyć raz na turę.",
       "classPathId": "classPath:lotr:zawodowiec",
-      "level": 4
+      "level": 4,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathLevel:lotr:zawodowiec:9",
@@ -749,7 +755,13 @@
       "parentId": "pathLevel:lotr:truciciel:21",
       "text": "podwaja pulę [[Punktów Przygotowania|keyword:punkty_przygotowania]] zapewnianą przez „Zestaw Małego Alchemika”. Na początku walki możesz zużyć 1 punkt Przygotowania, by zatruć do 4 broni (swoich lub sojuszników w zasięgu do 10 j.) dowolnymi truciznami. Zdolność ta nie pobiera trucizn z twojego ekwipunku. Zdolności można użyć raz na dzień.",
       "classPathId": "classPath:lotr:truciciel",
-      "level": 21
+      "level": 21,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
+        }
+      }
     },
     {
       "id": "pathOption:lotr:truciciel:21:niesamowity_konsument",
@@ -940,6 +952,11 @@
         "Czas rzucania": "0,5 tury",
         "Szansa": "91%",
         "Koszt": "4 Energii, 6 ekscytacji [broń jednoręczna] | 6 Energii, 9 ekscytacji [broń dwuręczna]"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -967,6 +984,11 @@
         "Czas rzucania": "1 tura",
         "Szansa": "BS+MBS+10",
         "Koszt": "4 Energii, 6 Ekscytacji"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1014,6 +1036,11 @@
         "Czas rzucania": "1 tura",
         "Szansa": "91%",
         "Koszt": "6 Energii, 9 ekscytacji (broń jednoręczna) | 9 Energii, 12 ekscytacji (broń dwuręczna)"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1649,7 +1676,13 @@
       "parentId": "pathLevel:lotr:zwadzca:14",
       "text": "jako akcja darmowa postać może wyzwać przeciwnika w zasięgu do 20 j. Zwadźca zyskuje +5 szansy na sukces [[ataku podstawowego|keyword:atak_podstawowy]], jak również +2% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]] przeciwko temu celowi. Efektu można użyć raz na minutę. Jeśli w zasięgu 3j. od wroga nie ma twoich sojuszników, bonusy te są podwajane, a ataki okazji wyprowadzane przez Ciebie zadają mu obrażenia zwiększone o 2.",
       "classPathId": "classPath:lotr:zwadzca",
-      "level": 14
+      "level": 14,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "minute"
+        }
+      }
     },
     {
       "id": "pathLevel:lotr:zwadzca:21",
@@ -2424,6 +2457,11 @@
         "Czas rzucania": "darmowe",
         "Koszt": "1x Przyprawa (dowolna), 1 Kondycji",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -2440,6 +2478,15 @@
         "Czas rzucania": "darmowe",
         "Koszt": "1x Mąka, 2 Energii",
         "Szansa": "„Ukrycie”+10"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {

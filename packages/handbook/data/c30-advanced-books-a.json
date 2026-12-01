@@ -86,11 +86,17 @@
       "requirements": [
         "poziom 7"
       ],
+      "minLevel": 7,
       "fields": {
         "Typ": "wzmocnienie",
         "Koszt": "1 Energii, wstrzymuje bazową regenerację Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -109,6 +115,19 @@
         "Koszt": "2 Energii, 2 Mocy Runicznej (za 1 ożywione zwłoki)",
         "Zasięg": "5+1/20 SPT",
         "Szansa": "UM+10 (-5 za każde dodatkowe zwłoki)"
+      },
+      "mechanics": {
+        "range": {
+          "base": 5,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -133,7 +152,8 @@
       "puCost": 0,
       "requirements": [
         "poziom 5, zdolność „Ożywienie zwłok (aktywna)”"
-      ]
+      ],
+      "minLevel": 5
     },
     {
       "id": "ability:czarna_ksiega_smierci:walka_oburacz",
@@ -161,6 +181,29 @@
         "Koszt": "3 Energii, 5 Mocy Runicznej",
         "Zasięg": "6+1/20 SPT",
         "Szansa": "UM+15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          },
+          {
+            "resource": "runicPower",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -177,6 +220,17 @@
         "Czas rzucania": "darmowa",
         "Koszt": "4 Mocy Runicznej",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "runicPower",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -194,6 +248,29 @@
         "Koszt": "3 Energii, 1 Mocy Runicznej",
         "Zasięg": "6+1/20 SPT",
         "Szansa": "UM+15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          },
+          {
+            "resource": "runicPower",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -211,6 +288,11 @@
         "Obrażenia": "1d4+1/20 SPT [Lód]",
         "Koszt": "4 Energii, 1 Mocy Runicznej (aktywacja) / 1 Mocy Runicznej (podtrzymywanie)",
         "Szansa": "UM+15 (aktywacja), UM+25 (na początku każdej tury podtrzymania)"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -228,6 +310,25 @@
         "Czas rzucania": "darmowe",
         "Koszt": "8 Energii, 2 Życia, 1 Mocy Runicznej",
         "Szansa": "WS + MBB – 30"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 8
+          },
+          {
+            "resource": "health",
+            "amount": 2
+          },
+          {
+            "resource": "runicPower",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -282,6 +383,20 @@
         "Koszt": "2 Energii",
         "Zasięg": "3",
         "Szansa": "UM+20"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -358,6 +473,17 @@
         "Czas działania": "10 tur [można przedłużać jako akcję darmową, bez potrzeby rzutu na sukces akcji]",
         "Koszt": "5 Energii",
         "Szansa": "UM+15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -414,6 +540,19 @@
         "Koszt": "1 Energii, wstrzymuje bazową regenerację Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "range": {
+          "base": 15,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -432,6 +571,19 @@
         "Koszt": "4 Energii (za 1 Ożywione zwłoki)",
         "Zasięg": "5+1/20 SPT",
         "Szansa": "UM + 10 (-5 za każde dodatkowe zwłoki)"
+      },
+      "mechanics": {
+        "range": {
+          "base": 5,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -451,6 +603,19 @@
         "Czas działania": "2 tury (celu)",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -469,6 +634,25 @@
         "Koszt": "2 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -483,7 +667,8 @@
       "puCost": 0,
       "requirements": [
         "poziom 5, „Ożywienie zwłok (aktywna)”"
-      ]
+      ],
+      "minLevel": 5
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:studnia_dusz",
@@ -532,6 +717,33 @@
         "Koszt": "3 Energii, 3 Fragmenty Duszy",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          },
+          {
+            "resource": "soulShard",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 3,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -549,6 +761,11 @@
         "Koszt": "1 Energii [na turę]",
         "Zasięg": "3 j.",
         "Szansa": "UM + 10 [rzut co turę]"
+      },
+      "mechanics": {
+        "range": {
+          "base": 3
+        }
       }
     },
     {
@@ -587,6 +804,24 @@
         "Koszt": "6 Energii, 5 Fragmenty Duszy",
         "Zasięg": "10 j.",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          },
+          {
+            "resource": "soulShard",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -626,6 +861,11 @@
         "Czas rzucania": "10 minut",
         "Koszt": "8 Energii, 1 Kryształ Magiczny",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "minutes": 10
+        }
       }
     },
     {
@@ -669,6 +909,11 @@
         "Czas przywołania": "do odwołania (1 tura [Akcja typu „Inne”]) lub utraty przytomności/śmierci użytkownika",
         "Czas rzucania": "1 minuta",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "minutes": 1
+        }
       }
     },
     {
@@ -752,6 +997,29 @@
         "Koszt": "1 Energii",
         "Zasięg": "10+1/10 INT",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -799,6 +1067,25 @@
         "Koszt": "4 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -812,7 +1099,8 @@
       "activation": "pasywna",
       "requirements": [
         "poziom 10"
-      ]
+      ],
+      "minLevel": 10
     },
     {
       "id": "ability:ksiega_magii_chaosu:esencja_demona",
@@ -826,7 +1114,8 @@
       "puCost": 0,
       "requirements": [
         "poziom 22, „Mrok z Wnętrza”"
-      ]
+      ],
+      "minLevel": 22
     },
     {
       "id": "ability:ksiega_magii_chaosu:promien_zaglady",
@@ -844,6 +1133,16 @@
         "Czas rzucania": "0,5 tury (przygotowanie) / 1 tura (aktywacja i podtrzymywanie)",
         "Koszt": "4 Energii (aktywacja) / 3 Energii (podtrzymywanie)",
         "Szansa": "UM (aktywacja), UM+10 (podtrzymywanie)"
+      },
+      "mechanics": {
+        "range": {
+          "base": 5,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        }
       }
     },
     {
@@ -861,6 +1160,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -874,7 +1184,8 @@
       "activation": "pasywna",
       "requirements": [
         "poziom 7"
-      ]
+      ],
+      "minLevel": 7
     },
     {
       "id": "ability:ksiega_magii_chaosu:serce_demona",
@@ -902,6 +1213,25 @@
         "Czas rzucania": "darmowe",
         "Koszt": "3 Energii, 1 punkt Kondycji",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          },
+          {
+            "resource": "stamina",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -921,6 +1251,25 @@
         "Koszt": "10 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -940,6 +1289,11 @@
         "Zasięg skoku": "2+1/10 AGY",
         "Czas rzucania": "1 tura",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -962,6 +1316,29 @@
         "Czas rzucania": "1 tura",
         "Koszt": "2 Energii, 2 Kondycji",
         "Szansa": "umiejętność „Atletyka”+10 lub „Akrobatyka”+10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "stamina",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 3,
+          "scale": {
+            "characteristic": "AGY",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1001,6 +1378,29 @@
         "Koszt": "2 Energii, 3 Życia",
         "Zasięg": "8+1/20 CHA",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "health",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1018,6 +1418,21 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii, 5 Życia",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "health",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1037,6 +1452,25 @@
         "Koszt": "1 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1064,6 +1498,25 @@
         "Koszt": "1 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM + 20"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1104,6 +1557,29 @@
         "Koszt": "4 Energii, 5 Życia",
         "Zasięg": "8+1/20 CHA",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          },
+          {
+            "resource": "health",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1121,6 +1597,14 @@
         "Czas rzucania": "10 tur (1 minuta)",
         "Koszt": "10 Energii",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ]
       }
     },
     {
@@ -1159,6 +1643,29 @@
         "Koszt": "2 Energii, 5 Życia",
         "Zasięg": "8+1/20 CHA",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "health",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1188,6 +1695,28 @@
         "Czas rzucania": "1 tura",
         "Koszt": "6 Energii, 6 Życia",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          },
+          {
+            "resource": "health",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 2
+        },
+        "castTime": {
+          "turns": 1
+        },
+        "cooldown": {
+          "every": 5,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1207,6 +1736,25 @@
         "Koszt": "7 Energii",
         "Czas rzucania": "1 tura",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 7
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1246,6 +1794,21 @@
         "Czas rzucania": "1 tura",
         "Koszt": "6 Energii, 7 Życia",
         "Szansa": "UM – 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          },
+          {
+            "resource": "health",
+            "amount": 7
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1295,6 +1858,29 @@
         "Koszt": "1 Energii, 1 Mocy Runicznej",
         "Zasięg": "8+1/20 SPT",
         "Szansa": "UM+20"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          },
+          {
+            "resource": "runicPower",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1311,6 +1897,18 @@
         "Koszt": "2 Energii, 1 Mocy Runicznej",
         "Czas rzucania": "darmowa/reakcja",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "runicPower",
+            "amount": 1
+          }
+        ]
       }
     },
     {
@@ -1542,6 +2140,17 @@
         "Koszt": "2 Energii",
         "Czas rzucania": "darmowa",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1600,6 +2209,25 @@
         "Koszt": "4 Energii",
         "Zasięg": "8+1/20 CHA",
         "Szansa": "UM+10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {

@@ -31,6 +31,15 @@
         "Czas rzucania": "1 tura",
         "Zasięg": "10",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -47,6 +56,17 @@
         "Koszt": "1 Energii",
         "Szansa": "UM + 20",
         "Czas rzucania": "0,5 tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -66,6 +86,25 @@
         "Zasięg": "10+1/10 PER",
         "Szansa": "UM + 15",
         "Obrażenia własne": "1d4+1"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -83,6 +122,17 @@
         "Koszt": "4 Energii",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -110,6 +160,17 @@
         "Koszt": "3 Życia",
         "Czas rzucania": "darmowe",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "health",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -147,6 +208,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -164,6 +236,25 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 4,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -181,6 +272,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "3 Energii",
         "Szansa": "UM + 10 (1. test) oraz WS+MBB+10 (2. test)"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -200,6 +302,25 @@
         "Koszt": "5 Energii",
         "Zasięg": "10+1/10 PER",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -240,6 +361,25 @@
         "Zasięg": "10+1/10 PER",
         "Koszt": "9 Energii",
         "Szansa": "UM – 10 (x2) [dowolny z rzutów liczy się do trafienia krytycznego, jeśli oba zostaną rzucone w zakresie trafienia krytycznego, obrażenia zwiększają się o kolejne 50%]"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 9
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 2
+        }
       }
     },
     {
@@ -274,7 +414,20 @@
       },
       "requirements": [
         "„Niestabilna Teleportacja”, INT >/= 55"
-      ]
+      ],
+      "mechanics": {
+        "range": {
+          "base": 4,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 3
+        }
+      }
     },
     {
       "id": "abilitySchool:cierpienie",
@@ -301,6 +454,25 @@
         "Czas rzucania": "1 tura",
         "Szansa": "UM+10",
         "Zasięg": "6+1/20 SPT"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -329,6 +501,25 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "8+1/20 INT",
         "Szansa": "UM+10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -347,6 +538,25 @@
         "Czas rzucania": "darmowe",
         "Zasięg": "8+1/20 INT",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -364,6 +574,25 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "6+1/20 INT",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -424,6 +653,17 @@
         "Koszt": "4 Energii",
         "Czas rzucania": "darmowe",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -445,7 +685,26 @@
       },
       "requirements": [
         "zdolność „Agonia”"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "ability:cierpienie:studnia_dusz",
@@ -471,6 +730,17 @@
         "Koszt": "1 Energii",
         "Czas rzucania": "darmowe",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -491,6 +761,20 @@
         "Zasięg": "10",
         "Obrażenia (detonacja)": "1d8+1/15 INT [Fel]",
         "Obrażenia (w czasie)": "1d4+1/20 INT [Cień]"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -538,6 +822,25 @@
         "Koszt": "1 Energii",
         "Zasięg": "8+1/20 PER",
         "Szansa": "„Spostrzegawczość” + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -602,6 +905,17 @@
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowe",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -629,6 +943,25 @@
         "Czas rzucania": "1 tura",
         "Zasięg": "8+1/20 PER",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -646,6 +979,25 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "4+1/20 INT",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 4,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -663,6 +1015,11 @@
         "Czas przywołania": "10 minut (60 tur)",
         "Czas rzucania": "1 tura",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -680,6 +1037,25 @@
         "Zasięg": "6+1/20 INT",
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM+15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -698,6 +1074,17 @@
         "Szansa": "UM",
         "Zasięg pierwszego portalu": "5+1/20 INT",
         "Zasięg drugiego portalu": "12+1/10 INT"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -714,6 +1101,21 @@
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowa",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -735,7 +1137,26 @@
       },
       "requirements": [
         "zdolność „Przywołanie Impów”"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "ability:demonologia:przywolanie_pomniejszego_demona",
@@ -753,6 +1174,11 @@
         "Koszt": "zmniejsza maksymalną Energię na czas przywołania o 3",
         "Zasięg": "3",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "range": {
+          "base": 3
+        }
       }
     },
     {
@@ -770,6 +1196,11 @@
         "Czas przywołania": "do odwołania (1 tura [Akcja typu „Inne”]) lub do snu / utraty przytomności",
         "Czas rzucania": "1 minuta",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "minutes": 1
+        }
       }
     },
     {
@@ -790,7 +1221,13 @@
       },
       "requirements": [
         "umiejętność podstawowa Mistycyzm (3), poziom 10"
-      ]
+      ],
+      "minLevel": 10,
+      "mechanics": {
+        "castTime": {
+          "minutes": 30
+        }
+      }
     },
     {
       "id": "ability:demonologia:wybuchowa_imp_reza",
@@ -809,6 +1246,21 @@
         "Czas rzucania": "darmowe",
         "Zasięg": "3 j. od Impa",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -828,6 +1280,25 @@
         "Czas rzucania": "1 Tura",
         "Zasięg": "10+1/20 INT",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -846,6 +1317,25 @@
         "Czas rzucania": "darmowe",
         "Zasięg": "3+1/20 INT",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 3,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -881,7 +1371,21 @@
       },
       "requirements": [
         "poziom 15"
-      ]
+      ],
+      "minLevel": 15,
+      "mechanics": {
+        "range": {
+          "base": 3,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "ability:demonologia:imp_onujace_impy",
@@ -924,7 +1428,8 @@
       "requirements": [
         "zdolność „Ekspertyza Przywołania Pomniejszego Demona",
         "poziom: 14"
-      ]
+      ],
+      "minLevel": 14
     },
     {
       "id": "talentTier:czarnoksieznik:5",
@@ -1061,7 +1566,13 @@
       "text": "tworzysz magiczny Krąg, który będzie przywoływał na koniec każdej tury 1 Impa. Krąg jest aktywny od momentu przyzwania. Krąg utrzymuje się 6 tur. [[Przywołanie|keyword:przywolanie]] Kręgu jest pewną akcją o koszcie 4 Energii i czasie rzucania 0,5 tury [„Inne”]. Można użyć raz na godzinę.",
       "classId": "class:czarnoksieznik",
       "level": 15,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "talent:czarnoksieznik:15:demoniczne_opetanie",
@@ -1132,6 +1643,11 @@
         "Obrażenia własne": "1d8+1 Życia.",
         "Czas rzucania": "1 tura.",
         "Szansa": "UM – 10."
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {

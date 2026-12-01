@@ -362,6 +362,21 @@
         "Czas rzucania": "1 tura",
         "Koszt": "5 Energii",
         "Szansa": "91%"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        },
+        "cooldown": {
+          "every": 5,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -675,6 +690,17 @@
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowa",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -690,6 +716,17 @@
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowa",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1046,7 +1083,13 @@
       "parentId": "pathLevel:mnich:droga_niebian:4",
       "text": "możesz zmienić/wejść w jeden ze stanów jako akcję darmową, jednak za koszt 2 punktów Kondycji. Można użyć raz na turę.",
       "classPathId": "classPath:mnich:droga_niebian",
-      "level": 4
+      "level": 4,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathOption:mnich:droga_niebian:4:opt_2",
@@ -1359,7 +1402,13 @@
       "parentId": "pathLevel:mnich:droga_piesci:21",
       "text": "posyłasz w wybranym kierunku pocisk swojej wewnętrznej Energii. Zadaje on wszystkim wrogom w linii (o szerokości 3 j. i długości 10 jednostek) obrażenia [[przebijające|keyword:przebijajace]] o wysokości 1d8+1/15 SPT oraz przywraca wszystkim sojusznikom w tym obszarze 1d8+1/15 SPT punktów Życia. Można użyć raz na godzinę. Akcja zajmuje 1 turę, a jej sukces jest pewny. Koszt zdolności równy 3 punkty Energii.",
       "classPathId": "classPath:mnich:droga_piesci",
-      "level": 21
+      "level": 21,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "pathLevel:mnich:droga_piesci:8",
@@ -1390,7 +1439,13 @@
       "parentId": "pathLevel:mnich:droga_piesci:8",
       "text": "wzmacniasz swój kolejny atak pięścią. Zada on obrażenia zwiększone o 1d6+1/10 SPT. Jeśli cios ten zostanie zniweczony „blokiem” lub reakcją, cel otrzyma mimo tego połowę wartości obrażeń. Nie można użyć by wzmocnić „Szarżę”. Czas rzucania: darmowe, koszt: 4 Energii, Szansa: UM+10. Można użyć raz na 3 tury.",
       "classPathId": "classPath:mnich:droga_piesci",
-      "level": 8
+      "level": 8,
+      "mechanics": {
+        "cooldown": {
+          "every": 3,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathOption:mnich:droga_piesci:8:opt_3",
@@ -1804,6 +1859,25 @@
         "Typ": "natychmiastowe, obszarowe (40) – postać musi znajdować się w centrum obszaru",
         "Czas rzucania": "1 tura",
         "Koszt": "5 Energii, 2 Punkty Przygotowania"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          },
+          {
+            "resource": "preparation",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
+        }
       }
     },
     {
@@ -1831,6 +1905,17 @@
         "Zasięg": "dotyk",
         "Koszt": "2 Energii",
         "Czas rzucania": "0,5 tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1920,6 +2005,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "3 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -2357,6 +2453,14 @@
         "Czas rzucania": "1 tura",
         "Koszt": "8 Energii, 0,2 litra gorzałki",
         "Zasięg": "6 j."
+      },
+      "mechanics": {
+        "range": {
+          "base": 6
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {

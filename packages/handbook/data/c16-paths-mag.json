@@ -350,6 +350,17 @@
         "Czas rzucania": "0,5 tury",
         "Szansa": "UM+5",
         "Koszt": "4 Energii"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -408,6 +419,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "3 Energii",
         "Szansa": "UM+10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -599,6 +621,19 @@
         "Koszt": "4 Energii + 1 Punkt Przygotowania + 1 ciało",
         "Zasięg": "5+1/20 SPT",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "range": {
+          "base": 5,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -637,6 +672,17 @@
         "Czas rzucania": "darmowe",
         "Koszt": "2 Fragmenty Duszy",
         "Szansa": "UM+15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "soulShard",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1355,7 +1401,13 @@
       "parentId": "pathLevel:mag:magiczne_ostrze:22",
       "text": "wytwarzasz mur wirujących ostrzy na wybranej pozycji. Mur obejmuje 3x1 j., a jego środek musi znajdować się w czasie rzucania w zasięgu 6+1/20 INT. Powstający mur odrzuca cele na swoim obszarze o 1d4 j. do tyłu względem Maga i zadaje im 2d8+1/10 INT obrażeń natychmiastowych. W każdą istotę, która przechodzi przez pola zajęte przez mur, wyprowadzone zostaje uderzenie o pewnym sukcesie, a którego obrażenia to 2d6+1/15 INT. Istoty, które otrzymały te obrażenia, zostają spowolnione (3,1). Jest to zdolność o czasie rzucania 1 tury i szansie pewnej, koszcie Energii równym 6. Można użyć raz na 4 tury. Mur utrzymuje się przez 3 tury.",
       "classPathId": "classPath:mag:magiczne_ostrze",
-      "level": 22
+      "level": 22,
+      "mechanics": {
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "classPath:mag:alchemik",
@@ -1953,6 +2005,17 @@
         "Obrażenia": "1d10+1/10 INT",
         "Czas rzucania": "1 tura",
         "Szansa": "UM+10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -2011,6 +2074,20 @@
         "Koszt": "6 Energii",
         "Zasięg": "10j.",
         "Czas rzucania": "1 tura"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -2638,6 +2715,16 @@
         "Koszt": "1 Energii + 1 PC",
         "Szansa": "UM+10",
         "Zasięg": "10+1/10 INT"
+      },
+      "mechanics": {
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 10
+          }
+        }
       }
     },
     {
@@ -2665,6 +2752,14 @@
         "Koszt": "3 PC",
         "Zasięg": "10 j.",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {

@@ -13,6 +13,13 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { linkTargets } from "../src/links.ts";
+import { deriveMechanics } from "../src/mechanics.ts";
+import {
+  CHARACTERISTICS,
+  type Characteristic,
+  RESOURCE_IDS,
+  type ResourceId,
+} from "../src/types.ts";
 import type {
   HandbookChunk,
   HandbookEntry,
@@ -267,6 +274,89 @@ for (const { chunk, e } of allEntries) {
     errors.push(`${at}: bad skill category`);
   if ("puCost" in e && e.puCost !== undefined && typeof e.puCost !== "number")
     errors.push(`${at}: puCost must be a number`);
+  if (e.kind === "ability" || e.kind === "talent" || e.kind === "pathOption") {
+    // `mechanics` is a generated copy of fields/text; it must not drift from them.
+    const want = JSON.stringify(deriveMechanics(e) ?? null);
+    if (JSON.stringify(e.mechanics ?? null) !== want)
+      errors.push(
+        `${at}: mechanics out of date (run node packages/handbook/scripts/fill-mechanics.ts)`,
+      );
+    if (e.mechanicsCurated !== undefined)
+      for (const msg of mechanicsShapeErrors(e.mechanicsCurated))
+        errors.push(`${at}: mechanicsCurated ${msg}`);
+  } else if ("mechanics" in e || "mechanicsCurated" in e)
+    errors.push(`${at}: mechanics only on ability/talent/pathOption`);
+  if ("minLevel" in e) {
+    const lvl = (e as { minLevel?: unknown }).minLevel;
+    const reqs = (e as { requirements?: string[] }).requirements ?? [];
+    if (e.kind !== "ability") errors.push(`${at}: minLevel only on abilities`);
+    else if (!Number.isInteger(lvl) || (lvl as number) < 1)
+      errors.push(`${at}: minLevel must be a positive integer`);
+    else if (
+      !reqs.some((r) => new RegExp(`poziom\\D{0,6}\\b${lvl}\\b`, "i").test(r))
+    )
+      errors.push(`${at}: minLevel ${lvl} not stated in requirements`);
+  }
+}
+
+/** Shape of a hand-curated AbilityMechanics: known keys, units, resource and characteristic ids. */
+function mechanicsShapeErrors(m: unknown): string[] {
+  const out: string[] = [];
+  const isNum = (v: unknown) =>
+    typeof v === "number" && Number.isFinite(v) && v >= 0;
+  if (!m || typeof m !== "object") return ["must be an object"];
+  const o = m as Record<string, unknown>;
+  for (const k of Object.keys(o))
+    if (!["cost", "range", "castTime", "cooldown"].includes(k))
+      out.push(`unknown key ${k}`);
+  if ("cost" in o && o.cost !== null) {
+    const ok =
+      Array.isArray(o.cost) &&
+      o.cost.every(
+        (c: { resource?: unknown; amount?: unknown }) =>
+          RESOURCE_IDS.includes(c?.resource as ResourceId) && isNum(c?.amount),
+      );
+    if (!ok) out.push("cost must be [{ resource: ResourceId, amount }]");
+  }
+  if ("range" in o && o.range !== null) {
+    const r = o.range as {
+      base?: unknown;
+      scale?: Record<string, unknown> | null;
+    };
+    const scale = r?.scale;
+    const ok =
+      isNum(r?.base) &&
+      (scale === undefined ||
+        (!!scale &&
+          typeof scale === "object" &&
+          CHARACTERISTICS.includes(scale.characteristic as Characteristic) &&
+          isNum(scale.add) &&
+          Number.isInteger(scale.per) &&
+          (scale.per as number) > 0));
+    if (!ok)
+      out.push("range must be { base, scale?: { characteristic, add, per } }");
+  }
+  if ("castTime" in o && o.castTime !== null) {
+    const c = o.castTime as Record<string, unknown>;
+    const keys = c && typeof c === "object" ? Object.keys(c) : [];
+    const ok =
+      keys.length === 1 &&
+      ((keys[0] === "free" && c.free === true) ||
+        ((keys[0] === "turns" || keys[0] === "minutes") && isNum(c[keys[0]])));
+    if (!ok)
+      out.push("castTime must be { free: true } | { turns } | { minutes }");
+  }
+  if ("cooldown" in o && o.cooldown !== null) {
+    const c = o.cooldown as { every?: unknown; unit?: unknown };
+    if (
+      !(
+        isNum(c?.every) &&
+        ["turn", "minute", "hour", "day"].includes(c?.unit as string)
+      )
+    )
+      out.push("cooldown must be { every, unit: turn|minute|hour|day }");
+  }
+  return out;
 }
 
 for (const msg of siblingDuplicates(allEntries.map(({ e }) => e)))

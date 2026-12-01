@@ -230,6 +230,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "4 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -447,6 +458,11 @@
         "Szansa": "UM-15 (3x)",
         "Koszt": "3 Energii co turę przywoływania",
         "Zasięg rzucania": "6 + 1/10 Szaleństwa [jednostek]"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 3
+        }
       }
     },
     {
@@ -548,6 +564,29 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "8+1/20 PER",
         "Szansa": "UM+10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        },
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -784,7 +823,13 @@
       "parentId": "pathLevel:kaplan:kaplan_dzikich_bogow:4",
       "text": "jako akcję darmową możesz zamienić 1 Punkt Przygotowania na 1 brakujący Punkt Opieki. Musisz być przytomny, by wykonać tą akcję. Można użyć raz na turę.",
       "classPathId": "classPath:kaplan:kaplan_dzikich_bogow",
-      "level": 4
+      "level": 4,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathOption:kaplan:kaplan_dzikich_bogow:4:opt_2",
@@ -1096,7 +1141,13 @@
       "parentId": "pathLevel:kaplan:krwawy_apostol:21",
       "text": "na niebie dominować zaczyna ogromny Krwawy Księżyc [niezależnie od pory dnia]. Na 5 kolejnych tur, koszt Energii wszystkich twoich zdolności zostaje zmniejszony o połowę. Zdolności z Księgi Krwi zadają w tym okresie obrażenia [[przebijające|keyword:przebijajace]] [o ile nie zadają już obrażeń przebijających lub prawdziwych]. Użycie „Krwawego Księżyca” jest akcją natychmiastową o pewnym sukcesie. Koszt wynosi 10 punktów Życia, czas rzucania to 1 tura. Można użyć raz na godzinę.",
       "classPathId": "classPath:kaplan:krwawy_apostol",
-      "level": 21
+      "level": 21,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "classPath:kaplan:zawierzony_smokom",
@@ -1188,6 +1239,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "3 Energii",
         "Obrażenia": "2d4+1/15 SPT"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {

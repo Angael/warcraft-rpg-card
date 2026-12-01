@@ -39,6 +39,11 @@
         "Typ": "Inne",
         "Czas rzucania": "10 minut",
         "Szansa": "91%"
+      },
+      "mechanics": {
+        "castTime": {
+          "minutes": 10
+        }
       }
     },
     {
@@ -71,6 +76,20 @@
         "Zasięg": "1,5 j.",
         "Koszt": "1 Energii",
         "Szansa": "Majsterkowanie + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 1.5
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -135,6 +154,17 @@
         "Czas rzucania": "1 minuta",
         "Koszt": "1 Punkt Przygotowania",
         "Szansa": "Majsterkowanie"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "minutes": 1
+        }
       }
     },
     {
@@ -181,6 +211,25 @@
         "Koszt": "6 Energii",
         "Zasięg": "10+1/20 INT",
         "Szansa": "Majsterkowanie"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -218,6 +267,25 @@
         "Zasięg": "6+1/10 INT",
         "Koszt": "2 Energii",
         "Szansa": "BS + MBS + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -236,6 +304,29 @@
         "Zasięg": "4+1/20 INT",
         "Koszt": "4 Energii, 1 Złom",
         "Szansa": "„Majsterkowanie”+1/5 INT + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          },
+          {
+            "resource": "scrap",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 4,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -253,6 +344,17 @@
         "Czas rzucania": "darmowe",
         "Koszt": "5 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -274,6 +376,24 @@
         "Efekt": "Na koniec tury Majstra, Mechanizm może wzmocnić obrażenia następnej akcji ofensywnej celu (nie Majstra) o +1d4 [typ tożsamy z głównym typem wzmacnianej instancji obrażeń]. Jeśli wzmacniana akcja ofensywna ma typ „obszarowe”, „grad” lub „obrażenia w czasie”, bonus do obrażeń wynosi +1 (zamiast +1d4).",
         "Szansa na aktywację efektu": "67% Zasięg efektu: 3+1/20 INT",
         "Zasięg efektu": "3+1/20 INT"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "scrap",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -301,6 +421,25 @@
         "Koszt": "2 Energii",
         "Zasięg": "6+1/10 PER",
         "Szansa": "INT+30"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -314,7 +453,8 @@
       "activation": "pasywna",
       "requirements": [
         "poziom 8; INT + AGY >/= 60"
-      ]
+      ],
+      "minLevel": 8
     },
     {
       "id": "ability:rozbiorka:miny_sterowane",
@@ -334,6 +474,20 @@
         "Koszt": "2 Energii",
         "Szansa": "\"Majsterkowanie\"+10",
         "Zasięg": "10 j."
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -350,6 +504,17 @@
         "Czas rzucania": "darmowe",
         "Koszt": "2 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -367,6 +532,25 @@
         "Zasięg": "6+1/10 INT",
         "Koszt": "4 Energii",
         "Szansa": "test przeciwstawny"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -387,7 +571,18 @@
         "Koszt": "5 Energii",
         "Szansa": "pewne"
       },
-      "puCost": 0
+      "puCost": 0,
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
+      }
     },
     {
       "id": "ability:rozbiorka:ladunek_krytyczny",
@@ -485,6 +680,25 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "1 Złomu, 1 Energii, 1 Punkt przygotowania",
         "Szansa": "\"Majsterkowanie\"+5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "scrap",
+            "amount": 1
+          },
+          {
+            "resource": "energy",
+            "amount": 1
+          },
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -526,6 +740,20 @@
         "Zasięg": "1,5 j.",
         "Koszt": "3 Energii",
         "Szansa": "Majsterkowanie + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 1.5
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -544,6 +772,25 @@
         "Zasięg": "4+1/10 INT",
         "Koszt": "1 Energii",
         "Szansa": "Majsterkowanie + 30"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 4,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -562,6 +809,20 @@
         "Zasięg": "1,5 j.",
         "Koszt": "1 Energii",
         "Szansa": "Pierwsza Pomoc & Medycyna + 20"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 1.5
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -583,6 +844,24 @@
         "Efekt": "Na koniec tury Majstra, Mechanizm może przywrócić (wybranemu) rannemu celowi 1d6+2+1/20 INT punkty Życia.",
         "Szansa na uzdrowienie": "67%",
         "Zasięg uzdrowienia": "6+1/20 INT"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "scrap",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -639,6 +918,25 @@
         "Zasięg": "10+1/20 INT",
         "Koszt": "3 Energii",
         "Szansa": "Majsterkowanie + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -656,6 +954,24 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "5 j.",
         "Szansa": "Majsterkowanie+5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "scrap",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 5
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -745,6 +1061,17 @@
         "Zasięg ruchu": "2+1/20 AGY j.",
         "Koszt": "2 Kondycji",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "stamina",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -765,6 +1092,25 @@
         "Zasięg": "4+1/15 INT",
         "Koszt": "7 Energii",
         "Szansa": "Majsterkowanie + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 7
+          }
+        ],
+        "range": {
+          "base": 4,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 15
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -782,6 +1128,25 @@
         "Koszt": "4 Energii, 2 Złomu, 1 Punkt Przygotowania",
         "Czas rzucania": "1 tura",
         "Szansa": "Majsterkowanie"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          },
+          {
+            "resource": "scrap",
+            "amount": 2
+          },
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -803,6 +1168,17 @@
         "Czas rzucania": "0,5 tury",
         "Czas trwania": "2 tury (celu)",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -829,6 +1205,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii",
         "Szansa": "WS + MBB + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -856,6 +1243,25 @@
         "Koszt": "3 Energii",
         "Zasięg": "3+1/20 INT",
         "Szansa": "Majsterkowanie + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 3,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -877,6 +1283,24 @@
         "Efekt": "zwiększa wartość Pancerza sojuszników w zasięgu o +1 do początku następnej tury Majstra.",
         "Szansa na aktywację efektu": "67% Zasięg efektu: 3+1/20 INT",
         "Zasięg efektu": "3+1/20 INT"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "scrap",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1033,6 +1457,21 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii, 3 Kondycji",
         "Szansa": "WS + MBB"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          },
+          {
+            "resource": "stamina",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1177,6 +1616,12 @@
       "fields": {
         "Typ": "wzmocnienie strzału",
         "Czas rzucania": "darmowe; Koszt 4 Energii"
+      },
+      "mechanics": {
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1209,6 +1654,24 @@
         "Zasięg strzału": "6+1/20 INT",
         "Efekt": "na koniec tury Majstra, Mechanizm wykonać w cel w zasięgu strzał, który zadaje przy trafieniu 1d8+1/10 INT obrażeń [fizyczne]",
         "Szansa na sukces strzału": "67%"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          },
+          {
+            "resource": "scrap",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1226,6 +1689,17 @@
         "Czas rzucania": "darmowe",
         "Koszt": "1 Punkt Przygotowania",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1286,6 +1760,21 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "4 Energii, 1 Złomu",
         "Szansa": "Majsterkowanie + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          },
+          {
+            "resource": "scrap",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     }
   ]
