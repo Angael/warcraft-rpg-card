@@ -1,5 +1,7 @@
 # Bare-Min Agent Notes
 
+Current major effort: #35 (derive the character at runtime, save only player choices); keep `src/domain/character/v1Saves.golden.test.ts` green or extend its allowlist.
+
 ## Layout (pnpm workspace)
 - `apps/web` — the app; all `src/...` paths below are relative to `apps/web`.
 - `packages/handbook` — handbook JSON (`data/`), types, validator (`node packages/handbook/scripts/validate.ts`).
