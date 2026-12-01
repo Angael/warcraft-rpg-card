@@ -2,7 +2,9 @@
  * Why: the one skills calculation for #35 (skills slice). Given the grants
  * derive() collected, the PU-bought rank levels and the modifiers, it returns
  * per skill the rank, chances, a per-source breakdown, the PU price of the next
- * level and the PU refund for bought levels a grant now covers.
+ * level and the PU refund for bought levels that no longer count: covered by
+ * a grant, or stranded above a gap (e.g. the grant under them was removed).
+ * Stranded levels stay stored and count again once the gap is filled.
  * Use in: derive() (and through it shadow mode); the sheet, battle view and PU
  * spending switch to it in skills slice 2/2.
  * Keep out: collecting grants (derive.ts), reading v1 saves (inputs.ts), UI.
@@ -17,6 +19,7 @@ import {
   SKILL_REFERENCES,
   type SkillCategory,
   type SkillReference,
+  getMaxRankForLevel,
   getSkillBonusForRank,
 } from "@/lib/skillReferenceData";
 import type { Characteristic } from "@/types/enums";
@@ -37,7 +40,7 @@ export interface DerivedSkill {
   /** Highest rank any grant gives. */
   grantedRank: number;
   grantedBy: SkillContribution[];
-  /** Bought levels that still count (not covered by a grant). */
+  /** Bought levels that count (above the grants, without a gap below). */
   boughtLevels: number[];
   /** Rank from grants and purchases only (what PU pricing uses). */
   baseRank: number;
@@ -50,12 +53,14 @@ export interface DerivedSkill {
   bonus: number;
   /** One chance per characteristic the skill tests. */
   chances: number[];
-  /** PU price of the next level, null at the maximum. */
+  /** Highest rank PU can buy at the character's level. */
+  purchaseCap: number;
+  /** PU price of the next level, null at the maximum or the purchase cap. */
   nextLevelCost: number | null;
   /** PU paid for the bought levels that still count. */
   puSpent: number;
-  /** Bought levels a grant now covers, with the PU they give back. */
-  refunds: Array<{ level: number; pu: number }>;
+  /** Bought levels that don't count, with the PU they give back. */
+  refunds: Array<{ level: number; pu: number; reason: "covered" | "stranded" }>;
 }
 
 export interface SkillsInputs {
@@ -63,6 +68,8 @@ export interface SkillsInputs {
   chanceGrants: Record<SkillKey, SkillBreakdown>;
   boughtLevels: Record<SkillKey, number[]>;
   modifiers: EngineModifier[];
+  /** Character level; sets how high PU can buy. */
+  level: number;
   characteristicTotal: (stat: Characteristic) => number;
 }
 
@@ -95,21 +102,29 @@ const deriveSkill = (
   const bought = [...new Set(inputs.boughtLevels[reference.key] ?? [])].sort(
     (a, b) => a - b,
   );
-  const refunds = bought
-    .filter((level) => level <= grantedRank)
-    .map((level) => ({
-      level,
-      pu: skillLevelCost(reference.category, level),
-    }));
-  const boughtLevels = bought.filter((level) => level > grantedRank);
-
   // Rank = highest level reached without a gap: grants cover 1..grantedRank,
   // each bought level covers itself.
-  const covered = new Set(boughtLevels);
+  const covered = new Set(bought);
   let baseRank = Math.min(grantedRank, maxRank(reference));
   while (baseRank < maxRank(reference) && covered.has(baseRank + 1)) {
     baseRank += 1;
   }
+  const boughtLevels = bought.filter(
+    (level) => level > grantedRank && level <= baseRank,
+  );
+  // Levels that don't count are refunded, so no PU is silently wasted.
+  const refunds = bought
+    .filter((level) => level <= grantedRank || level > baseRank)
+    .map((level) => ({
+      level,
+      pu: skillLevelCost(reference.category, level),
+      reason:
+        level <= grantedRank ? ("covered" as const) : ("stranded" as const),
+    }));
+  const purchaseCap = Math.min(
+    maxRank(reference),
+    getMaxRankForLevel(reference.category, inputs.level),
+  );
 
   const rankModifiers: SkillBreakdown = { total: 0, parts: [] };
   const chanceBonus: SkillBreakdown = {
@@ -145,8 +160,9 @@ const deriveSkill = (
         bonus,
       ),
     ),
+    purchaseCap,
     nextLevelCost:
-      baseRank < maxRank(reference)
+      baseRank < purchaseCap
         ? skillLevelCost(reference.category, baseRank + 1)
         : null,
     puSpent: boughtLevels.reduce(

@@ -26,6 +26,7 @@ const skillsInputs = (overrides: Partial<SkillsInputs> = {}): SkillsInputs => ({
   chanceGrants: {},
   boughtLevels: {},
   modifiers: [],
+  level: 20,
   characteristicTotal: () => STAT,
   ...overrides,
 });
@@ -91,11 +92,11 @@ describe("deriveSkills (#35 skills slice)", () => {
       }),
     ).parada;
     expect(granted.rank).toBe(2);
-    expect(granted.refunds).toEqual([{ level: 1, pu: 1 }]);
+    expect(granted.refunds).toEqual([{ level: 1, pu: 1, reason: "covered" }]);
     expect(granted.puSpent).toBe(2);
   });
 
-  it("keeps bought levels when a grant is removed", () => {
+  it("refunds bought levels stranded when a grant is removed, and restores them with the grant", () => {
     const withGrant = deriveSkills(
       skillsInputs({
         boughtLevels: { parada: [3] },
@@ -106,10 +107,44 @@ describe("deriveSkills (#35 skills slice)", () => {
     const withoutGrant = deriveSkills(
       skillsInputs({ boughtLevels: { parada: [3] } }),
     ).parada;
-    // Level 3 alone has no levels 1-2 under it.
+    expect(withGrant.puSpent).toBe(3);
+    expect(withGrant.refunds).toEqual([]);
+    // Level 3 alone has no levels 1-2 under it: it stays stored but is refunded.
     expect(withoutGrant.rank).toBe(0);
-    expect(withoutGrant.boughtLevels).toEqual([3]);
+    expect(withoutGrant.boughtLevels).toEqual([]);
+    expect(withoutGrant.puSpent).toBe(0);
+    expect(withoutGrant.refunds).toEqual([
+      { level: 3, pu: 3, reason: "stranded" },
+    ]);
     expect(withoutGrant.nextLevelCost).toBe(1);
+  });
+
+  it("refunds a bought level above a gap", () => {
+    const skill = deriveSkills(
+      skillsInputs({ boughtLevels: { parada: [1, 3] } }),
+    ).parada;
+    expect(skill.rank).toBe(1);
+    expect(skill.puSpent).toBe(1);
+    expect(skill.refunds).toEqual([{ level: 3, pu: 3, reason: "stranded" }]);
+  });
+
+  it("stops pricing the next level at the character-level purchase cap", () => {
+    const low = deriveSkills(
+      skillsInputs({
+        level: 1,
+        boughtLevels: { parada: [1, 2], atletyka: [1, 2] },
+      }),
+    );
+    expect(low.parada.purchaseCap).toBe(2);
+    expect(low.parada.nextLevelCost).toBeNull();
+    expect(low.atletyka.nextLevelCost).toBeNull();
+    const high = deriveSkills(
+      skillsInputs({
+        level: 8,
+        boughtLevels: { parada: [1, 2] },
+      }),
+    ).parada;
+    expect(high.nextLevelCost).toBe(3);
   });
 
   it("adds a temporary rank bonus on top, without changing the PU price", () => {
@@ -184,4 +219,25 @@ describe("skills inside derive (#35 skills slice)", () => {
       }
     });
   }
+
+  it("adds resource-maximum modifiers to the maximum, not only the breakdown", () => {
+    const { inputs } = inputsFromV1Character(load(sali));
+    const before = derive(inputs).resources.preparationPoints.max;
+    const after = derive({
+      ...inputs,
+      modifiers: [
+        ...inputs.modifiers,
+        {
+          id: "test:prep",
+          target: { kind: "resourceMax", resource: "preparationPoints" },
+          amount: 5,
+          source: "gm",
+          label: "Test",
+          temporary: false,
+          freeFromGm: true,
+        },
+      ],
+    }).resources.preparationPoints.max;
+    expect(after).toBe(before + 5);
+  });
 });

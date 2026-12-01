@@ -551,6 +551,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     chanceGrants: skillChance,
     boughtLevels: inputs.boughtSkillLevels,
     modifiers: inputs.modifiers,
+    level: inputs.level,
     characteristicTotal: total,
   });
 
@@ -599,7 +600,10 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         bonus: staminaBonus,
       },
       preparationPoints: {
-        max: floorNonNegative(calculatePreparationPoints(total("CHA"))),
+        max: floorNonNegative(
+          calculatePreparationPoints(total("CHA")) +
+            resource("preparationPoints").total,
+        ),
         bonus: resource("preparationPoints"),
       },
       destinyPoints: { bonus: resource("destinyPoints") },
