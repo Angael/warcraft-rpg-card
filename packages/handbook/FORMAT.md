@@ -46,8 +46,24 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
   `node packages/handbook/scripts/fill-mechanics.ts` after changing `fields` or `text`. It holds the
   engine-readable cost (`[{ resource, amount }]`, `[]` = free), range (`{ base, scale? }`, "5+1/10 PER"
   → `{ base: 5, scale: { characteristic: "PER", add: 1, per: 10 } }`), cast time and cooldown (from
-  `Odnowienie:` or the single "Można użyć raz na N tury" sentence). Values the parser
-  (`src/mechanics.ts`) can't read fully are left out; the validator fails when `mechanics` drifts.
+  `Odnowienie:` or a single sentence that is exactly "(Zdolności/Efektu) można użyć raz na N tury.").
+  Values the parser (`src/mechanics.ts`) can't read fully are left out: no cooldown when the text has
+  any other frequency clause (conditional or second limit), a scope after it ("raz na turę na cel"),
+  or the limit sits in a clause about another ability (a modification; that belongs to `grants`).
+  The validator fails when `mechanics` differs from the parser output. This proves reproducibility,
+  not correctness.
+- `mechanicsCurated` (same shape) is **hand data** for values the parser leaves out or gets wrong.
+  It wins key by key over `mechanics` (`effectiveMechanics()` in `src/mechanics.ts`; engine code
+  reads that, not `mechanics` directly), the fill script never writes it, and the validator checks
+  only its shape (known keys, units, resource and characteristic ids).
+- Resource ids are English and map to these handbook terms: `energy` Energia, `rage` Gniew,
+  `stamina` Kondycja (the resource, not the `STA` characteristic), `health` Życie (punkty Życia),
+  `preparation` Punkty Przygotowania, `triumph` Triumf, `runicPower` Moc Runiczna, `vengeance` Moc
+  Pomsty, `scrap` Złom, `soulShard` Fragmenty Duszy, `comboPoints` Ładunki Zabójczej Kombinacji.
+  Characteristics: `STR`, `AGY`, `STA`, `INT`, `SPT`, `CHA`, `PER` (`CHARACTERISTICS` in `src/types.ts`).
+- `minLevel` (abilities) is hand-curated when a `requirements` string states a level ("poziom 15",
+  "poziom >= 20"); the prose requirement stays. The validator checks the number appears next to
+  "poziom" in `requirements`. `circle` is not a level.
 - Quest abilities (`Zadanie (!): … Nagroda (?): …`) → `activation: "zadanie"`,
   `quest: { task, reward }` (verbatim, without the labels), removed from `text`
   (`text` may become `""` or keep remaining notes).

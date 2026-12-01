@@ -2178,10 +2178,6 @@
         },
         "castTime": {
           "turns": 1
-        },
-        "cooldown": {
-          "every": 10,
-          "unit": "turn"
         }
       }
     },
@@ -2329,6 +2325,10 @@
         },
         "castTime": {
           "turns": 0.5
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },

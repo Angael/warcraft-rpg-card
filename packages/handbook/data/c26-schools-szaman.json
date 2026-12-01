@@ -112,6 +112,7 @@
       "requirements": [
         "poziom 5, SPT >=40"
       ],
+      "minLevel": 5,
       "mechanics": {
         "cost": [
           {
@@ -939,6 +940,10 @@
         ],
         "castTime": {
           "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },
@@ -972,6 +977,10 @@
         ],
         "castTime": {
           "turns": 0.5
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },
@@ -1631,6 +1640,7 @@
         "10 PU",
         "INT >= 50, poziom >= 15"
       ],
+      "minLevel": 15,
       "fields": {
         "Typ": "[[natychmiastowe|keyword:natychmiastowe]]",
         "Czas rzucania": "12 godzin",
@@ -2733,6 +2743,10 @@
         },
         "castTime": {
           "turns": 0.5
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
         }
       }
     },
@@ -2920,6 +2934,7 @@
         "1 PU",
         "zdolność „Przypływ”, poziom: 14"
       ],
+      "minLevel": 14,
       "fields": {
         "Typ": "[[natychmiastowe|keyword:natychmiastowe]], większe [[oczyszczenie|keyword:oczyszczenie]]",
         "Czas rzucania": "30 minut",
@@ -3425,6 +3440,10 @@
         },
         "castTime": {
           "turns": 0.5
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     }

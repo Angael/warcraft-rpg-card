@@ -86,6 +86,7 @@
       "requirements": [
         "poziom 7"
       ],
+      "minLevel": 7,
       "fields": {
         "Typ": "wzmocnienie",
         "Koszt": "1 Energii, wstrzymuje bazową regenerację Energii",
@@ -151,7 +152,8 @@
       "puCost": 0,
       "requirements": [
         "poziom 5, zdolność „Ożywienie zwłok (aktywna)”"
-      ]
+      ],
+      "minLevel": 5
     },
     {
       "id": "ability:czarna_ksiega_smierci:walka_oburacz",
@@ -665,7 +667,8 @@
       "puCost": 0,
       "requirements": [
         "poziom 5, „Ożywienie zwłok (aktywna)”"
-      ]
+      ],
+      "minLevel": 5
     },
     {
       "id": "ability:zakazana_ksiega_nekromancji:studnia_dusz",
@@ -818,10 +821,6 @@
         },
         "castTime": {
           "free": true
-        },
-        "cooldown": {
-          "every": 4,
-          "unit": "turn"
         }
       }
     },
@@ -1100,7 +1099,8 @@
       "activation": "pasywna",
       "requirements": [
         "poziom 10"
-      ]
+      ],
+      "minLevel": 10
     },
     {
       "id": "ability:ksiega_magii_chaosu:esencja_demona",
@@ -1114,7 +1114,8 @@
       "puCost": 0,
       "requirements": [
         "poziom 22, „Mrok z Wnętrza”"
-      ]
+      ],
+      "minLevel": 22
     },
     {
       "id": "ability:ksiega_magii_chaosu:promien_zaglady",
@@ -1183,7 +1184,8 @@
       "activation": "pasywna",
       "requirements": [
         "poziom 7"
-      ]
+      ],
+      "minLevel": 7
     },
     {
       "id": "ability:ksiega_magii_chaosu:serce_demona",

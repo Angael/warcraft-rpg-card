@@ -799,7 +799,13 @@
       "parentId": "pathLevel:kaplan:kaplan_banku_swiatowego:10",
       "text": "[„Zawierzenie Światłu”] – postać przywraca wybranemu celowi połowę brakujących punktów Życia, Energii, Kondycji i Punktów Przygotowania. Jest to pewna akcja typu „natychmiastowe” o czasie rzucania 0,5 tury. Można użyć raz na godzinę.",
       "classPathId": "classPath:kaplan:kaplan_banku_swiatowego",
-      "level": 10
+      "level": 10,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "pathOption:kaplan:kaplan_banku_swiatowego:10:slowo_mocy_lokata",
@@ -905,6 +911,10 @@
         },
         "castTime": {
           "turns": 0.5
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },
@@ -1192,7 +1202,13 @@
       "parentId": "pathLevel:kaplan:opiekun_swietych_plomieni:23",
       "text": "postać może przywołać na okres 10 tur Ducha Świętych Płomieni. W momencie przywołania Duch uzdrawia do 1/20 SPT (Kapłana) najbardziej rannych sojuszników w promieniu do 20 j. wokół siebie za 1d6+3 punktów Życia. Jest to akcja pewna, o czasie rzucania 0,5 tury, zasięgu 10 j. i koszcie 12 punktów Energii. Można użyć raz na dzień.",
       "classPathId": "classPath:kaplan:opiekun_swietych_plomieni",
-      "level": 23
+      "level": 23,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
+        }
+      }
     },
     {
       "id": "classPath:kaplan:kaplan_uczty",
@@ -1380,6 +1396,10 @@
         },
         "castTime": {
           "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },
@@ -1411,6 +1431,10 @@
         },
         "castTime": {
           "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },

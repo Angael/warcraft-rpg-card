@@ -596,6 +596,7 @@
       "requirements": [
         "zdolność „Oczyszczenie”, umiejętność „Koncentracja (3)”, poziom: 14"
       ],
+      "minLevel": 14,
       "fields": {
         "Typ": "[[natychmiastowe|keyword:natychmiastowe]], większe oczyszczenie",
         "Czas rzucania": "30 minut",
@@ -682,6 +683,7 @@
         "zdolność „Wskrzszenie”; SPT >= 60; poziom 20",
         "zdolność „Wskrzszenie”"
       ],
+      "minLevel": 20,
       "fields": {
         "Typ": "[[natychmiastowe|keyword:natychmiastowe]], dotyk",
         "Czas rzucania": "10 minut",
@@ -2530,10 +2532,6 @@
         ],
         "castTime": {
           "free": true
-        },
-        "cooldown": {
-          "every": 10,
-          "unit": "turn"
         }
       }
     },
@@ -3541,10 +3539,6 @@
         ],
         "castTime": {
           "free": true
-        },
-        "cooldown": {
-          "every": 10,
-          "unit": "turn"
         }
       }
     },

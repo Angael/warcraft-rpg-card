@@ -755,7 +755,13 @@
       "parentId": "pathLevel:lotr:truciciel:21",
       "text": "podwaja pulę [[Punktów Przygotowania|keyword:punkty_przygotowania]] zapewnianą przez „Zestaw Małego Alchemika”. Na początku walki możesz zużyć 1 punkt Przygotowania, by zatruć do 4 broni (swoich lub sojuszników w zasięgu do 10 j.) dowolnymi truciznami. Zdolność ta nie pobiera trucizn z twojego ekwipunku. Zdolności można użyć raz na dzień.",
       "classPathId": "classPath:lotr:truciciel",
-      "level": 21
+      "level": 21,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
+        }
+      }
     },
     {
       "id": "pathOption:lotr:truciciel:21:niesamowity_konsument",
@@ -2455,10 +2461,6 @@
       "mechanics": {
         "castTime": {
           "free": true
-        },
-        "cooldown": {
-          "every": 1,
-          "unit": "turn"
         }
       }
     },

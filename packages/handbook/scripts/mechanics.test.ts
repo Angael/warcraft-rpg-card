@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   deriveMechanics,
+  effectiveMechanics,
   parseCastTime,
   parseCost,
   parseRange,
@@ -42,5 +43,54 @@ test("cooldown only from one use-limit sentence", () => {
   assert.deepEqual(
     deriveMechanics({ fields: { Odnowienie: "godzinę" }, text: "" })?.cooldown,
     { every: 1, unit: "hour" },
+  );
+});
+
+test("conditional or second frequency clause → no cooldown", () => {
+  // Nieuchronna Śmierć: once per 4 turns, once per turn above 75 Szaleństwa.
+  const text =
+    "Efekt może wystąpić raz na 4 tury. Jeśli posiadasz więcej niż 75 Szaleństwa, efektu można użyć raz na turę.";
+  assert.equal(deriveMechanics({ text }), undefined);
+  assert.equal(
+    deriveMechanics({
+      text: "Można użyć raz na 4 tury. Można użyć raz na turę.",
+    }),
+    undefined,
+  );
+});
+
+test("per-target limit is not a global cooldown", () => {
+  assert.equal(
+    deriveMechanics({ text: "Coś. Można użyć raz na turę na cel." }),
+    undefined,
+  );
+  assert.equal(
+    deriveMechanics({ text: "Uśpienie. Można użyć raz na 5 tur na celu." }),
+    undefined,
+  );
+});
+
+test("limit on another ability is not this entry's cooldown", () => {
+  const text =
+    "Słońce – „Słoneczny Blask” oraz „Gniew” są w tej turze akcjami darmowymi, których można użyć raz na turę.";
+  assert.equal(deriveMechanics({ text }), undefined);
+  assert.deepEqual(
+    deriveMechanics({ text: "Coś. Zdolności można użyć raz na 3 tury." })
+      ?.cooldown,
+    { every: 3, unit: "turn" },
+  );
+});
+
+test("STA scales range; curated mechanics win per key", () => {
+  assert.equal(parseRange("5+1/10 STA")?.scale?.characteristic, "STA");
+  assert.deepEqual(
+    effectiveMechanics({
+      mechanics: {
+        castTime: { turns: 1 },
+        cooldown: { every: 4, unit: "turn" },
+      },
+      mechanicsCurated: { cooldown: { every: 1, unit: "turn" } },
+    }),
+    { castTime: { turns: 1 }, cooldown: { every: 1, unit: "turn" } },
   );
 });

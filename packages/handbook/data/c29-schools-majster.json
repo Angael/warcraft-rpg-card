@@ -453,7 +453,8 @@
       "activation": "pasywna",
       "requirements": [
         "poziom 8; INT + AGY >/= 60"
-      ]
+      ],
+      "minLevel": 8
     },
     {
       "id": "ability:rozbiorka:miny_sterowane",

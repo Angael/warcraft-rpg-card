@@ -703,6 +703,10 @@
         ],
         "castTime": {
           "turns": 1
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },

@@ -654,7 +654,8 @@
       "requirements": [
         "poziom 15",
         "„Pragnienie Juchy”"
-      ]
+      ],
+      "minLevel": 15
     },
     {
       "id": "ability:furia:stan_berserkera",
@@ -734,6 +735,7 @@
       "requirements": [
         "poziom 15"
       ],
+      "minLevel": 15,
       "fields": {
         "Typ": "uderzenie",
         "Obrażenia": "1d8+1/20 STR",
@@ -1121,7 +1123,8 @@
       "puCost": 0,
       "requirements": [
         "poziom 15, zdolność „Rozpłatanie”"
-      ]
+      ],
+      "minLevel": 15
     },
     {
       "id": "ability:orez:wir_ostrzy",
@@ -1808,12 +1811,6 @@
       "text": "wojownik wywołuje test na [[Strach|keyword:strach_x]] (0) u wybranego celu (nie siebie). Jeśli postać posiądzie umiejętność „Zastraszanie (4)” efekt zamienia się na Strach (10). Można użyć raz na 4 tury na cel.",
       "fields": {
         "Szansa": "pewne"
-      },
-      "mechanics": {
-        "cooldown": {
-          "every": 4,
-          "unit": "turn"
-        }
       }
     },
     {
@@ -2019,7 +2016,8 @@
       "puCost": 0,
       "requirements": [
         "SPT >= 30, poziom: 5"
-      ]
+      ],
+      "minLevel": 5
     },
     {
       "id": "ability:swiatlo:swieta_ochrona",
@@ -2046,6 +2044,10 @@
         ],
         "castTime": {
           "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },
@@ -2188,6 +2190,7 @@
       "requirements": [
         "zdolność „Oczyszczenie”, SPT >/= 40, poziom: 14"
       ],
+      "minLevel": 14,
       "fields": {
         "Typ": "natychmiastowe, większe oczyszczenie",
         "Czas rzucania": "30 minut",
@@ -2665,6 +2668,10 @@
         },
         "castTime": {
           "turns": 0.5
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },
@@ -3191,6 +3198,12 @@
         "Zasięg (Etap 2)": "4+1/10 PER",
         "Koszt (Etap 2)": "brak",
         "Szansa (Etap 2)": "UM [4 rzuty – każdy osobny na trafienie dla poszczególnych pocisków]"
+      },
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
       }
     },
     {
@@ -3406,7 +3419,13 @@
       "classId": "class:paladyn",
       "level": 25,
       "activation": "aktywna",
-      "text": "obrażenia zadane przez Ciebie w tej turze leczą wszystkich sojuszników w zasięgu do 10 j. (wartość przed redukcją przez pancerz). Jest to darmowa akcja. Można użyć raz na dzień."
+      "text": "obrażenia zadane przez Ciebie w tej turze leczą wszystkich sojuszników w zasięgu do 10 j. (wartość przed redukcją przez pancerz). Jest to darmowa akcja. Można użyć raz na dzień.",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
+        }
+      }
     },
     {
       "id": "talent:paladyn:25:inspirujace_modly",
@@ -3433,6 +3452,10 @@
         ],
         "castTime": {
           "turns": 1
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },

@@ -1222,6 +1222,7 @@
       "requirements": [
         "umiejętność podstawowa Mistycyzm (3), poziom 10"
       ],
+      "minLevel": 10,
       "mechanics": {
         "castTime": {
           "minutes": 30
@@ -1371,6 +1372,7 @@
       "requirements": [
         "poziom 15"
       ],
+      "minLevel": 15,
       "mechanics": {
         "range": {
           "base": 3,
@@ -1426,7 +1428,8 @@
       "requirements": [
         "zdolność „Ekspertyza Przywołania Pomniejszego Demona",
         "poziom: 14"
-      ]
+      ],
+      "minLevel": 14
     },
     {
       "id": "talentTier:czarnoksieznik:5",
@@ -1477,13 +1480,7 @@
       "text": "jeśli nie kontrolujesz żadnego Demona, na koniec tury regenerujesz 1 punkt Energii. Możesz wydać 1 Kondycji, by otrzymać dodatkowe 0,5 tury [można użyć raz na turę].",
       "classId": "class:czarnoksieznik",
       "level": 5,
-      "activation": "pasywna",
-      "mechanics": {
-        "cooldown": {
-          "every": 1,
-          "unit": "turn"
-        }
-      }
+      "activation": "pasywna"
     },
     {
       "id": "talentTier:czarnoksieznik:10",
@@ -1569,7 +1566,13 @@
       "text": "tworzysz magiczny Krąg, który będzie przywoływał na koniec każdej tury 1 Impa. Krąg jest aktywny od momentu przyzwania. Krąg utrzymuje się 6 tur. [[Przywołanie|keyword:przywolanie]] Kręgu jest pewną akcją o koszcie 4 Energii i czasie rzucania 0,5 tury [„Inne”]. Można użyć raz na godzinę.",
       "classId": "class:czarnoksieznik",
       "level": 15,
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "talent:czarnoksieznik:15:demoniczne_opetanie",

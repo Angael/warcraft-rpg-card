@@ -201,7 +201,13 @@
       "name": "Pajęczyna Śmierci",
       "page": 38,
       "parentId": "origin:aqir:nerubianie",
-      "text": "będąc w odległości 2 j., możesz owinąć cel w lepki kokon. Otrzymuje on 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i zostaje [[Spętany|keyword:spetanie]] na 1 turę. Otrzymanie obrażeń przez cel przerwie Spętanie. Po skończeniu efektu Spętania, cel zostaje [[spowolniony|keyword:spowolnienie_x_y]] (1,3). Można użyć raz na godzinę."
+      "text": "będąc w odległości 2 j., możesz owinąć cel w lepki kokon. Otrzymuje on 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i zostaje [[Spętany|keyword:spetanie]] na 1 turę. Otrzymanie obrażeń przez cel przerwie Spętanie. Po skończeniu efektu Spętania, cel zostaje [[spowolniony|keyword:spowolnienie_x_y]] (1,3). Można użyć raz na godzinę.",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "origin:aqir:mantydzi",

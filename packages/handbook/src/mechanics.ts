@@ -8,6 +8,7 @@
  * the field is omitted and `fields`/`text` stay the only source.
  */
 import { stripLinks } from "./links.ts";
+import { CHARACTERISTICS } from "./types.ts";
 import type {
   AbilityMechanics,
   CastTime,
@@ -55,7 +56,10 @@ export function parseCost(raw: string): ResourceCost[] | undefined {
   return out.length ? out : undefined;
 }
 
-const CHARS = new Set(["STR", "AGY", "INT", "SPT", "CHA", "PER"]);
+const CHAR_ALT = CHARACTERISTICS.join("|");
+const SCALED_RANGE = new RegExp(
+  `^(\\d+(?:,\\d+)?) ?\\+ ?(\\d+(?:,\\d+)?)\\/(\\d+) (${CHAR_ALT})( j\\.?)?$`,
+);
 
 /**
  * `Zasięg` → units (1 j. = 1 m). "5+1/10 PER" = 5 + 1 per full 10 PER.
@@ -65,11 +69,8 @@ export function parseRange(raw: string): AbilityMechanics["range"] {
   const s = stripLinks(raw).trim().replace(/\.$/, "").replace(/\s+/g, " ");
   const flat = /^(\d+(?:,\d+)?) ?(j\.?)?$/.exec(s);
   if (flat) return { base: num(flat[1]) };
-  const scaled =
-    /^(\d+(?:,\d+)?) ?\+ ?(\d+(?:,\d+)?)\/(\d+) (STR|AGY|INT|SPT|CHA|PER)( j\.?)?$/.exec(
-      s,
-    );
-  if (scaled && CHARS.has(scaled[4]))
+  const scaled = SCALED_RANGE.exec(s);
+  if (scaled)
     return {
       base: num(scaled[1]),
       scale: {
@@ -122,12 +123,24 @@ export function parsePeriod(raw: string): Cooldown | undefined {
   return { every, unit };
 }
 
-/** The one "Można (jej/go) użyć raz na X" sentence in a text; none or several → undefined. */
-const USE_LIMIT =
-  /[Mm]ożna (?:jej |go |tej zdolności )?użyć raz na ((?:\d+|dwie|trzy|cztery|pięć) )?(turę|tury|tur|minutę|minut|godzinę|dzień)\b/g;
+/** Any frequency clause ("raz na 4 tury", "dwa razy na turę", "raz na turę na cel"). */
+const ANY_LIMIT =
+  /\b(?:raz|razy) na (?:(?:\d+|dwie|trzy|cztery|pięć) )?(?:turę|tury|tur|minutę|minuty|minut|godzinę|godziny|dzień|dni|walkę|odpoczynek)/gi;
+
+/**
+ * The entry's own use limit: a sentence that is exactly "Można (jej/go) użyć raz na X." at a sentence
+ * start. Undefined when the text has any other frequency clause (conditional or second limit, e.g.
+ * "raz na turę, jeśli…"), when the clause continues with a scope ("raz na turę na cel"), or when the
+ * sentence is about another ability ("„Gniew” … których można użyć raz na turę" is a modification,
+ * rule data for `grants`, not this entry's cooldown).
+ */
+const OWN_LIMIT =
+  /(?:^|[.!?:]\s+|\n)(?:Można|(?:Zdolności|Tej zdolności|Efektu) można) (?:jej |go |tej zdolności )?użyć raz na ((?:\d+|dwie|trzy|cztery|pięć) )?(turę|tury|tur|minutę|minut|godzinę|dzień)\s*(?:\.|$)/g;
 
 export function textCooldown(text: string): Cooldown | undefined {
-  const hits = [...stripLinks(text).matchAll(USE_LIMIT)];
+  const plain = stripLinks(text);
+  if ([...plain.matchAll(ANY_LIMIT)].length !== 1) return undefined;
+  const hits = [...plain.matchAll(OWN_LIMIT)];
   if (hits.length !== 1) return undefined;
   return parsePeriod(`${hits[0][1] ?? ""}${hits[0][2]}`);
 }
@@ -157,4 +170,13 @@ export function deriveMechanics(e: {
       : textCooldown(e.text);
   if (cooldown) out.cooldown = cooldown;
   return Object.keys(out).length ? out : undefined;
+}
+
+/** Generated values overlaid with curated ones, key by key. What the engine should read. */
+export function effectiveMechanics(e: {
+  mechanics?: AbilityMechanics;
+  mechanicsCurated?: AbilityMechanics;
+}): AbilityMechanics | undefined {
+  if (!e.mechanics && !e.mechanicsCurated) return undefined;
+  return { ...e.mechanics, ...e.mechanicsCurated };
 }

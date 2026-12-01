@@ -501,13 +501,7 @@
       "parentId": "pathLevel:paladyn:lamacz_zaklec:22",
       "text": "gdy widoczny przez ciebie wróg w zasięgu 10+1/10 PER j. używa zdolności, której szansa na sukces liczona jest z UM, możesz jako reakcja próbować stłamsić magię w jego rękach, wykonując test przeciwstawny – twoje UM+30, przeciwko jego UM. W przypadku twojej przewagi stopni sukcesu, wróg zużywa całe zasoby oraz czas rzucania, jednak bez żadnego efektu. Jeśli osiągnąłeś przynajmniej 5 stopni sukcesu w tym teście, refundujesz reakcję, a cel otrzyma karę do UM o wysokości -20 na 3 tury. Reakcji można użyć raz na 5 tur, kosztem 4 [[Energii|keyword:energia]].",
       "classPathId": "classPath:paladyn:lamacz_zaklec",
-      "level": 22,
-      "mechanics": {
-        "cooldown": {
-          "every": 5,
-          "unit": "turn"
-        }
-      }
+      "level": 22
     },
     {
       "id": "pathOption:paladyn:lamacz_zaklec:22:kat_magow",

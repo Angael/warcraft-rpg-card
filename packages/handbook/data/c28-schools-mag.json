@@ -1938,6 +1938,7 @@
       "requirements": [
         "zdolność „Portal”, >/= 60 INT, poziom >/= 20"
       ],
+      "minLevel": 20,
       "fields": {
         "Zasięg": "inna planeta bądź inny wymiar",
         "Koszt": "13 Energii + 3x Kryształ Magiczny (otwarcie) oraz 4 Energii za każdą istotę przechodzącą przez Portal",
@@ -2178,6 +2179,10 @@
         ],
         "castTime": {
           "turns": 0.5
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
         }
       }
     },
@@ -2228,6 +2233,10 @@
         ],
         "castTime": {
           "turns": 1
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },

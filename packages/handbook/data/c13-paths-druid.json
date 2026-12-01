@@ -1899,13 +1899,7 @@
       "parentId": "pathLevel:druid:adept_astromancji:21",
       "text": "święte moce Bliźniaczych Księżyców, Słońca i Gwiazd są zawsze przy Tobie. Na początku każdej tury walki, rzuć 1d4 aby określić które z nich będzie Cię wspierać:\n- Gwiazdy – „Księżycowy Ogień”, „Spadające Gwiazdy” i „Furia Nocy” generują w tej turze 3 GP. Obrażenia tych zdolności są zwiększone o 1d4.\n- Słońce – „Słoneczny Blask” oraz „Gniew” są w tej turze akcjami darmowymi, których można użyć raz na turę.\n- Niebieskie Dziecko – żądne przygody dziecko daje ci odporność na efekty kontroli tłumu do twojej następnej tury oraz pozwala użyć darmowej 1 akcji typu „Ruch” w tej turze.\n- Elune, Biała Pani – księżyc otacza Cię swoją opieką. Otrzymujesz [[osłonę|keyword:oslona]] o wartości 2d4. Jeśli już posiadałeś osłonę, dodajesz tę wartość do pierwotnej osłony.",
       "classPathId": "classPath:druid:adept_astromancji",
-      "level": 21,
-      "mechanics": {
-        "cooldown": {
-          "every": 1,
-          "unit": "turn"
-        }
-      }
+      "level": 21
     },
     {
       "id": "classPath:druid:druid_kla",
@@ -2040,10 +2034,6 @@
         },
         "castTime": {
           "turns": 0.5
-        },
-        "cooldown": {
-          "every": 5,
-          "unit": "turn"
         }
       }
     },
@@ -2154,6 +2144,10 @@
         ],
         "castTime": {
           "turns": 1
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
         }
       }
     },
@@ -2181,6 +2175,10 @@
         ],
         "castTime": {
           "turns": 1
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
         }
       }
     },

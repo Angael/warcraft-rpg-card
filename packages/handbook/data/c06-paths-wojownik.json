@@ -1988,13 +1988,7 @@
       "parentId": "pathLevel:wojownik:zolnierz_upadlych:4",
       "text": "możesz wykonać darmowy atak okazji, kosztem zyskania 1d4 [[Szaleństwa|keyword:szalenstwo]]. Efekt może wystąpić raz na 4 tury. Jeśli posiadasz więcej niż 75 Szaleństwa, efektu można użyć raz na turę, a szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] takiego ataku zwiększa się o 3%.",
       "classPathId": "classPath:wojownik:zolnierz_upadlych",
-      "level": 4,
-      "mechanics": {
-        "cooldown": {
-          "every": 1,
-          "unit": "turn"
-        }
-      }
+      "level": 4
     },
     {
       "id": "pathLevel:wojownik:zolnierz_upadlych:9",
@@ -2336,6 +2330,10 @@
         },
         "castTime": {
           "turns": 1
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
         }
       }
     },

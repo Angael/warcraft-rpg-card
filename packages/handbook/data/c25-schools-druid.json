@@ -1472,7 +1472,8 @@
       "puCost": 1,
       "requirements": [
         "zdolność „Omen Przejrzystości”, poziom: 14"
-      ]
+      ],
+      "minLevel": 14
     },
     {
       "id": "talentTier:druid:5",
@@ -1686,13 +1687,7 @@
       "text": "przywracasz sobie 1d8+1/10 STA Energii. Jest to akcja darmowa, której można użyć raz na minutę. Sukces tej akcji jest pewny. Użyte w formie Zwierzęcej przywraca zamiast tego 1d8+1/10 SPT punktów Życia.",
       "classId": "class:druid",
       "level": 20,
-      "activation": "aktywna",
-      "mechanics": {
-        "cooldown": {
-          "every": 1,
-          "unit": "minute"
-        }
-      }
+      "activation": "aktywna"
     },
     {
       "id": "talentTier:druid:25",

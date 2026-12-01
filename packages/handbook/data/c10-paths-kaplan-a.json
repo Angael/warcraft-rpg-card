@@ -1141,7 +1141,13 @@
       "parentId": "pathLevel:kaplan:krwawy_apostol:21",
       "text": "na niebie dominować zaczyna ogromny Krwawy Księżyc [niezależnie od pory dnia]. Na 5 kolejnych tur, koszt Energii wszystkich twoich zdolności zostaje zmniejszony o połowę. Zdolności z Księgi Krwi zadają w tym okresie obrażenia [[przebijające|keyword:przebijajace]] [o ile nie zadają już obrażeń przebijających lub prawdziwych]. Użycie „Krwawego Księżyca” jest akcją natychmiastową o pewnym sukcesie. Koszt wynosi 10 punktów Życia, czas rzucania to 1 tura. Można użyć raz na godzinę.",
       "classPathId": "classPath:kaplan:krwawy_apostol",
-      "level": 21
+      "level": 21,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "classPath:kaplan:zawierzony_smokom",

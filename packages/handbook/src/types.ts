@@ -106,21 +106,39 @@ export interface HandbookEntryBase {
   puCost?: number;
 }
 
-/** Pool an ability cost is paid from. Ids are engine-facing English, stable once published. */
-export type ResourceId =
-  | "energy"
-  | "rage"
-  | "stamina"
-  | "health"
-  | "preparation"
-  | "triumph"
-  | "runicPower"
-  | "vengeance"
-  | "scrap"
-  | "soulShard"
-  | "comboPoints";
+/**
+ * Pool an ability cost is paid from. Ids are engine-facing English, stable once published; the
+ * handbook term each maps to is listed in FORMAT.md › Mechanics.
+ */
+export const RESOURCE_IDS = [
+  "energy",
+  "rage",
+  "stamina",
+  "health",
+  "preparation",
+  "triumph",
+  "runicPower",
+  "vengeance",
+  "scrap",
+  "soulShard",
+  "comboPoints",
+] as const;
+export type ResourceId = (typeof RESOURCE_IDS)[number];
 
-export type Characteristic = "STR" | "AGY" | "INT" | "SPT" | "CHA" | "PER";
+/**
+ * Character characteristics (cechy). `STA` is the stamina characteristic ("+2 STA", "1d8+1/10 STA"),
+ * not the stamina resource (`ResourceId` "stamina", Kondycja).
+ */
+export const CHARACTERISTICS = [
+  "STR",
+  "AGY",
+  "STA",
+  "INT",
+  "SPT",
+  "CHA",
+  "PER",
+] as const;
+export type Characteristic = (typeof CHARACTERISTICS)[number];
 export type TimeUnit = "turn" | "minute" | "hour" | "day";
 
 export interface ResourceCost {
@@ -137,9 +155,10 @@ export interface Cooldown {
 export type CastTime = { free: true } | { turns: number } | { minutes: number };
 
 /**
- * Engine-readable copy of an ability's cost, range, cast time and cooldown. Generated from `fields`
- * and `text` by scripts/fill-mechanics.ts (parser: src/mechanics.ts); the validator fails when it
- * drifts. A key is omitted when its source value doesn't fit the parser — the text stays the truth.
+ * Engine-readable cost, range, cast time and cooldown. As `mechanics` it is generated from `fields`
+ * and `text` by scripts/fill-mechanics.ts (parser: src/mechanics.ts) and must equal the parser output;
+ * a key is omitted when its source value doesn't fit the parser. As `mechanicsCurated` it is hand
+ * data that wins per key over `mechanics` (see `effectiveMechanics`) and is never touched by the fill.
  */
 export interface AbilityMechanics {
   /** [] = free ("brak", "darmowe"). */
@@ -203,7 +222,10 @@ export interface PathOptionEntry extends HandbookEntryBase {
   activation?: string;
   /** "Label: value" facts when the option is itself an active ability (Typ, Koszt, Szansa, ...). */
   fields?: LabeledFields;
+  /** Generated, see AbilityMechanics. */
   mechanics?: AbilityMechanics;
+  /** Hand-curated, wins per key over `mechanics`. */
+  mechanicsCurated?: AbilityMechanics;
 }
 
 export interface SkillEntry extends HandbookEntryBase {
@@ -231,7 +253,15 @@ export interface AbilityEntry extends HandbookEntryBase {
   activation?: string;
   /** "Label: value" lines (Typ, Czas rzucania, Wartość, Koszt, Zasięg, Szansa, Czas trwania, Odnowienie...). */
   fields?: LabeledFields;
+  /** Generated, see AbilityMechanics. */
   mechanics?: AbilityMechanics;
+  /** Hand-curated, wins per key over `mechanics`. */
+  mechanicsCurated?: AbilityMechanics;
+  /**
+   * Hand-curated minimum character level when `requirements` states one ("poziom 15"). The prose
+   * requirement stays; `circle` is not a level.
+   */
+  minLevel?: number;
 }
 
 export interface TalentTierEntry extends HandbookEntryBase {
@@ -248,7 +278,10 @@ export interface TalentEntry extends HandbookEntryBase {
   activation?: string;
   /** "Label: value" facts when the talent is an active ability (e.g. "[Typ: strzał; Koszt: 3 Energii]"). */
   fields?: LabeledFields;
+  /** Generated, see AbilityMechanics. */
   mechanics?: AbilityMechanics;
+  /** Hand-curated, wins per key over `mechanics`. */
+  mechanicsCurated?: AbilityMechanics;
 }
 
 export interface CreatureEntry extends HandbookEntryBase {

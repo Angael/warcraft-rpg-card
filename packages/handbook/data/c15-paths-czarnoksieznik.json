@@ -509,6 +509,10 @@
         ],
         "castTime": {
           "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
         }
       }
     },
@@ -1209,7 +1213,13 @@
       "parentId": "pathLevel:czarnoksieznik:prawnik_z_piekla_rodem:4",
       "text": "kiedy wróg (widziany przez Prawnika, w zasięgu do 10 j.) odnosi porażkę na rzucie na sukces zdolności (o którym Prawnik wiedział), może nałożyć na niego karę, którą otrzymałby w razie rzutu o wartości 99. Efektu można użyć raz na godzinę.",
       "classPathId": "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
-      "level": 4
+      "level": 4,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "pathLevel:czarnoksieznik:prawnik_z_piekla_rodem:7",
@@ -1331,7 +1341,13 @@
       "parentId": "pathLevel:czarnoksieznik:prawnik_z_piekla_rodem:21",
       "text": "gdy w zasięgu do 10 j. istota traci przytomność, możesz jako reakcję zadać jej 1d10+4 punktów obrażeń, lub uleczyć za tę wartość. Efektu można użyć raz na godzinę.",
       "classPathId": "classPath:czarnoksieznik:prawnik_z_piekla_rodem",
-      "level": 21
+      "level": 21,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:21:periculum_es_emptoris",

@@ -752,7 +752,13 @@
       "name": "Światło Studni",
       "page": 27,
       "parentId": "origin:wysokie_elfy:krwawe_elfy_laska_slonca",
-      "text": "przywracasz sobie i wybranemu celowi 1d4+1 [[Życia|keyword:zycie]]. Regenerujesz tyle samo Energii. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek."
+      "text": "przywracasz sobie i wybranemu celowi 1d4+1 [[Życia|keyword:zycie]]. Regenerujesz tyle samo Energii. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 jednostek.",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "ability:wysokie_elfy_wysokie_elfy_srebrne_przymierze:tajemna_czystosc",
@@ -788,7 +794,13 @@
       "name": "Pakt Upadku",
       "page": 27,
       "parentId": "origin:wysokie_elfy:krwawe_elfy_pakt_upadku",
-      "text": "Krwawy elf kradnie celowi część siły życiowej. Zadaje celowi 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i przywraca sobie Energię o tej samej wartości. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 j."
+      "text": "Krwawy elf kradnie celowi część siły życiowej. Zadaje celowi 1d6+2 [[prawdziwych|keyword:prawdziwe]] obrażeń i przywraca sobie Energię o tej samej wartości. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne” o zasięgu 10 j.",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "origin:wysokie_elfy:krwawe_elfy_laska_slonca",
@@ -864,7 +876,13 @@
       "name": "Ochrona Przodków",
       "page": 28,
       "parentId": "origin:orkowie:orkowie_maghar",
-      "text": "prosisz przodków o pomoc. Generujesz 1d6+2 punktów Energii / Gniewu i zwiększasz swoją Odporność na Magię o 5 do początku swojej kolejnej tury. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne”."
+      "text": "prosisz przodków o pomoc. Generujesz 1d6+2 punktów Energii / Gniewu i zwiększasz swoją Odporność na Magię o 5 do początku swojej kolejnej tury. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne”.",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "ability:orkowie_orkowie_hordy:lok_tar_ogar",
@@ -872,7 +890,13 @@
       "name": "Lok’tar Ogar!",
       "page": 28,
       "parentId": "origin:orkowie:orkowie_hordy",
-      "text": "zwiększasz szansę na sukces kolejnej akcji swojej i sojuszników o 10. Do końca swoich kolejnych tur otrzymujecie odporność na efekty kontroli tłumu. Jest to darmowa, pewna akcja „Inne”. Można użyć raz na godzinę. Można użyć jako reakcji."
+      "text": "zwiększasz szansę na sukces kolejnej akcji swojej i sojuszników o 10. Do końca swoich kolejnych tur otrzymujecie odporność na efekty kontroli tłumu. Jest to darmowa, pewna akcja „Inne”. Można użyć raz na godzinę. Można użyć jako reakcji.",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "ability:orkowie_spaczeni_orkowie:buzujaca_krew",
@@ -988,13 +1012,7 @@
       "name": "Duch Eche’ro",
       "page": 29,
       "parentId": "origin:taureni:taureni_wysokogorscy",
-      "text": "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3 i otrzymać dodatkowo Osłonę o wartości 3 punkty [[Życia|keyword:zycie]] do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”.",
-      "mechanics": {
-        "cooldown": {
-          "every": 4,
-          "unit": "turn"
-        }
-      }
+      "text": "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3 i otrzymać dodatkowo Osłonę o wartości 3 punkty [[Życia|keyword:zycie]] do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”."
     },
     {
       "id": "ability:taureni_klan_krwawego_kopyta:krzepa",
@@ -1237,7 +1255,13 @@
       "page": 31,
       "parentId": "origin:plemiona_trolli:trolle_amani",
       "text": "### Ty i sojusznicy w\n\npromieniu 10 j. możecie wykonać w obecnej / najbliższej turze 1 akcję „Ruch” jako akcję darmową. Dodatkowo po wykonaniu tego ruchu, szansa na sukces kolejnej reakcji rośnie o 10. Można użyć raz na godzinę.",
-      "activation": "aktywna"
+      "activation": "aktywna",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "ability:plemiona_trolli_trolle_gurubashi:berserker",

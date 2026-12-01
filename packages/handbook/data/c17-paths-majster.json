@@ -876,13 +876,7 @@
       "parentId": "pathLevel:majster:inzynieria_draenei:18",
       "text": "postać zapewnia sojusznikom (posiadającym choć 1 element pancerza zaklęty przez Majstra) w zasięgu 10 j. bonus +1/15 SPT do otrzymywanego leczenia i osłon, a także +1 do zadawanych obrażeń. Efekt trwa do początku kolejnej tury Majstra. Jest to akcja darmowa, pewna, której można użyć raz na minutę.",
       "classPathId": "classPath:majster:inzynieria_draenei",
-      "level": 18,
-      "mechanics": {
-        "cooldown": {
-          "every": 1,
-          "unit": "minute"
-        }
-      }
+      "level": 18
     },
     {
       "id": "pathLevel:majster:inzynieria_draenei:22",

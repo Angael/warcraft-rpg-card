@@ -1110,7 +1110,8 @@
       "circle": 1,
       "requirements": [
         "zdolność „Grzybica Stóp”, poziom 12"
-      ]
+      ],
+      "minLevel": 12
     },
     {
       "id": "ability:wielka_ksiega_grzybow:talent_do_grzybow",
@@ -1134,7 +1135,8 @@
       "requirements": [
         "zdolność „Grzybobranie”",
         "poziom 8"
-      ]
+      ],
+      "minLevel": 8
     },
     {
       "id": "ability:wielka_ksiega_grzybow:grzybowa_nova",
@@ -1213,6 +1215,7 @@
       "requirements": [
         "poziom 10"
       ],
+      "minLevel": 10,
       "puCost": 0
     },
     {
@@ -1679,6 +1682,7 @@
       "requirements": [
         "Poziom 15"
       ],
+      "minLevel": 15,
       "quest": {
         "task": "Wydaj 10 PU na zdolności z księgi Zaklinania.",
         "reward": "Przy rzucie na „Mistycyzm” rzucasz dwukrotnie i wybierasz lepszy wynik. +1 Odporności na Magię"

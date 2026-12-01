@@ -44,13 +44,7 @@
       "parentId": "pathLevel:mnich:droga_duszy:1",
       "text": "zyskujesz możliwość przyzwania do walki swojej formy astralnej. Ty i twoja Manifestacja macie łącznie 1 turę do rozdysponowania na wykonywane akcje. Możecie wykonywać akcje tego samego typu. Manifestacja jest przedłużeniem twojej duszy. W tabeli znajdują się zasady działania Manifestacji i typy Manifestacji dostępne do wyboru (wybór rodzaju jest dokonywany raz i do końca życia Mnicha nie ulegnie ona zmianie). Przywołanie Manifestacji jest akcją darmową, bez Kosztu Energii, o szansie na sukces równiej 91% i zasięgu 3 j., której można użyć raz na turę. Odwołanie raz przywołanej manifestacji zajmuje 0,5 tury, lecz jest akcją o pewnym sukcesie.",
       "classPathId": "classPath:mnich:droga_duszy",
-      "level": 1,
-      "mechanics": {
-        "cooldown": {
-          "every": 1,
-          "unit": "turn"
-        }
-      }
+      "level": 1
     },
     {
       "id": "pathOption:mnich:droga_duszy:1:ograniczony_cielesny_potencjal",
@@ -1408,7 +1402,13 @@
       "parentId": "pathLevel:mnich:droga_piesci:21",
       "text": "posyłasz w wybranym kierunku pocisk swojej wewnętrznej Energii. Zadaje on wszystkim wrogom w linii (o szerokości 3 j. i długości 10 jednostek) obrażenia [[przebijające|keyword:przebijajace]] o wysokości 1d8+1/15 SPT oraz przywraca wszystkim sojusznikom w tym obszarze 1d8+1/15 SPT punktów Życia. Można użyć raz na godzinę. Akcja zajmuje 1 turę, a jej sukces jest pewny. Koszt zdolności równy 3 punkty Energii.",
       "classPathId": "classPath:mnich:droga_piesci",
-      "level": 21
+      "level": 21,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "hour"
+        }
+      }
     },
     {
       "id": "pathLevel:mnich:droga_piesci:8",
@@ -1873,6 +1873,10 @@
         ],
         "castTime": {
           "turns": 1
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "day"
         }
       }
     },
@@ -2350,13 +2354,7 @@
       "parentId": "pathLevel:mnich:droga_plomienia:17",
       "text": "oczyszczasz do 2 negatywnych efektów jakimi jesteś objęty. Za każdy oczyszczony efekt, odzyskujesz 1 Energii, 1 Kondycji i zwiększasz kolejne zadawane obrażenia od Ognia o 1. Można użyć raz na 4 tury, jako darmowej akcji. Dodatkowo, stajesz się odporny na negatywne efekty zimnego klimatu. Postać jest zawsze ciepła w dotyku i stanowi delikatne źródło światła [do 5 j. w całkowitej ciemności, otrzymuje wówczas karę -5 na „Ukrycie”]",
       "classPathId": "classPath:mnich:droga_plomienia",
-      "level": 17,
-      "mechanics": {
-        "cooldown": {
-          "every": 4,
-          "unit": "turn"
-        }
-      }
+      "level": 17
     },
     {
       "id": "pathLevel:mnich:droga_plomienia:3",
