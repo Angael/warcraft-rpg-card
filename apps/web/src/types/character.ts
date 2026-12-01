@@ -124,7 +124,11 @@ export const normalizeCharacterNotes = (value: unknown): CharacterNote[] => {
 };
 
 // Main character type
+/** Save format version. Saves written before versioning count as 1 (see #35). */
+export const CHARACTER_SCHEMA_VERSION = 1;
+
 export interface Character {
+  schemaVersion: number;
   // Basic info
   name: string;
   raceId: string;
@@ -248,6 +252,7 @@ export const characterSchema = (data: unknown): Character => {
 
 // Helper to create a default character
 export const createDefaultCharacter = (): Character => ({
+  schemaVersion: CHARACTER_SCHEMA_VERSION,
   name: "Nowy Bohater",
   raceId: "ludzie",
   originId: "",

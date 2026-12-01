@@ -1,0 +1,723 @@
+{
+  "resources": {
+    "maxHealthBonus": 0,
+    "maxDestinyPoints": 3,
+    "energy": {
+      "current": 15
+    },
+    "maxPreparationPoints": 1,
+    "maxEnergyBonus": 1,
+    "energyName": "Energia",
+    "preparationPoints": 0,
+    "health": {
+      "current": 8
+    },
+    "stamina": {
+      "current": 7
+    },
+    "destinyPoints": 0,
+    "other": {
+      "current": 0,
+      "max": 10,
+      "name": "Ładunki"
+    },
+    "maxStaminaBonus": 0
+  },
+  "pathDecisionHistory": [
+    {
+      "decisionId": "druid_druid_kla::1",
+      "pathId": "druid_druid_kla",
+      "classId": "druid",
+      "level": 1,
+      "selectedOptions": [
+        {
+          "optionId": "druid-kla-formy-i-moc",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    },
+    {
+      "decisionId": "druid_druid_kla::4",
+      "pathId": "druid_druid_kla",
+      "classId": "druid",
+      "level": 4,
+      "selectedOptions": [
+        {
+          "optionId": "druid-kla-placzace-weze",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    },
+    {
+      "decisionId": "druid_druid_kla::9",
+      "pathId": "druid_druid_kla",
+      "classId": "druid",
+      "level": 9,
+      "selectedOptions": [
+        {
+          "optionId": "druid-kla-druidyczny-sen",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "name": "Sali deWąż Vel Serpentinus di Żmijowola Viperelli di Constricta von Łuskowładca z rodu Serpentyndywąż",
+  "alchemy": {
+    "knownRecipeIds": [
+      "recipe:0:mikstura_prawdziwego_spokoju",
+      "recipe:0:mikstura_wewnetrznej_spojnosci",
+      "recipe:0:mikstura_plonacej_bramy",
+      "recipe:0:mikstura_niewidzialnosci",
+      "recipe:0:mikstura_pustynnego_zaru",
+      "recipe:0:mikstura_zlodowacenia",
+      "recipe:0:mikstura_wewnetrznego_ciepla",
+      "recipe:0:chlodnik"
+    ],
+    "completedQuestIds": [],
+    "ingredientStockById": {},
+    "brewedPotionStockByRecipeId": {},
+    "herbalismPrepSpentTotal": 0,
+    "alchemyPreparationPoints": 0,
+    "unlockedPerkIds": []
+  },
+  "experience": {
+    "currentXP": 252.20000000000002,
+    "level": 10,
+    "sessionRawXP": 0
+  },
+  "abilities": {
+    "abilities": [
+      {
+        "abilityId": "race:sethrakowie:dzieci_loa_blyskawic",
+        "bought": false,
+        "grantedBySourceIds": ["race:sethrakowie"]
+      },
+      {
+        "abilityId": "race:sethrakowie:toksyna",
+        "bought": false,
+        "grantedBySourceIds": ["race:sethrakowie"]
+      },
+      {
+        "abilityId": "school:odnowienie:orzezwienie",
+        "description": "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię ORAZ SOBIE. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury. Typ: natychmiastowe Czas rzucania: darmowe Wartość: 1d4 Energii Koszt: darmowe Zasięg: 10 Szansa: UM + 10",
+        "puCost": 0,
+        "bought": false,
+        "grantedBySourceIds": ["class:druid"]
+      },
+      {
+        "abilityId": "school:dzikosc:forma_kota",
+        "name": "Forma Kobry",
+        "description": "Przemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu) Forma również zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu \"Strzał Kobry\" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażeni,",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "school:powietrze:burza_z_piorunami",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "school:powietrze:tarcza_blyskawic",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "school:dzikosc:forma_wrony",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "school:dzikosc:dzikosc",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "school:dzikosc:mowca_zwierzat",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "school:odnowienie:oplatujace_korzenie",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "school:odnowienie:strefa_korzeni",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "school:dzikosc:pazur",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "school:odnowienie:orzezwiajaca_moc_natury",
+        "bought": true,
+        "grantedBySourceIds": []
+      },
+      {
+        "abilityId": "path:druid:druid_kla:wezowe_formy",
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_1"]
+      },
+      {
+        "abilityId": "path:druid:druid_kla:moc_natury",
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_1"]
+      },
+      {
+        "abilityId": "school:powietrze:pocisk_blyskawic",
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_1"]
+      },
+      {
+        "abilityId": "path:druid:druid_kla:placzace_weze",
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_4"]
+      },
+      {
+        "abilityId": "path:druid:druid_kla:druidyczny_sen",
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_9"]
+      },
+      {
+        "abilityId": "class:talent:druid:symbioza",
+        "bought": false,
+        "grantedBySourceIds": ["druid::talent::5"]
+      },
+      {
+        "abilityId": "class:talent:druid:wielki_uzdrowiciel",
+        "bought": false,
+        "grantedBySourceIds": ["druid::talent::10"]
+      }
+    ],
+    "permanentBonuses": [],
+    "unlockedClassAbilityCircles": {
+      "odnowienie": 3
+    },
+    "bumBonusFromEquipment": 5,
+    "unlockedClassAbilitySchools": ["powietrze", "odnowienie"]
+  },
+  "classPathId": "druid_druid_kla",
+  "profession": "",
+  "raceId": "sethrakowie",
+  "pendingPathDecisions": [],
+  "grantLedger": {
+    "statBonuses": {
+      "STA": {
+        "class:druid": 2
+      },
+      "PER": {
+        "race:sethrakowie": 2
+      },
+      "SPT": {
+        "class:druid": 2,
+        "race:sethrakowie": 3,
+        "druid_druid_druid_kla_1": -2
+      },
+      "AGY": {
+        "class:druid": 2,
+        "druid_druid_druid_kla_1": 2
+      },
+      "INT": {
+        "druid_druid_druid_kla_1": 5
+      }
+    },
+    "skillRankGrantsByKey": {
+      "wiedza-o-swiecie": {
+        "class:druid": 1
+      },
+      "sztuka-przetrwania": {
+        "class:druid": 1
+      },
+      "zastraszanie": {
+        "class:druid": 1
+      },
+      "ukrycie": {
+        "class:druid": 1
+      },
+      "mbb": {
+        "class:druid": 1
+      },
+      "wytrzymalosc": {
+        "class:druid": 1
+      },
+      "unik": {
+        "race:sethrakowie": 1
+      },
+      "sm": {
+        "class:druid": 1
+      }
+    },
+    "skillPreviousRanksBySource": {
+      "race:sethrakowie": {
+        "unik": 0
+      },
+      "class:druid": {
+        "sm": 0,
+        "wytrzymalosc": 0,
+        "sztuka-przetrwania": 0,
+        "ukrycie": 0,
+        "zastraszanie": 0,
+        "mbb": 0,
+        "wiedza-o-swiecie": 0
+      }
+    },
+    "skillChanceBonusesByKey": {},
+    "resourceMaxBonuses": {},
+    "armorBonuses": {},
+    "pointsBonuses": {},
+    "abilityOwnershipById": {
+      "school:odnowienie:orzezwienie": {
+        "grantedBySourceIds": ["class:druid"],
+        "bought": false
+      },
+      "race:sethrakowie:dzieci_loa_blyskawic": {
+        "grantedBySourceIds": ["race:sethrakowie"],
+        "bought": false
+      },
+      "race:sethrakowie:toksyna": {
+        "grantedBySourceIds": ["race:sethrakowie"],
+        "bought": false
+      },
+      "path:druid:druid_kla:wezowe_formy": {
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_1"]
+      },
+      "path:druid:druid_kla:moc_natury": {
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_1"]
+      },
+      "school:powietrze:pocisk_blyskawic": {
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_1"]
+      },
+      "path:druid:druid_kla:placzace_weze": {
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_4"]
+      },
+      "path:druid:druid_kla:druidyczny_sen": {
+        "bought": false,
+        "grantedBySourceIds": ["druid_druid_druid_kla_9"]
+      },
+      "class:talent:druid:symbioza": {
+        "bought": false,
+        "grantedBySourceIds": ["druid::talent::5"]
+      },
+      "class:talent:druid:wielki_uzdrowiciel": {
+        "bought": false,
+        "grantedBySourceIds": ["druid::talent::10"]
+      }
+    },
+    "abilitySchoolUnlocksBySchool": {
+      "powietrze": ["druid_druid_druid_kla_1"],
+      "odnowienie": ["druid::talent::10"]
+    },
+    "abilitySchoolCircleUnlocksBySchool": {
+      "odnowienie": {
+        "druid::talent::10": 3
+      }
+    },
+    "alchemyFreeRecipeSlotsByCircle": {}
+  },
+  "classId": "druid",
+  "isCreated": true,
+  "manias": "",
+  "originId": "",
+  "characterImageUrl": "https://i.imgur.com/H4e9Vxh.jpeg",
+  "weapons": [
+    {
+      "count": 1,
+      "notes": "W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu). Zasięg ruchów: +0/+0/+1",
+      "hitModifier": 0,
+      "type": "melee",
+      "damage": "1d10+1/15 AGY",
+      "weight": 0,
+      "name": "Atak w formie Kobry(kot)"
+    },
+    {
+      "notes": "Wzmacniasz kolejny efekt uzdrowienia na sobie lub sojuszniku o +1/10 SPT. Możesz aktywować raz na godzinę (darmowa akcja \"wzmocnienie\")",
+      "count": 1,
+      "type": "other",
+      "weight": 0,
+      "damage": "",
+      "name": "Krzyż Świętego Światła",
+      "hitModifier": 0
+    },
+    {
+      "type": "other",
+      "name": "Opończa panicza na \"N\"",
+      "count": 1,
+      "notes": "+3 STA, zmniejsza obrażenia od obrażeń w czasie o 1",
+      "damage": "",
+      "weight": 0,
+      "hitModifier": 0
+    },
+    {
+      "notes": "Aktywny efekt: Magia księżyca, dziczy i czystej światłości okala tragicznie zmarłe zwierzę, będąc manifestacją siły jedności wobec spaczonej magii nekromancji. Możesz zaczerpnąć do mocy zaplecionej w rytuale w Gaju Zmierzchu, by przeciwstawić się złym siłom. Jeśli masz zostać objęta negatywnym efektem wywołanym przez nieumarłego, możesz wybrać by rzucić dwa razy i wybrać lepszy wynik. Efekt może wystąpić 1/10 SPT razy na dzień.",
+      "count": 1,
+      "type": "other",
+      "hitModifier": 0,
+      "name": "Czapka Pogromcy Nekromantów",
+      "weight": 0,
+      "damage": ""
+    }
+  ],
+  "combatStats": {
+    "armorBonus": 0,
+    "armorBonusFromTalents": 0,
+    "resistance": 0,
+    "reactions": 1,
+    "initiative": 0
+  },
+  "affiliation": "",
+  "physicalAttributes": {
+    "height": "200 cm",
+    "size": "Średni",
+    "appearance": "",
+    "age": 24,
+    "weight": "80 kg",
+    "gender": "Kobieta"
+  },
+  "madness": "",
+  "talentDecisionHistory": [
+    {
+      "decisionId": "druid::talent::5",
+      "classId": "druid",
+      "tier": 5,
+      "selectedOption": {
+        "optionId": "symbioza"
+      },
+      "notes": []
+    },
+    {
+      "decisionId": "druid::talent::10",
+      "classId": "druid",
+      "tier": 10,
+      "selectedOption": {
+        "optionId": "wielki_uzdrowiciel"
+      },
+      "notes": []
+    }
+  ],
+  "phobias": "",
+  "pendingTalentDecisions": [],
+  "skills": {
+    "wytrzymalosc": {
+      "rank": 1
+    },
+    "koncentracja": {
+      "rank": 0
+    },
+    "unik": {
+      "rank": 1
+    },
+    "mbs": {
+      "rank": 0
+    },
+    "mistycyzm": {
+      "rank": 2
+    },
+    "wyczucie-aury": {
+      "rank": 0
+    },
+    "plywanie": {
+      "rank": 0
+    },
+    "odgrywanie": {
+      "rank": 1
+    },
+    "majsterkowanie": {
+      "rank": 0
+    },
+    "zbieranie-informacji": {
+      "rank": 2
+    },
+    "zastraszanie": {
+      "rank": 1
+    },
+    "zegluga": {
+      "rank": 1
+    },
+    "otwieranie-zamkow": {
+      "rank": 0
+    },
+    "jezdziectwo": {
+      "rank": 0
+    },
+    "wiedza-o-swiecie": {
+      "rank": 2
+    },
+    "rekodzielnictwo": {
+      "rank": 0
+    },
+    "mbb": {
+      "rank": 3
+    },
+    "sm": {
+      "rank": 3
+    },
+    "ukrycie": {
+      "rank": 1
+    },
+    "sztuka-przetrwania": {
+      "rank": 1
+    },
+    "parada": {
+      "rank": 0
+    },
+    "przekonywanie": {
+      "rank": 1
+    },
+    "kuglarstwo": {
+      "rank": 0
+    },
+    "spostrzegawczosc": {
+      "rank": 0
+    },
+    "przeszukiwanie": {
+      "rank": 2
+    },
+    "sztuki-walki": {
+      "rank": 0
+    },
+    "akrobatyka": {
+      "rank": 0
+    },
+    "pierwsza-pomoc": {
+      "rank": 0
+    },
+    "atletyka": {
+      "rank": 2
+    },
+    "blefowanie": {
+      "rank": 0
+    },
+    "targowanie": {
+      "rank": 0
+    }
+  },
+  "characteristics": {
+    "SPT": {
+      "temporary": 0,
+      "bonus": 3,
+      "base": 20,
+      "equipment": 4,
+      "development": 0
+    },
+    "WS": {
+      "base": 24,
+      "bonus": 0,
+      "development": 5,
+      "temporary": 0,
+      "equipment": 2
+    },
+    "INT": {
+      "development": 10,
+      "base": 18,
+      "equipment": 0,
+      "bonus": 5,
+      "temporary": 7
+    },
+    "PER": {
+      "equipment": 0,
+      "base": 22,
+      "bonus": 2,
+      "temporary": 0,
+      "development": 0
+    },
+    "STR": {
+      "equipment": 0,
+      "development": 0,
+      "base": 16,
+      "bonus": 0,
+      "temporary": 0
+    },
+    "STA": {
+      "equipment": 3,
+      "development": 0,
+      "bonus": 2,
+      "temporary": 0,
+      "base": 20
+    },
+    "AGY": {
+      "base": 22,
+      "equipment": 0,
+      "development": 5,
+      "bonus": 4,
+      "temporary": 0
+    },
+    "BS": {
+      "equipment": 0,
+      "bonus": 0,
+      "temporary": 0,
+      "base": 14,
+      "development": 0
+    },
+    "CHA": {
+      "development": 0,
+      "bonus": 0,
+      "equipment": 0,
+      "base": 18,
+      "temporary": 0
+    }
+  },
+  "scratchNotes": "",
+  "equipment": {
+    "items": [],
+    "currency": {
+      "gold": 1,
+      "copper": 42,
+      "silver": 86
+    },
+    "inventoryNotes": "- Kostur 1j - Znak lasu [talizman] (+2 losowej statystyki, +2 losowej statystyki, 0,25 j.) Spirit i WS -1x Krzesiwo - prowiant na 5 dni - odznaka dwóch skrzyżowanych mieczy(jeden złamany) kapitana nocnej straży - JESTEŚMY ADEPTAMI Sary Ladimor 8) - Czapka Pogromcy Nekromantów 0,5 j. +7 INT Aktywny efekt: Magia księżyca, dziczy i czystej światłości okala tragicznie zmarłe zwierzę, będąc manifestacją siły jedności wobec spaczonej magii nekromancji. Możesz zaczerpnąć do mocy zaplecionej w rytuale ,",
+    "armor": [
+      {
+        "weight": 0,
+        "notes": "",
+        "name": "",
+        "slot": "Głowa",
+        "armorValue": 0.5
+      },
+      {
+        "name": "",
+        "notes": "",
+        "slot": "Tułów",
+        "weight": 0,
+        "armorValue": 1
+      },
+      {
+        "weight": 0,
+        "armorValue": 0.5,
+        "notes": "",
+        "slot": "Ręce",
+        "name": ""
+      },
+      {
+        "armorValue": 0.5,
+        "name": "",
+        "slot": "Nogi",
+        "notes": "",
+        "weight": 0
+      },
+      {
+        "armorValue": 0,
+        "weight": 0,
+        "name": "",
+        "slot": "Głowa",
+        "notes": ""
+      },
+      {
+        "notes": "",
+        "armorValue": 0,
+        "slot": "Tułów",
+        "name": "",
+        "weight": 0
+      },
+      {
+        "notes": "",
+        "name": "",
+        "slot": "Ręce",
+        "armorValue": 0,
+        "weight": 0
+      },
+      {
+        "weight": 0,
+        "armorValue": 0,
+        "slot": "Nogi",
+        "name": "",
+        "notes": ""
+      }
+    ],
+    "encumbrance": 0
+  },
+  "notes": [
+    {
+      "id": "3f3ce0e2-88fc-46ae-a54a-1d0f0bf208d4",
+      "title": "Notatka 21.11.2026",
+      "content": "hemlo hihi",
+      "createdAt": "2026-11-21T16:20:33.664Z"
+    },
+    {
+      "id": "80f0b4e8-2028-41bb-9dc7-73afc225bca4",
+      "title": "Notatka 6.11.2026",
+      "content": "Dalissa i Ramira Clearsong",
+      "createdAt": "2026-11-06T19:31:22.652Z"
+    },
+    {
+      "id": "57057dd7-f357-4d8e-a5a8-624886430c3e",
+      "title": "Notatka 18.10.2026",
+      "content": "Sali pogadała z babuszką, że jest zdrowa i że cieszą się z przodkami że nic Sali nie jest Biały koń Bob nas prowadzi, bez bata",
+      "createdAt": "2026-10-18T15:51:10.634Z"
+    },
+    {
+      "id": "87134a60-af4a-4437-93ad-b6dcc436203b",
+      "title": "Notatka 8.10.2026",
+      "content": "",
+      "createdAt": "2026-10-08T20:20:34.754Z"
+    },
+    {
+      "id": "70e7f3b7-7c85-49e6-8cc9-1c56a26d951f",
+      "title": "Notatka 11.08.2026",
+      "content": "Amantyty są nasiąknięte magią tajemną, nie magów, ale coś starego w chuj, może pradawnych ludów Nienaturalnie wolno mijał czas przy analizie, po dodaniu do mikstur taka mikstura wydłużyła czas trwania dwukrotnie",
+      "createdAt": "2026-08-11T17:46:07.801Z"
+    },
+    {
+      "id": "5ca965d5-19f7-40b2-886e-c579cc73a234",
+      "title": "Notatka 31.07.2026",
+      "content": "Lady Ashley miała amantyt na srebrnym wisiorku, teraz go nie ma po ataku ghouli",
+      "createdAt": "2026-07-31T21:57:20.894Z"
+    },
+    {
+      "id": "0953fafb-486a-4a63-9888-31a7a6973603",
+      "title": "Notatka 24.07.2026",
+      "content": "duch w lesie emanuje: magia arkaniczna, czasu kamień amantyt trzymał ten duch świecący się na niebiesko Sven, Riley (specka od duchowości) i Dygotek są wszyscy przydatni w tym raven hill",
+      "createdAt": "2026-07-24T19:14:17.508Z"
+    },
+    {
+      "id": "30f682ca-79fc-4f8b-93a8-51f88066091c",
+      "title": "Notatka 16.05.2026",
+      "content": "Hamea to night elfka co w barze była i mnie nie lubiła Eluna to jakaś bogini kapłanek druidów w gaju Amalea Wolfwhisper Pomnik Goldrina Logosz to trolli zandalari bóstwo też taki wilk, chcę zapytać Amaleę velinde, poprzedniczka Amalei, przepadła z paręnaście/dziesiąt lat temu Velinde szukała odpowiedzi na swoją klątwę wilka, wypuściła ją żeby walczyć z nekro, ale sama została pochłonięta przez nią i teraz samo jest problemem kopalnia na południu - tam zginęła od worgenów, krąży jako błędny,",
+      "createdAt": "2026-05-16T18:59:44.007Z"
+    },
+    {
+      "id": "d585f01e-00f6-400e-9647-d34f956c9f39",
+      "title": "Notatka 9.05.2026",
+      "content": "druidka kła chce przynieść szamaragdowy sen, inni druidzi tutaj nie lubią mnie :(",
+      "createdAt": "2026-05-08T22:13:56.695Z"
+    },
+    {
+      "id": "d1eff319-1cbd-4df6-a68e-1801b43ae7c2",
+      "title": "posąg od zatrzymania czasu powiedział",
+      "content": "dziękuję za amantyt, dziecko",
+      "createdAt": "2026-05-02T14:09:05.376Z"
+    },
+    {
+      "id": "fdf6a3bb-f998-49c2-aa2d-a7c98eadd680",
+      "title": "Nowa notatka",
+      "content": "12h od momentu modlitwy -5 na wszystkie akcje nieumarłych w odległości 10 jednostek ode mnie",
+      "createdAt": "2026-02-28T23:31:46.028Z"
+    }
+  ],
+  "pathId": "druid_druid_kla",
+  "talentPointBonuses": {
+    "triumfBaseline": 0,
+    "freeBasicPu": 0
+  },
+  "classCreationChoices": {
+    "chosenStat": "",
+    "freePUBasic": 3,
+    "advancedSkillPackage": "",
+    "chosenAbility": ""
+  },
+  "background": "",
+  "faithOrPatron": "",
+  "skillChanceBonusesByKey": {}
+}

@@ -26,6 +26,7 @@ import {
   createDefaultCharacterAlchemyState,
 } from "@/types/alchemy";
 import {
+  CHARACTER_SCHEMA_VERSION,
   type Character,
   createDefaultCharacter,
   normalizeCharacterNotes,
@@ -302,6 +303,11 @@ const migrateLegacyCharacterRecord = (
 ): Record<string, unknown> => {
   return {
     ...record,
+    // Why: saves from before versioning have no schemaVersion; they are v1.
+    schemaVersion:
+      typeof record.schemaVersion === "number"
+        ? record.schemaVersion
+        : CHARACTER_SCHEMA_VERSION,
     ...migrateLegacyMadness(record),
     notes: normalizeCharacterNotes(record.notes),
     scratchNotes:
