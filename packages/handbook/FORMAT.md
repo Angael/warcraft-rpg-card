@@ -42,6 +42,12 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
   "Wymagania:" label, e.g. `"Poziom 5"`, `"zdolność „Teleportacja”"`), and are removed from `text`.
 - Stat lines / brackets (`Typ:`, `Koszt:`, `Czas rzucania:`, `Zasięg:`, `Szansa:`, `Czas trwania:`,
   `Odnowienie:`, …) → `fields`, removed from `text`.
+- `mechanics` (abilities, talents, path options) is **generated**, never hand-edited: run
+  `node packages/handbook/scripts/fill-mechanics.ts` after changing `fields` or `text`. It holds the
+  engine-readable cost (`[{ resource, amount }]`, `[]` = free), range (`{ base, scale? }`, "5+1/10 PER"
+  → `{ base: 5, scale: { characteristic: "PER", add: 1, per: 10 } }`), cast time and cooldown (from
+  `Odnowienie:` or the single "Można użyć raz na N tury" sentence). Values the parser
+  (`src/mechanics.ts`) can't read fully are left out; the validator fails when `mechanics` drifts.
 - Quest abilities (`Zadanie (!): … Nagroda (?): …`) → `activation: "zadanie"`,
   `quest: { task, reward }` (verbatim, without the labels), removed from `text`
   (`text` may become `""` or keep remaining notes).

@@ -13,6 +13,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { linkTargets } from "../src/links.ts";
+import { deriveMechanics } from "../src/mechanics.ts";
 import type {
   HandbookChunk,
   HandbookEntry,
@@ -267,6 +268,15 @@ for (const { chunk, e } of allEntries) {
     errors.push(`${at}: bad skill category`);
   if ("puCost" in e && e.puCost !== undefined && typeof e.puCost !== "number")
     errors.push(`${at}: puCost must be a number`);
+  if (e.kind === "ability" || e.kind === "talent" || e.kind === "pathOption") {
+    // `mechanics` is a generated copy of fields/text; it must not drift from them.
+    const want = JSON.stringify(deriveMechanics(e) ?? null);
+    if (JSON.stringify(e.mechanics ?? null) !== want)
+      errors.push(
+        `${at}: mechanics out of date (run node packages/handbook/scripts/fill-mechanics.ts)`,
+      );
+  } else if ("mechanics" in e)
+    errors.push(`${at}: mechanics only on ability/talent/pathOption`);
 }
 
 for (const msg of siblingDuplicates(allEntries.map(({ e }) => e)))

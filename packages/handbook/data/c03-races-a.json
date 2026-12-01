@@ -217,7 +217,13 @@
       "name": "Ognista Krew",
       "page": 22,
       "parentId": "origin:krasnoludy:klan_czarnorytnych",
-      "text": "zyskujesz możliwość oczyszczenia jednego z negatywnych efektów magicznych, którym jesteś objęty. Jeśli Ci się to uda, regenerujesz 3 punkty [[Życia|keyword:zycie]]. Jest to pewna akcja darmowa „Inne” o koszcie 3 punktów Energii / Gniewu. Można użyć raz na turę."
+      "text": "zyskujesz możliwość oczyszczenia jednego z negatywnych efektów magicznych, którym jesteś objęty. Jeśli Ci się to uda, regenerujesz 3 punkty [[Życia|keyword:zycie]]. Jest to pewna akcja darmowa „Inne” o koszcie 3 punktów Energii / Gniewu. Można użyć raz na turę.",
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "ability:krasnoludy_klan_miedziobrodych:forma_z_kamienia",
@@ -982,7 +988,13 @@
       "name": "Duch Eche’ro",
       "page": 29,
       "parentId": "origin:taureni:taureni_wysokogorscy",
-      "text": "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3 i otrzymać dodatkowo Osłonę o wartości 3 punkty [[Życia|keyword:zycie]] do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”."
+      "text": "możesz wydać 2 punkty Energii, by zwiększyć zasięg ruchów do końca tury o +1/+2/+3 i otrzymać dodatkowo Osłonę o wartości 3 punkty [[Życia|keyword:zycie]] do końca kolejnej tury. Jest to akcja darmowa, którą można użyć raz na cztery tury „Inne”.",
+      "mechanics": {
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "ability:taureni_klan_krwawego_kopyta:krzepa",

@@ -1871,6 +1871,11 @@
         "Wartość osłony": "2d6+3",
         "Czas rzucania": "1 tura",
         "Składniki": "Arkusz, 2x pył magiczny"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {

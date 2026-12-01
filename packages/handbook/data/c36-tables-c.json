@@ -1158,6 +1158,14 @@
       "fields": {
         "Koszt": "1 Punkt Przygotowania",
         "Wydatek": "1 złota moneta"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ]
       }
     },
     {
@@ -1173,6 +1181,14 @@
       "fields": {
         "Koszt": "2 Punkty Przygotowania",
         "Wydatek": "50 srebrnych monet"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "preparation",
+            "amount": 2
+          }
+        ]
       }
     },
     {
@@ -1585,6 +1601,24 @@
         "Obrażenia": "1d10+3",
         "Zasięg": "5j.",
         "Odnowienie": "4 tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 5
+        },
+        "castTime": {
+          "turns": 1
+        },
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1625,6 +1659,12 @@
       "activation": "aktywna",
       "fields": {
         "Odnowienie": "10 tur"
+      },
+      "mechanics": {
+        "cooldown": {
+          "every": 10,
+          "unit": "turn"
+        }
       }
     }
   ]

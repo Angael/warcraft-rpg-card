@@ -160,6 +160,29 @@
         "Czas rzucania": "1 tura",
         "Zasięg": "8+1/20 PER",
         "Szansa": "UM+15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        },
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -234,6 +257,25 @@
         "Czas rzucania": "1 tura",
         "Życie": "niezniszczalny",
         "Ruch": "2/-/-"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 8
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -426,6 +468,11 @@
         "Zasięg ruchów": "-1/-2/-2",
         "Życie": "forma bazowa + 30",
         "Dodatkowy pancerz": "+4"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -478,6 +525,11 @@
         "Typ": "transformacja",
         "Czas rzucania": "1 tura",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1505,6 +1557,20 @@
         "Koszt": "4 Energii",
         "Zasięg": "8 j.",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 8
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1547,6 +1613,17 @@
       "quest": {
         "task": "Ostatecznie przypieczętuj swój związek z Płaszczyzną Żywiołu Ognia, udając się do niej i składając przysięgę oddania jej władcom.",
         "reward": "- Przywołanie Żywiołaka Ognia – przywołujesz Żywiołaka Ognia. Utrzymuje się 4+1/20 INT tur.\n- Dar Ragnarosa – rzuty na ataki podstawowe, strzały podstawowe, zdolności i umiejętności bitewne, o wartościach 11, 22, 33, 44, 55, 66, 77, 88 i 99 przywracają Ci 3 punkty Energii, ale zadają Ci 2 punkty prawdziwych obrażeń.\n- Wygnanie – dotykasz istotę i wrzucasz ją do Krainy Ognia. Musi zdać przeciwstawny test na UM z rzucającym. Jeśli rzucający wygrywa, istota zostaje wygnana na 10 tur. Za każdą turę w obcej krainie otrzymuje 1d4 obrażeń prawdziwych. Jeśli istota nie teleportuje się z powrotem do materialnego świata, powróci sama po 10 turach. Jeśli istota umrze w Krainie Ognia, nigdy z niej nie powróci, a rzucający Druid jest świadomy jej zgonu"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1584,6 +1661,11 @@
         "Czas rzucania": "1 tura",
         "Koszt": "1 Energii na koniec każdej tury w tej formie",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1817,7 +1899,13 @@
       "parentId": "pathLevel:druid:adept_astromancji:21",
       "text": "święte moce Bliźniaczych Księżyców, Słońca i Gwiazd są zawsze przy Tobie. Na początku każdej tury walki, rzuć 1d4 aby określić które z nich będzie Cię wspierać:\n- Gwiazdy – „Księżycowy Ogień”, „Spadające Gwiazdy” i „Furia Nocy” generują w tej turze 3 GP. Obrażenia tych zdolności są zwiększone o 1d4.\n- Słońce – „Słoneczny Blask” oraz „Gniew” są w tej turze akcjami darmowymi, których można użyć raz na turę.\n- Niebieskie Dziecko – żądne przygody dziecko daje ci odporność na efekty kontroli tłumu do twojej następnej tury oraz pozwala użyć darmowej 1 akcji typu „Ruch” w tej turze.\n- Elune, Biała Pani – księżyc otacza Cię swoją opieką. Otrzymujesz [[osłonę|keyword:oslona]] o wartości 2d4. Jeśli już posiadałeś osłonę, dodajesz tę wartość do pierwotnej osłony.",
       "classPathId": "classPath:druid:adept_astromancji",
-      "level": 21
+      "level": 21,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "classPath:druid:druid_kla",
@@ -1939,6 +2027,24 @@
         "Koszt": "2 Energii",
         "Szansa": "UM+10",
         "Zasięg": "12 j."
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 12
+        },
+        "castTime": {
+          "turns": 0.5
+        },
+        "cooldown": {
+          "every": 5,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -2038,6 +2144,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "10 Energii",
         "Szansa": "UM-10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -2054,6 +2171,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "10 Energii",
         "Szansa": "UM-10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {

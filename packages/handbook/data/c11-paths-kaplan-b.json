@@ -837,6 +837,14 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "10 j.",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -884,6 +892,20 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "5 j.",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "range": {
+          "base": 5
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1345,6 +1367,20 @@
         "Czas rzucania": "darmowe",
         "Zasięg": "12 j.",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 12
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1362,6 +1398,20 @@
         "Czas rzucania": "darmowe",
         "Zasięg": "12 j.",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 12
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1379,6 +1429,20 @@
         "Czas rzucania": "darmowe",
         "Zasięg": "12 j.",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 12
+        },
+        "castTime": {
+          "free": true
+        }
       }
     },
     {

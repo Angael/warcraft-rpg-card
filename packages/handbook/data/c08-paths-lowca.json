@@ -1541,6 +1541,29 @@
         "Zasięg": "6+1/20 PER",
         "Koszt": "4 Energii, 1 Punkt Przygotowania",
         "Szansa": "CHA+INT"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          },
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1568,6 +1591,12 @@
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1584,6 +1613,12 @@
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1600,6 +1635,12 @@
         "Czas rzucania": "1 tura",
         "Koszt": "brak",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1656,6 +1697,12 @@
         "Typ": "natychmiastowe, rozbłysk, strach (20)",
         "Szansa": "CHA+15",
         "Czas rzucania": "0,5 tury towarzysza"
+      },
+      "mechanics": {
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1692,6 +1739,21 @@
         "Czas rzucania": "darmowe",
         "Koszt": "2 Kondycji, 2 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "stamina",
+            "amount": 2
+          },
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1708,6 +1770,11 @@
         "Czas rzucania": "darmowe",
         "Koszt": "2 Kondycji (towarzysza), 2 Energii (łowcy)",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "free": true
+        }
       }
     },
     {

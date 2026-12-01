@@ -1972,6 +1972,25 @@
         "Zasięg": "7+1/20 SPT",
         "Szansa": "UM+5",
         "Koszt": "1 Energii"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 7,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1987,6 +2006,17 @@
         "Czas rzucania": "darmowe",
         "Szansa": "pewne",
         "Koszt": "2 Energii"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     }
   ]

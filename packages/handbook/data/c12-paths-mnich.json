@@ -44,7 +44,13 @@
       "parentId": "pathLevel:mnich:droga_duszy:1",
       "text": "zyskujesz możliwość przyzwania do walki swojej formy astralnej. Ty i twoja Manifestacja macie łącznie 1 turę do rozdysponowania na wykonywane akcje. Możecie wykonywać akcje tego samego typu. Manifestacja jest przedłużeniem twojej duszy. W tabeli znajdują się zasady działania Manifestacji i typy Manifestacji dostępne do wyboru (wybór rodzaju jest dokonywany raz i do końca życia Mnicha nie ulegnie ona zmianie). Przywołanie Manifestacji jest akcją darmową, bez Kosztu Energii, o szansie na sukces równiej 91% i zasięgu 3 j., której można użyć raz na turę. Odwołanie raz przywołanej manifestacji zajmuje 0,5 tury, lecz jest akcją o pewnym sukcesie.",
       "classPathId": "classPath:mnich:droga_duszy",
-      "level": 1
+      "level": 1,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathOption:mnich:droga_duszy:1:ograniczony_cielesny_potencjal",
@@ -362,6 +368,21 @@
         "Czas rzucania": "1 tura",
         "Koszt": "5 Energii",
         "Szansa": "91%"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        },
+        "cooldown": {
+          "every": 5,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -675,6 +696,17 @@
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowa",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -690,6 +722,17 @@
         "Koszt": "3 Energii",
         "Czas rzucania": "darmowa",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1046,7 +1089,13 @@
       "parentId": "pathLevel:mnich:droga_niebian:4",
       "text": "możesz zmienić/wejść w jeden ze stanów jako akcję darmową, jednak za koszt 2 punktów Kondycji. Można użyć raz na turę.",
       "classPathId": "classPath:mnich:droga_niebian",
-      "level": 4
+      "level": 4,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathOption:mnich:droga_niebian:4:opt_2",
@@ -1390,7 +1439,13 @@
       "parentId": "pathLevel:mnich:droga_piesci:8",
       "text": "wzmacniasz swój kolejny atak pięścią. Zada on obrażenia zwiększone o 1d6+1/10 SPT. Jeśli cios ten zostanie zniweczony „blokiem” lub reakcją, cel otrzyma mimo tego połowę wartości obrażeń. Nie można użyć by wzmocnić „Szarżę”. Czas rzucania: darmowe, koszt: 4 Energii, Szansa: UM+10. Można użyć raz na 3 tury.",
       "classPathId": "classPath:mnich:droga_piesci",
-      "level": 8
+      "level": 8,
+      "mechanics": {
+        "cooldown": {
+          "every": 3,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathOption:mnich:droga_piesci:8:opt_3",
@@ -1804,6 +1859,21 @@
         "Typ": "natychmiastowe, obszarowe (40) – postać musi znajdować się w centrum obszaru",
         "Czas rzucania": "1 tura",
         "Koszt": "5 Energii, 2 Punkty Przygotowania"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          },
+          {
+            "resource": "preparation",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1831,6 +1901,17 @@
         "Zasięg": "dotyk",
         "Koszt": "2 Energii",
         "Czas rzucania": "0,5 tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1920,6 +2001,17 @@
         "Czas rzucania": "1 tura",
         "Koszt": "3 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -2258,7 +2350,13 @@
       "parentId": "pathLevel:mnich:droga_plomienia:17",
       "text": "oczyszczasz do 2 negatywnych efektów jakimi jesteś objęty. Za każdy oczyszczony efekt, odzyskujesz 1 Energii, 1 Kondycji i zwiększasz kolejne zadawane obrażenia od Ognia o 1. Można użyć raz na 4 tury, jako darmowej akcji. Dodatkowo, stajesz się odporny na negatywne efekty zimnego klimatu. Postać jest zawsze ciepła w dotyku i stanowi delikatne źródło światła [do 5 j. w całkowitej ciemności, otrzymuje wówczas karę -5 na „Ukrycie”]",
       "classPathId": "classPath:mnich:droga_plomienia",
-      "level": 17
+      "level": 17,
+      "mechanics": {
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathLevel:mnich:droga_plomienia:3",
@@ -2357,6 +2455,14 @@
         "Czas rzucania": "1 tura",
         "Koszt": "8 Energii, 0,2 litra gorzałki",
         "Zasięg": "6 j."
+      },
+      "mechanics": {
+        "range": {
+          "base": 6
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {

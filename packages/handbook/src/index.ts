@@ -5,3 +5,4 @@
 export * from "./types.ts";
 export { slugify } from "./slug.ts";
 export { LINK_MARKUP, linkTargets, stripLinks } from "./links.ts";
+export { deriveMechanics } from "./mechanics.ts";

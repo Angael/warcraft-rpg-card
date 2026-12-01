@@ -1847,6 +1847,17 @@
         "Czas rzucania": "0,5 tury",
         "Szansa": "CHA+25",
         "Koszt": "3 Triumfu"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "triumph",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1977,7 +1988,13 @@
       "parentId": "pathLevel:wojownik:zolnierz_upadlych:4",
       "text": "możesz wykonać darmowy atak okazji, kosztem zyskania 1d4 [[Szaleństwa|keyword:szalenstwo]]. Efekt może wystąpić raz na 4 tury. Jeśli posiadasz więcej niż 75 Szaleństwa, efektu można użyć raz na turę, a szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] takiego ataku zwiększa się o 3%.",
       "classPathId": "classPath:wojownik:zolnierz_upadlych",
-      "level": 4
+      "level": 4,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
+      }
     },
     {
       "id": "pathLevel:wojownik:zolnierz_upadlych:9",
@@ -2301,6 +2318,25 @@
         "Koszt": "4 Triumfu",
         "Zasięg": "3+1/10 CHA",
         "Szansa": "„Odgrywanie i Występy”"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "triumph",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 3,
+          "scale": {
+            "characteristic": "CHA",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -2369,6 +2405,21 @@
         "Czas rzucania": "darmowe",
         "Koszt": "2 Triumfu",
         "Szansa": "Odgrywanie i Występy + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "triumph",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 3,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -2762,6 +2813,17 @@
         "Typ": "„inne”’",
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {

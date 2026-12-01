@@ -80,7 +80,18 @@
       "puCost": 0,
       "requirements": [
         "SPT >= 25"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "minutes": 30
+        }
+      }
     },
     {
       "id": "ability:harmonia_zywiolow:blaganie_do_zywiolow",
@@ -100,7 +111,18 @@
       "puCost": 0,
       "requirements": [
         "poziom 5, SPT >=40"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
+      }
     },
     {
       "id": "ability:harmonia_zywiolow:zaklinanie",
@@ -126,6 +148,17 @@
         "Czas rzucania": "darmowe",
         "Koszt": "1 Punkt Przygotowania",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -175,6 +208,25 @@
         "Zasięg": "6+1/20 INT",
         "Czas działania": "2+1/10 INT minut",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -245,6 +297,25 @@
         "Koszt": "3 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -272,6 +343,17 @@
         "Koszt": "6 Energii",
         "Czas działania": "10 minut",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -290,6 +372,25 @@
         "Czas działania": "10 tur",
         "Zasięg": "3+1/20 INT",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 3,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -351,6 +452,17 @@
         "Czas rzucania": "10 minut",
         "Koszt": "8 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 8
+          }
+        ],
+        "castTime": {
+          "minutes": 10
+        }
       }
     },
     {
@@ -372,6 +484,29 @@
         "Koszt": "6 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        },
+        "cooldown": {
+          "every": 10,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -392,7 +527,21 @@
       "puCost": 0,
       "requirements": [
         "umiejętność zaawansowana Sztuka Magiczna (2)"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "ability:powietrze:pocisk_blyskawic",
@@ -410,6 +559,25 @@
         "Koszt": "1 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -431,7 +599,26 @@
       },
       "requirements": [
         "„Pocisk Błyskawic”"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "ability:powietrze:pomniejszy_duch_powietrza",
@@ -449,6 +636,15 @@
         "Koszt": "brak",
         "Zasięg": "1,5 j.",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [],
+        "range": {
+          "base": 1.5
+        },
+        "castTime": {
+          "minutes": 10
+        }
       }
     },
     {
@@ -468,6 +664,17 @@
         "Obszar": "1x4 j. [metrów]",
         "Czas działania": "5+1/20 PER",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -485,6 +692,25 @@
         "Koszt": "3 Energii",
         "Zasięg": "10+1/10 SPT",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "SPT",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -503,6 +729,25 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "6+1/20 INT",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -521,6 +766,25 @@
         "Koszt": "4 Energii",
         "Zasięg": "10+1/10 PER",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -539,6 +803,16 @@
         "Koszt": "6 Energii + 3 Energii za każdą turę podtrzymania",
         "Zasięg": "10+1/10 PER",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 10
+          }
+        }
       }
     },
     {
@@ -555,6 +829,21 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "5 Energii",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        },
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -572,6 +861,11 @@
         "Koszt": "ustawia Energię na 0 na cały czas rzucania zdolności, 2 Punkty Przygotowania",
         "Zasięg": "10 km",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "minutes": 30
+        }
       }
     },
     {
@@ -604,6 +898,17 @@
         "Czas działania": "3 tury",
         "Koszt": "3 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -624,6 +929,17 @@
         "Czas rzucania": "darmowe",
         "Koszt": "3 Energii",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -646,6 +962,17 @@
         "Czas działania": "3 tury",
         "Koszt": "5 Energii",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -684,6 +1011,17 @@
         "Zasięg": "10+1/20 PER Zasięg odbicia: 5+1/20 PER",
         "Zasięg odbicia": "5+1/20 PER",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -707,6 +1045,25 @@
         "Szansa": "UM – 10",
         "Efekt": "Wszyscy pobliscy sojusznicy [[rozbłysk|keyword:rozblysk]] otrzymują efekt zdolności „Furia Wichru”, przez cały okres działania totemu.",
         "Czas działania": "2 Tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -726,6 +1083,11 @@
         "Typ": "stan",
         "Czas rzucania": "0,5 tury",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -775,7 +1137,21 @@
       "puCost": 0,
       "requirements": [
         "INT >= 35"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "ability:ogien:pocisk_ognia",
@@ -793,6 +1169,25 @@
         "Koszt": "3 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -810,6 +1205,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "2 Energii",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -828,6 +1234,17 @@
         "Koszt": "2 Energii",
         "Czas działania": "3+1/20 SPT tur",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -859,6 +1276,20 @@
         "Zasięg totemu": "6+1/20 PER",
         "Obrażenia": "1d6+1/10 INT [Ogień, typ: [[pocisk|keyword:pocisk]]] Szansa na trafienie: 55%",
         "Szansa na trafienie": "55%"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -877,6 +1308,15 @@
         "Koszt": "brak",
         "Zasięg": "1,5 j.",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [],
+        "range": {
+          "base": 1.5
+        },
+        "castTime": {
+          "minutes": 10
+        }
       }
     },
     {
@@ -895,6 +1335,25 @@
         "Koszt": "6 Energii",
         "Zasięg": "3+1/20 PER",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 3,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -913,6 +1372,25 @@
         "Koszt": "10 Energii",
         "Zasięg": "5+1/20 PER",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "range": {
+          "base": 5,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -931,6 +1409,25 @@
         "Koszt": "4 Energii",
         "Zasięg": "8+1/20 PER",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -949,6 +1446,16 @@
         "Koszt": "4 Energii / 4 Energii",
         "Zasięg": "6+1/20 PER",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        }
       }
     },
     {
@@ -996,6 +1503,29 @@
         "Zasięg": "10+1/20 PER",
         "Koszt": "5 Energii",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 5,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1015,6 +1545,11 @@
         "Typ": "stan",
         "Czas rzucania": "0,5 tury",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1036,6 +1571,21 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "5 Energii",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        },
+        "cooldown": {
+          "every": 3,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1109,7 +1659,21 @@
       "puCost": 0,
       "requirements": [
         "umiejętność bitewna Wyczucie Aury (2)"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "ability:ziemia:szarza_duchow_ziemi",
@@ -1127,6 +1691,19 @@
         "Zasięg": "5+1/20 PER",
         "Koszt": "3 Energia",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "range": {
+          "base": 5,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1145,6 +1722,17 @@
         "Koszt": "2 Energii",
         "Czas działania": "3+1/20 SPT tur",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1163,6 +1751,25 @@
         "Zasięg": "10+1/20 PER",
         "Koszt": "2 Energii",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1191,6 +1798,15 @@
         "Koszt": "brak",
         "Zasięg": "1,5 j.",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [],
+        "range": {
+          "base": 1.5
+        },
+        "castTime": {
+          "minutes": 10
+        }
       }
     },
     {
@@ -1209,6 +1825,25 @@
         "Zasięg": "5+1/20 PER",
         "Koszt": "2 Energii",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 5,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1228,6 +1863,20 @@
         "Szansa": "UM + 15",
         "Efekt": "Wszyscy wrogowie stojący na obszarze rozbłysku wokół totemu otrzymują (2+1/20 INT) punkty [[prawdziwych|keyword:prawdziwe]] obrażeń na koniec tury Szamana i są spowolnieni (3,1).",
         "Czas działania": "3 Tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1256,6 +1905,25 @@
         "Zasięg": "5+1/20 PER",
         "Koszt": "3 Energii",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 5,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1274,6 +1942,25 @@
         "Zasięg": "8+1/20 PER",
         "Koszt": "4 Energii",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1318,6 +2005,11 @@
         "Typ": "stan",
         "Czas rzucania": "0,5 tury",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1340,6 +2032,25 @@
         "Koszt": "10 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM – 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 10
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1362,6 +2073,25 @@
         "Koszt": "8 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM – 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 8
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1412,6 +2142,29 @@
         "Koszt": "6 Energii",
         "Zasięg": "6 + 1/20 INT",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        },
+        "cooldown": {
+          "every": 4,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1434,6 +2187,25 @@
         "Koszt": "4 Energii",
         "Zasięg": "6+1/20 PER j.",
         "Szansa": "UM – 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1484,7 +2256,21 @@
       "puCost": 0,
       "requirements": [
         "SPT >= 35"
-      ]
+      ],
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10
+        },
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "ability:woda:pocisk_wody",
@@ -1502,6 +2288,25 @@
         "Koszt": "1 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM + 15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1518,6 +2323,11 @@
         "Czas rzucania": "10 minut",
         "Koszt": "wstrzymuje bazową regenerację energii na czas rzucania zdolności",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "minutes": 10
+        }
       }
     },
     {
@@ -1535,6 +2345,17 @@
         "Koszt": "2 Energii",
         "Czas działania": "3+1/20 SPT tur",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1555,6 +2376,25 @@
         "Efekt": "Na koniec tury Szamana, totem może przywrócić (wybranemu) rannemu celowi 3+1/20 INT punkty Życia. Szansa na uzdrowienie: 67 %",
         "Szansa na uzdrowienie": "67 %",
         "Czas działania": "3 Tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1573,6 +2413,15 @@
         "Koszt": "brak",
         "Zasięg": "1,5 j.",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [],
+        "range": {
+          "base": 1.5
+        },
+        "castTime": {
+          "minutes": 10
+        }
       }
     },
     {
@@ -1591,6 +2440,25 @@
         "Czas rzucania": "1 tura",
         "Zasięg": "10+1/20 INT",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1612,7 +2480,20 @@
       },
       "requirements": [
         "umiejętność podstawowa Pływanie (3), SPT >= 30"
-      ]
+      ],
+      "mechanics": {
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
+      }
     },
     {
       "id": "ability:woda:lawina",
@@ -1630,6 +2511,25 @@
         "Koszt": "5 Energii",
         "Zasięg": "10+1/20 PER",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1657,6 +2557,29 @@
         "Czas rzucania": "1 tura",
         "Zasięg": "10+1/20 INT",
         "Szansa": "UM – 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          },
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1675,6 +2598,25 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "8+1/20 INT",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 8,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1692,6 +2634,29 @@
         "Czas rzucania": "darmowe",
         "Zasięg": "6+1/20 INT",
         "Szansa": "UM + 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 6,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 1,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1710,6 +2675,25 @@
         "Koszt": "8 Energii",
         "Zasięg": "10+1/10 PER",
         "Szansa": "UM - 5"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 8
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 10
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1731,6 +2715,25 @@
         "Koszt": "7 Energii",
         "Zasięg": "10+1/20 INT",
         "Szansa": "UM + 10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 7
+          }
+        ],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "INT",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1779,6 +2782,20 @@
         "Szansa": "UM",
         "Efekt": "Na koniec tury Szamana, totem przywraca wszystkim pobliskim (2,5 j.) istotom 1 punkt Energii.",
         "Czas działania": "3 Tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1818,6 +2835,20 @@
         "Szansa": "UM",
         "Efekt": "Na koniec tury Szamana, totem przywraca wszystkim pobliskim ([[rozbłysk|keyword:rozblysk]]) sojusznikom 1d4+1/20 INT punktów Życia.",
         "Czas działania": "3 Tury"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 5
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1837,6 +2868,11 @@
         "Typ": "stan",
         "Czas rzucania": "0,5 tury",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1857,6 +2893,17 @@
         "Koszt": "2 Energii",
         "Czas rzucania": "darmowe",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1879,6 +2926,20 @@
         "Koszt": "2 Punkty Przygotowania",
         "Zasięg": "2 j.",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "preparation",
+            "amount": 2
+          }
+        ],
+        "range": {
+          "base": 2
+        },
+        "castTime": {
+          "minutes": 30
+        }
       }
     },
     {
@@ -1902,6 +2963,21 @@
         "Czas rzucania": "1 tura",
         "Zasięg": "8+1/20 INT (do środka obszaru 3x1 Wodospadu)",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 9
+          },
+          {
+            "resource": "stamina",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -1926,6 +3002,17 @@
         "Obrażenia": "1d4 + liczba stopni porażki w teście na „Pływanie” [[prawdziwe|keyword:prawdziwe]] Życie Hydrosfery: 5+1/5 SPT",
         "Życie Hydrosfery": "5+1/5 SPT",
         "Szansa": "UM\n\nTALENTY SZAMANA"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1954,6 +3041,24 @@
         "Koszt": "brak.",
         "Zasięg": "10+1/20 PER.",
         "Szansa": "pewna."
+      },
+      "mechanics": {
+        "cost": [],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 10,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1972,6 +3077,24 @@
         "Koszt": "brak.",
         "Zasięg": "10+1/20 PER.",
         "Szansa": "pewna"
+      },
+      "mechanics": {
+        "cost": [],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 10,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -1990,6 +3113,24 @@
         "Koszt": "brak.",
         "Zasięg": "10+1/20 PER.",
         "Szansa": "pewna."
+      },
+      "mechanics": {
+        "cost": [],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 10,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -2008,6 +3149,24 @@
         "Koszt": "brak.",
         "Zasięg": "10+1/20 PER.",
         "Szansa": "pewna."
+      },
+      "mechanics": {
+        "cost": [],
+        "range": {
+          "base": 10,
+          "scale": {
+            "characteristic": "PER",
+            "add": 1,
+            "per": 20
+          }
+        },
+        "castTime": {
+          "free": true
+        },
+        "cooldown": {
+          "every": 10,
+          "unit": "turn"
+        }
       }
     },
     {
@@ -2100,6 +3259,17 @@
         "Czas rzucania": "0,5 tury.",
         "Koszt": "2 Energii.",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -2127,6 +3297,17 @@
         "Czas rzucania": "1 tura.",
         "Koszt": "2 Energii.",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 2
+          }
+        ],
+        "castTime": {
+          "turns": 1
+        }
       }
     },
     {
@@ -2176,6 +3357,17 @@
         "Koszt": "6 Energii.",
         "Czas rzucania": "0,5 tury.",
         "Szansa": "UM"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 6
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -2226,6 +3418,14 @@
         "Czas rzucania": "0,5 tury",
         "Zasięg": "6 j.",
         "Szansa": "pewne"
+      },
+      "mechanics": {
+        "range": {
+          "base": 6
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     }
   ]

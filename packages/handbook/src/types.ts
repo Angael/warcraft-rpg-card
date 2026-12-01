@@ -106,6 +106,53 @@ export interface HandbookEntryBase {
   puCost?: number;
 }
 
+/** Pool an ability cost is paid from. Ids are engine-facing English, stable once published. */
+export type ResourceId =
+  | "energy"
+  | "rage"
+  | "stamina"
+  | "health"
+  | "preparation"
+  | "triumph"
+  | "runicPower"
+  | "vengeance"
+  | "scrap"
+  | "soulShard"
+  | "comboPoints";
+
+export type Characteristic = "STR" | "AGY" | "INT" | "SPT" | "CHA" | "PER";
+export type TimeUnit = "turn" | "minute" | "hour" | "day";
+
+export interface ResourceCost {
+  resource: ResourceId;
+  amount: number;
+}
+
+/** "Można użyć raz na 4 tury" → { every: 4, unit: "turn" }. */
+export interface Cooldown {
+  every: number;
+  unit: TimeUnit;
+}
+
+export type CastTime = { free: true } | { turns: number } | { minutes: number };
+
+/**
+ * Engine-readable copy of an ability's cost, range, cast time and cooldown. Generated from `fields`
+ * and `text` by scripts/fill-mechanics.ts (parser: src/mechanics.ts); the validator fails when it
+ * drifts. A key is omitted when its source value doesn't fit the parser — the text stays the truth.
+ */
+export interface AbilityMechanics {
+  /** [] = free ("brak", "darmowe"). */
+  cost?: ResourceCost[];
+  /** Units (j.). With `scale`: base + add per full `per` points of the characteristic. */
+  range?: {
+    base: number;
+    scale?: { characteristic: Characteristic; add: number; per: number };
+  };
+  castTime?: CastTime;
+  cooldown?: Cooldown;
+}
+
 /** "Label: value" lines from an entry, verbatim (e.g. { "Typ": "natychmiastowe", "Zasięg": "10" }). */
 export type LabeledFields = Record<string, string>;
 
@@ -156,6 +203,7 @@ export interface PathOptionEntry extends HandbookEntryBase {
   activation?: string;
   /** "Label: value" facts when the option is itself an active ability (Typ, Koszt, Szansa, ...). */
   fields?: LabeledFields;
+  mechanics?: AbilityMechanics;
 }
 
 export interface SkillEntry extends HandbookEntryBase {
@@ -183,6 +231,7 @@ export interface AbilityEntry extends HandbookEntryBase {
   activation?: string;
   /** "Label: value" lines (Typ, Czas rzucania, Wartość, Koszt, Zasięg, Szansa, Czas trwania, Odnowienie...). */
   fields?: LabeledFields;
+  mechanics?: AbilityMechanics;
 }
 
 export interface TalentTierEntry extends HandbookEntryBase {
@@ -199,6 +248,7 @@ export interface TalentEntry extends HandbookEntryBase {
   activation?: string;
   /** "Label: value" facts when the talent is an active ability (e.g. "[Typ: strzał; Koszt: 3 Energii]"). */
   fields?: LabeledFields;
+  mechanics?: AbilityMechanics;
 }
 
 export interface CreatureEntry extends HandbookEntryBase {

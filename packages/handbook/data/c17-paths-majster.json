@@ -767,6 +767,24 @@
         "Koszt": "4 Energii, 1 Złom",
         "Szansa": "Majsterkowanie + 15",
         "Czas działania": "5 tur"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          },
+          {
+            "resource": "scrap",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -858,7 +876,13 @@
       "parentId": "pathLevel:majster:inzynieria_draenei:18",
       "text": "postać zapewnia sojusznikom (posiadającym choć 1 element pancerza zaklęty przez Majstra) w zasięgu 10 j. bonus +1/15 SPT do otrzymywanego leczenia i osłon, a także +1 do zadawanych obrażeń. Efekt trwa do początku kolejnej tury Majstra. Jest to akcja darmowa, pewna, której można użyć raz na minutę.",
       "classPathId": "classPath:majster:inzynieria_draenei",
-      "level": 18
+      "level": 18,
+      "mechanics": {
+        "cooldown": {
+          "every": 1,
+          "unit": "minute"
+        }
+      }
     },
     {
       "id": "pathLevel:majster:inzynieria_draenei:22",
@@ -1291,6 +1315,17 @@
         "Czas rzucania": "0,5 tury",
         "Koszt": "3 Energii",
         "Typ": "przywołanie"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1473,6 +1508,17 @@
         "Czas rzucania": "0,5 tury",
         "Szansa": "INT+25",
         "Koszt": "3 Energii"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 3
+          }
+        ],
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1658,6 +1704,20 @@
         "Koszt": "4 Energii",
         "Zasięg": "3 j.",
         "Szansa": "UM+10"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "energy",
+            "amount": 4
+          }
+        ],
+        "range": {
+          "base": 3
+        },
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1738,6 +1798,17 @@
         "Czas rzucania": "darmowe",
         "Koszt": "6 Życia",
         "Szansa": "UM+15"
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "health",
+            "amount": 6
+          }
+        ],
+        "castTime": {
+          "free": true
+        }
       }
     },
     {
@@ -1832,6 +1903,11 @@
         "Typ": "inne",
         "Czas rzucania": "0,5 tury",
         "Szansa": "Majsterkowanie + 5"
+      },
+      "mechanics": {
+        "castTime": {
+          "turns": 0.5
+        }
       }
     },
     {
@@ -1889,6 +1965,21 @@
         "Szansa": "\"Majsterkowanie\"",
         "Koszt": "1 Złomu, 1 Punkt Przygotowania",
         "Zasięg": "5 j."
+      },
+      "mechanics": {
+        "cost": [
+          {
+            "resource": "scrap",
+            "amount": 1
+          },
+          {
+            "resource": "preparation",
+            "amount": 1
+          }
+        ],
+        "range": {
+          "base": 5
+        }
       }
     },
     {
