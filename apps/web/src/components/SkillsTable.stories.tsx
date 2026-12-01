@@ -45,15 +45,3 @@ export const Dalinar: Story = {
     ),
   ],
 };
-
-/** A bought Parry level 1 that Wojownik's class grant now covers: 1 PU back. */
-export const WithRefund: Story = {
-  args: { categories: ["battle"] },
-  decorators: [
-    withCharacter(() => {
-      const character = createDefaultCharacter();
-      character.skills.parada = { rank: 3 };
-      return character;
-    }),
-  ],
-};
