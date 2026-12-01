@@ -393,6 +393,9 @@
           "every": 4,
           "unit": "turn"
         }
+      },
+      "mechanicsCurated": {
+        "cooldown": null
       }
     },
     {

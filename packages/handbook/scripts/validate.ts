@@ -309,7 +309,7 @@ function mechanicsShapeErrors(m: unknown): string[] {
   for (const k of Object.keys(o))
     if (!["cost", "range", "castTime", "cooldown"].includes(k))
       out.push(`unknown key ${k}`);
-  if ("cost" in o) {
+  if ("cost" in o && o.cost !== null) {
     const ok =
       Array.isArray(o.cost) &&
       o.cost.every(
@@ -318,18 +318,25 @@ function mechanicsShapeErrors(m: unknown): string[] {
       );
     if (!ok) out.push("cost must be [{ resource: ResourceId, amount }]");
   }
-  if ("range" in o) {
-    const r = o.range as { base?: unknown; scale?: Record<string, unknown> };
+  if ("range" in o && o.range !== null) {
+    const r = o.range as {
+      base?: unknown;
+      scale?: Record<string, unknown> | null;
+    };
+    const scale = r?.scale;
     const ok =
       isNum(r?.base) &&
-      (r.scale === undefined ||
-        (CHARACTERISTICS.includes(r.scale.characteristic as Characteristic) &&
-          isNum(r.scale.add) &&
-          Number.isInteger(r.scale.per)));
+      (scale === undefined ||
+        (!!scale &&
+          typeof scale === "object" &&
+          CHARACTERISTICS.includes(scale.characteristic as Characteristic) &&
+          isNum(scale.add) &&
+          Number.isInteger(scale.per) &&
+          (scale.per as number) > 0));
     if (!ok)
       out.push("range must be { base, scale?: { characteristic, add, per } }");
   }
-  if ("castTime" in o) {
+  if ("castTime" in o && o.castTime !== null) {
     const c = o.castTime as Record<string, unknown>;
     const keys = c && typeof c === "object" ? Object.keys(c) : [];
     const ok =
@@ -339,7 +346,7 @@ function mechanicsShapeErrors(m: unknown): string[] {
     if (!ok)
       out.push("castTime must be { free: true } | { turns } | { minutes }");
   }
-  if ("cooldown" in o) {
+  if ("cooldown" in o && o.cooldown !== null) {
     const c = o.cooldown as { every?: unknown; unit?: unknown };
     if (
       !(

@@ -52,7 +52,7 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
   or the limit sits in a clause about another ability (a modification; that belongs to `grants`).
   The validator fails when `mechanics` differs from the parser output. This proves reproducibility,
   not correctness.
-- `mechanicsCurated` (same shape) is **hand data** for values the parser leaves out or gets wrong.
+- `mechanicsCurated` (same shape) is **hand data** for values the parser leaves out or gets wrong; a key set to `null` removes a wrong generated key (e.g. a cooldown that belongs to a nested choice, like Murlok Wyrocznia's action under `ability:murloki:dlugim_marszem_zycie_jest`).
   It wins key by key over `mechanics` (`effectiveMechanics()` in `src/mechanics.ts`; engine code
   reads that, not `mechanics` directly), the fill script never writes it, and the validator checks
   only its shape (known keys, units, resource and characteristic ids).

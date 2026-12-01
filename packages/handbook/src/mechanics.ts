@@ -14,6 +14,7 @@ import type {
   CastTime,
   Characteristic,
   Cooldown,
+  CuratedMechanics,
   ResourceCost,
   ResourceId,
   TimeUnit,
@@ -175,8 +176,14 @@ export function deriveMechanics(e: {
 /** Generated values overlaid with curated ones, key by key. What the engine should read. */
 export function effectiveMechanics(e: {
   mechanics?: AbilityMechanics;
-  mechanicsCurated?: AbilityMechanics;
+  mechanicsCurated?: CuratedMechanics;
 }): AbilityMechanics | undefined {
   if (!e.mechanics && !e.mechanicsCurated) return undefined;
-  return { ...e.mechanics, ...e.mechanicsCurated };
+  const merged: Record<string, unknown> = {
+    ...e.mechanics,
+    ...e.mechanicsCurated,
+  };
+  for (const key of Object.keys(merged))
+    if (merged[key] === null) delete merged[key];
+  return Object.keys(merged).length ? (merged as AbilityMechanics) : undefined;
 }

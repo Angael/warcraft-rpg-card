@@ -94,3 +94,24 @@ test("STA scales range; curated mechanics win per key", () => {
     { castTime: { turns: 1 }, cooldown: { every: 1, unit: "turn" } },
   );
 });
+
+test("curated null removes a wrong generated key", () => {
+  // Długim marszem Życie jest: the 4-turn limit belongs to the Wyrocznia role's action, not the ability.
+  assert.deepEqual(
+    effectiveMechanics({
+      mechanics: {
+        castTime: { turns: 1 },
+        cooldown: { every: 4, unit: "turn" },
+      },
+      mechanicsCurated: { cooldown: null },
+    }),
+    { castTime: { turns: 1 } },
+  );
+  assert.equal(
+    effectiveMechanics({
+      mechanics: { cooldown: { every: 4, unit: "turn" } },
+      mechanicsCurated: { cooldown: null },
+    }),
+    undefined,
+  );
+});

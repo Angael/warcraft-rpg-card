@@ -158,7 +158,8 @@ export type CastTime = { free: true } | { turns: number } | { minutes: number };
  * Engine-readable cost, range, cast time and cooldown. As `mechanics` it is generated from `fields`
  * and `text` by scripts/fill-mechanics.ts (parser: src/mechanics.ts) and must equal the parser output;
  * a key is omitted when its source value doesn't fit the parser. As `mechanicsCurated` it is hand
- * data that wins per key over `mechanics` (see `effectiveMechanics`) and is never touched by the fill.
+ * data that wins per key over `mechanics` (see `effectiveMechanics`; `null` removes a key) and is never
+ * touched by the fill.
  */
 export interface AbilityMechanics {
   /** [] = free ("brak", "darmowe"). */
@@ -171,6 +172,11 @@ export interface AbilityMechanics {
   castTime?: CastTime;
   cooldown?: Cooldown;
 }
+
+/** Hand-curated overlay: a value wins over the generated key, `null` removes a wrong generated key. */
+export type CuratedMechanics = {
+  [K in keyof AbilityMechanics]?: AbilityMechanics[K] | null;
+};
 
 /** "Label: value" lines from an entry, verbatim (e.g. { "Typ": "natychmiastowe", "Zasięg": "10" }). */
 export type LabeledFields = Record<string, string>;
@@ -225,7 +231,7 @@ export interface PathOptionEntry extends HandbookEntryBase {
   /** Generated, see AbilityMechanics. */
   mechanics?: AbilityMechanics;
   /** Hand-curated, wins per key over `mechanics`. */
-  mechanicsCurated?: AbilityMechanics;
+  mechanicsCurated?: CuratedMechanics;
 }
 
 export interface SkillEntry extends HandbookEntryBase {
@@ -256,7 +262,7 @@ export interface AbilityEntry extends HandbookEntryBase {
   /** Generated, see AbilityMechanics. */
   mechanics?: AbilityMechanics;
   /** Hand-curated, wins per key over `mechanics`. */
-  mechanicsCurated?: AbilityMechanics;
+  mechanicsCurated?: CuratedMechanics;
   /**
    * Hand-curated minimum character level when `requirements` states one ("poziom 15"). The prose
    * requirement stays; `circle` is not a level.
@@ -281,7 +287,7 @@ export interface TalentEntry extends HandbookEntryBase {
   /** Generated, see AbilityMechanics. */
   mechanics?: AbilityMechanics;
   /** Hand-curated, wins per key over `mechanics`. */
-  mechanicsCurated?: AbilityMechanics;
+  mechanicsCurated?: CuratedMechanics;
 }
 
 export interface CreatureEntry extends HandbookEntryBase {
