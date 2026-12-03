@@ -5,6 +5,8 @@
  * level and the PU refund for bought levels that no longer count: covered by
  * a grant, or stranded above a gap (e.g. the grant under them was removed).
  * Stranded levels stay stored and count again once the gap is filled.
+ * Rank increases ("+1 level") are free levels that fill the lowest levels
+ * neither granted nor bought, so they never refund a purchase.
  * Use in: derive() (and through it shadow mode). The sheet, battle view and PU
  * spending read it through ./fromV1.ts (deriveFromV1 / useDerivedCharacter).
  * Keep out: collecting grants (derive.ts), reading v1 saves (inputs.ts), UI.
@@ -35,9 +37,13 @@ export interface DerivedSkill {
   /** Highest rank any grant gives. */
   grantedRank: number;
   grantedBy: SkillContribution[];
+  /** Rank increase grants (free levels per source). */
+  grantedIncreases: SkillContribution[];
+  /** Levels filled by rank increases (free, above the grants). */
+  freeLevels: number[];
   /** Bought levels that count (above the grants, without a gap below). */
   boughtLevels: number[];
-  /** Rank from grants and purchases only (what PU pricing uses). */
+  /** Rank from grants, free levels and purchases only (what PU pricing uses). */
   baseRank: number;
   /** Rank modifiers (permanent and temporary). */
   rankModifiers: SkillBreakdown;
@@ -60,6 +66,8 @@ export interface DerivedSkill {
 
 export interface SkillsInputs {
   grants: Record<SkillKey, SkillContribution[]>;
+  /** Free levels per source ("+1 level"), on top of grants and purchases. */
+  increases: Record<SkillKey, SkillContribution[]>;
   chanceGrants: Record<SkillKey, SkillBreakdown>;
   boughtLevels: Record<SkillKey, number[]>;
   modifiers: EngineModifier[];
@@ -101,12 +109,22 @@ const deriveSkill = (
   const bought = [...new Set(inputs.boughtLevels[reference.key] ?? [])].sort(
     (a, b) => a - b,
   );
+  const grantedIncreases = inputs.increases[reference.key] ?? [];
+  let free = grantedIncreases.reduce((total, part) => total + part.amount, 0);
   // Rank = highest level reached without a gap: grants cover 1..grantedRank,
-  // each bought level covers itself.
+  // each bought level covers itself, and each free level fills the lowest
+  // level that is still missing.
   const covered = new Set(bought);
+  const freeLevels: number[] = [];
   let baseRank = Math.min(grantedRank, maxRank(reference));
-  while (baseRank < maxRank(reference) && covered.has(baseRank + 1)) {
-    baseRank += 1;
+  while (baseRank < maxRank(reference)) {
+    const next = baseRank + 1;
+    if (!covered.has(next)) {
+      if (free <= 0) break;
+      free -= 1;
+      freeLevels.push(next);
+    }
+    baseRank = next;
   }
   const boughtLevels = bought.filter(
     (level) => level > grantedRank && level <= baseRank,
@@ -146,6 +164,8 @@ const deriveSkill = (
   return {
     grantedRank,
     grantedBy,
+    grantedIncreases,
+    freeLevels,
     boughtLevels,
     baseRank,
     rankModifiers,

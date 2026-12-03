@@ -100,7 +100,14 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
       grantedRank,
     );
     const chanceBonus = legacy.skillChanceBonusesByKey[reference.key] ?? 0;
-    check("skill_granted_rank", reference.key, grantedRank, next.grantedRank);
+    // v1 counts every unpaid level as granted; the engine splits them into
+    // grants and free levels (rank increases).
+    check(
+      "skill_granted_rank",
+      reference.key,
+      grantedRank,
+      next.grantedRank + next.freeLevels.length,
+    );
     check("skill_rank", reference.key, rank, next.rank);
     check(
       "skill_chance_bonus",

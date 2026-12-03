@@ -80,6 +80,28 @@ content stays verbatim from the PDF (`.pages/NNN.layout.txt` is the best source 
 - Tiers/sections of a path or advanced book hang under that path, not next to the class's own
   same-named ones (`struct-sibling-duplicate`).
 
+## Grants (engine rule data)
+What a race, origin, class, path option, talent or ability gives a character lives in
+`packages/handbook/grants.json`, keyed by entry id (types and semantics: `src/grants.ts`). It is
+**hand data**: `text` stays verbatim, and the engine reads the grants, never the prose. It is a
+separate file so the character sheet can import it eagerly while the ~3 MB entry data stays lazy.
+- Only skill grants exist so far: `skillRank` ("Atletyka (1 i 2)" → rank 2; "(2, 3, 4)" → 4) and
+  `skillRankIncrease` ("+1 poziom umiejętności „Majsterkowanie”", "Podnosi „X” na poziom wyżej",
+  "Magia w Żyłach": one level above what the character has). Other effects stay in `text` until
+  their engine area lands, so a missing kind is not a claim that the entry gives nothing else.
+- `choice` holds "X lub Y" picks: `{ kind: "choice", id, options: [{ id, grants }] }`, ids are slugs,
+  an option's `grants` may be `[]` (its effects are other kinds), no nested choices. The pick is
+  saved under `<entryId>/<choice id>` (`choiceKey()`).
+- Combining: grants are derived from the choices the character has now, never applied or undone.
+  `skillRank` sources don't add up (the highest wins); `skillRankIncrease` levels add up and fill
+  the lowest levels that are neither granted nor bought (so they never refund a bought level and
+  may pass the purchase cap).
+- The validator (`scripts/grant-checks.ts`) requires the entry's `text`/`fields`/`quest` to state
+  each `skillRank` ("Name (rank)", inflections and handbook typos allowed) and to name the skill of
+  each `skillRankIncrease`. Every skill rank mention in a grantable entry must be curated or listed
+  in `notGrants` with a reason (a requirement, an enemy's or a summon's rank), so a new or edited
+  entry can't silently drop a grant. Requirements (`requirements`) are never read as grants.
+
 ## Entry links in text
 The wiki auto-links a name in „quotes” that exactly matches an entry, plus the first mention of each
 `refs` id. Anything else (inflected forms, unquoted words, a different target) needs manual markup:

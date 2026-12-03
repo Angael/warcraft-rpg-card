@@ -42,6 +42,7 @@ import {
   normalizeAndReconcileCharacter,
   parseStoredCharacter,
 } from "../character/persistence";
+import { inputsFromV1Character } from "./inputs";
 import { type ShadowMismatch, compareWithLegacy } from "./shadow";
 import {
   MAX_SHADOW_EVENTS_PER_SESSION,
@@ -252,6 +253,54 @@ describe("engine shadow mode (#35)", () => {
       },
     });
     expect(compareWithLegacy(character).mismatches).toEqual([]);
+  });
+
+  it("translates the v1 advanced skill package into the handbook class choice", () => {
+    const character = create({
+      raceId: RACE_ID.draenei,
+      originId: ORIGIN_ID.draenei__draenei_z_exodaru,
+      classId: CLASS_ID.lowca,
+      pathId: CLASS_PATH_ID.lowca_wladca_bestii,
+      chosenAbilityId: "school:strzelectwo:duchowy_strzal",
+      advancedChoiceIdx: 1,
+    });
+    expect(inputsFromV1Character(character).inputs.grantChoices).toEqual({
+      "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+    });
+    const result = compareWithLegacy(character);
+    expect(result.mismatches).toEqual([]);
+    expect(result.derived.skills.mbs.grantedRank).toBe(2);
+  });
+
+  it("matches a talent that raises ranks by one level", () => {
+    const character = pickTalent(
+      create({
+        raceId: RACE_ID.draenei,
+        originId: ORIGIN_ID.draenei__draenei_z_exodaru,
+        classId: CLASS_ID.lotr,
+        pathId: CLASS_PATH_ID.lotr_truciciel,
+      }),
+      5,
+      "treningi_sprawnosciowe",
+    );
+    const result = compareWithLegacy(character);
+    expect(result.mismatches).toEqual([]);
+    expect(result.derived.skills.atletyka.freeLevels).toEqual([1]);
+  });
+
+  it("reports where the handbook grants differ from v1 rule data", () => {
+    const character = create({
+      raceId: RACE_ID.murloki,
+      originId: "",
+      classId: CLASS_ID.druid,
+      pathId: CLASS_PATH_ID.druid_druid_kla,
+    });
+    expect(compareWithLegacy(character).mismatches).toEqual(
+      expect.arrayContaining([
+        { area: "skill_granted_rank", id: "plywanie", old: "0", new: "3" },
+        { area: "skill_rank", id: "plywanie", old: "0", new: "3" },
+      ]),
+    );
   });
 
   it("resolves 'ability or PU when already owned' both ways", () => {

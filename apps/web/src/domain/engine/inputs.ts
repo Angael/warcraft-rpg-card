@@ -6,8 +6,9 @@
  * the choices, translates v1's label-keyed creation picks to ids, and ignores
  * everything v1 stores as a result (maxima, granted flags). The ledger is
  * read to split v1 skill ranks, characteristic/chance/resource bonuses into
- * bought levels and hand-edit modifiers, and (v1 stop-gap, until skill grants
- * are rebuilt from choices) passed through as the skill rank grants.
+ * bought levels and hand-edit modifiers, and (v1 stop-gap, until the sheet
+ * switches to the handbook skill grants) passed through as the skill rank
+ * grants.
  * Use in: derive() callers, the shadow comparison, the future save migrator.
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
@@ -31,6 +32,9 @@ import {
   isRaceId,
 } from "@/types/enums";
 import type { GrantLedger, SkillKey } from "@/types/grants/unified";
+import { choiceKey } from "@wrpg/handbook";
+import { handbookChoiceOptions, skillKeyOf } from "./handbookGrants";
+import { mapV1Id } from "./idMap/idMap";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -103,9 +107,12 @@ export interface EngineInputs {
     chosenStat?: Characteristic;
     /** Ability id from the class starter choice group. */
     chosenAbilityId?: string;
-    /** Skill keys of the picked advanced skill package (identifies the package). */
-    advancedSkillPackage?: SkillKey[];
   };
+  /**
+   * Picks inside handbook grant choices: option id by `choiceKey(entryId,
+   * choiceId)`, e.g. `{ "class:lowca/advanced_skill": "mistrzostwo_broni_bialej" }`.
+   */
+  grantChoices: Record<string, string>;
   pathDecisions: EnginePathDecisionInput[];
   talentDecisions: EngineTalentDecisionInput[];
   completedAlchemyQuestIds: string[];
@@ -147,6 +154,34 @@ const v1SkillPackageLabel = (skills: { skillKey: string; rank: number }[]) =>
   skills
     .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
     .join(", ");
+
+const sameSkillSet = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((key) => b.includes(key));
+
+// v1 identifies the advanced skill package by its rendered label; the handbook
+// class choice identifies it by option id. Both name the same skills.
+const ADVANCED_SKILL_CHOICE = "advanced_skill";
+const advancedSkillPick = (
+  classId: ClassId,
+  label: string,
+): { key: string; optionId: string } | undefined => {
+  const classData = getClassStartingData(classId);
+  const v1Package = classData?.advancedSkillChoice?.options.find(
+    (option) => v1SkillPackageLabel(option) === label,
+  );
+  const entryId = mapV1Id("classes", classId);
+  if (!v1Package || !entryId) return undefined;
+  const option = handbookChoiceOptions(entryId, ADVANCED_SKILL_CHOICE)?.find(
+    (candidate) =>
+      sameSkillSet(
+        candidate.grants.map((grant) => skillKeyOf(grant.skillId) ?? ""),
+        v1Package.map((grant) => grant.skillKey),
+      ),
+  );
+  return option
+    ? { key: choiceKey(entryId, ADVANCED_SKILL_CHOICE), optionId: option.id }
+    : undefined;
+};
 
 const sumValues = (values: Record<string, number> | undefined) =>
   Object.values(values ?? {}).reduce((total, value) => total + value, 0);
@@ -282,17 +317,11 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     );
     if (!chosenAbilityId) note("chosenAbility", choices.chosenAbility);
   }
-  let advancedSkillPackage: SkillKey[] | undefined;
+  const grantChoices: Record<string, string> = {};
   if (choices.advancedSkillPackage) {
-    advancedSkillPackage = classData?.advancedSkillChoice?.options
-      .find(
-        (option) =>
-          v1SkillPackageLabel(option) === choices.advancedSkillPackage,
-      )
-      ?.map((grant) => grant.skillKey);
-    if (!advancedSkillPackage) {
-      note("advancedSkillPackage", choices.advancedSkillPackage);
-    }
+    const pick = advancedSkillPick(classId, choices.advancedSkillPackage);
+    if (pick) grantChoices[pick.key] = pick.optionId;
+    else note("advancedSkillPackage", choices.advancedSkillPackage);
   }
 
   const pathDecisions: EnginePathDecisionInput[] = [];
@@ -347,8 +376,8 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
           ? choices.chosenStat
           : undefined,
       chosenAbilityId,
-      advancedSkillPackage,
     },
+    grantChoices,
     pathDecisions,
     talentDecisions,
     completedAlchemyQuestIds: [...character.alchemy.completedQuestIds],

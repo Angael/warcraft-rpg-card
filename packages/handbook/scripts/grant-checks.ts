@@ -1,0 +1,360 @@
+/**
+ * Why: checks ../grants.json against the handbook entries: shape and ids, that every curated
+ * skill grant is stated in its entry's text (source check), and that every skill rank mention in
+ * an entry that can grant something is either curated or explained in `notGrants` (completeness).
+ * Pure, so validate.ts (CLI) and grant-checks.test.ts (fixtures + real data) share one rule set.
+ * Use in: packages/handbook/scripts only. Keep out: file IO.
+ * Limits: mentions are found as "Name (N)", "Name (1 i 2)", "Name (1) i (2)", skill links before
+ * "(N)", and quoted names in a "+N poziom" / "poziom wyżej" sentence. A grant worded any other way
+ * is not detected, so its absence is not reported. The source check proves the number is in the
+ * text next to the skill, not that the sentence grants it (a requirement reads the same); that
+ * judgement is the curator's, recorded per entry in `notGrants`.
+ */
+import {
+  GRANT_ENTRY_KINDS,
+  type Grant,
+  type GrantChoiceOption,
+} from "../src/grants.ts";
+import { stripLinks } from "../src/links.ts";
+import type { HandbookEntry, SkillEntry } from "../src/types.ts";
+
+export interface SkillMention {
+  skillId: string;
+  /** Rank stated next to the name; undefined for a "+N poziom" / "poziom wyżej" increase. */
+  rank?: number;
+}
+
+export interface SkillIndex {
+  maxRank: Map<string, number>;
+  /** Skill id → normalized words of its name. */
+  words: Map<string, string[]>;
+}
+
+const SLUG_MAP: Record<string, string> = {
+  ą: "a",
+  ć: "c",
+  ę: "e",
+  ł: "l",
+  ń: "n",
+  ó: "o",
+  ś: "s",
+  ź: "z",
+  ż: "z",
+};
+
+// Normalized words of 3+ letters ("Sztukę Przetrwania" → ["sztuke", "przetrwania"]).
+const wordsOf = (name: string): string[] =>
+  name
+    .toLowerCase()
+    .replace(/[ąćęłńóśźż]/g, (ch) => SLUG_MAP[ch] ?? ch)
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length >= 3);
+
+// At most one inserted, removed or replaced letter (handbook typos: "Koncentacja", "Zastraszenie").
+const oneEditApart = (a: string, b: string) => {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i += 1;
+  return (
+    a.slice(i + 1) === b.slice(i + 1) ||
+    a.slice(i) === b.slice(i + 1) ||
+    a.slice(i + 1) === b.slice(i)
+  );
+};
+
+// Same word up to an inflected ending ("koncentracje" ~ "koncentracja", "sztuke" ~ "sztuka") or a
+// one-letter typo, but not merely the same start ("przeszycie" ≁ "przeszukiwanie").
+const sameWord = (a: string, b: string) => {
+  const shorter = Math.min(a.length, b.length);
+  let common = 0;
+  while (common < shorter && a[common] === b[common]) common += 1;
+  return (
+    common >= Math.max(Math.min(5, shorter), shorter - 3) ||
+    (shorter >= 6 && oneEditApart(a, b))
+  );
+};
+
+/** Handbook abbreviations used instead of the skill name. */
+const ABBREVIATIONS: Record<string, string> = {
+  MBB: "skill:mistrzostwo_broni_bialej",
+  MBS: "skill:mistrzostwo_broni_strzeleckiej",
+  SM: "skill:sztuka_magiczna",
+};
+
+export const skillIndex = (entries: Iterable<HandbookEntry>): SkillIndex => {
+  const maxRank = new Map<string, number>();
+  const words = new Map<string, string[]>();
+  for (const entry of entries) {
+    if (entry.kind !== "skill") continue;
+    const skill = entry as SkillEntry;
+    maxRank.set(skill.id, skill.ranks?.length ?? 0);
+    words.set(skill.id, wordsOf(skill.name));
+  }
+  return { maxRank, words };
+};
+
+/**
+ * Skill named at the end of `name`: the longest run of trailing words that equals the start of
+ * exactly one skill name. "umiejętność Sztuka Przetrwania" → sztuka_przetrwania.
+ * Returns null when the words fit several skills equally well (e.g. "Sztuka").
+ */
+export const matchSkillName = (
+  name: string,
+  skills: SkillIndex,
+): string | null | undefined => {
+  const lastWord = name.trim().split(/\s+/).pop() ?? "";
+  if (ABBREVIATIONS[lastWord]) return ABBREVIATIONS[lastWord];
+  const words = wordsOf(name);
+  for (let size = Math.min(4, words.length); size >= 1; size -= 1) {
+    const window = words.slice(-size);
+    const found = [...skills.words].filter(
+      ([, skillWords]) =>
+        skillWords.length >= size &&
+        window.every((word, i) => sameWord(word, skillWords[i]!)),
+    );
+    if (found.length === 1) return found[0]![0];
+    if (found.length > 1) return null;
+  }
+  return undefined;
+};
+
+const RANK_GROUP = /\(\s*(\d+(?:\s*(?:i|,)\s*\d+)*)\s*\)(?:\s*i\s*\((\d+)\))?/g;
+const SKILL_LINK_WITH_RANK =
+  /\[\[[^|\]]+\|(skill:[a-z0-9_]+)\]\]”?\s*\(\s*(\d+(?:\s*(?:i|,)\s*\d+)*)\s*\)(?:\s*i\s*\((\d+)\))?/g;
+const INCREASE_SENTENCE = /poziom wyżej|\+\s*\d+\s+poziom/i;
+const NAME_DELIMITERS = /[„“"()\[\].:;,\n]/;
+
+const maxNumber = (...groups: (string | undefined)[]) =>
+  Math.max(
+    ...groups.flatMap((group) => (group?.match(/\d+/g) ?? []).map(Number)),
+  );
+
+/** Entry text a grant can be stated in (requirements never grant). */
+const grantText = (entry: HandbookEntry): string[] => {
+  const fields = (entry as { fields?: Record<string, string> }).fields ?? {};
+  return [
+    entry.text,
+    ...Object.values(fields),
+    entry.quest?.task ?? "",
+    entry.quest?.reward ?? "",
+  ].filter(Boolean);
+};
+
+export interface MentionScan {
+  mentions: SkillMention[];
+  /** Names before a rank that fit several skills. */
+  ambiguous: string[];
+}
+
+/** Skill rank mentions in an entry's text (see the file header for the forms read). */
+export const skillMentions = (
+  entry: HandbookEntry,
+  skills: SkillIndex,
+): MentionScan => {
+  const mentions: SkillMention[] = [];
+  const ambiguous: string[] = [];
+  for (const raw of grantText(entry)) {
+    // Linked skills name their id; take them first and blank them out.
+    const unlinked = raw.replace(
+      SKILL_LINK_WITH_RANK,
+      (_match, skillId: string, ranks: string, extra?: string) => {
+        if (skills.maxRank.has(skillId)) {
+          mentions.push({ skillId, rank: maxNumber(ranks, extra) });
+        }
+        return " ";
+      },
+    );
+    const text = stripLinks(unlinked);
+    for (const match of text.matchAll(RANK_GROUP)) {
+      const rank = maxNumber(match[1], match[2]);
+      if (!(rank > 0)) continue;
+      let before = text.slice(Math.max(0, match.index - 80), match.index);
+      before = before.trimEnd().replace(/”$/, "");
+      const cut = [...before].findLastIndex((ch) => NAME_DELIMITERS.test(ch));
+      const name = before.slice(cut + 1).trim();
+      if (!name) continue;
+      const skillId = matchSkillName(name, skills);
+      if (skillId) mentions.push({ skillId, rank });
+      else if (skillId === null) ambiguous.push(`${name} (${rank})`);
+    }
+    for (const sentence of text.split(/(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])|\n+/)) {
+      if (!INCREASE_SENTENCE.test(sentence)) continue;
+      for (const quoted of sentence.matchAll(/„([^„”]+)”/g)) {
+        const skillId = matchSkillName(quoted[1]!, skills);
+        if (skillId) mentions.push({ skillId });
+        else if (skillId === null) ambiguous.push(quoted[1]!);
+      }
+    }
+  }
+  return { mentions, ambiguous };
+};
+
+const SLUG = /^[a-z0-9_]+$/;
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+const positiveInt = (value: unknown): value is number =>
+  Number.isInteger(value) && (value as number) > 0;
+
+type SkillGrant = GrantChoiceOption["grants"][number];
+
+/** Every skill grant of an entry, choice options included. */
+const flatSkillGrants = (grants: Grant[]): SkillGrant[] =>
+  grants.flatMap((grant) =>
+    grant.kind === "choice"
+      ? grant.options.flatMap((option) => option.grants)
+      : [grant],
+  );
+
+const skillGrantIssues = (
+  grant: unknown,
+  skills: SkillIndex,
+  mentions: SkillMention[],
+): string[] => {
+  if (!isObject(grant)) return ["grant must be an object"];
+  const { kind, skillId } = grant;
+  if (kind !== "skillRank" && kind !== "skillRankIncrease")
+    return [`unknown grant kind ${String(kind)}`];
+  if (typeof skillId !== "string" || !skills.maxRank.has(skillId))
+    return [`${kind}: unknown skill ${String(skillId)}`];
+  const max = skills.maxRank.get(skillId)!;
+  if (kind === "skillRank") {
+    if (!positiveInt(grant.rank) || grant.rank > max)
+      return [`skillRank ${skillId}: rank must be 1..${max}`];
+    if (
+      !mentions.some(
+        (mention) => mention.skillId === skillId && mention.rank === grant.rank,
+      )
+    )
+      return [
+        `skillRank ${skillId} ${grant.rank}: text has no "${skillId} (${grant.rank})" mention`,
+      ];
+    return [];
+  }
+  if (!positiveInt(grant.levels) || grant.levels > max)
+    return [`skillRankIncrease ${skillId}: levels must be 1..${max}`];
+  if (!mentions.some((mention) => mention.skillId === skillId))
+    return [`skillRankIncrease ${skillId}: text does not mention the skill`];
+  return [];
+};
+
+const choiceIssues = (
+  grant: Record<string, unknown>,
+  skills: SkillIndex,
+  mentions: SkillMention[],
+): string[] => {
+  const issues: string[] = [];
+  if (typeof grant.id !== "string" || !SLUG.test(grant.id))
+    issues.push("choice: id must be a slug");
+  const options = grant.options;
+  if (!Array.isArray(options) || options.length < 2)
+    return [...issues, `choice ${String(grant.id)}: needs 2+ options`];
+  const optionIds = new Set<string>();
+  for (const option of options) {
+    if (!isObject(option) || typeof option.id !== "string") {
+      issues.push(`choice ${String(grant.id)}: option needs an id`);
+      continue;
+    }
+    if (!SLUG.test(option.id) || optionIds.has(option.id))
+      issues.push(
+        `choice ${String(grant.id)}: option id ${option.id} must be a unique slug`,
+      );
+    optionIds.add(option.id);
+    if (!Array.isArray(option.grants)) {
+      issues.push(
+        `choice ${String(grant.id)}/${option.id}: grants must be an array`,
+      );
+      continue;
+    }
+    for (const inner of option.grants)
+      for (const msg of skillGrantIssues(inner, skills, mentions))
+        issues.push(`choice ${String(grant.id)}/${option.id}: ${msg}`);
+  }
+  return issues;
+};
+
+/** Issues in grants.json (`data`) against the handbook entries. */
+export const grantIssues = (
+  data: unknown,
+  byId: Map<string, HandbookEntry>,
+): string[] => {
+  if (!isObject(data) || !isObject(data.grants) || !isObject(data.notGrants))
+    return ["grants.json needs `grants` and `notGrants` objects"];
+  const skills = skillIndex(byId.values());
+  const issues: string[] = [];
+  const grantsById = data.grants as Record<string, unknown>;
+  const notGrants = data.notGrants as Record<string, unknown>;
+
+  for (const [entryId, grants] of Object.entries(grantsById)) {
+    const at = `grants ${entryId}`;
+    const entry = byId.get(entryId);
+    if (!entry) {
+      issues.push(`${at}: entry not found`);
+      continue;
+    }
+    if (!GRANT_ENTRY_KINDS.includes(entry.kind)) {
+      issues.push(`${at}: ${entry.kind} entries can't grant`);
+      continue;
+    }
+    if (!Array.isArray(grants) || grants.length === 0) {
+      issues.push(`${at}: needs a non-empty array`);
+      continue;
+    }
+    const { mentions } = skillMentions(entry, skills);
+    const choiceIds = new Set<string>();
+    const skillIds = new Set<string>();
+    for (const grant of grants) {
+      if (isObject(grant) && grant.kind === "choice") {
+        if (choiceIds.has(String(grant.id)))
+          issues.push(`${at}: duplicate choice ${String(grant.id)}`);
+        choiceIds.add(String(grant.id));
+        for (const msg of choiceIssues(grant, skills, mentions))
+          issues.push(`${at}: ${msg}`);
+        continue;
+      }
+      for (const msg of skillGrantIssues(grant, skills, mentions))
+        issues.push(`${at}: ${msg}`);
+      if (isObject(grant)) {
+        const key = `${String(grant.kind)} ${String(grant.skillId)}`;
+        if (skillIds.has(key)) issues.push(`${at}: duplicate ${key}`);
+        skillIds.add(key);
+      }
+    }
+  }
+
+  for (const [entryId, reason] of Object.entries(notGrants)) {
+    const entry = byId.get(entryId);
+    if (!entry) issues.push(`notGrants ${entryId}: entry not found`);
+    else if (!GRANT_ENTRY_KINDS.includes(entry.kind))
+      issues.push(`notGrants ${entryId}: ${entry.kind} entries can't grant`);
+    if (typeof reason !== "string" || !reason.trim())
+      issues.push(`notGrants ${entryId}: needs a reason`);
+  }
+
+  // Completeness: every mentioned skill is granted by its entry or explained.
+  for (const entry of byId.values()) {
+    if (!GRANT_ENTRY_KINDS.includes(entry.kind)) continue;
+    const { mentions, ambiguous } = skillMentions(entry, skills);
+    for (const name of ambiguous)
+      issues.push(`${entry.id}: "${name}" fits several skills`);
+    const curated = Array.isArray(grantsById[entry.id])
+      ? flatSkillGrants(grantsById[entry.id] as Grant[])
+      : [];
+    const granted = new Set(curated.map((grant) => grant.skillId));
+    const missing = [
+      ...new Set(
+        mentions
+          .filter((mention) => !granted.has(mention.skillId))
+          .map((mention) => mention.skillId),
+      ),
+    ];
+    if (missing.length && !(entry.id in notGrants))
+      issues.push(
+        `${entry.id}: mentions ${missing.join(", ")} with a rank; add the grant or a notGrants reason`,
+      );
+    if (!missing.length && entry.id in notGrants)
+      issues.push(
+        `notGrants ${entry.id}: stale, every mentioned skill is granted`,
+      );
+  }
+  return issues;
+};

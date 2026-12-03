@@ -59,13 +59,85 @@ describe("derive (#35)", () => {
     const inputs = dalinarInputs();
     inputs.completedAlchemyQuestIds = ["quest:removed"];
     inputs.creation.chosenAbilityId = "school:removed:ability";
-    inputs.creation.advancedSkillPackage = ["removed-skill"];
+    inputs.grantChoices = { "class:wojownik/advanced_skill": "removed" };
     expect(derive(inputs).unresolvedChoices).toEqual(
       expect.arrayContaining([
         "alchemyQuest:quest:removed",
         "class:wojownik:chosenAbility:school:removed:ability",
-        "class:wojownik:advancedSkillPackage:removed-skill",
+        "handbook:class:wojownik/advanced_skill:removed",
       ]),
+    );
+  });
+});
+
+describe("skill grants from the handbook (#35 grants rebuilt from choices)", () => {
+  const fresh = (overrides: Partial<EngineInputs>): EngineInputs => ({
+    ...dalinarInputs(),
+    pathDecisions: [],
+    talentDecisions: [],
+    boughtAbilityIds: [],
+    boughtSkillLevels: {},
+    v1LedgerGrants: undefined,
+    ...overrides,
+  });
+
+  it("gives the class grants under the class source", () => {
+    const { skills } = derive(fresh({}));
+    expect(skills.atletyka.grantedBy).toEqual([
+      { sourceId: "class:wojownik", amount: 2 },
+    ]);
+    expect(skills.mbb.grantedRank).toBe(2);
+  });
+
+  it("gives a class choice's grants only once it is picked", () => {
+    const unpicked = derive(fresh({ classId: "lowca" }));
+    expect(unpicked.pendingChoices).toContain("class:lowca/advanced_skill");
+    expect(unpicked.skills.mbs.grantedRank).toBe(0);
+    const picked = derive(
+      fresh({
+        classId: "lowca",
+        grantChoices: {
+          "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+        },
+      }),
+    );
+    expect(picked.pendingChoices).not.toContain("class:lowca/advanced_skill");
+    expect(picked.skills.mbs.grantedBy).toEqual([
+      { sourceId: "class:lowca", amount: 2 },
+    ]);
+  });
+
+  it("gives the skill grants of owned abilities under the ability's id", () => {
+    const murlok = derive(fresh({ raceId: "murloki", originId: undefined }));
+    expect(murlok.skills.plywanie.grantedBy).toEqual([
+      { sourceId: "ability:murloki:jak_ryba_w_wodzie", amount: 3 },
+    ]);
+    const KRAINA_BOGOW =
+      "ability:plemiona_trolli_trolle_zandalari:kraina_bogow";
+    const zandalari = derive(
+      fresh({ raceId: "trolle_zandalari", originId: undefined }),
+    );
+    expect(zandalari.skills.mistycyzm.grantedBy).toEqual([
+      { sourceId: KRAINA_BOGOW, amount: 1 },
+    ]);
+    expect(zandalari.pendingChoices).toEqual([`${KRAINA_BOGOW}/loa`]);
+    const gonk = derive(
+      fresh({
+        raceId: "trolle_zandalari",
+        originId: undefined,
+        grantChoices: { [`${KRAINA_BOGOW}/loa`]: "gonk" },
+      }),
+    );
+    expect(gonk.skills["sztuka-przetrwania"].grantedBy).toEqual([
+      { sourceId: KRAINA_BOGOW, amount: 1 },
+    ]);
+  });
+
+  it("keeps the v1 ledger grants on the sheet path (stop-gap)", () => {
+    const inputs = dalinarInputs();
+    const ledger = derive(inputs).skills.atletyka.grantedBy;
+    expect(ledger.map((part) => part.sourceId)).toEqual(
+      Object.keys(inputs.v1LedgerGrants?.skillRankGrantsByKey.atletyka ?? {}),
     );
   });
 });

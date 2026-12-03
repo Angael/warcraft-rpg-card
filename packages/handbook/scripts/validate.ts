@@ -1,11 +1,13 @@
 /**
  * Validates extracted handbook chunks (packages/handbook/data/*.json).
  * Checks: JSON shape per kind, id format/uniqueness, references (including public illustrations),
- * page ranges, per-page text coverage against the source handbook (lossless extraction) and
- * per-entry source alignment (entry text must come from its own pages). Rules: ./entry-checks.ts.
+ * page ranges, per-page text coverage against the source handbook (lossless extraction),
+ * per-entry source alignment (entry text must come from its own pages) and the engine grants in
+ * ../grants.json. Rules: ./entry-checks.ts, ./grant-checks.ts.
  * Usage: node packages/handbook/scripts/validate.ts [chunkId ...]
  *   exit 1 on errors. Coverage below threshold is reported as an error per page.
- *   HANDBOOK_SOURCE / HANDBOOK_DATA override the source text and data dir (fixtures only).
+ *   HANDBOOK_SOURCE / HANDBOOK_DATA / HANDBOOK_GRANTS override the source text, data dir and
+ *   grants file (fixtures only; with HANDBOOK_DATA alone the grants check is skipped).
  * Limits: word/number coverage is a set comparison — it proves words exist somewhere on the page,
  * not their order, cell association or that the rule reads correctly. Warnings are a review queue.
  * `leftovers` are not published in the wiki, so they never count toward coverage.
@@ -36,6 +38,7 @@ import {
   splitSentenceNames,
   words,
 } from "./entry-checks.ts";
+import { grantIssues } from "./grant-checks.ts";
 
 const COVERAGE_MIN = 0.9;
 /** Legal notice pages, intentionally not extracted. */
@@ -88,6 +91,10 @@ const sourcePath =
   process.env.HANDBOOK_SOURCE ??
   path.join(root, "apps/web/public/warcraft-rpg-10.1.0.txt");
 const dataDir = process.env.HANDBOOK_DATA ?? path.join(pkg, "data");
+// Fixture data dirs have no grants file of their own unless HANDBOOK_GRANTS names one.
+const grantsPath =
+  process.env.HANDBOOK_GRANTS ??
+  (process.env.HANDBOOK_DATA ? undefined : path.join(pkg, "grants.json"));
 if (!existsSync(sourcePath)) {
   console.error(`error source handbook text not found: ${sourcePath}`);
   process.exit(1);
@@ -361,6 +368,14 @@ function mechanicsShapeErrors(m: unknown): string[] {
 
 for (const msg of siblingDuplicates(allEntries.map(({ e }) => e)))
   errors.push(msg);
+
+// Engine grants (grants.json) are checked against the whole handbook, so only on a full run.
+if (!only.size && grantsPath)
+  for (const msg of grantIssues(
+    JSON.parse(readFileSync(grantsPath, "utf8")),
+    byId,
+  ))
+    errors.push(`grants.json: ${msg}`);
 
 // Granularity: catch "page dump" extractions that pass coverage but don't split entries.
 const childCount = new Map<string, number>();

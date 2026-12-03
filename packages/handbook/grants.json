@@ -1,0 +1,1451 @@
+{
+  "$comment": "Engine rule data, hand-curated. Types and semantics: src/grants.ts; rules: FORMAT.md › Grants; checked by scripts/grant-checks.ts.",
+  "grants": {
+    "race:wysokie_elfy": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      }
+    ],
+    "race:taureni": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "race:trolle_mrocznej_wloczni": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:plywanie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zegluga_nawigacja",
+        "rank": 1
+      }
+    ],
+    "race:pandareni": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      }
+    ],
+    "race:tuskarrowie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:plywanie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zegluga_nawigacja",
+        "rank": 1
+      }
+    ],
+    "race:sethrakowie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:unik",
+        "rank": 1
+      }
+    ],
+    "race:mogu": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:atletyka",
+        "rank": 1
+      }
+    ],
+    "race:murloki": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:unik",
+        "rank": 1
+      }
+    ],
+    "race:saurokowie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:ukrycie",
+        "rank": 1
+      }
+    ],
+    "race:smoczy_sluzebnicy": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:atletyka",
+        "rank": 1
+      }
+    ],
+    "race:kolcobestie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "race:koboldy": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:spostrzegawczosc",
+        "rank": 1
+      }
+    ],
+    "race:eteryczni": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:targowanie",
+        "rank": 2
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      }
+    ],
+    "race:zarodnikowce": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przekonywanie_dyplomacja",
+        "rank": 1
+      }
+    ],
+    "race:niffeni": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "race:gobliny": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:targowanie",
+        "rank": 1
+      }
+    ],
+    "origin:ludzie:krolestwo_stormwind": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zbieranie_informacji",
+        "rank": 1
+      }
+    ],
+    "origin:ludzie:krolestwo_kultiras": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zegluga_nawigacja",
+        "rank": 1
+      }
+    ],
+    "origin:ludzie:upadle_krolestwa": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "origin:krasnoludy:klan_dzikiego_mlota": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:jezdziectwo",
+        "rank": 1
+      }
+    ],
+    "origin:krasnoludy:klan_czarnorytnych": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:majsterkowanie",
+        "rank": 1
+      }
+    ],
+    "origin:krasnoludy:klan_miedziobrodych": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:majsterkowanie",
+        "rank": 1
+      }
+    ],
+    "origin:gnomy:gnomy_gnomeregan": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      }
+    ],
+    "origin:gnomy:gnomy_mechagon": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:majsterkowanie",
+        "rank": 1
+      }
+    ],
+    "origin:krolestwo_gilneas:ludzie_z_gilneas": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      }
+    ],
+    "origin:krolestwo_gilneas:worgeni": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zastraszanie_przesluchiwanie",
+        "rank": 1
+      }
+    ],
+    "origin:draenei:draenei_z_exodaru": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      }
+    ],
+    "origin:draenei:armia_swiatlosci": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przekonywanie_dyplomacja",
+        "rank": 1
+      }
+    ],
+    "origin:draenei:zlamani": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:ukrycie",
+        "rank": 1
+      }
+    ],
+    "origin:nocne_elfy:kaldorei": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "origin:nocne_elfy:wysoko_urodzeni": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      }
+    ],
+    "origin:orkowie:orkowie_maghar": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "origin:orkowie:spaczeni_orkowie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zastraszanie_przesluchiwanie",
+        "rank": 1
+      }
+    ],
+    "origin:orkowie:orkowie_hordy": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:atletyka",
+        "rank": 1
+      }
+    ],
+    "origin:ogry:ogrzy_magowie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      }
+    ],
+    "origin:ogry:mok_nathal": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:ukrycie",
+        "rank": 1
+      }
+    ],
+    "origin:ogry:ogry_wojownicy": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 1
+      }
+    ],
+    "origin:plemiona_trolli:trolle_drakkari": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "origin:plemiona_trolli:trolle_amani": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:akrobatyka",
+        "rank": 1
+      }
+    ],
+    "origin:plemiona_trolli:trolle_gurubashi": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:atletyka",
+        "rank": 1
+      }
+    ],
+    "origin:plemiona_trolli:trolle_farraki": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przeszukiwanie",
+        "rank": 1
+      }
+    ],
+    "origin:nieumarli:porzuceni_umarle_elfy": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      }
+    ],
+    "origin:nieumarli:san_layn": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      }
+    ],
+    "origin:nieumarli:porzuceni_mieszkancy_lordaeronu": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zbieranie_informacji",
+        "rank": 1
+      }
+    ],
+    "origin:arakkoa:wysocy_arakkoa": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:spostrzegawczosc",
+        "rank": 1
+      }
+    ],
+    "origin:arakkoa:przeklety_arakkoa": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      }
+    ],
+    "origin:aqir:nerubianie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:spostrzegawczosc",
+        "rank": 1
+      }
+    ],
+    "origin:aqir:mantydzi": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      }
+    ],
+    "origin:nagi:syrena": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      }
+    ],
+    "origin:nagi:myrmidon": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:parada",
+        "rank": 1
+      }
+    ],
+    "origin:jinyu:ankoanie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 2
+      }
+    ],
+    "origin:jinyu:jinyu_z_pearlfin": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      }
+    ],
+    "origin:vrykule:klany_burzowych_szczytow": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      }
+    ],
+    "origin:vrykule:nadmorskie_klany": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zegluga_nawigacja",
+        "rank": 1
+      }
+    ],
+    "origin:vulpera:voldunai": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:targowanie",
+        "rank": 1
+      }
+    ],
+    "class:wojownik": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:atletyka",
+        "rank": 2
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zastraszanie_przesluchiwanie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:parada",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuki_walki",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_bialej",
+        "rank": 2
+      }
+    ],
+    "class:paladyn": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przekonywanie_dyplomacja",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:jezdziectwo",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:pierwsza_pomoc_medycyna",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:parada",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_bialej",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_magiczna",
+        "rank": 1
+      }
+    ],
+    "class:lowca": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 2
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:akrobatyka",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:pierwsza_pomoc_medycyna",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:plywanie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:unik",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:spostrzegawczosc",
+        "rank": 1
+      },
+      {
+        "kind": "choice",
+        "id": "advanced_skill",
+        "options": [
+          {
+            "id": "mistrzostwo_broni_bialej",
+            "grants": [
+              {
+                "kind": "skillRank",
+                "skillId": "skill:mistrzostwo_broni_bialej",
+                "rank": 2
+              }
+            ]
+          },
+          {
+            "id": "mistrzostwo_broni_strzeleckiej",
+            "grants": [
+              {
+                "kind": "skillRank",
+                "skillId": "skill:mistrzostwo_broni_strzeleckiej",
+                "rank": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "class:lotr": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przeszukiwanie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:otwieranie_zamkow",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:kuglarstwo",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:ukrycie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:spostrzegawczosc",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:unik",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:parada",
+        "rank": 1
+      },
+      {
+        "kind": "choice",
+        "id": "advanced_skill",
+        "options": [
+          {
+            "id": "mistrzostwo_broni_bialej",
+            "grants": [
+              {
+                "kind": "skillRank",
+                "skillId": "skill:mistrzostwo_broni_bialej",
+                "rank": 1
+              }
+            ]
+          },
+          {
+            "id": "mistrzostwo_broni_strzeleckiej",
+            "grants": [
+              {
+                "kind": "skillRank",
+                "skillId": "skill:mistrzostwo_broni_strzeleckiej",
+                "rank": 1
+              }
+            ]
+          },
+          {
+            "id": "sztuka_magiczna",
+            "grants": [
+              {
+                "kind": "skillRank",
+                "skillId": "skill:sztuka_magiczna",
+                "rank": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "class:kaplan": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przekonywanie_dyplomacja",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:pierwsza_pomoc_medycyna",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_magiczna",
+        "rank": 2
+      }
+    ],
+    "class:mnich": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:atletyka",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:pierwsza_pomoc_medycyna",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:akrobatyka",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuki_walki",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_bialej",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_magiczna",
+        "rank": 1
+      }
+    ],
+    "class:druid": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zastraszanie_przesluchiwanie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:ukrycie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:unik",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_bialej",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_magiczna",
+        "rank": 1
+      }
+    ],
+    "class:szaman": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:unik",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:parada",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_bialej",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_magiczna",
+        "rank": 1
+      }
+    ],
+    "class:czarnoksieznik": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:blefowanie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:ukrycie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_magiczna",
+        "rank": 2
+      }
+    ],
+    "class:mag": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przekonywanie_dyplomacja",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zbieranie_informacji",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_magiczna",
+        "rank": 2
+      }
+    ],
+    "class:majster": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:majsterkowanie",
+        "rank": 2
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_bialej",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_strzeleckiej",
+        "rank": 1
+      }
+    ],
+    "pathOption:wojownik:rycerz:1:giermek": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      }
+    ],
+    "pathOption:wojownik:gladiator:1:zawodowiec": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:parada",
+        "rank": 2
+      }
+    ],
+    "pathOption:wojownik:gladiator:1:niewolnik": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 2
+      }
+    ],
+    "pathOption:wojownik:gladiator:1:awanturnik": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuki_walki",
+        "rank": 2
+      }
+    ],
+    "pathOption:wojownik:pogromca:1:wilk_morski": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:plywanie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zegluga_nawigacja",
+        "rank": 1
+      }
+    ],
+    "pathOption:wojownik:pogromca:14:bez_litosci": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_strzeleckiej",
+        "rank": 3
+      }
+    ],
+    "pathOption:wojownik:dziki_barbarzynca:1:opt_3": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 2
+      }
+    ],
+    "pathOption:wojownik:piesniarz_bitewny:1:ciezka_muzyka_nie_pancerz": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:odgrywanie_wystepy",
+        "rank": 2
+      }
+    ],
+    "pathOption:wojownik:technologiczna_piechota:14:opt_2": [
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:majsterkowanie",
+        "levels": 1
+      }
+    ],
+    "pathOption:paladyn:lamacz_zaklec:1:lowca_magow": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 2
+      }
+    ],
+    "pathOption:lowca:wybraniec_dzikich_ostepow:1:opt_2": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:zegluga_nawigacja",
+        "rank": 2
+      }
+    ],
+    "pathOption:lowca:lowca_grubego_zwierza:1:mysliwy": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przeszukiwanie",
+        "rank": 1
+      }
+    ],
+    "pathOption:lowca:lowca_grubego_zwierza:1:poszukiwacz_przygod": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      }
+    ],
+    "pathOption:lowca:lowca_grubego_zwierza:1:pustelnik": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      }
+    ],
+    "pathOption:lowca:wladca_bestii:1:mysliwy": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przeszukiwanie",
+        "rank": 1
+      }
+    ],
+    "pathOption:lowca:wladca_bestii:1:poszukiwacz_przygod": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      }
+    ],
+    "pathOption:lowca:wladca_bestii:1:pustelnik": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      }
+    ],
+    "pathOption:lowca:wladca_bestii:3:adept_jezdziectwa": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:jezdziectwo",
+        "rank": 2
+      }
+    ],
+    "pathOption:lowca:jazda_partyzancka:1:dosiadanie_przyjaciela": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:jezdziectwo",
+        "rank": 2
+      }
+    ],
+    "pathOption:lowca:szalony_naukowiec:1:opt_3": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      }
+    ],
+    "pathOption:lowca:treser_cyrkowy:1:profesjonalna_tresura": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:kuglarstwo",
+        "rank": 2
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:odgrywanie_wystepy",
+        "rank": 2
+      }
+    ],
+    "pathOption:lotr:blazen:1:cyrkowe_zycie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:kuglarstwo",
+        "rank": 2
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:odgrywanie_wystepy",
+        "rank": 2
+      }
+    ],
+    "pathOption:kaplan:zawierzony_smokom:7:ku_chwale_azeroth": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_bialej",
+        "rank": 1
+      }
+    ],
+    "pathOption:kaplan:straznik_umarlych:1:wytrzymalosc": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 1
+      }
+    ],
+    "pathOption:kaplan:dziedzic_starozytnych:1:akolita_starozytnych": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 4
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 3
+      }
+    ],
+    "pathOption:kaplan:kaplan_banku_swiatowego:1:wyczucie_pieniadza": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 2
+      }
+    ],
+    "pathOption:kaplan:kaplan_banku_swiatowego:1:targowanie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:targowanie",
+        "rank": 2
+      }
+    ],
+    "pathOption:mnich:droga_rownowagi:1:pustelnik": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "pathOption:mnich:droga_rownowagi:1:pielgrzym": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wiedza_o_swiecie",
+        "rank": 1
+      }
+    ],
+    "pathOption:mnich:droga_rownowagi:1:zakonnik": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      }
+    ],
+    "pathOption:mnich:droga_cieni:4:szkolenie_w_walce_zasiegowej": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistrzostwo_broni_strzeleckiej",
+        "rank": 2
+      }
+    ],
+    "pathOption:mnich:droga_niebian:1:opt_2": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      }
+    ],
+    "pathOption:mnich:droga_ziol:1:znawca_roslin": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:pierwsza_pomoc_medycyna",
+        "rank": 2
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "pathOption:druid:dinomanta:1:akolita_loa": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      }
+    ],
+    "pathOption:szaman:goblinska_szkola_szamanizmu:1:otrzymujesz_umiejetnosc_majsterkowanie_1_i_2": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:majsterkowanie",
+        "rank": 2
+      }
+    ],
+    "pathOption:mag:mag_dalaranu:3:nauczyciel": [
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:wiedza_o_swiecie",
+        "levels": 1
+      }
+    ],
+    "pathOption:mag:mag_dalaranu:3:pycha_magow": [
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:zastraszanie_przesluchiwanie",
+        "levels": 1
+      }
+    ],
+    "pathOption:mag:technomag:1:podreczny_warsztat": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:majsterkowanie",
+        "rank": 2
+      }
+    ],
+    "pathOption:majster:goblinska_inzynieria:1:otrzymujesz_umiejetnosc_targowanie_1": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:targowanie",
+        "rank": 1
+      }
+    ],
+    "pathOption:majster:inzynieria_draenei:1:otrzymujesz_umiejetnosc_mistycyzm_1": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      }
+    ],
+    "pathOption:majster:inzynieria_plagi:1:eksperymentator": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:pierwsza_pomoc_medycyna",
+        "rank": 2
+      }
+    ],
+    "pathOption:majster:inzynieria_plonacego_legionu:1:technologia_z_kosmosu": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_magiczna",
+        "rank": 1
+      }
+    ],
+    "pathOption:majster:tytaniczna_inzynieria:1:wyczucie_zyl_magii": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wyczucie_aury",
+        "rank": 1
+      }
+    ],
+    "pathOption:majster:inzynieria_mogu:1:tytaniczna_inspiracja": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      }
+    ],
+    "talent:lotr:5:treningi_sprawnosciowe": [
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:atletyka",
+        "levels": 1
+      },
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:akrobatyka",
+        "levels": 1
+      }
+    ],
+    "ability:wysokie_elfy:magia_w_zylach": [
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:sztuka_magiczna",
+        "levels": 1
+      }
+    ],
+    "ability:nocne_elfy_wysoko_urodzeni:magia_w_zylach": [
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:sztuka_magiczna",
+        "levels": 1
+      }
+    ],
+    "ability:nagi_syrena:magia_w_zylach": [
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:sztuka_magiczna",
+        "levels": 1
+      }
+    ],
+    "ability:ogry_ogrzy_magowie:glowa_do_magii": [
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:sztuka_magiczna",
+        "levels": 1
+      }
+    ],
+    "ability:ogry:maczuga_od_kolyski": [
+      {
+        "kind": "skillRankIncrease",
+        "skillId": "skill:mistrzostwo_broni_bialej",
+        "levels": 1
+      }
+    ],
+    "ability:tortollanie:zolw_dotarl_do_wody": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:plywanie",
+        "rank": 2
+      }
+    ],
+    "ability:plemiona_trolli_trolle_zandalari:kraina_bogow": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:mistycyzm",
+        "rank": 1
+      },
+      {
+        "kind": "choice",
+        "id": "loa",
+        "options": [
+          {
+            "id": "rezan",
+            "grants": []
+          },
+          {
+            "id": "gonk",
+            "grants": [
+              {
+                "kind": "skillRank",
+                "skillId": "skill:sztuka_przetrwania",
+                "rank": 1
+              }
+            ]
+          },
+          {
+            "id": "paku",
+            "grants": []
+          },
+          {
+            "id": "bwonsamdi",
+            "grants": []
+          },
+          {
+            "id": "torga",
+            "grants": [
+              {
+                "kind": "skillRank",
+                "skillId": "skill:koncentracja",
+                "rank": 1
+              }
+            ]
+          },
+          {
+            "id": "kragwa",
+            "grants": []
+          },
+          {
+            "id": "akunda",
+            "grants": []
+          },
+          {
+            "id": "jani",
+            "grants": []
+          }
+        ]
+      }
+    ],
+    "ability:arakkoa_przeklety_arakkoa:zycie_w_cieniach": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:ukrycie",
+        "rank": 2
+      }
+    ],
+    "ability:murloki:jak_ryba_w_wodzie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:plywanie",
+        "rank": 3
+      }
+    ],
+    "ability:nagi:postrach_wod": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:plywanie",
+        "rank": 4
+      }
+    ],
+    "ability:jinyu:harmonia_wod": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:koncentracja",
+        "rank": 1
+      }
+    ],
+    "ability:jinyu:jak_ryba_w_wodzie": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:plywanie",
+        "rank": 3
+      }
+    ],
+    "ability:hozeni:gibka_malpa": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:unik",
+        "rank": 1
+      }
+    ],
+    "ability:grummle:obladowani_handlarze": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:targowanie",
+        "rank": 1
+      },
+      {
+        "kind": "skillRank",
+        "skillId": "skill:atletyka",
+        "rank": 1
+      }
+    ],
+    "ability:furbolgi:lud_lasow": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 1
+      }
+    ],
+    "ability:vrykule_ymirjar:wola_nieumarlego": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:wytrzymalosc",
+        "rank": 1
+      }
+    ],
+    "ability:centaury:stepowy_lupiezca": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przeszukiwanie",
+        "rank": 1
+      }
+    ],
+    "ability:gnolle:lupiezca": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:przeszukiwanie",
+        "rank": 1
+      }
+    ],
+    "ability:vulpera_voldunai:mistrzowie_przetrwania": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:sztuka_przetrwania",
+        "rank": 3
+      }
+    ]
+  },
+  "notGrants": {
+    "pathOption:lowca:lowca_grubego_zwierza:8:trofea_mysliwskie": "requirement: the effect needs the rank, it doesn't give it",
+    "pathOption:kaplan:lowca_cieni:7:oponcza_cieni": "requirement: the effect needs the rank, it doesn't give it",
+    "pathOption:mnich:droga_cieni:21:jednosc_z_cieniami": "requirement: the effect needs the rank, it doesn't give it",
+    "pathOption:czarnoksieznik:lowca_demonow:17:skrzydla": "requirement: the effect needs the rank, it doesn't give it",
+    "pathOption:mag:alchemik:21:panaceum": "requirement: the effect needs the rank, it doesn't give it",
+    "talent:wojownik:5:straszliwy_okrzyk": "requirement: the effect needs the rank, it doesn't give it",
+    "ability:przetrwanie:sztuka_praktycznych_pulapek": "requirement: the effect needs the rank, it doesn't give it",
+    "ability:mistrzostwo_cieni:kolekcjoner_kosci": "requirement: the effect needs the rank, it doesn't give it",
+    "ability:tkanie_mgiel:ki_otoczenia": "requirement: the effect needs the rank, it doesn't give it",
+    "ability:magia_uniwersalna:utworzenie_krysztalow_komunikacji": "requirement: the effect needs the rank, it doesn't give it",
+    "ability:ksiega_inskrypcji:zwoj_teleportacji": "requirement: the effect needs the rank, it doesn't give it",
+    "pathOption:lotr:blazen:3:sztuczki_festynowe": "another creature's rank (who can find the hidden items)",
+    "pathOption:mnich:droga_ostrza:15:lustrzane_odbicia": "an enemy's rank (who can tell the real monk)",
+    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16:loza_mrocznych_magow": "allies' rank (who can join the lodge)",
+    "talent:czarnoksieznik:15:demoniczne_opetanie": "other creatures' rank (who can sense the demon)",
+    "ability:tkanie_mgiel:dlon_nieba_stopa_ziemi": "an enemy's rank (who can sense the effect)",
+    "ability:magia_uniwersalna:specjalizacja_w_iluzjach": "another creature's rank (who can see through the illusion)",
+    "ability:ksiega_paktow:umowa_pomniejsza_zmiana_wygladu": "another creature's rank (who can detect the aura)",
+    "ability:ksiega_paktow:umowa_zmiana_wygladu": "another creature's rank (who can detect the aura)",
+    "ability:ksiega_kosmosu:wywyzszenie_konstelara": "another creature's rank (who can sense the illusion)",
+    "ability:woda:hydrosfera": "the target's rank (who escapes the drowning test)",
+    "ability:ksiega_moczarow:sila_stwora": "the summoned Bog Elemental's rank, not the character's",
+    "ability:istoty_przywolane:pomniejszy_zywiolak_powietrza_ukrycie_w_otwartym_powietrzu": "a summoned creature's ability: other creatures' rank",
+    "ability:istoty_przywolane:pomniejszy_zywiolak_ognia_ogniste_ukrycie": "a summoned creature's ability: other creatures' rank",
+    "ability:istoty_przywolane:pomniejszy_zywiolak_ziemi_udawanie_skaly": "a summoned creature's ability: other creatures' rank",
+    "ability:istoty_przywolane:pomniejszy_zywiolak_wody_zlanie_z_woda": "a summoned creature's ability: other creatures' rank",
+    "ability:istoty_przywolane:zywiolak_tajemny_byt_magiczny": "a summoned creature's own skills, not the character's"
+  }
+}

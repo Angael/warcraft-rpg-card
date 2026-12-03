@@ -48,6 +48,7 @@ const KIND_LABELS: Record<string, string> = {
   path: "Ścieżka",
   talent: "Talent",
   quest: "Zadanie",
+  ability: "Zdolność",
   modifier: "Ręczna zmiana",
 };
 
