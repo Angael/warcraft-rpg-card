@@ -156,46 +156,18 @@ const allDifferences = (): string[] => {
  * there (the migrator turns covered bought levels into refunds).
  */
 const KNOWN_DIFFERENCES = [
-  // Grants that come with a race or origin ability; v1 never encoded those.
-  // "Magia w Żyłach", "Głowa do Magii", "Maczuga od kołyski": one level above
-  // the class grant (see FORMAT.md › Grants for the ruling this assumes).
+  // TODO(v1 drift): "Magia w Żyłach", "Głowa do Magii", "Maczuga od kołyski"
+  // give one level above the class grant (FORMAT.md › Grants). v1 skill grants
+  // only set an absolute rank (UnifiedSkillRankGrant); a "+1 on top" kind would
+  // mean changing the v1 grant engine, so this waits for the new engine.
   "race:wysokie_elfy sm: v1 -, handbook +1",
   "origin:nocne_elfy__wysoko_urodzeni sm: v1 -, handbook +1",
   "origin:nagi__syrena sm: v1 -, handbook +1",
   "origin:ogry__ogrzy_magowie sm: v1 -, handbook +1",
   "race:ogry mbb: v1 -, handbook +1",
-  // "Żółw dotarł do wody!", "Życie w cieniach", "Jak ryba w wodzie" (Murloki,
-  // Jinyu), "Postrach Wód", "Harmonia Wód", "Gibka Małpa", "Lud Lasów",
-  // "Stepowy Łupieżca", "Łupieżca", "Wola Nieumarłego", "Obładowani Handlarze".
-  "race:tortollanie plywanie: v1 -, handbook 2",
-  "origin:arakkoa__przeklety_arakkoa ukrycie: v1 -, handbook 2",
-  "race:murloki plywanie: v1 -, handbook 3",
-  "race:jinyu plywanie: v1 -, handbook 3",
-  "race:jinyu koncentracja: v1 -, handbook 1",
-  "race:nagi plywanie: v1 -, handbook 4",
-  "race:hozeni unik: v1 -, handbook 1",
-  "race:furbolgi sztuka-przetrwania: v1 -, handbook 1",
-  "race:centaury przeszukiwanie: v1 -, handbook 1",
-  "race:gnolle przeszukiwanie: v1 -, handbook 1",
-  "origin:vrykule__vrykule_ymirjar wytrzymalosc: v1 -, handbook 1",
-  // "Mistrzowie Przetrwania" (Vulpera race block, "BONUSY RASOWE", p. 49).
-  "race:vulpera sztuka-przetrwania: v1 -, handbook 3",
-  // v1 put Grummle's Targowanie (1) on the race and has no Atletyka (1).
-  "race:grummle atletyka: v1 -, handbook 1",
-  // Race and origin grants of 10.1.0 that v1 rule data lacks.
-  "race:wysokie_elfy wyczucie-aury: v1 -, handbook 1",
-  "race:taureni sztuka-przetrwania: v1 -, handbook 1",
-  "race:plemie_mrocznej_wloczni plywanie: v1 -, handbook 1",
-  "race:plemie_mrocznej_wloczni zegluga: v1 -, handbook 1",
-  "origin:nieumarli__san_layn wyczucie-aury: v1 -, handbook 1",
-  // v1's Syrena carries the Myrmidon's Parada (1) and v1's Pearlfin carries
-  // Ankoanie's Sztuka Przetrwania (1 i 2); 10.1.0 gives both "Wyczucie Aury (1)".
-  "origin:nagi__syrena parada: v1 1, handbook -",
-  "origin:nagi__syrena wyczucie-aury: v1 -, handbook 1",
-  "origin:jinyu__jinyu_z_pearlfin sztuka-przetrwania: v1 2, handbook -",
-  "origin:jinyu__jinyu_z_pearlfin wyczucie-aury: v1 -, handbook 1",
-  // "rośnie na poziom wyżej": one level above the current rank, even past the
-  // purchase cap. v1 granted rank 1, so nothing for a rank already at 1+.
+  // TODO(v1 drift): "rośnie na poziom wyżej" is one level above the current
+  // rank, even past the purchase cap. v1 can only grant an absolute rank (1),
+  // so a rank already at 1+ gains nothing; same engine limit as above.
   "talent:lotr/treningi_sprawnosciowe akrobatyka: v1 1, handbook +1",
   "talent:lotr/treningi_sprawnosciowe atletyka: v1 1, handbook +1",
 ];
