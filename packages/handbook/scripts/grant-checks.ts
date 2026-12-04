@@ -1,19 +1,23 @@
 /**
  * Why: checks ../grants.json against the handbook entries: shape and ids, that every curated
- * skill grant is stated in its entry's text (source check), and that every skill rank mention in
- * an entry that can grant something is either curated or explained in `notGrants` (completeness).
+ * skill grant is stated in its entry's text (source check), that every skill rank mention in an
+ * entry that can grant something is either curated or explained in `notGrants` (completeness),
+ * and that race/origin `ability` grants equal the handbook's parentage (no invented ownership,
+ * none missing).
  * Pure, so validate.ts (CLI) and grant-checks.test.ts (fixtures + real data) share one rule set.
  * Use in: packages/handbook/scripts only. Keep out: file IO.
  * Limits: mentions are found as "Name (N)", "Name (1 i 2)", "Name (1) i (2)", skill links before
  * "(N)", and quoted names in a "+N poziom" / "poziom wyżej" sentence. A grant worded any other way
  * is not detected, so its absence is not reported. The source check proves the number is in the
  * text next to the skill, not that the sentence grants it (a requirement reads the same); that
- * judgement is the curator's, recorded per entry in `notGrants`.
+ * judgement is the curator's, recorded per mention in `notGrants`.
  */
 import {
+  ABILITY_GRANT_ENTRY_KINDS,
   GRANT_ENTRY_KINDS,
   type Grant,
   type GrantChoiceOption,
+  mentionKey,
 } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
 import type { HandbookEntry, SkillEntry } from "../src/types.ts";
@@ -199,10 +203,22 @@ type SkillGrant = GrantChoiceOption["grants"][number];
 
 /** Every skill grant of an entry, choice options included. */
 const flatSkillGrants = (grants: Grant[]): SkillGrant[] =>
-  grants.flatMap((grant) =>
+  grants.flatMap((grant): SkillGrant[] =>
     grant.kind === "choice"
       ? grant.options.flatMap((option) => option.grants)
-      : [grant],
+      : grant.kind === "ability"
+        ? []
+        : [grant],
+  );
+
+// A rank mention is granted by that exact rank, or explained by an increase on
+// the skill (its text states the resulting ranks: "SM (1) … zamiast tego SM (2)").
+const isGranted = (mention: SkillMention, grants: SkillGrant[]) =>
+  grants.some(
+    (grant) =>
+      grant.skillId === mention.skillId &&
+      (grant.kind === "skillRankIncrease" ||
+        (mention.rank !== undefined && grant.rank === mention.rank)),
   );
 
 const skillGrantIssues = (
@@ -272,6 +288,8 @@ const choiceIssues = (
   return issues;
 };
 
+const sortedList = (values: Iterable<string>) => [...values].sort().join(", ");
+
 /** Issues in grants.json (`data`) against the handbook entries. */
 export const grantIssues = (
   data: unknown,
@@ -301,7 +319,7 @@ export const grantIssues = (
     }
     const { mentions } = skillMentions(entry, skills);
     const choiceIds = new Set<string>();
-    const skillIds = new Set<string>();
+    const keys = new Set<string>();
     for (const grant of grants) {
       if (isObject(grant) && grant.kind === "choice") {
         if (choiceIds.has(String(grant.id)))
@@ -311,26 +329,72 @@ export const grantIssues = (
           issues.push(`${at}: ${msg}`);
         continue;
       }
+      if (isObject(grant) && grant.kind === "ability") {
+        if (!ABILITY_GRANT_ENTRY_KINDS.includes(entry.kind))
+          issues.push(`${at}: ability grants are only on races and origins`);
+        if (typeof grant.abilityId !== "string")
+          issues.push(`${at}: ability grant needs an abilityId`);
+        // Existence and parentage: checked below against the handbook.
+        continue;
+      }
       for (const msg of skillGrantIssues(grant, skills, mentions))
         issues.push(`${at}: ${msg}`);
       if (isObject(grant)) {
         const key = `${String(grant.kind)} ${String(grant.skillId)}`;
-        if (skillIds.has(key)) issues.push(`${at}: duplicate ${key}`);
-        skillIds.add(key);
+        if (keys.has(key)) issues.push(`${at}: duplicate ${key}`);
+        keys.add(key);
       }
     }
   }
 
-  for (const [entryId, reason] of Object.entries(notGrants)) {
+  // Race/origin abilities: exactly the entry's child abilities in the handbook.
+  const childAbilities = new Map<string, Set<string>>();
+  for (const entry of byId.values()) {
+    if (entry.kind !== "ability" || !entry.parentId) continue;
+    const parent = byId.get(entry.parentId);
+    if (!parent || !ABILITY_GRANT_ENTRY_KINDS.includes(parent.kind)) continue;
+    const children = childAbilities.get(parent.id) ?? new Set<string>();
+    children.add(entry.id);
+    childAbilities.set(parent.id, children);
+  }
+  for (const entry of byId.values()) {
+    if (!ABILITY_GRANT_ENTRY_KINDS.includes(entry.kind)) continue;
+    const listed = Array.isArray(grantsById[entry.id])
+      ? (grantsById[entry.id] as Grant[]).flatMap((grant) =>
+          grant.kind === "ability" ? [grant.abilityId] : [],
+        )
+      : [];
+    const children = childAbilities.get(entry.id) ?? new Set<string>();
+    const missing = [...children].filter((id) => !listed.includes(id));
+    const extra = listed.filter((id) => !children.has(id));
+    if (missing.length)
+      issues.push(
+        `grants ${entry.id}: child abilities not listed as ability grants: ${sortedList(missing)}`,
+      );
+    if (extra.length)
+      issues.push(
+        `grants ${entry.id}: ability grants that are not its child abilities: ${sortedList(extra)}`,
+      );
+    if (new Set(listed).size !== listed.length)
+      issues.push(`grants ${entry.id}: duplicate ability grant`);
+  }
+
+  for (const [entryId, value] of Object.entries(notGrants)) {
     const entry = byId.get(entryId);
     if (!entry) issues.push(`notGrants ${entryId}: entry not found`);
     else if (!GRANT_ENTRY_KINDS.includes(entry.kind))
       issues.push(`notGrants ${entryId}: ${entry.kind} entries can't grant`);
-    if (typeof reason !== "string" || !reason.trim())
-      issues.push(`notGrants ${entryId}: needs a reason`);
+    if (
+      !isObject(value) ||
+      typeof value.reason !== "string" ||
+      !value.reason.trim() ||
+      !Array.isArray(value.mentions) ||
+      value.mentions.length === 0
+    )
+      issues.push(`notGrants ${entryId}: needs a reason and its mentions`);
   }
 
-  // Completeness: every mentioned skill is granted by its entry or explained.
+  // Completeness: every mention is granted by its entry or listed in notGrants.
   for (const entry of byId.values()) {
     if (!GRANT_ENTRY_KINDS.includes(entry.kind)) continue;
     const { mentions, ambiguous } = skillMentions(entry, skills);
@@ -339,21 +403,26 @@ export const grantIssues = (
     const curated = Array.isArray(grantsById[entry.id])
       ? flatSkillGrants(grantsById[entry.id] as Grant[])
       : [];
-    const granted = new Set(curated.map((grant) => grant.skillId));
-    const missing = [
-      ...new Set(
-        mentions
-          .filter((mention) => !granted.has(mention.skillId))
-          .map((mention) => mention.skillId),
-      ),
-    ];
-    if (missing.length && !(entry.id in notGrants))
+    const unexplained = new Set(
+      mentions
+        .filter((mention) => !isGranted(mention, curated))
+        .map((mention) => mentionKey(mention.skillId, mention.rank)),
+    );
+    const note = notGrants[entry.id];
+    const listed = new Set(
+      isObject(note) && Array.isArray(note.mentions)
+        ? note.mentions.map(String)
+        : [],
+    );
+    const missing = [...unexplained].filter((key) => !listed.has(key));
+    const stale = [...listed].filter((key) => !unexplained.has(key));
+    if (missing.length)
       issues.push(
-        `${entry.id}: mentions ${missing.join(", ")} with a rank; add the grant or a notGrants reason`,
+        `${entry.id}: ${sortedList(missing)} not granted; add the grant or list it in notGrants`,
       );
-    if (!missing.length && entry.id in notGrants)
+    if (stale.length)
       issues.push(
-        `notGrants ${entry.id}: stale, every mentioned skill is granted`,
+        `notGrants ${entry.id}: stale ${sortedList(stale)} (granted or no longer in the text)`,
       );
   }
   return issues;

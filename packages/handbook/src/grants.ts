@@ -4,9 +4,10 @@
  * ../grants.json (keyed by entry id, so the ~3 MB entry data stays lazy for the wiki) and checked
  * against each entry's text by scripts/grant-checks.ts.
  * Use in: the character engine (apps/web/src/domain/engine) and the handbook validator.
- * Keep out: grant kinds without an engine consumer. Only skill grants exist so far; an entry's
- * other effects stay in its text until their area (characteristics, resources, unlocks, ability
- * modifications) is done, so an empty or partial list is not a claim that nothing else is given.
+ * Keep out: grant kinds without an engine consumer. Only skill grants and race/origin abilities
+ * exist so far; an entry's other effects stay in its text until their area (characteristics,
+ * resources, unlocks, ability modifications) is done, so an empty or partial list is not a claim
+ * that nothing else is given.
  *
  * Semantics (one rule per kind, so no source order or tie-breaking is ever needed):
  * - Grants are never applied or undone: the engine reads the grants of the choices the character
@@ -18,6 +19,10 @@
  *   Several increases add up.
  * - `choice` gives the grants of the one option the player picked; no pick, no grants (the
  *   engine reports it as pending).
+ * - `ability` (races and origins only, for now): the entry gives that ability, so the ability's
+ *   own grants reach the character through it. It mirrors the handbook's parentage exactly (every
+ *   child ability of a race or origin, nothing else; the validator checks both ways). An ability
+ *   given this way counts only through its race or origin, never through some other ownership.
  */
 import type { EntryKind } from "./types.ts";
 
@@ -36,6 +41,13 @@ export interface SkillRankIncreaseGrant {
   levels: number;
 }
 
+/** A race or origin trait ("Zdolności rasowe"): one of the entry's child abilities. */
+export interface AbilityGrant {
+  kind: "ability";
+  /** Handbook ability id (`ability:<slug path>`). */
+  abilityId: string;
+}
+
 /** "X lub Y": one option, picked by the player and stored under `choiceKey(entryId, id)`. */
 export interface ChoiceGrant {
   kind: "choice";
@@ -51,7 +63,21 @@ export interface GrantChoiceOption {
   grants: Array<SkillRankGrant | SkillRankIncreaseGrant>;
 }
 
-export type Grant = SkillRankGrant | SkillRankIncreaseGrant | ChoiceGrant;
+export type Grant =
+  | SkillRankGrant
+  | SkillRankIncreaseGrant
+  | AbilityGrant
+  | ChoiceGrant;
+
+/** Entry kinds whose `ability` grants list their child abilities. */
+export const ABILITY_GRANT_ENTRY_KINDS: readonly EntryKind[] = [
+  "race",
+  "origin",
+];
+
+/** One explained skill mention: "skill:wyczucie_aury (3)", or "skill:x (+)" for an increase. */
+export const mentionKey = (skillId: string, rank?: number): string =>
+  `${skillId} (${rank ?? "+"})`;
 
 /** Shape of ../grants.json. */
 export interface HandbookGrants {
@@ -59,11 +85,12 @@ export interface HandbookGrants {
   /** Grants by entry id. */
   grants: Record<string, Grant[]>;
   /**
-   * Entries whose skill rank mentions were reviewed and are not (all) grants, with the reason
-   * (a requirement, a condition, another creature's skill…). The validator lists every mention
-   * that is neither granted nor explained here.
+   * Skill rank mentions that were reviewed and are not grants (a requirement, a condition, another
+   * creature's skill…): per entry, the reason and the exact mentions (`mentionKey()`). The
+   * validator fails on any mention that is neither granted nor listed here, and on a listed one
+   * the text no longer has.
    */
-  notGrants: Record<string, string>;
+  notGrants: Record<string, { reason: string; mentions: string[] }>;
 }
 
 /** Entry kinds that can give a character something. */

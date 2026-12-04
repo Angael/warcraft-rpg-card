@@ -40,6 +40,7 @@ export type ShadowArea =
   | "alchemy_free_slots"
   | "movement"
   | "unresolved_choice"
+  | "pending_choice"
   | "id_map";
 
 export interface ShadowMismatch {
@@ -299,6 +300,26 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
 
   for (const choice of [...unreadable, ...derived.unresolvedChoices]) {
     check("unresolved_choice", choice, "", "missing rule data");
+  }
+
+  // A choice with no pick gives nothing on either side, so every value above
+  // can agree while a grant is missing. Report each, with why v1 has no pick:
+  // v1 records only the class advanced skill package.
+  const classEntryId = mapV1Id("classes", legacy.classId);
+  const v1Package = legacy.classCreationChoices.advancedSkillPackage;
+  for (const choice of derived.pendingChoices) {
+    const recordedByV1 =
+      classEntryId !== undefined && choice === `${classEntryId}/advanced_skill`;
+    check(
+      "pending_choice",
+      choice,
+      !recordedByV1
+        ? "not recorded by v1"
+        : v1Package
+          ? `unreadable in v1 save: ${v1Package}`
+          : "empty in v1 save",
+      "pending",
+    );
   }
 
   return { derived, mismatches };

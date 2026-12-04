@@ -4,7 +4,9 @@
  * alchemy quests) and calculates the sheet with a per-source breakdown, so
  * nothing computed has to be stored in the save. Skill ranks come from the
  * handbook's grant data (./handbookGrants.ts) for every entry the choices point
- * at, including owned abilities; the other areas still use v1 rule data.
+ * at: race and origin (with their handbook child abilities), class, path
+ * options, talents and other owned abilities. The other areas still use v1
+ * rule data.
  * Use in: shadow mode (./shadow.ts) today; the sheet once each area is proven.
  * Inputs are ids only (./inputs.ts); nothing here matches by display name.
  * Abilities are keyed by handbook id, so two v1 ids for the same handbook
@@ -357,10 +359,12 @@ export const resolveConditionals = (
 };
 
 // The handbook entries the choices point at, under the source ids the v1
-// grants use, so breakdowns and the shadow comparison line up. Owned abilities
-// come last, under their own id (a race ability that gives a skill rank), so a
-// talent that is also an owned ability keeps its talent source. Picks whose v1
-// rule data is gone are skipped here: decisionSources reports them.
+// grants use, so breakdowns and the shadow comparison line up. Race and origin
+// abilities come through their race or origin (collectSkillGrants follows the
+// handbook parentage and ignores them as owned abilities). Other owned
+// abilities come last, under their own id, so a talent that is also an owned
+// ability keeps its talent source. Picks whose v1 rule data is gone are skipped
+// here: decisionSources reports them.
 const grantedHandbookEntries = (
   inputs: EngineInputs,
   abilities: Record<string, DerivedAbility>,

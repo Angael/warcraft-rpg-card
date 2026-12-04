@@ -133,6 +133,36 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     ]);
   });
 
+  it("reaches race and origin abilities by handbook parentage, not v1 race books", () => {
+    // The v1 Grummle book lacks "Obładowani Handlarze".
+    const grummle = derive(fresh({ raceId: "grummle", originId: undefined }));
+    const HANDLARZE = "ability:grummle:obladowani_handlarze";
+    expect(grummle.skills.targowanie.grantedBy).toEqual([
+      { sourceId: HANDLARZE, amount: 1 },
+    ]);
+    expect(grummle.skills.atletyka.grantedBy).toContainEqual({
+      sourceId: HANDLARZE,
+      amount: 1,
+    });
+    expect(grummle.abilities[HANDLARZE]).toBeUndefined();
+    // v1 keeps "Postrach Wód" in a placeholder origin the Naga race never reaches.
+    const naga = derive(fresh({ raceId: "nagi", originId: undefined }));
+    expect(naga.skills.plywanie.grantedBy).toEqual([
+      { sourceId: "ability:nagi:postrach_wod", amount: 4 },
+    ]);
+    // The v1 Furbolg book holds Hozeni's "Gibka Małpa"; it gives nothing here,
+    // while the Furbolg's own "Lud Lasów" does.
+    const furbolg = derive(fresh({ raceId: "furbolgi", originId: undefined }));
+    expect(furbolg.abilities["ability:hozeni:gibka_malpa"]).toBeDefined();
+    expect(furbolg.skills.unik.grantedBy).not.toContainEqual(
+      expect.objectContaining({ sourceId: "ability:hozeni:gibka_malpa" }),
+    );
+    expect(furbolg.skills["sztuka-przetrwania"].grantedBy).toContainEqual({
+      sourceId: "ability:furbolgi:lud_lasow",
+      amount: 1,
+    });
+  });
+
   it("keeps the v1 ledger grants on the sheet path (stop-gap)", () => {
     const inputs = dalinarInputs();
     const ledger = derive(inputs).skills.atletyka.grantedBy;

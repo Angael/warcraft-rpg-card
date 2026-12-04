@@ -303,6 +303,54 @@ describe("engine shadow mode (#35)", () => {
     );
   });
 
+  it("reports choices with no pick, and why v1 has none", () => {
+    const zandalari = create({
+      raceId: RACE_ID.trolle_zandalari,
+      originId: "",
+      classId: CLASS_ID.druid,
+      pathId: CLASS_PATH_ID.druid_druid_kla,
+    });
+    expect(compareWithLegacy(zandalari).mismatches).toContainEqual({
+      area: "pending_choice",
+      id: "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa",
+      old: "not recorded by v1",
+      new: "pending",
+    });
+    const lowca = structuredClone(
+      create({
+        raceId: RACE_ID.draenei,
+        originId: ORIGIN_ID.draenei__draenei_z_exodaru,
+        classId: CLASS_ID.lowca,
+        pathId: CLASS_PATH_ID.lowca_wladca_bestii,
+        chosenAbilityId: "school:strzelectwo:duchowy_strzal",
+      }),
+    );
+    lowca.classCreationChoices.advancedSkillPackage = "";
+    expect(compareWithLegacy(lowca).mismatches).toContainEqual({
+      area: "pending_choice",
+      id: "class:lowca/advanced_skill",
+      old: "empty in v1 save",
+      new: "pending",
+    });
+    lowca.classCreationChoices.advancedSkillPackage = "Removed package";
+    expect(compareWithLegacy(lowca).mismatches).toEqual(
+      expect.arrayContaining([
+        {
+          area: "unresolved_choice",
+          id: "advancedSkillPackage:Removed package",
+          old: "",
+          new: "missing rule data",
+        },
+        {
+          area: "pending_choice",
+          id: "class:lowca/advanced_skill",
+          old: "unreadable in v1 save: Removed package",
+          new: "pending",
+        },
+      ]),
+    );
+  });
+
   it("resolves 'ability or PU when already owned' both ways", () => {
     const base = pickPath(
       create({

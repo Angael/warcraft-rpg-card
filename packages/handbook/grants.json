@@ -6,6 +6,14 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:wysokie_elfy:magiczne_zmysly"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:wysokie_elfy:magia_w_zylach"
       }
     ],
     "race:taureni": [
@@ -13,6 +21,10 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:taureni:dluga_wedrowka"
       }
     ],
     "race:trolle_mrocznej_wloczni": [
@@ -25,6 +37,14 @@
         "kind": "skillRank",
         "skillId": "skill:zegluga_nawigacja",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:trolle_mrocznej_wloczni:trollowa_regeneracja"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:trolle_mrocznej_wloczni:patroni_lowcow_cieni"
       }
     ],
     "race:pandareni": [
@@ -32,6 +52,18 @@
         "kind": "skillRank",
         "skillId": "skill:koncentracja",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:pandareni:dusza_podroznika"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:pandareni:trening_shado_pan"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:pandareni:wielki_apetyt"
       }
     ],
     "race:tuskarrowie": [
@@ -44,6 +76,18 @@
         "kind": "skillRank",
         "skillId": "skill:zegluga_nawigacja",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:tuskarrowie:przetrwanie_w_chlodzie"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:tuskarrowie:lowy_w_sniezycy"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:tuskarrowie:znamienici_wielorybnicy"
       }
     ],
     "race:sethrakowie": [
@@ -51,6 +95,14 @@
         "kind": "skillRank",
         "skillId": "skill:unik",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:sethrakowie:dzieci_loa_blyskawic"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:sethrakowie:toksyna"
       }
     ],
     "race:mogu": [
@@ -63,6 +115,14 @@
         "kind": "skillRank",
         "skillId": "skill:atletyka",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:mogu:dziedzictwo_tytanow"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:mogu:potega_krola_grzmotu"
       }
     ],
     "race:murloki": [
@@ -70,6 +130,18 @@
         "kind": "skillRank",
         "skillId": "skill:unik",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:murloki:sluz"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:murloki:jak_ryba_w_wodzie"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:murloki:dlugim_marszem_zycie_jest"
       }
     ],
     "race:saurokowie": [
@@ -77,6 +149,14 @@
         "kind": "skillRank",
         "skillId": "skill:ukrycie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:saurokowie:lud_brutali"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:saurokowie:zasadzka"
       }
     ],
     "race:smoczy_sluzebnicy": [
@@ -84,6 +164,14 @@
         "kind": "skillRank",
         "skillId": "skill:atletyka",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:smoczy_sluzebnicy:moc_aspektow"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:smoczy_sluzebnicy:dziedzictwo_porzadku"
       }
     ],
     "race:kolcobestie": [
@@ -91,6 +179,18 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:kolcobestie:przetrwanie_na_pustkowiach"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:kolcobestie:dar_agamaggana"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:kolcobestie:kolce"
       }
     ],
     "race:koboldy": [
@@ -98,6 +198,14 @@
         "kind": "skillRank",
         "skillId": "skill:spostrzegawczosc",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:koboldy:swiecunia"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:koboldy:lek_przed_ciemnoscia"
       }
     ],
     "race:eteryczni": [
@@ -110,6 +218,18 @@
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:eteryczni:cialo_z_energii"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:eteryczni:technomancja"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:eteryczni:miedzygwiezdni_handlarze"
       }
     ],
     "race:zarodnikowce": [
@@ -117,6 +237,18 @@
         "kind": "skillRank",
         "skillId": "skill:przekonywanie_dyplomacja",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:zarodnikowce:magia_zarodnikow"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:zarodnikowce:znajomosc_botaniki"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:zarodnikowce:rozsianie_zarodnikow"
       }
     ],
     "race:niffeni": [
@@ -124,6 +256,18 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:niffeni:slepe_jak_krety"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:niffeni:tworca_tuneli"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:niffeni:rzut_smrodkiem"
       }
     ],
     "race:gobliny": [
@@ -131,6 +275,18 @@
         "kind": "skillRank",
         "skillId": "skill:targowanie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:gobliny:czas_to_pieniadz"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:gobliny:niewyparzona_geba"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:gobliny:inzynieria_goblinow"
       }
     ],
     "origin:ludzie:krolestwo_stormwind": [
@@ -138,6 +294,10 @@
         "kind": "skillRank",
         "skillId": "skill:zbieranie_informacji",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ludzie_krolestwo_stormwind:za_przymierze"
       }
     ],
     "origin:ludzie:krolestwo_kultiras": [
@@ -145,6 +305,10 @@
         "kind": "skillRank",
         "skillId": "skill:zegluga_nawigacja",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ludzie_krolestwo_kultiras:walka_w_sztormach"
       }
     ],
     "origin:ludzie:upadle_krolestwa": [
@@ -152,6 +316,14 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ludzie_upadle_krolestwa:silni_duchem"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ludzie_upadle_krolestwa:zemsta"
       }
     ],
     "origin:krasnoludy:klan_dzikiego_mlota": [
@@ -159,6 +331,10 @@
         "kind": "skillRank",
         "skillId": "skill:jezdziectwo",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:krasnoludy_klan_dzikiego_mlota:tatuaze_burzy"
       }
     ],
     "origin:krasnoludy:klan_czarnorytnych": [
@@ -166,6 +342,10 @@
         "kind": "skillRank",
         "skillId": "skill:majsterkowanie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:krasnoludy_klan_czarnorytnych:ognista_krew"
       }
     ],
     "origin:krasnoludy:klan_miedziobrodych": [
@@ -173,6 +353,10 @@
         "kind": "skillRank",
         "skillId": "skill:majsterkowanie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:krasnoludy_klan_miedziobrodych:forma_z_kamienia"
       }
     ],
     "origin:gnomy:gnomy_gnomeregan": [
@@ -180,6 +364,14 @@
         "kind": "skillRank",
         "skillId": "skill:wiedza_o_swiecie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:gnomy_gnomy_gnomeregan:blyskotliwosc"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:gnomy_gnomy_gnomeregan:spelniony_geniusz"
       }
     ],
     "origin:gnomy:gnomy_mechagon": [
@@ -187,6 +379,10 @@
         "kind": "skillRank",
         "skillId": "skill:majsterkowanie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:gnomy_gnomy_mechagon:analiza_bitewna"
       }
     ],
     "origin:krolestwo_gilneas:ludzie_z_gilneas": [
@@ -194,6 +390,10 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:krolestwo_gilneas_ludzie_z_gilneas:determinacja"
       }
     ],
     "origin:krolestwo_gilneas:worgeni": [
@@ -201,6 +401,14 @@
         "kind": "skillRank",
         "skillId": "skill:zastraszanie_przesluchiwanie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:krolestwo_gilneas_worgeni:forma_wilka"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:krolestwo_gilneas_worgeni:klatwa_wilka"
       }
     ],
     "origin:draenei:draenei_z_exodaru": [
@@ -208,6 +416,10 @@
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:draenei_draenei_z_exodaru:dar_naaru"
       }
     ],
     "origin:draenei:armia_swiatlosci": [
@@ -215,6 +427,10 @@
         "kind": "skillRank",
         "skillId": "skill:przekonywanie_dyplomacja",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:draenei_armia_swiatlosci:gniew_naaru"
       }
     ],
     "origin:draenei:zlamani": [
@@ -222,6 +438,10 @@
         "kind": "skillRank",
         "skillId": "skill:ukrycie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:draenei_zlamani:sciezka_przez_cienie"
       }
     ],
     "origin:nocne_elfy:kaldorei": [
@@ -229,6 +449,14 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nocne_elfy_kaldorei:nocni_lowcy"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nocne_elfy_kaldorei:nocne_istoty"
       }
     ],
     "origin:nocne_elfy:wysoko_urodzeni": [
@@ -236,6 +464,14 @@
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nocne_elfy_wysoko_urodzeni:sztuczki"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nocne_elfy_wysoko_urodzeni:magia_w_zylach"
       }
     ],
     "origin:orkowie:orkowie_maghar": [
@@ -243,6 +479,10 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:orkowie_orkowie_maghar:ochrona_przodkow"
       }
     ],
     "origin:orkowie:spaczeni_orkowie": [
@@ -250,6 +490,10 @@
         "kind": "skillRank",
         "skillId": "skill:zastraszanie_przesluchiwanie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:orkowie_spaczeni_orkowie:buzujaca_krew"
       }
     ],
     "origin:orkowie:orkowie_hordy": [
@@ -257,6 +501,10 @@
         "kind": "skillRank",
         "skillId": "skill:atletyka",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:orkowie_orkowie_hordy:lok_tar_ogar"
       }
     ],
     "origin:ogry:ogrzy_magowie": [
@@ -264,6 +512,10 @@
         "kind": "skillRank",
         "skillId": "skill:koncentracja",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ogry_ogrzy_magowie:glowa_do_magii"
       }
     ],
     "origin:ogry:mok_nathal": [
@@ -271,6 +523,10 @@
         "kind": "skillRank",
         "skillId": "skill:ukrycie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ogry_mok_nathal:szal_bitewny"
       }
     ],
     "origin:ogry:ogry_wojownicy": [
@@ -278,6 +534,14 @@
         "kind": "skillRank",
         "skillId": "skill:wytrzymalosc",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ogry_ogry_wojownicy:chodzace_miesnie"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ogry_ogry_wojownicy:potezne_grzmotniecie"
       }
     ],
     "origin:plemiona_trolli:trolle_drakkari": [
@@ -285,6 +549,10 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli_trolle_drakkari:upor_polnocy"
       }
     ],
     "origin:plemiona_trolli:trolle_amani": [
@@ -292,6 +560,10 @@
         "kind": "skillRank",
         "skillId": "skill:akrobatyka",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli_trolle_amani:pomscic_zul_jina"
       }
     ],
     "origin:plemiona_trolli:trolle_gurubashi": [
@@ -299,6 +571,10 @@
         "kind": "skillRank",
         "skillId": "skill:atletyka",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli_trolle_gurubashi:berserker"
       }
     ],
     "origin:plemiona_trolli:trolle_farraki": [
@@ -306,6 +582,22 @@
         "kind": "skillRank",
         "skillId": "skill:przeszukiwanie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli_trolle_farraki:bogowie_piaskow"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli_trolle_farraki:eraka_no_kimbul"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli_trolle_farraki:elortha_no_shadra"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli_trolle_farraki:ueetay_no_mueh_zala"
       }
     ],
     "origin:nieumarli:porzuceni_umarle_elfy": [
@@ -313,6 +605,10 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nieumarli_porzuceni_umarle_elfy:krzyk_banshee"
       }
     ],
     "origin:nieumarli:san_layn": [
@@ -320,6 +616,10 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nieumarli_san_layn:nieczysta_regeneracja"
       }
     ],
     "origin:nieumarli:porzuceni_mieszkancy_lordaeronu": [
@@ -327,6 +627,10 @@
         "kind": "skillRank",
         "skillId": "skill:zbieranie_informacji",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nieumarli_porzuceni_mieszkancy_lordaeronu:determinacja"
       }
     ],
     "origin:arakkoa:wysocy_arakkoa": [
@@ -334,6 +638,10 @@
         "kind": "skillRank",
         "skillId": "skill:spostrzegawczosc",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:arakkoa_wysocy_arakkoa:dzieci_niebios"
       }
     ],
     "origin:arakkoa:przeklety_arakkoa": [
@@ -341,6 +649,10 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:arakkoa_przeklety_arakkoa:zycie_w_cieniach"
       }
     ],
     "origin:aqir:nerubianie": [
@@ -348,6 +660,10 @@
         "kind": "skillRank",
         "skillId": "skill:spostrzegawczosc",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:aqir_nerubianie:pajeczyna_smierci"
       }
     ],
     "origin:aqir:mantydzi": [
@@ -355,6 +671,10 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:aqir_mantydzi:metamorfoza"
       }
     ],
     "origin:nagi:syrena": [
@@ -362,6 +682,18 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nagi_syrena:wezowe_cialo"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nagi_syrena:magia_w_zylach"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nagi_syrena:blask_azshary"
       }
     ],
     "origin:nagi:myrmidon": [
@@ -369,6 +701,14 @@
         "kind": "skillRank",
         "skillId": "skill:parada",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nagi_myrmidon:wezowe_cialo"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nagi_myrmidon:sila_nazjatar"
       }
     ],
     "origin:jinyu:ankoanie": [
@@ -376,6 +716,18 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 2
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:jinyu_ankoanie:taniec_ostrzy"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:jinyu_ankoanie:walczacy_o_przetrwanie"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:jinyu_ankoanie:nemezis_z_glebin"
       }
     ],
     "origin:jinyu:jinyu_z_pearlfin": [
@@ -383,6 +735,14 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:jinyu_jinyu_z_pearlfin:magia_zrodel"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:jinyu_jinyu_z_pearlfin:strumien_swiadomosci"
       }
     ],
     "origin:vrykule:klany_burzowych_szczytow": [
@@ -390,6 +750,10 @@
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:vrykule_klany_burzowych_szczytow:gniew_thorima"
       }
     ],
     "origin:vrykule:nadmorskie_klany": [
@@ -397,6 +761,10 @@
         "kind": "skillRank",
         "skillId": "skill:zegluga_nawigacja",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:vrykule_nadmorskie_klany:atak_lupiezcy"
       }
     ],
     "origin:vulpera:voldunai": [
@@ -404,6 +772,18 @@
         "kind": "skillRank",
         "skillId": "skill:targowanie",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:vulpera_voldunai:lis_pustyni"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:vulpera_voldunai:wszystko_sie_upchnie"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:vulpera_voldunai:mistrzowie_przetrwania"
       }
     ],
     "class:wojownik": [
@@ -1417,35 +1797,450 @@
         "skillId": "skill:sztuka_przetrwania",
         "rank": 3
       }
+    ],
+    "race:ludzie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ludzie:determinacja"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ludzie:wzajemna_nienawisc"
+      }
+    ],
+    "race:krasnoludy": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:krasnoludy:pragnienie_odkryc"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:krasnoludy:mocarna_glowa"
+      }
+    ],
+    "race:gnomy": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:gnomy:mistrzowie_ucieczki"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:gnomy:inzynieria_gnomow"
+      }
+    ],
+    "race:krolestwo_gilneas": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:krolestwo_gilneas:widmo_wilka"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:krolestwo_gilneas:niestygnacy_gniew"
+      }
+    ],
+    "race:draenei": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:draenei:meczenski_zywot"
+      }
+    ],
+    "race:nocne_elfy": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:nocne_elfy:dzieci_gwiazd"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nocne_elfy:pamiec_wojny_starozytnych"
+      }
+    ],
+    "origin:wysokie_elfy:krwawe_elfy_laska_slonca": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:wysokie_elfy_krwawe_elfy_laska_slonca:swiatlo_studni"
+      }
+    ],
+    "origin:wysokie_elfy:wysokie_elfy_srebrne_przymierze": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:wysokie_elfy_wysokie_elfy_srebrne_przymierze:tajemna_czystosc"
+      }
+    ],
+    "origin:wysokie_elfy:krwawe_elfy_pakt_upadku": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:wysokie_elfy_krwawe_elfy_pakt_upadku:pakt_upadku"
+      }
+    ],
+    "race:orkowie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:orkowie:szal_bitewny"
+      }
+    ],
+    "origin:taureni:taureni_wysokogorscy": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:taureni_taureni_wysokogorscy:dar_cenariusa"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:taureni_taureni_wysokogorscy:duch_eche_ro"
+      }
+    ],
+    "origin:taureni:klan_krwawego_kopyta": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:taureni_klan_krwawego_kopyta:krzepa"
+      }
+    ],
+    "origin:taureni:taunka": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:taureni_taunka:rozgrzanie"
+      }
+    ],
+    "race:ogry": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ogry:maczuga_od_kolyski"
+      }
+    ],
+    "race:plemiona_trolli": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli:trollowa_regeneracja"
+      }
+    ],
+    "race:nieumarli": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:nieumarli:wola_nieumarlego"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nieumarli:przegnily_umysl"
+      }
+    ],
+    "race:tortollanie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:tortollanie:pancerna_skorupa"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:tortollanie:mistrzowie_zwojow"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:tortollanie:zolw_dotarl_do_wody"
+      }
+    ],
+    "race:trolle_zandalari": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli_trolle_zandalari:trollowa_regeneracja"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:plemiona_trolli_trolle_zandalari:kraina_bogow"
+      }
+    ],
+    "race:arakkoa": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:arakkoa:szybka_nauka"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:arakkoa:poliglota"
+      }
+    ],
+    "race:aqir": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:aqir:wyslannik_przedwiecznych_bogow"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:aqir:dzieci_pustki"
+      }
+    ],
+    "race:tolvir": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:tolvir:istota_czteronozna"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:tolvir:kraina_stworcow"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:tolvir:tytaniczni_straznicy"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:tolvir:na_cztery_lapy"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:tolvir:dary_wielkiego_ra"
+      }
+    ],
+    "race:nagi": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:nagi:czarodziela"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:nagi:postrach_wod"
+      }
+    ],
+    "race:jinyu": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:jinyu:harmonia_wod"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:jinyu:jak_ryba_w_wodzie"
+      }
+    ],
+    "race:hozeni": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:hozeni:zycie_na_drzewach"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:hozeni:malpia_ucieczka"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:hozeni:gibka_malpa"
+      }
+    ],
+    "race:grummle": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:grummle:farcik"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:grummle:grummlo_plecak"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:grummle:nomadyczny_lud_gor"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:grummle:obladowani_handlarze"
+      }
+    ],
+    "race:furbolgi": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:furbolgi:dar_ursola"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:furbolgi:dar_ursoca"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:furbolgi:lud_lasow"
+      }
+    ],
+    "origin:smoczy_sluzebnicy:drakonidzi": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:smoczy_sluzebnicy_drakonidzi:smocze_luski"
+      }
+    ],
+    "origin:smoczy_sluzebnicy:dracthyr": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:smoczy_sluzebnicy_dracthyr:smocze_skrzydla"
+      }
+    ],
+    "origin:smoczy_sluzebnicy:smocze_pomioty": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:smoczy_sluzebnicy_smocze_pomioty:drakoniczna_wiedza"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:smoczy_sluzebnicy_smocze_pomioty:istota_czteronozna"
+      }
+    ],
+    "race:vrykule": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:vrykule:heroiczna_saga"
+      }
+    ],
+    "origin:vrykule:ymirjar": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:vrykule_ymirjar:wola_nieumarlego"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:vrykule_ymirjar:przegnily_umysl"
+      }
+    ],
+    "race:centaury": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:centaury:atak_kopytami"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:centaury:istota_czteronozna"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:centaury:konska_predkosc"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:centaury:walka_zaczepna"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:centaury:stepowy_lupiezca"
+      }
+    ],
+    "race:gnolle": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:gnolle:drapieznosc"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:gnolle:taktyka_stadna"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:gnolle:lupiezca"
+      }
     ]
   },
   "notGrants": {
-    "pathOption:lowca:lowca_grubego_zwierza:8:trofea_mysliwskie": "requirement: the effect needs the rank, it doesn't give it",
-    "pathOption:kaplan:lowca_cieni:7:oponcza_cieni": "requirement: the effect needs the rank, it doesn't give it",
-    "pathOption:mnich:droga_cieni:21:jednosc_z_cieniami": "requirement: the effect needs the rank, it doesn't give it",
-    "pathOption:czarnoksieznik:lowca_demonow:17:skrzydla": "requirement: the effect needs the rank, it doesn't give it",
-    "pathOption:mag:alchemik:21:panaceum": "requirement: the effect needs the rank, it doesn't give it",
-    "talent:wojownik:5:straszliwy_okrzyk": "requirement: the effect needs the rank, it doesn't give it",
-    "ability:przetrwanie:sztuka_praktycznych_pulapek": "requirement: the effect needs the rank, it doesn't give it",
-    "ability:mistrzostwo_cieni:kolekcjoner_kosci": "requirement: the effect needs the rank, it doesn't give it",
-    "ability:tkanie_mgiel:ki_otoczenia": "requirement: the effect needs the rank, it doesn't give it",
-    "ability:magia_uniwersalna:utworzenie_krysztalow_komunikacji": "requirement: the effect needs the rank, it doesn't give it",
-    "ability:ksiega_inskrypcji:zwoj_teleportacji": "requirement: the effect needs the rank, it doesn't give it",
-    "pathOption:lotr:blazen:3:sztuczki_festynowe": "another creature's rank (who can find the hidden items)",
-    "pathOption:mnich:droga_ostrza:15:lustrzane_odbicia": "an enemy's rank (who can tell the real monk)",
-    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16:loza_mrocznych_magow": "allies' rank (who can join the lodge)",
-    "talent:czarnoksieznik:15:demoniczne_opetanie": "other creatures' rank (who can sense the demon)",
-    "ability:tkanie_mgiel:dlon_nieba_stopa_ziemi": "an enemy's rank (who can sense the effect)",
-    "ability:magia_uniwersalna:specjalizacja_w_iluzjach": "another creature's rank (who can see through the illusion)",
-    "ability:ksiega_paktow:umowa_pomniejsza_zmiana_wygladu": "another creature's rank (who can detect the aura)",
-    "ability:ksiega_paktow:umowa_zmiana_wygladu": "another creature's rank (who can detect the aura)",
-    "ability:ksiega_kosmosu:wywyzszenie_konstelara": "another creature's rank (who can sense the illusion)",
-    "ability:woda:hydrosfera": "the target's rank (who escapes the drowning test)",
-    "ability:ksiega_moczarow:sila_stwora": "the summoned Bog Elemental's rank, not the character's",
-    "ability:istoty_przywolane:pomniejszy_zywiolak_powietrza_ukrycie_w_otwartym_powietrzu": "a summoned creature's ability: other creatures' rank",
-    "ability:istoty_przywolane:pomniejszy_zywiolak_ognia_ogniste_ukrycie": "a summoned creature's ability: other creatures' rank",
-    "ability:istoty_przywolane:pomniejszy_zywiolak_ziemi_udawanie_skaly": "a summoned creature's ability: other creatures' rank",
-    "ability:istoty_przywolane:pomniejszy_zywiolak_wody_zlanie_z_woda": "a summoned creature's ability: other creatures' rank",
-    "ability:istoty_przywolane:zywiolak_tajemny_byt_magiczny": "a summoned creature's own skills, not the character's"
+    "pathOption:lowca:lowca_grubego_zwierza:8:trofea_mysliwskie": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:mistycyzm (1)"]
+    },
+    "pathOption:kaplan:lowca_cieni:7:oponcza_cieni": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:ukrycie (3)"]
+    },
+    "pathOption:mnich:droga_cieni:21:jednosc_z_cieniami": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:ukrycie (3)"]
+    },
+    "pathOption:czarnoksieznik:lowca_demonow:17:skrzydla": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:akrobatyka (4)"]
+    },
+    "pathOption:mag:alchemik:21:panaceum": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:pierwsza_pomoc_medycyna (5)"]
+    },
+    "talent:wojownik:5:straszliwy_okrzyk": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:zastraszanie_przesluchiwanie (4)"]
+    },
+    "ability:przetrwanie:sztuka_praktycznych_pulapek": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": [
+        "skill:sztuka_przetrwania (3)",
+        "skill:sztuka_przetrwania (4)",
+        "skill:sztuka_przetrwania (5)"
+      ]
+    },
+    "ability:mistrzostwo_cieni:kolekcjoner_kosci": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:mistycyzm (2)"]
+    },
+    "ability:tkanie_mgiel:ki_otoczenia": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:magia_uniwersalna:utworzenie_krysztalow_komunikacji": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:sztuka_magiczna (1)", "skill:sztuka_magiczna (2)"]
+    },
+    "ability:ksiega_inskrypcji:zwoj_teleportacji": {
+      "reason": "requirement: the effect needs the rank, it doesn't give it",
+      "mentions": ["skill:sztuka_magiczna (1)"]
+    },
+    "pathOption:lotr:blazen:3:sztuczki_festynowe": {
+      "reason": "another creature's rank (who can find the hidden items)",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "pathOption:mnich:droga_ostrza:15:lustrzane_odbicia": {
+      "reason": "an enemy's rank (who can tell the real monk)",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16:loza_mrocznych_magow": {
+      "reason": "allies' rank (who can join the lodge)",
+      "mentions": ["skill:sztuka_magiczna (3)"]
+    },
+    "talent:czarnoksieznik:15:demoniczne_opetanie": {
+      "reason": "other creatures' rank (who can sense the demon)",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:tkanie_mgiel:dlon_nieba_stopa_ziemi": {
+      "reason": "an enemy's rank (who can sense the effect)",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:magia_uniwersalna:specjalizacja_w_iluzjach": {
+      "reason": "another creature's rank (who can see through the illusion)",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:ksiega_paktow:umowa_pomniejsza_zmiana_wygladu": {
+      "reason": "another creature's rank (who can detect the aura)",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:ksiega_paktow:umowa_zmiana_wygladu": {
+      "reason": "another creature's rank (who can detect the aura)",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:ksiega_kosmosu:wywyzszenie_konstelara": {
+      "reason": "another creature's rank (who can sense the illusion)",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:woda:hydrosfera": {
+      "reason": "the target's rank (who escapes the drowning test)",
+      "mentions": ["skill:plywanie (2)"]
+    },
+    "ability:ksiega_moczarow:sila_stwora": {
+      "reason": "the summoned Bog Elemental's rank, not the character's",
+      "mentions": ["skill:atletyka (3)"]
+    },
+    "ability:istoty_przywolane:pomniejszy_zywiolak_powietrza_ukrycie_w_otwartym_powietrzu": {
+      "reason": "a summoned creature's ability: other creatures' rank",
+      "mentions": ["skill:wyczucie_aury (2)", "skill:wyczucie_aury (3)"]
+    },
+    "ability:istoty_przywolane:pomniejszy_zywiolak_ognia_ogniste_ukrycie": {
+      "reason": "a summoned creature's ability: other creatures' rank",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:istoty_przywolane:pomniejszy_zywiolak_ziemi_udawanie_skaly": {
+      "reason": "a summoned creature's ability: other creatures' rank",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:istoty_przywolane:pomniejszy_zywiolak_wody_zlanie_z_woda": {
+      "reason": "a summoned creature's ability: other creatures' rank",
+      "mentions": ["skill:wyczucie_aury (3)"]
+    },
+    "ability:istoty_przywolane:zywiolak_tajemny_byt_magiczny": {
+      "reason": "a summoned creature's own skills, not the character's",
+      "mentions": ["skill:mistycyzm (2)", "skill:wyczucie_aury (3)"]
+    }
   }
 }

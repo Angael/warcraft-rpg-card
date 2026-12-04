@@ -3,6 +3,8 @@
  * the handbook's engine rule data (@wrpg/handbook/grants.json) for the entries a character's
  * choices point at (race, origin, class, path options, talents, owned abilities) and returns the
  * skill rank grants per source, so derive() needs no v1 rule data or stored ledger for them.
+ * Race and origin abilities are reached only through their race or origin (handbook parentage),
+ * never through v1 ownership: v1 race books miss some and hold other races' abilities.
  * Use in: derive.ts (skill grants), inputs.ts (translating a v1 pick into a choice option id).
  * Keep out: rank arithmetic (./skills.ts), id translation (./idMap), v1 rule data.
  */
@@ -19,6 +21,15 @@ import { mapV1Id } from "./idMap/idMap";
 import type { SkillContribution } from "./skills";
 
 const GRANTS = (GRANTS_FILE as HandbookGrants).grants;
+
+/** Abilities a race or origin gives (`ability` grants): they count only through it. */
+const ENTRY_GRANTED_ABILITIES: ReadonlySet<string> = new Set(
+  Object.values(GRANTS).flatMap((grants) =>
+    grants.flatMap((grant) =>
+      grant.kind === "ability" ? [grant.abilityId] : [],
+    ),
+  ),
+);
 
 /** Handbook skill id → the skill key the sheet and saves use. */
 const SKILL_KEY_BY_HANDBOOK_ID: ReadonlyMap<string, SkillKey> = new Map(
@@ -81,7 +92,9 @@ const addRank = (
  * Skill grants of the given entries. `picks` holds choice picks by `choiceKey()`. An entry counts
  * once, under the first source that reaches it: a talent is both a talent pick and an owned
  * ability, and its "+1 level" must not apply twice. Ranks of one source combine by max (a v1 path
- * option can bundle several handbook options), increases add up.
+ * option can bundle several handbook options), increases add up. `ability` grants are followed
+ * (the ability's grants show under its own id); a race or origin ability passed in directly is
+ * skipped, since only its race or origin gives it.
  */
 export const collectSkillGrants = (
   entries: readonly GrantedEntry[],
@@ -97,7 +110,7 @@ export const collectSkillGrants = (
   const usedPicks = new Set<string>();
   const apply = (
     sourceId: string,
-    grant: Exclude<Grant, { kind: "choice" }>,
+    grant: GrantChoiceOption["grants"][number],
   ) => {
     const skillKey = skillKeyOf(grant.skillId);
     if (!skillKey) {
@@ -116,10 +129,14 @@ export const collectSkillGrants = (
       );
     }
   };
-  for (const { sourceId, entryId } of entries) {
-    if (seen.has(entryId)) continue;
+  const visit = (sourceId: string, entryId: string) => {
+    if (seen.has(entryId)) return;
     seen.add(entryId);
     for (const grant of handbookGrantsFor(entryId)) {
+      if (grant.kind === "ability") {
+        visit(grant.abilityId, grant.abilityId);
+        continue;
+      }
       if (grant.kind !== "choice") {
         apply(sourceId, grant);
         continue;
@@ -135,6 +152,9 @@ export const collectSkillGrants = (
       usedPicks.add(pickKey);
       for (const inner of option.grants) apply(sourceId, inner);
     }
+  };
+  for (const { sourceId, entryId } of entries) {
+    if (!ENTRY_GRANTED_ABILITIES.has(entryId)) visit(sourceId, entryId);
   }
   // A pick for an option or a choice the character doesn't have (rule data
   // changed, or the entry with the choice is gone) is kept but reported.

@@ -129,6 +129,7 @@ test("a curated grant must be stated in its entry", () => {
     ),
     [
       'grants origin:x:y: skillRank skill:przeszukiwanie 2: text has no "skill:przeszukiwanie (2)" mention',
+      "origin:x:y: skill:przeszukiwanie (1) not granted; add the grant or list it in notGrants",
     ],
   );
   assert.match(
@@ -157,18 +158,38 @@ test("a curated grant must be stated in its entry", () => {
   );
 });
 
-test("every stated rank is curated or explained, and explanations don't go stale", () => {
+test("every stated rank is curated or explained, mention by mention", () => {
   const entry = E({
     id: "talent:x:5:y",
     kind: "talent",
     text: "Jeśli posiadasz „Koncentracja (3)”, efekt rośnie.",
   });
-  assert.deepEqual(grantIssues(file(), byId(entry)), [
-    "talent:x:5:y: mentions skill:koncentracja with a rank; add the grant or a notGrants reason",
-  ]);
+  const missing =
+    "talent:x:5:y: skill:koncentracja (3) not granted; add the grant or list it in notGrants";
+  const note = (mentions: string[]) => ({
+    "talent:x:5:y": { reason: "requirement", mentions },
+  });
+  assert.deepEqual(grantIssues(file(), byId(entry)), [missing]);
+  assert.deepEqual(
+    grantIssues(file({}, note(["skill:koncentracja (3)"])), byId(entry)),
+    [],
+  );
+  // A reason without the mentions it covers explains nothing.
   assert.deepEqual(
     grantIssues(file({}, { "talent:x:5:y": "requirement" }), byId(entry)),
-    [],
+    ["notGrants talent:x:5:y: needs a reason and its mentions", missing],
+  );
+  // A new mention in an explained entry is not hidden by the old explanation.
+  const edited = E({
+    id: "talent:x:5:y",
+    kind: "talent",
+    text: "Jeśli posiadasz „Koncentracja (3)”, efekt rośnie. Otrzymujesz „Koncentracja (1)”.",
+  });
+  assert.deepEqual(
+    grantIssues(file({}, note(["skill:koncentracja (3)"])), byId(edited)),
+    [
+      "talent:x:5:y: skill:koncentracja (1) not granted; add the grant or list it in notGrants",
+    ],
   );
   const granted = file(
     {
@@ -176,10 +197,10 @@ test("every stated rank is curated or explained, and explanations don't go stale
         { kind: "skillRank", skillId: "skill:koncentracja", rank: 3 },
       ],
     },
-    { "talent:x:5:y": "requirement" },
+    note(["skill:koncentracja (3)"]),
   );
   assert.deepEqual(grantIssues(granted, byId(entry)), [
-    "notGrants talent:x:5:y: stale, every mentioned skill is granted",
+    "notGrants talent:x:5:y: stale skill:koncentracja (3) (granted or no longer in the text)",
   ]);
   // Creatures can't grant, so their mentions are not scanned.
   const creature = E({
@@ -189,8 +210,49 @@ test("every stated rank is curated or explained, and explanations don't go stale
   });
   assert.deepEqual(grantIssues(file(), byId(creature)), []);
   assert.match(
-    grantIssues(file({}, { "creature:x": "n/a" }), byId(creature))[0]!,
+    grantIssues(
+      file({}, { "creature:x": { reason: "n/a", mentions: ["x"] } }),
+      byId(creature),
+    )[0]!,
     /creature entries can't grant/,
+  );
+});
+
+test("race and origin ability grants equal the handbook parentage", () => {
+  const race = E({ id: "race:x", kind: "race" });
+  const own = E({ id: "ability:x:a", kind: "ability", parentId: "race:x" });
+  const other = E({ id: "ability:y:b", kind: "ability", parentId: "race:y" });
+  const entries = byId(race, own, other, E({ id: "race:y", kind: "race" }));
+  const ability = (abilityId: string) => ({ kind: "ability", abilityId });
+  const grantsOf = (x: unknown[], y: unknown[] = [ability("ability:y:b")]) =>
+    file({ "race:x": x, "race:y": y });
+  assert.deepEqual(
+    grantIssues(grantsOf([ability("ability:x:a")]), entries),
+    [],
+  );
+  assert.deepEqual(grantIssues(file(), entries), [
+    "grants race:x: child abilities not listed as ability grants: ability:x:a",
+    "grants race:y: child abilities not listed as ability grants: ability:y:b",
+  ]);
+  assert.deepEqual(
+    grantIssues(
+      grantsOf([ability("ability:x:a"), ability("ability:y:b")]),
+      entries,
+    ),
+    [
+      "grants race:x: ability grants that are not its child abilities: ability:y:b",
+    ],
+  );
+  const cls = E({ id: "class:x", kind: "class" });
+  assert.deepEqual(
+    grantIssues(
+      file({
+        "class:x": [ability("ability:x:a")],
+        "race:x": [ability("ability:x:a")],
+      }),
+      byId(cls, race, own),
+    ),
+    ["grants class:x: ability grants are only on races and origins"],
   );
 });
 
@@ -235,7 +297,7 @@ test("choices need 2+ uniquely named options and count toward completeness", () 
     ),
     [
       "grants class:x: choice advanced_skill: needs 2+ options",
-      "class:x: mentions skill:sztuka_magiczna with a rank; add the grant or a notGrants reason",
+      "class:x: skill:sztuka_magiczna (1) not granted; add the grant or list it in notGrants",
     ],
   );
 });

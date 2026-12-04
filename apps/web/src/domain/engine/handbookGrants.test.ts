@@ -2,7 +2,6 @@ import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
 import { CLASS_STARTING_DATA } from "@/data/starting/classStartingData";
 import { getRaceStartingData } from "@/data/starting/raceStartingData";
 import { CLASS_TALENT_DEFINITIONS } from "@/data/talents/classTalentData";
-import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { CLASS_ID, RACE_ID, isOriginId } from "@/types/enums";
 import type { HandbookGrants } from "@wrpg/handbook";
@@ -58,40 +57,25 @@ const differences = (
         `${source} ${key}: v1 ${v1[key] ?? "-"}, handbook ${handbook[key] ?? "-"}`,
     );
 
-const abilityEntries = (abilities: readonly { id?: string }[]) =>
-  abilities.map((ability) =>
-    ability.id ? mapV1Id("abilities", ability.id) : undefined,
-  );
-
 /** Every skill grant where the handbook (10.1.0) and v1 rule data (9.3.0) disagree. */
 const allDifferences = (): string[] => {
   const found: string[] = [];
   for (const raceId of Object.values(RACE_ID)) {
     const race = getRaceStartingData(raceId);
-    const book = getRaceAbilityBook(raceId);
     found.push(
       ...differences(
         `race:${raceId}`,
         v1Summary(race?.base.skills),
-        handbookSummary([
-          mapV1Id("races", raceId),
-          ...abilityEntries(book?.baseAbilities ?? []),
-        ]),
+        handbookSummary([mapV1Id("races", raceId)]),
       ),
     );
     for (const [originId, origin] of Object.entries(race?.origins ?? {})) {
       if (!isOriginId(originId)) continue;
-      const originBook = book?.origins.find(
-        (entry) => entry.originId === originId,
-      );
       found.push(
         ...differences(
           `origin:${originId}`,
           v1Summary(origin?.skills),
-          handbookSummary([
-            mapV1Id("origins", originId),
-            ...abilityEntries(originBook?.abilities ?? []),
-          ]),
+          handbookSummary([mapV1Id("origins", originId)]),
         ),
       );
     }
@@ -166,22 +150,36 @@ const allDifferences = (): string[] => {
 
 /**
  * Where the handbook grants (10.1.0, the truth per #35 decision 3) and v1 rule
- * data (9.3.0) disagree. Shadow mode reports these on real saves until the
- * sheet switches to the handbook grants; each needs a decision there (the
- * migrator turns covered bought levels into refunds).
+ * data (9.3.0) disagree. Race and origin grants include their handbook child
+ * abilities (parentage), not v1's race books. Shadow mode reports these on real
+ * saves until the sheet switches to the handbook grants; each needs a decision
+ * there (the migrator turns covered bought levels into refunds).
  */
 const KNOWN_DIFFERENCES = [
   // Grants that come with a race or origin ability; v1 never encoded those.
   // "Magia w Żyłach", "Głowa do Magii", "Maczuga od kołyski": one level above
-  // the class grant.
-  "origin:nocne_elfy__wysoko_urodzeni sm: v1 -, handbook +1",
+  // the class grant (see FORMAT.md › Grants for the ruling this assumes).
   "race:wysokie_elfy sm: v1 -, handbook +1",
+  "origin:nocne_elfy__wysoko_urodzeni sm: v1 -, handbook +1",
+  "origin:nagi__syrena sm: v1 -, handbook +1",
   "origin:ogry__ogrzy_magowie sm: v1 -, handbook +1",
   "race:ogry mbb: v1 -, handbook +1",
-  // "Żółw dotarł do wody!", "Życie w cieniach", "Jak ryba w wodzie".
+  // "Żółw dotarł do wody!", "Życie w cieniach", "Jak ryba w wodzie" (Murloki,
+  // Jinyu), "Postrach Wód", "Harmonia Wód", "Gibka Małpa", "Lud Lasów",
+  // "Stepowy Łupieżca", "Łupieżca", "Wola Nieumarłego", "Obładowani Handlarze".
   "race:tortollanie plywanie: v1 -, handbook 2",
   "origin:arakkoa__przeklety_arakkoa ukrycie: v1 -, handbook 2",
   "race:murloki plywanie: v1 -, handbook 3",
+  "race:jinyu plywanie: v1 -, handbook 3",
+  "race:jinyu koncentracja: v1 -, handbook 1",
+  "race:nagi plywanie: v1 -, handbook 4",
+  "race:hozeni unik: v1 -, handbook 1",
+  "race:furbolgi sztuka-przetrwania: v1 -, handbook 1",
+  "race:centaury przeszukiwanie: v1 -, handbook 1",
+  "race:gnolle przeszukiwanie: v1 -, handbook 1",
+  "origin:vrykule__vrykule_ymirjar wytrzymalosc: v1 -, handbook 1",
+  // v1 put Grummle's Targowanie (1) on the race and has no Atletyka (1).
+  "race:grummle atletyka: v1 -, handbook 1",
   // Race and origin grants of 10.1.0 that v1 rule data lacks.
   "race:wysokie_elfy wyczucie-aury: v1 -, handbook 1",
   "race:taureni sztuka-przetrwania: v1 -, handbook 1",
@@ -189,24 +187,14 @@ const KNOWN_DIFFERENCES = [
   "race:plemie_mrocznej_wloczni zegluga: v1 -, handbook 1",
   "origin:nieumarli__san_layn wyczucie-aury: v1 -, handbook 1",
   // v1's Syrena carries the Myrmidon's Parada (1) and v1's Pearlfin carries
-  // Ankoanie's grant and abilities; 10.1.0 gives both "Wyczucie Aury (1)".
+  // Ankoanie's Sztuka Przetrwania (1 i 2); 10.1.0 gives both "Wyczucie Aury (1)".
   "origin:nagi__syrena parada: v1 1, handbook -",
   "origin:nagi__syrena wyczucie-aury: v1 -, handbook 1",
   "origin:jinyu__jinyu_z_pearlfin sztuka-przetrwania: v1 2, handbook -",
   "origin:jinyu__jinyu_z_pearlfin wyczucie-aury: v1 -, handbook 1",
-  // v1 race books holding other races' abilities (#35 open question): Hozeni
-  // "Gibka Małpa" in Furbolgi, Centaury "Stepowy Łupieżca" in Kolcobestie,
-  // Gnolle "Łupieżca" in Koboldy. The grant follows the ability.
-  "race:furbolgi unik: v1 -, handbook 1",
-  "race:kolcobestie przeszukiwanie: v1 -, handbook 1",
-  "race:koboldy przeszukiwanie: v1 -, handbook 1",
-  // v1 Vulpera has no origin: its book carries Vol'dunai's "Mistrzowie
-  // Przetrwania", but Targowanie (1) is the Vol'dunai origin's own grant.
-  "race:vulpera sztuka-przetrwania: v1 -, handbook 3",
+  // Targowanie (1) belongs to the Vol'dunai origin, which v1 Vulpera lacks
+  // (v1 has no Vulpera origin, so its characters have no origin pick).
   "race:vulpera targowanie: v1 1, handbook -",
-  // 10.1.0 gives Grummle Targowanie (1) through "Obładowani Handlarze",
-  // which the v1 Grummle book lacks.
-  "race:grummle targowanie: v1 1, handbook -",
   // "rośnie na poziom wyżej": one level above the current rank, even past the
   // purchase cap. v1 granted rank 1, so nothing for a rank already at 1+.
   "talent:lotr/treningi_sprawnosciowe akrobatyka: v1 1, handbook +1",
@@ -260,7 +248,7 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
           for (const option of grant.options) {
             for (const inner of option.grants) skillIds.add(inner.skillId);
           }
-        } else skillIds.add(grant.skillId);
+        } else if (grant.kind !== "ability") skillIds.add(grant.skillId);
       }
     }
     expect([...skillIds].filter((id) => !skillKeyOf(id))).toEqual([]);
@@ -301,6 +289,26 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
       { sourceId: "path", amount: 1 },
     ]);
     expect(result.pendingChoices).toEqual([]);
+  });
+
+  it("follows race abilities only from their race", () => {
+    const viaRace = collectSkillGrants(
+      [{ sourceId: "race:murloki", entryId: "race:murloki" }],
+      {},
+    );
+    expect(viaRace.ranks.plywanie).toEqual([
+      { sourceId: "ability:murloki:jak_ryba_w_wodzie", amount: 3 },
+    ]);
+    const owned = collectSkillGrants(
+      [
+        {
+          sourceId: "ability:murloki:jak_ryba_w_wodzie",
+          entryId: "ability:murloki:jak_ryba_w_wodzie",
+        },
+      ],
+      {},
+    );
+    expect(owned.ranks).toEqual({});
   });
 
   it("gives a choice's grants only for a known pick and reports the rest", () => {

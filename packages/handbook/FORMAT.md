@@ -85,10 +85,15 @@ What a race, origin, class, path option, talent or ability gives a character liv
 `packages/handbook/grants.json`, keyed by entry id (types and semantics: `src/grants.ts`). It is
 **hand data**: `text` stays verbatim, and the engine reads the grants, never the prose. It is a
 separate file so the character sheet can import it eagerly while the ~3 MB entry data stays lazy.
-- Only skill grants exist so far: `skillRank` ("Atletyka (1 i 2)" → rank 2; "(2, 3, 4)" → 4) and
-  `skillRankIncrease` ("+1 poziom umiejętności „Majsterkowanie”", "Podnosi „X” na poziom wyżej",
-  "Magia w Żyłach": one level above what the character has). Other effects stay in `text` until
-  their engine area lands, so a missing kind is not a claim that the entry gives nothing else.
+- Only skill grants and race/origin abilities exist so far: `skillRank` ("Atletyka (1 i 2)" → rank
+  2; "(2, 3, 4)" → 4), `skillRankIncrease` ("+1 poziom umiejętności „Majsterkowanie”", "Podnosi
+  „X” na poziom wyżej", "Magia w Żyłach": one level above what the character has) and `ability`.
+  Other effects stay in `text` until their engine area lands, so a missing kind is not a claim
+  that the entry gives nothing else.
+- `ability` grants list a race's or origin's traits: exactly its child abilities (`parentId`), no
+  more and no less (the validator checks both ways). The engine reaches a race ability's grants
+  only through its race or origin, never through other ownership, so a misplaced copy of another
+  race's ability gives nothing.
 - `choice` holds "X lub Y" picks: `{ kind: "choice", id, options: [{ id, grants }] }`, ids are slugs,
   an option's `grants` may be `[]` (its effects are other kinds), no nested choices. The pick is
   saved under `<entryId>/<choice id>` (`choiceKey()`).
@@ -98,9 +103,17 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
   may pass the purchase cap).
 - The validator (`scripts/grant-checks.ts`) requires the entry's `text`/`fields`/`quest` to state
   each `skillRank` ("Name (rank)", inflections and handbook typos allowed) and to name the skill of
-  each `skillRankIncrease`. Every skill rank mention in a grantable entry must be curated or listed
-  in `notGrants` with a reason (a requirement, an enemy's or a summon's rank), so a new or edited
-  entry can't silently drop a grant. Requirements (`requirements`) are never read as grants.
+  each `skillRankIncrease`. Every skill rank mention in a grantable entry must be granted at that
+  rank (or by an increase on that skill) or listed in `notGrants`:
+  `{ "<entryId>": { "reason": "...", "mentions": ["skill:ukrycie (3)"] } }` (`(+)` for an increase
+  mention). Listing exact mentions means a new or edited mention in an explained entry still
+  fails, and a listed mention that is gone or now granted is reported as stale. Requirements
+  (`requirements`) are never read as grants.
+- Assumed ruling (ask the table if it matters): "Magia w Żyłach" and its siblings ("SM (1); if you
+  already have it [from the class], SM (2) instead; if you also have that, SM (3)") are read as a
+  standing +1 level, not a value fixed at creation. A later grant of the same skill therefore
+  stays one level below the result (class SM (1), a path option's SM (2) later → SM (3)), and the
+  extra level also sits on top of levels bought with PU.
 
 ## Entry links in text
 The wiki auto-links a name in „quotes” that exactly matches an entry, plus the first mention of each
