@@ -4,9 +4,14 @@
  * before it drives the UI.
  * Use in: ./shadowReporter.ts (analytics) and tests. Old values are read from
  * a character that went through the v1 load path (normalise + reconcile).
+ * Mismatches hold raw save values (v1 stores some picks as labels, and a
+ * broken save may hold any text): they are local. Only ./shadowReporter.ts
+ * sends them, through the vocabulary gate in ./analyticsSafe.ts. A literal
+ * added to a check below goes in SHADOW_LITERALS, or it is dropped.
  * Keep out: sending events, UI, and any write back to the character.
  */
 import { getMinGrantedSkillRank } from "@/domain/character/persistence";
+import { ZANDALARI_LOA_CHOICE_KEY } from "@/domain/character/zandalariLoaIds";
 import {
   calculateSkillChance,
   getCharacteristicTotal,
@@ -21,26 +26,74 @@ import { CHARACTERISTICS, isAbilitySchoolId } from "@/types/enums";
 import type { SourceValueMap } from "@/types/grants/unified";
 import { type AlchemyCircleKey, type DerivedCharacter, derive } from "./derive";
 import { mapV1Id } from "./idMap/idMap";
-import { inputsFromV1Character } from "./inputs";
+import { type V1Unresolved, inputsFromV1Character } from "./inputs";
 
-export type ShadowArea =
-  | "characteristic_bonus"
-  | "characteristic_total"
-  | "skill_granted_rank"
-  | "skill_rank"
-  | "skill_chance_bonus"
-  | "skill_chance"
-  | "resource_max"
-  | "resource_bonus"
-  | "armor_bonus"
-  | "points"
-  | "ability_grant"
-  | "school_unlock"
-  | "school_circle"
-  | "alchemy_free_slots"
-  | "movement"
-  | "unresolved_choice"
-  | "id_map";
+const SHADOW_AREAS = [
+  "characteristic_bonus",
+  "characteristic_total",
+  "skill_granted_rank",
+  "skill_rank",
+  "skill_chance_bonus",
+  "skill_chance",
+  "resource_max",
+  "resource_bonus",
+  "armor_bonus",
+  "points",
+  "ability_grant",
+  "school_unlock",
+  "school_circle",
+  "alchemy_free_slots",
+  "movement",
+  "unresolved_choice",
+  "pending_choice",
+  "id_map",
+] as const;
+
+export type ShadowArea = (typeof SHADOW_AREAS)[number];
+
+/**
+ * Words this comparison writes itself (areas, fixed ids and values, prefixes
+ * of unresolved choices). Ids from catalogs and rule data need no entry here.
+ */
+export const SHADOW_LITERALS: readonly string[] = [
+  ...SHADOW_AREAS,
+  // Fixed ids of the checks below.
+  "health",
+  "energy",
+  "stamina",
+  "preparationPoints",
+  "talents",
+  "triumfBaseline",
+  "freeBasicPu",
+  "generalPu",
+  "alchemyRecipePu",
+  "movement",
+  "charge",
+  "run",
+  // Fixed values.
+  "unlocked",
+  "v1",
+  "unmapped",
+  "missing rule data",
+  "pending",
+  "empty in v1 save",
+  "not recorded by v1",
+  // Unresolved choice prefixes: v1 reader fields (./inputs.ts) and derive().
+  "originId",
+  "pathId",
+  "chosenStat",
+  "chosenAbility",
+  "advancedSkillPackage",
+  "pathDecision",
+  "talentDecision",
+  "handbook",
+  "skill",
+  "alchemyQuest",
+  "race",
+  "origin",
+  "class",
+  "talent",
+];
 
 export interface ShadowMismatch {
   area: ShadowArea;
@@ -57,6 +110,8 @@ const sortedList = (values: Iterable<string>) => [...values].sort().join(",");
 export interface ShadowResult {
   derived: DerivedCharacter;
   mismatches: ShadowMismatch[];
+  /** v1 values the reader could not recognise (also in `mismatches`, as "<field>:<value>"). */
+  unreadable: V1Unresolved[];
 }
 
 export const compareWithLegacy = (legacy: Character): ShadowResult => {
@@ -100,7 +155,14 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
       grantedRank,
     );
     const chanceBonus = legacy.skillChanceBonusesByKey[reference.key] ?? 0;
-    check("skill_granted_rank", reference.key, grantedRank, next.grantedRank);
+    // v1 counts every unpaid level as granted; the engine splits them into
+    // grants and free levels (rank increases).
+    check(
+      "skill_granted_rank",
+      reference.key,
+      grantedRank,
+      next.grantedRank + next.freeLevels.length,
+    );
     check("skill_rank", reference.key, rank, next.rank);
     check(
       "skill_chance_bonus",
@@ -290,9 +352,36 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
   check("movement", "charge", combatStats.charge, derived.movement.charge);
   check("movement", "run", combatStats.run, derived.movement.run);
 
-  for (const choice of [...unreadable, ...derived.unresolvedChoices]) {
-    check("unresolved_choice", choice, "", "missing rule data");
+  const unresolvedIds = new Set([
+    ...unreadable.map(({ field, value }) => `${field}:${value}`),
+    ...derived.unresolvedChoices,
+  ]);
+  for (const id of unresolvedIds) {
+    check("unresolved_choice", id, "", "missing rule data");
   }
 
-  return { derived, mismatches };
+  // A choice with no pick gives nothing on either side, so every value above
+  // can agree while a grant is missing. Report each, with why v1 has no pick:
+  // v1 records the class advanced skill package and the Zandalari Loa. A
+  // package v1 has but the reader could not recognise is already reported
+  // above, so not again here.
+  const classEntryId = mapV1Id("classes", legacy.classId);
+  const packageUnreadable = unreadable.some(
+    (entry) => entry.field === "advancedSkillPackage",
+  );
+  for (const choice of derived.pendingChoices) {
+    const recordedByV1 =
+      (classEntryId !== undefined &&
+        choice === `${classEntryId}/advanced_skill`) ||
+      choice === ZANDALARI_LOA_CHOICE_KEY;
+    if (recordedByV1 && packageUnreadable) continue;
+    check(
+      "pending_choice",
+      choice,
+      recordedByV1 ? "empty in v1 save" : "not recorded by v1",
+      "pending",
+    );
+  }
+
+  return { derived, mismatches, unreadable };
 };

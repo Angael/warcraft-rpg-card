@@ -137,7 +137,7 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
   [RACE_ID.wysokie_elfy]: {
     base: {
       stats: { AGY: 2, PER: 2, STA: -2 },
-      skills: [],
+      skills: [{ skillKey: "wyczucie-aury", rank: 1 }],
     },
     origins: {
       [ORIGIN_ID.wysokie_elfy__pakt_upadku]: {
@@ -177,7 +177,7 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
   [RACE_ID.taureni]: {
     base: {
       stats: { STR: 2, STA: 4, AGY: -2, PER: -2 },
-      skills: [],
+      skills: [{ skillKey: "sztuka-przetrwania", rank: 1 }],
     },
     origins: {
       [ORIGIN_ID.taureni__taureni_wysokogorscy]: {
@@ -241,7 +241,10 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
   [RACE_ID.plemie_mrocznej_wloczni]: {
     base: {
       stats: { AGY: 2, SPT: 3 },
-      skills: [],
+      skills: [
+        { skillKey: "plywanie", rank: 1 },
+        { skillKey: "zegluga", rank: 1 },
+      ],
     },
     origins: {},
   },
@@ -268,7 +271,7 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
       },
       [ORIGIN_ID.nieumarli__san_layn]: {
         stats: { AGY: 3 },
-        skills: [],
+        skills: [{ skillKey: "wyczucie-aury", rank: 1 }],
       },
     },
   },
@@ -292,7 +295,7 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
   [RACE_ID.tortollanie]: {
     base: {
       stats: { STA: 5, SPT: 3, AGY: -3 },
-      skills: [],
+      skills: [{ skillKey: "plywanie", rank: 2 }],
     },
     origins: {},
   },
@@ -322,7 +325,10 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
       },
       [ORIGIN_ID.arakkoa__przeklety_arakkoa]: {
         stats: { SPT: 3 },
-        skills: [{ skillKey: "wyczucie-aury", rank: 1 }],
+        skills: [
+          { skillKey: "wyczucie-aury", rank: 1 },
+          { skillKey: "ukrycie", rank: 2 },
+        ],
       },
     },
   },
@@ -372,45 +378,51 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
         PER: -2,
         CHA: -2,
       },
-      skills: [{ skillKey: "unik", rank: 1 }],
+      skills: [
+        { skillKey: "unik", rank: 1 },
+        { skillKey: "plywanie", rank: 3 },
+      ],
     },
     origins: {},
   },
   [RACE_ID.nagi]: {
     base: {
       stats: { AGY: 3 },
-      skills: [],
+      skills: [{ skillKey: "plywanie", rank: 4 }],
     },
     origins: {
       [ORIGIN_ID.nagi__syrena]: {
         stats: { STR: 4, INT: -2 },
-        skills: [{ skillKey: "parada", rank: 1 }],
+        skills: [{ skillKey: "wyczucie-aury", rank: 1 }],
       },
     },
   },
   [RACE_ID.jinyu]: {
     base: {
       stats: { SPT: 3 },
-      skills: [],
+      skills: [
+        { skillKey: "plywanie", rank: 3 },
+        { skillKey: "koncentracja", rank: 1 },
+      ],
     },
     origins: {
       [ORIGIN_ID.jinyu__jinyu_z_pearlfin]: {
         stats: { AGY: 2, STR: 2, SPT: -2 },
-        skills: [{ skillKey: "sztuka-przetrwania", rank: 2 }],
+        skills: [{ skillKey: "wyczucie-aury", rank: 1 }],
       },
     },
   },
   [RACE_ID.hozeni]: {
     base: {
       stats: { AGY: 3, CHA: 2, PER: 2, INT: -2 },
-      skills: [],
+      skills: [{ skillKey: "unik", rank: 1 }],
     },
     origins: {},
   },
   [RACE_ID.furbolgi]: {
     base: {
       stats: { STA: 4, SPT: 3, STR: 2, CHA: -2, INT: -2 },
-      skills: [],
+      skills: [{ skillKey: "sztuka-przetrwania", rank: 1 }],
     },
     origins: {},
   },
@@ -450,14 +462,14 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
       },
       [ORIGIN_ID.vrykule__vrykule_ymirjar]: {
         stats: { STA: 5, CHA: -2 },
-        skills: [],
+        skills: [{ skillKey: "wytrzymalosc", rank: 1 }],
       },
     },
   },
   [RACE_ID.centaury]: {
     base: {
       stats: { STR: 3, AGY: 4, INT: -2 },
-      skills: [],
+      skills: [{ skillKey: "przeszukiwanie", rank: 1 }],
     },
     origins: {},
   },
@@ -471,7 +483,7 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
   [RACE_ID.gnolle]: {
     base: {
       stats: { STR: 2, AGY: 3 },
-      skills: [],
+      skills: [{ skillKey: "przeszukiwanie", rank: 1 }],
     },
     origins: {},
   },
@@ -495,7 +507,10 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
   [RACE_ID.vulpera]: {
     base: {
       stats: { AGY: 3, PER: 2 },
-      skills: [{ skillKey: "targowanie", rank: 1 }],
+      skills: [
+        { skillKey: "targowanie", rank: 1 },
+        { skillKey: "sztuka-przetrwania", rank: 3 },
+      ],
     },
     origins: {},
   },
@@ -509,7 +524,10 @@ const RACE_STARTING_DATA: Record<RaceId, RaceEntry> = {
   [RACE_ID.grummle]: {
     base: {
       stats: { STA: 3, INT: 2, CHA: 2, AGY: -2 },
-      skills: [{ skillKey: "targowanie", rank: 1 }],
+      skills: [
+        { skillKey: "targowanie", rank: 1 },
+        { skillKey: "atletyka", rank: 1 },
+      ],
     },
     origins: {},
   },

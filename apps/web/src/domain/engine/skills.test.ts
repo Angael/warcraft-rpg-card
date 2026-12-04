@@ -23,6 +23,7 @@ const STAT = 40;
 
 const skillsInputs = (overrides: Partial<SkillsInputs> = {}): SkillsInputs => ({
   grants: {},
+  increases: {},
   chanceGrants: {},
   boughtLevels: {},
   modifiers: [],
@@ -145,6 +146,67 @@ describe("deriveSkills (#35 skills slice)", () => {
       }),
     ).parada;
     expect(high.nextLevelCost).toBe(3);
+  });
+
+  it("fills free levels from a rank increase above grants and purchases, without refunds", () => {
+    const increase = { atletyka: [{ sourceId: "talent", amount: 1 }] };
+    const bought = deriveSkills(
+      skillsInputs({
+        level: 1,
+        boughtLevels: { atletyka: [1, 2] },
+        increases: increase,
+      }),
+    ).atletyka;
+    // Past the level-1 purchase cap (2), and the bought levels keep their PU.
+    expect(bought.purchaseCap).toBe(2);
+    expect(bought.rank).toBe(3);
+    expect(bought.freeLevels).toEqual([3]);
+    expect(bought.boughtLevels).toEqual([1, 2]);
+    expect(bought.refunds).toEqual([]);
+    expect(bought.nextLevelCost).toBeNull();
+
+    const aboveGrant = deriveSkills(
+      skillsInputs({
+        grants: { atletyka: [{ sourceId: "class", amount: 2 }] },
+        increases: increase,
+      }),
+    ).atletyka;
+    expect(aboveGrant.grantedRank).toBe(2);
+    expect(aboveGrant.freeLevels).toEqual([3]);
+    expect(aboveGrant.rank).toBe(3);
+    expect(aboveGrant.grantedIncreases).toEqual(increase.atletyka);
+  });
+
+  it("lets a free level fill a gap, and strands the level above when it goes", () => {
+    const inputs = {
+      boughtLevels: { atletyka: [1, 2, 4] },
+      increases: { atletyka: [{ sourceId: "path", amount: 1 }] },
+    };
+    const withIncrease = deriveSkills(skillsInputs(inputs)).atletyka;
+    expect(withIncrease.freeLevels).toEqual([3]);
+    expect(withIncrease.rank).toBe(4);
+    expect(withIncrease.refunds).toEqual([]);
+    const without = deriveSkills(
+      skillsInputs({ ...inputs, increases: {} }),
+    ).atletyka;
+    expect(without.rank).toBe(2);
+    expect(without.refunds).toEqual([{ level: 4, pu: 1, reason: "stranded" }]);
+  });
+
+  it("adds increases up, stopping at the skill's maximum", () => {
+    const skill = deriveSkills(
+      skillsInputs({
+        grants: { parada: [{ sourceId: "class", amount: 2 }] },
+        increases: {
+          parada: [
+            { sourceId: "a", amount: 1 },
+            { sourceId: "b", amount: 1 },
+          ],
+        },
+      }),
+    ).parada;
+    expect(skill.freeLevels).toEqual([3]);
+    expect(skill.rank).toBe(3);
   });
 
   it("adds a temporary rank bonus on top, without changing the PU price", () => {

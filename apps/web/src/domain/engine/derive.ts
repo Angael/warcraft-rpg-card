@@ -2,7 +2,17 @@
  * Why: pure derive(inputs) for #35. Rebuilds every grant from the player's
  * choices (race, origin, class creation picks, path and talent decisions,
  * alchemy quests) and calculates the sheet with a per-source breakdown, so
- * nothing computed has to be stored in the save.
+ * nothing computed has to be stored in the save. Skill ranks come from the
+ * handbook's grant data (./handbookGrants.ts) for every entry the choices point
+ * at: race and origin (with their handbook child abilities), class, path
+ * options, talents and other owned abilities. The other areas still use v1
+ * rule data.
+ * KNOWN LIMITATION (until the unlocks area): `abilities` (the ability list) is
+ * still v1 ownership (v1 race books, decisions), while skill grants follow the
+ * handbook's race/origin parentage. They can disagree: a race ability the v1
+ * book lacks gives its skill grant but is not in `abilities` (Grummle
+ * "Obładowani Handlarze"), and another race's ability a v1 book holds is in
+ * `abilities` but gives nothing (Hozeni "Gibka Małpa" for Furbolgi).
  * Use in: shadow mode (./shadow.ts) today; the sheet once each area is proven.
  * Inputs are ids only (./inputs.ts); nothing here matches by display name.
  * Abilities are keyed by handbook id, so two v1 ids for the same handbook
@@ -53,7 +63,8 @@ import type {
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
 import type { TalentTier } from "@/types/talentProgression";
-import { mapV1Id } from "./idMap/idMap";
+import { type GrantedEntry, collectSkillGrants } from "./handbookGrants";
+import { mapV1Id, mapV1PathOption } from "./idMap/idMap";
 import type { EngineInputs, EngineModifier } from "./inputs";
 import { type DerivedSkill, deriveSkills } from "./skills";
 
@@ -107,7 +118,10 @@ export interface DerivedCharacter {
   };
   armorBonus: Breakdown;
   points: Record<PointsBonusKey, Breakdown>;
-  /** Keyed by handbook id (or `v1:<id>` when unmapped). */
+  /**
+   * Keyed by handbook id (or `v1:<id>` when unmapped). v1 ownership for now,
+   * not the handbook race/origin parentage skill grants use (see the header).
+   */
   abilities: Record<string, DerivedAbility>;
   unlockedSchools: Partial<Record<AbilitySchoolId, string[]>>;
   schoolCircles: Partial<Record<AbilitySchoolId, Breakdown>>;
@@ -115,6 +129,8 @@ export interface DerivedCharacter {
   movement: { movement: number; charge: number; run: number };
   /** Choices that point at rule data that no longer exists ("<source>:<optionId>"). */
   unresolvedChoices: string[];
+  /** Handbook grant choices the player has not picked yet (`<entryId>/<choiceId>`). */
+  pendingChoices: string[];
 }
 
 export interface GrantSource {
@@ -146,9 +162,6 @@ const CREATION_ORDER = 0;
 // v1 does not record when a quest was finished; treat quests as the latest source.
 const QUEST_ORDER = Number.POSITIVE_INFINITY;
 
-const sameSkillSet = (a: readonly string[], b: readonly string[]) =>
-  a.length === b.length && a.every((key) => b.includes(key));
-
 const creationSources = (
   inputs: EngineInputs,
   unresolved: string[],
@@ -164,7 +177,6 @@ const creationSources = (
       `race:${inputs.raceId}`,
       toEffects({
         statBonuses: race.base.stats,
-        skillRanks: race.base.skills,
         abilities: (raceBook?.baseAbilities ?? []).flatMap((ability) =>
           ability.id ? [{ id: ability.id }] : [],
         ),
@@ -183,7 +195,6 @@ const creationSources = (
       `origin:${inputs.originId}`,
       toEffects({
         statBonuses: origin.stats,
-        skillRanks: origin.skills,
         abilities: originAbilities.flatMap((ability) =>
           ability.id ? [{ id: ability.id }] : [],
         ),
@@ -195,24 +206,10 @@ const creationSources = (
   if (classData) {
     const sourceId = `class:${inputs.classId}`;
     const stats: Partial<Record<string, number>> = { ...classData.stats };
-    const { chosenStat, chosenAbilityId, advancedSkillPackage } =
-      inputs.creation;
+    const { chosenStat, chosenAbilityId } = inputs.creation;
     if (chosenStat && classData.choiceStats) {
       stats[chosenStat] =
         (stats[chosenStat] ?? 0) + classData.choiceStats.bonus;
-    }
-    const advancedSkills = advancedSkillPackage
-      ? classData.advancedSkillChoice?.options.find((option) =>
-          sameSkillSet(
-            option.map((grant) => grant.skillKey),
-            advancedSkillPackage,
-          ),
-        )
-      : undefined;
-    if (advancedSkillPackage && !advancedSkills) {
-      unresolved.push(
-        `${sourceId}:advancedSkillPackage:${advancedSkillPackage.join("+")}`,
-      );
     }
     const starterAbilities = getClassStarterAbilities(inputs.classId);
     const chosenAbility = chosenAbilityId
@@ -227,12 +224,6 @@ const creationSources = (
       sourceId,
       toEffects({
         statBonuses: stats,
-        skillRanks: [
-          ...classData.basicSkills,
-          ...classData.combatSkills,
-          ...classData.advancedSkills,
-          ...(advancedSkills ?? []),
-        ],
         abilities: [
           ...starterAbilities.alwaysGranted,
           ...(chosenAbility ? [chosenAbility] : []),
@@ -376,6 +367,64 @@ export const resolveConditionals = (
   return resolved;
 };
 
+// The handbook entries the choices point at, under the source ids the v1
+// grants use, so breakdowns and the shadow comparison line up. Race and origin
+// abilities come through their race or origin (collectSkillGrants follows the
+// handbook parentage and ignores them as owned abilities). Other owned
+// abilities come last, under their own id, so a talent that is also an owned
+// ability keeps its talent source. Picks whose v1 rule data is gone are skipped
+// here: decisionSources reports them.
+const grantedHandbookEntries = (
+  inputs: EngineInputs,
+  abilities: Record<string, DerivedAbility>,
+  unresolved: string[],
+): GrantedEntry[] => {
+  const entries: GrantedEntry[] = [];
+  const add = (sourceId: string, entryId: string | undefined) => {
+    if (entryId) entries.push({ sourceId, entryId });
+    else unresolved.push(`handbook:${sourceId}`);
+  };
+  add(`race:${inputs.raceId}`, mapV1Id("races", inputs.raceId));
+  if (inputs.originId) {
+    add(`origin:${inputs.originId}`, mapV1Id("origins", inputs.originId));
+  }
+  add(`class:${inputs.classId}`, mapV1Id("classes", inputs.classId));
+  for (const decision of inputs.pathDecisions) {
+    const sourceId = buildPathDecisionSourceId(
+      decision.classId,
+      decision.pathId,
+      decision.level,
+    );
+    const definition = getPathDecisionForLevel(
+      decision.classId,
+      decision.pathId,
+      decision.level,
+    );
+    for (const { optionId } of decision.options) {
+      if (!definition?.options.some((option) => option.optionId === optionId))
+        continue;
+      const mapped = mapV1PathOption(decision.pathId, optionId) ?? [];
+      if (mapped.length === 0) add(`${sourceId}:${optionId}`, undefined);
+      for (const entryId of mapped) add(sourceId, entryId);
+    }
+  }
+  for (const decision of inputs.talentDecisions) {
+    const known = getClassTalentDecisionForTier(
+      decision.classId,
+      decision.tier as TalentTier,
+    )?.options.some((option) => option.optionId === decision.optionId);
+    if (!known) continue;
+    add(
+      `${decision.classId}::talent::${decision.tier}`,
+      mapV1Id("talents", `${decision.classId}/${decision.optionId}`),
+    );
+  }
+  for (const { handbookId } of Object.values(abilities)) {
+    if (handbookId) entries.push({ sourceId: handbookId, entryId: handbookId });
+  }
+  return entries;
+};
+
 const emptyBreakdown = (): Breakdown => ({ total: 0, parts: [] });
 
 const addPart = (
@@ -419,7 +468,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const statGrants = Object.fromEntries(
     CHARACTERISTICS.map((stat) => [stat, emptyBreakdown()]),
   ) as Record<Characteristic, Breakdown>;
-  const skillGrants: Record<SkillKey, Contribution[]> = {};
   const skillChance: Record<SkillKey, Breakdown> = {};
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
@@ -435,13 +483,8 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         addPart(statGrants[stat as Characteristic], sourceId, amount);
       }
     }
-    for (const grant of effects.skillRanks ?? []) {
-      skillGrants[grant.skillKey] ??= [];
-      const parts = skillGrants[grant.skillKey];
-      const existing = parts.find((part) => part.sourceId === sourceId);
-      if (existing) existing.amount = Math.max(existing.amount, grant.rank);
-      else parts.push({ sourceId, amount: grant.rank });
-    }
+    // effects.skillRanks (v1 rule data) is ignored: skill ranks come from the
+    // handbook grants below.
     for (const grant of effects.skillChanceBonuses ?? []) {
       addPart(
         breakdownMap(skillChance, grant.skillKey),
@@ -568,7 +611,29 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
-  // v1 stop-gap (#35): ledger skill grants replace rule-data ones when given.
+  const abilities: Record<string, DerivedAbility> = {};
+  for (const v1Id of new Set([...abilityGrants.keys(), ...bought])) {
+    const handbookId = mapV1Id("abilities", v1Id);
+    const key = handbookId ?? `v1:${v1Id}`;
+    abilities[key] ??= { handbookId, v1Ids: [], grantedBy: [], bought: false };
+    const ability = abilities[key];
+    ability.v1Ids.push(v1Id);
+    for (const sourceId of abilityGrants.get(v1Id) ?? []) {
+      if (!ability.grantedBy.includes(sourceId))
+        ability.grantedBy.push(sourceId);
+    }
+    ability.bought ||= bought.has(v1Id);
+  }
+
+  const handbookSkills = collectSkillGrants(
+    grantedHandbookEntries(inputs, abilities, unresolvedChoices),
+    inputs.grantChoices,
+  );
+  unresolvedChoices.push(
+    ...handbookSkills.unresolved.map((id) => `handbook:${id}`),
+  );
+  // v1 stop-gap (#35): ledger skill grants replace the handbook ones when
+  // given, so the sheet keeps main's grant baseline until it switches over.
   const v1Grants = v1Ledger?.skillRankGrantsByKey;
   const skills: Record<SkillKey, DerivedSkill> = deriveSkills({
     grants: v1Grants
@@ -583,7 +648,8 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
               .filter((part) => part.amount > 0),
           ]),
         )
-      : skillGrants,
+      : handbookSkills.ranks,
+    increases: v1Grants ? {} : handbookSkills.increases,
     chanceGrants: skillChance,
     boughtLevels: inputs.boughtSkillLevels,
     modifiers: inputs.modifiers,
@@ -596,20 +662,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const healthBonus = resource("health");
   const energyBonus = resource("energy");
   const staminaBonus = resource("stamina");
-
-  const abilities: Record<string, DerivedAbility> = {};
-  for (const v1Id of new Set([...abilityGrants.keys(), ...bought])) {
-    const handbookId = mapV1Id("abilities", v1Id);
-    const key = handbookId ?? `v1:${v1Id}`;
-    abilities[key] ??= { handbookId, v1Ids: [], grantedBy: [], bought: false };
-    const ability = abilities[key];
-    ability.v1Ids.push(v1Id);
-    for (const sourceId of abilityGrants.get(v1Id) ?? []) {
-      if (!ability.grantedBy.includes(sourceId))
-        ability.grantedBy.push(sourceId);
-    }
-    ability.bought ||= bought.has(v1Id);
-  }
 
   return {
     characteristics,
@@ -662,5 +714,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       run: calculateRun(total("AGY")),
     },
     unresolvedChoices,
+    pendingChoices: handbookSkills.pendingChoices,
   };
 };

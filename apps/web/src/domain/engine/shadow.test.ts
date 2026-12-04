@@ -2,6 +2,7 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import {
   applyPathDecisionSelection,
   buildPathDecisionId,
@@ -28,6 +29,7 @@ import {
   type OriginId,
   RACE_ID,
   type RaceId,
+  isOriginId,
 } from "@/types/enums";
 import type { TalentTier } from "@/types/talentProgression";
 import { describe, expect, it, vi } from "vitest";
@@ -42,10 +44,13 @@ import {
   normalizeAndReconcileCharacter,
   parseStoredCharacter,
 } from "../character/persistence";
+import { toSafeValue } from "./analyticsSafe";
+import { inputsFromV1Character } from "./inputs";
 import { type ShadowMismatch, compareWithLegacy } from "./shadow";
 import {
   MAX_SHADOW_EVENTS_PER_SESSION,
   createShadowReporter,
+  toSafeError,
 } from "./shadowReporter";
 
 const load = (save: unknown): Character => {
@@ -73,6 +78,7 @@ const create = ({
   chosenStat = "",
   chosenAbilityId = "",
   advancedChoiceIdx = 0,
+  zandalariLoa = null,
 }: {
   raceId: RaceId;
   originId: OriginId | "";
@@ -81,6 +87,7 @@ const create = ({
   chosenStat?: string;
   chosenAbilityId?: string;
   advancedChoiceIdx?: number;
+  zandalariLoa?: ZandalariLoaId | null;
 }) => {
   const raceBook = getRaceAbilityBook(raceId);
   return normalizeAndReconcileCharacter(
@@ -95,6 +102,7 @@ const create = ({
       chosenStat,
       chosenAbilityId,
       advancedChoiceIdx,
+      zandalariLoa,
       raceData: getRaceStartingData(raceId),
       raceAbilityBook: raceBook,
       originData: originId ? getOriginStartingData(raceId, originId) : null,
@@ -254,6 +262,143 @@ describe("engine shadow mode (#35)", () => {
     expect(compareWithLegacy(character).mismatches).toEqual([]);
   });
 
+  it("translates the v1 advanced skill package into the handbook class choice", () => {
+    const character = create({
+      raceId: RACE_ID.draenei,
+      originId: ORIGIN_ID.draenei__draenei_z_exodaru,
+      classId: CLASS_ID.lowca,
+      pathId: CLASS_PATH_ID.lowca_wladca_bestii,
+      chosenAbilityId: "school:strzelectwo:duchowy_strzal",
+      advancedChoiceIdx: 1,
+    });
+    expect(inputsFromV1Character(character).inputs.grantChoices).toEqual({
+      "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+    });
+    const result = compareWithLegacy(character);
+    expect(result.mismatches).toEqual([]);
+    expect(result.derived.skills.mbs.grantedRank).toBe(2);
+  });
+
+  it("matches a talent that raises ranks by one level", () => {
+    const character = pickTalent(
+      create({
+        raceId: RACE_ID.draenei,
+        originId: ORIGIN_ID.draenei__draenei_z_exodaru,
+        classId: CLASS_ID.lotr,
+        pathId: CLASS_PATH_ID.lotr_truciciel,
+      }),
+      5,
+      "treningi_sprawnosciowe",
+    );
+    const result = compareWithLegacy(character);
+    expect(result.mismatches).toEqual([]);
+    expect(result.derived.skills.atletyka.freeLevels).toEqual([1]);
+  });
+
+  it("matches v1 race grants that come with a race ability", () => {
+    const character = create({
+      raceId: RACE_ID.murloki,
+      originId: "",
+      classId: CLASS_ID.druid,
+      pathId: CLASS_PATH_ID.druid_druid_kla,
+    });
+    const result = compareWithLegacy(character);
+    expect(
+      result.mismatches.filter((mismatch) => mismatch.id === "plywanie"),
+    ).toEqual([]);
+    expect(result.derived.skills.plywanie.grantedRank).toBe(3);
+  });
+
+  it("passes the Zandalari Loa pick to the engine and agrees on its grants", () => {
+    for (const loa of ["gonk", "torga", "rezan", "paku"] as const) {
+      const character = create({
+        raceId: RACE_ID.trolle_zandalari,
+        originId: "",
+        classId: CLASS_ID.druid,
+        pathId: CLASS_PATH_ID.druid_druid_kla,
+        zandalariLoa: loa,
+      });
+      expect(inputsFromV1Character(character).inputs.grantChoices).toEqual({
+        "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa": loa,
+      });
+      const result = compareWithLegacy(character);
+      expect(result.mismatches).toEqual([]);
+      if (loa === "gonk") {
+        expect(result.derived.skills["sztuka-przetrwania"].rank).toBe(1);
+      }
+      if (loa === "torga") {
+        expect(result.derived.skills.koncentracja.rank).toBe(1);
+      }
+    }
+  });
+
+  it("reports choices with no pick, and why v1 has none", () => {
+    const zandalari = create({
+      raceId: RACE_ID.trolle_zandalari,
+      originId: "",
+      classId: CLASS_ID.druid,
+      pathId: CLASS_PATH_ID.druid_druid_kla,
+    });
+    expect(compareWithLegacy(zandalari).mismatches).toContainEqual({
+      area: "pending_choice",
+      id: "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa",
+      old: "empty in v1 save",
+      new: "pending",
+    });
+    const lowca = structuredClone(
+      create({
+        raceId: RACE_ID.draenei,
+        originId: ORIGIN_ID.draenei__draenei_z_exodaru,
+        classId: CLASS_ID.lowca,
+        pathId: CLASS_PATH_ID.lowca_wladca_bestii,
+        chosenAbilityId: "school:strzelectwo:duchowy_strzal",
+      }),
+    );
+    lowca.classCreationChoices.advancedSkillPackage = "";
+    expect(compareWithLegacy(lowca).mismatches).toContainEqual({
+      area: "pending_choice",
+      id: "class:lowca/advanced_skill",
+      old: "empty in v1 save",
+      new: "pending",
+    });
+    // An unreadable package is one problem, reported once (the raw label is
+    // local; the reporter cuts it).
+    lowca.classCreationChoices.advancedSkillPackage = "Moje notatki, Jan K.";
+    const unreadable = compareWithLegacy(lowca);
+    expect(
+      unreadable.mismatches.filter((mismatch) =>
+        ["unresolved_choice", "pending_choice"].includes(mismatch.area),
+      ),
+    ).toEqual([
+      {
+        area: "unresolved_choice",
+        id: "advancedSkillPackage:Moje notatki, Jan K.",
+        old: "",
+        new: "missing rule data",
+      },
+    ]);
+    expect(unreadable.unreadable).toEqual([
+      { field: "advancedSkillPackage", value: "Moje notatki, Jan K." },
+    ]);
+  });
+
+  it("matches v1 Vulpera's racial grants, including the ability-borne one", () => {
+    const vulpera = create({
+      raceId: RACE_ID.vulpera,
+      originId: "",
+      classId: CLASS_ID.druid,
+      pathId: CLASS_PATH_ID.druid_druid_kla,
+    });
+    const result = compareWithLegacy(vulpera);
+    expect(
+      result.mismatches.filter((mismatch) =>
+        mismatch.area.startsWith("skill_granted"),
+      ),
+    ).toEqual([]);
+    expect(result.derived.skills.targowanie.grantedRank).toBe(1);
+    expect(result.derived.skills["sztuka-przetrwania"].grantedRank).toBe(3);
+  });
+
   it("resolves 'ability or PU when already owned' both ways", () => {
     const base = pickPath(
       create({
@@ -340,9 +485,25 @@ describe("engine shadow reporter", () => {
       level: 10,
       area: "resource_max",
       id: "energy",
-      old: "99",
-      new: "15",
+      old: 99,
+      new: 15,
     });
+  });
+
+  it("drops ids the app does not define and sends one event for them", () => {
+    const track = vi.fn();
+    const character = structuredClone(load(dalinar));
+    const [template] = character.abilities.abilities;
+    character.abilities.abilities.push(
+      { ...template, abilityId: "custom:Moja kula", grantedBySourceIds: [] },
+      { ...template, abilityId: "custom:Mój topór", grantedBySourceIds: [] },
+    );
+    createShadowReporter(track).report(character);
+    const unknown = track.mock.calls.filter(
+      ([, event]) => event.area === "id_map" && event.id === undefined,
+    );
+    expect(unknown).toHaveLength(1);
+    expect(JSON.stringify(track.mock.calls)).not.toMatch(/Moja|Mój/);
   });
 
   it("caps events per session", () => {
@@ -375,6 +536,81 @@ describe("engine shadow reporter", () => {
     );
   });
 
+  it("sends no free text from a broken save, even when it looks like an id", () => {
+    const track = vi.fn();
+    const captureError = vi.fn();
+    const character = structuredClone(load(dalinar));
+    // One-word ASCII values in id fields: id-shaped, still a player's text.
+    const secrets = [
+      "janek",
+      "Kowalski",
+      "haslo123",
+      "Nowak",
+      "sekret",
+      "Zosia",
+      "Ola",
+      "Basia",
+      "Marek",
+      "Ewa",
+      "600123456",
+    ];
+    character.pathId = "janek";
+    character.originId = "Ewa";
+    character.classCreationChoices.chosenAbility = "Kowalski";
+    character.talentDecisionHistory.push({
+      decisionId: "wojownik::talent::15",
+      classId: "wojownik",
+      tier: 15,
+      selectedOption: { optionId: "haslo123" },
+      notes: [],
+    });
+    character.pathDecisionHistory.push({
+      ...character.pathDecisionHistory[0],
+      pathId: "Nowak" as ClassPathId,
+    });
+    character.alchemy.completedQuestIds.push("sekret");
+    character.abilities.abilities.push({
+      ...character.abilities.abilities[0],
+      abilityId: "Zosia",
+      grantedBySourceIds: ["Ola"],
+    });
+    character.abilities.unlockedClassAbilitySchools.push(
+      "Basia" as (typeof character.abilities.unlockedClassAbilitySchools)[number],
+    );
+    // @ts-expect-error: a hand-edited save may hold text in a number field
+    character.resources.energy.max = "Marek";
+    character.resources.health.max = 600123456;
+    createShadowReporter(track, captureError).report(character);
+    expect(captureError).not.toHaveBeenCalled();
+    const sent = JSON.stringify(track.mock.calls);
+    for (const secret of secrets) expect(sent).not.toContain(secret);
+    expect(track).toHaveBeenCalledWith(
+      "engine_shadow_mismatch",
+      expect.objectContaining({ path: undefined, area: "resource_max" }),
+    );
+  });
+
+  it("sends a broken save's error without its text", () => {
+    const track = vi.fn();
+    const captureError = vi.fn();
+    const unknownClass = structuredClone(load(dalinar));
+    unknownClass.classId = "Kowalski"; // a broken save may hold any text
+    // @ts-expect-error: and any type
+    unknownClass.schemaVersion = "Jan";
+    // @ts-expect-error: and any type
+    unknownClass.experience.level = "Nowak";
+    createShadowReporter(track, captureError).report(unknownClass);
+    const [error, context] = captureError.mock.calls[0] ?? [];
+    expect(`${error} ${error.stack} ${JSON.stringify(context)}`).not.toMatch(
+      /Kowalski|Jan|Nowak/,
+    );
+    expect(context).toMatchObject({
+      class: undefined,
+      schema_version: undefined,
+      level: undefined,
+    });
+  });
+
   it("reports a derive() throw through captureError, not track", () => {
     const track = vi.fn();
     const captureError = vi.fn();
@@ -387,5 +623,82 @@ describe("engine shadow reporter", () => {
       expect.any(Error),
       expect.objectContaining({ source: "engine_shadow", schema_version: 1 }),
     );
+  });
+});
+
+describe("toSafeError", () => {
+  it("keeps the built-in type and stack frames, never the message", () => {
+    const original = new TypeError(
+      "Cannot read properties of undefined (reading 'Kowalski')\n    at Kowalski (notes)",
+    );
+    original.stack = [
+      `TypeError: ${original.message}`,
+      "    at deriveSkills (https://example.test/assets/index.js:1:2)",
+      "deriveSkills@https://example.test/assets/index.js:3:4",
+    ].join("\n");
+    const safe = toSafeError(original);
+    expect(safe.name).toBe("TypeError");
+    expect(`${safe.message}\n${safe.stack}`).not.toContain("Kowalski");
+    expect(safe.stack).toBe(
+      [
+        "TypeError: engine shadow: derive threw TypeError",
+        "    at deriveSkills (https://example.test/assets/index.js:1:2)",
+        "deriveSkills@https://example.test/assets/index.js:3:4",
+      ].join("\n"),
+    );
+    const custom = new Error("x");
+    custom.name = "Kowalski";
+    expect(toSafeError(custom).name).toBe("Error");
+    expect(toSafeError("Kowalski").message).not.toContain("Kowalski");
+  });
+});
+
+describe("shadow analytics gate keeps catalog diagnostics", () => {
+  it("passes every value derived from catalogs and rule data unchanged", () => {
+    const characters = [load(dalinar), load(sali), load(zhaara)];
+    for (const raceId of Object.values(RACE_ID)) {
+      const origins = (getRaceAbilityBook(raceId)?.origins ?? [])
+        .map((origin) => origin.originId ?? "")
+        .filter(isOriginId);
+      for (const originId of ["" as const, ...origins]) {
+        characters.push(
+          create({
+            raceId,
+            originId,
+            classId: CLASS_ID.druid,
+            pathId: CLASS_PATH_ID.druid_druid_kla,
+          }),
+        );
+      }
+    }
+    for (const classId of Object.values(CLASS_ID)) {
+      const pathId = Object.values(CLASS_PATH_ID).find((id) =>
+        id.startsWith(`${classId}_`),
+      );
+      if (!pathId) continue;
+      characters.push(
+        create({ raceId: RACE_ID.ludzie, originId: "", classId, pathId }),
+      );
+    }
+    const values = new Set<string>();
+    for (const character of characters) {
+      const { derived, mismatches } = compareWithLegacy(character);
+      for (const { area, id, old, new: next } of mismatches) {
+        for (const value of [area, id, old, next]) values.add(value);
+      }
+      for (const [id, ability] of Object.entries(derived.abilities)) {
+        values.add(id);
+        for (const source of ability.grantedBy) values.add(source);
+      }
+      for (const choice of derived.pendingChoices) values.add(choice);
+      for (const skill of Object.values(derived.skills)) {
+        for (const part of skill.grantedBy) values.add(part.sourceId);
+      }
+    }
+    const cut = [...values].filter(
+      (value) => value !== "" && toSafeValue(value) === undefined,
+    );
+    expect(cut).toEqual([]);
+    expect(values.size).toBeGreaterThan(200);
   });
 });

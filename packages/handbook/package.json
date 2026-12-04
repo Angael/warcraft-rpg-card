@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./grants.json": "./grants.json"
   },
   "scripts": {
     "pages": "node scripts/pages.ts",

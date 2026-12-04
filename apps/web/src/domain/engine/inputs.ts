@@ -6,12 +6,17 @@
  * the choices, translates v1's label-keyed creation picks to ids, and ignores
  * everything v1 stores as a result (maxima, granted flags). The ledger is
  * read to split v1 skill ranks, characteristic/chance/resource bonuses into
- * bought levels and hand-edit modifiers, and (v1 stop-gap, until skill grants
- * are rebuilt from choices) passed through as the skill rank grants.
+ * bought levels and hand-edit modifiers, and (v1 stop-gap, until the sheet
+ * switches to the handbook skill grants) passed through as the skill rank
+ * grants.
  * Use in: derive() callers, the shadow comparison, the future save migrator.
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
 import { getMinGrantedSkillRank } from "@/domain/character/persistence";
+import {
+  ZANDALARI_LOA_CHOICE_KEY,
+  isZandalariLoaId,
+} from "@/domain/character/zandalariLoaIds";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
@@ -22,6 +27,7 @@ import {
   type ClassId,
   type ClassPathId,
   type OriginId,
+  RACE_ID,
   type RaceId,
   SIZES,
   type Size,
@@ -31,6 +37,9 @@ import {
   isRaceId,
 } from "@/types/enums";
 import type { GrantLedger, SkillKey } from "@/types/grants/unified";
+import { choiceKey } from "@wrpg/handbook";
+import { handbookChoiceOptions, skillKeyOf } from "./handbookGrants";
+import { mapV1Id } from "./idMap/idMap";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -103,9 +112,12 @@ export interface EngineInputs {
     chosenStat?: Characteristic;
     /** Ability id from the class starter choice group. */
     chosenAbilityId?: string;
-    /** Skill keys of the picked advanced skill package (identifies the package). */
-    advancedSkillPackage?: SkillKey[];
   };
+  /**
+   * Picks inside handbook grant choices: option id by `choiceKey(entryId,
+   * choiceId)`, e.g. `{ "class:lowca/advanced_skill": "mistrzostwo_broni_bialej" }`.
+   */
+  grantChoices: Record<string, string>;
   pathDecisions: EnginePathDecisionInput[];
   talentDecisions: EngineTalentDecisionInput[];
   completedAlchemyQuestIds: string[];
@@ -131,10 +143,17 @@ export interface EngineInputs {
   >;
 }
 
+/** A v1 value that could not be turned into an engine input. */
+export interface V1Unresolved {
+  /** Which v1 field ("chosenAbility", "advancedSkillPackage", "pathDecision"…). */
+  field: string;
+  /** The raw v1 value: may be any text a save holds (analytics only via ./analyticsSafe.ts). */
+  value: string;
+}
+
 export interface V1InputsResult {
   inputs: EngineInputs;
-  /** v1 values that could not be turned into an engine input ("<field>:<value>"). */
-  unresolved: string[];
+  unresolved: V1Unresolved[];
 }
 
 const toSize = (value: string): Size =>
@@ -147,6 +166,34 @@ const v1SkillPackageLabel = (skills: { skillKey: string; rank: number }[]) =>
   skills
     .map((entry) => `${getSkillNameByKey(entry.skillKey)} (${entry.rank})`)
     .join(", ");
+
+const sameSkillSet = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((key) => b.includes(key));
+
+// v1 identifies the advanced skill package by its rendered label; the handbook
+// class choice identifies it by option id. Both name the same skills.
+const ADVANCED_SKILL_CHOICE = "advanced_skill";
+const advancedSkillPick = (
+  classId: ClassId,
+  label: string,
+): { key: string; optionId: string } | undefined => {
+  const classData = getClassStartingData(classId);
+  const v1Package = classData?.advancedSkillChoice?.options.find(
+    (option) => v1SkillPackageLabel(option) === label,
+  );
+  const entryId = mapV1Id("classes", classId);
+  if (!v1Package || !entryId) return undefined;
+  const option = handbookChoiceOptions(entryId, ADVANCED_SKILL_CHOICE)?.find(
+    (candidate) =>
+      sameSkillSet(
+        candidate.grants.map((grant) => skillKeyOf(grant.skillId) ?? ""),
+        v1Package.map((grant) => grant.skillKey),
+      ),
+  );
+  return option
+    ? { key: choiceKey(entryId, ADVANCED_SKILL_CHOICE), optionId: option.id }
+    : undefined;
+};
 
 const sumValues = (values: Record<string, number> | undefined) =>
   Object.values(values ?? {}).reduce((total, value) => total + value, 0);
@@ -254,14 +301,15 @@ const v1Modifiers = (character: Character): EngineModifier[] => {
 
 /** Reads the choices of a v1 character. Throws only when race or class is not a known id. */
 export const inputsFromV1Character = (character: Character): V1InputsResult => {
-  const unresolved: string[] = [];
+  const unresolved: V1Unresolved[] = [];
   const note = (field: string, value: string) =>
-    unresolved.push(`${field}:${value}`);
+    unresolved.push({ field, value });
 
   const { raceId, originId, classId, pathId } = character;
   if (!isRaceId(raceId) || !isClassId(classId)) {
+    // The message reaches analytics (captureError): no raw save text in it.
     throw new Error(
-      `v1 character has unknown race/class: ${raceId}/${classId}`,
+      `v1 character has unknown ${isRaceId(raceId) ? "class" : "race"}`,
     );
   }
   if (originId && !isOriginId(originId)) note("originId", originId);
@@ -282,17 +330,15 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     );
     if (!chosenAbilityId) note("chosenAbility", choices.chosenAbility);
   }
-  let advancedSkillPackage: SkillKey[] | undefined;
+  const grantChoices: Record<string, string> = {};
   if (choices.advancedSkillPackage) {
-    advancedSkillPackage = classData?.advancedSkillChoice?.options
-      .find(
-        (option) =>
-          v1SkillPackageLabel(option) === choices.advancedSkillPackage,
-      )
-      ?.map((grant) => grant.skillKey);
-    if (!advancedSkillPackage) {
-      note("advancedSkillPackage", choices.advancedSkillPackage);
-    }
+    const pick = advancedSkillPick(classId, choices.advancedSkillPackage);
+    if (pick) grantChoices[pick.key] = pick.optionId;
+    else note("advancedSkillPackage", choices.advancedSkillPackage);
+  }
+  const loa = character.raceCreationChoices?.zandalariLoa;
+  if (raceId === RACE_ID.trolle_zandalari && isZandalariLoaId(loa)) {
+    grantChoices[ZANDALARI_LOA_CHOICE_KEY] = loa;
   }
 
   const pathDecisions: EnginePathDecisionInput[] = [];
@@ -300,7 +346,7 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     if (!isClassId(record.classId) || !isClassPathId(record.pathId)) {
       note(
         "pathDecision",
-        `${record.classId}_${record.pathId}_${record.level}`,
+        `${record.classId}:${record.pathId}:${record.level}`,
       );
       continue;
     }
@@ -347,8 +393,8 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
           ? choices.chosenStat
           : undefined,
       chosenAbilityId,
-      advancedSkillPackage,
     },
+    grantChoices,
     pathDecisions,
     talentDecisions,
     completedAlchemyQuestIds: [...character.alchemy.completedQuestIds],

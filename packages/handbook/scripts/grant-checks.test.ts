@@ -1,0 +1,303 @@
+/**
+ * Fixture tests for ./grant-checks.ts. Why: grants.json is hand data the engine trusts; these pin
+ * the source check (a grant must be stated in its entry) and the completeness check (a stated rank
+ * must be curated or explained), so a loosened matcher fails here. The real-data run is in
+ * entry-checks.test.ts (validate.ts includes grants.json). Run with pnpm --filter @wrpg/handbook test.
+ */
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { HandbookEntry } from "../src/types.ts";
+import {
+  grantIssues,
+  matchSkillName,
+  skillIndex,
+  skillMentions,
+} from "./grant-checks.ts";
+
+const E = (x: Record<string, unknown>) =>
+  ({ name: "X", page: 1, text: "", ...x }) as unknown as HandbookEntry;
+const skill = (slug: string, name: string, ranks: number) =>
+  E({
+    id: `skill:${slug}`,
+    kind: "skill",
+    name,
+    category: ranks === 5 ? "basic" : "battle",
+    characteristics: [],
+    ranks: Array.from({ length: ranks }, (_, i) => ({ rank: i + 1, text: "" })),
+  });
+const SKILLS = [
+  skill("sztuka_przetrwania", "Sztuka Przetrwania", 5),
+  skill("sztuka_magiczna", "Sztuka Magiczna", 3),
+  skill("sztuki_walki", "Sztuki Walki", 3),
+  skill("koncentracja", "Koncentracja", 3),
+  skill("zastraszanie_przesluchiwanie", "Zastraszanie & Przesłuchiwanie", 5),
+  skill("przeszukiwanie", "Przeszukiwanie", 5),
+  skill("pierwsza_pomoc_medycyna", "Pierwsza Pomoc & Medycyna", 5),
+  skill("jezdziectwo", "Jeździectwo", 5),
+  skill("majsterkowanie", "Majsterkowanie", 5),
+  skill("wyczucie_aury", "Wyczucie Aury", 3),
+  skill("mistrzostwo_broni_bialej", "Mistrzostwo Broni Białej", 3),
+];
+const skills = skillIndex(SKILLS);
+const mentionsOf = (text: string, extra: Record<string, unknown> = {}) =>
+  skillMentions(
+    E({ id: "pathOption:x", kind: "pathOption", text, ...extra }),
+    skills,
+  );
+const byId = (...entries: HandbookEntry[]) =>
+  new Map([...SKILLS, ...entries].map((entry) => [entry.id, entry]));
+const file = (grants: unknown = {}, notGrants: unknown = {}) => ({
+  grants,
+  notGrants,
+});
+
+test("skill names match through inflection and handbook typos, not shared prefixes", () => {
+  assert.equal(
+    matchSkillName("umiejętnością Sztukę Przetrwania", skills),
+    "skill:sztuka_przetrwania",
+  );
+  assert.equal(matchSkillName("Koncentrację", skills), "skill:koncentracja");
+  assert.equal(matchSkillName("Koncentacja", skills), "skill:koncentracja");
+  assert.equal(
+    matchSkillName("Zastraszenie & Przesłuchiwanie", skills),
+    "skill:zastraszanie_przesluchiwanie",
+  );
+  assert.equal(
+    matchSkillName("Pierwsza Pomoc", skills),
+    "skill:pierwsza_pomoc_medycyna",
+  );
+  assert.equal(matchSkillName("Wyczucia Aury", skills), "skill:wyczucie_aury");
+  assert.equal(matchSkillName("MBB", skills), "skill:mistrzostwo_broni_bialej");
+  assert.equal(matchSkillName("efekt Przeszycie", skills), undefined);
+  assert.equal(matchSkillName("natychmiastowe, pierścień", skills), undefined);
+  assert.equal(matchSkillName("Sztuka", skills), null);
+});
+
+test("mentions read every rank form, links and increase sentences", () => {
+  assert.deepEqual(mentionsOf("Otrzymujesz „Jeździectwo (1 i 2)”.").mentions, [
+    { skillId: "skill:jezdziectwo", rank: 2 },
+  ]);
+  assert.deepEqual(
+    mentionsOf("umiejętność „Jeździectwo” (1) i (2).").mentions,
+    [{ skillId: "skill:jezdziectwo", rank: 2 }],
+  );
+  assert.deepEqual(mentionsOf("zyskuje „Koncentracja (2, 3)”").mentions, [
+    { skillId: "skill:koncentracja", rank: 3 },
+  ]);
+  assert.deepEqual(
+    mentionsOf(
+      "Otrzymujesz umiejętność „[[Sztuka Przetrwania|skill:sztuka_przetrwania]] (1)”.",
+    ).mentions,
+    [{ skillId: "skill:sztuka_przetrwania", rank: 1 }],
+  );
+  assert.deepEqual(
+    mentionsOf("+1 poziom umiejętności podst. „Majsterkowanie”").mentions,
+    [{ skillId: "skill:majsterkowanie" }],
+  );
+  assert.deepEqual(
+    mentionsOf("x", { fields: { Otrzymuje: "„Przeszukiwanie (1)”" } }).mentions,
+    [{ skillId: "skill:przeszukiwanie", rank: 1 }],
+  );
+  // Requirements never grant, and "(0)" is never a rank.
+  assert.deepEqual(
+    mentionsOf("Strach (0)", { requirements: ["Koncentracja (2)"] }).mentions,
+    [],
+  );
+  assert.deepEqual(mentionsOf("„Sztuka (2)”").ambiguous, ["Sztuka (2)"]);
+});
+
+test("a curated grant must be stated in its entry", () => {
+  const entry = E({
+    id: "origin:x:y",
+    kind: "origin",
+    fields: { Otrzymuje: "„Przeszukiwanie (1)”" },
+  });
+  const ok = file({
+    "origin:x:y": [
+      { kind: "skillRank", skillId: "skill:przeszukiwanie", rank: 1 },
+    ],
+  });
+  assert.deepEqual(grantIssues(ok, byId(entry)), []);
+  assert.deepEqual(
+    grantIssues(
+      file({
+        "origin:x:y": [
+          { kind: "skillRank", skillId: "skill:przeszukiwanie", rank: 2 },
+        ],
+      }),
+      byId(entry),
+    ),
+    [
+      'grants origin:x:y: skillRank skill:przeszukiwanie 2: text has no "skill:przeszukiwanie (2)" mention',
+      "origin:x:y: skill:przeszukiwanie (1) not granted; add the grant or list it in notGrants",
+    ],
+  );
+  assert.match(
+    grantIssues(
+      file({
+        "origin:x:y": [{ kind: "skillRank", skillId: "skill:nope", rank: 1 }],
+      }),
+      byId(entry),
+    )[0]!,
+    /unknown skill skill:nope/,
+  );
+  assert.match(
+    grantIssues(
+      file({
+        "origin:x:y": [
+          {
+            kind: "skillRankIncrease",
+            skillId: "skill:koncentracja",
+            levels: 1,
+          },
+        ],
+      }),
+      byId(entry),
+    )[0]!,
+    /does not mention the skill/,
+  );
+});
+
+test("every stated rank is curated or explained, mention by mention", () => {
+  const entry = E({
+    id: "talent:x:5:y",
+    kind: "talent",
+    text: "Jeśli posiadasz „Koncentracja (3)”, efekt rośnie.",
+  });
+  const missing =
+    "talent:x:5:y: skill:koncentracja (3) not granted; add the grant or list it in notGrants";
+  const note = (mentions: string[]) => ({
+    "talent:x:5:y": { reason: "requirement", mentions },
+  });
+  assert.deepEqual(grantIssues(file(), byId(entry)), [missing]);
+  assert.deepEqual(
+    grantIssues(file({}, note(["skill:koncentracja (3)"])), byId(entry)),
+    [],
+  );
+  // A reason without the mentions it covers explains nothing.
+  assert.deepEqual(
+    grantIssues(file({}, { "talent:x:5:y": "requirement" }), byId(entry)),
+    ["notGrants talent:x:5:y: needs a reason and its mentions", missing],
+  );
+  // A new mention in an explained entry is not hidden by the old explanation.
+  const edited = E({
+    id: "talent:x:5:y",
+    kind: "talent",
+    text: "Jeśli posiadasz „Koncentracja (3)”, efekt rośnie. Otrzymujesz „Koncentracja (1)”.",
+  });
+  assert.deepEqual(
+    grantIssues(file({}, note(["skill:koncentracja (3)"])), byId(edited)),
+    [
+      "talent:x:5:y: skill:koncentracja (1) not granted; add the grant or list it in notGrants",
+    ],
+  );
+  const granted = file(
+    {
+      "talent:x:5:y": [
+        { kind: "skillRank", skillId: "skill:koncentracja", rank: 3 },
+      ],
+    },
+    note(["skill:koncentracja (3)"]),
+  );
+  assert.deepEqual(grantIssues(granted, byId(entry)), [
+    "notGrants talent:x:5:y: stale skill:koncentracja (3) (granted or no longer in the text)",
+  ]);
+  // Creatures can't grant, so their mentions are not scanned.
+  const creature = E({
+    id: "creature:x",
+    kind: "creature",
+    text: "„Koncentracja (3)”",
+  });
+  assert.deepEqual(grantIssues(file(), byId(creature)), []);
+  assert.match(
+    grantIssues(
+      file({}, { "creature:x": { reason: "n/a", mentions: ["x"] } }),
+      byId(creature),
+    )[0]!,
+    /creature entries can't grant/,
+  );
+});
+
+test("race and origin ability grants equal the handbook parentage", () => {
+  const race = E({ id: "race:x", kind: "race" });
+  const own = E({ id: "ability:x:a", kind: "ability", parentId: "race:x" });
+  const other = E({ id: "ability:y:b", kind: "ability", parentId: "race:y" });
+  const entries = byId(race, own, other, E({ id: "race:y", kind: "race" }));
+  const ability = (abilityId: string) => ({ kind: "ability", abilityId });
+  const grantsOf = (x: unknown[], y: unknown[] = [ability("ability:y:b")]) =>
+    file({ "race:x": x, "race:y": y });
+  assert.deepEqual(
+    grantIssues(grantsOf([ability("ability:x:a")]), entries),
+    [],
+  );
+  assert.deepEqual(grantIssues(file(), entries), [
+    "grants race:x: child abilities not listed as ability grants: ability:x:a",
+    "grants race:y: child abilities not listed as ability grants: ability:y:b",
+  ]);
+  assert.deepEqual(
+    grantIssues(
+      grantsOf([ability("ability:x:a"), ability("ability:y:b")]),
+      entries,
+    ),
+    [
+      "grants race:x: ability grants that are not its child abilities: ability:y:b",
+    ],
+  );
+  const cls = E({ id: "class:x", kind: "class" });
+  assert.deepEqual(
+    grantIssues(
+      file({
+        "class:x": [ability("ability:x:a")],
+        "race:x": [ability("ability:x:a")],
+      }),
+      byId(cls, race, own),
+    ),
+    ["grants class:x: ability grants are only on races and origins"],
+  );
+});
+
+test("choices need 2+ uniquely named options and count toward completeness", () => {
+  const entry = E({
+    id: "class:x",
+    kind: "class",
+    text: "„Mistrzostwo Broni Białej (1)” lub „Sztuka Magiczna (1)”",
+  });
+  const option = (id: string, skillId: string) => ({
+    id,
+    grants: [{ kind: "skillRank", skillId, rank: 1 }],
+  });
+  const choice = (options: unknown[]) =>
+    file({ "class:x": [{ kind: "choice", id: "advanced_skill", options }] });
+  assert.deepEqual(
+    grantIssues(
+      choice([
+        option("mbb", "skill:mistrzostwo_broni_bialej"),
+        option("sm", "skill:sztuka_magiczna"),
+      ]),
+      byId(entry),
+    ),
+    [],
+  );
+  assert.deepEqual(
+    grantIssues(
+      choice([
+        option("mbb", "skill:mistrzostwo_broni_bialej"),
+        option("mbb", "skill:sztuka_magiczna"),
+      ]),
+      byId(entry),
+    ),
+    [
+      "grants class:x: choice advanced_skill: option id mbb must be a unique slug",
+    ],
+  );
+  assert.deepEqual(
+    grantIssues(
+      choice([option("mbb", "skill:mistrzostwo_broni_bialej")]),
+      byId(entry),
+    ),
+    [
+      "grants class:x: choice advanced_skill: needs 2+ options",
+      "class:x: skill:sztuka_magiczna (1) not granted; add the grant or list it in notGrants",
+    ],
+  );
+});

@@ -18,6 +18,10 @@ import type {
   RaceEntry,
   RaceStartingData,
 } from "@/data/starting/raceStartingData";
+import {
+  type ZandalariLoaId,
+  setZandalariLoa,
+} from "@/domain/character/zandalariLoa";
 import { buildPathDecisionId } from "@/lib/classPathDecisions";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle } from "@/lib/grants/engine";
@@ -149,6 +153,8 @@ interface CreateCharacterFromWizardInput {
   chosenStat: string;
   chosenAbilityId: string;
   advancedChoiceIdx: number;
+  /** Zandalari "Kraina Bogów" pick; ignored for other races. */
+  zandalariLoa?: ZandalariLoaId | null;
   raceData: RaceEntry | null;
   raceAbilityBook: RaceAbilityBook | null;
   originData: RaceStartingData | null;
@@ -370,6 +376,10 @@ export const createCharacterFromWizardInput = (
         },
       ],
     };
+  }
+
+  if (input.zandalariLoa) {
+    character = setZandalariLoa(character, input.zandalariLoa);
   }
 
   return {

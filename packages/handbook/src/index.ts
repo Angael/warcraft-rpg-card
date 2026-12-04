@@ -1,8 +1,10 @@
 /**
  * Public entry of @wrpg/handbook. Exposes entry types and slug helper.
  * Data loading and the search index live in apps/web/src/wiki (lazy-loaded by the web app).
+ * Engine rule data (grants.json) is imported directly as `@wrpg/handbook/grants.json`.
  */
 export * from "./types.ts";
+export * from "./grants.ts";
 export { slugify } from "./slug.ts";
 export { LINK_MARKUP, linkTargets, stripLinks } from "./links.ts";
 export { deriveMechanics, effectiveMechanics } from "./mechanics.ts";
