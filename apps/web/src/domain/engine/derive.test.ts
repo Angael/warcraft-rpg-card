@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import dalinar from "../character/__fixtures__/v1-saves/dalinar.json";
-import { parseStoredCharacter } from "../character/persistence";
+import { parseV1Character } from "../character/persistence";
 import {
   type GrantSource,
   LEGACY_SKILL_GRANT_SOURCE,
@@ -11,7 +11,7 @@ import {
 import { type EngineInputs, inputsFromV1Character } from "./inputs";
 
 const dalinarInputs = (): EngineInputs => {
-  const character = parseStoredCharacter(dalinar);
+  const character = parseV1Character(dalinar);
   if (!character) throw new Error("fixture failed to load");
   return inputsFromV1Character(character).inputs;
 };
@@ -79,9 +79,8 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     pathDecisions: [],
     talentDecisions: [],
     boughtAbilityIds: [],
-    v1OwnedAbilityIds: [],
+    customAbilityIds: [],
     boughtSkillLevels: {},
-    v1LegacyNumericGrants: undefined,
     ...overrides,
   });
 
@@ -237,15 +236,12 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     expect(zandalari("gonk").unik?.chanceBonus.total).toBe(0);
   });
 
-  it("keeps a v1 ledger grant the handbook doesn't give as a legacy grant", () => {
-    const skills = (legacy: Record<string, number>, bought = {}) =>
-      derive(fresh({ v1LegacySkillRanks: legacy, boughtSkillLevels: bought }))
+  it("adds an explicit custom skill grant (kept v1 grant) as a grant", () => {
+    const skills = (custom: Record<string, number>, bought = {}) =>
+      derive(fresh({ customSkillRanks: custom, boughtSkillLevels: bought }))
         .skills;
-    // Wojownik: Atletyka 2 from the class, nothing for Pływanie.
-    const kept = skills({ atletyka: 2, plywanie: 2 });
-    expect(kept.atletyka?.grantedBy).toEqual([
-      { sourceId: "class:wojownik", amount: 2 },
-    ]);
+    // Wojownik: nothing for Pływanie.
+    const kept = skills({ plywanie: 2 });
     expect(kept.plywanie).toMatchObject({
       grantedRank: 2,
       grantedBy: [{ sourceId: LEGACY_SKILL_GRANT_SOURCE, amount: 2 }],

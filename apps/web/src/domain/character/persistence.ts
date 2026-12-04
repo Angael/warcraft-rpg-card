@@ -27,9 +27,8 @@ import {
   createDefaultCharacterAlchemyState,
 } from "@/types/alchemy";
 import {
-  CHARACTER_SCHEMA_VERSION,
   type Character,
-  createDefaultCharacter,
+  V1_SCHEMA_VERSION,
   normalizeCharacterNotes,
   validateCharacter,
 } from "@/types/character";
@@ -44,47 +43,6 @@ import {
 } from "@/types/grants/unified";
 import type { Ability } from "@/types/schemas";
 import type { TalentDecisionRecord } from "@/types/talentProgression";
-
-export const CHARACTER_STORAGE_KEY = "wow-rpg-character";
-
-export interface PersistedCharacterEnvelope {
-  meta: {
-    savedAt: string;
-    saveHash: string;
-  };
-  character: Record<string, unknown>;
-}
-
-const stableStringify = (value: unknown): string => {
-  if (value === null || typeof value !== "object") {
-    return JSON.stringify(value);
-  }
-
-  if (Array.isArray(value)) {
-    return `[${value.map((entry) => stableStringify(entry)).join(",")}]`;
-  }
-
-  const entries = Object.entries(value as Record<string, unknown>).sort(
-    ([left], [right]) => left.localeCompare(right),
-  );
-  return `{${entries
-    .map(
-      ([key, entryValue]) =>
-        `${JSON.stringify(key)}:${stableStringify(entryValue)}`,
-    )
-    .join(",")}}`;
-};
-
-const hashPersistedSave = (serialized: string): string => {
-  let hash = 0x811c9dc5;
-
-  for (let index = 0; index < serialized.length; index += 1) {
-    hash ^= serialized.charCodeAt(index);
-    hash = Math.imul(hash, 0x01000193);
-  }
-
-  return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
-};
 
 const normalizeSize = (size: string): Size => {
   if (SIZES.includes(size as Size)) {
@@ -307,11 +265,14 @@ const migrateLegacyCharacterRecord = (
 ): Record<string, unknown> => {
   return {
     ...record,
+    // v1 has no explicit modifiers or custom grants: the migrator makes them.
+    modifiers: [],
+    customSkillRanks: {},
     // Why: saves from before versioning have no schemaVersion; they are v1.
     schemaVersion:
       typeof record.schemaVersion === "number"
         ? record.schemaVersion
-        : CHARACTER_SCHEMA_VERSION,
+        : V1_SCHEMA_VERSION,
     ...migrateLegacyMadness(record),
     notes: normalizeCharacterNotes(record.notes),
     scratchNotes:
@@ -331,16 +292,8 @@ const normalizeBoughtLevels = (value: unknown): number[] | undefined => {
   return [...new Set(levels)].sort((a, b) => a - b);
 };
 
-export const getMinGrantedSkillRank = (
-  ledger: GrantLedger,
-  skillKey: string,
-): number => {
-  const grantsBySource = ledger.skillRankGrantsByKey[skillKey] ?? {};
-  return Object.values(grantsBySource).reduce(
-    (max, value) => Math.max(max, Math.max(0, Math.floor(value))),
-    0,
-  );
-};
+export { getMinGrantedSkillRank } from "./grantLedgerRanks";
+import { getMinGrantedSkillRank } from "./grantLedgerRanks";
 
 const normalizeAbilityEntry = (ability: Ability): Ability => {
   const abilityId =
@@ -669,39 +622,10 @@ export const normalizeAndReconcileCharacter = (
   return applyDerivedFields(reconciled);
 };
 
-export const toPersistedCharacter = (
-  character: Character,
-): PersistedCharacterEnvelope => {
-  const { movement, charge, run, ...combatStats } = character.combatStats;
-  const savedAt = new Date().toISOString();
-  const persistedCharacter = {
-    ...character,
-    resources: {
-      ...character.resources,
-      health: { current: character.resources.health.current },
-      energy: { current: character.resources.energy.current },
-      stamina: { current: character.resources.stamina.current },
-    },
-    combatStats,
-  };
-  const serializedWithoutHash = stableStringify({
-    meta: { savedAt },
-    character: persistedCharacter,
-  });
-
-  return {
-    meta: {
-      savedAt,
-      saveHash: hashPersistedSave(serializedWithoutHash),
-    },
-    character: persistedCharacter,
-  };
-};
-
 const asCharacterRecord = (value: unknown): Record<string, unknown> | null => {
   if (!value || typeof value !== "object") return null;
 
-  const envelopeCandidate = value as Partial<PersistedCharacterEnvelope>;
+  const envelopeCandidate = value as { character?: unknown };
   if (
     envelopeCandidate.character &&
     typeof envelopeCandidate.character === "object"
@@ -712,7 +636,12 @@ const asCharacterRecord = (value: unknown): Record<string, unknown> | null => {
   return value as Record<string, unknown>;
 };
 
-export const parseStoredCharacter = (value: unknown): Character | null => {
+/**
+ * The v1 load path (normalise + reconcile), for a v1 record only. Used by the
+ * v1 → v2 migrator (domain/save) and the PR1 golden test; the app loads saves
+ * through domain/save/persist.ts.
+ */
+export const parseV1Character = (value: unknown): Character | null => {
   const record = asCharacterRecord(value);
   if (!record) return null;
 
@@ -721,49 +650,3 @@ export const parseStoredCharacter = (value: unknown): Character | null => {
 
   return normalizeAndReconcileCharacter(parsed as Character);
 };
-
-export const loadCharacterFromStorage = (
-  storage: Pick<Storage, "getItem"> | undefined = globalThis.localStorage,
-): Character => {
-  if (!storage) {
-    return normalizeAndReconcileCharacter(createDefaultCharacter());
-  }
-
-  try {
-    const stored = storage.getItem(CHARACTER_STORAGE_KEY);
-    if (!stored) {
-      return normalizeAndReconcileCharacter(createDefaultCharacter());
-    }
-
-    const parsed = parseStoredCharacter(JSON.parse(stored));
-    if (parsed) return parsed;
-
-    console.warn("Invalid stored character, using default");
-    return normalizeAndReconcileCharacter(createDefaultCharacter());
-  } catch (error) {
-    console.error("Error loading character from storage:", error);
-    return normalizeAndReconcileCharacter(createDefaultCharacter());
-  }
-};
-
-export const saveCharacterToStorage = (
-  character: Character,
-  storage: Pick<Storage, "setItem"> | undefined = globalThis.localStorage,
-): void => {
-  if (!storage) return;
-
-  try {
-    storage.setItem(
-      CHARACTER_STORAGE_KEY,
-      JSON.stringify(toPersistedCharacter(character)),
-    );
-  } catch (error) {
-    console.error("Error saving character to storage:", error);
-  }
-};
-
-export const createDefaultLoadedCharacter = (): Character =>
-  normalizeAndReconcileCharacter(createDefaultCharacter());
-
-export const serializeCharacterForExport = (character: Character): string =>
-  JSON.stringify(toPersistedCharacter(character), null, 2);

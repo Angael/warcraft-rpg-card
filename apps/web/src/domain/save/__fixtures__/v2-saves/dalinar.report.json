@@ -1,0 +1,72 @@
+[
+  {
+    "kind": "equipment",
+    "id": "v1:equipment:STA",
+    "oldValue": 3,
+    "newValue": 3,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "zastraszanie",
+    "oldValue": 3,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "sztuka-przetrwania",
+    "oldValue": 2,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "atletyka",
+    "oldValue": 3,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "pierwsza-pomoc",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "plywanie",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "przeszukiwanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "akrobatyka",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "mbb",
+    "oldValue": 3,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "targowanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  }
+]

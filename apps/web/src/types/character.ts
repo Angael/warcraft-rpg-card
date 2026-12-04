@@ -13,6 +13,8 @@ import {
   type GrantLedger,
   createEmptyGrantLedger,
 } from "@/types/grants/unified";
+import type { EngineModifier } from "@/types/modifiers";
+import type { SaveMigrationInfo } from "@/types/saveMigration";
 import {
   characteristicsSchema,
   combatStatsSchema,
@@ -125,8 +127,13 @@ export const normalizeCharacterNotes = (value: unknown): CharacterNote[] => {
 };
 
 // Main character type
-/** Save format version. Saves written before versioning count as 1 (see #35). */
-export const CHARACTER_SCHEMA_VERSION = 1;
+/**
+ * Save format version (#35). v1: the whole character (saves before
+ * versioning count as 1). v2: player inputs only (domain/save/saveV2.ts).
+ * An in-memory character hydrated from a v2 save carries 2.
+ */
+export const CHARACTER_SCHEMA_VERSION = 2;
+export const V1_SCHEMA_VERSION = 1;
 
 export interface Character {
   schemaVersion: number;
@@ -176,8 +183,18 @@ export interface Character {
 
   // Abilities
   abilities: Abilities;
-  // Why: canonical ownership ledger used for overlap-safe grants/rollback.
+  /**
+   * v1 bookkeeping for in-session undo of path/talent picks. Never saved
+   * (save v2): after a load it is empty, and nothing derived reads it.
+   */
   grantLedger: GrantLedger;
+
+  /** Manual edits as additive modifiers (#35 decision 1). Saved. */
+  modifiers: EngineModifier[];
+  /** Explicit custom skill grants kept from a v1 save (`v1:legacy-grant`). Saved. */
+  customSkillRanks: Record<string, number>;
+  /** Set once a v1 save was migrated: the report and the original v1 JSON. Saved. */
+  migration?: SaveMigrationInfo;
 
   // Notes
   notes: CharacterNote[];
@@ -320,6 +337,8 @@ export const createDefaultCharacter = (): Character => ({
 
   abilities: createDefaultAbilities(),
   grantLedger: createEmptyGrantLedger(),
+  modifiers: [],
+  customSkillRanks: {},
 
   notes: [],
   scratchNotes: "",

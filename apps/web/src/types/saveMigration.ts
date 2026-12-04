@@ -1,0 +1,60 @@
+/**
+ * Why: the v1 → v2 save migration report (#35), stored once with the migrated
+ * save so the player can review it and a GM ruling can be recovered.
+ * Use in: domain/save (writes it), the migration notice (reads it).
+ */
+
+/** What kind of v1 value an item is about. */
+export type MigrationReportKind =
+  /** A v1 ledger grant above what the handbook gives: kept as an explicit grant/modifier. */
+  | "legacyGrant"
+  /** A v1-owned ability no handbook grant gives: kept as a custom ability. */
+  | "legacyAbility"
+  /** A hand-edited characteristic/resource/chance/armor value: kept as a modifier. */
+  | "handEdit"
+  /** A characteristic equipment/temporary value: kept as a modifier. */
+  | "equipment"
+  /** A hand-edited ability text/value: dropped because the engine now derives it. */
+  | "abilityDerived"
+  /** A hand-edited ability text/value the engine doesn't derive: kept as the player's override. */
+  | "abilityOverride"
+  /** Skill ranks above the grants: v1 can't tell PU purchases from typed-in ranks. */
+  | "skillRanksAssumedBought"
+  /** A v1 choice that could not be read as an id (kept in the v1 backup). */
+  | "unresolvedChoice"
+  /** An older open tab wrote a v1 save over a v2 one; it was migrated again. */
+  | "staleTabWrite";
+
+/** What the migrator did with the value. */
+export type MigrationAction =
+  | "keptAsModifier"
+  | "keptAsCustomGrant"
+  | "keptAsCustomAbility"
+  | "keptAsOverride"
+  | "derived"
+  | "assumedBought"
+  | "flagged";
+
+export interface MigrationReportItem {
+  kind: MigrationReportKind;
+  /** Stable id of the target (skill key, characteristic, ability id, modifier id…). */
+  id: string;
+  /** The v1 value (number, or a short marker such as "edited"). */
+  oldValue: number | string | null;
+  /** The v2 value (modifier amount, derived value…). */
+  newValue: number | string | null;
+  action: MigrationAction;
+}
+
+export interface SaveMigrationInfo {
+  from: 1;
+  /** ISO time of the migration. */
+  at: string;
+  report: MigrationReportItem[];
+  /** Set once the player closed the notice. */
+  dismissedAt?: string;
+  /** The original v1 save JSON, kept once so a GM ruling the report missed can be recovered. */
+  v1Backup: unknown;
+  /** The v2 save an older tab's v1 write replaced, if that happened (recovery only). */
+  replacedV2?: unknown;
+}

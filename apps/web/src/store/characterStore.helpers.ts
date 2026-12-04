@@ -3,10 +3,14 @@ import { applyDerivedFields } from "@/domain/character/persistence";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
 import type { Character } from "@/types/character";
-import type { Characteristic } from "@/types/enums";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
 import { produce } from "immer";
 
+/**
+ * Takes a grant source out of the in-session ledger and takes back its
+ * one-off current points. Derived values (bonuses, maxima, ranks) follow the
+ * choices through derive() and are never written here.
+ */
 export const rollbackCharacterGrantSource = (
   character: Character,
   sourceId: string,
@@ -15,84 +19,22 @@ export const rollbackCharacterGrantSource = (
   const rolledBackLedger = rollbackSource(previousLedger, sourceId);
   return produce(character, (draft) => {
     draft.grantLedger = rolledBackLedger;
-
-    for (const [key, sourceMap] of Object.entries(previousLedger.statBonuses)) {
-      const sourceAmount = sourceMap?.[sourceId] ?? 0;
-      if (!sourceAmount) continue;
-
-      const currentCharacteristic =
-        draft.characteristics[key as Characteristic];
-      if (!currentCharacteristic) continue;
-      currentCharacteristic.bonus -= sourceAmount;
-    }
-
-    const healthSourceBonus =
-      previousLedger.resourceMaxBonuses.health?.[sourceId] ?? 0;
-    const energySourceBonus =
-      previousLedger.resourceMaxBonuses.energy?.[sourceId] ?? 0;
-    const staminaSourceBonus =
-      previousLedger.resourceMaxBonuses.stamina?.[sourceId] ?? 0;
-    const prepSourceBonus =
-      previousLedger.resourceMaxBonuses.preparationPoints?.[sourceId] ?? 0;
-    const destinySourceBonus =
+    const prepBonus =
+      (previousLedger.resourceMaxBonuses.preparationPoints?.[sourceId] ?? 0) +
+      (previousLedger.pointsBonuses.preparationPoints?.[sourceId] ?? 0);
+    const destinyBonus =
       previousLedger.resourceMaxBonuses.destinyPoints?.[sourceId] ?? 0;
-
-    if (healthSourceBonus) draft.resources.maxHealthBonus -= healthSourceBonus;
-    if (energySourceBonus) draft.resources.maxEnergyBonus -= energySourceBonus;
-    if (staminaSourceBonus) {
-      draft.resources.maxStaminaBonus -= staminaSourceBonus;
-    }
-    if (prepSourceBonus) {
+    if (prepBonus) {
       draft.resources.preparationPoints = Math.max(
         0,
-        draft.resources.preparationPoints - prepSourceBonus,
+        draft.resources.preparationPoints - prepBonus,
       );
     }
-    if (destinySourceBonus) {
+    if (destinyBonus) {
       draft.resources.destinyPoints = Math.max(
         0,
-        draft.resources.destinyPoints - destinySourceBonus,
+        draft.resources.destinyPoints - destinyBonus,
       );
-    }
-
-    const armorSourceBonus = previousLedger.armorBonuses[sourceId] ?? 0;
-    if (armorSourceBonus) {
-      draft.combatStats.armorBonusFromTalents -= armorSourceBonus;
-    }
-
-    const triumfBonus =
-      previousLedger.pointsBonuses.triumfBaseline?.[sourceId] ?? 0;
-    const freeBasicPuBonus =
-      previousLedger.pointsBonuses.freeBasicPu?.[sourceId] ?? 0;
-    const pointsPrepBonus =
-      previousLedger.pointsBonuses.preparationPoints?.[sourceId] ?? 0;
-
-    if (triumfBonus) {
-      draft.talentPointBonuses.triumfBaseline -= triumfBonus;
-    }
-    if (freeBasicPuBonus) {
-      draft.talentPointBonuses.freeBasicPu -= freeBasicPuBonus;
-    }
-    if (pointsPrepBonus) {
-      draft.resources.preparationPoints = Math.max(
-        0,
-        draft.resources.preparationPoints - pointsPrepBonus,
-      );
-    }
-
-    for (const [skillKey, sourceMap] of Object.entries(
-      previousLedger.skillChanceBonusesByKey,
-    )) {
-      const sourceAmount = sourceMap?.[sourceId] ?? 0;
-      if (!sourceAmount) continue;
-
-      const nextValue =
-        (draft.skillChanceBonusesByKey[skillKey] ?? 0) - sourceAmount;
-      if (!nextValue) {
-        delete draft.skillChanceBonusesByKey[skillKey];
-        continue;
-      }
-      draft.skillChanceBonusesByKey[skillKey] = nextValue;
     }
   });
 };

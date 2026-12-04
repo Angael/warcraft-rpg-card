@@ -1,18 +1,26 @@
 import { setSkillRank } from "@/domain/character/mutations";
-import { parseStoredCharacter } from "@/domain/character/persistence";
 import { setV1SkillRank } from "@/domain/character/v1SkillRank";
+import {
+  parseStoredCharacter,
+  toPersistedCharacter,
+} from "@/domain/save/persist";
 import { getCharacteristicTotal } from "@/lib/calculations";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
-import { type Character, createDefaultCharacter } from "@/types/character";
+import {
+  type Character,
+  V1_SCHEMA_VERSION,
+  createDefaultCharacter,
+} from "@/types/character";
 import { produce } from "immer";
 import { describe, expect, it } from "vitest";
 import { LEGACY_SKILL_GRANT_SOURCE } from "./derive";
 import { deriveFromV1 } from "./fromV1";
-import { compareWithLegacy } from "./shadow";
 
-// Level-10 Wojownik; rule data gives Parada 1 (class grant).
+// A v1 save of a level-10 Wojownik, loaded (migrated to v2); rule data gives
+// Parada 1 (class grant).
 const load = (edit: (character: Character) => void): Character => {
   const character = createDefaultCharacter();
+  character.schemaVersion = V1_SCHEMA_VERSION;
   character.isCreated = true;
   character.experience.level = 10;
   edit(character);
@@ -42,14 +50,14 @@ describe("handbook skill grants on the sheet path", () => {
     expect(calculateComputedPUSpending(character).breakdown.battleSkills).toBe(
       3,
     );
-    // Shadow mode reports the legacy floor: the ledger says 2, the handbook 1.
-    expect(
-      compareWithLegacy(character).mismatches.filter(
-        (mismatch) => mismatch.id === "parada",
-      ),
-    ).toEqual([
-      { area: "skill_legacy_grant", id: "parada", old: "2", new: "1" },
-    ]);
+    // The migration report lists the kept grant: the ledger says 2, the handbook 1.
+    expect(character.migration?.report).toContainEqual({
+      kind: "legacyGrant",
+      id: "skill:parada",
+      oldValue: 2,
+      newValue: 1,
+      action: "keptAsCustomGrant",
+    });
   });
 
   it("refunds a bought level the handbook grant covers", () => {
@@ -76,7 +84,11 @@ describe("handbook skill grants on the sheet path", () => {
     });
     for (const typed of [1, 2, 3]) {
       const next = parseStoredCharacter(
-        JSON.parse(JSON.stringify(setSkillRank(character, "parada", typed))),
+        JSON.parse(
+          JSON.stringify(
+            toPersistedCharacter(setSkillRank(character, "parada", typed)),
+          ),
+        ),
       );
       // Can't go below the free levels (class grant plus the legacy floor).
       expect(next && parada(next).rank).toBe(Math.max(2, typed));
@@ -122,11 +134,12 @@ describe("handbook skill grants on the sheet path", () => {
     const character = load((c) => {
       c.skills.parada = { rank: 0, boughtLevels: [3, 2, 9, 2] };
     });
-    expect(character.skills.parada).toEqual({ rank: 0, boughtLevels: [2, 3] });
+    expect(character.skills.parada).toEqual({ rank: 3, boughtLevels: [2, 3] });
     expect(parada(character)).toMatchObject({ rank: 3, puSpent: 5 });
     const skills = structuredClone(character.skills);
     setV1SkillRank(skills, "parada", 0);
     expect(skills.parada).toEqual({ rank: 0, boughtLevels: [2, 3] });
+    // A rank write is a cache: the levels are what's saved.
   });
 });
 
@@ -174,20 +187,17 @@ describe("v1 ledger stat grants above the handbook (legacy floor)", () => {
     expect(derived.characteristics.STR.total).toBe(
       getCharacteristicTotal(character.characteristics, "STR"),
     );
-    // The ledger's chance grant is not in the handbook: the sheet drops it and
-    // shadow mode reports it.
-    expect(derived.skills.unik.chanceBonus.total).toBe(0);
-    const shadow = compareWithLegacy(character).mismatches;
-    expect(
-      shadow.some(
-        (m) => m.area === "stat_legacy_grant" && m.id === "characteristic:STR",
-      ),
-    ).toBe(true);
-    expect(shadow).toContainEqual({
-      area: "skill_chance_bonus",
-      id: "unik",
-      old: "4",
-      new: "0",
-    });
+    // The ledger's chance grant is not in the handbook: kept as a
+    // legacy-grant modifier and reported, like the stat grant.
+    expect(derived.skills.unik.chanceBonus.total).toBe(4);
+    expect(character.migration?.report).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: "legacyGrant",
+          id: "characteristic:STR",
+        }),
+        expect.objectContaining({ kind: "legacyGrant", id: "chance:unik" }),
+      ]),
+    );
   });
 });

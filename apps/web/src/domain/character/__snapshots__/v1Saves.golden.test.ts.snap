@@ -600,9 +600,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
         "origin:ludzie__upadle_krolestwa": {
           "sztuka-przetrwania": 0,
         },
-        "wojownik_wojownik_gladiator_1": {
-          "parada": 1,
-        },
       },
       "skillRankGrantsByKey": {
         "atletyka": {

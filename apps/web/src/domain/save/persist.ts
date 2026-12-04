@@ -1,0 +1,243 @@
+/**
+ * Why: read and write saves in every place they live (localStorage,
+ * Firestore, JSON export/import) during the v1 → v2 rollout (#35).
+ * - Writes are always v2: `{ meta: { savedAt, saveHash, schemaVersion: 2 },
+ *   character: SaveV2 }`. `character` keeps name/raceId/classId/
+ *   characterImageUrl at the top, so the Firestore list reads it unchanged.
+ * - Reads accept v2 and v1 (schemaVersion missing or 1). A v1 record is
+ *   migrated (./migrateV1.ts) and the report is stored in the save.
+ * Older open tabs: a tab opened before the deploy keeps running v1 code and
+ *   may still write a v1 save under the same localStorage key or Firestore
+ *   document (it never re-reads storage, so it can't load v2). Newer code
+ *   writes a mirror of every v2 save next to it (localStorage
+ *   `V2_MIRROR_KEY`, or `cloudMirrorKey(uid, slug)` for a cloud character).
+ *   On load, a v1 record next to a v2 mirror means an older tab wrote after
+ *   us: the v1 record is the player's latest edit, so it is migrated again,
+ *   but the report gets a `staleTabWrite` item and the replaced v2 save is
+ *   kept in `migration.replacedV2`. So an old tab's write is never silently
+ *   taken for the whole truth, and v2-only data (modifiers added since)
+ *   stays recoverable. Without a mirror (another device) a v1 record is
+ *   just migrated (and reported) like a first migration.
+ * Use in: the character store, characterSync, useAuthStore.
+ * Keep out: Firestore calls (store/firestoreCharacterRepository.ts) and the
+ *   save shape (./saveV2.ts).
+ */
+import { parseV1Character } from "@/domain/character/persistence";
+import {
+  CHARACTER_SCHEMA_VERSION,
+  type Character,
+  createDefaultCharacter,
+} from "@/types/character";
+import type { MigrationReportItem } from "@/types/saveMigration";
+import { migrateV1 } from "./migrateV1";
+import {
+  SAVE_V2_VERSION,
+  type SaveV2,
+  characterFromSave,
+  isSaveV2,
+  toSaveV2,
+} from "./saveV2";
+
+export const CHARACTER_STORAGE_KEY = "wow-rpg-character";
+/** The last v2 save this browser wrote (older tabs don't know this key). */
+export const V2_MIRROR_KEY = "wow-rpg-character:v2-mirror";
+/** Mirror of the last v2 save written to a cloud document. */
+export const cloudMirrorKey = (uid: string, slug: string) =>
+  `wow-rpg-cloud-v2:${uid}:${slug}`;
+
+export interface PersistedCharacterEnvelope {
+  meta: {
+    savedAt: string;
+    saveHash: string;
+    schemaVersion: typeof SAVE_V2_VERSION;
+  };
+  character: SaveV2;
+}
+
+const stableStringify = (value: unknown): string => {
+  if (value === null || typeof value !== "object") {
+    return JSON.stringify(value);
+  }
+  if (Array.isArray(value)) {
+    return `[${value.map((entry) => stableStringify(entry)).join(",")}]`;
+  }
+  const entries = Object.entries(value as Record<string, unknown>)
+    .filter(([, entryValue]) => entryValue !== undefined)
+    .sort(([left], [right]) => left.localeCompare(right));
+  return `{${entries
+    .map(
+      ([key, entryValue]) =>
+        `${JSON.stringify(key)}:${stableStringify(entryValue)}`,
+    )
+    .join(",")}}`;
+};
+
+const hashPersistedSave = (serialized: string): string => {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < serialized.length; index += 1) {
+    hash ^= serialized.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
+};
+
+/** The v2 envelope written everywhere. */
+export const toPersistedCharacter = (
+  character: Character,
+  savedAt: string = new Date().toISOString(),
+): PersistedCharacterEnvelope => {
+  const save = toSaveV2(character);
+  return {
+    meta: {
+      savedAt,
+      saveHash: hashPersistedSave(stableStringify({ savedAt, save })),
+      schemaVersion: SAVE_V2_VERSION,
+    },
+    character: save,
+  };
+};
+
+const recordOf = (value: unknown): Record<string, unknown> | null => {
+  if (!value || typeof value !== "object") return null;
+  const candidate = value as { character?: unknown };
+  if (candidate.character && typeof candidate.character === "object")
+    return candidate.character as Record<string, unknown>;
+  return value as Record<string, unknown>;
+};
+
+const savedAtOf = (value: unknown): string | undefined => {
+  const meta = (value as { meta?: { savedAt?: unknown } } | null)?.meta;
+  return typeof meta?.savedAt === "string" ? meta.savedAt : undefined;
+};
+
+/** Called once per v1 → v2 migration (analytics). */
+export type OnMigrated = (character: Character) => void;
+
+export interface ParseOptions {
+  /** The v2 mirror for this save slot, if newer code wrote one. */
+  mirror?: unknown;
+  onMigrated?: OnMigrated;
+  now?: string;
+}
+
+/** Reads a stored or imported save (v2, or v1 migrated); null when it isn't one. */
+export const parseStoredCharacter = (
+  value: unknown,
+  options: ParseOptions = {},
+): Character | null => {
+  const record = recordOf(value);
+  if (!record) return null;
+  if (isSaveV2(record)) return characterFromSave(record);
+  const version = record.schemaVersion;
+  if (
+    version !== undefined &&
+    !(typeof version === "number" && version < CHARACTER_SCHEMA_VERSION)
+  ) {
+    // A newer or unknown format: refuse rather than misread it.
+    return null;
+  }
+  const v1 = parseV1Character(value);
+  if (!v1) return null;
+
+  const extra: MigrationReportItem[] = [];
+  let replacedV2: unknown;
+  const mirrorSave = recordOf(options.mirror);
+  if (mirrorSave && isSaveV2(mirrorSave)) {
+    // An older tab wrote v1 after this browser wrote v2.
+    const { migration: _old, ...replaced } = mirrorSave;
+    replacedV2 = replaced;
+    extra.push({
+      kind: "staleTabWrite",
+      id: "save",
+      oldValue: savedAtOf(options.mirror) ?? null,
+      newValue: savedAtOf(value) ?? null,
+      action: "flagged",
+    });
+  }
+  const { character } = migrateV1(
+    v1,
+    structuredClone(record),
+    options.now,
+    extra,
+    replacedV2,
+  );
+  options.onMigrated?.(character);
+  return character;
+};
+
+export const createDefaultLoadedCharacter = (): Character =>
+  characterFromSave(toSaveV2(createDefaultCharacter()));
+
+const readJson = (storage: Pick<Storage, "getItem">, key: string): unknown => {
+  const raw = storage.getItem(key);
+  if (!raw) return undefined;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return undefined;
+  }
+};
+
+export const loadCharacterFromStorage = (
+  storage: Pick<Storage, "getItem"> | undefined = globalThis.localStorage,
+  onMigrated?: OnMigrated,
+): Character => {
+  if (!storage) return createDefaultLoadedCharacter();
+  try {
+    const stored = storage.getItem(CHARACTER_STORAGE_KEY);
+    if (!stored) return createDefaultLoadedCharacter();
+    const parsed = parseStoredCharacter(JSON.parse(stored), {
+      mirror: readJson(storage, V2_MIRROR_KEY),
+      onMigrated,
+    });
+    if (parsed) return parsed;
+    console.warn("Invalid stored character, using default");
+    return createDefaultLoadedCharacter();
+  } catch (error) {
+    console.error("Error loading character from storage:", error);
+    return createDefaultLoadedCharacter();
+  }
+};
+
+export const saveCharacterToStorage = (
+  character: Character,
+  storage: Pick<Storage, "setItem"> | undefined = globalThis.localStorage,
+): void => {
+  if (!storage) return;
+  try {
+    const serialized = JSON.stringify(toPersistedCharacter(character));
+    storage.setItem(CHARACTER_STORAGE_KEY, serialized);
+    storage.setItem(V2_MIRROR_KEY, serialized);
+  } catch (error) {
+    console.error("Error saving character to storage:", error);
+  }
+};
+
+/** Remembers the v2 envelope just written to a cloud document (see the header). */
+export const writeCloudMirror = (
+  uid: string,
+  slug: string,
+  envelope: PersistedCharacterEnvelope,
+  storage: Pick<Storage, "setItem"> | undefined = globalThis.localStorage,
+) => {
+  try {
+    storage?.setItem(cloudMirrorKey(uid, slug), JSON.stringify(envelope));
+  } catch {
+    // Storage full or blocked: stale-tab detection is skipped for this save.
+  }
+};
+
+export const readCloudMirror = (
+  uid: string,
+  slug: string,
+  storage: Pick<Storage, "getItem"> | undefined = globalThis.localStorage,
+): unknown => {
+  try {
+    return storage ? readJson(storage, cloudMirrorKey(uid, slug)) : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+export const serializeCharacterForExport = (character: Character): string =>
+  JSON.stringify(toPersistedCharacter(character), null, 2);

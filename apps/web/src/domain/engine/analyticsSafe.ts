@@ -1,13 +1,13 @@
 /**
- * Why: the privacy gate for shadow-mode analytics (#35). Values read from a
+ * Why: the privacy gate for engine/save analytics (#35). Values read from a
  * save may hold anything a player typed or an imported file carried, and an
  * id-shaped string ("Kowalski", "notes") is not proof that it is an id. So an
  * id goes out only when every part of it (split at ":", "/" and ",") is a
- * token of the app's own vocabulary: enum ids, rule-data and handbook ids, the
- * shadow comparison's literals, or a small number. Anything else is dropped
+ * token of the app's own vocabulary: enum ids, rule-data and handbook ids,
+ * or a small number. Anything else is dropped
  * whole (the owner wants only level, class, path and ids; no free text).
- * Use in: ./shadowReporter.ts, for every string or number it sends.
- * Keep out: comparison logic (./shadow.ts) and the analytics client.
+ * Use in: domain/save/migrationAnalytics.ts, for every id it sends.
+ * Keep out: the analytics client.
  */
 import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy/quests";
 import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
@@ -25,7 +25,6 @@ import {
 } from "@/types/enums";
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
 import ID_MAP from "./idMap/idMap.generated.json";
-import { SHADOW_LITERALS } from "./shadow";
 
 const SEPARATOR = /([:/,])/;
 /** Game values (ranks, chances, maxima, levels); longer digit runs may be anything. */
@@ -93,7 +92,6 @@ const getVocabulary = (): ReadonlySet<string> => {
     ...idMapIds(),
     ...handbookGrantIds(),
     ...ruleDataOptionIds(),
-    ...SHADOW_LITERALS,
   ];
   vocabulary = new Set(ids.flatMap((id) => id.split(SEPARATOR)));
   return vocabulary;

@@ -1,17 +1,22 @@
 /**
- * Why: one cached derive() per v1 character object for #35, so the sheet,
+ * Why: one cached derive() per in-memory character object for #35, so the sheet,
  * battle view and PU spending all read the same engine result and derive runs
  * once per character change, not per row or per caller.
  * Use in: lib code (deriveFromV1) and components (useDerivedCharacter in
  * @/store/useDerivedCharacter). Also turns breakdown source ids into labels.
- * Keep out: writes to the character (writes stay v1 until the migrator).
+ * The in-memory character keeps the v1 shape but is hydrated from a v2 save
+ * (domain/save): inputs come from `inputsFromCharacter` (explicit modifiers and
+ * purchases), never from stored totals. The name is historical.
+ * Keep out: writes to the character.
  */
 import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
+import { migratedV1Inputs } from "@/domain/save/migrateV1";
 import {
   WOW_CLASS_NAMES_BY_ID,
   WOW_RACE_NAMES_BY_ID,
 } from "@/lib/wowReferenceData";
 import type { Character } from "@/types/character";
+import { CHARACTER_SCHEMA_VERSION } from "@/types/character";
 import type { ClassId, ClassPathId, RaceId } from "@/types/enums";
 import type { SkillsByKey } from "@/types/schemas/skills";
 import { current, isDraft } from "immer";
@@ -22,7 +27,7 @@ import {
   derive,
 } from "./derive";
 import { handbookNameOf } from "./handbookUnlocks";
-import { inputsFromV1Character } from "./inputs";
+import { inputsFromCharacter } from "./inputs";
 import type { SkillContribution } from "./skills";
 
 export interface V1Derived extends DerivedCharacter {
@@ -45,7 +50,12 @@ export const deriveFromV1 = (character: Character): V1Derived => {
   if (isDraft(character)) return deriveFromV1(current(character));
   const cached = cache.get(character);
   if (cached) return cached;
-  const { inputs } = inputsFromV1Character(character);
+  // A character still in the v1 shape (v1 load path: golden and shadow
+  // tests) derives from what the migrator would make of it.
+  const inputs =
+    character.schemaVersion >= CHARACTER_SCHEMA_VERSION
+      ? inputsFromCharacter(character).inputs
+      : migratedV1Inputs(character).inputs;
   const derived = derive(inputs);
   const result: V1Derived = {
     ...derived,

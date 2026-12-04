@@ -1,0 +1,142 @@
+[
+  {
+    "kind": "handEdit",
+    "id": "v1:hand-edit:destinyPoints",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "kuglarstwo",
+    "oldValue": 2,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "otwieranie-zamkow",
+    "oldValue": 2,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "blefowanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "zbieranie-informacji",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "pierwsza-pomoc",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "majsterkowanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "mbs",
+    "oldValue": 2,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "sztuka-przetrwania",
+    "oldValue": 3,
+    "newValue": 3,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "przekonywanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "atletyka",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "jezdziectwo",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "plywanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "przeszukiwanie",
+    "oldValue": 2,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "wiedza-o-swiecie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "akrobatyka",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "zastraszanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "legacyAbility",
+    "id": "school:prawa_mikstur:specyficzne_wywary",
+    "oldValue": "owned",
+    "newValue": null,
+    "action": "keptAsCustomAbility"
+  },
+  {
+    "kind": "legacyAbility",
+    "id": "school:prawa_mikstur:doswiadczenie_polowe",
+    "oldValue": "owned",
+    "newValue": null,
+    "action": "keptAsCustomAbility"
+  },
+  {
+    "kind": "abilityDerived",
+    "id": "school:mistrzostwo_cieni:gwiazdy_cieni:puCost",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "derived"
+  }
+]

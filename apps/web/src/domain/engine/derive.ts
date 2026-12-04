@@ -11,10 +11,10 @@
  * access, circles, free alchemy recipes and ability modifications
  * (./handbookUnlocks.ts). v1 rule data still gives quest rewards, alchemy
  * recipe PU and the "ability or PU" conditional.
- * Old saves: where the v1 ledger grants more than the handbook (a skill rank,
- * a numeric bonus), the difference is kept as a grant from
- * LEGACY_GRANT_SOURCE; a v1-owned ability the handbook doesn't give stays as
- * `v1:legacy-ability`. Nothing drops silently; shadow mode reports each.
+ * Old saves: the v1 migrator (domain/save) keeps what the v1 ledger granted
+ * above the handbook as explicit save data: custom skill grants
+ * (`customSkillRanks`, source LEGACY_GRANT_SOURCE), `v1:legacy-grant`
+ * modifiers and custom abilities (`customAbilityIds`, `v1:legacy-ability`).
  * FORMER LIMITATION (fixed by the unlocks area): `abilities` (the ability list) was
  * still v1 ownership (v1 race books, decisions), while skill grants follow the
  * handbook's race/origin parentage. They can disagree: a race ability the v1
@@ -189,8 +189,9 @@ export interface DerivedCharacter {
   /** Speed bonus (Szybkość) from grants. */
   speed: Breakdown;
   /**
-   * Parts the v1 ledger grants above the handbook ("<area>:<key>" -> amount),
-   * already included in the breakdowns under LEGACY_GRANT_SOURCE.
+   * Explicit custom grants the v1 migrator kept ("<area>:<key>" -> amount),
+   * already included in the breakdowns (skill ranks under LEGACY_GRANT_SOURCE,
+   * the rest as `v1:legacy-grant` modifiers).
    */
   legacyGrants: Record<string, number>;
   /** Choices that point at rule data that no longer exists ("<source>:<optionId>"). */
@@ -567,50 +568,18 @@ export const LEGACY_GRANT_SOURCE = "v1:legacy-grant";
 /** @deprecated name kept for the skills area; same source as LEGACY_GRANT_SOURCE. */
 export const LEGACY_SKILL_GRANT_SOURCE = LEGACY_GRANT_SOURCE;
 
-/**
- * v1 stop-gap (#35): adds the part of a v1 ledger total above what the grants
- * give, under LEGACY_GRANT_SOURCE; returns the added amount (0 when none).
- * Exported for derive.test.ts.
- */
-export const addLegacyFloor = (
-  target: Breakdown,
-  ledgerTotal: number | undefined,
-): number => {
-  const extra = (ledgerTotal ?? 0) - target.total;
-  if (extra <= 0) return 0;
-  addPart(target, LEGACY_GRANT_SOURCE, extra);
-  return extra;
-};
-
-/**
- * v1 stop-gap (#35): where the v1 ledger grants a skill higher than the
- * handbook grants give for free (highest grant plus increases), the ledger
- * rank is kept as a grant from LEGACY_SKILL_GRANT_SOURCE, so an old save's
- * rank doesn't silently drop. It acts like any grant: it covers the bottom
- * levels, and bought levels read from a v1 rank sit above it. Exported for
- * derive.test.ts.
- */
-export const withLegacyFloors = (
+/** Adds the explicit custom skill grants (kept v1 grants) as grants from LEGACY_GRANT_SOURCE. */
+const withCustomSkillRanks = (
   ranks: Record<SkillKey, SkillContribution[]>,
-  increases: Record<SkillKey, SkillContribution[]>,
-  legacy: Record<SkillKey, number>,
+  custom: Record<SkillKey, number>,
 ): Record<SkillKey, SkillContribution[]> => {
   const result = { ...ranks };
-  for (const [key, legacyRank] of Object.entries(legacy)) {
-    const highest = Math.max(
-      0,
-      ...(ranks[key] ?? []).map((part) => part.amount),
-    );
-    const added = (increases[key] ?? []).reduce(
-      (total, part) => total + part.amount,
-      0,
-    );
-    if (Math.floor(legacyRank) > highest + added) {
-      result[key] = [
-        ...(ranks[key] ?? []),
-        { sourceId: LEGACY_SKILL_GRANT_SOURCE, amount: Math.floor(legacyRank) },
-      ];
-    }
+  for (const [key, rank] of Object.entries(custom)) {
+    if (Math.floor(rank) <= 0) continue;
+    result[key] = [
+      ...(ranks[key] ?? []),
+      { sourceId: LEGACY_GRANT_SOURCE, amount: Math.floor(rank) },
+    ];
   }
   return result;
 };
@@ -702,7 +671,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     ...new Set([
       ...bought,
       ...abilityGrants.keys(),
-      ...(inputs.v1OwnedAbilityIds ?? []),
+      ...(inputs.customAbilityIds ?? []),
     ]),
   ];
   // Path options and talents reach the walk only through their pick, so that
@@ -753,7 +722,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   for (const v1Id of bought) {
     abilityAt(mapV1Id("abilities", v1Id), v1Id).bought = true;
   }
-  for (const v1Id of inputs.v1OwnedAbilityIds ?? []) {
+  for (const v1Id of inputs.customAbilityIds ?? []) {
     const ability = abilityAt(mapV1Id("abilities", v1Id), v1Id);
     if (ability.grantedBy.length === 0 && !ability.bought) {
       ability.legacy = true;
@@ -846,42 +815,33 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     addParts(movementBonus[key], stats.movement[key]);
   }
 
-  // v1 stop-gap (#35): ledger totals above the grants stay as legacy grants.
+  // Explicit custom grants kept by the v1 migrator, listed for the sheet.
   const legacyGrants: Record<string, number> = {};
-  const legacy = inputs.v1LegacyNumericGrants;
-  const floor = (id: string, target: Breakdown, total: number | undefined) => {
-    const added = addLegacyFloor(target, total);
-    if (added) legacyGrants[id] = added;
-  };
-  if (legacy) {
-    for (const stat of CHARACTERISTICS) {
-      floor(
-        `characteristic:${stat}`,
-        statGrants[stat],
-        legacy.characteristics[stat],
-      );
-    }
-    for (const [key, total] of Object.entries(legacy.resourceMax)) {
-      floor(
-        `resourceMax:${key}`,
-        breakdownMap(resourceBonus, key as ResourceBonusKey),
-        total,
-      );
-    }
-    for (const [key, total] of Object.entries(legacy.points)) {
-      floor(
-        `points:${key}`,
-        breakdownMap(points, key as PointsBonusKey),
-        total,
-      );
-    }
-    floor("armor", armorBonus, legacy.armor);
+  for (const modifier of inputs.modifiers) {
+    if (modifier.source !== LEGACY_GRANT_SOURCE) continue;
+    const { target } = modifier;
+    const key =
+      target.kind === "characteristic"
+        ? `characteristic:${target.stat}`
+        : target.kind === "resourceMax"
+          ? `resourceMax:${target.resource}`
+          : target.kind === "points"
+            ? `points:${target.pool}`
+            : target.kind;
+    legacyGrants[key] = (legacyGrants[key] ?? 0) + modifier.amount;
+  }
+  for (const [key, rank] of Object.entries(inputs.customSkillRanks ?? {})) {
+    legacyGrants[`skill:${key}`] = rank;
   }
 
-  // Modifiers (hand edits, equipment) go on top of grants and legacy floors.
+  // Modifiers (hand edits, equipment, kept v1 grants) go on top of grants.
   for (const modifier of inputs.modifiers) {
     const { target } = modifier;
-    if (target.kind === "resourceMax") {
+    if (target.kind === "points") {
+      const breakdown = breakdownMap(points, target.pool);
+      breakdown.parts.push(modifierPart(modifier));
+      breakdown.total += modifier.amount;
+    } else if (target.kind === "resourceMax") {
       const breakdown = breakdownMap(resourceBonus, target.resource);
       breakdown.parts.push(modifierPart(modifier));
       breakdown.total += modifier.amount;
@@ -924,10 +884,9 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       addPart(skillChance[key], part.sourceId, part.amount);
   }
   const skills: Record<SkillKey, DerivedSkill> = deriveSkills({
-    grants: withLegacyFloors(
+    grants: withCustomSkillRanks(
       handbookSkills.ranks,
-      handbookSkills.increases,
-      inputs.v1LegacySkillRanks ?? {},
+      inputs.customSkillRanks ?? {},
     ),
     increases: handbookSkills.increases,
     chanceGrants: skillChance,

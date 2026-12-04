@@ -1,0 +1,135 @@
+[
+  {
+    "kind": "equipment",
+    "id": "v1:equipment:WS",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "equipment",
+    "id": "v1:equipment:STA",
+    "oldValue": 3,
+    "newValue": 3,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "equipment",
+    "id": "v1:equipment-temporary:INT",
+    "oldValue": 7,
+    "newValue": 7,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "equipment",
+    "id": "v1:equipment:SPT",
+    "oldValue": 4,
+    "newValue": 4,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "handEdit",
+    "id": "v1:hand-edit:energy",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "mistycyzm",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "odgrywanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "zbieranie-informacji",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "zegluga",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "wiedza-o-swiecie",
+    "oldValue": 2,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "mbb",
+    "oldValue": 3,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "sm",
+    "oldValue": 3,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "przekonywanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "przeszukiwanie",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "atletyka",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought"
+  },
+  {
+    "kind": "abilityDerived",
+    "id": "school:odnowienie:orzezwienie:description",
+    "oldValue": "edited",
+    "newValue": "derived",
+    "action": "derived"
+  },
+  {
+    "kind": "abilityOverride",
+    "id": "school:odnowienie:orzezwienie:puCost",
+    "oldValue": 0,
+    "newValue": 0,
+    "action": "keptAsOverride"
+  },
+  {
+    "kind": "abilityDerived",
+    "id": "school:dzikosc:forma_kota:name",
+    "oldValue": "edited",
+    "newValue": "derived",
+    "action": "derived"
+  },
+  {
+    "kind": "abilityDerived",
+    "id": "school:dzikosc:forma_kota:description",
+    "oldValue": "edited",
+    "newValue": "derived",
+    "action": "derived"
+  }
+]

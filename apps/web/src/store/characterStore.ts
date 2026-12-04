@@ -1,5 +1,8 @@
 /**
  * Why: expose active character data and actions to the sheet.
+ * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
+ * the character holds the v2 save inputs, and stored totals are refilled from
+ * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
@@ -10,6 +13,7 @@ import {
   addItem as addItemMutation,
   addPermanentBonus as addPermanentBonusMutation,
   addWeapon as addWeaponMutation,
+  adjustManualModifier,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
   removeAbility as removeAbilityMutation,
   removeArmor as removeArmorMutation,
@@ -20,6 +24,7 @@ import {
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
   setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
   setAlchemyRecipeKnown as setAlchemyRecipeKnownMutation,
+  setCharacteristicColumn,
   setSkillRank as setSkillRankMutation,
   updateAbility as updateAbilityMutation,
   updateAlchemyPreparationPoints as updateAlchemyPreparationPointsMutation,
@@ -37,32 +42,20 @@ import {
   updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
 import {
-  CHARACTER_STORAGE_KEY,
-  applyDerivedFields,
-  createDefaultLoadedCharacter,
-  getMinGrantedSkillRank,
-  normalizeAndReconcileCharacter,
-  parseStoredCharacter,
-  serializeCharacterForExport,
-} from "@/domain/character/persistence";
-import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
-import { validateBrewIngredients } from "@/lib/alchemy/engine";
+import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
-  calculateCharge,
-  calculateMaxEnergy,
-  calculateMaxHealth,
-  calculateMaxStamina,
-  calculateMovement,
-  calculateRun,
-  calculateSpeed,
-  calculateTotalArmor,
-  getCharacteristicTotal,
-} from "@/lib/calculations";
-import { getSkillRankByKey } from "@/lib/skillReferenceData";
+  CHARACTER_STORAGE_KEY,
+  createDefaultLoadedCharacter,
+  parseStoredCharacter,
+  serializeCharacterForExport,
+} from "@/domain/save/persist";
+import { refreshDerivedFields } from "@/domain/save/saveV2";
+import { validateBrewIngredients } from "@/lib/alchemy/engine";
+import { calculateSpeed, calculateTotalArmor } from "@/lib/calculations";
 import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
   characterStorePersistStorage,
@@ -77,6 +70,7 @@ import type {
 import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
+import type { ModifierTarget } from "@/types/modifiers";
 import type {
   Ability,
   ArmorPiece,
@@ -92,21 +86,16 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
-const normalizeResourceValue = (value: number): number => {
-  return Math.max(0, Math.floor(value));
-};
-
-// v1 rank (stored rank, floored at the ledger grant): only for the stamina
-// maximum, which stays v1 until the resources area of #35 derives it.
-const getV1SkillRank = (character: Character, key: string): number =>
-  Math.max(
-    getSkillRankByKey(character.skills, key),
-    getMinGrantedSkillRank(character.grantLedger, key),
-  );
-
 // The rank the sheet shows (engine, handbook grants, #35).
 const getEngineSkillRank = (character: Character, key: string): number =>
   deriveFromV1(character).skills[key]?.rank ?? 0;
+
+export interface ImportOptions {
+  /** Where the JSON came from (analytics of a v1 migration). */
+  source?: "file" | "cloud";
+  /** v2 mirror of the cloud document, to detect an older tab's v1 write. */
+  mirror?: unknown;
+}
 
 interface CharacterState {
   character: Character;
@@ -206,7 +195,14 @@ interface CharacterState {
   replaceCharacter: (character: Character) => void;
   setPendingPathDecisions: (pending: PendingPathDecision[]) => void;
   exportJSON: () => string;
-  importJSON: (json: string) => { success: boolean; error?: string };
+  importJSON: (
+    json: string,
+    options?: ImportOptions,
+  ) => { success: boolean; error?: string };
+  /** Adds `delta` to the player's manual modifier on a target (#35 decision 1). */
+  adjustManualModifier: (target: ModifierTarget, delta: number) => void;
+  /** Hides the v1 → v2 migration notice for good. */
+  dismissMigrationNotice: () => void;
   resetCharacter: () => void;
 }
 
@@ -226,17 +222,14 @@ export const useCharacterStore = create<CharacterState>()(
         transform: (character: Character) => Character,
       ) =>
         set((state) => {
-          const nextCharacter = transform(state.character);
-          if (nextCharacter === state.character) return;
+          const changed = transform(state.character);
+          if (changed === state.character) return;
+          const nextCharacter = refreshDerivedFields(changed);
           queueCharacterSync(nextCharacter);
           state.character = nextCharacter;
         });
-      const updateDerivedCharacter = (
-        transform: (character: Character) => Character,
-      ) =>
-        updateCharacter((character) =>
-          applyDerivedFields(transform(character)),
-        );
+      // Every update re-derives; kept as a name for the call sites.
+      const updateDerivedCharacter = updateCharacter;
 
       const basicInfoActions = {
         updateBasicInfo: (
@@ -268,11 +261,29 @@ export const useCharacterStore = create<CharacterState>()(
           char: Characteristic,
           updates: Partial<CharacteristicValue>,
         ) =>
-          updateDerivedCharacter((character) =>
-            produce(character, (draft) => {
-              Object.assign(draft.characteristics[char], updates);
-            }),
-          ),
+          updateDerivedCharacter((character) => {
+            // Base and development are inputs; the equipment and temporary
+            // columns are modifiers; the bonus column is derived.
+            const { equipment, temporary, bonus: _bonus, ...inputs } = updates;
+            let next = produce(character, (draft) => {
+              Object.assign(draft.characteristics[char], inputs);
+            });
+            if (equipment !== undefined)
+              next = setCharacteristicColumn(
+                next,
+                char,
+                "equipment",
+                equipment,
+              );
+            if (temporary !== undefined)
+              next = setCharacteristicColumn(
+                next,
+                char,
+                "temporary",
+                temporary,
+              );
+            return next;
+          }),
       };
 
       const resourceAndCombatActions = {
@@ -310,73 +321,17 @@ export const useCharacterStore = create<CharacterState>()(
             updateEnergyResourceNameMutation(character, name),
           ),
 
+        // Maxima are derived on every update; kept for callers.
         recalculateResources: () =>
-          updateCharacter((character) => {
-            const sta = getCharacteristicTotal(
-              character.characteristics,
-              "STA",
-            );
-            const spt = getCharacteristicTotal(
-              character.characteristics,
-              "SPT",
-            );
-            const level = character.experience.level;
-            const size = character.physicalAttributes.size as
-              | "Mały"
-              | "Średni"
-              | "Duży";
-
-            return {
-              ...character,
-              resources: {
-                ...character.resources,
-                health: {
-                  ...character.resources.health,
-                  max: normalizeResourceValue(
-                    calculateMaxHealth(sta, level, size) +
-                      (character.resources.maxHealthBonus ?? 0),
-                  ),
-                },
-                energy: {
-                  ...character.resources.energy,
-                  max: normalizeResourceValue(
-                    calculateMaxEnergy(spt, level) +
-                      (character.resources.maxEnergyBonus ?? 0),
-                  ),
-                },
-                stamina: {
-                  ...character.resources.stamina,
-                  max: normalizeResourceValue(
-                    calculateMaxStamina(
-                      sta,
-                      getV1SkillRank(character, "atletyka"),
-                    ) + (character.resources.maxStaminaBonus ?? 0),
-                  ),
-                },
-              },
-            };
-          }),
+          updateCharacter((character) => ({ ...character })),
 
         updateCombatStats: (
           updates: Parameters<CharacterState["updateCombatStats"]>[0],
         ) =>
-          updateCharacter((character) => {
-            const nextCharacter = {
-              ...character,
-              combatStats: { ...character.combatStats, ...updates },
-            };
-
-            if (updates.movement === undefined) {
-              const agy = getCharacteristicTotal(
-                nextCharacter.characteristics,
-                "AGY",
-              );
-              nextCharacter.combatStats.movement = calculateMovement(agy);
-              nextCharacter.combatStats.charge = calculateCharge(agy);
-              nextCharacter.combatStats.run = calculateRun(agy);
-            }
-            return nextCharacter;
-          }),
+          updateCharacter((character) => ({
+            ...character,
+            combatStats: { ...character.combatStats, ...updates },
+          })),
 
         getTotalArmor: () => {
           const { character } = get();
@@ -580,7 +535,7 @@ export const useCharacterStore = create<CharacterState>()(
 
       const dataManagementActions = {
         setCharacterFromCreation: (character: Character) => {
-          const derivedCharacter = applyDerivedFields(character);
+          const derivedCharacter = refreshDerivedFields(character);
           const createdCharacter = {
             ...derivedCharacter,
             resources: {
@@ -603,11 +558,29 @@ export const useCharacterStore = create<CharacterState>()(
               },
             },
           };
-          setCharacterImmediately(createdCharacter);
+          setCharacterImmediately(refreshDerivedFields(createdCharacter));
         },
 
         replaceCharacter: (character: Character) =>
-          updateCharacter(() => normalizeAndReconcileCharacter(character)),
+          updateCharacter(() => ({ ...character })),
+
+        adjustManualModifier: (target: ModifierTarget, delta: number) =>
+          updateCharacter((character) =>
+            adjustManualModifier(character, target, delta),
+          ),
+
+        dismissMigrationNotice: () =>
+          updateCharacter((character) =>
+            character.migration && !character.migration.dismissedAt
+              ? {
+                  ...character,
+                  migration: {
+                    ...character.migration,
+                    dismissedAt: new Date().toISOString(),
+                  },
+                }
+              : character,
+          ),
 
         setPendingPathDecisions: (pending: PendingPathDecision[]) =>
           updateDerivedCharacter((character) =>
@@ -621,9 +594,13 @@ export const useCharacterStore = create<CharacterState>()(
           return serializeCharacterForExport(character);
         },
 
-        importJSON: (json: string) => {
+        importJSON: (json: string, options: ImportOptions = {}) => {
           try {
-            const importedCharacter = parseStoredCharacter(JSON.parse(json));
+            const source = options.source ?? "file";
+            const importedCharacter = parseStoredCharacter(JSON.parse(json), {
+              mirror: options.mirror,
+              onMigrated: (migrated) => trackSaveMigration(migrated, source),
+            });
             if (!importedCharacter) {
               return { success: false, error: "Invalid character data" };
             }
@@ -635,9 +612,7 @@ export const useCharacterStore = create<CharacterState>()(
         },
 
         resetCharacter: () => {
-          const defaultChar = normalizeAndReconcileCharacter(
-            createDefaultCharacter(),
-          );
+          const defaultChar = refreshDerivedFields(createDefaultCharacter());
           setCharacterImmediately(defaultChar);
         },
       };

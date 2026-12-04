@@ -1,6 +1,17 @@
-import { createDefaultCharacter } from "@/types/character";
+import {
+  type Character,
+  V1_SCHEMA_VERSION,
+  createDefaultCharacter as createDefault,
+} from "@/types/character";
 import { describe, expect, it } from "vitest";
 import { calculateComputedPUSpending } from "./puSpending";
+
+// These cases describe v1-shaped characters (typed ranks, ledger grants): the
+// engine reads them through the v1 migrator (deriveFromV1 on schemaVersion 1).
+const createDefaultCharacter = (): Character => ({
+  ...createDefault(),
+  schemaVersion: V1_SCHEMA_VERSION,
+});
 
 describe("calculateComputedPUSpending", () => {
   it("calculates characteristic, skill and ability spending breakdown", () => {

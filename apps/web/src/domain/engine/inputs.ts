@@ -1,20 +1,23 @@
 /**
  * Why: the engine's input contract (#35 target model: save = player choices).
  * Inputs hold ids only, typed where an enum exists, so derive() never looks
- * anything up by a display name or label.
- * `inputsFromV1Character` is the only place that reads a v1 character: it takes
- * the choices, translates v1's label-keyed creation picks to ids, and ignores
- * everything v1 stores as a result (maxima, granted flags). The ledger is
- * read to split v1 skill ranks, characteristic/chance/resource/armor bonuses
- * into bought levels and hand-edit modifiers. Two v1 stop-gaps pass ledger
- * values through, both floors for old saves whose stored grants the handbook
- * no longer gives (until the migrator): the highest skill rank the ledger
- * grants, and the ledger's numeric grant totals (characteristics, resource
- * maxima, destiny points, PU, armor).
- * Use in: derive() callers, the shadow comparison, the future save migrator.
+ * anything up by a display name or label. The v2 save (domain/save) stores
+ * exactly these choices plus gameplay state.
+ * Two readers:
+ * - `inputsFromCharacter`: the live path. Reads an in-memory character that
+ *   was hydrated from a v2 save: explicit modifiers, bought skill levels,
+ *   explicit custom grants. It never reads the grant ledger or any stored
+ *   total (those are caches filled from derive()).
+ * - `inputsFromV1Character`: the v1 migrator and shadow tests only. Reads a
+ *   v1 record: translates label-keyed creation picks to ids and splits stored
+ *   totals into bought levels and hand edits ("stored minus ledger").
+ *   `v1LegacySkillRanks`, `v1LegacyNumericGrants` and `v1OwnedAbilityIds` read
+ *   what the v1 ledger grants, so the migrator can keep anything above the
+ *   handbook as explicit save data.
+ * Use in: derive() callers, the shadow comparison, the save migrator.
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
-import { getMinGrantedSkillRank } from "@/domain/character/persistence";
+import { getMinGrantedSkillRank } from "@/domain/character/grantLedgerRanks";
 import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
@@ -58,39 +61,12 @@ export interface EngineCharacteristicInput {
   development: number;
 }
 
-/** What a modifier changes. Only additive amounts; nothing is overridden. */
-export type ModifierTarget =
-  | { kind: "skill"; skillKey: SkillKey; aspect: "rank" | "chance" }
-  | { kind: "characteristic"; stat: Characteristic }
-  | {
-      kind: "resourceMax";
-      resource:
-        | "health"
-        | "energy"
-        | "stamina"
-        | "preparationPoints"
-        | "destinyPoints";
-    }
-  | { kind: "armor" }
-  | { kind: "damage" }
-  | { kind: "um" };
-
-/**
- * A manual edit (#35 decision 1): an additive amount on one target, with
- * where it came from. Temporary ones are cleared by the player (buffs).
- */
-export interface EngineModifier {
-  id: string;
-  target: ModifierTarget;
-  amount: number;
-  /** Where it comes from ("equipment", "gm", "v1:hand-edit"…). */
-  source: string;
-  /** What the sheet shows next to the amount. */
-  label: string;
-  temporary: boolean;
-  /** Given by the GM for free (no PU, no item). */
-  freeFromGm: boolean;
-}
+export type {
+  EngineModifier,
+  ModifierPointsPool,
+  ModifierTarget,
+} from "@/types/modifiers";
+import type { EngineModifier } from "@/types/modifiers";
 
 export interface EnginePathDecisionInput {
   classId: ClassId;
@@ -141,30 +117,19 @@ export interface EngineInputs {
   boughtSkillLevels: Record<SkillKey, number[]>;
   modifiers: EngineModifier[];
   /**
-   * v1 STOP-GAP (#35): totals of the numeric grants the v1 ledger stores
-   * (written at creation and by v1 path/talent picks). Where one is above
-   * what the handbook grants give, derive() keeps the difference as a grant
-   * from `v1:legacy-grant`, so an old save's value doesn't silently drop;
-   * shadow mode reports each one. The save migrator turns them into report
-   * entries and removes this field.
+   * Explicit custom skill grants (#35 migrator): rank per skill, from the
+   * `v1:legacy-grant` source. A v1 save kept race/origin grants written at
+   * creation that the handbook no longer gives (before #42 a Syrena got
+   * Parada 1); the migrator keeps each one here instead of dropping it. They
+   * act like any grant (cover the bottom levels).
    */
-  v1LegacyNumericGrants?: V1LegacyNumericGrants;
+  customSkillRanks?: Record<SkillKey, number>;
   /**
-   * v1 STOP-GAP (#35): per skill, the highest rank the v1 ledger grants.
-   * Saves keep the race/origin grants written at creation, so an old save can
-   * hold a grant the handbook no longer gives (before #42 a Syrena got Parada
-   * 1). Where this is above what the handbook grants give for free, derive()
-   * keeps it as a grant from `v1:legacy-grant`, so the rank doesn't silently
-   * drop; shadow mode reports each one. The save
-   * migrator turns them into report entries and removes this field.
+   * Explicit custom abilities (#35 migrator): abilities (v1 ids) the player
+   * keeps although no handbook grant gives them and they were not bought.
+   * derive() shows them from `v1:legacy-ability`.
    */
-  v1LegacySkillRanks?: Record<SkillKey, number>;
-  /**
-   * v1 STOP-GAP (#35): abilities the v1 save owns without having bought them (v1 ids). derive()
-   * keeps one that no handbook grant gives as a `v1:legacy-ability` source instead of dropping
-   * it, and shadow mode reports it. The save migrator turns them into report entries.
-   */
-  v1OwnedAbilityIds?: string[];
+  customAbilityIds?: string[];
 }
 
 /** Ledger totals per target (only targets with a non-zero total). */
@@ -244,7 +209,7 @@ const sumValues = (values: Record<string, number> | undefined) =>
 // Older entries have only one rank per skill: levels above the highest ledger
 // grant are the ones the player added; v1 cannot tell PU purchases from hand
 // edits, so all count as bought (v1 charges PU for them too).
-const v1BoughtSkillLevels = (character: Character) => {
+export const v1BoughtSkillLevels = (character: Character) => {
   const bought: Record<SkillKey, number[]> = {};
   for (const [key, progress] of Object.entries(character.skills)) {
     if (progress?.boughtLevels) {
@@ -263,7 +228,8 @@ const v1BoughtSkillLevels = (character: Character) => {
   return bought;
 };
 
-const v1LegacySkillRanks = (character: Character) => {
+/** Per skill, the highest rank the v1 ledger grants (migrator input). */
+export const v1LegacySkillRanks = (character: Character) => {
   const ranks: Record<SkillKey, number> = {};
   for (const key of Object.keys(character.grantLedger.skillRankGrantsByKey)) {
     const rank = getMinGrantedSkillRank(character.grantLedger, key);
@@ -282,7 +248,9 @@ const nonZero = <K extends string>(
 // v1 writes path/talent "+1 Punkt Przygotowania" to pointsBonuses (it only
 // raised the current value) and Triumf's baseline to pointsBonuses too; the
 // handbook reads both as maxima.
-const v1LegacyNumericGrants = (ledger: GrantLedger): V1LegacyNumericGrants => ({
+export const v1LegacyNumericGrants = (
+  ledger: GrantLedger,
+): V1LegacyNumericGrants => ({
   characteristics: nonZero(
     CHARACTERISTICS.map((stat) => [stat, sumValues(ledger.statBonuses[stat])]),
   ),
@@ -311,7 +279,7 @@ export const BASE_DESTINY_POINTS = 3;
 
 // v1 characteristic equipment/temporary fields and the hand-edited part of the
 // resource maxima (stored bonus minus what grants give) become modifiers.
-const v1Modifiers = (character: Character): EngineModifier[] => {
+export const v1Modifiers = (character: Character): EngineModifier[] => {
   const modifiers: EngineModifier[] = [];
   for (const stat of CHARACTERISTICS) {
     const { equipment, temporary } = character.characteristics[stat];
@@ -484,8 +452,19 @@ const pathCharacteristicPicks = (
   return picks;
 };
 
-/** Reads the choices of a v1 character. Throws only when race or class is not a known id. */
-export const inputsFromV1Character = (character: Character): V1InputsResult => {
+/** v1 ids of abilities a v1 save owns without having bought them. */
+export const v1OwnedAbilityIds = (character: Character): string[] =>
+  character.abilities.abilities
+    .filter((ability) => !ability.bought && ability.abilityId)
+    .map((ability) => ability.abilityId as string);
+
+/**
+ * Reads the choices of a character (identity, creation picks, decisions,
+ * characteristics, quests, bought abilities). Purchases of skill levels,
+ * modifiers and custom grants are filled by the two exported readers.
+ * Throws only when race or class is not a known id.
+ */
+const choiceInputs = (character: Character): V1InputsResult => {
   const unresolved: V1Unresolved[] = [];
   const note = (field: string, value: string) =>
     unresolved.push({ field, value });
@@ -606,14 +585,50 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     boughtAbilityIds: character.abilities.abilities
       .filter((ability) => ability.bought && ability.abilityId)
       .map((ability) => ability.abilityId as string),
-    boughtSkillLevels: v1BoughtSkillLevels(character),
-    modifiers: v1Modifiers(character),
-    // v1 stop-gaps: floors from the ledger's skill ranks and numeric grants.
-    v1LegacySkillRanks: v1LegacySkillRanks(character),
-    v1LegacyNumericGrants: v1LegacyNumericGrants(character.grantLedger),
-    v1OwnedAbilityIds: character.abilities.abilities
-      .filter((ability) => !ability.bought && ability.abilityId)
-      .map((ability) => ability.abilityId as string),
+    boughtSkillLevels: {},
+    modifiers: [],
   };
   return { inputs, unresolved };
+};
+
+/**
+ * Inputs of a v1 record (migrator, shadow tests): bought levels and hand
+ * edits split from the stored totals by the ledger. Custom grants are left
+ * out: the migrator decides them (domain/save/migrateV1.ts).
+ */
+export const inputsFromV1Character = (character: Character): V1InputsResult => {
+  const result = choiceInputs(character);
+  result.inputs.boughtSkillLevels = v1BoughtSkillLevels(character);
+  result.inputs.modifiers = v1Modifiers(character);
+  return result;
+};
+
+/** Source id the v2 save marks a kept v1 ability with (see derive's LEGACY_ABILITY_SOURCE). */
+const CUSTOM_ABILITY_SOURCE = "v1:legacy-ability";
+
+/**
+ * Inputs of a live (v2-hydrated) character: explicit modifiers, stored bought
+ * levels and custom grants only. Never reads the ledger or a stored total.
+ */
+export const inputsFromCharacter = (character: Character): V1InputsResult => {
+  const result = choiceInputs(character);
+  const bought: Record<SkillKey, number[]> = {};
+  for (const [key, progress] of Object.entries(character.skills)) {
+    if (progress?.boughtLevels?.length)
+      bought[key] = [...progress.boughtLevels];
+  }
+  result.inputs.boughtSkillLevels = bought;
+  result.inputs.modifiers = (character.modifiers ?? []).map((modifier) => ({
+    ...modifier,
+  }));
+  result.inputs.customSkillRanks = { ...(character.customSkillRanks ?? {}) };
+  result.inputs.customAbilityIds = character.abilities.abilities
+    .filter(
+      (ability) =>
+        ability.abilityId &&
+        !ability.bought &&
+        ability.grantedBySourceIds?.includes(CUSTOM_ABILITY_SOURCE),
+    )
+    .map((ability) => ability.abilityId as string);
+  return result;
 };

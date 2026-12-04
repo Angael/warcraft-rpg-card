@@ -1,15 +1,29 @@
 /**
  * Why: keep the zustand character store aligned with the chosen persistence backend.
  * Use in: store hydration and autosave so auth state cleanly switches between local and cloud storage.
+ * Save format (#35): every write is a v2 save (domain/save/persist.ts); a v1
+ * save found in localStorage or a cloud document is migrated on load.
+ * Older open tabs: a tab opened before the v2 deploy never re-reads storage
+ * and keeps writing v1 to the same key / document. This file mirrors every
+ * v2 write (localStorage `V2_MIRROR_KEY`, or a per-document cloud mirror),
+ * so a later load sees "v1 record + newer v2 mirror", migrates the old tab's
+ * v1 write (it holds the player's latest edit) and reports it as
+ * `staleTabWrite`, keeping the replaced v2 save in `migration.replacedV2`.
+ * The old tab can overwrite, but never silently, and the v2 data stays
+ * recoverable. `meta.savedAt` orders the writes.
  * Keep out: Firestore query details and character mutation logic.
  */
+import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
+  V2_MIRROR_KEY,
   createDefaultLoadedCharacter,
   loadCharacterFromStorage,
+  readCloudMirror,
   saveCharacterToStorage,
   toPersistedCharacter,
-} from "@/domain/character/persistence";
+  writeCloudMirror,
+} from "@/domain/save/persist";
 import { auth, isFirebaseConfigured } from "@/lib/firebase";
 import {
   nameToSlug,
@@ -104,12 +118,14 @@ const saveToFirestore = (character: Character): void => {
   trackActiveCloudCharacter(character);
   if (firestoreLoadInProgress) return;
   const slug = nameToSlug(character.name || "unnamed");
+  const envelope = toPersistedCharacter(character);
   void saveCharacter(
     uid,
     slug,
-    toPersistedCharacter(character) as unknown as Record<string, unknown>,
+    envelope as unknown as Record<string, unknown>,
   ).then((ok) => {
     if (ok) {
+      writeCloudMirror(uid, slug, envelope);
       settleSaveStatus();
       return;
     }
@@ -160,7 +176,9 @@ export const characterStorePersistStorage: PersistStorage<PersistedCharacterSlic
   {
     getItem: (_name): StorageValue<PersistedCharacterSlice> => {
       const character = shouldUseLocalStorage()
-        ? loadCharacterFromStorage()
+        ? loadCharacterFromStorage(globalThis.localStorage, (migrated) =>
+            trackSaveMigration(migrated, "local"),
+          )
         : createDefaultLoadedCharacter();
 
       return {
@@ -174,5 +192,10 @@ export const characterStorePersistStorage: PersistStorage<PersistedCharacterSlic
     removeItem: (_name) => {
       if (!shouldUseLocalStorage()) return;
       globalThis.localStorage?.removeItem(CHARACTER_STORAGE_KEY);
+      globalThis.localStorage?.removeItem(V2_MIRROR_KEY);
     },
   };
+
+/** The cloud mirror of a document, for importJSON (see the header). */
+export const cloudMirrorFor = (uid: string, slug: string): unknown =>
+  readCloudMirror(uid, slug);

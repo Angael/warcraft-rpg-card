@@ -5,12 +5,12 @@
  */
 import { describe, expect, it } from "vitest";
 import sali from "../character/__fixtures__/v1-saves/sali.json";
-import { parseStoredCharacter } from "../character/persistence";
+import { parseV1Character } from "../character/persistence";
 import { LEGACY_ABILITY_SOURCE, derive } from "./derive";
 import { type EngineInputs, inputsFromV1Character } from "./inputs";
 
 const saliInputs = (): EngineInputs => {
-  const character = parseStoredCharacter(sali);
+  const character = parseV1Character(sali);
   if (!character) throw new Error("fixture failed to load");
   return inputsFromV1Character(character).inputs;
 };
@@ -74,8 +74,8 @@ describe("unlocks and ability modifications (#35)", () => {
 
   it("keeps a v1-owned ability nobody grants as a labelled legacy source", () => {
     const inputs = saliInputs();
-    inputs.v1OwnedAbilityIds = [
-      ...(inputs.v1OwnedAbilityIds ?? []),
+    inputs.customAbilityIds = [
+      ...(inputs.customAbilityIds ?? []),
       "school:dzikosc:forma_niedzwiedzia",
     ];
     const ability =

@@ -6,7 +6,7 @@
 import {
   createDefaultLoadedCharacter,
   loadCharacterFromStorage,
-} from "@/domain/character/persistence";
+} from "@/domain/save/persist";
 import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -15,6 +15,7 @@ import {
   useFirestoreCharacterListStore,
 } from "@/store/firestoreCharacterRepository";
 import {
+  cloudMirrorFor,
   forgetLastCloudCharacter,
   readLastCloudCharacterSlug,
   setFirestoreLoadInProgress,
@@ -83,7 +84,10 @@ async function restoreLastCloudCharacter(uid: string): Promise<void> {
     if (auth?.currentUser?.uid !== uid) return;
     const ok =
       raw !== null &&
-      useCharacterStore.getState().importJSON(JSON.stringify(raw)).success;
+      useCharacterStore.getState().importJSON(JSON.stringify(raw), {
+        source: "cloud",
+        mirror: cloudMirrorFor(uid, slug),
+      }).success;
     if (!ok) forgetLastCloudCharacter();
   } catch {
     forgetLastCloudCharacter();

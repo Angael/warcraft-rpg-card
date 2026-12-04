@@ -14,22 +14,24 @@ type Events = {
   character_reset: undefined;
   character_deleted: undefined;
   note_saved: { is_new: boolean };
-  /** #35 shadow mode: the new derive() disagrees with the old code. */
-  engine_shadow_mismatch: EngineShadowContext & {
-    area: string;
-    /** Only known app/handbook ids and plain numbers; anything else is left out. */
-    id: string | undefined;
-    old: number | string | undefined;
-    new: number | string | undefined;
+  /** #35: a v1 save was migrated to v2. Counts per report kind; no save text. */
+  save_migrated: {
+    from_version: number;
+    to_version: number;
+    source: "local" | "cloud" | "file";
+    class: string | undefined;
+    path: string | undefined;
+    level: number | undefined;
+    legacy_grant: number;
+    legacy_ability: number;
+    hand_edit: number;
+    equipment: number;
+    ability_derived: number;
+    ability_override: number;
+    skill_ranks_assumed_bought: number;
+    unresolved_choice: number;
+    stale_tab_write: number;
   };
-};
-
-type EngineShadowContext = {
-  /** Dropped (undefined) when a broken save holds no small whole number. */
-  schema_version: number | undefined;
-  class: string | undefined;
-  path: string | undefined;
-  level: number | undefined;
 };
 
 export const analytics = createAnalytics<Events>({

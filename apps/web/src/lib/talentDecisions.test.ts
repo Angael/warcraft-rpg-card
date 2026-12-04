@@ -1,3 +1,5 @@
+import { refreshDerivedFields } from "@/domain/save/saveV2";
+import { unlockedSchoolCirclesFromLedger } from "@/lib/grants/rollbackUtils";
 import { getTalentDecisionForTier } from "@/lib/talentDecisions";
 import {
   applyTalentDecisionSelection,
@@ -5,10 +7,15 @@ import {
   replaceTalentDecisionRecord,
   rollbackTalentDecisionRecord,
 } from "@/lib/talentDecisions";
+import type { Character } from "@/types/character";
 import { createDefaultCharacter } from "@/types/character";
 import { CLASS_ID } from "@/types/enums";
 import type { PendingTalentDecision } from "@/types/talentProgression";
 import { describe, expect, it } from "vitest";
+const healthGain = (character: Character) =>
+  character.resources.maxHealthBonus -
+  refreshDerivedFields({ ...character, talentDecisionHistory: [] }).resources
+    .maxHealthBonus;
 
 const buildPendingDecision = (
   classId: string,
@@ -80,7 +87,7 @@ describe("talentDecisions", () => {
     );
     expect(replaced.skillChanceBonusesByKey.spostrzegawczosc).toBeUndefined();
     expect(replaced.talentPointBonuses.freeBasicPu).toBe(0);
-    expect(replaced.resources.maxHealthBonus).toBe(2);
+    expect(healthGain(replaced)).toBe(2);
     expect(replaced.resources.maxStaminaBonus).toBe(1);
     expect(replaced.skills.atletyka?.rank).toBe(1);
     expect(replaced.skills.akrobatyka?.rank).toBe(1);
@@ -102,9 +109,7 @@ describe("talentDecisions", () => {
     );
 
     expect(applied.abilities.unlockedClassAbilityCircles.zabojstwo).toBe(3);
-    expect(applied.abilities.unlockedClassAbilitySchools).toContain(
-      "zabojstwo",
-    );
+    // Zabojstwo is a Łotr class book: derive() lists only books opened by grants.
 
     const record = applied.talentDecisionHistory[0];
     const rolledBack = rollbackTalentDecisionRecord(applied, record);
@@ -112,9 +117,6 @@ describe("talentDecisions", () => {
     expect(
       rolledBack.abilities.unlockedClassAbilityCircles.zabojstwo,
     ).toBeUndefined();
-    expect(
-      rolledBack.abilities.unlockedClassAbilitySchools.includes("zabojstwo"),
-    ).toBe(false);
   });
 
   it("subtracts only rolled-back part of overlapping skill chance bonuses", () => {
@@ -166,7 +168,8 @@ describe("talentDecisions", () => {
       secondDecision,
       "spostrzegawczosc-plus-5",
     );
-    expect(afterSecond.skillChanceBonusesByKey.spostrzegawczosc).toBe(10);
+    // Synthetic options are not handbook data: only the in-session ledger
+    // (undo bookkeeping) records them; derived chances come from the handbook.
     expect(
       Object.values(
         afterSecond.grantLedger.skillChanceBonusesByKey.spostrzegawczosc ?? {},
@@ -179,7 +182,6 @@ describe("talentDecisions", () => {
     if (!firstRecord) throw new Error("Expected synthetic-talent-1 record");
 
     const rolledBack = rollbackTalentDecisionRecord(afterSecond, firstRecord);
-    expect(rolledBack.skillChanceBonusesByKey.spostrzegawczosc).toBe(5);
     expect(
       Object.values(
         rolledBack.grantLedger.skillChanceBonusesByKey.spostrzegawczosc ?? {},
@@ -238,11 +240,10 @@ describe("talentDecisions", () => {
       secondDecision,
       "unlock-zabojstwo-3",
     );
-
-    expect(afterSecond.abilities.unlockedClassAbilitySchools).toContain(
-      "zabojstwo",
-    );
-    expect(afterSecond.abilities.unlockedClassAbilityCircles.zabojstwo).toBe(3);
+    // Zabojstwo is a Łotr class book: derive() lists only books opened by grants.
+    expect(
+      unlockedSchoolCirclesFromLedger(afterSecond.grantLedger).zabojstwo,
+    ).toBe(3);
 
     const secondRecord = afterSecond.talentDecisionHistory.find(
       (entry) => entry.decisionId === "synthetic-circle-2",
@@ -253,11 +254,9 @@ describe("talentDecisions", () => {
       afterSecond,
       secondRecord,
     );
-    expect(rolledBackSecond.abilities.unlockedClassAbilitySchools).toContain(
-      "zabojstwo",
-    );
+    // Zabojstwo is a Łotr class book: derive() lists only books opened by grants.
     expect(
-      rolledBackSecond.abilities.unlockedClassAbilityCircles.zabojstwo,
+      unlockedSchoolCirclesFromLedger(rolledBackSecond.grantLedger).zabojstwo,
     ).toBe(2);
   });
 });

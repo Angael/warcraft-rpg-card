@@ -17,6 +17,7 @@ import {
   nameToSlug,
   useFirestoreCharacterListStore,
 } from "@/store/firestoreCharacterRepository";
+import { cloudMirrorFor } from "@/store/persistence/characterSync";
 import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
@@ -112,7 +113,10 @@ export function CharacterRoster() {
         setError("Nie znaleziono postaci w chmurze.");
         return;
       }
-      const result = importJSON(JSON.stringify(raw));
+      const result = importJSON(JSON.stringify(raw), {
+        source: "cloud",
+        mirror: cloudMirrorFor(user.uid, meta.slug),
+      });
       if (!result.success) {
         setError(result.error || "Nie udało się wczytać postaci z chmury.");
         return;

@@ -1,5 +1,5 @@
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
-import { parseStoredCharacter } from "@/domain/character/persistence";
+import { parseStoredCharacter } from "@/domain/save/persist";
 import { useCharacterStore } from "@/store/characterStore";
 import { type Character, createDefaultCharacter } from "@/types/character";
 import type { Meta, StoryObj } from "@storybook/react-vite";

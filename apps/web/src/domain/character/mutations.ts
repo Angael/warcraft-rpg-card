@@ -37,3 +37,7 @@ export {
   updatePreparationPoints,
   updateTrackedResource,
 } from "@/domain/character/mutations/resources";
+export {
+  adjustManualModifier,
+  setCharacteristicColumn,
+} from "@/domain/character/mutations/modifiers";

@@ -14,7 +14,6 @@ describe("analytics vocabulary gate", () => {
       "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa",
       "race:vulpera,talent:druid:10:druid_pazura",
       "sztuka-przetrwania:AGY",
-      "missing rule data",
     ]) {
       expect(toKnownId(id)).toBe(id);
     }

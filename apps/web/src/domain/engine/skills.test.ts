@@ -13,7 +13,7 @@ import sali from "../character/__fixtures__/v1-saves/sali.json";
 import zhaara from "../character/__fixtures__/v1-saves/zhaara.json";
 import {
   getMinGrantedSkillRank,
-  parseStoredCharacter,
+  parseV1Character,
 } from "../character/persistence";
 import { derive } from "./derive";
 import { type EngineModifier, inputsFromV1Character } from "./inputs";
@@ -47,7 +47,7 @@ const rankModifier = (
 });
 
 const load = (save: unknown) => {
-  const character = parseStoredCharacter(save);
+  const character = parseV1Character(save);
   if (!character) throw new Error("fixture failed to load");
   return character;
 };

@@ -7,6 +7,7 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { buildPathDecisionSourceId } from "@/lib/classPathDecisions";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
@@ -50,8 +51,8 @@ export const getStartingDuplicateRefunds = (
     ...new Set([raceSource, originSource, classSource, ...startingPathSources]),
   ];
 
-  // sourceId -> skillKey -> rank. Static data covers saves whose ledger dropped
-  // the duplicate; the ledger adds choices such as an advanced skill package.
+  // sourceId -> skillKey -> rank. Static data covers the fixed grants; the
+  // engine adds choices such as an advanced skill package.
   const bySource = new Map<string, Map<string, number>>();
   const race = getRaceStartingData(character.raceId);
   for (const grant of race?.base.skills ?? []) {
@@ -69,13 +70,14 @@ export const getStartingDuplicateRefunds = (
   ]) {
     addGrant(bySource, classSource, grant.skillKey, grant.rank);
   }
-  for (const [skillKey, sources] of Object.entries(
-    character.grantLedger?.skillRankGrantsByKey ?? {},
+  // Choices (advanced skill package, starting path) from the engine's grant
+  // breakdown (#35: the save holds no ledger).
+  for (const [skillKey, skill] of Object.entries(
+    deriveFromV1(character).skills,
   )) {
-    for (const sourceId of creationSources) {
-      const rank = sources?.[sourceId];
-      if (typeof rank === "number") {
-        addGrant(bySource, sourceId, skillKey, rank);
+    for (const part of skill.grantedBy) {
+      if (creationSources.includes(part.sourceId)) {
+        addGrant(bySource, part.sourceId, skillKey, part.amount);
       }
     }
   }

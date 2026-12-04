@@ -3,15 +3,16 @@
  * characteristics and resources): each kind read from the handbook, a choice
  * grant (Zandalari Loa), the legacy floor for old saves, and hand edits.
  */
+import type { EngineModifier } from "@/types/modifiers";
 import { describe, expect, it } from "vitest";
 import dalinar from "../character/__fixtures__/v1-saves/dalinar.json";
-import { parseStoredCharacter } from "../character/persistence";
+import { parseV1Character } from "../character/persistence";
 import { LEGACY_GRANT_SOURCE, derive } from "./derive";
 import { collectHandbookGrants } from "./handbookGrants";
 import { type EngineInputs, inputsFromV1Character } from "./inputs";
 
 const dalinarInputs = (): EngineInputs => {
-  const character = parseStoredCharacter(dalinar);
+  const character = parseV1Character(dalinar);
   if (!character) throw new Error("fixture failed to load");
   return inputsFromV1Character(character).inputs;
 };
@@ -129,40 +130,47 @@ describe("derive: characteristics and resources from choices", () => {
     );
   });
 
-  it("keeps a ledger total above the handbook as a legacy grant", () => {
+  it("lists kept v1 grants (legacy-grant modifiers) on top of the handbook", () => {
     const inputs = dalinarInputs();
-    const handbookStr = derive(inputs).characteristics.STR.grants.total;
+    const legacy = (
+      id: string,
+      target: EngineModifier["target"],
+      amount: number,
+    ): EngineModifier => ({
+      id: `v1:legacy-grant:${id}`,
+      target,
+      amount,
+      source: LEGACY_GRANT_SOURCE,
+      label: "Dawny grant",
+      temporary: false,
+      freeFromGm: true,
+    });
     const derived = derive({
       ...inputs,
-      v1LegacyNumericGrants: {
-        characteristics: { STR: handbookStr + 3 },
-        resourceMax: { health: 5 },
-        points: {},
-        armor: 0,
-      },
+      modifiers: [
+        legacy(
+          "characteristic:STR",
+          { kind: "characteristic", stat: "STR" },
+          3,
+        ),
+        legacy(
+          "resourceMax:health",
+          { kind: "resourceMax", resource: "health" },
+          5,
+        ),
+        legacy("points:generalPu", { kind: "points", pool: "generalPu" }, 2),
+      ],
     });
-    expect(derived.characteristics.STR.grants.parts).toContainEqual({
-      sourceId: LEGACY_GRANT_SOURCE,
-      amount: 3,
+    expect(derived.characteristics.STR.equipment.total).toBe(3);
+    expect(derived.points.generalPu.parts).toContainEqual({
+      sourceId: "modifier:v1:legacy-grant:points:generalPu",
+      amount: 2,
     });
     expect(derived.legacyGrants).toMatchObject({
       "characteristic:STR": 3,
       "resourceMax:health": 5,
+      "points:generalPu": 2,
     });
-  });
-
-  it("adds no legacy grant when the handbook gives as much", () => {
-    const inputs = dalinarInputs();
-    const derived = derive({
-      ...inputs,
-      v1LegacyNumericGrants: {
-        characteristics: { STA: 1 },
-        resourceMax: {},
-        points: {},
-        armor: 0,
-      },
-    });
-    expect(derived.legacyGrants).toEqual({});
   });
 
   it("adds hand edits on top (destiny, armor)", () => {
@@ -199,7 +207,7 @@ describe("derive: characteristics and resources from choices", () => {
   });
 
   it("reads a v1 destiny max above base and grants as a hand edit", () => {
-    const character = parseStoredCharacter(dalinar);
+    const character = parseV1Character(dalinar);
     if (!character) throw new Error("fixture failed to load");
     character.resources.maxDestinyPoints = 5;
     const { inputs } = inputsFromV1Character(character);

@@ -1,5 +1,4 @@
 import { createDefaultCharacter } from "@/types/character";
-import { createEmptyGrantLedger } from "@/types/grants/unified";
 import { describe, expect, it } from "vitest";
 import {
   addAbility,
@@ -30,7 +29,7 @@ import {
   updateTrackedResource,
   updateWeapon,
 } from "./mutations";
-import { parseStoredCharacter } from "./persistence";
+import { parseV1Character } from "./persistence";
 
 describe("character mutations", () => {
   it("clamps tracked resource updates", () => {
@@ -49,8 +48,18 @@ describe("character mutations", () => {
     // Preparation: 1 + CHA/20 (the stored max is v1's and not read).
     character.characteristics.CHA.base = 40;
     character.resources.maxPreparationPoints = 9;
-    // Destiny: base 3 plus a hand edit of +1 (stored max 4, no grants).
-    character.resources.maxDestinyPoints = 4;
+    // Destiny: base 3 plus a manual modifier of +1 (no grants).
+    character.modifiers = [
+      {
+        id: "manual:resourceMax:destinyPoints",
+        target: { kind: "resourceMax", resource: "destinyPoints" },
+        amount: 1,
+        source: "manual",
+        label: "Ręczna zmiana",
+        temporary: false,
+        freeFromGm: false,
+      },
+    ];
 
     const prep = updatePreparationPoints(character, 10);
     const destiny = updateDestinyPoints(character, 10);
@@ -71,8 +80,8 @@ describe("character mutations", () => {
 
   it("does not allow lowering granted skill ranks", () => {
     const character = createDefaultCharacter();
-    character.grantLedger = createEmptyGrantLedger();
-    character.grantLedger.skillRankGrantsByKey.parada = { source: 2 };
+    // An explicit custom grant (kept v1 grant) of Parada 2.
+    character.customSkillRanks = { parada: 2 };
 
     const next = setSkillRank(character, "parada", 0);
 
@@ -89,7 +98,7 @@ describe("character mutations", () => {
   });
 
   it("keeps zero-pu alchemy recipes always known", () => {
-    const character = parseStoredCharacter(createDefaultCharacter());
+    const character = parseV1Character(createDefaultCharacter());
     expect(character).not.toBeNull();
 
     const next = setAlchemyRecipeKnown(

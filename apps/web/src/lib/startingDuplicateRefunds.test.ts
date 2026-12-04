@@ -3,6 +3,7 @@ import {
   createCharacterFromWizardInput,
   createInitialBaseCharacteristics,
 } from "@/domain/character/creation";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
 import {
   applyPathDecisionSelection,
   buildPathDecisionId,
@@ -79,19 +80,6 @@ describe("starting duplicate skill refunds", () => {
     });
   });
 
-  it("routes a duplicated basic skill into the basic pool", () => {
-    const character = createDefaultCharacter();
-    character.raceId = RACE_ID.sethrakowie;
-    character.classId = CLASS_ID.lotr;
-    character.grantLedger.skillRankGrantsByKey = {
-      kuglarstwo: { "race:sethrakowie": 1 },
-    };
-    expect(calculateStartingDuplicateRefundPU(character)).toEqual({
-      basic: 1,
-      general: 1,
-    });
-  });
-
   it("gives nothing without overlaps", () => {
     const character = createDefaultCharacter();
     character.raceId = RACE_ID.sethrakowie;
@@ -121,13 +109,16 @@ describe("starting duplicate skill refunds", () => {
       },
       ["zawodowiec"],
     );
-    expect(granted.skills.parada.rank).toBe(2);
+    // Ranks are derived (#35): read them from the engine, not the stored cache.
+    const rank = (character: typeof granted) =>
+      deriveFromV1(character).skills.parada?.rank;
+    expect(rank(granted)).toBe(2);
     expect(calculateStartingDuplicateRefundPU(granted).general).toBe(1);
 
     const [record] = granted.pathDecisionHistory;
     if (!record) throw new Error("Missing Gladiator decision");
     const rolledBack = rollbackPathDecisionRecord(granted, record);
-    expect(rolledBack.skills.parada.rank).toBe(1);
+    expect(rank(rolledBack)).toBe(1);
     expect(calculateStartingDuplicateRefundPU(rolledBack).general).toBe(0);
   });
 });

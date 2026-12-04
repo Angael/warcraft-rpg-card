@@ -1,3 +1,4 @@
+import { adjustManualModifier } from "@/domain/character/mutations";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
@@ -176,9 +177,21 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
       Math.floor(Number(draftDestinyMax) || 0),
     );
 
-    // A new maximum changes the stored v1 field by the difference, which the
-    // engine reads back as a hand edit (stored minus ledger grants).
-    const { resources } = character;
+    // A new maximum is a manual modifier on that maximum (#35 decision 1):
+    // the difference to the derived maximum is added to it.
+    let edited = character;
+    for (const [resource, next, current] of [
+      ["health", nextHealthMax, health.max],
+      ["energy", nextEnergyMax, energy.max],
+      ["stamina", nextStaminaMax, stamina.max],
+      ["destinyPoints", nextDestinyMax, maxDestinyPoints],
+    ] as const) {
+      edited = adjustManualModifier(
+        edited,
+        { kind: "resourceMax", resource },
+        next - current,
+      );
+    }
 
     const normalizedOtherName = draftOtherName.trim();
     const normalizedOtherMax = Math.max(0, Number(draftOtherMax) || 0);
@@ -196,15 +209,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
       : { name: "", current: 0, max: 0 };
 
     replaceCharacter({
-      ...character,
+      ...edited,
       resources: {
-        ...character.resources,
-        maxHealthBonus: resources.maxHealthBonus + nextHealthMax - health.max,
-        maxEnergyBonus: resources.maxEnergyBonus + nextEnergyMax - energy.max,
-        maxStaminaBonus:
-          resources.maxStaminaBonus + nextStaminaMax - stamina.max,
-        maxDestinyPoints:
-          resources.maxDestinyPoints + nextDestinyMax - maxDestinyPoints,
+        ...edited.resources,
         health: {
           ...health,
           current: Math.min(health.current, nextHealthMax),

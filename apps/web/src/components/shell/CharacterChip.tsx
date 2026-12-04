@@ -10,6 +10,7 @@ import {
   nameToSlug,
   useFirestoreCharacterListStore,
 } from "@/store/firestoreCharacterRepository";
+import { cloudMirrorFor } from "@/store/persistence/characterSync";
 import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -110,7 +111,14 @@ function useCharacterMenu(onNavigate?: () => void) {
     setFirestoreLoadInProgress(true);
     try {
       const raw = await loadCharacter(user.uid, meta.slug);
-      if (!raw || !importJSON(JSON.stringify(raw)).success) return;
+      if (
+        !raw ||
+        !importJSON(JSON.stringify(raw), {
+          source: "cloud",
+          mirror: cloudMirrorFor(user.uid, meta.slug),
+        }).success
+      )
+        return;
       analytics.track("character_loaded", { source: "cloud" });
       go("/info");
     } catch {

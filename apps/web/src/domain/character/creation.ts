@@ -22,6 +22,7 @@ import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
+import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { buildPathDecisionId } from "@/lib/classPathDecisions";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { applyGrantBundle } from "@/lib/grants/engine";
@@ -382,9 +383,10 @@ export const createCharacterFromWizardInput = (
     character = setZandalariLoa(character, input.zandalariLoa);
   }
 
-  return {
+  // Derived fields (ranks, bonuses, granted abilities) come from derive().
+  return refreshDerivedFields({
     ...character,
     pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(character),
     isCreated: true,
-  };
+  });
 };

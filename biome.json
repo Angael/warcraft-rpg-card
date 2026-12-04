@@ -8,6 +8,7 @@
       "**/tsconfig*.json",
       "packages/handbook/data",
       "**/*.generated.json",
+      "**/__fixtures__/v2-saves",
       "packages/handbook/.pages",
       "packages/handbook/chunks.json",
       "packages/handbook/abilities.json",
