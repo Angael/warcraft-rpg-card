@@ -27,6 +27,7 @@ import type {
   HandbookEntry,
   HandbookImage,
 } from "../src/types.ts";
+import { buildEngineAbilityIndex, serializeIndex } from "./engine-abilities.ts";
 import {
   ALIGN_MIN,
   alignment,
@@ -376,6 +377,21 @@ if (!only.size && grantsPath)
     byId,
   ))
     errors.push(`grants.json: ${msg}`);
+
+// The engine's eager mechanics index (abilities.json) must match the entries and grants.
+if (!only.size && grantsPath && !process.env.HANDBOOK_DATA) {
+  const indexPath = path.join(pkg, "abilities.json");
+  const expected = serializeIndex(
+    buildEngineAbilityIndex(
+      allEntries.map(({ e }) => e),
+      JSON.parse(readFileSync(grantsPath, "utf8")),
+    ),
+  );
+  if (!existsSync(indexPath) || readFileSync(indexPath, "utf8") !== expected)
+    errors.push(
+      "abilities.json: stale; run node packages/handbook/scripts/fill-mechanics.ts",
+    );
+}
 
 // Granularity: catch "page dump" extractions that pass coverage but don't split entries.
 const childCount = new Map<string, number>();

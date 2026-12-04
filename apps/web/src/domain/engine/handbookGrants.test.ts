@@ -306,6 +306,7 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
     const lowca = [{ sourceId: "class:lowca", entryId: "class:lowca" }];
     expect(collectSkillGrants(lowca, {}).pendingChoices).toEqual([
       "class:lowca/advanced_skill",
+      "class:lowca/starter_ability",
     ]);
     const picked = collectSkillGrants(lowca, {
       "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",

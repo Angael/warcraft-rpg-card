@@ -2,6 +2,7 @@ import {
   AbilityList,
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
+import { buildAbilityItems } from "@/components/abilities/abilityItems";
 import { AlchemyInventoryList } from "@/components/alchemy/AlchemyInventoryList";
 import { AttackTile } from "@/components/stats/AttackTile";
 import { DefenseReactionsTile } from "@/components/stats/DefenseReactionsTile";
@@ -10,7 +11,6 @@ import { OtherActionsTile } from "@/components/stats/OtherActionsTile";
 import { WeaponLoadoutPanel } from "@/components/weapons/WeaponLoadoutPanel";
 import type { DerivedSkill } from "@/domain/engine/derive";
 import { formatParts } from "@/domain/engine/fromV1";
-import { resolveAbility } from "@/lib/abilityCatalog";
 import { fuzzySearch } from "@/lib/fuzzy";
 import {
   SKILL_REFERENCES,
@@ -55,13 +55,10 @@ export function BattleTab() {
   );
 
   const [abilityQuery, setAbilityQuery] = useState("");
+  const derived = useDerivedCharacter();
 
   const battleAbilityGroups = useMemo<AbilityListGroup[]>(() => {
-    const resolved = character.abilities.abilities.map((ability, index) => ({
-      key: `${ability.abilityId ?? `battle-${index}`}-${index}`,
-      index,
-      ability: resolveAbility(ability),
-    }));
+    const resolved = buildAbilityItems(character.abilities.abilities, derived);
 
     const active = resolved.filter((entry) => !entry.ability.isPassive);
     const passive = resolved.filter((entry) => entry.ability.isPassive);
@@ -70,7 +67,7 @@ export function BattleTab() {
       { key: "active", label: "Aktywne", items: active },
       { key: "passive", label: "Pasywne", items: passive },
     ];
-  }, [character.abilities.abilities]);
+  }, [character.abilities.abilities, derived]);
 
   const filteredBattleAbilityGroups = useMemo(() => {
     if (!abilityQuery.trim()) return battleAbilityGroups;
@@ -83,8 +80,6 @@ export function BattleTab() {
       ]),
     }));
   }, [battleAbilityGroups, abilityQuery]);
-
-  const derived = useDerivedCharacter();
 
   const skillSummaryByCategory = useMemo(() => {
     const mapCategory = (

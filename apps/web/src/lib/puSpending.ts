@@ -114,16 +114,38 @@ export const calculateComputedPUSpending = (
     });
   }
   const abilityDetails: ComputedPUSpending["details"]["abilities"] = [];
+  // Granted = some choice reaches it in the engine (#35), not the v1 stored
+  // sources; a legacy-held ability (v1 only) keeps its old free status.
+  const engineGranted = new Set<string>();
+  const legacyHeld = new Set<string>();
+  for (const derivedAbility of Object.values(
+    deriveFromV1(character).abilities,
+  )) {
+    const target = derivedAbility.legacy
+      ? legacyHeld
+      : derivedAbility.grantedBy.length > 0
+        ? engineGranted
+        : undefined;
+    for (const v1Id of derivedAbility.v1Ids) target?.add(v1Id);
+  }
   const abilities = (character.abilities?.abilities ?? []).reduce(
     (total, ability, index) => {
-      const resolved = resolveAbility(ability);
-      const paidCost = resolved.puCost;
+      const resolved = resolveAbility({
+        ...ability,
+        grantedBySourceIds: [],
+      });
+      const id = ability.abilityId ?? "";
+      // A legacy-held ability counts as granted (free) as v1 had it, and is
+      // labelled legacy in the sheet.
+      const granted =
+        engineGranted.has(id) || (legacyHeld.has(id) && !ability.bought);
+      const paidCost = granted ? 0 : resolved.puCost;
       abilityDetails.push({
         abilityKey: ability.abilityId ?? `custom:${index}`,
         abilityId: ability.abilityId,
         name: resolved.name,
         paidCost,
-        granted: (ability.grantedBySourceIds ?? []).length > 0,
+        granted,
         bought: Boolean(ability.bought),
       });
       return total + paidCost;

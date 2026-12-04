@@ -20,7 +20,9 @@ export interface ClassAbilityBookEntry extends ClassAbilityDefinition {
   school: string;
 }
 
-const getClassSchoolIds = (classId: string): readonly AbilitySchoolId[] => {
+export const getClassSchoolIds = (
+  classId: string,
+): readonly AbilitySchoolId[] => {
   if (!isClassId(classId)) return [];
   return CLASS_ABILITY_BOOK[classId];
 };
@@ -50,6 +52,8 @@ const dedupeAbilities = (
 export const getClassAbilityBook = (
   classId: string,
   extraSchoolIds: readonly AbilitySchoolId[] = [],
+  /** Books the character lost (engine `lostSchools`); removed even from the class's own. */
+  lostSchoolIds: readonly AbilitySchoolId[] = [],
 ): readonly ClassAbilityBookEntry[] => {
   const validExtraSchoolIds = extraSchoolIds.filter((schoolId) =>
     isAbilitySchoolId(schoolId),
@@ -58,6 +62,8 @@ export const getClassAbilityBook = (
     ...getClassSchoolIds(classId),
     ...validExtraSchoolIds,
   ]);
+
+  for (const schoolId of lostSchoolIds) schoolIds.delete(schoolId);
 
   const entries: ClassAbilityBookEntry[] = [];
   for (const schoolId of schoolIds) {

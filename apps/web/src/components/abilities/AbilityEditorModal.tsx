@@ -16,7 +16,7 @@ import {
   toStoredAbility,
 } from "@/domain/abilities/editor";
 import { resolveAbility } from "@/lib/abilityCatalog";
-import { getClassAbilityBook } from "@/lib/classAbilityBook";
+import { getClassAbilityBook, getClassSchoolIds } from "@/lib/classAbilityBook";
 import { canAddClassBookAbility } from "@/lib/classAbilityEligibility";
 import { fuzzySearch } from "@/lib/fuzzy";
 import {
@@ -25,6 +25,8 @@ import {
   getRaceOrigins,
 } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import type { AbilitySchoolId } from "@/types/enums";
 import { Button, Group, Stack, Text } from "@/ui";
 import { Modal, NumberInput, Switch, TextInput, Textarea } from "@mantine/core";
 import { memo, useEffect, useMemo, useState } from "react";
@@ -59,11 +61,30 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   const originId = useCharacterStore((state) => state.character.originId);
   const classId = useCharacterStore((state) => state.character.classId);
   const level = useCharacterStore((state) => state.character.experience.level);
-  const unlockedClassAbilitySchools = useCharacterStore(
-    (state) => state.character.abilities.unlockedClassAbilitySchools,
+  // Books, losses and circle III come from the engine (#35), not the v1 ledger.
+  const derived = useDerivedCharacter();
+  const unlockedClassAbilitySchools = useMemo(
+    () => Object.keys(derived.unlockedSchools) as AbilitySchoolId[],
+    [derived.unlockedSchools],
   );
-  const unlockedClassAbilityCircles = useCharacterStore(
-    (state) => state.character.abilities.unlockedClassAbilityCircles,
+  const lostSchoolIds = useMemo(
+    () => Object.keys(derived.lostSchools) as AbilitySchoolId[],
+    [derived.lostSchools],
+  );
+  const unlockedClassAbilityCircles = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(derived.schoolCircles).map(([schoolId, breakdown]) => [
+          schoolId,
+          breakdown?.parts.length ? 3 : 0,
+        ]),
+      ) as Partial<Record<AbilitySchoolId, number>>,
+    [derived.schoolCircles],
+  );
+  const schoolMaxCircle = derived.schoolMaxCircle;
+  const ownSchoolIds = useMemo(
+    () => new Set<AbilitySchoolId>(getClassSchoolIds(classId)),
+    [classId],
   );
 
   const [bookQuery, setBookQuery] = useState("");
@@ -95,21 +116,35 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   const raceBook = useMemo(() => getRaceAbilityBook(raceId), [raceId]);
   const raceOrigins = useMemo(() => getRaceOrigins(raceId), [raceId]);
   const classBook = useMemo(
-    () => getClassAbilityBook(classId, unlockedClassAbilitySchools),
-    [classId, unlockedClassAbilitySchools],
+    () =>
+      getClassAbilityBook(classId, unlockedClassAbilitySchools, lostSchoolIds),
+    [classId, unlockedClassAbilitySchools, lostSchoolIds],
   );
 
   const classBookFilteredByCircle = useMemo(
     () =>
       classBook.filter((entry) =>
-        canAddClassBookAbility(
-          entry,
-          classId,
-          level,
-          unlockedClassAbilityCircles,
-        ),
+        // An opened foreign book stops at the circle it was opened to;
+        // the class's own books keep the class rules.
+        ownSchoolIds.has(entry.schoolId) ||
+        (entry.krag ?? 0) <= (schoolMaxCircle[entry.schoolId] ?? 3) ||
+        (unlockedClassAbilityCircles[entry.schoolId] ?? 0) >= (entry.krag ?? 0)
+          ? canAddClassBookAbility(
+              entry,
+              classId,
+              level,
+              unlockedClassAbilityCircles,
+            )
+          : false,
       ),
-    [classBook, classId, level, unlockedClassAbilityCircles],
+    [
+      classBook,
+      classId,
+      level,
+      ownSchoolIds,
+      unlockedClassAbilityCircles,
+      schoolMaxCircle,
+    ],
   );
 
   const selectedOrigin = useMemo(() => {

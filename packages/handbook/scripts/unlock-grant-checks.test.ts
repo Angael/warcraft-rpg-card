@@ -1,0 +1,233 @@
+/**
+ * Fixture tests for ./unlock-grant-checks.ts (through grantIssues). Why: unlock and
+ * ability-modification grants are hand data the engine trusts; these pin that each one must be
+ * stated in its entry (book, circle III, recipe count, ability name, every op number, rename,
+ * verbatim note) and that book-access wording is either granted or explained. The real-data run is
+ * entry-checks.test.ts (validate.ts includes grants.json).
+ */
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { HandbookEntry } from "../src/types.ts";
+import { grantIssues } from "./grant-checks.ts";
+
+const E = (x: Record<string, unknown>) =>
+  ({ name: "X", page: 1, text: "", ...x }) as unknown as HandbookEntry;
+const BOOKS = [
+  E({ id: "class:druid", kind: "class", name: "Druid" }),
+  E({ id: "class:szaman", kind: "class", name: "Szaman" }),
+  E({
+    id: "abilitySchool:powietrze",
+    kind: "abilitySchool",
+    name: "Powietrze",
+    parentId: "class:szaman",
+  }),
+  E({
+    id: "abilitySchool:rownowaga",
+    kind: "abilitySchool",
+    name: "Równowaga",
+    parentId: "class:druid",
+  }),
+  E({
+    id: "ability:odnowienie:orzezwienie",
+    kind: "ability",
+    name: "Orzeźwienie",
+  }),
+  E({ id: "ability:dzikosc:forma_kota", kind: "ability", name: "Forma Kota" }),
+];
+const option = (text: string, name = "Opcja") =>
+  E({ id: "pathOption:x", kind: "pathOption", name, text });
+const talent = (text: string) => E({ id: "talent:x", kind: "talent", text });
+const check = (
+  entry: HandbookEntry,
+  grants: unknown[],
+  unlockNotGrants: Record<string, string> = {},
+) =>
+  grantIssues(
+    { grants: { [entry.id]: grants }, notGrants: {}, unlockNotGrants },
+    new Map([...BOOKS, entry].map((e) => [e.id, e])),
+  );
+
+const access = (maxCircle?: number) => ({
+  kind: "schoolAccess",
+  schoolId: "abilitySchool:powietrze",
+  ...(maxCircle ? { maxCircle } : {}),
+});
+
+test("school access must name the book (or its old name) and speak of access", () => {
+  const moc = option(
+    "zyskujesz dostęp do 1-wszego i 2giego kręgu Księgi Wiatru Szamana.",
+  );
+  assert.deepEqual(check(moc, [access()]), []);
+  assert.match(
+    check(option("zyskujesz dostęp do Księgi Ognia."), [access()]).join(),
+    /does not name the book/,
+  );
+  assert.match(
+    check(option("Księga Powietrza jest piękna."), [access()]).join(),
+    /never speaks of access|no school grant/,
+  );
+  assert.match(
+    check(option("zyskujesz dostęp do Księgi Powietrza."), [access(1)]).join(),
+    /circle I/,
+  );
+});
+
+test("circle III and loss need their own wording", () => {
+  const circle = {
+    kind: "schoolCircle",
+    schoolId: "abilitySchool:rownowaga",
+    circle: 3,
+  };
+  assert.deepEqual(
+    check(talent("pozwala na wykupienie zdolności Kręgu III typu Równowagi."), [
+      circle,
+    ]),
+    [],
+  );
+  assert.match(
+    check(talent("pozwala na wykupienie zdolności Równowagi."), [
+      circle,
+    ]).join(),
+    /circle III/,
+  );
+  const loss = { kind: "schoolLoss", schoolId: "abilitySchool:rownowaga" };
+  assert.deepEqual(
+    check(option("tracisz dostęp do zdolności z Księgi Równowagi Druida."), [
+      loss,
+    ]),
+    [],
+  );
+  assert.match(
+    check(option("zyskujesz dostęp do Księgi Równowagi."), [loss]).join(),
+    /losing/,
+  );
+});
+
+test("book access wording without a school grant must be explained, and the reason must not go stale", () => {
+  const entry = option("Jeśli X, zyskujesz dostęp do Księgi Powietrza.");
+  assert.match(
+    check(entry, [
+      { kind: "ability", abilityId: "ability:odnowienie:orzezwienie" },
+    ]).join(),
+    /no school grant/,
+  );
+  assert.deepEqual(
+    check(option("Jeśli X, zyskujesz dostęp do Księgi Powietrza."), []).length,
+    2,
+  ); // empty array + missing
+  assert.ok(
+    !check(entry, [], { "pathOption:x": "conditional" }).some((m) =>
+      m.includes("no school grant"),
+    ),
+  );
+  assert.match(
+    check(option("+2 INT"), [], { "pathOption:x": "conditional" }).join(),
+    /stale/,
+  );
+  // Armor and resources are not books.
+  assert.deepEqual(
+    check(option("Tracisz dostęp do pancerzy lekkich."), [], {}).filter((m) =>
+      m.includes("no school grant"),
+    ),
+    [],
+  );
+});
+
+test("free alchemy recipes: count, circle and a potion must be stated (the option name counts)", () => {
+  const grant = { kind: "alchemyFreeRecipes", circle: 2, count: 2 };
+  assert.deepEqual(
+    check(option("", "+2 wybrane mikstury drugiego poziomu"), [grant]),
+    [],
+  );
+  assert.match(
+    check(option("", "+2 wybrane mikstury pierwszego poziomu"), [
+      { ...grant, count: 3 },
+    ]).join(),
+    /never states 3/,
+  );
+});
+
+test("modifyAbility: the ability, every op number, the rename and a verbatim note come from the text", () => {
+  const symbioza = talent(
+    "Orzeźwienia można teraz użyć raz na 5 tur, ale przywraca Energię zarówno sojusznikowi, jak i rzucającemu Druidowi. Usuwa koszt Energii tej zdolności.",
+  );
+  const grant = {
+    kind: "modifyAbility",
+    abilityId: "ability:odnowienie:orzezwienie",
+    ops: [
+      { op: "setCooldown", cooldown: { every: 5, unit: "turn" } },
+      { op: "setCost", resource: "energy", amount: 0 },
+    ],
+    note: "przywraca Energię zarówno sojusznikowi, jak i rzucającemu Druidowi",
+  };
+  assert.deepEqual(check(symbioza, [grant]), []);
+  assert.match(
+    check(symbioza, [
+      {
+        ...grant,
+        ops: [{ op: "setCooldown", cooldown: { every: 4, unit: "turn" } }],
+      },
+    ]).join(),
+    /never states 4/,
+  );
+  assert.match(
+    check(symbioza, [{ ...grant, note: "przywraca dużo Energii" }]).join(),
+    /not verbatim/,
+  );
+  assert.match(
+    check(symbioza, [
+      { ...grant, ops: [{ op: "addCost", resource: "mana", amount: 1 }] },
+    ]).join(),
+    /unknown resource/,
+  );
+  assert.match(
+    check(talent("Usuwa koszt Energii."), [grant]).join(),
+    /does not name "Orzeźwienie"/,
+  );
+  const kobra = option("„Forma Kota” zmienia się w Formę Kobry.");
+  const rename = {
+    kind: "modifyAbility",
+    abilityId: "ability:dzikosc:forma_kota",
+    rename: "Forma Kobry",
+  };
+  assert.deepEqual(check(kobra, [rename]), []);
+  assert.match(
+    check(kobra, [{ ...rename, rename: "Forma Żmiji" }]).join(),
+    /rename/,
+  );
+});
+
+test("ability grants on a path option must name the ability; choices may hold unlocks", () => {
+  assert.deepEqual(
+    check(option("Otrzymujesz zdolność „Orzeźwienie” Druida."), [
+      { kind: "ability", abilityId: "ability:odnowienie:orzezwienie" },
+    ]),
+    [],
+  );
+  assert.match(
+    check(option("Otrzymujesz zdolność „Forma Kota”."), [
+      { kind: "ability", abilityId: "ability:odnowienie:orzezwienie" },
+    ]).join(),
+    /does not name/,
+  );
+  const choice = (schoolId: string) => ({
+    kind: "choice",
+    id: "ksiega",
+    options: [
+      { id: "a", grants: [{ kind: "schoolAccess", schoolId }] },
+      {
+        id: "b",
+        grants: [{ kind: "schoolAccess", schoolId: "abilitySchool:rownowaga" }],
+      },
+    ],
+  });
+  const text = "zyskujesz dostęp do wybranej z Ksiąg: Powietrza lub Równowagi.";
+  assert.deepEqual(
+    check(option(text), [choice("abilitySchool:powietrze")]),
+    [],
+  );
+  assert.match(
+    check(option(text), [choice("abilitySchool:nie_ma")]).join(),
+    /unknown book/,
+  );
+});

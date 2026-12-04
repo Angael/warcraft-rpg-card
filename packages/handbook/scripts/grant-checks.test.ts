@@ -275,7 +275,9 @@ test("race and origin ability grants equal the handbook parentage", () => {
       }),
       byId(cls, race, own),
     ),
-    ["grants class:x: ability grants are only on races and origins"],
+    // Classes, path options and talents may grant abilities (unlocks), but
+    // the entry must name the ability (./unlock-grant-checks.ts).
+    ['grants class:x: ability ability:x:a: text does not name "X"'],
   );
 });
 

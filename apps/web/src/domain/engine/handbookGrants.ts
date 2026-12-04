@@ -5,6 +5,8 @@
  * abilities) and returns the grants per source: skill grants (ranks, rank increases, chance
  * bonuses) and numeric bonuses (characteristics, resource maxima, destiny points, movement,
  * speed, PU pools, armor), so derive() needs no v1 rule data or stored ledger for them.
+ * `walkGrants` is the one traversal (choices, followed abilities) that these and unlocks
+ * (./handbookUnlocks.ts) all read.
  * Race and origin abilities are reached only through their race or origin (handbook parentage),
  * never through v1 ownership: v1 race books miss some and hold other races' abilities.
  * Use in: derive.ts (skill grants), inputs.ts (translating a v1 pick into a choice option id).
@@ -32,10 +34,12 @@ const GRANTS = (GRANTS_FILE as HandbookGrants).grants;
 
 /** Abilities a race or origin gives (`ability` grants): they count only through it. */
 const ENTRY_GRANTED_ABILITIES: ReadonlySet<string> = new Set(
-  Object.values(GRANTS).flatMap((grants) =>
-    grants.flatMap((grant) =>
-      grant.kind === "ability" ? [grant.abilityId] : [],
-    ),
+  Object.entries(GRANTS).flatMap(([entryId, grants]) =>
+    entryId.startsWith("race:") || entryId.startsWith("origin:")
+      ? grants.flatMap((grant) =>
+          grant.kind === "ability" ? [grant.abilityId] : [],
+        )
+      : [],
   ),
 );
 
@@ -61,6 +65,18 @@ export const handbookChoiceOptions = (
       grant.kind === "choice" && grant.id === choiceId,
   )?.options;
 
+/** The option of a choice whose grants give `abilityId` (class starter ability picks). */
+export const choiceOptionGivingAbility = (
+  entryId: string,
+  choiceId: string,
+  abilityId: string,
+): string | undefined =>
+  handbookChoiceOptions(entryId, choiceId)?.find((option) =>
+    option.grants.some(
+      (grant) => grant.kind === "ability" && grant.abilityId === abilityId,
+    ),
+  )?.id;
+
 /** Skill key of a handbook skill id (undefined when the sheet has no such skill). */
 export const skillKeyOf = (handbookSkillId: string): SkillKey | undefined =>
   SKILL_KEY_BY_HANDBOOK_ID.get(handbookSkillId);
@@ -69,6 +85,11 @@ export const skillKeyOf = (handbookSkillId: string): SkillKey | undefined =>
 export interface GrantedEntry {
   sourceId: string;
   entryId: string;
+  /**
+   * When the source was gained: 0 creation, then the path level or talent tier; owned abilities
+   * last. Unlock and modification grants apply in this order (FORMAT.md › Grants).
+   */
+  order?: number;
 }
 
 export interface HandbookSkillGrants {
@@ -100,56 +121,136 @@ const addRank = (
   else parts.push({ sourceId, amount });
 };
 
+/** One grant reached from the character's choices, with the source it counts under. */
+export interface ReachedGrant {
+  /** Breakdown source ("race:x", a path decision source id, an ability id…). */
+  sourceId: string;
+  /** The entry whose grants list holds it (for a choice option: the entry with the choice). */
+  entryId: string;
+  /** Order of the source (see `GrantedEntry.order`); ties keep reach order. */
+  order: number;
+  grant: Exclude<Grant, { kind: "choice" }>;
+}
+
+export interface WalkResult {
+  grants: ReachedGrant[];
+  /** Choices with no pick yet (`<entryId>/<choiceId>`). */
+  pendingChoices: string[];
+  /** Picks for no granted choice or no option ("<choiceKey>:<pick>"). */
+  unresolvedPicks: string[];
+}
+
 /**
- * Skill grants of the given entries. `picks` holds choice picks by `choiceKey()`. An entry counts
- * once, under the first source that reaches it: a talent is both a talent pick and an owned
- * ability, and its "+1 level" must not apply twice. Ranks of one source combine by max (a v1 path
- * option can bundle several handbook options), increases and chance bonuses add up. `ability` grants are followed
- * (the ability's grants show under its own id); a race or origin ability passed in directly is
- * skipped, since only its race or origin gives it.
+ * Every grant the given entries reach, choice picks resolved. An entry counts once, under the
+ * first source that reaches it: a talent is both a talent pick and an owned ability, and its
+ * grants must not apply twice. `ability` grants are followed (the ability's own grants show under
+ * its own id) and are themselves returned, so ownership is known. A race or origin ability passed
+ * in directly is skipped, since only its race or origin gives it.
+ */
+export const walkGrants = (
+  entries: readonly GrantedEntry[],
+  picks: Readonly<Record<string, string>>,
+): WalkResult => {
+  const result: WalkResult = {
+    grants: [],
+    pendingChoices: [],
+    unresolvedPicks: [],
+  };
+  const seen = new Set<string>();
+  const usedPicks = new Set<string>();
+  const reach = (
+    sourceId: string,
+    entryId: string,
+    order: number,
+    grant: Exclude<Grant, { kind: "choice" }>,
+  ) => {
+    // "+N do wybranej Cechy": its pick is stored like a choice's; no pick, no bonus.
+    if (grant.kind === "characteristicChoice") {
+      const pickKey = choiceKey(entryId, grant.id);
+      if (picks[pickKey] === undefined) {
+        result.pendingChoices.push(pickKey);
+        return;
+      }
+      usedPicks.add(pickKey);
+    }
+    result.grants.push({ sourceId, entryId, order, grant });
+    if (grant.kind === "ability")
+      visit(grant.abilityId, grant.abilityId, order);
+  };
+  const visit = (sourceId: string, entryId: string, order: number) => {
+    if (seen.has(entryId)) return;
+    seen.add(entryId);
+    for (const grant of handbookGrantsFor(entryId)) {
+      if (grant.kind !== "choice") {
+        reach(sourceId, entryId, order, grant);
+        continue;
+      }
+      const pickKey = choiceKey(entryId, grant.id);
+      const pick = picks[pickKey];
+      if (pick === undefined) {
+        result.pendingChoices.push(pickKey);
+        continue;
+      }
+      const option = grant.options.find((entry) => entry.id === pick);
+      if (!option) continue;
+      usedPicks.add(pickKey);
+      for (const inner of option.grants) reach(sourceId, entryId, order, inner);
+    }
+  };
+  for (const { sourceId, entryId, order } of entries) {
+    if (!ENTRY_GRANTED_ABILITIES.has(entryId))
+      visit(sourceId, entryId, order ?? 0);
+  }
+  // A pick for an option or a choice the character doesn't have (rule data
+  // changed, or the entry with the choice is gone) is kept but reported.
+  for (const [pickKey, pick] of Object.entries(picks)) {
+    if (!usedPicks.has(pickKey))
+      result.unresolvedPicks.push(`${pickKey}:${pick}`);
+  }
+  return result;
+};
+
+/**
+ * Skill grants of the given entries (see `walkGrants` for which entries count). Ranks of one
+ * source combine by max (a v1 path option can bundle several handbook options), increases and
+ * chance bonuses add up.
  */
 export const collectSkillGrants = (
   entries: readonly GrantedEntry[],
   picks: Readonly<Record<string, string>>,
 ): HandbookSkillGrants => {
+  const walked = walkGrants(entries, picks);
   const result: HandbookSkillGrants = {
     ranks: {},
     increases: {},
     chances: {},
     stats: emptyStatGrants(),
-    pendingChoices: [],
-    unresolved: [],
+    pendingChoices: walked.pendingChoices,
+    unresolved: [...walked.unresolvedPicks],
   };
-  const seen = new Set<string>();
-  const usedPicks = new Set<string>();
-  const apply = (
-    sourceId: string,
-    grant: GrantChoiceOption["grants"][number],
-    entryId: string,
-  ) => {
+  for (const { sourceId, entryId, grant } of walked.grants) {
     if (isStatGrant(grant)) {
-      const pickKey =
-        grant.kind === "characteristicChoice"
-          ? choiceKey(entryId, grant.id)
-          : undefined;
-      if (pickKey && picks[pickKey] === undefined) {
-        result.pendingChoices.push(pickKey);
-        return;
-      }
-      if (pickKey) usedPicks.add(pickKey);
       const problem = addStatGrant(
         result.stats,
         sourceId,
         grant,
-        pickKey ? picks[pickKey] : undefined,
+        grant.kind === "characteristicChoice"
+          ? picks[choiceKey(entryId, grant.id)]
+          : undefined,
       );
       if (problem) result.unresolved.push(problem);
-      return;
+      continue;
     }
+    if (
+      grant.kind !== "skillRank" &&
+      grant.kind !== "skillRankIncrease" &&
+      grant.kind !== "skillChance"
+    )
+      continue;
     const skillKey = skillKeyOf(grant.skillId);
     if (!skillKey) {
       result.unresolved.push(`skill:${grant.skillId}`);
-      return;
+      continue;
     }
     if (grant.kind === "skillRank") {
       addRank(result.ranks, skillKey, sourceId, grant.rank, Math.max);
@@ -170,38 +271,6 @@ export const collectSkillGrants = (
         (a, b) => a + b,
       );
     }
-  };
-  const visit = (sourceId: string, entryId: string) => {
-    if (seen.has(entryId)) return;
-    seen.add(entryId);
-    for (const grant of handbookGrantsFor(entryId)) {
-      if (grant.kind === "ability") {
-        visit(grant.abilityId, grant.abilityId);
-        continue;
-      }
-      if (grant.kind !== "choice") {
-        apply(sourceId, grant, entryId);
-        continue;
-      }
-      const pickKey = choiceKey(entryId, grant.id);
-      const pick = picks[pickKey];
-      if (pick === undefined) {
-        result.pendingChoices.push(pickKey);
-        continue;
-      }
-      const option = grant.options.find((entry) => entry.id === pick);
-      if (!option) continue;
-      usedPicks.add(pickKey);
-      for (const inner of option.grants) apply(sourceId, inner, entryId);
-    }
-  };
-  for (const { sourceId, entryId } of entries) {
-    if (!ENTRY_GRANTED_ABILITIES.has(entryId)) visit(sourceId, entryId);
-  }
-  // A pick for an option or a choice the character doesn't have (rule data
-  // changed, or the entry with the choice is gone) is kept but reported.
-  for (const [pickKey, pick] of Object.entries(picks)) {
-    if (!usedPicks.has(pickKey)) result.unresolved.push(`${pickKey}:${pick}`);
   }
   return result;
 };

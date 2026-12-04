@@ -1,0 +1,314 @@
+/**
+ * Why: source checks for the unlock and ability-modification grants in ../grants.json (#35
+ * "Grants rebuilt from choices", unlocks area): ids exist, and the entry's own text states each
+ * change (the book it opens or closes, circle III, the recipe count, the ability it gives or
+ * changes, every number of a mechanics op, a rename, a verbatim note). Plus a completeness check:
+ * every entry whose text speaks of book access is either granted or explained in
+ * `unlockNotGrants`.
+ * Use in: ./grant-checks.ts (grantIssues calls these), so validate.ts and the tests share them.
+ * Keep out: skill grant checks (./grant-checks.ts), file IO.
+ * Limits: the text check proves the book/ability/number is named in the entry, not that the
+ * sentence grants it unconditionally; that judgement is the curator's (see FORMAT.md › Grants).
+ * Modifications have no completeness check: most "koszt"/"zasięg" sentences are situational.
+ */
+import type { Grant } from "../src/grants.ts";
+import { UNLOCK_ENTRY_KINDS } from "../src/grants.ts";
+import { stripLinks } from "../src/links.ts";
+import { RESOURCE_IDS } from "../src/types.ts";
+import type { HandbookEntry } from "../src/types.ts";
+import { sameWord, wordsOf } from "./grant-checks.ts";
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** Name, text and stat fields of an entry, links stripped (a path option's name can be its rule). */
+export const plainText = (entry: HandbookEntry): string => {
+  const fields = (entry as { fields?: Record<string, string> }).fields ?? {};
+  return stripLinks(
+    [entry.name, entry.text, ...Object.values(fields)].join("\n"),
+  );
+};
+
+/** Words that name no book ("Księga", "Krąg I"…). */
+const BOOK_FILLER = new Set(["ksiega", "krag", "kregi", "iii"]);
+
+/**
+ * Other words the handbook uses for a book: older names ("Księga Wiatru" for Powietrze, "Lodu"
+ * for Mrozu) and the class that owns a book with no class parent ("zdolności Kręgu 1 Wojownika").
+ */
+const BOOK_ALIASES: Record<string, string[]> = {
+  "abilitySchool:powietrze": ["wiatru"],
+  "abilitySchool:ksiega_mrozu": ["lodu", "maga"],
+  "abilitySchool:ksiega_ognia": ["maga"],
+  "abilitySchool:ksiega_mocy_tajemnych": ["maga"],
+  "abilitySchool:magia_uniwersalna": ["maga"],
+  "abilitySchool:furia": ["wojownika"],
+  "abilitySchool:orez": ["wojownika"],
+  "abilitySchool:protekcja": ["wojownika"],
+  "abilitySchool:swiatlo": ["paladyna"],
+  "abilitySchool:ochrona": ["paladyna"],
+  "abilitySchool:pomsta": ["paladyna"],
+  "abilitySchool:wielka_ksiega_grzybow": ["grzybomanty"],
+};
+
+const textWords = (entry: HandbookEntry) => wordsOf(plainText(entry));
+
+/** Every word of `name` (3+ letters) appears in the text, up to inflection. */
+export const namesAll = (entry: HandbookEntry, name: string): boolean => {
+  const words = textWords(entry);
+  const wanted = wordsOf(name);
+  return (
+    wanted.length > 0 &&
+    wanted.every((word) => words.some((other) => sameWord(word, other)))
+  );
+};
+
+/** The text names the book: a word of its name (not "Księga"), its owning class, or an alias. */
+export const namesBook = (
+  entry: HandbookEntry,
+  book: HandbookEntry,
+  byId: Map<string, HandbookEntry>,
+): boolean => {
+  const words = textWords(entry);
+  const parent = book.parentId ? byId.get(book.parentId) : undefined;
+  const wanted = [
+    ...wordsOf(book.name).filter((word) => !BOOK_FILLER.has(word)),
+    ...(parent?.kind === "class" ? wordsOf(parent.name) : []),
+    ...(BOOK_ALIASES[book.id] ?? []),
+  ];
+  return wanted.some((word) => words.some((other) => sameWord(word, other)));
+};
+
+const ACCESS_WORDING = /dostęp|wykupi|wykupyw|odblok/i;
+const LOSS_WORDING = /trac|utrat/i;
+const CIRCLE_III =
+  /(\bIII\b|\b3\b|3-ciego|trzeci)[^.]{0,20}kręg|kręg\w*\s+(III|3)\b/i;
+const CIRCLE_WORDS: Record<number, RegExp> = {
+  0: /\b0\b|zerow/i,
+  1: /\b1\b|1-wsz|pierwsz|\bI\b/i,
+  2: /\b2\b|2-gi|drugi|\bII\b/i,
+  3: /\b3\b|3-ci|trzeci|\bIII\b/i,
+};
+const COUNT_WORDS: Record<number, RegExp> = {
+  1: /\b1\b|jedn/i,
+  2: /\b2\b|dwie|dwa/i,
+  3: /\b3\b|trzy/i,
+};
+
+const numberStated = (text: string, value: number) => {
+  const shown = String(Math.abs(value)).replace(".", ",");
+  return new RegExp(`(^|[^0-9,])${shown}([^0-9]|$)`).test(text);
+};
+
+const opIssues = (op: unknown, text: string): string[] => {
+  if (!isObject(op)) return ["op must be an object"];
+  const resourceOk = (value: unknown) =>
+    typeof value === "string" &&
+    (RESOURCE_IDS as readonly string[]).includes(value);
+  switch (op.op) {
+    case "setCost":
+    case "addCost": {
+      if (!resourceOk(op.resource))
+        return [`${op.op}: unknown resource ${String(op.resource)}`];
+      if (typeof op.amount !== "number" || !Number.isFinite(op.amount))
+        return [`${op.op}: amount must be a number`];
+      if (op.op === "setCost" && op.amount < 0)
+        return ["setCost: amount must be >= 0"];
+      if (op.op === "addCost" && op.amount === 0)
+        return ["addCost: amount must not be 0"];
+      if (!/koszt/i.test(text)) return [`${op.op}: text never says "koszt"`];
+      if (op.op === "setCost" && op.amount === 0)
+        return /usuwa koszt|bez kosztu|koszt\w* wynosi 0/i.test(text)
+          ? []
+          : ["setCost 0: text never removes a cost"];
+      return numberStated(text, op.amount)
+        ? []
+        : [`${op.op}: text never states ${Math.abs(op.amount)}`];
+    }
+    case "setCooldown": {
+      if (op.cooldown === null) return [];
+      const cooldown = op.cooldown as { every?: unknown; unit?: unknown };
+      if (!isObject(cooldown) || typeof cooldown.every !== "number")
+        return ["setCooldown: cooldown needs every/unit or null"];
+      return numberStated(text, cooldown.every)
+        ? []
+        : [`setCooldown: text never states ${cooldown.every}`];
+    }
+    case "addCooldown":
+      return typeof op.every === "number" && numberStated(text, op.every)
+        ? []
+        : [`addCooldown: text never states ${String(op.every)}`];
+    case "setRange":
+    case "addRange": {
+      const value = op.op === "setRange" ? op.base : op.amount;
+      if (typeof value !== "number") return [`${op.op}: needs a number`];
+      if (!/zasięg/i.test(text)) return [`${op.op}: text never says "zasięg"`];
+      return numberStated(text, value)
+        ? []
+        : [`${op.op}: text never states ${value}`];
+    }
+    case "setCastTime": {
+      const castTime = op.castTime;
+      if (!isObject(castTime)) return ["setCastTime: needs a castTime"];
+      if (castTime.free === true)
+        return /darmow/i.test(text) ? [] : ["setCastTime free: not stated"];
+      const value = castTime.turns ?? castTime.minutes;
+      return typeof value === "number" && numberStated(text, value)
+        ? []
+        : [`setCastTime: text never states ${String(value)}`];
+    }
+    default:
+      return [`unknown op ${String(op.op)}`];
+  }
+};
+
+const normalizeQuotes = (s: string) =>
+  s.replace(/[„”“"]/g, '"').replace(/\s+/g, " ");
+
+/**
+ * Issues of one unlock, `ability` (on a class/path option/talent) or `modifyAbility` grant, or
+ * undefined when `grant` is none of those kinds.
+ */
+export const unlockGrantIssues = (
+  grant: unknown,
+  entry: HandbookEntry,
+  byId: Map<string, HandbookEntry>,
+): string[] | undefined => {
+  if (!isObject(grant)) return undefined;
+  const text = plainText(entry);
+  const kind = grant.kind;
+  if (
+    kind === "schoolAccess" ||
+    kind === "schoolCircle" ||
+    kind === "schoolLoss"
+  ) {
+    const book = byId.get(String(grant.schoolId));
+    if (book?.kind !== "abilitySchool")
+      return [`${kind}: unknown book ${String(grant.schoolId)}`];
+    const issues: string[] = [];
+    if (!namesBook(entry, book, byId))
+      issues.push(`${kind} ${book.id}: text does not name the book`);
+    if (kind === "schoolAccess") {
+      if (!ACCESS_WORDING.test(text))
+        issues.push(`schoolAccess ${book.id}: text never speaks of access`);
+      if (
+        grant.maxCircle !== undefined &&
+        ![1, 2].includes(grant.maxCircle as number)
+      )
+        issues.push(`schoolAccess ${book.id}: maxCircle must be 1 or 2`);
+      if (grant.maxCircle === 1 && !CIRCLE_WORDS[1]!.test(text))
+        issues.push(
+          `schoolAccess ${book.id}: text never limits it to circle I`,
+        );
+    }
+    if (kind === "schoolLoss" && !LOSS_WORDING.test(text))
+      issues.push(`schoolLoss ${book.id}: text never speaks of losing it`);
+    if (kind === "schoolCircle") {
+      if (grant.circle !== 3)
+        issues.push(`schoolCircle ${book.id}: circle must be 3`);
+      if (!CIRCLE_III.test(text))
+        issues.push(`schoolCircle ${book.id}: text never names circle III`);
+    }
+    return issues;
+  }
+  if (kind === "alchemyFreeRecipes") {
+    const { circle, count } = grant;
+    if (typeof circle !== "number" || !(circle in CIRCLE_WORDS))
+      return ["alchemyFreeRecipes: circle must be 0..3"];
+    if (typeof count !== "number" || !(count in COUNT_WORDS))
+      return ["alchemyFreeRecipes: count must be 1..3"];
+    const issues: string[] = [];
+    if (!/mikstur/i.test(text))
+      issues.push("alchemyFreeRecipes: text never names a potion (mikstura)");
+    if (!COUNT_WORDS[count]!.test(text))
+      issues.push(`alchemyFreeRecipes: text never states ${count}`);
+    if (!CIRCLE_WORDS[circle]!.test(text))
+      issues.push(`alchemyFreeRecipes: text never states circle ${circle}`);
+    return issues;
+  }
+  if (kind === "ability") {
+    const ability = byId.get(String(grant.abilityId));
+    if (!ability) return [`ability: unknown ${String(grant.abilityId)}`];
+    return namesAll(entry, ability.name)
+      ? []
+      : [`ability ${ability.id}: text does not name "${ability.name}"`];
+  }
+  if (kind === "modifyAbility") {
+    const ability = byId.get(String(grant.abilityId));
+    if (ability?.kind !== "ability")
+      return [`modifyAbility: unknown ability ${String(grant.abilityId)}`];
+    const at = `modifyAbility ${ability.id}`;
+    const issues: string[] = [];
+    if (!namesAll(entry, ability.name))
+      issues.push(`${at}: text does not name "${ability.name}"`);
+    if (grant.ops === undefined && grant.rename === undefined)
+      issues.push(`${at}: needs ops or a rename`);
+    if (grant.ops !== undefined) {
+      if (!Array.isArray(grant.ops) || grant.ops.length === 0)
+        issues.push(`${at}: ops must be a non-empty array`);
+      else
+        for (const op of grant.ops)
+          for (const msg of opIssues(op, text)) issues.push(`${at}: ${msg}`);
+    }
+    if (grant.rename !== undefined) {
+      if (typeof grant.rename !== "string" || !namesAll(entry, grant.rename))
+        issues.push(`${at}: text does not state the rename`);
+    }
+    if (grant.note !== undefined) {
+      if (
+        typeof grant.note !== "string" ||
+        !normalizeQuotes(text).includes(normalizeQuotes(grant.note))
+      )
+        issues.push(`${at}: note is not verbatim from the text`);
+    }
+    return issues;
+  }
+  return undefined;
+};
+
+/** Book access/loss wording that should be curated or explained. */
+const UNLOCK_WORDING =
+  /dostęp\w* do [^.]{0,80}(księg|kręg)|wykupi\w* zdolności [^.]{0,20}kręgu|traci\w* (jednak |również )?dostęp\w* do (zdolności|księg)|możliwość wykupywania zdolności z księgi/i;
+
+const SCHOOL_KINDS = new Set(["schoolAccess", "schoolCircle", "schoolLoss"]);
+
+const hasSchoolGrant = (grants: Grant[]): boolean =>
+  grants.some((grant) =>
+    grant.kind === "choice"
+      ? grant.options.some((option) => hasSchoolGrant(option.grants as Grant[]))
+      : SCHOOL_KINDS.has(grant.kind),
+  );
+
+/** Entries that speak of book access but are neither granted nor listed (and stale listings). */
+export const unlockCompletenessIssues = (
+  grantsById: Record<string, unknown>,
+  unlockNotGrants: Record<string, unknown>,
+  byId: Map<string, HandbookEntry>,
+): string[] => {
+  const issues: string[] = [];
+  for (const [entryId, reason] of Object.entries(unlockNotGrants)) {
+    const entry = byId.get(entryId);
+    if (!entry) {
+      issues.push(`unlockNotGrants ${entryId}: entry not found`);
+      continue;
+    }
+    if (typeof reason !== "string" || !reason.trim())
+      issues.push(`unlockNotGrants ${entryId}: needs a reason`);
+    if (!UNLOCK_WORDING.test(plainText(entry)))
+      issues.push(
+        `unlockNotGrants ${entryId}: stale, text has no book access wording`,
+      );
+  }
+  for (const entry of byId.values()) {
+    if (!UNLOCK_ENTRY_KINDS.includes(entry.kind)) continue;
+    if (!UNLOCK_WORDING.test(plainText(entry))) continue;
+    const grants = grantsById[entry.id];
+    const granted = Array.isArray(grants) && hasSchoolGrant(grants as Grant[]);
+    const listed = entry.id in unlockNotGrants;
+    if (!granted && !listed)
+      issues.push(
+        `${entry.id}: text speaks of book access but has no school grant and no unlockNotGrants reason`,
+      );
+  }
+  return issues;
+};

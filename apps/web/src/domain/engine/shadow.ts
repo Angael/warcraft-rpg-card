@@ -1,3 +1,4 @@
+import { CLASS_ABILITY_BOOK } from "@/data/abilities/classes/classAbilityBook";
 /**
  * Why: shadow mode for #35. Runs derive() next to the old code and lists every
  * value where they disagree, so the new engine can be proven on real sessions
@@ -22,11 +23,12 @@ import {
   getSkillRankByKey,
 } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
-import { CHARACTERISTICS, isAbilitySchoolId } from "@/types/enums";
+import { CHARACTERISTICS, isAbilitySchoolId, isClassId } from "@/types/enums";
 import type { SourceValueMap } from "@/types/grants/unified";
 import {
   type AlchemyCircleKey,
   type DerivedCharacter,
+  LEGACY_ABILITY_SOURCE,
   LEGACY_SKILL_GRANT_SOURCE,
   derive,
 } from "./derive";
@@ -86,6 +88,7 @@ export const SHADOW_LITERALS: readonly string[] = [
   "charge",
   "run",
   // Fixed values.
+  LEGACY_ABILITY_SOURCE,
   "unlocked",
   "v1",
   "unmapped",
@@ -341,22 +344,33 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
     check("ability_grant", id, sortedList(grantedBy), "");
   }
 
+  // Book access: a class book counts as accessible unless lost, so a v1
+  // unlock of a class's own book (it writes one with every circle III talent)
+  // and a handbook loss both compare as "can use this book".
+  const classBooks: readonly string[] = isClassId(legacy.classId)
+    ? CLASS_ABILITY_BOOK[legacy.classId]
+    : [];
   const schools = new Set([
     ...legacy.abilities.unlockedClassAbilitySchools,
     ...Object.keys(derived.unlockedSchools),
+    ...Object.keys(derived.lostSchools),
   ]);
   for (const schoolId of schools) {
+    const isClassBook = classBooks.includes(schoolId);
+    const oldAccess =
+      isClassBook ||
+      legacy.abilities.unlockedClassAbilitySchools.includes(
+        schoolId as (typeof legacy.abilities.unlockedClassAbilitySchools)[number],
+      );
+    const newAccess =
+      isAbilitySchoolId(schoolId) &&
+      (Boolean(derived.unlockedSchools[schoolId]?.length) ||
+        (isClassBook && !derived.lostSchools[schoolId]));
     check(
       "school_unlock",
       mapV1Id("schools", schoolId) ?? schoolId,
-      legacy.abilities.unlockedClassAbilitySchools.includes(
-        schoolId as (typeof legacy.abilities.unlockedClassAbilitySchools)[number],
-      )
-        ? "unlocked"
-        : "",
-      isAbilitySchoolId(schoolId) && derived.unlockedSchools[schoolId]?.length
-        ? "unlocked"
-        : "",
+      oldAccess ? "unlocked" : "",
+      newAccess ? "unlocked" : "",
     );
   }
   const circleSchools = new Set([

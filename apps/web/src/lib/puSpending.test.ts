@@ -132,36 +132,28 @@ describe("calculateComputedPUSpending", () => {
     expect(result.totalSpentPU).toBe(0);
   });
 
-  it("refunds PU for a bought ability when it becomes granted", () => {
-    const character = createDefaultCharacter();
-    character.abilities.abilities = [
-      {
-        abilityId: "custom:test",
-        name: "Test Ability",
-        puCost: 2,
-        bought: true,
-        grantedBySourceIds: [],
-      },
+  it("refunds PU for a bought ability once a choice grants it (engine, #35)", () => {
+    const bought = {
+      abilityId: "school:odnowienie:orzezwienie",
+      puCost: 2,
+      bought: true,
+      grantedBySourceIds: [],
+    };
+    // The stored v1 sources no longer decide: only the handbook grant does.
+    const warrior = createDefaultCharacter();
+    warrior.classId = "wojownik";
+    warrior.abilities.abilities = [
+      { ...bought, grantedBySourceIds: ["talent:wojownik::talent::10"] },
     ];
+    expect(calculateComputedPUSpending(warrior).breakdown.abilities).toBe(2);
 
-    const spentWhenBought = calculateComputedPUSpending(character);
-    expect(spentWhenBought.breakdown.abilities).toBe(2);
-
-    character.abilities.abilities = [
-      {
-        abilityId: "custom:test",
-        name: "Test Ability",
-        puCost: 2,
-        bought: true,
-        grantedBySourceIds: ["talent:wojownik::talent::10"],
-      },
-    ];
-
-    const spentWhenGranted = calculateComputedPUSpending(character);
-    expect(spentWhenGranted.breakdown.abilities).toBe(0);
-    expect(spentWhenGranted.totalSpentPU).toBe(
-      spentWhenBought.totalSpentPU - 2,
-    );
+    // The Druid class gives "Orzeźwienie".
+    const druid = createDefaultCharacter();
+    druid.classId = "druid";
+    druid.abilities.abilities = [bought];
+    const spent = calculateComputedPUSpending(druid);
+    expect(spent.breakdown.abilities).toBe(0);
+    expect(spent.details.abilities[0]?.granted).toBe(true);
   });
 
   it("uses basic pool first for basic skill spending", () => {

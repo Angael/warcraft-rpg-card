@@ -1,9 +1,10 @@
 /**
- * Why: calculate free and paid alchemy recipe spending from the grant ledger; restricted alchemy PU (pointsBonuses.alchemyRecipePu) pays before general PU.
+ * Why: calculate free and paid alchemy recipe spending; free recipe slots come from the engine (#35, rebuilt from the handbook), restricted alchemy PU (pointsBonuses.alchemyRecipePu) pays before general PU.
  * Use in: PU spending summaries and alchemy progression displays.
  * Keep out: brewing execution and UI-only formatting.
  */
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import type { Character } from "@/types/character";
 import type { UnifiedAlchemyRecipeCircle } from "@/types/grants/unified";
@@ -22,17 +23,15 @@ export const getAlchemyFreeRecipeSlots = (
   character: Character,
 ): FreeRecipeSlots => {
   const slots: FreeRecipeSlots = { ...EMPTY_SLOTS };
-  for (const [circleKey, sourceMap] of Object.entries(
-    character.grantLedger.alchemyFreeRecipeSlotsByCircle,
+  for (const [circleKey, breakdown] of Object.entries(
+    deriveFromV1(character).alchemyFreeRecipeSlots,
   )) {
     const circle = Number(circleKey);
-    if (circle < 0 || circle > 3) continue;
-    const grantedCount = Object.values(sourceMap ?? {}).reduce(
-      (sum, amount) => sum + Math.max(0, Math.floor(amount)),
+    if (circle < 0 || circle > 3 || !breakdown) continue;
+    slots[circle as UnifiedAlchemyRecipeCircle] += Math.max(
       0,
+      Math.floor(breakdown.total),
     );
-    if (!grantedCount) continue;
-    slots[circle as UnifiedAlchemyRecipeCircle] += grantedCount;
   }
 
   return slots;

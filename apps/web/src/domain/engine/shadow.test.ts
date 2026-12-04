@@ -59,6 +59,16 @@ const load = (save: unknown): Character => {
   return character;
 };
 
+const TRUCICIEL_V1_DRIFT: ShadowMismatch[] = [
+  "specyficzne_wywary",
+  "doswiadczenie_polowe",
+].map((slug) => ({
+  area: "ability_grant",
+  id: `ability:ksiega_tajemnic_alchemicznych:${slug}`,
+  old: "lotr_lotr_truciciel_1",
+  new: "v1:legacy-ability",
+}));
+
 /**
  * Known differences between derive() and the real saves. Each is a value the
  * old code stores that is not derivable from the player's choices.
@@ -67,7 +77,12 @@ const KNOWN_FIXTURE_MISMATCHES: Record<string, ShadowMismatch[]> = {
   dalinar: [],
   // Sali's hand-edited max energy is now read as a modifier (#35 decision 1).
   sali: [],
-  zhaara: [],
+  zhaara: [
+    // TODO(v1 drift): v1's Truciciel level 1 also hands out these two alchemy
+    // abilities; "Podstawy Alchemii" names only "Herbalizm", so they stay as
+    // labelled legacy abilities and are reported, never dropped.
+    ...TRUCICIEL_V1_DRIFT,
+  ],
 };
 
 const create = ({
@@ -273,6 +288,7 @@ describe("engine shadow mode (#35)", () => {
     });
     expect(inputsFromV1Character(character).inputs.grantChoices).toEqual({
       "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",
+      "class:lowca/starter_ability": expect.any(String),
     });
     const result = compareWithLegacy(character);
     expect(result.mismatches).toEqual([]);
@@ -431,9 +447,11 @@ describe("engine shadow mode (#35)", () => {
       21,
       konsument,
     );
-    expect(compareWithLegacy(withoutTalent).mismatches).toEqual([]);
+    expect(compareWithLegacy(withoutTalent).mismatches).toEqual(
+      TRUCICIEL_V1_DRIFT,
+    );
     const result = compareWithLegacy(withTalent);
-    expect(result.mismatches).toEqual([]);
+    expect(result.mismatches).toEqual(TRUCICIEL_V1_DRIFT);
     expect(result.derived.points.generalPu.total).toBe(2);
   });
 
