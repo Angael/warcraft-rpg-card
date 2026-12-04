@@ -1,6 +1,7 @@
 // Cookieless analytics (pulse.widacki.me). Import `analytics` and call `track` for meaningful user actions only.
 // Pageviews/SPA navigations are automatic. Never send PII or free-text (names, note contents).
 // Values read from a save go through an allowlist first (domain/engine/analyticsSafe.ts).
+// minalytics adds click breadcrumbs (button text, max 30 chars) to error reports; it has no option to turn that off.
 
 import { scrubErrorInfo } from "@/lib/analyticsScrub";
 import { createAnalytics } from "minalytics";
@@ -16,17 +17,18 @@ type Events = {
   /** #35 shadow mode: the new derive() disagrees with the old code. */
   engine_shadow_mismatch: EngineShadowContext & {
     area: string;
-    id: string;
-    old: string;
-    new: string;
+    /** Only known app/handbook ids and plain numbers; anything else is left out. */
+    id: string | undefined;
+    old: number | string | undefined;
+    new: number | string | undefined;
   };
 };
 
 type EngineShadowContext = {
   /** Dropped (undefined) when a broken save holds no small whole number. */
   schema_version: number | undefined;
-  class: string;
-  path: string;
+  class: string | undefined;
+  path: string | undefined;
   level: number | undefined;
 };
 

@@ -43,7 +43,7 @@ import {
   normalizeAndReconcileCharacter,
   parseStoredCharacter,
 } from "../character/persistence";
-import { UNRECOGNISED, toSafeText } from "./analyticsSafe";
+import { toSafeValue } from "./analyticsSafe";
 import { inputsFromV1Character } from "./inputs";
 import { type ShadowMismatch, compareWithLegacy } from "./shadow";
 import {
@@ -465,30 +465,25 @@ describe("engine shadow reporter", () => {
       level: 10,
       area: "resource_max",
       id: "energy",
-      old: "99",
-      new: "15",
+      old: 99,
+      new: 15,
     });
   });
 
-  it("sends one event for mismatches that read the same once cut", () => {
+  it("drops ids the app does not define and sends one event for them", () => {
     const track = vi.fn();
     const character = structuredClone(load(dalinar));
     const [template] = character.abilities.abilities;
-    // Two unmapped ids that differ only in free text after the prefix.
     character.abilities.abilities.push(
       { ...template, abilityId: "custom:Moja kula", grantedBySourceIds: [] },
       { ...template, abilityId: "custom:Mój topór", grantedBySourceIds: [] },
     );
     createShadowReporter(track).report(character);
-    const idMapEvents = track.mock.calls.filter(
-      ([, event]) => event.area === "id_map" && event.id.includes(UNRECOGNISED),
+    const unknown = track.mock.calls.filter(
+      ([, event]) => event.area === "id_map" && event.id === undefined,
     );
-    expect(idMapEvents).toEqual([
-      [
-        "engine_shadow_mismatch",
-        expect.objectContaining({ id: `${UNRECOGNISED}:${UNRECOGNISED}` }),
-      ],
-    ]);
+    expect(unknown).toHaveLength(1);
+    expect(JSON.stringify(track.mock.calls)).not.toMatch(/Moja|Mój/);
   });
 
   it("caps events per session", () => {
@@ -569,20 +564,9 @@ describe("engine shadow reporter", () => {
     expect(captureError).not.toHaveBeenCalled();
     const sent = JSON.stringify(track.mock.calls);
     for (const secret of secrets) expect(sent).not.toContain(secret);
-    // The known parts around a cut value still say where it came from.
-    const ids = track.mock.calls.map(([, event]) => event.id);
-    expect(ids).toEqual(
-      expect.arrayContaining([
-        `chosenAbility:${UNRECOGNISED}`,
-        `wojownik::talent::15:${UNRECOGNISED}`,
-        `pathDecision:wojownik:${UNRECOGNISED}:${character.pathDecisionHistory[0].level}`,
-        `alchemyQuest:${UNRECOGNISED}`,
-        `originId:${UNRECOGNISED}`,
-      ]),
-    );
     expect(track).toHaveBeenCalledWith(
       "engine_shadow_mismatch",
-      expect.objectContaining({ path: UNRECOGNISED, area: "resource_max" }),
+      expect.objectContaining({ path: undefined, area: "resource_max" }),
     );
   });
 
@@ -601,7 +585,7 @@ describe("engine shadow reporter", () => {
       /Kowalski|Jan|Nowak/,
     );
     expect(context).toMatchObject({
-      class: UNRECOGNISED,
+      class: undefined,
       schema_version: undefined,
       level: undefined,
     });
@@ -691,7 +675,9 @@ describe("shadow analytics gate keeps catalog diagnostics", () => {
         for (const part of skill.grantedBy) values.add(part.sourceId);
       }
     }
-    const cut = [...values].filter((value) => toSafeText(value) !== value);
+    const cut = [...values].filter(
+      (value) => value !== "" && toSafeValue(value) === undefined,
+    );
     expect(cut).toEqual([]);
     expect(values.size).toBeGreaterThan(200);
   });

@@ -158,7 +158,7 @@ const allDifferences = (): string[] => {
 const KNOWN_DIFFERENCES = [
   // Grants that come with a race or origin ability; v1 never encoded those.
   // "Magia w Żyłach", "Głowa do Magii", "Maczuga od kołyski": one level above
-  // the class grant (see FORMAT.md › Grants for the ruling this assumes).
+  // the class grant (owner ruling 2026-12-04, see FORMAT.md › Grants).
   "race:wysokie_elfy sm: v1 -, handbook +1",
   "origin:nocne_elfy__wysoko_urodzeni sm: v1 -, handbook +1",
   "origin:nagi__syrena sm: v1 -, handbook +1",

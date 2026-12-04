@@ -7,7 +7,7 @@
  * Mismatches hold raw save values (v1 stores some picks as labels, and a
  * broken save may hold any text): they are local. Only ./shadowReporter.ts
  * sends them, through the vocabulary gate in ./analyticsSafe.ts. A literal
- * added to a check below goes in SHADOW_LITERALS, or it is sent cut.
+ * added to a check below goes in SHADOW_LITERALS, or it is dropped.
  * Keep out: sending events, UI, and any write back to the character.
  */
 import { getMinGrantedSkillRank } from "@/domain/character/persistence";

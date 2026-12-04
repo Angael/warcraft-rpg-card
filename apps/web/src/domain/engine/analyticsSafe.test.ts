@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
-  UNRECOGNISED,
   isVocabularyToken,
+  toKnownId,
   toSafeCount,
-  toSafeText,
+  toSafeValue,
 } from "./analyticsSafe";
 
 describe("analytics vocabulary gate", () => {
@@ -15,28 +15,32 @@ describe("analytics vocabulary gate", () => {
       "race:vulpera,talent:druid:10:druid_pazura",
       "sztuka-przetrwania:AGY",
       "missing rule data",
-      "-12.5",
-      "",
     ]) {
-      expect(toSafeText(id)).toBe(id);
+      expect(toKnownId(id)).toBe(id);
     }
   });
 
-  it("cuts what the app does not define, whatever its shape", () => {
+  it("drops anything the app does not define, whatever its shape", () => {
     expect(isVocabularyToken("Kowalski")).toBe(false);
-    expect(toSafeText("Kowalski")).toBe(UNRECOGNISED);
-    expect(toSafeText("notes")).toBe(UNRECOGNISED);
-    expect(toSafeText("chosenAbility:Kula Ognia")).toBe(
-      `chosenAbility:${UNRECOGNISED}`,
-    );
-    expect(toSafeText("wojownik::talent::15:haslo123")).toBe(
-      `wojownik::talent::15:${UNRECOGNISED}`,
-    );
-    expect(toSafeText("race:vulpera,Ola")).toBe(`race:vulpera,${UNRECOGNISED}`);
-    expect(toSafeText("600123456")).toBe(UNRECOGNISED);
-    expect(toSafeText(42)).toBe("42");
-    expect(toSafeText({ name: "Jan" })).toBe(UNRECOGNISED);
-    expect(toSafeText(undefined)).toBe(UNRECOGNISED);
+    for (const value of [
+      "Kowalski",
+      "notes",
+      "chosenAbility:Kula Ognia",
+      "wojownik::talent::15:haslo123",
+      "race:vulpera,Ola",
+      "600123456",
+      "",
+      { name: "Jan" },
+      undefined,
+    ]) {
+      expect(toSafeValue(value)).toBeUndefined();
+    }
+  });
+
+  it("sends plain numbers as numbers", () => {
+    expect(toSafeValue(42)).toBe(42);
+    expect(toSafeValue("-12.5")).toBe(-12.5);
+    expect(toSafeValue(Number.NaN)).toBeUndefined();
   });
 
   it("sends save numbers only when they are small whole numbers", () => {
