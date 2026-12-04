@@ -2,6 +2,7 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import {
   applyPathDecisionSelection,
   buildPathDecisionId,
@@ -77,6 +78,7 @@ const create = ({
   chosenStat = "",
   chosenAbilityId = "",
   advancedChoiceIdx = 0,
+  zandalariLoa = null,
 }: {
   raceId: RaceId;
   originId: OriginId | "";
@@ -85,6 +87,7 @@ const create = ({
   chosenStat?: string;
   chosenAbilityId?: string;
   advancedChoiceIdx?: number;
+  zandalariLoa?: ZandalariLoaId | null;
 }) => {
   const raceBook = getRaceAbilityBook(raceId);
   return normalizeAndReconcileCharacter(
@@ -99,6 +102,7 @@ const create = ({
       chosenStat,
       chosenAbilityId,
       advancedChoiceIdx,
+      zandalariLoa,
       raceData: getRaceStartingData(raceId),
       raceAbilityBook: raceBook,
       originData: originId ? getOriginStartingData(raceId, originId) : null,
@@ -306,6 +310,29 @@ describe("engine shadow mode (#35)", () => {
     );
   });
 
+  it("passes the Zandalari Loa pick to the engine and agrees on its grants", () => {
+    for (const loa of ["gonk", "torga", "rezan", "paku"] as const) {
+      const character = create({
+        raceId: RACE_ID.trolle_zandalari,
+        originId: "",
+        classId: CLASS_ID.druid,
+        pathId: CLASS_PATH_ID.druid_druid_kla,
+        zandalariLoa: loa,
+      });
+      expect(inputsFromV1Character(character).inputs.grantChoices).toEqual({
+        "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa": loa,
+      });
+      const result = compareWithLegacy(character);
+      expect(result.mismatches).toEqual([]);
+      if (loa === "gonk") {
+        expect(result.derived.skills["sztuka-przetrwania"].rank).toBe(1);
+      }
+      if (loa === "torga") {
+        expect(result.derived.skills.koncentracja.rank).toBe(1);
+      }
+    }
+  });
+
   it("reports choices with no pick, and why v1 has none", () => {
     const zandalari = create({
       raceId: RACE_ID.trolle_zandalari,
@@ -316,7 +343,7 @@ describe("engine shadow mode (#35)", () => {
     expect(compareWithLegacy(zandalari).mismatches).toContainEqual({
       area: "pending_choice",
       id: "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa",
-      old: "not recorded by v1",
+      old: "empty in v1 save",
       new: "pending",
     });
     const lowca = structuredClone(

@@ -20,6 +20,7 @@ import {
   createInitialBaseCharacteristics,
   getBaseValueOptions as getCreationBaseValueOptions,
 } from "@/domain/character/creation";
+import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import {
   getClassPathIdsForClass,
   getClassPathNameById,
@@ -42,6 +43,7 @@ import type { Characteristic, ClassId, RaceId } from "@/types/enums";
 import {
   CHARACTERISTICS,
   type ClassPathId,
+  RACE_ID,
   isClassId,
   isClassPathId,
   isRaceId,
@@ -74,6 +76,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const [chosenStat, setChosenStat] = useState("");
   const [chosenAbilityId, setChosenAbilityId] = useState("");
   const [advancedChoiceIdx, setAdvancedChoiceIdx] = useState(0);
+  const [zandalariLoa, setZandalariLoa] = useState<ZandalariLoaId | null>(null);
   const [includeStarterKit, setIncludeStarterKit] = useState(true);
   const [starterKitSelections, setStarterKitSelections] =
     useState<StarterKitSelections>({});
@@ -212,6 +215,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const handleRaceChange = useCallback((value: string) => {
     setSelectedRace(isRaceId(value) ? value : "");
     setSelectedOrigin("");
+    setZandalariLoa(null);
   }, []);
 
   const setBaseCharacteristicValue = useCallback(
@@ -239,6 +243,9 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const canGoNext = (step: number): boolean => {
     switch (step) {
       case 0:
+        if (selectedRace === RACE_ID.trolle_zandalari && !zandalariLoa) {
+          return false;
+        }
         return selectedRace.trim() !== "";
       case 1:
         return true; // Origin is optional
@@ -275,6 +282,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       chosenStat,
       chosenAbilityId,
       advancedChoiceIdx,
+      zandalariLoa,
       raceData,
       raceAbilityBook,
       originData,
@@ -321,6 +329,8 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           setChosenAbilityId={setChosenAbilityId}
           advancedChoiceIdx={advancedChoiceIdx}
           setAdvancedChoiceIdx={setAdvancedChoiceIdx}
+          zandalariLoa={zandalariLoa}
+          setZandalariLoa={setZandalariLoa}
           includeStarterKit={includeStarterKit}
           setIncludeStarterKit={setIncludeStarterKit}
           starterKitSelections={starterKitSelections}
