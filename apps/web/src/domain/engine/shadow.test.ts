@@ -295,19 +295,18 @@ describe("engine shadow mode (#35)", () => {
     expect(result.derived.skills.atletyka.freeLevels).toEqual([1]);
   });
 
-  it("reports where the handbook grants differ from v1 rule data", () => {
+  it("matches v1 race grants that come with a race ability", () => {
     const character = create({
       raceId: RACE_ID.murloki,
       originId: "",
       classId: CLASS_ID.druid,
       pathId: CLASS_PATH_ID.druid_druid_kla,
     });
-    expect(compareWithLegacy(character).mismatches).toEqual(
-      expect.arrayContaining([
-        { area: "skill_granted_rank", id: "plywanie", old: "0", new: "3" },
-        { area: "skill_rank", id: "plywanie", old: "0", new: "3" },
-      ]),
-    );
+    const result = compareWithLegacy(character);
+    expect(
+      result.mismatches.filter((mismatch) => mismatch.id === "plywanie"),
+    ).toEqual([]);
+    expect(result.derived.skills.plywanie.grantedRank).toBe(3);
   });
 
   it("passes the Zandalari Loa pick to the engine and agrees on its grants", () => {
@@ -383,7 +382,7 @@ describe("engine shadow mode (#35)", () => {
     ]);
   });
 
-  it("matches v1 Vulpera's racial grants and reports only the ability-borne one", () => {
+  it("matches v1 Vulpera's racial grants, including the ability-borne one", () => {
     const vulpera = create({
       raceId: RACE_ID.vulpera,
       originId: "",
@@ -395,15 +394,9 @@ describe("engine shadow mode (#35)", () => {
       result.mismatches.filter((mismatch) =>
         mismatch.area.startsWith("skill_granted"),
       ),
-    ).toEqual([
-      {
-        area: "skill_granted_rank",
-        id: "sztuka-przetrwania",
-        old: "1",
-        new: "3",
-      },
-    ]);
+    ).toEqual([]);
     expect(result.derived.skills.targowanie.grantedRank).toBe(1);
+    expect(result.derived.skills["sztuka-przetrwania"].grantedRank).toBe(3);
   });
 
   it("resolves 'ability or PU when already owned' both ways", () => {
