@@ -8,6 +8,8 @@
  * - `characterFromSave(save)` hydrates the in-memory character (still the v1
  *   `Character` shape) and fills the derived fields from derive(), so
  *   components that read stored fields keep working.
+ * - `abilityOrder` keeps the full list order (saved + granted abilities), so
+ *   lists read the same before and after a save round trip or migration.
  * save → hydrate → save is idempotent (saveV2.test.ts).
  * Use in: persistence (localStorage, Firestore, JSON export) and the store,
  * which re-hydrates after every change (`refreshDerivedFields`).
@@ -104,6 +106,12 @@ export interface SaveV2 {
    * Granted abilities without an override are derived and not saved.
    */
   abilities: Ability[];
+  /**
+   * Order of the whole ability list (saved and granted), as order keys
+   * (`abilityOrderKey`), so hydration keeps the player's list order instead of
+   * moving granted abilities behind saved ones. Missing keys go last.
+   */
+  abilityOrder?: string[];
   permanentBonuses: PermanentBonus[];
   bumBonusFromEquipment: number;
   /** Known recipes, stock, quests, preparation spent… (all player state). */
@@ -144,6 +152,36 @@ const hasOverride = (ability: Ability) =>
 
 const isLegacyAbility = (ability: Ability) =>
   Boolean(ability.grantedBySourceIds?.includes(LEGACY_ABILITY_SOURCE));
+
+/**
+ * The order key of each list entry: the ability id, or `custom:<n>` for the
+ * n-th entry without one (custom abilities).
+ */
+export const abilityOrderKeys = (abilities: readonly Ability[]): string[] => {
+  let custom = 0;
+  return abilities.map((ability) => ability.abilityId ?? `custom:${custom++}`);
+};
+
+/** Stable sort of a list by saved order keys; unknown keys keep their place after. */
+const sortByOrder = (
+  abilities: Ability[],
+  order: readonly string[] | undefined,
+): Ability[] => {
+  if (!order?.length) return abilities;
+  const rank = new Map<string, number>();
+  order.forEach((key, index) => {
+    if (!rank.has(key)) rank.set(key, index);
+  });
+  const keys = abilityOrderKeys(abilities);
+  return abilities
+    .map((ability, index) => ({
+      ability,
+      index,
+      rank: rank.get(keys[index] as string) ?? Number.POSITIVE_INFINITY,
+    }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map((entry) => entry.ability);
+};
 
 /** The saved form of an ability entry, or null when it is purely derived. */
 const savedAbility = (ability: Ability): Ability | null => {
@@ -220,6 +258,7 @@ export const toSaveV2 = (character: Character): SaveV2 => {
     abilities: character.abilities.abilities.flatMap(
       (ability) => savedAbility(ability) ?? [],
     ),
+    abilityOrder: abilityOrderKeys(character.abilities.abilities),
     permanentBonuses: structuredClone(character.abilities.permanentBonuses),
     bumBonusFromEquipment: character.abilities.bumBonusFromEquipment,
     alchemy: structuredClone(character.alchemy),
@@ -521,7 +560,14 @@ export const characterFromSave = (save: SaveV2): Character => {
     customSkillRanks: { ...save.customSkillRanks },
   };
   if (save.migration) character.migration = structuredClone(save.migration);
-  return fillDerivedFields(character);
+  const filled = fillDerivedFields(character);
+  return {
+    ...filled,
+    abilities: {
+      ...filled.abilities,
+      abilities: sortByOrder(filled.abilities.abilities, save.abilityOrder),
+    },
+  };
 };
 
 /**

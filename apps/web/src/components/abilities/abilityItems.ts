@@ -3,8 +3,9 @@
  * engine ability (name, mechanics, modifications, legacy mark), plus abilities the handbook grants
  * that the save does not hold yet (shown read-only, index -1).
  * Use in: AbilitiesTable and BattleTab.
- * Keep out: store writes; the v1 stored rule results (name/description written by v1 path rules
- * are replaced by the handbook data plus notes when the engine modifies that ability).
+ * Keep out: store writes. On an engine-modified ability the card reads the handbook text plus
+ * notes, unless the player wrote their own description: that one is shown (flagged as overriding
+ * the rule text) next to the engine's mechanics chips and notes, so the two can't silently disagree.
  */
 import type { AbilityListItem } from "@/components/abilities/AbilityList";
 import { derivedAbilityView } from "@/components/abilities/derivedAbilityView";
@@ -41,11 +42,10 @@ export const buildAbilityItems = (
       ? derivedAbilityView(engine, derived.modifierLabels)
       : undefined;
     const catalog = getAbilityCatalogEntryById(stored.abilityId);
-    // An engine-modified ability reads the handbook text plus notes, not the
-    // text v1 path rules wrote into the save.
-    // TODO(#35 migrator): a user's own description edit on such an ability is
-    // indistinguishable from the v1 rule write until the save keeps only choices.
     const ruleModified = Boolean(view?.modifications.length);
+    const playerDescription =
+      stored.description !== undefined &&
+      stored.description !== catalog?.description;
     const nonStandard = getNonStandardAbilityParts(stored);
     return {
       key: `${stored.abilityId ?? "custom"}-${index}`,
@@ -54,8 +54,11 @@ export const buildAbilityItems = (
         ...resolved,
         name: view?.rename ?? resolved.name,
         description:
-          ruleModified && catalog ? catalog.description : resolved.description,
+          ruleModified && catalog && !playerDescription
+            ? catalog.description
+            : resolved.description,
       },
+      ...(ruleModified && playerDescription ? { playerDescription: true } : {}),
       isModifiedOrCustom: !ruleModified && isModifiedOrCustomAbility(stored),
       customTooltipLabel: nonStandard.length
         ? `Zdolność niestandardowa (${nonStandard.join(", ")})`

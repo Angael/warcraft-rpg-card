@@ -15,11 +15,16 @@
  *   modifiers (numeric) or custom skill grants (`customSkillRanks`);
  * - v1-owned abilities no handbook grant gives and nobody bought → custom
  *   abilities marked `v1:legacy-ability`;
- * - ability overrides equal to the catalog, or name/description on an
- *   ability the engine now modifies (Sali's "Forma Kobry", `orzezwienie`),
- *   → derived (dropped); other overrides stay as the player's overrides;
+ * - ability overrides equal to the catalog, or a name equal to the engine's
+ *   rename, → derived (dropped); every other override stays as the player's,
+ *   descriptions always (player prose is never dropped: Sali's "Forma
+ *   Kobry" and `orzezwienie` texts);
+ * - the v1 class resource maximum of a class whose maximum the engine derives
+ *   (Wojownik Triumf) → reported as replaced, never a hand-edit modifier;
  * - skill ranks above the grants with no recorded purchase → bought levels,
  *   flagged (v1 can't tell PU purchases from typed-in ranks).
+ * Report rows carry named facts (`detail`: rank, levels bought, effective
+ * maximum) so the notice can say what happened without an "old → new" read.
  * Use in: persistence when a v1 record is loaded or imported; deriveFromV1
  * for a character still in the v1 shape (golden and shadow tests).
  * Keep out: storage access, UI.
@@ -34,7 +39,7 @@ import {
 } from "@/domain/engine/inputs";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { CHARACTER_SCHEMA_VERSION, type Character } from "@/types/character";
-import { CHARACTERISTICS } from "@/types/enums";
+import { CHARACTERISTICS, CLASS_ID, type ClassId } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
 import type {
   MigrationReportItem,
@@ -85,6 +90,16 @@ const fromV1Modifier = (modifier: EngineModifier): EngineModifier =>
       }
     : modifier;
 
+/**
+ * Classes whose class resource maximum the engine derives from the rules.
+ * HOOK(#35 class resource max): the engine change that derives Wojownik
+ * Triumf lands separately; extend this list with every class it derives so
+ * the v1 stored maximum is reported as replaced instead of being kept.
+ */
+export const CLASSES_WITH_DERIVED_RESOURCE_MAX: readonly ClassId[] = [
+  CLASS_ID.wojownik,
+];
+
 const sum = (values: readonly number[]) =>
   values.reduce((total, value) => total + value, 0);
 
@@ -134,8 +149,15 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
     handbook.resources.destinyPoints.bonus.total -
       (legacy.resourceMax.destinyPoints ?? 0),
   );
+  const pendingResourceRows: {
+    item: MigrationReportItem;
+    resource: Exclude<
+      keyof ReturnType<typeof derive>["resources"],
+      "classResource"
+    >;
+  }[] = [];
   for (const modifier of modifiers) {
-    add({
+    const item: MigrationReportItem = {
       kind:
         modifier.source === EQUIPMENT_MODIFIER_SOURCE
           ? "equipment"
@@ -144,6 +166,30 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
       oldValue: modifier.amount,
       newValue: modifier.amount,
       action: "keptAsModifier",
+    };
+    add(item);
+    if (
+      modifier.target.kind === "resourceMax" &&
+      modifier.target.resource !== "classResource"
+    )
+      pendingResourceRows.push({ item, resource: modifier.target.resource });
+  }
+
+  // The v1 stored class resource maximum (Dalinar's Triumf 3) is replaced by
+  // the rules' value: reported, never turned into a modifier that would fight
+  // the formula. The stored value itself stays in the save as it is.
+  const classResourceMax = v1.resources.other?.max ?? 0;
+  if (
+    classResourceMax > 0 &&
+    v1.classId &&
+    CLASSES_WITH_DERIVED_RESOURCE_MAX.includes(v1.classId as ClassId)
+  ) {
+    add({
+      kind: "classResourceMaxReplaced",
+      id: "classResource",
+      oldValue: classResourceMax,
+      newValue: "wyliczane z zasad",
+      action: "derived",
     });
   }
 
@@ -229,8 +275,9 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
       kind: "skillRanksAssumedBought",
       id: key,
       oldValue: v1.skills[key]?.rank ?? 0,
-      newValue: levels.length,
+      newValue: v1.skills[key]?.rank ?? 0,
       action: "assumedBought",
+      detail: { rank: v1.skills[key]?.rank ?? 0, levelsBought: levels.length },
     });
   }
 
@@ -242,6 +289,9 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
     customSkillRanks,
     customAbilityIds: owned,
   });
+  for (const { item, resource } of pendingResourceRows) {
+    item.detail = { effectiveMax: withOwned.resources[resource].max };
+  }
   const customAbilityIds = owned.filter((v1Id) =>
     Object.values(withOwned.abilities).some(
       (ability) => ability.legacy && ability.v1Ids.includes(v1Id),
@@ -252,8 +302,8 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
       kind: "legacyAbility",
       id: v1Id,
       oldValue: "owned",
-      newValue: null,
-      action: "keptAsCustomAbility",
+      newValue: "owned",
+      action: "keptAsLegacyAbility",
     });
   }
 
@@ -271,11 +321,12 @@ const OVERRIDE_FIELDS = [
   "puCost",
 ] as const satisfies readonly (keyof Ability)[];
 
-// Overrides equal to the catalog are derivable; name and description of an
-// ability the engine modifies are derived from the rule data (#35 decision 6).
+// Overrides equal to the catalog are derivable, and so is a name equal to the
+// engine's rename. Any other override, every edited description included,
+// stays the player's: prose they wrote is never dropped.
 const migrateAbilityOverrides = (
   ability: Ability,
-  engineModified: boolean,
+  engineRename: string | undefined,
   report: MigrationReportItem[],
 ): Ability => {
   const catalog = getAbilityCatalogEntryById(ability.abilityId);
@@ -292,7 +343,9 @@ const migrateAbilityOverrides = (
           : "edited";
     const derivable =
       value === catalog[field] ||
-      (engineModified && (field === "name" || field === "description"));
+      (field === "name" &&
+        engineRename !== undefined &&
+        value === engineRename);
     if (derivable) delete next[field];
     report.push({
       kind: derivable ? "abilityDerived" : "abilityOverride",
@@ -328,16 +381,16 @@ export const migrateV1 = (
 ): V1MigrationResult => {
   const { inputs, report, customAbilityIds } = migratedV1Inputs(v1);
   const derived = derive(inputs);
-  const modifiedV1Ids = new Set(
-    Object.values(derived.abilities)
-      .filter((ability) => ability.modifications.length > 0)
-      .flatMap((ability) => ability.v1Ids),
-  );
+  const renameByV1Id = new Map<string, string>();
+  for (const ability of Object.values(derived.abilities)) {
+    if (!ability.name) continue;
+    for (const v1Id of ability.v1Ids) renameByV1Id.set(v1Id, ability.name);
+  }
   const custom = new Set(customAbilityIds);
   const abilities = v1.abilities.abilities.map((ability) => {
     const migrated = migrateAbilityOverrides(
       ability,
-      Boolean(ability.abilityId && modifiedV1Ids.has(ability.abilityId)),
+      ability.abilityId ? renameByV1Id.get(ability.abilityId) : undefined,
       report,
     );
     if (ability.abilityId && custom.has(ability.abilityId) && !ability.bought)

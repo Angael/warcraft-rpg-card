@@ -229,6 +229,31 @@
       "bought": true
     }
   ],
+  "abilityOrder": [
+    "race:ludzie:determinacja",
+    "race:ludzie:wzajemna_nienawisc",
+    "origin:ludzie:upadle_krolestwa:silni_duchem",
+    "origin:ludzie:upadle_krolestwa:zemsta",
+    "school:furia:furia_gniew",
+    "school:orez:heroiczny_cios",
+    "school:orez:triumf",
+    "school:orez:prawdziwa_szarza",
+    "school:orez:zwycieski_zryw",
+    "school:orez:orez_kontratak",
+    "school:orez:stan_bitewny",
+    "school:protekcja:protekcja_podstawy_obrony",
+    "school:protekcja:plomienna_obrona",
+    "school:protekcja:grzmotniecie_tarcza",
+    "school:orez:wykorzystanie_slabosci",
+    "path:wojownik:gladiator:specjalizacja_topory",
+    "path:wojownik:gladiator:specjalizacja_tarcze",
+    "class:talent:wojownik:krzykacz",
+    "school:orez:okrzyk_bitewny",
+    "school:furia:demoralizujacy_okrzyk",
+    "school:protekcja:prowokujacy_okrzyk",
+    "school:protekcja:okrzyk_obronny",
+    "class:talent:wojownik:specjalizacja_orez"
+  ],
   "permanentBonuses": [],
   "bumBonusFromEquipment": 0,
   "alchemy": {
@@ -502,67 +527,110 @@
         "action": "keptAsModifier"
       },
       {
+        "kind": "classResourceMaxReplaced",
+        "id": "classResource",
+        "oldValue": 3,
+        "newValue": "wyliczane z zasad",
+        "action": "derived"
+      },
+      {
         "kind": "skillRanksAssumedBought",
         "id": "zastraszanie",
         "oldValue": 3,
-        "newValue": 2,
-        "action": "assumedBought"
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 2
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "sztuka-przetrwania",
         "oldValue": 2,
-        "newValue": 1,
-        "action": "assumedBought"
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "atletyka",
         "oldValue": 3,
-        "newValue": 1,
-        "action": "assumedBought"
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "pierwsza-pomoc",
         "oldValue": 2,
         "newValue": 2,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "plywanie",
         "oldValue": 2,
         "newValue": 2,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "przeszukiwanie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "akrobatyka",
         "oldValue": 2,
         "newValue": 2,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "mbb",
         "oldValue": 3,
-        "newValue": 1,
-        "action": "assumedBought"
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "targowanie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       }
     ]
   }

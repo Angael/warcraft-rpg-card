@@ -94,4 +94,18 @@ export const Legacy: Story = {
     },
   },
 };
+/** Sali's own `orzezwienie` text (kept by the v1 migration) next to the rule chips. */
+export const PlayerDescription: Story = {
+  args: {
+    playerDescription: true,
+    ability: {
+      ...meta.args.ability,
+      description:
+        "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię ORAZ SOBIE. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury. Typ: natychmiastowe Czas rzucania: darmowe Wartość: 1d4 Energii Koszt: darmowe Zasięg: 10 Szansa: UM + 10",
+    },
+  },
+};
+export const PlayerDescriptionBattle: Story = {
+  args: { ...PlayerDescription.args, variant: "battle" },
+};
 export const Battle: Story = { args: { variant: "battle" } };

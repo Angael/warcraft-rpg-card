@@ -29,15 +29,23 @@
 }
 
 .item {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) 1fr;
+  gap: 4px 12px;
   min-width: 0;
 }
 
-.itemId {
+.itemId,
+.itemText {
   overflow-wrap: anywhere;
   min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .item {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 .summary {

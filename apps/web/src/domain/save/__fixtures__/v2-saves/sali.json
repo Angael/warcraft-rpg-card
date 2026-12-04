@@ -199,11 +199,13 @@
   "abilities": [
     {
       "abilityId": "school:odnowienie:orzezwienie",
+      "description": "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię ORAZ SOBIE. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury. Typ: natychmiastowe Czas rzucania: darmowe Wartość: 1d4 Energii Koszt: darmowe Zasięg: 10 Szansa: UM + 10",
       "puCost": 0,
       "bought": false
     },
     {
       "abilityId": "school:dzikosc:forma_kota",
+      "description": "Przemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu) Forma również zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu \"Strzał Kobry\" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażeni,",
       "bought": true
     },
     {
@@ -242,6 +244,28 @@
       "abilityId": "school:odnowienie:orzezwiajaca_moc_natury",
       "bought": true
     }
+  ],
+  "abilityOrder": [
+    "race:sethrakowie:dzieci_loa_blyskawic",
+    "race:sethrakowie:toksyna",
+    "school:odnowienie:orzezwienie",
+    "school:dzikosc:forma_kota",
+    "school:powietrze:burza_z_piorunami",
+    "school:powietrze:tarcza_blyskawic",
+    "school:dzikosc:forma_wrony",
+    "school:dzikosc:dzikosc",
+    "school:dzikosc:mowca_zwierzat",
+    "school:odnowienie:oplatujace_korzenie",
+    "school:odnowienie:strefa_korzeni",
+    "school:dzikosc:pazur",
+    "school:odnowienie:orzezwiajaca_moc_natury",
+    "path:druid:druid_kla:wezowe_formy",
+    "path:druid:druid_kla:moc_natury",
+    "school:powietrze:pocisk_blyskawic",
+    "path:druid:druid_kla:placzace_weze",
+    "path:druid:druid_kla:druidyczny_sen",
+    "class:talent:druid:symbioza",
+    "class:talent:druid:wielki_uzdrowiciel"
   ],
   "permanentBonuses": [],
   "bumBonusFromEquipment": 5,
@@ -556,84 +580,127 @@
         "id": "v1:hand-edit:energy",
         "oldValue": 1,
         "newValue": 1,
-        "action": "keptAsModifier"
+        "action": "keptAsModifier",
+        "detail": {
+          "effectiveMax": 15
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "mistycyzm",
         "oldValue": 2,
         "newValue": 2,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "odgrywanie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "zbieranie-informacji",
         "oldValue": 2,
         "newValue": 2,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "zegluga",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "wiedza-o-swiecie",
         "oldValue": 2,
-        "newValue": 1,
-        "action": "assumedBought"
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "mbb",
         "oldValue": 3,
-        "newValue": 2,
-        "action": "assumedBought"
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 2
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "sm",
         "oldValue": 3,
-        "newValue": 2,
-        "action": "assumedBought"
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 2
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "przekonywanie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "przeszukiwanie",
         "oldValue": 2,
         "newValue": 2,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "atletyka",
         "oldValue": 2,
         "newValue": 2,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
       },
       {
-        "kind": "abilityDerived",
+        "kind": "abilityOverride",
         "id": "school:odnowienie:orzezwienie:description",
         "oldValue": "edited",
-        "newValue": "derived",
-        "action": "derived"
+        "newValue": "edited",
+        "action": "keptAsOverride"
       },
       {
         "kind": "abilityOverride",
@@ -650,11 +717,11 @@
         "action": "derived"
       },
       {
-        "kind": "abilityDerived",
+        "kind": "abilityOverride",
         "id": "school:dzikosc:forma_kota:description",
         "oldValue": "edited",
-        "newValue": "derived",
-        "action": "derived"
+        "newValue": "edited",
+        "action": "keptAsOverride"
       }
     ]
   }

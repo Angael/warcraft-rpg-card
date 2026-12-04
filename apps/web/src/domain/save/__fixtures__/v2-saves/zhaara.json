@@ -258,6 +258,25 @@
       ]
     }
   ],
+  "abilityOrder": [
+    "race:draenei:meczenski_zywot",
+    "origin:draenei:draenei_z_exodaru:dar_naaru_aktywna",
+    "school:zabojstwo:profesjonalny_zlodziej",
+    "school:zabojstwo:szczescie_zabojcy",
+    "school:mistrzostwo_cieni:znikniecie",
+    "school:walka:nieczyste_zagrywki",
+    "school:mistrzostwo_cieni:gwiazdy_cieni",
+    "school:prawa_mikstur:herbalizm",
+    "school:zabojstwo:trucizny_na_bronie",
+    "school:prawa_mikstur:specyficzne_wywary",
+    "school:prawa_mikstur:doswiadczenie_polowe",
+    "path:lotr:truciciel:trwale_trucizny",
+    "path:lotr:truciciel:zestaw_malego_alchemika",
+    "path:lotr:truciciel:dodatkowe_mikstury_1",
+    "path:lotr:truciciel:wytrwaly_zielarz",
+    "class:talent:lotr:dziedzictwo_zlodzieja",
+    "class:talent:lotr:zabojca_cieni"
+  ],
   "permanentBonuses": [],
   "bumBonusFromEquipment": 0,
   "alchemy": {
@@ -541,127 +560,191 @@
         "kind": "skillRanksAssumedBought",
         "id": "kuglarstwo",
         "oldValue": 2,
-        "newValue": 1,
-        "action": "assumedBought"
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "otwieranie-zamkow",
         "oldValue": 2,
-        "newValue": 1,
-        "action": "assumedBought"
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "blefowanie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "zbieranie-informacji",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "pierwsza-pomoc",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "majsterkowanie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "mbs",
         "oldValue": 2,
-        "newValue": 1,
-        "action": "assumedBought"
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "sztuka-przetrwania",
         "oldValue": 3,
         "newValue": 3,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 3
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "przekonywanie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "atletyka",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "jezdziectwo",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "plywanie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "przeszukiwanie",
         "oldValue": 2,
-        "newValue": 1,
-        "action": "assumedBought"
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "wiedza-o-swiecie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "akrobatyka",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "skillRanksAssumedBought",
         "id": "zastraszanie",
         "oldValue": 1,
         "newValue": 1,
-        "action": "assumedBought"
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
       },
       {
         "kind": "legacyAbility",
         "id": "school:prawa_mikstur:specyficzne_wywary",
         "oldValue": "owned",
-        "newValue": null,
-        "action": "keptAsCustomAbility"
+        "newValue": "owned",
+        "action": "keptAsLegacyAbility"
       },
       {
         "kind": "legacyAbility",
         "id": "school:prawa_mikstur:doswiadczenie_polowe",
         "oldValue": "owned",
-        "newValue": null,
-        "action": "keptAsCustomAbility"
+        "newValue": "owned",
+        "action": "keptAsLegacyAbility"
       },
       {
         "kind": "abilityDerived",

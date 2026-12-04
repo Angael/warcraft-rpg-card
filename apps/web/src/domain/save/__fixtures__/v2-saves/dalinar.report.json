@@ -7,66 +7,109 @@
     "action": "keptAsModifier"
   },
   {
+    "kind": "classResourceMaxReplaced",
+    "id": "classResource",
+    "oldValue": 3,
+    "newValue": "wyliczane z zasad",
+    "action": "derived"
+  },
+  {
     "kind": "skillRanksAssumedBought",
     "id": "zastraszanie",
     "oldValue": 3,
-    "newValue": 2,
-    "action": "assumedBought"
+    "newValue": 3,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 3,
+      "levelsBought": 2
+    }
   },
   {
     "kind": "skillRanksAssumedBought",
     "id": "sztuka-przetrwania",
     "oldValue": 2,
-    "newValue": 1,
-    "action": "assumedBought"
+    "newValue": 2,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 2,
+      "levelsBought": 1
+    }
   },
   {
     "kind": "skillRanksAssumedBought",
     "id": "atletyka",
     "oldValue": 3,
-    "newValue": 1,
-    "action": "assumedBought"
+    "newValue": 3,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 3,
+      "levelsBought": 1
+    }
   },
   {
     "kind": "skillRanksAssumedBought",
     "id": "pierwsza-pomoc",
     "oldValue": 2,
     "newValue": 2,
-    "action": "assumedBought"
+    "action": "assumedBought",
+    "detail": {
+      "rank": 2,
+      "levelsBought": 2
+    }
   },
   {
     "kind": "skillRanksAssumedBought",
     "id": "plywanie",
     "oldValue": 2,
     "newValue": 2,
-    "action": "assumedBought"
+    "action": "assumedBought",
+    "detail": {
+      "rank": 2,
+      "levelsBought": 2
+    }
   },
   {
     "kind": "skillRanksAssumedBought",
     "id": "przeszukiwanie",
     "oldValue": 1,
     "newValue": 1,
-    "action": "assumedBought"
+    "action": "assumedBought",
+    "detail": {
+      "rank": 1,
+      "levelsBought": 1
+    }
   },
   {
     "kind": "skillRanksAssumedBought",
     "id": "akrobatyka",
     "oldValue": 2,
     "newValue": 2,
-    "action": "assumedBought"
+    "action": "assumedBought",
+    "detail": {
+      "rank": 2,
+      "levelsBought": 2
+    }
   },
   {
     "kind": "skillRanksAssumedBought",
     "id": "mbb",
     "oldValue": 3,
-    "newValue": 1,
-    "action": "assumedBought"
+    "newValue": 3,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 3,
+      "levelsBought": 1
+    }
   },
   {
     "kind": "skillRanksAssumedBought",
     "id": "targowanie",
     "oldValue": 1,
     "newValue": 1,
-    "action": "assumedBought"
+    "action": "assumedBought",
+    "detail": {
+      "rank": 1,
+      "levelsBought": 1
+    }
   }
 ]
