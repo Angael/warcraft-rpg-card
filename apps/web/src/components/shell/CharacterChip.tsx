@@ -2,15 +2,14 @@ import { analytics } from "@/analytics";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
 import { downloadCharacterJson } from "@/components/characters/characterFile";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
-import { isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
   loadCharacter,
   nameToSlug,
-  useFirestoreCharacterListStore,
-} from "@/store/firestoreCharacterRepository";
-import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
+  useCloudCharacterListStore,
+} from "@/store/cloudCharacterRepository";
+import { setCloudLoadInProgress } from "@/store/persistence/characterSync";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
 /**
@@ -85,9 +84,7 @@ function useCharacterMenu(onNavigate?: () => void) {
   const user = useAuthStore((state) => state.user);
   const signIn = useAuthStore((state) => state.signInWithGoogle);
   const signOut = useAuthStore((state) => state.signOut);
-  const cloudChars = useFirestoreCharacterListStore(
-    (state) => state.characters,
-  );
+  const cloudChars = useCloudCharacterListStore((state) => state.characters);
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
 
   const currentSlug = nameToSlug(name || "unnamed");
@@ -107,16 +104,16 @@ function useCharacterMenu(onNavigate?: () => void) {
   const switchTo = async (meta: CharacterMeta) => {
     if (!user || loadingSlug) return;
     setLoadingSlug(meta.slug);
-    setFirestoreLoadInProgress(true);
+    setCloudLoadInProgress(true);
     try {
-      const raw = await loadCharacter(user.uid, meta.slug);
+      const raw = await loadCharacter(meta.slug);
       if (!raw || !importJSON(JSON.stringify(raw)).success) return;
       analytics.track("character_loaded", { source: "cloud" });
       go("/info");
     } catch {
       // Network failure: stay on the current character; the `/` page shows detailed errors.
     } finally {
-      setFirestoreLoadInProgress(false);
+      setCloudLoadInProgress(false);
       setLoadingSlug(null);
     }
   };
@@ -264,7 +261,7 @@ function OtherCharLabel({ meta }: { meta: CharacterMeta }) {
 export function CharacterSwitcher() {
   const [opened, setOpened] = useState(false);
   const model = useCharacterMenu(() => setOpened(false));
-  const hasAccount = isFirebaseConfigured;
+  const hasAccount = useAuthStore((state) => state.cloudEnabled);
 
   return (
     <Menu
@@ -331,7 +328,7 @@ export function CharacterSwitcher() {
               <>
                 <Menu.Label className={classes.menuAccount}>
                   <GoogleIcon size={12} />
-                  <span>{model.user.email ?? model.user.displayName}</span>
+                  <span>{model.user.email}</span>
                 </Menu.Label>
                 <Menu.Item
                   color="red"

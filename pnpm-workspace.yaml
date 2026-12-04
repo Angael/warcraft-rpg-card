@@ -4,6 +4,4 @@ packages:
 
 onlyBuiltDependencies:
   - '@biomejs/biome'
-  - '@firebase/util'
   - esbuild
-  - protobufjs

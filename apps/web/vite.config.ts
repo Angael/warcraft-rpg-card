@@ -7,6 +7,10 @@ export default defineConfig({
   plugins: [react()],
   // Keep reading .env / .env.local from the repo root (where they lived before the monorepo move).
   envDir: path.resolve(import.meta.dirname, "../.."),
+  // Cloud saves API (apps/api, `pnpm dev:api`); in production the API server also serves this app.
+  server: {
+    proxy: { "/api": { target: "http://localhost:8787", xfwd: true } },
+  },
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
