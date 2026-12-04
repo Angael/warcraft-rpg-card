@@ -43,6 +43,11 @@ const V2_FIELDS = ["character.modifiers", "character.customSkillRanks"];
 // pick, so the "rank before this source" it records is the current one.
 const PREVIOUS_RANKS =
   "character.grantLedger.skillPreviousRanksBySource.wojownik_wojownik_gladiator_1";
+// Snapshot updates (values the old code got wrong; the snapshot was re-recorded):
+// - 2026-12-05 `skills.majsterkowanie.chances`: Majsterkowanie tests AGY only
+//   (handbook p.183 "Majsterkowanie [AGY]", wiki skill:majsterkowanie). The old
+//   reference listed AGY and INT, so the INT chance (Dalinar 22, Sali 35,
+//   Zhaara 44.5) is gone; the AGY chance is unchanged.
 const INTENDED_DIFFERENCES: Record<string, string[]> = {
   dalinar: [RACE_CHOICES, ...V2_FIELDS, PREVIOUS_RANKS],
   sali: [RACE_CHOICES, ...V2_FIELDS],

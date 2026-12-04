@@ -129,7 +129,10 @@ export function AbilityCard({
         style={{ whiteSpace: "pre-wrap" }}
       >
         {ability.description ? (
-          <FormulaText text={ability.description} />
+          <FormulaText
+            text={ability.description}
+            chanceBonuses={derived?.chanceBonuses}
+          />
         ) : (
           "Brak opisu."
         )}

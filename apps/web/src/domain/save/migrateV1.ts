@@ -92,6 +92,24 @@ const sum = (values: readonly number[]) =>
  * The engine inputs a v1 character migrates to, with the report items that
  * explain them (everything except the ability overrides, see migrateV1).
  */
+/**
+ * The v1 destiny maximum is a stored total (3 + ledger grants + what the player typed), so the
+ * hand edit is "stored minus ledger". A grant the ledger lacked but the handbook now gives
+ * ("Szczęście Zabójcy" +1) would count twice: the hand edit shrinks by what grants give above the
+ * ledger, and goes away when nothing is left (Zhaara: v1 max 4 stays 4).
+ */
+const withoutDestinyGrantedNow = (
+  modifiers: EngineModifier[],
+  grantedAboveLedger: number,
+): EngineModifier[] => {
+  if (grantedAboveLedger <= 0) return modifiers;
+  return modifiers.flatMap((modifier) => {
+    if (modifier.id !== "v1:hand-edit:destinyPoints") return [modifier];
+    const amount = modifier.amount - grantedAboveLedger;
+    return amount === 0 ? [] : [{ ...modifier, amount }];
+  });
+};
+
 export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
   const { inputs, unresolved } = inputsFromV1Character(v1);
   const report: MigrationReportItem[] = [];
@@ -107,7 +125,15 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
     });
   }
 
-  const modifiers = inputs.modifiers.map(fromV1Modifier);
+  // What the handbook grants give without any v1 extra.
+  const handbook = derive({ ...inputs, modifiers: [] });
+  const legacy = v1LegacyNumericGrants(v1.grantLedger);
+
+  const modifiers = withoutDestinyGrantedNow(
+    inputs.modifiers.map(fromV1Modifier),
+    handbook.resources.destinyPoints.bonus.total -
+      (legacy.resourceMax.destinyPoints ?? 0),
+  );
   for (const modifier of modifiers) {
     add({
       kind:
@@ -121,9 +147,6 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
     });
   }
 
-  // What the handbook grants give without any v1 extra.
-  const handbook = derive({ ...inputs, modifiers: [] });
-  const legacy = v1LegacyNumericGrants(v1.grantLedger);
   const keep = (
     id: string,
     target: EngineModifier["target"],

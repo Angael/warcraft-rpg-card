@@ -17,7 +17,11 @@ import {
   normalizeHealthCurrentValue,
   normalizeResourceValue,
 } from "@/domain/character/characterValues";
-import { LEGACY_ABILITY_SOURCE, derive } from "@/domain/engine/derive";
+import {
+  type DerivedCharacter,
+  LEGACY_ABILITY_SOURCE,
+  derive,
+} from "@/domain/engine/derive";
 import { inputsFromCharacter } from "@/domain/engine/inputs";
 import type { CharacterAlchemyState } from "@/types/alchemy";
 import {
@@ -258,6 +262,31 @@ const sumModifiers = (
   );
 
 /**
+ * The class resource with a handbook formula (Triumf) lives in the sheet's "other" resource
+ * slot, which v1 players used for it by hand. When that slot is empty or already holds the
+ * class resource (same name), its maximum is the derived one and the current value is clamped.
+ * A slot the player uses for something else ("Ładunki") is left alone.
+ */
+export const classResourceAsOther = (
+  other: Character["resources"]["other"],
+  classResource: DerivedCharacter["resources"]["classResource"],
+): Character["resources"]["other"] => {
+  const { name, max } = classResource;
+  if (!name || max === undefined) return { ...other };
+  const ownName = other.name.trim();
+  if (
+    ownName &&
+    ownName.toLocaleLowerCase("pl-PL") !== name.toLocaleLowerCase("pl-PL")
+  )
+    return { ...other };
+  return {
+    name: ownName || name,
+    max,
+    current: Math.min(Math.max(0, other.current), max),
+  };
+};
+
+/**
  * Fills the derived fields of a character from derive(). The stored fields
  * are caches for components that still read them; nothing reads them back
  * as inputs (domain/engine/inputs.ts › inputsFromCharacter).
@@ -336,6 +365,7 @@ export const fillDerivedFields = (character: Character): Character => {
       normalizeResourceValue(character.resources.destinyPoints),
       res.destinyPoints.max,
     ),
+    other: classResourceAsOther(character.resources.other, res.classResource),
   };
 
   const equipmentArmor = sumModifiers(

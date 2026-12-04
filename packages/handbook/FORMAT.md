@@ -103,12 +103,15 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
     id saved under `<entryId>/<id>` like a choice ("+2 do trzech wybranych Cech" is ids `a`, `b`, `c`).
   - `resourceMax` `{ resource, amount }`: maximum of `health` (Życie), `energy`, `stamina`
     (Kondycja), `preparationPoints` (Punkty Przygotowania) or `classResource` (the class's own
-    resource baseline, "bazowa wartość Triumfu").
-  - `destinyPoints` `{ amount }`: "+1 Punkt Przeznaczenia", "1 dodatkowy Punkt Przeznaczenia".
+    resource baseline, "bazowa wartość Triumfu"). The class resource's own formula ("Triumf",
+    p.255: "1/5 CHA - 2 + 1/10 poziomu") is engine code (`apps/web/src/domain/engine/
+    classResources.ts`), floored once after these bonuses.
+  - `destinyPoints` `{ amount }`: "+1 Punkt Przeznaczenia", "1 dodatkowy Punkt Przeznaczenia",
+    also on an ability ("Szczęście Zabójcy": "Daje dodatkowy Punkt Przeznaczenia").
   - `movement` `{ movement, charge, run }`: "zasięg ruchów +1/+1/+2" (Ruch / Szarża / Bieg).
   - `speed` `{ amount }`: "zwiększa Szybkość o 3".
   - `points` `{ pool, amount }`: PU. `generalPu` ("+1 PU", "Otrzymujesz 2 PU"), `freeBasicPu` (PU for
-    basic skills), `battleSkillPu`, `advancedSkillPu`, `abilityPu`. PU for one book stays in `text`.
+    basic skills; every class page's "+N PU na wybrane umiejętności podstawowe" is one), `battleSkillPu`, `advancedSkillPu`, `abilityPu`. PU for one book stays in `text`.
   - `armor` `{ amount }`: "zwiększa Pancerz o 1".
   Left in `text` on purpose: anything conditional (a form, a stance, armor type worn, "if you
   have X", per item or per ally), level-gated or per-level gains ("na poziomach 5, 10…"), values
@@ -166,6 +169,14 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
 - `schoolLoss` `{ schoolId }`: "traci dostęp do Księgi X" (a class book too). Access and loss
   apply in source order (creation, then path levels and talent tiers by level), so a later
   "przywraca dostęp" wins. "z wyjątkiem „Zabójczej Kombinacji”" stays text.
+- `schoolChance` `{ schoolId, amount }`: "Zwiększa szansę na sukces wszystkich zdolności typu
+  Oręża o 5", "Zdolności tego typu mają +5 szansy na sukces". Standing and unconditional; amounts
+  add up. The sheet adds it to the "Szansa:" line of that book's abilities only (skill and UM
+  values stay unchanged elsewhere) and lists it in the tooltip. Every circle III talent that states
+  it has it (38 talents; not "Tarcza to życie", which states no bonus). Left in text:
+  "Dusza Wojownika" and "Naginanie Woli" (level 10 "instead of a talent" options: TODO(rules), the
+  engine has no such pick), "Znaki na Niebie" (+10 to every ability, not one book: TODO(rules)),
+  conditional ones ("Czysty umysł, brak zmartwień", "Mistrz pojedynków", "Krwawe Ożywienie").
 - `alchemyFreeRecipes` `{ circle, count }`: "2 wybrane mikstury 1-wszego Kręgu". Counts add up.
   Cooking recipes ("przepisy" of Księga Kucharska) are not alchemy and stay text.
 - `modifyAbility` `{ abilityId, ops?, rename?, note? }`: a standing change to one ability.
@@ -173,7 +184,9 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   (turns in the cooldown's unit), `setRange`/`addRange`, `setCastTime`. `rename` is a display name
   ("„Forma Kota” zmienia się w Formę Kobry"); the id and the save keep the ability's id. `note` is
   a verbatim excerpt of the source text that the sheet shows under the ability (decision 6 of
-  #35: descriptions render from data plus these notes, never from rewritten text).
+  #35: descriptions render from data plus these notes, never from rewritten text). A note-only
+  modification is allowed for a change the mechanics have no field for, e.g. a duration ("Trwałe
+  Trucizny": poisons of „Trucizny na Bronie” last an hour instead of a minute).
 - **Op order**: every `set*` op first, in source order (creation, then path level / talent tier
   by level, then pick order), so on a conflict (two sets of one field) the later source wins
   (TODO(rules): no precedence rule in the handbook; this is the literal "now it is X" reading).

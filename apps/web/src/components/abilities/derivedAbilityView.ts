@@ -8,6 +8,7 @@
  */
 import type { DerivedAbility } from "@/domain/engine/derive";
 import { sourceLabel } from "@/domain/engine/fromV1";
+import type { ChanceBonus } from "@/lib/formula";
 import type {
   AbilityMechanics,
   AbilityMechanicsOp,
@@ -137,6 +138,8 @@ export interface DerivedAbilityView {
   modifications: AbilityModificationLine[];
   /** Owned only because v1 had it; no handbook grant gives it (#35 legacy source). */
   legacy: boolean;
+  /** Book-wide chance bonuses for the card's "Szansa:" line, labelled by source. */
+  chanceBonuses: ChanceBonus[];
 }
 
 export const derivedAbilityView = (
@@ -164,5 +167,9 @@ export const derivedAbilityView = (
       unapplied: part.unapplied.map(opText),
     })),
     legacy: ability.legacy,
+    chanceBonuses: ability.chanceBonus.parts.map((part) => ({
+      label: sourceLabel(part.sourceId, modifierLabels),
+      amount: part.amount,
+    })),
   };
 };

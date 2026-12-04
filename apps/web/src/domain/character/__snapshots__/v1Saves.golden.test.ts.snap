@@ -1440,7 +1440,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
       "bonus": 0,
       "chances": [
         31,
-        22,
       ],
       "rank": 0,
     },
@@ -2941,7 +2940,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
       "bonus": 0,
       "chances": [
         30.5,
-        35,
       ],
       "rank": 0,
     },
@@ -4660,7 +4658,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
       "bonus": 10,
       "chances": [
         40,
-        44.5,
       ],
       "rank": 1,
     },

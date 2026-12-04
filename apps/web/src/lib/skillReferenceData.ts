@@ -166,7 +166,8 @@ export const SKILL_REFERENCES: SkillReference[] = [
   {
     key: "majsterkowanie",
     name: "Majsterkowanie",
-    characteristics: ["AGY", "INT"],
+    // p.183 "Majsterkowanie [AGY]" (wiki skill:majsterkowanie): AGY only.
+    characteristics: ["AGY"],
     category: "basic",
     description: GAME_TOOLTIPS.majsterkowanie,
     bonusByRank: [...BASIC_BONUS_BY_RANK],

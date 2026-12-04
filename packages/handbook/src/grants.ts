@@ -6,7 +6,8 @@
  * Use in: the character engine (apps/web/src/domain/engine) and the handbook validator.
  * Keep out: grant kinds without an engine consumer. Skill grants (rank, rank increase, chance),
  * abilities, standing numeric bonuses (characteristics, resource maxima, destiny points, movement,
- * speed, PU pools, armor), unlocks (school access, circles, losses, free alchemy recipes) and
+ * speed, PU pools, armor), unlocks (school access, circles, losses, book-wide ability chance,
+ * free alchemy recipes) and
  * ability modifications exist; an entry's other effects stay in its text, so an empty or partial
  * list is not a claim that nothing else is given.
  *
@@ -34,6 +35,8 @@
  *   its race or origin, never through some other ownership. On a class, path option or talent the
  *   text must name the ability ("Otrzymujesz zdolność „Pocisk Błyskawic”").
  * - Unlocks and ability modifications: see the section below `Grant`.
+ * - `schoolChance`: a standing bonus to the success chance of every ability of one book ("Zwiększa
+ *   szansę na sukces wszystkich zdolności typu Oręża o 5"). Several sources add up.
  */
 import type {
   AbilityMechanics,
@@ -138,6 +141,12 @@ export type Grant =
 //   parser couldn't read (no `mechanics.cost`) is not applied and is reported, never guessed.
 //   Setting a cost resource to 0 removes it. Removal: modifications are rebuilt from the current
 //   choices, so dropping the choice drops its modification; nothing is ever written back.
+//   A note-only `modifyAbility` is allowed: a change the mechanics type has no field for (a
+//   duration: "Trwałe Trucizny") is shown as its verbatim note.
+// - `schoolChance`: "+N to the success chance of every ability of book X", standing and
+//   unconditional only (no "while in a form", no level-gated "instead of a talent" options).
+//   Amounts add up across sources. The sheet adds it to the "Szansa" line of that book's abilities;
+//   skill and UM values stay unchanged everywhere else.
 // ---------------------------------------------------------------------------------------------
 
 /** "zyskujesz dostęp do Księgi Harpunnika", "dostęp do 1-wszego Kręgu Księgi X" → maxCircle 1. */
@@ -168,10 +177,19 @@ export interface AlchemyFreeRecipesGrant {
   count: number;
 }
 
+/** "Zwiększa szansę na sukces wszystkich zdolności typu Oręża o 5" → amount 5. */
+export interface SchoolChanceGrant {
+  kind: "schoolChance";
+  /** Handbook book id (`abilitySchool:<slug>`). */
+  schoolId: string;
+  amount: number;
+}
+
 export type UnlockGrant =
   | SchoolAccessGrant
   | SchoolCircleGrant
   | SchoolLossGrant
+  | SchoolChanceGrant
   | AlchemyFreeRecipesGrant;
 
 /** One change to an ability's `AbilityMechanics` (cost per resource, cooldown, range, cast time). */

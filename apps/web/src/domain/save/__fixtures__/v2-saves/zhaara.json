@@ -531,32 +531,12 @@
     }
   ],
   "scratchNotes": "Szaleństwo: 1",
-  "modifiers": [
-    {
-      "id": "v1:hand-edit:destinyPoints",
-      "target": {
-        "kind": "resourceMax",
-        "resource": "destinyPoints"
-      },
-      "amount": 1,
-      "source": "v1:hand-edit",
-      "label": "Ręczna zmiana",
-      "temporary": false,
-      "freeFromGm": false
-    }
-  ],
+  "modifiers": [],
   "customSkillRanks": {},
   "migration": {
     "from": 1,
     "at": "2026-12-04T00:00:00.000Z",
     "report": [
-      {
-        "kind": "handEdit",
-        "id": "v1:hand-edit:destinyPoints",
-        "oldValue": 1,
-        "newValue": 1,
-        "action": "keptAsModifier"
-      },
       {
         "kind": "skillRanksAssumedBought",
         "id": "kuglarstwo",

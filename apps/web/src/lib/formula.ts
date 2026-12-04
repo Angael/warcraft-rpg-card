@@ -1,5 +1,5 @@
 /**
- * Why: resolve handbook formulas ("4+1/15 SPT", "1d8+1/10 INT") against a character, with a per-term breakdown.
+ * Why: resolve handbook formulas ("4+1/15 SPT", "1d8+1/10 INT") against a character, with a per-term breakdown; ability "Szansa:" lines can take extra chance bonuses (a talent's "+5 to every Oręż ability"), added only there, never to the general UM/skill values.
  * Use in: `components/shared/FormulaText` (the only renderer). Pure — values come from the caller.
  * Keep out: character-store access and React.
  */
@@ -26,7 +26,17 @@ export type FormulaTerm =
       fraction?: { numerator: number; denominator: number };
       /** Contribution after the fraction (floored). */
       value: number;
-    };
+    }
+  /** A named flat bonus added by the caller (ability chance bonuses). */
+  | { kind: "bonus"; sign: 1 | -1; label: string; value: number }
+  /** A base the parser can't evaluate ("Ukrycie + 10"), kept verbatim. */
+  | { kind: "raw"; sign: 1; text: string };
+
+/** A flat bonus to an ability's success chance, with what gives it (for the tooltip). */
+export interface ChanceBonus {
+  label: string;
+  amount: number;
+}
 
 export type FormulaSegment =
   | { type: "text"; text: string }
@@ -131,12 +141,93 @@ function evalChain(
   return { type: "formula", text: raw.trim(), result, terms };
 }
 
-/** Splits text into plain runs and resolved formulas. `standalone`: the text is a whole stat value. */
+/** "Szansa: UM + 10" line of an ability description; "pewne"/"pewna" (certain) takes no bonus. */
+const CHANCE_LINE = /^([ \t]*Szansa[ \t]*:[ \t]*)(.+)$/gmu;
+const CERTAIN = /^pewn/i;
+
+const signedNumber = (n: number) => (n < 0 ? ` - ${-n}` : ` + ${n}`);
+
+/**
+ * The chance value with the bonuses added: the leading formula chain resolved when possible
+ * ("UM + 10" → number), else the raw text plus the bonuses ("Ukrycie + 10" → "Ukrycie + 10 + 5").
+ * Returns the formula segment and the rest of the line (a trailing remark stays text).
+ */
+function chanceSegment(
+  value: string,
+  values: FormulaValues,
+  bonuses: readonly ChanceBonus[],
+): { segment: Extract<FormulaSegment, { type: "formula" }>; rest: string } {
+  const normalized = value.replace(/[–—]/g, "-");
+  const bonusTerms: FormulaTerm[] = bonuses.map((bonus) => ({
+    kind: "bonus",
+    sign: bonus.amount < 0 ? -1 : 1,
+    label: bonus.label,
+    value: Math.abs(bonus.amount),
+  }));
+  const bonusTotal = bonuses.reduce((sum, bonus) => sum + bonus.amount, 0);
+  // CHAIN is global and shared with matchAll (which copies lastIndex): reset after use.
+  CHAIN.lastIndex = 0;
+  const lead = CHAIN.exec(normalized);
+  CHAIN.lastIndex = 0;
+  if (lead && lead.index === 0) {
+    const resolved = evalChain(lead[0], values, true);
+    if (
+      resolved?.type === "formula" &&
+      !resolved.terms.some((term) => term.kind === "dice")
+    ) {
+      const total = round1(Number(resolved.result) + bonusTotal);
+      return {
+        segment: {
+          type: "formula",
+          text: value.slice(0, lead[0].length).trim(),
+          result: String(total),
+          terms: [...resolved.terms, ...bonusTerms],
+        },
+        rest: value.slice(lead[0].length),
+      };
+    }
+  }
+  const raw = value.trim();
+  return {
+    segment: {
+      type: "formula",
+      text: raw,
+      result: `${raw}${signedNumber(bonusTotal)}`,
+      terms: [{ kind: "raw", sign: 1, text: raw }, ...bonusTerms],
+    },
+    rest: "",
+  };
+}
+
+/**
+ * Splits text into plain runs and resolved formulas. `standalone`: the text is a whole stat value.
+ * `chanceBonuses`: added to every "Szansa:" line (an ability card's success chance).
+ */
 export function resolveFormulas(
   text: string,
   values: FormulaValues,
   standalone = false,
+  chanceBonuses: readonly ChanceBonus[] = [],
 ): FormulaSegment[] {
+  const bonuses = chanceBonuses.filter((bonus) => bonus.amount !== 0);
+  if (bonuses.length) {
+    const out: FormulaSegment[] = [];
+    let pos = 0;
+    for (const m of text.matchAll(CHANCE_LINE)) {
+      const value = m[2]!;
+      if (CERTAIN.test(value.trim())) continue;
+      const start = m.index + m[1]!.length;
+      out.push(...resolveFormulas(text.slice(pos, start), values, standalone));
+      const { segment, rest } = chanceSegment(value, values, bonuses);
+      out.push(segment);
+      if (rest) out.push(...resolveFormulas(rest, values));
+      pos = start + value.length;
+    }
+    if (pos > 0) {
+      out.push(...resolveFormulas(text.slice(pos), values, standalone));
+      return out.filter((seg) => seg.type !== "text" || seg.text.length > 0);
+    }
+  }
   const out: FormulaSegment[] = [];
   let pos = 0;
   for (const m of text.matchAll(CHAIN)) {

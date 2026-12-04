@@ -64,7 +64,9 @@ describe("talentDecisions", () => {
     );
 
     expect(applied.skillChanceBonusesByKey.spostrzegawczosc).toBe(5);
-    expect(applied.talentPointBonuses.freeBasicPu).toBe(4);
+    // Łotr's class "+5 PU na wybrane umiejętności podstawowe" is a handbook
+    // grant now (#35 audit), so the cached pool is 5 (class) + 4 (talent).
+    expect(applied.talentPointBonuses.freeBasicPu).toBe(9);
     expect(applied.talentDecisionHistory).toHaveLength(1);
     expect(
       applied.abilities.abilities.some(
@@ -86,7 +88,7 @@ describe("talentDecisions", () => {
       "treningi_sprawnosciowe",
     );
     expect(replaced.skillChanceBonusesByKey.spostrzegawczosc).toBeUndefined();
-    expect(replaced.talentPointBonuses.freeBasicPu).toBe(0);
+    expect(replaced.talentPointBonuses.freeBasicPu).toBe(5); // class only
     expect(healthGain(replaced)).toBe(2);
     expect(replaced.resources.maxStaminaBonus).toBe(1);
     expect(replaced.skills.atletyka?.rank).toBe(1);

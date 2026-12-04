@@ -162,6 +162,21 @@ const opIssues = (op: unknown, text: string): string[] => {
   }
 };
 
+/**
+ * One sentence speaks of the success chance ("szansę na sukces", "szansy na sukces") and states
+ * `amount` as a whole number ("o 5", "o +5", "+ 5 bonusu", "+5 szansy").
+ */
+export const chanceClauseStates = (text: string, amount: number): boolean =>
+  text
+    .split(/[.;\n]/)
+    .some(
+      (clause) =>
+        /szans/i.test(clause) &&
+        new RegExp(`(^|[^0-9/])\\+?\\s?${amount}(?![0-9%/]|[.,][0-9])`).test(
+          clause,
+        ),
+    );
+
 const normalizeQuotes = (s: string) =>
   s.replace(/[„”“"]/g, '"').replace(/\s+/g, " ");
 
@@ -211,6 +226,26 @@ export const unlockGrantIssues = (
     }
     return issues;
   }
+  if (kind === "schoolChance") {
+    const book = byId.get(String(grant.schoolId));
+    if (book?.kind !== "abilitySchool")
+      return [`schoolChance: unknown book ${String(grant.schoolId)}`];
+    const amount = grant.amount;
+    if (
+      !Number.isInteger(amount) ||
+      (amount as number) <= 0 ||
+      (amount as number) > 50
+    )
+      return [`schoolChance ${book.id}: amount must be 1..50`];
+    const issues: string[] = [];
+    if (!namesBook(entry, book, byId))
+      issues.push(`schoolChance ${book.id}: text does not name the book`);
+    if (!chanceClauseStates(text, amount as number))
+      issues.push(
+        `schoolChance ${book.id}: no clause speaks of success chance with +${String(amount)}`,
+      );
+    return issues;
+  }
   if (kind === "alchemyFreeRecipes") {
     const { circle, count } = grant;
     if (typeof circle !== "number" || !(circle in CIRCLE_WORDS))
@@ -241,8 +276,12 @@ export const unlockGrantIssues = (
     const issues: string[] = [];
     if (!namesAll(entry, ability.name))
       issues.push(`${at}: text does not name "${ability.name}"`);
-    if (grant.ops === undefined && grant.rename === undefined)
-      issues.push(`${at}: needs ops or a rename`);
+    if (
+      grant.ops === undefined &&
+      grant.rename === undefined &&
+      grant.note === undefined
+    )
+      issues.push(`${at}: needs ops, a rename or a note`);
     if (grant.ops !== undefined) {
       if (!Array.isArray(grant.ops) || grant.ops.length === 0)
         issues.push(`${at}: ops must be a non-empty array`);

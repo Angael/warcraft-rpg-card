@@ -1,5 +1,5 @@
 /**
- * Why: compute PU spending summaries and detailed allocation breakdowns.
+ * Why: compute PU spending summaries and detailed allocation breakdowns; the basic pool is level PU plus handbook `freeBasicPu` grants (the class "+N PU na wybrane umiejętności podstawowe" included) plus duplicate refunds.
  * Use in: skill point and progression summary UI.
  * Keep out: component rendering and store mutation logic.
  */
@@ -10,7 +10,6 @@ import {
   calculateAlchemyRecipePuSpending,
 } from "@/lib/alchemy/freeRecipes";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
-import { getClassStartingData } from "@/lib/classStartingData";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { calculateStartingDuplicateRefundPU } from "@/lib/startingDuplicateRefunds";
 import type { Character } from "@/types/character";
@@ -154,12 +153,11 @@ export const calculateComputedPUSpending = (
   );
 
   const derivedPoints = deriveFromV1(character).points;
-  const classFreeBasicPU =
-    getClassStartingData(character.classId)?.freePUBasic ?? 0;
+  // The class's "+N PU na wybrane umiejętności podstawowe" is a handbook
+  // `freeBasicPu` grant on the class entry, already in derivedPoints.
   const totalBasicPU = calculateTotalBasicPU(
     character.experience.level,
-    classFreeBasicPU +
-      derivedPoints.freeBasicPu.total +
+    derivedPoints.freeBasicPu.total +
       calculateStartingDuplicateRefundPU(character).basic,
   );
   const alchemyRecipeSpending = calculateAlchemyRecipePuSpending(character);
@@ -232,9 +230,7 @@ export const calculatePuPools = (
     grantedGeneralPU;
   const basicTotal = calculateTotalBasicPU(
     character.experience.level,
-    (getClassStartingData(character.classId)?.freePUBasic ?? 0) +
-      derivedPoints.freeBasicPu.total +
-      duplicateRefund.basic,
+    derivedPoints.freeBasicPu.total + duplicateRefund.basic,
   );
   return {
     general: {

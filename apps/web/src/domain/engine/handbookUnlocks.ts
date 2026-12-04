@@ -2,7 +2,8 @@
  * Why: unlocks and ability modifications rebuilt from choices (#35 "Grants rebuilt from choices",
  * unlocks area). From the grants the character's choices reach (./handbookGrants.ts
  * `walkGrants`), works out the abilities they give, book access, losses and circle III, free
- * alchemy recipe slots, and each owned ability's effective mechanics (handbook
+ * alchemy recipe slots, book-wide ability chance bonuses (`schoolChance`), and each owned
+ * ability's effective mechanics (handbook
  * `effectiveMechanics()` via @wrpg/handbook/abilities.json, plus `modifyAbility` ops), all with
  * the source of every part. Semantics: packages/handbook/FORMAT.md › Grants.
  * Use in: derive.ts. Keep out: v1 ids and v1 rule data (derive.ts maps ids for the sheet), UI.
@@ -58,6 +59,8 @@ export interface HandbookUnlocks {
   schoolLosses: Record<string, string[]>;
   /** Circle III grants: handbook book id → sources (amount 3). */
   schoolCircles: Record<string, SourcePart[]>;
+  /** Book-wide ability chance bonuses (`schoolChance`): handbook book id → parts (they add up). */
+  schoolChances: Record<string, SourcePart[]>;
   /** Free alchemy recipes per circle ("0".."3"). */
   alchemyFreeRecipes: Record<string, SourcePart[]>;
   /** `modifyAbility` grants per target handbook ability id, in apply order. */
@@ -95,6 +98,7 @@ export const collectUnlocks = (
     schoolAccess: {},
     schoolLosses: {},
     schoolCircles: {},
+    schoolChances: {},
     alchemyFreeRecipes: {},
     modifications: {},
   };
@@ -127,6 +131,12 @@ export const collectUnlocks = (
         listAt(result.schoolCircles, grant.schoolId).push({
           sourceId,
           amount: grant.circle,
+        });
+        break;
+      case "schoolChance":
+        listAt(result.schoolChances, grant.schoolId).push({
+          sourceId,
+          amount: grant.amount,
         });
         break;
       case "alchemyFreeRecipes":
@@ -195,6 +205,15 @@ const applyOp = (
       mechanics.castTime = { ...op.castTime };
       return true;
   }
+};
+
+/**
+ * Handbook book of a handbook ability id ("ability:orez:heroiczny_cios" → "abilitySchool:orez").
+ * Undefined for non-ability ids (talents, path options).
+ */
+export const handbookSchoolOf = (handbookId: string): string | undefined => {
+  const [kind, school] = handbookId.split(":");
+  return kind === "ability" && school ? `abilitySchool:${school}` : undefined;
 };
 
 export interface EffectiveAbility {

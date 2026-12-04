@@ -231,3 +231,58 @@ test("ability grants on a path option must name the ability; choices may hold un
     /unknown book/,
   );
 });
+
+test("a school chance bonus must name the book and state the amount next to the chance", () => {
+  const chance = (amount: number) => ({
+    kind: "schoolChance",
+    schoolId: "abilitySchool:rownowaga",
+    amount,
+  });
+  const guardian = talent(
+    "Zwiększa szansę na sukces wszystkich zdolności typu Równowagi o 5.",
+  );
+  assert.deepEqual(check(guardian, [chance(5)]), []);
+  assert.match(check(guardian, [chance(10)])[0]!, /success chance with \+10/);
+  // "tego typu" after the book is named earlier in the text.
+  assert.deepEqual(
+    check(
+      talent(
+        "Mistrz zdolności typu Równowaga. Zwiększa szansę na sukces umiejętności tego typu o +5.",
+      ),
+      [chance(5)],
+    ),
+    [],
+  );
+  assert.match(
+    check(talent("Zwiększa szansę na sukces wszystkich zdolności o 5."), [
+      chance(5),
+    ])[0]!,
+    /does not name the book/,
+  );
+  assert.match(
+    check(guardian, [{ ...chance(5), schoolId: "abilitySchool:nope" }])[0]!,
+    /unknown book/,
+  );
+});
+
+test("a modification may be a note only (a duration the mechanics have no field for)", () => {
+  const lasting = option(
+    "trucizny wyprodukowane przez „Orzeźwienie” utrzymują się przez godzinę.",
+  );
+  const note = (text: string) => ({
+    kind: "modifyAbility",
+    abilityId: "ability:odnowienie:orzezwienie",
+    note: text,
+  });
+  assert.deepEqual(check(lasting, [note("utrzymują się przez godzinę")]), []);
+  assert.match(
+    check(lasting, [note("utrzymują się przez dzień")])[0]!,
+    /not verbatim/,
+  );
+  assert.match(
+    check(lasting, [
+      { kind: "modifyAbility", abilityId: "ability:odnowienie:orzezwienie" },
+    ])[0]!,
+    /needs ops, a rename or a note/,
+  );
+});

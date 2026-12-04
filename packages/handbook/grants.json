@@ -232,6 +232,13 @@
         ]
       }
     ],
+    "ability:protekcja:ulepszony_stan_obronny": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 10
+      }
+    ],
     "ability:smoczy_sluzebnicy_drakonidzi:smocze_luski": [
       {
         "kind": "characteristic",
@@ -283,6 +290,12 @@
         "kind": "skillRankIncrease",
         "skillId": "skill:sztuka_magiczna",
         "levels": 1
+      }
+    ],
+    "ability:zabojstwo:szczescie_zabojcy": [
+      {
+        "kind": "destinyPoints",
+        "amount": 1
       }
     ],
     "class:czarnoksieznik": [
@@ -380,6 +393,11 @@
             ]
           }
         ]
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 3
       }
     ],
     "class:druid": [
@@ -441,6 +459,11 @@
       {
         "kind": "ability",
         "abilityId": "ability:odnowienie:orzezwienie"
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 3
       }
     ],
     "class:kaplan": [
@@ -511,6 +534,11 @@
       {
         "kind": "ability",
         "abilityId": "ability:dyscyplina:slowo_mocy_tarcza"
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 3
       }
     ],
     "class:lotr": [
@@ -599,6 +627,11 @@
             ]
           }
         ]
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 5
       }
     ],
     "class:lowca": [
@@ -700,6 +733,11 @@
       {
         "kind": "ability",
         "abilityId": "ability:wladza_nad_zwierzetami:zwierzecy_towarzysz"
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 2
       }
     ],
     "class:mag": [
@@ -775,6 +813,11 @@
       {
         "kind": "ability",
         "abilityId": "ability:ksiega_mocy_tajemnych:blysk"
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 2
       }
     ],
     "class:majster": [
@@ -849,6 +892,11 @@
             ]
           }
         ]
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 3
       }
     ],
     "class:mnich": [
@@ -939,6 +987,11 @@
             ]
           }
         ]
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 2
       }
     ],
     "class:paladyn": [
@@ -1041,6 +1094,11 @@
             ]
           }
         ]
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 3
       }
     ],
     "class:szaman": [
@@ -1106,6 +1164,11 @@
       {
         "kind": "ability",
         "abilityId": "ability:harmonia_zywiolow:moc_duchow"
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 3
       }
     ],
     "class:wojownik": [
@@ -1186,6 +1249,11 @@
       {
         "kind": "ability",
         "abilityId": "ability:orez:triumf"
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 3
       }
     ],
     "origin:aqir:mantydzi": [
@@ -3865,6 +3933,13 @@
       {
         "kind": "ability",
         "abilityId": "ability:ksiega_tajemnic_alchemicznych:herbalizm"
+      }
+    ],
+    "pathOption:lotr:truciciel:1:trwale_trucizny": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:zabojstwo:trucizny_na_bronie",
+        "note": "trucizny wyprodukowane przez „Trucizny na Bronie” nie przestają działać już po okresie 1 minuty, a zamiast tego utrzymują się przez godzinę – limit ataków/strzałów nie zmienia się."
       }
     ],
     "pathOption:lotr:truciciel:4:2_wybrane_mikstury_pierwszego_poziomu": [
@@ -8104,6 +8179,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:cierpienie",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:cierpienie",
+        "amount": 5
       }
     ],
     "talent:czarnoksieznik:10:mistrzostwo_demonologii": [
@@ -8111,6 +8191,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:demonologia",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:demonologia",
+        "amount": 5
       }
     ],
     "talent:czarnoksieznik:10:mistrzostwo_zniszczenia": [
@@ -8118,6 +8203,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:zniszczenie",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:zniszczenie",
+        "amount": 5
       }
     ],
     "talent:czarnoksieznik:25:demoniczne_wywyzszenie": [
@@ -8139,6 +8229,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:dzikosc",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:dzikosc",
+        "amount": 5
       }
     ],
     "talent:druid:10:straznik_rownowagi": [
@@ -8146,6 +8241,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:rownowaga",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:rownowaga",
+        "amount": 5
       }
     ],
     "talent:druid:10:wielki_uzdrowiciel": [
@@ -8153,6 +8253,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:odnowienie",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:odnowienie",
+        "amount": 5
       }
     ],
     "talent:druid:5:symbioza": [
@@ -8197,6 +8302,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:wielka_ksiega_grzybow",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:wielka_ksiega_grzybow",
+        "amount": 5
       }
     ],
     "talent:druid:grzybomanta:5:szlachetny_jak_borowik": [
@@ -8211,6 +8321,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:cien",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:cien",
+        "amount": 5
       }
     ],
     "talent:kaplan:10:sluzba_dyscyplinarna": [
@@ -8218,6 +8333,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:dyscyplina",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:dyscyplina",
+        "amount": 5
       }
     ],
     "talent:kaplan:10:zawierzenie_swiatlu": [
@@ -8225,6 +8345,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:swiatlo_kaplana",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:swiatlo_kaplana",
+        "amount": 5
       }
     ],
     "talent:kaplan:15:pospiech_ku_dobremu": [
@@ -8259,6 +8384,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:ksiega_krwi",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:ksiega_krwi",
+        "amount": 5
       }
     ],
     "talent:krwowego_kultysty:20:krwawy_wiatr": [
@@ -8279,6 +8409,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:zabojstwo",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:zabojstwo",
+        "amount": 5
       }
     ],
     "talent:lotr:10:najwiekszy_szermierz_na_calym_azeroth": [
@@ -8286,6 +8421,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:walka",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:walka",
+        "amount": 5
       }
     ],
     "talent:lotr:10:zabojca_cieni": [
@@ -8293,6 +8433,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:mistrzostwo_cieni",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:mistrzostwo_cieni",
+        "amount": 5
       }
     ],
     "talent:lotr:15:mistrz_zasadzki": [
@@ -8374,6 +8519,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:przetrwanie",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:przetrwanie",
+        "amount": 5
       }
     ],
     "talent:lowca:10:strzelec_wyborowy": [
@@ -8381,6 +8531,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:strzelectwo",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:strzelectwo",
+        "amount": 5
       }
     ],
     "talent:lowca:10:wladca_bestii": [
@@ -8388,6 +8543,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:wladza_nad_zwierzetami",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:wladza_nad_zwierzetami",
+        "amount": 5
       }
     ],
     "talent:lowca_demonow:10:postrach_wirujacej_otchlani": [
@@ -8395,6 +8555,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:ksiega_magii_chaosu",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:ksiega_magii_chaosu",
+        "amount": 5
       }
     ],
     "talent:lowca_demonow:5:demoniczna_wytrzymalosc": [
@@ -8413,6 +8578,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:ksiega_mrozu",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:ksiega_mrozu",
+        "amount": 5
       }
     ],
     "talent:mag:10:specjalizacja_w_magii_ognia": [
@@ -8420,6 +8590,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:ksiega_ognia",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:ksiega_ognia",
+        "amount": 5
       }
     ],
     "talent:mag:10:specjalizacja_w_magii_tajemnej": [
@@ -8427,6 +8602,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
+        "amount": 5
       }
     ],
     "talent:mag:5:tajemny_intelekt": [
@@ -8446,6 +8626,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:fortyfikacja",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:fortyfikacja",
+        "amount": 5
       }
     ],
     "talent:majster:10:specjalizacja_rozbiorka": [
@@ -8453,6 +8638,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:rozbiorka",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:rozbiorka",
+        "amount": 5
       }
     ],
     "talent:majster:10:specjalizacja_wsparcie": [
@@ -8460,6 +8650,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:wsparcie",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:wsparcie",
+        "amount": 5
       }
     ],
     "talent:majster:5:fachowiec": [
@@ -8481,6 +8676,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:tkanie_mgiel",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:tkanie_mgiel",
+        "amount": 5
       }
     ],
     "talent:mnich:10:wiatr_jak_podloga": [
@@ -8488,6 +8688,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:chodzacy_po_wietrze",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:chodzacy_po_wietrze",
+        "amount": 5
       }
     ],
     "talent:mnich:10:zawodowy_alkoholik": [
@@ -8495,6 +8700,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:gorzelnik",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:gorzelnik",
+        "amount": 5
       }
     ],
     "talent:mnich:20:torpeda": [
@@ -8554,6 +8764,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:ochrona",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:ochrona",
+        "amount": 5
       }
     ],
     "talent:paladyn:10:cel_zycia_pomsta": [
@@ -8561,6 +8776,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:pomsta",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:pomsta",
+        "amount": 5
       }
     ],
     "talent:paladyn:10:cel_zycia_swiatlo": [
@@ -8568,6 +8788,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:swiatlo",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:swiatlo",
+        "amount": 5
       }
     ],
     "talent:paladyn:10:tarcza_to_zycie": [
@@ -8620,6 +8845,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:czarna_ksiega_smierci",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:czarna_ksiega_smierci",
+        "amount": 5
       }
     ],
     "talent:rycerz_smierci:20:desakracja": [
@@ -8640,6 +8870,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:ogien",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:ogien",
+        "amount": 5
       }
     ],
     "talent:szaman:10:mistrzostwo_zywiolow_powietrze": [
@@ -8647,6 +8882,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:powietrze",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:powietrze",
+        "amount": 5
       }
     ],
     "talent:szaman:10:mistrzostwo_zywiolow_woda": [
@@ -8654,6 +8894,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:woda",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:woda",
+        "amount": 5
       }
     ],
     "talent:szaman:10:mistrzostwo_zywiolow_ziemia": [
@@ -8661,6 +8906,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:ziemia",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:ziemia",
+        "amount": 5
       }
     ],
     "talent:szaman:15:opt_4": [
@@ -8718,6 +8968,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:furia",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:furia",
+        "amount": 5
       }
     ],
     "talent:wojownik:10:specjalizacja_orez": [
@@ -8725,6 +8980,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:orez",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:orez",
+        "amount": 5
       }
     ],
     "talent:wojownik:10:specjalizacja_protekcja": [
@@ -8732,6 +8992,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:protekcja",
         "circle": 3
+      },
+      {
+        "kind": "schoolChance",
+        "schoolId": "abilitySchool:protekcja",
+        "amount": 5
       }
     ],
     "talent:wojownik:5:krzykacz": [

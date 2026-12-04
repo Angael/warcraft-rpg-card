@@ -21,6 +21,7 @@ const meta = {
     },
     derived: {
       legacy: false,
+      chanceBonuses: [],
       chips: [
         { key: "cost", label: "Koszt", value: "brak" },
         { key: "castTime", label: "Rzucanie", value: "darmowe" },
@@ -61,6 +62,7 @@ export const Renamed: Story = {
     },
     derived: {
       legacy: false,
+      chanceBonuses: [],
       rename: "Forma Kobry",
       chips: [],
       modifications: [
@@ -84,7 +86,12 @@ export const Legacy: Story = {
       description: "Pasywna zdolność alchemiczna.",
       isPassive: true,
     },
-    derived: { legacy: true, chips: [], modifications: [] },
+    derived: {
+      legacy: true,
+      chanceBonuses: [],
+      chips: [],
+      modifications: [],
+    },
   },
 };
 export const Battle: Story = { args: { variant: "battle" } };

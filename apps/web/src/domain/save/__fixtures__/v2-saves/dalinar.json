@@ -355,8 +355,8 @@
     "energyName": "Gniew",
     "other": {
       "name": "Triumf",
-      "current": 0,
-      "max": 3
+      "max": 4,
+      "current": 0
     }
   },
   "combat": {

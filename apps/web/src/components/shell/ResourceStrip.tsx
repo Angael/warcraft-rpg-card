@@ -6,6 +6,7 @@
  * Keep out: editing controls (they live in SidebarResourcesPanel inside the sheet).
  */
 import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
+import { classResourceAsOther } from "@/domain/save/saveV2";
 import { useCharacterStore } from "@/store/characterStore";
 import { useUiStore } from "@/store/uiStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -64,7 +65,12 @@ export function ResourceStrip() {
   const inBattle = location.pathname === TAB_TO_PATH.battle;
 
   const derived = useDerivedCharacter();
-  const { energyName, other } = resources;
+  const { energyName } = resources;
+  // The class resource (Triumf) takes its maximum from the engine and clamps the current value.
+  const other = classResourceAsOther(
+    resources.other,
+    derived.resources.classResource,
+  );
   // Maxima come from the engine (#35); the save keeps only current values here.
   const health = { ...resources.health, max: derived.resources.health.max };
   const energy = { ...resources.energy, max: derived.resources.energy.max };

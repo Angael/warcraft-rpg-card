@@ -1,12 +1,5 @@
 [
   {
-    "kind": "handEdit",
-    "id": "v1:hand-edit:destinyPoints",
-    "oldValue": 1,
-    "newValue": 1,
-    "action": "keptAsModifier"
-  },
-  {
     "kind": "skillRanksAssumedBought",
     "id": "kuglarstwo",
     "oldValue": 2,

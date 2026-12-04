@@ -1,4 +1,5 @@
 import { adjustManualModifier } from "@/domain/character/mutations";
+import { classResourceAsOther } from "@/domain/save/saveV2";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
@@ -100,7 +101,17 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   // Maxima come from the engine (#35): grants from the handbook plus hand
   // edits. The stored max fields are v1's and only hold the hand-edit part.
   const derived = useDerivedCharacter();
-  const { energyName, other } = character.resources;
+  const { energyName } = character.resources;
+  // The class resource (Triumf) takes its maximum from the engine (#35): not editable here.
+  const other = classResourceAsOther(
+    character.resources.other,
+    derived.resources.classResource,
+  );
+  const otherIsClassResource =
+    derived.resources.classResource.max !== undefined &&
+    other.max === derived.resources.classResource.max &&
+    other.name.toLocaleLowerCase("pl-PL") ===
+      (derived.resources.classResource.name ?? "").toLocaleLowerCase("pl-PL");
   const health = {
     ...character.resources.health,
     max: derived.resources.health.max,
@@ -509,9 +520,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             </Grid.Col>
             <Grid.Col span={4}>
               <NumberInput
-                label="Maks"
+                label={otherIsClassResource ? "Maks (z zasad)" : "Maks"}
                 min={0}
-                disabled={!draftOtherEnabled}
+                disabled={!draftOtherEnabled || otherIsClassResource}
                 value={draftOtherMax}
                 onChange={(value) => setDraftOtherMax(Number(value) || 0)}
               />
