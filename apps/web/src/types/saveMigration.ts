@@ -14,7 +14,9 @@ export type MigrationReportKind =
   | "handEdit"
   /** A characteristic equipment/temporary value: kept as a modifier. */
   | "equipment"
-  /** A hand-edited ability text/value: dropped because the engine now derives it. */
+  /** A v1 class resource maximum the engine now derives from the rules (Wojownik Triumf). */
+  | "classResourceMaxReplaced"
+  /** A hand-edited ability value equal to what the engine derives: dropped (never player prose). */
   | "abilityDerived"
   /** A hand-edited ability text/value the engine doesn't derive: kept as the player's override. */
   | "abilityOverride"
@@ -33,7 +35,18 @@ export type MigrationAction =
   | "keptAsOverride"
   | "derived"
   | "assumedBought"
+  | "keptAsLegacyAbility"
   | "flagged";
+
+/** Named facts a report row shows (instead of reading old → new). */
+export interface MigrationReportDetail {
+  /** Skill rank, unchanged by the migration. */
+  rank?: number;
+  /** Skill levels the migrator assumed were bought with PU. */
+  levelsBought?: number;
+  /** The resource maximum after migration, modifiers included. */
+  effectiveMax?: number;
+}
 
 export interface MigrationReportItem {
   kind: MigrationReportKind;
@@ -44,6 +57,7 @@ export interface MigrationReportItem {
   /** The v2 value (modifier amount, derived value…). */
   newValue: number | string | null;
   action: MigrationAction;
+  detail?: MigrationReportDetail;
 }
 
 export interface SaveMigrationInfo {

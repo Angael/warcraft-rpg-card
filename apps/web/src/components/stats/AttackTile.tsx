@@ -274,11 +274,6 @@ export function AttackTile() {
                       "-10 za improwizowaną broń",
                     ),
                   },
-                  {
-                    label: "W zwarciu",
-                    value: "-20",
-                    tooltip: GAME_TOOLTIPS.karaZaStrzalWZwarciu,
-                  },
                   { label: "Kara improw.", value: "-10 traf." },
                 ],
               },

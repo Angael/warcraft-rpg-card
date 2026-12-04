@@ -46,16 +46,10 @@ const ALLOWLIST: Record<keyof typeof SAVES, Record<string, string>> = {
   dalinar: {},
   sali: {
     // Her hat: v1 `INT.temporary: 7` becomes an equipment modifier; the INT
-    // total is unchanged, only the ability text below differs.
-    // "Forma Kobry" (`forma_kota` renamed by her path) and `orzezwienie`
-    // (Symbiosis cost/cooldown) are derived from her path decisions; their
-    // hand-edited name/description are dropped (kept in the v1 backup).
+    // total is unchanged. Her hand-edited "Forma Kobry" and `orzezwienie`
+    // descriptions are kept as her overrides (equal to v1).
     "abilities.school:dzikosc:forma_kota.name":
-      "derived from the path decision (Forma Kobry), was a hand edit",
-    "abilities.school:dzikosc:forma_kota.description":
-      "derived from the handbook plus path notes, was a hand edit",
-    "abilities.school:odnowienie:orzezwienie.description":
-      "derived from the handbook plus Symbiosis, was a hand edit",
+      "the stored name equalled the engine's rename (Forma Kobry, her path) and is derived; the sheet shows the rename, this catalog view does not",
   },
   zhaara: {},
 };
@@ -231,6 +225,20 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       await expect(
         `${JSON.stringify(saveV2.migration?.report, null, 2)}\n`,
       ).toMatchFileSnapshot(`./__fixtures__/v2-saves/${name}.report.json`);
+    });
+
+    it(`lists ${name}'s abilities in the v1 order after migration`, () => {
+      const v1 = parseV1Character(structuredClone(save));
+      if (!v1) throw new Error("save did not parse");
+      const ids = (character: Character) =>
+        character.abilities.abilities.map((ability) => ability.abilityId);
+      const v1Ids = ids(v1);
+      const migrated = ids(migrate(save));
+      // v1 entries first, in v1 order; abilities the v1 list lacked after.
+      expect(migrated.slice(0, v1Ids.length)).toEqual(v1Ids);
+      // And again after a save → hydrate round trip.
+      const reloaded = ids(characterFromSave(toSaveV2(migrate(save))));
+      expect(reloaded).toEqual(migrated);
     });
 
     it(`round-trips ${name}: save → hydrate → save is identical`, () => {

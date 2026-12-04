@@ -13,6 +13,8 @@ interface AbilityCardProps {
   ability: ResolvedAbility;
   /** Engine view (#35); absent for custom abilities. */
   derived?: DerivedAbilityView;
+  /** The description is the player's own text, replacing the rule text. */
+  playerDescription?: boolean;
   isModifiedOrCustom?: boolean;
   customTooltipLabel?: string;
   onEdit?: (index: number) => void;
@@ -24,6 +26,7 @@ export function AbilityCard({
   abilityIndex,
   ability,
   derived,
+  playerDescription = false,
   isModifiedOrCustom = false,
   customTooltipLabel = "Zdolność niestandardowa",
   onEdit,
@@ -90,6 +93,13 @@ export function AbilityCard({
               <Tooltip label="Zdolność z dawnego zapisu: podręcznik jej nie przyznaje, a nie została wykupiona.">
                 <Badge variant="outline" tone="warning" size="sm">
                   Dawna
+                </Badge>
+              </Tooltip>
+            ) : null}
+            {playerDescription ? (
+              <Tooltip label="Opis wpisany przez gracza zastępuje tekst z zasad. Koszt, czas odnowienia i uwagi poniżej są wyliczane z zasad.">
+                <Badge variant="outline" tone="info" size="sm">
+                  Własny opis
                 </Badge>
               </Tooltip>
             ) : null}
