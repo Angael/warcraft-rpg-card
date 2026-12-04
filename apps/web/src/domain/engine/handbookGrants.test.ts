@@ -178,6 +178,8 @@ const KNOWN_DIFFERENCES = [
   "race:centaury przeszukiwanie: v1 -, handbook 1",
   "race:gnolle przeszukiwanie: v1 -, handbook 1",
   "origin:vrykule__vrykule_ymirjar wytrzymalosc: v1 -, handbook 1",
+  // "Mistrzowie Przetrwania" (Vulpera race block, "BONUSY RASOWE", p. 49).
+  "race:vulpera sztuka-przetrwania: v1 -, handbook 3",
   // v1 put Grummle's Targowanie (1) on the race and has no Atletyka (1).
   "race:grummle atletyka: v1 -, handbook 1",
   // Race and origin grants of 10.1.0 that v1 rule data lacks.
@@ -192,9 +194,6 @@ const KNOWN_DIFFERENCES = [
   "origin:nagi__syrena wyczucie-aury: v1 -, handbook 1",
   "origin:jinyu__jinyu_z_pearlfin sztuka-przetrwania: v1 2, handbook -",
   "origin:jinyu__jinyu_z_pearlfin wyczucie-aury: v1 -, handbook 1",
-  // Targowanie (1) belongs to the Vol'dunai origin, which v1 Vulpera lacks
-  // (v1 has no Vulpera origin, so its characters have no origin pick).
-  "race:vulpera targowanie: v1 1, handbook -",
   // "rośnie na poziom wyżej": one level above the current rank, even past the
   // purchase cap. v1 granted rank 1, so nothing for a rank already at 1+.
   "talent:lotr/treningi_sprawnosciowe akrobatyka: v1 1, handbook +1",

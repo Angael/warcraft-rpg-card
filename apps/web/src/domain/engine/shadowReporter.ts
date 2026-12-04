@@ -8,7 +8,7 @@
  */
 import { analytics } from "@/analytics";
 import type { Character } from "@/types/character";
-import { compareWithLegacy } from "./shadow";
+import { compareWithLegacy, safeChoiceId } from "./shadow";
 
 /** Hard cap per page session; a broken rule would otherwise send one event per skill. */
 export const MAX_SHADOW_EVENTS_PER_SESSION = 40;
@@ -34,8 +34,9 @@ export const createShadowReporter = (
       // Optional reads: a broken save must still reach captureError below.
       const context = {
         schema_version: character.schemaVersion,
-        class: character.classId,
-        path: character.pathId,
+        // Save fields: sent only while id-shaped (a broken save may hold any text).
+        class: safeChoiceId(String(character.classId ?? "")),
+        path: safeChoiceId(String(character.pathId ?? "")),
         level: character.experience?.level,
       };
       let mismatches: ReturnType<typeof compareWithLegacy>["mismatches"];
@@ -48,16 +49,18 @@ export const createShadowReporter = (
       }
       for (const mismatch of mismatches) {
         if (sent.size >= MAX_SHADOW_EVENTS_PER_SESSION) return;
-        const key = `${character.classId}|${mismatch.area}|${mismatch.id}|${mismatch.old}|${mismatch.new}`;
-        if (sent.has(key)) continue;
-        sent.add(key);
-        track("engine_shadow_mismatch", {
+        const event = {
           ...context,
           area: mismatch.area,
-          id: clip(mismatch.id),
+          id: clip(safeChoiceId(mismatch.id)),
           old: clip(mismatch.old),
           new: clip(mismatch.new),
-        });
+        };
+        // Keyed by what is sent: two raw ids cut to the same text are one event.
+        const key = `${event.class}|${event.area}|${event.id}|${event.old}|${event.new}`;
+        if (sent.has(key)) continue;
+        sent.add(key);
+        track("engine_shadow_mismatch", event);
       }
     },
   };

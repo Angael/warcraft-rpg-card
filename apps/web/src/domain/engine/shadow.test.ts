@@ -43,7 +43,7 @@ import {
   parseStoredCharacter,
 } from "../character/persistence";
 import { inputsFromV1Character } from "./inputs";
-import { type ShadowMismatch, compareWithLegacy } from "./shadow";
+import { type ShadowMismatch, compareWithLegacy, safeChoiceId } from "./shadow";
 import {
   MAX_SHADOW_EVENTS_PER_SESSION,
   createShadowReporter,
@@ -332,23 +332,48 @@ describe("engine shadow mode (#35)", () => {
       old: "empty in v1 save",
       new: "pending",
     });
-    lowca.classCreationChoices.advancedSkillPackage = "Removed package";
-    expect(compareWithLegacy(lowca).mismatches).toEqual(
-      expect.arrayContaining([
-        {
-          area: "unresolved_choice",
-          id: "advancedSkillPackage:Removed package",
-          old: "",
-          new: "missing rule data",
-        },
-        {
-          area: "pending_choice",
-          id: "class:lowca/advanced_skill",
-          old: "unreadable in v1 save: Removed package",
-          new: "pending",
-        },
-      ]),
-    );
+    // An unreadable package is one problem: reported once, without its text.
+    lowca.classCreationChoices.advancedSkillPackage = "Moje notatki, Jan K.";
+    const unreadable = compareWithLegacy(lowca);
+    expect(
+      unreadable.mismatches.filter((mismatch) =>
+        ["unresolved_choice", "pending_choice"].includes(mismatch.area),
+      ),
+    ).toEqual([
+      {
+        area: "unresolved_choice",
+        id: "advancedSkillPackage:<unrecognised>",
+        old: "",
+        new: "missing rule data",
+      },
+    ]);
+    expect(JSON.stringify(unreadable.mismatches)).not.toContain("Jan K.");
+    expect(unreadable.unreadable).toEqual([
+      { field: "advancedSkillPackage", value: "Moje notatki, Jan K." },
+    ]);
+  });
+
+  it("matches v1 Vulpera's racial grants and reports only the ability-borne one", () => {
+    const vulpera = create({
+      raceId: RACE_ID.vulpera,
+      originId: "",
+      classId: CLASS_ID.druid,
+      pathId: CLASS_PATH_ID.druid_druid_kla,
+    });
+    const result = compareWithLegacy(vulpera);
+    expect(
+      result.mismatches.filter((mismatch) =>
+        mismatch.area.startsWith("skill_granted"),
+      ),
+    ).toEqual([
+      {
+        area: "skill_granted_rank",
+        id: "sztuka-przetrwania",
+        old: "1",
+        new: "3",
+      },
+    ]);
+    expect(result.derived.skills.targowanie.grantedRank).toBe(1);
   });
 
   it("resolves 'ability or PU when already owned' both ways", () => {
@@ -401,12 +426,18 @@ describe("engine shadow mode (#35)", () => {
   it("reports a v1 starter pick that no longer exists", () => {
     const character = structuredClone(load(dalinar));
     character.classCreationChoices.chosenAbility = "Removed ability";
+    // A v1 label is free text: only its field goes out.
     expect(compareWithLegacy(character).mismatches).toContainEqual({
       area: "unresolved_choice",
-      id: "chosenAbility:Removed ability",
+      id: "chosenAbility:<unrecognised>",
       old: "",
       new: "missing rule data",
     });
+    // A one-word label looks like an id; it is still a label.
+    character.classCreationChoices.chosenAbility = "Kowalski";
+    const ids = compareWithLegacy(character).mismatches.map(({ id }) => id);
+    expect(ids).toContain("chosenAbility:<unrecognised>");
+    expect(ids.join()).not.toContain("Kowalski");
   });
 
   it("flags a hand-edited characteristic bonus", () => {
@@ -418,6 +449,28 @@ describe("engine shadow mode (#35)", () => {
       old: "2",
       new: "0",
     });
+  });
+});
+
+describe("safeChoiceId", () => {
+  it("keeps id-shaped values and cuts anything else at the last separator", () => {
+    expect(safeChoiceId("wojownik::talent::15:removed_option")).toBe(
+      "wojownik::talent::15:removed_option",
+    );
+    expect(safeChoiceId("class:lowca/advanced_skill")).toBe(
+      "class:lowca/advanced_skill",
+    );
+    expect(safeChoiceId("chosenAbility:Kula Ognia")).toBe(
+      "chosenAbility:<unrecognised>",
+    );
+    expect(safeChoiceId("wojownik::talent::15:zażółć")).toBe(
+      "wojownik::talent::15:<unrecognised>",
+    );
+    expect(safeChoiceId("free text")).toBe("<unrecognised>");
+    expect(safeChoiceId(`quest:${"a".repeat(200)}`)).toBe(
+      "quest:<unrecognised>",
+    );
+    expect(safeChoiceId("")).toBe("");
   });
 });
 
@@ -440,6 +493,27 @@ describe("engine shadow reporter", () => {
       old: "99",
       new: "15",
     });
+  });
+
+  it("sends one event for mismatches that read the same once cut", () => {
+    const track = vi.fn();
+    const character = structuredClone(load(dalinar));
+    const [template] = character.abilities.abilities;
+    // Two unmapped ids that differ only in free text after the prefix.
+    character.abilities.abilities.push(
+      { ...template, abilityId: "custom:Moja kula", grantedBySourceIds: [] },
+      { ...template, abilityId: "custom:Mój topór", grantedBySourceIds: [] },
+    );
+    createShadowReporter(track).report(character);
+    const idMapEvents = track.mock.calls.filter(
+      ([, event]) => event.area === "id_map" && event.id.startsWith("custom:"),
+    );
+    expect(idMapEvents).toEqual([
+      [
+        "engine_shadow_mismatch",
+        expect.objectContaining({ id: "custom:<unrecognised>" }),
+      ],
+    ]);
   });
 
   it("caps events per session", () => {
@@ -470,6 +544,28 @@ describe("engine shadow reporter", () => {
       expect.any(Error),
       expect.objectContaining({ source: "engine_shadow", level: undefined }),
     );
+  });
+
+  it("sends no free text from a broken save", () => {
+    const track = vi.fn();
+    const captureError = vi.fn();
+    const character = structuredClone(load(dalinar));
+    character.pathId = "my secret path notes";
+    character.classCreationChoices.chosenAbility = "Notatka gracza";
+    createShadowReporter(track, captureError).report(character);
+    const sent = JSON.stringify(track.mock.calls);
+    expect(sent).not.toContain("secret");
+    expect(sent).not.toContain("Notatka");
+    expect(track).toHaveBeenCalledWith(
+      "engine_shadow_mismatch",
+      expect.objectContaining({ path: "<unrecognised>" }),
+    );
+    const unknownClass = structuredClone(load(dalinar));
+    unknownClass.classId = "Jan Kowalski"; // a broken save may hold any text
+    createShadowReporter(track, captureError).report(unknownClass);
+    const [error, context] = captureError.mock.calls[0] ?? [];
+    expect(String(error)).not.toContain("Jan");
+    expect(context).toMatchObject({ class: "<unrecognised>" });
   });
 
   it("reports a derive() throw through captureError, not track", () => {

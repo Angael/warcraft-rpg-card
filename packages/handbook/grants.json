@@ -270,6 +270,25 @@
         "abilityId": "ability:niffeni:rzut_smrodkiem"
       }
     ],
+    "race:vulpera": [
+      {
+        "kind": "skillRank",
+        "skillId": "skill:targowanie",
+        "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:vulpera_voldunai:lis_pustyni"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:vulpera_voldunai:wszystko_sie_upchnie"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:vulpera_voldunai:mistrzowie_przetrwania"
+      }
+    ],
     "race:gobliny": [
       {
         "kind": "skillRank",
@@ -765,25 +784,6 @@
       {
         "kind": "ability",
         "abilityId": "ability:vrykule_nadmorskie_klany:atak_lupiezcy"
-      }
-    ],
-    "origin:vulpera:voldunai": [
-      {
-        "kind": "skillRank",
-        "skillId": "skill:targowanie",
-        "rank": 1
-      },
-      {
-        "kind": "ability",
-        "abilityId": "ability:vulpera_voldunai:lis_pustyni"
-      },
-      {
-        "kind": "ability",
-        "abilityId": "ability:vulpera_voldunai:wszystko_sie_upchnie"
-      },
-      {
-        "kind": "ability",
-        "abilityId": "ability:vulpera_voldunai:mistrzowie_przetrwania"
       }
     ],
     "class:wojownik": [

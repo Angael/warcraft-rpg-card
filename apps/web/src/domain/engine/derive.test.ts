@@ -163,6 +163,22 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     });
   });
 
+  it("gives Vulpera their racial grants without an origin (regression)", () => {
+    // Source p. 49: one "BONUSY RASOWE" block for the race; v1 Vulpera have
+    // no origin, so grants filed under the Vol'dunai origin never arrived.
+    const vulpera = derive(fresh({ raceId: "vulpera", originId: undefined }));
+    expect(vulpera.skills.targowanie.grantedBy).toEqual([
+      { sourceId: "race:vulpera", amount: 1 },
+    ]);
+    expect(vulpera.skills["sztuka-przetrwania"].grantedBy).toEqual([
+      {
+        sourceId: "ability:vulpera_voldunai:mistrzowie_przetrwania",
+        amount: 3,
+      },
+    ]);
+    expect(vulpera.unresolvedChoices).toEqual([]);
+  });
+
   it("keeps the v1 ledger grants on the sheet path (stop-gap)", () => {
     const inputs = dalinarInputs();
     const ledger = derive(inputs).skills.atletyka.grantedBy;

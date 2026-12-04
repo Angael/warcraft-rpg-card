@@ -7,6 +7,12 @@
  * at: race and origin (with their handbook child abilities), class, path
  * options, talents and other owned abilities. The other areas still use v1
  * rule data.
+ * KNOWN LIMITATION (until the unlocks area): `abilities` (the ability list) is
+ * still v1 ownership (v1 race books, decisions), while skill grants follow the
+ * handbook's race/origin parentage. They can disagree: a race ability the v1
+ * book lacks gives its skill grant but is not in `abilities` (Grummle
+ * "Obładowani Handlarze"), and another race's ability a v1 book holds is in
+ * `abilities` but gives nothing (Hozeni "Gibka Małpa" for Furbolgi).
  * Use in: shadow mode (./shadow.ts) today; the sheet once each area is proven.
  * Inputs are ids only (./inputs.ts); nothing here matches by display name.
  * Abilities are keyed by handbook id, so two v1 ids for the same handbook
@@ -112,7 +118,10 @@ export interface DerivedCharacter {
   };
   armorBonus: Breakdown;
   points: Record<PointsBonusKey, Breakdown>;
-  /** Keyed by handbook id (or `v1:<id>` when unmapped). */
+  /**
+   * Keyed by handbook id (or `v1:<id>` when unmapped). v1 ownership for now,
+   * not the handbook race/origin parentage skill grants use (see the header).
+   */
   abilities: Record<string, DerivedAbility>;
   unlockedSchools: Partial<Record<AbilitySchoolId, string[]>>;
   schoolCircles: Partial<Record<AbilitySchoolId, Breakdown>>;

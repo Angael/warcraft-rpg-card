@@ -4,6 +4,10 @@
  * before it drives the UI.
  * Use in: ./shadowReporter.ts (analytics) and tests. Old values are read from
  * a character that went through the v1 load path (normalise + reconcile).
+ * Mismatches go to analytics, so ids read from a save are sent only when they
+ * are id-shaped (`safeChoiceId`); anything else may be free text (v1 stores
+ * some picks as labels) and is cut to "<unrecognised>". The raw values stay in
+ * `ShadowResult.unreadable`, which is never sent.
  * Keep out: sending events, UI, and any write back to the character.
  */
 import { getMinGrantedSkillRank } from "@/domain/character/persistence";
@@ -21,7 +25,7 @@ import { CHARACTERISTICS, isAbilitySchoolId } from "@/types/enums";
 import type { SourceValueMap } from "@/types/grants/unified";
 import { type AlchemyCircleKey, type DerivedCharacter, derive } from "./derive";
 import { mapV1Id } from "./idMap/idMap";
-import { inputsFromV1Character } from "./inputs";
+import { type V1Unresolved, inputsFromV1Character } from "./inputs";
 
 export type ShadowArea =
   | "characteristic_bonus"
@@ -51,13 +55,49 @@ export interface ShadowMismatch {
   new: string;
 }
 
+const ID_CHAR = /[A-Za-z0-9_:/.-]/;
+const MAX_ID_LENGTH = 120;
+const UNRECOGNISED = "<unrecognised>";
+
+/**
+ * An id from a save, safe to send: kept while it is id-shaped (ASCII slug
+ * characters), otherwise cut after the last ":" before the first other
+ * character, so "chosenAbility:Fireball of Doom" → "chosenAbility:<unrecognised>".
+ */
+export const safeChoiceId = (value: string): string => {
+  const bad = [...value].findIndex((ch) => !ID_CHAR.test(ch));
+  if (bad === -1 && value.length <= MAX_ID_LENGTH) return value;
+  const end = bad === -1 ? MAX_ID_LENGTH : bad;
+  const keep = value.slice(0, end).lastIndexOf(":");
+  return `${keep === -1 ? "" : value.slice(0, keep + 1)}${UNRECOGNISED}`;
+};
+
+/**
+ * v1 fields that hold a display label, not an id ("Kula Ognia", a package's
+ * rendered text). A one-word label looks like an id, so its value never goes
+ * out, whatever its shape.
+ */
+const V1_LABEL_FIELDS: ReadonlySet<string> = new Set([
+  "chosenAbility",
+  "advancedSkillPackage",
+]);
+
+const unreadableId = ({ field, value }: V1Unresolved) =>
+  V1_LABEL_FIELDS.has(field)
+    ? `${field}:${UNRECOGNISED}`
+    : safeChoiceId(`${field}:${value}`);
+
 const sum = (map: SourceValueMap | undefined) =>
   Object.values(map ?? {}).reduce((total, value) => total + value, 0);
-const sortedList = (values: Iterable<string>) => [...values].sort().join(",");
+// Source ids read from a save (grantedBySourceIds) go out too.
+const sortedList = (values: Iterable<string>) =>
+  [...values].map(safeChoiceId).sort().join(",");
 
 export interface ShadowResult {
   derived: DerivedCharacter;
   mismatches: ShadowMismatch[];
+  /** Raw v1 values the reader could not recognise; local only, never sent. */
+  unreadable: V1Unresolved[];
 }
 
 export const compareWithLegacy = (legacy: Character): ShadowResult => {
@@ -298,29 +338,33 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
   check("movement", "charge", combatStats.charge, derived.movement.charge);
   check("movement", "run", combatStats.run, derived.movement.run);
 
-  for (const choice of [...unreadable, ...derived.unresolvedChoices]) {
-    check("unresolved_choice", choice, "", "missing rule data");
+  const unresolvedIds = new Set([
+    ...unreadable.map(unreadableId),
+    ...derived.unresolvedChoices.map(safeChoiceId),
+  ]);
+  for (const id of unresolvedIds) {
+    check("unresolved_choice", id, "", "missing rule data");
   }
 
   // A choice with no pick gives nothing on either side, so every value above
   // can agree while a grant is missing. Report each, with why v1 has no pick:
-  // v1 records only the class advanced skill package.
+  // v1 records only the class advanced skill package. A package v1 has but the
+  // reader could not recognise is already reported above, so not again here.
   const classEntryId = mapV1Id("classes", legacy.classId);
-  const v1Package = legacy.classCreationChoices.advancedSkillPackage;
+  const packageUnreadable = unreadable.some(
+    (entry) => entry.field === "advancedSkillPackage",
+  );
   for (const choice of derived.pendingChoices) {
     const recordedByV1 =
       classEntryId !== undefined && choice === `${classEntryId}/advanced_skill`;
+    if (recordedByV1 && packageUnreadable) continue;
     check(
       "pending_choice",
       choice,
-      !recordedByV1
-        ? "not recorded by v1"
-        : v1Package
-          ? `unreadable in v1 save: ${v1Package}`
-          : "empty in v1 save",
+      recordedByV1 ? "empty in v1 save" : "not recorded by v1",
       "pending",
     );
   }
 
-  return { derived, mismatches };
+  return { derived, mismatches, unreadable };
 };

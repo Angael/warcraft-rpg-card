@@ -138,10 +138,17 @@ export interface EngineInputs {
   >;
 }
 
+/** A v1 value that could not be turned into an engine input. */
+export interface V1Unresolved {
+  /** Which v1 field ("chosenAbility", "advancedSkillPackage", "pathDecision"…). */
+  field: string;
+  /** The raw v1 value: may be any text a save holds, so keep it out of analytics. */
+  value: string;
+}
+
 export interface V1InputsResult {
   inputs: EngineInputs;
-  /** v1 values that could not be turned into an engine input ("<field>:<value>"). */
-  unresolved: string[];
+  unresolved: V1Unresolved[];
 }
 
 const toSize = (value: string): Size =>
@@ -289,14 +296,15 @@ const v1Modifiers = (character: Character): EngineModifier[] => {
 
 /** Reads the choices of a v1 character. Throws only when race or class is not a known id. */
 export const inputsFromV1Character = (character: Character): V1InputsResult => {
-  const unresolved: string[] = [];
+  const unresolved: V1Unresolved[] = [];
   const note = (field: string, value: string) =>
-    unresolved.push(`${field}:${value}`);
+    unresolved.push({ field, value });
 
   const { raceId, originId, classId, pathId } = character;
   if (!isRaceId(raceId) || !isClassId(classId)) {
+    // The message reaches analytics (captureError): no raw save text in it.
     throw new Error(
-      `v1 character has unknown race/class: ${raceId}/${classId}`,
+      `v1 character has unknown ${isRaceId(raceId) ? "class" : "race"}`,
     );
   }
   if (originId && !isOriginId(originId)) note("originId", originId);
