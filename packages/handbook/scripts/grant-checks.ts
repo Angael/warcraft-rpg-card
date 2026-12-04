@@ -24,6 +24,10 @@ import {
 } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
 import type { HandbookEntry, SkillEntry } from "../src/types.ts";
+import {
+  unlockCompletenessIssues,
+  unlockGrantIssues,
+} from "./unlock-grant-checks.ts";
 
 export interface SkillMention {
   skillId: string;
@@ -50,7 +54,7 @@ const SLUG_MAP: Record<string, string> = {
 };
 
 // Normalized words of 3+ letters ("Sztukę Przetrwania" → ["sztuke", "przetrwania"]).
-const wordsOf = (name: string): string[] =>
+export const wordsOf = (name: string): string[] =>
   name
     .toLowerCase()
     .replace(/[ąćęłńóśźż]/g, (ch) => SLUG_MAP[ch] ?? ch)
@@ -71,7 +75,7 @@ const oneEditApart = (a: string, b: string) => {
 
 // Same word up to an inflected ending ("koncentracje" ~ "koncentracja", "sztuke" ~ "sztuka") or a
 // one-letter typo, but not merely the same start ("przeszycie" ≁ "przeszukiwanie").
-const sameWord = (a: string, b: string) => {
+export const sameWord = (a: string, b: string) => {
   const shorter = Math.min(a.length, b.length);
   let common = 0;
   while (common < shorter && a[common] === b[common]) common += 1;
@@ -203,13 +207,18 @@ const positiveInt = (value: unknown): value is number =>
   Number.isInteger(value) && (value as number) > 0;
 
 /** Every skill grant of an entry, choice options included. */
+const SKILL_GRANT_KINDS = new Set([
+  "skillRank",
+  "skillRankIncrease",
+  "skillChance",
+]);
 const flatSkillGrants = (grants: Grant[]): SkillGrant[] =>
   grants.flatMap((grant): SkillGrant[] =>
     grant.kind === "choice"
-      ? grant.options.flatMap((option) => option.grants)
-      : grant.kind === "ability"
-        ? []
-        : [grant],
+      ? flatSkillGrants(grant.options.flatMap((option) => option.grants))
+      : SKILL_GRANT_KINDS.has(grant.kind)
+        ? [grant as SkillGrant]
+        : [],
   );
 
 // A rank mention is granted by that exact rank, or explained by an increase on
@@ -307,6 +316,7 @@ const choiceIssues = (
   entry: HandbookEntry,
   skills: SkillIndex,
   mentions: SkillMention[],
+  byId: Map<string, HandbookEntry>,
 ): string[] => {
   const issues: string[] = [];
   if (typeof grant.id !== "string" || !SLUG.test(grant.id))
@@ -332,7 +342,8 @@ const choiceIssues = (
       continue;
     }
     for (const inner of option.grants)
-      for (const msg of skillGrantIssues(inner, entry, skills, mentions))
+      for (const msg of unlockGrantIssues(inner, entry, byId) ??
+        skillGrantIssues(inner, entry, skills, mentions))
         issues.push(`choice ${String(grant.id)}/${option.id}: ${msg}`);
   }
   return issues;
@@ -347,6 +358,8 @@ export const grantIssues = (
 ): string[] => {
   if (!isObject(data) || !isObject(data.grants) || !isObject(data.notGrants))
     return ["grants.json needs `grants` and `notGrants` objects"];
+  if (data.unlockNotGrants !== undefined && !isObject(data.unlockNotGrants))
+    return ["grants.json `unlockNotGrants` must be an object"];
   const skills = skillIndex(byId.values());
   const issues: string[] = [];
   const grantsById = data.grants as Record<string, unknown>;
@@ -375,16 +388,24 @@ export const grantIssues = (
         if (choiceIds.has(String(grant.id)))
           issues.push(`${at}: duplicate choice ${String(grant.id)}`);
         choiceIds.add(String(grant.id));
-        for (const msg of choiceIssues(grant, entry, skills, mentions))
+        for (const msg of choiceIssues(grant, entry, skills, mentions, byId))
           issues.push(`${at}: ${msg}`);
         continue;
       }
-      if (isObject(grant) && grant.kind === "ability") {
-        if (!ABILITY_GRANT_ENTRY_KINDS.includes(entry.kind))
-          issues.push(`${at}: ability grants are only on races and origins`);
+      if (
+        isObject(grant) &&
+        grant.kind === "ability" &&
+        ABILITY_GRANT_ENTRY_KINDS.includes(entry.kind)
+      ) {
         if (typeof grant.abilityId !== "string")
           issues.push(`${at}: ability grant needs an abilityId`);
         // Existence and parentage: checked below against the handbook.
+        continue;
+      }
+      // Unlocks, ability modifications and abilities of a class/path option/talent.
+      const unlockIssues = unlockGrantIssues(grant, entry, byId);
+      if (unlockIssues) {
+        for (const msg of unlockIssues) issues.push(`${at}: ${msg}`);
         continue;
       }
       for (const msg of skillGrantIssues(grant, entry, skills, mentions))
@@ -475,5 +496,11 @@ export const grantIssues = (
         `notGrants ${entry.id}: stale ${sortedList(stale)} (granted or no longer in the text)`,
       );
   }
+  for (const msg of unlockCompletenessIssues(
+    grantsById,
+    (data.unlockNotGrants ?? {}) as Record<string, unknown>,
+    byId,
+  ))
+    issues.push(msg);
   return issues;
 };

@@ -39,7 +39,14 @@ import {
 } from "@/types/enums";
 import type { GrantLedger, SkillKey } from "@/types/grants/unified";
 import { choiceKey } from "@wrpg/handbook";
-import { handbookChoiceOptions, skillKeyOf } from "./handbookGrants";
+import {
+  choiceOptionGivingAbility,
+  handbookChoiceOptions,
+  skillKeyOf,
+} from "./handbookGrants";
+
+/** Choice id of a class's "X lub Y" starter ability in grants.json. */
+export const STARTER_ABILITY_CHOICE = "starter_ability";
 import { mapV1Id } from "./idMap/idMap";
 
 export interface EngineCharacteristicInput {
@@ -148,6 +155,12 @@ export interface EngineInputs {
    * migrator turns them into report entries and removes this field.
    */
   v1LegacySkillRanks?: Record<SkillKey, number>;
+  /**
+   * v1 STOP-GAP (#35): abilities the v1 save owns without having bought them (v1 ids). derive()
+   * keeps one that no handbook grant gives as a `v1:legacy-ability` source instead of dropping
+   * it, and shadow mode reports it. The save migrator turns them into report entries.
+   */
+  v1OwnedAbilityIds?: string[];
 }
 
 /** A v1 value that could not be turned into an engine input. */
@@ -193,7 +206,9 @@ const advancedSkillPick = (
   const option = handbookChoiceOptions(entryId, ADVANCED_SKILL_CHOICE)?.find(
     (candidate) =>
       sameSkillSet(
-        candidate.grants.map((grant) => skillKeyOf(grant.skillId) ?? ""),
+        candidate.grants.map((grant) =>
+          "skillId" in grant ? (skillKeyOf(grant.skillId) ?? "") : "",
+        ),
         v1Package.map((grant) => grant.skillKey),
       ),
   );
@@ -359,6 +374,20 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     if (pick) grantChoices[pick.key] = pick.optionId;
     else note("advancedSkillPackage", choices.advancedSkillPackage);
   }
+  // The class starter ability ("X lub Y") is a handbook choice on the class.
+  const classEntryId = mapV1Id("classes", classId);
+  const chosenHandbookAbility = chosenAbilityId
+    ? mapV1Id("abilities", chosenAbilityId)
+    : undefined;
+  if (classEntryId && chosenHandbookAbility) {
+    const option = choiceOptionGivingAbility(
+      classEntryId,
+      STARTER_ABILITY_CHOICE,
+      chosenHandbookAbility,
+    );
+    if (option)
+      grantChoices[choiceKey(classEntryId, STARTER_ABILITY_CHOICE)] = option;
+  }
   const loa = character.raceCreationChoices?.zandalariLoa;
   if (raceId === RACE_ID.trolle_zandalari && isZandalariLoaId(loa)) {
     grantChoices[ZANDALARI_LOA_CHOICE_KEY] = loa;
@@ -431,6 +460,9 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
       statBonuses: character.grantLedger.statBonuses,
     }),
     v1LegacySkillRanks: v1LegacySkillRanks(character),
+    v1OwnedAbilityIds: character.abilities.abilities
+      .filter((ability) => !ability.bought && ability.abilityId)
+      .map((ability) => ability.abilityId as string),
   };
   return { inputs, unresolved };
 };

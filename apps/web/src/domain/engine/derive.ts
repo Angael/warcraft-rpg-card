@@ -7,7 +7,11 @@
  * (./handbookGrants.ts) for every entry the choices point at: race and origin
  * (with their handbook child abilities), class, path options, talents and
  * other owned abilities. The other areas still use v1 rule data.
- * KNOWN LIMITATION (until the unlocks area): `abilities` (the ability list) is
+ * Abilities, book access, circles, free alchemy recipes and ability
+ * modifications come from the handbook grants of the same choices
+ * (./handbookUnlocks.ts); a v1-owned ability the handbook doesn't give stays as
+ * a labelled legacy source (`v1:legacy-ability`), never dropped.
+ * FORMER LIMITATION (fixed by the unlocks area): `abilities` (the ability list) was
  * still v1 ownership (v1 race books, decisions), while skill grants follow the
  * handbook's race/origin parentage. They can disagree: a race ability the v1
  * book lacks gives its skill grant but is not in `abilities` (Grummle
@@ -55,6 +59,7 @@ import {
   type AbilitySchoolId,
   CHARACTERISTICS,
   type Characteristic,
+  isAbilitySchoolId,
 } from "@/types/enums";
 import type {
   SkillKey,
@@ -63,8 +68,19 @@ import type {
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
 import type { TalentTier } from "@/types/talentProgression";
-import { type GrantedEntry, collectSkillGrants } from "./handbookGrants";
-import { mapV1Id, mapV1PathOption } from "./idMap/idMap";
+import type { AbilityMechanics } from "@wrpg/handbook";
+import {
+  type GrantedEntry,
+  collectSkillGrants,
+  walkGrants,
+} from "./handbookGrants";
+import {
+  type AbilityModification,
+  collectUnlocks,
+  effectiveAbility,
+  handbookNameOf,
+} from "./handbookUnlocks";
+import { mapV1Id, mapV1PathOption, v1IdsFor } from "./idMap/idMap";
 import type { EngineInputs, EngineModifier } from "./inputs";
 import {
   type DerivedSkill,
@@ -104,8 +120,17 @@ export interface DerivedAbility {
   handbookId?: string;
   /** Every v1 id that names this ability (v1 has duplicates of some entries). */
   v1Ids: string[];
+  /** Sources that give it ([`LEGACY_ABILITY_SOURCE`] for a legacy one). */
   grantedBy: string[];
   bought: boolean;
+  /** Owned only because the v1 save says so: no handbook grant and not bought. */
+  legacy: boolean;
+  /** Display name: the latest `modifyAbility` rename, else the handbook name if known. */
+  name?: string;
+  /** Effective cost, cooldown, range and cast time (handbook + modifications). */
+  mechanics?: AbilityMechanics;
+  /** Per-source modifications (rename, notes, mechanics ops), in apply order. */
+  modifications: AbilityModification[];
 }
 
 export type AlchemyCircleKey = "0" | "1" | "2" | "3";
@@ -127,7 +152,12 @@ export interface DerivedCharacter {
    * not the handbook race/origin parentage skill grants use (see the header).
    */
   abilities: Record<string, DerivedAbility>;
+  /** Books opened by grants (v1 book ids, for the sheet's catalogs): book → sources. */
   unlockedSchools: Partial<Record<AbilitySchoolId, string[]>>;
+  /** Highest circle (1 or 2) reachable in each opened book; III comes from `schoolCircles`. */
+  schoolMaxCircle: Partial<Record<AbilitySchoolId, number>>;
+  /** Books lost and not given back (class books too): book → the losing sources. */
+  lostSchools: Partial<Record<AbilitySchoolId, string[]>>;
   schoolCircles: Partial<Record<AbilitySchoolId, Breakdown>>;
   alchemyFreeRecipeSlots: Partial<Record<AlchemyCircleKey, Breakdown>>;
   movement: { movement: number; charge: number; run: number };
@@ -373,27 +403,43 @@ export const resolveConditionals = (
 
 // The handbook entries the choices point at, under the source ids the v1
 // grants use, so breakdowns and the shadow comparison line up. Race and origin
-// abilities come through their race or origin (collectSkillGrants follows the
-// handbook parentage and ignores them as owned abilities). Other owned
-// abilities come last, under their own id, so a talent that is also an owned
-// ability keeps its talent source. Picks whose v1 rule data is gone are skipped
-// here: decisionSources reports them.
+// abilities come through their race or origin (walkGrants follows the handbook
+// parentage and ignores them as owned abilities). Other owned abilities
+// (bought, v1 conditional or legacy) come last, under their own id, so a talent
+// that is also an owned ability keeps its talent source. Picks whose v1 rule
+// data is gone are skipped here: decisionSources reports them. `picked` lists
+// the picked path options and talents (owned entries in their own right).
+const OWNED_ORDER = Number.MAX_SAFE_INTEGER;
 const grantedHandbookEntries = (
   inputs: EngineInputs,
-  abilities: Record<string, DerivedAbility>,
+  ownedHandbookIds: readonly string[],
   unresolved: string[],
-): GrantedEntry[] => {
+): { entries: GrantedEntry[]; picked: GrantedEntry[] } => {
   const entries: GrantedEntry[] = [];
-  const add = (sourceId: string, entryId: string | undefined) => {
-    if (entryId) entries.push({ sourceId, entryId });
+  const picked: GrantedEntry[] = [];
+  const add = (
+    sourceId: string,
+    entryId: string | undefined,
+    order: number,
+  ) => {
+    if (entryId) entries.push({ sourceId, entryId, order });
     else unresolved.push(`handbook:${sourceId}`);
   };
-  add(`race:${inputs.raceId}`, mapV1Id("races", inputs.raceId));
+  add(`race:${inputs.raceId}`, mapV1Id("races", inputs.raceId), CREATION_ORDER);
   if (inputs.originId) {
-    add(`origin:${inputs.originId}`, mapV1Id("origins", inputs.originId));
+    add(
+      `origin:${inputs.originId}`,
+      mapV1Id("origins", inputs.originId),
+      CREATION_ORDER,
+    );
   }
-  add(`class:${inputs.classId}`, mapV1Id("classes", inputs.classId));
-  for (const decision of inputs.pathDecisions) {
+  add(
+    `class:${inputs.classId}`,
+    mapV1Id("classes", inputs.classId),
+    CREATION_ORDER,
+  );
+  const decisions = [...inputs.pathDecisions].sort((a, b) => a.level - b.level);
+  for (const decision of decisions) {
     const sourceId = buildPathDecisionSourceId(
       decision.classId,
       decision.pathId,
@@ -408,26 +454,47 @@ const grantedHandbookEntries = (
       if (!definition?.options.some((option) => option.optionId === optionId))
         continue;
       const mapped = mapV1PathOption(decision.pathId, optionId) ?? [];
-      if (mapped.length === 0) add(`${sourceId}:${optionId}`, undefined);
-      for (const entryId of mapped) add(sourceId, entryId);
+      if (mapped.length === 0)
+        add(`${sourceId}:${optionId}`, undefined, decision.level);
+      for (const entryId of mapped) {
+        add(sourceId, entryId, decision.level);
+        picked.push({ sourceId, entryId, order: decision.level });
+      }
     }
   }
-  for (const decision of inputs.talentDecisions) {
+  const tiers = [...inputs.talentDecisions].sort((a, b) => a.tier - b.tier);
+  for (const decision of tiers) {
     const known = getClassTalentDecisionForTier(
       decision.classId,
       decision.tier as TalentTier,
     )?.options.some((option) => option.optionId === decision.optionId);
     if (!known) continue;
-    add(
-      `${decision.classId}::talent::${decision.tier}`,
-      mapV1Id("talents", `${decision.classId}/${decision.optionId}`),
+    const sourceId = `${decision.classId}::talent::${decision.tier}`;
+    const entryId = mapV1Id(
+      "talents",
+      `${decision.classId}/${decision.optionId}`,
     );
+    add(sourceId, entryId, decision.tier);
+    if (entryId) picked.push({ sourceId, entryId, order: decision.tier });
   }
-  for (const { handbookId } of Object.values(abilities)) {
-    if (handbookId) entries.push({ sourceId: handbookId, entryId: handbookId });
+  for (const handbookId of ownedHandbookIds) {
+    entries.push({
+      sourceId: handbookId,
+      entryId: handbookId,
+      order: OWNED_ORDER,
+    });
   }
-  return entries;
+  return { entries, picked };
 };
+
+/** Source of a v1-owned ability no handbook grant gives and nobody bought. */
+const PICKED_ENTRY = /^(pathOption|talent):/;
+
+export const LEGACY_ABILITY_SOURCE = "v1:legacy-ability";
+
+/** v1 book id of a handbook book (the sheet's catalogs use v1 ids). */
+const v1SchoolOf = (handbookId: string): AbilitySchoolId | undefined =>
+  v1IdsFor("schools", handbookId).find(isAbilitySchoolId);
 
 const emptyBreakdown = (): Breakdown => ({ total: 0, parts: [] });
 
@@ -500,10 +567,12 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     ...decisionGrants,
   ];
   const bought = new Set(inputs.boughtAbilityIds);
-  const sources = [
-    ...unconditional,
-    ...resolveConditionals(unconditional, conditionals, bought),
-  ];
+  const conditionalSources = resolveConditionals(
+    unconditional,
+    conditionals,
+    bought,
+  );
+  const sources = [...unconditional, ...conditionalSources];
 
   const statGrants = Object.fromEntries(
     CHARACTERISTICS.map((stat) => [stat, emptyBreakdown()]),
@@ -511,10 +580,8 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
+  // v1 ability id → sources, from the v1 conditional only (see the loop below).
   const abilityGrants = new Map<string, string[]>();
-  const unlockedSchools: DerivedCharacter["unlockedSchools"] = {};
-  const schoolCircles: DerivedCharacter["schoolCircles"] = {};
-  const alchemyFreeRecipeSlots: DerivedCharacter["alchemyFreeRecipeSlots"] = {};
 
   for (const { sourceId, effects } of sources) {
     for (const [stat, amount] of Object.entries(effects.statBonuses ?? {})) {
@@ -537,31 +604,15 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       addPart(breakdownMap(points, key as PointsBonusKey), sourceId, amount);
     }
     addPart(armorBonus, sourceId, effects.armorBonus);
-    for (const { abilityId } of effects.abilities ?? []) {
+    // Abilities, books, circles and alchemy slots come from the handbook
+    // (collectUnlocks below), not from v1 rule data; only the v1 conditional
+    // "ability, or PU if owned" still gives an ability from v1 data.
+  }
+  for (const source of conditionalSources) {
+    for (const { abilityId } of source.effects.abilities ?? []) {
       const grantedBy = abilityGrants.get(abilityId) ?? [];
-      if (!grantedBy.includes(sourceId)) grantedBy.push(sourceId);
+      if (!grantedBy.includes(source.sourceId)) grantedBy.push(source.sourceId);
       abilityGrants.set(abilityId, grantedBy);
-    }
-    for (const schoolId of effects.abilitySchoolUnlocks ?? []) {
-      unlockedSchools[schoolId] ??= [];
-      const unlockedBy = unlockedSchools[schoolId];
-      if (!unlockedBy.includes(sourceId)) unlockedBy.push(sourceId);
-    }
-    for (const { schoolId, circle } of effects.abilitySchoolCircleUnlocks ??
-      []) {
-      const breakdown = breakdownMap(schoolCircles, schoolId);
-      breakdown.parts.push({ sourceId, amount: circle });
-      breakdown.total = Math.max(breakdown.total, circle);
-    }
-    for (const { circle, count } of effects.alchemyFreeRecipeSlots ?? []) {
-      addPart(
-        breakdownMap(
-          alchemyFreeRecipeSlots,
-          String(circle) as AlchemyCircleKey,
-        ),
-        sourceId,
-        count,
-      );
     }
   }
 
@@ -634,22 +685,122 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
+  // Owned outside the handbook grants: bought, the v1 conditional, and v1
+  // legacy ownership. They join the walk under their own id (their own
+  // grants, e.g. a bought ability's skill rank).
+  const v1Owned = [
+    ...new Set([
+      ...bought,
+      ...abilityGrants.keys(),
+      ...(inputs.v1OwnedAbilityIds ?? []),
+    ]),
+  ];
+  // Path options and talents reach the walk only through their pick, so that
+  // removing the pick removes their grants even while v1 still lists them.
+  const ownedHandbookIds = v1Owned
+    .flatMap((v1Id) => mapV1Id("abilities", v1Id) ?? [])
+    .filter((id) => !PICKED_ENTRY.test(id));
+  const { entries: handbookEntries, picked } = grantedHandbookEntries(
+    inputs,
+    ownedHandbookIds,
+    unresolvedChoices,
+  );
+  const walked = walkGrants(handbookEntries, inputs.grantChoices);
+  const unlocks = collectUnlocks(walked.grants);
+
   const abilities: Record<string, DerivedAbility> = {};
-  for (const v1Id of new Set([...abilityGrants.keys(), ...bought])) {
-    const handbookId = mapV1Id("abilities", v1Id);
+  const abilityAt = (handbookId: string | undefined, v1Id?: string) => {
     const key = handbookId ?? `v1:${v1Id}`;
-    abilities[key] ??= { handbookId, v1Ids: [], grantedBy: [], bought: false };
+    abilities[key] ??= {
+      handbookId,
+      v1Ids: handbookId ? [...v1IdsFor("abilities", handbookId)] : [],
+      grantedBy: [],
+      bought: false,
+      legacy: false,
+      modifications: [],
+    };
     const ability = abilities[key];
-    ability.v1Ids.push(v1Id);
-    for (const sourceId of abilityGrants.get(v1Id) ?? []) {
-      if (!ability.grantedBy.includes(sourceId))
-        ability.grantedBy.push(sourceId);
+    if (v1Id && !ability.v1Ids.includes(v1Id)) ability.v1Ids.push(v1Id);
+    return ability;
+  };
+  const grant = (ability: DerivedAbility, sourceId: string) => {
+    if (!ability.grantedBy.includes(sourceId)) ability.grantedBy.push(sourceId);
+  };
+  // Picked path options and talents are owned entries when v1 shows them as
+  // abilities (a stat-only option such as "+5 INT" is not one).
+  for (const { sourceId, entryId } of picked) {
+    if (v1IdsFor("abilities", entryId).length > 0)
+      grant(abilityAt(entryId), sourceId);
+  }
+  for (const [handbookId, sourceIds] of unlocks.abilities) {
+    const ability = abilityAt(handbookId);
+    for (const sourceId of sourceIds) grant(ability, sourceId);
+  }
+  for (const [v1Id, sourceIds] of abilityGrants) {
+    const ability = abilityAt(mapV1Id("abilities", v1Id), v1Id);
+    for (const sourceId of sourceIds) grant(ability, sourceId);
+  }
+  for (const v1Id of bought) {
+    abilityAt(mapV1Id("abilities", v1Id), v1Id).bought = true;
+  }
+  for (const v1Id of inputs.v1OwnedAbilityIds ?? []) {
+    const ability = abilityAt(mapV1Id("abilities", v1Id), v1Id);
+    if (ability.grantedBy.length === 0 && !ability.bought) {
+      ability.legacy = true;
+      grant(ability, LEGACY_ABILITY_SOURCE);
     }
-    ability.bought ||= bought.has(v1Id);
+  }
+  for (const ability of Object.values(abilities)) {
+    if (!ability.handbookId) continue;
+    const effective = effectiveAbility(
+      ability.handbookId,
+      unlocks.modifications[ability.handbookId],
+    );
+    ability.mechanics = effective.mechanics;
+    ability.modifications = effective.modifications;
+    const name = effective.name ?? handbookNameOf(ability.handbookId);
+    if (name) ability.name = name;
+  }
+
+  const unlockedSchools: DerivedCharacter["unlockedSchools"] = {};
+  const schoolMaxCircle: DerivedCharacter["schoolMaxCircle"] = {};
+  const lostSchools: DerivedCharacter["lostSchools"] = {};
+  const schoolCircles: DerivedCharacter["schoolCircles"] = {};
+  const alchemyFreeRecipeSlots: DerivedCharacter["alchemyFreeRecipeSlots"] = {};
+  const v1School = (handbookId: string) => {
+    const schoolId = v1SchoolOf(handbookId);
+    if (!schoolId) unresolvedChoices.push(`handbook:school:${handbookId}`);
+    return schoolId;
+  };
+  for (const [handbookId, access] of Object.entries(unlocks.schoolAccess)) {
+    const schoolId = v1School(handbookId);
+    if (!schoolId) continue;
+    unlockedSchools[schoolId] = [...access.sources];
+    schoolMaxCircle[schoolId] = access.maxCircle;
+  }
+  for (const [handbookId, sourceIds] of Object.entries(unlocks.schoolLosses)) {
+    const schoolId = v1School(handbookId);
+    if (schoolId) lostSchools[schoolId] = [...sourceIds];
+  }
+  for (const [handbookId, parts] of Object.entries(unlocks.schoolCircles)) {
+    const schoolId = v1School(handbookId);
+    if (!schoolId) continue;
+    const breakdown = breakdownMap(schoolCircles, schoolId);
+    for (const part of parts) {
+      breakdown.parts.push(part);
+      breakdown.total = Math.max(breakdown.total, part.amount);
+    }
+  }
+  for (const [circle, parts] of Object.entries(unlocks.alchemyFreeRecipes)) {
+    const breakdown = breakdownMap(
+      alchemyFreeRecipeSlots,
+      circle as AlchemyCircleKey,
+    );
+    for (const part of parts) addPart(breakdown, part.sourceId, part.amount);
   }
 
   const handbookSkills = collectSkillGrants(
-    grantedHandbookEntries(inputs, abilities, unresolvedChoices),
+    handbookEntries,
     inputs.grantChoices,
   );
   unresolvedChoices.push(
@@ -724,6 +875,8 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     },
     abilities,
     unlockedSchools,
+    schoolMaxCircle,
+    lostSchools,
     schoolCircles,
     alchemyFreeRecipeSlots,
     movement: {

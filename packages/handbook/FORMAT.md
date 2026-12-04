@@ -85,7 +85,7 @@ What a race, origin, class, path option, talent or ability gives a character liv
 `packages/handbook/grants.json`, keyed by entry id (types and semantics: `src/grants.ts`). It is
 **hand data**: `text` stays verbatim, and the engine reads the grants, never the prose. It is a
 separate file so the character sheet can import it eagerly while the ~3 MB entry data stays lazy.
-- Only skill grants and race/origin abilities exist so far: `skillRank` ("Atletyka (1 i 2)" → rank
+- Skill grants, abilities, unlocks and ability modifications exist so far: `skillRank` ("Atletyka (1 i 2)" → rank
   2; "(2, 3, 4)" → 4), `skillRankIncrease` ("+1 poziom umiejętności „Majsterkowanie”", "Podnosi
   „X” na poziom wyżej", "Magia w Żyłach": one level above what the character has), `skillChance`
   ("Zwiększa szansę na „Spostrzegawczość” o 5", "+10 do Koncentracji": a flat bonus to the skill's
@@ -95,7 +95,9 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
   Other effects stay in `text` until their engine area lands, so a missing kind is not a claim
   that the entry gives nothing else.
 - `ability` grants list a race's or origin's traits: exactly its child abilities (`parentId`), no
-  more and no less (the validator checks both ways). The engine reaches a race ability's grants
+  more and no less (the validator checks both ways). On a class ("Zdolności: „Orzeźwienie”"), a
+  path option or a talent ("Otrzymujesz zdolność „Pocisk Błyskawic”") they list the abilities the
+  text gives, and the text must name each one; "X lub Y" is a `choice` of abilities. The engine reaches a race ability's grants
   only through its race or origin, never through other ownership, so a misplaced copy of another
   race's ability gives nothing.
 - `choice` holds "X lub Y" picks: `{ kind: "choice", id, options: [{ id, grants }] }`, ids are slugs,
@@ -119,6 +121,47 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
   standing +1 level, not a value fixed at creation. A later grant of the same skill therefore
   stays one level below the result (class SM (1), a path option's SM (2) later → SM (3)), and the
   extra level also sits on top of levels bought with PU.
+
+### Unlocks and ability modifications
+Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifications"):
+- `schoolAccess` `{ schoolId, maxCircle? }`: "zyskujesz dostęp do Księgi X". `maxCircle: 1` when
+  the text limits it to circle I; omitted means circles I–II. A bare "dostęp do Księgi X" is read
+  as I–II like a class's own books (TODO(rules): the handbook doesn't say). Circle III always
+  needs `schoolCircle`.
+- `schoolCircle` `{ schoolId, circle: 3 }`: "pozwala na wykupienie zdolności Kręgu III".
+- `schoolLoss` `{ schoolId }`: "traci dostęp do Księgi X" (a class book too). Access and loss
+  apply in source order (creation, then path levels and talent tiers by level), so a later
+  "przywraca dostęp" wins. "z wyjątkiem „Zabójczej Kombinacji”" stays text.
+- `alchemyFreeRecipes` `{ circle, count }`: "2 wybrane mikstury 1-wszego Kręgu". Counts add up.
+  Cooking recipes ("przepisy" of Księga Kucharska) are not alchemy and stay text.
+- `modifyAbility` `{ abilityId, ops?, rename?, note? }`: a standing change to one ability.
+  `ops`: `setCost`/`addCost` (per resource; `setCost` 0 removes it), `setCooldown`/`addCooldown`
+  (turns in the cooldown's unit), `setRange`/`addRange`, `setCastTime`. `rename` is a display name
+  ("„Forma Kota” zmienia się w Formę Kobry"); the id and the save keep the ability's id. `note` is
+  a verbatim excerpt of the source text that the sheet shows under the ability (decision 6 of
+  #35: descriptions render from data plus these notes, never from rewritten text).
+- **Op order**: every `set*` op first, in source order (creation, then path level / talent tier
+  by level, then pick order), so on a conflict (two sets of one field) the later source wins
+  (TODO(rules): no precedence rule in the handbook; this is the literal "now it is X" reading).
+  Then every `add*` op, in source order, on top. A cost never goes below 0. A cost op on an
+  ability whose base cost was not parsed is not applied and is reported (never guessed).
+- **Conditions**: only standing, unconditional changes are data. "Jeśli…", "po użyciu…", "w tej
+  turze", level-gated ("Na poziomie 15-tym") and changes to every ability of a book or type stay
+  text (TODO(rules) for level-gated and book-wide changes).
+- **Removal**: everything is rebuilt from the current choices; dropping the path option or talent
+  drops its access, loss, slots and modifications. Nothing is written back into the save.
+- Validator (`scripts/unlock-grant-checks.ts`): books, abilities and resources must exist; the
+  entry's name/text must name the book (a word of its name, its class, or a listed old name such
+  as "Wiatru" for Powietrze), speak of access/loss, state circle III, the recipe count and circle,
+  name the modified ability, state every op number ("Usuwa koszt" for `setCost` 0), the rename,
+  and contain each `note` verbatim. Completeness: an entry whose text speaks of book access
+  ("dostęp do … Księgi/Kręgu", "wykupienie zdolności … Kręgu", "traci dostęp do zdolności/Księgi")
+  must have a school grant or a reason in `unlockNotGrants` (`{ "<entryId>": "reason" }`); a
+  listed entry without such wording is stale. Modifications have no completeness check (most cost
+  and range sentences are situational).
+- `abilities.json` is generated by `scripts/fill-mechanics.ts`: the effective mechanics of every
+  ability/talent/path option and the names of every entry a grant gives or modifies, so the sheet
+  can compute effective costs without loading the entry data. The validator fails when it is stale.
 
 ## Entry links in text
 The wiki auto-links a name in „quotes” that exactly matches an entry, plus the first mention of each

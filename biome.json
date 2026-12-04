@@ -10,6 +10,7 @@
       "**/*.generated.json",
       "packages/handbook/.pages",
       "packages/handbook/chunks.json",
+      "packages/handbook/abilities.json",
       "legacy",
       "tmp",
       ".skills",

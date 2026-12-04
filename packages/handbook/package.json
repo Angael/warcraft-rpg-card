@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./grants.json": "./grants.json"
+    "./grants.json": "./grants.json",
+    "./abilities.json": "./abilities.json"
   },
   "scripts": {
     "pages": "node scripts/pages.ts",

@@ -17,9 +17,11 @@ import type { SkillsByKey } from "@/types/schemas/skills";
 import { current, isDraft } from "immer";
 import {
   type DerivedCharacter,
+  LEGACY_ABILITY_SOURCE,
   LEGACY_SKILL_GRANT_SOURCE,
   derive,
 } from "./derive";
+import { handbookNameOf } from "./handbookUnlocks";
 import { inputsFromV1Character } from "./inputs";
 import type { SkillContribution } from "./skills";
 
@@ -72,6 +74,7 @@ const KIND_LABELS: Record<string, string> = {
   talent: "Talent",
   quest: "Zadanie",
   ability: "Zdolność",
+  pathOption: "Ścieżka",
   modifier: "Ręczna zmiana",
 };
 
@@ -99,6 +102,10 @@ export const sourceLabel = (
   if (sourceId === LEGACY_SKILL_GRANT_SOURCE) {
     return "Dawny grant (zapisany przy tworzeniu postaci)";
   }
+  if (sourceId === LEGACY_ABILITY_SOURCE) {
+    return "Dawna zdolność (podręcznik jej nie daje)";
+  }
+  const handbookName = handbookNameOf(sourceId);
   const talentTier = TALENT_SOURCE.exec(sourceId)?.[1];
   if (talentTier) return `Talent (poziom ${talentTier})`;
   const path = pathSourceLabel(sourceId);
@@ -113,7 +120,7 @@ export const sourceLabel = (
         : undefined;
   const kindLabel = KIND_LABELS[kind ?? ""];
   if (!kindLabel) return sourceId;
-  return `${kindLabel}: ${name ?? (tail.split(":").pop() || tail).replaceAll("_", " ")}`;
+  return `${kindLabel}: ${name ?? handbookName ?? (tail.split(":").pop() || tail).replaceAll("_", " ")}`;
 };
 
 const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));

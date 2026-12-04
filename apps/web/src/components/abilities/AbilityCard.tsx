@@ -1,4 +1,6 @@
+import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
+import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import { FormulaText } from "@/components/shared/FormulaText";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
@@ -9,6 +11,8 @@ import { startTransition, useCallback } from "react";
 interface AbilityCardProps {
   abilityIndex: number;
   ability: ResolvedAbility;
+  /** Engine view (#35); absent for custom abilities. */
+  derived?: DerivedAbilityView;
   isModifiedOrCustom?: boolean;
   customTooltipLabel?: string;
   onEdit?: (index: number) => void;
@@ -19,6 +23,7 @@ interface AbilityCardProps {
 export function AbilityCard({
   abilityIndex,
   ability,
+  derived,
   isModifiedOrCustom = false,
   customTooltipLabel = "Zdolność niestandardowa",
   onEdit,
@@ -81,6 +86,13 @@ export function AbilityCard({
                 {ability.puCost} PU
               </Badge>
             ) : null}
+            {derived?.legacy ? (
+              <Tooltip label="Zdolność z dawnego zapisu: podręcznik jej nie przyznaje, a nie została wykupiona.">
+                <Badge variant="outline" tone="warning" size="sm">
+                  Dawna
+                </Badge>
+              </Tooltip>
+            ) : null}
             {isModifiedOrCustom ? (
               <Tooltip label={customTooltipLabel}>
                 <Pencil size={14} />
@@ -122,6 +134,14 @@ export function AbilityCard({
           "Brak opisu."
         )}
       </Text>
+
+      {derived ? (
+        <AbilityModifications
+          chips={derived.chips}
+          modifications={derived.modifications}
+          compact={isBattleVariant}
+        />
+      ) : null}
 
       {ability.hasHelperNote ? (
         <AbilityNote

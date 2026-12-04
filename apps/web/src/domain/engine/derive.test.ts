@@ -45,7 +45,7 @@ describe("derive (#35)", () => {
     ];
     expect(
       derive(inputs).abilities["ability:nagi_syrena:wezowe_cialo"],
-    ).toEqual({
+    ).toMatchObject({
       handbookId: "ability:nagi_syrena:wezowe_cialo",
       v1Ids: [
         "origin:nagi:origin_1:wezowe_cialo",
@@ -53,6 +53,8 @@ describe("derive (#35)", () => {
       ],
       grantedBy: [],
       bought: true,
+      legacy: false,
+      modifications: [],
     });
   });
 
@@ -77,6 +79,7 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     pathDecisions: [],
     talentDecisions: [],
     boughtAbilityIds: [],
+    v1OwnedAbilityIds: [],
     boughtSkillLevels: {},
     v1LedgerGrants: undefined,
     ...overrides,
@@ -145,16 +148,20 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
       sourceId: HANDLARZE,
       amount: 1,
     });
-    expect(grummle.abilities[HANDLARZE]).toBeUndefined();
+    // The handbook race now gives the ability itself (unlocks area).
+    expect(grummle.abilities[HANDLARZE]).toMatchObject({
+      grantedBy: ["race:grummle"],
+      legacy: false,
+    });
     // v1 keeps "Postrach Wód" in a placeholder origin the Naga race never reaches.
     const naga = derive(fresh({ raceId: "nagi", originId: undefined }));
     expect(naga.skills.plywanie.grantedBy).toEqual([
       { sourceId: "ability:nagi:postrach_wod", amount: 4 },
     ]);
-    // The v1 Furbolg book holds Hozeni's "Gibka Małpa"; it gives nothing here,
-    // while the Furbolg's own "Lud Lasów" does.
+    // The v1 Furbolg book holds Hozeni's "Gibka Małpa"; the handbook race does not
+    // give it, so it is neither owned nor a source, while "Lud Lasów" is.
     const furbolg = derive(fresh({ raceId: "furbolgi", originId: undefined }));
-    expect(furbolg.abilities["ability:hozeni:gibka_malpa"]).toBeDefined();
+    expect(furbolg.abilities["ability:hozeni:gibka_malpa"]).toBeUndefined();
     expect(furbolg.skills.unik.grantedBy).not.toContainEqual(
       expect.objectContaining({ sourceId: "ability:hozeni:gibka_malpa" }),
     );

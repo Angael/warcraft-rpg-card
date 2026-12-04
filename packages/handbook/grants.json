@@ -816,6 +816,18 @@
         "kind": "skillRank",
         "skillId": "skill:mistrzostwo_broni_bialej",
         "rank": 2
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:furia:gniew"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:orez:heroiczny_cios"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:orez:triumf"
       }
     ],
     "class:paladyn": [
@@ -858,6 +870,30 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_magiczna",
         "rank": 1
+      },
+      {
+        "kind": "choice",
+        "id": "starter_ability",
+        "options": [
+          {
+            "id": "swiete_swiatlo",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:swiatlo:swiete_swiatlo"
+              }
+            ]
+          },
+          {
+            "id": "cios_krzyzowca",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:pomsta:cios_krzyzowca"
+              }
+            ]
+          }
+        ]
       }
     ],
     "class:lowca": [
@@ -916,6 +952,34 @@
             ]
           }
         ]
+      },
+      {
+        "kind": "choice",
+        "id": "starter_ability",
+        "options": [
+          {
+            "id": "duchowy_strzal",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:strzelectwo:duchowy_strzal"
+              }
+            ]
+          },
+          {
+            "id": "cios_mangusty",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:przetrwanie:cios_mangusty"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:wladza_nad_zwierzetami:zwierzecy_towarzysz"
       }
     ],
     "class:lotr": [
@@ -1021,6 +1085,34 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_magiczna",
         "rank": 2
+      },
+      {
+        "kind": "choice",
+        "id": "starter_ability",
+        "options": [
+          {
+            "id": "uzdrowienie",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:swiatlo_kaplana:uzdrowienie"
+              }
+            ]
+          },
+          {
+            "id": "uderzenie_umyslu",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:cien:uderzenie_umyslu"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:dyscyplina:slowo_mocy_tarcza"
       }
     ],
     "class:mnich": [
@@ -1068,6 +1160,39 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_magiczna",
         "rank": 1
+      },
+      {
+        "kind": "choice",
+        "id": "starter_ability",
+        "options": [
+          {
+            "id": "cios_gasimy_swiatlo",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:gorzelnik:cios_gasimy_swiatlo"
+              }
+            ]
+          },
+          {
+            "id": "detoks",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:tkanie_mgiel:detoks"
+              }
+            ]
+          },
+          {
+            "id": "ognista_piesc",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:chodzacy_po_wietrze:ognista_piesc"
+              }
+            ]
+          }
+        ]
       }
     ],
     "class:druid": [
@@ -1110,6 +1235,10 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_magiczna",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:odnowienie:orzezwienie"
       }
     ],
     "class:szaman": [
@@ -1152,6 +1281,14 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_magiczna",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:powietrze:pocisk_blyskawic"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:harmonia_zywiolow:moc_duchow"
       }
     ],
     "class:czarnoksieznik": [
@@ -1189,6 +1326,30 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_magiczna",
         "rank": 2
+      },
+      {
+        "kind": "choice",
+        "id": "starter_ability",
+        "options": [
+          {
+            "id": "pocisk_chaosu",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:zniszczenie:pocisk_chaosu"
+              }
+            ]
+          },
+          {
+            "id": "demoniczny_pocisk",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:demonologia:demoniczny_pocisk"
+              }
+            ]
+          }
+        ]
       }
     ],
     "class:mag": [
@@ -1226,6 +1387,34 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_magiczna",
         "rank": 2
+      },
+      {
+        "kind": "choice",
+        "id": "starter_ability",
+        "options": [
+          {
+            "id": "kula_ognia",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:ksiega_ognia:kula_ognia"
+              }
+            ]
+          },
+          {
+            "id": "lodowy_pocisk",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:ksiega_mrozu:lodowy_pocisk"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_mocy_tajemnych:blysk"
       }
     ],
     "class:majster": [
@@ -1258,6 +1447,38 @@
         "kind": "skillRank",
         "skillId": "skill:mistrzostwo_broni_strzeleckiej",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:inzynieria_ogolna:zawodowy_inzynier"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:inzynieria_ogolna:zlom"
+      },
+      {
+        "kind": "choice",
+        "id": "starter_ability",
+        "options": [
+          {
+            "id": "genialny_strzal",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:rozbiorka:genialny_strzal"
+              }
+            ]
+          },
+          {
+            "id": "cios_techniczny",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:fortyfikacja:cios_techniczny"
+              }
+            ]
+          }
+        ]
       }
     ],
     "pathOption:wojownik:rycerz:1:giermek": [
@@ -1394,6 +1615,10 @@
         "kind": "skillRank",
         "skillId": "skill:jezdziectwo",
         "rank": 2
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_manewrow_jezdzieckich"
       }
     ],
     "pathOption:lowca:jazda_partyzancka:1:dosiadanie_przyjaciela": [
@@ -1401,6 +1626,10 @@
         "kind": "skillRank",
         "skillId": "skill:jezdziectwo",
         "rank": 2
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_manewrow_jezdzieckich"
       }
     ],
     "pathOption:lowca:szalony_naukowiec:1:opt_3": [
@@ -1519,6 +1748,14 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_tajemnic_alchemicznych:herbalizm"
       }
     ],
     "pathOption:druid:dinomanta:1:akolita_loa": [
@@ -1582,6 +1819,10 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_magiczna",
         "rank": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:magia_uniwersalna:utworzenie_krysztalow_komunikacji"
       }
     ],
     "pathOption:majster:tytaniczna_inzynieria:1:wyczucie_zyl_magii": [
@@ -2187,6 +2428,2357 @@
         "skillId": "skill:koncentracja",
         "amount": 10
       }
+    ],
+    "pathOption:wojownik:pogromca:1:techniki_pogromcy": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_harpunnika:rzut_harpunem"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_harpunnika:zasoby_morz"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_harpunnika"
+      }
+    ],
+    "pathOption:wojownik:karczemny_awanturnik:1:pijak": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:gorzelnik:antalek"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:protekcja"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:gorzelnik"
+      }
+    ],
+    "pathOption:wojownik:kowal_wojenny:17:oleje_na_bronie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_tajemnic_alchemicznych:herbalizm"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:wojownik:technologiczna_piechota:1:podstawy_technologii": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:inzynieria_ogolna:zlom"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:inzynieria_ogolna"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:fortyfikacja"
+      }
+    ],
+    "pathOption:paladyn:kleryk_kuzni:4:inzynier": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_technologii:majster"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_technologii"
+      }
+    ],
+    "pathOption:paladyn:rycerz_smierci:3:rycerz_smierci": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:czarna_ksiega_smierci:moc_runiczna"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:czarna_ksiega_smierci"
+      }
+    ],
+    "pathOption:paladyn:rycerz_smierci:11:moc_mrozu": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_mrozu:lodowe_sople"
+      }
+    ],
+    "pathOption:paladyn:rycerz_smierci:11:moc_nieczysta": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:cierpienie:wyssanie_zycia"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:zniszczenie",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cierpienie",
+        "maxCircle": 1
+      },
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:cierpienie:wyssanie_zycia",
+        "ops": [
+          {
+            "op": "setCastTime",
+            "castTime": {
+              "turns": 0.5
+            }
+          },
+          {
+            "op": "addCost",
+            "resource": "runicPower",
+            "amount": 1
+          }
+        ],
+        "note": "jej obrażenia rosną o 1"
+      }
+    ],
+    "pathOption:lowca:lowca_grubego_zwierza:1:treser": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:wladza_nad_zwierzetami:trik"
+      }
+    ],
+    "pathOption:lowca:wladca_bestii:1:treser": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:wladza_nad_zwierzetami:trik"
+      }
+    ],
+    "pathOption:lowca:wladca_bestii:12:dotyk_przyjaciela": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:wladza_nad_zwierzetami:wylizanie_ran"
+      }
+    ],
+    "pathOption:lowca:jazda_partyzancka:1:bliskozasiegowiec": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:orez:triumf"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:furia:gniew"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:strzelectwo"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:orez",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:lowca:lowca_glow:16:zyje_gniewem": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:protekcja:ostatni_bastion"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:protekcja",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:lowca:lowca_glow:16:kat": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:orez:stan_bitewny"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:orez",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:lotr:truciciel:1:otrzymujesz_zdolnosc_trucizny_na_bronie_z": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:zabojstwo:trucizny_na_bronie"
+      }
+    ],
+    "pathOption:lotr:blazen:3:sztuczki_festynowe": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:magia_uniwersalna:iluzja"
+      }
+    ],
+    "pathOption:lotr:zwadzca:1:dusza_wojownika": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_pojedynkow:temperament"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:zabojstwo"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_pojedynkow"
+      }
+    ],
+    "pathOption:lotr:komandos:1:doswiadczony_strzelec": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:strzelectwo:duchowy_strzal"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:strzelectwo"
+      }
+    ],
+    "pathOption:kaplan:lowca_cieni:13:mojo_znachorow": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:harmonia_zywiolow:zly_urok"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:powietrze",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ogien",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ziemia",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:woda",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:kaplan:straznik_umarlych:1:moc_cmentarzy": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:zakazana_ksiega_nekromancji"
+      }
+    ],
+    "pathOption:kaplan:dziedzic_starozytnych:6:plaga_zab": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:harmonia_zywiolow:zly_urok"
+      }
+    ],
+    "pathOption:kaplan:mentalista:1:naginanie_woli": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_dominacji:natarcie_umyslu"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_dominacji"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:swiatlo_kaplana"
+      }
+    ],
+    "pathOption:kaplan:mentalista:17:zle_emocje": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:cien:uderzenie_wizji"
+      }
+    ],
+    "pathOption:kaplan:opiekun_swietych_plomieni:1:swietliste_uderzenie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_ognia:uderzenie_plomieni"
+      }
+    ],
+    "pathOption:kaplan:opiekun_swietych_plomieni:4:uzdrawiajace_plomienie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_ognia:podpalenie"
+      }
+    ],
+    "pathOption:kaplan:opiekun_swietych_plomieni:9:konsekrowane_uderzenie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ochrona:konsekracja"
+      }
+    ],
+    "pathOption:kaplan:opiekun_swietych_plomieni:9:przybylem_oczyscic_te_kraine": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:odnowienie:gwaltowny_wzrost"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:odnowienie:orzezwienie"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:swiatlo:oczyszczenie"
+      }
+    ],
+    "pathOption:kaplan:kaplan_uczty:1:uczta": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_kucharska:podstawy_kuchni"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_kucharska"
+      }
+    ],
+    "pathOption:mnich:droga_cieni:1:wojownik_shado_pan": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:mistrzostwo_cieni:szpon_ciemnosci"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:mistrzostwo_cieni",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:mnich:droga_burzy_ziemi_i_ognia:17:jadeitowy_piorun": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:powietrze:blyskawica"
+      }
+    ],
+    "pathOption:mnich:droga_burzy_ziemi_i_ognia:22:ostateczna_fala_zywiolow": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:harmonia_zywiolow:pocisk_zywiolow"
+      }
+    ],
+    "pathOption:druid:mowca_lasu:4:kora_z_zelaza": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:dzikosc:zelaznokora_skora"
+      }
+    ],
+    "pathOption:druid:mowca_lasu:19:rozsiewanie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:odnowienie:nasionka"
+      }
+    ],
+    "pathOption:druid:mieszkaniec_moczarow:1:bagno_nie_niebo": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_moczarow:totemy_duchow_natury"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:rownowaga"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_moczarow"
+      }
+    ],
+    "pathOption:druid:druid_koszmaru:6:druga_strona": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz"
+      }
+    ],
+    "pathOption:druid:adept_astromancji:21:objecia_kosmosu": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_kosmosu:wywyzszenie_konstelara"
+      },
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
+        "circle": 3
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_kosmosu"
+      }
+    ],
+    "pathOption:druid:druid_kla:1:moc_natury": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:powietrze:pocisk_blyskawic"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:powietrze",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:szaman:mroczny_szaman:1:szaman_rozkladu": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz"
+      }
+    ],
+    "pathOption:szaman:stroz_duchow_dziczy:1:blogoslawienstwo_wilka": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:harmonia_zywiolow:duch_wilka"
+      }
+    ],
+    "pathOption:szaman:stroz_duchow_dziczy:7:piesn_duchow": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:harmonia_zywiolow:piesn_zywiolow"
+      }
+    ],
+    "pathOption:szaman:stroz_duchow_dziczy:7:duchowe_orzezwienie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:odnowienie:orzezwienie"
+      }
+    ],
+    "pathOption:szaman:medrzec_glebin:4:kaplani_morza": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:dyscyplina:slowo_mocy_tarcza"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:swiatlo_kaplana:uzdrowienie"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:swiatlo_kaplana",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:dyscyplina",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:szaman:bagienny_pustelnik:1:magia_mokradel": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_moczarow:totemy_duchow_natury"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:ogien"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_moczarow"
+      }
+    ],
+    "pathOption:szaman:goblinska_szkola_szamanizmu:1:zywiolowy_technik": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:inzynieria_ogolna:zlom"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:inzynieria_ogolna",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:rozbiorka",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:wsparcie",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:fortyfikacja",
+        "maxCircle": 1
+      },
+      {
+        "kind": "choice",
+        "id": "krag_ii",
+        "options": [
+          {
+            "id": "inzynieria_ogolna",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:inzynieria_ogolna",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "rozbiorka",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:rozbiorka",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "wsparcie",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:wsparcie",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "fortyfikacja",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:fortyfikacja",
+                "maxCircle": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:szaman:goblinska_szkola_szamanizmu:16:fuzja_i_dekonstrukcja_materii": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:magia_uniwersalna:naprawa"
+      }
+    ],
+    "pathOption:czarnoksieznik:nekrolita:1:nekromanta_legionu": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:zakazana_ksiega_nekromancji"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:zniszczenie"
+      }
+    ],
+    "pathOption:czarnoksieznik:nekrolita:1:rycerz_zaglady": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:czarna_ksiega_smierci:moc_runiczna"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:czarna_ksiega_smierci"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:zniszczenie"
+      }
+    ],
+    "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:1:magiczne_pakty": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_paktow:duchowe_transakcje"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_paktow",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:czarnoksieznik:czarownik_pustki:1:niespetany_wedrowiec": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:demonologia:przywolanie_pomniejszego_demona"
+      }
+    ],
+    "pathOption:czarnoksieznik:lamacz_umyslow:4:ekstrakcja_pamieci": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:zakazana_ksiega_nekromancji:kamien_duszy"
+      }
+    ],
+    "pathOption:czarnoksieznik:lamacz_umyslow:12:krytyczne_szalenstwo": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_dominacji:kryzys_egzystencjalny"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_dominacji:krytyk_wewnetrzny"
+      }
+    ],
+    "pathOption:mag:akolita_kultu_potepionych:1:sciezka_potepionych": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych"
+      }
+    ],
+    "pathOption:mag:magiczne_ostrze:1:szermierz": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:walka:szybki_atak"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:walka:nieczyste_zagrywki"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:walka"
+      }
+    ],
+    "pathOption:mag:technomag:1:majsterkowicz": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:inzynieria_ogolna:zawodowy_inzynier"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:inzynieria_ogolna:zlom"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:inzynieria_ogolna"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:rozbiorka"
+      }
+    ],
+    "pathOption:mag:technomag:11:mana_bomby": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:rozbiorka:niszczycielskie_eksplozje"
+      }
+    ],
+    "pathOption:mag:arkaniczny_animator:17:belkoczace_ksiegi": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_inskrypcji:zwoj_ochrony_lokacji"
+      }
+    ],
+    "pathOption:majster:goblinska_inzynieria:10:tanie_wyburzanie": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:rozbiorka:ladunek_improwizowany"
+      }
+    ],
+    "pathOption:majster:krasnoludzka_inzynieria:3:metalurg": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_technologii:znawca_metali"
+      }
+    ],
+    "pathOption:majster:inzynieria_plagi:1:zwlomiarz": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:zakazana_ksiega_nekromancji"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:wsparcie"
+      }
+    ],
+    "pathOption:majster:inzynieria_plagi:22:naladowane_trupy": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:wsparcie:protokol_szokowego_uzdrowienia"
+      }
+    ],
+    "pathOption:majster:inzynieria_plonacego_legionu:13:pomagier": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:demonologia:przywolanie_pomniejszego_demona"
+      }
+    ],
+    "pathOption:majster:inzynieria_mogu:8:nauki_lei_shena": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:powietrze:pocisk_blyskawic"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:powietrze",
+        "maxCircle": 2
+      },
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:wsparcie:defibrylacja",
+        "ops": [
+          {
+            "op": "addRange",
+            "amount": 5
+          }
+        ]
+      }
+    ],
+    "pathOption:paladyn:tarczownik:1:droga_wyrozumialosci": [
+      {
+        "kind": "choice",
+        "id": "narzedzie",
+        "options": [
+          {
+            "id": "wielka_tarcza_opieki",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:ksiega_tarczownika:niegodziwe_narzedzia_wielka_tarcza_opieki"
+              }
+            ]
+          },
+          {
+            "id": "dwie_tarcze",
+            "grants": [
+              {
+                "kind": "ability",
+                "abilityId": "ability:ksiega_tarczownika:niegodziwe_narzedzia_dwie_tarcze_sprawiedliwosci"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ochrona:podstawy_obrony"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:pomsta"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_tarczownika"
+      }
+    ],
+    "pathOption:wojownik:kowal_wojenny:3:zaklety_arsenal": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_zaklinania:odczarowanie"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_zaklinania"
+      }
+    ],
+    "pathOption:majster:inzynieria_draenei:3:rzemioslo_argus": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_zaklinania:odczarowanie"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_zaklinania"
+      }
+    ],
+    "pathOption:paladyn:lamacz_zaklec:4:rozproszenie_magii": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:swiatlo:oczyszczenie"
+      }
+    ],
+    "pathOption:lowca:lowca_glow:1:zacieklosc": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:furia:gniew"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:furia",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:orez",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:protekcja",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:mnich:droga_ostrza:1:mistrzostwo_oreza": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:furia:gniew"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:orez",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:lowca:demoniczny_tropiciel:1:lowy_na_demony": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_magii_chaosu:walka_oburacz"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_magii_chaosu"
+      }
+    ],
+    "pathOption:szaman:szaman_bitewny:1:otrzymujesz_zdolnosc_pasywna_podstawy_obrony": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ziemia:podstawy_obrony"
+      }
+    ],
+    "pathOption:wojownik:wojownik_zywiolow:17:znajomosc_duchow": [
+      {
+        "kind": "choice",
+        "id": "ksiega",
+        "options": [
+          {
+            "id": "powietrze",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:powietrze",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "ogien",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:ogien",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "ziemia",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:ziemia",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "woda",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:woda",
+                "maxCircle": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:wojownik:kowal_wojenny:23:mistrzowskie_hartowanie_wymaga_oleje_na_bronie": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+        "circle": 3
+      }
+    ],
+    "pathOption:wojownik:dziki_barbarzynca:1:wsciekla_bestia": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:dzikosc"
+      }
+    ],
+    "pathOption:wojownik:dziki_barbarzynca:1:prymitywne_uzbrojenie": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:protekcja"
+      }
+    ],
+    "pathOption:wojownik:dziki_barbarzynca:7:moj_brat_niedzwiedz": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:wladza_nad_zwierzetami"
+      }
+    ],
+    "pathOption:wojownik:zolnierz_upadlych:1:moce_smierci": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:czarna_ksiega_smierci"
+      }
+    ],
+    "pathOption:wojownik:zolnierz_upadlych:22:mistrz_krwi": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_krwi",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:wojownik:zwojownik:1:pioro_silniejsze_od_miecza": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_inskrypcji_krag_i"
+      }
+    ],
+    "pathOption:wojownik:zwojownik:7:pisarskie_oswiecenie": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:swiatlo_kaplana",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:wojownik:zwojownik:7:kaligraficzna_rownowaga": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:rownowaga",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:wojownik:zwojownik:7:mroczne_natchnienie": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cierpienie",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:paladyn:rycerz_srebrnej_dloni:4:wiara_nad_nauka": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:swiatlo_kaplana",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:dyscyplina",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:paladyn:lamacz_zaklec:9:znajomosc_wroga": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_ognia",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:paladyn:kleryk_kuzni:9:ogien_kuzni": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_ognia",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:paladyn:sloncowierca:1:hold_matce_naturze": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:powietrze",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ogien",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ziemia",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:woda",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:paladyn:sloncowierca:11:pasterz_duchow": [
+      {
+        "kind": "choice",
+        "id": "ksiega",
+        "options": [
+          {
+            "id": "powietrze",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:powietrze",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "ogien",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:ogien",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "ziemia",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:ziemia",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "woda",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:woda",
+                "maxCircle": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:paladyn:sloncowierca:11:rycerz_matki_ziemi": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:odnowienie",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:paladyn:rycerz_smierci:3:odrzucenie_swiatla": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:swiatlo"
+      }
+    ],
+    "pathOption:lowca:szalony_naukowiec:1:naukowiec": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_technologii"
+      }
+    ],
+    "pathOption:lowca:lowca_glow:1:blisko_celu": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:strzelectwo"
+      }
+    ],
+    "pathOption:lowca:demoniczny_tropiciel:16:strzaly_z_piekiel": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:zniszczenie",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:lotr:truciciel:1:podstawy_alchemii": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i"
+      },
+      {
+        "kind": "alchemyFreeRecipes",
+        "circle": 1,
+        "count": 2
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_tajemnic_alchemicznych:herbalizm"
+      }
+    ],
+    "pathOption:lotr:truciciel:4:2_wybrane_mikstury_pierwszego_poziomu": [
+      {
+        "kind": "alchemyFreeRecipes",
+        "circle": 1,
+        "count": 2
+      }
+    ],
+    "pathOption:lotr:truciciel:9:wytrwaly_zielarz": [
+      {
+        "kind": "alchemyFreeRecipes",
+        "circle": 1,
+        "count": 1
+      },
+      {
+        "kind": "alchemyFreeRecipes",
+        "circle": 2,
+        "count": 1
+      }
+    ],
+    "pathOption:lotr:truciciel:13:prawdziwy_alchemik": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+        "circle": 3
+      }
+    ],
+    "pathOption:lotr:truciciel:16:2_wybrane_mikstury_drugiego_poziomu": [
+      {
+        "kind": "alchemyFreeRecipes",
+        "circle": 2,
+        "count": 2
+      }
+    ],
+    "pathOption:lotr:truciciel:16:1_wybrana_mikstura_trzeciego_poziomu_nawet": [
+      {
+        "kind": "alchemyFreeRecipes",
+        "circle": 3,
+        "count": 1
+      }
+    ],
+    "pathOption:lotr:przedsiebiorca:17:blogoslawienstwo_pieniadza": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:swiatlo_kaplana",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:lotr:komandos:3:tajemny_adept": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:magia_uniwersalna"
+      }
+    ],
+    "pathOption:lotr:komandos:8:szkolenie_tajemne": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:lotr:bukanier:9:cien_mgly": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:mistrzostwo_cieni"
+      }
+    ],
+    "pathOption:lotr:szef_kuchni:1:kucharz": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_kucharska"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_kucharska:podstawy_kuchni"
+      }
+    ],
+    "pathOption:lotr:szef_kuchni:19:musimy_gotowac": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:kaplan:kultysta_przedwiecznych_bogow:12:yogg_saron_bog_smierci": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:zakazana_ksiega_nekromancji"
+      }
+    ],
+    "pathOption:kaplan:kaplan_tytanow:1:sciezka_porzadku": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:cien"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:kaplan:kaplan_dzikich_bogow:1:wyslannik_dzikich_bogow": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:rownowaga",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:dzikosc",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:odnowienie",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:kaplan:kaplan_dzikich_bogow:8:sciezka_dzikich_ostepow": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:rownowaga",
+        "maxCircle": 2
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:dzikosc",
+        "maxCircle": 2
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:odnowienie",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:kaplan:krwawy_apostol:1:moc_z_krwi": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_krwi"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:dyscyplina"
+      }
+    ],
+    "pathOption:kaplan:lowca_cieni:1:lowca_duchow": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:strzelectwo"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:swiatlo_kaplana"
+      }
+    ],
+    "pathOption:kaplan:lowca_cieni:1:ze_uroki": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cierpienie"
+      }
+    ],
+    "pathOption:kaplan:lowca_cieni:13:mojo_bestii": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:dzikosc",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:kaplan:dziedzic_starozytnych:1:opiekun_kolebki": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:odnowienie",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:kaplan:dziedzic_starozytnych:6:plaga_krwi": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_krwi",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:kaplan:dziedzic_starozytnych:6:plaga_owrzodzen": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cierpienie",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:kaplan:opiekun_swietych_plomieni:1:swiete_plomienie": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_ognia"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:cien"
+      }
+    ],
+    "pathOption:mnich:droga_cieni:7:opt_3": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:zabojstwo",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:mnich:droga_niebian:9:wojownik_zlotego_lotosu": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:swiatlo",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ochrona",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:pomsta",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:mnich:droga_ziol:13:naturalny_herbalista": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:odnowienie",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:mnich:droga_ziol:19:udoskonalone_receptury": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+        "circle": 3
+      }
+    ],
+    "pathOption:mnich:droga_pokoju:8:pelny_brzuch": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_kucharska"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_kucharska:podstawy_kuchni"
+      }
+    ],
+    "pathOption:mnich:droga_plomienia:1:pokaz_ognia": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_ognia",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:druid:mowca_lasu:1:wyparcie_dzikosci": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:dzikosc"
+      }
+    ],
+    "pathOption:druid:mieszkaniec_moczarow:13:jestem_wcieleniem_bagna": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_moczarow",
+        "circle": 3
+      }
+    ],
+    "pathOption:druid:grzybomanta:1:grzybomancja": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:wielka_ksiega_grzybow"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:rownowaga"
+      }
+    ],
+    "pathOption:druid:druid_plomieni:1:wyslannik_krainy_ognia": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_ognia"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:odnowienie"
+      }
+    ],
+    "pathOption:druid:adept_astromancji:1:moce_niebios": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych"
+      }
+    ],
+    "pathOption:druid:kaznodzieja_xaviusa:1:znamie_sargerasa": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:rownowaga"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:demonologia"
+      }
+    ],
+    "pathOption:druid:kaznodzieja_xaviusa:11:sluga_legionu": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:zniszczenie"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cierpienie"
+      }
+    ],
+    "pathOption:druid:kaznodzieja_xaviusa:11:sluga_pustki": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cien"
+      }
+    ],
+    "pathOption:szaman:elementalista_kregu_ziemi:19:piaty_zywiol": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:tkanie_mgiel"
+      }
+    ],
+    "pathOption:szaman:stroz_duchow_dziczy:1:zwierzece_duchy": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:dzikosc"
+      }
+    ],
+    "pathOption:szaman:medrzec_glebin:1:moc_zmarznietych_morz": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_mrozu",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:szaman:medrzec_glebin:1:sluby_ubostwa": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:ogien"
+      }
+    ],
+    "pathOption:szaman:medrzec_glebin:14:kapelan": [
+      {
+        "kind": "choice",
+        "id": "ksiega",
+        "options": [
+          {
+            "id": "swiatlo_kaplana",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:swiatlo_kaplana",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "dyscyplina",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:dyscyplina",
+                "maxCircle": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:szaman:kultysta_mlota_zmierzchu:1:dominacja_zywiolow": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:harmonia_zywiolow"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_zmierzchu"
+      }
+    ],
+    "pathOption:szaman:mowca_duchow:4:pierwotny_szaman": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:odnowienie",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:szaman:bagienny_pustelnik:13:jestem_wcieleniem_bagna": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_moczarow",
+        "circle": 3
+      }
+    ],
+    "pathOption:szaman:goblinska_szkola_szamanizmu:3:aneks_do_umowy": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_paktow",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:1:chciwy_mag_na_sciezce_upadku": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:magia_uniwersalna",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_ognia",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_mrozu",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
+        "maxCircle": 1
+      }
+    ],
+    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:12:magia_prawem_odwaznych": [
+      {
+        "kind": "choice",
+        "id": "ksiega",
+        "options": [
+          {
+            "id": "ksiega_ognia",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:ksiega_ognia",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "ksiega_mrozu",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:ksiega_mrozu",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "ksiega_mocy_tajemnych",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
+                "maxCircle": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:czarnoksieznik:lowca_demonow:1:sciezka_illidari": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:demonologia"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_magii_chaosu"
+      }
+    ],
+    "pathOption:czarnoksieznik:czarownik_pustki:1:ksiega_cienia": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cien",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:czarnoksieznik:czarownik_pustki:18:swiadek_nienazwanego": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:cien",
+        "circle": 3
+      }
+    ],
+    "pathOption:czarnoksieznik:lamacz_umyslow:1:ciemiezyciel": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:demonologia"
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_dominacji"
+      }
+    ],
+    "pathOption:czarnoksieznik:plugawiciel_krwi:1:oblakana_magia_krwi": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_krwi"
+      }
+    ],
+    "pathOption:mag:spaczony_mag:1:zakazana_magia": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cierpienie"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:ksiega_mrozu"
+      }
+    ],
+    "pathOption:mag:spaczony_mag:8:zglebianie_demonologii": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:demonologia",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:mag:dziedzic_tytanow:22:wywyzszenie_konstelara": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_kosmosu"
+      }
+    ],
+    "pathOption:mag:alchemik:1:poczatek_drogi_ku_poznaniu": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i"
+      },
+      {
+        "kind": "alchemyFreeRecipes",
+        "circle": 1,
+        "count": 3
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_tajemnic_alchemicznych:herbalizm"
+      }
+    ],
+    "pathOption:mag:alchemik:15:wielkie_dzielo": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+        "circle": 3
+      }
+    ],
+    "pathOption:mag:piromanta:1:mag_wszelkiego_ognia": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ogien"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:ksiega_mrozu"
+      }
+    ],
+    "pathOption:mag:piromanta:22:pelnia_piromancji": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ogien",
+        "circle": 3
+      }
+    ],
+    "pathOption:majster:goblinska_inzynieria:5:goblinska_alchemia": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+        "maxCircle": 1
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_tajemnic_alchemicznych:herbalizm"
+      }
+    ],
+    "pathOption:majster:inzynieria_plagi:3:aptekarz": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+        "maxCircle": 2
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_tajemnic_alchemicznych:herbalizm"
+      }
+    ],
+    "pathOption:majster:inzynieria_plagi:17:konsyliarz": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
+        "circle": 3
+      }
+    ],
+    "pathOption:majster:inzynieria_plonacego_legionu:18:portale_kosmiczne": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:zniszczenie",
+        "circle": 3
+      }
+    ],
+    "pathOption:majster:tytaniczna_inzynieria:4:architekt_rzeczywistosci": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych"
+      }
+    ],
+    "pathOption:majster:inzynieria_mogu:1:zyciodajna_anima": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:ksiega_krwi"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:rozbiorka"
+      }
+    ],
+    "pathOption:majster:inzynieria_saperska:1:miny_i_pulapki": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:przetrwanie"
+      },
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:wsparcie"
+      }
+    ],
+    "pathOption:majster:inzynieria_saperska:15:snajper": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:strzelectwo"
+      }
+    ],
+    "talent:wojownik:10:specjalizacja_furia": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:furia",
+        "circle": 3
+      }
+    ],
+    "talent:wojownik:10:specjalizacja_orez": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:orez",
+        "circle": 3
+      }
+    ],
+    "talent:wojownik:10:specjalizacja_protekcja": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:protekcja",
+        "circle": 3
+      }
+    ],
+    "talent:paladyn:10:cel_zycia_ochrona": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ochrona",
+        "circle": 3
+      }
+    ],
+    "talent:paladyn:10:cel_zycia_pomsta": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:pomsta",
+        "circle": 3
+      }
+    ],
+    "talent:paladyn:10:cel_zycia_swiatlo": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:swiatlo",
+        "circle": 3
+      }
+    ],
+    "talent:lowca:10:strzelec_wyborowy": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:strzelectwo",
+        "circle": 3
+      }
+    ],
+    "talent:lowca:10:mistrz_przetrwania": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:przetrwanie",
+        "circle": 3
+      }
+    ],
+    "talent:lowca:10:wladca_bestii": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:wladza_nad_zwierzetami",
+        "circle": 3
+      }
+    ],
+    "talent:lotr:10:cichy_ale_zabojczy": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:zabojstwo",
+        "circle": 3
+      }
+    ],
+    "talent:lotr:10:zabojca_cieni": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:mistrzostwo_cieni",
+        "circle": 3
+      }
+    ],
+    "talent:lotr:10:najwiekszy_szermierz_na_calym_azeroth": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:walka",
+        "circle": 3
+      }
+    ],
+    "talent:kaplan:10:objecia_cieni": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:cien",
+        "circle": 3
+      }
+    ],
+    "talent:kaplan:10:sluzba_dyscyplinarna": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:dyscyplina",
+        "circle": 3
+      }
+    ],
+    "talent:kaplan:10:zawierzenie_swiatlu": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:swiatlo_kaplana",
+        "circle": 3
+      }
+    ],
+    "talent:mnich:10:medycyna_poludnia": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:tkanie_mgiel",
+        "circle": 3
+      }
+    ],
+    "talent:mnich:10:wiatr_jak_podloga": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:chodzacy_po_wietrze",
+        "circle": 3
+      }
+    ],
+    "talent:mnich:10:zawodowy_alkoholik": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:gorzelnik",
+        "circle": 3
+      }
+    ],
+    "talent:druid:10:straznik_rownowagi": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:rownowaga",
+        "circle": 3
+      }
+    ],
+    "talent:druid:10:druid_pazura": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:dzikosc",
+        "circle": 3
+      }
+    ],
+    "talent:druid:10:wielki_uzdrowiciel": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:odnowienie",
+        "circle": 3
+      }
+    ],
+    "talent:szaman:10:mistrzostwo_zywiolow_powietrze": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:powietrze",
+        "circle": 3
+      }
+    ],
+    "talent:szaman:10:mistrzostwo_zywiolow_ogien": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ogien",
+        "circle": 3
+      }
+    ],
+    "talent:szaman:10:mistrzostwo_zywiolow_ziemia": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ziemia",
+        "circle": 3
+      }
+    ],
+    "talent:szaman:10:mistrzostwo_zywiolow_woda": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:woda",
+        "circle": 3
+      }
+    ],
+    "talent:czarnoksieznik:10:mistrzostwo_zniszczenia": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:zniszczenie",
+        "circle": 3
+      }
+    ],
+    "talent:czarnoksieznik:10:mistrzostwo_demonologii": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:demonologia",
+        "circle": 3
+      }
+    ],
+    "talent:czarnoksieznik:10:mistrzostwo_cierpienia": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:cierpienie",
+        "circle": 3
+      }
+    ],
+    "talent:mag:10:specjalizacja_w_magii_ognia": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_ognia",
+        "circle": 3
+      }
+    ],
+    "talent:mag:10:specjalizacja_w_magii_mrozu": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_mrozu",
+        "circle": 3
+      }
+    ],
+    "talent:mag:10:specjalizacja_w_magii_tajemnej": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_mocy_tajemnych",
+        "circle": 3
+      }
+    ],
+    "talent:majster:10:specjalizacja_rozbiorka": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:rozbiorka",
+        "circle": 3
+      }
+    ],
+    "talent:majster:10:specjalizacja_wsparcie": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:wsparcie",
+        "circle": 3
+      }
+    ],
+    "talent:majster:10:specjalizacja_fortyfikacja": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:fortyfikacja",
+        "circle": 3
+      }
+    ],
+    "talent:rycerz_smierci:10:wladca_smierci": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:czarna_ksiega_smierci",
+        "circle": 3
+      }
+    ],
+    "talent:lowca_demonow:10:postrach_wirujacej_otchlani": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_magii_chaosu",
+        "circle": 3
+      }
+    ],
+    "talent:krwowego_kultysty:10:wybraniec_krwawych_bostw": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_krwi",
+        "circle": 3
+      }
+    ],
+    "talent:druid:grzybomanta:10:medrzec_grzybni": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:wielka_ksiega_grzybow",
+        "circle": 3
+      }
+    ],
+    "talent:paladyn:10:tarcza_to_zycie": [
+      {
+        "kind": "schoolCircle",
+        "schoolId": "abilitySchool:ksiega_tarczownika",
+        "circle": 3
+      }
+    ],
+    "pathOption:lotr:przedsiebiorca:1:znana_twarz": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:mistrzostwo_cieni"
+      }
+    ],
+    "pathOption:lotr:bukanier:1:walka_na_otwartym_morzu": [
+      {
+        "kind": "schoolLoss",
+        "schoolId": "abilitySchool:mistrzostwo_cieni"
+      }
+    ],
+    "pathOption:druid:druid_koszmaru:6:mroczna_strona_cyklu": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cien",
+        "maxCircle": 2
+      }
+    ],
+    "pathOption:majster:inzynieria_plonacego_legionu:1:demoniczna_technologia": [
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:zniszczenie",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:cierpienie",
+        "maxCircle": 1
+      },
+      {
+        "kind": "schoolAccess",
+        "schoolId": "abilitySchool:demonologia",
+        "maxCircle": 1
+      },
+      {
+        "kind": "choice",
+        "id": "krag_ii",
+        "options": [
+          {
+            "id": "zniszczenie",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:zniszczenie",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "cierpienie",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:cierpienie",
+                "maxCircle": 2
+              }
+            ]
+          },
+          {
+            "id": "demonologia",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:demonologia",
+                "maxCircle": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:lotr:bukanier:1:zycie_portowe": [
+      {
+        "kind": "choice",
+        "id": "ksiega",
+        "options": [
+          {
+            "id": "powietrze",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:powietrze",
+                "maxCircle": 1
+              }
+            ]
+          },
+          {
+            "id": "woda",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:woda",
+                "maxCircle": 1
+              }
+            ]
+          },
+          {
+            "id": "gorzelnik",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:gorzelnik",
+                "maxCircle": 1
+              }
+            ]
+          },
+          {
+            "id": "ksiega_harpunnika",
+            "grants": [
+              {
+                "kind": "schoolAccess",
+                "schoolId": "abilitySchool:ksiega_harpunnika",
+                "maxCircle": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:lotr:szef_kuchni:5:podstawy_warzenia": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_tajemnic_alchemicznych:herbalizm"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:ksiega_tajemnic_alchemicznych:specyficzne_wywary"
+      }
+    ],
+    "talent:wojownik:5:krzykacz": [
+      {
+        "kind": "ability",
+        "abilityId": "ability:orez:okrzyk_bitewny"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:furia:demoralizujacy_okrzyk"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:protekcja:prowokujacy_okrzyk"
+      },
+      {
+        "kind": "ability",
+        "abilityId": "ability:protekcja:okrzyk_obronny"
+      }
+    ],
+    "talent:druid:5:symbioza": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:odnowienie:orzezwienie",
+        "ops": [
+          {
+            "op": "setCooldown",
+            "cooldown": {
+              "every": 5,
+              "unit": "turn"
+            }
+          },
+          {
+            "op": "setCost",
+            "resource": "energy",
+            "amount": 0
+          }
+        ],
+        "note": "przywraca Energię zarówno sojusznikowi, jak i rzucającemu Druidowi"
+      }
+    ],
+    "talent:druid:5:wieksze_orzezwienie": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:odnowienie:orzezwienie",
+        "ops": [
+          {
+            "op": "setCooldown",
+            "cooldown": {
+              "every": 3,
+              "unit": "turn"
+            }
+          }
+        ],
+        "note": "Przywraca dodatkowo 2 punkty Energii celowi."
+      }
+    ],
+    "pathOption:druid:druid_kla:1:wezowe_formy": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:dzikosc:forma_kota",
+        "rename": "Forma Kobry",
+        "note": "W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu)."
+      },
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:dzikosc:forma_niedzwiedzia",
+        "rename": "Forma Żmiji",
+        "note": "zwiększając szansę na Unik o 5 i zapewniając Ochronę (10)"
+      }
+    ],
+    "talent:paladyn:5:uderzenie_sprawiedliwosci": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:pomsta:piesc_sprawiedliwosci",
+        "ops": [
+          {
+            "op": "setCooldown",
+            "cooldown": {
+              "every": 4,
+              "unit": "turn"
+            }
+          }
+        ],
+        "note": "Zmniejsza koszt „Pięści Sprawiedliwości” o 50%."
+      }
+    ],
+    "talent:rycerz_smierci:20:desakracja": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:ochrona:konsekracja",
+        "ops": [
+          {
+            "op": "addCost",
+            "resource": "energy",
+            "amount": -1
+          }
+        ]
+      }
+    ],
+    "talent:mnich:25:pijak": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:gorzelnik:antalek",
+        "ops": [
+          {
+            "op": "setCost",
+            "resource": "energy",
+            "amount": 0
+          }
+        ]
+      }
+    ],
+    "talent:lotr:25:brudne_sztuczki": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:zabojstwo:garota",
+        "ops": [
+          {
+            "op": "setCost",
+            "resource": "energy",
+            "amount": 0
+          }
+        ],
+        "note": "Od teraz te zdolności zadają obrażenia prawdziwe."
+      },
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:zabojstwo:cios_ponizej_pasa",
+        "ops": [
+          {
+            "op": "setCost",
+            "resource": "energy",
+            "amount": 0
+          }
+        ],
+        "note": "Od teraz te zdolności zadają obrażenia prawdziwe."
+      }
+    ],
+    "pathOption:czarnoksieznik:czarownik_pustki:10:wyssanie_umyslu": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:cierpienie:wyssanie_zycia",
+        "ops": [
+          {
+            "op": "addRange",
+            "amount": 3
+          }
+        ],
+        "note": "zwiększa obrażenia tej zdolności do 1d8+1/15 INT"
+      }
+    ],
+    "talent:szaman:15:opt_4": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:powietrze:tarcza_wichrow",
+        "ops": [
+          {
+            "op": "addCost",
+            "resource": "energy",
+            "amount": -1
+          }
+        ],
+        "note": "zyskują +10 szansy na sukces"
+      },
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:powietrze:tarcza_blyskawic",
+        "ops": [
+          {
+            "op": "addCost",
+            "resource": "energy",
+            "amount": -1
+          }
+        ],
+        "note": "zyskują +10 szansy na sukces"
+      },
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:ziemia:tarcza_ziemi",
+        "ops": [
+          {
+            "op": "addCost",
+            "resource": "energy",
+            "amount": -1
+          }
+        ],
+        "note": "zyskują +10 szansy na sukces"
+      },
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:woda:tarcza_orzezwiajacych_wod",
+        "ops": [
+          {
+            "op": "addCost",
+            "resource": "energy",
+            "amount": -1
+          }
+        ],
+        "note": "zyskują +10 szansy na sukces"
+      }
+    ],
+    "talent:krwowego_kultysty:20:krwawy_wiatr": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:ksiega_krwi:nova_krwi",
+        "ops": [
+          {
+            "op": "addCost",
+            "resource": "health",
+            "amount": -1
+          }
+        ]
+      }
+    ],
+    "talent:paladyn:5:kawalerzysta": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:pomsta:wierzchowiec_krzyzowca",
+        "ops": [
+          {
+            "op": "setCastTime",
+            "castTime": {
+              "free": true
+            }
+          }
+        ],
+        "note": "jego podstawowy koszt jest obniżony o 2"
+      }
+    ],
+    "talent:mnich:20:torpeda": [
+      {
+        "kind": "modifyAbility",
+        "abilityId": "ability:chodzacy_po_wietrze:turlanie_sie",
+        "ops": [
+          {
+            "op": "addRange",
+            "amount": 1
+          }
+        ]
+      }
     ]
   },
   "notGrants": {
@@ -2302,5 +4894,20 @@
       "reason": "a summoned creature's own skills, not the character's",
       "mentions": ["skill:mistycyzm (2)", "skill:wyczucie_aury (3)"]
     }
+  },
+  "unlockNotGrants": {
+    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16:bezpiecznie_kroczacy_w_mrok": "Mentions other creatures' access to a book (damage bonus), not the character's.",
+    "pathOption:druid:druid_koszmaru:6:mroczna_strona_cyklu": "Granted (Cień I–II); the circle III part \"Na poziomie 15-tym\" is level-gated and stays text. TODO(rules): level-gated grants.",
+    "pathOption:druid:druid_plomieni:7:spalenie_dla_mocy": "Loses one ability (\"Orzeźwienie\"), not a book. TODO(rules): ability removal is not a grant kind yet.",
+    "pathOption:kaplan:dziedzic_starozytnych:11:kroniki_obelisku_ksiezyca": "Conditional on the \"Strażnik Zniszczenia\" bonus (\"Jeśli posiadasz bonus…\").",
+    "pathOption:kaplan:kultysta_przedwiecznych_bogow:7:powierzchnia_swieci_jasno_skrywajac_cienie": "TODO(rules): loss of Światło Kapłana from level 16 with a PU refund; level-gated grants are not modelled yet.",
+    "pathOption:kaplan:straznik_umarlych:8:aura_grobu": "Mentions other creatures' access to a book (damage bonus), not the character's.",
+    "pathOption:kaplan:zawierzony_smokom:12:opt_2": "Depends on the dragonflight (Smocze Stado) and on INT 40; neither is a stored choice yet.",
+    "pathOption:lotr:bukanier:1:zycie_portowe": "Granted (circle I of one picked book); the circle II picks \"Na poziomie 10-tym i 20-tym\" are level-gated and stay text. TODO(rules): level-gated grants.",
+    "pathOption:lotr:przedsiebiorca:17:cwany_osobnik_jesli_twoja_reputacja_jest_na": "Conditional on the character's reputation (\"Jeśli twoja reputacja…\"); not a standing grant.",
+    "pathOption:lotr:szef_kuchni:5:podstawy_warzenia": "States that the character does NOT get access to the book (\"nie otrzymujesz dostępu\"); its abilities are given one by one.",
+    "pathOption:majster:inzynieria_plonacego_legionu:9:demoniczny_rozwoj": "Circle II of the books not picked earlier at \"Demoniczna Technologia\"; cross-option choices are not modelled. TODO(rules).",
+    "pathOption:szaman:goblinska_szkola_szamanizmu:21:specjalizacja": "Circle III of the book picked earlier at \"Żywiołowy Technik\"; cross-option choices are not modelled. TODO(rules).",
+    "pathOption:szaman:kultysta_mlota_zmierzchu:22:zywiolowe_wywyzszenie": "A requirement (\"wymaga dostępu do … 3-ciego Kręgu\"), not a grant."
   }
 }
