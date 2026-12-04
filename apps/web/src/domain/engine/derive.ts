@@ -6,7 +6,13 @@
  * increases, chance bonuses) come from the handbook's grant data
  * (./handbookGrants.ts) for every entry the choices point at: race and origin
  * (with their handbook child abilities), class, path options, talents and
- * other owned abilities. The other areas still use v1 rule data.
+ * other owned abilities. So do the numeric bonuses: characteristics, resource
+ * maxima, destiny points, movement, speed, PU pools and armor. v1 rule data
+ * still gives abilities, schools, alchemy slots, quest rewards, alchemy recipe
+ * PU and the "ability or PU" conditional (the unlocks area).
+ * Old saves: where the v1 ledger grants more than the handbook (a skill rank,
+ * a numeric bonus), the difference is kept as a grant from
+ * LEGACY_GRANT_SOURCE, so nothing drops silently; shadow mode reports each.
  * KNOWN LIMITATION (until the unlocks area): `abilities` (the ability list) is
  * still v1 ownership (v1 race books, decisions), while skill grants follow the
  * handbook's race/origin parentage. They can disagree: a race ability the v1
@@ -59,13 +65,21 @@ import {
 import type {
   SkillKey,
   UnifiedGrantEffects,
-  UnifiedPointsBonuses,
   UnifiedResourceMaxBonuses,
 } from "@/types/grants/unified";
 import type { TalentTier } from "@/types/talentProgression";
-import { type GrantedEntry, collectSkillGrants } from "./handbookGrants";
+import type { GrantPointPool } from "@wrpg/handbook";
+import {
+  type GrantedEntry,
+  type MovementKey,
+  collectHandbookGrants,
+} from "./handbookGrants";
 import { mapV1Id, mapV1PathOption } from "./idMap/idMap";
-import type { EngineInputs, EngineModifier } from "./inputs";
+import {
+  BASE_DESTINY_POINTS,
+  type EngineInputs,
+  type EngineModifier,
+} from "./inputs";
 import {
   type DerivedSkill,
   type SkillContribution,
@@ -85,8 +99,18 @@ export interface Breakdown {
   parts: Contribution[];
 }
 
-export type ResourceBonusKey = keyof UnifiedResourceMaxBonuses;
-export type PointsBonusKey = keyof UnifiedPointsBonuses;
+export type ResourceBonusKey =
+  | keyof UnifiedResourceMaxBonuses
+  | "classResource";
+export type PointsBonusKey = GrantPointPool | "alchemyRecipePu";
+export const POINTS_BONUS_KEYS: readonly PointsBonusKey[] = [
+  "generalPu",
+  "freeBasicPu",
+  "battleSkillPu",
+  "advancedSkillPu",
+  "abilityPu",
+  "alchemyRecipePu",
+];
 
 export interface DerivedCharacteristic {
   base: number;
@@ -118,7 +142,9 @@ export interface DerivedCharacter {
     energy: { max: number; bonus: Breakdown };
     stamina: { max: number; bonus: Breakdown };
     preparationPoints: { max: number; bonus: Breakdown };
-    destinyPoints: { bonus: Breakdown };
+    destinyPoints: { max: number; bonus: Breakdown };
+    /** Class resource maximum bonus (Triumf baseline…); the base is the class's. */
+    classResource: { bonus: Breakdown };
   };
   armorBonus: Breakdown;
   points: Record<PointsBonusKey, Breakdown>;
@@ -130,7 +156,19 @@ export interface DerivedCharacter {
   unlockedSchools: Partial<Record<AbilitySchoolId, string[]>>;
   schoolCircles: Partial<Record<AbilitySchoolId, Breakdown>>;
   alchemyFreeRecipeSlots: Partial<Record<AlchemyCircleKey, Breakdown>>;
-  movement: { movement: number; charge: number; run: number };
+  movement: {
+    movement: number;
+    charge: number;
+    run: number;
+    bonus: Record<MovementKey, Breakdown>;
+  };
+  /** Speed bonus (Szybkość) from grants. */
+  speed: Breakdown;
+  /**
+   * Parts the v1 ledger grants above the handbook ("<area>:<key>" -> amount),
+   * already included in the breakdowns under LEGACY_GRANT_SOURCE.
+   */
+  legacyGrants: Record<string, number>;
   /** Choices that point at rule data that no longer exists ("<source>:<optionId>"). */
   unresolvedChoices: string[];
   /** Handbook grant choices the player has not picked yet (`<entryId>/<choiceId>`). */
@@ -162,6 +200,22 @@ const toEffects = (
     true,
   );
 
+// Numeric bonuses come from the handbook; v1 path/talent rule data keeps only
+// what the handbook has no kind for (alchemy recipe PU).
+const withoutNumericBonuses = ({
+  statBonuses: _stats,
+  resourceMaxBonuses: _resources,
+  pointsBonuses,
+  armorBonus: _armor,
+  ...effects
+}: UnifiedGrantEffects): UnifiedGrantEffects =>
+  pointsBonuses?.alchemyRecipePu
+    ? {
+        ...effects,
+        pointsBonuses: { alchemyRecipePu: pointsBonuses.alchemyRecipePu },
+      }
+    : effects;
+
 const CREATION_ORDER = 0;
 // v1 does not record when a quest was finished; treat quests as the latest source.
 const QUEST_ORDER = Number.POSITIVE_INFINITY;
@@ -180,7 +234,6 @@ const creationSources = (
     creation(
       `race:${inputs.raceId}`,
       toEffects({
-        statBonuses: race.base.stats,
         abilities: (raceBook?.baseAbilities ?? []).flatMap((ability) =>
           ability.id ? [{ id: ability.id }] : [],
         ),
@@ -198,7 +251,6 @@ const creationSources = (
     creation(
       `origin:${inputs.originId}`,
       toEffects({
-        statBonuses: origin.stats,
         abilities: originAbilities.flatMap((ability) =>
           ability.id ? [{ id: ability.id }] : [],
         ),
@@ -209,12 +261,7 @@ const creationSources = (
   const classData = getClassStartingData(inputs.classId);
   if (classData) {
     const sourceId = `class:${inputs.classId}`;
-    const stats: Partial<Record<string, number>> = { ...classData.stats };
-    const { chosenStat, chosenAbilityId } = inputs.creation;
-    if (chosenStat && classData.choiceStats) {
-      stats[chosenStat] =
-        (stats[chosenStat] ?? 0) + classData.choiceStats.bonus;
-    }
+    const { chosenAbilityId } = inputs.creation;
     const starterAbilities = getClassStarterAbilities(inputs.classId);
     const chosenAbility = chosenAbilityId
       ? starterAbilities.choiceGroup.find(
@@ -227,7 +274,6 @@ const creationSources = (
     creation(
       sourceId,
       toEffects({
-        statBonuses: stats,
         abilities: [
           ...starterAbilities.alwaysGranted,
           ...(chosenAbility ? [chosenAbility] : []),
@@ -289,7 +335,9 @@ const decisionSources = (
         sourceId,
         key,
         order: decision.level,
-        effects: toEffects(grants, picked.selectedParameters),
+        effects: withoutNumericBonuses(
+          toEffects(grants, picked.selectedParameters),
+        ),
       });
     }
   }
@@ -309,7 +357,7 @@ const decisionSources = (
       sourceId,
       key: sourceId,
       order: decision.tier,
-      effects: toEffects(option.grants ?? {}),
+      effects: withoutNumericBonuses(toEffects(option.grants ?? {})),
     });
   }
 
@@ -453,8 +501,25 @@ const breakdownMap = <K extends string>(
 
 const floorNonNegative = (value: number) => Math.max(0, Math.floor(value));
 
-/** Breakdown source of the levels a v1 ledger grant gives above the handbook. */
-export const LEGACY_SKILL_GRANT_SOURCE = "v1:legacy-grant";
+/** Breakdown source of what a v1 ledger grant gives above the handbook. */
+export const LEGACY_GRANT_SOURCE = "v1:legacy-grant";
+/** @deprecated name kept for the skills area; same source as LEGACY_GRANT_SOURCE. */
+export const LEGACY_SKILL_GRANT_SOURCE = LEGACY_GRANT_SOURCE;
+
+/**
+ * v1 stop-gap (#35): adds the part of a v1 ledger total above what the grants
+ * give, under LEGACY_GRANT_SOURCE; returns the added amount (0 when none).
+ * Exported for derive.test.ts.
+ */
+export const addLegacyFloor = (
+  target: Breakdown,
+  ledgerTotal: number | undefined,
+): number => {
+  const extra = (ledgerTotal ?? 0) - target.total;
+  if (extra <= 0) return 0;
+  addPart(target, LEGACY_GRANT_SOURCE, extra);
+  return extra;
+};
 
 /**
  * v1 stop-gap (#35): where the v1 ledger grants a skill higher than the
@@ -487,6 +552,26 @@ export const withLegacyFloors = (
     }
   }
   return result;
+};
+
+const deriveAbilities = (
+  abilityGrants: ReadonlyMap<string, string[]>,
+  bought: ReadonlySet<string>,
+): Record<string, DerivedAbility> => {
+  const abilities: Record<string, DerivedAbility> = {};
+  for (const v1Id of new Set([...abilityGrants.keys(), ...bought])) {
+    const handbookId = mapV1Id("abilities", v1Id);
+    const key = handbookId ?? `v1:${v1Id}`;
+    abilities[key] ??= { handbookId, v1Ids: [], grantedBy: [], bought: false };
+    const ability = abilities[key];
+    ability.v1Ids.push(v1Id);
+    for (const sourceId of abilityGrants.get(v1Id) ?? []) {
+      if (!ability.grantedBy.includes(sourceId))
+        ability.grantedBy.push(sourceId);
+    }
+    ability.bought ||= bought.has(v1Id);
+  }
+  return abilities;
 };
 
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
@@ -583,6 +668,76 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     }
     return breakdown;
   };
+  // Handbook numeric grants need the ability list (owned abilities), so they
+  // are collected here; modifiers go on top afterwards.
+  const abilities = deriveAbilities(abilityGrants, bought);
+  const handbook = collectHandbookGrants(
+    grantedHandbookEntries(inputs, abilities, unresolvedChoices),
+    inputs.grantChoices,
+  );
+  unresolvedChoices.push(...handbook.unresolved.map((id) => `handbook:${id}`));
+  const { stats } = handbook;
+  const addParts = (
+    target: Breakdown,
+    parts: readonly { sourceId: string; amount: number }[] | undefined,
+  ) => {
+    for (const part of parts ?? []) addPart(target, part.sourceId, part.amount);
+  };
+  for (const stat of CHARACTERISTICS) {
+    addParts(statGrants[stat], stats.characteristics[stat]);
+  }
+  for (const [key, parts] of Object.entries(stats.resourceMax)) {
+    addParts(breakdownMap(resourceBonus, key as ResourceBonusKey), parts);
+  }
+  addParts(breakdownMap(resourceBonus, "destinyPoints"), stats.destinyPoints);
+  for (const [key, parts] of Object.entries(stats.points)) {
+    addParts(breakdownMap(points, key as PointsBonusKey), parts);
+  }
+  addParts(armorBonus, stats.armor);
+  const speed = emptyBreakdown();
+  addParts(speed, stats.speed);
+  const movementBonus = {
+    movement: emptyBreakdown(),
+    charge: emptyBreakdown(),
+    run: emptyBreakdown(),
+  };
+  for (const key of ["movement", "charge", "run"] as const) {
+    addParts(movementBonus[key], stats.movement[key]);
+  }
+
+  // v1 stop-gap (#35): ledger totals above the grants stay as legacy grants.
+  const legacyGrants: Record<string, number> = {};
+  const legacy = inputs.v1LegacyNumericGrants;
+  const floor = (id: string, target: Breakdown, total: number | undefined) => {
+    const added = addLegacyFloor(target, total);
+    if (added) legacyGrants[id] = added;
+  };
+  if (legacy) {
+    for (const stat of CHARACTERISTICS) {
+      floor(
+        `characteristic:${stat}`,
+        statGrants[stat],
+        legacy.characteristics[stat],
+      );
+    }
+    for (const [key, total] of Object.entries(legacy.resourceMax)) {
+      floor(
+        `resourceMax:${key}`,
+        breakdownMap(resourceBonus, key as ResourceBonusKey),
+        total,
+      );
+    }
+    for (const [key, total] of Object.entries(legacy.points)) {
+      floor(
+        `points:${key}`,
+        breakdownMap(points, key as PointsBonusKey),
+        total,
+      );
+    }
+    floor("armor", armorBonus, legacy.armor);
+  }
+
+  // Modifiers (hand edits, equipment) go on top of grants and legacy floors.
   for (const modifier of inputs.modifiers) {
     const { target } = modifier;
     if (target.kind === "resourceMax") {
@@ -594,19 +749,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       armorBonus.total += modifier.amount;
     }
     // damage and um targets are typed only until the combat slice.
-  }
-
-  // v1 stop-gap (#35): ledger stat grants replace rule-data ones.
-  const v1Ledger = inputs.v1LedgerGrants;
-  if (v1Ledger) {
-    for (const stat of CHARACTERISTICS) {
-      statGrants[stat] = emptyBreakdown();
-      for (const [sourceId, amount] of Object.entries(
-        v1Ledger.statBonuses[stat] ?? {},
-      )) {
-        addPart(statGrants[stat], sourceId, amount ?? 0);
-      }
-    }
   }
 
   const characteristics = Object.fromEntries(
@@ -634,27 +776,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   ) as Record<Characteristic, DerivedCharacteristic>;
   const total = (stat: Characteristic) => characteristics[stat].total;
 
-  const abilities: Record<string, DerivedAbility> = {};
-  for (const v1Id of new Set([...abilityGrants.keys(), ...bought])) {
-    const handbookId = mapV1Id("abilities", v1Id);
-    const key = handbookId ?? `v1:${v1Id}`;
-    abilities[key] ??= { handbookId, v1Ids: [], grantedBy: [], bought: false };
-    const ability = abilities[key];
-    ability.v1Ids.push(v1Id);
-    for (const sourceId of abilityGrants.get(v1Id) ?? []) {
-      if (!ability.grantedBy.includes(sourceId))
-        ability.grantedBy.push(sourceId);
-    }
-    ability.bought ||= bought.has(v1Id);
-  }
-
-  const handbookSkills = collectSkillGrants(
-    grantedHandbookEntries(inputs, abilities, unresolvedChoices),
-    inputs.grantChoices,
-  );
-  unresolvedChoices.push(
-    ...handbookSkills.unresolved.map((id) => `handbook:${id}`),
-  );
+  const handbookSkills = handbook;
   const skillChance: Record<SkillKey, Breakdown> = {};
   for (const [key, parts] of Object.entries(handbookSkills.chances)) {
     skillChance[key] = emptyBreakdown();
@@ -712,25 +834,30 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         ),
         bonus: resource("preparationPoints"),
       },
-      destinyPoints: { bonus: resource("destinyPoints") },
+      destinyPoints: {
+        max: floorNonNegative(
+          BASE_DESTINY_POINTS + resource("destinyPoints").total,
+        ),
+        bonus: resource("destinyPoints"),
+      },
+      classResource: { bonus: resource("classResource") },
     },
     armorBonus,
-    points: {
-      triumfBaseline: points.triumfBaseline ?? emptyBreakdown(),
-      preparationPoints: points.preparationPoints ?? emptyBreakdown(),
-      freeBasicPu: points.freeBasicPu ?? emptyBreakdown(),
-      generalPu: points.generalPu ?? emptyBreakdown(),
-      alchemyRecipePu: points.alchemyRecipePu ?? emptyBreakdown(),
-    },
+    points: Object.fromEntries(
+      POINTS_BONUS_KEYS.map((key) => [key, points[key] ?? emptyBreakdown()]),
+    ) as Record<PointsBonusKey, Breakdown>,
     abilities,
     unlockedSchools,
     schoolCircles,
     alchemyFreeRecipeSlots,
     movement: {
-      movement: calculateMovement(total("AGY")),
-      charge: calculateCharge(total("AGY")),
-      run: calculateRun(total("AGY")),
+      movement: calculateMovement(total("AGY")) + movementBonus.movement.total,
+      charge: calculateCharge(total("AGY")) + movementBonus.charge.total,
+      run: calculateRun(total("AGY")) + movementBonus.run.total,
+      bonus: movementBonus,
     },
+    speed,
+    legacyGrants,
     unresolvedChoices,
     pendingChoices: handbookSkills.pendingChoices,
   };

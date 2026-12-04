@@ -1,6 +1,7 @@
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { CHARACTERISTIC_UPGRADE_COSTS } from "@/lib/puSpending";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
 import {
   type LegendGridColumn,
@@ -46,15 +47,22 @@ export function CharacteristicsGrid() {
   const characteristics = useCharacterStore(
     (state) => state.character.characteristics,
   );
-  const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal,
-  );
+  const derived = useDerivedCharacter();
   const updateCharacteristic = useCharacterStore(
     (state) => state.updateCharacteristic,
   );
 
   const rows: LegendGridRow[] = CHARACTERISTICS.map((characteristicKey) => {
     const characteristic = characteristics[characteristicKey];
+    // Engine values (#35): grants from the handbook (plus any hand-edited
+    // part of an old save's bonus), so the row still adds up to the total.
+    const total = derived.characteristics[characteristicKey].total;
+    const bonus =
+      total -
+      characteristic.base -
+      characteristic.development -
+      characteristic.equipment -
+      characteristic.temporary;
     const normalizeDevelopment = (value: number): number => {
       const clamped = Math.max(0, Math.min(20, Math.floor(value)));
       return Math.round(clamped / 5) * 5;
@@ -78,7 +86,7 @@ export function CharacteristicsGrid() {
             }),
         },
         bonus: {
-          value: characteristic.bonus,
+          value: bonus,
           type: "number",
           readOnly: true,
           description: "Bonus Cech jest wyliczany automatycznie",
@@ -122,7 +130,7 @@ export function CharacteristicsGrid() {
             }),
         },
         total: {
-          value: getCharacteristicTotal(characteristicKey),
+          value: total,
           type: "number",
           readOnly: true,
         },

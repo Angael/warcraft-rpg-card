@@ -28,7 +28,7 @@ export const updateTrackedResource = (
   const currentMax =
     updates.max !== undefined
       ? normalizeResourceValue(updates.max)
-      : character.resources[resource].max;
+      : deriveFromV1(character).resources[resource].max;
 
   if (updates.current !== undefined) {
     normalizedUpdates.current =
@@ -52,7 +52,7 @@ export const updatePreparationPoints = (
 ): Character => {
   const normalizedPoints = normalizeResourceValue(points);
   const maxPoints = normalizeNonNegativeValue(
-    character.resources.maxPreparationPoints,
+    deriveFromV1(character).resources.preparationPoints.max,
   );
 
   return produce(character, (draft) => {
@@ -66,7 +66,7 @@ export const updateDestinyPoints = (
 ): Character => {
   const normalizedPoints = normalizeResourceValue(points);
   const maxPoints = normalizeNonNegativeValue(
-    character.resources.maxDestinyPoints,
+    deriveFromV1(character).resources.destinyPoints.max,
   );
 
   return produce(character, (draft) => {

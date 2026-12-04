@@ -161,8 +161,8 @@ describe("v1 hand-edited bonuses", () => {
   });
 });
 
-describe("v1 ledger stat grants (stop-gap until the characteristics area)", () => {
-  it("matches main for ledger stat grants; chance grants come from the handbook", () => {
+describe("v1 ledger stat grants above the handbook (legacy floor)", () => {
+  it("keeps a ledger stat grant above the handbook; chance grants come from the handbook", () => {
     const character = load((c) => {
       // An old save whose class stat and chance grants differ from rule data.
       c.grantLedger.statBonuses.STR = { "class:wojownik": 7 };
@@ -178,7 +178,11 @@ describe("v1 ledger stat grants (stop-gap until the characteristics area)", () =
     // shadow mode reports it.
     expect(derived.skills.unik.chanceBonus.total).toBe(0);
     const shadow = compareWithLegacy(character).mismatches;
-    expect(shadow.some((m) => m.id === "STR")).toBe(true);
+    expect(
+      shadow.some(
+        (m) => m.area === "stat_legacy_grant" && m.id === "characteristic:STR",
+      ),
+    ).toBe(true);
     expect(shadow).toContainEqual({
       area: "skill_chance_bonus",
       id: "unik",

@@ -1,9 +1,10 @@
 /**
- * Why: skill grants rebuilt from choices (#35 "Grants rebuilt from choices", skills area). Reads
- * the handbook's engine rule data (@wrpg/handbook/grants.json) for the entries a character's
- * choices point at (race, origin, class, path options, talents, owned abilities) and returns the
- * skill grants per source (ranks, rank increases, chance bonuses), so derive() needs no v1 rule
- * data or stored ledger for them.
+ * Why: grants rebuilt from choices (#35 "Grants rebuilt from choices", skills, characteristics
+ * and resources areas). Reads the handbook's engine rule data (@wrpg/handbook/grants.json) for
+ * the entries a character's choices point at (race, origin, class, path options, talents, owned
+ * abilities) and returns the grants per source: skill grants (ranks, rank increases, chance
+ * bonuses) and numeric bonuses (characteristics, resource maxima, destiny points, movement,
+ * speed, PU pools, armor), so derive() needs no v1 rule data or stored ledger for them.
  * Race and origin abilities are reached only through their race or origin (handbook parentage),
  * never through v1 ownership: v1 race books miss some and hold other races' abilities.
  * Use in: derive.ts (skill grants), inputs.ts (translating a v1 pick into a choice option id).
@@ -12,10 +13,16 @@
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
 import {
+  GRANT_CHARACTERISTICS,
   type Grant,
+  type GrantCharacteristic,
   type GrantChoiceOption,
+  type GrantPointPool,
+  type GrantResource,
   type HandbookGrants,
+  type StatGrant,
   choiceKey,
+  isStatGrant,
 } from "@wrpg/handbook";
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
 import { mapV1Id } from "./idMap/idMap";
@@ -71,6 +78,8 @@ export interface HandbookSkillGrants {
   increases: Record<SkillKey, SkillContribution[]>;
   /** `skillChance` grants: per source, the chance bonus it adds. */
   chances: Record<SkillKey, SkillContribution[]>;
+  /** Numeric bonuses (characteristics, resources, destiny, movement, speed, PU, armor). */
+  stats: HandbookStatGrants;
   /** Choices with no pick yet (`<entryId>/<choiceId>`). */
   pendingChoices: string[];
   /** Picks for no granted choice or no option, and unknown skills ("<what>:<id>"). */
@@ -107,6 +116,7 @@ export const collectSkillGrants = (
     ranks: {},
     increases: {},
     chances: {},
+    stats: emptyStatGrants(),
     pendingChoices: [],
     unresolved: [],
   };
@@ -115,7 +125,27 @@ export const collectSkillGrants = (
   const apply = (
     sourceId: string,
     grant: GrantChoiceOption["grants"][number],
+    entryId: string,
   ) => {
+    if (isStatGrant(grant)) {
+      const pickKey =
+        grant.kind === "characteristicChoice"
+          ? choiceKey(entryId, grant.id)
+          : undefined;
+      if (pickKey && picks[pickKey] === undefined) {
+        result.pendingChoices.push(pickKey);
+        return;
+      }
+      if (pickKey) usedPicks.add(pickKey);
+      const problem = addStatGrant(
+        result.stats,
+        sourceId,
+        grant,
+        pickKey ? picks[pickKey] : undefined,
+      );
+      if (problem) result.unresolved.push(problem);
+      return;
+    }
     const skillKey = skillKeyOf(grant.skillId);
     if (!skillKey) {
       result.unresolved.push(`skill:${grant.skillId}`);
@@ -150,7 +180,7 @@ export const collectSkillGrants = (
         continue;
       }
       if (grant.kind !== "choice") {
-        apply(sourceId, grant);
+        apply(sourceId, grant, entryId);
         continue;
       }
       const pickKey = choiceKey(entryId, grant.id);
@@ -162,7 +192,7 @@ export const collectSkillGrants = (
       const option = grant.options.find((entry) => entry.id === pick);
       if (!option) continue;
       usedPicks.add(pickKey);
-      for (const inner of option.grants) apply(sourceId, inner);
+      for (const inner of option.grants) apply(sourceId, inner, entryId);
     }
   };
   for (const { sourceId, entryId } of entries) {
@@ -174,4 +204,100 @@ export const collectSkillGrants = (
     if (!usedPicks.has(pickKey)) result.unresolved.push(`${pickKey}:${pick}`);
   }
   return result;
+};
+
+/** All handbook grants of the given entries (skills and numeric bonuses); see collectSkillGrants. */
+export const collectHandbookGrants = (
+  entries: readonly GrantedEntry[],
+  picks: Readonly<Record<string, string>>,
+): HandbookSkillGrants => collectSkillGrants(entries, picks);
+
+// ---------------------------------------------------------------------------------------------
+// Numeric bonuses (characteristics and resources area of #35). Kept apart from the skill code
+// above so parallel work on other grant kinds merges cleanly.
+// ---------------------------------------------------------------------------------------------
+
+export type MovementKey = "movement" | "charge" | "run";
+
+export interface HandbookStatGrants {
+  characteristics: Partial<Record<GrantCharacteristic, SkillContribution[]>>;
+  resourceMax: Partial<Record<GrantResource, SkillContribution[]>>;
+  destinyPoints: SkillContribution[];
+  movement: Record<MovementKey, SkillContribution[]>;
+  speed: SkillContribution[];
+  points: Partial<Record<GrantPointPool, SkillContribution[]>>;
+  armor: SkillContribution[];
+}
+
+export const emptyStatGrants = (): HandbookStatGrants => ({
+  characteristics: {},
+  resourceMax: {},
+  destinyPoints: [],
+  movement: { movement: [], charge: [], run: [] },
+  speed: [],
+  points: {},
+  armor: [],
+});
+
+/** Adds `amount` to the source's part (several grants of one source add up). */
+const addPart = (
+  parts: SkillContribution[],
+  sourceId: string,
+  amount: number,
+) => {
+  if (!amount) return;
+  const existing = parts.find((part) => part.sourceId === sourceId);
+  if (existing) existing.amount += amount;
+  else parts.push({ sourceId, amount });
+};
+
+const isGrantCharacteristic = (
+  value: string | undefined,
+): value is GrantCharacteristic =>
+  (GRANT_CHARACTERISTICS as readonly string[]).includes(value ?? "");
+
+/**
+ * Adds one numeric grant under `sourceId`. `pick` is the stored characteristic id for a
+ * `characteristicChoice`. Returns an unresolved marker when the pick names no characteristic.
+ */
+const addStatGrant = (
+  stats: HandbookStatGrants,
+  sourceId: string,
+  grant: StatGrant,
+  pick: string | undefined,
+): string | undefined => {
+  switch (grant.kind) {
+    case "characteristic":
+      stats.characteristics[grant.stat] ??= [];
+      addPart(stats.characteristics[grant.stat] ?? [], sourceId, grant.amount);
+      return undefined;
+    case "characteristicChoice": {
+      if (!isGrantCharacteristic(pick)) return `characteristic:${pick}`;
+      stats.characteristics[pick] ??= [];
+      addPart(stats.characteristics[pick] ?? [], sourceId, grant.amount);
+      return undefined;
+    }
+    case "resourceMax":
+      stats.resourceMax[grant.resource] ??= [];
+      addPart(stats.resourceMax[grant.resource] ?? [], sourceId, grant.amount);
+      return undefined;
+    case "destinyPoints":
+      addPart(stats.destinyPoints, sourceId, grant.amount);
+      return undefined;
+    case "movement":
+      addPart(stats.movement.movement, sourceId, grant.movement);
+      addPart(stats.movement.charge, sourceId, grant.charge);
+      addPart(stats.movement.run, sourceId, grant.run);
+      return undefined;
+    case "speed":
+      addPart(stats.speed, sourceId, grant.amount);
+      return undefined;
+    case "points":
+      stats.points[grant.pool] ??= [];
+      addPart(stats.points[grant.pool] ?? [], sourceId, grant.amount);
+      return undefined;
+    case "armor":
+      addPart(stats.armor, sourceId, grant.amount);
+      return undefined;
+  }
 };

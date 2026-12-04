@@ -44,15 +44,18 @@ describe("character mutations", () => {
     expect(next.resources.health.current).toBe(12);
   });
 
-  it("clamps preparation and destiny points to max", () => {
+  it("clamps preparation and destiny points to the engine max", () => {
     const character = createDefaultCharacter();
-    character.resources.maxPreparationPoints = 2;
+    // Preparation: 1 + CHA/20 (the stored max is v1's and not read).
+    character.characteristics.CHA.base = 40;
+    character.resources.maxPreparationPoints = 9;
+    // Destiny: base 3 plus a hand edit of +1 (stored max 4, no grants).
     character.resources.maxDestinyPoints = 4;
 
     const prep = updatePreparationPoints(character, 10);
     const destiny = updateDestinyPoints(character, 10);
 
-    expect(prep.resources.preparationPoints).toBe(2);
+    expect(prep.resources.preparationPoints).toBe(3);
     expect(destiny.resources.destinyPoints).toBe(4);
   });
 

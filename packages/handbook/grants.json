@@ -3,6 +3,21 @@
   "grants": {
     "race:wysokie_elfy": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": -2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
@@ -18,6 +33,26 @@
     ],
     "race:taureni": [
       {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": -2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
@@ -28,6 +63,16 @@
       }
     ],
     "race:trolle_mrocznej_wloczni": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:plywanie",
@@ -49,6 +94,16 @@
     ],
     "race:pandareni": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:koncentracja",
         "rank": 1
@@ -67,6 +122,21 @@
       }
     ],
     "race:tuskarrowie": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 5
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:plywanie",
@@ -92,6 +162,16 @@
     ],
     "race:sethrakowie": [
       {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:unik",
         "rank": 1
@@ -106,6 +186,26 @@
       }
     ],
     "race:mogu": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
@@ -127,6 +227,51 @@
     ],
     "race:murloki": [
       {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "BS",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": -2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:unik",
         "rank": 1
@@ -146,6 +291,21 @@
     ],
     "race:saurokowie": [
       {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": -2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:ukrycie",
         "rank": 1
@@ -161,6 +321,11 @@
     ],
     "race:smoczy_sluzebnicy": [
       {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:atletyka",
         "rank": 1
@@ -175,6 +340,21 @@
       }
     ],
     "race:kolcobestie": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
@@ -195,6 +375,26 @@
     ],
     "race:koboldy": [
       {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:spostrzegawczosc",
         "rank": 1
@@ -209,6 +409,26 @@
       }
     ],
     "race:eteryczni": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:targowanie",
@@ -234,6 +454,26 @@
     ],
     "race:zarodnikowce": [
       {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": -2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:przekonywanie_dyplomacja",
         "rank": 1
@@ -252,6 +492,26 @@
       }
     ],
     "race:niffeni": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
@@ -272,6 +532,16 @@
     ],
     "race:vulpera": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:targowanie",
         "rank": 1
@@ -290,6 +560,16 @@
       }
     ],
     "race:gobliny": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:targowanie",
@@ -310,6 +590,11 @@
     ],
     "origin:ludzie:krolestwo_stormwind": [
       {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:zbieranie_informacji",
         "rank": 1
@@ -321,6 +606,11 @@
     ],
     "origin:ludzie:krolestwo_kultiras": [
       {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:zegluga_nawigacja",
         "rank": 1
@@ -331,6 +621,11 @@
       }
     ],
     "origin:ludzie:upadle_krolestwa": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
@@ -347,6 +642,11 @@
     ],
     "origin:krasnoludy:klan_dzikiego_mlota": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:jezdziectwo",
         "rank": 1
@@ -357,6 +657,11 @@
       }
     ],
     "origin:krasnoludy:klan_czarnorytnych": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:majsterkowanie",
@@ -369,6 +674,11 @@
     ],
     "origin:krasnoludy:klan_miedziobrodych": [
       {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:majsterkowanie",
         "rank": 1
@@ -379,6 +689,11 @@
       }
     ],
     "origin:gnomy:gnomy_gnomeregan": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:wiedza_o_swiecie",
@@ -395,6 +710,11 @@
     ],
     "origin:gnomy:gnomy_mechagon": [
       {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:majsterkowanie",
         "rank": 1
@@ -406,6 +726,11 @@
     ],
     "origin:krolestwo_gilneas:ludzie_z_gilneas": [
       {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
@@ -416,6 +741,21 @@
       }
     ],
     "origin:krolestwo_gilneas:worgeni": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:zastraszanie_przesluchiwanie",
@@ -432,6 +772,11 @@
     ],
     "origin:draenei:draenei_z_exodaru": [
       {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
         "rank": 1
@@ -442,6 +787,21 @@
       }
     ],
     "origin:draenei:armia_swiatlosci": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:przekonywanie_dyplomacja",
@@ -454,6 +814,21 @@
     ],
     "origin:draenei:zlamani": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": -3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:ukrycie",
         "rank": 1
@@ -464,6 +839,21 @@
       }
     ],
     "origin:nocne_elfy:kaldorei": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
@@ -480,6 +870,21 @@
     ],
     "origin:nocne_elfy:wysoko_urodzeni": [
       {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
         "rank": 1
@@ -495,6 +900,11 @@
     ],
     "origin:orkowie:orkowie_maghar": [
       {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
@@ -505,6 +915,26 @@
       }
     ],
     "origin:orkowie:spaczeni_orkowie": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:zastraszanie_przesluchiwanie",
@@ -517,6 +947,11 @@
     ],
     "origin:orkowie:orkowie_hordy": [
       {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:atletyka",
         "rank": 1
@@ -527,6 +962,21 @@
       }
     ],
     "origin:ogry:ogrzy_magowie": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:koncentracja",
@@ -539,6 +989,11 @@
     ],
     "origin:ogry:mok_nathal": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:ukrycie",
         "rank": 1
@@ -549,6 +1004,21 @@
       }
     ],
     "origin:ogry:ogry_wojownicy": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:wytrzymalosc",
@@ -565,6 +1035,21 @@
     ],
     "origin:plemiona_trolli:trolle_drakkari": [
       {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
@@ -575,6 +1060,11 @@
       }
     ],
     "origin:plemiona_trolli:trolle_amani": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:akrobatyka",
@@ -587,6 +1077,21 @@
     ],
     "origin:plemiona_trolli:trolle_gurubashi": [
       {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:atletyka",
         "rank": 1
@@ -597,6 +1102,21 @@
       }
     ],
     "origin:plemiona_trolli:trolle_farraki": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:przeszukiwanie",
@@ -621,6 +1141,11 @@
     ],
     "origin:nieumarli:porzuceni_umarle_elfy": [
       {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
@@ -631,6 +1156,11 @@
       }
     ],
     "origin:nieumarli:san_layn": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
@@ -643,6 +1173,11 @@
     ],
     "origin:nieumarli:porzuceni_mieszkancy_lordaeronu": [
       {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:zbieranie_informacji",
         "rank": 1
@@ -653,6 +1188,11 @@
       }
     ],
     "origin:arakkoa:wysocy_arakkoa": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:spostrzegawczosc",
@@ -665,6 +1205,11 @@
     ],
     "origin:arakkoa:przeklety_arakkoa": [
       {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
@@ -675,6 +1220,16 @@
       }
     ],
     "origin:aqir:nerubianie": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 5
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:spostrzegawczosc",
@@ -687,6 +1242,11 @@
     ],
     "origin:aqir:mantydzi": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
@@ -697,6 +1257,16 @@
       }
     ],
     "origin:nagi:syrena": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
@@ -717,6 +1287,16 @@
     ],
     "origin:nagi:myrmidon": [
       {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:parada",
         "rank": 1
@@ -731,6 +1311,21 @@
       }
     ],
     "origin:jinyu:ankoanie": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
@@ -751,6 +1346,16 @@
     ],
     "origin:jinyu:jinyu_z_pearlfin": [
       {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": -2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
@@ -766,6 +1371,16 @@
     ],
     "origin:vrykule:klany_burzowych_szczytow": [
       {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 5
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
         "rank": 1
@@ -777,6 +1392,11 @@
     ],
     "origin:vrykule:nadmorskie_klany": [
       {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:zegluga_nawigacja",
         "rank": 1
@@ -787,6 +1407,42 @@
       }
     ],
     "class:wojownik": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "id": "cha",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "CHA",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:atletyka",
@@ -819,6 +1475,42 @@
       }
     ],
     "class:paladyn": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "id": "cha",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "CHA",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:przekonywanie_dyplomacja",
@@ -861,6 +1553,21 @@
       }
     ],
     "class:lowca": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
@@ -919,6 +1626,21 @@
       }
     ],
     "class:lotr": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:przeszukiwanie",
@@ -993,6 +1715,16 @@
     ],
     "class:kaplan": [
       {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:przekonywanie_dyplomacja",
         "rank": 1
@@ -1024,6 +1756,16 @@
       }
     ],
     "class:mnich": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:atletyka",
@@ -1072,6 +1814,21 @@
     ],
     "class:druid": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
@@ -1113,6 +1870,21 @@
       }
     ],
     "class:szaman": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:wiedza_o_swiecie",
@@ -1156,6 +1928,42 @@
     ],
     "class:czarnoksieznik": [
       {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "id": "cha",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "CHA",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
         "rank": 1
@@ -1192,6 +2000,16 @@
       }
     ],
     "class:mag": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
       {
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
@@ -1230,6 +2048,16 @@
     ],
     "class:majster": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
         "kind": "skillRank",
         "skillId": "skill:majsterkowanie",
         "rank": 2
@@ -1265,6 +2093,11 @@
         "kind": "skillRank",
         "skillId": "skill:koncentracja",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 5
       }
     ],
     "pathOption:wojownik:gladiator:1:zawodowiec": [
@@ -1272,6 +2105,11 @@
         "kind": "skillRank",
         "skillId": "skill:parada",
         "rank": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 4
       }
     ],
     "pathOption:wojownik:gladiator:1:niewolnik": [
@@ -1279,6 +2117,11 @@
         "kind": "skillRank",
         "skillId": "skill:wytrzymalosc",
         "rank": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
       }
     ],
     "pathOption:wojownik:gladiator:1:awanturnik": [
@@ -1286,6 +2129,11 @@
         "kind": "skillRank",
         "skillId": "skill:sztuki_walki",
         "rank": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 6
       }
     ],
     "pathOption:wojownik:pogromca:1:wilk_morski": [
@@ -1333,6 +2181,11 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 5
       }
     ],
     "pathOption:lowca:wybraniec_dzikich_ostepow:1:opt_2": [
@@ -1352,6 +2205,11 @@
         "kind": "skillRank",
         "skillId": "skill:przeszukiwanie",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
       }
     ],
     "pathOption:lowca:lowca_grubego_zwierza:1:poszukiwacz_przygod": [
@@ -1359,6 +2217,11 @@
         "kind": "skillRank",
         "skillId": "skill:wiedza_o_swiecie",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
       }
     ],
     "pathOption:lowca:lowca_grubego_zwierza:1:pustelnik": [
@@ -1366,6 +2229,11 @@
         "kind": "skillRank",
         "skillId": "skill:koncentracja",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
       }
     ],
     "pathOption:lowca:wladca_bestii:1:mysliwy": [
@@ -1373,6 +2241,11 @@
         "kind": "skillRank",
         "skillId": "skill:przeszukiwanie",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 4
       }
     ],
     "pathOption:lowca:wladca_bestii:1:poszukiwacz_przygod": [
@@ -1380,6 +2253,11 @@
         "kind": "skillRank",
         "skillId": "skill:wiedza_o_swiecie",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 4
       }
     ],
     "pathOption:lowca:wladca_bestii:1:pustelnik": [
@@ -1387,6 +2265,11 @@
         "kind": "skillRank",
         "skillId": "skill:koncentracja",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
       }
     ],
     "pathOption:lowca:wladca_bestii:3:adept_jezdziectwa": [
@@ -1479,6 +2362,11 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_przetrwania",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 5
       }
     ],
     "pathOption:mnich:droga_rownowagi:1:pielgrzym": [
@@ -1486,6 +2374,11 @@
         "kind": "skillRank",
         "skillId": "skill:wiedza_o_swiecie",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 5
       }
     ],
     "pathOption:mnich:droga_rownowagi:1:zakonnik": [
@@ -1493,6 +2386,11 @@
         "kind": "skillRank",
         "skillId": "skill:koncentracja",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 5
       }
     ],
     "pathOption:mnich:droga_cieni:4:szkolenie_w_walce_zasiegowej": [
@@ -1526,6 +2424,21 @@
         "kind": "skillRank",
         "skillId": "skill:mistycyzm",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
       }
     ],
     "pathOption:szaman:goblinska_szkola_szamanizmu:1:otrzymujesz_umiejetnosc_majsterkowanie_1_i_2": [
@@ -1540,6 +2453,11 @@
         "kind": "skillRankIncrease",
         "skillId": "skill:wiedza_o_swiecie",
         "levels": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
       }
     ],
     "pathOption:mag:mag_dalaranu:3:pycha_magow": [
@@ -1547,6 +2465,11 @@
         "kind": "skillRankIncrease",
         "skillId": "skill:zastraszanie_przesluchiwanie",
         "levels": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
       }
     ],
     "pathOption:mag:technomag:1:podreczny_warsztat": [
@@ -1554,6 +2477,11 @@
         "kind": "skillRank",
         "skillId": "skill:majsterkowanie",
         "rank": 2
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
       }
     ],
     "pathOption:majster:goblinska_inzynieria:1:otrzymujesz_umiejetnosc_targowanie_1": [
@@ -1582,6 +2510,11 @@
         "kind": "skillRank",
         "skillId": "skill:sztuka_magiczna",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
       }
     ],
     "pathOption:majster:tytaniczna_inzynieria:1:wyczucie_zyl_magii": [
@@ -1589,6 +2522,16 @@
         "kind": "skillRank",
         "skillId": "skill:wyczucie_aury",
         "rank": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
       }
     ],
     "pathOption:majster:inzynieria_mogu:1:tytaniczna_inspiracja": [
@@ -1608,6 +2551,16 @@
         "kind": "skillRankIncrease",
         "skillId": "skill:akrobatyka",
         "levels": 1
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 2
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "stamina",
+        "amount": 1
       }
     ],
     "ability:wysokie_elfy:magia_w_zylach": [
@@ -1664,7 +2617,12 @@
         "options": [
           {
             "id": "rezan",
-            "grants": []
+            "grants": [
+              {
+                "kind": "destinyPoints",
+                "amount": 1
+              }
+            ]
           },
           {
             "id": "gonk",
@@ -1673,6 +2631,12 @@
                 "kind": "skillRank",
                 "skillId": "skill:sztuka_przetrwania",
                 "rank": 1
+              },
+              {
+                "kind": "movement",
+                "movement": 1,
+                "charge": 1,
+                "run": 2
               }
             ]
           },
@@ -1702,6 +2666,11 @@
                 "kind": "skillRank",
                 "skillId": "skill:koncentracja",
                 "rank": 1
+              },
+              {
+                "kind": "points",
+                "pool": "abilityPu",
+                "amount": 3
               }
             ]
           },
@@ -1711,7 +2680,23 @@
           },
           {
             "id": "akunda",
-            "grants": []
+            "grants": [
+              {
+                "kind": "points",
+                "pool": "freeBasicPu",
+                "amount": 2
+              },
+              {
+                "kind": "points",
+                "pool": "battleSkillPu",
+                "amount": 2
+              },
+              {
+                "kind": "points",
+                "pool": "advancedSkillPu",
+                "amount": 2
+              }
+            ]
           },
           {
             "id": "jani",
@@ -1811,6 +2796,11 @@
     ],
     "race:ludzie": [
       {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:ludzie:determinacja"
       },
@@ -1820,6 +2810,16 @@
       }
     ],
     "race:krasnoludy": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:krasnoludy:pragnienie_odkryc"
@@ -1831,6 +2831,21 @@
     ],
     "race:gnomy": [
       {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": -2
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:gnomy:mistrzowie_ucieczki"
       },
@@ -1840,6 +2855,11 @@
       }
     ],
     "race:krolestwo_gilneas": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:krolestwo_gilneas:widmo_wilka"
@@ -1851,11 +2871,21 @@
     ],
     "race:draenei": [
       {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:draenei:meczenski_zywot"
       }
     ],
     "race:nocne_elfy": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:nocne_elfy:dzieci_gwiazd"
@@ -1867,11 +2897,31 @@
     ],
     "origin:wysokie_elfy:krwawe_elfy_laska_slonca": [
       {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -3
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:wysokie_elfy_krwawe_elfy_laska_slonca:swiatlo_studni"
       }
     ],
     "origin:wysokie_elfy:wysokie_elfy_srebrne_przymierze": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
       {
         "kind": "ability",
         "abilityId": "ability:wysokie_elfy_wysokie_elfy_srebrne_przymierze:tajemna_czystosc"
@@ -1879,17 +2929,42 @@
     ],
     "origin:wysokie_elfy:krwawe_elfy_pakt_upadku": [
       {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -3
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:wysokie_elfy_krwawe_elfy_pakt_upadku:pakt_upadku"
       }
     ],
     "race:orkowie": [
       {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:orkowie:szal_bitewny"
       }
     ],
     "origin:taureni:taureni_wysokogorscy": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:taureni_taureni_wysokogorscy:dar_cenariusa"
@@ -1901,11 +2976,21 @@
     ],
     "origin:taureni:klan_krwawego_kopyta": [
       {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:taureni_klan_krwawego_kopyta:krzepa"
       }
     ],
     "origin:taureni:taunka": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:taureni_taunka:rozgrzanie"
@@ -1913,17 +2998,52 @@
     ],
     "race:ogry": [
       {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -2
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:ogry:maczuga_od_kolyski"
       }
     ],
     "race:plemiona_trolli": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:plemiona_trolli:trollowa_regeneracja"
       }
     ],
     "race:nieumarli": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": -2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:nieumarli:wola_nieumarlego"
@@ -1934,6 +3054,21 @@
       }
     ],
     "race:tortollanie": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 5
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -3
+      },
       {
         "kind": "ability",
         "abilityId": "ability:tortollanie:pancerna_skorupa"
@@ -1949,6 +3084,16 @@
     ],
     "race:trolle_zandalari": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:plemiona_trolli_trolle_zandalari:trollowa_regeneracja"
       },
@@ -1958,6 +3103,21 @@
       }
     ],
     "race:arakkoa": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": -3
+      },
       {
         "kind": "ability",
         "abilityId": "ability:arakkoa:szybka_nauka"
@@ -1969,6 +3129,16 @@
     ],
     "race:aqir": [
       {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": -2
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:aqir:wyslannik_przedwiecznych_bogow"
       },
@@ -1978,6 +3148,16 @@
       }
     ],
     "race:tolvir": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:tolvir:istota_czteronozna"
@@ -2001,6 +3181,11 @@
     ],
     "race:nagi": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:nagi:czarodziela"
       },
@@ -2011,6 +3196,11 @@
     ],
     "race:jinyu": [
       {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:jinyu:harmonia_wod"
       },
@@ -2020,6 +3210,26 @@
       }
     ],
     "race:hozeni": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:hozeni:zycie_na_drzewach"
@@ -2034,6 +3244,26 @@
       }
     ],
     "race:grummle": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:grummle:farcik"
@@ -2052,6 +3282,31 @@
       }
     ],
     "race:furbolgi": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": -2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:furbolgi:dar_ursola"
@@ -2073,11 +3328,21 @@
     ],
     "origin:smoczy_sluzebnicy:dracthyr": [
       {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:smoczy_sluzebnicy_dracthyr:smocze_skrzydla"
       }
     ],
     "origin:smoczy_sluzebnicy:smocze_pomioty": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
       {
         "kind": "ability",
         "abilityId": "ability:smoczy_sluzebnicy_smocze_pomioty:drakoniczna_wiedza"
@@ -2089,11 +3354,36 @@
     ],
     "race:vrykule": [
       {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -2
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:vrykule:heroiczna_saga"
       }
     ],
     "origin:vrykule:ymirjar": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 5
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": -2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:vrykule_ymirjar:wola_nieumarlego"
@@ -2104,6 +3394,21 @@
       }
     ],
     "race:centaury": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      },
       {
         "kind": "ability",
         "abilityId": "ability:centaury:atak_kopytami"
@@ -2127,6 +3432,16 @@
     ],
     "race:gnolle": [
       {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
         "kind": "ability",
         "abilityId": "ability:gnolle:drapieznosc"
       },
@@ -2144,6 +3459,11 @@
         "kind": "skillChance",
         "skillId": "skill:spostrzegawczosc",
         "amount": 5
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 4
       }
     ],
     "talent:lotr:15:mistrz_zasadzki": [
@@ -2186,6 +3506,2701 @@
         "kind": "skillChance",
         "skillId": "skill:koncentracja",
         "amount": 10
+      }
+    ],
+    "pathOption:wojownik:gladiator:11:opt_1": [
+      {
+        "kind": "characteristicChoice",
+        "id": "a",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:gladiator:11:opt_3": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": -1
+      },
+      {
+        "kind": "characteristicChoice",
+        "id": "a",
+        "amount": 5
+      }
+    ],
+    "pathOption:wojownik:gladiator:11:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      }
+    ],
+    "pathOption:wojownik:gladiator:16:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:berserker:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:pogromca:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:pogromca:3:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "stamina",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:pogromca:21:opt_2": [
+      {
+        "kind": "destinyPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:wojownik:wojownik_zywiolow:1:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:karczemny_awanturnik:13:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:kowal_wojenny:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:wojownik:dziki_barbarzynca:1:opt_4": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "cha",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "CHA",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "str",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STR",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "id": "agy",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "AGY",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:wojownik:zolnierz_upadlych:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:piesniarz_bitewny:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:zwojownik:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:zwojownik:4:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:technologiczna_piechota:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      }
+    ],
+    "pathOption:paladyn:rycerz_srebrnej_dloni:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:paladyn:rycerz_srebrnej_dloni:7:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:paladyn:lamacz_zaklec:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:paladyn:kleryk_kuzni:1:opt_3": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "str",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STR",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "per",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "PER",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:paladyn:sloncowierca:1:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      }
+    ],
+    "pathOption:paladyn:obronca:3:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:paladyn:obronca:17:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:paladyn:smoczy_czempion:4:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 2
+      }
+    ],
+    "pathOption:paladyn:rycerz_smierci:6:opt_3": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "spt",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "SPT",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "str",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STR",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:paladyn:tarczownik:6:opt_1": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:paladyn:tarczownik:6:opt_2": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 1
+      }
+    ],
+    "pathOption:lowca:wybraniec_dzikich_ostepow:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "ws",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "WS",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "id": "bs",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "BS",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:lowca:wybraniec_dzikich_ostepow:3:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "destinyPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:lowca:lowca_grubego_zwierza:4:opt_2": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "cha",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "CHA",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:lowca:lowca_grubego_zwierza:22:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      }
+    ],
+    "pathOption:lowca:jazda_partyzancka:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      }
+    ],
+    "pathOption:lowca:szalony_naukowiec:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      }
+    ],
+    "pathOption:lowca:szalony_naukowiec:3:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:lowca:lowca_glow:1:opt_5": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "BS",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      }
+    ],
+    "pathOption:lowca:demoniczny_tropiciel:1:opt_3": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "agy",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "AGY",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:lotr:zawodowiec:12:3_zycia": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 3
+      }
+    ],
+    "pathOption:lotr:zawodowiec:12:2_energii": [
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 2
+      }
+    ],
+    "pathOption:lotr:zawodowiec:12:3_do_wybranej_cechy": [
+      {
+        "kind": "characteristicChoice",
+        "id": "a",
+        "amount": 3
+      }
+    ],
+    "pathOption:lotr:zawodowiec:12:1_pu": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 1
+      }
+    ],
+    "pathOption:lotr:zawodowiec:12:1_punkt_przygotowania": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:lotr:msciciel:1:3_ws": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 3
+      }
+    ],
+    "pathOption:lotr:msciciel:8:2_sta_lub_2_spt": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "id": "spt",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "SPT",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:lotr:truciciel:1:3_agy_4_int": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      }
+    ],
+    "pathOption:lotr:truciciel:16:2_do_trzech_wybranych_cech": [
+      {
+        "kind": "characteristicChoice",
+        "id": "a",
+        "amount": 2
+      },
+      {
+        "kind": "characteristicChoice",
+        "id": "b",
+        "amount": 2
+      },
+      {
+        "kind": "characteristicChoice",
+        "id": "c",
+        "amount": 2
+      }
+    ],
+    "pathOption:lotr:szybkostrzelny:1:2_agy_2_per": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      }
+    ],
+    "pathOption:lotr:blazen:1:2_agy_4_cha": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      }
+    ],
+    "pathOption:lotr:blazen:7:2_pu_do_wydania_na_umiejetnosci_podstawowe": [
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 2
+      }
+    ],
+    "pathOption:lotr:komandos:1:4_int": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      }
+    ],
+    "pathOption:lotr:szef_kuchni:5:2_pu_do_wydania_na_umiejetnosci_podstawowe": [
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:wyznawca_swietego_swiatla:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:wyznawca_swietego_swiatla:3:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:kaplan:kaplan_tytanow:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      }
+    ],
+    "pathOption:kaplan:kaplan_tytanow:4:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:kaplan_dzikich_bogow:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      }
+    ],
+    "pathOption:kaplan:kaplan_dzikich_bogow:4:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:kaplan_dzikich_bogow:21:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:krwawy_apostol:21:opt_1": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 4
+      }
+    ],
+    "pathOption:kaplan:lowca_cieni:4:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      }
+    ],
+    "pathOption:kaplan:lowca_cieni:19:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:prorok:4:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      }
+    ],
+    "pathOption:kaplan:straznik_umarlych:3:2_str_2_spt_3_sta": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      }
+    ],
+    "pathOption:kaplan:straznik_umarlych:21:1_punkt_przygotowania_2_spt": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:mentalista:1:3_int_2_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:kaplan_banku_swiatowego:1:2_cha_2_agy": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:opiekun_swietych_plomieni:1:2_spt_2_per": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      }
+    ],
+    "pathOption:kaplan:kaplan_uczty:1:3_sta_2_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:mnich:droga_duszy:5:opt_1": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 2
+      }
+    ],
+    "pathOption:mnich:droga_duszy:5:opt_2": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "spt",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "SPT",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:mnich:droga_ostrza:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 4
+      }
+    ],
+    "pathOption:mnich:droga_rownowagi:3:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:mnich:droga_cieni:11:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:mnich:droga_cieni:21:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:mnich:droga_niebian:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 1
+      }
+    ],
+    "pathOption:mnich:droga_niebian:4:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "stamina",
+        "amount": 2
+      },
+      {
+        "kind": "characteristicChoice",
+        "id": "a",
+        "amount": 2
+      }
+    ],
+    "pathOption:mnich:droga_pokoju:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 2
+      }
+    ],
+    "pathOption:mnich:droga_burzy_ziemi_i_ognia:1:opt_3": [
+      {
+        "kind": "characteristicChoice",
+        "id": "a",
+        "amount": 2
+      },
+      {
+        "kind": "characteristicChoice",
+        "id": "b",
+        "amount": 2
+      },
+      {
+        "kind": "characteristicChoice",
+        "id": "c",
+        "amount": 2
+      }
+    ],
+    "pathOption:mnich:droga_plomienia:1:opt_3": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "ws",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "WS",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "spt",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "SPT",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:mnich:droga_plomienia:6:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "BS",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 1
+      }
+    ],
+    "pathOption:druid:nauki_cenariusa:3:2_agy_2_sta": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:druid:dinomanta:8:4_sta": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      }
+    ],
+    "pathOption:druid:mowca_lasu:1:3_spt_2_sta": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:druid:mowca_lasu:15:2_spt_2_sta": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:druid:mieszkaniec_moczarow:1:2_str_3_sta": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      }
+    ],
+    "pathOption:druid:mieszkaniec_moczarow:4:2_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:druid:grzybomanta:1:3_sta_2_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:druid:druid_koszmaru:1:3_sta_1_odpornosci_na_magie": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      }
+    ],
+    "pathOption:druid:druid_plomieni:1:2_int_2_agy": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      }
+    ],
+    "pathOption:druid:druid_kla:1:5_int_2_agy_2_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 5
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -2
+      }
+    ],
+    "pathOption:druid:kaznodzieja_xaviusa:1:4_int": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      }
+    ],
+    "pathOption:szaman:szaman_bitewny:1:2_ws_2_str": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      }
+    ],
+    "pathOption:szaman:prorok:4:4_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      }
+    ],
+    "pathOption:szaman:elementalista_kregu_ziemi:1:4_spt_2_int": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      }
+    ],
+    "pathOption:szaman:mroczny_szaman:3:2_spt_2_sta_2_cha": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": -2
+      }
+    ],
+    "pathOption:szaman:wiedzma:3:2_sta_2_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:szaman:stroz_duchow_dziczy:1:2_ws_4_agy_2_cha": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": -2
+      }
+    ],
+    "pathOption:szaman:stroz_duchow_dziczy:4:1_punkt_przygotowania": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:szaman:stroz_duchow_dziczy:17:2_agy_2_sta": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:szaman:medrzec_glebin:1:4_int_4_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      }
+    ],
+    "pathOption:szaman:kultysta_mlota_zmierzchu:1:3_spt_2_sta_2_int_10_szalenstwa": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      }
+    ],
+    "pathOption:szaman:mowca_duchow:1:2_sta_2_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:szaman:mowca_duchow:4:2_agy_2_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:szaman:mowca_duchow:12:3_spt": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:szaman:bagienny_pustelnik:1:3_sta": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      }
+    ],
+    "pathOption:szaman:goblinska_szkola_szamanizmu:1:2_int_2_cha": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      }
+    ],
+    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 6
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": -2
+      }
+    ],
+    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:5:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:czarnoksieznik:lowca_demonow:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 5
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:czarnoksieznik:lowca_demonow:4:opt_2": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "spt",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "SPT",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:czarnoksieznik:lowca_demonow:12:opt_3": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "spt",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "SPT",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:czarnoksieznik:imp_onujacy_czarownik:1:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:czarnoksieznik:imp_onujacy_czarownik:4:opt_2": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "spt",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "SPT",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:czarnoksieznik:nekrolita:4:opt_2": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "int",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "INT",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 4
+      }
+    ],
+    "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:17:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 1
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 1
+      }
+    ],
+    "pathOption:czarnoksieznik:czarownik_pustki:1:opt_5": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      }
+    ],
+    "pathOption:czarnoksieznik:lamacz_umyslow:4:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      }
+    ],
+    "pathOption:czarnoksieznik:plugawiciel_krwi:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": -2
+      }
+    ],
+    "pathOption:mag:mag_starszej_drogi:1:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 4
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 2
+      }
+    ],
+    "pathOption:mag:spaczony_mag:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": -2
+      }
+    ],
+    "pathOption:mag:spaczony_mag:4:opt_2": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 4
+      }
+    ],
+    "pathOption:mag:spaczony_mag:16:opt_2": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:mag:dziedzic_tytanow:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      }
+    ],
+    "pathOption:mag:dziedzic_tytanow:13:opt_2": [
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 2
+      }
+    ],
+    "pathOption:mag:dziedzic_tytanow:4:opt_2": [
+      {
+        "kind": "choice",
+        "id": "characteristic",
+        "options": [
+          {
+            "id": "spt",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "SPT",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "sta",
+            "grants": [
+              {
+                "kind": "characteristic",
+                "stat": "STA",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pathOption:mag:magiczne_ostrze:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      }
+    ],
+    "pathOption:mag:alchemik:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      }
+    ],
+    "pathOption:mag:alchemik:1:opt_5": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 2
+      }
+    ],
+    "pathOption:mag:technomag:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      }
+    ],
+    "pathOption:mag:piromanta:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      }
+    ],
+    "pathOption:mag:wedrujacy_w_czasie:1:opt_3": [
+      {
+        "kind": "destinyPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:majster:gnomia_inzynieria:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:majster:goblinska_inzynieria:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 2
+      }
+    ],
+    "pathOption:majster:krasnoludzka_inzynieria:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      }
+    ],
+    "pathOption:majster:inzynieria_draenei:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:majster:inzynieria_plagi:1:opt_4": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:majster:inzynieria_mogu:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      }
+    ],
+    "pathOption:majster:inzynieria_saperska:1:opt_3": [
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      }
+    ],
+    "pathOption:majster:inzynieria_saperska:12:opt_3": [
+      {
+        "kind": "characteristicChoice",
+        "id": "a",
+        "amount": 3
+      }
+    ],
+    "pathOption:majster:inzynieria_saperska:12:opt_5": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 2
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 1
+      }
+    ],
+    "pathOption:majster:inzynieria_saperska:12:opt_6": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:lowca:treser_cyrkowy:7:opt_2": [
+      {
+        "kind": "characteristicChoice",
+        "id": "a",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:pogromca:14:okrzyk_pogromcy": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 5
+      }
+    ],
+    "pathOption:wojownik:kowal_wojenny:3:zaklety_arsenal": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      }
+    ],
+    "pathOption:wojownik:kowal_wojenny:17:oleje_na_bronie": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 5
+      }
+    ],
+    "pathOption:wojownik:zwojownik:7:pisarskie_oswiecenie": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:zwojownik:7:kaligraficzna_rownowaga": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:zwojownik:7:mroczne_natchnienie": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      }
+    ],
+    "pathOption:wojownik:rycerz:22:pelne_uswiecenie": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 2
+      }
+    ],
+    "pathOption:lowca:treser_cyrkowy:10:zwierze_na_pokaz_wladca_bestii": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      }
+    ],
+    "pathOption:lowca:wybraniec_dzikich_ostepow:6:znaki_na_niebie": [
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 4
+      }
+    ],
+    "pathOption:lowca:wybraniec_dzikich_ostepow:21:hold_natury": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 4
+      }
+    ],
+    "pathOption:lotr:zawodowiec:1:wszechstronny": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 5
+      },
+      {
+        "kind": "characteristic",
+        "stat": "BS",
+        "amount": 5
+      }
+    ],
+    "pathOption:lotr:truciciel:9:wytrwaly_zielarz": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      }
+    ],
+    "pathOption:lotr:bukanier:13:1_poziom_umiejetnosci_podstawowej_zegluga": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 3
+      }
+    ],
+    "pathOption:kaplan:kultysta_przedwiecznych_bogow:3:pierwsze_wizje": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 5
+      }
+    ],
+    "pathOption:kaplan:kultysta_przedwiecznych_bogow:12:nzoth_krol_szalenstwa": [
+      {
+        "kind": "destinyPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:kaplan:dziedzic_starozytnych:11:straz_obelisku_slonca": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      }
+    ],
+    "pathOption:kaplan:dziedzic_starozytnych:11:kroniki_obelisku_ksiezyca": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 6
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:kaplan:prorok:19:ten_ktory_odmienia_kolej_rzeczy": [
+      {
+        "kind": "destinyPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:szaman:prorok:19:ten_ktory_odmienia_kolej_rzeczy": [
+      {
+        "kind": "destinyPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:kaplan:straznik_umarlych:8:sluzba_bostwu_smierci": [
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 3
+      }
+    ],
+    "pathOption:mnich:droga_burzy_ziemi_i_ognia:13:rozsadek_medrca": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 10
+      }
+    ],
+    "pathOption:druid:mieszkaniec_moczarow:13:jestem_wcieleniem_bagna": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:druid:kaznodzieja_xaviusa:7:klatwa_satyra": [
+      {
+        "kind": "resourceMax",
+        "resource": "stamina",
+        "amount": 2
+      },
+      {
+        "kind": "destinyPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:druid:druid_plomieni:7:spalenie_dla_mocy": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 1
+      }
+    ],
+    "pathOption:szaman:stroz_duchow_dziczy:7:duchowe_orzezwienie": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      }
+    ],
+    "pathOption:szaman:bagienny_pustelnik:6:lacznik": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:szaman:bagienny_pustelnik:6:symbioza": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      }
+    ],
+    "pathOption:szaman:bagienny_pustelnik:13:jestem_wcieleniem_bagna": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:szaman:kultysta_mlota_zmierzchu:14:dziedzictwo_cho_galla": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 5
+      }
+    ],
+    "pathOption:szaman:kultysta_mlota_zmierzchu:22:zywiolowe_wywyzszenie": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 10
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 10
+      },
+      {
+        "kind": "choice",
+        "id": "zywiol",
+        "options": [
+          {
+            "id": "powietrze",
+            "grants": []
+          },
+          {
+            "id": "ogien",
+            "grants": []
+          },
+          {
+            "id": "ziemia",
+            "grants": [
+              {
+                "kind": "resourceMax",
+                "resource": "health",
+                "amount": 20
+              }
+            ]
+          },
+          {
+            "id": "woda",
+            "grants": []
+          }
+        ]
+      }
+    ],
+    "pathOption:szaman:elementalista_kregu_ziemi:9:widzacy": [
+      {
+        "kind": "destinyPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:czarnoksieznik:nekrolita:1:nekromanta_legionu": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:czarnoksieznik:nekrolita:1:rycerz_zaglady": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 4
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      }
+    ],
+    "pathOption:czarnoksieznik:nekrolita:8:plugawa_przemiana": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": -2
+      }
+    ],
+    "pathOption:czarnoksieznik:sluzebnik_legionu:16:potega_archimonda": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      }
+    ],
+    "pathOption:czarnoksieznik:sluzebnik_legionu:16:przewrotnosc_kil_jaedena": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      }
+    ],
+    "pathOption:czarnoksieznik:sluzebnik_legionu:21:mroczny_mistrz": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 3
+      }
+    ],
+    "pathOption:mag:magiczne_ostrze:7:pancerze_lekkie": [
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": -4
+      }
+    ],
+    "talent:wojownik:5:krzykacz": [
+      {
+        "kind": "resourceMax",
+        "resource": "classResource",
+        "amount": 1
+      }
+    ],
+    "talent:paladyn:15:aura_pokrzepienia": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 2
+      }
+    ],
+    "talent:kaplan:15:pospiech_ku_dobremu": [
+      {
+        "kind": "speed",
+        "amount": 3
+      }
+    ],
+    "talent:kaplan:5:ukoronowanie_wiary": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 1
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 1
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "stamina",
+        "amount": 1
+      },
+      {
+        "kind": "speed",
+        "amount": 1
+      }
+    ],
+    "talent:mnich:5:madrosc_weza": [
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 2
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "stamina",
+        "amount": 1
+      }
+    ],
+    "talent:mnich:5:niezlomnosc_wolu": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 4
+      }
+    ],
+    "talent:czarnoksieznik:25:demoniczne_wywyzszenie": [
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 10
+      }
+    ],
+    "talent:czarnoksieznik:25:mistrz_magii_otchlani": [
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 4
+      }
+    ],
+    "talent:mag:5:tajemny_intelekt": [
+      {
+        "kind": "resourceMax",
+        "resource": "energy",
+        "amount": 3
+      },
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 1
+      }
+    ],
+    "talent:majster:5:fachowiec": [
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 2
+      }
+    ],
+    "talent:majster:5:tragarz": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 4
+      }
+    ],
+    "talent:lowca_demonow:5:demoniczna_wytrzymalosc": [
+      {
+        "kind": "armor",
+        "amount": 1
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 4
+      }
+    ],
+    "talent:druid:grzybomanta:5:szlachetny_jak_borowik": [
+      {
+        "kind": "points",
+        "pool": "freeBasicPu",
+        "amount": 4
+      }
+    ],
+    "ability:gnomy_gnomy_gnomeregan:blyskotliwosc": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 1
+      }
+    ],
+    "ability:gobliny:czas_to_pieniadz": [
+      {
+        "kind": "speed",
+        "amount": 4
+      }
+    ],
+    "ability:centaury:konska_predkosc": [
+      {
+        "kind": "movement",
+        "movement": 1,
+        "charge": 1,
+        "run": 3
+      }
+    ],
+    "ability:vulpera_voldunai:lis_pustyni": [
+      {
+        "kind": "movement",
+        "movement": 1,
+        "charge": 1,
+        "run": 3
+      }
+    ],
+    "ability:kolcobestie:przetrwanie_na_pustkowiach": [
+      {
+        "kind": "points",
+        "pool": "generalPu",
+        "amount": 2
+      }
+    ],
+    "ability:smoczy_sluzebnicy_drakonidzi:smocze_luski": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": -2
+      }
+    ],
+    "pathOption:wojownik:rycerz:13:samotna_walka": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      }
+    ],
+    "pathOption:wojownik:rycerz:13:duma_komandora": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      }
+    ],
+    "pathOption:wojownik:zolnierz_upadlych:19:kontrola_posoki": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      }
+    ],
+    "pathOption:paladyn:sloncowierca:21:bezinteresownosc": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 5
+      }
+    ],
+    "pathOption:paladyn:sloncowierca:21:sloneczny_ruch": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 5
+      }
+    ],
+    "pathOption:paladyn:rycerz_smierci:3:upadly": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      },
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:lowca:lowca_grubego_zwierza:1:treser": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 3
+      }
+    ],
+    "pathOption:lowca:wladca_bestii:1:treser": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 4
+      }
+    ],
+    "pathOption:kaplan:wyznawca_swietego_swiatla:11:swiatlo_naaru": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      }
+    ],
+    "pathOption:kaplan:kaplan_dzikich_bogow:8:sciezka_bostw_nieba": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 3
+      }
+    ],
+    "pathOption:kaplan:kaplan_dzikich_bogow:8:sciezka_plomiennych_bostw": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      }
+    ],
+    "pathOption:kaplan:kaplan_dzikich_bogow:8:sciezka_dzikich_ostepow": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      }
+    ],
+    "pathOption:kaplan:krwawy_apostol:1:ochronne_mojo": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      }
+    ],
+    "pathOption:kaplan:krwawy_apostol:12:krwawy_pralat": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      }
+    ],
+    "pathOption:kaplan:lowca_cieni:1:ochronne_mojo": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      }
+    ],
+    "pathOption:kaplan:dziedzic_starozytnych:6:plaga_krwi": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 3
+      }
+    ],
+    "pathOption:mnich:droga_ostrza:11:szkolenie_w_pancerzach_lekkich": [
+      {
+        "kind": "characteristic",
+        "stat": "STR",
+        "amount": 2
+      },
+      {
+        "kind": "characteristic",
+        "stat": "AGY",
+        "amount": 2
+      }
+    ],
+    "pathOption:druid:nauki_cenariusa:1:druid_pazura": [
+      {
+        "kind": "characteristic",
+        "stat": "STA",
+        "amount": 4
+      }
+    ],
+    "pathOption:druid:nauki_cenariusa:1:druid_szponu": [
+      {
+        "kind": "characteristic",
+        "stat": "PER",
+        "amount": 5
+      }
+    ],
+    "pathOption:druid:nauki_cenariusa:1:druid_ksiezyca": [
+      {
+        "kind": "characteristic",
+        "stat": "SPT",
+        "amount": 4
+      }
+    ],
+    "pathOption:druid:kaznodzieja_xaviusa:11:sluga_legionu": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 5
+      }
+    ],
+    "pathOption:druid:kaznodzieja_xaviusa:11:sluga_pustki": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 5
+      }
+    ],
+    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:21:perfekcyjne_przygotowanie": [
+      {
+        "kind": "characteristic",
+        "stat": "CHA",
+        "amount": 5
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:czarnoksieznik:sluzebnik_legionu:1:dary_otchlani": [
+      {
+        "kind": "characteristic",
+        "stat": "INT",
+        "amount": 4
+      },
+      {
+        "kind": "resourceMax",
+        "resource": "health",
+        "amount": 2
+      }
+    ],
+    "pathOption:mag:akolita_kultu_potepionych:9:kosa_smierci": [
+      {
+        "kind": "characteristic",
+        "stat": "WS",
+        "amount": 5
+      }
+    ],
+    "pathOption:kaplan:straznik_umarlych:8:ryty_auchenai_ow": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:druid:druid_koszmaru:15:cialo_koszmarow": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:szaman:stroz_duchow_dziczy:7:piesn_duchow": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:mag:akolita_kultu_potepionych:4:istota_nocy": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:mag:spaczony_mag:12:plomien_i_bol": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:mag:magiczne_ostrze:12:gotowe_znaki": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:mag:alchemik:12:zielarz_doskonaly": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "talent:lotr:15:szybka_trutka": [
+      {
+        "kind": "resourceMax",
+        "resource": "preparationPoints",
+        "amount": 1
+      }
+    ],
+    "pathOption:mnich:droga_cieni:11:ruch_cieni": [
+      {
+        "kind": "movement",
+        "movement": 1,
+        "charge": 1,
+        "run": 3
+      }
+    ],
+    "pathOption:czarnoksieznik:lowca_demonow:1:zwinny_mysliwy": [
+      {
+        "kind": "movement",
+        "movement": 0,
+        "charge": 1,
+        "run": 2
+      }
+    ],
+    "pathOption:lotr:bukanier:13:marynarz": [
+      {
+        "kind": "movement",
+        "movement": 1,
+        "charge": 1,
+        "run": 2
+      }
+    ],
+    "talent:mnich:5:odwaga_tygrysa": [
+      {
+        "kind": "movement",
+        "movement": 1,
+        "charge": 1,
+        "run": 2
       }
     ]
   },

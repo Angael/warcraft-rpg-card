@@ -5,11 +5,12 @@
  * `inputsFromV1Character` is the only place that reads a v1 character: it takes
  * the choices, translates v1's label-keyed creation picks to ids, and ignores
  * everything v1 stores as a result (maxima, granted flags). The ledger is
- * read to split v1 skill ranks, characteristic/chance/resource bonuses into
- * bought levels and hand-edit modifiers. Two v1 stop-gaps pass ledger values
- * through: characteristic grants (until the characteristics area) and the
- * highest skill rank the ledger grants (a floor for old saves whose stored
- * grants the handbook no longer gives, until the migrator).
+ * read to split v1 skill ranks, characteristic/chance/resource/armor bonuses
+ * into bought levels and hand-edit modifiers. Two v1 stop-gaps pass ledger
+ * values through, both floors for old saves whose stored grants the handbook
+ * no longer gives (until the migrator): the highest skill rank the ledger
+ * grants, and the ledger's numeric grant totals (characteristics, resource
+ * maxima, destiny points, PU, armor).
  * Use in: derive() callers, the shadow comparison, the future save migrator.
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
@@ -19,6 +20,7 @@ import {
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
+import { getPathDecisionForLevel } from "@/lib/classPathDecisions";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
@@ -39,8 +41,12 @@ import {
 } from "@/types/enums";
 import type { GrantLedger, SkillKey } from "@/types/grants/unified";
 import { choiceKey } from "@wrpg/handbook";
-import { handbookChoiceOptions, skillKeyOf } from "./handbookGrants";
-import { mapV1Id } from "./idMap/idMap";
+import {
+  handbookChoiceOptions,
+  handbookGrantsFor,
+  skillKeyOf,
+} from "./handbookGrants";
+import { mapV1Id, mapV1PathOption } from "./idMap/idMap";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -131,13 +137,14 @@ export interface EngineInputs {
   boughtSkillLevels: Record<SkillKey, number[]>;
   modifiers: EngineModifier[];
   /**
-   * v1 STOP-GAP (#35): the v1 ledger's characteristic grants, keyed by
-   * source. When set, derive() uses these instead of the rule-data ones, so
-   * the sheet keeps main's baseline. Removed by the characteristics area;
-   * shadow mode derives without it to keep reporting rule-data vs ledger
-   * differences.
+   * v1 STOP-GAP (#35): totals of the numeric grants the v1 ledger stores
+   * (written at creation and by v1 path/talent picks). Where one is above
+   * what the handbook grants give, derive() keeps the difference as a grant
+   * from `v1:legacy-grant`, so an old save's value doesn't silently drop;
+   * shadow mode reports each one. The save migrator turns them into report
+   * entries and removes this field.
    */
-  v1LedgerGrants?: Pick<GrantLedger, "statBonuses">;
+  v1LegacyNumericGrants?: V1LegacyNumericGrants;
   /**
    * v1 STOP-GAP (#35): per skill, the highest rank the v1 ledger grants.
    * Saves keep the race/origin grants written at creation, so an old save can
@@ -149,6 +156,22 @@ export interface EngineInputs {
    */
   v1LegacySkillRanks?: Record<SkillKey, number>;
 }
+
+/** Ledger totals per target (only targets with a non-zero total). */
+export interface V1LegacyNumericGrants {
+  characteristics: Partial<Record<Characteristic, number>>;
+  resourceMax: Partial<Record<LegacyResourceKey, number>>;
+  points: Partial<Record<LegacyPointsKey, number>>;
+  armor: number;
+}
+export type LegacyResourceKey =
+  | "health"
+  | "energy"
+  | "stamina"
+  | "preparationPoints"
+  | "destinyPoints"
+  | "classResource";
+export type LegacyPointsKey = "generalPu" | "freeBasicPu" | "alchemyRecipePu";
 
 /** A v1 value that could not be turned into an engine input. */
 export interface V1Unresolved {
@@ -193,7 +216,9 @@ const advancedSkillPick = (
   const option = handbookChoiceOptions(entryId, ADVANCED_SKILL_CHOICE)?.find(
     (candidate) =>
       sameSkillSet(
-        candidate.grants.map((grant) => skillKeyOf(grant.skillId) ?? ""),
+        candidate.grants.map((grant) =>
+          "skillId" in grant ? (skillKeyOf(grant.skillId) ?? "") : "",
+        ),
         v1Package.map((grant) => grant.skillKey),
       ),
   );
@@ -236,6 +261,43 @@ const v1LegacySkillRanks = (character: Character) => {
   }
   return ranks;
 };
+
+const nonZero = <K extends string>(
+  entries: [K, number][],
+): Partial<Record<K, number>> =>
+  Object.fromEntries(entries.filter(([, value]) => value !== 0)) as Partial<
+    Record<K, number>
+  >;
+
+// v1 writes path/talent "+1 Punkt Przygotowania" to pointsBonuses (it only
+// raised the current value) and Triumf's baseline to pointsBonuses too; the
+// handbook reads both as maxima.
+const v1LegacyNumericGrants = (ledger: GrantLedger): V1LegacyNumericGrants => ({
+  characteristics: nonZero(
+    CHARACTERISTICS.map((stat) => [stat, sumValues(ledger.statBonuses[stat])]),
+  ),
+  resourceMax: nonZero<LegacyResourceKey>([
+    ["health", sumValues(ledger.resourceMaxBonuses.health)],
+    ["energy", sumValues(ledger.resourceMaxBonuses.energy)],
+    ["stamina", sumValues(ledger.resourceMaxBonuses.stamina)],
+    [
+      "preparationPoints",
+      sumValues(ledger.resourceMaxBonuses.preparationPoints) +
+        sumValues(ledger.pointsBonuses.preparationPoints),
+    ],
+    ["destinyPoints", sumValues(ledger.resourceMaxBonuses.destinyPoints)],
+    ["classResource", sumValues(ledger.pointsBonuses.triumfBaseline)],
+  ]),
+  points: nonZero<LegacyPointsKey>([
+    ["generalPu", sumValues(ledger.pointsBonuses.generalPu)],
+    ["freeBasicPu", sumValues(ledger.pointsBonuses.freeBasicPu)],
+    ["alchemyRecipePu", sumValues(ledger.pointsBonuses.alchemyRecipePu)],
+  ]),
+  armor: sumValues(ledger.armorBonuses),
+});
+
+/** Punkty Przeznaczenia every character starts with (handbook p. 15). */
+export const BASE_DESTINY_POINTS = 3;
 
 // v1 characteristic equipment/temporary fields and the hand-edited part of the
 // resource maxima (stored bonus minus what grants give) become modifiers.
@@ -301,10 +363,13 @@ const v1Modifiers = (character: Character): EngineModifier[] => {
       freeFromGm: false,
     });
   }
+  // Destiny points: v1 stores the maximum itself (base 3 plus grants plus
+  // whatever the player typed in the sidebar).
   const handEdits = [
     ["health", resources.maxHealthBonus],
     ["energy", resources.maxEnergyBonus],
     ["stamina", resources.maxStaminaBonus],
+    ["destinyPoints", resources.maxDestinyPoints - BASE_DESTINY_POINTS],
   ] as const;
   for (const [resource, stored] of handEdits) {
     const amount = stored - sumValues(grantLedger.resourceMaxBonuses[resource]);
@@ -319,7 +384,94 @@ const v1Modifiers = (character: Character): EngineModifier[] => {
       freeFromGm: false,
     });
   }
+  // Armor: the sheet's typed-in bonus is equipment; the talent bonus field
+  // minus the ledger's armor grants is a hand edit.
+  const { armorBonus, armorBonusFromTalents } = character.combatStats;
+  if (armorBonus) {
+    modifiers.push({
+      id: "v1:equipment:armor",
+      target: { kind: "armor" },
+      amount: armorBonus,
+      source: "equipment",
+      label: "Ekwipunek",
+      temporary: false,
+      freeFromGm: false,
+    });
+  }
+  const armorEdit = armorBonusFromTalents - sumValues(grantLedger.armorBonuses);
+  if (armorEdit) {
+    modifiers.push({
+      id: "v1:hand-edit:armor",
+      target: { kind: "armor" },
+      amount: armorEdit,
+      source: "v1:hand-edit",
+      label: "Ręczna zmiana",
+      temporary: false,
+      freeFromGm: false,
+    });
+  }
   return modifiers;
+};
+
+// The class's "+2 STA lub +2 CHA" is a handbook choice (option ids are the
+// lowercase characteristic); v1 stores the pick as `chosenStat`.
+const CLASS_CHARACTERISTIC_CHOICE = "characteristic";
+const classCharacteristicPick = (
+  classId: ClassId,
+  stat: Characteristic,
+): { key: string; optionId: string } | undefined => {
+  const entryId = mapV1Id("classes", classId);
+  if (!entryId) return undefined;
+  const optionId = stat.toLowerCase();
+  const options = handbookChoiceOptions(entryId, CLASS_CHARACTERISTIC_CHOICE);
+  return options?.some((option) => option.id === optionId)
+    ? { key: choiceKey(entryId, CLASS_CHARACTERISTIC_CHOICE), optionId }
+    : undefined;
+};
+
+// v1 path options with "+N do wybranej Cechy" store the picks as
+// characteristic parameters; the handbook options they map to hold
+// `characteristicChoice` grants. Both list them in the same order.
+const pathCharacteristicPicks = (
+  record: Character["pathDecisionHistory"][number],
+  note: (field: string, value: string) => void,
+): Record<string, string> => {
+  const picks: Record<string, string> = {};
+  const definition = getPathDecisionForLevel(
+    record.classId,
+    record.pathId,
+    record.level,
+  );
+  for (const selected of record.selectedOptions) {
+    const option = definition?.options.find(
+      (entry) => entry.optionId === selected.optionId,
+    );
+    const parameters = (option?.parameters ?? []).filter(
+      (parameter) => parameter.kind === "characteristic",
+    );
+    if (parameters.length === 0) continue;
+    const slots = (
+      mapV1PathOption(record.pathId, selected.optionId) ?? []
+    ).flatMap((entryId) =>
+      handbookGrantsFor(entryId).flatMap((grant) =>
+        grant.kind === "characteristicChoice"
+          ? [choiceKey(entryId, grant.id)]
+          : [],
+      ),
+    );
+    parameters.forEach((parameter, index) => {
+      const value = selected.selectedParameters?.[parameter.parameterId];
+      const slot = slots[index];
+      if (!value) return;
+      if (slot && isCharacteristic(value)) picks[slot] = value;
+      else
+        note(
+          "pathCharacteristic",
+          `${record.pathId}:${selected.optionId}:${parameter.parameterId}`,
+        );
+    });
+  }
+  return picks;
 };
 
 /** Reads the choices of a v1 character. Throws only when race or class is not a known id. */
@@ -359,6 +511,11 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     if (pick) grantChoices[pick.key] = pick.optionId;
     else note("advancedSkillPackage", choices.advancedSkillPackage);
   }
+  if (choices.chosenStat && isCharacteristic(choices.chosenStat)) {
+    const pick = classCharacteristicPick(classId, choices.chosenStat);
+    if (pick) grantChoices[pick.key] = pick.optionId;
+    else note("chosenStat", choices.chosenStat);
+  }
   const loa = character.raceCreationChoices?.zandalariLoa;
   if (raceId === RACE_ID.trolle_zandalari && isZandalariLoaId(loa)) {
     grantChoices[ZANDALARI_LOA_CHOICE_KEY] = loa;
@@ -373,6 +530,7 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
       );
       continue;
     }
+    Object.assign(grantChoices, pathCharacteristicPicks(record, note));
     pathDecisions.push({
       classId: record.classId,
       pathId: record.pathId,
@@ -426,11 +584,9 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
       .map((ability) => ability.abilityId as string),
     boughtSkillLevels: v1BoughtSkillLevels(character),
     modifiers: v1Modifiers(character),
-    // v1 stop-gaps: the ledger's characteristic grants and skill rank floors.
-    v1LedgerGrants: structuredClone({
-      statBonuses: character.grantLedger.statBonuses,
-    }),
+    // v1 stop-gaps: floors from the ledger's skill ranks and numeric grants.
     v1LegacySkillRanks: v1LegacySkillRanks(character),
+    v1LegacyNumericGrants: v1LegacyNumericGrants(character.grantLedger),
   };
   return { inputs, unresolved };
 };

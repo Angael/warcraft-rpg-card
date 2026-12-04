@@ -276,10 +276,9 @@ export const useCharacterStore = create<CharacterState>()(
       };
 
       const resourceAndCombatActions = {
-        getCharacteristicTotal: (char: Characteristic) => {
-          const { character } = get();
-          return getCharacteristicTotal(character.characteristics, char);
-        },
+        // Engine values (#35): grants come from the handbook, not the stored bonus.
+        getCharacteristicTotal: (char: Characteristic) =>
+          deriveFromV1(get().character).characteristics[char].total,
 
         updateResource: (
           resource: "health" | "energy" | "stamina",
@@ -385,20 +384,23 @@ export const useCharacterStore = create<CharacterState>()(
             (sum, piece) => sum + (piece.armorValue || 0),
             0,
           );
+          // The engine's armor bonus holds grants, the typed-in bonus and hand edits.
           return calculateTotalArmor(
             equipmentArmor,
-            character.combatStats.armorBonus,
-            character.combatStats.armorBonusFromTalents,
+            deriveFromV1(character).armorBonus.total,
+            0,
             getEngineSkillRank(character, "wytrzymalosc"),
           );
         },
 
         getSpeed: () => {
           const { character } = get();
-          const agy = getCharacteristicTotal(character.characteristics, "AGY");
-          return calculateSpeed(
-            agy,
-            getEngineSkillRank(character, "spostrzegawczosc"),
+          const derived = deriveFromV1(character);
+          return (
+            calculateSpeed(
+              derived.characteristics.AGY.total,
+              getEngineSkillRank(character, "spostrzegawczosc"),
+            ) + derived.speed.total
           );
         },
 

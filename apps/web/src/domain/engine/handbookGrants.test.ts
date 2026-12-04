@@ -110,7 +110,9 @@ const allDifferences = (): string[] => {
         ? handbookChoiceOptions(entryId, "advanced_skill")?.find(
             (candidate) =>
               candidate.grants
-                .map((grant) => skillKeyOf(grant.skillId))
+                .map((grant) =>
+                  "skillId" in grant ? skillKeyOf(grant.skillId) : undefined,
+                )
                 .sort()
                 .join() === v1Keys,
           )
@@ -233,9 +235,10 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
       for (const grant of grants) {
         if (grant.kind === "choice") {
           for (const option of grant.options) {
-            for (const inner of option.grants) skillIds.add(inner.skillId);
+            for (const inner of option.grants)
+              if ("skillId" in inner) skillIds.add(inner.skillId);
           }
-        } else if (grant.kind !== "ability") skillIds.add(grant.skillId);
+        } else if ("skillId" in grant) skillIds.add(grant.skillId);
       }
     }
     expect([...skillIds].filter((id) => !skillKeyOf(id))).toEqual([]);
@@ -275,7 +278,8 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
     expect(result.increases.majsterkowanie).toEqual([
       { sourceId: "path", amount: 1 },
     ]);
-    expect(result.pendingChoices).toEqual([]);
+    // Only the class's "+2 STA lub +2 CHA", which has no pick here.
+    expect(result.pendingChoices).toEqual(["class:wojownik/characteristic"]);
   });
 
   it("follows race abilities only from their race", () => {

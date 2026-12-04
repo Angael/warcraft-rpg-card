@@ -12,6 +12,8 @@ import {
   matchSkillName,
   skillIndex,
   skillMentions,
+  statGrantIssues,
+  statStated,
 } from "./grant-checks.ts";
 
 const E = (x: Record<string, unknown>) =>
@@ -320,5 +322,86 @@ test("choices need 2+ uniquely named options and count toward completeness", () 
       "grants class:x: choice advanced_skill: needs 2+ options",
       "class:x: skill:sztuka_magiczna (1) not granted; add the grant or list it in notGrants",
     ],
+  );
+});
+
+// Numeric grants (characteristics and resources area of #35): the "stated in text" check.
+const stat = (name: string, text = "") =>
+  E({ id: "talent:x:5:y", kind: "talent", name, text });
+
+test("statStated: a characteristic grant needs its stat and amount in one clause", () => {
+  const entry = stat("+2 STA, +1 PER");
+  assert.ok(
+    statStated(entry, { kind: "characteristic", stat: "STA", amount: 2 }),
+  );
+  assert.ok(
+    statStated(entry, { kind: "characteristic", stat: "PER", amount: 1 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "characteristic", stat: "STA", amount: 1 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "characteristic", stat: "AGY", amount: 2 }),
+  );
+});
+
+test("statStated: the sign must match", () => {
+  const entry = stat("-2 do wszystkich Cech");
+  assert.ok(
+    statStated(entry, { kind: "characteristic", stat: "INT", amount: -2 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "characteristic", stat: "INT", amount: 2 }),
+  );
+});
+
+test("statStated: resources, destiny, PU, movement, speed, armor", () => {
+  const entry = stat(
+    "Trening",
+    "Zwiększa Życie o 4. Otrzymujesz dodatkowy Punkt Przeznaczenia. Pancerz +1. " +
+      "Ruch +1/+1/+2. Szybkość +3. Otrzymujesz 2 PU.",
+  );
+  assert.ok(
+    statStated(entry, { kind: "resourceMax", resource: "health", amount: 4 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "resourceMax", resource: "energy", amount: 4 }),
+  );
+  assert.ok(statStated(entry, { kind: "destinyPoints", amount: 1 }));
+  assert.ok(statStated(entry, { kind: "armor", amount: 1 }));
+  assert.ok(
+    statStated(entry, { kind: "movement", movement: 1, charge: 1, run: 2 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "movement", movement: 1, charge: 2, run: 2 }),
+  );
+  assert.ok(statStated(entry, { kind: "speed", amount: 3 }));
+  assert.ok(
+    statStated(entry, { kind: "points", pool: "generalPu", amount: 2 }),
+  );
+  assert.ok(
+    !statStated(entry, { kind: "points", pool: "generalPu", amount: 5 }),
+  );
+});
+
+test("statGrantIssues: shape errors and unstated grants are reported", () => {
+  const entry = stat("+2 STA");
+  assert.deepEqual(
+    statGrantIssues({ kind: "characteristic", stat: "STA", amount: 2 }, entry),
+    [],
+  );
+  assert.equal(
+    statGrantIssues({ kind: "characteristic", stat: "XYZ", amount: 2 }, entry)
+      .length,
+    1,
+  );
+  assert.equal(
+    statGrantIssues({ kind: "characteristic", stat: "STA", amount: 0 }, entry)
+      .length,
+    1,
+  );
+  assert.match(
+    statGrantIssues({ kind: "armor", amount: 1 }, entry)[0] ?? "",
+    /no clause in the text states it/,
   );
 });

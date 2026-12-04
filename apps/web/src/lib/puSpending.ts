@@ -131,12 +131,13 @@ export const calculateComputedPUSpending = (
     0,
   );
 
+  const derivedPoints = deriveFromV1(character).points;
   const classFreeBasicPU =
     getClassStartingData(character.classId)?.freePUBasic ?? 0;
   const totalBasicPU = calculateTotalBasicPU(
     character.experience.level,
     classFreeBasicPU +
-      (character.talentPointBonuses.freeBasicPu ?? 0) +
+      derivedPoints.freeBasicPu.total +
       calculateStartingDuplicateRefundPU(character).basic,
   );
   const alchemyRecipeSpending = calculateAlchemyRecipePuSpending(character);
@@ -144,11 +145,16 @@ export const calculateComputedPUSpending = (
   // pay for the part that exceeds currently available basic PU.
   const spentBasicPU = Math.min(basicSkills, totalBasicPU);
   const overflowBasicToPU = Math.max(0, basicSkills - totalBasicPU);
+  // Restricted PU grants (handbook `points` pools) pay for their own category
+  // first; only the rest is paid from general PU, like the basic pool.
+  // TODO(rules): Torga's PU is for active abilities only; not enforced.
+  const fromPool = (spent: number, pool: number) =>
+    Math.max(0, spent - Math.max(0, pool));
   const totalSpentPU =
     characteristics +
-    battleSkills +
-    advancedSkills +
-    abilities +
+    fromPool(battleSkills, derivedPoints.battleSkillPu.total) +
+    fromPool(advancedSkills, derivedPoints.advancedSkillPu.total) +
+    fromPool(abilities, derivedPoints.abilityPu.total) +
     alchemyRecipeSpending.totalSpentPU +
     overflowBasicToPU;
 
@@ -194,9 +200,10 @@ export const calculatePuPools = (
   // Why: duplicate starting skills (race vs class) refund PU — basic into the
   // basic pool, battle/advanced into general PU (handbook creation step 3).
   const duplicateRefund = calculateStartingDuplicateRefundPU(character);
-  const grantedGeneralPU = Object.values(
-    character.grantLedger.pointsBonuses.generalPu ?? {},
-  ).reduce((sum, amount) => sum + amount, 0);
+  // Engine values (#35): handbook PU grants, the v1 "ability or PU" option,
+  // and legacy floors from the save's ledger.
+  const derivedPoints = deriveFromV1(character).points;
+  const grantedGeneralPU = derivedPoints.generalPu.total;
   const generalTotal =
     calculateTotalPU(character.experience.level) +
     duplicateRefund.general +
@@ -204,7 +211,7 @@ export const calculatePuPools = (
   const basicTotal = calculateTotalBasicPU(
     character.experience.level,
     (getClassStartingData(character.classId)?.freePUBasic ?? 0) +
-      (character.talentPointBonuses.freeBasicPu ?? 0) +
+      derivedPoints.freeBasicPu.total +
       duplicateRefund.basic,
   );
   return {

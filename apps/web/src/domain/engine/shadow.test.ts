@@ -322,17 +322,20 @@ describe("engine shadow mode (#35)", () => {
         "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa": loa,
       });
       const result = compareWithLegacy(character);
-      // Pa'ku's chance bonus has a grant kind only in the engine (the sheet
-      // shows it); v1 never applied it, so shadow mode reports it.
+      // Pa'ku's chance bonus and Gonk's movement have grant kinds only in the
+      // engine (the sheet shows them); v1 never applied them, so shadow mode
+      // reports them.
+      const expected = {
+        paku: [
+          "skill_chance_bonus parada",
+          "skill_chance parada:WS",
+          "skill_chance_bonus unik",
+          "skill_chance unik:AGY",
+        ],
+        gonk: ["movement movement", "movement charge", "movement run"],
+      } as Partial<Record<typeof loa, string[]>>;
       expect(result.mismatches.map((m) => `${m.area} ${m.id}`)).toEqual(
-        loa === "paku"
-          ? [
-              "skill_chance_bonus parada",
-              "skill_chance parada:WS",
-              "skill_chance_bonus unik",
-              "skill_chance unik:AGY",
-            ]
-          : [],
+        expected[loa] ?? [],
       );
       if (loa === "gonk") {
         expect(result.derived.skills["sztuka-przetrwania"].rank).toBe(1);

@@ -38,6 +38,7 @@ const SHADOW_AREAS = [
   "characteristic_total",
   "skill_granted_rank",
   "skill_legacy_grant",
+  "stat_legacy_grant",
   "skill_rank",
   "skill_chance_bonus",
   "skill_chance",
@@ -70,6 +71,14 @@ export const SHADOW_LITERALS: readonly string[] = [
   "preparationPoints",
   "talents",
   "triumfBaseline",
+  "classResource",
+  "destinyPoints",
+  "characteristic",
+  "resourceMax",
+  "armor",
+  "battleSkillPu",
+  "advancedSkillPu",
+  "abilityPu",
   "freeBasicPu",
   "generalPu",
   "alchemyRecipePu",
@@ -88,6 +97,7 @@ export const SHADOW_LITERALS: readonly string[] = [
   "originId",
   "pathId",
   "chosenStat",
+  "pathCharacteristic",
   "chosenAbility",
   "advancedSkillPackage",
   "pathDecision",
@@ -122,10 +132,9 @@ export interface ShadowResult {
 
 export const compareWithLegacy = (legacy: Character): ShadowResult => {
   const { inputs, unresolved: unreadable } = inputsFromV1Character(legacy);
-  // Without the v1 ledger stat grants, so rule-data vs ledger gaps still
-  // show. Skills derive as on the sheet (handbook grants plus legacy floors);
-  // each legacy floor is reported on its own below.
-  const derived = derive({ ...inputs, v1LedgerGrants: undefined });
+  // Derived as on the sheet: handbook grants plus legacy floors (ledger
+  // grants above the handbook). Each legacy floor is reported on its own.
+  const derived = derive(inputs);
   const ledger = legacy.grantLedger;
   const mismatches: ShadowMismatch[] = [];
   const check = (
@@ -215,6 +224,12 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
     });
   }
 
+  // A ledger numeric grant the handbook doesn't give: old is what the ledger
+  // adds above the handbook, new 0 (ids "<area>:<key>", numbers only).
+  for (const [id, extra] of Object.entries(derived.legacyGrants)) {
+    check("stat_legacy_grant", id, extra, 0);
+  }
+
   const { resources } = legacy;
   check(
     "resource_max",
@@ -264,14 +279,14 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
   check(
     "armor_bonus",
     "talents",
-    legacy.combatStats.armorBonusFromTalents,
+    legacy.combatStats.armorBonusFromTalents + legacy.combatStats.armorBonus,
     derived.armorBonus.total,
   );
   check(
     "points",
     "triumfBaseline",
     legacy.talentPointBonuses.triumfBaseline,
-    derived.points.triumfBaseline.total,
+    derived.resources.classResource.bonus.total,
   );
   check(
     "points",

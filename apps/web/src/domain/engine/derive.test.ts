@@ -78,7 +78,7 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     talentDecisions: [],
     boughtAbilityIds: [],
     boughtSkillLevels: {},
-    v1LedgerGrants: undefined,
+    v1LegacyNumericGrants: undefined,
     ...overrides,
   });
 

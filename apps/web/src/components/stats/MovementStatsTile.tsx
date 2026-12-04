@@ -1,10 +1,11 @@
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
-import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { SimpleGrid, Stack, Stat, UiTile } from "@/ui";
 import { Activity, ArrowRight, Footprints, Move } from "lucide-react";
 
 export function MovementStatsTile() {
-  const character = useCharacterStore((state) => state.character);
+  // Engine values (#35): AGY formulas plus movement grants (Gonk, Końska Prędkość…).
+  const { movement } = useDerivedCharacter();
 
   return (
     <UiTile
@@ -16,21 +17,21 @@ export function MovementStatsTile() {
         <SimpleGrid minColWidth={190} spacing="sm">
           <Stat
             label="Ruch"
-            value={`${character.combatStats.movement.toFixed(1)} j`}
+            value={`${movement.movement.toFixed(1)} j`}
             icon={<Move size={16} />}
             tone="success"
             hint={GAME_TOOLTIPS.ruch}
           />
           <Stat
             label="Szarża"
-            value={`${character.combatStats.charge.toFixed(1)} j`}
+            value={`${movement.charge.toFixed(1)} j`}
             icon={<ArrowRight size={16} />}
             tone="success"
             hint={GAME_TOOLTIPS.szarza}
           />
           <Stat
             label="Bieg"
-            value={`${character.combatStats.run.toFixed(1)} j`}
+            value={`${movement.run.toFixed(1)} j`}
             icon={<Activity size={16} />}
             tone="success"
             hint={GAME_TOOLTIPS.bieg}

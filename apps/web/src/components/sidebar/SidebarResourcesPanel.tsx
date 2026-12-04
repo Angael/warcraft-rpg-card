@@ -1,6 +1,7 @@
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import {
   Badge,
   Box,
@@ -95,11 +96,26 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   );
   const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
 
-  const { health, energy, energyName, stamina, other } = character.resources;
+  // Maxima come from the engine (#35): grants from the handbook plus hand
+  // edits. The stored max fields are v1's and only hold the hand-edit part.
+  const derived = useDerivedCharacter();
+  const { energyName, other } = character.resources;
+  const health = {
+    ...character.resources.health,
+    max: derived.resources.health.max,
+  };
+  const energy = {
+    ...character.resources.energy,
+    max: derived.resources.energy.max,
+  };
+  const stamina = {
+    ...character.resources.stamina,
+    max: derived.resources.stamina.max,
+  };
   const preparationPoints = character.resources.preparationPoints;
   const destinyPoints = character.resources.destinyPoints;
-  const maxPreparationPoints = character.resources.maxPreparationPoints;
-  const maxDestinyPoints = character.resources.maxDestinyPoints;
+  const maxPreparationPoints = derived.resources.preparationPoints.max;
+  const maxDestinyPoints = derived.resources.destinyPoints.max;
   const alchemyPreparationPoints = character.alchemy.alchemyPreparationPoints;
   const alchemyPreparationMax = calculateAlchemyPreparationPoints(
     getCharacteristicTotal("INT"),
@@ -160,9 +176,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
       Math.floor(Number(draftDestinyMax) || 0),
     );
 
-    const baseHealth = health.max - character.resources.maxHealthBonus;
-    const baseEnergy = energy.max - character.resources.maxEnergyBonus;
-    const baseStamina = stamina.max - character.resources.maxStaminaBonus;
+    // A new maximum changes the stored v1 field by the difference, which the
+    // engine reads back as a hand edit (stored minus ledger grants).
+    const { resources } = character;
 
     const normalizedOtherName = draftOtherName.trim();
     const normalizedOtherMax = Math.max(0, Number(draftOtherMax) || 0);
@@ -183,11 +199,12 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
       ...character,
       resources: {
         ...character.resources,
-        maxHealthBonus: nextHealthMax - baseHealth,
-        maxEnergyBonus: nextEnergyMax - baseEnergy,
-        maxStaminaBonus: nextStaminaMax - baseStamina,
-        maxPreparationPoints: nextPreparationMax,
-        maxDestinyPoints: nextDestinyMax,
+        maxHealthBonus: resources.maxHealthBonus + nextHealthMax - health.max,
+        maxEnergyBonus: resources.maxEnergyBonus + nextEnergyMax - energy.max,
+        maxStaminaBonus:
+          resources.maxStaminaBonus + nextStaminaMax - stamina.max,
+        maxDestinyPoints:
+          resources.maxDestinyPoints + nextDestinyMax - maxDestinyPoints,
         health: {
           ...health,
           current: Math.min(health.current, nextHealthMax),

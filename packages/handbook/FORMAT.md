@@ -94,6 +94,36 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
   ("w celu tropienia") is not one and stays in `text`.
   Other effects stay in `text` until their engine area lands, so a missing kind is not a claim
   that the entry gives nothing else.
+- Numeric bonuses (standing, unconditional; amounts add up across sources):
+  - `characteristic` `{ stat, amount }`: "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4"; `stat` is one
+    of the sheet's nine (`WS`, `BS`, `STR`, `AGY`, `STA`, `INT`, `SPT`, `CHA`, `PER`). "+N do
+    wszystkich Cech" is nine grants. "X lub Y" is a `choice` (id `characteristic`, option ids the
+    lowercase stat), e.g. a class's "+2 STA lub +2 CHA".
+  - `characteristicChoice` `{ id, amount }`: "+2 do wybranej Cechy"; the pick is a characteristic
+    id saved under `<entryId>/<id>` like a choice ("+2 do trzech wybranych Cech" is ids `a`, `b`, `c`).
+  - `resourceMax` `{ resource, amount }`: maximum of `health` (Życie), `energy`, `stamina`
+    (Kondycja), `preparationPoints` (Punkty Przygotowania) or `classResource` (the class's own
+    resource baseline, "bazowa wartość Triumfu").
+  - `destinyPoints` `{ amount }`: "+1 Punkt Przeznaczenia", "1 dodatkowy Punkt Przeznaczenia".
+  - `movement` `{ movement, charge, run }`: "zasięg ruchów +1/+1/+2" (Ruch / Szarża / Bieg).
+  - `speed` `{ amount }`: "zwiększa Szybkość o 3".
+  - `points` `{ pool, amount }`: PU. `generalPu` ("+1 PU", "Otrzymujesz 2 PU"), `freeBasicPu` (PU for
+    basic skills), `battleSkillPu`, `advancedSkillPu`, `abilityPu`. PU for one book stays in `text`.
+  - `armor` `{ amount }`: "zwiększa Pancerz o 1".
+  Left in `text` on purpose: anything conditional (a form, a stance, armor type worn, "if you
+  have X", per item or per ally), level-gated or per-level gains ("na poziomach 5, 10…"), values
+  that are formulas of other stats ("1+1/10 CHA"), Odwaga, Szaleństwo, Odporność na Magię,
+  Obciążenie, experience rate and book-restricted PU. All may appear inside `choice` options.
+  Skipped entries whose text is broken or needs an inner pick the format cannot hold yet:
+  `kopyta` ("+0/+1/+/1" typo), `dary_zywiolow` and `wybraniec_wladcy_zywiolow` (choice within a
+  choice), `przedsiebiorca` (PU only at levels 1–2), `gwiazda_przewodnia`, arakkoa
+  `szybka_nauka`, `myrmidon`, `eteryczni`, `swiadek_przeznaczenia`.
+  TODO(rules): literal readings to confirm (grants.json cannot hold comments, so they are listed
+  here): `bukanier` level 13 option grants the "+3 PER" its text states though its name is a skill
+  increase; "Otrzymujesz N PU" (`pelne_uswiecenie`, `hold_natury`) and Kolcobestie's "+2 PU (only
+  for skills)" are read as `generalPu`; `dziedzictwo_zlodzieja` and `grzybomanta` restricted basic
+  PU as `freeBasicPu`; Torga's PU "for active abilities" as `abilityPu` (the sheet does not check
+  "active"); `cialo_koszmarow` and `ryty_auchenai_ow` preparation points as unconditional.
 - `ability` grants list a race's or origin's traits: exactly its child abilities (`parentId`), no
   more and no less (the validator checks both ways). The engine reaches a race ability's grants
   only through its race or origin, never through other ownership, so a misplaced copy of another
@@ -108,7 +138,11 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
 - The validator (`scripts/grant-checks.ts`) requires the entry's `text`/`fields`/`quest` to state
   each `skillRank` ("Name (rank)", inflections and handbook typos allowed) and to name the skill of
   each `skillRankIncrease`, and a clause of the text to name the skill of each `skillChance`
-  together with its amount (chance mentions have no completeness check: most are situational). Every skill rank mention in a grantable entry must be granted at that
+  together with its amount (chance mentions have no completeness check: most are situational).
+  Each numeric bonus must likewise be stated in the entry's name or text: one comma/"lub"/"i" part of
+  a clause holds the amount (with its sign) and names what it raises (the stat id or name, the
+  resource, "Przeznaczenia", "PU", "Pancerz", "Szybkość"; for movement the "+1/+1/+2" triple next to
+  "ruch"). No completeness check: most such numbers in the text are situational. Every skill rank mention in a grantable entry must be granted at that
   rank (or by an increase on that skill) or listed in `notGrants`:
   `{ "<entryId>": { "reason": "...", "mentions": ["skill:ukrycie (3)"] } }` (`(+)` for an increase
   mention). Listing exact mentions means a new or edited mention in an explained entry still
