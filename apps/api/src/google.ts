@@ -1,6 +1,6 @@
 /**
  * Why: server-side Google sign-in (OpenID Connect implicit flow with `response_mode=form_post`): build the
- * Google URL with a signed state (nonce + return path), then verify the ID token Google posts back
+ * Google URL with a signed state tied to the initiating browser, then verify the ID token Google posts back
  * (JWKS signature, issuer, audience = our client id, verified email, nonce = state).
  * Use in: /api/auth/google/start and /api/auth/google/callback only. No client secret is needed.
  */
@@ -42,28 +42,35 @@ export function googleVerifier(clientId: string): VerifyGoogleToken {
 
 // In-memory key: a restart only invalidates sign-ins that are mid-flight (10 min window).
 const STATE_KEY = randomBytes(32);
-const STATE_TTL_MS = 10 * 60 * 1000;
+export const STATE_TTL_SECONDS = 10 * 60;
 
-const sign = (body: string) =>
-  createHmac("sha256", STATE_KEY).update(body).digest("base64url");
+const sign = (body: string, browserBinding: string) =>
+  createHmac("sha256", STATE_KEY)
+    .update(body)
+    .update(".")
+    .update(browserBinding)
+    .digest("base64url");
 
-/** Signed, expiring state carrying the return path; its full value doubles as the OIDC nonce. */
-export function createState(returnTo: string): string {
+/** Only the state goes to Google. The binding stays in an httpOnly browser cookie. */
+export function createState(returnTo: string) {
+  const browserBinding = randomBytes(32).toString("base64url");
   const body = Buffer.from(
     JSON.stringify({
       r: returnTo,
-      e: Date.now() + STATE_TTL_MS,
-      n: randomBytes(12).toString("base64url"),
+      e: Date.now() + STATE_TTL_SECONDS * 1000,
     }),
   ).toString("base64url");
-  return `${body}.${sign(body)}`;
+  return { state: `${body}.${sign(body, browserBinding)}`, browserBinding };
 }
 
-/** Return path from a valid state, or null when forged/expired. */
-export function readState(state: string): string | null {
+/** Return path from a state tied to this browser, or null when invalid. */
+export function readState(
+  state: string,
+  browserBinding: string,
+): string | null {
   const [body, sig] = state.split(".");
   if (!body || !sig) return null;
-  const expected = Buffer.from(sign(body));
+  const expected = Buffer.from(sign(body, browserBinding));
   const given = Buffer.from(sig);
   if (expected.length !== given.length || !timingSafeEqual(expected, given))
     return null;

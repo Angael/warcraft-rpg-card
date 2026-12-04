@@ -1,10 +1,9 @@
 /**
- * Why: the whole HTTP surface: Google sign-in, cookie sessions, per-user character CRUD under /api, a token-gated
- * one-off import, and (in production) the built SPA with an index.html fallback.
+ * Why: the HTTP surface for Google sign-in, cookie sessions, per-user character CRUD,
+ * and (in production) the built SPA with an index.html fallback.
  * Use in: src/server.ts (real server) and tests (app.request with an in-memory DB and fake verifier).
  * Keep out: SQL (src/db.ts) and token crypto (src/google.ts).
  */
-import { timingSafeEqual } from "node:crypto";
 import { type Context, Hono } from "hono";
 import { serveStatic } from "hono/bun";
 import { compress } from "hono/compress";
@@ -16,18 +15,21 @@ import {
   envelopeSavedAt,
 } from "./db.ts";
 import {
+  STATE_TTL_SECONDS,
   type VerifyGoogleToken,
   createState,
   googleAuthUrl,
   readState,
 } from "./google.ts";
-import {
-  type ExportCharacter,
-  type ExportUser,
-  importLegacyExport,
-} from "./legacyImport.ts";
 
 const COOKIE = "wrpg_session";
+const GOOGLE_ATTEMPT_COOKIE = "__Host-wrpg_google_attempt";
+const googleAttemptCookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "None",
+  path: "/",
+} as const;
 const MAX_ENVELOPE_BYTES = 2 * 1024 * 1024;
 const SLUG_RE = /^[^/\\\s]{1,128}$/u;
 const CALLBACK_PATH = "/api/auth/google/callback";
@@ -39,8 +41,6 @@ export interface AppOptions {
   secureCookies: boolean;
   /** Public origin (https://host); derived from forwarded headers when unset. */
   publicUrl?: string;
-  /** Enables POST /api/admin/import when set. */
-  importToken?: string;
   /** Built SPA directory to serve; unset in dev (Vite serves the app and proxies /api). */
   staticDir?: string;
 }
@@ -54,7 +54,9 @@ const publicUser = (u: UserRow) => ({
 
 /** Only same-origin absolute paths, so the state can't redirect elsewhere. */
 const safeReturnPath = (value: string | undefined) =>
-  value?.startsWith("/") && !value.startsWith("//") ? value : "/";
+  value?.startsWith("/") && !value.startsWith("//") && !/[\\\t\r\n]/.test(value)
+    ? value
+    : "/";
 
 export function createApp(opts: AppOptions) {
   const { db } = opts;
@@ -74,7 +76,14 @@ export function createApp(opts: AppOptions) {
   app.get("/api/health", (c) => c.text("ok"));
 
   app.get("/api/auth/google/start", (c) => {
-    const state = createState(safeReturnPath(c.req.query("return")));
+    const { state, browserBinding } = createState(
+      safeReturnPath(c.req.query("return")),
+    );
+    // Google's cross-site form POST needs SameSite=None on this short-lived cookie.
+    setCookie(c, GOOGLE_ATTEMPT_COOKIE, browserBinding, {
+      ...googleAttemptCookieOptions,
+      maxAge: STATE_TTL_SECONDS,
+    });
     return c.redirect(
       googleAuthUrl(opts.googleClientId, origin(c) + CALLBACK_PATH, state),
     );
@@ -85,7 +94,11 @@ export function createApp(opts: AppOptions) {
     const form = await c.req.parseBody();
     const idToken = form.id_token;
     const state = form.state;
-    const returnTo = typeof state === "string" ? readState(state) : null;
+    const browserBinding = getCookie(c, GOOGLE_ATTEMPT_COOKIE);
+    const returnTo =
+      typeof state === "string" && browserBinding
+        ? readState(state, browserBinding)
+        : null;
     if (typeof idToken !== "string" || returnTo === null) {
       return c.redirect("/?login=failed", 303);
     }
@@ -96,6 +109,7 @@ export function createApp(opts: AppOptions) {
       return c.redirect("/?login=failed", 303);
     }
     if (identity.nonce !== state) return c.redirect("/?login=failed", 303);
+    deleteCookie(c, GOOGLE_ATTEMPT_COOKIE, googleAttemptCookieOptions);
     const user = db.upsertUser({
       email: identity.email,
       googleSub: identity.sub,
@@ -123,25 +137,6 @@ export function createApp(opts: AppOptions) {
     const sid = getCookie(c, COOKIE);
     const user = sid ? db.sessionUser(sid) : null;
     return c.json({ user: user ? publicUser(user) : null });
-  });
-
-  app.post("/api/admin/import", async (c) => {
-    const token = opts.importToken;
-    const given = c.req.header("authorization")?.replace(/^Bearer /, "") ?? "";
-    if (
-      !token ||
-      given.length !== token.length ||
-      !timingSafeEqual(Buffer.from(given), Buffer.from(token))
-    ) {
-      return c.json({ error: "not found" }, 404);
-    }
-    const body = (await c.req.json()) as {
-      users: ExportUser[];
-      characters: ExportCharacter[];
-    };
-    return c.json(
-      importLegacyExport(db, body.users ?? [], body.characters ?? []),
-    );
   });
 
   app.use("/api/characters/*", async (c, next) => {

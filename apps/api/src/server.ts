@@ -16,7 +16,6 @@ const app = createApp({
   verifyGoogleToken: googleVerifier(clientId),
   secureCookies: process.env.NODE_ENV === "production",
   publicUrl: process.env.PUBLIC_URL || undefined,
-  importToken: process.env.IMPORT_TOKEN || undefined,
   staticDir: process.env.STATIC_DIR || undefined,
 });
 

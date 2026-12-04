@@ -1,6 +1,6 @@
 /**
  * Why: the whole persistence layer of the API: one SQLite file binding user emails to their character envelopes.
- * Use in: the Hono app (src/app.ts), the legacy import (src/legacyImport.ts) and scripts.
+ * Use in: the Hono app and API tests.
  * Keep out: HTTP, cookies and Google token checks.
  */
 import { Database } from "bun:sqlite";
@@ -90,7 +90,6 @@ export function openDb(path: string) {
   );
 
   return {
-    raw: db,
     upsertUser: (u: UpsertUser): UserRow =>
       upsertUserStmt.get(
         u.email.trim().toLowerCase(),
@@ -124,8 +123,6 @@ export function openDb(path: string) {
     deleteSession: (sessionId: string) => {
       deleteSessionStmt.run(sessionId);
     },
-    count: (table: "users" | "characters") =>
-      (db.query(`SELECT COUNT(*) AS n FROM ${table}`).get() as { n: number }).n,
   };
 }
 

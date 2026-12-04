@@ -11,7 +11,6 @@ const make = (extra: { staticDir?: string } = {}) => {
     db: openDb(":memory:"),
     googleClientId: "client",
     secureCookies: false,
-    importToken: "secret",
     verifyGoogleToken: async (token) => {
       if (!token.startsWith("ok:")) throw new Error("bad");
       return {
@@ -44,11 +43,17 @@ async function login(t: ReturnType<typeof make>, email: string) {
   t.setNonce(state);
   const cb = await t.app.request("http://x/api/auth/google/callback", {
     method: "POST",
+    headers: { cookie: (start.headers.get("set-cookie") ?? "").split(";")[0] },
     body: new URLSearchParams({ id_token: `ok:${email}`, state }),
   });
   expect(cb.status).toBe(303);
   expect(cb.headers.get("location")).toBe("/info");
-  return { cookie: (cb.headers.get("set-cookie") ?? "").split(";")[0] };
+  const cookies = cb.headers.getSetCookie();
+  expect(cookies.find((cookie) => cookie.startsWith("__Host-"))).toContain(
+    "Max-Age=0",
+  );
+  const session = cookies.find((cookie) => cookie.startsWith("wrpg_session="));
+  return { cookie: session?.split(";")[0] ?? "" };
 }
 
 test("login, character CRUD and logout", async () => {
@@ -102,39 +107,29 @@ test("login, character CRUD and logout", async () => {
   );
 });
 
-test("admin import is token-gated and idempotent", async () => {
+test("Google callback requires the initiating browser's cookie", async () => {
   const t = make();
-  const body = JSON.stringify({
-    users: [{ uid: "u1", email: "B@x.com", googleSub: "g" }],
-    characters: [
-      {
-        uid: "u1",
-        slug: "a",
-        updateTime: "2026-01-01",
-        data: { character: { name: "A" } },
-      },
-    ],
-  });
-  expect(
-    (await t.app.request("/api/admin/import", { method: "POST", body })).status,
-  ).toBe(404);
-  const auth = { authorization: "Bearer secret" };
-  await t.app.request("/api/admin/import", {
-    method: "POST",
-    headers: auth,
-    body,
-  });
-  const res = await t.app.request("/api/admin/import", {
-    method: "POST",
-    headers: auth,
-    body,
-  });
-  expect(await res.json()).toMatchObject({
-    users: 1,
-    characters: 1,
-    totalUsers: 1,
-    totalCharacters: 1,
-  });
+  const start = () => t.app.request("/api/auth/google/start");
+  const attempt = await start();
+  const attemptCookie = attempt.headers.get("set-cookie") ?? "";
+  expect(attemptCookie).toContain("HttpOnly");
+  expect(attemptCookie).toContain("Secure");
+  expect(attemptCookie).toContain("SameSite=None");
+  const state =
+    new URL(attempt.headers.get("location") ?? "").searchParams.get("state") ??
+    "";
+  t.setNonce(state);
+  const otherCookie = (await start()).headers.get("set-cookie") ?? "";
+
+  for (const cookie of ["", otherCookie.split(";")[0]]) {
+    const res = await t.app.request("/api/auth/google/callback", {
+      method: "POST",
+      headers: { cookie },
+      body: new URLSearchParams({ id_token: "ok:b@x.com", state }),
+    });
+    expect(res.headers.get("location")).toBe("/?login=failed");
+    expect(res.headers.getSetCookie()).toEqual([]);
+  }
 });
 
 test("serves the SPA with index.html fallback", async () => {
