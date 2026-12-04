@@ -213,7 +213,7 @@ export const useCharacterStore = create<CharacterState>()(
     immer((set, get) => {
       const setCharacterImmediately = (
         nextCharacter: Character,
-        options?: { syncFirestore?: boolean },
+        options?: { syncCloud?: boolean },
       ) => {
         set((state) => {
           state.character = nextCharacter;
@@ -640,7 +640,7 @@ export const useCharacterStore = create<CharacterState>()(
             if (!importedCharacter) {
               return { success: false, error: "Invalid character data" };
             }
-            setCharacterImmediately(importedCharacter, { syncFirestore: true });
+            setCharacterImmediately(importedCharacter, { syncCloud: true });
             return { success: true };
           } catch (error) {
             return { success: false, error: String(error) };

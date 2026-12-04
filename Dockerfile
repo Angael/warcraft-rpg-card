@@ -8,6 +8,8 @@ COPY packages/handbook/package.json packages/handbook/package.json
 RUN corepack enable && corepack prepare pnpm@10.33.2 --activate && pnpm --filter @wrpg/web... install --frozen-lockfile
 
 COPY . .
+ARG VITE_GOOGLE_CLIENT_ID
+ENV VITE_GOOGLE_CLIENT_ID=$VITE_GOOGLE_CLIENT_ID
 RUN pnpm build
 
 FROM nginx:stable-alpine AS final

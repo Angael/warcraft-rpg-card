@@ -27,7 +27,6 @@
     "@wrpg/handbook": "workspace:*",
     "arktype": "^2.1.29",
     "debounce": "^3.0.0",
-    "firebase": "^12.10.0",
     "immer": "^11.1.4",
     "lucide-react": "^0.563.0",
     "minalytics": "github:Angael/analytics#main&path:client",

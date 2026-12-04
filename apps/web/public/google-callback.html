@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Logowanie…</title>
+<script>
+  // Hand the Google ID token back to the app (see src/lib/googleSignIn.ts), then close / go home.
+  const params = new URLSearchParams(location.hash.slice(1));
+  const result = { idToken: params.get("id_token"), state: params.get("state") };
+  history.replaceState(null, "", location.pathname);
+  const channel = new BroadcastChannel("wrpg-google-signin");
+  channel.postMessage(result);
+  channel.close();
+  if (sessionStorage.getItem("wrpg-google-redirect")) {
+    sessionStorage.setItem("wrpg-google-redirect-result", JSON.stringify(result));
+    location.replace("/");
+  } else {
+    window.close();
+  }
+</script>
