@@ -1,28 +1,48 @@
 /**
- * Why: the HTTP surface of the API: Google sign-in, cookie sessions and per-user character CRUD under /api.
+ * Why: the whole HTTP surface: Google sign-in, cookie sessions, per-user character CRUD under /api, a token-gated
+ * one-off import, and (in production) the built SPA with an index.html fallback.
  * Use in: src/server.ts (real server) and tests (app.request with an in-memory DB and fake verifier).
  * Keep out: SQL (src/db.ts) and token crypto (src/google.ts).
  */
-import { Hono } from "hono";
+import { timingSafeEqual } from "node:crypto";
+import { type Context, Hono } from "hono";
+import { serveStatic } from "hono/bun";
+import { compress } from "hono/compress";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
-import { cors } from "hono/cors";
 import {
   type Db,
   SESSION_TTL_MS,
   type UserRow,
   envelopeSavedAt,
 } from "./db.ts";
-import type { VerifyGoogleToken } from "./google.ts";
+import {
+  type VerifyGoogleToken,
+  createState,
+  googleAuthUrl,
+  readState,
+} from "./google.ts";
+import {
+  type ExportCharacter,
+  type ExportUser,
+  importLegacyExport,
+} from "./legacyImport.ts";
 
 const COOKIE = "wrpg_session";
 const MAX_ENVELOPE_BYTES = 2 * 1024 * 1024;
 const SLUG_RE = /^[^/\\\s]{1,128}$/u;
+const CALLBACK_PATH = "/api/auth/google/callback";
 
-interface Options {
+export interface AppOptions {
   db: Db;
+  googleClientId: string;
   verifyGoogleToken: VerifyGoogleToken;
   secureCookies: boolean;
-  corsOrigin?: string;
+  /** Public origin (https://host); derived from forwarded headers when unset. */
+  publicUrl?: string;
+  /** Enables POST /api/admin/import when set. */
+  importToken?: string;
+  /** Built SPA directory to serve; unset in dev (Vite serves the app and proxies /api). */
+  staticDir?: string;
 }
 
 const publicUser = (u: UserRow) => ({
@@ -32,32 +52,50 @@ const publicUser = (u: UserRow) => ({
   picture: u.picture,
 });
 
-export function createApp({
-  db,
-  verifyGoogleToken,
-  secureCookies,
-  corsOrigin,
-}: Options) {
-  const app = new Hono<{ Variables: { user: UserRow } }>().basePath("/api");
+/** Only same-origin absolute paths, so the state can't redirect elsewhere. */
+const safeReturnPath = (value: string | undefined) =>
+  value?.startsWith("/") && !value.startsWith("//") ? value : "/";
 
-  if (corsOrigin) app.use("*", cors({ origin: corsOrigin, credentials: true }));
+export function createApp(opts: AppOptions) {
+  const { db } = opts;
+  const app = new Hono<{ Variables: { user: UserRow } }>();
 
-  app.get("/health", (c) => c.text("ok"));
+  const origin = (c: Context) => {
+    if (opts.publicUrl) return opts.publicUrl.replace(/\/$/, "");
+    const url = new URL(c.req.url);
+    const proto =
+      c.req.header("x-forwarded-proto")?.split(",")[0] ??
+      url.protocol.slice(0, -1);
+    const host =
+      c.req.header("x-forwarded-host") ?? c.req.header("host") ?? url.host;
+    return `${proto}://${host}`;
+  };
 
-  app.post("/auth/google", async (c) => {
-    const body = await c.req.json().catch(() => null);
-    const idToken = body?.idToken;
-    if (typeof idToken !== "string")
-      return c.json({ error: "idToken required" }, 400);
+  app.get("/api/health", (c) => c.text("ok"));
+
+  app.get("/api/auth/google/start", (c) => {
+    const state = createState(safeReturnPath(c.req.query("return")));
+    return c.redirect(
+      googleAuthUrl(opts.googleClientId, origin(c) + CALLBACK_PATH, state),
+    );
+  });
+
+  // Google posts the ID token here (form_post): verify, open a session, go back into the app.
+  app.post(CALLBACK_PATH, async (c) => {
+    const form = await c.req.parseBody();
+    const idToken = form.id_token;
+    const state = form.state;
+    const returnTo = typeof state === "string" ? readState(state) : null;
+    if (typeof idToken !== "string" || returnTo === null) {
+      return c.redirect("/?login=failed", 303);
+    }
     let identity: Awaited<ReturnType<VerifyGoogleToken>>;
     try {
-      identity = await verifyGoogleToken(idToken);
+      identity = await opts.verifyGoogleToken(idToken);
     } catch {
-      return c.json({ error: "invalid token" }, 401);
+      return c.redirect("/?login=failed", 303);
     }
-    if (typeof body.nonce === "string" && identity.nonce !== body.nonce) {
-      return c.json({ error: "nonce mismatch" }, 401);
-    }
+    if (identity.nonce !== state) return c.redirect("/?login=failed", 303);
     const user = db.upsertUser({
       email: identity.email,
       googleSub: identity.sub,
@@ -66,28 +104,47 @@ export function createApp({
     });
     setCookie(c, COOKIE, db.createSession(user.id), {
       httpOnly: true,
-      secure: secureCookies,
+      secure: opts.secureCookies,
       sameSite: "Lax",
       path: "/",
       maxAge: SESSION_TTL_MS / 1000,
     });
-    return c.json({ user: publicUser(user) });
+    return c.redirect(returnTo, 303);
   });
 
-  app.post("/auth/logout", (c) => {
+  app.post("/api/auth/logout", (c) => {
     const sid = getCookie(c, COOKIE);
     if (sid) db.deleteSession(sid);
     deleteCookie(c, COOKIE, { path: "/" });
     return c.body(null, 204);
   });
 
-  app.get("/auth/me", (c) => {
+  app.get("/api/auth/me", (c) => {
     const sid = getCookie(c, COOKIE);
     const user = sid ? db.sessionUser(sid) : null;
     return c.json({ user: user ? publicUser(user) : null });
   });
 
-  app.use("/characters/*", async (c, next) => {
+  app.post("/api/admin/import", async (c) => {
+    const token = opts.importToken;
+    const given = c.req.header("authorization")?.replace(/^Bearer /, "") ?? "";
+    if (
+      !token ||
+      given.length !== token.length ||
+      !timingSafeEqual(Buffer.from(given), Buffer.from(token))
+    ) {
+      return c.json({ error: "not found" }, 404);
+    }
+    const body = (await c.req.json()) as {
+      users: ExportUser[];
+      characters: ExportCharacter[];
+    };
+    return c.json(
+      importLegacyExport(db, body.users ?? [], body.characters ?? []),
+    );
+  });
+
+  app.use("/api/characters/*", async (c, next) => {
     const sid = getCookie(c, COOKIE);
     const user = sid ? db.sessionUser(sid) : null;
     if (!user) return c.json({ error: "unauthorized" }, 401);
@@ -95,7 +152,7 @@ export function createApp({
     await next();
   });
 
-  app.get("/characters", (c) => {
+  app.get("/api/characters", (c) => {
     const rows = db.listCharacters(c.get("user").id);
     return c.json(
       rows.map((row) => {
@@ -116,13 +173,13 @@ export function createApp({
     );
   });
 
-  app.get("/characters/:slug", (c) => {
+  app.get("/api/characters/:slug", (c) => {
     const data = db.getCharacter(c.get("user").id, c.req.param("slug"));
     if (data === null) return c.json({ error: "not found" }, 404);
     return c.body(data, 200, { "Content-Type": "application/json" });
   });
 
-  app.put("/characters/:slug", async (c) => {
+  app.put("/api/characters/:slug", async (c) => {
     const slug = c.req.param("slug");
     if (!SLUG_RE.test(slug)) return c.json({ error: "bad slug" }, 400);
     const text = await c.req.text();
@@ -141,15 +198,42 @@ export function createApp({
     ) {
       return c.json({ error: "envelope must contain character" }, 400);
     }
-    const savedAt = envelopeSavedAt(envelope) ?? new Date().toISOString();
-    db.putCharacter(c.get("user").id, slug, text, savedAt);
+    db.putCharacter(
+      c.get("user").id,
+      slug,
+      text,
+      envelopeSavedAt(envelope) ?? new Date().toISOString(),
+    );
     return c.body(null, 204);
   });
 
-  app.delete("/characters/:slug", (c) => {
+  app.delete("/api/characters/:slug", (c) => {
     db.deleteCharacter(c.get("user").id, c.req.param("slug"));
     return c.body(null, 204);
   });
+
+  app.all("/api/*", (c) => c.json({ error: "not found" }, 404));
+
+  if (opts.staticDir) {
+    const root = opts.staticDir;
+    app.use("*", compress());
+    app.use("*", async (c, next) => {
+      await next();
+      if (c.res.headers.get("Content-Type")?.startsWith("text/html")) {
+        c.header("Cache-Control", "no-cache");
+      }
+    });
+    // Vite puts content-hashed files under /assets: cache them forever; everything else revalidates.
+    app.use("/assets/*", async (c, next) => {
+      await next();
+      if (c.res.ok)
+        c.header("Cache-Control", "public, max-age=31536000, immutable");
+    });
+    app.use("*", serveStatic({ root }));
+    app.get("*", serveStatic({ root, path: "index.html" }), (c) =>
+      c.notFound(),
+    );
+  }
 
   return app;
 }

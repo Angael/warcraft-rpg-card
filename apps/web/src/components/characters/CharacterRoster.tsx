@@ -7,7 +7,6 @@
  */
 import { analytics } from "@/analytics";
 import { useResetCharacter } from "@/components/shell/ResetCharacterModal";
-import { isCloudConfigured } from "@/lib/googleSignIn";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -66,6 +65,7 @@ export function CharacterRoster() {
   const importJSON = useCharacterStore((state) => state.importJSON);
   const user = useAuthStore((state) => state.user);
   const isAuthLoading = useAuthStore((state) => state.isAuthLoading);
+  const cloudEnabled = useAuthStore((state) => state.cloudEnabled);
   const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
   const cloudChars = useCloudCharacterListStore((state) => state.characters);
   const lastFetchedUserId = useCloudCharacterListStore(
@@ -87,7 +87,7 @@ export function CharacterRoster() {
     navigate("/create"),
   );
 
-  const isLoggedIn = isCloudConfigured && Boolean(user);
+  const isLoggedIn = Boolean(user);
   const currentSlug = nameToSlug(character.name || "unnamed");
   const currentInCloud =
     isLoggedIn && cloudChars.some((meta) => meta.slug === currentSlug);
@@ -178,8 +178,7 @@ export function CharacterRoster() {
   // One settled state instead of empty → cloud loader → list: hold a skeleton until auth resolves and,
   // when signed in, the first cloud listing for this user has landed.
   const isResolving =
-    isCloudConfigured &&
-    (isAuthLoading || (Boolean(user) && lastFetchedUserId !== user?.id));
+    isAuthLoading || (Boolean(user) && lastFetchedUserId !== user?.id);
 
   return (
     <section className={classes.roster} aria-labelledby="roster-title">
@@ -258,7 +257,7 @@ export function CharacterRoster() {
         </EmptyState>
       )}
 
-      {isCloudConfigured && !user && !isAuthLoading ? (
+      {cloudEnabled && !user && !isAuthLoading ? (
         <button
           type="button"
           className={`${classes.signIn} ${classes.reveal}`}

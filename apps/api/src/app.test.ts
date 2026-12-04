@@ -1,12 +1,17 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "bun:test";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createApp } from "./app.ts";
 import { openDb } from "./db.ts";
 
-const make = () =>
-  createApp({
+const make = (extra: { staticDir?: string } = {}) => {
+  let lastNonce = "";
+  const app = createApp({
     db: openDb(":memory:"),
+    googleClientId: "client",
     secureCookies: false,
+    importToken: "secret",
     verifyGoogleToken: async (token) => {
       if (!token.startsWith("ok:")) throw new Error("bad");
       return {
@@ -14,43 +19,68 @@ const make = () =>
         email: token.slice(3),
         name: "A",
         picture: null,
-        nonce: "n",
+        nonce: lastNonce,
       };
     },
+    ...extra,
   });
+  return {
+    app,
+    setNonce: (n: string) => {
+      lastNonce = n;
+    },
+  };
+};
+
+async function login(t: ReturnType<typeof make>, email: string) {
+  const start = await t.app.request(
+    "http://x/api/auth/google/start?return=/info",
+  );
+  const google = new URL(start.headers.get("location") ?? "");
+  expect(google.searchParams.get("redirect_uri")).toBe(
+    "http://x/api/auth/google/callback",
+  );
+  const state = google.searchParams.get("state") ?? "";
+  t.setNonce(state);
+  const cb = await t.app.request("http://x/api/auth/google/callback", {
+    method: "POST",
+    body: new URLSearchParams({ id_token: `ok:${email}`, state }),
+  });
+  expect(cb.status).toBe(303);
+  expect(cb.headers.get("location")).toBe("/info");
+  return { cookie: (cb.headers.get("set-cookie") ?? "").split(";")[0] };
+}
 
 test("login, character CRUD and logout", async () => {
-  const app = make();
-  assert.equal((await app.request("/api/characters")).status, 401);
-  const bad = await app.request("/api/auth/google", {
+  const t = make();
+  expect((await t.app.request("/api/characters")).status).toBe(401);
+  const forged = await t.app.request("/api/auth/google/callback", {
     method: "POST",
-    body: JSON.stringify({ idToken: "nope" }),
+    body: new URLSearchParams({ id_token: "ok:a@x.com", state: "x.y" }),
   });
-  assert.equal(bad.status, 401);
-  const login = await app.request("/api/auth/google", {
-    method: "POST",
-    body: JSON.stringify({ idToken: "ok:A@x.com", nonce: "n" }),
-  });
-  assert.equal(login.status, 200);
-  const cookie = (login.headers.get("set-cookie") ?? "").split(";")[0];
-  const headers = { cookie };
+  expect(forged.headers.get("location")).toBe("/?login=failed");
+
+  const headers = await login(t, "A@x.com");
   const me = (await (
-    await app.request("/api/auth/me", { headers })
-  ).json()) as { user: { email: string } };
-  assert.equal(me.user.email, "a@x.com");
+    await t.app.request("/api/auth/me", { headers })
+  ).json()) as {
+    user: { email: string };
+  };
+  expect(me.user.email).toBe("a@x.com");
 
   const envelope = {
     character: { name: "Zhaara", raceId: "orc" },
     meta: { savedAt: "2026-01-01T00:00:00Z" },
   };
-  const put = await app.request("/api/characters/zhaara", {
+  const put = await t.app.request("/api/characters/zhaara", {
     method: "PUT",
     headers,
     body: JSON.stringify(envelope),
   });
-  assert.equal(put.status, 204);
-  const list = await (await app.request("/api/characters", { headers })).json();
-  assert.deepEqual(list, [
+  expect(put.status).toBe(204);
+  expect(
+    await (await t.app.request("/api/characters", { headers })).json(),
+  ).toEqual([
     {
       slug: "zhaara",
       name: "Zhaara",
@@ -58,16 +88,65 @@ test("login, character CRUD and logout", async () => {
       raceId: "orc",
     },
   ]);
-  assert.deepEqual(
-    await (await app.request("/api/characters/zhaara", { headers })).json(),
-    envelope,
-  );
-  await app.request("/api/characters/zhaara", { method: "DELETE", headers });
-  assert.equal(
-    (await app.request("/api/characters/zhaara", { headers })).status,
-    404,
-  );
+  expect(
+    await (await t.app.request("/api/characters/zhaara", { headers })).json(),
+  ).toEqual(envelope);
+  await t.app.request("/api/characters/zhaara", { method: "DELETE", headers });
+  expect(
+    (await t.app.request("/api/characters/zhaara", { headers })).status,
+  ).toBe(404);
 
-  await app.request("/api/auth/logout", { method: "POST", headers });
-  assert.equal((await app.request("/api/characters", { headers })).status, 401);
+  await t.app.request("/api/auth/logout", { method: "POST", headers });
+  expect((await t.app.request("/api/characters", { headers })).status).toBe(
+    401,
+  );
+});
+
+test("admin import is token-gated and idempotent", async () => {
+  const t = make();
+  const body = JSON.stringify({
+    users: [{ uid: "u1", email: "B@x.com", googleSub: "g" }],
+    characters: [
+      {
+        uid: "u1",
+        slug: "a",
+        updateTime: "2026-01-01",
+        data: { character: { name: "A" } },
+      },
+    ],
+  });
+  expect(
+    (await t.app.request("/api/admin/import", { method: "POST", body })).status,
+  ).toBe(404);
+  const auth = { authorization: "Bearer secret" };
+  await t.app.request("/api/admin/import", {
+    method: "POST",
+    headers: auth,
+    body,
+  });
+  const res = await t.app.request("/api/admin/import", {
+    method: "POST",
+    headers: auth,
+    body,
+  });
+  expect(await res.json()).toMatchObject({
+    users: 1,
+    characters: 1,
+    totalUsers: 1,
+    totalCharacters: 1,
+  });
+});
+
+test("serves the SPA with index.html fallback", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "wrpg-spa-"));
+  mkdirSync(join(dir, "assets"));
+  writeFileSync(join(dir, "index.html"), "<!doctype html>app");
+  writeFileSync(join(dir, "assets", "a.js"), "x");
+  const { app } = make({ staticDir: dir });
+  const deep = await app.request("/info");
+  expect(await deep.text()).toBe("<!doctype html>app");
+  expect(deep.headers.get("cache-control")).toBe("no-cache");
+  const asset = await app.request("/assets/a.js");
+  expect(asset.headers.get("cache-control")).toContain("immutable");
+  expect((await app.request("/api/nope")).status).toBe(404);
 });

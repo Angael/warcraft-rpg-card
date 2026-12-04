@@ -2,7 +2,6 @@ import { analytics } from "@/analytics";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
 import { downloadCharacterJson } from "@/components/characters/characterFile";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
-import { isCloudConfigured } from "@/lib/googleSignIn";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
@@ -262,7 +261,7 @@ function OtherCharLabel({ meta }: { meta: CharacterMeta }) {
 export function CharacterSwitcher() {
   const [opened, setOpened] = useState(false);
   const model = useCharacterMenu(() => setOpened(false));
-  const hasAccount = isCloudConfigured;
+  const hasAccount = useAuthStore((state) => state.cloudEnabled);
 
   return (
     <Menu

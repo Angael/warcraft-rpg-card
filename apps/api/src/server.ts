@@ -1,8 +1,7 @@
 /**
- * Why: process entrypoint: read env, open the SQLite file and serve the Hono app.
- * Use in: `pnpm --filter @wrpg/api dev|start` and the Docker image.
+ * Why: process entrypoint: read env, open the SQLite file and serve the Hono app with Bun.
+ * Use in: `pnpm dev:api`, and compiled into the single binary of the Docker image.
  */
-import { serve } from "@hono/node-server";
 import { createApp } from "./app.ts";
 import { openDb } from "./db.ts";
 import { googleVerifier } from "./google.ts";
@@ -13,11 +12,13 @@ const port = Number(process.env.PORT ?? 8787);
 
 const app = createApp({
   db: openDb(process.env.DATABASE_PATH ?? "./data/wrpg.sqlite"),
+  googleClientId: clientId,
   verifyGoogleToken: googleVerifier(clientId),
   secureCookies: process.env.NODE_ENV === "production",
-  corsOrigin: process.env.CORS_ORIGIN || undefined,
+  publicUrl: process.env.PUBLIC_URL || undefined,
+  importToken: process.env.IMPORT_TOKEN || undefined,
+  staticDir: process.env.STATIC_DIR || undefined,
 });
 
-serve({ fetch: app.fetch, port }, () =>
-  console.log(`api listening on :${port}`),
-);
+Bun.serve({ port, fetch: app.fetch });
+console.log(`listening on :${port}`);

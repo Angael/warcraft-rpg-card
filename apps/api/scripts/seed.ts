@@ -1,68 +1,40 @@
 /**
- * Why: one-off (idempotent) import of the legacy cloud export into SQLite: users by email, characters by (user, slug).
- * Use: `DATABASE_PATH=... node scripts/seed.ts <export dir with users.json + characters.json>`.
+ * Why: one-off migration of the old cloud export into SQLite, either into a local DB file or into a deployed
+ * server through POST /api/admin/import (needs IMPORT_TOKEN set on the server and in this shell).
+ * Use:
+ *   bun scripts/seed.ts <export-dir>                         # local, DATABASE_PATH or ./data/wrpg.sqlite
+ *   IMPORT_TOKEN=... bun scripts/seed.ts <export-dir> https://wrpg.example.com   # remote
  * The export contains emails; it lives outside the repo and must never be committed.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { envelopeSavedAt, openDb } from "../src/db.ts";
+import { openDb } from "../src/db.ts";
+import { importLegacyExport } from "../src/legacyImport.ts";
 
-interface ExportUser {
-  uid: string;
-  email?: string | null;
-  googleSub?: string | null;
-  displayName?: string | null;
-  photoURL?: string | null;
-}
-interface ExportCharacter {
-  uid: string;
-  slug: string;
-  updateTime?: string;
-  data: unknown;
-}
-
-const dir = process.argv[2];
+const [dir, remote] = process.argv.slice(2);
 if (!dir) {
-  console.error("usage: node scripts/seed.ts <export-dir>");
+  console.error("usage: bun scripts/seed.ts <export-dir> [https://server]");
   process.exit(1);
 }
-const users = JSON.parse(
-  readFileSync(join(dir, "users.json"), "utf8"),
-) as ExportUser[];
+const users = JSON.parse(readFileSync(join(dir, "users.json"), "utf8"));
 const characters = JSON.parse(
   readFileSync(join(dir, "characters.json"), "utf8"),
-) as ExportCharacter[];
-const db = openDb(process.env.DATABASE_PATH ?? "./data/wrpg.sqlite");
-
-const userIdByUid = new Map<string, number>();
-db.raw.exec("BEGIN");
-for (const u of users) {
-  if (!u.email) {
-    console.warn(`skip user ${u.uid}: no email`);
-    continue;
-  }
-  const row = db.upsertUser({
-    email: u.email,
-    googleSub: u.googleSub,
-    name: u.displayName,
-    picture: u.photoURL,
-  });
-  userIdByUid.set(u.uid, row.id);
-}
-let imported = 0;
-for (const ch of characters) {
-  const userId = userIdByUid.get(ch.uid);
-  if (userId === undefined) {
-    console.warn(`skip character ${ch.slug}: unknown uid`);
-    continue;
-  }
-  const savedAt =
-    envelopeSavedAt(ch.data) ?? ch.updateTime ?? new Date().toISOString();
-  db.putCharacter(userId, ch.slug, JSON.stringify(ch.data), savedAt);
-  imported++;
-}
-db.raw.exec("COMMIT");
-const count = (sql: string) => (db.raw.prepare(sql).get() as { n: number }).n;
-console.log(
-  `imported ${userIdByUid.size} users, ${imported} characters; db now has ${count("SELECT COUNT(*) n FROM users")} users, ${count("SELECT COUNT(*) n FROM characters")} characters`,
 );
+
+if (remote) {
+  const token = process.env.IMPORT_TOKEN;
+  if (!token)
+    throw new Error("IMPORT_TOKEN env is required for a remote import");
+  const res = await fetch(new URL("/api/admin/import", remote), {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ users, characters }),
+  });
+  console.log(res.status, await res.text());
+} else {
+  const db = openDb(process.env.DATABASE_PATH ?? "./data/wrpg.sqlite");
+  console.log(importLegacyExport(db, users, characters));
+}
