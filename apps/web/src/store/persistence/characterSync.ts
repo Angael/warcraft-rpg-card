@@ -175,11 +175,16 @@ type PersistedCharacterSlice = { character: Character };
 export const characterStorePersistStorage: PersistStorage<PersistedCharacterSlice> =
   {
     getItem: (_name): StorageValue<PersistedCharacterSlice> => {
+      let migrated: Character | undefined;
       const character = shouldUseLocalStorage()
-        ? loadCharacterFromStorage(globalThis.localStorage, (migrated) =>
-            trackSaveMigration(migrated, "local"),
-          )
+        ? loadCharacterFromStorage(globalThis.localStorage, (result) => {
+            migrated = result;
+            trackSaveMigration(result, "local");
+          })
         : createDefaultLoadedCharacter();
+      // Write a migrated save back at once, so the next load reads v2 instead
+      // of migrating (and reporting) the same v1 save again.
+      if (migrated) saveToStorage(migrated);
 
       return {
         state: { character },

@@ -15,6 +15,15 @@ describe("chance bonuses", () => {
     );
     expect(flat(resolveFormulas(text, values))).toBe("Zasięg: 4\nSzansa: 81");
   });
+  it("finds a chance inside a paragraph (a player's own description)", () => {
+    const text = "Można użyć raz na 4 tury. Zasięg: 10 Szansa: UM + 10";
+    expect(flat(resolveFormulas(text, { UM: 61 }, false, bonus))).toBe(
+      "Można użyć raz na 4 tury. Zasięg: 10 Szansa: 76",
+    );
+    expect(
+      flat(resolveFormulas("PrzedSzansa: UM + 10", { UM: 61 }, false, bonus)),
+    ).toBe("PrzedSzansa: 71");
+  });
   it("keeps fractional UM", () => {
     expect(
       flat(resolveFormulas("Szansa: UM + 5", { UM: 30.5 }, false, bonus)),

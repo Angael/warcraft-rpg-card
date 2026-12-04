@@ -141,8 +141,11 @@ function evalChain(
   return { type: "formula", text: raw.trim(), result, terms };
 }
 
-/** "Szansa: UM + 10" line of an ability description; "pewne"/"pewna" (certain) takes no bonus. */
-const CHANCE_LINE = /^([ \t]*Szansa[ \t]*:[ \t]*)(.+)$/gmu;
+/**
+ * "Szansa: UM + 10" in an ability description, at a line start or inside a paragraph (players'
+ * own descriptions often run everything together); "pewne"/"pewna" (certain) takes no bonus.
+ */
+const CHANCE_LINE = /(?<=^|[\s.;,])([ \t]*Szansa[ \t]*:[ \t]*)(.+)$/gmu;
 const CERTAIN = /^pewn/i;
 
 const signedNumber = (n: number) => (n < 0 ? ` - ${-n}` : ` + ${n}`);
