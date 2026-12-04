@@ -16,6 +16,7 @@ import type { Character } from "@/types/character";
 import { RACE_ID } from "@/types/enums";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
 import { produce } from "immer";
+import { setV1SkillRank } from "./v1SkillRank";
 
 export {
   ZANDALARI_LOA_CHOICE_KEY,
@@ -138,8 +139,7 @@ const rollbackSourceSkillRanks = (
       const previous =
         ledger.skillPreviousRanksBySource[sourceId]?.[skillKey] ?? 0;
       const next = Math.max(previous, ...others, 0);
-      if (next <= 0) delete draft.skills[skillKey];
-      else draft.skills[skillKey] = { rank: next };
+      setV1SkillRank(draft.skills, skillKey, next);
     }
   });
 };

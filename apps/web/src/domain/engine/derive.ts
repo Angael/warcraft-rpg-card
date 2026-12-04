@@ -2,11 +2,11 @@
  * Why: pure derive(inputs) for #35. Rebuilds every grant from the player's
  * choices (race, origin, class creation picks, path and talent decisions,
  * alchemy quests) and calculates the sheet with a per-source breakdown, so
- * nothing computed has to be stored in the save. Skill ranks come from the
- * handbook's grant data (./handbookGrants.ts) for every entry the choices point
- * at: race and origin (with their handbook child abilities), class, path
- * options, talents and other owned abilities. The other areas still use v1
- * rule data.
+ * nothing computed has to be stored in the save. Skill grants (ranks, rank
+ * increases, chance bonuses) come from the handbook's grant data
+ * (./handbookGrants.ts) for every entry the choices point at: race and origin
+ * (with their handbook child abilities), class, path options, talents and
+ * other owned abilities. The other areas still use v1 rule data.
  * KNOWN LIMITATION (until the unlocks area): `abilities` (the ability list) is
  * still v1 ownership (v1 race books, decisions), while skill grants follow the
  * handbook's race/origin parentage. They can disagree: a race ability the v1
@@ -66,7 +66,11 @@ import type { TalentTier } from "@/types/talentProgression";
 import { type GrantedEntry, collectSkillGrants } from "./handbookGrants";
 import { mapV1Id, mapV1PathOption } from "./idMap/idMap";
 import type { EngineInputs, EngineModifier } from "./inputs";
-import { type DerivedSkill, deriveSkills } from "./skills";
+import {
+  type DerivedSkill,
+  type SkillContribution,
+  deriveSkills,
+} from "./skills";
 
 export type { DerivedSkill } from "./skills";
 
@@ -449,6 +453,42 @@ const breakdownMap = <K extends string>(
 
 const floorNonNegative = (value: number) => Math.max(0, Math.floor(value));
 
+/** Breakdown source of the levels a v1 ledger grant gives above the handbook. */
+export const LEGACY_SKILL_GRANT_SOURCE = "v1:legacy-grant";
+
+/**
+ * v1 stop-gap (#35): where the v1 ledger grants a skill higher than the
+ * handbook grants give for free (highest grant plus increases), the ledger
+ * rank is kept as a grant from LEGACY_SKILL_GRANT_SOURCE, so an old save's
+ * rank doesn't silently drop. It acts like any grant: it covers the bottom
+ * levels, and bought levels read from a v1 rank sit above it. Exported for
+ * derive.test.ts.
+ */
+export const withLegacyFloors = (
+  ranks: Record<SkillKey, SkillContribution[]>,
+  increases: Record<SkillKey, SkillContribution[]>,
+  legacy: Record<SkillKey, number>,
+): Record<SkillKey, SkillContribution[]> => {
+  const result = { ...ranks };
+  for (const [key, legacyRank] of Object.entries(legacy)) {
+    const highest = Math.max(
+      0,
+      ...(ranks[key] ?? []).map((part) => part.amount),
+    );
+    const added = (increases[key] ?? []).reduce(
+      (total, part) => total + part.amount,
+      0,
+    );
+    if (Math.floor(legacyRank) > highest + added) {
+      result[key] = [
+        ...(ranks[key] ?? []),
+        { sourceId: LEGACY_SKILL_GRANT_SOURCE, amount: Math.floor(legacyRank) },
+      ];
+    }
+  }
+  return result;
+};
+
 export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const unresolvedChoices: string[] = [];
   const { sources: decisionGrants, conditionals } = decisionSources(
@@ -468,7 +508,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   const statGrants = Object.fromEntries(
     CHARACTERISTICS.map((stat) => [stat, emptyBreakdown()]),
   ) as Record<Characteristic, Breakdown>;
-  const skillChance: Record<SkillKey, Breakdown> = {};
   const resourceBonus: Partial<Record<ResourceBonusKey, Breakdown>> = {};
   const points: Partial<Record<PointsBonusKey, Breakdown>> = {};
   const armorBonus = emptyBreakdown();
@@ -483,15 +522,8 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         addPart(statGrants[stat as Characteristic], sourceId, amount);
       }
     }
-    // effects.skillRanks (v1 rule data) is ignored: skill ranks come from the
-    // handbook grants below.
-    for (const grant of effects.skillChanceBonuses ?? []) {
-      addPart(
-        breakdownMap(skillChance, grant.skillKey),
-        sourceId,
-        grant.amount,
-      );
-    }
+    // effects.skillRanks and effects.skillChanceBonuses (v1 rule data) are
+    // ignored: skill grants come from the handbook grants below.
     for (const [key, amount] of Object.entries(
       effects.resourceMaxBonuses ?? {},
     )) {
@@ -564,7 +596,7 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
     // damage and um targets are typed only until the combat slice.
   }
 
-  // v1 stop-gap (#35): ledger stat and chance grants replace rule-data ones.
+  // v1 stop-gap (#35): ledger stat grants replace rule-data ones.
   const v1Ledger = inputs.v1LedgerGrants;
   if (v1Ledger) {
     for (const stat of CHARACTERISTICS) {
@@ -573,15 +605,6 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
         v1Ledger.statBonuses[stat] ?? {},
       )) {
         addPart(statGrants[stat], sourceId, amount ?? 0);
-      }
-    }
-    for (const key of Object.keys(skillChance)) delete skillChance[key];
-    for (const [key, bySource] of Object.entries(
-      v1Ledger.skillChanceBonusesByKey,
-    )) {
-      skillChance[key] = emptyBreakdown();
-      for (const [sourceId, amount] of Object.entries(bySource ?? {})) {
-        addPart(skillChance[key], sourceId, amount ?? 0);
       }
     }
   }
@@ -632,24 +655,19 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
   unresolvedChoices.push(
     ...handbookSkills.unresolved.map((id) => `handbook:${id}`),
   );
-  // v1 stop-gap (#35): ledger skill grants replace the handbook ones when
-  // given, so the sheet keeps main's grant baseline until it switches over.
-  const v1Grants = v1Ledger?.skillRankGrantsByKey;
+  const skillChance: Record<SkillKey, Breakdown> = {};
+  for (const [key, parts] of Object.entries(handbookSkills.chances)) {
+    skillChance[key] = emptyBreakdown();
+    for (const part of parts)
+      addPart(skillChance[key], part.sourceId, part.amount);
+  }
   const skills: Record<SkillKey, DerivedSkill> = deriveSkills({
-    grants: v1Grants
-      ? Object.fromEntries(
-          Object.entries(v1Grants).map(([key, bySource]) => [
-            key,
-            Object.entries(bySource)
-              .map(([sourceId, amount]) => ({
-                sourceId,
-                amount: floorNonNegative(amount),
-              }))
-              .filter((part) => part.amount > 0),
-          ]),
-        )
-      : handbookSkills.ranks,
-    increases: v1Grants ? {} : handbookSkills.increases,
+    grants: withLegacyFloors(
+      handbookSkills.ranks,
+      handbookSkills.increases,
+      inputs.v1LegacySkillRanks ?? {},
+    ),
+    increases: handbookSkills.increases,
     chanceGrants: skillChance,
     boughtLevels: inputs.boughtSkillLevels,
     modifiers: inputs.modifiers,

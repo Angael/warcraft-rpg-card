@@ -6,9 +6,10 @@
  * the choices, translates v1's label-keyed creation picks to ids, and ignores
  * everything v1 stores as a result (maxima, granted flags). The ledger is
  * read to split v1 skill ranks, characteristic/chance/resource bonuses into
- * bought levels and hand-edit modifiers, and (v1 stop-gap, until the sheet
- * switches to the handbook skill grants) passed through as the skill rank
- * grants.
+ * bought levels and hand-edit modifiers. Two v1 stop-gaps pass ledger values
+ * through: characteristic grants (until the characteristics area) and the
+ * highest skill rank the ledger grants (a floor for old saves whose stored
+ * grants the handbook no longer gives, until the migrator).
  * Use in: derive() callers, the shadow comparison, the future save migrator.
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
@@ -130,17 +131,23 @@ export interface EngineInputs {
   boughtSkillLevels: Record<SkillKey, number[]>;
   modifiers: EngineModifier[];
   /**
-   * v1 STOP-GAP (#35): the v1 ledger's skill rank, characteristic and skill
-   * chance grants, keyed by source. When set, derive() uses these instead of
-   * the rule-data grants for those areas, so the sheet and PU spending keep
-   * main's grant baseline (old saves, hand edits). Remove each part when the
-   * "Grants rebuilt from choices" step does its area; shadow mode derives
-   * without it to keep reporting rule-data vs ledger differences.
+   * v1 STOP-GAP (#35): the v1 ledger's characteristic grants, keyed by
+   * source. When set, derive() uses these instead of the rule-data ones, so
+   * the sheet keeps main's baseline. Removed by the characteristics area;
+   * shadow mode derives without it to keep reporting rule-data vs ledger
+   * differences.
    */
-  v1LedgerGrants?: Pick<
-    GrantLedger,
-    "skillRankGrantsByKey" | "statBonuses" | "skillChanceBonusesByKey"
-  >;
+  v1LedgerGrants?: Pick<GrantLedger, "statBonuses">;
+  /**
+   * v1 STOP-GAP (#35): per skill, the highest rank the v1 ledger grants.
+   * Saves keep the race/origin grants written at creation, so an old save can
+   * hold a grant the handbook no longer gives (before #42 a Syrena got Parada
+   * 1). Where this is above what the handbook grants give for free, derive()
+   * keeps it as a grant from `v1:legacy-grant`, so the rank doesn't silently
+   * drop; shadow mode reports each one. The save
+   * migrator turns them into report entries and removes this field.
+   */
+  v1LegacySkillRanks?: Record<SkillKey, number>;
 }
 
 /** A v1 value that could not be turned into an engine input. */
@@ -198,12 +205,18 @@ const advancedSkillPick = (
 const sumValues = (values: Record<string, number> | undefined) =>
   Object.values(values ?? {}).reduce((total, value) => total + value, 0);
 
-// v1 stores one rank per skill. Levels above the highest grant are the ones the
-// player added; v1 cannot tell PU purchases from hand edits, so all count as
-// bought (v1 charges PU for them too).
+// The sheet stores the levels it bought (`boughtLevels`, #35 decision 2).
+// Older entries have only one rank per skill: levels above the highest ledger
+// grant are the ones the player added; v1 cannot tell PU purchases from hand
+// edits, so all count as bought (v1 charges PU for them too).
 const v1BoughtSkillLevels = (character: Character) => {
   const bought: Record<SkillKey, number[]> = {};
   for (const [key, progress] of Object.entries(character.skills)) {
+    if (progress?.boughtLevels) {
+      if (progress.boughtLevels.length > 0)
+        bought[key] = [...progress.boughtLevels];
+      continue;
+    }
     const rank = Math.max(0, Math.floor(progress?.rank ?? 0));
     const granted = getMinGrantedSkillRank(character.grantLedger, key);
     if (rank <= granted) continue;
@@ -213,6 +226,15 @@ const v1BoughtSkillLevels = (character: Character) => {
     );
   }
   return bought;
+};
+
+const v1LegacySkillRanks = (character: Character) => {
+  const ranks: Record<SkillKey, number> = {};
+  for (const key of Object.keys(character.grantLedger.skillRankGrantsByKey)) {
+    const rank = getMinGrantedSkillRank(character.grantLedger, key);
+    if (rank > 0) ranks[key] = rank;
+  }
+  return ranks;
 };
 
 // v1 characteristic equipment/temporary fields and the hand-edited part of the
@@ -261,7 +283,8 @@ const v1Modifiers = (character: Character): EngineModifier[] => {
       freeFromGm: false,
     });
   }
-  // Hand-edited skill chance bonus: stored minus ledger chance grants.
+  // Hand-edited skill chance bonus: stored minus ledger chance grants (the
+  // ledger grants themselves are replaced by the handbook's).
   for (const [skillKey, stored] of Object.entries(
     character.skillChanceBonusesByKey,
   )) {
@@ -403,12 +426,11 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
       .map((ability) => ability.abilityId as string),
     boughtSkillLevels: v1BoughtSkillLevels(character),
     modifiers: v1Modifiers(character),
-    // v1 stop-gap: the ledger is the grant truth until grants are rebuilt.
+    // v1 stop-gaps: the ledger's characteristic grants and skill rank floors.
     v1LedgerGrants: structuredClone({
-      skillRankGrantsByKey: character.grantLedger.skillRankGrantsByKey,
       statBonuses: character.grantLedger.statBonuses,
-      skillChanceBonusesByKey: character.grantLedger.skillChanceBonusesByKey,
     }),
+    v1LegacySkillRanks: v1LegacySkillRanks(character),
   };
   return { inputs, unresolved };
 };

@@ -87,7 +87,11 @@ What a race, origin, class, path option, talent or ability gives a character liv
 separate file so the character sheet can import it eagerly while the ~3 MB entry data stays lazy.
 - Only skill grants and race/origin abilities exist so far: `skillRank` ("Atletyka (1 i 2)" → rank
   2; "(2, 3, 4)" → 4), `skillRankIncrease` ("+1 poziom umiejętności „Majsterkowanie”", "Podnosi
-  „X” na poziom wyżej", "Magia w Żyłach": one level above what the character has) and `ability`.
+  „X” na poziom wyżej", "Magia w Żyłach": one level above what the character has), `skillChance`
+  ("Zwiększa szansę na „Spostrzegawczość” o 5", "+10 do Koncentracji": a flat bonus to the skill's
+  success chance) and `ability`. `skillChance` is for standing bonuses only: a stance ("Styl
+  Tygrysa"), an item the option hands out, a companion's bonus or a bonus to one kind of test
+  ("w celu tropienia") is not one and stays in `text`.
   Other effects stay in `text` until their engine area lands, so a missing kind is not a claim
   that the entry gives nothing else.
 - `ability` grants list a race's or origin's traits: exactly its child abilities (`parentId`), no
@@ -100,10 +104,11 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
 - Combining: grants are derived from the choices the character has now, never applied or undone.
   `skillRank` sources don't add up (the highest wins); `skillRankIncrease` levels add up and fill
   the lowest levels that are neither granted nor bought (so they never refund a bought level and
-  may pass the purchase cap).
+  may pass the purchase cap); `skillChance` amounts add up.
 - The validator (`scripts/grant-checks.ts`) requires the entry's `text`/`fields`/`quest` to state
   each `skillRank` ("Name (rank)", inflections and handbook typos allowed) and to name the skill of
-  each `skillRankIncrease`. Every skill rank mention in a grantable entry must be granted at that
+  each `skillRankIncrease`, and a clause of the text to name the skill of each `skillChance`
+  together with its amount (chance mentions have no completeness check: most are situational). Every skill rank mention in a grantable entry must be granted at that
   rank (or by an increase on that skill) or listed in `notGrants`:
   `{ "<entryId>": { "reason": "...", "mentions": ["skill:ukrycie (3)"] } }` (`(+)` for an increase
   mention). Listing exact mentions means a new or edited mention in an explained entry still

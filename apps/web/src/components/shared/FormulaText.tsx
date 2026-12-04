@@ -19,6 +19,7 @@ import {
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { CHARACTERISTICS, isClassId } from "@/types/enums";
 import { Tooltip } from "@/ui";
 import { Fragment, type ReactNode, memo, useMemo } from "react";
@@ -27,6 +28,7 @@ import s from "./FormulaText.module.css";
 /** Character values for formulas, or null when no created character is selected. */
 export function useFormulaValues(): FormulaValues | null {
   const character = useCharacterStore((st) => st.character);
+  const { skillRanks } = useDerivedCharacter();
   return useMemo(() => {
     if (!character.isCreated) return null;
     const get = useCharacterStore.getState().getCharacteristicTotal;
@@ -35,7 +37,7 @@ export function useFormulaValues(): FormulaValues | null {
     const skill = (name: string) => {
       const ref = getSkillReferenceByName(name);
       return ref
-        ? getSkillBonusForRank(ref, getSkillRankByName(character.skills, name))
+        ? getSkillBonusForRank(ref, getSkillRankByName(skillRanks, name))
         : 0;
     };
     values.MBB = skill(ADVANCED_SHORTCUT_NAMES.MBB);
@@ -53,13 +55,13 @@ export function useFormulaValues(): FormulaValues | null {
         Math.round(
           calculateUM(
             bum,
-            getSkillRankByName(character.skills, ADVANCED_SHORTCUT_NAMES.SM),
+            getSkillRankByName(skillRanks, ADVANCED_SHORTCUT_NAMES.SM),
             character.abilities.bumBonusFromEquipment || 0,
           ) * 10,
         ) / 10;
     }
     return values;
-  }, [character]);
+  }, [character, skillRanks]);
 }
 
 const signText = (term: FormulaTerm, first: boolean) =>

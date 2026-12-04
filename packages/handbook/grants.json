@@ -1678,7 +1678,18 @@
           },
           {
             "id": "paku",
-            "grants": []
+            "grants": [
+              {
+                "kind": "skillChance",
+                "skillId": "skill:unik",
+                "amount": 5
+              },
+              {
+                "kind": "skillChance",
+                "skillId": "skill:parada",
+                "amount": 5
+              }
+            ]
           },
           {
             "id": "bwonsamdi",
@@ -2126,6 +2137,55 @@
       {
         "kind": "ability",
         "abilityId": "ability:gnolle:lupiezca"
+      }
+    ],
+    "talent:lotr:5:dziedzictwo_zlodzieja": [
+      {
+        "kind": "skillChance",
+        "skillId": "skill:spostrzegawczosc",
+        "amount": 5
+      }
+    ],
+    "talent:lotr:15:mistrz_zasadzki": [
+      {
+        "kind": "skillChance",
+        "skillId": "skill:ukrycie",
+        "amount": 5
+      }
+    ],
+    "pathOption:wojownik:karczemny_awanturnik:1:opt_3": [
+      {
+        "kind": "skillChance",
+        "skillId": "skill:wytrzymalosc",
+        "amount": 5
+      }
+    ],
+    "pathOption:majster:inzynieria_saperska:12:opt_1": [
+      {
+        "kind": "skillChance",
+        "skillId": "skill:spostrzegawczosc",
+        "amount": 5
+      }
+    ],
+    "pathOption:majster:inzynieria_saperska:12:opt_2": [
+      {
+        "kind": "skillChance",
+        "skillId": "skill:majsterkowanie",
+        "amount": 10
+      }
+    ],
+    "pathOption:lowca:demoniczny_tropiciel:12:demoniczne_oblicze": [
+      {
+        "kind": "skillChance",
+        "skillId": "skill:zastraszanie_przesluchiwanie",
+        "amount": 10
+      }
+    ],
+    "pathOption:czarnoksieznik:czarnoksieznik_czarnego_zniwa:16:bezpiecznie_kroczacy_w_mrok": [
+      {
+        "kind": "skillChance",
+        "skillId": "skill:koncentracja",
+        "amount": 10
       }
     ]
   },

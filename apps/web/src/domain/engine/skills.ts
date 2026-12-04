@@ -45,6 +45,8 @@ export interface DerivedSkill {
   boughtLevels: number[];
   /** Rank from grants, free levels and purchases only (what PU pricing uses). */
   baseRank: number;
+  /** Base rank without any purchase (grants and free levels): the lowest the sheet can set. */
+  freeRank: number;
   /** Rank modifiers (permanent and temporary). */
   rankModifiers: SkillBreakdown;
   /** Final rank, capped at the skill's maximum. */
@@ -54,9 +56,18 @@ export interface DerivedSkill {
   bonus: number;
   /** One chance per characteristic the skill tests. */
   chances: number[];
-  /** Highest rank PU can buy at the character's level. */
+  /** Highest level PU can buy at the character's level. */
   purchaseCap: number;
-  /** PU price of the next level, null at the maximum or the purchase cap. */
+  /**
+   * Highest base rank buying can reach at the character's level: the purchase
+   * cap, plus free levels that sit on top of it.
+   */
+  rankCap: number;
+  /**
+   * PU price of the next level to buy (the lowest level neither granted nor
+   * bought, so free levels stay on top), null when buying adds nothing or
+   * that level is above the purchase cap.
+   */
   nextLevelCost: number | null;
   /** PU paid for the bought levels that still count. */
   puSpent: number;
@@ -90,12 +101,71 @@ export const SKILL_RANK_COSTS: Record<SkillCategory, readonly number[]> = {
 export const skillLevelCost = (category: SkillCategory, level: number) =>
   SKILL_RANK_COSTS[category][level - 1] ?? 0;
 
-const maxRank = (reference: SkillReference) => reference.bonusByRank.length - 1;
+/** Highest rank the skill has. */
+export const maxRank = (reference: SkillReference) =>
+  reference.bonusByRank.length - 1;
 
 const modifierPart = (modifier: EngineModifier): SkillContribution => ({
   sourceId: `modifier:${modifier.id}`,
   amount: modifier.amount,
 });
+
+export interface SkillLevels {
+  /** Rank from grants, free levels and purchases. */
+  baseRank: number;
+  freeLevels: number[];
+  /** Bought levels that count (above the grants, without a gap below). */
+  boughtLevels: number[];
+}
+
+/**
+ * Where the levels of one skill come from. Rank = highest level reached
+ * without a gap: grants cover 1..grantedRank, each bought level covers itself,
+ * and each free level fills the lowest level that is still missing. Exported
+ * for the sheet's purchase write (which levels to add or remove).
+ */
+export const placeSkillLevels = (
+  grantedRank: number,
+  freeCount: number,
+  boughtLevels: readonly number[],
+  skillMaxRank: number,
+): SkillLevels => {
+  const covered = new Set(boughtLevels);
+  const freeLevels: number[] = [];
+  let free = freeCount;
+  let baseRank = Math.min(grantedRank, skillMaxRank);
+  while (baseRank < skillMaxRank) {
+    const next = baseRank + 1;
+    if (!covered.has(next)) {
+      if (free <= 0) break;
+      free -= 1;
+      freeLevels.push(next);
+    }
+    baseRank = next;
+  }
+  return {
+    baseRank,
+    freeLevels,
+    boughtLevels: [...covered]
+      .filter((level) => level > grantedRank && level <= baseRank)
+      .sort((a, b) => a - b),
+  };
+};
+
+/** Lowest level above the grants that is not bought (undefined at the maximum). */
+export const nextLevelToBuy = (
+  grantedRank: number,
+  bought: ReadonlySet<number>,
+  skillMaxRank: number,
+): number | undefined => {
+  for (let level = grantedRank + 1; level <= skillMaxRank; level += 1) {
+    if (!bought.has(level)) return level;
+  }
+  return undefined;
+};
+
+const range = (from: number, to: number) =>
+  Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
 
 const deriveSkill = (
   reference: SkillReference,
@@ -110,24 +180,11 @@ const deriveSkill = (
     (a, b) => a - b,
   );
   const grantedIncreases = inputs.increases[reference.key] ?? [];
-  let free = grantedIncreases.reduce((total, part) => total + part.amount, 0);
-  // Rank = highest level reached without a gap: grants cover 1..grantedRank,
-  // each bought level covers itself, and each free level fills the lowest
-  // level that is still missing.
-  const covered = new Set(bought);
-  const freeLevels: number[] = [];
-  let baseRank = Math.min(grantedRank, maxRank(reference));
-  while (baseRank < maxRank(reference)) {
-    const next = baseRank + 1;
-    if (!covered.has(next)) {
-      if (free <= 0) break;
-      free -= 1;
-      freeLevels.push(next);
-    }
-    baseRank = next;
-  }
-  const boughtLevels = bought.filter(
-    (level) => level > grantedRank && level <= baseRank,
+  const { baseRank, freeLevels, boughtLevels } = placeSkillLevels(
+    grantedRank,
+    grantedIncreases.reduce((total, part) => total + part.amount, 0),
+    bought,
+    maxRank(reference),
   );
   // Levels that don't count are refunded, so no PU is silently wasted.
   const refunds = bought
@@ -141,6 +198,24 @@ const deriveSkill = (
   const purchaseCap = Math.min(
     maxRank(reference),
     getMaxRankForLevel(reference.category, inputs.level),
+  );
+  const freeCount = grantedIncreases.reduce(
+    (total, part) => total + part.amount,
+    0,
+  );
+  const nextLevel = nextLevelToBuy(
+    grantedRank,
+    new Set(bought),
+    maxRank(reference),
+  );
+  const rankCap = Math.max(
+    baseRank,
+    placeSkillLevels(
+      grantedRank,
+      freeCount,
+      [...bought, ...range(grantedRank + 1, purchaseCap)],
+      maxRank(reference),
+    ).baseRank,
   );
 
   const rankModifiers: SkillBreakdown = { total: 0, parts: [] };
@@ -179,10 +254,15 @@ const deriveSkill = (
         bonus,
       ),
     ),
+    freeRank: placeSkillLevels(grantedRank, freeCount, [], maxRank(reference))
+      .baseRank,
     purchaseCap,
+    rankCap,
     nextLevelCost:
-      baseRank < purchaseCap
-        ? skillLevelCost(reference.category, baseRank + 1)
+      baseRank < maxRank(reference) &&
+      nextLevel !== undefined &&
+      nextLevel <= purchaseCap
+        ? skillLevelCost(reference.category, nextLevel)
         : null,
     puSpent: boughtLevels.reduce(
       (total, level) => total + skillLevelCost(reference.category, level),
@@ -201,3 +281,47 @@ export const deriveSkills = (
       deriveSkill(reference, inputs),
     ]),
   );
+
+/**
+ * The bought levels to store so the skill's base rank becomes `targetRank`
+ * (#35 decision 2: purchases are specific levels). Raising buys the lowest
+ * levels neither granted nor bought (free levels stay on top of them);
+ * lowering sells the highest bought levels that count. Levels that don't count
+ * (covered, stranded) stay stored, so they count again if their grant goes
+ * away or the gap is filled. The rank can't go below what grants and free
+ * levels give, nor above `rankCap`. Returns the new levels and their rank.
+ */
+export const levelsForRank = (
+  skill: DerivedSkill,
+  skillMaxRank: number,
+  targetRank: number,
+): { boughtLevels: number[]; baseRank: number } => {
+  const stored = new Set([
+    ...skill.boughtLevels,
+    ...skill.refunds.map((refund) => refund.level),
+  ]);
+  const freeCount = skill.grantedIncreases.reduce(
+    (total, part) => total + part.amount,
+    0,
+  );
+  const place = () =>
+    placeSkillLevels(skill.grantedRank, freeCount, [...stored], skillMaxRank);
+  const target = Math.min(skill.rankCap, Math.max(0, Math.floor(targetRank)));
+  let placed = place();
+  while (placed.baseRank < target) {
+    const level = nextLevelToBuy(skill.grantedRank, stored, skillMaxRank);
+    if (level === undefined || level > skill.purchaseCap) break;
+    stored.add(level);
+    placed = place();
+  }
+  while (placed.baseRank > target && placed.boughtLevels.length > 0) {
+    stored.delete(
+      placed.boughtLevels[placed.boughtLevels.length - 1] as number,
+    );
+    placed = place();
+  }
+  return {
+    boughtLevels: [...stored].sort((a, b) => a - b),
+    baseRank: placed.baseRank,
+  };
+};

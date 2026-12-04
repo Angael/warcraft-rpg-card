@@ -6,9 +6,10 @@ describe("calculateComputedPUSpending", () => {
   it("calculates characteristic, skill and ability spending breakdown", () => {
     const character = createDefaultCharacter();
     character.characteristics.STR.development = 10; // 1 + 2 PU
-    character.skills.parada = { rank: 3 }; // battle: 1 + 2 + 3
+    // Unik: a battle skill the default Wojownik gets no grant for.
+    character.skills.unik = { rank: 3 }; // battle: 1 + 2 + 3
     character.skills.akrobatyka = { rank: 4 }; // basic: 1 + 1 + 1 + 1
-    character.skills.mbb = { rank: 2 }; // advanced: 2 + 2
+    character.skills.mbs = { rank: 2 }; // advanced: 2 + 2 (no grant)
     character.abilities.abilities = [
       {
         abilityId: "custom:test",
@@ -177,7 +178,7 @@ describe("calculateComputedPUSpending", () => {
   it("spills basic skill spending into general PU only after basic pool is exhausted", () => {
     const character = createDefaultCharacter();
     character.skills.akrobatyka = { rank: 4 }; // basic cost 4
-    character.skills.parada = { rank: 1 }; // battle cost 1
+    character.skills.unik = { rank: 1 }; // battle cost 1 (no grant)
 
     const spending = calculateComputedPUSpending(character);
 

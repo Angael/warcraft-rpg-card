@@ -309,7 +309,7 @@ describe("engine shadow mode (#35)", () => {
     expect(result.derived.skills.plywanie.grantedRank).toBe(3);
   });
 
-  it("passes the Zandalari Loa pick to the engine and agrees on its grants", () => {
+  it("passes the Zandalari Loa pick to the engine and agrees on its v1 grants", () => {
     for (const loa of ["gonk", "torga", "rezan", "paku"] as const) {
       const character = create({
         raceId: RACE_ID.trolle_zandalari,
@@ -322,7 +322,18 @@ describe("engine shadow mode (#35)", () => {
         "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa": loa,
       });
       const result = compareWithLegacy(character);
-      expect(result.mismatches).toEqual([]);
+      // Pa'ku's chance bonus has a grant kind only in the engine (the sheet
+      // shows it); v1 never applied it, so shadow mode reports it.
+      expect(result.mismatches.map((m) => `${m.area} ${m.id}`)).toEqual(
+        loa === "paku"
+          ? [
+              "skill_chance_bonus parada",
+              "skill_chance parada:WS",
+              "skill_chance_bonus unik",
+              "skill_chance unik:AGY",
+            ]
+          : [],
+      );
       if (loa === "gonk") {
         expect(result.derived.skills["sztuka-przetrwania"].rank).toBe(1);
       }

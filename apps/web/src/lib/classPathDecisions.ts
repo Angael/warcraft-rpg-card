@@ -7,6 +7,7 @@ import {
   CLASS_PATH_DEFINITIONS,
   type ClassPathDecisionDefinition,
 } from "@/data/paths/classPathData";
+import { setV1SkillRank } from "@/domain/character/v1SkillRank";
 import { getClassPathDefinition as getClassPathDefinitionByIds } from "@/lib/classPathData";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import {
@@ -365,20 +366,11 @@ export const rollbackPathDecisionRecord = (
 
     const previousRank =
       previousLedger.skillPreviousRanksBySource[sourceId]?.[skillKey];
-    if (typeof previousRank === "number") {
-      if (previousRank <= 0) {
-        delete skills[skillKey];
-        continue;
-      }
-      skills[skillKey] = { rank: previousRank };
-      continue;
-    }
-
-    if (nextMaxRank <= 0) {
-      delete skills[skillKey];
-      continue;
-    }
-    skills[skillKey] = { rank: nextMaxRank };
+    setV1SkillRank(
+      skills,
+      skillKey,
+      typeof previousRank === "number" ? previousRank : nextMaxRank,
+    );
   }
 
   next = {

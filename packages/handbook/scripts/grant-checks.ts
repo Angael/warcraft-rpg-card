@@ -1,6 +1,7 @@
 /**
  * Why: checks ../grants.json against the handbook entries: shape and ids, that every curated
- * skill grant is stated in its entry's text (source check), that every skill rank mention in an
+ * skill grant is stated in its entry's text (source check; for `skillChance`, a clause with the
+ * amount that names the skill), that every skill rank mention in an
  * entry that can grant something is either curated or explained in `notGrants` (completeness),
  * and that race/origin `ability` grants equal the handbook's parentage (no invented ownership,
  * none missing).
@@ -10,13 +11,15 @@
  * "(N)", and quoted names in a "+N poziom" / "poziom wyżej" sentence. A grant worded any other way
  * is not detected, so its absence is not reported. The source check proves the number is in the
  * text next to the skill, not that the sentence grants it (a requirement reads the same); that
- * judgement is the curator's, recorded per mention in `notGrants`.
+ * judgement is the curator's, recorded per mention in `notGrants`. Chance bonuses ("+5 do „X”")
+ * have no completeness check: most of them are situational (a stance, a test for one purpose), so
+ * only the curated ones are source-checked.
  */
 import {
   ABILITY_GRANT_ENTRY_KINDS,
   GRANT_ENTRY_KINDS,
   type Grant,
-  type GrantChoiceOption,
+  type SkillGrant,
   mentionKey,
 } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
@@ -199,8 +202,6 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 const positiveInt = (value: unknown): value is number =>
   Number.isInteger(value) && (value as number) > 0;
 
-type SkillGrant = GrantChoiceOption["grants"][number];
-
 /** Every skill grant of an entry, choice options included. */
 const flatSkillGrants = (grants: Grant[]): SkillGrant[] =>
   grants.flatMap((grant): SkillGrant[] =>
@@ -218,20 +219,68 @@ const isGranted = (mention: SkillMention, grants: SkillGrant[]) =>
     (grant) =>
       grant.skillId === mention.skillId &&
       (grant.kind === "skillRankIncrease" ||
-        (mention.rank !== undefined && grant.rank === mention.rank)),
+        (grant.kind === "skillRank" &&
+          mention.rank !== undefined &&
+          grant.rank === mention.rank)),
   );
+
+/**
+ * Whether one clause of the entry's text states the amount and names the skill ("Zwiększa szansę
+ * na „Spostrzegawczość” o 5", "+10 do Koncentracji", "„Uniku” i „Parady” o 5").
+ */
+export const chanceStated = (
+  entry: HandbookEntry,
+  skillId: string,
+  amount: number,
+  skills: SkillIndex,
+): boolean =>
+  grantText(entry).some((raw) =>
+    stripLinks(raw)
+      .split(/[.;\n]|\s[-–]\s/)
+      .some((clause) => {
+        if (!new RegExp(`(^|[^0-9])${amount}([^0-9%]|$)`).test(clause))
+          return false;
+        const words = clause.split(/\s+/);
+        return words.some(
+          (_, end) =>
+            matchSkillName(
+              words
+                .slice(Math.max(0, end - 3), end + 1)
+                .join(" ")
+                .replace(/[„”“"]/g, " "),
+              skills,
+            ) === skillId,
+        );
+      }),
+  );
+
+const MAX_CHANCE_BONUS = 50;
 
 const skillGrantIssues = (
   grant: unknown,
+  entry: HandbookEntry,
   skills: SkillIndex,
   mentions: SkillMention[],
 ): string[] => {
   if (!isObject(grant)) return ["grant must be an object"];
   const { kind, skillId } = grant;
-  if (kind !== "skillRank" && kind !== "skillRankIncrease")
+  if (
+    kind !== "skillRank" &&
+    kind !== "skillRankIncrease" &&
+    kind !== "skillChance"
+  )
     return [`unknown grant kind ${String(kind)}`];
   if (typeof skillId !== "string" || !skills.maxRank.has(skillId))
     return [`${kind}: unknown skill ${String(skillId)}`];
+  if (kind === "skillChance") {
+    if (!positiveInt(grant.amount) || grant.amount > MAX_CHANCE_BONUS)
+      return [`skillChance ${skillId}: amount must be 1..${MAX_CHANCE_BONUS}`];
+    if (!chanceStated(entry, skillId, grant.amount, skills))
+      return [
+        `skillChance ${skillId} ${grant.amount}: no clause in the text names the skill with ${grant.amount}`,
+      ];
+    return [];
+  }
   const max = skills.maxRank.get(skillId)!;
   if (kind === "skillRank") {
     if (!positiveInt(grant.rank) || grant.rank > max)
@@ -255,6 +304,7 @@ const skillGrantIssues = (
 
 const choiceIssues = (
   grant: Record<string, unknown>,
+  entry: HandbookEntry,
   skills: SkillIndex,
   mentions: SkillMention[],
 ): string[] => {
@@ -282,7 +332,7 @@ const choiceIssues = (
       continue;
     }
     for (const inner of option.grants)
-      for (const msg of skillGrantIssues(inner, skills, mentions))
+      for (const msg of skillGrantIssues(inner, entry, skills, mentions))
         issues.push(`choice ${String(grant.id)}/${option.id}: ${msg}`);
   }
   return issues;
@@ -325,7 +375,7 @@ export const grantIssues = (
         if (choiceIds.has(String(grant.id)))
           issues.push(`${at}: duplicate choice ${String(grant.id)}`);
         choiceIds.add(String(grant.id));
-        for (const msg of choiceIssues(grant, skills, mentions))
+        for (const msg of choiceIssues(grant, entry, skills, mentions))
           issues.push(`${at}: ${msg}`);
         continue;
       }
@@ -337,7 +387,7 @@ export const grantIssues = (
         // Existence and parentage: checked below against the handbook.
         continue;
       }
-      for (const msg of skillGrantIssues(grant, skills, mentions))
+      for (const msg of skillGrantIssues(grant, entry, skills, mentions))
         issues.push(`${at}: ${msg}`);
       if (isObject(grant)) {
         const key = `${String(grant.kind)} ${String(grant.skillId)}`;

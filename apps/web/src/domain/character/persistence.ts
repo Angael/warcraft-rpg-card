@@ -321,6 +321,16 @@ const migrateLegacyCharacterRecord = (
   };
 };
 
+/** Skill levels bought with PU: whole levels 1..5, unique, ascending; undefined when not stored. */
+const normalizeBoughtLevels = (value: unknown): number[] | undefined => {
+  if (!Array.isArray(value)) return undefined;
+  const levels = value.filter(
+    (level): level is number =>
+      Number.isInteger(level) && level >= 1 && level <= 5,
+  );
+  return [...new Set(levels)].sort((a, b) => a - b);
+};
+
 export const getMinGrantedSkillRank = (
   ledger: GrantLedger,
   skillKey: string,
@@ -453,7 +463,13 @@ export const applyDerivedFields = (character: Character): Character => {
         minGrantedRank,
         Math.max(0, Math.floor(progress?.rank ?? 0)),
       );
-      return [skillKey, { rank: normalizedRank }];
+      const boughtLevels = normalizeBoughtLevels(progress?.boughtLevels);
+      return [
+        skillKey,
+        boughtLevels
+          ? { rank: normalizedRank, boughtLevels }
+          : { rank: normalizedRank },
+      ];
     }),
   );
   const normalizedAlchemy = normalizeAlchemyState(character.alchemy);

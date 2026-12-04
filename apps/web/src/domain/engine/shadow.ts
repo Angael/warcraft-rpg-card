@@ -24,7 +24,12 @@ import {
 import type { Character } from "@/types/character";
 import { CHARACTERISTICS, isAbilitySchoolId } from "@/types/enums";
 import type { SourceValueMap } from "@/types/grants/unified";
-import { type AlchemyCircleKey, type DerivedCharacter, derive } from "./derive";
+import {
+  type AlchemyCircleKey,
+  type DerivedCharacter,
+  LEGACY_SKILL_GRANT_SOURCE,
+  derive,
+} from "./derive";
 import { mapV1Id } from "./idMap/idMap";
 import { type V1Unresolved, inputsFromV1Character } from "./inputs";
 
@@ -32,6 +37,7 @@ const SHADOW_AREAS = [
   "characteristic_bonus",
   "characteristic_total",
   "skill_granted_rank",
+  "skill_legacy_grant",
   "skill_rank",
   "skill_chance_bonus",
   "skill_chance",
@@ -116,7 +122,9 @@ export interface ShadowResult {
 
 export const compareWithLegacy = (legacy: Character): ShadowResult => {
   const { inputs, unresolved: unreadable } = inputsFromV1Character(legacy);
-  // Without the v1 ledger grants, so rule-data vs ledger gaps still show.
+  // Without the v1 ledger stat grants, so rule-data vs ledger gaps still
+  // show. Skills derive as on the sheet (handbook grants plus legacy floors);
+  // each legacy floor is reported on its own below.
   const derived = derive({ ...inputs, v1LedgerGrants: undefined });
   const ledger = legacy.grantLedger;
   const mismatches: ShadowMismatch[] = [];
@@ -163,6 +171,28 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
       grantedRank,
       next.grantedRank + next.freeLevels.length,
     );
+    // The sheet keeps a ledger grant the handbook doesn't give (legacy
+    // floor): old is the ledger rank, new what the handbook gives for free.
+    if (
+      next.grantedBy.some((part) => part.sourceId === LEGACY_SKILL_GRANT_SOURCE)
+    ) {
+      const handbookRank = Math.max(
+        0,
+        ...next.grantedBy
+          .filter((part) => part.sourceId !== LEGACY_SKILL_GRANT_SOURCE)
+          .map((part) => part.amount),
+      );
+      const increases = next.grantedIncreases.reduce(
+        (total, part) => total + part.amount,
+        0,
+      );
+      check(
+        "skill_legacy_grant",
+        reference.key,
+        grantedRank,
+        handbookRank + increases,
+      );
+    }
     check("skill_rank", reference.key, rank, next.rank);
     check(
       "skill_chance_bonus",

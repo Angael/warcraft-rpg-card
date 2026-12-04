@@ -6,30 +6,53 @@
  * @/store/useDerivedCharacter). Also turns breakdown source ids into labels.
  * Keep out: writes to the character (writes stay v1 until the migrator).
  */
+import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import {
   WOW_CLASS_NAMES_BY_ID,
   WOW_RACE_NAMES_BY_ID,
 } from "@/lib/wowReferenceData";
 import type { Character } from "@/types/character";
-import type { ClassId, RaceId } from "@/types/enums";
-import { type DerivedCharacter, derive } from "./derive";
+import type { ClassId, ClassPathId, RaceId } from "@/types/enums";
+import type { SkillsByKey } from "@/types/schemas/skills";
+import { current, isDraft } from "immer";
+import {
+  type DerivedCharacter,
+  LEGACY_SKILL_GRANT_SOURCE,
+  derive,
+} from "./derive";
 import { inputsFromV1Character } from "./inputs";
 import type { SkillContribution } from "./skills";
 
 export interface V1Derived extends DerivedCharacter {
   /** Labels of the modifiers by breakdown source id ("modifier:<id>"). */
   modifierLabels: Record<string, string>;
+  /**
+   * The engine's final skill ranks in the v1 skills shape, for code that
+   * reads ranks through the v1 helpers (getSkillRankByKey/ByName).
+   */
+  skillRanks: SkillsByKey;
 }
 
 const cache = new WeakMap<Character, V1Derived>();
 
-/** derive() for a v1 character; cached per character object (the store replaces it on change). */
+/**
+ * derive() for a v1 character; cached per character object (the store replaces it on change).
+ * Store mutations run on Immer drafts: those are read as a plain snapshot and not cached.
+ */
 export const deriveFromV1 = (character: Character): V1Derived => {
+  if (isDraft(character)) return deriveFromV1(current(character));
   const cached = cache.get(character);
   if (cached) return cached;
   const { inputs } = inputsFromV1Character(character);
+  const derived = derive(inputs);
   const result: V1Derived = {
-    ...derive(inputs),
+    ...derived,
+    skillRanks: Object.fromEntries(
+      Object.entries(derived.skills).map(([key, skill]) => [
+        key,
+        { rank: skill.rank },
+      ]),
+    ),
     modifierLabels: Object.fromEntries(
       inputs.modifiers.map((modifier) => [
         `modifier:${modifier.id}`,
@@ -52,12 +75,34 @@ const KIND_LABELS: Record<string, string> = {
   modifier: "Ręczna zmiana",
 };
 
+// v1 source ids: path decisions are "<classId>_<pathId>_<level>", talents
+// "<classId>::talent::<tier>".
+const TALENT_SOURCE = /::talent::(\d+)$/;
+const PATH_SOURCE = /_(\d+)$/;
+const pathSourceLabel = (sourceId: string): string | undefined => {
+  const level = PATH_SOURCE.exec(sourceId)?.[1];
+  if (!level) return undefined;
+  const pathId = (Object.keys(CLASS_PATH_NAME) as ClassPathId[]).find((id) =>
+    sourceId.endsWith(`_${id}_${level}`),
+  );
+  return pathId
+    ? `Ścieżka: ${CLASS_PATH_NAME[pathId]} (poziom ${level})`
+    : undefined;
+};
+
 /** Human label for a breakdown source id ("class:wojownik" → "Klasa: Wojownik"). */
 export const sourceLabel = (
   sourceId: string,
   modifierLabels: Record<string, string> = {},
 ): string => {
   if (modifierLabels[sourceId]) return modifierLabels[sourceId];
+  if (sourceId === LEGACY_SKILL_GRANT_SOURCE) {
+    return "Dawny grant (zapisany przy tworzeniu postaci)";
+  }
+  const talentTier = TALENT_SOURCE.exec(sourceId)?.[1];
+  if (talentTier) return `Talent (poziom ${talentTier})`;
+  const path = pathSourceLabel(sourceId);
+  if (path) return path;
   const [kind, ...rest] = sourceId.split(":");
   const tail = rest.join(":");
   const name =

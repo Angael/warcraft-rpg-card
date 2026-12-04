@@ -1,6 +1,7 @@
 /**
  * Why: the skill sheet. Rank, bonus, chance, purchase cap and refunds come from
- * the engine (useDerivedCharacter, #35); edits still write the v1 rank.
+ * the engine (useDerivedCharacter, #35); a typed rank is turned into bought
+ * levels by setSkillRank (domain/character/mutations/resources.ts).
  * Keep out: skill maths (domain/engine/skills.ts).
  */
 import type { DerivedSkill } from "@/domain/engine/derive";
@@ -181,6 +182,14 @@ const describeRank = (
       ...formatParts(skill.grantedBy, labels).map((line) => `  ${line}`),
     );
   }
+  if (skill.freeLevels.length > 0) {
+    lines.push(`Darmowe poziomy: ${skill.freeLevels.join(", ")}`);
+    lines.push(
+      ...formatParts(skill.grantedIncreases, labels).map(
+        (line) => `  ${line} poziom`,
+      ),
+    );
+  }
   if (skill.boughtLevels.length > 0) {
     lines.push(
       `Kupione za PU: ${skill.boughtLevels.join(", ")} (${skill.puSpent} PU)`,
@@ -201,7 +210,7 @@ const describeRank = (
   }
   if (skill.nextLevelCost !== null) {
     lines.push(`Następny poziom: ${skill.nextLevelCost} PU`);
-  } else if (skill.baseRank >= skill.purchaseCap && lines.length > 0) {
+  } else if (skill.baseRank >= skill.rankCap && lines.length > 0) {
     lines.push(`Limit zakupu na tym poziomie postaci: ${skill.purchaseCap}`);
   }
   return lines.length > 0 ? lines.join("\n") : undefined;
@@ -223,14 +232,10 @@ export const SkillsTable = memo(function SkillsTable({
 
   const updateRank = (
     reference: (typeof SKILL_REFERENCES)[number],
-    skill: DerivedSkill,
     rank: number,
   ) => {
-    const normalizedRank = Math.max(
-      skill.grantedRank,
-      Math.min(skill.purchaseCap, clampSkillRank(reference, rank)),
-    );
-    setSkillRank(reference.key, normalizedRank);
+    // The engine clamps to what grants, free levels and the cap allow.
+    setSkillRank(reference.key, clampSkillRank(reference, rank));
   };
 
   const rankCell = (
@@ -240,12 +245,12 @@ export const SkillsTable = memo(function SkillsTable({
     // The input edits the PU-bought rank; rank modifiers show in the tooltip.
     value: skill.baseRank,
     type: "number",
-    min: skill.grantedRank,
-    max: Math.max(skill.grantedRank, skill.purchaseCap),
+    min: skill.freeRank,
+    max: skill.rankCap,
     ariaLabel: `${reference.name} ranga`,
     description: describeRank(skill, labels),
-    state: skill.grantedRank > 0 ? "granted" : undefined,
-    onChange: (value) => updateRank(reference, skill, Number(value) || 0),
+    state: skill.freeRank > 0 ? "granted" : undefined,
+    onChange: (value) => updateRank(reference, Number(value) || 0),
   });
 
   const bonusDescription = (

@@ -13,6 +13,7 @@ import {
   getSkillRankByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 /**
  * Why: centralize battle attack math and universal attack reminders outside the weapon loadout tile.
  * Use in: battle tab quick-reference where attack mode rules should stay visible even without a weapon selected.
@@ -102,7 +103,6 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
 
 export function AttackTile() {
   const [mode, setMode] = useState<AttackMode>("melee");
-  const character = useCharacterStore((state) => state.character);
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
@@ -112,12 +112,13 @@ export function AttackTile() {
   const str = getCharacteristicTotal("STR");
   const agy = getCharacteristicTotal("AGY");
   const per = getCharacteristicTotal("PER");
+  const { skillRanks } = useDerivedCharacter();
   const mbbRank = getSkillRankByName(
-    character.skills,
+    skillRanks,
     "Mistrzostwo Broni Białej (MBB)",
   );
   const mbsRank = getSkillRankByName(
-    character.skills,
+    skillRanks,
     "Mistrzostwo Broni Strzeleckiej (MBS)",
   );
 
@@ -157,7 +158,7 @@ export function AttackTile() {
   const improvisedHitChance = Math.floor(ws + mbbRank * 10 - 10);
   const chargeDamageBonus = calculateChargeDamageBonus(
     agy,
-    getSkillRankByKey(character.skills, "atletyka"),
+    getSkillRankByKey(skillRanks, "atletyka"),
   );
   const shotRange = calculateShotRange(per);
   const throwRange = calculateThrownWeaponRange(str);

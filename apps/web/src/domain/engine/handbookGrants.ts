@@ -2,7 +2,8 @@
  * Why: skill grants rebuilt from choices (#35 "Grants rebuilt from choices", skills area). Reads
  * the handbook's engine rule data (@wrpg/handbook/grants.json) for the entries a character's
  * choices point at (race, origin, class, path options, talents, owned abilities) and returns the
- * skill rank grants per source, so derive() needs no v1 rule data or stored ledger for them.
+ * skill grants per source (ranks, rank increases, chance bonuses), so derive() needs no v1 rule
+ * data or stored ledger for them.
  * Race and origin abilities are reached only through their race or origin (handbook parentage),
  * never through v1 ownership: v1 race books miss some and hold other races' abilities.
  * Use in: derive.ts (skill grants), inputs.ts (translating a v1 pick into a choice option id).
@@ -68,6 +69,8 @@ export interface HandbookSkillGrants {
   ranks: Record<SkillKey, SkillContribution[]>;
   /** `skillRankIncrease` grants: per source, the free levels it adds. */
   increases: Record<SkillKey, SkillContribution[]>;
+  /** `skillChance` grants: per source, the chance bonus it adds. */
+  chances: Record<SkillKey, SkillContribution[]>;
   /** Choices with no pick yet (`<entryId>/<choiceId>`). */
   pendingChoices: string[];
   /** Picks for no granted choice or no option, and unknown skills ("<what>:<id>"). */
@@ -92,7 +95,7 @@ const addRank = (
  * Skill grants of the given entries. `picks` holds choice picks by `choiceKey()`. An entry counts
  * once, under the first source that reaches it: a talent is both a talent pick and an owned
  * ability, and its "+1 level" must not apply twice. Ranks of one source combine by max (a v1 path
- * option can bundle several handbook options), increases add up. `ability` grants are followed
+ * option can bundle several handbook options), increases and chance bonuses add up. `ability` grants are followed
  * (the ability's grants show under its own id); a race or origin ability passed in directly is
  * skipped, since only its race or origin gives it.
  */
@@ -103,6 +106,7 @@ export const collectSkillGrants = (
   const result: HandbookSkillGrants = {
     ranks: {},
     increases: {},
+    chances: {},
     pendingChoices: [],
     unresolved: [],
   };
@@ -119,6 +123,14 @@ export const collectSkillGrants = (
     }
     if (grant.kind === "skillRank") {
       addRank(result.ranks, skillKey, sourceId, grant.rank, Math.max);
+    } else if (grant.kind === "skillChance") {
+      addRank(
+        result.chances,
+        skillKey,
+        sourceId,
+        grant.amount,
+        (a, b) => a + b,
+      );
     } else {
       addRank(
         result.increases,

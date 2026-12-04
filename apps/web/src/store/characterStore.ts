@@ -49,6 +49,7 @@ import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import {
   calculateCharge,
@@ -57,16 +58,11 @@ import {
   calculateMaxStamina,
   calculateMovement,
   calculateRun,
-  calculateSkillChance,
   calculateSpeed,
   calculateTotalArmor,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import {
-  getSkillBonusForRank,
-  getSkillRankByKey,
-  getSkillReferenceByKey,
-} from "@/lib/skillReferenceData";
+import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
   characterStorePersistStorage,
@@ -100,11 +96,17 @@ const normalizeResourceValue = (value: number): number => {
   return Math.max(0, Math.floor(value));
 };
 
-const getEffectiveSkillRank = (character: Character, key: string): number =>
+// v1 rank (stored rank, floored at the ledger grant): only for the stamina
+// maximum, which stays v1 until the resources area of #35 derives it.
+const getV1SkillRank = (character: Character, key: string): number =>
   Math.max(
     getSkillRankByKey(character.skills, key),
     getMinGrantedSkillRank(character.grantLedger, key),
   );
+
+// The rank the sheet shows (engine, handbook grants, #35).
+const getEngineSkillRank = (character: Character, key: string): number =>
+  deriveFromV1(character).skills[key]?.rank ?? 0;
 
 interface CharacterState {
   character: Character;
@@ -348,7 +350,7 @@ export const useCharacterStore = create<CharacterState>()(
                   max: normalizeResourceValue(
                     calculateMaxStamina(
                       sta,
-                      getEffectiveSkillRank(character, "atletyka"),
+                      getV1SkillRank(character, "atletyka"),
                     ) + (character.resources.maxStaminaBonus ?? 0),
                   ),
                 },
@@ -387,7 +389,7 @@ export const useCharacterStore = create<CharacterState>()(
             equipmentArmor,
             character.combatStats.armorBonus,
             character.combatStats.armorBonusFromTalents,
-            getEffectiveSkillRank(character, "wytrzymalosc"),
+            getEngineSkillRank(character, "wytrzymalosc"),
           );
         },
 
@@ -396,7 +398,7 @@ export const useCharacterStore = create<CharacterState>()(
           const agy = getCharacteristicTotal(character.characteristics, "AGY");
           return calculateSpeed(
             agy,
-            getEffectiveSkillRank(character, "spostrzegawczosc"),
+            getEngineSkillRank(character, "spostrzegawczosc"),
           );
         },
 
@@ -410,26 +412,9 @@ export const useCharacterStore = create<CharacterState>()(
             setSkillRankMutation(character, key, rank),
           ),
 
-        getSkillChance: (key: string) => {
-          const { character } = get();
-          const reference = getSkillReferenceByKey(key);
-          if (!reference || reference.characteristics.length === 0) return 0;
-
-          const charValue = getCharacteristicTotal(
-            character.characteristics,
-            reference.characteristics[0],
-          );
-          const bonus = getSkillBonusForRank(
-            reference,
-            getEffectiveSkillRank(character, key),
-          );
-          const hiddenBonus = character.skillChanceBonusesByKey[key] ?? 0;
-          return calculateSkillChance(
-            charValue,
-            reference.category === "battle",
-            bonus + hiddenBonus,
-          );
-        },
+        // First tested characteristic, as the sheet's chance column (engine).
+        getSkillChance: (key: string) =>
+          deriveFromV1(get().character).skills[key]?.chances[0] ?? 0,
       };
 
       const equipmentAndAlchemyActions = {

@@ -3,6 +3,7 @@
  * Use in: talent UI and progression logic when levels unlock or replace talents.
  * Keep out: raw talent source data and modal-local component state.
  */
+import { setV1SkillRank } from "@/domain/character/v1SkillRank";
 import {
   getClassTalentDecisionForTier,
   getClassTalentDefinitions,
@@ -225,20 +226,11 @@ export const rollbackTalentDecisionRecord = (
 
     const previousRank =
       previousLedger.skillPreviousRanksBySource[record.decisionId]?.[skillKey];
-    if (typeof previousRank === "number") {
-      if (previousRank <= 0) {
-        delete skills[skillKey];
-        continue;
-      }
-      skills[skillKey] = { rank: previousRank };
-      continue;
-    }
-
-    if (nextMaxRank <= 0) {
-      delete skills[skillKey];
-      continue;
-    }
-    skills[skillKey] = { rank: nextMaxRank };
+    setV1SkillRank(
+      skills,
+      skillKey,
+      typeof previousRank === "number" ? previousRank : nextMaxRank,
+    );
   }
 
   for (const [skillKey, sourceMap] of Object.entries(

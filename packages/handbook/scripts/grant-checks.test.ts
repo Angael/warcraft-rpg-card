@@ -158,6 +158,27 @@ test("a curated grant must be stated in its entry", () => {
   );
 });
 
+test("a skill chance grant needs a clause with its amount that names the skill", () => {
+  const entry = E({
+    id: "talent:x:5:y",
+    kind: "talent",
+    text: "Zwiększa szansę na „Koncentrację” o 5. Otrzymujesz 4 PU. Styl – +10 do Majsterkowania i „Jeździectwa”.",
+  });
+  const chance = (skillId: string, amount: number) =>
+    grantIssues(
+      file({ "talent:x:5:y": [{ kind: "skillChance", skillId, amount }] }),
+      byId(entry),
+    );
+  assert.deepEqual(chance("skill:koncentracja", 5), []);
+  assert.deepEqual(chance("skill:majsterkowanie", 10), []);
+  assert.deepEqual(chance("skill:jezdziectwo", 10), []);
+  // The amount must be in the same clause as the skill.
+  assert.match(chance("skill:koncentracja", 4)[0]!, /no clause/);
+  assert.match(chance("skill:koncentracja", 10)[0]!, /no clause/);
+  assert.match(chance("skill:przeszukiwanie", 5)[0]!, /no clause/);
+  assert.match(chance("skill:koncentracja", 0)[0]!, /amount must be/);
+});
+
 test("every stated rank is curated or explained, mention by mention", () => {
   const entry = E({
     id: "talent:x:5:y",

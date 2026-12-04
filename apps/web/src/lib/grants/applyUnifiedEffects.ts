@@ -3,6 +3,7 @@
  * Use in: path, talent, and quest reward application flows.
  * Keep out: grant source lookup policy and UI behavior.
  */
+import { setV1SkillRank } from "@/domain/character/v1SkillRank";
 import type { Character } from "@/types/character";
 import {
   CHARACTERISTICS,
@@ -81,7 +82,7 @@ export const applyUnifiedGrantEffectsToCharacter = (
       const normalizedRank = Math.max(0, Math.floor(grant.rank));
       const previousRank = draft.skills[grant.skillKey]?.rank ?? 0;
       if (normalizedRank > previousRank) {
-        draft.skills[grant.skillKey] = { rank: normalizedRank };
+        setV1SkillRank(draft.skills, grant.skillKey, normalizedRank);
       }
     }
 

@@ -3,6 +3,7 @@ import dalinar from "../character/__fixtures__/v1-saves/dalinar.json";
 import { parseStoredCharacter } from "../character/persistence";
 import {
   type GrantSource,
+  LEGACY_SKILL_GRANT_SOURCE,
   type PendingConditional,
   derive,
   resolveConditionals,
@@ -179,12 +180,77 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
     expect(vulpera.unresolvedChoices).toEqual([]);
   });
 
-  it("keeps the v1 ledger grants on the sheet path (stop-gap)", () => {
-    const inputs = dalinarInputs();
-    const ledger = derive(inputs).skills.atletyka.grantedBy;
-    expect(ledger.map((part) => part.sourceId)).toEqual(
-      Object.keys(inputs.v1LedgerGrants?.skillRankGrantsByKey.atletyka ?? {}),
-    );
+  it("gives Magia w Żyłach a standing level above the class grant", () => {
+    const elf = (classId: EngineInputs["classId"], bought: number[]) =>
+      derive(
+        fresh({
+          raceId: "wysokie_elfy",
+          originId: undefined,
+          classId,
+          boughtSkillLevels: { sm: bought },
+        }),
+      ).skills.sm;
+    // Mag: SM (2) from the class, the race adds the third level.
+    expect(elf("mag", [])).toMatchObject({
+      grantedRank: 2,
+      freeLevels: [3],
+      rank: 3,
+    });
+    // Without a class grant the extra level sits on top of a bought level
+    // (owner ruling, FORMAT.md › Grants).
+    expect(elf("wojownik", [1])).toMatchObject({
+      grantedRank: 0,
+      boughtLevels: [1],
+      freeLevels: [2],
+      rank: 2,
+      puSpent: 2,
+    });
+  });
+
+  it("takes skill chance bonuses from the handbook, choices included", () => {
+    const zandalari = (loa: string) =>
+      derive(
+        fresh({
+          raceId: "trolle_zandalari",
+          originId: undefined,
+          grantChoices: {
+            "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa": loa,
+          },
+        }),
+      ).skills;
+    const paku = zandalari("paku");
+    for (const key of ["unik", "parada"]) {
+      expect(paku[key]?.chanceBonus.parts).toEqual([
+        {
+          sourceId: "ability:plemiona_trolli_trolle_zandalari:kraina_bogow",
+          amount: 5,
+        },
+      ]);
+    }
+    expect(zandalari("gonk").unik?.chanceBonus.total).toBe(0);
+  });
+
+  it("keeps a v1 ledger grant the handbook doesn't give as a legacy grant", () => {
+    const skills = (legacy: Record<string, number>, bought = {}) =>
+      derive(fresh({ v1LegacySkillRanks: legacy, boughtSkillLevels: bought }))
+        .skills;
+    // Wojownik: Atletyka 2 from the class, nothing for Pływanie.
+    const kept = skills({ atletyka: 2, plywanie: 2 });
+    expect(kept.atletyka?.grantedBy).toEqual([
+      { sourceId: "class:wojownik", amount: 2 },
+    ]);
+    expect(kept.plywanie).toMatchObject({
+      grantedRank: 2,
+      grantedBy: [{ sourceId: LEGACY_SKILL_GRANT_SOURCE, amount: 2 }],
+      rank: 2,
+      puSpent: 0,
+    });
+    // Levels bought above the ledger grant stay bought on top of it.
+    expect(skills({ plywanie: 2 }, { plywanie: [3] }).plywanie).toMatchObject({
+      rank: 3,
+      boughtLevels: [3],
+      refunds: [],
+    });
   });
 });
 
