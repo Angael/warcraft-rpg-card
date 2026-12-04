@@ -1,11 +1,11 @@
 /**
  * Why: the privacy gate for shadow-mode analytics (#35). Values read from a
  * save may hold anything a player typed or an imported file carried, and an
- * id-shaped string ("Kowalski", "notes") is not proof that it is an id. So a
- * value goes out only when every part of it (split at ":", "/" and ",") is a
+ * id-shaped string ("Kowalski", "notes") is not proof that it is an id. So an
+ * id goes out only when every part of it (split at ":", "/" and ",") is a
  * token of the app's own vocabulary: enum ids, rule-data and handbook ids, the
- * shadow comparison's literals, or a small number. Anything else becomes
- * "<unrecognised>", keeping the known parts around it as a diagnostic.
+ * shadow comparison's literals, or a small number. Anything else is dropped
+ * whole (the owner wants only level, class, path and ids; no free text).
  * Use in: ./shadowReporter.ts, for every string or number it sends.
  * Keep out: comparison logic (./shadow.ts) and the analytics client.
  */
@@ -26,8 +26,6 @@ import {
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
 import ID_MAP from "./idMap/idMap.generated.json";
 import { SHADOW_LITERALS } from "./shadow";
-
-export const UNRECOGNISED = "<unrecognised>";
 
 const SEPARATOR = /([:/,])/;
 /** Game values (ranks, chances, maxima, levels); longer digit runs may be anything. */
@@ -105,26 +103,29 @@ const getVocabulary = (): ReadonlySet<string> => {
 export const isVocabularyToken = (token: string): boolean =>
   getVocabulary().has(token);
 
-/**
- * A value safe to send: each part between separators is kept only when it is a
- * vocabulary token or a small number, otherwise replaced by "<unrecognised>".
- * "talentTier:druid:10:Jan Kowalski" → "talentTier:druid:10:<unrecognised>".
- */
-export const toSafeText = (value: unknown): string => {
-  if (typeof value === "number") return toSafeText(String(value));
-  if (typeof value !== "string") return UNRECOGNISED;
+/** The value when it is wholly an id the app defines; otherwise dropped. */
+export const toKnownId = (value: unknown): string | undefined => {
+  if (typeof value !== "string" || value === "") return undefined;
   const known = getVocabulary();
-  return value
-    .split(SEPARATOR)
-    .map((part, index) =>
+  const parts = value.split(SEPARATOR);
+  return parts.every(
+    (part, index) =>
       index % 2 === 1 ||
       part === "" ||
       known.has(part) ||
-      SMALL_NUMBER.test(part)
-        ? part
-        : UNRECOGNISED,
-    )
-    .join("");
+      SMALL_NUMBER.test(part),
+  )
+    ? value
+    : undefined;
+};
+
+/** A mismatch value: a plain finite number or a known id; anything else dropped. */
+export const toSafeValue = (value: unknown): number | string | undefined => {
+  if (typeof value === "number")
+    return Number.isFinite(value) ? value : undefined;
+  if (typeof value === "string" && SMALL_NUMBER.test(value))
+    return Number(value);
+  return toKnownId(value);
 };
 
 /** A save number (schema version, level) when it is a small whole number; otherwise dropped. */

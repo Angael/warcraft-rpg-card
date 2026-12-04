@@ -109,7 +109,7 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
   mention). Listing exact mentions means a new or edited mention in an explained entry still
   fails, and a listed mention that is gone or now granted is reported as stale. Requirements
   (`requirements`) are never read as grants.
-- Assumed ruling (ask the table if it matters): "Magia w Żyłach" and its siblings ("SM (1); if you
+- Ruling (decided by the owner, 2026-12-04): "Magia w Żyłach" and its siblings ("SM (1); if you
   already have it [from the class], SM (2) instead; if you also have that, SM (3)") are read as a
   standing +1 level, not a value fixed at creation. A later grant of the same skill therefore
   stays one level below the result (class SM (1), a path option's SM (2) later → SM (3)), and the
