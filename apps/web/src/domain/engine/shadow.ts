@@ -4,10 +4,10 @@
  * before it drives the UI.
  * Use in: ./shadowReporter.ts (analytics) and tests. Old values are read from
  * a character that went through the v1 load path (normalise + reconcile).
- * Mismatches go to analytics, so ids read from a save are sent only when they
- * are id-shaped (`safeChoiceId`); anything else may be free text (v1 stores
- * some picks as labels) and is cut to "<unrecognised>". The raw values stay in
- * `ShadowResult.unreadable`, which is never sent.
+ * Mismatches hold raw save values (v1 stores some picks as labels, and a
+ * broken save may hold any text): they are local. Only ./shadowReporter.ts
+ * sends them, through the vocabulary gate in ./analyticsSafe.ts. A literal
+ * added to a check below goes in SHADOW_LITERALS, or it is sent cut.
  * Keep out: sending events, UI, and any write back to the character.
  */
 import { getMinGrantedSkillRank } from "@/domain/character/persistence";
@@ -27,25 +27,72 @@ import { type AlchemyCircleKey, type DerivedCharacter, derive } from "./derive";
 import { mapV1Id } from "./idMap/idMap";
 import { type V1Unresolved, inputsFromV1Character } from "./inputs";
 
-export type ShadowArea =
-  | "characteristic_bonus"
-  | "characteristic_total"
-  | "skill_granted_rank"
-  | "skill_rank"
-  | "skill_chance_bonus"
-  | "skill_chance"
-  | "resource_max"
-  | "resource_bonus"
-  | "armor_bonus"
-  | "points"
-  | "ability_grant"
-  | "school_unlock"
-  | "school_circle"
-  | "alchemy_free_slots"
-  | "movement"
-  | "unresolved_choice"
-  | "pending_choice"
-  | "id_map";
+const SHADOW_AREAS = [
+  "characteristic_bonus",
+  "characteristic_total",
+  "skill_granted_rank",
+  "skill_rank",
+  "skill_chance_bonus",
+  "skill_chance",
+  "resource_max",
+  "resource_bonus",
+  "armor_bonus",
+  "points",
+  "ability_grant",
+  "school_unlock",
+  "school_circle",
+  "alchemy_free_slots",
+  "movement",
+  "unresolved_choice",
+  "pending_choice",
+  "id_map",
+] as const;
+
+export type ShadowArea = (typeof SHADOW_AREAS)[number];
+
+/**
+ * Words this comparison writes itself (areas, fixed ids and values, prefixes
+ * of unresolved choices). Ids from catalogs and rule data need no entry here.
+ */
+export const SHADOW_LITERALS: readonly string[] = [
+  ...SHADOW_AREAS,
+  // Fixed ids of the checks below.
+  "health",
+  "energy",
+  "stamina",
+  "preparationPoints",
+  "talents",
+  "triumfBaseline",
+  "freeBasicPu",
+  "generalPu",
+  "alchemyRecipePu",
+  "movement",
+  "charge",
+  "run",
+  // Fixed values.
+  "unlocked",
+  "v1",
+  "unmapped",
+  "missing rule data",
+  "pending",
+  "empty in v1 save",
+  "not recorded by v1",
+  // Unresolved choice prefixes: v1 reader fields (./inputs.ts) and derive().
+  "originId",
+  "pathId",
+  "chosenStat",
+  "chosenAbility",
+  "advancedSkillPackage",
+  "pathDecision",
+  "talentDecision",
+  "handbook",
+  "skill",
+  "alchemyQuest",
+  "race",
+  "origin",
+  "class",
+  "talent",
+];
 
 export interface ShadowMismatch {
   area: ShadowArea;
@@ -55,48 +102,14 @@ export interface ShadowMismatch {
   new: string;
 }
 
-const ID_CHAR = /[A-Za-z0-9_:/.-]/;
-const MAX_ID_LENGTH = 120;
-const UNRECOGNISED = "<unrecognised>";
-
-/**
- * An id from a save, safe to send: kept while it is id-shaped (ASCII slug
- * characters), otherwise cut after the last ":" before the first other
- * character, so "chosenAbility:Fireball of Doom" → "chosenAbility:<unrecognised>".
- */
-export const safeChoiceId = (value: string): string => {
-  const bad = [...value].findIndex((ch) => !ID_CHAR.test(ch));
-  if (bad === -1 && value.length <= MAX_ID_LENGTH) return value;
-  const end = bad === -1 ? MAX_ID_LENGTH : bad;
-  const keep = value.slice(0, end).lastIndexOf(":");
-  return `${keep === -1 ? "" : value.slice(0, keep + 1)}${UNRECOGNISED}`;
-};
-
-/**
- * v1 fields that hold a display label, not an id ("Kula Ognia", a package's
- * rendered text). A one-word label looks like an id, so its value never goes
- * out, whatever its shape.
- */
-const V1_LABEL_FIELDS: ReadonlySet<string> = new Set([
-  "chosenAbility",
-  "advancedSkillPackage",
-]);
-
-const unreadableId = ({ field, value }: V1Unresolved) =>
-  V1_LABEL_FIELDS.has(field)
-    ? `${field}:${UNRECOGNISED}`
-    : safeChoiceId(`${field}:${value}`);
-
 const sum = (map: SourceValueMap | undefined) =>
   Object.values(map ?? {}).reduce((total, value) => total + value, 0);
-// Source ids read from a save (grantedBySourceIds) go out too.
-const sortedList = (values: Iterable<string>) =>
-  [...values].map(safeChoiceId).sort().join(",");
+const sortedList = (values: Iterable<string>) => [...values].sort().join(",");
 
 export interface ShadowResult {
   derived: DerivedCharacter;
   mismatches: ShadowMismatch[];
-  /** Raw v1 values the reader could not recognise; local only, never sent. */
+  /** v1 values the reader could not recognise (also in `mismatches`, as "<field>:<value>"). */
   unreadable: V1Unresolved[];
 }
 
@@ -339,8 +352,8 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
   check("movement", "run", combatStats.run, derived.movement.run);
 
   const unresolvedIds = new Set([
-    ...unreadable.map(unreadableId),
-    ...derived.unresolvedChoices.map(safeChoiceId),
+    ...unreadable.map(({ field, value }) => `${field}:${value}`),
+    ...derived.unresolvedChoices,
   ]);
   for (const id of unresolvedIds) {
     check("unresolved_choice", id, "", "missing rule data");

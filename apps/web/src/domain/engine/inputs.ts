@@ -142,7 +142,7 @@ export interface EngineInputs {
 export interface V1Unresolved {
   /** Which v1 field ("chosenAbility", "advancedSkillPackage", "pathDecision"…). */
   field: string;
-  /** The raw v1 value: may be any text a save holds, so keep it out of analytics. */
+  /** The raw v1 value: may be any text a save holds (analytics only via ./analyticsSafe.ts). */
   value: string;
 }
 
@@ -337,7 +337,7 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     if (!isClassId(record.classId) || !isClassPathId(record.pathId)) {
       note(
         "pathDecision",
-        `${record.classId}_${record.pathId}_${record.level}`,
+        `${record.classId}:${record.pathId}:${record.level}`,
       );
       continue;
     }

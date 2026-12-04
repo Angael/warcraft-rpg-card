@@ -28,6 +28,7 @@ import {
   type OriginId,
   RACE_ID,
   type RaceId,
+  isOriginId,
 } from "@/types/enums";
 import type { TalentTier } from "@/types/talentProgression";
 import { describe, expect, it, vi } from "vitest";
@@ -42,11 +43,13 @@ import {
   normalizeAndReconcileCharacter,
   parseStoredCharacter,
 } from "../character/persistence";
+import { UNRECOGNISED, toSafeText } from "./analyticsSafe";
 import { inputsFromV1Character } from "./inputs";
-import { type ShadowMismatch, compareWithLegacy, safeChoiceId } from "./shadow";
+import { type ShadowMismatch, compareWithLegacy } from "./shadow";
 import {
   MAX_SHADOW_EVENTS_PER_SESSION,
   createShadowReporter,
+  toSafeError,
 } from "./shadowReporter";
 
 const load = (save: unknown): Character => {
@@ -332,7 +335,8 @@ describe("engine shadow mode (#35)", () => {
       old: "empty in v1 save",
       new: "pending",
     });
-    // An unreadable package is one problem: reported once, without its text.
+    // An unreadable package is one problem, reported once (the raw label is
+    // local; the reporter cuts it).
     lowca.classCreationChoices.advancedSkillPackage = "Moje notatki, Jan K.";
     const unreadable = compareWithLegacy(lowca);
     expect(
@@ -342,12 +346,11 @@ describe("engine shadow mode (#35)", () => {
     ).toEqual([
       {
         area: "unresolved_choice",
-        id: "advancedSkillPackage:<unrecognised>",
+        id: "advancedSkillPackage:Moje notatki, Jan K.",
         old: "",
         new: "missing rule data",
       },
     ]);
-    expect(JSON.stringify(unreadable.mismatches)).not.toContain("Jan K.");
     expect(unreadable.unreadable).toEqual([
       { field: "advancedSkillPackage", value: "Moje notatki, Jan K." },
     ]);
@@ -426,18 +429,12 @@ describe("engine shadow mode (#35)", () => {
   it("reports a v1 starter pick that no longer exists", () => {
     const character = structuredClone(load(dalinar));
     character.classCreationChoices.chosenAbility = "Removed ability";
-    // A v1 label is free text: only its field goes out.
     expect(compareWithLegacy(character).mismatches).toContainEqual({
       area: "unresolved_choice",
-      id: "chosenAbility:<unrecognised>",
+      id: "chosenAbility:Removed ability",
       old: "",
       new: "missing rule data",
     });
-    // A one-word label looks like an id; it is still a label.
-    character.classCreationChoices.chosenAbility = "Kowalski";
-    const ids = compareWithLegacy(character).mismatches.map(({ id }) => id);
-    expect(ids).toContain("chosenAbility:<unrecognised>");
-    expect(ids.join()).not.toContain("Kowalski");
   });
 
   it("flags a hand-edited characteristic bonus", () => {
@@ -449,28 +446,6 @@ describe("engine shadow mode (#35)", () => {
       old: "2",
       new: "0",
     });
-  });
-});
-
-describe("safeChoiceId", () => {
-  it("keeps id-shaped values and cuts anything else at the last separator", () => {
-    expect(safeChoiceId("wojownik::talent::15:removed_option")).toBe(
-      "wojownik::talent::15:removed_option",
-    );
-    expect(safeChoiceId("class:lowca/advanced_skill")).toBe(
-      "class:lowca/advanced_skill",
-    );
-    expect(safeChoiceId("chosenAbility:Kula Ognia")).toBe(
-      "chosenAbility:<unrecognised>",
-    );
-    expect(safeChoiceId("wojownik::talent::15:zażółć")).toBe(
-      "wojownik::talent::15:<unrecognised>",
-    );
-    expect(safeChoiceId("free text")).toBe("<unrecognised>");
-    expect(safeChoiceId(`quest:${"a".repeat(200)}`)).toBe(
-      "quest:<unrecognised>",
-    );
-    expect(safeChoiceId("")).toBe("");
   });
 });
 
@@ -506,12 +481,12 @@ describe("engine shadow reporter", () => {
     );
     createShadowReporter(track).report(character);
     const idMapEvents = track.mock.calls.filter(
-      ([, event]) => event.area === "id_map" && event.id.startsWith("custom:"),
+      ([, event]) => event.area === "id_map" && event.id.includes(UNRECOGNISED),
     );
     expect(idMapEvents).toEqual([
       [
         "engine_shadow_mismatch",
-        expect.objectContaining({ id: "custom:<unrecognised>" }),
+        expect.objectContaining({ id: `${UNRECOGNISED}:${UNRECOGNISED}` }),
       ],
     ]);
   });
@@ -546,26 +521,90 @@ describe("engine shadow reporter", () => {
     );
   });
 
-  it("sends no free text from a broken save", () => {
+  it("sends no free text from a broken save, even when it looks like an id", () => {
     const track = vi.fn();
     const captureError = vi.fn();
     const character = structuredClone(load(dalinar));
-    character.pathId = "my secret path notes";
-    character.classCreationChoices.chosenAbility = "Notatka gracza";
+    // One-word ASCII values in id fields: id-shaped, still a player's text.
+    const secrets = [
+      "janek",
+      "Kowalski",
+      "haslo123",
+      "Nowak",
+      "sekret",
+      "Zosia",
+      "Ola",
+      "Basia",
+      "Marek",
+      "Ewa",
+      "600123456",
+    ];
+    character.pathId = "janek";
+    character.originId = "Ewa";
+    character.classCreationChoices.chosenAbility = "Kowalski";
+    character.talentDecisionHistory.push({
+      decisionId: "wojownik::talent::15",
+      classId: "wojownik",
+      tier: 15,
+      selectedOption: { optionId: "haslo123" },
+      notes: [],
+    });
+    character.pathDecisionHistory.push({
+      ...character.pathDecisionHistory[0],
+      pathId: "Nowak" as ClassPathId,
+    });
+    character.alchemy.completedQuestIds.push("sekret");
+    character.abilities.abilities.push({
+      ...character.abilities.abilities[0],
+      abilityId: "Zosia",
+      grantedBySourceIds: ["Ola"],
+    });
+    character.abilities.unlockedClassAbilitySchools.push(
+      "Basia" as (typeof character.abilities.unlockedClassAbilitySchools)[number],
+    );
+    // @ts-expect-error: a hand-edited save may hold text in a number field
+    character.resources.energy.max = "Marek";
+    character.resources.health.max = 600123456;
     createShadowReporter(track, captureError).report(character);
+    expect(captureError).not.toHaveBeenCalled();
     const sent = JSON.stringify(track.mock.calls);
-    expect(sent).not.toContain("secret");
-    expect(sent).not.toContain("Notatka");
+    for (const secret of secrets) expect(sent).not.toContain(secret);
+    // The known parts around a cut value still say where it came from.
+    const ids = track.mock.calls.map(([, event]) => event.id);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        `chosenAbility:${UNRECOGNISED}`,
+        `wojownik::talent::15:${UNRECOGNISED}`,
+        `pathDecision:wojownik:${UNRECOGNISED}:${character.pathDecisionHistory[0].level}`,
+        `alchemyQuest:${UNRECOGNISED}`,
+        `originId:${UNRECOGNISED}`,
+      ]),
+    );
     expect(track).toHaveBeenCalledWith(
       "engine_shadow_mismatch",
-      expect.objectContaining({ path: "<unrecognised>" }),
+      expect.objectContaining({ path: UNRECOGNISED, area: "resource_max" }),
     );
+  });
+
+  it("sends a broken save's error without its text", () => {
+    const track = vi.fn();
+    const captureError = vi.fn();
     const unknownClass = structuredClone(load(dalinar));
-    unknownClass.classId = "Jan Kowalski"; // a broken save may hold any text
+    unknownClass.classId = "Kowalski"; // a broken save may hold any text
+    // @ts-expect-error: and any type
+    unknownClass.schemaVersion = "Jan";
+    // @ts-expect-error: and any type
+    unknownClass.experience.level = "Nowak";
     createShadowReporter(track, captureError).report(unknownClass);
     const [error, context] = captureError.mock.calls[0] ?? [];
-    expect(String(error)).not.toContain("Jan");
-    expect(context).toMatchObject({ class: "<unrecognised>" });
+    expect(`${error} ${error.stack} ${JSON.stringify(context)}`).not.toMatch(
+      /Kowalski|Jan|Nowak/,
+    );
+    expect(context).toMatchObject({
+      class: UNRECOGNISED,
+      schema_version: undefined,
+      level: undefined,
+    });
   });
 
   it("reports a derive() throw through captureError, not track", () => {
@@ -580,5 +619,80 @@ describe("engine shadow reporter", () => {
       expect.any(Error),
       expect.objectContaining({ source: "engine_shadow", schema_version: 1 }),
     );
+  });
+});
+
+describe("toSafeError", () => {
+  it("keeps the built-in type and stack frames, never the message", () => {
+    const original = new TypeError(
+      "Cannot read properties of undefined (reading 'Kowalski')\n    at Kowalski (notes)",
+    );
+    original.stack = [
+      `TypeError: ${original.message}`,
+      "    at deriveSkills (https://example.test/assets/index.js:1:2)",
+      "deriveSkills@https://example.test/assets/index.js:3:4",
+    ].join("\n");
+    const safe = toSafeError(original);
+    expect(safe.name).toBe("TypeError");
+    expect(`${safe.message}\n${safe.stack}`).not.toContain("Kowalski");
+    expect(safe.stack).toBe(
+      [
+        "TypeError: engine shadow: derive threw TypeError",
+        "    at deriveSkills (https://example.test/assets/index.js:1:2)",
+        "deriveSkills@https://example.test/assets/index.js:3:4",
+      ].join("\n"),
+    );
+    const custom = new Error("x");
+    custom.name = "Kowalski";
+    expect(toSafeError(custom).name).toBe("Error");
+    expect(toSafeError("Kowalski").message).not.toContain("Kowalski");
+  });
+});
+
+describe("shadow analytics gate keeps catalog diagnostics", () => {
+  it("passes every value derived from catalogs and rule data unchanged", () => {
+    const characters = [load(dalinar), load(sali), load(zhaara)];
+    for (const raceId of Object.values(RACE_ID)) {
+      const origins = (getRaceAbilityBook(raceId)?.origins ?? [])
+        .map((origin) => origin.originId ?? "")
+        .filter(isOriginId);
+      for (const originId of ["" as const, ...origins]) {
+        characters.push(
+          create({
+            raceId,
+            originId,
+            classId: CLASS_ID.druid,
+            pathId: CLASS_PATH_ID.druid_druid_kla,
+          }),
+        );
+      }
+    }
+    for (const classId of Object.values(CLASS_ID)) {
+      const pathId = Object.values(CLASS_PATH_ID).find((id) =>
+        id.startsWith(`${classId}_`),
+      );
+      if (!pathId) continue;
+      characters.push(
+        create({ raceId: RACE_ID.ludzie, originId: "", classId, pathId }),
+      );
+    }
+    const values = new Set<string>();
+    for (const character of characters) {
+      const { derived, mismatches } = compareWithLegacy(character);
+      for (const { area, id, old, new: next } of mismatches) {
+        for (const value of [area, id, old, next]) values.add(value);
+      }
+      for (const [id, ability] of Object.entries(derived.abilities)) {
+        values.add(id);
+        for (const source of ability.grantedBy) values.add(source);
+      }
+      for (const choice of derived.pendingChoices) values.add(choice);
+      for (const skill of Object.values(derived.skills)) {
+        for (const part of skill.grantedBy) values.add(part.sourceId);
+      }
+    }
+    const cut = [...values].filter((value) => toSafeText(value) !== value);
+    expect(cut).toEqual([]);
+    expect(values.size).toBeGreaterThan(200);
   });
 });

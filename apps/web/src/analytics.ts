@@ -1,5 +1,8 @@
 // Cookieless analytics (pulse.widacki.me). Import `analytics` and call `track` for meaningful user actions only.
 // Pageviews/SPA navigations are automatic. Never send PII or free-text (names, note contents).
+// Values read from a save go through an allowlist first (domain/engine/analyticsSafe.ts).
+
+import { scrubErrorInfo } from "@/lib/analyticsScrub";
 import { createAnalytics } from "minalytics";
 
 /** All custom events this app sends. `void` = no props. */
@@ -20,13 +23,16 @@ type Events = {
 };
 
 type EngineShadowContext = {
-  schema_version: number;
+  /** Dropped (undefined) when a broken save holds no small whole number. */
+  schema_version: number | undefined;
   class: string;
   path: string;
-  level: number;
+  level: number | undefined;
 };
 
 export const analytics = createAnalytics<Events>({
   endpoint: "https://pulse.widacki.me",
   site: "warcraft",
+  // Error messages may quote save text (malformed or hand-edited saves).
+  errors: { beforeSendError: scrubErrorInfo },
 });
