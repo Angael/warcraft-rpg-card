@@ -65,6 +65,12 @@ export interface PathDecisionRecord {
   notes: string[];
 }
 
+/** Race ability picks made at creation (or later on the sheet), by id. */
+export interface RaceCreationChoices {
+  /** Zandalari "Kraina Bogów" Loa (see domain/character/zandalariLoa.ts). */
+  zandalariLoa?: import("@/domain/character/zandalariLoaIds").ZandalariLoaId;
+}
+
 export interface ClassCreationChoices {
   chosenStat: string;
   chosenAbility: string;

@@ -2,6 +2,7 @@ import {
   getOriginStartingData,
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
+import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import {
   applyPathDecisionSelection,
   buildPathDecisionId,
@@ -43,7 +44,7 @@ import {
   normalizeAndReconcileCharacter,
   parseStoredCharacter,
 } from "../character/persistence";
-import { UNRECOGNISED, toSafeText } from "./analyticsSafe";
+import { toSafeValue } from "./analyticsSafe";
 import { inputsFromV1Character } from "./inputs";
 import { type ShadowMismatch, compareWithLegacy } from "./shadow";
 import {
@@ -77,6 +78,7 @@ const create = ({
   chosenStat = "",
   chosenAbilityId = "",
   advancedChoiceIdx = 0,
+  zandalariLoa = null,
 }: {
   raceId: RaceId;
   originId: OriginId | "";
@@ -85,6 +87,7 @@ const create = ({
   chosenStat?: string;
   chosenAbilityId?: string;
   advancedChoiceIdx?: number;
+  zandalariLoa?: ZandalariLoaId | null;
 }) => {
   const raceBook = getRaceAbilityBook(raceId);
   return normalizeAndReconcileCharacter(
@@ -99,6 +102,7 @@ const create = ({
       chosenStat,
       chosenAbilityId,
       advancedChoiceIdx,
+      zandalariLoa,
       raceData: getRaceStartingData(raceId),
       raceAbilityBook: raceBook,
       originData: originId ? getOriginStartingData(raceId, originId) : null,
@@ -305,6 +309,29 @@ describe("engine shadow mode (#35)", () => {
     expect(result.derived.skills.plywanie.grantedRank).toBe(3);
   });
 
+  it("passes the Zandalari Loa pick to the engine and agrees on its grants", () => {
+    for (const loa of ["gonk", "torga", "rezan", "paku"] as const) {
+      const character = create({
+        raceId: RACE_ID.trolle_zandalari,
+        originId: "",
+        classId: CLASS_ID.druid,
+        pathId: CLASS_PATH_ID.druid_druid_kla,
+        zandalariLoa: loa,
+      });
+      expect(inputsFromV1Character(character).inputs.grantChoices).toEqual({
+        "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa": loa,
+      });
+      const result = compareWithLegacy(character);
+      expect(result.mismatches).toEqual([]);
+      if (loa === "gonk") {
+        expect(result.derived.skills["sztuka-przetrwania"].rank).toBe(1);
+      }
+      if (loa === "torga") {
+        expect(result.derived.skills.koncentracja.rank).toBe(1);
+      }
+    }
+  });
+
   it("reports choices with no pick, and why v1 has none", () => {
     const zandalari = create({
       raceId: RACE_ID.trolle_zandalari,
@@ -315,7 +342,7 @@ describe("engine shadow mode (#35)", () => {
     expect(compareWithLegacy(zandalari).mismatches).toContainEqual({
       area: "pending_choice",
       id: "ability:plemiona_trolli_trolle_zandalari:kraina_bogow/loa",
-      old: "not recorded by v1",
+      old: "empty in v1 save",
       new: "pending",
     });
     const lowca = structuredClone(
@@ -458,30 +485,25 @@ describe("engine shadow reporter", () => {
       level: 10,
       area: "resource_max",
       id: "energy",
-      old: "99",
-      new: "15",
+      old: 99,
+      new: 15,
     });
   });
 
-  it("sends one event for mismatches that read the same once cut", () => {
+  it("drops ids the app does not define and sends one event for them", () => {
     const track = vi.fn();
     const character = structuredClone(load(dalinar));
     const [template] = character.abilities.abilities;
-    // Two unmapped ids that differ only in free text after the prefix.
     character.abilities.abilities.push(
       { ...template, abilityId: "custom:Moja kula", grantedBySourceIds: [] },
       { ...template, abilityId: "custom:Mój topór", grantedBySourceIds: [] },
     );
     createShadowReporter(track).report(character);
-    const idMapEvents = track.mock.calls.filter(
-      ([, event]) => event.area === "id_map" && event.id.includes(UNRECOGNISED),
+    const unknown = track.mock.calls.filter(
+      ([, event]) => event.area === "id_map" && event.id === undefined,
     );
-    expect(idMapEvents).toEqual([
-      [
-        "engine_shadow_mismatch",
-        expect.objectContaining({ id: `${UNRECOGNISED}:${UNRECOGNISED}` }),
-      ],
-    ]);
+    expect(unknown).toHaveLength(1);
+    expect(JSON.stringify(track.mock.calls)).not.toMatch(/Moja|Mój/);
   });
 
   it("caps events per session", () => {
@@ -562,20 +584,9 @@ describe("engine shadow reporter", () => {
     expect(captureError).not.toHaveBeenCalled();
     const sent = JSON.stringify(track.mock.calls);
     for (const secret of secrets) expect(sent).not.toContain(secret);
-    // The known parts around a cut value still say where it came from.
-    const ids = track.mock.calls.map(([, event]) => event.id);
-    expect(ids).toEqual(
-      expect.arrayContaining([
-        `chosenAbility:${UNRECOGNISED}`,
-        `wojownik::talent::15:${UNRECOGNISED}`,
-        `pathDecision:wojownik:${UNRECOGNISED}:${character.pathDecisionHistory[0].level}`,
-        `alchemyQuest:${UNRECOGNISED}`,
-        `originId:${UNRECOGNISED}`,
-      ]),
-    );
     expect(track).toHaveBeenCalledWith(
       "engine_shadow_mismatch",
-      expect.objectContaining({ path: UNRECOGNISED, area: "resource_max" }),
+      expect.objectContaining({ path: undefined, area: "resource_max" }),
     );
   });
 
@@ -594,7 +605,7 @@ describe("engine shadow reporter", () => {
       /Kowalski|Jan|Nowak/,
     );
     expect(context).toMatchObject({
-      class: UNRECOGNISED,
+      class: undefined,
       schema_version: undefined,
       level: undefined,
     });
@@ -684,7 +695,9 @@ describe("shadow analytics gate keeps catalog diagnostics", () => {
         for (const part of skill.grantedBy) values.add(part.sourceId);
       }
     }
-    const cut = [...values].filter((value) => toSafeText(value) !== value);
+    const cut = [...values].filter(
+      (value) => value !== "" && toSafeValue(value) === undefined,
+    );
     expect(cut).toEqual([]);
     expect(values.size).toBeGreaterThan(200);
   });

@@ -32,10 +32,12 @@ import { getMinGrantedSkillRank, parseStoredCharacter } from "./persistence";
  * comment saying why. Paths are dot-separated and removed from the snapshot
  * before comparing. Empty while the old code is the reference.
  */
+// New field (Zandalari Loa pick); none of these saves has one, so it is {}.
+const RACE_CHOICES = "character.raceCreationChoices";
 const INTENDED_DIFFERENCES: Record<string, string[]> = {
-  dalinar: [],
-  sali: [],
-  zhaara: [],
+  dalinar: [RACE_CHOICES],
+  sali: [RACE_CHOICES],
+  zhaara: [RACE_CHOICES],
 };
 
 const SAVES = { dalinar, sali, zhaara } as const;

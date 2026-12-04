@@ -5,13 +5,13 @@
  * A derive() throw goes through captureError (stack, grouping, breadcrumbs).
  * Use in: the lazy store hook (src/store/engineShadow.ts) and tests.
  * Keep out: comparison logic (./shadow.ts). Never send names or free text:
- * every value sent goes through ./analyticsSafe.ts, and an error is sent as
+ * only known ids and plain numbers are sent (./analyticsSafe.ts), and an error is sent as
  * its built-in type and stack frames only (its message may quote save text,
  * and minalytics replays messages in later reports' breadcrumbs).
  */
 import { analytics } from "@/analytics";
 import type { Character } from "@/types/character";
-import { toSafeCount, toSafeText } from "./analyticsSafe";
+import { toKnownId, toSafeCount, toSafeValue } from "./analyticsSafe";
 import { compareWithLegacy } from "./shadow";
 
 /** Hard cap per page session; a broken rule would otherwise send one event per skill. */
@@ -23,8 +23,6 @@ type CaptureError = typeof analytics.captureError;
 export interface ShadowReporter {
   report: (character: Character) => void;
 }
-
-const clip = (value: string) => value.slice(0, 120);
 
 const BUILT_IN_ERRORS: ReadonlySet<string> = new Set([
   "Error",
@@ -73,8 +71,8 @@ export const createShadowReporter = (
       // Optional reads: a broken save must still reach captureError below.
       const context = {
         schema_version: toSafeCount(character.schemaVersion),
-        class: toSafeText(character.classId ?? ""),
-        path: toSafeText(character.pathId ?? ""),
+        class: toKnownId(character.classId),
+        path: toKnownId(character.pathId),
         level: toSafeCount(character.experience?.level),
       };
       let mismatches: ReturnType<typeof compareWithLegacy>["mismatches"];
@@ -93,11 +91,11 @@ export const createShadowReporter = (
         const event = {
           ...context,
           area: mismatch.area,
-          id: clip(toSafeText(mismatch.id)),
-          old: clip(toSafeText(mismatch.old)),
-          new: clip(toSafeText(mismatch.new)),
+          id: toKnownId(mismatch.id),
+          old: toSafeValue(mismatch.old),
+          new: toSafeValue(mismatch.new),
         };
-        // Keyed by what is sent: two raw ids cut to the same text are one event.
+        // Keyed by what is sent: mismatches whose ids were dropped are one event.
         const key = `${event.class}|${event.area}|${event.id}|${event.old}|${event.new}`;
         if (sent.has(key)) continue;
         sent.add(key);

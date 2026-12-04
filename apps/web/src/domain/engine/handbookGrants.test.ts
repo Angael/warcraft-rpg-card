@@ -157,9 +157,10 @@ const allDifferences = (): string[] => {
  */
 const KNOWN_DIFFERENCES = [
   // TODO(v1 drift): "Magia w Żyłach", "Głowa do Magii", "Maczuga od kołyski"
-  // give one level above the class grant (FORMAT.md › Grants). v1 skill grants
-  // only set an absolute rank (UnifiedSkillRankGrant); a "+1 on top" kind would
-  // mean changing the v1 grant engine, so this waits for the new engine.
+  // give one level above the class grant (owner ruling 2026-12-04, see
+  // FORMAT.md › Grants). v1 skill grants only set an absolute rank
+  // (UnifiedSkillRankGrant); a "+1 on top" kind would mean changing the v1
+  // grant engine, so this waits for the new engine.
   "race:wysokie_elfy sm: v1 -, handbook +1",
   "origin:nocne_elfy__wysoko_urodzeni sm: v1 -, handbook +1",
   "origin:nagi__syrena sm: v1 -, handbook +1",

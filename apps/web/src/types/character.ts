@@ -7,6 +7,7 @@ import type {
   ClassCreationChoices,
   PathDecisionRecord,
   PendingPathDecision,
+  RaceCreationChoices,
 } from "@/types/classProgression";
 import {
   type GrantLedger,
@@ -191,6 +192,9 @@ export interface Character {
   // Read-only summary of class picks made during creation
   classCreationChoices: ClassCreationChoices;
 
+  // Race ability picks (e.g. Zandalari Loa); missing in older saves
+  raceCreationChoices: RaceCreationChoices;
+
   // Read-only history of resolved class-path decisions
   pathDecisionHistory: PathDecisionRecord[];
 
@@ -322,6 +326,8 @@ export const createDefaultCharacter = (): Character => ({
   alchemy: createDefaultCharacterAlchemyState(),
 
   isCreated: false,
+
+  raceCreationChoices: {},
 
   classCreationChoices: {
     chosenStat: "",

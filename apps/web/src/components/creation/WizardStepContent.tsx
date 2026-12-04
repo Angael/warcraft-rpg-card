@@ -1,3 +1,4 @@
+import { ZandalariLoaPicker } from "@/components/shared/ZandalariLoaPicker/ZandalariLoaPicker";
 import {
   type RaceAbilityBook,
   type RaceAbilityBookEntry,
@@ -16,6 +17,7 @@ import type {
 } from "@/data/starting/classStartingData";
 import type { RaceEntry } from "@/data/starting/raceStartingData";
 import { statLabel } from "@/domain/character/creation";
+import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import { fuzzyComboboxFilter } from "@/lib/fuzzy";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
@@ -24,6 +26,7 @@ import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
   type ClassPathId,
+  RACE_ID,
 } from "@/types/enums";
 import { Badge, Box, Button, Card, Group, Stack, Text, Tooltip } from "@/ui";
 import { Alert, Radio, Select } from "@mantine/core";
@@ -220,6 +223,8 @@ interface WizardStepContentProps {
   setChosenAbilityId: (value: string) => void;
   advancedChoiceIdx: number;
   setAdvancedChoiceIdx: (value: number) => void;
+  zandalariLoa: ZandalariLoaId | null;
+  setZandalariLoa: (value: ZandalariLoaId) => void;
   includeStarterKit: boolean;
   setIncludeStarterKit: (value: boolean) => void;
   starterKitSelections: StarterKitSelections;
@@ -278,6 +283,8 @@ export const WizardStepContent = memo(function WizardStepContent({
   setChosenAbilityId,
   advancedChoiceIdx,
   setAdvancedChoiceIdx,
+  zandalariLoa,
+  setZandalariLoa,
   includeStarterKit,
   setIncludeStarterKit,
   starterKitSelections,
@@ -347,6 +354,12 @@ export const WizardStepContent = memo(function WizardStepContent({
                 name: a.name,
                 isPassive: a.isPassive,
               }))}
+            />
+          ) : null}
+          {selectedRace === RACE_ID.trolle_zandalari ? (
+            <ZandalariLoaPicker
+              value={zandalariLoa}
+              onChange={setZandalariLoa}
             />
           ) : null}
         </Stack>
