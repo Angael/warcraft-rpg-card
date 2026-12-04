@@ -13,6 +13,10 @@
  * Keep out: calculation. Anything computed from these inputs belongs in derive.ts.
  */
 import { getMinGrantedSkillRank } from "@/domain/character/persistence";
+import {
+  ZANDALARI_LOA_CHOICE_KEY,
+  isZandalariLoaId,
+} from "@/domain/character/zandalariLoaIds";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
@@ -23,6 +27,7 @@ import {
   type ClassId,
   type ClassPathId,
   type OriginId,
+  RACE_ID,
   type RaceId,
   SIZES,
   type Size,
@@ -330,6 +335,10 @@ export const inputsFromV1Character = (character: Character): V1InputsResult => {
     const pick = advancedSkillPick(classId, choices.advancedSkillPackage);
     if (pick) grantChoices[pick.key] = pick.optionId;
     else note("advancedSkillPackage", choices.advancedSkillPackage);
+  }
+  const loa = character.raceCreationChoices?.zandalariLoa;
+  if (raceId === RACE_ID.trolle_zandalari && isZandalariLoaId(loa)) {
+    grantChoices[ZANDALARI_LOA_CHOICE_KEY] = loa;
   }
 
   const pathDecisions: EnginePathDecisionInput[] = [];

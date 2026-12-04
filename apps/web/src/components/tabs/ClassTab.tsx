@@ -1,4 +1,5 @@
 import { TalentsTable } from "@/components/TalentsTable";
+import { ZandalariLoaTile } from "@/components/shared/ZandalariLoaPicker/ZandalariLoaTile";
 import {
   type AbilityPreview,
   BonusSection,
@@ -443,6 +444,8 @@ export function ClassTab() {
           </Tooltip>
         </ChipGroup>
       </header>
+
+      <ZandalariLoaTile />
 
       <UiTile
         title="Statystyki startowe"

@@ -11,6 +11,7 @@
  * Keep out: sending events, UI, and any write back to the character.
  */
 import { getMinGrantedSkillRank } from "@/domain/character/persistence";
+import { ZANDALARI_LOA_CHOICE_KEY } from "@/domain/character/zandalariLoaIds";
 import {
   calculateSkillChance,
   getCharacteristicTotal,
@@ -361,15 +362,18 @@ export const compareWithLegacy = (legacy: Character): ShadowResult => {
 
   // A choice with no pick gives nothing on either side, so every value above
   // can agree while a grant is missing. Report each, with why v1 has no pick:
-  // v1 records only the class advanced skill package. A package v1 has but the
-  // reader could not recognise is already reported above, so not again here.
+  // v1 records the class advanced skill package and the Zandalari Loa. A
+  // package v1 has but the reader could not recognise is already reported
+  // above, so not again here.
   const classEntryId = mapV1Id("classes", legacy.classId);
   const packageUnreadable = unreadable.some(
     (entry) => entry.field === "advancedSkillPackage",
   );
   for (const choice of derived.pendingChoices) {
     const recordedByV1 =
-      classEntryId !== undefined && choice === `${classEntryId}/advanced_skill`;
+      (classEntryId !== undefined &&
+        choice === `${classEntryId}/advanced_skill`) ||
+      choice === ZANDALARI_LOA_CHOICE_KEY;
     if (recordedByV1 && packageUnreadable) continue;
     check(
       "pending_choice",

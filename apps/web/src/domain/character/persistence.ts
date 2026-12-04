@@ -1,4 +1,5 @@
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
+import { isZandalariLoaId } from "@/domain/character/zandalariLoaIds";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import {
   calculateAlchemyPreparationPoints,
@@ -32,7 +33,10 @@ import {
   normalizeCharacterNotes,
   validateCharacter,
 } from "@/types/character";
-import type { PathDecisionRecord } from "@/types/classProgression";
+import type {
+  PathDecisionRecord,
+  RaceCreationChoices,
+} from "@/types/classProgression";
 import { SIZES, type Size, isClassId } from "@/types/enums";
 import {
   type GrantLedger,
@@ -369,6 +373,12 @@ export const applyDerivedFields = (character: Character): Character => {
     advancedSkillPackage: "",
     freePUBasic: 0,
   };
+  const savedLoa = (
+    character.raceCreationChoices as RaceCreationChoices | undefined
+  )?.zandalariLoa;
+  const raceCreationChoices: RaceCreationChoices = isZandalariLoaId(savedLoa)
+    ? { zandalariLoa: savedLoa }
+    : {};
   const pathDecisionHistory = Array.isArray(character.pathDecisionHistory)
     ? character.pathDecisionHistory.map((record) =>
         normalizePathDecisionRecord(record as PathDecisionRecord),
@@ -548,6 +558,7 @@ export const applyDerivedFields = (character: Character): Character => {
       alchemyPreparationPoints: normalizedAlchemyPreparationPoints,
     },
     classCreationChoices,
+    raceCreationChoices,
     talentPointBonuses,
     pathDecisionHistory,
     pendingPathDecisions,

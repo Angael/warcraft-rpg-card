@@ -45,6 +45,10 @@ import {
   parseStoredCharacter,
   serializeCharacterForExport,
 } from "@/domain/character/persistence";
+import {
+  type ZandalariLoaId,
+  setZandalariLoa,
+} from "@/domain/character/zandalariLoa";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
 import {
   calculateCharge,
@@ -180,6 +184,7 @@ interface CharacterState {
     quantity: number,
   ) => { success: boolean; error?: string };
   setAlchemyQuestCompleted: (questId: string, completed: boolean) => void;
+  setZandalariLoa: (loaId: ZandalariLoaId) => void;
   addAlchemyHerbalismPrepSpent: (amount: number) => void;
   setAlchemyHerbalismPrepSpentTotal: (amount: number) => void;
   updateAlchemyPreparationPoints: (points: number) => void;
@@ -524,6 +529,9 @@ export const useCharacterStore = create<CharacterState>()(
           updateCharacter((character) =>
             toggleAlchemyQuestCompletion(character, questId, completed),
           ),
+
+        setZandalariLoa: (loaId: ZandalariLoaId) =>
+          updateCharacter((character) => setZandalariLoa(character, loaId)),
 
         addAlchemyHerbalismPrepSpent: (amount: number) =>
           updateCharacter((character) =>
