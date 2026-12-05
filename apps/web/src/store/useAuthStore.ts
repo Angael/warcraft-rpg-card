@@ -7,6 +7,7 @@ import {
   createDefaultLoadedCharacter,
   loadCharacterFromStorage,
 } from "@/domain/character/persistence";
+import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   fetchCharactersForUser,
@@ -15,9 +16,10 @@ import {
 } from "@/store/cloudCharacterRepository";
 import {
   forgetLastCloudCharacter,
-  readLastCloudCharacterSlug,
+  readLastCloudCharacter,
   setCloudLoadInProgress,
   setCloudUserId,
+  stageCharacterOwner,
 } from "@/store/persistence/characterSync";
 import { create } from "zustand";
 
@@ -26,6 +28,8 @@ export interface AuthUser {
   email: string;
   name: string | null;
   picture: string | null;
+  /** Can open and save every player's characters (`/admin`). */
+  isAdmin?: boolean;
 }
 
 interface AuthState {
@@ -65,6 +69,7 @@ export const useAuthStore = create<AuthState>(() => ({
 /** Sole place that switches the signed-in user and the character source with it. */
 function applyUser(user: AuthUser | null) {
   setCloudUserId(user?.id ?? null);
+  useCharacterOwnerStore.setState({ owner: null });
   if (!user) {
     useCloudCharacterListStore.getState().clearCharacters();
     useCharacterStore.setState({ character: loadCharacterFromStorage() });
@@ -99,15 +104,18 @@ void resolveSession();
 
 /** Reopen the cloud character the user had open before a refresh; forget it if it can't be loaded. */
 async function restoreLastCloudCharacter(userId: string): Promise<void> {
-  const slug = readLastCloudCharacterSlug(userId);
-  if (!slug) return;
+  const last = readLastCloudCharacter(userId);
+  if (!last) return;
+  const { slug, owner } = last;
   setCloudLoadInProgress(true);
   try {
-    const raw = await loadCharacter(slug);
+    const raw = await loadCharacter(slug, owner?.id);
     if (useAuthStore.getState().user?.id !== userId) return;
+    if (raw !== null) stageCharacterOwner(owner);
     const ok =
       raw !== null &&
       useCharacterStore.getState().importJSON(JSON.stringify(raw)).success;
+    stageCharacterOwner(null);
     if (!ok) forgetLastCloudCharacter();
   } catch {
     forgetLastCloudCharacter();

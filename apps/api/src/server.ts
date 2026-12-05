@@ -16,6 +16,7 @@ const app = createApp({
   verifyGoogleToken: googleVerifier(clientId),
   secureCookies: process.env.NODE_ENV === "production",
   publicUrl: process.env.PUBLIC_URL || undefined,
+  adminEmails: (process.env.ADMIN_EMAILS ?? "").split(",").filter(Boolean),
   staticDir: process.env.STATIC_DIR || undefined,
 });
 

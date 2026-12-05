@@ -1,7 +1,7 @@
 /**
  * Why: app root: Mantine theme, router and the page frame. Routes: `/` character list + handbook entry,
  * sheet tabs (/info, /battle, /stats, /class, /equipment, /abilities, /alchemy, legacy /skills), `/create`
- * wizard, `/wiki/*` handbook (lazy chunk). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
+ * wizard, `/wiki/*` handbook (lazy chunk), `/admin` every player's characters (admins only, lazy). The top bar and quick find (Ctrl/Cmd+K) are mounted once for
  * every route so they never remount between sections.
  * Keep out: per-page logic (SheetView, HomePage, wiki pages).
  */
@@ -10,6 +10,7 @@ import "@mantine/notifications/styles.layer.css";
 import { FloatingHelpers } from "@/components/FloatingHelpers";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
+import { OwnerBanner } from "@/components/shell/OwnerBanner";
 import { SHEET_PATHS } from "@/components/shell/sheetPaths";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { HomePage } from "@/pages/HomePage";
@@ -52,6 +53,9 @@ if (typeof window !== "undefined") {
     loadWikiRoutes().catch(() => {});
   });
 }
+const AdminPage = lazy(() =>
+  import("@/pages/admin/AdminPage").then((m) => ({ default: m.AdminPage })),
+);
 const CharacterCreationWizard = lazy(() =>
   import("@/components/CharacterCreationWizard").then((m) => ({
     default: m.CharacterCreationWizard,
@@ -74,6 +78,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/abilities": "Zdolności",
   "/alchemy": "Alchemia",
   "/create": "Kreator postaci",
+  "/admin": "Panel admina",
 };
 
 function AppFrame() {
@@ -92,6 +97,7 @@ function AppFrame() {
     >
       <div className={classes.rootShell}>
         <AppTopBar />
+        <OwnerBanner />
         <Routes>
           <Route path="/" element={<HomePage />} />
           {SHEET_PATHS.map((path) => (
@@ -133,6 +139,14 @@ function AppFrame() {
                   <WikiRoutes />
                 </Suspense>
               </main>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <Suspense fallback={<EmberwakeLoader label="Wczytywanie…" />}>
+                <AdminPage />
+              </Suspense>
             }
           />
           <Route path="*" element={<Navigate to="/" replace />} />

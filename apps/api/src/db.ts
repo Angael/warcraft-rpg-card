@@ -67,6 +67,23 @@ export function openDb(path: string) {
   >(
     "SELECT slug, data, saved_at FROM characters WHERE user_id = ? ORDER BY saved_at DESC",
   );
+  const listAllStmt = db.query<
+    {
+      slug: string;
+      data: string;
+      saved_at: string;
+      user_id: number;
+      email: string;
+      user_name: string | null;
+    },
+    []
+  >(`
+    SELECT c.slug, c.data, c.saved_at, u.id AS user_id, u.email, u.name AS user_name
+    FROM characters c JOIN users u ON u.id = c.user_id
+    ORDER BY c.saved_at DESC`);
+  const userByIdStmt = db.query<UserRow, [number]>(
+    "SELECT id, email, google_sub, name, picture FROM users WHERE id = ?",
+  );
   const getStmt = db.query<{ data: string }, [number, string]>(
     "SELECT data FROM characters WHERE user_id = ? AND slug = ?",
   );
@@ -98,6 +115,10 @@ export function openDb(path: string) {
         u.picture ?? null,
       ) as UserRow,
     listCharacters: (userId: number) => listStmt.all(userId),
+    /** Every user's characters with their owner, newest first (admin view). */
+    listAllCharacters: () => listAllStmt.all(),
+    userById: (userId: number): UserRow | null =>
+      userByIdStmt.get(userId) ?? null,
     getCharacter: (userId: number, slug: string): string | null =>
       getStmt.get(userId, slug)?.data ?? null,
     putCharacter: (
