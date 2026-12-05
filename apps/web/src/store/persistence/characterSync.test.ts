@@ -1,11 +1,16 @@
 /**
+ * Regression tests for cloud autosave through the character store.
  * A v1 cloud save migrated on open is written back as v2 once the load ends
  * (#35), so the next open reads v2 instead of migrating, reporting and
  * tracking the same save again. A v2 save opened from the cloud is not
  * rewritten.
  */
 import dalinar from "@/domain/save/__fixtures__/v1-exports/dalinar.json";
-import { toPersistedCharacter } from "@/domain/save/persist";
+import sali from "@/domain/save/__fixtures__/v2-saves/sali.json";
+import {
+  parseStoredCharacter,
+  toPersistedCharacter,
+} from "@/domain/save/persist";
 import { useCharacterStore } from "@/store/characterStore";
 import { saveCharacter } from "@/store/cloudCharacterRepository";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -71,4 +76,34 @@ describe("cloud load write-back (#35)", () => {
     setCloudLoadInProgress(false);
     expect(saveMock).not.toHaveBeenCalled();
   });
+});
+
+it("autosaves a note on a path-modified ability through the character store", async () => {
+  vi.useFakeTimers();
+  setCloudUserId("user-1");
+  saveMock.mockClear();
+  try {
+    expect(openFromCloud(sali).success).toBe(true);
+    const abilityId = "school:dzikosc:forma_kota";
+    const note = "Dostaje też odporność na poison";
+    const { character, setAbilityNote } = useCharacterStore.getState();
+    const index = character.abilities.abilities.findIndex(
+      (ability) => ability.abilityId === abilityId,
+    );
+    expect(index).toBeGreaterThanOrEqual(0);
+
+    setAbilityNote(index, abilityId, note);
+    await vi.runAllTimersAsync();
+
+    expect(saveMock).toHaveBeenCalledTimes(1);
+    const reloaded = parseStoredCharacter(saveMock.mock.calls[0]?.[1]);
+    expect(
+      reloaded?.abilities.abilities.find(
+        (ability) => ability.abilityId === abilityId,
+      )?.helperNote,
+    ).toBe(note);
+  } finally {
+    vi.useRealTimers();
+    setCloudUserId(null);
+  }
 });

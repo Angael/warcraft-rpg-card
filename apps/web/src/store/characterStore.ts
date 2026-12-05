@@ -229,8 +229,11 @@ export const useCharacterStore = create<CharacterState>()(
         transform: (character: Character) => Character,
       ) =>
         set((state) => {
-          const changed = transform(state.character);
-          if (changed === state.character) return;
+          // Mutations return a new character, and the save round trip cannot
+          // structured-clone nested Immer drafts.
+          const character = get().character;
+          const changed = transform(character);
+          if (changed === character) return;
           const nextCharacter = refreshDerivedFields(changed);
           queueCharacterSync(nextCharacter);
           state.character = nextCharacter;
