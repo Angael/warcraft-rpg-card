@@ -175,3 +175,20 @@
     transform: none;
   }
 }
+
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.adminLink:hover {
+  color: var(--text);
+  background: var(--bg-inset);
+}

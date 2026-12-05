@@ -1,6 +1,6 @@
 /**
  * Why: the HTTP surface for Google sign-in, cookie sessions, per-user character CRUD,
- * and (in production) the built SPA with an index.html fallback.
+ * admin access to every user's characters (emails listed in ADMIN_EMAILS), and (in production) the built SPA with an index.html fallback.
  * Use in: src/server.ts (real server) and tests (app.request with an in-memory DB and fake verifier).
  * Keep out: SQL (src/db.ts) and token crypto (src/google.ts).
  */
@@ -41,6 +41,8 @@ export interface AppOptions {
   secureCookies: boolean;
   /** Public origin (https://host); derived from forwarded headers when unset. */
   publicUrl?: string;
+  /** Lowercased emails allowed to read and save every user's characters (`/api/admin/*`). */
+  adminEmails?: readonly string[];
   /** Built SPA directory to serve; unset in dev (Vite serves the app and proxies /api). */
   staticDir?: string;
 }
@@ -52,6 +54,56 @@ const publicUser = (u: UserRow) => ({
   picture: u.picture,
 });
 
+/** Listing row of a stored envelope: the fields the character pickers show. */
+const characterMeta = (row: {
+  slug: string;
+  data: string;
+  saved_at: string;
+}) => {
+  const env = JSON.parse(row.data) as {
+    character?: Record<string, unknown>;
+    meta?: Record<string, unknown>;
+  };
+  const ch = env.character ?? {};
+  return {
+    slug: row.slug,
+    name: typeof ch.name === "string" && ch.name ? ch.name : row.slug,
+    savedAt: envelopeSavedAt(env) ?? row.saved_at,
+    raceId: ch.raceId,
+    classId: ch.classId,
+    characterImageUrl: ch.characterImageUrl,
+  };
+};
+
+type EnvelopeCheck =
+  | { ok: true; text: string; savedAt: string }
+  | { ok: false; status: 400 | 413; error: string };
+
+/** Validate a PUT body (slug + envelope JSON) before it is stored. */
+const checkEnvelope = (slug: string, text: string): EnvelopeCheck => {
+  if (!SLUG_RE.test(slug)) return { ok: false, status: 400, error: "bad slug" };
+  if (text.length > MAX_ENVELOPE_BYTES)
+    return { ok: false, status: 413, error: "too large" };
+  let envelope: unknown;
+  try {
+    envelope = JSON.parse(text);
+  } catch {
+    return { ok: false, status: 400, error: "invalid json" };
+  }
+  if (!envelope || typeof envelope !== "object" || !("character" in envelope)) {
+    return {
+      ok: false,
+      status: 400,
+      error: "envelope must contain character",
+    };
+  }
+  return {
+    ok: true,
+    text,
+    savedAt: envelopeSavedAt(envelope) ?? new Date().toISOString(),
+  };
+};
+
 /** Only same-origin absolute paths, so the state can't redirect elsewhere. */
 const safeReturnPath = (value: string | undefined) =>
   value?.startsWith("/") && !value.startsWith("//") && !/[\\\t\r\n]/.test(value)
@@ -61,6 +113,10 @@ const safeReturnPath = (value: string | undefined) =>
 export function createApp(opts: AppOptions) {
   const { db } = opts;
   const app = new Hono<{ Variables: { user: UserRow } }>();
+  const adminEmails = new Set(
+    (opts.adminEmails ?? []).map((e) => e.trim().toLowerCase()),
+  );
+  const isAdmin = (u: UserRow) => adminEmails.has(u.email.toLowerCase());
 
   const origin = (c: Context) => {
     if (opts.publicUrl) return opts.publicUrl.replace(/\/$/, "");
@@ -136,7 +192,9 @@ export function createApp(opts: AppOptions) {
   app.get("/api/auth/me", (c) => {
     const sid = getCookie(c, COOKIE);
     const user = sid ? db.sessionUser(sid) : null;
-    return c.json({ user: user ? publicUser(user) : null });
+    return c.json({
+      user: user ? { ...publicUser(user), isAdmin: isAdmin(user) } : null,
+    });
   });
 
   app.use("/api/characters/*", async (c, next) => {
@@ -149,23 +207,7 @@ export function createApp(opts: AppOptions) {
 
   app.get("/api/characters", (c) => {
     const rows = db.listCharacters(c.get("user").id);
-    return c.json(
-      rows.map((row) => {
-        const env = JSON.parse(row.data) as {
-          character?: Record<string, unknown>;
-          meta?: Record<string, unknown>;
-        };
-        const ch = env.character ?? {};
-        return {
-          slug: row.slug,
-          name: typeof ch.name === "string" && ch.name ? ch.name : row.slug,
-          savedAt: envelopeSavedAt(env) ?? row.saved_at,
-          raceId: ch.raceId,
-          classId: ch.classId,
-          characterImageUrl: ch.characterImageUrl,
-        };
-      }),
-    );
+    return c.json(rows.map(characterMeta));
   });
 
   app.get("/api/characters/:slug", (c) => {
@@ -176,34 +218,59 @@ export function createApp(opts: AppOptions) {
 
   app.put("/api/characters/:slug", async (c) => {
     const slug = c.req.param("slug");
-    if (!SLUG_RE.test(slug)) return c.json({ error: "bad slug" }, 400);
-    const text = await c.req.text();
-    if (text.length > MAX_ENVELOPE_BYTES)
-      return c.json({ error: "too large" }, 413);
-    let envelope: unknown;
-    try {
-      envelope = JSON.parse(text);
-    } catch {
-      return c.json({ error: "invalid json" }, 400);
-    }
-    if (
-      !envelope ||
-      typeof envelope !== "object" ||
-      !("character" in envelope)
-    ) {
-      return c.json({ error: "envelope must contain character" }, 400);
-    }
-    db.putCharacter(
-      c.get("user").id,
-      slug,
-      text,
-      envelopeSavedAt(envelope) ?? new Date().toISOString(),
-    );
+    const check = checkEnvelope(slug, await c.req.text());
+    if (!check.ok) return c.json({ error: check.error }, check.status);
+    db.putCharacter(c.get("user").id, slug, check.text, check.savedAt);
     return c.body(null, 204);
   });
 
   app.delete("/api/characters/:slug", (c) => {
     db.deleteCharacter(c.get("user").id, c.req.param("slug"));
+    return c.body(null, 204);
+  });
+
+  // Admin: open and save any user's character (to check other players' sheets still work).
+  app.use("/api/admin/*", async (c, next) => {
+    const sid = getCookie(c, COOKIE);
+    const user = sid ? db.sessionUser(sid) : null;
+    if (!user) return c.json({ error: "unauthorized" }, 401);
+    if (!isAdmin(user)) return c.json({ error: "forbidden" }, 403);
+    c.set("user", user);
+    await next();
+  });
+
+  app.get("/api/admin/characters", (c) =>
+    c.json(
+      db.listAllCharacters().map((row) => ({
+        ...characterMeta(row),
+        owner: {
+          id: String(row.user_id),
+          email: row.email,
+          name: row.user_name,
+        },
+      })),
+    ),
+  );
+
+  const ownerId = (c: Context) => {
+    const id = Number(c.req.param("userId"));
+    return Number.isInteger(id) && db.userById(id) ? id : null;
+  };
+
+  app.get("/api/admin/users/:userId/characters/:slug", (c) => {
+    const id = ownerId(c);
+    const data = id === null ? null : db.getCharacter(id, c.req.param("slug"));
+    if (data === null) return c.json({ error: "not found" }, 404);
+    return c.body(data, 200, { "Content-Type": "application/json" });
+  });
+
+  app.put("/api/admin/users/:userId/characters/:slug", async (c) => {
+    const id = ownerId(c);
+    if (id === null) return c.json({ error: "user not found" }, 404);
+    const slug = c.req.param("slug");
+    const check = checkEnvelope(slug, await c.req.text());
+    if (!check.ok) return c.json({ error: check.error }, check.status);
+    db.putCharacter(id, slug, check.text, check.savedAt);
     return c.body(null, 204);
   });
 

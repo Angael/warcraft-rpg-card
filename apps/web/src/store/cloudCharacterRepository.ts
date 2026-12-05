@@ -1,5 +1,6 @@
 /**
  * Why: talk to our API (`/api/characters`) for the signed-in user's cloud saves and cache the listing.
+ * Admins also list, load and save other players' characters through `/api/admin/*` (pass an owner id).
  * Use in: auth store, autosave (persistence/characterSync) and the character pickers.
  * Keep out: auth/session handling (useAuthStore) and the envelope format (domain/character/persistence).
  */
@@ -46,7 +47,25 @@ export const useCloudCharacterListStore = create<CloudCharacterListState>(
   }),
 );
 
-const charUrl = (slug: string) => `/api/characters/${encodeURIComponent(slug)}`;
+/** Own save URL, or the admin URL of another player's save when `ownerId` is given. */
+const charUrl = (slug: string, ownerId?: string | null) =>
+  ownerId
+    ? `/api/admin/users/${encodeURIComponent(ownerId)}/characters/${encodeURIComponent(slug)}`
+    : `/api/characters/${encodeURIComponent(slug)}`;
+
+/** A character in the admin listing: any player's save plus who owns it. */
+export interface AdminCharacterMeta extends CharacterMeta {
+  owner: { id: string; email: string; name: string | null };
+}
+
+/** Admin only: every player's characters, newest first. Throws on failure. */
+export const fetchAllCharactersAsAdmin = async (): Promise<
+  AdminCharacterMeta[]
+> => {
+  const res = await fetch("/api/admin/characters", { credentials: "include" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return (await res.json()) as AdminCharacterMeta[];
+};
 
 /** List the signed-in user's characters (metadata), newest first, and cache them for `userId`. */
 export const fetchCharactersForUser = async (
@@ -70,23 +89,25 @@ export const fetchCharactersForUser = async (
   }
 };
 
-/** Load a single character envelope by slug; null when missing. Throws on network failure. */
+/** Load a single character envelope by slug (another player's with `ownerId`, admin only); null when missing. Throws on network failure. */
 export const loadCharacter = async (
   slug: string,
+  ownerId?: string | null,
 ): Promise<Record<string, unknown> | null> => {
-  const res = await fetch(charUrl(slug), { credentials: "include" });
+  const res = await fetch(charUrl(slug, ownerId), { credentials: "include" });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return (await res.json()) as Record<string, unknown>;
 };
 
-/** Save a character envelope under the signed-in user's `slug`. */
+/** Save a character envelope under `slug` in the signed-in user's account, or in `ownerId`'s (admin only). */
 export const saveCharacter = async (
   slug: string,
   envelope: Record<string, unknown>,
+  ownerId?: string | null,
 ): Promise<boolean> => {
   try {
-    const res = await fetch(charUrl(slug), {
+    const res = await fetch(charUrl(slug, ownerId), {
       method: "PUT",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
