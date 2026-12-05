@@ -5,31 +5,23 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import {
-  Badge,
-  Box,
   Button,
   Group,
   IconButton,
+  NudgeSlider,
   Stack,
   Text,
   type Tone,
   Tooltip,
 } from "@/ui";
-import {
-  Grid,
-  Modal,
-  NumberInput,
-  Slider,
-  Switch,
-  TextInput,
-} from "@mantine/core";
+import { Grid, Modal, NumberInput, Switch, TextInput } from "@mantine/core";
 import { Pencil, RotateCcw } from "lucide-react";
 import { memo, useState } from "react";
 import classes from "./SidebarResourcesPanel.module.css";
 
 interface SidebarResourceSliderProps {
   label: string;
-  tooltip: string;
+  tooltip?: string;
   value: number;
   max: number;
   tone: Tone;
@@ -44,37 +36,34 @@ function SidebarResourceSlider({
   tone,
   onChange,
 }: SidebarResourceSliderProps) {
-  const safeMax = Math.max(1, Math.floor(max));
-  const safeValue = Math.min(Math.max(0, Math.floor(value)), safeMax);
-
+  const heading = (
+    <Text
+      size="xs"
+      weight="bold"
+      uppercase
+      color="muted"
+      style={tooltip ? { cursor: "help" } : undefined}
+    >
+      {label}
+    </Text>
+  );
   return (
-    <Box>
-      <Group style={{ marginBottom: 6 }} justify="space-between">
-        <Tooltip label={tooltip} width={460}>
-          <Text
-            size="xs"
-            weight="bold"
-            uppercase
-            color="muted"
-            style={{ cursor: "help" }}
-          >
-            {label}
-          </Text>
-        </Tooltip>
-        <Badge variant="light" tone={tone} size="sm">
-          {safeValue}/{safeMax}
-        </Badge>
-      </Group>
-      <Slider
-        size="sm"
-        color={`var(--tone-${tone})`}
-        min={0}
-        max={safeMax}
-        value={safeValue}
-        onChange={onChange}
-        label={(nextValue) => `${nextValue}`}
-      />
-    </Box>
+    <NudgeSlider
+      name={label}
+      label={
+        tooltip ? (
+          <Tooltip label={tooltip} width={460}>
+            {heading}
+          </Tooltip>
+        ) : (
+          heading
+        )
+      }
+      value={value}
+      max={max}
+      tone={tone}
+      onChange={onChange}
+    />
   );
 }
 
@@ -321,29 +310,13 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
         />
 
         {otherConfigured ? (
-          <Box>
-            <Group style={{ marginBottom: 6 }} justify="space-between">
-              <Text size="xs" weight="bold" uppercase color="muted">
-                {other.name}
-              </Text>
-              <Badge variant="light" tone="magic" size="sm">
-                {Math.max(0, Math.floor(other.current))}/
-                {Math.max(1, Math.floor(other.max))}
-              </Badge>
-            </Group>
-            <Slider
-              size="sm"
-              color="var(--tone-magic)"
-              min={0}
-              max={Math.max(1, Math.floor(other.max))}
-              value={Math.min(
-                Math.max(0, Math.floor(other.current)),
-                Math.max(1, Math.floor(other.max)),
-              )}
-              onChange={(value) => updateOtherResource({ current: value })}
-              label={(nextValue) => `${nextValue}`}
-            />
-          </Box>
+          <SidebarResourceSlider
+            label={other.name}
+            value={other.current}
+            max={other.max}
+            tone="magic"
+            onChange={(value) => updateOtherResource({ current: value })}
+          />
         ) : null}
 
         <Grid gutter="xs" className={classes.pointsGrid}>
