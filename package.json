@@ -6,6 +6,7 @@
   "packageManager": "pnpm@10.33.2",
   "scripts": {
     "dev": "pnpm --filter @wrpg/web dev",
+    "dev:api": "pnpm --filter @wrpg/api dev",
     "build": "pnpm --filter @wrpg/web build",
     "preview": "pnpm --filter @wrpg/web preview",
     "storybook": "pnpm --filter @wrpg/storybook dev",

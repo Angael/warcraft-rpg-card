@@ -11,7 +11,7 @@
  * - `abilityOrder` keeps the full list order (saved + granted abilities), so
  *   lists read the same before and after a save round trip or migration.
  * save → hydrate → save is idempotent (saveV2.test.ts).
- * Use in: persistence (localStorage, Firestore, JSON export) and the store,
+ * Use in: persistence (localStorage, cloud, JSON export) and the store,
  * which re-hydrates after every change (`refreshDerivedFields`).
  * Keep out: the v1 migration (./migrateV1.ts) and storage access.
  */

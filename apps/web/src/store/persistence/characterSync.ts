@@ -11,7 +11,7 @@
  * `staleTabWrite`, keeping the replaced v2 save in `migration.replacedV2`.
  * The old tab can overwrite, but never silently, and the v2 data stays
  * recoverable. `meta.savedAt` orders the writes.
- * Keep out: Firestore query details and character mutation logic.
+ * Keep out: HTTP details (cloudCharacterRepository) and character mutation logic.
  */
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
@@ -24,11 +24,7 @@ import {
   toPersistedCharacter,
   writeCloudMirror,
 } from "@/domain/save/persist";
-import { auth, isFirebaseConfigured } from "@/lib/firebase";
-import {
-  nameToSlug,
-  saveCharacter,
-} from "@/store/firestoreCharacterRepository";
+import { nameToSlug, saveCharacter } from "@/store/cloudCharacterRepository";
 import { setUiSaveStatus } from "@/store/uiStore";
 import type { Character } from "@/types/character";
 import { notifications } from "@mantine/notifications";
@@ -38,16 +34,22 @@ import type { PersistStorage, StorageValue } from "zustand/middleware";
 const IS_DEV_MODE = import.meta.env.DEV;
 
 /**
- * Prevent cloud autosave from overwriting a character while a Firestore load
+ * Prevent cloud autosave from overwriting a character while a cloud load
  * is still in flight.
  */
-let firestoreLoadInProgress = false;
+let cloudLoadInProgress = false;
 
-const shouldUseLocalStorage = (): boolean =>
-  !(isFirebaseConfigured && Boolean(auth?.currentUser?.uid));
+/** Id of the signed-in user (set by useAuthStore before it swaps the character); null = local saves. */
+let cloudUserId: string | null = null;
 
-export const setFirestoreLoadInProgress = (value: boolean) => {
-  firestoreLoadInProgress = value;
+export const setCloudUserId = (userId: string | null) => {
+  cloudUserId = userId;
+};
+
+const shouldUseLocalStorage = (): boolean => cloudUserId === null;
+
+export const setCloudLoadInProgress = (value: boolean) => {
+  cloudLoadInProgress = value;
 };
 
 const saveToStorage = (character: Character) => {
@@ -72,8 +74,8 @@ const LAST_CLOUD_CHARACTER_KEY = "wow-rpg-last-cloud-character";
 
 /** Remember (or forget, for an uncreated character) which cloud character the signed-in user has open. */
 const trackActiveCloudCharacter = (character: Character) => {
-  const uid = auth?.currentUser?.uid;
-  if (!isFirebaseConfigured || !uid) return;
+  const uid = cloudUserId;
+  if (!uid) return;
   try {
     if (character.isCreated) {
       const slug = nameToSlug(character.name || "unnamed");
@@ -111,60 +113,53 @@ export const forgetLastCloudCharacter = () => {
   }
 };
 
-const saveToFirestore = (character: Character): void => {
-  if (!isFirebaseConfigured) return;
-  const uid = auth?.currentUser?.uid;
-  if (!uid) return;
+const saveToCloud = (character: Character): void => {
+  const userId = cloudUserId;
+  if (!userId) return;
   trackActiveCloudCharacter(character);
-  if (firestoreLoadInProgress) return;
+  if (cloudLoadInProgress) return;
   const slug = nameToSlug(character.name || "unnamed");
   const envelope = toPersistedCharacter(character);
-  void saveCharacter(
-    uid,
-    slug,
-    envelope as unknown as Record<string, unknown>,
-  ).then((ok) => {
-    if (ok) {
-      writeCloudMirror(uid, slug, envelope);
-      settleSaveStatus();
-      return;
-    }
+  void saveCharacter(slug, envelope as unknown as Record<string, unknown>).then(
+    (ok) => {
+      if (ok) {
+        writeCloudMirror(userId, slug, envelope);
+        settleSaveStatus();
+        return;
+      }
 
-    setUiSaveStatus("idle");
-    notifications.show({
-      color: "red",
-      title: "Błąd zapisu w chmurze",
-      message: "Nie udało się zapisać postaci w chmurze. Sprawdź połączenie.",
-      autoClose: 5000,
-    });
-  });
+      setUiSaveStatus("idle");
+      notifications.show({
+        color: "red",
+        title: "Błąd zapisu w chmurze",
+        message: "Nie udało się zapisać postaci w chmurze. Sprawdź połączenie.",
+        autoClose: 5000,
+      });
+    },
+  );
 };
 
-const debouncedSaveToFirestore = debounce((character: Character) => {
-  saveToFirestore(character);
+const debouncedSaveToCloud = debounce((character: Character) => {
+  saveToCloud(character);
 }, 6_000);
 
 export const queueCharacterSync = (character: Character) => {
   setUiSaveStatus("saving");
-  if (
-    !isFirebaseConfigured ||
-    !auth?.currentUser?.uid ||
-    firestoreLoadInProgress
-  ) {
+  if (!cloudUserId || cloudLoadInProgress) {
     settleSaveStatus();
     return;
   }
-  debouncedSaveToFirestore(character);
+  debouncedSaveToCloud(character);
 };
 
 export const syncCharacterImmediately = (
   character: Character,
-  options?: { syncFirestore?: boolean },
+  options?: { syncCloud?: boolean },
 ) => {
   setUiSaveStatus("saving");
   trackActiveCloudCharacter(character);
-  if (options?.syncFirestore) {
-    saveToFirestore(character);
+  if (options?.syncCloud) {
+    saveToCloud(character);
     return;
   }
   settleSaveStatus();

@@ -1,97 +1,121 @@
 /**
- * Why: keep auth state, cloud character metadata, and active in-memory character in sync.
+ * Why: keep auth state (our API's cookie session; Google sign-in is a full-page redirect through /api/auth/google/start), cloud character metadata, and the active in-memory character in sync.
  * Use in: auth lifecycle events where signing in should ignore local saves and signing out can restore them.
- * Keep out: Firestore document loading and character mutation helpers.
+ * Keep out: character HTTP calls (cloudCharacterRepository).
  */
 import {
   createDefaultLoadedCharacter,
   loadCharacterFromStorage,
 } from "@/domain/save/persist";
-import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   fetchCharactersForUser,
   loadCharacter,
-  useFirestoreCharacterListStore,
-} from "@/store/firestoreCharacterRepository";
+  useCloudCharacterListStore,
+} from "@/store/cloudCharacterRepository";
 import {
   cloudMirrorFor,
   forgetLastCloudCharacter,
   readLastCloudCharacterSlug,
-  setFirestoreLoadInProgress,
+  setCloudLoadInProgress,
+  setCloudUserId,
 } from "@/store/persistence/characterSync";
-import {
-  type User,
-  signOut as firebaseSignOut,
-  onAuthStateChanged,
-  signInWithPopup,
-} from "firebase/auth";
 import { create } from "zustand";
 
+export interface AuthUser {
+  id: string;
+  email: string;
+  name: string | null;
+  picture: string | null;
+}
+
 interface AuthState {
-  user: User | null;
+  user: AuthUser | null;
   /**
    * True while the initial auth state is being resolved, and after sign-in while the last opened cloud
    * character is being restored (so sheet routes wait instead of bouncing to the wizard).
    */
   isAuthLoading: boolean;
+  /** The API answered: cloud saves and sign-in are available. False offline / without a backend. */
+  cloudEnabled: boolean;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 
 export const useAuthStore = create<AuthState>(() => ({
   user: null,
-  isAuthLoading: isFirebaseConfigured,
+  isAuthLoading: true,
+  cloudEnabled: false,
   signInWithGoogle: async () => {
-    if (!auth || !googleProvider) return;
-    await signInWithPopup(auth, googleProvider);
+    // The page leaves for Google and comes back signed in; local state is already in localStorage.
+    const back = location.pathname + location.search;
+    location.assign(
+      `/api/auth/google/start?return=${encodeURIComponent(back)}`,
+    );
   },
   signOut: async () => {
-    if (!auth) return;
     forgetLastCloudCharacter();
-    await firebaseSignOut(auth);
-    useFirestoreCharacterListStore.getState().clearCharacters();
+    await fetch("/api/auth/logout", {
+      method: "POST",
+      credentials: "include",
+    }).catch(() => {});
+    applyUser(null);
   },
 }));
 
-// Subscribe to Firebase auth state and keep the store in sync.
-if (auth) {
-  onAuthStateChanged(auth, (user) => {
-    if (!user) {
-      useFirestoreCharacterListStore.getState().clearCharacters();
-      useCharacterStore.setState({ character: loadCharacterFromStorage() });
-      useAuthStore.setState({ user, isAuthLoading: false });
-      return;
+/** Sole place that switches the signed-in user and the character source with it. */
+function applyUser(user: AuthUser | null) {
+  setCloudUserId(user?.id ?? null);
+  if (!user) {
+    useCloudCharacterListStore.getState().clearCharacters();
+    useCharacterStore.setState({ character: loadCharacterFromStorage() });
+    useAuthStore.setState({ user: null, isAuthLoading: false });
+    return;
+  }
+  useCharacterStore.setState({ character: createDefaultLoadedCharacter() });
+  useAuthStore.setState({ user, isAuthLoading: true });
+  void fetchCharactersForUser(user.id);
+  void restoreLastCloudCharacter(user.id).finally(() => {
+    if (useAuthStore.getState().user?.id === user.id) {
+      useAuthStore.setState({ isAuthLoading: false });
     }
-    useCharacterStore.setState({ character: createDefaultLoadedCharacter() });
-    useAuthStore.setState({ user, isAuthLoading: true });
-    void fetchCharactersForUser(user.uid);
-    void restoreLastCloudCharacter(user.uid).finally(() => {
-      if (useAuthStore.getState().user?.uid === user.uid) {
-        useAuthStore.setState({ isAuthLoading: false });
-      }
-    });
   });
 }
 
-/** Reopen the cloud character the user had open before a refresh; forget it if it can't be loaded. */
-async function restoreLastCloudCharacter(uid: string): Promise<void> {
-  const slug = readLastCloudCharacterSlug(uid);
-  if (!slug) return;
-  setFirestoreLoadInProgress(true);
+async function resolveSession(): Promise<void> {
   try {
-    const raw = await loadCharacter(uid, slug);
-    if (auth?.currentUser?.uid !== uid) return;
+    const res = await fetch("/api/auth/me", { credentials: "include" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { user } = (await res.json()) as { user: AuthUser | null };
+    useAuthStore.setState({ cloudEnabled: true });
+    if (user) applyUser(user);
+    else useAuthStore.setState({ isAuthLoading: false });
+  } catch {
+    // No API (offline, static preview): behave as signed out without cloud features; local saves keep working.
+    useAuthStore.setState({ isAuthLoading: false, cloudEnabled: false });
+  }
+}
+
+void resolveSession();
+
+/** Reopen the cloud character the user had open before a refresh; forget it if it can't be loaded. */
+async function restoreLastCloudCharacter(userId: string): Promise<void> {
+  const slug = readLastCloudCharacterSlug(userId);
+  if (!slug) return;
+  setCloudLoadInProgress(true);
+  try {
+    const raw = await loadCharacter(slug);
+    if (useAuthStore.getState().user?.id !== userId) return;
     const ok =
       raw !== null &&
       useCharacterStore.getState().importJSON(JSON.stringify(raw), {
         source: "cloud",
-        mirror: cloudMirrorFor(uid, slug),
+        mirror: cloudMirrorFor(userId, slug),
       }).success;
     if (!ok) forgetLastCloudCharacter();
   } catch {
     forgetLastCloudCharacter();
   } finally {
-    setFirestoreLoadInProgress(false);
+    setCloudLoadInProgress(false);
   }
 }

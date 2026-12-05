@@ -7,7 +7,6 @@
  */
 import { analytics } from "@/analytics";
 import { useResetCharacter } from "@/components/shell/ResetCharacterModal";
-import { isFirebaseConfigured } from "@/lib/firebase";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -15,10 +14,12 @@ import {
   deleteCharacter,
   loadCharacter,
   nameToSlug,
-  useFirestoreCharacterListStore,
-} from "@/store/firestoreCharacterRepository";
-import { cloudMirrorFor } from "@/store/persistence/characterSync";
-import { setFirestoreLoadInProgress } from "@/store/persistence/characterSync";
+  useCloudCharacterListStore,
+} from "@/store/cloudCharacterRepository";
+import {
+  cloudMirrorFor,
+  setCloudLoadInProgress,
+} from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
   Button,
@@ -67,12 +68,11 @@ export function CharacterRoster() {
   const importJSON = useCharacterStore((state) => state.importJSON);
   const user = useAuthStore((state) => state.user);
   const isAuthLoading = useAuthStore((state) => state.isAuthLoading);
+  const cloudEnabled = useAuthStore((state) => state.cloudEnabled);
   const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
-  const cloudChars = useFirestoreCharacterListStore(
-    (state) => state.characters,
-  );
-  const lastFetchedUid = useFirestoreCharacterListStore(
-    (state) => state.lastFetchedUid,
+  const cloudChars = useCloudCharacterListStore((state) => state.characters);
+  const lastFetchedUserId = useCloudCharacterListStore(
+    (state) => state.lastFetchedUserId,
   );
 
   const [error, setError] = useState<string | null>(null);
@@ -90,7 +90,7 @@ export function CharacterRoster() {
     navigate("/create"),
   );
 
-  const isLoggedIn = isFirebaseConfigured && Boolean(user);
+  const isLoggedIn = Boolean(user);
   const currentSlug = nameToSlug(character.name || "unnamed");
   const currentInCloud =
     isLoggedIn && cloudChars.some((meta) => meta.slug === currentSlug);
@@ -106,16 +106,16 @@ export function CharacterRoster() {
     if (!user || isBusy) return;
     setError(null);
     setLoadingSlug(meta.slug);
-    setFirestoreLoadInProgress(true);
+    setCloudLoadInProgress(true);
     try {
-      const raw = await loadCharacter(user.uid, meta.slug);
+      const raw = await loadCharacter(meta.slug);
       if (!raw) {
         setError("Nie znaleziono postaci w chmurze.");
         return;
       }
       const result = importJSON(JSON.stringify(raw), {
         source: "cloud",
-        mirror: cloudMirrorFor(user.uid, meta.slug),
+        mirror: cloudMirrorFor(user.id, meta.slug),
       });
       if (!result.success) {
         setError(result.error || "Nie udało się wczytać postaci z chmury.");
@@ -127,7 +127,7 @@ export function CharacterRoster() {
     } catch {
       setError("Nie udało się wczytać postaci z chmury. Sprawdź połączenie.");
     } finally {
-      setFirestoreLoadInProgress(false);
+      setCloudLoadInProgress(false);
       setLoadingSlug(null);
     }
   };
@@ -174,7 +174,7 @@ export function CharacterRoster() {
   const handleDelete = async () => {
     if (!user || !deleteConfirm) return;
     setDeleting(true);
-    await deleteCharacter(user.uid, deleteConfirm.slug);
+    await deleteCharacter(deleteConfirm.slug);
     analytics.track("character_deleted");
     setDeleting(false);
     setDeleteConfirm(null);
@@ -184,8 +184,7 @@ export function CharacterRoster() {
   // One settled state instead of empty → cloud loader → list: hold a skeleton until auth resolves and,
   // when signed in, the first cloud listing for this user has landed.
   const isResolving =
-    isFirebaseConfigured &&
-    (isAuthLoading || (Boolean(user) && lastFetchedUid !== user?.uid));
+    isAuthLoading || (Boolean(user) && lastFetchedUserId !== user?.id);
 
   return (
     <section className={classes.roster} aria-labelledby="roster-title">
@@ -264,7 +263,7 @@ export function CharacterRoster() {
         </EmptyState>
       )}
 
-      {isFirebaseConfigured && !user && !isAuthLoading ? (
+      {cloudEnabled && !user && !isAuthLoading ? (
         <button
           type="button"
           className={`${classes.signIn} ${classes.reveal}`}

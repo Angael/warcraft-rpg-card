@@ -1,13 +1,13 @@
 /**
  * Why: read and write saves in every place they live (localStorage,
- * Firestore, JSON export/import) during the v1 → v2 rollout (#35).
+ * cloud, JSON export/import) during the v1 → v2 rollout (#35).
  * - Writes are always v2: `{ meta: { savedAt, saveHash, schemaVersion: 2 },
  *   character: SaveV2 }`. `character` keeps name/raceId/classId/
- *   characterImageUrl at the top, so the Firestore list reads it unchanged.
+ *   characterImageUrl at the top, so the cloud character list reads it unchanged.
  * - Reads accept v2 and v1 (schemaVersion missing or 1). A v1 record is
  *   migrated (./migrateV1.ts) and the report is stored in the save.
  * Older open tabs: a tab opened before the deploy keeps running v1 code and
- *   may still write a v1 save under the same localStorage key or Firestore
+ *   may still write a v1 save under the same localStorage key or cloud
  *   document (it never re-reads storage, so it can't load v2). Newer code
  *   writes a mirror of every v2 save next to it (localStorage
  *   `V2_MIRROR_KEY`, or `cloudMirrorKey(uid, slug)` for a cloud character).
@@ -19,7 +19,7 @@
  *   stays recoverable. Without a mirror (another device) a v1 record is
  *   just migrated (and reported) like a first migration.
  * Use in: the character store, characterSync, useAuthStore.
- * Keep out: Firestore calls (store/firestoreCharacterRepository.ts) and the
+ * Keep out: Cloud API calls (store/cloudCharacterRepository.ts) and the
  *   save shape (./saveV2.ts).
  */
 import { parseV1Character } from "@/domain/character/persistence";
