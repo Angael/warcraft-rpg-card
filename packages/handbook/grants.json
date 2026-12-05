@@ -2810,13 +2810,13 @@
         "kind": "modifyAbility",
         "abilityId": "ability:dzikosc:forma_kota",
         "rename": "Forma Kobry",
-        "note": "W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu)."
+        "text": "Przemienia Druida w Formę Kobry. Powrót do postaci bazowej zabiera 0,5 tury.\n\nW tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu).\n\nForma zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5). Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku."
       },
       {
         "kind": "modifyAbility",
         "abilityId": "ability:dzikosc:forma_niedzwiedzia",
         "rename": "Forma Żmiji",
-        "note": "zwiększając szansę na Unik o 5 i zapewniając Ochronę (10)"
+        "text": "Przemienia Druida w Formę Żmiji. Powrót do postaci bazowej zabiera 0,5 tury.\n\nW tej formie szansa na Unik zwiększa się o 5, a Druid zyskuje Ochronę (10).\n\nForma zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5). Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku."
       }
     ],
     "pathOption:druid:druid_koszmaru:15:cialo_koszmarow": [

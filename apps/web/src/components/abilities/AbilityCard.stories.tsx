@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AbilityCard } from "./AbilityCard";
 
+const ORZEZWIENIE =
+  "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury.\n\nTyp: natychmiastowe\nCzas rzucania: darmowe\nWartość: 1d4 Energii\nKoszt: 1 Energii\nZasięg: 10\nSzansa: UM + 10";
+const FORMA_KOTA =
+  "Przemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury.\n\nTyp: transformacja\nCzas rzucania: 1 tura\nKoszt: brak\nSzansa: pewne\nŻycie: forma bazowa\nObrażenia: 1d10+1/15 AGY [fizyczne]\nZasięg ruchów: +0/+0/+1\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.";
+const FORMA_KOBRY =
+  "Przemienia Druida w Formę Kobry. Powrót do postaci bazowej zabiera 0,5 tury.\n\nW tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu).\n\nForma zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5). Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.";
+
 const meta = {
   title: "Composites/AbilityCard",
   component: AbilityCard,
@@ -10,8 +17,7 @@ const meta = {
     ability: {
       abilityId: "school:odnowienie:orzezwienie",
       name: "Orzeźwienie",
-      description:
-        "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi 1d4 Energii.",
+      description: ORZEZWIENIE,
       isPassive: false,
       puCost: 0,
       helperNote: "",
@@ -21,17 +27,27 @@ const meta = {
     derived: {
       legacy: false,
       chanceBonuses: [],
-      chips: [
-        { key: "cost", label: "Koszt", value: "brak" },
-        { key: "castTime", label: "Rzucanie", value: "darmowe" },
-        { key: "cooldown", label: "Odnowienie", value: "raz na 5 tur" },
-        { key: "range", label: "Zasięg", value: "10 j." },
+      stats: [
+        {
+          field: "cost",
+          label: "Koszt",
+          value: "brak",
+          changed: { was: "1 Energii", sources: ["Talent (poziom 5)"] },
+        },
+        { field: "castTime", label: "Czas rzucania", value: "darmowe" },
+        {
+          field: "cooldown",
+          label: "Odnowienie",
+          value: "raz na 5 tur",
+          changed: { was: "raz na 4 tury", sources: ["Talent (poziom 5)"] },
+        },
+        { field: "range", label: "Zasięg", value: "10 j." },
       ],
       modifications: [
         {
           key: "symbioza",
           source: "Talent (poziom 5)",
-          change: "raz na 5 tur; bez kosztu Energia",
+          change: "zmienia: koszt, odnowienie",
           note: "przywraca Energię zarówno sojusznikowi, jak i rzucającemu Druidowi",
           unapplied: [],
         },
@@ -50,26 +66,30 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Modified: Story = {};
-export const Renamed: Story = {
+/** A path turned the ability into another one: its own name and text, the base stats. */
+export const Transformed: Story = {
   args: {
     ability: {
       ...meta.args.ability,
       abilityId: "school:dzikosc:forma_kota",
       name: "Forma Kobry",
-      description: "Przemienia Druida w postać drapieżnego Kota.",
+      description: FORMA_KOTA,
       source: "Dzikość",
     },
     derived: {
       legacy: false,
       chanceBonuses: [],
       rename: "Forma Kobry",
-      chips: [],
+      text: FORMA_KOBRY,
+      stats: [
+        { field: "cost", label: "Koszt", value: "brak" },
+        { field: "castTime", label: "Czas rzucania", value: "1 tura" },
+      ],
       modifications: [
         {
           key: "kobra",
           source: "Ścieżka: Druid Kła (poziom 1)",
-          change: "nazwa: Forma Kobry",
-          note: "W tej formie trafienia krytyczne nakładają Jad Węża.",
+          change: "Forma Kota → Forma Kobry",
           unapplied: [],
         },
       ],
@@ -88,7 +108,7 @@ export const Legacy: Story = {
     derived: {
       legacy: true,
       chanceBonuses: [],
-      chips: [],
+      stats: [],
       modifications: [],
     },
   },
@@ -130,3 +150,6 @@ export const Custom: Story = {
   },
 };
 export const Battle: Story = { args: { variant: "battle" } };
+export const TransformedBattle: Story = {
+  args: { ...Transformed.args, variant: "battle" },
+};

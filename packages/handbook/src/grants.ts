@@ -131,7 +131,9 @@ export type Grant =
 //   1-wszego Kręgu"). Several sources add up. Cooking recipes are not alchemy and stay text.
 // - `modifyAbility`: a standing change to one ability the character may own: mechanics `ops`, a
 //   display `rename` ("„Forma Kota” zmienia się w Formę Kobry") and a verbatim `note` from the
-//   source text that the sheet shows under the ability (decision 6 of #35). Only standing,
+//   source text that the sheet shows under the ability (decision 6 of #35). A transformation
+//   ("X zmienia się w Y") is a `rename` plus the new ability's whole `text` (curated prose), so the
+//   sheet shows the new ability, not the old text with a note. Only standing,
 //   unconditional changes are data; "jeśli…", "po użyciu…", "w tej turze…" stay text. Changes to
 //   every ability of a book or of a type are not modelled (TODO(rules)) and stay text.
 //   Op order: all `set*` ops first, in source order, so on a conflict (two sets of one field) the
@@ -216,6 +218,14 @@ export interface ModifyAbilityGrant {
   ops?: AbilityMechanicsOp[];
   /** Display name while the modification applies; the id (and the save) stay the ability's. */
   rename?: string;
+  /**
+   * The ability's whole prose while the modification applies, for a transformation that turns it
+   * into another ability ("„Forma Kota” zmienia się w Formę Kobry"): the sheet shows it instead of
+   * the handbook text. Curated: the base text rewritten with the source's sentences, without the
+   * stat lines (cost, cast time…: they stay the base ability's, changed by `ops`). Needs `rename`;
+   * replaces `note` (the change is part of the text).
+   */
+  text?: string;
   /** Verbatim excerpt of the source text, shown under the ability. */
   note?: string;
 }

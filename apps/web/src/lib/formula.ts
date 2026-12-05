@@ -203,6 +203,22 @@ function chanceSegment(
 }
 
 /**
+ * A whole "Szansa" value (an ability card's stat row): the chance bonuses added like on a
+ * "Szansa:" line in prose; "pewne" takes none.
+ */
+export function resolveChance(
+  value: string,
+  values: FormulaValues,
+  chanceBonuses: readonly ChanceBonus[] = [],
+): FormulaSegment[] {
+  const bonuses = chanceBonuses.filter((bonus) => bonus.amount !== 0);
+  if (!bonuses.length || CERTAIN.test(value.trim()))
+    return resolveFormulas(value, values, true);
+  const { segment, rest } = chanceSegment(value, values, bonuses);
+  return rest ? [segment, ...resolveFormulas(rest, values)] : [segment];
+}
+
+/**
  * Splits text into plain runs and resolved formulas. `standalone`: the text is a whole stat value.
  * `chanceBonuses`: added to every "Szansa:" line (an ability card's success chance).
  */

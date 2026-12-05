@@ -148,11 +148,14 @@
     }
   },
   {
-    "kind": "abilityOverride",
+    "kind": "abilityDerived",
     "id": "school:odnowienie:orzezwienie:description",
     "oldValue": "edited",
-    "newValue": "note",
-    "action": "movedToNote"
+    "newValue": "derived",
+    "action": "derived",
+    "detail": {
+      "coveredBy": "talent:druid:5:symbioza"
+    }
   },
   {
     "kind": "abilityDerived",
@@ -169,10 +172,13 @@
     "action": "derived"
   },
   {
-    "kind": "abilityOverride",
+    "kind": "abilityDerived",
     "id": "school:dzikosc:forma_kota:description",
     "oldValue": "edited",
-    "newValue": "note",
-    "action": "movedToNote"
+    "newValue": "derived",
+    "action": "derived",
+    "detail": {
+      "coveredBy": "pathOption:druid:druid_kla:1:wezowe_formy"
+    }
   }
 ]

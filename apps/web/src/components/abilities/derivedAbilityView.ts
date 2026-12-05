@@ -1,13 +1,15 @@
 /**
  * Why: turns an engine ability (#35, `DerivedAbility` from deriveFromV1) into what an ability card
- * shows: the effective name, mechanics chips and per-source modification notes. Text comes from
- * the handbook data plus notes, never from v1 `replaceText`-style writes or cooldowns parsed from
- * descriptions.
- * Use in: AbilitiesTable and BattleTab (via AbilityList/AbilityCard).
+ * shows: the effective name, the transformation's text, the stats the rules changed (cost, cast
+ * time, cooldown, range: new value, handbook value, which source) and one line per source.
+ * Text comes from the handbook data, never from v1 `replaceText`-style writes.
+ * Use in: AbilitiesTable and BattleTab (via abilityItems → AbilityList/AbilityCard); the card puts
+ * the changed values into its stat rows (./abilityText.ts).
  * Keep out: store writes, Mantine, rule data.
  */
 import type { DerivedAbility } from "@/domain/engine/derive";
 import { sourceLabel } from "@/domain/engine/fromV1";
+import { handbookNameOf } from "@/domain/engine/handbookUnlocks";
 import type { ChanceBonus } from "@/lib/formula";
 import type {
   AbilityMechanics,
@@ -16,96 +18,115 @@ import type {
   TimeUnit,
 } from "@wrpg/handbook";
 
-const RESOURCE_LABELS: Record<ResourceId, string> = {
-  energy: "Energia",
-  rage: "Furia",
-  stamina: "Kondycja",
-  health: "Zdrowie",
-  preparation: "Przygotowanie",
-  triumph: "Triumf",
-  runicPower: "Moc Runiczna",
-  vengeance: "Pomsta",
-  scrap: "Złom",
-  soulShard: "Odłamek Duszy",
-  comboPoints: "Punkty Kombinacji",
+/** The mechanics the engine computes, by the stat label the handbook prints for them. */
+export const MECHANIC_LABELS = {
+  cost: "Koszt",
+  castTime: "Czas rzucania",
+  cooldown: "Odnowienie",
+  range: "Zasięg",
+} as const;
+export type MechanicField = keyof typeof MECHANIC_LABELS;
+const MECHANIC_FIELDS = Object.keys(MECHANIC_LABELS) as MechanicField[];
+
+/** Resource names in the genitive, as the handbook prints a cost ("1 Energii"). */
+const RESOURCE_GENITIVE: Record<ResourceId, string> = {
+  energy: "Energii",
+  rage: "Gniewu",
+  stamina: "Kondycji",
+  health: "Życia",
+  preparation: "Punktów Przygotowania",
+  triumph: "Triumfu",
+  runicPower: "Mocy Runicznej",
+  vengeance: "Mocy Pomsty",
+  scrap: "Złomu",
+  soulShard: "Fragmentów Duszy",
+  comboPoints: "Ładunków Zabójczej Kombinacji",
 };
 
-const UNIT_LABELS: Record<TimeUnit, string> = {
-  turn: "tur",
-  minute: "min",
-  hour: "godz.",
-  day: "dni",
+const decimal = (n: number) => String(n).replace(".", ",");
+
+/** Polish count form: 1 → one, 2–4 (not 12–14) → few, else many. */
+const plural = (n: number, one: string, few: string, many: string) => {
+  if (!Number.isInteger(n)) return few;
+  if (n === 1) return one;
+  const tens = n % 100;
+  return n % 10 >= 2 && n % 10 <= 4 && (tens < 12 || tens > 14) ? few : many;
 };
 
-export interface MechanicsChip {
-  key: string;
-  label: string;
-  value: string;
-}
+const UNIT_FORMS: Record<TimeUnit, [string, string, string]> = {
+  turn: ["turę", "tury", "tur"],
+  minute: ["minutę", "minuty", "minut"],
+  hour: ["godzinę", "godziny", "godzin"],
+  day: ["dzień", "dni", "dni"],
+};
 
-/** Chips for the effective mechanics (cost, cast time, cooldown, range). */
-export const mechanicsChips = (
+/** One mechanic as the handbook would print it ("1 Energii", "raz na 5 tur", "0,5 tury"). */
+export const formatMechanic = (
+  field: MechanicField,
   mechanics: AbilityMechanics | undefined,
-): MechanicsChip[] => {
-  if (!mechanics) return [];
-  const chips: MechanicsChip[] = [];
-  if (mechanics.cost) {
-    chips.push({
-      key: "cost",
-      label: "Koszt",
-      value: mechanics.cost.length
-        ? mechanics.cost
-            .map((part) => `${part.amount} ${RESOURCE_LABELS[part.resource]}`)
+): string | undefined => {
+  if (!mechanics || !(field in mechanics)) return undefined;
+  switch (field) {
+    case "cost": {
+      const cost = mechanics.cost ?? [];
+      return cost.length
+        ? cost
+            .map(
+              (part) =>
+                `${decimal(part.amount)} ${RESOURCE_GENITIVE[part.resource]}`,
+            )
             .join(", ")
-        : "brak",
-    });
+        : "brak";
+    }
+    case "castTime": {
+      const cast = mechanics.castTime;
+      if (!cast) return undefined;
+      if ("free" in cast) return "darmowe";
+      if ("minutes" in cast) return `${decimal(cast.minutes)} min`;
+      return `${decimal(cast.turns)} ${plural(cast.turns, "tura", "tury", "tur")}`;
+    }
+    case "cooldown": {
+      const cooldown = mechanics.cooldown;
+      if (!cooldown) return "brak";
+      const [one, few, many] = UNIT_FORMS[cooldown.unit];
+      return cooldown.every === 1
+        ? `raz na ${one}`
+        : `raz na ${decimal(cooldown.every)} ${plural(cooldown.every, one, few, many)}`;
+    }
+    case "range": {
+      const range = mechanics.range;
+      if (!range) return undefined;
+      const scale = range.scale
+        ? ` +${decimal(range.scale.add)}/${range.scale.per} ${range.scale.characteristic}`
+        : "";
+      return `${decimal(range.base)}${scale} j.`;
+    }
   }
-  const cast = mechanics.castTime;
-  if (cast) {
-    chips.push({
-      key: "castTime",
-      label: "Rzucanie",
-      value:
-        "free" in cast
-          ? "darmowe"
-          : "turns" in cast
-            ? `${cast.turns} ${cast.turns === 1 ? "tura" : "tury"}`
-            : `${cast.minutes} min`,
-    });
-  }
-  if (mechanics.cooldown) {
-    chips.push({
-      key: "cooldown",
-      label: "Odnowienie",
-      value: `raz na ${mechanics.cooldown.every} ${UNIT_LABELS[mechanics.cooldown.unit]}`,
-    });
-  }
-  if (mechanics.range) {
-    const { base, scale } = mechanics.range;
-    chips.push({
-      key: "range",
-      label: "Zasięg",
-      value: scale
-        ? `${base} j. (+${scale.add}/${scale.per} ${scale.characteristic})`
-        : `${base} j.`,
-    });
-  }
-  return chips;
 };
 
+const OP_FIELD: Record<AbilityMechanicsOp["op"], MechanicField> = {
+  setCost: "cost",
+  addCost: "cost",
+  setCooldown: "cooldown",
+  addCooldown: "cooldown",
+  setRange: "range",
+  addRange: "range",
+  setCastTime: "castTime",
+};
+
+const signed = (n: number) => (n >= 0 ? `+${n}` : String(n));
+
+/** An op in words, for the "not applied" warning only. */
 const opText = (op: AbilityMechanicsOp): string => {
-  const signed = (n: number) => (n >= 0 ? `+${n}` : String(n));
   switch (op.op) {
     case "setCost":
       return op.amount === 0
-        ? `bez kosztu ${RESOURCE_LABELS[op.resource]}`
-        : `koszt ${op.amount} ${RESOURCE_LABELS[op.resource]}`;
+        ? `bez kosztu ${RESOURCE_GENITIVE[op.resource]}`
+        : `koszt ${op.amount} ${RESOURCE_GENITIVE[op.resource]}`;
     case "addCost":
-      return `${signed(op.amount)} ${RESOURCE_LABELS[op.resource]}`;
+      return `koszt ${signed(op.amount)} ${RESOURCE_GENITIVE[op.resource]}`;
     case "setCooldown":
-      return op.cooldown
-        ? `raz na ${op.cooldown.every} ${UNIT_LABELS[op.cooldown.unit]}`
-        : "bez odnowienia";
+      return `odnowienie ${formatMechanic("cooldown", { cooldown: op.cooldown ?? undefined })}`;
     case "addCooldown":
       return `odnowienie ${signed(op.every)}`;
     case "setRange":
@@ -113,18 +134,28 @@ const opText = (op: AbilityMechanicsOp): string => {
     case "addRange":
       return `zasięg ${signed(op.amount)} j.`;
     case "setCastTime":
-      return "free" in op.castTime
-        ? "rzucanie darmowe"
-        : "turns" in op.castTime
-          ? `rzucanie ${op.castTime.turns} tur`
-          : `rzucanie ${op.castTime.minutes} min`;
+      return `czas rzucania ${formatMechanic("castTime", { castTime: op.castTime })}`;
   }
 };
+
+/** A stat the engine knows for this ability; `changed` when a modification moved it. */
+export interface MechanicStat {
+  field: MechanicField;
+  label: string;
+  /** Effective value, handbook wording. */
+  value: string;
+  changed?: {
+    /** The handbook value, when it had one. */
+    was?: string;
+    /** Labels of the sources that changed it, in apply order. */
+    sources: string[];
+  };
+}
 
 export interface AbilityModificationLine {
   key: string;
   source: string;
-  /** "Forma Kobry; bez kosztu Energia" style summary of the ops and rename. */
+  /** "Forma Kota → Forma Kobry", "zmienia: koszt, odnowienie". */
   change: string;
   note?: string;
   /** Ops that could not be applied (no base value); shown so nothing is silently lost. */
@@ -134,7 +165,10 @@ export interface AbilityModificationLine {
 export interface DerivedAbilityView {
   /** Effective name when a modification renames the ability. */
   rename?: string;
-  chips: MechanicsChip[];
+  /** The ability's prose when a transformation replaced it. */
+  text?: string;
+  /** Every mechanic the engine knows (handbook or modification), changed ones marked. */
+  stats: MechanicStat[];
   modifications: AbilityModificationLine[];
   /** Owned only because v1 had it; no handbook grant gives it (#35 legacy source). */
   legacy: boolean;
@@ -146,29 +180,72 @@ export const derivedAbilityView = (
   ability: DerivedAbility,
   modifierLabels: Record<string, string> = {},
 ): DerivedAbilityView => {
+  const label = (sourceId: string) => sourceLabel(sourceId, modifierLabels);
   const renamed = [...ability.modifications]
     .reverse()
     .find((part) => part.rename)?.rename;
+  const baseName = ability.handbookId
+    ? handbookNameOf(ability.handbookId)
+    : undefined;
+
+  const changedBy = new Map<MechanicField, string[]>();
+  for (const part of ability.modifications) {
+    for (const op of part.ops) {
+      if (part.unapplied.includes(op)) continue;
+      const field = OP_FIELD[op.op];
+      const sources = changedBy.get(field) ?? [];
+      if (!sources.includes(label(part.sourceId)))
+        sources.push(label(part.sourceId));
+      changedBy.set(field, sources);
+    }
+  }
+  const stats = MECHANIC_FIELDS.flatMap((field): MechanicStat[] => {
+    const value = formatMechanic(field, ability.mechanics);
+    const was = formatMechanic(field, ability.baseMechanics);
+    const sources = changedBy.get(field);
+    // A removed cooldown ("bez odnowienia") leaves no key behind.
+    const known =
+      value ?? (sources && field === "cooldown" ? "brak" : undefined);
+    if (known === undefined) return [];
+    const changed = sources && known !== was;
+    return [
+      {
+        field,
+        label: MECHANIC_LABELS[field],
+        value: known,
+        ...(changed ? { changed: { ...(was ? { was } : {}), sources } } : {}),
+      },
+    ];
+  });
+
   return {
     ...(renamed ? { rename: renamed } : {}),
-    // Mechanics chips only when something changed them: otherwise the
-    // description already states the handbook values.
-    chips: ability.modifications.some((part) => part.ops.length > 0)
-      ? mechanicsChips(ability.mechanics)
-      : [],
-    modifications: ability.modifications.map((part, index) => ({
-      key: `${part.sourceId}-${index}`,
-      source: sourceLabel(part.sourceId, modifierLabels),
-      change: [
-        ...(part.rename ? [`nazwa: ${part.rename}`] : []),
-        ...part.ops.filter((op) => !part.unapplied.includes(op)).map(opText),
-      ].join("; "),
-      ...(part.note ? { note: part.note } : {}),
-      unapplied: part.unapplied.map(opText),
-    })),
+    ...(ability.text ? { text: ability.text } : {}),
+    stats,
+    modifications: ability.modifications.map((part, index) => {
+      const fields = [
+        ...new Set(
+          part.ops
+            .filter((op) => !part.unapplied.includes(op))
+            .map((op) => MECHANIC_LABELS[OP_FIELD[op.op]].toLowerCase()),
+        ),
+      ];
+      return {
+        key: `${part.sourceId}-${index}`,
+        source: label(part.sourceId),
+        change: [
+          ...(part.rename
+            ? [baseName ? `${baseName} → ${part.rename}` : part.rename]
+            : []),
+          ...(fields.length ? [`zmienia: ${fields.join(", ")}`] : []),
+        ].join("; "),
+        ...(part.note ? { note: part.note } : {}),
+        unapplied: part.unapplied.map(opText),
+      };
+    }),
     legacy: ability.legacy,
     chanceBonuses: ability.chanceBonus.parts.map((part) => ({
-      label: sourceLabel(part.sourceId, modifierLabels),
+      label: label(part.sourceId),
       amount: part.amount,
     })),
   };

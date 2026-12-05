@@ -148,6 +148,13 @@ export interface DerivedAbility {
   legacy: boolean;
   /** Display name: the latest `modifyAbility` rename, else the handbook name if known. */
   name?: string;
+  /**
+   * The ability's prose when a transformation replaced it ("Forma Kota" → "Forma Kobry"): the
+   * sheet shows it instead of the handbook text. Stat lines stay the base ability's.
+   */
+  text?: string;
+  /** Handbook cost, cooldown, range and cast time, before modifications. */
+  baseMechanics?: AbilityMechanics;
   /** Effective cost, cooldown, range and cast time (handbook + modifications). */
   mechanics?: AbilityMechanics;
   /** Per-source modifications (rename, notes, mechanics ops), in apply order. */
@@ -757,6 +764,9 @@ export const derive = (inputs: EngineInputs): DerivedCharacter => {
       unlocks.modifications[ability.handbookId],
     );
     ability.mechanics = effective.mechanics;
+    if (effective.baseMechanics)
+      ability.baseMechanics = effective.baseMechanics;
+    if (effective.text) ability.text = effective.text;
     ability.modifications = effective.modifications;
     const name = effective.name ?? handbookNameOf(ability.handbookId);
     if (name) ability.name = name;

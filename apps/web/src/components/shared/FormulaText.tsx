@@ -13,6 +13,7 @@ import {
   type FormulaSegment,
   type FormulaTerm,
   type FormulaValues,
+  resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
 import { ADVANCED_SHORTCUT_NAMES } from "@/lib/shortcutText";
@@ -157,6 +158,8 @@ interface FormulaTextProps {
   values?: FormulaValues | null;
   /** Extra bonuses added to "Szansa:" lines (an ability's book-wide chance bonuses). */
   chanceBonuses?: readonly ChanceBonus[];
+  /** The text is a whole "Szansa" value (a stat row): `chanceBonuses` are added to it. */
+  chance?: boolean;
 }
 
 const identity = (t: string) => t;
@@ -168,13 +171,17 @@ export const FormulaText = memo(function FormulaText({
   renderText = identity,
   values: override,
   chanceBonuses,
+  chance = false,
 }: FormulaTextProps) {
   const characterValues = useFormulaValues();
   const values = override === undefined ? characterValues : override;
   if (!values) return <>{renderText(text)}</>;
   return (
     <>
-      {resolveFormulas(text, values, standalone, chanceBonuses).map((seg, i) =>
+      {(chance
+        ? resolveChance(text, values, chanceBonuses)
+        : resolveFormulas(text, values, standalone, chanceBonuses)
+      ).map((seg, i) =>
         seg.type === "text" ? (
           <Fragment key={i}>{renderText(seg.text)}</Fragment>
         ) : (

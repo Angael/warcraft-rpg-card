@@ -19,14 +19,15 @@ const ORZEZWIENIE = "ability:odnowienie:orzezwienie";
 const FORMA_KOTA = "ability:dzikosc:forma_kota";
 
 describe("unlocks and ability modifications (#35)", () => {
-  it("renames Forma Kota to Forma Kobry through Wężowe Formy, with its note", () => {
+  it("turns Forma Kota into Forma Kobry through Wężowe Formy: new name and text", () => {
     const ability = derive(saliInputs()).abilities[FORMA_KOTA];
     expect(ability?.name).toBe("Forma Kobry");
+    expect(ability?.text).toContain("Jad Węża");
     expect(ability?.modifications).toEqual([
       expect.objectContaining({
         sourceId: "druid_druid_druid_kla_1",
+        ruleId: "pathOption:druid:druid_kla:1:wezowe_formy",
         rename: "Forma Kobry",
-        note: expect.stringContaining("Jad Węża"),
       }),
     ]);
   });

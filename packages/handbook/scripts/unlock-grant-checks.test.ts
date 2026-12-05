@@ -195,6 +195,27 @@ test("modifyAbility: the ability, every op number, the rename and a verbatim not
     check(kobra, [{ ...rename, rename: "Forma Żmiji" }]).join(),
     /rename/,
   );
+  const transformation = {
+    ...rename,
+    text: "Przemienia Druida w Formę Kobry.",
+  };
+  assert.deepEqual(check(kobra, [transformation]), []);
+  assert.match(
+    check(kobra, [{ ...transformation, rename: undefined }]).join(),
+    /needs a rename/,
+  );
+  assert.match(
+    check(kobra, [
+      { ...transformation, note: "zmienia się w Formę Kobry" },
+    ]).join(),
+    /already holds the note/,
+  );
+  assert.match(
+    check(kobra, [
+      { ...transformation, text: "Przemienia Druida.\nKoszt: brak" },
+    ]).join(),
+    /stat lines/,
+  );
 });
 
 test("ability grants on a path option must name the ability; choices may hold unlocks", () => {

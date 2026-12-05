@@ -83,10 +83,8 @@ describe("ability notes (v2 save)", () => {
     const saved = toSaveV2(edited).abilities.find(
       (ability) => ability.abilityId === FORMA_KOTA,
     );
-    expect(saved).toEqual({
-      abilityId: FORMA_KOTA,
-      bought: true,
-      helperNote: expect.stringContaining("Jad Węża"),
-    });
+    // Her v1 Forma Kobry text is shown by the rules now (dropped on
+    // migration); the overrides set here are never saved either.
+    expect(saved).toEqual({ abilityId: FORMA_KOTA, bought: true });
   });
 });

@@ -126,10 +126,13 @@
     "action": "derived"
   },
   {
-    "kind": "abilityOverride",
+    "kind": "abilityDerived",
     "id": "school:dzikosc:forma_kota:description",
     "oldValue": "edited",
-    "newValue": "note",
-    "action": "movedToNote"
+    "newValue": "derived",
+    "action": "derived",
+    "detail": {
+      "coveredBy": "pathOption:druid:druid_kla:1:wezowe_formy"
+    }
   }
 ]

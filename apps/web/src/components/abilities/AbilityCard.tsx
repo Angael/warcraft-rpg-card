@@ -1,18 +1,21 @@
 /**
- * Why: one owned ability on the sheet: the rule text (with the engine's path
- * changes and mechanics chips) and the player's note under it. A catalog
+ * Why: one owned ability on the sheet: the rule text (a transformation's own
+ * text when a path replaced it), its stats with the rules' changes marked, one
+ * line per changing source, and the player's note under it. A catalog
  * ability is never edited, only annotated; a custom one has an editor.
  * Use in: AbilityList (manage and battle views).
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
+import { AbilityStats } from "@/components/abilities/AbilityStats";
+import { abilityTextView } from "@/components/abilities/abilityText";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import { FormulaText } from "@/components/shared/FormulaText";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import { useCharacterStore } from "@/store/characterStore";
 import { Badge, Group, IconButton, Stack, Text, Tooltip, UiTile } from "@/ui";
 import { Edit3, Pencil, StickyNote, Trash2 } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 interface AbilityCardProps {
   abilityIndex: number;
@@ -42,6 +45,14 @@ export function AbilityCard({
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
   const [editingNote, setEditingNote] = useState(false);
+  // Catalog text splits into prose and stats; a custom ability's text is the player's own.
+  const text = useMemo(
+    () =>
+      isCustom
+        ? { prose: ability.description, stats: [] }
+        : abilityTextView(ability.description, derived),
+    [ability.description, derived, isCustom],
+  );
   const note = ability.helperNote ?? "";
   const showActions = !readOnly;
   const isBattleVariant = variant === "battle";
@@ -137,9 +148,9 @@ export function AbilityCard({
         color={isBattleVariant ? "secondary" : undefined}
         style={{ whiteSpace: "pre-wrap" }}
       >
-        {ability.description ? (
+        {text.prose ? (
           <FormulaText
-            text={ability.description}
+            text={text.prose}
             chanceBonuses={derived?.chanceBonuses}
           />
         ) : (
@@ -147,9 +158,14 @@ export function AbilityCard({
         )}
       </Text>
 
+      <AbilityStats
+        stats={text.stats}
+        chanceBonuses={derived?.chanceBonuses}
+        compact={isBattleVariant}
+      />
+
       {derived ? (
         <AbilityModifications
-          chips={derived.chips}
           modifications={derived.modifications}
           compact={isBattleVariant}
         />

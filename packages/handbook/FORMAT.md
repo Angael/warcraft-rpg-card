@@ -179,7 +179,7 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   conditional ones ("Czysty umysł, brak zmartwień", "Mistrz pojedynków", "Krwawe Ożywienie").
 - `alchemyFreeRecipes` `{ circle, count }`: "2 wybrane mikstury 1-wszego Kręgu". Counts add up.
   Cooking recipes ("przepisy" of Księga Kucharska) are not alchemy and stay text.
-- `modifyAbility` `{ abilityId, ops?, rename?, note? }`: a standing change to one ability.
+- `modifyAbility` `{ abilityId, ops?, rename?, text?, note? }`: a standing change to one ability.
   `ops`: `setCost`/`addCost` (per resource; `setCost` 0 removes it), `setCooldown`/`addCooldown`
   (turns in the cooldown's unit), `setRange`/`addRange`, `setCastTime`. `rename` is a display name
   ("„Forma Kota” zmienia się w Formę Kobry"); the id and the save keep the ability's id. `note` is
@@ -187,6 +187,10 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   #35: descriptions render from data plus these notes, never from rewritten text). A note-only
   modification is allowed for a change the mechanics have no field for, e.g. a duration ("Trwałe
   Trucizny": poisons of „Trucizny na Bronie” last an hour instead of a minute).
+  `text` is for a transformation ("X zmienia się w Y"): `rename` plus the new ability's whole
+  prose, curated (the base text rewritten with the source's sentences), so the sheet shows the new
+  ability instead of the old text with a note. No stat lines in it (cost, cast time… stay the base
+  ability's, changed by `ops`) and no `note` beside it.
 - **Op order**: every `set*` op first, in source order (creation, then path level / talent tier
   by level, then pick order), so on a conflict (two sets of one field) the later source wins
   (TODO(rules): no precedence rule in the handbook; this is the literal "now it is X" reading).
@@ -201,7 +205,7 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   entry's name/text must name the book (a word of its name, its class, or a listed old name such
   as "Wiatru" for Powietrze), speak of access/loss, state circle III, the recipe count and circle,
   name the modified ability, state every op number ("Usuwa koszt" for `setCost` 0), the rename,
-  and contain each `note` verbatim. Completeness: an entry whose text speaks of book access
+  and contain each `note` verbatim; a `text` needs a `rename` and holds no stat lines. Completeness: an entry whose text speaks of book access
   ("dostęp do … Księgi/Kręgu", "wykupienie zdolności … Kręgu", "traci dostęp do zdolności/Księgi")
   must have a school grant or a reason in `unlockNotGrants` (`{ "<entryId>": "reason" }`); a
   listed entry without such wording is stale. Modifications have no completeness check (most cost

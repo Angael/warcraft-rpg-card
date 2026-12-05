@@ -3,8 +3,9 @@
  * engine ability (name, mechanics, modifications, legacy mark), plus abilities the handbook grants
  * that the save does not hold yet (shown read-only, index -1).
  * Use in: AbilitiesTable and BattleTab.
- * Keep out: store writes. A catalog ability always shows the rule text (the engine's path changes
- * as chips and notes); the player's own changes are the ability's note, never a replaced text.
+ * Keep out: store writes. A catalog ability always shows the rule text (the card applies the
+ * engine's changes: a transformation's text, changed stats); the player's own changes are the
+ * ability's note, never a replaced text.
  */
 import type { AbilityListItem } from "@/components/abilities/AbilityList";
 import { derivedAbilityView } from "@/components/abilities/derivedAbilityView";

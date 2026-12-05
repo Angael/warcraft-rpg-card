@@ -46,6 +46,8 @@ export interface MigrationReportDetail {
   levelsBought?: number;
   /** The resource maximum after migration, modifiers included. */
   effectiveMax?: number;
+  /** The rules source (handbook id) that now shows a dropped ability edit by itself. */
+  coveredBy?: string;
 }
 
 export interface MigrationReportItem {

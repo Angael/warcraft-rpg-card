@@ -1,0 +1,156 @@
+/**
+ * Why: an ability's text on the sheet is prose plus stats. v1 catalog descriptions print the stats
+ * as lines inside the prose ("Koszt: 1 Energii", "Można użyć raz na 4 tury."), which go stale as
+ * soon as a talent or path changes them. This splits them out so the card shows each stat once,
+ * with the engine's effective value (#35) and a mark on what the rules changed.
+ * Use in: AbilityCard (catalog abilities). A custom ability's text is the player's own: not split.
+ * Keep out: React, rule data (the changes come from ./derivedAbilityView.ts).
+ */
+import {
+  type DerivedAbilityView,
+  MECHANIC_LABELS,
+  type MechanicField,
+  type MechanicStat,
+} from "@/components/abilities/derivedAbilityView";
+
+export interface AbilityTextStat {
+  key: string;
+  label: string;
+  value: string;
+  /** The rules changed it: the handbook value and the sources. */
+  changed?: MechanicStat["changed"];
+}
+
+export interface AbilityTextView {
+  prose: string;
+  stats: AbilityTextStat[];
+}
+
+/** "Czas rzucania: 1 tura": a capitalised label of up to four words, then the value. */
+const STAT_LINE = /^(\p{Lu}[\p{L}]*(?: [\p{L}]+){0,3}):[ \t]+(\S.*)$/u;
+
+/** "Można użyć raz na 4 tury." — the handbook's cooldown sentence (src/mechanics.ts reads it too). */
+const COOLDOWN_SENTENCE =
+  /(^|[.!?][ \t]+)([Mm]ożna (?:go |jej |ich )?użyć raz na [^.\n]+\.)[ \t]*/u;
+
+const FIELD_BY_LABEL = new Map<string, MechanicField>(
+  Object.entries(MECHANIC_LABELS).map(([field, label]) => [
+    label.toLowerCase(),
+    field as MechanicField,
+  ]),
+);
+
+/**
+ * Prose and stat lines of a description. A stat block is two or more stat lines in a row: a lone
+ * "Aktywna: …" line is prose.
+ */
+export const splitAbilityText = (
+  description: string,
+): { prose: string; stats: { label: string; value: string }[] } => {
+  const lines = description.split("\n");
+  const isStat = lines.map((line) => STAT_LINE.test(line.trim()));
+  const inBlock = isStat.map(
+    (stat, i) => stat && (isStat[i - 1] === true || isStat[i + 1] === true),
+  );
+  const stats: { label: string; value: string }[] = [];
+  const prose: string[] = [];
+  lines.forEach((line, i) => {
+    const match = inBlock[i] ? STAT_LINE.exec(line.trim()) : null;
+    if (match) stats.push({ label: match[1]!, value: match[2]!.trim() });
+    else prose.push(line);
+  });
+  return {
+    prose: prose
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim(),
+    stats,
+  };
+};
+
+/**
+ * What the card shows: the transformation's prose (else the catalog prose) and one row per stat,
+ * the engine's value where a modification changed it. With the engine's view, a cooldown sentence
+ * in the prose becomes an "Odnowienie" row.
+ */
+export const abilityTextView = (
+  description: string,
+  derived?: DerivedAbilityView,
+): AbilityTextView => {
+  const split = splitAbilityText(description);
+  let prose = derived?.text ?? split.prose;
+  const engine = new Map(
+    (derived?.stats ?? []).map((stat) => [stat.field, stat]),
+  );
+
+  const stats: AbilityTextStat[] = split.stats.map((stat, index) => {
+    const field = FIELD_BY_LABEL.get(stat.label.toLowerCase());
+    const known = field ? engine.get(field) : undefined;
+    if (known) engine.delete(field as MechanicField);
+    return {
+      key: `${stat.label}-${index}`,
+      label: stat.label,
+      // Unchanged: the handbook's own wording (it can say more than the engine's number).
+      ...(known?.changed
+        ? {
+            value: known.value,
+            changed: { ...known.changed, was: known.changed.was ?? stat.value },
+          }
+        : { value: stat.value }),
+    };
+  });
+
+  const cooldown = engine.get("cooldown");
+  if (cooldown) {
+    const match = COOLDOWN_SENTENCE.exec(prose);
+    if (match) {
+      prose = (
+        prose.slice(0, match.index + match[1]!.length) +
+        prose.slice(match.index + match[0].length)
+      )
+        .replace(/[ \t]+\n/g, "\n")
+        .trim();
+    }
+    if (match || cooldown.changed) {
+      engine.delete("cooldown");
+      const was = match?.[2]
+        ?.replace(/^[Mm]ożna (?:go |jej |ich )?użyć /, "")
+        .replace(/\.$/, "");
+      const row: AbilityTextStat = {
+        key: "cooldown",
+        label: cooldown.label,
+        value: cooldown.changed ? cooldown.value : (was ?? cooldown.value),
+        ...(cooldown.changed
+          ? {
+              changed: {
+                ...cooldown.changed,
+                ...(was || cooldown.changed.was
+                  ? { was: was ?? cooldown.changed.was }
+                  : {}),
+              },
+            }
+          : {}),
+      };
+      // Right after the cost / cast time, where a reader looks for it.
+      let after = -1;
+      stats.forEach((stat, index) => {
+        if (["koszt", "czas rzucania"].includes(stat.label.toLowerCase()))
+          after = index;
+      });
+      stats.splice(after + 1, 0, row);
+    }
+  }
+
+  // A stat the rules changed but the text never printed (e.g. a cooldown added by a talent).
+  for (const stat of engine.values()) {
+    if (!stat.changed) continue;
+    stats.push({
+      key: stat.field,
+      label: stat.label,
+      value: stat.value,
+      changed: stat.changed,
+    });
+  }
+
+  return { prose, stats };
+};

@@ -43,8 +43,12 @@ export interface SchoolAccess {
 /** One source's change to an ability, kept for the per-source breakdown. */
 export interface AbilityModification {
   sourceId: string;
+  /** Handbook entry whose grants hold the change ("talent:druid:5:symbioza"). */
+  ruleId: string;
   ops: AbilityMechanicsOp[];
   rename?: string;
+  /** The new ability's whole prose (a transformation: "Forma Kota" → "Forma Kobry"). */
+  text?: string;
   note?: string;
   /** Ops that could not apply (no base value to change); reported, never guessed. */
   unapplied: AbilityMechanicsOp[];
@@ -66,7 +70,7 @@ export interface HandbookUnlocks {
   /** `modifyAbility` grants per target handbook ability id, in apply order. */
   modifications: Record<
     string,
-    { sourceId: string; grant: ModifyAbilityGrant }[]
+    { sourceId: string; ruleId: string; grant: ModifyAbilityGrant }[]
   >;
 }
 
@@ -102,7 +106,7 @@ export const collectUnlocks = (
     alchemyFreeRecipes: {},
     modifications: {},
   };
-  for (const { sourceId, grant } of inOrder(reached)) {
+  for (const { sourceId, entryId, grant } of inOrder(reached)) {
     switch (grant.kind) {
       case "ability": {
         const sources = result.abilities.get(grant.abilityId) ?? [];
@@ -148,6 +152,7 @@ export const collectUnlocks = (
       case "modifyAbility":
         listAt(result.modifications, grant.abilityId).push({
           sourceId,
+          ruleId: entryId,
           grant,
         });
         break;
@@ -219,8 +224,12 @@ export const handbookSchoolOf = (handbookId: string): string | undefined => {
 export interface EffectiveAbility {
   /** Effective mechanics, or undefined when neither the handbook nor a modification gives any. */
   mechanics?: AbilityMechanics;
+  /** Handbook mechanics before any modification (to show what changed). */
+  baseMechanics?: AbilityMechanics;
   /** Display name from the latest rename, if any. */
   name?: string;
+  /** Replacement prose from the latest transformation, if any. */
+  text?: string;
   /** Per-source changes (the breakdown), in apply order of their sources. */
   modifications: AbilityModification[];
 }
@@ -236,10 +245,12 @@ export const effectiveAbility = (
   const base = baseMechanicsOf(handbookId);
   const mechanics: AbilityMechanics = structuredClone(base ?? {});
   const parts: AbilityModification[] = modifications.map(
-    ({ sourceId, grant }) => ({
+    ({ sourceId, ruleId, grant }) => ({
       sourceId,
+      ruleId,
       ops: grant.ops ?? [],
       ...(grant.rename ? { rename: grant.rename } : {}),
+      ...(grant.text ? { text: grant.text } : {}),
       ...(grant.note ? { note: grant.note } : {}),
       unapplied: [],
     }),
@@ -252,9 +263,12 @@ export const effectiveAbility = (
     }
   }
   const name = [...parts].reverse().find((part) => part.rename)?.rename;
+  const text = [...parts].reverse().find((part) => part.text)?.text;
   return {
     mechanics: Object.keys(mechanics).length ? mechanics : undefined,
+    ...(base ? { baseMechanics: base } : {}),
     ...(name ? { name } : {}),
+    ...(text ? { text } : {}),
     modifications: parts,
   };
 };

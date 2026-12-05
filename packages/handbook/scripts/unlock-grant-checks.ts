@@ -279,7 +279,8 @@ export const unlockGrantIssues = (
     if (
       grant.ops === undefined &&
       grant.rename === undefined &&
-      grant.note === undefined
+      grant.note === undefined &&
+      grant.text === undefined
     )
       issues.push(`${at}: needs ops, a rename or a note`);
     if (grant.ops !== undefined) {
@@ -292,6 +293,20 @@ export const unlockGrantIssues = (
     if (grant.rename !== undefined) {
       if (typeof grant.rename !== "string" || !namesAll(entry, grant.rename))
         issues.push(`${at}: text does not state the rename`);
+    }
+    if (grant.text !== undefined) {
+      if (typeof grant.text !== "string" || grant.text.trim() === "")
+        issues.push(`${at}: text must be a non-empty string`);
+      else {
+        if (grant.rename === undefined)
+          issues.push(`${at}: a replacement text needs a rename`);
+        if (grant.note !== undefined)
+          issues.push(`${at}: a replacement text already holds the note`);
+        if (/^[^\n:]{1,30}: /m.test(grant.text))
+          issues.push(
+            `${at}: replacement text holds stat lines (keep them in ops)`,
+          );
+      }
     }
     if (grant.note !== undefined) {
       if (

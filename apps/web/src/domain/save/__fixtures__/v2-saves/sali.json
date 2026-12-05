@@ -198,14 +198,8 @@
   },
   "abilities": [
     {
-      "abilityId": "school:odnowienie:orzezwienie",
-      "bought": false,
-      "helperNote": "Własny opis:\nCzerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię ORAZ SOBIE. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury. Typ: natychmiastowe Czas rzucania: darmowe Wartość: 1d4 Energii Koszt: darmowe Zasięg: 10 Szansa: UM + 10"
-    },
-    {
       "abilityId": "school:dzikosc:forma_kota",
-      "bought": true,
-      "helperNote": "Własny opis:\nPrzemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu) Forma również zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu \"Strzał Kobry\" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażeni,"
+      "bought": true
     },
     {
       "abilityId": "school:powietrze:burza_z_piorunami",
@@ -695,11 +689,14 @@
         }
       },
       {
-        "kind": "abilityOverride",
+        "kind": "abilityDerived",
         "id": "school:odnowienie:orzezwienie:description",
         "oldValue": "edited",
-        "newValue": "note",
-        "action": "movedToNote"
+        "newValue": "derived",
+        "action": "derived",
+        "detail": {
+          "coveredBy": "talent:druid:5:symbioza"
+        }
       },
       {
         "kind": "abilityDerived",
@@ -716,11 +713,14 @@
         "action": "derived"
       },
       {
-        "kind": "abilityOverride",
+        "kind": "abilityDerived",
         "id": "school:dzikosc:forma_kota:description",
         "oldValue": "edited",
-        "newValue": "note",
-        "action": "movedToNote"
+        "newValue": "derived",
+        "action": "derived",
+        "detail": {
+          "coveredBy": "pathOption:druid:druid_kla:1:wezowe_formy"
+        }
       }
     ]
   }

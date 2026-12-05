@@ -47,6 +47,7 @@ import type {
   SaveMigrationInfo,
 } from "@/types/saveMigration";
 import type { Ability } from "@/types/schemas";
+import KNOWN_V1_ABILITY_EDITS from "./knownV1AbilityEdits.json";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   type SaveV2,
@@ -340,12 +341,29 @@ const overrideNoteLine = (
   }
 };
 
+/**
+ * The rule that now shows this v1 edit by itself, if the character has it: every edit in the
+ * players' saves was reviewed by hand (./knownV1AbilityEdits.json), so the wording is not compared.
+ */
+const coveringSource = (
+  abilityId: string,
+  field: string,
+  sources: ReadonlySet<string>,
+): string | undefined =>
+  KNOWN_V1_ABILITY_EDITS.edits.find(
+    (edit) =>
+      edit.abilityId === abilityId &&
+      edit.field === field &&
+      sources.has(edit.coveredBy),
+  )?.coveredBy;
+
 // Overrides equal to the catalog are derivable, and so is a name equal to the
-// engine's rename. v2 never overrides a catalog ability, so any other
+// engine's rename and a known edit the character's rules now show (Sali's
+// Forma Kobry text). v2 never overrides a catalog ability, so any other
 // override moves into the ability's note: prose the player wrote is kept.
 const migrateAbilityOverrides = (
   ability: Ability,
-  engineRename: string | undefined,
+  engine: { rename?: string; sources: ReadonlySet<string> },
   report: MigrationReportItem[],
 ): Ability => {
   const catalog = getAbilityCatalogEntryById(ability.abilityId);
@@ -362,11 +380,13 @@ const migrateAbilityOverrides = (
         : field === "isPassive"
           ? String(value)
           : "edited";
+    const coveredBy = coveringSource(ability.abilityId, field, engine.sources);
     const derivable =
       value === catalog[field] ||
       (field === "name" &&
-        engineRename !== undefined &&
-        value === engineRename) ||
+        engine.rename !== undefined &&
+        value === engine.rename) ||
+      coveredBy !== undefined ||
       // A granted (not bought) ability costs nothing whatever its cost says.
       (field === "puCost" && !ability.bought);
     if (!derivable) noteLines.push(overrideNoteLine(field, value));
@@ -380,6 +400,7 @@ const migrateAbilityOverrides = (
           : "derived"
         : "note",
       action: derivable ? "derived" : "movedToNote",
+      ...(coveredBy ? { detail: { coveredBy } } : {}),
     });
   }
   if (noteLines.length > 0) next.helperNote = noteLines.join("\n\n");
@@ -405,16 +426,24 @@ export const migrateV1 = (
 ): V1MigrationResult => {
   const { inputs, report, customAbilityIds } = migratedV1Inputs(v1);
   const derived = derive(inputs);
-  const renameByV1Id = new Map<string, string>();
+  const engineByV1Id = new Map<
+    string,
+    { rename?: string; sources: ReadonlySet<string> }
+  >();
   for (const ability of Object.values(derived.abilities)) {
-    if (!ability.name) continue;
-    for (const v1Id of ability.v1Ids) renameByV1Id.set(v1Id, ability.name);
+    const engine = {
+      ...(ability.name ? { rename: ability.name } : {}),
+      sources: new Set(ability.modifications.map((part) => part.ruleId)),
+    };
+    for (const v1Id of ability.v1Ids) engineByV1Id.set(v1Id, engine);
   }
   const custom = new Set(customAbilityIds);
   const abilities = v1.abilities.abilities.map((ability) => {
     const migrated = migrateAbilityOverrides(
       ability,
-      ability.abilityId ? renameByV1Id.get(ability.abilityId) : undefined,
+      (ability.abilityId && engineByV1Id.get(ability.abilityId)) || {
+        sources: new Set(),
+      },
       report,
     );
     if (ability.abilityId && custom.has(ability.abilityId) && !ability.bought)

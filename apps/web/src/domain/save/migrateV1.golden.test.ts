@@ -65,28 +65,30 @@ const MIGRATED_AT = "2026-12-04T00:00:00.000Z";
  * Intended differences between the v1 reference and the migrated save,
  * "<path>": why. Paths are the flattened view keys below.
  */
-// Her own "Forma Kobry" text: catalog abilities show the rule text now (the
-// engine's rename and path notes on the card); her text is in the note.
-const FORMA_KOBRY_MOVED_TO_NOTE = {
+// Her own "Forma Kobry" and "Orzeźwienie" texts: catalog abilities show the
+// rule text now, and these edits (reviewed in ./knownV1AbilityEdits.json) are
+// what her rules show by themselves (Forma Kobry's own text, Symbioza's cost
+// and cooldown), so they are dropped, not moved to the note.
+const FORMA_KOBRY_TEXT = {
   "abilities.school:dzikosc:forma_kota.name":
     "the stored name equalled the engine's rename (Forma Kobry, her path) and is derived; the sheet shows the rename, this catalog view does not",
   "abilities.school:dzikosc:forma_kota.description":
-    "her hand-written Forma Kobry text moved into the ability's note (checked verbatim below)",
+    "her hand-written Forma Kobry text: dropped: her rules show it (checked below)",
 };
-const ORZEZWIENIE_MOVED_TO_NOTE = {
+const ORZEZWIENIE_TEXT = {
   "abilities.school:odnowienie:orzezwienie.description":
-    "her house-rule text (ORAZ SOBIE) moved into the ability's note (checked verbatim below)",
+    "her Symbioza text (ORAZ SOBIE, no cost): dropped: her rules show it (checked below)",
 };
 
 const ALLOWLIST: Record<keyof typeof SAVES, Record<string, string>> = {
   dalinar: {},
   // Her hat: v1 `INT.temporary: 7` becomes an equipment modifier; the INT
   // total is unchanged.
-  sali: { ...FORMA_KOBRY_MOVED_TO_NOTE, ...ORZEZWIENIE_MOVED_TO_NOTE },
+  sali: { ...FORMA_KOBRY_TEXT, ...ORZEZWIENIE_TEXT },
   zhaara: {},
   "export-dalinar": {},
-  "export-sali": { ...FORMA_KOBRY_MOVED_TO_NOTE, ...ORZEZWIENIE_MOVED_TO_NOTE },
-  "export-sali-copy": FORMA_KOBRY_MOVED_TO_NOTE,
+  "export-sali": { ...FORMA_KOBRY_TEXT, ...ORZEZWIENIE_TEXT },
+  "export-sali-copy": FORMA_KOBRY_TEXT,
   "export-zhaara": {},
   "export-zhaara-copy": {},
 };
@@ -264,10 +266,16 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       ).toMatchFileSnapshot(`./__fixtures__/v2-saves/${name}.report.json`);
     });
 
-    it(`moves ${name}'s hand-edited ability texts into their notes verbatim`, () => {
+    it(`moves ${name}'s hand-edited ability texts into their notes verbatim, unless the rules show them`, () => {
       const v1 = parseV1Character(structuredClone(save));
       if (!v1) throw new Error("save did not parse");
-      const migrated = migrate(save).abilities.abilities;
+      const character = migrate(save);
+      const migrated = character.abilities.abilities;
+      const covered = new Set(
+        (character.migration?.report ?? [])
+          .filter((item) => item.detail?.coveredBy)
+          .map((item) => item.id),
+      );
       for (const ability of v1.abilities.abilities) {
         const catalog = getAbilityCatalogEntryById(ability.abilityId);
         if (!catalog) continue;
@@ -275,10 +283,12 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
         // Never an override on a catalog ability after migration.
         expect(entry).not.toHaveProperty("description");
         expect(entry).not.toHaveProperty("name");
-        if (
+        const edited =
           ability.description !== undefined &&
-          ability.description !== catalog.description
-        )
+          ability.description !== catalog.description;
+        if (edited && covered.has(`${ability.abilityId}:description`))
+          expect(entry?.helperNote ?? "").not.toContain(ability.description);
+        else if (edited)
           expect(entry?.helperNote).toContain(ability.description);
         if (ability.helperNote)
           expect(entry?.helperNote).toContain(ability.helperNote);
