@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 2,
+  "name": "Dalinar Kholin",
+  "raceId": "ludzie",
+  "originId": "ludzie__upadle_krolestwa",
+  "classId": "wojownik",
+  "pathId": "wojownik_gladiator",
+  "characterImageUrl": "https://i.imgur.com/UNJJpXP.jpeg",
+  "background": "Nieumarli / Nekromanci zabili mi rodzinę, od tego czas zajmuję się jako awanturnik zabijaniem nieczystych sił jako najemnik.",
+  "faithOrPatron": "",
+  "affiliation": "",
+  "profession": "",
+  "madness": 0,
+  "phobias": "",
+  "manias": "",
+  "physicalAttributes": {
+    "age": 28,
+    "height": "180 cm",
+    "weight": "80 kg",
+    "size": "Średni",
+    "gender": "Mężczyzna",
+    "appearance": ""
+  },
+  "experience": {
+    "level": 10,
+    "currentXP": 190,
+    "sessionRawXP": 0
+  },
+  "isCreated": true,
+  "classCreationChoices": {
+    "chosenStat": "STA",
+    "chosenAbility": "",
+    "advancedSkillPackage": "",
+    "freePUBasic": 3
+  },
+  "raceCreationChoices": {},
+  "pathDecisionHistory": [
+    {
+      "decisionId": "wojownik_gladiator::1",
+      "pathId": "wojownik_gladiator",
+      "classId": "wojownik",
+      "level": 1,
+      "selectedOptions": [
+        {
+          "optionId": "zawodowiec",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    },
+    {
+      "decisionId": "wojownik_gladiator::4",
+      "pathId": "wojownik_gladiator",
+      "classId": "wojownik",
+      "level": 4,
+      "selectedOptions": [
+        {
+          "optionId": "spec-topory",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    },
+    {
+      "decisionId": "wojownik_gladiator::7",
+      "pathId": "wojownik_gladiator",
+      "classId": "wojownik",
+      "level": 7,
+      "selectedOptions": [
+        {
+          "optionId": "spec-tarcze",
+          "manualOnly": false,
+          "selectedParameters": {}
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "talentDecisionHistory": [
+    {
+      "decisionId": "wojownik::talent::5",
+      "classId": "wojownik",
+      "tier": 5,
+      "selectedOption": {
+        "optionId": "krzykacz"
+      },
+      "notes": []
+    },
+    {
+      "decisionId": "wojownik::talent::10",
+      "classId": "wojownik",
+      "tier": 10,
+      "selectedOption": {
+        "optionId": "specjalizacja_orez"
+      },
+      "notes": []
+    }
+  ],
+  "pendingPathDecisions": [],
+  "pendingTalentDecisions": [],
+  "characteristics": {
+    "WS": {
+      "base": 24,
+      "development": 15
+    },
+    "BS": {
+      "base": 16,
+      "development": 0
+    },
+    "STR": {
+      "base": 22,
+      "development": 5
+    },
+    "AGY": {
+      "base": 22,
+      "development": 10
+    },
+    "STA": {
+      "base": 20,
+      "development": 5
+    },
+    "INT": {
+      "base": 14,
+      "development": 0
+    },
+    "SPT": {
+      "base": 18,
+      "development": 0
+    },
+    "PER": {
+      "base": 20,
+      "development": 0
+    },
+    "CHA": {
+      "base": 18,
+      "development": 5
+    }
+  },
+  "skills": {
+    "akrobatyka": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    },
+    "atletyka": {
+      "boughtLevels": [
+        3
+      ]
+    },
+    "mbb": {
+      "boughtLevels": [
+        3
+      ]
+    },
+    "pierwsza-pomoc": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    },
+    "plywanie": {
+      "boughtLevels": [
+        1,
+        2
+      ]
+    },
+    "przeszukiwanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "sztuka-przetrwania": {
+      "boughtLevels": [
+        2
+      ]
+    },
+    "targowanie": {
+      "boughtLevels": [
+        1
+      ]
+    },
+    "zastraszanie": {
+      "boughtLevels": [
+        2,
+        3
+      ]
+    }
+  },
+  "abilities": [
+    {
+      "abilityId": "race:ludzie:determinacja",
+      "bought": false,
+      "helperNote": "5"
+    },
+    {
+      "abilityId": "school:orez:prawdziwa_szarza",
+      "bought": true
+    },
+    {
+      "abilityId": "school:orez:zwycieski_zryw",
+      "bought": true
+    },
+    {
+      "abilityId": "school:orez:orez_kontratak",
+      "bought": true
+    },
+    {
+      "abilityId": "school:orez:stan_bitewny",
+      "bought": true
+    },
+    {
+      "abilityId": "school:protekcja:protekcja_podstawy_obrony",
+      "bought": true
+    },
+    {
+      "abilityId": "school:protekcja:plomienna_obrona",
+      "bought": true
+    },
+    {
+      "abilityId": "school:protekcja:grzmotniecie_tarcza",
+      "bought": true
+    },
+    {
+      "abilityId": "school:orez:wykorzystanie_slabosci",
+      "bought": true
+    }
+  ],
+  "abilityOrder": [
+    "race:ludzie:determinacja",
+    "race:ludzie:wzajemna_nienawisc",
+    "origin:ludzie:upadle_krolestwa:silni_duchem",
+    "origin:ludzie:upadle_krolestwa:zemsta",
+    "school:furia:furia_gniew",
+    "school:orez:heroiczny_cios",
+    "school:orez:triumf",
+    "school:orez:prawdziwa_szarza",
+    "school:orez:zwycieski_zryw",
+    "school:orez:orez_kontratak",
+    "school:orez:stan_bitewny",
+    "school:protekcja:protekcja_podstawy_obrony",
+    "school:protekcja:plomienna_obrona",
+    "school:protekcja:grzmotniecie_tarcza",
+    "school:orez:wykorzystanie_slabosci",
+    "path:wojownik:gladiator:specjalizacja_topory",
+    "path:wojownik:gladiator:specjalizacja_tarcze",
+    "class:talent:wojownik:krzykacz",
+    "school:orez:okrzyk_bitewny",
+    "school:furia:demoralizujacy_okrzyk",
+    "school:protekcja:prowokujacy_okrzyk",
+    "school:protekcja:okrzyk_obronny",
+    "class:talent:wojownik:specjalizacja_orez"
+  ],
+  "permanentBonuses": [],
+  "bumBonusFromEquipment": 0,
+  "alchemy": {
+    "knownRecipeIds": [
+      "recipe:0:mikstura_prawdziwego_spokoju",
+      "recipe:0:mikstura_wewnetrznej_spojnosci",
+      "recipe:0:mikstura_plonacej_bramy",
+      "recipe:0:mikstura_niewidzialnosci",
+      "recipe:0:mikstura_pustynnego_zaru",
+      "recipe:0:mikstura_zlodowacenia",
+      "recipe:0:mikstura_wewnetrznego_ciepla",
+      "recipe:0:chlodnik"
+    ],
+    "completedQuestIds": [],
+    "ingredientStockById": {},
+    "brewedPotionStockByRecipeId": {},
+    "herbalismPrepSpentTotal": 0,
+    "alchemyPreparationPoints": 0,
+    "unlockedPerkIds": []
+  },
+  "weapons": [
+    {
+      "weight": 1,
+      "hitModifier": 0,
+      "type": "melee",
+      "damage": "d6+1/20 STR",
+      "count": 1,
+      "notes": "Zadanie obrażeń przy pomocy ataku podstawowego w zakresie 5+1/2 WS nakłada na cel efekt krwawienia. Zadaje on 2 punkty prawdziwych obrażeń na turę, przez 2 tury. [Nie kumuluje się].",
+      "name": "Topór"
+    },
+    {
+      "name": "Pawęż Poltriego",
+      "weight": 0.4,
+      "hitModifier": 0,
+      "damage": "",
+      "notes": "15% na Blok +3 STA, Efekt aktywny: Możesz aktywować tarczę, by zasłonić stojące za tobą istoty - Tarcza zaczyna liczyć się jak Rozkładana Barykada z Księgi Inżynierii. Akcja ta zajmuje 0,5 tury i liczy się jako akcja inne (można powtórzyć w turze z dowolnymi innymi akcjami). W czasie aktywacji można się poruszać, ale o połowę ruchu",
+      "count": 1,
+      "type": "other"
+    },
+    {
+      "hitModifier": 0,
+      "count": 5,
+      "type": "thrown",
+      "damage": "d6+1/20 STR",
+      "notes": "10% szansy na złamanie po strzale Zasięg rzutu równy jest 5+1/20 STR jednostek. Można używać również jako broni do walki w zwarciu, lecz szansa na trafienie jest wtedy zmniejszona o 10.",
+      "name": "Topór do miotania",
+      "weight": 0.2
+    }
+  ],
+  "equipment": {
+    "currency": {
+      "silver": 82,
+      "copper": 46,
+      "gold": 1
+    },
+    "encumbrance": 0,
+    "armor": [
+      {
+        "weight": 0,
+        "notes": "",
+        "slot": "Głowa",
+        "armorValue": 1,
+        "name": "Płytowe"
+      },
+      {
+        "armorValue": 1.5,
+        "slot": "Tułów",
+        "weight": 0,
+        "notes": "",
+        "name": "Płytowe"
+      },
+      {
+        "slot": "Ręce",
+        "notes": "",
+        "name": "Płytowe",
+        "armorValue": 1,
+        "weight": 0
+      },
+      {
+        "notes": "",
+        "armorValue": 1,
+        "weight": 0,
+        "slot": "Nogi",
+        "name": "Płytowe"
+      },
+      {
+        "notes": "",
+        "name": "",
+        "armorValue": 0,
+        "slot": "Głowa",
+        "weight": 0
+      },
+      {
+        "slot": "Tułów",
+        "weight": 0,
+        "armorValue": 0,
+        "notes": "",
+        "name": ""
+      },
+      {
+        "weight": 0,
+        "slot": "Ręce",
+        "armorValue": 0,
+        "name": "",
+        "notes": ""
+      },
+      {
+        "slot": "Nogi",
+        "notes": "",
+        "name": "",
+        "armorValue": 0,
+        "weight": 0
+      }
+    ],
+    "inventoryNotes": "prowiant na 4 dni pusta butelka taniego wina Odznaka od Sary z nocnej straży w darkshire - Dwa miecze skrzyżowane. Marchew 2kg 0.5j Pochodnia 1 srebra Pochodnię można zapalić. Wymaga rzutu na umiejętność „Sztuka Przetrwania”. 0,5 j. Fragment żebra szkieletu 1 potiony leczenia (1d8+4) 1 Mikstura pustynnego żaru (od olivera) (można zamieszać dla światła albo wypić by zadawać obrażenia od ognia, alby wyżucić by wybuchła) Pochodnia Velinde, nie zgasła od dawna.",
+    "items": []
+  },
+  "resources": {
+    "health": 25,
+    "energy": 3,
+    "stamina": 0,
+    "preparationPoints": 2,
+    "destinyPoints": 1,
+    "energyName": "Gniew",
+    "other": {
+      "name": "Triumf",
+      "max": 4,
+      "current": 0
+    }
+  },
+  "combat": {
+    "resistance": 0,
+    "reactions": 1,
+    "initiative": 0
+  },
+  "notes": [
+    {
+      "id": "04f18ef9-83af-43b0-aa1f-27f6f67b6648",
+      "title": "Notatka 21.11.2026",
+      "content": "Zaczynamy od skrzyżowania pod zmiemią. Mapa jest przykryta kartkami - fog of war. Nie ma tutaj Ralar Fanfala - worgena alfy alfy, tego dobrego alfy mocnego alfy pierwszego alfy. Tak powiedział duch velinde, który jak zobaczyliśmy, jest przyczepiony do szarfy i jakiejś broszki z księżycem. W jaskini jest podobno jeden słabszy worgen niż prawdziwy alfa. Velinde szukała wiedzy na temat worgenow u arcymaga Arugala, ale padła zanim osiagnela swoja misje. Arcymag jest dalej na wschód, ona nie wie ,",
+      "createdAt": "2026-11-21T13:43:02.500Z"
+    },
+    {
+      "id": "c39fd4f4-6123-4980-a8fe-788a26b7ec74",
+      "title": "Notatka 6.11.2026",
+      "content": "Rano Sali rozmawia z night elfkami i jakąś Dalissa i Ramirą. Dużo pierdolimy o głupotach. Pojechaliśmy, Zhara uważyła potiona na uśpienie, bo chcemy uśpić worgeny, idealnie worgena alfa, bo oddadzą mu jedzenie. Sali bardzo nie chce używać zgredka jako przynęty, więc Hamea idzie polować na jelenia. Wgl Sali stwierdziła że ustawi mnie z Ramirą Clearsong. Sali i Zhara idą szukać składników. I wtedy marek poszedł do kibla. Dalinar rzucał wiele słabych rizzóœ do Ramiry. - Czy masz jakiś przydo,",
+      "createdAt": "2026-11-06T19:22:12.374Z"
+    },
+    {
+      "id": "0cb8e997-aa77-4840-a7f8-b003a0d5a240",
+      "title": "Notatka 18.10.2026",
+      "content": "Powiedzieliśmy kolesiowi w więzieniu że jego żona się dalej puszcza, zlecił nam zadanie zabicia jej, i puści list do Ironforge do swoich bogatych ludków. Straż nocna poszła po dygotka. Pojechaliśmy do Ravenhill, Zhara i Hamea zakradły się do Oliwera i Svena. Backstory jest tutaj, Lars, kolega svena został przemieniony, sven poszedł go szukać, i sven też został zmieniony. Zhara dostała Statuetke kształtnej kobiety od Svena, może Worgen alfa opamięta się chociaż trochę jak to zobaczy. Jest ja,",
+      "createdAt": "2026-10-18T17:26:47.964Z"
+    },
+    {
+      "id": "ca37276d-8d70-43d7-9545-388faac3480a",
+      "title": "Notatka 8.10.2026",
+      "content": "W archiwach nic nie znaleźliśmy, poza tym że Bilbo Bagins nigdy nie żenił się. Nauczyliśmy się trochę o historii tego lasu, podobno kiedyś to było Brightwoods. Wtedy zły portal, podczas jednej z pierwszych wojen, i spaczyło to ten las. Wysłaliśmy list do Johna Warcrafta, który dał nam zlecenie w Stormwind, że chcemy podbić naszą stawkę z 4 Gp do 9 Gp za Varuiala Coldstalkera. To, no i pytanie czy ich magowie umieją rozpoznać runy magiczne które skopiowaliśmy z Obelisku z Amantytem nekromantów. ,",
+      "createdAt": "2026-10-08T19:30:39.235Z"
+    },
+    {
+      "id": "b7020bc9-dcbf-4f68-bd65-a2f09a649560",
+      "title": "Notatka 29.08.2026",
+      "content": "Jedziemy, hamea prowadzi wóz a Nilson świeci naokoło wozu. Widzimy coś po lewej, niebieskie światło i prawdopodobnie znowu Amantyt. We 3 schodzimy i zakradamy się tam. Było tam 3 nekromantów, 3 szkieletów, 1 kupa mięsa naokoło Obelisku z Amantytem, ale poszli sobie mówiąć coś o cmentarzu i że coś im się udało. Amantyt postarzał chwilowo rękę, i wywaliliśmy go z obelsku. Skopiowaliśmy go, jakieś różne runy z niego na kartkę papieru. Wracamy się do wozu. Na dalszej drodze marek nie chciał nam,",
+      "createdAt": "2026-08-29T16:36:55.327Z"
+    },
+    {
+      "id": "e8568c2c-e7ba-4018-bcbc-404eba2193aa",
+      "title": "Notatka 11.08.2026",
+      "content": "Wszyscy wstają rano, spotykamy się i przychodzimy do domu gdzie Zhara i Hamea spały w dwóch przysuniętych łóżkach. Dalinar dał w zastaw za opończę 1 złota i kość kościotrupa (udawaliśmy że morbentfela). Poszliśmy w 5 do Olivera Harrisa (alchemika). Oliwer badał przez noc kamień i przekonał Dygotka. Dalinar dostał od Oliwera za darmo miksturę pustynnego żaru. Zhara dostała proszki czasu z tamtego amantytu - wydłuża dwa razy efekty czasu. Dalinar dostał od Mary zapłatę za uratowanie Ashley. Ust,",
+      "createdAt": "2026-08-11T17:16:31.068Z"
+    },
+    {
+      "id": "b3fdead8-d4c3-46c7-8071-8e2aa4a2c9da",
+      "title": "Notatka 31.07.2026",
+      "content": "Dygotek zgodził się pójść z nami do Darkshire. Hamea wątpi że aresztowanie Dygotka wystarczy Svenowi, Sven chce go martwego. Poszliśmy do Olivera, i na prywatności wyjaśniliśmy do czego doszliśmy w sprawie Dygotka i Svena. Chcemy zrobić scenke zabicia Dygotka. Zbieramy: - czaskę - płatek marzeń (zmiane aparycji/usypiania) - wtajemiczamy dygotka Poszliśmy całym squadem z wozem w kierunku gaju druidów, na drodze spotkaliśmy wóz, jakąś krzyczącą kobietę na drodze do Westfall. Oni uciekali od j,",
+      "createdAt": "2026-07-31T18:35:09.311Z"
+    },
+    {
+      "id": "450fb751-25c2-422c-a91c-a66a7c18bb06",
+      "title": "Notatka 24.07.2026",
+      "content": "Obudziliśmy się, Dalinar zrobił masę przysiadów. Oczyściliśmy w kręgu czapke sali, teraz to \"Czapka pogromcy nekromantów\". Marek poszedł sisiu. Amalea poprosiła o kanapki nilsona :> . Kiedy Hamea wreszcie wraca do Gaju, wyruszamy w drogę, na Krócze Wzgórze, szukać Olivera - tego Worgena Alchemika. W drodze jakiś duch przechodzi nam przez drogę, jakiś duch kobiety która płacze i mówi, byśmy nie szli za nią. Sali w ogóle czuje magię, pewnie z tamtego wężowego pomnika co kiedyś zatrzymał czas,",
+      "createdAt": "2026-07-24T18:24:42.268Z"
+    },
+    {
+      "id": "7e4b4d3b-6370-4473-a518-bfdd0acbdd94",
+      "title": "Notatka 7.07.2026",
+      "content": "Mamy Nielsona i jego kanapeczki. Bierzemy bohatera i wóz. Zhara robi mikstury na wozie i udał jej się rzut. Tuż po wyjeździe z miasta mijaliśmy warzywniak Sali oraz katakumby z Elizą. W dalszej drodze usłyszeliśmy walkę nieumarłych: nekromanty i licza. Widzieliśmy jakieś błyski niebieskiego światła — pewnie była to magia lodu, którą wyczuł Dalinar. Nie walczyliśmy, poszliśmy dalej. Dojechaliśmy do grodu druidów. Uczyliśmy Nielsona, jak zrizzować Amalee. Trwa liturgia, więc musimy czekać. I,",
+      "createdAt": "2026-07-07T18:41:03.254Z"
+    },
+    {
+      "id": "fd0be78e-7502-476b-bf9b-ad65bfa6feb5",
+      "title": "Notatka 3.07.2026",
+      "content": "Wszyscy się otrzęsują z kurzu, Amalea nam dziękuję, mamy pogawędki, Amalea jednak nie kręciła z tym złym druidem Valorem. Valor byl kiedyś druidem w innym miejscu, miał tą kosę Elune. Pochodnia jest oczyszczona. Idziemy na górę z Hameą Valorn był ostatnio w ogrodzie z Belissą (Belistra?) Starbreeze. Ona stworzyła kult Watahy. Kosa Elune wyrywa się z kontroli, ona myślała że da radę ją okiełznać do zwalczania nieumarłych? Oni wspólnie strzegli tej kosy. Ok factcheck jednak nie byli razem w rom,",
+      "createdAt": "2026-07-03T18:24:50.721Z"
+    },
+    {
+      "id": "10df6980-7d1c-4890-a128-baee9bfb25e0",
+      "title": "Notatka 16.06.2026",
+      "content": "Glut na koniec wleciał w portal, portal zrobił się czerwony i przynieśliśmy w dzbanach wodę z studzienek. Dalinar dał radę 2x 7dzbanów. Staraliśmy się zamknąć to Stwory wyszły i powiedziały \"Armio pochłoniemy ich za kosę\" Powiedzili do Amalei \"Czy to jest to co sławiłaś i straciłaś głupcze\" \"Siewcy się mylili, przetrwają pierwotni\" \"Miałem strzec kosy, ... wy byście to przepaścili\" Amalea do big bad guy skorpion: \"Odpuść już, to ty Valorn\" \"Gdzie przepadłeś Stilbao\" Jest teoria że ten zły dru,",
+      "createdAt": "2026-06-16T18:14:34.867Z"
+    },
+    {
+      "id": "7cf37aa0-8eb2-4fa1-a333-ec9024bef6e9",
+      "title": "Notatka 14.06.2026",
+      "content": "Zaczynamy w kolistej świątyni. gurhan będzie się starał pomagać z odkoruptowaniem pochodni w trakcie rytułału. Podobno ostatnio jakiaś chmurka walczyłą z nimi, ale rudzielec ze swoimi sztyletami go odgonił. Ustawiamy się w podziemiach, gotowi do rytułału. Sali poszła się odlać. Wygralismy z normalnymi mobkami, zrespił się glut, zawalił na całym terenie.",
+      "createdAt": "2026-06-14T12:24:22.817Z"
+    },
+    {
+      "id": "b925302b-0a15-4f83-8ead-742198c76f30",
+      "title": "Notatka 16.05.2026",
+      "content": "Ranek - Schowałem zbroje do skrzyni i miecz na łóżko. Zeszliśmy na śniadanie, night elf, gnomka dalej tam są. Zamówiłem ryż z groszkiem, ale zamiast groszku ziemniaki a zamiast ryżu. Powiedziałem że zwykle jem surowe ziemniaki. Wymieniłem się na jedzenie z Sali. Gurhan chce z nami pójść do gaju, może druidzi pomogą z pochodnią. Poszliśmy najpierw jeszcze do ojca dziewczynkui którą uratowaliśmy, sharron. Sharron robi fajne origami. Ojciec sharron chce nam płacić, ale Marek robi zbyt dobrą ,",
+      "createdAt": "2026-05-16T12:58:31.029Z"
+    },
+    {
+      "id": "ff96eced-b5a1-4fd2-b130-83addeff8090",
+      "title": "Notatka 8.05.2026",
+      "content": "Zabieram tarczę starą spowrotem. Mamy pochodnię, jej światło nie jest za mocne, jest magiczne. Nasz plan to wrócić razem kupą do miasta, broniąc pochodni we 4. Rozmawialiśmy o tym czemu piersi są duże, są 3 teorie generalnie (dojrzałość płciowa, zasoby energetyczne i ukryta owulacja + zatrzymanie stałe chłopa) - wszystko wzieło się od tego że dranei są rzadkie na świecie. Zhara mówi że dranei się często witają (jako deflect bo zapomniała że niedawno się widziała) Robiliśmy przy sharron (dz,",
+      "createdAt": "2026-05-08T18:05:48.999Z"
+    },
+    {
+      "id": "17e16f89-d257-4a0b-9dee-7fed6eafbd90",
+      "title": "Notatka 2.05.2026",
+      "content": "Z nami jest Nielson Sali zidentyfikowałą mi tarcze, Szkielet był a good guy actually. Otwieramy drzwi z czaszką i klejnotami. Znaleźliszmy korytarze w 2 strony, ołtarz z drewnianym znakiem światłości, naokoło dużó mięsa zepsutego i z obrażeniami od kwasu. Zhara znalazła pierścionek. Przesliszmy przez tunel z szponów i tam byl most i koboldy. Koboldy bilismy ale sie poddaly i wykopią nam wyjście, dały nam świeczki na głowy. Koboldy nie lubią nieumarlych, nieumarli sie do nich dostali. Dzie,",
+      "createdAt": "2026-05-02T14:09:06.236Z"
+    },
+    {
+      "id": "d5e9edf4-63eb-4712-9771-ac7699214613",
+      "title": "Notatka 20.03.2026",
+      "content": "Święty apostoł praktykant Staruszek Nielson Nottlei. 10:00 na 6 godzin +5 wszystkie akcje. Poszliśmy drugi raz do nekromanty, Eliza jest w spokojnych ogrodach. Jesteśmy w krypcie, zeszliśmy na dół, zamkneliśmy drzwi na dół.Tam są jakieś nowe drzwi z czaszka i dziurami w oczodołach. Znaleźliśmy dziewczynkę, ona jest w trumnie. Mamy 2 klejnoty do otworzenia drzwi. Ja zlootowałem dużego zioma, dużo mam ciężaru przez to.",
+      "createdAt": "2026-03-20T19:43:16.924Z"
+    },
+    {
+      "id": "324476f6-1785-4022-a9fc-bc80261a7100",
+      "title": "Nowa notatka",
+      "content": "Złapaliśmy nekromantę Sterel pod farmą farmerki Sali. Przesłuchaliśmy go w lochach. TODO: poka cechy na battle mode notatki create om sidebar pancerz zle sie liczy magdzie zasięgi i szanse w Powietrze Pierwsza Pomoc & Medycyna [INT]  Zabezpieczenie Rany (1 tura) – przy sukcesie rzutu na tą umiejętność, przywracasz celowi 1d4 brakujących punktów życia. Po sukcesie, nie możesz znowu użyć na tym samym celu dopiero następnego dnia.  Leczenie Ran (10 minut) – przy sukcesie rzutu na tą umiejętnoś,",
+      "createdAt": "2026-02-28T18:35:22.134Z"
+    },
+    {
+      "id": "d5c7027c-da8a-4787-b6a3-5f8527ac0aca",
+      "title": "Notatka",
+      "content": "Quest: Varuial Coldstalker Donny Spark Jedziemy do DarkShire (nocna straż) Jest tu jeszcze Druid grove I krucze wzgórze (tam na samotnym wzgórzu zabili poprzedniego nokromante Morbenda) Ogłoszenia - Zaginela sharron wschodna brama - Ochrona dla kawarany południe od darkshire - Awanturnicy do poszukiwania artefaktu ważnego artefaktu pochodni świętego płomienia, by bronić miasta. 5 miedziaków za kg marchwii Straż chce najbardziej pomocy z artefaktem Awanturnicy z nekromantą Morbendem podobn,",
+      "createdAt": "2026-02-28T17:58:59.784Z"
+    }
+  ],
+  "scratchNotes": "-25 na wszystko na ileś godzin, spada o 10 za godzine ",
+  "modifiers": [
+    {
+      "id": "v1:equipment:STA",
+      "target": {
+        "kind": "characteristic",
+        "stat": "STA"
+      },
+      "amount": 3,
+      "source": "equipment",
+      "label": "Ekwipunek",
+      "temporary": false,
+      "freeFromGm": false
+    }
+  ],
+  "customSkillRanks": {},
+  "migration": {
+    "from": 1,
+    "at": "2026-12-04T00:00:00.000Z",
+    "report": [
+      {
+        "kind": "equipment",
+        "id": "v1:equipment:STA",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "keptAsModifier"
+      },
+      {
+        "kind": "classResourceMaxReplaced",
+        "id": "classResource",
+        "oldValue": 3,
+        "newValue": "wyliczane z zasad",
+        "action": "derived"
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "zastraszanie",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "sztuka-przetrwania",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "atletyka",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "pierwsza-pomoc",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "plywanie",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "przeszukiwanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "akrobatyka",
+        "oldValue": 2,
+        "newValue": 2,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 2,
+          "levelsBought": 2
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "mbb",
+        "oldValue": 3,
+        "newValue": 3,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 3,
+          "levelsBought": 1
+        }
+      },
+      {
+        "kind": "skillRanksAssumedBought",
+        "id": "targowanie",
+        "oldValue": 1,
+        "newValue": 1,
+        "action": "assumedBought",
+        "detail": {
+          "rank": 1,
+          "levelsBought": 1
+        }
+      }
+    ]
+  }
+}

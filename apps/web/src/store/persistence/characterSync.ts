@@ -1,15 +1,29 @@
 /**
  * Why: keep the zustand character store aligned with the chosen persistence backend.
  * Use in: store hydration and autosave so auth state cleanly switches between local and cloud storage.
+ * Save format (#35): every write is a v2 save (domain/save/persist.ts); a v1
+ * save found in localStorage or a cloud document is migrated on load.
+ * Older open tabs: a tab opened before the v2 deploy never re-reads storage
+ * and keeps writing v1 to the same key / document. This file mirrors every
+ * v2 write (localStorage `V2_MIRROR_KEY`, or a per-document cloud mirror),
+ * so a later load sees "v1 record + newer v2 mirror", migrates the old tab's
+ * v1 write (it holds the player's latest edit) and reports it as
+ * `staleTabWrite`, keeping the replaced v2 save in `migration.replacedV2`.
+ * The old tab can overwrite, but never silently, and the v2 data stays
+ * recoverable. `meta.savedAt` orders the writes.
  * Keep out: HTTP details (cloudCharacterRepository) and character mutation logic.
  */
+import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
+  V2_MIRROR_KEY,
   createDefaultLoadedCharacter,
   loadCharacterFromStorage,
+  readCloudMirror,
   saveCharacterToStorage,
   toPersistedCharacter,
-} from "@/domain/character/persistence";
+  writeCloudMirror,
+} from "@/domain/save/persist";
 import {
   type CharacterOwner,
   useCharacterOwnerStore,
@@ -51,10 +65,23 @@ const currentOwner = () => useCharacterOwnerStore.getState().owner;
 
 const shouldUseLocalStorage = (): boolean => cloudUserId === null;
 
+/**
+ * A v1 cloud save migrated while its load was in flight (saves are held
+ * back then): written back as v2 once the load ends, so the next open reads
+ * v2 instead of migrating (and reporting) the same v1 save again.
+ */
+let migratedCloudWriteBack: {
+  character: Character;
+  owner: CharacterOwner | null;
+} | null = null;
+
 export const setCloudLoadInProgress = (value: boolean) => {
   // Save the pending edit of the character being replaced first (into its own owner's account).
   if (value) debouncedSaveToCloud.flush();
   cloudLoadInProgress = value;
+  const pending = migratedCloudWriteBack;
+  migratedCloudWriteBack = null;
+  if (!value && pending) saveToCloud(pending.character, pending.owner);
 };
 
 const saveToStorage = (character: Character) => {
@@ -133,16 +160,20 @@ const saveToCloud = (
   character: Character,
   owner: CharacterOwner | null,
 ): void => {
-  if (!cloudUserId) return;
+  const userId = cloudUserId;
+  if (!userId) return;
   trackActiveCloudCharacter(character, owner);
   if (cloudLoadInProgress) return;
   const slug = nameToSlug(character.name || "unnamed");
+  const envelope = toPersistedCharacter(character);
   void saveCharacter(
     slug,
-    toPersistedCharacter(character) as unknown as Record<string, unknown>,
+    envelope as unknown as Record<string, unknown>,
     owner?.id,
   ).then((ok) => {
     if (ok) {
+      // The mirror belongs to the document's account (another player's, for an admin).
+      writeCloudMirror(owner?.id ?? userId, slug, envelope);
       settleSaveStatus();
       return;
     }
@@ -175,7 +206,7 @@ export const queueCharacterSync = (character: Character) => {
 
 export const syncCharacterImmediately = (
   character: Character,
-  options?: { syncCloud?: boolean },
+  options?: { syncCloud?: boolean; migrated?: boolean },
 ) => {
   setUiSaveStatus("saving");
   // A pending edit of the previous character still saves into its own account (owner captured at queue time).
@@ -184,6 +215,11 @@ export const syncCharacterImmediately = (
   stagedOwner = null;
   useCharacterOwnerStore.setState({ owner });
   trackActiveCloudCharacter(character, owner);
+  if (options?.migrated && cloudLoadInProgress) {
+    migratedCloudWriteBack = { character, owner };
+    settleSaveStatus();
+    return;
+  }
   if (options?.syncCloud) {
     saveToCloud(character, owner);
     return;
@@ -196,9 +232,16 @@ type PersistedCharacterSlice = { character: Character };
 export const characterStorePersistStorage: PersistStorage<PersistedCharacterSlice> =
   {
     getItem: (_name): StorageValue<PersistedCharacterSlice> => {
+      let migrated: Character | undefined;
       const character = shouldUseLocalStorage()
-        ? loadCharacterFromStorage()
+        ? loadCharacterFromStorage(globalThis.localStorage, (result) => {
+            migrated = result;
+            trackSaveMigration(result, "local");
+          })
         : createDefaultLoadedCharacter();
+      // Write a migrated save back at once, so the next load reads v2 instead
+      // of migrating (and reporting) the same v1 save again.
+      if (migrated) saveToStorage(migrated);
 
       return {
         state: { character },
@@ -211,5 +254,10 @@ export const characterStorePersistStorage: PersistStorage<PersistedCharacterSlic
     removeItem: (_name) => {
       if (!shouldUseLocalStorage()) return;
       globalThis.localStorage?.removeItem(CHARACTER_STORAGE_KEY);
+      globalThis.localStorage?.removeItem(V2_MIRROR_KEY);
     },
   };
+
+/** The cloud mirror of a document, for importJSON (see the header). */
+export const cloudMirrorFor = (uid: string, slug: string): unknown =>
+  readCloudMirror(uid, slug);

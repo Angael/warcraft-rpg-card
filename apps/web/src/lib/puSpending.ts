@@ -1,5 +1,5 @@
 /**
- * Why: compute PU spending summaries and detailed allocation breakdowns.
+ * Why: compute PU spending summaries and detailed allocation breakdowns; the basic pool is level PU plus handbook `freeBasicPu` grants (the class "+N PU na wybrane umiejętności podstawowe" included) plus duplicate refunds.
  * Use in: skill point and progression summary UI.
  * Keep out: component rendering and store mutation logic.
  */
@@ -10,7 +10,6 @@ import {
   calculateAlchemyRecipePuSpending,
 } from "@/lib/alchemy/freeRecipes";
 import { calculateTotalBasicPU, calculateTotalPU } from "@/lib/calculations";
-import { getClassStartingData } from "@/lib/classStartingData";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { calculateStartingDuplicateRefundPU } from "@/lib/startingDuplicateRefunds";
 import type { Character } from "@/types/character";
@@ -114,16 +113,38 @@ export const calculateComputedPUSpending = (
     });
   }
   const abilityDetails: ComputedPUSpending["details"]["abilities"] = [];
+  // Granted = some choice reaches it in the engine (#35), not the v1 stored
+  // sources; a legacy-held ability (v1 only) keeps its old free status.
+  const engineGranted = new Set<string>();
+  const legacyHeld = new Set<string>();
+  for (const derivedAbility of Object.values(
+    deriveFromV1(character).abilities,
+  )) {
+    const target = derivedAbility.legacy
+      ? legacyHeld
+      : derivedAbility.grantedBy.length > 0
+        ? engineGranted
+        : undefined;
+    for (const v1Id of derivedAbility.v1Ids) target?.add(v1Id);
+  }
   const abilities = (character.abilities?.abilities ?? []).reduce(
     (total, ability, index) => {
-      const resolved = resolveAbility(ability);
-      const paidCost = resolved.puCost;
+      const resolved = resolveAbility({
+        ...ability,
+        grantedBySourceIds: [],
+      });
+      const id = ability.abilityId ?? "";
+      // A legacy-held ability counts as granted (free) as v1 had it, and is
+      // labelled legacy in the sheet.
+      const granted =
+        engineGranted.has(id) || (legacyHeld.has(id) && !ability.bought);
+      const paidCost = granted ? 0 : resolved.puCost;
       abilityDetails.push({
         abilityKey: ability.abilityId ?? `custom:${index}`,
         abilityId: ability.abilityId,
         name: resolved.name,
         paidCost,
-        granted: (ability.grantedBySourceIds ?? []).length > 0,
+        granted,
         bought: Boolean(ability.bought),
       });
       return total + paidCost;
@@ -131,12 +152,12 @@ export const calculateComputedPUSpending = (
     0,
   );
 
-  const classFreeBasicPU =
-    getClassStartingData(character.classId)?.freePUBasic ?? 0;
+  const derivedPoints = deriveFromV1(character).points;
+  // The class's "+N PU na wybrane umiejętności podstawowe" is a handbook
+  // `freeBasicPu` grant on the class entry, already in derivedPoints.
   const totalBasicPU = calculateTotalBasicPU(
     character.experience.level,
-    classFreeBasicPU +
-      (character.talentPointBonuses.freeBasicPu ?? 0) +
+    derivedPoints.freeBasicPu.total +
       calculateStartingDuplicateRefundPU(character).basic,
   );
   const alchemyRecipeSpending = calculateAlchemyRecipePuSpending(character);
@@ -144,11 +165,16 @@ export const calculateComputedPUSpending = (
   // pay for the part that exceeds currently available basic PU.
   const spentBasicPU = Math.min(basicSkills, totalBasicPU);
   const overflowBasicToPU = Math.max(0, basicSkills - totalBasicPU);
+  // Restricted PU grants (handbook `points` pools) pay for their own category
+  // first; only the rest is paid from general PU, like the basic pool.
+  // TODO(rules): Torga's PU is for active abilities only; not enforced.
+  const fromPool = (spent: number, pool: number) =>
+    Math.max(0, spent - Math.max(0, pool));
   const totalSpentPU =
     characteristics +
-    battleSkills +
-    advancedSkills +
-    abilities +
+    fromPool(battleSkills, derivedPoints.battleSkillPu.total) +
+    fromPool(advancedSkills, derivedPoints.advancedSkillPu.total) +
+    fromPool(abilities, derivedPoints.abilityPu.total) +
     alchemyRecipeSpending.totalSpentPU +
     overflowBasicToPU;
 
@@ -194,18 +220,17 @@ export const calculatePuPools = (
   // Why: duplicate starting skills (race vs class) refund PU — basic into the
   // basic pool, battle/advanced into general PU (handbook creation step 3).
   const duplicateRefund = calculateStartingDuplicateRefundPU(character);
-  const grantedGeneralPU = Object.values(
-    character.grantLedger.pointsBonuses.generalPu ?? {},
-  ).reduce((sum, amount) => sum + amount, 0);
+  // Engine values (#35): handbook PU grants, the v1 "ability or PU" option,
+  // and legacy floors from the save's ledger.
+  const derivedPoints = deriveFromV1(character).points;
+  const grantedGeneralPU = derivedPoints.generalPu.total;
   const generalTotal =
     calculateTotalPU(character.experience.level) +
     duplicateRefund.general +
     grantedGeneralPU;
   const basicTotal = calculateTotalBasicPU(
     character.experience.level,
-    (getClassStartingData(character.classId)?.freePUBasic ?? 0) +
-      (character.talentPointBonuses.freeBasicPu ?? 0) +
-      duplicateRefund.basic,
+    derivedPoints.freeBasicPu.total + duplicateRefund.basic,
   );
   return {
     general: {

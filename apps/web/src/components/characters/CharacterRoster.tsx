@@ -17,7 +17,10 @@ import {
   nameToSlug,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
-import { setCloudLoadInProgress } from "@/store/persistence/characterSync";
+import {
+  cloudMirrorFor,
+  setCloudLoadInProgress,
+} from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
   Button,
@@ -122,7 +125,10 @@ export function CharacterRoster() {
         setError("Nie znaleziono postaci w chmurze.");
         return;
       }
-      const result = importJSON(JSON.stringify(raw));
+      const result = importJSON(JSON.stringify(raw), {
+        source: "cloud",
+        mirror: cloudMirrorFor(user.id, meta.slug),
+      });
       if (!result.success) {
         setError(result.error || "Nie udało się wczytać postaci z chmury.");
         return;

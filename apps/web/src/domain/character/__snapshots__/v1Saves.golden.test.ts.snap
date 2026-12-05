@@ -12,7 +12,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "race:ludzie",
           ],
-          "hasHelperNote": true,
           "helperNote": "5",
           "isPassive": undefined,
           "name": undefined,
@@ -25,7 +24,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "race:ludzie",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -38,7 +36,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "origin:ludzie__upadle_krolestwa",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -51,7 +48,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "origin:ludzie__upadle_krolestwa",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -64,7 +60,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "class:wojownik",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -77,7 +72,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "class:wojownik",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -90,7 +84,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "class:wojownik",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -101,7 +94,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -112,7 +104,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -123,7 +114,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -134,7 +124,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -145,7 +134,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -156,7 +144,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -167,7 +154,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -178,7 +164,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -191,7 +176,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "wojownik_wojownik_gladiator_4",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -204,7 +188,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "wojownik_wojownik_gladiator_7",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -217,7 +200,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "wojownik::talent::5",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -230,7 +212,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "wojownik::talent::5",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -243,7 +224,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "wojownik::talent::5",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -256,7 +236,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "wojownik::talent::5",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -269,7 +248,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "wojownik::talent::5",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -282,7 +260,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
           "grantedBySourceIds": [
             "wojownik::talent::10",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -599,9 +576,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
         },
         "origin:ludzie__upadle_krolestwa": {
           "sztuka-przetrwania": 0,
-        },
-        "wojownik_wojownik_gladiator_1": {
-          "parada": 1,
         },
       },
       "skillRankGrantsByKey": {
@@ -1443,7 +1417,6 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
       "bonus": 0,
       "chances": [
         31,
-        22,
       ],
       "rank": 0,
     },
@@ -1628,7 +1601,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "race:sethrakowie",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1641,7 +1613,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "race:sethrakowie",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1654,7 +1625,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "class:druid",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1665,7 +1635,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": "Przemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury. W tej formie trafienia krytyczne nakładają Jad Węża, która zada celowi na początku jego tury 1d4 prawdziwych obrażeń (utrzymuje się przez 2 kolejne tury celu) Forma również zapewnia również podstawowe efekty Formy Kota i Niedźwiedzia, oraz umożliwia użycie talentu "Strzał Kobry" łowcy jako strzał bronią miotaną (szansa BS+MBB+5) podczas przebywania w obu formach. Obrażeni,",
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": "Forma Kobry",
@@ -1676,7 +1645,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1687,7 +1655,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1698,7 +1665,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1709,7 +1675,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1720,7 +1685,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1731,7 +1695,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1742,7 +1705,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1753,7 +1715,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1764,7 +1725,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1777,7 +1737,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "druid_druid_druid_kla_1",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1790,7 +1749,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "druid_druid_druid_kla_1",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1803,7 +1761,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "druid_druid_druid_kla_1",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1816,7 +1773,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "druid_druid_druid_kla_4",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1829,7 +1785,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "druid_druid_druid_kla_9",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1842,7 +1797,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "druid::talent::5",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -1855,7 +1809,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
           "grantedBySourceIds": [
             "druid::talent::10",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -2944,7 +2897,6 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
       "bonus": 0,
       "chances": [
         30.5,
-        35,
       ],
       "rank": 0,
     },
@@ -3129,7 +3081,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "race:draenei",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3142,7 +3093,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "origin:draenei__draenei_z_exodaru",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3153,7 +3103,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3164,7 +3113,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3175,7 +3123,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3186,7 +3133,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3197,7 +3143,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "bought": true,
           "description": undefined,
           "grantedBySourceIds": [],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3210,7 +3155,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr_lotr_truciciel_1",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3223,7 +3167,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr_lotr_truciciel_1",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3236,7 +3179,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr_lotr_truciciel_1",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3249,7 +3191,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr_lotr_truciciel_1",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3262,7 +3203,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr_lotr_truciciel_1",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3275,7 +3215,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr_lotr_truciciel_4",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3288,7 +3227,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr_lotr_truciciel_4",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3301,7 +3239,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr_lotr_truciciel_9",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3314,7 +3251,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr::talent::5",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -3327,7 +3263,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
           "grantedBySourceIds": [
             "lotr::talent::10",
           ],
-          "hasHelperNote": undefined,
           "helperNote": undefined,
           "isPassive": undefined,
           "name": undefined,
@@ -4663,7 +4598,6 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
       "bonus": 10,
       "chances": [
         40,
-        44.5,
       ],
       "rank": 1,
     },

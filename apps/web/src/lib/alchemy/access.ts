@@ -1,9 +1,10 @@
 /**
- * Why: answer whether a character has access to alchemy features and may learn a recipe circle (Circle III gating).
+ * Why: answer whether a character has access to alchemy features and may learn a recipe circle (Circle III gating); book access and circle III come from the engine (#35, rebuilt from the handbook).
  * Use in: tab gating, alchemy UI, and the recipe-learning mutation.
  * Keep out: recipe calculations and inventory mutations.
  */
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import type { Character } from "@/types/character";
@@ -19,11 +20,9 @@ export const hasAlchemyCircleAccess = (
     character.classPathId !== CLASS_PATH_ID.lotr_truciciel
   )
     return true;
-  const unlocked =
-    character.abilities.unlockedClassAbilityCircles?.[
-      ABILITY_SCHOOL_ID.prawa_mikstur
-    ] ?? 0;
-  return unlocked >= circle;
+  const circles =
+    deriveFromV1(character).schoolCircles[ABILITY_SCHOOL_ID.prawa_mikstur];
+  return (circles?.parts.length ? 3 : 2) >= circle;
 };
 
 /**
@@ -48,9 +47,7 @@ const FIELD_EXPERIENCE_ABILITY_ID = "school:prawa_mikstur:doswiadczenie_polowe";
 
 export const hasAlchemySchoolAccess = (character: Character): boolean => {
   if (
-    character.abilities.unlockedClassAbilitySchools.includes(
-      ABILITY_SCHOOL_ID.prawa_mikstur,
-    )
+    deriveFromV1(character).unlockedSchools[ABILITY_SCHOOL_ID.prawa_mikstur]
   ) {
     return true;
   }

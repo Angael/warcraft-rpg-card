@@ -14,15 +14,23 @@ import {
 } from "./handbookGrants";
 import { mapV1Id, mapV1PathOption } from "./idMap/idMap";
 
-/** skill key → "2" (rank) or "+1" (increase); one map per v1 source. */
+/**
+ * skill key → "2" (rank) or "+1" (increase), "<key> chance" → "+5"; one map
+ * per v1 source.
+ */
 type SkillGrantSummary = Record<string, string>;
 
 const v1Summary = (
   grants: readonly { skillKey: string; rank: number }[] = [],
-): SkillGrantSummary =>
-  Object.fromEntries(
+  chances: readonly { skillKey: string; amount: number }[] = [],
+): SkillGrantSummary => ({
+  ...Object.fromEntries(
     grants.map((grant) => [grant.skillKey, String(grant.rank)]),
-  );
+  ),
+  ...Object.fromEntries(
+    chances.map((grant) => [`${grant.skillKey} chance`, `+${grant.amount}`]),
+  ),
+});
 
 const handbookSummary = (
   entryIds: readonly (string | undefined)[],
@@ -40,6 +48,10 @@ const handbookSummary = (
   }
   for (const [key, parts] of Object.entries(result.increases)) {
     summary[key] = `+${parts.reduce((total, part) => total + part.amount, 0)}`;
+  }
+  for (const [key, parts] of Object.entries(result.chances)) {
+    summary[`${key} chance`] =
+      `+${parts.reduce((total, part) => total + part.amount, 0)}`;
   }
   return summary;
 };
@@ -98,7 +110,9 @@ const allDifferences = (): string[] => {
         ? handbookChoiceOptions(entryId, "advanced_skill")?.find(
             (candidate) =>
               candidate.grants
-                .map((grant) => skillKeyOf(grant.skillId))
+                .map((grant) =>
+                  "skillId" in grant ? skillKeyOf(grant.skillId) : undefined,
+                )
                 .sort()
                 .join() === v1Keys,
           )
@@ -123,6 +137,7 @@ const allDifferences = (): string[] => {
         found.push(
           ...differences(
             `path:${pathId}/${option.optionId}`,
+            // v1 path options have no chance grant kind.
             v1Summary(option.grants?.skillRanks),
             handbookSummary(mapV1PathOption(pathId, option.optionId) ?? []),
           ),
@@ -136,7 +151,10 @@ const allDifferences = (): string[] => {
         found.push(
           ...differences(
             `talent:${classId}/${option.optionId}`,
-            v1Summary(option.grants?.skillRanks),
+            v1Summary(
+              option.grants?.skillRanks,
+              option.grants?.skillChanceBonuses,
+            ),
             handbookSummary([
               mapV1Id("talents", `${classId}/${option.optionId}`),
             ]),
@@ -151,24 +169,23 @@ const allDifferences = (): string[] => {
 /**
  * Where the handbook grants (10.1.0, the truth per #35 decision 3) and v1 rule
  * data (9.3.0) disagree. Race and origin grants include their handbook child
- * abilities (parentage), not v1's race books. Shadow mode reports these on real
- * saves until the sheet switches to the handbook grants; each needs a decision
- * there (the migrator turns covered bought levels into refunds).
+ * abilities (parentage), not v1's race books. The sheet reads the handbook
+ * grants; v1 rule data only still feeds the v1 ledger (old-save reading and
+ * the legacy floors in derive.ts), so these show up in shadow mode as
+ * intended differences, never on the sheet.
  */
 const KNOWN_DIFFERENCES = [
-  // TODO(v1 drift): "Magia w Żyłach", "Głowa do Magii", "Maczuga od kołyski"
-  // give one level above the class grant (owner ruling 2026-12-04, see
-  // FORMAT.md › Grants). v1 skill grants only set an absolute rank
-  // (UnifiedSkillRankGrant); a "+1 on top" kind would mean changing the v1
-  // grant engine, so this waits for the new engine.
+  // "Magia w Żyłach", "Głowa do Magii", "Maczuga od kołyski": a standing level
+  // above the class grant (owner ruling 2026-12-04, FORMAT.md › Grants). v1
+  // skill grants only set an absolute rank, so v1 gives nothing here.
   "race:wysokie_elfy sm: v1 -, handbook +1",
   "origin:nocne_elfy__wysoko_urodzeni sm: v1 -, handbook +1",
   "origin:nagi__syrena sm: v1 -, handbook +1",
   "origin:ogry__ogrzy_magowie sm: v1 -, handbook +1",
   "race:ogry mbb: v1 -, handbook +1",
-  // TODO(v1 drift): "rośnie na poziom wyżej" is one level above the current
-  // rank, even past the purchase cap. v1 can only grant an absolute rank (1),
-  // so a rank already at 1+ gains nothing; same engine limit as above.
+  // "Rośnie na poziom wyżej" is one level above the current rank, even past
+  // the purchase cap; v1 grants an absolute rank 1, which adds nothing to a
+  // rank already at 1+.
   "talent:lotr/treningi_sprawnosciowe akrobatyka: v1 1, handbook +1",
   "talent:lotr/treningi_sprawnosciowe atletyka: v1 1, handbook +1",
 ];
@@ -218,9 +235,10 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
       for (const grant of grants) {
         if (grant.kind === "choice") {
           for (const option of grant.options) {
-            for (const inner of option.grants) skillIds.add(inner.skillId);
+            for (const inner of option.grants)
+              if ("skillId" in inner) skillIds.add(inner.skillId);
           }
-        } else if (grant.kind !== "ability") skillIds.add(grant.skillId);
+        } else if ("skillId" in grant) skillIds.add(grant.skillId);
       }
     }
     expect([...skillIds].filter((id) => !skillKeyOf(id))).toEqual([]);
@@ -260,7 +278,8 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
     expect(result.increases.majsterkowanie).toEqual([
       { sourceId: "path", amount: 1 },
     ]);
-    expect(result.pendingChoices).toEqual([]);
+    // Only the class's "+2 STA lub +2 CHA", which has no pick here.
+    expect(result.pendingChoices).toEqual(["class:wojownik/characteristic"]);
   });
 
   it("follows race abilities only from their race", () => {
@@ -287,6 +306,7 @@ describe("handbook skill grants (#35 grants rebuilt from choices: skills)", () =
     const lowca = [{ sourceId: "class:lowca", entryId: "class:lowca" }];
     expect(collectSkillGrants(lowca, {}).pendingChoices).toEqual([
       "class:lowca/advanced_skill",
+      "class:lowca/starter_ability",
     ]);
     const picked = collectSkillGrants(lowca, {
       "class:lowca/advanced_skill": "mistrzostwo_broni_strzeleckiej",

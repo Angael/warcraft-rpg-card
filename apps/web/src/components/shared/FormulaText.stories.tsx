@@ -33,6 +33,19 @@ export const Standalone: Story = {
   args: { text: "UM + 10", standalone: true },
 };
 
+/** An ability card's "Szansa:" line with a book-wide talent bonus (hover the number). */
+export const ChanceBonus: Story = {
+  args: {
+    text: "Typ: natychmiastowe\nKoszt: 1 Energii\nSzansa: UM + 10",
+    chanceBonuses: [{ label: "Talent: Wielki Uzdrowiciel", amount: 5 }],
+  },
+  render: (args) => (
+    <Text as="p" style={{ whiteSpace: "pre-wrap" }}>
+      <FormulaText {...args} />
+    </Text>
+  ),
+};
+
 export const WithoutCharacter: Story = {
   args: { values: null },
 };
@@ -41,6 +54,13 @@ const breakdown = (t: string) => {
   const seg = resolveFormulas(t, values, true).find(
     (x) => x.type === "formula",
   );
+  return seg?.type === "formula" ? <FormulaBreakdown segment={seg} /> : null;
+};
+
+const chanceBreakdown = (t: string) => {
+  const seg = resolveFormulas(t, values, false, [
+    { label: "Talent: Zabójca Cieni", amount: 5 },
+  ]).find((x) => x.type === "formula");
   return seg?.type === "formula" ? <FormulaBreakdown segment={seg} /> : null;
 };
 
@@ -61,6 +81,12 @@ export const Breakdowns: Story = {
           {breakdown(t)}
         </Stack>
       ))}
+      <Stack gap="xs">
+        <Text size="sm" color="muted">
+          Szansa: Ukrycie + 10 (talent +5)
+        </Text>
+        {chanceBreakdown("Szansa: Ukrycie + 10")}
+      </Stack>
     </Stack>
   ),
 };

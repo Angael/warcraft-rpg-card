@@ -1,6 +1,9 @@
+import { adjustManualModifier } from "@/domain/character/mutations";
+import { classResourceAsOther } from "@/domain/save/saveV2";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import {
   Button,
   Group,
@@ -84,11 +87,36 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   );
   const replaceCharacter = useCharacterStore((state) => state.replaceCharacter);
 
-  const { health, energy, energyName, stamina, other } = character.resources;
+  // Maxima come from the engine (#35): grants from the handbook plus hand
+  // edits. The stored max fields are v1's and only hold the hand-edit part.
+  const derived = useDerivedCharacter();
+  const { energyName } = character.resources;
+  // The class resource (Triumf) takes its maximum from the engine (#35): not editable here.
+  const other = classResourceAsOther(
+    character.resources.other,
+    derived.resources.classResource,
+  );
+  const otherIsClassResource =
+    derived.resources.classResource.max !== undefined &&
+    other.max === derived.resources.classResource.max &&
+    other.name.toLocaleLowerCase("pl-PL") ===
+      (derived.resources.classResource.name ?? "").toLocaleLowerCase("pl-PL");
+  const health = {
+    ...character.resources.health,
+    max: derived.resources.health.max,
+  };
+  const energy = {
+    ...character.resources.energy,
+    max: derived.resources.energy.max,
+  };
+  const stamina = {
+    ...character.resources.stamina,
+    max: derived.resources.stamina.max,
+  };
   const preparationPoints = character.resources.preparationPoints;
   const destinyPoints = character.resources.destinyPoints;
-  const maxPreparationPoints = character.resources.maxPreparationPoints;
-  const maxDestinyPoints = character.resources.maxDestinyPoints;
+  const maxPreparationPoints = derived.resources.preparationPoints.max;
+  const maxDestinyPoints = derived.resources.destinyPoints.max;
   const alchemyPreparationPoints = character.alchemy.alchemyPreparationPoints;
   const alchemyPreparationMax = calculateAlchemyPreparationPoints(
     getCharacteristicTotal("INT"),
@@ -149,9 +177,21 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
       Math.floor(Number(draftDestinyMax) || 0),
     );
 
-    const baseHealth = health.max - character.resources.maxHealthBonus;
-    const baseEnergy = energy.max - character.resources.maxEnergyBonus;
-    const baseStamina = stamina.max - character.resources.maxStaminaBonus;
+    // A new maximum is a manual modifier on that maximum (#35 decision 1):
+    // the difference to the derived maximum is added to it.
+    let edited = character;
+    for (const [resource, next, current] of [
+      ["health", nextHealthMax, health.max],
+      ["energy", nextEnergyMax, energy.max],
+      ["stamina", nextStaminaMax, stamina.max],
+      ["destinyPoints", nextDestinyMax, maxDestinyPoints],
+    ] as const) {
+      edited = adjustManualModifier(
+        edited,
+        { kind: "resourceMax", resource },
+        next - current,
+      );
+    }
 
     const normalizedOtherName = draftOtherName.trim();
     const normalizedOtherMax = Math.max(0, Number(draftOtherMax) || 0);
@@ -169,14 +209,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
       : { name: "", current: 0, max: 0 };
 
     replaceCharacter({
-      ...character,
+      ...edited,
       resources: {
-        ...character.resources,
-        maxHealthBonus: nextHealthMax - baseHealth,
-        maxEnergyBonus: nextEnergyMax - baseEnergy,
-        maxStaminaBonus: nextStaminaMax - baseStamina,
-        maxPreparationPoints: nextPreparationMax,
-        maxDestinyPoints: nextDestinyMax,
+        ...edited.resources,
         health: {
           ...health,
           current: Math.min(health.current, nextHealthMax),
@@ -458,9 +493,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             </Grid.Col>
             <Grid.Col span={4}>
               <NumberInput
-                label="Maks"
+                label={otherIsClassResource ? "Maks (z zasad)" : "Maks"}
                 min={0}
-                disabled={!draftOtherEnabled}
+                disabled={!draftOtherEnabled || otherIsClassResource}
                 value={draftOtherMax}
                 onChange={(value) => setDraftOtherMax(Number(value) || 0)}
               />

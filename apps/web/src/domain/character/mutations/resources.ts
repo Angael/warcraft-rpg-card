@@ -1,13 +1,18 @@
+/**
+ * Why: character mutations for resources (current/max values, energy name,
+ * other resource) and the sheet's skill rank purchase (#35: bought levels
+ * chosen by the engine).
+ * Use in: the character store actions (re-exported from ../mutations.ts).
+ * Keep out: rank and resource maths (domain/engine, lib/calculations).
+ */
 import {
-  getMinGrantedSkillRank,
   normalizeHealthCurrentValue,
   normalizeNonNegativeValue,
   normalizeResourceValue,
 } from "@/domain/character/persistence";
-import {
-  getMaxRankForLevel,
-  getSkillReferenceByKey,
-} from "@/lib/skillReferenceData";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { levelsForRank, maxRank } from "@/domain/engine/skills";
+import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import type { Resource } from "@/types/schemas";
 import { produce } from "immer";
@@ -23,7 +28,7 @@ export const updateTrackedResource = (
   const currentMax =
     updates.max !== undefined
       ? normalizeResourceValue(updates.max)
-      : character.resources[resource].max;
+      : deriveFromV1(character).resources[resource].max;
 
   if (updates.current !== undefined) {
     normalizedUpdates.current =
@@ -47,7 +52,7 @@ export const updatePreparationPoints = (
 ): Character => {
   const normalizedPoints = normalizeResourceValue(points);
   const maxPoints = normalizeNonNegativeValue(
-    character.resources.maxPreparationPoints,
+    deriveFromV1(character).resources.preparationPoints.max,
   );
 
   return produce(character, (draft) => {
@@ -61,7 +66,7 @@ export const updateDestinyPoints = (
 ): Character => {
   const normalizedPoints = normalizeResourceValue(points);
   const maxPoints = normalizeNonNegativeValue(
-    character.resources.maxDestinyPoints,
+    deriveFromV1(character).resources.destinyPoints.max,
   );
 
   return produce(character, (draft) => {
@@ -94,25 +99,25 @@ export const updateOtherResource = (
     Object.assign(draft.resources.other, updates);
   });
 
+/**
+ * Sets a skill's PU-bought rank. The engine decides which levels that buys or
+ * sells (#35 decision 2) and the entry stores them as `boughtLevels`; `rank`
+ * keeps the resulting rank for code that still reads the v1 value (stamina
+ * maximum until the resources area, older open tabs).
+ */
 export const setSkillRank = (
   character: Character,
   key: string,
   rank: number,
 ): Character => {
   const reference = getSkillReferenceByKey(key);
-  if (!reference) return character;
-
-  const minGrantedRank = getMinGrantedSkillRank(character.grantLedger, key);
-  const maxRank = Math.max(
-    minGrantedRank,
-    getMaxRankForLevel(reference.category, character.experience.level),
-  );
-  const normalizedRank = Math.max(
-    minGrantedRank,
-    Math.min(maxRank, Math.max(0, Math.floor(Number(rank) || 0))),
-  );
-
+  const skill = deriveFromV1(character).skills[key];
+  if (!reference || !skill) return character;
+  const next = levelsForRank(skill, maxRank(reference), rank);
   return produce(character, (draft) => {
-    draft.skills[key] = { rank: normalizedRank };
+    draft.skills[key] = {
+      rank: next.baseRank,
+      boughtLevels: next.boughtLevels,
+    };
   });
 };

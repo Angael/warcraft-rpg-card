@@ -6,7 +6,7 @@
 import {
   createDefaultLoadedCharacter,
   loadCharacterFromStorage,
-} from "@/domain/character/persistence";
+} from "@/domain/save/persist";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
@@ -15,6 +15,7 @@ import {
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
 import {
+  cloudMirrorFor,
   forgetLastCloudCharacter,
   readLastCloudCharacter,
   setCloudLoadInProgress,
@@ -114,7 +115,10 @@ async function restoreLastCloudCharacter(userId: string): Promise<void> {
     if (raw !== null) stageCharacterOwner(owner);
     const ok =
       raw !== null &&
-      useCharacterStore.getState().importJSON(JSON.stringify(raw)).success;
+      useCharacterStore.getState().importJSON(JSON.stringify(raw), {
+        source: "cloud",
+        mirror: cloudMirrorFor(owner?.id ?? userId, slug),
+      }).success;
     stageCharacterOwner(null);
     if (!ok) forgetLastCloudCharacter();
   } catch {

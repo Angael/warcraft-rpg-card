@@ -3,6 +3,7 @@
  * Use in: talent UI and progression logic when levels unlock or replace talents.
  * Keep out: raw talent source data and modal-local component state.
  */
+import { refreshIfV2 } from "@/domain/save/saveV2";
 import {
   getClassTalentDecisionForTier,
   getClassTalentDefinitions,
@@ -10,14 +11,7 @@ import {
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import { buildUnifiedEffectsFromOptionGrants } from "@/lib/grants/effectsBuilder";
 import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
-import {
-  maxSourceValue,
-  rebuildAbilitiesFromOwnership,
-  unlockedSchoolCirclesFromLedger,
-  unlockedSchoolsFromLedger,
-} from "@/lib/grants/rollbackUtils";
 import type { Character } from "@/types/character";
-import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
 import type {
   PendingTalentDecision,
@@ -27,9 +21,6 @@ import type {
 } from "@/types/talentProgression";
 
 const TALENT_TIERS: readonly TalentTier[] = [5, 10, 15, 20, 25];
-
-const isCharacteristic = (value: string): value is Characteristic =>
-  CHARACTERISTICS.includes(value as Characteristic);
 
 const buildDecisionId = (classId: string, tier: TalentTier) =>
   `${classId}::talent::${tier}`;
@@ -112,7 +103,7 @@ export const getMissingTalentDecisionsUpToLevel = (
     character.experience.level,
   );
 
-export const applyTalentDecisionSelection = (
+const applyTalentDecisionSelectionRaw = (
   character: Character,
   decision: PendingTalentDecision,
   selectedOptionId: string,
@@ -152,131 +143,30 @@ export const applyTalentDecisionSelection = (
   };
 };
 
-export const rollbackTalentDecisionRecord = (
+const rollbackTalentDecisionRecordRaw = (
   character: Character,
   record: TalentDecisionRecord,
 ): Character => {
   let next = { ...character };
   const previousLedger = next.grantLedger;
   const rolledBackLedger = rollbackSource(previousLedger, record.decisionId);
-  const characteristics = { ...next.characteristics };
+  // Derived values follow the history from derive(); only the one-off
+  // current Punkty Przygotowania are taken back.
   const resources = { ...next.resources };
-  const skills = { ...next.skills };
-  const skillChanceBonusesByKey = { ...next.skillChanceBonusesByKey };
-  const talentPointBonuses = { ...next.talentPointBonuses };
-
-  for (const [key, sourceMap] of Object.entries(previousLedger.statBonuses)) {
-    const characteristic = key as Characteristic;
-    if (!isCharacteristic(characteristic)) continue;
-    const sourceAmount = sourceMap?.[record.decisionId] ?? 0;
-    if (!sourceAmount) continue;
-    characteristics[characteristic] = {
-      ...characteristics[characteristic],
-      bonus: characteristics[characteristic].bonus - sourceAmount,
-    };
-  }
-
-  const healthSourceBonus =
-    previousLedger.resourceMaxBonuses.health?.[record.decisionId] ?? 0;
-  const energySourceBonus =
-    previousLedger.resourceMaxBonuses.energy?.[record.decisionId] ?? 0;
-  const staminaSourceBonus =
-    previousLedger.resourceMaxBonuses.stamina?.[record.decisionId] ?? 0;
-  const prepResourceSourceBonus =
-    previousLedger.resourceMaxBonuses.preparationPoints?.[record.decisionId] ??
-    0;
-
-  if (healthSourceBonus) resources.maxHealthBonus -= healthSourceBonus;
-  if (energySourceBonus) resources.maxEnergyBonus -= energySourceBonus;
-  if (staminaSourceBonus) resources.maxStaminaBonus -= staminaSourceBonus;
-
-  const freeBasicPuSourceBonus =
-    previousLedger.pointsBonuses.freeBasicPu?.[record.decisionId] ?? 0;
-  const triumfSourceBonus =
-    previousLedger.pointsBonuses.triumfBaseline?.[record.decisionId] ?? 0;
-  const prepPointsSourceBonus =
-    previousLedger.pointsBonuses.preparationPoints?.[record.decisionId] ?? 0;
-
-  if (prepPointsSourceBonus || prepResourceSourceBonus) {
+  const prepBonus =
+    (previousLedger.resourceMaxBonuses.preparationPoints?.[record.decisionId] ??
+      0) +
+    (previousLedger.pointsBonuses.preparationPoints?.[record.decisionId] ?? 0);
+  if (prepBonus) {
     resources.preparationPoints = Math.max(
       0,
-      resources.preparationPoints -
-        prepPointsSourceBonus -
-        prepResourceSourceBonus,
+      resources.preparationPoints - prepBonus,
     );
   }
-  if (freeBasicPuSourceBonus) {
-    talentPointBonuses.freeBasicPu -= freeBasicPuSourceBonus;
-  }
-  if (triumfSourceBonus) {
-    talentPointBonuses.triumfBaseline -= triumfSourceBonus;
-  }
-
-  for (const [skillKey, sourceMap] of Object.entries(
-    previousLedger.skillRankGrantsByKey,
-  )) {
-    if (!(record.decisionId in (sourceMap ?? {}))) continue;
-    const oldMaxRank = maxSourceValue(sourceMap);
-    const nextMaxRank = maxSourceValue(
-      rolledBackLedger.skillRankGrantsByKey[skillKey],
-    );
-    const currentRank = skills[skillKey]?.rank ?? 0;
-    if (currentRank !== oldMaxRank) continue;
-
-    const previousRank =
-      previousLedger.skillPreviousRanksBySource[record.decisionId]?.[skillKey];
-    if (typeof previousRank === "number") {
-      if (previousRank <= 0) {
-        delete skills[skillKey];
-        continue;
-      }
-      skills[skillKey] = { rank: previousRank };
-      continue;
-    }
-
-    if (nextMaxRank <= 0) {
-      delete skills[skillKey];
-      continue;
-    }
-    skills[skillKey] = { rank: nextMaxRank };
-  }
-
-  for (const [skillKey, sourceMap] of Object.entries(
-    previousLedger.skillChanceBonusesByKey,
-  )) {
-    const sourceAmount = sourceMap?.[record.decisionId] ?? 0;
-    if (!sourceAmount) continue;
-    const current = skillChanceBonusesByKey[skillKey] ?? 0;
-    const nextValue = current - sourceAmount;
-    if (nextValue === 0) delete skillChanceBonusesByKey[skillKey];
-    else skillChanceBonusesByKey[skillKey] = nextValue;
-  }
-
-  const abilities = {
-    ...next.abilities,
-    abilities: rebuildAbilitiesFromOwnership(
-      [...next.abilities.abilities],
-      rolledBackLedger.abilityOwnershipById,
-    ),
-    unlockedClassAbilitySchools: unlockedSchoolsFromLedger(rolledBackLedger),
-    unlockedClassAbilityCircles:
-      unlockedSchoolCirclesFromLedger(rolledBackLedger),
-  };
 
   next = {
     ...next,
-    characteristics,
     resources,
-    skills,
-    skillChanceBonusesByKey,
-    talentPointBonuses,
-    combatStats: {
-      ...next.combatStats,
-      armorBonusFromTalents:
-        next.combatStats.armorBonusFromTalents -
-        (previousLedger.armorBonuses[record.decisionId] ?? 0),
-    },
-    abilities,
     grantLedger: rolledBackLedger,
     talentDecisionHistory: next.talentDecisionHistory.filter(
       (entry) => entry.decisionId !== record.decisionId,
@@ -286,7 +176,7 @@ export const rollbackTalentDecisionRecord = (
   return next;
 };
 
-export const replaceTalentDecisionRecord = (
+const replaceTalentDecisionRecordRaw = (
   character: Character,
   decision: PendingTalentDecision,
   existingRecord: TalentDecisionRecord,
@@ -296,7 +186,7 @@ export const replaceTalentDecisionRecord = (
   return applyTalentDecisionSelection(rolledBack, decision, selectedOptionId);
 };
 
-export const pruneTalentDecisionsAboveLevel = (
+const pruneTalentDecisionsAboveLevelRaw = (
   character: Character,
   maxLevel: number,
 ): Character => {
@@ -316,3 +206,18 @@ export const pruneTalentDecisionsAboveLevel = (
     ),
   };
 };
+
+// #35: every decision change refreshes the derived caches of a v2 character
+// (a v1 character on the v1 load path is left to the migrator).
+export const applyTalentDecisionSelection = (
+  ...args: Parameters<typeof applyTalentDecisionSelectionRaw>
+): Character => refreshIfV2(applyTalentDecisionSelectionRaw(...args));
+export const rollbackTalentDecisionRecord = (
+  ...args: Parameters<typeof rollbackTalentDecisionRecordRaw>
+): Character => refreshIfV2(rollbackTalentDecisionRecordRaw(...args));
+export const replaceTalentDecisionRecord = (
+  ...args: Parameters<typeof replaceTalentDecisionRecordRaw>
+): Character => refreshIfV2(replaceTalentDecisionRecordRaw(...args));
+export const pruneTalentDecisionsAboveLevel = (
+  ...args: Parameters<typeof pruneTalentDecisionsAboveLevelRaw>
+): Character => refreshIfV2(pruneTalentDecisionsAboveLevelRaw(...args));

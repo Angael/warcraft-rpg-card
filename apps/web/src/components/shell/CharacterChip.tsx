@@ -9,7 +9,10 @@ import {
   nameToSlug,
   useCloudCharacterListStore,
 } from "@/store/cloudCharacterRepository";
-import { setCloudLoadInProgress } from "@/store/persistence/characterSync";
+import {
+  cloudMirrorFor,
+  setCloudLoadInProgress,
+} from "@/store/persistence/characterSync";
 import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
 /**
@@ -107,7 +110,14 @@ function useCharacterMenu(onNavigate?: () => void) {
     setCloudLoadInProgress(true);
     try {
       const raw = await loadCharacter(meta.slug);
-      if (!raw || !importJSON(JSON.stringify(raw)).success) return;
+      if (
+        !raw ||
+        !importJSON(JSON.stringify(raw), {
+          source: "cloud",
+          mirror: cloudMirrorFor(user.id, meta.slug),
+        }).success
+      )
+        return;
       analytics.track("character_loaded", { source: "cloud" });
       go("/info");
     } catch {

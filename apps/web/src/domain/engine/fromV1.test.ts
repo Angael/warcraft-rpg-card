@@ -1,15 +1,26 @@
 import { setSkillRank } from "@/domain/character/mutations";
-import { parseStoredCharacter } from "@/domain/character/persistence";
+import { setV1SkillRank } from "@/domain/character/v1SkillRank";
+import {
+  parseStoredCharacter,
+  toPersistedCharacter,
+} from "@/domain/save/persist";
 import { getCharacteristicTotal } from "@/lib/calculations";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
-import { type Character, createDefaultCharacter } from "@/types/character";
+import {
+  type Character,
+  V1_SCHEMA_VERSION,
+  createDefaultCharacter,
+} from "@/types/character";
+import { produce } from "immer";
 import { describe, expect, it } from "vitest";
+import { LEGACY_SKILL_GRANT_SOURCE } from "./derive";
 import { deriveFromV1 } from "./fromV1";
-import { compareWithLegacy } from "./shadow";
 
-// Level-10 Wojownik; rule data gives Parada 1 (class grant).
+// A v1 save of a level-10 Wojownik, loaded (migrated to v2); rule data gives
+// Parada 1 (class grant).
 const load = (edit: (character: Character) => void): Character => {
   const character = createDefaultCharacter();
+  character.schemaVersion = V1_SCHEMA_VERSION;
   character.isCreated = true;
   character.experience.level = 10;
   edit(character);
@@ -20,14 +31,18 @@ const load = (edit: (character: Character) => void): Character => {
 
 const parada = (character: Character) => deriveFromV1(character).skills.parada;
 
-describe("v1 ledger skill grants (stop-gap until grants are rebuilt)", () => {
-  it("keeps a ledger grant above the rule-data grant, with a bought level on top", () => {
+describe("handbook skill grants on the sheet path", () => {
+  it("keeps a ledger grant above the handbook as a legacy floor, with a bought level on top", () => {
     const character = load((c) => {
       c.skills.parada = { rank: 3 };
       c.grantLedger.skillRankGrantsByKey.parada = { "class:wojownik": 2 };
     });
     expect(parada(character)).toMatchObject({
       grantedRank: 2,
+      grantedBy: [
+        { sourceId: "class:wojownik", amount: 1 },
+        { sourceId: LEGACY_SKILL_GRANT_SOURCE, amount: 2 },
+      ],
       rank: 3,
       puSpent: 3,
       refunds: [],
@@ -35,44 +50,96 @@ describe("v1 ledger skill grants (stop-gap until grants are rebuilt)", () => {
     expect(calculateComputedPUSpending(character).breakdown.battleSkills).toBe(
       3,
     );
-    // Shadow mode still shows that rule data grants only 1.
-    expect(compareWithLegacy(character).mismatches).toContainEqual(
-      expect.objectContaining({
-        area: "skill_granted_rank",
-        id: "parada",
-        old: "2",
-        new: "1",
-      }),
-    );
+    // The migration report lists the kept grant: the ledger says 2, the handbook 1.
+    expect(character.migration?.report).toContainEqual({
+      kind: "legacyGrant",
+      id: "skill:parada",
+      oldValue: 2,
+      newValue: 1,
+      action: "keptAsCustomGrant",
+    });
   });
 
-  it("charges levels the ledger does not grant, even where rule data would", () => {
+  it("refunds a bought level the handbook grant covers", () => {
     const character = load((c) => {
       c.skills.parada = { rank: 3 };
       c.grantLedger.skillRankGrantsByKey.parada = {};
     });
     expect(parada(character)).toMatchObject({
-      grantedRank: 0,
+      grantedRank: 1,
+      boughtLevels: [2, 3],
       rank: 3,
-      puSpent: 6,
-      refunds: [],
+      puSpent: 5,
+      refunds: [{ level: 1, pu: 1, reason: "covered" }],
     });
     expect(calculateComputedPUSpending(character).breakdown.battleSkills).toBe(
-      6,
+      5,
     );
   });
 
-  it("reads back a typed rank on the ledger baseline", () => {
+  it("reads back a typed rank as bought levels, above a legacy floor too", () => {
     const character = load((c) => {
       c.skills.parada = { rank: 2 };
       c.grantLedger.skillRankGrantsByKey.parada = { "class:wojownik": 2 };
     });
-    for (const typed of [2, 3]) {
+    for (const typed of [1, 2, 3]) {
       const next = parseStoredCharacter(
-        JSON.parse(JSON.stringify(setSkillRank(character, "parada", typed))),
+        JSON.parse(
+          JSON.stringify(
+            toPersistedCharacter(setSkillRank(character, "parada", typed)),
+          ),
+        ),
       );
-      expect(next && parada(next).rank).toBe(typed);
+      // Can't go below the free levels (class grant plus the legacy floor).
+      expect(next && parada(next).rank).toBe(Math.max(2, typed));
     }
+    const raised = setSkillRank(character, "parada", 3);
+    expect(raised.skills.parada).toEqual({ rank: 3, boughtLevels: [3] });
+  });
+
+  it("buys one level above a free level, not two", () => {
+    // "Magia w Żyłach": SM (1) from nothing; one typed level up is one level.
+    const elf = load((c) => {
+      c.raceId = "wysokie_elfy";
+      c.originId = "";
+    });
+    const sm = (character: Character) => deriveFromV1(character).skills.sm;
+    expect(sm(elf)).toMatchObject({ rank: 1, freeLevels: [1] });
+    const bought = setSkillRank(elf, "sm", 2);
+    expect(sm(bought)).toMatchObject({
+      rank: 2,
+      boughtLevels: [1],
+      freeLevels: [2],
+      puSpent: 2,
+    });
+    expect(sm(setSkillRank(bought, "sm", 1))).toMatchObject({
+      rank: 1,
+      boughtLevels: [],
+      puSpent: 0,
+    });
+  });
+
+  it("buys a level from inside an Immer draft, as the store calls it", () => {
+    const elf = load((c) => {
+      c.raceId = "wysokie_elfy";
+      c.originId = "";
+    });
+    const next = produce({ character: elf }, (state) => {
+      state.character = setSkillRank(state.character, "sm", 2);
+    });
+    expect(next.character.skills.sm).toEqual({ rank: 2, boughtLevels: [1] });
+  });
+
+  it("reads stored bought levels, not the v1 rank, and keeps them through v1 rank writes", () => {
+    const character = load((c) => {
+      c.skills.parada = { rank: 0, boughtLevels: [3, 2, 9, 2] };
+    });
+    expect(character.skills.parada).toEqual({ rank: 3, boughtLevels: [2, 3] });
+    expect(parada(character)).toMatchObject({ rank: 3, puSpent: 5 });
+    const skills = structuredClone(character.skills);
+    setV1SkillRank(skills, "parada", 0);
+    expect(skills.parada).toEqual({ rank: 0, boughtLevels: [2, 3] });
+    // A rank write is a cache: the levels are what's saved.
   });
 });
 
@@ -107,8 +174,8 @@ describe("v1 hand-edited bonuses", () => {
   });
 });
 
-describe("v1 ledger stat and chance grants (stop-gap until grants are rebuilt)", () => {
-  it("matches main when ledger grants differ from rule data, and shadow still reports it", () => {
+describe("v1 ledger stat grants above the handbook (legacy floor)", () => {
+  it("keeps a ledger stat grant above the handbook; chance grants come from the handbook", () => {
     const character = load((c) => {
       // An old save whose class stat and chance grants differ from rule data.
       c.grantLedger.statBonuses.STR = { "class:wojownik": 7 };
@@ -120,8 +187,17 @@ describe("v1 ledger stat and chance grants (stop-gap until grants are rebuilt)",
     expect(derived.characteristics.STR.total).toBe(
       getCharacteristicTotal(character.characteristics, "STR"),
     );
+    // The ledger's chance grant is not in the handbook: kept as a
+    // legacy-grant modifier and reported, like the stat grant.
     expect(derived.skills.unik.chanceBonus.total).toBe(4);
-    const shadow = compareWithLegacy(character).mismatches;
-    expect(shadow.some((m) => m.id === "STR")).toBe(true);
+    expect(character.migration?.report).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: "legacyGrant",
+          id: "characteristic:STR",
+        }),
+        expect.objectContaining({ kind: "legacyGrant", id: "chance:unik" }),
+      ]),
+    );
   });
 });

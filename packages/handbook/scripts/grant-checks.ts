@@ -1,6 +1,7 @@
 /**
  * Why: checks ../grants.json against the handbook entries: shape and ids, that every curated
- * skill grant is stated in its entry's text (source check), that every skill rank mention in an
+ * skill grant is stated in its entry's text (source check; for `skillChance`, a clause with the
+ * amount that names the skill), that every skill rank mention in an
  * entry that can grant something is either curated or explained in `notGrants` (completeness),
  * and that race/origin `ability` grants equal the handbook's parentage (no invented ownership,
  * none missing).
@@ -10,17 +11,29 @@
  * "(N)", and quoted names in a "+N poziom" / "poziom wyżej" sentence. A grant worded any other way
  * is not detected, so its absence is not reported. The source check proves the number is in the
  * text next to the skill, not that the sentence grants it (a requirement reads the same); that
- * judgement is the curator's, recorded per mention in `notGrants`.
+ * judgement is the curator's, recorded per mention in `notGrants`. Chance bonuses ("+5 do „X”")
+ * have no completeness check: most of them are situational (a stance, a test for one purpose), so
+ * only the curated ones are source-checked. Numeric bonuses (characteristic, resource maximum,
+ * destiny points, movement, speed, PU, armor) get the same source check only (`statStated`): a
+ * clause of the text must state the amount next to what it raises.
  */
 import {
   ABILITY_GRANT_ENTRY_KINDS,
+  GRANT_CHARACTERISTICS,
   GRANT_ENTRY_KINDS,
+  GRANT_POINT_POOLS,
+  GRANT_RESOURCES,
   type Grant,
-  type GrantChoiceOption,
+  STAT_GRANT_KINDS,
+  type SkillGrant,
   mentionKey,
 } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
 import type { HandbookEntry, SkillEntry } from "../src/types.ts";
+import {
+  unlockCompletenessIssues,
+  unlockGrantIssues,
+} from "./unlock-grant-checks.ts";
 
 export interface SkillMention {
   skillId: string;
@@ -47,7 +60,7 @@ const SLUG_MAP: Record<string, string> = {
 };
 
 // Normalized words of 3+ letters ("Sztukę Przetrwania" → ["sztuke", "przetrwania"]).
-const wordsOf = (name: string): string[] =>
+export const wordsOf = (name: string): string[] =>
   name
     .toLowerCase()
     .replace(/[ąćęłńóśźż]/g, (ch) => SLUG_MAP[ch] ?? ch)
@@ -68,7 +81,7 @@ const oneEditApart = (a: string, b: string) => {
 
 // Same word up to an inflected ending ("koncentracje" ~ "koncentracja", "sztuke" ~ "sztuka") or a
 // one-letter typo, but not merely the same start ("przeszycie" ≁ "przeszukiwanie").
-const sameWord = (a: string, b: string) => {
+export const sameWord = (a: string, b: string) => {
   const shorter = Math.min(a.length, b.length);
   let common = 0;
   while (common < shorter && a[common] === b[common]) common += 1;
@@ -199,16 +212,19 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 const positiveInt = (value: unknown): value is number =>
   Number.isInteger(value) && (value as number) > 0;
 
-type SkillGrant = GrantChoiceOption["grants"][number];
-
 /** Every skill grant of an entry, choice options included. */
+const SKILL_GRANT_KINDS = new Set([
+  "skillRank",
+  "skillRankIncrease",
+  "skillChance",
+]);
 const flatSkillGrants = (grants: Grant[]): SkillGrant[] =>
   grants.flatMap((grant): SkillGrant[] =>
     grant.kind === "choice"
-      ? grant.options.flatMap((option) => option.grants)
-      : grant.kind === "ability"
-        ? []
-        : [grant],
+      ? flatSkillGrants(grant.options.flatMap((option) => option.grants))
+      : SKILL_GRANT_KINDS.has(grant.kind)
+        ? [grant as SkillGrant]
+        : [],
   );
 
 // A rank mention is granted by that exact rank, or explained by an increase on
@@ -218,20 +234,68 @@ const isGranted = (mention: SkillMention, grants: SkillGrant[]) =>
     (grant) =>
       grant.skillId === mention.skillId &&
       (grant.kind === "skillRankIncrease" ||
-        (mention.rank !== undefined && grant.rank === mention.rank)),
+        (grant.kind === "skillRank" &&
+          mention.rank !== undefined &&
+          grant.rank === mention.rank)),
   );
+
+/**
+ * Whether one clause of the entry's text states the amount and names the skill ("Zwiększa szansę
+ * na „Spostrzegawczość” o 5", "+10 do Koncentracji", "„Uniku” i „Parady” o 5").
+ */
+export const chanceStated = (
+  entry: HandbookEntry,
+  skillId: string,
+  amount: number,
+  skills: SkillIndex,
+): boolean =>
+  grantText(entry).some((raw) =>
+    stripLinks(raw)
+      .split(/[.;\n]|\s[-–]\s/)
+      .some((clause) => {
+        if (!new RegExp(`(^|[^0-9])${amount}([^0-9%]|$)`).test(clause))
+          return false;
+        const words = clause.split(/\s+/);
+        return words.some(
+          (_, end) =>
+            matchSkillName(
+              words
+                .slice(Math.max(0, end - 3), end + 1)
+                .join(" ")
+                .replace(/[„”“"]/g, " "),
+              skills,
+            ) === skillId,
+        );
+      }),
+  );
+
+const MAX_CHANCE_BONUS = 50;
 
 const skillGrantIssues = (
   grant: unknown,
+  entry: HandbookEntry,
   skills: SkillIndex,
   mentions: SkillMention[],
 ): string[] => {
   if (!isObject(grant)) return ["grant must be an object"];
   const { kind, skillId } = grant;
-  if (kind !== "skillRank" && kind !== "skillRankIncrease")
+  if (
+    kind !== "skillRank" &&
+    kind !== "skillRankIncrease" &&
+    kind !== "skillChance"
+  )
     return [`unknown grant kind ${String(kind)}`];
   if (typeof skillId !== "string" || !skills.maxRank.has(skillId))
     return [`${kind}: unknown skill ${String(skillId)}`];
+  if (kind === "skillChance") {
+    if (!positiveInt(grant.amount) || grant.amount > MAX_CHANCE_BONUS)
+      return [`skillChance ${skillId}: amount must be 1..${MAX_CHANCE_BONUS}`];
+    if (!chanceStated(entry, skillId, grant.amount, skills))
+      return [
+        `skillChance ${skillId} ${grant.amount}: no clause in the text names the skill with ${grant.amount}`,
+      ];
+    return [];
+  }
   const max = skills.maxRank.get(skillId)!;
   if (kind === "skillRank") {
     if (!positiveInt(grant.rank) || grant.rank > max)
@@ -255,8 +319,10 @@ const skillGrantIssues = (
 
 const choiceIssues = (
   grant: Record<string, unknown>,
+  entry: HandbookEntry,
   skills: SkillIndex,
   mentions: SkillMention[],
+  byId: Map<string, HandbookEntry>,
 ): string[] => {
   const issues: string[] = [];
   if (typeof grant.id !== "string" || !SLUG.test(grant.id))
@@ -281,9 +347,15 @@ const choiceIssues = (
       );
       continue;
     }
-    for (const inner of option.grants)
-      for (const msg of skillGrantIssues(inner, skills, mentions))
+    for (const inner of option.grants) {
+      const messages =
+        unlockGrantIssues(inner, entry, byId) ??
+        (isObject(inner) && isStatKind(inner.kind)
+          ? statGrantIssues(inner, entry)
+          : skillGrantIssues(inner, entry, skills, mentions));
+      for (const msg of messages)
         issues.push(`choice ${String(grant.id)}/${option.id}: ${msg}`);
+    }
   }
   return issues;
 };
@@ -297,6 +369,8 @@ export const grantIssues = (
 ): string[] => {
   if (!isObject(data) || !isObject(data.grants) || !isObject(data.notGrants))
     return ["grants.json needs `grants` and `notGrants` objects"];
+  if (data.unlockNotGrants !== undefined && !isObject(data.unlockNotGrants))
+    return ["grants.json `unlockNotGrants` must be an object"];
   const skills = skillIndex(byId.values());
   const issues: string[] = [];
   const grantsById = data.grants as Record<string, unknown>;
@@ -325,19 +399,37 @@ export const grantIssues = (
         if (choiceIds.has(String(grant.id)))
           issues.push(`${at}: duplicate choice ${String(grant.id)}`);
         choiceIds.add(String(grant.id));
-        for (const msg of choiceIssues(grant, skills, mentions))
+        for (const msg of choiceIssues(grant, entry, skills, mentions, byId))
           issues.push(`${at}: ${msg}`);
         continue;
       }
-      if (isObject(grant) && grant.kind === "ability") {
-        if (!ABILITY_GRANT_ENTRY_KINDS.includes(entry.kind))
-          issues.push(`${at}: ability grants are only on races and origins`);
+      if (isObject(grant) && isStatKind(grant.kind)) {
+        if (grant.kind === "characteristicChoice") {
+          if (choiceIds.has(String(grant.id)))
+            issues.push(`${at}: duplicate choice ${String(grant.id)}`);
+          choiceIds.add(String(grant.id));
+        }
+        for (const msg of statGrantIssues(grant, entry))
+          issues.push(`${at}: ${msg}`);
+        continue;
+      }
+      if (
+        isObject(grant) &&
+        grant.kind === "ability" &&
+        ABILITY_GRANT_ENTRY_KINDS.includes(entry.kind)
+      ) {
         if (typeof grant.abilityId !== "string")
           issues.push(`${at}: ability grant needs an abilityId`);
         // Existence and parentage: checked below against the handbook.
         continue;
       }
-      for (const msg of skillGrantIssues(grant, skills, mentions))
+      // Unlocks, ability modifications and abilities of a class/path option/talent.
+      const unlockIssues = unlockGrantIssues(grant, entry, byId);
+      if (unlockIssues) {
+        for (const msg of unlockIssues) issues.push(`${at}: ${msg}`);
+        continue;
+      }
+      for (const msg of skillGrantIssues(grant, entry, skills, mentions))
         issues.push(`${at}: ${msg}`);
       if (isObject(grant)) {
         const key = `${String(grant.kind)} ${String(grant.skillId)}`;
@@ -425,5 +517,203 @@ export const grantIssues = (
         `notGrants ${entry.id}: stale ${sortedList(stale)} (granted or no longer in the text)`,
       );
   }
+  for (const msg of unlockCompletenessIssues(
+    grantsById,
+    (data.unlockNotGrants ?? {}) as Record<string, unknown>,
+    byId,
+  ))
+    issues.push(msg);
   return issues;
+};
+
+// ---------------------------------------------------------------------------------------------
+// Numeric bonuses (characteristics and resources area of #35). Separate from the skill checks
+// above so parallel work on other grant kinds merges cleanly.
+// ---------------------------------------------------------------------------------------------
+
+const isStatKind = (kind: unknown): boolean =>
+  typeof kind === "string" &&
+  (STAT_GRANT_KINDS as readonly string[]).includes(kind);
+
+/** Words that name each characteristic next to its id ("Siłę (STR)"). */
+const STAT_WORDS: Record<string, RegExp> = {
+  WS: /\bWS\b|Walk\w* Wręcz/,
+  BS: /\bBS\b|Umiejętnoś\w* Strzelec/,
+  STR: /\bSTR\b|\bSił\w*/,
+  AGY: /\bAGY\b|Zręcznoś\w*/,
+  STA: /\bSTA\b|Żywotnoś\w*/,
+  INT: /\bINT\b|Inteligencj\w*/,
+  SPT: /\bSPT\b|\bDuch\w*/,
+  CHA: /\bCHA\b|Charyzm\w*/,
+  PER: /\bPER\b|Percepcj\w*/,
+};
+const ALL_STATS = /wszystki\w* Cech/i;
+
+const RESOURCE_WORDS: Record<string, RegExp> = {
+  health: /Życi|Zdrowi/i,
+  energy: /Energi/i,
+  stamina: /Kondycj/i,
+  preparationPoints: /Przygotowani/i,
+  classResource: /Triumf|Gniew|Furi|Ekscytacj/i,
+};
+
+const DECREASE = /zmniejsz|spada|traci/i;
+const ONE_WORD = /dodatkow|jednorazowo|jeden|jedn[ąa]/i;
+
+/** Whether `text` states `amount` as a standalone number with the right sign. */
+export const amountIn = (text: string, amount: number): boolean => {
+  const abs = Math.abs(amount);
+  const re = new RegExp(
+    `(^|[^0-9/.,])([+\\-−]?)\\s?${abs}(?![0-9%/]|[.,][0-9])`,
+    "g",
+  );
+  for (const match of text.matchAll(re)) {
+    const minus = match[2] === "-" || match[2] === "−";
+    if (amount < 0 ? minus || DECREASE.test(text) : !minus) return true;
+  }
+  return false;
+};
+
+/**
+ * Sentence clauses of the entry's name and text, and their comma / "lub" / "i" atoms. The name
+ * counts: a path option such as "+3 AGY, +4 INT" often has no other text.
+ */
+const clausesOf = (entry: HandbookEntry): string[] =>
+  [entry.name, ...grantText(entry)].flatMap((raw) =>
+    stripLinks(raw).split(/[.;\n]|\s[-–]\s|\|/),
+  );
+const atomsOf = (clause: string): string[] =>
+  clause.split(/,|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
+
+/**
+ * Whether the entry's text states a numeric grant: an atom of a clause (a comma, "lub", "i"
+ * part) holds the amount and names what it raises ("+2 STA", "zwiększa Siłę (STR) o 4",
+ * "+1 [[Punkt Przeznaczenia|…]]"). A clause with a single number also counts when it names the
+ * target anywhere ("Zwiększa Życie, Energię … i Szybkość o 1").
+ */
+export const statStated = (
+  entry: HandbookEntry,
+  grant: Record<string, unknown>,
+): boolean => {
+  const amount = Number(grant.amount);
+  let names: RegExp;
+  let allowOneWord = false;
+  switch (grant.kind) {
+    case "characteristic":
+      names = STAT_WORDS[String(grant.stat)] ?? /$^/;
+      break;
+    case "characteristicChoice":
+      names = /wybran\w*\s+(\w+\s+)?Cech/i;
+      break;
+    case "resourceMax":
+      names = RESOURCE_WORDS[String(grant.resource)] ?? /$^/;
+      break;
+    case "destinyPoints":
+      names = /Przeznaczeni/i;
+      allowOneWord = true;
+      break;
+    case "speed":
+      names = /Szybkoś/i;
+      break;
+    case "points":
+      names = /\bPU\b|Punkt\w* Umiejętności/;
+      allowOneWord = true;
+      break;
+    case "armor":
+      names = /Pancerz/i;
+      break;
+    case "movement": {
+      const m = `\\+?${grant.movement}\\s*/\\s*\\+?${grant.charge}\\s*/\\s*\\+?${grant.run}(?![0-9])`;
+      return clausesOf(entry).some(
+        (clause) => /ruch/i.test(clause) && new RegExp(m).test(clause),
+      );
+    }
+    default:
+      return false;
+  }
+  const states = (text: string) =>
+    names.test(text) &&
+    (amountIn(text, amount) ||
+      (allowOneWord && amount === 1 && ONE_WORD.test(text)));
+  return clausesOf(entry).some((clause) => {
+    if (atomsOf(clause).some(states)) return true;
+    if (grant.kind === "characteristic" && ALL_STATS.test(clause))
+      return amountIn(clause, amount);
+    const numbers = new Set(clause.match(/\d+/g) ?? []);
+    return numbers.size === 1 && states(clause);
+  });
+};
+
+const MAX_STAT_AMOUNT = 50;
+const nonZeroInt = (value: unknown): value is number =>
+  Number.isInteger(value) &&
+  value !== 0 &&
+  Math.abs(value as number) <= MAX_STAT_AMOUNT;
+
+/** Shape and source check of one numeric grant. */
+export const statGrantIssues = (
+  grant: Record<string, unknown>,
+  entry: HandbookEntry,
+): string[] => {
+  const kind = String(grant.kind);
+  const label = `${kind} ${JSON.stringify({ ...grant, kind: undefined })}`;
+  const shape = (): string | undefined => {
+    switch (kind) {
+      case "characteristic":
+        if (
+          !(GRANT_CHARACTERISTICS as readonly string[]).includes(
+            String(grant.stat),
+          )
+        )
+          return "unknown characteristic";
+        return nonZeroInt(grant.amount)
+          ? undefined
+          : "amount must be a non-zero integer";
+      case "characteristicChoice":
+        if (typeof grant.id !== "string" || !SLUG.test(grant.id))
+          return "id must be a slug";
+        return positiveInt(grant.amount)
+          ? undefined
+          : "amount must be positive";
+      case "resourceMax":
+        if (
+          !(GRANT_RESOURCES as readonly string[]).includes(
+            String(grant.resource),
+          )
+        )
+          return "unknown resource";
+        return nonZeroInt(grant.amount)
+          ? undefined
+          : "amount must be a non-zero integer";
+      case "points":
+        if (
+          !(GRANT_POINT_POOLS as readonly string[]).includes(String(grant.pool))
+        )
+          return "unknown pool";
+        return positiveInt(grant.amount)
+          ? undefined
+          : "amount must be positive";
+      case "movement": {
+        const parts = [grant.movement, grant.charge, grant.run];
+        if (
+          !parts.every(
+            (part) => Number.isInteger(part) && (part as number) >= 0,
+          )
+        )
+          return "movement, charge and run must be integers >= 0";
+        return parts.some((part) => (part as number) > 0)
+          ? undefined
+          : "one of movement, charge, run must be positive";
+      }
+      default:
+        return nonZeroInt(grant.amount)
+          ? undefined
+          : "amount must be a non-zero integer";
+    }
+  };
+  const problem = shape();
+  if (problem) return [`${label}: ${problem}`];
+  if (!statStated(entry, grant))
+    return [`${label}: no clause in the text states it`];
+  return [];
 };

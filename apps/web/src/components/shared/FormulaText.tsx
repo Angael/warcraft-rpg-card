@@ -3,13 +3,17 @@
  * formula with the active character's number and explains it in a tooltip, term by term.
  * Use in: any handbook-derived text — wiki entries, ability cards, talents, weapons, alchemy.
  * Renders text unchanged when no created character is active (or `values` is null).
+ * Ability cards pass `chanceBonuses` (book-wide talent bonuses): they are added to the "Szansa:"
+ * line only, and listed in its tooltip.
  * Keep out: parsing/maths (`lib/formula`).
  */
 import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import {
+  type ChanceBonus,
   type FormulaSegment,
   type FormulaTerm,
   type FormulaValues,
+  resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
 import { ADVANCED_SHORTCUT_NAMES } from "@/lib/shortcutText";
@@ -19,6 +23,7 @@ import {
   getSkillReferenceByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { CHARACTERISTICS, isClassId } from "@/types/enums";
 import { Tooltip } from "@/ui";
 import { Fragment, type ReactNode, memo, useMemo } from "react";
@@ -27,6 +32,7 @@ import s from "./FormulaText.module.css";
 /** Character values for formulas, or null when no created character is selected. */
 export function useFormulaValues(): FormulaValues | null {
   const character = useCharacterStore((st) => st.character);
+  const { skillRanks } = useDerivedCharacter();
   return useMemo(() => {
     if (!character.isCreated) return null;
     const get = useCharacterStore.getState().getCharacteristicTotal;
@@ -35,7 +41,7 @@ export function useFormulaValues(): FormulaValues | null {
     const skill = (name: string) => {
       const ref = getSkillReferenceByName(name);
       return ref
-        ? getSkillBonusForRank(ref, getSkillRankByName(character.skills, name))
+        ? getSkillBonusForRank(ref, getSkillRankByName(skillRanks, name))
         : 0;
     };
     values.MBB = skill(ADVANCED_SHORTCUT_NAMES.MBB);
@@ -53,13 +59,13 @@ export function useFormulaValues(): FormulaValues | null {
         Math.round(
           calculateUM(
             bum,
-            getSkillRankByName(character.skills, ADVANCED_SHORTCUT_NAMES.SM),
+            getSkillRankByName(skillRanks, ADVANCED_SHORTCUT_NAMES.SM),
             character.abilities.bumBonusFromEquipment || 0,
           ) * 10,
         ) / 10;
     }
     return values;
-  }, [character]);
+  }, [character, skillRanks]);
 }
 
 const signText = (term: FormulaTerm, first: boolean) =>
@@ -73,6 +79,22 @@ function TermRow({ term, first }: { term: FormulaTerm; first: boolean }) {
         {sign}
         <span className={s.what}>Rzut kością</span>
         <span className={s.value}>{term.dice}</span>
+      </>
+    );
+  if (term.kind === "raw")
+    return (
+      <>
+        {sign}
+        <span className={s.what}>Podstawa</span>
+        <span className={s.value}>{term.text}</span>
+      </>
+    );
+  if (term.kind === "bonus")
+    return (
+      <>
+        {sign}
+        <span className={s.what}>{term.label}</span>
+        <span className={s.value}>{term.value}</span>
       </>
     );
   if (term.kind === "constant")
@@ -134,6 +156,10 @@ interface FormulaTextProps {
   renderText?: (t: string) => ReactNode;
   /** Override the character's values (stories/tests); null renders plain text. */
   values?: FormulaValues | null;
+  /** Extra bonuses added to "Szansa:" lines (an ability's book-wide chance bonuses). */
+  chanceBonuses?: readonly ChanceBonus[];
+  /** The text is a whole "Szansa" value (a stat row): `chanceBonuses` are added to it. */
+  chance?: boolean;
 }
 
 const identity = (t: string) => t;
@@ -144,13 +170,18 @@ export const FormulaText = memo(function FormulaText({
   standalone,
   renderText = identity,
   values: override,
+  chanceBonuses,
+  chance = false,
 }: FormulaTextProps) {
   const characterValues = useFormulaValues();
   const values = override === undefined ? characterValues : override;
   if (!values) return <>{renderText(text)}</>;
   return (
     <>
-      {resolveFormulas(text, values, standalone).map((seg, i) =>
+      {(chance
+        ? resolveChance(text, values, chanceBonuses)
+        : resolveFormulas(text, values, standalone, chanceBonuses)
+      ).map((seg, i) =>
         seg.type === "text" ? (
           <Fragment key={i}>{renderText(seg.text)}</Fragment>
         ) : (

@@ -1,0 +1,601 @@
+/**
+ * Why: the v2 save format (#35): the save holds only the player's inputs, and
+ * everything the engine derives is filled back in on load.
+ * - `toSaveV2(character)` strips every derived field (grant ledger,
+ *   characteristic bonuses, maxima, ranks, chance bonuses, granted abilities,
+ *   unlocked books, combat totals) and keeps identity, decisions, purchases,
+ *   equipment, gameplay state, notes, modifiers and explicit custom entries.
+ * - `characterFromSave(save)` hydrates the in-memory character (still the v1
+ *   `Character` shape) and fills the derived fields from derive(), so
+ *   components that read stored fields keep working.
+ * - `abilityOrder` keeps the full list order (saved + granted abilities), so
+ *   lists read the same before and after a save round trip or migration.
+ * save → hydrate → save is idempotent (saveV2.test.ts).
+ * Use in: persistence (localStorage, cloud, JSON export) and the store,
+ * which re-hydrates after every change (`refreshDerivedFields`).
+ * Keep out: the v1 migration (./migrateV1.ts) and storage access.
+ */
+import {
+  normalizeHealthCurrentValue,
+  normalizeResourceValue,
+} from "@/domain/character/characterValues";
+import {
+  type DerivedCharacter,
+  LEGACY_ABILITY_SOURCE,
+  derive,
+} from "@/domain/engine/derive";
+import { inputsFromCharacter } from "@/domain/engine/inputs";
+import type { CharacterAlchemyState } from "@/types/alchemy";
+import {
+  CHARACTER_SCHEMA_VERSION,
+  type Character,
+  type CharacterNote,
+  type Experience,
+  type PhysicalAttributes,
+  createDefaultCharacter,
+  normalizeCharacterNotes,
+} from "@/types/character";
+import type {
+  ClassCreationChoices,
+  PathDecisionRecord,
+  PendingPathDecision,
+  RaceCreationChoices,
+} from "@/types/classProgression";
+import {
+  CHARACTERISTICS,
+  type Characteristic,
+  isAbilitySchoolId,
+} from "@/types/enums";
+import { createEmptyGrantLedger } from "@/types/grants/unified";
+import type { EngineModifier } from "@/types/modifiers";
+import type { SaveMigrationInfo } from "@/types/saveMigration";
+import type {
+  Ability,
+  Equipment,
+  NamedResource,
+  PermanentBonus,
+  Weapon,
+} from "@/types/schemas";
+import type {
+  PendingTalentDecision,
+  TalentDecisionRecord,
+} from "@/types/talentProgression";
+
+export const SAVE_V2_VERSION = 2 as const;
+
+/** Source of the equipment column modifiers (characteristic grid). */
+export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
+
+/** The v2 save: player inputs only. */
+export interface SaveV2 {
+  schemaVersion: typeof SAVE_V2_VERSION;
+  // Identity and description
+  name: string;
+  raceId: string;
+  originId: string;
+  classId: string;
+  pathId: string;
+  characterImageUrl: string;
+  background: string;
+  faithOrPatron: string;
+  affiliation: string;
+  profession: string;
+  madness: number;
+  phobias: string;
+  manias: string;
+  physicalAttributes: PhysicalAttributes;
+  experience: Experience;
+  isCreated: boolean;
+  // Decisions
+  classCreationChoices: ClassCreationChoices;
+  raceCreationChoices: RaceCreationChoices;
+  pathDecisionHistory: PathDecisionRecord[];
+  talentDecisionHistory: TalentDecisionRecord[];
+  /** The level-up flow's open decisions (not derived yet, see known limits in #35). */
+  pendingPathDecisions: PendingPathDecision[];
+  pendingTalentDecisions: PendingTalentDecision[];
+  // Purchases
+  characteristics: Record<
+    Characteristic,
+    { base: number; development: number }
+  >;
+  /** Skill levels bought with PU (#35 decision 2), only skills with purchases. */
+  skills: Record<string, { boughtLevels: number[] }>;
+  /**
+   * Bought, custom (no abilityId), user-overridden or kept-legacy abilities.
+   * Granted abilities without an override are derived and not saved.
+   */
+  abilities: Ability[];
+  /**
+   * Order of the whole ability list (saved and granted), as order keys
+   * (`abilityOrderKey`), so hydration keeps the player's list order instead of
+   * moving granted abilities behind saved ones. Missing keys go last.
+   */
+  abilityOrder?: string[];
+  permanentBonuses: PermanentBonus[];
+  bumBonusFromEquipment: number;
+  /** Known recipes, stock, quests, preparation spent… (all player state). */
+  alchemy: CharacterAlchemyState;
+  // Equipment
+  weapons: Weapon[];
+  equipment: Equipment;
+  // Gameplay state
+  resources: {
+    health: number;
+    energy: number;
+    stamina: number;
+    preparationPoints: number;
+    destinyPoints: number;
+    energyName: string;
+    /** User-defined extra resource (name, current and its own maximum). */
+    other: NamedResource;
+  };
+  combat: { resistance: number; reactions: number; initiative: number };
+  // Notes
+  notes: CharacterNote[];
+  scratchNotes: string;
+  // Modifiers and explicit custom entries
+  modifiers: EngineModifier[];
+  /** Custom skill grants kept from a v1 save (`v1:legacy-grant`). */
+  customSkillRanks: Record<string, number>;
+  /** Set once, when the save was migrated from v1. */
+  migration?: SaveMigrationInfo;
+}
+
+const isLegacyAbility = (ability: Ability) =>
+  Boolean(ability.grantedBySourceIds?.includes(LEGACY_ABILITY_SOURCE));
+
+/**
+ * The order key of each list entry: the ability id, or `custom:<n>` for the
+ * n-th entry without one (custom abilities).
+ */
+export const abilityOrderKeys = (abilities: readonly Ability[]): string[] => {
+  let custom = 0;
+  return abilities.map((ability) => ability.abilityId ?? `custom:${custom++}`);
+};
+
+/** Stable sort of a list by saved order keys; unknown keys keep their place after. */
+const sortByOrder = (
+  abilities: Ability[],
+  order: readonly string[] | undefined,
+): Ability[] => {
+  if (!order?.length) return abilities;
+  const rank = new Map<string, number>();
+  order.forEach((key, index) => {
+    if (!rank.has(key)) rank.set(key, index);
+  });
+  const keys = abilityOrderKeys(abilities);
+  return abilities
+    .map((ability, index) => ({
+      ability,
+      index,
+      rank: rank.get(keys[index] as string) ?? Number.POSITIVE_INFINITY,
+    }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map((entry) => entry.ability);
+};
+
+/**
+ * The saved form of an ability entry, or null when it is purely derived.
+ * A catalog ability keeps its id, ownership and note only (never overrides:
+ * the rules give its text); a custom one keeps its own definition.
+ */
+const savedAbility = (ability: Ability): Ability | null => {
+  const legacy = isLegacyAbility(ability) && !ability.bought;
+  const note = ability.helperNote?.trim() ? ability.helperNote : undefined;
+  if (ability.abilityId && !ability.bought && !legacy && !note) return null;
+  const saved: Ability = {};
+  if (ability.abilityId) {
+    saved.abilityId = ability.abilityId;
+  } else {
+    if (ability.name !== undefined) saved.name = ability.name;
+    if (ability.description !== undefined)
+      saved.description = ability.description;
+    if (ability.isPassive !== undefined) saved.isPassive = ability.isPassive;
+    if (ability.puCost !== undefined) saved.puCost = ability.puCost;
+  }
+  saved.bought = Boolean(ability.bought);
+  if (legacy) saved.grantedBySourceIds = [LEGACY_ABILITY_SOURCE];
+  if (note) saved.helperNote = note;
+  return saved;
+};
+
+const sortedLevels = (levels: readonly number[]) =>
+  [...new Set(levels.map((level) => Math.floor(level)))]
+    .filter((level) => level > 0)
+    .sort((a, b) => a - b);
+
+/** Strips everything derived: the save keeps only the player's inputs. */
+export const toSaveV2 = (character: Character): SaveV2 => {
+  const skills: SaveV2["skills"] = {};
+  for (const key of Object.keys(character.skills).sort()) {
+    const levels = sortedLevels(character.skills[key]?.boughtLevels ?? []);
+    if (levels.length > 0) skills[key] = { boughtLevels: levels };
+  }
+  const customSkillRanks: Record<string, number> = {};
+  for (const key of Object.keys(character.customSkillRanks ?? {}).sort()) {
+    const rank = Math.floor(character.customSkillRanks[key] ?? 0);
+    if (rank > 0) customSkillRanks[key] = rank;
+  }
+  const { resources, combatStats } = character;
+  const save: SaveV2 = {
+    schemaVersion: SAVE_V2_VERSION,
+    name: character.name,
+    raceId: character.raceId,
+    originId: character.originId,
+    classId: character.classId,
+    pathId: character.pathId || character.classPathId,
+    characterImageUrl: character.characterImageUrl,
+    background: character.background,
+    faithOrPatron: character.faithOrPatron,
+    affiliation: character.affiliation,
+    profession: character.profession,
+    madness: character.madness,
+    phobias: character.phobias,
+    manias: character.manias,
+    physicalAttributes: { ...character.physicalAttributes },
+    experience: { ...character.experience },
+    isCreated: character.isCreated,
+    classCreationChoices: { ...character.classCreationChoices },
+    raceCreationChoices: { ...character.raceCreationChoices },
+    pathDecisionHistory: structuredClone(character.pathDecisionHistory),
+    talentDecisionHistory: structuredClone(character.talentDecisionHistory),
+    pendingPathDecisions: structuredClone(character.pendingPathDecisions),
+    pendingTalentDecisions: structuredClone(character.pendingTalentDecisions),
+    characteristics: Object.fromEntries(
+      CHARACTERISTICS.map((stat) => [
+        stat,
+        {
+          base: character.characteristics[stat].base,
+          development: character.characteristics[stat].development,
+        },
+      ]),
+    ) as SaveV2["characteristics"],
+    skills,
+    abilities: character.abilities.abilities.flatMap(
+      (ability) => savedAbility(ability) ?? [],
+    ),
+    abilityOrder: abilityOrderKeys(character.abilities.abilities),
+    permanentBonuses: structuredClone(character.abilities.permanentBonuses),
+    bumBonusFromEquipment: character.abilities.bumBonusFromEquipment,
+    alchemy: structuredClone(character.alchemy),
+    weapons: structuredClone(character.weapons),
+    equipment: structuredClone(character.equipment),
+    resources: {
+      health: resources.health.current,
+      energy: resources.energy.current,
+      stamina: resources.stamina.current,
+      preparationPoints: resources.preparationPoints,
+      destinyPoints: resources.destinyPoints,
+      energyName: resources.energyName,
+      other: { ...resources.other },
+    },
+    combat: {
+      resistance: combatStats.resistance,
+      reactions: combatStats.reactions,
+      initiative: combatStats.initiative,
+    },
+    notes: structuredClone(character.notes),
+    scratchNotes: character.scratchNotes,
+    modifiers: (character.modifiers ?? []).map((modifier) => ({
+      ...modifier,
+      target: { ...modifier.target },
+    })),
+    customSkillRanks,
+  };
+  if (character.migration)
+    save.migration = structuredClone(character.migration);
+  return save;
+};
+
+const sumModifiers = (
+  modifiers: readonly EngineModifier[],
+  match: (modifier: EngineModifier) => boolean,
+) =>
+  modifiers.reduce(
+    (total, modifier) => total + (match(modifier) ? modifier.amount : 0),
+    0,
+  );
+
+/**
+ * The class resource with a handbook formula (Triumf) lives in the sheet's "other" resource
+ * slot, which v1 players used for it by hand. When that slot is empty or already holds the
+ * class resource (same name), its maximum is the derived one and the current value is clamped.
+ * A slot the player uses for something else ("Ładunki") is left alone.
+ */
+export const classResourceAsOther = (
+  other: Character["resources"]["other"],
+  classResource: DerivedCharacter["resources"]["classResource"],
+): Character["resources"]["other"] => {
+  const { name, max } = classResource;
+  if (!name || max === undefined) return { ...other };
+  const ownName = other.name.trim();
+  if (
+    ownName &&
+    ownName.toLocaleLowerCase("pl-PL") !== name.toLocaleLowerCase("pl-PL")
+  )
+    return { ...other };
+  return {
+    name: ownName || name,
+    max,
+    current: Math.min(Math.max(0, other.current), max),
+  };
+};
+
+/**
+ * Fills the derived fields of a character from derive(). The stored fields
+ * are caches for components that still read them; nothing reads them back
+ * as inputs (domain/engine/inputs.ts › inputsFromCharacter).
+ */
+export const fillDerivedFields = (character: Character): Character => {
+  const derived = derive(inputsFromCharacter(character).inputs);
+  const modifiers = character.modifiers ?? [];
+
+  const characteristics = { ...character.characteristics };
+  for (const stat of CHARACTERISTICS) {
+    const value = derived.characteristics[stat];
+    // Grid columns: equipment = permanent equipment modifiers, temporary =
+    // temporary modifiers, bonus = grants plus every other modifier.
+    const equipment = sumModifiers(
+      modifiers,
+      (modifier) =>
+        modifier.target.kind === "characteristic" &&
+        modifier.target.stat === stat &&
+        !modifier.temporary &&
+        modifier.source === EQUIPMENT_MODIFIER_SOURCE,
+    );
+    const temporary = value.temporary.total;
+    characteristics[stat] = {
+      base: value.base,
+      development: value.development,
+      bonus:
+        value.total - value.base - value.development - equipment - temporary,
+      equipment,
+      temporary,
+    };
+  }
+
+  const skills: Character["skills"] = {};
+  const skillChanceBonusesByKey: Record<string, number> = {};
+  for (const [key, skill] of Object.entries(derived.skills)) {
+    const boughtLevels = character.skills[key]?.boughtLevels;
+    if (skill.rank > 0 || boughtLevels?.length) {
+      skills[key] = boughtLevels?.length
+        ? { rank: skill.rank, boughtLevels: [...boughtLevels] }
+        : { rank: skill.rank };
+    }
+    if (skill.chanceBonus.total) {
+      skillChanceBonusesByKey[key] = skill.chanceBonus.total;
+    }
+  }
+
+  const { resources: res } = derived;
+  const healthMax = res.health.max;
+  const resources = {
+    ...character.resources,
+    health: {
+      current: normalizeHealthCurrentValue(
+        character.resources.health.current,
+        healthMax,
+      ),
+      max: healthMax,
+    },
+    energy: {
+      current: normalizeResourceValue(character.resources.energy.current),
+      max: res.energy.max,
+    },
+    stamina: {
+      current: normalizeResourceValue(character.resources.stamina.current),
+      max: res.stamina.max,
+    },
+    maxHealthBonus: res.health.bonus.total,
+    maxEnergyBonus: res.energy.bonus.total,
+    maxStaminaBonus: res.stamina.bonus.total,
+    maxPreparationPoints: res.preparationPoints.max,
+    maxDestinyPoints: res.destinyPoints.max,
+    preparationPoints: Math.min(
+      normalizeResourceValue(character.resources.preparationPoints),
+      res.preparationPoints.max,
+    ),
+    destinyPoints: Math.min(
+      normalizeResourceValue(character.resources.destinyPoints),
+      res.destinyPoints.max,
+    ),
+    other: classResourceAsOther(character.resources.other, res.classResource),
+  };
+
+  const equipmentArmor = sumModifiers(
+    modifiers,
+    (modifier) =>
+      modifier.target.kind === "armor" &&
+      modifier.source === EQUIPMENT_MODIFIER_SOURCE,
+  );
+
+  // Ability list: saved entries (bought, custom, overridden, kept legacy)
+  // plus every ability the engine grants, with the engine's sources.
+  const byV1Id = new Map<string, (typeof derived.abilities)[string]>();
+  for (const ability of Object.values(derived.abilities)) {
+    for (const v1Id of ability.v1Ids) byV1Id.set(v1Id, ability);
+  }
+  const listed = new Set<object>();
+  const abilities: Ability[] = character.abilities.abilities.flatMap(
+    (entry) => {
+      const engine = entry.abilityId ? byV1Id.get(entry.abilityId) : undefined;
+      if (engine) {
+        listed.add(engine);
+        return [{ ...entry, grantedBySourceIds: [...engine.grantedBy] }];
+      }
+      // A catalog ability nothing grants any more (its path or talent
+      // decision was undone), not bought and not kept from v1: it's gone,
+      // its note with it.
+      if (entry.abilityId && !entry.bought && !isLegacyAbility(entry))
+        return [];
+      return [{ ...entry }];
+    },
+  );
+  for (const ability of Object.values(derived.abilities)) {
+    if (listed.has(ability) || ability.legacy || ability.v1Ids.length === 0)
+      continue;
+    if (ability.grantedBy.length === 0) continue;
+    abilities.push({
+      abilityId: ability.v1Ids[0],
+      bought: false,
+      grantedBySourceIds: [...ability.grantedBy],
+    });
+  }
+  const unlockedClassAbilityCircles: Character["abilities"]["unlockedClassAbilityCircles"] =
+    {};
+  for (const [schoolId, breakdown] of Object.entries(derived.schoolCircles)) {
+    if (isAbilitySchoolId(schoolId) && breakdown && breakdown.total > 0)
+      unlockedClassAbilityCircles[schoolId] = breakdown.total;
+  }
+
+  return {
+    ...character,
+    characteristics,
+    skills,
+    skillChanceBonusesByKey,
+    resources,
+    combatStats: {
+      ...character.combatStats,
+      armorBonus: equipmentArmor,
+      armorBonusFromTalents: derived.armorBonus.total - equipmentArmor,
+      movement: derived.movement.movement,
+      charge: derived.movement.charge,
+      run: derived.movement.run,
+    },
+    talentPointBonuses: {
+      triumfBaseline: res.classResource.bonus.total,
+      freeBasicPu: derived.points.freeBasicPu.total,
+    },
+    abilities: {
+      ...character.abilities,
+      abilities,
+      unlockedClassAbilitySchools: Object.keys(derived.unlockedSchools).filter(
+        isAbilitySchoolId,
+      ),
+      unlockedClassAbilityCircles,
+    },
+  };
+};
+
+/** Hydrates an in-memory character from a v2 save (derived fields filled from derive()). */
+export const characterFromSave = (save: SaveV2): Character => {
+  const defaults = createDefaultCharacter();
+  const characteristics = { ...defaults.characteristics };
+  for (const stat of CHARACTERISTICS) {
+    const saved = save.characteristics?.[stat];
+    characteristics[stat] = {
+      base: saved?.base ?? 0,
+      development: saved?.development ?? 0,
+      bonus: 0,
+      equipment: 0,
+      temporary: 0,
+    };
+  }
+  const skills: Character["skills"] = {};
+  for (const [key, entry] of Object.entries(save.skills ?? {})) {
+    const levels = sortedLevels(entry?.boughtLevels ?? []);
+    if (levels.length) skills[key] = { rank: 0, boughtLevels: levels };
+  }
+  const resources = save.resources;
+  const character: Character = {
+    ...defaults,
+    schemaVersion: CHARACTER_SCHEMA_VERSION,
+    name: save.name,
+    raceId: save.raceId,
+    originId: save.originId,
+    classId: save.classId,
+    classPathId: save.pathId,
+    pathId: save.pathId,
+    characterImageUrl: save.characterImageUrl ?? "",
+    background: save.background ?? "",
+    faithOrPatron: save.faithOrPatron ?? "",
+    affiliation: save.affiliation ?? "",
+    profession: save.profession ?? "",
+    madness: save.madness ?? 0,
+    phobias: save.phobias ?? "",
+    manias: save.manias ?? "",
+    physicalAttributes: {
+      ...defaults.physicalAttributes,
+      ...save.physicalAttributes,
+    },
+    experience: { ...defaults.experience, ...save.experience },
+    isCreated: Boolean(save.isCreated),
+    classCreationChoices: {
+      ...defaults.classCreationChoices,
+      ...save.classCreationChoices,
+    },
+    raceCreationChoices: { ...save.raceCreationChoices },
+    pathDecisionHistory: structuredClone(save.pathDecisionHistory ?? []),
+    talentDecisionHistory: structuredClone(save.talentDecisionHistory ?? []),
+    pendingPathDecisions: structuredClone(save.pendingPathDecisions ?? []),
+    pendingTalentDecisions: structuredClone(save.pendingTalentDecisions ?? []),
+    characteristics,
+    skills,
+    skillChanceBonusesByKey: {},
+    abilities: {
+      ...defaults.abilities,
+      abilities: structuredClone(save.abilities ?? []),
+      permanentBonuses: structuredClone(save.permanentBonuses ?? []),
+      bumBonusFromEquipment: save.bumBonusFromEquipment ?? 0,
+    },
+    alchemy: structuredClone(save.alchemy ?? defaults.alchemy),
+    weapons: structuredClone(save.weapons ?? []),
+    equipment: structuredClone(save.equipment ?? defaults.equipment),
+    resources: {
+      ...defaults.resources,
+      health: { current: resources?.health ?? 0, max: 0 },
+      energy: { current: resources?.energy ?? 0, max: 0 },
+      stamina: { current: resources?.stamina ?? 0, max: 0 },
+      preparationPoints: resources?.preparationPoints ?? 0,
+      destinyPoints: resources?.destinyPoints ?? 0,
+      energyName: resources?.energyName ?? defaults.resources.energyName,
+      other: { ...defaults.resources.other, ...resources?.other },
+    },
+    combatStats: {
+      ...defaults.combatStats,
+      resistance: save.combat?.resistance ?? 0,
+      reactions: save.combat?.reactions ?? 1,
+      initiative: save.combat?.initiative ?? 0,
+    },
+    notes: normalizeCharacterNotes(save.notes ?? []),
+    scratchNotes: save.scratchNotes ?? "",
+    grantLedger: createEmptyGrantLedger(),
+    modifiers: structuredClone(save.modifiers ?? []),
+    customSkillRanks: { ...save.customSkillRanks },
+  };
+  if (save.migration) character.migration = structuredClone(save.migration);
+  const filled = fillDerivedFields(character);
+  return {
+    ...filled,
+    abilities: {
+      ...filled.abilities,
+      abilities: sortByOrder(filled.abilities.abilities, save.abilityOrder),
+    },
+  };
+};
+
+/**
+ * Re-derives the cached fields of a live character after a change: the same
+ * as a save → hydrate round trip, keeping the in-session ledger (path/talent
+ * undo bookkeeping only).
+ */
+export const refreshDerivedFields = (character: Character): Character => ({
+  ...characterFromSave(toSaveV2(character)),
+  grantLedger: character.grantLedger,
+});
+
+/** refreshDerivedFields for a v2 character; a v1-shaped one (v1 load path) is returned as is. */
+export const refreshIfV2 = (character: Character): Character =>
+  character.schemaVersion >= CHARACTER_SCHEMA_VERSION
+    ? refreshDerivedFields(character)
+    : character;
+
+/** True for a record in the v2 save shape. */
+export const isSaveV2 = (value: unknown): value is SaveV2 =>
+  Boolean(value) &&
+  typeof value === "object" &&
+  (value as { schemaVersion?: unknown }).schemaVersion === SAVE_V2_VERSION &&
+  typeof (value as { resources?: { health?: unknown } }).resources?.health ===
+    "number";

@@ -15,6 +15,7 @@ import {
   nameToSlug,
 } from "@/store/cloudCharacterRepository";
 import {
+  cloudMirrorFor,
   setCloudLoadInProgress,
   stageCharacterOwner,
 } from "@/store/persistence/characterSync";
@@ -77,7 +78,10 @@ export function AdminPage() {
       }
       // Own characters open normally; anyone else's keep saving into their account.
       stageCharacterOwner(meta.owner.id === user.id ? null : meta.owner);
-      const result = importJSON(JSON.stringify(raw));
+      const result = importJSON(JSON.stringify(raw), {
+        source: "cloud",
+        mirror: cloudMirrorFor(meta.owner.id, meta.slug),
+      });
       stageCharacterOwner(null);
       if (!result.success) {
         setError(result.error || "Nie udało się wczytać postaci.");

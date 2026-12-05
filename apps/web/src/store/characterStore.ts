@@ -1,5 +1,8 @@
 /**
  * Why: expose active character data and actions to the sheet.
+ * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
+ * the character holds the v2 save inputs, and stored totals are refilled from
+ * derive(), so a v1 rule write or a stale total can't stick or double-count.
  * Use in: components that read or update the active character.
  */
 import { ALCHEMY_RECIPES_BY_ID } from "@/data/alchemy";
@@ -10,16 +13,19 @@ import {
   addItem as addItemMutation,
   addPermanentBonus as addPermanentBonusMutation,
   addWeapon as addWeaponMutation,
+  adjustManualModifier,
   brewAlchemyRecipe as brewAlchemyRecipeMutation,
   removeAbility as removeAbilityMutation,
   removeArmor as removeArmorMutation,
   removeItem as removeItemMutation,
   removePermanentBonus as removePermanentBonusMutation,
   removeWeapon as removeWeaponMutation,
+  setAbilityNote as setAbilityNoteMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
   setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
   setAlchemyRecipeKnown as setAlchemyRecipeKnownMutation,
+  setCharacteristicColumn,
   setSkillRank as setSkillRankMutation,
   updateAbility as updateAbilityMutation,
   updateAlchemyPreparationPoints as updateAlchemyPreparationPointsMutation,
@@ -37,36 +43,20 @@ import {
   updateWeapon as updateWeaponMutation,
 } from "@/domain/character/mutations";
 import {
-  CHARACTER_STORAGE_KEY,
-  applyDerivedFields,
-  createDefaultLoadedCharacter,
-  getMinGrantedSkillRank,
-  normalizeAndReconcileCharacter,
-  parseStoredCharacter,
-  serializeCharacterForExport,
-} from "@/domain/character/persistence";
-import {
   type ZandalariLoaId,
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
+import { deriveFromV1 } from "@/domain/engine/fromV1";
+import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
+import {
+  CHARACTER_STORAGE_KEY,
+  createDefaultLoadedCharacter,
+  parseStoredCharacter,
+  serializeCharacterForExport,
+} from "@/domain/save/persist";
+import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { validateBrewIngredients } from "@/lib/alchemy/engine";
-import {
-  calculateCharge,
-  calculateMaxEnergy,
-  calculateMaxHealth,
-  calculateMaxStamina,
-  calculateMovement,
-  calculateRun,
-  calculateSkillChance,
-  calculateSpeed,
-  calculateTotalArmor,
-  getCharacteristicTotal,
-} from "@/lib/calculations";
-import {
-  getSkillBonusForRank,
-  getSkillRankByKey,
-  getSkillReferenceByKey,
-} from "@/lib/skillReferenceData";
+import { calculateSpeed, calculateTotalArmor } from "@/lib/calculations";
 import { toggleAlchemyQuestCompletion } from "@/store/characterStore.helpers";
 import {
   characterStorePersistStorage,
@@ -81,6 +71,7 @@ import type {
 import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
+import type { ModifierTarget } from "@/types/modifiers";
 import type {
   Ability,
   ArmorPiece,
@@ -96,15 +87,16 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
-const normalizeResourceValue = (value: number): number => {
-  return Math.max(0, Math.floor(value));
-};
+// The rank the sheet shows (engine, handbook grants, #35).
+const getEngineSkillRank = (character: Character, key: string): number =>
+  deriveFromV1(character).skills[key]?.rank ?? 0;
 
-const getEffectiveSkillRank = (character: Character, key: string): number =>
-  Math.max(
-    getSkillRankByKey(character.skills, key),
-    getMinGrantedSkillRank(character.grantLedger, key),
-  );
+export interface ImportOptions {
+  /** Where the JSON came from (analytics of a v1 migration). */
+  source?: "file" | "cloud";
+  /** v2 mirror of the cloud document, to detect an older tab's v1 write. */
+  mirror?: unknown;
+}
 
 interface CharacterState {
   character: Character;
@@ -194,6 +186,12 @@ interface CharacterState {
   addAbility: (ability: Ability) => void;
   updateAbility: (index: number, ability: Ability) => void;
   removeAbility: (index: number) => void;
+  /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
+  setAbilityNote: (
+    index: number,
+    abilityId: string | undefined,
+    note: string,
+  ) => void;
   updateBumBonusFromEquipment: (value: number) => void;
   addPermanentBonus: (bonus: PermanentBonus) => void;
   updatePermanentBonus: (index: number, bonus: PermanentBonus) => void;
@@ -204,7 +202,14 @@ interface CharacterState {
   replaceCharacter: (character: Character) => void;
   setPendingPathDecisions: (pending: PendingPathDecision[]) => void;
   exportJSON: () => string;
-  importJSON: (json: string) => { success: boolean; error?: string };
+  importJSON: (
+    json: string,
+    options?: ImportOptions,
+  ) => { success: boolean; error?: string };
+  /** Adds `delta` to the player's manual modifier on a target (#35 decision 1). */
+  adjustManualModifier: (target: ModifierTarget, delta: number) => void;
+  /** Hides the v1 → v2 migration notice for good. */
+  dismissMigrationNotice: () => void;
   resetCharacter: () => void;
 }
 
@@ -213,7 +218,7 @@ export const useCharacterStore = create<CharacterState>()(
     immer((set, get) => {
       const setCharacterImmediately = (
         nextCharacter: Character,
-        options?: { syncCloud?: boolean },
+        options?: { syncCloud?: boolean; migrated?: boolean },
       ) => {
         set((state) => {
           state.character = nextCharacter;
@@ -224,17 +229,14 @@ export const useCharacterStore = create<CharacterState>()(
         transform: (character: Character) => Character,
       ) =>
         set((state) => {
-          const nextCharacter = transform(state.character);
-          if (nextCharacter === state.character) return;
+          const changed = transform(state.character);
+          if (changed === state.character) return;
+          const nextCharacter = refreshDerivedFields(changed);
           queueCharacterSync(nextCharacter);
           state.character = nextCharacter;
         });
-      const updateDerivedCharacter = (
-        transform: (character: Character) => Character,
-      ) =>
-        updateCharacter((character) =>
-          applyDerivedFields(transform(character)),
-        );
+      // Every update re-derives; kept as a name for the call sites.
+      const updateDerivedCharacter = updateCharacter;
 
       const basicInfoActions = {
         updateBasicInfo: (
@@ -266,18 +268,35 @@ export const useCharacterStore = create<CharacterState>()(
           char: Characteristic,
           updates: Partial<CharacteristicValue>,
         ) =>
-          updateDerivedCharacter((character) =>
-            produce(character, (draft) => {
-              Object.assign(draft.characteristics[char], updates);
-            }),
-          ),
+          updateDerivedCharacter((character) => {
+            // Base and development are inputs; the equipment and temporary
+            // columns are modifiers; the bonus column is derived.
+            const { equipment, temporary, bonus: _bonus, ...inputs } = updates;
+            let next = produce(character, (draft) => {
+              Object.assign(draft.characteristics[char], inputs);
+            });
+            if (equipment !== undefined)
+              next = setCharacteristicColumn(
+                next,
+                char,
+                "equipment",
+                equipment,
+              );
+            if (temporary !== undefined)
+              next = setCharacteristicColumn(
+                next,
+                char,
+                "temporary",
+                temporary,
+              );
+            return next;
+          }),
       };
 
       const resourceAndCombatActions = {
-        getCharacteristicTotal: (char: Characteristic) => {
-          const { character } = get();
-          return getCharacteristicTotal(character.characteristics, char);
-        },
+        // Engine values (#35): grants come from the handbook, not the stored bonus.
+        getCharacteristicTotal: (char: Characteristic) =>
+          deriveFromV1(get().character).characteristics[char].total,
 
         updateResource: (
           resource: "health" | "energy" | "stamina",
@@ -309,73 +328,17 @@ export const useCharacterStore = create<CharacterState>()(
             updateEnergyResourceNameMutation(character, name),
           ),
 
+        // Maxima are derived on every update; kept for callers.
         recalculateResources: () =>
-          updateCharacter((character) => {
-            const sta = getCharacteristicTotal(
-              character.characteristics,
-              "STA",
-            );
-            const spt = getCharacteristicTotal(
-              character.characteristics,
-              "SPT",
-            );
-            const level = character.experience.level;
-            const size = character.physicalAttributes.size as
-              | "Mały"
-              | "Średni"
-              | "Duży";
-
-            return {
-              ...character,
-              resources: {
-                ...character.resources,
-                health: {
-                  ...character.resources.health,
-                  max: normalizeResourceValue(
-                    calculateMaxHealth(sta, level, size) +
-                      (character.resources.maxHealthBonus ?? 0),
-                  ),
-                },
-                energy: {
-                  ...character.resources.energy,
-                  max: normalizeResourceValue(
-                    calculateMaxEnergy(spt, level) +
-                      (character.resources.maxEnergyBonus ?? 0),
-                  ),
-                },
-                stamina: {
-                  ...character.resources.stamina,
-                  max: normalizeResourceValue(
-                    calculateMaxStamina(
-                      sta,
-                      getEffectiveSkillRank(character, "atletyka"),
-                    ) + (character.resources.maxStaminaBonus ?? 0),
-                  ),
-                },
-              },
-            };
-          }),
+          updateCharacter((character) => ({ ...character })),
 
         updateCombatStats: (
           updates: Parameters<CharacterState["updateCombatStats"]>[0],
         ) =>
-          updateCharacter((character) => {
-            const nextCharacter = {
-              ...character,
-              combatStats: { ...character.combatStats, ...updates },
-            };
-
-            if (updates.movement === undefined) {
-              const agy = getCharacteristicTotal(
-                nextCharacter.characteristics,
-                "AGY",
-              );
-              nextCharacter.combatStats.movement = calculateMovement(agy);
-              nextCharacter.combatStats.charge = calculateCharge(agy);
-              nextCharacter.combatStats.run = calculateRun(agy);
-            }
-            return nextCharacter;
-          }),
+          updateCharacter((character) => ({
+            ...character,
+            combatStats: { ...character.combatStats, ...updates },
+          })),
 
         getTotalArmor: () => {
           const { character } = get();
@@ -383,20 +346,23 @@ export const useCharacterStore = create<CharacterState>()(
             (sum, piece) => sum + (piece.armorValue || 0),
             0,
           );
+          // The engine's armor bonus holds grants, the typed-in bonus and hand edits.
           return calculateTotalArmor(
             equipmentArmor,
-            character.combatStats.armorBonus,
-            character.combatStats.armorBonusFromTalents,
-            getEffectiveSkillRank(character, "wytrzymalosc"),
+            deriveFromV1(character).armorBonus.total,
+            0,
+            getEngineSkillRank(character, "wytrzymalosc"),
           );
         },
 
         getSpeed: () => {
           const { character } = get();
-          const agy = getCharacteristicTotal(character.characteristics, "AGY");
-          return calculateSpeed(
-            agy,
-            getEffectiveSkillRank(character, "spostrzegawczosc"),
+          const derived = deriveFromV1(character);
+          return (
+            calculateSpeed(
+              derived.characteristics.AGY.total,
+              getEngineSkillRank(character, "spostrzegawczosc"),
+            ) + derived.speed.total
           );
         },
 
@@ -410,26 +376,9 @@ export const useCharacterStore = create<CharacterState>()(
             setSkillRankMutation(character, key, rank),
           ),
 
-        getSkillChance: (key: string) => {
-          const { character } = get();
-          const reference = getSkillReferenceByKey(key);
-          if (!reference || reference.characteristics.length === 0) return 0;
-
-          const charValue = getCharacteristicTotal(
-            character.characteristics,
-            reference.characteristics[0],
-          );
-          const bonus = getSkillBonusForRank(
-            reference,
-            getEffectiveSkillRank(character, key),
-          );
-          const hiddenBonus = character.skillChanceBonusesByKey[key] ?? 0;
-          return calculateSkillChance(
-            charValue,
-            reference.category === "battle",
-            bonus + hiddenBonus,
-          );
-        },
+        // First tested characteristic, as the sheet's chance column (engine).
+        getSkillChance: (key: string) =>
+          deriveFromV1(get().character).skills[key]?.chances[0] ?? 0,
       };
 
       const equipmentAndAlchemyActions = {
@@ -570,6 +519,15 @@ export const useCharacterStore = create<CharacterState>()(
             removeAbilityMutation(character, index),
           ),
 
+        setAbilityNote: (
+          index: number,
+          abilityId: string | undefined,
+          note: string,
+        ) =>
+          updateCharacter((character) =>
+            setAbilityNoteMutation(character, index, abilityId, note),
+          ),
+
         updateBumBonusFromEquipment: (value: number) =>
           updateCharacter((character) =>
             updateBumBonusFromEquipmentMutation(character, value),
@@ -593,7 +551,7 @@ export const useCharacterStore = create<CharacterState>()(
 
       const dataManagementActions = {
         setCharacterFromCreation: (character: Character) => {
-          const derivedCharacter = applyDerivedFields(character);
+          const derivedCharacter = refreshDerivedFields(character);
           const createdCharacter = {
             ...derivedCharacter,
             resources: {
@@ -616,11 +574,29 @@ export const useCharacterStore = create<CharacterState>()(
               },
             },
           };
-          setCharacterImmediately(createdCharacter);
+          setCharacterImmediately(refreshDerivedFields(createdCharacter));
         },
 
         replaceCharacter: (character: Character) =>
-          updateCharacter(() => normalizeAndReconcileCharacter(character)),
+          updateCharacter(() => ({ ...character })),
+
+        adjustManualModifier: (target: ModifierTarget, delta: number) =>
+          updateCharacter((character) =>
+            adjustManualModifier(character, target, delta),
+          ),
+
+        dismissMigrationNotice: () =>
+          updateCharacter((character) =>
+            character.migration && !character.migration.dismissedAt
+              ? {
+                  ...character,
+                  migration: {
+                    ...character.migration,
+                    dismissedAt: new Date().toISOString(),
+                  },
+                }
+              : character,
+          ),
 
         setPendingPathDecisions: (pending: PendingPathDecision[]) =>
           updateDerivedCharacter((character) =>
@@ -634,13 +610,25 @@ export const useCharacterStore = create<CharacterState>()(
           return serializeCharacterForExport(character);
         },
 
-        importJSON: (json: string) => {
+        importJSON: (json: string, options: ImportOptions = {}) => {
           try {
-            const importedCharacter = parseStoredCharacter(JSON.parse(json));
+            const source = options.source ?? "file";
+            let migrated = false;
+            const importedCharacter = parseStoredCharacter(JSON.parse(json), {
+              mirror: options.mirror,
+              onMigrated: (character) => {
+                migrated = true;
+                trackSaveMigration(character, source);
+              },
+            });
             if (!importedCharacter) {
               return { success: false, error: "Invalid character data" };
             }
-            setCharacterImmediately(importedCharacter, { syncCloud: true });
+            // A migrated cloud save is written back as v2 once its load ends.
+            setCharacterImmediately(importedCharacter, {
+              syncCloud: true,
+              migrated,
+            });
             return { success: true };
           } catch (error) {
             return { success: false, error: String(error) };
@@ -648,9 +636,7 @@ export const useCharacterStore = create<CharacterState>()(
         },
 
         resetCharacter: () => {
-          const defaultChar = normalizeAndReconcileCharacter(
-            createDefaultCharacter(),
-          );
+          const defaultChar = refreshDerivedFields(createDefaultCharacter());
           setCharacterImmediately(defaultChar);
         },
       };

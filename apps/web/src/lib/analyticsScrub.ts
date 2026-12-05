@@ -11,7 +11,7 @@ export const REDACTED = "<redacted>";
 // values in messages: a property key read from a save ("reading 'Jan'"), a
 // JSON snippet ("\"Jan K\"... is not valid JSON"). Best effort: an unquoted
 // value still passes, so code that knows its error may hold save text sends a
-// fixed message instead (domain/engine/shadowReporter.ts).
+// fixed message instead (see domain/engine/analyticsSafe.ts).
 
 // A quoted span on one line; an unclosed quote runs to the end of the line
 // (messages are clipped, so the closing quote may be gone).

@@ -85,13 +85,52 @@ What a race, origin, class, path option, talent or ability gives a character liv
 `packages/handbook/grants.json`, keyed by entry id (types and semantics: `src/grants.ts`). It is
 **hand data**: `text` stays verbatim, and the engine reads the grants, never the prose. It is a
 separate file so the character sheet can import it eagerly while the ~3 MB entry data stays lazy.
-- Only skill grants and race/origin abilities exist so far: `skillRank` ("Atletyka (1 i 2)" → rank
+- Skill grants, abilities, unlocks and ability modifications exist so far: `skillRank` ("Atletyka (1 i 2)" → rank
   2; "(2, 3, 4)" → 4), `skillRankIncrease` ("+1 poziom umiejętności „Majsterkowanie”", "Podnosi
-  „X” na poziom wyżej", "Magia w Żyłach": one level above what the character has) and `ability`.
+  „X” na poziom wyżej", "Magia w Żyłach": one level above what the character has), `skillChance`
+  ("Zwiększa szansę na „Spostrzegawczość” o 5", "+10 do Koncentracji": a flat bonus to the skill's
+  success chance) and `ability`. `skillChance` is for standing bonuses only: a stance ("Styl
+  Tygrysa"), an item the option hands out, a companion's bonus or a bonus to one kind of test
+  ("w celu tropienia") is not one and stays in `text`.
   Other effects stay in `text` until their engine area lands, so a missing kind is not a claim
   that the entry gives nothing else.
+- Numeric bonuses (standing, unconditional; amounts add up across sources):
+  - `characteristic` `{ stat, amount }`: "+2 STA", "-2 AGY", "zwiększa Siłę (STR) o 4"; `stat` is one
+    of the sheet's nine (`WS`, `BS`, `STR`, `AGY`, `STA`, `INT`, `SPT`, `CHA`, `PER`). "+N do
+    wszystkich Cech" is nine grants. "X lub Y" is a `choice` (id `characteristic`, option ids the
+    lowercase stat), e.g. a class's "+2 STA lub +2 CHA".
+  - `characteristicChoice` `{ id, amount }`: "+2 do wybranej Cechy"; the pick is a characteristic
+    id saved under `<entryId>/<id>` like a choice ("+2 do trzech wybranych Cech" is ids `a`, `b`, `c`).
+  - `resourceMax` `{ resource, amount }`: maximum of `health` (Życie), `energy`, `stamina`
+    (Kondycja), `preparationPoints` (Punkty Przygotowania) or `classResource` (the class's own
+    resource baseline, "bazowa wartość Triumfu"). The class resource's own formula ("Triumf",
+    p.255: "1/5 CHA - 2 + 1/10 poziomu") is engine code (`apps/web/src/domain/engine/
+    classResources.ts`), floored once after these bonuses.
+  - `destinyPoints` `{ amount }`: "+1 Punkt Przeznaczenia", "1 dodatkowy Punkt Przeznaczenia",
+    also on an ability ("Szczęście Zabójcy": "Daje dodatkowy Punkt Przeznaczenia").
+  - `movement` `{ movement, charge, run }`: "zasięg ruchów +1/+1/+2" (Ruch / Szarża / Bieg).
+  - `speed` `{ amount }`: "zwiększa Szybkość o 3".
+  - `points` `{ pool, amount }`: PU. `generalPu` ("+1 PU", "Otrzymujesz 2 PU"), `freeBasicPu` (PU for
+    basic skills; every class page's "+N PU na wybrane umiejętności podstawowe" is one), `battleSkillPu`, `advancedSkillPu`, `abilityPu`. PU for one book stays in `text`.
+  - `armor` `{ amount }`: "zwiększa Pancerz o 1".
+  Left in `text` on purpose: anything conditional (a form, a stance, armor type worn, "if you
+  have X", per item or per ally), level-gated or per-level gains ("na poziomach 5, 10…"), values
+  that are formulas of other stats ("1+1/10 CHA"), Odwaga, Szaleństwo, Odporność na Magię,
+  Obciążenie, experience rate and book-restricted PU. All may appear inside `choice` options.
+  Skipped entries whose text is broken or needs an inner pick the format cannot hold yet:
+  `kopyta` ("+0/+1/+/1" typo), `dary_zywiolow` and `wybraniec_wladcy_zywiolow` (choice within a
+  choice), `przedsiebiorca` (PU only at levels 1–2), `gwiazda_przewodnia`, arakkoa
+  `szybka_nauka`, `myrmidon`, `eteryczni`, `swiadek_przeznaczenia`.
+  TODO(rules): literal readings to confirm (grants.json cannot hold comments, so they are listed
+  here): `bukanier` level 13 option grants the "+3 PER" its text states though its name is a skill
+  increase; "Otrzymujesz N PU" (`pelne_uswiecenie`, `hold_natury`) and Kolcobestie's "+2 PU (only
+  for skills)" are read as `generalPu`; `dziedzictwo_zlodzieja` and `grzybomanta` restricted basic
+  PU as `freeBasicPu`; Torga's PU "for active abilities" as `abilityPu` (the sheet does not check
+  "active"); `cialo_koszmarow` and `ryty_auchenai_ow` preparation points as unconditional.
 - `ability` grants list a race's or origin's traits: exactly its child abilities (`parentId`), no
-  more and no less (the validator checks both ways). The engine reaches a race ability's grants
+  more and no less (the validator checks both ways). On a class ("Zdolności: „Orzeźwienie”"), a
+  path option or a talent ("Otrzymujesz zdolność „Pocisk Błyskawic”") they list the abilities the
+  text gives, and the text must name each one; "X lub Y" is a `choice` of abilities. The engine reaches a race ability's grants
   only through its race or origin, never through other ownership, so a misplaced copy of another
   race's ability gives nothing.
 - `choice` holds "X lub Y" picks: `{ kind: "choice", id, options: [{ id, grants }] }`, ids are slugs,
@@ -100,10 +139,15 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
 - Combining: grants are derived from the choices the character has now, never applied or undone.
   `skillRank` sources don't add up (the highest wins); `skillRankIncrease` levels add up and fill
   the lowest levels that are neither granted nor bought (so they never refund a bought level and
-  may pass the purchase cap).
+  may pass the purchase cap); `skillChance` amounts add up.
 - The validator (`scripts/grant-checks.ts`) requires the entry's `text`/`fields`/`quest` to state
   each `skillRank` ("Name (rank)", inflections and handbook typos allowed) and to name the skill of
-  each `skillRankIncrease`. Every skill rank mention in a grantable entry must be granted at that
+  each `skillRankIncrease`, and a clause of the text to name the skill of each `skillChance`
+  together with its amount (chance mentions have no completeness check: most are situational).
+  Each numeric bonus must likewise be stated in the entry's name or text: one comma/"lub"/"i" part of
+  a clause holds the amount (with its sign) and names what it raises (the stat id or name, the
+  resource, "Przeznaczenia", "PU", "Pancerz", "Szybkość"; for movement the "+1/+1/+2" triple next to
+  "ruch"). No completeness check: most such numbers in the text are situational. Every skill rank mention in a grantable entry must be granted at that
   rank (or by an increase on that skill) or listed in `notGrants`:
   `{ "<entryId>": { "reason": "...", "mentions": ["skill:ukrycie (3)"] } }` (`(+)` for an increase
   mention). Listing exact mentions means a new or edited mention in an explained entry still
@@ -114,6 +158,61 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
   standing +1 level, not a value fixed at creation. A later grant of the same skill therefore
   stays one level below the result (class SM (1), a path option's SM (2) later → SM (3)), and the
   extra level also sits on top of levels bought with PU.
+
+### Unlocks and ability modifications
+Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifications"):
+- `schoolAccess` `{ schoolId, maxCircle? }`: "zyskujesz dostęp do Księgi X". `maxCircle: 1` when
+  the text limits it to circle I; omitted means circles I–II. A bare "dostęp do Księgi X" is read
+  as I–II like a class's own books (TODO(rules): the handbook doesn't say). Circle III always
+  needs `schoolCircle`.
+- `schoolCircle` `{ schoolId, circle: 3 }`: "pozwala na wykupienie zdolności Kręgu III".
+- `schoolLoss` `{ schoolId }`: "traci dostęp do Księgi X" (a class book too). Access and loss
+  apply in source order (creation, then path levels and talent tiers by level), so a later
+  "przywraca dostęp" wins. "z wyjątkiem „Zabójczej Kombinacji”" stays text.
+- `schoolChance` `{ schoolId, amount }`: "Zwiększa szansę na sukces wszystkich zdolności typu
+  Oręża o 5", "Zdolności tego typu mają +5 szansy na sukces". Standing and unconditional; amounts
+  add up. The sheet adds it to the "Szansa:" line of that book's abilities only (skill and UM
+  values stay unchanged elsewhere) and lists it in the tooltip. Every circle III talent that states
+  it has it (38 talents; not "Tarcza to życie", which states no bonus). Left in text:
+  "Dusza Wojownika" and "Naginanie Woli" (level 10 "instead of a talent" options: TODO(rules), the
+  engine has no such pick), "Znaki na Niebie" (+10 to every ability, not one book: TODO(rules)),
+  conditional ones ("Czysty umysł, brak zmartwień", "Mistrz pojedynków", "Krwawe Ożywienie").
+- `alchemyFreeRecipes` `{ circle, count }`: "2 wybrane mikstury 1-wszego Kręgu". Counts add up.
+  Cooking recipes ("przepisy" of Księga Kucharska) are not alchemy and stay text.
+- `modifyAbility` `{ abilityId, ops?, rename?, text?, note? }`: a standing change to one ability.
+  `ops`: `setCost`/`addCost` (per resource; `setCost` 0 removes it), `setCooldown`/`addCooldown`
+  (turns in the cooldown's unit), `setRange`/`addRange`, `setCastTime`. `rename` is a display name
+  ("„Forma Kota” zmienia się w Formę Kobry"); the id and the save keep the ability's id. `note` is
+  a verbatim excerpt of the source text that the sheet shows under the ability (decision 6 of
+  #35: descriptions render from data plus these notes, never from rewritten text). A note-only
+  modification is allowed for a change the mechanics have no field for, e.g. a duration ("Trwałe
+  Trucizny": poisons of „Trucizny na Bronie” last an hour instead of a minute).
+  `text` is for a transformation ("X zmienia się w Y"): `rename` plus the new ability's whole
+  prose, curated (the base text rewritten with the source's sentences), so the sheet shows the new
+  ability instead of the old text with a note. No stat lines in it (cost, cast time… stay the base
+  ability's, changed by `ops`) and no `note` beside it.
+- **Op order**: every `set*` op first, in source order (creation, then path level / talent tier
+  by level, then pick order), so on a conflict (two sets of one field) the later source wins
+  (TODO(rules): no precedence rule in the handbook; this is the literal "now it is X" reading).
+  Then every `add*` op, in source order, on top. A cost never goes below 0. A cost op on an
+  ability whose base cost was not parsed is not applied and is reported (never guessed).
+- **Conditions**: only standing, unconditional changes are data. "Jeśli…", "po użyciu…", "w tej
+  turze", level-gated ("Na poziomie 15-tym") and changes to every ability of a book or type stay
+  text (TODO(rules) for level-gated and book-wide changes).
+- **Removal**: everything is rebuilt from the current choices; dropping the path option or talent
+  drops its access, loss, slots and modifications. Nothing is written back into the save.
+- Validator (`scripts/unlock-grant-checks.ts`): books, abilities and resources must exist; the
+  entry's name/text must name the book (a word of its name, its class, or a listed old name such
+  as "Wiatru" for Powietrze), speak of access/loss, state circle III, the recipe count and circle,
+  name the modified ability, state every op number ("Usuwa koszt" for `setCost` 0), the rename,
+  and contain each `note` verbatim; a `text` needs a `rename` and holds no stat lines. Completeness: an entry whose text speaks of book access
+  ("dostęp do … Księgi/Kręgu", "wykupienie zdolności … Kręgu", "traci dostęp do zdolności/Księgi")
+  must have a school grant or a reason in `unlockNotGrants` (`{ "<entryId>": "reason" }`); a
+  listed entry without such wording is stale. Modifications have no completeness check (most cost
+  and range sentences are situational).
+- `abilities.json` is generated by `scripts/fill-mechanics.ts`: the effective mechanics of every
+  ability/talent/path option and the names of every entry a grant gives or modifies, so the sheet
+  can compute effective costs without loading the entry data. The validator fails when it is stale.
 
 ## Entry links in text
 The wiki auto-links a name in „quotes” that exactly matches an entry, plus the first mention of each

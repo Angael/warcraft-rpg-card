@@ -13,7 +13,7 @@ function VeteranFixture({ children }: { children: ReactNode }) {
     character.characteristics.STA.base = 20;
     character.skills.spostrzegawczosc = { rank: 3 };
     character.skills.wytrzymalosc = { rank: 3 };
-    character.grantLedger.skillRankGrantsByKey.unik = { story: 2 };
+    character.skills.unik = { rank: 2, boughtLevels: [1, 2] };
     character.skillChanceBonusesByKey.unik = 5;
     useCharacterStore.setState({ character });
     return () => {

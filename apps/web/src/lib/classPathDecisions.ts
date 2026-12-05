@@ -7,6 +7,7 @@ import {
   CLASS_PATH_DEFINITIONS,
   type ClassPathDecisionDefinition,
 } from "@/data/paths/classPathData";
+import { refreshIfV2 } from "@/domain/save/saveV2";
 import { getClassPathDefinition as getClassPathDefinitionByIds } from "@/lib/classPathData";
 import { applyUnifiedGrantEffectsToCharacter } from "@/lib/grants/applyUnifiedEffects";
 import {
@@ -14,12 +15,6 @@ import {
   mergeUnifiedGrantEffects,
 } from "@/lib/grants/effectsBuilder";
 import { applyGrantBundle, rollbackSource } from "@/lib/grants/engine";
-import {
-  maxSourceValue,
-  rebuildAbilitiesFromOwnership,
-  unlockedSchoolCirclesFromLedger,
-  unlockedSchoolsFromLedger,
-} from "@/lib/grants/rollbackUtils";
 import type { Character } from "@/types/character";
 import type {
   PathDecisionOption,
@@ -27,11 +22,7 @@ import type {
   PathDecisionRecord,
   PendingPathDecision,
 } from "@/types/classProgression";
-import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
 import type { UnifiedGrantEffects } from "@/types/grants/unified";
-
-const isCharacteristic = (value: string): value is Characteristic =>
-  CHARACTERISTICS.includes(value as Characteristic);
 
 const PATH_DECISION_BY_PATH_AND_LEVEL = Object.values(
   CLASS_PATH_DEFINITIONS,
@@ -220,7 +211,7 @@ export const getMissingPathDecisionsUpToLevel = (
   );
 };
 
-export const applyPathDecisionSelection = (
+const applyPathDecisionSelectionRaw = (
   character: Character,
   decision: PendingPathDecision,
   selectedOptionIds: string[],
@@ -287,7 +278,7 @@ export const applyPathDecisionSelection = (
   };
 };
 
-export const rollbackPathDecisionRecord = (
+const rollbackPathDecisionRecordRaw = (
   character: Character,
   record: PathDecisionRecord,
 ): Character => {
@@ -299,35 +290,13 @@ export const rollbackPathDecisionRecord = (
   );
   const previousLedger = next.grantLedger;
   const rolledBackLedger = rollbackSource(previousLedger, sourceId);
-  const characteristics = { ...next.characteristics };
-  const skills = { ...next.skills };
+  // Derived values (bonuses, maxima, ranks, abilities, books) follow the
+  // history from derive(); only the one-off current points are taken back.
   const resources = { ...next.resources };
-
-  for (const [key, sourceMap] of Object.entries(previousLedger.statBonuses)) {
-    const characteristic = key as Characteristic;
-    if (!isCharacteristic(characteristic)) continue;
-    const sourceAmount = sourceMap?.[sourceId] ?? 0;
-    if (!sourceAmount) continue;
-    characteristics[characteristic] = {
-      ...characteristics[characteristic],
-      bonus: characteristics[characteristic].bonus - sourceAmount,
-    };
-  }
-
-  const healthSourceBonus =
-    previousLedger.resourceMaxBonuses.health?.[sourceId] ?? 0;
-  const energySourceBonus =
-    previousLedger.resourceMaxBonuses.energy?.[sourceId] ?? 0;
-  const staminaSourceBonus =
-    previousLedger.resourceMaxBonuses.stamina?.[sourceId] ?? 0;
   const prepSourceBonus =
     previousLedger.resourceMaxBonuses.preparationPoints?.[sourceId] ?? 0;
   const destinySourceBonus =
     previousLedger.resourceMaxBonuses.destinyPoints?.[sourceId] ?? 0;
-
-  if (healthSourceBonus) resources.maxHealthBonus -= healthSourceBonus;
-  if (energySourceBonus) resources.maxEnergyBonus -= energySourceBonus;
-  if (staminaSourceBonus) resources.maxStaminaBonus -= staminaSourceBonus;
   if (prepSourceBonus) {
     resources.preparationPoints = Math.max(
       0,
@@ -341,52 +310,9 @@ export const rollbackPathDecisionRecord = (
     );
   }
 
-  const abilities = {
-    ...next.abilities,
-    abilities: rebuildAbilitiesFromOwnership(
-      [...next.abilities.abilities],
-      rolledBackLedger.abilityOwnershipById,
-    ),
-    unlockedClassAbilitySchools: unlockedSchoolsFromLedger(rolledBackLedger),
-    unlockedClassAbilityCircles:
-      unlockedSchoolCirclesFromLedger(rolledBackLedger),
-  };
-
-  for (const [skillKey, sourceMap] of Object.entries(
-    previousLedger.skillRankGrantsByKey,
-  )) {
-    if (!(sourceId in (sourceMap ?? {}))) continue;
-    const oldMaxRank = maxSourceValue(sourceMap);
-    const nextMaxRank = maxSourceValue(
-      rolledBackLedger.skillRankGrantsByKey[skillKey],
-    );
-    const currentRank = skills[skillKey]?.rank ?? 0;
-    if (currentRank !== oldMaxRank) continue;
-
-    const previousRank =
-      previousLedger.skillPreviousRanksBySource[sourceId]?.[skillKey];
-    if (typeof previousRank === "number") {
-      if (previousRank <= 0) {
-        delete skills[skillKey];
-        continue;
-      }
-      skills[skillKey] = { rank: previousRank };
-      continue;
-    }
-
-    if (nextMaxRank <= 0) {
-      delete skills[skillKey];
-      continue;
-    }
-    skills[skillKey] = { rank: nextMaxRank };
-  }
-
   next = {
     ...next,
-    characteristics,
-    skills,
     resources,
-    abilities,
     grantLedger: rolledBackLedger,
     pathDecisionHistory: next.pathDecisionHistory.filter(
       (entry) => entry.decisionId !== record.decisionId,
@@ -396,7 +322,7 @@ export const rollbackPathDecisionRecord = (
   return next;
 };
 
-export const prunePathDecisionsAboveLevel = (
+const prunePathDecisionsAboveLevelRaw = (
   character: Character,
   maxLevel: number,
 ): Character => {
@@ -417,7 +343,7 @@ export const prunePathDecisionsAboveLevel = (
   };
 };
 
-export const replacePathDecisionRecord = (
+const replacePathDecisionRecordRaw = (
   character: Character,
   decision: PendingPathDecision,
   existingRecord: PathDecisionRecord,
@@ -432,3 +358,18 @@ export const replacePathDecisionRecord = (
     selectedParametersByOption,
   );
 };
+
+// #35: every decision change refreshes the derived caches of a v2 character
+// (a v1 character on the v1 load path is left to the migrator).
+export const applyPathDecisionSelection = (
+  ...args: Parameters<typeof applyPathDecisionSelectionRaw>
+): Character => refreshIfV2(applyPathDecisionSelectionRaw(...args));
+export const rollbackPathDecisionRecord = (
+  ...args: Parameters<typeof rollbackPathDecisionRecordRaw>
+): Character => refreshIfV2(rollbackPathDecisionRecordRaw(...args));
+export const prunePathDecisionsAboveLevel = (
+  ...args: Parameters<typeof prunePathDecisionsAboveLevelRaw>
+): Character => refreshIfV2(prunePathDecisionsAboveLevelRaw(...args));
+export const replacePathDecisionRecord = (
+  ...args: Parameters<typeof replacePathDecisionRecordRaw>
+): Character => refreshIfV2(replacePathDecisionRecordRaw(...args));

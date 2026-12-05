@@ -32,3 +32,26 @@ export const unmappedReason = (
   category: IdMapCategory,
   v1Id: string,
 ): string | undefined => UNMAPPED[`${category}:${v1Id}`];
+
+const REVERSE = new Map<IdMapCategory, Map<string, string[]>>();
+
+/**
+ * Every v1 id that maps to a handbook id (v1 has duplicates of some entries), in map order; []
+ * when none does. Used where the engine (handbook ids) meets v1 data (the sheet's catalogs).
+ */
+export const v1IdsFor = (
+  category: IdMapCategory,
+  handbookId: string,
+): readonly string[] => {
+  let reverse = REVERSE.get(category);
+  if (!reverse) {
+    reverse = new Map();
+    for (const [v1Id, mapped] of Object.entries(MAPS[category])) {
+      const list = reverse.get(mapped) ?? [];
+      list.push(v1Id);
+      reverse.set(mapped, list);
+    }
+    REVERSE.set(category, reverse);
+  }
+  return reverse.get(handbookId) ?? [];
+};

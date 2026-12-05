@@ -10,6 +10,7 @@
  * Keep out: top bar / wiki chrome and the creation wizard itself.
  */
 import { AppSidebar } from "@/components/AppSidebar";
+import { ConnectedMigrationNotice } from "@/components/shared/MigrationNotice/MigrationNotice";
 import { PuDock } from "@/components/skillPoints/PuDock";
 import { AbilitiesTab } from "@/components/tabs/AbilitiesTab";
 import { AlchemyTab } from "@/components/tabs/AlchemyTab";
@@ -93,6 +94,7 @@ export function SheetView() {
 
         <main className={classes.mainColumn}>
           <Stack>
+            <ConnectedMigrationNotice />
             {activeTab === "info" && <InfoTab />}
             {activeTab === "battle" && <BattleTab />}
             {activeTab === "combat" && <StatsTab />}

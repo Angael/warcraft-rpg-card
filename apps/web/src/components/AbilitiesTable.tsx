@@ -5,17 +5,11 @@ import {
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
 import { EmptyAbilitiesState } from "@/components/abilities/EmptyAbilitiesState";
-import {
-  getNonStandardAbilityParts,
-  isModifiedOrCustomAbility,
-} from "@/domain/abilities/editor";
-import {
-  type ResolvedAbility,
-  type SourceCategory,
-  resolveAbility,
-} from "@/lib/abilityCatalog";
+import { buildAbilityItems } from "@/components/abilities/abilityItems";
+import type { SourceCategory } from "@/lib/abilityCatalog";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
 
@@ -46,14 +40,17 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
-  const resolvedAbilities = useMemo<ResolvedAbility[]>(
-    () => abilities.map((ability) => resolveAbility(ability)),
-    [abilities],
+  // Rows join the save with the engine (#35): names, mechanics and notes come
+  // from the handbook; abilities it grants but the save lacks show read-only.
+  const derived = useDerivedCharacter();
+  const items = useMemo(
+    () => buildAbilityItems(abilities, derived),
+    [abilities, derived],
   );
 
   const filtered = useMemo(() => {
     return fuzzySearch(
-      resolvedAbilities.map((ability, index) => ({ ability, index })),
+      items,
       query,
       ({ ability }) => [ability.name, ability.description],
       { keepOrder: true },
@@ -68,7 +65,7 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
         sensitivity: "base",
       });
     });
-  }, [resolvedAbilities, query]);
+  }, [items, query]);
 
   const groupedAbilities = useMemo<AbilityListGroup[]>(() => {
     const groups = new Map<
@@ -90,29 +87,9 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
     ).map((group) => ({
       key: `${group.category}::${group.label}`,
       label: group.label,
-      items: group.items.map(({ ability: resolvedAbility, index }) => {
-        const storedAbility = abilities[index];
-        const isModifiedOrCustom = storedAbility
-          ? isModifiedOrCustomAbility(storedAbility)
-          : false;
-        const nonStandardParts = storedAbility
-          ? getNonStandardAbilityParts(storedAbility)
-          : [];
-        const customTooltipLabel =
-          nonStandardParts.length > 0
-            ? `Zdolność niestandardowa (${nonStandardParts.join(", ")})`
-            : "Zdolność niestandardowa";
-
-        return {
-          key: `${resolvedAbility.abilityId ?? "custom"}-${index}`,
-          index,
-          ability: resolvedAbility,
-          isModifiedOrCustom,
-          customTooltipLabel,
-        };
-      }),
+      items: group.items,
     }));
-  }, [filtered, abilities]);
+  }, [filtered]);
 
   const openCreateModal = () => {
     setEditingIndex(null);

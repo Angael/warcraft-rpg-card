@@ -9,6 +9,7 @@ import {
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { Badge, Button, Group, Stack, Text, Tooltip, UiTile } from "@/ui";
 import { Grid, Modal, NumberInput } from "@mantine/core";
 import { Backpack, Coins, Shield, Sword, Weight } from "lucide-react";
@@ -29,8 +30,9 @@ export function EquipmentTab() {
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );
-  const athleticsRank = useCharacterStore((state) =>
-    getSkillRankByKey(state.character.skills, "atletyka"),
+  const athleticsRank = getSkillRankByKey(
+    useDerivedCharacter().skillRanks,
+    "atletyka",
   );
   const updateCurrency = useCharacterStore((state) => state.updateCurrency);
   const [isCurrencyModalOpen, setIsCurrencyModalOpen] = useState(false);

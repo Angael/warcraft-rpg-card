@@ -25,19 +25,36 @@ import { describe, expect, it } from "vitest";
 import dalinar from "./__fixtures__/v1-saves/dalinar.json";
 import sali from "./__fixtures__/v1-saves/sali.json";
 import zhaara from "./__fixtures__/v1-saves/zhaara.json";
-import { getMinGrantedSkillRank, parseStoredCharacter } from "./persistence";
+import { getMinGrantedSkillRank, parseV1Character } from "./persistence";
 
 /**
  * Intended differences from the snapshot, one entry per change, each with a
  * comment saying why. Paths are dot-separated and removed from the snapshot
  * before comparing. Empty while the old code is the reference.
  */
+// Snapshot updated once on purpose: the v1 `hasHelperNote` flag left the
+// ability model (a non-empty note is shown; v2 has no flag). Only those lines
+// changed; Dalinar's note "5" is still there.
 // New field (Zandalari Loa pick); none of these saves has one, so it is {}.
 const RACE_CHOICES = "character.raceCreationChoices";
+// New v2 save fields (#35 save migrator): explicit modifiers and custom skill
+// grants. A v1 record has none; the v1 load path sets them empty and the
+// migrator fills them (domain/save/migrateV1.ts).
+const V2_FIELDS = ["character.modifiers", "character.customSkillRanks"];
+// In-session v1 ledger bookkeeping only (never saved since v2): the load-time
+// reconcile no longer resets a skill's stored rank when it re-applies a path
+// pick, so the "rank before this source" it records is the current one.
+const PREVIOUS_RANKS =
+  "character.grantLedger.skillPreviousRanksBySource.wojownik_wojownik_gladiator_1";
+// Snapshot updates (values the old code got wrong; the snapshot was re-recorded):
+// - 2026-12-05 `skills.majsterkowanie.chances`: Majsterkowanie tests AGY only
+//   (handbook p.183 "Majsterkowanie [AGY]", wiki skill:majsterkowanie). The old
+//   reference listed AGY and INT, so the INT chance (Dalinar 22, Sali 35,
+//   Zhaara 44.5) is gone; the AGY chance is unchanged.
 const INTENDED_DIFFERENCES: Record<string, string[]> = {
-  dalinar: [RACE_CHOICES],
-  sali: [RACE_CHOICES],
-  zhaara: [RACE_CHOICES],
+  dalinar: [RACE_CHOICES, ...V2_FIELDS, PREVIOUS_RANKS],
+  sali: [RACE_CHOICES, ...V2_FIELDS],
+  zhaara: [RACE_CHOICES, ...V2_FIELDS],
 };
 
 const SAVES = { dalinar, sali, zhaara } as const;
@@ -75,7 +92,7 @@ const deriveSkills = (character: Character) =>
 describe("v1 saves golden snapshot (#35)", () => {
   for (const [name, save] of Object.entries(SAVES)) {
     it(`derives ${name} unchanged`, () => {
-      const character = parseStoredCharacter(save);
+      const character = parseV1Character(save);
       expect(character).not.toBeNull();
       if (!character) return;
 

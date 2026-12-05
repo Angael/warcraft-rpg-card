@@ -1,5 +1,7 @@
 /**
- * Why: add catalog or custom abilities and edit stored ability overrides.
+ * Why: add abilities: from the race/class books (stored as the catalog id,
+ * never edited; changes go in the card's note) or custom ones written by hand
+ * (e.g. granted by the GM), and edit those custom ones.
  * Use in: the character sheet's ability manager.
  */
 import {
@@ -9,14 +11,14 @@ import {
 import { CLASS_NAME } from "@/data/classes";
 import {
   type AbilityDraft,
+  catalogAbility,
   createEmptyAbilityDraft,
   getAbilityIdentityKey,
-  isDraftModifiedFromCatalog,
   toAbilityDraft,
-  toStoredAbility,
+  toStoredCustomAbility,
 } from "@/domain/abilities/editor";
 import { resolveAbility } from "@/lib/abilityCatalog";
-import { getClassAbilityBook } from "@/lib/classAbilityBook";
+import { getClassAbilityBook, getClassSchoolIds } from "@/lib/classAbilityBook";
 import { canAddClassBookAbility } from "@/lib/classAbilityEligibility";
 import { fuzzySearch } from "@/lib/fuzzy";
 import {
@@ -25,6 +27,8 @@ import {
   getRaceOrigins,
 } from "@/lib/raceAbilityBook";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import type { AbilitySchoolId } from "@/types/enums";
 import { Button, Group, Stack, Text } from "@/ui";
 import { Modal, NumberInput, Switch, TextInput, Textarea } from "@mantine/core";
 import { memo, useEffect, useMemo, useState } from "react";
@@ -59,11 +63,30 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   const originId = useCharacterStore((state) => state.character.originId);
   const classId = useCharacterStore((state) => state.character.classId);
   const level = useCharacterStore((state) => state.character.experience.level);
-  const unlockedClassAbilitySchools = useCharacterStore(
-    (state) => state.character.abilities.unlockedClassAbilitySchools,
+  // Books, losses and circle III come from the engine (#35), not the v1 ledger.
+  const derived = useDerivedCharacter();
+  const unlockedClassAbilitySchools = useMemo(
+    () => Object.keys(derived.unlockedSchools) as AbilitySchoolId[],
+    [derived.unlockedSchools],
   );
-  const unlockedClassAbilityCircles = useCharacterStore(
-    (state) => state.character.abilities.unlockedClassAbilityCircles,
+  const lostSchoolIds = useMemo(
+    () => Object.keys(derived.lostSchools) as AbilitySchoolId[],
+    [derived.lostSchools],
+  );
+  const unlockedClassAbilityCircles = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(derived.schoolCircles).map(([schoolId, breakdown]) => [
+          schoolId,
+          breakdown?.parts.length ? 3 : 0,
+        ]),
+      ) as Partial<Record<AbilitySchoolId, number>>,
+    [derived.schoolCircles],
+  );
+  const schoolMaxCircle = derived.schoolMaxCircle;
+  const ownSchoolIds = useMemo(
+    () => new Set<AbilitySchoolId>(getClassSchoolIds(classId)),
+    [classId],
   );
 
   const [bookQuery, setBookQuery] = useState("");
@@ -95,21 +118,35 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   const raceBook = useMemo(() => getRaceAbilityBook(raceId), [raceId]);
   const raceOrigins = useMemo(() => getRaceOrigins(raceId), [raceId]);
   const classBook = useMemo(
-    () => getClassAbilityBook(classId, unlockedClassAbilitySchools),
-    [classId, unlockedClassAbilitySchools],
+    () =>
+      getClassAbilityBook(classId, unlockedClassAbilitySchools, lostSchoolIds),
+    [classId, unlockedClassAbilitySchools, lostSchoolIds],
   );
 
   const classBookFilteredByCircle = useMemo(
     () =>
       classBook.filter((entry) =>
-        canAddClassBookAbility(
-          entry,
-          classId,
-          level,
-          unlockedClassAbilityCircles,
-        ),
+        // An opened foreign book stops at the circle it was opened to;
+        // the class's own books keep the class rules.
+        ownSchoolIds.has(entry.schoolId) ||
+        (entry.krag ?? 0) <= (schoolMaxCircle[entry.schoolId] ?? 3) ||
+        (unlockedClassAbilityCircles[entry.schoolId] ?? 0) >= (entry.krag ?? 0)
+          ? canAddClassBookAbility(
+              entry,
+              classId,
+              level,
+              unlockedClassAbilityCircles,
+            )
+          : false,
       ),
-    [classBook, classId, level, unlockedClassAbilityCircles],
+    [
+      classBook,
+      classId,
+      level,
+      ownSchoolIds,
+      unlockedClassAbilityCircles,
+      schoolMaxCircle,
+    ],
   );
 
   const selectedOrigin = useMemo(() => {
@@ -246,15 +283,19 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
     [filteredClassBookCandidates],
   );
 
+  // A book ability is added as it is (the rules give its text); one without
+  // a catalog id can only be added as a custom copy.
   const applyAbilityFromBook = (entry: AbilityBookCandidate) => {
+    if (entry.id) {
+      addAbility(catalogAbility(entry.id));
+      onClose();
+      return;
+    }
     setDraft({
-      abilityId: entry.id,
       name: entry.name,
       description: entry.description,
       isPassive: entry.isPassive,
       puCost: Math.max(0, entry.puCost ?? 0),
-      hasHelperNote: false,
-      helperNote: "",
     });
     setCreateFlowStep("form");
   };
@@ -262,7 +303,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   const saveModal = () => {
     const existingAbility =
       editingIndex !== null ? abilities[editingIndex] : undefined;
-    const storedAbility = toStoredAbility(draft, existingAbility);
+    const storedAbility = toStoredCustomAbility(draft, existingAbility);
     if (editingIndex === null) {
       addAbility(storedAbility);
     } else {
@@ -275,7 +316,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
     <Modal
       opened={opened}
       onClose={onClose}
-      title={editingIndex === null ? "Nowa zdolność" : "Edytuj zdolność"}
+      title={editingIndex === null ? "Nowa zdolność" : "Edytuj własną zdolność"}
       centered
       size={1100}
     >
@@ -310,7 +351,8 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
         {editingIndex === null && createFlowStep === "form" ? (
           <Group justify="space-between">
             <Text size="sm" color="muted">
-              Dopasuj parametry zdolności przed dodaniem.
+              Własna zdolność, np. przyznana przez MG. Zmiany w zdolności z
+              podręcznika zapisuje się w jej notatce na karcie.
             </Text>
             <Button variant="subtle" onClick={() => setCreateFlowStep("book")}>
               Wróć do listy
@@ -349,30 +391,6 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
               }
             />
             <Switch
-              label="Pokaż notatkę pomocniczą"
-              checked={draft.hasHelperNote}
-              onChange={(event) =>
-                setDraft({
-                  ...draft,
-                  hasHelperNote: event.currentTarget.checked,
-                })
-              }
-            />
-            {draft.hasHelperNote ? (
-              <Textarea
-                label="Notatka pomocnicza"
-                minRows={2}
-                autosize
-                value={draft.helperNote}
-                onChange={(event) =>
-                  setDraft({
-                    ...draft,
-                    helperNote: event.currentTarget.value,
-                  })
-                }
-              />
-            ) : null}
-            <Switch
               label="Pasywna"
               checked={draft.isPassive}
               onChange={(event) =>
@@ -385,26 +403,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
           </>
         ) : null}
 
-        <Group justify="space-between">
-          <div>
-            {editingIndex !== null &&
-            draft.abilityId &&
-            isDraftModifiedFromCatalog(draft) ? (
-              <Button
-                variant="subtle"
-                tone="accent"
-                onClick={() =>
-                  setDraft(
-                    toAbilityDraft({
-                      abilityId: draft.abilityId,
-                    }),
-                  )
-                }
-              >
-                Resetuj
-              </Button>
-            ) : null}
-          </div>
+        <Group justify="flex-end">
           <Group gap="sm">
             {editingIndex === null && createFlowStep === "book" ? (
               <Button
@@ -414,7 +413,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
                   setCreateFlowStep("form");
                 }}
               >
-                Dodaj z palca
+                Dodaj własną
               </Button>
             ) : null}
             <Button variant="default" onClick={onClose}>

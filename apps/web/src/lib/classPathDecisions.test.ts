@@ -4,8 +4,10 @@ import { SCHOOL_ZABOJSTWO } from "@/data/abilities/classes/schools/zabojstwo";
 import { LOTR_TALENT_ABILITIES } from "@/data/abilities/classes/talents/lotr";
 import { PATH_TRUCICIEL_ABILITIES } from "@/data/abilities/paths/lotr/truciciel";
 import { PATH_GLADIATOR_ABILITIES } from "@/data/abilities/paths/wojownik/gladiator";
+import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getClassAbilityBook } from "@/lib/classAbilityBook";
+import { unlockedSchoolsFromLedger } from "@/lib/grants/rollbackUtils";
 import { calculatePuPools } from "@/lib/puSpending";
 import {
   applyTalentDecisionSelection,
@@ -14,6 +16,7 @@ import {
 import type { Character } from "@/types/character";
 import { createDefaultCharacter } from "@/types/character";
 import type { PendingPathDecision } from "@/types/classProgression";
+import type { Characteristic } from "@/types/enums";
 import { ABILITY_SCHOOL_ID, CLASS_PATH_ID } from "@/types/enums";
 import { CLASS_ID } from "@/types/enums";
 import { describe, expect, it } from "vitest";
@@ -28,6 +31,41 @@ import {
   rollbackPathDecisionRecord,
 } from "./classPathDecisions";
 import { getSkillReferenceByName } from "./skillReferenceData";
+
+// Synthetic decisions are not handbook data, so derive() ignores them; these
+// cases check the in-session ledger (undo bookkeeping) that records them.
+const ledgerStat = (character: Character, stat: Characteristic) =>
+  Object.values(character.grantLedger.statBonuses[stat] ?? {}).reduce(
+    (total, amount) => total + amount,
+    0,
+  );
+const ledgerHealth = (character: Character) =>
+  Object.values(character.grantLedger.resourceMaxBonuses.health ?? {}).reduce(
+    (total, amount) => total + amount,
+    0,
+  );
+const ledgerAbilities = (character: Character) =>
+  Object.entries(character.grantLedger.abilityOwnershipById).map(
+    ([abilityId, ownership]) => ({
+      abilityId,
+      grantedBySourceIds: ownership.grantedBySourceIds,
+    }),
+  );
+
+// Derived values (#35): a decision's effect is what it adds over the same
+// character without any path or talent decision (race and class grants).
+const withoutDecisions = (character: Character) =>
+  refreshDerivedFields({
+    ...character,
+    pathDecisionHistory: [],
+    talentDecisionHistory: [],
+  });
+const gain = (character: Character, stat: Characteristic) =>
+  character.characteristics[stat].bonus -
+  withoutDecisions(character).characteristics[stat].bonus;
+const healthGain = (character: Character) =>
+  character.resources.maxHealthBonus -
+  withoutDecisions(character).resources.maxHealthBonus;
 
 const createDecision = (
   classId: string,
@@ -140,8 +178,8 @@ describe("classPathDecisions", () => {
       },
     );
 
-    expect(updated.characteristics.STR.bonus).toBe(2);
-    expect(updated.characteristics.CHA.bonus).toBe(4);
+    expect(gain(updated, "STR")).toBe(2);
+    expect(gain(updated, "CHA")).toBe(4);
     expect(updated.pathDecisionHistory).toHaveLength(1);
     expect(
       updated.pathDecisionHistory[0]?.selectedOptions[0]?.selectedParameters,
@@ -187,10 +225,10 @@ describe("classPathDecisions", () => {
       },
     );
 
-    expect(replaced.characteristics.STR.bonus).toBe(0);
-    expect(replaced.characteristics.INT.bonus).toBe(5);
-    expect(replaced.characteristics.CHA.bonus).toBe(4);
-    expect(replaced.resources.maxHealthBonus).toBe(-1);
+    expect(gain(replaced, "STR")).toBe(0);
+    expect(gain(replaced, "INT")).toBe(5);
+    expect(gain(replaced, "CHA")).toBe(4);
+    expect(healthGain(replaced)).toBe(-1);
     expect(replaced.pathDecisionHistory).toHaveLength(1);
   });
 
@@ -225,13 +263,13 @@ describe("classPathDecisions", () => {
 
     const rolledBack = rollbackPathDecisionRecord(applied, firstRecord);
     expect(rolledBack.pathDecisionHistory).toHaveLength(0);
-    expect(rolledBack.characteristics.STR.bonus).toBe(0);
-    expect(rolledBack.characteristics.CHA.bonus).toBe(0);
+    expect(gain(rolledBack, "STR")).toBe(0);
+    expect(gain(rolledBack, "CHA")).toBe(0);
 
     const pruned = prunePathDecisionsAboveLevel(applied, 10);
     expect(pruned.pathDecisionHistory).toHaveLength(0);
-    expect(pruned.characteristics.STR.bonus).toBe(0);
-    expect(pruned.characteristics.CHA.bonus).toBe(0);
+    expect(gain(pruned, "STR")).toBe(0);
+    expect(gain(pruned, "CHA")).toBe(0);
   });
 
   it("restores previous skill rank when replacing level 1 skill-granting decision", () => {
@@ -354,7 +392,7 @@ describe("classPathDecisions", () => {
     ]);
 
     const poisonAbilityId = SCHOOL_ZABOJSTWO.abilities.trucizny_na_bronie.id;
-    const poisonFromPath = updated.abilities.abilities.find(
+    const poisonFromPath = ledgerAbilities(updated).find(
       (ability) => ability.abilityId === poisonAbilityId,
     );
     const poisonFromBook = getClassAbilityBook("lotr").find(
@@ -370,19 +408,19 @@ describe("classPathDecisions", () => {
       poisonFromBook?.description,
     );
     expect(
-      updated.abilities.abilities.some(
+      ledgerAbilities(updated).some(
         (ability) =>
           ability.abilityId === SCHOOL_PRAWA_MIKSTUR.abilities.herbalizm.id,
       ),
     ).toBe(true);
     expect(
-      updated.abilities.abilities.some(
+      ledgerAbilities(updated).some(
         (ability) =>
           ability.abilityId ===
           SCHOOL_PRAWA_MIKSTUR.abilities.specyficzne_wywary.id,
       ),
     ).toBe(true);
-    expect(updated.abilities.unlockedClassAbilitySchools).toContain(
+    expect(unlockedSchoolsFromLedger(updated.grantLedger)).toContain(
       ABILITY_SCHOOL_ID.prawa_mikstur,
     );
   });
@@ -439,7 +477,7 @@ describe("classPathDecisions", () => {
       afterLevel4,
       firstRecord,
     );
-    expect(rolledBackFirst.abilities.unlockedClassAbilitySchools).toContain(
+    expect(unlockedSchoolsFromLedger(rolledBackFirst.grantLedger)).toContain(
       ABILITY_SCHOOL_ID.prawa_mikstur,
     );
   });
@@ -483,7 +521,7 @@ describe("classPathDecisions", () => {
       "str-plus-2",
     ]);
 
-    expect(afterSecond.characteristics.STR.bonus).toBe(4);
+    expect(ledgerStat(afterSecond, "STR")).toBe(4);
 
     const firstRecord = afterSecond.pathDecisionHistory.find(
       (entry) => entry.decisionId === "synthetic-stat-1",
@@ -491,7 +529,7 @@ describe("classPathDecisions", () => {
     if (!firstRecord) throw new Error("Expected synthetic-stat-1 record");
 
     const rolledBack = rollbackPathDecisionRecord(afterSecond, firstRecord);
-    expect(rolledBack.characteristics.STR.bonus).toBe(2);
+    expect(ledgerStat(rolledBack, "STR")).toBe(2);
   });
 
   it("keeps overlapping ability grant after rolling back one source", () => {
@@ -556,7 +594,7 @@ describe("classPathDecisions", () => {
       "grant-ability",
     ]);
 
-    const abilityAfterBoth = afterSecond.abilities.abilities.find(
+    const abilityAfterBoth = ledgerAbilities(afterSecond).find(
       (entry) => entry.abilityId === abilityId,
     );
     expect(abilityAfterBoth).toBeDefined();
@@ -576,7 +614,7 @@ describe("classPathDecisions", () => {
     if (!secondRecord) throw new Error("Expected synthetic-ability-2 record");
 
     const rolledBack = rollbackPathDecisionRecord(afterSecond, firstRecord);
-    const abilityAfterRollback = rolledBack.abilities.abilities.find(
+    const abilityAfterRollback = ledgerAbilities(rolledBack).find(
       (entry) => entry.abilityId === abilityId,
     );
     expect(abilityAfterRollback).toBeDefined();
@@ -692,9 +730,7 @@ describe("classPathDecisions", () => {
       ),
     ]);
     expect(
-      replaced.abilities.abilities.some(
-        (entry) => entry.abilityId === abilityId,
-      ),
+      ledgerAbilities(replaced).some((entry) => entry.abilityId === abilityId),
     ).toBe(true);
   });
 
@@ -742,12 +778,10 @@ describe("classPathDecisions", () => {
       ["plus-str"],
     );
 
-    expect(statThenResource.characteristics.STR.bonus).toBe(
-      resourceThenStat.characteristics.STR.bonus,
+    expect(ledgerStat(statThenResource, "STR")).toBe(
+      ledgerStat(resourceThenStat, "STR"),
     );
-    expect(statThenResource.resources.maxHealthBonus).toBe(
-      resourceThenStat.resources.maxHealthBonus,
-    );
+    expect(ledgerHealth(statThenResource)).toBe(ledgerHealth(resourceThenStat));
     expect(statThenResource.grantLedger.statBonuses.STR).toEqual(
       resourceThenStat.grantLedger.statBonuses.STR,
     );

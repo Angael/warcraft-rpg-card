@@ -13,11 +13,11 @@ import sali from "../character/__fixtures__/v1-saves/sali.json";
 import zhaara from "../character/__fixtures__/v1-saves/zhaara.json";
 import {
   getMinGrantedSkillRank,
-  parseStoredCharacter,
+  parseV1Character,
 } from "../character/persistence";
 import { derive } from "./derive";
 import { type EngineModifier, inputsFromV1Character } from "./inputs";
-import { type SkillsInputs, deriveSkills } from "./skills";
+import { type SkillsInputs, deriveSkills, levelsForRank } from "./skills";
 
 const STAT = 40;
 
@@ -47,7 +47,7 @@ const rankModifier = (
 });
 
 const load = (save: unknown) => {
-  const character = parseStoredCharacter(save);
+  const character = parseV1Character(save);
   if (!character) throw new Error("fixture failed to load");
   return character;
 };
@@ -207,6 +207,75 @@ describe("deriveSkills (#35 skills slice)", () => {
     ).parada;
     expect(skill.freeLevels).toEqual([3]);
     expect(skill.rank).toBe(3);
+  });
+
+  it("prices the lowest unbought level, so a free level stays on top", () => {
+    const parada = (bought: number[]) =>
+      deriveSkills(
+        skillsInputs({
+          boughtLevels: { parada: bought },
+          increases: { parada: [{ sourceId: "race", amount: 1 }] },
+        }),
+      ).parada;
+    expect(parada([])).toMatchObject({
+      freeRank: 1,
+      freeLevels: [1],
+      nextLevelCost: 1,
+      rankCap: 3,
+    });
+    expect(parada([1])).toMatchObject({
+      rank: 2,
+      freeLevels: [2],
+      nextLevelCost: 2,
+    });
+    // At the maximum, buying adds nothing.
+    expect(parada([1, 2]).nextLevelCost).toBeNull();
+  });
+
+  it("turns a typed rank into bought levels within what grants and the cap allow", () => {
+    const atletyka = (bought: number[]) =>
+      deriveSkills(
+        skillsInputs({
+          level: 1,
+          boughtLevels: { atletyka: bought },
+          increases: { atletyka: [{ sourceId: "talent", amount: 1 }] },
+        }),
+      ).atletyka;
+    const fresh = atletyka([]);
+    // Level 1 buys up to 2; the free level sits on top, past the cap.
+    expect(fresh.rankCap).toBe(3);
+    expect(levelsForRank(fresh, 5, 5)).toEqual({
+      boughtLevels: [1, 2],
+      baseRank: 3,
+    });
+    expect(levelsForRank(fresh, 5, 2)).toEqual({
+      boughtLevels: [1],
+      baseRank: 2,
+    });
+    // Never below the free rank; selling removes the highest bought level.
+    expect(levelsForRank(atletyka([1, 2]), 5, 0)).toEqual({
+      boughtLevels: [],
+      baseRank: 1,
+    });
+  });
+
+  it("keeps covered and stranded levels stored when buying or selling", () => {
+    const skill = deriveSkills(
+      skillsInputs({
+        grants: { atletyka: [{ sourceId: "class", amount: 2 }] },
+        boughtLevels: { atletyka: [1, 3, 5] },
+      }),
+    ).atletyka;
+    expect(skill.refunds.map((refund) => refund.level)).toEqual([1, 5]);
+    // Buying 4 fills the gap, so the stranded 5 counts again.
+    expect(levelsForRank(skill, 5, 5)).toEqual({
+      boughtLevels: [1, 3, 4, 5],
+      baseRank: 5,
+    });
+    expect(levelsForRank(skill, 5, 2)).toEqual({
+      boughtLevels: [1, 5],
+      baseRank: 2,
+    });
   });
 
   it("adds a temporary rank bonus on top, without changing the PU price", () => {

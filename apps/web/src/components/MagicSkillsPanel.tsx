@@ -6,6 +6,7 @@ import {
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByName } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { isClassId } from "@/types/enums";
 import { Badge, Chip, Group, Stack, Text, Tooltip, UiTile } from "@/ui";
 import { NumberInput } from "@mantine/core";
@@ -14,7 +15,7 @@ import { memo } from "react";
 
 export const MagicSkillsPanel = memo(function MagicSkillsPanel() {
   const classId = useCharacterStore((state) => state.character.classId);
-  const skills = useCharacterStore((state) => state.character.skills);
+  const skills = useDerivedCharacter().skillRanks;
   const bumBonusFromEquipment = useCharacterStore(
     (state) => state.character.abilities.bumBonusFromEquipment,
   );

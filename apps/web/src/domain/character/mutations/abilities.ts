@@ -1,3 +1,4 @@
+import { withAbilityNote } from "@/domain/abilities/editor";
 import { normalizeResourceValue } from "@/domain/character/persistence";
 import type { Character } from "@/types/character";
 import type { Ability, PermanentBonus } from "@/types/schemas";
@@ -16,6 +17,27 @@ export const updateAbility = (
   produce(character, (draft) => {
     draft.abilities.abilities[index] = ability;
   });
+
+/**
+ * Sets the note of the ability at `index`. An ability the rules grant but
+ * the save doesn't list yet (index < 0) is added as a granted entry holding
+ * the note; an empty note on it adds nothing.
+ */
+export const setAbilityNote = (
+  character: Character,
+  index: number,
+  abilityId: string | undefined,
+  note: string,
+): Character => {
+  const stored = character.abilities.abilities[index];
+  if (stored)
+    return updateAbility(character, index, withAbilityNote(stored, note));
+  if (!abilityId || !note.trim()) return character;
+  return addAbility(
+    character,
+    withAbilityNote({ abilityId, bought: false, grantedBySourceIds: [] }, note),
+  );
+};
 
 export const removeAbility = (character: Character, index: number): Character =>
   produce(character, (draft) => {

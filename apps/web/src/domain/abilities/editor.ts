@@ -1,27 +1,27 @@
-import {
-  getAbilityCatalogEntryById,
-  resolveAbility,
-} from "@/lib/abilityCatalog";
+/**
+ * Why: the ability editor's data rules. Catalog abilities are stored as their
+ * id only (no overrides, the rules and the engine give the text); a player's
+ * or GM's change goes into the ability's note. Only a custom ability (no
+ * `abilityId`) has an editable name, description, type and cost.
+ * Use in: AbilityEditorModal, EmptyAbilitiesState, the ability card's note.
+ * Keep out: store access and UI.
+ */
+import { resolveAbility } from "@/lib/abilityCatalog";
 import type { Ability } from "@/types/schemas";
 
+/** The editable fields of a custom ability. */
 export interface AbilityDraft {
-  abilityId: string | undefined;
   name: string;
   description: string;
   isPassive: boolean;
   puCost: number;
-  hasHelperNote: boolean;
-  helperNote: string;
 }
 
 export const createEmptyAbilityDraft = (): AbilityDraft => ({
-  abilityId: undefined,
   name: "",
   description: "",
   isPassive: false,
   puCost: 0,
-  hasHelperNote: false,
-  helperNote: "",
 });
 
 const normalizeAbilityName = (name: string): string =>
@@ -38,86 +38,46 @@ export const getAbilityIdentityKey = (
   return `name:${normalizeAbilityLookup(name)}`;
 };
 
+/** A custom ability can be edited; a catalog one only gets a note. */
+export const isCustomAbility = (ability: Ability): boolean =>
+  !ability.abilityId;
+
 export const toAbilityDraft = (ability: Ability): AbilityDraft => {
   const resolved = resolveAbility(ability);
   return {
-    abilityId: ability.abilityId,
     name: resolved.name,
     description: resolved.description,
     isPassive: resolved.isPassive,
     puCost: resolved.puCost,
-    hasHelperNote: resolved.hasHelperNote,
-    helperNote: resolved.helperNote,
   };
 };
 
-export const toStoredAbility = (
+/** A catalog ability the player adds from a book: bought, id only. */
+export const catalogAbility = (abilityId: string): Ability => ({
+  abilityId,
+  bought: true,
+  grantedBySourceIds: [],
+});
+
+/** The stored form of a custom ability; keeps the existing entry's note and ownership. */
+export const toStoredCustomAbility = (
   draft: AbilityDraft,
   existingAbility?: Ability,
-): Ability => {
-  const abilityId = draft.abilityId?.trim() ? draft.abilityId : undefined;
-  const catalogEntry = getAbilityCatalogEntryById(abilityId);
-  const helperNote = draft.helperNote.trim();
+): Ability => ({
+  name: draft.name.trim() || undefined,
+  description: draft.description.trim() || undefined,
+  isPassive: draft.isPassive,
+  puCost: Math.max(0, draft.puCost),
+  bought: existingAbility?.bought ?? true,
+  grantedBySourceIds: existingAbility?.grantedBySourceIds ?? [],
+  ...(existingAbility?.helperNote
+    ? { helperNote: existingAbility.helperNote }
+    : {}),
+});
 
-  return {
-    abilityId,
-    name:
-      catalogEntry && draft.name === catalogEntry.name
-        ? undefined
-        : draft.name.trim() || undefined,
-    description:
-      catalogEntry && draft.description === catalogEntry.description
-        ? undefined
-        : draft.description.trim() || undefined,
-    isPassive:
-      catalogEntry && draft.isPassive === catalogEntry.isPassive
-        ? undefined
-        : draft.isPassive,
-    puCost:
-      catalogEntry && draft.puCost === catalogEntry.puCost
-        ? undefined
-        : draft.puCost,
-    bought: existingAbility?.bought ?? true,
-    grantedBySourceIds: existingAbility?.grantedBySourceIds ?? [],
-    hasHelperNote: draft.hasHelperNote ? true : undefined,
-    helperNote:
-      draft.hasHelperNote && helperNote.length > 0 ? helperNote : undefined,
-  };
-};
-
-export const isModifiedOrCustomAbility = (ability: Ability): boolean =>
-  ability.abilityId === undefined ||
-  ability.name !== undefined ||
-  ability.description !== undefined ||
-  ability.isPassive !== undefined ||
-  ability.puCost !== undefined ||
-  ability.hasHelperNote !== undefined ||
-  ability.helperNote !== undefined;
-
-export const getNonStandardAbilityParts = (ability: Ability): string[] => {
-  const parts: string[] = [];
-  if (ability.abilityId === undefined) {
-    parts.push("własna definicja");
-  }
-  if (ability.name !== undefined) parts.push("nazwa");
-  if (ability.description !== undefined) parts.push("opis");
-  if (ability.isPassive !== undefined) parts.push("typ");
-  if (ability.puCost !== undefined) parts.push("koszt PU");
-  if (ability.hasHelperNote !== undefined || ability.helperNote !== undefined) {
-    parts.push("notatka");
-  }
-  return parts;
-};
-
-export const isDraftModifiedFromCatalog = (draft: AbilityDraft): boolean => {
-  const catalogEntry = getAbilityCatalogEntryById(draft.abilityId);
-  if (!catalogEntry) return false;
-  return (
-    draft.name !== catalogEntry.name ||
-    draft.description !== catalogEntry.description ||
-    draft.isPassive !== catalogEntry.isPassive ||
-    draft.puCost !== catalogEntry.puCost ||
-    draft.hasHelperNote !== false ||
-    draft.helperNote !== ""
-  );
+/** The ability with its note set; an empty note removes it. */
+export const withAbilityNote = (ability: Ability, note: string): Ability => {
+  const { helperNote: _old, ...rest } = ability;
+  const trimmed = note.trim();
+  return trimmed ? { ...rest, helperNote: trimmed } : rest;
 };

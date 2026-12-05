@@ -1,6 +1,7 @@
 import {
+  catalogAbility,
   getAbilityIdentityKey,
-  toStoredAbility,
+  toStoredCustomAbility,
 } from "@/domain/abilities/editor";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getRaceAbilityBook } from "@/lib/raceAbilityBook";
@@ -51,15 +52,14 @@ export const EmptyAbilitiesState = memo(function EmptyAbilitiesState() {
       );
       if (addedAbilityIdentitySet.has(identityKey)) continue;
       addAbility(
-        toStoredAbility({
-          abilityId: candidate.id,
-          name: candidate.name,
-          description: candidate.description,
-          isPassive: candidate.isPassive,
-          puCost: Math.max(0, candidate.puCost ?? 0),
-          hasHelperNote: false,
-          helperNote: "",
-        }),
+        candidate.id
+          ? catalogAbility(candidate.id)
+          : toStoredCustomAbility({
+              name: candidate.name,
+              description: candidate.description,
+              isPassive: candidate.isPassive,
+              puCost: Math.max(0, candidate.puCost ?? 0),
+            }),
       );
     }
   };

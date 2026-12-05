@@ -9,6 +9,7 @@ import {
   getSkillRankByName,
 } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import type { Weapon } from "@/types/schemas";
 import {
   Button,
@@ -34,7 +35,7 @@ import { useState } from "react";
 
 export const WeaponsTable = memo(function WeaponsTable() {
   const weapons = useCharacterStore((state) => state.character.weapons);
-  const skills = useCharacterStore((state) => state.character.skills);
+  const skills = useDerivedCharacter().skillRanks;
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
   );

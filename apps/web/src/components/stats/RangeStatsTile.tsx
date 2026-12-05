@@ -2,6 +2,7 @@ import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { useCharacterStore } from "@/store/characterStore";
+import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { SimpleGrid, Stack, Stat, UiTile } from "@/ui";
 import { Crosshair, Hand, Target } from "lucide-react";
 
@@ -12,8 +13,9 @@ export function RangeStatsTile() {
 
   const per = getCharacteristicTotal("PER");
   const str = getCharacteristicTotal("STR");
-  const athleticsRank = useCharacterStore((state) =>
-    getSkillRankByKey(state.character.skills, "atletyka"),
+  const athleticsRank = getSkillRankByKey(
+    useDerivedCharacter().skillRanks,
+    "atletyka",
   );
 
   return (

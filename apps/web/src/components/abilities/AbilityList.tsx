@@ -1,4 +1,5 @@
 import { AbilityCard } from "@/components/abilities/AbilityCard";
+import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import type { ResolvedAbility } from "@/lib/abilityCatalog";
 import { Stack, Text } from "@/ui";
 import { Grid, ScrollArea } from "@mantine/core";
@@ -8,8 +9,10 @@ export interface AbilityListItem {
   key: string;
   index: number;
   ability: ResolvedAbility;
-  isModifiedOrCustom?: boolean;
-  customTooltipLabel?: string;
+  /** A custom ability (no catalog entry). */
+  isCustom?: boolean;
+  /** Engine view (#35): effective name, mechanics, modifications, legacy mark. */
+  derived?: DerivedAbilityView;
 }
 
 export interface AbilityListGroup {
@@ -76,6 +79,7 @@ const AbilityListInner = memo(function AbilityListInner({
                     key={item.key}
                     abilityIndex={item.index}
                     ability={item.ability}
+                    derived={item.derived}
                     readOnly
                     variant="battle"
                   />
@@ -88,8 +92,10 @@ const AbilityListInner = memo(function AbilityListInner({
                     <AbilityCard
                       abilityIndex={item.index}
                       ability={item.ability}
-                      isModifiedOrCustom={item.isModifiedOrCustom}
-                      customTooltipLabel={item.customTooltipLabel}
+                      derived={item.derived}
+                      readOnly={item.index < 0}
+                      noteEditable
+                      isCustom={item.isCustom}
                       onEdit={onEdit}
                     />
                   </Grid.Col>

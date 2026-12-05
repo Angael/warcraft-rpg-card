@@ -1,0 +1,22 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+  margin-top: var(--sp-sm);
+}
+
+/* The player's own text: a tinted block with an accent rule, so it never reads as rule text. */
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-xs) var(--sp-sm);
+  border-left: 3px solid var(--tone-info);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--tone-info) 8%, var(--bg-inset));
+}
+
+.label {
+  color: var(--tone-info);
+  min-height: 22px;
+}
