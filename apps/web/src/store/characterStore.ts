@@ -208,8 +208,6 @@ interface CharacterState {
   ) => { success: boolean; error?: string };
   /** Adds `delta` to the player's manual modifier on a target (#35 decision 1). */
   adjustManualModifier: (target: ModifierTarget, delta: number) => void;
-  /** Hides the v1 → v2 migration notice for good. */
-  dismissMigrationNotice: () => void;
   resetCharacter: () => void;
 }
 
@@ -586,19 +584,6 @@ export const useCharacterStore = create<CharacterState>()(
         adjustManualModifier: (target: ModifierTarget, delta: number) =>
           updateCharacter((character) =>
             adjustManualModifier(character, target, delta),
-          ),
-
-        dismissMigrationNotice: () =>
-          updateCharacter((character) =>
-            character.migration && !character.migration.dismissedAt
-              ? {
-                  ...character,
-                  migration: {
-                    ...character.migration,
-                    dismissedAt: new Date().toISOString(),
-                  },
-                }
-              : character,
           ),
 
         setPendingPathDecisions: (pending: PendingPathDecision[]) =>

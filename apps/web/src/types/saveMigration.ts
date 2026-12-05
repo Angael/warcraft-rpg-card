@@ -1,7 +1,7 @@
 /**
  * Why: the v1 → v2 save migration report (#35), stored once with the migrated
- * save so the player can review it and a GM ruling can be recovered.
- * Use in: domain/save (writes it), the migration notice (reads it).
+ * save to record migration decisions and recover GM rulings.
+ * Use in: domain/save and character persistence.
  */
 
 /** What kind of v1 value an item is about. */
@@ -67,7 +67,7 @@ export interface SaveMigrationInfo {
   /** ISO time of the migration. */
   at: string;
   report: MigrationReportItem[];
-  /** Set once the player closed the notice. */
+  /** Legacy timestamp from saves written when the sheet showed a migration notice. */
   dismissedAt?: string;
   /** The original v1 save JSON, kept once so a GM ruling the report missed can be recovered. */
   v1Backup: unknown;
