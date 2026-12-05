@@ -15,3 +15,4 @@ export * from "./composites/Stat";
 export * from "./composites/UiTile";
 export * from "./composites/ImageMosaic";
 export * from "./composites/Lightbox";
+export * from "./composites/NudgeSlider";
