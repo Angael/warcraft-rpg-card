@@ -34,7 +34,6 @@ export interface ResolvedAbility {
   description: string;
   isPassive: boolean;
   puCost: number;
-  hasHelperNote: boolean;
   helperNote: string;
   source: string;
   sourceCategory: SourceCategory;
@@ -209,7 +208,6 @@ export const resolveAbility = (ability: Ability): ResolvedAbility => {
     puCost: isGranted
       ? 0
       : normalizeNonNegative(ability.puCost ?? catalogEntry?.puCost ?? 0),
-    hasHelperNote: ability.hasHelperNote ?? false,
     helperNote: ability.helperNote ?? "",
     source: derived?.label ?? "",
     sourceCategory: derived?.category ?? "custom",

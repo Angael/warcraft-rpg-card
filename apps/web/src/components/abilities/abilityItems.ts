@@ -3,16 +3,11 @@
  * engine ability (name, mechanics, modifications, legacy mark), plus abilities the handbook grants
  * that the save does not hold yet (shown read-only, index -1).
  * Use in: AbilitiesTable and BattleTab.
- * Keep out: store writes. On an engine-modified ability the card reads the handbook text plus
- * notes, unless the player wrote their own description: that one is shown (flagged as overriding
- * the rule text) next to the engine's mechanics chips and notes, so the two can't silently disagree.
+ * Keep out: store writes. A catalog ability always shows the rule text (the engine's path changes
+ * as chips and notes); the player's own changes are the ability's note, never a replaced text.
  */
 import type { AbilityListItem } from "@/components/abilities/AbilityList";
 import { derivedAbilityView } from "@/components/abilities/derivedAbilityView";
-import {
-  getNonStandardAbilityParts,
-  isModifiedOrCustomAbility,
-} from "@/domain/abilities/editor";
 import type { DerivedAbility } from "@/domain/engine/derive";
 import type { V1Derived } from "@/domain/engine/fromV1";
 import {
@@ -42,27 +37,17 @@ export const buildAbilityItems = (
       ? derivedAbilityView(engine, derived.modifierLabels)
       : undefined;
     const catalog = getAbilityCatalogEntryById(stored.abilityId);
-    const ruleModified = Boolean(view?.modifications.length);
-    const playerDescription =
-      stored.description !== undefined &&
-      stored.description !== catalog?.description;
-    const nonStandard = getNonStandardAbilityParts(stored);
     return {
       key: `${stored.abilityId ?? "custom"}-${index}`,
       index,
       ability: {
         ...resolved,
-        name: view?.rename ?? resolved.name,
-        description:
-          ruleModified && catalog && !playerDescription
-            ? catalog.description
-            : resolved.description,
+        // Catalog abilities: the rule text, renamed by the engine (path changes).
+        name: view?.rename ?? catalog?.name ?? resolved.name,
+        description: catalog?.description ?? resolved.description,
+        isPassive: catalog?.isPassive ?? resolved.isPassive,
       },
-      ...(ruleModified && playerDescription ? { playerDescription: true } : {}),
-      isModifiedOrCustom: !ruleModified && isModifiedOrCustomAbility(stored),
-      customTooltipLabel: nonStandard.length
-        ? `Zdolność niestandardowa (${nonStandard.join(", ")})`
-        : "Zdolność niestandardowa",
+      ...(catalog ? {} : { isCustom: true }),
       ...(view ? { derived: view } : {}),
     };
   });

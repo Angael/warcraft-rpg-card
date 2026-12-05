@@ -142,14 +142,6 @@ export interface SaveV2 {
   migration?: SaveMigrationInfo;
 }
 
-const hasOverride = (ability: Ability) =>
-  ability.name !== undefined ||
-  ability.description !== undefined ||
-  ability.isPassive !== undefined ||
-  ability.puCost !== undefined ||
-  ability.hasHelperNote !== undefined ||
-  ability.helperNote !== undefined;
-
 const isLegacyAbility = (ability: Ability) =>
   Boolean(ability.grantedBySourceIds?.includes(LEGACY_ABILITY_SOURCE));
 
@@ -183,23 +175,28 @@ const sortByOrder = (
     .map((entry) => entry.ability);
 };
 
-/** The saved form of an ability entry, or null when it is purely derived. */
+/**
+ * The saved form of an ability entry, or null when it is purely derived.
+ * A catalog ability keeps its id, ownership and note only (never overrides:
+ * the rules give its text); a custom one keeps its own definition.
+ */
 const savedAbility = (ability: Ability): Ability | null => {
   const legacy = isLegacyAbility(ability) && !ability.bought;
-  if (ability.abilityId && !ability.bought && !legacy && !hasOverride(ability))
-    return null;
+  const note = ability.helperNote?.trim() ? ability.helperNote : undefined;
+  if (ability.abilityId && !ability.bought && !legacy && !note) return null;
   const saved: Ability = {};
-  if (ability.abilityId) saved.abilityId = ability.abilityId;
-  if (ability.name !== undefined) saved.name = ability.name;
-  if (ability.description !== undefined)
-    saved.description = ability.description;
-  if (ability.isPassive !== undefined) saved.isPassive = ability.isPassive;
-  if (ability.puCost !== undefined) saved.puCost = ability.puCost;
+  if (ability.abilityId) {
+    saved.abilityId = ability.abilityId;
+  } else {
+    if (ability.name !== undefined) saved.name = ability.name;
+    if (ability.description !== undefined)
+      saved.description = ability.description;
+    if (ability.isPassive !== undefined) saved.isPassive = ability.isPassive;
+    if (ability.puCost !== undefined) saved.puCost = ability.puCost;
+  }
   saved.bought = Boolean(ability.bought);
   if (legacy) saved.grantedBySourceIds = [LEGACY_ABILITY_SOURCE];
-  if (ability.hasHelperNote !== undefined)
-    saved.hasHelperNote = ability.hasHelperNote;
-  if (ability.helperNote !== undefined) saved.helperNote = ability.helperNote;
+  if (note) saved.helperNote = note;
   return saved;
 };
 
@@ -421,12 +418,21 @@ export const fillDerivedFields = (character: Character): Character => {
     for (const v1Id of ability.v1Ids) byV1Id.set(v1Id, ability);
   }
   const listed = new Set<object>();
-  const abilities: Ability[] = character.abilities.abilities.map((entry) => {
-    const engine = entry.abilityId ? byV1Id.get(entry.abilityId) : undefined;
-    if (!engine) return { ...entry };
-    listed.add(engine);
-    return { ...entry, grantedBySourceIds: [...engine.grantedBy] };
-  });
+  const abilities: Ability[] = character.abilities.abilities.flatMap(
+    (entry) => {
+      const engine = entry.abilityId ? byV1Id.get(entry.abilityId) : undefined;
+      if (engine) {
+        listed.add(engine);
+        return [{ ...entry, grantedBySourceIds: [...engine.grantedBy] }];
+      }
+      // A catalog ability nothing grants any more (its path or talent
+      // decision was undone), not bought and not kept from v1: it's gone,
+      // its note with it.
+      if (entry.abilityId && !entry.bought && !isLegacyAbility(entry))
+        return [];
+      return [{ ...entry }];
+    },
+  );
   for (const ability of Object.values(derived.abilities)) {
     if (listed.has(ability) || ability.legacy || ability.v1Ids.length === 0)
       continue;

@@ -317,8 +317,12 @@ const normalizeAbilityEntry = (ability: Ability): Ability => {
             typeof sourceId === "string" && sourceId.trim().length > 0,
         )
       : [],
-    hasHelperNote: normalizeOptionalBoolean(ability.hasHelperNote),
-    helperNote: normalizeOptionalString(ability.helperNote),
+    // v1 hid a note switched off (`hasHelperNote: false`); v2 shows any
+    // non-empty note. (Idempotent: a normalised entry has no flag.)
+    helperNote:
+      (ability as { hasHelperNote?: unknown }).hasHelperNote === false
+        ? undefined
+        : normalizeOptionalString(ability.helperNote),
   };
 };
 

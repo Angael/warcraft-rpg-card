@@ -1,0 +1,650 @@
+{
+  "meta": {
+    "savedAt": "2026-11-28T08:56:27.122Z",
+    "saveHash": "fnv1a-0777744f"
+  },
+  "character": {
+    "skills": {
+      "zbieranie-informacji": {
+        "rank": 1
+      },
+      "koncentracja": {
+        "rank": 0
+      },
+      "jezdziectwo": {
+        "rank": 1
+      },
+      "rekodzielnictwo": {
+        "rank": 0
+      },
+      "przekonywanie": {
+        "rank": 1
+      },
+      "pierwsza-pomoc": {
+        "rank": 0
+      },
+      "atletyka": {
+        "rank": 1
+      },
+      "otwieranie-zamkow": {
+        "rank": 2
+      },
+      "ukrycie": {
+        "rank": 1
+      },
+      "wiedza-o-swiecie": {
+        "rank": 1
+      },
+      "unik": {
+        "rank": 1
+      },
+      "blefowanie": {
+        "rank": 1
+      },
+      "sztuka-przetrwania": {
+        "rank": 3
+      },
+      "wytrzymalosc": {
+        "rank": 0
+      },
+      "majsterkowanie": {
+        "rank": 1
+      },
+      "targowanie": {
+        "rank": 0
+      },
+      "mbb": {
+        "rank": 0
+      },
+      "zegluga": {
+        "rank": 0
+      },
+      "plywanie": {
+        "rank": 1
+      },
+      "mistycyzm": {
+        "rank": 1
+      },
+      "mbs": {
+        "rank": 2
+      },
+      "parada": {
+        "rank": 1
+      },
+      "spostrzegawczosc": {
+        "rank": 1
+      },
+      "zastraszanie": {
+        "rank": 1
+      },
+      "kuglarstwo": {
+        "rank": 2
+      },
+      "odgrywanie": {
+        "rank": 0
+      },
+      "sm": {
+        "rank": 0
+      },
+      "akrobatyka": {
+        "rank": 1
+      },
+      "sztuki-walki": {
+        "rank": 0
+      },
+      "wyczucie-aury": {
+        "rank": 0
+      },
+      "przeszukiwanie": {
+        "rank": 2
+      }
+    },
+    "scratchNotes": "",
+    "weapons": [
+      {
+        "notes": "Trafienie strzałem podstawowym tą bronią z 5+1/2 BS stopniami sukcesu zapewnia penetrację 1 punktu Pancerza\n\n20 srebra 1 j.",
+        "count": 1,
+        "name": "Kusza",
+        "hitModifier": 0,
+        "type": "ranged",
+        "weight": 1,
+        "damage": "d6+1"
+      },
+      {
+        "type": "melee",
+        "damage": "d6+1",
+        "weight": 0.5,
+        "name": "Sztylet",
+        "hitModifier": 0,
+        "notes": "Przelicznik obrażeń wynosi 1/20 PER (zamiast 1/20 STR). Zmniejsza szansę na sukces testów na „Przeszukiwanie” w celu znalezienia tej broni (jeśli jest ukryta) o 25.",
+        "count": 1
+      }
+    ],
+    "talentPointBonuses": {
+      "triumfBaseline": 0,
+      "freeBasicPu": 4
+    },
+    "raceId": "draenei",
+    "madness": 0,
+    "classId": "lotr",
+    "experience": {
+      "level": 8,
+      "sessionRawXP": 0,
+      "currentXP": 111.29999999999993
+    },
+    "classCreationChoices": {
+      "chosenAbility": "",
+      "advancedSkillPackage": "Mistrzostwo Broni Strzeleckiej (MBS) (1)",
+      "freePUBasic": 5,
+      "chosenStat": ""
+    },
+    "name": "Zhaara",
+    "profession": "",
+    "pathDecisionHistory": [
+      {
+        "decisionId": "lotr_truciciel::1",
+        "pathId": "lotr_truciciel",
+        "classId": "lotr",
+        "level": 1,
+        "selectedOptions": [
+          {
+            "optionId": "truciciel-podstawy",
+            "manualOnly": false,
+            "selectedParameters": {}
+          }
+        ],
+        "notes": []
+      },
+      {
+        "decisionId": "lotr_truciciel::4",
+        "pathId": "lotr_truciciel",
+        "classId": "lotr",
+        "level": 4,
+        "selectedOptions": [
+          {
+            "optionId": "truciciel-zestaw-malego-alchemika",
+            "manualOnly": false,
+            "selectedParameters": {}
+          }
+        ],
+        "notes": []
+      }
+    ],
+    "alchemy": {
+      "knownRecipeIds": [
+        "recipe:0:mikstura_prawdziwego_spokoju",
+        "recipe:0:mikstura_wewnetrznej_spojnosci",
+        "recipe:0:mikstura_plonacej_bramy",
+        "recipe:0:mikstura_niewidzialnosci",
+        "recipe:0:mikstura_pustynnego_zaru",
+        "recipe:0:mikstura_zlodowacenia",
+        "recipe:0:mikstura_wewnetrznego_ciepla",
+        "recipe:0:chlodnik",
+        "recipe:1:mikstura_lewitacji",
+        "recipe:1:mikstura_magicznego_oczyszczenia",
+        "recipe:1:prosta_trucizna",
+        "recipe:1:mniejsza_mikstura_leczaca",
+        "recipe:2:mikstura_leczenia",
+        "recipe:1:mniejsza_mikstura_energii",
+        "recipe:1:mikstura_eksplozji",
+        "recipe:2:mikstura_energii"
+      ],
+      "completedQuestIds": [],
+      "ingredientStockById": {
+        "ingredient:dziki_zelaznokwiat": 1,
+        "ingredient:korzen_zyciodajny": 3,
+        "ingredient:rog_wrzosca": 2
+      },
+      "brewedPotionStockByRecipeId": {
+        "recipe:1:prosta_trucizna": 1
+      },
+      "herbalismPrepSpentTotal": 3,
+      "alchemyPreparationPoints": 2,
+      "unlockedPerkIds": []
+    },
+    "grantLedger": {
+      "statBonuses": {
+        "PER": {
+          "class:lotr": 2
+        },
+        "STA": {
+          "origin:draenei__draenei_z_exodaru": 3
+        },
+        "SPT": {
+          "race:draenei": 2,
+          "class:lotr": 2
+        },
+        "AGY": {
+          "class:lotr": 2,
+          "lotr_lotr_truciciel_1": 3
+        },
+        "INT": {
+          "lotr_lotr_truciciel_1": 4
+        }
+      },
+      "skillRankGrantsByKey": {
+        "przeszukiwanie": {
+          "class:lotr": 1
+        },
+        "ukrycie": {
+          "class:lotr": 1
+        },
+        "otwieranie-zamkow": {
+          "class:lotr": 1
+        },
+        "spostrzegawczosc": {
+          "class:lotr": 1
+        },
+        "mbs": {
+          "class:lotr": 1
+        },
+        "mistycyzm": {
+          "origin:draenei__draenei_z_exodaru": 1
+        },
+        "unik": {
+          "class:lotr": 1
+        },
+        "parada": {
+          "class:lotr": 1
+        },
+        "kuglarstwo": {
+          "class:lotr": 1
+        }
+      },
+      "skillPreviousRanksBySource": {
+        "origin:draenei__draenei_z_exodaru": {
+          "mistycyzm": 0
+        },
+        "class:lotr": {
+          "kuglarstwo": 0,
+          "spostrzegawczosc": 0,
+          "otwieranie-zamkow": 0,
+          "ukrycie": 0,
+          "unik": 0,
+          "przeszukiwanie": 0,
+          "mbs": 0,
+          "parada": 0
+        }
+      },
+      "skillChanceBonusesByKey": {
+        "spostrzegawczosc": {
+          "lotr::talent::5": 5
+        }
+      },
+      "resourceMaxBonuses": {},
+      "armorBonuses": {},
+      "pointsBonuses": {
+        "freeBasicPu": {
+          "lotr::talent::5": 4
+        }
+      },
+      "abilityOwnershipById": {
+        "race:draenei:meczenski_zywot": {
+          "bought": false,
+          "grantedBySourceIds": ["race:draenei"]
+        },
+        "origin:draenei:draenei_z_exodaru:dar_naaru_aktywna": {
+          "bought": false,
+          "grantedBySourceIds": ["origin:draenei__draenei_z_exodaru"]
+        },
+        "school:prawa_mikstur:herbalizm": {
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        "school:zabojstwo:trucizny_na_bronie": {
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        "school:prawa_mikstur:specyficzne_wywary": {
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        "school:prawa_mikstur:doswiadczenie_polowe": {
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        "path:lotr:truciciel:trwale_trucizny": {
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        "path:lotr:truciciel:zestaw_malego_alchemika": {
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_4"]
+        },
+        "path:lotr:truciciel:dodatkowe_mikstury_1": {
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_4"]
+        },
+        "class:talent:lotr:dziedzictwo_zlodzieja": {
+          "bought": false,
+          "grantedBySourceIds": ["lotr::talent::5"]
+        }
+      },
+      "abilitySchoolUnlocksBySchool": {
+        "prawa_mikstur": ["lotr_lotr_truciciel_1"]
+      },
+      "abilitySchoolCircleUnlocksBySchool": {},
+      "alchemyFreeRecipeSlotsByCircle": {
+        "1": {
+          "lotr_lotr_truciciel_1": 2,
+          "lotr_lotr_truciciel_4": 2
+        }
+      }
+    },
+    "background": "",
+    "characterImageUrl": "https://i.redd.it/pwyvqz9fvus31.jpg",
+    "pendingPathDecisions": [],
+    "talentDecisionHistory": [
+      {
+        "decisionId": "lotr::talent::5",
+        "classId": "lotr",
+        "tier": 5,
+        "selectedOption": {
+          "optionId": "dziedzictwo_zlodzieja"
+        },
+        "notes": []
+      }
+    ],
+    "physicalAttributes": {
+      "weight": "80 kg",
+      "appearance": "",
+      "age": 25,
+      "height": "230 cm",
+      "gender": "Kobieta",
+      "size": "Duży"
+    },
+    "affiliation": "",
+    "pathId": "lotr_truciciel",
+    "phobias": "",
+    "isCreated": true,
+    "combatStats": {
+      "armorBonus": 0,
+      "armorBonusFromTalents": 0,
+      "resistance": 0,
+      "reactions": 1,
+      "initiative": 0
+    },
+    "characteristics": {
+      "CHA": {
+        "base": 20,
+        "development": 5,
+        "temporary": 0,
+        "equipment": 0,
+        "bonus": 0
+      },
+      "INT": {
+        "bonus": 4,
+        "development": 5,
+        "base": 22,
+        "equipment": 0,
+        "temporary": 0
+      },
+      "AGY": {
+        "bonus": 5,
+        "base": 20,
+        "equipment": 0,
+        "temporary": 0,
+        "development": 5
+      },
+      "STR": {
+        "temporary": 0,
+        "equipment": 0,
+        "development": 5,
+        "base": 16,
+        "bonus": 0
+      },
+      "PER": {
+        "base": 18,
+        "development": 10,
+        "temporary": 0,
+        "bonus": 2,
+        "equipment": 0
+      },
+      "SPT": {
+        "bonus": 4,
+        "development": 0,
+        "temporary": 0,
+        "equipment": 0,
+        "base": 18
+      },
+      "WS": {
+        "base": 14,
+        "equipment": 0,
+        "temporary": 0,
+        "development": 5,
+        "bonus": 0
+      },
+      "BS": {
+        "development": 5,
+        "equipment": 0,
+        "temporary": 0,
+        "bonus": 0,
+        "base": 24
+      },
+      "STA": {
+        "base": 22,
+        "bonus": 3,
+        "development": 5,
+        "temporary": 0,
+        "equipment": 0
+      }
+    },
+    "originId": "draenei__draenei_z_exodaru",
+    "resources": {
+      "energyName": "Energia",
+      "maxPreparationPoints": 2,
+      "preparationPoints": 2,
+      "stamina": {
+        "current": 8
+      },
+      "other": {
+        "max": 0,
+        "name": "",
+        "current": 0
+      },
+      "maxStaminaBonus": 0,
+      "destinyPoints": 0,
+      "maxHealthBonus": 0,
+      "maxEnergyBonus": 0,
+      "maxDestinyPoints": 4,
+      "energy": {
+        "current": 11
+      },
+      "health": {
+        "current": 30
+      }
+    },
+    "pendingTalentDecisions": [],
+    "notes": [
+      {
+        "id": "9a9507aa-2a92-4f1f-b374-de73b27df964",
+        "title": "Notatka 16.06.2026",
+        "content": "Valorous - spaczony druid\nGdzie przepadłeś Stilbao\n\ntest",
+        "createdAt": "2026-06-16T18:11:22.025Z"
+      },
+      {
+        "id": "3a2f8b18-73b7-45d7-a5dd-3a69a6e0623b",
+        "title": "Notatka 20.03.2026",
+        "content": "+5 na wszystkie akcje -5 godzin",
+        "createdAt": "2026-03-20T19:44:17.518Z"
+      }
+    ],
+    "manias": "",
+    "equipment": {
+      "inventoryNotes": "26 bełtów 6 bełtów w trucizien \n1x Wytrych\n1x Lina (20 metrów)\nprowiant na 3 dni\nOdznaka dwóch mieczy - glait adepci Sary Ladimore\nPokrzywa na herbatę \n1,8 kg marchwi 2j\n2kg ziemniaków 2j\n3/6 zatrutych\nTani sikacz\nMiecz\nSkórzane rękawice \nSkrzynka z srebrnymi monetami\nPierścionek \n5 lasek dynamitu 0,5 jednostki\nSzpadel\nŚwiecunia ",
+      "items": [
+        {
+          "description": "Auto-sync alchemii (ingredient:rog_wrzosca)",
+          "name": "Składnik: Róg Wrzośca",
+          "quantity": 2,
+          "weight": 0.05
+        },
+        {
+          "name": "Składnik: Dziki Żelaznokwiat",
+          "quantity": 1,
+          "description": "Auto-sync alchemii (ingredient:dziki_zelaznokwiat)",
+          "weight": 0.05
+        },
+        {
+          "quantity": 3,
+          "name": "Składnik: Korzeń Życiodajny",
+          "description": "Auto-sync alchemii (ingredient:korzen_zyciodajny)",
+          "weight": 0.05
+        },
+        {
+          "description": "Auto-sync alchemii (recipe:1:prosta_trucizna)",
+          "weight": 0.25,
+          "quantity": 1,
+          "name": "Mikstura: Prosta Trucizna"
+        }
+      ],
+      "encumbrance": 0,
+      "armor": [
+        {
+          "weight": 0,
+          "notes": "",
+          "name": "",
+          "armorValue": 0,
+          "slot": "Głowa"
+        },
+        {
+          "name": "",
+          "notes": "",
+          "armorValue": 0,
+          "slot": "Tułów",
+          "weight": 0
+        },
+        {
+          "name": "",
+          "notes": "",
+          "weight": 0,
+          "slot": "Ręce",
+          "armorValue": 0
+        },
+        {
+          "notes": "",
+          "slot": "Nogi",
+          "weight": 0,
+          "name": "",
+          "armorValue": 0
+        },
+        {
+          "notes": "",
+          "weight": 0,
+          "name": "",
+          "slot": "Głowa",
+          "armorValue": 0
+        },
+        {
+          "weight": 0,
+          "armorValue": 0,
+          "name": "",
+          "notes": "",
+          "slot": "Tułów"
+        },
+        {
+          "weight": 0,
+          "armorValue": 0,
+          "notes": "",
+          "slot": "Ręce",
+          "name": ""
+        },
+        {
+          "armorValue": 0,
+          "slot": "Nogi",
+          "weight": 0,
+          "name": "",
+          "notes": ""
+        }
+      ],
+      "currency": {
+        "gold": 0,
+        "copper": 86,
+        "silver": 84
+      }
+    },
+    "abilities": {
+      "unlockedClassAbilityCircles": {},
+      "bumBonusFromEquipment": 0,
+      "permanentBonuses": [],
+      "abilities": [
+        {
+          "abilityId": "race:draenei:meczenski_zywot",
+          "bought": false,
+          "grantedBySourceIds": ["race:draenei"]
+        },
+        {
+          "abilityId": "origin:draenei:draenei_z_exodaru:dar_naaru_aktywna",
+          "bought": false,
+          "grantedBySourceIds": ["origin:draenei__draenei_z_exodaru"]
+        },
+        {
+          "abilityId": "school:zabojstwo:profesjonalny_zlodziej",
+          "bought": true,
+          "grantedBySourceIds": []
+        },
+        {
+          "abilityId": "school:zabojstwo:szczescie_zabojcy",
+          "bought": true,
+          "grantedBySourceIds": []
+        },
+        {
+          "abilityId": "school:mistrzostwo_cieni:znikniecie",
+          "bought": true,
+          "grantedBySourceIds": []
+        },
+        {
+          "abilityId": "school:walka:nieczyste_zagrywki",
+          "bought": true,
+          "grantedBySourceIds": []
+        },
+        {
+          "abilityId": "school:prawa_mikstur:herbalizm",
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        {
+          "abilityId": "school:zabojstwo:trucizny_na_bronie",
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        {
+          "abilityId": "school:prawa_mikstur:specyficzne_wywary",
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        {
+          "abilityId": "school:prawa_mikstur:doswiadczenie_polowe",
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        {
+          "abilityId": "path:lotr:truciciel:trwale_trucizny",
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_1"]
+        },
+        {
+          "abilityId": "path:lotr:truciciel:zestaw_malego_alchemika",
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_4"]
+        },
+        {
+          "abilityId": "path:lotr:truciciel:dodatkowe_mikstury_1",
+          "bought": false,
+          "grantedBySourceIds": ["lotr_lotr_truciciel_4"]
+        },
+        {
+          "abilityId": "class:talent:lotr:dziedzictwo_zlodzieja",
+          "bought": false,
+          "grantedBySourceIds": ["lotr::talent::5"]
+        }
+      ],
+      "unlockedClassAbilitySchools": ["prawa_mikstur"]
+    },
+    "classPathId": "lotr_truciciel",
+    "faithOrPatron": "",
+    "skillChanceBonusesByKey": {
+      "spostrzegawczosc": 5
+    }
+  }
+}

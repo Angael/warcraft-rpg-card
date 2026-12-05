@@ -1,76 +1,73 @@
+import { setAbilityNote } from "@/domain/character/mutations";
+import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
 import {
+  catalogAbility,
   createEmptyAbilityDraft,
   getAbilityIdentityKey,
-  getNonStandardAbilityParts,
-  isDraftModifiedFromCatalog,
-  isModifiedOrCustomAbility,
+  isCustomAbility,
   toAbilityDraft,
-  toStoredAbility,
+  toStoredCustomAbility,
+  withAbilityNote,
 } from "./editor";
+
+const CIOS = "school:orez:heroiczny_cios";
 
 describe("ability editor helpers", () => {
   it("prefers ability id for identity keys", () => {
-    expect(getAbilityIdentityKey("school:orez:heroiczny_cios", "X")).toBe(
-      "id:school:orez:heroiczny_cios",
-    );
+    expect(getAbilityIdentityKey(CIOS, "X")).toBe(`id:${CIOS}`);
   });
 
   it("normalizes identity keys for custom ability names", () => {
     expect(getAbilityIdentityKey(undefined, '  "Cios"  ')).toBe("name:cios");
   });
 
-  it("round-trips a catalog ability through draft and stored forms", () => {
-    const draft = toAbilityDraft({
-      abilityId: "school:orez:heroiczny_cios",
+  it("adds a book ability as its id only (never overridden)", () => {
+    expect(catalogAbility(CIOS)).toEqual({
+      abilityId: CIOS,
       bought: true,
+      grantedBySourceIds: [],
     });
-    const stored = toStoredAbility(draft);
-
-    expect(stored.abilityId).toBe("school:orez:heroiczny_cios");
-    expect(stored.name).toBeUndefined();
-    expect(stored.description).toBeUndefined();
+    expect(isCustomAbility(catalogAbility(CIOS))).toBe(false);
   });
 
-  it("keeps only real overrides when storing a modified draft", () => {
+  it("round-trips a custom ability and keeps its note on edit", () => {
     const draft = createEmptyAbilityDraft();
-    draft.abilityId = "school:orez:heroiczny_cios";
-    draft.name = "Nowy Cios";
-    draft.description = "Zmiana";
-    draft.isPassive = false;
-    draft.puCost = 3;
-    draft.hasHelperNote = true;
-    draft.helperNote = "test";
+    draft.name = "Dar MG";
+    draft.description = "Raz na sesję przerzut.";
+    draft.puCost = 2;
+    const stored = toStoredCustomAbility(draft);
+    expect(isCustomAbility(stored)).toBe(true);
+    expect(toAbilityDraft(stored)).toMatchObject({ name: "Dar MG", puCost: 2 });
 
-    const stored = toStoredAbility(draft);
-
-    expect(stored.name).toBe("Nowy Cios");
-    expect(stored.description).toBe("Zmiana");
-    expect(stored.helperNote).toBe("test");
-  });
-
-  it("detects custom or modified abilities", () => {
-    expect(isModifiedOrCustomAbility({ abilityId: undefined, name: "X" })).toBe(
-      true,
+    const edited = toStoredCustomAbility(
+      { ...toAbilityDraft(stored), name: "Dar Elune" },
+      { ...stored, helperNote: "od sesji 12" },
     );
-    expect(
-      isModifiedOrCustomAbility({ abilityId: "school:orez:heroiczny_cios" }),
-    ).toBe(false);
+    expect(edited).toMatchObject({
+      name: "Dar Elune",
+      helperNote: "od sesji 12",
+    });
   });
 
-  it("lists only overridden parts and detects catalog draft changes", () => {
-    const stored = {
-      abilityId: "school:orez:heroiczny_cios",
-      name: "Nowy Cios",
-      helperNote: "x",
-    };
-    const draft = toAbilityDraft({
-      abilityId: "school:orez:heroiczny_cios",
-      bought: true,
-    });
-    draft.name = "Nowy Cios";
+  it("sets, trims and clears a note", () => {
+    const withNote = withAbilityNote(catalogAbility(CIOS), "  +1 od MG  ");
+    expect(withNote.helperNote).toBe("+1 od MG");
+    expect("helperNote" in withAbilityNote(withNote, "   ")).toBe(false);
+  });
 
-    expect(getNonStandardAbilityParts(stored)).toEqual(["nazwa", "notatka"]);
-    expect(isDraftModifiedFromCatalog(draft)).toBe(true);
+  it("a note on a granted ability the save doesn't list adds it, unbought", () => {
+    const character = createDefaultCharacter();
+    const next = setAbilityNote(character, -1, CIOS, "MG: -1 do szansy");
+    expect(next.abilities.abilities).toEqual([
+      {
+        abilityId: CIOS,
+        bought: false,
+        grantedBySourceIds: [],
+        helperNote: "MG: -1 do szansy",
+      },
+    ]);
+    // An empty note on an unlisted ability adds nothing.
+    expect(setAbilityNote(character, -1, CIOS, " ")).toBe(character);
   });
 });

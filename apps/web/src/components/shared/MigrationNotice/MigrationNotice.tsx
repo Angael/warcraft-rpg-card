@@ -35,7 +35,7 @@ const KIND_LABEL: Record<MigrationReportKind, string> = {
   equipment: "Wartości z ekwipunku i tymczasowe zachowane jako modyfikatory",
   classResourceMaxReplaced: "Maksimum zasobu klasowego wyliczane z zasad",
   abilityDerived: "Zmiany zdolności równe wynikowi z zasad",
-  abilityOverride: "Twoje zmiany zdolności zachowane",
+  abilityOverride: "Twoje zmiany zdolności przeniesione do notatek",
   skillRanksAssumedBought: "Rangi umiejętności uznane za kupione za PU",
   unresolvedChoice: "Wybory do sprawdzenia",
   staleTabWrite: "Starsza karta nadpisała zapis – przeniesiono go ponownie",

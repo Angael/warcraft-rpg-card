@@ -20,6 +20,7 @@ import {
   removeItem as removeItemMutation,
   removePermanentBonus as removePermanentBonusMutation,
   removeWeapon as removeWeaponMutation,
+  setAbilityNote as setAbilityNoteMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
   setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
@@ -185,6 +186,12 @@ interface CharacterState {
   addAbility: (ability: Ability) => void;
   updateAbility: (index: number, ability: Ability) => void;
   removeAbility: (index: number) => void;
+  /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
+  setAbilityNote: (
+    index: number,
+    abilityId: string | undefined,
+    note: string,
+  ) => void;
   updateBumBonusFromEquipment: (value: number) => void;
   addPermanentBonus: (bonus: PermanentBonus) => void;
   updatePermanentBonus: (index: number, bonus: PermanentBonus) => void;
@@ -211,7 +218,7 @@ export const useCharacterStore = create<CharacterState>()(
     immer((set, get) => {
       const setCharacterImmediately = (
         nextCharacter: Character,
-        options?: { syncCloud?: boolean },
+        options?: { syncCloud?: boolean; migrated?: boolean },
       ) => {
         set((state) => {
           state.character = nextCharacter;
@@ -512,6 +519,15 @@ export const useCharacterStore = create<CharacterState>()(
             removeAbilityMutation(character, index),
           ),
 
+        setAbilityNote: (
+          index: number,
+          abilityId: string | undefined,
+          note: string,
+        ) =>
+          updateCharacter((character) =>
+            setAbilityNoteMutation(character, index, abilityId, note),
+          ),
+
         updateBumBonusFromEquipment: (value: number) =>
           updateCharacter((character) =>
             updateBumBonusFromEquipmentMutation(character, value),
@@ -597,14 +613,22 @@ export const useCharacterStore = create<CharacterState>()(
         importJSON: (json: string, options: ImportOptions = {}) => {
           try {
             const source = options.source ?? "file";
+            let migrated = false;
             const importedCharacter = parseStoredCharacter(JSON.parse(json), {
               mirror: options.mirror,
-              onMigrated: (migrated) => trackSaveMigration(migrated, source),
+              onMigrated: (character) => {
+                migrated = true;
+                trackSaveMigration(character, source);
+              },
             });
             if (!importedCharacter) {
               return { success: false, error: "Invalid character data" };
             }
-            setCharacterImmediately(importedCharacter, { syncCloud: true });
+            // A migrated cloud save is written back as v2 once its load ends.
+            setCharacterImmediately(importedCharacter, {
+              syncCloud: true,
+              migrated,
+            });
             return { success: true };
           } catch (error) {
             return { success: false, error: String(error) };

@@ -9,12 +9,10 @@ export interface AbilityListItem {
   key: string;
   index: number;
   ability: ResolvedAbility;
-  isModifiedOrCustom?: boolean;
-  customTooltipLabel?: string;
+  /** A custom ability (no catalog entry). */
+  isCustom?: boolean;
   /** Engine view (#35): effective name, mechanics, modifications, legacy mark. */
   derived?: DerivedAbilityView;
-  /** The player's own description replaces the rule text (mechanics still from the engine). */
-  playerDescription?: boolean;
 }
 
 export interface AbilityListGroup {
@@ -82,7 +80,6 @@ const AbilityListInner = memo(function AbilityListInner({
                     abilityIndex={item.index}
                     ability={item.ability}
                     derived={item.derived}
-                    playerDescription={item.playerDescription}
                     readOnly
                     variant="battle"
                   />
@@ -96,10 +93,9 @@ const AbilityListInner = memo(function AbilityListInner({
                       abilityIndex={item.index}
                       ability={item.ability}
                       derived={item.derived}
-                      playerDescription={item.playerDescription}
                       readOnly={item.index < 0}
-                      isModifiedOrCustom={item.isModifiedOrCustom}
-                      customTooltipLabel={item.customTooltipLabel}
+                      noteEditable
+                      isCustom={item.isCustom}
                       onEdit={onEdit}
                     />
                   </Grid.Col>

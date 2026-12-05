@@ -48,8 +48,18 @@ export const setCloudUserId = (userId: string | null) => {
 
 const shouldUseLocalStorage = (): boolean => cloudUserId === null;
 
+/**
+ * A v1 cloud save migrated while its load was in flight (saves are held
+ * back then): written back as v2 once the load ends, so the next open reads
+ * v2 instead of migrating (and reporting) the same v1 save again.
+ */
+let migratedCloudWriteBack: Character | null = null;
+
 export const setCloudLoadInProgress = (value: boolean) => {
   cloudLoadInProgress = value;
+  const pending = migratedCloudWriteBack;
+  migratedCloudWriteBack = null;
+  if (!value && pending) saveToCloud(pending);
 };
 
 const saveToStorage = (character: Character) => {
@@ -154,10 +164,15 @@ export const queueCharacterSync = (character: Character) => {
 
 export const syncCharacterImmediately = (
   character: Character,
-  options?: { syncCloud?: boolean },
+  options?: { syncCloud?: boolean; migrated?: boolean },
 ) => {
   setUiSaveStatus("saving");
   trackActiveCloudCharacter(character);
+  if (options?.migrated && cloudLoadInProgress) {
+    migratedCloudWriteBack = character;
+    settleSaveStatus();
+    return;
+  }
   if (options?.syncCloud) {
     saveToCloud(character);
     return;

@@ -1,11 +1,15 @@
 /**
- * The 3 real v1 saves migrated to v2 (#35 "New save format and migrator"),
+ * Every real v1 save migrated to v2 (#35 "New save format and migrator"): the
+ * 3 PR1 fixtures plus the full cloud export of 2026-12-04 (every character
+ * of every user, `__fixtures__/v1-exports`). If these migrate, every save
+ * does; the migrator can go once they are all v2.
  * compared with what the v1 load path gives (the PR1 golden reference,
  * pinned by domain/character/v1Saves.golden.test.ts): characteristic totals,
  * skill ranks, bonuses and chances, resource maxima, current resources, PU
  * pools and spending, and the ability list. Every difference must be on the
  * commented allowlist below. The migrated saves and reports are committed
- * (__fixtures__/v2-saves) and must not change unnoticed.
+ * (__fixtures__/v2-saves) and must not change unnoticed. No v1 ability
+ * school or circle may be lost.
  */
 import dalinar from "@/domain/character/__fixtures__/v1-saves/dalinar.json";
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
@@ -15,11 +19,15 @@ import {
   parseV1Character,
 } from "@/domain/character/persistence";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
-import { resolveAbility } from "@/lib/abilityCatalog";
+import {
+  getAbilityCatalogEntryById,
+  resolveAbility,
+} from "@/lib/abilityCatalog";
 import {
   calculateSkillChance,
   getCharacteristicTotal,
 } from "@/lib/calculations";
+import { getClassSchoolIds } from "@/lib/classAbilityBook";
 import {
   calculateComputedPUSpending,
   calculatePuPools,
@@ -32,26 +40,55 @@ import {
 import type { Character } from "@/types/character";
 import { CHARACTERISTICS } from "@/types/enums";
 import { describe, expect, it } from "vitest";
+import exportDalinar from "./__fixtures__/v1-exports/dalinar.json";
+import exportSaliCopy from "./__fixtures__/v1-exports/sali-copy.json";
+import exportSali from "./__fixtures__/v1-exports/sali.json";
+import exportZhaaraCopy from "./__fixtures__/v1-exports/zhaara-copy.json";
+import exportZhaara from "./__fixtures__/v1-exports/zhaara.json";
 import { parseStoredCharacter, toPersistedCharacter } from "./persist";
 import { characterFromSave, toSaveV2 } from "./saveV2";
 
-const SAVES = { dalinar, sali, zhaara } as const;
+// `*-copy`: the same character saved again under a second account.
+const SAVES = {
+  dalinar,
+  sali,
+  zhaara,
+  "export-dalinar": exportDalinar,
+  "export-sali": exportSali,
+  "export-sali-copy": exportSaliCopy,
+  "export-zhaara": exportZhaara,
+  "export-zhaara-copy": exportZhaaraCopy,
+} as const;
 const MIGRATED_AT = "2026-12-04T00:00:00.000Z";
 
 /**
  * Intended differences between the v1 reference and the migrated save,
  * "<path>": why. Paths are the flattened view keys below.
  */
+// Her own "Forma Kobry" text: catalog abilities show the rule text now (the
+// engine's rename and path notes on the card); her text is in the note.
+const FORMA_KOBRY_MOVED_TO_NOTE = {
+  "abilities.school:dzikosc:forma_kota.name":
+    "the stored name equalled the engine's rename (Forma Kobry, her path) and is derived; the sheet shows the rename, this catalog view does not",
+  "abilities.school:dzikosc:forma_kota.description":
+    "her hand-written Forma Kobry text moved into the ability's note (checked verbatim below)",
+};
+const ORZEZWIENIE_MOVED_TO_NOTE = {
+  "abilities.school:odnowienie:orzezwienie.description":
+    "her house-rule text (ORAZ SOBIE) moved into the ability's note (checked verbatim below)",
+};
+
 const ALLOWLIST: Record<keyof typeof SAVES, Record<string, string>> = {
   dalinar: {},
-  sali: {
-    // Her hat: v1 `INT.temporary: 7` becomes an equipment modifier; the INT
-    // total is unchanged. Her hand-edited "Forma Kobry" and `orzezwienie`
-    // descriptions are kept as her overrides (equal to v1).
-    "abilities.school:dzikosc:forma_kota.name":
-      "the stored name equalled the engine's rename (Forma Kobry, her path) and is derived; the sheet shows the rename, this catalog view does not",
-  },
+  // Her hat: v1 `INT.temporary: 7` becomes an equipment modifier; the INT
+  // total is unchanged.
+  sali: { ...FORMA_KOBRY_MOVED_TO_NOTE, ...ORZEZWIENIE_MOVED_TO_NOTE },
   zhaara: {},
+  "export-dalinar": {},
+  "export-sali": { ...FORMA_KOBRY_MOVED_TO_NOTE, ...ORZEZWIENIE_MOVED_TO_NOTE },
+  "export-sali-copy": FORMA_KOBRY_MOVED_TO_NOTE,
+  "export-zhaara": {},
+  "export-zhaara-copy": {},
 };
 
 type View = Record<string, number | string | boolean>;
@@ -225,6 +262,53 @@ describe("v1 → v2 migration of the real saves (#35)", () => {
       await expect(
         `${JSON.stringify(saveV2.migration?.report, null, 2)}\n`,
       ).toMatchFileSnapshot(`./__fixtures__/v2-saves/${name}.report.json`);
+    });
+
+    it(`moves ${name}'s hand-edited ability texts into their notes verbatim`, () => {
+      const v1 = parseV1Character(structuredClone(save));
+      if (!v1) throw new Error("save did not parse");
+      const migrated = migrate(save).abilities.abilities;
+      for (const ability of v1.abilities.abilities) {
+        const catalog = getAbilityCatalogEntryById(ability.abilityId);
+        if (!catalog) continue;
+        const entry = migrated.find((a) => a.abilityId === ability.abilityId);
+        // Never an override on a catalog ability after migration.
+        expect(entry).not.toHaveProperty("description");
+        expect(entry).not.toHaveProperty("name");
+        if (
+          ability.description !== undefined &&
+          ability.description !== catalog.description
+        )
+          expect(entry?.helperNote).toContain(ability.description);
+        if (ability.helperNote)
+          expect(entry?.helperNote).toContain(ability.helperNote);
+      }
+    });
+
+    it(`keeps every v1 ability school and circle of ${name}`, () => {
+      const v1 = parseV1Character(structuredClone(save));
+      if (!v1) throw new Error("save did not parse");
+      const derived = deriveFromV1(migrate(save));
+      const lost = [
+        // v1 also listed the class's own schools (always open) once circle
+        // III was unlocked; only foreign books need an unlock.
+        ...v1.abilities.unlockedClassAbilitySchools
+          .filter(
+            (school) =>
+              !getClassSchoolIds(v1.classId).includes(school) &&
+              !(school in derived.unlockedSchools),
+          )
+          .map((school) => `school:${school}`),
+        ...Object.entries(v1.abilities.unlockedClassAbilityCircles)
+          .filter(
+            ([school, circle]) =>
+              (derived.schoolCircles[
+                school as keyof typeof derived.schoolCircles
+              ]?.total ?? 0) < (circle ?? 0),
+          )
+          .map(([school, circle]) => `circle:${school}:${circle}`),
+      ];
+      expect(lost).toEqual([]);
     });
 
     it(`lists ${name}'s abilities in the v1 order after migration`, () => {

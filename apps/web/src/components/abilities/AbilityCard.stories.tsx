@@ -14,7 +14,6 @@ const meta = {
         "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi 1d4 Energii.",
       isPassive: false,
       puCost: 0,
-      hasHelperNote: false,
       helperNote: "",
       source: "Odnowienie",
       sourceCategory: "school",
@@ -94,18 +93,40 @@ export const Legacy: Story = {
     },
   },
 };
-/** Sali's own `orzezwienie` text (kept by the v1 migration) next to the rule chips. */
-export const PlayerDescription: Story = {
+/** A GM's change kept as the player's note under the rule text (formulas resolve). */
+export const WithNote: Story = {
   args: {
-    playerDescription: true,
+    noteEditable: true,
     ability: {
       ...meta.args.ability,
-      description:
-        "Czerpiesz z zasobów magii otaczającego świata. Przywracasz wybranemu sojusznikowi Energię ORAZ SOBIE. Nie można użyć na sobie. Można użyć w jednej turze obok innej zdolności. Można użyć raz na 4 tury. Typ: natychmiastowe Czas rzucania: darmowe Wartość: 1d4 Energii Koszt: darmowe Zasięg: 10 Szansa: UM + 10",
+      helperNote:
+        "MG: przywraca Energię także rzucającemu (ORAZ SOBIE).\nSzansa: UM + 10",
     },
   },
 };
-export const PlayerDescriptionBattle: Story = {
-  args: { ...PlayerDescription.args, variant: "battle" },
+export const WithNoteBattle: Story = {
+  args: { ...WithNote.args, noteEditable: false, variant: "battle" },
+};
+/** No note yet: the card offers "Dodaj notatkę". */
+export const Editable: Story = {
+  args: { noteEditable: true, readOnly: false },
+};
+export const Custom: Story = {
+  args: {
+    readOnly: false,
+    noteEditable: true,
+    isCustom: true,
+    onEdit: () => {},
+    derived: undefined,
+    ability: {
+      ...meta.args.ability,
+      abilityId: undefined,
+      name: "Błogosławieństwo Elune",
+      description: "Dar od MG: raz na sesję przerzut testu Woli.",
+      isPassive: true,
+      source: "",
+      sourceCategory: "custom",
+    },
+  },
 };
 export const Battle: Story = { args: { variant: "battle" } };

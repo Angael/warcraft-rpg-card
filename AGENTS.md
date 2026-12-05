@@ -41,8 +41,8 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - Persist/use IDs, not labels; no name-keyed fallbacks unless explicitly requested.
 - Never rename an existing persisted ID/key (`optionId`, `skillKey`, ability IDs, enum IDs). Changing labels is safe; changing persisted IDs corrupts save compatibility.
 - Avoid `Record<string, ...>` for race/origin/class/school maps; use typed records.
-- Canonical catalog ability unchanged by user => persist only `abilityId`.
-- Customized or custom ability => persist overrides explicitly.
+- Catalog ability (`abilityId`) => persist only `abilityId`, ownership and the player's note (`helperNote`). Never override its name/text/cost: the engine applies path changes (renames, notes); a GM's or player's change goes in the note.
+- Custom ability (no `abilityId`, e.g. GM-granted) => persists its own name/description/type/cost.
 
 ## Abilities, schools, paths
 - School file (`src/data/abilities/classes/schools/*`) exports one school object:

@@ -3,6 +3,7 @@ export {
   addPermanentBonus,
   removeAbility,
   removePermanentBonus,
+  setAbilityNote,
   updateAbility,
   updateBumBonusFromEquipment,
   updatePermanentBonus,

@@ -1,5 +1,7 @@
 /**
- * Why: add catalog or custom abilities and edit stored ability overrides.
+ * Why: add abilities: from the race/class books (stored as the catalog id,
+ * never edited; changes go in the card's note) or custom ones written by hand
+ * (e.g. granted by the GM), and edit those custom ones.
  * Use in: the character sheet's ability manager.
  */
 import {
@@ -9,11 +11,11 @@ import {
 import { CLASS_NAME } from "@/data/classes";
 import {
   type AbilityDraft,
+  catalogAbility,
   createEmptyAbilityDraft,
   getAbilityIdentityKey,
-  isDraftModifiedFromCatalog,
   toAbilityDraft,
-  toStoredAbility,
+  toStoredCustomAbility,
 } from "@/domain/abilities/editor";
 import { resolveAbility } from "@/lib/abilityCatalog";
 import { getClassAbilityBook, getClassSchoolIds } from "@/lib/classAbilityBook";
@@ -281,15 +283,19 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
     [filteredClassBookCandidates],
   );
 
+  // A book ability is added as it is (the rules give its text); one without
+  // a catalog id can only be added as a custom copy.
   const applyAbilityFromBook = (entry: AbilityBookCandidate) => {
+    if (entry.id) {
+      addAbility(catalogAbility(entry.id));
+      onClose();
+      return;
+    }
     setDraft({
-      abilityId: entry.id,
       name: entry.name,
       description: entry.description,
       isPassive: entry.isPassive,
       puCost: Math.max(0, entry.puCost ?? 0),
-      hasHelperNote: false,
-      helperNote: "",
     });
     setCreateFlowStep("form");
   };
@@ -297,7 +303,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
   const saveModal = () => {
     const existingAbility =
       editingIndex !== null ? abilities[editingIndex] : undefined;
-    const storedAbility = toStoredAbility(draft, existingAbility);
+    const storedAbility = toStoredCustomAbility(draft, existingAbility);
     if (editingIndex === null) {
       addAbility(storedAbility);
     } else {
@@ -310,7 +316,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
     <Modal
       opened={opened}
       onClose={onClose}
-      title={editingIndex === null ? "Nowa zdolność" : "Edytuj zdolność"}
+      title={editingIndex === null ? "Nowa zdolność" : "Edytuj własną zdolność"}
       centered
       size={1100}
     >
@@ -345,7 +351,8 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
         {editingIndex === null && createFlowStep === "form" ? (
           <Group justify="space-between">
             <Text size="sm" color="muted">
-              Dopasuj parametry zdolności przed dodaniem.
+              Własna zdolność, np. przyznana przez MG. Zmiany w zdolności z
+              podręcznika zapisuje się w jej notatce na karcie.
             </Text>
             <Button variant="subtle" onClick={() => setCreateFlowStep("book")}>
               Wróć do listy
@@ -384,30 +391,6 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
               }
             />
             <Switch
-              label="Pokaż notatkę pomocniczą"
-              checked={draft.hasHelperNote}
-              onChange={(event) =>
-                setDraft({
-                  ...draft,
-                  hasHelperNote: event.currentTarget.checked,
-                })
-              }
-            />
-            {draft.hasHelperNote ? (
-              <Textarea
-                label="Notatka pomocnicza"
-                minRows={2}
-                autosize
-                value={draft.helperNote}
-                onChange={(event) =>
-                  setDraft({
-                    ...draft,
-                    helperNote: event.currentTarget.value,
-                  })
-                }
-              />
-            ) : null}
-            <Switch
               label="Pasywna"
               checked={draft.isPassive}
               onChange={(event) =>
@@ -420,26 +403,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
           </>
         ) : null}
 
-        <Group justify="space-between">
-          <div>
-            {editingIndex !== null &&
-            draft.abilityId &&
-            isDraftModifiedFromCatalog(draft) ? (
-              <Button
-                variant="subtle"
-                tone="accent"
-                onClick={() =>
-                  setDraft(
-                    toAbilityDraft({
-                      abilityId: draft.abilityId,
-                    }),
-                  )
-                }
-              >
-                Resetuj
-              </Button>
-            ) : null}
-          </div>
+        <Group justify="flex-end">
           <Group gap="sm">
             {editingIndex === null && createFlowStep === "book" ? (
               <Button
@@ -449,7 +413,7 @@ export const AbilityEditorModal = memo(function AbilityEditorModal({
                   setCreateFlowStep("form");
                 }}
               >
-                Dodaj z palca
+                Dodaj własną
               </Button>
             ) : null}
             <Button variant="default" onClick={onClose}>

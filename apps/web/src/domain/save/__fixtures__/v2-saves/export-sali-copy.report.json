@@ -1,0 +1,135 @@
+[
+  {
+    "kind": "equipment",
+    "id": "v1:equipment:WS",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "equipment",
+    "id": "v1:equipment:STA",
+    "oldValue": 3,
+    "newValue": 3,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "equipment",
+    "id": "v1:equipment:SPT",
+    "oldValue": 4,
+    "newValue": 4,
+    "action": "keptAsModifier"
+  },
+  {
+    "kind": "handEdit",
+    "id": "v1:hand-edit:energy",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "keptAsModifier",
+    "detail": {
+      "effectiveMax": 15
+    }
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "mbb",
+    "oldValue": 3,
+    "newValue": 3,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 3,
+      "levelsBought": 2
+    }
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "mistycyzm",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 2,
+      "levelsBought": 2
+    }
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "przeszukiwanie",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 2,
+      "levelsBought": 2
+    }
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "zbieranie-informacji",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 2,
+      "levelsBought": 2
+    }
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "odgrywanie",
+    "oldValue": 1,
+    "newValue": 1,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 1,
+      "levelsBought": 1
+    }
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "wiedza-o-swiecie",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 2,
+      "levelsBought": 1
+    }
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "sm",
+    "oldValue": 3,
+    "newValue": 3,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 3,
+      "levelsBought": 2
+    }
+  },
+  {
+    "kind": "skillRanksAssumedBought",
+    "id": "atletyka",
+    "oldValue": 2,
+    "newValue": 2,
+    "action": "assumedBought",
+    "detail": {
+      "rank": 2,
+      "levelsBought": 2
+    }
+  },
+  {
+    "kind": "abilityDerived",
+    "id": "school:dzikosc:forma_kota:name",
+    "oldValue": "edited",
+    "newValue": "derived",
+    "action": "derived"
+  },
+  {
+    "kind": "abilityOverride",
+    "id": "school:dzikosc:forma_kota:description",
+    "oldValue": "edited",
+    "newValue": "note",
+    "action": "movedToNote"
+  }
+]

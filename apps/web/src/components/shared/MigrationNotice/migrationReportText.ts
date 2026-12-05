@@ -89,8 +89,8 @@ export const reportItemText = (item: MigrationReportItem): string => {
       return "Twoja zmiana była taka sama jak wynik z zasad – teraz wyliczana z zasad";
     case "abilityOverride":
       return item.id.endsWith(":description")
-        ? "Twój opis zachowany (koszt i uwagi z zasad widać na karcie)"
-        : `Twoja zmiana zachowana (${oldValue})`;
+        ? "Twój opis przeniesiony do notatki przy zdolności (karta pokazuje tekst z zasad)"
+        : `Twoja zmiana (${oldValue}) przeniesiona do notatki przy zdolności`;
     case "unresolvedChoice":
       return `nie udało się odczytać „${oldValue}” – wartość jest w kopii sprzed migracji`;
     case "staleTabWrite":

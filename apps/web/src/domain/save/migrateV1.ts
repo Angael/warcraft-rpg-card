@@ -16,9 +16,9 @@
  * - v1-owned abilities no handbook grant gives and nobody bought → custom
  *   abilities marked `v1:legacy-ability`;
  * - ability overrides equal to the catalog, or a name equal to the engine's
- *   rename, → derived (dropped); every other override stays as the player's,
- *   descriptions always (player prose is never dropped: Sali's "Forma
- *   Kobry" and `orzezwienie` texts);
+ *   rename, → derived (dropped); v2 has no overrides on catalog abilities, so
+ *   every other override moves into the ability's note, prose verbatim
+ *   (Sali's "Forma Kobry" and `orzezwienie` texts), after any v1 note;
  * - the v1 class resource maximum of a class whose maximum the engine derives
  *   (Wojownik Triumf) → reported as replaced, never a hand-edit modifier;
  * - skill ranks above the grants with no recorded purchase → bought levels,
@@ -321,9 +321,28 @@ const OVERRIDE_FIELDS = [
   "puCost",
 ] as const satisfies readonly (keyof Ability)[];
 
+const PASSIVE_LABEL = (value: unknown) => (value ? "pasywna" : "aktywna");
+
+/** The note line that keeps a v1 override the rules don't give. */
+const overrideNoteLine = (
+  field: (typeof OVERRIDE_FIELDS)[number],
+  value: unknown,
+): string => {
+  switch (field) {
+    case "name":
+      return `Własna nazwa: ${String(value)}`;
+    case "description":
+      return `Własny opis:\n${String(value)}`;
+    case "isPassive":
+      return `Oznaczona jako ${PASSIVE_LABEL(value)}`;
+    case "puCost":
+      return `Własny koszt PU: ${String(value)}`;
+  }
+};
+
 // Overrides equal to the catalog are derivable, and so is a name equal to the
-// engine's rename. Any other override, every edited description included,
-// stays the player's: prose they wrote is never dropped.
+// engine's rename. v2 never overrides a catalog ability, so any other
+// override moves into the ability's note: prose the player wrote is kept.
 const migrateAbilityOverrides = (
   ability: Ability,
   engineRename: string | undefined,
@@ -332,9 +351,11 @@ const migrateAbilityOverrides = (
   const catalog = getAbilityCatalogEntryById(ability.abilityId);
   if (!catalog || !ability.abilityId) return ability;
   const next: Ability = { ...ability };
+  const noteLines = ability.helperNote?.trim() ? [ability.helperNote] : [];
   for (const field of OVERRIDE_FIELDS) {
     const value = ability[field];
     if (value === undefined) continue;
+    delete next[field];
     const marker =
       typeof value === "number"
         ? value
@@ -345,8 +366,10 @@ const migrateAbilityOverrides = (
       value === catalog[field] ||
       (field === "name" &&
         engineRename !== undefined &&
-        value === engineRename);
-    if (derivable) delete next[field];
+        value === engineRename) ||
+      // A granted (not bought) ability costs nothing whatever its cost says.
+      (field === "puCost" && !ability.bought);
+    if (!derivable) noteLines.push(overrideNoteLine(field, value));
     report.push({
       kind: derivable ? "abilityDerived" : "abilityOverride",
       id: `${ability.abilityId}:${field}`,
@@ -355,10 +378,11 @@ const migrateAbilityOverrides = (
         ? typeof catalog[field] === "number"
           ? (catalog[field] as number)
           : "derived"
-        : marker,
-      action: derivable ? "derived" : "keptAsOverride",
+        : "note",
+      action: derivable ? "derived" : "movedToNote",
     });
   }
+  if (noteLines.length > 0) next.helperNote = noteLines.join("\n\n");
   return next;
 };
 

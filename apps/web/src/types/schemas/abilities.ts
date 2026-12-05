@@ -1,7 +1,13 @@
 import type { AbilitySchoolId } from "@/types/enums";
 import { type } from "arktype";
 
-// Magic ability or special power
+/**
+ * An owned ability. A catalog ability (`abilityId`) is never overridden: its
+ * name, text and cost come from the rules (and the engine's path changes).
+ * A player's or GM's change to it lives in `helperNote`, shown next to the
+ * rule text. Only a custom ability (no `abilityId`) stores its own name,
+ * description, type and cost.
+ */
 export const abilitySchema = type({
   abilityId: "string?",
   name: "string?",
@@ -10,7 +16,7 @@ export const abilitySchema = type({
   puCost: "number>=0?",
   bought: "boolean?",
   grantedBySourceIds: "string[]?",
-  hasHelperNote: "boolean?",
+  /** The player's note on this ability (GM changes, reminders). Persisted key. */
   helperNote: "string?",
 });
 

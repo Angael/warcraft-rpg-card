@@ -18,7 +18,7 @@ export type MigrationReportKind =
   | "classResourceMaxReplaced"
   /** A hand-edited ability value equal to what the engine derives: dropped (never player prose). */
   | "abilityDerived"
-  /** A hand-edited ability text/value the engine doesn't derive: kept as the player's override. */
+  /** A hand-edited ability text/value the rules don't give: moved into the ability's note. */
   | "abilityOverride"
   /** Skill ranks above the grants: v1 can't tell PU purchases from typed-in ranks. */
   | "skillRanksAssumedBought"
@@ -32,7 +32,7 @@ export type MigrationAction =
   | "keptAsModifier"
   | "keptAsCustomGrant"
   | "keptAsCustomAbility"
-  | "keptAsOverride"
+  | "movedToNote"
   | "derived"
   | "assumedBought"
   | "keptAsLegacyAbility"

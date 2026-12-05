@@ -151,15 +151,15 @@
     "kind": "abilityOverride",
     "id": "school:odnowienie:orzezwienie:description",
     "oldValue": "edited",
-    "newValue": "edited",
-    "action": "keptAsOverride"
+    "newValue": "note",
+    "action": "movedToNote"
   },
   {
-    "kind": "abilityOverride",
+    "kind": "abilityDerived",
     "id": "school:odnowienie:orzezwienie:puCost",
     "oldValue": 0,
-    "newValue": 0,
-    "action": "keptAsOverride"
+    "newValue": 1,
+    "action": "derived"
   },
   {
     "kind": "abilityDerived",
@@ -172,7 +172,7 @@
     "kind": "abilityOverride",
     "id": "school:dzikosc:forma_kota:description",
     "oldValue": "edited",
-    "newValue": "edited",
-    "action": "keptAsOverride"
+    "newValue": "note",
+    "action": "movedToNote"
   }
 ]

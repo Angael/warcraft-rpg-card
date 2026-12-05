@@ -32,6 +32,9 @@ import { getMinGrantedSkillRank, parseV1Character } from "./persistence";
  * comment saying why. Paths are dot-separated and removed from the snapshot
  * before comparing. Empty while the old code is the reference.
  */
+// Snapshot updated once on purpose: the v1 `hasHelperNote` flag left the
+// ability model (a non-empty note is shown; v2 has no flag). Only those lines
+// changed; Dalinar's note "5" is still there.
 // New field (Zandalari Loa pick); none of these saves has one, so it is {}.
 const RACE_CHOICES = "character.raceCreationChoices";
 // New v2 save fields (#35 save migrator): explicit modifiers and custom skill
