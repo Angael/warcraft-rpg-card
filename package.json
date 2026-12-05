@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@10.33.2",
   "scripts": {
-    "dev": "pnpm --filter @wrpg/web dev",
+    "dev": "pnpm --parallel --filter @wrpg/web --filter @wrpg/api run dev",
     "dev:api": "pnpm --filter @wrpg/api dev",
     "build": "pnpm --filter @wrpg/web build",
     "preview": "pnpm --filter @wrpg/web preview",
