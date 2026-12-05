@@ -8,6 +8,7 @@
 import { analytics } from "@/analytics";
 import { useResetCharacter } from "@/components/shell/ResetCharacterModal";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import {
   type CharacterMeta,
@@ -31,9 +32,16 @@ import {
   Stack,
   Text,
 } from "@/ui";
-import { Cloud, LogIn, Plus, Upload, UserRound } from "lucide-react";
+import {
+  Cloud,
+  LogIn,
+  Plus,
+  ShieldCheck,
+  Upload,
+  UserRound,
+} from "lucide-react";
 import { type ChangeEvent, type ReactNode, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { CharacterCard } from "./CharacterCard";
 import classes from "./CharacterRoster.module.css";
 import { peekCharacterName, readTextFile } from "./characterFile";
@@ -74,6 +82,8 @@ export function CharacterRoster() {
   const lastFetchedUserId = useCloudCharacterListStore(
     (state) => state.lastFetchedUserId,
   );
+  // Admin has another player's character open: it isn't one of "your" characters (OwnerBanner says whose).
+  const isForeign = useCharacterOwnerStore((state) => state.owner !== null);
 
   const [error, setError] = useState<string | null>(null);
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
@@ -93,9 +103,11 @@ export function CharacterRoster() {
   const isLoggedIn = Boolean(user);
   const currentSlug = nameToSlug(character.name || "unnamed");
   const currentInCloud =
-    isLoggedIn && cloudChars.some((meta) => meta.slug === currentSlug);
+    isForeign ||
+    (isLoggedIn && cloudChars.some((meta) => meta.slug === currentSlug));
   const currentMeta = cloudChars.find((meta) => meta.slug === currentSlug);
-  const others = character.isCreated
+  const showCurrent = character.isCreated && !isForeign;
+  const others = showCurrent
     ? cloudChars.filter((meta) => meta.slug !== currentSlug)
     : cloudChars;
   const isBusy = loadingSlug !== null;
@@ -180,7 +192,7 @@ export function CharacterRoster() {
     setDeleteConfirm(null);
   };
 
-  const hasAny = character.isCreated || others.length > 0;
+  const hasAny = showCurrent || others.length > 0;
   // One settled state instead of empty → cloud loader → list: hold a skeleton until auth resolves and,
   // when signed in, the first cloud listing for this user has landed.
   const isResolving =
@@ -192,14 +204,21 @@ export function CharacterRoster() {
         <h2 id="roster-title" className={classes.title}>
           Twoje postacie
         </h2>
-        <Button
-          variant="default"
-          size="compact-md"
-          leftSection={<Upload size={14} />}
-          onClick={() => importInputRef.current?.click()}
-        >
-          Import
-        </Button>
+        <Group gap="xs">
+          {user?.isAdmin ? (
+            <Link to="/admin" className={classes.adminLink}>
+              <ShieldCheck size={14} /> Panel admina
+            </Link>
+          ) : null}
+          <Button
+            variant="default"
+            size="compact-md"
+            leftSection={<Upload size={14} />}
+            onClick={() => importInputRef.current?.click()}
+          >
+            Import
+          </Button>
+        </Group>
       </header>
 
       {isResolving ? (
@@ -209,7 +228,7 @@ export function CharacterRoster() {
         </div>
       ) : hasAny ? (
         <div className={`${classes.grid} ${classes.reveal}`}>
-          {character.isCreated ? (
+          {showCurrent ? (
             <CharacterCard
               name={character.name}
               raceId={character.raceId}

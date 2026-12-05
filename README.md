@@ -18,10 +18,15 @@ Web app for creating and managing Warcraft RPG characters (Polish UI).
 
 ## Run
 
+Install Bun for the API. Copy `apps/api/.env.example` to `apps/api/.env` and set `GOOGLE_CLIENT_ID`.
+For Google sign-in, register `http://localhost:5173/api/auth/google/callback` as an authorized redirect URI for that client.
+
 ```bash
 pnpm install
 pnpm dev
 ```
+
+`pnpm dev` starts Vite and the API together. Open `http://localhost:5173`.
 
 ## Storybook
 

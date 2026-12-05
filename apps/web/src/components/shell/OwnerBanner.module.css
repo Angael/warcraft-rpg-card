@@ -1,0 +1,27 @@
+.banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--tone-warning) 55%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone-warning) 14%, transparent);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.icon {
+  flex: none;
+  color: var(--tone-warning);
+}
+
+.text {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.email {
+  color: var(--text-secondary);
+}
