@@ -1,14 +1,16 @@
 /**
  * Why: the class tab's small pieces for a handbook path option or talent: its effect chips (from
- * HANDBOOK_GRANTS, see ./grantSummary.ts), an ability name with its card text on hover, and the
- * starting-bonus stat label.
+ * HANDBOOK_GRANTS, see ./grantSummary.ts), an ability name with its wiki preview on hover (the same
+ * EntryPreview the wiki's link hovers show, never a second hand-made card), and the starting-bonus
+ * stat label.
  * Use in: the class tab (path level cards, talent cards, pick dialog, starting bonuses).
  * Keep out: picking state and rules.
  */
-import { renderDamageTags } from "@/components/abilities/DamageTagText";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
 import { Badge, Chip, ChipGroup, Text, Tooltip } from "@/ui";
+import { EntryPreview } from "@/wiki/components/Entry";
+import { getEntry } from "@/wiki/lib/wikiIndex";
 import { grantSummaries } from "./grantSummary";
 
 export const statLabel = (stat: string, bonus: number): string => {
@@ -32,7 +34,7 @@ export const ActivationBadge = ({ entryId }: { entryId: string }) => {
   );
 };
 
-/** An ability's card text in a tooltip around `children`. */
+/** An ability's wiki preview (same card as a wiki link hover) in a tooltip around `children`. */
 const AbilityTooltip = ({
   abilityId,
   name,
@@ -42,19 +44,13 @@ const AbilityTooltip = ({
   name: string;
   children: React.ReactElement;
 }) => {
-  const ability = handbookAbility(abilityId);
-  return (
-    <Tooltip
-      size="md"
-      kicker="Zdolność"
-      title={ability?.name ?? name}
-      aside={ability ? <ActivationBadge entryId={abilityId} /> : undefined}
-      label={
-        ability?.description
-          ? renderDamageTags(ability.description)
-          : "Brak opisu."
-      }
-    >
+  const entry = getEntry(abilityId);
+  return entry ? (
+    <Tooltip size="lg" maxHeight={520} content={<EntryPreview entry={entry} />}>
+      {children}
+    </Tooltip>
+  ) : (
+    <Tooltip size="md" kicker="Zdolność" title={name} label="Brak opisu.">
       {children}
     </Tooltip>
   );
