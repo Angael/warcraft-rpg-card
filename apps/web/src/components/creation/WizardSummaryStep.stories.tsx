@@ -1,6 +1,6 @@
 import {
   createCharacterFromWizardInput,
-  createInitialBaseCharacteristics,
+  recommendedCharacteristics,
 } from "@/domain/character/creation";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
@@ -12,7 +12,7 @@ const preview = createCharacterFromWizardInput({
   originId: "origin:ludzie:krolestwo_stormwind",
   classId: "class:wojownik",
   pathId: "classPath:wojownik:gladiator",
-  baseCharacteristics: createInitialBaseCharacteristics(true),
+  baseCharacteristics: recommendedCharacteristics(""),
   grantChoices: { "class:wojownik/characteristic": "sta" },
   size: "Średni",
 });

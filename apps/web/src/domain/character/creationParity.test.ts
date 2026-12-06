@@ -12,7 +12,6 @@ import zhaara from "./__fixtures__/v1-saves/zhaara.json";
 import {
   type CreateCharacterFromWizardInput,
   createCharacterFromWizardInput,
-  createInitialBaseCharacteristics,
 } from "./creation";
 import { defaultClassChoices } from "./creationOptions";
 import { ZANDALARI_LOA_CHOICE_KEY } from "./zandalariLoaIds";
@@ -51,7 +50,17 @@ const create = (pick: CreationPick) =>
   createCharacterFromWizardInput({
     ...pick,
     characterName: "Bohater",
-    baseCharacteristics: createInitialBaseCharacteristics(true),
+    baseCharacteristics: {
+      WS: 14,
+      BS: 16,
+      STR: 18,
+      AGY: 18,
+      STA: 20,
+      INT: 20,
+      SPT: 22,
+      PER: 22,
+      CHA: 24,
+    },
     size: "Średni",
   });
 

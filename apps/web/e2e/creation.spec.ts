@@ -73,16 +73,29 @@ for (const character of characters) {
       .click();
     await next.click();
 
-    // Dev builds pre-fill the characteristic pool; the production build (CI) doesn't.
-    const pool = [14, 16, 18, 18, 20, 20, 22, 22, 24];
-    const characteristics = page.getByRole("combobox");
-    await expect(characteristics).toHaveCount(pool.length);
-    for (const [index, value] of pool.entries()) {
-      const select = characteristics.nth(index);
-      if ((await select.inputValue()) === "") {
-        await select.selectOption(String(value));
-      }
-    }
+    // The class's recommended split is there from the start; dragging swaps two values.
+    const value = (stat: string) =>
+      page.getByRole("button", { name: new RegExp(`^${stat} \\(`) });
+    await expect(value("WS")).toHaveText("24");
+    await expect(value("BS")).toHaveText("14");
+    await expect(page.getByRole("combobox")).toHaveCount(0);
+    const from = await value("WS").boundingBox();
+    const to = await value("BS").boundingBox();
+    if (!from || !to) throw new Error("Characteristic values not visible");
+    await page.mouse.move(from.x + 20, from.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(to.x + 20, to.y + 20, { steps: 5 });
+    await page.mouse.up();
+    await expect(value("WS")).toHaveText("14");
+    await expect(value("BS")).toHaveText("24");
+    // Two clicks (or taps) swap as well.
+    await value("WS").click();
+    await value("STR").click();
+    await expect(value("STR")).toHaveText("14");
+    await page.getByRole("button", { name: /^Przywróć zalecane/ }).click();
+    await expect(value("WS")).toHaveText("24");
+    await value("WS").click();
+    await value("BS").click();
     await next.click();
     const summary = page.getByRole("main");
     await summary
@@ -112,6 +125,7 @@ for (const character of characters) {
           name: "Postać testowa",
           schemaVersion: 7,
           grantChoices: character.choices,
+          characteristics: { WS: { base: 14 }, BS: { base: 24 } },
         },
       });
   });

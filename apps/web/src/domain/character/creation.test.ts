@@ -1,63 +1,40 @@
+import { CLASS_CHARACTERISTIC_PRIORITY } from "@/data/recommendedCharacteristics";
 import {
   CLASS_STARTER_KITS,
   getInitialStarterKitSelections,
   resolveStarterKitItems,
 } from "@/data/starterKits";
 import { progressionOf } from "@/domain/engine/progression";
+import { CHARACTERISTICS } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 import {
   BASE_CHARACTERISTIC_POOL,
-  buildValueCountMap,
   createCharacterFromWizardInput,
-  createInitialBaseCharacteristics,
-  getBaseValueOptions,
+  recommendedCharacteristics,
   statLabel,
+  swapCharacteristics,
 } from "./creation";
 import { classOptions } from "./creationOptions";
 
 describe("character creation helpers", () => {
-  it("creates dev-mode base characteristics from the default pool", () => {
-    const initial = createInitialBaseCharacteristics(true);
-    expect(Object.values(initial)).toEqual(BASE_CHARACTERISTIC_POOL);
+  it("splits exactly the handbook pool for every class", () => {
+    for (const { id } of classOptions()) {
+      expect(CLASS_CHARACTERISTIC_PRIORITY).toHaveProperty([id]);
+      const values = recommendedCharacteristics(id);
+      expect(Object.keys(values).sort()).toEqual([...CHARACTERISTICS].sort());
+      expect(Object.values(values).sort((a, b) => a - b)).toEqual([
+        ...BASE_CHARACTERISTIC_POOL,
+      ]);
+    }
   });
 
-  it("builds available base value options respecting assigned duplicates", () => {
-    const baseCharacteristics = createInitialBaseCharacteristics(false);
-    baseCharacteristics.WS = 18;
-    baseCharacteristics.BS = 18;
-
-    const poolCounts = buildValueCountMap(BASE_CHARACTERISTIC_POOL);
-    const assignedCounts = buildValueCountMap(
-      Object.values(baseCharacteristics),
-    );
-    const options = getBaseValueOptions(
-      "STR",
-      baseCharacteristics,
-      poolCounts,
-      assignedCounts,
-    );
-
-    expect(options.some((option) => option.value === "18")).toBe(false);
-    expect(options.some((option) => option.value === "20")).toBe(true);
-  });
-
-  it("keeps current value selectable even if the pool is otherwise exhausted", () => {
-    const baseCharacteristics = createInitialBaseCharacteristics(false);
-    baseCharacteristics.WS = 18;
-    baseCharacteristics.BS = 18;
-
-    const poolCounts = buildValueCountMap(BASE_CHARACTERISTIC_POOL);
-    const assignedCounts = buildValueCountMap(
-      Object.values(baseCharacteristics),
-    );
-    const options = getBaseValueOptions(
-      "WS",
-      baseCharacteristics,
-      poolCounts,
-      assignedCounts,
-    );
-
-    expect(options.some((option) => option.value === "18")).toBe(true);
+  it("swaps two characteristics and leaves the rest", () => {
+    const values = recommendedCharacteristics("class:wojownik");
+    expect(swapCharacteristics(values, "WS", "BS")).toEqual({
+      ...values,
+      WS: 14,
+      BS: 24,
+    });
   });
 
   it("formats stat labels consistently", () => {
@@ -75,7 +52,7 @@ describe("character creation helpers", () => {
       originId,
       classId,
       pathId,
-      baseCharacteristics: createInitialBaseCharacteristics(true),
+      baseCharacteristics: recommendedCharacteristics(""),
       grantChoices: { "class:wojownik/characteristic": "sta" },
       size: "Średni",
       starterKit: null,
@@ -115,7 +92,7 @@ describe("character creation helpers", () => {
       originId,
       classId,
       pathId,
-      baseCharacteristics: createInitialBaseCharacteristics(true),
+      baseCharacteristics: recommendedCharacteristics(""),
       grantChoices: {
         "class:paladyn/characteristic": "sta",
         "class:paladyn/starter_ability": "cios_krzyzowca",
@@ -147,7 +124,7 @@ describe("character creation helpers", () => {
       originId,
       classId,
       pathId: "",
-      baseCharacteristics: createInitialBaseCharacteristics(true),
+      baseCharacteristics: recommendedCharacteristics(""),
       grantChoices: { "class:wojownik/characteristic": "sta" },
       size: "Średni",
       starterKit: kit,
