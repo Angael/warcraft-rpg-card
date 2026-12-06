@@ -1,17 +1,15 @@
 /**
  * Why: in-memory handbook index (by id, children, kind, name) plus display helpers (titles, context lines,
  * breadcrumbs, back-references) shared by every wiki view.
- * Use in: wiki pages, quick find, linkify; data loading lives in loadHandbook.ts.
+ * Use in: wiki pages, quick find and linkify with either manifest rows or full entries.
  * Keep out: data imports (keeps this testable) and rules logic.
  */
-import type {
-  ClassEntry,
-  EntryKind,
-  HandbookEntry,
-  HandbookImage,
-} from "@wrpg/handbook";
+import type { EntryKind, HandbookEntry, HandbookImage } from "@wrpg/handbook";
 
-import { RETIRED_ENTRY_IDS } from "@wrpg/handbook/wikiManifest";
+import {
+  RETIRED_ENTRY_IDS,
+  type WikiSummary,
+} from "@wrpg/handbook/wikiManifest";
 import {
   buildBackrefs,
   buildEntryLookups,
@@ -37,15 +35,19 @@ export interface HandbookIndex {
   aliases: Map<string, string[]>;
 }
 
+/** Shared display fields for loaded entries and manifest rows. */
+export type WikiEntry = HandbookEntry | WikiSummary;
+type EntryById = { byId: ReadonlyMap<string, WikiEntry> };
+
 /** A class's crest and the class it belongs to. */
 export interface ClassEmblem {
   image: HandbookImage;
-  cls: ClassEntry;
+  cls: WikiEntry;
 }
 
 /** The crest of a class, by class id (undefined for ids without a class entry or crest). */
 export function classEmblem(
-  hb: HandbookIndex,
+  hb: EntryById,
   classId: string | undefined,
 ): ClassEmblem | undefined {
   const cls = classId ? hb.byId.get(classId) : undefined;
@@ -59,11 +61,16 @@ export function classEmblem(
  * chapter. Schools with art of their own (advanced books, e.g. Księga Tarczownika) keep theirs: undefined.
  */
 export function schoolEmblem(
-  hb: HandbookIndex,
-  e: HandbookEntry,
+  hb: EntryById,
+  e: WikiEntry,
 ): ClassEmblem | undefined {
-  if (e.kind !== "abilitySchool" || e.images?.length) return undefined;
+  if (e.kind !== "abilitySchool" || firstImage(e)) return undefined;
   return classEmblem(hb, e.classId);
+}
+
+/** First illustration, available on both full entries and summary rows. */
+export function firstImage(entry: WikiEntry): HandbookImage | undefined {
+  return "file" in entry ? entry.image : entry.images?.[0];
 }
 
 export function buildIndex(
@@ -81,11 +88,11 @@ export function buildIndex(
 }
 
 /** Ancestors from root to the direct parent. */
-export function breadcrumb(
-  index: HandbookIndex,
-  entry: HandbookEntry,
-): HandbookEntry[] {
-  const out: HandbookEntry[] = [];
+export function breadcrumb<Entry extends WikiEntry>(
+  index: { byId: ReadonlyMap<string, Entry> },
+  entry: WikiEntry,
+): Entry[] {
+  const out: Entry[] = [];
   const seen = new Set<string>();
   let cur = entry.parentId ? index.byId.get(entry.parentId) : undefined;
   while (cur && !seen.has(cur.id)) {
@@ -101,13 +108,13 @@ export function breadcrumb(
  * (kind "Słowa kluczowe" → section "Słowa kluczowe"), only the more specific one stays. `showKind` is false
  * when the first ancestor repeats the kind label.
  */
-export function crumbTrail(
-  index: HandbookIndex,
-  entry: HandbookEntry,
+export function crumbTrail<Entry extends WikiEntry>(
+  index: { byId: ReadonlyMap<string, Entry> },
+  entry: WikiEntry,
   kindLabel: string,
-): { showKind: boolean; ancestors: HandbookEntry[] } {
+): { showKind: boolean; ancestors: Entry[] } {
   const ancestors = breadcrumb(index, entry);
-  const label = (e: HandbookEntry) => normalizeName(entryTitle(index, e));
+  const label = (e: WikiEntry) => normalizeName(entryTitle(index, e));
   const kept = ancestors.filter(
     (a, i) =>
       i === ancestors.length - 1 || label(a) !== label(ancestors[i + 1]!),
@@ -117,7 +124,7 @@ export function crumbTrail(
 }
 
 /** Raw `group` sub-heading of an entry (keywords, creatures), if any. */
-export function groupOf(e: HandbookEntry): string | undefined {
+export function groupOf(e: WikiEntry): string | undefined {
   return "group" in e && e.group ? e.group : undefined;
 }
 
@@ -151,7 +158,7 @@ const ROMAN = ["", "I", "II", "III", "IV", "V"];
 export const roman = (n: number) => ROMAN[n] ?? String(n);
 
 /** Display title: container entries get their parent's name ("Rycerz · Poziom 1"). */
-export function entryTitle(index: HandbookIndex, e: HandbookEntry): string {
+export function entryTitle(index: EntryById, e: WikiEntry): string {
   if (e.kind === "pathLevel" || e.kind === "talentTier") {
     const p = e.parentId ? index.byId.get(e.parentId) : undefined;
     const label =
@@ -166,8 +173,8 @@ export function entryTitle(index: HandbookIndex, e: HandbookEntry): string {
  * `omit`: titles already shown elsewhere (e.g. the breadcrumb), dropped from the line.
  */
 export function entryContext(
-  index: HandbookIndex,
-  e: HandbookEntry,
+  index: EntryById,
+  e: WikiEntry,
   omit: readonly string[] = [],
 ): string | undefined {
   const get = (id?: string) => (id ? index.byId.get(id) : undefined);
@@ -232,7 +239,7 @@ export function pageLabel(e: Pick<HandbookEntry, "page" | "pageEnd">): string {
 
 /** Children counted per kind in first-seen order (tables excluded: they render inline). */
 export function childCounts(
-  index: HandbookIndex,
+  index: { children: ReadonlyMap<string, readonly WikiEntry[]> },
   id: string,
 ): Array<[EntryKind, number]> {
   const counts = new Map<EntryKind, number>();

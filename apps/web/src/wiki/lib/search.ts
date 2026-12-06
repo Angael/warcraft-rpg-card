@@ -1,4 +1,3 @@
-import { splitWords, typoMatch } from "@/lib/fuzzy";
 /**
  * Why: in-house handbook search: Polish diacritics-insensitive, token AND matching, ranked by where tokens hit
  * (exact name > name prefix > word prefix > name substring > body text and ability school stats).
@@ -10,12 +9,13 @@ import { splitWords, typoMatch } from "@/lib/fuzzy";
  * Use in: quick find dialog, wiki kind filter.
  * Keep out: React and data loading.
  */
+import { splitWords, typoMatch } from "@/lib/fuzzy";
 import type { EntryKind, HandbookEntry } from "@wrpg/handbook";
 import { wikiDuplicateKey, wikiSearchText } from "@wrpg/handbook/wikiManifest";
-import { normalizeName } from "./handbook";
+import { type WikiEntry, normalizeName } from "./handbook";
 
-export interface SearchDoc {
-  entry: HandbookEntry;
+export interface SearchDoc<Entry extends WikiEntry = HandbookEntry> {
+  entry: Entry;
   name: string;
   words: string[];
   /** Normalized hidden synonyms (whole phrases) and their words. */
@@ -24,11 +24,11 @@ export interface SearchDoc {
   text: string;
 }
 
-export interface SearchHit {
-  entry: HandbookEntry;
+export interface SearchHit<Entry extends WikiEntry = HandbookEntry> {
+  entry: Entry;
   score: number;
   /** Other entries with the same text (shared race abilities / path options) collapsed into this hit. */
-  dupes?: HandbookEntry[];
+  dupes?: Entry[];
 }
 
 /** Same folding as names: lowercase, ł→l, strip combining marks. */
@@ -52,10 +52,10 @@ const KIND_BOOST: Partial<Record<EntryKind, number>> = {
   talentTier: -6,
 };
 
-function creatureChild(e: HandbookEntry): boolean {
+function creatureChild(e: WikiEntry): boolean {
   return e.kind === "ability" && !!e.parentId?.startsWith("creature:");
 }
-export function isCreatureFragment(e: HandbookEntry): boolean {
+export function isCreatureFragment(e: WikiEntry): boolean {
   return creatureChild(e) && /^[^:]{1,40}:\s*\S/.test(e.name);
 }
 
@@ -69,31 +69,34 @@ export function isGenericName(name: string): boolean {
 /** Extra aliases per entry id (search-aliases.json), merged with `entry.aliases`. */
 export type AliasMap = ReadonlyMap<string, readonly string[]>;
 
-export function buildSearchDocs(
-  entries: HandbookEntry[],
+export function buildSearchDocs<Entry extends WikiEntry>(
+  entries: Entry[],
   extraAliases?: AliasMap,
-): SearchDoc[] {
+  textByPosition?: readonly string[],
+): SearchDoc<Entry>[] {
   // Creature stat-block fragments ("Szansa na Blok: 20%") are shown on the creature page, not as hits.
-  return entries
-    .filter((e) => !isCreatureFragment(e))
-    .map((entry) => {
-      const name = normalize(entry.name);
-      const aliases = [
-        ...new Set(
-          [...(entry.aliases ?? []), ...(extraAliases?.get(entry.id) ?? [])]
-            .map(normalize)
-            .filter(Boolean),
-        ),
-      ];
-      return {
+  return entries.flatMap((entry, i) => {
+    if (isCreatureFragment(entry)) return [];
+    const name = normalize(entry.name);
+    const aliases = [
+      ...new Set(
+        [...(entry.aliases ?? []), ...(extraAliases?.get(entry.id) ?? [])]
+          .map(normalize)
+          .filter(Boolean),
+      ),
+    ];
+    return [
+      {
         entry,
         name,
         words: splitWords(name),
         aliases,
         aliasWords: [...new Set(aliases.flatMap(splitWords))],
-        text: wikiSearchText(entry),
-      };
-    });
+        text:
+          "file" in entry ? (textByPosition?.[i] ?? "") : wikiSearchText(entry),
+      },
+    ];
+  });
 }
 
 /** "ko" → "kula ognia": the token spells the initials of consecutive name words. */
@@ -104,7 +107,7 @@ function initialsOf(words: string[], token: string): boolean {
   return false;
 }
 
-function scoreToken(doc: SearchDoc, token: string): number {
+function scoreToken(doc: SearchDoc<WikiEntry>, token: string): number {
   if (doc.name === token) return 100;
   if (doc.name.startsWith(token)) return 60;
   if (doc.words.some((w) => w.startsWith(token))) return 40;
@@ -123,16 +126,16 @@ export interface SearchOptions {
   kinds?: EntryKind[];
 }
 
-export function search(
-  docs: SearchDoc[],
+export function search<Entry extends WikiEntry>(
+  docs: SearchDoc<Entry>[],
   query: string,
   opts: SearchOptions = {},
-): SearchHit[] {
+): SearchHit<Entry>[] {
   const q = normalize(query);
   if (!q) return [];
   const tokens = q.split(/\s+/).filter(Boolean);
   const kinds = opts.kinds ? new Set(opts.kinds) : undefined;
-  const hits: SearchHit[] = [];
+  const hits: SearchHit<Entry>[] = [];
   for (const doc of docs) {
     if (kinds && !kinds.has(doc.entry.kind)) continue;
     let score = 0;
@@ -166,10 +169,13 @@ export function search(
   const pool = content.length ? content : hits;
   // Identical name + text (e.g. the same "+2 STR" option on many paths) → keep the best one.
   // Same text (long enough to be meaningful) or same name+text → one hit listing the other contexts.
-  const seen = new Map<string, SearchHit>();
-  const out: SearchHit[] = [];
+  const seen = new Map<string, SearchHit<Entry>>();
+  const out: SearchHit<Entry>[] = [];
   for (const h of pool) {
-    const key = wikiDuplicateKey(h.entry, wikiSearchText(h.entry));
+    const key =
+      "file" in h.entry
+        ? (h.entry.duplicateGroup ?? h.entry.id)
+        : wikiDuplicateKey(h.entry, wikiSearchText(h.entry));
     const first = seen.get(key);
     if (first) {
       first.dupes = [...(first.dupes ?? []), h.entry];

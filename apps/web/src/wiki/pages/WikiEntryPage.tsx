@@ -1,10 +1,3 @@
-import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { useMediaQuery } from "@/lib/useMediaQuery";
-import { ActionCard, Badge, Card, Chip, ChipGroup, Title } from "@/ui";
-import type { HandbookEntry } from "@wrpg/handbook";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
-import { type ReactNode, useEffect, useMemo } from "react";
-import { Link, Navigate, useLocation, useParams } from "react-router";
 /**
  * Why: single handbook entry page. Layout: a centered container with a header (breadcrumb, kind icon, title,
  * context) over a main column (text card, structured children, refs, prev/next) and an adjacent right column
@@ -19,6 +12,14 @@ import { Link, Navigate, useLocation, useParams } from "react-router";
  * Use in: WikiRoutes (`/wiki/wpis/:entryId`); EntryPane in WikiFinderPage.
  * Keep out: generic entry renderers (components/Entry) and data loading.
  */
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
+import { useMediaQuery } from "@/lib/useMediaQuery";
+import { ActionCard, Badge, Card, Chip, ChipGroup, Title } from "@/ui";
+import type { HandbookEntry } from "@wrpg/handbook";
+import type { WikiSummary } from "@wrpg/handbook/wikiManifest";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { type ReactNode, useEffect, useMemo } from "react";
+import { Link, Navigate, useLocation, useParams } from "react-router";
 import { AREA_SHAPE_IDS, AreaShapeViz } from "../components/AreaShapeViz";
 import {
   ChildTables,
@@ -46,8 +47,10 @@ import {
   EntryPortrait,
   portraitImage,
 } from "../components/EntryIllustrations";
+import { EntryPending, LoadedEntries } from "../components/EntryLoading";
 import { KindIcon, kindGroup } from "../components/KindMarker";
 import { alchemyKey, entryImage, parseIngredient } from "../lib/alchemyImages";
+import { useEntry } from "../lib/contentFiles";
 import { entryMetaLine, snippet } from "../lib/entryMeta";
 import {
   abilityMeta,
@@ -57,8 +60,6 @@ import {
   tableNotes,
 } from "../lib/entryText";
 import {
-  type HandbookIndex,
-  backrefs,
   childCounts,
   crumbTrail,
   entryContext,
@@ -76,9 +77,9 @@ import {
   kindHref,
   plural,
 } from "../lib/kinds";
-import { useHandbook } from "../lib/loadHandbook";
+import { type ManifestIndex, useManifest } from "../lib/manifest";
 import { recordRecentEntry } from "../lib/recentEntries";
-import { Crumbs, WikiLoading, WikiNotFound } from "./WikiShared";
+import { Crumbs } from "./WikiShared";
 import { FINDER_MIN_WIDTH, KIND_FINDERS, finderHref } from "./kindFinders";
 import s from "./wiki.module.css";
 
@@ -92,10 +93,10 @@ function EntryCard({
   full?: boolean;
   maxChars?: number;
 }) {
-  const hb = useHandbook();
+  const hb = useManifest();
   const fields = entry.kind === "item" ? undefined : fieldsOf(entry);
   const quest = questOf(entry);
-  const refs = (entry.refs ?? []).filter((r) => hb?.byId.has(r));
+  const refs = (entry.refs ?? []).filter((r) => hb.byId.has(r));
   return (
     <div
       className={s.childCard}
@@ -141,7 +142,7 @@ function EntryCard({
 function OriginCard({
   hb,
   origin,
-}: { hb: HandbookIndex; origin: HandbookEntry }) {
+}: { hb: ManifestIndex; origin: HandbookEntry }) {
   const fields = fieldsOf(origin);
   const abilities = (hb.children.get(origin.id) ?? []).filter(
     (c) => c.kind !== "table",
@@ -191,7 +192,7 @@ function IdentityRow({
   teaser,
   extra,
 }: {
-  entry: HandbookEntry;
+  entry: WikiSummary;
   title: string;
   meta: ReactNode[];
   teaser?: string;
@@ -230,15 +231,12 @@ function IdentityRow({
   );
 }
 
-const levelsOf = (hb: HandbookIndex, id: string) =>
+const levelsOf = (hb: ManifestIndex, id: string) =>
   (hb.children.get(id) ?? [])
-    .filter(
-      (c): c is Extract<HandbookEntry, { kind: "pathLevel" }> =>
-        c.kind === "pathLevel",
-    )
-    .sort((a, b) => a.level - b.level);
+    .filter((c) => c.kind === "pathLevel")
+    .sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
 
-function PathRow({ hb, path }: { hb: HandbookIndex; path: HandbookEntry }) {
+function PathRow({ hb, path }: { hb: ManifestIndex; path: WikiSummary }) {
   const levels = levelsOf(hb, path.id);
   const options = levels.flatMap((l) => hb.children.get(l.id) ?? []);
   const tiers = (hb.children.get(path.id) ?? []).filter(
@@ -281,10 +279,7 @@ function PathRow({ hb, path }: { hb: HandbookIndex; path: HandbookEntry }) {
   );
 }
 
-function SchoolRow({
-  hb,
-  school,
-}: { hb: HandbookIndex; school: HandbookEntry }) {
+function SchoolRow({ hb, school }: { hb: ManifestIndex; school: WikiSummary }) {
   const kids = hb.children.get(school.id) ?? [];
   const abilities = kids.filter((c) => c.kind === "ability");
   const circles = [
@@ -323,7 +318,7 @@ function SchoolRow({
 function SchoolSiblings({
   hb,
   entry,
-}: { hb: HandbookIndex; entry: HandbookEntry }) {
+}: { hb: ManifestIndex; entry: HandbookEntry }) {
   if (entry.kind !== "abilitySchool" || !entry.classId) return null;
   const schools = (hb.byKind.get("abilitySchool") ?? []).filter(
     (c) => c.kind === "abilitySchool" && c.classId === entry.classId,
@@ -347,7 +342,7 @@ function SchoolSiblings({
 }
 
 /** The header portrait: the entry's lone illustration, else (class schools) its class crest. */
-function headPortrait(hb: HandbookIndex, entry: HandbookEntry) {
+function headPortrait(hb: ManifestIndex, entry: HandbookEntry) {
   const own = portraitImage(entry.images);
   if (own) return { image: own, name: entryTitle(hb, entry) };
   const emblem = schoolEmblem(hb, entry);
@@ -356,7 +351,7 @@ function headPortrait(hb: HandbookIndex, entry: HandbookEntry) {
     : undefined;
 }
 
-function TierRow({ hb, tier }: { hb: HandbookIndex; tier: HandbookEntry }) {
+function TierRow({ hb, tier }: { hb: ManifestIndex; tier: WikiSummary }) {
   const talents = hb.children.get(tier.id) ?? [];
   const level = tier.kind === "talentTier" ? tier.level : 0;
   return (
@@ -374,48 +369,75 @@ function TierRow({ hb, tier }: { hb: HandbookIndex; tier: HandbookEntry }) {
   );
 }
 
-function PathLevels({ hb, path }: { hb: HandbookIndex; path: HandbookEntry }) {
-  const levels = (hb.children.get(path.id) ?? [])
-    .filter(
-      (c): c is Extract<HandbookEntry, { kind: "pathLevel" }> =>
-        c.kind === "pathLevel",
-    )
-    .sort((a, b) => a.level - b.level);
+function PathLevels({ hb, path }: { hb: ManifestIndex; path: HandbookEntry }) {
+  const levels = levelsOf(hb, path.id);
+  const ids = levels.flatMap((level) => [
+    level.id,
+    ...(hb.children.get(level.id) ?? []).map((option) => option.id),
+  ]);
   return (
     <section className={s.children}>
       <h2>Poziomy ścieżki</h2>
-      {levels.map((lvl) => (
-        <section key={lvl.id} className={s.level} id={`poziom-${lvl.level}`}>
-          <header className={s.levelHead}>
-            <span className={s.levelNum}>{lvl.level}</span>
-            <h3>{lvl.name}</h3>
-            {lvl.choose ? (
-              <Badge uppercase={false} size="sm" tone="accent" variant="filled">
-                Wybierz {lvl.choose}
-              </Badge>
-            ) : (
-              <Badge uppercase={false} size="sm" variant="light" tone="success">
-                Otrzymujesz
-              </Badge>
-            )}
-            <span className={s.grow} />
-            <PageRef entry={lvl} />
-          </header>
-          {lvl.text ? (
-            <RichText
-              text={lvl.text}
-              refs={lvl.refs}
-              selfId={lvl.id}
-              className={s.levelText}
-            />
-          ) : null}
-          <div className={s.childGrid}>
-            {(hb.children.get(lvl.id) ?? []).map((o) => (
-              <EntryCard key={o.id} entry={o} full />
-            ))}
-          </div>
-        </section>
-      ))}
+      <LoadedEntries ids={ids}>
+        {(entries) => {
+          const byId = new Map(entries.map((entry) => [entry.id, entry]));
+          return levels.map((level) => {
+            const lvl = byId.get(level.id);
+            if (lvl?.kind !== "pathLevel") return null;
+            return (
+              <section
+                key={lvl.id}
+                className={s.level}
+                id={`poziom-${lvl.level}`}
+              >
+                <header className={s.levelHead}>
+                  <span className={s.levelNum}>{lvl.level}</span>
+                  <h3>{lvl.name}</h3>
+                  {lvl.choose ? (
+                    <Badge
+                      uppercase={false}
+                      size="sm"
+                      tone="accent"
+                      variant="filled"
+                    >
+                      Wybierz {lvl.choose}
+                    </Badge>
+                  ) : (
+                    <Badge
+                      uppercase={false}
+                      size="sm"
+                      variant="light"
+                      tone="success"
+                    >
+                      Otrzymujesz
+                    </Badge>
+                  )}
+                  <span className={s.grow} />
+                  <PageRef entry={lvl} />
+                </header>
+                {lvl.text ? (
+                  <RichText
+                    text={lvl.text}
+                    refs={lvl.refs}
+                    selfId={lvl.id}
+                    className={s.levelText}
+                  />
+                ) : null}
+                <div className={s.childGrid}>
+                  {(hb.children.get(lvl.id) ?? []).flatMap((option) => {
+                    const entry = byId.get(option.id);
+                    return entry ? (
+                      <EntryCard key={entry.id} entry={entry} full />
+                    ) : (
+                      []
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          });
+        }}
+      </LoadedEntries>
     </section>
   );
 }
@@ -448,7 +470,7 @@ function ChildSections({
   hb,
   entry,
 }: {
-  hb: HandbookIndex;
+  hb: ManifestIndex;
   entry: HandbookEntry;
 }) {
   const sections = useMemo(() => {
@@ -457,9 +479,9 @@ function ChildSections({
       kind: HandbookEntry["kind"];
       title: string;
       note?: string;
-      list: HandbookEntry[];
+      list: WikiSummary[];
     }> = [];
-    const byKind = new Map<HandbookEntry["kind"], HandbookEntry[]>();
+    const byKind = new Map<HandbookEntry["kind"], WikiSummary[]>();
     // Class schools point at their class by `classId`, not `parentId`: list them as children here.
     const schools =
       entry.kind === "class"
@@ -481,14 +503,14 @@ function ChildSections({
     );
     for (const kind of kinds) {
       const list = byKind.get(kind) ?? [];
-      const circles = new Map<number, HandbookEntry[]>();
+      const circles = new Map<number, WikiSummary[]>();
       for (const a of list) {
         const c = a.kind === "ability" ? (a.circle ?? 0) : 0;
         circles.set(c, [...(circles.get(c) ?? []), a]);
       }
       if (kind !== "ability") {
         // Sub-headings (`group`, e.g. keyword categories) become their own sections, in reading order.
-        const groups = new Map<string, HandbookEntry[]>();
+        const groups = new Map<string, WikiSummary[]>();
         for (const c of list) {
           const g = groupOf(c) ?? "";
           groups.set(g, [...(groups.get(g) ?? []), c]);
@@ -548,11 +570,15 @@ function ChildSections({
           </h2>
           {note ? <p className={s.sectionNote}>{note}</p> : null}
           {kind === "origin" ? (
-            <div className={s.originGrid}>
-              {list.map((c) => (
-                <OriginCard key={c.id} hb={hb} origin={c} />
-              ))}
-            </div>
+            <LoadedEntries ids={list.map((c) => c.id)}>
+              {(origins) => (
+                <div className={s.originGrid}>
+                  {origins.map((origin) => (
+                    <OriginCard key={origin.id} hb={hb} origin={origin} />
+                  ))}
+                </div>
+              )}
+            </LoadedEntries>
           ) : kind === "classPath" ? (
             <div className={s.rowList}>
               {list.map((c) => (
@@ -572,17 +598,23 @@ function ChildSections({
               ))}
             </div>
           ) : (
-            <div className={s.childGrid}>
-              {list.map((c) => (
-                <EntryCard
-                  key={c.id}
-                  entry={c}
-                  maxChars={
-                    entry.kind === "race" || entry.kind === "origin" ? 700 : 420
-                  }
-                />
-              ))}
-            </div>
+            <LoadedEntries ids={list.map((c) => c.id)}>
+              {(children) => (
+                <div className={s.childGrid}>
+                  {children.map((c) => (
+                    <EntryCard
+                      key={c.id}
+                      entry={c}
+                      maxChars={
+                        entry.kind === "race" || entry.kind === "origin"
+                          ? 700
+                          : 420
+                      }
+                    />
+                  ))}
+                </div>
+              )}
+            </LoadedEntries>
           )}
         </section>
       ))}
@@ -594,17 +626,29 @@ function ChildSections({
 function UsedInRecipes({
   hb,
   entry,
-}: { hb: HandbookIndex; entry: HandbookEntry }) {
-  const recipes = useMemo(() => {
-    const key = alchemyKey(entry.name);
-    return (hb.byKind.get("recipe") ?? []).filter(
-      (r) =>
-        r.kind === "recipe" &&
-        recipeIngredientLists(r).some((list) =>
-          list.some((i) => alchemyKey(parseIngredient(i).name) === key),
-        ),
-    );
-  }, [hb, entry]);
+}: { hb: ManifestIndex; entry: HandbookEntry }) {
+  const ids = (hb.byKind.get("recipe") ?? []).map((recipe) => recipe.id);
+  return (
+    <LoadedEntries ids={ids}>
+      {(recipes) => (
+        <RecipeBacklinks ingredient={entry.name} entries={recipes} />
+      )}
+    </LoadedEntries>
+  );
+}
+
+function RecipeBacklinks({
+  ingredient,
+  entries,
+}: { ingredient: string; entries: HandbookEntry[] }) {
+  const key = alchemyKey(ingredient);
+  const recipes = entries.filter(
+    (r) =>
+      r.kind === "recipe" &&
+      recipeIngredientLists(r).some((list) =>
+        list.some((i) => alchemyKey(parseIngredient(i).name) === key),
+      ),
+  );
   if (!recipes.length) return null;
   return (
     <section className={s.children}>
@@ -633,7 +677,7 @@ function Infobox({
   entry,
   inPane,
 }: {
-  hb: HandbookIndex;
+  hb: ManifestIndex;
   entry: HandbookEntry;
   /** The pane header already links the parent. */
   inPane?: boolean;
@@ -750,7 +794,7 @@ const REF_SIDE_LIMIT = 8;
  * Refs as kind-marked cards in the main column: table-of-contents entries (no text of their own, only refs)
  * and long ref lists (e.g. an ability unlocking a recipe table).
  */
-function RefGrid({ hb, entry }: { hb: HandbookIndex; entry: HandbookEntry }) {
+function RefGrid({ hb, entry }: { hb: ManifestIndex; entry: HandbookEntry }) {
   const refs = (entry.refs ?? []).flatMap((r) => hb.byId.get(r) ?? []);
   const toc = !hasOwnContent(entry);
   if (!refs.length || (!toc && refs.length <= REF_SIDE_LIMIT)) return null;
@@ -791,7 +835,7 @@ function SideLinks({
   entry,
   withSiblings = true,
 }: {
-  hb: HandbookIndex;
+  hb: ManifestIndex;
   entry: HandbookEntry;
   withSiblings?: boolean;
 }) {
@@ -806,7 +850,7 @@ function SideLinks({
       : (hb.byKind.get(entry.kind) ?? []).filter((x) => !x.parentId)
   ).filter((x) => x.kind === entry.kind && groupOf(x) === groupOf(entry));
   const shownSiblings = !withSiblings || siblings.length <= 1 ? [] : siblings;
-  const linkedHere = backrefs(hb, entry.id).slice(0, 60);
+  const linkedHere = (hb.backrefs.get(entry.id) ?? []).slice(0, 60);
   if (!refs.length && !shownSiblings.length && !linkedHere.length) return null;
   return (
     <div className={s.sideLinks}>
@@ -870,13 +914,13 @@ function SideLinks({
 export function WikiEntryPage() {
   const { entryId = "" } = useParams();
   const location = useLocation();
-  const hb = useHandbook();
+  const hb = useManifest();
   const wide = useMediaQuery(FINDER_MIN_WIDTH);
-  const requested = hb?.byId.get(entryId);
+  const requested = hb.byId.get(entryId);
   /** pathLevel → its path page (anchored at the level). */
-  const entry =
-    requested?.kind === "pathLevel"
-      ? (hb?.byId.get(requested.classPathId) ?? requested)
+  const summary =
+    requested?.kind === "pathLevel" && requested.classPathId
+      ? (hb.byId.get(requested.classPathId) ?? requested)
       : requested;
   const anchor =
     requested?.kind === "pathLevel"
@@ -884,40 +928,60 @@ export function WikiEntryPage() {
       : location.hash
         ? decodeURIComponent(location.hash.slice(1))
         : "";
-  const toFinder = wide && entry && KIND_FINDERS[entry.kind];
-  useDocumentTitle(entry?.name ?? "Podręcznik", !toFinder);
+  const toFinder = wide && summary && KIND_FINDERS[summary.kind];
+  useDocumentTitle(summary?.name ?? "Podręcznik", !toFinder);
+
+  if (toFinder)
+    return (
+      <Navigate replace to={finderHref(summary.kind, summary.id, anchor)} />
+    );
+
+  return (
+    <StandaloneEntry id={summary?.id ?? entryId} anchor={anchor} hb={hb} />
+  );
+}
+
+function StandaloneEntry({
+  id,
+  anchor,
+  hb,
+}: { id: string; anchor: string; hb: ManifestIndex }) {
+  const result = useEntry(id);
+  const entry = result.status === "ready" ? result.entry : undefined;
 
   useEffect(() => {
-    if (!entry || toFinder) return;
+    if (!entry) return;
     recordRecentEntry({ id: entry.id, name: entry.name, kind: entry.kind });
-    if (!anchor) {
-      window.scrollTo({ top: 0 });
-      return;
-    }
-    const frame = requestAnimationFrame(() => {
-      const el = document.getElementById(anchor);
-      if (!el) return;
-      el.scrollIntoView({ block: "start" });
-      el.classList.add(s.flash);
-      window.setTimeout(() => el.classList.remove(s.flash), 1600);
-    });
+    const frame = requestAnimationFrame(() => scrollToEntry(anchor));
     return () => cancelAnimationFrame(frame);
-  }, [entry, anchor, toFinder]);
+  }, [entry, anchor]);
 
-  const siblings = useMemo(() => {
-    if (!hb || !entry) return {};
-    const list = entry.parentId
-      ? (hb.children.get(entry.parentId) ?? [])
-      : (hb.byKind.get(entry.kind) ?? []);
-    const i = list.findIndex((x) => x.id === entry.id);
-    return { prev: list[i - 1], next: list[i + 1] };
-  }, [hb, entry]);
+  if (result.status !== "ready")
+    return <EntryPending id={id} result={result} />;
 
-  if (!hb) return <WikiLoading />;
-  if (!entry) return <WikiNotFound what={entryId} />;
-  if (toFinder)
-    return <Navigate replace to={finderHref(entry.kind, entry.id, anchor)} />;
+  return <EntryArticle hb={hb} entry={result.entry} />;
+}
 
+function scrollToEntry(anchor: string, inPane = false) {
+  const el = anchor ? document.getElementById(anchor) : null;
+  if (el) {
+    el.scrollIntoView({ block: "start" });
+    el.classList.add(s.flash);
+    window.setTimeout(() => el.classList.remove(s.flash), 1600);
+  } else if (inPane ? window.scrollY > 0 : !anchor) {
+    window.scrollTo({ top: 0 });
+  }
+}
+
+function EntryArticle({
+  hb,
+  entry,
+}: { hb: ManifestIndex; entry: HandbookEntry }) {
+  const list = entry.parentId
+    ? (hb.children.get(entry.parentId) ?? [])
+    : (hb.byKind.get(entry.kind) ?? []);
+  const i = list.findIndex((x) => x.id === entry.id);
+  const siblings = { prev: list[i - 1], next: list[i + 1] };
   const crumbs = crumbTrail(hb, entry, KIND_LABELS[entry.kind]);
   // Eyebrow repeats nothing the breadcrumb already says.
   const context = entryContext(
@@ -1091,11 +1155,25 @@ export function WikiEntryPage() {
  * The entry as the detail pane of a kind finder: header, facts, text, children and refs in one column.
  * No "W tej sekcji" or prev/next: the finder list beside it already is that.
  */
-export function EntryPane({
+export function EntryPane({ id, anchor }: { id: string; anchor: string }) {
+  const hb = useManifest();
+  const result = useEntry(id);
+  const entry = result.status === "ready" ? result.entry : undefined;
+  useEffect(() => {
+    if (!entry) return;
+    const frame = requestAnimationFrame(() => scrollToEntry(anchor, true));
+    return () => cancelAnimationFrame(frame);
+  }, [entry, anchor]);
+  if (result.status !== "ready")
+    return <EntryPending id={id} result={result} />;
+  return <EntryPaneArticle hb={hb} entry={result.entry} />;
+}
+
+function EntryPaneArticle({
   hb,
   entry,
 }: {
-  hb: HandbookIndex;
+  hb: ManifestIndex;
   entry: HandbookEntry;
 }) {
   const parent = entry.parentId ? hb.byId.get(entry.parentId) : undefined;
@@ -1186,8 +1264,8 @@ function EntryMainCard({
   entry: HandbookEntry;
   quest: ReturnType<typeof questOf>;
 }) {
-  const hb = useHandbook();
-  const hasChildTables = (hb?.children.get(entry.id) ?? []).some(
+  const hb = useManifest();
+  const hasChildTables = (hb.children.get(entry.id) ?? []).some(
     (c) => c.kind === "table",
   );
   const body =

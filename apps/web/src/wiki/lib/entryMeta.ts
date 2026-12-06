@@ -4,13 +4,11 @@
  * Use in: WikiKindPage rows, entry-page link cards.
  * Keep out: React and rendering.
  */
-import type { HandbookEntry } from "@wrpg/handbook";
-import { clipWikiSnippet, wikiSnippetText } from "@wrpg/handbook/wikiManifest";
-import { recipeIngredientLists } from "./entryText";
-import type { HandbookIndex } from "./handbook";
+import { type WikiSummary, clipWikiSnippet } from "@wrpg/handbook/wikiManifest";
 import { countLabel, plural } from "./kinds";
+import type { ManifestIndex } from "./manifest";
 
-const SNIPPET_KINDS = new Set<HandbookEntry["kind"]>([
+const SNIPPET_KINDS = new Set<WikiSummary["kind"]>([
   "keyword",
   "rule",
   "ingredient",
@@ -19,47 +17,34 @@ const SNIPPET_KINDS = new Set<HandbookEntry["kind"]>([
 ]);
 
 /** First sentence-ish of the body, trimmed to `max` chars ("" when there is no text). */
-export function snippet(e: HandbookEntry, max = 110): string {
-  return clipWikiSnippet(wikiSnippetText(e), max);
+export function snippet(e: WikiSummary, max = 110): string {
+  return clipWikiSnippet(e.snippet ?? "", max);
 }
 
-const field = (e: HandbookEntry, ...keys: string[]) => {
-  const f = "fields" in e ? e.fields : undefined;
-  for (const k of keys) if (f?.[k]?.trim()) return f[k]!.trim();
-  return "";
-};
-
 export function entryMetaLine(
-  e: HandbookEntry,
-  hb?: HandbookIndex,
+  e: WikiSummary,
+  hb: ManifestIndex,
 ): string | undefined {
   switch (e.kind) {
     case "race":
       return (
-        [field(e, "Przynależność"), field(e, "Rozmiar")]
+        [e.fields?.Przynależność?.trim(), e.fields?.Rozmiar?.trim()]
           .filter(Boolean)
           .join(" · ") || undefined
       );
     case "creature":
-      return [e.size, e.stats?.Życie ? `Życie ${e.stats.Życie}` : ""]
+      return [e.size, e.life ? `Życie ${e.life}` : ""]
         .filter(Boolean)
         .join(" · ");
-    case "recipe": {
-      const lists = recipeIngredientLists(e);
-      const ingredients =
-        lists.length > 1
-          ? `Warianty składników (${lists.length})`
-          : lists[0]?.slice(0, 3).join(", ");
-      return [e.category, ingredients].filter(Boolean).join(" · ");
-    }
+    case "recipe":
+      return [e.category, e.ingredientTeaser].filter(Boolean).join(" · ");
     case "table":
-      return e.rows.length
-        ? `${plural(e.rows.length, ["wiersz", "wiersze", "wierszy"])} · ${e.columns.join(", ")}`
+      return e.rowCount
+        ? `${plural(e.rowCount, ["wiersz", "wiersze", "wierszy"])} · ${e.columns?.join(", ")}`
         : undefined;
     case "classPath":
     case "abilitySchool":
     case "class": {
-      if (!hb) return undefined;
       const kids = hb.children.get(e.id) ?? [];
       const kind =
         e.kind === "classPath"

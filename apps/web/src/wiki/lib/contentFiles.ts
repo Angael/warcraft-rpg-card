@@ -124,19 +124,28 @@ const store = createContentFileStore(
 
 export const { loadContentFile } = store;
 
-export function useEntry(id: string): EntryResult {
-  useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
-  useEffect(() => {
-    void store.ensureEntries([id]);
-  }, [id]);
-  return store.getEntry(id);
+/** Bind the entry hooks to a file cache. The wiki uses one shared cache. */
+export function createContentFileHooks(
+  store: ReturnType<typeof createContentFileStore>,
+) {
+  function useEntry(id: string): EntryResult {
+    useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
+    useEffect(() => {
+      void store.ensureEntries([id]);
+    }, [id, store.ensureEntries]);
+    return store.getEntry(id);
+  }
+
+  /** Results align with the requested IDs, including duplicates and missing IDs. */
+  function useEntries(ids: readonly string[]): EntryResult[] {
+    useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
+    useEffect(() => {
+      void store.ensureEntries(ids);
+    }, [ids, store.ensureEntries]);
+    return ids.map(store.getEntry);
+  }
+
+  return { useEntry, useEntries };
 }
 
-/** Results align with the requested IDs, including duplicates and missing IDs. */
-export function useEntries(ids: readonly string[]): EntryResult[] {
-  useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
-  useEffect(() => {
-    void store.ensureEntries(ids);
-  }, [ids]);
-  return ids.map(store.getEntry);
-}
+export const { useEntry, useEntries } = createContentFileHooks(store);

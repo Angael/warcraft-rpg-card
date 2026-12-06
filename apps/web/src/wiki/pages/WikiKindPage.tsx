@@ -9,7 +9,7 @@
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { EmptyState, TextInput, Title } from "@/ui";
-import type { HandbookEntry } from "@wrpg/handbook";
+import type { WikiSummary } from "@wrpg/handbook/wikiManifest";
 import { Search } from "lucide-react";
 import {
   Fragment,
@@ -26,19 +26,16 @@ import {
   EntryThumb,
   PageRef,
 } from "../components/Entry";
+import { WikiLoading, WikiNotFound } from "../components/EntryLoading";
 import { KindIcon, kindGroup } from "../components/KindMarker";
 import { entryMetaLine } from "../lib/entryMeta";
-import {
-  type HandbookIndex,
-  entryTitle,
-  groupLabel,
-  groupOf,
-} from "../lib/handbook";
+import { entryTitle, groupLabel, groupOf } from "../lib/handbook";
+import { useKindSearch } from "../lib/kindSearch";
 import { KIND_LABELS, kindFromSlug } from "../lib/kinds";
-import { useHandbook } from "../lib/loadHandbook";
+import { type ManifestIndex, useManifest } from "../lib/manifest";
 import { buildSearchDocs, search } from "../lib/search";
 import { WikiFinderPage } from "./WikiFinderPage";
-import { Crumbs, WikiLoading, WikiNotFound } from "./WikiShared";
+import { Crumbs } from "./WikiShared";
 import { KIND_FINDERS } from "./kindFinders";
 import s from "./wiki.module.css";
 
@@ -49,12 +46,12 @@ interface Subgroup {
   key: string;
   title?: string;
   note?: string;
-  items: HandbookEntry[];
+  items: WikiSummary[];
 }
 
 interface Group {
   key: string;
-  parent?: HandbookEntry;
+  parent?: WikiSummary;
   /** Heading for parentless groups (from `group`, or "Inne"). */
   title?: string;
   note?: string;
@@ -63,7 +60,7 @@ interface Group {
 }
 
 /** Parent → `group` sub-heading → entries, all in reading order. */
-function groupEntries(hb: HandbookIndex, entries: HandbookEntry[]): Group[] {
+function groupEntries(hb: ManifestIndex, entries: WikiSummary[]): Group[] {
   const map = new Map<string, Group>();
   for (const e of entries) {
     const group = groupOf(e);
@@ -99,7 +96,7 @@ function groupEntries(hb: HandbookIndex, entries: HandbookEntry[]): Group[] {
 export function WikiKindPage() {
   const { kindSlug } = useParams();
   const kind = kindFromSlug(kindSlug);
-  const hb = useHandbook();
+  const hb = useManifest();
   const [filter, setFilter] = useState("");
   const deferredFilter = useDeferredValue(filter.trim());
   // Finder kinds set their own title (the open entry).
@@ -108,20 +105,24 @@ export function WikiKindPage() {
     !(kind && KIND_FINDERS[kind]),
   );
 
+  const finder = kind ? KIND_FINDERS[kind] : undefined;
+  const shard = useKindSearch(finder ? undefined : kind, deferredFilter);
   const all = useMemo(
-    () => (hb && kind ? (hb.byKind.get(kind) ?? []) : []),
+    () => (kind ? (hb.byKind.get(kind) ?? []) : []),
     [hb, kind],
   );
-  const docs = useMemo(() => buildSearchDocs(all, hb?.aliases), [all, hb]);
+  const docs = useMemo(
+    () => (shard.text ? buildSearchDocs(all, undefined, shard.text) : []),
+    [all, shard.text],
+  );
   const visible = useMemo(
     () =>
-      deferredFilter
+      deferredFilter && shard.text
         ? search(docs, deferredFilter, { limit: 400 }).map((h) => h.entry)
         : all,
-    [all, docs, deferredFilter],
+    [all, docs, deferredFilter, shard.text],
   );
   const groups = useMemo<Group[]>(() => {
-    if (!hb) return [];
     if (deferredFilter)
       return [
         {
@@ -146,8 +147,6 @@ export function WikiKindPage() {
   const shownGroups = allGroups ? groups : groups.slice(0, FIRST_GROUPS);
 
   if (!kind) return <WikiNotFound what={kindSlug ?? ""} />;
-  if (!hb) return <WikiLoading />;
-  const finder = KIND_FINDERS[kind];
   if (finder)
     return <WikiFinderPage key={kind} kind={kind} hb={hb} config={finder} />;
 
@@ -177,7 +176,9 @@ export function WikiKindPage() {
           onChange={(e) => setFilter(e.currentTarget.value)}
         />
       </div>
-      {visible.length === 0 ? (
+      {shard.pending || shard.retry ? (
+        <WikiLoading retry={shard.retry} />
+      ) : visible.length === 0 ? (
         <EmptyState>Brak wpisów.</EmptyState>
       ) : (
         <div className={s.groups} data-flat={flat || undefined}>

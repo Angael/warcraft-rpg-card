@@ -31,7 +31,7 @@ export default defineConfig({
   ],
   webServer: {
     command: ci
-      ? "pnpm exec vite build && pnpm exec vite preview --port 5197 --strictPort"
+      ? "pnpm exec vite build --manifest && pnpm exec vite preview --port 5197 --strictPort"
       : "pnpm exec vite --port 5197 --strictPort",
     url: baseURL,
     timeout: 240_000,
