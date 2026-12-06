@@ -10,10 +10,7 @@
  * Keep out: the analytics client.
  */
 import { ALCHEMY_QUESTS_BY_ID } from "@/data/alchemy/quests";
-import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
-import { CLASS_TALENT_DEFINITIONS } from "@/data/talents/classTalentData";
 import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
-import { buildPathDecisionSourceId } from "@/lib/classPathDecisions";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import {
   ABILITY_SCHOOL_ID,
@@ -23,6 +20,8 @@ import {
   ORIGIN_ID,
   RACE_ID,
 } from "@/types/enums";
+import type { AbilityTextIndex } from "@wrpg/handbook";
+import TEXT_INDEX from "@wrpg/handbook/ability-text.json";
 import GRANTS_FILE from "@wrpg/handbook/grants.json";
 import ID_MAP from "./idMap/idMap.generated.json";
 
@@ -55,25 +54,18 @@ const handbookGrantIds = (): string[] => {
   return ids;
 };
 
-const ruleDataOptionIds = (): string[] => [
-  ...Object.values(CLASS_PATH_DEFINITIONS).flatMap((path) =>
-    (path?.decisions ?? []).flatMap((decision) => [
-      // The grant source of a path level ("druid_druid_druid_kla_4").
-      buildPathDecisionSourceId(
-        path?.classId ?? "",
-        path?.pathId ?? "",
-        decision.level,
-      ),
-      ...decision.options.map((option) => option.optionId),
-    ]),
-  ),
-  ...Object.values(CLASS_TALENT_DEFINITIONS).flatMap((tiers) =>
-    (tiers ?? []).flatMap((tier) =>
-      tier.options.map((option) => option.optionId),
-    ),
-  ),
-  ...Object.keys(ALCHEMY_QUESTS_BY_ID),
-];
+// Level-up structure (class paths, path levels, talent tiers: the engine's
+// path and talent sources) and alchemy quests. v1 path/talent option ids are
+// in the id map.
+const ruleDataOptionIds = (): string[] => {
+  const index = TEXT_INDEX as unknown as AbilityTextIndex;
+  return [
+    ...Object.keys(index.classPaths),
+    ...Object.keys(index.pathLevels),
+    ...Object.keys(index.talentTiers),
+    ...Object.keys(ALCHEMY_QUESTS_BY_ID),
+  ];
+};
 
 let vocabulary: ReadonlySet<string> | undefined;
 

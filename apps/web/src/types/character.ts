@@ -5,8 +5,6 @@ import {
 } from "@/types/alchemy";
 import type {
   ClassCreationChoices,
-  PathDecisionRecord,
-  PendingPathDecision,
   RaceCreationChoices,
 } from "@/types/classProgression";
 import {
@@ -32,9 +30,9 @@ import type {
   Weapon,
 } from "@/types/schemas";
 import type {
-  PendingTalentDecision,
-  TalentDecisionRecord,
-} from "@/types/talentProgression";
+  V1PathDecisionRecord,
+  V1TalentDecisionRecord,
+} from "@/types/v1Decisions";
 import { type } from "arktype";
 
 // Experience tracking
@@ -212,17 +210,30 @@ export interface Character {
   // Race ability picks (e.g. Zandalari Loa); missing in older saves
   raceCreationChoices: RaceCreationChoices;
 
-  // Read-only history of resolved class-path decisions
-  pathDecisionHistory: PathDecisionRecord[];
+  /**
+   * Handbook path options picked at path levels with a choice (`pathOption:…`). Levels without
+   * a choice give all their options; open decisions are derived (domain/engine/progression.ts).
+   */
+  pathOptionIds: string[];
+  /** Handbook talents picked, one per talent level (`talent:…`). */
+  talentIds: string[];
+  /**
+   * Picks inside handbook grant choices of path options and talents ("+2 do wybranej Cechy"),
+   * option id by `choiceKey(entryId, choiceId)`. Creation picks are still read from
+   * `classCreationChoices`/`raceCreationChoices` (domain/engine/inputs.ts).
+   */
+  grantChoices: Record<string, string>;
+  /** v1 decisions with no handbook counterpart, kept from the v3→v4 migration. Saved. */
+  legacyDecisions?: import("@/domain/save/v1Decisions").UnmappedV1Decision[];
 
-  // Pending unresolved path decisions (used by level-up flow)
-  pendingPathDecisions: PendingPathDecision[];
-
-  // Read-only history of resolved class talent decisions
-  talentDecisionHistory: TalentDecisionRecord[];
-
-  // Pending unresolved talent decisions (tier 5/10/15/20/25)
-  pendingTalentDecisions: PendingTalentDecision[];
+  /**
+   * v1 records only (and saves v2/v3): decisions by v1 option id. The migrators map them to
+   * `pathOptionIds`/`talentIds` (domain/save/v1Decisions.ts); nothing else reads them.
+   */
+  pathDecisionHistory?: V1PathDecisionRecord[];
+  talentDecisionHistory?: V1TalentDecisionRecord[];
+  pendingPathDecisions?: unknown[];
+  pendingTalentDecisions?: unknown[];
 }
 
 // Validation function for character
@@ -355,11 +366,9 @@ export const createDefaultCharacter = (): Character => ({
     freePUBasic: 0,
   },
 
-  pathDecisionHistory: [],
+  pathOptionIds: [],
 
-  pendingPathDecisions: [],
+  talentIds: [],
 
-  talentDecisionHistory: [],
-
-  pendingTalentDecisions: [],
+  grantChoices: {},
 });

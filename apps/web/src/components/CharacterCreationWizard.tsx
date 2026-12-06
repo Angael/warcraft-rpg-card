@@ -1,6 +1,5 @@
 import { analytics } from "@/analytics";
 import { WizardStepContent } from "@/components/creation/WizardStepContent";
-import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import {
   CLASS_STARTER_KITS,
   type StarterKitSelections,
@@ -22,13 +21,11 @@ import {
 } from "@/domain/character/creation";
 import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import {
-  getClassPathIdsForClass,
-  getClassPathNameById,
-} from "@/lib/classPathCatalog";
-import {
-  getClassPathDefinition,
-  getPathDecisionForLevel,
-} from "@/lib/classPathDecisions";
+  classPathIdsForClass,
+  classPathName,
+  handbookClassPathId,
+  pathLevelsOf,
+} from "@/domain/engine/progression";
 import {
   getClassStarterAbilities,
   getClassStartingData,
@@ -154,17 +151,15 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   );
   const pathOptions = useMemo(
     () =>
-      getClassPathIdsForClass(selectedClass).map((classPathId) => ({
+      classPathIdsForClass(selectedClass).map((classPathId) => ({
         value: classPathId,
-        label: getClassPathDefinition(selectedClass, classPathId)
-          ? CLASS_PATH_NAME[classPathId]
-          : `${CLASS_PATH_NAME[classPathId]} (ręcznie)`,
+        label: classPathName(classPathId) ?? classPathId,
       })),
     [selectedClass],
   );
   const selectedPathName = useMemo(
     () =>
-      (selectedPath && getClassPathNameById(selectedPath)) ||
+      (selectedPath && classPathName(selectedPath)) ||
       pathOptions.find((option) => option.value === selectedPath)?.label ||
       "",
     [pathOptions, selectedPath],
@@ -176,24 +171,17 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const showUntestedPathAlert =
     selectedPath.trim() !== "" &&
     (!isClassPathId(selectedPath) || !TESTED_CLASS_PATH_IDS.has(selectedPath));
-  const level1PathDecision = useMemo(
-    () => getPathDecisionForLevel(selectedClass, selectedPath, 1),
-    [selectedClass, selectedPath],
-  );
-  const selectedPathDefinition = useMemo(
-    () => getClassPathDefinition(selectedClass, selectedPath),
-    [selectedClass, selectedPath],
+  // Level 1 of the path from the handbook (#35 PR B); its picks are made on the class tab.
+  const level1PathLevel = useMemo(
+    () =>
+      pathLevelsOf(handbookClassPathId(selectedPath)).find(
+        (level) => level.level === 1,
+      ) ?? null,
+    [selectedPath],
   );
   const isSelectedPathManual =
-    selectedPath.trim() !== "" && !selectedPathDefinition;
-  const hasChoiceAtLevel1 = useMemo(
-    () =>
-      Boolean(
-        level1PathDecision &&
-          level1PathDecision.options.length > level1PathDecision.chooseCount,
-      ),
-    [level1PathDecision],
-  );
+    selectedPath.trim() !== "" && !handbookClassPathId(selectedPath);
+  const hasChoiceAtLevel1 = level1PathLevel?.choose !== undefined;
 
   // Initialize class choices when class changes
   const handleClassChange = useCallback((value: string) => {
@@ -277,7 +265,10 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       originId: selectedOrigin,
       selectedClass,
       selectedPath: selectedPath as ClassPathId | "",
-      selectedPathDefinitionPathId: selectedPathDefinition?.pathId ?? "",
+      selectedPathDefinitionPathId:
+        !isSelectedPathManual && isClassPathId(selectedPath)
+          ? selectedPath
+          : "",
       baseCharacteristics,
       chosenStat,
       chosenAbilityId,
@@ -289,7 +280,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
       originAbilities,
       classStartingData,
       classStarterAbilities,
-      level1PathDecision,
       starterKit:
         includeStarterKit && selectedClass
           ? CLASS_STARTER_KITS[selectedClass]
@@ -347,7 +337,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
           classStartingData={classStartingData}
           classStarterAbilities={classStarterAbilities}
           pathOptions={pathOptions}
-          level1PathDecision={level1PathDecision}
+          level1PathLevel={level1PathLevel}
           hasChoiceAtLevel1={hasChoiceAtLevel1}
           baseCharacteristics={baseCharacteristics}
           getBaseValueOptions={getBaseValueOptions}

@@ -4,10 +4,8 @@
  * Keep out: UI state, store writes, and source ability definitions.
  */
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
-import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
-import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
-import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import { RACE_NAME } from "@/data/races";
+import { classPathName } from "@/domain/engine/progression";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
 import type { ClassPathId } from "@/types/enums";
 import type { Ability } from "@/types/schemas";
@@ -91,29 +89,8 @@ for (const raceBook of Object.values(RACE_ABILITY_BOOK_BY_ID)) {
   }
 }
 
-// Path abilities
-for (const collection of ALL_PATH_ABILITIES) {
-  for (const ability of Object.values(collection)) {
-    registerAbility(ability.id, {
-      name: ability.name,
-      description: ability.description,
-      isPassive: ability.isPassive,
-      puCost: ability.puCost,
-    });
-  }
-}
-
-// Class talent abilities
-for (const collection of ALL_CLASS_TALENT_ABILITIES) {
-  for (const ability of Object.values(collection)) {
-    registerAbility(ability.id, {
-      name: ability.name,
-      description: ability.description,
-      isPassive: ability.isPassive,
-      puCost: ability.puCost,
-    });
-  }
-}
+// Path and talent abilities (v1 `path:…`, `class:talent:…`) are gone with the v1 path data
+// (#35 PR B); the migrators map them by the id map.
 
 export const getAbilityCatalogEntryById = (
   abilityId: string | undefined,
@@ -161,7 +138,7 @@ export const deriveAbilitySource = (
     const classId = parts[1];
     const pathSlug = parts[2];
     const classPathId = `${classId}_${pathSlug}` as ClassPathId;
-    const label = CLASS_PATH_NAME[classPathId] ?? pathSlug;
+    const label = classPathName(classPathId) ?? pathSlug;
     return { category: "path", label };
   }
 

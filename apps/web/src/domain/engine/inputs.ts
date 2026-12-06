@@ -22,7 +22,7 @@ import {
   ZANDALARI_LOA_CHOICE_KEY,
   isZandalariLoaId,
 } from "@/domain/character/zandalariLoaIds";
-import { getPathDecisionForLevel } from "@/lib/classPathDecisions";
+import { mapV1Decisions } from "@/domain/save/v1Decisions";
 import {
   getClassStarterAbilities,
   getClassStartingData,
@@ -49,10 +49,9 @@ import { choiceKey } from "@wrpg/handbook";
 import {
   choiceOptionGivingAbility,
   handbookChoiceOptions,
-  handbookGrantsFor,
   skillKeyOf,
 } from "./handbookGrants";
-import { mapV1Id, mapV1PathOption } from "./idMap/idMap";
+import { mapV1Id } from "./idMap/idMap";
 
 /** Choice id of a class's "X lub Y" starter ability in grants.json. */
 export const STARTER_ABILITY_CHOICE = "starter_ability";
@@ -69,22 +68,6 @@ export type {
   ModifierTarget,
 } from "@/types/modifiers";
 import type { EngineModifier } from "@/types/modifiers";
-
-export interface EnginePathDecisionInput {
-  classId: ClassId;
-  pathId: ClassPathId;
-  level: number;
-  options: Array<{
-    optionId: string;
-    selectedParameters: Record<string, string>;
-  }>;
-}
-
-export interface EngineTalentDecisionInput {
-  classId: ClassId;
-  tier: number;
-  optionId: string;
-}
 
 export interface EngineInputs {
   schemaVersion: number;
@@ -107,8 +90,13 @@ export interface EngineInputs {
    * choiceId)`, e.g. `{ "class:lowca/advanced_skill": "mistrzostwo_broni_bialej" }`.
    */
   grantChoices: Record<string, string>;
-  pathDecisions: EnginePathDecisionInput[];
-  talentDecisions: EngineTalentDecisionInput[];
+  /**
+   * Handbook path options picked at path levels with a choice; levels without one give all
+   * their options (./progression.ts).
+   */
+  pathOptionIds: string[];
+  /** Handbook talents picked (one per talent level). */
+  talentIds: string[];
   completedAlchemyQuestIds: string[];
   /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
@@ -409,51 +397,6 @@ const classCharacteristicPick = (
     : undefined;
 };
 
-// v1 path options with "+N do wybranej Cechy" store the picks as
-// characteristic parameters; the handbook options they map to hold
-// `characteristicChoice` grants. Both list them in the same order.
-const pathCharacteristicPicks = (
-  record: Character["pathDecisionHistory"][number],
-  note: (field: string, value: string) => void,
-): Record<string, string> => {
-  const picks: Record<string, string> = {};
-  const definition = getPathDecisionForLevel(
-    record.classId,
-    record.pathId,
-    record.level,
-  );
-  for (const selected of record.selectedOptions) {
-    const option = definition?.options.find(
-      (entry) => entry.optionId === selected.optionId,
-    );
-    const parameters = (option?.parameters ?? []).filter(
-      (parameter) => parameter.kind === "characteristic",
-    );
-    if (parameters.length === 0) continue;
-    const slots = (
-      mapV1PathOption(record.pathId, selected.optionId) ?? []
-    ).flatMap((entryId) =>
-      handbookGrantsFor(entryId).flatMap((grant) =>
-        grant.kind === "characteristicChoice"
-          ? [choiceKey(entryId, grant.id)]
-          : [],
-      ),
-    );
-    parameters.forEach((parameter, index) => {
-      const value = selected.selectedParameters?.[parameter.parameterId];
-      const slot = slots[index];
-      if (!value) return;
-      if (slot && isCharacteristic(value)) picks[slot] = value;
-      else
-        note(
-          "pathCharacteristic",
-          `${record.pathId}:${selected.optionId}:${parameter.parameterId}`,
-        );
-    });
-  }
-  return picks;
-};
-
 /** v1 ids of abilities a v1 save owns without having bought them. */
 export const v1OwnedAbilityIds = (character: Character): string[] =>
   character.abilities.abilities
@@ -525,39 +468,6 @@ const choiceInputs = (character: Character): V1InputsResult => {
     grantChoices[ZANDALARI_LOA_CHOICE_KEY] = loa;
   }
 
-  const pathDecisions: EnginePathDecisionInput[] = [];
-  for (const record of character.pathDecisionHistory) {
-    if (!isClassId(record.classId) || !isClassPathId(record.pathId)) {
-      note(
-        "pathDecision",
-        `${record.classId}:${record.pathId}:${record.level}`,
-      );
-      continue;
-    }
-    Object.assign(grantChoices, pathCharacteristicPicks(record, note));
-    pathDecisions.push({
-      classId: record.classId,
-      pathId: record.pathId,
-      level: record.level,
-      options: record.selectedOptions.map((option) => ({
-        optionId: option.optionId,
-        selectedParameters: option.selectedParameters ?? {},
-      })),
-    });
-  }
-  const talentDecisions: EngineTalentDecisionInput[] = [];
-  for (const record of character.talentDecisionHistory) {
-    if (!isClassId(record.classId)) {
-      note("talentDecision", `${record.classId}::talent::${record.tier}`);
-      continue;
-    }
-    talentDecisions.push({
-      classId: record.classId,
-      tier: record.tier,
-      optionId: record.selectedOption.optionId,
-    });
-  }
-
   const inputs: EngineInputs = {
     schemaVersion: character.schemaVersion,
     level: character.experience.level,
@@ -579,9 +489,9 @@ const choiceInputs = (character: Character): V1InputsResult => {
           : undefined,
       chosenAbilityId,
     },
-    grantChoices,
-    pathDecisions,
-    talentDecisions,
+    grantChoices: { ...character.grantChoices, ...grantChoices },
+    pathOptionIds: [...(character.pathOptionIds ?? [])],
+    talentIds: [...(character.talentIds ?? [])],
     completedAlchemyQuestIds: [...character.alchemy.completedQuestIds],
     boughtAbilityIds: character.abilities.abilities
       .filter((ability) => ability.bought && ability.abilityId)
@@ -599,6 +509,19 @@ const choiceInputs = (character: Character): V1InputsResult => {
  */
 export const inputsFromV1Character = (character: Character): V1InputsResult => {
   const result = choiceInputs(character);
+  // v1 decisions name v1 options: mapped to handbook ids with the id map.
+  const mapped = mapV1Decisions(
+    character.pathDecisionHistory,
+    character.talentDecisionHistory,
+  );
+  result.inputs.pathOptionIds = mapped.pathOptionIds;
+  result.inputs.talentIds = mapped.talentIds;
+  Object.assign(result.inputs.grantChoices, mapped.grantChoices);
+  for (const item of mapped.unmapped)
+    result.unresolved.push({
+      field: item.kind === "talent" ? "talentDecision" : "pathDecision",
+      value: item.v1Id,
+    });
   // A v1 record names abilities by v1 id; one without a handbook entry is
   // left out (the migrator keeps it as a custom ability).
   result.inputs.boughtAbilityIds = [

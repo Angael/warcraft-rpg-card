@@ -27,7 +27,9 @@ export type MigrationReportKind =
   /** An older open tab wrote a v1 save over a v2 one; it was migrated again. */
   | "staleTabWrite"
   /** A v1 ability id with no handbook entry (v2→v3): kept as a custom ability with its v1 text. */
-  | "unmappedAbility";
+  | "unmappedAbility"
+  /** A v1 path or talent pick with no handbook entry (v3→v4): kept in `legacyDecisions`. */
+  | "unmappedDecision";
 
 /** What the migrator did with the value. */
 export type MigrationAction =
@@ -38,6 +40,7 @@ export type MigrationAction =
   | "derived"
   | "assumedBought"
   | "keptAsLegacyAbility"
+  | "keptAsLegacyDecision"
   | "flagged";
 
 /** Named facts a report row shows (instead of reading old → new). */
@@ -65,8 +68,8 @@ export interface MigrationReportItem {
 }
 
 export interface SaveMigrationInfo {
-  /** 1: migrated from v1; 2: a v2 save whose v2→v3 step had something to report. */
-  from: 1 | 2;
+  /** 1: migrated from v1; 2/3: a v2/v3 save whose next step had something to report. */
+  from: 1 | 2 | 3;
   /** ISO time of the migration. */
   at: string;
   report: MigrationReportItem[];

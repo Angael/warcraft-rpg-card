@@ -38,6 +38,7 @@ import {
   v1LegacySkillRanks,
   v1OwnedAbilityIds,
 } from "@/domain/engine/inputs";
+import { progressionState } from "@/domain/engine/progression";
 import { getAbilityCatalogEntryById } from "@/lib/abilityCatalog";
 import { CHARACTER_SCHEMA_VERSION, type Character } from "@/types/character";
 import { CHARACTERISTICS, CLASS_ID, type ClassId } from "@/types/enums";
@@ -50,10 +51,12 @@ import type {
 import type { Ability } from "@/types/schemas";
 import KNOWN_V1_ABILITY_EDITS from "./knownV1AbilityEdits.json";
 import { migrateV2ToV3 } from "./migrations/v2ToV3";
+import { migrateV3ToV4 } from "./migrations/v3ToV4";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
-  type SaveV3,
+  type SaveV2,
+  type SaveV4,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -302,9 +305,15 @@ export const migratedV1Inputs = (v1: Character): MigratedV1Inputs => {
   for (const { item, resource } of pendingResourceRows) {
     item.detail = { effectiveMax: withOwned.resources[resource].max };
   }
+  // A v1 path "ability" that is a handbook bonus row (no card, e.g. "+2
+  // wybrane mikstury") is still given by the path: not legacy.
+  const grantedPicks = new Set(
+    progressionState(inputs).granted.map((pick) => pick.entryId),
+  );
   // An owned id with no handbook entry is kept too (nothing can grant it).
   const customAbilityIds = owned.filter((v1Id) => {
     const handbookId = mapV1Id("abilities", v1Id);
+    if (handbookId && grantedPicks.has(handbookId)) return false;
     return !handbookId || withOwned.abilities[handbookId]?.legacy;
   });
   const legacyHandbookIds = [
@@ -385,7 +394,15 @@ const migrateAbilityOverrides = (
   engine: { rename?: string; sources: ReadonlySet<string> },
   report: MigrationReportItem[],
 ): Ability => {
-  const catalog = getAbilityCatalogEntryById(ability.abilityId);
+  // A v1 path or talent ability left the v1 catalog with the v1 path data
+  // (#35 PR B): any override it has is the player's and goes to the note.
+  const catalog =
+    getAbilityCatalogEntryById(ability.abilityId) ??
+    (ability.abilityId && mapV1Id("abilities", ability.abilityId)
+      ? ({} as Partial<
+          NonNullable<ReturnType<typeof getAbilityCatalogEntryById>>
+        >)
+      : undefined);
   if (!catalog || !ability.abilityId) return ability;
   const next: Ability = { ...ability };
   const noteLines = ability.helperNote?.trim() ? [ability.helperNote] : [];
@@ -427,7 +444,7 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV3;
+  save: SaveV4;
   character: Character;
   report: MigrationReportItem[];
 }
@@ -490,9 +507,25 @@ export const migrateV1 = (
   // The v2 form names abilities by v1 id; the v2→v3 step maps them (and
   // turns the unmapped ones into custom abilities). Canonical form: hydrate
   // once, so the stored save equals save(hydrate(save)).
-  const v2 = { ...toSave(v2Character), schemaVersion: SAVE_V2_VERSION };
+  // The v2 form keeps the v1 decision records; v3→v4 maps them.
+  const {
+    pathOptionIds: _paths,
+    talentIds: _talents,
+    grantChoices: _choices,
+    legacyDecisions: _legacy,
+    ...shared
+  } = toSave(v2Character);
+  const v2: SaveV2 = {
+    ...shared,
+    schemaVersion: SAVE_V2_VERSION,
+    pathDecisionHistory: structuredClone(v1.pathDecisionHistory ?? []),
+    talentDecisionHistory: structuredClone(v1.talentDecisionHistory ?? []),
+    pendingPathDecisions: [],
+    pendingTalentDecisions: [],
+  };
   const v3 = migrateV2ToV3(v2, now).save;
-  const character = characterFromSave(v3);
+  const v4 = migrateV3ToV4(v3, now).save;
+  const character = characterFromSave(v4);
   return {
     save: toSave(character),
     character,

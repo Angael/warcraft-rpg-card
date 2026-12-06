@@ -10,6 +10,7 @@
       "**/*.generated.json",
       "**/__fixtures__/v2-saves",
       "**/__fixtures__/v3-saves",
+      "**/__fixtures__/v4-saves",
       "packages/handbook/.pages",
       "packages/handbook/chunks.json",
       "packages/handbook/abilities.json",

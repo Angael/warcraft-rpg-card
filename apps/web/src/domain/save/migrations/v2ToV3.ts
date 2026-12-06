@@ -15,7 +15,7 @@ import { mapV1Id } from "@/domain/engine/idMap/idMap";
 import type { MigrationReportItem } from "@/types/saveMigration";
 import type { Ability } from "@/types/schemas";
 import {
-  SAVE_VERSION,
+  SAVE_V3_VERSION,
   type SaveV2,
   type SaveV3,
   abilityOrderKeys,
@@ -131,7 +131,7 @@ export const migrateV2ToV3 = (
   const { migration: _old, abilityOrder: _order, ...rest } = save;
   const next: SaveV3 = {
     ...rest,
-    schemaVersion: SAVE_VERSION,
+    schemaVersion: SAVE_V3_VERSION,
     abilities,
     ...(abilityOrder ? { abilityOrder } : {}),
     ...(migration ? { migration } : {}),

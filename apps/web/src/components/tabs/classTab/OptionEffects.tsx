@@ -1,11 +1,16 @@
+/**
+ * Why: the class tab's small pieces for a handbook path option or talent: its effect chips (from
+ * grants.json, see ./grantSummary.ts), an ability name with its card text on hover, and the
+ * starting-bonus stat label.
+ * Use in: the class tab (path level cards, talent cards, pick dialog, starting bonuses).
+ * Keep out: picking state and rules.
+ */
 import { renderDamageTags } from "@/components/abilities/DamageTagText";
-import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
-import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
-import type { PathDecisionOption } from "@/types/classProgression";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
-import { Badge, Group, Stack, Text, Tooltip } from "@/ui";
+import { Badge, Chip, ChipGroup, Text, Tooltip } from "@/ui";
+import { grantSummaries } from "./grantSummary";
 
 export const statLabel = (stat: string, bonus: number): string => {
   const sign = bonus >= 0 ? "+" : "";
@@ -13,133 +18,104 @@ export const statLabel = (stat: string, bonus: number): string => {
   return `${stat} (${displayName}) ${sign}${bonus}`;
 };
 
-export const formatOptionEffects = (option: PathDecisionOption): string[] => {
-  const effects: string[] = [];
-  const grants = option.grants;
-  if (!grants) return effects;
-
-  if (grants.statBonuses) {
-    for (const [stat, value] of Object.entries(grants.statBonuses)) {
-      effects.push(statLabel(stat, value ?? 0));
-    }
-  }
-
-  for (const selectable of grants.selectedCharacteristicBonuses ?? []) {
-    const paramLabel =
-      option.parameters?.find((p) => p.parameterId === selectable.parameterId)
-        ?.label ?? selectable.parameterId;
-    effects.push(`+${selectable.amount} do wybranej cechy (${paramLabel})`);
-  }
-
-  for (const skill of grants.skillRanks ?? []) {
-    const skillName =
-      getSkillReferenceByKey(skill.skillKey)?.name ?? skill.skillKey;
-    effects.push(`${skillName} (${skill.rank})`);
-  }
-
-  for (const schoolId of grants.abilitySchoolUnlocks ?? []) {
-    const schoolName = ABILITY_SCHOOLS_BY_ID[schoolId]?.name ?? schoolId;
-    effects.push(`Odblokowanie szkoły zdolności: ${schoolName}`);
-  }
-
-  if (grants.resourceMaxBonuses) {
-    for (const [resource, value] of Object.entries(grants.resourceMaxBonuses)) {
-      effects.push(
-        `Maks. ${resource}: ${(value ?? 0) >= 0 ? "+" : ""}${value}`,
-      );
-    }
-  }
-
-  return effects;
+/** "Pasywna"/"Aktywna" badge of a handbook entry. */
+export const ActivationBadge = ({ entryId }: { entryId: string }) => {
+  const ability = handbookAbility(entryId);
+  if (!ability?.activation) return null;
+  return (
+    <Badge
+      size="xs"
+      variant="light"
+      tone={ability.isPassive ? "info" : "success"}
+    >
+      {ability.isPassive ? "Pasywna" : "Aktywna"}
+    </Badge>
+  );
 };
 
-export const AbilityHoverCard = ({
-  ability,
+/** An ability's card text in a tooltip around `children`. */
+const AbilityTooltip = ({
+  abilityId,
+  name,
+  children,
 }: {
-  ability: { id: string; name: string; isPassive: boolean };
+  abilityId: string;
+  name: string;
+  children: React.ReactElement;
 }) => {
-  // Path data still names v1 ids (until PR B); the text comes from the handbook.
-  const catalogEntry = handbookAbility(
-    mapV1Id("abilities", ability.id) ?? ability.id,
-  );
-  const description = catalogEntry?.description ?? "";
-
+  const ability = handbookAbility(abilityId);
   return (
     <Tooltip
       size="md"
       kicker="Zdolność"
-      title={ability.name}
-      aside={
-        <Badge
-          size="xs"
-          variant="light"
-          tone={ability.isPassive ? "info" : "success"}
-        >
-          {ability.isPassive ? "Pasywna" : "Aktywna"}
-        </Badge>
+      title={ability?.name ?? name}
+      aside={ability ? <ActivationBadge entryId={abilityId} /> : undefined}
+      label={
+        ability?.description
+          ? renderDamageTags(ability.description)
+          : "Brak opisu."
       }
-      label={description ? renderDamageTags(description) : "Brak opisu."}
     >
-      <Text
-        size="xs"
-        color="muted"
-        style={{
-          textDecoration: "underline",
-          marginRight: "auto",
-          cursor: "help",
-          textDecorationStyle: "dotted",
-        }}
-      >
-        • Zdolność: {ability.name}
-      </Text>
+      {children}
     </Tooltip>
   );
 };
 
-export const OptionBadges = ({ option }: { option: PathDecisionOption }) => {
-  const hasAbilityGrant = Boolean(
-    option.grants?.abilities && option.grants.abilities.length > 0,
-  );
-
-  return (
-    <Group gap={6}>
-      {hasAbilityGrant ? (
-        <Badge size="xs" tone="info" variant="light">
-          Zdolność
-        </Badge>
-      ) : null}
-    </Group>
-  );
-};
-
-export const EffectsList = ({
-  option,
-  keyPrefix,
+/** A starting ability (race, origin, class) as a dotted name with its text on hover. */
+export const AbilityHoverCard = ({
+  ability,
 }: {
-  option: PathDecisionOption;
-  keyPrefix: string;
+  ability: { id: string; name: string; isPassive: boolean };
+}) => (
+  // Race books still name generated v1 ids; the text comes from the handbook.
+  <AbilityTooltip
+    abilityId={mapV1Id("abilities", ability.id) ?? ability.id}
+    name={ability.name}
+  >
+    <Text
+      size="xs"
+      color="muted"
+      style={{
+        textDecoration: "underline",
+        marginRight: "auto",
+        cursor: "help",
+        textDecorationStyle: "dotted",
+      }}
+    >
+      • Zdolność: {ability.name}
+    </Text>
+  </AbilityTooltip>
+);
+
+/** Effect chips of a path option or talent; nothing when it has no grant data. */
+export const OptionEffects = ({
+  entryId,
+  picks,
+}: {
+  entryId: string;
+  picks?: Readonly<Record<string, string>>;
 }) => {
-  const optionEffects = formatOptionEffects(option);
-  const abilityGrants = option.grants?.abilities ?? [];
-
-  if (optionEffects.length === 0 && abilityGrants.length === 0) return null;
-
+  const summaries = grantSummaries(entryId, picks);
+  if (summaries.length === 0) return null;
   return (
-    <Stack gap={2}>
-      <Text size="xs" weight="semibold">
-        Efekty:
-      </Text>
-      {optionEffects.map((effect) => (
-        <Text key={`${keyPrefix}-${effect}`} size="xs" color="muted">
-          • {effect}
-        </Text>
-      ))}
-      {abilityGrants.map((abilityGrant) => (
-        <AbilityHoverCard
-          key={`${keyPrefix}-ability-${abilityGrant.id}`}
-          ability={abilityGrant}
-        />
-      ))}
-    </Stack>
+    <ChipGroup>
+      {summaries.map((summary, index) =>
+        summary.abilityId ? (
+          <AbilityTooltip
+            key={index}
+            abilityId={summary.abilityId}
+            name={summary.label}
+          >
+            <Chip size="sm" tone="info" tabIndex={0} style={{ cursor: "help" }}>
+              {summary.label}
+            </Chip>
+          </AbilityTooltip>
+        ) : (
+          <Chip key={index} size="sm">
+            {summary.label}
+          </Chip>
+        ),
+      )}
+    </ChipGroup>
   );
 };

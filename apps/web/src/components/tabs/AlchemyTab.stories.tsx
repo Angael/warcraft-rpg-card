@@ -1,8 +1,3 @@
-import {
-  applyPathDecisionSelection,
-  buildPathDecisionId,
-  getPathDecisionForLevel,
-} from "@/lib/classPathDecisions";
 import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
 import { CLASS_ID, CLASS_PATH_ID } from "@/types/enums";
@@ -26,26 +21,11 @@ function TrucicielFixture({
     };
     // Circle III comes from the engine (#35): pick "Prawdziwy Alchemik" (level 13).
     const picked = unlocked
-      ? applyPathDecisionSelection(
-          {
-            ...base,
-            experience: { ...base.experience, level: 13 },
-          },
-          {
-            decisionId: buildPathDecisionId(CLASS_PATH_ID.lotr_truciciel, 13),
-            classId: CLASS_ID.lotr,
-            pathId: CLASS_PATH_ID.lotr_truciciel,
-            level: 13,
-            chooseCount: 1,
-            options:
-              getPathDecisionForLevel(
-                CLASS_ID.lotr,
-                CLASS_PATH_ID.lotr_truciciel,
-                13,
-              )?.options ?? [],
-          },
-          ["truciciel-prawdziwy-alchemik"],
-        )
+      ? {
+          ...base,
+          experience: { ...base.experience, level: 13 },
+          pathOptionIds: ["pathOption:lotr:truciciel:13:prawdziwy_alchemik"],
+        }
       : base;
     const character = unlocked
       ? {

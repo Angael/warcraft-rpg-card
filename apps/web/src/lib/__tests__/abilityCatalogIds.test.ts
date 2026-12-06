@@ -1,14 +1,7 @@
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
-import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
-import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
-import {
-  isAbilitySchoolId,
-  isClassId,
-  isClassPathId,
-  isRaceId,
-} from "@/types/enums";
+import { isAbilitySchoolId, isRaceId } from "@/types/enums";
 import { describe, expect, it } from "vitest";
 
 describe("ability ID format by category", () => {
@@ -170,126 +163,8 @@ describe("ability ID format by category", () => {
     });
   });
 
-  describe("path abilities", () => {
-    it("every ID starts with path: prefix", () => {
-      const violations: string[] = [];
-      for (const collection of ALL_PATH_ABILITIES) {
-        for (const ability of Object.values(collection)) {
-          if (!ability.id.startsWith("path:")) {
-            violations.push(`${ability.id} — missing path: prefix`);
-          }
-        }
-      }
-      expect(violations, violations.join("\n")).toEqual([]);
-    });
-
-    it("every ID references a valid class ID", () => {
-      const violations: string[] = [];
-      for (const collection of ALL_PATH_ABILITIES) {
-        for (const ability of Object.values(collection)) {
-          const parts = ability.id.split(":");
-          if (parts.length < 4) {
-            violations.push(`${ability.id} — too few segments`);
-            continue;
-          }
-          if (!isClassId(parts[1])) {
-            violations.push(
-              `${ability.id} — "${parts[1]}" is not a valid ClassId`,
-            );
-          }
-        }
-      }
-      expect(violations, violations.join("\n")).toEqual([]);
-    });
-
-    it("every ID references a valid class path ID", () => {
-      const violations: string[] = [];
-      for (const collection of ALL_PATH_ABILITIES) {
-        for (const ability of Object.values(collection)) {
-          const parts = ability.id.split(":");
-          if (parts.length < 4) {
-            violations.push(`${ability.id} — too few segments`);
-            continue;
-          }
-          const classPathId = `${parts[1]}_${parts[2]}`;
-          if (!isClassPathId(classPathId)) {
-            violations.push(
-              `${ability.id} — "${classPathId}" is not a valid ClassPathId`,
-            );
-          }
-        }
-      }
-      expect(violations, violations.join("\n")).toEqual([]);
-    });
-
-    it("every ID has exactly 4 colon-separated segments", () => {
-      const violations: string[] = [];
-      for (const collection of ALL_PATH_ABILITIES) {
-        for (const ability of Object.values(collection)) {
-          const segments = ability.id.split(":");
-          if (segments.length !== 4) {
-            violations.push(
-              `${ability.id} — has ${segments.length} segments, expected 4`,
-            );
-          }
-        }
-      }
-      expect(violations, violations.join("\n")).toEqual([]);
-    });
-  });
-
-  describe("class talent abilities", () => {
-    it("every ID starts with class:talent: prefix", () => {
-      const violations: string[] = [];
-      for (const collection of ALL_CLASS_TALENT_ABILITIES) {
-        for (const ability of Object.values(collection)) {
-          if (!ability.id.startsWith("class:talent:")) {
-            violations.push(`${ability.id} — missing class:talent: prefix`);
-          }
-        }
-      }
-      expect(violations, violations.join("\n")).toEqual([]);
-    });
-
-    it("every ID references a valid class ID", () => {
-      const violations: string[] = [];
-      for (const collection of ALL_CLASS_TALENT_ABILITIES) {
-        for (const ability of Object.values(collection)) {
-          const parts = ability.id.split(":");
-          if (parts.length < 4) {
-            violations.push(`${ability.id} — too few segments`);
-            continue;
-          }
-          if (parts[1] !== "talent") {
-            violations.push(`${ability.id} — segment[1] must equal "talent"`);
-            continue;
-          }
-          if (!isClassId(parts[2])) {
-            violations.push(
-              `${ability.id} — "${parts[2]}" is not a valid ClassId`,
-            );
-          }
-        }
-      }
-      expect(violations, violations.join("\n")).toEqual([]);
-    });
-
-    it("every ID has exactly 4 colon-separated segments", () => {
-      const violations: string[] = [];
-      for (const collection of ALL_CLASS_TALENT_ABILITIES) {
-        for (const ability of Object.values(collection)) {
-          const segments = ability.id.split(":");
-          if (segments.length !== 4) {
-            violations.push(
-              `${ability.id} — has ${segments.length} segments, expected 4`,
-            );
-          }
-        }
-      }
-      expect(violations, violations.join("\n")).toEqual([]);
-    });
-  });
-
+  // Path and talent ids are handbook ids (`pathOption:…`, `talent:…`) since #35 PR B; the v1
+  // `path:…`/`class:talent:…` ids live only in the frozen id map.
   describe("full registry", () => {
     it("every registered ability has a recognized category prefix", () => {
       const validPrefixes = [

@@ -111,7 +111,11 @@ separate file so the character sheet can import it eagerly while the ~3 MB entry
   - `movement` `{ movement, charge, run }`: "zasięg ruchów +1/+1/+2" (Ruch / Szarża / Bieg).
   - `speed` `{ amount }`: "zwiększa Szybkość o 3".
   - `points` `{ pool, amount }`: PU. `generalPu` ("+1 PU", "Otrzymujesz 2 PU"), `freeBasicPu` (PU for
-    basic skills; every class page's "+N PU na wybrane umiejętności podstawowe" is one), `battleSkillPu`, `advancedSkillPu`, `abilityPu`. PU for one book stays in `text`.
+    basic skills; every class page's "+N PU na wybrane umiejętności podstawowe" is one), `battleSkillPu`, `advancedSkillPu`, `abilityPu`, `alchemyRecipePu` (PU for Księga Tajemnic
+    Alchemicznych recipes: "3 PU do wydania na zawartość tejże księgi"). PU for any other book stays in `text`.
+  - `abilityOrPoints` `{ abilityId, pool, amount }`: "otrzymujesz talent „X” (jeśli już go posiadasz,
+    otrzymujesz zamiast tego +2 PU)": the ability or talent, or the PU when the character already
+    owns it (bought, or given by a source gained at the same level or earlier).
   - `armor` `{ amount }`: "zwiększa Pancerz o 1".
   Left in `text` on purpose: anything conditional (a form, a stance, armor type worn, "if you
   have X", per item or per ally), level-gated or per-level gains ("na poziomach 5, 10…"), values

@@ -4,7 +4,6 @@ import {
   type RaceAbilityBookEntry,
 } from "@/data/abilities/races/types";
 import { CLASS_NAME } from "@/data/classes";
-import type { ClassPathDecisionDefinition } from "@/data/paths/types";
 import { RACE_NAME } from "@/data/races";
 import {
   CLASS_STARTER_KITS,
@@ -16,6 +15,7 @@ import type {
   SkillGrant,
 } from "@/data/starting/classStartingData";
 import type { RaceEntry } from "@/data/starting/raceStartingData";
+import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { statLabel } from "@/domain/character/creation";
 import type { ZandalariLoaId } from "@/domain/character/zandalariLoa";
 import { fuzzyComboboxFilter } from "@/lib/fuzzy";
@@ -244,7 +244,8 @@ interface WizardStepContentProps {
   classStartingData: ClassStartingData | null;
   classStarterAbilities: ClassStarterAbilities;
   pathOptions: Array<{ value: ClassPathId; label: string }>;
-  level1PathDecision: ClassPathDecisionDefinition | null;
+  /** Handbook path level 1 (`choose` unset: it gives all its options). */
+  level1PathLevel: { choose?: number; options: readonly string[] } | null;
   hasChoiceAtLevel1: boolean;
   baseCharacteristics: Record<Characteristic, number | null>;
   getBaseValueOptions: (
@@ -301,7 +302,7 @@ export const WizardStepContent = memo(function WizardStepContent({
   classStartingData,
   classStarterAbilities,
   pathOptions,
-  level1PathDecision,
+  level1PathLevel,
   hasChoiceAtLevel1,
   baseCharacteristics,
   getBaseValueOptions,
@@ -552,7 +553,7 @@ export const WizardStepContent = memo(function WizardStepContent({
                   Wybierz ścieżkę, aby zobaczyć informacje o bonusach na
                   poziomie 1.
                 </Text>
-              ) : level1PathDecision ? (
+              ) : level1PathLevel ? (
                 <Card surface="inset" padding="sm">
                   <Stack gap="xs">
                     <Text size="sm" weight="semibold">
@@ -562,13 +563,13 @@ export const WizardStepContent = memo(function WizardStepContent({
                     </Text>
                     <Text size="sm">
                       {hasChoiceAtLevel1
-                        ? level1PathDecision.prompt
+                        ? `Na poziomie 1 wybierzesz ${level1PathLevel.choose} z ${level1PathLevel.options.length} (na karcie Klasa po utworzeniu postaci):`
                         : "Ta ścieżka przyznaje automatycznie na poziomie 1:"}
                     </Text>
                     <Stack gap={6}>
-                      {level1PathDecision.options.map((option) => (
-                        <Text key={option.optionId} size="xs" color="muted">
-                          • {option.title}
+                      {level1PathLevel.options.map((optionId) => (
+                        <Text key={optionId} size="xs" color="muted">
+                          • {handbookAbility(optionId)?.name ?? optionId}
                         </Text>
                       ))}
                     </Stack>

@@ -1,4 +1,5 @@
 import { adjustManualModifier } from "@/domain/character/mutations";
+import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { classResourceAsOther } from "@/domain/save/saveV2";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
@@ -120,7 +121,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const alchemyPreparationPoints = character.alchemy.alchemyPreparationPoints;
   const alchemyPreparationMax = calculateAlchemyPreparationPoints(
     getCharacteristicTotal("INT"),
-    character.pathDecisionHistory,
+    grantedPathOptionIds(character),
   );
 
   const [isEditOpen, setIsEditOpen] = useState(false);

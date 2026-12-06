@@ -8,18 +8,14 @@
  * would silently move a player's ability to another book in the migrator.
  * Use in: idMap.test.ts only. It regenerates `idMap.generated.json` and fails
  * when the checked-in file is stale (`pnpm vitest -u` rewrites it).
+ * Path and talent categories are frozen since the v1 path/talent data was deleted (#35 PR B):
+ * they are read back from the checked-in file.
  * Keep out: runtime code. The app reads the generated file through ./idMap.
  */
 import { ABILITY_SCHOOLS_BY_ID } from "@/data/abilities/classes/schools";
 import { ALCHEMY_INGREDIENTS, ALCHEMY_RECIPES } from "@/data/alchemy";
 import { CLASS_NAME } from "@/data/classes";
-import {
-  CLASS_PATH_IDS_BY_CLASS,
-  CLASS_PATH_NAME,
-} from "@/data/paths/classPathCatalog";
-import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
 import { RACE_NAME } from "@/data/races";
-import { CLASS_TALENT_DEFINITIONS } from "@/data/talents/classTalentData";
 import { ABILITY_REGISTRY_BY_ID } from "@/lib/abilityCatalog";
 import { RACE_ABILITY_BOOK_BY_ID } from "@/lib/raceAbilityBook";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
@@ -30,6 +26,7 @@ import {
   CURATED_PATH_OPTIONS,
   FALLBACK_ABILITY_PARENTS,
 } from "./curated";
+import FROZEN from "./idMap.generated.json";
 
 /** The handbook entry fields the matcher reads. */
 export interface IdMapHandbookEntry {
@@ -76,11 +73,8 @@ const nameKey = (value: string) =>
   );
 
 export const buildIdMap = (handbook: IdMapHandbookEntry[]): BuiltIdMap => {
-  const byId = new Map(handbook.map((entry) => [entry.id, entry]));
   const kind = (entryKind: string) =>
     handbook.filter((entry) => entry.kind === entryKind);
-  const childrenOf = (parentId: string) =>
-    handbook.filter((entry) => entry.parentId === parentId);
 
   // Curated ids win and seed dependent matching (abilities of a curated race).
   const map = Object.fromEntries(
@@ -162,17 +156,21 @@ export const buildIdMap = (handbook: IdMapHandbookEntry[]): BuiltIdMap => {
   for (const classId of Object.values(CLASS_ID)) {
     pick("classes", classId, kind("class"), CLASS_NAME[classId], classId);
   }
-  for (const [classId, pathIds] of Object.entries(CLASS_PATH_IDS_BY_CLASS)) {
-    const classHb = map.classes[classId];
-    for (const pathId of pathIds) {
-      pick(
-        "classPaths",
-        pathId,
-        kind("classPath").filter((entry) => entry.classId === classHb),
-        CLASS_PATH_NAME[pathId],
-      );
-    }
-  }
+  // Paths and talents are frozen (#35 PR B deleted the v1 path/talent data): their entries are
+  // carried over from the checked-in map, unmatched ones included.
+  Object.assign(map.classPaths, FROZEN.classPaths);
+  for (const [v1Id, id] of Object.entries(
+    FROZEN.abilities as Record<string, string>,
+  ))
+    if (v1Id.startsWith("path:") || v1Id.startsWith("class:talent:"))
+      map.abilities[v1Id] = id;
+  unmatched.push(
+    ...FROZEN.unmatched.filter((key) =>
+      /^(classPaths|pathLevels|talentTiers|talents|pathOptions):|^abilities:(path|class:talent):/.test(
+        key,
+      ),
+    ),
+  );
 
   // --- schools ---
   for (const [schoolId, school] of Object.entries(ABILITY_SCHOOLS_BY_ID)) {
@@ -250,77 +248,11 @@ export const buildIdMap = (handbook: IdMapHandbookEntry[]): BuiltIdMap => {
     pick("abilities", abilityId, tiers, entry.name, tail);
   }
 
-  // --- path levels & options ---
-  for (const definition of Object.values(CLASS_PATH_DEFINITIONS)) {
-    if (!definition) continue;
-    const pathHb = map.classPaths[definition.pathId];
-    if (!pathHb) continue;
-    for (const decision of definition.decisions) {
-      const v1LevelId = `${definition.pathId}::${decision.level}`;
-      const levelId = `pathLevel:${pathHb.slice("classPath:".length)}:${decision.level}`;
-      const level = byId.get(levelId);
-      if (!level) {
-        unmatched.push(`pathLevels:${v1LevelId}`);
-        continue;
-      }
-      map.pathLevels[v1LevelId] = levelId;
-      const options = childrenOf(levelId);
-      for (const option of decision.options) {
-        const key = `${definition.pathId}/${option.optionId}`;
-        if (pathOptions[key]) continue;
-        if (level.choose === undefined) {
-          // The handbook level grants everything listed; v1 bundled it into one option.
-          pathOptions[key] = options.map((entry) => entry.id);
-          continue;
-        }
-        const byTitle = options.filter(
-          (entry) => nameKey(entry.name) === nameKey(option.title),
-        );
-        if (byTitle.length === 1) {
-          pathOptions[key] = [byTitle[0].id];
-          continue;
-        }
-        // Match through the granted v1 path abilities (they map to pathOption ids).
-        const viaAbilities = (option.grants?.abilities ?? [])
-          .map((ability) => map.abilities[ability.id])
-          .filter((id): id is string => Boolean(id?.startsWith(`pathOption:`)));
-        if (viaAbilities.length) {
-          pathOptions[key] = viaAbilities;
-          continue;
-        }
-        const loose = options.filter(
-          (entry) =>
-            nameKey(entry.name).includes(nameKey(option.title)) ||
-            nameKey(option.title).includes(nameKey(entry.name)),
-        );
-        if (loose.length === 1) pathOptions[key] = [loose[0].id];
-        else unmatched.push(`pathOptions:${key}`);
-      }
-    }
-  }
-
-  // --- talents ---
-  for (const [classId, tiers] of Object.entries(CLASS_TALENT_DEFINITIONS)) {
-    for (const tier of tiers ?? []) {
-      const v1TierId = `${classId}::talent::${tier.tier}`;
-      const tierId = `talentTier:${classId}:${tier.tier}`;
-      if (!byId.has(tierId)) {
-        unmatched.push(`talentTiers:${v1TierId}`);
-        continue;
-      }
-      map.talentTiers[v1TierId] = tierId;
-      const candidates = childrenOf(tierId);
-      for (const option of tier.options) {
-        pick(
-          "talents",
-          `${classId}/${option.optionId}`,
-          candidates,
-          option.title,
-          option.optionId,
-        );
-      }
-    }
-  }
+  // --- path levels, options & talents (frozen) ---
+  Object.assign(map.pathLevels, FROZEN.pathLevels);
+  Object.assign(map.talentTiers, FROZEN.talentTiers);
+  Object.assign(map.talents, FROZEN.talents);
+  Object.assign(pathOptions, FROZEN.pathOptions);
 
   // --- alchemy ---
   const potions = kind("recipe").filter(

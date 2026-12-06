@@ -25,7 +25,7 @@ describe("unlocks and ability modifications (#35)", () => {
     expect(ability?.text).toContain("Jad Węża");
     expect(ability?.modifications).toEqual([
       expect.objectContaining({
-        sourceId: "druid_druid_druid_kla_1",
+        sourceId: "pathLevel:druid:druid_kla:1",
         ruleId: "pathOption:druid:druid_kla:1:wezowe_formy",
         rename: "Forma Kobry",
       }),
@@ -40,7 +40,7 @@ describe("unlocks and ability modifications (#35)", () => {
     );
     expect(ability?.modifications).toEqual([
       expect.objectContaining({
-        sourceId: "druid::talent::5",
+        sourceId: "talentTier:druid:5",
         note: expect.stringContaining("sojusznikowi"),
         unapplied: [],
       }),
@@ -49,8 +49,8 @@ describe("unlocks and ability modifications (#35)", () => {
 
   it("removing the talent removes its modification", () => {
     const inputs = saliInputs();
-    inputs.talentDecisions = inputs.talentDecisions.filter(
-      (decision) => decision.tier !== 5,
+    inputs.talentIds = inputs.talentIds.filter(
+      (talentId) => !talentId.startsWith("talent:druid:5:"),
     );
     const ability = derive(inputs).abilities[ORZEZWIENIE];
     expect(ability?.modifications).toEqual([]);
@@ -64,12 +64,11 @@ describe("unlocks and ability modifications (#35)", () => {
     const inputs = saliInputs();
     const derived = derive(inputs);
     expect(derived.unlockedSchools["abilitySchool:powietrze"]).toEqual([
-      "druid_druid_druid_kla_1",
+      "pathLevel:druid:druid_kla:1",
     ]);
     expect(derived.schoolMaxCircle["abilitySchool:powietrze"]).toBe(2);
-    inputs.pathDecisions = inputs.pathDecisions.filter(
-      (decision) => decision.level !== 1,
-    );
+    // Druid Kła level 1 has no choice (it gives all its options): below it, no book.
+    inputs.level = 0;
     expect(
       derive(inputs).unlockedSchools["abilitySchool:powietrze"],
     ).toBeUndefined();

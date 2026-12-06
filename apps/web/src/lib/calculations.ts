@@ -3,7 +3,6 @@
  * Use in: store derivations, stat panels, and validation logic.
  * Keep out: persistence concerns and UI state.
  */
-import type { PathDecisionRecord } from "@/types/classProgression";
 import {
   CLASS_ID,
   type ClassId,
@@ -14,18 +13,11 @@ import type { Weapon } from "@/types/schemas";
 import type { CharacteristicValue, Characteristics } from "@/types/schemas";
 
 const floor1 = (value: number): number => Math.floor(value * 10) / 10;
-const TRUCICIEL_OPTION_ID_ZESTAW_MALEGO_ALCHEMIKA =
-  "truciciel-zestaw-malego-alchemika";
-const TRUCICIEL_OPTION_ID_PRZYGOTOWANY_TRUCICIEL =
-  "truciciel-przygotowany-truciciel";
-
-const hasPathDecisionOption = (
-  records: PathDecisionRecord[],
-  optionId: string,
-): boolean =>
-  records.some((record) =>
-    record.selectedOptions.some((option) => option.optionId === optionId),
-  );
+// Handbook path options (Truciciel).
+const ZESTAW_MALEGO_ALCHEMIKA =
+  "pathOption:lotr:truciciel:4:zestaw_malego_alchemika";
+const PRZYGOTOWANY_TRUCICIEL =
+  "pathOption:lotr:truciciel:21:przygotowany_truciciel";
 
 export const CLASS_BUM_FORMULA_BY_CLASS_ID: Record<ClassId, string> = {
   [CLASS_ID.wojownik]: "1/2 x (SPT + CHA)",
@@ -444,17 +436,12 @@ export const calculatePreparationPoints = (cha: number): number => {
  */
 export const calculateAlchemyPreparationPoints = (
   intValue: number,
-  pathDecisionHistory: PathDecisionRecord[] = [],
+  /** Path options the character has (domain/engine/progression.ts › progressionState). */
+  grantedPathOptionIds: readonly string[] = [],
 ): number => {
-  const hasZestawMalegoAlchemika = hasPathDecisionOption(
-    pathDecisionHistory,
-    TRUCICIEL_OPTION_ID_ZESTAW_MALEGO_ALCHEMIKA,
-  );
-  if (!hasZestawMalegoAlchemika) return 0;
-
-  const hasPrzygotowanyTruciciel = hasPathDecisionOption(
-    pathDecisionHistory,
-    TRUCICIEL_OPTION_ID_PRZYGOTOWANY_TRUCICIEL,
+  if (!grantedPathOptionIds.includes(ZESTAW_MALEGO_ALCHEMIKA)) return 0;
+  const hasPrzygotowanyTruciciel = grantedPathOptionIds.includes(
+    PRZYGOTOWANY_TRUCICIEL,
   );
   const pool = Math.floor(1 + intValue / 20);
   return hasPrzygotowanyTruciciel ? pool * 2 : pool;

@@ -5,25 +5,26 @@
  */
 import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
 import { PuBreakdownDialog } from "@/components/skillPoints/PuBreakdownDialog";
+import { progressionOf } from "@/domain/engine/progression";
 import {
   applyExperienceCoefficient,
   calculateExperienceCoefficient,
   calculateLevelUps,
   calculateXPForNextLevel,
 } from "@/lib/calculations";
-import {
-  getMissingPathDecisionsUpToLevel,
-  prunePathDecisionsAboveLevel,
-} from "@/lib/classPathDecisions";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { calculatePuPools } from "@/lib/puSpending";
-import {
-  getMissingTalentDecisionsUpToLevel,
-  pruneTalentDecisionsAboveLevel,
-} from "@/lib/talentDecisions";
 import { useCharacterStore } from "@/store/characterStore";
-import { Badge, Button, Group, Stack, Text, Tooltip } from "@/ui";
-import { Modal, NumberInput } from "@mantine/core";
+import {
+  Badge,
+  Button,
+  Dialog,
+  Group,
+  Stack,
+  Text,
+  TextInput,
+  Tooltip,
+} from "@/ui";
 import { memo, useState } from "react";
 
 export const ExperiencePanel = memo(function ExperiencePanel() {
@@ -62,32 +63,8 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
     );
     const nextXP = Math.max(0, Math.floor(setCurrentXPDraft));
 
-    if (normalizedLevel < experience.level) {
-      const afterPathPrune = prunePathDecisionsAboveLevel(
-        character,
-        normalizedLevel,
-      );
-      const pruned = pruneTalentDecisionsAboveLevel(
-        afterPathPrune,
-        normalizedLevel,
-      );
-      const updated = {
-        ...pruned,
-        experience: {
-          ...pruned.experience,
-          level: normalizedLevel,
-          currentXP: nextXP,
-        },
-      };
-      replaceCharacter({
-        ...updated,
-        pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
-        pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(updated),
-      });
-      setIsSetModalOpen(false);
-      return;
-    }
-
+    // Path and talent picks above the level stay saved and give nothing until it is reached
+    // again; open decisions are derived from the level (domain/engine/progression.ts).
     const updated = {
       ...character,
       experience: {
@@ -97,11 +74,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
       },
     };
 
-    replaceCharacter({
-      ...updated,
-      pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
-      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(updated),
-    });
+    replaceCharacter(updated);
     setIsSetModalOpen(false);
   };
 
@@ -126,11 +99,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
       },
     };
 
-    replaceCharacter({
-      ...updated,
-      pendingPathDecisions: getMissingPathDecisionsUpToLevel(updated),
-      pendingTalentDecisions: getMissingTalentDecisionsUpToLevel(updated),
-    });
+    replaceCharacter(updated);
     setIsAddModalOpen(false);
   };
 
@@ -146,6 +115,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
   const addModalLevelsGained = addModalProjected.newLevel - experience.level;
 
   const puPools = calculatePuPools(character);
+  const progression = progressionOf(character);
 
   return (
     <>
@@ -155,8 +125,8 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
         nextLevelXP={nextLevelXP}
         generalPu={puPools.general.remaining}
         basicPu={puPools.basic.remaining}
-        pendingPathDecisions={character.pendingPathDecisions.length}
-        pendingTalentDecisions={character.pendingTalentDecisions.length}
+        pendingPathDecisions={progression.pendingPathLevelIds.length}
+        pendingTalentDecisions={progression.pendingTalentLevels.length}
         onSetExperience={openSetModal}
         onAddExperience={openAddModal}
         onOpenPuDetails={() => setIsSkillDetailsOpen(true)}
@@ -172,28 +142,32 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
         onClose={() => setIsSkillDetailsOpen(false)}
       />
 
-      <Modal
+      <Dialog
         opened={isSetModalOpen}
         onClose={() => setIsSetModalOpen(false)}
         title="Ustaw doświadczenie"
-        centered
+        size="sm"
       >
         <Stack gap="md">
-          <NumberInput
+          <TextInput
             label="Poziom"
+            type="number"
+            inputMode="numeric"
             min={1}
             max={25}
-            value={setLevelDraft}
-            onChange={(value) =>
-              setSetLevelDraft(Math.floor(Number(value) || 1))
+            value={String(setLevelDraft)}
+            onChange={(event) =>
+              setSetLevelDraft(Math.floor(Number(event.target.value) || 1))
             }
           />
-          <NumberInput
+          <TextInput
             label="Punkty doświadczenia"
+            type="number"
+            inputMode="numeric"
             min={0}
-            value={setCurrentXPDraft}
-            onChange={(value) =>
-              setSetCurrentXPDraft(Math.floor(Number(value) || 0))
+            value={String(setCurrentXPDraft)}
+            onChange={(event) =>
+              setSetCurrentXPDraft(Math.floor(Number(event.target.value) || 0))
             }
           />
           <Group justify="flex-end">
@@ -203,21 +177,23 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
             <Button onClick={saveSetExperience}>Zapisz</Button>
           </Group>
         </Stack>
-      </Modal>
+      </Dialog>
 
-      <Modal
+      <Dialog
         opened={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         title="Dodaj doświadczenie"
-        centered
+        size="sm"
       >
         <Stack gap="md">
-          <NumberInput
+          <TextInput
             label="Surowe PD z sesji"
+            type="number"
+            inputMode="numeric"
             min={0}
-            value={addRawXPDraft}
-            onChange={(value) =>
-              setAddRawXPDraft(Math.floor(Number(value) || 0))
+            value={String(addRawXPDraft)}
+            onChange={(event) =>
+              setAddRawXPDraft(Math.floor(Number(event.target.value) || 0))
             }
           />
           <Group justify="space-between">
@@ -255,7 +231,7 @@ export const ExperiencePanel = memo(function ExperiencePanel() {
             </Button>
           </Group>
         </Stack>
-      </Modal>
+      </Dialog>
     </>
   );
 });

@@ -1,13 +1,8 @@
 import { describe, expect, it } from "vitest";
 import dalinar from "../character/__fixtures__/v1-saves/dalinar.json";
 import { parseV1Character } from "../character/persistence";
-import {
-  type GrantSource,
-  LEGACY_SKILL_GRANT_SOURCE,
-  type PendingConditional,
-  derive,
-  resolveConditionals,
-} from "./derive";
+import { LEGACY_SKILL_GRANT_SOURCE, derive } from "./derive";
+import { type GrantedEntry, walkGrants } from "./handbookGrants";
 import { type EngineInputs, inputsFromV1Character } from "./inputs";
 
 const dalinarInputs = (): EngineInputs => {
@@ -16,25 +11,26 @@ const dalinarInputs = (): EngineInputs => {
   return inputsFromV1Character(character).inputs;
 };
 
-const ABILITY = "school:test:ability";
+// Truciciel L21 "Niesamowity Konsument": Częsty Konsument, or 2 PU when already owned.
+const KONSUMENT = "pathOption:lotr:truciciel:21:niesamowity_konsument";
+const CZESTY = "talent:lotr:5:czesty_konsument";
 
-const grant = (key: string, order: number): GrantSource => ({
-  sourceId: key,
-  key,
+const konsument = (sourceId: string, order: number): GrantedEntry => ({
+  sourceId,
+  entryId: KONSUMENT,
   order,
-  effects: { abilities: [{ abilityId: ABILITY }] },
 });
 
-const conditional = (key: string, order: number): PendingConditional => ({
-  sourceId: key,
-  key,
-  order,
-  abilityId: ABILITY,
-  generalPu: 2,
-});
-
-const outcome = (source: GrantSource) =>
-  source.effects.abilities ? "ability" : "pu";
+const outcomes = (entries: GrantedEntry[], bought: string[] = []) =>
+  walkGrants(entries, {}, new Set(bought))
+    .grants.filter((reached) => reached.entryId === KONSUMENT)
+    .map((reached) =>
+      reached.grant.kind === "ability"
+        ? "ability"
+        : reached.grant.kind === "points"
+          ? "pu"
+          : reached.grant.kind,
+    );
 
 describe("derive (#35)", () => {
   // Two v1 ids of one handbook entry are merged by the save migration (v2→v3).
@@ -70,8 +66,8 @@ describe("derive (#35)", () => {
 describe("skill grants from the handbook (#35 grants rebuilt from choices)", () => {
   const fresh = (overrides: Partial<EngineInputs>): EngineInputs => ({
     ...dalinarInputs(),
-    pathDecisions: [],
-    talentDecisions: [],
+    pathOptionIds: [],
+    talentIds: [],
     boughtAbilityIds: [],
     customAbilityIds: [],
     boughtSkillLevels: {},
@@ -252,39 +248,29 @@ describe("skill grants from the handbook (#35 grants rebuilt from choices)", () 
 });
 
 describe("ability or PU when already owned", () => {
-  it("gives the ability once and PU once for two conditionals", () => {
-    const resolved = resolveConditionals(
-      [],
-      [conditional("a", 5), conditional("b", 10)],
-      new Set(),
-    );
-    expect(resolved.map(outcome)).toEqual(["ability", "pu"]);
+  it("gives the ability when not owned", () => {
+    expect(outcomes([konsument("level21", 21)])).toEqual(["ability"]);
   });
 
-  it("counts a sibling option at the same level as owned", () => {
-    const resolved = resolveConditionals(
-      [grant("level5:other", 5)],
-      [conditional("level5:this", 5)],
-      new Set(),
-    );
-    expect(resolved.map(outcome)).toEqual(["pu"]);
+  it("gives PU when the talent was picked earlier", () => {
+    expect(
+      outcomes([
+        { sourceId: "tier5", entryId: CZESTY, order: 5 },
+        konsument("level21", 21),
+      ]),
+    ).toEqual(["pu"]);
   });
 
-  it("ignores grants gained later and the option's own grants", () => {
-    const resolved = resolveConditionals(
-      [grant("level10", 10), grant("level5", 5)],
-      [conditional("level5", 5)],
-      new Set(),
-    );
-    expect(resolved.map(outcome)).toEqual(["ability"]);
+  it("ignores the talent picked later", () => {
+    expect(
+      outcomes([
+        konsument("level21", 21),
+        { sourceId: "tier25", entryId: CZESTY, order: 25 },
+      ]),
+    ).toEqual(["ability"]);
   });
 
   it("counts a bought ability as owned", () => {
-    const resolved = resolveConditionals(
-      [],
-      [conditional("a", 5)],
-      new Set([ABILITY]),
-    );
-    expect(resolved.map(outcome)).toEqual(["pu"]);
+    expect(outcomes([konsument("level21", 21)], [CZESTY])).toEqual(["pu"]);
   });
 });

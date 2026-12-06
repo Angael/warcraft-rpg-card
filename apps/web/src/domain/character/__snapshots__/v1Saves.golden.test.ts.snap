@@ -453,6 +453,7 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
       "sessionRawXP": 0,
     },
     "faithOrPatron": "",
+    "grantChoices": {},
     "grantLedger": {
       "abilityOwnershipById": {
         "class:talent:wojownik:krzykacz": {
@@ -779,6 +780,7 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
       },
     ],
     "pathId": "wojownik_gladiator",
+    "pathOptionIds": [],
     "pendingPathDecisions": [],
     "pendingTalentDecisions": [],
     "phobias": "",
@@ -937,6 +939,7 @@ exports[`v1 saves golden snapshot (#35) > derives dalinar unchanged 1`] = `
         "tier": 10,
       },
     ],
+    "talentIds": [],
     "talentPointBonuses": {
       "freeBasicPu": 0,
       "triumfBaseline": 1,
@@ -1817,6 +1820,7 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
       "sessionRawXP": 0,
     },
     "faithOrPatron": "",
+    "grantChoices": {},
     "grantLedger": {
       "abilityOwnershipById": {
         "class:talent:druid:symbioza": {
@@ -2077,6 +2081,7 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
       },
     ],
     "pathId": "druid_druid_kla",
+    "pathOptionIds": [],
     "pendingPathDecisions": [],
     "pendingTalentDecisions": [],
     "phobias": "",
@@ -2235,6 +2240,7 @@ exports[`v1 saves golden snapshot (#35) > derives sali unchanged 1`] = `
         "tier": 10,
       },
     ],
+    "talentIds": [],
     "talentPointBonuses": {
       "freeBasicPu": 0,
       "triumfBaseline": 0,
@@ -3226,6 +3232,7 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
       "sessionRawXP": 0,
     },
     "faithOrPatron": "",
+    "grantChoices": {},
     "grantLedger": {
       "abilityOwnershipById": {
         "class:talent:lotr:dziedzictwo_zlodzieja": {
@@ -3490,6 +3497,7 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
       },
     ],
     "pathId": "lotr_truciciel",
+    "pathOptionIds": [],
     "pendingPathDecisions": [],
     "pendingTalentDecisions": [],
     "phobias": "",
@@ -3650,6 +3658,7 @@ exports[`v1 saves golden snapshot (#35) > derives zhaara unchanged 1`] = `
         "tier": 10,
       },
     ],
+    "talentIds": [],
     "talentPointBonuses": {
       "freeBasicPu": 4,
       "triumfBaseline": 0,

@@ -3869,6 +3869,11 @@
         "kind": "schoolCircle",
         "schoolId": "abilitySchool:ksiega_tajemnic_alchemicznych_krag_i",
         "circle": 3
+      },
+      {
+        "kind": "points",
+        "pool": "alchemyRecipePu",
+        "amount": 3
       }
     ],
     "pathOption:lotr:truciciel:16:1_wybrana_mikstura_trzeciego_poziomu_nawet": [
@@ -9020,6 +9025,22 @@
       {
         "kind": "ability",
         "abilityId": "ability:protekcja:okrzyk_obronny"
+      }
+    ],
+    "pathOption:lotr:truciciel:21:niesamowity_konsument": [
+      {
+        "kind": "abilityOrPoints",
+        "abilityId": "talent:lotr:5:czesty_konsument",
+        "pool": "generalPu",
+        "amount": 2
+      }
+    ],
+    "pathOption:mag:mag_starszej_drogi:17:tarcza_many": [
+      {
+        "kind": "abilityOrPoints",
+        "abilityId": "ability:ksiega_mocy_tajemnych:oslona_mocy_tajemnych",
+        "pool": "generalPu",
+        "amount": 2
       }
     ]
   },

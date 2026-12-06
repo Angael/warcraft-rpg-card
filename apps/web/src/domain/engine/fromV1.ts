@@ -9,7 +9,6 @@
  * purchases), never from stored totals. The name is historical.
  * Keep out: writes to the character.
  */
-import { CLASS_PATH_NAME } from "@/data/paths/classPathCatalog";
 import { migratedV1Inputs } from "@/domain/save/migrateV1";
 import {
   WOW_CLASS_NAMES_BY_ID,
@@ -17,7 +16,7 @@ import {
 } from "@/lib/wowReferenceData";
 import type { Character } from "@/types/character";
 import { CHARACTER_SCHEMA_VERSION } from "@/types/character";
-import type { ClassId, ClassPathId, RaceId } from "@/types/enums";
+import type { ClassId, RaceId } from "@/types/enums";
 import type { SkillsByKey } from "@/types/schemas/skills";
 import { current, isDraft } from "immer";
 import {
@@ -28,6 +27,7 @@ import {
 } from "./derive";
 import { handbookNameOf } from "./handbookUnlocks";
 import { inputsFromCharacter } from "./inputs";
+import { classPathEntry, pathLevelEntry, talentTierEntry } from "./progression";
 import type { SkillContribution } from "./skills";
 
 export interface V1Derived extends DerivedCharacter {
@@ -88,19 +88,13 @@ const KIND_LABELS: Record<string, string> = {
   modifier: "Ręczna zmiana",
 };
 
-// v1 source ids: path decisions are "<classId>_<pathId>_<level>", talents
-// "<classId>::talent::<tier>".
-const TALENT_SOURCE = /::talent::(\d+)$/;
-const PATH_SOURCE = /_(\d+)$/;
+// Path options and talents count under their path level
+// ("pathLevel:wojownik:gladiator:4") or talent tier ("talentTier:wojownik:5").
 const pathSourceLabel = (sourceId: string): string | undefined => {
-  const level = PATH_SOURCE.exec(sourceId)?.[1];
+  const level = pathLevelEntry(sourceId);
   if (!level) return undefined;
-  const pathId = (Object.keys(CLASS_PATH_NAME) as ClassPathId[]).find((id) =>
-    sourceId.endsWith(`_${id}_${level}`),
-  );
-  return pathId
-    ? `Ścieżka: ${CLASS_PATH_NAME[pathId]} (poziom ${level})`
-    : undefined;
+  const name = classPathEntry(level.classPathId)?.name;
+  return `Ścieżka: ${name ?? level.classPathId} (poziom ${level.level})`;
 };
 
 /** Human label for a breakdown source id ("class:wojownik" → "Klasa: Wojownik"). */
@@ -116,7 +110,7 @@ export const sourceLabel = (
     return "Dawna zdolność (podręcznik jej nie daje)";
   }
   const handbookName = handbookNameOf(sourceId);
-  const talentTier = TALENT_SOURCE.exec(sourceId)?.[1];
+  const talentTier = talentTierEntry(sourceId)?.level;
   if (talentTier) return `Talent (poziom ${talentTier})`;
   const path = pathSourceLabel(sourceId);
   if (path) return path;

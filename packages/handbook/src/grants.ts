@@ -29,6 +29,7 @@
  *   form", "per item", "at level N", "if you have X", formulas of other stats). Several sources
  *   add up. `characteristicChoice` is "+N do wybranej Cechy": the pick (a characteristic id) is
  *   stored under `choiceKey(entryId, id)` like a choice; no pick, no bonus (pending).
+ * - `abilityOrPoints`: the ability, or PU when the character already owns it (see the type).
  * - `ability`: the entry gives that ability, so the ability's own grants reach the character
  *   through it. On a race or origin it mirrors the handbook's parentage exactly (every child
  *   ability, nothing else; the validator checks both ways), and such an ability counts only through
@@ -109,9 +110,25 @@ export type Grant =
   | SkillChanceGrant
   | StatGrant
   | AbilityGrant
+  | AbilityOrPointsGrant
   | ChoiceGrant
   | UnlockGrant
   | ModifyAbilityGrant;
+
+/**
+ * "otrzymujesz talent „Częsty Konsument” (jeśli już go posiadasz, otrzymujesz zamiast tego
+ * +2 PU)": the ability (or talent), or the points when the character already owns it. Judged
+ * when the option is gained: owned means bought, or given by another source gained at the same
+ * level or earlier (a talent picked at a lower tier, an earlier grant). Several of these for one
+ * ability resolve in source order, so the second one gives the points.
+ */
+export interface AbilityOrPointsGrant {
+  kind: "abilityOrPoints";
+  /** Handbook ability or talent id. */
+  abilityId: string;
+  pool: GrantPointPool;
+  amount: number;
+}
 
 // ---------------------------------------------------------------------------------------------
 // Unlocks and ability modifications (#35 "Grants rebuilt from choices", unlocks area).
@@ -379,7 +396,9 @@ export interface SpeedGrant {
 /**
  * PU pools. `generalPu`: "+1 PU", "Otrzymujesz 2 PU"; `freeBasicPu`: PU for basic skills;
  * `battleSkillPu` / `advancedSkillPu`: PU for battle / advanced skills; `abilityPu`: PU for
- * abilities. PU restricted to one book stays in the entry's text (unlocks area).
+ * abilities; `alchemyRecipePu`: PU for recipes of Księga Tajemnic Alchemicznych ("3 PU do
+ * wydania na zawartość tejże księgi"), the sheet's alchemy pool. PU restricted to any other book
+ * stays in the entry's text (unlocks area).
  */
 export const GRANT_POINT_POOLS = [
   "generalPu",
@@ -387,6 +406,7 @@ export const GRANT_POINT_POOLS = [
   "battleSkillPu",
   "advancedSkillPu",
   "abilityPu",
+  "alchemyRecipePu",
 ] as const;
 export type GrantPointPool = (typeof GRANT_POINT_POOLS)[number];
 

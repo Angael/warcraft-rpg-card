@@ -8,7 +8,7 @@ import {
   getRaceStartingData,
 } from "@/data/starting/raceStartingData";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
-import { buildPathDecisionSourceId } from "@/lib/classPathDecisions";
+import { handbookClassPathId, pathLevelsOf } from "@/domain/engine/progression";
 import { getClassStartingData } from "@/lib/classStartingData";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
@@ -38,15 +38,12 @@ export const getStartingDuplicateRefunds = (
   const raceSource = `race:${character.raceId}`;
   const originSource = `origin:${character.originId}`;
   const classSource = `class:${character.classId}`;
-  const startingPathSources = character.pathDecisionHistory
-    .filter((decision) => decision.level === 1)
-    .map((decision) =>
-      buildPathDecisionSourceId(
-        decision.classId,
-        decision.pathId,
-        decision.level,
-      ),
-    );
+  // The path's level-1 options count under their path level (engine source).
+  const startingPathSources = pathLevelsOf(
+    handbookClassPathId(character.pathId),
+  )
+    .filter((level) => level.level === 1)
+    .map((level) => level.id);
   const creationSources = [
     ...new Set([raceSource, originSource, classSource, ...startingPathSources]),
   ];

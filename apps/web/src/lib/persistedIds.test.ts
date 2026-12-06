@@ -1,63 +1,21 @@
-import { ALL_CLASS_TALENT_ABILITIES } from "@/data/abilities/classes/talents";
 /**
  * Why: freeze all persisted identifiers in one place so accidental renames fail tests.
- * Use in: save-compatibility checks for skills, path decisions, talent decisions, and abilities.
+ * Use in: save-compatibility checks for skill keys.
  * Keep out: runtime migration or UI-specific validation.
  */
-import { ALL_PATH_ABILITIES } from "@/data/abilities/paths";
-import { CLASS_PATH_DEFINITIONS } from "@/data/paths/classPathData";
-import { CLASS_TALENT_DEFINITIONS } from "@/data/talents/classTalentData";
 import { SKILL_REFERENCES } from "@/lib/skillReferenceData";
 import { describe, expect, it } from "vitest";
 
+// Path and talent decision ids and v1 path/talent ability ids were frozen here until #35 PR B;
+// saves now store handbook ids, and the v1 ids live on only in the frozen id map
+// (domain/engine/idMap/idMap.generated.json), which its own test keeps unchanged.
 const collectPersistedIds = () => {
-  const pathDecisionOptionIds = Object.values(CLASS_PATH_DEFINITIONS)
-    .flatMap((definition) => {
-      if (!definition) return [] as string[];
-      return definition.decisions.flatMap((decision) =>
-        decision.options.map(
-          (option) =>
-            `${definition.classId}::${definition.pathId}::${decision.level}::${option.optionId}`,
-        ),
-      );
-    })
-    .sort();
-
-  const talentDecisionOptionIds = Object.entries(CLASS_TALENT_DEFINITIONS)
-    .flatMap(([classId, definitions]) =>
-      (definitions ?? []).flatMap((definition) =>
-        definition.options.map(
-          (option) => `${classId}::${definition.tier}::${option.optionId}`,
-        ),
-      ),
-    )
-    .sort();
-
   const skillKeys = SKILL_REFERENCES.map((skill) => skill.key).sort();
-
-  const pathAbilityIds = ALL_PATH_ABILITIES.flatMap((book) =>
-    Object.values(book).map((ability) => ability.id),
-  ).sort();
-
-  const classTalentAbilityIds = ALL_CLASS_TALENT_ABILITIES.flatMap((book) =>
-    Object.values(book).map((ability) => ability.id),
-  ).sort();
-
   return {
     instructions:
       "If this snapshot changed because you intentionally added new persisted IDs, review the diff and refresh it with: pnpm test:persisted-ids:update. If an existing ID/key changed, revert the rename instead of updating this snapshot.",
-    counts: {
-      pathDecisionOptionIds: pathDecisionOptionIds.length,
-      talentDecisionOptionIds: talentDecisionOptionIds.length,
-      skillKeys: skillKeys.length,
-      pathAbilityIds: pathAbilityIds.length,
-      classTalentAbilityIds: classTalentAbilityIds.length,
-    },
-    pathDecisionOptionIds,
-    talentDecisionOptionIds,
+    counts: { skillKeys: skillKeys.length },
     skillKeys,
-    pathAbilityIds,
-    classTalentAbilityIds,
   };
 };
 
@@ -65,167 +23,10 @@ describe("persisted identifiers", () => {
   it("match the approved save-compatible snapshot", () => {
     expect(collectPersistedIds()).toMatchInlineSnapshot(`
       {
-        "classTalentAbilityIds": [
-          "class:talent:druid:bardzo_gwaltowny_wzrost",
-          "class:talent:druid:druid_pazura",
-          "class:talent:druid:drzewiec",
-          "class:talent:druid:dzikie_odnowienie",
-          "class:talent:druid:kompost",
-          "class:talent:druid:konstelacja",
-          "class:talent:druid:naturalna_korelacja",
-          "class:talent:druid:niebieskie_dziecko",
-          "class:talent:druid:oczy_ziemi",
-          "class:talent:druid:oczyszczajace_wody",
-          "class:talent:druid:odnowienie",
-          "class:talent:druid:oslona_dziczy",
-          "class:talent:druid:potega_znakow",
-          "class:talent:druid:straznik_rownowagi",
-          "class:talent:druid:symbioza",
-          "class:talent:druid:wieksze_orzezwienie",
-          "class:talent:druid:wielki_uzdrowiciel",
-          "class:talent:druid:zwierzeca_dusza",
-          "class:talent:lotr:brudne_sztuczki",
-          "class:talent:lotr:cichy_ale_zabojczy",
-          "class:talent:lotr:czesty_konsument",
-          "class:talent:lotr:dziedzictwo_zlodzieja",
-          "class:talent:lotr:grupowe_ukrycie",
-          "class:talent:lotr:komfort_przede_wszystkim",
-          "class:talent:lotr:mistrz_uderzenia",
-          "class:talent:lotr:mistrz_zasadzki",
-          "class:talent:lotr:nadbieg",
-          "class:talent:lotr:najwiekszy_szermierz",
-          "class:talent:lotr:patroszacy_strzal",
-          "class:talent:lotr:pewny_krok_i_reka_na_spluwie",
-          "class:talent:lotr:popychadlo",
-          "class:talent:lotr:przewaga",
-          "class:talent:lotr:skupienie_cieni",
-          "class:talent:lotr:szybka_trutka",
-          "class:talent:lotr:treningi_sprawnosciowe",
-          "class:talent:lotr:zabojca_cieni",
-          "class:talent:wojownik:bohaterski_wizerunek",
-          "class:talent:wojownik:drugi_oddech",
-          "class:talent:wojownik:empatyczny_gniew",
-          "class:talent:wojownik:heroiczna_szarza",
-          "class:talent:wojownik:krzykacz",
-          "class:talent:wojownik:prawdziwy_berserker",
-          "class:talent:wojownik:rozbicie_czaszki",
-          "class:talent:wojownik:smiala_szarza",
-          "class:talent:wojownik:smiertelnie_spokojny",
-          "class:talent:wojownik:smoczy_ryk",
-          "class:talent:wojownik:specjalizacja_furia",
-          "class:talent:wojownik:specjalizacja_orez",
-          "class:talent:wojownik:specjalizacja_protekcja",
-          "class:talent:wojownik:straszliwy_okrzyk",
-          "class:talent:wojownik:szarze_za_szarzami",
-          "class:talent:wojownik:tratujaca_szarza",
-          "class:talent:wojownik:triumfalny_okrzyk",
-          "class:talent:wojownik:utrzymanie_pozycji",
-          "class:talent:wojownik:zapas_gniewu",
-        ],
         "counts": {
-          "classTalentAbilityIds": 55,
-          "pathAbilityIds": 45,
-          "pathDecisionOptionIds": 47,
           "skillKeys": 31,
-          "talentDecisionOptionIds": 55,
         },
         "instructions": "If this snapshot changed because you intentionally added new persisted IDs, review the diff and refresh it with: pnpm test:persisted-ids:update. If an existing ID/key changed, revert the rename instead of updating this snapshot.",
-        "pathAbilityIds": [
-          "path:czarnoksieznik:plugawiciel_krwi:demoniczna_krew",
-          "path:czarnoksieznik:plugawiciel_krwi:demony_z_krwi",
-          "path:czarnoksieznik:plugawiciel_krwi:fel_w_zylach",
-          "path:czarnoksieznik:plugawiciel_krwi:kula_krwi",
-          "path:czarnoksieznik:plugawiciel_krwi:oblakana_magia_krwi",
-          "path:czarnoksieznik:plugawiciel_krwi:rozbryzg",
-          "path:czarnoksieznik:plugawiciel_krwi:skaziciel",
-          "path:czarnoksieznik:plugawiciel_krwi:wypalenie_krwi",
-          "path:czarnoksieznik:plugawiciel_krwi:wyssanie_krwi",
-          "path:czarnoksieznik:plugawiciel_krwi:zasilenie_zyciem",
-          "path:druid:druid_kla:druidyczny_sen",
-          "path:druid:druid_kla:dusiciel",
-          "path:druid:druid_kla:grom_z_jasnego_nieba",
-          "path:druid:druid_kla:gruczoly_jadowe",
-          "path:druid:druid_kla:moc_natury",
-          "path:druid:druid_kla:objecia_koszmaru",
-          "path:druid:druid_kla:oczyszczony_druid_kla",
-          "path:druid:druid_kla:paraliz",
-          "path:druid:druid_kla:placzace_weze",
-          "path:druid:druid_kla:weze_to_musza_byc_weze",
-          "path:druid:druid_kla:wezowe_formy",
-          "path:druid:druid_kla:zwinne_wicie",
-          "path:lotr:truciciel:dlugotrwale_trucizny",
-          "path:lotr:truciciel:dodatkowe_mikstury_1",
-          "path:lotr:truciciel:dodatkowe_mikstury_2_3",
-          "path:lotr:truciciel:lepsze_trucizny",
-          "path:lotr:truciciel:niesamowity_konsument",
-          "path:lotr:truciciel:prawdziwy_alchemik",
-          "path:lotr:truciciel:przygotowany_truciciel",
-          "path:lotr:truciciel:trwale_trucizny",
-          "path:lotr:truciciel:wytrwaly_zielarz",
-          "path:lotr:truciciel:zatruta_precyzja",
-          "path:lotr:truciciel:zestaw_malego_alchemika",
-          "path:wojownik:gladiator:dodatkowy_gniew_na_start",
-          "path:wojownik:gladiator:mistrz_areny",
-          "path:wojownik:gladiator:ostrze_gniewu",
-          "path:wojownik:gladiator:rozdzierajace_uderzenia",
-          "path:wojownik:gladiator:specjalizacja_blizniacze_ostrza",
-          "path:wojownik:gladiator:specjalizacja_bron_drzewcowa",
-          "path:wojownik:gladiator:specjalizacja_miecze",
-          "path:wojownik:gladiator:specjalizacja_mloty",
-          "path:wojownik:gladiator:specjalizacja_tarcze",
-          "path:wojownik:gladiator:specjalizacja_topory",
-          "path:wojownik:gladiator:specjalizacja_wielkie_ostrze",
-          "path:wojownik:gladiator:ulubieniec_tlumu",
-        ],
-        "pathDecisionOptionIds": [
-          "czarnoksieznik::czarnoksieznik_plugawiciel_krwi::12::plugawiciel-demoniczna-krew",
-          "czarnoksieznik::czarnoksieznik_plugawiciel_krwi::12::plugawiciel-kula-krwi",
-          "czarnoksieznik::czarnoksieznik_plugawiciel_krwi::17::plugawiciel-wypalenie-krwi",
-          "czarnoksieznik::czarnoksieznik_plugawiciel_krwi::1::plugawiciel-krwi-podstawy",
-          "czarnoksieznik::czarnoksieznik_plugawiciel_krwi::23::plugawiciel-fel-w-zylach",
-          "czarnoksieznik::czarnoksieznik_plugawiciel_krwi::3::plugawiciel-demony-z-krwi",
-          "czarnoksieznik::czarnoksieznik_plugawiciel_krwi::3::plugawiciel-wyssanie-krwi",
-          "czarnoksieznik::czarnoksieznik_plugawiciel_krwi::9::plugawiciel-rozbryzg",
-          "czarnoksieznik::czarnoksieznik_plugawiciel_krwi::9::plugawiciel-skaziciel",
-          "druid::druid_druid_kla::12::druid-kla-weze-to-musza-byc-weze",
-          "druid::druid_druid_kla::12::druid-kla-zwinne-wicie",
-          "druid::druid_druid_kla::17::druid-kla-gruczoly-jadowe",
-          "druid::druid_druid_kla::17::druid-kla-paraliz",
-          "druid::druid_druid_kla::1::druid-kla-formy-i-moc",
-          "druid::druid_druid_kla::22::druid-kla-objecia-koszmaru",
-          "druid::druid_druid_kla::22::druid-kla-oczyszczony-druid-kla",
-          "druid::druid_druid_kla::4::druid-kla-grom-z-jasnego-nieba",
-          "druid::druid_druid_kla::4::druid-kla-placzace-weze",
-          "druid::druid_druid_kla::9::druid-kla-druidyczny-sen",
-          "druid::druid_druid_kla::9::druid-kla-dusiciel",
-          "lotr::lotr_truciciel::13::truciciel-lepsze-trucizny",
-          "lotr::lotr_truciciel::13::truciciel-prawdziwy-alchemik",
-          "lotr::lotr_truciciel::16::truciciel-zatruta-precyzja-i-premie",
-          "lotr::lotr_truciciel::1::truciciel-podstawy",
-          "lotr::lotr_truciciel::21::truciciel-niesamowity-konsument",
-          "lotr::lotr_truciciel::21::truciciel-przygotowany-truciciel",
-          "lotr::lotr_truciciel::4::truciciel-zestaw-malego-alchemika",
-          "lotr::lotr_truciciel::9::truciciel-dlugotrwale-trucizny",
-          "lotr::lotr_truciciel::9::truciciel-wytrwaly-zielarz",
-          "wojownik::wojownik_gladiator::11::bonus-gniew-start",
-          "wojownik::wojownik_gladiator::11::minus1zycia-plus5cecha",
-          "wojownik::wojownik_gladiator::11::plus2-cecha",
-          "wojownik::wojownik_gladiator::11::plus4-cha",
-          "wojownik::wojownik_gladiator::16::mistrz-areny-plus2str-plus2cha",
-          "wojownik::wojownik_gladiator::1::awanturnik",
-          "wojownik::wojownik_gladiator::1::niewolnik",
-          "wojownik::wojownik_gladiator::1::zawodowiec",
-          "wojownik::wojownik_gladiator::22::ostrze-gniewu",
-          "wojownik::wojownik_gladiator::22::rozdzierajace-uderzenia",
-          "wojownik::wojownik_gladiator::4::spec-drzewcowa",
-          "wojownik::wojownik_gladiator::4::spec-miecze",
-          "wojownik::wojownik_gladiator::4::spec-mloty",
-          "wojownik::wojownik_gladiator::4::spec-topory",
-          "wojownik::wojownik_gladiator::7::blizniacze-ostrza",
-          "wojownik::wojownik_gladiator::7::spec-tarcze",
-          "wojownik::wojownik_gladiator::7::ulubieniec-tlumu",
-          "wojownik::wojownik_gladiator::7::wielkie-ostrze",
-        ],
         "skillKeys": [
           "akrobatyka",
           "atletyka",
@@ -258,63 +59,6 @@ describe("persisted identifiers", () => {
           "zastraszanie",
           "zbieranie-informacji",
           "zegluga",
-        ],
-        "talentDecisionOptionIds": [
-          "druid::10::druid_pazura",
-          "druid::10::straznik_rownowagi",
-          "druid::10::wielki_uzdrowiciel",
-          "druid::15::drzewiec",
-          "druid::15::kompost",
-          "druid::15::oczy_ziemi",
-          "druid::20::niebieskie_dziecko",
-          "druid::20::odnowienie",
-          "druid::20::oslona_dziczy",
-          "druid::20::zwierzeca_dusza",
-          "druid::25::bardzo_gwaltowny_wzrost",
-          "druid::25::dzikie_odnowienie",
-          "druid::25::konstelacja",
-          "druid::25::potega_znakow",
-          "druid::5::naturalna_korelacja",
-          "druid::5::oczyszczajace_wody",
-          "druid::5::symbioza",
-          "druid::5::wieksze_orzezwienie",
-          "lotr::10::cichy_ale_zabojczy",
-          "lotr::10::najwiekszy_szermierz",
-          "lotr::10::zabojca_cieni",
-          "lotr::15::grupowe_ukrycie",
-          "lotr::15::mistrz_zasadzki",
-          "lotr::15::popychadlo",
-          "lotr::15::szybka_trutka",
-          "lotr::20::nadbieg",
-          "lotr::20::pewny_krok_i_reka_na_spluwie",
-          "lotr::20::przewaga",
-          "lotr::25::brudne_sztuczki",
-          "lotr::25::komfort_przede_wszystkim",
-          "lotr::25::mistrz_uderzenia",
-          "lotr::25::skupienie_cieni",
-          "lotr::5::czesty_konsument",
-          "lotr::5::dziedzictwo_zlodzieja",
-          "lotr::5::patroszacy_strzal",
-          "lotr::5::treningi_sprawnosciowe",
-          "wojownik::10::specjalizacja_furia",
-          "wojownik::10::specjalizacja_orez",
-          "wojownik::10::specjalizacja_protekcja",
-          "wojownik::15::smiala_szarza",
-          "wojownik::15::smoczy_ryk",
-          "wojownik::15::utrzymanie_pozycji",
-          "wojownik::15::zapas_gniewu",
-          "wojownik::20::empatyczny_gniew",
-          "wojownik::20::heroiczna_szarza",
-          "wojownik::20::rozbicie_czaszki",
-          "wojownik::20::triumfalny_okrzyk",
-          "wojownik::25::drugi_oddech",
-          "wojownik::25::prawdziwy_berserker",
-          "wojownik::25::smiertelnie_spokojny",
-          "wojownik::25::szarze_za_szarzami",
-          "wojownik::5::bohaterski_wizerunek",
-          "wojownik::5::krzykacz",
-          "wojownik::5::straszliwy_okrzyk",
-          "wojownik::5::tratujaca_szarza",
         ],
       }
     `);

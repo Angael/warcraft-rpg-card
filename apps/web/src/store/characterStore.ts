@@ -47,6 +47,12 @@ import {
   setZandalariLoa,
 } from "@/domain/character/zandalariLoa";
 import { deriveFromV1 } from "@/domain/engine/fromV1";
+import {
+  handbookClassId,
+  handbookClassPathId,
+  pathLevelEntry,
+  talentLevelsOf,
+} from "@/domain/engine/progression";
 import { trackSaveMigration } from "@/domain/save/migrationAnalytics";
 import {
   CHARACTER_STORAGE_KEY,
@@ -69,7 +75,6 @@ import type {
   PhysicalAttributes,
 } from "@/types/character";
 import { createDefaultCharacter } from "@/types/character";
-import type { PendingPathDecision } from "@/types/classProgression";
 import type { Characteristic } from "@/types/enums";
 import type { ModifierTarget } from "@/types/modifiers";
 import type {
@@ -200,7 +205,21 @@ interface CharacterState {
   // Data management
   setCharacterFromCreation: (character: Character) => void;
   replaceCharacter: (character: Character) => void;
-  setPendingPathDecisions: (pending: PendingPathDecision[]) => void;
+  /**
+   * Sets the picks of one path level (handbook pathOption ids) and their grant choice picks
+   * (`grantChoices[choiceKey(entryId, choiceId)]`); an empty list reopens the level.
+   */
+  setPathLevelPicks: (
+    pathLevelId: string,
+    optionIds: string[],
+    grantChoices?: Record<string, string>,
+  ) => void;
+  /** Sets the talent picked at a talent level (null reopens it). */
+  setTalentPick: (
+    level: number,
+    talentId: string | null,
+    grantChoices?: Record<string, string>,
+  ) => void;
   exportJSON: () => string;
   importJSON: (
     json: string,
@@ -586,12 +605,56 @@ export const useCharacterStore = create<CharacterState>()(
             adjustManualModifier(character, target, delta),
           ),
 
-        setPendingPathDecisions: (pending: PendingPathDecision[]) =>
-          updateDerivedCharacter((character) =>
-            produce(character, (draft) => {
-              draft.pendingPathDecisions = pending;
-            }),
-          ),
+        setPathLevelPicks: (
+          pathLevelId: string,
+          optionIds: string[],
+          grantChoices: Record<string, string> = {},
+        ) =>
+          updateDerivedCharacter((character) => {
+            const levelOptions = new Set(
+              pathLevelEntry(pathLevelId)?.options ?? [],
+            );
+            const nextChoices = { ...(character.grantChoices ?? {}) };
+            for (const key of Object.keys(nextChoices))
+              if (levelOptions.has(key.split("/")[0])) delete nextChoices[key];
+            return {
+              ...character,
+              pathOptionIds: [
+                ...(character.pathOptionIds ?? []).filter(
+                  (id) => !levelOptions.has(id),
+                ),
+                ...optionIds,
+              ],
+              grantChoices: { ...nextChoices, ...grantChoices },
+            };
+          }),
+
+        setTalentPick: (
+          level: number,
+          talentId: string | null,
+          grantChoices: Record<string, string> = {},
+        ) =>
+          updateDerivedCharacter((character) => {
+            const levelTalents = new Set(
+              talentLevelsOf(
+                handbookClassId(character.classId),
+                handbookClassPathId(character.pathId),
+              ).find((entry) => entry.level === level)?.talentIds ?? [],
+            );
+            const nextChoices = { ...(character.grantChoices ?? {}) };
+            for (const key of Object.keys(nextChoices))
+              if (levelTalents.has(key.split("/")[0])) delete nextChoices[key];
+            return {
+              ...character,
+              talentIds: [
+                ...(character.talentIds ?? []).filter(
+                  (id) => !levelTalents.has(id),
+                ),
+                ...(talentId ? [talentId] : []),
+              ],
+              grantChoices: { ...nextChoices, ...grantChoices },
+            };
+          }),
 
         exportJSON: () => {
           const { character } = get();

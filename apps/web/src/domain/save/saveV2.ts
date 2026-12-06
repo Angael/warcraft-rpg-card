@@ -1,7 +1,9 @@
 /**
- * Why: the save format (#35; v3 since abilities use handbook ids, v2 had v1
- * ids): the save holds only the player's inputs, and everything the engine
- * derives is filled back in on load.
+ * Why: the save format (#35; v4 since path and talent picks use handbook ids,
+ * v3 since abilities do, v2 had v1 ids): the save holds only the player's
+ * inputs, and everything the engine derives is filled back in on load.
+ * Open level-up decisions are derived from the level (domain/engine/progression.ts),
+ * not saved.
  * - `toSave(character)` strips every derived field (grant ledger,
  *   characteristic bonuses, maxima, ranks, chance bonuses, granted abilities,
  *   unlocked books, combat totals) and keeps identity, decisions, purchases,
@@ -39,8 +41,6 @@ import {
 } from "@/types/character";
 import type {
   ClassCreationChoices,
-  PathDecisionRecord,
-  PendingPathDecision,
   RaceCreationChoices,
 } from "@/types/classProgression";
 import { CHARACTERISTICS, type Characteristic } from "@/types/enums";
@@ -55,20 +55,23 @@ import type {
   Weapon,
 } from "@/types/schemas";
 import type {
-  PendingTalentDecision,
-  TalentDecisionRecord,
-} from "@/types/talentProgression";
+  V1PathDecisionRecord,
+  V1TalentDecisionRecord,
+} from "@/types/v1Decisions";
+import type { UnmappedV1Decision } from "./v1Decisions";
 
 /** v2 saves name abilities by v1 id; ./migrations/v2ToV3.ts maps them. */
 export const SAVE_V2_VERSION = 2 as const;
-/** The latest save version (written by persist): abilities by handbook id. */
-export const SAVE_VERSION = 3 as const;
+/** v3 saves name path and talent decisions by v1 id; ./migrations/v3ToV4.ts maps them. */
+export const SAVE_V3_VERSION = 3 as const;
+/** The latest save version (written by persist): handbook ids everywhere. */
+export const SAVE_VERSION = 4 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The save (v3): player inputs only; abilities by handbook id. */
-export interface SaveV3 {
+/** The save (v4): player inputs only; abilities, path and talent picks by handbook id. */
+export interface SaveV4 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -90,11 +93,14 @@ export interface SaveV3 {
   // Decisions
   classCreationChoices: ClassCreationChoices;
   raceCreationChoices: RaceCreationChoices;
-  pathDecisionHistory: PathDecisionRecord[];
-  talentDecisionHistory: TalentDecisionRecord[];
-  /** The level-up flow's open decisions (not derived yet, see known limits in #35). */
-  pendingPathDecisions: PendingPathDecision[];
-  pendingTalentDecisions: PendingTalentDecision[];
+  /** Handbook path options picked at levels with a choice (others give all options). */
+  pathOptionIds: string[];
+  /** Handbook talents picked, one per talent level. */
+  talentIds: string[];
+  /** Picks inside grant choices of path options and talents (`choiceKey` → option id). */
+  grantChoices: Record<string, string>;
+  /** v1 decisions with no handbook counterpart, kept (and reported) by the v3→v4 step. */
+  legacyDecisions?: UnmappedV1Decision[];
   // Purchases
   characteristics: Record<
     Characteristic,
@@ -143,7 +149,24 @@ export interface SaveV3 {
   migration?: SaveMigrationInfo;
 }
 
-/** A v2 save: the same shape with v1 ability ids. */
+/** A v3 save: abilities by handbook id, path and talent decisions by v1 id. */
+export type SaveV3 = Omit<
+  SaveV4,
+  | "schemaVersion"
+  | "pathOptionIds"
+  | "talentIds"
+  | "grantChoices"
+  | "legacyDecisions"
+> & {
+  schemaVersion: typeof SAVE_V3_VERSION;
+  pathDecisionHistory: V1PathDecisionRecord[];
+  talentDecisionHistory: V1TalentDecisionRecord[];
+  /** The v1 level-up flow's open decisions (v4 derives them). */
+  pendingPathDecisions: unknown[];
+  pendingTalentDecisions: unknown[];
+};
+
+/** A v2 save: the v3 shape with v1 ability ids. */
 export type SaveV2 = Omit<SaveV3, "schemaVersion"> & {
   schemaVersion: typeof SAVE_V2_VERSION;
 };
@@ -212,7 +235,7 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
-export const toSave = (character: Character): SaveV3 => {
+export const toSave = (character: Character): SaveV4 => {
   const skills: SaveV2["skills"] = {};
   for (const key of Object.keys(character.skills).sort()) {
     const levels = sortedLevels(character.skills[key]?.boughtLevels ?? []);
@@ -224,7 +247,7 @@ export const toSave = (character: Character): SaveV3 => {
     if (rank > 0) customSkillRanks[key] = rank;
   }
   const { resources, combatStats } = character;
-  const save: SaveV3 = {
+  const save: SaveV4 = {
     schemaVersion: SAVE_VERSION,
     name: character.name,
     raceId: character.raceId,
@@ -244,10 +267,13 @@ export const toSave = (character: Character): SaveV3 => {
     isCreated: character.isCreated,
     classCreationChoices: { ...character.classCreationChoices },
     raceCreationChoices: { ...character.raceCreationChoices },
-    pathDecisionHistory: structuredClone(character.pathDecisionHistory),
-    talentDecisionHistory: structuredClone(character.talentDecisionHistory),
-    pendingPathDecisions: structuredClone(character.pendingPathDecisions),
-    pendingTalentDecisions: structuredClone(character.pendingTalentDecisions),
+    pathOptionIds: [...character.pathOptionIds],
+    talentIds: [...character.talentIds],
+    grantChoices: Object.fromEntries(
+      Object.entries(character.grantChoices ?? {}).sort(([a], [b]) =>
+        a.localeCompare(b),
+      ),
+    ),
     characteristics: Object.fromEntries(
       CHARACTERISTICS.map((stat) => [
         stat,
@@ -289,6 +315,8 @@ export const toSave = (character: Character): SaveV3 => {
     })),
     customSkillRanks,
   };
+  if (character.legacyDecisions?.length)
+    save.legacyDecisions = structuredClone(character.legacyDecisions);
   if (character.migration)
     save.migration = structuredClone(character.migration);
   return save;
@@ -484,7 +512,7 @@ export const fillDerivedFields = (character: Character): Character => {
 };
 
 /** Hydrates an in-memory character from a v2 save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV3): Character => {
+export const characterFromSave = (save: SaveV4): Character => {
   const defaults = createDefaultCharacter();
   const characteristics = { ...defaults.characteristics };
   for (const stat of CHARACTERISTICS) {
@@ -531,10 +559,9 @@ export const characterFromSave = (save: SaveV3): Character => {
       ...save.classCreationChoices,
     },
     raceCreationChoices: { ...save.raceCreationChoices },
-    pathDecisionHistory: structuredClone(save.pathDecisionHistory ?? []),
-    talentDecisionHistory: structuredClone(save.talentDecisionHistory ?? []),
-    pendingPathDecisions: structuredClone(save.pendingPathDecisions ?? []),
-    pendingTalentDecisions: structuredClone(save.pendingTalentDecisions ?? []),
+    pathOptionIds: [...(save.pathOptionIds ?? [])],
+    talentIds: [...(save.talentIds ?? [])],
+    grantChoices: { ...save.grantChoices },
     characteristics,
     skills,
     skillChanceBonusesByKey: {},
@@ -569,6 +596,8 @@ export const characterFromSave = (save: SaveV3): Character => {
     modifiers: structuredClone(save.modifiers ?? []),
     customSkillRanks: { ...save.customSkillRanks },
   };
+  if (save.legacyDecisions?.length)
+    character.legacyDecisions = structuredClone(save.legacyDecisions);
   if (save.migration) character.migration = structuredClone(save.migration);
   const filled = fillDerivedFields(character);
   return {
@@ -607,6 +636,10 @@ const isSaveShape = (value: unknown, version: number) =>
 export const isSaveV2 = (value: unknown): value is SaveV2 =>
   isSaveShape(value, SAVE_V2_VERSION);
 
-/** True for a record in the latest (v3) save shape. */
-export const isSave = (value: unknown): value is SaveV3 =>
+/** True for a record in the v3 save shape (v1 decision ids). */
+export const isSaveV3 = (value: unknown): value is SaveV3 =>
+  isSaveShape(value, SAVE_V3_VERSION);
+
+/** True for a record in the latest (v4) save shape. */
+export const isSave = (value: unknown): value is SaveV4 =>
   isSaveShape(value, SAVE_VERSION);

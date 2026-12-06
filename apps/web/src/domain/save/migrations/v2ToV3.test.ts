@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { parseStoredCharacter } from "../persist";
-import { type SaveV2, toSave } from "../saveV2";
+import { SAVE_VERSION, type SaveV2, toSave } from "../saveV2";
 import { migrateV2ToV3 } from "./v2ToV3";
 
 const v2 = import.meta.glob<{ default: SaveV2 }>(
@@ -38,12 +38,12 @@ describe("v2 → v3 save migration", () => {
       ).default;
       expect(migrateV2ToV3(save).save).toEqual(expected);
     });
-    it(`loads ${name} through persist and writes v3`, () => {
+    it(`loads ${name} through persist and writes the latest save`, () => {
       const save = structuredClone((v2[path] as { default: SaveV2 }).default);
       const character = parseStoredCharacter({ character: save });
       expect(character).not.toBeNull();
       const written = toSave(character!);
-      expect(written.schemaVersion).toBe(3);
+      expect(written.schemaVersion).toBe(SAVE_VERSION);
       for (const ability of written.abilities)
         expect(ability.abilityId ?? "").not.toMatch(
           /^(school|race|origin|path|class):/,
