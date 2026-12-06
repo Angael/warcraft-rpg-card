@@ -1,16 +1,15 @@
 /**
  * Why: the class tab's small pieces for a handbook path option or talent: its effect chips (from
- * HANDBOOK_GRANTS, see ./grantSummary.ts), an ability name with its wiki preview on hover (the same
- * EntryPreview the wiki's link hovers show, never a second hand-made card), and the starting-bonus
- * stat label.
+ * HANDBOOK_GRANTS, see ./grantSummary.ts), an ability name with its sheet card on hover (the same
+ * AbilityCard the abilities tab shows, never a second hand-made card), and the starting-bonus stat
+ * label.
  * Use in: the class tab (path level cards, talent cards, pick dialog, starting bonuses).
  * Keep out: picking state and rules.
  */
-import { handbookAbility } from "@/domain/abilities/handbookAbilities";
+import { AbilityCard } from "@/components/abilities/AbilityCard";
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import { CHARACTERISTIC_NAMES, type Characteristic } from "@/types/enums";
-import { Badge, Chip, ChipGroup, Text, Tooltip } from "@/ui";
-import { EntryPreview } from "@/wiki/components/Entry";
-import { getEntry } from "@/wiki/lib/wikiIndex";
+import { Chip, ChipGroup, Text, Tooltip } from "@/ui";
 import { grantSummaries } from "./grantSummary";
 
 export const statLabel = (stat: string, bonus: number): string => {
@@ -19,42 +18,29 @@ export const statLabel = (stat: string, bonus: number): string => {
   return `${stat} (${displayName}) ${sign}${bonus}`;
 };
 
-/** "Pasywna"/"Aktywna" badge of a handbook entry. */
-export const ActivationBadge = ({ entryId }: { entryId: string }) => {
-  const ability = handbookAbility(entryId);
-  if (!ability?.activation) return null;
-  return (
-    <Badge
-      size="xs"
-      variant="light"
-      tone={ability.isPassive ? "info" : "success"}
-    >
-      {ability.isPassive ? "Pasywna" : "Aktywna"}
-    </Badge>
-  );
-};
-
-/** An ability's wiki preview (same card as a wiki link hover) in a tooltip around `children`. */
-const AbilityTooltip = ({
+/** An ability as the sheet's own card (stats with this character's numbers, or its quest) on hover. */
+export const AbilityTooltip = ({
   abilityId,
-  name,
   children,
 }: {
   abilityId: string;
-  name: string;
   children: React.ReactElement;
-}) => {
-  const entry = getEntry(abilityId);
-  return entry ? (
-    <Tooltip size="lg" maxHeight={520} content={<EntryPreview entry={entry} />}>
-      {children}
-    </Tooltip>
-  ) : (
-    <Tooltip size="md" kicker="Zdolność" title={name} label="Brak opisu.">
-      {children}
-    </Tooltip>
-  );
-};
+}) => (
+  <Tooltip
+    size="lg"
+    maxHeight={520}
+    content={
+      <AbilityCard
+        abilityIndex={-1}
+        ability={resolveAbility({ abilityId, bought: false })}
+        variant="battle"
+        readOnly
+      />
+    }
+  >
+    {children}
+  </Tooltip>
+);
 
 /** A starting ability (race, origin, class) as a dotted name with its text on hover. */
 export const AbilityHoverCard = ({
@@ -62,7 +48,7 @@ export const AbilityHoverCard = ({
 }: {
   ability: { id: string; name: string };
 }) => (
-  <AbilityTooltip abilityId={ability.id} name={ability.name}>
+  <AbilityTooltip abilityId={ability.id}>
     <Text
       size="xs"
       color="muted"
@@ -92,11 +78,7 @@ export const OptionEffects = ({
     <ChipGroup>
       {summaries.map((summary, index) =>
         summary.abilityId ? (
-          <AbilityTooltip
-            key={index}
-            abilityId={summary.abilityId}
-            name={summary.label}
-          >
+          <AbilityTooltip key={index} abilityId={summary.abilityId}>
             <Chip size="sm" tone="info" tabIndex={0} style={{ cursor: "help" }}>
               {summary.label}
             </Chip>

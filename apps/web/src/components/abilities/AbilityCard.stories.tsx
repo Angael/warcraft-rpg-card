@@ -1,3 +1,4 @@
+import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AbilityCard } from "./AbilityCard";
 
@@ -167,5 +168,16 @@ export const SustainedCost: Story = {
       ),
     },
     derived: { ...meta.args.derived, stats: [], modifications: [] },
+  },
+};
+
+/** A quest has no prose: its task and reward are the card. */
+export const Quest: Story = {
+  args: {
+    ability: resolveAbility({
+      abilityId: "talent:lotr:5:czesty_konsument",
+      bought: false,
+    }),
+    derived: undefined,
   },
 };

@@ -9,6 +9,7 @@
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
+import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import { renderDamageTags } from "@/components/abilities/DamageTagText";
 import {
   type CostPart,
@@ -376,7 +377,7 @@ export function AbilityCard({
 
   const subtitle = [
     stats.type?.value ?? (ability.isPassive ? undefined : "aktywna"),
-    ability.isPassive ? "pasywna" : undefined,
+    ability.quest ? "zadanie" : ability.isPassive ? "pasywna" : undefined,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -406,18 +407,24 @@ export function AbilityCard({
         {actions.length ? <Group gap={2}>{actions}</Group> : null}
       </header>
 
-      <p className={s.prose}>
-        {text.prose ? (
-          <FormulaText
-            text={text.prose}
-            chanceBonuses={derived?.chanceBonuses}
-            values={values}
-            renderText={renderDamageTags}
-          />
-        ) : (
-          "Brak opisu."
-        )}
-      </p>
+      {text.prose || !ability.quest ? (
+        <p className={s.prose}>
+          {text.prose ? (
+            <FormulaText
+              text={text.prose}
+              chanceBonuses={derived?.chanceBonuses}
+              values={values}
+              renderText={renderDamageTags}
+            />
+          ) : (
+            "Brak opisu."
+          )}
+        </p>
+      ) : null}
+
+      {ability.quest ? (
+        <AbilityQuest quest={ability.quest} compact={isBattle} />
+      ) : null}
 
       <ExtraStats
         stats={isSpell ? stats.rest : text.stats}

@@ -144,7 +144,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "+2 wybrane mikstury pierwszego poziomu",
           page: 92,
-          text: "",
+          text: "+2 wybrane mikstury pierwszego poziomu",
           classPathId: "classPath:lotr:truciciel",
           level: 4,
           grants: [
@@ -301,7 +301,7 @@ const data: PathFile = {
           kind: "pathOption",
           name: "+2 wybrane mikstury drugiego poziomu",
           page: 92,
-          text: "",
+          text: "+2 wybrane mikstury drugiego poziomu",
           classPathId: "classPath:lotr:truciciel",
           level: 16,
           grants: [

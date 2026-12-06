@@ -1,0 +1,54 @@
+.quest {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.compact {
+  font-size: var(--fs-xs);
+}
+
+.quest > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+}
+
+.quest dt {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--quest-tone);
+}
+
+.quest dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.task {
+  --quest-tone: var(--tone-warning);
+}
+
+.reward {
+  --quest-tone: var(--tone-success);
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 11px;
+  background: color-mix(in srgb, var(--quest-tone) 18%, transparent);
+}

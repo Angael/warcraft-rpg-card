@@ -19,6 +19,7 @@ import {
 } from "../src/types.ts";
 import type { HandbookEntry, HandbookImage } from "../src/types.ts";
 import { contentIssues } from "./content-checks.ts";
+import { selfDescriptionIssues } from "./describes-itself.ts";
 import {
   ALIGN_MIN,
   alignment,
@@ -199,6 +200,8 @@ for (const { chunk, e } of allEntries) {
   for (const id of linkTargets(JSON.stringify(e)))
     if (!byId.has(id)) errors.push(`${at}: link target ${id} not found`);
   for (const msg of entryIssues(e, byId)) errors.push(`${at}: ${msg}`);
+  for (const msg of selfDescriptionIssues(e, content.grants[e.id]))
+    errors.push(`${at}: ${msg}`);
   const seen = new Set<string>();
   const checkImage = (image: HandbookImage | undefined) => {
     if (typeof image?.src !== "string" || !IMAGE_SRC.test(image.src)) {

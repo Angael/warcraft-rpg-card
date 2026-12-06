@@ -134,15 +134,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_duszy:8:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 117,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_duszy",
-          level: 8,
-        },
-        {
           id: "pathOption:mnich:droga_duszy:8:energia_ruchu",
           kind: "pathOption",
           name: "Energia Ruchu",
@@ -174,15 +165,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_duszy:11:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 117,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_duszy",
-          level: 11,
-        },
         {
           id: "pathOption:mnich:droga_duszy:11:uwolnienie_mocy",
           kind: "pathOption",

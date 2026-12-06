@@ -133,15 +133,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:9:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 125,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_burzy_ziemi_i_ognia",
-          level: 9,
-        },
-        {
           id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:9:twardy_jak_skala",
           kind: "pathOption",
           name: "Twardy jak skała",
@@ -182,15 +173,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:13:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 poniższych:",
-          page: 125,
-          text: "Wybierz 1 poniższych:",
-          classPathId: "classPath:mnich:droga_burzy_ziemi_i_ognia",
-          level: 13,
-        },
         {
           id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:13:rozsadek_medrca",
           kind: "pathOption",
@@ -240,15 +222,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:17:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 125,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_burzy_ziemi_i_ognia",
-          level: 17,
-        },
-        {
           id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:17:jadeitowy_piorun",
           kind: "pathOption",
           name: "Jadeitowy Piorun",
@@ -295,15 +268,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:22:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 125,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_burzy_ziemi_i_ognia",
-          level: 22,
-        },
         {
           id: "pathOption:mnich:droga_burzy_ziemi_i_ognia:22:mistrzostwie_zgranie",
           kind: "pathOption",

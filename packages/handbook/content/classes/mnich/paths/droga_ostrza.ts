@@ -106,15 +106,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_ostrza:4:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 118,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_ostrza",
-          level: 4,
-        },
-        {
           id: "pathOption:mnich:droga_ostrza:4:wywazone_ostrze",
           kind: "pathOption",
           name: "Wyważone Ostrze",
@@ -190,15 +181,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_ostrza:22:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 118,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_ostrza",
-          level: 22,
-        },
-        {
           id: "pathOption:mnich:droga_ostrza:22:powidok",
           kind: "pathOption",
           name: "Powidok",
@@ -230,15 +212,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_ostrza:11:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 118,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_ostrza",
-          level: 11,
-        },
         {
           id: "pathOption:mnich:droga_ostrza:11:gola_doskonalosc",
           kind: "pathOption",

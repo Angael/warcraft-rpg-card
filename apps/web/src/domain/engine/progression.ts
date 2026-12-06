@@ -204,18 +204,28 @@ const BONUS_KINDS: ReadonlySet<Grant["kind"]> = new Set([
 /**
  * Whether a granted path option or talent shows on the sheet as an owned ability: every talent;
  * a path option unless its grants are only bonuses (see BONUS_KINDS), or, without grants, unless
- * it has no text of its own beyond its title.
+ * it has no text (or quest) of its own beyond its title.
  */
 export const listsAsAbility = (entryId: string): boolean => {
   const entry = INDEX.abilities[entryId];
   if (!entry) return false;
   if (entry.kind === "talent") return true;
   if (entry.kind !== "pathOption") return false;
-  const grants = handbookGrantsFor(entryId);
-  if (grants.length > 0)
-    return !grants.every((grant) => BONUS_KINDS.has(grant.kind));
+  if (entry.quest) return true;
   const text = entry.text.trim();
-  return text !== "" && text !== entry.name.trim();
+  const titleOnly = text === "" || text === entry.name.trim();
+  const grants = handbookGrantsFor(entryId);
+  if (grants.length === 0) return !titleOnly;
+  return !grants.every(
+    (grant) =>
+      BONUS_KINDS.has(grant.kind) ||
+      // "+2 STA lub +2 SPT": a pick between bonuses is a bonus row too.
+      (titleOnly &&
+        grant.kind === "choice" &&
+        grant.options.every((option) =>
+          option.grants.every((inner) => BONUS_KINDS.has(inner.kind)),
+        )),
+  );
 };
 
 /** Display name of a handbook class path ("Gladiator"). */

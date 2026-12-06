@@ -114,15 +114,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_piesci:14:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 122,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_piesci",
-          level: 14,
-        },
-        {
           id: "pathOption:mnich:droga_piesci:14:furia_grzmotu",
           kind: "pathOption",
           name: "Furia Grzmotu",
@@ -164,15 +155,6 @@ const data: PathFile = {
       },
       options: [
         {
-          id: "pathOption:mnich:droga_piesci:21:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 122,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_piesci",
-          level: 21,
-        },
-        {
           id: "pathOption:mnich:droga_piesci:21:ciosy_grzmotu",
           kind: "pathOption",
           name: "Ciosy Grzmotu",
@@ -210,15 +192,6 @@ const data: PathFile = {
         choose: 1,
       },
       options: [
-        {
-          id: "pathOption:mnich:droga_piesci:8:opt_1",
-          kind: "pathOption",
-          name: "Wybierz 1 z poniższych:",
-          page: 122,
-          text: "Wybierz 1 z poniższych:",
-          classPathId: "classPath:mnich:droga_piesci",
-          level: 8,
-        },
         {
           id: "pathOption:mnich:droga_piesci:8:piesc_tygrysa",
           kind: "pathOption",
