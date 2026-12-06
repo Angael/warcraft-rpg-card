@@ -28,7 +28,7 @@ Current major effort: #35 (derive the character at runtime, save only player cho
 - Before hand-rolling a styled block, use the existing piece: label+value → `Stat`; pill/tag/fact/filter toggle → `Chip`; icon in a tinted square → `IconMark`; clickable link/button card → `ActionCard`; "nothing here" → `EmptyState`; data table → `Table`.
 - Every new, reworked or redesigned component gets a story (`*.stories.tsx` next to it; `pnpm storybook`). Groups: `Foundations`, `Primitives`, `Overlays`, `Composites`.
 - Migrating off Mantine: load the `mantine-to-primitive` skill (`.claude/skills/mantine-to-primitive/SKILL.md`) first, and add any new lesson to it.
-- Visual changes are done only after you have looked at them. Typecheck/lint/tests can't catch layout bugs. Run the app (`pnpm dev`) or the story (`pnpm storybook`), screenshot at desktop width (~1400px) and phone width (~400px), and check width use, alignment, overflow, dark mode. Say in your report what you looked at; if you couldn't render it, say so plainly instead of implying it's done.
+- Visual changes are done only after you have looked at them. Typecheck/lint/tests can't catch layout bugs. Run the app (`pnpm dev`) or the story (`pnpm storybook`), screenshot at desktop width (~1400px) and phone width (~400px), and check width use, alignment, overflow. Say in your report what you looked at; if you couldn't render it, say so plainly instead of implying it's done.
 
 ## Canonical sources
 - Rules (races, origins, classes, paths, talents, abilities, grants): `packages/handbook` only. There is no v1 rule data in the app any more.
