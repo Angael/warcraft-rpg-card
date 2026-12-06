@@ -23,6 +23,11 @@
   color: var(--text);
 }
 
+.export {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
 .group {
   display: flex;
   flex-direction: column;
